@@ -54,7 +54,7 @@ export const scene1 = storyScene(timing, {
       hud: { banner: { text: "EVERY JAR HAS A NAME", color: "#ffdd57" } },
       note: "Close sweep across the labeled jars showing a name tag on every single jar.",
       stage: (t) => (
-        <BeeMob position={at(H, 0.6, 2.35, -1.6)} rotationY={-0.6} scale={1.05} time={t} />
+        <BeeMob position={at(H, 0.6 + Math.sin(t * 4) * 0.25, 2.35 + Math.cos(t * 5) * 0.12, -1.6)} rotationY={-0.6} scale={1.05} time={t} />
       ),
     },
     {

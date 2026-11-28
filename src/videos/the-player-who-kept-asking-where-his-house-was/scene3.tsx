@@ -29,14 +29,17 @@ export const scene3 = storyScene(timing, {
       look: "overworld-sunset",
       hud: { chat: [{ text: "Arthur joined the game", color: "#ffdd57" }] },
       note: "Next evening: Arthur joins the game at Spawn and spots the glowing chest waiting for him.",
-      stage: (t) => (
-        <>
-          <BlueLanternRoad position={at(S, 0, 0, 2.5)} />
-          <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="glowing" />
-          <OpeningChest position={at(S, 0, 0, -1.0)} open={0} contents="gold" />
-          <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" nameTag="Arthur" position={at(S, 0, 0, -2.2)} rotationY={0} animation="idle" face="surprised" time={t} />
-        </>
-      ),
+      stage: (t) => {
+        const w = moveBetween(at(S, 0, 0, -3.2), at(S, 0, 0, -2.0), t, 0, 1.0);
+        return (
+          <>
+            <BlueLanternRoad position={at(S, 0, 0, 2.5)} />
+            <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="glowing" />
+            <OpeningChest position={at(S, 0, 0, -1.0)} open={0} contents="gold" />
+            <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" nameTag="Arthur" position={w.position} rotationY={0} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="surprised" time={t} />
+          </>
+        );
+      },
     },
     {
       cue: "7.open",
@@ -150,7 +153,7 @@ export const scene3 = storyScene(timing, {
       },
       note: "OTS warm IRL cutaway: 72-year-old Arthur smiles at his monitor and types 'I found it.'",
       stage: (t) => (
-        <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" position={at(I, 0, 0, -1.6)} rotationY={Math.PI} animation="press" face="grin" time={t} />
+        <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" position={at(I, 0, 0, -1.6)} rotationY={Math.PI} animation={t > 0.7 ? "cheer" : "press"} face="grin" time={t} />
       ),
     },
     {

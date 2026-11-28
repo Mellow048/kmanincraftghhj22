@@ -89,14 +89,18 @@ export const scene6 = storyScene(timing, {
       zone: "hall",
       look: "overworld-sunset",
       note: "Townspeople step quietly into the Honey Hall—grandma, baker, teacher—half the town alive because of a jar.",
-      stage: (t) => (
-        <>
-          <Player who={1} scale={0.95} position={at(H, -2.0, 0, 1.2)} rotationY={0.3} animation="idle" face="calm" time={t} />
-          <Player who={3} scale={0.95} position={at(H, -0.6, 0, 1.4)} rotationY={0.1} animation="idle" face="smile" time={t} />
-          <Player who={4} scale={0.95} position={at(H, 0.8, 0, 1.4)} rotationY={-0.1} animation="idle" face="smile" time={t} />
-          <Player who={5} scale={0.95} position={at(H, 2.1, 0, 1.2)} rotationY={-0.3} animation="idle" face="calm" time={t} />
-        </>
-      ),
+      stage: (t) => {
+        const w1 = moveBetween(at(H, -2.2, 0, 2.2), at(H, -2.0, 0, 1.2), t, 0, 1.1);
+        const w2 = moveBetween(at(H, 2.3, 0, 2.2), at(H, 2.1, 0, 1.2), t, 0, 1.1);
+        return (
+          <>
+            <Player who={1} scale={0.95} position={w1.position} rotationY={w1.moving ? w1.rotationY : 0.3} animation={w1.moving ? "walk" : "idle"} animDistance={w1.animDistance} face="calm" time={t} />
+            <Player who={3} scale={0.95} position={at(H, -0.6, 0, 1.4)} rotationY={0.1} animation="idle" face="smile" time={t} />
+            <Player who={4} scale={0.95} position={at(H, 0.8, 0, 1.4)} rotationY={-0.1} animation="idle" face="smile" time={t} />
+            <Player who={5} scale={0.95} position={w2.position} rotationY={w2.moving ? w2.rotationY : -0.3} animation={w2.moving ? "walk" : "idle"} animDistance={w2.animDistance} face="calm" time={t} />
+          </>
+        );
+      },
     },
     {
       cue: "6.empty",
@@ -198,9 +202,9 @@ export const scene6 = storyScene(timing, {
       stage: (t) => (
         <>
           <FlowerRallyRows position={at(M, 0, 0, 0)} progress={1} />
-          <Kid position={at(M, 0, 0, 2.4)} rotationY={0} animation="idle" face="calm" time={t} />
-          <Dad position={at(M, -1.6, 0, 2.4)} rotationY={0.1} animation="idle" face="calm" time={t} />
-          <Mayor position={at(M, 1.6, 0, 2.4)} rotationY={-0.1} animation="idle" face="calm" time={t} />
+          <Kid position={at(M, 0, 0, 2.4)} rotationY={0} animation={t > 0.5 ? "crouch" : "idle"} face="calm" time={t} />
+          <Dad position={at(M, -1.6, 0, 2.4)} rotationY={0.1} animation={t > 0.55 ? "crouch" : "idle"} face="calm" time={t} />
+          <Mayor position={at(M, 1.6, 0, 2.4)} rotationY={-0.1} animation={t > 0.6 ? "crouch" : "idle"} face="calm" time={t} />
         </>
       ),
     },

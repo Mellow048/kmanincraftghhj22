@@ -69,8 +69,8 @@ export const scene4 = storyScene(timing, {
       note: "One panicked swat—the bee stings his hand and red-green poison sparks flash.",
       stage: (t) => (
         <>
-          <Kid position={at(V, -4.4, 0, -1.2)} rotationY={0.1} animation="ache" face="ouch" time={t} />
-          <BeeMob position={at(V, -3.9, 1.25, -0.8)} rotationY={-1.0} scale={1.0} angry time={t} />
+          <Kid position={at(V, -4.4 + Math.min(0.4, t * 0.3), 0, -1.2 + Math.min(0.35, t * 0.25))} rotationY={0.1} animation={t > 0.35 ? "ache" : "panic"} face="ouch" time={t} />
+          <BeeMob position={at(V, -3.9 + Math.sin(t * 10) * 0.25, 1.25 + Math.cos(t * 8) * 0.15, -0.8)} rotationY={-1.0} scale={1.0} angry time={t} />
         </>
       ),
     },
@@ -88,7 +88,7 @@ export const scene4 = storyScene(timing, {
     },
     {
       cue: "4.ticks",
-      ...cam.front({ actor: at(V, -2.2, 0, 0.8), dist: 4.4, fov: 42, screenOffset: [0, 0.06] }),
+      ...cam.sweep({ on: at(V, -2.2, 1.0, 0.8), dist: 4.4, fromYaw: 35, toYaw: 65, pitch: 10, fov: 42 }),
       zone: "village",
       look: "overworld-golden",
       hud: {
@@ -96,7 +96,7 @@ export const scene4 = storyScene(timing, {
       },
       note: "Ticking-clock heart countdown drops rapidly 10 -> 7 -> 4 -> 1 as Kid drops to one knee.",
       stage: (t) => (
-        <Kid position={at(V, -2.2, 0, 0.8)} rotationY={0} animation="crouch" face="hurt" time={t} />
+        <Kid position={at(V, -2.2, 0, 0.8)} rotationY={0} animation={t > 0.45 ? "crouch" : "ache"} face="hurt" time={t} />
       ),
     },
     {

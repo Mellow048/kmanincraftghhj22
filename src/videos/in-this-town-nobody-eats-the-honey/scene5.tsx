@@ -66,8 +66,8 @@ export const scene5 = storyScene(timing, {
       note: "Vanilla Minecraft mechanic: honey instantly wipes Poison II and restores health.",
       stage: (t) => (
         <>
-          <Kid position={at(H, -0.8, 0, 0.7)} rotationY={0.2} animation="standUp" face="surprised" time={t} />
-          <Mayor position={at(H, 0.7, 0, 0.7)} rotationY={-0.7} animation="idle" face="smile" time={t} />
+          <Kid position={at(H, -0.8, 0, 0.7)} rotationY={0.2} animation={t > 0.6 ? "cheer" : "standUp"} face="surprised" time={t} />
+          <Mayor position={at(H, 0.7, 0, 0.7)} rotationY={-0.7} animation={t > 0.6 ? "wave" : "idle"} face="smile" time={t} />
         </>
       ),
     },
@@ -140,12 +140,15 @@ export const scene5 = storyScene(timing, {
       zone: "school",
       look: "overworld-sunset",
       note: "OTS behind Kid: he steps up to the quiet sunset windowsill and stops dead still.",
-      stage: (t) => (
-        <>
-          <Kid position={at(S, -0.6, 0, -0.7)} rotationY={Math.PI - 0.3} animation="idle" face="sad" time={t} />
-          <BeeMob position={at(S, 0, 1.06, -2.18)} rotationY={0.4} scale={1.0} still time={t} />
-        </>
-      ),
+      stage: (t) => {
+        const w = moveBetween(at(S, -0.6, 0, 0.3), at(S, -0.6, 0, -0.7), t, 0, 1.0);
+        return (
+          <>
+            <Kid position={w.position} rotationY={Math.PI - 0.3} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="sad" time={t} />
+            <BeeMob position={at(S, 0, 1.06, -2.18)} rotationY={0.4} scale={1.0} still time={t} />
+          </>
+        );
+      },
     },
     {
       cue: "5.still",

@@ -73,9 +73,10 @@ export const scene1 = storyScene(timing, {
       ...cam.front({ actor: at(S, 0, 0, -2.0), dist: 4.6, fov: 42, screenOffset: [0, 0.06] }),
       zone: "smp",
       note: "Open loop tease: Server Owner watches thoughtfully from Spawn.",
-      stage: (t) => (
-        <ServerPlayer role="owner" nameTag="Owner" crown position={at(S, 0, 0, -2.0)} rotationY={0} animation="idle" face="calm" time={t} />
-      ),
+      stage: (t) => {
+        const w = moveBetween(at(S, 0, 0, -3.0), at(S, 0, 0, -1.8), t, 0, 1.1);
+        return <ServerPlayer role="owner" nameTag="Owner" crown position={w.position} rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="calm" time={t} />;
+      },
     },
     {
       cue: "2.signs",
@@ -99,12 +100,16 @@ export const scene1 = storyScene(timing, {
       ...cam.heroLow({ on: at(S, 0, 2.8, 10.5), dist: 7.4, yaw: 16, fov: 44 }),
       zone: "smp",
       note: "Bright daylight hero angle up at Arthur's unmistakable bright blue wool roof.",
-      stage: () => (
-        <>
-          <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="blue" />
-          <TrailSign position={at(S, 2.2, 0, 7.2)} title="BLUE ROOF" />
-        </>
-      ),
+      stage: (t) => {
+        const w = moveBetween(at(S, -1.5, 0, 7.2), at(S, 1.5, 0, 7.2), t, 0, 1.3);
+        return (
+          <>
+            <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="blue" />
+            <TrailSign position={at(S, 2.2, 0, 7.2)} title="BLUE ROOF" />
+            <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" nameTag="Arthur" position={w.position} rotationY={w.rotationY} animation={w.moving ? "walk" : "lookAround"} animDistance={w.animDistance} face="worried" time={t} />
+          </>
+        );
+      },
     },
     {
       cue: "2.past",
@@ -141,7 +146,7 @@ export const scene1 = storyScene(timing, {
       look: "warm-room",
       note: "OTS human truth reveal: 72-year-old Arthur sits quietly at his warm lamp-lit IRL computer desk.",
       stage: (t) => (
-        <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" position={at(I, 0, 0, -1.6)} rotationY={Math.PI} animation="sit" face="calm" time={t} />
+        <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" position={at(I, 0, 0, -1.6)} rotationY={Math.PI} animation={t > 0.6 ? "press" : "sit"} face="calm" time={t} />
       ),
     },
     {

@@ -86,12 +86,15 @@ export const scene2 = storyScene(timing, {
       zone: "smp",
       look: "overworld-rain",
       note: "Arthur stops dead still in the rain with TearDrops falling down his face.",
-      stage: (t) => (
-        <>
-          <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="cobble" />
-          <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" nameTag="Arthur" position={at(S, 0, 0, 6.8)} rotationY={0} animation="idle" face="crying" tears={1} time={t} />
-        </>
-      ),
+      stage: (t) => {
+        const w = moveBetween(at(S, -1.0, 0, 6.8), at(S, 0, 0, 6.8), t, 0, 0.8);
+        return (
+          <>
+            <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="cobble" />
+            <ServerPlayer role="friendA" hair="#d6dbe2" shirtColor="#4a6fa5" nameTag="Arthur" position={w.position} rotationY={w.moving ? w.rotationY : 0} animation={w.moving ? "walk" : "cower"} animDistance={w.animDistance} face="crying" tears={1} time={t} />
+          </>
+        );
+      },
     },
     {
       cue: "4.sorry",
@@ -114,7 +117,15 @@ export const scene2 = storyScene(timing, {
       look: "overworld-rain",
       hud: { chat: [{ text: "Arthur left the game", color: "#ffdd57" }] },
       note: "Arthur vanishes from the empty rainy street as server chat goes dead quiet.",
-      stage: () => <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="cobble" />,
+      stage: (t) => {
+        const w = moveBetween(at(S, -2.5, 0, 6.8), at(S, 2.5, 0, 6.8), t, 0, 1.3);
+        return (
+          <>
+            <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="cobble" />
+            <ServerPlayer role="bully" nameTag="Rex" position={w.position} rotationY={w.rotationY} animation={w.moving ? "walk" : "laugh"} animDistance={w.animDistance} face="smug" time={t} />
+          </>
+        );
+      },
     },
     {
       cue: "5.owner",
@@ -235,12 +246,16 @@ export const scene2 = storyScene(timing, {
       zone: "smp",
       look: "lantern-night",
       note: "All night, the server rebuilds Arthur's bright glowing blue wool roof.",
-      stage: (t) => (
-        <>
-          <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="glowing" />
-          <ServerCrowd members={[{ role: "friendA", position: at(S, -2.5, 0, 7.6), rotationY: 0, animation: "cheer" }, { role: "mom", position: at(S, 2.5, 0, 7.6), rotationY: 0, animation: "cheer" }]} time={t} />
-        </>
-      ),
+      stage: (t) => {
+        const w = moveBetween(at(S, -1.8, 0, 7.6), at(S, 0, 0, 7.6), t, 0, 1.2);
+        return (
+          <>
+            <BlueRoofCottage position={at(S, 0, 0, 10.5)} roofMode="glowing" />
+            <ServerPlayer role="owner" nameTag="Owner" crown position={w.position} rotationY={w.rotationY} animation={w.moving ? "walk" : "cheer"} animDistance={w.animDistance} face="grin" time={t} />
+            <ServerCrowd members={[{ role: "friendA", position: at(S, -2.5, 0, 7.6), rotationY: 0, animation: "cheer" }, { role: "mom", position: at(S, 2.5, 0, 7.6), rotationY: 0, animation: "cheer" }]} time={t} />
+          </>
+        );
+      },
     },
     {
       cue: "6.road",

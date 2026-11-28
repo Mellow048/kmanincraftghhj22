@@ -95,8 +95,8 @@ export const scene2 = storyScene(timing, {
       note: "OTS planted gag: the whole classroom stands facing one tiny bee sitting on the sunlit windowsill.",
       stage: (t) => (
         <>
-          <BeeMob position={at(S, 0, 1.25, -2.1)} rotationY={0} scale={1.05} time={t} />
-          <Kid position={at(S, -1.1, 0, 0.4)} rotationY={Math.PI} animation="idle" face="uneasy" time={t} />
+          <BeeMob position={at(S, Math.sin(t * 3) * 0.18, 1.25 + Math.cos(t * 5) * 0.08, -2.1)} rotationY={0} scale={1.05} time={t} />
+          <Kid position={at(S, -1.1, 0, 0.4)} rotationY={Math.PI} animation={t > 0.6 ? "point" : "shrug"} face="uneasy" time={t} />
           <Player who={1} scale={0.82} position={at(S, 0, 0, 0.5)} rotationY={Math.PI} animation="idle" face="calm" time={t} />
           <Player who={3} scale={0.82} position={at(S, 1.1, 0, 0.4)} rotationY={Math.PI} animation="idle" face="calm" time={t} />
         </>
