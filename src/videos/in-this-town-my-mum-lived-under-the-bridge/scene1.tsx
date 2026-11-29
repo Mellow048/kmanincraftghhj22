@@ -19,7 +19,6 @@ const boot:ShotSubject={key:'shoe',center:[0,0,0],size:[.26,.19,.39]};
 const lantern:ShotSubject={key:'lantern',center:[0,.015,0],size:[.26,.41,.26]};
 const bank:Vec3=[.16,.51,1.04];
 const gap:Vec3=[.42,.43,-.75];
-const post:Vec3=[-.94,.93,1.25];
 const low:Vec3=[.51,-.52,-.78];
 const water:ShotSubject={key:'water',center:[.91,.03,.10],size:[.38,.12,.35],active:[.07,2.43]};
 
@@ -307,10 +306,10 @@ const shots:StoryShot[]=[
     look: lightAt('4.land'),
     from: [-3.16,1.36,-1.84],
     to: [-2.87,1.24,-1.87],
-    target: [.50,.03,-.62],
+    target: [.30,.12,-.22],
     subjects: [kit,rope],
     note: 'The rope end arrives beside Kit without reaching his hand.',
-    fov: 54,
+    fov: 63,
     stage: play('4.land'),
   },
   {
@@ -527,12 +526,12 @@ const shots:StoryShot[]=[
     cue: "6.pass",
     zone: 'span',
     look: lightAt('6.pass'),
-    from: [4.05,1.42,1.10],
-    to: [3.70,1.27,.94],
-    target: [.25,.32,-.47],
-    subjects: [kit,rope],
+    from: [-4.71,1.95,.62],
+    to: [-4.18,1.74,.65],
+    target: [.18,.32,-.38],
+    subjects: [kit,rope,kid],
     note: 'From the side, the rope goes between the two kids’ hands.',
-    fov: 58,
+    fov: 60,
     stage: play('6.pass'),
   },
   {
@@ -592,10 +591,10 @@ const shots:StoryShot[]=[
     look: lightAt('7.collapse'),
     from: [5.93,2.14,1.15],
     to: [5.66,1.73,1.84],
-    target: [.49,-.09,.05],
+    target: [.49,-.09,.26],
     subjects: [kit,{...edge,active:[0,1.29]}],
     note: 'Her last foot comes off the bridge and the empty middle drops away into the river.',
-    fov: 68,
+    fov: 70,
     stage: play('7.collapse'),
   },
   {
@@ -614,12 +613,12 @@ const shots:StoryShot[]=[
     cue: "7.shoe",
     zone: 'span',
     look: lightAt('7.shoe'),
-    from: [2.61,1.29,3.50],
-    to: [2.37,1.17,3.28],
-    target: [.60,.42,1.12],
+    from: [-3.21,1.29,2.66],
+    to: [-2.97,1.16,2.46],
+    target: [.25,.49,1.55],
     subjects: [kit,{...boot,active:[.40,4.3]}],
     note: 'Watch Kit bring his shoe down to the stone, twice, on purpose.',
-    fov: 54,
+    fov: 61,
     stage: play('7.shoe'),
   },
   {

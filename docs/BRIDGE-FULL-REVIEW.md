@@ -13,3 +13,5 @@ The full cut runs **2,840 frames at 30 fps (1:34.667)** and stages the complete 
 | Aftermath | 2407 | Kit gets to land before the span drops; shoe-to-stone contacts and Mum's reply |
 
 Sound sheet: owner track, five atmosphere beds, 77 effects. The mix scan reported −14.8 LUFS, −2.2 dBTP, no buried effects, and a median narration margin of 13.1 dB. These are measurements, not a listening sign-off. Source, safe frame and audio checks do not replace watching the rendered film.
+
+Local frame review of the first full assembly found a loose rail grip and an unclear rope transfer. The contact retake pins Kit's wrist to the rail, makes the two hands meet before the end of the rope changes hands, and places the flagstone under the shoe on both sound hits. `tests/direction.test.mjs` checks these contacts and the rope's continuity; the full retake still needs MP4 review.

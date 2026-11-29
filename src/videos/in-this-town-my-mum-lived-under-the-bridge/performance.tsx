@@ -1,3 +1,5 @@
+import { Euler, Vector3 } from 'three';
+import { groundedHip, PX } from '../../engine/footing';
 import { Block, MinecraftAvatar, SolidBox, Vox, blendPose, gaitPose, getPose, moveBetween, type Pose, type Vec3 } from '../../engine';
 import { Skeleton } from '../../../Topics/InThisTown';
 import { joint } from '../../pilots/bridge-opening-proof/film';
@@ -13,11 +15,26 @@ export function spanDrop(t:number) {
 }
 export function spanMark(t:number):Vec3 { return [spanCenter[0],spanCenter[1]-spanDrop(t),spanCenter[2]]; }
 const hook=(t:number)=>ease(t,48.9,49.94)*(1-ease(t,52.88,53.46))+ease(t,56.77,57.98)*(1-ease(t,82.97,release));
-const railGrab:Vec3=[.75,.49,-.87];
-const ropeRest:Vec3=[.58,-.24,-.39];
+const railGrab:Vec3=[.76,.49,-.87];
+const ropeRest:Vec3=[.15,.08,-.23];
 const dadStand:Vec3=[-.86,0,1.56];
-const dadLine:Vec3=[-1.13,.97,1.10];
 const dadYaw=Math.PI+.1;
+// Two fully extended block arms meet at a common point in their reach circles.
+// The approaching hands fan into that point before rope ownership changes.
+function shoulder(position:Vec3,yaw:number,pose:Pose,side:1|-1) {
+  const angles:Vec3=[pose.bodyPitch,pose.bodyYaw,pose.bodyRoll];
+  return new Vector3(side*6*PX,12*PX,0).applyEuler(new Euler(...angles))
+    .add(new Vector3(0,groundedHip(pose,angles,true),0))
+    .applyAxisAngle(new Vector3(0,1,0),yaw).add(new Vector3(...position));
+}
+function handoff(a:Vector3,b:Vector3,near:Vec3):Vec3 {
+  const diff=b.clone().sub(a), half=diff.length()/2, middle=a.clone().lerp(b,.5);
+  const r=11*PX;
+  if(half>=r)return middle.toArray();
+  const axis=diff.normalize(), toward=new Vector3(...near).sub(middle);
+  toward.addScaledVector(axis,-toward.dot(axis)).normalize();
+  return middle.addScaledVector(toward,Math.sqrt(r*r-half*half)).toArray();
+}
 const misty='#94c4d9';
 
 function Deck(t:number) {
@@ -133,20 +150,32 @@ export function riverStage(t:number) {
   let kp=daytime?dayKit.position:between(hanging,saddle,mount);
   const dismount=ease(t,81.52,82.02);
   kp=between(kp,[.48,0,1.42],dismount);
-  const kitYaw=daytime?Math.PI-.1:.20+2.06*ease(t,76.82,79.01)*(1-ease(t,80.01,80.62))+2.21*ease(t,85.44,86.39);
+  const kitYaw=daytime?Math.PI-.1:.20-2.53*ease(t,37.06,38.68)-1.08*ease(t,77.80,79.45)+2.20*ease(t,81.65,82.58);
   const grab=ease(t,37.47,38.36)*(1-ease(t,77.72,78.79));
-  const reachRope=ease(t,43.85,44.49)*(1-ease(t,45.13,45.73))+ease(t,74.93,75.68)*(1-ease(t,79.21,80.08));
+  const reachRope=ease(t,43.85,44.49)*(1-ease(t,45.13,45.73))+ease(t,74.87,75.58)*(1-ease(t,79.21,80.08));
   const scared=blendPose(watch(t,daytime?dayKit:t<34.5?crossKit:fatalStep),getPose('scared',0),fall*(1-mount));
   const ridePose=blendPose(scared,getPose('sit',0),.50*mount*(1-dismount)+.79*ease(t,85.17,86.11));
-  const shoeAt:Vec3=[.83,.11,.99];
+  const shoeAt:Vec3=[-.22,.15,1.56];
+  const shoeTap=taps(t,shoe);
   const shoeTake=ease(t,87.28,88.38)*(1-ease(t,91.48,92.23));
+  const pinned=aimHand(kp,kitYaw,ridePose,1,railGrab);
+  const wrist=grip(kp,kitYaw,pinned,1);
+  kp=kp.map((x,i)=>x+(railGrab[i]-wrist[i])*grab) as Vec3;
   const kp0=aimHand(kp,kitYaw,ridePose,1,railGrab,grab);
-  const kp1=aimHand(kp,kitYaw,kp0,-1,between(ropeRest,[.17,.59,-.68],ease(t,74.89,75.66)),reachRope);
-  const kitPose=aimHand(kp,kitYaw,kp1,1,between(between([.62,.39,1.23],[.67,.52,1.08],ease(t,88.17,89.61)),shoeAt,taps(t,shoe)),shoeTake);
+  const boyBase=blendPose(watch(t,daytime?daylightWalk:t<64.65?backtrack:approach,crawl>.5),trayKneel(),.75*crawl);
+  const pass=ease(t,74.87,75.58)*(1-ease(t,75.61,75.94));
+  const meet=handoff(shoulder(bp,boyYaw,boyBase,-1),shoulder(kp,kitYaw,kp0,-1),[.30,.66,-.48]);
+  const rescueHold=ease(t,64.38,65.17)*(1-ease(t,75.61,76.18));
+  const boyHold:Vec3=[bp[0]+.37,.59,bp[2]-.27];
+  const boyPose=aimHand(bp,boyYaw,boyBase,-1,between(boyHold,meet,pass),rescueHold);
+  const boyGrip=grip(bp,boyYaw,boyPose,-1);
+  const tension=ease(t,75.62,76.40);
+  const kitReach=between(meet,[-.46,.98,.46],tension);
+  const kp1=aimHand(kp,kitYaw,kp0,-1,t<73?ropeRest:kitReach,reachRope);
+  const tapPose=blendPose(kp1,{...trayKneel(),bodyPitch:1.02},.96*shoeTap);
+  const kitPose=aimHand(kp,kitYaw,tapPose,1,between([.33,.61,1.11],shoeAt,shoeTap),shoeTake);
   const kitGrip=grip(kp,kitYaw,kitPose,1);
-  const rescueHold=ease(t,64.38,65.17)*(1-ease(t,75.59,76.18));
-  const boyPose=aimHand(bp,boyYaw,blendPose(watch(t,daytime?daylightWalk:t<64.65?backtrack:approach,crawl>.5),trayKneel(),.75*crawl),1, [bp[0]+.37,.59,bp[2]-.27],rescueHold);
-  const boyGrip=grip(bp,boyYaw,boyPose,1);
+  const kitRopeGrip=grip(kp,kitYaw,kitPose,-1);
   const dadWalk=soon([-.87,0,2.49],dadStand,t,27.19,28.86);
   const dadLean=soon(dadWalk.position,[-.94,0,1.88],t,76.41,77.03);
   const power=taps(t,stormKnocks);
@@ -154,20 +183,30 @@ export function riverStage(t:number) {
   const gather=soon(dadLean.position,[-.94,0,2.30],t,81.85,82.86);
   const dp=gather.position;
   const dYaw=dadYaw-2.88*ease(t,76.33,76.44);
+  const dadWalkClock=dadWalk.animDistance+dadLean.animDistance+gather.animDistance;
+  const raised=.33+.45*Math.max(power,cast,.53*ease(t,62.3,63.08));
+  const gait=dadWalkClock*5.2;
+  const skeletonHand=(side:1|-1,angle:number):Vec3=>new Vector3(0,-12*PX,0)
+    .applyEuler(new Euler(angle,0,0)).add(new Vector3(side*5*PX,11*PX,0))
+    .applyEuler(new Euler(0,0,Math.sin(gait)*.03))
+    .add(new Vector3(0,12*PX+Math.abs(Math.sin(gait))*.03+Math.sin(t*1.3)*.005,0))
+    .applyAxisAngle(new Vector3(0,1,0),dYaw).add(new Vector3(...dp)).toArray();
+  const dadLine=skeletonHand(1,-1.4*raised);
+  const lanternGrip=skeletonHand(-1,Math.sin(gait)*.56);
   const lineThrow=ease(t,send,ropeLand);
   const pull=ease(t,62.52,63.86);
   const lineDrop=between(ropeRest, [dadLine[0]+.08,.66,1.03],pull);
   const thrown=between(dadLine,ropeRest,lineThrow);
-  const end:Vec3=t<ropeLand?[thrown[0],thrown[1]+.63*Math.sin(lineThrow*Math.PI),thrown[2]]:t<64.55?lineDrop:t<75.61?boyGrip:t<81.91?grip(kp,kitYaw,kitPose,-1):between(grip(kp,kitYaw,kitPose,-1),dadLine,ease(t,81.88,82.97));
+  const end:Vec3=t<ropeLand?[thrown[0],thrown[1]+.63*Math.sin(lineThrow*Math.PI),thrown[2]]:t<64.55?lineDrop:t<75.61?boyGrip:t<81.91?kitRopeGrip:between(kitRopeGrip,dadLine,ease(t,81.88,82.97));
   const ropeMid=between(dadLine,end,.53);
-  ropeMid[1]-=t>76.7?.064:.24;
-  const light=Lantern([dp[0]+.31,.79+.14*lift,dp[2]-.43]);
+  ropeMid[1]-=t>76.7?.064:.13;
+  const light=Lantern([lanternGrip[0],lanternGrip[1]-.199,lanternGrip[2]]);
   return <>
     {Deck(t)}{wet(t)}
     {person('boy',bp,boyYaw,boyPose,t<24.83?sp:t<35?[.40,.72,-1.0]:kp,t>=32.3&&t<79.4,(daytime?daylightWalk:t<64.65?backtrack:t<80.24?approach:standAfter).moving?(daytime?daylightWalk:t<64.65?backtrack:t<80.24?approach:standAfter).animDistance:0)}
     {person('kit',kp,kitYaw,kitPose,t<24.83?bp:t<46?railGrab:sp,t>=36.5&&t<80.28,(daytime?dayKit:t<34.7?crossKit:fatalStep).moving?(daytime?dayKit:t<34.7?crossKit:fatalStep).animDistance:0)}
-    {!daytime&&<Skeleton key="dad" position={dp} rotationY={dYaw} walk={dadWalk.animDistance+dadLean.animDistance+gather.animDistance}
-      raise={.33+.45*Math.max(power,cast,.53*ease(t,62.3,63.08))} scarf="#69928e" lookAt={power>.01?[-1.14,.95,.85]:kp} />}
+    {!daytime&&<Skeleton key="dad" position={dp} rotationY={dYaw} walk={dadWalkClock}
+      raise={raised} scarf="#69928e" lookAt={power>.01?[-1.14,.95,.85]:kp} />}
     {(daytime||t>=45.4)&&Spider(t,sp,daytime?1:0,daytime?.91:1.28-.48*lift-1.48*ease(t,79.82,80.42)*(1-ease(t,82.22,83.10)),step)}
     {!daytime&&light}
     {t>=send-.13&&t<83.12&&<group key="line" position={end}>
@@ -175,10 +214,12 @@ export function riverStage(t:number) {
       {joint([ropeMid[0]-end[0],ropeMid[1]-end[1],ropeMid[2]-end[2]],[0,0,0],.042,'#e4c195','rope-b')}
       <Block size={[.105,.091,.133]} color="#dabb8e" />
     </group>}
-    {t>=87.25&&t<92.94&&<group key="shoe" position={between(kitGrip,shoeAt,.84*taps(t,shoe))} rotation={[.38,.4,-.26]}>
+    <Vox kind="stone" key="shoe-stone" position={[-.14,.005,1.68]} size={[.49,.026,.44]} tint="#606a71" />
+    {t>=87.25&&t<92.94&&<group key="shoe" position={[kitGrip[0],kitGrip[1]-.147,kitGrip[2]+.044]} rotation={[.25,.4,-.20]}>
       <Block size={[.208,.135,.31]} color="#ddc29c" /><Block position={[0,-.061,.04]} size={[.219,.045,.33]} color="#98866e" />
     </group>}
     <group key="edge" position={[.56,spanMark(t)[1]-.12,-.71]} />
+    <group key="handoff" position={meet} />
     <group key="rail-grab" position={railGrab} />
     <group key="strike" position={[-1.14,.97,.953]} />
   </>;

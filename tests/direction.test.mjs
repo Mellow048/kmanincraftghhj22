@@ -862,3 +862,33 @@ test('the two action shorts keep the jump, bounce and physical reactions on the 
   assert.ok(Math.abs(k(bell,3,.44,'bell').rotation[2])>.18);
   near(k(bell,4,.30,'bouncer').position[1],0);
 });
+
+test('Bridge rescue keeps the rail grip, shared rope and shoe impacts on the picture clock', async () => {
+  const film=await loadFilm(root,'in-this-town-my-mum-lived-under-the-bridge');
+  const scene=film.scenes[0];
+  const check=directionReport(film,null,null,null,{sampleCameraPose});
+  assert.equal(check.pictureFrames,2840);
+  assert.deepEqual(check.errors,[]);
+  const sample=(at)=>{
+    const i=scene.shots.findLastIndex(s=>s.at<=at);
+    const flat=n=>Array.isArray(n)?n.flatMap(flat):n?.props?[n,...flat(n.props.children)]:[];
+    const nodes=flat(scene.sampleStage(i,at-scene.shots[i].at));
+    return id=>nodes.find(n=>n.key===id).props;
+  };
+  const hand=(p,side)=>new Vector3(...mod.grip(p.position,p.rotationY,p.pose,side));
+  for (const t of [38.5,40,44.55,52,58,64,75.6]) {
+    const stage=sample(t);
+    assert.ok(hand(stage('kit'),1).distanceTo(new Vector3(...stage('rail-grab').position))<.026,'Kit holds the same rail point while hanging');
+  }
+  const release=sample(75.61);
+  const hands=[hand(release('kit'),-1),hand(release('boy'),-1)];
+  for (const h of hands) assert.ok(h.distanceTo(new Vector3(...release('line').position))<.025,'both hands meet the end of the same rope');
+  assert.ok(new Vector3(...sample(75.60)('line').position).distanceTo(new Vector3(...sample(75.62)('line').position))<.018,'rope does not teleport across ownership change');
+  for (const t of [89.97,90.44]) {
+    const {position,rotation}=sample(t)('shoe');
+    const bottom=Math.min(...[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>
+      new Vector3(x*.219/2,-.061+y*.045/2,.04+z*.33/2).applyEuler(new Euler(...rotation)).y+position[1],
+    ))));
+    assert.ok(Math.abs(bottom-.018)<.012,'the tilted sole meets the flagstone at the tap');
+  }
+});
