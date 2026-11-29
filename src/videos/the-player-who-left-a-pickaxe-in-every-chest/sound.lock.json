@@ -5,10 +5,10 @@
   "seconds": 78.0667,
   "built_from": {
     "timing.json": "49fbd136a60b3a73b8f600a61b534daba7f0fcce",
-    "sound.json": "3c4ecbe0fdc3b312243c2730af8863404630f674",
+    "sound.json": "d214c3c94b35af9cad8ebd7de2c6b137ff6c650c",
     "narration.mp3": "40dace591b41479f44b0c485838fd34d637037fd"
   },
-  "mix_sha1": "7a079862f6c8d63c1b726cbb6f573b71b0dd6980",
+  "mix_sha1": "40d67f385d72ac5d804b9643864ba3891ab7743a",
   "music_sections": [
     {
       "from": "1.leave",
@@ -67,7 +67,7 @@
     "bedsUnderVoiceDb": 32.3,
     "sfx": 67,
     "sfxPerMinute": 51.5,
-    "sfxKinds": 12,
+    "sfxKinds": 14,
     "longestGapSeconds": 4.9,
     "longestGapAt": 13.4,
     "sfxBuried": 0,
@@ -121,7 +121,7 @@
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.5
+    "limiterMaxDb": 0.9
   },
   "failures": []
 }

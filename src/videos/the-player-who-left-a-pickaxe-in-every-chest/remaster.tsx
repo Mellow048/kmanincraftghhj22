@@ -1,7 +1,7 @@
 import { cutPerformance } from '../../engine/action-clock';
 import { Block, PixelText, SolidBox, blendPose, gaitPose, getPose, moveBetween, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
 import { Pickaxe } from '../../../Topics/Explainer';
-import { ServerPlayer } from './kit';
+import { CraftingStation, ServerPlayer } from './kit';
 import { LoadChest, aimHand, between, ease, grip, lidGrip, trayKneel } from '../../pilots/directing-proof/blocking';
 import { miraOpeningShots } from '../../pilots/directing-proof/mira';
 
@@ -172,38 +172,45 @@ export const punchInOpen = cutPerformance({
   note:'Cut over the rim and follow the real pickaxe out of Mira’s hand while the word “pickaxe” lands.',
 }}]});
 
-// First time this memory gets a physical ledge, a fall and a lost tool.
-// The next shot can then cut to respawn instead of miming what happened.
-export const lostTool: Omit<StoryShot,'from'|'to'|'target'|'note'> = {
-  cue:'3.quit',zone:'shaft',look:'lantern-night',targetTo:[.21,-.49,-.49],fov:62,
-  subjects:[lead('finn')],stage:t=>{
-    const w=moveBetween(shaftMark,[.13,0,.13],t,-.02,.84);
-    const fall=ease(t,1.18,2.23);
-    const pastLip=between(w.position,[.22,0,-.37],ease(t,.85,1.17));
-    const pos=between(pastLip,[.28,-1.58,-.80],fall);
-    const yaw=2.70+.43*ease(t,.58,1.15);
-    const base=travelPose(w,t,0,.93);
-    const pose=blendPose(base,getPose('scared',0),ease(t,.76,1.37));
-    const heldTool=grip(pos,yaw,pose,1);
-    const drop=between(heldTool,[.47,-2.62,-1.26],ease(t,1.24,2.35));
-    return <>
-      <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" rotationY={yaw} position={pos} pose={pose}
-        animation={w.moving?'walk':'idle'} animDistance={w.animDistance} plantFeet breath={0} weightShift={0} face={t>.72?'wow':'calm'} lookAt={[.05,-1.2,-.59]} />
-      <group key="lost-pick" position={drop}><Pickaxe position={[0,-.27,0]} scale={.78} rotation={[-.31+fall*.9,-.3,-.38+fall*2.52]} /></group>
-    </>;
-  },
-};
+// Both angles see the same break, at the foot, before the body drops.
+const ledgeClock=3.0667;
+function shaftBreak(t:number) {
+  const breakaway=ease(t,2.13,2.73);
+  const fall=ease(t,2.31,4.49);
+  const bootSlip=ease(t,2.16,2.54);
+  const tap=ease(t,.66,1.10)*(1-ease(t,1.33,1.62));
+  const mark:Vec3=[-.39+.14*bootSlip, -2.88*fall, -.26-.41*bootSlip-.14*fall];
+  const yaw=2.04+.25*fall;
+  const shock=ease(t,2.10,2.63);
+  const base=blendPose(blendPose(getPose('idle',0),getPose('crouch',0),.12+.22*tap),getPose('scared',0),shock);
+  const pose=aimHand(mark,yaw,{...base,bodyRoll:.10+.49*shock,bodyPitch:.12+.37*shock},1,
+    [mark[0]+.34,mark[1]+1.27-.44*tap,mark[2]-.14],.85*(1-shock));
+  const hand=grip(mark,yaw,pose);
+  const drop=t>3.30?between(hand,[.35,-3.57,-1.34],ease(t,3.30,4.52)):hand;
+  return <>
+    <group key="ledge" position={[-.39+.19*breakaway,-.115-2.74*breakaway,-.31-.67*breakaway]} rotation={[.72*breakaway,0,-.31*breakaway]}>
+      <Block size={[1.09,.25,.64]} color="#829399" />
+      <Block position={[.08,.013,-.324]} size={[.24,.034,.013]} color="#405663" />
+    </group>
+    <ServerPlayer key="finn" role="friendC" face={t>2.08?'wow':'calm'} shirtColor="#e6ac54" position={mark} rotationY={yaw} pose={pose}
+      plantFeet breath={0} weightShift={0} lookAt={[.09,-1.30,-.81]} />
+    <group key="lost-pick" position={drop}><Pickaxe position={[0,-.17,0]} scale={.78} rotation={[-.23+fall*1.3,-.3,-.39+fall*2.52]} /></group>
+  </>;
+}
+export const lostTool: Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'3.quit',zone:'shaft',look:'lantern-night',
+  targetTo:[-.24,-2.13,-.80],fov:64,ease:'outCubic',subjects:[{...lead('finn'),center:[0,1.06,0],size:[.71,1.18,.60]}],stage:t=>shaftBreak(t+ledgeClock)};
 
 // Only split sentences whose second clause has a new picture: accusation,
 // evidence, memory, empty chest, repair. No changes to the voice clock.
 export function paceMira(shot:StoryShot, duration:number):StoryShot[] {
   if(shot.cut!==undefined) return [shot];
   const inserts: Record<string,{at:number, changes:Omit<Partial<StoryShot>,'cue'|'cut'|'stage'> & {note:string}}>={
-    '3.brother':{at:1.87,changes:{from:[2.22,3.11,-.28],to:[1.92,2.93,-.22],target:[-.19,.38,.35],targetTo:[-.12,.32,.29],fov:57,subjects:[{...lead('finn'),center:[0,.29,0],size:[.62,.60,.55]}],stillReason:'camera-reveal',note:'Cut down to the shaft edge as a block chip falls and Finn loses his footing.'}},
+    '3.brother':{at:1.87,changes:{from:[2.22,3.11,-.28],to:[1.92,2.93,-.22],target:[-.26,.41,-.20],targetTo:[-.28,-.05,-.42],fov:62,subjects:[{...lead('finn'),center:[0,.30,0],size:[.58,.60,.54]}],stillReason:'camera-reveal',note:'Cut down to the shaft edge as a block chip falls and Finn loses his footing.'}},
     '4.promise':{at:1.64,changes:{from:[-1.26,2.05,4.18],to:[-1.02,1.90,3.95],target:[-.48,1.03,.41],targetTo:[-.48,1.03,.41],fov:56,subjects:[{...lead('mira'),center:[0,1.17,0],size:[.73,.98,.58]}],stillReason:'camera-reveal',note:'Cut to Mira spotting the line of trail chests and deciding what she can do.'}},
     '2.accuse':{at:2.27,changes:{from:[1.94,2.07,5.47],to:[1.51,1.87,4.98],target:[.92,1.02,.40],targetTo:[.92,.98,.42],fov:58,subjects:[lead('gus')],note:'Cut to Gus and the store chest when the accusation appears in chat.'}},
     '2.two':{at:1.42,changes:{from:[-1.25,2.74,2.28],to:[-.98,2.50,2.08],target:[.10,.52,.24],fov:55,subjects:[tray],stillReason:'camera-reveal',note:'Two iron heads prove what Mira has been doing. A chest insert, not another wide conversation.'}},
     '5.empty':{at:1.04,changes:{from:[1.08,2.83,2.64],to:[.77,2.46,2.31],target:[.05,.45,.18],fov:52,subjects:[tray],stillReason:'camera-reveal',look:'lantern-night',note:'Cut down into the empty chest where an iron head should be.'}},
+    '6.bench':{at:1.08,changes:{from:[.93,2.60,-2.44],to:[.74,2.41,-2.26],target:[-.04,.69,.21],targetTo:[-.04,.52,.15],fov:60,subjects:[benchBlock],note:'Cut down to the Owner’s hands as the bench settles square on the path.'}},
     '6.lights':{at:1.40,changes:{from:[1.45,2.16,3.05],to:[.91,1.98,2.84],target:[.06,.70,.06],fov:58,stillReason:'camera-reveal',subjects:[{key:'fix',center:[0,.62,0],size:[1.01,1.25,1.13]}],look:'overworld-golden',note:'Move to the new warm torch as the tool trail starts to look safe again.'}},
   };
   const split=inserts[shot.cue];
@@ -213,21 +220,8 @@ export function paceMira(shot:StoryShot, duration:number):StoryShot[] {
 }
 
 const finnShirt='#e6ac54';
-const shaftMark:Vec3=[-.45,0,.78];
 export const beforeSlip:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'3.brother',zone:'shaft',look:'lantern-night',
-  fov:51,subjects:[lead('finn')],
-  stage:t=>{
-    const tap=ease(t,.66,1.10)*(1-ease(t,1.33,1.62));
-    const slip=ease(t,1.96,2.42);
-    const yaw=2.03;
-    const base=blendPose(blendPose(getPose('idle',0),getPose('crouch',0),.14+.27*tap),getPose('scared',0),.7*slip);
-    const pose=aimHand(shaftMark,yaw,base,1,between([-.07,1.40,.56],[.14,.68,.49],tap),.75);
-    return <>
-      <ServerPlayer key="finn" role="friendC" face={t>1.96?'wow':'calm'} shirtColor={finnShirt} position={shaftMark} rotationY={yaw} pose={pose} plantFeet breath={0} weightShift={0} lookAt={[.14,.54,.34]} />
-      {Tool({at:grip(shaftMark,yaw,pose)})}
-      <Block key="edge-chip" position={[.04,-.12-.65*slip,-.09-.70*slip]} size={[.43,.25,.21]} color="#82949b" />
-    </>;
-  }};
+  fov:55,subjects:[lead('finn')],stage:shaftBreak};
 
 // The only warm highlight in this junction is the torch beyond the chest.
 // Keep the same chest position in the approach and the top-down reveal.
@@ -238,7 +232,8 @@ const searchStart:Vec3=[1.18,0,1.95];
 const spareBox=(open:number)=><group key="chest" position={spareChest}><LoadChest position={[0,0,0]} open={open} sideGrip /></group>;
 export const followTorch:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'3.need',zone:'waypoint',look:'lantern-night',targetTo:[.45,.88,.29],fov:64,subjects:[lead('finn'),tray],stage:t=>{
     const w=moveBetween(searchStart,searchMark,t,.13,1.51);
-    const yaw=w.rotationY+(4.38-w.rotationY)*ease(t,1.12,1.54);
+    const turn=4.38-w.rotationY;
+    const yaw=w.rotationY+Math.atan2(Math.sin(turn),Math.cos(turn))*ease(t,1.28,1.78);
     return <>{spareBox(.05)}<ServerPlayer key="finn" role="friendC" shirtColor={finnShirt} position={w.position} rotationY={yaw}
       pose={travelPose(w,t,.13,1.51)} animation={w.moving?'walk':'idle'} animDistance={w.animDistance} plantFeet breath={0} weightShift={0} lookAt={[.20,1.44,-1.15]} /></>;
   }};
@@ -289,3 +284,28 @@ export const finnHolds:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'7.twoBa
 export const nextPlayer:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'7.putAway',zone:'trail',look:'overworld-day',
   fov:68,subjects:[...visiblePair,lead('finn'),{...lead('next'),active:[.16,2.24]}],
   stage:t=>holdForNext(t+1.90)};
+
+const benchBlock:ShotSubject={key:'bench',center:[0,.42,0],size:[1.02,.88,.84]};
+const installMark:Vec3=[.09,0,.93];
+function install(t:number) {
+  const y=.02+.57*(1-ease(t,1.18,1.83));
+  const bench:Vec3=[0,y,.06];
+  const crouch=ease(t,1.14,1.82)*(1-ease(t,1.88,2.44));
+  const reach=ease(t,.07,.27)*(1-ease(t,.70,1.05));
+  const sign:Vec3=[-.64-.37*ease(t,.49,1.03),.81-.72*ease(t,.51,1.01),.43+.22*ease(t,.46,.92)];
+  const walk=moveBetween([.49,0,1.34],installMark,t,-.06,.42);
+  const yaw=walk.moving?walk.rotationY:-2.89;
+  const base=blendPose(travelPose(walk,t,-.06,.42),trayKneel(),crouch*.77);
+  const left=aimHand(walk.position,yaw,base,-1,t<1.08?sign:[.35,y+.55,.36],t<1.08?reach:1-ease(t,1.85,2.14));
+  const pose=aimHand(walk.position,yaw,left,1,[-.35,y+.55,.36],t<1.08?0:1-ease(t,1.85,2.14));
+  return <>
+    <ServerPlayer key="owner" role="owner" shirtColor="#4156ad" position={walk.position} rotationY={yaw} pose={pose} animation={walk.moving?'walk':'idle'} animDistance={walk.animDistance}
+      plantFeet breath={0} weightShift={0} lookAt={t<1.08?sign:[0,.86,.06]} />
+    <group key="board" position={sign} rotation={[-1.48*ease(t,.65,1.01),0,.30*ease(t,.25,.76)]}>
+      <Block size={[.91,.27,.08]} color="#684723" /><PixelText position={[0,0,.047]} maxWidth={.83} height={.13} text="STAFF ONLY" />
+    </group>
+    {t>=1.08&&<group key="bench" position={bench}><CraftingStation /></group>}
+  </>;
+}
+export const placeBench:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'6.bench',zone:'trail',look:'overworld-golden',fov:58,
+  subjects:[{key:'board',center:[0,0,0],size:[.92,.29,.12]},{...lead('owner'),center:[0,1.10,0],size:[.71,1.06,.52]}],stage:install};

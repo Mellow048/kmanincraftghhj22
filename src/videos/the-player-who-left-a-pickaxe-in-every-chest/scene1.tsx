@@ -1,7 +1,7 @@
 import { storyScene, type StoryShot } from '../../engine';
 import { timing } from './kit';
 import { setShot } from './stage';
-import { beforeSlip, finnHolds, finnReturns, followTorch, lostTool, makesItOut, nextPlayer, openingRetakes, paceMira, payoffRetakes, punchInOpen, spareReveal } from './remaster';
+import { beforeSlip, finnHolds, finnReturns, followTorch, lostTool, makesItOut, nextPlayer, openingRetakes, paceMira, payoffRetakes, placeBench, punchInOpen, spareReveal } from './remaster';
 
 const PICTURE_CAM = (id:string) => setShot(id, timing.cues.findIndex(cue => cue.id === id));
 // Explicit cue order keeps the script-to-camera contract reviewable.
@@ -66,13 +66,13 @@ export const scene1 = storyScene(timing, {
     { ...beforeSlip, cue: "3.brother",
       from:[2.98,1.94,-.96],
       to:[2.75,1.78,-.77],
-      target:[-.18,.84,.64],
+      target:[-.30,.72,-.20],
       note: "Cut straight into the mine. Finn tests the ore at the shaft lip; a chip drops past him.", stage: beforeSlip.stage },
     { ...lostTool, cue: "3.quit",
-      from:[3.98,1.66,-.81],
-      to:[3.68,.73,-.92],
-      target:[.03,.74,.88],
-      note: "Finn reaches the lip. His boot slips and the iron pick falls away before the respawn.", stage: lostTool.stage },
+      from:[3.78,1.45,-.98],
+      to:[3.70,-.48,-1.15],
+      target:[-.29,.05,-.50],
+      note: "Match the real collapse from the shaft side: Finn is already tipping, and the iron pick is knocked loose in the fall.", stage: lostTool.stage },
     { ...followTorch, cue: "3.need",
       from:[1.32,1.86,4.68],
       to:[1.24,1.72,4.13],
@@ -125,10 +125,13 @@ export const scene1 = storyScene(timing, {
       stage: PICTURE_CAM("6.owner").stage,
     },
     {
+      ...placeBench,
       cue: "6.bench",
-      ...PICTURE_CAM("6.bench"),
-      note: "The old sign comes down as the crafting station lands at the entrance.",
-      stage: PICTURE_CAM("6.bench").stage,
+      from:[-3.94,2.18,3.47],
+      to:[-3.68,1.98,3.22],
+      target:[-.10,1.01,.91],
+      note: "From behind the Owner, see him take the old sign down by hand; cut to the bench coming to rest on the path.",
+      stage: placeBench.stage,
     },
     {
       cue: "6.iron",
