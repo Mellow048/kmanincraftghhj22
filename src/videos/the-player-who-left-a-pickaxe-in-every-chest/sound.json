@@ -17,6 +17,18 @@
         "why": "Keep the melody through the accusation."
       },
       {
+        "from": "2.hands",
+        "mood": "curious",
+        "gain": -2.4,
+        "why": "Make room for the briefly softer words over the empty-hands proof."
+      },
+      {
+        "from": "2.two",
+        "mood": "curious",
+        "gain": -0.3,
+        "why": "Restore the score as the chest opens."
+      },
+      {
         "from": "3.brother",
         "mood": "sad",
         "track": "Topics/ServerLore/up_sad.m4a",
@@ -76,19 +88,22 @@
       "cue": "1.leave",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 2.6
     },
     {
       "cue": "1.trail",
       "p": 0.49,
       "sfx": "step_grass",
-      "gain": -12
+      "gain": -12,
+      "trim": 0.7
     },
     {
       "cue": "1.last",
       "p": 0.49,
       "sfx": "step_grass",
-      "gain": -12
+      "gain": -12,
+      "trim": 1.4
     },
     {
       "cue": "1.question",
@@ -106,7 +121,8 @@
       "cue": "2.accuse",
       "p": 0.49,
       "sfx": "pop",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 1.5
     },
     {
       "cue": "2.two",
@@ -148,7 +164,8 @@
       "cue": "4.desk",
       "p": 0.49,
       "sfx": "paper",
-      "gain": -12
+      "gain": -12,
+      "trim": 4.4
     },
     {
       "cue": "4.drawing",
@@ -166,7 +183,8 @@
       "cue": "4.promise",
       "p": 0.49,
       "sfx": "paper",
-      "gain": -12
+      "gain": -12,
+      "trim": 1.8
     },
     {
       "cue": "5.empty",
@@ -178,7 +196,8 @@
       "cue": "5.notice",
       "p": 0.49,
       "sfx": "scrape",
-      "gain": -12
+      "gain": -12,
+      "trim": 3.2
     },
     {
       "cue": "5.broke",
@@ -202,19 +221,22 @@
       "cue": "6.owner",
       "p": 0.49,
       "sfx": "step_grass",
-      "gain": -12
+      "gain": -12,
+      "trim": 2.8
     },
     {
       "cue": "6.bench",
       "p": 0.49,
       "sfx": "place",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 3.9
     },
     {
       "cue": "6.iron",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 1.5
     },
     {
       "cue": "6.lights",
@@ -226,7 +248,8 @@
       "cue": "6.sign",
       "p": 0.49,
       "sfx": "place",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 1.2
     },
     {
       "cue": "6.share",
@@ -262,7 +285,8 @@
       "cue": "7.twoBack",
       "p": 0.49,
       "sfx": "paper",
-      "gain": -12
+      "gain": -12,
+      "trim": 1.1
     },
     {
       "cue": "7.putAway",
@@ -274,7 +298,8 @@
       "cue": "7.subscribe",
       "p": 0.49,
       "sfx": "chime",
-      "gain": -12
+      "gain": -12,
+      "trim": 1.7
     },
     {
       "cue": "1.leave",
@@ -286,13 +311,15 @@
       "cue": "1.last",
       "p": 0.7,
       "sfx": "step_grass",
-      "gain": -12
+      "gain": -12,
+      "trim": 5.6
     },
     {
       "cue": "1.trail",
       "p": 0.75,
       "sfx": "step_grass",
-      "gain": -12
+      "gain": -12,
+      "trim": 5.4
     },
     {
       "cue": "2.shortage",
@@ -310,21 +337,25 @@
       "cue": "5.spare",
       "p": 0.77,
       "sfx": "step_stone",
-      "gain": -12
+      "gain": -12,
+      "trim": 2.8
     },
     {
       "cue": "5.guide",
-      "p": 0.8,
+      "p": 0.919,
       "sfx": "step_stone",
       "gain": -12,
       "repeat": 2,
-      "every": 0.19
+      "every": 0.12,
+      "trim": 1.9,
+      "why": "Two last steps land after the spoken line before the Owner cut."
     },
     {
       "cue": "6.owner",
       "p": 0.7,
       "sfx": "pop",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 1.3
     },
     {
       "cue": "7.race",
@@ -336,7 +367,8 @@
       "cue": "7.take",
       "p": 0.8,
       "sfx": "clank",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 0.8
     },
     {
       "cue": "1.trail",
@@ -354,7 +386,8 @@
       "cue": "1.last",
       "sfx": "step_grass",
       "p": 0.22,
-      "gain": -9.8
+      "gain": -9.8,
+      "trim": 4.4
     },
     {
       "cue": "1.last",
@@ -378,19 +411,22 @@
       "cue": "3.quit",
       "sfx": "scrape",
       "p": 0.22,
-      "gain": -9.8
+      "gain": -9.8,
+      "trim": 3.1
     },
     {
       "cue": "3.quit",
       "sfx": "scrape",
       "p": 0.35,
-      "gain": -9.8
+      "gain": -9.8,
+      "trim": 1.5
     },
     {
       "cue": "3.lost",
       "sfx": "step_stone",
       "p": 0.22,
-      "gain": -9.8
+      "gain": -9.8,
+      "trim": 1.9
     },
     {
       "cue": "3.lost",
@@ -414,7 +450,8 @@
       "cue": "5.guide",
       "sfx": "step_stone",
       "p": 0.22,
-      "gain": -9.8
+      "gain": -9.8,
+      "trim": 1.7
     },
     {
       "cue": "5.guide",
@@ -432,7 +469,8 @@
       "cue": "6.owner",
       "sfx": "step_grass",
       "p": 0.35,
-      "gain": -9.8
+      "gain": -9.8,
+      "trim": 4.0
     },
     {
       "cue": "7.race",
@@ -444,7 +482,8 @@
       "cue": "7.race",
       "sfx": "step_grass",
       "p": 0.35,
-      "gain": -9.8
+      "gain": -9.8,
+      "trim": 0.9
     },
     {
       "cue": "7.putAway",
@@ -462,13 +501,15 @@
       "cue": "1.leave",
       "sfx": "clank",
       "p": 0.74,
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 3.9
     },
     {
       "cue": "6.bench",
       "sfx": "place",
       "p": 0.78,
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 4.6
     },
     {
       "cue": "6.lights",
@@ -480,7 +521,17 @@
       "cue": "7.take",
       "sfx": "clank",
       "p": 0.24,
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 2.0
+    },
+    {
+      "cue": "2.accuse",
+      "word": "tools",
+      "at": 0.44,
+      "sfx": "pop",
+      "gain": -11,
+      "why": "Chat message completes",
+      "trim": 5.1
     }
   ]
 }
