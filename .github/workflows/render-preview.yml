@@ -67,13 +67,30 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out
+          public_args=()
+          if [ "$COMPOSITION" = "chickens-had-the-keys" ]; then
+            mkdir -p out/pilot-public/audio
+            cp -R public/audio/chickens-had-the-keys out/pilot-public/audio/
+            public_args+=(--public-dir=out/pilot-public)
+          fi
           npx remotion render src/index.ts "$COMPOSITION" "out/${COMPOSITION}-preview.mp4" \
-            --frames="$FRAMES" --scale="$SCALE" \
+            --frames="$FRAMES" --scale="$SCALE" "${public_args[@]}" \
             --codec=h264 --crf=18 --concurrency="$CONCURRENCY" --gl=swangle --timeout=240000 \
             2>&1 | tail -40
           ls -la "out/${COMPOSITION}-preview.mp4"
           npx remotion ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,nb_read_packets -of default=noprint_wrappers=1 "out/${COMPOSITION}-preview.mp4"
-          ffmpeg -hide_banner -loglevel error -y -i "out/${COMPOSITION}-preview.mp4" \
+      - name: Make contact sheet
+        continue-on-error: true # A missing diagnostic image must not discard the rendered MP4.
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          if command -v ffmpeg >/dev/null; then
+            ffmpeg_bin=$(command -v ffmpeg)
+          else
+            python3 -m pip install --target "$RUNNER_TEMP/preview-tools" imageio-ffmpeg
+            ffmpeg_bin=$(PYTHONPATH="$RUNNER_TEMP/preview-tools" python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')
+          fi
+          "$ffmpeg_bin" -hide_banner -loglevel error -y -i "out/${COMPOSITION}-preview.mp4" \
             -vf "fps=1:start_time=0,scale=144:256,tile=4x3:padding=4:margin=4" \
             -frames:v 1 -update 1 "out/${COMPOSITION}-contact.jpg"
 
