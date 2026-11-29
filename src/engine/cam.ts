@@ -76,9 +76,9 @@ export const cam = {
     facing?: number;
     /** Height above actor's feet to aim at. Default 1.25 (chest/face). */
     height?: number;
-    /** Start distance in metres. Default 4.6 (20k-hit sweet spot). */
+    /** Start distance in metres. Default 3.6 (intimate 9:16 portrait). */
     dist?: number;
-    /** End distance in metres. Default 3.9. */
+    /** End distance in metres. Default dist - 0.7. */
     to?: number;
     /** Degrees off the actor's front nose axis (3/4 angle). Default 18. */
     side?: number;
@@ -89,8 +89,8 @@ export const cam = {
   }): Move {
     const on: Vec3 = [o.actor[0], round(o.actor[1] + (o.height ?? 1.25)), o.actor[2]];
     const yaw = round(((o.facing ?? 0) / RAD) + (o.side ?? 18));
-    const dist = Math.max(5.4, o.dist ?? 6.6);
-    const to = o.to ?? round(Math.max(4.4, dist - 1.0));
+    const dist = Math.max(2.2, o.dist ?? 3.6);
+    const to = o.to ?? round(Math.max(1.9, dist - 0.7));
     return cam.push({
       on,
       dist,
@@ -129,9 +129,9 @@ export const cam = {
       round((o.a[2] + o.b[2]) / 2),
     ];
     const sep = Math.hypot(o.b[0] - o.a[0], o.b[2] - o.a[2]);
-    const minSafe = Math.max(4.4, cam.fitWidth(sep + 1.15, fov, 0.84));
-    const dist = Math.max(minSafe, o.dist ?? round(minSafe + 0.6));
-    const to = Math.max(minSafe * 0.9, o.to ?? round(dist - 0.7));
+    const minSafe = Math.max(2.9, cam.fitWidth(sep + 0.85, fov, 0.88));
+    const dist = Math.max(minSafe, o.dist ?? round(minSafe + 0.45));
+    const to = Math.max(minSafe * 0.88, o.to ?? round(dist - 0.65));
     const baseYaw =
       o.facing !== undefined
         ? o.facing / RAD
@@ -343,7 +343,7 @@ export const cam = {
     const ux = dx / len;
     const uz = dz / len;
     const side = o.side ?? 1;
-    const sd = Math.max(5.2, o.sideDist ?? 6.4);
+    const sd = Math.max(2.8, o.sideDist ?? 4.4);
     const lead = o.lead ?? 1.8;
     const h = o.height ?? 1.65;
     const px = -uz * sd * side + ux * lead;
@@ -353,7 +353,7 @@ export const cam = {
       to: [round(o.to[0] + px), round(o.to[1] + h), round(o.to[2] + pz)],
       target: [round(o.from[0]), round(o.from[1] + 1.25), round(o.from[2])],
       targetTo: [round(o.to[0]), round(o.to[1] + 1.25), round(o.to[2])],
-      fov: Math.max(44, o.fov ?? 48),
+      fov: o.fov ?? 42,
       ease: o.ease ?? "inOutSine",
     };
   },
@@ -372,17 +372,17 @@ export const cam = {
     fov?: number;
     ease?: Shot["ease"];
   }): Move {
-    const dist = Math.max(5.2, o.dist ?? 6.8);
+    const dist = Math.max(2.4, o.dist ?? 4.2);
     const fromYaw = o.fromYaw ?? -18;
     const toYaw = o.toYaw ?? 16;
     return cam.orbit({
       on: o.on,
       dist,
-      distTo: o.distTo ?? round(Math.max(4.8, dist - 0.8)),
+      distTo: o.distTo ?? round(Math.max(2.0, dist - 0.7)),
       yaw: fromYaw,
       yawTo: toYaw,
       pitch: o.pitch ?? 8,
-      fov: Math.max(44, o.fov ?? 48),
+      fov: o.fov ?? 42,
       ease: o.ease ?? "inOutSine",
     });
   },
@@ -397,11 +397,11 @@ export const cam = {
     fov?: number;
     ease?: Shot["ease"];
   }): Move {
-    const dist = Math.max(5.4, o.dist ?? 6.6);
+    const dist = Math.max(2.8, o.dist ?? 4.4);
     return cam.orbit({
       on: [o.on[0], round(o.on[1] + 1.5), o.on[2]],
       dist,
-      distTo: round(Math.max(4.6, dist - 1.1)),
+      distTo: round(Math.max(2.3, dist - 0.9)),
       yaw: o.yaw ?? -12,
       yawTo: (o.yaw ?? -12) + 14,
       pitch: -12,

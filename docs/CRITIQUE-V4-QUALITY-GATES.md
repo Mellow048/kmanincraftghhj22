@@ -25,12 +25,13 @@
 ---
 
 ## 3. 9:16 Camera Framing, Unclipped Text & Active Camera Movement
-- **STOP over-zooming!** In 9:16 vertical video (`fov: 44`), horizontal FOV is only ~24°. At `dist: 4.4`, the entire screen width is under 1.9m—so signs, `BarChart`, `FloatingNumber`, and `ChatToast` get chopped off the left/right edges.
-- **9:16 Safe Camera Distances:**
-  - Solo front shot (`cam.front`): **`dist: 6.0–6.8`**, `to: dist - 1.0`
-  - Two-shot (`cam.twoShot`): **`dist: 6.6–7.8`**, `to: dist - 1.1`
-  - Wide / crowd / street / chart (`cam.push` / `cam.truck` / `cam.orbit`): **`dist: 6.8–9.0`**
-- **NO lazy static cameras:** Every shot must have noticeable, purposeful camera travel—side-trucks tracking walking characters, orbits around props/statues, low-angle tilts up at tall threats, or dynamic push-ins.
+- **Distance follows the subject.** Faces and reactions need close-ups; only wide subjects need wide lenses. Pushing every shot out to 6–9 m shrinks actors to ~30% of frame height and turns the film into a slide deck.
+- **9:16 Subject-Matched Camera Distances:**
+  - Intimate face / reaction shot (`cam.front` / `cam.push`): **`dist: 2.2–3.5`**, `to: dist - 0.5..0.7`, `fov: 36–42`
+  - Two-shot & dialogue (`cam.twoShot` / `cam.ots`): **`dist: 3.0–4.8`**
+  - Wide establishing / crowd / street (`cam.push` / `cam.truck` / `cam.orbit`): **`dist: 5.5–12.0`**
+- **Wide subjects stay wide:** signs, `BarChart`, `FloatingNumber`, `ChatToast`, and multi-prop frames still need room — in 9:16 (`fov: 44`) horizontal FOV is only ~24°, so give text-bearing shots `dist >= 5.5` (or use `cam.fitWidth`) so nothing clips off the left/right edges. Close-ups are for faces, never for text.
+- **NO lazy static cameras:** Every shot must have noticeable, purposeful camera travel—side-trucks tracking walking characters, orbits around props/statues, low-angle tilts up at tall threats, or dynamic push-ins. A subtle `0.4–0.7m` push on an acted close-up counts as purposeful travel; only a fully dead tripod (<0.25 m travel AND <2.5° pan) is flagged.
 - **3D Text Safety:** Keep `FloatingNumber` short (`<= 8` chars, `height <= 0.52`) and `ChatToast` concise (`<= 24` chars, auto-clamped width) so zero letters ever clip off the phone screen.
 
 ---

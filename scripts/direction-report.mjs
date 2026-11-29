@@ -32,12 +32,16 @@ const GAITS = new Set(['walk', 'run', 'creep', 'stagger']);
 const PRIMITIVES = new Set(['Block', 'Vox', 'Water', 'Glow', 'LightPool', 'Dust', 'FogCard', 'GodRay', 'ContactShadow', 'group', 'mesh', 'Fragment', 'component']);
 const WORLD_LEAF = new Set([
   'Block', 'Vox', 'Water', 'Glow', 'LightPool', 'Dust', 'FogCard', 'GodRay', 'ContactShadow',
-  'Tree', 'Torch', 'Clouds', 'Hut', 'Room', 'LampPost', 'Lantern', 'LanternLine',
-  'Bell', 'Well', 'Fence', 'Stall', 'Furnace', 'CellarGate', 'ChalkWall', 'BedBox',
-  'Boat', 'SnowTrail', 'Plinth', 'RoyalCarpet', 'LavaSurface', 'MushroomRow',
+  'Tree', 'Torch', 'Clouds', 'LampPost', 'Lantern', 'LanternLine',
+  'Bell', 'Fence', 'Plinth', 'RoyalCarpet', 'LavaSurface', 'MushroomRow',
   'GlowstoneCluster', 'SoupCauldron', 'RuinedDoor', 'Hero', 'Mum', 'Dad', 'Baker',
   'Villager', 'IronGolem', 'SnowGolem', 'CitizenLead', 'EliteLead', 'ExplainerCrowd', 'MinecraftAvatar',
 ]);
+// Geometry components whose internals (Vox/Block walls) now EXPAND with accumulated
+// offsets: Hut, Room, Well, Stall, Furnace, CellarGate, BedBox, ChalkWall, ShopStand,
+// DeskSetup, BlueRoofCottage, PlainsVillageMap, VillageStreet, MuddyPigPen, SchoolCampusMap...
+// Rotated subtrees are skipped by the visitor (axis-aligned boxes would lie about the
+// geometry), and actor components above stay leaves so body parts never become "walls".
 
 function lens(s, end = false) {
   if (s.focalLength == null) return (end ? s.fovTo ?? s.fov : s.fov) ?? 38;
@@ -153,25 +157,28 @@ function expandWorld(World) {
       };
     }
     for (const s of slots) s.H = mockH;
-    const visit = (node, offset = [0, 0, 0], zone = null, companions = []) => {
+    const visit = (node, offset = [0, 0, 0], zone = null, companions = [], rotated = false) => {
       if (!node || typeof node !== 'object') return;
       if (Array.isArray(node)) { for (const c of node) visit(c, offset, zone, companions); return; }
       if (!node.$$typeof || !node.props) return;
       const name = elemName(node);
       const p = node.props;
       if (name === 'Zone' && typeof p.name === 'string') {
-        visit(p.children, offset, p.name, Array.isArray(p.with) ? p.with : []);
+        visit(p.children, offset, p.name, Array.isArray(p.with) ? p.with : [], rotated);
         return;
       }
-      if (typeof node.type === 'function' && !WORLD_LEAF.has(name)) {
+      const hasRotation = (Array.isArray(p.rotation) && p.rotation.some((n) => Math.abs(n) > 1e-6))
+        || (typeof p.turn === 'number' && Math.abs(p.turn) > 1e-6)
+        || (typeof p.rotationY === 'number' && Math.abs(p.rotationY) > 1e-6);
+      if (typeof node.type === 'function' && !WORLD_LEAF.has(name) && !hasRotation) {
         let rendered = null;
         try { rendered = node.type(p); } catch { rendered = null; }
-        if (rendered) { visit(rendered, offset, zone, companions); return; }
+        if (rendered) { visit(rendered, offset, zone, companions, rotated); return; }
       }
       const nextOffset = name === 'group' && isVec3(p.position) ? vecAdd(offset, p.position) : offset;
       const pos = isVec3(p.position) ? vecAdd(p.position, offset) : null;
-      if (pos || name === 'SnowTrail') items.push({ name, pos, offset, props: p, zone, with: companions });
-      if (p.children) visit(p.children, nextOffset, zone, companions);
+      if ((pos || name === 'SnowTrail') && !rotated) items.push({ name, pos, offset, props: p, zone, with: companions });
+      if (p.children) visit(p.children, nextOffset, zone, companions, rotated || hasRotation);
     };
     let rootTree = null;
     try { rootTree = World({}); } catch { rootTree = null; }
@@ -353,7 +360,7 @@ function narration(film, timing, topic, script, covered, frames, r, replayLegacy
 export function directionReport(film, timing, topic, script, { replayLegacy = false } = {}) {
   const r = { shots: 0, sampled: 0, changing: 0, errors: [], unfinished: [], review: [] };
   const { fps } = film, covered = [];
-  let prior, alike = 0, quiet = 0, frame = 0, orbitShots = 0, lazyCamShots = 0, nonLockedShots = 0, locomotionShots = 0, prevZone = null, prevYawDeg = null, sameAxisStreak = 0, maxSameAxisStreak = 0;
+  let prior, alike = 0, quiet = 0, frame = 0, orbitShots = 0, lazyCamShots = 0, nonLockedShots = 0, locomotionShots = 0, cheerCount = 0, waveCount = 0, pointCount = 0, prevZone = null, prevYawDeg = null, sameAxisStreak = 0, maxSameAxisStreak = 0;
   const yawBins = new Map();
   const isModern = timing?.wordTiming !== undefined || film.captions?.motion === 'on-beat';
   const bucket = isModern ? r.unfinished : r.review;
@@ -398,7 +405,7 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
         if (dYaw > 180) dYaw = 360 - dYaw;
         if (!s.locked) {
           nonLockedShots++;
-          if (eyeTravel < 1.0 && dYaw < 8) lazyCamShots++;
+          if (eyeTravel < 0.25 && dYaw < 2.5) lazyCamShots++;
         }
         const yawBin = Math.round(((yaw0 + 360) % 360) / 30) % 12;
         yawBins.set(yawBin, (yawBins.get(yawBin) ?? 0) + 1);
@@ -412,10 +419,7 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
         }
         prevZone = s.zone;
         prevYawDeg = yaw0;
-        const stageSrc = typeof s.stage === "function" ? s.stage.toString() : "";
-        if (/animDistance|animation:\s*["'](?:walk|run)["']/.test(stageSrc)) locomotionShots++;
       }
-      let shotHasLocomotion = false;
       // Same threshold as pickShot: the earliest output frame that actually selects it.
       const first = Math.max(0, Math.ceil((s.at - 1e-6) * fps));
       const next = scene.shots[i + 1];
@@ -474,6 +478,10 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       }
 
       // Stationary / post-stop / uncoupled / sideways walk / standing-slide detection across the 5 sampled stage trees
+      let shotMoved = false;
+      let shotCheer = 0;
+      let shotWave = 0;
+      let shotPoint = 0;
       const actorSamples = sampleNodes.map((n) => {
         const list = [];
         collectActors(n, list);
@@ -486,6 +494,11 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
           const pts = actorSamples.map((list) => list[k]);
           const maxMove = Math.max(0, ...pts.map((pt) => gap(pt.pos, pts[0].pos)));
           const totalHoriz = Math.hypot(pts[pts.length - 1].pos[0] - pts[0].pos[0], pts[pts.length - 1].pos[2] - pts[0].pos[2]);
+          if (totalHoriz >= 0.30 && !shotMoved) { shotMoved = true; locomotionShots++; }
+          const sampleAnims = new Set(pts.map((pt) => pt.props.animation));
+          if (sampleAnims.has('cheer')) shotCheer++;
+          if (sampleAnims.has('wave')) shotWave++;
+          if (sampleAnims.has('point')) shotPoint++;
           const totalVert = Math.max(0, ...pts.map((pt) => Math.abs(pt.pos[1] - pts[0].pos[1])));
           const hasPos = pts.some((pt) => Array.isArray(pt.props.position));
           const hasAlt = pts.some((pt) => pt.props.shift !== undefined || pt.props.at !== undefined || pt.props.positions !== undefined);
@@ -539,7 +552,6 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
           // Anti-sidewalk / anti-moonwalk & anti-standing-slide checks
           if (isModern && totalHoriz >= 0.18 && totalVert < 0.25 && (!hasAlt || hasPos)) {
             const activelyWalking = gaitPts.length > 0 || walkSpan > 0.15;
-            if (activelyWalking && totalHoriz >= 0.30) shotHasLocomotion = true;
             if (!activelyWalking) {
               const standingBad = pts.every((pt) => STANDING_POSES.has(pt.props.animation ?? 'idle'));
               if (standingBad) {
@@ -563,9 +575,6 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
               }
             }
           }
-        }
-        if (shotHasLocomotion && !(typeof s.stage === "function" && /animDistance|animation:\s*["'](?:walk|run)["']/.test(s.stage.toString()))) {
-          locomotionShots++;
         }
       }
 
@@ -683,9 +692,6 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
             }
           }
         }
-        if (shotHasLocomotion && !(typeof s.stage === "function" && /animDistance|animation:\s*["'](?:walk|run)["']/.test(s.stage.toString()))) {
-          locomotionShots++;
-        }
       }
 
       // World vs stage duplicate / coplanar / Boat-vs-Vox / Camera-pillar obstruction checks
@@ -774,23 +780,23 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
             }
           }
         }
-        if (shotHasLocomotion && !(typeof s.stage === "function" && /animDistance|animation:\s*["'](?:walk|run)["']/.test(s.stage.toString()))) {
-          locomotionShots++;
-        }
       }
     }
     frame += duration;
   }
   if (isModern && r.shots >= 10) {
     if (maxSameAxisStreak >= 5) {
-      r.unfinished.push(`Background wall spam: ${maxSameAxisStreak} consecutive shots share the same zone and camera yaw (±22°). Switch camera axis (cam.track, cam.sweep, cam.heroLow, cam.streetOverview, reverse/alley angle, or interior).`);
+      r.unfinished.push(`Shot monotony: ${maxSameAxisStreak} consecutive shots share the same zone and camera axis (±22°). Vary shot scale and angle (intimate 2.2–3.5m push, reverse angle, over-the-shoulder, truck, or cut to an interior/detail).`);
     }
     const maxBinCount = Math.max(0, ...yawBins.values());
     if (maxBinCount / r.shots > 0.72) {
-      r.unfinished.push(`Monotonous single-axis framing: ${Math.round((maxBinCount / r.shots) * 100)}% of shots face the same direction. Use <VillageStreet> and shoot from 4+ distinct camera axes.`);
+      r.unfinished.push(`Monotonous single-axis framing: ${Math.round((maxBinCount / r.shots) * 100)}% of shots face the same direction. Shoot from multiple distinct camera axes and distances instead of repeating one angle.`);
     }
     if (nonLockedShots >= 8 && lazyCamShots / nonLockedShots > 0.35) {
-      r.unfinished.push(`Lazy camera motion: ${lazyCamShots}/${nonLockedShots} shots barely move (<1.0m travel and <8° sweep). Use cam.track(), cam.sweep(), cam.truck(), or cam.heroLow() for active reference-grade camera motion.`);
+      r.unfinished.push(`Dead-tripod camera: ${lazyCamShots}/${nonLockedShots} shots are completely static (<0.25m travel and <2.5° pan). Even a subtle 0.4–0.7m close-up push on an acted beat keeps the frame alive.`);
+    }
+    if (cheerCount > 4 || waveCount > 4 || pointCount > 4) {
+      r.unfinished.push(`Pose spam: cheer=${cheerCount}, wave=${waveCount}, point=${pointCount} (cap ≤3–4 each). Replace repeated static poses with motivated verbs (walk, run, hold, reach, talk, guard, scared, cower, shrug, leanOver).`);
     }
     if (r.shots >= 12 && locomotionShots / r.shots < 0.2) {
       r.unfinished.push(`Stiff/static staging: only ${locomotionShots}/${r.shots} shots show real A->B actor locomotion (walk/run with animDistance). Show characters physically moving between locations instead of waving on one spot.`);

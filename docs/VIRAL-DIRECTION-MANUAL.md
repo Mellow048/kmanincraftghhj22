@@ -58,7 +58,9 @@ Check every `<Hut />`, `<Mansion />`, and `<Vox />` volume before choosing coord
 - **Standing acting stays PLANTED:** Characters talking, shrugging, crying, waving, leaning, or pointing keep fixed feet `[x, y, z]` and act with `animation` (`talk`, `wave`, `shrug`, `cower`, `lean`, `lookAround`, `cheer`), `headPitch`/`headYaw`/`lookAt`, `face`, and props/tears/hearts — NEVER slide their `[x, y, z]` across the floor while standing!
 - **Walking faces direction of travel:** When an actor actually walks or runs (`>= 0.9m` of real ground), `rotationY` MUST align with `atan2(dx, dz)`. Use `walkSegment(a, b, t, start, end, { endYaw })` so feet always point forward during travel and turn toward camera ONLY after coming to a stop.
 
-### Law 3 — CINEMATIC FRAMING (NEVER OVER-ZOOM OR CLIP PROPS)
+### Law 3 — CINEMATIC FRAMING (MIX 2.2–3.4m CLOSE-UPS WITH 5.5–12m WIDES)
+- **Intimate Face / Reaction Shots:** **`dist: 2.2m–3.4m`**, **`fov: 36°–42°`** (fills 60–80% of 9:16 height — never push solo faces back to 6m).
+- **Break the Metronome:** Never repeat the same camera recipe (`cam.sweep`, `cam.front`) 3+ times in a row, cap `cheer`/`wave`/`point` to ≤3 each per film, and use `impacts` + `shake` on action beats.
 Follow the exact proven 9:16 lens grammar of `Monster Village Part 1` (`dist median 4.6m, fov 42°`), `Creeper Parents` (`dist 4.6m, fov 44°`), and `Enderman Parents` (`dist 5.6m, fov 46°`):
 - **Normal 1–2 Person Story Shots:** **`dist: 4.4m–6.4m`**, **`fov: 42°–48°`** so characters are readable head-to-toe AND the environment/background proof fills the frame cleanly!
 - **Establishing / Multi-Desk / Bridge / Crowd Shots:** **`dist: 8.5m–16.0m`**, **`fov: 46°–50°`**.

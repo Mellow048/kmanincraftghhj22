@@ -1024,3 +1024,45 @@ export const Chicken: React.FC<{
     </group>
   );
 };
+
+
+/**
+ * 3D stepped Minecraft Emerald Block Pyramid (matches reference wealth/vault staging).
+ * `layers` defaults to 4 (base 4x4 down to 1x1 peak, total height = layers * blockSize).
+ */
+export const EmeraldPyramid: React.FC<{
+  position?: Vec3;
+  rotationY?: number;
+  layers?: number;
+  blockSize?: number;
+}> = ({ position = [0, 0, 0], rotationY = 0, layers = 4, blockSize = 0.72 }) => {
+  const cubes: Array<{ key: string; pos: Vec3; shade: string }> = [];
+  for (let y = 0; y < layers; y++) {
+    const n = layers - y;
+    const half = (n - 1) / 2;
+    for (let ix = 0; ix < n; ix++) {
+      for (let iz = 0; iz < n; iz++) {
+        // Only emit outer shell cubes for clean performance
+        if (y < layers - 1 && ix > 0 && ix < n - 1 && iz > 0 && iz < n - 1) continue;
+        const shade = (ix + iz + y) % 2 === 0 ? "#24d464" : "#1bb854";
+        cubes.push({
+          key: `${y}_${ix}_${iz}`,
+          pos: [(ix - half) * blockSize, (y + 0.5) * blockSize, (iz - half) * blockSize],
+          shade,
+        });
+      }
+    }
+  }
+  return (
+    <group position={position} rotation-y={rotationY}>
+      {cubes.map((c) => (
+        <group key={c.key} position={c.pos}>
+          <Block size={[blockSize * 0.96, blockSize * 0.96, blockSize * 0.96]} color={c.shade} roughness={0.35} />
+          <Block size={[blockSize * 0.68, blockSize * 0.98, blockSize * 0.68]} color="#4ef287" roughness={0.28} castShadow={false} />
+          <Block size={[blockSize * 0.98, blockSize * 0.68, blockSize * 0.68]} color="#4ef287" roughness={0.28} castShadow={false} />
+          <Block size={[blockSize * 0.68, blockSize * 0.68, blockSize * 0.98]} color="#4ef287" roughness={0.28} castShadow={false} />
+        </group>
+      ))}
+    </group>
+  );
+};

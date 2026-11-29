@@ -499,8 +499,8 @@ export { MinecraftAvatar } from './src/engine/MinecraftAvatar';`,
     scenes: [{
       id: 's1',
       duration: 1.5,
-      shots: [{ cue: '1.a', from: [0, 1.5, 4], to: [0, 1.5, 2], target: [0, 1.2, 2], at: 0, dur: 1.5 }],
-      sampleStage: (_i, t) => createElement(Hero, { ...walkSegment([0, 0, 0], [0, 0, 2], t, 0, 0.6), time: t }),
+      shots: [{ cue: '1.a', from: [0, 1.5, 4], to: [0, 1.5, 2], target: [0, 1.2, 0], at: 0, dur: 1.5 }],
+      sampleStage: (_i, t) => createElement(Hero, { ...walkSegment([1.2, 0, 0], [1.2, 0, 2], t, 0, 0.6), time: t }),
     }],
   });
   assert.deepEqual(cleanWalks.unfinished, []);

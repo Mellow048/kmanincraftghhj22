@@ -27,6 +27,7 @@ export type SolidEntry = SetSolid & { id: string; blocksCamera?: boolean };
 
 export class CollisionWorld {
   private solids = new Map<string, SolidEntry>();
+  private autoSolids = new Map<string, SolidEntry>();
   private actors = new Map<string, ActorBody>();
 
   registerSolid(entry: SolidEntry): void {
@@ -35,6 +36,24 @@ export class CollisionWorld {
 
   unregisterSolid(id: string): void {
     this.solids.delete(id);
+  }
+
+  /**
+   * Per-frame batch of colliders collected from the live scene graph
+   * (every opaque mesh becomes an AABB). Replaces the previous frame's batch.
+   */
+  setAutoSolids(entries: SolidEntry[]): void {
+    this.autoSolids.clear();
+    for (const e of entries) this.autoSolids.set(e.id, e);
+  }
+
+  clearAutoSolids(): void {
+    this.autoSolids.clear();
+  }
+
+  private *eachSolid(): Generator<SolidEntry> {
+    yield* this.solids.values();
+    yield* this.autoSolids.values();
   }
 
   updateActor(body: ActorBody): void {
@@ -87,7 +106,7 @@ export class CollisionWorld {
     }
 
     // 2. Actor-vs-Solid wall/prop soft pushback
-    for (const s of this.solids.values()) {
+    for (const s of this.eachSolid()) {
       const minY = s.position[1] - s.size[1] / 2;
       const maxY = s.position[1] + s.size[1] / 2;
       if (y + height <= minY + 0.05 || y >= maxY - 0.05) continue;
@@ -131,7 +150,7 @@ export class CollisionWorld {
     let bestT = 1.0;
     const pad = 0.16;
 
-    for (const s of this.solids.values()) {
+    for (const s of this.eachSolid()) {
       if (s.blocksCamera === false) continue;
       // Slab intersection of segment [0, 1] with expanded AABB
       let tmin = 0.0;
@@ -186,9 +205,145 @@ export class CollisionWorld {
     const rz = target[2] + dz * finalT;
     return [rx, ry, rz];
   }
+
+  /** True when the straight sightline from `from` to `to` passes through any solid (t within [0.03, 0.97]). */
+  sightlineBlocked(from: Vec3, to: Vec3): boolean {
+    const dx = to[0] - from[0];
+    const dy = to[1] - from[1];
+    const dz = to[2] - from[2];
+    for (const s of this.eachSolid()) {
+      if (s.blocksCamera === false) continue;
+      let tmin = 0.03;
+      let tmax = 0.97;
+      let hit = true;
+      for (let k = 0; k < 3; k++) {
+        const o = from[k];
+        const d = [dx, dy, dz][k];
+        const mn = s.position[k] - s.size[k] / 2;
+        const mx = s.position[k] + s.size[k] / 2;
+        if (Math.abs(d) < 1e-6) {
+          if (o < mn || o > mx) { hit = false; break; }
+        } else {
+          let t1 = (mn - o) / d;
+          let t2 = (mx - o) / d;
+          if (t1 > t2) [t1, t2] = [t2, t1];
+          tmin = Math.max(tmin, t1);
+          tmax = Math.min(tmax, t2);
+          if (tmin > tmax) { hit = false; break; }
+        }
+      }
+      if (hit) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Full camera-resolution ladder (run per frame, pure -> chunk-safe):
+   *  1. Pull-in along the boom toward the subject (keeps 9:16 framing exactly).
+   *  2. If the pull-in floor is still blocked: raise +1.2m / +2.2m over the obstruction.
+   *  3. Then shortest side-arcs (±50°, ±80°) with lookAt locked — subject stays centred.
+   *  4. Never sideways-first, never inside the subject: minimum boom distance is enforced.
+   * Returns the resolved position plus a rescue reason when a fallback rung was used.
+   */
+  resolveCameraLadder(target: Vec3, desired: Vec3, margin = 0.38): { position: Vec3; rescued: string | null } {
+    const pulled = this.resolveCamera(target, desired, margin);
+    if (!this.sightlineBlocked(target, pulled)) {
+      return { position: pulled, rescued: null };
+    }
+    const dx = desired[0] - target[0];
+    const dy = desired[1] - target[1];
+    const dz = desired[2] - target[2];
+    const len = Math.hypot(dx, dy, dz);
+    if (len < 0.4) return { position: pulled, rescued: 'boom-too-short' };
+    const ux = dx / len;
+    const uy = dy / len;
+    const uz = dz / len;
+    const cand: Array<[string, Vec3]> = [];
+    const add = (reason: string, dy2: number, rot: number) => {
+      const cos = Math.cos(rot);
+      const sin = Math.sin(rot);
+      const rx = ux * cos - uz * sin;
+      const rz = ux * sin + uz * cos;
+      const uy2 = Math.min(0.86, uy + dy2 / len);
+      const norm = Math.hypot(rx, uy2, rz) || 1;
+      cand.push([reason, [
+        target[0] + (rx / norm) * len,
+        Math.max(0.35, target[1] + (uy2 / norm) * len),
+        target[2] + (rz / norm) * len,
+      ]]);
+    };
+    add('raised-over', 1.3, 0);
+    add('raised-high', 2.4, 0);
+    add('arc-left-50', 0.15, -0.9);
+    add('arc-right-50', 0.15, 0.9);
+    add('arc-left-80', 0.3, -1.4);
+    add('arc-right-80', 0.3, 1.4);
+    add('raised-peak', 3.2, 0);
+    for (const [reason, pos] of cand) {
+      if (!this.sightlineBlocked(target, pos)) {
+        return { position: [pos[0], Math.max(0.35, pos[1]), pos[2]], rescued: reason };
+      }
+    }
+    return { position: pulled, rescued: 'boxed-in' };
+  }
 }
 
+import { useThree, useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
+
 const CollisionContext = createContext<CollisionWorld | null>(null);
+/**
+ * Collects every opaque mesh in the live scene graph as an axis-aligned collider,
+ * per frame, before the camera runs. Minecraft geometry is all AABBs, so this is
+ * cheap and complete: walls, huts, counters, props — no author registration needed.
+ * Skipped: transparent materials (glow, water, text planes, name tags), sprites,
+ * and any subtree tagged userData.noCollide (living actors).
+ */
+export const SceneColliderCollector: React.FC<{ maxSolids?: number }> = ({ maxSolids = 1200 }) => {
+  const world = useCollisionWorld();
+  const scene = useThree((s) => s.scene);
+  useFrame(() => {
+    if (!world) return;
+    const entries: SolidEntry[] = [];
+    const box = new THREE.Box3();
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    const visit = (obj: THREE.Object3D) => {
+      if (entries.length >= maxSolids) return;
+      if (obj.userData?.noCollide) return;
+      if (!obj.visible) return;
+      if ((obj as THREE.Sprite).isSprite) return;
+      const mesh = obj as THREE.Mesh;
+      if (mesh.isMesh && mesh.geometry) {
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        const transparent = mats.some((m: THREE.Material) => (m as THREE.MeshStandardMaterial).transparent);
+        if (!transparent) {
+          if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+          if (mesh.geometry.boundingBox) {
+            box.copy(mesh.geometry.boundingBox).applyMatrix4(mesh.matrixWorld);
+            box.getSize(size);
+            if (size.x > 0.08 && size.y > 0.05 && size.z > 0.08) {
+              box.getCenter(center);
+              entries.push({
+                id: mesh.uuid,
+                name: mesh.name || 'mesh',
+                position: [center.x, center.y, center.z],
+                size: [size.x, size.y, size.z],
+                blocksCamera: true,
+              });
+            }
+          }
+        }
+      }
+      for (const child of obj.children) visit(child);
+    };
+    scene.updateMatrixWorld(true);
+    visit(scene);
+    world.setAutoSolids(entries);
+  }, -2);
+  return null;
+};
+
 
 export const CollisionProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const world = useMemo(() => new CollisionWorld(), []);

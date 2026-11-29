@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { Camera, pickShot } from "./Camera";
 import { Captions } from "./Captions";
 import { HudOverlay } from "./Hud";
-import { CollisionProvider } from "./collision";
+import { CollisionProvider, SceneColliderCollector } from "./collision";
 import { GlowProvider, Look } from "./Look";
 import { PostFX } from "./shaders";
 import type { FilmConfig, HudFilter, SceneDef, Shot } from "./types";
@@ -148,6 +148,7 @@ const FilmView: React.FC<{ config: FilmConfig }> = ({ config }) => {
           }}
         >
           <CollisionProvider>
+          <SceneColliderCollector />
           <GlowProvider value={config.post?.bloom ?? 1}>
           <ActiveShotContext.Provider value={active}>
             <Look preset={active.shot.look ?? config.look} post={config.post} focus={active.shot.target} />
