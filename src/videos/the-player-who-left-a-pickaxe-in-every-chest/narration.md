@@ -1,4 +1,4 @@
-# The Player Who Left — approved production narration
+# The Player Who Left — in-game rewrite
 
 ```narration
 # clip 01-hook
@@ -14,17 +14,14 @@
 [2.two] Then she opened the chest. There were two pickaxes inside.
 [2.staff] He took the tools back to the store and left a sign: “Staff only.”
 
-# clip 03-home
-[3.brother] At home, Mira’s little brother sat beside her with his hands off the keyboard.
-[3.quit] He’d stopped playing after falling into the mine.
-[3.lost] When he respawned, the tunnels all looked the same.
-[3.need] He needed a pickaxe to get out, but he’d lost his.
+# clip 03-mine
+[3.brother] Mira’s little brother Finn was mining here when the ledge gave way.
+[3.quit] His pickaxe fell straight down the shaft.
+[3.need] He respawned empty-handed and followed a torch.
 
-# clip 04-receipt
-[4.desk] Then he showed Mira what he’d kept on his desk.
-[4.drawing] It was a drawing of a chest, with one iron pickaxe inside.
-[4.stranger] A stranger had left it there for him that day.
-[4.promise] He’d drawn it so he wouldn’t forget to do the same thing for someone else.
+# clip 04-spare
+[4.stranger] Under it was a chest with one iron pickaxe.
+[4.promise] That spare got him out. So Mira started leaving more.
 
 # clip 05-empty
 [5.empty] That night Mira found the last trail chest empty.
@@ -42,12 +39,12 @@
 [6.share] Leave one if you can.”
 
 # clip 07-return
-[7.login] The next morning Mira’s brother logged in.
+[7.login] The next morning, Finn ran down the trail.
 [7.race] A new player reached the first chest before him.
 [7.one] Inside was one pickaxe.
 [7.take] He took it, went mining, and came back with two.
-[7.twoBack] Mira’s brother put away the drawing.
-[7.putAway] He didn’t need it to remember anymore.
+[7.twoBack] Finn reached to close the chest.
+[7.putAway] Then he held it open for the next player.
 [7.subscribe] Subscribe if you’d leave a spare.
 
 ```
