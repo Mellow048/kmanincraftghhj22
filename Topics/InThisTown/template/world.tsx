@@ -1,5 +1,5 @@
 import type React from "react";
-import { Clouds, Dust, Glow, GodRay, LightPool, Tree, Vox, Zone, useActiveShot } from "../../engine";
+import { Clouds, Dust, Glow, GodRay, LightPool, SolidBox, Tree, Vox, Zone, useActiveShot } from "../../engine";
 import { Bell, Hut, LampPost, LongTable, Room, Stall, Well } from "../../../Topics/InThisTown";
 import { PLACE } from "./kit";
 import { hallDepth, hallFront, hallHeight, hallWidth, pathTop, tableAt, tableLength } from "./marks";
@@ -22,7 +22,7 @@ const Village: React.FC = () => (
   <>
     <Vox kind="grass" position={[0, -0.5, 0]} size={[120, 1, 90]} />
     <Vox kind="path" position={[3, 0.02, 2]} size={[60, 0.06, 4.6]} />
-    <Vox kind="path" position={[0, pathTop - .018, 1.5]} size={[13, 0.06, 12]} />
+    <Vox kind="path" position={[0, pathTop - .03, 1.5]} size={[13, 0.06, 12]} />
 
     {/* North side, west to east. Fronts face south. */}
     <Hut at={[-21, 0, -5]} w={7} windows={[-2, 2]} roof="#3f6b3a" />
@@ -40,6 +40,7 @@ const Village: React.FC = () => (
     <Hut at={[15, 0, 11]} w={6.5} tint="#caa268" roof="#5a4a6a" windows={[-1.6]} door={1.3} turn={Math.PI} />
 
     <LongTable position={tableAt} length={tableLength} />
+    <SolidBox name="market table" position={[tableAt[0], tableAt[1] + .395, tableAt[2]]} size={[1.3, .79, tableLength]} />
     <Bell position={PLACE.bell} />
     <Well position={PLACE.well} />
     <Stall position={PLACE.stall} />

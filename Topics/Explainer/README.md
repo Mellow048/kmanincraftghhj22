@@ -1,5 +1,7 @@
 # Explainer — Visual Metaphor Playbook (Remaster v3.5)
 
+New shorts use the [picture gate](../../docs/PICTURE-GATE.md). Keep `pictureCheck: true`, key the essential on-screen action in each shot, and rehearse before the approved cloud preview.
+
 Explain one big money, economics, history, or systems concept (`"<Topic>, explained using Minecraft."`) in **55–100 seconds** using **physical 3D visual metaphors on every single line**, **two contrasting leads (`CitizenLead` + `EliteLead`)**, **fast `1.3–1.8s` cuts**, and a **seamless Frame-0 loop**.
 
 Start with:

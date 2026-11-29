@@ -1,5 +1,7 @@
 // Inspect a constructed film, not the names of recipes in its TSX. No renderer or live hooks.
 import React from 'react';
+import { Box3, Vector3 } from 'three';
+import { pictureCheck } from './picture-check.mjs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const ReactCjs = (() => { try { return require('react'); } catch { return null; } })();
@@ -31,7 +33,7 @@ const evalEase = (name, p) => (EASE[name] ?? EASE.inOutCubic)(clamp(p, 0, 1));
 const GAITS = new Set(['walk', 'run', 'creep', 'stagger']);
 const PRIMITIVES = new Set(['Block', 'Vox', 'Water', 'Glow', 'LightPool', 'Dust', 'FogCard', 'GodRay', 'ContactShadow', 'group', 'mesh', 'Fragment', 'component']);
 const WORLD_LEAF = new Set([
-  'Block', 'Vox', 'Water', 'Glow', 'LightPool', 'Dust', 'FogCard', 'GodRay', 'ContactShadow',
+  'Block', 'Vox', 'Water', 'Glow', 'LightPool', 'Dust', 'FogCard', 'GodRay', 'ContactShadow', 'SolidBox',
   'Tree', 'Torch', 'Clouds', 'LampPost', 'Lantern', 'LanternLine',
   'Bell', 'Fence', 'Plinth', 'RoyalCarpet', 'LavaSurface', 'MushroomRow',
   'GlowstoneCluster', 'SoupCauldron', 'RuinedDoor', 'Hero', 'Mum', 'Dad', 'Baker',
@@ -268,13 +270,12 @@ function hasClockMotionProps(node) {
   return p.children ? hasClockMotionProps(p.children) : false;
 }
 
-function blockerBoxes(w) {
-  if (!zonesOverlap) return [];
+function blockerBoxes(w, includeLow = false) {
   if (w.name === 'Vox' || w.name === 'Block') {
-    if (!w.pos) return [];
+    if (!w.pos || (includeLow && (w.props.visible === false || (w.props.opacity ?? 1) < .99))) return [];
     const sz = w.props.size ?? [1, 1, 1];
     const bb = boxBounds(w.pos, sz);
-    if (sz[1] < 0.7 && bb.y1 <= 0.15) return [];
+    if (!includeLow && sz[1] < 0.7 && bb.y1 <= 0.15) return [];
     return [bb];
   }
   if (w.name === 'LampPost' && w.pos) {
@@ -357,14 +358,32 @@ function narration(film, timing, topic, script, covered, frames, r, replayLegacy
   }
 }
 
-export function directionReport(film, timing, topic, script, { replayLegacy = false } = {}) {
-  const r = { shots: 0, sampled: 0, changing: 0, errors: [], unfinished: [], review: [] };
+export function directionReport(film, timing, topic, script, { replayLegacy = false, sampleCameraPose } = {}) {
+  const r = { shots: 0, sampled: 0, changing: 0, pictureFrames: 0, errors: [], unfinished: [], review: [] };
   const { fps } = film, covered = [];
   let prior, alike = 0, quiet = 0, frame = 0, orbitShots = 0, lazyCamShots = 0, nonLockedShots = 0, locomotionShots = 0, cheerCount = 0, waveCount = 0, pointCount = 0, prevZone = null, prevYawDeg = null, sameAxisStreak = 0, maxSameAxisStreak = 0;
   const yawBins = new Map();
   const isModern = timing?.wordTiming !== undefined || film.captions?.motion === 'on-beat';
   const bucket = isModern ? r.unfinished : r.review;
   const worldItems = expandWorld(film.World);
+  const strict = film.pictureCheck === true;
+  const aspect = (film.width ?? 1080) / (film.height ?? 1920);
+  if (strict && Math.abs(aspect - 9 / 16) > 1e-8) r.errors.push('Picture-checked Shorts must be 9:16.');
+  if (strict && !sampleCameraPose) r.errors.push('Picture check requires the engine camera sampler (use npm run rehearse).');
+  const solidCache = new Map();
+  const solidsFor = zone => {
+    if (!solidCache.has(zone)) {
+      solidCache.set(zone, worldItems.filter(w => zonesOverlap(zone, w)).flatMap(w => {
+        const bounds = w.name === 'SolidBox' && w.pos && isVec3(w.props.size) ? [boxBounds(w.pos, w.props.size)] : blockerBoxes(w, true);
+        return bounds.map(b => ({
+          name: w.props.name ?? `${w.name} at [${w.pos.join(', ')}]`,
+          box: new Box3(new Vector3(b.x0, b.y0, b.z0), new Vector3(b.x1, b.y1, b.z1)),
+          blocksCamera: w.props.blocksCamera !== false,
+        }));
+      }));
+    }
+    return solidCache.get(zone);
+  };
   const worldBoxes = worldItems.filter((w) => (w.name === 'Vox' || w.name === 'Block') && w.pos);
   const seenSnowWorld = new Set();
   for (const w of worldItems) {
@@ -430,9 +449,9 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       const view = camera(s);
       if (![view.start, view.end].every(v => Number.isFinite(v.span) && v.span > 0)) r.errors.push(`${where}: lens has no valid view of its subject.`);
       if (last < first) r.errors.push(`${where}: this shot has no screen frames.`);
-      if (scene.sampleStage && !view.changes && !s.locked) {
+      if (!strict && scene.sampleStage && !view.changes && !s.locked) {
         bucket.push(`${where}: camera resolves to a hold. Change the endpoints, or for a deliberate photograph/POV set locked: true and explain it in the note.`);
-      } else if (scene.sampleStage && view.changes && !s.locked) {
+      } else if (!strict && scene.sampleStage && view.changes && !s.locked) {
         if (view.micro) {
           bucket.push(
             `${where}: camera barely moves (${view.eyeDist.toFixed(2)}m, ${view.angDeg.toFixed(1)}deg). That reads like a PowerPoint slide. Push >=0.5m, orbit >=15deg, truck with the actor, or set locked: true.`,
@@ -443,7 +462,7 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
           );
         }
       }
-      if (s.dur > 0.95 && view.changes && !s.locked && !view.strongFx) {
+      if (!strict && s.dur > 0.95 && view.changes && !s.locked && !view.strongFx) {
         const easeName = s.ease ?? 'inOutCubic';
         if (easeName === 'outExpo' || evalEase(easeName, 0.5) >= 0.95) {
           bucket.push(
@@ -460,13 +479,23 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       alike = similar(prior, view.start) ? alike + 1 : 1;
       if (alike === 3) r.review.push(`${where}: third consecutive opening with nearly the same view angle and frame size. Does the cut reveal anything new?`);
       prior = view.start;
+      if (strict && sampleCameraPose && last >= first) {
+        r.pictureFrames += pictureCheck({
+          shot: s, fps, aspect, first, last, stageAt: scene.sampleStage && (t => scene.sampleStage(i, t)),
+          cameraAt: sampleCameraPose, solids: solidsFor(s.zone), print: stagePrint,
+          clockMotion: (a, b) => ACTING_ANIMS.has(b.props.animation) && (b.props.blend ?? 1) > .05 &&
+            Number.isFinite(b.props.time ?? b.props.t) && Number.isFinite(a.props.time ?? a.props.t) &&
+            (b.props.time ?? b.props.t) !== (a.props.time ?? a.props.t),
+          report: (sample, message) => r.errors.push(`[${cueKey}] frame ${frame + sample}: ${message}`),
+        });
+      }
       if (!scene.sampleStage || last < first) continue;
       r.sampled++;
       const sampleNodes = [0, .15, .5, .85, 1].map(p => scene.sampleStage(i, (first + Math.round(p * (last - first))) / fps - s.at));
       const poses = new Set(sampleNodes.map(n => stagePrint(n)));
       const clockActing = sampleNodes.some(hasClockMotionProps);
       if (poses.size > 1 || clockActing) { r.changing++; quiet = 0; }
-      else if (!s.locked) {
+      else if (!s.locked && !strict) {
         quiet++;
         if (isModern && r.shots === 1) {
           r.unfinished.push(`HOOK SLIP (${where}): opening shot sends frozen unchanged props across 5 samples — frame 0 must open with immediate acting/motion!`);

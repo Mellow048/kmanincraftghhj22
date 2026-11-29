@@ -78,7 +78,26 @@ export type ShotHud = {
   filter?: HudFilter;
 };
 
+/** Required visible volume of a keyed stage element, in that element's local coordinates. */
+export type ShotSubject = {
+  key: string;
+  center: Vec3;
+  size: Vec3;
+  /** Cylinder-like body proxy (radius, height in metres before scale); origin = actor feet. */
+  body?: [number, number];
+  /** Optional half-open visibility window in seconds from this cut. */
+  active?: [number, number];
+  /** For a planned occlusion only (e.g. hand behind a closing door). Explain why. */
+  occlusion?: string;
+};
+
 export type Shot = {
+  /** Required on every shot of a picture-checked film. Key the actual JSX subject. */
+  subjects?: ShotSubject[];
+  /** A held expression/photo, or an authored camera reveal with no stage motion. Explain in the note and preview it. */
+  stillReason?: "held-beat" | "camera-reveal";
+  /** Grade for this cut only, without changing the physical lighting preset. */
+  grade?: ShaderPreset;
   hud?: ShotHud;
   /** Seconds into the scene when this shot begins. 0 for the first shot. */
   at: number;
@@ -252,7 +271,7 @@ export type SkySettings = {
   dither?: number;
 };
 
-export type ShaderPreset = "cinematic" | "vibrant-day" | "warm-sunset" | "moonlight" | "horror-noir";
+export type ShaderPreset = "cinematic" | "vibrant-day" | "warm-sunset" | "moonlight" | "horror-noir" | "lantern-story";
 
 /** The post-processing controls exposed to a film. */
 export type ShaderSettings = {
@@ -322,6 +341,8 @@ export type FilmConfig = {
   height?: number;
   look?: LookPreset;
   post?: PostSettings;
+  /** Keep authored camera and require frame-by-frame subject/blocking rehearsal. */
+  pictureCheck?: true;
   /** Optional full-film music / voiceover file inside /public. */
   audio?: { src: string; volume?: number };
   /** Timed voice or sound-design clips inside /public. `at` and `duration` are seconds. */

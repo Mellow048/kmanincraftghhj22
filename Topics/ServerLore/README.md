@@ -1,5 +1,7 @@
 # Server Lore — Wholesome SMP Playbook (Remaster v3.5)
 
+New shorts use the [picture gate](../../docs/PICTURE-GATE.md). Keep `pictureCheck: true`, key the essential on-screen action in each shot, and rehearse before the approved cloud preview.
+
 Build emotional, high-retention 3rd-person Minecraft SMP Shorts (`65–110s`) inspired by the 3 AM Mom / misunderstood-player formula: **mystery hook -> cruel misunderstanding -> IRL human secret -> heartbreak -> Owner `!` rally -> whole-server Minecraft redemption -> story-tied CTA**.
 
 Start with:

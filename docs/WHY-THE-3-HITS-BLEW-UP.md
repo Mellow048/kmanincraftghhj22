@@ -1,12 +1,12 @@
 # Why Those 3 Videos Hit 20k+ Views (While the Rest Got 1.5k–2k)
 
-Every claim in this document comes from comparing the **source code, contact sheets, and `scripts/film-metrics.py` measurements** of the three 20k+ winners inside [`20k-hits/`](../20k-hits/README.md) against the 1.5k–2k underperformers in `src/videos/`.
+This is a directional study of the three 20k+ winners in [`20k-hits/`](../20k-hits/README.md), not a causal account of their views or of YouTube recommendations. The [framework audit](FRAMEWORK-AUDIT.md) remeasured the files, including Part 2, and distinguishes opening detail from actual frame difference. Treat observations here as hypotheses to test.
 
 ---
 
 ## 1. The Hard Numbers (`scripts/film-metrics.py`)
 
-| Film | Outcome | Runtime | Cuts / Median Shot / Max Still | Start / Mid / End Lum | Dark % | Flat % | Opening Hook | Captions |
+| Film | Outcome | Runtime | Cuts / Median Shot / Max Still | Start / Mid / End Lum | Dark % | Flat % | Opening Detail | Captions |
 |---|---|---|---|---|---|---|---|---|
 | **Monster Village Part 1** (`in-this-town-monster-village`) | **20k+ views** | 175.0s | 67 (`0.38/s`) / **2.55s** / 0.5s | **101.0 / 68.7 / 72.7** | **0.2%** | 0.0% | **66.5** | 100.0% |
 | **Creeper Parents** (`in-this-town-everyone-runs-away-from-me`) | **20k+ views** | 100.4s | 48 (`0.48/s`) / **2.03s** / 0.3s | **152.5 / 102.0 / 118.9** | **0.0%** | 0.0% | **44.4** | 100.0% |
@@ -24,10 +24,10 @@ Look at the starting brightness (`lum`) of all three 20k+ winners:
 - **Monster Village Part 1:** `101.0` (sunlit cobblestone village + Zombie & Skeleton neighbours on Frame 1)
 
 Compare that with underperformers we inspected:
-- **`in-this-town-monster-village-part-2`**: opens in `look: "overworld-night"` inside a dim underground pig-farm shelter without `post: { shaders: true }`. Even great writing loses ~70% of cold viewers when frame 1 looks dark brown/grey on a phone at 50% brightness.
+- **`in-this-town-monster-village-part-2`**: opens in `look: "overworld-night"` inside a dim underground pig-farm shelter without `post: { shaders: true }`. Its measured opening luma is 78.1; check whether the subject reads clearly before blaming motion.
 - **`in-this-town-same-face`**: opens in daylight, *but* every character is a brown Villager skin with minor face edits (`same-face`), which looks plain compared to instantly recognizable **Creepers, Endermen, Zombies, and Skeletons** doing weird human things.
 
-> **Visual rule:** Frame 1 (0.0s–1.5s) MUST be **bright (`lum >= 95`)**, show an **instantly recognizable Minecraft mob or visual contradiction**, and contain **high opening motion (`hook >= 44`)**.
+> **Visual rule:** Frame 1 (0.0s–1.5s) MUST be **bright (`lum >= 95`)**, show an **instantly recognizable Minecraft mob or visual contradiction**, and contain **readable opening action**. `hook` in this table is opening detail, not a motion threshold.
 
 ---
 
@@ -57,13 +57,13 @@ In **all three 20k+ hits**, normal armed Minecraft Players show up at night look
 
 ### Reason 5: Self-Contained Standalone Hook (Zero "Sequel Tax")
 - *Monster Village Part 1*, *Creeper Parents*, and *Enderman Parents* all work **100% standalone** for a stranger who has never seen the channel.
-- Multi-part sequels (*Monster Village Part 2+*) suffer a harsh algorithmic cliff because YouTube Shorts pushes each upload to fresh viewers who don't remember Part 1. Even if a story connects to an earlier town, **Frame 1–10s must hook cold viewers on its own premise**.
+- A sequel that assumes prior knowledge gives cold viewers less context. The sample does not tell us how YouTube distributed it. Even if a story connects to an earlier town, **Frame 1–10s must hook cold viewers on its own premise**.
 
 ---
 
 ## 3. Avoid the "Duplicate Formula" Trap (Critical Owner Note)
 
 Look carefully at [`Topics/InThisTown/reference/never-seen-my-mums-face/README.md`](../Topics/InThisTown/reference/never-seen-my-mums-face/README.md):
-Even though **Enderman Parents** passed 20k views, its **6-scene skeleton closely mirrored Creeper Parents** (`parent mob habit` -> `weird dinner/gift rule` -> `kid bullied` -> `player raiders at night` -> `parent sacrifices`). Repeating the *exact* same 6-beat template risks **YouTube reused-content / repetitive template suppression**.
+Even though **Enderman Parents** passed 20k views, its **6-scene skeleton closely mirrored Creeper Parents** (`parent mob habit` -> `weird dinner/gift rule` -> `kid bullied` -> `player raiders at night` -> `parent sacrifices`). Repeating the same six beats reduces the story’s novelty; we have no evidence of a platform penalty in this sample.
 
 Keep the **5 winning pillars** above, and **vary the plot spine, obstacle, setting, and climax every single time** using [`docs/VIRAL-SHORTS-BLUEPRINT.md`](VIRAL-SHORTS-BLUEPRINT.md).

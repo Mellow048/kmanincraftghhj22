@@ -1,7 +1,7 @@
 name: Render preview clip (10-15s proof)
 
 # Renders a >=10s frame range MP4 via GitHub Actions (never locally) to verify motion, acting, camera choreography, and visuals
-# even while narration is still --estimate (before Arena TTS recording). Enforces zero errors and zero static slideshow holds!
+# even while narration is still --estimate (before Arena TTS recording). Source preflight plus phone-size picture evidence.
 
 on:
   workflow_dispatch:
@@ -48,10 +48,11 @@ jobs:
         env:
           COMPOSITION: ${{ inputs.composition }}
         run: |
+          set -o pipefail
           npm run typecheck
           npm run check
           npm run test:direction
-          npm run rehearse -- "$COMPOSITION" --draft | tee rehearse.log
+          npm run rehearse -- "$COMPOSITION" --draft 2>&1 | tee rehearse.log
           if grep -Eq "ERROR:|barely moves|resolves to a hold|shots in a row send frozen unchanged props" rehearse.log; then
             echo "::error::Film failed motion or direction gate!"
             exit 1
@@ -64,6 +65,7 @@ jobs:
           SCALE: ${{ inputs.scale }}
           CONCURRENCY: ${{ inputs.concurrency }}
         run: |
+          set -o pipefail
           mkdir -p out
           npx remotion render src/index.ts "$COMPOSITION" "out/${COMPOSITION}-preview.mp4" \
             --frames="$FRAMES" --scale="$SCALE" \
@@ -71,12 +73,18 @@ jobs:
             2>&1 | tail -40
           ls -la "out/${COMPOSITION}-preview.mp4"
           npx remotion ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,nb_read_packets -of default=noprint_wrappers=1 "out/${COMPOSITION}-preview.mp4"
+          ffmpeg -hide_banner -loglevel error -y -i "out/${COMPOSITION}-preview.mp4" \
+            -vf "fps=1:start_time=0,scale=144:256,tile=4x3:padding=4:margin=4" \
+            -frames:v 1 -update 1 "out/${COMPOSITION}-contact.jpg"
 
       - name: Upload preview artifact
         uses: actions/upload-artifact@v4
         with:
           name: "preview-${{ inputs.composition }}"
-          path: "out/${{ inputs.composition }}-preview.mp4"
+          path: |
+            out/${{ inputs.composition }}-preview.mp4
+            out/${{ inputs.composition }}-contact.jpg
+            rehearse.log
           retention-days: 14
           compression-level: 0
 
@@ -87,10 +95,12 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: "${{ inputs.composition }} — preview clip ${{ github.run_number }}"
           body: |
-            >=10s motion & camera preview clip rendered on GitHub Actions.
+            Motion & camera preview clip with a contact sheet, rendered on GitHub Actions.
             - Composition: `${{ inputs.composition }}`
             - Frames: `${{ inputs.frames }}`
             - Scale: `${{ inputs.scale }}`
             - Commit: `${{ github.sha }}`
-          files: "out/${{ inputs.composition }}-preview.mp4"
+          files: |
+            out/${{ inputs.composition }}-preview.mp4
+            out/${{ inputs.composition }}-contact.jpg
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -19,6 +19,7 @@ export const film = defineFilm({
   id: "__ID__",
   title: "__TITLE__",
   topic: "__TOPIC__",
+  pictureCheck: true,
   look: "overworld-day",
   post: { shaders: true },
   // Sound, in two steps:

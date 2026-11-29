@@ -454,6 +454,26 @@ export const SHADER_PRESETS: Record<ShaderPreset, Required<ShaderSettings>> = {
     vignette: 0.12,
     shafts: 0.0,
   },
+  // Night story beats: amber practicals hold their shape while cool faces stay readable.
+  "lantern-story": {
+    ...DEFAULT_SHADERS,
+    preset: "lantern-story",
+    bloom: 0.37,
+    threshold: 1.18,
+    radius: 0.38,
+    saturation: 1.15,
+    vibrance: 0.19,
+    warmth: 0.36,
+    coolShadow: 0.66,
+    lift: 0.068,
+    diffusion: 0.08,
+    contrast: 1.07,
+    veil: 0.018,
+    grain: 0.007,
+    vignette: 0.07,
+    aberration: 0.03,
+    shafts: 0,
+  },
   "horror-noir": {
     ...DEFAULT_SHADERS,
     preset: "horror-noir",
@@ -525,7 +545,7 @@ const ComposedFrame: React.FC<{ cfg: Required<ShaderSettings> }> = ({ cfg }) => 
   const size = useThree((s) => s.size);
   const sunOnScreen = useSunOnScreen();
 
-  const active = useRef<{ composer: EffectComposer; shafts: ShaderPass; grade: ShaderPass } | null>(null);
+  const active = useRef<{ composer: EffectComposer; bloom: UnrealBloomPass; shafts: ShaderPass; grade: ShaderPass } | null>(null);
   useLayoutEffect(() => {
     const composer = new EffectComposer(gl);
     composer.setPixelRatio(1);
@@ -534,12 +554,7 @@ const ComposedFrame: React.FC<{ cfg: Required<ShaderSettings> }> = ({ cfg }) => 
     if (composer.renderTarget2) composer.renderTarget2.samples = 4;
 
     const render = new RenderPass(scene, camera);
-    const bloom = new UnrealBloomPass(
-      new THREE.Vector2(size.width, size.height),
-      cfg.bloom,
-      cfg.radius,
-      cfg.threshold,
-    );
+    const bloom = new UnrealBloomPass(new THREE.Vector2(size.width, size.height), 1, 0, 0);
     const shafts = new ShaderPass(SHAFT_SHADER);
     const grade = new ShaderPass(GRADE_SHADER);
     // A composer renders into a render target, and three only applies tone
@@ -553,8 +568,23 @@ const ComposedFrame: React.FC<{ cfg: Required<ShaderSettings> }> = ({ cfg }) => 
     composer.addPass(shafts);
     composer.addPass(grade);
     grade.renderToScreen = true;
+    active.current = { composer, bloom, shafts, grade };
+    return () => {
+      active.current = null;
+      for (const pass of composer.passes) pass.dispose();
+      composer.dispose();
+    };
+  }, [gl, scene, camera, size.width, size.height]);
+
+  // A cut can change the grade without reconstructing GPU render targets.
+  useLayoutEffect(() => {
+    const rig = active.current;
+    if (!rig) return;
+    rig.bloom.strength = cfg.bloom;
+    rig.bloom.radius = cfg.radius;
+    rig.bloom.threshold = cfg.threshold;
     // ShaderPass clones the uniforms of a plain shader object, so the two passes cannot share one.
-    const u = grade.material.uniforms;
+    const u = rig.grade.material.uniforms;
     u.uVignette!.value = cfg.vignette;
     u.uSat!.value = cfg.saturation;
     u.uVibrance!.value = cfg.vibrance;
@@ -569,14 +599,8 @@ const ComposedFrame: React.FC<{ cfg: Required<ShaderSettings> }> = ({ cfg }) => 
     u.uAberr!.value = cfg.aberration;
     u.uTexel!.value = new THREE.Vector2(1 / size.width, 1 / size.height);
 
-    shafts.material.uniforms.uShafts!.value = cfg.shafts;
-    active.current = { composer, shafts, grade };
-    return () => {
-      active.current = null;
-      for (const pass of composer.passes) pass.dispose();
-      composer.dispose();
-    };
-  }, [gl, scene, camera, cfg, size.width, size.height]);
+    rig.shafts.material.uniforms.uShafts!.value = cfg.shafts;
+  }, [cfg, gl, scene, camera, size.width, size.height]);
 
   const filmFrame = useCurrentFrame();
   const { fps } = useVideoConfig();

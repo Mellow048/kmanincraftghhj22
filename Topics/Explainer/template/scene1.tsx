@@ -1,3 +1,4 @@
+import type { ShotSubject } from "../../engine";
 import {
   Balance,
   CitizenLead,
@@ -26,21 +27,23 @@ import {
  *   - Shot 3 (`3.leader`) stages EliteLead ("Sterling") + CommandBoard typewriter + EmeraldFountain explosion!
  */
 
-const CLIMAX_CAM = cam.push({
+const CLIMAX_CAM = { ...cam.push({
   on: on(PLACE.hall, 0, 1.45, -2.0),
-  dist: 5.2,
-  to: 4.4,
-  yaw: 12,
+  dist: 7.2,
+  to: 6.6,
+  yaw: 5,
   pitch: 7,
   fov: 44,
-});
+}), handheld: 0 };
 
-const ClimaxMarket: React.FC<{ t: number }> = ({ t }) => (
+const person: ShotSubject = { key: 'miles', center: [0, .89, 0], size: [.76, 1.78, .60], body: [.30, 1.66] };
+const market = [person, { key: 'stall', center: [0, 1.25, 0], size: [1.4, 2.5, .85] }] satisfies ShotSubject[];
+const climaxMarket = (t: number) => (
   <>
-    <ShopStall price={t > 0.7 ? 20 : 10} position={on(PLACE.hall, 0.6, 0, -2.3)} t={t} />
-    <CitizenLead
+    <ShopStall key="stall" price={t > 0.7 ? 20 : 10} position={on(PLACE.hall, 0.47, 0, -2.45)} t={t} />
+    <CitizenLead key="miles"
       nameTag="Miles"
-      position={on(PLACE.hall, -0.95, 0, -1.8)}
+      position={on(PLACE.hall, -0.78, 0, -1.56)}
       rotationY={0.35}
       animation={t > 0.7 ? "scared" : "point"}
       face={t > 0.7 ? "wow" : "smile"}
@@ -60,19 +63,21 @@ export const scene1 = storyScene(timing, {
   shots: [
     {
       cue: "1.hook",
+      subjects: market,
       ...CLIMAX_CAM,
       zone: "hall",
       note: "Frame-0 cold climax hook: ShopStall price flips 10->20 while Miles reacts and emeralds burst upward.",
-      stage: (t) => <ClimaxMarket t={t} />,
+      stage: (t) => climaxMarket(t),
     },
     {
       cue: "2.problem",
+      subjects: [person, { key: "scale", center: [0, .75, 0], size: [1.45, 1.5, .50] }],
       ...cam.twoShot({
-        a: on(PLACE.square, -0.9, 0, 0.6),
-        b: on(PLACE.square, 1.0, 0, 0.3),
+        a: on(PLACE.square, -0.9, 0, 0.4),
+        b: on(PLACE.square, 0.76, 0, 0.3),
         facing: 0,
-        dist: 5.4,
-        to: 4.6,
+        dist: 7.8,
+        to: 7.1,
         side: -12,
         pitch: 9,
         fov: 46,
@@ -85,19 +90,19 @@ export const scene1 = storyScene(timing, {
         return (
           <>
             <FloatingItemPyramid count={Math.max(1, Math.round(ramp(t, 0, 0.8) * 10))} position={on(PLACE.square, -0.9, 2.25, 0.6)} t={t} />
-            <Balance
-              position={on(PLACE.square, 1.0, 0, 0.3)}
+            <Balance key="scale"
+              position={on(PLACE.square, 0.76, 0, 0.3)}
               tilt={-0.38 * tip}
               right={<Pickaxe scale={0.65} />}
             />
-            <CitizenLead
+            <CitizenLead key="miles"
               nameTag="Miles"
-              position={on(PLACE.square, -1.35 + walk * 0.45, 0, 0.9 - walk * 0.3)}
-              rotationY={0.45}
+              position={on(PLACE.square, -1.10 + walk * 0.45, 0, 0.1 + walk * 0.3)}
+              rotationY={walk < 0.95 ? Math.atan2(.45, .30) : .45}
               animation={walk < 0.95 ? "walk" : "shrug"}
-              animDistance={walk * 0.55}
+              animDistance={walk * Math.hypot(.45, .30)}
               face={tip > 0.4 ? "wow" : "frown"}
-              lookAt={on(PLACE.square, 1.0, 1.2, 0.3)}
+              lookAt={on(PLACE.square, .76, 1.2, .3)}
               time={t}
             />
           </>
@@ -106,12 +111,13 @@ export const scene1 = storyScene(timing, {
     },
     {
       cue: "3.leader",
+      subjects: [{ ...person, key: "sterling" }, { ...person, key: "official" }],
       ...cam.twoShot({
         a: on(PLACE.hall, -0.9, 0, 1.2),
         b: on(PLACE.hall, 0.9, 0, 1.2),
         facing: 0,
-        dist: 5.8,
-        to: 4.9,
+        dist: 7.05,
+        to: 6.55,
         side: 10,
         pitch: 8,
         fov: 46,
@@ -128,7 +134,7 @@ export const scene1 = storyScene(timing, {
               position={on(PLACE.hall, 0, 0, -0.2)}
             />
             <EmeraldFountain position={on(PLACE.hall, 0, 1.5, 0.6)} t={burst} count={28} />
-            <EliteLead
+            <EliteLead key="sterling"
               variant="pres"
               nameTag="Sterling"
               crown={t >= crownWord}
@@ -138,7 +144,7 @@ export const scene1 = storyScene(timing, {
               face="smile"
               time={t}
             />
-            <Official
+            <Official key="official"
               role="mod"
               position={on(PLACE.hall, 0.9, 0, 1.2)}
               rotationY={-0.25}
@@ -152,10 +158,13 @@ export const scene1 = storyScene(timing, {
     },
     {
       cue: "4.loop",
+      subjects: market,
       ...CLIMAX_CAM,
+      from: CLIMAX_CAM.to ?? CLIMAX_CAM.from,
+      to: CLIMAX_CAM.from,
       zone: "hall",
       note: "Seamless loop payoff returning to the exact Frame-0 ShopStall composition mid-clause.",
-      stage: (t) => <ClimaxMarket t={t} />,
+      stage: (_t, { dur, p }) => climaxMarket(Math.max(0, dur * (1 - p) - .10)),
     },
   ],
 });

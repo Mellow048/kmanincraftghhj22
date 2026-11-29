@@ -17,6 +17,7 @@ export const film = defineFilm({
   id: "__ID__",
   title: "__TITLE__",
   topic: "__TOPIC__",
+  pictureCheck: true,
   __CUT_LINE__
   look: "overworld-day",
   // Remastered shader chain: `true` uses the remastered `cinematic` defaults (painted sky, vibrance, bloom,

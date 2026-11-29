@@ -11,7 +11,7 @@ import { scene1 } from "./scene1";
  *
  * Pillars:
  *   1. 7-beat wholesome SMP mystery -> IRL secret reveal -> Owner (!) rally -> Minecraft fix -> story CTA.
- *   2. 3D world-space SMP UI (`ServerPlayer` nametags, `ServerChatBox`, `ScoreboardWall`, `Clock3AM`).
+ *   2. 3D world-space SMP UI (`ServerPlayer` nametags, `ServerChatBox`, `Clock3AM`).
  *   3. Two-track Up soundtrack switching per mood section via `Topics/ServerLore/SOUND.md`:
  *      `up_happy.m4a` (trimmed cleanly past 0:01 -> 0:02+, boosted) & `up_sad.m4a` (boosted).
  */
@@ -19,6 +19,7 @@ export const film = defineFilm({
   id: "__ID__",
   title: "__TITLE__",
   topic: "__TOPIC__",
+  pictureCheck: true,
   look: "overworld-golden",
   post: { shaders: true },
   // Sound pipeline:

@@ -1,3 +1,4 @@
+import type { ShotSubject } from "../../engine";
 import {
   ChestGridUI,
   DeskSetup,
@@ -31,6 +32,8 @@ import {
  *   5.cta   : Glowing redstone trail + OpeningChest + ChestGridUI payoff + FloatingHeart + SubscribeSign
  */
 
+const lead: ShotSubject = { key: 'noah', center: [0, .89, 0], size: [.74, 1.78, .60], body: [.30, 1.66] };
+const owner: ShotSubject = { ...lead, key: 'owner', center: [0, 1, 0], size: [.80, 2, .66] };
 const ownerSpotWord = wordAt("2.mock", "Owner");
 const rallyLitWord = wordAt("4.rally", "lamps");
 
@@ -40,6 +43,8 @@ export const scene1 = storyScene(timing, {
   shots: [
     {
       cue: "1.hook",
+      subjects: [lead],
+      grade: "vibrant-day",
       ...cam.front({
         actor: on(PLACE.server, 0, 0, -0.2),
         facing: 0,
@@ -57,7 +62,7 @@ export const scene1 = storyScene(timing, {
         return (
           <>
             <ServerPlayer
-              role="hero"
+              key="noah" role="hero"
               nameTag="Noah"
               position={pos}
               rotationY={0}
@@ -83,24 +88,25 @@ export const scene1 = storyScene(timing, {
     },
     {
       cue: "2.mock",
+      subjects: [lead, { ...lead, key: "alex" }, owner],
       ...cam.twoShot({
-        a: on(PLACE.server, -0.8, 0, -0.2),
-        b: on(PLACE.server, 1.3, 0, 0.2),
+        a: on(PLACE.server, -1.10, 0, -0.8),
+        b: on(PLACE.server, 1.10, 0, -0.25),
         facing: 0,
-        dist: 5.6,
-        to: 4.8,
-        side: 12,
+        dist: 8.0,
+        to: 7.6,
+        side: 5,
         pitch: 8,
         fov: 46,
       }),
       zone: "server",
-      note: "Clean 9:16 front two-shot: Alex mocks cowering Noah while Server Owner steps in from left with (?) open-loop reaction.",
+      note: "Clean 9:16 three-shot: Alex mocks cowering Noah while Server Owner steps in from left with (?) open-loop reaction.",
       stage: (t) => {
         const ownerStep = ease(ramp(t, ownerSpotWord - 0.15, ownerSpotWord + 0.6));
         return (
           <>
             <ServerPlayer
-              role="hero"
+              key="noah" role="hero"
               nameTag="Noah"
               position={on(PLACE.server, 0, 0, -0.2)}
               rotationY={0.25}
@@ -109,9 +115,9 @@ export const scene1 = storyScene(timing, {
               time={t}
             />
             <ServerPlayer
-              role="bully"
+              key="alex" role="bully"
               nameTag="Alex"
-              position={on(PLACE.server, 1.3, 0, 0.2)}
+              position={on(PLACE.server, 0.88, 0, -0.25)}
               rotationY={-0.75}
               animation="laugh"
               face="smug"
@@ -119,17 +125,17 @@ export const scene1 = storyScene(timing, {
               time={t}
             />
             <ServerPlayer
-              role="owner"
+              key="owner" role="owner"
               nameTag="Owner"
               crown
               badge={t >= ownerSpotWord ? "?" : undefined}
               badgePopStart={ownerSpotWord}
-              position={on(PLACE.server, -2.1 + ownerStep * 0.9, 0, -0.9 + ownerStep * 0.5)}
-              rotationY={0.65}
+              position={on(PLACE.server, -1.36 + ownerStep * 0.40, 0, -1.3 + ownerStep * 0.45)}
+              rotationY={Math.atan2(.40, .45)}
               animation="walk"
               blendTo="idle"
               blend={1 - ownerStep}
-              animDistance={ownerStep * 1.05}
+              animDistance={ownerStep * Math.hypot(.40, .45)}
               lookAt={on(PLACE.server, 0, 1.4, -0.2)}
               face="worried"
               time={t}
@@ -141,6 +147,8 @@ export const scene1 = storyScene(timing, {
     },
     {
       cue: "3.irl",
+      subjects: [{ key: "noah", center: [0, 1.15, 0], size: [.51, .52, .50] }],
+      grade: "lantern-story",
       ...cam.front({
         actor: on(PLACE.irl, 0, 0, -0.38),
         facing: Math.PI,
@@ -157,7 +165,7 @@ export const scene1 = storyScene(timing, {
         <>
           <DeskSetup position={on(PLACE.irl, 0, 0, -1.2)} screenText="CANNOT REACH KEYS" screenColor="#ff5f52" lampOn={false} />
           <ServerPlayer
-            role="hero"
+            key="noah" role="hero"
             position={on(PLACE.irl, 0, 0, -0.38)}
             rotationY={Math.PI}
             animation="sit"
@@ -172,18 +180,20 @@ export const scene1 = storyScene(timing, {
     },
     {
       cue: "4.rally",
+      subjects: [owner],
       ...cam.truck({
-        on: on(PLACE.server, 0, 1.25, -1.8),
-        dist: 5.8,
-        yaw: 18,
+        on: on(PLACE.server, -0.66, 1.1, -3.2),
+        dist: 6.3,
+        yaw: 11,
         pitch: 12,
-        by: [0, 0, 3.2],
+        by: [0, 0, 3.4],
+        ease: "inOutCubic",
         fov: 46,
       }),
       zone: "server",
       note: "Front-angle tracking shot: Owner (!) and ServerCrowd sprint TOWARD camera with torches lighting SculkSensor & RedstoneLamps (Happy Up 0:02+).",
-      stage: (t) => {
-        const sprint = ease(ramp(t, 0, 1.2));
+      stage: (t, { p }) => {
+        const sprint = ease(p);
         const wired = t >= rallyLitWord ? ease(ramp(t, rallyLitWord, rallyLitWord + 0.5)) : 0;
         return (
           <>
@@ -193,7 +203,7 @@ export const scene1 = storyScene(timing, {
             <RedstoneLamp position={on(PLACE.server, -1.2, 0.45, -3.5)} lit={wired} />
             <RedstoneLamp position={on(PLACE.server, 1.2, 0.45, -3.5)} lit={wired} />
             <ServerPlayer
-              role="owner"
+              key="owner" role="owner"
               nameTag="Owner"
               crown
               badge="!"
@@ -219,12 +229,13 @@ export const scene1 = storyScene(timing, {
     },
     {
       cue: "5.cta",
+      subjects: [lead, { key: "chest", center: [0, .57, 0], size: [1, 1.14, .8] }],
       ...cam.front({
-        actor: on(PLACE.server, 0, 0, -1.8),
+        actor: on(PLACE.server, -0.35, 0, -1.8),
         facing: 0,
-        dist: 5.4,
-        to: 4.6,
-        side: 14,
+        dist: 6.2,
+        to: 5.65,
+        side: 8,
         pitch: 9,
         fov: 46,
       }),
@@ -238,10 +249,10 @@ export const scene1 = storyScene(timing, {
             <SculkSensor position={on(PLACE.server, 0, 0, -1.5)} active={1} />
             <RedstoneLamp position={on(PLACE.server, -1.2, 0.45, -3.5)} lit={1} />
             <RedstoneLamp position={on(PLACE.server, 1.2, 0.45, -3.5)} lit={1} />
-            <OpeningChest position={on(PLACE.server, -1.0, 0, -2.2)} rotationY={0.35} open={ease(ramp(t, 0.1, 0.7))} contents="books" />
+            <OpeningChest key="chest" position={on(PLACE.server, -1.0, 0, -2.2)} rotationY={0.35} open={ease(ramp(t, 0.1, 0.7))} contents="books" />
             <ChestGridUI filled={Math.round(ramp(t, 0.25, 1.2) * 27)} position={on(PLACE.server, -1.0, 2.05, -2.2)} scale={0.75 * pop(t, 0.2)} />
             <ServerPlayer
-              role="hero"
+              key="noah" role="hero"
               nameTag="Noah"
               position={on(PLACE.server, 0.3, 0, -3.0 + stride * 1.4)}
               rotationY={0}

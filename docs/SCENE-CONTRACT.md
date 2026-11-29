@@ -54,7 +54,8 @@ export const film = defineFilm({
 | `fps` | no | default 30; use 30 |
 | `width`/`height` | no | default 1080×1920; keep vertical |
 | `look` | no | one of the presets in `src/engine/Look.tsx` |
-| `post` | no | `{ exposure, bloom }` only. No postprocessing package. |
+| `post` | no | `{ exposure, bloom, shaders }`; named/overridable grades use the bundled shader pass. `shot.grade` can override it for one cut. |
+| `pictureCheck` | new InThisTown / ServerLore / Explainer | `true`: authored camera with keyed `subjects` and frame-by-frame rehearsal. See [Picture gate](PICTURE-GATE.md). |
 | `audio` | no | one music/voice track from `public/` via `{ src, volume? }` |
 | `audioCues` | no | timed voice/SFX clips from `public/`: `{ src, at, duration?, volume? }[]`, where `at` and `duration` are seconds |
 | `fadeIn`/`fadeOut` | no | seconds; the only 2D event allowed |

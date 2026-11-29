@@ -63,11 +63,11 @@ export function useScene(): SceneInfo {
   return ctx;
 }
 
-export const SceneMount: React.FC<{ def: SceneDef; index: number }> = ({ def, index }) => {
+export const SceneMount: React.FC<{ def: SceneDef; index: number; authored?: boolean }> = ({ def, index, authored }) => {
   const elapsed = useTime();
   return (
     <SceneContext.Provider value={{ id: def.id, title: def.title, index, duration: def.duration, elapsed }}>
-      <Camera shots={def.shots} duration={def.duration} sceneId={def.id} />
+      <Camera shots={def.shots} duration={def.duration} sceneId={def.id} authored={authored} />
       <def.Component />
     </SceneContext.Provider>
   );
@@ -148,11 +148,11 @@ const FilmView: React.FC<{ config: FilmConfig }> = ({ config }) => {
           }}
         >
           <CollisionProvider>
-          <SceneColliderCollector />
+          {!config.pictureCheck ? <SceneColliderCollector /> : null}
           <GlowProvider value={config.post?.bloom ?? 1}>
           <ActiveShotContext.Provider value={active}>
             <Look preset={active.shot.look ?? config.look} post={config.post} focus={active.shot.target} />
-            {config.post?.shaders ? <PostFX settings={config.post.shaders} /> : null}
+            {(active.shot.grade || config.post?.shaders) ? <PostFX settings={active.shot.grade ?? config.post?.shaders} /> : null}
             {config.World ? <config.World /> : null}
 
             {sequences.map(({ scene, index, from, durationInFrames }) => (
@@ -163,7 +163,7 @@ const FilmView: React.FC<{ config: FilmConfig }> = ({ config }) => {
               layout="none"
               name={`${scene.id} · ${scene.title}`}
             >
-                <SceneMount def={scene} index={index} />
+                <SceneMount def={scene} index={index} authored={config.pictureCheck} />
               </Sequence>
             ))}
           </ActiveShotContext.Provider>

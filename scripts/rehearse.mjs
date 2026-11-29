@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 import { directionReport } from './direction-report.mjs';
 import { loadTopic, readScript } from './check-story-film.mjs';
 
-export async function loadFilm(root, id) {
+async function loadRehearsal(root, id) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw Error('Expected a film id (kebab-case).');
   const entry = path.join(root, 'src/videos', id, 'film.tsx');
   await fs.access(entry);
@@ -15,9 +15,13 @@ export async function loadFilm(root, id) {
   const scratch = await fs.mkdtemp(path.join(out, '.rehearse-'));
   try {
     const outfile = path.join(scratch, 'film.mjs');
-    await build({ entryPoints: [entry], outfile, platform: 'node', format: 'esm', target: 'node22', packages: 'external', bundle: true, jsx: 'automatic', logLevel: 'silent' });
-    return (await import(pathToFileURL(outfile))).film;
+    await build({ stdin: { contents: `export { film } from ${JSON.stringify(entry)}; export { sampleCameraPose } from "./src/engine/camera-pose";`, resolveDir: root }, outfile, platform: 'node', format: 'esm', target: 'node22', packages: 'external', bundle: true, jsx: 'automatic', logLevel: 'silent' });
+    return await import(pathToFileURL(outfile));
   } finally { await fs.rm(scratch, { recursive: true, force: true }); }
+}
+
+export async function loadFilm(root, id) {
+  return (await loadRehearsal(root, id)).film;
 }
 
 async function main() {
@@ -25,7 +29,8 @@ async function main() {
   if (!id || extra || !['--draft', '--final', '--pre-render'].includes(mode)) throw Error('Usage: npm run rehearse -- <film-id> [--final | --pre-render]');
   // These explicitly registered lighting benches have no actors, script or audio.
   if (['scenery-day', 'scenery-sunset', 'scenery-night'].includes(id)) { console.log('Lighting bench, not a narrative film.'); return; }
-  const film = await loadFilm(root, id), topic = film.topic && loadTopic(root, film.topic);
+  const { film, sampleCameraPose } = await loadRehearsal(root, id);
+  const topic = film.topic && loadTopic(root, film.topic);
   if (film.topic && !topic) throw Error(`Unknown topic: ${film.topic}`);
   const dir = path.join(root, 'src/videos', id);
   let timing, script;
@@ -34,12 +39,13 @@ async function main() {
     script = readScript(await fs.readFile(path.join(dir, 'narration.md'), 'utf8'));
     if (!script || script.error) throw Error(script?.error ?? 'No narration block in narration.md.');
   }
-  const r = directionReport(film, timing, topic, script, { replayLegacy: mode === '--pre-render' });
+  const r = directionReport(film, timing, topic, script, { replayLegacy: mode === '--pre-render', sampleCameraPose });
   for (const src of new Set([timing?.audio, film.audio?.src].filter(Boolean))) {
     try { await fs.access(path.join(root, 'public', src)); }
     catch { r.unfinished.push(`Missing audio asset: public/${src}`); }
   }
-  console.log(`${id} · ${r.shots} shots · ${r.sampled ? `${r.changing}/${r.sampled} sampled stages change non-clock props (not a score)` : 'no per-shot stages to sample; inspect the world/scene performance'}`);
+  console.log(`${id} · ${r.shots} shots · ${r.sampled ? `${r.changing}/${r.sampled} sampled stages hint at activity (not a render or score)` : 'no per-shot stages to sample; inspect the world/scene performance'}`);
+  if (film.pictureCheck) console.log(`${r.pictureFrames} output frames checked against required 9:16 subjects and inspectable solids.`);
   for (const message of r.errors) console.error(`ERROR: ${message}`);
   for (const message of r.unfinished) console.log(`DRAFT: ${message}`);
   for (const message of r.review) console.log(`LOOK: ${message}`);
