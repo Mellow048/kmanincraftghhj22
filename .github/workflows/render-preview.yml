@@ -116,23 +116,6 @@ jobs:
           retention-days: 14
           compression-level: 0
 
-      - name: Publish preview release asset
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: "preview-${{ inputs.composition }}-${{ github.run_number }}"
-          target_commitish: ${{ github.sha }}
-          name: "${{ inputs.composition }} — preview clip ${{ github.run_number }}"
-          body: |
-            Motion & camera preview clip with a contact sheet, rendered on GitHub Actions.
-            - Composition: `${{ inputs.composition }}`
-            - Frames: `${{ inputs.frames }}`
-            - Scale: `${{ inputs.scale }}`
-            - Commit: `${{ github.sha }}`
-          files: |
-            out/${{ inputs.composition }}-preview.mp4
-            out/${{ inputs.composition }}-contact.jpg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Save small directing proof to the working branch
         if: inputs.save_review_copy && github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
         env:
@@ -164,3 +147,21 @@ jobs:
             if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
           done
           exit 1
+
+      - name: Publish preview release asset
+        continue-on-error: ${{ inputs.save_review_copy }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "preview-${{ inputs.composition }}-${{ github.run_number }}"
+          target_commitish: ${{ github.sha }}
+          name: "${{ inputs.composition }} — preview clip ${{ github.run_number }}"
+          body: |
+            Motion & camera preview clip with a contact sheet, rendered on GitHub Actions.
+            - Composition: `${{ inputs.composition }}`
+            - Frames: `${{ inputs.frames }}`
+            - Scale: `${{ inputs.scale }}`
+            - Commit: `${{ github.sha }}`
+          files: |
+            out/${{ inputs.composition }}-preview.mp4
+            out/${{ inputs.composition }}-contact.jpg
+          token: ${{ secrets.GITHUB_TOKEN }}
