@@ -17,9 +17,9 @@ Follow with forced alignment & audio mix:
 from __future__ import annotations
 
 import argparse
+import asyncio
+import json
 import os
-import shutil
-import subprocess
 import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -36,25 +36,29 @@ DEFAULT_KOKORO_MODEL = os.path.expanduser("~/.cache/hyperframes/tts/models/kokor
 DEFAULT_KOKORO_VOICES = os.path.expanduser("~/.cache/hyperframes/tts/voices/voices-v1.0.bin")
 
 
-def resolve_edge_tts() -> list[str]:
-    exe = shutil.which("edge-tts") or os.path.expanduser("~/.local/bin/edge-tts")
-    if exe and os.path.exists(exe):
-        return [exe]
-    return [sys.executable, "-m", "edge_tts"]
-
-
 def synth_edge(text: str, out_path: str, voice: str, rate: str) -> None:
-    cmd = [
-        *resolve_edge_tts(),
-        "--voice",
-        voice,
-        f"--rate={rate}",
-        "--text",
-        text,
-        "--write-media",
-        out_path,
-    ]
-    subprocess.run(cmd, check=True)
+    import edge_tts
+
+    async def record():
+        boundaries = []
+        with open(out_path + ".tmp", "wb") as audio:
+            stream = edge_tts.Communicate(text, voice=voice, rate=rate, boundary="WordBoundary")
+            async for payload in stream.stream():
+                if payload["type"] == "audio":
+                    audio.write(payload["data"])
+                elif payload["type"] == "WordBoundary":
+                    off = payload["offset"] / 10_000_000
+                    end = off + payload["duration"] / 10_000_000
+                    boundaries.append([payload["text"], off, end])
+        if not boundaries:
+            raise RuntimeError("Edge TTS returned no word boundaries")
+        sidecar = os.path.splitext(out_path)[0] + ".edge-words.json"
+        with open(sidecar + ".tmp", "w", encoding="utf8") as clock:
+            json.dump(boundaries, clock, ensure_ascii=False)
+        os.replace(out_path + ".tmp", out_path)
+        os.replace(sidecar + ".tmp", sidecar)
+
+    asyncio.run(record())
 
 
 def synth_kokoro(text: str, out_path: str, voice: str, speed: float, model_path: str, voices_path: str) -> None:

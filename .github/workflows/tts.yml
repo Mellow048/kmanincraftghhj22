@@ -77,7 +77,13 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
           GAP: ${{ inputs.gap }}
           WPM: ${{ inputs.wpm }}
-        run: python3 scripts/narration.py build "$COMPOSITION" --require-alignment --gap "$GAP" --wpm "$WPM"
+        run: |
+          set -o pipefail
+          if ! python3 scripts/narration.py build "$COMPOSITION" --require-alignment --gap "$GAP" --wpm "$WPM" 2>&1 | tee align.log; then
+            msg=$(tail -15 align.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Narration timing failed::$msg"
+            exit 1
+          fi
 
       - name: Build mixed audio track
         env:

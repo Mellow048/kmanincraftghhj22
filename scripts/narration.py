@@ -287,6 +287,65 @@ def assembled_spans(raw, count, length):
     return None
 
 
+def edge_spans(raw, words, trim_start, length):
+    """Use the synthesizer's word offsets only if the complete spoken text matches.
+
+    Edge can split a hyphenated word or a contraction into multiple boundary
+    packets. Combining those spans is measured; splitting or filling a missing
+    packet would be a guess and is rejected. Offsets precede our silence trim.
+    """
+    from html import unescape
+
+    path = os.path.splitext(raw)[0] + ".edge-words.json"
+    if not os.path.exists(path):
+        return None
+
+    def key(w):
+        return re.sub(r"[^a-z0-9]", "", unescape(w).lower())
+
+    try:
+        with open(path, encoding="utf8") as f:
+            rows = [(key(w), float(a), float(b)) for w, a, b in json.load(f)]
+    except (TypeError, ValueError):
+        return None
+    packets = [(w, a, b) for w, a, b in rows if w]
+    if not packets or any(not (0 <= a < b) or (i and a < packets[i - 1][1]) for i, (_, a, b) in enumerate(packets)):
+        return None
+    parsed = []
+    i = 0
+    for word in words:
+        want = key(word)
+        if i == len(packets):
+            return None
+        start = packets[i][1]
+        letters = ""
+        while i < len(packets) and len(letters) < len(want):
+            token, _, end = packets[i]
+            letters += token
+            i += 1
+        if not want or letters != want:
+            return None
+        parsed.append((start - trim_start, end - trim_start))
+    if i != len(packets):
+        return None
+
+    fixed = []
+    for i, (a, b) in enumerate(parsed):
+        # An MP3-frame rounding discrepancy can put a provider boundary just
+        # outside the decoded speech interval. Do not accept a larger mismatch.
+        if a < -.06 or b > length + .09:
+            return None
+        a, b = max(0.0, a), min(length, b)
+        if i + 1 < len(parsed) and b > parsed[i + 1][0]:
+            if b - parsed[i + 1][0] > .055:
+                return None
+            b = parsed[i + 1][0]
+        if a >= b or (fixed and a < fixed[-1][1]):
+            return None
+        fixed.append((a, b))
+    return fixed
+
+
 def align(pcm16k, words, *, strict=False, interpolated=None):
     """[(start, end)] in seconds for each word, or None if the aligner cannot do it."""
     try:
@@ -448,6 +507,10 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
             clip_words = [w for cue in clip["cues"] for w in spoken_words(cue["text"])]
             interpolated = []
             spans = assembled_spans(p, len(clip_words), natural_dur)
+            if spans is None:
+                spans = edge_spans(p, clip_words, a / SR_ALIGN, natural_dur)
+                if spans is not None:
+                    print("    using matched Edge word boundaries")
             if spans is None:
                 spans = align(xn[a:b], clip_words, strict=require_alignment, interpolated=interpolated)
             xo = decode(p, SR_OUT, tempo, start=a / SR_ALIGN, end=b / SR_ALIGN)

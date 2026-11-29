@@ -45,6 +45,16 @@ class Alignment(unittest.TestCase):
             clock.write_text('[[0, 0.2], [0.1, 0.3]]')
             self.assertIsNone(n.assembled_spans(raw, 2, 1))
 
+    def test_edge_clock_combines_exact_subword_packets_after_trim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = str(Path(tmp, 'take.mp3'))
+            clock = Path(tmp, 'take.edge-words.json')
+            clock.write_text('[ ["sixty", 0.25, 0.5], ["four", 0.5, 0.75], ["weren&apos;t", 0.875, 1.0] ]')
+            self.assertEqual(n.edge_spans(raw, ['sixty-four', 'weren’t'], .125, 1), [(.125, .625), (.75, .875)])
+            self.assertIsNone(n.edge_spans(raw, ['sixty-five', 'weren’t'], .125, 1))
+            self.assertIsNone(n.edge_spans(raw, ['sixty-four'], .125, 1))
+            self.assertIsNone(n.edge_spans(raw, ['sixty-four', 'weren’t'], .125, .6))
+
     def test_strict_refusal_leaves_both_outputs_alone(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(n, 'ROOT', tmp):
             film = Path(tmp, 'src/videos/test'); film.mkdir(parents=True)
