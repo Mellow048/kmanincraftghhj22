@@ -1,0 +1,430 @@
+{
+  "music": {
+    "track": "Topics/InThisTown/InThisTownMusic.aac",
+    "gain": -15.7,
+    "sections": [
+      {
+        "from": "1.01",
+        "mood": "tense",
+        "gain": -1.2
+      },
+      {
+        "from": "2.01",
+        "mood": "town",
+        "gain": 0
+      },
+      {
+        "from": "4.01",
+        "mood": "tense",
+        "gain": -1
+      },
+      {
+        "from": "5.03",
+        "mood": "hope",
+        "gain": -1.4
+      },
+      {
+        "from": "6.01",
+        "mood": "town",
+        "gain": 0
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.01",
+      "to": "7.01",
+      "bed": "village",
+      "gain": -33
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.01",
+      "at": 0.11,
+      "sfx": "swish",
+      "gain": -11.2,
+      "why": "Contact or movement on 1.01"
+    },
+    {
+      "cue": "1.01",
+      "at": 0.26,
+      "sfx": "clank",
+      "gain": -8.9,
+      "why": "Contact or movement on 1.01"
+    },
+    {
+      "cue": "1.01",
+      "at": 0.48,
+      "sfx": "crack",
+      "gain": -8.9,
+      "why": "Contact or movement on 1.01"
+    },
+    {
+      "cue": "1.02",
+      "at": 0.48,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 1.02"
+    },
+    {
+      "cue": "2.01",
+      "at": 0.26,
+      "sfx": "step_grass",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.01"
+    },
+    {
+      "cue": "2.01",
+      "at": 0.65,
+      "sfx": "step_grass",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.01"
+    },
+    {
+      "cue": "2.01",
+      "at": 1,
+      "sfx": "step_grass",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.01"
+    },
+    {
+      "cue": "2.02",
+      "at": 0.41,
+      "sfx": "whoosh_low",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.02"
+    },
+    {
+      "cue": "2.02",
+      "at": 0.91,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.02"
+    },
+    {
+      "cue": "2.03",
+      "at": 0.62,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.03"
+    },
+    {
+      "cue": "2.03",
+      "at": 1.01,
+      "sfx": "plink",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.03"
+    },
+    {
+      "cue": "2.04",
+      "at": 0.83,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 2.04"
+    },
+    {
+      "cue": "3.01",
+      "at": 0.34,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 3.01"
+    },
+    {
+      "cue": "3.01",
+      "at": 0.82,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 3.01"
+    },
+    {
+      "cue": "3.02",
+      "at": 0.71,
+      "sfx": "clank",
+      "gain": -8.9,
+      "why": "Contact or movement on 3.02"
+    },
+    {
+      "cue": "3.02",
+      "at": 1.15,
+      "sfx": "clank",
+      "gain": -8.9,
+      "why": "Contact or movement on 3.02"
+    },
+    {
+      "cue": "3.03",
+      "at": 0.68,
+      "sfx": "scrape",
+      "gain": -11.2,
+      "why": "Contact or movement on 3.03"
+    },
+    {
+      "cue": "3.03",
+      "at": 1.27,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 3.03"
+    },
+    {
+      "cue": "3.04",
+      "at": 0.43,
+      "sfx": "swish",
+      "gain": -11.2,
+      "why": "Contact or movement on 3.04"
+    },
+    {
+      "cue": "3.04",
+      "at": 0.81,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 3.04"
+    },
+    {
+      "cue": "3.04",
+      "at": 1.29,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 3.04"
+    },
+    {
+      "cue": "4.01",
+      "at": 0.39,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.01"
+    },
+    {
+      "cue": "4.01",
+      "at": 1,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.01"
+    },
+    {
+      "cue": "4.01",
+      "at": 1.61,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.01"
+    },
+    {
+      "cue": "4.02",
+      "at": 0.32,
+      "sfx": "stomp",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.02"
+    },
+    {
+      "cue": "4.02",
+      "at": 0.72,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.02"
+    },
+    {
+      "cue": "4.02",
+      "at": 1.28,
+      "sfx": "stomp",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.02"
+    },
+    {
+      "cue": "4.03",
+      "at": 0.55,
+      "sfx": "clank",
+      "gain": -8.9,
+      "why": "Contact or movement on 4.03"
+    },
+    {
+      "cue": "4.03",
+      "at": 2.56,
+      "sfx": "step_wood",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.03"
+    },
+    {
+      "cue": "4.03",
+      "at": 3.96,
+      "sfx": "creak",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.03"
+    },
+    {
+      "cue": "4.04",
+      "at": 0.34,
+      "sfx": "hit",
+      "gain": -11.2,
+      "why": "Contact or movement on 4.04"
+    },
+    {
+      "cue": "4.04",
+      "at": 0.49,
+      "sfx": "crack",
+      "gain": -8.9,
+      "why": "Contact or movement on 4.04"
+    },
+    {
+      "cue": "4.04",
+      "at": 0.92,
+      "sfx": "clank",
+      "gain": -8.9,
+      "why": "Contact or movement on 4.04"
+    },
+    {
+      "cue": "5.01",
+      "at": 0.24,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.01"
+    },
+    {
+      "cue": "5.01",
+      "at": 0.71,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.01"
+    },
+    {
+      "cue": "5.01",
+      "at": 1.2,
+      "sfx": "step_stone",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.01"
+    },
+    {
+      "cue": "5.02",
+      "at": 0.6,
+      "sfx": "scrape",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.02"
+    },
+    {
+      "cue": "5.03",
+      "at": 0.48,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.03"
+    },
+    {
+      "cue": "5.03",
+      "at": 1.04,
+      "sfx": "clank",
+      "gain": -8.9,
+      "why": "Contact or movement on 5.03"
+    },
+    {
+      "cue": "5.04",
+      "at": 0.34,
+      "sfx": "power_up",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.04"
+    },
+    {
+      "cue": "5.04",
+      "at": 0.73,
+      "sfx": "clank",
+      "gain": -8.9,
+      "why": "Contact or movement on 5.04"
+    },
+    {
+      "cue": "5.05",
+      "at": 0.47,
+      "sfx": "whoosh_low",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.05"
+    },
+    {
+      "cue": "5.05",
+      "at": 0.69,
+      "sfx": "thud",
+      "gain": -8.9,
+      "why": "Contact or movement on 5.05"
+    },
+    {
+      "cue": "5.05",
+      "at": 1.02,
+      "sfx": "step_wood",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.05"
+    },
+    {
+      "cue": "5.05",
+      "at": 1.84,
+      "sfx": "creak",
+      "gain": -11.2,
+      "why": "Contact or movement on 5.05"
+    },
+    {
+      "cue": "5.05",
+      "at": 2.13,
+      "sfx": "place",
+      "gain": -8.9,
+      "why": "Contact or movement on 5.05"
+    },
+    {
+      "cue": "6.01",
+      "at": 0.54,
+      "sfx": "step_grass",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.01"
+    },
+    {
+      "cue": "6.02",
+      "at": 0.38,
+      "sfx": "stomp",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.02",
+      "trim": 2.0
+    },
+    {
+      "cue": "6.02",
+      "at": 0.85,
+      "sfx": "stomp",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.02",
+      "trim": 2.0
+    },
+    {
+      "cue": "6.03",
+      "at": 0.47,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.03"
+    },
+    {
+      "cue": "6.04",
+      "at": 0.54,
+      "sfx": "swish",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.04"
+    },
+    {
+      "cue": "6.04",
+      "at": 1.42,
+      "sfx": "plink",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.04"
+    },
+    {
+      "cue": "6.05",
+      "at": 0.58,
+      "sfx": "rustle",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.05"
+    },
+    {
+      "cue": "6.05",
+      "at": 1.31,
+      "sfx": "step_grass",
+      "gain": -11.2,
+      "why": "Contact or movement on 6.05"
+    },
+    {
+      "cue": "7.01",
+      "at": 1.7,
+      "sfx": "chime",
+      "gain": -11.2,
+      "why": "Contact or movement on 7.01"
+    }
+  ]
+}

@@ -63,6 +63,14 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/renders/
+            !/20k-hits/
+            !/Topics/*/reference/
+            !/public/audio/*/raw/
 
       - name: Node
         uses: actions/setup-node@v4
@@ -83,7 +91,10 @@ jobs:
         env:
           COMPOSITION: ${{ inputs.composition }}
           SCALE: ${{ inputs.scale }}
-        run: node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE"
+        run: |
+          chunk=270
+          if [ "$SCALE" = 0.25 ]; then chunk=110; fi
+          node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE" --chunk "$chunk"
 
   render:
     name: Frames ${{ matrix.from }}-${{ matrix.to }}
@@ -97,6 +108,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/renders/
+            !/20k-hits/
+            !/Topics/*/reference/
+            !/public/audio/*/raw/
 
       - name: Node
         uses: actions/setup-node@v4

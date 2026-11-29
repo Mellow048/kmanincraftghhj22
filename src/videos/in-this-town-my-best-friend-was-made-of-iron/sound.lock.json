@@ -1,0 +1,112 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-my-best-friend-was-made-of-iron",
+  "mix": "public/audio/in-this-town-my-best-friend-was-made-of-iron/mix.mp3",
+  "seconds": 68.4,
+  "built_from": {
+    "timing.json": "16696dd8160876cd922d6a12b0c9991315f54794",
+    "sound.json": "d12245d07e9f363e481f05b0900ec5d523a3b1b1",
+    "narration.mp3": "674953cf55ba4b8f8cb4e14720d12bcd57c7a477"
+  },
+  "mix_sha1": "00b78234906f86519a8d13e50fe682e2e4cbf586",
+  "music_sections": [
+    {
+      "from": "1.01",
+      "mood": "tense",
+      "at": 0.0
+    },
+    {
+      "from": "2.01",
+      "mood": "town",
+      "at": 5.53
+    },
+    {
+      "from": "4.01",
+      "mood": "tense",
+      "at": 25.23
+    },
+    {
+      "from": "5.03",
+      "mood": "hope",
+      "at": 45.27
+    },
+    {
+      "from": "6.01",
+      "mood": "town",
+      "at": 52.9
+    }
+  ],
+  "music_file": {
+    "path": "Topics/InThisTown/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 1,
+  "measured": {
+    "musicUnderVoiceDb": 17.2,
+    "secondsWithoutMusic": 0.5,
+    "bedsUnderVoiceDb": 33.0,
+    "sfx": 55,
+    "sfxPerMinute": 48.2,
+    "sfxKinds": 17,
+    "longestGapSeconds": 3.6,
+    "longestGapAt": 64.1,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.4,
+    "voiceOverRestWorstDb": 7.3,
+    "voiceOverRestWorst": [
+      {
+        "db": 7.3,
+        "t": 46.3,
+        "cue": "5.03",
+        "sounding": [
+          "clank"
+        ]
+      },
+      {
+        "db": 8.5,
+        "t": 51.6,
+        "cue": "5.05",
+        "sounding": [
+          "creak",
+          "place"
+        ]
+      },
+      {
+        "db": 8.9,
+        "t": 67.7,
+        "cue": "7.01",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 9.2,
+        "t": 63.4,
+        "cue": "6.05",
+        "sounding": [
+          "rustle"
+        ]
+      },
+      {
+        "db": 9.4,
+        "t": 35.5,
+        "cue": "4.03",
+        "sounding": [
+          "creak"
+        ]
+      },
+      {
+        "db": 9.6,
+        "t": 19.2,
+        "cue": "3.02",
+        "sounding": [
+          "clank"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.7,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}
