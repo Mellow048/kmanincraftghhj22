@@ -5,7 +5,7 @@
     "duck": 1.0,
     "sections": [
       {
-        "from": "1.equal",
+        "from": "1.title",
         "mood": "curious",
         "why": "Bright score from frame zero."
       },
@@ -29,13 +29,20 @@
   },
   "beds": [
     {
-      "from": "1.equal",
+      "from": "1.title",
       "to": "8.loop",
       "bed": "room",
       "gain": -32
     }
   ],
   "sfx": [
+    {
+      "cue": "1.title",
+      "at": 0.28,
+      "sfx": "coins",
+      "gain": -9,
+      "why": "The two different emerald returns land under the opening title."
+    },
     {
       "cue": "1.equal",
       "at": 0.12,
@@ -63,7 +70,8 @@
       "at": 1.08,
       "sfx": "coins",
       "gain": -10.5,
-      "why": "Right hopper load settles."
+      "why": "Right hopper load settles.",
+      "trim": 1.7
     },
     {
       "cue": "1.why",
@@ -85,14 +93,7 @@
       "sfx": "step_stone",
       "gain": -11,
       "why": "Brake beside the higher result.",
-      "trim": 0.9
-    },
-    {
-      "cue": "1.title",
-      "at": 0.57,
-      "sfx": "rustle",
-      "gain": -12,
-      "why": "Felint turns back out of the experiment."
+      "trim": 1.8
     },
     {
       "cue": "2.deposit",
@@ -136,7 +137,8 @@
       "at": 0.22,
       "sfx": "step_stone",
       "gain": -11.5,
-      "why": "Sterling crosses with the placard."
+      "why": "Sterling crosses with the placard.",
+      "trim": 0.9
     },
     {
       "cue": "2.demo",
@@ -228,7 +230,8 @@
       "at": 1.09,
       "sfx": "rustle",
       "gain": -11.3,
-      "why": "Felint draws his empty hand away instead of taking the payment."
+      "why": "Felint draws his empty hand away instead of taking the payment.",
+      "trim": 1.1
     },
     {
       "cue": "5.twenty",
@@ -243,7 +246,7 @@
       "p": 0.49,
       "sfx": "ding",
       "gain": -12,
-      "trim": 0.8
+      "trim": 4.1
     },
     {
       "cue": "6.twentyfive",
@@ -262,7 +265,8 @@
       "cue": "6.compare",
       "p": 0.49,
       "sfx": "tick",
-      "gain": -12
+      "gain": -12,
+      "trim": 1.4
     },
     {
       "cue": "6.earned",
@@ -296,7 +300,8 @@
       "cue": "7.reset",
       "p": 0.49,
       "sfx": "tick",
-      "gain": -12
+      "gain": -12,
+      "trim": 1.4
     },
     {
       "cue": "7.same16",
@@ -311,7 +316,7 @@
       "sfx": "tick",
       "gain": -10.2,
       "why": "Eyeline lands on the stack left outside the account.",
-      "trim": 1.7
+      "trim": 3.2
     },
     {
       "cue": "8.restore",

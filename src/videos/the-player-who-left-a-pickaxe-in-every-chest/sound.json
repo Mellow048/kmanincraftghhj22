@@ -92,21 +92,21 @@
   "sfx": [
     {
       "cue": "1.leave",
-      "at": 0.14,
+      "at": 0.04,
       "sfx": "step_grass",
       "gain": -11.3,
       "why": "Mira comes in with the tool."
     },
     {
       "cue": "1.leave",
-      "at": 0.67,
+      "at": 0.23,
       "sfx": "creak",
       "gain": -10.5,
       "why": "Lid begins to turn on contact."
     },
     {
       "cue": "1.leave",
-      "at": 1.79,
+      "at": 0.9799,
       "sfx": "clank",
       "gain": -9.8,
       "why": "Iron pickaxe lands on the tray.",
@@ -143,7 +143,7 @@
       "at": 0.1,
       "sfx": "step_grass",
       "gain": -10.7,
-      "why": "Last step of Mira\u2019s walk out.",
+      "why": "Last step of Mira’s walk out.",
       "trim": 1.9
     },
     {
@@ -231,30 +231,33 @@
     },
     {
       "cue": "3.brother",
-      "p": 0.49,
       "sfx": "step_wood",
-      "gain": -12
-    },
-    {
-      "cue": "3.quit",
-      "sfx": "scrape",
-      "p": 0.22,
-      "gain": -9.8,
-      "trim": 4.4
-    },
-    {
-      "cue": "3.quit",
-      "sfx": "scrape",
-      "p": 0.35,
-      "gain": -9.8,
-      "trim": 1.5
-    },
-    {
-      "cue": "3.quit",
-      "p": 0.49,
-      "sfx": "scrape",
       "gain": -12,
-      "trim": 0.9
+      "at": 1.0045
+    },
+    {
+      "cue": "3.quit",
+      "sfx": "step_stone",
+      "gain": -9.8,
+      "trim": 4.4,
+      "at": 0.3,
+      "why": "Steps to the ledge, boot skid and the fall into the shaft."
+    },
+    {
+      "cue": "3.quit",
+      "sfx": "scrape",
+      "gain": -9.8,
+      "trim": 1.5,
+      "at": 1.08,
+      "why": "Steps to the ledge, boot skid and the fall into the shaft."
+    },
+    {
+      "cue": "3.quit",
+      "sfx": "whoosh_low",
+      "gain": -12,
+      "trim": 0.9,
+      "at": 1.85,
+      "why": "Steps to the ledge, boot skid and the fall into the shaft."
     },
     {
       "cue": "3.lost",
@@ -306,7 +309,7 @@
       "at": 0.45,
       "sfx": "paper",
       "gain": -12.8,
-      "why": "Insert catches the sheet settling in Finn\u2019s grip."
+      "why": "Insert catches the sheet settling in Finn’s grip."
     },
     {
       "cue": "4.stranger",
@@ -555,6 +558,14 @@
       "sfx": "chime",
       "gain": -12,
       "trim": 1.7
+    },
+    {
+      "cue": "3.quit",
+      "at": 2.28,
+      "sfx": "clank",
+      "gain": -12,
+      "why": "The lost iron pick strikes the shaft wall below Finn.",
+      "trim": 4.8
     }
   ]
 }

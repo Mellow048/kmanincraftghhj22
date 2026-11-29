@@ -785,7 +785,19 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   }
   const cinematicLoop=felint.scenes[0].shots.at(-1);
   assert.deepEqual(cinematicLoop.to,felint.scenes[0].shots[0].from);
-  same(sample(felint,'8.loop',cinematicLoop.dur)('deposit').position, sample(felint,'1.equal',0)('deposit').position);
+  assert.equal(felint.scenes[0].shots[0].cue,'1.title','the spoken and visible topic lead the cut');
+  assert.equal(felint.captions.words[0].w,'Compound');
+  assert.equal(felint.captions.words[0].s<.10,true);
+  const firstShot=sample(felint,'1.title',0);
+  assert.ok(firstShot('opening-title'),'exact topic lettering is present on frame zero');
+  assert.equal(amount('1.title',.30,'left'),112);
+  assert.equal(amount('1.title',.30,'right'),125);
+  const lastShot=sample(felint,'8.loop',cinematicLoop.dur);
+  for(const key of ['opening-title','return-start','return-now']) same(lastShot(key).position,firstShot(key).position);
+  assert.ok(mira.scenes[0].shots.filter(s=>s.cue==='1.leave').length===2,'first release cuts in over the chest');
+  const earlyFinn=sample(mira,'3.quit',.55)('finn').position;
+  const fallingFinn=sample(mira,'3.quit',1.96)('finn').position;
+  assert.ok(fallingFinn[1]<earlyFinn[1]-.80 && fallingFinn[2]<0,'memory shows Finn really falling below the ledge');
   const start = sample(mira,'5.guide',.65), end = sample(mira,'5.guide',1.05);
   same(start('pick').position,hand(start('mira'),1));
   same(end('pick').position,hand(end('ari'),-1));

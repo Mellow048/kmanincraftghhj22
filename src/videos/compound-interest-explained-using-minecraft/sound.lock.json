@@ -2,33 +2,33 @@
   "tool": "scripts/sound.py v1",
   "film": "compound-interest-explained-using-minecraft",
   "mix": "public/audio/compound-interest-explained-using-minecraft/mix.mp3",
-  "seconds": 65.7333,
+  "seconds": 64.8,
   "built_from": {
-    "timing.json": "c467ef66a183876667e0dda655859d6a7d5231ed",
-    "sound.json": "0cfac1b9557a0ea473512f551640b58f14c7ea38",
-    "narration.mp3": "2c6b557e3ce3adb6c7e28f9c216910579b1795c7"
+    "timing.json": "be60f1c1a9c40d629105a6e986a112426199aa81",
+    "sound.json": "cb4124d6ff23cb2bed0ec7825c94247807529c5a",
+    "narration.mp3": "e7c8e58cf0f3533d4b6f5d2bcd5c8b56ca07d165"
   },
-  "mix_sha1": "23a994d5be616ad6f557126a79e7082f1e6a0961",
+  "mix_sha1": "3c1a8578211436f91379c13f7b1a91ec9c2eecb2",
   "music_sections": [
     {
-      "from": "1.equal",
+      "from": "1.title",
       "mood": "curious",
       "at": 0.0
     },
     {
       "from": "2.deposit",
       "mood": "explain",
-      "at": 8.03
+      "at": 7.1
     },
     {
       "from": "5.now",
       "mood": "wonder",
-      "at": 33.73
+      "at": 32.8
     },
     {
       "from": "7.withdraw",
       "mood": "explain",
-      "at": 51.6
+      "at": 50.67
     }
   ],
   "music_file": {
@@ -37,68 +37,71 @@
   },
   "beds": 1,
   "measured": {
-    "musicUnderVoiceDb": 11.9,
+    "musicUnderVoiceDb": 11.8,
     "secondsWithoutMusic": 0.2,
     "bedsUnderVoiceDb": 32.0,
     "sfx": 44,
-    "sfxPerMinute": 40.2,
+    "sfxPerMinute": 40.7,
     "sfxKinds": 8,
     "longestGapSeconds": 3.9,
-    "longestGapAt": 10.5,
+    "longestGapAt": 9.5,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 11.1,
-    "voiceOverRestWorstDb": 5.4,
+    "voiceOverRestMedianDb": 10.9,
+    "voiceOverRestWorstDb": 5.5,
     "voiceOverRestWorst": [
       {
-        "db": 5.4,
-        "t": 33.4,
+        "db": 5.5,
+        "t": 40.8,
+        "cue": "5.right100",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 5.8,
+        "t": 0.5,
+        "cue": "1.title",
+        "sounding": [
+          "coins"
+        ]
+      },
+      {
+        "db": 6.8,
+        "t": 8.2,
+        "cue": "2.deposit",
+        "sounding": [
+          "coins"
+        ]
+      },
+      {
+        "db": 7.1,
+        "t": 32.4,
         "cue": "4.stacks",
         "sounding": [
           "coin"
         ]
       },
       {
-        "db": 5.9,
-        "t": 14.9,
+        "db": 7.2,
+        "t": 21.1,
+        "cue": "3.eighty",
+        "sounding": [
+          "coin",
+          "ding"
+        ]
+      },
+      {
+        "db": 7.3,
+        "t": 14.6,
         "cue": "2.rate",
-        "sounding": []
-      },
-      {
-        "db": 6.4,
-        "t": 61.2,
-        "cue": "8.restore",
         "sounding": [
-          "coins"
-        ]
-      },
-      {
-        "db": 6.5,
-        "t": 20.4,
-        "cue": "3.sixteen",
-        "sounding": [
-          "coin"
-        ]
-      },
-      {
-        "db": 6.8,
-        "t": 56.9,
-        "cue": "7.same16",
-        "sounding": [
-          "coins"
-        ]
-      },
-      {
-        "db": 6.9,
-        "t": 51.1,
-        "cue": "6.earned",
-        "sounding": [
-          "coin"
+          "step_stone"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 1.0
+    "limiterMaxDb": 1.3
   },
   "failures": []
 }

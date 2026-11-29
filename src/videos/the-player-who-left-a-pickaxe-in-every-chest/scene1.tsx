@@ -1,7 +1,7 @@
 import { storyScene } from '../../engine';
 import { timing } from './kit';
 import { setShot } from './stage';
-import { afterProof, openingRetakes, payoffRetakes } from './remaster';
+import { afterProof, lostTool, openingRetakes, paceMira, payoffRetakes, punchInOpen } from './remaster';
 
 const PICTURE_CAM = timing.cues.map(({id}, i) => setShot(id, i));
 // Explicit cue order keeps the script-to-camera contract reviewable.
@@ -220,9 +220,12 @@ export const scene1 = storyScene(timing, {
       stage: PICTURE_CAM[34].stage,
     },
   ]).flatMap(shot => {
+    if(shot.cue==='1.leave')return punchInOpen;
+    if(shot.cue==='3.quit')return [lostTool];
     const opening = openingRetakes.find(take => take.cue === shot.cue);
     const retakes = payoffRetakes.get(shot.cue);
     if (shot.cue === "7.twoBack" && retakes) return [...retakes, afterProof(shot)];
-    return opening ? [opening] : retakes ?? [shot];
+    const clock=timing.cues.find(c=>c.id===shot.cue)!;
+    return (opening ? [opening] : retakes ?? [shot]).flatMap(take=>paceMira(take,clock.end-clock.start));
   }),
 });

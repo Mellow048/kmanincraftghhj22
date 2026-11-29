@@ -83,7 +83,7 @@ export function setShot(id: string, i: number): Omit<StoryShot, 'cue' | 'note'> 
     stage:(t,{p})=>{
       const ramp=Math.min(1,Math.max(0,(p-.09)/.83));
       const moves=focus==='walk'||tag==='guide'||tag==='race'||tag==='owner';
-      const primary=moves?walk([-.82,0,-1.49],[tag==='race'?-.88:-.97,0,.34],ramp):null;
+      const primary=tag==='brother'?moveBetween([-.72,0,-.21],[-.72,0,.27],t,.02,1.06):moves?walk([-.82,0,-1.49],[tag==='race'?-.88:-.97,0,.34],ramp):null;
       const guest=tag==='guide'||tag==='race'?walk([.88,0,-1.9],[.91,0,.36],Math.max(0,(ramp-.08)/.92)):null;
       const position:Vec3=primary?.position??[near?-1.24:-.72,0,.24];
       const action:AnimName=primary?.moving?'walk':tag==='hands'?'reach':tag==='broke'?'shrug':focus==='paper'?'hold':tag==='brother'?'leanOver':p<.60?'reach':'point';

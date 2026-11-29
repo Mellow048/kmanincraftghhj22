@@ -5,10 +5,10 @@
   "seconds": 87.6667,
   "built_from": {
     "timing.json": "dafecd927920a4484d3070b3c32c2eef76652087",
-    "sound.json": "aa00d86ef721adff564943bf9e8eb05c3090122a",
+    "sound.json": "eb53e57c23fd0f84a9e5b29375b8f8013bc5ed8a",
     "narration.mp3": "51920ebe2d453cbab2b787f0a02ccfd871215334"
   },
-  "mix_sha1": "74cc57f85d9cf5ff95a1372194859e4b4f2df2d2",
+  "mix_sha1": "faaa6cbb55bb69087fe0fe1b3bb7157aae4c4b1f",
   "music_sections": [
     {
       "from": "1.leave",
@@ -79,13 +79,13 @@
     "musicUnderVoiceDb": 11.2,
     "secondsWithoutMusic": 1.6,
     "bedsUnderVoiceDb": 32.7,
-    "sfx": 69,
-    "sfxPerMinute": 47.2,
-    "sfxKinds": 14,
+    "sfx": 70,
+    "sfxPerMinute": 47.9,
+    "sfxKinds": 15,
     "longestGapSeconds": 4.9,
     "longestGapAt": 13.4,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 11.2,
+    "voiceOverRestMedianDb": 11.1,
     "voiceOverRestWorstDb": 3.7,
     "voiceOverRestWorst": [
       {
@@ -111,19 +111,20 @@
         "sounding": []
       },
       {
-        "db": 4.8,
-        "t": 27.6,
-        "cue": "3.quit",
-        "sounding": [
-          "scrape"
-        ]
-      },
-      {
         "db": 4.9,
         "t": 3.4,
         "cue": "1.trail",
         "sounding": [
           "step_grass"
+        ]
+      },
+      {
+        "db": 4.9,
+        "t": 28.6,
+        "cue": "3.quit",
+        "sounding": [
+          "scrape",
+          "whoosh_low"
         ]
       },
       {

@@ -1,5 +1,6 @@
 import { Block, PixelText, SolidBox, Vox, blendPose, gaitPose, getPose, moveBetween, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
 import { EliteLead, Felint } from './kit';
+import { ColdOpenLettering } from './title';
 import { aimHand, between, ease, grip, trayKneel } from '../../pilots/directing-proof/blocking';
 import { Account, Emeralds, depositAction, left, right, mintChest, mintLead, mintOpeningShots, receiptSpot, seated } from '../../pilots/directing-proof/felint';
 
@@ -10,9 +11,9 @@ const fromLocal = (a:Vec3,b:Vec3):Vec3 => a.map((v,i)=>v+b[i]) as Vec3;
 const toReceipt = (i:number,isRight:boolean):Vec3 => fromLocal(isRight?right:left,receiptSpot(i,isRight));
 const chute = (isRight:boolean):Vec3 => [isRight?right[0]+.43:left[0]-.43,.725,-.11];
 const deposit = depositAction(true,1.107);
-const opening = mintOpeningShots[0];
+
 const low = { from:[.03,2.33,5.14] as Vec3,to:[.03,2.13,4.93] as Vec3,target:[0,.69,.06] as Vec3,fov:55 };
-const overhead = {from:[.12,3.91,3.40] as Vec3,to:[-.04,3.54,3.29] as Vec3,target:[0,.53,.02] as Vec3,fov:59};
+const overhead = {from:[.12,3.91,3.40] as Vec3,to:[-.04,3.54,3.29] as Vec3,target:[.06,.53,.02] as Vec3,fov:61};
 const sideView = (side: number) => ({from:[side*1.80,2.5,3.08] as Vec3,to:[side*1.43,2.29,2.82] as Vec3,target:[side*.68,.65,.08] as Vec3,fov:50});
 const defaultPair: NonNullable<StoryShot['subjects']> = [mintChest('left'),mintChest('right')];
 
@@ -31,6 +32,31 @@ function mint({ l=first, r=first, showRate=false, children }: {
     {children}
   </>;
 }
+
+// Cold open on the experiment's result, not the approach to the workbench.
+const resultTitle:ShotSubject={key:'opening-title',center:[0,0,0],size:[2.77,.91,.14]};
+const titleCamera={from:[.02,2.56,5.78] as Vec3,to:[.02,2.33,5.23] as Vec3,target:[.0,1.06,.02] as Vec3,fov:55};
+function resultStage(t:number) {
+  const settled=t>=.28;
+  const rain=(rightSide:boolean)=>{
+    const dest=toReceipt(2,rightSide);
+    const k=ease(t,0,.28);
+    const p=between([dest[0]+(rightSide?.23:-.20),1.02,dest[2]-.19],dest,k);
+    return <group key={rightSide?'return-now':'return-start'} position={p} scale={.72} rotation={[0,(1-k)*.26,0]}><Emeralds count={rightSide?6:4}/></group>;
+  };
+  return mint({l:settled?leftFull:secondLeft,r:settled?rightFull:secondRight,children:<>
+    <group key="opening-title" position={[0,1.83,-.57]}>
+      <Block size={[2.85,.98,.124]} color="#273b52" />
+      <Block size={[2.81,.04,.13]} position={[0,.458,0]} color="#d5ba79" />
+      <Block size={[2.81,.04,.13]} position={[0,-.458,0]} color="#56bf90" />
+      <ColdOpenLettering />
+    </group>
+    {!settled && <>{rain(false)}{rain(true)}</>}
+  </>});
+}
+const opening:StoryShot={cue:'1.title',zone:'mint',...titleCamera,
+  subjects:[resultTitle,...defaultPair],note:'The exact title is in frame from the first image. At the same time the emeralds fall into the two accounts.',stage:resultStage};
+
 
 function paymentShot(cue:string, focus:Key, l:readonly number[], r:readonly number[], pulse:number, both=false, extra?:()=>React.ReactNode):StoryShot {
   const isRight = focus==='right';
@@ -121,7 +147,8 @@ function demoShot():StoryShot {
 }
 
 export const remasteredShots: StoryShot[] = [
-  ...mintOpeningShots.map((shot,i)=>({...shot,cue:['1.equal','1.extra','1.why','1.title','2.deposit'][i]})),
+  opening,
+  ...mintOpeningShots.filter((_,i)=>i!==3).map((shot,i)=>({...shot,cue:['1.equal','1.extra','1.why','2.deposit'][i]})),
   { ...low, cue:'2.same', zone:'mint',subjects:defaultPair,stillReason:'camera-reveal',note:'Let the reference balances settle on the same line before introducing the rate.', stage:()=>mint({l:empty,r:empty}) },
   {...low,from:[-.23,2.41,5.30],to:[.20,2.06,5.08],target:[0,.96,-.09],cue:'2.rate',zone:'mint',subjects:defaultPair,stillReason:'camera-reveal',note:'Tilt up from the matched balances to the quarter-rate placard.',stage:()=>mint({l:empty,r:empty,showRate:true})},
   demoShot(),
@@ -143,7 +170,7 @@ export const remasteredShots: StoryShot[] = [
   paymentShot('5.twenty','right',leftFull,first,5),
   slotView('5.right100',1,leftFull,secondRight),
   paymentShot('6.twentyfive','right',leftFull,secondRight,6),
-  compareShot('6.final','right',leftFull,rightFull,'Show 125 with all three earned stacks in the tray.'),
+  crossCheck('6.final',true,leftFull,rightFull),
   compareShot('6.compare','pair',leftFull,rightFull,'Use the same axis to compare 112 and 125.'),
   slotView('6.earned',1,leftFull,rightFull),
   {cue:'7.withdraw',zone:'mint',...sideView(1),from:[-1.49,3.11,2.61],to:[-1.53,2.94,3.18],target:[.76,.80,.36],targetTo:[.86,.76,.52],fov:61,subjects:[mintChest('right'),mintLead,{...outside,active:[1.61,2.3]}],
@@ -169,6 +196,28 @@ export const remasteredShots: StoryShot[] = [
       </>;
     }},
   compareShot('8.follow','pair',empty,empty,'Pull back to the starting pair before the loop.'),
-  { ...opening,cue:'8.loop',from:[1.77,2.66,6.10],to:opening.from,target:opening.target,targetTo:opening.target,
-    stillReason:'camera-reveal', note:'Lead back into the exact frame-zero camera and the matching hand-held emeralds.',stage:(_,{p})=>opening.stage?.(-.55+.55*ease(p,0,.96),{dur:1,p}) },
+  { ...opening,cue:'8.loop',from:[.54,2.78,6.30],to:opening.from,target:opening.target,targetTo:opening.target,
+    stillReason:'camera-reveal', note:'Return to the opening title and the same poised emeralds, then match the exact first camera.',stage:()=>resultStage(0) },
 ];
+
+// These inserts change the information in frame (rule, existing balance,
+// or new receipt). They aren't speed ramps on a planted hand or a slow pan
+// repeated from a slightly different angle.
+const receiptCard = (text:string, side:-1|1) => <group position={[side*.66,1.03,-.58]}>
+  <Block size={[1.30,.31,.09]} color={side<0?'#263966':'#164936'} />
+  <PixelText text={text} position={[0,0,.052]} height={.19} maxWidth={1.19} color={side<0?'#b8d2ff':'#aaffcb'}/>
+</group>;
+export const emphasisTakes = new Map<string,StoryShot[]>([
+  ['2.same',[{...slotView('2.same',1,empty,empty),cut:1.46,from:[1.86,2.81,2.90],to:[1.68,2.50,2.72],target:[.58,.64,.10],fov:55,
+    note:'Check the same sixty-four in the second chest before the quarter rate appears.'}]],
+  ['2.rate',[{...sideView(-1),cue:'2.rate',cut:1.1,zone:'mint',from:[-2.67,2.43,3.54],to:[-2.51,2.21,3.32],target:[-.39,1.04,-.33],
+    subjects:[mintChest('left')], fov:58, stillReason:'camera-reveal',note:'Cut diagonally across the unchanged start stack to the printed 25% rule.',stage:()=>mint({l:empty,r:empty,showRate:true})}]],
+  ['4.start',[{...slotView('4.start',-1,first,first),cut:1.35,from:[-1.81,1.84,2.47],to:[-1.62,1.62,2.11],target:[-.65,.62,.06],fov:59,
+    note:'Freeze the reference at the original 64, not the 80 currently in the tray.',stage:()=>mint({children:receiptCard('BASE 64',-1)})}]],
+  ['5.now',[{...slotView('5.now',1,leftFull,first),cut:1.24,from:[1.75,1.89,2.63],to:[1.68,1.67,2.29],target:[.65,.67,.02],fov:57,
+    note:'Reverse the visual rule: the reference now includes that first payout.',stage:()=>mint({l:leftFull,children:receiptCard('BASE 80',1)})}]],
+  ['5.twenty',[{...slotView('5.twenty',1,leftFull,secondRight),cut:1.44,from:[2.48,2.52,1.68],to:[2.25,2.26,1.62],target:[.65,.67,.02],fov:57,
+    note:'Let the new twenty read above the two unequal rows; the emeralds are already seated.',stage:()=>mint({l:leftFull,r:secondRight,children:receiptCard('+20',1)})}]],
+  ['6.final',[{...slotView('6.final',1,leftFull,rightFull),cut:1.17,from:[-1.26,3.04,2.56],to:[-.78,2.85,2.39],target:[.62,.51,.07],fov:53,
+    note:'Reverse into the earned stacks: the final pile is larger than either earlier payment.',stage:()=>mint({l:leftFull,r:rightFull,children:receiptCard('+25',1)})}]],
+]);

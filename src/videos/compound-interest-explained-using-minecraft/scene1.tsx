@@ -1,6 +1,6 @@
 import { storyScene, type StoryShot } from '../../engine';
 import { timing } from './kit';
-import { remasteredShots } from './remaster';
+import { emphasisTakes, remasteredShots } from './remaster';
 
 const MINT_CAM: Record<string, Omit<StoryShot, 'cue'>> = Object.fromEntries(
   remasteredShots.map(({cue, ...shot}) => [cue, shot]),
@@ -8,7 +8,13 @@ const MINT_CAM: Record<string, Omit<StoryShot, 'cue'>> = Object.fromEntries(
 // Explicit cue order keeps the script-to-camera contract reviewable.
 export const scene1 = storyScene(timing, {
   id: 'scene1', title: 'Two accounts, one experiment',
-  shots: [
+  shots: ([
+    {
+      cue: "1.title",
+      ...MINT_CAM["1.title"],
+      note: "Start on the exact title in the first frame while two different returns land in the trays.",
+      stage: MINT_CAM["1.title"].stage,
+    },
     {
       cue: "1.equal",
       ...MINT_CAM["1.equal"],
@@ -26,12 +32,6 @@ export const scene1 = storyScene(timing, {
       ...MINT_CAM["1.why"],
       note: "Track Felint between the chests and stop when he notices the different outcome.",
       stage: MINT_CAM["1.why"].stage,
-    },
-    {
-      cue: "1.title",
-      ...MINT_CAM["1.title"],
-      note: "Cut to his face as he turns back with the unequal account still beside him.",
-      stage: MINT_CAM["1.title"].stage,
     },
     {
       cue: "2.deposit",
@@ -192,8 +192,8 @@ export const scene1 = storyScene(timing, {
     {
       cue: "8.loop",
       ...MINT_CAM["8.loop"],
-      note: "Match the frame-zero camera and emeralds in Felint’s grip to close the visual loop.",
+      note: "Match the frame-zero title, trays and poised emeralds to close the visual loop.",
       stage: MINT_CAM["8.loop"].stage,
     },
-  ],
+  ] as StoryShot[]).flatMap(shot => [shot, ...emphasisTakes.get(shot.cue) ?? []]),
 });

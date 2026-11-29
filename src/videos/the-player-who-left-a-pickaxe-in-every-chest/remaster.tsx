@@ -205,3 +205,57 @@ payoffRetakes.set('7.putAway',[{
     </>;
   },
 }]);
+
+// Open during the actual move, not with a waiting beat. Both angles run
+// on the same action clock, preserving the planted hinge grip and release.
+const openTake = openingRetakes[0];
+const quickOpen: NonNullable<StoryShot['stage']> = (t,info) => openTake.stage!(Math.min(2.30,.33+1.49*t),info);
+export const punchInOpen: StoryShot[] = [
+  {...openTake,stage:quickOpen,from:[-.65,2.03,4.83],to:[-.43,1.86,4.33]},
+  {...openTake,cut:.73,from:[-.35,2.82,2.65],to:[-.10,2.52,2.35],target:[.35,.63,.12],targetTo:[.24,.59,.13],fov:58,
+    subjects:[tray,{key:'tool',center:[0,.07,0],size:[.49,.27,.50]}],look:'overworld-day',
+    note:'Cut over the rim and follow the real pickaxe out of Mira’s hand while the word “pickaxe” lands.',stage:(t,info)=>quickOpen(t+.73,info)},
+];
+
+// First time this memory gets a physical ledge, a fall and a lost tool.
+// The next shot can then cut to respawn instead of miming what happened.
+export const lostTool: StoryShot = {
+  cue:'3.quit',zone:'shaft',look:'lantern-night',from:[3.98,1.66,-.81],to:[3.68,.73,-.92],target:[.03,.74,.88],targetTo:[.21,-.49,-.49],fov:62,
+  subjects:[lead('finn')],note:'Finn reaches the lip. His boot slips and the iron pick falls away before the respawn.',
+  stage:t=>{
+    const w=moveBetween([-.45,0,1.71],[.13,0,.13],t,-.02,.93);
+    const fall=ease(t,1.18,2.23);
+    const pastLip=between(w.position,[.22,0,-.37],ease(t,.85,1.17));
+    const pos=between(pastLip,[.28,-1.58,-.80],fall);
+    const yaw=2.70+.43*ease(t,.58,1.15);
+    const base=travelPose(w,t,0,.93);
+    const pose=blendPose(base,getPose('scared',0),ease(t,.76,1.37));
+    const heldTool=grip(pos,yaw,pose,1);
+    const drop=between(heldTool,[.47,-2.62,-1.26],ease(t,1.24,2.35));
+    return <>
+      <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" rotationY={yaw} position={pos} pose={pose}
+        animation={w.moving?'walk':'idle'} animDistance={w.animDistance} plantFeet breath={0} weightShift={0} face={t>.72?'wow':'calm'} lookAt={[.05,-1.2,-.59]} />
+      <group key="lost-pick" position={drop}><Pickaxe position={[0,-.27,0]} scale={.78} rotation={[-.31+fall*.9,-.3,-.38+fall*2.52]} /></group>
+    </>;
+  },
+};
+
+// Only split sentences whose second clause has a new picture: accusation,
+// evidence, memory, empty chest, repair. No changes to the voice clock.
+export function paceMira(shot:StoryShot, duration:number):StoryShot[] {
+  if(shot.cut!==undefined) return [shot];
+  const inserts: Record<string,{at:number, changes:Partial<StoryShot>}>={
+    '2.accuse':{at:2.27,changes:{from:[1.94,2.07,5.47],to:[1.51,1.87,4.98],target:[.92,1.02,.40],targetTo:[.92,.98,.42],fov:58,subjects:[lead('gus')],note:'Cut to Gus and the store chest when the accusation appears in chat.'}},
+    '2.two':{at:1.42,changes:{from:[-1.25,2.74,2.28],to:[-.98,2.50,2.08],target:[.10,.52,.24],fov:55,subjects:[tray],stillReason:'camera-reveal',note:'Two iron heads prove what Mira has been doing. A chest insert, not another wide conversation.'}},
+    '3.brother':{at:1.47,changes:{from:[.62,1.87,3.72],to:[.46,1.73,3.19],target:[-.42,1.14,.08],fov:54,subjects:[{...lead('lead'),center:[0,1.12,0],size:[.7,1.06,.60]}],stillReason:'held-beat',note:'The room reveal becomes a close shot of Finn with his hands off the keyboard.'}},
+    '4.drawing':{at:1.54,changes:{from:[.72,1.92,2.42],to:[.51,1.78,2.08],target:[-.53,1.14,-.72],fov:53,subjects:[drawing],note:'Reframe the one-pick sketch with Finn, then match that shape to the real chest.'}},
+    '5.empty':{at:1.04,changes:{from:[1.08,2.83,2.64],to:[.77,2.46,2.31],target:[.05,.45,.18],fov:52,subjects:[tray],stillReason:'camera-reveal',look:'lantern-night',note:'Cut down into the empty chest where an iron head should be.'}},
+    '6.lights':{at:1.40,changes:{from:[1.45,2.16,3.05],to:[.91,1.98,2.84],target:[.06,.70,.06],fov:58,stillReason:'camera-reveal',subjects:[{key:'fix',center:[0,.62,0],size:[1.01,1.25,1.13]}],look:'overworld-golden',note:'Move to the new warm torch as the tool trail starts to look safe again.'}},
+  };
+  const split=inserts[shot.cue];
+  if(!split||!shot.stage) return [shot];
+  const stage=shot.stage;
+  const at=split.at;
+  const read=(t:number)=>stage(t,{dur:duration,p:Math.max(0,Math.min(1,t/duration))});
+  return [{...shot,stage:t=>read(t)},{...shot,...split.changes,cut:at,stage:t=>read(t+at)}];
+}

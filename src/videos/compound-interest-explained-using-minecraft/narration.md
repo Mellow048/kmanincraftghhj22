@@ -2,10 +2,10 @@
 
 ```narration
 # clip 01-hook
+[1.title] Compound interest, explained using Minecraft.
 [1.equal] These two chests both started with sixty-four emeralds.
 [1.extra] Felint never topped them up.
 [1.why] So why does this one have thirteen more?
-[1.title] Compound interest, explained using Minecraft.
 
 # clip 02-setup
 [2.deposit] Felint puts one stack in each chest.
