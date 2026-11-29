@@ -55,6 +55,13 @@ function compareShot(cue:string, focus:Key, l:readonly number[],r:readonly numbe
   return {cue,zone:'mint',...(focus==='pair'?(high?overhead:low):sideView(focus==='left'?-1:1)),
     subjects:focus==='pair'?defaultPair:[mintChest(focus)],stillReason:'camera-reveal',note,stage:()=>mint({l,r})};
 }
+// A slot-level insert looks across the rows rather than straight down the
+// pair's axis. Use it for pile size; return to the straight-on angle for dials.
+function slotView(cue:string, side:number, l:readonly number[], r:readonly number[]): StoryShot {
+  const x=side*.66;
+  return {...compareShot(cue,side<0?'left':'right',l,r,'Look across the payout slots with this account filling the frame.'),
+    from:[x+side*1.95,2.73,1.49],to:[x+side*1.48,2.42,1.53],target:[x,.53,.10],fov:58};
+}
 const withdrawRoot:Vec3=[1.05,0,.72], yaw=-2.64;
 const trayMark=toReceipt(0,true);
 function withdrawing(t:number) {
@@ -80,7 +87,7 @@ function crossCheck(cue:string, isRight:boolean, l:readonly number[], r:readonly
     stage:t=>{
       const walk=moveBetween(from,to,t,-.1,1.18);
       const base=blendPose(getPose('idle',0),gaitPose('walk',walk.animDistance),ease(t,-.13,.18)*(1-ease(t,1.01,1.32)));
-      return mint({l,r,children:<Felint key="felint" showNameTag={false} position={walk.position} rotationY={walk.rotationY+(endYaw-walk.rotationY)*ease(t,.97,1.37)} pose={blendPose(base,getPose('leanOver',0),ease(t,1.33,2.08)*.66)} plantFeet breath={0} weightShift={0} lookAt={seated(mark)} face="calm" />});
+      return mint({l,r,children:<Felint key="felint" showNameTag={false} position={walk.position} rotationY={walk.rotationY+(endYaw-walk.rotationY)*ease(t,.97,1.37)} animation={walk.moving?'walk':'idle'} animDistance={walk.animDistance} pose={blendPose(base,getPose('leanOver',0),ease(t,1.33,2.08)*.66)} plantFeet breath={0} weightShift={0} lookAt={seated(mark)} face="calm" />});
     }};
 }
 
@@ -89,12 +96,13 @@ function demoShot():StoryShot {
     subjects:[{...mintLead,key:'sterling'}],note:'Sterling walks in with the rate card and seats it behind both trays on “demo rate”.',
     stage:t=>{
       const w=moveBetween([1.69,0,-1.48],[.53,0,-1.39],t,-.22,.72);
-      const pose=aimHand(w.position,.09,blendPose(getPose('idle',0),gaitPose('walk',w.animDistance),1-ease(t,.53,.78)),1,[.31,1.18,-.73],.66);
-      const contact=grip(w.position,.09,pose);
+      const yaw=w.rotationY+(.09-w.rotationY)*ease(t,.53,.83);
+      const pose=aimHand(w.position,yaw,blendPose(getPose('idle',0),gaitPose('walk',w.animDistance),1-ease(t,.53,.78)),1,[.31,1.18,-.73],.66);
+      const contact=grip(w.position,yaw,pose);
       const k=ease(t,.82,1.18);
       const pos=between(contact,[0,1.21,-.61],k);
       return mint({l:empty,r:empty,children:<>
-        <EliteLead key="sterling" position={w.position} rotationY={.09} pose={pose} breath={0} weightShift={0} plantFeet lookAt={pos} />
+        <EliteLead key="sterling" position={w.position} rotationY={yaw} pose={pose} animation={w.moving?'walk':'idle'} animDistance={w.animDistance} breath={0} weightShift={0} plantFeet lookAt={pos} />
         <group position={pos}>
           <Block size={[1.05,.38,.08]} color="#26344e" />
           <PixelText text="DEMO RATE" position={[0,.021,.048]} height={.135} color="#ffd77c" />
@@ -109,13 +117,13 @@ export const remasteredShots: StoryShot[] = [
   {...low,from:[-.23,2.41,5.30],to:[.20,2.06,5.08],target:[0,.96,-.09],cue:'2.rate',zone:'mint',subjects:defaultPair,stillReason:'camera-reveal',note:'Tilt up from the matched balances to the quarter-rate placard.',stage:()=>mint({l:empty,r:empty,showRate:true})},
   demoShot(),
   paymentShot('3.first','pair',empty,empty,4,true),
-  compareShot('3.sixteen','left',first,first,'Isolate the first deposit in its own spot in the tray.'),
+  slotView('3.sixteen',-1,first,first),
   compareShot('3.eighty','pair',first,first,'Drop to the eye line of both balances at 80.'),
   compareShot('3.equal80','pair',first,first,'Go overhead again to see the same size and location.' ,true),
   crossCheck('4.start',false,first,first),
   paymentShot('4.flat','left',first,first,4),
   paymentShot('4.left112','left',secondLeft,first,4),
-  compareShot('4.stacks','left',leftFull,first,'Keep the camera above the third tray spot: all three payments are equal.'),
+  slotView('4.stacks',-1,leftFull,first),
   crossCheck('5.now',true,leftFull,first),
   {cue:'5.retain',zone:'mint',...sideView(1),from:[2.02,2.54,3.84],to:[1.76,2.43,3.65],target:[.92,.79,.38],fov:55,subjects:[mintChest('right'),mintLead],
     note:'Felint reaches toward the first payment, considers taking it, then draws his hand back without touching it.',
@@ -124,11 +132,11 @@ export const remasteredShots: StoryShot[] = [
       return <><Felint key="felint" showNameTag={false} position={withdrawRoot} rotationY={yaw} pose={pose} plantFeet breath={0} weightShift={0} lookAt={trayMark} />{mint({l:leftFull,r:first})}</>;
     }},
   paymentShot('5.twenty','right',leftFull,first,5),
-  compareShot('5.right100','right',leftFull,secondRight,'Bring the hundred counter next to the two visibly different stacks.'),
+  slotView('5.right100',1,leftFull,secondRight),
   paymentShot('6.twentyfive','right',leftFull,secondRight,6),
   compareShot('6.final','right',leftFull,rightFull,'Show 125 with all three earned stacks in the tray.'),
   compareShot('6.compare','pair',leftFull,rightFull,'Use the same axis to compare 112 and 125.'),
-  compareShot('6.earned','right',leftFull,rightFull,'Sweep past all three increasingly large payments.'),
+  slotView('6.earned',1,leftFull,rightFull),
   {cue:'7.withdraw',zone:'mint',...sideView(1),from:[2.20,2.25,3.86],target:[.92,.72,.18],fov:55,subjects:[mintChest('right'),mintLead],
     note:'Run the alternate test: Felint physically pulls out the first payment. The count drops from 80 to 64 as the stack clears the tray.',
     stage:(t)=>{const {pose,hand}=withdrawing(t);
@@ -144,7 +152,7 @@ export const remasteredShots: StoryShot[] = [
   { ...mintOpeningShots[4],cue:'8.restore',from:[2.9,2.33,4.08],target:[1.07,.83,.63],note:'Set up the original deposit again; the right stack registers on contact.',stage:(t)=>{
       const a=deposit(t);
       return <>
-        <Felint key="felint" showNameTag={false} position={a.pos} rotationY={a.yaw} pose={a.pose} plantFeet breath={0} weightShift={0} lookAt={a.drop} />
+        <Felint key="felint" showNameTag={false} position={a.pos} rotationY={a.yaw} pose={a.pose} animation={a.move.moving?'walk':'idle'} animDistance={a.move.animDistance} plantFeet breath={0} weightShift={0} lookAt={a.drop} />
         <group key="right" position={right}><Account selected pos={[0,0,0]} amount={a.arrived?64:0} /></group>
         <group key="left" position={left}><Account selected={false} pos={[0,0,0]} amount={64} /></group>
         <group key="deposit" position={a.drop}><Emeralds /></group>
@@ -153,5 +161,5 @@ export const remasteredShots: StoryShot[] = [
     }},
   compareShot('8.follow','pair',empty,empty,'Pull back to the starting pair before the loop.'),
   { ...opening,cue:'8.loop',from:[-2.53,2.36,5.39],to:opening.from,target:opening.target,targetTo:opening.target,
-    stillReason:'camera-reveal', note:'Return to the exact frame-zero camera and the matching hand-held emeralds.',stage:(_,{p})=>opening.stage?.(0,{dur:1,p}) },
+    stillReason:'camera-reveal', note:'Lead back into the exact frame-zero camera and the matching hand-held emeralds.',stage:(_,{p})=>opening.stage?.(-.55+.55*ease(p,0,.96),{dur:1,p}) },
 ];

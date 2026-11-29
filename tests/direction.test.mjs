@@ -780,7 +780,7 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   same(withdraw('withdrawn').position, hand(withdraw('felint'),1));
   const cinematicLoop=felint.scenes[0].shots.at(-1);
   assert.deepEqual(cinematicLoop.to,felint.scenes[0].shots[0].from);
-  same(sample(felint,'8.loop',1)('deposit').position, sample(felint,'1.equal',0)('deposit').position);
+  same(sample(felint,'8.loop',cinematicLoop.dur)('deposit').position, sample(felint,'1.equal',0)('deposit').position);
   const start = sample(mira,'5.guide',.65), end = sample(mira,'5.guide',1.05);
   same(start('pick').position,hand(start('mira'),1));
   same(end('pick').position,hand(end('ari'),-1));

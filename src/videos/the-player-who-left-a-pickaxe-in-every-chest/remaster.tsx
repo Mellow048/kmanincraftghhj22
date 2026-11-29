@@ -22,7 +22,7 @@ function duringHandoff(t:number) {
   const receives=ease(t,.23,handover)*(1-ease(t,handoffEnd,1.36));
   const pm = aimHand(walkM.position,yawM,travelPose(walkM,t,1.06,2.23),1,aimPoint,reaches);
   const pa = aimHand(walkA.position,yawA,travelPose(walkA,t,1.19,2.31),-1,aimPoint,receives);
-  return {m:walkM.position, a:walkA.position, yawM, yawA, pm, pa,
+  return {m:walkM.position, a:walkA.position, walkM, walkA, yawM, yawA, pm, pa,
     tool:between(grip(walkM.position,yawM,pm),grip(walkA.position,yawA,pa,-1),ease(t,handover,.82))};
 }
 function Tool({at,angle=[.14,-.22,-.36],keyName='pick'}:{at:Vec3;angle?:Vec3;keyName?:string}) {
@@ -33,12 +33,12 @@ function Tool({at,angle=[.14,-.22,-.36],keyName='pick'}:{at:Vec3;angle?:Vec3;key
 export const guide:StoryShot = {
   cue:'5.guide',zone:'tunnel',grade:'lantern-story',
   from:[-.68,1.85,5.10],to:[.12,1.81,6.64],target:[0,.92,.48],targetTo:[.10,1.05,1.92],fov:54,
-  subjects:[lead('mira'),lead('ari'),held],note:'Ari reaches to take the pickaxe from Mira. Once he has it, the two turn and follow the same torchlight out.',
+  subjects:[lead('mira'),lead('ari'),held],note:'Ari reaches to take the pickaxe from Mira. Once he has it, stay ahead of both as they turn and follow the torchlight out.',
   stage:t=>{
     const h=duringHandoff(t);
     return <>
-      <ServerPlayer key="mira" role="hero" shirtColor="#9957aa" position={h.m} rotationY={h.yawM} pose={h.pm} plantFeet breath={0} weightShift={0} lookAt={t<1.05?aimPoint:[-.4,1.42,3.4]} face="calm" />
-      <ServerPlayer key="ari" role="friendB" position={h.a} rotationY={h.yawA} pose={h.pa} plantFeet breath={0} weightShift={0} lookAt={t<1.21?aimPoint:[.2,1.36,3.5]} face={t<.97?'uneasy':'smile'} />
+      <ServerPlayer key="mira" role="hero" shirtColor="#9957aa" position={h.m} rotationY={h.yawM} pose={h.pm} animation={t>1.29&&h.walkM.moving?'walk':'idle'} animDistance={h.walkM.animDistance} plantFeet breath={0} weightShift={0} lookAt={t<1.05?aimPoint:[-.4,1.42,3.4]} face="calm" />
+      <ServerPlayer key="ari" role="friendB" position={h.a} rotationY={h.yawA} pose={h.pa} animation={t>1.40&&h.walkA.moving?'walk':'idle'} animDistance={h.walkA.animDistance} plantFeet breath={0} weightShift={0} lookAt={t<1.21?aimPoint:[.2,1.36,3.5]} face={t<.97?'uneasy':'smile'} />
       {Tool({at:h.tool})}
     </>;
   },
@@ -87,12 +87,12 @@ function arrivalTool(t:number,release:number,side:1|-1,to:Vec3,keyName:string) {
 }
 const finaleTakes:StoryShot[] = [
   {cue:'7.race',zone:'trail',...startCam,from:[.38,2.66,8.45],to:[.19,2.23,6.36],target:[.41,.86,1.94],targetTo:[-.02,.82,.99],fov:60,
-    subjects:[lead('miner'),lead('finn')],note:'Follow the older miner and Finn down separate lanes; the miner brakes beside the tool first.',stage:t=>{
+    subjects:[lead('miner'),lead('finn')],note:'Track from behind as the older miner and Finn take separate lanes; the miner brakes beside the tool first.',stage:t=>{
       const m=moveBetween([1.43,0,2.62],runner,t,.12,1.77);
       const f=moveBetween([-.67,0,2.75],[-.84,0,1.16],t,.39,2.03);
       return <>{Station()}{Tool({at:single,angle:flat})}
         {Runner({position:m.position,yaw:2.86+.89*ease(t,1.53,1.98),pose:travelPose(m,t,.12,1.77)})}
-        <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={f.position} rotationY={3.10-.64*ease(t,1.75,2.37)} pose={travelPose(f,t,.39,2.03)} lookAt={single} plantFeet breath={0} weightShift={0} />
+        <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={f.position} rotationY={3.10-.64*ease(t,1.75,2.37)} pose={travelPose(f,t,.39,2.03)} animation={f.moving?'walk':'idle'} animDistance={f.animDistance} lookAt={single} plantFeet breath={0} weightShift={0} />
       </>;
     }},
   {cue:'7.one',zone:'trail',...insertCam,subjects:[tray,{...held,center:[0,.03,0],size:[.53,.18,.54]}],stillReason:'camera-reveal',
@@ -126,3 +126,65 @@ const finaleTakes:StoryShot[] = [
 ];
 export const payoffRetakes = new Map<string,StoryShot[]>(finaleTakes.map(s=>s.cue).map(cue=>[cue,finaleTakes.filter(s=>s.cue===cue)]));
 payoffRetakes.set(guide.cue,[guide]);
+
+// In the middle, move people for decisions rather than recycling a reach/point loop.
+const questionChest:Vec3=[.02,.025,.15];
+function confrontation(t:number) {
+  const miraFrom:Vec3=[-.87,0,.49], miraTo:Vec3=[-1.29,0,.86];
+  const gusIn=moveBetween([1.04,0,-1.67],[1.08,0,.42],t,.18,1.53);
+  const step=moveBetween(miraFrom,miraTo,t,2.47,3.22);
+  const stand=travelPose(step,t,2.47,3.22);
+  const glance=ease(t,.85,1.58);
+  const show=ease(t,4.12,5.28);
+  const miraYaw=.93-.53*show;
+  const miraPose=aimHand(step.position,miraYaw,aimHand(step.position,miraYaw,stand,1,[-.86,1.13,1.22],show),-1,[-1.65,1.13,1.14],show);
+  const gusYaw=gusIn.rotationY+(-1.48-gusIn.rotationY)*ease(t,1.38,1.95);
+  const gusPose=aimHand(gusIn.position,gusYaw,travelPose(gusIn,t,.18,1.53),1,[.08,.72,.46],glance*(1-ease(t,2.21,2.49)));
+  return <>
+    <ServerPlayer key="mira" role="hero" shirtColor="#9957aa" nameTag="Mira" position={step.position} rotationY={miraYaw} pose={miraPose} breath={0} weightShift={0} plantFeet lookAt={glance<.5?questionChest:[.85,1.38,.50]} face={show>.5?'calm':'uneasy'} />
+    <ServerPlayer key="gus" role="bully" nameTag="Gus" position={gusIn.position} rotationY={gusYaw} pose={gusPose} animation={gusIn.moving?'walk':'idle'} animDistance={gusIn.animDistance} breath={0} weightShift={0} plantFeet lookAt={[-1.26,1.4,.83]} face="frown" />
+    <group key="chest" position={questionChest}><LoadChest position={[0,0,0]} open={.2+.4*ease(t,.08,.64)} label="STORE" /></group>
+    <SolidBox name="store chest" position={[.02,.25,.15]} size={[.94,.5,.88]} />
+  </>;
+}
+payoffRetakes.set('2.accuse',[{
+  cue:'2.accuse', zone:'trail',from:[.45,2.18,7.08],to:[.27,2.09,7.06],target:[.13,.92,-.1],targetTo:[-.27,.92,.53],fov:56,
+  subjects:[lead('mira'),lead('gus'),tray],hud:{chat:[{sender:'Gus',text:'Stop taking our tools.'}],typing:true},
+  note:'Gus walks in on Mira at the chest, points at the store, and makes her step back before showing her hands.', stage:t=>confrontation(t),
+}]);
+payoffRetakes.set('2.hands',[{
+  cue:'2.hands',zone:'trail',from:[-1.70,1.77,4.0],to:[-1.33,1.54,3.52],target:[-1.30,1.18,.86],targetTo:[-1.29,1.09,.98],fov:48,
+  subjects:[{...lead('mira'),center:[0,1.17,0],size:[.78,.98,.54]}],note:'Cut to Mira as both empty hands turn into view. Gus’s accusation now has a visible answer.', stage:t=>confrontation(4.5333+t),
+}]);
+
+const paperEye:Vec3=[-.41,1.38,-.76];
+function paperStage(t:number) {
+  const mark:Vec3=[-.44,0,-1.13], yaw=.24;
+  const show=ease(t,.35,1.58);
+  const pose=aimHand(mark,yaw,blendPose(getPose('idle',0),getPose('leanOver',0),.28*(1-show)),1,[-.05,1.28,-.54],.70+.30*show);
+  const paper=grip(mark,yaw,pose);
+  const mira=moveBetween([1.39,0,-.59],[.85,0,-.91],t,.35,1.43);
+  return <>
+    <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={mark} rotationY={yaw} pose={pose} breath={0} weightShift={0} plantFeet lookAt={t<1.7?paper:[.85,1.36,-.91]} />
+    <ServerPlayer key="mira" role="hero" shirtColor="#9957aa" position={mira.position} rotationY={mira.rotationY+(.18-mira.rotationY)*ease(t,1.28,1.80)}
+      animation={mira.moving?'walk':'idle'} animDistance={mira.animDistance} pose={travelPose(mira,t,.35,1.43)} plantFeet breath={0} weightShift={0} lookAt={paper} />
+    <group key="drawing" position={paper} rotation={between([-1.11,.21,-.23],[-.12,.21,.08],show)}>
+      <group position={[-.26,.185,0]}>
+        <Block size={[.59,.41,.025]} color="#fcf4d4" />
+        <Block position={[0,-.058,.018]} size={[.35,.19,.014]} color="#8e582d" />
+        <Block position={[0,.051,.018]} size={[.37,.069,.013]} color="#b48146" />
+        <Block position={[0,.018,.029]} size={[.05,.066,.014]} color="#f4ba5b" />
+        <Pickaxe position={[-.09,.052,.029]} rotation={[0,0,-.72]} headColor="#747880" scale={.21} />
+      </group>
+    </group>
+  </>;
+}
+const drawing:ShotSubject={key:'drawing',center:[-.26,.19,0],size:[.59,.43,.039]};
+payoffRetakes.set('4.desk',[{
+  cue:'4.desk',zone:'irl',from:[.71,2.04,4.57],to:[.84,1.85,3.46],target:[.47,.97,-.71],targetTo:[.25,1.04,-.89],fov:54,
+  subjects:[lead('finn'),lead('mira'),drawing],note:'Start from behind Mira as she steps closer, then favor Finn lifting the keepsake into view with his own hand.',stage:t=>paperStage(t),
+}]);
+payoffRetakes.set('4.drawing',[{
+  cue:'4.drawing',zone:'irl',from:[.54,1.61,1.51],to:[.35,1.52,1.25],target:paperEye,fov:44,
+  subjects:[drawing],stillReason:'camera-reveal',note:'Move to Finn’s hand and focus on the one-pick drawing, held in the same grip as the previous shot.',stage:t=>paperStage(2.47+t*.05),
+}]);

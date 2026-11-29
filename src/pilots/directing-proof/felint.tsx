@@ -34,7 +34,7 @@ export const depositAction = (deposit: boolean, contact: number) => {
     const crouch = ease(t,contact-.45,contact-.05)*(1-ease(t,contact+.15,contact+.55));
     const base = blendPose(step.moving ? gaitPose('walk',step.animDistance) : getPose('idle',0),getPose('crouch',0),crouch);
     const pose=aimHand(step.position,yaw,base,1,[set[0]+side*.13,.80,.22],.38+.62*ease(t,contact-.57,contact-.05)*(1-ease(t,contact+.16,contact+.62)));
-    return {pos:step.position, pose};
+    return {pos:step.position, pose, move:step};
   };
   const release = at(contact);
   const origin = grip(release.pos,yaw,release.pose);
@@ -70,12 +70,12 @@ function stage(t:number) {
   const placing=t<2.5||t>=8.0333;
   const a=placing?(t<2.5?cold(t):repeat(t)):null;
   const path=moveBetween([-1.18,0,1.14],[1.07,0,.98],t,4.13,5.54);
-  const check = a ?? {pos:path.position, yaw:1.55 + 2.2*ease(t,5.3,5.9) + 2.5*ease(t,6.08,6.76), pose:blendPose(path.moving?gaitPose('walk',path.animDistance):getPose('idle',0), getPose('crouch',0), .42*ease(t,5.1,5.91)*(1-ease(t,7.36,8.02)))};
+  const check = a ?? {pos:path.position, move:path, yaw:1.55 + 2.2*ease(t,5.3,5.9) + 2.5*ease(t,6.08,6.76), pose:blendPose(path.moving?gaitPose('walk',path.animDistance):getPose('idle',0), getPose('crouch',0), .42*ease(t,5.1,5.91)*(1-ease(t,7.36,8.02)))};
   const pay= t>=2.61 && t<8.0333;
   const fly=(start:number)=>ease(t,start,start+.40);
   const leftPaid=pay&&t>=3.04, rightPaid=pay&&t>=3.58;
   return <>
-    <Felint key="felint" showNameTag={false} position={check.pos} rotationY={check.yaw} pose={check.pose} breath={0} weightShift={0} plantFeet
+    <Felint key="felint" showNameTag={false} position={check.pos} rotationY={check.yaw} pose={check.pose} animation={check.move.moving?'walk':'idle'} animDistance={check.move.animDistance} breath={0} weightShift={0} plantFeet
       lookAt={t<2.5?seated(left):t>=6.30&&t<8.0333?[2.80,1.65,3.27]:seated(right)} face={t>3.58&&t<7.5?'wow':'calm'} shadow />
     <group key="left" position={left}><Account selected={false} pos={[0,0,0]} amount={leftPaid?112:t<2.5&&!a?.arrived?0:64} payment={leftPaid?4:0} /></group>
     <group key="right" position={right}><Account selected pos={[0,0,0]} amount={rightPaid?125:t>=8.0333&&!a?.arrived?0:64} payment={rightPaid?7:0} /></group>
