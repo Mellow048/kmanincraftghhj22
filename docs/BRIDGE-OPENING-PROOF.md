@@ -13,3 +13,7 @@ This is a silent 10.5-second picture proof, not a release cut. It doesn't replac
 The useful transfer from Monster Village is a clearly recognizable mob parent sharing the kid's space in the opening, and the practical use of a mob trait. Here the ambiguity comes from the spider's leverage on a beam, not a hidden family identity or a raid.
 
 Preflight: `npm run rehearse -- bridge-opening-proof --draft`. Format and framing checks do not prove the hand reads on the post or the eyes read under a board. Check those contacts on the exported 9:16 picture before aligning the voice and applying this rig to the collapse scene.
+
+## First MP4 review
+
+GitHub `46250054252`: all 315 frames decoded at 540×960. The shoe and board read, the step onto the bank is clear, and the leg reaches the edge. However, the spider's eye row looked like one red slash from the side, and the boy blocked Dad's chest and striking hand on the warning shot. Turn the spider's face toward the opening lens, add a restrained cool fill beneath the deck, and put the warning camera on the unobstructed side. This is still a silent blocking test; no changes to the voice.

@@ -27,6 +27,8 @@ const World=()=> <Zone name="crossing">
   <SolidBox name="knocking post" position={post} size={[.24,1.19,.20]} />
   <Torch position={[-1.13,1.07,.83]} light={1.95} />
   <Torch position={[1.04,.26,-2.83]} light={1.6} />
+  <pointLight position={[1.95,-.28,.20]} color="#83b2de" intensity={5.1} distance={4.8} />
+  <pointLight position={[-.76,1.54,1.25]} color="#f6ca9c" intensity={2.7} distance={4.4} />
   <LightPool position={[-.77,.018,1.42]} width={4.1} depth={2.65} color="#ffcc9b" opacity={.23} />
   {[[2.84,3.47],[-2.79,2.17],[1.96,-3.79],[-1.97,-4.36]].map(([x,z],i)=><Tree key={x} position={[x,0,z]} height={3.9+.3*i} leaf="#304e55" />)}
 </Zone>;
@@ -48,9 +50,11 @@ function mum(t:number) {
   return <group key="mum" position={[x,y,z]}>
     <Block position={[0,.025,-.47]} size={[.64,.48,.75]} color={skin} />
     <Block position={[0,.21,-.47]} size={[.39,.14,.52]} color="#514d5e" />
-    <Block position={[0,0,.18]} size={[.44,.43,.45]} color={skin} />
-    <group key="eyes" position={[0,.025,.41]}>
+    <group position={[0,0,.18]} rotation={[0,1.32,0]}>
+      <Block size={[.44,.43,.45]} color={skin} />
+      <group key="eyes" position={[0,.025,.228]}>
       {[-1,1].flatMap(k=>[[.14,.073,.072],[.075,.002,.088],[.188,.126,.040]].map(([a,b,s])=><Block key={`${k}/${a}`} position={[k*a,b,.011]} size={[s,s,.018]} color="#a41740" emissive="#e3294d" emissiveIntensity={1.25} castShadow={false} />))}
+      </group>
     </group>
     {[-1,1].flatMap(k=>[0,1,2,3].map(i=>{
       const a:Vec3=[k*.23,-.02,.10-i*.14];
@@ -95,8 +99,8 @@ const cuts=[0,1.72,3.53,6.05,8.0,10.5];
 const timing:Timing={fps:30,duration:10.5,words:[],cues:cuts.slice(0,-1).map((start,i)=>({id:`bridge-${i}`,start,end:cuts[i+1],text:''}))};
 const shots:StoryShot[]=[
   {cue:'bridge-0',zone:'crossing',from:[2.88,.04,.81],to:[2.65,.13,.78],target:[.56,-.26,.49],fov:50,subjects:[eyes,shoe,edge],note:'The cream shoe sits over the lit eyes; a small twitch in the loose plank puts both in the same narrow frame.',stage:crossing},
-  {cue:'bridge-1',zone:'crossing',from:[3.7,1.56,1.40],to:[3.46,1.43,1.34],target:[.48,.37,.51],fov:55,subjects:[boy,eyes],note:'Wider angle locates the bank, the boy looking down, and the spider shifting out from beside the pier.',stage:t=>crossing(t+cuts[1])},
-  {cue:'bridge-2',zone:'crossing',from:[2.46,1.50,-1.14],to:[2.11,1.43,-1.01],target:[-.94,.90,1.49],fov:56,subjects:[dad],note:'Dad steps to the lit post and strikes three times. Keep his pale forearm separate from his ribs and the lantern.',stage:t=>crossing(t+cuts[2])},
+  {cue:'bridge-1',zone:'crossing',from:[3.92,1.66,-.35],to:[3.76,1.48,-.26],target:[.48,.37,.51],fov:55,subjects:[boy,eyes],note:'Wider angle locates the bank, the boy looking down, and the spider shifting out from beside the pier.',stage:t=>crossing(t+cuts[1])},
+  {cue:'bridge-2',zone:'crossing',from:[-3.15,1.50,-1.04],to:[-2.91,1.43,-.95],target:[-.94,.90,1.49],fov:56,subjects:[dad],note:'Dad steps to the lit post and strikes three times. Keep his pale forearm separate from his ribs and the lantern.',stage:t=>crossing(t+cuts[2])},
   {cue:'bridge-3',zone:'crossing',from:[3.46,1.36,2.82],to:[3.46,1.56,2.50],target:[.47,.53,.93],targetTo:[.51,.62,1.18],fov:59,subjects:[boy,edge],note:'Cut on the recoil. The boy steps back to the bank before the plank rises a second time.',stage:t=>crossing(t+cuts[3])},
   {cue:'bridge-4',zone:'crossing',from:[2.49,-.51,.79],to:[2.30,-.43,.81],target:[.61,-.39,.49],fov:49,subjects:[eyes,edge],note:'Low angle puts the hoof-like joint, lip of the plank and eyes in one frame. The leg follows the lifting plank at the lip.',stage:t=>crossing(t+cuts[4])},
 ];
