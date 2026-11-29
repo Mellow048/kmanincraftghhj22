@@ -1,0 +1,62 @@
+{
+  "film": "compound-interest-explained-using-minecraft",
+  "README": "Explainer sound sheet (~40 SFX/min, mandatory explainer_bgm_loop.wav under narration). CI builds the mix after TTS. Rebuild with `python3 scripts/sound.py build compound-interest-explained-using-minecraft`.",
+  "music": {
+    "track": "Topics/Explainer/explainer_bgm_loop.wav",
+    "gain": -16.2,
+    "sections": [
+      { "from": "1.hook", "mood": "explain", "why": "Upbeat Explainer loop kept ~18 dB below narrator." },
+      { "from": "2.spend", "mood": "wonder", "gain": 0, "why": "The save-or-spend choice beat." },
+      { "from": "3.sterling", "mood": "hope", "gain": 0, "why": "Sterling struts in gold." },
+      { "from": "3.zero", "mood": "dark", "gain": -2, "why": "Sterling's empty chest." },
+      { "from": "4.count", "mood": "wonder", "gain": 0, "why": "The doubling count-up." },
+      { "from": "5.chart", "mood": "explain", "gain": 0, "why": "Chart wall payoff." },
+      { "from": "6.bank", "mood": "explain", "gain": 0, "why": "The real-world rule." },
+      { "from": "6.late", "mood": "sad", "gain": -2, "why": "Start late, snowball never rolls." },
+      { "from": "7.loop", "mood": "explain", "gain": 0, "why": "Brisk return for seamless replay loop." }
+    ]
+  },
+  "beds": [
+    { "from": "1.hook", "to": "2.fat", "bed": "sky" },
+    { "from": "3.sterling", "to": "3.zero", "bed": "sky" },
+    { "from": "4.stack", "to": "4.math", "bed": "sky" },
+    { "from": "5.chart", "to": "5.rule", "bed": "sky" },
+    { "from": "6.bank", "to": "6.age", "bed": "room" },
+    { "from": "7.back", "to": "7.first", "bed": "sky" },
+    { "from": "7.loop", "to": "7.loop", "bed": "sky" }
+  ],
+  "sfx": [
+    { "cue": "1.hook", "word": "Minecraft.", "sfx": "blip", "why": "Hook opener accent." },
+    { "cue": "1.secret", "word": "emerald", "sfx": "coin", "why": "The single emerald glints." },
+    { "cue": "1.watch", "sfx": "swish", "why": "Cut onto Felint leaning in." },
+    { "cue": "2.spend", "word": "sword", "sfx": "clank", "why": "The diamond sword tempts." },
+    { "cue": "2.plant", "word": "plants", "sfx": "dig", "why": "Emerald goes into the soil." },
+    { "cue": "2.double", "word": "doubles", "sfx": "pop", "why": "The pile doubles." },
+    { "cue": "2.fat", "word": "chest", "sfx": "creak", "why": "Chest strains at the seams." },
+    { "cue": "3.sterling", "word": "Sterling,", "sfx": "power_up", "why": "Sterling's strut." },
+    { "cue": "3.laugh", "word": "spent.", "sfx": "chime", "why": "Mocking laugh flourish." },
+    { "cue": "3.burn", "word": "barely", "sfx": "swish", "why": "Sword swing across frame." },
+    { "cue": "3.zero", "word": "empty.", "sfx": "buzz", "why": "Empty chest buzz." },
+    { "cue": "4.stack", "sfx": "whoosh_low", "why": "Reverse low angle on the growing pile." },
+    { "cue": "4.count", "word": "sixteen,", "sfx": "count", "why": "Count-up ticks." },
+    { "cue": "4.big", "word": "thousand", "sfx": "coins", "why": "A hoard of emeralds." },
+    { "cue": "4.quiet", "word": "slept.", "sfx": "tick", "why": "Silent accumulation beat." },
+    { "cue": "4.math", "word": "week.", "sfx": "register", "why": "Day-ten beats a miner's week." },
+    { "cue": "5.chart", "word": "chart", "sfx": "whoosh", "why": "BarChart wall slams." },
+    { "cue": "5.flat", "word": "stays", "sfx": "tick", "why": "Sterling's flat line." },
+    { "cue": "5.reason", "word": "earnings", "sfx": "slide_up", "why": "Earnings earn earnings." },
+    { "cue": "5.small", "word": "bigger", "sfx": "pop", "why": "Numbers doubling morph." },
+    { "cue": "5.rule", "word": "Two.", "sfx": "stamp", "why": "The whole trick, stamped." },
+    { "cue": "6.bank", "word": "banks", "sfx": "whoosh", "why": "Cut into the bank hall." },
+    { "cue": "6.safe", "word": "little,", "sfx": "coin", "why": "Interest pay drops in." },
+    { "cue": "6.again", "word": "snowballs.", "sfx": "power_up", "why": "Snowball gathering speed." },
+    { "cue": "6.late", "word": "late,", "sfx": "slide_down", "why": "The late snowball never rolls." },
+    { "cue": "6.age", "word": "lifting.", "sfx": "chime", "why": "Time does the heavy lifting." },
+    { "cue": "7.back", "word": "spent", "sfx": "swish", "why": "Split the two chests." },
+    { "cue": "7.back", "word": "tomorrow's.", "sfx": "coin", "why": "Felint plants tomorrow's." },
+    { "cue": "7.day30", "word": "twenty", "sfx": "whoosh_low", "why": "DAY 30 hoard reveal." },
+    { "cue": "7.day30", "sfx": "coins", "why": "Emerald rain on the stall." },
+    { "cue": "7.first", "word": "emerald,", "sfx": "tick", "why": "Day one resolves." },
+    { "cue": "7.loop", "word": "that's", "sfx": "ding", "why": "Chime back into Frame 0." }
+  ]
+}
