@@ -74,12 +74,12 @@ const c:ShotSubject={key:'creeper',center:[0,.79,0],size:[.67,1.65,.72]};
 const cat:ShotSubject={key:'cat',center:[0,.38,.08],size:[.52,.82,1.11]};
 const cuts=[0,1.93,3.54,4.45,6.79,8.41];
 const shots:StoryShot[]=[
-  {cue:'beat-0',zone:'farm',from:[.48,2.10,7.46],to:[.31,2.02,7.54],target:[.23,.98,.03],fov:65,subjects:[a,c,cat],note:'A cat watches from a crate as the farmer looks down and a Creeper approaches behind.',stage:farm},
-  {cue:'beat-1',zone:'farm',from:[-.20,1.66,6.22],to:[-.18,1.58,5.95],target:[.03,.91,-.36],fov:59,subjects:[a,c],note:'The farmer recoils and the Creeper starts to flash. Do not cut away before the threat reads.',stage:t=>farm(t+cuts[1])},
+  {cue:'beat-0',zone:'farm',from:[1.24,2.10,7.58],to:[1.09,2.02,7.53],target:[.22,.98,.03],fov:68,subjects:[a,c,cat],note:'A cat watches from a crate as the farmer looks down and a Creeper approaches behind.',stage:farm},
+  {cue:'beat-1',zone:'farm',from:[1.09,1.66,6.34],to:[.86,1.58,6.07],target:[.16,.91,-.36],fov:62,subjects:[a,c],note:'The farmer recoils and the Creeper starts to flash. Do not cut away before the threat reads.',stage:t=>farm(t+cuts[1])},
   {cue:'beat-2',zone:'farm',from:[-.52,1.44,4.66],to:[-.39,1.31,4.58],target:[-.65,.91,.90],targetTo:[-.11,.66,.68],fov:59,subjects:[cat],note:'Track the cat springing from the crate, clear of its front edge, to the ground between the farmer and the Creeper.',stage:t=>farm(t+cuts[2])},
   {cue:'beat-3',zone:'farm',from:[1.85,1.90,5.83],to:[2.55,1.84,5.71],target:[.59,.98,.27],targetTo:[3.13,.84,-1.05],fov:60,subjects:[{...cat,active:[0,.93]},c],note:'The Creeper looks down at the cat, stops flashing, pivots, and bolts down the path.',stage:t=>farm(t+cuts[3])},
   {cue:'beat-4',zone:'farm',from:[1.22,1.60,4.94],to:[1.04,1.52,4.53],target:[-.47,.74,.32],targetTo:[-.81,.71,.32],fov:62,subjects:[a,cat],note:'The cat walks back while the farmer lowers a hand to thank it.',stage:t=>farm(t+cuts[4])},
   {cue:'beat-5',zone:'farm',from:[.53,1.44,3.36],to:[.28,1.31,3.03],target:[-.77,.69,.30],fov:54,subjects:[a,cat],note:'Finish on the cat leaning into the pet, rather than a title card.',stage:t=>farm(t+cuts[5])},
 ];
 const scene=storyScene(clock(cuts,11),{id:'farm',title:'Cat patrol',shots});
-export const film=defineFilm({id,title:'My Cat Stopped a Creeper',pictureCheck:true,World,scenes:[scene],look:'overworld-golden',post:{exposure:.94,shaders:{preset:'lantern-story',bloom:.19,threshold:1.5,diffusion:.035,veil:.008,shafts:0}},audio:{src:`audio/${id}/mix.mp3`}});
+export const film=defineFilm({id,title:'My Cat Stopped a Creeper',pictureCheck:true,World,scenes:[scene],look:'overworld-day',post:{exposure:.92,shaders:{preset:'lantern-story',bloom:.19,threshold:1.5,diffusion:.035,veil:.008,shafts:0}},audio:{src:`audio/${id}/mix.mp3`}});

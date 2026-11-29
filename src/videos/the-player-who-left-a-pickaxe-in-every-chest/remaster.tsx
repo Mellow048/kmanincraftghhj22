@@ -160,11 +160,11 @@ payoffRetakes.set('2.hands',[{
   subjects:[{...lead('mira'),center:[0,1.17,0],size:[.78,.98,.54]}],note:'Cut to Mira as both empty hands turn into view. Gus’s accusation now has a visible answer.', stage:t=>confrontation(4.5333+t),
 }]);
 
-const paperEye:Vec3=[-.41,1.38,-.76];
+const paperEye:Vec3=[-.39,1.19,-.76];
 function paperStage(t:number) {
   const mark:Vec3=[-.44,0,-1.13], yaw=.24;
   const show=ease(t,.35,1.58);
-  const pose=aimHand(mark,yaw,blendPose(getPose('idle',0),getPose('leanOver',0),.28*(1-show)),1,[-.05,1.28,-.54],.70+.30*show);
+  const pose=aimHand(mark,yaw,blendPose(getPose('idle',0),getPose('leanOver',0),.28*(1-show)),1,[.04,1.01,-.46],.70+.30*show);
   const paper=grip(mark,yaw,pose);
   const mira=moveBetween([1.39,0,-.59],[.85,0,-.91],t,.35,1.43);
   return <>
