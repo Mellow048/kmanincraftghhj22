@@ -1,7 +1,7 @@
 import type { ShotSubject } from "../../engine";
 import {
   Balance,
-  CitizenLead,
+  Felint,
   CommandBoard,
   EliteLead,
   EmeraldFountain,
@@ -23,7 +23,7 @@ import {
 /**
  * EXPLAINER STARTER SCENE (Remaster v3.5) — Physical 3D visual metaphors + seamless Frame-0 loop:
  *   - Shot 1 (`1.hook`) & Shot 4 (`4.loop`) share exact CLIMAX_CAM & ShopStall -> infinite loop!
- *   - Shot 2 (`2.problem`) stages CitizenLead ("Miles") with FloatingItemPyramid + tipping Balance scale.
+ *   - Shot 2 (`2.problem`) stages CitizenLead ("Felint") with FloatingItemPyramid + tipping Balance scale.
  *   - Shot 3 (`3.leader`) stages EliteLead ("Sterling") + CommandBoard typewriter + EmeraldFountain explosion!
  */
 
@@ -36,13 +36,12 @@ const CLIMAX_CAM = { ...cam.push({
   fov: 44,
 }), handheld: 0 };
 
-const person: ShotSubject = { key: 'miles', center: [0, .89, 0], size: [.76, 1.78, .60], body: [.30, 1.66] };
+const person: ShotSubject = { key: 'felint', center: [0, .89, 0], size: [.76, 1.78, .60], body: [.30, 1.66] };
 const market = [person, { key: 'stall', center: [0, 1.25, 0], size: [1.4, 2.5, .85] }] satisfies ShotSubject[];
 const climaxMarket = (t: number) => (
   <>
     <ShopStall key="stall" price={t > 0.7 ? 20 : 10} position={on(PLACE.hall, 0.47, 0, -2.45)} t={t} />
-    <CitizenLead key="miles"
-      nameTag="Miles"
+    <Felint key="felint"
       position={on(PLACE.hall, -0.78, 0, -1.56)}
       rotationY={0.35}
       animation={t > 0.7 ? "scared" : "point"}
@@ -66,7 +65,7 @@ export const scene1 = storyScene(timing, {
       subjects: market,
       ...CLIMAX_CAM,
       zone: "hall",
-      note: "Frame-0 cold climax hook: ShopStall price flips 10->20 while Miles reacts and emeralds burst upward.",
+      note: "Frame-0 cold climax hook: ShopStall price flips 10->20 while Felint reacts and emeralds burst upward.",
       stage: (t) => climaxMarket(t),
     },
     {
@@ -83,7 +82,7 @@ export const scene1 = storyScene(timing, {
         fov: 46,
       }),
       zone: "square",
-      note: "Front 9:16 two-shot: Miles builds a FloatingItemPyramid while the Balance scale tips against him.",
+      note: "Front 9:16 two-shot: Felint builds a FloatingItemPyramid while the Balance scale tips against him.",
       stage: (t) => {
         const walk = ease(ramp(t, 0, 0.65));
         const tip = ease(ramp(t, Math.max(0.2, problemLook - 0.1), problemLook + 0.5));
@@ -95,9 +94,8 @@ export const scene1 = storyScene(timing, {
               tilt={-0.38 * tip}
               right={<Pickaxe scale={0.65} />}
             />
-            <CitizenLead key="miles"
-              nameTag="Miles"
-              position={on(PLACE.square, -1.10 + walk * 0.45, 0, 0.1 + walk * 0.3)}
+            <Felint key="felint"
+                      position={on(PLACE.square, -1.10 + walk * 0.45, 0, 0.1 + walk * 0.3)}
               rotationY={walk < 0.95 ? Math.atan2(.45, .30) : .45}
               animation={walk < 0.95 ? "walk" : "shrug"}
               animDistance={walk * Math.hypot(.45, .30)}

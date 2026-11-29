@@ -480,9 +480,11 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       if (alike === 3) r.review.push(`${where}: third consecutive opening with nearly the same view angle and frame size. Does the cut reveal anything new?`);
       prior = view.start;
       if (strict && sampleCameraPose && last >= first) {
+        const solids = solidsFor(s.zone);
+        if (!solids.length) r.errors.push(`${where}: No inspectable World solids in ${s.zone ? `zone '${s.zone}'` : 'the set'}. Mount the world and verify the shot's zone; use Vox or named SolidBox proxies.`);
         r.pictureFrames += pictureCheck({
           shot: s, fps, aspect, first, last, stageAt: scene.sampleStage && (t => scene.sampleStage(i, t)),
-          cameraAt: sampleCameraPose, solids: solidsFor(s.zone), print: stagePrint,
+          cameraAt: sampleCameraPose, solids, print: stagePrint,
           clockMotion: (a, b) => ACTING_ANIMS.has(b.props.animation) && (b.props.blend ?? 1) > .05 &&
             Number.isFinite(b.props.time ?? b.props.t) && Number.isFinite(a.props.time ?? a.props.t) &&
             (b.props.time ?? b.props.t) !== (a.props.time ?? a.props.t),

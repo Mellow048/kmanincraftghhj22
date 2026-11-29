@@ -45,7 +45,7 @@ const World: React.FC = () => <>
   <Vox kind="planks" position={[-1.82,.18,-4.22]} size={[1.32,.34,.78]} />
   <Vox kind="planks" position={[1.53,.18,-4.02]} size={[1.23,.34,.74]} />
   {[[-4.9, 1.4, 4.1], [4.9, -2, 4.9], [-5.7, -5.4, 5.3], [6.5, 3.4, 3.8], [3.8,-6.4,5.5]].map(([x,z,h],i) => <Tree key={i} position={[x,0,z]} height={h} leaf={i % 2 ? '#6b8a3a' : '#517d48'} />)}
-  {[-2.24,-1.7,1.61,2.50,3.05].map((x,i) => <Poppy key={i} position={[x,0,1.00 + i * .43]} scale={.8 + .12 * (i % 3)} />)}
+  {[-2.24,-1.7,2.11,2.63,3.19].map((x,i) => <Poppy key={i} position={[x,0,1.00 + i * .43]} scale={.8 + .12 * (i % 3)} />)}
   <LightPool position={[0,.018,-1.94]} width={3.2} depth={2.9} color="#ffbc67" opacity={.21} />
   <LightPool position={[0,.003,.60]} width={3.3} depth={2.0} color="#ffdb91" opacity={.18} />
   <Glow position={[.28,2.30,-2.05]} size={.70} color="#ffc16e" opacity={.28} />
@@ -159,5 +159,5 @@ const scene = storyScene(timing, {id:'the-coop',title:'The key to the coop',shot
 ]});
 
 export const film = defineFilm({id,title:'In This Town, the Chickens Had the Keys — Picture Pilot',pictureCheck:true,
-  look:'overworld-golden',post:{shaders:'vibrant-day',exposure:1.09},audio:{src:`audio/${id}/pilot.wav`},scenes:[scene],
+  look:'overworld-golden',post:{shaders:'vibrant-day',exposure:1.09},audio:{src:`audio/${id}/pilot.wav`},World,scenes:[scene],
 });

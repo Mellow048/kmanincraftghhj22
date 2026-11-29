@@ -10,7 +10,7 @@ import { Crown, NameTag, PeakedCap, Spectacles, TopHat } from "./props";
  * InThisTown's Villagers in Explainer videos. This topic belongs to its own dedicated
  * Explainer channel, and every video pairs TWO contrasting recurring leads:
  *
- *   1. `CitizenLead` ("Miles") — the everyday / struggling / mistake-making worker.
+ *   1. `Felint` (built on `CitizenLead`) — the everyday / struggling / mistake-making worker.
  *      Copper-auburn hair (`hairLayer`), terracotta jacket + satchel strap, cream undershirt,
  *      round wire spectacles option, slate workwear trousers, sneakers.
  *
@@ -38,7 +38,7 @@ export type CitizenLeadProps = AvatarBase & {
   glasses?: boolean;
   /** Carry a leather satchel strap across his torso. Default true. */
   satchel?: boolean;
-  /** Optional floating nameplate over his head (e.g. "Miles" or story name like "Paul"). */
+  /** Optional nameplate for supporting citizens and archived cuts. Use Felint for the lead of new Explainers. */
   nameTag?: string;
   /** Rotation of nameplate if camera is off-axis. */
   nameTagYaw?: number;
@@ -107,6 +107,13 @@ export const CitizenLead: React.FC<CitizenLeadProps> = ({
   </group>
 );
 };
+
+/** The canonical protagonist for all new Explainers. The legacy "leo" variant is just a skin key. */
+export const FELINT_NAME = "Felint";
+export const Felint: React.FC<Omit<CitizenLeadProps, "nameTag"> & { showNameTag?: boolean }> = ({
+  showNameTag = true,
+  ...props
+}) => <CitizenLead {...props} nameTag={showNameTag ? FELINT_NAME : undefined} />;
 
 export type EliteVariant = "pres" | "general" | "tycoon";
 

@@ -26,7 +26,7 @@ import {
 
 | Component | Role | Signature Look | Key Props |
 |---|---|---|---|
-| **`CitizenLead`** | **Character 1 (Miles):** Struggling / worker / mistake-maker | Copper-auburn `hairLayer`, terracotta work coat + cream placket + messenger satchel strap, wire spectacles, slate trousers, sneakers | `glasses`, `satchel`, `nameTag`, `animation`, `arms`, `face`, `lookAt`, `pose` |
+| **`Felint`** | **Character 1:** Struggling / worker / mistake-maker | Copper-auburn `hairLayer`, terracotta work coat + cream placket + messenger satchel strap, wire spectacles, slate trousers, sneakers | `glasses`, `satchel`, `nameTag`, `animation`, `arms`, `face`, `lookAt`, `pose` |
 | **`EliteLead`** | **Character 2 (Sterling):** Rich / put-together / ruler / pres | Champagne-blonde or commander `hairLayer`, midnight navy coat with brass buttons & white belt (`"general"`) OR silk crimson tie & gold clip (`"pres"`) OR top hat (`"tycoon"`), gold rim | `variant` (`"pres" \| "general" \| "tycoon"`), `crown`, `nameTag`, `animation`, `arms`, `face`, `pose` |
 | **`Official`** | Moderator, Supreme Judge, Pope, Bank Clerk | Crimson velvet robe + peaked cap (`"mod"`), white ceremonial robe + gold-trim mitre (`"pope"`), or black judicial robe (`"judge"`) | `role` (`"mod" \| "pope" \| "judge"`), `children` (e.g. `<CrownCushion />`) |
 | **`ExplainerCrowd`** | Citizens, top-hat townsfolk, uniformed soldiers | Multi-toned citizens, historic top-hat wearers (`"historical"`), or blue-coated peaked-cap troops (`"soldier"`) | `positions`, `rotationY`, `style` (`"citizen" \| "historical" \| "soldier"`), `animation` |

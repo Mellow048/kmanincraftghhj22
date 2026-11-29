@@ -12,6 +12,9 @@ For each cue, write the **visible action → consequence**, which face/prop must
 
 ## Describe what the camera must see
 
+Start by passing `World` to `defineFilm`. Rehearsal rejects a checked shot if its active world has no inspectable solids. The first chicken pilot passed subject checks without its coop because the composition did not mount `World`; this guard catches that failure before wasting a render. It is not proof the set looks right in the final image.
+
+
 ```tsx
 {
   cue: '3.open',

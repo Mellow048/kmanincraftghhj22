@@ -19,7 +19,7 @@
    "id": "2.problem",
    "start": 1.2709,
    "end": 3.6968,
-   "text": "Miles wants rules that work while the chests sit empty."
+   "text": "Felint wants rules that work while the chests sit empty."
   },
   {
    "id": "3.leader",
@@ -31,7 +31,7 @@
    "id": "4.loop",
    "start": 5.822,
    "end": 7.8629,
-   "text": "Miles thought a vote solved it, and that's"
+   "text": "Felint thought a vote solved it, and that's"
   }
  ],
  "words": [
@@ -56,7 +56,7 @@
    "e": 1.181
   },
   {
-   "w": "Miles",
+   "w": "Felint",
    "s": 1.271,
    "e": 1.495
   },
@@ -146,7 +146,7 @@
    "e": 5.732
   },
   {
-   "w": "Miles",
+   "w": "Felint",
    "s": 5.822,
    "e": 6.047
   },

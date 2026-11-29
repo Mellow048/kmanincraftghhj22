@@ -2,7 +2,7 @@ import type { Timing, Vec3 } from "../../engine";
 export { moveBetween, SolidBox } from "../../engine";
 import {
   // Channel-distinct cast (NEVER InThisTown Hero or Villager)
-  CitizenLead,
+  Felint,
   EliteLead,
   Official,
   ExplainerCrowd,
@@ -95,7 +95,7 @@ import timingJson from "./timing.json";
  * All shared props and the two distinct channel leads live in Topics/Explainer.
  */
 export {
-  CitizenLead,
+  Felint,
   EliteLead,
   Official,
   ExplainerCrowd,

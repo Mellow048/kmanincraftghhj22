@@ -9,6 +9,8 @@ Start with:
 npm run new -- "Inflation Explained Using Minecraft" --topic explainer
 ```
 
+**Lead name is always Felint.** For new Explainers use `<Felint />` from the topic kit; it supplies the canonical nameplate. Write **Felint** in narration and captions too, never Leo or Miles. The legacy `variant="leo"` is a skin key, not a character name. Leave approved cuts unchanged.
+
 ## 1. Visual Metaphor Formula (Zero Stiff Talking Heads)
 **Every sentence MUST have a physical 3D gag or metaphor moving on screen** — never just two characters standing in place explaining:
 * **Prices & Markets:** **`ShopStall`** (wooden counter + torches + spinning floating Pickaxe + **`PriceBillboard`**) — flip `price` (`10 -> 20`) on the exact `wordAt` with `<Puffs>` + `<Bits>`!

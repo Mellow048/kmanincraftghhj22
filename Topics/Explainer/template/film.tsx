@@ -10,7 +10,7 @@ import { scene1 } from "./scene1";
  * Read Topics/Explainer/STUDY-NAPOLEON-EXPLAINER.md before adding scenes.
  *
  * Core pillars:
- *   1. Distinct channel cast: CitizenLead (Miles) vs EliteLead (Sterling) — NEVER InThisTown Hero/Villager.
+ *   1. Distinct channel cast: Felint vs EliteLead (Sterling) — NEVER InThisTown Hero/Villager.
  *   2. Fast story cuts (`storyScene`, ~1.1–1.9s median cut) across grounded detailed <Zone> sets.
  *   3. Composite multi-part props (DetailedBookshelf, RuleBoard, Crown, BallotBox, StoneBillboard) — zero bare box props.
  *   4. Cold-open climax (Frame 0) -> 8 beats -> seamless mid-sentence loop ("..., and that's").

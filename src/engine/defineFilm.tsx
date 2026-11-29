@@ -214,6 +214,9 @@ export function defineFilm(config: FilmConfig): Film {
   if (!config.id.match(/^[a-z0-9]+(-[a-z0-9]+)*$/)) {
     throw new Error(`Film id "${config.id}" must be kebab-case, e.g. "the-schedule".`);
   }
+  if (config.pictureCheck && !config.World) {
+    throw new Error(`Picture-checked film "${config.id}" must mount its set: pass World to defineFilm.`);
+  }
   if (config.scenes.length === 0) throw new Error("A film needs at least one scene.");
 
   const ids = new Set<string>();

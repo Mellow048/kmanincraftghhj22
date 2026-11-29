@@ -12,7 +12,7 @@ import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -180,6 +180,11 @@ test('every narrated starter scaffolds with its own identity; drafts rehearse bu
       assert.deepEqual(directionReport(film, timing, { film: { captions: true } }, undefined, { sampleCameraPose }).errors, [], id);
       if (['in-this-town', 'server-lore', 'explainer'].includes(topic)) assert.equal(film.pictureCheck, true);
       if (topic === 'explainer') {
+        const starter = fs.readFileSync(path.join(tmp, 'src/videos', id, 'narration.md'), 'utf8');
+        assert.match(starter, /Felint/);
+        assert.doesNotMatch(starter, /\b(Miles|Leo)\b/i);
+        const element = film.scenes[0].sampleStage(0, 0).props.children[1];
+        assert.equal(element.type(element.props).props.nameTag, 'Felint');
         const scene = film.scenes[0], opening = scene.shots[0], ending = scene.shots.at(-1);
         const startPose = sampleCameraPose(opening, opening.at), lastPose = sampleCameraPose(ending, (Math.round(scene.duration * film.fps) - 1) / film.fps);
         assert.ok(startPose.position.distanceTo(lastPose.position) < .006, 'loop rejoins the opening camera');
@@ -652,7 +657,7 @@ test('Remaster v3: grounded lie/sleep, cam.front/twoShot/fitWidth, anti-back, le
 });
 
 const subject = (key, center = [0, .8, 0], size = [.50, 1.60, .50]) => ({ key, center, size, body: [.20, 1.60] });
-const checked = ({ stage, world, subjects = [subject('lead')], shot: change = {}, fps = 30 } = {}) => directionReport({
+const checked = ({ stage, world = () => createElement(Vox, { position: [0, -.5, 0], size: [20, 1, 20] }), subjects = [subject('lead')], shot: change = {}, fps = 30 } = {}) => directionReport({
   fps, pictureCheck: true, width: 1080, height: 1920, World: world,
   scenes: [{ id: 'test', duration: 1, shots: [{ ...shot, from: [0, 1, 6], to: [0, 1, 5.5], target: [0, 1, 0], handheld: 0, subjects, ...change }], sampleStage: stage }],
 }, null, null, null, { sampleCameraPose });
@@ -695,4 +700,19 @@ test('motion needs visible acting or a real reveal, not just a clock or unequal 
   const reveal = { stillReason: 'camera-reveal' };
   assert.deepEqual(checked({ stage: () => lead(), shot: reveal }).errors, []);
   assert.match(checked({ stage: () => lead(), shot: { ...reveal, ease: 'hold' } }).errors.join(), /camera-reveal needs visible camera travel/);
+});
+
+
+test('picture-checked builds reject an unmounted World or empty zone, including the real pilot', async () => {
+  const film = await loadFilm(root, 'chickens-had-the-keys');
+  assert.equal(typeof film.World, 'function');
+  assert.throws(() => mod.defineFilm({ ...film, World: undefined }), /pass World to defineFilm/);
+  const result = directionReport(film, null, null, null, { sampleCameraPose });
+  assert.equal(result.pictureFrames, 360);
+  assert.deepEqual(result.errors, []);
+  const empty = checked({ world: () => null, stage: (_, t) => lead([t / 2, 0, 0]) });
+  assert.match(empty.errors.join(), /No inspectable World solids/);
+  const zone = checked({ shot: { zone: 'unused' }, stage: (_, t) => lead([t / 2, 0, 0]), world: () =>
+    createElement(mod.Zone, { name: 'coop' }, createElement(Vox, { position: [0, -.5, 0], size: [10, 1, 10] })) });
+  assert.match(zone.errors.join(), /No inspectable World solids in zone 'unused'/);
 });
