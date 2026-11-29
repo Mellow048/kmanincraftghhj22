@@ -9,14 +9,20 @@ import { loadTopic, readScript } from './check-story-film.mjs';
 
 async function loadRehearsal(root, id) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw Error('Expected a film id (kebab-case).');
-  const entry = path.join(root, 'src/videos', id, 'film.tsx');
-  await fs.access(entry);
+  let entry = path.join(root, 'src/videos', id, 'film.tsx');
+  try { await fs.access(entry); }
+  catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    entry = path.join(root, 'src/pilots', id, 'film.tsx');
+    await fs.access(entry);
+  }
+  const pilot = entry === path.join(root, 'src/pilots', id, 'film.tsx');
   const out = path.join(root, 'out'); await fs.mkdir(out, { recursive: true });
   const scratch = await fs.mkdtemp(path.join(out, '.rehearse-'));
   try {
     const outfile = path.join(scratch, 'film.mjs');
     await build({ stdin: { contents: `export { film } from ${JSON.stringify(entry)}; export { sampleCameraPose } from "./src/engine/camera-pose";`, resolveDir: root }, outfile, platform: 'node', format: 'esm', target: 'node22', packages: 'external', bundle: true, jsx: 'automatic', logLevel: 'silent' });
-    return await import(pathToFileURL(outfile));
+    return { ...await import(pathToFileURL(outfile)), pilot };
   } finally { await fs.rm(scratch, { recursive: true, force: true }); }
 }
 
@@ -29,7 +35,10 @@ async function main() {
   if (!id || extra || !['--draft', '--final', '--pre-render'].includes(mode)) throw Error('Usage: npm run rehearse -- <film-id> [--final | --pre-render]');
   // These explicitly registered lighting benches have no actors, script or audio.
   if (['scenery-day', 'scenery-sunset', 'scenery-night'].includes(id)) { console.log('Lighting bench, not a narrative film.'); return; }
-  const { film, sampleCameraPose } = await loadRehearsal(root, id);
+  const { film, sampleCameraPose, pilot } = await loadRehearsal(root, id);
+  if (pilot && (mode !== '--draft' || !film.pictureCheck || film.totalSeconds < 10 || film.totalSeconds > 15)) {
+    throw Error('A picture pilot must use pictureCheck, run 10–15 seconds, and rehearse in --draft mode for the preview workflow.');
+  }
   const topic = film.topic && loadTopic(root, film.topic);
   if (film.topic && !topic) throw Error(`Unknown topic: ${film.topic}`);
   const dir = path.join(root, 'src/videos', id);
