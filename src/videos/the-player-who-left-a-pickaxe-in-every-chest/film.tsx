@@ -9,11 +9,8 @@ import { scene1 } from "./scene1";
  * A SERVER LORE FILM (Topics/ServerLore):
  * Read Topics/ServerLore/README.md + docs/VIRAL-DIRECTION-MANUAL.md before expanding scenes.
  *
- * Pillars:
- *   1. 7-beat wholesome SMP mystery -> IRL secret reveal -> Owner (!) rally -> Minecraft fix -> story CTA.
- *   2. 3D world-space SMP UI (`ServerPlayer` nametags, `ServerChatBox`, `Clock3AM`).
- *   3. Two-track Up soundtrack switching per mood section via `Topics/ServerLore/SOUND.md`:
- *      `up_happy.m4a` (trimmed cleanly past 0:01 -> 0:02+, boosted) & `up_sad.m4a` (boosted).
+ * Owner-directed rewrite: stay in the SMP from opening to payoff. One continuous score;
+ * the reason for the spare pickaxes reads through the mine action, not a desktop cutaway.
  */
 export const film = defineFilm({
   id: "the-player-who-left-a-pickaxe-in-every-chest",

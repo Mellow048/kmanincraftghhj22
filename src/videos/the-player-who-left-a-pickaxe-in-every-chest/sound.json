@@ -36,28 +36,25 @@
       },
       {
         "from": "3.brother",
-        "mood": "sad",
-        "track": "Topics/ServerLore/up_sad.m4a",
-        "trackFrom": 0.6,
-        "why": "Cut to the quiet bedroom and the drawing."
+        "mood": "curious",
+        "why": "The same instrumental keeps playing: make room for tools and cave air, not a sad-music cue.",
+        "gain": -2.8
       },
       {
         "from": "5.empty",
         "mood": "tense",
-        "track": "Topics/ServerLore/up_sad.m4a",
-        "why": "The trail is empty in the dark."
+        "why": "The melody continues below the empty chest and tunnel action.",
+        "gain": -2.0
       },
       {
         "from": "6.owner",
         "mood": "hope",
-        "track": "Topics/ServerLore/up_happy.m4a",
-        "trackFrom": 2.0,
-        "why": "Return to a clear statement of the main tune."
+        "why": "Bring the continuous track back up as the Owner opens the trail.",
+        "gain": -1.0
       },
       {
         "from": "7.race",
         "mood": "town",
-        "track": "Topics/ServerLore/up_happy.m4a",
         "gain": 0.3,
         "why": "Keep the tune through the callback."
       }
@@ -73,8 +70,8 @@
     {
       "from": "3.brother",
       "to": "4.promise",
-      "bed": "room",
-      "gain": -34
+      "bed": "cave",
+      "gain": -32
     },
     {
       "from": "5.empty",
@@ -231,98 +228,87 @@
     },
     {
       "cue": "3.brother",
-      "sfx": "step_wood",
-      "gain": -12,
-      "at": 1.0045
+      "at": 1.1,
+      "sfx": "hit",
+      "gain": -9.4,
+      "why": "Pick bites into the seam."
     },
     {
-      "cue": "3.quit",
-      "sfx": "step_stone",
-      "gain": -9.8,
-      "trim": 4.4,
-      "at": 0.3,
-      "why": "Steps to the ledge, boot skid and the fall into the shaft."
-    },
-    {
-      "cue": "3.quit",
+      "cue": "3.brother",
+      "at": 2.12,
       "sfx": "scrape",
-      "gain": -9.8,
-      "trim": 1.5,
-      "at": 1.08,
-      "why": "Steps to the ledge, boot skid and the fall into the shaft."
+      "gain": -8.8,
+      "why": "The edge chips away."
     },
     {
       "cue": "3.quit",
+      "at": 0.34,
+      "sfx": "scrape",
+      "gain": -9,
+      "why": "Boot skids at the edge."
+    },
+    {
+      "cue": "3.quit",
+      "at": 1.06,
       "sfx": "whoosh_low",
-      "gain": -12,
-      "trim": 0.9,
-      "at": 1.85,
-      "why": "Steps to the ledge, boot skid and the fall into the shaft."
+      "gain": -9.7,
+      "why": "Finn and the pick fall through the shaft."
     },
     {
-      "cue": "3.lost",
-      "sfx": "step_stone",
-      "p": 0.22,
-      "gain": -9.8,
-      "trim": 1.9
-    },
-    {
-      "cue": "3.lost",
-      "sfx": "step_stone",
-      "p": 0.35,
-      "gain": -9.8
-    },
-    {
-      "cue": "3.lost",
-      "p": 0.49,
-      "sfx": "step_stone",
-      "gain": -12
-    },
-    {
-      "cue": "3.lost",
-      "p": 0.77,
-      "sfx": "step_stone",
-      "gain": -12
+      "cue": "3.quit",
+      "at": 1.98,
+      "sfx": "clank",
+      "gain": -8.2,
+      "why": "The iron pick strikes below him."
     },
     {
       "cue": "3.need",
-      "p": 0.49,
-      "sfx": "scrape",
-      "gain": -12
+      "at": 0.16,
+      "sfx": "pop",
+      "gain": -11,
+      "why": "Quick respawn into the side passage."
     },
     {
-      "cue": "4.desk",
-      "at": 0.75,
-      "sfx": "step_wood",
-      "gain": -11.3,
-      "why": "Mira steps toward her brother."
+      "cue": "3.need",
+      "at": 0.69,
+      "sfx": "step_stone",
+      "gain": -10,
+      "why": "Finn follows the torch."
     },
     {
-      "cue": "4.desk",
-      "at": 1.46,
-      "sfx": "paper",
-      "gain": -10.7,
-      "why": "Finn raises the sheet into the light."
-    },
-    {
-      "cue": "4.drawing",
-      "at": 0.45,
-      "sfx": "paper",
-      "gain": -12.8,
-      "why": "Insert catches the sheet settling in Finn’s grip."
+      "cue": "3.need",
+      "at": 1.37,
+      "sfx": "step_stone",
+      "gain": -10,
+      "why": "He plants beside the lit crate."
     },
     {
       "cue": "4.stranger",
-      "p": 0.49,
-      "sfx": "clank",
-      "gain": -10.4
+      "at": 0.35,
+      "sfx": "creak",
+      "gain": -10,
+      "why": "The lid follows his hand."
+    },
+    {
+      "cue": "4.stranger",
+      "at": 1.05,
+      "sfx": "plink",
+      "gain": -10.3,
+      "why": "The spare iron tool is revealed."
     },
     {
       "cue": "4.promise",
-      "p": 0.49,
-      "sfx": "paper",
-      "gain": -12,
-      "trim": 1.8
+      "at": 0.5,
+      "sfx": "step_stone",
+      "gain": -10,
+      "why": "Finn walks back into daylight."
+    },
+    {
+      "cue": "4.promise",
+      "at": 1.2,
+      "sfx": "step_grass",
+      "gain": -10.2,
+      "why": "Mira steps to see what he found."
     },
     {
       "cue": "5.empty",
@@ -341,7 +327,8 @@
       "cue": "5.broke",
       "p": 0.49,
       "sfx": "pop",
-      "gain": -10.4
+      "gain": -10.4,
+      "trim": 1
     },
     {
       "cue": "5.spare",
@@ -380,14 +367,16 @@
       "at": 2.06,
       "sfx": "step_stone",
       "gain": -11.1,
-      "why": "Mira and Ari move together toward the light."
+      "why": "Mira and Ari move together toward the light.",
+      "trim": 1.7
     },
     {
       "cue": "5.guide",
       "at": 2.19,
       "sfx": "step_stone",
       "gain": -12.2,
-      "why": "The second step carries the cut."
+      "why": "The second step carries the cut.",
+      "trim": 1.7
     },
     {
       "cue": "6.owner",
@@ -464,9 +453,17 @@
     },
     {
       "cue": "7.login",
-      "p": 0.49,
-      "sfx": "tick",
-      "gain": -12
+      "at": 0.45,
+      "sfx": "step_grass",
+      "gain": -10.4,
+      "why": "Finn takes the first bend."
+    },
+    {
+      "cue": "7.login",
+      "at": 1.12,
+      "sfx": "step_grass",
+      "gain": -10.4,
+      "why": "He runs toward the public chest."
     },
     {
       "cue": "7.race",
@@ -529,28 +526,23 @@
       "at": 2.35,
       "sfx": "clank",
       "gain": -10.4,
-      "why": "Second pick lands beside it."
+      "why": "Second pick lands beside it.",
+      "trim": 2.5
     },
     {
       "cue": "7.twoBack",
-      "at": 1.26,
-      "sfx": "paper",
-      "gain": -10.6,
-      "why": "The picture has cut back to Finn and his drawing."
+      "at": 0.71,
+      "sfx": "step_grass",
+      "gain": -11,
+      "why": "Finn reaches the side of the chest.",
+      "trim": 3.3
     },
     {
       "cue": "7.putAway",
-      "at": 0.86,
+      "at": 0.49,
       "sfx": "step_grass",
-      "gain": -11.3,
-      "why": "Finn turns away from the stocked crate."
-    },
-    {
-      "cue": "7.putAway",
-      "at": 1.36,
-      "sfx": "step_grass",
-      "gain": -11.3,
-      "why": "Second step from the crate."
+      "gain": -10.7,
+      "why": "The next player approaches Finn and the open chest."
     },
     {
       "cue": "7.subscribe",
@@ -558,14 +550,6 @@
       "sfx": "chime",
       "gain": -12,
       "trim": 1.7
-    },
-    {
-      "cue": "3.quit",
-      "at": 2.28,
-      "sfx": "clank",
-      "gain": -12,
-      "why": "The lost iron pick strikes the shaft wall below Finn.",
-      "trim": 4.8
     }
   ]
 }

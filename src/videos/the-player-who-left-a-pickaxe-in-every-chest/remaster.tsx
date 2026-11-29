@@ -2,7 +2,7 @@ import { cutPerformance } from '../../engine/action-clock';
 import { Block, PixelText, SolidBox, blendPose, gaitPose, getPose, moveBetween, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
 import { Pickaxe } from '../../../Topics/Explainer';
 import { ServerPlayer } from './kit';
-import { LoadChest, aimHand, between, ease, grip, trayKneel } from '../../pilots/directing-proof/blocking';
+import { LoadChest, aimHand, between, ease, grip, lidGrip, trayKneel } from '../../pilots/directing-proof/blocking';
 import { miraOpeningShots } from '../../pilots/directing-proof/mira';
 
 export const openingRetakes = miraOpeningShots.map((shot,i)=>({...shot,cue:['1.leave','1.trail','1.last','1.question','2.shortage'][i]}));
@@ -56,9 +56,9 @@ const upright:Vec3=[.12,-.28,-.34];
 const startCam={from:[2.03,2.28,4.86] as Vec3,to:[1.96,2.15,4.57] as Vec3,target:[.53,.92,.36] as Vec3,fov:53};
 const visiblePair:ShotSubject[]=[tray,{...held,center:[0,.03,-.115],size:[.46,.18,.58]},{key:'second',center:[0,.03,.115],size:[.46,.18,.58]}];
 const insertCam={from:[1.18,2.81,2.64] as Vec3,to:[.86,2.54,2.51] as Vec3,target:[.04,.53,.04] as Vec3,fov:52};
-function Station() {return <>
+function Station(open=.94) {return <>
   <group key="chest" position={station}>
-    <LoadChest position={[0,0,0]} open={.94} label="TAKE ONE" />
+    <LoadChest position={[0,0,0]} open={open} label="TAKE ONE" sideGrip />
   </group>
   <SolidBox name="public chest" position={[0,.25,0]} size={[.94,.5,.88]} />
   <group position={[-.68,0,-.53]}>
@@ -161,52 +161,6 @@ payoffRetakes.set('2.hands',[{
   subjects:[{...lead('mira'),center:[0,1.17,0],size:[.78,.98,.54]}],note:'Cut to Mira as both empty hands turn into view. Gus’s accusation now has a visible answer.', stage:t=>confrontation(4.5333+t),
 }]);
 
-const paperEye:Vec3=[-.39,1.19,-.76];
-function paperStage(t:number) {
-  const mark:Vec3=[-.44,0,-1.13], yaw=.24;
-  const show=ease(t,.35,1.58);
-  const pose=aimHand(mark,yaw,blendPose(getPose('idle',0),getPose('leanOver',0),.28*(1-show)),1,[.04,1.01,-.46],.70+.30*show);
-  const paper=grip(mark,yaw,pose);
-  const mira=moveBetween([1.39,0,-.59],[.85,0,-.91],t,.35,1.43);
-  return <>
-    <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={mark} rotationY={yaw} pose={pose} breath={0} weightShift={0} plantFeet lookAt={t<1.7?paper:[.85,1.36,-.91]} />
-    <ServerPlayer key="mira" role="hero" shirtColor="#9957aa" position={mira.position} rotationY={mira.rotationY+(.18-mira.rotationY)*ease(t,1.28,1.80)}
-      animation={mira.moving?'walk':'idle'} animDistance={mira.animDistance} pose={travelPose(mira,t,.35,1.43)} plantFeet breath={0} weightShift={0} lookAt={paper} />
-    <group key="drawing" position={paper} rotation={between([-1.11,.21,-.23],[-.12,.21,.08],show)}>
-      <group position={[-.26,.185,0]}>
-        <Block size={[.59,.41,.025]} color="#fcf4d4" />
-        <Block position={[0,-.058,.018]} size={[.35,.19,.014]} color="#8e582d" />
-        <Block position={[0,.051,.018]} size={[.37,.069,.013]} color="#b48146" />
-        <Block position={[0,.018,.029]} size={[.05,.066,.014]} color="#f4ba5b" />
-        <Pickaxe position={[-.09,.052,.029]} rotation={[0,0,-.72]} headColor="#747880" scale={.21} />
-      </group>
-    </group>
-  </>;
-}
-const drawing:ShotSubject={key:'drawing',center:[-.26,.19,0],size:[.59,.43,.039]};
-payoffRetakes.set('4.desk',[{
-  cue:'4.desk',zone:'irl',from:[.71,2.04,4.57],to:[.84,1.85,3.46],target:[.47,.97,-.71],targetTo:[.25,1.04,-.89],fov:54,
-  subjects:[lead('finn'),lead('mira'),drawing],note:'Start from behind Mira as she steps closer, then favor Finn lifting the keepsake into view with his own hand.',stage:t=>paperStage(t),
-}]);
-payoffRetakes.set('4.drawing',[{
-  cue:'4.drawing',zone:'irl',from:[.54,1.61,1.51],to:[.35,1.52,1.25],target:paperEye,fov:44,
-  subjects:[drawing],stillReason:'camera-reveal',note:'Move to Finn’s hand and focus on the one-pick drawing, held in the same grip as the previous shot.',stage:t=>paperStage(2.47+t*.05),
-}]);
-
-const returnProof = payoffRetakes.get('7.subscribe')![0];
-export const afterProof = (previous: StoryShot) => ({ ...previous, cut:.65 });
-payoffRetakes.set('7.twoBack',[{...returnProof,cue:'7.twoBack',note:'The two tools stay in view for a readable beat before the cut to Finn putting the paper away.'}]);
-payoffRetakes.set('7.putAway',[{
-  cue:'7.putAway',zone:'trail',look:'overworld-day',from:[-1.25,2.11,4.33],to:[-.78,1.97,4.66],target:[-.53,.83,.46],targetTo:[-.59,.85,.58],fov:57,
-  subjects:[lead('finn'),tray],note:'Match back to the stocked TAKE ONE chest. Finn smiles at the two real tools and walks on instead of pulling the drawing back out.',stage:t=>{
-    const w=moveBetween([-.72,0,.91],[-1.11,0,1.12],t,.56,1.84);
-    const turn=ease(t,.24,.56);
-    return <>{Station()}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flatSecond,keyName:'second'})}
-      <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={w.position} rotationY={2.62+(w.rotationY+Math.PI*2-2.62)*turn} pose={travelPose(w,t,.56,1.84)} plantFeet breath={0} weightShift={0} lookAt={t<.62?single:[-2.68,1.34,2.03]} face="smile" />
-    </>;
-  },
-}]);
-
 // Open during the actual move, not with a waiting beat. Both angles run
 // on the same action clock, preserving the planted hinge grip and release.
 const openTake = openingRetakes[0];
@@ -220,11 +174,10 @@ export const punchInOpen = cutPerformance({
 
 // First time this memory gets a physical ledge, a fall and a lost tool.
 // The next shot can then cut to respawn instead of miming what happened.
-export const lostTool: StoryShot = {
-  cue:'3.quit',zone:'shaft',look:'lantern-night',from:[3.98,1.66,-.81],to:[3.68,.73,-.92],target:[.03,.74,.88],targetTo:[.21,-.49,-.49],fov:62,
-  subjects:[lead('finn')],note:'Finn reaches the lip. His boot slips and the iron pick falls away before the respawn.',
-  stage:t=>{
-    const w=moveBetween([-.45,0,1.71],[.13,0,.13],t,-.02,.93);
+export const lostTool: Omit<StoryShot,'from'|'to'|'target'|'note'> = {
+  cue:'3.quit',zone:'shaft',look:'lantern-night',targetTo:[.21,-.49,-.49],fov:62,
+  subjects:[lead('finn')],stage:t=>{
+    const w=moveBetween(shaftMark,[.13,0,.13],t,-.02,.84);
     const fall=ease(t,1.18,2.23);
     const pastLip=between(w.position,[.22,0,-.37],ease(t,.85,1.17));
     const pos=between(pastLip,[.28,-1.58,-.80],fall);
@@ -246,10 +199,10 @@ export const lostTool: StoryShot = {
 export function paceMira(shot:StoryShot, duration:number):StoryShot[] {
   if(shot.cut!==undefined) return [shot];
   const inserts: Record<string,{at:number, changes:Omit<Partial<StoryShot>,'cue'|'cut'|'stage'> & {note:string}}>={
+    '3.brother':{at:1.87,changes:{from:[2.22,3.11,-.28],to:[1.92,2.93,-.22],target:[-.19,.38,.35],targetTo:[-.12,.32,.29],fov:57,subjects:[{...lead('finn'),center:[0,.29,0],size:[.62,.60,.55]}],stillReason:'camera-reveal',note:'Cut down to the shaft edge as a block chip falls and Finn loses his footing.'}},
+    '4.promise':{at:1.64,changes:{from:[-1.26,2.05,4.18],to:[-1.02,1.90,3.95],target:[-.48,1.03,.41],targetTo:[-.48,1.03,.41],fov:56,subjects:[{...lead('mira'),center:[0,1.17,0],size:[.73,.98,.58]}],stillReason:'camera-reveal',note:'Cut to Mira spotting the line of trail chests and deciding what she can do.'}},
     '2.accuse':{at:2.27,changes:{from:[1.94,2.07,5.47],to:[1.51,1.87,4.98],target:[.92,1.02,.40],targetTo:[.92,.98,.42],fov:58,subjects:[lead('gus')],note:'Cut to Gus and the store chest when the accusation appears in chat.'}},
     '2.two':{at:1.42,changes:{from:[-1.25,2.74,2.28],to:[-.98,2.50,2.08],target:[.10,.52,.24],fov:55,subjects:[tray],stillReason:'camera-reveal',note:'Two iron heads prove what Mira has been doing. A chest insert, not another wide conversation.'}},
-    '3.brother':{at:1.47,changes:{from:[.62,1.87,3.72],to:[.46,1.73,3.19],target:[-.42,1.14,.08],fov:54,subjects:[{...lead('lead'),center:[0,1.12,0],size:[.7,1.06,.60]}],stillReason:'held-beat',note:'The room reveal becomes a close shot of Finn with his hands off the keyboard.'}},
-    '4.drawing':{at:1.54,changes:{from:[.72,1.92,2.42],to:[.51,1.78,2.08],target:[-.53,1.14,-.72],fov:53,subjects:[drawing],note:'Reframe the one-pick sketch with Finn, then match that shape to the real chest.'}},
     '5.empty':{at:1.04,changes:{from:[1.08,2.83,2.64],to:[.77,2.46,2.31],target:[.05,.45,.18],fov:52,subjects:[tray],stillReason:'camera-reveal',look:'lantern-night',note:'Cut down into the empty chest where an iron head should be.'}},
     '6.lights':{at:1.40,changes:{from:[1.45,2.16,3.05],to:[.91,1.98,2.84],target:[.06,.70,.06],fov:58,stillReason:'camera-reveal',subjects:[{key:'fix',center:[0,.62,0],size:[1.01,1.25,1.13]}],look:'overworld-golden',note:'Move to the new warm torch as the tool trail starts to look safe again.'}},
   };
@@ -258,3 +211,81 @@ export function paceMira(shot:StoryShot, duration:number):StoryShot[] {
   const stage=shot.stage;
   return cutPerformance({...shot,stage},{duration,cuts:[{at:split.at,angle:split.changes}]});
 }
+
+const finnShirt='#e6ac54';
+const shaftMark:Vec3=[-.45,0,.78];
+export const beforeSlip:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'3.brother',zone:'shaft',look:'lantern-night',
+  fov:51,subjects:[lead('finn')],
+  stage:t=>{
+    const tap=ease(t,.66,1.10)*(1-ease(t,1.33,1.62));
+    const slip=ease(t,1.96,2.42);
+    const yaw=2.03;
+    const base=blendPose(blendPose(getPose('idle',0),getPose('crouch',0),.14+.27*tap),getPose('scared',0),.7*slip);
+    const pose=aimHand(shaftMark,yaw,base,1,between([-.07,1.40,.56],[.14,.68,.49],tap),.75);
+    return <>
+      <ServerPlayer key="finn" role="friendC" face={t>1.96?'wow':'calm'} shirtColor={finnShirt} position={shaftMark} rotationY={yaw} pose={pose} plantFeet breath={0} weightShift={0} lookAt={[.14,.54,.34]} />
+      {Tool({at:grip(shaftMark,yaw,pose)})}
+      <Block key="edge-chip" position={[.04,-.12-.65*slip,-.09-.70*slip]} size={[.43,.25,.21]} color="#82949b" />
+    </>;
+  }};
+
+// The only warm highlight in this junction is the torch beyond the chest.
+// Keep the same chest position in the approach and the top-down reveal.
+const spareChest:Vec3=[.08,.025,-.34];
+const sparePick:Vec3=[.16,.43,-.15];
+const searchMark:Vec3=[.83,0,.10];
+const searchStart:Vec3=[1.18,0,1.95];
+const spareBox=(open:number)=><group key="chest" position={spareChest}><LoadChest position={[0,0,0]} open={open} sideGrip /></group>;
+export const followTorch:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'3.need',zone:'waypoint',look:'lantern-night',targetTo:[.45,.88,.29],fov:64,subjects:[lead('finn'),tray],stage:t=>{
+    const w=moveBetween(searchStart,searchMark,t,.13,1.51);
+    const yaw=w.rotationY+(4.38-w.rotationY)*ease(t,1.12,1.54);
+    return <>{spareBox(.05)}<ServerPlayer key="finn" role="friendC" shirtColor={finnShirt} position={w.position} rotationY={yaw}
+      pose={travelPose(w,t,.13,1.51)} animation={w.moving?'walk':'idle'} animDistance={w.animDistance} plantFeet breath={0} weightShift={0} lookAt={[.20,1.44,-1.15]} /></>;
+  }};
+export const spareReveal:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'4.stranger',zone:'waypoint',look:'lantern-night',targetTo:[.18,.62,-.28],fov:55,subjects:[tray,{...held,center:[0,.03,0],size:[.53,.18,.54],active:[.90,2.47]}],stage:t=>{
+    const open=.05+.90*ease(t,.29,.86);
+    const yaw=4.38, dip=ease(t,.05,.68);
+    const target=lidGrip(spareChest,open);
+    const pose=aimHand(searchMark,yaw,blendPose(getPose('idle',0),trayKneel(),dip*.78),-1,target,dip);
+    return <>{spareBox(open)}{Tool({at:sparePick,angle:flat})}
+      <ServerPlayer key="finn" role="friendC" shirtColor={finnShirt} position={searchMark} rotationY={yaw} pose={pose} plantFeet breath={0} weightShift={0} lookAt={sparePick} face={t>.85?'smile':'calm'} /></>;
+  }};
+export const makesItOut:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'4.promise',zone:'trail',look:'overworld-day',targetTo:[-.04,1.02,.04],fov:61,subjects:[lead('finn'),lead('mira')],
+  stage:t=>{
+    const w=moveBetween([.56,0,-1.78],[.62,0,.37],t,.02,1.32);
+    const yaw=-.14-.91*ease(t,1.19,1.62);
+    const pose=aimHand(w.position,yaw,travelPose(w,t,.02,1.32),1,[w.position[0]+.13,1.10,w.position[2]+.30],.82);
+    const m=moveBetween([-1.18,0,.27],[-.62,0,.38],t,.64,1.38);
+    return <>
+      <ServerPlayer key="finn" role="friendC" shirtColor={finnShirt} position={w.position} rotationY={yaw} pose={pose} plantFeet breath={0} weightShift={0} face="smile" lookAt={m.position} />
+      {Tool({at:grip(w.position,yaw,pose)})}
+      <ServerPlayer key="mira" role="hero" shirtColor="#9957aa" position={m.position} rotationY={1.38} pose={travelPose(m,t,.64,1.38)} plantFeet breath={0} weightShift={0} lookAt={t<1.69?[.62,1.08,.37]:[-2.45,.55,-2.18]} />
+    </>;
+  }};
+
+const raceStart:Vec3=[-.67,0,2.75];
+export const finnReturns:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'7.login',zone:'trail',look:'overworld-day',targetTo:[-.83,.86,2.85],fov:70,subjects:[lead('finn')],
+  stage:t=>{
+    const w=moveBetween([-.39,0,5.23],raceStart,t,0,1.74);
+    return <ServerPlayer key="finn" role="friendC" shirtColor={finnShirt} position={w.position} rotationY={w.rotationY} animation={w.moving?'run':'idle'}
+      animDistance={w.animDistance} plantFeet breath={0} weightShift={0} lookAt={single} />;
+  }};
+function holdForNext(t:number) {
+  const w=moveBetween([1.12,0,.86],[.97,0,.10],t,.04,.77);
+  const dip=ease(t,.21,.97), yaw=3.94;
+  const next=moveBetween([-1.08,0,2.23],[-.83,0,1.22],t,1.76,3.07);
+  const open=.94-.19*ease(t,1.04,1.41)*(1-ease(t,1.51,1.87));
+  const pose=aimHand(w.position,yaw,blendPose(travelPose(w,t,.04,.77),trayKneel(),dip*.70),-1,lidGrip(station,open),dip);
+  return <>{Station(open)}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flatSecond,keyName:'second'})}
+    <ServerPlayer key="finn" role="friendC" shirtColor={finnShirt} position={w.position} rotationY={yaw} pose={pose} plantFeet breath={0} weightShift={0}
+      lookAt={t<1.45?single:[-.81,1.35,1.54]} face={t<1.45?'calm':'smile'} />
+    {t>1.44&&<ServerPlayer key="next" role="friendA" position={next.position} rotationY={2.77}
+      animation={next.moving?'walk':'idle'} animDistance={next.animDistance} pose={travelPose(next,t,1.76,3.07)} plantFeet breath={0} weightShift={0} lookAt={single} />}
+  </>;
+}
+export const finnHolds:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'7.twoBack',zone:'trail',look:'overworld-day',...insertCam,
+  fov:62,subjects:[...visiblePair,{...lead('finn'),center:[0,.93,0],size:[.54,.89,.52]}],
+  stage:t=>holdForNext(t)};
+export const nextPlayer:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'7.putAway',zone:'trail',look:'overworld-day',
+  fov:68,subjects:[...visiblePair,lead('finn'),{...lead('next'),active:[.16,2.24]}],
+  stage:t=>holdForNext(t+1.90)};

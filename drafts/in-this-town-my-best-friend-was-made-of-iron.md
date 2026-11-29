@@ -21,3 +21,5 @@
 7. **Payoff:** the kid lays his remaining two ingots back on the bench. The golem puts a poppy in the third slot. The kid leaves it there. He can mine another ingot tomorrow.
 
 **Direction:** one location family (bench, lane, doorway), one threat and one choice; no attack geography that needs narration. The reference transfer is a familiar mob behavior causing a family decision, not the Monster Village family or raid. Cut on the hit, the glance, the hand leaving the bench, the repair, and the gate closing. Let the final poppy hold long enough to read. This is a pitch; no voice or new film has been recorded.
+
+**Next step:** [Read the full script and timestamped board for approval](iron-golem-script-for-approval.md). The InThisTown workflow requires script approval before recording or building the film.

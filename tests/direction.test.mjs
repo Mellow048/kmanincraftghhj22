@@ -818,6 +818,16 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   const lastShot=sample(felint,'8.loop',cinematicLoop.dur);
   for(const key of ['opening-title','return-start','return-now']) same(lastShot(key).position,firstShot(key).position);
   assert.ok(mira.scenes[0].shots.filter(s=>s.cue==='1.leave').length===2,'first release cuts in over the chest');
+  assert.ok(mira.scenes.flatMap(scene=>scene.shots).every(shot=>shot.zone!=='irl'));
+  const score=JSON.parse(fs.readFileSync(path.join(root,'src/videos',mira.id,'sound.json'),'utf8'));
+  assert.match(score.music.track,/up_happy/);
+  assert.ok(score.music.sections.every(section=>!section.track && section.mood!=='sad'));
+  for (const [cue,t] of [['4.stranger',.85],['7.twoBack',1.1],['7.twoBack',1.4],['7.putAway',.8]]) {
+    const props=sample(mira,cue,t);
+    const h=mod.grip(props('finn').position,props('finn').rotationY,props('finn').pose,-1);
+    const l=mod.lidGrip(props('chest').position,props('chest').children.props.open);
+    assert.ok(Math.hypot(...h.map((v,i)=>v-l[i]))<.027,`${cue}: hand follows the physical lid grip`);
+  }
   const earlyFinn=sample(mira,'3.quit',.55)('finn').position;
   const fallingFinn=sample(mira,'3.quit',1.96)('finn').position;
   assert.ok(fallingFinn[1]<earlyFinn[1]-.80 && fallingFinn[2]<0,'memory shows Finn really falling below the ledge');

@@ -1,6 +1,6 @@
 import { Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone } from '../../engine';
 import { MiraOpeningWorld } from '../../pilots/directing-proof/mira';
-import { Chest, ComputerRoomMap } from './kit';
+import { Chest } from './kit';
 
 export const World = () => <>
   {MiraOpeningWorld()}
@@ -12,6 +12,7 @@ export const World = () => <>
     <Vox kind="log" position={[1.33,1.21,-1.81]} size={[.27,2.43,.31]} />
     <Vox kind="log" position={[0,2.36,-1.81]} size={[2.87,.29,.31]} />
     <Torch position={[-1.3,.91,-1.62]} light={3} />
+    <pointLight position={[1.32,1.85,.09]} color="#f9ca9d" intensity={7} distance={5} />
     <pointLight position={[1.3,-1.8,-.65]} color="#80b8fb" intensity={12} distance={6} />
     <Dust position={[0,-.9,-.85]} area={[4,3,3]} size={.033} color="#97beeb" count={18} />
   </Zone>
@@ -54,11 +55,19 @@ export const World = () => <>
     <Glow position={[-2.3,2.07,-2.62]} size={.69} color="#ffbd70" opacity={.20} />
     <Dust position={[0,1.25,-1.12]} area={[4,2.5,6]} count={24} size={.035} seed={43} color="#cbdafc" />
   </Zone>
-  <Zone name="irl">
-    <ComputerRoomMap screenText="MINE TRAIL SMP" clockText="6:40 PM" />
-    <Vox kind="planks" position={[0,-.3,0]} size={[13.9,.49,11.5]} />
-    <LightPool position={[0,.016,.4]} width={4.9} depth={4.6} color="#a9ceff" opacity={.14} />
-    <Block position={[0,2.9,-4.17]} size={[1.24,.08,.035]} color="#83acbb" />
-    <pointLight position={[-.8,3,1.65]} intensity={7} color="#d0e5ff" distance={10} />
+  <Zone name="waypoint">
+    <Vox kind="stone" position={[0,-.36,.6]} size={[8,.72,11]} tint="#77838e" />
+    <Vox kind="stone" position={[0,3.73,-.35]} size={[8,1.3,10]} tint="#4e5363" />
+    <Vox kind="stone" position={[0,1.51,-2.22]} size={[5.7,3.03,.72]} tint="#596371" />
+    {[-1,1].map(side=><group key={side}>
+      <Vox kind="stone" position={[side*3.02,1.49,.22]} size={[.81,2.98,4.3]} tint="#515d70" />
+      <Vox kind="log" position={[side*1.71,1.34,-1.36]} size={[.28,2.68,.33]} />
+      <Vox kind="cobble" position={[side*1.97,.32,-.72]} size={[.53,.64,1.1]} tint="#7e8892" />
+    </group>)}
+    <Vox kind="log" position={[0,2.72,-1.36]} size={[3.71,.3,.35]} />
+    <Torch position={[.01,1.17,-1.57]} light={4} />
+    <pointLight position={[-.65,1.30,.79]} color="#ffdcb1" intensity={5} distance={3.8} />
+    <LightPool position={[0,.017,-.39]} width={3.1} depth={2.9} color="#ffc583" opacity={.21} />
+    <Dust position={[0,.93,-1.01]} area={[3,2.8,5]} count={17} size={.032} seed={21} />
   </Zone>
 </>;

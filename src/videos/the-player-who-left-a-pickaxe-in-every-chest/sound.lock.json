@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-left-a-pickaxe-in-every-chest",
   "mix": "public/audio/the-player-who-left-a-pickaxe-in-every-chest/mix.mp3",
-  "seconds": 87.6667,
+  "seconds": 78.0667,
   "built_from": {
-    "timing.json": "dafecd927920a4484d3070b3c32c2eef76652087",
-    "sound.json": "eb53e57c23fd0f84a9e5b29375b8f8013bc5ed8a",
-    "narration.mp3": "51920ebe2d453cbab2b787f0a02ccfd871215334"
+    "timing.json": "49fbd136a60b3a73b8f600a61b534daba7f0fcce",
+    "sound.json": "3c4ecbe0fdc3b312243c2730af8863404630f674",
+    "narration.mp3": "40dace591b41479f44b0c485838fd34d637037fd"
   },
-  "mix_sha1": "faaa6cbb55bb69087fe0fe1b3bb7157aae4c4b1f",
+  "mix_sha1": "7a079862f6c8d63c1b726cbb6f573b71b0dd6980",
   "music_sections": [
     {
       "from": "1.leave",
@@ -37,65 +37,43 @@
     },
     {
       "from": "3.brother",
-      "mood": "sad",
-      "at": 23.1,
-      "track": "Topics/ServerLore/up_sad.m4a"
+      "mood": "curious",
+      "at": 23.1
     },
     {
       "from": "5.empty",
       "mood": "tense",
-      "at": 45.43,
-      "track": "Topics/ServerLore/up_sad.m4a"
+      "at": 36.1
     },
     {
       "from": "6.owner",
       "mood": "hope",
-      "at": 57.43,
-      "track": "Topics/ServerLore/up_happy.m4a"
+      "at": 48.1
     },
     {
       "from": "7.race",
       "mood": "town",
-      "at": 74.13,
-      "track": "Topics/ServerLore/up_happy.m4a"
+      "at": 64.87
     }
   ],
   "music_file": {
     "path": "Topics/ServerLore/up_happy.m4a",
     "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
   },
-  "music_files": [
-    {
-      "path": "Topics/ServerLore/up_happy.m4a",
-      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
-    },
-    {
-      "path": "Topics/ServerLore/up_sad.m4a",
-      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
-    }
-  ],
   "beds": 4,
   "measured": {
-    "musicUnderVoiceDb": 11.2,
-    "secondsWithoutMusic": 1.6,
-    "bedsUnderVoiceDb": 32.7,
-    "sfx": 70,
-    "sfxPerMinute": 47.9,
-    "sfxKinds": 15,
+    "musicUnderVoiceDb": 13.0,
+    "secondsWithoutMusic": 1.1,
+    "bedsUnderVoiceDb": 32.3,
+    "sfx": 67,
+    "sfxPerMinute": 51.5,
+    "sfxKinds": 12,
     "longestGapSeconds": 4.9,
     "longestGapAt": 13.4,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 11.1,
-    "voiceOverRestWorstDb": 3.7,
+    "voiceOverRestMedianDb": 12.8,
+    "voiceOverRestWorstDb": 4.1,
     "voiceOverRestWorst": [
-      {
-        "db": 3.7,
-        "t": 47.0,
-        "cue": "5.empty",
-        "sounding": [
-          "creak"
-        ]
-      },
       {
         "db": 4.1,
         "t": 13.7,
@@ -111,6 +89,14 @@
         "sounding": []
       },
       {
+        "db": 4.5,
+        "t": 54.0,
+        "cue": "6.iron",
+        "sounding": [
+          "clank"
+        ]
+      },
+      {
         "db": 4.9,
         "t": 3.4,
         "cue": "1.trail",
@@ -119,20 +105,17 @@
         ]
       },
       {
-        "db": 4.9,
-        "t": 28.6,
-        "cue": "3.quit",
-        "sounding": [
-          "scrape",
-          "whoosh_low"
-        ]
+        "db": 6.2,
+        "t": 73.0,
+        "cue": "7.twoBack",
+        "sounding": []
       },
       {
-        "db": 5.0,
-        "t": 34.1,
-        "cue": "3.need",
+        "db": 6.5,
+        "t": 12.7,
+        "cue": "2.accuse",
         "sounding": [
-          "scrape"
+          "pop"
         ]
       }
     ],
