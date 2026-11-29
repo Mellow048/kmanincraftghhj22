@@ -28,11 +28,11 @@ export const scene6 = storyScene(timing, {
     {
       cue: "7.back",
       ...cam.orbit({
-        on: on(PLACE.market, 0.3, 1.3, -0.3),
-        dist: 5.2,
-        distTo: 4.3,
-        yaw: -18,
-        yawTo: 18,
+        on: on(PLACE.market, 0.25, 1.3, -0.3),
+        dist: 6.3,
+        distTo: 5.3,
+        yaw: -16,
+        yawTo: 16,
         pitch: 10,
         fov: 46,
         screenOffset: [0, 0.06],
@@ -44,8 +44,8 @@ export const scene6 = storyScene(timing, {
         <>
           <Chest position={on(PLACE.market, -1.05, 0.95, -0.55)} open={1} gold={0} kind="gold" />
           <Chest position={on(PLACE.market, 1.05, 0.95, -0.55)} open={1} gold={1} kind="gold" />
-          <EliteLead variant="pres" position={on(PLACE.market, -1.35, 0, 0.45)} rotationY={0.55} animation="shrug" face="ouch" time={t} />
-          <CitizenLead position={on(PLACE.market, 1.35, 0, 0.45)} rotationY={-0.55} animation="cheer" face="grin" time={t} />
+          <EliteLead variant="pres" position={on(PLACE.market, -1.15, 0, 0.45)} rotationY={0.55} animation="shrug" face="ouch" time={t} />
+          <CitizenLead position={on(PLACE.market, 1.2, 0, 0.45)} rotationY={-0.55} animation="cheer" face="grin" time={t} />
         </>
       ),
     },
@@ -53,9 +53,9 @@ export const scene6 = storyScene(timing, {
       cue: "7.day30",
       ...cam.push({
         on: on(PLACE.market, 0, 1.35, -0.4),
-        dist: 5.0,
-        to: 4.0,
-        yaw: 12,
+        dist: 6.1,
+        to: 5.1,
+        yaw: 10,
         pitch: 9,
         fov: 45,
         screenOffset: [0, 0.06],
@@ -68,9 +68,9 @@ export const scene6 = storyScene(timing, {
         return (
           <>
             <CoinPile position={on(PLACE.market, 0, 0.9, -0.55)} count={Math.round(6 + grow * 18)} kind="emerald" spread={0.9} />
-            <FloatingNumber text="DAY 30" color="#ffd84d" position={on(PLACE.market, 0, 2.6, -0.55)} height={0.26 * pop(t, 0.18)} />
+            <FloatingNumber text="DAY 30" color="#ffd84d" position={on(PLACE.market, 0, 1.62, -0.55)} height={0.26 * pop(t, 0.18)} />
             <EliteLead variant="pres" position={on(PLACE.market, 1.5, 0, 0.15)} rotationY={-0.65} animation="press" face="wow" time={t * 1.2} />
-            <CitizenLead position={on(PLACE.market, -1.4, 0, 0.3)} rotationY={0.6} animation="reach" face="calm" time={t} />
+            <CitizenLead position={on(PLACE.market, -1.3, 0, 0.3)} rotationY={0.6} animation="reach" face="calm" time={t} />
           </>
         );
       },
@@ -92,7 +92,7 @@ export const scene6 = storyScene(timing, {
       stage: (t) => {
         return (
           <>
-            <CitizenLead position={on(PLACE.market, -0.75, 0, 0.42)} rotationY={0.42} animation="reach" face="calm" time={t * 0.7} />
+            <CitizenLead position={on(PLACE.market, -0.6, 0, 0.42)} rotationY={0.42} animation="reach" face="calm" time={t * 0.7} />
             <Coin position={on(PLACE.market, 0, 1.3 + Math.sin(t * 4) * 0.1, -0.55)} kind="emerald" spin={t * 5} size={0.32} />
           </>
         );

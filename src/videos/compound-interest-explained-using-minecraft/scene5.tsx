@@ -42,7 +42,7 @@ export const scene5 = storyScene(timing, {
       stage: (t) => (
         <>
           <EliteLead variant="pres" position={on(PLACE.bank, 0.15, 0, -1.25)} rotationY={0} animation="press" face="smug" time={t * 1.1} />
-          <CitizenLead position={on(PLACE.bank, -1.7, 0, 0.9)} rotationY={0.4} animation="reach" face="worried" time={t} />
+          <CitizenLead position={on(PLACE.bank, -1.15, 0, 0.95)} rotationY={0.4} animation="reach" face="worried" time={t} />
           <FloatingNumber text="BANK" color="#ffd84d" position={on(PLACE.bank, 0, 2.9, -1.3)} height={0.26 * pop(t, 0.15)} />
         </>
       ),
@@ -51,11 +51,11 @@ export const scene5 = storyScene(timing, {
       cue: "6.safe",
       ...cam.orbit({
         on: on(PLACE.bank, -0.4, 1.2, -0.5),
-        dist: 4.6,
-        distTo: 3.8,
-        yaw: 20,
-        yawTo: -16,
-        pitch: 9,
+        dist: 5.5,
+        distTo: 4.5,
+        yaw: 14,
+        yawTo: -12,
+        pitch: 8,
         fov: 45,
         screenOffset: [0, 0.07],
       }),
@@ -66,7 +66,7 @@ export const scene5 = storyScene(timing, {
         return (
           <>
             <CoinPile position={on(PLACE.bank, -0.4 + slide * 0.35, 0.82, -1.15 + slide * 0.25)} count={5} kind="emerald" spread={0.4} />
-            <CitizenLead position={on(PLACE.bank, -1.15, 0, 0.5)} rotationY={0.55} animation="reach" face="calm" time={t} />
+            <CitizenLead position={on(PLACE.bank, -1.0, 0, 0.5)} rotationY={0.55} animation="reach" face="calm" time={t} />
             <EliteLead variant="pres" position={on(PLACE.bank, 0.9, 0, -0.75)} rotationY={-0.45} animation="press" face="smug" time={t * 1.15} />
           </>
         );
@@ -89,9 +89,9 @@ export const scene5 = storyScene(timing, {
       stage: (t) => (
         <>
           <Chest position={on(PLACE.bank, 0.55, 0, -0.55)} open={ease(ramp(t, 0.1, 1.1))} gold={ease(ramp(t, 0.3, 1.8))} kind="gold" scale={1.15} />
-          <OrbitingItemRing count={9} radius={0.62} position={on(PLACE.bank, 0.55, 1.35, -0.4)} t={t} />
+          <OrbitingItemRing count={9} radius={0.68} position={on(PLACE.bank, 0.55, 1.6, -0.35)} t={t} />
           <FloatingItemPyramid count={6} position={on(PLACE.bank, 0.55, 1.75, -0.5)} t={t} scale={0.85} />
-          <CitizenLead position={on(PLACE.bank, -1.05, 0, 0.35)} rotationY={0.6} animation="cheer" face="grin" time={t} />
+          <CitizenLead position={on(PLACE.bank, -0.95, 0, 0.35)} rotationY={0.6} animation="cheer" face="grin" time={t} />
         </>
       ),
     },
@@ -100,9 +100,9 @@ export const scene5 = storyScene(timing, {
       ...cam.truck({
         on: on(PLACE.bank, -0.9, 1.25, 0.3),
         by: [1.6, 0, 0],
-        dist: 5.0,
-        yaw: 16,
-        pitch: 9,
+        dist: 5.7,
+        yaw: 14,
+        pitch: 8,
         fov: 46,
         screenOffset: [0, 0.07],
       }),
@@ -124,10 +124,10 @@ export const scene5 = storyScene(timing, {
     {
       cue: "6.age",
       ...cam.push({
-        on: on(PLACE.bank, 0, 1.35, -0.2),
-        dist: 5.2,
-        to: 4.2,
-        yaw: -10,
+        on: on(PLACE.bank, -0.35, 1.35, -0.2),
+        dist: 5.6,
+        to: 4.6,
+        yaw: -8,
         pitch: 10,
         fov: 45,
         screenOffset: [0, 0.06],
