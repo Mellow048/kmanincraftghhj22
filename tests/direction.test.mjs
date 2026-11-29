@@ -832,3 +832,29 @@ test('the pumpkin micro-short keeps the theft, teleport and snow-golem reveal le
   assert.ok(Math.abs(head[1]-snow[1]-.92-.25)<.025,'head seats on top of the snow blocks');
   assert.ok(k(4,2.01,'snow').position[1]>.07,'the completed golem hops on its own');
 });
+
+test('the two action shorts keep the jump, bounce and physical reactions on the frame clock', async () => {
+  const cat=await loadFilm(root,'my-cat-stopped-a-creeper');
+  const bell=await loadFilm(root,'the-bell-above-the-slime-block');
+  for (const [film,count] of [[cat,330],[bell,345]]) {
+    const checked=directionReport(film,null,null,null,{sampleCameraPose});
+    assert.equal(checked.pictureFrames,count);
+    assert.deepEqual(checked.errors,[]);
+  }
+  const k=(film,cut,t,id)=>film.scenes[0].sampleStage(cut,t).props.children.find(node=>node?.key===id)?.props;
+  const crate=k(cat,2,.02,'cat').position;
+  const mid=k(cat,2,.33,'cat').position;
+  const ground=k(cat,2,.74,'cat').position;
+  assert.ok(mid[1]>crate[1]-.13 && ground[1]<.05);
+  assert.ok(k(cat,1,1.6,'creeper').fuse>.30);
+  assert.equal(k(cat,3,.30,'creeper').fuse,0);
+  assert.ok(k(cat,3,2.1,'creeper').position[0]>3.9);
+  near(k(bell,2,.08,'bouncer').position[1],.40);
+  assert.ok(k(bell,3,.29,'bouncer').position[1]>1.80);
+  const jumper=k(bell,3,.29,'bouncer');
+  const hand=mod.grip(jumper.position,jumper.rotationY,jumper.pose);
+  assert.ok(new Vector3(...hand).distanceTo(new Vector3(.47,2.953,.23))<.15,`bell hand at ${hand}`);
+  near(k(bell,3,.20,'bell').rotation[2],0);
+  assert.ok(Math.abs(k(bell,3,.44,'bell').rotation[2])>.18);
+  near(k(bell,4,.30,'bouncer').position[1],0);
+});

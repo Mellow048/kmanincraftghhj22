@@ -75,7 +75,7 @@ jobs:
           public_args=()
           audio_id=""
           case "$COMPOSITION" in
-            chickens-had-the-keys|the-enderman-who-stole-my-pumpkin|compound-interest-explained-using-minecraft|the-player-who-left-a-pickaxe-in-every-chest) audio_id="$COMPOSITION" ;;
+            chickens-had-the-keys|my-cat-stopped-a-creeper|the-bell-above-the-slime-block|the-enderman-who-stole-my-pumpkin|compound-interest-explained-using-minecraft|the-player-who-left-a-pickaxe-in-every-chest) audio_id="$COMPOSITION" ;;
             felint-opening-proof) audio_id=compound-interest-explained-using-minecraft ;;
             mira-opening-proof) audio_id=the-player-who-left-a-pickaxe-in-every-chest ;;
           esac
@@ -125,7 +125,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           case "$COMPOSITION" in
-            felint-opening-proof|mira-opening-proof|the-enderman-who-stole-my-pumpkin|bridge-opening-proof) review_name="$COMPOSITION" ;;
+            felint-opening-proof|mira-opening-proof|the-enderman-who-stole-my-pumpkin|bridge-opening-proof|my-cat-stopped-a-creeper|the-bell-above-the-slime-block) review_name="$COMPOSITION" ;;
             compound-interest-explained-using-minecraft) review_name="felint-remaster-$FRAMES" ;;
             the-player-who-left-a-pickaxe-in-every-chest) review_name="mira-remaster-$FRAMES" ;;
             *) echo "Review copies are not enabled for this composition" >&2; exit 1 ;;

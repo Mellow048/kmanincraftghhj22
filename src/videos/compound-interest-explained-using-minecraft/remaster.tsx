@@ -155,9 +155,9 @@ export const remasteredShots: StoryShot[] = [
         {mint({l:leftFull,r:t<.66?first:empty,children:<>{returnTray()}{t<.66?null:extraReceipts(filmed)}</>})}
       </>;
     }},
-  { ...compareShot('7.reset','right',leftFull,empty,'Show the withdrawn stack beside, not inside, the account.'),target:[.91,.66,.50],fov:55,subjects:[mintChest('right'),outside],stage:()=>mint({l:leftFull,r:empty,children:<>{returnTray()}{extraReceipts(loose)}</>}) },
-  {...paymentShot('7.same16','right',leftFull,empty,4,false,()=> <>{returnTray()}{extraReceipts(loose)}</>),target:[.89,.65,.40],fov:55},
-  { ...compareShot('7.explain','right',leftFull,first,'Frame the equal payments, one outside the balance and one inside.'),from:[2.82,3.13,2.23],to:[2.41,3.04,2.29],target:[.78,.55,.39],fov:58,subjects:[mintChest('right'),outside],stage:()=>mint({l:leftFull,r:first,children:<>{returnTray()}{extraReceipts(loose)}</>}) },
+  { ...compareShot('7.reset','right',leftFull,empty,'Show the withdrawn stack beside, not inside, the account.'),target:[.91,.10,.50],fov:55,subjects:[mintChest('right'),outside],stage:()=>mint({l:leftFull,r:empty,children:<>{returnTray()}{extraReceipts(loose)}</>}) },
+  {...paymentShot('7.same16','right',leftFull,empty,4,false,()=> <>{returnTray()}{extraReceipts(loose)}</>),target:[.89,.10,.40],fov:55,subjects:[mintChest('right'),outside]},
+  { ...compareShot('7.explain','right',leftFull,first,'Frame the equal payments, one outside the balance and one inside.'),from:[2.82,3.13,2.23],to:[2.41,3.04,2.29],target:[.78,.08,.39],fov:58,subjects:[mintChest('right'),outside],stage:()=>mint({l:leftFull,r:first,children:<>{returnTray()}{extraReceipts(loose)}</>}) },
   { ...mintOpeningShots[4],cue:'8.restore',from:[-1.57,2.58,4.89],target:[1.09,.88,.70],note:'Set up the original deposit again; the right stack registers on contact.',stage:(t)=>{
       const a=deposit(t);
       return <>
