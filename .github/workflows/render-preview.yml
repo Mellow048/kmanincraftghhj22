@@ -125,7 +125,7 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           case "$COMPOSITION" in
-            felint-opening-proof|mira-opening-proof|the-enderman-who-stole-my-pumpkin) review_name="$COMPOSITION" ;;
+            felint-opening-proof|mira-opening-proof|the-enderman-who-stole-my-pumpkin|bridge-opening-proof) review_name="$COMPOSITION" ;;
             compound-interest-explained-using-minecraft) review_name="felint-remaster-$FRAMES" ;;
             the-player-who-left-a-pickaxe-in-every-chest) review_name="mira-remaster-$FRAMES" ;;
             *) echo "Review copies are not enabled for this composition" >&2; exit 1 ;;
