@@ -1,6 +1,6 @@
 import { Block, ContactShadow, MinecraftAvatar, SolidBox, Vox, Zone, blendPose, defineFilm, gaitPose, getPose, moveBetween, storyScene, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
 import { Creeper } from '../../../Topics/InThisTown';
-import { aimHand, between, ease } from '../directing-proof/blocking';
+import { aimHand, between, ease, trayKneel } from '../directing-proof/blocking';
 import { GreenFloor, VillageHut, clock } from '../action-duo/stage';
 
 const id='my-cat-stopped-a-creeper';
@@ -24,10 +24,11 @@ const World=()=> <Zone name="farm">
 
 function Cat({position,yaw,step,curl,reach}:{position:Vec3;yaw:number;step:number;curl:number;reach:number}) {
   const fur='#d28b53', pale='#f6d6a2', dark='#7c432f';
+  const leg=.22-.07*curl;
   return <group key="cat" position={position} rotation={[0,yaw,0]}>
     <Block position={[0,.29-.08*curl,0]} size={[.31,.28,.57]} color={fur} />
     {[-1,1].flatMap(k=>[-1,1].map(j=><group key={`${k}/${j}`} position={[k*.103,.23-.07*curl,j*.208]} rotation={[Math.sin(step*12+k*j)*.40+j*reach*.52,0,0]}>
-      <Block position={[0,-.106,0]} size={[.11,.22,.124]} color={j===1?pale:fur} />
+      <Block position={[0,-leg/2,0]} size={[.11,leg,.124]} color={j===1?pale:fur} />
     </group>))}
     <group position={[0,.37-.11*curl,.35]} rotation={[.14*curl,0,-.09*curl]}>
       <Block size={[.335,.30,.275]} color={fur} />
@@ -48,15 +49,17 @@ function Cat({position,yaw,step,curl,reach}:{position:Vec3;yaw:number;step:numbe
 function farm(t:number) {
   const leap=ease(t,launch,land);
   const jump=t<launch?perch:between(perch,intercept,leap);
-  const returnPad=moveBetween(intercept,[-.48,.024,.46],t,6.96,8.33);
+  const returnPad=moveBetween(intercept,[-.60,.024,.46],t,6.96,8.33);
   const catPos:Vec3=t<land?[jump[0],jump[1]+.51*Math.sin(Math.PI*leap),jump[2]]:returnPad.position;
   const waitC=moveBetween([2.41,0,-2.37],[.92,0,-.16],t,.18,3.79);
   const run=moveBetween(waitC.position,[5.8,0,-3.57],t,bolt,7.37);
   const cYaw=-.62+2.73*ease(t,4.60,5.39);
-  const dip=.70*(1-ease(t,.48,1.42))+.73*pet(t);
+  const dip=.70*(1-ease(t,.48,1.42));
   const recoil=moveBetween(home,[-1.23,0,.12],t,2.04,2.84);
   const pose=blendPose(recoil.moving?gaitPose('walk',recoil.animDistance):getPose('idle',0),getPose('crouch',0),dip);
-  const arm=aimHand(recoil.position,1.02,pose,1,[catPos[0]-.08,.42,catPos[2]],pet(t));
+  const kneel=blendPose(pose,trayKneel(),pet(t));
+  const stroke=.13*Math.sin((t-9.13)*6)*pet(t);
+  const arm=aimHand(recoil.position,1.02,kneel,1,[catPos[0]-.05,.382,catPos[2]+stroke],pet(t));
   return <>
     <MinecraftAvatar key="farmer" position={recoil.position} rotationY={1.02} pose={arm} plantFeet breath={0} weightShift={0}
       lookAt={t<1.2?[-1.56,.22,-.16]:t<4.0?run.position:catPos} colors={{torso:'#5c91ad',arms:'#678fac',legs:'#42516a'}} shoes="#dfd1aa" face={t>6.75?'smile':t>1.45?'wow':'calm'} />

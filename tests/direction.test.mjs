@@ -849,6 +849,10 @@ test('the two action shorts keep the jump, bounce and physical reactions on the 
   assert.ok(k(cat,1,1.6,'creeper').fuse>.30);
   assert.equal(k(cat,3,.30,'creeper').fuse,0);
   assert.ok(k(cat,3,2.1,'creeper').position[0]>3.9);
+  const farmer=k(cat,5,.72,'farmer');
+  const kitty=k(cat,5,.72,'cat');
+  const petHand=mod.grip(farmer.position,farmer.rotationY,farmer.pose);
+  assert.ok(new Vector3(...petHand).distanceTo(new Vector3(kitty.position[0]-.05,.382,kitty.position[2]))<.16,`cat hand at ${petHand}`);
   near(k(bell,2,.08,'bouncer').position[1],.40);
   assert.ok(k(bell,3,.29,'bouncer').position[1]>1.80);
   const jumper=k(bell,3,.29,'bouncer');
