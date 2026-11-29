@@ -52,11 +52,11 @@ export const scene6 = storyScene(timing, {
     {
       cue: "7.day30",
       ...cam.push({
-        on: on(PLACE.market, 0, 1.35, -0.4),
-        dist: 6.1,
-        to: 5.1,
+        on: on(PLACE.market, 0, 1.3, -0.32),
+        dist: 5.0,
+        to: 4.2,
         yaw: 10,
-        pitch: 9,
+        pitch: 6,
         fov: 45,
         screenOffset: [0, 0.06],
       }),
@@ -67,10 +67,10 @@ export const scene6 = storyScene(timing, {
         const grow = ease(ramp(t, 0.2, 1.6));
         return (
           <>
-            <CoinPile position={on(PLACE.market, 0, 0.9, -0.55)} count={Math.round(6 + grow * 18)} kind="emerald" spread={0.9} />
+            <CoinPile position={on(PLACE.market, 0, 0.75, -0.5)} count={Math.round(6 + grow * 18)} kind="emerald" spread={0.68} />
             <FloatingNumber text="DAY 30" color="#ffd84d" position={on(PLACE.market, 0, 1.62, -0.55)} height={0.26 * pop(t, 0.18)} />
-            <EliteLead variant="pres" position={on(PLACE.market, 1.5, 0, 0.15)} rotationY={-0.65} animation="press" face="wow" time={t * 1.2} />
-            <CitizenLead position={on(PLACE.market, -1.3, 0, 0.3)} rotationY={0.6} animation="reach" face="calm" time={t} />
+            <EliteLead variant="pres" position={on(PLACE.market, 1.15, 0, 0.12)} rotationY={-0.65} animation="press" face="wow" time={t * 1.2} />
+            <CitizenLead position={on(PLACE.market, -1.0, 0, 0.28)} rotationY={0.6} animation="reach" face="calm" time={t} />
           </>
         );
       },
@@ -81,7 +81,7 @@ export const scene6 = storyScene(timing, {
         on: on(PLACE.market, -0.4, 1.2, 0.4),
         by: [0.9, 0, -0.6],
         dist: 5.0,
-        yaw: 10,
+        yaw: 48,
         pitch: 9,
         fov: 46,
         screenOffset: [0, 0.07],

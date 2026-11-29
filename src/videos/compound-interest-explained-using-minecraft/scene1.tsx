@@ -134,7 +134,7 @@ export const scene1 = storyScene(timing, {
         on: on(PLACE.market, 0, 1.15, 0.1),
         dist: 6.9,
         to: 5.9,
-        yaw: -10,
+        yaw: 30,
         pitch: 8,
         fov: 46,
         screenOffset: [0, 0.06],
@@ -188,8 +188,8 @@ export const scene1 = storyScene(timing, {
         on: on(PLACE.field, 0.35, 1.5, 0.55),
         dist: 6.2,
         distTo: 5.2,
-        yaw: -14,
-        yawTo: 18,
+        yaw: 33,
+        yawTo: 62,
         pitch: 13,
         fov: 45,
         screenOffset: [0, 0.08],
@@ -202,7 +202,7 @@ export const scene1 = storyScene(timing, {
         const count = step < 0.35 ? 2 : step < 0.7 ? 4 : 8;
         return (
           <>
-            <CitizenLead position={on(PLACE.field, -1.45, 0, 1.15)} rotationY={0.7} animation="jump" face="wow" animDistance={0.5} time={t} />
+            <CitizenLead position={on(PLACE.field, -0.9, 0, -0.5)} rotationY={0.7} animation="jump" face="wow" animDistance={0.5} time={t} />
             <FloatingItemPyramid count={count} position={on(PLACE.field, 0.6, 1.65, 1.0)} t={t} scale={0.6 + step * 0.35} />
             <FloatingNumber text={`x${count}`} color="#3fd46a" position={on(PLACE.field, 0.6, 1.12, 1.0)} height={0.22 * pop(t, 0.2)} />
           </>
@@ -225,7 +225,7 @@ export const scene1 = storyScene(timing, {
       stage: (t) => (
         <>
           <Chest position={on(PLACE.field, 0, 0, -0.8)} open={ease(ramp(t, 0.1, 1.2))} gold={0.9} kind="gold" scale={1.25} />
-          <CitizenLead position={on(PLACE.field, -1.25, 0, 0.2)} rotationY={0.55} animation="cheer" face="grin" time={t} />
+          <CitizenLead position={on(PLACE.field, -0.9, 0, 0.2)} rotationY={0.55} animation="cheer" face="grin" time={t} />
           <FloatingItemPyramid count={8} position={on(PLACE.field, 0.75, 1.9, 0.2)} t={t} scale={0.95} />
         </>
       ),

@@ -42,7 +42,7 @@ export const scene5 = storyScene(timing, {
       stage: (t) => (
         <>
           <EliteLead variant="pres" position={on(PLACE.bank, 0.15, 0, -1.25)} rotationY={0} animation="press" face="smug" time={t * 1.1} />
-          <CitizenLead position={on(PLACE.bank, -1.15, 0, 0.95)} rotationY={0.4} animation="reach" face="worried" time={t} />
+          <CitizenLead position={on(PLACE.bank, -0.85, 0, 0.85)} rotationY={0.4} animation="reach" face="worried" time={t} />
           <FloatingNumber text="BANK" color="#ffd84d" position={on(PLACE.bank, 0, 2.9, -1.3)} height={0.26 * pop(t, 0.15)} />
         </>
       ),
@@ -113,10 +113,10 @@ export const scene5 = storyScene(timing, {
         const late = ease(ramp(t, 0.15, 1.9));
         return (
           <>
-            <OrbitingItemRing count={10} radius={0.72} position={on(PLACE.bank, -1.0, 1.35, 0.3)} t={t * (1 + late * 1.5)} scale={1 + late * 0.25} />
-            <OrbitingItemRing count={3} radius={0.38} position={on(PLACE.bank, 1.35, 1.15, 0.15)} t={t * 0.6} scale={0.62 - late * 0.3} />
-            <EliteLead variant="pres" position={on(PLACE.bank, 1.35, 0, 0.45)} rotationY={-0.5} animation="shrug" face="ouch" time={t} />
-            <CitizenLead position={on(PLACE.bank, -1.0, 0, 0.62)} rotationY={0.6} animation="cheer" animDistance={0.35} face="smile" time={t * 0.8} />
+            <OrbitingItemRing count={10} radius={0.66} position={on(PLACE.bank, -0.72, 1.35, 0.3)} t={t * (1 + late * 1.5)} scale={1 + late * 0.22} />
+            <OrbitingItemRing count={3} radius={0.36} position={on(PLACE.bank, 0.95, 1.15, 0.15)} t={t * 0.6} scale={0.6 - late * 0.28} />
+            <EliteLead variant="pres" position={on(PLACE.bank, 0.95, 0, 0.3)} rotationY={-0.5} animation="shrug" face="ouch" time={t} />
+            <CitizenLead position={on(PLACE.bank, -0.85, 0, 0.6)} rotationY={0.6} animation="cheer" animDistance={0.35} face="smile" time={t * 0.8} />
           </>
         );
       },
@@ -127,7 +127,7 @@ export const scene5 = storyScene(timing, {
         on: on(PLACE.bank, -0.35, 1.35, -0.2),
         dist: 5.6,
         to: 4.6,
-        yaw: -8,
+        yaw: -46,
         pitch: 10,
         fov: 45,
         screenOffset: [0, 0.06],

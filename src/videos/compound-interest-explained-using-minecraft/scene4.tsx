@@ -28,12 +28,12 @@ export const scene4 = storyScene(timing, {
     {
       cue: "5.chart",
       ...cam.push({
-        on: on(PLACE.plaza, 0.4, 1.6, -0.4),
-        dist: 7.8,
-        to: 6.3,
-        yaw: -14,
-        pitch: 7,
-        fov: 46,
+        on: on(PLACE.plaza, 0.55, 1.7, -1.2),
+        dist: 8.8,
+        to: 7.3,
+        yaw: -12,
+        pitch: 6,
+        fov: 47,
         screenOffset: [0, 0.05],
       }),
       impacts: [{ at: chartWord, amp: 0.024, dur: 0.24 }],
@@ -53,7 +53,7 @@ export const scene4 = storyScene(timing, {
               gap={0.3}
             />
             <Arrow dir="up" position={on(PLACE.plaza, 2.15, 2.2, -2.5)} length={1.6} grow={grow} color="#2ee06e" />
-            <CitizenLead position={on(PLACE.plaza, -2.0, 0, 0.2)} rotationY={0.5} animation="jump" face="wow" animDistance={0.5} time={t} />
+            <CitizenLead position={on(PLACE.plaza, -1.0, 0, 0.35)} rotationY={0.5} animation="jump" face="wow" animDistance={0.5} time={t} />
           </>
         );
       },
@@ -61,12 +61,12 @@ export const scene4 = storyScene(timing, {
     {
       cue: "5.flat",
       ...cam.orbit({
-        on: on(PLACE.plaza, 0.1, 1.15, -1.1),
-        dist: 6.1,
-        distTo: 5.1,
-        yaw: -10,
-        yawTo: 10,
-        pitch: 8,
+        on: on(PLACE.plaza, 0.15, 1.22, -0.9),
+        dist: 5.2,
+        distTo: 4.4,
+        yaw: -8,
+        yawTo: 8,
+        pitch: 6,
         fov: 45,
         screenOffset: [0, 0.08],
       }),
@@ -77,19 +77,19 @@ export const scene4 = storyScene(timing, {
         <>
           <Bar position={on(PLACE.plaza, 1.0, 0.15, -1.6)} width={0.85} height={Math.max(0.12, ramp(t, 0.1, 1.0) * 0.55)} color="#ff7a4a" />
           <FloatingNumber text="FLAT" color="#ff4f42" position={on(PLACE.plaza, 1.0, 1.15, -1.6)} height={0.2 * pop(t, 0.2)} />
-          <EliteLead variant="pres" position={on(PLACE.plaza, 1.9, 0, 0.15)} rotationY={-0.7} animation="shrug" face="ouch" time={t} />
-          <CitizenLead position={on(PLACE.plaza, -1.3, 0, 0.25)} rotationY={0.65} animation="cheer" face="grin" time={t} />
+          <EliteLead variant="pres" position={on(PLACE.plaza, 1.3, 0, 0.25)} rotationY={-0.7} animation="shrug" face="ouch" time={t} />
+          <CitizenLead position={on(PLACE.plaza, -0.85, 0, 0.35)} rotationY={0.65} animation="cheer" face="grin" time={t} />
         </>
       ),
     },
     {
       cue: "5.reason",
       ...cam.push({
-        on: on(PLACE.plaza, 0, 1.15, -1.0),
-        dist: 6.6,
-        to: 5.5,
+        on: on(PLACE.plaza, 0, 1.18, -0.8),
+        dist: 7.0,
+        to: 6.0,
         yaw: 10,
-        pitch: 9,
+        pitch: 7,
         fov: 46,
         screenOffset: [0, 0.06],
       }),
@@ -101,8 +101,8 @@ export const scene4 = storyScene(timing, {
         return (
           <>
             <Balance position={on(PLACE.plaza, 0, 0, -1.5)} tilt={tip} scale={1.15} />
-            <CitizenLead position={on(PLACE.plaza, -1.15, 0, 0.15)} rotationY={0.55} animation="reach" face="smile" time={t} />
-            <EliteLead variant="pres" position={on(PLACE.plaza, 1.35, 0, 0.15)} rotationY={-0.55} animation="press" face="smug" time={t * 1.2} />
+            <CitizenLead position={on(PLACE.plaza, -0.9, 0, 0.3)} rotationY={0.55} animation="reach" face="smile" time={t} />
+            <EliteLead variant="pres" position={on(PLACE.plaza, 1.1, 0, 0.3)} rotationY={-0.55} animation="press" face="smug" time={t * 1.2} />
           </>
         );
       },
@@ -110,12 +110,12 @@ export const scene4 = storyScene(timing, {
     {
       cue: "5.small",
       ...cam.orbit({
-        on: on(PLACE.plaza, -0.5, 1.3, -0.8),
-        dist: 5.1,
-        distTo: 4.2,
-        yaw: 12,
-        yawTo: -12,
-        pitch: 9,
+        on: on(PLACE.plaza, -0.15, 1.5, -0.7),
+        dist: 4.6,
+        distTo: 3.8,
+        yaw: 8,
+        yawTo: -8,
+        pitch: 6,
         fov: 45,
         screenOffset: [0, 0.07],
       }),
@@ -127,7 +127,7 @@ export const scene4 = storyScene(timing, {
           <>
             <FloatingNumber text={seq} color="#ffd84d" position={on(PLACE.plaza, -0.2, 2.0, -1.4)} height={0.5} />
             <Arrow dir="right" position={on(PLACE.plaza, 1.0, 2.0, -1.4)} length={1.1} grow={ramp(t, 0.2, 1.3)} color="#ffd84d" />
-            <CitizenLead position={on(PLACE.plaza, -1.7, 0, 0.75)} rotationY={0.72} animation="reach" face="calm" time={t} />
+            <CitizenLead position={on(PLACE.plaza, -0.95, 0, 0.4)} rotationY={0.72} animation="reach" face="calm" time={t} />
           </>
         );
       },

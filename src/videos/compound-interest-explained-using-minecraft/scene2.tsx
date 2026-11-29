@@ -101,7 +101,7 @@ export const scene2 = storyScene(timing, {
           <>
             <EliteLead variant="pres" position={on(PLACE.market, 0.55, 0, -0.1)} rotationY={-0.5} animation="press" face="smug" time={t * 1.2} />
             <FloatingNumber text="SPENT" color="#ff4f42" position={on(PLACE.market, 0.55, 2.3 + rip * 0.2, -0.1)} height={0.22 * pop(t, 0.22)} />
-            <CitizenLead position={on(PLACE.market, -1.0, 0, 0.7)} rotationY={0.7} animation="reach" face="ouch" time={t} />
+            <CitizenLead position={on(PLACE.market, -0.8, 0, 0.6)} rotationY={0.7} animation="reach" face="ouch" time={t} />
           </>
         );
       },
@@ -109,11 +109,11 @@ export const scene2 = storyScene(timing, {
     {
       cue: "3.zero",
       ...cam.push({
-        on: on(PLACE.market, 0, 0.95, -0.5),
-        dist: 5.6,
-        to: 4.6,
-        yaw: 12,
-        pitch: 11,
+        on: on(PLACE.market, 0, 1.28, -0.4),
+        dist: 5.4,
+        to: 4.4,
+        yaw: 8,
+        pitch: 6,
         fov: 44,
         screenOffset: [0, 0.06],
       }),
@@ -124,8 +124,8 @@ export const scene2 = storyScene(timing, {
         <>
           <Chest position={on(PLACE.market, 0, 0.95, -0.55)} open={1} gold={0} kind="gold" scale={1.2} />
           <FloatingNumber text="ZERO" color="#ff4f42" position={on(PLACE.market, 0, 2.15, -0.55)} height={0.3 * pop(t, 0.15)} />
-          <EliteLead variant="pres" position={on(PLACE.market, 1.1, 0, 0.35)} rotationY={-0.75} animation="shrug" face="ouch" time={t} />
-          <CitizenLead position={on(PLACE.market, -1.15, 0, 0.35)} rotationY={0.75} animation="shrug" face="grin" time={t} />
+          <EliteLead variant="pres" position={on(PLACE.market, 1.0, 0, 0.32)} rotationY={-0.75} animation="shrug" face="ouch" time={t} />
+          <CitizenLead position={on(PLACE.market, -1.0, 0, 0.32)} rotationY={0.75} animation="shrug" face="grin" time={t} />
         </>
       ),
     },
