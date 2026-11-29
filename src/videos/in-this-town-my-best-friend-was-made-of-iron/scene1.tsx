@@ -11,7 +11,7 @@ const iron:ShotSubject={key:'first-iron',center:[0,0,0],size:[.22,.11,.15]};
 const gift:ShotSubject={key:'gift',center:[0,.12,0],size:[.14,.26,.14]};
 const take=(id:string):NonNullable<StoryShot['stage']> => (t,{p})=>picture(id,t,p);
 export const scene1=storyScene(timing,{
-  id:'scene1',title:'Three ingots and a poppy',shots:[
+  id:'scene1',title:'Three ingots and a poppy',shots:([
     {cue:'1.01', subjects:[goal],
       from:[-2.85,2.45,3.75],
       to:[-2.46,2.30,3.35],
@@ -117,5 +117,5 @@ export const scene1=storyScene(timing,{
       from:[-1.12,2.78,3.36],
       to:[-1.12,2.65,3.21],
       target:[-1.18,.93,1.25],fov:49,look:'overworld-day',note:'Stay on the two ingots and poppy after the story has paid off.',stillReason:'held-beat',stage:take('7.01')},
-  ].map((shot:StoryShot)=>({zone:'village',...shot}))
+  ] satisfies StoryShot[]).map((shot)=>({zone:'village',...shot}))
 });
