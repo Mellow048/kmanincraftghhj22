@@ -809,6 +809,18 @@ test('the pumpkin micro-short keeps the theft, teleport and snow-golem reveal le
   const k=(cut,t,id)=>scene.sampleStage(cut,t).props.children.find(n=>n?.key===id)?.props;
   assert.deepEqual(k(0,0,'pumpkin').position,k(1,.12,'pumpkin').position,'pumpkin stays on its stand until grabbed');
   assert.notDeepEqual(k(0,0,'pumpkin').position,k(1,1.12,'pumpkin').position,'pumpkin leaves on the turn');
+  for (const [cut,t] of [[1,.62],[1,1.15],[2,.43],[3,.85],[4,.62]]) {
+    const actor=k(cut,t,'thief');
+    const fruit=k(cut,t,'pumpkin');
+    assert.ok(actor.carry>.99);
+    for (const side of [-1,1]) {
+      const hand=new Vector3(0,-30*PX,0).applyEuler(new Euler(-.75,0,side*actor.carryRoll))
+        .add(new Vector3(side*5*PX,41*PX+Math.abs(Math.sin(actor.walk*2.6))*.04,0))
+        .applyAxisAngle(new Vector3(0,1,0),actor.rotationY).add(new Vector3(...actor.position));
+      const local=hand.sub(new Vector3(...fruit.position)).applyAxisAngle(new Vector3(0,1,0),-fruit.rotation[1]);
+      assert.ok(Math.max(Math.abs(local.x),Math.abs(local.z))<.31 && Math.abs(local.y)<.24,'both forearms meet the carried pumpkin');
+    }
+  }
   assert.equal(k(2,1.19,'pumpkin'),undefined);
   assert.equal(k(2,1.19,'thief'),undefined);
   assert.ok(k(3,.4,'pumpkin'),'same cargo appears with the thief');

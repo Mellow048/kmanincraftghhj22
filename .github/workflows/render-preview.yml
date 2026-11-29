@@ -134,6 +134,8 @@ jobs:
           if [ "$COMPOSITION" = 'the-enderman-who-stole-my-pumpkin' ] && [ "$FRAMES" = '0-449' ] && [ "$SCALE" = '1' ]; then
             review_name="$review_name-1080p"
             cap=18874368
+          elif [ "$COMPOSITION" = 'the-enderman-who-stole-my-pumpkin' ] && [ "$FRAMES" = '0-89' ] && [ "$SCALE" = '0.5' ]; then
+            review_name="$review_name-grip"
           elif [ "$SCALE" != '0.5' ]; then
             echo "A working branch proof copy needs 0.5 scale" >&2; exit 1
           fi

@@ -85,11 +85,12 @@ function Spark({pos,age}:{pos:Vec3;age:number}) {
 }
 const grab=1.18, vanish=4.20, arrive=5.57;
 const openingKid:Vec3=[-.87,0,.95];
-function gripMark(pos:Vec3,yaw:number,distance:number,turn=1):Vec3 {
-  // Same bob and forward socket as the topic Enderman. Fill the small rig-bob
-  // allowance with the pumpkin's block volume; the two claws straddle it.
-  const bob=Math.abs(Math.sin(distance*2.6))*.04;
-  return [pos[0]+Math.sin(yaw)*20*PX*turn,pos[1]+21*PX+bob,pos[2]+Math.cos(yaw)*20*PX*turn];
+function gripMark(pos:Vec3,yaw:number,distance:number):Vec3 {
+  // Center the block above the two straight-roll forearms. The pack adds a
+  // second idle bob of at most 8 mm; the 0.5 m block spans that tolerance.
+  const length=30*PX, reach=Math.sin(.75)*length;
+  const handY=41*PX-Math.cos(.75)*length+Math.abs(Math.sin(distance*2.6))*.04;
+  return [pos[0]+Math.sin(yaw)*reach,pos[1]+handY+.105,pos[2]+Math.cos(yaw)*reach];
 }
 function yard(t:number) {
   const step=moveBetween([1.89,0,-.41],[1.13,0,-.045],t,-.12,.91);
@@ -105,7 +106,7 @@ function yard(t:number) {
   return <>
     <MinecraftAvatar key="kid" position={flee.position} rotationY={childYaw} pose={childPose} plantFeet breath={0} weightShift={0}
       colors={{torso:"#d86e49",arms:"#b96047",legs:"#364460"}} shoes="#f3d9aa" lookAt={t<vanish?fruitPos:step.position} face={t<.41?'calm':'wow'} />
-    {t<vanish&&<Enderman key="thief" position={step.position} rotationY={yaw} walk={step.animDistance} carry={carry} scarf="#806bb5" lookAt={t<2.0?fruitPos:[0,1.35,3]} />}
+    {t<vanish&&<Enderman key="thief" position={step.position} rotationY={yaw} walk={step.animDistance} carry={carry} carryRoll={0} scarf="#806bb5" lookAt={t<2.0?fruitPos:[0,1.35,3]} />}
     {t<vanish&&Pumpkin({pos:fruitPos,yaw:.28-.70*pivot})}
     {Spark({pos:step.position,age:t-vanish})}
   </>;
@@ -125,7 +126,7 @@ function snowStage(t:number) {
   const kid=moveBetween([-1.70,0,1.26],[-1.12,0,1.06],t,10.67,12.48);
   const wave=blendPose(kid.moving?gaitPose('walk',kid.animDistance):getPose('idle',0),getPose('wave',t-12.82),ease(t,12.8,13.28)*(1-ease(t,14.66,15.05)));
   return <>
-    {t>=arrive&&<Enderman key="thief" position={step.position} rotationY={yaw} carry={1-ease(t,release,9.48)} walk={step.animDistance} scarf="#806bb5"
+    {t>=arrive&&<Enderman key="thief" position={step.position} rotationY={yaw} carry={1-ease(t,planted-.045,9.53)} carryRoll={0} walk={step.animDistance} scarf="#806bb5"
       lookAt={t<10.1?pumpkinPos:[-.40,1.48,.62]} mood={t>=10.44?'happy':'calm'} />}
     {t>=arrive&&Pumpkin({pos:pumpkinPos,yaw:-.43+.64*ease(t,8.21,9.11),alive:wake,tip:.11*wobble*Math.sin((t-9.2)*13)})}
     <group key="snow" position={[snowBase[0],hop,snowBase[2]]}>

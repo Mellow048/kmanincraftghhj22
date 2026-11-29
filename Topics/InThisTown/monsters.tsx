@@ -538,7 +538,7 @@ export const Spider: React.FC<MonsterProps & { color?: string; rear?: number; ey
  * `carry` 0–1 brings both arms forward to hold a block, which you give it as `children`; `shake` 0–1 is the jitter.
  * Three metres is a lot of a tall frame: stand it behind people, or tilt the camera up at it.
  */
-export const Enderman: React.FC<MonsterProps & { jaw?: number; carry?: number; shake?: number; children?: React.ReactNode }> = ({
+export const Enderman: React.FC<MonsterProps & { jaw?: number; carry?: number; carryRoll?: number; shake?: number; children?: React.ReactNode }> = ({
   position = [0, 0, 0],
   rotationY = 0,
   scale = 1,
@@ -554,6 +554,7 @@ export const Enderman: React.FC<MonsterProps & { jaw?: number; carry?: number; s
   phase = 0,
   jaw = 0,
   carry = 0,
+  carryRoll = 0.14,
   shake = 0,
   children,
 }) => {
@@ -577,7 +578,7 @@ export const Enderman: React.FC<MonsterProps & { jaw?: number; carry?: number; s
         <Block position={[0, 6 * u, 0]} size={[8 * u, 12 * u, 4 * u]} color={c} />
         <Scarf color={scarf} y={11.4 * u} />
         {[-1, 1].map((s) => (
-          <group key={s} position={[s * 5 * u, 11 * u, 0]} rotation={[-carry * 0.75 - s * swing * 0.7 * (1 - carry), 0, s * carry * 0.14]}>
+          <group key={s} position={[s * 5 * u, 11 * u, 0]} rotation={[-carry * 0.75 - s * swing * 0.7 * (1 - carry), 0, s * carry * carryRoll]}>
             <Block position={[0, -15 * u, 0]} size={[2 * u, 30 * u, 2 * u]} color={c} />
           </group>
         ))}
