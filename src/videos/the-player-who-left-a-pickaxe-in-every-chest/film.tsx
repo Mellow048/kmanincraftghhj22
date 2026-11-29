@@ -22,7 +22,7 @@ export const film = defineFilm({
   pictureCheck: true,
   look: "overworld-golden",
   post: { shaders: true },
-  audio: timing.estimated ? undefined : { src: "audio/the-player-who-left-a-pickaxe-in-every-chest/mix.mp3" },
+  audio: { src: "audio/the-player-who-left-a-pickaxe-in-every-chest/mix.mp3" },
   captions: {
     words: timing.words,
     y: 0.72,

@@ -76,7 +76,7 @@
       "cue": "1.leave",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "1.trail",
@@ -94,7 +94,7 @@
       "cue": "1.question",
       "p": 0.49,
       "sfx": "creak",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "2.shortage",
@@ -106,25 +106,19 @@
       "cue": "2.accuse",
       "p": 0.49,
       "sfx": "pop",
-      "gain": -12
-    },
-    {
-      "cue": "2.hands",
-      "p": 0.49,
-      "sfx": "paper",
-      "gain": -12
+      "gain": -10.4
     },
     {
       "cue": "2.two",
       "p": 0.49,
       "sfx": "creak",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "2.staff",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "3.brother",
@@ -166,7 +160,7 @@
       "cue": "4.stranger",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "4.promise",
@@ -178,7 +172,7 @@
       "cue": "5.empty",
       "p": 0.49,
       "sfx": "creak",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "5.notice",
@@ -190,7 +184,7 @@
       "cue": "5.broke",
       "p": 0.49,
       "sfx": "pop",
-      "gain": -12
+      "gain": -10.4
     },
     {
       "cue": "5.spare",
@@ -202,7 +196,7 @@
       "cue": "5.guide",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "6.owner",
@@ -214,31 +208,31 @@
       "cue": "6.bench",
       "p": 0.49,
       "sfx": "place",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "6.iron",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "6.lights",
       "p": 0.49,
       "sfx": "place",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "6.sign",
       "p": 0.49,
       "sfx": "place",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "6.share",
       "p": 0.49,
       "sfx": "creak",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "7.login",
@@ -256,13 +250,13 @@
       "cue": "7.one",
       "p": 0.49,
       "sfx": "creak",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "7.take",
       "p": 0.49,
       "sfx": "clank",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "7.twoBack",
@@ -286,7 +280,7 @@
       "cue": "1.leave",
       "p": 0.08,
       "sfx": "creak",
-      "gain": -11.5
+      "gain": -10.4
     },
     {
       "cue": "1.last",
@@ -330,7 +324,7 @@
       "cue": "6.owner",
       "p": 0.7,
       "sfx": "pop",
-      "gain": -12
+      "gain": -10.4
     },
     {
       "cue": "7.race",
@@ -342,7 +336,151 @@
       "cue": "7.take",
       "p": 0.8,
       "sfx": "clank",
-      "gain": -11.5
+      "gain": -10.4
+    },
+    {
+      "cue": "1.trail",
+      "sfx": "step_grass",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "1.trail",
+      "sfx": "step_grass",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "1.last",
+      "sfx": "step_grass",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "1.last",
+      "sfx": "step_grass",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "2.shortage",
+      "sfx": "step_stone",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "2.shortage",
+      "sfx": "step_stone",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "3.quit",
+      "sfx": "scrape",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "3.quit",
+      "sfx": "scrape",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "3.lost",
+      "sfx": "step_stone",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "3.lost",
+      "sfx": "step_stone",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "5.spare",
+      "sfx": "step_stone",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "5.spare",
+      "sfx": "step_stone",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "5.guide",
+      "sfx": "step_stone",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "5.guide",
+      "sfx": "step_stone",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "6.owner",
+      "sfx": "step_grass",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "6.owner",
+      "sfx": "step_grass",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "7.race",
+      "sfx": "step_grass",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "7.race",
+      "sfx": "step_grass",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "7.putAway",
+      "sfx": "step_grass",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "7.putAway",
+      "sfx": "step_grass",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "1.leave",
+      "sfx": "clank",
+      "p": 0.74,
+      "gain": -10.4
+    },
+    {
+      "cue": "6.bench",
+      "sfx": "place",
+      "p": 0.78,
+      "gain": -10.4
+    },
+    {
+      "cue": "6.lights",
+      "sfx": "place",
+      "p": 0.74,
+      "gain": -10.4
+    },
+    {
+      "cue": "7.take",
+      "sfx": "clank",
+      "p": 0.24,
+      "gain": -10.4
     }
   ]
 }

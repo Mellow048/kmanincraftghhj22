@@ -22,7 +22,7 @@ export const film = defineFilm({
   pictureCheck: true,
   look: "overworld-day",
   post: { shaders: true },
-  audio: timing.estimated ? undefined : { src: "audio/compound-interest-explained-using-minecraft/mix.mp3" },
+  audio: { src: "audio/compound-interest-explained-using-minecraft/mix.mp3" },
   captions: {
     words: timing.words,
     y: 0.72,

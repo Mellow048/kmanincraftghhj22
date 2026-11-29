@@ -73,6 +73,7 @@ jobs:
         run: python3 scripts/tts.py "$COMPOSITION" --voice "$VOICE" --rate="$RATE"
 
       - name: Align narration words and build timing.json
+        id: align
         env:
           COMPOSITION: ${{ inputs.composition }}
           GAP: ${{ inputs.gap }}
@@ -86,6 +87,7 @@ jobs:
           fi
 
       - name: Build mixed audio track
+        id: mix
         env:
           COMPOSITION: ${{ inputs.composition }}
         run: |
@@ -102,16 +104,17 @@ jobs:
           fi
 
       - name: Save production audio to this branch
-        if: inputs.save_to_branch && github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
+        if: '!cancelled() && steps.align.outcome == ''success'' && inputs.save_to_branch && github.ref_type == ''branch'' && github.ref_name != github.event.repository.default_branch'
         env:
           COMPOSITION: ${{ inputs.composition }}
           BRANCH: ${{ github.ref_name }}
+          MIX_RESULT: ${{ steps.mix.outcome }}
         run: |
           [[ "$COMPOSITION" =~ ^[a-z0-9][a-z0-9-]*$ ]]
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add "src/videos/$COMPOSITION/timing.json" "public/audio/$COMPOSITION/narration.mp3"
-          if [ -f "public/audio/$COMPOSITION/mix.mp3" ]; then
+          if [ "$MIX_RESULT" = success ] && [ -f "public/audio/$COMPOSITION/mix.mp3" ]; then
             git add "src/videos/$COMPOSITION/sound.lock.json" "public/audio/$COMPOSITION/mix.mp3"
           fi
           if ! git diff --cached --quiet; then
