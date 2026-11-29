@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Six Seconds in Front of the Door</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: radial-gradient(120% 90% at 50% 40%, #0c1220 0%, #04060b 70%);
+    overflow: hidden;
+  }
+  body {
+    display: grid;
+    place-items: center;
+  }
+  .stage {
+    width: min(100vw, calc(100vh * 9 / 16));
+    aspect-ratio: 9 / 16;
+    position: relative;
+    box-shadow: 0 0 80px rgba(0,0,0,.8);
+  }
+  .stage svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #05070c;
+  }
+
+  /* ============ MASTER 6s LOOP: every animation is 6s, infinite ============ */
+
+  /* ---- entrance / exit fade (both ends black = seamless wrap) ---- */
+  @keyframes fadeLoop {
+    0%   { opacity: 1; }
+    4%   { opacity: 0; }
+    82%  { opacity: 0; }
+    93%  { opacity: 1; }
+    100% { opacity: 1; }
+  }
+  .fadeLoop { animation: fadeLoop 6s infinite; }
+
+  /* ---- scene slowly dimming as dread builds ---- */
+  @keyframes dread {
+    0%   { opacity: 0; }
+    45%  { opacity: 0; }
+    55%  { opacity: .16; }
+    74%  { opacity: .3; }
+    88%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .dread { animation: dread 6s infinite; }
+
+  /* ---- kid: horizontal travel (approach) + recoil jump back ---- */
+  @keyframes kidMove {
+    0%   { transform: translateX(-196px); }
+    3%   { transform: translateX(-196px); }
+    13%  { transform: translateX(-132px); }
+    22%  { transform: translateX(-52px); }
+    26%  { transform: translateX(0px); }
+    44%  { transform: translateX(0px); }
+    47.5%{ transform: translateX(-30px); }
+    53%  { transform: translateX(-21px); }
+    58%  { transform: translateX(-27px); }
+    63%  { transform: translateX(-22px); }
+    70%  { transform: translateX(-25px); }
+    78%  { transform: translateX(-23px); }
+    82%  { transform: translateX(-23px); }
+    100% { transform: translateX(-23px); }
+  }
+  .kidMove { animation: kidMove 6s cubic-bezier(.42,.05,.36,1) infinite; }
+
+  /* ---- kid: walk bob, settle, recoil hop, frozen breathing ---- */
+  @keyframes kidBob {
+    0%   { transform: translateY(0px); }
+    3.25%{ transform: translateY(-7px); }
+    6.5% { transform: translateY(0px); }
+    9.75%{ transform: translateY(-7px); }
+    13%  { transform: translateY(0px); }
+    16.25%{transform: translateY(-7px); }
+    19.5%{ transform: translateY(0px); }
+    22.75%{transform: translateY(-7px); }
+    26%  { transform: translateY(0px); }
+    33%  { transform: translateY(-1.6px); }
+    40%  { transform: translateY(1px); }
+    46%  { transform: translateY(0px); }
+    49%  { transform: translateY(-9px); }
+    53%  { transform: translateY(2px); }
+    56%  { transform: translateY(0px); }
+    64%  { transform: translateY(-1.4px); }
+    74%  { transform: translateY(0px); }
+    84%  { transform: translateY(0px); }
+    100% { transform: translateY(0px); }
+  }
+  .kidBob { animation: kidBob 6s infinite; }
+
+  /* ---- legs ---- */
+  @keyframes legL {
+    0%   { transform: rotate(-25deg); }
+    6.5% { transform: rotate(25deg); }
+    13%  { transform: rotate(-25deg); }
+    19.5%{ transform: rotate(25deg); }
+    26%  { transform: rotate(0deg); }
+    46%  { transform: rotate(0deg); }
+    49%  { transform: rotate(16deg); }
+    53%  { transform: rotate(-5deg); }
+    57%  { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .legL { animation: legL 6s cubic-bezier(.45,0,.55,1) infinite; }
+
+  @keyframes legR {
+    0%   { transform: rotate(25deg); }
+    6.5% { transform: rotate(-25deg); }
+    13%  { transform: rotate(25deg); }
+    19.5%{ transform: rotate(-25deg); }
+    26%  { transform: rotate(0deg); }
+    46%  { transform: rotate(0deg); }
+    49%  { transform: rotate(-20deg); }
+    53%  { transform: rotate(6deg); }
+    57%  { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .legR { animation: legR 6s cubic-bezier(.45,0,.55,1) infinite; }
+
+  /* ---- left arm (opposite the right arm while walking) ---- */
+  @keyframes armL {
+    0%   { transform: rotate(19deg); }
+    6.5% { transform: rotate(-19deg); }
+    13%  { transform: rotate(19deg); }
+    19.5%{ transform: rotate(-19deg); }
+    26%  { transform: rotate(0deg); }
+    44%  { transform: rotate(0deg); }
+    46.5%{ transform: rotate(30deg); }
+    50%  { transform: rotate(158deg); }
+    55%  { transform: rotate(146deg); }
+    62%  { transform: rotate(156deg); }
+    72%  { transform: rotate(150deg); }
+    82%  { transform: rotate(153deg); }
+    100% { transform: rotate(153deg); }
+  }
+  .armL { animation: armL 6s cubic-bezier(.4,0,.4,1) infinite; }
+
+  /* ---- right arm: swings while walking, REACHES UP for the knob, then thrown up ---- */
+  @keyframes armR {
+    0%   { transform: rotate(-19deg); }
+    6.5% { transform: rotate(19deg); }
+    13%  { transform: rotate(-19deg); }
+    19.5%{ transform: rotate(19deg); }
+    25%  { transform: rotate(0deg); }
+    28%  { transform: rotate(12deg); }
+    31%  { transform: rotate(-118deg); }
+    34%  { transform: rotate(-140deg); }
+    36%  { transform: rotate(-133deg); }
+    43%  { transform: rotate(-137deg); }
+    45%  { transform: rotate(-60deg); }
+    49%  { transform: rotate(-160deg); }
+    54%  { transform: rotate(-146deg); }
+    61%  { transform: rotate(-157deg); }
+    71%  { transform: rotate(-149deg); }
+    78%  { transform: rotate(-154deg); }
+    84%  { transform: rotate(-154deg); }
+    100% { transform: rotate(-154deg); }
+  }
+  .armR { animation: armR 6s cubic-bezier(.4,0,.4,1) infinite; }
+
+  /* ---- door: grabbed at ~32%, creaks inward, holds open, closes hidden in black ---- */
+  @keyframes doorSwing {
+    0%   { transform: perspective(720px) rotateY(0deg); }
+    33%  { transform: perspective(720px) rotateY(0deg); }
+    36%  { transform: perspective(720px) rotateY(-14deg); }
+    41%  { transform: perspective(720px) rotateY(-58deg); }
+    45%  { transform: perspective(720px) rotateY(-84deg); }
+    47%  { transform: perspective(720px) rotateY(-76deg); }
+    49%  { transform: perspective(720px) rotateY(-81deg); }
+    82%  { transform: perspective(720px) rotateY(-81deg); }
+    91%  { transform: perspective(720px) rotateY(0deg); }
+    100% { transform: perspective(720px) rotateY(0deg); }
+  }
+  .doorSwing { animation: doorSwing 6s cubic-bezier(.5,0,.3,1) infinite; }
+
+  /* ---- faces: calm -> horrified the moment the dark resolves ---- */
+  @keyframes faceNormal {
+    0%   { opacity: 1; }
+    44%  { opacity: 1; }
+    47%  { opacity: 0; }
+    93%  { opacity: 0; }
+    96.5%{ opacity: 1; }
+    100% { opacity: 1; }
+  }
+  .faceNormal { animation: faceNormal 6s infinite; }
+
+  @keyframes faceScared {
+    0%   { opacity: 0; }
+    44%  { opacity: 0; }
+    47%  { opacity: 1; }
+    93%  { opacity: 1; }
+    96.5%{ opacity: 0; }
+    100% { opacity: 0; }
+  }
+  .faceScared { animation: faceScared 6s infinite; }
+
+  /* ---- figure's eyes: slow, patient pulse (never sleeps) ---- */
+  @keyframes eyePulse {
+    0%   { opacity: .68; }
+    11%  { opacity: .95; }
+    16%  { opacity: .55; }
+    28%  { opacity: 1; }
+    33%  { opacity: .6; }
+    46%  { opacity: .95; }
+    53%  { opacity: .5; }
+    60%  { opacity: 1; }
+    68%  { opacity: .62; }
+    76%  { opacity: .9; }
+    82%  { opacity: .55; }
+    100% { opacity: .68; }
+  }
+  .eyePulse { animation: eyePulse 6s infinite; }
+
+  @keyframes eyeHalo {
+    0%   { opacity: .32; }
+    11%  { opacity: .55; }
+    16%  { opacity: .22; }
+    28%  { opacity: .7; }
+    33%  { opacity: .26; }
+    46%  { opacity: .5; }
+    53%  { opacity: .18; }
+    60%  { opacity: .72; }
+    68%  { opacity: .28; }
+    76%  { opacity: .55; }
+    82%  { opacity: .22; }
+    100% { opacity: .32; }
+  }
+  .eyeHalo { animation: eyeHalo 6s infinite; }
+
+  /* ---- rising ender motes inside the doorway ---- */
+  @keyframes mote1 {
+    0%   { transform: translateY(0px);   opacity: 0; }
+    18%  { opacity: .9; }
+    55%  { opacity: .6; }
+    100% { transform: translateY(-78px); opacity: 0; }
+  }
+  .mote1 { animation: mote1 6s linear infinite; }
+
+  @keyframes mote2 {
+    0%   { transform: translateY(0px);   opacity: 0; }
+    30%  { opacity: .85; }
+    62%  { opacity: .45; }
+    100% { transform: translateY(-96px); opacity: 0; }
+  }
+  .mote2 { animation: mote2 6s .9s linear infinite; }
+
+  @keyframes mote3 {
+    0%   { transform: translateY(0px);   opacity: 0; }
+    12%  { opacity: .8; }
+    50%  { opacity: .5; }
+    100% { transform: translateY(-64px); opacity: 0; }
+  }
+  .mote3 { animation: mote3 6s 1.7s linear infinite; }
+
+  /* ---- torch flame flicker (endpoints identical = seamless) ---- */
+  @keyframes flameFlick {
+    0%   { transform: scale(1,1);         opacity: 1; }
+    9%   { transform: scale(.82,1.18);    opacity: .8; }
+    13%  { transform: scale(1.08,.94);    opacity: 1; }
+    22%  { transform: scale(1.18,.82);    opacity: .92; }
+    27%  { transform: scale(1,1);         opacity: 1; }
+    35%  { transform: scale(.88,1.14);    opacity: .72; }
+    40%  { transform: scale(1.1,.9);      opacity: 1; }
+    49%  { transform: scale(1.15,.88);    opacity: .85; }
+    55%  { transform: scale(.9,1.12);     opacity: 1; }
+    63%  { transform: scale(.8,1.22);     opacity: .68; }
+    70%  { transform: scale(1.12,.9);     opacity: .95; }
+    78%  { transform: scale(1.1,.9);      opacity: .82; }
+    87%  { transform: scale(.92,1.1);     opacity: 1; }
+    100% { transform: scale(1,1);         opacity: 1; }
+  }
+  .flame { animation: flameFlick 6s infinite; }
+
+  @keyframes haloFlick {
+    0%   { opacity: .8; }
+    9%   { opacity: .55; }
+    22%  { opacity: .72; }
+    35%  { opacity: .45; }
+    49%  { opacity: .62; }
+    63%  { opacity: .4; }
+    78%  { opacity: .58; }
+    100% { opacity: .8; }
+  }
+  .haloFlick { animation: haloFlick 6s infinite; }
+
+  /* ---- blocky clouds: slow drift, always home by loop end ---- */
+  @keyframes driftA {
+    0%   { transform: translateX(0px); }
+    50%  { transform: translateX(17px); }
+    100% { transform: translateX(0px); }
+  }
+  .cloudA { animation: driftA 6s ease-in-out infinite; }
+
+  @keyframes driftB {
+    0%   { transform: translateX(0px); }
+    50%  { transform: translateX(-15px); }
+    100% { transform: translateX(0px); }
+  }
+  .cloudB { animation: driftB 6s ease-in-out infinite; }
+
+  @keyframes driftC {
+    0%   { transform: translateX(0px); }
+    50%  { transform: translateX(9px); }
+    100% { transform: translateX(0px); }
+  }
+  .cloudC { animation: driftC 6s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="stage">
+<svg viewBox="0 0 540 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A blocky kid walks to a wooden door, opens it, and a tall dark figure is standing there.">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#3f83c9"/>
+      <stop offset="0.45" stop-color="#6fb2e3"/>
+      <stop offset="0.78" stop-color="#aadee6"/>
+      <stop offset="1"    stop-color="#efe6c4"/>
+    </linearGradient>
+    <linearGradient id="underRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bottomDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".38"/>
+    </linearGradient>
+    <radialGradient id="windowGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd869" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#ffc85a" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#ffc85a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flameGlow" cx=".5" cy=".55" r=".5">
+      <stop offset="0" stop-color="#ffb23c" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ff9628" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff9628" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze" cx=".5" cy=".42" r=".72">
+      <stop offset="0" stop-color="#221731" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#120c1e" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#05070b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".42" r=".78">
+      <stop offset="0"   stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".7"  stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".87" stop-color="#05070c" stop-opacity=".34"/>
+      <stop offset="1"   stop-color="#02040a" stop-opacity=".66"/>
+    </radialGradient>
+    <pattern id="planks" width="150" height="36" patternUnits="userSpaceOnUse">
+      <rect y="16.5" width="150" height="3.2" fill="#8a6640" opacity=".55"/>
+      <rect x="42"  y="1"  width="3" height="16" fill="#8a6640" opacity=".6"/>
+      <rect x="112" y="19" width="3" height="16" fill="#8a6640" opacity=".6"/>
+    </pattern>
+    <pattern id="dirtSpeckle" width="90" height="64" patternUnits="userSpaceOnUse">
+      <rect x="8"  y="10" width="13" height="7" fill="#7a5738" opacity=".8"/>
+      <rect x="44" y="26" width="11" height="6" fill="#573b25" opacity=".8"/>
+      <rect x="66" y="6"  width="9"  height="5" fill="#61452e" opacity=".8"/>
+      <rect x="22" y="44" width="15" height="7" fill="#573b25" opacity=".7"/>
+      <rect x="58" y="48" width="12" height="6" fill="#7a5738" opacity=".7"/>
+    </pattern>
+    <filter id="soft" x="-250%" y="-250%" width="600%" height="600%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- ================= SKY ================= -->
+  <rect x="0" y="0" width="540" height="700" fill="url(#skyGrad)"/>
+  <rect x="0" y="560" width="540" height="90" fill="#ffd9a0" opacity=".18"/>
+
+  <!-- square sun (Minecraft sun is a flat square) -->
+  <rect x="30" y="34" width="128" height="128" fill="#fffbe0" opacity=".16"/>
+  <rect x="46" y="50" width="96"  height="96"  fill="#fffbe0" opacity=".35"/>
+  <rect x="58" y="62" width="72"  height="72"  fill="#fffdf0"/>
+
+  <!-- blocky clouds -->
+  <g fill="#ffffff" opacity=".95" class="cloudA">
+    <rect x="40"  y="206" width="56" height="17"/>
+    <rect x="66"  y="191" width="46" height="17"/>
+    <rect x="116" y="198" width="52" height="25"/>
+  </g>
+  <g fill="#ffffff" opacity=".9" class="cloudB">
+    <rect x="330" y="112" width="62" height="18"/>
+    <rect x="360" y="96"  width="48" height="17"/>
+    <rect x="414" y="104" width="46" height="26"/>
+  </g>
+  <g fill="#ffffff" opacity=".75" class="cloudC">
+    <rect x="238" y="52" width="34" height="12"/>
+    <rect x="254" y="42" width="30" height="12"/>
+    <rect x="286" y="47" width="28" height="17"/>
+  </g>
+
+  <!-- distant stepped hills -->
+  <g fill="#6f9a58">
+    <rect x="0"   y="580" width="172" height="70"/>
+    <rect x="28"  y="546" width="122" height="38"/>
+    <rect x="66"  y="516" width="66"  height="34"/>
+  </g>
+  <!-- tiny far tree on the crest -->
+  <rect x="161" y="486" width="9"  height="34" fill="#4a3624"/>
+  <rect x="150" y="460" width="32" height="30" fill="#557f46"/>
+
+  <!-- ================= GROUND ================= -->
+  <rect x="0" y="648" width="540" height="312" fill="#6b4a30"/>
+  <rect x="0" y="648" width="540" height="312" fill="url(#dirtSpeckle)"/>
+  <rect x="0" y="648" width="540" height="46" fill="#57a33a"/>
+  <rect x="0" y="648" width="540" height="7"  fill="#6cc04a"/>
+  <!-- grass band pixel speckle -->
+  <g fill="#6cc04a">
+    <rect x="30" y="662" width="14" height="5"/><rect x="84" y="677" width="10" height="5"/>
+    <rect x="150" y="660" width="12" height="5"/><rect x="205" y="673" width="16" height="5"/>
+    <rect x="268" y="661" width="10" height="4"/><rect x="330" y="679" width="14" height="5"/>
+    <rect x="392" y="663" width="12" height="5"/><rect x="455" y="675" width="14" height="5"/>
+    <rect x="505" y="662" width="10" height="5"/>
+  </g>
+  <g fill="#4c8c33">
+    <rect x="60" y="669" width="12" height="5"/><rect x="128" y="680" width="14" height="5"/>
+    <rect x="188" y="663" width="10" height="5"/><rect x="240" y="677" width="12" height="4"/>
+    <rect x="300" y="665" width="14" height="5"/><rect x="360" y="680" width="10" height="5"/>
+    <rect x="425" y="669" width="14" height="5"/><rect x="480" y="681" width="12" height="5"/>
+  </g>
+
+  <!-- ================= HOUSE ================= -->
+  <!-- long shadow cast to the right (sun sits upper-left) -->
+  <polygon points="180,660 486,660 540,706 234,706" fill="#000000" opacity=".18"/>
+
+  <!-- chimney (roof rows overlap its base) -->
+  <rect x="392" y="138" width="38" height="92" fill="#6f6f6f"/>
+  <rect x="386" y="126" width="50" height="12" fill="#565656"/>
+  <rect x="400" y="152" width="9" height="6" fill="#5d5d5d"/>
+  <rect x="420" y="176" width="8" height="6" fill="#828282"/>
+  <rect x="404" y="200" width="10" height="6" fill="#5d5d5d"/>
+
+  <!-- wall -->
+  <rect x="168" y="330" width="324" height="330" fill="#ac8254"/>
+  <rect x="168" y="330" width="324" height="330" fill="url(#planks)"/>
+  <rect x="168" y="330" width="324" height="30" fill="url(#underRoof)"/>
+  <rect x="168" y="330" width="10" height="330" fill="#000000" opacity=".16"/>
+  <rect x="460" y="330" width="32" height="330" fill="#000000" opacity=".22"/>
+
+  <!-- corner log posts -->
+  <rect x="166" y="318" width="22" height="342" fill="#5f4630"/>
+  <rect x="472" y="318" width="22" height="342" fill="#54402c"/>
+  <g fill="#43301f" opacity=".8">
+    <rect x="166" y="352" width="22" height="3"/><rect x="166" y="384" width="22" height="3"/>
+    <rect x="166" y="416" width="22" height="3"/><rect x="166" y="448" width="22" height="3"/>
+    <rect x="166" y="480" width="22" height="3"/><rect x="166" y="512" width="22" height="3"/>
+    <rect x="166" y="544" width="22" height="3"/><rect x="166" y="576" width="22" height="3"/>
+    <rect x="472" y="352" width="22" height="3"/><rect x="472" y="392" width="22" height="3"/>
+    <rect x="472" y="432" width="22" height="3"/><rect x="472" y="472" width="22" height="3"/>
+    <rect x="472" y="512" width="22" height="3"/><rect x="472" y="552" width="22" height="3"/>
+  </g>
+
+  <!-- roof: stacked blocky stair rows -->
+  <g>
+    <rect x="276" y="182" width="108" height="20" fill="#4e3a28"/><rect x="276" y="182" width="108" height="4" fill="#6e5940"/>
+    <rect x="250" y="202" width="160" height="20" fill="#584430"/><rect x="250" y="202" width="160" height="4" fill="#6e5940"/><rect x="250" y="219" width="160" height="3" fill="#3c2d1e"/>
+    <rect x="220" y="222" width="220" height="20" fill="#4e3a28"/><rect x="220" y="222" width="220" height="4" fill="#6e5940"/><rect x="220" y="239" width="220" height="3" fill="#3c2d1e"/>
+    <rect x="190" y="242" width="280" height="20" fill="#584430"/><rect x="190" y="242" width="280" height="4" fill="#6e5940"/><rect x="190" y="259" width="280" height="3" fill="#3c2d1e"/>
+    <rect x="160" y="262" width="340" height="22" fill="#4e3a28"/><rect x="160" y="262" width="340" height="4" fill="#6e5940"/><rect x="160" y="281" width="340" height="3" fill="#3c2d1e"/>
+    <rect x="130" y="284" width="400" height="22" fill="#584430"/><rect x="130" y="284" width="400" height="4" fill="#6e5940"/><rect x="130" y="303" width="400" height="3" fill="#3c2d1e"/>
+    <rect x="102" y="306" width="456" height="24" fill="#46342a"/><rect x="102" y="306" width="456" height="5" fill="#6e5940"/><rect x="102" y="327" width="456" height="4" fill="#2e2115"/>
+  </g>
+
+  <!-- warm lit window (left of door) -->
+  <rect x="192" y="448" width="92" height="104" fill="url(#windowGlow)"/>
+  <rect x="206" y="462" width="64" height="74" fill="#5f4630"/>
+  <rect x="212" y="468" width="52" height="62" fill="#ffd869"/>
+  <rect x="234" y="468" width="8"  height="62" fill="#5f4630"/>
+  <rect x="212" y="495" width="52" height="8"  fill="#5f4630"/>
+  <rect x="216" y="472" width="7" height="6" fill="#ffe89a"/>
+  <rect x="250" y="512" width="7" height="6" fill="#e0a83f"/>
+
+  <!-- potted plant under the window -->
+  <rect x="224" y="582" width="6"  height="14" fill="#3f7a34"/>
+  <rect x="233" y="574" width="6"  height="22" fill="#478636"/>
+  <rect x="242" y="586" width="6"  height="10" fill="#356b2c"/>
+  <rect x="218" y="594" width="32" height="7"  fill="#8a4c2a"/>
+  <rect x="222" y="601" width="24" height="16" fill="#a85f36"/>
+
+  <!-- wall torch, right of the door -->
+  <rect x="390" y="476" width="50" height="68" fill="url(#flameGlow)" class="haloFlick"/>
+  <rect x="411" y="540" width="8"  height="32" fill="#5e3f24"/>
+  <rect x="409" y="532" width="12" height="9"  fill="#3a3a3a"/>
+  <g transform="translate(415,530)">
+    <g class="flame">
+      <rect x="-9" y="-13" width="18" height="10" fill="#f27a1e"/>
+      <rect x="-7" y="-21" width="14" height="10" fill="#ffb43c"/>
+      <rect x="-3" y="-28" width="6"  height="9"  fill="#ffe89a"/>
+    </g>
+  </g>
+
+  <!-- ================= DOORWAY (dark) + FIGURE ================= -->
+  <!-- outer frame -->
+  <rect x="286" y="434" width="106" height="228" fill="#46331f"/>
+  <rect x="286" y="434" width="106" height="6"   fill="#5d4630"/>
+  <rect x="286" y="434" width="8"   height="228" fill="#38291a"/>
+  <rect x="384" y="434" width="8"   height="228" fill="#241a10"/>
+  <!-- opening -->
+  <rect x="296" y="444" width="88" height="216" fill="#05070c"/>
+  <rect x="296" y="444" width="88" height="216" fill="url(#haze)"/>
+
+  <!-- THE TALL DARK FIGURE — already standing there -->
+  <g>
+    <!-- long arms, hanging past the hips -->
+    <rect x="303" y="480" width="11" height="162" fill="#151018"/>
+    <rect x="364" y="480" width="11" height="162" fill="#151018"/>
+    <rect x="303" y="480" width="3"  height="162" fill="#201a2b"/>
+    <rect x="364" y="480" width="3"  height="162" fill="#201a2b"/>
+    <!-- legs -->
+    <rect x="318" y="546" width="14" height="114" fill="#161120"/>
+    <rect x="346" y="546" width="14" height="114" fill="#161120"/>
+    <rect x="318" y="546" width="4"  height="114" fill="#1f1830"/>
+    <rect x="346" y="546" width="4"  height="114" fill="#1f1830"/>
+    <!-- torso -->
+    <rect x="315" y="480" width="48" height="70" fill="#171221"/>
+    <rect x="315" y="480" width="48" height="5"  fill="#241c33"/>
+    <rect x="315" y="545" width="48" height="5"  fill="#0d0a14"/>
+    <!-- head -->
+    <rect x="320" y="444" width="38" height="40" fill="#141019"/>
+    <rect x="320" y="444" width="38" height="4"  fill="#241c33"/>
+    <!-- eyes: dim purple slits with a soft halo -->
+    <g class="eyeHalo" filter="url(#soft)">
+      <rect x="324" y="459" width="14" height="11" fill="#a64df0"/>
+      <rect x="340" y="459" width="14" height="11" fill="#a64df0"/>
+    </g>
+    <g class="eyePulse">
+      <rect x="327" y="462" width="9" height="5" fill="#cd7bff"/>
+      <rect x="342" y="462" width="9" height="5" fill="#cd7bff"/>
+    </g>
+  </g>
+
+  <!-- rising ender motes -->
+  <rect x="318" y="622" width="6" height="6" fill="#a55ef0" class="mote1"/>
+  <rect x="352" y="606" width="5" height="5" fill="#8a3ee0" class="mote2"/>
+  <rect x="336" y="636" width="4" height="4" fill="#c07bff" class="mote3"/>
+
+  <!-- stone doorstep -->
+  <rect x="308" y="656" width="62" height="10" fill="#7a7a7a"/>
+  <rect x="308" y="656" width="62" height="3"  fill="#909090"/>
+  <rect x="320" y="661" width="8"  height="3"  fill="#5d5d5d"/>
+  <rect x="346" y="663" width="9"  height="3"  fill="#5d5d5d"/>
+
+  <!-- ============ THE DOOR PANEL (hinged left, swings inward) ============ -->
+  <g transform="translate(296,444)">
+    <g class="doorSwing">
+      <rect x="0" y="0" width="88" height="216" fill="#6f4f30"/>
+      <!-- vertical plank grooves -->
+      <rect x="17" y="0" width="3" height="216" fill="#553d24"/>
+      <rect x="34" y="0" width="3" height="216" fill="#553d24"/>
+      <rect x="51" y="0" width="3" height="216" fill="#553d24"/>
+      <rect x="68" y="0" width="3" height="216" fill="#553d24"/>
+      <!-- top recessed panel -->
+      <rect x="10" y="18" width="68" height="76" fill="#654829"/>
+      <rect x="15" y="23" width="58" height="66" fill="#584026"/>
+      <rect x="21" y="29" width="46" height="54" fill="#654829"/>
+      <rect x="10" y="18" width="68" height="3" fill="#7d5b38"/>
+      <rect x="10" y="91" width="68" height="3" fill="#46301f"/>
+      <!-- bottom recessed panel -->
+      <rect x="10" y="122" width="68" height="74" fill="#654829"/>
+      <rect x="15" y="127" width="58" height="64" fill="#584026"/>
+      <rect x="21" y="133" width="46" height="52" fill="#654829"/>
+      <rect x="10" y="122" width="68" height="3" fill="#7d5b38"/>
+      <rect x="10" y="193" width="68" height="3" fill="#46301f"/>
+      <!-- hinge straps -->
+      <rect x="0" y="34"  width="14" height="6" fill="#2c2118"/>
+      <rect x="0" y="160" width="14" height="6" fill="#2c2118"/>
+      <!-- knob -->
+      <rect x="59" y="102" width="15" height="15" fill="#3f2c1c"/>
+      <rect x="61" y="104" width="11" height="11" fill="#d8b45c"/>
+      <rect x="63" y="106" width="3"  height="3"  fill="#ffe9a0"/>
+      <!-- lit front edge on the right side of the panel -->
+      <rect x="84" y="0" width="4" height="216" fill="#82603c" opacity=".8"/>
+    </g>
+  </g>
+
+  <!-- ============ DIRT PATH toward the door ============ -->
+  <g stroke="#5f4730" stroke-width="3">
+    <rect x="310" y="668" width="58"  height="18" fill="#93744e"/>
+    <rect x="299" y="692" width="80"  height="20" fill="#83623f"/>
+    <rect x="284" y="719" width="110" height="23" fill="#8a6844"/>
+    <rect x="266" y="750" width="142" height="26" fill="#7d5e3c"/>
+    <rect x="246" y="787" width="180" height="30" fill="#8a6844"/>
+    <rect x="222" y="830" width="224" height="34" fill="#83623f"/>
+    <rect x="192" y="880" width="278" height="40" fill="#8a6844"/>
+    <rect x="158" y="936" width="340" height="40" fill="#83623f"/>
+  </g>
+
+  <!-- ============ FENCE + FLORA ============ -->
+  <rect x="18" y="706" width="86" height="9" fill="#6e4f30"/>
+  <rect x="18" y="706" width="86" height="3" fill="#8a6640"/>
+  <rect x="26" y="694" width="11" height="58" fill="#5f4630"/>
+  <rect x="76" y="694" width="11" height="58" fill="#54402c"/>
+  <rect x="23" y="688" width="17" height="7" fill="#6e4f30"/>
+  <rect x="73" y="688" width="17" height="7" fill="#5f4630"/>
+
+  <rect x="150" y="560" width="0" height="0" fill="none"/>
+
+  <!-- grass tufts -->
+  <g fill="#4c8c33">
+    <rect x="97"  y="700" width="4" height="10"/><rect x="104" y="703" width="4" height="7"/>
+    <rect x="392" y="702" width="4" height="9"/><rect x="399" y="705" width="4" height="6"/>
+    <rect x="248" y="733" width="4" height="9"/><rect x="462" y="716" width="4" height="8"/>
+  </g>
+
+  <!-- flowers: poppy / dandelion / white -->
+  <rect x="118" y="716" width="3" height="13" fill="#3f7a2c"/>
+  <rect x="111" y="706" width="7" height="7" fill="#b02e26"/>
+  <rect x="119" y="702" width="7" height="7" fill="#b02e26"/>
+  <rect x="115" y="709" width="5" height="5" fill="#e8c832"/>
+  <rect x="206" y="788" width="3" height="12" fill="#3f7a2c"/>
+  <rect x="200" y="779" width="8" height="8" fill="#e8e8e8"/>
+  <rect x="203" y="782" width="3" height="3" fill="#d8b45c"/>
+  <rect x="430" y="748" width="3" height="12" fill="#3f7a2c"/>
+  <rect x="424" y="739" width="8" height="8" fill="#e8c832"/>
+
+  <!-- bush at the right edge -->
+  <rect x="498" y="708" width="38" height="20" fill="#3f7a34"/>
+  <rect x="505" y="692" width="24" height="18" fill="#478636"/>
+  <rect x="514" y="680" width="12" height="14" fill="#3f7a34"/>
+  <rect x="509" y="695" width="5"  height="5"  fill="#55a044"/>
+  <rect x="521" y="710" width="5"  height="5"  fill="#2f5a26"/>
+
+  <!-- big oak, far left -->
+  <rect x="36"  y="468" width="24" height="186" fill="#5f4630"/>
+  <rect x="36"  y="468" width="6"  height="186" fill="#54402c"/>
+  <g fill="#3f7a34">
+    <rect x="18" y="378" width="60" height="26"/>
+    <rect x="4"  y="404" width="88" height="28"/>
+    <rect x="0"  y="432" width="96" height="42"/>
+    <rect x="18" y="474" width="60" height="20"/>
+  </g>
+  <g fill="#55a044">
+    <rect x="26" y="382" width="8" height="6"/><rect x="52" y="408" width="7" height="6"/>
+    <rect x="14" y="438" width="8" height="6"/><rect x="66" y="440" width="7" height="6"/>
+    <rect x="34" y="478" width="7" height="6"/>
+  </g>
+  <g fill="#2f5a26">
+    <rect x="8"  y="462" width="80" height="10"/>
+    <rect x="22" y="482" width="52" height="8"/>
+  </g>
+
+  <!-- ================= THE KID (Steve-esque) ================= -->
+  <g class="kidMove">
+    <g transform="translate(297,706)">
+      <!-- contact shadow -->
+      <ellipse cx="0" cy="8" rx="54" ry="9" fill="#000000" opacity=".32"/>
+      <g class="kidBob">
+
+        <!-- legs -->
+        <g transform="translate(-11,-54)">
+          <g class="legL">
+            <rect x="-8" y="0" width="15" height="46" fill="#3f3f9e"/>
+            <rect x="3"  y="0" width="4"  height="44" fill="#32327f"/>
+            <rect x="-8" y="34" width="15" height="12" fill="#2f2f62"/>
+          </g>
+        </g>
+        <g transform="translate(11,-54)">
+          <g class="legR">
+            <rect x="-7" y="0" width="15" height="46" fill="#4444a6"/>
+            <rect x="4"  y="0" width="4"  height="44" fill="#353582"/>
+            <rect x="-7" y="34" width="15" height="12" fill="#323266"/>
+          </g>
+        </g>
+
+        <!-- torso: teal shirt -->
+        <rect x="-19" y="-106" width="38" height="54" fill="#0f9b9b"/>
+        <rect x="11"  y="-106" width="8"  height="54" fill="#0c8282"/>
+        <rect x="-19" y="-106" width="4"  height="54" fill="#15adad"/>
+        <rect x="-19" y="-58"  width="38" height="5"  fill="#0c8282"/>
+
+        <!-- left arm -->
+        <g transform="translate(-25,-100)">
+          <g class="armL">
+            <rect x="-6" y="0"  width="12" height="51" fill="#c68a5c"/>
+            <rect x="-6" y="0"  width="12" height="17" fill="#0f9b9b"/>
+            <rect x="-6" y="15" width="12" height="3"  fill="#0c8282"/>
+            <rect x="2"  y="0"  width="4"  height="51" fill="#000000" opacity=".18"/>
+          </g>
+        </g>
+        <!-- right arm -->
+        <g transform="translate(25,-100)">
+          <g class="armR">
+            <rect x="-6" y="0"  width="12" height="51" fill="#c68a5c"/>
+            <rect x="-6" y="0"  width="12" height="17" fill="#0f9b9b"/>
+            <rect x="-6" y="15" width="12" height="3"  fill="#0c8282"/>
+            <rect x="2"  y="0"  width="4"  height="51" fill="#000000" opacity=".18"/>
+          </g>
+        </g>
+
+        <!-- head -->
+        <rect x="-23" y="-152" width="46" height="48" fill="#c68a5c"/>
+        <rect x="13"  y="-152" width="10" height="48" fill="#b5764a"/>
+        <rect x="-23" y="-152" width="4"  height="48" fill="#d89a6a"/>
+
+        <!-- ===== calm face ===== -->
+        <g class="faceNormal">
+          <rect x="-16" y="-126" width="9" height="6" fill="#ffffff"/>
+          <rect x="7"   y="-126" width="9" height="6" fill="#ffffff"/>
+          <rect x="-12" y="-125" width="5" height="5" fill="#4646a0"/>
+          <rect x="8"   y="-125" width="5" height="5" fill="#4646a0"/>
+          <rect x="-8"  y="-110" width="16" height="3" fill="#8a5a38"/>
+          <rect x="-8"  y="-110" width="3"  height="5" fill="#8a5a38"/>
+          <rect x="5"   y="-110" width="3"  height="5" fill="#8a5a38"/>
+        </g>
+        <!-- ===== horrified face ===== -->
+        <g class="faceScared" opacity="0">
+          <rect x="-17" y="-128" width="12" height="9" fill="#ffffff"/>
+          <rect x="5"   y="-128" width="12" height="9" fill="#ffffff"/>
+          <rect x="-12" y="-124" width="4"  height="4" fill="#2c2c55"/>
+          <rect x="8"   y="-124" width="4"  height="4" fill="#2c2c55"/>
+          <rect x="-7"  y="-114" width="14" height="10" fill="#3d1f12"/>
+          <rect x="-7"  y="-114" width="14" height="2"  fill="#241109"/>
+        </g>
+
+        <!-- hair: straight fringe + side locks -->
+        <rect x="-23" y="-152" width="46" height="15" fill="#3a2a1a"/>
+        <rect x="-23" y="-152" width="46" height="4"  fill="#4a3626"/>
+        <rect x="-23" y="-152" width="8"  height="27" fill="#3a2a1a"/>
+        <rect x="15"  y="-152" width="8"  height="27" fill="#33251a"/>
+        <rect x="-15" y="-138" width="3"  height="4"  fill="#3a2a1a"/>
+        <rect x="-2"  y="-138" width="3"  height="4"  fill="#3a2a1a"/>
+        <rect x="11"  y="-138" width="3"  height="4"  fill="#3a2a1a"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- foreground ground shading + vignette + loop fade -->
+  <rect x="0" y="700" width="540" height="260" fill="url(#bottomDark)"/>
+  <rect x="0" y="0"   width="540" height="960" fill="url(#vig)" pointer-events="none"/>
+  <rect x="0" y="0"   width="540" height="960" fill="#000000" class="dread" pointer-events="none"/>
+  <rect x="0" y="0"   width="540" height="960" fill="#000000" class="fadeLoop" pointer-events="none"/>
+</svg>
+</div>
+</body>
+</html>
