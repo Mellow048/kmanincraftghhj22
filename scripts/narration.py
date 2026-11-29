@@ -91,7 +91,7 @@ def spoken_words(text: str):
 
 
 def bare(word: str) -> str:
-    return re.sub(r"[^a-z0-9']", "", word.lower()).strip("'")
+    return re.sub(r"[^a-z0-9']", "", word.lower().replace("’", "'")).strip("'")
 
 
 def syllables(word: str) -> int:
@@ -230,6 +230,11 @@ SAY = {
     "mine's": "M AY N Z",
     "bobbed": "B AA B D",
     "felint": "F EH L IH N T",
+    "pickaxe": "P IH K AE K S",
+    "pickaxes": "P IH K AE K S IH Z",
+    "sixtyfour": "S IH K S T IY F AO R",
+    "twentyfive": "T W EH N T IY F AY V",
+    "ninetysix": "N AY N T IY S IH K S",
     "chalkboard": "CH AO K B AO R D",
     "compasses": "K AH M P AH S AH Z",
     "tryhard": "T R AY HH AA R D",
@@ -309,7 +314,8 @@ def edge_spans(raw, words, trim_start, length):
     except (TypeError, ValueError):
         return None
     packets = [(w, a, b) for w, a, b in rows if w]
-    if not packets or any(not (0 <= a < b) or (i and a < packets[i - 1][1]) for i, (_, a, b) in enumerate(packets)):
+    if not packets or any(not (0 <= a <= b) or (i and a < packets[i - 1][1]) for i, (_, a, b) in enumerate(packets)):
+        print(f"    {os.path.basename(path)}: invalid packet ordering")
         return None
     parsed = []
     i = 0
@@ -324,9 +330,11 @@ def edge_spans(raw, words, trim_start, length):
             letters += token
             i += 1
         if not want or letters != want:
+            print(f"    {os.path.basename(path)}: expected word {word!r}, got {letters!r} near packet {i}")
             return None
         parsed.append((start - trim_start, end - trim_start))
     if i != len(packets):
+        print(f"    {os.path.basename(path)}: {len(packets) - i} extra word packets")
         return None
 
     fixed = []
@@ -334,13 +342,13 @@ def edge_spans(raw, words, trim_start, length):
         # An MP3-frame rounding discrepancy can put a provider boundary just
         # outside the decoded speech interval. Do not accept a larger mismatch.
         if a < -.06 or b > length + .09:
+            print(f"    {os.path.basename(path)}: word {words[i]!r} at {a:.3f}–{b:.3f}s is outside {length:.3f}s media")
             return None
         a, b = max(0.0, a), min(length, b)
         if i + 1 < len(parsed) and b > parsed[i + 1][0]:
-            if b - parsed[i + 1][0] > .055:
-                return None
             b = parsed[i + 1][0]
         if a >= b or (fixed and a < fixed[-1][1]):
+            print(f"    {os.path.basename(path)}: word {words[i]!r} has no positive ordered interval")
             return None
         fixed.append((a, b))
     return fixed
@@ -508,8 +516,12 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
             interpolated = []
             spans = assembled_spans(p, len(clip_words), natural_dur)
             if spans is None:
-                spans = edge_spans(p, clip_words, a / SR_ALIGN, natural_dur)
-                if spans is not None:
+                supplied = edge_spans(p, clip_words, 0, len(xn) / SR_ALIGN)
+                if supplied is not None:
+                    a = max(0, min(a, int((supplied[0][0] - .012) * SR_ALIGN)))
+                    b = min(len(xn), max(b, math.ceil((supplied[-1][1] + .018) * SR_ALIGN)))
+                    natural_dur = (b - a) / SR_ALIGN
+                    spans = [(s - a / SR_ALIGN, e - a / SR_ALIGN) for s, e in supplied]
                     print("    using matched Edge word boundaries")
             if spans is None:
                 spans = align(xn[a:b], clip_words, strict=require_alignment, interpolated=interpolated)
