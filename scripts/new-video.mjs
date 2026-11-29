@@ -221,6 +221,9 @@ if (topic) {
   } else {
     console.log(`  3. SHOTS: one per script line (${topic.folder}/SHOTS.md), from the pack (${topic.pack ?? topic.folder}).`);
   }
+  if (["in-this-town", "server-lore", "explainer"].includes(topic.id)) {
+    console.log("     Keep pictureCheck: true. Key every story-critical subject; see docs/PICTURE-GATE.md.");
+  }
   console.log(`     Rehearse without rendering: npm run rehearse -- ${slug} (docs/DIRECTING.md).`);
   if (topic.sound?.required) {
     console.log(`  4. SOUND: python3 scripts/sound.py draft ${slug}, fill in sound.json (${topic.sound.guide}),`);

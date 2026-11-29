@@ -1,5 +1,7 @@
 # AGENTS.md — The Director's Contract
 
+**Directing new InThisTown, ServerLore or Explainer films?** Use the [picture gate](docs/PICTURE-GATE.md) before rendering. It checks the authored lens and required 9:16 subjects on every output frame. The [framework audit](docs/FRAMEWORK-AUDIT.md) documents what the three breakout references do and what the checks can actually prove.
+
 ## 0. Before everything: read [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)
 
 The owner's standing brief, given 2026-11-11, the day Monster Village Part 1 passed 15,000 views. Read it at the

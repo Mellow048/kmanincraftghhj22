@@ -12,7 +12,7 @@ import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -23,7 +23,7 @@ try {
 } finally {
   fs.rmSync(bundleFile, { force: true });
 }
-const { beatFrames, captionBeat, captionPixel, blockedRoute, groundedHip, gaitPose, PX, walkSegment, shotEase, easings } = mod;
+const { beatFrames, captionBeat, captionPixel, blockedRoute, groundedHip, gaitPose, PX, walkSegment, shotEase, easings, sampleCameraPose } = mod;
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} != ${b}`);
 
 test('caption attack on the nearest output frame, release into silence, random-access sampling', () => {
@@ -177,7 +177,19 @@ test('every narrated starter scaffolds with its own identity; drafts rehearse bu
       assert.equal(film.captions.motion, 'on-beat'); assert.equal(film.post.shaders, true);
       const file = path.join(tmp, 'src/videos', id, 'timing.json'), timing = JSON.parse(fs.readFileSync(file));
       assert.equal(timing.wordTiming, 'estimated');
-      assert.deepEqual(directionReport(film, timing, { film: { captions: true } }).errors, []);
+      assert.deepEqual(directionReport(film, timing, { film: { captions: true } }, undefined, { sampleCameraPose }).errors, [], id);
+      if (['in-this-town', 'server-lore', 'explainer'].includes(topic)) assert.equal(film.pictureCheck, true);
+      if (topic === 'explainer') {
+        const starter = fs.readFileSync(path.join(tmp, 'src/videos', id, 'narration.md'), 'utf8');
+        assert.match(starter, /Felint/);
+        assert.doesNotMatch(starter, /\b(Miles|Leo)\b/i);
+        const element = film.scenes[0].sampleStage(0, 0).props.children[1];
+        assert.equal(element.type(element.props).props.nameTag, 'Felint');
+        const scene = film.scenes[0], opening = scene.shots[0], ending = scene.shots.at(-1);
+        const startPose = sampleCameraPose(opening, opening.at), lastPose = sampleCameraPose(ending, (Math.round(scene.duration * film.fps) - 1) / film.fps);
+        assert.ok(startPose.position.distanceTo(lastPose.position) < .006, 'loop rejoins the opening camera');
+        assert.deepEqual(scene.sampleStage(0, 0), scene.sampleStage(scene.shots.length - 1, ending.dur - 1 / film.fps));
+      }
       if (topic === 'in-this-town') {
         // The first visual pass lost the bent blossom AND half the face at the
         // end of the reverse. Protect those two story marks, not a camera recipe tally.
@@ -642,4 +654,65 @@ test('Remaster v3: grounded lie/sleep, cam.front/twoShot/fitWidth, anti-back, le
   assert.match(msg, /Actors <Hero> and <Dad> phase into each other/);
   assert.match(msg, /Actor <Hero>.*phases inside World <Vox>/);
   assert.equal(v3Bad.unfinished.filter(m => m.includes('[1.hop]') && m.includes('slides')).length, 0, 'hop arc must not be flagged as standing slide');
+});
+
+const subject = (key, center = [0, .8, 0], size = [.50, 1.60, .50]) => ({ key, center, size, body: [.20, 1.60] });
+const checked = ({ stage, world = () => createElement(Vox, { position: [0, -.5, 0], size: [20, 1, 20] }), subjects = [subject('lead')], shot: change = {}, fps = 30 } = {}) => directionReport({
+  fps, pictureCheck: true, width: 1080, height: 1920, World: world,
+  scenes: [{ id: 'test', duration: 1, shots: [{ ...shot, from: [0, 1, 6], to: [0, 1, 5.5], target: [0, 1, 0], handheld: 0, subjects, ...change }], sampleStage: stage }],
+}, null, null, null, { sampleCameraPose });
+const Actor = () => null, Vox = () => null, SolidBox = () => null;
+const lead = (position = [0, 0, 0], props = {}) => createElement(Actor, { key: 'lead', animation: 'idle', position, ...props });
+
+test('picture check projects the actual phone lens, sees in-between crops, and rejects a missing lead', () => {
+  const fit = checked({ stage: (_, t) => lead([t / 2, 0, 0]) });
+  assert.equal(fit.pictureFrames, 30);
+  assert.deepEqual(fit.errors, []);
+  const cropped = checked({ stage: (_, t) => lead([Math.abs(t - .3) < .005 ? 3 : t / 2, 0, 0]) });
+  assert.match(cropped.errors.join(), /frame 9: .*'lead' leaves the 9:16 safe frame \(right\)/);
+  const missing = checked({ stage: (_, t) => Math.abs(t - .7) < .005 ? null : lead([t / 2, 0, 0]) });
+  assert.match(missing.errors.join(), /frame 21: .*'lead' is missing/);
+  const flipped = checked({ stage: (_, t) => lead([t / 2, 0, 0]), shot: { roll: Math.PI / 2, fov: 25 } });
+  assert.match(flipped.errors.join(), /safe frame/);
+  assert.match(checked({ stage: () => lead([0, 0, 8]) }).errors.join(), /depth/);
+});
+
+test('picture check finds camera, actor, and moving-body collisions between frames and clears intentional floor contact', () => {
+  const wall = createElement(Vox, { position: [0, 1, 4.5], size: [.03, 2, .1] });
+  const wallResult = checked({ world: () => wall, stage: (_, t) => lead([t / 2, 0, 0]), shot: { from: [-1, 1, 4.5], to: [1, 1, 4.5], ease: 'linear' }, fps: 5 });
+  assert.match(wallResult.errors.join(), /Camera path clips Vox/);
+  const stageWall = t => createElement(SolidBox, { name: 'door', position: [0, .9, Math.abs(t - .3) < .005 ? 2 : 10], size: [1, 1.8, .1] });
+  const hidden = checked({ stage: (_, t) => [lead([t / 2, 0, 0]), stageWall(t)] });
+  assert.match(hidden.errors.join(), /frame 9: .*occluded by door/);
+  const floor = createElement(Vox, { position: [0, -.5, 0], size: [10, 1, 10] });
+  const shortWall = createElement(SolidBox, { name: 'table', position: [0, .3, 0], size: [.03, .6, 1] });
+  const stage = (_, t) => lead([t < .5 ? -.65 : .65, 0, 0]);
+  assert.deepEqual(checked({ world: () => floor, stage }).errors, []);
+  assert.match(checked({ world: () => [floor, shortWall], stage }).errors.join(), /Actor 'lead' intersects table/);
+  const pair = checked({ stage: (_, t) => [lead([t < .5 ? -.5 : .5, 0, 0]), createElement(Actor, { key: 'other', position: [t < .5 ? .5 : -.5, 0, 0] })], subjects: [subject('lead'), subject('other')] });
+  assert.match(pair.errors.join(), /Actors 'other' and 'lead' intersect/);
+});
+
+test('motion needs visible acting or a real reveal, not just a clock or unequal path endpoints', () => {
+  assert.match(checked({ stage: (_, t) => lead(undefined, { time: t }) }).errors.join(), /No visible subject motion/);
+  assert.match(checked({ stage: () => lead(undefined, { animation: 'reach', time: 0 }) }).errors.join(), /No visible subject motion/);
+  assert.deepEqual(checked({ stage: (_, t) => lead(undefined, { animation: 'reach', time: t }) }).errors, []);
+  const reveal = { stillReason: 'camera-reveal' };
+  assert.deepEqual(checked({ stage: () => lead(), shot: reveal }).errors, []);
+  assert.match(checked({ stage: () => lead(), shot: { ...reveal, ease: 'hold' } }).errors.join(), /camera-reveal needs visible camera travel/);
+});
+
+
+test('picture-checked builds reject an unmounted World or empty zone, including the real pilot', async () => {
+  const film = await loadFilm(root, 'chickens-had-the-keys');
+  assert.equal(typeof film.World, 'function');
+  assert.throws(() => mod.defineFilm({ ...film, World: undefined }), /pass World to defineFilm/);
+  const result = directionReport(film, null, null, null, { sampleCameraPose });
+  assert.equal(result.pictureFrames, 360);
+  assert.deepEqual(result.errors, []);
+  const empty = checked({ world: () => null, stage: (_, t) => lead([t / 2, 0, 0]) });
+  assert.match(empty.errors.join(), /No inspectable World solids/);
+  const zone = checked({ shot: { zone: 'unused' }, stage: (_, t) => lead([t / 2, 0, 0]), world: () =>
+    createElement(mod.Zone, { name: 'coop' }, createElement(Vox, { position: [0, -.5, 0], size: [10, 1, 10] })) });
+  assert.match(zone.errors.join(), /No inspectable World solids in zone 'unused'/);
 });

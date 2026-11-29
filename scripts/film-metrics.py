@@ -25,7 +25,7 @@ Two of these are the reference's own shape. Run it on the film that worked (`ren
 and then on yours, and read the difference: that is what "learn the reference" means when you cannot watch it.
 
 Nothing is rendered. It reads an mp4 and decodes it small: frames are scaled to 72x128 grey, so a three-minute film
-is a few seconds of work. It exits 1 if a film fails the checks that matter — a dark or empty opening, a shot that
+is a few seconds of work. Add --strict to exit 1 on flagged issues — a dark or empty opening, a shot that
 holds still for more than eight seconds, more than a fifth of the frames flat, or no captions where there is speech.
 
 Needs: pip install numpy   and an ffmpeg: `$FFMPEG`, one on the PATH, imageio-ffmpeg, or the copy that ships with
@@ -33,6 +33,7 @@ Needs: pip install numpy   and an ffmpeg: `$FFMPEG`, one on the PATH, imageio-ff
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -55,6 +56,9 @@ CAPTION_MIN = 2.0  # outline x edges, scaled by 100: above this, lettering is on
 
 
 def ffmpeg() -> str:
+    configured = os.getenv("FFMPEG")
+    if configured:
+        return configured
     found = shutil.which("ffmpeg")
     if found:
         return found
@@ -103,13 +107,8 @@ def frames(path: Path, exe: str, sample: float):
             kept.append(np.frombuffer(buf, dtype=np.uint8).reshape(H, W))
         i += 1
     proc.stdout.close()
-    proc.wait()
-    if not kept:
+    if proc.wait() != 0 or len(kept) < 2:
         return np.zeros((0, H, W), dtype=np.uint8), 0
-    # A cut-down ffmpeg (the copy that ships with @remotion/compositor has almost every filter and muxer switched
-    # off, including `rawvideo`) decodes nothing and fails silently. Say what is wrong instead of reporting zeroes.
-    if len(kept) < 2:
-        sys.exit(f"film-metrics: {exe} could not decode {path} to raw video. Install a full ffmpeg: pip install imageio-ffmpeg")
     return np.stack(kept).astype(np.float32), i
 
 
@@ -163,7 +162,7 @@ def measure(path: Path, exe: str) -> dict:
     out.update({k: info.get(k) for k in ("duration", "width", "height", "fps", "codec", "audio")})
     out["mb"] = round(path.stat().st_size / 1e6, 1)
     if len(film) < 2:
-        out["error"] = "no frames decoded"
+        out["error"] = f"{exe} could not decode at least two frames. Check the input or install a full ffmpeg (pip install imageio-ffmpeg)."
         return out
 
     lum = film.mean(axis=(1, 2))
@@ -325,6 +324,7 @@ def main() -> int:
     ap.add_argument("films", nargs="*", help="mp4 files, or film ids in renders/")
     ap.add_argument("--all", action="store_true", help="every mp4 in renders/")
     ap.add_argument("--json", help="write the numbers here")
+    ap.add_argument("--strict", action="store_true", help="exit nonzero when any measured film is flagged")
     ap.add_argument("--timeline", action="store_true", help="print the film second by second")
     ap.add_argument("--step", type=float, default=1.0, help="seconds a row in the timeline (default 1)")
     ap.add_argument("--cues", action="store_true", help="break the numbers down per shot, from the film's timing.json")
@@ -345,6 +345,9 @@ def main() -> int:
     results = [measure(p, exe) for p in paths]
     print(f"{'film':<52} {'len':>7} {'frame':>9} {'cuts':>12} {'shot':>14} {'still':>11} {'flat':>9} {'dark':>9} {'luma start/mid/end':>22} {'hook':>8}")
     for m in results:
+        if m.get("error"):
+            print(f"film-metrics: {m['file']}: {m['error']}", file=sys.stderr)
+            continue
         print(line(m))
         for b in verdict(m):
             print(f"    ! {b}")
@@ -369,7 +372,7 @@ def main() -> int:
         keep = [{k: v for k, v in m.items() if not k.startswith("_")} | {"verdict": verdict(m)} for m in results]
         out.write_text(json.dumps(keep, indent=2))
         print(f"\nwrote {out}")
-    return 0
+    return int(any(m.get("error") or (args.strict and verdict(m)) for m in results))
 
 
 if __name__ == "__main__":

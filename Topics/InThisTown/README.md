@@ -2,6 +2,8 @@
 
 # In This Town — Minecraft storytime
 
+New shorts use the [picture gate](../../docs/PICTURE-GATE.md). Keep `pictureCheck: true`, key the essential on-screen action in each shot, and rehearse before the approved cloud preview.
+
 A kid tells you about the strange town he grew up in, the one rule nobody would explain, and what happened when he
 broke it. One to three minutes. First person, a fast voice with no pauses, a new picture about every two seconds, one
 word of caption at a time, music and sound effects under all of it, and a last line that turns the first line upside

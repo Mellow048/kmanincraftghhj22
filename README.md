@@ -1,5 +1,7 @@
 # ZackCraft Films
 
+**Directing new InThisTown, ServerLore or Explainer films?** Use the [picture gate](docs/PICTURE-GATE.md) before rendering. It checks the authored lens and required 9:16 subjects on every output frame. The [framework audit](docs/FRAMEWORK-AUDIT.md) documents what the three breakout references do and what the checks can actually prove.
+
 A Minecraft-native, Zack D Films-style **3D vertical short** framework.
 
 One folder per video. One TSX file per scene. One shared `world.tsx`. One camera that never teleports. Hook-first narration, detailed sets, three-light cinematography, god rays, dust, light pools and pixel faces — built with Remotion, React Three Fiber and Three.js.

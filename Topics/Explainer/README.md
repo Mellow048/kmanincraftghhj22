@@ -1,11 +1,15 @@
 # Explainer — Visual Metaphor Playbook (Remaster v3.5)
 
+New shorts use the [picture gate](../../docs/PICTURE-GATE.md). Keep `pictureCheck: true`, key the essential on-screen action in each shot, and rehearse before the approved cloud preview.
+
 Explain one big money, economics, history, or systems concept (`"<Topic>, explained using Minecraft."`) in **55–100 seconds** using **physical 3D visual metaphors on every single line**, **two contrasting leads (`CitizenLead` + `EliteLead`)**, **fast `1.3–1.8s` cuts**, and a **seamless Frame-0 loop**.
 
 Start with:
 ```bash
 npm run new -- "Inflation Explained Using Minecraft" --topic explainer
 ```
+
+**Lead name is always Felint.** For new Explainers use `<Felint />` from the topic kit; it supplies the canonical nameplate. Write **Felint** in narration and captions too, never Leo or Miles. The legacy `variant="leo"` is a skin key, not a character name. Leave approved cuts unchanged.
 
 ## 1. Visual Metaphor Formula (Zero Stiff Talking Heads)
 **Every sentence MUST have a physical 3D gag or metaphor moving on screen** — never just two characters standing in place explaining:

@@ -11,11 +11,11 @@ A great Minecraft Explainer uses a **parable inside a Minecraft server/town**, f
 Fill these four specs at the top of `narration.md`:
 
 1. **The Opening Line (`1.hook`):** `"<Concept>, explained using Minecraft."` (5–8 words max over the climax shot!)
-2. **Character 1 (`CitizenLead` — Miles / worker):** What does the everyday guy want, and what mistake does he make? *(e.g. "Miles just wants affordable bread, so he votes for free money.")*
+2. **Character 1 (`Felint` — everyday worker):** What does the everyday guy want, and what mistake does he make? *(e.g. "Felint just wants affordable bread, so he votes for free money.")*
 3. **Character 2 (`EliteLead` — Sterling / authority / rich):** How does the rich/powerful one solve it cleanly on the surface while hoarding control? *(e.g. "President Sterling turns on the emerald printer.")*
 4. **The Loop Closer (`last`):** End mid-clause so the last syllable runs straight back into Line 1!  
    Example:  
-   `[last] Miles wanted cheap bread, voted for easy money, and that's` -> *(loops to Line 1)* `Inflation, explained using Minecraft.`
+   `[last] Felint wanted cheap bread, voted for easy money, and that's` -> *(loops to Line 1)* `Inflation, explained using Minecraft.`
 
 ---
 
