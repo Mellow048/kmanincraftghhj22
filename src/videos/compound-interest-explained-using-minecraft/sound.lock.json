@@ -1,0 +1,134 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "compound-interest-explained-using-minecraft",
+  "mix": "public/audio/compound-interest-explained-using-minecraft/mix.mp3",
+  "seconds": 66.4333,
+  "built_from": {
+    "timing.json": "9ccc83949531be2c388e1bef604b0e6f322e1d4c",
+    "sound.json": "79e00d5f186c810dc1a6a4cb465b6f1be689b23c",
+    "narration.mp3": "10f2842f30ca445a54f4607e861ca86ac3d343ec"
+  },
+  "mix_sha1": "bd593c8b0a23a1c268b77629026d649b8479cde6",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "explain",
+      "at": 0.0
+    },
+    {
+      "from": "2.spend",
+      "mood": "wonder",
+      "at": 6.93
+    },
+    {
+      "from": "3.sterling",
+      "mood": "hope",
+      "at": 17.47
+    },
+    {
+      "from": "3.zero",
+      "mood": "dark",
+      "at": 23.6
+    },
+    {
+      "from": "4.count",
+      "mood": "wonder",
+      "at": 28.23
+    },
+    {
+      "from": "5.chart",
+      "mood": "explain",
+      "at": 38.73
+    },
+    {
+      "from": "6.bank",
+      "mood": "explain",
+      "at": 49.83
+    },
+    {
+      "from": "6.late",
+      "mood": "sad",
+      "at": 54.53
+    },
+    {
+      "from": "7.loop",
+      "mood": "explain",
+      "at": 65.47
+    }
+  ],
+  "music_file": {
+    "path": "Topics/Explainer/explainer_bgm_loop.wav",
+    "sha1": "a513987a318cf0558b5aa950d8b6634594e7fa83"
+  },
+  "beds": 7,
+  "measured": {
+    "musicUnderVoiceDb": 17.4,
+    "secondsWithoutMusic": 0.1,
+    "bedsUnderVoiceDb": 28.4,
+    "sfx": 45,
+    "sfxPerMinute": 40.6,
+    "sfxKinds": 20,
+    "longestGapSeconds": 3.9,
+    "longestGapAt": 26.2,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.5,
+    "voiceOverRestWorstDb": 6.8,
+    "voiceOverRestWorst": [
+      {
+        "db": 6.8,
+        "t": 21.1,
+        "cue": "3.laugh",
+        "sounding": [
+          "chime",
+          "swish"
+        ]
+      },
+      {
+        "db": 7.4,
+        "t": 54.2,
+        "cue": "6.again",
+        "sounding": [
+          "power_up",
+          "swish"
+        ]
+      },
+      {
+        "db": 7.4,
+        "t": 65.8,
+        "cue": "7.loop",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 7.4,
+        "t": 61.2,
+        "cue": "7.back",
+        "sounding": [
+          "coin",
+          "coins"
+        ]
+      },
+      {
+        "db": 8.1,
+        "t": 18.2,
+        "cue": "3.sterling",
+        "sounding": [
+          "power_up"
+        ]
+      },
+      {
+        "db": 8.5,
+        "t": 37.7,
+        "cue": "4.math",
+        "sounding": [
+          "register"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}

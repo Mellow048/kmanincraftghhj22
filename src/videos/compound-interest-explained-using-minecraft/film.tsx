@@ -26,8 +26,7 @@ export const film = defineFilm({
   topic: "explainer",
   look: "overworld-day",
   post: { shaders: true },
-  // audio track synthesized on GitHub Actions (en-US-GuyNeural +10%):
-  // audio: { src: "audio/compound-interest-explained-using-minecraft/mix.mp3" },
+  audio: { src: "audio/compound-interest-explained-using-minecraft/mix.mp3" },
   captions: {
     words: timing.words,
     y: 0.67,

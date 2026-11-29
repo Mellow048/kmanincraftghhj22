@@ -150,7 +150,7 @@ export const scene4 = storyScene(timing, {
         return (
           <>
             <FloatingNumber text="x2" color="#ffd84d" position={on(PLACE.plaza, 0, 2.45, -1.3)} height={0.55 * flash} />
-            <CitizenLead position={on(PLACE.plaza, -1.5 + ease(ramp(t, 0.2, 1.8)) * 0.6, 0, 0.15)} rotationY={Math.PI / 2} animation="run" animDistance={0.6} face="grin" time={t} />
+            <CitizenLead position={on(PLACE.plaza, -0.95, 0, 0.15)} rotationY={Math.PI / 2} animation="cheer" face="grin" time={t} />
             <EliteLead variant="pres" position={on(PLACE.plaza, 1.6, 0, 0.25)} rotationY={-0.6} animation="reach" face="worried" time={t} />
           </>
         );
