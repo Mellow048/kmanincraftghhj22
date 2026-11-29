@@ -124,8 +124,10 @@ export function riverStage(t:number) {
   const approach=soon(backtrack.position,[-.25,0,-.10],t,64.76,66.42);
   const crawl=ease(t,64.54,65.09)*(1-ease(t,79.94,81.93));
   const standAfter=soon(approach.position,[-.43,0,1.55],t,80.24,82.13);
-  let bp:Vec3=daytime?daylightWalk.position:t<64.65?backtrack.position:t<80.24?approach.position:standAfter.position;
-  const boyYaw=daytime?Math.PI-.13:Math.PI+.11+(Math.PI-.11)*ease(t,33.45,33.77)*(1-ease(t,64.55,65.18))+(Math.PI-.11)*ease(t,80.33,81.03);
+  const giveKitRoom=soon(standAfter.position,[-1.75,0,1.67],t,85.68,87.16);
+  const boyMove=daytime?daylightWalk:t<64.65?backtrack:t<80.24?approach:t<85.68?standAfter:giveKitRoom;
+  let bp:Vec3=boyMove.position;
+  const boyYaw=daytime?Math.PI-.13:Math.PI+.11+(Math.PI-.11)*ease(t,33.45,33.77)*(1-ease(t,64.55,65.18))+(Math.PI-.11)*ease(t,80.33,81.03)-1.48*ease(t,85.32,85.76)+2.38*ease(t,87.26,87.61);
   const tap=taps(t,[...dayHeel,...heel]);
   bp=[bp[0],bp[1]+.083*tap,bp[2]];
 
@@ -162,7 +164,7 @@ export function riverStage(t:number) {
   const wrist=grip(kp,kitYaw,pinned,1);
   kp=kp.map((x,i)=>x+(railGrab[i]-wrist[i])*grab) as Vec3;
   const kp0=aimHand(kp,kitYaw,ridePose,1,railGrab,grab);
-  const boyBase=blendPose(watch(t,daytime?daylightWalk:t<64.65?backtrack:approach,crawl>.5),trayKneel(),.75*crawl);
+  const boyBase=blendPose(watch(t,boyMove,crawl>.5),trayKneel(),.75*crawl);
   const pass=ease(t,74.87,75.58)*(1-ease(t,75.61,75.94));
   const meet=handoff(shoulder(bp,boyYaw,boyBase,-1),shoulder(kp,kitYaw,kp0,-1),[.30,.66,-.48]);
   const rescueHold=ease(t,64.38,65.17)*(1-ease(t,75.61,76.18));
@@ -181,9 +183,10 @@ export function riverStage(t:number) {
   const power=taps(t,stormKnocks);
   const cast=pulse(t,send,.33,.32);
   const gather=soon(dadLean.position,[-.94,0,2.30],t,81.85,82.86);
-  const dp=gather.position;
-  const dYaw=dadYaw-2.88*ease(t,76.33,76.44);
-  const dadWalkClock=dadWalk.animDistance+dadLean.animDistance+gather.animDistance;
+  const makeSpace=soon(gather.position,[-1.63,0,2.79],t,85.12,86.85);
+  const dp=makeSpace.position;
+  const dYaw=dadYaw-2.88*ease(t,76.33,76.44)-1.18*ease(t,84.82,85.18)+2.41*ease(t,86.84,87.26);
+  const dadWalkClock=dadWalk.animDistance+dadLean.animDistance+gather.animDistance+makeSpace.animDistance;
   const raised=.33+.45*Math.max(power,cast,.53*ease(t,62.3,63.08));
   const gait=dadWalkClock*5.2;
   const skeletonHand=(side:1|-1,angle:number):Vec3=>new Vector3(0,-12*PX,0)
@@ -203,7 +206,7 @@ export function riverStage(t:number) {
   const light=Lantern([lanternGrip[0],lanternGrip[1]-.199,lanternGrip[2]]);
   return <>
     {Deck(t)}{wet(t)}
-    {person('boy',bp,boyYaw,boyPose,t<24.83?sp:t<35?[.40,.72,-1.0]:kp,t>=32.3&&t<79.4,(daytime?daylightWalk:t<64.65?backtrack:t<80.24?approach:standAfter).moving?(daytime?daylightWalk:t<64.65?backtrack:t<80.24?approach:standAfter).animDistance:0)}
+    {person('boy',bp,boyYaw,boyPose,t<24.83?sp:t<35?[.40,.72,-1.0]:kp,t>=32.3&&t<79.4,boyMove.moving?boyMove.animDistance:0)}
     {person('kit',kp,kitYaw,kitPose,t<24.83?bp:t<46?railGrab:sp,t>=36.5&&t<80.28,(daytime?dayKit:t<34.7?crossKit:fatalStep).moving?(daytime?dayKit:t<34.7?crossKit:fatalStep).animDistance:0)}
     {!daytime&&<Skeleton key="dad" position={dp} rotationY={dYaw} walk={dadWalkClock}
       raise={raised} scarf="#69928e" lookAt={power>.01?[-1.14,.95,.85]:kp} />}
