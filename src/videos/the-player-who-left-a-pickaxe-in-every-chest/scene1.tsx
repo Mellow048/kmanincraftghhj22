@@ -1,13 +1,14 @@
 import { storyScene } from '../../engine';
 import { timing } from './kit';
 import { setShot } from './stage';
+import { openingRetakes, payoffRetakes } from './remaster';
 
 const PICTURE_CAM = timing.cues.map(({id}, i) => setShot(id, i));
 // Explicit cue order keeps the script-to-camera contract reviewable.
 export const scene1 = storyScene(timing, {
   id: "scene1",
   title: "A spare pickaxe",
-  shots: [
+  shots: ([
     {
       cue: "1.leave",
       ...PICTURE_CAM[0],
@@ -218,5 +219,8 @@ export const scene1 = storyScene(timing, {
       note: "Hold the payoff on the two tools and the sign while the new miner steps away.",
       stage: PICTURE_CAM[34].stage,
     },
-  ],
+  ]).flatMap(shot => {
+    const opening = openingRetakes.find(take => take.cue === shot.cue);
+    return opening ? [opening] : payoffRetakes.get(shot.cue) ?? [shot];
+  }),
 });

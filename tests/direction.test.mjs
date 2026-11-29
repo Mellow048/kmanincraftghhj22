@@ -751,3 +751,42 @@ test('opening proofs keep the grip, release and result in a checked 9:16 composi
   assert.equal(amount(3.65,'right'),125);
   assert.deepEqual(get(mira,2.1,'tool').position,get(mira,6.7,'tool').position,'insert shows the same deposited item');
 });
+
+test('remastered payoffs keep the visual results continuous across the cuts', async () => {
+  const [felint, mira] = await Promise.all([
+    'compound-interest-explained-using-minecraft', 'the-player-who-left-a-pickaxe-in-every-chest',
+  ].map(id => loadFilm(root, id)));
+  for (const film of [felint,mira]) {
+    assert.deepEqual(directionReport(film, null, null, null,{sampleCameraPose}).errors, []);
+  }
+  const flatten = (n) => Array.isArray(n) ? n.flatMap(flatten) :
+    n?.type === Symbol.for('react.fragment') ? flatten(n.props.children) : n?.props ? [n] : [];
+  const sample = (film,cue,t,take=0) => {
+    const scene=film.scenes[0];
+    const i=scene.shots.map((s,i)=>s.cue===cue?i:-1).filter(i=>i>=0)[take];
+    const nodes=flatten(scene.sampleStage(i,t));
+    return id=>nodes.find(n=>n.key===id)?.props;
+  };
+  const amount = (cue,t,id) => sample(felint,cue,t)(id).children.props.amount;
+  assert.deepEqual(['left','right'].map(id=>amount('3.first',.41,id)),[64,64]);
+  assert.deepEqual(['left','right'].map(id=>amount('3.first',.80,id)),[80,80]);
+  assert.deepEqual(['left','right'].map(id=>amount('6.compare',.80,id)),[112,125]);
+  assert.equal(amount('7.withdraw',.61,'right'),80);
+  assert.equal(amount('7.withdraw',.75,'right'),64);
+  assert.equal(amount('7.same16',.85,'right'),80);
+  const hand = (p,i) => mod.grip(p.position,p.rotationY,p.pose,i);
+  const same = (a,b) => assert.ok(Math.hypot(...a.map((v,i)=>v-b[i])) < 1e-5);
+  const withdraw = sample(felint,'7.withdraw',1.07);
+  same(withdraw('withdrawn').position, hand(withdraw('felint'),1));
+  const cinematicLoop=felint.scenes[0].shots.at(-1);
+  assert.deepEqual(cinematicLoop.to,felint.scenes[0].shots[0].from);
+  same(sample(felint,'8.loop',1)('deposit').position, sample(felint,'1.equal',0)('deposit').position);
+  const start = sample(mira,'5.guide',.65), end = sample(mira,'5.guide',1.05);
+  same(start('pick').position,hand(start('mira'),1));
+  same(end('pick').position,hand(end('ari'),-1));
+  assert.equal(sample(mira,'7.one',.3)('second'),undefined);
+  const take=sample(mira,'7.take',.86);
+  same(take('pick').position,hand(take('miner'),1));
+  const drop=sample(mira,'7.take',1.05,2), final=sample(mira,'7.subscribe',.35);
+  for (const tool of ['pick','second']) same(drop(tool).position,final(tool).position);
+});

@@ -25,7 +25,7 @@ on:
         default: "4"
 
       save_review_copy:
-        description: "Copy the Felint or Mira proof to this branch for playback when release downloads are unavailable"
+        description: "Copy the Felint or Mira proof range to this branch for playback when release downloads are unavailable"
         type: boolean
         default: false
 
@@ -75,7 +75,7 @@ jobs:
           public_args=()
           audio_id=""
           case "$COMPOSITION" in
-            chickens-had-the-keys) audio_id="$COMPOSITION" ;;
+            chickens-had-the-keys|compound-interest-explained-using-minecraft|the-player-who-left-a-pickaxe-in-every-chest) audio_id="$COMPOSITION" ;;
             felint-opening-proof) audio_id=compound-interest-explained-using-minecraft ;;
             mira-opening-proof) audio_id=the-player-who-left-a-pickaxe-in-every-chest ;;
           esac
@@ -120,12 +120,24 @@ jobs:
         if: inputs.save_review_copy && github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
         env:
           COMPOSITION: ${{ inputs.composition }}
+          FRAMES: ${{ inputs.frames }}
+          SCALE: ${{ inputs.scale }}
           BRANCH: ${{ github.ref_name }}
         run: |
           case "$COMPOSITION" in
-            felint-opening-proof|mira-opening-proof) ;;
-            *) echo "Review copies are only enabled for the two opening proofs" >&2; exit 1 ;;
+            felint-opening-proof|mira-opening-proof) review_name="$COMPOSITION" ;;
+            compound-interest-explained-using-minecraft) review_name="felint-remaster-$FRAMES" ;;
+            the-player-who-left-a-pickaxe-in-every-chest) review_name="mira-remaster-$FRAMES" ;;
+            *) echo "Review copies are only enabled for Felint and Mira" >&2; exit 1 ;;
           esac
+          if ! [[ "$FRAMES" =~ ^[0-9]+-[0-9]+$ ]] || [ "$SCALE" != '0.5' ]; then
+            echo "A working branch review copy needs a frame range at 0.5 scale" >&2; exit 1
+          fi
+          start="${FRAMES%-*}"
+          end="${FRAMES#*-}"
+          if (( 10#$end - 10#$start + 1 > 450 )); then
+            echo "Review copies are capped at 450 frames" >&2; exit 1
+          fi
           preview="out/$COMPOSITION-preview.mp4"
           if [ "$(stat -c %s "$preview")" -gt 10485760 ]; then
             echo "Preview is larger than the 10 MiB review-copy cap" >&2; exit 1
@@ -136,14 +148,14 @@ jobs:
             git fetch --quiet --depth=1 origin "$BRANCH"
             git checkout --quiet --detach FETCH_HEAD
             mkdir -p renders/proofs
-            cp "$preview" "renders/proofs/$COMPOSITION.mp4"
-            git add -f -- "renders/proofs/$COMPOSITION.mp4"
+            cp "$preview" "renders/proofs/$review_name.mp4"
+            git add -f -- "renders/proofs/$review_name.mp4"
             if [ -f "out/$COMPOSITION-contact.jpg" ]; then
-              cp "out/$COMPOSITION-contact.jpg" "renders/proofs/$COMPOSITION.jpg"
-              git add -- "renders/proofs/$COMPOSITION.jpg"
+              cp "out/$COMPOSITION-contact.jpg" "renders/proofs/$review_name.jpg"
+              git add -- "renders/proofs/$review_name.jpg"
             fi
             if git diff --cached --quiet; then exit 0; fi
-            git commit --quiet -m "Save $COMPOSITION for render review (run $GITHUB_RUN_ID)"
+            git commit --quiet -m "Save $review_name for render review (run $GITHUB_RUN_ID)"
             if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
           done
           exit 1

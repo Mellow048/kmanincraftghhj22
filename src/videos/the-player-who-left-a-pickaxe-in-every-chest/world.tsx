@@ -1,7 +1,9 @@
 import { Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone } from '../../engine';
+import { MiraOpeningWorld } from '../../pilots/directing-proof/mira';
 import { Chest, ComputerRoomMap } from './kit';
 
 export const World = () => <>
+  {MiraOpeningWorld()}
   <Zone name="trail">
     <Vox kind="grass" position={[0,-.4,0]} size={[21,.8,19]} />
     <Vox kind="stone" tint="#929ca4" position={[0,.011,0]} size={[4,.02,17]} />

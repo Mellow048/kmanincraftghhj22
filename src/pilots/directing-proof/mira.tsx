@@ -1,12 +1,12 @@
-import { Block, LightPool, SolidBox, Torch, Tree, Vox, Zone, blendPose, defineFilm, gaitPose, getPose, moveBetween, storyScene, type ShotSubject, type Timing, type Vec3 } from '../../engine';
+import { Block, LightPool, SolidBox, Torch, Tree, Vox, Zone, blendPose, defineFilm, gaitPose, getPose, moveBetween, storyScene, type ShotSubject, type StoryShot, type Timing, type Vec3 } from '../../engine';
 import { ServerPlayer } from '../../../Topics/ServerLore';
 import { Pickaxe } from '../../../Topics/Explainer';
 import { LoadChest, aimHand, between, ease, grip, lidGrip, reachFromRight } from './blocking';
 
 const id='mira-opening-proof';
 const chest:Vec3=[0,.025,0];
-const World=()=> <>
-  <Zone name="trail">
+export const MiraOpeningWorld=()=> <>
+  <Zone name="mira-trail">
     <Vox kind="grass" position={[0,-.34,0]} size={[15,.68,14]} />
     <Vox kind="stone" position={[.92,.009,2.11]} size={[2.54,.018,6.4]} tint="#928375" />
     <Vox kind="stone" position={[.10,.008,-.29]} size={[3.75,.014,1.79]} tint="#a99886" />
@@ -25,6 +25,7 @@ const World=()=> <>
   <Zone name="mine">
     <Vox kind="stone" position={[0,-.35,0]} size={[8,.7,12]} />
     <Vox kind="stone" position={[0,1.7,-3.31]} size={[8,3.4,.4]} tint="#596470" />
+    <Vox kind="stone" position={[0,3.49,-.91]} size={[6,.3,5.3]} tint="#4d535a" />
     <Vox kind="stone" position={[-2.55,1.7,-.21]} size={[.48,3.4,6.2]} />
     <Vox kind="log" position={[2.29,1.64,-2.51]} size={[.36,3.28,.4]} />
     <Vox kind="log" position={[0,2.99,-2.49]} size={[4.96,.34,.4]} />
@@ -36,7 +37,7 @@ const World=()=> <>
 const releaseAt=1.48, landAt=1.79, yaw=-Math.PI/2;
 const rest:Vec3=[.17,.43,.14];
 function loading(t:number) {
-  const step=moveBetween([1.79,0,.93],[.91,0,.28],t,-.22,.51);
+  const step=moveBetween([1.52,0,.83],[.91,0,.28],t,-.22,.51);
   const lid=.83*ease(t,.67,1.08);
   const crouch=ease(t,.23,.65)*(1-ease(t,1.67,2.16));
   let pose=blendPose(step.moving?gaitPose('walk',step.animDistance):getPose('idle',0),getPose('crouch',0),crouch);
@@ -65,7 +66,8 @@ function stage(t:number) {
   const stand=longPath?empty:open.pose;
   const landing=ease(t,releaseAt,landAt);
   const located=t<releaseAt?grip(pos,facing,stand):between(releaseGrip,rest,landing);
-  const rotate:Vec3=between([1.16,0,.77],[Math.PI*.47,0,.14],landing);
+    // Keep the head broadside to the opening camera, then lay the tool flat.
+  const rotate:Vec3=between([.21,-.27,-.42],[-Math.PI / 2,0,-.1],landing);
   return <>
     <ServerPlayer key="mira" role="hero" shirtColor="#9957aa" rotationY={facing} position={pos} pose={stand} plantFeet breath={0} weightShift={0}
       lookAt={t<2.27?[.06,.56,.20]:t>4.1?[pos[0]+.28,1.0,pos[2]+.27]:[2.15,1.18,3.12]} face={t<3.9?'calm':'uneasy'} shadow />
@@ -73,7 +75,7 @@ function stage(t:number) {
       <SolidBox name="chest base" position={[0,.24,0]} size={[.94,.47,.88]} />
     </group>
     <group key="tool" position={located}>
-      <group rotation={rotate}><Pickaxe position={[0,-.27,0]} scale={.82} headColor="#dce7ed" /></group>
+      <group rotation={rotate}><Pickaxe position={[0,-.20,0]} scale={.9} headColor="#edf4fb" /></group>
     </group>
     <LoadChest position={[2.58,.027,3.09]} open={0} label="FREE" colour="#775631" />
     <SolidBox name="second trail chest" position={[2.58,.24,3.09]} size={[.94,.48,.9]} />
@@ -95,16 +97,17 @@ function mine(t:number) {
 const timing: Timing={fps:30,duration:10,cues:[
   ['gift',0,2.3333],['trail',2.3333,4.2333],['last',4.2333,6.5333],['why',6.5333,7.7333],['seam',7.7333,10],
 ].map(([id,start,end])=>({id:String(id),start:Number(start),end:Number(end),text:''})),words:[]};
-const scene=storyScene(timing,{id:'mine-trail',title:'One tool, hands first',shots:[
-  {cue:'gift',zone:'trail',from:[-.94,2.29,5.12],to:[-.79,2.04,4.52],target:[.81,.85,.52],targetTo:[.59,.80,.30],fov:56,subjects:[mira,c,proofTool],
+export const miraOpeningShots: StoryShot[] = [
+  {cue:'gift',zone:'mira-trail',from:[-.57,2.12,5.30],to:[-.30,1.83,4.16],target:[.70,.91,.57],targetTo:[.59,.86,.33],fov:57,subjects:[mira,c,proofTool],
     note:'Follow the braked step into the planted crouch; watch the left hand follow the latch and the right hand release the actual tool.',stage:t=>stage(t)},
-  {cue:'trail',zone:'trail',from:[-1.96,2.38,5.38],to:[-.95,2.05,5.14],target:[.66,.83,1.43],targetTo:[1.37,.9,2.1],fov:54,subjects:[mira],
+  {cue:'trail',zone:'mira-trail',from:[-1.96,2.38,5.38],to:[-.95,2.05,5.14],target:[.66,.83,1.43],targetTo:[1.37,.9,2.1],fov:54,subjects:[mira],
     note:'Track parallel to Mira as she walks away from the first stop, with the next FREE chest ahead of her.',stage:t=>stage(t+2.3333)},
-  {cue:'last',zone:'trail',from:[3.27,1.82,4.51],to:[3.03,1.71,4.38],target:[1.53,1.09,2.44],fov:52,subjects:[{...mira,center:[0,1.12,0],size:[.70,1.07,.62]}],
+  {cue:'last',zone:'mira-trail',from:[3.27,1.82,4.51],to:[3.03,1.71,4.38],target:[1.53,1.09,2.44],fov:52,subjects:[{...mira,center:[0,1.12,0],size:[.70,1.07,.62]}],
     note:'Cut to her face and empty hands in a reverse, so what it costs her is visible rather than explained by a HUD.',stage:t=>stage(t+4.2333)},
-  {cue:'why',zone:'trail',from:[-1.61,2.42,1.12],to:[-.95,2.02,1.26],target:[.17,.48,.14],fov:52,subjects:[proofTool],stillReason:'camera-reveal',
+  {cue:'why',zone:'mira-trail',from:[-1.61,2.42,1.12],to:[-.95,2.02,1.26],target:[.17,.48,.14],fov:52,subjects:[proofTool],stillReason:'camera-reveal',
     note:'Look straight into the tray for the lone pickaxe she left in it. Her tool stays at the same coordinates through every cut.',stage:t=>stage(t+6.5333)},
   {cue:'seam',zone:'mine',from:[1.28,2.02,4.91],to:[1.61,2.10,3.76],target:[.70,.88,-1.48],targetTo:[-.21,.78,-2.15],fov:53,grade:'lantern-story',subjects:[miner,{key:'seam',center:[0,.03,0],size:[1.46,.78,.50]}],
     note:'The miner walks across the frame toward the spent seam and lowers himself to study what is missing.',stage:t=>mine(t)},
-]});
-export const miraProof=defineFilm({id,title:'Mira — opening directing proof',pictureCheck:true,World,scenes:[scene],look:'overworld-golden',post:{shaders:'vibrant-day'},audio:{src:'audio/the-player-who-left-a-pickaxe-in-every-chest/mix.mp3'}});
+];
+const scene=storyScene(timing,{id:'mine-trail',title:'One tool, hands first',shots:miraOpeningShots});
+export const miraProof=defineFilm({id,title:'Mira — opening directing proof',pictureCheck:true,World:MiraOpeningWorld,scenes:[scene],look:'overworld-golden',post:{shaders:'vibrant-day'},audio:{src:'audio/the-player-who-left-a-pickaxe-in-every-chest/mix.mp3'}});

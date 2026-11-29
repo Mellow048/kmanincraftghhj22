@@ -1,5 +1,5 @@
 import { Euler, Quaternion, Vector3 } from 'three';
-import { Block, PixelText, Vox, clamp01, type Pose, type Vec3 } from '../../engine';
+import { Block, PixelText, Vox, clamp01, getPose, type Pose, type Vec3 } from '../../engine';
 import { groundedHip, PX } from '../../engine/footing';
 
 export const ease = (t: number, a: number, b: number) => {
@@ -7,6 +7,12 @@ export const ease = (t: number, a: number, b: number) => {
   return u * u * (3 - 2 * u);
 };
 export const between = (a: Vec3, b: Vec3, t: number): Vec3 => a.map((n, i) => n + (b[i] - n) * t) as Vec3;
+
+// A full squat lets a planted rig reach props in a low tray without moving
+// the item toward a hand that has never touched it.
+export function trayKneel(): Pose {
+  return {...getPose('crouch',0), bodyPitch:.53, legR:[-1.25,0,.08],legL:[-1.25,0,-.08],kneeR:[2.45,0,0],kneeL:[2.45,0,0]};
+}
 
 // The rig's root, hip and shoulder pivots. All proof actors use planted shoes,
 // full scale and zero idle offsets so the computed grip is exactly the rendered grip.
@@ -46,7 +52,7 @@ export const lidGrip = (pos: Vec3, open: number): Vec3 => {
 };
 
 /** Real walls and an empty inset tray. The contents are never buried in a solid cube. */
-export function LoadChest({ position, open, label, sideGrip, colour = '#6e471f' }: { position: Vec3; open: number; label?: string; sideGrip?: boolean; colour?: string }) {
+export function LoadChest({ position, open, label, sideGrip, lidless, colour = '#6e471f' }: { position: Vec3; open: number; label?: string; sideGrip?: boolean; lidless?: boolean; colour?: string }) {
   return <group position={position}>
     <Vox kind="planks" tint={colour} position={[0,.18,0]} size={[.94,.36,.88]} />
     <Block position={[0,.37,0]} size={[.82,.024,.77]} color="#412c22" />
@@ -55,14 +61,14 @@ export function LoadChest({ position, open, label, sideGrip, colour = '#6e471f' 
       <Vox kind="log" tint={colour} position={[0,.441,s*.414]} size={[.806,.165,.056]} />
       <Block position={[s*.362,.25,.445]} size={[.045,.48,.017]} color="#373841" metalness={.32} />
     </group>)}
-    <group position={[0,.51,-.43]} rotation={[-Math.PI*.46*open,0,0]}>
+    {!lidless && <group position={[0,.51,-.43]} rotation={[-Math.PI*.46*open,0,0]}>
       <Vox kind="planks" tint={colour} position={[0,.061,.433]} size={[.952,.122,.876]} />
       {sideGrip ? <>
         <Block position={[.467,.167,.43]} size={[.068,.154,.081]} color="#564b3d" />
         <Block position={[.48,.22,.43]} size={[.078,.051,.174]} color="#d5ad63" metalness={.32} />
       </> : null}
       <Block position={[0,.072,.873]} size={[.13,.12,.035]} color="#e0be70" metalness={.31} />
-    </group>
+    </group>}
     {label ? <PixelText text={label} position={[0,.288,.462]} height={.18} maxWidth={.72} color="#fff0be" /> : null}
   </group>;
 }
