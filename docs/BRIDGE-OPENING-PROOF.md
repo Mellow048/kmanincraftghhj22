@@ -17,3 +17,5 @@ Preflight: `npm run rehearse -- bridge-opening-proof --draft`. Format and framin
 ## First MP4 review
 
 GitHub `46250054252`: all 315 frames decoded at 540×960. The shoe and board read, the step onto the bank is clear, and the leg reaches the edge. However, the spider's eye row looked like one red slash from the side, and the boy blocked Dad's chest and striking hand on the warning shot. Turn the spider's face toward the opening lens, add a restrained cool fill beneath the deck, and put the warning camera on the unobstructed side. This is still a silent blocking test; no changes to the voice.
+
+The next MP4 (`46251460967`, 315 decoded frames) shows both eyes beneath the shoe and separates Dad's ribs and skull from the boy. The torch on the post still hides part of the knocking hand around F154–165. It now stands on its own mount, away from contact, and the edited warning cuts to the hand side before the first strike. The next render should check this closer angle. Keep the narration untouched until the opening plays clearly.

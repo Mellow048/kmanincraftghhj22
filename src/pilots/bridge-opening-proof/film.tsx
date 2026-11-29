@@ -25,12 +25,13 @@ const World=()=> <Zone name="crossing">
   {Array.from({length:10},(_,i)=><Vox key={i} kind="planks" position={[0,-.10,.79-.34*i]} size={[1.70,.195,.325]} tint={i%2?'#846b65':'#716069'} />).filter((_,i)=>i!==1)}
   <Vox kind="log" position={post} size={[.24,1.19,.20]} tint="#5e4d45" />
   <SolidBox name="knocking post" position={post} size={[.24,1.19,.20]} />
-  <Torch position={[-1.13,1.07,.83]} light={1.95} />
+  <Vox kind="log" position={[-1.56,.51,2.48]} size={[.14,1.02,.14]} tint="#705445" />
+  <Torch position={[-1.56,1.02,2.48]} light={1.95} />
   <Torch position={[1.04,.26,-2.83]} light={1.6} />
   <pointLight position={[1.95,-.28,.20]} color="#83b2de" intensity={5.1} distance={4.8} />
   <pointLight position={[-.76,1.54,1.25]} color="#f6ca9c" intensity={2.7} distance={4.4} />
   <LightPool position={[-.77,.018,1.42]} width={4.1} depth={2.65} color="#ffcc9b" opacity={.23} />
-  {[[2.84,3.47],[-2.79,2.17],[1.96,-3.79],[-1.97,-4.36]].map(([x,z],i)=><Tree key={x} position={[x,0,z]} height={3.9+.3*i} leaf="#304e55" />)}
+  {[[2.84,3.47],[-2.99,3.04],[1.96,-3.79],[-1.97,-4.36]].map(([x,z],i)=><Tree key={x} position={[x,0,z]} height={3.9+.3*i} leaf="#304e55" />)}
 </Zone>;
 
 const bone='#2b2c3a', skin='#3e3d48';
@@ -81,6 +82,7 @@ function crossing(t:number) {
       <Block position={[-.60,.083,-.078]} size={[.043,.013,.033]} color="#34323e" />
     </group>
     {mum(t)}
+    <group key="knock-edge" position={[-1.14,.97,.956]} />
     <group key="boy" position={[back.position[0],back.position[1]+(1-ease(t,6.06,6.64))*Math.sin(plankTip(t))*.52,back.position[2]]}>
       <MinecraftAvatar rotationY={.40+2.65*ease(t,7.38,8.15)} scale={.84} pose={pose} animation={back.moving?'walk':'idle'} time={t} animDistance={back.animDistance} plantFeet
         breath={0} weightShift={0} colors={{torso:'#c88b47',arms:'#b98455',legs:'#414a6e'}} shoes="#d6bc96" face={t<5.97?'calm':'wow'} lookAt={t<5.9?[.92,-.38,.76]:t<7.35?[-.86,1.37,1.56]:[.83,-.29,.65]} />
@@ -94,6 +96,7 @@ const eyes:ShotSubject={key:'eyes',center:[0,0,0],size:[.41,.33,.04]};
 const shoe:ShotSubject={key:'boot',center:[0,0,0],size:[.50,.21,.42]};
 const boy:ShotSubject={key:'boy',center:[0,.72,0],size:[.64,1.46,.55]};
 const dad:ShotSubject={key:'dad',center:[0,.89,0],size:[.77,1.78,.53],body:[.25,1.75]};
+const strike:ShotSubject={key:'knock-edge',center:[0,0,0],size:[.24,.27,.028]};
 const edge:ShotSubject={key:'board',center:[.67,.05,0],size:[.33,.23,.34]};
 const cuts=[0,1.72,3.53,6.05,8.0,10.5];
 const timing:Timing={fps:30,duration:10.5,words:[],cues:cuts.slice(0,-1).map((start,i)=>({id:`bridge-${i}`,start,end:cuts[i+1],text:''}))};
@@ -101,6 +104,7 @@ const shots:StoryShot[]=[
   {cue:'bridge-0',zone:'crossing',from:[2.88,.04,.81],to:[2.65,.13,.78],target:[.56,-.26,.49],fov:50,subjects:[eyes,shoe,edge],note:'The cream shoe sits over the lit eyes; a small twitch in the loose plank puts both in the same narrow frame.',stage:crossing},
   {cue:'bridge-1',zone:'crossing',from:[3.92,1.66,-.35],to:[3.76,1.48,-.26],target:[.48,.37,.51],fov:55,subjects:[boy,eyes],note:'Wider angle locates the bank, the boy looking down, and the spider shifting out from beside the pier.',stage:t=>crossing(t+cuts[1])},
   {cue:'bridge-2',zone:'crossing',from:[-3.15,1.50,-1.04],to:[-2.91,1.43,-.95],target:[-.94,.90,1.49],fov:56,subjects:[dad],note:'Dad steps to the lit post and strikes three times. Keep his pale forearm separate from his ribs and the lantern.',stage:t=>crossing(t+cuts[2])},
+  {cue:'bridge-2',cut:1.33,zone:'crossing',from:[-3.75,1.42,2.30],to:[-3.42,1.38,2.07],target:[-1.03,1.09,1.23],fov:55,subjects:[{...dad,center:[0,1.07,0],size:[.68,1.17,.50]},strike],note:'Cut to the contact side before the first of three strikes. See the small gap vanish between Dad’s knuckles and the wood.',stage:t=>crossing(t+cuts[2]+1.33)},
   {cue:'bridge-3',zone:'crossing',from:[3.46,1.36,2.82],to:[3.46,1.56,2.50],target:[.47,.53,.93],targetTo:[.51,.62,1.18],fov:59,subjects:[boy,edge],note:'Cut on the recoil. The boy steps back to the bank before the plank rises a second time.',stage:t=>crossing(t+cuts[3])},
   {cue:'bridge-4',zone:'crossing',from:[2.49,-.51,.79],to:[2.30,-.43,.81],target:[.61,-.39,.49],fov:49,subjects:[eyes,edge],note:'Low angle puts the hoof-like joint, lip of the plank and eyes in one frame. The leg follows the lifting plank at the lip.',stage:t=>crossing(t+cuts[4])},
 ];
