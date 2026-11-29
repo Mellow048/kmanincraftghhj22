@@ -12,7 +12,7 @@ import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -715,4 +715,39 @@ test('picture-checked builds reject an unmounted World or empty zone, including 
   const zone = checked({ shot: { zone: 'unused' }, stage: (_, t) => lead([t / 2, 0, 0]), world: () =>
     createElement(mod.Zone, { name: 'coop' }, createElement(Vox, { position: [0, -.5, 0], size: [10, 1, 10] })) });
   assert.match(zone.errors.join(), /No inspectable World solids in zone 'unused'/);
+});
+
+
+test('opening proofs keep the grip, release and result in a checked 9:16 composition', async () => {
+  const [felint, mira] = await Promise.all(['felint-opening-proof','mira-opening-proof'].map(id => loadFilm(root,id)));
+  for (const film of [felint, mira]) {
+    const check = directionReport(film, null, null, null,{sampleCameraPose});
+    assert.equal(check.pictureFrames, 300);
+    assert.deepEqual(check.errors, []);
+  }
+  const get = (film, t, id) => {
+    const scene = film.scenes[0];
+    const i = scene.shots.findLastIndex(s => s.at <= t);
+    return scene.sampleStage(i,t-scene.shots[i].at).props.children.find(n => n?.key === id).props;
+  };
+  const distance = (a,b) => Math.hypot(...a.map((x,i)=> x-b[i]));
+  for (const [film, actor, prop, release, after] of [[felint,'felint','deposit',.78,1.1],[mira,'mira','tool',1.48,1.9]]) {
+    for (const t of [0,.37,release-.01]) {
+      const a = get(film,t,actor);
+      near(distance(get(film,t,prop).position,mod.grip(a.position,a.rotationY,a.pose)),0);
+    }
+    const before=get(film,release-.0001,prop).position, at=get(film,release,prop).position;
+    assert.ok(distance(before,at) < .002,'continuous trajectory through the release');
+    assert.ok(get(film,after,prop).position[1] + .2 < at[1], 'item lands down in the chest');
+  }
+  for(let f=21;f<=32;f++) {
+    const t=f/30, a=get(mira,t,'mira'), c=get(mira,t,'chest');
+    assert.ok(distance(mod.grip(a.position,a.rotationY,a.pose,-1),mod.lidGrip(c.position,c.children[0].props.open)) < .025,'Mira keeps contact while lifting the lid');
+  }
+  const amount = (t,id) => get(felint,t,id).children.props.amount;
+  assert.equal(amount(.4,'left'),0);
+  assert.equal(amount(1.17,'left'),64);
+  assert.equal(amount(3.11,'right'),64);
+  assert.equal(amount(3.65,'right'),125);
+  assert.deepEqual(get(mira,2.1,'tool').position,get(mira,6.7,'tool').position,'insert shows the same deposited item');
 });

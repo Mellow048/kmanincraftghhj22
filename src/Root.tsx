@@ -1,11 +1,13 @@
 import { Composition } from "remotion";
 import { FILMS } from "./registry";
 import { film as chickenPilot } from "./pilots/chickens-had-the-keys/film";
+import { felintProof } from "./pilots/directing-proof/felint";
+import { miraProof } from "./pilots/directing-proof/mira";
 import { SCENERY } from "./scenery";
 
 export const RemotionRoot: React.FC = () => (
   <>
-    {[...FILMS, chickenPilot, ...SCENERY].map((film) => (
+    {[...FILMS, chickenPilot, felintProof, miraProof, ...SCENERY].map((film) => (
       <Composition
         key={film.id}
         id={film.id}

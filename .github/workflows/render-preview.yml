@@ -24,6 +24,11 @@ on:
         required: false
         default: "4"
 
+      save_review_copy:
+        description: "Copy the Felint or Mira proof to this branch for playback when release downloads are unavailable"
+        type: boolean
+        default: false
+
 permissions:
   contents: write
 
@@ -68,9 +73,15 @@ jobs:
           set -o pipefail
           mkdir -p out
           public_args=()
-          if [ "$COMPOSITION" = "chickens-had-the-keys" ]; then
+          audio_id=""
+          case "$COMPOSITION" in
+            chickens-had-the-keys) audio_id="$COMPOSITION" ;;
+            felint-opening-proof) audio_id=compound-interest-explained-using-minecraft ;;
+            mira-opening-proof) audio_id=the-player-who-left-a-pickaxe-in-every-chest ;;
+          esac
+          if [ -n "$audio_id" ]; then
             mkdir -p out/pilot-public/audio
-            cp -R public/audio/chickens-had-the-keys out/pilot-public/audio/
+            cp -R "public/audio/$audio_id" out/pilot-public/audio/
             public_args+=(--public-dir=out/pilot-public)
           fi
           npx remotion render src/index.ts "$COMPOSITION" "out/${COMPOSITION}-preview.mp4" \
@@ -121,3 +132,35 @@ jobs:
             out/${{ inputs.composition }}-preview.mp4
             out/${{ inputs.composition }}-contact.jpg
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save small directing proof to the working branch
+        if: inputs.save_review_copy && github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          case "$COMPOSITION" in
+            felint-opening-proof|mira-opening-proof) ;;
+            *) echo "Review copies are only enabled for the two opening proofs" >&2; exit 1 ;;
+          esac
+          preview="out/$COMPOSITION-preview.mp4"
+          if [ "$(stat -c %s "$preview")" -gt 10485760 ]; then
+            echo "Preview is larger than the 10 MiB review-copy cap" >&2; exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --quiet --depth=1 origin "$BRANCH"
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p renders/proofs
+            cp "$preview" "renders/proofs/$COMPOSITION.mp4"
+            git add -f -- "renders/proofs/$COMPOSITION.mp4"
+            if [ -f "out/$COMPOSITION-contact.jpg" ]; then
+              cp "out/$COMPOSITION-contact.jpg" "renders/proofs/$COMPOSITION.jpg"
+              git add -- "renders/proofs/$COMPOSITION.jpg"
+            fi
+            if git diff --cached --quiet; then exit 0; fi
+            git commit --quiet -m "Save $COMPOSITION for render review (run $GITHUB_RUN_ID)"
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+          done
+          exit 1
