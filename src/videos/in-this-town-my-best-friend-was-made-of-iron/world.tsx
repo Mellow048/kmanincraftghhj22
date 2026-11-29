@@ -1,5 +1,15 @@
-import { Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox } from '../../engine';
+import { Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone } from '../../engine';
 export function World(){return <>
+  <Zone name="mine">
+    <Vox kind="stone" position={[0,-.32,0]} size={[10,.64,10]}/>
+    <Vox kind="stone" position={[0,1.9,-.75]} size={[10,3.8,1.6]}/>
+    <Vox kind="stone" position={[-1.55,1.58,1.2]} size={[.52,3.16,4.2]}/>
+    <Vox kind="log" position={[1.44,1.27,.13]} size={[.21,2.54,.25]}/>
+    {[[-.23,.69],[.02,.75],[.25,.56],[.32,1.02],[-.27,1.04]].map(([x,y],i)=><Block key={i} position={[x,y,.07]} size={[.16,.12,.055]} color={i%2?"#a38571":"#bb9d86"}/>)}
+    <Torch position={[1.36,1.2,.29]} light={4}/>
+    <pointLight position={[.34,2.2,2.69]} intensity={10} distance={6.8} color="#fed5aa"/>
+  </Zone>
+  <Zone name="village">
   <Vox kind="grass" position={[0,-.32,0]} size={[24,.64,23]}/>
   <Vox kind="cobble" tint="#b6afa2" position={[0,.006,1.3]} size={[4.5,.012,9.8]}/>
   <Vox kind="planks" position={[0,-.01,-2.65]} size={[4.6,.09,2.05]}/>
@@ -25,4 +35,5 @@ export function World(){return <>
   <pointLight position={[-2.4,2.2,-1.31]} color="#ffd0a0" intensity={3} distance={5}/>
   <pointLight position={[2.9,2.8,1.35]} color="#c1dcff" intensity={3} distance={7}/>
   <pointLight position={[.08,2.66,3.44]} color="#ffdcad" intensity={6} distance={7}/>
+</Zone>
 </>}

@@ -93,7 +93,7 @@ jobs:
           SCALE: ${{ inputs.scale }}
         run: |
           chunk=270
-          if [ "$SCALE" = 0.25 ]; then chunk=110; fi
+          if [ "$SCALE" = 0.25 ] || [ "$COMPOSITION" = in-this-town-my-best-friend-was-made-of-iron ]; then chunk=110; fi
           node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE" --chunk "$chunk"
 
   render:
