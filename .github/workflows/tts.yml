@@ -32,7 +32,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: tts-${{ github.ref }}
+  group: tts-${{ github.ref }}-${{ inputs.composition }}
   cancel-in-progress: false
 
 jobs:
