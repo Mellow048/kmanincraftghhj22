@@ -1,0 +1,121 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-my-mum-lived-under-the-bridge",
+  "mix": "public/audio/in-this-town-my-mum-lived-under-the-bridge/mix.mp3",
+  "seconds": 94.6667,
+  "built_from": {
+    "timing.json": "90275377864c7f075efa75dee65475789edfb858",
+    "sound.json": "aaf486ee8a2c7d865487a44a2475b7721c52c381",
+    "narration.mp3": "b4b523dacd314644e0b4ae7f0ca55aa7e708e202"
+  },
+  "mix_sha1": "196e3138f5289fcc58b37f93009e0a4de48d868c",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "curious",
+      "at": 0.0
+    },
+    {
+      "from": "2.wait",
+      "mood": "hope",
+      "at": 11.77
+    },
+    {
+      "from": "3.river",
+      "mood": "tense",
+      "at": 24.83
+    },
+    {
+      "from": "4.fall",
+      "mood": "none",
+      "at": 36.53
+    },
+    {
+      "from": "4.throw",
+      "mood": "tense",
+      "at": 41.33
+    },
+    {
+      "from": "6.crawl",
+      "mood": "hope",
+      "at": 64.57
+    },
+    {
+      "from": "7.sit",
+      "mood": "hope",
+      "at": 85.17
+    }
+  ],
+  "music_file": {
+    "path": "Topics/InThisTown/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 14.7,
+    "secondsWithoutMusic": 4.9,
+    "bedsUnderVoiceDb": 29.1,
+    "sfx": 77,
+    "sfxPerMinute": 48.8,
+    "sfxKinds": 10,
+    "longestGapSeconds": 4.6,
+    "longestGapAt": 10.0,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 13.1,
+    "voiceOverRestWorstDb": 6.1,
+    "voiceOverRestWorst": [
+      {
+        "db": 6.1,
+        "t": 84.5,
+        "cue": "7.collapse",
+        "sounding": [
+          "splash"
+        ]
+      },
+      {
+        "db": 6.5,
+        "t": 53.5,
+        "cue": "5.letgo",
+        "sounding": [
+          "creak"
+        ]
+      },
+      {
+        "db": 6.6,
+        "t": 14.9,
+        "cue": "2.stomp",
+        "sounding": [
+          "step_wood"
+        ]
+      },
+      {
+        "db": 6.9,
+        "t": 90.2,
+        "cue": "7.shoe",
+        "sounding": [
+          "step_stone"
+        ]
+      },
+      {
+        "db": 7.0,
+        "t": 32.9,
+        "cue": "3.warn",
+        "sounding": [
+          "step_stick"
+        ]
+      },
+      {
+        "db": 7.1,
+        "t": 37.4,
+        "cue": "4.fall",
+        "sounding": [
+          "splash"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.7
+  },
+  "failures": []
+}

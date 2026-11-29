@@ -58,6 +58,7 @@ import { film as thePlayerWhoKeptAskingWhereHisHouseWas } from "./videos/the-pla
 import { film as thePlayerWhoNeverSleeps } from "./videos/the-player-who-never-sleeps/film";
 import { film as compoundInterestExplainedUsingMinecraft } from "./videos/compound-interest-explained-using-minecraft/film";
 import { film as thePlayerWhoLeftAPickaxeInEveryChest } from "./videos/the-player-who-left-a-pickaxe-in-every-chest/film";
+import { film as bridgeStory } from "./videos/in-this-town-my-mum-lived-under-the-bridge/film";
 
 /**
  * Every film in the project, registered for Remotion.
@@ -124,4 +125,5 @@ export const FILMS = [
   thePlayerWhoNeverSleeps,
   compoundInterestExplainedUsingMinecraft,
   thePlayerWhoLeftAPickaxeInEveryChest,
+  bridgeStory,
 ];

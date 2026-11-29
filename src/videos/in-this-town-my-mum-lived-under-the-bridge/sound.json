@@ -1,0 +1,674 @@
+{
+  "film": "in-this-town-my-mum-lived-under-the-bridge",
+  "music": {
+    "track": "Topics/InThisTown/InThisTownMusic.aac",
+    "gain": -13,
+    "sections": [
+      {
+        "from": "1.hook",
+        "mood": "curious"
+      },
+      {
+        "from": "2.wait",
+        "mood": "hope",
+        "gain": 1
+      },
+      {
+        "from": "3.river",
+        "mood": "tense",
+        "gain": -1
+      },
+      {
+        "from": "4.fall",
+        "mood": "none"
+      },
+      {
+        "from": "4.throw",
+        "mood": "tense",
+        "gain": -1.5
+      },
+      {
+        "from": "6.crawl",
+        "mood": "hope",
+        "gain": -1
+      },
+      {
+        "from": "7.sit",
+        "mood": "hope",
+        "gain": 1
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.hook",
+      "to": "1.leg",
+      "bed": "night",
+      "trim": -3
+    },
+    {
+      "from": "2.wait",
+      "to": "2.waitKit",
+      "bed": "village",
+      "trim": -5
+    },
+    {
+      "from": "3.river",
+      "to": "7.collapse",
+      "bed": "wind",
+      "trim": -7
+    },
+    {
+      "from": "3.river",
+      "to": "7.collapse",
+      "bed": "pool",
+      "trim": -7
+    },
+    {
+      "from": "7.sit",
+      "to": "7.subscribe",
+      "bed": "night",
+      "trim": -4
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.hook",
+      "at": 0.38,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "1.spider",
+      "at": 0.26,
+      "sfx": "step_stick",
+      "why": "First front foot touches the timber as Mum moves out from the pier.",
+      "trim": 4,
+      "pitch": 0.85
+    },
+    {
+      "cue": "1.knocks",
+      "at": 0.4661,
+      "sfx": "step_stick",
+      "why": "Three dry strikes on the warning post.",
+      "trim": 4,
+      "pan": -0.28
+    },
+    {
+      "cue": "1.knocks",
+      "at": 1.2167,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "1.knocks",
+      "at": 1.3136,
+      "sfx": "step_stick",
+      "why": "Three dry strikes on the warning post.",
+      "trim": 4,
+      "pan": -0.28
+    },
+    {
+      "cue": "1.knocks",
+      "at": 2.2881,
+      "sfx": "step_stick",
+      "why": "Three dry strikes on the warning post.",
+      "trim": 4,
+      "pan": -0.28
+    },
+    {
+      "cue": "1.leg",
+      "at": 0.9267,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "2.stomp",
+      "at": 0.58,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.stomp",
+      "at": 0.93,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.stomp",
+      "at": 1.63,
+      "sfx": "step_stick",
+      "why": "Mum answers twice from below; same dry wood timbre every time.",
+      "trim": 4,
+      "pitch": 0.85,
+      "pan": 0.22
+    },
+    {
+      "cue": "2.stomp",
+      "at": 2.03,
+      "sfx": "step_stick",
+      "why": "Mum answers twice from below; same dry wood timbre every time.",
+      "trim": 4,
+      "pitch": 0.85,
+      "pan": 0.22
+    },
+    {
+      "cue": "2.follow",
+      "at": 0.2767,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.follow",
+      "at": 0.7167,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.follow",
+      "at": 1.1867,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 6,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.follow",
+      "at": 1.6567,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.follow",
+      "at": 2.2867,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.waitKit",
+      "at": 1.3867,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.waitKit",
+      "at": 1.8567,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.waitKit",
+      "at": 2.3967,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "2.waitKit",
+      "at": 2.8967,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "3.river",
+      "at": 0.2667,
+      "sfx": "gust",
+      "why": "Wind rises at the river and falls away on the human reactions.",
+      "trim": 0,
+      "dur": 0.47
+    },
+    {
+      "cue": "3.lantern",
+      "at": 0.2833,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "3.lantern",
+      "at": 0.8633,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "3.halfway",
+      "at": 0.3967,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "3.halfway",
+      "at": 0.8867,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "3.halfway",
+      "at": 1.3567,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "3.nail",
+      "at": 0.62,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "3.warn",
+      "at": 0.36,
+      "sfx": "step_stick",
+      "why": "The exact warning rhythm returns in the storm.",
+      "trim": 5,
+      "pan": -0.28
+    },
+    {
+      "cue": "3.warn",
+      "at": 0.78,
+      "sfx": "step_stick",
+      "why": "The exact warning rhythm returns in the storm.",
+      "trim": 5,
+      "pan": -0.28
+    },
+    {
+      "cue": "3.warn",
+      "at": 1.24,
+      "sfx": "step_stick",
+      "why": "The exact warning rhythm returns in the storm.",
+      "trim": 5,
+      "pan": -0.28
+    },
+    {
+      "cue": "3.turn",
+      "at": 0.0933,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "3.turn",
+      "at": 0.5133,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "3.step",
+      "at": 0.49,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "3.step",
+      "at": 1.03,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "4.fall",
+      "at": 0.3267,
+      "sfx": "crack",
+      "why": "Plank detaches, beam catches, then the empty span gives way.",
+      "trim": 5,
+      "pan": 0.12
+    },
+    {
+      "cue": "4.fall",
+      "at": 0.9667,
+      "sfx": "splash",
+      "why": "Detached board and, later, the entire span hit the river.",
+      "trim": 5,
+      "dur": 0.6,
+      "pan": 0.19
+    },
+    {
+      "cue": "4.fall",
+      "at": 1.4867,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "4.grab",
+      "at": 1.1733,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "4.throw",
+      "at": 0.4267,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "4.land",
+      "at": 0.38,
+      "sfx": "place",
+      "why": "Rope end lands, is gathered and passed; Kit sets down on Mum.",
+      "trim": 4,
+      "pan": 0.2
+    },
+    {
+      "cue": "4.eyes",
+      "at": 0.2533,
+      "sfx": "gust",
+      "why": "Wind rises at the river and falls away on the human reactions.",
+      "trim": 0,
+      "dur": 0.47
+    },
+    {
+      "cue": "5.hook",
+      "at": 0.92,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "5.yell",
+      "at": 0.24,
+      "sfx": "gust",
+      "why": "Wind rises at the river and falls away on the human reactions.",
+      "trim": 0,
+      "dur": 0.47
+    },
+    {
+      "cue": "5.letgo",
+      "at": 0.93,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "5.catch",
+      "at": 1.9133,
+      "sfx": "crack",
+      "why": "Plank detaches, beam catches, then the empty span gives way.",
+      "trim": 5,
+      "pan": 0.12
+    },
+    {
+      "cue": "5.catch",
+      "at": 2.2733,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "5.up",
+      "at": 0.02,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "6.pull",
+      "at": 0.4367,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "6.pull",
+      "at": 1.5267,
+      "sfx": "place",
+      "why": "Rope end lands, is gathered and passed; Kit sets down on Mum.",
+      "trim": 4,
+      "pan": 0.2
+    },
+    {
+      "cue": "6.crawl",
+      "at": 0.6833,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "6.crawl",
+      "at": 1.2633,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "6.crawl",
+      "at": 1.6433,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "6.tap",
+      "at": 0.4967,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "6.tap",
+      "at": 0.8967,
+      "sfx": "step_wood",
+      "why": "Deck foot contacts; the paired signals are deliberately closer and firmer.",
+      "trim": 3,
+      "pan": 0.15
+    },
+    {
+      "cue": "6.reply",
+      "at": 0.4267,
+      "sfx": "step_stick",
+      "why": "Mum answers twice from below; same dry wood timbre every time.",
+      "trim": 4,
+      "pitch": 0.85,
+      "pan": 0.22
+    },
+    {
+      "cue": "6.reply",
+      "at": 0.7567,
+      "sfx": "step_stick",
+      "why": "Mum answers twice from below; same dry wood timbre every time.",
+      "trim": 4,
+      "pitch": 0.85,
+      "pan": 0.22
+    },
+    {
+      "cue": "6.light",
+      "at": 0.22,
+      "sfx": "gust",
+      "why": "Wind rises at the river and falls away on the human reactions.",
+      "trim": 3,
+      "dur": 0.47
+    },
+    {
+      "cue": "6.light",
+      "at": 2.76,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "6.light",
+      "at": 4.46,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "6.pass",
+      "at": 0.71,
+      "sfx": "place",
+      "why": "Rope end lands, is gathered and passed; Kit sets down on Mum.",
+      "trim": 4,
+      "pan": 0.2
+    },
+    {
+      "cue": "6.tight",
+      "at": 0.1033,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "6.tight",
+      "at": 0.4833,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "6.mount",
+      "at": 0.2867,
+      "sfx": "creak",
+      "why": "Wood, rail, and supporting beam take weight in sequence.",
+      "trim": 1
+    },
+    {
+      "cue": "6.mount",
+      "at": 1.8567,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "6.mount",
+      "at": 2.4967,
+      "sfx": "place",
+      "why": "Rope end lands, is gathered and passed; Kit sets down on Mum.",
+      "trim": 4,
+      "pan": 0.2
+    },
+    {
+      "cue": "7.carry",
+      "at": 0.6167,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "7.carry",
+      "at": 1.0767,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "7.carry",
+      "at": 1.5467,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "7.haul",
+      "at": 0.3833,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "7.haul",
+      "at": 0.7833,
+      "sfx": "step_grass",
+      "why": "Bank run, pull, and rescue footsteps.",
+      "trim": 2
+    },
+    {
+      "cue": "7.collapse",
+      "at": 0.47,
+      "sfx": "crack",
+      "why": "Plank detaches, beam catches, then the empty span gives way.",
+      "trim": 5,
+      "pan": 0.12
+    },
+    {
+      "cue": "7.collapse",
+      "at": 1.43,
+      "sfx": "splash",
+      "why": "Detached board and, later, the entire span hit the river.",
+      "trim": 5,
+      "dur": 0.6,
+      "pan": 0.19
+    },
+    {
+      "cue": "7.shoe",
+      "at": 0.8733,
+      "sfx": "rustle",
+      "why": "Separate cloth, grip and rope from the heavier timber.",
+      "trim": 2
+    },
+    {
+      "cue": "7.shoe",
+      "at": 2.9033,
+      "sfx": "step_stone",
+      "why": "Kit\u2019s shoe touches stone twice: the warning pattern is now a thank you.",
+      "trim": 5,
+      "pitch": 0.94
+    },
+    {
+      "cue": "7.shoe",
+      "at": 3.3733,
+      "sfx": "step_stone",
+      "why": "Kit\u2019s shoe touches stone twice: the warning pattern is now a thank you.",
+      "trim": 5,
+      "pitch": 0.94
+    },
+    {
+      "cue": "7.answer",
+      "at": 0.4967,
+      "sfx": "step_stick",
+      "why": "Mum answers twice from below; same dry wood timbre every time.",
+      "trim": 4,
+      "pitch": 0.85,
+      "pan": 0.22
+    },
+    {
+      "cue": "7.answer",
+      "at": 0.9267,
+      "sfx": "step_stick",
+      "why": "Mum answers twice from below; same dry wood timbre every time.",
+      "trim": 4,
+      "pitch": 0.85,
+      "pan": 0.22
+    }
+  ]
+}

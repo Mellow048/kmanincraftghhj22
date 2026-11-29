@@ -13,7 +13,7 @@ const pulse=(t:number,at:number,pre=.14,post=.20)=>ease(t,at-pre,at)*(1-ease(t,a
 const plankTip=(t:number)=>.025*pulse(t,.33,.18,.30)+.19*pulse(t,5.98,.05,.53)+.23*ease(t,7.51,8.02)*(1-ease(t,8.88,9.34));
 const plankTop=(t:number):Vec3=>[.76*Math.cos(plankTip(t)),.76*Math.sin(plankTip(t)),.45];
 
-const World=()=> <Zone name="crossing">
+export const OpeningWorld=()=> <Zone name="crossing">
   <Vox kind="grass" position={[.8,-.57,3.41]} size={[12.2,1.12,4.98]} tint="#687871" />
   <Vox kind="stone" position={[.8,-1.4,3.41]} size={[12.18,.53,4.98]} tint="#52677a" />
   <Vox kind="grass" position={[.0,-.56,-4.86]} size={[11,1.12,4.52]} tint="#657970" />
@@ -35,7 +35,7 @@ const World=()=> <Zone name="crossing">
 </Zone>;
 
 const bone='#2b2c3a', skin='#3e3d48';
-function joint(a:Vec3,b:Vec3,width:number,color:string,key:string) {
+export function joint(a:Vec3,b:Vec3,width:number,color:string,key:string) {
   const delta=new Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
   const length=delta.length();
   const q=new Quaternion().setFromUnitVectors(new Vector3(0,1,0),delta.normalize());
@@ -100,7 +100,7 @@ const strike:ShotSubject={key:'knock-edge',center:[0,0,0],size:[.24,.27,.028]};
 const edge:ShotSubject={key:'board',center:[.67,.05,0],size:[.33,.23,.34]};
 const cuts=[0,1.72,3.53,6.05,8.0,10.5];
 const timing:Timing={fps:30,duration:10.5,words:[],cues:cuts.slice(0,-1).map((start,i)=>({id:`bridge-${i}`,start,end:cuts[i+1],text:''}))};
-const shots:StoryShot[]=[
+export const openingShots:StoryShot[]=[
   {cue:'bridge-0',zone:'crossing',from:[2.88,.04,.81],to:[2.65,.13,.78],target:[.56,-.26,.49],fov:50,subjects:[eyes,shoe,edge],note:'The cream shoe sits over the lit eyes; a small twitch in the loose plank puts both in the same narrow frame.',stage:crossing},
   {cue:'bridge-1',zone:'crossing',from:[3.92,1.66,-.35],to:[3.76,1.48,-.26],target:[.48,.37,.51],fov:55,subjects:[boy,eyes],note:'Wider angle locates the bank, the boy looking down, and the spider shifting out from beside the pier.',stage:t=>crossing(t+cuts[1])},
   {cue:'bridge-2',zone:'crossing',from:[-3.15,1.50,-1.04],to:[-2.91,1.43,-.95],target:[-.94,.90,1.49],fov:56,subjects:[dad],note:'Dad steps to the lit post and strikes three times. Keep his pale forearm separate from his ribs and the lantern.',stage:t=>crossing(t+cuts[2])},
@@ -108,5 +108,5 @@ const shots:StoryShot[]=[
   {cue:'bridge-3',zone:'crossing',from:[3.46,1.36,2.82],to:[3.46,1.56,2.50],target:[.47,.53,.93],targetTo:[.51,.62,1.18],fov:59,subjects:[boy,edge],note:'Cut on the recoil. The boy steps back to the bank before the plank rises a second time.',stage:t=>crossing(t+cuts[3])},
   {cue:'bridge-4',zone:'crossing',from:[2.49,-.51,.79],to:[2.30,-.43,.81],target:[.61,-.39,.49],fov:49,subjects:[eyes,edge],note:'Low angle puts the hoof-like joint, lip of the plank and eyes in one frame. The leg follows the lifting plank at the lip.',stage:t=>crossing(t+cuts[4])},
 ];
-const scene=storyScene(timing,{id:'first-plank',title:'Three knocks',shots});
-export const film=defineFilm({id,title:'Bridge opening picture proof',pictureCheck:true,World,scenes:[scene],look:'overworld-night',post:{exposure:1.03,shaders:{preset:'lantern-story',bloom:.20,threshold:1.35,diffusion:.04,veil:.015,shafts:0,warmth:.40}}});
+const scene=storyScene(timing,{id:'first-plank',title:'Three knocks',shots:openingShots});
+export const film=defineFilm({id,title:'Bridge opening picture proof',pictureCheck:true,World:OpeningWorld,scenes:[scene],look:'overworld-night',post:{exposure:1.03,shaders:{preset:'lantern-story',bloom:.20,threshold:1.35,diffusion:.04,veil:.015,shafts:0,warmth:.40}}});
