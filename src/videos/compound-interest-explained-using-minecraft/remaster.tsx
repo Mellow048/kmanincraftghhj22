@@ -137,7 +137,7 @@ export const remasteredShots: StoryShot[] = [
   compareShot('6.final','right',leftFull,rightFull,'Show 125 with all three earned stacks in the tray.'),
   compareShot('6.compare','pair',leftFull,rightFull,'Use the same axis to compare 112 and 125.'),
   slotView('6.earned',1,leftFull,rightFull),
-  {cue:'7.withdraw',zone:'mint',...sideView(1),from:[2.20,2.25,3.86],target:[.92,.72,.18],fov:55,subjects:[mintChest('right'),mintLead],
+  {cue:'7.withdraw',zone:'mint',...sideView(1),from:[-1.49,3.11,2.61],to:[-1.44,2.85,2.73],target:[.76,.80,.36],fov:59,subjects:[mintChest('right'),mintLead],
     note:'Run the alternate test: Felint physically pulls out the first payment. The count drops from 80 to 64 as the stack clears the tray.',
     stage:(t)=>{const {pose,hand}=withdrawing(t);
       const filmed = t<.66 ? trayMark : t<receiptReleased ? hand : between(withdrawnAt,loose,ease(t,receiptReleased,1.93));
@@ -149,7 +149,7 @@ export const remasteredShots: StoryShot[] = [
   { ...compareShot('7.reset','right',leftFull,empty,'Show the withdrawn stack beside, not inside, the account.'),stage:()=>mint({l:leftFull,r:empty,children:extraReceipts(loose)}) },
   paymentShot('7.same16','right',leftFull,empty,4),
   { ...compareShot('7.explain','right',leftFull,first,'Frame the equal payments, one outside the balance and one inside.'),stage:()=>mint({l:leftFull,r:first,children:extraReceipts(loose)}) },
-  { ...mintOpeningShots[4],cue:'8.restore',from:[2.9,2.33,4.08],target:[1.07,.83,.63],note:'Set up the original deposit again; the right stack registers on contact.',stage:(t)=>{
+  { ...mintOpeningShots[4],cue:'8.restore',from:[-1.57,2.58,4.89],target:[1.09,.88,.70],note:'Set up the original deposit again; the right stack registers on contact.',stage:(t)=>{
       const a=deposit(t);
       return <>
         <Felint key="felint" showNameTag={false} position={a.pos} rotationY={a.yaw} pose={a.pose} animation={a.move.moving?'walk':'idle'} animDistance={a.move.animDistance} plantFeet breath={0} weightShift={0} lookAt={a.drop} />
@@ -160,6 +160,6 @@ export const remasteredShots: StoryShot[] = [
       </>;
     }},
   compareShot('8.follow','pair',empty,empty,'Pull back to the starting pair before the loop.'),
-  { ...opening,cue:'8.loop',from:[-2.53,2.36,5.39],to:opening.from,target:opening.target,targetTo:opening.target,
+  { ...opening,cue:'8.loop',from:[1.77,2.66,6.10],to:opening.from,target:opening.target,targetTo:opening.target,
     stillReason:'camera-reveal', note:'Lead back into the exact frame-zero camera and the matching hand-held emeralds.',stage:(_,{p})=>opening.stage?.(-.55+.55*ease(p,0,.96),{dur:1,p}) },
 ];

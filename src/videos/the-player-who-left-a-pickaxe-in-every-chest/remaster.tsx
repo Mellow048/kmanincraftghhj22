@@ -116,7 +116,7 @@ const finaleTakes:StoryShot[] = [
         </group>
       </>;
     }},
-  {cue:'7.take',cut:1.53,zone:'trail',...insertCam,from:[1.97,2.63,2.97],to:[1.65,2.48,2.76],target:[.48,.61,.37],fov:55,subjects:[tray,held],
+  {cue:'7.take',cut:1.53,zone:'trail',...insertCam,from:[.22,3.16,3.18],to:[.17,2.76,2.87],target:[.30,.61,.25],fov:52,subjects:[tray,held],
     note:'Return to the same chest frame. Both tools arrive visibly in separate hands and drop into different places.',stage:t=>{
       const p=returns(t+.39);
       return <>{Station()}{Runner({position:p.pos,pose:p.pose})}{arrivalTool(t+.39,.76,1,single,'pick')}{arrivalTool(t+.39,.98,-1,second,'second')}</>;
@@ -187,4 +187,18 @@ payoffRetakes.set('4.desk',[{
 payoffRetakes.set('4.drawing',[{
   cue:'4.drawing',zone:'irl',from:[.54,1.61,1.51],to:[.35,1.52,1.25],target:paperEye,fov:44,
   subjects:[drawing],stillReason:'camera-reveal',note:'Move to Finn’s hand and focus on the one-pick drawing, held in the same grip as the previous shot.',stage:t=>paperStage(2.47+t*.05),
+}]);
+
+const returnProof = payoffRetakes.get('7.subscribe')![0];
+export const afterProof = (previous: StoryShot) => ({ ...previous, cut:.65 });
+payoffRetakes.set('7.twoBack',[{...returnProof,cue:'7.twoBack',note:'The two tools stay in view for a readable beat before the cut to Finn putting the paper away.'}]);
+payoffRetakes.set('7.putAway',[{
+  cue:'7.putAway',zone:'trail',from:[-1.25,2.11,4.33],to:[-.78,1.97,4.66],target:[-.53,.83,.46],targetTo:[-.59,.85,.58],fov:57,
+  subjects:[lead('finn'),tray],note:'Match back to the stocked TAKE ONE chest. Finn smiles at the two real tools and walks on instead of pulling the drawing back out.',stage:t=>{
+    const w=moveBetween([-.72,0,.91],[-1.11,0,1.12],t,.56,1.84);
+    const turn=ease(t,.24,.56);
+    return <>{Station()}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flat,keyName:'second'})}
+      <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={w.position} rotationY={2.62+(w.rotationY+Math.PI*2-2.62)*turn} pose={travelPose(w,t,.56,1.84)} plantFeet breath={0} weightShift={0} lookAt={t<.62?single:[-2.68,1.34,2.03]} face="smile" />
+    </>;
+  },
 }]);
