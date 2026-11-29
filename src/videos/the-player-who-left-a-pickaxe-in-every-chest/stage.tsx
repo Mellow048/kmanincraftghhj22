@@ -86,7 +86,7 @@ export function setShot(id: string, i: number): Omit<StoryShot, 'cue' | 'note'> 
       const primary=moves?walk([-.82,0,-1.49],[tag==='race'?-.88:-.97,0,.34],ramp):null;
       const guest=tag==='guide'||tag==='race'?walk([.88,0,-1.9],[.91,0,.36],Math.max(0,(ramp-.08)/.92)):null;
       const position:Vec3=primary?.position??[near?-1.24:-.72,0,.24];
-      const action:AnimName=primary?.moving?'walk':tag==='hands'?'reach':tag==='broke'?'shrug':focus==='paper'?'hold':tag==='brother'?'sit':p<.60?'reach':'point';
+      const action:AnimName=primary?.moving?'walk':tag==='hands'?'reach':tag==='broke'?'shrug':focus==='paper'?'hold':tag==='brother'?'leanOver':p<.60?'reach':'point';
       const content=full.includes(tag)?(tag==='two'||tag==='staff'||tag==='subscribe'?2:1):tag==='take'?(p<.34?1:p>.70?2:0):tag==='leave'&&p>.49?1:0;
       const opening=['leave','two','empty','one','take','staff','sign','share'].includes(tag)? Math.min(1,.19+3*ramp):.88;
       const staff=['staff','notice','empty','spare','bench'].includes(tag), renewed=['sign','share','one','take','subscribe'].includes(tag);
@@ -95,7 +95,7 @@ export function setShot(id: string, i: number): Omit<StoryShot, 'cue' | 'note'> 
         <ServerPlayer key="lead" role={isChild?'friendC':tag==='owner'?'owner':tag==='shortage'?'bully':'hero'} nameTag={zone==='irl'?undefined:isChild?'Finn':tag==='owner'?'Owner':tag==='shortage'?'Gus':'Mira'}
           shirtColor={isChild?'#e6ac54':tag==='owner'?'#4156ad':'#9957aa'} position={position} rotationY={primary?.rotationY??.78}
           animation={action} animDistance={primary?.animDistance} face={cold?'uneasy':'smile'} time={t} />
-        {two?<ServerPlayer key="guest" role={tag==='accuse'||tag==='hands'?'bully':'friendB'} nameTag={zone==='irl'?undefined:tag==='accuse'||tag==='hands'?'Gus':'Ari'}
+        {two?<ServerPlayer key="guest" role={zone==='irl'?'hero':tag==='accuse'||tag==='hands'?'bully':'friendB'} shirtColor={zone==='irl'?'#9957aa':undefined} nameTag={zone==='irl'?undefined:tag==='accuse'||tag==='hands'?'Gus':'Ari'}
           position={guest?.position??[.83,0,-.62]} rotationY={guest?.rotationY??-.62} animation={guest?.moving?'walk':p<.57?'point':'reach'} animDistance={guest?.animDistance} time={t} />:null}
         {showChest?<group key="chest" position={chest}>
           <Chest open={opening} scale={.93} />

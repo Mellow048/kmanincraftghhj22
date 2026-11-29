@@ -40,7 +40,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Validate composition input
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: '[[ "$COMPOSITION" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]'
       - uses: actions/checkout@v4
+        with:
+          # Check outs need the current script, not archived reference movies and assets.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /src/videos/${{ inputs.composition }}/
+            /public/audio/${{ inputs.composition }}/
+            /Topics/*/topic.json
+            /Topics/InThisTown/InThisTownMusic.aac
+            /Topics/Explainer/explainer_bgm_loop.wav
+            /Topics/ServerLore/up_happy.m4a
+            /Topics/ServerLore/up_sad.m4a
 
       - uses: actions/setup-python@v5
         with:
@@ -68,7 +84,13 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
         run: |
           if [ -f "src/videos/$COMPOSITION/sound.json" ]; then
-            python3 scripts/sound.py build "$COMPOSITION"
+            set -o pipefail
+            if ! python3 scripts/sound.py build "$COMPOSITION" 2>&1 | tee mix.log; then
+              msg=$(tail -12 mix.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+              echo "::error title=Audio mix needs another pass::$msg"
+              exit 1
+            fi
+            grep -E '^  (music|the words|master)' mix.log >> "$GITHUB_STEP_SUMMARY" || true
           else
             echo "No sound.json yet; skipping mix.mp3 build"
           fi
@@ -88,7 +110,17 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Build aligned narration and audio for $COMPOSITION"
-            git push origin "HEAD:refs/heads/$BRANCH"
+            generated=$(git rev-parse HEAD)
+            if ! git push origin "HEAD:refs/heads/$BRANCH"; then
+              # Different films can finish on the same branch. Do not apply a mix to edited inputs.
+              git fetch --depth=1 origin "$BRANCH"
+              git diff --exit-code "$GITHUB_SHA" FETCH_HEAD -- \
+                "src/videos/$COMPOSITION" scripts/narration.py scripts/sound.py \
+                Topics/Explainer/explainer_bgm_loop.wav Topics/ServerLore/up_happy.m4a Topics/ServerLore/up_sad.m4a Topics/InThisTown/InThisTownMusic.aac
+              git checkout --detach FETCH_HEAD
+              git cherry-pick "$generated"
+              git push origin "HEAD:refs/heads/$BRANCH"
+            fi
           fi
 
       - name: Upload generated audio and timing

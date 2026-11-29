@@ -1,5 +1,5 @@
 import { Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone } from '../../engine';
-import { ComputerRoomMap } from './kit';
+import { Chest, ComputerRoomMap } from './kit';
 
 export const World = () => <>
   <Zone name="trail">
@@ -15,6 +15,8 @@ export const World = () => <>
     <Vox kind="log" position={[0,3,-3.05]} size={[4.1,.37,.43]} />
     <Vox kind="stone" position={[0,3.62,-4.42]} size={[5.9,1.08,3.6]} />
     <Vox kind="stone" position={[0,1.5,-7.3]} size={[4.2,3,.53]} tint="#434958" />
+    <Chest position={[-2.45,.021,-2.18]} scale={.79} />
+    <Chest position={[2.35,.021,-4.6]} scale={.74} />
     <GodRay position={[-1.5,4.6,-1]} rotation={[0,0,.45]} height={8} width={3.4} opacity={.11} />
     <Glow position={[1.55,1.84,-2.73]} size={.62} color="#ffbf72" opacity={.22} />
     <LightPool position={[0,.027,.5]} width={4.2} depth={4.9} opacity={.17} />
