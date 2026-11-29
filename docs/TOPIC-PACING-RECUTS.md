@@ -4,7 +4,7 @@ The owner liked the physical animation and rejected the pacing. Keep the same pl
 
 | Cut | Older review | Pacing recut | Check on the actual export |
 | --- | --- | --- | --- |
-| Felint | 31 shots, 65.73s | 37 shots, 64.80s, median 1.67s | First frame reads `compound Interest Explained using minecraft`. Recorded title starts 55ms in. 112/125 register after the two returns land, less than a third of a second in. Rule inserts distinguish base 64 from base 80. |
+| Felint | 31 shots, 65.73s | 37 shots, 64.80s, median 1.67s | First frame reads `compound Interest Explained using minecraft`. Recorded title starts 55ms in. 112/125 register after the two returns land, less than a third of a second in. Rule inserts distinguish base 64 from base 80. The left balance reads 96 during “ninety-six,” then 112 after the last deposit. |
 | Mira | 38 shots, 87.67s | 45 shots, 87.67s, median 1.97s | Hinge-to-pick cut at 0.73s; distinct iron landing about 0.98s. Rock ledge and actual fall replace the walking stand-in. Evidence and repair get close cut-ins; the two-tool ending remains. |
 | In This Town | Bridge premise rejected | [New golem pitch](../drafts/in-this-town-my-best-friend-was-made-of-iron.md) | A story pitch only, not a new video. |
 

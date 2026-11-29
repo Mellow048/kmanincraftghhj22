@@ -5,10 +5,10 @@
   "seconds": 64.8,
   "built_from": {
     "timing.json": "be60f1c1a9c40d629105a6e986a112426199aa81",
-    "sound.json": "cb4124d6ff23cb2bed0ec7825c94247807529c5a",
+    "sound.json": "f8ddc6197afa74f95de2819d2e4e9d0eb87659b6",
     "narration.mp3": "e7c8e58cf0f3533d4b6f5d2bcd5c8b56ca07d165"
   },
-  "mix_sha1": "3c1a8578211436f91379c13f7b1a91ec9c2eecb2",
+  "mix_sha1": "ec52fc629ff667c2afd435190cf38ded75ffc4ca",
   "music_sections": [
     {
       "from": "1.title",
@@ -43,8 +43,8 @@
     "sfx": 44,
     "sfxPerMinute": 40.7,
     "sfxKinds": 8,
-    "longestGapSeconds": 3.9,
-    "longestGapAt": 9.5,
+    "longestGapSeconds": 4.3,
+    "longestGapAt": 25.1,
     "sfxBuried": 0,
     "voiceOverRestMedianDb": 10.9,
     "voiceOverRestWorstDb": 5.5,
@@ -75,6 +75,14 @@
       },
       {
         "db": 7.1,
+        "t": 29.5,
+        "cue": "4.left112",
+        "sounding": [
+          "coins"
+        ]
+      },
+      {
+        "db": 7.1,
         "t": 32.4,
         "cue": "4.stacks",
         "sounding": [
@@ -88,14 +96,6 @@
         "sounding": [
           "coin",
           "ding"
-        ]
-      },
-      {
-        "db": 7.3,
-        "t": 14.6,
-        "cue": "2.rate",
-        "sounding": [
-          "step_stone"
         ]
       }
     ],

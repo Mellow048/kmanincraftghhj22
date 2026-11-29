@@ -187,15 +187,16 @@
       "gain": -12
     },
     {
-      "cue": "4.flat",
-      "at": 0.62,
+      "cue": "4.left112",
+      "at": 0.98,
       "sfx": "coins",
       "gain": -10.9,
+      "trim": 1.5,
       "why": "Second identical payout lands."
     },
     {
       "cue": "4.left112",
-      "at": 0.62,
+      "at": 1.71,
       "sfx": "coins",
       "gain": -10.6,
       "why": "The last fixed-size payout lands."

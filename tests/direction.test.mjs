@@ -8,11 +8,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { Euler, PerspectiveCamera, Vector3 } from 'three';
 import { createElement } from 'react';
+import { cutCadence } from '../scripts/cut-cadence.mjs';
 import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -25,6 +26,27 @@ try {
 }
 const { beatFrames, captionBeat, captionPixel, blockedRoute, groundedHip, gaitPose, PX, walkSegment, shotEase, easings, sampleCameraPose } = mod;
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} != ${b}`);
+
+test('one performance runs continuously through camera cuts and can trim only its lead-in', () => {
+  const lead = { cue: 'gift', note: 'Approach', stage: (t, info) => ({t, ...info}) };
+  const [wide, insert, proof] = mod.cutPerformance(lead, {duration: 2.3, start: .33, rate: 1.49, cuts: [
+    {at: .73, angle: {note: 'See the release'}}, {at: 1.2, angle: {note: 'See the seated tool'}},
+  ]});
+  assert.equal(wide.stage(0).t, .33);
+  assert.deepEqual(wide.stage(.73), insert.stage(0));
+  assert.deepEqual(insert.stage(1.2 - .73), proof.stage(0));
+  assert.equal(proof.stage(5).p, 1);
+  assert.equal(insert.stage(0).dur, 2.3);
+  assert.throws(() => mod.cutPerformance(lead, {duration: 2.3, rate: 0, cuts: []}), /invalid performance clock/);
+  assert.throws(() => mod.cutPerformance(lead, {duration: 2.3, cuts: [{at:.73,angle:{note:' '}}]}), /need an ascending cue offset and a reason/);
+});
+
+test('cadence reads the compiled picture clock, including an in-line cut', () => {
+  const result = cutCadence([{at:0,dur:.73,cue:'open'},{at:.73,dur:2.27,cue:'open'},{at:3,dur:3,cue:'hold'}], 30);
+  assert.deepEqual(result.opening.map(shot => shot.frame), [0,22]);
+  assert.deepEqual(result.holds.map(shot => shot.cue), ['hold']);
+  near(result.medianSeconds,68/30);
+});
 
 test('caption attack on the nearest output frame, release into silence, random-access sampling', () => {
   const words = [{ w: 'Wait.', s: .179, e: .42 }, { w: 'Now!', s: 1, e: 1.2 }];
@@ -770,6 +792,7 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   const amount = (cue,t,id) => sample(felint,cue,t)(id).children.props.amount;
   assert.deepEqual(['left','right'].map(id=>amount('3.first',.41,id)),[64,64]);
   assert.deepEqual(['left','right'].map(id=>amount('3.first',.80,id)),[80,80]);
+  assert.deepEqual([.90,1.20,1.80].map(t=>amount('4.left112',t,'left')),[80,96,112]);
   assert.deepEqual(['left','right'].map(id=>amount('6.compare',.80,id)),[112,125]);
   assert.equal(amount('7.withdraw',.61,'right'),80);
   assert.equal(amount('7.withdraw',.75,'right'),64);

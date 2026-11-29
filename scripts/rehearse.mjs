@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import { cutCadence } from './cut-cadence.mjs';
 import { directionReport } from './direction-report.mjs';
 import { loadTopic, readScript } from './check-story-film.mjs';
 
@@ -54,6 +55,16 @@ async function main() {
     catch { r.unfinished.push(`Missing audio asset: public/${src}`); }
   }
   console.log(`${id} · ${r.shots} shots · ${r.sampled ? `${r.changing}/${r.sampled} sampled stages hint at activity (not a render or score)` : 'no per-shot stages to sample; inspect the world/scene performance'}`);
+  let sceneAt = 0;
+  const cuts = film.scenes.flatMap(scene => {
+    const shots = scene.shots.map(shot => ({...shot, at: sceneAt + shot.at}));
+    sceneAt += scene.duration;
+    return shots;
+  });
+  const cadence = cutCadence(cuts, film.fps);
+  const stamp = shot => `${shot.cue ?? 'shot'}@F${shot.frame}`;
+  console.log(`CUTS: median ${cadence.medianSeconds.toFixed(2)}s; first 3s: ${cadence.opening.map(stamp).join(', ') || 'no cuts'}.`);
+  if (cadence.holds.length) console.log(`LOOK: holds ≥3s (${cadence.holds.map(stamp).join(', ')}). Check whether the action or reaction earns the time.`);
   if (film.pictureCheck) console.log(`${r.pictureFrames} output frames checked against required 9:16 subjects and inspectable solids.`);
   for (const message of r.errors) console.error(`ERROR: ${message}`);
   for (const message of r.unfinished) console.log(`DRAFT: ${message}`);

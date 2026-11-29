@@ -77,6 +77,22 @@ function paymentShot(cue:string, focus:Key, l:readonly number[], r:readonly numb
         children:<>{extra?.()}{!after&&t>=from?<>{moving(isRight,pulse,isRight?r.length:l.length)}{both?moving(true,pulse,r.length):null}</>:null}</>});
     }};
 }
+// Hold the 80 → 96 → 112 readouts at the spoken numbers, with another
+// matching amount falling into its actual slot before each dial changes.
+function fixedBalance(): StoryShot {
+  const firstLand=.98, lastLand=1.71;
+  return {cue:'4.left112',zone:'mint',from:[-2.52,2.86,2.76],to:[-1.97,2.60,2.67],target:[-.68,.59,.05],fov:56,
+    subjects:[mintChest('left')], note:'Track both identical sixteen-emerald payments as the left balance goes 80 to 96 to 112 on the words.',
+    stage:t=>{
+      const rounds=t<firstLand?first:t<lastLand?secondLeft:leftFull;
+      const land=t<firstLand?firstLand:lastLand;
+      const k=ease(t,land-.40,land);
+      const point=between(chute(false),toReceipt(rounds.length,false),k);
+      return mint({l:rounds,children:t>=land-.40&&t<land?<group key="payment" position={point} scale={.72}><Emeralds count={4} /></group>:null});
+    },
+  };
+}
+
 function compareShot(cue:string, focus:Key, l:readonly number[],r:readonly number[], note:string, high=false):StoryShot {
   return {cue,zone:'mint',...(focus==='pair'?(high?overhead:low):sideView(focus==='left'?-1:1)),
     subjects:focus==='pair'?defaultPair:[mintChest(focus)],stillReason:'camera-reveal',note,stage:()=>mint({l,r})};
@@ -157,8 +173,8 @@ export const remasteredShots: StoryShot[] = [
   compareShot('3.eighty','pair',first,first,'Drop to the eye line of both balances at 80.'),
   {...compareShot('3.equal80','pair',first,first,'Look crosswise, with both equal first payments aligned in the overhead view.',true),from:[2.44,4.29,3.48],to:[1.94,4.04,3.25],target:[0,.46,.03],fov:58},
   crossCheck('4.start',false,first,first),
-  paymentShot('4.flat','left',first,first,4),
-  paymentShot('4.left112','left',secondLeft,first,4),
+  slotView('4.flat',-1,first,first),
+  fixedBalance(),
   slotView('4.stacks',-1,leftFull,first),
   crossCheck('5.now',true,leftFull,first),
   {cue:'5.retain',zone:'mint',...sideView(1),from:[2.02,2.54,3.84],to:[1.76,2.43,3.65],target:[.92,.79,.38],fov:55,subjects:[mintChest('right'),mintLead],

@@ -1,3 +1,4 @@
+import { cutPerformance } from '../../engine/action-clock';
 import { Block, PixelText, SolidBox, blendPose, gaitPose, getPose, moveBetween, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
 import { Pickaxe } from '../../../Topics/Explainer';
 import { ServerPlayer } from './kit';
@@ -209,13 +210,13 @@ payoffRetakes.set('7.putAway',[{
 // Open during the actual move, not with a waiting beat. Both angles run
 // on the same action clock, preserving the planted hinge grip and release.
 const openTake = openingRetakes[0];
-const quickOpen: NonNullable<StoryShot['stage']> = (t,info) => openTake.stage!(Math.min(2.30,.33+1.49*t),info);
-export const punchInOpen: StoryShot[] = [
-  {...openTake,stage:quickOpen,from:[-.65,2.03,4.83],to:[-.43,1.86,4.33]},
-  {...openTake,cut:.73,from:[-.35,2.82,2.65],to:[-.10,2.52,2.35],target:[.35,.63,.12],targetTo:[.24,.59,.13],fov:58,
-    subjects:[tray,{key:'tool',center:[0,.07,0],size:[.49,.27,.50]}],look:'overworld-day',
-    note:'Cut over the rim and follow the real pickaxe out of Mira’s hand while the word “pickaxe” lands.',stage:(t,info)=>quickOpen(t+.73,info)},
-];
+export const punchInOpen = cutPerformance({
+  ...openTake, stage:openTake.stage!,from:[-.65,2.03,4.83],to:[-.43,1.86,4.33],
+},{ duration:2.30,start:.33,rate:1.49,cuts:[{at:.73,angle:{
+  from:[-.35,2.82,2.65],to:[-.10,2.52,2.35],target:[.35,.63,.12],targetTo:[.24,.59,.13],fov:58,
+  subjects:[tray,{key:'tool',center:[0,.07,0],size:[.49,.27,.50]}],look:'overworld-day',
+  note:'Cut over the rim and follow the real pickaxe out of Mira’s hand while the word “pickaxe” lands.',
+}}]});
 
 // First time this memory gets a physical ledge, a fall and a lost tool.
 // The next shot can then cut to respawn instead of miming what happened.
@@ -244,7 +245,7 @@ export const lostTool: StoryShot = {
 // evidence, memory, empty chest, repair. No changes to the voice clock.
 export function paceMira(shot:StoryShot, duration:number):StoryShot[] {
   if(shot.cut!==undefined) return [shot];
-  const inserts: Record<string,{at:number, changes:Partial<StoryShot>}>={
+  const inserts: Record<string,{at:number, changes:Omit<Partial<StoryShot>,'cue'|'cut'|'stage'> & {note:string}}>={
     '2.accuse':{at:2.27,changes:{from:[1.94,2.07,5.47],to:[1.51,1.87,4.98],target:[.92,1.02,.40],targetTo:[.92,.98,.42],fov:58,subjects:[lead('gus')],note:'Cut to Gus and the store chest when the accusation appears in chat.'}},
     '2.two':{at:1.42,changes:{from:[-1.25,2.74,2.28],to:[-.98,2.50,2.08],target:[.10,.52,.24],fov:55,subjects:[tray],stillReason:'camera-reveal',note:'Two iron heads prove what Mira has been doing. A chest insert, not another wide conversation.'}},
     '3.brother':{at:1.47,changes:{from:[.62,1.87,3.72],to:[.46,1.73,3.19],target:[-.42,1.14,.08],fov:54,subjects:[{...lead('lead'),center:[0,1.12,0],size:[.7,1.06,.60]}],stillReason:'held-beat',note:'The room reveal becomes a close shot of Finn with his hands off the keyboard.'}},
@@ -255,7 +256,5 @@ export function paceMira(shot:StoryShot, duration:number):StoryShot[] {
   const split=inserts[shot.cue];
   if(!split||!shot.stage) return [shot];
   const stage=shot.stage;
-  const at=split.at;
-  const read=(t:number)=>stage(t,{dur:duration,p:Math.max(0,Math.min(1,t/duration))});
-  return [{...shot,stage:t=>read(t)},{...shot,...split.changes,cut:at,stage:t=>read(t+at)}];
+  return cutPerformance({...shot,stage},{duration,cuts:[{at:split.at,angle:split.changes}]});
 }
