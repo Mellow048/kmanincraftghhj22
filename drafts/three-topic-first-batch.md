@@ -2,29 +2,36 @@
 
 These are new full-short scripts, not 12-second samples. Each has its own visual premise and payoff. Durations are targets; recorded voice sets the final edit. None of the three has been recorded or rendered yet.
 
-## In This Town, Nobody Powered the Last Rail
+## In This Town, My Mum Lived Under the Bridge
 
-**Target:** 95–105 seconds. **Chosen opening:** A child throws a lever; the last rail glows and his bread cart shoots right past a waiting hand. Alternate openings: an overhead cart narrowly stopping on a black rail; the baker finding a full basket returned untouched. Use a compact village railway: bakery platform, hill junction, far signal box. Lamp and bread are set markers, not background props.
+**Target:** about 95–105 seconds, depending on the voice and the pauses before the knocks. The kid is human, Mum is a spider, and Dad is a skeleton. They’re his parents from the first scene, not a last-minute identity reveal. The mystery is what Mum is doing in the dark.
+
+**Chosen opening:** From the bank, see the boy on the first plank and Mum’s red eyes inches below his boot. Her leg hooks over the edge; the plank jumps on the third knock. Alternate openings: a dropped lantern swings under the bridge and lights up Mum for a split second; Dad knocks on a post and a little puff of sawdust falls onto the boy’s shoe. Use the first opening: the family, the fear, and a physical change fit in one shot.
 
 ### Narration draft
 
-**1 — The last rail:** In this town, we never powered the last rail. It sat right outside our bakery. Every other rail lit up when I pushed its lever. That last one stayed black. I thought someone had forgotten it.
+**1 — Three knocks:** In this town, my mum lived under the bridge. She was a spider. My dad was a skeleton. He had one rule for me. If he knocked three times, get off the bridge. The night I heard it, Mum’s leg came up through the boards.
 
-**2 — The job:** My dad ran the bakery. Every morning I took a bread cart down the hill. It passed the fountain, went under the bridge, and stopped by an old blue shed. I never saw anyone get out of that shed.
+**2 — After school:** Every day Mum waited under the first plank. I’d stomp twice and she’d tap twice back. Then she’d walk upside down right under me, all the way home. My friend Kit could hear her feet too. He always waited till I got to the other side before he crossed.
 
-**3 — The shortcut:** One morning Dad said, “Don’t miss the shed.” But the bread sale had already started across town. I had twelve loaves and only one cart. So I put a lever beside the last rail.
+**3 — The storm:** One night the river came up to the bottom of the bridge. Dad went out with a lantern. Kit was already halfway across. Then Dad saw a nail lift out of the wood. He hit the post three times. I turned back. Kit took one more step.
 
-**4 — The mistake:** When I flipped it, the whole line lit up. My cart shot through the station. I saw a hand reach out beside the track. Then the hand, the shed, and the little lamp were behind me. My bread made it to the sale first. I thought Dad would be proud.
+**4 — The gap:** A plank dropped into the river. Kit grabbed a rope on the side, but his feet couldn’t find another board. Dad threw him a line. It landed right beside him. Kit couldn’t let go long enough to grab it. Then red eyes slid out of the dark under his feet.
 
-**5 — The empty plate:** When I got home, there was one loaf cooling on the table. Dad didn’t ask how many I’d sold. He asked if the man at the shed had got his bread. I said I hadn’t seen a man. Dad pointed at the window. From there you could see the lamp, still burning in the middle of the day.
+**5 — What I got wrong:** Mum hooked a leg over the edge. The bridge jumped. I yelled at her to get off. She let go for a second. The whole middle dropped. Kit screamed. Then Mum hooked her leg back over and the bridge stopped falling. She hadn’t been pulling it down. She’d been holding it up.
 
-**6 — Who was waiting:** I walked down with the last loaf. The man at the shed was the old rail builder. He’d put a small table right beside the track. Two plates. Two cups. One chair had my name scratched into it. He said Dad used to ride down every morning when he was my age.
+**6 — Across:** Dad pulled the line back and held one end. I took the other and crawled to the gap. I tapped my heel twice. Mum tapped back. Kit looked down. She lifted her head into Dad’s lantern light, with one leg still on the beam. I passed Kit the line. Dad pulled it tight. Kit swung one foot onto Mum’s back, then the other.
 
-**7 — What the rail did:** The rail wasn’t broken. An unpowered powered rail stops a cart. He’d built that stop so he and Dad could have breakfast before work. When Dad took over the bakery, he’d kept sending a loaf. He just hadn’t told me about the other chair.
+**7 — Home:** Mum carried him up onto the bank. Dad hauled the rope in. The bridge fell as soon as her last foot came off it. Kit sat on the grass for a long time. Then he took his shoe off, reached over, and tapped it twice against the stone. Mum tapped twice back. Subscribe if you’d cross with Mum.
 
-**8 — The new stop:** Next morning I took out my lever. The cart stopped with a little bump. This time I put two warm loaves on the table and sat down. At the bakery Dad had already put out tomorrow’s basket. I wrote “two” on it. Subscribe if you’d save a seat at your stop.
+### Picture and sound checkpoints
 
-**Picture checkpoints:** lever to rail to wheel in the opening; waiting hand before the narrator explains it; repeat the same wheel/rail composition with power off; payoff is two occupied chairs, not a sign announcing the moral. Use the actual powered-rail braking mechanic, not a mystical rail. Isolate the brake with ordinary rail so powered neighbors cannot light it.
+- **Frame 0–15:** Keep the boy’s shoe, the red eyes and the moving plank readable on a phone, without relying on captions. Use dusk blue and a sliver of lantern light, not a nearly black frame or an empty sky. Establish the bank and its posts so the bridge is anchored in a place.
+- **Teach the sound in daylight:** Put the boy’s two heel taps and Mum’s two replies on screen. Dad’s darker, three-knock warning gets a different rhythm. Give the third knock a short space in the music; no jump-scare sting needed.
+- **The reverse:** From above, her leg appears to yank the deck. From below, show her feet braced against the stone pier and her leg catching the loose beam. The same deck moves down when she lets go and stops when she catches it. Keep Kit and the gap in frame for both beats. Use separate collision proxies for pier, deck and moving debris; don’t put the camera through the bridge.
+- **The choice and payoff:** The boy taps rather than yelling again. Mum turns into the light; Kit chooses to get on her back. End on his two taps on solid ground. Rewatch muted to check the rescue and listen at phone volume to check the two rhythms.
+
+**What transfers from the three hits:** A kid with visibly different parents, and a parent's mob trait that matters to what happens. The spider legs are scary *because* they move the bridge; it’s the same movement that saves Kit. No hidden ancestry, raid, or repeat of a hug/face reveal. This is a new test of the family hook, not a promise about views.
 
 ## Compound Interest, Explained Using Minecraft
 
