@@ -51,7 +51,7 @@ export const scene3 = storyScene(timing, {
         distTo: 3.8,
         yaw: 36,
         yawTo: 56,
-        pitch: 6,
+        pitch: 28,
         fov: 45,
         screenOffset: [0, 0.07],
       }),
@@ -77,7 +77,7 @@ export const scene3 = storyScene(timing, {
         by: [1.7, 0, 0],
         dist: 5.2,
         yaw: -32,
-        pitch: 10,
+        pitch: 26,
         fov: 46,
         screenOffset: [0, 0.07],
       }),
@@ -109,7 +109,7 @@ export const scene3 = storyScene(timing, {
         const calmRamp = ramp(t, 0.1, 1.6);
         return (
           <>
-            <CitizenLead position={on(PLACE.field, 0.12 + calmRamp * 0.62, 0, 0.35)} rotationY={Math.PI / 2} animation={calmRamp < 0.75 ? "walk" : "shrug"} face={calmRamp > 0.5 ? "calm" : "grin"} animDistance={0.6} time={t * 0.7} />
+            <CitizenLead position={on(PLACE.field, -0.35 - calmRamp * 0.62, 0, 0.35)} rotationY={-Math.PI / 2} animation={calmRamp < 0.75 ? "walk" : "shrug"} face={calmRamp > 0.5 ? "calm" : "grin"} animDistance={0.6} time={t * 0.7} />
             <FloatingItemPyramid count={10} position={on(PLACE.field, 0, 1.78, 0.85)} t={t} scale={1.15} />
           </>
         );

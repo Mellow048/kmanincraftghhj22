@@ -81,7 +81,7 @@ export const scene6 = storyScene(timing, {
         on: on(PLACE.market, -0.4, 1.2, 0.4),
         by: [0.9, 0, -0.6],
         dist: 5.0,
-        yaw: 48,
+        yaw: 10,
         pitch: 9,
         fov: 46,
         screenOffset: [0, 0.07],
