@@ -86,7 +86,7 @@ function arrivalTool(t:number,release:number,side:1|-1,to:Vec3,keyName:string) {
   return Tool({at:between(grip(mark.pos,-1.93,mark.pose,side),to,k),angle:between(upright,flat,k),keyName});
 }
 const finaleTakes:StoryShot[] = [
-  {cue:'7.race',zone:'trail',...startCam,from:[.38,2.66,8.45],to:[.19,2.23,6.36],target:[.41,.86,1.94],targetTo:[-.02,.82,.99],fov:60,
+  {cue:'7.race',zone:'trail',look:'overworld-day',...startCam,from:[.38,2.66,8.45],to:[.19,2.23,6.36],target:[.41,.86,1.94],targetTo:[-.02,.82,.99],fov:60,
     subjects:[lead('miner'),lead('finn')],note:'Track from behind as the older miner and Finn take separate lanes; the miner brakes beside the tool first.',stage:t=>{
       const m=moveBetween([1.43,0,2.62],runner,t,.12,1.77);
       const f=moveBetween([-.67,0,2.75],[-.84,0,1.16],t,.39,2.03);
@@ -95,14 +95,14 @@ const finaleTakes:StoryShot[] = [
         <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={f.position} rotationY={3.10-.64*ease(t,1.75,2.37)} pose={travelPose(f,t,.39,2.03)} animation={f.moving?'walk':'idle'} animDistance={f.animDistance} lookAt={single} plantFeet breath={0} weightShift={0} />
       </>;
     }},
-  {cue:'7.one',zone:'trail',...insertCam,subjects:[tray,{...held,center:[0,.03,0],size:[.53,.18,.54]}],stillReason:'camera-reveal',
+  {cue:'7.one',zone:'trail',look:'overworld-day',...insertCam,subjects:[tray,{...held,center:[0,.03,0],size:[.53,.18,.54]}],stillReason:'camera-reveal',
     note:'Hold on exactly one pickaxe in the public chest before the miner touches it.',stage:()=> <>{Station()}{Tool({at:single,angle:flat})}</>},
-  {cue:'7.take',zone:'trail',...startCam,subjects:[tray,lead('miner'),held],note:'Show the miner lifting the single iron tool out of the tray, leaving the tray visibly empty.',stage:t=>{
+  {cue:'7.take',zone:'trail',look:'overworld-day',...startCam,subjects:[tray,lead('miner'),held],note:'Show the miner lifting the single iron tool out of the tray, leaving the tray visibly empty.',stage:t=>{
     const {pose,wrist}=take(t);
     const k=ease(t,.41,.65);
     return <>{Station()}{Runner({pose})}{Tool({at:between(single,wrist,k),angle:between(flat,upright,k)})}</>;
   }},
-  {cue:'7.take',cut:.96,zone:'tunnel',from:[1.82,1.86,3.70],to:[1.43,1.74,3.28],target:[.49,.92,.17],fov:53,grade:'lantern-story',
+  {cue:'7.take',cut:.96,zone:'mine',from:[1.82,1.86,3.70],to:[1.43,1.74,3.28],target:[.49,.92,.17],fov:53,grade:'lantern-story',
     subjects:[lead('miner'),held],note:'A distinct cut underground: the same iron pick swings onto the seam and cracks it.',stage:t=>{
       const hit=ease(t,.06,.33);
       const pickTarget=between([.62,1.42,.45],[.08,1.02,-.13],hit);
@@ -116,12 +116,12 @@ const finaleTakes:StoryShot[] = [
         </group>
       </>;
     }},
-  {cue:'7.take',cut:1.53,zone:'trail',...insertCam,from:[.22,3.16,3.18],to:[.17,2.76,2.87],target:[.30,.61,.25],fov:52,subjects:[tray,held],
+  {cue:'7.take',cut:1.53,zone:'trail',look:'overworld-day',...insertCam,from:[.22,3.16,3.18],to:[.17,2.76,2.87],target:[.30,.61,.25],fov:52,subjects:[tray,held],
     note:'Return to the same chest frame. Both tools arrive visibly in separate hands and drop into different places.',stage:t=>{
       const p=returns(t+.39);
       return <>{Station()}{Runner({position:p.pos,pose:p.pose})}{arrivalTool(t+.39,.76,1,single,'pick')}{arrivalTool(t+.39,.98,-1,second,'second')}</>;
     }},
-  {cue:'7.subscribe',zone:'trail',...insertCam,subjects:[tray,{...held,center:[0,.03,0],size:[.53,.18,.54]}],stillReason:'camera-reveal',
+  {cue:'7.subscribe',zone:'trail',look:'overworld-day',...insertCam,subjects:[tray,{...held,center:[0,.03,0],size:[.53,.18,.54]}],stillReason:'camera-reveal',
     note:'Repeat the one-pick composition with two tools now resting inside. The before/after survives on mute.',stage:()=> <>{Station()}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flat,keyName:'second'})}</>},
 ];
 export const payoffRetakes = new Map<string,StoryShot[]>(finaleTakes.map(s=>s.cue).map(cue=>[cue,finaleTakes.filter(s=>s.cue===cue)]));
@@ -193,7 +193,7 @@ const returnProof = payoffRetakes.get('7.subscribe')![0];
 export const afterProof = (previous: StoryShot) => ({ ...previous, cut:.65 });
 payoffRetakes.set('7.twoBack',[{...returnProof,cue:'7.twoBack',note:'The two tools stay in view for a readable beat before the cut to Finn putting the paper away.'}]);
 payoffRetakes.set('7.putAway',[{
-  cue:'7.putAway',zone:'trail',from:[-1.25,2.11,4.33],to:[-.78,1.97,4.66],target:[-.53,.83,.46],targetTo:[-.59,.85,.58],fov:57,
+  cue:'7.putAway',zone:'trail',look:'overworld-day',from:[-1.25,2.11,4.33],to:[-.78,1.97,4.66],target:[-.53,.83,.46],targetTo:[-.59,.85,.58],fov:57,
   subjects:[lead('finn'),tray],note:'Match back to the stocked TAKE ONE chest. Finn smiles at the two real tools and walks on instead of pulling the drawing back out.',stage:t=>{
     const w=moveBetween([-.72,0,.91],[-1.11,0,1.12],t,.56,1.84);
     const turn=ease(t,.24,.56);

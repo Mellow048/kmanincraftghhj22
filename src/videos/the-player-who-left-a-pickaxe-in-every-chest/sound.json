@@ -8,7 +8,13 @@
       {
         "from": "1.leave",
         "mood": "town",
-        "why": "Score is immediately audible."
+        "why": "Score is immediately audible.",
+        "gain": -2.7
+      },
+      {
+        "from": "1.trail",
+        "mood": "town",
+        "why": "Bring the original level back after the lid and iron have made contact."
       },
       {
         "from": "2.accuse",
@@ -86,10 +92,37 @@
   "sfx": [
     {
       "cue": "1.leave",
-      "p": 0.49,
+      "at": 0.14,
+      "sfx": "step_grass",
+      "gain": -11.3,
+      "why": "Mira comes in with the tool."
+    },
+    {
+      "cue": "1.leave",
+      "at": 0.67,
+      "sfx": "creak",
+      "gain": -10.5,
+      "why": "Lid begins to turn on contact."
+    },
+    {
+      "cue": "1.leave",
+      "at": 1.79,
       "sfx": "clank",
-      "gain": -10.4,
-      "trim": 2.6
+      "gain": -9.8,
+      "why": "Iron pickaxe lands on the tray.",
+      "trim": 1.6
+    },
+    {
+      "cue": "1.trail",
+      "sfx": "step_grass",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "1.trail",
+      "sfx": "step_grass",
+      "p": 0.35,
+      "gain": -9.8
     },
     {
       "cue": "1.trail",
@@ -99,17 +132,47 @@
       "trim": 0.7
     },
     {
-      "cue": "1.last",
-      "p": 0.49,
+      "cue": "1.trail",
+      "p": 0.75,
       "sfx": "step_grass",
       "gain": -12,
-      "trim": 1.4
+      "trim": 5.4
+    },
+    {
+      "cue": "1.last",
+      "at": 0.1,
+      "sfx": "step_grass",
+      "gain": -10.7,
+      "why": "Last step of Mira\u2019s walk out.",
+      "trim": 1.9
+    },
+    {
+      "cue": "1.last",
+      "at": 0.95,
+      "sfx": "rustle",
+      "gain": -11.8,
+      "why": "Mira lifts an empty hand in the reverse.",
+      "trim": 0.9
     },
     {
       "cue": "1.question",
-      "p": 0.49,
-      "sfx": "creak",
-      "gain": -10.4
+      "at": 0.4,
+      "sfx": "plink",
+      "gain": -11.8,
+      "why": "The insert exposes the pickaxe, not a moving hinge.",
+      "trim": 0.8
+    },
+    {
+      "cue": "2.shortage",
+      "sfx": "step_stone",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "2.shortage",
+      "sfx": "step_stone",
+      "p": 0.35,
+      "gain": -9.8
     },
     {
       "cue": "2.shortage",
@@ -118,11 +181,41 @@
       "gain": -12
     },
     {
+      "cue": "2.shortage",
+      "p": 0.76,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
       "cue": "2.accuse",
-      "p": 0.49,
+      "at": 0.59,
+      "sfx": "step_grass",
+      "gain": -11.5,
+      "why": "Gus approaches the store crate.",
+      "trim": 1.0
+    },
+    {
+      "cue": "2.accuse",
+      "at": 1.11,
+      "sfx": "step_grass",
+      "gain": -11.1,
+      "why": "Gus plants by the crate."
+    },
+    {
+      "cue": "2.accuse",
+      "at": 3.11,
       "sfx": "pop",
-      "gain": -10.4,
-      "trim": 1.5
+      "gain": -11.0,
+      "why": "The accusation finishes onscreen.",
+      "trim": 3.3
+    },
+    {
+      "cue": "2.accuse",
+      "at": 3.41,
+      "sfx": "rustle",
+      "gain": -12.1,
+      "why": "Mira steps back from Gus.",
+      "trim": 1.0
     },
     {
       "cue": "2.two",
@@ -144,13 +237,47 @@
     },
     {
       "cue": "3.quit",
+      "sfx": "scrape",
+      "p": 0.22,
+      "gain": -9.8,
+      "trim": 4.4
+    },
+    {
+      "cue": "3.quit",
+      "sfx": "scrape",
+      "p": 0.35,
+      "gain": -9.8,
+      "trim": 1.5
+    },
+    {
+      "cue": "3.quit",
       "p": 0.49,
       "sfx": "scrape",
-      "gain": -12
+      "gain": -12,
+      "trim": 0.9
+    },
+    {
+      "cue": "3.lost",
+      "sfx": "step_stone",
+      "p": 0.22,
+      "gain": -9.8,
+      "trim": 1.9
+    },
+    {
+      "cue": "3.lost",
+      "sfx": "step_stone",
+      "p": 0.35,
+      "gain": -9.8
     },
     {
       "cue": "3.lost",
       "p": 0.49,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
+      "cue": "3.lost",
+      "p": 0.77,
       "sfx": "step_stone",
       "gain": -12
     },
@@ -162,16 +289,24 @@
     },
     {
       "cue": "4.desk",
-      "p": 0.49,
+      "at": 0.75,
+      "sfx": "step_wood",
+      "gain": -11.3,
+      "why": "Mira steps toward her brother."
+    },
+    {
+      "cue": "4.desk",
+      "at": 1.46,
       "sfx": "paper",
-      "gain": -12,
-      "trim": 4.4
+      "gain": -10.7,
+      "why": "Finn raises the sheet into the light."
     },
     {
       "cue": "4.drawing",
-      "p": 0.49,
+      "at": 0.45,
       "sfx": "paper",
-      "gain": -12
+      "gain": -12.8,
+      "why": "Insert catches the sheet settling in Finn\u2019s grip."
     },
     {
       "cue": "4.stranger",
@@ -207,15 +342,62 @@
     },
     {
       "cue": "5.spare",
+      "sfx": "step_stone",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "5.spare",
+      "sfx": "step_stone",
+      "p": 0.35,
+      "gain": -9.8
+    },
+    {
+      "cue": "5.spare",
       "p": 0.49,
       "sfx": "step_stone",
       "gain": -12
     },
     {
+      "cue": "5.spare",
+      "p": 0.77,
+      "sfx": "step_stone",
+      "gain": -12,
+      "trim": 2.8
+    },
+    {
       "cue": "5.guide",
-      "p": 0.49,
+      "at": 0.8,
       "sfx": "clank",
-      "gain": -10.4
+      "gain": -10.7,
+      "why": "The tool changes hands."
+    },
+    {
+      "cue": "5.guide",
+      "at": 2.06,
+      "sfx": "step_stone",
+      "gain": -11.1,
+      "why": "Mira and Ari move together toward the light."
+    },
+    {
+      "cue": "5.guide",
+      "at": 2.19,
+      "sfx": "step_stone",
+      "gain": -12.2,
+      "why": "The second step carries the cut."
+    },
+    {
+      "cue": "6.owner",
+      "sfx": "step_grass",
+      "p": 0.22,
+      "gain": -9.8
+    },
+    {
+      "cue": "6.owner",
+      "sfx": "step_grass",
+      "p": 0.35,
+      "gain": -9.8,
+      "trim": 4.0
     },
     {
       "cue": "6.owner",
@@ -225,11 +407,25 @@
       "trim": 2.8
     },
     {
+      "cue": "6.owner",
+      "p": 0.7,
+      "sfx": "pop",
+      "gain": -10.4,
+      "trim": 1.3
+    },
+    {
       "cue": "6.bench",
       "p": 0.49,
       "sfx": "place",
       "gain": -10.4,
       "trim": 3.9
+    },
+    {
+      "cue": "6.bench",
+      "sfx": "place",
+      "p": 0.78,
+      "gain": -10.4,
+      "trim": 4.6
     },
     {
       "cue": "6.iron",
@@ -242,6 +438,12 @@
       "cue": "6.lights",
       "p": 0.49,
       "sfx": "place",
+      "gain": -10.4
+    },
+    {
+      "cue": "6.lights",
+      "sfx": "place",
+      "p": 0.74,
       "gain": -10.4
     },
     {
@@ -265,215 +467,6 @@
     },
     {
       "cue": "7.race",
-      "p": 0.49,
-      "sfx": "step_grass",
-      "gain": -12
-    },
-    {
-      "cue": "7.one",
-      "p": 0.49,
-      "sfx": "creak",
-      "gain": -10.4
-    },
-    {
-      "cue": "7.take",
-      "p": 0.49,
-      "sfx": "clank",
-      "gain": -10.4
-    },
-    {
-      "cue": "7.twoBack",
-      "p": 0.49,
-      "sfx": "paper",
-      "gain": -12,
-      "trim": 1.1
-    },
-    {
-      "cue": "7.putAway",
-      "p": 0.49,
-      "sfx": "step_grass",
-      "gain": -12
-    },
-    {
-      "cue": "7.subscribe",
-      "p": 0.49,
-      "sfx": "chime",
-      "gain": -12,
-      "trim": 1.7
-    },
-    {
-      "cue": "1.leave",
-      "p": 0.08,
-      "sfx": "creak",
-      "gain": -10.4
-    },
-    {
-      "cue": "1.last",
-      "p": 0.7,
-      "sfx": "step_grass",
-      "gain": -12,
-      "trim": 5.6
-    },
-    {
-      "cue": "1.trail",
-      "p": 0.75,
-      "sfx": "step_grass",
-      "gain": -12,
-      "trim": 5.4
-    },
-    {
-      "cue": "2.shortage",
-      "p": 0.76,
-      "sfx": "step_stone",
-      "gain": -12
-    },
-    {
-      "cue": "3.lost",
-      "p": 0.77,
-      "sfx": "step_stone",
-      "gain": -12
-    },
-    {
-      "cue": "5.spare",
-      "p": 0.77,
-      "sfx": "step_stone",
-      "gain": -12,
-      "trim": 2.8
-    },
-    {
-      "cue": "5.guide",
-      "p": 0.919,
-      "sfx": "step_stone",
-      "gain": -12,
-      "repeat": 2,
-      "every": 0.12,
-      "trim": 1.9,
-      "why": "Two last steps land after the spoken line before the Owner cut."
-    },
-    {
-      "cue": "6.owner",
-      "p": 0.7,
-      "sfx": "pop",
-      "gain": -10.4,
-      "trim": 1.3
-    },
-    {
-      "cue": "7.race",
-      "p": 0.77,
-      "sfx": "step_grass",
-      "gain": -11.8
-    },
-    {
-      "cue": "7.take",
-      "p": 0.8,
-      "sfx": "clank",
-      "gain": -10.4,
-      "trim": 0.8
-    },
-    {
-      "cue": "1.trail",
-      "sfx": "step_grass",
-      "p": 0.22,
-      "gain": -9.8
-    },
-    {
-      "cue": "1.trail",
-      "sfx": "step_grass",
-      "p": 0.35,
-      "gain": -9.8
-    },
-    {
-      "cue": "1.last",
-      "sfx": "step_grass",
-      "p": 0.22,
-      "gain": -9.8,
-      "trim": 4.4
-    },
-    {
-      "cue": "1.last",
-      "sfx": "step_grass",
-      "p": 0.35,
-      "gain": -9.8
-    },
-    {
-      "cue": "2.shortage",
-      "sfx": "step_stone",
-      "p": 0.22,
-      "gain": -9.8
-    },
-    {
-      "cue": "2.shortage",
-      "sfx": "step_stone",
-      "p": 0.35,
-      "gain": -9.8
-    },
-    {
-      "cue": "3.quit",
-      "sfx": "scrape",
-      "p": 0.22,
-      "gain": -9.8,
-      "trim": 3.1
-    },
-    {
-      "cue": "3.quit",
-      "sfx": "scrape",
-      "p": 0.35,
-      "gain": -9.8,
-      "trim": 1.5
-    },
-    {
-      "cue": "3.lost",
-      "sfx": "step_stone",
-      "p": 0.22,
-      "gain": -9.8,
-      "trim": 1.9
-    },
-    {
-      "cue": "3.lost",
-      "sfx": "step_stone",
-      "p": 0.35,
-      "gain": -9.8
-    },
-    {
-      "cue": "5.spare",
-      "sfx": "step_stone",
-      "p": 0.22,
-      "gain": -9.8
-    },
-    {
-      "cue": "5.spare",
-      "sfx": "step_stone",
-      "p": 0.35,
-      "gain": -9.8
-    },
-    {
-      "cue": "5.guide",
-      "sfx": "step_stone",
-      "p": 0.22,
-      "gain": -9.8,
-      "trim": 1.7
-    },
-    {
-      "cue": "5.guide",
-      "sfx": "step_stone",
-      "p": 0.35,
-      "gain": -9.8
-    },
-    {
-      "cue": "6.owner",
-      "sfx": "step_grass",
-      "p": 0.22,
-      "gain": -9.8
-    },
-    {
-      "cue": "6.owner",
-      "sfx": "step_grass",
-      "p": 0.35,
-      "gain": -9.8,
-      "trim": 4.0
-    },
-    {
-      "cue": "7.race",
       "sfx": "step_grass",
       "p": 0.22,
       "gain": -9.8
@@ -486,52 +479,82 @@
       "trim": 0.9
     },
     {
-      "cue": "7.putAway",
+      "cue": "7.race",
+      "p": 0.49,
       "sfx": "step_grass",
-      "p": 0.22,
-      "gain": -9.8
+      "gain": -12
     },
     {
-      "cue": "7.putAway",
+      "cue": "7.race",
+      "p": 0.77,
       "sfx": "step_grass",
-      "p": 0.35,
-      "gain": -9.8
+      "gain": -11.8
     },
     {
-      "cue": "1.leave",
-      "sfx": "clank",
-      "p": 0.74,
-      "gain": -10.4,
-      "trim": 3.9
-    },
-    {
-      "cue": "6.bench",
-      "sfx": "place",
-      "p": 0.78,
-      "gain": -10.4,
-      "trim": 4.6
-    },
-    {
-      "cue": "6.lights",
-      "sfx": "place",
-      "p": 0.74,
-      "gain": -10.4
+      "cue": "7.one",
+      "at": 0.25,
+      "sfx": "plink",
+      "gain": -11.6,
+      "why": "Look into a crate that is already open.",
+      "trim": 1.8
     },
     {
       "cue": "7.take",
+      "at": 0.5,
       "sfx": "clank",
-      "p": 0.24,
+      "gain": -10.3,
+      "why": "One pick lifts out of the tray."
+    },
+    {
+      "cue": "7.take",
+      "at": 1.3,
+      "sfx": "hit",
+      "gain": -10.8,
+      "why": "Pick meets stone in the cutaway.",
+      "trim": 4.3
+    },
+    {
+      "cue": "7.take",
+      "at": 2.13,
+      "sfx": "clank",
       "gain": -10.4,
+      "why": "First pick is handed back into the tray.",
       "trim": 2.0
     },
     {
-      "cue": "2.accuse",
-      "word": "tools",
-      "at": 0.44,
-      "sfx": "pop",
-      "gain": -11,
-      "why": "Chat message completes",
-      "trim": 5.1
+      "cue": "7.take",
+      "at": 2.35,
+      "sfx": "clank",
+      "gain": -10.4,
+      "why": "Second pick lands beside it."
+    },
+    {
+      "cue": "7.twoBack",
+      "at": 1.26,
+      "sfx": "paper",
+      "gain": -10.6,
+      "why": "The picture has cut back to Finn and his drawing."
+    },
+    {
+      "cue": "7.putAway",
+      "at": 0.86,
+      "sfx": "step_grass",
+      "gain": -11.3,
+      "why": "Finn turns away from the stocked crate."
+    },
+    {
+      "cue": "7.putAway",
+      "at": 1.36,
+      "sfx": "step_grass",
+      "gain": -11.3,
+      "why": "Second step from the crate."
+    },
+    {
+      "cue": "7.subscribe",
+      "p": 0.49,
+      "sfx": "chime",
+      "gain": -12,
+      "trim": 1.7
     }
   ]
 }

@@ -778,6 +778,11 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   const same = (a,b) => assert.ok(Math.hypot(...a.map((v,i)=>v-b[i])) < 1e-5);
   const withdraw = sample(felint,'7.withdraw',1.07);
   same(withdraw('withdrawn').position, hand(withdraw('felint'),1));
+  const setAside=sample(felint,'7.withdraw',2.12)('withdrawn').position;
+  for (const cue of ['7.reset','7.same16','7.explain']) {
+    same(sample(felint,cue,.75)('withdrawn').position,setAside);
+    assert.ok(sample(felint,cue,.75)('withdraw-tray'),'the removed payout has physical support');
+  }
   const cinematicLoop=felint.scenes[0].shots.at(-1);
   assert.deepEqual(cinematicLoop.to,felint.scenes[0].shots[0].from);
   same(sample(felint,'8.loop',cinematicLoop.dur)('deposit').position, sample(felint,'1.equal',0)('deposit').position);
@@ -788,7 +793,11 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   const take=sample(mira,'7.take',.86);
   same(take('pick').position,hand(take('miner'),1));
   const drop=sample(mira,'7.take',1.05,2), final=sample(mira,'7.subscribe',.35);
-  for (const tool of ['pick','second']) same(drop(tool).position,final(tool).position);
+  for (const tool of ['pick','second']) {
+    same(drop(tool).position,final(tool).position);
+    same(sample(mira,'7.twoBack',.25)(tool).position,final(tool).position);
+    same(sample(mira,'7.putAway',.25)(tool).position,final(tool).position);
+  }
 });
 
 test('the pumpkin micro-short keeps the theft, teleport and snow-golem reveal legible in 9:16', async () => {

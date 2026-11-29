@@ -38,41 +38,91 @@
   "sfx": [
     {
       "cue": "1.equal",
-      "p": 0.49,
-      "sfx": "creak",
-      "gain": -12
+      "at": 0.12,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Approach the first ledger.",
+      "trim": 4.1
+    },
+    {
+      "cue": "1.equal",
+      "at": 1.03,
+      "sfx": "coins",
+      "gain": -10.8,
+      "why": "Starting stack reaches the first tray."
     },
     {
       "cue": "1.extra",
-      "p": 0.49,
+      "at": 0.54,
       "sfx": "coins",
-      "gain": -11.4
+      "gain": -11.4,
+      "why": "Left hopper load settles."
+    },
+    {
+      "cue": "1.extra",
+      "at": 1.08,
+      "sfx": "coins",
+      "gain": -10.5,
+      "why": "Right hopper load settles."
     },
     {
       "cue": "1.why",
-      "p": 0.49,
-      "sfx": "coin",
-      "gain": -11.4,
-      "trim": 3.7
+      "at": 0.3,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Cross to inspect the two balances."
+    },
+    {
+      "cue": "1.why",
+      "at": 0.63,
+      "sfx": "step_stone",
+      "gain": -11,
+      "why": "Second step across the mint."
+    },
+    {
+      "cue": "1.why",
+      "at": 1.04,
+      "sfx": "step_stone",
+      "gain": -11,
+      "why": "Brake beside the higher result.",
+      "trim": 0.9
     },
     {
       "cue": "1.title",
-      "p": 0.49,
-      "sfx": "pop",
-      "gain": -12
+      "at": 0.57,
+      "sfx": "rustle",
+      "gain": -12,
+      "why": "Felint turns back out of the experiment."
     },
     {
       "cue": "2.deposit",
-      "p": 0.49,
+      "at": 0.48,
+      "sfx": "step_stone",
+      "gain": -11.5,
+      "why": "Step into the second deposit.",
+      "trim": 1.5
+    },
+    {
+      "cue": "2.deposit",
+      "at": 0.77,
+      "sfx": "step_stone",
+      "gain": -11.6,
+      "why": "Plant just outside the tray."
+    },
+    {
+      "cue": "2.deposit",
+      "at": 1.36,
       "sfx": "coins",
-      "gain": -11.4
+      "gain": -10.7,
+      "why": "Second starting stack reaches the tray."
     },
     {
       "cue": "2.same",
-      "p": 0.49,
-      "sfx": "step_wood",
-      "gain": -12,
-      "trim": 1.6
+      "at": 0.46,
+      "sfx": "tick",
+      "gain": -11.1,
+      "why": "The two matching counts settle on screen.",
+      "trim": 3.0
     },
     {
       "cue": "2.rate",
@@ -83,16 +133,25 @@
     },
     {
       "cue": "2.demo",
-      "p": 0.49,
-      "sfx": "pop",
-      "gain": -12,
-      "trim": 2.1
+      "at": 0.22,
+      "sfx": "step_stone",
+      "gain": -11.5,
+      "why": "Sterling crosses with the placard."
+    },
+    {
+      "cue": "2.demo",
+      "at": 1.18,
+      "sfx": "place",
+      "gain": -10.5,
+      "why": "Demo placard seats."
     },
     {
       "cue": "3.first",
-      "p": 0.49,
+      "at": 0.62,
       "sfx": "coins",
-      "gain": -11.4
+      "gain": -10.9,
+      "why": "Both first payments land together.",
+      "trim": 3.1
     },
     {
       "cue": "3.sixteen",
@@ -100,6 +159,12 @@
       "sfx": "coin",
       "gain": -11.4,
       "trim": 2.8
+    },
+    {
+      "cue": "3.eighty",
+      "sfx": "coin",
+      "p": 0.28,
+      "gain": -10.3
     },
     {
       "cue": "3.eighty",
@@ -121,17 +186,17 @@
     },
     {
       "cue": "4.flat",
-      "p": 0.49,
+      "at": 0.62,
       "sfx": "coins",
-      "gain": -11.4,
-      "trim": 2.8
+      "gain": -10.9,
+      "why": "Second identical payout lands."
     },
     {
       "cue": "4.left112",
-      "p": 0.49,
+      "at": 0.62,
       "sfx": "coins",
-      "gain": -11.4,
-      "trim": 1.8
+      "gain": -10.6,
+      "why": "The last fixed-size payout lands."
     },
     {
       "cue": "4.stacks",
@@ -140,23 +205,38 @@
       "gain": -11.4
     },
     {
+      "cue": "4.stacks",
+      "sfx": "coin",
+      "p": 0.73,
+      "gain": -10.3
+    },
+    {
       "cue": "5.now",
       "p": 0.49,
       "sfx": "step_wood",
       "gain": -12,
-      "trim": 2.7
+      "trim": 4.2
+    },
+    {
+      "cue": "5.now",
+      "sfx": "step_wood",
+      "p": 0.69,
+      "gain": -10.3
     },
     {
       "cue": "5.retain",
-      "p": 0.49,
-      "sfx": "coin",
-      "gain": -11.4
+      "at": 1.09,
+      "sfx": "rustle",
+      "gain": -11.3,
+      "why": "Felint draws his empty hand away instead of taking the payment."
     },
     {
       "cue": "5.twenty",
-      "p": 0.49,
+      "at": 0.62,
       "sfx": "coins",
-      "gain": -11.4
+      "gain": -10.6,
+      "why": "The larger payout hits its slot.",
+      "trim": 1.0
     },
     {
       "cue": "5.right100",
@@ -167,9 +247,10 @@
     },
     {
       "cue": "6.twentyfive",
-      "p": 0.49,
+      "at": 0.62,
       "sfx": "coins",
-      "gain": -11.4
+      "gain": -10.1,
+      "why": "The third and largest payout hits the tray."
     },
     {
       "cue": "6.final",
@@ -190,10 +271,26 @@
       "gain": -11.4
     },
     {
+      "cue": "6.earned",
+      "sfx": "coin",
+      "p": 0.72,
+      "gain": -10.3,
+      "trim": 0.8
+    },
+    {
       "cue": "7.withdraw",
-      "p": 0.49,
+      "at": 0.66,
+      "sfx": "coin",
+      "gain": -10.0,
+      "why": "Payment leaves the balance and is held in the hand."
+    },
+    {
+      "cue": "7.withdraw",
+      "at": 1.93,
       "sfx": "coins",
-      "gain": -11.4
+      "gain": -10.6,
+      "why": "Felint puts it down on the outside stand.",
+      "trim": 2.0
     },
     {
       "cue": "7.reset",
@@ -203,120 +300,47 @@
     },
     {
       "cue": "7.same16",
-      "p": 0.49,
+      "at": 0.62,
       "sfx": "coins",
-      "gain": -11.4
+      "gain": -10.7,
+      "why": "The repeated smaller payment lands in its own slot."
     },
     {
       "cue": "7.explain",
-      "p": 0.49,
-      "sfx": "step_wood",
-      "gain": -12
+      "at": 0.33,
+      "sfx": "tick",
+      "gain": -10.2,
+      "why": "Eyeline lands on the stack left outside the account.",
+      "trim": 1.7
     },
     {
       "cue": "8.restore",
-      "p": 0.49,
-      "sfx": "coins",
+      "at": 0.43,
+      "sfx": "step_stone",
       "gain": -11.4,
-      "trim": 2.9
+      "why": "Felint enters with the fresh stack."
+    },
+    {
+      "cue": "8.restore",
+      "at": 1.36,
+      "sfx": "coins",
+      "gain": -10.4,
+      "why": "The reset deposit touches the tray.",
+      "trim": 1.0
     },
     {
       "cue": "8.follow",
-      "p": 0.49,
-      "sfx": "step_wood",
-      "gain": -12,
-      "trim": 3.3
+      "at": 0.55,
+      "sfx": "tick",
+      "gain": -10.6,
+      "why": "Read back both starting balances."
     },
     {
       "cue": "8.loop",
-      "p": 0.49,
-      "sfx": "creak",
-      "gain": -12
-    },
-    {
-      "cue": "1.equal",
-      "p": 0.14,
-      "sfx": "creak",
-      "gain": -12
-    },
-    {
-      "cue": "2.deposit",
-      "p": 0.25,
-      "sfx": "step_wood",
-      "gain": -12,
-      "repeat": 2,
-      "every": 0.28,
-      "trim": 1.7
-    },
-    {
-      "cue": "4.left112",
-      "p": 0.73,
-      "sfx": "coin",
-      "gain": -11.5,
-      "trim": 1.7
-    },
-    {
-      "cue": "6.twentyfive",
-      "p": 0.78,
-      "sfx": "coin",
-      "gain": -11.5
-    },
-    {
-      "cue": "8.follow",
-      "p": 0.72,
-      "sfx": "step_wood",
-      "gain": -12,
-      "trim": 3.3
-    },
-    {
-      "cue": "1.extra",
-      "sfx": "coins",
-      "p": 0.78,
-      "gain": -10.3,
-      "trim": 2.4
-    },
-    {
-      "cue": "2.same",
-      "sfx": "step_wood",
-      "p": 0.22,
-      "gain": -10.3
-    },
-    {
-      "cue": "3.eighty",
-      "sfx": "coin",
-      "p": 0.28,
-      "gain": -10.3
-    },
-    {
-      "cue": "4.stacks",
-      "sfx": "coin",
-      "p": 0.73,
-      "gain": -10.3
-    },
-    {
-      "cue": "5.now",
-      "sfx": "step_wood",
-      "p": 0.69,
-      "gain": -10.3
-    },
-    {
-      "cue": "6.earned",
-      "sfx": "coin",
-      "p": 0.72,
-      "gain": -10.3,
-      "trim": 0.8
-    },
-    {
-      "cue": "7.explain",
-      "sfx": "step_wood",
-      "p": 0.74,
-      "gain": -10.3
-    },
-    {
-      "cue": "8.restore",
-      "sfx": "coin",
-      "p": 0.72,
-      "gain": -10.3
+      "at": 1.24,
+      "sfx": "step_stone",
+      "gain": -12.1,
+      "why": "First step just before the opening joins again."
     }
   ]
 }

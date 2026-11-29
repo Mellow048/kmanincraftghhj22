@@ -5,15 +5,20 @@
   "seconds": 87.6667,
   "built_from": {
     "timing.json": "dafecd927920a4484d3070b3c32c2eef76652087",
-    "sound.json": "a3c3f589fbffaa70c99a8ca5a6280261ab27f438",
+    "sound.json": "aa00d86ef721adff564943bf9e8eb05c3090122a",
     "narration.mp3": "51920ebe2d453cbab2b787f0a02ccfd871215334"
   },
-  "mix_sha1": "a5bd1fbb67203589b12b78eb9741dd240dce6534",
+  "mix_sha1": "74cc57f85d9cf5ff95a1372194859e4b4f2df2d2",
   "music_sections": [
     {
       "from": "1.leave",
       "mood": "town",
       "at": 0.0
+    },
+    {
+      "from": "1.trail",
+      "mood": "town",
+      "at": 2.33
     },
     {
       "from": "2.accuse",
@@ -71,26 +76,18 @@
   ],
   "beds": 4,
   "measured": {
-    "musicUnderVoiceDb": 11.1,
-    "secondsWithoutMusic": 1.5,
+    "musicUnderVoiceDb": 11.2,
+    "secondsWithoutMusic": 1.6,
     "bedsUnderVoiceDb": 32.7,
-    "sfx": 70,
-    "sfxPerMinute": 47.9,
-    "sfxKinds": 11,
-    "longestGapSeconds": 4.4,
-    "longestGapAt": 13.9,
+    "sfx": 69,
+    "sfxPerMinute": 47.2,
+    "sfxKinds": 14,
+    "longestGapSeconds": 4.9,
+    "longestGapAt": 13.4,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 11.1,
-    "voiceOverRestWorstDb": 3.4,
+    "voiceOverRestMedianDb": 11.2,
+    "voiceOverRestWorstDb": 3.7,
     "voiceOverRestWorst": [
-      {
-        "db": 3.4,
-        "t": 1.4,
-        "cue": "1.leave",
-        "sounding": [
-          "clank"
-        ]
-      },
       {
         "db": 3.7,
         "t": 47.0,
@@ -100,15 +97,23 @@
         ]
       },
       {
+        "db": 4.1,
+        "t": 13.7,
+        "cue": "2.accuse",
+        "sounding": [
+          "rustle"
+        ]
+      },
+      {
         "db": 4.4,
         "t": 15.6,
         "cue": "2.hands",
         "sounding": []
       },
       {
-        "db": 4.9,
-        "t": 34.1,
-        "cue": "3.need",
+        "db": 4.8,
+        "t": 27.6,
+        "cue": "3.quit",
         "sounding": [
           "scrape"
         ]
@@ -122,11 +127,11 @@
         ]
       },
       {
-        "db": 4.9,
-        "t": 13.7,
-        "cue": "2.accuse",
+        "db": 5.0,
+        "t": 34.1,
+        "cue": "3.need",
         "sounding": [
-          "pop"
+          "scrape"
         ]
       }
     ],

@@ -1,4 +1,4 @@
-import { Block, PixelText, blendPose, gaitPose, getPose, moveBetween, type StoryShot, type Vec3 } from '../../engine';
+import { Block, PixelText, SolidBox, Vox, blendPose, gaitPose, getPose, moveBetween, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
 import { EliteLead, Felint } from './kit';
 import { aimHand, between, ease, grip, trayKneel } from '../../pilots/directing-proof/blocking';
 import { Account, Emeralds, depositAction, left, right, mintChest, mintLead, mintOpeningShots, receiptSpot, seated } from '../../pilots/directing-proof/felint';
@@ -32,7 +32,7 @@ function mint({ l=first, r=first, showRate=false, children }: {
   </>;
 }
 
-function paymentShot(cue:string, focus:Key, l:readonly number[], r:readonly number[], pulse:number, both=false):StoryShot {
+function paymentShot(cue:string, focus:Key, l:readonly number[], r:readonly number[], pulse:number, both=false, extra?:()=>React.ReactNode):StoryShot {
   const isRight = focus==='right';
   const views = focus==='pair' ? overhead : sideView(isRight?1:-1);
   return { cue, zone:'mint', ...views,
@@ -48,7 +48,7 @@ function paymentShot(cue:string, focus:Key, l:readonly number[], r:readonly numb
       };
       const after=t>=Math.min(landed,dur);
       return mint({l:after&&(both||!isRight)?[...l,pulse]:l,r:after&&(both||isRight)?[...r,pulse]:r,
-        children:!after&&t>=from?<>{moving(isRight,pulse,isRight?r.length:l.length)}{both?moving(true,pulse,r.length):null}</>:null});
+        children:<>{extra?.()}{!after&&t>=from?<>{moving(isRight,pulse,isRight?r.length:l.length)}{both?moving(true,pulse,r.length):null}</>:null}</>});
     }};
 }
 function compareShot(cue:string, focus:Key, l:readonly number[],r:readonly number[], note:string, high=false):StoryShot {
@@ -72,9 +72,18 @@ function withdrawing(t:number) {
   return {pose,hand:grip(withdrawRoot,yaw,pose)};
 }
 
-const loose:Vec3=[1.22,.58,1.22];
+const loose:Vec3=[1.17,.44,1.27];
+const outside:ShotSubject={key:'withdraw-tray',center:[0,.48,0],size:[.40,.165,.36]};
 const receiptReleased = 1.62;
 const withdrawnAt = withdrawing(receiptReleased).hand;
+function returnTray() {
+  return <group key="withdraw-tray" position={[loose[0],0,loose[2]]}>
+    <Vox kind="planks" position={[0,.19,0]} size={[.32,.38,.32]} tint="#946143" />
+    <Block position={[0,.413,0]} size={[.39,.054,.35]} color="#b9824d" />
+    <Block position={[0,.40,.179]} size={[.38,.064,.024]} color="#63534a" />
+    <SolidBox name="withdrawal stand" position={[0,.22,0]} size={[.39,.44,.35]} />
+  </group>;
+}
 function extraReceipts(position:Vec3) { return <group key="withdrawn" position={position} scale={.72}><Emeralds /></group>; }
 
 function crossCheck(cue:string, isRight:boolean, l:readonly number[], r:readonly number[]): StoryShot {
@@ -119,7 +128,7 @@ export const remasteredShots: StoryShot[] = [
   paymentShot('3.first','pair',empty,empty,4,true),
   slotView('3.sixteen',-1,first,first),
   compareShot('3.eighty','pair',first,first,'Drop to the eye line of both balances at 80.'),
-  compareShot('3.equal80','pair',first,first,'Go overhead again to see the same size and location.' ,true),
+  {...compareShot('3.equal80','pair',first,first,'Look crosswise, with both equal first payments aligned in the overhead view.',true),from:[2.44,4.29,3.48],to:[1.94,4.04,3.25],target:[0,.46,.03],fov:58},
   crossCheck('4.start',false,first,first),
   paymentShot('4.flat','left',first,first,4),
   paymentShot('4.left112','left',secondLeft,first,4),
@@ -137,18 +146,18 @@ export const remasteredShots: StoryShot[] = [
   compareShot('6.final','right',leftFull,rightFull,'Show 125 with all three earned stacks in the tray.'),
   compareShot('6.compare','pair',leftFull,rightFull,'Use the same axis to compare 112 and 125.'),
   slotView('6.earned',1,leftFull,rightFull),
-  {cue:'7.withdraw',zone:'mint',...sideView(1),from:[-1.49,3.11,2.61],to:[-1.44,2.85,2.73],target:[.76,.80,.36],fov:59,subjects:[mintChest('right'),mintLead],
+  {cue:'7.withdraw',zone:'mint',...sideView(1),from:[-1.49,3.11,2.61],to:[-1.53,2.94,3.18],target:[.76,.80,.36],targetTo:[.86,.76,.52],fov:61,subjects:[mintChest('right'),mintLead,{...outside,active:[1.61,2.3]}],
     note:'Run the alternate test: Felint physically pulls out the first payment. The count drops from 80 to 64 as the stack clears the tray.',
     stage:(t)=>{const {pose,hand}=withdrawing(t);
       const filmed = t<.66 ? trayMark : t<receiptReleased ? hand : between(withdrawnAt,loose,ease(t,receiptReleased,1.93));
       return <>
         <Felint key="felint" showNameTag={false} position={withdrawRoot} rotationY={yaw} pose={pose} plantFeet breath={0} weightShift={0} lookAt={filmed} />
-        {mint({l:leftFull,r:t<.66?first:empty,children:t<.66?null:extraReceipts(filmed)})}
+        {mint({l:leftFull,r:t<.66?first:empty,children:<>{returnTray()}{t<.66?null:extraReceipts(filmed)}</>})}
       </>;
     }},
-  { ...compareShot('7.reset','right',leftFull,empty,'Show the withdrawn stack beside, not inside, the account.'),stage:()=>mint({l:leftFull,r:empty,children:extraReceipts(loose)}) },
-  paymentShot('7.same16','right',leftFull,empty,4),
-  { ...compareShot('7.explain','right',leftFull,first,'Frame the equal payments, one outside the balance and one inside.'),stage:()=>mint({l:leftFull,r:first,children:extraReceipts(loose)}) },
+  { ...compareShot('7.reset','right',leftFull,empty,'Show the withdrawn stack beside, not inside, the account.'),target:[.91,.66,.50],fov:55,subjects:[mintChest('right'),outside],stage:()=>mint({l:leftFull,r:empty,children:<>{returnTray()}{extraReceipts(loose)}</>}) },
+  {...paymentShot('7.same16','right',leftFull,empty,4,false,()=> <>{returnTray()}{extraReceipts(loose)}</>),target:[.89,.65,.40],fov:55},
+  { ...compareShot('7.explain','right',leftFull,first,'Frame the equal payments, one outside the balance and one inside.'),from:[2.82,3.13,2.23],to:[2.41,3.04,2.29],target:[.78,.55,.39],fov:58,subjects:[mintChest('right'),outside],stage:()=>mint({l:leftFull,r:first,children:<>{returnTray()}{extraReceipts(loose)}</>}) },
   { ...mintOpeningShots[4],cue:'8.restore',from:[-1.57,2.58,4.89],target:[1.09,.88,.70],note:'Set up the original deposit again; the right stack registers on contact.',stage:(t)=>{
       const a=deposit(t);
       return <>
