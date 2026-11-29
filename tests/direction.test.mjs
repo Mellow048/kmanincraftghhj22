@@ -790,3 +790,21 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   const drop=sample(mira,'7.take',1.05,2), final=sample(mira,'7.subscribe',.35);
   for (const tool of ['pick','second']) same(drop(tool).position,final(tool).position);
 });
+
+test('the pumpkin micro-short keeps the theft, teleport and snow-golem reveal legible in 9:16', async () => {
+  const film=await loadFilm(root,'the-enderman-who-stole-my-pumpkin');
+  const checked=directionReport(film,null,null,null,{sampleCameraPose});
+  assert.equal(checked.pictureFrames,450);
+  assert.deepEqual(checked.errors,[]);
+  const scene=film.scenes[0];
+  const k=(cut,t,id)=>scene.sampleStage(cut,t).props.children.find(n=>n?.key===id)?.props;
+  assert.deepEqual(k(0,0,'pumpkin').position,k(0,1,'pumpkin').position,'pumpkin stays on its stand until grabbed');
+  assert.notDeepEqual(k(0,0,'pumpkin').position,k(0,2,'pumpkin').position,'pumpkin leaves on the turn');
+  assert.equal(k(1,1.19,'pumpkin'),undefined);
+  assert.equal(k(1,1.19,'thief'),undefined);
+  assert.ok(k(2,.4,'pumpkin'),'same cargo appears with the thief');
+  const head=k(3,1.05,'pumpkin').position, snow=k(3,1.05,'snow').position;
+  assert.ok(Math.abs(head[0]-snow[0])<.025);
+  assert.ok(Math.abs(head[1]-snow[1]-.92-.25)<.025,'head seats on top of the snow blocks');
+  assert.ok(k(3,2.01,'snow').position[1]>.07,'the completed golem hops on its own');
+});

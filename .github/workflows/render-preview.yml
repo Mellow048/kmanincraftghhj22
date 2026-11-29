@@ -25,7 +25,7 @@ on:
         default: "4"
 
       save_review_copy:
-        description: "Copy the Felint or Mira proof range to this branch for playback when release downloads are unavailable"
+        description: "Copy a supported short proof range to this branch for playback when release downloads are unavailable"
         type: boolean
         default: false
 
@@ -75,7 +75,7 @@ jobs:
           public_args=()
           audio_id=""
           case "$COMPOSITION" in
-            chickens-had-the-keys|compound-interest-explained-using-minecraft|the-player-who-left-a-pickaxe-in-every-chest) audio_id="$COMPOSITION" ;;
+            chickens-had-the-keys|the-enderman-who-stole-my-pumpkin|compound-interest-explained-using-minecraft|the-player-who-left-a-pickaxe-in-every-chest) audio_id="$COMPOSITION" ;;
             felint-opening-proof) audio_id=compound-interest-explained-using-minecraft ;;
             mira-opening-proof) audio_id=the-player-who-left-a-pickaxe-in-every-chest ;;
           esac
@@ -125,10 +125,10 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: |
           case "$COMPOSITION" in
-            felint-opening-proof|mira-opening-proof) review_name="$COMPOSITION" ;;
+            felint-opening-proof|mira-opening-proof|the-enderman-who-stole-my-pumpkin) review_name="$COMPOSITION" ;;
             compound-interest-explained-using-minecraft) review_name="felint-remaster-$FRAMES" ;;
             the-player-who-left-a-pickaxe-in-every-chest) review_name="mira-remaster-$FRAMES" ;;
-            *) echo "Review copies are only enabled for Felint and Mira" >&2; exit 1 ;;
+            *) echo "Review copies are not enabled for this composition" >&2; exit 1 ;;
           esac
           if ! [[ "$FRAMES" =~ ^[0-9]+-[0-9]+$ ]] || [ "$SCALE" != '0.5' ]; then
             echo "A working branch review copy needs a frame range at 0.5 scale" >&2; exit 1
