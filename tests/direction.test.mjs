@@ -793,6 +793,9 @@ test('remastered payoffs keep the visual results continuous across the cuts', as
   const take=sample(mira,'7.take',.86);
   same(take('pick').position,hand(take('miner'),1));
   const drop=sample(mira,'7.take',1.05,2), final=sample(mira,'7.subscribe',.35);
+  const headPosition=tool=>new Vector3(0,.64*.84-.17,0)
+    .applyEuler(new Euler(...final(tool).children.props.rotation)).add(new Vector3(...final(tool).position));
+  assert.ok(headPosition('pick').distanceTo(headPosition('second'))>.46,'returned iron heads read as two separated tools');
   for (const tool of ['pick','second']) {
     same(drop(tool).position,final(tool).position);
     same(sample(mira,'7.twoBack',.25)(tool).position,final(tool).position);

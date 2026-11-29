@@ -45,12 +45,15 @@ export const guide:StoryShot = {
 };
 
 const station:Vec3=[0,.026,0];
-const single:Vec3=[.19,.432,.30];
-const second:Vec3=[.20,.432,.025];
+// Opposite ends and separate lanes: a pair of white heads shouldn't read as one.
+const single:Vec3=[.165,.432,.193];
+const second:Vec3=[-.165,.432,-.193];
 const runner:Vec3=[.80,0,.56];
-const flat:Vec3=[-Math.PI/2,0,1.10];
+const flat:Vec3=[-Math.PI/2,0,0];
+const flatSecond:Vec3=[-Math.PI/2,0,-Math.PI];
 const upright:Vec3=[.12,-.28,-.34];
 const startCam={from:[2.03,2.28,4.86] as Vec3,to:[1.96,2.15,4.57] as Vec3,target:[.53,.92,.36] as Vec3,fov:53};
+const visiblePair:ShotSubject[]=[tray,{...held,center:[0,.03,-.115],size:[.46,.18,.58]},{key:'second',center:[0,.03,.115],size:[.46,.18,.58]}];
 const insertCam={from:[1.18,2.81,2.64] as Vec3,to:[.86,2.54,2.51] as Vec3,target:[.04,.53,.04] as Vec3,fov:52};
 function Station() {return <>
   <group key="chest" position={station}>
@@ -83,7 +86,7 @@ function returns(t:number) {
 function arrivalTool(t:number,release:number,side:1|-1,to:Vec3,keyName:string) {
   const mark=returns(Math.min(t,release));
   const k=ease(t,release,release+.23);
-  return Tool({at:between(grip(mark.pos,-1.93,mark.pose,side),to,k),angle:between(upright,flat,k),keyName});
+  return Tool({at:between(grip(mark.pos,-1.93,mark.pose,side),to,k),angle:between(upright,side===1?flat:flatSecond,k),keyName});
 }
 const finaleTakes:StoryShot[] = [
   {cue:'7.race',zone:'trail',look:'overworld-day',...startCam,from:[.38,2.66,8.45],to:[.19,2.23,6.36],target:[.41,.86,1.94],targetTo:[-.02,.82,.99],fov:60,
@@ -121,8 +124,8 @@ const finaleTakes:StoryShot[] = [
       const p=returns(t+.39);
       return <>{Station()}{Runner({position:p.pos,pose:p.pose})}{arrivalTool(t+.39,.76,1,single,'pick')}{arrivalTool(t+.39,.98,-1,second,'second')}</>;
     }},
-  {cue:'7.subscribe',zone:'trail',look:'overworld-day',...insertCam,subjects:[tray,{...held,center:[0,.03,0],size:[.53,.18,.54]}],stillReason:'camera-reveal',
-    note:'Repeat the one-pick composition with two tools now resting inside. The before/after survives on mute.',stage:()=> <>{Station()}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flat,keyName:'second'})}</>},
+  {cue:'7.subscribe',zone:'trail',look:'overworld-day',...insertCam,subjects:visiblePair,stillReason:'camera-reveal',
+    note:'Repeat the one-pick composition with two tools now resting inside. The before/after survives on mute.',stage:()=> <>{Station()}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flatSecond,keyName:'second'})}</>},
 ];
 export const payoffRetakes = new Map<string,StoryShot[]>(finaleTakes.map(s=>s.cue).map(cue=>[cue,finaleTakes.filter(s=>s.cue===cue)]));
 payoffRetakes.set(guide.cue,[guide]);
@@ -197,7 +200,7 @@ payoffRetakes.set('7.putAway',[{
   subjects:[lead('finn'),tray],note:'Match back to the stocked TAKE ONE chest. Finn smiles at the two real tools and walks on instead of pulling the drawing back out.',stage:t=>{
     const w=moveBetween([-.72,0,.91],[-1.11,0,1.12],t,.56,1.84);
     const turn=ease(t,.24,.56);
-    return <>{Station()}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flat,keyName:'second'})}
+    return <>{Station()}{Tool({at:single,angle:flat})}{Tool({at:second,angle:flatSecond,keyName:'second'})}
       <ServerPlayer key="finn" role="friendC" shirtColor="#e6ac54" position={w.position} rotationY={2.62+(w.rotationY+Math.PI*2-2.62)*turn} pose={travelPose(w,t,.56,1.84)} plantFeet breath={0} weightShift={0} lookAt={t<.62?single:[-2.68,1.34,2.03]} face="smile" />
     </>;
   },

@@ -38,3 +38,8 @@ I decoded 300 / 370 Felint frames and 300 / 406 Mira frames and inspected action
 ### Follow-up production pass
 
 The removed emeralds now sit on a physical outside stand and remain in the same position through the alternate payout. The Mira end sequence uses the daylight look outside and the roofed set for the mining insert. The Foley was rebuilt against the new action times: start-stack and hopper landings, the held withdrawal, Mira's latch and iron-on-wood landing, and the separate mining hit and two returned tools. The original narration and music tracks are retained. Measured phone-band music is about 12 dB below the Explainer voice and 11 dB below ServerLore, at −14.8 LUFS and about −2.2 dBTP for both finished mixes. These are mix measurements, not a real-time listening sign-off.
+
+### Follow-up from the exported action frames
+
+- `46249428185` (Felint opening at `5d83629`): 300 frames decoded, with stereo AAC. The first deposit and the move from `112` to `125` can be followed in the picture now. The whole first 2.5 seconds still favors the left tray; the wider cut is what establishes the pair. This clip precedes the new Foley.
+- `46249432177` (Mira finale at `5d83629`): all 406 frames decoded, with stereo AAC. At F2423 and F2435 the higher camera shows the two separate drop actions and preserves the TAKE ONE chest. But at F2440 and in the closing insert the white iron heads visually touch, wasting the proof that there are two. Rotate the second pick to face the other end of the same tray, with separate lanes. The mining insert in that intermediate MP4 also still shows the exterior; verify the roofed-set revision in the next picture.
