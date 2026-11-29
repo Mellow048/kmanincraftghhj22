@@ -1,7 +1,7 @@
 import { cutPerformance } from '../../engine/action-clock';
-import { Block, PixelText, SolidBox, blendPose, gaitPose, getPose, moveBetween, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
+import { Block, PixelText, SolidBox, Vox, blendPose, gaitPose, getPose, moveBetween, type ShotSubject, type StoryShot, type Vec3 } from '../../engine';
 import { Pickaxe } from '../../../Topics/Explainer';
-import { CraftingStation, ServerPlayer } from './kit';
+import { ServerPlayer } from './kit';
 import { LoadChest, aimHand, between, ease, grip, lidGrip, trayKneel } from '../../pilots/directing-proof/blocking';
 import { miraOpeningShots } from '../../pilots/directing-proof/mira';
 
@@ -296,15 +296,20 @@ function install(t:number) {
   const walk=moveBetween([.49,0,1.34],installMark,t,-.06,.42);
   const yaw=walk.moving?walk.rotationY:-2.89;
   const base=blendPose(travelPose(walk,t,-.06,.42),trayKneel(),crouch*.77);
-  const left=aimHand(walk.position,yaw,base,-1,t<1.08?sign:[.35,y+.55,.36],t<1.08?reach:1-ease(t,1.85,2.14));
-  const pose=aimHand(walk.position,yaw,left,1,[-.35,y+.55,.36],t<1.08?0:1-ease(t,1.85,2.14));
+  const left=aimHand(walk.position,yaw,base,-1,t<1.08?sign:[.37,y+.65,.46],t<1.08?reach:1-ease(t,1.85,2.14));
+  const pose=aimHand(walk.position,yaw,left,1,[-.37,y+.65,.46],t<1.08?0:1-ease(t,1.85,2.14));
   return <>
     <ServerPlayer key="owner" role="owner" shirtColor="#4156ad" position={walk.position} rotationY={yaw} pose={pose} animation={walk.moving?'walk':'idle'} animDistance={walk.animDistance}
       plantFeet breath={0} weightShift={0} lookAt={t<1.08?sign:[0,.86,.06]} />
     <group key="board" position={sign} rotation={[-1.48*ease(t,.65,1.01),0,.30*ease(t,.25,.76)]}>
       <Block size={[.91,.27,.08]} color="#684723" /><PixelText position={[0,0,.047]} maxWidth={.83} height={.13} text="STAFF ONLY" />
     </group>
-    {t>=1.08&&<group key="bench" position={bench}><CraftingStation /></group>}
+    {t>=1.08&&<group key="bench" position={bench}>
+      <Vox kind="log" position={[0,.37,0]} size={[.90,.74,.81]} />
+      <Vox kind="planks" position={[0,.79,0]} size={[.99,.14,.86]} />
+      {[-.30,-.10,.10,.30].map(k=><Block key={k} position={[k,.864,0]} size={[.012,.008,.60]} color="#6b4423" />)}
+      {[-.30,-.10,.10,.30].map(k=><Block key={k} position={[0,.864,k]} size={[.60,.008,.012]} color="#6b4423" />)}
+    </group>}
   </>;
 }
 export const placeBench:Omit<StoryShot,'from'|'to'|'target'|'note'>={cue:'6.bench',zone:'trail',look:'overworld-golden',fov:58,
