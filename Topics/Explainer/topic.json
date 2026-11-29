@@ -30,10 +30,10 @@
   "castRule": {
     "distinctChannel": true,
     "leads": [
-      "CitizenLead (Miles - struggling/mistake-maker)",
+      "Felint (struggling/mistake-maker)",
       "EliteLead (Sterling - rich/perfect/authority)"
     ],
-    "note": "Explainer runs on a separate channel from InThisTown. Always use CitizenLead + EliteLead (+ Official/ExplainerCrowd), never InThisTown Hero or Villager clones."
+    "note": "Explainer runs on a separate channel from InThisTown. Always use Felint + EliteLead (+ Official/ExplainerCrowd), never InThisTown Hero or Villager clones."
   },
   "camera": {
     "builder": "storyScene",

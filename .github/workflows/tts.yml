@@ -19,6 +19,22 @@ on:
         required: false
         default: "0.42"
 
+      wpm:
+        description: "Target narration pace (words per minute)"
+        required: false
+        default: "255"
+      save_to_branch:
+        description: "Save the measured word clock and audio masters to this non-default branch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tts-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   tts:
     runs-on: ubuntu-latest
@@ -44,7 +60,8 @@ jobs:
         env:
           COMPOSITION: ${{ inputs.composition }}
           GAP: ${{ inputs.gap }}
-        run: python3 scripts/narration.py build "$COMPOSITION" --require-alignment --gap "$GAP"
+          WPM: ${{ inputs.wpm }}
+        run: python3 scripts/narration.py build "$COMPOSITION" --require-alignment --gap "$GAP" --wpm "$WPM"
 
       - name: Build mixed audio track
         env:
@@ -56,7 +73,26 @@ jobs:
             echo "No sound.json yet; skipping mix.mp3 build"
           fi
 
+      - name: Save production audio to this branch
+        if: inputs.save_to_branch && github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          [[ "$COMPOSITION" =~ ^[a-z0-9][a-z0-9-]*$ ]]
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "src/videos/$COMPOSITION/timing.json" "public/audio/$COMPOSITION/narration.mp3"
+          if [ -f "public/audio/$COMPOSITION/mix.mp3" ]; then
+            git add "src/videos/$COMPOSITION/sound.lock.json" "public/audio/$COMPOSITION/mix.mp3"
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Build aligned narration and audio for $COMPOSITION"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+
       - name: Upload generated audio and timing
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: tts-${{ inputs.composition }}

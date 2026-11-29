@@ -83,3 +83,7 @@
   python3 scripts/sound.py draft <film>
   python3 scripts/sound.py build <film>
   ```
+
+### 2026-11-29 update: bring the music forward
+
+The owner said the score was hard to hear in Shorts even at full volume. For new cuts use the supplied tracks, but start near `music.gain: -10.9` with light ducking and **measure about 11–14 dB under the voice**. Check the opening and track changes in the encoded mix in mono. If any words are covered, tune the affected section instead of turning the whole score back down. Keep approved mixes unchanged.

@@ -1,0 +1,258 @@
+{
+  "music": {
+    "track": "Topics/Explainer/explainer_bgm_loop.wav",
+    "gain": -11.2,
+    "duck": 1.0,
+    "sections": [
+      {
+        "from": "1.equal",
+        "mood": "curious",
+        "why": "Bright score from frame zero."
+      },
+      {
+        "from": "2.deposit",
+        "mood": "explain",
+        "why": "Learn the test controls."
+      },
+      {
+        "from": "5.now",
+        "mood": "wonder",
+        "gain": 0.2,
+        "why": "The right balance starts pulling away."
+      },
+      {
+        "from": "7.withdraw",
+        "mood": "explain",
+        "why": "Retest and reset without dropping the bed."
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.equal",
+      "to": "8.loop",
+      "bed": "room",
+      "gain": -32
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.equal",
+      "p": 0.49,
+      "sfx": "creak",
+      "gain": -12
+    },
+    {
+      "cue": "1.extra",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "1.why",
+      "p": 0.49,
+      "sfx": "coin",
+      "gain": -11.4
+    },
+    {
+      "cue": "1.title",
+      "p": 0.49,
+      "sfx": "pop",
+      "gain": -12
+    },
+    {
+      "cue": "2.deposit",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "2.same",
+      "p": 0.49,
+      "sfx": "step_wood",
+      "gain": -12
+    },
+    {
+      "cue": "2.rate",
+      "p": 0.49,
+      "sfx": "tick",
+      "gain": -12
+    },
+    {
+      "cue": "2.demo",
+      "p": 0.49,
+      "sfx": "pop",
+      "gain": -12
+    },
+    {
+      "cue": "3.first",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "3.sixteen",
+      "p": 0.49,
+      "sfx": "coin",
+      "gain": -11.4
+    },
+    {
+      "cue": "3.eighty",
+      "p": 0.49,
+      "sfx": "ding",
+      "gain": -12
+    },
+    {
+      "cue": "3.equal80",
+      "p": 0.49,
+      "sfx": "tick",
+      "gain": -12
+    },
+    {
+      "cue": "4.start",
+      "p": 0.49,
+      "sfx": "step_wood",
+      "gain": -12
+    },
+    {
+      "cue": "4.flat",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "4.left112",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "4.stacks",
+      "p": 0.49,
+      "sfx": "coin",
+      "gain": -11.4
+    },
+    {
+      "cue": "5.now",
+      "p": 0.49,
+      "sfx": "step_wood",
+      "gain": -12
+    },
+    {
+      "cue": "5.retain",
+      "p": 0.49,
+      "sfx": "coin",
+      "gain": -11.4
+    },
+    {
+      "cue": "5.twenty",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "5.right100",
+      "p": 0.49,
+      "sfx": "ding",
+      "gain": -12
+    },
+    {
+      "cue": "6.twentyfive",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "6.final",
+      "p": 0.49,
+      "sfx": "ding",
+      "gain": -12
+    },
+    {
+      "cue": "6.compare",
+      "p": 0.49,
+      "sfx": "tick",
+      "gain": -12
+    },
+    {
+      "cue": "6.earned",
+      "p": 0.49,
+      "sfx": "coin",
+      "gain": -11.4
+    },
+    {
+      "cue": "7.withdraw",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "7.reset",
+      "p": 0.49,
+      "sfx": "tick",
+      "gain": -12
+    },
+    {
+      "cue": "7.same16",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "7.explain",
+      "p": 0.49,
+      "sfx": "step_wood",
+      "gain": -12
+    },
+    {
+      "cue": "8.restore",
+      "p": 0.49,
+      "sfx": "coins",
+      "gain": -11.4
+    },
+    {
+      "cue": "8.follow",
+      "p": 0.49,
+      "sfx": "step_wood",
+      "gain": -12
+    },
+    {
+      "cue": "8.loop",
+      "p": 0.49,
+      "sfx": "creak",
+      "gain": -12
+    },
+    {
+      "cue": "1.equal",
+      "p": 0.14,
+      "sfx": "creak",
+      "gain": -12
+    },
+    {
+      "cue": "2.deposit",
+      "p": 0.25,
+      "sfx": "step_wood",
+      "gain": -12,
+      "repeat": 2,
+      "every": 0.28
+    },
+    {
+      "cue": "4.left112",
+      "p": 0.73,
+      "sfx": "coin",
+      "gain": -11.5
+    },
+    {
+      "cue": "6.twentyfive",
+      "p": 0.78,
+      "sfx": "coin",
+      "gain": -11.5
+    },
+    {
+      "cue": "8.follow",
+      "p": 0.72,
+      "sfx": "step_wood",
+      "gain": -12
+    }
+  ]
+}

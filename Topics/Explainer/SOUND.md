@@ -54,3 +54,7 @@ python3 scripts/sound.py check <film>    # checks levels without rebuilding
 - `python3 scripts/sound.py build <film>` prints **OK by the numbers**.
 - Confirm `music` in the mix report reads **`~9–21 dB` under the voice** so `explainer_bgm_loop.wav` supports without ever drowning a syllable.
 - Remind the owner that sound was measured mathematically, not listened to.
+
+### 2026-11-29 update: music needs to survive phone playback
+
+The owner said the background score was hard to hear in Shorts even at full volume. Start new mixes near the audible end of the allowed range (try `music.gain: -11.2` and `duck: 1.0`). Aim to **measure about 11–14 dB under the voice**, rather than just passing near 21 dB. Check the final encoded mix in mono; keep the clarity and peak gates. Do not remaster approved uploads for this change.

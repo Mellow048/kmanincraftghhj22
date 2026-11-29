@@ -1,0 +1,348 @@
+{
+  "music": {
+    "track": "Topics/ServerLore/up_happy.m4a",
+    "trackFrom": 2.0,
+    "gain": -10.9,
+    "duck": 1.0,
+    "sections": [
+      {
+        "from": "1.leave",
+        "mood": "town",
+        "why": "Score is immediately audible."
+      },
+      {
+        "from": "2.accuse",
+        "mood": "curious",
+        "gain": -0.3,
+        "why": "Keep the melody through the accusation."
+      },
+      {
+        "from": "3.brother",
+        "mood": "sad",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "trackFrom": 0.6,
+        "why": "Cut to the quiet bedroom and the drawing."
+      },
+      {
+        "from": "5.empty",
+        "mood": "tense",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "why": "The trail is empty in the dark."
+      },
+      {
+        "from": "6.owner",
+        "mood": "hope",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.0,
+        "why": "Return to a clear statement of the main tune."
+      },
+      {
+        "from": "7.race",
+        "mood": "town",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "gain": 0.3,
+        "why": "Keep the tune through the callback."
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.leave",
+      "to": "2.staff",
+      "bed": "village",
+      "gain": -33
+    },
+    {
+      "from": "3.brother",
+      "to": "4.promise",
+      "bed": "room",
+      "gain": -34
+    },
+    {
+      "from": "5.empty",
+      "to": "5.guide",
+      "bed": "cave",
+      "gain": -32
+    },
+    {
+      "from": "6.owner",
+      "to": "7.subscribe",
+      "bed": "village",
+      "gain": -32
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.leave",
+      "p": 0.49,
+      "sfx": "clank",
+      "gain": -11.5
+    },
+    {
+      "cue": "1.trail",
+      "p": 0.49,
+      "sfx": "step_grass",
+      "gain": -12
+    },
+    {
+      "cue": "1.last",
+      "p": 0.49,
+      "sfx": "step_grass",
+      "gain": -12
+    },
+    {
+      "cue": "1.question",
+      "p": 0.49,
+      "sfx": "creak",
+      "gain": -11.5
+    },
+    {
+      "cue": "2.shortage",
+      "p": 0.49,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
+      "cue": "2.accuse",
+      "p": 0.49,
+      "sfx": "pop",
+      "gain": -12
+    },
+    {
+      "cue": "2.hands",
+      "p": 0.49,
+      "sfx": "paper",
+      "gain": -12
+    },
+    {
+      "cue": "2.two",
+      "p": 0.49,
+      "sfx": "creak",
+      "gain": -11.5
+    },
+    {
+      "cue": "2.staff",
+      "p": 0.49,
+      "sfx": "clank",
+      "gain": -11.5
+    },
+    {
+      "cue": "3.brother",
+      "p": 0.49,
+      "sfx": "step_wood",
+      "gain": -12
+    },
+    {
+      "cue": "3.quit",
+      "p": 0.49,
+      "sfx": "scrape",
+      "gain": -12
+    },
+    {
+      "cue": "3.lost",
+      "p": 0.49,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
+      "cue": "3.need",
+      "p": 0.49,
+      "sfx": "scrape",
+      "gain": -12
+    },
+    {
+      "cue": "4.desk",
+      "p": 0.49,
+      "sfx": "paper",
+      "gain": -12
+    },
+    {
+      "cue": "4.drawing",
+      "p": 0.49,
+      "sfx": "paper",
+      "gain": -12
+    },
+    {
+      "cue": "4.stranger",
+      "p": 0.49,
+      "sfx": "clank",
+      "gain": -11.5
+    },
+    {
+      "cue": "4.promise",
+      "p": 0.49,
+      "sfx": "paper",
+      "gain": -12
+    },
+    {
+      "cue": "5.empty",
+      "p": 0.49,
+      "sfx": "creak",
+      "gain": -11.5
+    },
+    {
+      "cue": "5.notice",
+      "p": 0.49,
+      "sfx": "scrape",
+      "gain": -12
+    },
+    {
+      "cue": "5.broke",
+      "p": 0.49,
+      "sfx": "pop",
+      "gain": -12
+    },
+    {
+      "cue": "5.spare",
+      "p": 0.49,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
+      "cue": "5.guide",
+      "p": 0.49,
+      "sfx": "clank",
+      "gain": -11.5
+    },
+    {
+      "cue": "6.owner",
+      "p": 0.49,
+      "sfx": "step_grass",
+      "gain": -12
+    },
+    {
+      "cue": "6.bench",
+      "p": 0.49,
+      "sfx": "place",
+      "gain": -11.5
+    },
+    {
+      "cue": "6.iron",
+      "p": 0.49,
+      "sfx": "clank",
+      "gain": -11.5
+    },
+    {
+      "cue": "6.lights",
+      "p": 0.49,
+      "sfx": "place",
+      "gain": -11.5
+    },
+    {
+      "cue": "6.sign",
+      "p": 0.49,
+      "sfx": "place",
+      "gain": -11.5
+    },
+    {
+      "cue": "6.share",
+      "p": 0.49,
+      "sfx": "creak",
+      "gain": -11.5
+    },
+    {
+      "cue": "7.login",
+      "p": 0.49,
+      "sfx": "tick",
+      "gain": -12
+    },
+    {
+      "cue": "7.race",
+      "p": 0.49,
+      "sfx": "step_grass",
+      "gain": -12
+    },
+    {
+      "cue": "7.one",
+      "p": 0.49,
+      "sfx": "creak",
+      "gain": -11.5
+    },
+    {
+      "cue": "7.take",
+      "p": 0.49,
+      "sfx": "clank",
+      "gain": -11.5
+    },
+    {
+      "cue": "7.twoBack",
+      "p": 0.49,
+      "sfx": "paper",
+      "gain": -12
+    },
+    {
+      "cue": "7.putAway",
+      "p": 0.49,
+      "sfx": "step_grass",
+      "gain": -12
+    },
+    {
+      "cue": "7.subscribe",
+      "p": 0.49,
+      "sfx": "chime",
+      "gain": -12
+    },
+    {
+      "cue": "1.leave",
+      "p": 0.08,
+      "sfx": "creak",
+      "gain": -11.5
+    },
+    {
+      "cue": "1.last",
+      "p": 0.7,
+      "sfx": "step_grass",
+      "gain": -12
+    },
+    {
+      "cue": "1.trail",
+      "p": 0.75,
+      "sfx": "step_grass",
+      "gain": -12
+    },
+    {
+      "cue": "2.shortage",
+      "p": 0.76,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
+      "cue": "3.lost",
+      "p": 0.77,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
+      "cue": "5.spare",
+      "p": 0.77,
+      "sfx": "step_stone",
+      "gain": -12
+    },
+    {
+      "cue": "5.guide",
+      "p": 0.8,
+      "sfx": "step_stone",
+      "gain": -12,
+      "repeat": 2,
+      "every": 0.19
+    },
+    {
+      "cue": "6.owner",
+      "p": 0.7,
+      "sfx": "pop",
+      "gain": -12
+    },
+    {
+      "cue": "7.race",
+      "p": 0.77,
+      "sfx": "step_grass",
+      "gain": -11.8
+    },
+    {
+      "cue": "7.take",
+      "p": 0.8,
+      "sfx": "clank",
+      "gain": -11.5
+    }
+  ]
+}
