@@ -130,8 +130,15 @@ jobs:
             the-player-who-left-a-pickaxe-in-every-chest) review_name="mira-remaster-$FRAMES" ;;
             *) echo "Review copies are not enabled for this composition" >&2; exit 1 ;;
           esac
-          if ! [[ "$FRAMES" =~ ^[0-9]+-[0-9]+$ ]] || [ "$SCALE" != '0.5' ]; then
-            echo "A working branch review copy needs a frame range at 0.5 scale" >&2; exit 1
+          cap=10485760
+          if [ "$COMPOSITION" = 'the-enderman-who-stole-my-pumpkin' ] && [ "$FRAMES" = '0-449' ] && [ "$SCALE" = '1' ]; then
+            review_name="$review_name-1080p"
+            cap=18874368
+          elif [ "$SCALE" != '0.5' ]; then
+            echo "A working branch proof copy needs 0.5 scale" >&2; exit 1
+          fi
+          if ! [[ "$FRAMES" =~ ^[0-9]+-[0-9]+$ ]]; then
+            echo "A working branch review copy needs a frame range" >&2; exit 1
           fi
           start="${FRAMES%-*}"
           end="${FRAMES#*-}"
@@ -139,8 +146,8 @@ jobs:
             echo "Review copies are capped at 450 frames" >&2; exit 1
           fi
           preview="out/$COMPOSITION-preview.mp4"
-          if [ "$(stat -c %s "$preview")" -gt 10485760 ]; then
-            echo "Preview is larger than the 10 MiB review-copy cap" >&2; exit 1
+          if [ "$(stat -c %s "$preview")" -gt "$cap" ]; then
+            echo "Export is larger than the review-copy cap" >&2; exit 1
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -10,6 +10,11 @@ A separate 15-second, dialogue-free Minecraft short. It does not replace the bri
 | 8.20–11.07 | The pumpkin seats on the stack before its face lights up and the snow golem moves on its own. |
 | 11.07–15.00 | The player walks closer and raises a hand; the golem returns the wave. |
 
-The mix is original synthesized percussion, Foley and pitched notes; no narration, existing show audio or music samples. To regenerate, run `python src/pilots/the-enderman-who-stole-my-pumpkin/score.py <scratch.wav>` with NumPy, then encode it with FFmpeg's libmp3lame at 192 kb/s to `public/audio/the-enderman-who-stole-my-pumpkin/mix.mp3`.
+The mix is original synthesized percussion, Foley and pitched notes; no narration, existing show audio or music samples. To regenerate, run `python src/pilots/the-enderman-who-stole-my-pumpkin/score.py <scratch.wav>` with NumPy, then run `ffmpeg -i <scratch.wav> -af 'acompressor=threshold=0.146:ratio=2.3:attack=3:release=85:makeup=1.36,volume=1.19,alimiter=limit=0.80:attack=3:release=50:level=0:latency=1' -codec:a libmp3lame -b:a 192k public/audio/the-enderman-who-stole-my-pumpkin/mix.mp3`. The mastered stem measures −18.0 LUFS integrated and −2.9 dBTP before video encoding.
 
 Run `npm run rehearse -- the-enderman-who-stole-my-pumpkin --draft` for the 450-frame framing check. The direction test checks the stationary stand, disappearance, held reappearance, head seating and the independent hop. Render on GitHub, not locally. Run 46247342100 is the first phone-size proof; neither cleanliness of the source check nor a successful workflow alone qualifies it for upload.
+
+
+## First MP4 review
+
+GitHub run `46247342100` published a [540×960 proof](https://github.com/Mellow048/kmanincraftghhj22/releases/download/preview-the-enderman-who-stole-my-pumpkin-16/the-enderman-who-stole-my-pumpkin-preview.mp4). All 450 picture frames decoded. I checked the grab (F26–53), departure / return (F120–214), set-down and independent movement (F249–307), and final wave (about F413) in the MP4. The theft and golem reveal are visible. The sun disc washes out the Enderman's head and purple sparks during the return, and both hands are small in the opening wide. The final 1080×1920 pass cuts to wrist height at F27 and uses a cooler look, less exposure and bloom, and no simulated shafts. Check those two areas again in the actual 1080p file.

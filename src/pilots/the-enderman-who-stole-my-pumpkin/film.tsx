@@ -1,6 +1,6 @@
 import { Block, ContactShadow, Dust, LightPool, MinecraftAvatar, SolidBox, Torch, Tree, Vox, Zone, blendPose, defineFilm, gaitPose, getPose, moveBetween, storyScene, type ShotSubject, type StoryShot, type Timing, type Vec3 } from '../../engine';
 import { Enderman } from '../../../Topics/InThisTown';
-import { between, ease } from '../directing-proof/blocking';
+import { aimHand, between, ease } from '../directing-proof/blocking';
 import { PX } from '../../engine/footing';
 
 const id='the-enderman-who-stole-my-pumpkin';
@@ -99,9 +99,11 @@ function yard(t:number) {
   const fruitPos=t<grab?stand:between(stand,gripMark(step.position,yaw,step.animDistance),ease(t,grab,grab+.16));
   const flee=moveBetween(openingKid,[-1.20,0,1.07],t,1.14,1.96);
   const childTurn=ease(t,2.18,3.19);
-  const childPose=blendPose(flee.moving?gaitPose('walk',flee.animDistance):getPose('idle',0),getPose('scared',0),.78*ease(t,.47,.91)*(1-ease(t,1.29,1.92)));
+  const childYaw=1.55-1.26*childTurn;
+  const posture=blendPose(flee.moving?gaitPose('walk',flee.animDistance):getPose('idle',0),getPose('scared',0),.78*ease(t,.47,.91)*(1-ease(t,1.29,1.92)));
+  const childPose=aimHand(flee.position,childYaw,posture,1,[.04,1.27,.63],.87*ease(t,2.32,3.23)*(1-ease(t,4.23,4.89)));
   return <>
-    <MinecraftAvatar key="kid" position={flee.position} rotationY={1.55-1.26*childTurn} pose={childPose} plantFeet breath={0} weightShift={0}
+    <MinecraftAvatar key="kid" position={flee.position} rotationY={childYaw} pose={childPose} plantFeet breath={0} weightShift={0}
       colors={{torso:"#d86e49",arms:"#b96047",legs:"#364460"}} shoes="#f3d9aa" lookAt={t<vanish?fruitPos:step.position} face={t<.41?'calm':'wow'} />
     {t<vanish&&<Enderman key="thief" position={step.position} rotationY={yaw} walk={step.animDistance} carry={carry} scarf="#806bb5" lookAt={t<2.0?fruitPos:[0,1.35,3]} />}
     {t<vanish&&Pumpkin({pos:fruitPos,yaw:.28-.70*pivot})}
@@ -146,6 +148,8 @@ const clock:Timing={fps:30,duration:15,words:[],cues:cueMarks.map(([id,start,end
 const shot:StoryShot[]=[
   {cue:'take',zone:'yard',from:[-.50,2.32,7.38],to:[-.37,2.22,6.96],target:[.37,1.36,.29],targetTo:[-.11,1.38,.27],fov:58,
     subjects:[tall,pupil,fruit], note:'Start with the pumpkin face on its stand. The Enderman is already striding into its light; the player recoils as the block leaves the stand.',stage:yard},
+  {cue:'take',cut:.88,zone:'yard',from:[-.61,1.63,3.57],to:[.13,1.72,3.24],target:[.15,1.11,.07],targetTo:[.50,1.21,.30],fov:50,
+    subjects:[fruit],note:'At wrist height, track the pumpkin off the wood. Keep the reaching hands, stem and empty stand in the same frame.',stage:t=>yard(t+.88)},
   {cue:'gone',zone:'yard',from:[.53,2.41,7.23],to:[.38,2.06,6.55],target:[-.12,1.38,.36],targetTo:[-.07,1.24,.58],fov:58,
     subjects:[{...tall,active:[0,1.07]},{...fruit,active:[0,1.07]},pupil],note:'Reverse onto the held pumpkin and purple eyes. On the portal puff both vanish; drift to the player looking at the empty pedestal.',stage:t=>yard(t+3.13)},
   {cue:'appear',zone:'snowbank',from:[1.85,2.31,6.16],to:[1.57,2.15,5.52],target:[.90,1.44,.02],targetTo:[.66,1.35,.07],fov:57,
@@ -156,4 +160,4 @@ const shot:StoryShot[]=[
     subjects:[tall,pupil,fruit,buddy],note:'The player steps back into frame and sees what the theft was for. Golem and player wave across a small gap; hold on all three, not a title card.',stage:t=>snowStage(t+11.07)},
 ];
 const scene=storyScene(clock,{id:'winter-yard',title:'Stolen pumpkin, new friend',shots:shot});
-export const film=defineFilm({id,title:'The Enderman Who Stole My Pumpkin',pictureCheck:true,World,scenes:[scene],look:'overworld-golden',post:{shaders:'warm-sunset'},audio:{src:`audio/${id}/mix.mp3`}});
+export const film=defineFilm({id,title:'The Enderman Who Stole My Pumpkin',pictureCheck:true,World,scenes:[scene],look:'overworld-day',post:{exposure:.88,shaders:{preset:'lantern-story',bloom:.24,threshold:1.36,diffusion:.043,veil:.008,shafts:0,warmth:.41}},audio:{src:`audio/${id}/mix.mp3`}});
