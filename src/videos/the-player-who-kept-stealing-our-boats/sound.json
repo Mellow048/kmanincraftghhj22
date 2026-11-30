@@ -96,54 +96,30 @@
     },
     {
       "cue": "1.02",
-      "p": 0.3,
+      "p": 0.212,
       "sfx": "splash",
-      "gain": -8.5,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "gain": -9.5,
+      "why": "Opening moored hull settles.",
+      "trim": 1.0
     },
     {
       "cue": "1.02",
-      "p": 0.39,
+      "p": 0.3946,
       "sfx": "splash",
-      "gain": -8.0,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "gain": -6,
+      "why": "Rowan thrusts the final boat off the pier.",
+      "trim": 1.0
     },
     {
       "cue": "1.02",
-      "p": 0.48,
-      "sfx": "splash",
-      "gain": -10,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
-    },
-    {
-      "cue": "1.03",
-      "p": 0.38,
-      "sfx": "step_wood",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "1.03",
-      "p": 0.71,
-      "sfx": "step_wood",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
-    },
-    {
-      "cue": "1.04",
-      "p": 0.14,
+      "p": 0.7337,
       "sfx": "step_wood",
       "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
+      "why": "Alex plants at the empty slip after sunrise.",
+      "trim": 1.0
     },
     {
-      "cue": "1.04",
+      "cue": "1.03",
       "p": 0.38,
       "sfx": "step_wood",
       "gain": -9.6,
@@ -151,12 +127,36 @@
       "trim": 1.2
     },
     {
-      "cue": "1.04",
+      "cue": "1.03",
       "p": 0.71,
       "sfx": "step_wood",
       "gain": -12.3,
       "trim": 1.35,
       "why": "Follow-through or landing after the featured action."
+    },
+    {
+      "cue": "1.04",
+      "p": 0.1313,
+      "sfx": "step_wood",
+      "gain": -9.5,
+      "why": "Sela first sprint stride.",
+      "trim": 1.0
+    },
+    {
+      "cue": "1.04",
+      "p": 0.2953,
+      "sfx": "step_wood",
+      "gain": -10,
+      "why": "Second sprint stride.",
+      "trim": 1.0
+    },
+    {
+      "cue": "1.04",
+      "p": 0.5156,
+      "sfx": "step_wood",
+      "gain": -11,
+      "why": "Brakes at the bow.",
+      "trim": 1.0
     },
     {
       "cue": "2.01",

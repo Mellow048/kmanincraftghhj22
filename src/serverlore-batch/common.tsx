@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react';
-import {AvatarAimMode, Block, MinecraftAvatar, Vox, blendPose, defineFilm, gaitPose, getPose, storyScene, type ShotSubject, type StoryShot, type Timing, type Vec3} from '../engine';
+import {AvatarAimMode, Block, MinecraftAvatar, Vox, blendPose, defineFilm, gaitPose, getPose, storyScene, type Pose, type ShotSubject, type StoryShot, type Timing, type Vec3} from '../engine';
 import {step} from './performance';
 import {ServerNameTag} from '../../Topics/ServerLore/cast';
 import {playerNameTag} from './player-names';
@@ -23,9 +23,9 @@ const colors:Record<string,[string,string,string,string]>={
   friend:['#729853','#322d2d','#b87d53','#344c36'], helper:['#a569af','#452b24','#eaac79','#3e3055'],
   new:['#2ca591','#5b3427','#c59067','#33434e'], guard:['#b47959','#372f36','#a96f51','#44383b'],
 };
-export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other, handSide='right', effort=0, bank=0, recoil=0, airborne=false, nameTag }: {
+export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other, handSide='right', effort=0, bank=0, recoil=0, airborne=false, nameTag, contactPose, shoes }: {
   id:string;p:V;time?:number;style?:string;walk?:Move;yaw?:number;sit?:number;crouch?:number;run?:boolean;
-  nameTag?:string|false;effort?:number;bank?:number;recoil?:number;airborne?:boolean;
+  nameTag?:string|false;shoes?:string;contactPose?:{pose:Pose;weight:number};effort?:number;bank?:number;recoil?:number;airborne?:boolean;
   face?:'calm'|'smile'|'wow'|'fear'|'brave';look?:V;hand?:V;held?:(h:V)=>ReactNode;other?:V;handSide?:'left'|'right';
 }) {
   const username=playerNameTag(id,nameTag);
@@ -39,9 +39,9 @@ export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, s
   const planted={...stance,bodyPitch:stance.bodyPitch-effort*.31+recoil*.27,
     bodyRoll:stance.bodyRoll+bank, bodyY:stance.bodyY-recoil*.08};
   return <MinecraftAvatar key={id} position={at} rotationY={dir} animation={airborne?'jump':rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
-    pose={planted} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} turnTowardLook={yaw===undefined&&!walk&&!sit} outfit="tee" plantFeet={!airborne} breath={.64} weightShift={.46}
+    pose={contactPose?blendPose(planted,contactPose.pose,contactPose.weight):planted} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} turnTowardLook={yaw===undefined&&!walk&&!sit} outfit="tee" shoes={shoes} plantFeet={!airborne} breath={contactPose?0:.64} weightShift={contactPose?0:.46}
     head={username?<ServerNameTag text={username} position={[0,0,0]} rise={.47}/>:undefined}
-    handTargets={hand||other?{right:handSide==='right'?hand:other,left:handSide==='left'?hand:other,weight:.97}:undefined}
+    handTargets={hand||other?{right:handSide==='right'?hand:other,left:handSide==='left'?hand:other,weight:contactPose?1:.97}:undefined}
     gripAttachment={held?grips=>held(grips[handSide]):undefined}/>;
 }
 export function WoodBridge({p=[0,0,0],w=2.4,len=3,rail=false}:{p?:V;w?:number;len?:number;rail?:boolean}){
@@ -72,7 +72,8 @@ export const view=(cue:string,zone:string,look:StoryShot['look'],target:V,eye:V,
 /** Keep the accepted hook's original rig while the rest uses the new solver.
  * sampleStage remains the inspectable, unwrapped stage for the picture gate. */
 type CameraBeat=Partial<Pick<StoryShot,'from'|'to'|'target'|'targetTo'|'fov'|'ease'|'subjects'|'note'|'look'|'stillReason'>>;
-type BeatCoverage={opening?:CameraBeat;cut?:number;reverse?:CameraBeat & Pick<StoryShot,'note'>};
+type InsertAngle={at:number;angle:CameraBeat & {note:string}};
+type BeatCoverage={opening?:CameraBeat;cut?:number;reverse?:CameraBeat & Pick<StoryShot,'note'>; inserts?:readonly InsertAngle[]};
 export function directedCoverage(timing:Timing, hookEnd:string, def:Parameters<typeof storyScene>[1], coverage:Record<string,BeatCoverage>={}) {
  const end=timing.cues.find(c=>c.id===hookEnd)?.start;
  if(end===undefined) throw Error(`Unknown hook end: ${hookEnd}`);
@@ -82,10 +83,11 @@ export function directedCoverage(timing:Timing, hookEnd:string, def:Parameters<t
    const cue=timing.cues.find(c=>c.id===shot.cue)!;
    if(cue.start<end || shot.cut!==undefined || def.shots.filter(s=>s.cue===shot.cue).length!==1)
      throw Error(`Coverage must be on a single post-hook cue: ${shot.cue}`);
-   if(edit.cut===undefined || !edit.reverse) return [{...shot,...edit.opening}];
+   const inserts=edit.inserts??(edit.cut!==undefined&&edit.reverse?[{at:edit.cut,angle:edit.reverse}]:[]);
+   if(!inserts.length) return [{...shot,...edit.opening}];
    // Temporal continuity: keep motion, contacts and audio on the cue clock.
    return cutPerformance({...shot,...edit.opening,stage:shot.stage??(()=>null)}, {
-    duration:cue.end-cue.start,cuts:[{at:edit.cut,angle:edit.reverse}],
+    duration:cue.end-cue.start,cuts:inserts,
    });
  });
  return {...def,shots,wrapStage:(stage:ReactNode,t:number)=>

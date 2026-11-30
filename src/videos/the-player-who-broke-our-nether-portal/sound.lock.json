@@ -5,10 +5,10 @@
   "seconds": 54.3667,
   "built_from": {
     "timing.json": "cbf535c97bc469fa9121cdcb15dd01880c722c5d",
-    "sound.json": "94f7cfd0c7b7f46a4b60cebc811ac3b4f0f18a02",
+    "sound.json": "ae28e11cd14ae6f39bd2068745e7a10287902afc",
     "narration.mp3": "078854821a9aab8482d7ffef063ee5896f83086d"
   },
-  "mix_sha1": "8470d66f1adc1d2f0b8bd76fc4d84174311b787d",
+  "mix_sha1": "a35895ed65b685e214080d48efdcaad60f696ba0",
   "music_sections": [
     {
       "from": "1.01",
@@ -45,13 +45,13 @@
     "musicUnderVoiceDb": 16.0,
     "secondsWithoutMusic": 0.6,
     "bedsUnderVoiceDb": 27.0,
-    "sfx": 44,
-    "sfxPerMinute": 48.6,
+    "sfx": 45,
+    "sfxPerMinute": 49.7,
     "sfxKinds": 12,
     "longestGapSeconds": 3.0,
     "longestGapAt": 15.4,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.1,
+    "voiceOverRestMedianDb": 14.2,
     "voiceOverRestWorstDb": 3.9,
     "voiceOverRestWorst": [
       {
@@ -63,7 +63,17 @@
         ]
       },
       {
-        "db": 6.4,
+        "db": 5.2,
+        "t": 3.4,
+        "cue": "1.03",
+        "sounding": [
+          "power_down",
+          "scrape",
+          "step_stone"
+        ]
+      },
+      {
+        "db": 6.3,
         "t": 13.7,
         "cue": "2.02",
         "sounding": [
@@ -72,14 +82,16 @@
       },
       {
         "db": 6.6,
-        "t": 3.4,
-        "cue": "1.03",
+        "t": 1.7,
+        "cue": "1.01",
         "sounding": [
-          "step_stone"
+          "power_down",
+          "power_up",
+          "splash"
         ]
       },
       {
-        "db": 6.8,
+        "db": 7.2,
         "t": 25.0,
         "cue": "3.02",
         "sounding": [
@@ -88,27 +100,18 @@
         ]
       },
       {
-        "db": 7.0,
-        "t": 1.2,
-        "cue": "1.01",
-        "sounding": [
-          "power_down",
-          "splash"
-        ]
-      },
-      {
-        "db": 7.3,
-        "t": 7.0,
+        "db": 7.5,
+        "t": 6.2,
         "cue": "1.04",
         "sounding": [
-          "blip",
-          "power_up"
+          "power_up",
+          "step_stone"
         ]
       }
     ],
     "lufs": -14.8,
-    "truePeakDb": -2.1,
-    "limiterMaxDb": 0.9
+    "truePeakDb": -2.0,
+    "limiterMaxDb": 2.2
   },
   "failures": []
 }

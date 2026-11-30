@@ -1,4 +1,4 @@
-import {actionBeat, Block, Glow, Torch, Vox, traverse, type StoryShot} from '../../engine';
+import {actionBeat, Block, Glow, Torch, Vox, getPose, plantForGrip, type Pose, traverse, type StoryShot} from '../../engine';
 import {clamp, directedCoverage, actor, add, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 import {accent, compressedImpact} from '../../serverlore-batch/performance';
 const day='overworld-golden',dark='nether-cavern';
@@ -79,36 +79,114 @@ function finalSpan(){return <>{spanSections(3)}{stair()}{workStep()}
  <Vox kind="basalt" position={[0,-.35,9.42]} size={[3.37,.70,4.61]}/>
  <Torch position={[-.85,.88,7.53]} light={2.4}/><Torch position={[.86,.88,7.53]} light={2.4}/>
  </>;}
-export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
+const mouth:V=[0,0,-1.02];
+function ignition(t:number){
+ const fire=actionBeat(t,.55,{windup:.14,strike:.12,recover:.24});
+ const rise=smooth(t,.56,.72);
+ const step=traverse([.42,0,.03],[.42,0,.43],t,.72,.90);
+ return <>{arch(mouth,t,rise)}
+  {actor({id:'narrator',p:step.position,walk:step,time:t,face:'smile',yaw:t<.74?-2.58:0,crouch:.56-.31*rise,
+   look:[-.13,.69,-.76],hand:lerp(lerp([.16,.94,-.28],[.12,.70,-.74],fire.drive),add(step.position,[-.26,.83,-.18]),smooth(t,.63,.82)),held:h=><group position={h}>
+   <Block size={[.13,.11,.19]} color="#4e5157"/><Block position={[.036,.014,.08]} size={[.15,.078,.06]} color="#b4adb1"/>
+  </group>})}
+  {t>.53&&t<.82&&flecks([.10,.63,-.73],smooth(t,.53,.82),'#ffcb66','ignition')}
+ </>;
+}
+function tackle(t:number){
+ const shut=.83, drive=actionBeat(t,shut,{windup:.25,strike:.11,recover:.25});
+ const w=traverse([-1.77,0,.52],[-.70,0,-.05],t,-.10,.58);
+ const recoil=actionBeat(t,.81,{strike:.12,recover:.24});
+ const h=lerp(add(w.position,[.19,.93,-.21]),[-.28,.92,-.69],drive.drive);
+ return <>{arch(mouth,t,1-smooth(t,shut,shut+.11))}
+  {actor({id:'ivo',nameTag:t<1.01?undefined:false,p:w.position,walk:w,time:t,style:'lead',run:true,face:'brave',yaw:2.27+.31*smooth(t,.30,.61),look:[-.28,.57,-.76],
+    effort:.66*drive.contact,hand:h,held:k=>bucket(k,drive.drive*(1-drive.settle))})}
+  {actor({id:'narrator',p:[.42,0,.43],time:t,yaw:-2.36+1.55*smooth(t,.22,.56),face:t>.66?'wow':'smile',
+    look:lerp([-.12,1.05,-.81],[-.63,1.39,-.06],smooth(t,.15,.52)),recoil:recoil.contact,
+    other:lerp([.38,.87,.41],[.49,1.23,.12],recoil.contact)})}
+  {t>.68&&t<1.11&&Array.from({length:8},(_,i)=>{
+    const q=smooth(t,.69+i*.010,.98+i*.014);
+    return <Block key={i} position={lerp([-.25,.88,-.69],[-.40+.105*i,.16,-.785+(i%3)*.09],q)} size={[.045,.11,.047]} color="#6fd2ff" opacity={.87-.45*q}/>;
+  })}
+  {t>.83&&t<1.20&&flecks([-.21,.53,-.71],smooth(t,.83,1.20),'#d0b0f0','shutdown')}
+ </>;
+}
+const carryMark:V=[1.63,.53,.76], carryYaw=1.19;
+const liftPose:Pose={...getPose('crouch',0),bodyPitch:.70};
+const liftRoot=plantForGrip(liftPose,carryYaw,1,carryMark,.02,[.90,0,.16]);
+const stack=(grip:V)=>{const p=add(grip,[0,-.24,0]);return <>{rock(p)}{slab(add(p,[.025,.335,-.032]),'stack-top',[.35,.30,.34])}</>;};
+function takeStone(t:number){
+ const hit=.43, up=smooth(t,hit+.04,.78), lean=smooth(t,.12,hit)*(1-up);
+ const step=traverse(liftRoot,[3.86,0,-.63],t,.89,1.74);
+ const hand=lerp(lerp(add(liftRoot,[.32,.72,-.31]),carryMark,smooth(t,.13,hit)),add(step.position,[.31,.94,-.25]),up);
+ return <>{arch(mouth,t,0)}
+  <Vox kind="planks" position={[1.65,.06,.78]} size={[.71,.09,.92]} tint="#916a49" />
+  {t<hit&&stack(carryMark)}
+  {actor({id:'ivo',p:step.position,walk:step,time:t,run:true,style:'lead',face:'brave',
+   yaw:carryYaw+1.15*smooth(t,.75,1.04),look:lerp(carryMark,[3.95,1.11,-.62],up),
+   hand,contactPose:{pose:liftPose,weight:lean},held:k=>t>=hit?stack(k):null})}
+ </>;
+}
+export const scene1=storyScene(timing,directedCoverage(timing,'1.01',{
  id:'scene1',title:"The Player Who Broke Our Nether Portal",shots:[
- {cue: '1.01', zone:'green', look:day,
-  from: add(pt(-.31,-.62,1.29),[1.60,1.45,3.92]),
-  to: add(pt(-.31,-.62,1.29),add([1.60,1.45,3.92],[-.20,-.085,-.19])),
-  target: pt(-.31,-.62,1.29), fov:62, subjects:[portal],
-  note: 'The violet doorway is already lit. Ivo tips the bucket and the purple field disappears.',
-  stage: (t,{p})=>close(t/timing.cues[0].end,t),
+ {cue:'1.01',
+  zone:'green',look:day,
+  from:[-.95,1.38,2.68],
+  to:[-1.01,1.37,2.50],
+  target:[.06,1.34,-.96],targetTo:[-.035,1.25,-.86],fov:63,subjects:[portal],stillReason:"held-beat",
+  note:'Hook: tight on the flint and the violet wall that flashes into existence. Cut to the interruption before the glow settles.',
+  stage:t=>ignition(t),
  },
- {cue: '1.01', zone:'green', look:day,
-  cut: 0.73,
-  from: add(pt(-.68,-.34,.96),[1.82,1.06,3.11]),
-  to: add(pt(-.55,-.40,.92),[1.61,.91,2.88]),
-  target: pt(-.68,-.34,.96), targetTo:pt(-.55,-.40,.92), fov:61, subjects:[ivo], stillReason:"camera-reveal",
-  note: 'Cut down to the bucket and hold on the empty frame once the purple field snaps out.',
-  stage: (t)=>close((t+.73)/timing.cues[0].end,t+.73),
+ {cue:'1.01',
+  cut: 0.90,
+  zone:'green',look:day,
+  from:[2.92,1.62,-.25],
+  to:[2.81,1.57,-.31],
+  target:[-.66,1.04,.10],fov:62,subjects:[ivo],
+  note:'Front-side angle on Ivo sprinting in and throwing water through the lit doorway. The narrator recoils.',
+  stage:t=>tackle(t),
  },
- {cue: '1.03', zone:'green', look:day,
-  from: add(pt(.78,1.05,.93),[1.78,1.46,3.77]),
-  to: add(pt(.27,-.09,.99),add([1.78,1.46,3.77],[-.20,-.085,-.19])),
-  target: pt(.78,1.05,.93), targetTo:pt(.27,-.09,.99), fov:63, subjects:[ivo],
-  note: 'Ivo grabs a rough cobblestone block and runs away from the broken portal.',
-  stage: (t,{p})=>((p:number,t:number)=>{const w=move([1.75,0,1.66],[.28,0,-.45],p,.05,.91);return <>{arch([0,0,-1.02],t,0)}{actor({id:'ivo',p:w.position,walk:w,time:t,style:'lead',face:'brave',look:[.05,1.26,-3.32],hand:add(w.position,[.12,.91,-.35]),held:h=>rock(h)})}</>})(p,t),
+ {cue:'1.01',
+  cut: 1.91,
+  zone:'green',look:day,
+  from:[-2.22,1.34,1.75],
+  to:[-2.06,1.37,1.66],
+  target:[.42,1.07,.40],fov:58,subjects:[narr],stillReason:"held-beat",
+  note:'The magic light is gone: hold on the front of the narrator for his reaction before cutting to what Ivo actually wants.',
+  stage:t=>tackle(t+1.01),
  },
- {cue: '1.04', zone:'green', look:day,
-  from: add(pt(.26,.32,1.00),[2.12,1.1,3.06]),
-  to: add(pt(.09,-.52,.96),add([2.12,1.1,3.06],[-.20,-.085,-.19])),
-  target: pt(.26,.32,1.00), targetTo:pt(.09,-.52,.96), fov:61, subjects:[narr],
-  note: 'From behind his shoulder, the narrator rushes into the relit opening before Ivo returns.',
-  stage: (t,{p})=>((p:number,t:number)=>{const w=move([.38,0,1.18],[.04,0,-.91],p,0,.93);return <>{arch([0,0,-1.02],t,1)}{actor({id:'narrator',p:w.position,walk:w,time:t,face:'brave',run:true,look:[.04,1.23,-1.18]})}</>})(p,t),
+ {cue:'1.03',
+  zone:'green',look:day,
+  from:[.16,1.31,3.85],
+  to:[.31,1.24,3.53],
+  target:[.91,.83,.78],fov:63,subjects:[ivo],
+  note:'Stack from the pallet: Ivo plants, grips the bottom and lifts both real blocks without a spawn.',
+  stage:t=>takeStone(t),
+ },
+ {cue:'1.03',
+  cut: 0.93,
+  zone:'green',look:day,
+  from:[5.84,1.70,2.16],
+  to:[6.79,1.58,2.01],
+  target:[1.84,1.01,.39],targetTo:[4.04,1.02,-.62],ease:"outCubic",fov:63,subjects:[ivo],
+  note:'Whip to the lane where Ivo sprints off with his blocks; the empty tray remains at left.',
+  stage:t=>takeStone(t+.93),
+ },
+ {cue:'1.04',
+  zone:'green',look:day,
+  from:[-2.72,1.89,-1.64],
+  to:[-2.67,1.79,-1.51],
+  target:[.25,1.10,.74],targetTo:[.07,1.08,-.25],fov:65,subjects:[narr],
+  note:'Front-quarter: the narrator sees the lane clear, makes his choice, and runs at the relit frame.',
+  stage:t=>{const w=traverse([.38,0,1.18],[.04,0,-.60],t,.52,1.25);return <>{arch(mouth,t,1)}{actor({id:'narrator',p:w.position,walk:w,time:t,face:'brave',run:true,look:lerp([3.1,1.3,-.47],[.04,1.13,-1.32],smooth(t,.2,.46))})}</>},
+ },
+ {cue:'1.04',
+  cut: 1.24,
+  zone:'green',look:day,
+  from:[-1.44,1.45,-4.60],
+  to:[-1.25,1.41,-4.67],
+  target:[.00,1.29,-1.05],fov:60,subjects:[portal],stillReason:"camera-reveal",
+  note:'At the other side of the doorway: one short upward spring crosses the purple threshold, then the portal is empty.',
+  stage:t=>{const w=traverse([.04,0,-.57],[.04,0,-1.63],t,-.03,.43);const leap=smooth(t,.01,.42);return <>{arch(mouth,t,1)}{t<.45&&actor({id:'narrator',p:w.position,walk:{...w,position:add(w.position,[0,jump(leap,.38),0])},time:t,face:'wow',run:true,airborne:true,look:[.08,.79,-2.1]})}</>},
  },
  {cue: '2.01', zone:'cliff', look:dark,
   from: add(pt(.32,.43,.94),[1.79,1.45,3.26]),
@@ -184,11 +262,12 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
   </>; },
  },
  {cue: '4.02', zone:'cliff', look:dark,
-  from: [2.08,4.04,11.05],
-  to: [.59,2.64,6.30],
-  target:[2.41,2.30,6.02],targetTo:scorch,ease:"inOutCubic",fov:67,subjects:[prop('blast-track',[0,0,0],[.30,.30,.30])],
-  note: 'Track the fireball in one fast hit. It disappears on contact while the support breaks free and drops.',
-  stage: (t)=>{const hit=1.51, speed=Math.min(1,Math.max(0,(t-.90)/(hit-.90))), path=lerp([2.61,2.44,6.27],scorch,speed);return <>
+  from: [1.22,3.08,2.87],
+  to: [1.34,3.18,3.03],
+  target:[2.58,2.24,5.77],targetTo:[2.58,2.23,5.68],ease:"linear",fov:67,subjects:[prop('blast-track',[0,0,0],[.30,.30,.30])],
+  note: 'See the ghast’s face and the charged fireball first, then track the shot as it crosses the lava.',
+  stage: (t)=>{const hit=1.51, charge=smooth(t,.12,.90), speed=clamp((t-.90)/(hit-.90));
+    const path=lerp([2.61,2.18+.14*(1-charge),5.89-.30*charge],scorch,speed);return <>
     {archCliff(t)}{edge()}{stair()}{ghast([2.76,2.51,6.72],t,Math.PI+.23)}
     <group key="blast-track" position={path}/>{t<hit&&spark(path,t)}
     {t<hit?slab([-.42,-.13,1.26],'lastblock'):t<hit+.57&&blockChip(t,hit,[-.42,-.13,1.26],'lost-block')}
@@ -203,7 +282,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
   note: 'Ivo loses his footing, the narrator steadies him, and the two turn back to the ledge instead of retreating.',
   stage: (t)=>{const w=traverse([-.50,0,1.03],[-.46,0,.53],t,-.07,.63);const catchBeat=actionBeat(t,.59,{strike:.19,recover:.35});const seat=actionBeat(t,1.78,{windup:.19,strike:.22,recover:.34});return <>
      {archCliff(t)}{edge()}{stair()}
-     {actor({id:'ivo',p:w.position,walk:w,time:t,style:'lead',face:'fear',look:[.19,1.21,.74],bank:-.23*catchBeat.contact,recoil:.63*catchBeat.contact,hand:[-.11,1.01,.78]})}
+     {actor({id:'ivo',nameTag:false,p:w.position,walk:w,time:t,style:'lead',face:'fear',look:[.19,1.21,.74],bank:-.23*catchBeat.contact,recoil:.63*catchBeat.contact,hand:[-.11,1.01,.78]})}
      {actor({id:'narrator',p:[.24,0,.64],time:t,face:'brave',yaw:-.78,crouch:.67*seat.contact,look:[-.11,.67,1.24],
        other:lerp([.10,.67,.87],[-.13,1.04,.76],catchBeat.contact),hand:lerp([.32,.88,1.04],[.19,.41,1.31],seat.contact),held:k=>t<1.78?rock(k):null})}
      {t>=1.78&&slab([.16,-.15,1.37],'support-base')}
@@ -257,11 +336,14 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
  },
  ]
 }, {
- '1.04':{opening:{from:[2.43,2.04,3.48],to:[1.70,1.64,2.33],target:[.29,.97,.65],targetTo:[.08,.95,-.55],fov:59,note:'Follow from behind the narrator’s shoulder as he accelerates into the portal before Ivo can intervene.'}},
- '2.02':{opening:{from:[2.08,2.31,-.77],to:[1.53,1.87,.92],target:[.17,.67,.62],targetTo:[.23,.36,.78],fov:61,note:'Float past the narrator’s shoulder and over the edge to put the lava beneath his boot in the same frame.'}},
- '3.02':{opening:{from:[2.44,2.04,2.64],to:[1.87,1.79,2.01],target:[-.45,1.05,-.31],targetTo:[-.46,.69,-.46],fov:57,note:'Back from the portal as Ivo stumbles through, then drop with the bucket as he shuts the link.'}},
+ '2.02':{cut:1.43,reverse:{from:[1.55,1.88,3.10],to:[1.46,1.63,3.54],target:[.49,.45,.82],targetTo:[.33,.28,.87],fov:64,note:'Show Alex from beyond the edge: lava below and no block beyond his boot.',stillReason:'camera-reveal'},opening:{from:[2.08,2.31,-.77],to:[1.53,1.87,.92],target:[.17,.67,.62],targetTo:[.23,.36,.78],fov:61,note:'Float past the narrator’s shoulder and over the edge to put the lava beneath his boot in the same frame.'}},
+ '3.02':{cut:1.38,reverse:{from:[2.53,1.58,.32],to:[2.40,1.52,.44],target:[-.60,.98,-.27],targetTo:[-.50,.90,-.38],fov:62,note:'Match the opening’s shutoff from Ivo’s side, now seeing why he keeps anyone else from jumping.'},opening:{from:[2.44,2.04,2.64],to:[1.87,1.79,2.01],target:[-.45,1.05,-.31],targetTo:[-.46,.69,-.46],fov:57,note:'Back from the portal as Ivo stumbles through, then drop with the bucket as he shuts the link.'}},
  '4.04':{cut:1.30,reverse:{from:[-.64,2.44,4.58],to:[-.16,1.84,3.91],target:[-.03,.73,1.33],targetTo:[-.08,.67,1.54],fov:63,note:'Move to the other side of the landing to reveal Ivo snapping his block beside the narrator’s block.'}},
  '2.03':{cut:1.00,reverse:{from:[1.84,1.57,2.90],to:[1.55,1.67,2.71],target:[.05,.85,.63],targetTo:[-.14,.79,.46],fov:62,note:'Reverse onto the narrator’s face when he jerks away from the lip. Keep space for the hand coming up next.'}},
  '4.01':{cut:1.35,reverse:{from:[1.30,2.96,4.67],to:[.56,2.38,4.49],target:[-.78,.48,1.72],targetTo:[-.98,.37,1.88],fov:63,note:'From above Ivo, uncover the steps leading down toward the lava.'}},
  '5.03':{cut:1.65,reverse:{from:[-.61,1.58,5.29],to:[-.62,1.65,7.30],target:[.13,1.10,2.24],targetTo:[.14,1.10,4.38],fov:58,ease:'linear',note:'Swap to the opposite tunnel wall as the new player crosses the point where the narrator braked.'}},
+ '3.01':{cut:1.52,reverse:{from:[1.28,2.14,4.83],to:[.52,1.99,4.27],target:[.67,.47,1.14],targetTo:[.80,.32,1.18],fov:64,note:'Cut from the attacker to the edge it destroys. Follow the slab down toward the lava, not back to the ghast.'}},
+ '4.02':{inserts:[{at:.90,angle:{from:[3.48,3.46,5.14],to:[2.19,1.92,3.35],target:[2.61,2.19,5.59],targetTo:[-.40,.11,1.28],fov:65,ease:'linear',note:'Follow the projectile in flight between the ghast and the ledge.'}},{at:1.49,angle:{from:[1.58,2.32,4.10],to:[1.19,1.90,3.81],target:[-.43,.21,1.19],targetTo:[-.26,-.10,1.46],fov:64,note:'The flash gets a new angle on contact so the falling support is visible against the lava.',stillReason:'camera-reveal'}}]},
+ '4.03':{cut:1.43,reverse:{from:[2.37,1.93,4.00],to:[1.94,1.72,3.71],target:[.05,.72,.95],targetTo:[.01,.65,1.04],fov:63,note:'Cut from catching Ivo at shoulder height to Alex using his last block under their feet.'}},
+ '5.01':{cut:1.55,reverse:{from:[-3.48,2.80,7.67],to:[-3.16,2.52,8.09],target:[.06,1.01,3.74],targetTo:[.06,1.32,3.83],fov:65,note:'After the path forms, show the roof sealing across the open lava; the change makes the next player safe.'}},
 }));

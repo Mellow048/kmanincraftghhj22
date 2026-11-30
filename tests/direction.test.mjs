@@ -41,6 +41,18 @@ test('one performance runs continuously through camera cuts and can trim only it
   assert.throws(() => mod.cutPerformance(lead, {duration: 2.3, cuts: [{at:.73,angle:{note:' '}}]}), /need an ascending cue offset and a reason/);
 });
 
+test('the planted low grip reaches a floor prop before it transfers to the hand', () => {
+  const pose={...mod.getPose('crouch',0),bodyPitch:1.24,legR:[-2.55,0,.07],legL:[-2.42,0,-.085],kneeR:[2.40,0,0],kneeL:[2.10,0,0]};
+  const yaw=-1.35, target=[.14,.07,-.36];
+  const position=mod.plantForGrip(pose,yaw,1,target,0,[-.9,0,.26]);
+  near(position[1],0);
+  const body=mod.avatarBody(pose,true,false);
+  const root={position,yaw};
+  const hand=mod.aimClearAvatarHand(root,body,1,pose.armR,target);
+  mod.avatarGrip(root,body,1,hand).forEach((coordinate,i)=>near(coordinate,target[i]));
+  assert.throws(()=>mod.plantForGrip(pose,yaw,1,[0,-2,0],0,[0,0,1]),/cannot reach/);
+});
+
 test('ServerLore nametags persist across rigs without leaking hidden players or labelling mobs', () => {
   assert.equal(mod.playerNameTag('aboard'), mod.playerNameTag('narrator'));
   for (const name of ['Sela', 'Vale', 'Nia', 'Kit', 'Ivo']) assert.equal(mod.playerNameTag(name.toLowerCase()), name);
@@ -53,6 +65,8 @@ test('cadence reads the compiled picture clock, including an in-line cut', () =>
   assert.deepEqual(result.opening.map(shot => shot.frame), [0,22]);
   assert.deepEqual(result.holds.map(shot => shot.cue), ['hold']);
   near(result.medianSeconds,68/30);
+  const limited=cutCadence([{at:0,dur:3,cue:'allowed'},{at:3,dur:3.0333,cue:'over'}],30,{maxShotSeconds:3});
+  assert.deepEqual(limited.overlength.map(shot=>shot.cue),['over']);
 });
 
 test('caption attack on the nearest output frame, release into silence, random-access sampling', () => {

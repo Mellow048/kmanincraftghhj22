@@ -5,10 +5,10 @@
   "seconds": 52.9,
   "built_from": {
     "timing.json": "2a217a0e8f350724f4e5afc2e3c6a47c47c1edbb",
-    "sound.json": "e25cc3b7446ebe6112d45849bdf50c2216d2ba80",
+    "sound.json": "ddb4e9169adb40380a8adfb7916f53ea22188ff1",
     "narration.mp3": "76121ebecc4bc10afd92bcd6d472afe1b3082175"
   },
-  "mix_sha1": "34ff7aaacae857086e518b47e2d91ef66b60efd8",
+  "mix_sha1": "253a571fb394312620ac0bbf3e1d5b1a3370415c",
   "music_sections": [
     {
       "from": "1.01",
@@ -51,7 +51,7 @@
     "longestGapSeconds": 3.2,
     "longestGapAt": 12.4,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.0,
+    "voiceOverRestMedianDb": 13.8,
     "voiceOverRestWorstDb": 5.3,
     "voiceOverRestWorst": [
       {
@@ -72,15 +72,6 @@
         ]
       },
       {
-        "db": 5.9,
-        "t": 4.1,
-        "cue": "1.02",
-        "sounding": [
-          "clank",
-          "place"
-        ]
-      },
-      {
         "db": 7.0,
         "t": 6.5,
         "cue": "1.04",
@@ -95,6 +86,12 @@
         "sounding": [
           "clank"
         ]
+      },
+      {
+        "db": 8.3,
+        "t": 4.1,
+        "cue": "1.02",
+        "sounding": []
       },
       {
         "db": 8.5,

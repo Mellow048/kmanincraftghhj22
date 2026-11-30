@@ -1,4 +1,4 @@
-import {Bed, Block, Glow, Torch, Vox, actionBeat, traverse, type StoryShot} from '../../engine';
+import {Bed, Block, Glow, Torch, Vox, getPose, plantForGrip, actionBeat, traverse, type StoryShot} from '../../engine';
 import {Creeper} from '../../../Topics/InThisTown';
 import {Rain} from '../../../Topics/InThisTown/endertown';
 import {directedCoverage, actor, add, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
@@ -44,7 +44,19 @@ import clock from './timing.json';
 export const timing=clock as Timing;
 const delta=(a:V,b:V):V=>[b[0]-a[0],0,b[2]-a[2]];
 
-const cartOpening=(t:number)=>{const p=t/timing.cues[0].end;return cart(mark(-9.1-2.45*compressedImpact(p,-.15,.76,1)),t,{shake:.27*Math.sin(t*17)+accent(p,.67,.77,.93)});};
+const pushMark:V=[-.35,.53,-8.30], pushYaw=2.38, pushPose={...getPose('crouch',0),bodyPitch:.70};
+const pushRoot=plantForGrip(pushPose,pushYaw,1,pushMark,0,[.9,0,-.66]);
+const cartOpening=(t:number)=>{
+ const z=-8.82-2.82*smooth(t,.12,1.32), roll=actionBeat(t,1.26,{strike:.11,recover:.26});
+ const near=traverse(pushRoot,[-.78,0,-9.20],t,.21,.76);
+ const wait=traverse([-.78,0,-9.20],[-.68,0,-11.20],t,.79,1.84), w=t<.78?near:wait;
+ const release=smooth(t,.19,.43), startTurn=smooth(t,.17,.47), stepTurn=smooth(t,.74,.85), watch=smooth(t,1.69,2.05);
+ return <>{cart(mark(z),t,{shake:.30*Math.sin(t*17)*(1-smooth(t,1.32,1.51))+roll.contact})}
+  {actor({id:'vale',p:w.position,walk:w,time:t,style:'lead',yaw:pushYaw+(.71*startTurn)+.19*stepTurn-1.1*watch,
+    contactPose:{pose:pushPose,weight:1-release},hand:t<.47?lerp(add(pushMark,[0,0,z+8.82]),add(w.position,[.32,.86,-.21]),release):undefined,
+    look:lerp([-.01,.50,z],[.97,1.52,-12.2],watch),face:'calm'})}
+  </>;
+};
 const sideTracks=(from:number,count:number)=>Array.from({length:count},(_,j)=><Track key={j} z={from+j} x={-1.70}/>);
 const bedBurst=(t:number)=>{
  const hit=1.62, k=actionBeat(t,hit,{windup:.26,strike:.12,recover:.34});
@@ -56,29 +68,41 @@ const bedBurst=(t:number)=>{
    </>}
  </>;
 };
-export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
+export const scene1=storyScene(timing,directedCoverage(timing,'1.01',{
  id:'scene1',title:"The Player Who Left an Empty Minecart at Spawn",shots:[
- {cue: '1.01', zone:'track', look:dusk,
-  from: add(pt(.02,-9.27,.55),[-1.85,1.30,3.43]),
-  to: add(pt(0,-11.50,.61),[-2.26,.59,2.63]),
-  target: pt(.02,-9.27,.55), targetTo:pt(0,-10.50,.55), fov:61, subjects:[vehicle],
-  note: 'The empty minecart rolls into the world-spawn stop with no one in it.',
-  stage: (t,{p})=>cartOpening(t),
+ {cue:'1.01',
+  zone:'track',look:dusk,
+  from:[1.10,1.71,-12.64],
+  to:[.96,1.68,-13.90],
+  target:[-.34,.83,-8.25],targetTo:[-.30,.83,-9.86],fov:62,subjects:[vehicle,vale],
+  note:'Vale leans into the rim, releases, then jogs by the cart. In the same frame, see the seat is empty.',
+  stage:t=>cartOpening(t),
  },
- {cue: '1.01', zone:'track', look:dusk,
-  cut: 1.10,
-  from: add(pt(0,-10.61,.48),[1.39,1.60,-3.32]),
-  to: add(pt(0,-11.57,.48),[1.38,1.48,-2.93]),
-  target: pt(0,-10.61,.48), targetTo:pt(0,-11.69,.48), ease:"linear", fov:60, subjects:[vehicle],
-  note: 'Cut in across the rail; see the empty seat and the metal car settle against the stop.',
-  stage: (t)=>cartOpening(t+1.10),
+ {cue:'1.01',
+  cut: 0.93,
+  zone:'track',look:dusk,
+  from:[-1.00,1.62,-14.56],
+  to:[-1.11,1.49,-14.52],
+  target:[-.25,.86,-10.69],targetTo:[-.23,.87,-11.42],fov:63,subjects:[vehicle,vale],
+  note:'Switch from the moving cart to the person who keeps doing this: Vale catches up, stops, checks spawn, and nobody comes.',
+  stage:t=>cartOpening(t+.93),
  },
- {cue: '1.02', zone:'track', look:day,
-  from: add(pt(-.27,1.99,.68),[1.87,2.15,2.73]),
-  to: add(pt(-.27,1.99,.68),add([1.87,2.15,2.73],[-.20,-.085,-.19])),
-  target: pt(-.27,1.99,.68), fov:58, subjects:[vale],
-  note: 'Vale kneels and snaps the missing rail back over the bare gravel.',
-  stage: (t,{p})=>((p:number,t:number)=>fixing(p,t,true))(p,t),
+ {cue:'1.02',
+  zone:'track',look:day,
+  from:[1.18,1.12,3.96],
+  to:[.89,1.21,3.75],
+  target:[-.28,.67,1.95],fov:60,subjects:[narrator],
+  note:'On the action: Alex yanks the last rail from the gravel and twists away with it.',
+  stage:t=>fixing(Math.min(1,t/.98),t,false),
+ },
+ {cue:'1.02',
+  cut: 1.26,
+  zone:'track',look:dusk,
+  from:[-1.84,1.25,3.90],
+  to:[-1.62,1.21,3.60],
+  target:[-.25,.66,1.89],fov:62,subjects:[vale],
+  note:'Match the same missing rail from the other side, then Vale snaps a replacement into the gap.',
+  stage:t=>fixing(Math.min(1,t/1.37),t,true),
  },
  {cue: '1.04', zone:'track', look:dusk,
   from: add(pt(-.58,-9.77,1.0),[1.68,1.01,3.94]),
@@ -113,7 +137,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
   to: add(pt(-.43,13.14,1.04),add([.76,1.56,3.64],[-.20,-.085,-.19])),
   target: pt(-.34,12.22,1.01), targetTo:pt(-.43,13.14,1.04), fov:61, subjects:[narrator],
   note: 'Two players grin and walk right past the rails into town.',
-  stage: (t,{p})=>((p:number,t:number)=><>{actor({id:'narrator',p:[-.43,0,11.8],time:t,walk:move([-.65,0,10.61],[-.64,0,13.28],p,.10,.94),face:'smile',look:[.87,1.28,12.62]})}{actor({id:'pal',p:[.65,0,12.7],time:t,style:'friend',face:'smile',yaw:-.48})}</>)(p,t),
+  stage: (t,{p})=>((p:number,t:number)=><>{actor({id:'narrator',p:[-.43,0,11.8],time:t,walk:move([-.65,0,10.61],[-.64,0,13.28],p,.10,.94),face:'smile',look:[.87,1.28,12.62]})}{actor({id:'pal',p:[.65,0,12.7],time:t,style:'friend',face:'smile',walk:traverse([.47,0,11.82],[.48,0,14.13],t,.79,2.47),look:[-.64,1.32,12.98],hand:lerp([.33,.86,12.14],[.29,1.02,13.71],smooth(t,.78,2.42))})}</>)(p,t),
  },
  {cue: '3.01', zone:'bed', look:night,
   from: add(pt(.13,-.64,.79),[1.07,1.12,3.17]),
@@ -196,7 +220,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
   from: [-3.06,2.62,-6.59],
   to: [-2.69,2.36,-6.68],
   target:[-.90,.75,-10.53],targetTo:[-.89,.71,-10.66],fov:63,subjects:[prop('return',[0,.48,0],[.58,.68,.61])],
-  note: 'The narrator rides into spawn, steps out onto the ballast and puts a spare on the outbound rail himself.',
+  note: 'See the return ride from behind, then the narrator steps out onto the ballast and sets a spare on the outbound rail.',
   stage: (t)=>{const exit=actionBeat(t,1.61,{strike:.41,recover:.22}),seat=actionBeat(t,1.98,{windup:.17,strike:.23,recover:.34});
     const b=traverse([-1.70,.07,-9.61],[-1.70,.07,-10.94],t,-.13,.83).position;
     const p:V=[-1.70+.99*exit.drive,b[1]+.16*(1-exit.drive)+jump(exit.drive,.16),b[2]+.07-.17*exit.drive];
@@ -218,11 +242,14 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
  },
  ]
 }, {
- '2.01':{opening:{from:[2.76,1.62,-12.53],to:[2.35,1.37,-10.42],target:[.62,1.04,-9.65],targetTo:[.56,1.03,-6.70],fov:59,ease:'linear',note:'Track down the rail beside Vale; the empty cart is left behind as he walks into the distance.'}},
+ '2.01':{cut:1.59,reverse:{from:[1.70,1.49,-5.75],to:[1.99,1.58,-3.73],target:[.59,1.02,-8.17],targetTo:[.53,1.02,-6.58],fov:60,note:'See Vale look down the length of the line as he chooses to walk instead of taking the cart.'},opening:{from:[2.76,1.62,-12.53],to:[2.45,1.42,-11.58],target:[.62,1.04,-9.65],targetTo:[.60,1.03,-8.38],fov:59,ease:'linear',note:'Track down the rail beside Vale; the empty cart is left behind as he walks into the distance.'}},
  '2.03':{cut:1.37,reverse:{from:[-2.49,1.45,4.82],to:[-2.46,1.43,4.00],target:[.02,.67,2.62],targetTo:[-.24,.79,2.39],fov:63,note:'Reverse on the jolt and hold Vale crossing into the shot with the spare rail.'}},
- '3.03':{opening:{from:[1.95,1.64,-7.88],to:[-.89,1.73,-8.22],target:[-.56,1.04,-10.92],targetTo:[-.57,1.13,-10.95],fov:64,note:'Slide across the wet rail to reveal how much empty track stands between the narrator and town.'}},
+ '3.03':{cut:1.46,reverse:{from:[.81,1.41,-6.04],to:[.43,1.33,-6.25],target:[-.62,.99,-10.55],targetTo:[-.62,1.01,-9.91],fov:62,note:'Turn the lonely rain wide into a face reaction: Alex looks for a light at the end of the track and finds only rain.'},opening:{from:[1.95,1.64,-7.88],to:[-.89,1.73,-8.22],target:[-.56,1.04,-10.92],targetTo:[-.57,1.13,-10.95],fov:64,note:'Slide across the wet rail to reveal how much empty track stands between the narrator and town.'}},
  '5.02':{cut:1.46,reverse:{from:[-3.96,2.05,7.04],to:[-3.38,1.65,7.81],target:[-1.28,.70,9.43],targetTo:[-1.35,.67,9.45],fov:63,subjects:[vale],note:'Cross to the second builder as his matching rail clicks into place.'}},
  '2.02':{cut:1.32,reverse:{from:[.69,2.02,4.22],to:[.30,1.51,4.00],target:[-.19,.71,1.97],targetTo:[-.26,.66,1.98],fov:60,note:'Get the narrator’s face above the bare gap when he pulls the rail clear.'}},
  '3.01':{cut:1.53,reverse:{from:[-1.82,1.28,1.61],to:[-1.27,1.67,1.66],target:[.24,.51,-.72],targetTo:[.27,.37,-.82],fov:60,note:'Cut down to mattress height for the blast and its leftover boards, then match cut to spawn.'}},
  '4.03':{cut:1.49,opening:{to:[3.0,2.0,9.36],targetTo:[.83,1.0,6.96]},reverse:{from:[-2.64,1.86,3.78],to:[-2.03,1.80,3.20],target:[.54,1.02,6.98],targetTo:[.73,1.01,5.73],fov:65,note:'Reverse to the person still walking, so Vale’s glance and the passing cart read in depth.'}},
+ '2.04':{cut:1.46,reverse:{from:[-1.68,1.60,16.14],to:[-1.41,1.56,16.88],target:[-.38,1.09,12.53],targetTo:[-.48,1.08,13.19],fov:62,note:'The laugh is a two-person choice: see Alex brush off Vale’s route and follow Finn into town.'}},
+ '5.03':{cut:1.46,reverse:{from:[1.62,1.34,-7.87],to:[1.20,1.36,-8.12],target:[-.45,.65,-10.99],targetTo:[-.24,.67,-10.97],fov:62,subjects:[narrator],note:'Cut from arriving at spawn to setting the spare cart on the other rail, mirroring Vale’s old routine.'}},
+ '5.04':{cut:1.42,opening:{targetTo:[-.19,.96,-10.87]},reverse:{from:[-.95,1.45,-6.84],to:[-.80,1.48,-5.53],target:[.03,1.02,-9.97],targetTo:[.01,1.05,-8.43],fov:62,note:'Reverse as the newcomer rolls away; leave the rail behind the cart visible instead of holding on boarding.'}},
 }));

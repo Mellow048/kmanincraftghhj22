@@ -5,10 +5,10 @@
   "seconds": 53.0667,
   "built_from": {
     "timing.json": "29c7938be89b559321ffb637e72c9c86d06d5783",
-    "sound.json": "da48d5594eada213c13946119aad62c9c1af37ee",
+    "sound.json": "a47216e6033ebc355309b00918d4d8a88bc8fc28",
     "narration.mp3": "2b4effa00a0993fc174d7ab01a25afd1cff40f69"
   },
-  "mix_sha1": "cfd59aab4781d0ea84873dd31a35d9fc3128f327",
+  "mix_sha1": "33077552869db03d014f135c1482905e7329555b",
   "music_sections": [
     {
       "from": "1.01",
@@ -45,17 +45,17 @@
     "musicUnderVoiceDb": 15.8,
     "secondsWithoutMusic": 0.7,
     "bedsUnderVoiceDb": 27.0,
-    "sfx": 43,
-    "sfxPerMinute": 48.6,
+    "sfx": 44,
+    "sfxPerMinute": 49.7,
     "sfxKinds": 9,
     "longestGapSeconds": 3.0,
     "longestGapAt": 30.1,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.1,
-    "voiceOverRestWorstDb": 6.9,
+    "voiceOverRestMedianDb": 14.0,
+    "voiceOverRestWorstDb": 7.2,
     "voiceOverRestWorst": [
       {
-        "db": 6.9,
+        "db": 7.2,
         "t": 17.3,
         "cue": "2.04",
         "sounding": [
@@ -63,23 +63,7 @@
         ]
       },
       {
-        "db": 8.2,
-        "t": 3.4,
-        "cue": "1.02",
-        "sounding": [
-          "step_stone"
-        ]
-      },
-      {
-        "db": 8.5,
-        "t": 23.5,
-        "cue": "3.02",
-        "sounding": [
-          "step_stone"
-        ]
-      },
-      {
-        "db": 8.6,
+        "db": 8.4,
         "t": 41.8,
         "cue": "5.01",
         "sounding": [
@@ -87,7 +71,15 @@
         ]
       },
       {
-        "db": 9.0,
+        "db": 8.6,
+        "t": 23.5,
+        "cue": "3.02",
+        "sounding": [
+          "step_stone"
+        ]
+      },
+      {
+        "db": 9.1,
         "t": 44.4,
         "cue": "5.02",
         "sounding": [
@@ -101,11 +93,19 @@
         "sounding": [
           "power_up"
         ]
+      },
+      {
+        "db": 9.6,
+        "t": 3.4,
+        "cue": "1.02",
+        "sounding": [
+          "step_stone"
+        ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.2
+    "limiterMaxDb": 0.4
   },
   "failures": []
 }

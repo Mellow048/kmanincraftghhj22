@@ -61,10 +61,13 @@ async function main() {
     sceneAt += scene.duration;
     return shots;
   });
-  const cadence = cutCadence(cuts, film.fps);
+  const cadence = cutCadence(cuts, film.fps, { maxShotSeconds: film.maxShotSeconds });
   const stamp = shot => `${shot.cue ?? 'shot'}@F${shot.frame}`;
   console.log(`CUTS: median ${cadence.medianSeconds.toFixed(2)}s; first 3s: ${cadence.opening.map(stamp).join(', ') || 'no cuts'}.`);
   if (cadence.holds.length) console.log(`LOOK: holds ≥3s (${cadence.holds.map(stamp).join(', ')}). Check whether the action or reaction earns the time.`);
+  for (const shot of cadence.overlength) {
+    r.unfinished.push(`${stamp(shot)} holds for ${((shot.end - shot.frame) / film.fps).toFixed(2)}s (ceiling ${film.maxShotSeconds}s). Find the next meaningful action, detail or reaction.`);
+  }
   if (film.pictureCheck) console.log(`${r.pictureFrames} output frames checked against required 9:16 subjects and inspectable solids.`);
   for (const message of r.errors) console.error(`ERROR: ${message}`);
   for (const message of r.unfinished) console.log(`DRAFT: ${message}`);

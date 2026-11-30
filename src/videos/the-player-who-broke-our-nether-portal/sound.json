@@ -67,67 +67,75 @@
   "sfx": [
     {
       "cue": "1.01",
-      "p": 0.3,
-      "sfx": "splash",
-      "gain": -8.5,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "p": 0.226,
+      "sfx": "power_up",
+      "gain": -9.5,
+      "why": "Flint makes the violet field ignite.",
+      "trim": 1.0
     },
     {
       "cue": "1.01",
-      "p": 0.42,
-      "sfx": "power_down",
+      "p": 0.6904,
+      "sfx": "splash",
       "gain": -10,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "why": "Water hits the portal sill.",
+      "trim": 1.0
+    },
+    {
+      "cue": "1.01",
+      "p": 0.7151,
+      "sfx": "power_down",
+      "gain": -11,
+      "why": "Portal field collapses on impact.",
+      "trim": 1.0
     },
     {
       "cue": "1.03",
-      "p": 0.14,
+      "p": 0.1418,
+      "sfx": "scrape",
+      "gain": -9.5,
+      "why": "Ivo grips and pulls the stack off the pallet.",
+      "trim": 1.0
+    },
+    {
+      "cue": "1.03",
+      "p": 0.3725,
+      "sfx": "step_stone",
+      "gain": -10,
+      "why": "Ivo pushes off toward the lane.",
+      "trim": 1.0
+    },
+    {
+      "cue": "1.03",
+      "p": 0.5242,
       "sfx": "step_stone",
       "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
-    },
-    {
-      "cue": "1.03",
-      "p": 0.38,
-      "sfx": "step_stone",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "1.03",
-      "p": 0.71,
-      "sfx": "step_stone",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
+      "why": "Last stone footfall as Ivo runs away.",
+      "trim": 1.0
     },
     {
       "cue": "1.04",
-      "p": 0.14,
-      "sfx": "blip",
-      "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
-    },
-    {
-      "cue": "1.04",
-      "p": 0.38,
+      "p": 0.0474,
       "sfx": "power_up",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
+      "gain": -9.5,
+      "why": "Doorway is lit again.",
+      "trim": 1.0
     },
     {
       "cue": "1.04",
-      "p": 0.71,
+      "p": 0.3592,
+      "sfx": "step_stone",
+      "gain": -10,
+      "why": "Alex accelerates for the doorway.",
+      "trim": 1.0
+    },
+    {
+      "cue": "1.04",
+      "p": 0.6158,
       "sfx": "blip",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
+      "gain": -11,
+      "why": "Jump carries Alex through the purple field.",
+      "trim": 1.0
     },
     {
       "cue": "2.01",

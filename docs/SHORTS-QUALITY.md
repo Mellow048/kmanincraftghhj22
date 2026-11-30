@@ -27,3 +27,7 @@ through parent rotations, and let walls hide them. Leave mobs unlabeled. When a
 shot deliberately hides a player or their identity, hide the tag too. Check the
 rendered picture for clipped tags and tags covering another player's face; reframe
 introductions as needed rather than forcing tags into screen corners.
+
+See [the three-film reference study](REFERENCE-RETENTION-TRANSFER.md) for
+concrete action/reaction cuts and the `maxShotSeconds` render gate. Passing the
+ceiling is necessary for films that opt in, not proof of good retention.

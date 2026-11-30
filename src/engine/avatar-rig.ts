@@ -85,3 +85,15 @@ export function aimClearAvatarHand(root:AvatarRoot,body:AvatarBody,side:HandSide
  const safePoint=axis.applyQuaternion(f.rotation).multiplyScalar(Math.abs(HAND_GRIP[1])*f.scale).add(f.shoulder);
  return aimAvatarHand(root,body,side,base,safePoint.toArray(),weight);
 }
+
+/** Plant on a floor while meeting a low prop with a rigid grip. Solve the
+ * horizontal staging mark rather than pulling or scaling the arm at pickup. */
+export function plantForGrip(pose:Pose,yaw:number,side:HandSide,target:Vec3,floorY:number,direction:Vec3):Vec3 {
+ const {shoulder}=shoulderFrame({position:[0,floorY,0],yaw},avatarBody(pose,true,false),side);
+ const arm=Math.abs(HAND_GRIP[1]), rise=target[1]-shoulder.y, len=Math.hypot(direction[0],direction[2]);
+ if (!Number.isFinite(rise) || Math.abs(rise)>=arm || !Number.isFinite(len) || len<1e-8) {
+   throw Error('Planted grip cannot reach the mark. Lower the shoulder or change the contact.');
+ }
+ const run=Math.sqrt(arm*arm-rise*rise)/len;
+ return [target[0]-shoulder.x-run*direction[0],floorY,target[2]-shoulder.z-run*direction[2]];
+}

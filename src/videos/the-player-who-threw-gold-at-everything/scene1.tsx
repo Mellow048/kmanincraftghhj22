@@ -1,4 +1,4 @@
-import {actionBeat, Block, Glow, Torch, Vox, traverse, type StoryShot} from '../../engine';
+import {actionBeat, getPose, plantForGrip, type Pose, Block, Glow, Torch, Vox, traverse, type StoryShot} from '../../engine';
 import {GoldIngot, GoldBootPair, Piglin} from '../in-this-town-nobody-wears-gold/kit';
 import {directedCoverage, actor, add, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 import {accent} from '../../serverlore-batch/performance';
@@ -32,13 +32,32 @@ const goldOpening=(t:number)=>{
    {t>=release&&goldAt(add(arc(a,b,airborne,.31),[0,rebound,0]),.83)}
    {runPig([.45,0,2.68],[.38,0,.85],p,{inspect:true})}{runPig([-.44,0,3.92],[-.71,0,1.36],p,{id:'pig2',seed:2})}</>;
 };
+const scoopMark:V=[.14,.07,-.36], scoopYaw=-1.35;
+const lowPose:Pose={...getPose('crouch',0),bodyPitch:1.24,legR:[-2.55,0,.07],legL:[-2.42,0,-.085],kneeR:[2.40,0,0],kneeL:[2.10,0,0]};
+const scoopRoot=plantForGrip(lowPose,scoopYaw,1,scoopMark,0,[-.9,0,.26]);
+const grabbedGold=(h:V)=>goldAt(add(h,[0,-.069,0]),.83,'gold');
+function stealBait(t:number){
+ const grasp=1.57, rise=smooth(t,grasp+.04,grasp+.34), weight=smooth(t,1.28,grasp)*(1-rise);
+ const arrive=traverse([.99,0,-2.42],scoopRoot,t,.69,1.30), flee=traverse(scoopRoot,[.49,0,-2.21],t,1.99,2.61);
+ const w=t<1.97?arrive:flee, turn=smooth(t,1.79,2.11);
+ const h=lerp(lerp([.66,.89,-.62],scoopMark,smooth(t,1.31,grasp)),add(w.position,[-.31,.94,-.25]),rise);
+ const niaRun=traverse([-.65,0,-.58],[-.70,0,-2.53],t,.40,1.22);
+ return <>{t<1.30&&actor({id:'nia',p:niaRun.position,walk:niaRun,time:t,style:'lead',run:true,face:'wow',look:[.87,1.42,-1.35],
+   hand:lerp([-.26,1.17,-.73],add(niaRun.position,[.22,1.14,-.33]),smooth(t,.35,.56))})}
+  {actor({id:'narrator',p:w.position,walk:w,time:t,run:true,yaw:t<1.24?w.rotationY:scoopYaw*smooth(t,1.24,1.52)+(-2.86-scoopYaw)*turn,face:t>grasp+.16?'fear':'brave',
+   contactPose:{pose:lowPose,weight},look:lerp(scoopMark,[.36,1.47,.90],smooth(t,grasp+.03,grasp+.33)),
+   hand:t>1.17?h:undefined,held:g=>t>=grasp?grabbedGold(g):null})}
+  {t<grasp&&grabbedGold(scoopMark)}
+  {runPig([.35,0,2.66],[.48,0,.43],smooth(t,.8,2.39),{id:'pig2'})}
+ </>;
+}
 const bootsMark:V=[-.55,.064,3.55];
 const baitAt:V=[.21,.055,2.67];
 const drawBait=(t:number,id:string,from:V,to:V,release:number,land:number)=>{
  const q=Math.min(1,Math.max(0,(t-release)/(land-release))), bounce=.06*accent(t,land,land+.075,land+.17);
  return goldAt(add(arc(from,to,q,.24),[0,bounce,0]),.9,id);
 };
-export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
+export const scene1=storyScene(timing,directedCoverage(timing,'1.02',{
  id:'scene1',title:"The Player Who Threw Gold at Everything",shots:[
  {cue: '1.01', zone:'bridge', look:nether,
   from: add(pt(-.28,-.06,.95),[1.40,1.33,-3.92]),
@@ -55,12 +74,31 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
   note: 'Cut to the ingot already in flight; the nearest piglin stops at its landing spot.',
   stage: (t)=>goldOpening(t+.97),
  },
- {cue: '1.02', zone:'bridge', look:nether,
-  from: add(pt(.38,-.37,.82),[-1.82,1.83,-3.49]),
-  to: add(pt(.38,-.37,.82),add([-1.82,1.83,-3.49],[-.20,-.085,-.19])),
-  target: pt(.38,-.37,.82), fov:59, subjects:[hero],
-  note: 'From the narrator’s side, he scoops the second bar off the floor instead of running.',
-  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.37,.81);return <>{actor({id:'narrator',p:[.55,0,-.34],yaw:-1.8,time:t,crouch:jump(smooth(p,.07,.90),.92),look:[.10,.18,-.38],hand:p<.37?lerp([.39,1.04,-.27],[.14,.085,-.36],smooth(p,.07,.37)):lerp([.14,.085,-.36],[.24,1.12,-.34],q),effort:.69*accent(p,.14,.38,.68),held:h=>p>=.37?goldAt(h,.82,'taken'):null})}{p<.37&&goldAt([.14,.035,-.36],.88)}{runPig([.50,0,2.01],[.58,0,.99],p,{id:'pig2'})}</>})(p,t),
+ {cue:'1.02',
+  zone:'bridge',look:cavern,
+  from:[.13,1.82,-5.03],
+  to:[.04,1.73,-4.67],
+  target:[.74,1.05,-1.62],targetTo:[.87,.97,-1.06],fov:64,subjects:[hero],
+  note:'Nia shouts and bolts for cover. Alex runs back into the danger instead, toward the bar.',
+  stage:t=>stealBait(t),
+ },
+ {cue:'1.02',
+  cut: 1.25,
+  zone:'bridge',look:cavern,
+  from:[-2.49,1.22,.57],
+  to:[-2.31,1.18,.51],
+  target:[.43,.54,-.62],fov:61,subjects:[torso('narrator',[0,.51,0],[.49,.38,.40])],
+  note:'Down at floor level: see fingers land on the bar before it moves.',
+  stage:t=>stealBait(t+1.25),
+ },
+ {cue:'1.02',
+  cut: 1.84,
+  zone:'bridge',look:cavern,
+  from:[-.82,1.60,-3.54],
+  to:[-.61,1.51,-4.13],
+  target:[.61,1.00,-.93],targetTo:[.49,1.05,-2.06],fov:63,subjects:[hero],
+  note:'Alex sees the sword behind him and flees with the bar still in his grip.',
+  stage:t=>stealBait(t+1.84),
  },
  {cue: '1.03', zone:'bridge', look:cavern,
   from: add(pt(.40,1.11,.90),[1.03,1.22,-3.33]),
@@ -109,9 +147,9 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
  {cue: '3.02', zone:'bridge', look:cavern,
   from: [.88,1.76,7.23],
   to: [1.05,1.07,7.55],
-  target:[-.77,.80,4.88],targetTo:[-.81,.42,4.94],fov:54,subjects:[torso('kit',[0,.62,0],[.44,.74,.39])],stillReason:"camera-reveal",
+  target:[-.77,.91,4.88],targetTo:[-.81,.78,4.94],fov:54,subjects:[torso('kit',[0,.62,0],[.44,.74,.39])],stillReason:"camera-reveal",
   note: 'Tilt to the plain boots as Kit hears the piglins and braces the stone sword he has instead of gold.',
-  stage: (t)=>{const ready=actionBeat(t,1.45,{strike:.15,recover:.42});return actor({id:'kit',p:mK,time:t,style:'new',yaw:.84,face:'fear',look:[.5,1.28,3.23],crouch:.30+.39*ready.contact,
+  stage: (t)=>{const ready=actionBeat(t,1.45,{strike:.15,recover:.42});return actor({id:'kit',p:mK,time:t,style:'new',shoes:'#754529',yaw:.84,face:'fear',look:[.5,1.28,3.23],crouch:.30+.39*ready.contact,
     hand:lerp([-.65,.71,4.73],[-.44,1.13,4.97],ready.contact),held:h=>sword(h)}); },
  },
  {cue: '3.04', zone:'bridge', look:cavern,
@@ -202,7 +240,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
   note: 'Kit fits the last wall block while the narrator actually stocks the shelf with boots.',
   stage: (t)=>{const set=actionBeat(t,1.43,{strike:.18,recover:.39}), wall=actionBeat(t,.97,{strike:.18,recover:.29});return <>
    {actor({id:'narrator',p:[-1.04,0,-.73],time:t,face:'smile',hand:lerp([-1.33,.84,-1.18],[-1.36,.74,-1.63],set.contact),yaw:2.61,
-     crouch:.38*set.contact,look:[-1.43,.72,-1.61],held:h=>t<1.43?<GoldBootPair position={h} scale={.75}/>:null})}
+     crouch:.38*set.contact,look:lerp([-1.43,.72,-1.61],[1.54,1.34,-1.32],smooth(t,1.64,2.19)),held:h=>t<1.43?<GoldBootPair position={h} scale={.75}/>:null})}
    {t>=1.43&&<GoldBootPair position={[-1.42,.68,-1.68]} scale={.75}/>}
    {actor({id:'kit',p:[1.37,0,-1.62],time:t,style:'new',yaw:1.02,face:'smile',hand:lerp([1.69,1.07,-1.39],[1.97,1.55,-1.61],wall.contact),look:[2.02,1.52,-1.62],
       held:h=>t<.97?<Vox kind="basalt" position={h} size={[.41,.41,.41]}/>:null})}
@@ -233,4 +271,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
  '2.04':{cut:1.12,reverse:{from:[1.12,1.49,7.15],to:[-.01,1.36,7.53],target:[-.62,.93,4.90],targetTo:[-.77,.93,4.98],fov:57,note:'Track the retreat behind the basalt from Kit’s side; his sword has nowhere to go.'}},
  '4.02':{cut:1.31,reverse:{from:[-1.82,1.59,1.84],to:[-1.26,1.31,1.95],target:[.44,.73,3.64],targetTo:[.38,.68,3.55],fov:61,note:'Move to the guard’s front as the ingot lands and look for its eyes to drop off Kit.'}},
  '5.01':{cut:1.33,reverse:{from:[-1.85,1.64,1.57],to:[-1.52,1.41,1.70],target:[.36,.80,2.86],targetTo:[.36,.90,2.80],fov:62,note:'On the gold side of the bridge the guard is still looking down, and the escape lane is open.'}},
+ '3.01':{cut:1.31,reverse:{from:[.42,1.44,2.99],to:[.27,1.55,2.44],target:[-.32,1.08,5.72],targetTo:[-.64,1.10,5.42],fov:61,note:'Meet Kit from the front as he steps out with his stone sword; hold his expression against the lava.'}},
+ '3.02':{cut:1.86,reverse:{from:[.48,.94,6.92],to:[.64,.65,6.53],target:[-.93,.42,4.99],targetTo:[-.98,.32,5.02],fov:56,subjects:[torso('kit',[0,.30,0],[.44,.53,.38])],note:'Cut from the inadequate sword to Kit’s leather shoes, then straight to the piglins stopping him.'}},
+ '5.03':{cut:1.22,reverse:{from:[-2.36,1.49,-2.64],to:[-2.22,1.40,-2.37],target:[-1.10,.90,-.89],targetTo:[-1.16,.88,-.98],fov:62,stillReason:'held-beat',note:'After the wall seats, cut to Alex stocking the gold boots so it reads as preparing for another new player.'}},
 }));

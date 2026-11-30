@@ -1,4 +1,4 @@
-import {Bed, Block, Torch, Vox, actionBeat, traverse, type StoryShot} from '../../engine';
+import {Bed, Block, Torch, Vox, getPose, plantForGrip, type Pose, actionBeat, traverse, type StoryShot} from '../../engine';
 import {Pillager, Villager} from '../../../Topics/InThisTown';
 import {directedCoverage, actor, add, bearing, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 
@@ -77,9 +77,13 @@ const escapeAt=(t:number)=>{
  const hit=actionBeat(t,1.85,{strike:.14,recover:.26});
  return skiff(hull,Math.PI-.07+hit.contact*.28,t,{viewer:true,sela:true,farmer:true,row:true,duck:.82*hit.contact});
 };
+const shovePose:Pose={...getPose('crouch',0),bodyPitch:1.23,legR:[-2.55,0,.07],legL:[-2.42,0,-.085],kneeR:[2.40,0,0],kneeL:[2.10,0,0]};
+const shoveYaw=2.90, transom:V=[.35,.205,4.11];
+const launchFoot=plantForGrip(shovePose,shoveYaw,1,transom,.09,[.20,0,-.98]);
 export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
  id:'scene1',title:"The Player Who Kept Stealing Our Boats",shots:[
- {cue:'1.01',zone:'river',look:dark,
+ {cue:'1.01',
+  zone:'river',look:dark,
   from: [-2.76,1.68,1.03],
   to: [-2.78,1.55,-.61],
   target:[.53,.38,3.15], targetTo:[.45,.38,1.64], fov:62,subjects:[boat],
@@ -101,19 +105,51 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
   note: 'Over the pier: three fresh oak hulls splash down, then the next cut shows the last one.',
   stage: (t,{p})=>((p:number,t:number)=><>{[0,1,2].map(i=>skiff([.78+i*1.31,-.32+.63*(1-compressedImpact(p,.055+i*.09,.30+i*.09,.62+i*.09)),3.57],.10,t,{id:i===0?'boat':`boat${i}`}))}{actor({id:'guard1',p:[.59,.09,4.97],style:'friend',time:t,crouch:smooth(p,.08,.41),hand:[.66,.33,4.40]})}</>)(p,t),
  },
+ {cue:'1.02',
+  cut: 0.87,
+  zone:'river',look:day,
+  from:[1.41,1.71,.13],
+  to:[1.54,1.64,.18],
+  target:[.58,.65,3.99],targetTo:[.40,.73,3.58],fov:64,subjects:[boat,torso('guard1')],
+  note:'Water-side proof: Rowan leans into the transom with both arms; the hull shoots off his hands.',
+  stage:t=>{
+   const drive=smooth(t,.13,.40), coast=smooth(t,.40,1.08);
+   const rise=smooth(t,.32,.72);
+   const hull:V=[.64,-.207-.113*drive,3.25-.21*drive-.25*coast];
+   const rim=add(transom,[0,-.113*drive,-.21*drive]);
+   return <>{skiff(hull,0,t)}{skiff([1.95,-.32,3.31],.06,t,{id:'second'})}{skiff([3.19,-.32,3.25],.03,t,{id:'third'})}
+    {actor({id:'guard1',p:launchFoot,style:'friend',time:t,yaw:shoveYaw,look:lerp(rim,[2.7,.40,3.31],smooth(t,.63,1)),face:'brave',
+    contactPose:{pose:shovePose,weight:1-rise},hand:lerp(rim,add(launchFoot,[-.24,.99,-.36]),rise),other:lerp(add(rim,[.53,0,0]),add(launchFoot,[.38,1.01,-.44]),rise)})}
+    {t>.32&&flecks(add(hull,[.40,.08,.27]),smooth(t,.32,.78),'#a3e9f2','launch-splash')}
+   </>;
+  },
+ },
+ {cue:'1.02',
+  cut: 1.93,
+  zone:'river',look:dusk,
+  from:[-2.18,1.86,1.36],
+  to:[-1.99,1.79,1.22],
+  target:[-.14,.84,4.91],fov:64,subjects:[narrator],
+  note:'Match cut across sunrise: the slips are bare. Alex jerks to a stop and points out the empty water to Rowan.',
+  stage:t=>{
+   const w=traverse([-.56,.09,5.75],[-.52,.09,4.45],t,-.16,.36), stop=actionBeat(t,.38,{strike:.12,recover:.34});
+   return <>{actor({id:'narrator',p:w.position,walk:w,run:true,time:t,face:'wow',recoil:stop.contact,look:lerp([.60,.12,3.30],[.64,1.43,4.65],smooth(t,.43,.73)),hand:lerp([-.78,.89,4.68],[-.31,1.13,3.87],stop.drive)})}
+    {actor({id:'guard1',p:[.59,.09,4.74],style:'friend',time:t,yaw:2.70-.75*smooth(t,.46,.75),face:'wow',look:lerp([.46,.11,3.22],[-.49,1.46,4.50],smooth(t,.37,.63))})}</>;
+  },
+ },
  {cue: '1.03', zone:'river', look:dark,
   from: add(pt(.50,3.51,.71),[-2.46,2.31,-2.15]),
   to: add(add(pt(.50,3.51,.71),delta(tied,[.53,-.32,3.15])),[-2.79,1.25,-2.39]),
   target: pt(.50,3.51,.71), targetTo:add(pt(.50,3.51,.71),delta(tied,[.53,-.32,3.15])), fov:58, subjects:[sitting],
   note: 'From behind the mooring posts, the narrator ducks beneath the oak rim.',
-  stage: (t,{p})=>((p:number,t:number)=>skiff(path(p,tied,[.53,-.32,3.15]),Math.PI,t,{viewer:true,hidePlayerTags:true,crouch:.30+.64*smooth(p,.10,.64)}))(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>skiff(path(p,tied,[.53,-.32,3.15]),Math.PI,t,{viewer:true,hidePlayerTags:true,crouch:.30+.64*smooth(t,.73,1.03)}))(p,t),
  },
  {cue: '1.04', zone:'river', look:dark,
   from: add(pt(-.29,6.08,.95),[2.23,1.55,-3.72]),
   to: add(pt(-.24,4.83,.97),add([2.23,1.55,-3.72],[-.20,-.085,-.19])),
-  target: pt(-.29,6.08,.95), targetTo:pt(-.24,4.83,.97), fov:62, subjects:[crew],
+  target: pt(-.29,5.92,.95), targetTo:pt(-.24,4.24,.97), fov:62, subjects:[crew],
   note: 'From water level, Sela runs between the two torches to the last hull.',
-  stage: (t,{p})=>((p:number,t:number)=>{const w=move(pt(-.61,7.74,.09),pt(-.37,4.49,.09),p,.05,.94);return <>{actor({id:'sela',p:dock,time:t,style:'lead',walk:w,run:true,look:tied})}{skiff(tied,Math.PI,t,{viewer:true,hidePlayerTags:true,crouch:.94})}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const w=traverse(pt(-.61,7.74,.09),pt(-.37,4.49,.09),t,.16,1.13);return <>{actor({id:'sela',p:dock,time:t,style:'lead',walk:w,run:true,look:tied})}{skiff(tied,Math.PI,t,{viewer:true,hidePlayerTags:true,crouch:.94})}</>})(p,t),
  },
  {cue: '2.01', zone:'river', look:dark,
   from: add(pt(.27,3.82,.75),[1.74,2.40,4.49]),
@@ -282,7 +318,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
  },
  ]
 }, {
- '1.04':{opening:{from:[2.54,2.55,2.85],to:[1.47,1.75,1.68],target:[-.61,1.05,7.10],targetTo:[-.34,.96,4.65],fov:59,ease:'linear',note:'Retreat down the dock as Sela closes the distance; posts slide past the lens.'}},
+ '1.04':{opening:{from:[1.30,2.47,1.79],to:[.99,1.90,1.55],target:[-.57,1.05,6.08],targetTo:[-.39,.97,4.49],fov:59,ease:'linear',note:'Retreat down the dock as Sela closes the distance; posts slide past the lens.'}},
  '2.03':{opening:{from:[-3.44,1.55,1.13],to:[-2.35,1.79,1.87],target:[.36,.59,2.42],targetTo:[.39,.87,2.36],fov:62,note:'Truck across the bow to expose Sela turning and pointing out of the skiff.'}},
  '3.04':{cut:1.50,reverse:{from:[2.68,1.85,2.70],to:[1.91,1.54,2.71],target:[.07,.87,.19],targetTo:[.10,.85,.34],fov:60,subjects:[torso('arriving-villager')],note:'From the other side of the beds, the saved villagers step into the light.'}},
  '5.01':{opening:{from:[2.96,2.10,-7.38],to:[2.46,1.49,-5.36],target:[-.42,.65,-4.33],targetTo:[-.51,.65,-2.86],fov:57,ease:'linear',note:'Accelerate out of shelter with the rower; the stern and wake open a gap behind.'}},

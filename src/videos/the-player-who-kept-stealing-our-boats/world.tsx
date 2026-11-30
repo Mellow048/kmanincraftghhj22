@@ -4,7 +4,7 @@ import {House, WoodBridge, pt} from '../../serverlore-batch/common';
 
 export function World(){return <>
  <Zone name="river">
-  <PostHookSet after={5.2333} before={<Water position={[0,-.43,0]} size={[42,.13,15.8]} tint="#347d9a"/>}>
+  <PostHookSet after={3.0333} before={<Water position={[0,-.43,0]} size={[42,.13,15.8]} tint="#347d9a"/>}>
    <Water position={[0,-.43,0]} size={[112,.13,15.8]} tint="#347d9a"/>
   </PostHookSet>
   {[-1,1].map(s=><group key={s}>
@@ -23,7 +23,7 @@ export function World(){return <>
   <Vox kind="grass" position={[.7,.22,16]} size={[8,.52,3.6]} />
   <Vox kind="grass" position={[1.0,.68,19.1]} size={[11,.53,3.27]} />
   {[-4.2,3.4].map(x=><Vox key={x} kind="stone" position={[x,-.12,-2.4]} size={[.63,.55,.41]} />)}
-  <PostHookSet after={5.2333}>
+  <PostHookSet after={3.0333}>
    <Hillside ridges={[[0,27,.035,82,34],[0,-27,.062,83,34],[-24,18,2.75,20,11],[25,-16,3.61,19,11],[14,28,5.81,17,15],[-20,-30,6.45,25,13],[19,35,8.11,26,13]]}
     trees={[[9,15,.035,4.5],[-13,12,.035,5.6],[-22,17,2.75,5.4],[-26,21,2.75,5.7],[22,-16,3.61,5.2],[27,-17,3.61,5.6],[12,29,5.81,5.4],[-14,-30,6.45,6.1],[-23,-29,6.45,5.1]]}/>
    <House p={[8.3,.035,18.7]} color="#9f865f"/><House p={[-8.9,.062,-20.4]} color="#b98a68"/>

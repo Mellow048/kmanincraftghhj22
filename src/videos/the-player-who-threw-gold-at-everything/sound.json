@@ -91,19 +91,27 @@
     },
     {
       "cue": "1.02",
-      "p": 0.2,
+      "p": 0.2153,
       "sfx": "step_stone",
-      "gain": -8.5,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "gain": -9.5,
+      "why": "Nia pushes off toward the portal.",
+      "trim": 1.0
     },
     {
       "cue": "1.02",
-      "p": 0.37,
+      "p": 0.5541,
       "sfx": "clank",
       "gain": -10,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "why": "Alex contacts the ingot with his right hand.",
+      "trim": 1.0
+    },
+    {
+      "cue": "1.02",
+      "p": 0.7659,
+      "sfx": "step_stone",
+      "gain": -11,
+      "why": "Alex bolts as the second piglin closes.",
+      "trim": 1.0
     },
     {
       "cue": "1.03",

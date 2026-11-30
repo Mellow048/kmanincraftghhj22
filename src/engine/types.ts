@@ -344,6 +344,8 @@ export type FilmConfig = {
   post?: PostSettings;
   /** Keep authored camera and require frame-by-frame subject/blocking rehearsal. */
   pictureCheck?: true;
+  /** Optional editorial ceiling, measured on the compiled output frame clock. */
+  maxShotSeconds?: number;
   /** Optional full-film music / voiceover file inside /public. */
   audio?: { src: string; volume?: number };
   /** Timed voice or sound-design clips inside /public. `at` and `duration` are seconds. */

@@ -1,4 +1,4 @@
-import {CavernRibs, Hillside, PostHookSet} from '../../serverlore-batch/terrain';
+import {CavernRibs, Hillside} from '../../serverlore-batch/terrain';
 import {Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone} from '../../engine';
 import {House} from '../../serverlore-batch/common';
 export function World(){return <>
@@ -13,10 +13,13 @@ export function World(){return <>
   <Vox kind="cobble" position={[2.1,.32,1.67]} size={[.57,.64,.60]}/>
   <LightPool position={[0,.024,-.68]} width={3.5} depth={3.6} color="#cb8dff" opacity={.12}/>
   <GodRay position={[-3.6,3.88,-2.5]} height={7.2} width={1.4} opacity={.07}/>
-  <PostHookSet after={5.4667}>
+
    <Hillside ridges={[[0,0,-.09,91,99],[-13,-12,2.45,17,15],[14,-15,3.7,13,16],[-23,5,5.1,16,23],[9,22,4.45,21,13],[2,-28,7.31,34,14]]}
     trees={[[6,-9,0,5.2],[-13,-10,2.45,5.1],[-17,-13,2.45,5.8],[14,-14,3.7,5.6],[-21,3,5.1,6.2],[6,23,4.45,5.1],[-1,-28,7.31,6.2]]}/>
-  </PostHookSet>
+
+  <Vox kind="cobble" position={[.10,.014,-4.25]} size={[2.21,.019,5.50]} tint="#91887b" />
+  <House p={[-1.62,0,-9.70]} color="#a58460"/><House p={[2.60,0,-12.93]} color="#bc9464"/>
+  <Vox kind="grass" position={[.54,.34,-16.1]} size={[11.7,.67,5.9]} tint="#9bb477" />
   <Dust position={[0,1.36,.07]} area={[6.3,3.3,5.3]} color="#ffca90" count={16}/>
  </Zone>
  <Zone name="cliff">

@@ -67,43 +67,43 @@
   "sfx": [
     {
       "cue": "1.01",
-      "p": 0.12,
+      "p": 0.0398,
       "sfx": "clank",
-      "gain": -8.5,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "gain": -9.5,
+      "why": "Vale drives the cart from his grip.",
+      "trim": 1.0
     },
     {
       "cue": "1.01",
-      "p": 0.43,
+      "p": 0.1988,
       "sfx": "clank",
       "gain": -10,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "why": "Empty wheels rattle across the track joint.",
+      "trim": 1.0
     },
     {
       "cue": "1.01",
-      "p": 0.76,
+      "p": 0.4663,
       "sfx": "clank",
-      "gain": -10,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "gain": -11,
+      "why": "Cart stops at spawn beside Vale.",
+      "trim": 1.0
     },
     {
       "cue": "1.02",
-      "p": 0.55,
+      "p": 0.1427,
       "sfx": "clank",
-      "gain": -8.5,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "gain": -9.5,
+      "why": "Alex pulls the section out.",
+      "trim": 1.0
     },
     {
       "cue": "1.02",
-      "p": 0.6,
+      "p": 0.75,
       "sfx": "place",
       "gain": -10,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "why": "Vale seats the replacement section in the gravel.",
+      "trim": 1.0
     },
     {
       "cue": "1.04",
