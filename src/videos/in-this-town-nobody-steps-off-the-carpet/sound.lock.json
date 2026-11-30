@@ -1,0 +1,133 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-nobody-steps-off-the-carpet",
+  "mix": "public/audio/in-this-town-nobody-steps-off-the-carpet/mix.mp3",
+  "seconds": 115.2667,
+  "built_from": {
+    "timing.json": "785b4d9912681e6051d02d5642c6eea2dcf9d68e",
+    "sound.json": "f21fc3c50396b978839b44f8229c27b4cdfd0d9b",
+    "narration.mp3": "d28a918d3f40d87db285b6837f6d844421bdec85"
+  },
+  "mix_sha1": "d51c829efc035d2462355f1d1d3f3452485e0c44",
+  "music_sections": [
+    {
+      "from": "1.town",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "2.toy",
+      "mood": "curious",
+      "at": 18.97
+    },
+    {
+      "from": "3.rule",
+      "mood": "sneak",
+      "at": 26.17
+    },
+    {
+      "from": "4.dusk",
+      "mood": "tense",
+      "at": 36.9
+    },
+    {
+      "from": "5.fact",
+      "mood": "wonder",
+      "at": 69.83
+    },
+    {
+      "from": "6.back",
+      "mood": "none",
+      "at": 92.8
+    },
+    {
+      "from": "6.kneel",
+      "mood": "hope",
+      "at": 97.63
+    },
+    {
+      "from": "6.now",
+      "mood": "town",
+      "at": 108.13
+    }
+  ],
+  "music_file": {
+    "path": "Topics/InThisTown/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 19.7,
+    "secondsWithoutMusic": 5.0,
+    "bedsUnderVoiceDb": 26.8,
+    "sfx": 117,
+    "sfxPerMinute": 60.9,
+    "sfxKinds": 34,
+    "longestGapSeconds": 2.9,
+    "longestGapAt": 75.3,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 16.4,
+    "voiceOverRestWorstDb": 4.6,
+    "voiceOverRestWorst": [
+      {
+        "db": 4.6,
+        "t": 4.1,
+        "cue": "1.hop",
+        "sounding": [
+          "boing",
+          "swish"
+        ]
+      },
+      {
+        "db": 6.0,
+        "t": 104.9,
+        "cue": "6.sword",
+        "sounding": [
+          "chime",
+          "swish"
+        ]
+      },
+      {
+        "db": 6.0,
+        "t": 49.2,
+        "cue": "4.stomp",
+        "sounding": [
+          "riser",
+          "sparkle"
+        ]
+      },
+      {
+        "db": 6.1,
+        "t": 10.1,
+        "cue": "1.boots",
+        "sounding": [
+          "rustle",
+          "sparkle",
+          "swish"
+        ]
+      },
+      {
+        "db": 6.3,
+        "t": 31.7,
+        "cue": "3.sensor",
+        "sounding": [
+          "power_up",
+          "swish"
+        ]
+      },
+      {
+        "db": 6.5,
+        "t": 7.0,
+        "cue": "1.baker",
+        "sounding": [
+          "slide_down",
+          "whoosh"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -1.0,
+    "limiterMaxDb": 1.5
+  },
+  "failures": []
+}

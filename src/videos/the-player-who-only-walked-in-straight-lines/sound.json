@@ -1,0 +1,143 @@
+{
+  "film": "the-player-who-only-walked-in-straight-lines",
+  "README": "Dual-track Up Server Lore sound sheet: up_happy.m4a <-> up_sad.m4a + silence breath on [5.read].",
+  "music": {
+    "track": "Topics/ServerLore/up_happy.m4a",
+    "gain": -18.2,
+    "sections": [
+      {
+        "from": "1.hook",
+        "mood": "hope",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5,
+        "gain": 0,
+        "why": "Bright intriguing Up Happy starts cleanly at 0:02.5 for the straight-line SMP mystery."
+      },
+      {
+        "from": "3.night",
+        "mood": "sad",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "gain": 0.4,
+        "why": "Cruel lava trench griefing and late-night IRL bedroom cast reveal."
+      },
+      {
+        "from": "5.read",
+        "mood": "none",
+        "why": "Held emotional silence as the Server Owner opens Leo's signed book and freezes."
+      },
+      {
+        "from": "5.note",
+        "mood": "sad",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "gain": 0,
+        "why": "Soft piano chord swells under Leo's handwritten note."
+      },
+      {
+        "from": "5.ping",
+        "mood": "hope",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5,
+        "gain": -1.2,
+        "why": "Owner pings the server with gold — Up Happy swells into the overnight rail build."
+      },
+      {
+        "from": "6.join",
+        "mood": "wonder",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "gain": 0.3,
+        "why": "No Mouse Needed minecart ride, diamond armor celebration, Rex apology, and subscribe CTA."
+      }
+    ]
+  },
+  "beds": [
+    { "from": "1.hook", "to": "2.chop", "bed": "village" },
+    { "from": "2.mine", "to": "2.pause", "bed": "cave" },
+    { "from": "2.sorry", "to": "2.mock", "bed": "village" },
+    { "from": "3.night", "to": "3.quit", "bed": "night" },
+    { "from": "4.desk", "to": "5.note", "bed": "room" },
+    { "from": "5.ping", "to": "6.cta", "bed": "village" }
+  ],
+  "sfx": [
+    { "cue": "1.hook", "sfx": "chime", "trim": 2, "why": "Bright SMP mystery hook opening." },
+    { "cue": "1.hook", "word": "straight", "sfx": "step_stone", "repeat": 2, "every": 0.4, "trim": 3, "why": "Crisp straight-line footsteps on cobble." },
+    { "cue": "1.stop", "sfx": "swish", "trim": 2, "why": "Cut to corner freeze." },
+    { "cue": "1.stop", "word": "froze", "sfx": "tick", "repeat": 3, "every": 0.42, "trim": 3, "why": "Three-second rigid freeze." },
+    { "cue": "1.chat", "sfx": "pop", "trim": 2, "why": "Server chat explodes overhead." },
+    { "cue": "1.chat", "word": "laughs", "sfx": "blip", "pitch": 1.2, "trim": 2, "why": "Question-mark chat pings." },
+    { "cue": "1.bot", "sfx": "swish", "trim": 2, "why": "Cut to Rex mocking Leo." },
+    { "cue": "1.bot", "word": "robot", "sfx": "pop", "trim": 2, "why": "'ROBOT!' speech bubble pops." },
+    { "cue": "1.open", "sfx": "whoosh", "trim": 2, "why": "Close push onto Leo's eyes." },
+    { "cue": "1.open", "word": "truth", "sfx": "ding", "note": "D5", "trim": 0, "why": "Open-loop hook lands cleanly." },
+
+    { "cue": "2.tree", "sfx": "swish", "trim": 2, "why": "Cut to forest oak blocking the line." },
+    { "cue": "2.tree", "word": "oak", "sfx": "thud", "trim": 1, "why": "Solid oak trunk right in Leo's path." },
+    { "cue": "2.chop", "sfx": "swish", "trim": 2, "why": "Orbit onto Leo swinging iron axe." },
+    { "cue": "2.chop", "word": "chopped", "sfx": "break", "trim": 2, "why": "Oak trunk shatters cleanly." },
+    { "cue": "2.mine", "sfx": "whoosh_low", "trim": 2, "why": "Cut down into torch-lit mine entrance." },
+    { "cue": "2.mine", "word": "rook", "sfx": "step_stone", "repeat": 2, "every": 0.42, "trim": 3, "why": "Chess-rook march on cave stone." },
+    { "cue": "2.pause", "sfx": "swish", "trim": 2, "why": "High cave angle." },
+    { "cue": "2.pause", "word": "stop", "sfx": "tick", "trim": 3, "why": "Stop dead." },
+    { "cue": "2.pause", "word": "turn", "sfx": "blip", "pitch": 1.15, "trim": 2, "why": "Crisp 90-degree snap." },
+    { "cue": "2.sorry", "sfx": "swish", "trim": 2, "why": "Cut back to sunny path." },
+    { "cue": "2.sorry", "word": "sorry", "sfx": "blip", "pitch": 0.9, "trim": 2, "why": "'sorry guys' chat line." },
+    { "cue": "2.mock", "sfx": "swish", "trim": 2, "why": "Cut to laughing bullies." },
+    { "cue": "2.mock", "word": "laughing", "sfx": "buzz", "trim": 1, "why": "Cruel corner mockery." },
+
+    { "cue": "3.night", "sfx": "whoosh_low", "trim": 2, "why": "Dusk cut as Rex sprints ahead." },
+    { "cue": "3.night", "word": "ran", "sfx": "step_stone", "repeat": 3, "every": 0.34, "trim": 3, "why": "Rex sprints up the path." },
+    { "cue": "3.dig", "sfx": "dig", "repeat": 2, "every": 0.34, "trim": 2, "why": "Trench dug across cobblestone." },
+    { "cue": "3.dig", "word": "lava", "sfx": "fire_whoosh", "dur": 0.6, "trim": 2, "why": "Glowing lava fills the trench." },
+    { "cue": "3.march", "sfx": "swish", "trim": 2, "why": "Tension tracking shot." },
+    { "cue": "3.march", "word": "forward", "sfx": "heartbeat", "repeat": 2, "every": 0.5, "trim": 3, "why": "Leo walks straight toward the pit." },
+    { "cue": "3.late", "sfx": "riser", "dur": 0.55, "trim": -2, "why": "Panic rises as Leo can't turn." },
+    { "cue": "3.late", "word": "time", "sfx": "pop", "trim": 1, "why": "Exclamation badge pops." },
+    { "cue": "3.burn", "sfx": "crackle", "dur": 0.55, "trim": 2, "why": "Leo falls into glowing lava." },
+    { "cue": "3.burn", "word": "lost", "sfx": "drop", "trim": 1, "why": "Iron gear scatters and burns." },
+    { "cue": "3.chat2", "sfx": "blip", "pitch": 0.85, "trim": 2, "why": "'sorry I am too slow' chat message." },
+    { "cue": "3.quit", "sfx": "power_down", "trim": 2, "why": "'Leo left the game' disconnect." },
+
+    { "cue": "4.desk", "sfx": "whoosh", "trim": 3, "why": "Transition into quiet 9:42 PM IRL bedroom." },
+    { "cue": "4.desk", "word": "monitor", "sfx": "tick", "trim": 3, "why": "Quiet bedroom clock tick." },
+    { "cue": "4.cast", "sfx": "swish", "trim": 2, "why": "Close push onto Leo's right arm." },
+    { "cue": "4.cast", "word": "cast", "sfx": "sting", "trim": -1, "why": "Emotional reveal of the heavy white plaster cast." },
+    { "cue": "4.one", "sfx": "swish", "trim": 2, "why": "Orbit showing one-handed desk setup." },
+    { "cue": "4.one", "word": "one", "sfx": "plink", "pitch": 0.9, "trim": 3, "why": "Playing the whole game with one hand." },
+    { "cue": "4.key", "sfx": "swish", "trim": 2, "why": "Push onto glowing green W key." },
+    { "cue": "4.key", "word": "pressed", "sfx": "tick", "pitch": 1.25, "trim": 3, "why": "Mechanical keyboard press." },
+    { "cue": "4.reach", "sfx": "swish", "trim": 2, "why": "Hand lifts off keyboard." },
+    { "cue": "4.reach", "word": "let", "sfx": "rustle", "trim": 3, "why": "Fingers release W key completely." },
+    { "cue": "4.mouse", "sfx": "swish", "trim": 2, "why": "Hand slides across desk." },
+    { "cue": "4.mouse", "word": "mouse", "sfx": "tick", "pitch": 1.1, "trim": 3, "why": "Hand clicks onto mouse to turn." },
+    { "cue": "4.wish", "sfx": "plink", "pitch": 0.85, "trim": 3, "why": "Soft emotional close-up." },
+
+    { "cue": "5.cabin", "sfx": "whoosh", "trim": 2, "why": "Cut to Leo's straight-corridor cabin." },
+    { "cue": "5.cabin", "word": "visited", "sfx": "step_wood", "repeat": 2, "every": 0.42, "trim": 3, "why": "Owner's footsteps on oak planks." },
+    { "cue": "5.hall", "sfx": "swish", "trim": 2, "why": "Crane down the straight hall." },
+    { "cue": "5.hall", "word": "straight", "sfx": "blip", "trim": 2, "why": "Owner notices every room is straight." },
+    { "cue": "5.chest", "sfx": "creak", "trim": 2, "why": "Wooden chest lid creaks open." },
+    { "cue": "5.chest", "word": "book", "sfx": "sparkle", "dur": 0.45, "trim": 2, "why": "Signed Book & Quill glows inside." },
+    { "cue": "5.read", "sfx": "paper", "trim": 3, "why": "Owner turns page in complete musical silence." },
+    { "cue": "5.read", "word": "froze", "sfx": "heartbeat", "trim": 1, "why": "Emotional held breath." },
+    { "cue": "5.note", "sfx": "chime", "trim": 1, "why": "3D OpenBookPage reveals Leo's note." },
+    { "cue": "5.ping", "sfx": "bell", "ring": 1.0, "trim": 0, "why": "Golden server-wide alert pings online players." },
+    { "cue": "5.rally", "sfx": "whoosh", "trim": 2, "why": "Twenty players rally to spawn." },
+    { "cue": "5.rally", "word": "gold", "sfx": "coins", "trim": 1, "why": "Teammates arrive carrying gleaming gold." },
+
+    { "cue": "6.build", "sfx": "place", "repeat": 3, "every": 0.34, "trim": 3, "why": "Overnight rail-laying montage." },
+    { "cue": "6.rails", "sfx": "whoosh", "trim": 2, "why": "Dawn crane over hills and IslandBridge." },
+    { "cue": "6.rails", "word": "rails", "sfx": "sparkle", "dur": 0.5, "trim": 2, "why": "Golden powered rails gleam in sunrise." },
+    { "cue": "6.lamps", "sfx": "swish", "trim": -1, "why": "Cut to Redstone Lamps along the curve." },
+    { "cue": "6.lamps", "word": "lanterns", "sfx": "power_up", "trim": -1, "why": "Warm lamps power up down the line." },
+    { "cue": "6.cart", "sfx": "clank", "f": 760, "trim": -3, "why": "Shiny iron Minecart revealed at Leo's door." },
+    { "cue": "6.sign", "word": "Mouse", "sfx": "stamp", "trim": 0, "why": "'No Mouse Needed' sign lands." },
+    { "cue": "6.join", "sfx": "pop", "trim": 2, "why": "Leo logs back in and gasps." },
+    { "cue": "6.ride", "sfx": "power_up", "trim": 1, "why": "One button launches the powered-rail ride!" },
+    { "cue": "6.ride", "word": "gliding", "sfx": "whoosh", "trim": 2, "why": "Minecart glides smoothly around every curve." },
+    { "cue": "6.gear", "sfx": "cheer", "trim": 1, "why": "Friends cheer at town square." },
+    { "cue": "6.gear", "word": "diamond", "sfx": "sparkle", "dur": 0.45, "trim": -2, "why": "Fresh cyan diamond armor gleams." },
+    { "cue": "6.heart", "sfx": "chime", "trim": 2, "why": "Red 3D hearts float overhead." },
+    { "cue": "6.rex", "sfx": "blip", "pitch": 1.15, "trim": 2, "why": "'<Rex> ride with us bro' chat apology." },
+    { "cue": "6.cta", "sfx": "swish", "trim": 2, "why": "Final front subscribe shot." },
+    { "cue": "6.cta", "word": "subscribe", "sfx": "ding", "note": "G5", "trim": 1, "why": "3D SubscribeSign pops in!" }
+  ]
+}

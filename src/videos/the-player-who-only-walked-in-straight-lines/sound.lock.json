@@ -1,0 +1,133 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-only-walked-in-straight-lines",
+  "mix": "public/audio/the-player-who-only-walked-in-straight-lines/mix.mp3",
+  "seconds": 97.9667,
+  "built_from": {
+    "timing.json": "4ae7211097d3578a8ba8d350d763bbbf928c3c78",
+    "sound.json": "cbe908b6855922853e32b3277253a2329186c6ea",
+    "narration.mp3": "bb5710378267fa0c69ba5dcb6f463e540fc497ba"
+  },
+  "mix_sha1": "11811668d8db683f71bb98db59ae130fffff7832",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "3.night",
+      "mood": "sad",
+      "at": 25.3,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "5.read",
+      "mood": "none",
+      "at": 61.9
+    },
+    {
+      "from": "5.note",
+      "mood": "sad",
+      "at": 64.83,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "5.ping",
+      "mood": "hope",
+      "at": 67.1,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "6.join",
+      "mood": "wonder",
+      "at": 84.3,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 19.0,
+    "secondsWithoutMusic": 4.0,
+    "bedsUnderVoiceDb": 27.0,
+    "sfx": 87,
+    "sfxPerMinute": 53.3,
+    "sfxKinds": 33,
+    "longestGapSeconds": 3.7,
+    "longestGapAt": 79.8,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.2,
+    "voiceOverRestWorstDb": 5.7,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.7,
+        "t": 81.6,
+        "cue": "6.cart",
+        "sounding": []
+      },
+      {
+        "db": 5.7,
+        "t": 44.4,
+        "cue": "4.cast",
+        "sounding": [
+          "sting",
+          "swish"
+        ]
+      },
+      {
+        "db": 6.3,
+        "t": 67.7,
+        "cue": "5.ping",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 6.8,
+        "t": 1.9,
+        "cue": "1.hook",
+        "sounding": [
+          "step_stone",
+          "swish"
+        ]
+      },
+      {
+        "db": 6.9,
+        "t": 26.9,
+        "cue": "3.night",
+        "sounding": [
+          "dig",
+          "step_stone"
+        ]
+      },
+      {
+        "db": 7.0,
+        "t": 87.4,
+        "cue": "6.ride",
+        "sounding": [
+          "power_up",
+          "whoosh"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -1.2,
+    "limiterMaxDb": 1.4
+  },
+  "failures": []
+}
