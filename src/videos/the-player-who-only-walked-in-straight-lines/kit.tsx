@@ -228,20 +228,7 @@ export const LeoPlayer: React.FC<
               size={[0.1, 0.56, 0.026]}
               color="#2b7be0"
             />
-            {/* Thick white plaster forearm cast cradling right arm (+X) across chest */}
-            <Block
-              position={[0.16, -0.02, 0.21]}
-              rotation={[0.08, -0.16, -0.12]}
-              size={[0.42, 0.2, 0.21]}
-              color="#f8faff"
-            />
-            {/* Blue sling cradle */}
-            <Block
-              position={[0.14, -0.03, 0.225]}
-              rotation={[0.08, -0.16, -0.12]}
-              size={[0.24, 0.215, 0.22]}
-              color="#2b7be0"
-            />
+            {/* Sling strap rests on the torso; the cast itself follows the injured arm. */}
           </group>
         ) : null}
         {torso}
@@ -249,6 +236,7 @@ export const LeoPlayer: React.FC<
     }
     {...rest}
   >
+    {withCast ? <Block position={[0, 0.12, 0]} size={[0.28, 0.4, 0.28]} color="#eceff3" /> : null}
     {children}
   </ServerPlayer>
 );
@@ -331,7 +319,7 @@ export function irlOneHandPose(reachToMouse: number, tapW = 0): Pose {
     torso: [0, 0, 0],
     head: [0.18, 0.26 * m, 0],
     // Immobilized right arm (+X) tucked across chest inside the white plaster cast & blue sling
-    armR: [-0.95, 0.42, 0.34],
+    armR: [-0.8, 0, -0.85],
     // Working left arm (-X): presses [W] straight ahead (m=0) -> lifts & arcs across desk to +X mouse (m=1)
     armL: [
       -1.14 - arcLift + tapW * 0.14,

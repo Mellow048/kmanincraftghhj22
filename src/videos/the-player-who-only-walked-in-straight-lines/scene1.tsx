@@ -36,9 +36,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 0.2, 0, -2.4),
         to: on(PLACE.path, 0.2, 0, 0.4),
-        sideDist: 7.4,
+        sideDist: 4.81,
         side: 1,
-        lead: 1.2,
+        lead: 5.29,
         height: 1.85,
         fov: 46,
       }),
@@ -65,9 +65,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 0, 0, 0.4),
         to: on(PLACE.path, 0, 0, 2.8),
-        sideDist: 5.2,
+        sideDist: 3.38,
         side: -1,
-        lead: 1.1,
+        lead: 3.72,
         height: 1.38,
         fov: 45,
       }),
@@ -119,9 +119,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 0.2, 0, 1.5),
         to: on(PLACE.path, 3.6, 0, 1.5),
-        sideDist: 5.6,
+        sideDist: 3.64,
         side: 1,
-        lead: 1.15,
+        lead: 4.00,
         height: 1.75,
         fov: 45,
       }),
@@ -211,9 +211,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 0, 0, -1.6),
         to: on(PLACE.path, 0, 0, 1.8),
-        sideDist: 6.8,
+        sideDist: 4.42,
         side: -1,
-        lead: 1.15,
+        lead: 4.86,
         height: 1.8,
         fov: 46,
       }),
@@ -269,9 +269,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, -0.25, 0, -3.4),
         to: on(PLACE.path, -0.25, 0, -1.55),
-        sideDist: 6.0,
+        sideDist: 3.90,
         side: -1,
-        lead: 1.15,
+        lead: 4.29,
         height: 1.75,
         fov: 46,
       }),
@@ -295,7 +295,7 @@ export const scene1 = storyScene(timing, {
             >
               <IronAxeProp scale={0.95} />
             </LeoPlayer>
-            <BreakableOakTree position={on(PLACE.path, 0.12, 0, -0.68)} />
+            <BreakableOakTree position={on(PLACE.path, 0.48, 0, -0.68)} />
             <PathBackgroundLife t={t + 5} />
           </>
         );
@@ -335,8 +335,8 @@ export const scene1 = storyScene(timing, {
             >
               <IronAxeProp scale={0.95} />
             </LeoPlayer>
-            <BreakableOakTree position={on(PLACE.path, 0.12, 0, -0.68)} chopHit={hitPulse} fallProgress={0} />
-            <Bits position={on(PLACE.path, 0.05, 1.05, -0.78)} t={t * 1.6} count={14} color="#8c6238" power={1.6} />
+            <BreakableOakTree position={on(PLACE.path, 0.48, 0, -0.68)} chopHit={hitPulse} fallProgress={0} />
+            <Bits position={on(PLACE.path, 0.40, 1.05, -0.78)} t={t * 1.6} count={14} color="#8c6238" power={1.6} />
           </>
         );
       },
@@ -362,7 +362,7 @@ export const scene1 = storyScene(timing, {
         const march = travel(on(PLACE.path, -0.35, 0, -1.45), on(PLACE.path, -0.35, 0, 0.15), clamp01((p - 0.2) / 0.8));
         return (
           <>
-            <BreakableOakTree position={on(PLACE.path, 0.32, 0, -0.68)} fallProgress={fall} />
+            <BreakableOakTree position={on(PLACE.path, 0.48, 0, -0.68)} fallProgress={fall} />
             <Bits position={on(PLACE.path, 0.45, 1.15, -0.68)} t={t} count={18} color="#8c6238" power={1.8} />
             <Puffs position={on(PLACE.path, 0.45, 0.85, -0.68)} count={8} spread={0.85} />
             <LeoPlayer
@@ -420,9 +420,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 0, 0, -1.8),
         to: on(PLACE.path, 0, 0, 1.8),
-        sideDist: 7.4,
+        sideDist: 4.81,
         side: -1,
-        lead: 1.15,
+        lead: 5.29,
         height: 1.85,
         fov: 46,
       }),
@@ -495,9 +495,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 1.0, 0, 1.5),
         to: on(PLACE.path, 4.2, 0, 1.5),
-        sideDist: 6.8,
+        sideDist: 4.42,
         side: 1,
-        lead: 1.1,
+        lead: 4.86,
         height: 1.85,
         fov: 46,
       }),
@@ -523,9 +523,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 0, 0, -3.2),
         to: on(PLACE.path, 0, 0, 1.8),
-        sideDist: 5.8,
+        sideDist: 3.77,
         side: 1,
-        lead: 1.15,
+        lead: 4.15,
         height: 1.75,
         fov: 45,
       }),
@@ -608,9 +608,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.path, 0, 0, -0.4),
         to: on(PLACE.path, 0, 0, 0.55),
-        sideDist: 5.2,
+        sideDist: 3.38,
         side: -1,
-        lead: 1.05,
+        lead: 3.72,
         height: 1.55,
         fov: 44,
       }),

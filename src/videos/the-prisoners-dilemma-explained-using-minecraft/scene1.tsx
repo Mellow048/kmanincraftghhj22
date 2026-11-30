@@ -55,9 +55,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.bridge, 0, 0, -2.8),
         to: on(PLACE.bridge, 0, 0, 2.8),
-        sideDist: 7.4,
+        sideDist: 4.81,
         side: 1,
-        lead: 1.2,
+        lead: 5.29,
         height: 1.9,
         fov: 46,
       }),
@@ -491,9 +491,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.bridge, 0, 0, -2.5),
         to: on(PLACE.bridge, 0, 0, 2.8),
-        sideDist: 5.8,
+        sideDist: 3.77,
         side: 1,
-        lead: 1.0,
+        lead: 4.15,
         height: 1.75,
         fov: 44,
       }),

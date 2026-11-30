@@ -80,9 +80,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.square, -0.35, 0, 5.4),
         to: on(PLACE.square, -0.35, 0, 2.2),
-        sideDist: 6.2,
+        sideDist: 4.03,
         side: 1,
-        lead: 1.1,
+        lead: 4.43,
         height: 1.75,
         fov: 46,
       }),
@@ -94,7 +94,7 @@ export const scene1 = storyScene(timing, {
         return (
           <>
             <Hero key="hero" position={w.position} rotationY={w.rotationY} animation="run" animDistance={w.animDistance * 1.2} face="grin" time={t} />
-            <Villager robe={ROBE.farmer} scale={ADULT} position={on(PLACE.square, 0.55, Math.abs(Math.sin(t * 8)) * 0.22, 3.6)} rotationY={-0.45} lean={-0.18} turn={Math.sin(t * 7) * 0.22} />
+            <Villager robe={ROBE.farmer} scale={ADULT} position={on(PLACE.square, 1.65, Math.abs(Math.sin(t * 8)) * 0.22, 4.4)} rotationY={-2.65} lean={-0.18} turn={Math.sin(t * 7) * 0.22} />
             <SquareTownLife t={t + 1} />
           </>
         );
@@ -252,9 +252,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.square, -2.2, 0, 3.8),
         to: on(PLACE.square, -2.2, 0, 0.4),
-        sideDist: 5.0,
+        sideDist: 3.25,
         side: 1,
-        lead: 1.1,
+        lead: 3.58,
         height: 1.35,
         fov: 45,
       }),
@@ -363,9 +363,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.school, 0.35, 0, -2.8),
         to: on(PLACE.school, 0.35, 0, 0.2),
-        sideDist: 5.8,
+        sideDist: 3.77,
         side: 1,
-        lead: 0.9,
+        lead: 4.15,
         height: 1.55,
         fov: 45,
       }),
@@ -392,9 +392,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.school, -0.45, 0, -0.6),
         to: on(PLACE.school, -0.45, 0, 1.6),
-        sideDist: 5.6,
+        sideDist: 3.64,
         side: -1,
-        lead: 0.9,
+        lead: 4.00,
         height: 1.55,
         fov: 45,
       }),
@@ -624,9 +624,9 @@ export const scene1 = storyScene(timing, {
       ...cam.track({
         from: on(PLACE.square, -0.85, 0, 1.2),
         to: on(PLACE.square, -0.85, 0, -2.2),
-        sideDist: 5.4,
+        sideDist: 3.51,
         side: -1,
-        lead: 1.0,
+        lead: 3.86,
         height: 1.65,
         fov: 45,
       }),

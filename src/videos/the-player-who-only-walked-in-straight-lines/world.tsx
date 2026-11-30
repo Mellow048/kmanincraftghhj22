@@ -43,7 +43,7 @@ export const World: React.FC = () => {
         <Tree position={on(PLACE.path, -6.4, 0, -5.8)} height={5.2} />
         <Tree position={on(PLACE.path, 6.4, 0, -5.4)} height={5.4} />
         <Tree position={on(PLACE.path, -7.2, 0, 4.8)} height={5.0} />
-        <Tree position={on(PLACE.path, 7.2, 0, 5.6)} height={5.3} />
+        <Tree position={on(PLACE.path, 11.8, 0, 7.8)} height={5.3} />
         <Tree position={on(PLACE.path, -9.8, 0, -12.0)} height={5.6} />
         <Tree position={on(PLACE.path, 9.6, 0, -11.5)} height={5.6} />
         <Hut at={on(PLACE.path, -8.8, 0, -2.5)} w={4.4} d={4.0} h={3.5} wall="planks" roof="#7d4a26" turn={Math.PI / 2} lit={night} />
