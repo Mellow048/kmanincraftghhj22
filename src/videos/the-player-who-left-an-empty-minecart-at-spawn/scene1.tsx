@@ -3,6 +3,7 @@ import {Creeper} from '../../../Topics/InThisTown';
 import {Rain} from '../../../Topics/InThisTown/endertown';
 import {actor, add, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 import {Track} from './world';
+import {accent, compressedImpact} from '../../serverlore-batch/performance';
 const dusk='overworld-golden',night='overworld-night',day='overworld-day';
 const narrator=torso('narrator'),vale=torso('vale'),vehicle=prop('cart',[0,.48,0],[.69,.68,.63]),rider=prop('cart',[0,1.00,0],[.53,1.08,.63]);
 const mark=(z:number)=>[0,.07,z] as V;
@@ -17,16 +18,26 @@ function cart(at:V,t:number,options:{id?:string;driver?:string;shake?:number;yaw
    {[-1,1].map(j=><Block key={j} position={[s*.33,.017,j*.31]} size={[.148,.16,.152]} color="#333943"/>)}
  </group>)}
  <Block position={[0,.10,0]} size={[.94,.14,1.0]} color="#4c5b68"/>
- {driver&&actor({id:'rider',p:[0,.16,-.07],style:driver,sit:1,time:t,face:'wow',hand:[.43,.76,.38],other:[-.37,.74,.37],look:[0,1.3,2.2]})}
+ {driver&&actor({id:'rider',p:[0,.16,-.07],effort:.26+shake*.21,recoil:Math.max(0,-shake)*.52,bank:-shake*.08,style:driver,sit:1,time:t,face:'wow',hand:[.43,.76,.38],other:[-.37,.74,.37],look:[0,1.3,2.2]})}
  </group>;
 }
 const we=(p:V,t:number,k=1)=><Rain center={add(p,[0,1.48,0])} t={t} area={[8.3,11]} count={29} k={k}/>;
 function railPiece(pos:V){return <group position={pos} rotation={[0,.12,.16]}><Vox kind="planks" size={[.47,.045,.45]} tint="#ad7450"/>{[-1,1].map(s=><Block key={s} position={[s*.13,.06,0]} size={[.045,.047,.47]} color="#aab8bc"/>)}</group>}
 const transfer=(from:number,to:number,p:number)=>mark(from+(to-from)*smooth(p,.02,.96));
-function fixing(p:number,t:number,put:boolean){const u=smooth(p,.21,.72), who=put?'vale':'narrator',z=2;return <>
-  {actor({id:who,p:[-.69,0,1.67],time:t,style:put?'lead':'viewer',crouch:.77*smooth(p,.05,.44),yaw:1.31,face:put?'calm':'brave',look:[0,.28,z],hand:lerp([-.20,.32,1.82],[-.02,.64,1.84],put?1-u:u),held:h=>u<.84||!put?railPiece(h):null})}
-  {(put?u>.84:u<.12)&&<Track z={2}/>}
- </>}
+function fixing(p:number,t:number,put:boolean){
+  const contact=put?.58:.40, locked=put?p>=contact:p<contact;
+  const near:V=[-.05,.12,2.02], high:V=[-.29,.86,1.84], wind:V=[-.38,.99,1.69];
+  const crouch=.80*accent(p,.05,.45,.88), after=smooth(p,contact,.84);
+  const h=p<contact?lerp(put?high:wind,near,smooth(p,.08,contact)):lerp(near,high,after);
+  return <>
+    {locked&&<Track z={2}/>}
+    {actor({id:put?'vale':'narrator',p:[-.62,0,1.74],time:t,style:put?'lead':'viewer',crouch,yaw:1.22,
+      face:put?'calm':'brave',look:[0,.28,2],effort:accent(p,.2,contact,contact+.17),
+      recoil:accent(p,contact-.025,contact+.04,contact+.18),hand:h,other:add(h,[-.19,.01,-.10]),
+      held:h=>locked?null:railPiece(h)})}
+    {p>contact&&flecks([.03,.06,2],smooth(p,contact,contact+.24),'#a79881','rail-grit')}
+  </>;
+}
 import {storyScene,type Timing} from '../../engine';
 import clock from './timing.json';
 export const timing=clock as Timing;
@@ -36,10 +47,10 @@ export const scene1=storyScene(timing,{
  id:'scene1',title:"The Player Who Left an Empty Minecart at Spawn",shots:[
  {cue: '1.01', zone:'track', look:dusk,
   from: add(pt(.02,-9.27,.55),[-1.85,1.30,3.43]),
-  to: add(pt(0,-11.50,.61),add([-1.85,1.30,3.43],[-.20,-.085,-.19])),
+  to: add(pt(0,-11.50,.61),[-2.26,.59,2.63]),
   target: pt(.02,-9.27,.55), targetTo:pt(0,-11.50,.61), fov:61, subjects:[vehicle],
   note: 'The empty minecart rolls into the world-spawn stop with no one in it.',
-  stage: (t,{p})=>((p:number,t:number)=>cart(transfer(-9.1,-11.55,p),t))(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>cart(mark(-9.1-2.45*compressedImpact(p,-.15,.76,1)),t,{shake:.27*Math.sin(t*17)+accent(p,.67,.77,.93)}))(p,t),
  },
  {cue: '1.02', zone:'track', look:day,
   from: add(pt(-.27,1.99,.68),[1.87,2.15,2.73]),
@@ -81,7 +92,7 @@ export const scene1=storyScene(timing,{
   to: add(pt(.05,2.47,.54),add([1.61,1.55,3.14],[-.20,-.085,-.19])),
   target: pt(.01,3.89,.60), targetTo:pt(.05,2.47,.54), fov:62, subjects:[vehicle],
   note: 'From the gravel shoulder, watch the wheels bump at the gap as Vale hurries into view carrying a spare rail.',
-  stage: (t,{p})=>((p:number,t:number)=><>{cart(transfer(4.08,2.41,Math.min(1,p*1.65)),t,{shake:jump(smooth(p,.43,.90),1)})}{actor({id:'vale',p:[-.62,0,.65],time:t,style:'lead',walk:move([-.66,0,-.13],[-.72,0,1.50],p,.12,.92),look:[0,.44,2.42],held:h=>railPiece(h)})}</>)(p,t),
+  stage: (t,{p})=>((p:number,t:number)=><>{cart(add(transfer(4.08,2.41,Math.min(1,p*1.65)),[0,.13*accent(p,.46,.55,.72),0]),t,{shake:2.8*accent(p,.45,.55,.75)})}{actor({id:'vale',p:[-.62,0,.65],time:t,style:'lead',walk:move([-.66,0,-.13],[-.72,0,1.50],p,.12,.92),run:true,look:[0,.44,2.42],held:h=>railPiece(h)})}</>)(p,t),
  },
  {cue: '2.04', zone:'track', look:day,
   from: add(pt(-.34,12.22,1.01),[.76,1.56,3.64]),
@@ -116,7 +127,7 @@ export const scene1=storyScene(timing,{
   to: add(pt(.02,-11.20,.50),add([2.20,1.51,2.97],[-.20,-.085,-.19])),
   target: pt(.02,-11.20,.50), fov:58, subjects:[vehicle], stillReason:"camera-reveal",
   note: 'That same empty cart is waiting. See the narrator touch the metal rim.',
-  stage: (t,{p})=>((p:number,t:number)=><>{cart(mark(-11.33),t)}{actor({id:'narrator',p:[-.48,0,-10.16],time:t,face:'wow',crouch:.54*smooth(p,.12,.68),yaw:2.44,hand:[-.07,.53,-10.9],look:[.0,.7,-11.32]})}{we(mark(-11.3),t)}</>)(p,t),
+  stage: (t,{p})=>((p:number,t:number)=><>{cart(mark(-11.33),t)}{actor({id:'narrator',p:[-.48,0,-10.16],time:t,face:'wow',crouch:.54*smooth(p,.12,.68),yaw:2.44,effort:.41*smooth(p,.12,.72),hand:lerp([-.28,1.10,-10.45],[-.07,.53,-10.9],smooth(p,.16,.65)),look:[.0,.7,-11.32]})}{we(mark(-11.3),t)}</>)(p,t),
  },
  {cue: '4.01', zone:'track', look:night,
   from: add(pt(0,.16,.98),[1.77,1.15,3.86]),
@@ -144,7 +155,7 @@ export const scene1=storyScene(timing,{
   to: add(pt(.3,5.02,.84),add([-2.32,1.01,-3.54],[-.20,-.085,-.19])),
   target: pt(.28,5.91,.90), targetTo:pt(.3,5.02,.84), fov:61, subjects:[vale],
   note: 'See his hand on the spare cart. He’s pushing it back to spawn before the next player needs it.',
-  stage: (t,{p})=>((p:number,t:number)=>{const w=move([.57,0,7.13],[.58,0,4.92],p,.05,.90);return <>{cart([.0,.07,w.position[2]-.79],t)}{actor({id:'vale',p:w.position,walk:w,time:t,style:'lead',face:'brave',hand:[.31,.55,w.position[2]-.43],look:[0,.78,w.position[2]-.83]})}{we(mark(6.4),t)}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const w=move([.57,0,7.13],[.58,0,4.92],p,.05,.90);return <>{cart([.0,.07,w.position[2]-.79],t)}{actor({id:'vale',p:w.position,walk:w,time:t,style:'lead',face:'brave',hand:[.31,.55,w.position[2]-.43],look:[0,.78,w.position[2]-.83],effort:.60,bank:-.07,other:[.30,.55,w.position[2]-.49]})}{we(mark(6.4),t)}</>})(p,t),
  },
  {cue: '5.01', zone:'track', look:dusk,
   from: add(pt(.20,12.75,.93),[.86,1.69,3.46]),

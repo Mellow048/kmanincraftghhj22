@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
-import {Block, MinecraftAvatar, Vox, blendPose, defineFilm, gaitPose, getPose, moveBetween, storyScene, type ShotSubject, type StoryShot, type Timing, type Vec3} from '../engine';
+import {Block, MinecraftAvatar, Vox, blendPose, defineFilm, gaitPose, getPose, storyScene, type ShotSubject, type StoryShot, type Timing, type Vec3} from '../engine';
+import {step} from './performance';
 import {aimHand, grip} from '../pilots/directing-proof/blocking';
 
 export type V=Vec3;
@@ -10,8 +11,8 @@ export const clamp=(p:number)=>Math.min(1,Math.max(0,p));
 export const smooth=(p:number,a=0,b=1)=>{const x=clamp((p-a)/(b-a));return x*x*(3-2*x);};
 export const jump=(p:number,h:number)=>Math.sin(Math.PI*clamp(p))*h;
 export const bearing=(a:V,b:V)=>Math.atan2(b[0]-a[0],b[2]-a[2]);
-export type Move=ReturnType<typeof moveBetween>;
-export const move=(a:V,b:V,p:number,start=.08,end=.90)=>moveBetween(a,b,p,start,end);
+export type Move=ReturnType<typeof step>;
+export const move=step;
 export const torso=(key:string, center:V=[0,1.11,0],size:V=[.50,.84,.41]):ShotSubject=>({key,center,size});
 export const prop=(key:string,center:V,size:V):ShotSubject=>({key,center,size});
 
@@ -20,18 +21,24 @@ const colors:Record<string,[string,string,string,string]>={
   friend:['#729853','#322d2d','#b87d53','#344c36'], helper:['#a569af','#452b24','#eaac79','#3e3055'],
   new:['#2ca591','#5b3427','#c59067','#33434e'], guard:['#b47959','#372f36','#a96f51','#44383b'],
 };
-export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other }: {
+export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other, effort=0, bank=0, recoil=0 }: {
   id:string;p:V;time?:number;style?:string;walk?:Move;yaw?:number;sit?:number;crouch?:number;run?:boolean;
+  effort?:number;bank?:number;recoil?:number;
   face?:'calm'|'smile'|'wow'|'fear'|'brave';look?:V;hand?:V;held?:(h:V)=>ReactNode;other?:V;
 }) {
   const [shirt,hair,skin,legs]=colors[style]??colors.viewer;
   const at=walk?.position??p, dir=yaw??walk?.rotationY??0, rolling=walk?.moving??false, gait=run?'run':'walk';
-  const base=rolling?gaitPose(gait,walk!.animDistance):getPose('idle',time);
-  const planted=blendPose(blendPose(base,getPose('sit',0),sit),getPose('crouch',0),crouch);
+  const idle=getPose('idle',time);
+  const base=walk?blendPose(idle,gaitPose(gait,walk.animDistance),walk.gaitWeight):idle;
+  const crouching=blendPose(base,getPose('crouch',0),crouch);
+  const seated={...getPose('sit',0),head:idle.head,bodyRoll:idle.bodyRoll};
+  const stance=blendPose(crouching,seated,sit);
+  const planted={...stance,bodyPitch:stance.bodyPitch-effort*.31+recoil*.27,
+    bodyRoll:stance.bodyRoll+bank, bodyY:stance.bodyY-recoil*.08};
   const l=other?aimHand(at,dir,planted,-1,other,.94):planted;
   const pose=hand?aimHand(at,dir,l,1,hand,.91):l;
   return [<MinecraftAvatar key={id} position={at} rotationY={dir} animation={rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
-    pose={pose} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} outfit="tee" plantFeet breath={.22} weightShift={.10}/>,
+    pose={pose} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} outfit="tee" plantFeet breath={.64} weightShift={.46}/>,
     held&&<group key={`${id}-held`}>{held(grip(at,dir,pose))}</group>];
 }
 export function WoodBridge({p=[0,0,0],w=2.4,len=3,rail=false}:{p?:V;w?:number;len?:number;rail?:boolean}){

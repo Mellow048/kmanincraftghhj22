@@ -57,8 +57,8 @@ export type VillagerProps = {
   hat?: "none" | "straw" | "wide";
   /** A child: the same face on a slightly bigger head. */
   kid?: boolean;
-  /** Sitting, the way a doll sits: legs straight out in front. Put `position` 0.56 m × scale under the seat. */
-  sit?: boolean;
+  /** Sitting, boolean or 0–1 blend: legs straight out in front. Put `position` 0.56 m × scale under the seat. */
+  sit?: boolean | number;
   phase?: number;
   /** Anything worn on the head. It is drawn in the head, so it nods and turns with it: the top of the head is 10 × U up. */
   headwear?: React.ReactNode;
@@ -129,11 +129,12 @@ export const Villager: React.FC<VillagerProps> = ({
   const shake = strain * Math.sin(t * 41 + phase);
   const shut = (t + phase * 1.7) % 3.3 < 0.12;
   const sleeve = shade(robe, 0.07);
+  const seated = typeof sit === "boolean" ? Number(sit) : clamp(sit, 0, 1);
 
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
       {[-1, 1].map((s) => (
-        <group key={s} position={[s * 2 * u, 12 * u, 0]} rotation={[sit ? -Math.PI / 2 : s * swing, 0, 0]}>
+        <group key={s} position={[s * 2 * u, 12 * u, 0]} rotation={[-Math.PI / 2 * seated + s * swing * (1 - seated), 0, 0]}>
           <Block position={[0, -6 * u, 0]} size={[3.8 * u, 12 * u, 4 * u]} color={shade(robe, -0.3)} />
         </group>
       ))}

@@ -13,7 +13,7 @@ import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`, `export { step, compressedImpact } from './src/serverlore-batch/performance';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -936,4 +936,22 @@ test('Bridge rescue keeps the rail grip, shared rope and shoe impacts on the pic
     ))));
     assert.ok(Math.abs(bottom-.018)<.012,'the tilted sole meets the flagstone at the tap');
   }
+});
+
+test('ServerLore remaster footfalls blend in and out and contact has follow-through', () => {
+  const { step, compressedImpact } = mod;
+  const a = [0, 0, 0], b = [2, .5, 0];
+  const frames = Array.from({length: 61}, (_, i) => step(a,b,i/60,.10,.90));
+  assert.deepEqual(frames[0].position,a);
+  assert.deepEqual(frames[60].position,b);
+  assert.equal(frames[60].gaitWeight,0);
+  assert.equal(frames[60].animDistance,2); // the vertical rise cannot accelerate the gait
+  assert.equal(frames[30].gaitWeight,1);
+  assert.ok(frames[7].gaitWeight>0 && frames[7].gaitWeight<.1);
+  assert.ok(frames[53].gaitWeight>0 && frames[53].gaitWeight<.1);
+  assert.ok(frames.every((f,i)=>i===0||f.animDistance>=frames[i-1].animDistance));
+  assert.ok(step(a,b,0,-.25,1.25).gaitWeight>0); // already in motion at a cut
+  assert.equal(compressedImpact(.42,.12,.42,.73),1);
+  assert.ok(compressedImpact(.52,.12,.42,.73)<.98);
+  assert.equal(compressedImpact(.73,.12,.42,.73),1);
 });

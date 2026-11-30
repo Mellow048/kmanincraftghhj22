@@ -1,5 +1,6 @@
 import {Block, Glow, Vox, type StoryShot} from '../../engine';
 import {actor, add, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
+import {accent, compressedImpact} from '../../serverlore-batch/performance';
 const day='overworld-golden',dark='overworld-night';
 const ivo=torso('ivo'),narr=torso('narrator'),portal=prop('portal',[0,1.34,0],[1.44,2.11,.45]);
 const slab=(p:V,key='rock',size:V=[.53,.31,.53])=><Vox key={key} kind="cobble" position={p} size={size} tint="#9a9590" />;
@@ -25,10 +26,22 @@ const edge=([x,y,z]:V=[0,0,0])=> <group key="ledge" position={[x,y,z]}>
  <Vox kind="basalt" position={[0,-.24,-.25]} size={[2.62,.48,2.17]}/>
  <Vox kind="stoneBrick" position={[-.48,-.13,1.05]} size={[.74,.26,.48]} tint="#816d65"/>
  </group>;
-const close = (p:number,t:number,y=-1.02)=>{let q=smooth(p,.17,.64);return <>{arch([0,0,y],t,1-q)}{actor({id:'ivo',p:[-.78,0,-.05],time:t,style:'lead',face:'brave',yaw:2.47,look:[0,.84,y+.22],hand:lerp([-.42,1.12,-.25],[-.20,.62,-.55],q),held:h=>bucket(h,q)})}{p>.19&&p<.86&&<><Block position={[-.28,.11+(1-q)*.37,y+.44]} size={[.16+.46*q,.15+.36*(1-q),.13+.47*q]} color="#4595c4" opacity={.68*(1-q*.45)}/>{flecks([-.21,.32,y+.46],q,'#8bd7e4')}</>}</>};
+const close=(p:number,t:number,z=-1.02)=>{
+ const dip=accent(p,.07,.32,.74), tip=smooth(p,.07,.35)*(1-smooth(p,.52,.81));
+ const h=lerp([-.59,.94,-.25],[-.23,.83,-.60],smooth(p,.06,.31));
+ const down=smooth(p,.31,.56),lit=1-smooth(p,.34,.42);
+ return <>{arch([0,0,z],t,lit)}
+  {actor({id:'ivo',p:[-.78,0,-.05],time:t,style:'lead',face:'brave',yaw:2.47,look:[0,.52,z+.22],
+   effort:.59*dip,crouch:.31*dip,hand:h,held:h=>bucket(h,tip)})}
+  {p>.27&&p<.59&&[0,1,2,3].map((i)=>{const q=smooth(p,.27+i*.024,.40+i*.037);
+    return <Block key={i} position={lerp([-.16,.73,-.67],[-.19+i*.08,.10,z+.30],q)}
+     size={[.09,.13,.09]} color="#63bada" opacity={.82*(1-down*.69)}/>;})}
+   {p>.38&&p<.82&&flecks([-.21,.19,z+.30],smooth(p,.38,.82),'#8bd7e4')}
+ </>;
+};
 function brace(p:number,t:number,o:{start?:V;end?:V;id?:string;look?:V;face?:'fear'|'brave'|'wow';crouch?:number;style?:string;hand?:V}={}){
- const a=o.start??[.21,0,-.02],b=o.end??[.25,0,.88],w=move(a,b,p,.03,.80);
- return actor({id:o.id??'narrator',p:a,walk:w,time:t,style:o.style,yaw:w.moving?w.rotationY:.26,look:o.look??[.41,-1.1,2.02],face:o.face??'fear',crouch:(o.crouch??.78)*smooth(p,.38,.78),hand:o.hand});
+ const a=o.start??[.21,0,-.02],b=o.end??[.25,0,.88],w=move(a,b,p,-.10,.60), stumble=accent(p,.36,.60,.83);
+ return actor({id:o.id??'narrator',p:a,walk:w,time:t,style:o.style,yaw:w.rotationY+.12*smooth(p,.49,.80),look:o.look??lerp([.34,1.21,2.26],[.41,-1.1,2.02],smooth(p,.40,.65)),face:o.face??'fear',run:true,crouch:(o.crouch??.78)*smooth(p,.43,.72),recoil:stumble,bank:-.16*stumble,hand:o.hand?lerp(add(w.position,[.23,.72,.21]),o.hand,smooth(p,.36,.57)):undefined,other:add(w.position,[-.29-.25*stumble,1-.18*stumble,.15])});
 }
 function ghast(p:V,t:number,yaw=0){return <group key="ghast" position={p} rotation={[0,yaw,0]}>
  <Vox kind="wool" position={[0,0,0]} size={[1.55,1.59,1.46]} tint="#ded0ce"/>
@@ -118,7 +131,7 @@ export const scene1=storyScene(timing,{
   to: add(pt(.56,.64,.99),add([1.76,1.45,3.46],[-.20,-.085,-.19])),
   target: pt(.56,.64,.99), fov:62, subjects:[prop('ledge',[0,0,0],[.68,.36,.63])], stillReason:"camera-reveal",
   note: 'Earlier: a ghast fireball crosses the tiny landing; the outer block breaks loose.',
-  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.20,.65);return <>{archCliff(t)}{edge()}{q<.93&&slab([.79,-.20-.8*q,1.04+q*.57],'oldslab',[.60,.42,.73])}{spark(lerp([2.57,2.98,5.88],[.88,.17,1.15],q),q)}{q>.70&&flecks([.79,.03,1.19],smooth(q,.7,1),'#a0877b')} {ghast([1.44,2.87,5.65],t,Math.PI)}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.08,.57),f=smooth(p,.57,.97);return <>{archCliff(t)}{edge()}{p<.98&&<group position={[.79+.24*f,-.20-1.58*f,1.04+f*.57]} rotation={[f*1.21,f*.51,f*2.1]}>{slab([0,0,0],'oldslab',[.60,.42,.73])}</group>}{p<.58&&spark(lerp([2.57,2.98,5.88],[.88,.17,1.15],q),q)}{p>.555&&flecks([.79,.03,1.19],smooth(p,.555,.91),'#a0877b')} {ghast([1.44,2.87,5.65],t,Math.PI)}</>})(p,t),
  },
  {cue: '3.02', zone:'green', look:day,
   from: add(pt(-.31,-.49,1.08),[2.03,1.32,3.65]),

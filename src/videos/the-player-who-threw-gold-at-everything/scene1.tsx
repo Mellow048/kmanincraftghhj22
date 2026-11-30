@@ -1,6 +1,7 @@
 import {Block, Vox, type StoryShot} from '../../engine';
 import {GoldIngot, GoldBootPair, Piglin} from '../in-this-town-nobody-wears-gold/kit';
 import {actor, add, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
+import {accent, compressedImpact} from '../../serverlore-batch/performance';
 const nether='overworld-night',gate='lantern-night';
 const nia=torso('nia'),hero=torso('narrator'),kit=torso('kit'),pig=torso('pig',[0,1.03,0],[.47,.74,.42]),gold=prop('gold',[0,.07,0],[.40,.12,.23]);
 const mN=[-.65,0,-.58] as V,mK=[-.99,0,4.99] as V,mR=[.55,0,-1.52] as V;
@@ -23,14 +24,21 @@ export const scene1=storyScene(timing,{
   to: add(pt(-.28,-.06,.95),add([1.40,1.33,-3.92],[-.20,-.085,-.19])),
   target: pt(-.28,-.06,.95), fov:62, subjects:[nia],
   note: 'Nia snaps her arm out toward the two charging piglins. The bright ingot breaks the dark and hits the bridge.',
-  stage: (t,{p})=>((p:number,t:number)=>{let q=smooth(p,.09,.53);return <>{actor({id:'nia',p:mN,time:t,style:'lead',face:'brave',hand:lerp([-.41,1.09,-.57],[-.14,.61,-.26],q),look:[.03,.86,1.12],held:h=>p<.15?goldAt(h,.83):null})}{p>=.15&&drop(p,[-.30,.93,-.37],[.14,.023,.51])}{runPig([.45,0,2.68],[.38,0,.85],p,{inspect:true})}{runPig([-.44,0,3.92],[-.71,0,1.36],p,{id:'pig2',seed:2})}</>})(p,t),
+  stage: (t,{p})=>{const release=.22, drive=accent(p,.08,release,.47), a:V=[-.29,.92,-.22], b:V=[.38,.065,.63];
+    const hand=p<.09?lerp([-.49,1.09,-.44],[-.51,1.32,-.79],smooth(p,0,.09)):
+      p<release?lerp([-.51,1.32,-.79],a,smooth(p,.09,release)):lerp(a,[-.04,.91,.02],smooth(p,release,.43));
+    return <>{actor({id:'nia',p:mN,time:t,style:'lead',yaw:.24+.35*drive,face:'brave',hand,
+      effort:.7*drive,bank:-.15*drive,look:[.03,.86,1.12],held:h=>p<release?goldAt(h,.83):null})}
+      {p>=release&&goldAt(arc(a,b,compressedImpact(p,release,.52,.70),.31),.83)}
+      {runPig([.45,0,2.68],[.38,0,.85],p,{inspect:true})}{runPig([-.44,0,3.92],[-.71,0,1.36],p,{id:'pig2',seed:2})}</>;
+  },
  },
  {cue: '1.02', zone:'bridge', look:nether,
   from: add(pt(.38,-.37,.82),[-1.82,1.83,-3.49]),
   to: add(pt(.38,-.37,.82),add([-1.82,1.83,-3.49],[-.20,-.085,-.19])),
   target: pt(.38,-.37,.82), fov:59, subjects:[hero],
   note: 'From the narrator’s side, he scoops the second bar off the floor instead of running.',
-  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.38,.84);return <>{actor({id:'narrator',p:[.55,0,-.34],yaw:-1.8,time:t,crouch:jump(smooth(p,.07,.90),.92),look:[.10,.18,-.38],hand:lerp([.14,.31,-.39],[.24,1.12,-.34],q),held:h=>q>.25?goldAt(h,.82,'taken'):null})}{q<=.25&&goldAt([.14,.035,-.36],.88)}{runPig([.50,0,2.01],[.58,0,.99],p,{id:'pig2'})}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.37,.81);return <>{actor({id:'narrator',p:[.55,0,-.34],yaw:-1.8,time:t,crouch:jump(smooth(p,.07,.90),.92),look:[.10,.18,-.38],hand:p<.37?lerp([.39,1.04,-.27],[.14,.085,-.36],smooth(p,.07,.37)):lerp([.14,.085,-.36],[.24,1.12,-.34],q),effort:.69*accent(p,.14,.38,.68),held:h=>p>=.37?goldAt(h,.82,'taken'):null})}{p<.37&&goldAt([.14,.035,-.36],.88)}{runPig([.50,0,2.01],[.58,0,.99],p,{id:'pig2'})}</>})(p,t),
  },
  {cue: '1.03', zone:'bridge', look:nether,
   from: add(pt(.40,1.11,.90),[1.03,1.22,-3.33]),
@@ -128,7 +136,7 @@ export const scene1=storyScene(timing,{
   to: add(pt(.14,2.13,.84),add([1.55,1.47,3.56],[-.20,-.085,-.19])),
   target: pt(.14,2.13,.84), fov:57, subjects:[hero],
   note: 'Close on the same hand as before: this time it opens and lets the gold fall.',
-  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.35,.77);return <>{actor({id:'narrator',p:[.43,0,1.91],time:t,face:'brave',yaw:-.93,look:[.15,.39,2.54],hand:lerp([.39,1.12,2.27],[.13,.70,2.47],q),held:h=>p<.35?goldAt(h,.84):null})}{p>=.35&&goldAt(arc([.28,1.00,2.32],[.16,.035,2.68],q,.13))}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.35,.77);return <>{actor({id:'narrator',p:[.43,0,1.91],time:t,face:'brave',yaw:-.93,look:lerp([.44,1.38,3.29],[.15,.39,2.54],smooth(p,.16,.52)),effort:.53*accent(p,.19,.44,.79),hand:lerp([.39,1.12,2.27],[.13,.70,2.47],q),held:h=>p<.35?goldAt(h,.84):null})}{p>=.35&&goldAt(arc([.28,1.00,2.32],[.16,.035,2.68],q,.13))}</>})(p,t),
  },
  {cue: '5.01', zone:'bridge', look:nether,
   from: add(pt(.33,2.83,.90),[1.96,1.41,-3.18]),
