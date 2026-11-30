@@ -1,5 +1,7 @@
 # AGENTS.md — The Director's Contract
 
+**Before remastering or delivering a Short:** use the owner’s [Shorts quality standard](docs/SHORTS-QUALITY.md) for post-hook pace, cameras, character contact and gaze, grounded sets, and depth flicker.
+
 **Directing new InThisTown, ServerLore or Explainer films?** Use the [picture gate](docs/PICTURE-GATE.md) before rendering. It checks the authored lens and required 9:16 subjects on every output frame. The [framework audit](docs/FRAMEWORK-AUDIT.md) documents what the three breakout references do and what the checks can actually prove.
 
 ## 0. Before everything: read [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)

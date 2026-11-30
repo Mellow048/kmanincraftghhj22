@@ -1,5 +1,7 @@
 # Direct the short, not the camera rig
 
+For the owner’s post-hook review rubric, see [What makes a Short good](SHORTS-QUALITY.md).
+
 Read the [owner's brief](../MASTERPROMPT-01.md) and the chosen topic first. For **In This Town**, the [owner's notes](../Topics/InThisTown/OWNER.md) and [reference index](../Topics/InThisTown/reference/README.md) are the standard. That index also labels rejected versions, origins and work not yet approved. A folder in `reference/` isn't itself an endorsement.
 
 ## Before the script: pick the comparison

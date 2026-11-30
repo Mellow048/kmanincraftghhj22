@@ -36,3 +36,16 @@ The four opening shot sequences, recorded narration, and cue clocks are carried 
 | Nether Portal | `2.03` | Ivo places the ledge block from below (`2.04`); the fireball breaks it and the narrator catches Ivo (`4.02`–`4.03`); supports go in one at a time before a newcomer runs across the same drop (`4.04`–`5.04`). |
 
 Foley marks were rebuilt around the authored hits, steps, and placements. Rendered frame samples were used to check silhouettes, prop visibility, and framing; they are not full-speed playback or a listening pass. Review the revised timelines in Studio before approving another full-resolution render. Keep the rejected MP4s out of any new handoff.
+
+## Rig, depth and coverage remaster
+
+The owner flagged a slow post-hook stretch, arms going through the torso, eyelines missing partners, depth shimmer and skyblock-like sets. The [Shorts quality standard](SHORTS-QUALITY.md) is the standing review checklist. The first three seconds keep the previous cut structure; the new coverage uses the original cue and audio timeline, with selected tighter contact windows.
+
+| Film | What to check in the revised timeline |
+| --- | --- |
+| Boats | `2.03`: Sela turns her shoulders, then points behind the skiff. `3.04`: cut from the arriving narrator to a villager stepping out. `5.01` and `6.04`: check bank parallax, torch clearance and both rowing silhouettes. |
+| Minecart | `2.02`: the near hand gets the rail out of the gap. `4.03`: a reverse keeps Vale and the ridden cart in the same encounter. `5.02`: both rail stops read as separate placements. Watch the rail seams and platform beside the new track. |
+| Gold | `4.01`–`4.02`: see where the boots land before the guard's attention changes. `5.04`: the receiving hand enters the shared space, below both faces. The Nether bridge deck and landings no longer share a coplanar overlap. |
+| Nether Portal | `2.02`–`2.04`: see the foot, drop and Ivo's upward reach. `3.02`: follow Ivo out of the portal before he shuts it. `4.04`: see both placements from different sides on the same clock. The cavern has its own skyless lighting preset and continuous lava below the crossing. |
+
+Rendered check frames and pre-render rehearsal inform this pass. Neither can establish that every moving seam is clean or that the whole cut plays well with sound; review uninterrupted playback before signing off a new full-length export.

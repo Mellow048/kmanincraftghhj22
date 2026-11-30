@@ -1,8 +1,8 @@
 import {actionBeat, Block, Glow, Torch, Vox, traverse, type StoryShot} from '../../engine';
 import {GoldIngot, GoldBootPair, Piglin} from '../in-this-town-nobody-wears-gold/kit';
-import {actor, add, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
+import {directedCoverage, actor, add, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 import {accent} from '../../serverlore-batch/performance';
-const nether='overworld-night',gate='lantern-night';
+const nether='overworld-night',gate='lantern-night',cavern='nether-cavern';
 const nia=torso('nia'),hero=torso('narrator'),kit=torso('kit'),pig=torso('pig',[0,1.03,0],[.47,.74,.42]),gold=prop('gold',[0,.07,0],[.40,.12,.23]);
 const mN=[-.65,0,-.58] as V,mK=[-.99,0,4.99] as V,mR=[.55,0,-1.52] as V;
 function goldAt(p:V,s=1,id='gold'){return <group key={id} position={p}><GoldIngot scale={s}/></group>}
@@ -38,7 +38,7 @@ const drawBait=(t:number,id:string,from:V,to:V,release:number,land:number)=>{
  const q=Math.min(1,Math.max(0,(t-release)/(land-release))), bounce=.06*accent(t,land,land+.075,land+.17);
  return goldAt(add(arc(from,to,q,.24),[0,bounce,0]),.9,id);
 };
-export const scene1=storyScene(timing,{
+export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
  id:'scene1',title:"The Player Who Threw Gold at Everything",shots:[
  {cue: '1.01', zone:'bridge', look:nether,
   from: add(pt(-.28,-.06,.95),[1.40,1.33,-3.92]),
@@ -62,35 +62,35 @@ export const scene1=storyScene(timing,{
   note: 'From the narrator’s side, he scoops the second bar off the floor instead of running.',
   stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.37,.81);return <>{actor({id:'narrator',p:[.55,0,-.34],yaw:-1.8,time:t,crouch:jump(smooth(p,.07,.90),.92),look:[.10,.18,-.38],hand:p<.37?lerp([.39,1.04,-.27],[.14,.085,-.36],smooth(p,.07,.37)):lerp([.14,.085,-.36],[.24,1.12,-.34],q),effort:.69*accent(p,.14,.38,.68),held:h=>p>=.37?goldAt(h,.82,'taken'):null})}{p<.37&&goldAt([.14,.035,-.36],.88)}{runPig([.50,0,2.01],[.58,0,.99],p,{id:'pig2'})}</>})(p,t),
  },
- {cue: '1.03', zone:'bridge', look:nether,
+ {cue: '1.03', zone:'bridge', look:cavern,
   from: add(pt(.40,1.11,.90),[1.03,1.22,-3.33]),
   to: add(pt(.42,.96,.90),add([1.03,1.22,-3.33],[-.20,-.085,-.19])),
   target: pt(.40,1.11,.90), targetTo:pt(.42,.96,.90), fov:55, subjects:[pig],
   note: 'Low on the bridge: the first piglin stops and holds the ingot near its eyes.',
   stage: (t,{p})=>((p:number,_t:number)=>runPig([.52,0,1.88],[.37,0,.81],p,{inspect:true}))(p,t),
  },
- {cue: '1.04', zone:'bridge', look:nether,
+ {cue: '1.04', zone:'bridge', look:cavern,
   from: add(pt(.05,.51,1.01),[2.47,1.86,-3.46]),
   to: add(pt(.26,-.77,.98),add([2.47,1.86,-3.46],[-.20,-.085,-.19])),
   target: pt(.05,.51,1.01), targetTo:pt(.26,-.77,.98), fov:62, subjects:[torso('chase')],
   note: 'The other piglins keep running and force the narrator backward toward the portal.',
   stage: (t,{p})=>((p:number,t:number)=><>{runPig([.06,0,1.54],[.44,0,-.87],p,{id:'chase'})}{runPig([-.78,0,2.42],[-.69,0,.21],p,{id:'pig2',seed:1})}{actor({id:'narrator',p:mR,walk:move([.49,0,-.98],[.52,0,-2.15],p,.18,.85),face:'fear',run:true,time:t,look:[.06,1.47,.16]})}</>)(p,t),
  },
- {cue: '2.01', zone:'bridge', look:nether,
+ {cue: '2.01', zone:'bridge', look:cavern,
   from: add(pt(.40,-1.38,1.08),[-2.03,1.40,-3.22]),
   to: add(pt(.47,-1.83,1.02),add([-2.03,1.40,-3.22],[-.20,-.085,-.19])),
   target: pt(.40,-1.38,1.08), targetTo:pt(.47,-1.83,1.02), fov:61, subjects:[hero],
   note: 'In his hand, the ingot he picked up fills the foreground as he backs off.',
   stage: (t,{p})=>((p:number,t:number)=>{const w=move([.69,0,-1.31],[.46,0,-2.02],p,.33,.82);return actor({id:'narrator',p:w.position,walk:w,time:t,face:'wow',look:[-.69,1.38,-.13],hand:lerp([.83,.92,-1.62],[.51,1.11,-1.85],smooth(p,.25,.82)),held:h=>goldAt(h,.92,'inhand')})})(p,t),
  },
- {cue: '2.02', zone:'bridge', look:nether,
+ {cue: '2.02', zone:'bridge', look:cavern,
   from: add(pt(-.33,.13,.84),[2.42,1.6,-3.83]),
   to: add(pt(-.32,.64,.87),add([2.42,1.6,-3.83],[-.20,-.085,-.19])),
   target: pt(-.33,.13,.84), targetTo:pt(-.32,.64,.87), fov:62, subjects:[nia],
   note: 'Nia steps toward the far side and tosses another ingot out in front of Kit.',
   stage: (t,{p})=>((p:number,t:number)=>{const w=move(mN,[-.45,0,.64],p,.03,.65);return <>{actor({id:'nia',p:w.position,walk:w,time:t,style:'lead',face:'brave',look:[-.88,1.23,4.29],hand:[-.28,.94,.64],held:h=>p<.21?goldAt(h,.91):null})}{p>.20&&drop(p,[-.28,1.02,.69],[.48,.025,2.03])}{runPig([.61,0,3.14],[.52,0,2.28],p,{id:'pigB',inspect:true})}</>})(p,t),
  },
- {cue: '2.04', zone:'bridge', look:nether,
+ {cue: '2.04', zone:'bridge', look:cavern,
   from: [1.56,1.98,6.63],
   to: [1.68,1.47,6.15],
   target:[-.86,.96,4.94],targetTo:[-.63,.95,4.82],fov:58,subjects:[kit],
@@ -99,14 +99,14 @@ export const scene1=storyScene(timing,{
    const hide=actionBeat(t,1.48,{strike:.14,recover:.43});return actor({id:'kit',p:w.position,walk:w,time:t,style:'new',face:'fear',crouch:.23+.45*hide.contact,
    look:[-.49,1.25,2.38],hand:add(w.position,[.28,.88,-.22]),held:h=>sword(h)}); },
  },
- {cue: '3.01', zone:'bridge', look:nether,
+ {cue: '3.01', zone:'bridge', look:cavern,
   from: add(pt(-.5,5.43,1.0),[2.15,1.71,-3.62]),
   to: add(pt(-.55,5.43,.95),add([2.15,1.71,-3.62],[-.20,-.085,-.19])),
   target: pt(-.5,5.43,1.0), targetTo:pt(-.55,5.43,.95), fov:60, subjects:[kit],
   note: 'A flashback to Kit taking his first steps onto the bridge, clutching a stone sword.',
   stage: (t,{p})=>((p:number,t:number)=>{const w=move([.23,0,6.33],[-.68,0,5.43],p,.05,.86);return actor({id:'kit',p:w.position,walk:w,time:t,style:'new',face:'wow',look:[.47,1.53,1.5],held:h=>sword(h)})})(p,t),
  },
- {cue: '3.02', zone:'bridge', look:nether,
+ {cue: '3.02', zone:'bridge', look:cavern,
   from: [.88,1.76,7.23],
   to: [1.05,1.07,7.55],
   target:[-.77,.80,4.88],targetTo:[-.81,.42,4.94],fov:54,subjects:[torso('kit',[0,.62,0],[.44,.74,.39])],stillReason:"camera-reveal",
@@ -114,7 +114,7 @@ export const scene1=storyScene(timing,{
   stage: (t)=>{const ready=actionBeat(t,1.45,{strike:.15,recover:.42});return actor({id:'kit',p:mK,time:t,style:'new',yaw:.84,face:'fear',look:[.5,1.28,3.23],crouch:.30+.39*ready.contact,
     hand:lerp([-.65,.71,4.73],[-.44,1.13,4.97],ready.contact),held:h=>sword(h)}); },
  },
- {cue: '3.04', zone:'bridge', look:nether,
+ {cue: '3.04', zone:'bridge', look:cavern,
   from: [2.84,2.55,5.42],
   to: [1.67,2.32,5.87],
   target:[.49,1.00,2.30],targetTo:[.33,.96,3.29],fov:64,subjects:[pig],
@@ -124,7 +124,7 @@ export const scene1=storyScene(timing,{
     {actor({id:'kit',p:mK,time:t,style:'new',yaw:2.72,face:'fear',crouch:.58+.25*flinch.contact,recoil:flinch.contact*.79,
       look:[-.06,1.32,3.37],hand:[-.72,.83,4.76],held:h=>sword(h)})}</>; },
  },
- {cue: '4.01', zone:'bridge', look:nether,
+ {cue: '4.01', zone:'bridge', look:cavern,
   from: [1.62,2.31,-.29],
   to: [1.63,1.69,1.26],
   target:[-.46,.91,2.29],targetTo:[-.48,.75,2.66],fov:64,subjects:[nia],
@@ -133,16 +133,16 @@ export const scene1=storyScene(timing,{
    const bounce=.14*accent(t,1.32,1.41,1.57);return <>
     {actor({id:'nia',p:[-.50,0,2.19],time:t,style:'lead',yaw:.14,face:'brave',effort:.82*toss.contact,look:[-.74,1.16,4.73],
        hand:lerp([-.28,1.05,2.12],release,toss.contact),held:h=>t<.88?<GoldBootPair position={h} scale={.74}/>:null})}
-    {t>=.88&&<GoldBootPair position={add(arc(release,bootsMark,k,.28),[0,bounce,0])} rotationY={k*2.1} scale={.74}/>}
+    {t>=.88&&<group key="thrown-boots" position={add(arc(release,bootsMark,k,.28),[0,bounce,0])}><GoldBootPair position={[0,0,0]} rotationY={k*2.1} scale={.74}/></group>}
     {t>1.32&&t<1.65&&<Glow position={bootsMark} color="#ffb633" size={.52} opacity={.30*accent(t,1.32,1.38,1.65)}/>}
    </>; },
  },
- {cue: '4.02', zone:'bridge', look:nether,
+ {cue: '4.02', zone:'bridge', look:cavern,
   from: [2.11,1.57,1.10],
   to: [1.99,1.34,1.05],
   target:[.38,.77,3.67],fov:59,subjects:[pig],
   note: 'The ingot clinks down beside the boots. The guard drops his sword arm and looks away from Kit.',
-  stage: (t)=>{const land=1.36, look=smooth(t,land,land+.38),w=traverse([.52,0,3.91],[.40,0,3.57],t,1.43,1.87);return <>
+  stage: (t)=>{const land=1.36, look=smooth(t,land,land+.38),w=t<1.39?traverse([.58,0,4.08],[.52,0,3.91],t,.19,.71):traverse([.52,0,3.91],[.40,0,3.57],t,1.43,1.87);return <>
    <Piglin key="pig" position={w.position} rotationY={-2.72+.44*look} walk={w.animDistance} gaitWeight={w.gaitWeight} raise={.93*(1-look)}
      calm={look} headPitch={.56*look} inspect={smooth(t,1.94,2.20)} holdGold={t>1.99}/>
    {actor({id:'nia',p:[-.58,0,2.04],time:t,style:'lead',face:'brave',yaw:.35,look:[.45,1.14,3.91],
@@ -151,7 +151,7 @@ export const scene1=storyScene(timing,{
    <GoldBootPair position={bootsMark} scale={.74}/>{t>=.91&&t<1.99&&drawBait(t,'nia-bait',[-.48,1.14,2.29],[.31,.055,3.39],.91,land)}
   </>; },
  },
- {cue: '4.03', zone:'bridge', look:nether,
+ {cue: '4.03', zone:'bridge', look:cavern,
   from: [2.90,2.13,5.74],
   to: [1.96,1.89,5.76],
   target:[-.42,.94,4.48],targetTo:[-.31,.94,4.14],fov:62,subjects:[kit],
@@ -162,7 +162,7 @@ export const scene1=storyScene(timing,{
     <Piglin position={[.57,0,3.45]} rotationY={2.70-3.02*turn.drive} headYaw={-.68*turn.anticipation} raise={.25+.70*turn.drive}/>
     <GoldBootPair position={bootsMark} scale={.74}/></>; },
  },
- {cue: '4.04', zone:'bridge', look:nether,
+ {cue: '4.04', zone:'bridge', look:cavern,
   from: [1.92,2.35,4.90],
   to: [1.68,1.76,4.53],
   target:[.22,.90,2.21],targetTo:[.34,.70,2.15],fov:58,subjects:[hero],
@@ -173,7 +173,7 @@ export const scene1=storyScene(timing,{
     {t>=.91&&drawBait(t,'dropped',[.19,.88,2.39],baitAt,.91,1.28)}
   </>; },
  },
- {cue: '5.01', zone:'bridge', look:nether,
+ {cue: '5.01', zone:'bridge', look:cavern,
   from: [1.89,1.90,.23],
   to: [1.48,1.33,.44],
   target:[.41,.88,3.36],targetTo:[.38,.61,2.86],fov:58,subjects:[pig],
@@ -184,7 +184,7 @@ export const scene1=storyScene(timing,{
     headPitch={.62*start-.27*reach} raise={.94*(1-start)} calm={start} holdGold={t>=1.28} inspect={reach}/>
   </>; },
  },
- {cue: '5.02', zone:'bridge', look:nether,
+ {cue: '5.02', zone:'bridge', look:cavern,
   from: [-.53,2.28,.38],
   to: [-1.11,1.95,-1.50],
   target: pt(-.64,4.13,.80), targetTo:pt(-.57,2.19,.83),fov:65,subjects:[kit],
@@ -215,14 +215,22 @@ export const scene1=storyScene(timing,{
   to: [1.25,1.91,1.36],
   target:[-.06,1.04,-2.06],targetTo:[-.11,.99,-1.92],fov:60,subjects:[kit,torso('new2')],
   note: 'The newcomer comes through bare-booted. Kit steps in, offers his pair and puts the boots in the newcomer’s hands.',
-  stage: (t)=>{const to:V=[.47,0,-2.21],w=traverse([.26,0,-3.25],to,t,-.1,.88);const pass=actionBeat(t,1.64,{windup:.29,strike:.23,recover:.42});
-  const turn=smooth(t,.94,1.37),h:V=[-.02,.97,-1.98];return <>
-   {actor({id:'kit',p:[-.53,0,-1.82],time:t,style:'new',face:'smile',yaw:1.54,look:[.39,1.32,-2.22],
-     hand:lerp([-.29,.79,-1.54],h,pass.contact),held:k=>t<1.64?<GoldBootPair position={k} scale={.73}/>:null})}
-   {actor({id:'new2',p:w.position,walk:w,time:t,style:'helper',face:t<1.6?'wow':'smile',yaw:t>.90?w.rotationY-1.44*turn:undefined,
-     look:lerp([.21,1.34,-.89],[-.53,1.24,-1.82],turn),hand:t<1.64?lerp([.59,.73,-1.87],h,pass.drive):lerp(h,[.30,1.0,-1.97],pass.settle),
+  stage: (t)=>{const to:V=[.46,0,-2.44],w=traverse([.26,0,-3.25],to,t,-.1,.88);const pass=actionBeat(t,1.64,{windup:.29,strike:.23,recover:.42});
+  const turn=smooth(t,.94,1.37),h:V=[0,.938,-2.10];return <>
+   {actor({id:'kit',p:[-.46,0,-1.76],time:t,style:'new',face:'smile',yaw:Math.PI/2,look:[.46,1.46,-2.44],
+     hand:lerp([-.33,.78,-2.04],h,pass.contact),held:k=>t<1.64?<GoldBootPair position={k} scale={.73}/>:null})}
+   {actor({id:'new2',p:w.position,walk:w,time:t,style:'helper',face:t<1.6?'wow':'smile',yaw:t>.90?w.rotationY+(-Math.PI/2-w.rotationY)*turn:undefined,
+     look:lerp([.21,1.34,-.89],[-.46,1.46,-1.76],turn),hand:t<1.64?lerp([.33,.75,-2.04],h,pass.drive):lerp(h,[.28,.80,-1.99],pass.settle),
      held:k=>t>=1.64?<GoldBootPair position={k} scale={.73}/>:null})}
    <GoldBootPair position={[-1.42,.68,-1.68]} scale={.75}/></>; },
  },
  ]
-});
+}, {
+ '1.04':{opening:{from:[1.79,1.42,-2.99],to:[1.88,1.51,-4.24],target:[.21,.92,1.20],targetTo:[.29,.95,-.88],fov:60,ease:'linear',note:'Backpedal from the charging guard; the bridge slips under the camera.'}},
+ '2.02':{opening:{from:[2.98,1.68,-1.75],to:[2.55,1.58,.35],target:[-.39,.96,.08],targetTo:[-.39,.82,.90],fov:61,note:'Move from the thrower’s shoulder toward the open bridge as she sends the gold ahead.'}},
+ '4.01':{cut:1.10,reverse:{from:[1.30,2.18,4.92],to:[1.43,1.55,4.60],target:[-.51,.64,3.20],targetTo:[-.54,.43,3.45],fov:58,subjects:[prop('thrown-boots',[0,.14,0],[.30,.26,.30])],note:'Cut to the destination as the boots skid to a stop short of Kit’s cover.'}},
+ '5.04':{cut:1.30,reverse:{from:[-.12,1.76,1.21],to:[-.07,1.59,.81],target:[-.09,1.02,-2.10],targetTo:[-.07,.98,-2.10],fov:64,note:'Reverse to the hands at the transfer; the gold moves to the new player, not into Kit’s chest.'}},
+ '2.04':{cut:1.12,reverse:{from:[1.12,1.49,7.15],to:[-.01,1.36,7.53],target:[-.62,.93,4.90],targetTo:[-.77,.93,4.98],fov:57,note:'Track the retreat behind the basalt from Kit’s side; his sword has nowhere to go.'}},
+ '4.02':{cut:1.31,reverse:{from:[-1.82,1.59,1.84],to:[-1.26,1.31,1.95],target:[.44,.73,3.64],targetTo:[.38,.68,3.55],fov:61,note:'Move to the guard’s front as the ingot lands and look for its eyes to drop off Kit.'}},
+ '5.01':{cut:1.33,reverse:{from:[-1.85,1.64,1.57],to:[-1.52,1.41,1.70],target:[.36,.80,2.86],targetTo:[.36,.90,2.80],fov:62,note:'On the gold side of the bridge the guard is still looking down, and the escape lane is open.'}},
+}));

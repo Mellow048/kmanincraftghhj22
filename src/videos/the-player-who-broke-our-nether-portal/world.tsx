@@ -1,3 +1,4 @@
+import {CavernRibs, Hillside, PostHookSet} from '../../serverlore-batch/terrain';
 import {Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone} from '../../engine';
 import {House} from '../../serverlore-batch/common';
 export function World(){return <>
@@ -12,10 +13,14 @@ export function World(){return <>
   <Vox kind="cobble" position={[2.1,.32,1.67]} size={[.57,.64,.60]}/>
   <LightPool position={[0,.024,-.68]} width={3.5} depth={3.6} color="#cb8dff" opacity={.12}/>
   <GodRay position={[-3.6,3.88,-2.5]} height={7.2} width={1.4} opacity={.07}/>
+  <PostHookSet after={5.4667}>
+   <Hillside ridges={[[0,0,-.09,91,99],[-13,-12,2.45,17,15],[14,-15,3.7,13,16],[-23,5,5.1,16,23],[9,22,4.45,21,13],[2,-28,7.31,34,14]]}
+    trees={[[6,-9,0,5.2],[-13,-10,2.45,5.1],[-17,-13,2.45,5.8],[14,-14,3.7,5.6],[-21,3,5.1,6.2],[6,23,4.45,5.1],[-1,-28,7.31,6.2]]}/>
+  </PostHookSet>
   <Dust position={[0,1.36,.07]} area={[6.3,3.3,5.3]} color="#ffca90" count={16}/>
  </Zone>
  <Zone name="cliff">
-  <Vox kind="lava" position={[0,-3.70,4.01]} size={[30,.18,25]} />
+  <Vox kind="lava" position={[0,-3.70,4.01]} size={[100,.18,92]} />
   <Vox kind="basalt" position={[0,-1.00,-2.89]} size={[7.45,2,3.22]} />
   <Vox kind="basalt" position={[0,2.72,-4.59]} size={[14.7,10.7,2.16]} />
   <Vox kind="basalt" position={[-4.07,-1.24,2.34]} size={[1.2,4.87,2.96]} />
@@ -25,6 +30,8 @@ export function World(){return <>
   <Vox kind="magma" position={[-3.75,-3.29,8.5]} size={[2.83,.67,3.13]} />
   <Vox kind="magma" position={[2.92,-3.11,6.6]} size={[2.31,.95,2.37]} />
   {[-5.4,-1.6,2.4,5.7].map(x=><Glow key={x} position={[x,-2.94,4.63]} color="#ff7131" size={2.48} opacity={.15} />)}
+  <CavernRibs tint="#714b53" marks={[[12,0,13,5],[13,-8,17,7],[12,14,15,6],[-11,1,16,5],[-12,12,13,7],[1,19,11,8],[10,22,15,8],[-9,21,14,8],[0,-15,17,10]]}/>
+  <Vox kind="basalt" tint="#573c4a" position={[1,10.5,8]} size={[35,2.1,46]}/>
   <GodRay position={[4.6,4.92,7.1]} color="#ee8d5a" height={8.12} width={1.13} opacity={.06} />
   <Dust position={[0,1.02,2.31]} area={[9.3,5.4,8.6]} count={25} size={.03} color="#ffa66d" />
   <pointLight position={[.29,2.75,2.05]} color="#ffba96" intensity={22} distance={13.5}/>

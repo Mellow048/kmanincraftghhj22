@@ -1,8 +1,9 @@
+import {Hillside, PostHookSet} from '../../serverlore-batch/terrain';
 import {Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone} from '../../engine';
 import {House} from '../../serverlore-batch/common';
 export function Track({z,x=0,powered=false}:{z:number;x?:number;powered?:boolean}){return <group position={[x,0,z]}>
  {[0,1,2].map(i=><Vox key={i} kind="planks" position={[0,.018,-.33+i*.33]} size={[1.08,.035,.098]} tint="#8d6044"/>)}
- {[-1,1].map(s=><Block key={s} position={[.323*s,.041,0]} size={[.065,.059,1.002]} color={powered?'#d6a649':'#99a5ad'} metalness={.35}/>)}
+ {[-1,1].map(s=><Block key={s} position={[.323*s,.041,0]} size={[.065,.059,.996]} color={powered?'#d6a649':'#99a5ad'} metalness={.35}/>)}
 </group>}
 export function World(){return <>
  <Zone name="track">
@@ -16,11 +17,16 @@ export function World(){return <>
     <Vox kind="stone" position={[k*3.38,.27,6.1]} size={[.82,.52,.62]}/>
   </group>)}
   <House p={[3.55,0,16.0]} /><House p={[-3.90,0,16.7]} color="#ced09c"/>
-  <Vox kind="planks" position={[-1.60,.08,13.3]} size={[1.56,.16,4.68]}/>
-  <Torch position={[-2.02,.57,14.7]} light={2}/>
+  <Vox kind="planks" position={[-2.78,.08,13.3]} size={[.78,.16,4.68]}/>
+  <Torch position={[-2.80,.57,14.7]} light={2}/>
   <LightPool position={[0,.018,13.2]} width={4.4} depth={4.8} opacity={.16}/>
-  <Glow position={[-2.02,1.04,14.7]} opacity={.13} size={.68} />
+  <Glow position={[-2.80,1.04,14.7]} opacity={.13} size={.68} />
   <GodRay position={[3.3,4.6,14.6]} height={7} width={1.3} opacity={.06}/>
+  <PostHookSet after={5.5}>
+   <Hillside ridges={[[0,0,-.08,116,110],[-20,-15,3.41,13,26],[19,8,2.74,15,25],[-26,17,5.8,18,23],[21,27,4.6,17,18],[0,-32,3.1,18,13],[9,37,6.5,30,17]]}
+    trees={[[4,-19,0,5.3],[-17,-13,3.41,5.9],[21,3,2.74,5.7],[17,12,2.74,5.3],[-23,21,5.8,5.7],[-28,17,5.8,5.5],[-4,-32,3.1,6],[6,-33,3.1,5.1],[12,32,6.5,5.7]]}/>
+   <House p={[7,0,18.19]} color="#a78964"/><House p={[-6.6,0,19.1]} color="#9b7650"/>
+  </PostHookSet>
   <Dust position={[0,1.1,7]} area={[6,3.2,22]} count={11}/>
  </Zone>
  <Zone name="bed">

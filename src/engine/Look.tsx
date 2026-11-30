@@ -249,6 +249,18 @@ export const LOOKS: Record<LookPreset, Preset> = {
       clouds: 0.70, cloudScale: 0.80, cloudCover: 0.45, cloudHeight: 5, cloudShade: "#3a1a10",
     },
   },
+  /** Underground Nether: no overworld sky, warm bounce below, pale key for faces. */
+  "nether-cavern": {
+    bg: "#281018",
+    fog: "#4f2227",
+    fogDensity: 0.026,
+    ambient: { color: "#d29a91", intensity: 0.72 },
+    hemi: { sky: "#705d8e", ground: "#ffa251", intensity: 0.86 },
+    key: { color: "#ffd9b5", intensity: 1.18, position: [-4, 7, 6], shadow: true },
+    fills: [],
+    follow: true,
+    shadowSpan: 14,
+  },
   /** A school gym at prom: dark room, but lit enough to read faces, and the colour comes from the decorations. */
   "prom-night": {
     bg: "#0a0c1a",

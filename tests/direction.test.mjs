@@ -13,7 +13,7 @@ import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'motion', 'avatar-rig', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`, `export { step, compressedImpact } from './src/serverlore-batch/performance';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'motion', 'avatar-rig', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`, `export { step, compressedImpact } from './src/serverlore-batch/performance';`, `export { directedCoverage } from './src/serverlore-batch/common';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -1003,4 +1003,48 @@ test('aim and grip share the rendered matrix, planted hip and scale for both han
     const extend=aimAvatarHand(root,body,side,arm,far.toArray());
     near(xyz(avatarGrip(root,body,side,extend)).distanceTo(new Vector3().setFromMatrixPosition(shoulder)),Math.abs(HAND_GRIP[1])*root.scale);
   }
+});
+
+test('head fixation follows the actual eye line under spine tilt, crouch and scale', () => {
+  const {aimAvatarHead, avatarBody, HEAD_PIVOT, getPose}=mod;
+  const root={position:[2,.17,-1.9],yaw:1.45,scale:.81};
+  const body=avatarBody(getPose('crouch',0),true,false,.13,-.15,.043);
+  const matrix=new Matrix4().makeTranslation(...root.position)
+    .multiply(new Matrix4().makeRotationY(root.yaw)).scale(new Vector3(.81,.81,.81))
+    .multiply(new Matrix4().makeTranslation(...body.position))
+    .multiply(new Matrix4().makeRotationFromEuler(new Euler(...body.rotation)))
+    .multiply(new Matrix4().makeTranslation(...HEAD_PIVOT));
+  const target=new Vector3(.85,-.3,1.9).applyMatrix4(matrix);
+  const aim=aimAvatarHead(root,body,target.toArray());
+  const actual=matrix.clone().multiply(new Matrix4().makeRotationFromQuaternion(aim));
+  const eye=new Vector3(0,4.5*mod.PX,4*mod.PX).applyMatrix4(actual);
+  const ray=new Vector3(0,0,1).transformDirection(actual);
+  near(ray.dot(target.clone().sub(eye).normalize()),1);
+  assert.equal(aimAvatarHead(root,body,new Vector3().applyMatrix4(matrix).toArray()),null);
+});
+
+test('targeted arms extend around the chest instead of pointing into it', () => {
+  const {aimClearAvatarHand, avatarGrip, handPivot, AVATAR_HIP}=mod;
+  const root={position:[0,0,0]},body={position:[0,AVATAR_HIP,0],rotation:[0,0,0]};
+  for (const side of [-1,1]) {
+    const base=[-.1,0,.12*side];
+    const shoulder=new Vector3(...handPivot(side)).add(new Vector3(...body.position));
+    const reachable=shoulder.clone().add(new Vector3(side*.19,-.20,.63).normalize().multiplyScalar(Math.abs(mod.HAND_GRIP[1])));
+    near(new Vector3(...avatarGrip(root,body,side,aimClearAvatarHand(root,body,side,base,reachable.toArray()))).distanceTo(reachable),0);
+    const blocked=[-side*.24,.78,.01];
+    const grip=new Vector3(...avatarGrip(root,body,side,aimClearAvatarHand(root,body,side,base,blocked)));
+    assert.ok(grip.z>.45 && grip.x*side>.24,'hand clears the chest, not a grip hidden in the tee');
+    near(grip.distanceTo(shoulder),Math.abs(mod.HAND_GRIP[1]));
+  }
+});
+
+
+test('a post-hook reverse keeps the performance clock continuous', () => {
+  const timing={fps:30,duration:5,words:[],cues:[{id:'1.01',start:0,end:3,text:'hook'},{id:'1.02',start:3,end:5,text:'contact'}]};
+  const shot={from:[0,2,4],target:[0,1,0],note:'sample coverage'};
+  const def={id:'study',title:'Study',shots:[{...shot,cue:'1.01'},{...shot,cue:'1.02',stage:(t,{p,dur})=>({t,p,dur})}]};
+  const scene=mod.storyScene(timing,mod.directedCoverage(timing,'1.02',def,{'1.02':{cut:.84,reverse:{from:[2,2,4],note:"Reverse on contact"}}}));
+  assert.deepEqual(scene.shots.map(s=>s.at),[0,3,3.84]);
+  assert.deepEqual(scene.sampleStage(1,.84),scene.sampleStage(2,0));
+  assert.deepEqual(scene.sampleStage(2,.16),{t:1,p:.5,dur:2});
 });

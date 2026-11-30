@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { createContext, useContext, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { AnimName, GaitName, Pose } from "./anim";
@@ -6,10 +6,13 @@ import { blendPose, gaitPose, getPose } from "./anim";
 import type { FaceName } from "./face";
 import { blinkFaceTexture, faceTexture, headSideTexture } from "./face";
 import { metres, PX, shin, sole, trainer } from "./footing";
-import { aimAvatarHand, avatarBody, avatarGrip, handPivot, HAND_GRIP } from "./avatar-rig";
+import { aimAvatarHand, aimClearAvatarHand, aimAvatarHead, avatarBody, avatarGrip, handPivot, HAND_GRIP, HEAD_PIVOT } from "./avatar-rig";
 import { clamp, TAU, wobble } from "./math";
 import type { Vec3 } from "./math";
 import { glowTex, pixelTex, stripeTex } from "./textures";
+
+/** Explicit opt-out for a locked shot from before the contact/gaze pass. */
+export const AvatarAimMode = createContext<'legacy'|'directed'>('directed');
 
 export type OutfitName = "gown" | "pajamas" | "hoodie" | "tee" | "shadow" | "suit";
 
@@ -74,8 +77,10 @@ export type MinecraftAvatarProps = {
   headPitch?: number;
   /** Extra head roll, radians. */
   headRoll?: number;
-  /** World point for the head to look at. Overrides headYaw/headPitch. */
+  /** Look mark in the same coordinate space as position. Turn the body if the mark is behind the shoulder. */
   lookAt?: Vec3;
+  /** Let a planted actor turn its shoulders for a look that exceeds neck range. */
+  turnTowardLook?: boolean;
 
   /** Deterministic blinking. Great for making a character feel alive in close-up. */
   blink?: boolean;
@@ -218,6 +223,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
   headPitch = 0,
   headRoll = 0,
   lookAt,
+  turnTowardLook=false,
   blink = false,
   breath = 1,
   weightShift = 1,
@@ -236,6 +242,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
   torso,
   head,
 }) => {
+  const legacyAim = useContext(AvatarAimMode) === "legacy";
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const clock = time !== undefined ? time : (frame / fps) * animSpeed + phase;
@@ -257,7 +264,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
   const gazeBucket = Math.floor(clock / 1.05);
   const gazeNoise = wobble(gazeBucket * 1.31, 7);
   const eyeDart: -1 | 0 | 1 = !saccade ? 0 : gazeNoise > 0.62 ? 1 : gazeNoise < -0.62 ? -1 : 0;
-  const gaze = gazeOverride ?? eyeDart;
+  const gaze = gazeOverride ?? (!legacyAim && lookAt ? 0 : eyeDart);
 
   const kit = OUTFITS[outfit];
 
@@ -357,7 +364,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
   // Head aim
   let yaw = headYaw;
   let pitch = headPitch;
-  if (lookAt) {
+  if (legacyAim && lookAt) {
     const dx = lookAt[0] - position[0];
     const dz = lookAt[2] - position[2];
     const dy = lookAt[1] - (position[1] + 1.55 * scale);
@@ -370,12 +377,22 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
   }
 
   const body = avatarBody(pose,plantFeet,!!shoes,breathWave*.008*breathAmt,shiftWave*.016*shiftAmt,shiftWave*.009*shiftAmt);
-  const root = {position,yaw:rotationY,scale};
+  let facing=rotationY;
+  if(!legacyAim && turnTowardLook && lookAt && !travelling) {
+    const d=Math.atan2(lookAt[0]-position[0],lookAt[2]-position[2])-facing;
+    const rel=Math.atan2(Math.sin(d),Math.cos(d));
+    facing+=Math.sign(rel)*Math.max(0,Math.abs(rel)-.79);
+  }
+  const root = {position,yaw:facing,scale};
+  const aimHand=legacyAim ? aimAvatarHand : aimClearAvatarHand;
+  const aimHead=(!legacyAim && lookAt) ? aimAvatarHead(root,body,lookAt,pose.head[2]*.28+headRoll) : null;
+  const headRotation=aimHead ? new THREE.Euler().setFromQuaternion(aimHead,'YXZ') : null;
+  const armSize=legacyAim ? 4*PX : 3.78*PX;
   const sway = breathWave*.02*breathAmt;
   const right: Vec3 = [pose.armR[0],pose.armR[1],pose.armR[2]+sway];
   const left: Vec3 = [pose.armL[0],pose.armL[1],pose.armL[2]-sway];
-  const armR=handTargets?.right?aimAvatarHand(root,body,1,right,handTargets.right,handTargets.weight):right;
-  const armL=handTargets?.left?aimAvatarHand(root,body,-1,left,handTargets.left,handTargets.weight):left;
+  const armR=handTargets?.right?aimHand(root,body,1,right,handTargets.right,handTargets.weight):right;
+  const armL=handTargets?.left?aimHand(root,body,-1,left,handTargets.left,handTargets.weight):left;
   const shadowTex = glowTex();
   const bootPalette =
     boots === "gold"
@@ -387,7 +404,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
           : null;
 
   return (<>
-    <group position={position} rotation-y={rotationY} scale={scale} userData={{ noCollide: true }}>
+    <group position={position} rotation-y={facing} scale={scale} userData={{ noCollide: true }}>
       {shadow && (
         <mesh position={[0, 0.026, 0]} rotation-x={-Math.PI / 2} renderOrder={2}>
           <planeGeometry args={[0.95, 0.6]} />
@@ -415,8 +432,8 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
 
         {/* head */}
         <group
-          position={[0, 12 * PX, 0]}
-          rotation={[
+          position={HEAD_PIVOT}
+          rotation={headRotation ?? [
             pose.head[0] + pitch,
             pose.head[1] + yaw,
             pose.head[2] + headRoll - shiftWave * 0.008 * shiftAmt,
@@ -451,7 +468,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
           rotation={armR}
         >
           <mesh castShadow receiveShadow position={[0, -6 * PX, 0]} material={materials.armMat}>
-            <boxGeometry args={[4 * PX, 12 * PX, 4 * PX]} />
+            <boxGeometry args={[armSize, 12 * PX, armSize]} />
           </mesh>
           <group position={HAND_GRIP}>{children}</group>
         </group>
@@ -462,7 +479,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
           rotation={armL}
         >
           <mesh castShadow receiveShadow position={[0, -6 * PX, 0]} material={materials.armMat}>
-            <boxGeometry args={[4 * PX, 12 * PX, 4 * PX]} />
+            <boxGeometry args={[armSize, 12 * PX, armSize]} />
           </mesh>
         </group>
 

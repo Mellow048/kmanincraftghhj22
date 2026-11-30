@@ -6,6 +6,7 @@ import {clamp01,type Vec3} from './math';
 export type HandSide=1|-1;
 export const AVATAR_HIP=12*PX;
 export const handPivot=(side:HandSide):Vec3=>[side*6*PX,12*PX,0];
+export const HEAD_PIVOT:Vec3=[0,12*PX,0];
 export const HAND_GRIP:Vec3=[0,-11*PX,0];
 export type AvatarRoot={position:Vec3;yaw?:number;scale?:number};
 export type AvatarBody={position:Vec3;rotation:Vec3};
@@ -46,4 +47,41 @@ export function avatarGrip(root:AvatarRoot,body:AvatarBody,side:HandSide,rotatio
  const f=shoulderFrame(root,body,side);
  return new Vector3(...HAND_GRIP).applyEuler(euler(rotation)).multiplyScalar(f.scale)
   .applyQuaternion(f.rotation).add(f.shoulder).toArray();
+}
+
+/** Head and limbs both solve in the rendered spine frame, then return local rotations.
+ * A look is an actual fixation, not an additive idle wiggle. YXZ applies pitch under
+ * the local yaw and keeps optional head roll from steering the line of sight. */
+export function aimAvatarHead(root:AvatarRoot,body:AvatarBody,target:Vec3,roll=0,{pivot=HEAD_PIVOT,eyeHeight=4.5*PX}={}):Quaternion|null {
+ const yaw=new Quaternion().setFromAxisAngle(new Vector3(0,1,0),root.yaw??0);
+ const rotation=yaw.clone().multiply(new Quaternion().setFromEuler(euler(body.rotation)));
+ const neck=new Vector3(...pivot).applyQuaternion(new Quaternion().setFromEuler(euler(body.rotation)))
+   .add(new Vector3(...body.position)).multiplyScalar(root.scale??1).applyQuaternion(yaw).add(new Vector3(...root.position));
+ const delta=new Vector3(...target).sub(neck).applyQuaternion(rotation.invert());
+ if(delta.lengthSq()<1e-12) return null;
+ // Set the two eye heights on the actual face, not at the neck pivot (4.5px up).
+ const azimuth=Math.atan2(delta.x,delta.z);
+ const elevation=Math.atan2(delta.y,Math.hypot(delta.x,delta.z));
+ const eyeCorrection=Math.asin(Math.min(1,(eyeHeight*(root.scale??1))/delta.length()));
+ const limit=(value:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,value));
+ return new Quaternion().setFromEuler(new Euler(limit(eyeCorrection-elevation,-.80,.77),limit(azimuth,-1.35,1.35),roll,'YXZ'));
+}
+
+/** Keep a rigid upper arm outside the chest. An across-body reach must go
+ * around the front of the chest, not tunnel through it toward a hidden target.
+ * Prefer the near hand and move the root for contacts outside the reach envelope. */
+export function aimClearAvatarHand(root:AvatarRoot,body:AvatarBody,side:HandSide,base:Vec3,target:Vec3,weight=1):Vec3 {
+ const f=shoulderFrame(root,body,side);
+ const delta=new Vector3(...target).sub(f.shoulder).applyQuaternion(f.rotation.clone().invert());
+ if(delta.lengthSq()<1e-12 || weight<=0) return base;
+ const axis=delta.normalize();
+ // Crossing the body requires a forward lane; do not route a downward mark through the torso.
+ const inward=Math.max(0,-axis.x*side);
+ if(inward>.0001 && axis.y<.34) {
+   const front=new Vector3(side*Math.max(-.11,axis.x*side), Math.max(-.28,axis.y), Math.max(.92,axis.z)).normalize();
+   const amount=clamp01(inward/.20)*clamp01((.34-axis.y)/.34);
+   axis.lerp(front,amount).normalize();
+ }
+ const safePoint=axis.applyQuaternion(f.rotation).multiplyScalar(Math.abs(HAND_GRIP[1])*f.scale).add(f.shoulder);
+ return aimAvatarHand(root,body,side,base,safePoint.toArray(),weight);
 }

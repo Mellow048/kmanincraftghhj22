@@ -58,6 +58,8 @@ export type StorySceneDef = {
   id: string;
   title: string;
   shots: StoryShot[];
+  /** Render-only provider around the active performance. Rehearsal still sees the original stage tree. */
+  wrapStage?: (stage: React.ReactNode, sceneTime: number) => React.ReactNode;
   /** Optional: things that stay for the whole scene. */
   Component?: React.FC;
 };
@@ -114,11 +116,12 @@ export function storyScene(timing: Timing, def: StorySceneDef): SceneDef {
     let index = 0;
     for (let i = 0; i < shots.length; i++) if (shots[i].at <= t + 1e-6) index = i;
     const local = t - shots[index].at;
+    const stage = sampleStage(index, local);
     return (
       <>
         {def.Component ? <def.Component /> : null}
         {/* The key remounts the stage on every cut, so one shot's state never leaks into the next. */}
-        <Fragment key={`${def.shots[index].cue}#${index}`}>{sampleStage(index, local)}</Fragment>
+        <Fragment key={`${def.shots[index].cue}#${index}`}>{def.wrapStage ? def.wrapStage(stage,t) : stage}</Fragment>
       </>
     );
   };

@@ -1,6 +1,6 @@
 import {Bed, Block, Torch, Vox, actionBeat, traverse, type StoryShot} from '../../engine';
 import {Pillager, Villager} from '../../../Topics/InThisTown';
-import {actor, add, bearing, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
+import {directedCoverage, actor, add, bearing, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 
 import {accent, compressedImpact} from '../../serverlore-batch/performance';
 
@@ -77,7 +77,7 @@ const escapeAt=(t:number)=>{
  const hit=actionBeat(t,1.85,{strike:.14,recover:.26});
  return skiff(hull,Math.PI-.07+hit.contact*.28,t,{viewer:true,sela:true,farmer:true,row:true,duck:.82*hit.contact});
 };
-export const scene1=storyScene(timing,{
+export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
  id:'scene1',title:"The Player Who Kept Stealing Our Boats",shots:[
  {cue:'1.01',zone:'river',look:dark,
   from: [-2.76,1.68,1.03],
@@ -134,7 +134,7 @@ export const scene1=storyScene(timing,{
   to: add(pt(.49,2.56,.55),add([-2.80,1.41,-3.40],[-.20,-.085,-.19])),
   target: pt(.49,2.56,.55), fov:57, subjects:[sitting],
   note: 'In the boat, Sela twists in her seat and points back to the road.',
-  stage: (t,{p})=>((p:number,t:number)=>{const b=path(p,[.48,-.32,2.71],[.43,-.32,2.40]);return <>{skiff(b,Math.PI,t,{viewer:true,farmer:true})}{<group position={b} userData={{movingPlatform:true}}>{actor({id:'sela',p:[0,.16,-.56],sit:1,style:'lead',time:t,yaw:2.44,hand:lerp([.32,.64,-.13],[.33,1.22,1.01],smooth(p,.15,.77)),look:[0,1,10]})}</group>}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const b=path(p,[.48,-.32,2.71],[.43,-.32,2.40]);return <>{skiff(b,Math.PI,t,{viewer:true,farmer:true})}{<group position={b} userData={{movingPlatform:true}}>{actor({id:'sela',p:[0,.16,-.56],sit:1,style:'lead',time:t,yaw:2.44-2.02*smooth(t,.13,.55),hand:lerp([.38,.78,-.27],[.32,1.47,.46],actionBeat(t,.73,{windup:.22,strike:.18,recover:.61}).contact),look:lerp([.31,1.30,.23],[0,1.39,8.0],smooth(t,.14,.55))})}</group>}</>})(p,t),
  },
  {cue: '2.04', zone:'river', look:dark,
   from: add(pt(0,9.26,1.02),[1.68,1.24,-4.44]),
@@ -180,7 +180,7 @@ export const scene1=storyScene(timing,{
   note: 'The narrator brakes when the rescued villagers step out between the beds to meet him.',
   stage: (t)=>{const stop=actionBeat(t,1.01,{strike:.15,recover:.30}),w=traverse([-.77,0,1.67],[-.64,0,-.04],t,-.13,1.03);
    const v=traverse([-.26,0,-.47],[.12,0,.35],t,1.06,1.74);
-   return <>{beds(1)}<Villager position={v.position} rotationY={v.rotationY} scale={.77} walk={v.animDistance} gaitWeight={v.gaitWeight} lookAt={[-.64,1.2,-.02]}/>
+   return <>{beds(1)}<Villager key="arriving-villager" position={v.position} rotationY={v.rotationY} scale={.77} walk={v.animDistance} gaitWeight={v.gaitWeight} lookAt={[-.64,1.2,-.02]}/>
     {actor({id:'narrator',p:w.position,walk:w,time:t,face:'wow',recoil:stop.contact,look:lerp([-.16,1.11,-1.67],[.1,1.2,.35],smooth(t,.96,1.48))})}</>; },
  },
  {cue: '4.02', zone:'shelter', look:dusk,
@@ -281,4 +281,12 @@ export const scene1=storyScene(timing,{
   stage: (t,{p})=>((p:number,t:number)=>skiff(path(p,[.16,-.32,3.49],[.33,-.32,1.07]),Math.PI,t,{viewer:true,sela:true,farmer:true,row:true,pair:true}))(p,t),
  },
  ]
-});
+}, {
+ '1.04':{opening:{from:[2.54,2.55,2.85],to:[1.47,1.75,1.68],target:[-.61,1.05,7.10],targetTo:[-.34,.96,4.65],fov:59,ease:'linear',note:'Retreat down the dock as Sela closes the distance; posts slide past the lens.'}},
+ '2.03':{opening:{from:[-3.44,1.55,1.13],to:[-2.35,1.79,1.87],target:[.36,.59,2.42],targetTo:[.39,.87,2.36],fov:62,note:'Truck across the bow to expose Sela turning and pointing out of the skiff.'}},
+ '3.04':{cut:1.50,reverse:{from:[2.68,1.85,2.70],to:[1.91,1.54,2.71],target:[.07,.87,.19],targetTo:[.10,.85,.34],fov:60,subjects:[torso('arriving-villager')],note:'From the other side of the beds, the saved villagers step into the light.'}},
+ '5.01':{opening:{from:[2.96,2.10,-7.38],to:[2.46,1.49,-5.36],target:[-.42,.65,-4.33],targetTo:[-.51,.65,-2.86],fov:57,ease:'linear',note:'Accelerate out of shelter with the rower; the stern and wake open a gap behind.'}},
+ '6.04':{opening:{from:[-2.64,2.13,-.86],to:[-1.92,1.85,-2.53],target:[.16,.53,3.43],targetTo:[.32,.53,1.11],fov:62,ease:'linear',note:'The camera leads the shared crossing, with both banks visible behind the working oars.'}},
+ '1.03':{cut:1.14,reverse:{from:[2.19,1.32,1.68],to:[1.77,1.20,1.28],target:[.37,.54,3.42],targetTo:[.40,.55,3.14],fov:61,note:'Look from behind the hider at rim height as he disappears beneath the gunwale.'}},
+ '4.02':{cut:1.53,reverse:{from:[3.10,1.85,-.73],to:[2.75,1.63,-.96],target:[1.12,.92,-.21],targetTo:[1.12,.93,-.21],fov:61,subjects:[crew],stillReason:'held-beat',note:'Reverse onto Sela looking down at the unused blanket before she looks for the missing farmer.'}},
+}));

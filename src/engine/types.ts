@@ -231,6 +231,7 @@ export type LookPreset =
   | "overworld-golden"
   | "lantern-night"
   | "lava-shore"
+  | "nether-cavern"
   | "warm-room"
   | "prom-night"
   | "void";

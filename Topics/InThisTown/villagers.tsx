@@ -1,5 +1,6 @@
 import type React from "react";
-import { Block, Vox, clamp, clamp01, easings, shade, smoothstep, useFilmTime } from "../../src/engine";
+import {Euler} from "three";
+import { aimAvatarHead, Block, Vox, clamp, clamp01, easings, shade, smoothstep, useFilmTime } from "../../src/engine";
 import type { EaseName, Vec3 } from "../../src/engine";
 import { beside } from "./staging";
 import { StrawHat } from "./things";
@@ -45,7 +46,7 @@ export type VillagerProps = {
   nod?: number;
   turn?: number;
   tilt?: number;
-  /** World point for the head to look at. Overrides `nod` and `turn`. */
+  /** Parent-space fixation. Overrides `nod` and `turn`. */
   lookAt?: Vec3;
   /** 0..1: saying "hmm". The head bobs and the nose wags. */
   hmm?: number;
@@ -112,24 +113,16 @@ export const Villager: React.FC<VillagerProps> = ({
   const bob = Math.abs(Math.sin(gait)) * 0.03 * weight + Math.sin(t * 1.3 + phase) * 0.005;
   const sway = Math.sin(gait) * 0.035 * weight;
 
-  let yaw = turn;
-  let pitch = nod;
-  if (lookAt) {
-    const dx = lookAt[0] - position[0];
-    const dz = lookAt[2] - position[2];
-    const dy = lookAt[1] - (position[1] + 29 * u * scale);
-    let rel = Math.atan2(dx, dz) - rotationY;
-    while (rel > Math.PI) rel -= Math.PI * 2;
-    while (rel < -Math.PI) rel += Math.PI * 2;
-    yaw = clamp(rel, -1.2, 1.2);
-    pitch = clamp(-Math.atan2(dy, Math.hypot(dx, dz)), -0.6, 0.65);
-  }
   const wag = hmm * Math.sin(t * 17 + phase) * 0.24;
   const hmmBob = hmm * (0.07 + Math.sin(t * 8.5 + phase) * 0.05);
   const shake = strain * Math.sin(t * 41 + phase);
   const shut = (t + phase * 1.7) % 3.3 < 0.12;
   const sleeve = shade(robe, 0.07);
   const seated = typeof sit === "boolean" ? Number(sit) : clamp(sit, 0, 1);
+
+  const spine={position:[0,12*u+bob,0] as Vec3,rotation:[lean,0,sway+shake*.02] as Vec3};
+  const directed=lookAt?aimAvatarHead({position,yaw:rotationY,scale},spine,lookAt,tilt,{pivot:[0,12*u,0],eyeHeight:4.5*u*(kid?1.16:1)}):null;
+  const headRotation=directed?new Euler().setFromQuaternion(directed,'YXZ'):null;
 
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
@@ -138,7 +131,7 @@ export const Villager: React.FC<VillagerProps> = ({
           <Block position={[0, -6 * u, 0]} size={[3.8 * u, 12 * u, 4 * u]} color={shade(robe, -0.3)} />
         </group>
       ))}
-      <group position={[0, 12 * u + bob, 0]} rotation={[lean, 0, sway + shake * 0.02]}>
+      <group position={spine.position} rotation={spine.rotation}>
         <Block position={[0, 6 * u, 0]} size={[8 * u, 12 * u, 6 * u]} color={robe} />
         <Block position={[0, -2.6 * u, 0]} size={[8.7 * u, 7.2 * u, 6.7 * u]} color={shade(robe, -0.09)} />
         {/* The arms: two sleeves and the block that joins them. They are one piece, and they stay one piece. */}
@@ -164,7 +157,7 @@ export const Villager: React.FC<VillagerProps> = ({
           ))}
         </group>
         )}
-        <group position={[0, 12 * u, 0]} rotation={[pitch + hmmBob, yaw, tilt]} scale={kid ? 1.16 : 1}>
+        <group position={[0, 12 * u, 0]} rotation={headRotation ?? [nod+hmmBob,turn,tilt]} scale={kid ? 1.16 : 1}>
           <Block position={[0, 5 * u, 0]} size={[8 * u, 10 * u, 8 * u]} color={skin} />
           {/* One long eyebrow. */}
           <Block position={[0, 5.6 * u, 4.04 * u]} size={[6.2 * u, 1.1 * u, 0.12 * u]} color="#35261c" castShadow={false} />

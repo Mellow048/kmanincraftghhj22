@@ -1,17 +1,17 @@
 import {actionBeat, Block, Glow, Torch, Vox, traverse, type StoryShot} from '../../engine';
-import {actor, add, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
+import {clamp, directedCoverage, actor, add, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 import {accent, compressedImpact} from '../../serverlore-batch/performance';
-const day='overworld-golden',dark='overworld-night';
+const day='overworld-golden',dark='nether-cavern';
 const ivo=torso('ivo'),narr=torso('narrator'),portal=prop('portal',[0,1.34,0],[1.44,2.11,.45]);
 const slab=(p:V,key='rock',size:V=[.53,.31,.53])=><Vox key={key} kind="cobble" position={p} size={size} tint="#9a9590" />;
 const rock=(p:V)=>slab(p,'rock',[.39,.37,.37]);
 const face=[0,0,-.70] as V;
 function arch(p:V,t:number,lit=1){return <group key="portal" position={p}>
  {[0,1,2,3,4].map(i=>[-1,1].map(j=><Vox key={`${i}${j}`} kind="obsidian" position={[j*.98,.32+i*.55,0]} size={[.50,.55,.56]} />))}
- {[0,4].map(i=><Vox key={i} kind="obsidian" position={[0,.32+i*.55,0]} size={[1.51,.55,.56]}/>) }
+ {[0,4].map(i=><Vox key={i} kind="obsidian" position={[0,.32+i*.55,0]} size={[1.46,.55,.56]}/>) }
  {lit>.02&&<>
   <Block position={[0,1.42,0]} size={[1.46,1.75,.09]} color="#7538b2" emissive="#b55aff" emissiveIntensity={.56} opacity={.77*lit} />
-  {[0,1,2,3,4,5,6].map(i=>{const d=(t*.83+i*.137)%1;return <Block key={i} position={[Math.sin(i*5.1)*.58,.55+d*1.74,.064]} size={[.14+(i%3)*.12,.06+(i%4)*.092,.04]} color={i%2?'#dfa0ff':'#581d9b'} opacity={lit*.58} />})}
+  {[0,1,2,3,4,5,6].map(i=>{const d=(t*.83+i*.137)%1;return <Block key={i} position={[Math.sin(i*5.1)*.58,.55+d*1.74,.064+i*.003]} size={[.14+(i%3)*.12,.06+(i%4)*.092,.04]} color={i%2?'#dfa0ff':'#581d9b'} opacity={lit*.58} />})}
   <pointLight position={[0,1.32,.51]} intensity={lit*6.5} color="#c183ff" distance={5.1} />
  </>}
  </group>}
@@ -26,12 +26,14 @@ const edge=([x,y,z]:V=[0,0,0])=> <group key="ledge" position={[x,y,z]}>
  <Vox kind="basalt" position={[0,-.24,-.25]} size={[2.62,.48,2.17]}/>
  <Vox kind="stoneBrick" position={[-.48,-.13,1.05]} size={[.74,.26,.48]} tint="#816d65"/>
  </group>;
-const close=(p:number,t:number,z=-1.02)=>{
+const close=(p:number,t:number,z=-1.02,fromNether=false)=>{
  const dip=accent(p,.07,.32,.74), tip=smooth(p,.07,.35)*(1-smooth(p,.52,.81));
  const h=lerp([-.59,.94,-.25],[-.23,.83,-.60],smooth(p,.06,.31));
  const down=smooth(p,.31,.56),lit=1-smooth(p,.34,.42);
+ const retreat=fromNether?traverse([-.50,0,-.73],[-.78,0,-.05],t,-.04,.67):undefined;
+ const turn=retreat?retreat.rotationY+Math.atan2(Math.sin(2.47-retreat.rotationY),Math.cos(2.47-retreat.rotationY))*smooth(t,.66,1.02):2.47;
  return <>{arch([0,0,z],t,lit)}
-  {actor({id:'ivo',p:[-.78,0,-.05],time:t,style:'lead',face:'brave',yaw:2.47,look:[0,.52,z+.22],
+  {actor({id:'ivo',p:[-.78,0,-.05],walk:retreat,time:t,style:'lead',face:'brave',yaw:turn,look:[0,.52,z+.22],
    effort:.59*dip,crouch:.31*dip,hand:h,held:h=>bucket(h,tip)})}
   {p>.27&&p<.59&&[0,1,2,3].map((i)=>{const q=smooth(p,.27+i*.024,.40+i*.037);
     return <Block key={i} position={lerp([-.16,.73,-.67],[-.19+i*.08,.10,z+.30],q)}
@@ -54,11 +56,11 @@ function stair(take=5){return Array.from({length:take},(_,i)=><Vox key={`stair${
 function archCliff(t:number,lit=1){return arch(face,t,lit)}
 const workStep=()=> <Vox kind="cobble" position={[-1.08,-1.19,1.78]} size={[.78,.56,.76]} tint="#a18477"/>;
 function spanSections(t:number){return Array.from({length:8},(_,i)=>{
- const z=.8+i*.90,at=.14+i*.225;
+ const z=1.28+i*.90,at=.14+i*.225;
  return <group key={i}>
-  {t>=at&&<Vox kind="cobble" position={[0,-.20,z]} size={[2.62,.42,.91]} tint="#7c7574"/>}
-  {t>=at+.23&&[-1,1].map(x=><Vox key={x} kind="stoneBrick" tint="#8d7772" position={[x*1.26,1.11,z]} size={[.22,2.27,.91]}/>)}
-  {t>=at+.48&&<Vox kind="cobble" position={[0,2.36,z]} size={[2.75,.23,.92]} tint="#957a6d"/>}
+  {t>=at&&<Vox kind="cobble" position={[0,-.196,z]} size={[2.62,.42,.90]} tint="#7c7574"/>}
+  {t>=at+.23&&[-1,1].map(x=><Vox key={x} kind="stoneBrick" tint="#8d7772" position={[x*1.26,1.11,z]} size={[.22,2.27,.90]}/>)}
+  {t>=at+.48&&<Vox kind="cobble" position={[0,2.36,z]} size={[2.75,.23,.90]} tint="#957a6d"/>}
   {t>=at+.48&&t<=at+.66&&flecks([.72,2.48,z],smooth(t,at+.48,at+.66),'#af9c82','lock')}
  </group>;
 });}
@@ -77,7 +79,7 @@ function finalSpan(){return <>{spanSections(3)}{stair()}{workStep()}
  <Vox kind="basalt" position={[0,-.35,9.42]} size={[3.37,.70,4.61]}/>
  <Torch position={[-.85,.88,7.53]} light={2.4}/><Torch position={[.86,.88,7.53]} light={2.4}/>
  </>;}
-export const scene1=storyScene(timing,{
+export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
  id:'scene1',title:"The Player Who Broke Our Nether Portal",shots:[
  {cue: '1.01', zone:'green', look:day,
   from: add(pt(-.31,-.62,1.29),[1.60,1.45,3.92]),
@@ -128,7 +130,7 @@ export const scene1=storyScene(timing,{
   target:[.30,.75,.84],targetTo:[.09,.77,.63],fov:60,subjects:[narr],
   note: 'The narrator tests a step, tilts toward the drop, and retreats toward the nearest interior corner.',
   stage: (t)=>{const slip=actionBeat(t,.62,{strike:.14,recover:.32});const w=traverse([.33,0,.86],[-.14,0,.46],t,.76,1.44);
-   return <>{archCliff(t)}{edge()}{actor({id:'narrator',p:w.position,walk:w,time:t,face:'fear',crouch:.65+.21*slip.contact,bank:.14*slip.contact,
+   return <>{archCliff(t)}{edge()}{actor({id:'narrator',p:w.position,walk:w,time:t,face:'fear',yaw:w.rotationY+(w.rotationY<0?1:-1)*2.18*smooth(t,1.44,1.76),crouch:.65+.21*slip.contact,bank:.14*slip.contact,
      recoil:.74*slip.contact,look:[.26,-.93,1.63],other:add(w.position,[-.38,.91,.21])})}
     {t>.61&&t<1.18&&flecks([.61,-.027,1.05],smooth(t,.61,1.18),'#9e7467','slip-dust')}</>; },
  },
@@ -150,14 +152,14 @@ export const scene1=storyScene(timing,{
   to: add(pt(.56,.64,.99),add([1.76,1.45,3.46],[-.20,-.085,-.19])),
   target: pt(.56,.64,.99), fov:62, subjects:[prop('ledge',[0,0,0],[.68,.36,.63])], stillReason:"camera-reveal",
   note: 'Earlier: a ghast fireball crosses the tiny landing; the outer block breaks loose.',
-  stage: (t,{p})=>((p:number,t:number)=>{const q=smooth(p,.08,.57),f=smooth(p,.57,.97);return <>{archCliff(t)}{edge()}{p<.98&&<group position={[.79+.24*f,-.20-1.58*f,1.04+f*.57]} rotation={[f*1.21,f*.51,f*2.1]}>{slab([0,0,0],'oldslab',[.60,.42,.73])}</group>}{p<.58&&spark(lerp([2.57,2.98,5.88],[.88,.17,1.15],q),q)}{p>.555&&flecks([.79,.03,1.19],smooth(p,.555,.91),'#a0877b')} {ghast([1.44,2.87,5.65],t,Math.PI)}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const q=clamp((p-.36)/.21),f=clamp((p-.57)/.26);return <>{archCliff(t)}{edge()}{p<.83&&<group position={[.79+.24*f,-.20-2.12*f*f,1.04+f*.57]} rotation={[f*1.21,f*.51,f*2.1]}>{slab([0,0,0],'oldslab',[.60,.42,.73])}</group>}{p<.58&&spark(lerp([2.57,2.98,5.88],[.88,.17,1.15],q),q)}{p>.555&&flecks([.79,.03,1.19],smooth(p,.555,.91),'#a0877b')} {ghast([1.44,2.87,5.65],t,Math.PI)}</>})(p,t),
  },
  {cue: '3.02', zone:'green', look:day,
   from: add(pt(-.31,-.49,1.08),[2.03,1.32,3.65]),
   to: add(pt(-.31,-.49,1.08),add([2.03,1.32,3.65],[-.20,-.085,-.19])),
   target: pt(-.31,-.49,1.08), fov:60, subjects:[ivo],
   note: 'Back in the overworld, Ivo extinguishes the link so nobody else can step onto the wrecked landing.',
-  stage: (t,{p})=>((p:number,t:number)=>close(p,t))(p,t),
+  stage: (t,{p})=>close(p,t,-1.02,true),
  },
  {cue: '3.04', zone:'cliff', look:dark,
   from: add(pt(-2.08,3.60,-.77),[3.26,2.48,3.65]),
@@ -254,4 +256,12 @@ export const scene1=storyScene(timing,{
      <pointLight position={[.82,2.25,9.48]} color="#ffc58a" intensity={6.6} distance={4.2}/></>; },
  },
  ]
-});
+}, {
+ '1.04':{opening:{from:[2.43,2.04,3.48],to:[1.70,1.64,2.33],target:[.29,.97,.65],targetTo:[.08,.95,-.55],fov:59,note:'Follow from behind the narrator’s shoulder as he accelerates into the portal before Ivo can intervene.'}},
+ '2.02':{opening:{from:[2.08,2.31,-.77],to:[1.53,1.87,.92],target:[.17,.67,.62],targetTo:[.23,.36,.78],fov:61,note:'Float past the narrator’s shoulder and over the edge to put the lava beneath his boot in the same frame.'}},
+ '3.02':{opening:{from:[2.44,2.04,2.64],to:[1.87,1.79,2.01],target:[-.45,1.05,-.31],targetTo:[-.46,.69,-.46],fov:57,note:'Back from the portal as Ivo stumbles through, then drop with the bucket as he shuts the link.'}},
+ '4.04':{cut:1.30,reverse:{from:[-.64,2.44,4.58],to:[-.16,1.84,3.91],target:[-.03,.73,1.33],targetTo:[-.08,.67,1.54],fov:63,note:'Move to the other side of the landing to reveal Ivo snapping his block beside the narrator’s block.'}},
+ '2.03':{cut:1.00,reverse:{from:[1.84,1.57,2.90],to:[1.55,1.67,2.71],target:[.05,.85,.63],targetTo:[-.14,.79,.46],fov:62,note:'Reverse onto the narrator’s face when he jerks away from the lip. Keep space for the hand coming up next.'}},
+ '4.01':{cut:1.35,reverse:{from:[1.30,2.96,4.67],to:[.56,2.38,4.49],target:[-.78,.48,1.72],targetTo:[-.98,.37,1.88],fov:63,note:'From above Ivo, uncover the steps leading down toward the lava.'}},
+ '5.03':{cut:1.65,reverse:{from:[-.61,1.58,5.29],to:[-.62,1.65,7.30],target:[.13,1.10,2.24],targetTo:[.14,1.10,4.38],fov:58,ease:'linear',note:'Swap to the opposite tunnel wall as the new player crosses the point where the narrator braked.'}},
+}));
