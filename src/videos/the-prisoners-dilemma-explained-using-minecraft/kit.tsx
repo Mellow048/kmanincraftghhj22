@@ -15,6 +15,7 @@ import {
   around,
   cam,
   clamp01,
+  getPose,
   moveBetween,
   storyScene,
 } from "../../engine";
@@ -32,20 +33,20 @@ import {
   CastleKeep,
   ChatToast,
   Chest,
-  CitizenLead,
+  CitizenLead as BaseCitizenLead,
   Coin,
   CoinPile,
   CoinStack,
   CompareChestPair,
-  EliteLead,
+  EliteLead as BaseEliteLead,
   EmeraldFountain,
   ExplainerCrowd,
-  Felint,
+  Felint as BaseFelint,
   FloatingNumber,
   Hut,
   IngotStack,
   LampPost,
-  Official,
+  Official as BaseOfficial,
   PriceTag,
   Puffs,
   RuleBoard,
@@ -74,17 +75,14 @@ export {
   CastleKeep,
   ChatToast,
   Chest,
-  CitizenLead,
   Clouds,
   Coin,
   CoinPile,
   CoinStack,
   CompareChestPair,
   Dust,
-  EliteLead,
   EmeraldFountain,
   ExplainerCrowd,
-  Felint,
   FloatingNumber,
   Glow,
   GodRay,
@@ -92,7 +90,6 @@ export {
   IngotStack,
   LampPost,
   LightPool,
-  Official,
   PriceTag,
   Puffs,
   RuleBoard,
@@ -116,6 +113,27 @@ export {
   storyScene,
 };
 
+// These adapters are local to this film: brisk gestures, with a slightly quicker gait.
+function motionSpeed(animation?: React.ComponentProps<typeof BaseFelint>["animation"]): number {
+  return animation === "walk" || animation === "run" || animation === "creep" ? 1.55 : 2.25;
+}
+export const Felint: React.FC<React.ComponentProps<typeof BaseFelint>> = (props) => {
+  const speed = props.animSpeed ?? motionSpeed(props.animation);
+  return <BaseFelint {...props} animSpeed={speed} time={props.time === undefined ? undefined : props.time * speed} />;
+};
+export const CitizenLead: React.FC<React.ComponentProps<typeof BaseCitizenLead>> = (props) => {
+  const speed = props.animSpeed ?? motionSpeed(props.animation);
+  return <BaseCitizenLead {...props} animSpeed={speed} time={props.time === undefined ? undefined : props.time * speed} />;
+};
+export const EliteLead: React.FC<React.ComponentProps<typeof BaseEliteLead>> = (props) => {
+  const speed = props.animSpeed ?? motionSpeed(props.animation);
+  return <BaseEliteLead {...props} animSpeed={speed} time={props.time === undefined ? undefined : props.time * speed} />;
+};
+export const Official: React.FC<React.ComponentProps<typeof BaseOfficial>> = (props) => {
+  const speed = props.animSpeed ?? motionSpeed(props.animation);
+  return <BaseOfficial {...props} animSpeed={speed} time={props.time === undefined ? undefined : props.time * speed} />;
+};
+
 export const timing = rawTiming as unknown as Timing;
 export const wordAt = wordClock(timing);
 
@@ -131,6 +149,23 @@ export const on = (base: Vec3, x: number, y: number, z: number): Vec3 => [
   base[1] + y,
   base[2] + z,
 ];
+
+// Reach out, close on the control, then pull it back; the outer arm works each booth.
+export function leverPose(progress: number, side: "left" | "right") {
+  const p = clamp01(progress);
+  const reach = ease(clamp01(p * 3));
+  const pull = ease(clamp01((p - 0.34) * 1.52));
+  const pose = getPose("idle", 0);
+  const arm: Vec3 = [-0.25 - 1.25 * reach + 0.5 * pull, 0, (side === "left" ? -1 : 1) * 0.32 * reach];
+  return {
+    ...pose,
+    bodyPitch: -0.08 * reach + 0.12 * pull,
+    bodyYaw: (side === "left" ? -1 : 1) * 0.1 * reach,
+    head: [0.12 * reach, 0, 0] as Vec3,
+    armL: side === "left" ? arm : pose.armL,
+    armR: side === "right" ? arm : pose.armR,
+  };
+}
 
 export const actorSub = (key: string): ShotSubject => ({
   key,
@@ -184,6 +219,19 @@ export function travel(from: Vec3, to: Vec3, p: number) {
     animDistance: total * k,
   };
 }
+
+/** Two iron-clad vault leaves swing on their outside hinges as the friends escape. */
+export const VaultDoors: React.FC<{ position: Vec3; open: number }> = ({ position, open }) => (
+  <group position={position}>
+    {([-1, 1] as const).map((side) => (
+      <group key={side} position={[side * 1.35, 0, 0]} rotation={[0, side * clamp01(open) * 1.35, 0]}>
+        <Block position={[-side * 0.65, 1.1, 0]} size={[1.3, 2.2, 0.12]} color="#4d5966" metalness={0.65} />
+        <Block position={[-side * 0.65, 1.1, 0.08]} size={[0.9, 0.09, 0.04]} color="#d8ae3d" metalness={0.5} />
+        <Block position={[-side * 0.18, 1.05, 0.11]} size={[0.12, 0.2, 0.08]} color="#eac64f" />
+      </group>
+    ))}
+  </group>
+);
 
 /**
  * Multi-part Waist-High Booth Console with animated GREEN button & RED snitch lever.

@@ -10,6 +10,7 @@ import {
   Glow,
   GodRay,
   Hut,
+  Lantern,
   LightPool,
   PLACE,
   Pine,
@@ -48,6 +49,16 @@ export const World: React.FC = () => {
         {[-3.4, -1.8, 1.8, 3.4, 5.0].map((wx, idx) => (
           <Block key={idx} position={on(PLACE.square, wx, -0.02, 1.8)} size={[1.15, 0.03, 1.15]} color="#c92a2a" />
         ))}
+        {/* Extra wool runner spurs & hay bales/flower planters/lanterns for rich village depth */}
+        <Block position={on(PLACE.square, -2.6, -0.02, 6.2)} size={[3.2, 0.03, 1.4]} color="#c92a2a" />
+        <Block position={on(PLACE.square, 4.4, 0.45, 2.4)} size={[0.9, 0.9, 0.9]} color="#d9b23b" />
+        <Block position={on(PLACE.square, 4.4, 0.45, 2.4)} size={[0.92, 0.12, 0.92]} color="#9e2a2b" />
+        <Vox kind="darkPlanks" position={on(PLACE.square, -6.8, 0.22, 4.8)} size={[0.9, 0.44, 3.2]} />
+        <Block position={on(PLACE.square, -6.8, 0.52, 4.8)} size={[0.6, 0.28, 2.8]} color="#49a035" />
+        <Vox kind="darkPlanks" position={on(PLACE.square, 6.8, 0.22, 4.8)} size={[0.9, 0.44, 3.2]} />
+        <Block position={on(PLACE.square, 6.8, 0.52, 4.8)} size={[0.6, 0.28, 2.8]} color="#49a035" />
+        <Lantern position={on(PLACE.square, -1.6, 0, -4.4)} />
+        <Lantern position={on(PLACE.square, 1.6, 0, -4.4)} />
 
         {/* Open-rim Village Well at [0, 0, -4.6] so Sculk tendrils & Warden emerge cleanly */}
         <Well position={on(PLACE.square, 0, 0, -4.6)} roof={false} />

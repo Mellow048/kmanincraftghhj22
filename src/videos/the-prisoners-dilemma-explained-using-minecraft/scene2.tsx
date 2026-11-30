@@ -16,6 +16,7 @@ import {
   cam,
   clamp01,
   ease,
+  leverPose,
   on,
   pop,
   propSub,
@@ -47,7 +48,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: { banner: { text: "WHY NOT JUST PRESS GREEN?", color: "#ffd84d" } },
       note: "Record-scratch sweep on Felint pacing down the bright village street scratching his head.",
       stage: (t, { p }) => {
         const w = travel(on(PLACE.shops, 0, 0, 1.4), on(PLACE.shops, 0, 0, 2.8), p);
@@ -97,7 +97,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "CASE 1: LEO PRESSES GREEN", color: "#4ce87a" } },
       note: "50-degree sweep onto loyal Leo smiling and pressing his emerald GREEN button.",
       stage: (t, { p }) => {
         const gp = ease(clamp01(p * 1.8));
@@ -126,7 +125,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: { banner: { text: "RED UPGRADES 50 → 100!", color: "#ffd84d" } },
       note: "Bright Village Street chest comparison: Felint walks from the GREEN=50 chest to the overflowing RED=100 chest!",
       stage: (t, { p }) => {
         const k = Math.min(10, 4 + Math.floor(ease(p) * 6.5));
@@ -154,7 +152,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "bridge",
       look: "overworld-day",
-      hud: { stamp: { text: "+100 EMERALDS!", color: "#4ce87a", at: 0.08 } },
       note: "Fast ocean-bridge tracking run as Felint sprints away celebrating double the emeralds!",
       stage: (t, { p }) => {
         const w = travel(on(PLACE.bridge, 0, 0, -2.0), on(PLACE.bridge, 0, 0, 2.6), p);
@@ -182,7 +179,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "CASE 2: LEO PULLS RED!", color: "#ff5548" } },
       note: "Opposite 52-degree sweep onto panicked Leo yanking his crimson RED lever.",
       stage: (t, { p }) => {
         const rp = ease(clamp01(p * 1.8));
@@ -210,9 +206,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: {
-        counter: { from: 1, to: 10, suffix: " DAYS TRAPPED!", label: "IF FELINT STAYS GREEN", color: "#ff5548", dur: 0.95 },
-      },
       note: "Heavy iron cage slams down on broke Felint if he stayed on green!",
       stage: (t, { p }) => {
         const drop = ease(clamp01(p * 2.2));
@@ -239,7 +232,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "bridge",
       look: "overworld-day",
-      hud: { banner: { text: "FELINT GETS ZERO LOOT!", color: "#ff5548" } },
       note: "Cut to ocean bridge as Leo runs off with the emeralds while Felint gets nothing.",
       stage: (t, { p }) => {
         const w = travel(on(PLACE.bridge, 0, 0, -1.8), on(PLACE.bridge, 0, 0, 2.4), p);
@@ -264,9 +256,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: {
-        counter: { from: 10, to: 5, suffix: " DAYS (CUT IN HALF!)", label: "PULLING RED SAVES 5 DAYS", color: "#ffd84d", dur: 1.0 },
-      },
       note: "Felint yanks RED back, cutting his penalty in half from 10 days down to 5!",
       stage: (t, { p }) => {
         const rp = ease(clamp01(p * 1.8));
@@ -294,7 +283,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: { stamp: { text: "RED BEATS GREEN!", color: "#ff3b30", at: 0.14 } },
       note: "Sunlit Village Street: giant 3D Balance scale tips hard toward RED while Felint points.",
       stage: (t, { p }) => {
         const tilt = ease(p) * 0.45;
@@ -329,7 +317,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "LEO RUNS THE SAME MATH!", color: "#52a8ff" } },
       note: "Fast sweep onto smart Leo across the plaza reaching the exact same conclusion.",
       stage: (t, { p }) => (
         <>
@@ -351,7 +338,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-golden",
-      hud: { clock: "DECISION TIME" },
       note: "Golden-hour aerial sweep across the plaza as both friends lean toward their red levers.",
       stage: (t, { p }) => (
         <>
@@ -379,14 +365,13 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-golden",
-      hud: { stamp: { text: "3 · 2 · 1 · SLAM!", color: "#ff3b30", at: 0.25 } },
       note: "Golden sunset sweep as BOTH friends slam their crimson levers down simultaneously!",
       stage: (t) => {
         const pull = ease(ramp(t, 0.15, Math.max(0.65, wSlam)));
         return (
           <>
-            <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.4 + pull * 0.3} animation="push" face="angry" time={t} />
-            <PartnerLeo key="leo" position={on(PLACE.plaza, 0.82, 0, 0.35)} rotationY={0.4 - pull * 0.3} animation="push" face="angry" time={t} />
+            <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.4 + pull * 0.3} pose={leverPose(pull, "left")} face="angry" time={t} />
+            <PartnerLeo key="leo" position={on(PLACE.plaza, 0.82, 0, 0.35)} rotationY={0.4 - pull * 0.3} pose={leverPose(pull, "right")} face="angry" time={t} />
             <BoothConsole position={on(PLACE.plaza, -1.48, 0, 0.88)} rotationY={0.35} redPull={pull} />
             <BoothConsole position={on(PLACE.plaza, 1.48, 0, 0.88)} rotationY={-0.35} redPull={pull} />
             <EmeraldTrapPedestal position={on(PLACE.plaza, 0, 0, -0.55)} drop={0} t={t} />
@@ -409,7 +394,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-golden",
-      hud: { banner: { text: "DOUBLE BETRAYAL!", color: "#ff5548" } },
       note: "Opposite angle smash-cut as BOTH iron cages crash down around the two best friends!",
       stage: (t, { p }) => {
         const drop = ease(clamp01(p * 2.2));
@@ -439,7 +423,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-golden",
-      hud: { banner: { text: "100 EMERALDS → STERLING!", color: "#ffd84d" } },
       note: "Trapdoor swings open dropping emeralds as Sterling strides beside his overflowing gold minecart.",
       stage: (t, { p }) => {
         const drop = ease(clamp01(p * 2.0));
@@ -469,7 +452,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "THE PRISONER'S DILEMMA", color: "#ffd84d", sub: "GAME THEORY'S FAMOUS TRAP" } },
       note: "Signature sunlit title shot: caged Felint & Leo flank Sterling while townsfolk watch.",
       stage: (t, { p }) => (
         <>
@@ -507,7 +489,6 @@ export const scene2 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: { banner: { text: "SOLO GREED = BOTH LOSE!", color: "#ff5548" } },
       note: "Sunlit Village Street comparison: full TEAMWORK chest vs empty BETRAYAL chest as both friends walk away sighing.",
       stage: (t, { p }) => {
         const a = travel(on(PLACE.shops, -0.82, 0, 1.3), on(PLACE.shops, -0.82, 0, 2.2), p);

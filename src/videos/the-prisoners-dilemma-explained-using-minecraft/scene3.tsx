@@ -1,5 +1,6 @@
 import {
   BoothConsole,
+  CitizenLead,
   CoinPile,
   EmeraldFountain,
   ExplainerCrowd,
@@ -41,7 +42,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: { banner: { text: "REAL LIFE: PRICE WARS", color: "#ffd84d" } },
       note: "Sunlit market street: Felint and Leo undercut bread prices in front of their FELINT BREAD & LEO BREAD stalls.",
       stage: (t, { p }) => (
         <>
@@ -49,17 +49,8 @@ export const scene3 = storyScene(timing, {
           <PartnerLeo key="leo" position={on(PLACE.shops, 0.85, 0, -0.1)} rotationY={-0.15 - ease(p) * 0.35} animation="point" face="angry" time={t} />
           <PriceTag text="2 EM!" color="#ffd84d" position={on(PLACE.shops, -0.85, 2.28, -0.1)} scale={0.75} />
           <PriceTag text="1 EM!" color="#ff5548" position={on(PLACE.shops, 0.85, 2.28, -0.1)} scale={0.75 * pop(t, 0.2)} />
-          <ExplainerCrowd
-            positions={[
-              on(PLACE.shops, -2.0, 0, 3.2),
-              on(PLACE.shops, -0.7, 0, 3.4),
-              on(PLACE.shops, 0.7, 0, 3.4),
-              on(PLACE.shops, 2.0, 0, 3.2),
-            ]}
-            rotationY={Math.PI}
-            animation="cheer"
-            time={t}
-          />
+          <CitizenLead variant="maya" position={on(PLACE.shops, -2.6 + ease(p) * 1.0, 0, -3.3 + ease(p) * 0.65)} rotationY={0.9} animation="walk" animDistance={ease(p) * 1.2} face="smile" time={t} />
+          <CitizenLead variant="builder" position={on(PLACE.shops, 2.5 - ease(p) * 0.9, 0, -3.7 + ease(p) * 0.7)} rotationY={-0.9} animation="walk" animDistance={ease(p) * 1.14} face="grin" time={t} />
         </>
       ),
     },
@@ -78,7 +69,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: { stamp: { text: "PROFIT: 0 EMERALDS!", color: "#ff3b30", at: 0.1 } },
       note: "Reverse sweep as both rival bakers slump broke with zero emerald profit.",
       stage: (t, { p }) => (
         <>
@@ -103,7 +93,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "kingdoms",
       look: "overworld-golden",
-      hud: { banner: { text: "KINGDOM ARMS RACES", color: "#ff5548" } },
       note: "Dramatic golden-hour crane across the river gorge between Red Kingdom and Blue Kingdom with CastleKeep behind!",
       stage: (t, { p }) => {
         const push = ease(p) * 0.55;
@@ -133,7 +122,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "kingdoms",
       look: "overworld-golden",
-      hud: { banner: { text: "AFRAID TO DISARM FIRST!", color: "#ffd84d" } },
       note: "Opposite tight parallax sweep on Blue Kingdom's siege cannon battery burning through gold.",
       stage: (t, { p }) => (
         <>
@@ -158,7 +146,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "bridge",
       look: "overworld-day",
-      hud: { banner: { text: "HOW TO ESCAPE THE TRAP?", color: "#4ce87a" } },
       note: "Bright sunlit pattern interrupt: tracking Felint across the turquoise ocean bridge.",
       stage: (t, { p }) => {
         const w = travel(on(PLACE.bridge, 0, 0, -2.0), on(PLACE.bridge, 0, 0, 2.0), p);
@@ -183,7 +170,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: { clock: "ROUND 2 · TOMORROW" },
       note: "Felint and Leo stride toward each other on the village street to play again tomorrow!",
       stage: (t, { p }) => {
         const a = travel(on(PLACE.shops, -1.25, 0, 2.4), on(PLACE.shops, -0.58, 0, 2.4), p);
@@ -212,7 +198,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "TOURNAMENT WINNER:", color: "#ffd84d" } },
       note: "Heroic sweep on the sunlit plaza as cheering crowd celebrates the winning strategy.",
       stage: (t, { p }) => (
         <>
@@ -247,16 +232,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: {
-        checklist: {
-          title: "TIT FOR TAT",
-          rows: [
-            { text: "1. Start GREEN", done: true },
-            { text: "2. Copy last move", done: true },
-            { text: "3. Forgive fast", done: true },
-          ],
-        },
-      },
       note: "Crisp Minecraft HUD checklist pops up with the 3 Tit-for-Tat rules while Felint waves.",
       stage: (t, { p }) => (
         <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.15 + ease(p) * 0.35} animation="wave" face="grin" time={t} />
@@ -278,7 +253,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "STEP 1: START ON GREEN!", color: "#4ce87a" } },
       note: "Both friends press GREEN in Round 1 as emerald coins fountain upward between them!",
       stage: (t, { p }) => {
         const gp = ease(clamp01(p * 1.8));
@@ -309,7 +283,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "STEP 2: COPY PARTNER'S MOVE", color: "#52a8ff" } },
       note: "Close sweep on Leo pressing GREEN in Round 2.",
       stage: (t, { p }) => (
         <>
@@ -333,7 +306,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { stamp: { text: "COPIED!", color: "#4ce87a", at: 0.1 } },
       note: "Reverse sweep onto Felint immediately copying Leo's GREEN move!",
       stage: (t, { p }) => (
         <>
@@ -358,7 +330,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "PUNISH ONCE → THEN FORGIVE!", color: "#ffd84d" } },
       note: "Quick retaliation check followed immediately by returning to green.",
       stage: (t, { p }) => (
         <>
@@ -384,7 +355,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "bridge",
       look: "overworld-day",
-      hud: { banner: { text: "TRUST STACKS EMERALDS!", color: "#4ce87a" } },
       note: "Tracking shot across the sunlit ocean bridge as Felint and Leo run together through an emerald shower!",
       stage: (t, { p }) => {
         const a = travel(on(PLACE.bridge, -0.45, 0, -2.2), on(PLACE.bridge, -0.45, 0, 2.6), p);
@@ -414,7 +384,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "YOUR BEST FRIEND IS NEXT DOOR!", color: "#ffd84d" } },
       note: "Sweeping duo shot across the sunlit plaza with 100 emeralds gleaming between you and your best friend.",
       stage: (t, { p }) => (
         <>
@@ -440,7 +409,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "plaza",
       look: "overworld-day",
-      hud: { banner: { text: "GREEN (50) OR RED (100)?", color: "#4ce87a" } },
       note: "Close 52-degree sweep as Felint's hand hovers back and forth between GREEN and RED.",
       stage: (t, { p }) => (
         <>
@@ -465,12 +433,6 @@ export const scene3 = storyScene(timing, {
       }),
       zone: "shops",
       look: "overworld-day",
-      hud: {
-        banner: { text: "COMMENT: GREEN OR RED?", color: "#ffd84d" },
-        chat: [
-          { sender: "Poll", text: "Vote below: [GREEN] or [RED]?", color: "#4ce87a" },
-        ],
-      },
       note: "Both characters stride forward waving straight at the viewer inviting honest comments.",
       stage: (t, { p }) => {
         const a = travel(on(PLACE.shops, -0.78, 0, 1.4), on(PLACE.shops, -0.78, 0, 2.8), p);

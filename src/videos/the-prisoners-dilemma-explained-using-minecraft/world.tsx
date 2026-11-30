@@ -44,6 +44,14 @@ export const World: React.FC = () => (
       {/* Twin booth floor pads flush at y <= 0 (top = -0.005 so actor feet at y = 0 never intersect!) */}
       <Block position={on(PLACE.plaza, -0.82, -0.02, 0.35)} size={[1.22, 0.03, 1.25]} color="#3a7bd5" />
       <Block position={on(PLACE.plaza, 0.82, -0.02, 0.35)} size={[1.22, 0.03, 1.25]} color="#28a89e" />
+      {/* A transparent, framed partition separates the two interrogation positions. */}
+      <group position={on(PLACE.plaza, 0, 0, 0.18)}>
+        <mesh position={[0, 1.08, 0]}>
+          <boxGeometry args={[0.035, 2.1, 1.25]} />
+          <meshStandardMaterial color="#a5e5ed" transparent opacity={0.2} roughness={0.12} depthWrite={false} />
+        </mesh>
+        <Block position={[0, 2.13, 0]} size={[0.06, 0.07, 1.3]} color="#9db9c5" />
+      </group>
 
       {/* Surrounding village cottages & castle gate well outside camera sweep radius (|x| >= 10.6, z <= -12.5) */}
       <CastleGateWall position={on(PLACE.plaza, 0, 0, -12.8)} />
