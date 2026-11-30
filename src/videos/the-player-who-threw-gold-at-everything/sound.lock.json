@@ -1,0 +1,83 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-threw-gold-at-everything",
+  "mix": "public/audio/the-player-who-threw-gold-at-everything/mix.mp3",
+  "seconds": 63.2667,
+  "built_from": {
+    "timing.json": "af71ccdf0af091a453e28626be573f85af579a10",
+    "sound.json": "429aaf8c8af1b1ec29e9f3e2c143ea0920e30c1a",
+    "narration.mp3": "3e65a26e40740e61ed7731aa85f760661b17a5d8"
+  },
+  "mix_sha1": "a6202f5e868803d2a96dffd0a6b9d08e38151010",
+  "music_sections": [
+    {
+      "from": "1.01",
+      "mood": "hope",
+      "at": 0.0
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 15.0,
+    "secondsWithoutMusic": 0.6,
+    "bedsUnderVoiceDb": 27.0,
+    "sfx": 20,
+    "sfxPerMinute": 19.0,
+    "sfxKinds": 8,
+    "longestGapSeconds": 4.0,
+    "longestGapAt": 24.3,
+    "sfxBuried": 2,
+    "voiceOverRestMedianDb": 15.1,
+    "voiceOverRestWorstDb": 8.6,
+    "voiceOverRestWorst": [
+      {
+        "db": 8.6,
+        "t": 36.0,
+        "cue": "3.04",
+        "sounding": []
+      },
+      {
+        "db": 9.5,
+        "t": 18.7,
+        "cue": "2.03",
+        "sounding": []
+      },
+      {
+        "db": 9.5,
+        "t": 21.1,
+        "cue": "2.04",
+        "sounding": [
+          "rustle"
+        ]
+      },
+      {
+        "db": 9.8,
+        "t": 5.5,
+        "cue": "1.02",
+        "sounding": []
+      },
+      {
+        "db": 10.0,
+        "t": 23.5,
+        "cue": "3.01",
+        "sounding": []
+      },
+      {
+        "db": 10.4,
+        "t": 61.2,
+        "cue": "5.04",
+        "sounding": [
+          "chime"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}
