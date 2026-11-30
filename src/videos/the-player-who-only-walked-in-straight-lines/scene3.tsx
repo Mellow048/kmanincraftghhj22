@@ -1,25 +1,19 @@
 import {
-  Bubble,
-  CitizenLead,
-  DiamondArmorGift,
-  FRIENDS,
-  HeldGoldIngot,
+  ChatToast,
+  DiamondGiftPile,
+  FloatingHearts,
   IronMinecart,
-  LeoPlayer,
-  MinecraftHeartBar,
   PLACE,
   Puffs,
-  RexPlayer,
-  ServerOwner,
-  StoneBillboard,
+  ServerPlayer,
+  Sign,
   cam,
   ease,
   fastClock,
-  minecartRidePose,
   moveBetween,
   on,
-  pop,
   ramp,
+  rideCartPose,
   storyScene,
   subActor,
   subProp,
@@ -27,344 +21,370 @@ import {
 } from "./kit";
 
 /**
- * Remaster 2 Scene 3 (13 cues -> 22 soaring golden-rail redemption payoff cuts):
- * Gold server alert -> 20 players rally with gold -> Overnight rail build ->
- * Gleaming Golden Powered Rails & Grounded Lanterns -> "NO MOUSE NEEDED" Sign ->
- * Leo glides round curves -> Diamond Armor shower -> Floating Hearts -> Rex's apology -> Subscribe CTA!
- * Cues: 5.ping .. 6.cta
+ * Remaster 2 Scene 3 (11 cues -> 18 JOYFUL, HIGH-RETENTION GOLDEN COASTER FINALE CUTS!):
+ * Zero rail/lantern occlusions, clean 9:16 portrait margins, pure ServerLore cast!
+ * Cues: 6.build .. 6.cta
  */
 export const scene3 = storyScene(timing, {
   id: "scene3",
-  title: "Golden Rails for Leo",
+  title: "No Mouse Needed",
   shots: [
-    // ---- 5.ping (2.23s) -> Golden server alert blasts across spawn square! ----
-    {
-      cue: "5.ping",
-      ...cam.push({ on: on(PLACE.town, 0, 1.35, 0), dist: 8.8, to: 7.2, yaw: -18, pitch: 10, fov: 48, ease: "outExpo" }),
-      zone: "town",
-      look: "overworld-sunset",
-      hud: { banner: { text: "SERVER ALERT: BRING GOLD TO SPAWN!", color: "#ffd84d" } },
-      impacts: [{ at: 0.25, amp: 0.14, dur: 0.22 }],
-      subjects: [subActor("owner-ping")],
-      note: "Server Owner sprints into the center of spawn raising a golden ingot skyward pulsing gold beacon rings!",
-      stage: (t) => {
-        const w = moveBetween(on(PLACE.town, 0, 0, -2.0), on(PLACE.town, 0, 0, 0.4), t, 0, 0.95);
-        return (
-          <>
-            <group key="owner-ping" position={w.position}>
-              <ServerOwner rotationY={w.moving ? w.rotationY : 0.12} animation={w.moving ? "run" : "cheer"} animDistance={w.animDistance * 1.2} face="brave" time={fastClock(t, 2.3)}>
-                <HeldGoldIngot scale={1.35} />
-              </ServerOwner>
-            </group>
-            <Puffs position={on(PLACE.town, 0, 2.2, 0.4)} color="#ffd84d" count={16} size={0.24} />
-          </>
-        );
-      },
-    },
-
-    // ---- 5.rally (2.67s) -> 2 cuts: 20 players sprint into spawn square waving glowing gold ingots! ----
-    {
-      cue: "5.rally",
-      ...cam.crane({ on: on(PLACE.town, 0, 1.2, 0.5), dist: 14.2, toDist: 12.6, yaw: 14, fromPitch: 22, toPitch: 12, fov: 52 }),
-      zone: "town",
-      look: "overworld-sunset",
-      hud: { banner: { text: "20 PLAYERS RALLIED WITH GOLD!", color: "#ffd84d" } },
-      subjects: [subActor("rally-a"), subActor("rally-b")],
-      note: "Cut 1: Sweeping sunset crane as teammates flood into Spawn Square from every road carrying gleaming gold ingots!",
-      stage: (t) => {
-        const wa = moveBetween(on(PLACE.town, -2.6, 0, -2.2), on(PLACE.town, -1.2, 0, 0.8), t, 0, 1.25);
-        const wb = moveBetween(on(PLACE.town, 2.6, 0, -2.2), on(PLACE.town, 1.2, 0, 0.8), t, 0, 1.25);
-        const wc = moveBetween(on(PLACE.town, 0, 0, -3.4), on(PLACE.town, 0, 0, -0.4), t, 0, 1.25);
-        return (
-          <>
-            <group key="rally-a" position={wa.position}>
-              <CitizenLead variant="sam" rotationY={wa.rotationY} animation="run" animDistance={wa.animDistance * 1.25} face="grin" time={fastClock(t, 2.3)}>
-                <HeldGoldIngot />
-              </CitizenLead>
-            </group>
-            <group key="rally-b" position={wb.position}>
-              <CitizenLead variant="maya" rotationY={wb.rotationY} animation="run" animDistance={wb.animDistance * 1.25} face="grin" time={fastClock(t, 2.3, 0.3)}>
-                <HeldGoldIngot />
-              </CitizenLead>
-            </group>
-            <CitizenLead variant="alex" position={wc.position} rotationY={wc.rotationY} animation="run" animDistance={wc.animDistance * 1.25} face="laugh" time={fastClock(t, 2.3, 0.6)}>
-              <HeldGoldIngot />
-            </CitizenLead>
-            <Puffs position={on(PLACE.town, 0, 1.3, 0.5)} color="#ffd84d" count={14} size={0.2} />
-          </>
-        );
-      },
-    },
-    {
-      cue: "5.rally",
-      cut: 1.34,
-      ...cam.front({ actor: on(PLACE.town, 0, 0, 0.6), facing: 0.1, dist: 7.4, to: 6.2, side: -16, pitch: 8, fov: 48, ease: "outExpo" }),
-      zone: "town",
-      look: "overworld-sunset",
-      subjects: [subActor("rally-rex")],
-      note: "Cut 2: Even guilt-struck Rex steps forward holding out a gleaming gold bar to help build!",
-      stage: (t) => {
-        const wr = moveBetween(on(PLACE.town, 0, 0, -0.4), on(PLACE.town, 0, 0, 0.9), t, 0, 0.9);
-        return (
-          <>
-            <group key="rally-rex" position={wr.position}>
-              <RexPlayer rotationY={0.1} animation={wr.moving ? "walk" : "cheer"} animDistance={wr.animDistance * 1.15} face="brave" time={fastClock(t, 2.1)}>
-                <HeldGoldIngot scale={1.25} />
-              </RexPlayer>
-            </group>
-            <Bubble text="COUNT ME IN!" dark position={on(PLACE.town, 0, 2.55, 0.9)} scale={0.44 * pop(t, 0.12)} />
-          </>
-        );
-      },
-    },
-
-    // ---- 6.build (2.23s) -> Energetic overnight rail-laying teamwork montage! ----
+    // ---- 6.build (2.23s) -> 2 cuts: Whole server building golden powered rails together through the night! ----
     {
       cue: "6.build",
-      ...cam.push({ on: on(PLACE.rails, 0.1, 1.15, -0.8), dist: 14.6, to: 13.0, yaw: -8, pitch: 12, fov: 50 }),
+      ...cam.push({ on: on(PLACE.rails, 0, 1.2, 0.5), dist: 12.2, to: 10.6, yaw: 18, pitch: 14, fov: 48 }),
       zone: "rails",
-      look: "overworld-sunset",
-      hud: { banner: { text: "BUILT TOGETHER ALL NIGHT LONG!", color: "#ffbe3b" } },
-      subjects: [subActor("bld-a"), subActor("bld-b")],
-      note: "Teammates sprint along the stone bridge laying sparkling golden powered rails block by block!",
+      look: "overworld-night",
+      hud: { banner: { text: "ALL NIGHT LONG, EVERYONE BUILT!", color: "#ffd84d" } },
+      subjects: [subActor("bld-own"), subActor("bld-fA")],
+      note: "Cut 1: Under moonlight, Owner & SMP friends lay glowing golden rails down the elevated trestle!",
       stage: (t) => {
-        const wa = moveBetween(on(PLACE.rails, -1.4, 0, -3.2), on(PLACE.rails, -1.2, 0, 0.6), t, 0, 1.9);
-        const wb = moveBetween(on(PLACE.rails, 1.4, 0, -2.0), on(PLACE.rails, 1.5, 0, 1.8), t, 0, 1.9);
+        const wo = moveBetween(on(PLACE.rails, -1.75, 0, -0.8), on(PLACE.rails, -1.75, 0, 1.2), t, 0, 1.05);
+        const wa = moveBetween(on(PLACE.rails, 1.75, 0, 1.2), on(PLACE.rails, 1.75, 0, -0.8), t, 0, 1.05);
         return (
           <>
-            <group key="bld-a" position={wa.position}>
-              <CitizenLead variant="builder" rotationY={wa.rotationY} animation={wa.moving ? "run" : "idle"} animDistance={wa.animDistance * 1.25} face="grin" time={fastClock(t, 2.3)}>
-                <HeldGoldIngot />
-              </CitizenLead>
+            <group key="bld-own" position={wo.position}>
+              <ServerPlayer role="owner" nameTag="Owner" rotationY={wo.rotationY} animation={wo.moving ? "walk" : "push"} animDistance={wo.animDistance} face="grin" time={fastClock(t, 2.3)} />
             </group>
-            <group key="bld-b" position={wb.position}>
-              <ServerOwner rotationY={wb.rotationY} animation={wb.moving ? "run" : "idle"} animDistance={wb.animDistance * 1.25} face="smile" time={fastClock(t, 2.3, 0.4)}>
-                <HeldGoldIngot />
-              </ServerOwner>
+            <group key="bld-fA" position={wa.position}>
+              <ServerPlayer role="friendA" rotationY={wa.rotationY} animation={wa.moving ? "walk" : "push"} animDistance={wa.animDistance} face="grin" time={fastClock(t, 2.3, 0.3)} />
             </group>
-            <Puffs position={on(PLACE.rails, 0, 0.6, -1.0)} color="#ffd84d" count={14} size={0.22} />
+            <Puffs position={on(PLACE.rails, 0, 0.65, 0.5)} color="#ffd84d" count={14} size={0.18} />
+          </>
+        );
+      },
+    },
+    {
+      cue: "6.build",
+      cut: 1.1,
+      ...cam.push({ on: on(PLACE.rails, 0, 1.2, 3.2), dist: 11.8, to: 10.2, yaw: -18, pitch: 13, fov: 48, ease: "outExpo" }),
+      zone: "rails",
+      look: "overworld-night",
+      subjects: [subActor("bld-fB"), subActor("bld-rex")],
+      note: "Cut 2: Even Rex steps in hammering glowing gold rails right alongside friendB!",
+      stage: (t) => {
+        const w1 = moveBetween(on(PLACE.rails, -1.75, 0, 2.6), on(PLACE.rails, -1.75, 0, 3.6), t, 0, 0.95);
+        const w2 = moveBetween(on(PLACE.rails, 1.75, 0, 2.6), on(PLACE.rails, 1.75, 0, 3.6), t, 0, 0.95);
+        return (
+          <>
+            <group key="bld-fB" position={w1.position}>
+              <ServerPlayer role="friendB" rotationY={w1.moving ? w1.rotationY : 1.3} animation={w1.moving ? "walk" : "push"} animDistance={w1.animDistance} face="grin" time={fastClock(t, 2.6)} />
+            </group>
+            <group key="bld-rex" position={w2.position}>
+              <ServerPlayer role="bully" nameTag="Rex" rotationY={w2.moving ? w2.rotationY : -1.3} animation={w2.moving ? "walk" : "push"} animDistance={w2.animDistance} face="brave" time={fastClock(t, 2.6, 0.4)} />
+            </group>
+            <Puffs position={on(PLACE.rails, 0, 0.65, 3.2)} color="#ffea75" count={12} size={0.18} />
           </>
         );
       },
     },
 
-    // ---- 6.rails (2.73s) -> 2 sweeping sunrise golden-rail showcase cuts! ----
+    // ---- 6.rails (2.73s) -> 2 sweeping golden sunrise cuts: Scenic river trestle -> glowing golden track! ----
     {
       cue: "6.rails",
-      ...cam.crane({ on: on(PLACE.rails, 1.0, 1.0, 1.6), dist: 12.6, toDist: 10.6, yaw: 24, fromPitch: 24, toPitch: 12, fov: 52 }),
+      ...cam.crane({ on: on(PLACE.rails, 0, 0.9, -1.0), dist: 13.8, toDist: 11.6, yaw: 16, fromPitch: 24, toPitch: 13, fov: 50 }),
       zone: "rails",
-      look: "overworld-day",
+      look: "overworld-golden",
       hud: { banner: { text: "GOLDEN POWERED RAILS EVERYWHERE!", color: "#ffd84d" } },
-      subjects: [subProp("rail-spark", [0, 0.6, 0], [1.6, 1.2, 1.6])],
-      note: "Breathtaking morning crane gliding over the glowing curved Golden Powered Rails across the bridge!",
+      subjects: [subProp("rail-spark", [0, 0.45, 0], [1.4, 0.8, 2.0])],
+      note: "Cut 1: Golden sunrise crane sweeping down the gleaming redstone-powered rail bridge over the river!",
       stage: (t) => (
-        <>
-          <group key="rail-spark" position={on(PLACE.rails, 0.4 + ease(ramp(t, 0, 2.5)) * 1.6, 0.5, -1.2 + ease(ramp(t, 0, 2.5)) * 4.5)}>
-            <Puffs position={[0, 0, 0]} color="#ffd84d" count={16} size={0.22} />
-          </group>
-          <CitizenLead variant="maya" position={on(PLACE.rails, -2.5, 0, 2.0)} rotationY={1.1} animation="cheer" face="laugh" time={fastClock(t, 2.2)} />
-        </>
+        <group key="rail-spark" position={on(PLACE.rails, 0, 0.4, -2.5 + ease(ramp(t, 0, 1.3)) * 3.0)}>
+          <Puffs position={[0, 0.2, 0]} color="#ffd84d" count={14} size={0.22} />
+        </group>
+      ),
+    },
+    {
+      cue: "6.rails",
+      cut: 1.35,
+      ...cam.push({ on: on(PLACE.rails, 0, 0.9, 3.5), dist: 10.6, to: 8.6, yaw: -16, pitch: 15, fov: 48, ease: "outExpo" }),
+      zone: "rails",
+      look: "overworld-golden",
+      subjects: [subProp("rail-glint", [0, 0.45, 0], [1.4, 0.8, 2.0])],
+      note: "Cut 2: Low track-level glide skimming straight over the zero-Z-fighting golden rails!",
+      stage: (t) => (
+        <group key="rail-glint" position={on(PLACE.rails, 0, 0.4, 2.4 + ease(ramp(t, 0, 1.3)) * 2.2)}>
+          <Puffs position={[0, 0.2, 0]} color="#ff9933" count={12} size={0.2} />
+        </group>
       ),
     },
 
-    // ---- 6.lamps (2.30s) -> Grounded warm Lantern Posts lining the sunny rail curve (ZERO floating lanterns!) ----
+    // ---- 6.lamps (2.30s) -> 2 warm sunrise cuts: Lantern posts glowing -> Owner & friend checking turns! ----
     {
       cue: "6.lamps",
-      ...cam.push({ on: on(PLACE.rails, 1.2, 1.4, 2.6), dist: 10.8, to: 9.0, yaw: -26, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.rails, -1.75, 1.25, 3.8), dist: 8.4, to: 7.0, yaw: 20, pitch: 10, fov: 48 }),
       zone: "rails",
-      look: "overworld-day",
-      hud: { banner: { text: "WARM LANTERNS AT EVERY TURN!", color: "#ffe45e" } },
-      subjects: [subActor("lamp-cheer")],
-      note: "Friends cheer beside grounded wooden LampPosts illuminating every smooth curve from spawn to mines!",
+      look: "overworld-golden",
+      hud: { banner: { text: "WARM LANTERNS AT EVERY TURN!", color: "#ffe07a" } },
+      subjects: [subActor("own-lamp")],
+      note: "Cut 1: Owner walks along the lantern-lined golden rail checking every glowing curve!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.rails, -0.4, 0, 1.2), on(PLACE.rails, 0.6, 0, 3.2), t, 0, 1.6);
+        const w = moveBetween(on(PLACE.rails, -1.75, 0, 2.6), on(PLACE.rails, -1.75, 0, 4.8), t, 0, 1.1);
         return (
-          <>
-            <group key="lamp-cheer" position={w.position}>
-              <CitizenLead variant="sam" rotationY={w.moving ? w.rotationY : 0.4} animation={w.moving ? "walk" : "cheer"} animDistance={w.animDistance * 1.15} face="laugh" time={fastClock(t, 2.2)} />
-            </group>
-            <Puffs position={on(PLACE.rails, 2.4, 2.4, 0.6)} color="#ffe45e" count={10} size={0.18} />
-          </>
+          <group key="own-lamp" position={w.position}>
+            <ServerPlayer role="owner" nameTag="Owner" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="grin" time={fastClock(t, 2.0)} />
+          </group>
+        );
+      },
+    },
+    {
+      cue: "6.lamps",
+      cut: 1.15,
+      ...cam.push({ on: on(PLACE.rails, 1.75, 1.25, 5.8), dist: 8.4, to: 7.0, yaw: -20, pitch: 12, fov: 48, ease: "outExpo" }),
+      zone: "rails",
+      look: "overworld-golden",
+      subjects: [subActor("fA-lamp")],
+      note: "Cut 2: Cheerful server friend waves proudly beside the glowing golden lantern posts!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.rails, 1.75, 0, 4.8), on(PLACE.rails, 1.75, 0, 6.4), t, 0, 0.95);
+        return (
+          <group key="fA-lamp" position={w.position}>
+            <ServerPlayer role="friendA" rotationY={w.moving ? w.rotationY : -0.4} animation={w.moving ? "walk" : "wave"} animDistance={w.animDistance} face="grin" time={fastClock(t, 2.2)} />
+          </group>
         );
       },
     },
 
-    // ---- 6.cart (2.17s) -> Shiny Iron Minecart gleaming right outside Leo's front door! ----
+    // ---- 6.cart (2.17s) -> 2 cuts: Gleaming Iron Minecart waiting -> sparkling orbital showcase! ----
     {
       cue: "6.cart",
-      ...cam.push({ on: on(PLACE.rails, 0, 0.85, -4.8), dist: 6.8, to: 5.4, yaw: 20, pitch: 12, fov: 48, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.rails, 0, 0.75, 8.2), dist: 6.4, to: 5.2, yaw: 20, pitch: 18, fov: 46, ease: "outExpo" }),
       zone: "rails",
       look: "overworld-day",
-      hud: { banner: { text: "A SHINY IRON MINECART WAITING!", color: "#9fd6ff" } },
-      subjects: [subProp("hero-cart", [0, 0.5, 0], [1.4, 1.0, 1.1])],
-      note: "Hero push onto the gleaming Iron Minecart resting squarely on the golden powered rails outside Leo's cabin door!",
+      hud: { banner: { text: "SHINY MINECART WAITING OUTSIDE!", color: "#52d1ff" } },
+      subjects: [subProp("wait-cart", [0, 0.45, 0], [1.3, 0.9, 1.5])],
+      note: "Cut 1: Brand-new shiny Iron Minecart sitting ready on the golden tracks!",
       stage: (t) => (
-        <>
-          <group key="hero-cart" position={on(PLACE.rails, 0, Math.abs(Math.sin(t * 5)) * 0.03, -4.8)}>
-            <IronMinecart scale={1.1} />
-          </group>
-          <Puffs position={on(PLACE.rails, 0, 0.9, -4.8)} color="#ffd84d" count={12} size={0.16} />
-        </>
+        <group key="wait-cart" position={on(PLACE.rails, 0, 0.36 + Math.abs(Math.sin(t * 5)) * 0.02, 8.2)}>
+          <IronMinecart position={[0, 0, 0]} />
+          <Puffs position={[0, 0.65, 0]} color="#9beeff" count={10} size={0.16} />
+        </group>
+      ),
+    },
+    {
+      cue: "6.cart",
+      cut: 1.1,
+      ...cam.orbit({ on: on(PLACE.rails, 0, 0.75, 8.2), dist: 6.0, yaw: -22, yawTo: 22, pitch: 18, fov: 46 }),
+      zone: "rails",
+      look: "overworld-day",
+      subjects: [subProp("wait-cart2", [0, 0.45, 0], [1.3, 0.9, 1.5])],
+      note: "Cut 2: Smooth orbital reveal around Leo's custom coaster cart!",
+      stage: (t) => (
+        <group key="wait-cart2" position={on(PLACE.rails, 0, 0.36 + Math.abs(Math.sin(t * 5)) * 0.02, 8.2)}>
+          <IronMinecart position={[0, 0, 0]} />
+        </group>
       ),
     },
 
-    // ---- 6.sign (2.13s) -> Huge bold StoneBillboard reading "NO MOUSE NEEDED!" ----
+    // ---- 6.sign (2.13s) -> ICONIC SIGN MACRO: "NO MOUSE NEEDED"! ----
     {
       cue: "6.sign",
-      ...cam.push({ on: on(PLACE.rails, 0, 1.9, -4.6), dist: 9.2, to: 8.0, yaw: -8, pitch: 6, fov: 46, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.rails, 0, 1.45, 7.2), dist: 5.8, to: 4.8, yaw: -10, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "rails",
-      look: "overworld-day",
-      hud: { banner: { text: "SIGN: 'NO MOUSE NEEDED!'", color: "#4ce87a" } },
-      subjects: [subProp("no-mouse-sign", [0, 0, 0], [2.6, 1.2, 0.4])],
-      note: "Huge unmistakable StoneBillboard gleaming above the minecart: NO MOUSE NEEDED!",
+      look: "overworld-golden",
+      hud: { banner: { text: "SIGN: NO MOUSE NEEDED!!", color: "#4ce87a" } },
+      subjects: [subProp("sign-nmn", [0, 1.35, 0], [1.4, 0.9, 0.3])],
+      note: "Iconic tear-jerker reveal: crisp wooden oak sign pops up reading 'NO MOUSE NEEDED'!",
       stage: (t) => (
-        <>
-          <IronMinecart position={on(PLACE.rails, 0, 0, -4.8)} />
-          <group key="no-mouse-sign" position={on(PLACE.rails, 0, 2.0 + Math.sin(t * 5) * 0.05, -5.0)} scale={0.9 + ease(ramp(t, 0, 0.35)) * 0.12}>
-            <StoneBillboard text={"NO MOUSE\nNEEDED!"} width={2.6} height={1.15} bgColor="#163822" textColor="#7dff9c" />
-          </group>
-        </>
+        <group key="sign-nmn" position={on(PLACE.rails, 0, -0.25 + ease(ramp(t, 0, 0.55)) * 0.25, 7.2)}>
+          <Sign position={[0, 1.4, 0]} title={"NO MOUSE\nNEEDED"} />
+          <Puffs position={[0, 1.55, 0.2]} color="#ffd84d" count={10} size={0.16} />
+        </group>
       ),
     },
 
-    // ---- 6.join (2.53s) -> Leo steps outside his cabin gasping in pure wonder! ----
+    // ---- 6.join (2.53s) -> 2 cuts: Leo logs back on smiling in amazement -> walks cleanly beside trestle to cart! ----
     {
       cue: "6.join",
-      ...cam.front({ actor: on(PLACE.rails, -1.0, 0, -5.6), facing: 0.25, dist: 6.8, to: 5.6, side: 14, pitch: 8, fov: 46, ease: "outExpo" }),
+      ...cam.front({ actor: on(PLACE.rails, -1.85, 0, 8.2), facing: 0.35, dist: 5.4, to: 4.3, side: -24, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "rails",
       look: "overworld-day",
-      hud: { banner: { text: "NEXT DAY: LEO LOGGED BACK ON!", color: "#ffd84d" } },
+      hud: { banner: { text: "NEXT DAY: LEO LOGGED BACK ON!", color: "#52d1ff" } },
       subjects: [subActor("leo-join")],
-      note: "Emotional reunion: Leo walks out of his cabin beside the golden rails empty-handed gasping wide-eyed!",
+      note: "Cut 1: Morning sunlight — cobalt-blue Leo logs back in and gasps seeing the golden rails!",
+      stage: (t) => (
+        <>
+          <group key="leo-join" position={on(PLACE.rails, -1.85, Math.abs(Math.sin(t * 5)) * 0.06, 8.2)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0.35} animation="lookAround" face="wow" time={fastClock(t, 2.0)} />
+          </group>
+          <ChatToast position={on(PLACE.rails, -1.85, 2.45, 8.2)} sender="Server" text="Leo joined the game." />
+        </>
+      ),
+    },
+    {
+      cue: "6.join",
+      cut: 1.25,
+      ...cam.push({ on: on(PLACE.rails, -0.8, 1.0, 8.2), dist: 9.6, to: 8.2, yaw: 16, pitch: 12, fov: 48 }),
+      zone: "rails",
+      look: "overworld-day",
+      subjects: [subActor("leo-to-cart"), subProp("cart-join", [0, 0.45, 0], [1.3, 0.9, 1.5])],
+      note: "Cut 2: Leo steps up right alongside the timber trestle cheering beside his gleaming Iron Minecart!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.rails, -1.1, 0, -6.5), on(PLACE.rails, -1.05, 0, -5.4), t, 0, 1.15);
+        const w = moveBetween(on(PLACE.rails, -1.85, 0, 7.2), on(PLACE.rails, -1.75, 0, 8.2), t, 0, 1.0);
         return (
           <>
-            <group key="leo-join" position={w.position}>
-              <LeoPlayer rotationY={0.25} animation={w.moving ? "walk" : "cheer"} animDistance={w.animDistance * 1.1} face="wow" time={fastClock(t, 2.0)} />
+            <group key="leo-to-cart" position={w.position}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={w.moving ? w.rotationY : 1.1} animation={w.moving ? "walk" : "cheer"} animDistance={w.animDistance} face="grin" time={fastClock(t, 2.2)} />
             </group>
-            <IronMinecart position={on(PLACE.rails, 0, 0.08, -4.4)} />
-            <Bubble text="FOR ME?!" dark position={on(PLACE.rails, -1.05, 2.55, -5.4)} scale={0.46 * pop(t, 0.45)} />
+            <group key="cart-join" position={on(PLACE.rails, 0, 0.36, 8.2)}>
+              <IronMinecart position={[0, 0, 0]} />
+            </group>
           </>
         );
       },
     },
 
-    // ---- 6.ride (2.33s) -> JOYFUL MINECART GLIDE smoothly curving across the golden bridge! ----
+    // ---- 6.ride (2.33s) -> 2 THRILLING COASTER CUTS: Leo rockets smoothly down the golden powered track! ----
     {
       cue: "6.ride",
-      ...cam.track({ from: on(PLACE.rails, 0, 0.3, -3.5), to: on(PLACE.rails, 2.2, 0.3, 4.2), sideDist: 6.8, side: -1, height: 1.65, lead: 1.2, fov: 50 }),
+      ...cam.push({ on: on(PLACE.rails, 0, 1.2, 1.5), dist: 11.4, to: 9.4, yaw: -18, pitch: 12, fov: 48, ease: "outExpo" }),
       zone: "rails",
-      look: "overworld-day",
-      hud: { banner: { text: "ONE BUTTON = GLIDING SMOOTHLY!", color: "#4ce87a" } },
-      subjects: [subActor("leo-ride")],
-      note: "Pure goosebumps! Leo glides joyfully in his iron minecart along the golden curves waving with a giant grin!",
+      look: "overworld-golden",
+      hud: { banner: { text: "ONE BUTTON -> PURE FREEDOM!!", color: "#ffd84d" } },
+      subjects: [subActor("leo-ride1")],
+      note: "Cut 1: Joyful coaster rush — Leo glides fast down the golden powered rails with both hands raised!",
       stage: (t) => {
-        const p = ease(ramp(t, 0, 2.25));
-        const x = p * p * 2.5;
-        const z = -3.8 + p * 8.4;
-        const yaw = p * 0.52;
+        const z = -1.5 + ease(ramp(t, 0, 1.15)) * 5.2;
         return (
-          <>
-            <group key="leo-ride" position={on(PLACE.rails, x, 0.14, z)}>
-              <IronMinecart rotationY={yaw} scale={1.08}>
-                <LeoPlayer showTag rotationY={0} pose={minecartRidePose(t)} face="laugh" />
-              </IronMinecart>
+          <group key="leo-ride1" position={on(PLACE.rails, 0, 0.36, z)}>
+            <IronMinecart position={[0, 0, 0]} />
+            <group position={[0, 0.35, 0]}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={0} pose={rideCartPose(t)} face="laugh" />
             </group>
-            <Puffs position={on(PLACE.rails, x, 0.4, z)} color="#ffd84d" count={12} size={0.18} />
-          </>
+            <Puffs position={[0, 0.25, -0.7]} color="#ffd84d" count={10} size={0.16} />
+          </group>
+        );
+      },
+    },
+    {
+      cue: "6.ride",
+      cut: 1.15,
+      ...cam.push({ on: on(PLACE.rails, 0, 1.2, 5.8), dist: 10.6, to: 8.8, yaw: 18, pitch: 11, fov: 48, ease: "outExpo" }),
+      zone: "rails",
+      look: "overworld-golden",
+      subjects: [subActor("leo-ride2")],
+      note: "Cut 2: Reverse tracking thrill shot — Leo zooms right past glowing lanterns laughing out loud!",
+      stage: (t) => {
+        const z = 3.5 + ease(ramp(t, 0, 1.15)) * 4.5;
+        return (
+          <group key="leo-ride2" position={on(PLACE.rails, 0, 0.36, z)}>
+            <IronMinecart position={[0, 0, 0]} />
+            <group position={[0, 0.35, 0]}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={0} pose={rideCartPose(t + 0.5)} face="laugh" />
+            </group>
+            <FloatingHearts position={[0, 2.2, 0]} time={t} />
+          </group>
         );
       },
     },
 
-    // ---- 6.gear (2.30s) -> Friends cheering at Spawn Square tossing fresh enchanted Diamond Armor! ----
+    // ---- 6.gear (2.30s) -> 2 celebration cuts: Town Square cheering crowd -> tossing fresh Diamond Armor! ----
     {
       cue: "6.gear",
-      ...cam.push({ on: on(PLACE.town, 0, 1.3, 0.4), dist: 10.4, to: 8.8, yaw: -16, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.town, 0, 1.25, 2.2), dist: 11.4, to: 9.8, yaw: -16, pitch: 10, fov: 48 }),
       zone: "town",
-      look: "overworld-day",
-      hud: { banner: { text: "FRESH DIAMOND ARMOR FOR LEO!", color: "#42e3f5" } },
-      subjects: [subActor("leo-gear"), subProp("dia-gift", [0, 0.6, 0], [0.9, 1.1, 0.9])],
-      note: "Celebration at Spawn Square! Friends jump cheering while glowing cyan Diamond Armor spins right in front of Leo!",
-      stage: (t) => (
-        <>
-          <group key="leo-gear" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 7)) * 0.16, 0.4)}>
-            <LeoPlayer rotationY={0.1} animation="cheer" face="laugh" time={fastClock(t, 2.3)} />
-          </group>
-          <group key="dia-gift" position={on(PLACE.town, 0, 1.2 + Math.sin(t * 6) * 0.14, 1.35)}>
-            <DiamondArmorGift spin={t * 2.4} scale={1.0} />
-          </group>
-          <CitizenLead variant="sam" position={on(PLACE.town, -1.8, 0, 0.2)} rotationY={0.6} animation="cheer" face="laugh" time={fastClock(t, 2.3)} />
-          <CitizenLead variant="maya" position={on(PLACE.town, 1.8, 0, 0.2)} rotationY={-0.6} animation="cheer" face="laugh" time={fastClock(t, 2.3, 0.35)} />
-          <Puffs position={on(PLACE.town, 0, 1.5, 1.2)} color="#42e3f5" count={14} size={0.2} />
-        </>
-      ),
-    },
-
-    // ---- 6.heart (2.00s) -> Glowing 3D Minecraft Heart Bar & smiling Leo! ----
-    {
-      cue: "6.heart",
-      ...cam.front({ actor: on(PLACE.town, 0, 0, 0.6), facing: 0.1, dist: 6.2, to: 5.0, side: 16, pitch: 8, fov: 46, ease: "outExpo" }),
-      zone: "town",
-      look: "overworld-day",
-      hud: { banner: { text: "10 / 10 HEARTS FULL!", color: "#ff5c77" } },
-      subjects: [subActor("leo-hearts")],
-      note: "Heart-melting close-up: Leo grins widely beneath a glowing 10/10 red MinecraftHeartBar & pink celebration puffs!",
-      stage: (t) => (
-        <>
-          <group key="leo-hearts" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 6.5)) * 0.14, 0.6)}>
-            <LeoPlayer rotationY={0.12} animation="wave" face="grin" time={fastClock(t, 2.2)} />
-          </group>
-          <MinecraftHeartBar hearts={10} maxHearts={10} position={on(PLACE.town, 0, 2.42, 0.65)} rotationY={0.22} scale={0.95} pulse={t} />
-          <Puffs position={on(PLACE.town, 0, 2.1, 0.6)} color="#ff5c77" count={12} size={0.18} />
-        </>
-      ),
-    },
-
-    // ---- 6.rex (1.90s) -> Full redemption arc: Rex walks over smiling ("ride with us bro")! ----
-    {
-      cue: "6.rex",
-      ...cam.push({ on: on(PLACE.town, -0.1, 1.2, 0.8), dist: 9.8, to: 8.2, yaw: -10, pitch: 8, fov: 48, ease: "outExpo" }),
-      zone: "town",
-      look: "overworld-day",
-      hud: { banner: { text: "REX: 'RIDE WITH US BRO!'", color: "#4ce87a" } },
-      subjects: [subActor("rex-red"), subActor("leo-red")],
-      note: "Redemption! Rex jogs warmly over beside Leo waving with a heartfelt 'ride with us bro' bubble!",
+      look: "overworld-golden",
+      hud: { banner: { text: "FRESH DIAMOND ARMOR FOR LEO!", color: "#3de6ff" } },
+      subjects: [subActor("leo-gear"), subActor("own-gear"), subActor("fA-gear")],
+      note: "Cut 1: Town Square erupts in cheers as friends rush up tossing shiny cyan diamond armor!",
       stage: (t) => {
-        const wr = moveBetween(on(PLACE.town, -1.8, 0, 0.4), on(PLACE.town, -0.85, 0, 0.8), t, 0, 0.95);
+        const w1 = moveBetween(on(PLACE.town, -1.75, 0, 1.4), on(PLACE.town, -1.25, 0, 2.4), t, 0, 0.95);
+        const w2 = moveBetween(on(PLACE.town, 1.75, 0, 1.4), on(PLACE.town, 1.25, 0, 2.4), t, 0, 0.95);
         return (
           <>
-            <group key="rex-red" position={wr.position}>
-              <RexPlayer rotationY={wr.moving ? wr.rotationY : 0.4} animation={wr.moving ? "walk" : "wave"} animDistance={wr.animDistance * 1.15} face="grin" time={fastClock(t, 2.2)} />
+            <group key="leo-gear" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 7)) * 0.14, 2.2)}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={0.05} animation="cheer" face="laugh" time={fastClock(t, 2.3)} />
             </group>
-            <group key="leo-red" position={on(PLACE.town, 0.85, Math.abs(Math.sin(t * 6)) * 0.12, 0.8)}>
-              <LeoPlayer rotationY={-0.4} animation="cheer" face="laugh" time={fastClock(t, 2.2, 0.3)} />
+            <group key="own-gear" position={w1.position}>
+              <ServerPlayer role="owner" nameTag="Owner" rotationY={w1.moving ? w1.rotationY : 0.4} animation={w1.moving ? "walk" : "cheer"} animDistance={w1.animDistance} face="grin" time={fastClock(t, 2.2)} />
             </group>
-            <Bubble text="ride with us bro!" dark position={on(PLACE.town, -0.85, 2.55, 0.8)} scale={0.44 * pop(t, 0.25)} />
+            <group key="fA-gear" position={w2.position}>
+              <ServerPlayer role="friendA" rotationY={w2.moving ? w2.rotationY : -0.4} animation={w2.moving ? "walk" : "cheer"} animDistance={w2.animDistance} face="grin" time={fastClock(t, 2.2, 0.35)} />
+            </group>
+            <DiamondGiftPile position={on(PLACE.town, 0, 0.12, 3.1)} spin={t * 2.8} />
+          </>
+        );
+      },
+    },
+    {
+      cue: "6.gear",
+      cut: 1.15,
+      ...cam.push({ on: on(PLACE.town, 0, 0.55, 3.1), dist: 4.8, to: 3.8, yaw: 22, pitch: 22, fov: 46, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-golden",
+      subjects: [subProp("dia-cu", [0, 0.3, 0], [0.9, 0.6, 0.7])],
+      note: "Cut 2: Sparkling macro on the gleaming cyan Diamond Armor pile gifted to Leo!",
+      stage: (t) => (
+        <group key="dia-cu" position={on(PLACE.town, 0, 0.1 + Math.abs(Math.sin(t * 6)) * 0.04, 3.1)}>
+          <DiamondGiftPile position={[0, 0, 0]} spin={t * 3.2} />
+          <Puffs position={[0, 0.45, 0]} color="#42e3f5" count={12} size={0.18} />
+        </group>
+      ),
+    },
+
+    // ---- 6.heart (2.00s) -> Radiant front close-up on smiling Leo under floating red Minecraft hearts! ----
+    {
+      cue: "6.heart",
+      ...cam.front({ actor: on(PLACE.town, 0, 0, 2.2), facing: 0.08, dist: 5.2, to: 4.0, side: -18, pitch: 7, fov: 46, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-golden",
+      subjects: [subActor("leo-hearts")],
+      note: "Pure wholesome warmth: Leo smiles wide as bright red Minecraft hearts float overhead!",
+      stage: (t) => (
+        <>
+          <group key="leo-hearts" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 5)) * 0.1, 2.2)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0.08} animation="wave" face="laugh" time={fastClock(t, 2.1)} />
+          </group>
+          <FloatingHearts position={on(PLACE.town, 0, 2.25, 2.2)} time={t} />
+        </>
+      ),
+    },
+
+    // ---- 6.rex (1.90s) -> Redemption beat: Rex walks up waving warmly — "ride with us bro"! ----
+    {
+      cue: "6.rex",
+      ...cam.push({ on: on(PLACE.town, 0, 1.25, 2.2), dist: 8.6, to: 7.2, yaw: 20, pitch: 9, fov: 48, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-golden",
+      subjects: [subActor("rex-redemp"), subActor("leo-redemp")],
+      note: "Redemption arc! Rex walks up waving beside Leo — chat pops: 'ride with us bro'!",
+      stage: (t) => {
+        const wr = moveBetween(on(PLACE.town, -1.7, 0, 1.2), on(PLACE.town, -0.95, 0, 2.2), t, 0, 1.0);
+        return (
+          <>
+            <group key="rex-redemp" position={wr.position}>
+              <ServerPlayer role="bully" nameTag="Rex" rotationY={wr.moving ? wr.rotationY : 0.35} animation={wr.moving ? "walk" : "wave"} animDistance={wr.animDistance} face="grin" time={fastClock(t, 2.1)} />
+            </group>
+            <group key="leo-redemp" position={on(PLACE.town, 0.95, Math.abs(Math.sin(t * 6)) * 0.08, 2.2)}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={-0.35} animation="wave" face="laugh" time={fastClock(t, 2.2, 0.3)} />
+            </group>
+            <ChatToast position={on(PLACE.town, 0, 2.55, 2.2)} sender="Rex" text="ride with us bro!" />
           </>
         );
       },
     },
 
-    // ---- 6.cta (2.07s) -> Joyful group wave & Subscribe CTA! ----
+    // ---- 6.cta (2.07s) -> Grand joyful golden sunset crane over Leo, Owner, Rex & Friends + Subscribe! ----
     {
       cue: "6.cta",
-      ...cam.push({ on: on(PLACE.town, 0, 1.35, 0.6), dist: 9.8, to: 8.4, yaw: 14, pitch: 9, fov: 50 }),
+      ...cam.crane({ on: on(PLACE.town, 0, 1.25, 2.4), dist: 10.6, toDist: 8.8, yaw: -14, fromPitch: 16, toPitch: 9, fov: 48 }),
       zone: "town",
-      look: "overworld-day",
+      look: "overworld-golden",
       hud: { subscribe: true },
-      subjects: [subActor("cta-leo"), subActor("cta-owner")],
-      note: "Joyful SMP finale: Leo, Server Owner, Rex, and friends all wave cheering under a glowing heart bar!",
+      subjects: [subActor("cta-leo"), subActor("cta-own"), subActor("cta-rex")],
+      note: "Finale: Leo, crowned Owner, redeemed Rex & friends cheer together under floating hearts + Subscribe!",
       stage: (t) => (
         <>
-          <group key="cta-leo" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 7)) * 0.16, 0.8)}>
-            <LeoPlayer rotationY={0.1} animation="cheer" face="laugh" time={fastClock(t, 2.3)} />
+          <group key="cta-leo" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 7)) * 0.15, 2.4)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0} animation="cheer" face="laugh" time={fastClock(t, 2.4)} />
           </group>
-          <group key="cta-owner" position={on(PLACE.town, -1.35, Math.abs(Math.sin(t * 7 + 1)) * 0.14, 0.4)}>
-            <ServerOwner rotationY={0.28} animation="wave" face="grin" time={fastClock(t, 2.2, 0.3)} />
+          <group key="cta-own" position={on(PLACE.town, -1.35, Math.abs(Math.sin(t * 7 + 1)) * 0.14, 2.1)}>
+            <ServerPlayer role="owner" nameTag="Owner" rotationY={0.22} animation="cheer" face="grin" time={fastClock(t, 2.3, 0.3)} />
           </group>
-          <RexPlayer position={on(PLACE.town, 1.35, Math.abs(Math.sin(t * 7 + 2)) * 0.14, 0.4)} rotationY={-0.28} animation="wave" face="grin" time={fastClock(t, 2.2, 0.6)} />
-          <MinecraftHeartBar hearts={10} maxHearts={10} position={on(PLACE.town, 0, 2.55, 0.8)} rotationY={0.2} scale={0.95} pulse={t} />
+          <group key="cta-rex" position={on(PLACE.town, 1.35, Math.abs(Math.sin(t * 7 + 2)) * 0.14, 2.1)}>
+            <ServerPlayer role="bully" nameTag="Rex" rotationY={-0.22} animation="wave" face="grin" time={fastClock(t, 2.3, 0.6)} />
+          </group>
+          <FloatingHearts position={on(PLACE.town, 0, 2.4, 2.4)} time={t} />
         </>
       ),
     },
