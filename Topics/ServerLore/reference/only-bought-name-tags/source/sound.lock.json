@@ -1,0 +1,152 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-only-bought-name-tags",
+  "mix": "public/audio/the-player-who-only-bought-name-tags/mix.mp3",
+  "seconds": 88.2333,
+  "built_from": {
+    "timing.json": "e9e0660f7a9f3c3c31b846c8ae8ed732646cb318",
+    "sound.json": "38da7134f814e6a8a0713776deab0c5407afadbe",
+    "narration.mp3": "4b311b00a3e03ba3fcc79548ccbcc1344444f825"
+  },
+  "mix_sha1": "0143e1ef59a69697b0f9943ac9449cfb2d3f731e",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "2.meadow",
+      "mood": "town",
+      "at": 13.47
+    },
+    {
+      "from": "2.pets",
+      "mood": "town",
+      "at": 15.43
+    },
+    {
+      "from": "2.chop",
+      "mood": "dark",
+      "at": 23.5,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "3.desk",
+      "mood": "sad",
+      "at": 32.83,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "4.read",
+      "mood": "none",
+      "at": 52.63
+    },
+    {
+      "from": "4.note",
+      "mood": "sad",
+      "at": 54.63,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "5.ping",
+      "mood": "hope",
+      "at": 57.97,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "5.golem",
+      "mood": "hope",
+      "at": 69.23
+    },
+    {
+      "from": "5.chest2",
+      "mood": "hope",
+      "at": 71.67
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 11.3,
+    "secondsWithoutMusic": 3.1,
+    "bedsUnderVoiceDb": 27.2,
+    "sfx": 81,
+    "sfxPerMinute": 55.1,
+    "sfxKinds": 28,
+    "longestGapSeconds": 3.3,
+    "longestGapAt": 54.6,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 10.3,
+    "voiceOverRestWorstDb": 3.2,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.2,
+        "t": 13.0,
+        "cue": "1.loop",
+        "sounding": [
+          "blip",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 3.3,
+        "t": 61.2,
+        "cue": "5.rally",
+        "sounding": [
+          "count"
+        ]
+      },
+      {
+        "db": 3.3,
+        "t": 78.2,
+        "cue": "6.join",
+        "sounding": [
+          "power_up"
+        ]
+      },
+      {
+        "db": 3.3,
+        "t": 18.5,
+        "cue": "2.more",
+        "sounding": [
+          "plink",
+          "whoosh_low"
+        ]
+      },
+      {
+        "db": 3.7,
+        "t": 71.0,
+        "cue": "5.golem",
+        "sounding": [
+          "clank"
+        ]
+      },
+      {
+        "db": 3.8,
+        "t": 6.2,
+        "cue": "1.stall",
+        "sounding": [
+          "register"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.1,
+    "limiterMaxDb": 1.0
+  },
+  "failures": []
+}

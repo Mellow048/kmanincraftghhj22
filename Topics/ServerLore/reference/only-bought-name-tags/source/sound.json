@@ -1,0 +1,554 @@
+{
+  "film": "the-player-who-only-bought-name-tags",
+  "README": "Hand-crafted ServerLore sound sheet using Topics/ServerLore/up_happy.m4a + up_sad.m4a across 5 emotional sections + signed book silence.",
+  "music": {
+    "track": "Topics/ServerLore/up_happy.m4a",
+    "trackFrom": 2.5,
+    "gain": -9.8,
+    "duck": 1.8,
+    "sections": [
+      {
+        "from": "1.hook",
+        "mood": "town",
+        "why": "Bright playful SMP spawn hook and Owen's cherry meadow."
+      },
+      {
+        "from": "2.meadow",
+        "mood": "town",
+        "gain": -2.2,
+        "why": "Keep voice clear over brass swell at cherry meadow reveal."
+      },
+      {
+        "from": "2.pets",
+        "mood": "town",
+        "why": "Warm bright theme returns full strength."
+      },
+      {
+        "from": "2.chop",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "mood": "dark",
+        "gain": -0.5,
+        "why": "Rico smashes Owen's fence gate and chases pets into dark pines."
+      },
+      {
+        "from": "3.desk",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "mood": "sad",
+        "gain": -1.5,
+        "why": "Heartfelt IRL bedroom reveal of Grandpa's framed photo and Owen's mom."
+      },
+      {
+        "from": "4.read",
+        "mood": "none",
+        "why": "Pure 3.4s dramatic silence as the Server Owner freezes opening Owen's signed book."
+      },
+      {
+        "from": "4.note",
+        "track": "Topics/ServerLore/up_sad.m4a",
+        "mood": "sad",
+        "gain": -1.5,
+        "why": "Up sad piano swells softly on the heartbreaking final handwritten page."
+      },
+      {
+        "from": "5.ping",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5,
+        "mood": "hope",
+        "why": "Triumphant gold alert, 20-player rescue, Cherry Sanctuary."
+      },
+      {
+        "from": "5.golem",
+        "mood": "hope",
+        "gain": -1.6,
+        "why": "Keep voice crisp over golem clank."
+      },
+      {
+        "from": "5.chest2",
+        "mood": "hope",
+        "why": "Triumphant full strength for Grandpa's reunion and Subscribe."
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.hook",
+      "to": "2.laugh",
+      "bed": "village"
+    },
+    {
+      "from": "2.chop",
+      "to": "2.quit",
+      "bed": "night"
+    },
+    {
+      "from": "3.desk",
+      "to": "4.note",
+      "bed": "room"
+    },
+    {
+      "from": "5.ping",
+      "to": "5.rally",
+      "bed": "village"
+    },
+    {
+      "from": "5.search",
+      "to": "5.found",
+      "bed": "night"
+    },
+    {
+      "from": "5.build",
+      "to": "6.cta",
+      "bed": "village"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.hook",
+      "sfx": "chime",
+      "why": "Bright SMP opening on Owen buying name tags."
+    },
+    {
+      "cue": "1.hook",
+      "word": "spent",
+      "sfx": "paper",
+      "trim": 7.0,
+      "why": "Crisp paper name tag flips."
+    },
+    {
+      "cue": "1.armor",
+      "sfx": "swish",
+      "trim": 3.4,
+      "why": "Cut to diamond-armored friends."
+    },
+    {
+      "cue": "1.armor",
+      "word": "diamond",
+      "sfx": "sparkle",
+      "dur": 0.4,
+      "why": "Diamond armor sparkles."
+    },
+    {
+      "cue": "1.stall",
+      "sfx": "swish",
+      "why": "Cut to emerald stall."
+    },
+    {
+      "cue": "1.stall",
+      "word": "trading",
+      "sfx": "register",
+      "why": "Trade cha-ching at stall."
+    },
+    {
+      "cue": "1.name",
+      "sfx": "swish",
+      "why": "Cut to Owen's cherry meadow."
+    },
+    {
+      "cue": "1.name",
+      "word": "named",
+      "sfx": "pop",
+      "repeat": 2,
+      "every": 0.3,
+      "why": "Floating name tags pop above sheep, wolf, fox."
+    },
+    {
+      "cue": "1.chat",
+      "sfx": "swish",
+      "why": "Cut back to spawn taunts.",
+      "trim": 6.0
+    },
+    {
+      "cue": "1.chat",
+      "word": "exploded",
+      "sfx": "buzz",
+      "why": "Red server chat alerts flood in."
+    },
+    {
+      "cue": "1.loop",
+      "sfx": "whoosh_low",
+      "why": "Emotional hook push-in on Owen."
+    },
+    {
+      "cue": "1.loop",
+      "word": "why",
+      "sfx": "blip",
+      "trim": -3,
+      "why": "Quiet mystery punctuation."
+    },
+    {
+      "cue": "2.meadow",
+      "sfx": "whoosh",
+      "why": "Aerial reveal of cherry cabin meadow.",
+      "trim": 4.7
+    },
+    {
+      "cue": "2.pets",
+      "sfx": "swish",
+      "why": "Close-up on Grandpa the wolf.",
+      "trim": 2.2
+    },
+    {
+      "cue": "2.pets",
+      "word": "grandpa",
+      "sfx": "sparkle",
+      "dur": 0.4,
+      "why": "Yellow collar and Grandpa tag shimmer.",
+      "trim": 4.9
+    },
+    {
+      "cue": "2.more",
+      "sfx": "swish",
+      "why": "Cut to Cloud the sheep and Rusty the fox."
+    },
+    {
+      "cue": "2.more",
+      "word": "fox",
+      "sfx": "plink",
+      "why": "Gentle cute beat on sleepy fox.",
+      "trim": 4.7
+    },
+    {
+      "cue": "2.bully",
+      "sfx": "whoosh_low",
+      "why": "Bully Rico sneaks outside fence.",
+      "trim": 2.7
+    },
+    {
+      "cue": "2.bully",
+      "word": "followed",
+      "sfx": "step_grass",
+      "repeat": 2,
+      "every": 0.35,
+      "trim": 2,
+      "why": "Rico's boots approach."
+    },
+    {
+      "cue": "2.laugh",
+      "sfx": "swish",
+      "trim": 6.4,
+      "why": "Close-in on Rico mocking."
+    },
+    {
+      "cue": "2.laugh",
+      "word": "noob",
+      "sfx": "pop",
+      "why": "Chat taunt pops."
+    },
+    {
+      "cue": "2.chop",
+      "sfx": "whoosh_low",
+      "why": "Night cut to fence gate."
+    },
+    {
+      "cue": "2.chop",
+      "word": "chopped",
+      "sfx": "crack",
+      "why": "Iron axe smashes oak fence gate."
+    },
+    {
+      "cue": "2.chase",
+      "sfx": "whoosh",
+      "why": "Cut into dark spruce pines."
+    },
+    {
+      "cue": "2.chase",
+      "word": "chasing",
+      "sfx": "step_grass",
+      "repeat": 3,
+      "every": 0.28,
+      "trim": 2,
+      "why": "Pets bolt through pines."
+    },
+    {
+      "cue": "2.msg",
+      "sfx": "whoosh_low",
+      "why": "Cut back to empty meadow."
+    },
+    {
+      "cue": "2.quit",
+      "sfx": "tick",
+      "why": "Chat plea beat.",
+      "trim": 5.8
+    },
+    {
+      "cue": "2.quit",
+      "word": "left",
+      "sfx": "power_down",
+      "why": "Owen disconnects in a puff of smoke."
+    },
+    {
+      "cue": "3.desk",
+      "sfx": "whoosh_low",
+      "why": "Transition to real-world bedroom.",
+      "trim": 4.0
+    },
+    {
+      "cue": "3.desk",
+      "word": "screen",
+      "sfx": "tick",
+      "trim": 2,
+      "why": "Late night bedroom clock tick."
+    },
+    {
+      "cue": "3.photo",
+      "sfx": "swish",
+      "trim": -2,
+      "why": "Push onto framed Grandpa photo."
+    },
+    {
+      "cue": "3.photo",
+      "word": "photo",
+      "sfx": "chime",
+      "trim": -2,
+      "why": "Warm memory glint on frame."
+    },
+    {
+      "cue": "3.grandpa",
+      "sfx": "whoosh_low",
+      "why": "Golden flashback of Grandpa.",
+      "trim": 2.8
+    },
+    {
+      "cue": "3.grandpa",
+      "word": "grandpa",
+      "sfx": "sparkle",
+      "dur": 0.45,
+      "trim": 2.3,
+      "why": "Gentle sunlit memory."
+    },
+    {
+      "cue": "3.teach",
+      "sfx": "swish",
+      "trim": -2,
+      "why": "Memory of taming wolves together."
+    },
+    {
+      "cue": "3.teach",
+      "word": "wolves",
+      "sfx": "plink",
+      "why": "Happy wolf bark/tame beat."
+    },
+    {
+      "cue": "3.mom",
+      "sfx": "swish",
+      "trim": 4.7,
+      "why": "Back to bedroom as Mom enters."
+    },
+    {
+      "cue": "3.mom",
+      "word": "shoulder",
+      "sfx": "rustle",
+      "trim": 2,
+      "why": "Soft comforting touch."
+    },
+    {
+      "cue": "3.fear",
+      "sfx": "heartbeat",
+      "trim": -2,
+      "why": "Quiet emotional weight."
+    },
+    {
+      "cue": "3.why",
+      "sfx": "swish",
+      "why": "Name tag mechanic reveal."
+    },
+    {
+      "cue": "3.why",
+      "word": "despawning",
+      "sfx": "ding",
+      "why": "Name tag prevents despawning!"
+    },
+    {
+      "cue": "3.keep",
+      "sfx": "swish",
+      "why": "Golden meadow vision."
+    },
+    {
+      "cue": "3.keep",
+      "word": "forever",
+      "sfx": "chime",
+      "why": "Warm emotional realization."
+    },
+    {
+      "cue": "4.check",
+      "sfx": "whoosh",
+      "why": "Next morning cabin entry."
+    },
+    {
+      "cue": "4.check",
+      "word": "checked",
+      "sfx": "step_wood",
+      "repeat": 2,
+      "every": 0.35,
+      "trim": 2,
+      "why": "Owner walks on oak floorboards."
+    },
+    {
+      "cue": "4.chest",
+      "sfx": "creak",
+      "why": "Chest lid creaks open."
+    },
+    {
+      "cue": "4.chest",
+      "word": "book",
+      "sfx": "paper",
+      "trim": 3,
+      "why": "Signed book rises."
+    },
+    {
+      "cue": "4.read",
+      "sfx": "paper",
+      "trim": 2,
+      "why": "Book page opens in pure silence."
+    },
+    {
+      "cue": "4.note",
+      "sfx": "heartbeat",
+      "trim": 4.5,
+      "why": "Emotional pulse under 'No more goodbyes'."
+    },
+    {
+      "cue": "5.ping",
+      "sfx": "bell",
+      "trim": -2,
+      "why": "Gold server alert rings across SMP!"
+    },
+    {
+      "cue": "5.rally",
+      "sfx": "whoosh",
+      "why": "Twenty players spawn in."
+    },
+    {
+      "cue": "5.rally",
+      "word": "twenty",
+      "sfx": "count",
+      "trim": 6.7,
+      "why": "Online counter climbs to 20!"
+    },
+    {
+      "cue": "5.search",
+      "word": "sprinted",
+      "sfx": "step_grass",
+      "repeat": 3,
+      "every": 0.28,
+      "trim": 3.9,
+      "why": "Search party sprinting."
+    },
+    {
+      "cue": "5.found",
+      "sfx": "chime",
+      "why": "Zero pets despawned miracle!",
+      "trim": 1.7
+    },
+    {
+      "cue": "5.found",
+      "word": "zero",
+      "sfx": "sparkle",
+      "dur": 0.5,
+      "why": "Warm reunion glow."
+    },
+    {
+      "cue": "5.build",
+      "sfx": "whoosh",
+      "why": "Cut to Cherry Sanctuary build."
+    },
+    {
+      "cue": "5.build",
+      "word": "raised",
+      "sfx": "place",
+      "repeat": 3,
+      "every": 0.26,
+      "trim": 2,
+      "why": "Blocks snapping into sanctuary."
+    },
+    {
+      "cue": "5.golem",
+      "sfx": "whoosh_low",
+      "why": "Cut to friendly Iron Golems.",
+      "trim": 4.2
+    },
+    {
+      "cue": "5.golem",
+      "word": "golems",
+      "sfx": "clank",
+      "trim": -3,
+      "why": "Iron Golem armor clanks warmly."
+    },
+    {
+      "cue": "5.chest2",
+      "sfx": "creak",
+      "why": "Name tag chest opens.",
+      "trim": 5.4
+    },
+    {
+      "cue": "5.chest2",
+      "word": "packed",
+      "sfx": "coins",
+      "why": "27 slots fill with fresh name tags."
+    },
+    {
+      "cue": "5.sign",
+      "sfx": "swish",
+      "why": "Owner hangs sanctuary sign.",
+      "trim": 3.7
+    },
+    {
+      "cue": "5.sign",
+      "word": "sign",
+      "sfx": "stamp",
+      "why": "'Nobody Despawns Here' sign clicks."
+    },
+    {
+      "cue": "6.join",
+      "sfx": "whoosh",
+      "why": "Owen rejoins at golden hour.",
+      "trim": 2.0
+    },
+    {
+      "cue": "6.join",
+      "word": "rejoined",
+      "sfx": "power_up",
+      "trim": 0.7,
+      "why": "Login chime."
+    },
+    {
+      "cue": "6.run",
+      "sfx": "zip",
+      "why": "Grandpa the wolf sprints across flowers!"
+    },
+    {
+      "cue": "6.run",
+      "word": "grandpa",
+      "sfx": "chime",
+      "why": "Joyful reunion."
+    },
+    {
+      "cue": "6.hearts",
+      "sfx": "sparkle",
+      "dur": 0.55,
+      "why": "Floating red hearts rise everywhere."
+    },
+    {
+      "cue": "6.sorry",
+      "sfx": "swish",
+      "why": "Cut to apologetic Rico."
+    },
+    {
+      "cue": "6.sorry",
+      "word": "anvil",
+      "sfx": "clank",
+      "why": "Heavy iron anvil lands on grass."
+    },
+    {
+      "cue": "6.cta",
+      "sfx": "swish",
+      "why": "Final Subscribe shot."
+    },
+    {
+      "cue": "6.cta",
+      "word": "subscribe",
+      "sfx": "ding",
+      "why": "Subscribe ding!"
+    }
+  ]
+}
