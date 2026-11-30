@@ -44,13 +44,15 @@ if (!fs.existsSync(videosDir)) {
 
 const allTopics = loadTopics(root);
 
+const requestedFilm = process.argv[2];
 const filmDirs = fs
   .readdirSync(videosDir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name);
+  .map((entry) => entry.name)
+  .filter((name) => !requestedFilm || name === requestedFilm);
 
 if (filmDirs.length === 0) {
-  console.error("No film folders in src/videos.");
+  console.error(requestedFilm ? `No film folder for ${requestedFilm}.` : "No film folders in src/videos.");
   process.exit(1);
 }
 

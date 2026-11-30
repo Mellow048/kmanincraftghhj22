@@ -59,6 +59,8 @@ import { film as thePlayerWhoNeverSleeps } from "./videos/the-player-who-never-s
 import { film as compoundInterestExplainedUsingMinecraft } from "./videos/compound-interest-explained-using-minecraft/film";
 import { film as thePlayerWhoLeftAPickaxeInEveryChest } from "./videos/the-player-who-left-a-pickaxe-in-every-chest/film";
 import { film as bridgeStory } from "./videos/in-this-town-my-mum-lived-under-the-bridge/film";
+import { film as cartStory } from "./videos/the-player-who-left-an-empty-minecart-at-spawn/film";
+import { film as boatStory } from "./videos/the-player-who-kept-stealing-our-boats/film";
 import { film as ironFriend } from "./videos/in-this-town-my-best-friend-was-made-of-iron/film";
 
 /**
@@ -128,4 +130,6 @@ export const FILMS = [
   thePlayerWhoLeftAPickaxeInEveryChest,
   bridgeStory,
   ironFriend,
+  boatStory,
+  cartStory,
 ];

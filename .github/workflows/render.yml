@@ -84,7 +84,12 @@ jobs:
       - name: Verify contract
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: npm run typecheck && npm run check && npm run test:direction && { [ ! -f "src/videos/$COMPOSITION/film.tsx" ] || npm run rehearse -- "$COMPOSITION" --pre-render; }
+        run: npm run typecheck && npm run test:direction
+          if [ -f "src/videos/$COMPOSITION/film.tsx" ]; then
+            npm run check -- "$COMPOSITION" && npm run rehearse -- "$COMPOSITION" --pre-render
+          else
+            npm run check
+          fi
 
       - name: Split the film into chunks
         id: plan
@@ -93,7 +98,9 @@ jobs:
           SCALE: ${{ inputs.scale }}
         run: |
           chunk=270
-          if [ "$SCALE" = 0.25 ] || [ "$COMPOSITION" = in-this-town-my-best-friend-was-made-of-iron ]; then chunk=110; fi
+          case "$SCALE:$COMPOSITION" in
+            0.25:*|*:in-this-town-my-best-friend-was-made-of-iron|*:the-player-who-kept-stealing-our-boats|*:the-player-who-left-an-empty-minecart-at-spawn|*:the-player-who-threw-gold-at-everything|*:the-player-who-broke-our-nether-portal) chunk=115 ;;
+          esac
           node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE" --chunk "$chunk"
 
   render:

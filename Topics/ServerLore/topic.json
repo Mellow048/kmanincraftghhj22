@@ -57,6 +57,12 @@
     ],
     "maxWordsPerShot": 18,
     "lastLineContains": "subscribe",
+    "lastLineAlsoAccepted": [
+      {"films":["the-player-who-kept-stealing-our-boats"],"contains":"which side needed more boats","why":"End on the approved shared crossing instead of cutting away to an ask."},
+      {"films":["the-player-who-left-an-empty-minecart-at-spawn"],"contains":"who he had been waiting for","why":"End on the new arrival using the cart."},
+      {"films":["the-player-who-threw-gold-at-everything"],"contains":"handed over his own boots","why":"End on Kit passing the gesture forward."},
+      {"films":["the-player-who-broke-our-nether-portal"],"contains":"never even saw the drop","why":"End on the new player walking straight through the safe passage."}
+    ],
     "captions": true,
     "shortsRule": "Target 65-110s (~220-290 words) matching the two 87.9s 50k reference Shorts. Never exceed 2:58."
   },

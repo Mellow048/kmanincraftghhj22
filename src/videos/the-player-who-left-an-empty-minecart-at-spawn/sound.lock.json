@@ -5,15 +5,35 @@
   "seconds": 64.9333,
   "built_from": {
     "timing.json": "0204e7817246e759e0fc300efc62c72507df4bd4",
-    "sound.json": "c3dd170412f1b884816a6368664791d0455ae835",
+    "sound.json": "d953a56c17b9a9c8138f7102f6534f1d3e023018",
     "narration.mp3": "4eaf475c090100d0f1f9b8208c4d4db198e042d5"
   },
-  "mix_sha1": "fe22015450d345c8ba788cc5f3bb1e8bc2e0a042",
+  "mix_sha1": "379377d4a501786dbcabd7ca374a5eb0bf9f785c",
   "music_sections": [
     {
       "from": "1.01",
       "mood": "hope",
       "at": 0.0
+    },
+    {
+      "from": "2.01",
+      "mood": "curious",
+      "at": 11.97
+    },
+    {
+      "from": "3.01",
+      "mood": "tense",
+      "at": 26.7
+    },
+    {
+      "from": "4.01",
+      "mood": "hope",
+      "at": 39.9
+    },
+    {
+      "from": "5.01",
+      "mood": "wonder",
+      "at": 51.93
     }
   ],
   "music_file": {
@@ -22,24 +42,48 @@
   },
   "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 14.9,
+    "musicUnderVoiceDb": 15.6,
     "secondsWithoutMusic": 0.5,
     "bedsUnderVoiceDb": 26.4,
-    "sfx": 20,
-    "sfxPerMinute": 18.5,
-    "sfxKinds": 8,
-    "longestGapSeconds": 3.9,
-    "longestGapAt": 13.6,
-    "sfxBuried": 3,
-    "voiceOverRestMedianDb": 15.1,
-    "voiceOverRestWorstDb": 7.0,
+    "sfx": 57,
+    "sfxPerMinute": 52.7,
+    "sfxKinds": 9,
+    "longestGapSeconds": 2.7,
+    "longestGapAt": 7.5,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 13.8,
+    "voiceOverRestWorstDb": 5.1,
     "voiceOverRestWorst": [
       {
-        "db": 7.0,
+        "db": 5.1,
         "t": 7.2,
         "cue": "1.03",
         "sounding": [
           "gust"
+        ]
+      },
+      {
+        "db": 7.7,
+        "t": 62.6,
+        "cue": "5.04",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 53.8,
+        "cue": "5.01",
+        "sounding": [
+          "clank"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 17.5,
+        "cue": "2.02",
+        "sounding": [
+          "break"
         ]
       },
       {
@@ -51,35 +95,17 @@
         ]
       },
       {
-        "db": 8.4,
-        "t": 15.1,
-        "cue": "2.01",
-        "sounding": []
-      },
-      {
-        "db": 8.5,
-        "t": 44.6,
-        "cue": "4.02",
-        "sounding": []
-      },
-      {
-        "db": 8.5,
-        "t": 17.5,
-        "cue": "2.02",
+        "db": 8.2,
+        "t": 47.0,
+        "cue": "4.03",
         "sounding": [
-          "break"
+          "gust"
         ]
-      },
-      {
-        "db": 9.4,
-        "t": 36.0,
-        "cue": "3.03",
-        "sounding": []
       }
     ],
     "lufs": -14.7,
-    "truePeakDb": -2.3,
-    "limiterMaxDb": 0.0
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.5
   },
   "failures": []
 }

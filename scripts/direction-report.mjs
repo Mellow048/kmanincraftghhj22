@@ -90,18 +90,21 @@ const vecAdd = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const elemName = (el) => (typeof el.type === 'string' ? el.type : (el.type?.displayName || el.type?.name || 'component'));
 const isVec3 = (v) => Array.isArray(v) && v.length >= 3 && v.slice(0, 3).every((n) => typeof n === 'number' && Number.isFinite(n));
 
-function collectActors(node, out, offset = [0, 0, 0]) {
+function collectActors(node, out, offset = [0, 0, 0], platformOrigin = null) {
   if (!node || typeof node !== 'object') return;
-  if (Array.isArray(node)) { for (const c of node) collectActors(c, out, offset); return; }
+  if (Array.isArray(node)) { for (const c of node) collectActors(c, out, offset, platformOrigin); return; }
   if (!node.$$typeof || !node.props) return;
   const name = elemName(node);
   const p = node.props;
   const nextOffset = name === 'group' && isVec3(p.position) ? vecAdd(offset, p.position) : offset;
   if (typeof p.walk === 'number' || typeof p.animation === 'string') {
     const pos = isVec3(p.position) ? vecAdd(p.position, offset) : [...offset];
-    out.push({ name, props: p, pos });
+    const localPos = platformOrigin ? pos.map((value, axis) => value - platformOrigin[axis]) : pos;
+    out.push({ name, props: p, pos, localPos });
   }
-  if (p.children) collectActors(p.children, out, nextOffset);
+  // The boat or minecart moves through world space; a seated rider does not slide across its deck.
+  const nextPlatform = name === "group" && p.userData?.movingPlatform === true ? nextOffset : platformOrigin;
+  if (p.children) collectActors(p.children, out, nextOffset, nextPlatform);
 }
 
 function collectStageItems(node, out, offset = [0, 0, 0]) {
@@ -522,7 +525,7 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
         for (let k = 0; k < actorSamples[0].length; k++) {
           const name = actorSamples[0][k].name;
           if (!actorSamples.every((list) => list[k].name === name)) continue;
-          const pts = actorSamples.map((list) => list[k]);
+          const pts = actorSamples.map((list) => ({ ...list[k], pos: list[k].localPos }));
           const maxMove = Math.max(0, ...pts.map((pt) => gap(pt.pos, pts[0].pos)));
           const totalHoriz = Math.hypot(pts[pts.length - 1].pos[0] - pts[0].pos[0], pts[pts.length - 1].pos[2] - pts[0].pos[2]);
           if (totalHoriz >= 0.30 && !shotMoved) { shotMoved = true; locomotionShots++; }

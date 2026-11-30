@@ -1,0 +1,43 @@
+import {Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Water, Zone} from '../../engine';
+import {House, WoodBridge, pt} from '../../serverlore-batch/common';
+
+export function World(){return <>
+ <Zone name="river">
+  <Water position={[0,-.43,0]} size={[42,.13,15.8]} tint="#347d9a" />
+  {[-1,1].map(s=><group key={s}>
+    <Vox kind="sand" position={[0,-.34,s*8.54]} size={[41,.64,3.6]} />
+    <Vox kind="grass" position={[0,-.36,s*16.8]} size={[40,.73,15.3]} />
+    <Vox kind="cobble" tint="#998b72" position={[0,.014,s*12.4]} size={[2.0,.022,7.8]} />
+    <WoodBridge p={[0,.09,s*6.04]} len={4.4} w={2.68} />
+    {[-1,1].map(x=><group key={x}>
+     <Vox kind="log" position={[x*1.18,.27,s*4.0]} size={[.19,.89,.19]} />
+     <Torch position={[x*1.28,.61,s*6.68]} light={2} />
+     <LightPool position={[x*.91,.1,s*5.30]} width={2.2} depth={2.7} opacity={.2} color="#e7a765" />
+    </group>)}
+  </group>)}
+  {[[4.8,10],[-5.3,12],[8.0,8.9],[-6.2,-9],[6.9,-9.4],[-7.5,-15],[5.3,-14]].map(([x,z],i)=><Tree key={i} position={pt(x,z)} height={3.4+(i%3)*.66} />)}
+  <House p={[3.25,0,11.5]} /><House p={[-4.15,0,16.4]} color="#987455" />
+  <Vox kind="grass" position={[.7,.22,16]} size={[8,.52,3.6]} />
+  <Vox kind="grass" position={[1.0,.68,19.1]} size={[11,.53,3.27]} />
+  {[-4.2,3.4].map(x=><Vox key={x} kind="stone" position={[x,-.12,-2.4]} size={[.63,.55,.41]} />)}
+  <Glow position={[1.28,.90,6.68]} size={.50} color="#ffbd67" opacity={.11} />
+  <GodRay position={[-3.4,4.5,7.3]} height={6} width={1.40} opacity={.055} />
+  <Dust position={[0,.42,-1]} area={[12,1.42,11]} count={20} color="#a8d7db" size={.038} />
+ </Zone>
+ <Zone name="shelter">
+  <Vox kind="sand" position={[0,-.33,1.3]} size={[20,.66,10.1]} />
+  <Vox kind="grass" position={[0,-.32,-6.0]} size={[25,.64,5.6]} />
+  <Water position={[0,-.4,9.4]} size={[23,.12,6.3]} tint="#326e92" />
+  {[-1,1].map(s=><group key={s}>
+    <Tree position={[s*5.5,0,-2]} height={4.5} />
+    <Vox kind="log" position={[s*2.68,1.12,-1.92]} size={[.25,2.24,.28]} />
+    <Torch position={[s*2.57,1.25,-1.7]} light={3} />
+  </group>)}
+  <Vox kind="planks" position={[0,2.36,-2.51]} size={[6.12,.2,1.61]} />
+  <Vox kind="planks" position={[0,1.12,-3.18]} size={[5.8,2.24,.26]} />
+  <Vox kind="log" position={[0,2.54,-2.71]} size={[6.32,.19,1.42]} />
+  <LightPool position={[0,.012,-.87]} width={7.5} depth={4.6} color="#ffcd91" opacity={.17} />
+  <pointLight position={[0,2.21,.81]} intensity={15} distance={8} color="#ffe0ad"/>
+  <Block position={[3.08,.12,1.51]} size={[.37,.23,.43]} color="#978875" />
+ </Zone>
+</>}
