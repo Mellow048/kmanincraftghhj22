@@ -23,7 +23,6 @@ import {
 import type { Timing, Vec3 } from "../../../Topics/ServerLore";
 import { MinecraftAvatar, blendPose, getPose, moveBetween, useFilmTime } from "../../engine";
 import type { Pose } from "../../engine";
-import { Fox } from "../../../Topics/InThisTown/foxes";
 import { IronGolem } from "../../../Topics/InThisTown/villagers";
 import { SubscribeSign } from "../../../Topics/InThisTown/creatures";
 import { Puffs, SoundRings } from "../../../Topics/Shared";
@@ -270,7 +269,6 @@ export {
   Block,
   Dust,
   FloatingHearts,
-  Fox,
   GodRay,
   IronGolem,
   LightPool,
@@ -498,18 +496,68 @@ export const CameraNameTag: React.FC<{
   );
 };
 
-/** Cute Minecraft Red Fox wrapped with a crisp camera-facing Name Tag! */
+/**
+ * Authentic Cute 4-Legged Minecraft Red Fox (matching WolfPet & SheepPet!)
+ * with pointy black-tipped ears, white-tipped swishing bushy tail, black paws & crisp CameraNameTag!
+ */
 export const FoxPet: React.FC<{
   position?: Vec3;
   rotationY?: number;
   scale?: number;
   nameTag?: string;
-}> = ({ position = [0, 0, 0], rotationY = 0, scale = 1, nameTag }) => (
-  <group position={position} scale={scale}>
-    <Fox rotationY={rotationY} />
-    {nameTag ? <CameraNameTag text={nameTag} position={[0, 1.02, 0]} scale={0.78} color="#ffba6b" /> : null}
-  </group>
-);
+  time?: number;
+}> = ({ position = [0, 0, 0], rotationY = 0, scale = 1, nameTag, time }) => {
+  const clock = useFilmTime();
+  const t = time ?? clock;
+  const swish = Math.sin(t * 6.2) * 0.32;
+  const bob = Math.abs(Math.sin(t * 4.5)) * 0.03;
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      {/* Sleek low fox torso */}
+      <group position={[0, 0.34 + bob, 0]}>
+        <Block position={[0, 0, 0]} size={[0.34, 0.28, 0.62]} color="#e06c1f" />
+        {/* Creamy white chest fluff */}
+        <Block position={[0, -0.04, 0.24]} size={[0.28, 0.2, 0.18]} color="#f7efe2" />
+        {/* Expressive Minecraft Fox Head */}
+        <group position={[0, 0.08, 0.44]} rotation={[Math.sin(t * 2.6) * 0.07, 0, 0]}>
+          <Block position={[0, 0, 0]} size={[0.38, 0.3, 0.34]} color="#e67322" />
+          {/* White lower cheeks */}
+          <Block position={[0, -0.09, 0.05]} size={[0.39, 0.1, 0.26]} color="#f7efe2" />
+          {/* Pointed orange & dark-tipped ears */}
+          <Block position={[-0.13, 0.22, -0.04]} size={[0.1, 0.16, 0.08]} color="#d46218" />
+          <Block position={[0.13, 0.22, -0.04]} size={[0.1, 0.16, 0.08]} color="#d46218" />
+          <Block position={[-0.13, 0.28, -0.04]} size={[0.08, 0.06, 0.07]} color="#261a14" />
+          <Block position={[0.13, 0.28, -0.04]} size={[0.08, 0.06, 0.07]} color="#261a14" />
+          {/* Cute tapered snout + black nose */}
+          <Block position={[0, -0.06, 0.23]} size={[0.18, 0.12, 0.16]} color="#f2e6d5" />
+          <Block position={[0, -0.03, 0.31]} size={[0.09, 0.06, 0.04]} color="#1d1816" />
+          {/* Bright Minecraft fox eyes */}
+          <Block position={[-0.12, 0.02, 0.175]} size={[0.09, 0.06, 0.02]} color="#ffffff" castShadow={false} />
+          <Block position={[0.12, 0.02, 0.175]} size={[0.09, 0.06, 0.02]} color="#ffffff" castShadow={false} />
+          <Block position={[-0.105, 0.02, 0.184]} size={[0.05, 0.055, 0.02]} color="#1b4328" castShadow={false} />
+          <Block position={[0.105, 0.02, 0.184]} size={[0.05, 0.055, 0.02]} color="#1b4328" castShadow={false} />
+        </group>
+        {/* Big fluffy swishing orange-and-white tail */}
+        <group position={[0, 0.02, -0.32]} rotation={[0.12, swish, 0]}>
+          <Block position={[0, 0, -0.22]} size={[0.2, 0.2, 0.44]} color="#e06c1f" />
+          <Block position={[0, 0, -0.46]} size={[0.18, 0.18, 0.18]} color="#f7efe2" />
+        </group>
+      </group>
+      {/* 4 dark brown/black fox paws */}
+      {[
+        [-0.11, 0.2],
+        [0.11, 0.2],
+        [-0.11, -0.2],
+        [0.11, -0.2],
+      ].map(([px, pz], i) => (
+        <group key={i} position={[px!, 0.14, pz!]}>
+          <Block position={[0, 0, 0]} size={[0.09, 0.28, 0.09]} color="#2b1f1a" />
+        </group>
+      ))}
+      {nameTag ? <CameraNameTag text={nameTag} position={[0, 1.15, 0.08]} scale={0.82} color="#ffb86c" /> : null}
+    </group>
+  );
+};
 
 /** Articulated 4-legged Minecraft Wolf ("Grandpa") with brisk gait, wagging tail & yellow collar! */
 export const WolfPet: React.FC<{

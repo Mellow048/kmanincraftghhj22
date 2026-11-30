@@ -222,9 +222,9 @@ export const scene1 = storyScene(timing, {
       subjects: [subActor("owen-tag-b"), subProp("tag-wolf", [0, 0.55, 0], [0.85, 1.1, 1.1]), subProp("tag-fox", [0, 0.45, 0], [0.85, 0.85, 1.0])],
       note: "Shows BOTH Wolf (Grandpa) AND Fox (Rusty) with crisp camera-facing Name Tags popping overhead as Owen kneels smoothly in fixed quickCrouchPose!",
       stage: (t) => {
-        const owenPos = on(PLACE.meadow, -0.55, 0, 0.72);
-        const wolfPos = on(PLACE.meadow, 0.48, 0, 0.2);
-        const foxPos = on(PLACE.meadow, 1.15, 0, 0.85);
+        const owenPos = on(PLACE.meadow, -0.75, 0, 0.45);
+        const wolfPos = on(PLACE.meadow, 0.35, 0, 0.65);
+        const foxPos = on(PLACE.meadow, 0.85, 0, -0.2);
         const tagged = t >= 0.36;
         return (
           <>
@@ -233,16 +233,16 @@ export const scene1 = storyScene(timing, {
                 <HeldNameTag scale={1.15} glow={0.45} />
               </ServerPlayer>
             </group>
-            <group key="tag-wolf" position={on(PLACE.meadow, 0.48, tagged ? Math.abs(Math.sin(t * 8.5)) * 0.16 : 0, 0.2)}>
+            <group key="tag-wolf" position={on(PLACE.meadow, 0.35, tagged ? Math.abs(Math.sin(t * 8.5)) * 0.16 : 0, 0.65)}>
               <WolfPet rotationY={faceTo(wolfPos, owenPos)} sit nameTag={tagged ? "Grandpa" : undefined} time={t} />
             </group>
-            <group key="tag-fox" position={on(PLACE.meadow, 1.15, tagged ? Math.abs(Math.sin(t * 9 + 1)) * 0.16 : 0, 0.85)}>
-              <FoxPet rotationY={faceTo(foxPos, owenPos)} nameTag={tagged ? "Rusty" : undefined} />
+            <group key="tag-fox" position={on(PLACE.meadow, 0.85, tagged ? Math.abs(Math.sin(t * 9 + 1)) * 0.16 : 0, -0.2)}>
+              <FoxPet rotationY={faceTo(foxPos, owenPos)} nameTag={tagged ? "Rusty" : undefined} time={t} />
             </group>
             {tagged ? (
               <>
-                <Puffs position={on(PLACE.meadow, 0.48, 1.15, 0.2)} color="#ffe46b" count={8} size={0.14} />
-                <FloatingHearts position={on(PLACE.meadow, 1.15, 1.15, 0.85)} count={5} t={t} />
+                <Puffs position={on(PLACE.meadow, 0.35, 1.15, 0.65)} color="#ffe46b" count={8} size={0.14} />
+                <FloatingHearts position={on(PLACE.meadow, 0.85, 1.25, -0.2)} count={5} t={t} />
               </>
             ) : null}
           </>
