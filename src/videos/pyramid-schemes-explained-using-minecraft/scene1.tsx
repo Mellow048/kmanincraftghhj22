@@ -1,4 +1,4 @@
-import type React from "react";
+import React from "react";
 import {
   BreadLoafProp,
   CitizenLead,
@@ -10,6 +10,7 @@ import {
   HeldEmerald,
   HeldPickaxe,
   IronSwordProp,
+  MysteryRecruit,
   OpeningChest,
   PLACE,
   Puffs,
@@ -167,22 +168,22 @@ export const scene1 = storyScene(timing, {
       },
     },
 
-    // ---- 1.offer (1.77s) -> crisp dramatic push onto bold promise billboard! ----
+    // ---- 1.offer (1.87s) -> crisp dramatic push onto bold promise billboard (zero squishing, clean above captions)! ----
     {
       cue: "1.offer",
-      ...cam.push({ on: on(PLACE.city, 0, 2.0, -3.5), dist: 7.4, to: 6.0, yaw: 12, pitch: 5, fov: 48, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.city, 0, 2.05, -3.5), dist: 8.8, to: 7.6, yaw: 6, pitch: 4, fov: 48, ease: "outExpo" }),
       zone: "city",
       look: "overworld-day",
       hud: { banner: { text: "PAY 10 → WIN 50 EMERALDS!", color: "#4ce87a" } },
-      subjects: [subProp("offer-board", [0, 1.1, 0], [2.4, 1.6, 0.4])],
-      note: "Punchy sign push: gleaming golden-trimmed billboard promising FIFTY EMERALDS FOR TEN DOWN!",
+      subjects: [subProp("offer-board", [0, 0, 0], [3.1, 1.55, 0.4])],
+      note: "Punchy sign push: gleaming golden-trimmed 2-line billboard promising PAY 10 EMERALDS / WIN 50 FAST cleanly above captions!",
       stage: (t) => (
         <>
-          <group key="offer-board" position={on(PLACE.city, 0, 0.9 + Math.sin(t * 5) * 0.05, -3.5)} scale={0.94 + ease(ramp(t, 0, 0.5)) * 0.1}>
-            <StoneBillboard text={"PAY 10 EMERALDS\nWIN 50 FAST!"} bgColor="#1b263b" textColor="#ffd84d" width={2.35} height={1.45} />
+          <group key="offer-board" position={on(PLACE.city, 0, 1.85 + Math.sin(t * 5) * 0.05, -3.5)} scale={0.94 + ease(ramp(t, 0, 0.5)) * 0.08}>
+            <StoneBillboard text={"PAY 10 EMERALDS\nWIN 50 FAST!"} bgColor="#1b263b" textColor="#ffd84d" width={3.0} height={1.5} />
           </group>
-          <EmeraldStack position={on(PLACE.city, -1.25, 0, -3.2)} count={4} scale={0.9} />
-          <EmeraldStack position={on(PLACE.city, 1.25, 0, -3.2)} count={6} scale={1.0} />
+          <EmeraldStack position={on(PLACE.city, -1.65, 0, -3.1)} count={4} scale={0.9} />
+          <EmeraldStack position={on(PLACE.city, 1.65, 0, -3.1)} count={6} scale={1.0} />
         </>
       ),
     },
@@ -327,15 +328,15 @@ export const scene1 = storyScene(timing, {
       },
     },
 
-    // ---- 1.recruit (2.30s) -> 2 cuts: Sterling points pitching "RECRUIT 5 FRIENDS!" -> Felint nods & bolts off! ----
+    // ---- 1.recruit (2.43s) -> 2 cuts: tight on Sterling pitching -> DRAMATIC WIDE ZOOM-OUT spawning 5 black outlined `?` MysteryRecruits in front of the Gold Booth! ----
     {
       cue: "1.recruit",
-      ...cam.front({ actor: on(PLACE.city, 0.3, 0.36, -6.25), facing: 0.1, dist: 6.2, to: 5.2, side: -14, pitch: 8, fov: 46, ease: "outExpo" }),
+      ...cam.front({ actor: on(PLACE.city, 0.3, 0.36, -6.25), facing: 0.1, dist: 6.2, to: 5.5, side: -14, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "city",
       look: "overworld-day",
       hud: { banner: { text: "RECRUIT 5 FRIENDS!", color: "#ffd84d" } },
       subjects: [subActor("sterling-order")],
-      note: "Sterling leans over his gold counter grinning wickedly jabbing his finger: RECRUIT FIVE FRIENDS!",
+      note: "Sterling leans over his gold counter grinning wickedly jabbing his finger forward before the wide reveal!",
       stage: (t) => (
         <group key="sterling-order" position={on(PLACE.city, 0.3, 0.36 + Math.abs(Math.sin(t * 7)) * 0.12, -6.25)}>
           <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={0.14} animation="point" face="grin" time={fastClock(t, 2.3)} />
@@ -344,18 +345,51 @@ export const scene1 = storyScene(timing, {
     },
     {
       cue: "1.recruit",
-      cut: 1.15,
-      ...cam.push({ on: on(PLACE.city, -0.35, 1.05, -1.4), dist: 9.4, to: 8.0, yaw: 12, pitch: 9, fov: 48 }),
+      cut: 0.72,
+      ...cam.push({ on: on(PLACE.city, 0, 1.5, -3.1), dist: 9.2, to: 14.4, yaw: -8, pitch: 13, fov: 52, ease: "outExpo" }),
       zone: "city",
       look: "overworld-day",
-      subjects: [subActor("felint-go")],
-      note: "Felint lights up eagerly and rockets forward down spawn street to fetch five friends!",
+      hud: { banner: { text: "5 MYSTERY RECRUITS = 10 EACH!", color: "#ffe45e" } },
+      subjects: [subActor("sterling-wide"), subActor("felint-watch")],
+      note: "Wide zoom-out right in front of Sterling's Gold Booth as 5 pitch-black gold-outlined `?` MysteryRecruit silhouettes pop-spawn 1-2-3-4-5 in rhythm!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.city, -0.45, 0, -2.8), on(PLACE.city, -0.2, 0, 0.4), t, 0.08, 1.12);
+        const spots: Array<[number, number, number]> = [
+          [-2.1, -2.5, 0.05],
+          [-1.05, -1.35, 0.22],
+          [0.0, -0.75, 0.39],
+          [1.05, -1.35, 0.56],
+          [2.1, -2.5, 0.73],
+        ];
         return (
-          <group key="felint-go" position={w.position}>
-            <Felint showNameTag rotationY={w.rotationY} animation={w.moving ? "run" : "cheer"} animDistance={w.animDistance * 1.25} face="grin" time={fastClock(t, 2.3)} />
-          </group>
+          <>
+            <group key="sterling-wide" position={on(PLACE.city, 0, 0.36 + Math.abs(Math.sin(t * 6.5)) * 0.12, -6.25)}>
+              <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={0.08} animation="cheer" face="laugh" time={fastClock(t, 2.2)} />
+            </group>
+            <group key="felint-watch" position={on(PLACE.city, -1.1, Math.abs(Math.sin(t * 5.5)) * 0.08, -3.55)}>
+              <Felint showNameTag rotationY={0.22} animation="wave" face="wow" time={fastClock(t, 2.0)} />
+            </group>
+            {spots.map(([mx, mz, spawnAt], i) => {
+              const s = pop(t, spawnAt, 0.24);
+              if (s <= 0.01) return null;
+              return (
+                <React.Fragment key={i}>
+                  <group key={`mystery-${i}`} position={on(PLACE.city, mx, Math.abs(Math.sin(t * 6 + i)) * 0.07, mz)} scale={s}>
+                    <MysteryRecruit
+                      rotationY={mx * -0.08}
+                      outlineColor="#ffe45e"
+                      questionColor="#ffffff"
+                      badge={`#${i + 1}`}
+                      animation="wave"
+                      time={fastClock(t, 2.0, i * 0.35)}
+                    />
+                  </group>
+                  {t >= spawnAt && t < spawnAt + 0.55 ? (
+                    <Puffs position={on(PLACE.city, mx, 0.95, mz)} color="#ffe45e" count={8} size={0.16} />
+                  ) : null}
+                </React.Fragment>
+              );
+            })}
+          </>
         );
       },
     },
@@ -366,6 +400,7 @@ export const scene1 = storyScene(timing, {
       ...cam.push({ on: on(PLACE.city, 0.5, 1.15, -1.2), dist: 12.6, to: 10.6, yaw: -116, pitch: 11, fov: 52 }),
       zone: "city",
       look: "overworld-day",
+      hud: { banner: { text: "FELINT BRINGS 5 FRIENDS!", color: "#4ce87a" } },
       subjects: [subActor("felint-lead"), subActor("rec-1"), subActor("rec-2")],
       note: "High-energy recruiting rush TOWARD Sterling's Golden Booth: 3/4 front-side plaza shot — Felint leads 5 friends sprinting STRAIGHT UP the Emerald Exchange toward Sterling's Golden Booth ahead!",
       stage: (t) => {

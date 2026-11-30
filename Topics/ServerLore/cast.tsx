@@ -129,7 +129,10 @@ export const OwnerCrown: React.FC<{ position?: Vec3; scale?: number }> = ({ posi
   </group>
 );
 
-/** Crisp dark translucent Minecraft nameplate floating over a player head. */
+const _tagParentQuat = new THREE.Quaternion();
+const _tagCamQuat = new THREE.Quaternion();
+
+/** Crisp dark translucent Minecraft nameplate floating over a player head (always world-camera facing). */
 export const ServerNameTag: React.FC<{
   text: string;
   position?: Vec3;
@@ -143,8 +146,16 @@ export const ServerNameTag: React.FC<{
   const textW = Math.max(0.42, ((gw + 4) / 11) * 0.21);
   const bgW = textW + 0.24;
   useFrame(({ camera }) => {
-    if (rotationY === undefined && ref.current) {
-      ref.current.quaternion.copy(camera.quaternion);
+    if (rotationY !== undefined || !ref.current) return;
+    camera.updateMatrixWorld();
+    camera.getWorldQuaternion(_tagCamQuat);
+    const parent = ref.current.parent;
+    if (parent) {
+      parent.updateWorldMatrix(true, false);
+      parent.getWorldQuaternion(_tagParentQuat);
+      ref.current.quaternion.copy(_tagParentQuat).invert().multiply(_tagCamQuat);
+    } else {
+      ref.current.quaternion.copy(_tagCamQuat);
     }
   });
   return (
@@ -163,7 +174,7 @@ export const ServerNameTag: React.FC<{
 
 export type BadgeKind = "!" | "?" | "heart" | "broken";
 
-/** Floating 3D exclamation (`!`), question (`?`), heart, or broken badge that pops overhead on a cue word. */
+/** Floating 3D exclamation (`!`), question (`?`), heart, or broken badge that pops overhead (always camera-facing). */
 export const BadgePop: React.FC<{
   kind?: BadgeKind;
   position?: Vec3;
@@ -176,8 +187,16 @@ export const BadgePop: React.FC<{
   const now = useFilmTime();
   const s = popStart !== undefined ? pop(t ?? now, popStart) : 1;
   useFrame(({ camera }) => {
-    if (rotationY === undefined && ref.current) {
-      ref.current.quaternion.copy(camera.quaternion);
+    if (rotationY !== undefined || !ref.current) return;
+    camera.updateMatrixWorld();
+    camera.getWorldQuaternion(_tagCamQuat);
+    const parent = ref.current.parent;
+    if (parent) {
+      parent.updateWorldMatrix(true, false);
+      parent.getWorldQuaternion(_tagParentQuat);
+      ref.current.quaternion.copy(_tagParentQuat).invert().multiply(_tagCamQuat);
+    } else {
+      ref.current.quaternion.copy(_tagCamQuat);
     }
   });
   if (s <= 0.01) return null;

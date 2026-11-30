@@ -5,6 +5,7 @@ import {
   HayWagon,
   IronBucket,
   MayorOak,
+  MinecraftHeartBar,
   PLACE,
   Player,
   Puffs,
@@ -36,15 +37,16 @@ export const scene2 = storyScene(timing, {
   id: "scene2",
   title: "The Harvest Fair Crisis",
   shots: [
-    // ---- 2.bump (2.30s) -> 2 cuts: low sneaker-level boop -> snappy reaction close-up! ----
+    // ---- 2.bump (2.30s) -> 2 cuts: low sneaker-level boop + glowing 10/10 MinecraftHeartBar -> snappy reaction close-up! ----
     {
       cue: "2.bump",
-      ...cam.push({ on: on(PLACE.forge, 0.05, 0.85, 1.45), dist: 7.4, to: 6.2, yaw: 16, pitch: 12, fov: 48 }),
+      ...cam.push({ on: on(PLACE.forge, 0.05, 0.95, 1.45), dist: 7.4, to: 6.2, yaw: 16, pitch: 11, fov: 48 }),
       zone: "forge",
       look: "overworld-day",
+      hud: { banner: { text: "BOOP! RIGHT ON HIS SHIN!", color: "#ffe45e" } },
       impacts: [{ at: 0.72, amp: 0.08, dur: 0.14 }],
       subjects: [subActor("sam"), subProp("tiny-bump", [0, 0.28, 0], [0.55, 0.55, 0.55])],
-      note: "Low sneaker-level angle: adorable shoebox slime rockets across the cobbles and boops softly right against Sam's white sneaker!",
+      note: "Low sneaker-level angle: adorable shoebox slime rockets across the cobbles and boops softly right against Sam's sneaker while his 10-heart HP bar pops overhead!",
       stage: (t) => {
         const hop = ease(ramp(t, 0.08, 0.76));
         return (
@@ -55,6 +57,12 @@ export const scene2 = storyScene(timing, {
             <group key="tiny-bump" position={on(PLACE.forge, 0.85 - hop * 0.88, Math.sin(hop * Math.PI) * 0.48, 1.48)}>
               <SlimeCube size={0.54} rotationY={-Math.PI / 2} hopHeight={0.12} hopSpeed={6.4} squish={hop > 0.8 ? 0.35 : 0} time={t} mood="happy" />
             </group>
+            {hop > 0.72 ? (
+              <>
+                <Puffs position={on(PLACE.forge, -0.1, 0.35, 1.48)} color="#9dff75" count={8} size={0.16} />
+                <MinecraftHeartBar hearts={10} maxHearts={10} position={on(PLACE.forge, -0.15, 2.38, 1.45)} rotationY={0.28} scale={0.95} pulse={t} />
+              </>
+            ) : null}
           </>
         );
       },
@@ -62,35 +70,39 @@ export const scene2 = storyScene(timing, {
     {
       cue: "2.bump",
       cut: 1.15,
-      ...cam.front({ actor: on(PLACE.forge, -0.55, 0, 1.4), facing: 0.25, dist: 6.0, to: 5.1, side: -16, pitch: 8, fov: 46, ease: "outExpo" }),
+      ...cam.front({ actor: on(PLACE.forge, -0.55, 0, 1.4), facing: 0.25, dist: 6.3, to: 5.4, side: -16, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
+      hud: { banner: { text: "10 / 10 HEARTS FULL · 0 DAMAGE!", color: "#4ce87a" } },
       subjects: [subActor("sam-boop-cu")],
-      note: "Snappy close-up: Sam flinches back wide-eyed waiting for damage while the tiny slime happily bounces by his shin!",
+      note: "Snappy close-up: Sam flinches wide-eyed under a full glowing 10/10 Minecraft Heart Bar — ZERO damage taken!",
       stage: (t) => (
         <>
           <group key="sam-boop-cu" position={on(PLACE.forge, -0.55, Math.sin(Math.min(1, t * 2.4) * Math.PI) * 0.16, 1.4 + t * 0.25)}>
             <Sam rotationY={0.28} pose={shockRecoilPose(t * 1.6)} face="wow" />
           </group>
+          <MinecraftHeartBar hearts={10} maxHearts={10} position={on(PLACE.forge, -0.55, 2.38, 1.45)} rotationY={-0.12} scale={0.85} pulse={t} />
           <SlimeCube position={on(PLACE.forge, 0.25, 0, 1.55)} size={0.54} hopHeight={0.38} hopSpeed={6.4} time={t} mood="happy" />
         </>
       ),
     },
 
-    // ---- 2.zero (2.07s) -> 2 cuts: Sam checks himself amazed -> happy crouch smile! ----
+    // ---- 2.zero (2.07s) -> 2 cuts: Sam checks himself amazed under 10/10 glowing hearts -> happy crouch eureka! ----
     {
       cue: "2.zero",
-      ...cam.push({ on: on(PLACE.forge, 0.0, 0.9, 1.45), dist: 7.4, to: 6.2, yaw: 18, pitch: 8, fov: 48 }),
+      ...cam.push({ on: on(PLACE.forge, 0.0, 1.05, 1.45), dist: 7.6, to: 6.4, yaw: 18, pitch: 8, fov: 48 }),
       zone: "forge",
       look: "overworld-day",
-      hud: { banner: { text: "0 HEARTS LOST!", color: "#4ce87a" } },
+      hud: { banner: { text: "TINY SLIMES = 0 HEARTS LOST!", color: "#4ce87a" } },
       subjects: [subActor("sam"), subProp("tiny-zero", [0, 0.26, 0], [0.55, 0.55, 0.55])],
-      note: "Sam peeks open his eyes patting himself stunned — ZERO hearts lost as the tiny slime hops cheerfully!",
+      note: "Sam peeks open his eyes patting himself stunned beneath his full 10/10 glowing red Minecraft Heart Bar!",
       stage: (t) => (
         <>
           <group key="sam" position={on(PLACE.forge, -0.45, Math.abs(Math.sin(t * 4)) * 0.05, 1.4)}>
             <Sam rotationY={0.22} animation="lookAround" face="wow" time={fastClock(t, 2.2)} />
           </group>
+          <MinecraftHeartBar hearts={10} maxHearts={10} position={on(PLACE.forge, -0.05, 2.38, 1.45)} rotationY={0.3} scale={0.95} pulse={t} />
+          <Bubble text="0 DAMAGE?!" dark position={on(PLACE.forge, -0.45, 2.82, 1.4)} scale={0.44 * pop(t, 0.12)} />
           <group key="tiny-zero" position={on(PLACE.forge, 0.45, Math.abs(Math.sin(t * 6.4)) * 0.36, 1.55)}>
             <SlimeCube size={0.54} hopHeight={0.14} hopSpeed={6.4} time={t} mood="happy" />
           </group>
@@ -100,16 +112,18 @@ export const scene2 = storyScene(timing, {
     {
       cue: "2.zero",
       cut: 1.02,
-      ...cam.push({ on: on(PLACE.forge, 0.0, 0.78, 1.45), dist: 6.8, to: 5.8, yaw: -18, pitch: 10, fov: 46, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.forge, 0.0, 0.85, 1.45), dist: 7.0, to: 6.0, yaw: -18, pitch: 10, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
+      hud: { banner: { text: "COMPLETELY HARMLESS!", color: "#4ce87a" } },
       subjects: [subActor("sam-zero-grin"), subProp("tiny-zero-b", [0, 0.26, 0], [0.55, 0.55, 0.55])],
-      note: "Heartwarming smile cut: Sam drops swiftly into quickCrouchPose grinning while the tiny slime hops excitedly!",
+      note: "Heartwarming eureka smile: Sam drops into quickCrouchPose grinning under his 10/10 heart bar while the tiny slime hops cheerfully!",
       stage: (t) => (
         <>
           <group key="sam-zero-grin" position={on(PLACE.forge, -0.45, 0, 1.4)}>
             <Sam rotationY={0.55} pose={quickCrouchPose(ramp(t, 0, 0.26), true)} face="grin" />
           </group>
+          <MinecraftHeartBar hearts={10} maxHearts={10} position={on(PLACE.forge, 0.0, 2.15, 1.45)} rotationY={-0.3} scale={0.9} pulse={t} />
           <group key="tiny-zero-b" position={on(PLACE.forge, 0.45, Math.abs(Math.sin(t * 7.0)) * 0.4, 1.55)}>
             <SlimeCube size={0.54} rotationY={-0.7} hopHeight={0.12} hopSpeed={7.0} time={t} mood="happy" />
           </group>
@@ -341,7 +355,7 @@ export const scene2 = storyScene(timing, {
       cue: "3.well",
       ...cam.push({ on: on(PLACE.square, 0, 2.15, -2.5), dist: 12.6, to: 10.6, yaw: 16, pitch: 8, fov: 52, ease: "outExpo" }),
       zone: "square",
-      look: "overworld-night",
+      look: "overworld-sunset",
       hud: { banner: { text: "WELL COMPLETELY BLOCKED!", color: "#ff5548" } },
       impacts: [{ at: 0.42, amp: 0.24, dur: 0.32 }],
       subjects: [subProp("well-king", [0, 1.25, 0], [2.65, 2.5, 2.65])],
@@ -368,7 +382,7 @@ export const scene2 = storyScene(timing, {
       cue: "3.spark",
       ...cam.push({ on: on(PLACE.square, 2.2, 1.35, 0.2), dist: 9.2, to: 7.8, yaw: -32, pitch: 10, fov: 48 }),
       zone: "square",
-      look: "overworld-night",
+      look: "overworld-sunset",
       impacts: [{ at: 0.78, amp: 0.14, dur: 0.2 }],
       subjects: [subProp("wagon-spark-a", [0, 1.0, 0], [2.4, 1.85, 1.5])],
       note: "Shaken loose by the tremor, the glowing amber lantern tumbles straight down onto the dry Hay Wagon exploding in sparks!",
@@ -395,7 +409,7 @@ export const scene2 = storyScene(timing, {
       cut: 1.2,
       ...cam.push({ on: on(PLACE.square, 2.2, 1.4, 0.2), dist: 8.6, to: 7.4, yaw: -16, pitch: 8, fov: 48, ease: "outExpo" }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subProp("wagon-spark-b", [0, 1.15, 0], [2.4, 2.0, 1.5])],
       note: "WHOOSH! Blocky orange and gold voxel flames roar sky-high off the hay bales!",
       stage: (t) => (
@@ -410,7 +424,7 @@ export const scene2 = storyScene(timing, {
       cue: "3.smoke",
       ...cam.push({ on: on(PLACE.square, 0.45, 1.35, 1.0), dist: 14.4, to: 12.8, yaw: 14, pitch: 10, fov: 50 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       hud: { banner: { text: "FIRE IN THE SQUARE!", color: "#ff4b3e" } },
       subjects: [subProp("wagon-blaze", [0, 1.2, 0], [2.5, 2.3, 1.6]), subActor("v1")],
       note: "Roaring night fire lights the entire square as villagers sprint full-speed away from the heat!",
@@ -435,7 +449,7 @@ export const scene2 = storyScene(timing, {
       cut: 1.2,
       ...cam.crane({ on: on(PLACE.square, 1.8, 1.45, 0.2), onTo: on(PLACE.square, 1.8, 1.75, 0.2), dist: 9.8, toDist: 8.8, yaw: -22, fromPitch: 10, toPitch: -4, fov: 50 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subProp("wagon-sky", [0, 1.4, 0], [2.5, 2.5, 1.6])],
       note: "Dramatic upward tilt following bright flames & billowing dark smoke climbing straight into the night sky!",
       stage: (t) => (
@@ -453,7 +467,7 @@ export const scene2 = storyScene(timing, {
       cue: "3.bucket",
       ...cam.track({ from: on(PLACE.square, 0, 0, 7.6), to: on(PLACE.square, 0, 0, 2.8), sideDist: 5.2, side: -1, height: 1.5, lead: 1.6, fov: 50 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subActor("b1"), subActor("b2")],
       note: "Blazing sprint! Three townsfolk race full-speed across the cobbles clutching gleaming Iron Buckets straight for the Water Well!",
       stage: (t) => {
@@ -483,7 +497,7 @@ export const scene2 = storyScene(timing, {
       cue: "3.stuck",
       ...cam.push({ on: on(PLACE.square, 0, 1.45, -1.0), dist: 13.8, to: 12.2, yaw: -16, pitch: 11, fov: 50 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subProp("well-block", [0, 1.35, 0], [2.65, 2.65, 2.65]), subActor("p1"), subActor("p2")],
       note: "Bucket runners skid to a panicked stop and recoil backward as the hulking angry King Slime bounces menacingly on the Well!",
       stage: (t) => {
@@ -512,7 +526,7 @@ export const scene2 = storyScene(timing, {
       cue: "3.yell",
       ...cam.track({ from: on(PLACE.square, -2.4, 0, 0.6), to: on(PLACE.square, -0.5, 0, 2.2), sideDist: 5.2, side: 1, height: 1.5, lead: 1.2, fov: 48 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       hud: { banner: { text: "DROP YOUR SWORDS!", color: "#ff4b3e" } },
       subjects: [subActor("mayor-sprint")],
       note: "Mayor Oak dashes urgently across the firelit square waving both arms to halt any sword swing!",
@@ -533,7 +547,7 @@ export const scene2 = storyScene(timing, {
       cut: 1.35,
       ...cam.front({ actor: on(PLACE.square, -0.5, 0, 2.2), facing: 0.18, dist: 6.0, to: 5.1, side: 16, pitch: 6, fov: 46, ease: "outExpo" }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subActor("mayor-scream")],
       note: "Tight panic close-up on Mayor Oak bouncing frantically screaming YOU'LL DOUBLE IT!",
       stage: (t) => (
@@ -551,7 +565,7 @@ export const scene2 = storyScene(timing, {
       cue: "3.fire",
       ...cam.push({ on: on(PLACE.square, 0.2, 1.35, 1.1), dist: 12.6, to: 11.0, yaw: -20, pitch: 10, fov: 50 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subProp("tall-fire", [0, 1.2, 0], [2.5, 2.4, 1.6]), subActor("p1"), subActor("sam")],
       note: "Blazing voxel flames soar over the square while terrified townsfolk back away helplessly!",
       stage: (t) => {
@@ -578,7 +592,7 @@ export const scene2 = storyScene(timing, {
       cut: 1.32,
       ...cam.front({ actor: on(PLACE.square, -1.2, 0, 1.4), facing: 0.25, dist: 6.0, to: 5.1, side: -16, pitch: 8, fov: 46 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subActor("sam-tense-cu")],
       note: "Firelit close-up on Sam stepping forward anxiously as flames dance behind him!",
       stage: (t) => {
@@ -599,7 +613,7 @@ export const scene2 = storyScene(timing, {
       cue: "4.look",
       ...cam.push({ on: on(PLACE.square, -1.05, 0.85, 2.35), dist: 7.4, to: 6.2, yaw: -16, pitch: 12, fov: 48 }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subActor("sam"), subProp("shoe-slime", [0, 0.26, 0], [0.55, 0.55, 0.55])],
       note: "Quiet dramatic turn: Sam drops into quickCrouchPose gazing straight down at his fearless tiny green slime!",
       stage: (t) => (
@@ -618,7 +632,7 @@ export const scene2 = storyScene(timing, {
       cut: 1.3,
       ...cam.push({ on: on(PLACE.square, -1.0, 0.72, 2.35), dist: 6.4, to: 5.4, yaw: 20, pitch: 12, fov: 46, ease: "outExpo" }),
       zone: "square",
-      look: "lantern-night",
+      look: "overworld-sunset",
       subjects: [subProp("shoe-slime-cu", [0, 0.26, 0], [0.55, 0.55, 0.55]), subActor("sam-shoe")],
       note: "Hero close-up on the smiling shoebox slime bouncing joyfully beside Sam's sneakers — the puzzle clicks!",
       stage: (t) => (

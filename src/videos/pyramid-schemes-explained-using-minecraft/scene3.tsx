@@ -307,17 +307,18 @@ export const scene3 = storyScene(timing, {
     // ---- 4.real2 (2.20s) -> 2 snappy VIP-Club satire cuts! ----
     {
       cue: "4.real2",
-      ...cam.push({ on: on(PLACE.city, 0, 1.35, -3.5), dist: 9.8, to: 8.4, yaw: -16, pitch: 9, fov: 48 }),
+      ...cam.push({ on: on(PLACE.city, 0.35, 1.45, -3.5), dist: 10.8, to: 9.2, yaw: -14, pitch: 9, fov: 48 }),
       zone: "city",
       look: "overworld-day",
-      subjects: [subActor("sterling-vip"), subProp("vip-sign", [0, 1.0, 0], [2.4, 1.5, 0.4])],
+      hud: { banner: { text: "SAME SCAM · 'VIP CLUB' SIGN!", color: "#ff5548" } },
+      subjects: [subActor("sterling-vip"), subProp("vip-sign", [0, 1.0, 0], [2.6, 1.3, 0.4])],
       note: "Cut 1: Satire reveal — Sterling puts a shiny VIP CLUB sign on the exact same hollow scam booth!",
       stage: (t) => (
         <>
-          <group key="vip-sign" position={on(PLACE.city, 0, 1.0 + Math.sin(t * 5) * 0.04, -3.5)}>
-            <StoneBillboard text={"VIP WEALTH CLUB\nJOIN TODAY!"} bgColor="#2a1b3d" textColor="#ffd84d" width={2.3} height={1.35} />
+          <group key="vip-sign" position={on(PLACE.city, -0.35, 1.55 + Math.sin(t * 5) * 0.04, -3.5)}>
+            <StoneBillboard text={"VIP WEALTH CLUB\nJOIN TODAY!"} bgColor="#2a1b3d" textColor="#ffd84d" width={2.6} height={1.25} />
           </group>
-          <group key="sterling-vip" position={on(PLACE.city, 1.45, Math.abs(Math.sin(t * 6)) * 0.12, -3.2)}>
+          <group key="sterling-vip" position={on(PLACE.city, 1.55, Math.abs(Math.sin(t * 6)) * 0.12, -3.2)}>
             <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={-0.3} animation="wave" face="grin" time={fastClock(t, 2.2)} />
           </group>
         </>

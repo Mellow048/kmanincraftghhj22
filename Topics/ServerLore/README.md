@@ -16,7 +16,8 @@ npm run new -- "The Player Who…" --topic server-lore
    * **`OpeningChest`** + **`ChestGridUI`** (`filled={Math.round(ramp(t, 0.1, 1.0) * 27)}`) — open the chest lid, then pop the 27-slot Minecraft chest GUI filling up slot-by-slot for the payoff!
    * **`OpenBookPage`** (`progress={ramp(t, 0.1, 0.9)}`) — parchment `Page 1 of 1` with live typewriter note text.
    * **`Clock3AM`** — flip `2:59 AM` -> `3:00 AM` on the exact spoken word (`wordAt`).
-   * **`BadgePop`** (`"!"`, `"?"`, `"heart"`, `"broken"`) & **`TearDrops`** (`tears={1}`) & **`FloatingHeart`** — nametags and badges auto-face the camera automatically.
+   * **`BadgePop`** (`"!"`, `"?"`, `"heart"`, `"broken"`) & **`TearDrops`** (`tears={1}`) & **`FloatingHeart`** — `ServerNameTag` and `BadgePop` automatically billboard toward the active camera every frame (`useFrame` quaternion copy) so they stay crisp from every angle.
+   * **Shared 3D FX (`Topics/Shared/universal.tsx`) & Unified Poses (`src/engine/anim.ts`):** Use **`MinecraftFire`** (flickering 3-layer flame + ember cubes) and **`MinecraftHeartBar`** (3D pixel hearts) for real in-world visual drama; use **`kneelPose(amount, reach)`** (rotates `bodyPitch`, keeps `torso: [0,0,0]`) so crouching/kneeling rigs never detach their torso (`scripts/check-story-film.mjs` enforces zero `pose.torso` detachment).
 3. **Clean IRL Cutaways (`Topics/ServerLore/places.tsx`):**
    * **`HospitalCorridor`** — character walks **toward** camera (`rotationY={0}`, front view!).
    * **`BedroomSet`** — bed mattress top sits at `y = 0.56`; place sleeping character at `position={[bedX, 0.56, bedZ]}` with `animation="sleep"` (rests flush, zero floating!).

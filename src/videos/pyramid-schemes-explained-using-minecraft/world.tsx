@@ -1,5 +1,5 @@
 import React from "react";
-import { BannerFlag } from "../../../Topics/Explainer";
+import { BannerFlag, StoneBillboard } from "../../../Topics/Explainer";
 import { Block, Clouds, Dust, Glow, GodRay, LightPool, Sign, SolidBox, Torch, Vox, Zone } from "../../engine";
 import { BreadLoafProp, EmeraldStack, IronSwordProp, PLACE, on } from "./kit";
 
@@ -152,7 +152,7 @@ export const World: React.FC<{ night?: boolean }> = ({ night = false }) => (
         ))}
         <Block position={[0, 3.55, 0]} size={[4.3, 0.34, 2.3]} color="#c92e2e" />
         <Block position={[0, 3.8, 0]} size={[3.9, 0.24, 1.9]} color="#ffd24a" />
-        <Sign position={[0, 2.9, 1.16]} title="10 → 50 EMERALDS" />
+        <StoneBillboard position={[0, 4.55, 0.75]} text={"10 EMERALDS\nWIN 50 FAST!"} width={3.6} height={1.15} bgColor="#1b263b" textColor="#ffd84d" />
         <EmeraldStack position={[-1.1, 1.34, 0.55]} count={5} scale={0.85} />
         <EmeraldStack position={[1.1, 1.34, 0.55]} count={5} scale={0.85} />
       </group>

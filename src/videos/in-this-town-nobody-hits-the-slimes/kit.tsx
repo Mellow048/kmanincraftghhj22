@@ -50,6 +50,7 @@ import {
   ramp,
   wordClock,
 } from "../../../Topics/InThisTown";
+import { MinecraftHeartBar } from "../../../Topics/Shared";
 import timingJson from "./timing.json";
 
 export {
@@ -66,6 +67,7 @@ export {
   KID,
   LampPost,
   LightPool,
+  MinecraftHeartBar,
   Pine,
   Player,
   Puffs,

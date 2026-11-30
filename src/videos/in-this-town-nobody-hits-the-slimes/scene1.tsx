@@ -548,12 +548,13 @@ export const scene1 = storyScene(timing, {
       },
     },
 
-    // ---- 2.sam (2.57s) -> 2 cuts: energetic tracking jog past forge -> 3/4 front close-up spotting something! ----
+    // ---- 2.sam (2.57s) -> 2 cuts: energetic tracking jog past forge -> 3/4 front close-up spotting the tiny slime! ----
     {
       cue: "2.sam",
       ...cam.track({ from: on(PLACE.forge, -2.0, 0, 0.6), to: on(PLACE.forge, 0.2, 0, 2.8), sideDist: 5.2, side: 1, height: 1.55, lead: 1.4, fov: 48 }),
       zone: "forge",
       look: "overworld-day",
+      hud: { clock: "HOLT'S FORGE · EVERY DAY" },
       subjects: [subActor("sam")],
       note: "Brisk tracking shot: Sam jogs energetically past Blacksmith Holt's stonebrick forge yard while Holt hammers near the furnace!",
       stage: (t) => {
@@ -576,7 +577,7 @@ export const scene1 = storyScene(timing, {
       zone: "forge",
       look: "overworld-day",
       subjects: [subActor("sam-intro-cu")],
-      note: "Hero intro close-up: Sam steps in smiling then whips his head left noticing tiny bouncing hops by Holt's fence!",
+      note: "Hero intro close-up: Sam spots movement by Holt's fence and whips his head left with a curious '?' pop!",
       stage: (t) => {
         const st = moveBetween(on(PLACE.forge, 0.2, 0, 2.6), on(PLACE.forge, 0.05, 0, 3.0), t, 0, 0.5);
         return (
@@ -584,51 +585,49 @@ export const scene1 = storyScene(timing, {
             <group key="sam-intro-cu" position={st.position}>
               <Sam rotationY={0.2} animation={st.moving ? "walk" : "lookAround"} animDistance={st.animDistance} lookAt={on(PLACE.forge, -2.3, 0.35, -1.7)} face="wow" time={fastClock(t, 2.0)} />
             </group>
+            <Bubble text="HUH?!" dark position={on(PLACE.forge, 0.05, 2.38, 3.0)} scale={0.44 * pop(t, 0.18)} />
             <BlacksmithHolt position={on(PLACE.forge, 1.0, 0, -1.8)} rotationY={-0.3} animation="idle" face="frown" time={fastClock(t)} />
           </>
         );
       },
     },
 
-    // ---- 2.tiny (2.43s) -> 2 cuts: adorable shoebox slime hopping fast -> Sam snappy crouch close-up! ----
+    // ---- 2.tiny (2.43s) -> 2 cuts: HERO CLOSE-UP on adorable shoebox slime by fence -> front-3/4 Sam crouching face-visible! ----
     {
       cue: "2.tiny",
-      ...cam.push({ on: on(PLACE.forge, -1.45, 0.85, -1.2), dist: 10.2, to: 8.8, yaw: -16, pitch: 11, fov: 48 }),
+      ...cam.push({ on: on(PLACE.forge, -2.0, 0.45, -1.55), dist: 5.4, to: 4.3, yaw: 18, pitch: 12, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
-      subjects: [subProp("tiny-slime", [0, 0.26, 0], [0.55, 0.55, 0.55]), subActor("sam-approach")],
-      note: "Adorable tiny shoebox slime bounces energetically along Holt's fence while Sam jogs briskly over to look!",
-      stage: (t) => {
-        const ws = moveBetween(on(PLACE.forge, -0.5, 0, 0.0), on(PLACE.forge, -1.35, 0, -0.9), t, 0, 0.95);
-        return (
-          <>
-            <group key="tiny-slime" position={on(PLACE.forge, -2.3, Math.abs(Math.sin(t * 6.4)) * 0.35, -1.7)}>
-              <SlimeCube size={0.54} rotationY={0.65} hopHeight={0.14} hopSpeed={6.4} time={t} mood="happy" />
-            </group>
-            <group key="sam-approach" position={ws.position}>
-              <Sam rotationY={ws.moving ? ws.rotationY : faceTo(ws.position, on(PLACE.forge, -2.3, 0, -1.7))} animation={ws.moving ? "run" : "idle"} animDistance={ws.animDistance * 1.15} face="wow" time={fastClock(t)} />
-            </group>
-          </>
-        );
-      },
+      hud: { banner: { text: "TINY SHOEBOX SLIME!", color: "#6ee841" } },
+      subjects: [subProp("tiny-slime", [0, 0.28, 0], [0.55, 0.55, 0.55])],
+      note: "Unmistakable low close-up on the adorable tiny shoebox-sized green slime bouncing happily right beside Holt's oak fence!",
+      stage: (t) => (
+        <>
+          <group key="tiny-slime" position={on(PLACE.forge, -2.15, Math.abs(Math.sin(t * 7.2)) * 0.42, -1.65)}>
+            <SlimeCube size={0.54} rotationY={0.35} hopHeight={0.1} hopSpeed={7.2} time={t} mood="happy" />
+          </group>
+          <Puffs position={on(PLACE.forge, -2.15, 0.15, -1.65)} color="#9dff75" count={6} size={0.14} />
+          <Sam position={on(PLACE.forge, -0.5, 0, -0.5)} rotationY={-0.7} animation="lookAround" face="smile" time={fastClock(t)} />
+        </>
+      ),
     },
     {
       cue: "2.tiny",
       cut: 1.2,
-      ...cam.push({ on: on(PLACE.forge, -1.8, 0.78, -1.3), dist: 7.0, to: 5.9, yaw: 20, pitch: 10, fov: 46, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.forge, -1.65, 0.85, -1.25), dist: 7.0, to: 5.9, yaw: -24, pitch: 9, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
       subjects: [subActor("sam-crouch"), subProp("tiny-slime-cu", [0, 0.26, 0], [0.55, 0.55, 0.55])],
-      note: "Snappy 0.25s crouch close-up: Sam drops down swiftly in quickCrouchPose reaching gently toward the cheerful tiny slime!",
+      note: "Front-3/4 heartwarming crouch: Sam's smiling face clearly visible as he kneels down reaching gently toward the tiny slime!",
       stage: (t) => {
-        const samPos = on(PLACE.forge, -1.35, 0, -0.9);
-        const tinyPos = on(PLACE.forge, -2.3, 0, -1.7);
+        const samPos = on(PLACE.forge, -1.2, 0, -1.35);
+        const tinyPos = on(PLACE.forge, -2.15, 0, -1.15);
         return (
           <>
             <group key="sam-crouch" position={samPos}>
               <Sam rotationY={faceTo(samPos, tinyPos)} pose={quickCrouchPose(ramp(t, 0, 0.28), true)} face="grin" />
             </group>
-            <group key="tiny-slime-cu" position={on(PLACE.forge, -2.3, Math.abs(Math.sin(t * 6.8)) * 0.36, -1.7)}>
+            <group key="tiny-slime-cu" position={on(PLACE.forge, -2.15, Math.abs(Math.sin(t * 6.8)) * 0.36, -1.15)}>
               <SlimeCube size={0.54} rotationY={faceTo(tinyPos, samPos)} hopHeight={0.12} hopSpeed={6.8} time={t} mood="happy" />
             </group>
           </>
@@ -636,20 +635,21 @@ export const scene1 = storyScene(timing, {
       },
     },
 
-    // ---- 2.holt (2.07s) -> 2 cuts: Holt marches briskly clear of anvil -> tight intimidating glare! ----
+    // ---- 2.holt (2.07s) -> 2 cuts: Holt charges out guarding fence -> intimidating glare + STAY BACK! bubble! ----
     {
       cue: "2.holt",
-      ...cam.push({ on: on(PLACE.forge, 0.2, 1.1, -1.2), dist: 7.4, to: 6.2, yaw: -22, pitch: 8, fov: 48 }),
+      ...cam.push({ on: on(PLACE.forge, 0.1, 1.1, -1.2), dist: 7.6, to: 6.4, yaw: -36, pitch: 9, fov: 48 }),
       zone: "forge",
       look: "overworld-day",
+      hud: { banner: { text: "HOLT GUARDS THE FENCE!", color: "#ff9f43" } },
       subjects: [subActor("holt-march")],
-      note: "Blacksmith Holt strides fast out from his smithy (cleanly clear of anvil) straight toward anyone nearing his fence!",
+      note: "Blacksmith Holt strides briskly out from his smithy waving onlookers off his fence yard!",
       stage: (t) => {
         const w = moveBetween(on(PLACE.forge, 0.75, 0, -2.2), on(PLACE.forge, -0.1, 0, -0.6), t, 0, 0.92);
         return (
           <>
             <group key="holt-march" position={w.position}>
-              <BlacksmithHolt rotationY={w.rotationY} animation={w.moving ? "run" : "idle"} animDistance={w.animDistance * 1.15} face="angry" time={fastClock(t)} />
+              <BlacksmithHolt rotationY={w.rotationY} animation={w.moving ? "run" : "point"} animDistance={w.animDistance * 1.15} face="angry" time={fastClock(t, 2.2)} />
             </group>
             <SlimeCube position={on(PLACE.forge, -2.3, 0, -1.7)} size={0.54} hopHeight={0.32} hopSpeed={5.8} time={t} mood="happy" />
           </>
@@ -663,42 +663,61 @@ export const scene1 = storyScene(timing, {
       zone: "forge",
       look: "overworld-day",
       subjects: [subActor("holt-glare")],
-      note: "Intimidating push-in: Holt steps forward scowling under heavy brows jabbing his finger in warning!",
+      note: "Intimidating push-in: Holt scowls under heavy brows jabbing his finger with a bold STAY BACK! warning!",
       stage: (t) => {
         const st = moveBetween(on(PLACE.forge, -0.1, 0, -0.75), on(PLACE.forge, -0.1, 0, -0.35), t, 0, 0.45);
         return (
-          <group key="holt-glare" position={st.position}>
-            <BlacksmithHolt rotationY={0.18} animation={st.moving ? "walk" : "point"} animDistance={st.animDistance} face="angry" time={fastClock(t, 2.2)} />
-          </group>
-        );
-      },
-    },
-
-    // ---- 2.sword (1.73s) -> crisp mystery push onto green-scuffed sword + 3/4 side-front Sam pointing! ----
-    {
-      cue: "2.sword",
-      ...cam.push({ on: on(PLACE.forge, -0.35, 1.35, -3.2), dist: 7.4, to: 6.0, yaw: 24, pitch: 8, fov: 48, ease: "outExpo" }),
-      zone: "forge",
-      look: "overworld-day",
-      hud: { banner: { text: "GREEN SLIME SCUFFS?!", color: "#6ee841" } },
-      subjects: [subProp("wall-sword", [0, 0.3, 0], [0.55, 1.15, 0.3]), subActor("sam-clue")],
-      note: "Mystery clue reveal: Sam steps in from the right pointing amazed up at Holt's green-scuffed wooden sword on the stonebrick wall!",
-      stage: (t) => {
-        const ws = moveBetween(on(PLACE.forge, 0.35, 0, -1.6), on(PLACE.forge, 0.45, 0, -2.2), t, 0, 0.65);
-        return (
           <>
-            <group key="wall-sword" position={on(PLACE.forge, -0.55, 1.75 + Math.sin(t * 5) * 0.04, -4.22)} rotation={[0, 0, 0.25]}>
-              <WoodenSword scale={1.6} scuffed />
+            <group key="holt-glare" position={st.position}>
+              <BlacksmithHolt rotationY={0.18} animation={st.moving ? "walk" : "point"} animDistance={st.animDistance} face="angry" time={fastClock(t, 2.2)} />
             </group>
-            <group key="sam-clue" position={ws.position}>
-              <Sam rotationY={ws.moving ? ws.rotationY : -0.35} animation={ws.moving ? "walk" : "point"} animDistance={ws.animDistance * 1.15} lookAt={on(PLACE.forge, -0.55, 1.75, -4.22)} face="wow" time={fastClock(t, 2.0)} />
-            </group>
+            <Bubble text="STAY BACK!" dark position={on(PLACE.forge, -0.1, 2.48, -0.35)} scale={0.46 * pop(t, 0.08)} />
           </>
         );
       },
     },
 
-    // ---- 2.warn (3.53s!) -> 3 CRISP SUB-CUTS! (Kai sprint -> Kai yell close-up -> Sam stepping back curious!) ----
+    // ---- 2.sword (1.73s) -> 2 LASER-FOCUSED CLUE CUTS: MACRO HERO INSERT ON GREEN-SCUFFED SWORD -> Sam wide-eyed "?" reaction! ----
+    {
+      cue: "2.sword",
+      ...cam.push({ on: on(PLACE.forge, -0.55, 1.9, -4.22), dist: 3.6, to: 2.75, yaw: 24, pitch: 3, fov: 44, ease: "outExpo" }),
+      zone: "forge",
+      look: "overworld-day",
+      hud: { banner: { text: "CLUE: GREEN SLIME SCUFFS!", color: "#6ee841" } },
+      subjects: [subProp("wall-sword", [0, 0.3, 0], [0.55, 1.15, 0.3])],
+      note: "EXACT MACRO HERO INSERT: fills the phone screen with Holt's wooden sword covered in bright glowing neon-green slime scuffs!",
+      stage: (t) => (
+        <>
+          <group key="wall-sword" position={on(PLACE.forge, -0.55, 1.78 + Math.sin(t * 6) * 0.03, -4.22)} rotation={[0, 0, 0.14]}>
+            <WoodenSword scale={1.95} scuffed />
+          </group>
+          <Puffs position={on(PLACE.forge, -0.55, 2.15, -4.1)} color="#7dff4d" count={8} size={0.14} />
+        </>
+      ),
+    },
+    {
+      cue: "2.sword",
+      cut: 0.88,
+      ...cam.front({ actor: on(PLACE.forge, 0.45, 0, -2.0), facing: 0.12, dist: 5.8, to: 5.0, side: 18, pitch: 7, fov: 46, ease: "outExpo" }),
+      zone: "forge",
+      look: "overworld-day",
+      hud: { banner: { text: "WHY DOES HOLT HAVE SLIME ON IT?!", color: "#ffe45e" } },
+      subjects: [subActor("sam-clue")],
+      note: "Whip-cut onto Sam stepping back wide-eyed with a popping 'WAIT... WHY?!' bubble connecting the mystery!",
+      stage: (t) => (
+        <>
+          <group key="sam-clue" position={on(PLACE.forge, 0.45, Math.abs(Math.sin(t * 5)) * 0.06, -2.0)}>
+            <Sam rotationY={0.14} animation="lookAround" face="wow" time={fastClock(t, 2.2)} />
+          </group>
+          <Bubble text="WAIT... WHY?!" dark position={on(PLACE.forge, 0.45, 2.42, -2.0)} scale={0.44 * pop(t, 0.05)} />
+          <group position={on(PLACE.forge, -0.55, 1.78, -4.22)} rotation={[0, 0, 0.14]}>
+            <WoodenSword scale={1.65} scuffed />
+          </group>
+        </>
+      ),
+    },
+
+    // ---- 2.warn (3.53s!) -> 3 CRISP SUB-CUTS! (Kai sprint -> Kai yell close-up -> Tiny slime hopping straight for Sam's sneaker!) ----
     {
       cue: "2.warn",
       ...cam.push({ on: on(PLACE.forge, 0.1, 1.05, 1.3), dist: 9.2, to: 7.8, yaw: 18, pitch: 10, fov: 50 }),
@@ -737,27 +756,30 @@ export const scene1 = storyScene(timing, {
           <group key="sam-grabbed" position={on(PLACE.forge, -0.85, Math.sin(Math.min(1, t * 2.5) * Math.PI) * 0.14, 1.2)}>
             <Sam rotationY={0.65} pose={shockRecoilPose(t * 1.2)} face="wow" />
           </group>
-          <Bubble text="BACK OFF SAM!" dark position={on(PLACE.forge, 0.55, 2.45, 1.2)} scale={0.44 * pop(t, 0.05)} />
+          <Bubble text="DON'T TOUCH IT!" dark position={on(PLACE.forge, 0.55, 2.45, 1.2)} scale={0.44 * pop(t, 0.05)} />
         </>
       ),
     },
     {
       cue: "2.warn",
       cut: 2.32,
-      ...cam.push({ on: on(PLACE.forge, -0.55, 1.05, 1.9), dist: 7.2, to: 6.0, yaw: 18, pitch: 9, fov: 48 }),
+      ...cam.push({ on: on(PLACE.forge, 0.05, 0.85, 1.4), dist: 8.2, to: 6.8, yaw: 24, pitch: 10, fov: 48 }),
       zone: "forge",
       look: "overworld-day",
-      subjects: [subActor("sam-stepback")],
-      note: "Cut 3: Sam walks back down the path glancing curiously toward the tiny bouncing slime!",
+      hud: { banner: { text: "TINY SLIME INCOMING!", color: "#ffe45e" } },
+      subjects: [subActor("sam-stepback"), subProp("incoming-slime", [0, 0.28, 0], [0.55, 0.55, 0.55])],
+      note: "Cut 3 tension lead-in: the tiny green slime hops straight across the yard right toward Sam's sneakers!",
       stage: (t) => {
-        const ws = moveBetween(on(PLACE.forge, -0.85, 0, 1.2), on(PLACE.forge, -0.45, 0, 2.4), t, 0, 0.95);
+        const ws = moveBetween(on(PLACE.forge, -0.85, 0, 1.2), on(PLACE.forge, -0.55, 0, 1.45), t, 0, 0.9);
+        const hop = ease(ramp(t, 0, 1.1));
         return (
           <>
             <group key="sam-stepback" position={ws.position}>
-              <Sam rotationY={ws.moving ? ws.rotationY : 0.25} animation={ws.moving ? "walk" : "shrug"} animDistance={ws.animDistance * 1.15} face="wow" time={fastClock(t, 2.0)} />
+              <Sam rotationY={0.55} animation={ws.moving ? "walk" : "idle"} animDistance={ws.animDistance * 1.15} face="wow" time={fastClock(t, 2.0)} />
             </group>
-            <BlacksmithHolt position={on(PLACE.forge, 1.0, 0, -1.6)} rotationY={-0.3} animation="idle" face="frown" time={fastClock(t)} />
-            <SlimeCube position={on(PLACE.forge, -2.0, 0, -0.8 + t * 1.2)} size={0.54} hopHeight={0.4} hopSpeed={6.4} time={t} mood="happy" />
+            <group key="incoming-slime" position={on(PLACE.forge, 0.95 - hop * 0.65, Math.abs(Math.sin(t * 7.4)) * 0.45, 1.48)}>
+              <SlimeCube size={0.54} rotationY={-Math.PI / 2} hopHeight={0.1} hopSpeed={7.4} time={t} mood="happy" />
+            </group>
           </>
         );
       },
