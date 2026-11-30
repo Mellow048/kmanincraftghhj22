@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-broke-our-nether-portal",
   "mix": "public/audio/the-player-who-broke-our-nether-portal/mix.mp3",
-  "seconds": 65.8667,
+  "seconds": 54.3667,
   "built_from": {
-    "timing.json": "282539f5eeb12462fdb7ce1556fdbf9104612fc5",
-    "sound.json": "5d49157661e49f35fce66e8543c37bbcef7110ee",
-    "narration.mp3": "4c93d98e0cf1778192a25b2bd5354f35ddb0ee05"
+    "timing.json": "cbf535c97bc469fa9121cdcb15dd01880c722c5d",
+    "sound.json": "72d5e3de4f92a78ad88a3045533cafee547450f4",
+    "narration.mp3": "078854821a9aab8482d7ffef063ee5896f83086d"
   },
-  "mix_sha1": "83ffdccb356bd9032af8628df1db29c6b98e7d0e",
+  "mix_sha1": "bc655a28b59f07befb4b970237ed4df4725edf2f",
   "music_sections": [
     {
       "from": "1.01",
@@ -18,22 +18,22 @@
     {
       "from": "2.01",
       "mood": "curious",
-      "at": 11.6
+      "at": 8.0
     },
     {
       "from": "3.01",
       "mood": "tense",
-      "at": 24.53
+      "at": 19.77
     },
     {
       "from": "4.01",
       "mood": "hope",
-      "at": 38.1
+      "at": 29.4
     },
     {
       "from": "5.01",
       "mood": "wonder",
-      "at": 54.23
+      "at": 43.5
     }
   ],
   "music_file": {
@@ -42,72 +42,71 @@
   },
   "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 16.6,
-    "secondsWithoutMusic": 0.8,
+    "musicUnderVoiceDb": 16.0,
+    "secondsWithoutMusic": 0.6,
     "bedsUnderVoiceDb": 27.0,
-    "sfx": 55,
-    "sfxPerMinute": 50.1,
+    "sfx": 49,
+    "sfxPerMinute": 54.1,
     "sfxKinds": 13,
-    "longestGapSeconds": 2.7,
-    "longestGapAt": 43.5,
+    "longestGapSeconds": 2.4,
+    "longestGapAt": 22.1,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.1,
-    "voiceOverRestWorstDb": 3.3,
+    "voiceOverRestMedianDb": 13.7,
+    "voiceOverRestWorstDb": 3.9,
     "voiceOverRestWorst": [
       {
-        "db": 3.3,
-        "t": 59.5,
+        "db": 3.9,
+        "t": 48.5,
         "cue": "5.02",
         "sounding": [
-          "blip",
           "power_up"
         ]
       },
       {
-        "db": 7.5,
-        "t": 30.2,
-        "cue": "3.02",
+        "db": 6.4,
+        "t": 13.7,
+        "cue": "2.02",
         "sounding": [
-          "power_down"
+          "crackle"
         ]
       },
       {
-        "db": 7.7,
-        "t": 43.2,
+        "db": 6.6,
+        "t": 3.4,
+        "cue": "1.03",
+        "sounding": [
+          "step_stone"
+        ]
+      },
+      {
+        "db": 6.6,
+        "t": 33.6,
         "cue": "4.02",
         "sounding": [
           "fire_whoosh"
         ]
       },
       {
-        "db": 8.0,
-        "t": 10.6,
-        "cue": "1.04",
+        "db": 6.9,
+        "t": 15.6,
+        "cue": "2.03",
         "sounding": [
-          "blip",
-          "power_up"
+          "scrape"
         ]
       },
       {
-        "db": 8.1,
+        "db": 7.0,
         "t": 1.2,
         "cue": "1.01",
         "sounding": [
-          "power_up"
-        ]
-      },
-      {
-        "db": 8.1,
-        "t": 3.1,
-        "cue": "1.02",
-        "sounding": [
+          "power_down",
           "splash"
         ]
       }
     ],
-    "lufs": -14.8,
-    "truePeakDb": -2.0,
-    "limiterMaxDb": 1.4
+    "lufs": -14.7,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.9
   },
   "failures": []
 }

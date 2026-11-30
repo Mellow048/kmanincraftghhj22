@@ -1,6 +1,6 @@
-# ServerLore motion review — hold the four final exports
+# ServerLore motion and retention remaster
 
-The first Boats export passed decode, sync and framing checks, but those checks did not establish that it played like a film. Repeating a small camera drift over posed figures made cuts feel like slides. The Gold export was cancelled. The earlier Boats, Minecart and Portal releases are superseded drafts, not finals of this pass.
+The first Boats export passed decode, sync and framing checks, but those checks did not establish that it played like a film. Repeating a small camera drift over posed figures made cuts feel like slides. The first Gold export was cancelled. The earlier Boats, Minecart and Portal releases are superseded drafts.
 
 Run the normal contract and `npm run rehearse -- <film-id> --pre-render` for framing and collisions. Then play the actual timelines at normal speed in sequence at phone size. Review once muted: if the cause, contact and reaction are unclear without captions or audio, reblock the shot. Review again with sound to check that each impact lands on its cue. Stills and a passing preflight are not motion approval. Start with Boats before allowing a new batch of full-resolution exports.
 
@@ -11,4 +11,15 @@ Run the normal contract and `npm run rehearse -- <film-id> --pre-render` for fra
 | Gold | Nia winds up, releases and follows through; ingot reaches the bridge while piglins advance; narrator reaches down before the ingot appears in hand. |
 | Nether Portal | Bucket tips and water reaches the base before light drops; narrator braces and catches his balance at the lip; fireball arrives before the ledge block falls. |
 
-Do not restart the native render workflow just because these checks pass. The motion pass needs playback review first.
+## Retention edit
+
+The second pass removes two repeated or expository beats per film and trims measured gaps between spoken words. No voice speed-up. Cue and word clocks were remapped to the recut voice, and each final music/foley mix was rebuilt. Openings have a motivated cut inside the first line; the cart, toss, and portal effects continue on the same performance clock across that edit.
+
+| Film | Prior cut | Remaster | Main change |
+| --- | ---: | ---: | --- |
+| Boats | 65.53 s | 54.70 s | Open on the moving hull, go straight from the escape to the missing boats, then from the shelter reveal to the empty bed. |
+| Minecart | 64.93 s | 52.90 s | Cut from the rolling cart to the empty seat and rail repair; skip the extra cart-in-rain and lantern explanations. |
+| Gold | 63.27 s | 53.07 s | Show the ingot land early; combine Nia's line of sight and Kit's hiding place into the same reveal. |
+| Nether Portal | 65.87 s | 54.37 s | Cut from the bucket hitting the portal to Ivo carrying stone, and get to the lava-ledged arrival earlier. |
+
+These edits target retention; published viewer data is needed to measure the result.

@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-left-an-empty-minecart-at-spawn",
   "mix": "public/audio/the-player-who-left-an-empty-minecart-at-spawn/mix.mp3",
-  "seconds": 64.9333,
+  "seconds": 52.9,
   "built_from": {
-    "timing.json": "0204e7817246e759e0fc300efc62c72507df4bd4",
-    "sound.json": "d953a56c17b9a9c8138f7102f6534f1d3e023018",
-    "narration.mp3": "4eaf475c090100d0f1f9b8208c4d4db198e042d5"
+    "timing.json": "2a217a0e8f350724f4e5afc2e3c6a47c47c1edbb",
+    "sound.json": "0a8a5acbcc7105b0270f07e925226efcdf14ebc6",
+    "narration.mp3": "76121ebecc4bc10afd92bcd6d472afe1b3082175"
   },
-  "mix_sha1": "379377d4a501786dbcabd7ca374a5eb0bf9f785c",
+  "mix_sha1": "77536f1dd3bba1b5992369826e6d752ea5e58c30",
   "music_sections": [
     {
       "from": "1.01",
@@ -18,22 +18,22 @@
     {
       "from": "2.01",
       "mood": "curious",
-      "at": 11.97
+      "at": 7.47
     },
     {
       "from": "3.01",
       "mood": "tense",
-      "at": 26.7
+      "at": 20.53
     },
     {
       "from": "4.01",
       "mood": "hope",
-      "at": 39.9
+      "at": 32.47
     },
     {
       "from": "5.01",
       "mood": "wonder",
-      "at": 51.93
+      "at": 40.77
     }
   ],
   "music_file": {
@@ -43,69 +43,71 @@
   "beds": 5,
   "measured": {
     "musicUnderVoiceDb": 15.6,
-    "secondsWithoutMusic": 0.5,
+    "secondsWithoutMusic": 0.7,
     "bedsUnderVoiceDb": 26.4,
-    "sfx": 57,
-    "sfxPerMinute": 52.7,
-    "sfxKinds": 9,
-    "longestGapSeconds": 2.7,
-    "longestGapAt": 7.5,
+    "sfx": 48,
+    "sfxPerMinute": 54.4,
+    "sfxKinds": 10,
+    "longestGapSeconds": 3.2,
+    "longestGapAt": 12.4,
     "sfxBuried": 0,
     "voiceOverRestMedianDb": 13.8,
-    "voiceOverRestWorstDb": 5.1,
+    "voiceOverRestWorstDb": 5.5,
     "voiceOverRestWorst": [
       {
-        "db": 5.1,
-        "t": 7.2,
-        "cue": "1.03",
+        "db": 5.5,
+        "t": 12.2,
+        "cue": "2.02",
         "sounding": [
-          "gust"
+          "break",
+          "debris"
         ]
       },
       {
-        "db": 7.7,
-        "t": 62.6,
-        "cue": "5.04",
+        "db": 5.9,
+        "t": 4.1,
+        "cue": "1.02",
         "sounding": [
-          "chime"
+          "clank",
+          "place"
         ]
       },
       {
-        "db": 7.8,
-        "t": 53.8,
-        "cue": "5.01",
+        "db": 6.9,
+        "t": 34.6,
+        "cue": "4.01",
         "sounding": [
           "clank"
         ]
       },
       {
-        "db": 7.8,
-        "t": 17.5,
-        "cue": "2.02",
+        "db": 7.0,
+        "t": 6.5,
+        "cue": "1.04",
         "sounding": [
-          "break"
+          "step_grass"
         ]
       },
       {
-        "db": 8.0,
-        "t": 43.7,
-        "cue": "4.02",
-        "sounding": [
-          "place"
-        ]
-      },
-      {
-        "db": 8.2,
-        "t": 47.0,
+        "db": 7.5,
+        "t": 36.0,
         "cue": "4.03",
         "sounding": [
           "gust"
         ]
+      },
+      {
+        "db": 7.8,
+        "t": 50.6,
+        "cue": "5.04",
+        "sounding": [
+          "chime"
+        ]
       }
     ],
     "lufs": -14.7,
-    "truePeakDb": -2.2,
-    "limiterMaxDb": 0.5
+    "truePeakDb": -2.4,
+    "limiterMaxDb": 0.3
   },
   "failures": []
 }

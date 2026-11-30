@@ -15,12 +15,10 @@
 
 # clip 03-boats
 [3.01] I grabbed a paddle. An arrow hit the dock behind us.
-[3.02] Halfway across the river, I saw lights through the trees.
 [3.03] It was every boat we had lost, tied up on the far bank.
 [3.04] Behind them were beds. And every villager I thought had run away.
 
 # clip 04-boats
-[4.01] Sela pulled us onto the sand and counted the beds.
 [4.02] One was still empty. The little farmer with the straw hat.
 [4.03] Then I saw him. He was hiding under our dock.
 [4.04] Sela turned her boat around, but the paddle snapped on a rock.

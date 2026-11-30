@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-kept-stealing-our-boats",
   "mix": "public/audio/the-player-who-kept-stealing-our-boats/mix.mp3",
-  "seconds": 65.5333,
+  "seconds": 54.7,
   "built_from": {
-    "timing.json": "4a274e545301a475c298c7b4abd4b491a34aea37",
-    "sound.json": "39384dbfa1640bbbd9db5eec471078e852b1bb7d",
-    "narration.mp3": "d526d598fc7c7fe00f9fbcc6f559617680be0b0b"
+    "timing.json": "d119d47c8bd6c8f1835bf8d2aac0277e9d7fb8eb",
+    "sound.json": "bd352dff20ae6f8635da28d9ff61ad09fbfb0459",
+    "narration.mp3": "45f3e44eaa804f39451858ab5a5a28f24b4fce2f"
   },
-  "mix_sha1": "7ec0254c8ed5b11a8ef6e5446763fdf57d6b3128",
+  "mix_sha1": "cd3f9358f9e47cf0ca1ed29ff05a3236353f24b2",
   "music_sections": [
     {
       "from": "1.01",
@@ -18,22 +18,22 @@
     {
       "from": "2.01",
       "mood": "curious",
-      "at": 10.87
+      "at": 9.9
     },
     {
       "from": "3.01",
       "mood": "tense",
-      "at": 21.17
+      "at": 19.27
     },
     {
-      "from": "4.01",
+      "from": "4.02",
       "mood": "hope",
-      "at": 33.93
+      "at": 28.13
     },
     {
       "from": "5.01",
       "mood": "wonder",
-      "at": 46.33
+      "at": 36.7
     }
   ],
   "music_file": {
@@ -42,69 +42,72 @@
   },
   "beds": 6,
   "measured": {
-    "musicUnderVoiceDb": 16.4,
+    "musicUnderVoiceDb": 15.4,
     "secondsWithoutMusic": 0.6,
     "bedsUnderVoiceDb": 26.3,
-    "sfx": 72,
-    "sfxPerMinute": 65.9,
+    "sfx": 59,
+    "sfxPerMinute": 64.7,
     "sfxKinds": 13,
-    "longestGapSeconds": 1.5,
-    "longestGapAt": 39.3,
+    "longestGapSeconds": 2.6,
+    "longestGapAt": 3.6,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 13.3,
-    "voiceOverRestWorstDb": 3.1,
+    "voiceOverRestMedianDb": 13.1,
+    "voiceOverRestWorstDb": 5.5,
     "voiceOverRestWorst": [
       {
-        "db": 3.1,
-        "t": 15.4,
-        "cue": "2.02",
+        "db": 5.5,
+        "t": 3.1,
+        "cue": "1.02",
         "sounding": [
           "splash"
         ]
       },
       {
-        "db": 4.9,
-        "t": 60.5,
-        "cue": "6.02",
+        "db": 5.7,
+        "t": 19.9,
+        "cue": "3.01",
         "sounding": [
-          "place"
+          "splash"
         ]
       },
       {
-        "db": 6.3,
-        "t": 5.3,
-        "cue": "1.02",
-        "sounding": []
-      },
-      {
-        "db": 7.4,
-        "t": 56.2,
+        "db": 6.8,
+        "t": 45.6,
         "cue": "5.04",
         "sounding": [
+          "creak",
           "splash"
         ]
       },
       {
         "db": 7.5,
-        "t": 62.2,
-        "cue": "6.03",
+        "t": 15.6,
+        "cue": "2.03",
         "sounding": [
-          "rustle",
-          "step_wood"
+          "swish"
         ]
       },
       {
         "db": 7.6,
-        "t": 55.0,
-        "cue": "5.04",
+        "t": 38.2,
+        "cue": "5.01",
         "sounding": [
           "splash"
         ]
+      },
+      {
+        "db": 7.9,
+        "t": 21.6,
+        "cue": "3.01",
+        "sounding": [
+          "debris",
+          "hit"
+        ]
       }
     ],
-    "lufs": -14.8,
-    "truePeakDb": -2.1,
-    "limiterMaxDb": 1.2
+    "lufs": -14.7,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.7
   },
   "failures": []
 }

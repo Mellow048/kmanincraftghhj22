@@ -3,7 +3,6 @@
 ```narration
 # clip 01-portal
 [1.01] Every time we lit the portal, Ivo put it out.
-[1.02] The first time, he did it while we were standing right there.
 [1.03] Then he grabbed all the cobblestone he could carry and disappeared.
 [1.04] On the fourth try, I jumped through before he got back.
 
@@ -16,7 +15,6 @@
 # clip 03-portal
 [3.01] It was Ivo. A ghast had blown out half the landing on his first trip.
 [3.02] He got back through just in time to shut the portal from our side.
-[3.03] But he couldn't fix the Nether landing with the portal off.
 [3.04] So he'd been taking the long way around from the village portal.
 
 # clip 04-portal

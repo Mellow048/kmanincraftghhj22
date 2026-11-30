@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-threw-gold-at-everything",
   "mix": "public/audio/the-player-who-threw-gold-at-everything/mix.mp3",
-  "seconds": 63.2667,
+  "seconds": 53.0667,
   "built_from": {
-    "timing.json": "af71ccdf0af091a453e28626be573f85af579a10",
-    "sound.json": "47c3c9d401d8fa74bd312128588c2ab4b3a8d489",
-    "narration.mp3": "3e65a26e40740e61ed7731aa85f760661b17a5d8"
+    "timing.json": "29c7938be89b559321ffb637e72c9c86d06d5783",
+    "sound.json": "335d1a4a52c82faaf7af0ca6810799c08ed68a70",
+    "narration.mp3": "2b4effa00a0993fc174d7ab01a25afd1cff40f69"
   },
-  "mix_sha1": "7936e4fc606efefe2d75b86ddc8e201da021dff4",
+  "mix_sha1": "e70069aceeae8995bca77197fb9b009a1ae1b2a5",
   "music_sections": [
     {
       "from": "1.01",
@@ -18,22 +18,22 @@
     {
       "from": "2.01",
       "mood": "curious",
-      "at": 11.6
+      "at": 10.47
     },
     {
       "from": "3.01",
       "mood": "tense",
-      "at": 22.87
+      "at": 18.97
     },
     {
       "from": "4.01",
       "mood": "hope",
-      "at": 36.57
+      "at": 28.63
     },
     {
       "from": "5.01",
       "mood": "wonder",
-      "at": 49.77
+      "at": 40.67
     }
   ],
   "music_file": {
@@ -43,69 +43,69 @@
   "beds": 5,
   "measured": {
     "musicUnderVoiceDb": 15.8,
-    "secondsWithoutMusic": 0.6,
+    "secondsWithoutMusic": 0.7,
     "bedsUnderVoiceDb": 27.0,
-    "sfx": 55,
-    "sfxPerMinute": 52.2,
-    "sfxKinds": 9,
-    "longestGapSeconds": 4.0,
-    "longestGapAt": 13.8,
+    "sfx": 50,
+    "sfxPerMinute": 56.5,
+    "sfxKinds": 10,
+    "longestGapSeconds": 2.1,
+    "longestGapAt": 3.9,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.2,
-    "voiceOverRestWorstDb": 7.2,
+    "voiceOverRestMedianDb": 13.8,
+    "voiceOverRestWorstDb": 6.9,
     "voiceOverRestWorst": [
       {
-        "db": 7.2,
-        "t": 61.2,
+        "db": 6.9,
+        "t": 50.9,
         "cue": "5.04",
         "sounding": [
           "chime"
         ]
       },
       {
-        "db": 8.5,
-        "t": 21.1,
+        "db": 7.6,
+        "t": 17.3,
         "cue": "2.04",
         "sounding": [
           "rustle"
         ]
       },
       {
-        "db": 8.5,
-        "t": 18.7,
-        "cue": "2.03",
+        "db": 8.1,
+        "t": 29.8,
+        "cue": "4.01",
+        "sounding": [
+          "drop"
+        ]
+      },
+      {
+        "db": 8.2,
+        "t": 3.4,
+        "cue": "1.02",
         "sounding": [
           "step_stone"
         ]
       },
       {
+        "db": 8.5,
+        "t": 41.8,
+        "cue": "5.01",
+        "sounding": [
+          "clank"
+        ]
+      },
+      {
         "db": 8.6,
-        "t": 24.7,
-        "cue": "3.01",
+        "t": 23.5,
+        "cue": "3.02",
         "sounding": [
-          "power_up"
-        ]
-      },
-      {
-        "db": 9.0,
-        "t": 7.4,
-        "cue": "1.03",
-        "sounding": [
-          "clank"
-        ]
-      },
-      {
-        "db": 9.5,
-        "t": 8.2,
-        "cue": "1.03",
-        "sounding": [
-          "clank"
+          "step_stone"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.7
+    "limiterMaxDb": 0.1
   },
   "failures": []
 }

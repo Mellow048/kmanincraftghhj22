@@ -68,6 +68,7 @@ import clock from './timing.json';
 export const timing=clock as Timing;
 const delta=(a:V,b:V):V=>[b[0]-a[0],0,b[2]-a[2]];
 
+
 export const scene1=storyScene(timing,{
  id:'scene1',title:"The Player Who Broke Our Nether Portal",shots:[
  {cue: '1.01', zone:'green', look:day,
@@ -75,14 +76,15 @@ export const scene1=storyScene(timing,{
   to: add(pt(-.31,-.62,1.29),add([1.60,1.45,3.92],[-.20,-.085,-.19])),
   target: pt(-.31,-.62,1.29), fov:62, subjects:[portal],
   note: 'The violet doorway is already lit. Ivo tips the bucket and the purple field disappears.',
-  stage: (t,{p})=>((p:number,t:number)=>close(p,t))(p,t),
+  stage: (t,{p})=>close(t/timing.cues[0].end,t),
  },
- {cue: '1.02', zone:'green', look:day,
-  from: add(pt(-.25,-.29,1.11),[-2.24,1.22,3.18]),
-  to: add(pt(-.25,-.29,1.11),add([-2.24,1.22,3.18],[-.20,-.085,-.19])),
-  target: pt(-.25,-.29,1.11), fov:61, subjects:[ivo],
-  note: 'Reverse to the watching player as Ivo’s water hits the base and the frame goes dark.',
-  stage: (t,{p})=>((p:number,t:number)=><>{close(p,t*.9)}{actor({id:'narrator',p:[.64,0,.11],time:t,face:'wow',yaw:-1.03,look:[-.45,1.19,-.39],hand:[.20,1.03,-.15]})}</>)(p,t),
+ {cue: '1.01', zone:'green', look:day,
+  cut: 0.73,
+  from: add(pt(-.68,-.34,.96),[1.82,1.06,3.11]),
+  to: add(pt(-.55,-.40,.92),[1.61,.91,2.88]),
+  target: pt(-.68,-.34,.96), targetTo:pt(-.55,-.40,.92), fov:61, subjects:[ivo], stillReason:"camera-reveal",
+  note: 'Cut down to the bucket and hold on the empty frame once the purple field snaps out.',
+  stage: (t)=>close((t+.73)/timing.cues[0].end,t+.73),
  },
  {cue: '1.03', zone:'green', look:day,
   from: add(pt(.78,1.05,.93),[1.78,1.46,3.77]),
@@ -139,13 +141,6 @@ export const scene1=storyScene(timing,{
   target: pt(-.31,-.49,1.08), fov:60, subjects:[ivo],
   note: 'Back in the overworld, Ivo extinguishes the link so nobody else can step onto the wrecked landing.',
   stage: (t,{p})=>((p:number,t:number)=>close(p,t))(p,t),
- },
- {cue: '3.03', zone:'green', look:day,
-  from: add(pt(.26,-.51,1.03),[-2.32,1.12,3.17]),
-  to: add(pt(.55,.99,.99),add([-2.32,1.12,3.17],[-.20,-.085,-.19])),
-  target: pt(.26,-.51,1.03), targetTo:pt(.55,.99,.99), fov:59, subjects:[ivo],
-  note: 'Ivo checks the dark portal, then turns away with a load of stone rather than relighting it.',
-  stage: (t,{p})=>((p:number,t:number)=>{const w=move([.20,0,-.03],[.66,0,1.43],p,.16,.89);return <>{arch([0,0,-1.02],t,0)}{actor({id:'ivo',p:w.position,walk:w,time:t,style:'lead',face:'brave',look:[3.46,1.3,2.41],held:h=>rock(h)})}</>})(p,t),
  },
  {cue: '3.04', zone:'cliff', look:dark,
   from: add(pt(-2.08,3.60,-.77),[3.25,2.19,3.74]),

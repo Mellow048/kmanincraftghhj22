@@ -10,13 +10,11 @@
 # clip 02-gold
 [2.01] I thought Nia was paying them for loot in the middle of a fight.
 [2.02] Then she threw gold again, farther down the bridge.
-[2.03] She wasn't even looking at the piglins.
 [2.04] She was looking at a player on the far side, hiding behind one block.
 
 # clip 03-gold
 [3.01] His name was Kit. This was his first trip to the Nether.
 [3.02] He had a stone sword and leather boots. Not one piece of gold armor.
-[3.03] Nia had walked out to meet him while we ran ahead.
 [3.04] Now he couldn't get to the portal without passing the piglins.
 
 # clip 04-gold

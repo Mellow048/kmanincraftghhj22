@@ -17,6 +17,14 @@ import clock from './timing.json';
 export const timing=clock as Timing;
 const delta=(a:V,b:V):V=>[b[0]-a[0],0,b[2]-a[2]];
 
+const goldOpening=(t:number)=>{const p=t/timing.cues[0].end, release=.22, drive=accent(p,.08,release,.47), a:V=[-.29,.92,-.22], b:V=[.38,.065,.63];
+    const hand=p<.09?lerp([-.49,1.09,-.44],[-.51,1.32,-.79],smooth(p,0,.09)):
+      p<release?lerp([-.51,1.32,-.79],a,smooth(p,.09,release)):lerp(a,[-.04,.91,.02],smooth(p,release,.43));
+    return <>{actor({id:'nia',p:mN,time:t,style:'lead',yaw:.24+.35*drive,face:'brave',hand,
+      effort:.7*drive,bank:-.15*drive,look:[.03,.86,1.12],held:h=>p<release?goldAt(h,.83):null})}
+      {p>=release&&goldAt(arc(a,b,compressedImpact(p,release,.52,.70),.31),.83)}
+      {runPig([.45,0,2.68],[.38,0,.85],p,{inspect:true})}{runPig([-.44,0,3.92],[-.71,0,1.36],p,{id:'pig2',seed:2})}</>;
+  };
 export const scene1=storyScene(timing,{
  id:'scene1',title:"The Player Who Threw Gold at Everything",shots:[
  {cue: '1.01', zone:'bridge', look:nether,
@@ -24,14 +32,15 @@ export const scene1=storyScene(timing,{
   to: add(pt(-.28,-.06,.95),add([1.40,1.33,-3.92],[-.20,-.085,-.19])),
   target: pt(-.28,-.06,.95), fov:62, subjects:[nia],
   note: 'Nia snaps her arm out toward the two charging piglins. The bright ingot breaks the dark and hits the bridge.',
-  stage: (t,{p})=>{const release=.22, drive=accent(p,.08,release,.47), a:V=[-.29,.92,-.22], b:V=[.38,.065,.63];
-    const hand=p<.09?lerp([-.49,1.09,-.44],[-.51,1.32,-.79],smooth(p,0,.09)):
-      p<release?lerp([-.51,1.32,-.79],a,smooth(p,.09,release)):lerp(a,[-.04,.91,.02],smooth(p,release,.43));
-    return <>{actor({id:'nia',p:mN,time:t,style:'lead',yaw:.24+.35*drive,face:'brave',hand,
-      effort:.7*drive,bank:-.15*drive,look:[.03,.86,1.12],held:h=>p<release?goldAt(h,.83):null})}
-      {p>=release&&goldAt(arc(a,b,compressedImpact(p,release,.52,.70),.31),.83)}
-      {runPig([.45,0,2.68],[.38,0,.85],p,{inspect:true})}{runPig([-.44,0,3.92],[-.71,0,1.36],p,{id:'pig2',seed:2})}</>;
-  },
+  stage: (t)=>goldOpening(t),
+ },
+ {cue: '1.01', zone:'bridge', look:nether,
+  cut: 0.97,
+  from: add(pt(.20,.57,.40),[1.42,.91,-2.84]),
+  to: add(pt(.36,.71,.38),[1.09,.79,-2.68]),
+  target: pt(.20,.57,.40), targetTo:pt(.36,.71,.38), fov:55, subjects:[pig],
+  note: 'Cut to the ingot already in flight; the nearest piglin stops at its landing spot.',
+  stage: (t)=>goldOpening(t+.97),
  },
  {cue: '1.02', zone:'bridge', look:nether,
   from: add(pt(.38,-.37,.82),[-1.82,1.83,-3.49]),
@@ -68,13 +77,6 @@ export const scene1=storyScene(timing,{
   note: 'Nia steps toward the far side and tosses another ingot out in front of Kit.',
   stage: (t,{p})=>((p:number,t:number)=>{const w=move(mN,[-.45,0,.64],p,.03,.65);return <>{actor({id:'nia',p:w.position,walk:w,time:t,style:'lead',face:'brave',look:[-.88,1.23,4.29],hand:[-.28,.94,.64],held:h=>p<.21?goldAt(h,.91):null})}{p>.20&&drop(p,[-.28,1.02,.69],[.48,.025,2.03])}{runPig([.61,0,3.14],[.52,0,2.28],p,{id:'pigB',inspect:true})}</>})(p,t),
  },
- {cue: '2.03', zone:'bridge', look:nether,
-  from: add(pt(-.48,.42,1.26),[1.93,.76,2.91]),
-  to: add(pt(-.48,.42,1.26),add([1.93,.76,2.91],[-.20,-.085,-.19])),
-  target: pt(-.48,.42,1.26), fov:56, subjects:[nia],
-  note: 'Catch her eyes and the raised hand. She looks past the piglins to someone we can’t see yet.',
-  stage: (t,{p})=>((p:number,t:number)=>actor({id:'nia',p:[-.49,0,.49],walk:move([-.49,0,.05],[-.53,0,.66],p,.08,.72),time:t,style:'lead',face:'brave',look:[-.89,1.25,4.82]}))(p,t),
- },
  {cue: '2.04', zone:'bridge', look:nether,
   from: add(pt(-.67,4.65,.80),[2.66,1.66,2.72]),
   to: add(pt(-.67,4.65,.80),add([2.66,1.66,2.72],[-.20,-.085,-.19])),
@@ -95,13 +97,6 @@ export const scene1=storyScene(timing,{
   target: pt(-.82,4.91,.58), fov:55, subjects:[torso('kit',[0,.62,0],[.44,.74,.39])], stillReason:"camera-reveal",
   note: 'Tilt down to his plain boots and the stone sword he lowers when he hears the piglins.',
   stage: (t,{p})=>((p:number,t:number)=>remain(mK,t,{hand:lerp([-.64,.77,4.52],[-.58,.54,4.64],smooth(p,.13,.88))}))(p,t),
- },
- {cue: '3.03', zone:'bridge', look:nether,
-  from: add(pt(-.45,3.21,1.07),[1.78,1.24,3.77]),
-  to: add(pt(-.52,4.16,1.00),add([1.78,1.24,3.77],[-.20,-.085,-.19])),
-  target: pt(-.45,3.21,1.07), targetTo:pt(-.52,4.16,1.00), fov:62, subjects:[nia],
-  note: 'Nia turns back toward Kit instead of following the others toward the portal.',
-  stage: (t,{p})=>((p:number,t:number)=>{const w=move([-.44,0,1.92],[-.57,0,4.41],p,0,.96);return <>{actor({id:'nia',p:w.position,walk:w,time:t,style:'lead',look:[-.87,1.40,4.99],face:'brave'})}{remain(mK,t)}</>})(p,t),
  },
  {cue: '3.04', zone:'bridge', look:nether,
   from: add(pt(.37,2.29,.98),[2.34,1.74,3.46]),

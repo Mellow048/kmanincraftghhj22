@@ -4,7 +4,6 @@
 # clip 01-cart
 [1.01] Nobody rode the minecart Vale left at world spawn.
 [1.02] But every time we took his rails, he put them back.
-[1.03] There wasn't even a house there. Just a cart in the rain.
 [1.04] So I asked him who he thought would show up.
 
 # clip 02-cart
@@ -21,7 +20,6 @@
 
 # clip 04-cart
 [4.01] I rode past the place where we had ripped up the rails.
-[4.02] He had put a lantern there so nobody would miss the turn.
 [4.03] Then I saw him walking beside the line, in the rain, again.
 [4.04] He was pushing the last cart out because he heard I'd died.
 
