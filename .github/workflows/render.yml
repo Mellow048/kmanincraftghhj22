@@ -84,7 +84,8 @@ jobs:
       - name: Verify contract
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: npm run typecheck && npm run test:direction
+        run: |
+          npm run typecheck && npm run test:direction
           if [ -f "src/videos/$COMPOSITION/film.tsx" ]; then
             npm run check -- "$COMPOSITION" && npm run rehearse -- "$COMPOSITION" --pre-render
           else
