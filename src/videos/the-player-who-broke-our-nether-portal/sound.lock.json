@@ -1,0 +1,85 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-broke-our-nether-portal",
+  "mix": "public/audio/the-player-who-broke-our-nether-portal/mix.mp3",
+  "seconds": 65.8667,
+  "built_from": {
+    "timing.json": "282539f5eeb12462fdb7ce1556fdbf9104612fc5",
+    "sound.json": "ba0cc3c557d52730b0f120a66899f09fafd98719",
+    "narration.mp3": "4c93d98e0cf1778192a25b2bd5354f35ddb0ee05"
+  },
+  "mix_sha1": "109ab8dd6534186759c1df999ea6d444b3b4fbc3",
+  "music_sections": [
+    {
+      "from": "1.01",
+      "mood": "hope",
+      "at": 0.0
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 15.8,
+    "secondsWithoutMusic": 0.7,
+    "bedsUnderVoiceDb": 27.0,
+    "sfx": 20,
+    "sfxPerMinute": 18.2,
+    "sfxKinds": 12,
+    "longestGapSeconds": 4.4,
+    "longestGapAt": 47.3,
+    "sfxBuried": 2,
+    "voiceOverRestMedianDb": 15.1,
+    "voiceOverRestWorstDb": 7.1,
+    "voiceOverRestWorst": [
+      {
+        "db": 7.1,
+        "t": 59.5,
+        "cue": "5.02",
+        "sounding": [
+          "power_up"
+        ]
+      },
+      {
+        "db": 7.7,
+        "t": 44.2,
+        "cue": "4.02",
+        "sounding": []
+      },
+      {
+        "db": 8.5,
+        "t": 43.4,
+        "cue": "4.02",
+        "sounding": [
+          "fire_whoosh"
+        ]
+      },
+      {
+        "db": 9.3,
+        "t": 7.7,
+        "cue": "1.03",
+        "sounding": []
+      },
+      {
+        "db": 9.7,
+        "t": 23.3,
+        "cue": "2.04",
+        "sounding": []
+      },
+      {
+        "db": 9.7,
+        "t": 6.7,
+        "cue": "1.03",
+        "sounding": [
+          "step_stone"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.2
+  },
+  "failures": []
+}
