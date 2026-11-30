@@ -2,38 +2,50 @@
   "film": "the-player-who-threw-gold-at-everything",
   "music": {
     "track": "Topics/ServerLore/up_happy.m4a",
-    "gain": -14,
+    "gain": -11.9,
     "sections": [
       {
         "from": "1.01",
-        "mood": "hope",
-        "gain": 0,
-        "trackFrom": 2.5,
-        "why": "Introduce the strange habit."
-      },
-      {
-        "from": "2.01",
         "mood": "curious",
-        "gain": -1.35,
-        "why": "Leave space for the reveal of the hidden problem."
+        "why": "Open on the strange recurring act.",
+        "gain": 0,
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5
       },
       {
-        "from": "3.01",
+        "from": "1.ritual",
         "mood": "tense",
-        "gain": -2.1,
-        "why": "The danger is visible; effects come forward without changing songs."
+        "why": "Other players jump to the wrong conclusion.",
+        "gain": -1,
+        "track": "Topics/ServerLore/up_happy.m4a"
       },
       {
-        "from": "4.01",
+        "from": "2.tag",
+        "mood": "sad",
+        "why": "Play the real sad theme through the loss and reveal.",
+        "gain": 0,
+        "track": "Topics/ServerLore/up_sad.m4a"
+      },
+      {
+        "from": "5.02",
+        "mood": "none",
+        "why": "Leave one physical decision exposed before the team arrives.",
+        "gain": 0
+      },
+      {
+        "from": "5.owner",
         "mood": "hope",
-        "gain": -1.15,
-        "why": "The characters make a decision together."
+        "why": "Restart the happy theme on the Owner taking action.",
+        "gain": 0,
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5
       },
       {
-        "from": "5.01",
+        "from": "5.04",
         "mood": "wonder",
-        "gain": 0.1,
-        "why": "Carry the momentum into the community payoff."
+        "why": "The last image proves the fix mattered.",
+        "gain": 0.3,
+        "track": "Topics/ServerLore/up_happy.m4a"
       }
     ]
   },
@@ -62,6 +74,11 @@
       "from": "5.01",
       "to": "5.04",
       "bed": "night"
+    },
+    {
+      "from": "3.home",
+      "to": "3.reason",
+      "bed": "room"
     }
   ],
   "sfx": [
@@ -416,6 +433,48 @@
       "gain": -11,
       "why": "Picture contact at 1.64s into the cue.",
       "trim": 0.75
+    },
+    {
+      "cue": "1.ritual",
+      "sfx": "drop",
+      "gain": 1.0,
+      "why": "Every trip, she left gold before she even saw a piglin."
+    },
+    {
+      "cue": "2.tag",
+      "sfx": "place",
+      "gain": 1.0,
+      "why": "Alex put up a sign calling Nia the server\u2019s worst trader."
+    },
+    {
+      "cue": "2.cost",
+      "sfx": "creak",
+      "gain": 1.0,
+      "why": "Then he emptied her emergency chest to prove a point."
+    },
+    {
+      "cue": "3.home",
+      "sfx": "step_wood",
+      "gain": 1.0,
+      "why": "At home, Kit was learning to play with one hand."
+    },
+    {
+      "cue": "3.photo",
+      "sfx": "stamp",
+      "gain": 1.0,
+      "why": "Nia taped his jump key beside the arrows."
+    },
+    {
+      "cue": "3.reason",
+      "sfx": "rustle",
+      "gain": 1.0,
+      "why": "She could fight. He needed time to move."
+    },
+    {
+      "cue": "5.owner",
+      "sfx": "pop",
+      "gain": 1.0,
+      "why": "The owner saw the empty chest and sent everyone for stone."
     }
   ]
 }

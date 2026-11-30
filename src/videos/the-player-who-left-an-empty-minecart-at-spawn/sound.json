@@ -2,38 +2,50 @@
   "film": "the-player-who-left-an-empty-minecart-at-spawn",
   "music": {
     "track": "Topics/ServerLore/up_happy.m4a",
-    "gain": -14,
+    "gain": -11.9,
     "sections": [
       {
         "from": "1.01",
-        "mood": "hope",
-        "gain": 0,
-        "trackFrom": 2.5,
-        "why": "Introduce the strange habit."
-      },
-      {
-        "from": "2.01",
         "mood": "curious",
-        "gain": -1.35,
-        "why": "Leave space for the reveal of the hidden problem."
+        "why": "Open on the strange recurring act.",
+        "gain": 0,
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5
       },
       {
-        "from": "3.01",
+        "from": "1.loop",
         "mood": "tense",
-        "gain": -2.1,
-        "why": "The danger is visible; effects come forward without changing songs."
+        "why": "Other players jump to the wrong conclusion.",
+        "gain": -1,
+        "track": "Topics/ServerLore/up_happy.m4a"
       },
       {
-        "from": "4.01",
+        "from": "2.tag",
+        "mood": "sad",
+        "why": "Play the real sad theme through the loss and reveal.",
+        "gain": 0,
+        "track": "Topics/ServerLore/up_sad.m4a"
+      },
+      {
+        "from": "4.reason",
+        "mood": "none",
+        "why": "Leave one physical decision exposed before the team arrives.",
+        "gain": 0
+      },
+      {
+        "from": "4.owner",
         "mood": "hope",
-        "gain": -1.15,
-        "why": "The characters make a decision together."
+        "why": "Restart the happy theme on the Owner taking action.",
+        "gain": 0,
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "trackFrom": 2.5
       },
       {
-        "from": "5.01",
+        "from": "5.04",
         "mood": "wonder",
-        "gain": 0.1,
-        "why": "Carry the momentum into the community payoff."
+        "why": "The last image proves the fix mattered.",
+        "gain": 0.3,
+        "track": "Topics/ServerLore/up_happy.m4a"
       }
     ]
   },
@@ -62,6 +74,11 @@
       "from": "5.01",
       "to": "5.04",
       "bed": "village"
+    },
+    {
+      "from": "4.home",
+      "to": "4.reason",
+      "bed": "room"
     }
   ],
   "sfx": [
@@ -408,6 +425,54 @@
       "gain": -13,
       "why": "Picture contact at 2.68s into the cue.",
       "trim": 0.75
+    },
+    {
+      "cue": "1.loop",
+      "sfx": "swish",
+      "gain": 1.0,
+      "why": "Then somebody sent the owner a photo of Vale\u2019s desk."
+    },
+    {
+      "cue": "2.tag",
+      "sfx": "clank",
+      "gain": 1.0,
+      "why": "They named an empty cart VALE\u2019S ONLY FRIEND."
+    },
+    {
+      "cue": "2.cost",
+      "sfx": "break",
+      "gain": 1.0,
+      "why": "That night, someone pushed his cart into a cactus."
+    },
+    {
+      "cue": "4.home",
+      "sfx": "step_wood",
+      "gain": 1.0,
+      "why": "At home, Vale kept two chairs at his desk."
+    },
+    {
+      "cue": "4.photo",
+      "sfx": "rustle",
+      "gain": 1.0,
+      "why": "His little brother used to sit in the second one."
+    },
+    {
+      "cue": "4.reason",
+      "sfx": "power_down",
+      "gain": 1.0,
+      "why": "The first time they played, his brother spawned alone and quit."
+    },
+    {
+      "cue": "4.owner",
+      "sfx": "pop",
+      "gain": 1.0,
+      "why": "The owner saw the spare chair and called the builders."
+    },
+    {
+      "cue": "5.visit",
+      "sfx": "place",
+      "gain": 1.0,
+      "why": "Vale set a second cart down. His brother took it."
     }
   ]
 }
