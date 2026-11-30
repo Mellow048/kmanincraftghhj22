@@ -23,3 +23,16 @@ The second pass removes two repeated or expository beats per film and trims meas
 | Nether Portal | 65.87 s | 54.37 s | Cut from the bucket hitting the portal to Ivo carrying stone, and get to the lava-ledged arrival earlier. |
 
 These edits target retention; published viewer data is needed to measure the result.
+
+## Post-hook blocking pass
+
+The four opening shot sequences, recorded narration, and cue clocks are carried forward. This pass targets the issue that follows the hook: a shot needs to change what the characters can see or do. Take the cue from Milo's sealed-lid payoff: the reveal changes the situation, not just the camera angle.
+
+| Film | First changed cue | Playback checkpoints (cue IDs) |
+| --- | --- | --- |
+| Boats | `3.01` | Arrow strikes the mooring (`3.01`); the dock hides the farmer (`4.03`); the paddle breaks (`4.04`); the protection and pickup play as one rescue (`5.03`–`5.04`); the same bed is no longer empty (`6.01`). |
+| Minecart | `3.01` | Creeper destroys the bed; empty-handed respawn (`3.01`–`3.02`); the two pass on opposite routes (`4.03`–`4.04`); rails click into place, the narrator sets down a spare, and a newcomer takes the outbound cart (`5.02`–`5.04`). |
+| Gold | `2.04` | Kit ducks behind cover; the boots land short, and the two ingots redirect different piglins (`4.01`–`5.01`); Kit scoops the boots while moving, then gives his own pair to the next newcomer (`5.02`–`5.04`). |
+| Nether Portal | `2.03` | Ivo places the ledge block from below (`2.04`); the fireball breaks it and the narrator catches Ivo (`4.02`–`4.03`); supports go in one at a time before a newcomer runs across the same drop (`4.04`–`5.04`). |
+
+Foley marks were rebuilt around the authored hits, steps, and placements. Rendered frame samples were used to check silhouettes, prop visibility, and framing; they are not full-speed playback or a listening pass. Review the revised timelines in Studio before approving another full-resolution render. Keep the rejected MP4s out of any new handoff.

@@ -5,10 +5,10 @@
   "seconds": 54.7,
   "built_from": {
     "timing.json": "d119d47c8bd6c8f1835bf8d2aac0277e9d7fb8eb",
-    "sound.json": "bd352dff20ae6f8635da28d9ff61ad09fbfb0459",
+    "sound.json": "5123d85f36839fff26096cf339a3a7845c783e6b",
     "narration.mp3": "45f3e44eaa804f39451858ab5a5a28f24b4fce2f"
   },
-  "mix_sha1": "cd3f9358f9e47cf0ca1ed29ff05a3236353f24b2",
+  "mix_sha1": "3f798aac1eb4a784408a12040bfc7761cc82373a",
   "music_sections": [
     {
       "from": "1.01",
@@ -45,13 +45,13 @@
     "musicUnderVoiceDb": 15.4,
     "secondsWithoutMusic": 0.6,
     "bedsUnderVoiceDb": 26.3,
-    "sfx": 59,
-    "sfxPerMinute": 64.7,
-    "sfxKinds": 13,
-    "longestGapSeconds": 2.6,
-    "longestGapAt": 3.6,
+    "sfx": 57,
+    "sfxPerMinute": 62.5,
+    "sfxKinds": 12,
+    "longestGapSeconds": 2.7,
+    "longestGapAt": 32.3,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 13.1,
+    "voiceOverRestMedianDb": 13.3,
     "voiceOverRestWorstDb": 5.5,
     "voiceOverRestWorst": [
       {
@@ -63,19 +63,18 @@
         ]
       },
       {
-        "db": 5.7,
-        "t": 19.9,
+        "db": 6.4,
+        "t": 19.7,
         "cue": "3.01",
         "sounding": [
           "splash"
         ]
       },
       {
-        "db": 6.8,
-        "t": 45.6,
-        "cue": "5.04",
+        "db": 7.1,
+        "t": 38.2,
+        "cue": "5.01",
         "sounding": [
-          "creak",
           "splash"
         ]
       },
@@ -88,26 +87,27 @@
         ]
       },
       {
-        "db": 7.6,
-        "t": 38.2,
-        "cue": "5.01",
+        "db": 8.0,
+        "t": 13.9,
+        "cue": "2.02",
         "sounding": [
-          "splash"
+          "splash",
+          "thud"
         ]
       },
       {
-        "db": 7.9,
-        "t": 21.6,
-        "cue": "3.01",
+        "db": 8.2,
+        "t": 35.0,
+        "cue": "4.04",
         "sounding": [
-          "debris",
-          "hit"
+          "break",
+          "splash"
         ]
       }
     ],
     "lufs": -14.7,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.7
+    "limiterMaxDb": 0.1
   },
   "failures": []
 }

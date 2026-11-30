@@ -187,27 +187,19 @@
     },
     {
       "cue": "2.04",
-      "p": 0.14,
+      "p": 0.134,
       "sfx": "step_stone",
       "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
+      "why": "Picture contact at 0.42s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "2.04",
-      "p": 0.38,
+      "p": 0.4532,
       "sfx": "rustle",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "2.04",
-      "p": 0.71,
-      "sfx": "step_stone",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
+      "gain": -11,
+      "why": "Picture contact at 1.42s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "3.01",
@@ -283,187 +275,139 @@
     },
     {
       "cue": "4.01",
-      "p": 0.14,
-      "sfx": "step_stone",
-      "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
-    },
-    {
-      "cue": "4.01",
-      "p": 0.38,
-      "sfx": "drop",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "4.01",
-      "p": 0.71,
-      "sfx": "step_stone",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
-    },
-    {
-      "cue": "4.02",
-      "p": 0.14,
-      "sfx": "clank",
-      "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
-    },
-    {
-      "cue": "4.02",
-      "p": 0.38,
-      "sfx": "clank",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "4.02",
-      "p": 0.71,
-      "sfx": "clank",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
-    },
-    {
-      "cue": "4.03",
-      "p": 0.14,
-      "sfx": "step_stone",
-      "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
-    },
-    {
-      "cue": "4.03",
-      "p": 0.38,
-      "sfx": "step_stone",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "4.03",
-      "p": 0.71,
-      "sfx": "step_stone",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
-    },
-    {
-      "cue": "4.04",
-      "p": 0.36,
+      "p": 0.2806,
       "sfx": "swish",
-      "gain": -8.5,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "gain": -10,
+      "why": "Picture contact at 0.87s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "4.01",
+      "p": 0.4258,
+      "sfx": "clank",
+      "gain": -9,
+      "why": "Picture contact at 1.32s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "4.01",
+      "p": 0.4645,
+      "sfx": "clank",
+      "gain": -13,
+      "why": "Picture contact at 1.44s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "4.02",
+      "p": 0.3643,
+      "sfx": "clank",
+      "gain": -9,
+      "why": "Picture contact at 1.36s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "4.02",
+      "p": 0.5196,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Picture contact at 1.94s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "4.03",
+      "p": 0.1976,
+      "sfx": "step_stone",
+      "gain": -10,
+      "why": "Picture contact at 0.54s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "4.03",
+      "p": 0.4134,
+      "sfx": "swish",
+      "gain": -12,
+      "why": "Picture contact at 1.13s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "4.04",
-      "p": 0.78,
+      "p": 0.5189,
+      "sfx": "clank",
+      "gain": -9,
+      "why": "Picture contact at 1.28s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "5.01",
+      "p": 0.1404,
+      "sfx": "step_stone",
+      "gain": -11,
+      "why": "Picture contact at 0.44s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "5.01",
+      "p": 0.4085,
+      "sfx": "clank",
+      "gain": -9,
+      "why": "Picture contact at 1.28s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "5.02",
+      "p": 0.1269,
+      "sfx": "step_stone",
+      "gain": -10,
+      "why": "Picture contact at 0.33s into the cue.",
+      "trim": 0.75
+    },
+    {
+      "cue": "5.02",
+      "p": 0.4038,
       "sfx": "clank",
       "gain": -10,
-      "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
-    },
-    {
-      "cue": "5.01",
-      "p": 0.14,
-      "sfx": "clank",
-      "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
-    },
-    {
-      "cue": "5.01",
-      "p": 0.38,
-      "sfx": "clank",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "5.01",
-      "p": 0.71,
-      "sfx": "clank",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
+      "why": "Picture contact at 1.05s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "5.02",
-      "p": 0.14,
+      "p": 0.6654,
       "sfx": "step_stone",
       "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
-    },
-    {
-      "cue": "5.02",
-      "p": 0.38,
-      "sfx": "step_stone",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "5.02",
-      "p": 0.71,
-      "sfx": "step_stone",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
+      "why": "Picture contact at 1.73s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "5.03",
-      "p": 0.14,
+      "p": 0.2825,
       "sfx": "place",
-      "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
+      "gain": -9,
+      "why": "Picture contact at 0.97s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "5.03",
-      "p": 0.38,
-      "sfx": "place",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "5.03",
-      "p": 0.71,
-      "sfx": "place",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
+      "p": 0.4165,
+      "sfx": "clank",
+      "gain": -10,
+      "why": "Picture contact at 1.43s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "5.04",
-      "p": 0.14,
+      "p": 0.1175,
       "sfx": "step_stone",
       "gain": -11,
-      "trim": 1.2,
-      "why": "First movement or surface contact before the featured action."
+      "why": "Picture contact at 0.38s into the cue.",
+      "trim": 0.75
     },
     {
       "cue": "5.04",
-      "p": 0.38,
+      "p": 0.5072,
       "sfx": "chime",
-      "gain": -9.6,
-      "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
-    },
-    {
-      "cue": "5.04",
-      "p": 0.71,
-      "sfx": "step_stone",
-      "gain": -12.3,
-      "trim": 1.35,
-      "why": "Follow-through or landing after the featured action."
+      "gain": -11,
+      "why": "Picture contact at 1.64s into the cue.",
+      "trim": 0.75
     }
   ]
 }

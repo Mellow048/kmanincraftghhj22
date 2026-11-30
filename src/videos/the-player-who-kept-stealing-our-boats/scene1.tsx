@@ -1,4 +1,4 @@
-import {Bed, Block, Vox, actionBeat, type StoryShot} from '../../engine';
+import {Bed, Block, Torch, Vox, actionBeat, traverse, type StoryShot} from '../../engine';
 import {Pillager, Villager} from '../../../Topics/InThisTown';
 import {actor, add, bearing, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 
@@ -18,10 +18,10 @@ function Paddle({p,yaw=0,tilt=-.42}:{p:V;yaw?:number;tilt?:number}){return <grou
  <Vox kind="planks" position={[0,-.77,0]} size={[.25,.39,.085]} tint="#bf7e47" />
 </group>}
 function Shield({p}:{p:V}){return <group position={p}><Vox kind="planks" size={[.56,.79,.095]} tint="#b47c52"/><Block position={[0,.34,.057]} size={[.55,.09,.03]} color="#bfc0bd"/><Block position={[0,-.34,.056]} size={[.55,.09,.03]} color="#bfc0bd"/><Block position={[0,0,.068]} size={[.16,.15,.048]} color="#d0c8a8"/></group>}
-function skiff(p:V,yaw:number,t:number,o:{id?:string;crouch?:number;sela?:boolean;viewer?:boolean;farmer?:boolean;helper?:string;row?:boolean;pair?:boolean;fall?:number;duck?:number;arrival?:number}={}){
+function skiff(p:V,yaw:number,t:number,o:{id?:string;crouch?:number;sela?:boolean;viewer?:boolean;farmer?:boolean;rescue?:boolean;helper?:string;row?:boolean;strain?:number;pair?:boolean;fall?:number;duck?:number;arrival?:number}={}){
  const stroke=o.row?Math.sin(t*6.4):0, reach=o.row?Math.cos(t*6.4):0;
  const thrust=o.row?1:0, landing=o.fall??0;
- const roll=.075*stroke+.027*Math.sin(t*2.6)-.11*landing;
+ const roll=.075*stroke+.027*Math.sin(t*2.6)-.11*landing+.12*(o.strain??0);
  const rowHand=(s:number):V=>[s*(.58+.10*reach),.86+.16*stroke,.27+.36*reach];
  const paddle=(s:number)=>(h:V)=><Paddle p={h} yaw={.60*reach} tilt={s*(-.94+.43*stroke)}/>;
  return <group key={o.id??'boat'} position={add(p,[0,.024*Math.sin(t*3.5)+.022*thrust*reach-.085*landing,0])} userData={{movingPlatform:true}} rotation={[.044*reach,yaw,roll]}>
@@ -38,11 +38,11 @@ function skiff(p:V,yaw:number,t:number,o:{id?:string;crouch?:number;sela?:boolea
     effort:o.row&&(!o.sela||o.pair)?.33+.50*reach:0,recoil:landing,bank:-roll*.83,
     hand:o.row&&(!o.sela||o.pair)?add(rowHand(1),[0,0,-.55]):undefined,held:o.row&&(!o.sela||o.pair)?paddle(1):undefined})}
   {o.sela&&actor({id:'rower',p:[0,.15,.33],sit:1,style:'lead',time:t,face:'brave',
-    hand:rowHand(1),other:rowHand(-1),effort:thrust*(.34+.54*reach),recoil:landing,bank:-roll*.7,held:paddle(1)})}
+    hand:rowHand(1),other:rowHand(-1),effort:thrust*(.34+.54*reach),recoil:landing+(o.strain??0),bank:-roll*.7,held:paddle(1)})}
   {o.helper&&actor({id:'helper-row',p:[0,.15,.33],sit:1,style:o.helper,time:t,face:'brave',
     hand:rowHand(1),other:rowHand(-1),effort:thrust*(.34+.54*reach),bank:-roll*.7,held:paddle(1)})}
   {o.farmer&&<Villager position={[o.viewer?.32:0,.20,-.36]} scale={.75} sit hat="straw" rotationY={o.viewer?-.57:0} turn={-.3+.26*Math.sin(t*2.1)} tilt={-roll} lean={landing*.23}/>}
-  {o.arrival!==undefined&&!o.farmer&&<Villager position={add(lerp([.39,.59,-1.25],[.32,.20,-.36],o.arrival),[0,jump(o.arrival,.18),0])}
+  {o.arrival!==undefined&&!o.farmer&&<Villager position={add(lerp(o.rescue?[.06,.29,.73]:[.39,.59,-1.25],[.32,.20,-.36],o.arrival),[0,jump(o.arrival,.18),0])}
     rotationY={.36-.93*o.arrival} scale={.75} sit={smooth(o.arrival,.14,.97)} hat="straw" lean={jump(o.arrival,.40)} turn={-.38*o.arrival}/>}
   {o.row&&[-1,1].flatMap(s=>[0,1,2].map(i=>{const age=(t*1.02+i/3+(s+1)*.09)%1;
     return <Block key={`wake${s}:${i}`} position={[s*(.60+.81*age),.005,-.31-1.84*age]}
@@ -63,6 +63,20 @@ import clock from './timing.json';
 export const timing=clock as Timing;
 const delta=(a:V,b:V):V=>[b[0]-a[0],0,b[2]-a[2]];
 
+const arrowMark:V=[.70,.22,4.60];
+const shaftAt=(origin:V,tip:V,u:number)=>{
+ const axis=Math.atan2(tip[0]-origin[0],tip[2]-origin[2]);
+ return <group position={lerp(origin,tip,u)} rotation={[.17,axis,0]}>
+  <Block size={[.043,.042,.65]} color="#99754c"/>
+  <Block position={[0,0,-.31]} size={[.14,.11,.14]} color="#e8dcc1"/>
+  <Block position={[0,0,.31]} size={[.082,.073,.09]} color="#9aadb2"/>
+ </group>;
+};
+const escapeAt=(t:number)=>{
+ const hull=traverse([.44,-.32,2.67],[.24,-.32,.30],t,-.12,2.86).position;
+ const hit=actionBeat(t,1.85,{strike:.14,recover:.26});
+ return skiff(hull,Math.PI-.07+hit.contact*.28,t,{viewer:true,sela:true,farmer:true,row:true,duck:.82*hit.contact});
+};
 export const scene1=storyScene(timing,{
  id:'scene1',title:"The Player Who Kept Stealing Our Boats",shots:[
  {cue:'1.01',zone:'river',look:dark,
@@ -130,25 +144,44 @@ export const scene1=storyScene(timing,{
   stage: (t,{p})=>((p:number,_t:number)=>raiders([0,.012,7.95],p))(p,t),
  },
  {cue: '3.01', zone:'river', look:dark,
-  from: add(pt(.44,2.45,.56),[-1.55,2.24,3.58]),
-  to: add(pt(.28,1.49,.59),add([-1.55,2.24,3.58],[-.20,-.085,-.19])),
-  target: pt(.44,2.45,.56), targetTo:pt(.28,1.49,.59), fov:66, subjects:[sitting],
-  note: 'The crew pulls hard away from the dock; on the far edge of frame an arrow buries itself in wood.',
-  stage: (t,{p})=>((p:number,t:number)=>{const b=path(p,[.44,-.32,2.67],[.24,-.32,.94]);return <>{skiff(b,Math.PI-.10+accent(p,.18,.55,.86)*.27,t,{viewer:true,sela:true,farmer:true,row:true,duck:accent(p,.31,.53,.81)*.76})}{arrow(p,pt(0,8.7,1.64),pt(.65,4.59,.11))}{p>.61&&flecks(pt(.65,4.59,.11),(p-.61)/.39,'#c79964')}</>})(p,t),
+  from: [-1.22,2.30,5.71],
+  to: [-1.72,1.89,4.76],
+  target: [.36,.61,2.42], targetTo:[.30,.59,1.32],fov:64, subjects:[sitting],
+  note: 'Chase the loaded skiff out of the dock instead of holding on the starting position.',
+  stage: t=>escapeAt(t),
+ },
+ {cue: '3.01', zone:'river', look:dark,
+  cut: 1.52,
+  from:[-1.12,1.55,2.75],
+  to:[-.88,1.28,2.91],
+  target:[.62,.33,4.57],fov:55,subjects:[prop('struck-post',[0,0,0],[.16,.33,.16])],stillReason:"camera-reveal",
+  note:'Reverse tight onto the dock post: the shot hits the oak and shakes chips free as the boat gets away.',
+  stage:(t)=>{const hit=actionBeat(t,.33,{strike:.19,recover:.25});const q=hit.drive;return <>
+    {escapeAt(t+1.52)}<group key="struck-post" position={arrowMark}/>
+    <Vox kind="log" position={[.70,.23,4.81]} size={[.22,.43,.20]}/>
+    <Torch position={[.70,.48,4.81]} light={2.4}/>
+    {t>=.14&&shaftAt([.82,1.22,7.75],[.69,.29,4.60],q)}
+    {t>.30&&t<.78&&flecks(arrowMark,smooth(t,.30,.76),'#dca463')}
+  </>;},
  },
  {cue: '3.03', zone:'river', look:dusk,
-  from: add(pt(.11,-2.71,.40),[3.32,2.61,4.18]),
-  to: add(pt(.12,-3.73,.40),add([3.32,2.61,4.18],[-.20,-.085,-.19])),
-  target: pt(.11,-2.71,.40), targetTo:pt(.12,-3.73,.40), fov:62, subjects:[boat],
-  note: 'High over the bend, occupied boat in front and three missing hulls moored across the river.',
-  stage: (t,{p})=>((p:number,t:number)=><>{boats(3,-4.59,t)}{skiff(path(p,[.01,-.32,-2.21],[.07,-.32,-3.81]),Math.PI,t,{viewer:true,sela:true,farmer:true,row:true})}</>)(p,t),
+  from: add(pt(.11,-2.71,.40),[3.64,2.74,4.11]),
+  to: add(pt(.12,-3.73,.40),[2.24,3.46,4.14]),
+  target: pt(.11,-2.71,.40), targetTo:pt(.12,-3.73,.40), fov:63, subjects:[boat],
+  note: 'Lift over the arriving bow to make the same stolen boats visible at a hidden landing.',
+  stage: (t,{p})=>{const brake=actionBeat(t,1.56,{strike:.17,recover:.40});const b=traverse([.01,-.32,-2.21],[.07,-.32,-3.81],t,-.18,1.65).position;
+   return <>{boats(3,-4.59,t)}<Torch position={[-.91,.75,-5.31]} light={2.4}/><Torch position={[1.23,.75,-5.31]} light={2.1}/>
+    {skiff(b,Math.PI+.17*brake.contact,t,{viewer:true,sela:true,farmer:true,row:true,strain:brake.contact})}</>; },
  },
  {cue: '3.04', zone:'shelter', look:dusk,
   from: add(pt(-.70,1.49,.96),[2.82,1.39,4.02]),
-  to: add(pt(-.56,-.09,.88),add([2.82,1.39,4.02],[-.20,-.085,-.19])),
+  to: add(pt(-.56,-.09,.88),[1.87,1.29,3.91]),
   target: pt(-.70,1.49,.96), targetTo:pt(-.56,-.09,.88), fov:62, subjects:[narrator],
-  note: 'Follow from behind as he walks in from the sand and find the displaced villagers beside three beds.',
-  stage: (t,{p})=>((p:number,t:number)=><>{beds(2)}{actor({id:'narrator',p:[-.38,0,.59],walk:move([-.77,0,1.67],[-.64,0,-.04],p),time:t,face:'wow',look:[-.16,1.11,-1.67]})}</>)(p,t),
+  note: 'The narrator brakes when the rescued villagers step out between the beds to meet him.',
+  stage: (t)=>{const stop=actionBeat(t,1.01,{strike:.15,recover:.30}),w=traverse([-.77,0,1.67],[-.64,0,-.04],t,-.13,1.03);
+   const v=traverse([-.26,0,-.47],[.12,0,.35],t,1.06,1.74);
+   return <>{beds(1)}<Villager position={v.position} rotationY={v.rotationY} scale={.77} walk={v.animDistance} gaitWeight={v.gaitWeight} lookAt={[-.64,1.2,-.02]}/>
+    {actor({id:'narrator',p:w.position,walk:w,time:t,face:'wow',recoil:stop.contact,look:lerp([-.16,1.11,-1.67],[.1,1.2,.35],smooth(t,.96,1.48))})}</>; },
  },
  {cue: '4.02', zone:'shelter', look:dusk,
   from: add(pt(1.72,-1.13,.74),[1.42,2.57,2.53]),
@@ -158,18 +191,25 @@ export const scene1=storyScene(timing,{
   stage: (t,{p})=>((p:number,t:number)=><>{beds(2)}{actor({id:'sela',p:[1.12,0,-.21],style:'lead',yaw:2.81,time:t,face:'fear',crouch:smooth(p,.11,.69)*.6,look:[1.82,.60,-1.70],hand:[1.58,.62,-1.02]})}<group key="empty" position={[1.82,.49,-1.50]}/></>)(p,t),
  },
  {cue: '4.03', zone:'river', look:dark,
-  from: add(pt(-1.02,4.89,-.09),[-1.93,1.06,-2.19]),
-  to: add(pt(-1.13,4.92,.14),add([-1.93,1.06,-2.19],[-.20,-.085,-.19])),
-  target: pt(-1.02,4.89,-.09), targetTo:pt(-1.13,4.92,.14), fov:53, subjects:[farmer],
-  note: 'Low from the river: the straw hat pokes between the pier post and the waterline.',
-  stage: (t,{p})=>((p:number,_t:number)=><Villager key="farmer" position={[-1.46+.27*smooth(p),-.29,4.79+.26*smooth(p)]} scale={.71} rotationY={-2.05} hat="straw" nod={-.24} lookAt={[-1.9,.28,3.23]} />)(p,t),
+  from: [-2.83,1.07,2.68],
+  to: [-2.59,.67,2.87],
+  target: [-1.27,.32,4.84], targetTo:[-1.26,.25,4.86],fov:54,subjects:[farmer],
+  note: 'A farmer leans around the support, then ducks again when an arrow crosses behind him.',
+  stage: (t)=>{const peep=actionBeat(t,.68,{windup:.15,strike:.24,recover:.61});return <>
+    <Villager key="farmer" position={[-1.46+.17*peep.contact,-.29,4.79]} scale={.71} rotationY={-2.05} hat="straw"
+     lean={-.12-.23*peep.contact} turn={-.31*peep.contact} tilt={.21*peep.contact} nod={.32*(1-peep.contact)}/>
+    {t>.93&&t<1.18&&shaftAt([-.42,.49,6.69],[-2.35,.12,3.88],smooth(t,.93,1.18))}</>; },
  },
  {cue: '4.04', zone:'river', look:dusk,
   from: add(pt(.35,-4.12,.61),[-2.03,1.79,-4.18]),
-  to: add(pt(.35,-4.12,.61),add([-2.03,1.79,-4.18],[-.20,-.085,-.19])),
-  target: pt(.35,-4.12,.61), fov:58, subjects:[sitting],
-  note: 'From behind the stern, the oar strikes the shallow rocks and the broken end spins away from Sela.',
-  stage: (t,{p})=>((p:number,t:number)=>{const a=smooth(p,.34,.68), b=path(p,far,[.38,-.32,-3.84]);return <>{skiff(b,.15+.46*a,t,{sela:true,row:p<.48})}{p>.43&&<Paddle p={lerp([-.31,.24,-3.91],[-1.12,-.13,-3.44],a)} tilt={-.79-a*.85}/>} {p>.43&&flecks([-.53,-.12,-3.76],a,'#be8a61')}</>})(p,t),
+  to: add(pt(.35,-4.12,.61),[-2.18,1.71,-4.37]),
+  target: pt(.35,-4.12,.61),targetTo:pt(.21,-3.89,.48), fov:58, subjects:[sitting],
+  note: 'From behind Sela, the oar hits a jutting stone and the broken blade tumbles free.',
+  stage: (t,{p})=>{const hit=actionBeat(t,1.09,{strike:.11,recover:.30});const b=traverse(far,[.38,-.32,-3.84],t,-.1,1.27).position;
+   const q=smooth(t,1.09,1.52);return <>{skiff(b,.15+.52*hit.drive,t,{sela:true,row:t<1.09,strain:hit.contact})}
+   <Vox kind="stone" position={[-.46,-.30,-3.76]} size={[.56,.39,.55]}/>
+   {t>=1.09&&<Paddle p={add(lerp([-.43,.27,-3.86],[-1.20,-.15,-3.55],q),[0,jump(q,.28),0])} tilt={-.95-q*4.4}/>}
+   {t>=1.09&&t<1.68&&flecks([-.53,-.14,-3.76],smooth(t,1.09,1.68),'#dab38a')}</>; },
  },
  {cue: '5.01', zone:'river', look:dusk,
   from: add(pt(-.42,-4.63,.72),[2.27,1.61,-3.45]),
@@ -179,32 +219,42 @@ export const scene1=storyScene(timing,{
   stage: (t,{p})=>((p:number,t:number)=>{const b=path(p,[-.40,-.32,-4.51],[-.53,-.32,-2.69]);return skiff(b,0,t,{viewer:true,row:true})})(p,t),
  },
  {cue: '5.02', zone:'river', look:dusk,
-  from: add(pt(0,-3.89,.60),[3.53,2.53,-4.23]),
-  to: add(pt(0,-1.8,.65),add([3.53,2.53,-4.23],[-.20,-.085,-.19])),
-  target: pt(0,-3.89,.60), targetTo:pt(0,-1.8,.65), fov:63, subjects:[sitting],
-  note: 'The next two boats shove off together behind him.',
-  stage: (t,{p})=>((p:number,t:number)=><>{[0,1,2].map(i=>skiff(path(p,[(i-1)*1.66,-.32,-4.44],[(i-1)*1.57,-.32,-1.28+i*.42]),0,t,{id:i===1?'boat':`rescue${i}`,helper:['helper','viewer','friend'][i],row:true}))}</>)(p,t),
+  from: [3.91,4.06,-6.10],
+  to: [2.72,3.55,-5.00],
+  target:[.06,.55,-3.61],targetTo:[.05,.53,-1.60],fov:63, subjects:[sitting],
+  note: 'The narrator launches first; two volunteers turn in after him, closing into a rescue line.',
+  stage: (t)=> <>{[1,0,2].map((i,j)=>{const b=traverse([(i-1)*1.56,-.32,-4.60],[(i-1)*1.33,-.32,-.96-j*.54],t,-.32+j*.28,2.04+j*.19).position;
+   return skiff(b,(i-1)*.39*(1-smooth(t,.18,1.35)),t+j*.18,{id:i===1?'boat':`rescue${i}`,viewer:i===1,helper:i===1?undefined:i===0?'helper':'friend',row:true});})}</>,
  },
  {cue: '5.03', zone:'river', look:dusk,
-  from: add(pt(-.28,4.15,.93),[-2.5,2.63,-3.68]),
-  to: add(pt(-.28,4.15,.93),add([-2.5,2.63,-3.68],[-.20,-.085,-.19])),
-  target: pt(-.28,4.15,.93), fov:63, subjects:[torso('guard1')],
-  note: 'From behind the returning boat, two players on the landing lift their shields while the rescue boat swings below the pier.',
-  stage: (t,{p})=>((p:number,t:number)=><>{skiff(path(p,[-.5,-.32,2.91],[-1.39,-.32,4.36]),.12,t,{viewer:true,row:true})}{actor({id:'guard1',p:[-.52,.09,5.09],time:t,style:'friend',face:'brave',hand:lerp([-.77,.58,5.25],[-.76,1.21,5.61],smooth(p,.11,.49)),effort:.30*accent(p,.20,.48,.79),held:h=><Shield p={h}/>})}{actor({id:'guard2',p:[.48,.09,5.48],time:t,style:'helper',face:'brave',hand:lerp([.39,.61,5.68],[.41,1.27,5.93],smooth(p,.24,.51)),effort:.30*accent(p,.29,.54,.87),held:h=><Shield p={h}/>})}{arrow(p,pt(.6,8.1,1.97),pt(.36,6.01,1.25))}</>)(p,t),
+  from: [-3.45,2.94,1.56],
+  to: [-3.19,2.60,2.08],
+  target:[-.28,1.05,5.16], targetTo:[-.39,.80,4.89],fov:62, subjects:[torso('guard1')],
+  note: 'Behind the returning rower, two shields come up and the nearer guard takes the hit.',
+  stage: (t)=>{const impact=actionBeat(t,1.35,{strike:.13,recover:.32}), w=traverse([-.50,-.32,2.91],[-1.43,-.32,4.02],t,-.08,1.97); const up=smooth(t,.29,.60);
+   return <>{skiff(w.position,.15-.51*smooth(t,.91,1.97),t,{viewer:true,row:true})}
+    {actor({id:'guard1',p:[-.52,.09,5.09],time:t,style:'friend',yaw:.12,face:'brave',hand:lerp([-.32,.61,5.32],[-.40,1.12,5.63],up),recoil:.75*impact.contact,held:h=><><Shield p={h}/>{t>1.35&&shaftAt(add(h,[.04,.04,.75]),add(h,[.04,.04,.37]),1)}</>})}
+    {actor({id:'guard2',p:[.48,.09,5.48],time:t,style:'helper',face:'brave',hand:lerp([.39,.61,5.68],[.41,1.27,5.93],smooth(t,.45,.76)),held:h=><Shield p={h}/>})}
+    {t>1.14&&t<=1.35&&shaftAt([.1,1.68,8.10],[-.34,1.14,5.94],smooth(t,1.14,1.35))}
+    {t>1.35&&t<1.76&&flecks([-.33,1.16,5.80],smooth(t,1.35,1.76),'#e1c6a1')}
+   </>; },
  },
  {cue: '5.04', zone:'river', look:dusk,
   from: add(pt(-1.38,4.03,.55),[-2.65,1.99,-2.45]),
   to: add(pt(-1.38,4.03,.55),[-2.12,1.35,-2.07]),
   target: pt(-1.38,4.03,.55), fov:54, subjects:[sitting],
   note: 'From behind the rower, the farmer drops onto the seat where the narrator was hiding.',
-  stage: (t,{p})=>skiff([-1.43,-.32,4.02],.22,t,{viewer:true,...boarding(t,1.38),duck:.35*actionBeat(t,1.38,{strike:.14,recover:.22}).contact}),
+  stage: t=>skiff([-1.43,-.32,4.02],-.36,t,{viewer:true,rescue:true,...boarding(t,1.38),duck:.35*actionBeat(t,1.38,{strike:.14,recover:.22}).contact}),
  },
  {cue: '6.01', zone:'shelter', look:day,
-  from: add(pt(2.65,.59,.81),[1.18,1.42,4.01]),
-  to: add(pt(1.61,-.68,.78),add([1.18,1.42,4.01],[-.20,-.085,-.19])),
-  target: pt(2.65,.59,.81), targetTo:pt(1.61,-.68,.78), fov:59, subjects:[farmer],
-  note: 'Sunrise: follow from behind as the last farmer walks toward the bed that was empty.',
-  stage: (t,{p})=>((p:number,t:number)=><>{beds(2)}<Villager key="farmer" position={path(p,[2.78,0,.86],[1.63,0,-.56])} rotationY={-2.46} scale={.72} hat="straw" walk={1.76*smooth(p,.03,.92)}/>{actor({id:'sela',p:[-.79,0,-.05],time:t,style:'lead',face:'smile',look:[1.52,1.23,-.21]})}</>)(p,t),
+  from: [3.01,2.25,3.17],
+  to: [1.91,1.89,2.53],
+  target: [1.93,.88,-.45], targetTo:[1.69,.84,-1.15], fov:59, subjects:[farmer],
+  note: 'He climbs onto the bed that was empty; in the same frame Sela lowers her shoulders and steps back.',
+  stage: (t)=>{const w=traverse([2.31,0,.47],[1.81,0,-.54],t,-.07,.87), mount=actionBeat(t,1.37,{strike:.31,recover:.38});
+   const seat=lerp(w.position,[1.82,.22,-1.34],mount.drive);return <>{beds(2)}
+    <Villager key="farmer" position={add(seat,[0,jump(mount.drive,.09),0])} rotationY={-2.66*(1-mount.drive)} scale={.72} hat="straw" sit={mount.drive} walk={w.animDistance} gaitWeight={w.gaitWeight} nod={.24*mount.drive}/>
+    {actor({id:'sela',p:[.85,0,-.13],walk:traverse([.93,0,-.16],[.54,0,.03],t,1.35,1.90),time:t,style:'lead',face:'smile',look:[1.82,.94,-1.34]})}</>; },
  },
  {cue: '6.02', zone:'river', look:day,
   from: add(pt(.02,4.30,.65),[2.02,2.93,3.5]),
@@ -214,17 +264,14 @@ export const scene1=storyScene(timing,{
   stage: (t,{p})=>((p:number,t:number)=><>{boats(3,3.09,t)}{boats(3,-4.51,t)}{actor({id:'sela',p:dock,time:t,style:'lead',walk:move([.43,.09,4.91],[.02,.09,4.39],p,.07,.55),face:'smile',crouch:smooth(p,.07,.68)*.73,hand:[.32,.50,4.1]})}<Block position={[.34,.24,4.05]} size={[.04,.03,.68]} color="#b69967"/></>)(p,t),
  },
  {cue: '6.03', zone:'river', look:day,
-  from: add(pt(.24,5.08,1.19),[1.92,.81,-3.32]),
-  to: add(pt(.24,5.08,1.19),add([1.92,.81,-3.32],[-.20,-.085,-.19])),
-  target: pt(.24,5.08,1.19), fov:58, subjects:[narrator,crew],
-  note: 'Meet both faces at the dock: the narrator offers Sela a paddle instead of accusing her.',
-  stage:(t,{p})=>{const give=smooth(p,.14,.60),take=smooth(p,.60,.92);const h:V=[-.06,.96,4.84];
-    return <>{actor({id:'narrator',p:[-.58,.09,5.10],time:t,face:'smile',yaw:2.23,look:[.43,1.27,4.64],
-      effort:.23*accent(p,.14,.57,.92),hand:lerp([-.42,.69,4.97],h,give*(1-take))})}
-    {actor({id:'sela',p:[.52,.09,4.56],time:t,style:'lead',face:'smile',yaw:-2.86,crouch:.26*(1-p),
-      look:[-.54,1.24,5.00],other:p<.60?lerp([.31,.71,4.73],h,smooth(p,.32,.60)):lerp(h,[.25,.88,4.96],take)})}
-    <Paddle p={p<.60?lerp([-.42,.69,4.97],h,give):lerp(h,[.25,.88,4.96],take)} tilt={-.91+.62*take}/>{skiff(tied,Math.PI,t)}</>;
-  },
+  from: [2.16,1.91,2.02],
+  to: [1.66,1.96,2.11],
+  target:[-.02,1.08,4.90],fov:60,subjects:[narrator,crew],
+  note: 'The narrator hands his paddle to Sela; she takes it and signals which bank needs help.',
+  stage: (t)=>{const give=actionBeat(t,.83,{windup:.17,strike:.23,recover:.29});const receive=smooth(t,.83,1.44);const h:V=[-.06,.97,4.86];return <>
+   {actor({id:'narrator',p:[-.58,.09,5.10],time:t,face:'smile',yaw:2.23,look:[.43,1.27,4.64],hand:lerp([-.42,.72,4.96],h,give.contact),held:k=>t<.83?<Paddle p={k} tilt={-.86}/>:null})}
+   {actor({id:'sela',p:[.46,.09,4.60],time:t,style:'lead',face:'smile',yaw:-1.24,look:lerp([-.54,1.24,5.00],[.18,.85,-4.58],receive),hand:t<.83?lerp([.34,.71,4.82],h,smooth(t,.41,.83)):lerp(h,[.25,.94,4.91],receive),other:lerp([.73,.73,4.58],[.48,1.26,3.95],receive),held:k=>t>=.83?<Paddle p={k} tilt={-.86+.56*receive}/>:null})}
+   {skiff(tied,Math.PI,t)}</>; },
  },
  {cue: '6.04', zone:'river', look:day,
   from: add(pt(.16,3.48,.49),[-2.58,1.72,-3.84]),

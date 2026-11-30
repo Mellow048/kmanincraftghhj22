@@ -20,9 +20,9 @@ const colors:Record<string,[string,string,string,string]>={
   friend:['#729853','#322d2d','#b87d53','#344c36'], helper:['#a569af','#452b24','#eaac79','#3e3055'],
   new:['#2ca591','#5b3427','#c59067','#33434e'], guard:['#b47959','#372f36','#a96f51','#44383b'],
 };
-export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other, effort=0, bank=0, recoil=0 }: {
+export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other, effort=0, bank=0, recoil=0, airborne=false }: {
   id:string;p:V;time?:number;style?:string;walk?:Move;yaw?:number;sit?:number;crouch?:number;run?:boolean;
-  effort?:number;bank?:number;recoil?:number;
+  effort?:number;bank?:number;recoil?:number;airborne?:boolean;
   face?:'calm'|'smile'|'wow'|'fear'|'brave';look?:V;hand?:V;held?:(h:V)=>ReactNode;other?:V;
 }) {
   const [shirt,hair,skin,legs]=colors[style]??colors.viewer;
@@ -34,8 +34,8 @@ export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, s
   const stance=blendPose(crouching,seated,sit);
   const planted={...stance,bodyPitch:stance.bodyPitch-effort*.31+recoil*.27,
     bodyRoll:stance.bodyRoll+bank, bodyY:stance.bodyY-recoil*.08};
-  return <MinecraftAvatar key={id} position={at} rotationY={dir} animation={rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
-    pose={planted} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} outfit="tee" plantFeet breath={.64} weightShift={.46}
+  return <MinecraftAvatar key={id} position={at} rotationY={dir} animation={airborne?'jump':rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
+    pose={planted} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} outfit="tee" plantFeet={!airborne} breath={.64} weightShift={.46}
     handTargets={hand||other?{right:hand,left:other,weight:.97}:undefined}
     gripAttachment={held?({right})=>held(right):undefined}/>;
 }

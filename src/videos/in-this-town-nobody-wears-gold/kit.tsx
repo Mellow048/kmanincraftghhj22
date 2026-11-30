@@ -498,6 +498,8 @@ export const Piglin: React.FC<{
   rotationY?: number;
   scale?: number;
   walk?: number;
+  gaitWeight?: number;
+  inspect?: number;
   raise?: number;
   sword?: boolean;
   calm?: number;
@@ -511,6 +513,8 @@ export const Piglin: React.FC<{
   rotationY = 0,
   scale = 1,
   walk = 0,
+  gaitWeight = 1,
+  inspect,
   raise = 0,
   sword = true,
   calm = 0,
@@ -523,12 +527,11 @@ export const Piglin: React.FC<{
   const t = useFilmTime();
   const u = 1 / 16;
   const gait = walk * 4.6;
-  const swing = Math.sin(gait) * 0.68;
-  const bob = Math.abs(Math.sin(gait)) * 0.04;
+  const swing = Math.sin(gait) * 0.68 * gaitWeight;
+  const bob = Math.abs(Math.sin(gait)) * 0.04 * gaitWeight;
   const inspectArm = holdGold || holdPearl ? -1.15 : 0;
-  const armR = holdGold
-    ? inspectArm
-    : -2.5 * raise * (1 - calm) + (1 - raise * (1 - calm)) * (-swing * 0.75);
+  const baseArm = -2.5 * raise * (1-calm) + (1-raise*(1-calm))*(-swing*.75);
+  const armR = inspect !== undefined ? baseArm+(-1.15-baseArm)*inspect : holdGold ? inspectArm : baseArm;
   const armL = holdPearl ? inspectArm : swing * 0.75;
   const browTilt = 0.35 * (1 - calm);
   return (
