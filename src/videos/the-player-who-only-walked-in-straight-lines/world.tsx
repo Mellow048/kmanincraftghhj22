@@ -134,7 +134,7 @@ export const World: React.FC = () => {
           {/* RGB Mechanical Keyboard directly in front of Leo's working left hand (-X = -0.26) */}
           <Block position={[-0.24, 0.65, -0.04]} size={[0.48, 0.028, 0.18]} color="#262b36" emissive="#4d94ff" emissiveIntensity={0.35} />
           {/* Glowing green [W] key */}
-          <Block position={[-0.3, 0.675, -0.06]} size={[0.075, 0.028, 0.075]} color="#42ff7b" emissive="#42ff7b" emissiveIntensity={1.35} />
+          <Block position={[-0.3, 0.675, -0.06]} size={[0.075, 0.028, 0.075]} color="#42c86a" emissive="#42c86a" emissiveIntensity={0.2} />
           {/* Dark Mousepad across desk on +X (+0.28) */}
           <Block position={[0.28, 0.638, -0.04]} size={[0.32, 0.012, 0.22]} color="#181b22" />
           {/* Digital desk clock */}

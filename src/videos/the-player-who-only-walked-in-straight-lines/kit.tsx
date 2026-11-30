@@ -236,7 +236,7 @@ export const LeoPlayer: React.FC<
     }
     {...rest}
   >
-    {withCast ? <Block position={[0, 0.12, 0]} size={[0.28, 0.4, 0.28]} color="#eceff3" /> : null}
+    {withCast ? <Block position={[0, 0.12, 0]} size={[0.28, 0.4, 0.28]} color="#a4abb5" /> : null}
     {children}
   </ServerPlayer>
 );
