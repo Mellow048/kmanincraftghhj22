@@ -1,81 +1,86 @@
-import React, { useMemo } from "react";
-import * as THREE from "three";
+import React from "react";
 import {
   BadgePop,
-  OpeningChest,
-  ServerNameTag,
-  cam,
-  ease,
-  pop,
-  ramp,
-  storyScene,
-} from "../../../Topics/ServerLore";
-import { CitizenLead, EliteLead, StoneBillboard } from "../../../Topics/Explainer";
-import type { CitizenVariant } from "../../../Topics/Explainer";
-import {
   Block,
+  ChatToast,
+  CherryCabinMap,
   Clouds,
+  ComputerRoomMap,
   Dust,
   Glow,
   GodRay,
+  LightPool,
+  OpeningChest,
+  ServerPlayer,
   Sign,
-  SolidBox,
   Torch,
   Tree,
+  VillageStreet,
   Vox,
   Water,
   Zone,
-  blendPose,
+  cam,
   clamp01,
-  getPose,
-  kneelPose,
-  moveBetween,
-} from "../../engine";
+  storyScene,
+} from "../../../Topics/ServerLore";
+import { SolidBox, getPose, kneelPose, moveBetween } from "../../engine";
 import type { Pose, Timing, Vec3 } from "../../engine";
-import { Bubble, Hut, LampPost, Pine, Puffs } from "../../../Topics/InThisTown";
-import { MinecraftFire, MinecraftHeartBar } from "../../../Topics/Shared";
+import { Puffs } from "../../../Topics/Shared";
 import timingData from "./timing.json";
+
+/** Floating red voxel Minecraft hearts rising joyfully above characters! */
+export const FloatingHearts: React.FC<{ position: Vec3; time?: number }> = ({ position, time = 0 }) => (
+  <group position={position}>
+    {[
+      [-0.45, 0.0, 0.1, 0],
+      [0.0, 0.25, -0.1, 1.3],
+      [0.45, 0.1, 0.12, 2.5],
+    ].map(([hx, hy, hz, ph], i) => {
+      const lift = ((time * 0.9 + ph!) % 1.4) * 0.7;
+      return (
+        <group key={i} position={[hx!, hy! + lift, hz!]} scale={0.18}>
+          <Block position={[-0.4, 0.35, 0]} size={[0.7, 0.7, 0.4]} color="#ff3b5c" emissive="#d9163a" emissiveIntensity={0.75} />
+          <Block position={[0.4, 0.35, 0]} size={[0.7, 0.7, 0.4]} color="#ff3b5c" emissive="#d9163a" emissiveIntensity={0.75} />
+          <Block position={[0, -0.15, 0]} size={[1.1, 0.75, 0.4]} color="#ff3b5c" emissive="#d9163a" emissiveIntensity={0.75} />
+          <Block position={[0, -0.65, 0]} size={[0.55, 0.5, 0.4]} color="#ff3b5c" emissive="#d9163a" emissiveIntensity={0.75} />
+        </group>
+      );
+    })}
+  </group>
+);
 
 export {
   BadgePop,
   Block,
-  Bubble,
-  CitizenLead,
+  ChatToast,
+  CherryCabinMap,
   Clouds,
+  ComputerRoomMap,
   Dust,
-  EliteLead,
   Glow,
   GodRay,
-  Hut,
-  LampPost,
-  MinecraftFire,
-  MinecraftHeartBar,
+  LightPool,
   OpeningChest,
-  Pine,
   Puffs,
-  ServerNameTag,
+  ServerPlayer,
   Sign,
   SolidBox,
-  StoneBillboard,
   Torch,
   Tree,
+  VillageStreet,
   Vox,
   Water,
   Zone,
-  blendPose,
   cam,
   clamp01,
-  ease,
-  getPose,
   kneelPose,
   moveBetween,
-  pop,
-  ramp,
   storyScene,
 };
-export type { CitizenVariant, Pose, Timing, Vec3 };
+export type { Pose, Timing, Vec3 };
 
 export const timing = timingData as Timing;
+
 export const on = (base: Vec3, dx = 0, dy = 0, dz = 0): Vec3 => [base[0] + dx, base[1] + dy, base[2] + dz];
 export const subActor = (key: string) => ({ key, center: [0, 0.95, 0] as Vec3, size: [0.65, 1.9, 0.55] as Vec3, body: [0.35, 1.9] as [number, number] });
 export const subProp = (key: string, center: Vec3, size: Vec3) => ({ key, center, size });
@@ -83,413 +88,257 @@ export const subProp = (key: string, center: Vec3, size: Vec3) => ({ key, center
 export const PLACE = {
   town: [0, 0, 0] as Vec3,
   forest: [0, 0, 100] as Vec3,
-  bedroom: [0, 0, 200] as Vec3,
-  cabin: [0, 0, 300] as Vec3,
-  rails: [0, 0, 400] as Vec3,
-} as const;
+  mine: [0, 0, 200] as Vec3,
+  bedroom: [0, 0, 300] as Vec3,
+  cabin: [0, 0, 400] as Vec3,
+  rails: [0, 0, 500] as Vec3,
+};
 
-export const FRIENDS: CitizenVariant[] = ["sam", "alex", "maya", "builder", "leo"];
-export const fastClock = (t: number, mult = 2.05, offset = 0) => t * mult + offset;
+export function ease(x: number): number {
+  const t = clamp01(x);
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+export function ramp(t: number, start: number, end: number): number {
+  return clamp01((t - start) / Math.max(0.001, end - start));
+}
+export function fastClock(t: number, mult = 2.0, phase = 0): number {
+  return t * mult + phase;
+}
+export function faceTo(from: Vec3, to: Vec3): number {
+  return Math.atan2(to[0] - from[0], to[2] - from[2]);
+}
 
 function mkPose(p: Partial<Pose>): Pose {
   return { ...getPose("idle", 0), ...p };
 }
 
-/** Expressive axe-chop swing pose (unified bodyPitch, ZERO torso disconnect). */
-export function chopSwingPose(t: number): Pose {
-  const cyc = (t * 2.2) % 1;
-  const hit = Math.sin(cyc * Math.PI);
+/** Stiff frozen 90-degree turn pose (Leo stops dead still for 3 seconds to turn!). */
+export function stiffFreezePose(): Pose {
   return mkPose({
-    bodyPitch: 0.16 * hit,
     torso: [0, 0, 0],
-    head: [0.08 * hit, 0, 0],
-    armR: [-2.1 + 1.85 * hit, 0, -0.1],
-    armL: [-0.55 * hit, 0, 0.16],
-    legR: [0.18 * hit, 0, 0],
-    legL: [-0.16 * hit, 0, 0],
+    head: [0.05, 0, 0],
+    armR: [0, 0, -0.05],
+    armL: [0, 0, 0.05],
   });
 }
 
-/** Realistic seated IRL desk pose — knees bent cleanly forward ABOVE stool, right arm cradled in cast, left hand slides between W key & mouse! */
-export function irlDeskPose(handPhase: number): Pose {
-  // handPhase 0 = left hand on W key (left side), 1 = left hand reaches across to mouse (right side)
-  const reach = clamp01(handPhase);
-  return mkPose({
-    bodyY: -0.34,
-    bodyPitch: 0.12,
-    torso: [0, 0, 0],
-    head: [0.14, -0.1 + reach * 0.24, 0],
-    // Right arm immobilized gently across chest in plaster cast!
-    armR: [-0.72, 0.52, 0.35],
-    // Left arm actively slides from keyboard (left/center) to mouse (right)
-    armL: [-1.18, -0.18 - reach * 0.45, -0.05 + reach * 0.38],
-    // Seated thighs straight forward, shins bent cleanly downward (no chair clipping!)
-    legR: [-1.42, 0, -0.06],
-    kneeR: [1.42, 0, 0],
-    legL: [-1.42, 0, 0.06],
-    kneeL: [1.42, 0, 0],
-  });
-}
-
-/** Seated inside minecart waving cheerfully! */
-export function minecartRidePose(t: number): Pose {
-  const w = Math.sin(t * 7.5) * 0.35;
-  return mkPose({
-    bodyY: -0.35,
-    bodyPitch: -0.04,
-    torso: [0, 0, 0],
-    head: [-0.06, Math.sin(t * 2.4) * 0.18, 0],
-    armR: [-2.4 + w, 0, -0.22],
-    armL: [-0.85, 0, 0.18],
-    legR: [-1.35, 0, 0],
-    kneeR: [1.25, 0, 0],
-    legL: [-1.35, 0, 0],
-    kneeL: [1.25, 0, 0],
-  });
-}
-
-export function shockRecoilPose(t: number): Pose {
-  const a = Math.sin(clamp01(t * 2.6) * Math.PI * 0.5);
-  return mkPose({
-    bodyPitch: -0.2 * a,
-    bodyY: -0.06 * a,
-    torso: [0, 0, 0],
-    head: [-0.16 * a, 0, 0],
-    armR: [-1.45 * a, 0, -0.45 * a],
-    armL: [-1.45 * a, 0, 0.45 * a],
-    legR: [-0.22 * a, 0, 0],
-    kneeR: [0.3 * a, 0, 0],
-    legL: [0.16 * a, 0, 0],
-  });
-}
-
+/** Sad slumped IRL pose (unified bodyPitch, torso bolted [0,0,0]!). */
 export function sadPose(t: number): Pose {
   return mkPose({
-    bodyPitch: 0.2,
-    bodyY: -0.05,
+    bodyPitch: 0.1,
     torso: [0, 0, 0],
-    head: [0.34, Math.sin(t * 2.2) * 0.05, 0],
-    armR: [0.14, 0, -0.08],
-    armL: [0.14, 0, 0.08],
+    head: [0.22 + Math.sin(t * 2.2) * 0.04, 0, 0],
+    armR: [-0.25, 0, -0.1],
+    armL: [-0.15, 0, 0.1],
   });
 }
 
-export function openChestPose(progress: number): Pose {
-  const p = clamp01(progress);
+/** Physical two-handed wooden chest opening pose (Owner opens Leo's chest!). */
+export function openChestPose(p: number): Pose {
+  const u = ease(p);
   return mkPose({
-    bodyPitch: 0.22 * p,
-    bodyY: -0.06 * p,
+    bodyPitch: 0.24 * u,
     torso: [0, 0, 0],
-    head: [0.14 * p, 0, 0],
-    armR: [-1.35 * p, 0, -0.1 * p],
-    armL: [-1.35 * p, 0, 0.1 * p],
-    legR: [-0.2 * p, 0, 0],
-    kneeR: [0.3 * p, 0, 0],
-    legL: [-0.2 * p, 0, 0],
-    kneeL: [0.3 * p, 0, 0],
+    head: [0.2 * u, 0, 0],
+    armR: [-1.15 * u, -0.15 * u, -0.08],
+    armL: [-1.15 * u, 0.15 * u, 0.08],
   });
 }
 
-/** Leo hero actor (warm friendly face — optional heavy white plaster cast on right arm for IRL reveal!). */
-export function LeoPlayer(props: {
-  position?: Vec3;
+/** Physical two-handed signed book holding pose (Owner reads Leo's book!). */
+export function holdBookPose(t: number): Pose {
+  return mkPose({
+    bodyPitch: 0.08,
+    torso: [0, 0, 0],
+    head: [0.26 + Math.sin(t * 2.5) * 0.03, 0, 0],
+    armR: [-1.05, -0.28, -0.12],
+    armL: [-1.05, 0.28, 0.12],
+  });
+}
+
+/** Seated minecart riding pose (hands up cheering smoothly around golden curves!). */
+export function rideCartPose(t: number): Pose {
+  const wave = Math.sin(t * 7.5) * 0.18;
+  return mkPose({
+    torso: [0, 0, 0],
+    bodyY: -0.24,
+    legL: [-1.25, 0, 0],
+    legR: [-1.25, 0, 0],
+    armL: [-2.1 + wave, 0, 0.24],
+    armR: [-2.1 - wave, 0, -0.24],
+    head: [-0.08, Math.sin(t * 3) * 0.12, 0],
+  });
+}
+
+/** Bold White Plaster Arm Cast + Medical Sling worn on Leo's right arm in IRL bedroom scenes! */
+export const LeoWithCast: React.FC<{
   rotationY?: number;
-  animation?: React.ComponentProps<typeof CitizenLead>["animation"];
-  animDistance?: number;
+  face?: "neutral" | "sad" | "grin" | "wow";
   pose?: Pose;
-  face?: React.ComponentProps<typeof CitizenLead>["face"];
-  time?: number;
-  showTag?: boolean;
-  armCast?: boolean;
-  children?: React.ReactNode;
-}) {
+  tears?: number;
+  leftHandShift?: number; // 0 = keyboard (left), 1 = mouse (right)
+}> = ({ rotationY = 0, face = "sad", pose, tears = 0, leftHandShift = 0 }) => {
+  const p =
+    pose ??
+    mkPose({
+      bodyPitch: 0.1,
+      torso: [0, 0, 0],
+      head: [0.18, leftHandShift * 0.22 - 0.1, 0],
+      // Right arm immobilized across torso inside white plaster cast!
+      armR: [-0.85, -0.35, -0.15],
+      // Left arm reaches forward to keyboard (0) and shifts across to mouse (1)!
+      armL: [-1.05, -0.25 + leftHandShift * 0.65, 0.12],
+    });
   return (
-    <group position={props.position} rotation={[0, props.rotationY ?? 0, 0]}>
-      <CitizenLead
-        variant="leo"
-        nameTag={props.showTag === false ? undefined : "Leo"}
-        animation={props.animation}
-        animDistance={props.animDistance}
-        pose={props.pose}
-        face={props.face ?? "smile"}
-        time={props.time}
-      >
-        {props.armCast ? (
-          /* Heavy white plaster medical cast wrapping right forearm + blue shoulder sling! */
-          <group position={[0, -0.26, 0.06]}>
-            <Block position={[0, 0, 0]} size={[0.31, 0.56, 0.31]} color="#f4f6fa" />
-            <Block position={[0, 0.14, 0]} size={[0.32, 0.07, 0.32]} color="#dce2ec" />
-            <Block position={[0, -0.12, 0]} size={[0.32, 0.07, 0.32]} color="#dce2ec" />
-            <Block position={[0, 0.28, -0.02]} size={[0.14, 0.34, 0.12]} color="#3a7bd5" />
-          </group>
-        ) : null}
-        {props.children}
-      </CitizenLead>
+    <group rotation={[0, rotationY, 0]}>
+      <ServerPlayer role="hero" nameTag="Leo" pose={p} face={face} tears={tears} />
+      {/* Bold chunky White Plaster Arm Cast + Blue Medical Sling visibly strapped across Leo's right arm! */}
+      <group position={[-0.22, 1.06, 0.26]} rotation={[0.15, 0.2, -0.65]}>
+        <Block position={[0, 0, 0]} size={[0.28, 0.56, 0.28]} color="#f5f5f2" />
+        <Block position={[0, 0.14, 0.02]} size={[0.3, 0.1, 0.3]} color="#e3e7ee" />
+        <Block position={[0, -0.14, 0.02]} size={[0.3, 0.1, 0.3]} color="#e3e7ee" />
+        {/* Medical blue sling strap up to neck */}
+        <Block position={[0.14, 0.24, -0.08]} size={[0.12, 0.42, 0.08]} color="#3a7bd5" />
+      </group>
     </group>
   );
-}
+};
 
-/** Bully-turned-friend Rex. */
-export function RexPlayer(props: {
-  position?: Vec3;
-  rotationY?: number;
-  animation?: React.ComponentProps<typeof CitizenLead>["animation"];
-  animDistance?: number;
-  pose?: Pose;
-  face?: React.ComponentProps<typeof CitizenLead>["face"];
-  time?: number;
-  children?: React.ReactNode;
-}) {
-  return (
-    <CitizenLead
-      variant="builder"
-      nameTag="Rex"
-      position={props.position}
-      rotationY={props.rotationY}
-      animation={props.animation}
-      animDistance={props.animDistance}
-      pose={props.pose}
-      face={props.face ?? "grin"}
-      time={props.time}
-    >
-      {props.children}
-    </CitizenLead>
-  );
-}
-
-/** Kind Server Owner with golden crown. */
-export function ServerOwner(props: {
-  position?: Vec3;
-  rotationY?: number;
-  animation?: React.ComponentProps<typeof EliteLead>["animation"];
-  animDistance?: number;
-  pose?: Pose;
-  face?: React.ComponentProps<typeof EliteLead>["face"];
-  time?: number;
-  children?: React.ReactNode;
-}) {
-  return (
-    <EliteLead
-      variant="tycoon"
-      crown
-      nameTag="Owner"
-      position={props.position}
-      rotationY={props.rotationY}
-      animation={props.animation}
-      animDistance={props.animDistance}
-      pose={props.pose}
-      face={props.face ?? "smile"}
-      time={props.time}
-    >
-      {props.children}
-    </EliteLead>
-  );
-}
-
-/** Held Iron Axe for chopping straight through oak trunks. */
-export function HeldIronAxe({ scale = 1 }: { scale?: number }) {
-  return (
-    <group position={[0.02, -0.44, 0.16]} rotation={[0.4, 0, 0]} scale={scale}>
-      <Block position={[0, 0.28, 0]} size={[0.08, 0.72, 0.08]} color="#6f4725" />
-      <Block position={[0, 0.56, 0.16]} size={[0.09, 0.34, 0.26]} color="#ced6e0" />
-      <Block position={[0, 0.56, 0.28]} size={[0.07, 0.28, 0.06]} color="#f1f5f9" />
-    </group>
-  );
-}
-
-/** Held Golden Ingot for the 20-player server rally! */
-export function HeldGoldIngot({ scale = 1 }: { scale?: number }) {
-  return (
-    <group position={[0.02, -0.42, 0.15]} rotation={[0.2, 0.3, 0]} scale={scale}>
-      <Block position={[0, 0, 0]} size={[0.36, 0.14, 0.2]} color="#f5c638" emissive="#c99316" emissiveIntensity={0.35} />
-    </group>
-  );
-}
-
-/** Glowing Minecraft Lava Trench across the cobblestone path. */
-export function LavaTrench({
-  position = [0, 0, 0],
-  width = 3.8,
-  depth = 2.0,
-  t = 0,
-}: {
-  position?: Vec3;
-  width?: number;
-  depth?: number;
-  t?: number;
-}) {
-  const pulse = 0.75 + Math.sin(t * 7) * 0.22;
-  return (
-    <group position={position}>
-      {/* Dark stone rim */}
-      <Block position={[0, 0.03, -depth / 2 - 0.14]} size={[width + 0.4, 0.08, 0.28]} color="#3a3d42" />
-      <Block position={[0, 0.03, depth / 2 + 0.14]} size={[width + 0.4, 0.08, 0.28]} color="#3a3d42" />
-      {/* Glowing magma pool */}
-      <mesh position={[0, 0.02, 0]}>
-        <boxGeometry args={[width, 0.06, depth]} />
-        <meshStandardMaterial color="#ff5a14" emissive="#ff3d00" emissiveIntensity={pulse} roughness={0.25} />
-      </mesh>
-      <Block position={[-0.7, 0.06, 0.2]} size={[0.6, 0.03, 0.45]} color="#ffd84d" emissive="#ff9f1a" emissiveIntensity={0.9} />
-      <Block position={[0.8, 0.06, -0.25]} size={[0.7, 0.03, 0.4]} color="#ffd84d" emissive="#ff9f1a" emissiveIntensity={0.9} />
-      <MinecraftFire position={[-0.9, 0.08, 0]} scale={0.55} t={t} />
-      <MinecraftFire position={[0.9, 0.08, 0.1]} scale={0.55} t={t + 0.4} />
-    </group>
-  );
-}
-
-/** Crisp, huge, sunlit/warm-lit 3D Signed Book Page ("ONE ARM IN A CAST. MUST STOP TO TURN. - LEO")! */
-export function GiantBookReveal({
-  position = [0, 0, 0],
-  rotationY = 0,
+/** Detailed IRL Keyboard + Glowing Gaming Mouse on Desk Macro Prop. */
+export const KeyboardMouseMacro: React.FC<{ position: Vec3; handOnMouse?: number; scale?: number }> = ({
+  position,
+  handOnMouse = 0,
   scale = 1,
-}: {
-  position?: Vec3;
-  rotationY?: number;
-  scale?: number;
-}) {
-  const tex = useMemo(() => {
-    if (typeof document === "undefined") return null;
-    const canvas = document.createElement("canvas");
-    canvas.width = 512;
-    canvas.height = 340;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return null;
-
-    // Warm sunlit parchment double-page spread
-    ctx.fillStyle = "#f7ead0";
-    ctx.fillRect(0, 0, 512, 340);
-    // Leather spine border
-    ctx.strokeStyle = "#6b4226";
-    ctx.lineWidth = 16;
-    ctx.strokeRect(8, 8, 496, 324);
-    // Center crease
-    ctx.fillStyle = "#d8c39e";
-    ctx.fillRect(253, 16, 6, 308);
-
-    // Left page title
-    ctx.fillStyle = "#5c3418";
-    ctx.font = "900 26px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText("LEO'S NOTE", 132, 74);
-    ctx.fillStyle = "#b5422a";
-    ctx.font = "900 22px monospace";
-    ctx.fillText("SIGNED BOOK", 132, 114);
-    // Little drawn cast & W icon
-    ctx.fillStyle = "#2b3038";
-    ctx.fillRect(88, 150, 88, 72);
-    ctx.fillStyle = "#4ce87a";
-    ctx.font = "900 42px monospace";
-    ctx.fillText("W", 132, 200);
-    ctx.fillStyle = "#4a3320";
-    ctx.font = "800 18px monospace";
-    ctx.fillText("1 HAND ONLY", 132, 260);
-
-    // Right page heartfelt note
-    ctx.fillStyle = "#1b1e24";
-    ctx.font = "900 24px monospace";
-    ctx.fillText("ONE ARM IN", 380, 92);
-    ctx.fillText("A CAST.", 380, 128);
-    ctx.fillStyle = "#b52828";
-    ctx.font = "900 24px monospace";
-    ctx.fillText("MUST STOP", 380, 186);
-    ctx.fillText("TO TURN.", 380, 222);
-    ctx.fillStyle = "#3a4556";
-    ctx.font = "800 20px monospace";
-    ctx.fillText("- SORRY, LEO", 380, 276);
-
-    const t = new THREE.CanvasTexture(canvas);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.needsUpdate = true;
-    return t;
-  }, []);
-
+}) => {
+  const handX = -0.34 + clamp01(handOnMouse) * 0.72;
   return (
-    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-      <Block position={[0, 0, -0.08]} size={[2.55, 1.75, 0.14]} color="#5c3820" />
-      <mesh position={[0, 0, 0.01]}>
-        <planeGeometry args={[2.38, 1.58]} />
-        <meshBasicMaterial map={tex} color={tex ? "#ffffff" : "#f7ead0"} toneMapped={false} />
-      </mesh>
-    </group>
-  );
-}
-
-/** Chunky shiny Iron Minecart for Leo's golden powered-rail glide! */
-export function IronMinecart({
-  position = [0, 0, 0],
-  rotationY = 0,
-  scale = 1,
-  children,
-}: {
-  position?: Vec3;
-  rotationY?: number;
-  scale?: number;
-  children?: React.ReactNode;
-}) {
-  return (
-    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-      {[[-0.45, -0.36], [0.45, -0.36], [-0.45, 0.36], [0.45, 0.36]].map(([x, z], i) => (
-        <Block key={i} position={[x, 0.12, z]} size={[0.22, 0.22, 0.1]} color="#2b3038" />
+    <group position={position} scale={scale}>
+      {/* Dark oak desk surface */}
+      <Block position={[0, 0, 0]} size={[1.95, 0.1, 0.95]} color="#5e3e24" />
+      {/* RGB Mechanical Keyboard (Left) */}
+      <Block position={[-0.36, 0.09, 0.04]} size={[0.88, 0.08, 0.38]} color="#1b202b" />
+      {[-0.64, -0.48, -0.32, -0.16].map((kx, i) => (
+        <Block
+          key={i}
+          position={[kx, 0.145, 0.04]}
+          size={[0.12, 0.04, 0.24]}
+          color={i === 1 && handOnMouse < 0.5 ? "#52d1ff" : "#3a4459"}
+          emissive={i === 1 && handOnMouse < 0.5 ? "#29b6f6" : "#000000"}
+          emissiveIntensity={0.9}
+        />
       ))}
-      <Block position={[0, 0.24, 0]} size={[1.28, 0.12, 0.94]} color="#7e8896" />
-      <Block position={[0, 0.56, 0.42]} size={[1.32, 0.56, 0.1]} color="#a7b2c2" />
-      <Block position={[0, 0.56, -0.42]} size={[1.32, 0.56, 0.1]} color="#a7b2c2" />
-      <Block position={[-0.6, 0.56, 0]} size={[0.1, 0.56, 0.94]} color="#909bab" />
-      <Block position={[0.6, 0.56, 0]} size={[0.1, 0.56, 0.94]} color="#909bab" />
-      {children ? <group position={[0, 0.28, 0]}>{children}</group> : null}
+      {/* Glowing Gaming Mouse (Right) */}
+      <Block position={[0.42, 0.09, 0.06]} size={[0.26, 0.1, 0.36]} color="#1d2330" />
+      <Block
+        position={[0.42, 0.145, 0.02]}
+        size={[0.18, 0.03, 0.14]}
+        color={handOnMouse > 0.5 ? "#52ff9a" : "#38bdf8"}
+        emissive={handOnMouse > 0.5 ? "#22e574" : "#1d9be0"}
+        emissiveIntensity={0.95}
+      />
+      {/* Leo's Left Minecraft Hand sliding smoothly from W-key across to Mouse! */}
+      <group position={[handX, 0.26, 0.16]}>
+        <Block position={[0, 0, 0]} size={[0.22, 0.16, 0.34]} color="#f0c8a0" />
+        <Block position={[0, 0.02, 0.24]} size={[0.24, 0.18, 0.2]} color="#2b6cb0" />
+      </group>
     </group>
   );
-}
+};
 
-/** Glowing enchanted Diamond Chestplate + Helmet gift display! */
-export function DiamondArmorGift({ position = [0, 0, 0], spin = 0, scale = 1 }: { position?: Vec3; spin?: number; scale?: number }) {
-  return (
-    <group position={position} rotation={[0, spin, 0]} scale={scale}>
-      {/* Helmet */}
-      <Block position={[0, 0.88, 0]} size={[0.42, 0.38, 0.42]} color="#42e3f5" emissive="#18b6cc" emissiveIntensity={0.45} />
-      {/* Chestplate */}
-      <Block position={[0, 0.38, 0]} size={[0.56, 0.54, 0.3]} color="#2dd4e8" emissive="#149eb3" emissiveIntensity={0.4} />
-      <Block position={[-0.36, 0.48, 0]} size={[0.18, 0.32, 0.28]} color="#42e3f5" />
-      <Block position={[0.36, 0.48, 0]} size={[0.18, 0.32, 0.28]} color="#42e3f5" />
-    </group>
-  );
-}
+/** Glowing Redstone Lava Trench spanning the cobble road (zero Z-fighting: top at +0.02 inside cut frame!). */
+export const LavaTrench: React.FC<{ position: Vec3; width?: number; pulse?: number }> = ({
+  position,
+  width = 3.8,
+  pulse = 0,
+}) => (
+  <group position={position}>
+    {/* Dark obsidian curb framing the trench cleanly */}
+    <Block position={[0, 0.06, -0.92]} size={[width + 0.4, 0.12, 0.22]} color="#25202d" />
+    <Block position={[0, 0.06, 0.92]} size={[width + 0.4, 0.12, 0.22]} color="#25202d" />
+    {/* Molten glowing lava core */}
+    <Block
+      position={[0, 0.04, 0]}
+      size={[width, 0.08, 1.62]}
+      color="#ff5a14"
+      emissive="#ff4500"
+      emissiveIntensity={1.15 + Math.sin(pulse * 7) * 0.22}
+    />
+    <Block
+      position={[0.25, 0.085, 0.15]}
+      size={[width * 0.55, 0.02, 0.55]}
+      color="#ffd23f"
+      emissive="#ffb700"
+      emissiveIntensity={1.25}
+      castShadow={false}
+    />
+  </group>
+);
 
-/** Cozy IRL Computer Desk with glowing Minecraft Monitor, Keyboard (green W key), and Mouse (ZERO clipping!). */
-export function IrlGamingDesk({
-  position = [0, 0, 0],
-  wGlow = 1,
-  mouseGlow = 0,
-}: {
-  position?: Vec3;
-  wGlow?: number;
-  mouseGlow?: number;
-}) {
+/** Crisp Readable 3D Open Signed Book Page (`"ONE ARM IN A CAST.\nMUST STOP TO TURN."`). */
+export const OpenBookPage: React.FC<{ position: Vec3; rotationY?: number; scale?: number }> = ({
+  position,
+  rotationY = 0,
+  scale = 1,
+}) => (
+  <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+    <Block position={[0, 0, -0.05]} size={[2.25, 1.52, 0.1]} color="#542c16" />
+    <Block position={[-0.52, 0, 0.02]} size={[1.0, 1.38, 0.05]} color="#f6ebd0" />
+    <Block position={[0.52, 0, 0.02]} size={[1.0, 1.38, 0.05]} color="#f6ebd0" />
+    <Sign position={[-0.52, 0.06, 0.065]} title={"ONE ARM\nIN A CAST."} />
+    <Sign position={[0.52, 0.06, 0.065]} title={"MUST STOP\nTO TURN."} />
+  </group>
+);
+
+/** Small 3D Signed Book held cleanly in the Server Owner's hands! */
+export const HeldSignedBook: React.FC<{ position: Vec3 }> = ({ position }) => (
+  <group position={position} rotation={[0.45, 0, 0]}>
+    <Block position={[0, 0, 0]} size={[0.44, 0.32, 0.08]} color="#6b3416" />
+    <Block position={[0, 0, 0.045]} size={[0.38, 0.26, 0.03]} color="#f7eed6" />
+  </group>
+);
+
+/** Chopped Oak Tree with split log drop for `2.tree` / `2.chop`! */
+export const ChoppedOak: React.FC<{ position: Vec3; chopped?: number }> = ({ position, chopped = 0 }) => {
+  const c = clamp01(chopped);
   return (
     <group position={position}>
-      {/* Oak desktop */}
-      <Block position={[0, 0.82, 0]} size={[2.6, 0.1, 1.1]} color="#b88450" />
-      {/* Desk legs */}
-      <Block position={[-1.15, 0.4, -0.42]} size={[0.14, 0.8, 0.14]} color="#855a32" />
-      <Block position={[1.15, 0.4, -0.42]} size={[0.14, 0.8, 0.14]} color="#855a32" />
-      <Block position={[-1.15, 0.4, 0.42]} size={[0.14, 0.8, 0.14]} color="#855a32" />
-      <Block position={[1.15, 0.4, 0.42]} size={[0.14, 0.8, 0.14]} color="#855a32" />
-
-      {/* Glowing Gaming Monitor */}
-      <Block position={[0, 1.0, -0.32]} size={[0.16, 0.28, 0.14]} color="#252932" />
-      <Block position={[0, 1.46, -0.34]} size={[1.55, 0.92, 0.1]} color="#1d222b" />
-      {/* Bright Minecraft sky + grass screen glow */}
-      <Block position={[0, 1.56, -0.28]} size={[1.4, 0.48, 0.03]} color="#6dc4ff" emissive="#45a8f5" emissiveIntensity={0.75} />
-      <Block position={[0, 1.22, -0.28]} size={[1.4, 0.26, 0.03]} color="#5ea343" emissive="#3c8227" emissiveIntensity={0.55} />
-
-      {/* Mechanical Keyboard with glowing GREEN W KEY! */}
-      <Block position={[-0.24, 0.9, 0.14]} size={[0.92, 0.07, 0.36]} color="#262b35" />
-      <Block position={[-0.44, 0.96, 0.08]} size={[0.14, 0.06, 0.12]} color="#2ee86c" emissive="#1dd65b" emissiveIntensity={0.35 + wGlow * 0.95} />
-      <Block position={[-0.1, 0.94, 0.14]} size={[0.52, 0.04, 0.22]} color="#404856" />
-
-      {/* Gaming Mouse on Dark Mousepad */}
-      <Block position={[0.68, 0.88, 0.16]} size={[0.52, 0.03, 0.44]} color="#1f2530" />
-      <Block position={[0.68, 0.94, 0.16]} size={[0.2, 0.1, 0.3]} color={mouseGlow > 0.3 ? "#ffd84d" : "#dce4f0"} emissive="#ffd84d" emissiveIntensity={mouseGlow * 0.85} />
+      {/* Solid stump */}
+      <Vox kind="darkPlanks" tint="#5e3d20" position={[0, 0.35, 0]} size={[0.78, 0.7, 0.78]} />
+      {/* Upper trunk & lush canopy tipping cleanly aside when chopped! */}
+      <group position={[c * 0.7, 0.7, 0]} rotation={[0, 0, -c * 1.15]}>
+        <Vox kind="darkPlanks" tint="#6b4626" position={[0, 1.45, 0]} size={[0.76, 2.9, 0.76]} />
+        <Block position={[0, 3.25, 0]} size={[3.2, 1.4, 3.2]} color="#3a8a35" />
+        <Block position={[0, 4.15, 0]} size={[2.2, 0.9, 2.2]} color="#4aa343" />
+      </group>
     </group>
   );
-}
+};
+
+/** Shiny Detailed Minecraft Iron Minecart! */
+export const IronMinecart: React.FC<{ position: Vec3; rotationY?: number; scale?: number }> = ({
+  position,
+  rotationY = 0,
+  scale = 1,
+}) => (
+  <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+    <Block position={[0, 0.22, 0]} size={[1.18, 0.14, 1.42]} color="#5c6473" />
+    <Block position={[-0.54, 0.56, 0]} size={[0.12, 0.62, 1.42]} color="#9ba4b5" />
+    <Block position={[0.54, 0.56, 0]} size={[0.12, 0.62, 1.42]} color="#9ba4b5" />
+    <Block position={[0, 0.56, -0.66]} size={[1.18, 0.62, 0.12]} color="#8892a3" />
+    <Block position={[0, 0.56, 0.66]} size={[1.18, 0.62, 0.12]} color="#8892a3" />
+    {[-0.46, 0.46].map((wx, i) =>
+      [-0.48, 0.48].map((wz, j) => (
+        <Block key={`${i}-${j}`} position={[wx, 0.1, wz]} size={[0.12, 0.22, 0.22]} color="#2b303b" />
+      )),
+    )}
+  </group>
+);
+
+/** Glowing Diamond Armor Gift Pile tossed to Leo at Town Square (`6.gear`)! */
+export const DiamondGiftPile: React.FC<{ position: Vec3; spin?: number }> = ({ position, spin = 0 }) => (
+  <group position={position} rotation={[0, spin, 0]}>
+    <Block position={[0, 0.22, 0]} size={[0.52, 0.44, 0.34]} color="#42e3f5" emissive="#1bb9cc" emissiveIntensity={0.65} />
+    <Block position={[-0.32, 0.14, 0.22]} size={[0.3, 0.28, 0.3]} color="#6ff0ff" emissive="#25cbe0" emissiveIntensity={0.55} />
+    <Block position={[0.32, 0.18, 0.18]} size={[0.16, 0.36, 0.16]} color="#2ec7db" emissive="#159eb0" emissiveIntensity={0.65} />
+  </group>
+);

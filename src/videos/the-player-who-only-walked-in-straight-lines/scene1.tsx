@@ -1,24 +1,19 @@
 import {
   BadgePop,
-  Block,
-  Bubble,
-  CitizenLead,
-  FRIENDS,
-  HeldIronAxe,
-  LeoPlayer,
+  ChatToast,
+  ChoppedOak,
+  LavaTrench,
   PLACE,
   Puffs,
-  RexPlayer,
-  Tree,
+  ServerPlayer,
   cam,
-  chopSwingPose,
   ease,
+  faceTo,
   fastClock,
   moveBetween,
   on,
-  pop,
   ramp,
-  sadPose,
+  stiffFreezePose,
   storyScene,
   subActor,
   subProp,
@@ -26,323 +21,530 @@ import {
 } from "./kit";
 
 /**
- * Remaster 2 Scene 1 (10 cues -> 19 dynamic SMP mystery cuts):
- * Straight-line walking hook -> 3-second turn freeze -> Chat mockery -> Chopping straight through oak ->
- * Chess-rook mining -> Humble "sorry guys" -> Bullies mocking at corners!
- * Cues: 1.hook .. 2.mock
+ * Remaster 2 Scene 1 (17 cues -> 26 FAST, high-retention ServerLore cuts!):
+ * Every shot framed inside 9:16, front-facing expressive reactions, zero floor clipping!
+ * Cues: 1.hook .. 3.quit
  */
 export const scene1 = storyScene(timing, {
   id: "scene1",
-  title: "The Straight-Line Mystery",
+  title: "The Broken Robot",
   shots: [
-    // ---- 1.hook (2.37s) -> 2 cuts: Frame-0 Hero tracking walk (<=8.5m!) -> front 3/4 straight-line stride ----
+    // ---- 1.hook (2.37s) -> 2 cuts: Close phone-hook straight march -> reverse side angle! ----
     {
       cue: "1.hook",
-      ...cam.push({ on: on(PLACE.town, 0, 1.2, 0.8), dist: 8.2, to: 6.6, yaw: -22, pitch: 9, fov: 48, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.town, 0, 1.2, 2.2), dist: 7.4, to: 6.0, yaw: -22, pitch: 9, fov: 48, ease: "outExpo" }),
       zone: "town",
       look: "overworld-day",
-      hud: { banner: { text: "ONLY WALKED IN STRAIGHT LINES!", color: "#ffd84d" } },
+      hud: { banner: { text: "ONLY WALKED IN STRAIGHT LINES!", color: "#52d1ff" } },
       subjects: [subActor("leo-hook")],
-      note: "Frame-0 crisp hero stride: friendly Leo marches arrow-straight down the cobblestone SMP avenue while puzzled neighbors watch!",
+      note: "Cut 1: Frame-1 phone hook — cobalt-blue Leo marches dead straight down the SMP Village Street!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.town, 0, 0, -2.4), on(PLACE.town, 0, 0, 1.8), t, 0, 1.18);
+        const w = moveBetween(on(PLACE.town, 0, 0, -0.5), on(PLACE.town, 0, 0, 2.8), t, 0, 1.15);
         return (
           <>
             <group key="leo-hook" position={w.position}>
-              <LeoPlayer rotationY={w.rotationY} animation="walk" animDistance={w.animDistance * 1.15} face="smile" time={fastClock(t, 2.0)} />
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="neutral" time={fastClock(t, 2.1)} />
             </group>
-            <CitizenLead variant="sam" position={on(PLACE.town, -2.4, 0, 0.4)} rotationY={1.1} animation="lookAround" face="wow" time={fastClock(t, 1.9)} />
-            <CitizenLead variant="maya" position={on(PLACE.town, 2.4, 0, -0.4)} rotationY={-1.1} animation="lookAround" face="wow" time={fastClock(t, 1.9, 0.4)} />
+            <ServerPlayer role="friendA" position={on(PLACE.town, -2.5, 0, 1.8)} rotationY={1.3} animation="lookAround" face="wow" time={fastClock(t, 1.8)} />
+            <ServerPlayer role="friendB" position={on(PLACE.town, 2.5, 0, 1.0)} rotationY={-1.3} animation="lookAround" face="wow" time={fastClock(t, 1.8, 0.4)} />
           </>
         );
       },
     },
     {
       cue: "1.hook",
-      cut: 1.18,
-      ...cam.track({ from: on(PLACE.town, 0, 0, 1.8), to: on(PLACE.town, 0, 0, 4.8), sideDist: 6.6, side: 1, height: 1.45, lead: 1.0, fov: 48 }),
+      cut: 1.2,
+      ...cam.push({ on: on(PLACE.town, 0, 1.15, 4.0), dist: 7.6, to: 6.4, yaw: 24, pitch: 9, fov: 48, ease: "outExpo" }),
       zone: "town",
       look: "overworld-day",
       subjects: [subActor("leo-hook2")],
-      note: "Side tracking shot showing Leo walking dead-straight along the exact cobblestone grid line without swerving a single pixel!",
+      note: "Cut 2: Reverse side-angle push as Leo walks with eerie mechanical straightness!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.town, 0, 0, 1.8), on(PLACE.town, 0, 0, 5.2), t, 0, 1.15);
+        const w = moveBetween(on(PLACE.town, 0, 0, 2.8), on(PLACE.town, 0, 0, 4.6), t, 0, 1.1);
         return (
-          <>
-            <group key="leo-hook2" position={w.position}>
-              <LeoPlayer rotationY={w.rotationY} animation="walk" animDistance={w.animDistance * 1.15} face="smile" time={fastClock(t, 2.0)} />
-            </group>
-            <Puffs position={on(PLACE.town, 0, 0.15, 1.8 + t * 2.4)} color="#d7e4f2" count={6} size={0.14} />
-          </>
+          <group key="leo-hook2" position={w.position}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="neutral" time={fastClock(t, 2.1)} />
+          </group>
         );
       },
     },
 
-    // ---- 1.stop (2.57s) -> 2 crisp comedic cuts: DEAD STOP at crossroads (1..2..3) -> SNAP 90-degree right turn! ----
+    // ---- 1.stop (2.57s) -> 2 cuts: Dead freeze for 3 full seconds -> sharp robotic 90-deg snap turn! ----
     {
       cue: "1.stop",
-      ...cam.front({ actor: on(PLACE.town, 0, 0, 0.2), facing: 0, dist: 6.2, to: 5.2, side: -22, pitch: 8, fov: 46, ease: "outExpo" }),
+      ...cam.front({ actor: on(PLACE.town, 0, 0, 4.0), facing: 0, dist: 5.4, to: 4.3, side: -24, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "town",
       look: "overworld-day",
-      hud: { banner: { text: "FROZE 3 FULL SECONDS TO TURN!", color: "#68b5ff" } },
+      hud: { banner: { text: "FREEZE... 1... 2... 3...", color: "#ffe45e" } },
       subjects: [subActor("leo-freeze")],
-      note: "Cut 1: Leo halts dead-still at the exact intersection stone — 1... 2... 3... completely frozen before turning!",
+      note: "Cut 1: Leo halts dead still like a statue — zero movement for three awkward seconds!",
       stage: (t) => {
-        const step = moveBetween(on(PLACE.town, 0, 0, -0.8), on(PLACE.town, 0, 0, 0.2), t, 0, 0.35);
+        const w = moveBetween(on(PLACE.town, 0, 0, 3.5), on(PLACE.town, 0, 0, 4.0), t, 0, 0.35);
         return (
           <>
-            <group key="leo-freeze" position={step.position}>
-              <LeoPlayer rotationY={0} animation={step.moving ? "walk" : "idle"} animDistance={step.animDistance} face="smile" time={fastClock(t, 1.4)} />
+            <group key="leo-freeze" position={w.position}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={0} pose={w.moving ? undefined : stiffFreezePose()} animation={w.moving ? "walk" : undefined} animDistance={w.animDistance} face="uneasy" />
             </group>
-            <Bubble text="1... 2... 3..." dark position={on(PLACE.town, 0, 2.55, 0.2)} scale={0.44 * pop(t, 0.25)} />
+            <BadgePop kind="?" position={on(PLACE.town, 0, 2.25, 4.0)} t={t} />
           </>
         );
       },
     },
     {
       cue: "1.stop",
-      cut: 1.28,
-      ...cam.push({ on: on(PLACE.town, 1.3, 1.1, 0.2), dist: 8.8, to: 7.4, yaw: 10, pitch: 10, fov: 48, ease: "outExpo" }),
+      cut: 1.3,
+      ...cam.push({ on: on(PLACE.town, 0.75, 1.15, 4.0), dist: 7.4, to: 6.2, yaw: 20, pitch: 10, fov: 48, ease: "outExpo" }),
       zone: "town",
       look: "overworld-day",
-      subjects: [subActor("leo-snap")],
-      note: "Cut 2: SNAP! Leo pivots mechanically 90 degrees right and immediately resumes marching dead-straight east!",
+      subjects: [subActor("leo-turn")],
+      note: "Cut 2: SNAP! Leo pivots exactly 90 degrees right and marches off on a crisp straight line!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.town, 0.2, 0, 0.2), on(PLACE.town, 2.0, 0, 0.2), t, 0.22, 1.25);
+        const w = moveBetween(on(PLACE.town, 0, 0, 4.0), on(PLACE.town, 1.45, 0, 4.0), t, 0.35, 1.2);
+        const turn = ease(ramp(t, 0.05, 0.32)) * (Math.PI / 2);
         return (
-          <>
-            <group key="leo-snap" position={w.position}>
-              <LeoPlayer rotationY={Math.PI / 2} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance * 1.15} face="smile" time={fastClock(t, 2.0)} />
-            </group>
-            <Puffs position={on(PLACE.town, 0.2, 0.3, 0.2)} color="#ffe45e" count={8} size={0.14} />
-          </>
+          <group key="leo-turn" position={w.position}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={w.moving ? w.rotationY : turn} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="neutral" time={fastClock(t, 2.1)} />
+          </group>
         );
       },
     },
 
-    // ---- 1.chat (2.53s) -> 2 cuts: Server chat explodes with "???" & "LOL" -> confused crowd pointing! ----
+    // ---- 1.chat (2.53s) -> 2 cuts: Players pointing & laughing -> Leo lowering eyes! ----
     {
       cue: "1.chat",
-      ...cam.push({ on: on(PLACE.town, 0, 1.3, 0.4), dist: 10.6, to: 9.0, yaw: -20, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.town, 0, 1.2, 2.5), dist: 9.2, to: 7.8, yaw: -18, pitch: 9, fov: 48 }),
       zone: "town",
       look: "overworld-day",
-      hud: { banner: { text: "SERVER CHAT EXPLODED: ??? LOL", color: "#ffbe3b" } },
-      subjects: [subActor("chat-rex"), subActor("chat-sam")],
-      note: "Cut 1: Players gather along spawn square pointing and laughing as chat bursts overhead!",
+      subjects: [subActor("rex-laugh"), subActor("fA-laugh")],
+      note: "Cut 1: Server chat explodes — Rex & bystanders point laughing at Leo's stiff turns!",
       stage: (t) => (
         <>
-          <group key="chat-rex" position={on(PLACE.town, -1.25, Math.abs(Math.sin(t * 7)) * 0.14, 0.4)}>
-            <RexPlayer rotationY={0.4} animation="laugh" face="laugh" time={fastClock(t, 2.3)} />
+          <group key="rex-laugh" position={on(PLACE.town, -1.0, Math.abs(Math.sin(t * 7)) * 0.12, 2.5)}>
+            <ServerPlayer role="bully" nameTag="Rex" rotationY={0.35} animation="laugh" face="laugh" time={fastClock(t, 2.4)} />
           </group>
-          <group key="chat-sam" position={on(PLACE.town, 1.25, Math.abs(Math.sin(t * 7 + 1)) * 0.12, 0.4)}>
-            <CitizenLead variant="sam" rotationY={-0.4} animation="point" face="grin" time={fastClock(t, 2.2, 0.3)} />
+          <group key="fA-laugh" position={on(PLACE.town, 1.0, Math.abs(Math.sin(t * 7 + 1)) * 0.12, 2.5)}>
+            <ServerPlayer role="friendA" rotationY={-0.35} animation="point" face="laugh" time={fastClock(t, 2.3, 0.3)} />
           </group>
-          <Bubble text="LOL ???" dark position={on(PLACE.town, -1.25, 2.52, 0.4)} scale={0.44 * pop(t, 0.08)} />
-          <Bubble text="WHO PLAYS LIKE THIS?" dark position={on(PLACE.town, 1.25, 2.52, 0.4)} scale={0.42 * pop(t, 0.35)} />
+          <ChatToast position={on(PLACE.town, 0, 2.55, 2.5)} sender="Rex" text="LOL ??? BROKEN BOT?" />
         </>
       ),
     },
     {
       cue: "1.chat",
-      cut: 1.26,
-      ...cam.front({ actor: on(PLACE.town, 0, 0, 1.6), facing: 0.14, dist: 6.2, to: 5.2, side: 20, pitch: 8, fov: 46, ease: "outExpo" }),
+      cut: 1.3,
+      ...cam.front({ actor: on(PLACE.town, 0, 0, 3.6), facing: 0, dist: 5.2, to: 4.2, side: 26, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "town",
       look: "overworld-day",
-      subjects: [subActor("leo-quiet")],
-      note: "Cut 2: Quiet empathetic close-up on Leo walking past with a gentle uneasy look while chat mocks him!",
-      stage: (t) => {
-        const w = moveBetween(on(PLACE.town, 0, 0, 0.8), on(PLACE.town, 0, 0, 2.1), t, 0, 1.15);
-        return (
-          <group key="leo-quiet" position={w.position}>
-            <LeoPlayer rotationY={w.rotationY} animation="walk" animDistance={w.animDistance * 1.1} face="uneasy" time={fastClock(t, 1.9)} />
+      subjects: [subActor("leo-chat-sad")],
+      note: "Cut 2: Quiet close-up on Leo lowering his eyes as laughs flood server chat!",
+      stage: (t) => (
+        <>
+          <group key="leo-chat-sad" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 3)) * 0.03, 3.6)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0.1} animation="cower" face="sad" time={fastClock(t, 1.8)} />
           </group>
-        );
-      },
+          <BadgePop kind="?" position={on(PLACE.town, 0, 2.35, 3.6)} t={t} />
+        </>
+      ),
     },
 
-    // ---- 1.bot (2.00s) -> Rex pointing smugly shouting "BROKEN ROBOT!" ----
+    // ---- 1.bot (2.00s) -> 2 cuts: Rex stomping up taunting "BROKEN ROBOT" -> Leo walking silently away! ----
     {
       cue: "1.bot",
-      ...cam.front({ actor: on(PLACE.town, -0.5, 0, 0.8), facing: 0.25, dist: 6.4, to: 5.3, side: -22, pitch: 8, fov: 46, ease: "outExpo" }),
+      ...cam.front({ actor: on(PLACE.town, -0.8, 0, 2.2), facing: 0.3, dist: 5.4, to: 4.3, side: -28, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "town",
       look: "overworld-day",
-      hud: { banner: { text: "CALLED HIM 'THE BROKEN ROBOT'", color: "#ff5548" } },
+      hud: { banner: { text: 'NICKNAME: "THE BROKEN ROBOT"', color: "#ff5548" } },
       subjects: [subActor("rex-bot")],
-      note: "Rex struts forward laughing and pointing mockingly with a bold BROKEN ROBOT! bubble!",
+      note: "Cut 1: Rex struts forward sneering and dubbing Leo 'the broken robot'!",
       stage: (t) => {
-        const wr = moveBetween(on(PLACE.town, -1.1, 0, 0.2), on(PLACE.town, -0.4, 0, 1.0), t, 0, 0.9);
+        const w = moveBetween(on(PLACE.town, -1.2, 0, 1.4), on(PLACE.town, -0.6, 0, 2.5), t, 0, 0.85);
         return (
-          <>
-            <group key="rex-bot" position={wr.position}>
-              <RexPlayer rotationY={wr.moving ? wr.rotationY : 0.3} animation={wr.moving ? "walk" : "laugh"} animDistance={wr.animDistance * 1.15} face="laugh" time={fastClock(t, 2.3)} />
-            </group>
-            <Bubble text="BROKEN ROBOT!" dark position={on(PLACE.town, -0.4, 2.55, 1.0)} scale={0.46 * pop(t, 0.15)} />
-          </>
+          <group key="rex-bot" position={w.position}>
+            <ServerPlayer role="bully" nameTag="Rex" rotationY={w.moving ? w.rotationY : 0.3} animation={w.moving ? "walk" : "point"} animDistance={w.animDistance} face="laugh" time={fastClock(t, 2.3)} />
+          </group>
         );
       },
     },
-
-    // ---- 1.open (1.70s) -> Open-loop dramatic push onto gentle Leo's eyes! ----
     {
-      cue: "1.open",
-      ...cam.front({ actor: on(PLACE.town, 0, 0, 2.2), facing: 0.1, dist: 5.8, to: 4.5, side: 16, pitch: 7, fov: 46, ease: "outExpo" }),
+      cue: "1.bot",
+      cut: 1.0,
+      ...cam.push({ on: on(PLACE.town, 0, 1.15, 4.4), dist: 6.4, to: 5.2, yaw: 24, pitch: 9, fov: 46 }),
       zone: "town",
       look: "overworld-day",
-      hud: { banner: { text: "UNTIL THEY LEARNED THE TRUTH...", color: "#ffd84d" } },
-      subjects: [subActor("leo-open")],
-      note: "Retention open-loop: warm push straight into Leo's kind eyes hinting at the emotional secret!",
+      subjects: [subActor("leo-bot2")],
+      note: "Cut 2: Leo quietly marches straight forward ignoring the jeers!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.town, 0, 0, 1.8), on(PLACE.town, 0, 0, 2.4), t, 0, 0.9);
+        const w = moveBetween(on(PLACE.town, 0, 0, 3.6), on(PLACE.town, 0, 0, 5.0), t, 0, 0.95);
         return (
-          <group key="leo-open" position={w.position}>
-            <LeoPlayer rotationY={0.12} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="sad" time={fastClock(t, 1.6)} />
+          <group key="leo-bot2" position={w.position}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="sad" time={fastClock(t, 2.0)} />
           </group>
         );
       },
     },
 
-    // ---- 2.tree (1.90s) -> Forest trail: huge oak right in Leo's straight line! ----
+    // ---- 1.open (1.70s) -> Dramatic foreshadowing crane pull on lonely Leo! ----
+    {
+      cue: "1.open",
+      ...cam.crane({ on: on(PLACE.town, 0, 1.15, 4.8), dist: 9.2, toDist: 7.4, yaw: -20, fromPitch: 18, toPitch: 10, fov: 48 }),
+      zone: "town",
+      look: "overworld-sunset",
+      hud: { banner: { text: "UNTIL THEY LEARNED THE TRUTH...", color: "#ffe45e" } },
+      subjects: [subActor("leo-open")],
+      note: "Emotional hook: golden sunset washes over VillageStreet as Leo walks alone!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.town, 0, 0, 3.8), on(PLACE.town, 0, 0, 5.5), t, 0, 1.6);
+        return (
+          <group key="leo-open" position={w.position}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="sad" time={fastClock(t, 1.9)} />
+          </group>
+        );
+      },
+    },
+
+    // ---- 2.tree (1.90s) -> Front-facing Forest trail: Leo marches straight toward an Oak Trunk! ----
     {
       cue: "2.tree",
-      ...cam.push({ on: on(PLACE.forest, 0, 1.4, 0.6), dist: 11.2, to: 9.6, yaw: -12, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.forest, 0, 1.35, 0.5), dist: 9.6, to: 8.2, yaw: 24, pitch: 10, fov: 48, ease: "outExpo" }),
       zone: "forest",
       look: "overworld-day",
-      hud: { banner: { text: "NEVER WALKED AROUND TREES!", color: "#6ee841" } },
-      subjects: [subActor("leo-tree"), subProp("oak-block", [0, 1.5, 0], [1.0, 3.0, 1.0])],
-      note: "Behind/OTS forest shot: Leo marches straight up until his nose stops dead against a solid oak trunk!",
+      hud: { banner: { text: "NEVER STEPPED AROUND TREES!", color: "#4ce87a" } },
+      subjects: [subActor("leo-tree"), subProp("oak-block", [0, 1.5, 0], [1.4, 3.0, 1.4])],
+      note: "Front-facing forest trail: Leo marches straight toward camera right up to a solid oak trunk!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.forest, 0, 0, 3.2), on(PLACE.forest, 0, 0, 0.7), t, 0, 1.35);
+        const w = moveBetween(on(PLACE.forest, 0, 0, -1.6), on(PLACE.forest, 0, 0, 0.35), t, 0, 1.5);
         return (
           <>
             <group key="leo-tree" position={w.position}>
-              <LeoPlayer rotationY={Math.PI} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance * 1.15} face="smile" time={fastClock(t, 2.0)}>
-                <HeldIronAxe />
-              </LeoPlayer>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="brave" time={fastClock(t, 2.1)} />
             </group>
-            <group key="oak-block" position={on(PLACE.forest, 0, Math.abs(Math.sin(t * 4)) * 0.01, -0.9)}>
-              <Tree position={[0, 0, 0]} height={4.6} />
+            <group key="oak-block" position={on(PLACE.forest, 0, 0, 1.6)}>
+              <ChoppedOak position={[0, 0, 0]} chopped={0} />
             </group>
           </>
         );
       },
     },
 
-    // ---- 2.chop (1.57s) -> Energetic iron-axe swings shattering straight through the oak trunk! ----
+    // ---- 2.chop (1.57s) -> Front-side THWACK!! Leo chops straight through the oak trunk! ----
     {
       cue: "2.chop",
-      ...cam.push({ on: on(PLACE.forest, 0, 1.3, -0.2), dist: 6.8, to: 5.6, yaw: 34, pitch: 10, fov: 48, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.forest, 0, 1.35, 0.9), dist: 8.6, to: 7.2, yaw: -32, pitch: 10, fov: 48, ease: "outExpo" }),
       zone: "forest",
       look: "overworld-day",
-      impacts: [
-        { at: 0.42, amp: 0.12, dur: 0.15 },
-        { at: 0.96, amp: 0.16, dur: 0.2 },
-      ],
-      subjects: [subActor("leo-chop")],
-      note: "CHOP! CHOP! Leo swings his iron axe right through the center trunk scattering oak splinters!",
-      stage: (t) => {
-        const broke = t > 1.02;
-        return (
-          <>
-            <group key="leo-chop" position={on(PLACE.forest, 0, 0, 0.65)}>
-              <LeoPlayer rotationY={Math.PI} pose={chopSwingPose(t)} face="brave">
-                <HeldIronAxe scale={1.15} />
-              </LeoPlayer>
-            </group>
-            {!broke ? (
-              <Tree position={on(PLACE.forest, 0, 0, -0.9)} height={4.6} />
-            ) : (
-              <Puffs position={on(PLACE.forest, 0, 1.4, -0.9)} color="#9e6b3b" count={14} size={0.24} />
-            )}
-          </>
-        );
-      },
-    },
-
-    // ---- 2.mine (1.90s) -> Chess-rook 90-degree march along the stone quarry! ----
-    {
-      cue: "2.mine",
-      ...cam.crane({ on: on(PLACE.forest, 4.5, 1.1, 0), dist: 10.6, toDist: 9.0, yaw: -22, fromPitch: 24, toPitch: 14, fov: 50 }),
-      zone: "forest",
-      look: "overworld-day",
-      hud: { banner: { text: "MOVED LIKE A CHESS ROOK!", color: "#68b5ff" } },
-      subjects: [subActor("leo-rook")],
-      note: "High crane beside the stone quarry: Leo marches dead-straight north then snaps cleanly 90 degrees like a chess rook!",
-      stage: (t) => {
-        const w = moveBetween(on(PLACE.forest, 4.2, 0, -2.6), on(PLACE.forest, 4.2, 0, 1.8), t, 0, 1.65);
-        return (
-          <group key="leo-rook" position={w.position}>
-            <LeoPlayer rotationY={w.rotationY} animation="walk" animDistance={w.animDistance * 1.2} face="smile" time={fastClock(t, 2.0)} />
-          </group>
-        );
-      },
-    },
-
-    // ---- 2.sorry (2.63s) -> 2 cuts (ZERO stiff T-pose!): Team sprints ahead while Leo apologizes kindly! ----
-    {
-      cue: "2.sorry",
-      ...cam.push({ on: on(PLACE.town, 0, 1.2, 1.0), dist: 10.2, to: 8.8, yaw: 20, pitch: 10, fov: 50 }),
-      zone: "town",
-      look: "overworld-day",
-      hud: { banner: { text: "LEO TYPED: 'SORRY GUYS'", color: "#9fd6ff" } },
-      subjects: [subActor("leo-sor"), subActor("raid-a")],
-      note: "Cut 1: Teammates sprint far ahead down the cobble road while Leo hurries behind in a straight line!",
-      stage: (t) => {
-        const wl = moveBetween(on(PLACE.town, -0.2, 0, -1.2), on(PLACE.town, -0.2, 0, 0.8), t, 0, 1.3);
-        const wa = moveBetween(on(PLACE.town, 1.1, 0, 0.6), on(PLACE.town, 1.3, 0, 3.2), t, 0, 1.3);
-        return (
-          <>
-            <group key="leo-sor" position={wl.position}>
-              <LeoPlayer rotationY={wl.rotationY} animation="walk" animDistance={wl.animDistance * 1.15} face="uneasy" time={fastClock(t, 2.0)} />
-            </group>
-            <group key="raid-a" position={wa.position}>
-              <CitizenLead variant="alex" rotationY={wa.rotationY} animation="run" animDistance={wa.animDistance * 1.25} face="angry" time={fastClock(t, 2.3)} />
-            </group>
-          </>
-        );
-      },
-    },
-    {
-      cue: "2.sorry",
-      cut: 1.32,
-      ...cam.front({ actor: on(PLACE.town, 0, 0, 1.2), facing: 0.14, dist: 6.0, to: 5.0, side: -18, pitch: 8, fov: 46, ease: "outExpo" }),
-      zone: "town",
-      look: "overworld-day",
-      subjects: [subActor("leo-sor-cu")],
-      note: "Cut 2: Warm empathetic close-up (NO stiff T-pose!): Leo lowers his head apologetically with a 'sorry guys' chat bubble!",
+      impacts: [{ at: 0.45, amp: 0.16, dur: 0.2 }],
+      subjects: [subActor("leo-chop"), subProp("oak-fall", [0, 1.2, 0], [1.4, 2.4, 1.4])],
+      note: "Front-side THWACK! Wood chips fly as Leo hacks straight through the trunk!",
       stage: (t) => (
         <>
-          <group key="leo-sor-cu" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 3.5)) * 0.04, 1.2)}>
-            <LeoPlayer rotationY={0.14} pose={sadPose(t)} face="sad" />
+          <group key="leo-chop" position={on(PLACE.forest, 0, 0, 0.35)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0.15} animation="push" face="brave" time={fastClock(t, 2.8)} />
           </group>
-          <Bubble text="sorry guys..." dark position={on(PLACE.town, 0, 2.48, 1.2)} scale={0.44 * pop(t, 0.1)} />
+          <group key="oak-fall" position={on(PLACE.forest, 0, 0, 1.6)}>
+            <ChoppedOak position={[0, 0, 0]} chopped={ease(ramp(t, 0.25, 1.1))} />
+          </group>
+          <Puffs position={on(PLACE.forest, 0, 1.1, 1.6)} color="#b58348" count={12} size={0.18} />
         </>
       ),
     },
 
-    // ---- 2.mock (2.23s) -> 2 cuts: Rex & bully trailing behind laughing -> Leo pressing onward quietly ----
+    // ---- 2.mine (1.90s) -> Torchlit Underground Mine: Leo marches 90-degree chess-rook turns! ----
     {
-      cue: "2.mock",
-      ...cam.push({ on: on(PLACE.town, -0.2, 1.2, 0.4), dist: 11.4, to: 9.8, yaw: -12, pitch: 10, fov: 50 }),
-      zone: "town",
-      look: "overworld-day",
-      hud: { banner: { text: "BULLIES MOCKED EVERY CORNER!", color: "#ff5548" } },
-      subjects: [subActor("mock-rex"), subActor("mock-leo")],
-      note: "Rex and a laughing teammate trail right behind Leo jeering at every single 90-degree corner!",
+      cue: "2.mine",
+      ...cam.push({ on: on(PLACE.mine, 0, 1.2, 0.4), dist: 8.4, to: 7.0, yaw: 20, pitch: 10, fov: 48 }),
+      zone: "mine",
+      look: "lantern-night",
+      hud: { banner: { text: "MOVED LIKE A CHESS ROOK!", color: "#3de6ff" } },
+      subjects: [subActor("leo-mine")],
+      note: "Torchlit underground diamond mine: Leo marches dead straight, freezes, then pivots exactly 90 degrees!",
       stage: (t) => {
-        const wl = moveBetween(on(PLACE.town, 0.6, 0, -0.4), on(PLACE.town, 0.6, 0, 2.2), t, 0, 2.1);
-        const wr = moveBetween(on(PLACE.town, -1.2, 0, -1.6), on(PLACE.town, -1.1, 0, 0.8), t, 0, 2.1);
+        const w1 = moveBetween(on(PLACE.mine, -1.4, 0, -0.8), on(PLACE.mine, 0.0, 0, -0.8), t, 0, 0.8);
+        const w2 = moveBetween(on(PLACE.mine, 0.0, 0, -0.8), on(PLACE.mine, 0.0, 0, 1.5), t, 1.0, 1.85);
+        const pos = t < 0.9 ? w1.position : w2.position;
+        const rot = t < 0.85 ? w1.rotationY : t < 1.0 ? Math.PI / 2 - ease(ramp(t, 0.85, 1.0)) * (Math.PI / 2) : w2.rotationY;
+        const moving = w1.moving || w2.moving;
+        return (
+          <group key="leo-mine" position={pos}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={rot} animation={moving ? "walk" : "idle"} animDistance={w1.animDistance + w2.animDistance} face="neutral" time={fastClock(t, 2.2)} />
+          </group>
+        );
+      },
+    },
+
+    // ---- 2.sorry (2.63s) -> 2 cuts: Impatient teammates wait -> Leo apologizing "sorry guys"! ----
+    {
+      cue: "2.sorry",
+      ...cam.push({ on: on(PLACE.mine, 0, 1.2, 1.2), dist: 9.8, to: 8.4, yaw: -16, pitch: 9, fov: 48 }),
+      zone: "mine",
+      look: "lantern-night",
+      subjects: [subActor("leo-sorry"), subActor("fB-wait")],
+      note: "Cut 1: Raid teammate taps his foot impatiently waiting on Leo in the diamond mine!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.mine, -0.95, 0, -0.4), on(PLACE.mine, -0.95, 0, 1.2), t, 0, 1.25);
         return (
           <>
-            <group key="mock-leo" position={wl.position}>
-              <LeoPlayer rotationY={wl.rotationY} animation="walk" animDistance={wl.animDistance * 1.15} face="sad" time={fastClock(t, 1.9)} />
+            <group key="leo-sorry" position={w.position}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "cower"} animDistance={w.animDistance} face="sad" time={fastClock(t, 1.9)} />
             </group>
-            <group key="mock-rex" position={wr.position}>
-              <RexPlayer rotationY={wr.rotationY} animation="run" animDistance={wr.animDistance * 1.2} face="laugh" time={fastClock(t, 2.3)} />
+            <group key="fB-wait" position={on(PLACE.mine, 0.95, Math.abs(Math.sin(t * 5)) * 0.05, 1.5)}>
+              <ServerPlayer role="friendB" rotationY={-0.6} animation="shrug" face="angry" time={fastClock(t, 2.0)} />
             </group>
-            <Bubble text="HAHA SLOW!" dark position={on(PLACE.town, wr.position[0], 2.52, wr.position[2])} scale={0.42 * pop(t, 0.15)} />
           </>
         );
       },
+    },
+    {
+      cue: "2.sorry",
+      cut: 1.3,
+      ...cam.front({ actor: on(PLACE.mine, 0, 0, 1.8), facing: 0, dist: 5.2, to: 4.2, side: 24, pitch: 8, fov: 46, ease: "outExpo" }),
+      zone: "mine",
+      look: "lantern-night",
+      subjects: [subActor("leo-sorry2")],
+      note: "Cut 2: Leo looks down typing a quiet apology: 'sorry guys'!",
+      stage: (t) => (
+        <>
+          <group key="leo-sorry2" position={on(PLACE.mine, 0, Math.abs(Math.sin(t * 3)) * 0.03, 1.8)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0.1} animation="cower" face="sad" time={fastClock(t, 1.8)} />
+          </group>
+          <ChatToast position={on(PLACE.mine, 0, 2.45, 1.8)} sender="Leo" text="sorry guys..." />
+        </>
+      ),
+    },
+
+    // ---- 2.mock (2.23s) -> 2 cuts: Bullies trailing behind Leo laughing -> Rex mocking every corner! ----
+    {
+      cue: "2.mock",
+      ...cam.push({ on: on(PLACE.town, 0, 1.2, 1.8), dist: 9.2, to: 7.8, yaw: 24, pitch: 10, fov: 48 }),
+      zone: "town",
+      look: "overworld-day",
+      subjects: [subActor("leo-mock"), subActor("rex-mock")],
+      note: "Cut 1: Rex trails right behind Leo laughing at every corner!",
+      stage: (t) => {
+        const wl = moveBetween(on(PLACE.town, 0, 0, 1.2), on(PLACE.town, 0, 0, 3.0), t, 0, 1.05);
+        const wr = moveBetween(on(PLACE.town, -1.1, 0, -0.4), on(PLACE.town, -1.1, 0, 1.3), t, 0, 1.05);
+        return (
+          <>
+            <group key="leo-mock" position={wl.position}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={wl.rotationY} animation={wl.moving ? "walk" : "idle"} animDistance={wl.animDistance} face="sad" time={fastClock(t, 2.0)} />
+            </group>
+            <group key="rex-mock" position={wr.position}>
+              <ServerPlayer role="bully" nameTag="Rex" rotationY={wr.rotationY} animation={wr.moving ? "walk" : "laugh"} animDistance={wr.animDistance} face="laugh" time={fastClock(t, 2.3)} />
+            </group>
+          </>
+        );
+      },
+    },
+    {
+      cue: "2.mock",
+      cut: 1.1,
+      ...cam.front({ actor: on(PLACE.town, -0.9, 0, 1.8), facing: 0.25, dist: 5.0, to: 4.1, side: -28, pitch: 8, fov: 46, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-day",
+      subjects: [subActor("rex-mock2")],
+      note: "Cut 2: Close-up on Rex cracking up pointing cruelly down the street!",
+      stage: (t) => (
+        <group key="rex-mock2" position={on(PLACE.town, -0.9, Math.abs(Math.sin(t * 7)) * 0.12, 1.8)}>
+          <ServerPlayer role="bully" nameTag="Rex" rotationY={0.25} animation="laugh" face="laugh" time={fastClock(t, 2.5)} />
+        </group>
+      ),
+    },
+
+    // ---- 3.night (2.00s) -> 2 dusk cuts: Rex sprinting ahead down evening road -> evil smirk! ----
+    {
+      cue: "3.night",
+      ...cam.push({ on: on(PLACE.town, 0, 1.2, 2.2), dist: 8.6, to: 7.0, yaw: -24, pitch: 10, fov: 48 }),
+      zone: "town",
+      look: "overworld-sunset",
+      hud: { banner: { text: "ONE EVENING, REX SET A TRAP!", color: "#ff5548" } },
+      subjects: [subActor("rex-run")],
+      note: "Cut 1: Sunset turns sinister — Rex sprints ahead down the cobble boulevard!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.town, 0, 0, -0.4), on(PLACE.town, 0, 0, 3.0), t, 0, 0.95);
+        return (
+          <group key="rex-run" position={w.position}>
+            <ServerPlayer role="bully" nameTag="Rex" rotationY={w.rotationY} animation={w.moving ? "run" : "idle"} animDistance={w.animDistance * 1.3} face="grin" time={fastClock(t, 2.5)} />
+          </group>
+        );
+      },
+    },
+    {
+      cue: "3.night",
+      cut: 1.0,
+      ...cam.front({ actor: on(PLACE.town, 0, 0, 3.2), facing: 0.2, dist: 5.2, to: 4.2, side: 26, pitch: 8, fov: 46, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-sunset",
+      subjects: [subActor("rex-smirk")],
+      note: "Cut 2: Rex glances back with a wicked grin ready to dig!",
+      stage: (t) => (
+        <group key="rex-smirk" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 6)) * 0.08, 3.2)}>
+          <ServerPlayer role="bully" nameTag="Rex" rotationY={0.2} animation="point" face="grin" time={fastClock(t, 2.2)} />
+        </group>
+      ),
+    },
+
+    // ---- 3.dig (1.83s) -> Rex hacks out a glowing Lava Trench right across the cobble road! ----
+    {
+      cue: "3.dig",
+      ...cam.push({ on: on(PLACE.town, 0, 0.85, 3.6), dist: 10.6, to: 9.2, yaw: 20, pitch: 18, fov: 50, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-sunset",
+      impacts: [{ at: 0.5, amp: 0.14, dur: 0.2 }],
+      subjects: [subActor("rex-dig"), subProp("lava-pit", [0, 0.2, 0], [3.2, 0.4, 1.6])],
+      note: "Glowing orange lava bubbles inside a freshly dug trench blocking the cobble street!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.town, -1.8, 0, 2.0), on(PLACE.town, -1.2, 0, 2.4), t, 0, 0.9);
+        return (
+          <>
+            <group key="rex-dig" position={w.position}>
+              <ServerPlayer role="bully" nameTag="Rex" rotationY={faceTo(w.position, on(PLACE.town, 0, 0, 3.8))} animation={w.moving ? "walk" : "push"} animDistance={w.animDistance} face="grin" time={fastClock(t, 2.8)} />
+            </group>
+            <group key="lava-pit" position={on(PLACE.town, 0, 0, 3.8)}>
+              <LavaTrench position={[0, 0, 0]} width={3.2} pulse={t} />
+            </group>
+            <Puffs position={on(PLACE.town, 0, 0.4, 3.8)} color="#ff7722" count={12} size={0.18} />
+          </>
+        );
+      },
+    },
+
+    // ---- 3.march (2.33s) -> 2 tense cuts: Wide march straight toward lava -> low push on glowing rim! ----
+    {
+      cue: "3.march",
+      ...cam.push({ on: on(PLACE.town, 0, 0.95, 2.8), dist: 10.8, to: 9.4, yaw: -16, pitch: 15, fov: 50 }),
+      zone: "town",
+      look: "overworld-sunset",
+      hud: { banner: { text: "WALKING STRAIGHT INTO LAVA!", color: "#ff443a" } },
+      subjects: [subActor("leo-march"), subProp("lava-pit2", [0, 0.2, 0], [3.2, 0.4, 1.6])],
+      note: "Cut 1: Heart-stopping tension — Leo marches straight toward the glowing molten trench!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.town, 0, 0, 0.4), on(PLACE.town, 0, 0, 2.4), t, 0, 1.15);
+        return (
+          <>
+            <group key="leo-march" position={w.position}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="uneasy" time={fastClock(t, 2.1)} />
+            </group>
+            <group key="lava-pit2" position={on(PLACE.town, 0, 0, 3.8)}>
+              <LavaTrench position={[0, 0, 0]} width={3.2} pulse={t} />
+            </group>
+          </>
+        );
+      },
+    },
+    {
+      cue: "3.march",
+      cut: 1.15,
+      ...cam.push({ on: on(PLACE.town, 0, 0.85, 3.2), dist: 10.2, to: 8.8, yaw: 18, pitch: 18, fov: 50, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-sunset",
+      subjects: [subActor("leo-edge"), subProp("lava-pit3", [0, 0.2, 0], [3.2, 0.4, 1.6])],
+      note: "Cut 2: Tight push right onto Leo stepping inches from the molten lava edge!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.town, 0, 0, 2.1), on(PLACE.town, 0, 0, 2.95), t, 0, 1.15);
+        return (
+          <>
+            <group key="leo-edge" position={w.position}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="scared" time={fastClock(t, 2.2)} />
+            </group>
+            <group key="lava-pit3" position={on(PLACE.town, 0, 0, 3.8)}>
+              <LavaTrench position={[0, 0, 0]} width={3.2} pulse={t} />
+            </group>
+          </>
+        );
+      },
+    },
+
+    // ---- 3.late (1.67s) -> Tight panic close-up: Leo freezes trying desperately to turn his camera! ----
+    {
+      cue: "3.late",
+      ...cam.front({ actor: on(PLACE.town, 0, 0, 3.0), facing: 0, dist: 5.0, to: 4.0, side: -22, pitch: 8, fov: 46, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-sunset",
+      subjects: [subActor("leo-late")],
+      note: "Too slow to reach his mouse — Leo panics on the rim of the glowing lava pit!",
+      stage: (t) => (
+        <>
+          <group key="leo-late" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 9)) * 0.06, 3.0)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0} animation="panic" face="fear" time={fastClock(t, 2.6)} />
+          </group>
+          <LavaTrench position={on(PLACE.town, 0, 0, 3.8)} width={3.2} pulse={t} />
+        </>
+      ),
+    },
+
+    // ---- 3.burn (2.07s) -> 2 tragic cuts: Leo stumbles into glowing lava -> orange sparks burst! ----
+    {
+      cue: "3.burn",
+      ...cam.push({ on: on(PLACE.town, 0, 0.9, 3.6), dist: 7.4, to: 6.0, yaw: 24, pitch: 18, fov: 48, ease: "outExpo" }),
+      zone: "town",
+      look: "overworld-sunset",
+      impacts: [{ at: 0.35, amp: 0.24, dur: 0.28 }],
+      hud: { banner: { text: "LOST ALL HIS IRON GEAR!!", color: "#ff443a" } },
+      subjects: [subActor("leo-burn")],
+      note: "Cut 1: SPLASH!! Leo tumbles forward into the molten lava trench in a shower of sparks!",
+      stage: (t) => {
+        const u = ease(ramp(t, 0, 0.9));
+        return (
+          <>
+            <group key="leo-burn" position={on(PLACE.town, 0, 0.02 + Math.abs(Math.sin(t * 10)) * 0.08, 3.0 + u * 0.8)}>
+              <ServerPlayer role="hero" nameTag="Leo" rotationY={0.2} animation="collapse" face="fear" time={fastClock(t, 2.6)} />
+            </group>
+            <LavaTrench position={on(PLACE.town, 0, 0, 3.8)} width={3.2} pulse={t} />
+            <Puffs position={on(PLACE.town, 0, 0.75, 3.8)} color="#ff6614" count={16} size={0.24} />
+          </>
+        );
+      },
+    },
+    {
+      cue: "3.burn",
+      cut: 1.05,
+      ...cam.front({ actor: on(PLACE.town, -1.6, 0, 2.2), facing: 0.35, dist: 5.2, to: 4.3, side: -24, pitch: 8, fov: 46 }),
+      zone: "town",
+      look: "overworld-sunset",
+      subjects: [subActor("rex-burn-laugh")],
+      note: "Cut 2: Cruel Rex cracks up laughing beside the smoking lava pit!",
+      stage: (t) => (
+        <>
+          <group key="rex-burn-laugh" position={on(PLACE.town, -1.6, Math.abs(Math.sin(t * 7)) * 0.12, 2.2)}>
+            <ServerPlayer role="bully" nameTag="Rex" rotationY={0.35} animation="laugh" face="laugh" time={fastClock(t, 2.5)} />
+          </group>
+          <LavaTrench position={on(PLACE.town, 0, 0, 3.8)} width={3.2} pulse={t} />
+        </>
+      ),
+    },
+
+    // ---- 3.chat2 (2.10s) -> Heartbreaking apology toast: "sorry I am too slow" ----
+    {
+      cue: "3.chat2",
+      ...cam.front({ actor: on(PLACE.town, 0, 0, 1.6), facing: 0.1, dist: 5.2, to: 4.2, side: 20, pitch: 8, fov: 46 }),
+      zone: "town",
+      look: "overworld-night",
+      subjects: [subActor("leo-slow")],
+      note: "Heartbreak: respawned with empty hands, Leo quietly types 'sorry I am too slow'!",
+      stage: (t) => (
+        <>
+          <group key="leo-slow" position={on(PLACE.town, 0, Math.abs(Math.sin(t * 2.8)) * 0.03, 1.6)}>
+            <ServerPlayer role="hero" nameTag="Leo" rotationY={0.1} animation="cower" tears={1} face="sad" time={fastClock(t, 1.6)} />
+          </group>
+          <ChatToast position={on(PLACE.town, 0, 2.45, 1.6)} sender="Leo" text="sorry I am too slow" />
+        </>
+      ),
+    },
+
+    // ---- 3.quit (1.80s) -> Leo vanishes from the empty moonlit street: "Leo left the game." ----
+    {
+      cue: "3.quit",
+      ...cam.push({ on: on(PLACE.town, 0, 1.2, 1.6), dist: 7.4, to: 6.2, yaw: -16, pitch: 9, fov: 48 }),
+      zone: "town",
+      look: "overworld-night",
+      hud: { banner: { text: "LEO LEFT THE GAME...", color: "#9ec5e8" } },
+      subjects: [subProp("quit-puff", [0, 1.0, 0], [1.2, 1.8, 1.2])],
+      note: "Quiet fade-out: grey disconnect smoke rises on the empty street where Leo logged off.",
+      stage: (t) => (
+        <group key="quit-puff" position={on(PLACE.town, 0, 0.2 + ease(ramp(t, 0, 1.4)) * 0.6, 1.6)}>
+          <Puffs position={[0, 0.8, 0]} color="#c9d6e8" count={14} size={0.22} />
+          <ChatToast position={[0, 2.15, 0]} sender="Server" text="Leo left the game." />
+        </group>
+      ),
     },
   ],
 });
