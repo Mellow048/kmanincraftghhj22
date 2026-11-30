@@ -302,11 +302,11 @@ export const scene3 = storyScene(timing, {
     },
     {
       cue: "6.cta",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.35, 1.4), dist: 10.6, distTo: 9.2, fromYaw: -18, toYaw: 16, pitch: 9, fov: 50 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.65, 1.4), dist: 11.2, distTo: 9.8, fromYaw: -18, toYaw: 16, pitch: 9, fov: 50 }),
       zone: "sanctuary",
       look: "overworld-golden",
       hud: { subscribe: true },
-      subjects: [subActor("owen-cta"), subProp("cta-wolf", [0, 0.45, 0], [0.75, 0.85, 0.95]), subProp("cta-sub", [0, 1.15, 0], [1.8, 1.2, 0.4])],
+      subjects: [subActor("owen-cta"), subProp("cta-wolf", [0, 0.45, 0], [0.75, 0.85, 0.95]), subProp("cta-sub", [0, 2.35, 0], [1.8, 1.2, 0.4])],
       note: "Iconic v8 Subscribe finale: Owen, Owner, Grandpa the wolf, Cloud the sheep, and the orange fox celebrate under the 3D red SUBSCRIBE sign and Cherry Blossom Arch!",
       stage: (t) => (
         <>
@@ -320,7 +320,7 @@ export const scene3 = storyScene(timing, {
           <SheepPet position={on(PLACE.sanctuary, -1.6, 0, 1.3)} rotationY={0.4} time={t} />
           <Fox who={0} scale={0.62} position={on(PLACE.sanctuary, 1.9, 0, 1.1)} rotationY={-0.4} animation="jump" time={t} />
           <group key="cta-sub" position={on(PLACE.sanctuary, 0, 0, 0.3)}>
-            <SubscribeSign position={[0, 1.25, 0]} scale={1.12 * Math.max(0.5, pop(t, 0.15))} />
+            <SubscribeSign position={[0, 2.35, 0]} scale={1.12 * Math.max(0.5, pop(t, 0.15))} />
           </group>
           <FloatingHearts position={on(PLACE.sanctuary, 0, 1.8, 1.8)} count={12} spread={2.8} />
         </>

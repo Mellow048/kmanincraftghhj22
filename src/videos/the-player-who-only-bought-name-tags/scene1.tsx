@@ -75,7 +75,7 @@ export const scene1 = storyScene(timing, {
               <ServerPlayer role="friendA" nameTag="Jake" rotationY={wf.rotationY} animation={wf.moving ? "walk" : "wave"} animDistance={wf.animDistance} face="grin" head={<DiamondHelmet />} torso={<DiamondChest />} time={t} />
             </group>
             <group key="owen" position={wo.position}>
-              <ServerPlayer role="hero" nameTag="Owen" shirtColor="#8b5a34" rotationY={wo.rotationY} animation={wo.moving ? "walk" : "idle"} animDistance={wo.animDistance} face="smile" time={t} />
+              <ServerPlayer role="hero" nameTag="Owen" rotationY={wo.rotationY} animation={wo.moving ? "walk" : "idle"} animDistance={wo.animDistance} face="smile" time={t} />
             </group>
           </>
         );

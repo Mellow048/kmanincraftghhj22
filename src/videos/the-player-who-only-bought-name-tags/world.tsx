@@ -91,7 +91,8 @@ export const World: React.FC<{ night?: boolean }> = ({ night = false }) => (
 
     {/* ---- ZONE 4: IRL Enclosed Gaming Bedroom + Framed Grandpa Photo ---- */}
     <Zone name="bedroom">
-      <ComputerRoomMap position={PLACE.bedroom} screenText="SMP · GRANDPA" clockText="11:42 PM" />
+      <ComputerRoomMap position={PLACE.bedroom} screenText="SMP - GRANDPA" clockText="11:42 PM" />
+      <pointLight position={on(PLACE.bedroom, 0.7, 2.2, 1.4)} color="#ffe8c4" intensity={6.5} distance={10} decay={1.6} />
       {/* Bespoke Framed Grandpa Photo resting beside Owen's monitor */}
       <FramedGrandpaPhoto position={on(PLACE.bedroom, 0.56, 0.8, -2.52)} rotationY={-0.32} scale={0.86} />
       <LightPool position={on(PLACE.bedroom, 0, 0.03, -1.4)} width={5.5} depth={5.5} color="#ffd89c" opacity={0.14} />
@@ -150,7 +151,7 @@ export const World: React.FC<{ night?: boolean }> = ({ night = false }) => (
       <Block position={on(PLACE.sanctuary, 1.9, 3.55, -2.8)} size={[0.26, 0.34, 0.26]} color="#ffe07a" emissive="#ffb838" emissiveIntensity={1.2} />
       <Glow position={on(PLACE.sanctuary, -1.9, 3.55, -2.8)} size={0.85} color="#ffe07a" opacity={0.14} />
       {/* Sanctuary wooden sign centered right under the arch */}
-      <Sign position={on(PLACE.sanctuary, 0, 3.45, -2.35)} title="NOBODY DESPAWNS HERE" />
+      <Sign position={on(PLACE.sanctuary, 0, 3.45, -2.35)} title="SAFE HOME" />
       {/* Twin friendly Iron Golems holding red poppies guarding the gate! */}
       <IronGolem position={on(PLACE.sanctuary, -3.55, 0, -2.1)} rotationY={0.28} flower armR={-0.75} scale={0.95} />
       <IronGolem position={on(PLACE.sanctuary, 3.55, 0, -2.1)} rotationY={-0.28} flower armR={-0.75} scale={0.95} />

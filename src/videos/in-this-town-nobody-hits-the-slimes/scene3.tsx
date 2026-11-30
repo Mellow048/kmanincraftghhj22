@@ -425,11 +425,11 @@ export const scene3 = storyScene(timing, {
     },
     {
       cue: "5.cta",
-      ...cam.sweep({ on: on(PLACE.street, 0, 1.25, 3.6), dist: 9.4, distTo: 8.0, fromYaw: -16, toYaw: 16, pitch: 8, fov: 48 }),
+      ...cam.sweep({ on: on(PLACE.street, 0, 1.6, 3.6), dist: 9.8, distTo: 8.6, fromYaw: -16, toYaw: 16, pitch: 8, fov: 48 }),
       zone: "street",
       look: "overworld-day",
       hud: { subscribe: true },
-      subjects: [subActor("sam"), subProp("cta-sign", [0, 1.3, 0], [1.8, 1.4, 0.4]), subProp("cta-slime", [0, 0.28, 0], [0.55, 0.55, 0.55])],
+      subjects: [subActor("sam"), subProp("cta-sign", [0, 2.35, 0], [1.8, 1.2, 0.4]), subProp("cta-slime", [0, 0.28, 0], [0.55, 0.55, 0.55])],
       note: "Iconic v8 Subscribe finale: Sam and his bouncing baby green slimes cheer right beneath the gleaming 3D red SUBSCRIBE sign on Main Street!",
       stage: (t) => (
         <>
@@ -441,7 +441,7 @@ export const scene3 = storyScene(timing, {
           </group>
           <SlimeCube position={on(PLACE.street, 0.1, 0, 4.6)} size={0.46} hopHeight={0.42} hopSpeed={5.2} phase={1.2} time={t} mood="happy" />
           <group key="cta-sign" position={on(PLACE.street, 0, 0, 2.2)}>
-            <SubscribeSign position={[0, 1.15, 0]} scale={1.1 * Math.max(0.5, pop(t, 0.15))} />
+            <SubscribeSign position={[0, 2.35, 0]} scale={1.12 * Math.max(0.5, pop(t, 0.15))} />
           </group>
         </>
       ),
