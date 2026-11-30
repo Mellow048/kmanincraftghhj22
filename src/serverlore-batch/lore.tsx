@@ -140,16 +140,31 @@ export function townBeat(film:LoreFilm,beat:TownBeat,t:number){
  if(beat==='loop') return <>{actor({id:'owner',p:ownerWalk.position,walk:ownerWalk,style:'helper',time:t,look:[-.03,.96,.23],hand:[-.23,1.03,.30],held:frameProp})}<Glow position={[-.23,1,.30]} size={.40} opacity={.08}/></>;
  const good=beat==='owner'||beat==='rally';
  if(film==='boats'&&beat==='owner'){
-  const broken=t>=.79;const swing=smooth(t,.30,.79);const rest=smooth(t,.82,1.00);const grab=smooth(t,1.00,1.18);const swap=1.54;
-  const impact:V=[0,.58,.46], gift:V=[.15,.92,.60], axeRest:V=[-.36,.52,.17], shieldRest:V=[.18,.47,.18];
-  const shield=(h:V)=><group position={h} rotation={[-.09,.15,0]}><Vox kind="planks" position={[0,0,0]} size={[.40,.54,.075]} tint="#ad6b3e"/><Block position={[0,0,.052]} size={[.41,.082,.035]} color="#999da3"/></group>;
-  const axe=(h:V)=><group position={h} rotation={[.35-.65*swing,0,.5]}><Vox kind="log" position={[0,.15,0]} size={[.065,.36,.07]}/><Block position={[.03,.29,0]} size={[.22,.13,.079]} color="#a8afbb"/></group>;
-  return <>{chest(broken?1.29:0)}{broken&&flecks(impact,smooth(t,.79,1.02),'#a87c44')}
-   {t<1.18&&shield(shieldRest)}{t>=1.00&&axe(axeRest)}
-   {actor({id:'owner',p:[-.58,0,.46],style:'helper',time:t,yaw:2.0,face:'brave',look:t<1.1?impact:gift,crouch:.39*swing,
-    hand:t<1.00?lerp(lerp([-.43,1.48,.39],[-.12,.58,.40],swing),axeRest,rest):lerp(lerp(axeRest,shieldRest,grab),gift,smooth(t,1.18,swap)),held:h=>t<1.00?axe(h):t>=1.18&&t<swap?shield(h):null})}
-   {actor({id:'guard1',style:'friend',p:[.67,0,.58],time:t,yaw:-1.52,face:broken?'brave':'wow',look:gift,
-    hand:lerp(lerp([.34,.72,.56],gift,smooth(t,1.01,swap)),[.41,.94,.72],smooth(t,swap,1.83)),held:h=>t>=swap?shield(h):null})}
+  const broken=t>=.79, swing=smooth(t,.53,.79), rest=smooth(t,.81,1.02), take=smooth(t,1.03,1.24), swap=1.68;
+  const impact:V=[0,.61,.54], gift:V=[.12,1.02,.72], axeRest:V=[-.29,.55,.35], shieldRest:V=[.06,.51,.26];
+  const strikeHand:V=[-.13,.76,.52];
+  const heldAxe:V=lerp(lerp([-.47,1.67,.35],strikeHand,swing),axeRest,rest);
+  const shieldHand=lerp(lerp(axeRest,shieldRest,take),gift,smooth(t,1.24,swap));
+  const row=traverse([1.03,0,.84],[.60,0,.83],t,.94,1.43,.10,.13);
+  const receipt=smooth(t,1.37,swap), lift=smooth(t,swap,2.18);
+  const shield=(h:V)=> <group key="rescue-shield" position={h} rotation={[-.12,0,.14]}>
+   <Block color="#555a60" size={[.42,.56,.061]}/><Vox kind="planks" position={[0,0,.040]} size={[.36,.48,.026]} tint="#a56946"/>
+   <Block position={[0,.11,.058]} size={[.36,.067,.018]} color="#bfc6cc"/>
+  </group>;
+  const axe=(h:V)=><group key="opening-axe" position={h} rotation={[.22,0,-.69+1.7*swing+.43*rest]}>
+   <Vox kind="log" position={[0,.13,0]} size={[.055,.33,.057]}/><Block position={[.03,.28,0]} size={[.22,.13,.079]} color="#c2c9d3"/>
+  </group>;
+  return <>{chest(1.29*smooth(t,.79,1.00))}
+   {broken&&t<1.12&&flecks(impact,smooth(t,.79,1.12),'#b97837')}
+   {t<1.24&&shield(shieldRest)}{t>=1.02&&axe(axeRest)}
+   {actor({id:'owner',p:[-.55,0,.43],style:'helper',time:t,yaw:.74+.58*smooth(t,1.21,1.65),face:'brave',
+    look:t<1.18?impact:lerp(shieldRest,[.63,1.37,.81],smooth(t,1.24,1.65)),crouch:.61*(swing-rest)+.49*(take-smooth(t,1.25,1.46)),
+    recoil:.44*(swing-smooth(t,.81,1.12)),hand:t<1.02?heldAxe:lerp(shieldHand,[-.30,.80,.58],smooth(t,swap,2.05)),
+    held:h=>t<1.02?axe(h):t>=1.24&&t<swap?shield(h):null})}
+   {actor({id:'guard1',style:'friend',p:row.position,walk:t<1.43?row:undefined,time:t,
+    yaw:row.rotationY+angleDelta(row.rotationY,-.79)*smooth(t,1.38,1.74), face:broken?'brave':'wow',
+    look:t<1.08?impact:lerp(gift,[.42,1.11,1.47],lift),recoil:.25*(swing-rest),handSide:'left',
+    hand:t<1.34?undefined:lerp(lerp([.48,.82,.79],gift,receipt),[.43,1.21,1.15],lift),held:h=>t>=swap?shield(h):null})}
   </>;
  }
  if(film==='gold'&&beat==='owner'){
