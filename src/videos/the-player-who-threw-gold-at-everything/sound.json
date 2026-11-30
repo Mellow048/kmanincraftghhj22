@@ -1,0 +1,184 @@
+{
+  "film": "the-player-who-threw-gold-at-everything",
+  "music": {
+    "track": "Topics/ServerLore/up_happy.m4a",
+    "gain": -14,
+    "sections": [
+      {
+        "from": "1.01",
+        "trackFrom": 2.5,
+        "mood": "hope",
+        "why": "Continuous score under the mystery, danger and resolution."
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.01",
+      "to": "1.04",
+      "bed": "night"
+    },
+    {
+      "from": "2.01",
+      "to": "2.04",
+      "bed": "night"
+    },
+    {
+      "from": "3.01",
+      "to": "3.04",
+      "bed": "night"
+    },
+    {
+      "from": "4.01",
+      "to": "4.04",
+      "bed": "night"
+    },
+    {
+      "from": "5.01",
+      "to": "5.04",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.01",
+      "p": 0.38,
+      "sfx": "clank",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "1.02",
+      "p": 0.38,
+      "sfx": "drop",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "1.03",
+      "p": 0.38,
+      "sfx": "clank",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "1.04",
+      "p": 0.38,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "2.01",
+      "p": 0.38,
+      "sfx": "thud",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "2.02",
+      "p": 0.38,
+      "sfx": "clank",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "2.03",
+      "p": 0.38,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "2.04",
+      "p": 0.38,
+      "sfx": "rustle",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "3.01",
+      "p": 0.38,
+      "sfx": "power_up",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "3.02",
+      "p": 0.38,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "3.03",
+      "p": 0.38,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "3.04",
+      "p": 0.38,
+      "sfx": "thud",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "4.01",
+      "p": 0.38,
+      "sfx": "drop",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "4.02",
+      "p": 0.38,
+      "sfx": "clank",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "4.03",
+      "p": 0.38,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "4.04",
+      "p": 0.38,
+      "sfx": "clank",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "5.01",
+      "p": 0.38,
+      "sfx": "clank",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "5.02",
+      "p": 0.38,
+      "sfx": "step_stone",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "5.03",
+      "p": 0.38,
+      "sfx": "place",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    },
+    {
+      "cue": "5.04",
+      "p": 0.38,
+      "sfx": "chime",
+      "gain": -12,
+      "why": "Sync to the on-screen movement in this shot."
+    }
+  ]
+}
