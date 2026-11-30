@@ -31,6 +31,7 @@ import {
   subActor,
   subProp,
   timing,
+  tiptoeBackPose,
 } from "./kit";
 
 /**
@@ -91,24 +92,25 @@ export const scene1 = storyScene(timing, {
       ),
     },
 
-    // ---- 1.block (2.23s) -> 2 cuts: wide bakery door jam -> close-up baker frantically failing to move it ----
+    // ---- 1.block (2.23s) -> 2 cuts: REAL brick Bakery + wooden Door blocked by giant slime -> angry Baker close-up! ----
     {
       cue: "1.block",
-      ...cam.push({ on: on(PLACE.street, -1.1, 1.05, 2.6), dist: 9.8, to: 8.6, yaw: -16, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.street, -2.2, 1.45, 2.4), dist: 9.8, to: 8.6, yaw: 18, pitch: 8, fov: 52 }),
       zone: "street",
       look: "overworld-day",
       subjects: [subProp("bakery-slime", [0, 0.95, 0], [1.8, 1.8, 1.8]), subActor("baker")],
-      note: "Giant sleepy slime squashes right against the brick bakery doorway while the Baker jogs briskly forward facing it angrily!",
+      note: "Giant sleepy green slime squashes flush RIGHT IN FRONT of the real oak Bakery Door beneath the BAKERY sign & striped awning while the Baker jogs up furiously!",
       stage: (t) => {
-        const wb = moveBetween(on(PLACE.street, -0.15, 0, 1.4), on(PLACE.street, -0.45, 0, 2.6), t, 0, 0.72);
-        const passer = moveBetween(on(PLACE.street, 1.7, 0, -1.0), on(PLACE.street, 1.7, 0, 4.5), t, 0, 1.1);
+        const slimePos = on(PLACE.street, -3.15, 0, 2.4);
+        const wb = moveBetween(on(PLACE.street, -0.75, 0, 1.35), on(PLACE.street, -1.25, 0, 2.4), t, 0, 0.72);
+        const passer = moveBetween(on(PLACE.street, 1.5, 0, -1.0), on(PLACE.street, 1.5, 0, 4.2), t, 0, 1.1);
         return (
           <>
-            <group key="bakery-slime" position={on(PLACE.street, -1.95, Math.abs(Math.sin(t * 4)) * 0.08, 2.4)}>
-              <SlimeCube size={1.8} rotationY={Math.PI / 2} hopHeight={0.22} hopSpeed={3.2} time={t} mood="sleepy" />
+            <group key="bakery-slime" position={on(PLACE.street, -3.15, Math.abs(Math.sin(t * 4)) * 0.08, 2.4)}>
+              <SlimeCube size={1.8} rotationY={Math.PI / 2} hopHeight={0.18} hopSpeed={3.2} time={t} mood="sleepy" />
             </group>
             <group key="baker" position={wb.position}>
-              <Player who={5} rotationY={wb.moving ? wb.rotationY : -0.75} animation={wb.moving ? "run" : "panic"} animDistance={wb.animDistance * 1.15} face="angry" time={fastClock(t)} />
+              <Player who={5} rotationY={wb.moving ? wb.rotationY : faceTo(wb.position, slimePos)} animation={wb.moving ? "run" : "panic"} animDistance={wb.animDistance * 1.15} face="angry" time={fastClock(t)} />
             </group>
             <Player who={8} position={passer.position} rotationY={passer.rotationY} animation={passer.moving ? "walk" : "idle"} animDistance={passer.animDistance * 1.1} face="wow" time={fastClock(t, 1.8, 0.4)} />
           </>
@@ -118,50 +120,51 @@ export const scene1 = storyScene(timing, {
     {
       cue: "1.block",
       cut: 1.12,
-      ...cam.push({ on: on(PLACE.street, -1.25, 1.05, 2.5), dist: 10.6, to: 9.4, yaw: 14, pitch: 8, fov: 50, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.street, -2.4, 1.45, 2.4), dist: 9.5, to: 8.4, yaw: 20, pitch: 8, fov: 50, ease: "outExpo" }),
       zone: "street",
       look: "overworld-day",
       subjects: [subActor("baker-cu"), subProp("bakery-slime-cu", [0, 0.95, 0], [1.8, 1.8, 1.8])],
-      note: "Close-up comedy beat: Baker jumps angrily shouting MY BAKERY while the sleepy slime wobbles unbothered!",
+      note: "Close-up comedy beat right by the wooden Bakery Door: Baker jumps shouting MY BAKERY while the giant sleepy slime plugs the doorway!",
       stage: (t) => (
         <>
-          <group key="baker-cu" position={on(PLACE.street, -0.35, Math.abs(Math.sin(t * 7)) * 0.16, 2.6)}>
-            <Player who={5} rotationY={0.35} animation="panic" face="angry" time={fastClock(t, 2.2)} />
+          <group key="baker-cu" position={on(PLACE.street, -1.25, Math.abs(Math.sin(t * 7)) * 0.16, 2.55)}>
+            <Player who={5} rotationY={0.42} animation="panic" face="angry" time={fastClock(t, 2.2)} />
           </group>
-          <group key="bakery-slime-cu" position={on(PLACE.street, -1.9, Math.abs(Math.sin(t * 5)) * 0.12, 2.4)}>
-            <SlimeCube size={1.8} rotationY={Math.PI / 2} hopHeight={0.26} hopSpeed={4.0} time={t} mood="sleepy" />
+          <group key="bakery-slime-cu" position={on(PLACE.street, -3.15, Math.abs(Math.sin(t * 5)) * 0.12, 2.4)}>
+            <SlimeCube size={1.8} rotationY={Math.PI / 2} hopHeight={0.2} hopSpeed={4.0} time={t} mood="sleepy" />
           </group>
-          <Bubble text="MY BAKERY!!" dark position={on(PLACE.street, -0.35, 2.4, 2.6)} scale={0.42 * pop(t, 0.08)} />
+          <Bubble text="MY BAKERY!!" dark position={on(PLACE.street, -1.25, 2.4, 2.55)} scale={0.42 * pop(t, 0.08)} />
         </>
       ),
     },
 
-    // ---- 1.freeze (2.23s) -> 2 cuts: 3 villagers walking forward slam on brakes -> fast tiptoe retreat! ----
+    // ---- 1.freeze (2.23s) -> 2 LOGICAL cuts: 3 villagers spot slime AHEAD -> tiptoe BACKWARDS into completely CLEAR open street behind them! ----
     {
       cue: "1.freeze",
-      ...cam.push({ on: on(PLACE.street, 0, 1.05, 3.6), dist: 9.6, to: 8.2, yaw: -12, pitch: 9, fov: 50, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.street, 0, 1.1, 4.0), dist: 9.8, to: 8.5, yaw: -14, pitch: 9, fov: 50, ease: "outExpo" }),
       zone: "street",
       look: "overworld-day",
       subjects: [subActor("v1"), subActor("v2"), subActor("v3")],
-      note: "Three townsfolk walking forward slam on the brakes into synchronized shockRecoilPose when a slime hops in front!",
+      note: "Cut 1: Three villagers walk forward (+Z) toward a bouncing slime directly AHEAD of them (z = 6.3), then slam on the brakes into synchronized shockRecoilPose staring at it!",
       stage: (t) => {
-        const freeze = t >= 0.45;
-        const p1 = moveBetween(on(PLACE.street, -0.9, 0, 2.4), on(PLACE.street, -0.9, 0, 3.6), t, 0, 0.45);
-        const p2 = moveBetween(on(PLACE.street, 0.0, 0, 2.1), on(PLACE.street, 0.0, 0, 3.3), t, 0, 0.45);
-        const p3 = moveBetween(on(PLACE.street, 0.9, 0, 2.5), on(PLACE.street, 0.9, 0, 3.7), t, 0, 0.45);
-        const rec = freeze ? shockRecoilPose((t - 0.45) * 2.2) : undefined;
+        const freeze = t >= 0.44;
+        const slimePos = on(PLACE.street, 0.35, 0, 6.2);
+        const p1 = moveBetween(on(PLACE.street, -0.95, 0, 2.3), on(PLACE.street, -0.95, 0, 3.5), t, 0, 0.44);
+        const p2 = moveBetween(on(PLACE.street, 0.0, 0, 2.0), on(PLACE.street, 0.0, 0, 3.2), t, 0, 0.44);
+        const p3 = moveBetween(on(PLACE.street, 0.95, 0, 2.4), on(PLACE.street, 0.95, 0, 3.6), t, 0, 0.44);
+        const rec = freeze ? shockRecoilPose((t - 0.44) * 2.3) : undefined;
         return (
           <>
             <group key="v1" position={p1.position}>
-              <Player who={1} rotationY={0.08} animation={p1.moving ? "walk" : "idle"} animDistance={p1.animDistance} pose={rec} face={freeze ? "scared" : "smile"} time={fastClock(t)} />
+              <Player who={1} rotationY={0.1} animation={p1.moving ? "walk" : "idle"} animDistance={p1.animDistance} pose={rec} face={freeze ? "scared" : "smile"} time={fastClock(t)} />
             </group>
             <group key="v2" position={p2.position}>
-              <Player who={4} rotationY={0} animation={p2.moving ? "walk" : "idle"} animDistance={p2.animDistance} pose={rec} face={freeze ? "fear" : "smile"} time={fastClock(t, 2, 0.3)} />
+              <Player who={4} rotationY={0.05} animation={p2.moving ? "walk" : "idle"} animDistance={p2.animDistance} pose={rec} face={freeze ? "fear" : "smile"} time={fastClock(t, 2, 0.3)} />
             </group>
             <group key="v3" position={p3.position}>
               <Player who={7} rotationY={-0.08} animation={p3.moving ? "walk" : "idle"} animDistance={p3.animDistance} pose={rec} face={freeze ? "wow" : "smile"} time={fastClock(t, 2, 0.6)} />
             </group>
-            <SlimeCube position={on(PLACE.street, 0, 0, 0.8 + t * 0.9)} size={1.6} hopHeight={0.55} hopSpeed={4.5} time={t} mood="curious" />
+            <SlimeCube position={slimePos} size={1.65} rotationY={Math.PI} hopHeight={0.42} hopSpeed={4.2} time={t} mood="curious" />
           </>
         );
       },
@@ -169,25 +172,29 @@ export const scene1 = storyScene(timing, {
     {
       cue: "1.freeze",
       cut: 1.1,
-      ...cam.push({ on: on(PLACE.street, 0, 1.05, 5.0), dist: 8.6, to: 7.4, yaw: 14, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.street, 0, 1.1, 2.2), dist: 9.8, to: 11.0, yaw: 14, pitch: 9, fov: 50 }),
       zone: "street",
       look: "overworld-day",
       subjects: [subActor("v1-b"), subActor("v2-b")],
-      note: "Fast comedic retreat down the planks as villagers tiptoe rapidly backward away from the bouncy slime!",
+      note: "Cut 2: Eyes locked FORWARD on the slime ahead at z = 6.2, all three villagers TIPTOE BACKWARDS (-Z) into the wide-open empty road behind them (ZERO slime behind)!",
       stage: (t) => {
-        const b1 = moveBetween(on(PLACE.street, -0.8, 0, 3.6), on(PLACE.street, -0.8, 0, 6.2), t, 0, 1.08);
-        const b2 = moveBetween(on(PLACE.street, 0.8, 0, 3.8), on(PLACE.street, 0.8, 0, 6.4), t, 0, 1.08);
-        const b3 = moveBetween(on(PLACE.street, 0.0, 0, 3.3), on(PLACE.street, 0.0, 0, 5.9), t, 0, 1.08);
+        const slimePos = on(PLACE.street, 0.35, 0, 6.2);
+        const u = ease(ramp(t, 0, 1.08));
+        const p1 = on(PLACE.street, -0.95, 0, 3.5 - u * 2.45);
+        const p2 = on(PLACE.street, 0.0, 0, 3.2 - u * 2.45);
+        const p3 = on(PLACE.street, 0.95, 0, 3.6 - u * 2.45);
         return (
           <>
-            <group key="v1-b" position={b1.position}>
-              <Player who={1} rotationY={b1.rotationY} animation={b1.moving ? "creep" : "idle"} animDistance={b1.animDistance * 1.45} face="scared" time={fastClock(t, 2.3)} />
+            <group key="v1-b" position={p1}>
+              <Player who={1} rotationY={faceTo(p1, slimePos)} pose={tiptoeBackPose(t, 0)} face="scared" />
             </group>
-            <group key="v2-b" position={b2.position}>
-              <Player who={4} rotationY={b2.rotationY} animation={b2.moving ? "creep" : "idle"} animDistance={b2.animDistance * 1.45} face="fear" time={fastClock(t, 2.3, 0.3)} />
+            <group key="v2-b" position={p2}>
+              <Player who={4} rotationY={faceTo(p2, slimePos)} pose={tiptoeBackPose(t, 1.1)} face="fear" />
             </group>
-            <Player who={7} position={b3.position} rotationY={b3.rotationY} animation={b3.moving ? "creep" : "idle"} animDistance={b3.animDistance * 1.45} face="wow" time={fastClock(t, 2.3, 0.6)} />
-            <SlimeCube position={on(PLACE.street, 0, 0, 1.6 + t * 1.1)} size={1.6} hopHeight={0.55} hopSpeed={4.5} time={t} mood="curious" />
+            <group position={p3}>
+              <Player who={7} rotationY={faceTo(p3, slimePos)} pose={tiptoeBackPose(t, 2.2)} face="wow" />
+            </group>
+            <SlimeCube position={slimePos} size={1.65} rotationY={Math.PI} hopHeight={0.36} hopSpeed={4.0} time={t} mood="curious" />
           </>
         );
       },

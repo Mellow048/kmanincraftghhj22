@@ -1,20 +1,142 @@
 import React from "react";
-import { BannerFlag, VillageStreet } from "../../../Topics/Explainer";
-import { Block, Clouds, Dust, Glow, GodRay, LightPool, Sign, Torch, Vox, Zone } from "../../engine";
+import { BannerFlag } from "../../../Topics/Explainer";
+import { Block, Clouds, Dust, Glow, GodRay, LightPool, Sign, SolidBox, Torch, Vox, Zone } from "../../engine";
 import { BreadLoafProp, EmeraldStack, IronSwordProp, PLACE, on } from "./kit";
 
 /**
- * Film 3 Remastered World — 4 Architecturally Enclosed Explainer Sets (ZERO empty grass void!):
- * 1. `city`:        Full `<VillageStreet />` Emerald Spawn Boulevard + Sterling's Gold Promoter Booth
+ * Original 100%-Custom Minecraft "Emerald Grand Exchange Plaza" (ZERO reused VillageStreet!):
+ * Sleek Sandstone & Quartz trading promenade, Deepslate & Glowing Emerald trade lanes,
+ * towering modern Quartz/Deepslate/Cyan-Glass Exchange Towers, Triumphal Emerald Arch,
+ * Sea-Lantern Obsidian Pillars, and manicured Emerald Planters!
+ */
+const EmeraldGrandExchange: React.FC<{ base: [number, number, number]; night?: boolean }> = ({
+  base,
+  night = false,
+}) => {
+  const towerPositions: Array<[number, number, number, string]> = [
+    [-13.4, -10.5, 11.5, "#19b868"],
+    [-13.4, -0.5, 13.5, "#24a8d8"],
+    [-13.4, 9.5, 10.5, "#e8b434"],
+    [13.4, -10.5, 12.0, "#24a8d8"],
+    [13.4, -0.5, 13.0, "#19b868"],
+    [13.4, 9.5, 11.0, "#e8b434"],
+  ];
+
+  return (
+    <group position={base}>
+      {/* Sub-ground warm sandstone foundation (top safely <= -0.008 so avatars never Z-fight!) */}
+      <Block position={[0, -0.32, 0]} size={[76, 0.56, 76]} color="#cbb589" />
+      {/* Grand Quartz & Polished Sandstone Plaza Promenade (x = -10.5..+10.5, z = -16..+20) */}
+      <Block position={[0, -0.05, 1]} size={[21, 0.08, 38]} color="#ece6d8" />
+      {/* Sleek Polished Deepslate Central Trade Carpet running straight north to Sterling's Gold Booth */}
+      <Block position={[0, -0.015, 2]} size={[5.8, 0.02, 34]} color="#2b3242" />
+      {/* Glowing Emerald Accent Trade Rails flanking the central boulevard */}
+      <Block position={[-3.15, -0.014, 2]} size={[0.42, 0.02, 34]} color="#1fd168" emissive="#129947" emissiveIntensity={0.35} />
+      <Block position={[3.15, -0.014, 2]} size={[0.42, 0.02, 34]} color="#1fd168" emissive="#129947" emissiveIntensity={0.35} />
+      {/* Crisp Quartz Checkered Cross-Tiles along the Exchange Boulevard */}
+      {[-12, -8, -4, 0, 4, 8, 12].map((cz) => (
+        <React.Fragment key={cz}>
+          <Block position={[-6.4, -0.014, cz]} size={[3.6, 0.02, 2.2]} color="#dfd5c0" />
+          <Block position={[6.4, -0.014, cz]} size={[3.6, 0.02, 2.2]} color="#dfd5c0" />
+          <Block position={[0, -0.012, cz]} size={[2.2, 0.012, 0.35]} color="#f0c846" />
+        </React.Fragment>
+      ))}
+
+      {/* Grand Quartz, Deepslate & Emerald Triumphal Exchange Arch enclosing the north skyline (z = -15.2) */}
+      <group position={[0, 0, -15.2]}>
+        <Block position={[-6.4, 4.2, 0]} size={[2.4, 8.4, 2.4]} color="#edf0f5" />
+        <Block position={[6.4, 4.2, 0]} size={[2.4, 8.4, 2.4]} color="#edf0f5" />
+        <Block position={[-6.4, 4.2, 1.24]} size={[0.55, 7.2, 0.14]} color="#1fd168" emissive="#10a84e" emissiveIntensity={0.4} />
+        <Block position={[6.4, 4.2, 1.24]} size={[0.55, 7.2, 0.14]} color="#1fd168" emissive="#10a84e" emissiveIntensity={0.4} />
+        <Block position={[0, 8.4, 0]} size={[15.8, 1.65, 2.6]} color="#272e3d" />
+        <Block position={[0, 9.45, 0]} size={[16.4, 0.45, 2.9]} color="#f2c43a" metalness={0.35} roughness={0.35} />
+        {/* Glowing Giant Emerald Exchange Crest atop the Triumphal Arch */}
+        <Block position={[0, 10.6, 0]} size={[1.4, 1.9, 0.7]} color="#25e874" emissive="#16b856" emissiveIntensity={0.65} />
+        <Block position={[0, 10.6, 0.38]} size={[0.8, 1.25, 0.15]} color="#8affb8" emissive="#52f592" emissiveIntensity={0.7} castShadow={false} />
+        {/* Low perimeter quartz balustrade closing off north horizon */}
+        <Block position={[-11.5, 2.2, -1.2]} size={[9.5, 4.4, 1.2]} color="#dce2eb" />
+        <Block position={[11.5, 2.2, -1.2]} size={[9.5, 4.4, 1.2]} color="#dce2eb" />
+        <Block position={[0, 2.0, -5.0]} size={[26, 4.0, 1.4]} color="#c9d3e0" />
+      </group>
+
+      {/* Six Towering Modern Quartz, Deepslate & Cyan-Glass Financial Exchange Towers (x = ±13.4) */}
+      {towerPositions.map(([tx, tz, th, accent], idx) => {
+        const inward = tx < 0 ? 1 : -1;
+        return (
+          <group key={idx} position={[tx, 0, tz]}>
+            {/* Polished deepslate podium */}
+            <Block position={[0, 1.1, 0]} size={[6.0, 2.2, 7.6]} color="#2c3342" />
+            {/* Sleek white quartz tower body */}
+            <Block position={[0, 2.2 + (th - 2.2) * 0.5, 0]} size={[5.6, th - 2.2, 7.2]} color="#eff2f7" />
+            {/* Vertical cyan-tinted skyscraper glass curtain bays facing the plaza */}
+            {[-2.0, 0, 2.0].map((wz, wi) => (
+              <Block
+                key={wi}
+                position={[inward * 2.83, 2.4 + (th - 3.2) * 0.5, wz]}
+                size={[0.12, th - 3.6, 1.35]}
+                color={night ? "#4ad8ff" : "#5bbcd6"}
+                emissive={night ? "#2ab8e6" : "#2e8fa8"}
+                emissiveIntensity={night ? 0.85 : 0.25}
+              />
+            ))}
+            {/* Horizontal gold & emerald financial ticker bands */}
+            <Block position={[inward * 2.86, 2.35, 0]} size={[0.14, 0.34, 7.3]} color={accent} emissive={accent} emissiveIntensity={0.45} />
+            <Block position={[0, th + 0.3, 0]} size={[6.2, 0.6, 7.8]} color="#252c3a" />
+            <Block position={[0, th + 0.72, 0]} size={[5.0, 0.28, 6.6]} color="#f0c43a" metalness={0.35} roughness={0.35} />
+            {/* Rooftop emerald/gold spire */}
+            <Block position={[0, th + 1.45, 0]} size={[0.7, 1.2, 0.7]} color={accent} emissive={accent} emissiveIntensity={0.55} />
+            <SolidBox name={`exchange-tower-${idx}`} position={[tx + base[0], th * 0.5, tz + base[2]]} size={[6.0, th, 7.6]} />
+          </group>
+        );
+      })}
+
+      {/* Sleek Obsidian & Sea-Lantern Plaza Lamp Pillars (wide open central sightline z = -5..+2!) */}
+      {[
+        [-7.6, -10.5],
+        [7.6, -10.5],
+        [-7.6, 3.6],
+        [7.6, 3.6],
+        [-7.6, 11.5],
+        [7.6, 11.5],
+      ].map(([lx, lz], i) => (
+        <group key={i} position={[lx!, 0, lz!]}>
+          <Block position={[0, 0.25, 0]} size={[0.88, 0.5, 0.88]} color="#282f3d" />
+          <Block position={[0, 2.2, 0]} size={[0.38, 3.6, 0.38]} color="#3b4354" />
+          <Block position={[0, 4.25, 0]} size={[0.56, 0.56, 0.56]} color="#aef8ff" emissive="#6ae8ff" emissiveIntensity={night ? 1.5 : 0.75} />
+          <Block position={[0, 4.65, 0]} size={[0.72, 0.22, 0.72]} color="#f0c43a" />
+          {/* Manicured quartz planter beside outer tower */}
+          <Block position={[lx! < 0 ? -1.45 : 1.45, 0.38, 0]} size={[1.4, 0.76, 2.2]} color="#e6e9f0" />
+          <Block position={[lx! < 0 ? -1.45 : 1.45, 0.92, 0]} size={[1.1, 0.52, 1.85]} color="#2f9e44" />
+        </group>
+      ))}
+
+      {/* South Emerald Fountain Monument closing any reverse south angle cleanly */}
+      <group position={[0, 0, 17.5]}>
+        <Block position={[0, 0.4, 0]} size={[5.8, 0.8, 5.8]} color="#e8ecf2" />
+        <Block position={[0, 0.72, 0]} size={[4.8, 0.2, 4.8]} color="#35b8e8" emissive="#1c8cb8" emissiveIntensity={0.3} />
+        <Block position={[0, 1.8, 0]} size={[1.2, 2.6, 1.2]} color="#2a3140" />
+        <Block position={[0, 3.5, 0]} size={[1.1, 1.45, 1.1]} color="#25e874" emissive="#16b856" emissiveIntensity={0.65} />
+      </group>
+
+      <LightPool position={[0, 0.02, -3]} width={15} depth={18} color="#fff7d6" opacity={0.14} />
+      <GodRay position={[0, 9.5, -6]} width={6.8} height={16} color="#fff3cc" opacity={0.07} />
+      <Dust position={[0, 3.4, -2]} area={[18, 6, 20]} count={45} size={0.05} color="#a8ffcf" opacity={0.42} seed={31} speed={0.22} />
+    </group>
+  );
+};
+
+/**
+ * Film 3 Remastered World — 4 100%-Original Architecturally Enclosed Explainer Sets (ZERO reused VillageStreet!):
+ * 1. `city`:        Original Emerald Grand Exchange Financial Plaza + Sterling's Gold Promoter Booth
  * 2. `colosseum`:   Enclosed Stonebrick & Quartz Math Amphitheater with colonnade pillars, crimson/gold banners & braziers
  * 3. `observatory`: Starlit Marble & Obsidian Planet Observatory with brass celestial arches & glowing star lanterns
  * 4. `workshop`:    Twin Real-Craft Forge & Bakery Bay vs Dark Cobwebbed Empty Scheme Vault
  */
 export const World: React.FC<{ night?: boolean }> = ({ night = false }) => (
   <>
-    {/* ---- ZONE 1: Emerald City Spawn Boulevard (`VillageStreet` + Gold Booth) ---- */}
+    {/* ---- ZONE 1: Original Emerald Grand Exchange Plaza + Gold Promoter Booth ---- */}
     <Zone name="city">
-      <VillageStreet position={PLACE.city} night={night} />
+      <EmeraldGrandExchange base={PLACE.city} night={night} />
       {/* Sterling's Golden Promoter Booth cleanly positioned north on the plaza */}
       <group position={on(PLACE.city, 0, 0, -5.8)}>
         <Vox kind="stoneBrick" position={[0, 0.18, 0]} size={[4.2, 0.36, 2.4]} />
@@ -34,8 +156,8 @@ export const World: React.FC<{ night?: boolean }> = ({ night = false }) => (
         <EmeraldStack position={[-1.1, 1.34, 0.55]} count={5} scale={0.85} />
         <EmeraldStack position={[1.1, 1.34, 0.55]} count={5} scale={0.85} />
       </group>
-      <BannerFlag position={on(PLACE.city, -3.4, 0, -2.5)} color="#1ec85c" trim="#ffd84d" />
-      <BannerFlag position={on(PLACE.city, 3.4, 0, -2.5)} color="#1ec85c" trim="#ffd84d" />
+      <BannerFlag position={on(PLACE.city, -3.9, 0, -5.4)} color="#1ec85c" trim="#ffd84d" />
+      <BannerFlag position={on(PLACE.city, 3.9, 0, -5.4)} color="#1ec85c" trim="#ffd84d" />
       <Clouds y={48} center={PLACE.city} />
     </Zone>
 

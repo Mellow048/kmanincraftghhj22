@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import * as THREE from "three";
 import {
   Block,
   Dust,
@@ -69,29 +71,31 @@ function mkPose(p: Partial<Pose>): Pose {
   return { ...getPose("idle", 0), ...p };
 }
 
-/** Expressive sad/bowed-head pose with gentle breathing sway. */
+/** Expressive sad/bowed-head pose with gentle breathing sway (unified bodyPitch, torso stays bolted!). */
 export function sadPose(t = 0): Pose {
   return mkPose({
-    torso: [0.2 + Math.sin(t * 2.2) * 0.03, 0, 0],
-    head: [0.36 + Math.sin(t * 2.2) * 0.04, 0, 0],
+    bodyPitch: 0.12 + Math.sin(t * 2.2) * 0.02,
+    torso: [0, 0, 0],
+    head: [0.24 + Math.sin(t * 2.2) * 0.03, 0, 0],
     armR: [0.08, 0, -0.06],
     armL: [0.08, 0, 0.06],
-    bodyY: -0.06,
+    bodyY: -0.04,
   });
 }
 
 /**
  * Full-body VERTICAL overhead chop pose (for Rico's Diamond Axe cleaving Owen's fence gate!).
- * Right arm winds HIGH overhead (`-2.94 rad`) then SLAMS STRAIGHT VERTICALLY DOWN (`-0.36 rad`)
- * while the torso drives forward in the vertical `Y-Z` plane — ZERO sideways swings!
+ * Unified `bodyPitch` + `bodyYaw` keeps head, shoulders & torso locked as ONE rigid Minecraft body!
  */
 export function chopPose(progress: number): Pose {
   const p = clamp01(progress);
   if (p < 0.36) {
     const u = ease(p / 0.36);
     return mkPose({
-      torso: [-0.26 * u, -0.3 * u, 0],
-      head: [0.12 * u, 0.24 * u, 0],
+      bodyPitch: -0.18 * u,
+      bodyYaw: -0.24 * u,
+      torso: [0, 0, 0],
+      head: [0.08 * u, 0.2 * u, 0],
       armR: [-2.94 * u, -0.06 * u, -0.06 * u],
       armL: [-0.55 * u, 0, 0.32 * u],
       legR: [-0.24 * u, 0, 0],
@@ -102,8 +106,10 @@ export function chopPose(progress: number): Pose {
   if (p < 0.72) {
     const u = ease((p - 0.36) / 0.36);
     return mkPose({
-      torso: [-0.26 + 0.74 * u, -0.3 + 0.62 * u, 0],
-      head: [0.12 - 0.24 * u, 0.24 - 0.42 * u, 0],
+      bodyPitch: -0.18 + 0.46 * u,
+      bodyYaw: -0.24 + 0.52 * u,
+      torso: [0, 0, 0],
+      head: [0.08 - 0.16 * u, 0.2 - 0.34 * u, 0],
       armR: [-2.94 + 2.58 * u, -0.06 + 0.1 * u, -0.06],
       armL: [-0.55 + 1.0 * u, 0, 0.32 + 0.2 * u],
       legR: [-0.24 + 0.62 * u, 0, 0],
@@ -113,8 +119,10 @@ export function chopPose(progress: number): Pose {
   }
   const u = ease((p - 0.72) / 0.28);
   return mkPose({
-    torso: [0.48 - 0.32 * u, 0.32 - 0.22 * u, 0],
-    head: [-0.12 + 0.12 * u, -0.18 + 0.14 * u, 0],
+    bodyPitch: 0.28 - 0.18 * u,
+    bodyYaw: 0.28 - 0.18 * u,
+    torso: [0, 0, 0],
+    head: [-0.08 + 0.08 * u, -0.14 + 0.1 * u, 0],
     armR: [-0.36 - 0.32 * u, 0.04 * (1 - u), -0.04],
     armL: [0.45 - 0.35 * u, 0, 0.52 - 0.32 * u],
     legR: [0.38 - 0.24 * u, 0, 0],
@@ -123,15 +131,17 @@ export function chopPose(progress: number): Pose {
   });
 }
 
-/** Physical reach / trade / hang-sign pose (`0..0.48` extend -> `0.48..1` pull back / settle). */
+/** Physical reach / trade / hang-sign pose (unified bodyPitch + bodyYaw, ZERO torso disconnect!). */
 export function reachGrabPose(progress: number, high = false): Pose {
   const p = clamp01(progress);
   const armTarget = high ? -2.28 : -1.48;
   if (p < 0.48) {
     const u = ease(p / 0.48);
     return mkPose({
-      torso: [0.14 * u, -0.14 * u, 0],
-      head: [(high ? -0.35 : 0.08) * u, 0.1 * u, 0],
+      bodyPitch: (high ? -0.08 : 0.12) * u,
+      bodyYaw: -0.12 * u,
+      torso: [0, 0, 0],
+      head: [(high ? -0.24 : 0.06) * u, 0.1 * u, 0],
       armR: [armTarget * u, 0.08 * u, -0.06 * u],
       armL: [-0.32 * u, 0, 0.18 * u],
       legR: [0.16 * u, 0, 0],
@@ -141,8 +151,10 @@ export function reachGrabPose(progress: number, high = false): Pose {
   }
   const u = ease((p - 0.48) / 0.52);
   return mkPose({
-    torso: [0.14 * (1 - u), -0.14 + 0.26 * u, 0],
-    head: [(high ? -0.35 : 0.08) * (1 - u), 0.1 * (1 - u), 0],
+    bodyPitch: (high ? -0.08 : 0.12) * (1 - u),
+    bodyYaw: -0.12 + 0.22 * u,
+    torso: [0, 0, 0],
+    head: [(high ? -0.24 : 0.06) * (1 - u), 0.1 * (1 - u), 0],
     armR: [armTarget + (-0.95 - armTarget) * u, 0.08 * (1 - u), -0.06],
     armL: [-0.32 - 0.24 * u, 0, 0.18],
     legR: [0.16 * (1 - u), 0, 0],
@@ -151,43 +163,55 @@ export function reachGrabPose(progress: number, high = false): Pose {
   });
 }
 
-/** Snappy crouch / kneel pose (petting Grandpa wolf, tagging Sheep, dropping Anvil!). */
+/**
+ * Natural connected crouch / kneel pose (petting Grandpa wolf, tagging pets, dropping Anvil!).
+ * `torso: [0, 0, 0]` ensures head, shoulders, arms & torso ALWAYS move together cleanly via `bodyPitch`!
+ */
 export function quickCrouchPose(progress: number, reach = true): Pose {
   const u = ease(clamp01(progress));
   return mkPose({
-    torso: [0.54 * u, 0, 0],
-    head: [0.24 * u, 0, 0],
-    armR: [(reach ? -1.18 : -0.58) * u, 0, -0.06 * u],
-    armL: [(reach ? -0.92 : -0.46) * u, 0, 0.14 * u],
-    legR: [-0.56 * u, 0, 0],
-    legL: [0.44 * u, 0, 0],
-    bodyY: -0.26 * u,
+    bodyPitch: 0.22 * u,
+    torso: [0, 0, 0],
+    head: [0.06 * u, 0, 0],
+    armR: [(reach ? -1.32 : -0.58) * u, 0, -0.06 * u],
+    armL: [(reach ? -0.96 : -0.46) * u, 0, 0.12 * u],
+    legR: [-0.84 * u, 0, 0],
+    legL: [-0.68 * u, 0, 0],
+    kneeR: [1.34 * u, 0, 0],
+    kneeL: [1.18 * u, 0, 0],
+    bodyY: -0.24 * u,
   });
 }
 
-/** Two-handed physical chest-lid lift pose (eliminates magic self-opening chests!). */
+/** Two-handed physical chest-lid lift pose (unified bodyPitch, ZERO torso disconnect!). */
 export function openChestPose(progress: number): Pose {
   const p = clamp01(progress);
   if (p < 0.4) {
     const u = ease(p / 0.4);
     return mkPose({
-      torso: [0.36 * u, 0, 0],
-      head: [0.28 * u, 0, 0],
+      bodyPitch: 0.22 * u,
+      torso: [0, 0, 0],
+      head: [0.12 * u, 0, 0],
       armR: [-1.25 * u, 0, -0.08 * u],
       armL: [-1.25 * u, 0, 0.08 * u],
-      legR: [0.12 * u, 0, 0],
-      legL: [-0.12 * u, 0, 0],
+      legR: [-0.28 * u, 0, 0],
+      legL: [-0.28 * u, 0, 0],
+      kneeR: [0.42 * u, 0, 0],
+      kneeL: [0.42 * u, 0, 0],
       bodyY: -0.08 * u,
     });
   }
   const u = ease((p - 0.4) / 0.6);
   return mkPose({
-    torso: [0.36 - 0.24 * u, 0, 0],
-    head: [0.28 - 0.1 * u, 0, 0],
+    bodyPitch: 0.22 - 0.14 * u,
+    torso: [0, 0, 0],
+    head: [0.12 - 0.06 * u, 0, 0],
     armR: [-1.25 - 0.65 * u, 0, -0.14],
     armL: [-1.25 - 0.65 * u, 0, 0.14],
-    legR: [0.12 * (1 - u), 0, 0],
-    legL: [-0.12 * (1 - u), 0, 0],
+    legR: [-0.28 * (1 - u), 0, 0],
+    legL: [-0.28 * (1 - u), 0, 0],
+    kneeR: [0.42 * (1 - u), 0, 0],
+    kneeL: [0.42 * (1 - u), 0, 0],
     bodyY: -0.08 + 0.08 * u,
   });
 }
@@ -196,8 +220,9 @@ export function openChestPose(progress: number): Pose {
 export function holdBookPose(progress: number): Pose {
   const u = ease(clamp01(progress));
   return mkPose({
-    torso: [0.1 * u, 0, 0],
-    head: [0.32 * u, 0, 0],
+    bodyPitch: 0.06 * u,
+    torso: [0, 0, 0],
+    head: [0.28 * u, 0, 0],
     armR: [-1.28 * u, -0.28 * u, -0.1 * u],
     armL: [-1.28 * u, 0.28 * u, 0.1 * u],
     legR: [0.04 * u, 0, 0],
@@ -210,24 +235,27 @@ export function holdBookPose(progress: number): Pose {
 export function restHandPose(progress: number): Pose {
   const u = ease(clamp01(progress));
   return mkPose({
-    torso: [0.24 * u, -0.12 * u, 0],
-    head: [0.22 * u, 0.1 * u, 0.08 * u],
+    bodyPitch: 0.14 * u,
+    bodyYaw: -0.1 * u,
+    torso: [0, 0, 0],
+    head: [0.14 * u, 0.08 * u, 0.06 * u],
     armR: [-1.15 * u, -0.18 * u, -0.08 * u],
     armL: [-0.25 * u, 0, 0.1 * u],
     legR: [0.06 * u, 0, 0],
     legL: [-0.06 * u, 0, 0],
-    bodyY: -0.06 * u,
+    bodyY: -0.04 * u,
   });
 }
 
-/** Snappy shock/recoil pose. */
+/** Snappy shock/recoil pose (unified bodyPitch, ZERO torso disconnect!). */
 export function shockRecoilPose(t: number): Pose {
   const u = ease(clamp01(t * 2.8));
   return blendPose(
     getPose("idle", 0),
     mkPose({
-      torso: [-0.22, 0, 0],
-      head: [-0.16, Math.sin(t * 14) * 0.07, 0],
+      bodyPitch: -0.16,
+      torso: [0, 0, 0],
+      head: [-0.04, Math.sin(t * 14) * 0.07, 0],
       armR: [-1.7, 0, -0.45],
       armL: [-1.7, 0, 0.45],
       legR: [-0.14, 0, 0],
@@ -436,6 +464,53 @@ export const GrandpaActor: React.FC<{
   />
 );
 
+/**
+ * TRUE World-Space Camera-Facing Billboard NameTag!
+ * Inverts any parent group rotation (`parentWorldQuat.invert().multiply(camera.quaternion)`)
+ * so pet & player name tags ALWAYS face the camera dead-on — NEVER sideways or backwards!
+ */
+export const CameraNameTag: React.FC<{
+  text: string;
+  position?: Vec3;
+  scale?: number;
+  color?: string;
+}> = ({ text, position = [0, 0, 0], scale = 0.8, color = "#ffffff" }) => {
+  const ref = useRef<THREE.Group>(null);
+  const parentQuat = useMemo(() => new THREE.Quaternion(), []);
+  const camQuat = useMemo(() => new THREE.Quaternion(), []);
+  useFrame(({ camera }) => {
+    const g = ref.current;
+    if (!g) return;
+    camera.updateMatrixWorld();
+    camera.getWorldQuaternion(camQuat);
+    if (g.parent) {
+      g.parent.updateWorldMatrix(true, false);
+      g.parent.getWorldQuaternion(parentQuat);
+      g.quaternion.copy(parentQuat).invert().multiply(camQuat);
+    } else {
+      g.quaternion.copy(camQuat);
+    }
+  });
+  return (
+    <group ref={ref} position={position}>
+      <ServerNameTag text={text} position={[0, 0, 0]} scale={scale} color={color} rotationY={0} />
+    </group>
+  );
+};
+
+/** Cute Minecraft Red Fox wrapped with a crisp camera-facing Name Tag! */
+export const FoxPet: React.FC<{
+  position?: Vec3;
+  rotationY?: number;
+  scale?: number;
+  nameTag?: string;
+}> = ({ position = [0, 0, 0], rotationY = 0, scale = 1, nameTag }) => (
+  <group position={position} scale={scale}>
+    <Fox rotationY={rotationY} />
+    {nameTag ? <CameraNameTag text={nameTag} position={[0, 1.02, 0]} scale={0.78} color="#ffba6b" /> : null}
+  </group>
+);
+
 /** Articulated 4-legged Minecraft Wolf ("Grandpa") with brisk gait, wagging tail & yellow collar! */
 export const WolfPet: React.FC<{
   position?: Vec3;
@@ -496,7 +571,7 @@ export const WolfPet: React.FC<{
           <Block position={[0.14, 0.1, -0.22]} rotation={[1.2, 0, 0]} size={[0.12, 0.26, 0.12]} color="#c9ced6" />
         </>
       )}
-      {nameTag ? <ServerNameTag text={nameTag} position={[0, 1.18, 0.18]} scale={0.78} color="#ffe46b" /> : null}
+      {nameTag ? <CameraNameTag text={nameTag} position={[0, 1.24, 0.1]} scale={0.8} color="#ffe46b" /> : null}
     </group>
   );
 };
@@ -539,7 +614,7 @@ export const SheepPet: React.FC<{
           <Block position={[0, -0.34, 0]} size={[0.16, 0.08, 0.16]} color="#4e443d" />
         </group>
       ))}
-      {nameTag ? <ServerNameTag text={nameTag} position={[0, 1.38, 0.18]} scale={0.76} color="#ffffff" /> : null}
+      {nameTag ? <CameraNameTag text={nameTag} position={[0, 1.44, 0.1]} scale={0.78} color="#ffffff" /> : null}
     </group>
   );
 };

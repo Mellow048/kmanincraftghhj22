@@ -8,6 +8,7 @@ import {
   FireLight,
   ForestEdge,
   GodRay,
+  HarvestBunting,
   Hut,
   LampPost,
   LightPool,
@@ -17,32 +18,63 @@ import {
   Sign,
   Smoke,
   SolidBox,
+  SpreadingHouseFires,
   Stall,
   Torch,
   TownWell,
   Tree,
+  VillageBakery,
   VillageStreet,
   Vox,
   Zone,
   on,
   useActiveShot,
+  useFilmTime,
 } from "./kit";
 
 /**
  * REMASTERED 4-Zone Enclosed Minecraft World for "In This Town, Nobody Hits The Slimes"
- * ZERO empty flat green horizons! Every zone is surrounded by multi-story colored cottages,
- * lantern posts, terraced green hillsides, brick forge walls, or dense pine silhouettes.
+ * - Real VillageBakery with wooden door, awning, bread window & "BAKERY" sign right on Main Street!
+ * - Festive HarvestBunting colorful triangle garlands strung house-to-house across the Village & Fair Square!
+ * - SpreadingHouseFires with authentic Minecraft pixel-art flames spreading across cottages during the panic!
  */
 export const World: React.FC = () => {
   const active = useActiveShot();
+  const filmTime = useFilmTime();
   const look = active?.shot.look ?? "overworld-day";
   const night = look === "overworld-night" || look === "lantern-night";
+  const cue = active?.shot.cue ?? "";
+  const houseFireLevel =
+    cue === "3.smoke"
+      ? 0.48
+      : cue === "3.bucket" || cue === "3.stuck"
+        ? 0.72
+        : cue === "3.yell" ||
+            cue === "3.fire" ||
+            cue === "4.look" ||
+            cue === "4.rule2" ||
+            cue === "4.swing" ||
+            cue === "4.two" ||
+            cue === "4.worse" ||
+            cue === "4.four" ||
+            cue === "4.eight" ||
+            cue === "4.free"
+          ? 1.0
+          : cue === "5.splash"
+            ? 0.45
+            : 0;
 
   return (
     <group>
-      {/* ---- ZONE 1: Full Main Village Street + Bakery + Market Stall + Bell Tower ---- */}
+      {/* ---- ZONE 1: Full Main Village Street + REAL Bakery + Market Stall + Bell Tower + Festive Bunting ---- */}
       <Zone name="street">
         <VillageStreet position={PLACE.street} night={night} />
+        {/* Real Village Bakery with wooden door, bread window, awning & "BAKERY" sign right at street curb! */}
+        <VillageBakery position={on(PLACE.street, -6.35, 0, 2.4)} night={night} />
+        <SolidBox name="street-bakery" position={on(PLACE.street, -6.35, 2.1, 2.4)} size={[4.0, 4.2, 5.8]} />
+        {/* Colorful Harvest Festival triangle pennant garlands connecting houses high across Main Street */}
+        <HarvestBunting from={on(PLACE.street, -6.0, 5.65, -3.5)} to={on(PLACE.street, 6.0, 5.65, -5.5)} sag={0.48} count={11} seed={0} />
+        <HarvestBunting from={on(PLACE.street, -6.0, 5.65, 7.5)} to={on(PLACE.street, 6.0, 5.65, 5.5)} sag={0.48} count={11} seed={3} />
         <Bell position={on(PLACE.street, 2.95, 0, -4.5)} />
         <Stall position={on(PLACE.street, -3.5, 0, -11.5)} />
         <Sign position={on(PLACE.street, -3.5, 1.85, -10.6)} title="MELON STALL" />
@@ -124,6 +156,15 @@ export const World: React.FC = () => {
         <LampPost position={on(PLACE.square, 6.8, 0, -6.8)} seed={32} />
         <LampPost position={on(PLACE.square, -6.8, 0, 5.5)} seed={33} />
         <LampPost position={on(PLACE.square, 6.8, 0, 5.5)} seed={34} />
+        {/* Festive Harvest Fair colorful triangle bunting ropes crisscrossing cottage-to-cottage! */}
+        <HarvestBunting from={on(PLACE.square, -8.4, 5.45, -4.0)} to={on(PLACE.square, 8.4, 5.45, -4.0)} sag={0.55} count={15} seed={1} />
+        <HarvestBunting from={on(PLACE.square, -8.4, 5.1, -4.0)} to={on(PLACE.square, -8.4, 5.1, 6.2)} sag={0.5} count={11} seed={4} />
+        <HarvestBunting from={on(PLACE.square, 8.4, 5.1, -4.0)} to={on(PLACE.square, 8.4, 5.1, 6.2)} sag={0.5} count={11} seed={3} />
+        <HarvestBunting from={on(PLACE.square, -8.4, 5.3, -4.0)} to={on(PLACE.square, -6.0, 5.4, -10.6)} sag={0.42} count={9} seed={2} />
+        <HarvestBunting from={on(PLACE.square, 8.4, 5.3, -4.0)} to={on(PLACE.square, 6.0, 5.4, -10.6)} sag={0.42} count={9} seed={5} />
+        <HarvestBunting from={on(PLACE.square, -6.4, 5.35, -10.6)} to={on(PLACE.square, 6.4, 5.35, -10.6)} sag={0.48} count={13} seed={0} />
+        {/* Spreading authentic pixel-art Minecraft flames engulfing cottages around Harvest Square during the panic! */}
+        <SpreadingHouseFires base={PLACE.square} level={houseFireLevel} time={filmTime} />
         <NoSlimeSign position={on(PLACE.square, -4.6, 0, -3.5)} rotationY={0.45} />
         <Clouds y={48} center={PLACE.square} />
         <LightPool position={on(PLACE.square, 0, 0.06, 0)} width={16} depth={16} color={night ? "#ffc978" : "#fff5d4"} opacity={night ? 0.24 : 0.16} />

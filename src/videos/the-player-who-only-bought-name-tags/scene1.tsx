@@ -4,7 +4,7 @@ import {
   DiamondChest,
   DiamondHelmet,
   FloatingHearts,
-  Fox,
+  FoxPet,
   HeldDiamondAxe,
   HeldEmerald,
   HeldNameTag,
@@ -184,14 +184,14 @@ export const scene1 = storyScene(timing, {
       },
     },
 
-    // ---- 1.name (2.40s) -> 2 cuts: physical crouch-tag on Sheep ("Woolly" pops!) -> playful crouch-tag on Fox! ----
+    // ---- 1.name (2.40s) -> 2 cuts: physical crouch-tag on Sheep ("Woolly") with Wolf alongside -> naming BOTH Wolf ("Grandpa") AND Fox ("Rusty") with camera-facing tags! ----
     {
       cue: "1.name",
-      ...cam.push({ on: on(PLACE.meadow, -0.35, 0.9, 0.5), dist: 8.6, to: 7.4, yaw: -16, pitch: 11, fov: 48 }),
+      ...cam.push({ on: on(PLACE.meadow, -0.3, 0.9, 0.5), dist: 9.2, to: 7.8, yaw: -16, pitch: 11, fov: 48 }),
       zone: "meadow",
       look: "overworld-day",
       subjects: [subActor("owen-tag-a"), subProp("tag-sheep", [0, 0.7, 0], [0.95, 1.35, 1.1])],
-      note: "Physical naming action: Owen drops swiftly into quickCrouchPose touching his HeldNameTag directly to the fluffy Sheep as WOOLLY pops above it!",
+      note: "Physical naming action: Owen drops smoothly into fixed quickCrouchPose tagging the fluffy Sheep (WOOLLY) while a friendly Wolf waits right beside them!",
       stage: (t) => {
         const owenPos = on(PLACE.meadow, -1.0, 0, 0.6);
         const sheepPos = on(PLACE.meadow, 0.35, 0, 0.45);
@@ -207,6 +207,7 @@ export const scene1 = storyScene(timing, {
             <group key="tag-sheep" position={on(PLACE.meadow, 0.35, tagged ? Math.abs(Math.sin(t * 9)) * 0.16 : 0, 0.45)}>
               <SheepPet rotationY={faceTo(sheepPos, owenPos)} nameTag={tagged ? "Woolly" : undefined} time={t} />
             </group>
+            <WolfPet position={on(PLACE.meadow, 1.35, 0, 0.95)} rotationY={-0.6} sit nameTag="Grandpa" time={t} />
             {tagged ? <Puffs position={on(PLACE.meadow, 0.35, 1.15, 0.45)} color="#ffe46b" count={10} size={0.16} /> : null}
           </>
         );
@@ -215,26 +216,35 @@ export const scene1 = storyScene(timing, {
     {
       cue: "1.name",
       cut: 1.2,
-      ...cam.push({ on: on(PLACE.meadow, 0.35, 0.85, 0.6), dist: 8.2, to: 7.0, yaw: 18, pitch: 12, fov: 48, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.meadow, 0.15, 0.9, 0.6), dist: 9.2, to: 7.8, yaw: 16, pitch: 11, fov: 48, ease: "outExpo" }),
       zone: "meadow",
       look: "overworld-day",
-      subjects: [subActor("owen-tag-b"), subProp("tag-fox", [0, 0.45, 0], [0.85, 0.85, 1.0])],
-      note: "Owen turns smoothly crouching by the orange Fox touching a gleaming Name Tag right onto it as hearts & sparkles burst!",
+      subjects: [subActor("owen-tag-b"), subProp("tag-wolf", [0, 0.55, 0], [0.85, 1.1, 1.1]), subProp("tag-fox", [0, 0.45, 0], [0.85, 0.85, 1.0])],
+      note: "Shows BOTH Wolf (Grandpa) AND Fox (Rusty) with crisp camera-facing Name Tags popping overhead as Owen kneels smoothly in fixed quickCrouchPose!",
       stage: (t) => {
-        const owenPos = on(PLACE.meadow, -0.35, 0, 0.7);
-        const foxPos = on(PLACE.meadow, 0.95, 0, 0.55);
-        const tagged = t >= 0.42;
+        const owenPos = on(PLACE.meadow, -0.55, 0, 0.72);
+        const wolfPos = on(PLACE.meadow, 0.48, 0, 0.2);
+        const foxPos = on(PLACE.meadow, 1.15, 0, 0.85);
+        const tagged = t >= 0.36;
         return (
           <>
             <group key="owen-tag-b" position={owenPos}>
-              <ServerPlayer role="hero" nameTag="Owen" rotationY={faceTo(owenPos, foxPos)} pose={quickCrouchPose(ramp(t, 0, 0.35), true)} face="grin">
+              <ServerPlayer role="hero" nameTag="Owen" rotationY={faceTo(owenPos, wolfPos)} pose={quickCrouchPose(ramp(t, 0, 0.35), true)} face="grin">
                 <HeldNameTag scale={1.15} glow={0.45} />
               </ServerPlayer>
             </group>
-            <group key="tag-fox" position={on(PLACE.meadow, 0.95, tagged ? Math.abs(Math.sin(t * 9)) * 0.18 : 0, 0.55)}>
-              <Fox rotationY={faceTo(foxPos, owenPos)} />
+            <group key="tag-wolf" position={on(PLACE.meadow, 0.48, tagged ? Math.abs(Math.sin(t * 8.5)) * 0.16 : 0, 0.2)}>
+              <WolfPet rotationY={faceTo(wolfPos, owenPos)} sit nameTag={tagged ? "Grandpa" : undefined} time={t} />
             </group>
-            {tagged ? <FloatingHearts position={on(PLACE.meadow, 0.95, 1.1, 0.55)} count={5} t={t} /> : null}
+            <group key="tag-fox" position={on(PLACE.meadow, 1.15, tagged ? Math.abs(Math.sin(t * 9 + 1)) * 0.16 : 0, 0.85)}>
+              <FoxPet rotationY={faceTo(foxPos, owenPos)} nameTag={tagged ? "Rusty" : undefined} />
+            </group>
+            {tagged ? (
+              <>
+                <Puffs position={on(PLACE.meadow, 0.48, 1.15, 0.2)} color="#ffe46b" count={8} size={0.14} />
+                <FloatingHearts position={on(PLACE.meadow, 1.15, 1.15, 0.85)} count={5} t={t} />
+              </>
+            ) : null}
           </>
         );
       },
@@ -334,7 +344,7 @@ export const scene1 = storyScene(timing, {
               <WolfPet rotationY={ww.rotationY} walkDist={ww.animDistance} nameTag="Grandpa" time={t} />
             </group>
             <SheepPet position={ws.position} rotationY={ws.rotationY} walkDist={ws.animDistance} nameTag="Woolly" time={t} />
-            <Fox position={on(PLACE.meadow, -1.8, 0, -1.2)} rotationY={0.8} />
+            <FoxPet position={on(PLACE.meadow, -1.8, 0, -1.2)} rotationY={0.8} nameTag="Rusty" />
           </>
         );
       },
@@ -393,11 +403,11 @@ export const scene1 = storyScene(timing, {
       zone: "meadow",
       look: "overworld-golden",
       subjects: [subProp("sleepy-fox", [0, 0.45, 0], [0.85, 0.85, 1.0])],
-      note: "Adorable cozy close-up on the sleepy red Fox curling peacefully beside pink cherry blossoms!",
+      note: "Adorable cozy close-up on the sleepy red Fox curling peacefully beneath his camera-facing Rusty name tag beside pink cherry blossoms!",
       stage: (t) => (
         <group key="sleepy-fox" position={on(PLACE.meadow, -1.65, Math.abs(Math.sin(t * 4)) * 0.06, -0.9)}>
-          <Fox rotationY={0.55} />
-          <FloatingHearts position={[0, 0.95, 0]} count={3} t={t} />
+          <FoxPet rotationY={0.55} nameTag="Rusty" />
+          <FloatingHearts position={[0, 1.05, 0]} count={3} t={t} />
         </group>
       ),
     },
@@ -610,7 +620,7 @@ export const scene1 = storyScene(timing, {
             <group key="flee-wolf-cu" position={ww.position}>
               <WolfPet rotationY={ww.rotationY} walkDist={ww.animDistance * 1.6} nameTag="Grandpa" time={t} />
             </group>
-            <Fox position={on(PLACE.forest, -1.1, 0, 3.6 + t * 2.5)} rotationY={0.1} />
+            <FoxPet position={on(PLACE.forest, -1.1, 0, 3.6 + t * 2.5)} rotationY={0.1} nameTag="Rusty" />
           </>
         );
       },

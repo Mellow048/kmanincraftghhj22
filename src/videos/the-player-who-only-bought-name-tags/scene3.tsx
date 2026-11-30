@@ -2,7 +2,7 @@ import type React from "react";
 import {
   Block,
   FloatingHearts,
-  Fox,
+  FoxPet,
   HeldNameTag,
   IronAnvil,
   IronGolem,
@@ -181,7 +181,7 @@ export const scene3 = storyScene(timing, {
           <group key="found-sheep" position={on(PLACE.forest, 0.85, Math.abs(Math.sin(t * 6.0 + 1)) * 0.12, 1.1)}>
             <SheepPet rotationY={-0.35} nameTag="Woolly" time={t} />
           </group>
-          <Fox position={on(PLACE.forest, 0.05, 0, 0.35)} rotationY={0.1} />
+          <FoxPet position={on(PLACE.forest, 0.05, 0, 0.35)} rotationY={0.1} nameTag="Rusty" />
           <FloatingHearts position={on(PLACE.forest, 0, 1.4, 1.1)} count={8} t={t} />
         </>
       ),
@@ -466,7 +466,7 @@ export const scene3 = storyScene(timing, {
             <WolfPet rotationY={-0.45} sit nameTag="Grandpa" time={t} />
           </group>
           <SheepPet position={on(PLACE.sanctuary, -1.45, 0, 1.9)} rotationY={0.45} nameTag="Woolly" time={t} />
-          <Fox position={on(PLACE.sanctuary, 1.45, 0, 1.7)} rotationY={-0.6} />
+          <FoxPet position={on(PLACE.sanctuary, 1.45, 0, 1.7)} rotationY={-0.6} nameTag="Rusty" />
           <FloatingHearts position={on(PLACE.sanctuary, 0, 1.5, 2.2)} count={14} spread={2.4} t={t} />
         </>
       ),

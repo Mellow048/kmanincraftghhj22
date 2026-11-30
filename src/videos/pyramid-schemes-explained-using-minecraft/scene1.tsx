@@ -360,24 +360,24 @@ export const scene1 = storyScene(timing, {
       },
     },
 
-    // ---- 2.invite (1.83s) -> blazing 6-avatar sprint across town plaza! ----
+    // ---- 2.invite (1.92s) -> blazing 6-avatar sprint TOWARD Sterling's Golden Booth (3/4 front-side view with Booth + Sterling ahead!) ----
     {
       cue: "2.invite",
-      ...cam.push({ on: on(PLACE.city, 0, 1.1, 1.0), dist: 11.4, to: 9.8, yaw: -14, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.city, 0.5, 1.15, -1.2), dist: 12.6, to: 10.6, yaw: -116, pitch: 11, fov: 52 }),
       zone: "city",
       look: "overworld-day",
       subjects: [subActor("felint-lead"), subActor("rec-1"), subActor("rec-2")],
-      note: "High-energy recruiting rush: Felint sprints briskly forward waving five eager distinct friends across the sunlit plaza!",
+      note: "High-energy recruiting rush TOWARD Sterling's Golden Booth: 3/4 front-side plaza shot — Felint leads 5 friends sprinting STRAIGHT UP the Emerald Exchange toward Sterling's Golden Booth ahead!",
       stage: (t) => {
-        const wf = moveBetween(on(PLACE.city, 0, 0, -2.4), on(PLACE.city, 0, 0, 2.6), t, 0, 1.78);
-        const offsets: [number, number][] = [[-1.2, -1.0], [1.2, -1.0], [-1.8, -2.2], [1.8, -2.2], [0.0, -2.6]];
+        const wf = moveBetween(on(PLACE.city, 1.5, 0, 0.5), on(PLACE.city, -0.3, 0, -3.1), t, 0, 1.82);
+        const offsets: [number, number][] = [[-0.85, 0.85], [0.85, 0.75], [-0.35, 1.75], [1.25, 1.7], [0.4, 2.5]];
         return (
           <>
             <group key="felint-lead" position={wf.position}>
               <Felint showNameTag rotationY={wf.rotationY} animation={wf.moving ? "run" : "idle"} animDistance={wf.animDistance * 1.25} face="grin" time={fastClock(t, 2.3)} />
             </group>
             {offsets.map(([dx, dz], i) => {
-              const wr = moveBetween(on(PLACE.city, dx, 0, -2.4 + dz), on(PLACE.city, dx, 0, 2.6 + dz), t, 0.04 * i, 1.8);
+              const wr = moveBetween(on(PLACE.city, 1.5 + dx, 0, 0.5 + dz), on(PLACE.city, -0.3 + dx, 0, -3.1 + dz), t, 0.04 * i, 1.85);
               const k = i === 0 ? "rec-1" : i === 1 ? "rec-2" : `rec_${i}`;
               return (
                 <group key={k} position={wr.position}>
@@ -387,6 +387,7 @@ export const scene1 = storyScene(timing, {
                 </group>
               );
             })}
+            <EliteLead variant="tycoon" crown nameTag="Sterling" position={on(PLACE.city, 0, 0.36, -6.25)} rotationY={0.25} animation="wave" face="grin" time={fastClock(t, 2.2)} />
           </>
         );
       },
@@ -520,18 +521,18 @@ export const scene1 = storyScene(timing, {
       },
     },
 
-    // ---- 2.real (1.70s) -> excited town rush believing the shortcut works! ----
+    // ---- 2.real (1.80s) -> excited town rush believing the shortcut works, sprinting TOWARD Sterling's Booth! ----
     {
       cue: "2.real",
-      ...cam.push({ on: on(PLACE.city, 0, 1.15, 0.8), dist: 11.8, to: 10.2, yaw: -14, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.city, -0.2, 1.15, -0.9), dist: 12.2, to: 10.4, yaw: 116, pitch: 11, fov: 52 }),
       zone: "city",
       look: "overworld-day",
       subjects: [subActor("real-a"), subActor("real-b")],
-      note: "FOMO wave! Four eager citizens walk forward waving green emeralds buzzing about the easy money!",
+      note: "FOMO wave running TOWARD Sterling's Golden Booth! 3/4 side-front view of eager citizens sprinting up the Emerald Exchange waving emeralds!",
       stage: (t) => {
-        const w1 = moveBetween(on(PLACE.city, -1.3, 0, -1.2), on(PLACE.city, -1.1, 0, 1.8), t, 0, 1.65);
-        const w2 = moveBetween(on(PLACE.city, 1.3, 0, -1.2), on(PLACE.city, 1.1, 0, 1.8), t, 0, 1.65);
-        const w3 = moveBetween(on(PLACE.city, 0, 0, -2.0), on(PLACE.city, 0, 0, 1.0), t, 0, 1.65);
+        const w1 = moveBetween(on(PLACE.city, -1.6, 0, 0.9), on(PLACE.city, -0.4, 0, -2.8), t, 0, 1.72);
+        const w2 = moveBetween(on(PLACE.city, -0.2, 0, 1.2), on(PLACE.city, 0.9, 0, -2.5), t, 0, 1.72);
+        const w3 = moveBetween(on(PLACE.city, -1.0, 0, 2.0), on(PLACE.city, 0.2, 0, -1.7), t, 0, 1.72);
         return (
           <>
             <group key="real-a" position={w1.position}>
@@ -545,26 +546,27 @@ export const scene1 = storyScene(timing, {
               </CitizenLead>
             </group>
             <CitizenLead variant="maya" position={w3.position} rotationY={w3.rotationY} animation={w3.moving ? "run" : "cheer"} animDistance={w3.animDistance * 1.2} face="grin" time={fastClock(t, 2.2, 0.8)} />
+            <EliteLead variant="tycoon" crown nameTag="Sterling" position={on(PLACE.city, 0, 0.36, -6.25)} rotationY={-0.25} animation="cheer" face="laugh" time={fastClock(t, 2.2)} />
           </>
         );
       },
     },
 
-    // ---- 2.join (1.77s) -> next wave sprinting eagerly trying to copy Felint! ----
+    // ---- 2.join (1.85s) -> next wave sprinting eagerly TOWARD the Golden Booth! ----
     {
       cue: "2.join",
-      ...cam.push({ on: on(PLACE.city, 0, 1.1, 0.2), dist: 12.0, to: 10.2, yaw: 14, pitch: 11, fov: 50 }),
+      ...cam.push({ on: on(PLACE.city, 0.2, 1.15, -2.0), dist: 11.6, to: 10.0, yaw: -106, pitch: 11, fov: 52 }),
       zone: "city",
       look: "overworld-day",
       hud: { banner: { text: "NEXT WAVE RUSHES IN!", color: "#ffd84d" } },
       subjects: [subActor("join-a"), subActor("join-b")],
-      note: "Gold rush surge: five new citizens sprint forward waving bright emeralds eager to multiply their stash!",
+      note: "Gold rush surge TOWARD Sterling's Golden Booth: five new citizens sprint up the Emerald Grand Exchange waving bright emeralds!",
       stage: (t) => {
-        const positions: [number, number][] = [[-1.3, -1.6], [1.3, -1.6], [-0.4, -2.4], [0.4, -2.4], [0, -0.8]];
+        const positions: [number, number][] = [[1.6, 1.5], [2.8, 2.2], [0.8, 2.6], [2.1, 3.2], [1.4, 0.6]];
         return (
           <>
             {positions.map(([dx, dz], i) => {
-              const w = moveBetween(on(PLACE.city, dx, 0, dz), on(PLACE.city, dx, 0, dz + 3.2), t, 0, 1.72);
+              const w = moveBetween(on(PLACE.city, dx, 0, dz), on(PLACE.city, dx - 1.9, 0, dz - 4.0), t, 0, 1.78);
               const k = i === 0 ? "join-a" : i === 1 ? "join-b" : `jn_${i}`;
               return (
                 <group key={k} position={w.position}>
@@ -574,6 +576,7 @@ export const scene1 = storyScene(timing, {
                 </group>
               );
             })}
+            <EliteLead variant="tycoon" crown nameTag="Sterling" position={on(PLACE.city, 0, 0.36, -6.25)} rotationY={0.25} animation="wave" face="laugh" time={fastClock(t, 2.2)} />
           </>
         );
       },

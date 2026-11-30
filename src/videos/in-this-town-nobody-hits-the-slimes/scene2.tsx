@@ -241,7 +241,7 @@ export const scene2 = storyScene(timing, {
       ),
     },
 
-    // ---- 3.rumble (1.83s) -> 2 seismic cuts with heavy camera tremor! ----
+    // ---- 3.rumble (1.83s) -> 2 seismic cuts: CAMERA earthquake shake ONLY (feet stay planted steadily on cobblestones!) ----
     {
       cue: "3.rumble",
       ...cam.push({ on: on(PLACE.square, 0, 1.1, 2.2), dist: 10.2, to: 8.8, yaw: -16, pitch: 9, fov: 50 }),
@@ -249,27 +249,25 @@ export const scene2 = storyScene(timing, {
       look: "overworld-sunset",
       hud: { banner: { text: "RUMBLE... RUMBLE!", color: "#ff9f43" } },
       impacts: [
-        { at: 0.15, amp: 0.14, dur: 0.22 },
-        { at: 0.58, amp: 0.16, dur: 0.24 },
+        { at: 0.06, amp: 0.14, dur: 0.24 },
+        { at: 0.32, amp: 0.18, dur: 0.26 },
+        { at: 0.60, amp: 0.16, dur: 0.26 },
       ],
       subjects: [subActor("sam"), subActor("p1"), subActor("p2")],
-      note: "Earthquake tremor! Three villagers stumble & throw arms wide in shockRecoilPose as cobbles quake!",
-      stage: (t) => {
-        const shake = Math.sin(t * 36) * 0.08;
-        return (
-          <>
-            <group key="sam" position={on(PLACE.square, shake, Math.abs(shake) * 1.4, 2.5)}>
-              <Sam rotationY={0.22} pose={shockRecoilPose(t * 1.4)} face="wow" />
-            </group>
-            <group key="p1" position={on(PLACE.square, -1.1 + shake, 0, 2.0)}>
-              <Player who={3} rotationY={0.35} animation="scared" face="fear" time={fastClock(t, 2.3, 0.2)} />
-            </group>
-            <group key="p2" position={on(PLACE.square, 1.1 - shake, 0, 2.0)}>
-              <Player who={7} rotationY={-0.35} animation="panic" face="wow" time={fastClock(t, 2.3, 0.5)} />
-            </group>
-          </>
-        );
-      },
+      note: "Earthquake camera tremor! Only the camera shakes heavily while Sam & villagers plant their feet steadily looking around startled!",
+      stage: (t) => (
+        <>
+          <group key="sam" position={on(PLACE.square, 0, 0, 2.5)}>
+            <Sam rotationY={0.22} pose={shockRecoilPose(t * 1.2)} face="wow" />
+          </group>
+          <group key="p1" position={on(PLACE.square, -1.15, 0, 2.0)}>
+            <Player who={3} rotationY={0.35} animation="scared" face="fear" time={fastClock(t, 2.1, 0.2)} />
+          </group>
+          <group key="p2" position={on(PLACE.square, 1.15, 0, 2.0)}>
+            <Player who={7} rotationY={-0.35} animation="panic" face="wow" time={fastClock(t, 2.1, 0.5)} />
+          </group>
+        </>
+      ),
     },
     {
       cue: "3.rumble",
@@ -277,20 +275,23 @@ export const scene2 = storyScene(timing, {
       ...cam.dollyZoom({ on: on(PLACE.square, 0, 1.1, 2.4), dist: 6.4, to: 5.2, yaw: 14, pitch: 4, fov: 46 }),
       zone: "square",
       look: "overworld-sunset",
-      impacts: [{ at: 0.15, amp: 0.14, dur: 0.22 }],
+      impacts: [
+        { at: 0.08, amp: 0.16, dur: 0.24 },
+        { at: 0.42, amp: 0.18, dur: 0.28 },
+      ],
       subjects: [subActor("sam-dolly")],
-      note: "Hitchcock dolly-zoom shock cut onto Sam stumbling back as his eyes snap skyward toward the north hills!",
+      note: "Hitchcock dolly-zoom with pure camera earthquake shake as Sam steps back smoothly gazing up toward the north hills!",
       stage: (t) => (
-        <group key="sam-dolly" position={on(PLACE.square, Math.sin(t * 30) * 0.05, Math.sin(Math.min(1, t * 2) * Math.PI) * 0.12, 2.4 + t * 0.28)}>
-          <Sam rotationY={0.15} animation="scared" lookAt={on(PLACE.square, 0, 6.0, -14)} face="wow" time={fastClock(t, 2.2)} />
+        <group key="sam-dolly" position={on(PLACE.square, 0, 0, 2.4 + t * 0.22)}>
+          <Sam rotationY={0.15} animation="scared" lookAt={on(PLACE.square, 0, 6.0, -14)} face="wow" time={fastClock(t, 2.0)} />
         </group>
       ),
     },
 
-    // ---- 3.king (2.10s) -> 2 epic monster cuts: bounding down terraced hills -> towering low launch! ----
+    // ---- 3.king (2.10s) -> 2 epic monster cuts: CROWNED King Slime bounding down terraced hills -> towering low launch! ----
     {
       cue: "3.king",
-      ...cam.push({ on: on(PLACE.hills, 0, 2.2, -5.5), dist: 15.2, to: 12.6, yaw: -8, pitch: 12, fov: 54 }),
+      ...cam.push({ on: on(PLACE.hills, 0, 2.4, -5.5), dist: 15.6, to: 13.0, yaw: -8, pitch: 12, fov: 54 }),
       zone: "hills",
       look: "overworld-sunset",
       hud: { banner: { text: "3-BLOCK KING SLIME!", color: "#6ee841" } },
@@ -298,8 +299,8 @@ export const scene2 = storyScene(timing, {
         { at: 0.35, amp: 0.16, dur: 0.22 },
         { at: 0.85, amp: 0.18, dur: 0.24 },
       ],
-      subjects: [subProp("king-slime", [0, 1.45, 0], [2.9, 2.9, 2.9])],
-      note: "Colossal angry 3-block King Slime crashes step-by-step down the terraced green hills exploding turf dust on every landing!",
+      subjects: [subProp("king-slime", [0, 1.55, 0], [2.9, 3.2, 2.9])],
+      note: "Colossal CROWNED angry 3-block King Slime crashes step-by-step down the terraced green hills exploding turf dust on every landing!",
       stage: (t) => {
         const p = ease(ramp(t, 0, 1.05));
         const yHill = 2.4 * (1 - p) + Math.abs(Math.sin(p * Math.PI * 2)) * 1.05;
@@ -307,7 +308,7 @@ export const scene2 = storyScene(timing, {
         return (
           <>
             <group key="king-slime" position={on(PLACE.hills, 0, yHill, zHill)}>
-              <SlimeCube size={2.9} hopHeight={0} squish={Math.sin(p * Math.PI * 2) < 0.18 ? 0.32 : 0} time={t} mood="angry" />
+              <SlimeCube size={2.9} hopHeight={0} squish={Math.sin(p * Math.PI * 2) < 0.18 ? 0.32 : 0} time={t} mood="angry" crown />
             </group>
             <Puffs position={on(PLACE.hills, 0, Math.max(0.25, yHill), zHill)} color="#6ee841" count={12} size={0.3} />
           </>
@@ -317,17 +318,17 @@ export const scene2 = storyScene(timing, {
     {
       cue: "3.king",
       cut: 1.05,
-      ...cam.crane({ on: on(PLACE.hills, 0, 2.0, -3.2), dist: 13.8, toDist: 11.8, yaw: 2, fromPitch: -6, toPitch: 6, fov: 54 }),
+      ...cam.crane({ on: on(PLACE.hills, 0, 2.15, -3.2), dist: 14.2, toDist: 12.2, yaw: 2, fromPitch: -6, toPitch: 6, fov: 54 }),
       zone: "hills",
       look: "overworld-sunset",
-      subjects: [subProp("king-launch", [0, 1.45, 0], [2.9, 2.9, 2.9])],
-      note: "Epic low monster angle as the giant King Slime launches straight forward toward the Town Square!",
+      subjects: [subProp("king-launch", [0, 1.55, 0], [2.9, 3.2, 2.9])],
+      note: "Epic low monster angle as the golden-crowned King Slime launches straight forward toward the Town Square!",
       stage: (t) => {
         const p = ease(ramp(t, 0, 1.05));
         return (
           <>
             <group key="king-launch" position={on(PLACE.hills, 0, 0.3 + Math.sin(p * Math.PI) * 1.65, -4.6 + p * 3.4)}>
-              <SlimeCube size={2.9} hopHeight={0} time={t} mood="angry" />
+              <SlimeCube size={2.9} hopHeight={0} time={t} mood="angry" crown />
             </group>
             <Puffs position={on(PLACE.hills, 0, 0.6, -4.2)} color="#6ee841" count={10} size={0.28} />
           </>
@@ -338,13 +339,13 @@ export const scene2 = storyScene(timing, {
     // ---- 3.well (1.67s) -> visceral heavy slam-impact shot! ----
     {
       cue: "3.well",
-      ...cam.push({ on: on(PLACE.square, 0, 2.25, -2.5), dist: 12.2, to: 10.2, yaw: 16, pitch: 8, fov: 52, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.square, 0, 2.15, -2.5), dist: 12.6, to: 10.6, yaw: 16, pitch: 8, fov: 52, ease: "outExpo" }),
       zone: "square",
       look: "overworld-night",
       hud: { banner: { text: "WELL COMPLETELY BLOCKED!", color: "#ff5548" } },
       impacts: [{ at: 0.42, amp: 0.24, dur: 0.32 }],
-      subjects: [subProp("well-king", [0, 1.35, 0], [2.7, 2.7, 2.7])],
-      note: "THOOM!! Massive King Slime slams down from above squashing squarely onto the Stone Water Well with huge splash shockwave!",
+      subjects: [subProp("well-king", [0, 1.25, 0], [2.65, 2.5, 2.65])],
+      note: "THOOM!! Massive golden-crowned King Slime slams down from above squashing squarely onto the Stone Water Well!",
       stage: (t) => {
         const hit = ease(ramp(t, 0.05, 0.46));
         const yDrop = (1 - hit) * 2.95 + 0.85 * hit;
@@ -352,7 +353,7 @@ export const scene2 = storyScene(timing, {
         return (
           <>
             <group key="well-king" position={on(PLACE.square, 0, yDrop, -2.5)}>
-              <SlimeCube size={2.65} hopHeight={0} squish={hit > 0.7 ? Math.max(0, 0.42 - recoil) : 0} time={t} mood="angry" />
+              <SlimeCube size={2.65} hopHeight={0} squish={hit > 0.7 ? Math.max(0, 0.42 - recoil) : 0} time={t} mood="angry" crown />
             </group>
             {hit > 0.75 ? <Puffs position={on(PLACE.square, 0, 1.15, -2.5)} color="#6ee841" count={18} size={0.34} /> : null}
             <Player who={1} position={on(PLACE.square, -2.6, 0, 0.4)} rotationY={0.8} pose={hit > 0.7 ? shockRecoilPose((t - 0.42) * 2) : undefined} animation="scared" face="fear" time={fastClock(t)} />
@@ -491,7 +492,7 @@ export const scene2 = storyScene(timing, {
         return (
           <>
             <group key="well-block" position={on(PLACE.square, 0, 0.85 + Math.abs(Math.sin(t * 4.5)) * 0.22, -2.5)}>
-              <SlimeCube size={2.65} hopHeight={0} time={t} mood="angry" />
+              <SlimeCube size={2.65} hopHeight={0} time={t} mood="angry" crown />
             </group>
             <group key="p1" position={w1.position}>
               <Player who={1} rotationY={w1.moving ? w1.rotationY : 0.4} animation={w1.moving ? "run" : "panic"} animDistance={w1.animDistance * 1.15} face="fear" time={fastClock(t, 2.2)} />

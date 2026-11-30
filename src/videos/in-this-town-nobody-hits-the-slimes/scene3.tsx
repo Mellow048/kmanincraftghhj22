@@ -254,7 +254,7 @@ export const scene3 = storyScene(timing, {
             <MayorOak rotationY={0.4} pose={shockRecoilPose(t * 1.8)} face="fear" />
           </group>
           <Bubble text="SAM, STOP!!" dark position={on(PLACE.square, -1.45, 2.55, 0.9)} scale={0.45 * pop(t, 0.04)} />
-          <SlimeCube position={on(PLACE.square, 0, 0.85, -2.5)} size={2.65} hopHeight={0} time={t} mood="angry" />
+          <SlimeCube position={on(PLACE.square, 0, 0.85, -2.5)} size={2.65} hopHeight={0} time={t} mood="angry" crown />
         </>
       ),
     },
@@ -262,11 +262,11 @@ export const scene3 = storyScene(timing, {
     {
       cue: "4.swing",
       cut: 0.68,
-      ...cam.push({ on: on(PLACE.square, 0.35, 1.85, -1.85), dist: 12.8, to: 11.2, yaw: 58, pitch: 6, fov: 52 }),
+      ...cam.push({ on: on(PLACE.square, 0.35, 1.95, -1.85), dist: 13.0, to: 11.4, yaw: 58, pitch: 6, fov: 52 }),
       zone: "square",
       look: "lantern-night",
-      subjects: [subActor("sam-leap"), subProp("king-leap-target", [0, 1.35, 0], [2.65, 2.65, 2.65])],
-      note: "Cut 2 (ZERO sideways swing!): 3/4 side-front action leap — Sam faces King Slime dead-on (`faceTo`) and launches skyward winding right arm HIGH OVERHEAD (`chopPose`)!",
+      subjects: [subActor("sam-leap"), subProp("king-leap-target", [0, 1.45, 0], [2.65, 3.0, 2.65])],
+      note: "Cut 2 (ZERO sideways swing!): 3/4 side-front action leap — Sam faces crowned King Slime dead-on (`faceTo`) and launches skyward winding right arm HIGH OVERHEAD (`chopPose`)!",
       stage: (t) => {
         const leap = ease(ramp(t, 0, 0.68));
         const kingPos = on(PLACE.square, 0, 0.85, -2.5);
@@ -275,7 +275,7 @@ export const scene3 = storyScene(timing, {
         return (
           <>
             <group key="king-leap-target" position={kingPos}>
-              <SlimeCube size={2.65} hopHeight={0} time={t} mood="angry" />
+              <SlimeCube size={2.65} hopHeight={0} time={t} mood="angry" crown />
             </group>
             <group key="sam-leap" position={samPos}>
               <Sam rotationY={faceTo(samPos, kingPos)} pose={chopPose(leap * 0.36, true)} face="brave">
@@ -290,12 +290,12 @@ export const scene3 = storyScene(timing, {
     {
       cue: "4.swing",
       cut: 1.38,
-      ...cam.push({ on: on(PLACE.square, 0.35, 1.85, -1.85), dist: 12.4, to: 10.8, yaw: 56, pitch: 8, fov: 52, ease: "outExpo" }),
+      ...cam.push({ on: on(PLACE.square, 0.35, 1.95, -1.85), dist: 12.6, to: 11.0, yaw: 56, pitch: 8, fov: 52, ease: "outExpo" }),
       zone: "square",
       look: "lantern-night",
       impacts: [{ at: 0.24, amp: 0.22, dur: 0.3 }],
-      subjects: [subActor("sam-smash"), subProp("king-hit-target", [0, 1.35, 0], [2.65, 2.65, 2.65])],
-      note: "Cut 3 (FULL VERTICAL CHOP!): Sam's right arm & torso SLAM STRAIGHT DOWN vertically (`armR: -2.92 -> -0.40`), cleaving cleanly into the King Slime!",
+      subjects: [subActor("sam-smash"), subProp("king-hit-target", [0, 1.45, 0], [2.65, 3.0, 2.65])],
+      note: "Cut 3 (FULL VERTICAL CHOP!): Sam's right arm & torso SLAM STRAIGHT DOWN vertically (`armR: -2.92 -> -0.40`), cleaving cleanly into the crowned King Slime!",
       stage: (t) => {
         const swingP = 0.34 + ramp(t, 0, 0.58) * 0.66;
         const hit = ease(ramp(t, 0.18, 0.38));
@@ -304,7 +304,7 @@ export const scene3 = storyScene(timing, {
         return (
           <>
             <group key="king-hit-target" position={kingPos}>
-              <SlimeCube size={2.65} hopHeight={0} squish={hit * 0.72} time={t} mood="angry" />
+              <SlimeCube size={2.65} hopHeight={0} squish={hit * 0.72} time={t} mood="angry" crown />
             </group>
             <group key="sam-smash" position={samPos}>
               <Sam rotationY={faceTo(samPos, kingPos)} pose={chopPose(swingP, true)} face="brave">

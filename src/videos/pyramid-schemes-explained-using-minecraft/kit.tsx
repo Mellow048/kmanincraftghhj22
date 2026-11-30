@@ -68,15 +68,17 @@ function mkPose(p: Partial<Pose>): Pose {
   return { ...getPose("idle", 0), ...p };
 }
 
-/** Physical hand-off / deposit / grab pose (`0..0.48` extend -> `0.48..1` pull back). */
+/** Physical hand-off / deposit / grab pose (unified bodyPitch + bodyYaw, ZERO torso disconnect!). */
 export function reachGrabPose(progress: number, high = false): Pose {
   const p = clamp01(progress);
   const armTarget = high ? -2.2 : -1.48;
   if (p < 0.48) {
     const u = ease(p / 0.48);
     return mkPose({
-      torso: [0.16 * u, -0.14 * u, 0],
-      head: [(high ? -0.3 : 0.1) * u, 0.1 * u, 0],
+      bodyPitch: (high ? -0.06 : 0.14) * u,
+      bodyYaw: -0.12 * u,
+      torso: [0, 0, 0],
+      head: [(high ? -0.22 : 0.06) * u, 0.1 * u, 0],
       armR: [armTarget * u, 0.08 * u, -0.06 * u],
       armL: [-0.34 * u, 0, 0.18 * u],
       legR: [0.16 * u, 0, 0],
@@ -86,8 +88,10 @@ export function reachGrabPose(progress: number, high = false): Pose {
   }
   const u = ease((p - 0.48) / 0.52);
   return mkPose({
-    torso: [0.16 * (1 - u), -0.14 + 0.24 * u, 0],
-    head: [(high ? -0.3 : 0.1) * (1 - u), 0.1 * (1 - u), 0],
+    bodyPitch: (high ? -0.06 : 0.14) * (1 - u),
+    bodyYaw: -0.12 + 0.22 * u,
+    torso: [0, 0, 0],
+    head: [(high ? -0.22 : 0.06) * (1 - u), 0.1 * (1 - u), 0],
     armR: [armTarget + (-0.95 - armTarget) * u, 0.08 * (1 - u), -0.06],
     armL: [-0.34 - 0.22 * u, 0, 0.18],
     legR: [0.16 * (1 - u), 0, 0],
@@ -96,41 +100,48 @@ export function reachGrabPose(progress: number, high = false): Pose {
   });
 }
 
-/** Two-handed physical chest-lid lift pose (eliminates magic self-opening lids!). */
+/** Two-handed physical chest-lid lift pose (unified bodyPitch, ZERO torso disconnect!). */
 export function openChestPose(progress: number): Pose {
   const p = clamp01(progress);
   if (p < 0.4) {
     const u = ease(p / 0.4);
     return mkPose({
-      torso: [0.36 * u, 0, 0],
-      head: [0.28 * u, 0, 0],
+      bodyPitch: 0.22 * u,
+      torso: [0, 0, 0],
+      head: [0.12 * u, 0, 0],
       armR: [-1.26 * u, 0, -0.08 * u],
       armL: [-1.26 * u, 0, 0.08 * u],
-      legR: [0.12 * u, 0, 0],
-      legL: [-0.12 * u, 0, 0],
+      legR: [-0.28 * u, 0, 0],
+      legL: [-0.28 * u, 0, 0],
+      kneeR: [0.42 * u, 0, 0],
+      kneeL: [0.42 * u, 0, 0],
       bodyY: -0.08 * u,
     });
   }
   const u = ease((p - 0.4) / 0.6);
   return mkPose({
-    torso: [0.36 - 0.24 * u, 0, 0],
-    head: [0.28 - 0.1 * u, 0, 0],
+    bodyPitch: 0.22 - 0.14 * u,
+    torso: [0, 0, 0],
+    head: [0.12 - 0.06 * u, 0, 0],
     armR: [-1.26 - 0.64 * u, 0, -0.14],
     armL: [-1.26 - 0.64 * u, 0, 0.14],
-    legR: [0.12 * (1 - u), 0, 0],
-    legL: [-0.12 * (1 - u), 0, 0],
+    legR: [-0.28 * (1 - u), 0, 0],
+    legL: [-0.28 * (1 - u), 0, 0],
+    kneeR: [0.42 * (1 - u), 0, 0],
+    kneeL: [0.42 * (1 - u), 0, 0],
     bodyY: -0.08 + 0.08 * u,
   });
 }
 
-/** Snappy shock/recoil pose. */
+/** Snappy shock/recoil pose (unified bodyPitch, ZERO torso disconnect!). */
 export function shockRecoilPose(t: number): Pose {
   const u = ease(clamp01(t * 2.8));
   return blendPose(
     getPose("idle", 0),
     mkPose({
-      torso: [-0.24, 0, 0],
-      head: [-0.16, Math.sin(t * 14) * 0.08, 0],
+      bodyPitch: -0.16,
+      torso: [0, 0, 0],
+      head: [-0.04, Math.sin(t * 14) * 0.08, 0],
       armR: [-1.75, 0, -0.46],
       armL: [-1.75, 0, 0.46],
       legR: [-0.14, 0, 0],
@@ -141,14 +152,15 @@ export function shockRecoilPose(t: number): Pose {
   );
 }
 
-/** Slumped/defeated posture for bottom-row losers. */
+/** Slumped/defeated posture for bottom-row losers (unified bodyPitch, ZERO torso disconnect!). */
 export function sadPose(t = 0): Pose {
   return mkPose({
-    torso: [0.24 + Math.sin(t * 2.4) * 0.03, 0, 0],
-    head: [0.38 + Math.sin(t * 2.4) * 0.04, 0, 0],
+    bodyPitch: 0.14 + Math.sin(t * 2.4) * 0.02,
+    torso: [0, 0, 0],
+    head: [0.24 + Math.sin(t * 2.4) * 0.03, 0, 0],
     armR: [0.08, 0, -0.06],
     armL: [0.08, 0, 0.06],
-    bodyY: -0.06,
+    bodyY: -0.04,
   });
 }
 

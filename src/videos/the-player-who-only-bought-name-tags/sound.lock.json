@@ -5,15 +5,25 @@
   "seconds": 88.2333,
   "built_from": {
     "timing.json": "e9e0660f7a9f3c3c31b846c8ae8ed732646cb318",
-    "sound.json": "dff01cf970b9c61fbdad0be89703606377162592",
+    "sound.json": "38da7134f814e6a8a0713776deab0c5407afadbe",
     "narration.mp3": "4b311b00a3e03ba3fcc79548ccbcc1344444f825"
   },
-  "mix_sha1": "58f12141be667df0da9f906b8bafa4a329d8ab54",
+  "mix_sha1": "0143e1ef59a69697b0f9943ac9449cfb2d3f731e",
   "music_sections": [
     {
       "from": "1.hook",
       "mood": "town",
       "at": 0.0
+    },
+    {
+      "from": "2.meadow",
+      "mood": "town",
+      "at": 13.47
+    },
+    {
+      "from": "2.pets",
+      "mood": "town",
+      "at": 15.43
     },
     {
       "from": "2.chop",
@@ -43,6 +53,16 @@
       "mood": "hope",
       "at": 57.97,
       "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "5.golem",
+      "mood": "hope",
+      "at": 69.23
+    },
+    {
+      "from": "5.chest2",
+      "mood": "hope",
+      "at": 71.67
     }
   ],
   "music_file": {
@@ -61,38 +81,20 @@
   ],
   "beds": 6,
   "measured": {
-    "musicUnderVoiceDb": 15.7,
-    "secondsWithoutMusic": 3.2,
+    "musicUnderVoiceDb": 11.3,
+    "secondsWithoutMusic": 3.1,
     "bedsUnderVoiceDb": 27.2,
-    "sfx": 85,
-    "sfxPerMinute": 57.8,
-    "sfxKinds": 29,
+    "sfx": 81,
+    "sfxPerMinute": 55.1,
+    "sfxKinds": 28,
     "longestGapSeconds": 3.3,
     "longestGapAt": 54.6,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 13.5,
-    "voiceOverRestWorstDb": 4.7,
+    "voiceOverRestMedianDb": 10.3,
+    "voiceOverRestWorstDb": 3.2,
     "voiceOverRestWorst": [
       {
-        "db": 4.7,
-        "t": 58.8,
-        "cue": "5.ping",
-        "sounding": [
-          "bell",
-          "ding"
-        ]
-      },
-      {
-        "db": 4.8,
-        "t": 14.9,
-        "cue": "2.meadow",
-        "sounding": [
-          "chime",
-          "swish"
-        ]
-      },
-      {
-        "db": 5.1,
+        "db": 3.2,
         "t": 13.0,
         "cue": "1.loop",
         "sounding": [
@@ -101,33 +103,50 @@
         ]
       },
       {
-        "db": 5.3,
-        "t": 28.8,
-        "cue": "2.msg",
+        "db": 3.3,
+        "t": 61.2,
+        "cue": "5.rally",
         "sounding": [
-          "sting"
+          "count"
         ]
       },
       {
-        "db": 6.3,
-        "t": 6.2,
-        "cue": "1.stall",
+        "db": 3.3,
+        "t": 78.2,
+        "cue": "6.join",
         "sounding": [
-          "register"
+          "power_up"
         ]
       },
       {
-        "db": 6.3,
+        "db": 3.3,
+        "t": 18.5,
+        "cue": "2.more",
+        "sounding": [
+          "plink",
+          "whoosh_low"
+        ]
+      },
+      {
+        "db": 3.7,
         "t": 71.0,
         "cue": "5.golem",
         "sounding": [
           "clank"
         ]
+      },
+      {
+        "db": 3.8,
+        "t": 6.2,
+        "cue": "1.stall",
+        "sounding": [
+          "register"
+        ]
       }
     ],
-    "lufs": -14.8,
-    "truePeakDb": -2.2,
-    "limiterMaxDb": 0.2
+    "lufs": -14.7,
+    "truePeakDb": -2.1,
+    "limiterMaxDb": 1.0
   },
   "failures": []
 }
