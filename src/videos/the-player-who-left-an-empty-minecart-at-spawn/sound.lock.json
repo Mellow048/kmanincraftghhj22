@@ -1,0 +1,85 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-left-an-empty-minecart-at-spawn",
+  "mix": "public/audio/the-player-who-left-an-empty-minecart-at-spawn/mix.mp3",
+  "seconds": 64.9333,
+  "built_from": {
+    "timing.json": "0204e7817246e759e0fc300efc62c72507df4bd4",
+    "sound.json": "c3dd170412f1b884816a6368664791d0455ae835",
+    "narration.mp3": "4eaf475c090100d0f1f9b8208c4d4db198e042d5"
+  },
+  "mix_sha1": "fe22015450d345c8ba788cc5f3bb1e8bc2e0a042",
+  "music_sections": [
+    {
+      "from": "1.01",
+      "mood": "hope",
+      "at": 0.0
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 14.9,
+    "secondsWithoutMusic": 0.5,
+    "bedsUnderVoiceDb": 26.4,
+    "sfx": 20,
+    "sfxPerMinute": 18.5,
+    "sfxKinds": 8,
+    "longestGapSeconds": 3.9,
+    "longestGapAt": 13.6,
+    "sfxBuried": 3,
+    "voiceOverRestMedianDb": 15.1,
+    "voiceOverRestWorstDb": 7.0,
+    "voiceOverRestWorst": [
+      {
+        "db": 7.0,
+        "t": 7.2,
+        "cue": "1.03",
+        "sounding": [
+          "gust"
+        ]
+      },
+      {
+        "db": 8.0,
+        "t": 43.7,
+        "cue": "4.02",
+        "sounding": [
+          "place"
+        ]
+      },
+      {
+        "db": 8.4,
+        "t": 15.1,
+        "cue": "2.01",
+        "sounding": []
+      },
+      {
+        "db": 8.5,
+        "t": 44.6,
+        "cue": "4.02",
+        "sounding": []
+      },
+      {
+        "db": 8.5,
+        "t": 17.5,
+        "cue": "2.02",
+        "sounding": [
+          "break"
+        ]
+      },
+      {
+        "db": 9.4,
+        "t": 36.0,
+        "cue": "3.03",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}
