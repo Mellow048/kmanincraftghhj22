@@ -5,15 +5,35 @@
   "seconds": 63.2667,
   "built_from": {
     "timing.json": "af71ccdf0af091a453e28626be573f85af579a10",
-    "sound.json": "429aaf8c8af1b1ec29e9f3e2c143ea0920e30c1a",
+    "sound.json": "47c3c9d401d8fa74bd312128588c2ab4b3a8d489",
     "narration.mp3": "3e65a26e40740e61ed7731aa85f760661b17a5d8"
   },
-  "mix_sha1": "a6202f5e868803d2a96dffd0a6b9d08e38151010",
+  "mix_sha1": "7936e4fc606efefe2d75b86ddc8e201da021dff4",
   "music_sections": [
     {
       "from": "1.01",
       "mood": "hope",
       "at": 0.0
+    },
+    {
+      "from": "2.01",
+      "mood": "curious",
+      "at": 11.6
+    },
+    {
+      "from": "3.01",
+      "mood": "tense",
+      "at": 22.87
+    },
+    {
+      "from": "4.01",
+      "mood": "hope",
+      "at": 36.57
+    },
+    {
+      "from": "5.01",
+      "mood": "wonder",
+      "at": 49.77
     }
   ],
   "music_file": {
@@ -22,32 +42,28 @@
   },
   "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 15.0,
+    "musicUnderVoiceDb": 15.8,
     "secondsWithoutMusic": 0.6,
     "bedsUnderVoiceDb": 27.0,
-    "sfx": 20,
-    "sfxPerMinute": 19.0,
-    "sfxKinds": 8,
+    "sfx": 55,
+    "sfxPerMinute": 52.2,
+    "sfxKinds": 9,
     "longestGapSeconds": 4.0,
-    "longestGapAt": 24.3,
-    "sfxBuried": 2,
-    "voiceOverRestMedianDb": 15.1,
-    "voiceOverRestWorstDb": 8.6,
+    "longestGapAt": 13.8,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 14.2,
+    "voiceOverRestWorstDb": 7.2,
     "voiceOverRestWorst": [
       {
-        "db": 8.6,
-        "t": 36.0,
-        "cue": "3.04",
-        "sounding": []
+        "db": 7.2,
+        "t": 61.2,
+        "cue": "5.04",
+        "sounding": [
+          "chime"
+        ]
       },
       {
-        "db": 9.5,
-        "t": 18.7,
-        "cue": "2.03",
-        "sounding": []
-      },
-      {
-        "db": 9.5,
+        "db": 8.5,
         "t": 21.1,
         "cue": "2.04",
         "sounding": [
@@ -55,29 +71,41 @@
         ]
       },
       {
-        "db": 9.8,
-        "t": 5.5,
-        "cue": "1.02",
-        "sounding": []
-      },
-      {
-        "db": 10.0,
-        "t": 23.5,
-        "cue": "3.01",
-        "sounding": []
-      },
-      {
-        "db": 10.4,
-        "t": 61.2,
-        "cue": "5.04",
+        "db": 8.5,
+        "t": 18.7,
+        "cue": "2.03",
         "sounding": [
-          "chime"
+          "step_stone"
+        ]
+      },
+      {
+        "db": 8.6,
+        "t": 24.7,
+        "cue": "3.01",
+        "sounding": [
+          "power_up"
+        ]
+      },
+      {
+        "db": 9.0,
+        "t": 7.4,
+        "cue": "1.03",
+        "sounding": [
+          "clank"
+        ]
+      },
+      {
+        "db": 9.5,
+        "t": 8.2,
+        "cue": "1.03",
+        "sounding": [
+          "clank"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.0
+    "limiterMaxDb": 0.7
   },
   "failures": []
 }
