@@ -1,0 +1,107 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "pyramid-schemes-explained-using-minecraft",
+  "mix": "public/audio/pyramid-schemes-explained-using-minecraft/mix.mp3",
+  "seconds": 84.2333,
+  "built_from": {
+    "timing.json": "c1e41479d5ce5e3689f437c908518b5e91ecbfcd",
+    "sound.json": "318f1987d6727436ba40d8d269eabb74f3ebb9f5",
+    "narration.mp3": "52409bec608cf53f9fe0655d02eca4c969a741d1"
+  },
+  "mix_sha1": "c28f2edc695f7c7411cf6a42c9aa1848c478ede3",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "explain",
+      "at": 0.0
+    },
+    {
+      "from": "2.level1",
+      "mood": "curious",
+      "at": 29.43
+    },
+    {
+      "from": "3.stamp",
+      "mood": "none",
+      "at": 61.0
+    },
+    {
+      "from": "3.eighty",
+      "mood": "dark",
+      "at": 63.63
+    }
+  ],
+  "music_file": {
+    "path": "Topics/Explainer/explainer_bgm_loop.wav",
+    "sha1": "a513987a318cf0558b5aa950d8b6634594e7fa83"
+  },
+  "beds": 4,
+  "measured": {
+    "musicUnderVoiceDb": 18.7,
+    "secondsWithoutMusic": 2.3,
+    "bedsUnderVoiceDb": 26.6,
+    "sfx": 87,
+    "sfxPerMinute": 62.0,
+    "sfxKinds": 25,
+    "longestGapSeconds": 2.7,
+    "longestGapAt": 49.6,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.2,
+    "voiceOverRestWorstDb": 3.6,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.6,
+        "t": 4.1,
+        "cue": "1.top",
+        "sounding": []
+      },
+      {
+        "db": 6.4,
+        "t": 37.4,
+        "cue": "2.hundred",
+        "sounding": [
+          "count",
+          "riser"
+        ]
+      },
+      {
+        "db": 6.7,
+        "t": 25.2,
+        "cue": "2.win",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 7.0,
+        "t": 49.2,
+        "cue": "3.zero",
+        "sounding": [
+          "power_down",
+          "sting",
+          "swish"
+        ]
+      },
+      {
+        "db": 7.0,
+        "t": 0.5,
+        "cue": "1.hook",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 7.1,
+        "t": 35.5,
+        "cue": "2.twenty5",
+        "sounding": [
+          "count"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.1,
+    "limiterMaxDb": 0.7
+  },
+  "failures": []
+}

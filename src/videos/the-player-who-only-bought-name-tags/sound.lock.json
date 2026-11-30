@@ -1,0 +1,133 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-only-bought-name-tags",
+  "mix": "public/audio/the-player-who-only-bought-name-tags/mix.mp3",
+  "seconds": 88.2333,
+  "built_from": {
+    "timing.json": "e9e0660f7a9f3c3c31b846c8ae8ed732646cb318",
+    "sound.json": "dff01cf970b9c61fbdad0be89703606377162592",
+    "narration.mp3": "4b311b00a3e03ba3fcc79548ccbcc1344444f825"
+  },
+  "mix_sha1": "58f12141be667df0da9f906b8bafa4a329d8ab54",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "2.chop",
+      "mood": "dark",
+      "at": 23.5,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "3.desk",
+      "mood": "sad",
+      "at": 32.83,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "4.read",
+      "mood": "none",
+      "at": 52.63
+    },
+    {
+      "from": "4.note",
+      "mood": "sad",
+      "at": 54.63,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "5.ping",
+      "mood": "hope",
+      "at": 57.97,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 15.7,
+    "secondsWithoutMusic": 3.2,
+    "bedsUnderVoiceDb": 27.2,
+    "sfx": 85,
+    "sfxPerMinute": 57.8,
+    "sfxKinds": 29,
+    "longestGapSeconds": 3.3,
+    "longestGapAt": 54.6,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 13.5,
+    "voiceOverRestWorstDb": 4.7,
+    "voiceOverRestWorst": [
+      {
+        "db": 4.7,
+        "t": 58.8,
+        "cue": "5.ping",
+        "sounding": [
+          "bell",
+          "ding"
+        ]
+      },
+      {
+        "db": 4.8,
+        "t": 14.9,
+        "cue": "2.meadow",
+        "sounding": [
+          "chime",
+          "swish"
+        ]
+      },
+      {
+        "db": 5.1,
+        "t": 13.0,
+        "cue": "1.loop",
+        "sounding": [
+          "blip",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 5.3,
+        "t": 28.8,
+        "cue": "2.msg",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 6.3,
+        "t": 6.2,
+        "cue": "1.stall",
+        "sounding": [
+          "register"
+        ]
+      },
+      {
+        "db": 6.3,
+        "t": 71.0,
+        "cue": "5.golem",
+        "sounding": [
+          "clank"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.2
+  },
+  "failures": []
+}
