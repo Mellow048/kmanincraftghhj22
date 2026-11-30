@@ -4,6 +4,7 @@ import type { AnimName, GaitName } from "./anim";
 import { useActiveShot, useTime } from "./defineFilm";
 import { clamp01, easings, smoothstep } from "./math";
 import type { EaseName, Vec3 } from "./math";
+import {traverse} from "./motion";
 import type { CaptionWord, SceneDef, Shot } from "./types";
 
 /**
@@ -179,7 +180,7 @@ export function walkSegment(
   t: number,
   start: number,
   end: number,
-  opts: { gait?: GaitName; ease?: EaseName; settle?: number; endYaw?: number; yaw?: number } = {},
+  opts: { gait?: GaitName; ease?: EaseName; pace?: "brisk"; settle?: number; endYaw?: number; yaw?: number } = {},
 ): {
   position: Vec3;
   rotationY: number;
@@ -190,12 +191,13 @@ export function walkSegment(
 } {
   const span = Math.max(1e-3, end - start);
   const raw = clamp01((t - start) / span);
+  const brisk=opts.pace === "brisk" ? traverse(a,b,t,start,start+span) : undefined;
   const k = easings[opts.ease ?? "inOutSine"](raw);
   const dx = b[0] - a[0];
   const dy = b[1] - a[1];
   const dz = b[2] - a[2];
   const horiz = Math.hypot(dx, dz);
-  const position: Vec3 = [a[0] + dx * k, a[1] + dy * k, a[2] + dz * k];
+  const position: Vec3 = brisk?.position ?? [a[0] + dx * k, a[1] + dy * k, a[2] + dz * k];
   const finalYaw = opts.endYaw ?? opts.yaw;
   const travelYaw = horiz > 1e-4 ? Math.atan2(dx, dz) : (finalYaw ?? 0);
   if (horiz < 1e-4 || t < start) {
@@ -203,7 +205,7 @@ export function walkSegment(
   }
   const gait = opts.gait ?? "walk";
   const settle = Math.max(1e-3, opts.settle ?? 0.25);
-  const animDistance = horiz * k;
+  const animDistance = brisk?.animDistance ?? horiz * k;
   const turnK = finalYaw !== undefined && t > end ? smoothstep(clamp01((t - end) / settle)) : 0;
   const rotationY = finalYaw !== undefined ? lerpAngle(travelYaw, finalYaw, turnK) : travelYaw;
   if (t <= end) {
@@ -214,7 +216,7 @@ export function walkSegment(
       animDistance,
       animation: gait,
       blendTo: "idle",
-      blend: smoothstep(clamp01((t - start) / rampIn)),
+      blend: brisk?.gaitWeight ?? smoothstep(clamp01((t - start) / rampIn)),
     };
   }
   return {
@@ -222,7 +224,7 @@ export function walkSegment(
     rotationY,
     animDistance,
     animation: "idle",
-    blendTo: gait,
-    blend: smoothstep(clamp01((t - end) / settle)),
+    blendTo: brisk ? undefined : gait,
+    blend: brisk ? 1 : smoothstep(clamp01((t - end) / settle)),
   };
 }

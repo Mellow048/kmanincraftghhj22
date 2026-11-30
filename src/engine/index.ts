@@ -1,4 +1,6 @@
 export * from "./anim";
+export * from "./avatar-rig";
+export * from "./motion";
 export * from "./blocks";
 export * from "./blocking";
 export * from "./cam";

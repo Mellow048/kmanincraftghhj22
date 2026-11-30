@@ -1,7 +1,6 @@
 import type {ReactNode} from 'react';
 import {Block, MinecraftAvatar, Vox, blendPose, defineFilm, gaitPose, getPose, storyScene, type ShotSubject, type StoryShot, type Timing, type Vec3} from '../engine';
 import {step} from './performance';
-import {aimHand, grip} from '../pilots/directing-proof/blocking';
 
 export type V=Vec3;
 export const pt=(x:number,z:number,y=0):V=>[x,y,z];
@@ -35,11 +34,10 @@ export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, s
   const stance=blendPose(crouching,seated,sit);
   const planted={...stance,bodyPitch:stance.bodyPitch-effort*.31+recoil*.27,
     bodyRoll:stance.bodyRoll+bank, bodyY:stance.bodyY-recoil*.08};
-  const l=other?aimHand(at,dir,planted,-1,other,.94):planted;
-  const pose=hand?aimHand(at,dir,l,1,hand,.91):l;
-  return [<MinecraftAvatar key={id} position={at} rotationY={dir} animation={rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
-    pose={pose} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} outfit="tee" plantFeet breath={.64} weightShift={.46}/>,
-    held&&<group key={`${id}-held`}>{held(grip(at,dir,pose))}</group>];
+  return <MinecraftAvatar key={id} position={at} rotationY={dir} animation={rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
+    pose={planted} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} outfit="tee" plantFeet breath={.64} weightShift={.46}
+    handTargets={hand||other?{right:hand,left:other,weight:.97}:undefined}
+    gripAttachment={held?({right})=>held(right):undefined}/>;
 }
 export function WoodBridge({p=[0,0,0],w=2.4,len=3,rail=false}:{p?:V;w?:number;len?:number;rail?:boolean}){
  return <group position={p}><Vox kind="planks" position={[0,-.13,0]} size={[w,.26,len]} />{[-1,1].map(side=><group key={side}>

@@ -6,14 +6,14 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
-import { Euler, PerspectiveCamera, Vector3 } from 'three';
+import { Euler, Matrix4, PerspectiveCamera, Vector3 } from 'three';
 import { createElement } from 'react';
 import { cutCadence } from '../scripts/cut-cadence.mjs';
 import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`, `export { step, compressedImpact } from './src/serverlore-batch/performance';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'motion', 'avatar-rig', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`, `export { step, compressedImpact } from './src/serverlore-batch/performance';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -947,11 +947,60 @@ test('ServerLore remaster footfalls blend in and out and contact has follow-thro
   assert.equal(frames[60].gaitWeight,0);
   assert.equal(frames[60].animDistance,2); // the vertical rise cannot accelerate the gait
   assert.equal(frames[30].gaitWeight,1);
-  assert.ok(frames[7].gaitWeight>0 && frames[7].gaitWeight<.1);
-  assert.ok(frames[53].gaitWeight>0 && frames[53].gaitWeight<.1);
+  assert.ok(frames[7].speed>0 && frames[7].speed<frames[30].speed);
+  assert.ok(frames[53].speed>0 && frames[53].speed<frames[30].speed);
+  assert.ok(step(a,b,.101,.10,.90).gaitWeight<.02);
+  assert.ok(step(a,b,.899,.10,.90).gaitWeight<.02);
   assert.ok(frames.every((f,i)=>i===0||f.animDistance>=frames[i-1].animDistance));
   assert.ok(step(a,b,0,-.25,1.25).gaitWeight>0); // already in motion at a cut
   assert.equal(compressedImpact(.42,.12,.42,.73),1);
   assert.ok(compressedImpact(.52,.12,.42,.73)<.98);
   assert.equal(compressedImpact(.73,.12,.42,.73),1);
+});
+
+
+test('brisk finite travel has short endpoint ramps and constant ground speed', () => {
+  const { travelProfile, traverse } = mod;
+  near(travelProfile(0,0,3).velocity,0);
+  near(travelProfile(3,0,3).velocity,0);
+  near(travelProfile(.28,0,3).velocity,travelProfile(2.65,0,3).velocity);
+  near((travelProfile(2,0,3).progress-travelProfile(1,0,3).progress),travelProfile(1,0,3).velocity);
+  const stair=traverse([0,0,0],[0,3,0],.5,0,1);
+  assert.ok(stair.position[1]>1 && stair.animDistance===0 && stair.gaitWeight===0 && !stair.moving);
+  const stop=walkSegment([0,0,0],[0,0,4],.99,0,1,{pace:'brisk'});
+  assert.ok(stop.blend<.25&&stop.animDistance>3.99);
+  assert.equal(walkSegment([0,0,0],[0,0,4],1.01,0,1,{pace:'brisk'}).blendTo,undefined);
+  assert.throws(()=>travelProfile(.2,1,1),/increasing bounds/);
+});
+
+test('a fixed-second strike has fast contact, distinct anticipation, and settle across narration edits', () => {
+  const {actionBeat}=mod;
+  near(actionBeat(.99,1.5).drive,0);
+  assert.ok(actionBeat(1.34,1.5).anticipation>.8);
+  assert.ok(actionBeat(1.44,1.5).drive>.35);
+  near(actionBeat(1.5,1.5).contact,1);
+  assert.ok(actionBeat(1.60,1.5).contact<1);
+  near(actionBeat(1.78,1.5).contact,0);
+  near(actionBeat(.94,1).drive,actionBeat(1.94,2).drive);
+});
+
+test('aim and grip share the rendered matrix, planted hip and scale for both hands', () => {
+  const {avatarBody,aimAvatarHand,avatarGrip,handPivot,HAND_GRIP,getPose}=mod;
+  const xyz=v=>new Vector3(...v), rot=v=>new Matrix4().makeRotationFromEuler(new Euler(...v));
+  const translate=v=>new Matrix4().makeTranslation(...v);
+  const root={position:[1.2,.4,-2],yaw:1.47,scale:.74};
+  const body=avatarBody(getPose('crouch',0),true,false,.04,-.03,.025);
+  const rootMat=translate(root.position).multiply(rot([0,root.yaw,0])).scale(xyz([root.scale,root.scale,root.scale]));
+  for(const side of [-1,1]) {
+    const shoulder=rootMat.clone().multiply(translate(body.position)).multiply(rot(body.rotation)).multiply(translate(handPivot(side)));
+    const target=xyz([side*.27,.39,.21]).normalize().multiplyScalar(Math.abs(HAND_GRIP[1])*root.scale)
+      .add(new Vector3().setFromMatrixPosition(shoulder));
+    const arm=aimAvatarHand(root,body,side,[.3,.4,side*.14],target.toArray());
+    const result=xyz(avatarGrip(root,body,side,arm));
+    near(result.distanceTo(target),0);
+    near(result.distanceTo(xyz(HAND_GRIP).applyMatrix4(shoulder.multiply(rot(arm)))),0);
+    const far=target.clone().sub(new Vector3().setFromMatrixPosition(shoulder)).multiplyScalar(10).add(target);
+    const extend=aimAvatarHand(root,body,side,arm,far.toArray());
+    near(xyz(avatarGrip(root,body,side,extend)).distanceTo(new Vector3().setFromMatrixPosition(shoulder)),Math.abs(HAND_GRIP[1])*root.scale);
+  }
 });

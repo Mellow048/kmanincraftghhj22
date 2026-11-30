@@ -1,7 +1,7 @@
-import {Block, Vox, type StoryShot} from '../../engine';
+import {actionBeat, Block, Vox, type StoryShot} from '../../engine';
 import {GoldIngot, GoldBootPair, Piglin} from '../in-this-town-nobody-wears-gold/kit';
 import {actor, add, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
-import {accent, compressedImpact} from '../../serverlore-batch/performance';
+import {accent} from '../../serverlore-batch/performance';
 const nether='overworld-night',gate='lantern-night';
 const nia=torso('nia'),hero=torso('narrator'),kit=torso('kit'),pig=torso('pig',[0,1.03,0],[.47,.74,.42]),gold=prop('gold',[0,.07,0],[.40,.12,.23]);
 const mN=[-.65,0,-.58] as V,mK=[-.99,0,4.99] as V,mR=[.55,0,-1.52] as V;
@@ -17,14 +17,21 @@ import clock from './timing.json';
 export const timing=clock as Timing;
 const delta=(a:V,b:V):V=>[b[0]-a[0],0,b[2]-a[2]];
 
-const goldOpening=(t:number)=>{const p=t/timing.cues[0].end, release=.22, drive=accent(p,.08,release,.47), a:V=[-.29,.92,-.22], b:V=[.38,.065,.63];
-    const hand=p<.09?lerp([-.49,1.09,-.44],[-.51,1.32,-.79],smooth(p,0,.09)):
-      p<release?lerp([-.51,1.32,-.79],a,smooth(p,.09,release)):lerp(a,[-.04,.91,.02],smooth(p,release,.43));
-    return <>{actor({id:'nia',p:mN,time:t,style:'lead',yaw:.24+.35*drive,face:'brave',hand,
-      effort:.7*drive,bank:-.15*drive,look:[.03,.86,1.12],held:h=>p<release?goldAt(h,.83):null})}
-      {p>=release&&goldAt(arc(a,b,compressedImpact(p,release,.52,.70),.31),.83)}
-      {runPig([.45,0,2.68],[.38,0,.85],p,{inspect:true})}{runPig([-.44,0,3.92],[-.71,0,1.36],p,{id:'pig2',seed:2})}</>;
-  };
+const goldOpening=(t:number)=>{
+ const p=t/timing.cues[0].end, release=.62, land=1.46;
+ const throwBeat=actionBeat(t,release,{windup:.29,strike:.12,recover:.28});
+ const a:V=[-.29,.92,-.22], b:V=[.38,.065,.63];
+ const set=lerp([-.49,1.09,-.44],[-.51,1.32,-.79],smooth(t,.14,.50));
+ const hand=t<release?lerp(set,a,throwBeat.drive):lerp(a,[-.04,.91,.02],throwBeat.settle);
+ const wind=throwBeat.contact-.25*throwBeat.anticipation;
+ // Ballistic clock: linear travel while airborne; the small rebound is separate.
+ const airborne=Math.min(1,Math.max(0,(t-release)/(land-release)));
+ const rebound=.070*accent(t,land,land+.08,land+.19);
+ return <>{actor({id:'nia',p:mN,time:t,style:'lead',yaw:.24+.35*wind,face:'brave',hand,
+     effort:.7*wind,bank:-.15*wind,look:[.03,.86,1.12],held:h=>t<release?goldAt(h,.83):null})}
+   {t>=release&&goldAt(add(arc(a,b,airborne,.31),[0,rebound,0]),.83)}
+   {runPig([.45,0,2.68],[.38,0,.85],p,{inspect:true})}{runPig([-.44,0,3.92],[-.71,0,1.36],p,{id:'pig2',seed:2})}</>;
+};
 export const scene1=storyScene(timing,{
  id:'scene1',title:"The Player Who Threw Gold at Everything",shots:[
  {cue: '1.01', zone:'bridge', look:nether,

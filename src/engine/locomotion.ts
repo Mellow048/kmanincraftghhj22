@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import type { AnimName, GaitName } from "./anim";
 import { clamp, clamp01, easings, smoothstep } from "./math";
+import {travelProfile} from "./motion";
 import type { EaseName, Vec3 } from "./math";
 
 /**
@@ -21,6 +22,8 @@ export type WalkPathOptions = {
   /** Seconds the whole travel takes, including delay and tail. */
   duration: number;
   ease?: EaseName;
+  /** Short ramps and an even stride, instead of easing over the whole walk. */
+  pace?: "brisk";
   /** Fixed facing yaw in radians. Default: face along the direction of travel. */
   yaw?: number;
   /** Seconds to hold at the start before moving. */
@@ -128,6 +131,7 @@ export function useWalkPath(options: WalkPathOptions): WalkState {
     points,
     duration,
     ease = "inOutSine",
+    pace,
     yaw,
     delay = 0,
     tail = 0,
@@ -145,7 +149,7 @@ export function useWalkPath(options: WalkPathOptions): WalkState {
 
     const evalAt = (time: number) => {
       const raw = clamp01((time - delay) / travel);
-      const eased = easings[ease](raw);
+      const eased = pace === "brisk" ? travelProfile(time,delay,delay+travel).progress : easings[ease](raw);
       return { raw, eased, sample: sampleAt(samples, total, eased * total) };
     };
 
@@ -204,7 +208,7 @@ export function useWalkPath(options: WalkPathOptions): WalkState {
       blendTo,
       blend,
     };
-  }, [samples, total, t, duration, delay, tail, ease, yaw, arc, fps, lookAhead, gait, settle]);
+  }, [samples, total, t, duration, delay, tail, ease, pace, yaw, arc, fps, lookAhead, gait, settle]);
 }
 
 export type PerformanceStep = {

@@ -366,6 +366,7 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
   const { fps } = film, covered = [];
   let prior, alike = 0, quiet = 0, frame = 0, orbitShots = 0, lazyCamShots = 0, nonLockedShots = 0, locomotionShots = 0, cheerCount = 0, waveCount = 0, pointCount = 0, prevZone = null, prevYawDeg = null, sameAxisStreak = 0, maxSameAxisStreak = 0;
   const yawBins = new Map();
+  const repeatedNudges = new Map();
   const isModern = timing?.wordTiming !== undefined || film.captions?.motion === 'on-beat';
   const bucket = isModern ? r.unfinished : r.review;
   const worldItems = expandWorld(film.World);
@@ -428,6 +429,17 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
         if (!s.locked) {
           nonLockedShots++;
           if (eyeTravel < 0.25 && dYaw < 2.5) lazyCamShots++;
+        }
+        // Compare relative camera paths so following different marks cannot hide
+        // the same tiny nudge pasted onto dozens of cuts. A genuinely locked
+        // framing or a pure tracking shot is not a nudge.
+        if (!s.locked && !s.path && !s.targetPath && !s.arc && !s.fovTo && !s.focalLengthTo) {
+          const relative = [0,1,2].map(k => (e1[k]-t1[k])-(e0[k]-t0[k]));
+          const size = Math.hypot(...relative);
+          if (size >= .09 && size < .42) {
+            const key = relative.map(v => Math.round(v/.02)).join(',');
+            repeatedNudges.set(key, (repeatedNudges.get(key) ?? 0)+1);
+          }
         }
         const yawBin = Math.round(((yaw0 + 360) % 360) / 30) % 12;
         yawBins.set(yawBin, (yawBins.get(yawBin) ?? 0) + 1);
@@ -817,6 +829,12 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       }
     }
     frame += duration;
+  }
+  if (strict && r.shots >= 10) {
+    const reused = Math.max(0,...repeatedNudges.values());
+    if (reused >= 6 && reused/r.shots >= .4) {
+      r.review.push(`Repeated camera nudge in ${reused}/${r.shots} shots. Stage a change, then choose a lock, track, insert or reverse that lets us see it. This drift does not count as acting.`);
+    }
   }
   if (isModern && r.shots >= 10) {
     if (maxSameAxisStreak >= 5) {

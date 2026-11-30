@@ -5,7 +5,8 @@ import type { AnimName, GaitName, Pose } from "./anim";
 import { blendPose, gaitPose, getPose } from "./anim";
 import type { FaceName } from "./face";
 import { blinkFaceTexture, faceTexture, headSideTexture } from "./face";
-import { groundedHip, metres, PX, shin, sole, trainer } from "./footing";
+import { metres, PX, shin, sole, trainer } from "./footing";
+import { aimAvatarHand, avatarBody, avatarGrip, handPivot, HAND_GRIP } from "./avatar-rig";
 import { clamp, TAU, wobble } from "./math";
 import type { Vec3 } from "./math";
 import { glowTex, pixelTex, stripeTex } from "./textures";
@@ -105,7 +106,13 @@ export type MinecraftAvatarProps = {
    */
   pose?: Pose;
 
-  /** Anything parented to the right hand. */
+  /** Targets are in the same coordinate system as `position` (parent space).
+   * The rest of the body, including breath and planted hip, is solved first. */
+  handTargets?: { right?: Vec3; left?: Vec3; weight?: number };
+  /** Draw an independently oriented prop at the actual rendered hand pivots.
+   * Return geometry in the avatar parent's coordinate system. */
+  gripAttachment?: (grips: {right: Vec3; left: Vec3}) => React.ReactNode;
+  /** Anything parented to the right hand; inherits its rotation. */
   children?: React.ReactNode;
   /** Anything attached to the chest/back (ties, coat buttons, sashes, satchels, capes). Origin is chest center. */
   torso?: React.ReactNode;
@@ -116,7 +123,6 @@ export type MinecraftAvatarProps = {
   head?: React.ReactNode;
 };
 
-const HIP = 12 * PX;
 
 const GAITS: AnimName[] = ["walk", "run", "creep", "stagger"];
 const warnedMissingAnimDist = new Set<string>();
@@ -224,6 +230,8 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
   rimColor = "#12233f",
   hairLayer = false,
   pose: posed,
+  handTargets,
+  gripAttachment,
   children,
   torso,
   head,
@@ -328,7 +336,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
         }
         return getPose("idle", clipClock);
       }
-      return gaitPose(clip, clipClock);
+      return getPose(clip, clipClock);
     }
     return getPose(clip, clipClock);
   };
@@ -361,9 +369,13 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
     pitch = clamp(-Math.atan2(dy, Math.hypot(dx, dz)), -0.7, 0.65);
   }
 
-  const pitchBody = pose.bodyPitch + breathWave * 0.008 * breathAmt;
-  const roll = pose.bodyRoll + shiftWave * 0.016 * shiftAmt;
-  const hip = plantFeet ? groundedHip(pose, [pitchBody, pose.bodyYaw, roll], !!shoes) : HIP + pose.bodyY;
+  const body = avatarBody(pose,plantFeet,!!shoes,breathWave*.008*breathAmt,shiftWave*.016*shiftAmt,shiftWave*.009*shiftAmt);
+  const root = {position,yaw:rotationY,scale};
+  const sway = breathWave*.02*breathAmt;
+  const right: Vec3 = [pose.armR[0],pose.armR[1],pose.armR[2]+sway];
+  const left: Vec3 = [pose.armL[0],pose.armL[1],pose.armL[2]-sway];
+  const armR=handTargets?.right?aimAvatarHand(root,body,1,right,handTargets.right,handTargets.weight):right;
+  const armL=handTargets?.left?aimAvatarHand(root,body,-1,left,handTargets.left,handTargets.weight):left;
   const shadowTex = glowTex();
   const bootPalette =
     boots === "gold"
@@ -374,7 +386,7 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
           ? { main: "#d6dce4", trim: "#8c94a0", sole: "#565d68", emissive: "#38404a" }
           : null;
 
-  return (
+  return (<>
     <group position={position} rotation-y={rotationY} scale={scale} userData={{ noCollide: true }}>
       {shadow && (
         <mesh position={[0, 0.026, 0]} rotation-x={-Math.PI / 2} renderOrder={2}>
@@ -384,8 +396,8 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
       )}
 
       <group
-        position={[shiftWave * 0.009 * shiftAmt, hip, 0]}
-        rotation={[pitchBody, pose.bodyYaw, roll]}
+        position={body.position}
+        rotation={body.rotation}
       >
         {/* torso */}
         <group rotation={pose.torso}>
@@ -435,19 +447,19 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
 
         {/* right arm (+X) */}
         <group
-          position={[6 * PX, 12 * PX, 0]}
-          rotation={[pose.armR[0], pose.armR[1], pose.armR[2] + breathWave * 0.02 * breathAmt]}
+          position={handPivot(1)}
+          rotation={armR}
         >
           <mesh castShadow receiveShadow position={[0, -6 * PX, 0]} material={materials.armMat}>
             <boxGeometry args={[4 * PX, 12 * PX, 4 * PX]} />
           </mesh>
-          <group position={[0, -11 * PX, 0]}>{children}</group>
+          <group position={HAND_GRIP}>{children}</group>
         </group>
 
         {/* left arm (-X) */}
         <group
-          position={[-6 * PX, 12 * PX, 0]}
-          rotation={[pose.armL[0], pose.armL[1], pose.armL[2] - breathWave * 0.02 * breathAmt]}
+          position={handPivot(-1)}
+          rotation={armL}
         >
           <mesh castShadow receiveShadow position={[0, -6 * PX, 0]} material={materials.armMat}>
             <boxGeometry args={[4 * PX, 12 * PX, 4 * PX]} />
@@ -546,5 +558,6 @@ export const MinecraftAvatar: React.FC<MinecraftAvatarProps> = ({
         </group>
       </group>
     </group>
-  );
+    {gripAttachment?.({right:avatarGrip(root,body,1,armR),left:avatarGrip(root,body,-1,armL)})}
+  </>);
 };

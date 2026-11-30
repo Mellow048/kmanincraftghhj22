@@ -1,4 +1,4 @@
-import {Bed, Block, Vox, type StoryShot} from '../../engine';
+import {Bed, Block, Vox, actionBeat, type StoryShot} from '../../engine';
 import {Pillager, Villager} from '../../../Topics/InThisTown';
 import {actor, add, bearing, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 
@@ -9,6 +9,10 @@ const dark='overworld-night', dusk='overworld-golden', day='overworld-day';
 const crew=torso('sela'), narrator=torso('narrator'), farmer=torso('farmer',[0,.82,0],[.47,.75,.47]);
 const boat=prop('boat',[0,.28,0],[.74,.38,.80]), sitting=prop('boat',[0,.85,0],[.62,1.14,.75]);
 const path=(p:number,a:V,b:V)=>lerp(a,b,smooth(p,.02,.92));
+function boarding(t:number,hit:number) {
+ const land=actionBeat(t,hit,{windup:.1,strike:.19,recover:.24});
+ return {arrival:land.drive,fall:land.contact};
+}
 function Paddle({p,yaw=0,tilt=-.42}:{p:V;yaw?:number;tilt?:number}){return <group position={p} rotation={[0,yaw,tilt]}>
  <Vox kind="log" position={[0,-.11,0]} size={[.054,1.08,.057]} tint="#c38750" />
  <Vox kind="planks" position={[0,-.77,0]} size={[.25,.39,.085]} tint="#bf7e47" />
@@ -109,7 +113,7 @@ export const scene1=storyScene(timing,{
   to: add(add(pt(.66,3.36,.59),delta(tied,[.48,-.32,2.46])),[.91,1.34,-2.62]),
   target: pt(.66,3.36,.59), targetTo:add(pt(.66,3.36,.59),delta(tied,[.48,-.32,2.46])), fov:60, subjects:[sitting], stillReason:"camera-reveal",
   note: 'From behind the stern the hull pulls away; a straw-hatted passenger is sitting close enough to surprise the stowaway.',
-  stage: (t,{p})=>((p:number,t:number)=>skiff(path(p,tied,[.48,-.32,2.46]),Math.PI-.18*(1-smooth(p,.07,.92)),t,{viewer:true,sela:true,row:true,arrival:smooth(p,.08,.60),fall:accent(p,.49,.61,.82),duck:.92*(1-smooth(p,.31,.69))}))(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>skiff(path(p,tied,[.48,-.32,2.46]),Math.PI-.18*(1-smooth(p,.07,.92)),t,{viewer:true,sela:true,row:true,...boarding(t,1.18),duck:.92*(1-smooth(t,1.03,1.44))}))(p,t),
  },
  {cue: '2.03', zone:'river', look:dark,
   from: add(pt(.49,2.56,.55),[-2.80,1.41,-3.40]),
@@ -193,7 +197,7 @@ export const scene1=storyScene(timing,{
   to: add(pt(-1.38,4.03,.55),[-2.12,1.35,-2.07]),
   target: pt(-1.38,4.03,.55), fov:54, subjects:[sitting],
   note: 'From behind the rower, the farmer drops onto the seat where the narrator was hiding.',
-  stage: (t,{p})=>skiff([-1.43,-.32,4.02],.22,t,{viewer:true,arrival:smooth(p,.14,.69),fall:accent(p,.51,.69,.94),duck:.35*accent(p,.45,.70,.95)}),
+  stage: (t,{p})=>skiff([-1.43,-.32,4.02],.22,t,{viewer:true,...boarding(t,1.38),duck:.35*actionBeat(t,1.38,{strike:.14,recover:.22}).contact}),
  },
  {cue: '6.01', zone:'shelter', look:day,
   from: add(pt(2.65,.59,.81),[1.18,1.42,4.01]),
