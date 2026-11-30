@@ -1,0 +1,549 @@
+{
+  "film": "pyramid-schemes-explained-using-minecraft",
+  "README": "Hand-crafted Explainer sound sheet using official Topics/Explainer/explainer_bgm_loop.wav with seamless loop closer.",
+  "music": {
+    "track": "Topics/Explainer/explainer_bgm_loop.wav",
+    "gain": -10.8,
+    "duck": 1.8,
+    "sections": [
+      {
+        "from": "1.hook",
+        "mood": "explain",
+        "why": "Upbeat Explainer groove on Gold Pyramid hook and Sterling's booth."
+      },
+      {
+        "from": "2.level1",
+        "mood": "curious",
+        "gain": -0.5,
+        "why": "Overhead exponential math breakdown."
+      },
+      {
+        "from": "3.stamp",
+        "mood": "none",
+        "why": "Short 1.8s punch silence as the Gold Pyramid collapses flat."
+      },
+      {
+        "from": "3.eighty",
+        "mood": "dark",
+        "gain": -0.5,
+        "why": "80% loss aftermath, Sterling logs off, red-flag checklist, and seamless loop."
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.hook",
+      "to": "2.join",
+      "bed": "village"
+    },
+    {
+      "from": "2.level1",
+      "to": "3.earth",
+      "bed": "sky"
+    },
+    {
+      "from": "3.zero",
+      "to": "3.move",
+      "bed": "room"
+    },
+    {
+      "from": "3.up",
+      "to": "4.loop",
+      "bed": "village"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.hook",
+      "sfx": "chime",
+      "why": "Gold pyramid opens seamlessly on Frame 0.",
+      "trim": 3.4
+    },
+    {
+      "cue": "1.top",
+      "sfx": "swish",
+      "why": "Cut to top vs bottom contrast.",
+      "trim": 2.8
+    },
+    {
+      "cue": "1.top",
+      "word": "below",
+      "sfx": "slide_down",
+      "dur": 0.3,
+      "trim": -2,
+      "why": "Bottom row loses."
+    },
+    {
+      "cue": "1.booth",
+      "word": "sterling",
+      "sfx": "pop",
+      "why": "Meet Sterling opening gold booth.",
+      "trim": 2.3
+    },
+    {
+      "cue": "1.booth",
+      "word": "gold",
+      "sfx": "coin",
+      "trim": 2,
+      "why": "Gold booth gleams."
+    },
+    {
+      "cue": "1.offer",
+      "sfx": "swish",
+      "why": "Close onto +50 sign."
+    },
+    {
+      "cue": "1.offer",
+      "word": "fifty",
+      "sfx": "pop",
+      "why": "+50 emerald sign pops."
+    },
+    {
+      "cue": "1.felint",
+      "sfx": "swish",
+      "why": "Meet Felint arriving with pickaxe."
+    },
+    {
+      "cue": "1.felint",
+      "word": "mined",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.35,
+      "trim": 2,
+      "why": "Felint steps up."
+    },
+    {
+      "cue": "1.pay",
+      "sfx": "swish",
+      "why": "Cut to paying chest.",
+      "trim": 1.9
+    },
+    {
+      "cue": "1.pay",
+      "word": "drops",
+      "sfx": "coins",
+      "why": "10 emeralds drop into chest."
+    },
+    {
+      "cue": "1.catch",
+      "sfx": "swish",
+      "why": "Cut to empty catch reveal.",
+      "trim": 1.7
+    },
+    {
+      "cue": "1.catch",
+      "word": "zero",
+      "sfx": "buzz",
+      "why": "Zero swords or bread buzzer.",
+      "trim": 1.8
+    },
+    {
+      "cue": "1.recruit",
+      "sfx": "swish",
+      "why": "Sterling explains recruitment.",
+      "trim": 2.7
+    },
+    {
+      "cue": "1.recruit",
+      "word": "five",
+      "sfx": "pop",
+      "why": "Recruit 5 friends banner."
+    },
+    {
+      "cue": "2.invite",
+      "sfx": "zip",
+      "why": "Felint dashes across Spawn.",
+      "trim": 4.9
+    },
+    {
+      "cue": "2.invite",
+      "word": "five",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.35,
+      "trim": 2,
+      "why": "Five friends sprint in."
+    },
+    {
+      "cue": "2.fifty",
+      "sfx": "swish",
+      "why": "Cut to booth payout."
+    },
+    {
+      "cue": "2.fifty",
+      "word": "fifty",
+      "sfx": "register",
+      "why": "50 emeralds cha-ching!"
+    },
+    {
+      "cue": "2.split",
+      "sfx": "swish",
+      "why": "Sterling splits 25/25."
+    },
+    {
+      "cue": "2.split",
+      "word": "gives",
+      "sfx": "coins",
+      "why": "25 emeralds slide to Felint."
+    },
+    {
+      "cue": "2.win",
+      "sfx": "chime",
+      "why": "Felint cheers over 25 emeralds.",
+      "trim": 3.8
+    },
+    {
+      "cue": "2.win",
+      "word": "twenty",
+      "sfx": "ding",
+      "why": "Counter hits 25!"
+    },
+    {
+      "cue": "2.real",
+      "sfx": "swish",
+      "why": "Crowd gathers around Felint.",
+      "trim": 1.6
+    },
+    {
+      "cue": "2.real",
+      "word": "works",
+      "sfx": "pop",
+      "why": "Crowd buys the hype."
+    },
+    {
+      "cue": "2.join",
+      "sfx": "whoosh",
+      "why": "Next row rushes in."
+    },
+    {
+      "cue": "2.join",
+      "word": "rushes",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.32,
+      "trim": 2,
+      "why": "Next row runs forward."
+    },
+    {
+      "cue": "2.level1",
+      "sfx": "whoosh_low",
+      "why": "High aerial cut to Quartz Math Arena.",
+      "trim": 2.0
+    },
+    {
+      "cue": "2.level1",
+      "word": "math",
+      "sfx": "blip",
+      "why": "Math never lies."
+    },
+    {
+      "cue": "2.five",
+      "sfx": "swish",
+      "why": "Level 2 snaps in."
+    },
+    {
+      "cue": "2.five",
+      "word": "five",
+      "sfx": "place",
+      "why": "Tier 2 block snaps."
+    },
+    {
+      "cue": "2.twenty5",
+      "sfx": "swish",
+      "why": "Level 3 snaps in."
+    },
+    {
+      "cue": "2.twenty5",
+      "word": "twenty",
+      "sfx": "count",
+      "why": "Counter jumps to 25."
+    },
+    {
+      "cue": "2.hundred",
+      "sfx": "swish",
+      "why": "Level 4 snaps in."
+    },
+    {
+      "cue": "2.hundred",
+      "word": "hundred",
+      "sfx": "count",
+      "pitch": 1.1,
+      "why": "Counter climbs to 125."
+    },
+    {
+      "cue": "2.six",
+      "sfx": "riser",
+      "dur": 0.55,
+      "why": "Exponential explosion to Level 6."
+    },
+    {
+      "cue": "2.six",
+      "word": "fifteen",
+      "sfx": "stamp",
+      "why": "15,625 players hits hard!"
+    },
+    {
+      "cue": "2.server",
+      "sfx": "whoosh",
+      "why": "Cut to Spawn limit exceeded.",
+      "trim": 2.8
+    },
+    {
+      "cue": "2.server",
+      "word": "beats",
+      "sfx": "buzz",
+      "why": "Server limit exceeded."
+    },
+    {
+      "cue": "3.world",
+      "sfx": "whoosh_low",
+      "why": "Spinning voxel Earth rises."
+    },
+    {
+      "cue": "3.world",
+      "word": "faster",
+      "sfx": "sparkle",
+      "dur": 0.4,
+      "why": "Globe glows."
+    },
+    {
+      "cue": "3.planet",
+      "sfx": "riser",
+      "dur": 0.55,
+      "why": "Level 14 ramp."
+    },
+    {
+      "cue": "3.planet",
+      "word": "six",
+      "sfx": "boom",
+      "trim": 1.2,
+      "why": "6 BILLION humans impact!"
+    },
+    {
+      "cue": "3.earth",
+      "sfx": "swish",
+      "why": "Felint stares at Earth."
+    },
+    {
+      "cue": "3.earth",
+      "word": "earth",
+      "sfx": "blip",
+      "why": "Planet Earth punctuation.",
+      "trim": 1.5
+    },
+    {
+      "cue": "3.zero",
+      "sfx": "creak",
+      "why": "Empty workshop chest creaks open."
+    },
+    {
+      "cue": "3.zero",
+      "word": "secret",
+      "sfx": "sting",
+      "trim": -0.5,
+      "why": "Biggest secret reveal."
+    },
+    {
+      "cue": "3.nothing",
+      "sfx": "swish",
+      "why": "Sword & bread vanish.",
+      "trim": 3.2
+    },
+    {
+      "cue": "3.nothing",
+      "word": "nobody",
+      "sfx": "power_down",
+      "why": "Zero items created."
+    },
+    {
+      "cue": "3.move",
+      "sfx": "swish",
+      "why": "Empty chest close-in."
+    },
+    {
+      "cue": "3.move",
+      "word": "zero",
+      "sfx": "buzz",
+      "trim": 2.4,
+      "why": "Zero real value."
+    },
+    {
+      "cue": "3.up",
+      "sfx": "whoosh",
+      "why": "Back to Gold Pyramid emerald flow.",
+      "trim": 3.1
+    },
+    {
+      "cue": "3.up",
+      "word": "top",
+      "sfx": "coins",
+      "why": "Emeralds stream to top."
+    },
+    {
+      "cue": "3.stop",
+      "sfx": "whoosh_low",
+      "why": "Next morning empty road.",
+      "trim": 1.7
+    },
+    {
+      "cue": "3.stop",
+      "word": "nobody",
+      "sfx": "tick",
+      "trim": 2,
+      "why": "Awkward empty quiet."
+    },
+    {
+      "cue": "3.empty",
+      "sfx": "creak",
+      "why": "Bottom row opens empty chests."
+    },
+    {
+      "cue": "3.empty",
+      "word": "zero",
+      "sfx": "buzz",
+      "why": "Zero emeralds inside!"
+    },
+    {
+      "cue": "3.stamp",
+      "sfx": "boom",
+      "trim": -2,
+      "why": "Gold Pyramid collapses flat!"
+    },
+    {
+      "cue": "3.stamp",
+      "word": "collapses",
+      "sfx": "break",
+      "why": "Blocks crash flat + COLLAPSED! stamp."
+    },
+    {
+      "cue": "3.eighty",
+      "sfx": "whoosh_low",
+      "why": "80% players defeated."
+    },
+    {
+      "cue": "3.eighty",
+      "word": "eighty",
+      "sfx": "sting",
+      "trim": -2,
+      "why": "Over 80% lose money."
+    },
+    {
+      "cue": "3.gone",
+      "sfx": "whoosh",
+      "why": "Cut to Sterling's secret gold vault."
+    },
+    {
+      "cue": "3.gone",
+      "word": "logged",
+      "sfx": "power_down",
+      "why": "Sterling logs off with the vault.",
+      "trim": 1.6
+    },
+    {
+      "cue": "4.trap",
+      "sfx": "whoosh",
+      "why": "Bright checklist stage.",
+      "trim": 2.8
+    },
+    {
+      "cue": "4.trap",
+      "word": "shortcut",
+      "sfx": "blip",
+      "why": "Wealth shortcut beat.",
+      "trim": 1.9
+    },
+    {
+      "cue": "4.check",
+      "sfx": "swish",
+      "why": "Minecraft inventory checklist pops."
+    },
+    {
+      "cue": "4.check",
+      "word": "promises",
+      "sfx": "tick",
+      "repeat": 3,
+      "every": 0.55,
+      "trim": 4.5,
+      "why": "Three red-flag checkmarks tick off."
+    },
+    {
+      "cue": "4.real2",
+      "sfx": "swish",
+      "why": "VIP fancy clubs contrast."
+    },
+    {
+      "cue": "4.real2",
+      "word": "clubs",
+      "sfx": "pop",
+      "why": "VIP banner pops."
+    },
+    {
+      "cue": "4.rule",
+      "sfx": "swish",
+      "why": "Felint steps forward with golden rule."
+    },
+    {
+      "cue": "4.rule",
+      "word": "question",
+      "sfx": "ding",
+      "why": "Ask one question first."
+    },
+    {
+      "cue": "4.ask",
+      "sfx": "swish",
+      "why": "Real shop stocked with sword & bread."
+    },
+    {
+      "cue": "4.ask",
+      "word": "real",
+      "sfx": "chime",
+      "why": "Real items chime."
+    },
+    {
+      "cue": "4.or",
+      "sfx": "swish",
+      "why": "Recruit-only contrast."
+    },
+    {
+      "cue": "4.or",
+      "word": "recruiting",
+      "sfx": "buzz",
+      "trim": -1,
+      "why": "Recruit-only warning."
+    },
+    {
+      "cue": "4.warn",
+      "sfx": "whoosh",
+      "why": "Mic-drop takeaway."
+    },
+    {
+      "cue": "4.warn",
+      "word": "product",
+      "sfx": "stamp",
+      "why": "YOU are the product stamp!"
+    },
+    {
+      "cue": "4.comment",
+      "sfx": "swish",
+      "why": "Community comment prompt."
+    },
+    {
+      "cue": "4.comment",
+      "word": "comment",
+      "sfx": "ding",
+      "why": "Comment ping."
+    },
+    {
+      "cue": "4.loop",
+      "sfx": "whoosh",
+      "why": "Seamless return to Frame-0 Gold Pyramid!"
+    },
+    {
+      "cue": "4.loop",
+      "word": "top",
+      "sfx": "chime",
+      "trim": 0.1,
+      "why": "Smooth chime gliding straight into Frame 0!"
+    }
+  ]
+}

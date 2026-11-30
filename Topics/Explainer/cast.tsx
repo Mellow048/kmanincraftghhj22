@@ -344,3 +344,71 @@ export const ExplainerCrowd: React.FC<{
     </>
   );
 };
+
+/**
+ * MysteryRecruit — Pitch-black outlined Minecraft character silhouette with a glowing
+ * pixel-art `?` across its chest and crisp neon/white rim outline around every body block.
+ * Ideal for Explainer "recruit N unknown friends / mystery buyers / anonymous players" beats!
+ */
+export const MysteryRecruit: React.FC<
+  AvatarBase & {
+    outlineColor?: string;
+    questionColor?: string;
+    badge?: string;
+  }
+> = ({
+  outlineColor = "#ffe45e",
+  questionColor = "#ffffff",
+  badge,
+  position = [0, 0, 0],
+  scale = 1,
+  ...rest
+}) => (
+  <group position={position} scale={scale}>
+    <MinecraftAvatar
+      outfit="tee"
+      skin="#0f1218"
+      hair="#0b0d12"
+      colors={{ torso: "#0f1218", arms: "#0f1218", legs: "#0d1016" }}
+      shoes="#151922"
+      face="neutral"
+      rim={0.34}
+      rimColor={outlineColor}
+      head={
+        <group>
+          {/* Crisp bright silhouette border framing the pitch-black head */}
+          <Block position={[0, 0.255, 0]} size={[0.53, 0.032, 0.53]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.65} castShadow={false} />
+          <Block position={[0, -0.255, 0]} size={[0.53, 0.028, 0.53]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.55} castShadow={false} />
+          <Block position={[-0.255, 0, 0]} size={[0.032, 0.52, 0.53]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.55} castShadow={false} />
+          <Block position={[0.255, 0, 0]} size={[0.032, 0.52, 0.53]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.55} castShadow={false} />
+          {/* Dark front visor covering eyes so head reads as pure mystery silhouette */}
+          <Block position={[0, 0, 0.252]} size={[0.47, 0.47, 0.016]} color="#0d1016" castShadow={false} />
+          {/* Glowing miniature `?` on the head face */}
+          <Block position={[0, 0.13, 0.266]} size={[0.16, 0.045, 0.016]} color={questionColor} emissive={questionColor} emissiveIntensity={0.75} castShadow={false} />
+          <Block position={[0.06, 0.075, 0.266]} size={[0.048, 0.08, 0.016]} color={questionColor} emissive={questionColor} emissiveIntensity={0.75} castShadow={false} />
+          <Block position={[0.02, 0.025, 0.266]} size={[0.09, 0.045, 0.016]} color={questionColor} emissive={questionColor} emissiveIntensity={0.75} castShadow={false} />
+          <Block position={[0, -0.025, 0.266]} size={[0.048, 0.07, 0.016]} color={questionColor} emissive={questionColor} emissiveIntensity={0.75} castShadow={false} />
+          <Block position={[0, -0.11, 0.266]} size={[0.052, 0.052, 0.016]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.85} castShadow={false} />
+        </group>
+      }
+      torso={
+        <group>
+          {/* Crisp bright silhouette outline framing the black torso */}
+          <Block position={[-0.255, 0, 0]} size={[0.032, 0.74, 0.285]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.55} castShadow={false} />
+          <Block position={[0.255, 0, 0]} size={[0.032, 0.74, 0.285]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.55} castShadow={false} />
+          <Block position={[0, 0.365, 0]} size={[0.53, 0.03, 0.285]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.55} castShadow={false} />
+          <Block position={[0, -0.365, 0]} size={[0.53, 0.03, 0.285]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.55} castShadow={false} />
+          {/* Bold bright glowing pixel-art `?` right on the chest */}
+          <Block position={[0, 0.21, 0.145]} size={[0.24, 0.06, 0.02]} color={questionColor} emissive={questionColor} emissiveIntensity={0.85} castShadow={false} />
+          <Block position={[-0.09, 0.16, 0.145]} size={[0.06, 0.06, 0.02]} color={questionColor} emissive={questionColor} emissiveIntensity={0.85} castShadow={false} />
+          <Block position={[0.09, 0.125, 0.145]} size={[0.06, 0.12, 0.02]} color={questionColor} emissive={questionColor} emissiveIntensity={0.85} castShadow={false} />
+          <Block position={[0.03, 0.045, 0.145]} size={[0.13, 0.06, 0.02]} color={questionColor} emissive={questionColor} emissiveIntensity={0.85} castShadow={false} />
+          <Block position={[0, -0.025, 0.145]} size={[0.065, 0.1, 0.02]} color={questionColor} emissive={questionColor} emissiveIntensity={0.85} castShadow={false} />
+          <Block position={[0, -0.155, 0.145]} size={[0.075, 0.075, 0.02]} color={outlineColor} emissive={outlineColor} emissiveIntensity={0.95} castShadow={false} />
+        </group>
+      }
+      {...rest}
+    />
+    {badge ? <NameTag text={badge} position={[0, 2.28, 0]} accent={outlineColor} /> : null}
+  </group>
+);

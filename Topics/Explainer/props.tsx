@@ -387,7 +387,7 @@ export const BallotBox: React.FC<{
   </group>
 );
 
-/** Stone-framed architectural banner sign (for dates/stats in-world like `1799` or `99%`). */
+/** Stone-framed architectural banner sign (supports `\n` multi-line text, aspect-preserving so letters NEVER squish). */
 export const StoneBillboard: React.FC<{
   text: string;
   position?: Vec3;
@@ -405,17 +405,36 @@ export const StoneBillboard: React.FC<{
   bgColor = "#343844",
   textColor = "#f5f2e8",
 }) => {
-  const tex = useMemo(() => wordTexture(text), [text]);
-  const { width: gw } = useMemo(() => wordBitmap(text), [text]);
-  const textW = Math.min(width * 0.86, ((gw + 4) / 11) * height * 0.56);
+  const rows = useMemo(() => {
+    const rawLines = text.split("\n").map((s) => s.trim()).filter(Boolean);
+    const lines = rawLines.length > 0 ? rawLines : [text];
+    const maxLineW = width * 0.86;
+    const availH = height * 0.78;
+    const perRowMaxH = lines.length === 1 ? height * 0.54 : (availH / lines.length) * 0.78;
+    return lines.map((line) => {
+      const tex = wordTexture(line);
+      const { width: gw } = wordBitmap(line);
+      const aspect = Math.max(1, (gw + 4) / 11);
+      // Preserve exact pixel aspect ratio so long lines shrink uniformly instead of squishing vertically.
+      const h = Math.min(perRowMaxH, maxLineW / aspect);
+      const w = h * aspect;
+      return { tex, w, h };
+    });
+  }, [text, width, height]);
+  const lineGap = rows.length > 1 ? Math.min(height * 0.44, Math.max(...rows.map((r) => r.h)) * 1.38) : 0;
   return (
     <group position={position} rotation={[0, rotationY, 0]}>
       <Vox kind="cobble" position={[0, 0, -0.06]} size={[width + 0.5, height + 0.5, 0.22]} />
       <Block position={[0, 0, 0.07]} size={[width, height, 0.06]} map={pixelTex(bgColor, [1, 1], { jitter: 0.04 })} />
-      <mesh position={[0, 0, 0.11]}>
-        <planeGeometry args={[textW, height * 0.56]} />
-        <meshBasicMaterial map={tex} color={textColor} transparent />
-      </mesh>
+      {rows.map((r, i) => {
+        const yOff = ((rows.length - 1) / 2 - i) * lineGap;
+        return (
+          <mesh key={i} position={[0, yOff, 0.11]}>
+            <planeGeometry args={[r.w, r.h]} />
+            <meshBasicMaterial map={r.tex} color={textColor} transparent alphaTest={0.5} toneMapped={false} fog={false} />
+          </mesh>
+        );
+      })}
     </group>
   );
 };
@@ -492,7 +511,10 @@ export const Spectacles: React.FC<{ position?: Vec3; color?: string }> = ({
   </group>
 );
 
-/** Floating dark-translucent Minecraft character nameplate above a lead's head. */
+const _exParentQuat = new THREE.Quaternion();
+const _exCamQuat = new THREE.Quaternion();
+
+/** Floating dark-translucent Minecraft character nameplate above a lead's head (always world-camera facing). */
 export const NameTag: React.FC<{
   text: string;
   position?: Vec3;
@@ -506,8 +528,16 @@ export const NameTag: React.FC<{
   const textW = Math.max(0.45, ((gw + 4) / 11) * 0.22);
   const bgW = textW + 0.26;
   useFrame(({ camera }) => {
-    if (rotationY === undefined && ref.current) {
-      ref.current.quaternion.copy(camera.quaternion);
+    if (rotationY !== undefined || !ref.current) return;
+    camera.updateMatrixWorld();
+    camera.getWorldQuaternion(_exCamQuat);
+    const parent = ref.current.parent;
+    if (parent) {
+      parent.updateWorldMatrix(true, false);
+      parent.getWorldQuaternion(_exParentQuat);
+      ref.current.quaternion.copy(_exParentQuat).invert().multiply(_exCamQuat);
+    } else {
+      ref.current.quaternion.copy(_exCamQuat);
     }
   });
   return (

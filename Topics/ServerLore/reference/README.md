@@ -11,6 +11,7 @@ The owner, 2026-11-27, on our approved reference batch:
 | Folder | Film | Size | The owner said | Open it for |
 |---|---|---|---|---|
 | [`buried-himself-every-ten-minutes/`](buried-himself-every-ten-minutes/README.md) | *The Player Who Buried Himself Every Ten Minutes* | 1:22.1, 42 shots, 302 words, 222 WPM. 6 zones. Dual-track Up score | "Love your work, Please put them into the reference with their source code and mp4, i actually liked this alot." (2026-11-27) | **Full implementation reference (`source/` + MP4 + contact sheet + shot log).** 6 grounded environments (`forest` with real carved sunken shaft, `dungeon` with 3.2 m flaming `DungeonBoss`, `burrow` underground ant-farm cutaway with prowling zombies overhead, `smp`, `irl`, `cabin`), centered `OpenBookPage`, friendly Iron Golems & Safe Booths, and zero-buried-SFX dual-track `up_happy` / `up_sad` mix |
+| [`only-bought-name-tags/`](only-bought-name-tags/README.md) | *The Player Who Only Bought Name Tags* | 1:28.2, 67 cuts (40 cues), 309 words, 210 WPM. 4 zones. Dual-track Up score | "okay i like this, Please put them in main branch as reference for those 3 topics" (2026-11-29, `render-474`) | **High-retention 67-cut v9 benchmark (`source/` + MP4 + contact sheet + shot log).** Fast sub-cue visual cutting, camera-billboarded `ServerNameTag`/`BadgePop`, glowing `MinecraftFire` griefing climax, heartfelt IRL hospital memory twist, whole-server rebuilt family sanctuary, and 11.3 dB dual-track `up_happy`/`up_sad` score with 0 buried SFX |
 
 ## External channel studies (pacing & beat structure)
 

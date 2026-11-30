@@ -629,6 +629,28 @@ export function getPose(name: AnimName, t: number): Pose {
   }
 }
 
+/**
+ * Safe unified kneeling/crouching pose with `torso: [0, 0, 0]`.
+ * Because head and arms are siblings of the torso box inside `MinecraftAvatar`,
+ * always pitch the unified upper body via `bodyPitch` + `bodyY` + counter-bent knees
+ * instead of rotating `pose.torso` (which detaches the chest from the shoulders).
+ */
+export function kneelPose(amount = 1, reach = false): Pose {
+  const u = Math.max(0, Math.min(1, amount));
+  const p = zero();
+  p.bodyY = -0.22 * u;
+  p.bodyPitch = 0.24 * u;
+  p.torso = [0, 0, 0];
+  p.head = [-0.14 * u, 0, 0];
+  p.legR = [-0.62 * u, 0, 0];
+  p.legL = [-0.46 * u, 0, 0];
+  p.kneeR = [0.78 * u, 0, 0];
+  p.kneeL = [0.64 * u, 0, 0];
+  p.armR = [(reach ? -1.05 : -0.45) * u, 0, 0.08 * u];
+  p.armL = [(reach ? -0.92 : -0.35) * u, 0, -0.08 * u];
+  return p;
+}
+
 export const ANIM_NAMES: AnimName[] = [
   "idle",
   "talk",

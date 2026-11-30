@@ -265,6 +265,11 @@ SAY = {
     "laptop": "L AE P T AA P",
     "smiling": "S M AY L IH NG",
     "minecraft": "M AY N K R AE F T",
+    "despawn": "D IH S P AO N",
+    "despawns": "D IH S P AO N Z",
+    "despawned": "D IH S P AO N D",
+    "despawning": "D IH S P AO N IH NG",
+    "nametag": "N EY M T AE G",
 }
 
 def assembled_spans(raw, count, length):

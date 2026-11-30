@@ -1,0 +1,154 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-only-walked-in-straight-lines",
+  "mix": "public/audio/the-player-who-only-walked-in-straight-lines/mix.mp3",
+  "seconds": 85.0333,
+  "built_from": {
+    "timing.json": "bdeacc3f8b5dff15394310dcd8e0fc08f796631d",
+    "sound.json": "38c3201afa2c0278b2f2ea2a30197070a904d67b",
+    "narration.mp3": "4106976727a3a68726c8b43a4f8e95c9bff1f3c5"
+  },
+  "mix_sha1": "8aff69fd3eca393a2786397c48d02b5e0f574664",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "3.night",
+      "mood": "sad",
+      "at": 21.4,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "3.quit",
+      "mood": "sad",
+      "at": 33.4
+    },
+    {
+      "from": "4.desk",
+      "mood": "sad",
+      "at": 35.2
+    },
+    {
+      "from": "4.cast",
+      "mood": "sad",
+      "at": 37.7
+    },
+    {
+      "from": "4.key",
+      "mood": "sad",
+      "at": 39.97
+    },
+    {
+      "from": "5.read",
+      "mood": "none",
+      "at": 50.7
+    },
+    {
+      "from": "5.note",
+      "mood": "sad",
+      "at": 53.23,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "5.ping",
+      "mood": "hope",
+      "at": 55.43,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "6.join",
+      "mood": "wonder",
+      "at": 71.9,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 13.4,
+    "secondsWithoutMusic": 3.4,
+    "bedsUnderVoiceDb": 26.9,
+    "sfx": 78,
+    "sfxPerMinute": 55.0,
+    "sfxKinds": 32,
+    "longestGapSeconds": 3.5,
+    "longestGapAt": 67.6,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 11.7,
+    "voiceOverRestWorstDb": 3.2,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.2,
+        "t": 1.9,
+        "cue": "1.hook",
+        "sounding": [
+          "step_stone",
+          "swish"
+        ]
+      },
+      {
+        "db": 3.3,
+        "t": 20.9,
+        "cue": "2.mock",
+        "sounding": [
+          "whoosh_low"
+        ]
+      },
+      {
+        "db": 3.8,
+        "t": 2.6,
+        "cue": "1.stop",
+        "sounding": [
+          "tick"
+        ]
+      },
+      {
+        "db": 3.9,
+        "t": 18.7,
+        "cue": "2.sorry",
+        "sounding": [
+          "swish"
+        ]
+      },
+      {
+        "db": 4.2,
+        "t": 25.9,
+        "cue": "3.march",
+        "sounding": [
+          "heartbeat"
+        ]
+      },
+      {
+        "db": 4.3,
+        "t": 12.5,
+        "cue": "2.tree",
+        "sounding": [
+          "ding",
+          "swish",
+          "thud"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -0.8,
+    "limiterMaxDb": 1.2
+  },
+  "failures": []
+}

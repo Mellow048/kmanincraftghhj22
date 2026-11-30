@@ -1,0 +1,108 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "pyramid-schemes-explained-using-minecraft",
+  "mix": "public/audio/pyramid-schemes-explained-using-minecraft/mix.mp3",
+  "seconds": 88.6333,
+  "built_from": {
+    "timing.json": "54981885ce8b86ddbbf8b0887a31952b8f1dc994",
+    "sound.json": "6834f19a88dec08c4b122e1eca740223c7ccd441",
+    "narration.mp3": "6ce5e2921d84f22a17021197a9f028ef24ff47c7"
+  },
+  "mix_sha1": "91fd86abe58cd10c2e0dc4293cb51d08eb9caa8b",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "explain",
+      "at": 0.0
+    },
+    {
+      "from": "2.level1",
+      "mood": "curious",
+      "at": 30.9
+    },
+    {
+      "from": "3.stamp",
+      "mood": "none",
+      "at": 64.07
+    },
+    {
+      "from": "3.eighty",
+      "mood": "dark",
+      "at": 66.8
+    }
+  ],
+  "music_file": {
+    "path": "Topics/Explainer/explainer_bgm_loop.wav",
+    "sha1": "a513987a318cf0558b5aa950d8b6634594e7fa83"
+  },
+  "beds": 4,
+  "measured": {
+    "musicUnderVoiceDb": 12.6,
+    "secondsWithoutMusic": 2.5,
+    "bedsUnderVoiceDb": 26.6,
+    "sfx": 86,
+    "sfxPerMinute": 58.2,
+    "sfxKinds": 25,
+    "longestGapSeconds": 2.8,
+    "longestGapAt": 52.0,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 11.1,
+    "voiceOverRestWorstDb": 3.3,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.3,
+        "t": 4.1,
+        "cue": "1.top",
+        "sounding": [
+          "slide_down"
+        ]
+      },
+      {
+        "db": 3.4,
+        "t": 0.5,
+        "cue": "1.hook",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 3.8,
+        "t": 45.8,
+        "cue": "3.world",
+        "sounding": [
+          "riser",
+          "sparkle"
+        ]
+      },
+      {
+        "db": 3.9,
+        "t": 1.9,
+        "cue": "1.hook",
+        "sounding": []
+      },
+      {
+        "db": 4.3,
+        "t": 51.6,
+        "cue": "3.zero",
+        "sounding": [
+          "power_down",
+          "sting",
+          "swish"
+        ]
+      },
+      {
+        "db": 4.5,
+        "t": 37.4,
+        "cue": "2.twenty5",
+        "sounding": [
+          "count",
+          "swish"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.1,
+    "limiterMaxDb": 1.0
+  },
+  "failures": []
+}

@@ -210,3 +210,79 @@ export const CraftingStation: React.FC<{ position?: Vec3; rotationY?: number }> 
     <Torch position={[1.15, 0.84, 0]} />
   </group>
 );
+
+/**
+ * Authentic voxel pixel-art Minecraft Fire (never flat cones!).
+ * Layered glowing flame tongues (#fff4a3 / #ffae2b / #f2541b / #c92814) with rising embers.
+ */
+export const MinecraftFire: React.FC<{
+  position?: Vec3;
+  scale?: number;
+  t?: number;
+  phase?: number;
+  light?: number;
+}> = ({ position = [0, 0, 0], scale = 1, t = 0, phase = 0, light = 0 }) => {
+  const f1 = 0.88 + Math.sin(t * 14 + phase) * 0.16;
+  const f2 = 0.84 + Math.cos(t * 17 + phase * 1.7) * 0.18;
+  const f3 = 0.86 + Math.sin(t * 12 + phase * 2.3) * 0.15;
+  const e1 = ((t * 1.9 + phase * 0.3) % 1);
+  const e2 = ((t * 1.6 + phase * 0.7 + 0.5) % 1);
+  const tongues = [
+    [-0.36, 0.42, 0.04, 0.24, 0.84 * f1, 0.18, "#d93616"],
+    [-0.18, 0.62, -0.05, 0.26, 1.24 * f2, 0.2, "#f25b19"],
+    [0.02, 0.78, 0.02, 0.28, 1.56 * f3, 0.22, "#ff9d22"],
+    [0.2, 0.58, 0.06, 0.24, 1.16 * f1, 0.18, "#f25b19"],
+    [0.37, 0.38, -0.04, 0.22, 0.76 * f2, 0.18, "#c92814"],
+    [-0.1, 0.36, 0.1, 0.22, 0.72 * f3, 0.16, "#ffe875"],
+    [0.12, 0.42, -0.08, 0.22, 0.84 * f2, 0.16, "#ffd24c"],
+    [0.0, 0.26, 0.12, 0.32, 0.52 * f1, 0.14, "#fff6b0"],
+  ] as const;
+  return (
+    <group position={position} scale={scale}>
+      {tongues.map(([x, y, z, w, h, d, col], i) => (
+        <Block key={i} position={[x, y, z]} size={[w, h, d]} color={col} emissive={col} emissiveIntensity={1.55} castShadow={false} />
+      ))}
+      <Block position={[-0.2 + Math.sin(t * 7 + phase) * 0.12, 1.0 + e1 * 1.15, 0.08]} size={[0.1, 0.1, 0.1]} color="#fff394" emissive="#ffbe3b" emissiveIntensity={1.9} castShadow={false} />
+      <Block position={[0.22 + Math.cos(t * 6 + phase) * 0.12, 0.9 + e2 * 1.25, -0.08]} size={[0.09, 0.09, 0.09]} color="#ff9d22" emissive="#ff6b14" emissiveIntensity={1.8} castShadow={false} />
+      {light > 0 ? <pointLight position={[0, 0.9, 0]} color="#ff9028" intensity={light} distance={10} decay={2} /> : null}
+    </group>
+  );
+};
+
+/**
+ * Crisp 3D Minecraft Heart Bar (10 hearts in a row) for instant muted visual storytelling
+ * on damage / 0-damage / survival beats! Faces +Z by default; pass `rotationY` toward camera.
+ */
+export const MinecraftHeartBar: React.FC<{
+  hearts?: number;
+  maxHearts?: number;
+  position?: Vec3;
+  rotationY?: number;
+  scale?: number;
+  pulse?: number;
+}> = ({ hearts = 10, maxHearts = 10, position = [0, 2.35, 0], rotationY = 0, scale = 1, pulse = 0 }) => {
+  const spacing = 0.2;
+  const totalW = maxHearts * spacing + 0.18;
+  return (
+    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
+      {/* Dark Minecraft HUD backing plate */}
+      <Block position={[0, 0, -0.03]} size={[totalW, 0.28, 0.03]} color="#10131a" castShadow={false} />
+      {Array.from({ length: maxHearts }, (_, i) => {
+        const x = (i - (maxHearts - 1) / 2) * spacing;
+        const full = i < hearts;
+        const col = full ? "#ff2838" : "#2f333e";
+        const yBump = pulse > 0 ? Math.sin(pulse * 12 + i * 0.7) * 0.025 : 0;
+        return (
+          <group key={i} position={[x, yBump, 0.008]}>
+            {/* Pixel-art Minecraft heart built from 4 chunky cubes */}
+            <Block position={[-0.035, 0.035, 0]} size={[0.065, 0.065, 0.026]} color={col} emissive={full ? "#ff1f30" : "#000000"} emissiveIntensity={full ? 0.55 : 0} castShadow={false} />
+            <Block position={[0.035, 0.035, 0]} size={[0.065, 0.065, 0.026]} color={col} emissive={full ? "#ff1f30" : "#000000"} emissiveIntensity={full ? 0.55 : 0} castShadow={false} />
+            <Block position={[0, -0.01, 0]} size={[0.125, 0.06, 0.026]} color={col} emissive={full ? "#ff1f30" : "#000000"} emissiveIntensity={full ? 0.55 : 0} castShadow={false} />
+            <Block position={[0, -0.06, 0]} size={[0.06, 0.05, 0.026]} color={col} emissive={full ? "#ff1f30" : "#000000"} emissiveIntensity={full ? 0.55 : 0} castShadow={false} />
+            {full ? <Block position={[-0.04, 0.045, 0.016]} size={[0.024, 0.024, 0.01]} color="#ffb3bc" emissive="#ffffff" emissiveIntensity={0.5} castShadow={false} /> : null}
+          </group>
+        );
+      })}
+    </group>
+  );
+};

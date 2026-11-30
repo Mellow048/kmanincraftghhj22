@@ -1,0 +1,708 @@
+{
+  "film": "in-this-town-nobody-hits-the-slimes",
+  "README": "Hand-crafted sound sheet for In This Town, Nobody Hits The Slimes. Uses official Topics/InThisTown/InThisTownMusic.aac.",
+  "music": {
+    "track": "Topics/InThisTown/InThisTownMusic.aac",
+    "gain": -10.4,
+    "duck": 1.8,
+    "sections": [
+      {
+        "from": "1.hook",
+        "mood": "town",
+        "why": "Bright daylight village hook and slime rules."
+      },
+      {
+        "from": "1.split",
+        "mood": "town",
+        "gain": -6.5,
+        "why": "Keep voice crisp over brass swell during slime split beat."
+      },
+      {
+        "from": "1.own",
+        "mood": "town",
+        "why": "Full bright village theme returns."
+      },
+      {
+        "from": "2.sam",
+        "mood": "curious",
+        "gain": -0.5,
+        "why": "Sam walks by Holt's forge and spots the tiny slime and scuffed sword."
+      },
+      {
+        "from": "2.bump",
+        "mood": "wonder",
+        "why": "Zero-damage tiny slime puppy discovery."
+      },
+      {
+        "from": "3.fair",
+        "mood": "wonder",
+        "gain": -1.4,
+        "why": "Harvest Fair arrival with bright chime."
+      },
+      {
+        "from": "3.sunset",
+        "mood": "wonder",
+        "why": "Full warm sunset glow."
+      },
+      {
+        "from": "3.rumble",
+        "mood": "tense",
+        "gain": -0.5,
+        "why": "Giant 3-block King Slime blocks the water well while hay wagon burns."
+      },
+      {
+        "from": "3.fire",
+        "mood": "tense",
+        "gain": -1.6,
+        "why": "Keep voice clear over dramatic fire sting."
+      },
+      {
+        "from": "4.look",
+        "mood": "none",
+        "why": "Short held breath before Sam realizes Holt's secret."
+      },
+      {
+        "from": "4.clue",
+        "mood": "hope",
+        "gain": -0.5,
+        "why": "Holt's wooden sword reveal and Sam's heroic split combo."
+      },
+      {
+        "from": "5.safe",
+        "mood": "town",
+        "why": "Fire out, village cheers, eight puppy slimes."
+      },
+      {
+        "from": "5.pets",
+        "mood": "town",
+        "gain": -3.4,
+        "why": "Keep quiet voice inflection clean over cheerful finale cadence."
+      },
+      {
+        "from": "5.end",
+        "mood": "town",
+        "why": "Warm town victory finale returns full strength."
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.hook",
+      "to": "2.warn",
+      "bed": "village"
+    },
+    {
+      "from": "2.bump",
+      "to": "3.sunset",
+      "bed": "village"
+    },
+    {
+      "from": "3.rumble",
+      "to": "3.well",
+      "bed": "wind",
+      "trim": -3
+    },
+    {
+      "from": "3.spark",
+      "to": "3.fire",
+      "bed": "fire",
+      "trim": -3
+    },
+    {
+      "from": "4.look",
+      "to": "4.free",
+      "bed": "night"
+    },
+    {
+      "from": "5.splash",
+      "to": "5.cta",
+      "bed": "village"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.hook",
+      "sfx": "boing",
+      "why": "Frame-1 giant slime bounces in bright daylight."
+    },
+    {
+      "cue": "1.hook",
+      "word": "slimes",
+      "sfx": "pop",
+      "why": "Title punchline slime bounce."
+    },
+    {
+      "cue": "1.block",
+      "sfx": "swish",
+      "why": "Cut to bakery doorway.",
+      "trim": 3.3
+    },
+    {
+      "cue": "1.block",
+      "word": "giant",
+      "sfx": "thud",
+      "pan": -0.35,
+      "why": "Giant slime blocks bakery door.",
+      "trim": 2.0
+    },
+    {
+      "cue": "1.freeze",
+      "sfx": "swish",
+      "why": "Cut to villagers freezing."
+    },
+    {
+      "cue": "1.freeze",
+      "word": "tiptoed",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.3,
+      "trim": 4.2,
+      "why": "Villagers tiptoe backwards."
+    },
+    {
+      "cue": "1.rule",
+      "sfx": "swish",
+      "trim": 0.2,
+      "why": "Cut to Mayor Oak."
+    },
+    {
+      "cue": "1.rule",
+      "word": "red",
+      "sfx": "stamp",
+      "why": "Red warning sign slams into ground."
+    },
+    {
+      "cue": "1.broom",
+      "sfx": "whoosh_low",
+      "why": "Flashback cut to Holt's forge."
+    },
+    {
+      "cue": "1.broom",
+      "word": "swatted",
+      "sfx": "bonk",
+      "pan": 0.3,
+      "why": "Broom swats the slime.",
+      "trim": 3.0
+    },
+    {
+      "cue": "1.split",
+      "sfx": "pop",
+      "why": "First split pop."
+    },
+    {
+      "cue": "1.split",
+      "word": "four",
+      "sfx": "boing",
+      "repeat": 2,
+      "every": 0.24,
+      "trim": -3,
+      "why": "Four cubes bounce wildly in furnace yard."
+    },
+    {
+      "cue": "1.own",
+      "word": "huge",
+      "sfx": "stomp",
+      "repeat": 2,
+      "every": 0.45,
+      "why": "Huge slimes parade down village."
+    },
+    {
+      "cue": "1.bench",
+      "sfx": "swish",
+      "trim": 4.7,
+      "why": "Cut to school bench."
+    },
+    {
+      "cue": "1.bench",
+      "word": "hogs",
+      "sfx": "boing",
+      "pitch": 0.85,
+      "why": "Chunky slime squishes onto school bench."
+    },
+    {
+      "cue": "1.market",
+      "sfx": "swish",
+      "trim": 2,
+      "why": "Cut to market melon stall."
+    },
+    {
+      "cue": "1.market",
+      "word": "squashed",
+      "sfx": "hit",
+      "trim": 3.5,
+      "why": "Slime squashes six bright melons."
+    },
+    {
+      "cue": "1.wait",
+      "sfx": "swish",
+      "why": "Cut to waiting villagers."
+    },
+    {
+      "cue": "1.wait",
+      "word": "hop",
+      "sfx": "boing",
+      "repeat": 2,
+      "every": 0.45,
+      "why": "Slime slowly hops past crosswalk."
+    },
+    {
+      "cue": "2.sam",
+      "sfx": "whoosh",
+      "why": "Introduce Sam walking past forge."
+    },
+    {
+      "cue": "2.sam",
+      "word": "walk",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.4,
+      "why": "Sam's steps on forge cobbles."
+    },
+    {
+      "cue": "2.tiny",
+      "sfx": "swish",
+      "why": "Cut to adorable tiny shoebox slime.",
+      "trim": 3.8
+    },
+    {
+      "cue": "2.tiny",
+      "word": "tiny",
+      "sfx": "plink",
+      "repeat": 2,
+      "every": 0.3,
+      "why": "Tiny shoebox slime bounces cheerfully."
+    },
+    {
+      "cue": "2.holt",
+      "sfx": "swish",
+      "why": "Cut to grumpy Blacksmith Holt.",
+      "trim": 3.0
+    },
+    {
+      "cue": "2.holt",
+      "word": "glares",
+      "sfx": "clank",
+      "why": "Forge anvil ring under Holt's glare."
+    },
+    {
+      "cue": "2.sword",
+      "sfx": "whoosh",
+      "why": "Close insert onto Holt's wooden sword."
+    },
+    {
+      "cue": "2.sword",
+      "word": "green",
+      "sfx": "sparkle",
+      "dur": 0.45,
+      "why": "Green slime scuffs glint mysteriously."
+    },
+    {
+      "cue": "2.warn",
+      "sfx": "swish",
+      "trim": 4.5,
+      "why": "Cut to Kai warning Sam."
+    },
+    {
+      "cue": "2.warn",
+      "word": "back",
+      "sfx": "pop",
+      "pan": 0.35,
+      "why": "Warning bubble pops over Kai."
+    },
+    {
+      "cue": "2.bump",
+      "sfx": "boing",
+      "pitch": 1.35,
+      "why": "Tiny slime hops into Sam's boot."
+    },
+    {
+      "cue": "2.bump",
+      "word": "bumped",
+      "sfx": "blip",
+      "trim": 4.4,
+      "why": "Soft harmless bump."
+    },
+    {
+      "cue": "2.zero",
+      "sfx": "chime",
+      "why": "Zero hearts lost surprise."
+    },
+    {
+      "cue": "2.zero",
+      "word": "zero",
+      "sfx": "ding",
+      "why": "Full 10/10 hearts banner pops."
+    },
+    {
+      "cue": "2.weird",
+      "sfx": "swish",
+      "why": "Cut to Main Street walk."
+    },
+    {
+      "cue": "2.weird",
+      "word": "bounced",
+      "sfx": "plink",
+      "repeat": 3,
+      "every": 0.32,
+      "why": "Tiny slime hops like a puppy behind heels.",
+      "trim": 1.7
+    },
+    {
+      "cue": "3.fair",
+      "sfx": "whoosh",
+      "why": "Harvest Fair sunset arrival."
+    },
+    {
+      "cue": "3.fair",
+      "word": "fair",
+      "sfx": "chime",
+      "trim": 2,
+      "why": "Warm harvest fair glow."
+    },
+    {
+      "cue": "3.sunset",
+      "sfx": "swish",
+      "why": "Lanterns light up."
+    },
+    {
+      "cue": "3.sunset",
+      "word": "lanterns",
+      "sfx": "sparkle",
+      "dur": 0.4,
+      "why": "Golden lanterns ignite.",
+      "trim": 1.6
+    },
+    {
+      "cue": "3.rumble",
+      "sfx": "riser",
+      "dur": 0.6,
+      "why": "Tremor builds under the cobbles.",
+      "trim": 2.6
+    },
+    {
+      "cue": "3.rumble",
+      "word": "shaking",
+      "sfx": "stomp",
+      "repeat": 2,
+      "every": 0.42,
+      "why": "Heavy ground quakes."
+    },
+    {
+      "cue": "3.king",
+      "sfx": "whoosh_low",
+      "why": "Cut to green hills.",
+      "trim": 5.0
+    },
+    {
+      "cue": "3.king",
+      "word": "massive",
+      "sfx": "boom",
+      "trim": -3,
+      "why": "Colossal 3-block King Slime bounds down hill."
+    },
+    {
+      "cue": "3.well",
+      "sfx": "whoosh_low",
+      "why": "Cut back to village water well."
+    },
+    {
+      "cue": "3.well",
+      "word": "splat",
+      "sfx": "hit",
+      "trim": -1,
+      "why": "King Slime slams flat on top of well."
+    },
+    {
+      "cue": "3.spark",
+      "sfx": "swish",
+      "why": "Cut to dry hay wagon."
+    },
+    {
+      "cue": "3.spark",
+      "word": "hit",
+      "sfx": "fire_whoosh",
+      "dur": 0.55,
+      "why": "Lantern ignites dry hay bales."
+    },
+    {
+      "cue": "3.smoke",
+      "sfx": "whoosh",
+      "why": "Flames shoot upward.",
+      "trim": 1.5
+    },
+    {
+      "cue": "3.smoke",
+      "word": "flames",
+      "sfx": "fire_whoosh",
+      "dur": 0.65,
+      "trim": 2,
+      "why": "Blazing orange wagon inferno."
+    },
+    {
+      "cue": "3.bucket",
+      "sfx": "swish",
+      "why": "Villagers grab iron buckets.",
+      "trim": 3.7
+    },
+    {
+      "cue": "3.bucket",
+      "word": "buckets",
+      "sfx": "clank",
+      "repeat": 2,
+      "every": 0.35,
+      "why": "Iron buckets clank as villagers sprint."
+    },
+    {
+      "cue": "3.stuck",
+      "sfx": "swish",
+      "why": "Cut to blocked well."
+    },
+    {
+      "cue": "3.stuck",
+      "word": "push",
+      "sfx": "boing",
+      "pitch": 0.7,
+      "why": "Villagers bounce off giant slime."
+    },
+    {
+      "cue": "3.yell",
+      "sfx": "whoosh",
+      "trim": 4.0,
+      "why": "Cut to Mayor Oak yelling."
+    },
+    {
+      "cue": "3.yell",
+      "word": "drop",
+      "sfx": "buzz",
+      "why": "Mayor warns not to double the slime."
+    },
+    {
+      "cue": "3.fire",
+      "sfx": "whoosh_low",
+      "why": "Fire grows taller.",
+      "trim": 2.2
+    },
+    {
+      "cue": "3.fire",
+      "word": "helpless",
+      "sfx": "sting",
+      "trim": -2,
+      "why": "Despair as villagers step back."
+    },
+    {
+      "cue": "4.look",
+      "sfx": "heartbeat",
+      "why": "Quiet beat as Sam spots tiny slime beside shoes."
+    },
+    {
+      "cue": "4.look",
+      "word": "tiny",
+      "sfx": "blip",
+      "pitch": 1.25,
+      "why": "Aha spark ignites."
+    },
+    {
+      "cue": "4.clue",
+      "sfx": "whoosh",
+      "why": "Flash back to Holt's wooden sword."
+    },
+    {
+      "cue": "4.clue",
+      "word": "scuffed",
+      "sfx": "sparkle",
+      "dur": 0.45,
+      "why": "Green scuffs click into place.",
+      "trim": 5.4
+    },
+    {
+      "cue": "4.real",
+      "sfx": "chime",
+      "why": "Twist reveal: Holt shrank slimes on purpose."
+    },
+    {
+      "cue": "4.real",
+      "word": "shrank",
+      "sfx": "power_up",
+      "trim": -2,
+      "why": "Truth clicks cleanly."
+    },
+    {
+      "cue": "4.rule2",
+      "word": "zero",
+      "sfx": "ding",
+      "why": "Tiny slimes deal zero damage!"
+    },
+    {
+      "cue": "4.grab",
+      "sfx": "zip",
+      "trim": 4.6,
+      "why": "Sam sprints to forge."
+    },
+    {
+      "cue": "4.grab",
+      "word": "grabbed",
+      "sfx": "place",
+      "why": "Sam grabs Holt's wooden sword."
+    },
+    {
+      "cue": "4.swing",
+      "sfx": "whoosh",
+      "why": "Sam leaps toward the well."
+    },
+    {
+      "cue": "4.swing",
+      "word": "hard",
+      "sfx": "hit",
+      "trim": 5.3,
+      "why": "Wooden sword strikes King Slime."
+    },
+    {
+      "cue": "4.two",
+      "sfx": "pop",
+      "why": "POP! Splits into 2 medium slimes."
+    },
+    {
+      "cue": "4.two",
+      "word": "two",
+      "sfx": "boing",
+      "repeat": 2,
+      "every": 0.28,
+      "why": "Two medium slimes bounce outward."
+    },
+    {
+      "cue": "4.worse",
+      "sfx": "swish",
+      "why": "Cut to gasping crowd."
+    },
+    {
+      "cue": "4.worse",
+      "word": "worse",
+      "sfx": "buzz",
+      "trim": 3.8,
+      "why": "Crowd thinks Sam made it worse."
+    },
+    {
+      "cue": "4.four",
+      "sfx": "swish",
+      "why": "Sam pivots left then right."
+    },
+    {
+      "cue": "4.four",
+      "word": "left",
+      "sfx": "whoosh",
+      "pan": -0.45,
+      "why": "Left slash."
+    },
+    {
+      "cue": "4.four",
+      "word": "right",
+      "sfx": "whoosh",
+      "pan": 0.45,
+      "why": "Right slash."
+    },
+    {
+      "cue": "4.eight",
+      "sfx": "pop",
+      "repeat": 2,
+      "every": 0.16,
+      "why": "Pop, pop!"
+    },
+    {
+      "cue": "4.eight",
+      "word": "eight",
+      "sfx": "plink",
+      "repeat": 4,
+      "every": 0.14,
+      "why": "Eight tiny baby slimes scatter like marbles.",
+      "trim": 3.1
+    },
+    {
+      "cue": "4.free",
+      "sfx": "whoosh",
+      "why": "Cut to clear sparkling water well."
+    },
+    {
+      "cue": "4.free",
+      "word": "open",
+      "sfx": "splash",
+      "trim": 0.6,
+      "why": "Villagers scoop brimming buckets."
+    },
+    {
+      "cue": "5.splash",
+      "sfx": "swish",
+      "why": "Cut to hay wagon rescue."
+    },
+    {
+      "cue": "5.splash",
+      "word": "splashed",
+      "sfx": "splash",
+      "trim": -4,
+      "why": "Water buckets splash out every flame."
+    },
+    {
+      "cue": "5.safe",
+      "sfx": "swish",
+      "trim": -2,
+      "why": "Smoke clears over square."
+    },
+    {
+      "cue": "5.safe",
+      "word": "cheered",
+      "sfx": "cheer",
+      "trim": 5.7,
+      "why": "Town cheers around Sam."
+    },
+    {
+      "cue": "5.pets",
+      "sfx": "swish",
+      "why": "Morning sunshine with kids and tiny slimes."
+    },
+    {
+      "cue": "5.pets",
+      "word": "hopped",
+      "sfx": "plink",
+      "repeat": 3,
+      "every": 0.28,
+      "trim": 2,
+      "why": "Tiny slimes hop behind laughing kids."
+    },
+    {
+      "cue": "5.holt2",
+      "sfx": "swish",
+      "why": "Cut to Holt at forge."
+    },
+    {
+      "cue": "5.holt2",
+      "word": "carrot",
+      "sfx": "chime",
+      "trim": -2,
+      "why": "Holt smiles and tosses orange carrot."
+    },
+    {
+      "cue": "5.end",
+      "sfx": "swish",
+      "why": "Hero close-in on Sam.",
+      "trim": 1.6
+    },
+    {
+      "cue": "5.end",
+      "word": "saved",
+      "sfx": "sparkle",
+      "dur": 0.45,
+      "why": "Warm town victory beat."
+    },
+    {
+      "cue": "5.cta",
+      "sfx": "swish",
+      "why": "Final CTA shot."
+    },
+    {
+      "cue": "5.cta",
+      "word": "subscribe",
+      "sfx": "ding",
+      "why": "Subscribe button ping.",
+      "trim": 2.4
+    }
+  ]
+}

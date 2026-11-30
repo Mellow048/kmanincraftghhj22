@@ -1,0 +1,125 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-nobody-steps-off-the-carpet",
+  "mix": "public/audio/in-this-town-nobody-steps-off-the-carpet/mix.mp3",
+  "seconds": 109.0333,
+  "built_from": {
+    "timing.json": "f3d70620eb62c3c796bb8bbb965be84df2972a85",
+    "sound.json": "cb1150252114a2c073b108663bca38fad247fad2",
+    "narration.mp3": "491323ef389bd030b31b6817af069940ac3e090c"
+  },
+  "mix_sha1": "f6b0fb19e0e2c8d811065a2d9be0c9a8d95d160f",
+  "music_sections": [
+    {
+      "from": "1.town",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "2.toy",
+      "mood": "curious",
+      "at": 18.03
+    },
+    {
+      "from": "3.rule",
+      "mood": "sneak",
+      "at": 24.87
+    },
+    {
+      "from": "4.dusk",
+      "mood": "tense",
+      "at": 34.8
+    },
+    {
+      "from": "5.fact",
+      "mood": "wonder",
+      "at": 66.1
+    },
+    {
+      "from": "6.back",
+      "mood": "none",
+      "at": 87.67
+    },
+    {
+      "from": "6.kneel",
+      "mood": "hope",
+      "at": 92.23
+    },
+    {
+      "from": "6.now",
+      "mood": "town",
+      "at": 102.2
+    }
+  ],
+  "music_file": {
+    "path": "Topics/InThisTown/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 13.4,
+    "secondsWithoutMusic": 4.5,
+    "bedsUnderVoiceDb": 26.8,
+    "sfx": 102,
+    "sfxPerMinute": 56.1,
+    "sfxKinds": 33,
+    "longestGapSeconds": 3.3,
+    "longestGapAt": 99.6,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 12.0,
+    "voiceOverRestWorstDb": 3.4,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.4,
+        "t": 3.8,
+        "cue": "1.hop",
+        "sounding": [
+          "boing"
+        ]
+      },
+      {
+        "db": 3.8,
+        "t": 34.1,
+        "cue": "3.wrong",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 4.0,
+        "t": 36.7,
+        "cue": "4.dusk",
+        "sounding": [
+          "bell",
+          "ding",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 4.5,
+        "t": 35.0,
+        "cue": "4.dusk",
+        "sounding": [
+          "bell",
+          "ding"
+        ]
+      },
+      {
+        "db": 4.7,
+        "t": 101.8,
+        "cue": "6.truth",
+        "sounding": []
+      },
+      {
+        "db": 5.2,
+        "t": 30.2,
+        "cue": "3.sensor",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -1.3,
+    "limiterMaxDb": 1.4
+  },
+  "failures": []
+}

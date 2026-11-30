@@ -171,30 +171,70 @@ export function posterTex(opts: PosterOptions): THREE.CanvasTexture {
   } = opts;
   const key = `poster|${JSON.stringify(opts)}`;
 
-  return texture(key, 96, 128, (ctx) => {
+  return texture(key, 192, 256, (ctx) => {
     ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 96, 128);
+    ctx.fillRect(0, 0, 192, 256);
 
     if (border) {
       ctx.strokeStyle = shade(bg, -0.35);
-      ctx.lineWidth = 4;
-      ctx.strokeRect(2, 2, 92, 124);
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, 184, 248);
       ctx.strokeStyle = accent;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(6, 6, 84, 116);
+      ctx.lineWidth = 4;
+      ctx.strokeRect(12, 12, 168, 232);
     }
+
+    const fitText = (text: string, x: number, y: number, basePx: number, maxW: number) => {
+      let sz = Math.max(10, Math.round(basePx));
+      ctx.font = `bold ${sz}px monospace`;
+      while (sz > 10 && ctx.measureText(text).width > maxW) {
+        sz -= 2;
+        ctx.font = `bold ${sz}px monospace`;
+      }
+      ctx.fillText(text, x, y, maxW);
+    };
+
+    const wrapLines = (text: string, maxChars: number): string[] => {
+      if (text.includes("\n")) return text.split("\n");
+      const words = text.trim().split(/\s+/);
+      const out: string[] = [];
+      let cur = "";
+      for (const w of words) {
+        if (!cur) {
+          cur = w;
+        } else if (cur.length + 1 + w.length <= maxChars) {
+          cur += " " + w;
+        } else {
+          out.push(cur);
+          cur = w;
+        }
+      }
+      if (cur) out.push(cur);
+      return out;
+    };
 
     ctx.fillStyle = fg;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    const titleSize = Math.max(8, Math.round(13 * scale));
-    ctx.font = `bold ${titleSize}px monospace`;
-    ctx.fillText(title, 48, 22);
+
+    // When a sign only passes `title` (no subtitle/lines/grid), wrap & center it boldly across the whole poster.
+    if (!subtitle && lines.length === 0 && !grid) {
+      const wrapped = wrapLines(title, 10);
+      const baseSz = wrapped.length === 1 ? 28 * scale : wrapped.length === 2 ? 26 * scale : 22 * scale;
+      const lineStep = Math.round(baseSz * 1.45);
+      const startY = 128 - ((wrapped.length - 1) * lineStep) / 2;
+      wrapped.forEach((ln, i) => {
+        ctx.fillStyle = i === wrapped.length - 1 && wrapped.length > 1 ? accent : fg;
+        fitText(ln, 96, startY + i * lineStep, baseSz, 152);
+      });
+      return;
+    }
+
+    fitText(title, 96, 44, 26 * scale, 154);
 
     if (subtitle) {
-      ctx.font = `bold ${Math.max(6, Math.round(8 * scale))}px monospace`;
       ctx.fillStyle = accent;
-      ctx.fillText(subtitle, 48, 34);
+      fitText(subtitle, 96, 70, 16 * scale, 154);
     }
 
     if (grid) {
@@ -202,21 +242,19 @@ export function posterTex(opts: PosterOptions): THREE.CanvasTexture {
       for (let row = 0; row < 3; row++) {
         for (let col = 0; col < 4; col++) {
           ctx.fillStyle = colors[(row * 4 + col + 1) % colors.length];
-          ctx.fillRect(10 + col * 20, 42 + row * 20, 18, 18);
+          ctx.fillRect(20 + col * 40, 84 + row * 40, 36, 36);
           ctx.fillStyle = "rgba(0,0,0,0.25)";
-          ctx.fillRect(10 + col * 20, 58 + row * 20, 18, 2);
+          ctx.fillRect(20 + col * 40, 116 + row * 40, 36, 4);
         }
       }
       ctx.fillStyle = fg;
-      ctx.font = `bold 7px monospace`;
-      ctx.fillText("WEEK 12", 48, 104);
+      fitText("WEEK 12", 96, 212, 14, 154);
       return;
     }
 
-    ctx.font = `bold ${Math.max(6, Math.round(9 * scale))}px monospace`;
     lines.forEach((line, i) => {
       ctx.fillStyle = i === 0 ? accent : fg;
-      ctx.fillText(line, 48, 46 + i * 12);
+      fitText(line, 96, 98 + i * 26, 18 * scale, 152);
     });
   });
 }

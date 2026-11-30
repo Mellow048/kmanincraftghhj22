@@ -530,6 +530,11 @@ export function checkStoryFilm({ root, slug, dir, film, topic, fail, info, TWO_D
           info(`${tag}: narration mentions ${label} but no matching set/prop was found in world/scenes — stage what the voice names!`);
         }
       }
+      // Rig integrity check: rotating pose.torso X-pitch detaches chest from sibling head/arms in MinecraftAvatar.
+      const detachedTorso = /\btorso\s*:\s*\[\s*-?(?:0\.[2-9]|[1-9])/.test(allFilmCode);
+      if (detachedTorso) {
+        info(`${tag}: custom Pose rotates torso pitch >= 0.2 rad — head & arms are siblings of torso in MinecraftAvatar, which detaches the chest! Keep torso: [0, 0, 0] and use bodyPitch + kneelPose() instead.`);
+      }
     }
   }
 
