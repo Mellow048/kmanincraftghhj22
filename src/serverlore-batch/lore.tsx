@@ -1,4 +1,4 @@
-import {Block, Glow, Sign, Torch, Tree, Vox, Zone, traverse} from '../engine';
+import {Block, Glow, Torch, Tree, Vox, Zone, traverse, wordTexture} from '../engine';
 import {DeskSetup} from '../../Topics/ServerLore/places';
 import {actor, add, flecks, House, jump, lerp, smooth, type V} from './common';
 
@@ -7,7 +7,18 @@ export type HouseBeat='home'|'photo'|'reason';
 export type TownBeat='label'|'cost'|'owner'|'repair'|'loop'|'ritual'|'recognize'|'visit'|'rally';
 const lead={boats:'sela',cart:'vale',gold:'nia',portal:'ivo'};
 const enemy={boats:'guard1',cart:'guard1',gold:'narrator',portal:'guard1'};
-const accusation={boats:'THIEF',cart:"VALE'S ONLY FRIEND",gold:'WORST TRADER',portal:'GRIEFING: IVO'};
+const accusation={boats:['THIEF'],cart:["VALE'S",'ONLY FRIEND'],gold:['WORST','TRADER'],portal:['GRIEFING','IVO']};
+function NicknameBoard({film,at}:{film:LoreFilm;at:V}) {
+ const rows=accusation[film], width=film==='cart'?.94:1.13;
+ return <group position={at}>
+  <Vox kind="planks" size={[width,.34,.075]} tint="#b38857" />
+  {rows.map((row,i)=><mesh key={row} position={[0,rows.length===1?0:(i===0?.064:-.066),.039]}>
+   <planeGeometry args={[Math.min(width-.065,(row.length+.8)*(rows.length===1?.148:.078)),rows.length===1?.185:.127]}/>
+   <meshBasicMaterial map={wordTexture(row)} transparent alphaTest={.48} toneMapped={false}/>
+  </mesh>)}
+ </group>;
+}
+const angleDelta=(from:number,to:number)=>Math.atan2(Math.sin(to-from),Math.cos(to-from));
 const wood='#9c633f';
 const chair=(x:number,z:number)=> <group position={[x,0,z]}>
  <Block position={[0,.45,0]} size={[.59,.09,.55]} color="#5b493f"/>
@@ -16,7 +27,7 @@ const chair=(x:number,z:number)=> <group position={[x,0,z]}>
 </group>;
 export function LoreSets({film}:{film:LoreFilm}) {return <>
  <Zone name="lore-room">
-  <Block position={[0,-.13,0]} size={[8,.26,7]} color="#634e48"/>
+  <Block position={[0,-.13,0]} size={[8,.26,9]} color="#634e48"/>
   <Block position={[0,1.58,-2.85]} size={[8,3.20,.22]} color="#9b8382"/>
   <Block position={[-3.9,1.55,0]} size={[.20,3.2,5.70]} color="#7f6768"/>
   <Block position={[3.9,1.55,0]} size={[.20,3.2,5.70]} color="#937a7a"/>
@@ -99,10 +110,10 @@ export function townBeat(film:LoreFilm,beat:TownBeat,t:number){
   const removing=beat==='repair';const board=removing?t<strike:t>=strike;
   return <>{film!=='cart'&&<Vox kind="log" position={[tagAt[0],.53,tagAt[2]-.09]} size={[.13,1.06,.13]}/>}
    {film==='cart'&&cart(.30)}
-   {board&&<Sign position={tagAt} title={accusation[film]} width={film==='cart'?1.48:1.17} height={.36} bg="#c49965" fg="#301a11"/>}
+   {board&&<NicknameBoard film={film} at={tagAt}/>}
    {actor({id:enemy[film],p:origin,style:film==='gold'?'viewer':'friend',time:t,yaw:1.22,face:removing?'calm':'smile',look:tagAt,
     hand:removing?lerp(lerp([-.28,.95,.06],tagAt,hit),[-.23,.83,.09],settle):lerp([-.22,.91,.04],tagAt,hit),
-    held:h=>((removing&&t>=strike)||(!removing&&t<strike))?<Sign position={h} title={accusation[film]} width={film==='cart'?1.48:1.17} height={.33} bg="#c49965" fg="#301a11"/>:null})}
+    held:h=>((removing&&t>=strike)||(!removing&&t<strike))?<NicknameBoard film={film} at={h}/>:null})}
    {actor({id:lead[film],p:leadWalk.position,walk:leadWalk,time:t,style:'lead',yaw:-.67,look:t<1.1?tagAt:[-.64,1.39,.27],face:removing?'smile':'wow',recoil:.44*settle})}
    {removing&&<Vox kind="planks" position={[.87,.13,-.62]} rotation={[.13,0,0]} size={[1.08,.15,1.37]}/>}
   </>;
@@ -115,7 +126,7 @@ export function townBeat(film:LoreFilm,beat:TownBeat,t:number){
     const board=smooth(t,.63,1.12),enter=traverse([.90,0,1.30],[.62,0,.58],t,.05,.63);
     const seat:V=[0,.19,z]; const root=add(lerp(enter.position,seat,board),[0,jump(board,.22),0]);
     return <group position={root} userData={{movingPlatform:true}}>{actor({id:'new2',p:[0,0,0],walk:t<.63?{...enter,position:[0,0,0]}:undefined,time:t,style:'helper',sit:board,airborne:board>0&&board<1,
-      yaw:t<.63?enter.rotationY:enter.rotationY+smooth(t,.63,1.03)*(.24+Math.PI-enter.rotationY),
+      yaw:t<.63?enter.rotationY:enter.rotationY+smooth(t,.63,1.03)*angleDelta(enter.rotationY,.24+Math.PI),
       hand:board>.4?[.33-root[0],.79-root[1],z-.31-root[2]]:undefined,look:board<1?[0-root[0],.48-root[1],z-root[2]]:[.08,1.1-root[1],-1.05],face:'smile'})}</group>;
    })()}
    {!wreck&&actor({id:'vale',p:[-.62,0,.62],time:t,style:'lead',look:[0,.82,z],face:'smile'})}
@@ -126,7 +137,7 @@ export function townBeat(film:LoreFilm,beat:TownBeat,t:number){
   return <>{actor({id:'nia',p:path.position,walk:path,style:'lead',time:t,look:[.37,.06,.72],hand:t<.61?release:undefined,held:p=>t<.61?item(film,p):null})}
    {t>=.61&&item(film,lerp(release,[.31,.05,.73],smooth(t,.61,.80)))}</>;
  }
- if(beat==='loop') return <>{actor({id:'owner',p:ownerWalk.position,walk:ownerWalk,time:t,look:[-.03,.96,.23],hand:[-.23,1.03,.30],held:frameProp})}<Glow position={[-.23,1,.30]} size={.40} opacity={.08}/></>;
+ if(beat==='loop') return <>{actor({id:'owner',p:ownerWalk.position,walk:ownerWalk,style:'helper',time:t,look:[-.03,.96,.23],hand:[-.23,1.03,.30],held:frameProp})}<Glow position={[-.23,1,.30]} size={.40} opacity={.08}/></>;
  const good=beat==='owner'||beat==='rally';
  if(film==='boats'&&beat==='owner'){
   const broken=t>=.79;const swing=smooth(t,.30,.79);const rest=smooth(t,.82,1.00);const grab=smooth(t,1.00,1.18);const swap=1.54;
@@ -151,7 +162,7 @@ export function townBeat(film:LoreFilm,beat:TownBeat,t:number){
  const pick=[.04,.56,.16] as V, out=lerp(pick,hand,settle);
  return <>{chest(lid)}
   {(!good&&(beat!=='cost'||t<strike))&&item(film,[.22,.575,.07])}
-  {actor({id:good?'owner':enemy[film],p:good?ownerWalk.position:origin,walk:good?ownerWalk:undefined,time:t,style:good?'helper':'friend',
+  {actor({id:good?'owner':enemy[film],p:good?ownerWalk.position:origin,walk:good?ownerWalk:undefined,time:t,style:good?'helper':film==='gold'?'viewer':'friend',
    yaw:good?ownerWalk.rotationY+(2.09-ownerWalk.rotationY)*smooth(t,.46,.87):2.09,look:good&&t>1.08?[.63,1.48,.35]:pick,face:beat==='recognize'?'wow':'brave',crouch:.53*hit,
    hand:good||film==='gold'?lerp(lerp([-.33,.88,.33],pick,hit),out,settle):lerp([-.34,.88,.34],[0,.57,.44],hit),
    held:h=>t>=strike&&(good||film==='gold')?item(film,h):null})}
