@@ -1,180 +1,171 @@
 import type React from "react";
 import {
   Block,
+  CherryCabinMap,
+  CherryCampfireMap,
   Clouds,
-  DeskSetup,
+  ComputerRoomMap,
   Dust,
-  Fence,
   Glow,
   GodRay,
-  GrandpaPhotoFrame,
-  Hut,
-  LampPost,
   LightPool,
-  PLACE,
-  Poppy,
-  ShopStand,
-  SolidBox,
+  Sign,
   Torch,
   Tree,
+  VillageStreet,
   Vox,
   Zone,
-  on,
-  plankTex,
-  useActiveShot,
-} from "./kit";
+} from "../../../Topics/ServerLore";
+import { Fence, Stall } from "../../../Topics/InThisTown";
+import { FramedGrandpaPhoto, IronAnvil, IronGolem, NameTag3D, PLACE, on } from "./kit";
 
 /**
- * 6-Zone Grounded ServerLore World (ZERO ScoreboardWall, ZERO Z-Fighting, FLUSH y=0.0 Floors!):
- *   1. `spawn`     — Sunlit SMP Spawn Market Plaza & Name Tag Trading Stall
- *   2. `meadow`    — Owen's Cherry Blossom Fenced Meadow behind his cabin
- *   3. `pines`     — Dark Moonlit Spruce Pine Forest (chase & 20-player rescue search!)
- *   4. `irl`       — Open-Front Late-Night Bedroom (PC DeskSetup + Grandpa's Framed Photo!)
- *   5. `cabin`     — Owen's Cozy Oak Cabin Interior (Signed Book Chest!)
- *   6. `sanctuary` — Rebuilt Blooming Cherry Blossom Sanctuary (Archway, Iron Golems, Name Tag Chest!)
+ * Film 2 Remastered World — 6 richly enclosed Minecraft SMP & IRL zones:
+ * 1. `market`:    Full `<VillageStreet />` SMP Trading Boulevard + Name Tag Shop Stall + Iron Anvil
+ * 2. `meadow`:    `<CherryCabinMap />` Cherry Blossom Grove + Owen's fenced pet meadow + pond + cabin
+ * 3. `forest`:    Dense moonlit Spruce Pine Forest enclosing a narrow dirt trail + boulders + mist
+ * 4. `bedroom`:   `<ComputerRoomMap />` enclosed IRL Gaming Room + Framed Grandpa Photo beside glowing monitor
+ * 5. `cabin`:     Cozy enclosed Dark-Oak Cabin Interior + warm fireplace hearth + bookshelves + oak table
+ * 6. `sanctuary`: `<CherryCampfireMap />` upgraded with towering Cherry Arch, Banners, Lanterns & Poppy Iron Golem Guards!
  */
-export const World: React.FC = () => {
-  const active = useActiveShot();
-  const look = active?.shot.look ?? "overworld-day";
-  const night = look === "overworld-night" || look === "lantern-night";
+export const World: React.FC<{ night?: boolean }> = ({ night = false }) => (
+  <>
+    {/* ---- ZONE 1: SMP Trading Boulevard (`VillageStreet`) ---- */}
+    <Zone name="market">
+      <VillageStreet position={PLACE.market} night={night} />
+      {/* Bespoke Name Tag Shop Stall neatly on curb setback */}
+      <group position={on(PLACE.market, -3.55, 0, -4.5)}>
+        <Stall position={[0, 0, 0]} />
+        <Sign position={[0, 1.95, 0.85]} title="NAME TAGS" />
+        <NameTag3D position={[-0.35, 1.15, 0.25]} rotation={[0.4, 0.2, 0.1]} scale={0.9} glow={0.3} />
+        <NameTag3D position={[0.35, 1.15, 0.25]} rotation={[0.4, -0.25, -0.1]} scale={0.9} glow={0.3} />
+      </group>
+      <IronAnvil position={on(PLACE.market, 3.4, 0, -4.2)} rotationY={-0.4} scale={0.85} />
+      <Clouds y={48} center={PLACE.market} />
+    </Zone>
 
-  return (
-    <group>
-      {/* ---- ZONE 1: Sunlit SMP Spawn Market Plaza ---- */}
-      <Zone name="spawn">
-        <Vox kind="grass" position={on(PLACE.spawn, 0, -0.18, 0)} size={[72, 0.3, 72]} />
-        <Vox kind="cobble" position={on(PLACE.spawn, 0, -0.015, 1.0)} size={[13.0, 0.03, 24.0]} />
-        {/* Emerald Name Tag Trading Stall at north side of plaza */}
-        <ShopStand position={on(PLACE.spawn, 0, 0, -4.8)} awningColor="#22a666" />
-        <SolidBox name="spawn-stall" position={on(PLACE.spawn, 0, 1.4, -4.8)} size={[3.6, 2.8, 2.2]} />
-        {/* Surrounding cozy SMP wooden cottages */}
-        <Hut at={on(PLACE.spawn, -9.8, 0, -4.2)} w={5.2} d={5.0} h={3.2} roof="#784f2c" turn={Math.PI / 2} lit={night} />
-        <Hut at={on(PLACE.spawn, 9.8, 0, -4.2)} w={5.2} d={5.0} h={3.2} roof="#5b7843" turn={-Math.PI / 2} lit={night} />
-        <LampPost position={on(PLACE.spawn, -5.2, 0, -1.0)} seed={1} />
-        <LampPost position={on(PLACE.spawn, 5.2, 0, -1.0)} seed={2} />
-        <Tree position={on(PLACE.spawn, -12.5, 0, -12.0)} height={5.6} />
-        <Tree position={on(PLACE.spawn, 12.5, 0, -12.0)} height={5.4} />
-        <Tree position={on(PLACE.spawn, -13.0, 0, 6.0)} height={5.2} leaf="#f0a8c4" />
-        <Tree position={on(PLACE.spawn, 13.0, 0, 6.0)} height={5.2} />
-        <Poppy position={on(PLACE.spawn, -4.8, 0, -6.5)} />
-        <Poppy position={on(PLACE.spawn, 4.8, 0, -6.5)} />
-        <Clouds y={48} center={PLACE.spawn} />
-        <GodRay position={on(PLACE.spawn, 0, 8.5, -3)} rotation={[0, 0, 0.16]} width={6.0} height={15} color="#fff6d8" opacity={0.08} />
-        <Dust position={on(PLACE.spawn, 0, 2.2, 1)} area={[16, 4.5, 18]} count={40} size={0.036} color="#fffbe6" opacity={0.44} seed={11} speed={0.16} />
-        <pointLight position={on(PLACE.spawn, 0, 6.0, 2.5)} color="#fff3d4" intensity={4.5} distance={24} decay={1.6} />
-      </Zone>
+    {/* ---- ZONE 2: Owen's Cherry Blossom Pet Meadow ---- */}
+    <Zone name="meadow">
+      <CherryCabinMap position={PLACE.meadow} night={night} />
+      {/* Owen's white/oak pet sanctuary paddock framing the meadow center */}
+      <Fence from={on(PLACE.meadow, -4.2, 0, -3.2)} to={on(PLACE.meadow, 2.2, 0, -3.2)} />
+      <Fence from={on(PLACE.meadow, -4.2, 0, -3.2)} to={on(PLACE.meadow, -4.2, 0, 3.6)} />
+      <Fence from={on(PLACE.meadow, 2.2, 0, -3.2)} to={on(PLACE.meadow, 2.2, 0, 3.6)} />
+      <Fence from={on(PLACE.meadow, -4.2, 0, 3.6)} to={on(PLACE.meadow, -1.7, 0, 3.6)} />
+      <Fence from={on(PLACE.meadow, 0.1, 0, 3.6)} to={on(PLACE.meadow, 2.2, 0, 3.6)} />
+      {/* Warm flower clusters */}
+      {[
+        [-2.8, 0.8, "#ff5566"],
+        [-3.2, -1.6, "#ffd84d"],
+        [1.1, 1.5, "#f7a2c8"],
+        [0.8, -1.9, "#ffd84d"],
+        [-1.8, 2.4, "#ff5566"],
+      ].map(([fx, fz, col], i) => (
+        <group key={i} position={on(PLACE.meadow, fx as number, 0, fz as number)}>
+          <Block position={[0, 0.12, 0]} size={[0.06, 0.24, 0.06]} color="#3a8a32" />
+          <Block position={[0, 0.26, 0]} size={[0.18, 0.14, 0.18]} color={col as string} />
+        </group>
+      ))}
+    </Zone>
 
-      {/* ---- ZONE 2: Owen's Cherry Blossom Fenced Meadow ---- */}
-      <Zone name="meadow">
-        <Vox kind="grass" position={on(PLACE.meadow, 0, -0.15, 0)} size={[64, 0.3, 64]} />
-        {/* Owen's cherry-roof cabin on back-left */}
-        <Hut at={on(PLACE.meadow, -7.8, 0, -6.5)} w={5.0} d={4.6} h={3.1} roof="#d47292" lit={night} />
-        <SolidBox name="meadow-cabin" position={on(PLACE.meadow, -7.8, 1.8, -6.5)} size={[5.2, 3.6, 4.8]} />
-        {/* Perimeter oak meadow fences (south opening at x = -1..+1 for dynamic FenceGateProp!) */}
-        <Fence from={on(PLACE.meadow, -5.5, 0, -3.8)} to={on(PLACE.meadow, 5.5, 0, -3.8)} />
-        <Fence from={on(PLACE.meadow, -5.5, 0, -3.8)} to={on(PLACE.meadow, -5.5, 0, 3.2)} />
-        <Fence from={on(PLACE.meadow, 5.5, 0, -3.8)} to={on(PLACE.meadow, 5.5, 0, 3.2)} />
-        <Fence from={on(PLACE.meadow, -5.5, 0, 3.2)} to={on(PLACE.meadow, -1.1, 0, 3.2)} />
-        <Fence from={on(PLACE.meadow, 1.1, 0, 3.2)} to={on(PLACE.meadow, 5.5, 0, 3.2)} />
-        {/* Pink Cherry Blossom Trees framing the meadow */}
-        <Tree position={on(PLACE.meadow, 7.2, 0, -6.2)} height={5.4} leaf="#f2a6c4" />
-        <Tree position={on(PLACE.meadow, -9.8, 0, 1.5)} height={5.2} leaf="#f5b4ce" />
-        <Tree position={on(PLACE.meadow, 9.6, 0, 2.0)} height={5.5} leaf="#eba0bd" />
-        <Tree position={on(PLACE.meadow, 0.5, 0, -11.0)} height={5.8} leaf="#f2a6c4" />
-        <Poppy position={on(PLACE.meadow, -3.4, 0, -1.8)} />
-        <Poppy position={on(PLACE.meadow, 3.6, 0, -1.4)} />
-        <Poppy position={on(PLACE.meadow, -2.8, 0, 1.5)} />
-        <Clouds y={48} center={PLACE.meadow} />
-        <Dust position={on(PLACE.meadow, 0, 2.2, 0)} area={[16, 4.5, 16]} count={44} size={0.04} color="#ffd4e6" opacity={0.48} seed={23} speed={0.18} />
-        <pointLight position={on(PLACE.meadow, 0, 5.8, 2.5)} color={night ? "#9ec0ff" : "#ffeef4"} intensity={night ? 9.0 : 4.5} distance={24} decay={1.6} />
-      </Zone>
+    {/* ---- ZONE 3: Deep Moonlit Spruce Pine Forest ---- */}
+    <Zone name="forest">
+      <Vox kind="grass" tint="#2e4f2b" position={on(PLACE.forest, 0, -0.32, 0)} size={[64, 0.56, 64]} />
+      {/* Winding dirt path flush at y = 0.0 */}
+      <Vox kind="planks" tint="#5e462d" position={on(PLACE.forest, 0, -0.05, 0)} size={[3.4, 0.1, 34]} />
+      {/* Dense perimeter spruce forest walls closing off the horizon */}
+      {[
+        [-4.2, -9.5, 1.4], [4.2, -9.5, 1.35], [-7.5, -6.5, 1.5], [7.5, -6.5, 1.45],
+        [-4.8, -4.0, 1.3], [4.8, -4.0, 1.35], [-8.2, -0.5, 1.5], [8.2, -0.5, 1.4],
+        [-4.6, 2.5, 1.25], [4.6, 2.5, 1.3], [-7.4, 6.2, 1.45], [7.4, 6.2, 1.4],
+        [-2.2, -13.0, 1.6], [2.4, -12.8, 1.55], [0, -15.5, 1.7], [-6.2, -12.5, 1.6], [6.4, -12.2, 1.6],
+      ].map(([tx, tz, sc], i) => (
+        <Tree key={i} position={on(PLACE.forest, tx!, 0, tz!)} height={3.5 * sc!} spread={1.2 * sc!} leaf="#244f28" />
+      ))}
+      {/* Mossy stone boulders along the forest floor */}
+      <Vox kind="cobble" tint="#4d5c4e" position={on(PLACE.forest, -2.9, 0.35, -1.5)} size={[1.1, 0.7, 0.9]} />
+      <Vox kind="cobble" tint="#4a584b" position={on(PLACE.forest, 3.1, 0.45, -5.2)} size={[1.3, 0.9, 1.1]} />
+      <Dust position={on(PLACE.forest, 0, 2.4, -2)} area={[12, 4, 18]} count={55} size={0.055} color="#8ed4ff" opacity={0.48} seed={31} speed={0.25} />
+      <GodRay position={on(PLACE.forest, 0, 7, -7)} width={4.8} height={13} color="#7ebeff" opacity={0.08} />
+    </Zone>
 
-      {/* ---- ZONE 3: Dark Moonlit Spruce Pine Forest ---- */}
-      <Zone name="pines">
-        <Vox kind="grass" position={on(PLACE.pines, 0, -0.15, 0)} size={[64, 0.3, 64]} />
-        {/* Tall dark spruce pines arranged cleanly off central trail x = -4..+4 */}
-        {[
-          [-6.2, -5.0, 6.2],
-          [6.2, -4.8, 6.0],
-          [-7.5, 1.5, 5.8],
-          [7.5, 1.2, 6.1],
-          [-5.4, -10.5, 6.5],
-          [5.4, -10.2, 6.4],
-          [-10.5, -2.0, 5.6],
-          [10.5, -2.2, 5.8],
-          [0.0, -14.5, 6.8],
-        ].map(([tx, tz, th], i) => (
-          <Tree key={`sp_${i}`} position={on(PLACE.pines, tx, 0, tz)} height={th} leaf="#244a32" />
-        ))}
-        <Clouds y={50} center={PLACE.pines} />
-        <Dust position={on(PLACE.pines, 0, 2.2, 0)} area={[16, 4.5, 18]} count={40} size={0.036} color="#b4d0ff" opacity={0.44} seed={39} speed={0.16} />
-        <pointLight position={on(PLACE.pines, 0, 6.5, 2.0)} color="#96bbff" intensity={9.5} distance={26} decay={1.5} />
-      </Zone>
+    {/* ---- ZONE 4: IRL Enclosed Gaming Bedroom + Framed Grandpa Photo ---- */}
+    <Zone name="bedroom">
+      <ComputerRoomMap position={PLACE.bedroom} screenText="SMP · GRANDPA" clockText="11:42 PM" />
+      {/* Bespoke Framed Grandpa Photo resting beside Owen's monitor */}
+      <FramedGrandpaPhoto position={on(PLACE.bedroom, 0.56, 0.8, -2.52)} rotationY={-0.32} scale={0.86} />
+      <LightPool position={on(PLACE.bedroom, 0, 0.03, -1.4)} width={5.5} depth={5.5} color="#ffd89c" opacity={0.14} />
+    </Zone>
 
-      {/* ---- ZONE 4: Open-Front Late-Night Real-World Bedroom (ZERO obstruction from +Z!) ---- */}
-      <Zone name="irl">
-        <Block position={on(PLACE.irl, 0, -0.15, 1.5)} size={[16.0, 0.3, 14.0]} map={plankTex("#765334", [6, 5])} />
-        <Block position={on(PLACE.irl, 0, 3.25, -3.4)} size={[16.0, 6.5, 0.35]} color="#1c324e" />
-        <SolidBox name="irl-back-wall" position={on(PLACE.irl, 0, 3.25, -3.4)} size={[16.0, 6.5, 0.4]} />
-        <Block position={on(PLACE.irl, -5.8, 3.25, 1.5)} size={[0.35, 6.5, 14.0]} color="#162840" />
-        <SolidBox name="irl-left-wall" position={on(PLACE.irl, -5.8, 3.25, 1.5)} size={[0.4, 6.5, 14.0]} />
-        {/* Moonlit bedroom window */}
-        <Block position={on(PLACE.irl, 2.2, 2.4, -3.2)} size={[1.9, 1.4, 0.06]} color="#2c5182" emissive="#4d7ec2" emissiveIntensity={0.45} />
-        <Block position={on(PLACE.irl, 2.2, 2.4, -3.14)} size={[1.96, 0.08, 0.06]} color="#4e341e" />
-        <Block position={on(PLACE.irl, 2.2, 2.4, -3.12)} size={[0.08, 1.46, 0.06]} color="#4e341e" />
-        {/* Grounded PC DeskSetup cleanly on back wall */}
-        <DeskSetup position={on(PLACE.irl, -0.6, 0, -1.9)} screenText="MC SMP" screenColor="#52e690" clockText="10:15 PM" lampOn />
-        {/* Warm Grandpa Framed Photo resting beside the monitor */}
-        <GrandpaPhotoFrame position={on(PLACE.irl, 0.85, 0.86, -1.65)} rotationY={-0.3} scale={0.78} />
-        <Glow position={on(PLACE.irl, 0.85, 1.2, -1.55)} size={1.2} color="#ffd999" opacity={0.28} />
-        <LightPool position={on(PLACE.irl, 0, 0.05, 0.4)} width={7.2} depth={6.0} color="#ffdba8" opacity={0.14} />
-        <Dust position={on(PLACE.irl, 0, 1.8, 0)} area={[7.0, 3.2, 6.0]} count={30} size={0.03} color="#ffe8c4" opacity={0.42} seed={61} speed={0.14} />
-        <pointLight position={on(PLACE.irl, 0.4, 3.2, 2.2)} color="#ffdca6" intensity={9.2} distance={15} decay={1.6} />
-      </Zone>
+    {/* ---- ZONE 5: Cozy Enclosed Oak Cabin Interior ---- */}
+    <Zone name="cabin">
+      <Vox kind="planks" tint="#7d5530" position={on(PLACE.cabin, 0, -0.18, 0)} size={[12, 0.36, 12]} />
+      <Vox kind="darkPlanks" tint="#4f331c" position={on(PLACE.cabin, 0, 2.2, -4.4)} size={[12, 4.4, 0.4]} />
+      <Vox kind="darkPlanks" tint="#462d18" position={on(PLACE.cabin, -5.8, 2.2, 0.6)} size={[0.4, 4.4, 10.4]} />
+      <Vox kind="darkPlanks" tint="#462d18" position={on(PLACE.cabin, 5.8, 2.2, 0.6)} size={[0.4, 4.4, 10.4]} />
+      {/* Warm woven crimson hearth rug (flush with floor, zero foot collision) */}
+      <Block position={on(PLACE.cabin, 0, -0.014, -0.5)} size={[4.2, 0.02, 3.2]} color="#9c3234" />
+      <Block position={on(PLACE.cabin, 0, -0.008, -0.5)} size={[3.6, 0.01, 2.6]} color="#c44749" castShadow={false} />
+      {/* Bookshelf & stone fireplace along back wall */}
+      <Vox kind="stoneBrick" position={on(PLACE.cabin, -3.1, 1.5, -3.8)} size={[2.2, 3.0, 0.9]} />
+      <Block position={on(PLACE.cabin, -3.1, 0.55, -3.32)} size={[1.1, 0.85, 0.35]} color="#ff7a22" emissive="#ff6614" emissiveIntensity={1.1} />
+      <pointLight position={on(PLACE.cabin, -3.0, 1.0, -2.5)} color="#ffaa55" intensity={3.8} distance={7.5} decay={2} />
+      <Vox kind="planks" tint="#6a4424" position={on(PLACE.cabin, 3.1, 1.15, -3.85)} size={[2.2, 2.3, 0.6]} />
+      {[-0.6, 0, 0.6].map((bx, i) => (
+        <Block key={i} position={on(PLACE.cabin, 3.1 + bx, 1.55, -3.52)} size={[0.45, 0.38, 0.08]} color={["#c23b3b", "#396cb8", "#3d9452"][i]!} />
+      ))}
+      <Torch position={on(PLACE.cabin, -1.2, 2.1, -4.1)} />
+      <Torch position={on(PLACE.cabin, 1.2, 2.1, -4.1)} />
+    </Zone>
 
-      {/* ---- ZONE 5: Owen's Cozy Wooden SMP Cabin Interior ---- */}
-      <Zone name="cabin">
-        <Block position={on(PLACE.cabin, 0, -0.15, 0.5)} size={[13.0, 0.3, 11.0]} map={plankTex("#966c41", [5, 5])} />
-        <Vox kind="planks" position={on(PLACE.cabin, 0, 3.0, -3.2)} size={[13.0, 6.0, 0.35]} />
-        <SolidBox name="cabin-back-wall" position={on(PLACE.cabin, 0, 3.0, -3.2)} size={[13.0, 6.0, 0.4]} />
-        <Vox kind="darkPlanks" position={on(PLACE.cabin, -4.6, 3.0, 0.8)} size={[0.35, 6.0, 11.0]} />
-        <SolidBox name="cabin-left-wall" position={on(PLACE.cabin, -4.6, 3.0, 0.8)} size={[0.4, 6.0, 11.0]} />
-        <Torch position={on(PLACE.cabin, -2.8, 2.2, -2.9)} light={4.5} seed={7} />
-        <Torch position={on(PLACE.cabin, 2.8, 2.2, -2.9)} light={4.5} seed={9} />
-        <Glow position={on(PLACE.cabin, 0, 2.2, -1.2)} size={2.2} color="#ffd98c" opacity={0.24} />
-        <LightPool position={on(PLACE.cabin, 0, 0.05, 0)} width={6.5} depth={6.0} color="#ffe2a8" opacity={0.18} />
-        <Dust position={on(PLACE.cabin, 0, 1.8, 0)} area={[6.0, 3.2, 6.0]} count={30} size={0.032} color="#fff0c8" opacity={0.44} seed={71} speed={0.14} />
-        <pointLight position={on(PLACE.cabin, 0, 3.0, 1.4)} color="#ffdfa4" intensity={9.5} distance={14} decay={1.6} />
-      </Zone>
-
-      {/* ---- ZONE 6: Rebuilt Blooming Cherry Blossom Sanctuary ---- */}
-      <Zone name="sanctuary">
-        <Vox kind="grass" position={on(PLACE.sanctuary, 0, -0.18, 0)} size={[70, 0.3, 70]} />
-        <Vox kind="cobble" position={on(PLACE.sanctuary, 0, -0.015, 0.5)} size={[6.0, 0.03, 16.0]} />
-        {/* Grand Stonebrick & Cherry Wood Sanctuary Archway at z = -4.2 */}
-        <Vox kind="stoneBrick" position={on(PLACE.sanctuary, -3.2, 2.2, -4.2)} size={[0.9, 4.4, 0.9]} />
-        <Vox kind="stoneBrick" position={on(PLACE.sanctuary, 3.2, 2.2, -4.2)} size={[0.9, 4.4, 0.9]} />
-        <Vox kind="planks" position={on(PLACE.sanctuary, 0, 4.55, -4.2)} size={[7.8, 0.55, 1.1]} />
-        <Block position={on(PLACE.sanctuary, 0, 5.05, -4.2)} size={[6.2, 0.45, 0.9]} color="#f0a8c4" />
-        <SolidBox name="sanc-pillar-w" position={on(PLACE.sanctuary, -3.2, 2.2, -4.2)} size={[1.0, 4.4, 1.0]} />
-        <SolidBox name="sanc-pillar-e" position={on(PLACE.sanctuary, 3.2, 2.2, -4.2)} size={[1.0, 4.4, 1.0]} />
-        {/* Blooming Cherry Blossom Grove & warm lanterns */}
-        <Tree position={on(PLACE.sanctuary, -7.2, 0, -5.5)} height={5.6} leaf="#f2a6c4" />
-        <Tree position={on(PLACE.sanctuary, 7.2, 0, -5.5)} height={5.5} leaf="#f5b4ce" />
-        <Tree position={on(PLACE.sanctuary, -8.5, 0, 2.5)} height={5.3} leaf="#f2a6c4" />
-        <Tree position={on(PLACE.sanctuary, 8.5, 0, 2.5)} height={5.4} leaf="#eba0bd" />
-        <Tree position={on(PLACE.sanctuary, 0, 0, -11.5)} height={6.2} leaf="#f7bdd4" />
-        <LampPost position={on(PLACE.sanctuary, -4.2, 0, -1.8)} seed={11} />
-        <LampPost position={on(PLACE.sanctuary, 4.2, 0, -1.8)} seed={12} />
-        <Poppy position={on(PLACE.sanctuary, -3.2, 0, 1.2)} />
-        <Poppy position={on(PLACE.sanctuary, 3.2, 0, 1.2)} />
-        <Poppy position={on(PLACE.sanctuary, -2.4, 0, 3.4)} />
-        <Poppy position={on(PLACE.sanctuary, 2.4, 0, 3.4)} />
-        <Clouds y={48} center={PLACE.sanctuary} />
-        <GodRay position={on(PLACE.sanctuary, 0, 9.0, -3)} rotation={[0, 0, 0.14]} width={6.8} height={16} color="#ffdf9e" opacity={0.1} />
-        <Dust position={on(PLACE.sanctuary, 0, 2.4, 0)} area={[16, 4.8, 18]} count={52} size={0.044} color="#ffcce0" opacity={0.55} seed={91} speed={0.2} />
-        <pointLight position={on(PLACE.sanctuary, 0, 6.2, 2.5)} color="#ffdfaa" intensity={6.5} distance={26} decay={1.5} />
-      </Zone>
-    </group>
-  );
-};
+    {/* ---- ZONE 6: Rebuilt Cherry Blossom Pet Sanctuary ---- */}
+    <Zone name="sanctuary">
+      {/* Lush enclosed cherry grove meadow with clean flush stone-and-plank plaza (zero center collisions) */}
+      <Vox kind="grass" tint="#6ba844" position={on(PLACE.sanctuary, 0, -0.32, 0)} size={[64, 0.56, 64]} />
+      <Vox kind="planks" tint="#c29c5c" position={on(PLACE.sanctuary, 0, -0.05, 0.5)} size={[6.8, 0.1, 14]} />
+      {/* Surrounding pink Cherry Blossom canopy */}
+      {[
+        [-6.4, -5.2, 1.2], [6.4, -5.2, 1.2], [-7.8, 1.8, 1.15], [7.8, 1.8, 1.15],
+        [-8.8, 8.4, 1.1], [8.8, 8.4, 1.1], [-2.5, -10.5, 1.3], [2.5, -10.5, 1.3],
+      ].map(([cx, cz, sc], i) => (
+        <group key={i} position={on(PLACE.sanctuary, cx!, 0, cz!)} scale={sc!}>
+          <Vox kind="darkPlanks" tint="#3b2128" position={[0, 2.1, 0]} size={[0.72, 4.2, 0.72]} />
+          <Block position={[0.2, 4.5, 0]} size={[4.4, 1.3, 4.2]} color="#f2a8cb" />
+          <Block position={[0.6, 5.4, 0.2]} size={[3.2, 0.9, 3.0]} color="#f9c2dd" />
+        </group>
+      ))}
+      <Dust position={on(PLACE.sanctuary, 0, 2.6, 0)} area={[16, 5, 18]} count={64} size={0.058} color="#ffb8db" opacity={0.72} seed={42} speed={0.22} />
+      <GodRay position={on(PLACE.sanctuary, 0, 6.8, -3)} width={5.8} height={13} color="#ffdcf0" opacity={0.09} />
+      <LightPool position={on(PLACE.sanctuary, 0, 0.02, 0.8)} width={10} depth={12} color="#ffe7f2" opacity={0.16} />
+      {/* Grand Pink & Dark-Oak Sanctuary Entrance Arch */}
+      <Vox kind="darkPlanks" tint="#3f242c" position={on(PLACE.sanctuary, -2.6, 2.1, -2.8)} size={[0.68, 4.2, 0.68]} />
+      <Vox kind="darkPlanks" tint="#3f242c" position={on(PLACE.sanctuary, 2.6, 2.1, -2.8)} size={[0.68, 4.2, 0.68]} />
+      <Vox kind="darkPlanks" tint="#4d2c35" position={on(PLACE.sanctuary, 0, 4.15, -2.8)} size={[6.2, 0.58, 0.8]} />
+      {/* Blossoming pink cherry overhang crowning the arch */}
+      <Block position={on(PLACE.sanctuary, 0, 4.7, -2.8)} size={[6.8, 0.72, 1.65]} color="#f5a6cc" />
+      <Block position={on(PLACE.sanctuary, -2.1, 4.95, -2.7)} size={[2.0, 0.55, 1.3]} color="#ffc8e3" />
+      <Block position={on(PLACE.sanctuary, 2.1, 4.95, -2.7)} size={[2.0, 0.55, 1.3]} color="#ffc8e3" />
+      {/* Warm hanging gold arch lanterns */}
+      <Block position={on(PLACE.sanctuary, -1.9, 3.55, -2.8)} size={[0.26, 0.34, 0.26]} color="#ffe07a" emissive="#ffb838" emissiveIntensity={1.2} />
+      <Block position={on(PLACE.sanctuary, 1.9, 3.55, -2.8)} size={[0.26, 0.34, 0.26]} color="#ffe07a" emissive="#ffb838" emissiveIntensity={1.2} />
+      <Glow position={on(PLACE.sanctuary, -1.9, 3.55, -2.8)} size={0.85} color="#ffe07a" opacity={0.14} />
+      {/* Sanctuary wooden sign centered right under the arch */}
+      <Sign position={on(PLACE.sanctuary, 0, 3.45, -2.35)} title="NOBODY DESPAWNS HERE" />
+      {/* Twin friendly Iron Golems holding red poppies guarding the gate! */}
+      <IronGolem position={on(PLACE.sanctuary, -3.55, 0, -2.1)} rotationY={0.28} flower armR={-0.75} scale={0.95} />
+      <IronGolem position={on(PLACE.sanctuary, 3.55, 0, -2.1)} rotationY={-0.28} flower armR={-0.75} scale={0.95} />
+      {/* Sanctuary perimeter picket fence & poppy beds cleanly lining outer edges */}
+      <Fence from={on(PLACE.sanctuary, -6.2, 0, -2.8)} to={on(PLACE.sanctuary, -2.9, 0, -2.8)} />
+      <Fence from={on(PLACE.sanctuary, 2.9, 0, -2.8)} to={on(PLACE.sanctuary, 6.2, 0, -2.8)} />
+      {[
+        [-3.6, 0.6, "#ff5566"], [3.6, 0.6, "#ffd84d"], [-3.8, 2.4, "#f79ec8"],
+        [3.8, 2.4, "#ff5566"], [3.4, -0.8, "#ffd84d"], [-3.4, -0.8, "#ff5566"],
+      ].map(([fx, fz, col], i) => (
+        <group key={i} position={on(PLACE.sanctuary, fx as number, 0, fz as number)}>
+          <Block position={[0, 0.14, 0]} size={[0.06, 0.28, 0.06]} color="#3a8a32" />
+          <Block position={[0, 0.3, 0]} size={[0.2, 0.15, 0.2]} color={col as string} />
+        </group>
+      ))}
+    </Zone>
+  </>
+);

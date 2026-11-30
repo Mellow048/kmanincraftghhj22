@@ -1,59 +1,53 @@
 import type React from "react";
 import {
-  Glow,
+  Bubble,
   HayWagon,
-  IronBucketProp,
-  Kai,
+  IronBucket,
   MayorOak,
   PLACE,
   Player,
   Puffs,
   ROBE,
   Sam,
-  Slime,
+  SlimeCube,
   Villager,
   cam,
   ease,
   moveBetween,
   on,
+  pop,
   ramp,
-  slimeHop,
   storyScene,
-  subAdult,
-  subKid,
+  subActor,
   subProp,
-  subSlime,
   timing,
   wordAt,
 } from "./kit";
 
 /**
- * Scene 2 (15 shots): Zero-Damage Discovery + Harvest Fair Sunset + Colossal King Slime & Hay Wagon Fire!
+ * Scene 2 (15 shots): Tiny Slime Puppy Discovery + Harvest Fair Sunset + King Slime Well Siege + Hay Wagon Blaze!
  * Cues: 2.bump .. 4.look
  */
 export const scene2 = storyScene(timing, {
   id: "scene2",
-  title: "Zero Damage & Harvest Crisis",
+  title: "The Harvest Fair Crisis",
   shots: [
     {
       cue: "2.bump",
-      ...cam.sweep({ on: on(PLACE.forge, 0.15, 0.72, 1.4), dist: 7.4, distTo: 6.2, fromYaw: -14, toYaw: 14, pitch: 12, fov: 46 }),
+      ...cam.sweep({ on: on(PLACE.forge, 0, 0.75, 1.4), dist: 7.4, distTo: 6.2, fromYaw: 20, toYaw: -16, pitch: 12, fov: 46 }),
       zone: "forge",
       look: "overworld-day",
-      subjects: [subKid("sam"), subSlime("tiny-slime", 0.52)],
-      note: "The tiny shoebox slime boings cheerfully right into Sam's boot!",
+      subjects: [subActor("sam"), subProp("tiny-bump", [0, 0.28, 0], [0.55, 0.55, 0.55])],
+      note: "The adorable shoebox-sized green slime hops straight up and boops gently against Sam's white sneaker!",
       stage: (t) => {
-        const hitAt = wordAt("2.bump", "bumped");
-        const approach = ease(ramp(t, 0, hitAt + 0.15));
-        const sx = 1.05 - approach * 0.75;
-        const h = slimeHop(t, 0.42, 6.6, 0.2);
+        const hop = ease(ramp(t, 0.05, wordAt("2.bump", "boot") + 0.1));
         return (
           <>
-            <group key="sam" position={on(PLACE.forge, -0.55, 0, 1.4)} rotation={[0, 0.9, 0]}>
-              <Sam animation={t > hitAt ? "panic" : "idle"} face={t > hitAt ? "wow" : "uneasy"} time={t} />
+            <group key="sam" position={on(PLACE.forge, -0.55, 0, 1.4)}>
+              <Sam rotationY={0.45} animation={hop > 0.75 ? "cower" : "idle"} lookAt={on(PLACE.forge, 0.1, 0.25, 1.5)} face="wow" time={t} />
             </group>
-            <group key="tiny-slime" position={on(PLACE.forge, sx, h.y, 1.45)}>
-              <Slime size={0.52} squash={t > hitAt ? 0.55 : h.squash} rotationY={-Math.PI / 2} mood="happy" />
+            <group key="tiny-bump" position={on(PLACE.forge, 0.9 - hop * 0.85, Math.sin(hop * Math.PI) * 0.35, 1.5)}>
+              <SlimeCube size={0.52} rotationY={-Math.PI / 2} hopHeight={0.18} hopSpeed={5.4} time={t} mood="happy" />
             </group>
           </>
         );
@@ -61,44 +55,40 @@ export const scene2 = storyScene(timing, {
     },
     {
       cue: "2.zero",
-      ...cam.sweep({ on: on(PLACE.forge, -0.05, 0.85, 1.35), dist: 7.0, distTo: 6.0, fromYaw: 14, toYaw: -14, pitch: 8, fov: 46 }),
+      ...cam.front({ actor: on(PLACE.forge, 0, 0, 1.4), facing: 0, dist: 6.8, to: 5.6, side: 38, pitch: 8, fov: 46 }),
       zone: "forge",
       look: "overworld-day",
-      hud: { banner: { text: "ZERO HEARTS LOST!", color: "#4ce87a", sub: "10/10 FULL HEARTS" } },
-      subjects: [subKid("sam"), subSlime("tiny-slime", 0.52)],
-      note: "Sam braces, opens his eyes wide in amazement — ZERO hearts lost as the tiny slime grins up at him!",
-      stage: (t) => {
-        const h = slimeHop(t, 0.36, 6.2, 0.9);
-        const wow = t >= wordAt("2.zero", "zero");
-        return (
-          <>
-            <group key="sam" position={on(PLACE.forge, -0.55, 0, 1.3)} rotation={[0, 0.75, 0]}>
-              <Sam animation={wow ? "jump" : "cower"} face={wow ? "grin" : "ouch"} time={t} />
-            </group>
-            <group key="tiny-slime" position={on(PLACE.forge, 0.45, h.y, 1.4)}>
-              <Slime size={0.52} squash={h.squash} rotationY={-0.8} mood="happy" />
-            </group>
-          </>
-        );
-      },
+      hud: { banner: { text: "0 HEARTS LOST!", color: "#4ce87a" } },
+      subjects: [subActor("sam"), subProp("tiny-zero", [0, 0.26, 0], [0.55, 0.55, 0.55])],
+      note: "Sam opens his eyes stunned — his heart bar stays completely full as the tiny slime hops cheerfully up beside him!",
+      stage: (t) => (
+        <>
+          <group key="sam" position={on(PLACE.forge, -0.45, 0, 1.4)}>
+            <Sam rotationY={0.2} animation="lookAround" face="wow" time={t} />
+          </group>
+          <group key="tiny-zero" position={on(PLACE.forge, 0.45, Math.abs(Math.sin(t * 5.2)) * 0.32, 1.55)}>
+            <SlimeCube size={0.52} hopHeight={0.12} hopSpeed={4.6} time={t} mood="happy" />
+          </group>
+        </>
+      ),
     },
     {
       cue: "2.weird",
-      ...cam.sweep({ on: on(PLACE.village, -0.2, 0.85, 4.5), dist: 9.8, distTo: 8.6, fromYaw: -44, toYaw: -18, pitch: 12, fov: 48 }),
-      zone: "village",
+      ...cam.sweep({ on: on(PLACE.street, 0, 1.05, 5.2), dist: 9.4, distTo: 8.0, fromYaw: -16, toYaw: 18, pitch: 10, fov: 48 }),
+      zone: "street",
       look: "overworld-day",
-      subjects: [subKid("sam"), subSlime("tiny-slime", 0.52)],
-      note: "Sam trots happily down Main Street with the tiny slime bouncing right behind his heels like an excited puppy.",
+      subjects: [subActor("sam"), subProp("puppy-slime", [0, 0.28, 0], [0.55, 0.55, 0.55])],
+      note: "Heartwarming Main Street walk: Sam strolls forward grinning while the tiny slime bounces loyally right beside his heels like a puppy!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.village, -0.6, 0, 4.5), on(PLACE.village, 1.15, 0, 4.5), t, 0, 1.85);
-        const h = slimeHop(t, 0.44, 7.2, 0.4);
+        const ws = moveBetween(on(PLACE.street, -0.45, 0, 3.2), on(PLACE.street, -0.45, 0, 6.2), t, 0, 2.0);
+        const wp = moveBetween(on(PLACE.street, 0.45, 0, 2.4), on(PLACE.street, 0.45, 0, 5.4), t, 0.1, 2.05);
         return (
           <>
-            <group key="sam" position={w.position} rotation={[0, Math.PI / 2, 0]}>
-              <Sam animation={w.moving ? "walk" : "wave"} animDistance={w.animDistance} face="laugh" time={t} />
+            <group key="sam" position={ws.position}>
+              <Sam rotationY={ws.rotationY} animation={ws.moving ? "walk" : "wave"} animDistance={ws.animDistance} face="grin" time={t} />
             </group>
-            <group key="tiny-slime" position={[w.position[0] - 0.95, h.y, w.position[2] + 0.1]}>
-              <Slime size={0.52} squash={h.squash} rotationY={Math.PI / 2} mood="happy" />
+            <group key="puppy-slime" position={[wp.position[0], Math.abs(Math.sin(t * 5.8)) * 0.35, wp.position[2]]}>
+              <SlimeCube size={0.52} hopHeight={0.14} hopSpeed={5.8} time={t} mood="happy" />
             </group>
           </>
         );
@@ -106,163 +96,155 @@ export const scene2 = storyScene(timing, {
     },
     {
       cue: "3.fair",
-      ...cam.sweep({ on: on(PLACE.village, 0.9, 1.25, 1.8), dist: 12.8, distTo: 11.4, fromYaw: -14, toYaw: 14, pitch: 14, fov: 50 }),
-      zone: "village",
+      ...cam.sweep({ on: on(PLACE.square, 0, 1.2, 2.6), dist: 11.4, distTo: 9.8, fromYaw: -20, toYaw: 18, pitch: 12, fov: 50 }),
+      zone: "square",
       look: "overworld-golden",
-      hud: { clock: "HARVEST FAIR" },
-      subjects: [subKid("sam"), subAdult("mayor"), subProp("wagon", [0, 1.1, 0], [1.8, 2.0, 2.2])],
-      note: "Golden evening Harvest Fair: villagers gather around the golden hay wagon in warm sunset light.",
+      hud: { clock: "HARVEST FAIR · EVENING" },
+      subjects: [subActor("sam"), subActor("v1"), subActor("v2")],
+      note: "Warm golden-hour sweep across the cottage-enclosed Town Square as villagers stroll and gather cheerfully for Harvest Fair!",
       stage: (t) => {
-        const step = moveBetween(on(PLACE.village, -1.25, 0, 2.4), on(PLACE.village, -0.55, 0, 2.0), t, 0, 1.65);
+        const w1 = moveBetween(on(PLACE.square, -1.65, 0, 3.8), on(PLACE.square, -1.1, 0, 2.4), t, 0, 1.8);
+        const w2 = moveBetween(on(PLACE.square, 1.65, 0, 3.4), on(PLACE.square, 1.1, 0, 2.4), t, 0, 1.8);
         return (
           <>
-            <group key="sam" position={step.position} rotation={[0, 0.6, 0]}>
-              <Sam animation={step.moving ? "walk" : "wave"} animDistance={step.animDistance} face="grin" time={t} />
+            <group key="sam" position={on(PLACE.square, 0, 0, 3.2)}>
+              <Sam rotationY={0.1} animation="wave" face="grin" time={t} />
             </group>
-            <group key="mayor" position={on(PLACE.village, 0.4, 0, 0.8)} rotation={[0, -0.2, 0]}>
-              <MayorOak animation="wave" face="smile" time={t} />
+            <group key="v1" position={w1.position}>
+              <Player who={1} rotationY={w1.rotationY} animation={w1.moving ? "walk" : "talk"} animDistance={w1.animDistance} face="smile" time={t} phase={0.2} />
             </group>
-            <group key="wagon" position={on(PLACE.village, 2.35, 0, 2.1)}>
-              <HayWagon rotationY={-0.25} fire={0} />
+            <group key="v2" position={w2.position}>
+              <Player who={4} rotationY={w2.rotationY} animation={w2.moving ? "walk" : "talk"} animDistance={w2.animDistance} face="grin" time={t} phase={0.7} />
             </group>
-            <Villager robe={ROBE.farmer} position={on(PLACE.village, -3.3, 0, 0.4)} rotationY={0.6} />
-            <Villager robe={ROBE.brown} position={on(PLACE.village, 2.2, 0, -1.2)} rotationY={-0.4} />
+            <HayWagon position={on(PLACE.square, 4.2, 0, 0.2)} rotationY={-0.35} fire={0} time={t} />
+            <SlimeCube position={on(PLACE.square, -0.75, 0, 3.6)} size={0.5} hopHeight={0.32} hopSpeed={5.0} time={t} mood="happy" />
           </>
         );
       },
     },
     {
       cue: "3.sunset",
-      ...cam.sweep({ on: on(PLACE.village, 0, 1.15, 2.0), dist: 8.8, distTo: 7.6, fromYaw: 14, toYaw: -14, pitch: 10, fov: 48 }),
-      zone: "village",
-      look: "overworld-golden",
-      subjects: [subKid("sam"), subKid("kai"), subSlime("tiny-slime", 0.52)],
-      note: "Orange sunset washes over the glowing square as Sam, Kai, and the tiny slime laugh together.",
+      ...cam.sweep({ on: on(PLACE.square, 0.5, 1.3, 0.4), dist: 11.4, distTo: 9.8, fromYaw: 20, toYaw: -16, pitch: 10, fov: 50 }),
+      zone: "square",
+      look: "overworld-sunset",
+      subjects: [subActor("mayor"), subProp("dry-wagon", [0, 0.9, 0], [2.4, 1.8, 1.5])],
+      note: "Rich orange sunset sky over the lantern-lit cottages, Stone Water Well, and dry golden Hay Wagon parked on the east cobbles.",
       stage: (t) => {
-        const h = slimeHop(t, 0.38, 6.2, 0.2);
+        const wm = moveBetween(on(PLACE.square, -1.2, 0, 1.4), on(PLACE.square, -0.5, 0, 1.1), t, 0, 1.6);
         return (
           <>
-            <group key="sam" position={on(PLACE.village, -0.9, 0, 2.0)} rotation={[0, 0.3, 0]}>
-              <Sam animation="wave" face="grin" time={t} />
+            <group key="mayor" position={wm.position}>
+              <MayorOak rotationY={wm.rotationY} animation={wm.moving ? "walk" : "wave"} animDistance={wm.animDistance} face="grin" time={t} />
             </group>
-            <group key="kai" position={on(PLACE.village, 0.9, 0, 2.0)} rotation={[0, -0.3, 0]}>
-              <Kai animation="jump" face="laugh" time={t} />
+            <group key="dry-wagon" position={on(PLACE.square, 1.6, 0, 0.2)}>
+              <HayWagon rotationY={-0.35} fire={0} time={t} />
             </group>
-            <group key="tiny-slime" position={on(PLACE.village, 0.0, h.y, 2.65)}>
-              <Slime size={0.52} squash={h.squash} mood="happy" />
-            </group>
-            <Glow position={on(PLACE.village, 0, 2.8, 0)} size={3.6} color="#ffaa4d" opacity={0.22 + 0.08 * Math.sin(t * 4)} />
+            <Villager robe={ROBE.brown} position={on(PLACE.square, -2.4, 0, 0.6)} rotationY={0.6} lean={0.1} />
           </>
         );
       },
     },
     {
       cue: "3.rumble",
-      ...cam.sweep({ on: on(PLACE.village, 0, 1.1, 2.0), dist: 10.6, distTo: 9.4, fromYaw: -12, toYaw: 12, pitch: 8, fov: 48 }),
-      zone: "village",
-      look: "overworld-golden",
-      subjects: [subKid("sam"), subAdult("v-shake"), subAdult("mayor")],
-      note: "Deep booming tremors rattle the cobblestone square — everyone jolts upward looking toward the hills!",
+      ...cam.sweep({ on: on(PLACE.square, 0, 1.1, 2.2), dist: 10.6, distTo: 9.2, fromYaw: -18, toYaw: 18, pitch: 10, fov: 50 }),
+      zone: "square",
+      look: "overworld-sunset",
+      hud: { banner: { text: "RUMBLE... RUMBLE!", color: "#ff9f43" } },
+      subjects: [subActor("sam"), subActor("p1"), subActor("p2")],
+      note: "Earthquake jolt! Villagers shudder and look wide-eyed as the cobbles quake under their feet!",
       stage: (t) => {
-        const jitter = Math.sin(t * 28) * 0.08;
+        const shake = Math.sin(t * 28) * 0.06;
         return (
           <>
-            <group key="sam" position={on(PLACE.village, -1.25 + jitter, 0, 2.2)} rotation={[0, 2.8, 0]}>
-              <Sam animation="panic" face="wow" time={t} />
+            <group key="sam" position={on(PLACE.square, shake, 0, 2.5)}>
+              <Sam rotationY={0.25} animation="scared" face="wow" time={t} />
             </group>
-            <group key="v-shake" position={on(PLACE.village, 0.0 - jitter, 0, 1.7)} rotation={[0, 3.0, 0]}>
-              <Player who={4} animation="panic" face="fear" time={t} />
+            <group key="p1" position={on(PLACE.square, -1.15 + shake, 0, 2.0)}>
+              <Player who={3} rotationY={0.35} animation="scared" face="fear" time={t} phase={0.2} />
             </group>
-            <group key="mayor" position={on(PLACE.village, 1.3 + jitter, 0, 2.2)} rotation={[0, -2.8, 0]}>
-              <MayorOak animation="panic" face="wow" time={t} />
+            <group key="p2" position={on(PLACE.square, 1.15 - shake, 0, 2.0)}>
+              <Player who={7} rotationY={-0.35} animation="scared" face="wow" time={t} phase={0.5} />
             </group>
-            <Puffs position={on(PLACE.village, 0, 0.12, 2.0)} color="#d4c7ad" count={8} size={0.18} />
           </>
         );
       },
     },
     {
       cue: "3.king",
-      ...cam.sweep({ on: on(PLACE.hills, 0, 2.3, -8.6), dist: 17.5, distTo: 14.5, fromYaw: -14, toYaw: 14, pitch: 12, fov: 52 }),
+      ...cam.sweep({ on: on(PLACE.hills, 0, 2.2, -5.0), dist: 16.5, distTo: 14.5, fromYaw: -4, toYaw: 4, pitch: 12, fov: 54 }),
       zone: "hills",
-      look: "overworld-golden",
-      hud: { banner: { text: "3-BLOCK KING SLIME!", color: "#6ee84d" } },
-      subjects: [subSlime("king-hill", 2.8, false)],
-      note: "A colossal 3-block King Slime bounds straight down the terraced green hillside toward town!",
+      look: "overworld-sunset",
+      hud: { banner: { text: "3-BLOCK KING SLIME!", color: "#6ee841" } },
+      subjects: [subProp("king-slime", [0, 1.45, 0], [2.9, 2.9, 2.9])],
+      note: "EPIC sweeping shot: a colossal 3-block angry green King Slime leaps step-by-step down the terraced green Minecraft hills straight toward town!",
       stage: (t) => {
         const p = ease(ramp(t, 0, 2.0));
-        const z = -11.2 + p * 5.8;
-        const baseY = 2.6 - p * 2.2;
-        const hop = Math.abs(Math.sin(t * 4.5)) * 0.95;
+        const yHill = 2.4 * (1 - p) + Math.abs(Math.sin(p * Math.PI * 3)) * 1.0;
+        const zHill = -10.5 + p * 8.5;
         return (
-          <group key="king-hill" position={on(PLACE.hills, 0, Math.max(0.2, baseY) + hop, z)}>
-            <Slime size={2.8} squash={hop < 0.2 ? 0.55 : -0.15} mood="angry" />
-          </group>
+          <>
+            <group key="king-slime" position={on(PLACE.hills, 0, yHill, zHill)}>
+              <SlimeCube size={2.85} hopHeight={0} squish={Math.sin(p * Math.PI * 3) < 0.15 ? 0.25 : 0} time={t} mood="angry" />
+            </group>
+            <Puffs position={on(PLACE.hills, 0, Math.max(0.2, yHill), zHill)} color="#6ee841" count={8} size={0.26} />
+          </>
         );
       },
     },
     {
       cue: "3.well",
-      ...cam.sweep({ on: on(PLACE.village, -0.5, 2.2, -5.2), dist: 12.2, distTo: 10.6, fromYaw: 42, toYaw: 14, pitch: 12, fov: 50 }),
-      zone: "village",
-      look: "lantern-night",
-      subjects: [subSlime("well-slime", 2.7, false), subKid("sam")],
-      note: "SPLAT! The massive 3-block King Slime slams down straight on top of the village water well!",
+      ...cam.sweep({ on: on(PLACE.square, 0, 2.4, -2.5), dist: 12.0, distTo: 10.4, fromYaw: 18, toYaw: -16, pitch: 10, fov: 50 }),
+      zone: "square",
+      look: "overworld-night",
+      hud: { banner: { text: "WELL COMPLETELY BLOCKED!", color: "#ff5548" } },
+      subjects: [subProp("well-king", [0, 1.35, 0], [2.7, 2.7, 2.7])],
+      note: "SPLAT! The massive 3-block King Slime drops squarely onto the Stone Water Well sealing off the village water supply!",
       stage: (t) => {
-        const splatAt = wordAt("3.well", "splat");
-        const fall = ease(ramp(t, 0, splatAt + 0.1));
-        const y = 0.95 + (1 - fall) * 2.8;
+        const hit = ease(ramp(t, 0.08, wordAt("3.well", "splat") + 0.15));
+        const yDrop = (1 - hit) * 2.8 + 0.85 * hit;
         return (
           <>
-            <group key="well-slime" position={on(PLACE.village, 0, y, -6.2)}>
-              <Slime size={2.7} squash={fall > 0.92 ? 0.6 : -0.2} mood="angry" />
+            <group key="well-king" position={on(PLACE.square, 0, yDrop, -2.5)}>
+              <SlimeCube size={2.65} hopHeight={0} squish={hit > 0.7 ? 0.28 : 0} time={t} mood="angry" />
             </group>
-            <group key="sam" position={on(PLACE.village, -1.5, 0, -2.8)} rotation={[0, 2.6, 0]}>
-              <Sam animation="panic" face="wow" time={t} />
-            </group>
-            {fall > 0.9 ? <Puffs position={on(PLACE.village, 0, 1.1, -6.0)} color="#7df25a" count={10} size={0.34} /> : null}
+            {hit > 0.65 ? <Puffs position={on(PLACE.square, 0, 1.1, -2.5)} color="#6ee841" count={14} size={0.3} /> : null}
           </>
         );
       },
     },
     {
       cue: "3.spark",
-      ...cam.sweep({ on: on(PLACE.village, 2.6, 1.45, 2.2), dist: 8.8, distTo: 7.4, fromYaw: -56, toYaw: -32, pitch: 14, fov: 48 }),
-      zone: "village",
-      look: "lantern-night",
-      subjects: [subProp("wagon", [0, 1.1, 0], [1.9, 2.1, 2.4])],
-      note: "A knocked golden lantern tumbles onto the dry harvest hay wagon — sparks flare instantly!",
+      ...cam.sweep({ on: on(PLACE.square, 2.2, 1.25, 0.2), dist: 8.6, distTo: 7.6, fromYaw: -44, toYaw: -22, pitch: 10, fov: 48 }),
+      zone: "square",
+      look: "overworld-night",
+      subjects: [subProp("wagon-spark", [0, 1.0, 0], [2.4, 1.85, 1.5])],
+      note: "Crisp night detail: a falling amber lantern strikes the dry golden Hay Wagon and real flickering blocky voxel flames erupt immediately!",
       stage: (t) => {
-        const hitAt = wordAt("3.spark", "hit");
-        const fall = ease(ramp(t, 0.05, hitAt + 0.1));
-        const ignite = t >= hitAt;
+        const ignite = ease(ramp(t, wordAt("3.spark", "hit") - 0.1, wordAt("3.spark", "wagon") + 0.3));
         return (
-          <group key="wagon" position={on(PLACE.village, 2.6, 0, 2.2)}>
-            <HayWagon rotationY={-0.3} fire={ignite ? 0.45 : 0} />
-            {!ignite ? (
-              <Glow position={[0.2, 3.4 - fall * 1.4, 0]} size={0.9} color="#ffaa2b" opacity={0.85} />
-            ) : null}
+          <group key="wagon-spark" position={on(PLACE.square, 2.2, Math.sin(t * 6) * 0.015 * ignite, 0.2)}>
+            <HayWagon rotationY={-0.35} fire={ignite * 0.8} time={t} />
           </group>
         );
       },
     },
     {
       cue: "3.smoke",
-      ...cam.sweep({ on: on(PLACE.village, 1.8, 1.75, 2.4), dist: 11.4, distTo: 9.8, fromYaw: 14, toYaw: -14, pitch: 8, fov: 50 }),
-      zone: "village",
+      ...cam.sweep({ on: on(PLACE.square, 0.8, 1.4, 0.8), dist: 12.2, distTo: 10.6, fromYaw: 16, toYaw: -14, pitch: 10, fov: 50 }),
+      zone: "square",
       look: "lantern-night",
-      hud: { banner: { text: "HAY WAGON ON FIRE!", color: "#ff5524" } },
-      subjects: [subProp("wagon", [0, 1.35, 0], [2.0, 2.6, 2.4]), subKid("kai")],
-      note: "Bright orange flames rocket up from the hay wagon into the dark evening sky as Kai stumbles back!",
+      hud: { banner: { text: "FIRE IN THE SQUARE!", color: "#ff4b3e" } },
+      subjects: [subProp("wagon-blaze", [0, 1.2, 0], [2.5, 2.3, 1.6]), subActor("v1")],
+      note: "Dramatic night blaze: roaring blocky orange & gold flames and dark smoke billow into the night sky as villagers sprint clear!",
       stage: (t) => {
-        const grow = 0.55 + ease(ramp(t, 0, 1.7)) * 0.75;
+        const flee = moveBetween(on(PLACE.square, 0.1, 0, 1.2), on(PLACE.square, -0.8, 0, 2.0), t, 0, 1.5);
         return (
           <>
-            <group key="wagon" position={on(PLACE.village, 2.6, 0, 2.2)}>
-              <HayWagon rotationY={-0.3} fire={grow} />
+            <group key="wagon-blaze" position={on(PLACE.square, 1.8, 0, 0.2)}>
+              <HayWagon rotationY={-0.35} fire={1.0} time={t} />
             </group>
-            <group key="kai" position={on(PLACE.village, 0.1, 0, 2.8)} rotation={[0, 1.2, 0]}>
-              <Kai animation="panic" face="fear" time={t} />
+            <group key="v1" position={flee.position}>
+              <Player who={6} rotationY={flee.rotationY} animation={flee.moving ? "run" : "panic"} animDistance={flee.animDistance} face="fear" time={t} />
             </group>
           </>
         );
@@ -270,52 +252,50 @@ export const scene2 = storyScene(timing, {
     },
     {
       cue: "3.bucket",
-      ...cam.sweep({ on: on(PLACE.village, 0, 1.05, 0.8), dist: 11.2, distTo: 9.8, fromYaw: -14, toYaw: 14, pitch: 12, fov: 48 }),
-      zone: "village",
+      ...cam.sweep({ on: on(PLACE.square, 0, 1.1, 6.2), dist: 6.4, distTo: 5.8, fromYaw: 168, toYaw: 188, pitch: 10, fov: 52 }),
+      zone: "square",
       look: "lantern-night",
-      subjects: [subAdult("b1"), subAdult("b2"), subAdult("b3")],
-      note: "Three villagers sprint across the lantern-lit cobbles waving empty iron buckets toward the water well!",
+      subjects: [subActor("b1"), subActor("b2")],
+      note: "Reverse-angle sprint across the fire-lit cobbles: villagers dash head-on clutching gleaming empty Iron Buckets toward the Water Well!",
       stage: (t) => {
-        const r1 = moveBetween(on(PLACE.village, -1.3, 0, 2.8), on(PLACE.village, -1.2, 0, -1.1), t, 0, 1.65);
-        const r2 = moveBetween(on(PLACE.village, 0.0, 0, 3.2), on(PLACE.village, 0.0, 0, -0.8), t, 0.05, 1.7);
-        const r3 = moveBetween(on(PLACE.village, 1.3, 0, 2.8), on(PLACE.village, 1.2, 0, -1.1), t, 0.1, 1.75);
+        const r1 = moveBetween(on(PLACE.square, -0.45, 0, 7.0), on(PLACE.square, -0.4, 0, 4.7), t, 0, 1.75);
+        const r2 = moveBetween(on(PLACE.square, 0.45, 0, 7.2), on(PLACE.square, 0.4, 0, 4.9), t, 0.1, 1.8);
         return (
           <>
-            {[
-              { k: "b1", w: r1, who: 1 },
-              { k: "b2", w: r2, who: 3 },
-              { k: "b3", w: r3, who: 5 },
-            ].map((v) => (
-              <group key={v.k} position={v.w.position} rotation={[0, v.w.rotationY, 0]}>
-                <Player who={v.who} animation={v.w.moving ? "run" : "panic"} animDistance={v.w.animDistance} face="fear" time={t} />
-                <IronBucketProp position={[0.42, 0.85, 0.32]} filled={false} />
-              </group>
-            ))}
+            <group key="b1" position={r1.position}>
+              <Player who={1} rotationY={r1.rotationY} animation={r1.moving ? "run" : "panic"} animDistance={r1.animDistance} arms="hold" face="fear" time={t} />
+              <IronBucket position={[0.35, 0.9, 0.35]} full={false} />
+            </group>
+            <group key="b2" position={r2.position}>
+              <Player who={4} rotationY={r2.rotationY} animation={r2.moving ? "run" : "panic"} animDistance={r2.animDistance} arms="hold" face="fear" time={t} phase={0.4} />
+              <IronBucket position={[0.35, 0.9, 0.35]} full={false} />
+            </group>
           </>
         );
       },
     },
     {
       cue: "3.stuck",
-      ...cam.sweep({ on: on(PLACE.village, 0, 1.75, -4.6), dist: 12.2, distTo: 10.8, fromYaw: 14, toYaw: -14, pitch: 10, fov: 50 }),
-      zone: "village",
+      ...cam.sweep({ on: on(PLACE.square, 0, 1.5, -1.2), dist: 12.6, distTo: 11.2, fromYaw: -26, toYaw: 14, pitch: 12, fov: 50 }),
+      zone: "square",
       look: "lantern-night",
-      subjects: [subSlime("well-slime", 2.7, false), subAdult("v-left"), subAdult("v-right")],
-      note: "Villagers with empty buckets bounce helplessly off the giant slime smothering the entire water well!",
+      subjects: [subProp("well-block", [0, 1.35, 0], [2.65, 2.65, 2.65]), subActor("p1"), subActor("p2")],
+      note: "Villagers turn back in despair holding empty buckets — nobody can reach the blue water under the hulking angry King Slime!",
       stage: (t) => {
-        const sq = 0.25 + 0.16 * Math.sin(t * 5.2);
+        const w1 = moveBetween(on(PLACE.square, -1.2, 0, -0.4), on(PLACE.square, -0.95, 0, 0.8), t, 0, 1.2);
+        const w2 = moveBetween(on(PLACE.square, 1.2, 0, -0.4), on(PLACE.square, 0.95, 0, 0.8), t, 0, 1.2);
         return (
           <>
-            <group key="well-slime" position={on(PLACE.village, 0, 0.95, -6.2)}>
-              <Slime size={2.7} squash={sq} mood="angry" />
+            <group key="well-block" position={on(PLACE.square, 0, 0.85 + Math.abs(Math.sin(t * 2.5)) * 0.14, -2.5)}>
+              <SlimeCube size={2.65} hopHeight={0} time={t} mood="angry" />
             </group>
-            <group key="v-left" position={on(PLACE.village, -1.6, 0, -3.2)} rotation={[0, 2.6, 0]}>
-              <Player who={2} animation="panic" face="fear" time={t} />
-              <IronBucketProp position={[0.38, 0.85, 0.28]} />
+            <group key="p1" position={w1.position}>
+              <Player who={1} rotationY={w1.moving ? w1.rotationY : 0.4} animation={w1.moving ? "walk" : "panic"} animDistance={w1.animDistance} face="fear" time={t} />
+              <IronBucket position={[0.35, 0.9, 0.35]} full={false} />
             </group>
-            <group key="v-right" position={on(PLACE.village, 1.6, 0, -3.2)} rotation={[0, -2.6, 0]}>
-              <Player who={4} animation="panic" face="wow" time={t} />
-              <IronBucketProp position={[-0.38, 0.85, 0.28]} />
+            <group key="p2" position={w2.position}>
+              <Player who={4} rotationY={w2.moving ? w2.rotationY : -0.4} animation={w2.moving ? "walk" : "panic"} animDistance={w2.animDistance} face="wow" time={t} phase={0.4} />
+              <IronBucket position={[-0.35, 0.9, 0.35]} full={false} />
             </group>
           </>
         );
@@ -323,45 +303,43 @@ export const scene2 = storyScene(timing, {
     },
     {
       cue: "3.yell",
-      ...cam.sweep({ on: on(PLACE.village, 0.15, 1.1, 0.5), dist: 8.8, distTo: 7.4, fromYaw: 46, toYaw: 20, pitch: 8, fov: 48 }),
-      zone: "village",
+      ...cam.front({ actor: on(PLACE.square, -0.6, 0, 2.0), facing: 0, dist: 6.2, to: 5.0, side: 18, pitch: 8, fov: 46 }),
+      zone: "square",
       look: "lantern-night",
       hud: { banner: { text: "DROP YOUR SWORDS!", color: "#ff4b3e" } },
-      subjects: [subAdult("mayor"), subAdult("v-stop")],
-      note: "Mayor Oak blocks the road screaming at everyone to drop their swords before the giant slime doubles!",
+      subjects: [subActor("mayor")],
+      note: "Mayor Oak rushes forward waving frantically, terrified that swinging a sword will double the giant King Slime!",
       stage: (t) => {
-        const back = moveBetween(on(PLACE.village, 0.9, 0, 0.7), on(PLACE.village, 1.35, 0, 1.1), t, 0.25, 1.3);
+        const w = moveBetween(on(PLACE.square, -1.2, 0, 1.2), on(PLACE.square, -0.5, 0, 2.0), t, 0, 1.15);
         return (
           <>
-            <group key="mayor" position={on(PLACE.village, -0.75, 0, 0.5)} rotation={[0, 0.2, 0]}>
-              <MayorOak animation="panic" face="angry" time={t} />
+            <group key="mayor" position={w.position}>
+              <MayorOak rotationY={0.18} animation={w.moving ? "run" : "panic"} animDistance={w.animDistance} face="fear" time={t} />
             </group>
-            <group key="v-stop" position={back.position} rotation={[0, -0.5, 0]}>
-              <Player who={6} animation={back.moving ? "creep" : "cower"} animDistance={back.animDistance} face="fear" time={t} />
-            </group>
+            <Bubble text="YOU'LL DOUBLE IT!" dark position={on(PLACE.square, -0.5, 2.5, 2.0)} scale={0.44 * pop(t, wordAt("3.yell", "double"))} />
           </>
         );
       },
     },
     {
       cue: "3.fire",
-      ...cam.sweep({ on: on(PLACE.village, 0.85, 1.5, 1.8), dist: 14.4, distTo: 13.0, fromYaw: -38, toYaw: -16, pitch: 14, fov: 50 }),
-      zone: "village",
+      ...cam.sweep({ on: on(PLACE.square, 0.4, 1.35, 1.2), dist: 12.6, distTo: 11.2, fromYaw: -26, toYaw: 14, pitch: 10, fov: 50 }),
+      zone: "square",
       look: "lantern-night",
-      subjects: [subProp("wagon", [0, 1.35, 0], [1.9, 2.5, 2.3]), subKid("sam"), subAdult("v-back")],
-      note: "The hay wagon inferno climbs taller while villagers retreat in despair — Sam freezes watching.",
+      subjects: [subProp("tall-fire", [0, 1.2, 0], [2.5, 2.4, 1.6]), subActor("p1"), subActor("sam")],
+      note: "The roaring voxel fire climbs higher above the wagon while panicked townsfolk retreat across the cobbles.",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.village, -0.1, 0, 2.4), on(PLACE.village, -0.85, 0, 2.4), t, 0.1, 1.7);
+        const back = moveBetween(on(PLACE.square, -0.2, 0, 1.8), on(PLACE.square, -0.85, 0, 2.5), t, 0, 1.6);
         return (
           <>
-            <group key="wagon" position={on(PLACE.village, 2.2, 0, 2.1)}>
-              <HayWagon rotationY={-0.3} fire={1.25} />
+            <group key="tall-fire" position={on(PLACE.square, 1.5, 0, 0.3)}>
+              <HayWagon rotationY={-0.35} fire={1.0} time={t} />
             </group>
-            <group key="v-back" position={w.position} rotation={[0, 1.1, 0]}>
-              <Player who={1} animation={w.moving ? "creep" : "cower"} animDistance={w.animDistance} face="fear" time={t} />
+            <group key="p1" position={back.position}>
+              <Player who={9} rotationY={back.rotationY} animation={back.moving ? "walk" : "cower"} animDistance={back.animDistance} face="fear" time={t} />
             </group>
-            <group key="sam" position={on(PLACE.village, -1.1, 0, 0.5)} rotation={[0, 0.85, 0]}>
-              <Sam animation="idle" face="uneasy" time={t} />
+            <group key="sam" position={on(PLACE.square, -1.2, 0, 1.2)}>
+              <Sam rotationY={0.75} animation="idle" lookAt={on(PLACE.square, 1.5, 1.8, 0.3)} face="uneasy" time={t} />
             </group>
           </>
         );
@@ -369,25 +347,21 @@ export const scene2 = storyScene(timing, {
     },
     {
       cue: "4.look",
-      ...cam.sweep({ on: on(PLACE.village, -0.1, 0.72, 1.25), dist: 6.4, distTo: 5.4, fromYaw: 14, toYaw: -14, pitch: 16, fov: 46 }),
-      zone: "village",
+      ...cam.sweep({ on: on(PLACE.square, -1.1, 0.72, 2.3), dist: 6.2, distTo: 5.0, fromYaw: -18, toYaw: 18, pitch: 14, fov: 46 }),
+      zone: "square",
       look: "lantern-night",
-      subjects: [subKid("sam"), subSlime("tiny-slime", 0.52)],
-      note: "Quiet turning point: Sam looks straight down at his tiny green shoebox slime hopping gently beside his shoes.",
-      stage: (t) => {
-        const h = slimeHop(t, 0.32, 5.4, 0.3);
-        return (
-          <>
-            <group key="sam" position={on(PLACE.village, -0.65, 0, 1.15)} rotation={[0, 0.8, 0]}>
-              <Sam animation="lookAround" face="brave" time={t} />
-            </group>
-            <group key="tiny-slime" position={on(PLACE.village, 0.45, h.y, 1.35)}>
-              <Slime size={0.52} squash={h.squash} rotationY={-0.7} mood="happy" />
-            </group>
-            <Glow position={on(PLACE.village, 0.45, 0.5, 1.35)} size={1.15} color="#74f252" opacity={0.26} />
-          </>
-        );
-      },
+      subjects: [subActor("sam"), subProp("shoe-slime", [0, 0.26, 0], [0.55, 0.55, 0.55])],
+      note: "Hushed dramatic silence beat: Sam looks straight down at the harmless tiny green slime hopping gently beside his shoes!",
+      stage: (t) => (
+        <>
+          <group key="sam" position={on(PLACE.square, -1.45, 0, 2.2)}>
+            <Sam rotationY={0.55} animation="crouch" lookAt={on(PLACE.square, -0.7, 0.28, 2.5)} face="wow" time={t} />
+          </group>
+          <group key="shoe-slime" position={on(PLACE.square, -0.7, Math.abs(Math.sin(t * 4.2)) * 0.26, 2.5)}>
+            <SlimeCube size={0.52} hopHeight={0.08} hopSpeed={4.2} time={t} mood="happy" />
+          </group>
+        </>
+      ),
     },
   ],
 });

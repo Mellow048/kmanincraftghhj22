@@ -1,18 +1,13 @@
 import type React from "react";
 import {
-  AnvilProp,
-  ChestGridUI,
-  FloatingHeart,
-  FoxPet,
-  Glow,
+  Block,
+  FloatingHearts,
+  Fox,
+  IronAnvil,
   IronGolem,
-  NameTagProp,
-  OpeningChest,
-  Owen,
+  NameTagVaultChest,
   PLACE,
-  Poppy,
   Puffs,
-  Rico,
   ServerPlayer,
   SheepPet,
   Sign,
@@ -25,15 +20,14 @@ import {
   pop,
   ramp,
   storyScene,
-  subPet,
-  subPlayer,
+  subActor,
   subProp,
   timing,
   wordAt,
 } from "./kit";
 
 /**
- * Scene 3 (13 shots): Gold Alert Rally + 20-Player Pine Search + Cherry Sanctuary Build + Emotional Reunion & Subscribe!
+ * Film 2 Scene 3 (13 shots): Gold Server Ping + 20-Player Pine Forest Rescue + Cherry Sanctuary Build + Overflowing Name Tag Chest + Grandpa Reunion + Rico's Anvil Apology + 3D Subscribe!
  * Cues: 5.ping .. 6.cta
  */
 export const scene3 = storyScene(timing, {
@@ -42,74 +36,75 @@ export const scene3 = storyScene(timing, {
   shots: [
     {
       cue: "5.ping",
-      ...cam.sweep({ on: on(PLACE.spawn, 0, 1.25, 0.8), dist: 7.4, distTo: 6.2, fromYaw: -24, toYaw: 20, pitch: 10, fov: 46 }),
-      zone: "spawn",
+      ...cam.sweep({ on: on(PLACE.market, 0, 1.2, 2.0), dist: 8.4, distTo: 7.0, fromYaw: -22, toYaw: 16, pitch: 9, fov: 48 }),
+      zone: "market",
       look: "overworld-day",
       hud: {
-        banner: { text: "SERVER ALERT: FIND OWEN'S PETS!", color: "#ffd84d" },
-        chat: [{ sender: "OWNER", text: "EVERYBODY LOG ON NOW!", color: "#ffd84d" }],
+        banner: { text: "SERVER ALERT: SAVE OWEN'S PETS!", color: "#ffd84d" },
       },
-      subjects: [subPlayer("owner")],
-      note: "The crowned Server Owner raises a glowing hand in Spawn sending a bright golden alert across the whole server!",
-      stage: (t) => (
-        <>
-          <group key="owner" position={on(PLACE.spawn, 0, 0, 0.8)} rotation={[0, Math.sin(t * 3) * 0.12, 0]}>
-            <ServerPlayer role="owner" crown nameTag="Owner" animation="reachUp" face="brave" time={t} />
+      subjects: [subActor("owner-ping")],
+      note: "The gold-crowned Server Owner marches down the sunlit trading boulevard firing a golden server-wide rescue ping!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.market, 0, 0, 0.2), on(PLACE.market, 0, 0, 2.4), t, 0, 1.35);
+        return (
+          <group key="owner-ping" position={w.position}>
+            <ServerPlayer role="owner" nameTag="Owner" crown badge="!" badgePopStart={0.2} rotationY={w.rotationY} animation={w.moving ? "run" : "point"} animDistance={w.animDistance} face="brave" time={t} />
           </group>
-          <Glow position={on(PLACE.spawn, 0, 2.2, 0.8)} size={2.6 * pop(t, 0.15)} color="#ffdf6b" opacity={0.45} />
-        </>
-      ),
+        );
+      },
     },
     {
       cue: "5.rally",
-      ...cam.sweep({ on: on(PLACE.spawn, 0, 1.1, 1.0), dist: 11.4, distTo: 9.8, fromYaw: 32, toYaw: -18, pitch: 14, fov: 50 }),
-      zone: "spawn",
+      ...cam.sweep({ on: on(PLACE.market, 0, 1.2, 2.8), dist: 10.6, distTo: 9.0, fromYaw: 24, toYaw: -18, pitch: 12, fov: 50 }),
+      zone: "market",
       look: "overworld-day",
-      hud: { counter: { from: 1, to: 20, suffix: " PLAYERS ONLINE", color: "#52e88a", startAt: 0.1, dur: 1.3 } },
-      subjects: [subPlayer("p1"), subPlayer("p2"), subPlayer("p3")],
-      note: "Within two minutes, twenty SMP players pop into Spawn square cheering and sprinting forward!",
+      hud: { banner: { text: "20 PLAYERS LOGGED ON!", color: "#4ce87a" } },
+      subjects: [subActor("r1"), subActor("r2"), subActor("r3")],
+      note: "Wholesome SMP rally! Players pop in and sprint forward down the boulevard holding glowing torches to launch the rescue!",
       stage: (t) => {
-        const r1 = moveBetween(on(PLACE.spawn, -1.25, 0, 2.5), on(PLACE.spawn, -1.1, 0, 0.6), t, 0.1, 1.4);
-        const r2 = moveBetween(on(PLACE.spawn, 0.0, 0, 2.9), on(PLACE.spawn, 0.0, 0, 0.8), t, 0.15, 1.45);
-        const r3 = moveBetween(on(PLACE.spawn, 1.25, 0, 2.5), on(PLACE.spawn, 1.1, 0, 0.6), t, 0.2, 1.5);
+        const w1 = moveBetween(on(PLACE.market, -1.2, 0, 0.6), on(PLACE.market, -0.95, 0, 3.6), t, 0, 1.75);
+        const w2 = moveBetween(on(PLACE.market, 0, 0, 0.2), on(PLACE.market, 0, 0, 3.2), t, 0.08, 1.8);
+        const w3 = moveBetween(on(PLACE.market, 1.2, 0, 0.8), on(PLACE.market, 0.95, 0, 3.8), t, 0.12, 1.85);
+        const w4 = moveBetween(on(PLACE.market, -2.0, 0, -2.8), on(PLACE.market, -1.8, 0, 0.6), t, 0, 1.85);
+        const w5 = moveBetween(on(PLACE.market, 2.0, 0, -2.6), on(PLACE.market, 1.8, 0, 0.8), t, 0.05, 1.85);
         return (
           <>
-            <group key="p1" position={r1.position} rotation={[0, r1.rotationY, 0]}>
-              <ServerPlayer role="friendA" animation={r1.moving ? "run" : "jump"} animDistance={r1.animDistance} face="brave" time={t} />
+            <group key="r1" position={w1.position}>
+              <ServerPlayer role="friendA" nameTag="Jake" torch rotationY={w1.rotationY} animation={w1.moving ? "run" : "idle"} animDistance={w1.animDistance} face="brave" time={t} />
             </group>
-            <group key="p2" position={r2.position} rotation={[0, r2.rotationY, 0]}>
-              <ServerPlayer role="owner" crown animation={r2.moving ? "run" : "wave"} animDistance={r2.animDistance} face="brave" time={t} />
+            <group key="r2" position={w2.position}>
+              <ServerPlayer role="owner" nameTag="Owner" crown torch rotationY={w2.rotationY} animation={w2.moving ? "run" : "idle"} animDistance={w2.animDistance} face="brave" time={t} />
             </group>
-            <group key="p3" position={r3.position} rotation={[0, r3.rotationY, 0]}>
-              <ServerPlayer role="friendB" animation={r3.moving ? "run" : "jump"} animDistance={r3.animDistance} face="brave" time={t} />
+            <group key="r3" position={w3.position}>
+              <ServerPlayer role="friendC" nameTag="Mia" torch rotationY={w3.rotationY} animation={w3.moving ? "run" : "idle"} animDistance={w3.animDistance} face="grin" time={t} />
             </group>
-            <ServerPlayer role="friendC" position={on(PLACE.spawn, -2.5, 0, -0.5)} rotationY={0.3} animation="jump" face="grin" time={t} />
-            <ServerPlayer role="friendA" position={on(PLACE.spawn, 2.5, 0, -0.5)} rotationY={-0.3} animation="wave" face="grin" time={t} />
+            <ServerPlayer role="friendB" position={w4.position} rotationY={w4.rotationY} animation={w4.moving ? "run" : "idle"} animDistance={w4.animDistance} torch face="brave" time={t} />
+            <ServerPlayer role="friendA" position={w5.position} rotationY={w5.rotationY} animation={w5.moving ? "run" : "idle"} animDistance={w5.animDistance} torch face="grin" time={t} />
           </>
         );
       },
     },
     {
       cue: "5.search",
-      ...cam.sweep({ on: on(PLACE.pines, 0, 1.1, 0.8), dist: 12.6, distTo: 11.2, fromYaw: -16, toYaw: 14, pitch: 14, fov: 50 }),
-      zone: "pines",
-      look: "lantern-night",
-      subjects: [subPlayer("s1"), subPlayer("s2"), subPlayer("s3")],
-      note: "Players sprint through the dark spruce pines holding warm glowing torches, calling out every pet's name!",
+      ...cam.sweep({ on: on(PLACE.forest, 0, 1.15, 0.5), dist: 11.2, distTo: 9.6, fromYaw: -24, toYaw: 18, pitch: 11, fov: 50 }),
+      zone: "forest",
+      look: "forest-night",
+      subjects: [subActor("s1"), subActor("s2"), subActor("s3")],
+      note: "Torchlit spruce forest search party: players jog forward calling out 'Grandpa!' and 'Cloud!' lighting up the dark pines!",
       stage: (t) => {
-        const w1 = moveBetween(on(PLACE.pines, -1.25, 0, 2.4), on(PLACE.pines, -1.1, 0, -1.2), t, 0, 1.8);
-        const w2 = moveBetween(on(PLACE.pines, 0.0, 0, 2.8), on(PLACE.pines, 0.0, 0, -0.8), t, 0, 1.8);
-        const w3 = moveBetween(on(PLACE.pines, 1.25, 0, 2.4), on(PLACE.pines, 1.1, 0, -1.2), t, 0, 1.8);
+        const w1 = moveBetween(on(PLACE.forest, -1.1, 0, -2.0), on(PLACE.forest, -0.85, 0, 1.6), t, 0, 1.9);
+        const w2 = moveBetween(on(PLACE.forest, 0.05, 0, -2.4), on(PLACE.forest, 0.05, 0, 1.2), t, 0.05, 1.9);
+        const w3 = moveBetween(on(PLACE.forest, 1.1, 0, -1.8), on(PLACE.forest, 0.85, 0, 1.8), t, 0.1, 1.95);
         return (
           <>
-            <group key="s1" position={w1.position} rotation={[0, w1.rotationY, 0]}>
-              <ServerPlayer role="friendA" torch animation={w1.moving ? "run" : "lookAround"} animDistance={w1.animDistance} face="brave" time={t} />
+            <group key="s1" position={w1.position}>
+              <ServerPlayer role="friendA" torch light={2.2} rotationY={w1.rotationY} animation="run" animDistance={w1.animDistance} face="wow" time={t} />
             </group>
-            <group key="s2" position={w2.position} rotation={[0, w2.rotationY, 0]}>
-              <ServerPlayer role="owner" crown torch animation={w2.moving ? "run" : "wave"} animDistance={w2.animDistance} face="brave" time={t} />
+            <group key="s2" position={w2.position}>
+              <ServerPlayer role="owner" crown torch light={2.4} rotationY={w2.rotationY} animation="run" animDistance={w2.animDistance} face="brave" time={t} />
             </group>
-            <group key="s3" position={w3.position} rotation={[0, w3.rotationY, 0]}>
-              <ServerPlayer role="friendB" torch animation={w3.moving ? "run" : "lookAround"} animDistance={w3.animDistance} face="brave" time={t} />
+            <group key="s3" position={w3.position}>
+              <ServerPlayer role="friendC" torch light={2.2} rotationY={w3.rotationY} animation="run" animDistance={w3.animDistance} face="smile" time={t} />
             </group>
           </>
         );
@@ -117,232 +112,217 @@ export const scene3 = storyScene(timing, {
     },
     {
       cue: "5.found",
-      ...cam.sweep({ on: on(PLACE.pines, 0, 0.85, 0), dist: 9.8, distTo: 8.4, fromYaw: 28, toYaw: -16, pitch: 14, fov: 48 }),
-      zone: "pines",
-      look: "overworld-golden",
-      hud: { banner: { text: "ZERO PETS DESPAWNED!", color: "#52e88a" } },
-      subjects: [subPet("wolf"), subPet("sheep"), subPet("fox")],
-      note: "Miracle! Because every pet wore Owen's name tag, Grandpa, Cloud, and Rusty bound safely into the lantern glow!",
+      ...cam.sweep({ on: on(PLACE.forest, 0, 0.85, 1.4), dist: 9.4, distTo: 7.8, fromYaw: 28, toYaw: -16, pitch: 12, fov: 48 }),
+      zone: "forest",
+      look: "lantern-night",
+      hud: { banner: { text: "ZERO PETS DESPAWNED!", color: "#4ce87a" } },
+      subjects: [subProp("found-wolf", [0, 0.45, 0], [0.7, 0.8, 0.9]), subProp("found-sheep", [0, 0.5, 0], [0.8, 0.9, 1.0]), subProp("found-fox", [0, 0.45, 0], [0.7, 0.8, 0.8])],
+      note: "Joyful forest clearing discovery! Grandpa the wolf, Cloud the sheep, and the orange fox trot right into the warm torchlight safe and sound!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.pines, 0, 0, -1.2), on(PLACE.pines, 0, 0, 0.6), t, 0, 1.4);
+        const ww = moveBetween(on(PLACE.forest, -0.95, 0, 0.4), on(PLACE.forest, -0.75, 0, 1.8), t, 0, 1.6);
+        const ws = moveBetween(on(PLACE.forest, 0.95, 0, 0.5), on(PLACE.forest, 0.75, 0, 1.9), t, 0.08, 1.65);
+        const wf = moveBetween(on(PLACE.forest, 0, 0, 0.8), on(PLACE.forest, 0, 0, 2.2), t, 0.12, 1.7);
         return (
           <>
-            <group key="wolf" position={w.position} rotation={[0, 0, 0]}>
-              <WolfPet nameTag="Grandpa" running={w.moving} time={t} />
+            <group key="found-wolf" position={ww.position}>
+              <WolfPet rotationY={ww.rotationY} walkDist={ww.animDistance} collar="#ffd84a" nameTag="Grandpa" scale={1.1} time={t} />
             </group>
-            <group key="sheep" position={on(PLACE.pines, -1.25, 0, 0.2)}>
-              <SheepPet rotationY={0.4} nameTag="Cloud" time={t} />
+            <group key="found-sheep" position={ws.position}>
+              <SheepPet rotationY={ws.rotationY} walkDist={ws.animDistance} nameTag="Cloud" time={t} />
             </group>
-            <group key="fox" position={on(PLACE.pines, 1.25, 0, 0.2)}>
-              <FoxPet rotationY={-0.4} nameTag="Rusty" time={t} />
+            <group key="found-fox" position={wf.position}>
+              <Fox who={0} scale={0.62} rotationY={wf.rotationY} animation={wf.moving ? "walk" : "sit"} animDistance={wf.animDistance} time={t} />
             </group>
-            <Glow position={on(PLACE.pines, 0, 1.2, 0)} size={3.2} color="#ffe08a" opacity={0.35} />
+            <FloatingHearts position={on(PLACE.forest, 0, 1.2, 1.8)} count={8} />
           </>
         );
       },
     },
     {
       cue: "5.build",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.3, 0.6), dist: 11.8, distTo: 10.2, fromYaw: -32, toYaw: 20, pitch: 16, fov: 50 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.8, -0.8), dist: 12.6, distTo: 10.8, fromYaw: -22, toYaw: 18, pitch: 12, fov: 50 }),
       zone: "sanctuary",
       look: "overworld-day",
-      hud: { clock: "BUILDING SANCTUARY" },
-      subjects: [subPlayer("b1"), subPlayer("b2"), subPlayer("b3")],
-      note: "All day, twenty SMP builders hustle under blooming pink cherry trees erecting Owen's Cherry Sanctuary!",
+      hud: { banner: { text: "BUILDING CHERRY SANCTUARY", color: "#ff9ed2" } },
+      subjects: [subActor("b1"), subActor("b2"), subActor("b3")],
+      note: "Epic community building montage: players carry cherry logs and cheer beneath the freshly raised pink Cherry Blossom Arch!",
       stage: (t) => {
-        const m1 = moveBetween(on(PLACE.sanctuary, -1.35, 0, 1.8), on(PLACE.sanctuary, -1.15, 0, -0.4), t, 0, 1.6);
-        const m2 = moveBetween(on(PLACE.sanctuary, 1.35, 0, 1.8), on(PLACE.sanctuary, 1.15, 0, -0.4), t, 0, 1.6);
+        const w1 = moveBetween(on(PLACE.sanctuary, -1.6, 0, -1.2), on(PLACE.sanctuary, -1.2, 0, 1.2), t, 0, 1.8);
+        const w2 = moveBetween(on(PLACE.sanctuary, 0, 0, -1.6), on(PLACE.sanctuary, 0, 0, 0.8), t, 0.08, 1.85);
+        const w3 = moveBetween(on(PLACE.sanctuary, 1.6, 0, -1.2), on(PLACE.sanctuary, 1.2, 0, 1.2), t, 0.12, 1.9);
         return (
           <>
-            <group key="b1" position={m1.position} rotation={[0, m1.rotationY, 0]}>
-              <ServerPlayer role="friendA" animation={m1.moving ? "run" : "reach"} animDistance={m1.animDistance} face="grin" time={t} />
+            <group key="b1" position={w1.position}>
+              <ServerPlayer role="friendA" rotationY={w1.rotationY} animation={w1.moving ? "run" : "jump"} animDistance={w1.animDistance} face="grin" time={t}>
+                <Block position={[0, 0.08, 0.14]} size={[0.32, 0.32, 0.32]} color="#f5a6cc" />
+              </ServerPlayer>
             </group>
-            <group key="b2" position={on(PLACE.sanctuary, 0, 0, 0.5)} rotation={[0, 0, 0]}>
-              <ServerPlayer role="owner" crown animation="wave" face="grin" time={t} />
+            <group key="b2" position={w2.position}>
+              <ServerPlayer role="owner" crown rotationY={w2.rotationY} animation={w2.moving ? "walk" : "wave"} animDistance={w2.animDistance} face="laugh" time={t} />
             </group>
-            <group key="b3" position={m2.position} rotation={[0, m2.rotationY, 0]}>
-              <ServerPlayer role="friendB" animation={m2.moving ? "run" : "reach"} animDistance={m2.animDistance} face="grin" time={t} />
+            <group key="b3" position={w3.position}>
+              <ServerPlayer role="friendC" rotationY={w3.rotationY} animation={w3.moving ? "run" : "jump"} animDistance={w3.animDistance} face="grin" time={t}>
+                <Block position={[0, 0.08, 0.14]} size={[0.32, 0.32, 0.32]} color="#4d2c35" />
+              </ServerPlayer>
             </group>
-            <Puffs position={on(PLACE.sanctuary, 0, 1.5, -1.2)} color="#ffc4db" count={10} size={0.28} />
           </>
         );
       },
     },
     {
       cue: "5.golem",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.4, -1.6), dist: 12.6, distTo: 11.0, fromYaw: 16, toYaw: -14, pitch: 10, fov: 50 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, -2.3, 1.45, -1.5), dist: 8.6, distTo: 7.4, fromYaw: 24, toYaw: 6, pitch: 8, fov: 48 }),
       zone: "sanctuary",
       look: "overworld-day",
-      subjects: [subProp("golem-l", [0, 1.35, 0], [1.4, 2.7, 1.0]), subProp("golem-r", [0, 1.35, 0], [1.4, 2.7, 1.0])],
-      note: "Two towering friendly Iron Golems stand guard by the Cherry Sanctuary gate holding out bright red poppies!",
-      stage: (t) => (
-        <>
-          <group key="golem-l" position={on(PLACE.sanctuary, -1.35, 0, -1.7)} rotation={[0, 0.35 + Math.sin(t * 2) * 0.08, 0]}>
-            <IronGolem position={[0, 0, 0]} />
-            <Poppy position={[0.68, 1.35, 0.65]} />
+      subjects: [subProp("hero-golem", [0, 1.35, 0], [1.4, 2.7, 1.0])],
+      note: "Hero shot of a towering vine-covered Iron Golem stepping forward gently offering a bright red poppy by the sanctuary gate!",
+      stage: (t) => {
+        const wg = moveBetween(on(PLACE.sanctuary, -2.5, 0, -2.0), on(PLACE.sanctuary, -2.2, 0, -1.0), t, 0, 1.6);
+        return (
+          <group key="hero-golem" position={wg.position}>
+            <IronGolem rotationY={0.35} walk={wg.animDistance} flower armR={-0.95 + Math.sin(t * 2.5) * 0.12} scale={1.0} />
           </group>
-          <group key="golem-r" position={on(PLACE.sanctuary, 1.35, 0, -1.7)} rotation={[0, -0.35 - Math.sin(t * 2) * 0.08, 0]}>
-            <IronGolem position={[0, 0, 0]} />
-            <Poppy position={[-0.68, 1.35, 0.65]} />
-          </group>
-        </>
-      ),
+        );
+      },
     },
     {
       cue: "5.chest2",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.3, 0.4), dist: 6.4, distTo: 5.4, fromYaw: -20, toYaw: 18, pitch: 10, fov: 46 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 0.95, 1.2), dist: 7.4, distTo: 6.2, fromYaw: -18, toYaw: 12, pitch: 20, fov: 48 }),
       zone: "sanctuary",
       look: "overworld-day",
-      subjects: [subProp("tag-chest", [0, 0.5, 0], [1.1, 1.0, 1.0]), subProp("tag-ui", [0, 0, 0], [1.9, 1.3, 0.2])],
-      note: "Inside the sanctuary, an opening chest reveals a 27-slot Minecraft Chest UI overflowing with fresh Name Tags!",
+      hud: { banner: { text: "PACKED WITH FRESH NAME TAGS!", color: "#ffd84d" } },
+      subjects: [subProp("vault-chest", [0, 0.55, 0], [1.95, 1.1, 1.0])],
+      note: "High-craft replacement for ChestGridUI: a big wooden Double Chest hinges wide open overflowing with gleaming 3D parchment Name Tags!",
       stage: (t) => {
-        const open = ease(ramp(t, 0.05, 0.6));
-        const fill = Math.round(6 + ease(ramp(t, 0.15, 1.4)) * 21);
+        const open = ease(ramp(t, 0.08, 1.0));
         return (
-          <>
-            <group key="tag-chest" position={on(PLACE.sanctuary, 0, 0, 0.5)}>
-              <OpeningChest open={open} />
-            </group>
-            <group key="tag-ui" position={on(PLACE.sanctuary, 0, 1.95, 0.4)}>
-              <ChestGridUI title="Fresh Name Tags" filled={fill} itemColor="#e8d29b" position={[0, 0, 0]} scale={0.9} />
-            </group>
-          </>
+          <group key="vault-chest" position={on(PLACE.sanctuary, 0, open * 0.02, 1.2)}>
+            <NameTagVaultChest open={open} scale={1.05} />
+          </group>
         );
       },
     },
     {
       cue: "5.sign",
-      ...cam.sweep({ on: on(PLACE.sanctuary, -0.1, 1.25, -1.0), dist: 10.2, distTo: 9.0, fromYaw: 14, toYaw: -12, pitch: 8, fov: 48 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 3.3, -2.35), dist: 6.4, distTo: 5.2, fromYaw: 24, toYaw: -12, pitch: -4, fov: 48 }),
       zone: "sanctuary",
       look: "overworld-golden",
-      hud: { banner: { text: "NOBODY DESPAWNS HERE", color: "#ffd84d" } },
-      subjects: [subPlayer("owner"), subProp("sanc-sign", [0, 1.1, 0], [1.3, 1.5, 0.3])],
-      note: "The Owner hangs a crisp oak sign at the sanctuary entrance: 'Nobody Despawns Here'.",
-      stage: (t) => {
-        const s = 0.55 + 0.45 * pop(t, wordAt("5.sign", "sign"));
-        return (
-          <>
-            <group key="owner" position={on(PLACE.sanctuary, -0.95, 0, -0.85)} rotation={[0, 0.5, 0]}>
-              <ServerPlayer role="owner" crown animation="point" face="smile" time={t} />
-            </group>
-            <group key="sanc-sign" position={on(PLACE.sanctuary, 0.75, 0, -1.05)} scale={s}>
-              <Sign title="NOBODY" lines={["DESPAWNS", "HERE"]} />
-            </group>
-          </>
-        );
-      },
+      subjects: [subProp("sanctuary-sign", [0, 0.35, 0], [1.8, 0.9, 0.3])],
+      note: "Warm heroic upward push onto the freshly hung oak plaque crowning the Cherry Arch: NOBODY DESPAWNS HERE.",
+      stage: (t) => (
+        <group key="sanctuary-sign" position={on(PLACE.sanctuary, 0, 3.45 + Math.sin(t * 2.4) * 0.03, -2.32)}>
+          <Sign position={[0, 0, 0]} title="NOBODY DESPAWNS HERE" />
+        </group>
+      ),
     },
     {
       cue: "6.join",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.15, 3.0), dist: 8.6, distTo: 7.4, fromYaw: -28, toYaw: 16, pitch: 10, fov: 46 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.2, 2.2), dist: 9.2, distTo: 7.8, fromYaw: -24, toYaw: 16, pitch: 10, fov: 48 }),
       zone: "sanctuary",
       look: "overworld-golden",
-      hud: { chat: [{ sender: "Server", text: "Owen joined the game", color: "#52e88a" }] },
-      subjects: [subPlayer("owen")],
-      note: "Golden evening light: Owen rejoins the server, stopping in disbelief at the glowing pink sanctuary!",
+      hud: { chat: [{ text: "Owen joined the game", color: "#ffeb5c" }] },
+      subjects: [subActor("owen-join")],
+      note: "Golden sunset return: Owen walks cautiously forward expecting empty grass — then stops eyes wide in awe!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.sanctuary, 0, 0, 4.4), on(PLACE.sanctuary, 0, 0, 2.8), t, 0.1, 1.4);
+        const w = moveBetween(on(PLACE.sanctuary, 0, 0, 0.4), on(PLACE.sanctuary, 0, 0, 2.6), t, 0, 1.55);
         return (
-          <group key="owen" position={w.position} rotation={[0, Math.PI, 0]}>
-            <Owen nameTag="Owen" animation={w.moving ? "walk" : "lookAround"} animDistance={w.animDistance} face="wow" time={t} />
+          <group key="owen-join" position={w.position}>
+            <ServerPlayer role="hero" nameTag="Owen" rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face={w.moving ? "uneasy" : "wow"} time={t} />
           </group>
         );
       },
     },
     {
       cue: "6.run",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 0.9, 1.4), dist: 9.2, distTo: 7.8, fromYaw: 34, toYaw: -16, pitch: 12, fov: 48 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 0.95, 1.5), dist: 9.4, distTo: 8.0, fromYaw: 34, toYaw: -10, pitch: 11, fov: 48 }),
       zone: "sanctuary",
       look: "overworld-golden",
-      subjects: [subPlayer("owen"), subPet("wolf")],
-      note: "Pure joy: Grandpa the yellow-collared wolf sprints straight through bright red poppies right into Owen's arms!",
+      subjects: [subActor("owen-hug"), subProp("run-wolf", [0, 0.45, 0], [0.75, 0.85, 0.95])],
+      note: "PURE PAYOFF!! Grandpa the yellow-collared wolf sprints joyfully straight across the flowers leaping up to reunite with Owen!",
       stage: (t) => {
-        const run = moveBetween(on(PLACE.sanctuary, 0, 0, -1.2), on(PLACE.sanctuary, 0, 0, 1.7), t, 0, 1.45);
+        const ww = moveBetween(on(PLACE.sanctuary, -1.6, 0, 0.2), on(PLACE.sanctuary, -0.35, 0, 1.8), t, 0, 1.55);
+        const wo = moveBetween(on(PLACE.sanctuary, 1.0, 0, 1.9), on(PLACE.sanctuary, 0.6, 0, 1.8), t, 0, 1.3);
         return (
           <>
-            <group key="owen" position={on(PLACE.sanctuary, 0, 0, 2.8)} rotation={[0, Math.PI, 0]}>
-              <Owen animation="wave" face="laugh" time={t} />
+            <group key="owen-hug" position={wo.position}>
+              <ServerPlayer role="hero" nameTag="Owen" rotationY={wo.moving ? wo.rotationY : -0.75} animation={wo.moving ? "walk" : "crouch"} animDistance={wo.animDistance} face="laugh" time={t} />
             </group>
-            <group key="wolf" position={run.position} rotation={[0, 0, 0]}>
-              <WolfPet nameTag="Grandpa" running={run.moving} time={t} />
+            <group key="run-wolf" position={ww.position}>
+              <WolfPet rotationY={ww.rotationY} walkDist={ww.animDistance * 1.6} collar="#ffd84a" nameTag="Grandpa" scale={1.12} time={t} />
             </group>
-            <SheepPet position={on(PLACE.sanctuary, -1.8, 0, 0.4)} rotationY={0.4} nameTag="Cloud" time={t} />
-            <FoxPet position={on(PLACE.sanctuary, 1.8, 0, 0.4)} rotationY={-0.4} nameTag="Rusty" time={t} />
+            <SheepPet position={on(PLACE.sanctuary, -1.8, 0, -0.8)} rotationY={0.5} nameTag="Cloud" time={t} />
+            <Fox who={0} scale={0.62} position={on(PLACE.sanctuary, 1.8, 0, -0.6)} rotationY={-0.6} animation="jump" time={t} />
+            <FloatingHearts position={on(PLACE.sanctuary, 0.1, 1.2, 1.8)} count={10} />
           </>
         );
       },
     },
     {
       cue: "6.hearts",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.05, 2.0), dist: 7.6, distTo: 6.4, fromYaw: -22, toYaw: 22, pitch: 10, fov: 46 }),
+      ...cam.front({ actor: on(PLACE.sanctuary, 0, 0, 1.8), facing: 0, dist: 7.0, to: 5.8, side: -18, pitch: 8, fov: 48 }),
       zone: "sanctuary",
       look: "overworld-golden",
-      subjects: [subPlayer("owen"), subPet("wolf")],
-      note: "Owen stands smiling quietly beside Grandpa as warm crimson Minecraft hearts float upward across the cherry petals!",
+      subjects: [subActor("owen-quiet"), subProp("heart-wolf", [0, 0.45, 0], [0.75, 0.85, 0.95])],
+      note: "Emotional climax: Owen stands quietly smiling with happy tears while Grandpa sits loyally beside him and red hearts float everywhere!",
       stage: (t) => (
         <>
-          <group key="owen" position={on(PLACE.sanctuary, -0.55, 0, 2.0)} rotation={[0, 0.45 + Math.sin(t * 2) * 0.14, 0]}>
-            <Owen animation="wave" face="smile" time={t} />
+          <group key="owen-quiet" position={on(PLACE.sanctuary, -0.45, Math.sin(t * 2.2) * 0.015, 1.8)}>
+            <ServerPlayer role="hero" nameTag="Owen" rotationY={0.18} animation="idle" face="smile" tears={0.45} time={t} />
           </group>
-          <group key="wolf" position={on(PLACE.sanctuary, 0.65, Math.abs(Math.sin(t * 5)) * 0.14, 2.15)}>
-            <WolfPet rotationY={-0.45} nameTag="Grandpa" time={t} />
+          <group key="heart-wolf" position={on(PLACE.sanctuary, 0.55, Math.abs(Math.sin(t * 4.5)) * 0.08, 1.9)}>
+            <WolfPet rotationY={-0.25} sit collar="#ffd84a" nameTag="Grandpa" scale={1.1} time={t} />
           </group>
-          {[
-            [-0.9, 1.5, 2.0],
-            [0.0, 1.9, 1.9],
-            [0.9, 1.4, 2.1],
-            [-0.4, 2.2, 2.1],
-            [0.45, 2.1, 2.0],
-          ].map(([hx, hy, hz], i) => (
-            <FloatingHeart key={`fh_${i}`} position={on(PLACE.sanctuary, hx, hy + ((t * 0.65 + i * 0.3) % 1.1), hz)} />
-          ))}
+          <FloatingHearts position={on(PLACE.sanctuary, 0, 1.35, 1.85)} count={16} spread={2.4} />
         </>
       ),
     },
     {
       cue: "6.sorry",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.0, 1.8), dist: 8.6, distTo: 7.4, fromYaw: 26, toYaw: -16, pitch: 10, fov: 46 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.05, 1.4), dist: 9.0, distTo: 7.6, fromYaw: 40, toYaw: 14, pitch: 11, fov: 48 }),
       zone: "sanctuary",
       look: "overworld-golden",
-      hud: { chat: [{ sender: "Rico", text: "sorry Owen. really.", color: "#a8f0c0" }] },
-      subjects: [subPlayer("rico"), subPlayer("owen"), subProp("anvil", [0, 0.4, 0], [0.9, 0.8, 0.6])],
-      note: "Even bully Rico bows his head, dropping a gleaming iron anvil & fresh name tag at Owen's feet typing 'sorry Owen'.",
+      hud: { chat: [{ sender: "Rico", text: "sorry Owen. kept it safe.", color: "#a8f0c0" }] },
+      subjects: [subActor("rico-sorry"), subProp("apology-anvil", [0, 0.45, 0], [0.95, 0.95, 0.85])],
+      note: "Redemption beat: humbled Rico walks forward without armor, dropping a gleaming Iron Anvil onto the grass with dust puffs!",
       stage: (t) => {
-        const dropAt = wordAt("6.sorry", "dropped");
-        const drop = ease(ramp(t, dropAt - 0.1, dropAt + 0.25));
+        const wr = moveBetween(on(PLACE.sanctuary, -1.25, 0, 0.8), on(PLACE.sanctuary, -0.8, 0, 1.5), t, 0, 1.2);
+        const drop = ease(ramp(t, wordAt("6.sorry", "dropped") - 0.1, wordAt("6.sorry", "anvil") + 0.15));
         return (
           <>
-            <group key="rico" position={on(PLACE.sanctuary, 1.05, 0, 1.7)} rotation={[0, -0.8, 0]}>
-              <Rico nameTag="Rico" animation="cower" face="uneasy" time={t} />
+            <group key="rico-sorry" position={wr.position}>
+              <ServerPlayer role="bully" nameTag="Rico" rotationY={wr.moving ? wr.rotationY : 0.45} animation={wr.moving ? "walk" : "crouch"} animDistance={wr.animDistance} face="sad" time={t} />
             </group>
-            <group key="owen" position={on(PLACE.sanctuary, -1.05, 0, 1.7)} rotation={[0, 0.8, 0]}>
-              <Owen animation="wave" face="smile" time={t} />
+            <group key="apology-anvil" position={on(PLACE.sanctuary, 0.55, (1 - drop) * 1.4, 1.5)}>
+              <IronAnvil rotationY={-0.35} />
             </group>
-            <group key="anvil" position={on(PLACE.sanctuary, 0, (1 - drop) * 1.1, 1.9)}>
-              <AnvilProp />
-              <NameTagProp position={[0, 0.88, 0]} rotation={[0, t * 2, 0]} />
-            </group>
+            {drop > 0.7 ? <Puffs position={on(PLACE.sanctuary, 0.55, 0.15, 1.5)} color="#d8dde4" count={8} size={0.18} /> : null}
           </>
         );
       },
     },
     {
       cue: "6.cta",
-      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.1, 2.2), dist: 8.2, distTo: 7.0, fromYaw: -14, toYaw: 14, pitch: 8, fov: 46 }),
+      ...cam.sweep({ on: on(PLACE.sanctuary, 0, 1.35, 1.4), dist: 10.6, distTo: 9.2, fromYaw: -18, toYaw: 16, pitch: 9, fov: 50 }),
       zone: "sanctuary",
-      look: "overworld-day",
+      look: "overworld-golden",
       hud: { subscribe: true },
-      subjects: [subPlayer("owen"), subPet("wolf")],
-      note: "Heartwarming finale CTA: Owen and Grandpa wave happily in the sunlit Cherry Sanctuary beside the Subscribe Sign!",
+      subjects: [subActor("owen-cta"), subProp("cta-wolf", [0, 0.45, 0], [0.75, 0.85, 0.95]), subProp("cta-sub", [0, 1.15, 0], [1.8, 1.2, 0.4])],
+      note: "Iconic v8 Subscribe finale: Owen, Owner, Grandpa the wolf, Cloud the sheep, and the orange fox celebrate under the 3D red SUBSCRIBE sign and Cherry Blossom Arch!",
       stage: (t) => (
         <>
-          <group key="owen" position={on(PLACE.sanctuary, -0.65, 0, 2.2)} rotation={[0, 0.25 + Math.sin(t * 2.5) * 0.14, 0]}>
-            <Owen animation="wave" face="laugh" time={t} />
+          <group key="owen-cta" position={on(PLACE.sanctuary, -0.75, 0, 2.0)}>
+            <ServerPlayer role="hero" nameTag="Owen" rotationY={0.18} animation="wave" face="laugh" time={t} />
           </group>
-          <group key="wolf" position={on(PLACE.sanctuary, 0.65, Math.abs(Math.sin(t * 5.2)) * 0.16, 2.35)}>
-            <WolfPet rotationY={-0.25} nameTag="Grandpa" time={t} />
+          <ServerPlayer role="owner" nameTag="Owner" crown position={on(PLACE.sanctuary, 1.25, 0, 1.8)} rotationY={-0.25} animation="jump" face="grin" time={t} />
+          <group key="cta-wolf" position={on(PLACE.sanctuary, 0.15, Math.abs(Math.sin(t * 5)) * 0.12, 2.4)}>
+            <WolfPet rotationY={0.1} sit collar="#ffd84a" nameTag="Grandpa" scale={1.08} time={t} />
           </group>
-          <SubscribeSign position={on(PLACE.sanctuary, 0, 0, 0.6)} />
+          <SheepPet position={on(PLACE.sanctuary, -1.6, 0, 1.3)} rotationY={0.4} time={t} />
+          <Fox who={0} scale={0.62} position={on(PLACE.sanctuary, 1.9, 0, 1.1)} rotationY={-0.4} animation="jump" time={t} />
+          <group key="cta-sub" position={on(PLACE.sanctuary, 0, 0, 0.3)}>
+            <SubscribeSign position={[0, 1.25, 0]} scale={1.12 * Math.max(0.5, pop(t, 0.15))} />
+          </group>
+          <FloatingHearts position={on(PLACE.sanctuary, 0, 1.8, 1.8)} count={12} spread={2.8} />
         </>
       ),
     },
