@@ -271,6 +271,8 @@ SAY = {
     "minecarts": "M AY N K AA R T S",
     "soundproof": "S AW N D P R UW F",
     "snitches": "S N IH CH AH Z",
+    "cooperators": "K OW AA P ER EY T ER Z",
+    "oneshot": "W AH N SH AA T",
 }
 
 def assembled_spans(raw, count, length):

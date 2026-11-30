@@ -143,6 +143,20 @@ export const wardenSub: ShotSubject = {
   size: [0.92, 2.45, 0.72],
 };
 
+/** Exact 1:1 inOutSine locomotion helper locked to `cam.track` & `cam.sweep` across `p` (0..1). */
+export function travel(from: Vec3, to: Vec3, p: number) {
+  const k = ease(Math.max(0, Math.min(1, p)));
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const dz = to[2] - from[2];
+  const total = Math.hypot(dx, dz);
+  return {
+    position: [from[0] + dx * k, from[1] + dy * k, from[2] + dz * k] as Vec3,
+    rotationY: total > 1e-4 ? Math.atan2(dx, dz) : 0,
+    animDistance: total * k,
+  };
+}
+
 type A = Partial<MinecraftAvatarProps>;
 
 /**

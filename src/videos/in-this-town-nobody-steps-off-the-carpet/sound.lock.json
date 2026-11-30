@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "in-this-town-nobody-steps-off-the-carpet",
   "mix": "public/audio/in-this-town-nobody-steps-off-the-carpet/mix.mp3",
-  "seconds": 115.2667,
+  "seconds": 109.0333,
   "built_from": {
-    "timing.json": "785b4d9912681e6051d02d5642c6eea2dcf9d68e",
+    "timing.json": "f3d70620eb62c3c796bb8bbb965be84df2972a85",
     "sound.json": "f21fc3c50396b978839b44f8229c27b4cdfd0d9b",
-    "narration.mp3": "d28a918d3f40d87db285b6837f6d844421bdec85"
+    "narration.mp3": "491323ef389bd030b31b6817af069940ac3e090c"
   },
-  "mix_sha1": "d51c829efc035d2462355f1d1d3f3452485e0c44",
+  "mix_sha1": "83df9718cef33936879e7f00b06b9aa2ea7d5545",
   "music_sections": [
     {
       "from": "1.town",
@@ -18,37 +18,37 @@
     {
       "from": "2.toy",
       "mood": "curious",
-      "at": 18.97
+      "at": 18.03
     },
     {
       "from": "3.rule",
       "mood": "sneak",
-      "at": 26.17
+      "at": 24.87
     },
     {
       "from": "4.dusk",
       "mood": "tense",
-      "at": 36.9
+      "at": 34.8
     },
     {
       "from": "5.fact",
       "mood": "wonder",
-      "at": 69.83
+      "at": 66.1
     },
     {
       "from": "6.back",
       "mood": "none",
-      "at": 92.8
+      "at": 87.67
     },
     {
       "from": "6.kneel",
       "mood": "hope",
-      "at": 97.63
+      "at": 92.23
     },
     {
       "from": "6.now",
       "mood": "town",
-      "at": 108.13
+      "at": 102.2
     }
   ],
   "music_file": {
@@ -57,58 +57,30 @@
   },
   "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 19.7,
-    "secondsWithoutMusic": 5.0,
+    "musicUnderVoiceDb": 19.6,
+    "secondsWithoutMusic": 4.5,
     "bedsUnderVoiceDb": 26.8,
     "sfx": 117,
-    "sfxPerMinute": 60.9,
+    "sfxPerMinute": 64.4,
     "sfxKinds": 34,
-    "longestGapSeconds": 2.9,
-    "longestGapAt": 75.3,
+    "longestGapSeconds": 2.7,
+    "longestGapAt": 51.9,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 16.4,
+    "voiceOverRestMedianDb": 16.2,
     "voiceOverRestWorstDb": 4.6,
     "voiceOverRestWorst": [
       {
         "db": 4.6,
-        "t": 4.1,
-        "cue": "1.hop",
+        "t": 101.8,
+        "cue": "6.truth",
         "sounding": [
-          "boing",
-          "swish"
-        ]
-      },
-      {
-        "db": 6.0,
-        "t": 104.9,
-        "cue": "6.sword",
-        "sounding": [
-          "chime",
-          "swish"
-        ]
-      },
-      {
-        "db": 6.0,
-        "t": 49.2,
-        "cue": "4.stomp",
-        "sounding": [
-          "riser",
-          "sparkle"
-        ]
-      },
-      {
-        "db": 6.1,
-        "t": 10.1,
-        "cue": "1.boots",
-        "sounding": [
-          "rustle",
           "sparkle",
-          "swish"
+          "whoosh"
         ]
       },
       {
-        "db": 6.3,
-        "t": 31.7,
+        "db": 4.9,
+        "t": 30.2,
         "cue": "3.sensor",
         "sounding": [
           "power_up",
@@ -116,18 +88,44 @@
         ]
       },
       {
-        "db": 6.5,
-        "t": 7.0,
+        "db": 5.3,
+        "t": 46.3,
+        "cue": "4.stomp",
+        "sounding": [
+          "riser",
+          "sparkle"
+        ]
+      },
+      {
+        "db": 5.7,
+        "t": 3.8,
+        "cue": "1.hop",
+        "sounding": [
+          "boing",
+          "swish"
+        ]
+      },
+      {
+        "db": 6.2,
+        "t": 6.7,
         "cue": "1.baker",
         "sounding": [
           "slide_down",
           "whoosh"
         ]
+      },
+      {
+        "db": 6.3,
+        "t": 34.1,
+        "cue": "3.wrong",
+        "sounding": [
+          "ding"
+        ]
       }
     ],
     "lufs": -14.8,
-    "truePeakDb": -1.0,
-    "limiterMaxDb": 1.5
+    "truePeakDb": -0.5,
+    "limiterMaxDb": 1.2
   },
   "failures": []
 }

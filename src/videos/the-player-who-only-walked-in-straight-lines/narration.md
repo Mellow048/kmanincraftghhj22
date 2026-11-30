@@ -12,7 +12,6 @@ Topic: `Topics/ServerLore`. Wholesome SMP mystery -> IRL reveal -> Owner rally -
 [2.tree]     In the forest, Leo never stepped around an oak.
 [2.chop]     He chopped straight through the trunk ahead of him.
 [2.mine]     Down in caves, he marched like a chess rook.
-[2.pause]    Walk forward, stop dead, turn right, walk again.
 [2.sorry]    Whenever raids slowed down, he typed, sorry guys.
 [2.mock]     Bullies followed him laughing at every single corner.
 [3.night]    Then one evening, Rex ran ahead on the path.
@@ -26,13 +25,10 @@ Topic: `Topics/ServerLore`. Wholesome SMP mystery -> IRL reveal -> Owner rally -
 [3.quit]     Then Leo logged off the server without a word.
 [4.desk]     Nobody saw behind his quiet bedroom monitor.
 [4.cast]     Leo's right arm sat wrapped inside a heavy cast.
-[4.one]      He was playing the whole game with one hand.
 [4.key]      His left fingers pressed forward on the keyboard.
-[4.reach]    To turn, he had to let go completely.
 [4.mouse]    Then move that same hand across to his mouse.
 [4.wish]     He just wanted to explore beside his friends.
 [5.cabin]    That night, the server owner visited Leo's small cabin.
-[5.hall]     Every room was built in straight narrow halls.
 [5.chest]    Inside a wooden chest sat one signed book.
 [5.read]     The owner opened the page and froze completely.
 

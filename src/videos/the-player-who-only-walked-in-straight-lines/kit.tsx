@@ -127,6 +127,30 @@ export const playerSub = (key: string, scale = 1): ShotSubject => ({
   body: [0.3 * scale, 1.82 * scale],
 });
 
+export const propSub = (
+  key: string,
+  size: Vec3 = [1.0, 1.0, 1.0],
+  centerY = 0.6,
+): ShotSubject => ({
+  key,
+  center: [0, centerY, 0],
+  size,
+});
+
+/** Exact 1:1 inOutSine locomotion helper locked to `cam.track` & `cam.sweep` across `p` (0..1). */
+export function travel(from: Vec3, to: Vec3, p: number) {
+  const k = ease(clamp01(p));
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const dz = to[2] - from[2];
+  const total = Math.hypot(dx, dz);
+  return {
+    position: [from[0] + dx * k, from[1] + dy * k, from[2] + dz * k] as Vec3,
+    rotationY: total > 1e-4 ? Math.atan2(dx, dz) : 0,
+    animDistance: total * k,
+  };
+}
+
 /** Leo: SMP hero player; `withCast` mounts a bright white plaster cast & blue sling on his right arm for IRL bedroom beats. */
 export const LeoPlayer: React.FC<
   Omit<MinecraftAvatarProps, "outfit" | "skin" | "hair"> & {

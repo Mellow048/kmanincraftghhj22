@@ -1,539 +1,474 @@
 import {
-  Bits,
   Block,
   LeoPlayer,
-  ObsidianLavaPit,
+  OpenBookPage,
   OpeningChest,
   PLACE,
-  ServerChatBox,
+  ServerCrowd,
   ServerPlayer,
+  WritableBook,
   cam,
   clamp01,
   ease,
   on,
   playerSub,
-  ramp,
+  propSub,
   storyScene,
   timing,
-  wordAt,
+  travel,
 } from "./kit";
-
-const wFell = wordAt("3.burn", "fell");
-const wQuit = wordAt("3.quit", "logged");
-const wCast = wordAt("4.cast", "cast");
-const wLet = wordAt("4.reach", "let");
-const wMouse = wordAt("4.mouse", "mouse");
-const wBook = wordAt("5.chest", "book");
-const wOpened = wordAt("5.read", "opened");
 
 export const scene2 = storyScene(timing, {
   id: "scene2",
-  title: "The Cast Behind the Monitor",
+  title: "The Sunlit Bedroom Cast Reveal & Server Owner Rally",
   shots: [
-    {
-      cue: "3.late",
-      subjects: [playerSub("leo")],
-      ...cam.front({
-        actor: on(PLACE.path, 0, 0.02, 4.9),
-        facing: 0,
-        height: 0.95,
-        dist: 4.6,
-        to: 3.9,
-        side: 20,
-        pitch: 8,
-        fov: 44,
-      }),
-      zone: "path",
-      look: "overworld-night",
-      note: "Close front shot: orange lava light reflects across Leo's face as he freezes unable to turn away in time.",
-      stage: (t) => (
-        <>
-          <LeoPlayer
-            key="leo"
-            nameTag="Leo"
-            badge="!"
-            badgePopStart={0.08}
-            position={on(PLACE.path, 0, 0.02, 4.9)}
-            rotationY={0}
-            animation="panic"
-            face="fear"
-            time={t}
-          />
-          <ObsidianLavaPit position={on(PLACE.path, 0, 0, 6.6)} size={2.2} />
-        </>
-      ),
-    },
-    {
-      cue: "3.burn",
-      subjects: [playerSub("leo"), playerSub("rex")],
-      ...cam.push({
-        on: on(PLACE.path, 0.35, 0.92, 5.7),
-        dist: 7.4,
-        to: 6.5,
-        yaw: -20,
-        pitch: 14,
-        fov: 46,
-      }),
-      zone: "path",
-      look: "overworld-night",
-      note: "Leo collapses into the glowing lava basin as his iron armor bits scatter and Rex watches beside the rim.",
-      stage: (t) => {
-        const sink = ease(ramp(t, Math.max(0.05, wFell - 0.1), wFell + 0.55));
-        return (
-          <>
-            <ObsidianLavaPit position={on(PLACE.path, 0, 0, 6.0)} size={2.1} />
-            <LeoPlayer
-              key="leo"
-              nameTag="Leo"
-              position={on(PLACE.path, -0.08, 0.24 - sink * 0.16, 5.95)}
-              rotationY={0.15 + sink * 0.25}
-              animation={sink > 0.35 ? "collapse" : "ache"}
-              face="ouch"
-              time={t}
-            />
-            <Bits position={on(PLACE.path, 0, 0.95, 5.95)} t={Math.max(0, t - 0.15)} color="#dce4ee" count={14} power={2.0} />
-            <ServerPlayer
-              key="rex"
-              role="bully"
-              nameTag="Rex"
-              position={on(PLACE.path, 0.85, 0.02, 5.15)}
-              rotationY={-0.45}
-              animation="scared"
-              face="uneasy"
-              time={t}
-            />
-          </>
-        );
-      },
-    },
-    {
-      cue: "3.chat2",
-      subjects: [playerSub("leo")],
-      ...cam.push({
-        on: on(PLACE.path, 0, 0.98, 2.2),
-        dist: 5.8,
-        to: 5.0,
-        yaw: 16,
-        pitch: 9,
-        fov: 45,
-      }),
-      zone: "path",
-      look: "overworld-night",
-      note: "Respawned with empty hands on the dark path, Leo types 'sorry I am too slow' in chat.",
-      stage: (t) => (
-        <>
-          <LeoPlayer
-            key="leo"
-            nameTag="Leo"
-            tears={0.8}
-            position={on(PLACE.path, 0, 0.02, 2.2)}
-            rotationY={0}
-            animation="cower"
-            face="sad"
-            headPitch={0.22}
-            time={t}
-          />
-          <ServerChatBox
-            lines={[{ sender: "Leo", text: "sorry I am too slow", color: "#cfe8ff" }]}
-            typing={clamp01(t / 1.1)}
-            position={on(PLACE.path, 0, 2.48, 2.2)}
-            scale={0.86}
-          />
-        </>
-      ),
-    },
-    {
-      cue: "3.quit",
-      subjects: [{ key: "chat", center: [0, 0, 0], size: [2.1, 0.45, 0.1] }, playerSub("rex")],
-      ...cam.push({
-        on: on(PLACE.path, 0.25, 1.15, 2.4),
-        dist: 6.8,
-        to: 6.0,
-        yaw: -14,
-        pitch: 10,
-        fov: 46,
-      }),
-      zone: "path",
-      look: "overworld-night",
-      note: "Leo vanishes as yellow system text pops in announcing 'Leo left the game' while Rex turns away guilty.",
-      stage: (t, { p }) => {
-        const gone = t >= Math.max(0.35, wQuit);
-        const popScale = 0.84 + 0.16 * ease(p);
-        return (
-          <>
-            {!gone ? (
-              <LeoPlayer
-                position={on(PLACE.path, -0.45, 0.02, 2.4)}
-                rotationY={0}
-                animation="cower"
-                face="sad"
-                time={t}
-              />
-            ) : null}
-            <ServerPlayer
-              key="rex"
-              role="bully"
-              nameTag="Rex"
-              position={on(PLACE.path, 0.65, 0.02, 2.4)}
-              rotationY={-0.35 + ease(p) * 0.35}
-              animation="shrug"
-              face="sad"
-              headPitch={0.18}
-              time={t}
-            />
-            <group key="chat" position={on(PLACE.path, 0.1, 2.35, 2.4)} scale={popScale}>
-              <ServerChatBox
-                lines={[{ text: "Leo left the game", color: "#ffeb5c" }]}
-                scale={0.92}
-              />
-            </group>
-          </>
-        );
-      },
-    },
+    // 4.desk (2.50s -> split at 1.25s: Wide golden bedroom sweep -> Closer desk push!)
     {
       cue: "4.desk",
       subjects: [playerSub("leo")],
-      ...cam.crane({
-        on: on(PLACE.irl, 0.1, 0.95, -0.25),
-        dist: 5.8,
-        toDist: 5.0,
-        yaw: -26,
-        fromPitch: 18,
-        toPitch: 10,
-        fov: 45,
+      ...cam.sweep({
+        on: on(PLACE.irl, 0.15, 1.05, -0.25),
+        dist: 6.2,
+        distTo: 5.0,
+        fromYaw: 32,
+        toYaw: -18,
+        pitch: 12,
+        fov: 46,
       }),
       zone: "irl",
-      look: "lantern-night",
-      note: "Camera reveal into Leo's quiet 9:42 PM bedroom as he turns slightly beside his glowing monitor.",
+      look: "overworld-golden",
+      hud: { banner: { text: "BEHIND HIS MONITOR...", color: "#ffd84d" } },
+      note: "Bright golden-hour bedroom reveal: sweeping around Leo standing beside his glowing RGB gaming desk.",
       stage: (t, { p }) => (
-        <LeoPlayer
-          key="leo"
-          withCast
-          position={on(PLACE.irl, 0.18, 0, -0.22)}
-          rotationY={-0.25 + ease(p) * 0.28}
-          animation="talk"
-          face="sad"
-          headPitch={0.15}
-          time={t}
-        />
+        <LeoPlayer key="leo" withCast position={on(PLACE.irl, 0.15, 0, -0.25)} rotationY={-0.65 + ease(p) * 0.35} animation="ache" face="sad" time={t} />
+      ),
+    },
+    {
+      cue: "4.desk",
+      cut: 1.25,
+      subjects: [playerSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.irl, 0.15, 1.02, -0.25),
+        dist: 4.8,
+        distTo: 3.8,
+        fromYaw: -24,
+        toYaw: 22,
+        pitch: 8,
+        fov: 44,
+      }),
+      zone: "irl",
+      look: "overworld-golden",
+      hud: { clock: "REAL LIFE · 5:42 PM" },
+      note: "Reverse sweep across the sunlit bedroom framing both the SMP monitor and Leo.",
+      stage: (t, { p }) => (
+        <LeoPlayer key="leo" withCast position={on(PLACE.irl, 0.15, 0, -0.25)} rotationY={-0.35 + ease(p) * 0.4} animation="shrug" face="sad" time={t} />
+      ),
+    },
+
+    // 4.cast (2.27s -> split at 1.15s: Plaster cast reveal -> Close punch-in on sling!)
+    {
+      cue: "4.cast",
+      subjects: [playerSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.irl, 0.15, 0.98, -0.25),
+        dist: 4.4,
+        distTo: 3.5,
+        fromYaw: 28,
+        toYaw: -20,
+        pitch: 6,
+        fov: 42,
+      }),
+      zone: "irl",
+      look: "overworld-golden",
+      hud: { stamp: { text: "BROKEN RIGHT ARM!", color: "#ff3b30", at: 0.14 } },
+      note: "Emotional reveal of Leo's right arm wrapped inside a thick white plaster cast and blue medical sling!",
+      stage: (t, { p }) => (
+        <LeoPlayer key="leo" withCast position={on(PLACE.irl, 0.15, 0, -0.25)} rotationY={-0.15 + ease(p) * 0.35} animation="ache" face="sad" time={t} />
       ),
     },
     {
       cue: "4.cast",
+      cut: 1.15,
       subjects: [playerSub("leo")],
-      ...cam.front({
-        actor: on(PLACE.irl, 0.18, 0, -0.22),
-        facing: 0,
-        height: 0.92,
-        dist: 4.5,
-        to: 3.8,
-        side: 24,
-        pitch: 8,
-        fov: 43,
+      ...cam.sweep({
+        on: on(PLACE.irl, 0.15, 1.0, -0.25),
+        dist: 3.9,
+        distTo: 3.2,
+        fromYaw: -22,
+        toYaw: 18,
+        pitch: 5,
+        fov: 40,
       }),
       zone: "irl",
-      look: "lantern-night",
-      note: "Emotional close-up camera reveal: Leo's entire right forearm sits wrapped inside a thick white plaster cast and blue sling.",
+      look: "overworld-golden",
+      hud: { banner: { text: "PLAYING WITH ONE HAND!", color: "#52a8ff" } },
+      note: "Tight front sweep keeping Leo's cast and determined expression crisp in golden window light.",
       stage: (t, { p }) => (
-        <LeoPlayer
-          key="leo"
-          withCast
-          position={on(PLACE.irl, 0.18, 0, -0.22)}
-          rotationY={-0.1 + ease(p) * 0.2}
-          animation="shrug"
-          face={t >= wCast ? "sad" : "uneasy"}
-          headPitch={0.16}
-          time={t}
-        />
+        <LeoPlayer key="leo" withCast position={on(PLACE.irl, 0.15, 0, -0.25)} rotationY={0.15 - ease(p) * 0.3} animation="lookAround" face="worried" time={t} />
       ),
     },
-    {
-      cue: "4.one",
-      subjects: [playerSub("leo")],
-      ...cam.orbit({
-        on: on(PLACE.irl, -0.05, 0.92, -0.35),
-        dist: 5.4,
-        distTo: 4.7,
-        yaw: -28,
-        yawTo: -6,
-        pitch: 12,
-        fov: 45,
-      }),
-      zone: "irl",
-      look: "lantern-night",
-      note: "Front-side orbit showing Leo beside his desk working the entire game with one free left hand.",
-      stage: (t, { p }) => (
-        <LeoPlayer
-          key="leo"
-          withCast
-          position={on(PLACE.irl, 0.18, 0, -0.22)}
-          rotationY={-0.3 + ease(p) * 0.25}
-          animation="reach"
-          face="uneasy"
-          time={t}
-        />
-      ),
-    },
+
+    // 4.key (1.83s) — Left hand reaches out to press the glowing green 'W' key!
     {
       cue: "4.key",
       subjects: [playerSub("leo")],
-      ...cam.push({
-        on: on(PLACE.irl, -0.05, 0.9, -0.3),
-        dist: 5.0,
-        to: 4.3,
-        yaw: 24,
-        pitch: 13,
+      ...cam.sweep({
+        on: on(PLACE.irl, -0.15, 0.98, -0.38),
+        dist: 4.9,
+        distTo: 3.9,
+        fromYaw: 34,
+        toYaw: -18,
+        pitch: 12,
         fov: 44,
       }),
       zone: "irl",
-      look: "lantern-night",
-      note: "Leo leans toward the keyboard pressing his left fingers onto the glowing green W key.",
+      look: "overworld-golden",
+      hud: { banner: { text: "LEFT HAND → HOLD [W] TO WALK", color: "#4ce87a" } },
+      note: "52-degree sweep showing Leo reaching with his left hand to hold the glowing green W key on his keyboard.",
+      stage: (t, { p }) => (
+        <LeoPlayer key="leo" withCast position={on(PLACE.irl, 0.15, 0, -0.25)} rotationY={-0.85 + ease(p) * 0.25} animation="reach" face="neutral" time={t} />
+      ),
+    },
+
+    // 4.mouse (2.10s -> split at 1.05s: Left hand shifts to mouse -> Cross-cut to in-game 90° snap!)
+    {
+      cue: "4.mouse",
+      subjects: [playerSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.irl, -0.15, 0.98, -0.38),
+        dist: 4.9,
+        distTo: 3.9,
+        fromYaw: -24,
+        toYaw: 24,
+        pitch: 12,
+        fov: 44,
+      }),
+      zone: "irl",
+      look: "overworld-golden",
+      hud: { banner: { text: "RELEASE [W] → MOVE HAND TO MOUSE!", color: "#ffd84d" } },
+      note: "Leo shifts his single working hand off the keyboard over to his mouse just to turn.",
+      stage: (t, { p }) => (
+        <LeoPlayer key="leo" withCast position={on(PLACE.irl, 0.15, 0, -0.25)} rotationY={-0.55 - ease(p) * 0.35} animation="point" face="worried" time={t} />
+      ),
+    },
+    {
+      cue: "4.mouse",
+      cut: 1.05,
+      subjects: [playerSub("leo")],
+      ...cam.track({
+        from: on(PLACE.path, 0, 0, 1.5),
+        to: on(PLACE.path, 2.2, 0, 1.5),
+        sideDist: 5.4,
+        side: 1,
+        lead: 0.9,
+        height: 1.75,
+        fov: 45,
+      }),
+      zone: "path",
+      look: "overworld-day",
+      hud: { stamp: { text: "THAT'S WHY HE FROZE!", color: "#4ce87a", at: 0.08 } },
+      note: "Flash-cut back to the sunlit SMP road showing why Leo had to stop for 3 seconds at every corner!",
+      stage: (t, { p }) => {
+        const w = travel(on(PLACE.path, 0, 0, 1.5), on(PLACE.path, 2.2, 0, 1.5), p);
+        return (
+          <LeoPlayer key="leo" nameTag="Leo" position={w.position} rotationY={w.rotationY} animation="walk" animDistance={w.animDistance} face="smile" time={t} />
+        );
+      },
+    },
+
+    // 4.wish (1.80s) — Warm heartfelt bedroom tracking shot as Leo steps forward
+    {
+      cue: "4.wish",
+      subjects: [playerSub("leo")],
+      ...cam.track({
+        from: on(PLACE.irl, 0.15, 0, -0.25),
+        to: on(PLACE.irl, 0.45, 0, 0.75),
+        sideDist: 4.8,
+        side: 1,
+        lead: 0.8,
+        height: 1.7,
+        fov: 44,
+      }),
+      zone: "irl",
+      look: "overworld-golden",
+      hud: { banner: { text: "JUST WANTED TO PLAY WITH FRIENDS", color: "#ffd84d" } },
+      note: "Warm golden tracking shot as Leo walks slowly across his bright bedroom.",
+      stage: (t, { p }) => {
+        const w = travel(on(PLACE.irl, 0.15, 0, -0.25), on(PLACE.irl, 0.45, 0, 0.75), p);
+        return (
+          <LeoPlayer key="leo" withCast position={w.position} rotationY={w.rotationY} animation="walk" animDistance={w.animDistance} face="sad" time={t} />
+        );
+      },
+    },
+
+    // 5.cabin (2.43s -> split at 1.22s: Server Owner walks straight cabin hall -> High crane reveal!)
+    {
+      cue: "5.cabin",
+      subjects: [playerSub("owner")],
+      ...cam.track({
+        from: on(PLACE.cabin, 0, 0, -2.4),
+        to: on(PLACE.cabin, 0, 0, 1.2),
+        sideDist: 5.8,
+        side: 1,
+        lead: 0.9,
+        height: 1.9,
+        fov: 45,
+      }),
+      zone: "cabin",
+      look: "overworld-night",
+      hud: { clock: "THAT NIGHT · LEO'S CABIN" },
+      note: "Moonlit open-air cutaway tracking the Server Owner walking straight down Leo's 1-block-wide corridor.",
+      stage: (t, { p }) => {
+        const w = travel(on(PLACE.cabin, 0, 0, -2.4), on(PLACE.cabin, 0, 0, 1.2), p);
+        return (
+          <ServerPlayer key="owner" role="owner" nameTag="Owner" position={w.position} rotationY={w.rotationY} animation="walk" animDistance={w.animDistance} face="wow" time={t} />
+        );
+      },
+    },
+    {
+      cue: "5.cabin",
+      cut: 1.22,
+      subjects: [playerSub("owner")],
+      ...cam.streetOverview({
+        from: on(PLACE.cabin, -2.0, 0, 5.8),
+        to: on(PLACE.cabin, 2.0, 0, 4.8),
+        on: on(PLACE.cabin, 0, 1.0, -3.2),
+        onTo: on(PLACE.cabin, 0, 1.0, -1.0),
+        height: 4.4,
+        fov: 48,
+      }),
+      zone: "cabin",
+      look: "overworld-night",
+      hud: { banner: { text: "EVEN HIS HOUSE WAS ONE STRAIGHT LINE!", color: "#52a8ff" } },
+      note: "Overhead crane revealing Leo's entire cabin is built as one straight 1-block runner!",
+      stage: (t, { p }) => {
+        const w = travel(on(PLACE.cabin, 0, 0, -3.2), on(PLACE.cabin, 0, 0, -1.0), p);
+        return (
+          <ServerPlayer key="owner" role="owner" nameTag="Owner" position={w.position} rotationY={w.rotationY} animation="walk" animDistance={w.animDistance} face="wow" time={t} />
+        );
+      },
+    },
+
+    // 5.chest (2.57s -> split at 1.28s: Wooden chest opens -> Signed Book & Quill glows!)
+    {
+      cue: "5.chest",
+      subjects: [playerSub("owner")],
+      ...cam.sweep({
+        on: on(PLACE.cabin, -0.5, 1.02, -4.5),
+        dist: 5.8,
+        distTo: 4.7,
+        fromYaw: -24,
+        toYaw: 20,
+        pitch: 12,
+        fov: 45,
+      }),
+      zone: "cabin",
+      look: "overworld-night",
+      note: "Owner reaches beside the wooden chest at the end of the corridor as its lid swings open.",
       stage: (t, { p }) => (
         <>
-          <LeoPlayer
-            key="leo"
-            withCast
-            position={on(PLACE.irl, 0.16, 0, -0.22)}
-            rotationY={-0.35 + ease(p) * 0.2}
-            animation="reach"
-            face="brave"
-            headPitch={0.2}
-            time={t}
-          />
-          <Block
-            position={on(PLACE.irl, -1.55, 0.85, -0.52)}
-            size={[0.11, 0.04, 0.11]}
-            color="#42ff7b"
-            emissive="#42ff7b"
-            emissiveIntensity={1.5 + Math.sin(t * 8) * 0.4}
-          />
+          <ServerPlayer key="owner" role="owner" nameTag="Owner" position={on(PLACE.cabin, -0.5, 0, -4.5)} rotationY={0.8 - ease(p) * 0.35} animation="reach" face="wow" time={t} />
+          <OpeningChest position={on(PLACE.cabin, 0.35, 0, -4.9)} open={ease(clamp01(p * 1.8))} />
         </>
       ),
     },
     {
-      cue: "4.reach",
-      subjects: [playerSub("leo")],
-      ...cam.push({
-        on: on(PLACE.irl, 0.1, 0.92, -0.22),
-        dist: 5.0,
-        to: 4.3,
-        yaw: -24,
-        pitch: 12,
-        fov: 44,
-      }),
-      zone: "irl",
-      look: "lantern-night",
-      note: "Visual proof of the 3-second freeze: Leo lifts his left hand completely off the keyboard to switch.",
-      stage: (t) => {
-        const lift = ease(ramp(t, Math.max(0.05, wLet - 0.15), wLet + 0.5));
-        return (
-          <LeoPlayer
-            key="leo"
-            withCast
-            position={on(PLACE.irl, 0.16 + lift * 0.14, 0, -0.22)}
-            rotationY={-0.38 + lift * 0.25}
-            animation="reach"
-            face="uneasy"
-            headPitch={0.2}
-            time={t}
-          />
-        );
-      },
-    },
-    {
-      cue: "4.mouse",
-      subjects: [playerSub("leo")],
-      ...cam.orbit({
-        on: on(PLACE.irl, 0.15, 0.9, -0.22),
-        dist: 5.0,
-        distTo: 4.3,
-        yaw: 18,
-        yawTo: 36,
-        pitch: 12,
-        fov: 44,
-      }),
-      zone: "irl",
-      look: "lantern-night",
-      note: "Leo pivots that same left hand across the desk onto his mouse just to turn his camera.",
-      stage: (t) => {
-        const slide = ease(ramp(t, 0, Math.max(0.55, wMouse + 0.25)));
-        return (
-          <LeoPlayer
-            key="leo"
-            withCast
-            position={on(PLACE.irl, 0.18 + slide * 0.16, 0, -0.2)}
-            rotationY={-0.14 - slide * 0.22}
-            animation="reach"
-            face="uneasy"
-            headPitch={0.2}
-            time={t}
-          />
-        );
-      },
-    },
-    {
-      cue: "4.wish",
-      subjects: [playerSub("leo")],
-      ...cam.front({
-        actor: on(PLACE.irl, 0.22, 0, -0.2),
-        facing: 0.05,
-        height: 0.94,
-        dist: 4.6,
-        to: 3.9,
-        side: -24,
-        pitch: 7,
-        fov: 43,
-      }),
-      zone: "irl",
-      look: "lantern-night",
-      note: "Held beat emotional close-up on Leo glancing wistfully toward the glowing SMP monitor wishing he could keep up.",
-      stage: (t, { p }) => (
-        <LeoPlayer
-          key="leo"
-          withCast
-          tears={0.45}
-          position={on(PLACE.irl, 0.22, 0, -0.2)}
-          rotationY={0.02 + ease(p) * 0.18}
-          animation="talk"
-          face="sad"
-          headYaw={-0.2 + Math.sin(t * 2.5) * 0.08}
-          time={t}
-        />
-      ),
-    },
-    {
-      cue: "5.cabin",
-      subjects: [playerSub("owner")],
-      ...cam.truck({
-        on: on(PLACE.cabin, 0, 0.98, -3.8),
-        by: [0, 0, 2.0],
-        dist: 6.2,
-        yaw: -14,
-        pitch: 13,
-        fov: 46,
-      }),
-      zone: "cabin",
-      look: "lantern-night",
-      note: "Front-3/4 tracking shot as the crowned Server Owner walks down Leo's torch-lit straight oak cabin.",
-      stage: (t, { p }) => {
-        const w = ease(p) * 2.0;
-        return (
-          <ServerPlayer
-            key="owner"
-            role="owner"
-            nameTag="Owner"
-            crown
-            torch
-            position={on(PLACE.cabin, 0, 0.06, -3.8 + w)}
-            rotationY={0}
-            animation="walk"
-            animDistance={w}
-            face="uneasy"
-            time={t}
-          />
-        );
-      },
-    },
-    {
-      cue: "5.hall",
-      subjects: [playerSub("owner")],
-      ...cam.crane({
-        on: on(PLACE.cabin, 0, 1.0, -2.6),
-        dist: 6.6,
-        toDist: 5.8,
-        yaw: 16,
-        fromPitch: 24,
-        toPitch: 13,
-        fov: 46,
-      }),
-      zone: "cabin",
-      look: "lantern-night",
-      note: "Camera reveal down the straight oak corridor as the Owner turns taking in every narrow straight hall.",
-      stage: (t, { p }) => (
-        <ServerPlayer
-          key="owner"
-          role="owner"
-          nameTag="Owner"
-          crown
-          position={on(PLACE.cabin, 0, 0.06, -2.6)}
-          rotationY={-0.25 + ease(p) * 0.5}
-          animation="lookAround"
-          face="wow"
-          time={t}
-        />
-      ),
-    },
-    {
       cue: "5.chest",
-      subjects: [{ key: "chest", center: [0, 0.45, 0], size: [0.9, 0.85, 0.9] }, playerSub("owner")],
-      ...cam.push({
-        on: on(PLACE.cabin, -0.2, 0.85, -5.5),
-        dist: 6.4,
-        to: 5.6,
-        yaw: 16,
-        pitch: 13,
+      cut: 1.28,
+      subjects: [playerSub("owner")],
+      ...cam.sweep({
+        on: on(PLACE.cabin, -0.45, 1.05, -4.5),
+        dist: 5.4,
+        distTo: 4.4,
+        fromYaw: 24,
+        toYaw: -18,
+        pitch: 10,
+        fov: 45,
+      }),
+      zone: "cabin",
+      look: "overworld-night",
+      hud: { banner: { text: "1 SIGNED BOOK & QUILL", color: "#ffd84d" } },
+      note: "Glowing WritableBook rises above the open chest as the Owner picks it up.",
+      stage: (t, { p }) => (
+        <>
+          <ServerPlayer key="owner" role="owner" nameTag="Owner" position={on(PLACE.cabin, -0.45, 0, -4.5)} rotationY={0.4 + ease(p) * 0.3} animation="point" face="wow" time={t} />
+          <OpeningChest position={on(PLACE.cabin, 0.35, 0, -4.9)} open={1} />
+          <WritableBook position={on(PLACE.cabin, 0.35, 0.95 + ease(p) * 0.25, -4.9)} scale={1.15} />
+        </>
+      ),
+    },
+
+    // 5.read (2.53s -> split at 1.26s: Owner turns page in silence -> Emotional push onto shocked face!)
+    {
+      cue: "5.read",
+      subjects: [playerSub("owner")],
+      ...cam.sweep({
+        on: on(PLACE.cabin, 0, 1.05, -3.8),
+        dist: 4.8,
+        distTo: 3.8,
+        fromYaw: -26,
+        toYaw: 20,
+        pitch: 8,
+        fov: 44,
+      }),
+      zone: "cabin",
+      look: "overworld-night",
+      note: "Complete musical silence: Owner opens Leo's signed book in the lantern light.",
+      stage: (t, { p }) => (
+        <>
+          <ServerPlayer key="owner" role="owner" nameTag="Owner" position={on(PLACE.cabin, 0, 0, -3.8)} rotationY={-0.2 + ease(p) * 0.4} animation="hold" face="wow" time={t} />
+          <WritableBook position={on(PLACE.cabin, 0, 1.15, -3.25)} scale={1.1} />
+        </>
+      ),
+    },
+    {
+      cue: "5.read",
+      cut: 1.26,
+      subjects: [playerSub("owner")],
+      ...cam.sweep({
+        on: on(PLACE.cabin, 0, 0.96, -3.8),
+        dist: 4.6,
+        distTo: 3.8,
+        fromYaw: 22,
+        toYaw: -18,
+        pitch: 7,
+        fov: 44,
+      }),
+      zone: "cabin",
+      look: "overworld-night",
+      hud: { stamp: { text: "COMPLETELY FROZE.", color: "#ffd84d", at: 0.12 } },
+      note: "Tight emotional sweep onto the Server Owner's stunned eyes.",
+      stage: (t, { p }) => (
+        <ServerPlayer key="owner" role="owner" nameTag="Owner" badge="!" badgePopStart={0.05} position={on(PLACE.cabin, 0, 0, -3.8)} rotationY={0.15 - ease(p) * 0.3} animation="ache" face="sad" time={t} />
+      ),
+    },
+
+    // 5.note (2.20s) — 3D OpenBookPage + crisp HUD quote of Leo's handwritten note!
+    {
+      cue: "5.note",
+      subjects: [propSub("book", [1.1, 1.3, 0.3], 1.15), playerSub("owner")],
+      ...cam.sweep({
+        on: on(PLACE.cabin, 0, 1.08, -3.4),
+        dist: 7.8,
+        distTo: 6.6,
+        fromYaw: -20,
+        toYaw: 18,
+        pitch: 9,
         fov: 46,
       }),
       zone: "cabin",
-      look: "lantern-night",
-      note: "At the end of the straight hall, the Owner opens a wooden chest revealing a single glowing Book & Quill.",
-      stage: (t) => {
-        const open = ease(ramp(t, 0.1, Math.max(0.65, wBook + 0.25)));
+      look: "overworld-night",
+      hud: { banner: { text: "\"ONE ARM IN A CAST. MUST STOP TO TURN.\"", color: "#ffd84d" } },
+      note: "Sweeping reveal of Leo's signed book page beside the emotional Server Owner.",
+      stage: (t, { p }) => (
+        <>
+          <group key="book" position={on(PLACE.cabin, 0.45, 0, -3.3)} rotation={[0, -0.25 + ease(p) * 0.25, 0]}>
+            <OpenBookPage
+              position={[0, 1.15, 0]}
+              header="Leo's Note"
+              lines={["Right arm in cast.", "Must stop to turn.", "Sorry I'm slow."]}
+              scale={0.82}
+            />
+          </group>
+          <ServerPlayer key="owner" role="owner" nameTag="Owner" position={on(PLACE.cabin, -0.65, 0, -3.5)} rotationY={0.25 + ease(p) * 0.25} animation="point" face="sad" time={t} />
+        </>
+      ),
+    },
+
+    // 5.ping (2.23s) — Owner sprints onto golden plaza & fires a GOLD SERVER ALERT!
+    {
+      cue: "5.ping",
+      subjects: [playerSub("owner")],
+      ...cam.track({
+        from: on(PLACE.rails, -1.8, 0, 1.5),
+        to: on(PLACE.rails, 1.2, 0, 1.5),
+        sideDist: 5.8,
+        side: 1,
+        lead: 0.9,
+        height: 1.85,
+        fov: 45,
+      }),
+      zone: "rails",
+      look: "overworld-golden",
+      hud: {
+        banner: { text: "@EVERYONE · EMERGENCY SERVER PING!", color: "#ffd84d" },
+        chat: [{ sender: "Owner", text: "[ALERT] Bring ALL your GOLD to Leo's cabin NOW!", color: "#ffd84d" }],
+      },
+      note: "High-energy tracking shot as the Server Owner sprints out raising a golden server-wide alert!",
+      stage: (t, { p }) => {
+        const w = travel(on(PLACE.rails, -1.8, 0, 1.5), on(PLACE.rails, 1.2, 0, 1.5), p);
+        return (
+          <ServerPlayer key="owner" role="owner" nameTag="Owner" badge="!" position={w.position} rotationY={w.rotationY} animation="run" animDistance={w.animDistance} face="angry" time={t} />
+        );
+      },
+    },
+
+    // 5.rally (2.67s -> split at 1.34s: Players sprint in -> Checklist of the overnight plan!)
+    {
+      cue: "5.rally",
+      subjects: [playerSub("owner"), playerSub("kai")],
+      ...cam.streetOverview({
+        from: on(PLACE.rails, -2.0, 0, 9.2),
+        to: on(PLACE.rails, 2.0, 0, 8.2),
+        on: on(PLACE.rails, 0, 1.0, 1.8),
+        height: 4.4,
+        fov: 48,
+      }),
+      zone: "rails",
+      look: "overworld-golden",
+      hud: {
+        counter: { from: 1, to: 20, suffix: " PLAYERS ONLINE!", label: "GOLD RALLY", color: "#ffd84d", dur: 1.1 },
+      },
+      note: "Sweeping crane as SMP players sprint into spawn carrying gleaming gold blocks!",
+      stage: (t, { p }) => {
+        const a = travel(on(PLACE.rails, -0.78, 0, 0.8), on(PLACE.rails, -0.78, 0, 2.0), p);
+        const b = travel(on(PLACE.rails, 0.78, 0, 0.8), on(PLACE.rails, 0.78, 0, 2.0), p);
         return (
           <>
-            <OpeningChest
-              key="chest"
-              position={on(PLACE.cabin, 0.25, 0.06, -5.75)}
-              open={open}
-              contents="book"
-            />
-            <ServerPlayer
-              key="owner"
-              role="owner"
-              nameTag="Owner"
-              crown
-              position={on(PLACE.cabin, -0.68, 0.06, -5.35)}
-              rotationY={0.5}
-              animation="reach"
-              face="wow"
+            <ServerPlayer key="owner" role="owner" nameTag="Owner" position={a.position} rotationY={a.rotationY} animation="run" animDistance={a.animDistance} face="grin" time={t} />
+            <ServerPlayer key="kai" role="friendA" nameTag="Kai" position={b.position} rotationY={b.rotationY} animation="run" animDistance={b.animDistance} face="grin" time={t} />
+            <ServerCrowd
+              members={[
+                { role: "friendB", position: on(PLACE.rails, -2.2, 0, 3.6), rotationY: Math.PI, animation: "cheer" },
+                { role: "friendC", position: on(PLACE.rails, -0.8, 0, 3.8), rotationY: Math.PI, animation: "cheer" },
+                { role: "friendA", position: on(PLACE.rails, 0.8, 0, 3.8), rotationY: Math.PI, animation: "cheer" },
+                { role: "mom", position: on(PLACE.rails, 2.2, 0, 3.6), rotationY: Math.PI, animation: "cheer" },
+              ]}
               time={t}
             />
+            <Block position={on(PLACE.rails, 0, 0.32, 1.0)} size={[0.62, 0.62, 0.62]} color="#ffd43b" emissive="#ffb81c" emissiveIntensity={0.45} />
           </>
         );
       },
     },
     {
-      cue: "5.read",
+      cue: "5.rally",
+      cut: 1.34,
       subjects: [playerSub("owner")],
-      ...cam.front({
-        actor: on(PLACE.cabin, 0, 0.06, -4.6),
-        facing: 0,
-        height: 0.95,
-        dist: 4.5,
-        to: 3.8,
-        side: -16,
-        pitch: 7,
-        fov: 43,
+      ...cam.sweep({
+        on: on(PLACE.rails, -0.6, 1.05, 1.4),
+        dist: 4.9,
+        distTo: 3.9,
+        fromYaw: -28,
+        toYaw: 20,
+        pitch: 9,
+        fov: 44,
       }),
-      zone: "cabin",
-      look: "lantern-night",
-      note: "Held beat in complete musical silence: close push on the Server Owner freezing as he reads Leo's signed page.",
+      zone: "rails",
+      look: "overworld-golden",
+      hud: {
+        checklist: {
+          title: "OPERATION: LEO",
+          rows: [
+            { text: "Smelt 500 Gold Rails", done: true },
+            { text: "Curve every corner", done: true },
+            { text: "Zero mouse needed!", done: true },
+          ],
+        },
+      },
+      note: "Crisp Minecraft HUD checklist stamps in as the Owner rallies the whole server.",
       stage: (t, { p }) => (
-        <ServerPlayer
-          key="owner"
-          role="owner"
-          nameTag="Owner"
-          crown
-          badge="!"
-          badgePopStart={Math.max(0.15, wOpened)}
-          position={on(PLACE.cabin, 0, 0.06, -4.6)}
-          rotationY={-0.1 + ease(p) * 0.2}
-          animation="hold"
-          face="sad"
-          headPitch={0.18}
-          time={t}
-        />
+        <ServerPlayer key="owner" role="owner" nameTag="Owner" position={on(PLACE.rails, -0.6, 0, 1.4)} rotationY={-0.15 + ease(p) * 0.4} animation="cheer" face="grin" time={t} />
       ),
     },
   ],

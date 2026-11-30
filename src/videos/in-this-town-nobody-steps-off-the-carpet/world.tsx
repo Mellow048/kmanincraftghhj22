@@ -36,17 +36,17 @@ export const World: React.FC = () => {
     <group>
       {/* ---- ZONE 1: Sunlit Village Square + Crimson Wool Carpet Runners + Open Well + Snow Trough ---- */}
       <Zone name="square">
-        {/* Grass recessed strictly below y=0 (top at -0.05) */}
-        <Vox kind="grass" position={on(PLACE.square, 0, -0.3, 0)} size={[68, 0.5, 68]} />
-        {/* Cobblestone plaza flush at y=0 (z: -12..+14, x: -9.5..+9.5) */}
-        <Vox kind="cobble" position={on(PLACE.square, 0, -0.025, 1)} size={[19, 0.05, 26]} />
-        {/* Raised Crimson & Gold Wool Carpet Path strictly above cobble (y: 0.005..0.055) */}
-        <Block position={on(PLACE.square, 0, 0.03, 4.2)} size={[2.2, 0.05, 15.6]} color="#c92a2a" />
-        <Block position={on(PLACE.square, -1.16, 0.032, 4.2)} size={[0.14, 0.052, 15.6]} color="#f0c238" />
-        <Block position={on(PLACE.square, 1.16, 0.032, 4.2)} size={[0.14, 0.052, 15.6]} color="#f0c238" />
+        {/* Grass recessed below cobble (top at -0.10) */}
+        <Vox kind="grass" position={on(PLACE.square, 0, -0.35, 0)} size={[68, 0.5, 68]} />
+        {/* Cobblestone plaza recessed at -0.04 so wool carpet sits visibly raised above stone while top <= 0! */}
+        <Vox kind="cobble" position={on(PLACE.square, 0, -0.065, 1)} size={[19, 0.05, 26]} />
+        {/* Raised Crimson & Gold Wool Carpet Path (top at -0.005 <= 0 so actors at y = 0 NEVER intersect!) */}
+        <Block position={on(PLACE.square, 0, -0.02, 4.2)} size={[2.2, 0.03, 15.6]} color="#c92a2a" />
+        <Block position={on(PLACE.square, -1.16, -0.018, 4.2)} size={[0.14, 0.032, 15.6]} color="#f0c238" />
+        <Block position={on(PLACE.square, 1.16, -0.018, 4.2)} size={[0.14, 0.032, 15.6]} color="#f0c238" />
         {/* Crosswise wool stepping pads across the square */}
         {[-3.4, -1.8, 1.8, 3.4, 5.0].map((wx, idx) => (
-          <Block key={idx} position={on(PLACE.square, wx, 0.03, 1.8)} size={[1.15, 0.05, 1.15]} color="#c92a2a" />
+          <Block key={idx} position={on(PLACE.square, wx, -0.02, 1.8)} size={[1.15, 0.03, 1.15]} color="#c92a2a" />
         ))}
 
         {/* Open-rim Village Well at [0, 0, -4.6] so Sculk tendrils & Warden emerge cleanly */}
@@ -85,10 +85,10 @@ export const World: React.FC = () => {
 
       {/* ---- ZONE 2: Sunny Schoolyard & Wool-Sock Chicken Lawn ---- */}
       <Zone name="school">
-        <Vox kind="grass" position={on(PLACE.school, 0, -0.3, 0)} size={[62, 0.5, 62]} />
-        <Vox kind="path" position={on(PLACE.school, 0, -0.025, 2)} size={[14, 0.05, 18]} />
-        {/* Red wool carpet runner into schoolhouse */}
-        <Block position={on(PLACE.school, 0, 0.03, 1.5)} size={[2.2, 0.05, 14]} color="#c92a2a" />
+        <Vox kind="grass" position={on(PLACE.school, 0, -0.35, 0)} size={[62, 0.5, 62]} />
+        <Vox kind="path" position={on(PLACE.school, 0, -0.065, 2)} size={[14, 0.05, 18]} />
+        {/* Red wool carpet runner into schoolhouse (top <= 0) */}
+        <Block position={on(PLACE.school, 0, -0.02, 1.5)} size={[2.2, 0.03, 14]} color="#c92a2a" />
         <Hut at={on(PLACE.school, 0, 0, -9.8)} w={8.6} d={5.8} h={4.6} wall="planks" tint="#d2a368" roof="#8f2922" />
         <SolidBox name="school-building" position={on(PLACE.school, 0, 2.3, -9.8)} size={[8.6, 4.6, 5.8]} />
         <Fence from={on(PLACE.school, -10.5, 0, -4)} to={on(PLACE.school, -10.5, 0, 6)} />
@@ -105,10 +105,10 @@ export const World: React.FC = () => {
 
       {/* ---- ZONE 3: Village Gate & Cobblestone Hillside Road ---- */}
       <Zone name="hill">
-        <Vox kind="grass" position={on(PLACE.hill, 0, -0.3, 0)} size={[68, 0.5, 68]} />
-        <Vox kind="cobble" position={on(PLACE.hill, 0, -0.025, 0)} size={[6.4, 0.05, 32]} />
-        {/* Red wool carpet stopping abruptly at the village gate */}
-        <Block position={on(PLACE.hill, 0, 0.03, 7.5)} size={[2.2, 0.05, 9]} color="#c92a2a" />
+        <Vox kind="grass" position={on(PLACE.hill, 0, -0.35, 0)} size={[68, 0.5, 68]} />
+        <Vox kind="cobble" position={on(PLACE.hill, 0, -0.065, 0)} size={[6.4, 0.05, 32]} />
+        {/* Red wool carpet stopping abruptly at the village gate (top <= 0) */}
+        <Block position={on(PLACE.hill, 0, -0.02, 7.5)} size={[2.2, 0.03, 9]} color="#c92a2a" />
         {/* Stone gate pillars wide apart at x = ±4.8 */}
         <Vox kind="stoneBrick" position={on(PLACE.hill, -4.8, 1.8, 2.5)} size={[1.1, 3.6, 1.1]} />
         <SolidBox name="gate-pillar-L" position={on(PLACE.hill, -4.8, 1.8, 2.5)} size={[1.1, 3.6, 1.1]} blocksCamera={false} />

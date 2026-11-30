@@ -15,10 +15,10 @@ export const film = defineFilm({
   audio: { src: "audio/the-prisoners-dilemma-explained-using-minecraft/mix.mp3" },
   captions: {
     words: timing.words,
-    y: 0.7,
+    y: 0.72,
     motion: "on-beat",
-    highlightWords: ["GREEN", "FREE", "ZERO", "EMERALDS", "TRUST", "FORGIVE", "SMARTEST"],
-    dangerWords: ["BETRAY", "RED", "SNITCHES", "TEN", "FIVE", "TRAP", "DILEMMA", "WAR"],
+    highlightWords: ["FIFTY", "HUNDRED", "EMERALDS", "GREEN", "FREE", "FORGIVE", "TRUST", "TIT"],
+    dangerWords: ["SLAM", "RED", "CAGES", "BUSTED", "MUTED", "TEN", "FIVE", "TRAP", "DILEMMA", "BETRAY", "ZERO"],
   },
   World,
   scenes: [scene1, scene2, scene3],

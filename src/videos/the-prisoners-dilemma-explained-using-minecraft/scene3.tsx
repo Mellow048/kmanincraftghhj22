@@ -1,741 +1,521 @@
 import {
-  Block,
-  Bubble,
-  CellLeverPair,
-  CoinStack,
-  EliteLead,
+  BoothConsole,
+  CoinPile,
+  EmeraldFountain,
+  ExplainerCrowd,
   Felint,
   FloatingNumber,
-  Official,
+  LOOP_CLOSE_CAM,
   PLACE,
   PartnerLeo,
   PriceTag,
-  StoneBillboard,
   VoxelCannon,
   actorSub,
   cam,
-  climaxCellStage,
+  clamp01,
   ease,
+  loopPlazaStage,
   on,
   pop,
-  ramp,
   storyScene,
   timing,
-  wordAt,
+  travel,
 } from "./kit";
-
-const wZero = wordAt("6.shops", "zero");
 
 export const scene3 = storyScene(timing, {
   id: "scene3",
-  title: "Real-World Price Wars, Tit-for-Tat & Seamless Loop",
+  title: "Bread Wars, Cannon Standoffs, Tit-for-Tat & Seamless Loop",
   shots: [
+    // 6.bread (3.07s -> split at 1.55s: Rival ShopStand price war -> Both broke at 0!)
     {
-      cue: "6.real",
+      cue: "6.bread",
       subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.truck({
-        on: on(PLACE.shops, 0, 0.98, -0.2),
-        by: [0, 0, 1.4],
-        dist: 7.4,
-        yaw: -18,
+      ...cam.sweep({
+        on: on(PLACE.shops, 0, 1.08, -0.1),
+        dist: 8.4,
+        distTo: 7.0,
+        fromYaw: -24,
+        toYaw: 20,
         pitch: 11,
         fov: 46,
       }),
       zone: "shops",
       look: "overworld-day",
-      note: "Bright market street reveal: Felint and Leo walk out in front of their rival bread ShopStands.",
-      stage: (t, { p }) => {
-        const w = ease(p) * 1.4;
-        return (
-          <>
-            <Felint
-              key="felint"
-              position={on(PLACE.shops, -0.72, 0.02, -0.3 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="brave"
-              time={t}
-            />
-            <PartnerLeo
-              key="leo"
-              position={on(PLACE.shops, 0.72, 0.02, -0.3 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="brave"
-              time={t}
-            />
-          </>
-        );
-      },
-    },
-    {
-      cue: "6.shops",
-      subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.push({
-        on: on(PLACE.shops, 0, 1.0, 0.4),
-        dist: 7.2,
-        to: 6.4,
-        yaw: 18,
-        pitch: 10,
-        fov: 46,
-      }),
-      zone: "shops",
-      look: "overworld-day",
-      note: "Sub-shot A: Rival bread shopkeepers aggressively undercut prices from 5 down toward 1.",
+      hud: { banner: { text: "REAL LIFE: PRICE WARS", color: "#ffd84d" } },
+      note: "Sunlit market street: Felint and Leo undercut bread prices in front of their FELINT BREAD & LEO BREAD stalls.",
       stage: (t, { p }) => (
         <>
-          <Felint
-            key="felint"
-            position={on(PLACE.shops, -0.75, 0.02, 0.4)}
-            rotationY={0.25 - ease(p) * 0.2}
-            animation="push"
-            face="angry"
-            time={t}
-          />
-          <PartnerLeo
-            key="leo"
-            position={on(PLACE.shops, 0.75, 0.02, 0.4)}
-            rotationY={-0.25 + ease(p) * 0.2}
-            animation="push"
-            face="angry"
-            time={t}
-          />
-          <PriceTag text="2" position={on(PLACE.shops, -0.75, 2.45, 0.4)} swing={Math.sin(t * 6) * 0.15} color="#ffd84d" />
-          <PriceTag text="1" position={on(PLACE.shops, 0.75, 2.45, 0.4)} swing={-Math.sin(t * 6) * 0.15} color="#ffd84d" />
-        </>
-      ),
-    },
-    {
-      cue: "6.shops",
-      cut: 1.15,
-      subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.orbit({
-        on: on(PLACE.shops, 0, 1.0, 0.4),
-        dist: 7.0,
-        distTo: 6.2,
-        yaw: -22,
-        yawTo: -6,
-        pitch: 10,
-        fov: 46,
-      }),
-      zone: "shops",
-      look: "overworld-day",
-      note: "Sub-shot B: Both bread prices hit red '0 PROFIT!' leaving both stalls broke.",
-      stage: (t, { p }) => {
-        const hitZero = t >= Math.max(0.05, wZero - 1.15);
-        return (
-          <>
-            <Felint
-              key="felint"
-              position={on(PLACE.shops, -0.75, 0.02, 0.4)}
-              rotationY={0.2 - ease(p) * 0.22}
-              animation="shrug"
-              face="sad"
-              time={t}
-            />
-            <PartnerLeo
-              key="leo"
-              position={on(PLACE.shops, 0.75, 0.02, 0.4)}
-              rotationY={-0.2 + ease(p) * 0.22}
-              animation="shrug"
-              face="sad"
-              time={t}
-            />
-            <FloatingNumber
-              text={hitZero ? "0!" : "1"}
-              color="#ff453a"
-              position={on(PLACE.shops, -0.75, 2.25, 0.4)}
-              height={0.55}
-            />
-            <FloatingNumber
-              text={hitZero ? "0!" : "1"}
-              color="#ff453a"
-              position={on(PLACE.shops, 0.75, 2.25, 0.4)}
-              height={0.55}
-            />
-          </>
-        );
-      },
-    },
-    {
-      cue: "6.castles",
-      subjects: [actorSub("kingA"), actorSub("kingB"), { key: "canA", center: [0, 0.45, 0], size: [0.9, 0.85, 1.4] }],
-      ...cam.crane({
-        on: on(PLACE.kingdoms, 0, 0.98, 1.2),
-        dist: 7.8,
-        toDist: 6.9,
-        yaw: 16,
-        fromPitch: 20,
-        toPitch: 11,
-        fov: 46,
-      }),
-      zone: "kingdoms",
-      look: "overworld-golden",
-      note: "In front of the CastleKeep, two rival generals march forward beside heavy iron siege cannons.",
-      stage: (t, { p }) => {
-        const w = ease(p) * 0.85;
-        return (
-          <>
-            <EliteLead
-              key="kingA"
-              variant="general"
-              crown
-              position={on(PLACE.kingdoms, -0.92, 0.02, 0.65 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="angry"
-              time={t}
-            />
-            <VoxelCannon key="canA" position={on(PLACE.kingdoms, 0, 0.02, 1.35)} rotationY={0.15} />
-            <Official
-              key="kingB"
-              position={on(PLACE.kingdoms, 0.92, 0.02, 0.65 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="angry"
-              time={t}
-            />
-          </>
-        );
-      },
-    },
-    {
-      cue: "6.fear",
-      subjects: [actorSub("kingA"), actorSub("kingB")],
-      ...cam.push({
-        on: on(PLACE.kingdoms, 0, 1.0, 1.4),
-        dist: 7.0,
-        to: 6.2,
-        yaw: -20,
-        pitch: 10,
-        fov: 46,
-      }),
-      zone: "kingdoms",
-      look: "overworld-golden",
-      note: "Sub-shot A: Both commanders stare nervously across the cannons afraid to disarm first.",
-      stage: (t, { p }) => (
-        <>
-          <EliteLead
-            key="kingA"
-            variant="general"
-            crown
-            position={on(PLACE.kingdoms, -0.78, 0.02, 1.4)}
-            rotationY={0.35 - ease(p) * 0.2}
-            animation="guard"
-            face="uneasy"
-            time={t}
-          />
-          <Official
-            key="kingB"
-            position={on(PLACE.kingdoms, 0.78, 0.02, 1.4)}
-            rotationY={-0.35 + ease(p) * 0.2}
-            animation="guard"
-            face="uneasy"
+          <Felint key="felint" position={on(PLACE.shops, -0.85, 0, -0.1)} rotationY={0.15 + ease(p) * 0.35} animation="point" face="angry" time={t} />
+          <PartnerLeo key="leo" position={on(PLACE.shops, 0.85, 0, -0.1)} rotationY={-0.15 - ease(p) * 0.35} animation="point" face="angry" time={t} />
+          <PriceTag text="2 EM!" color="#ffd84d" position={on(PLACE.shops, -0.85, 2.28, -0.1)} scale={0.75} />
+          <PriceTag text="1 EM!" color="#ff5548" position={on(PLACE.shops, 0.85, 2.28, -0.1)} scale={0.75 * pop(t, 0.2)} />
+          <ExplainerCrowd
+            positions={[
+              on(PLACE.shops, -2.0, 0, 3.2),
+              on(PLACE.shops, -0.7, 0, 3.4),
+              on(PLACE.shops, 0.7, 0, 3.4),
+              on(PLACE.shops, 2.0, 0, 3.2),
+            ]}
+            rotationY={Math.PI}
+            animation="cheer"
             time={t}
           />
         </>
       ),
     },
     {
-      cue: "6.fear",
-      cut: 1.12,
-      subjects: [actorSub("kingA")],
-      ...cam.front({
-        actor: on(PLACE.kingdoms, -0.78, 0.02, 1.4),
-        facing: 0.2,
-        height: 0.98,
-        dist: 4.6,
-        to: 3.9,
-        side: 22,
-        pitch: 8,
-        fov: 44,
+      cue: "6.bread",
+      cut: 1.55,
+      subjects: [actorSub("felint"), actorSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.shops, 0, 1.05, 0.2),
+        dist: 8.2,
+        distTo: 6.9,
+        fromYaw: 24,
+        toYaw: -18,
+        pitch: 9,
+        fov: 46,
       }),
-      zone: "kingdoms",
-      look: "overworld-golden",
-      note: "Sub-shot B: Tight push on the sweating general refusing to drop his guard first.",
+      zone: "shops",
+      look: "overworld-day",
+      hud: { stamp: { text: "PROFIT: 0 EMERALDS!", color: "#ff3b30", at: 0.1 } },
+      note: "Reverse sweep as both rival bakers slump broke with zero emerald profit.",
       stage: (t, { p }) => (
-        <EliteLead
-          key="kingA"
-          variant="general"
-          crown
-          position={on(PLACE.kingdoms, -0.78, 0.02, 1.4)}
-          rotationY={0.1 + ease(p) * 0.2}
-          animation="scared"
-          face="uneasy"
-          time={t}
-        />
+        <>
+          <Felint key="felint" position={on(PLACE.shops, -0.82, 0, 0.2)} rotationY={-0.1 + ease(p) * 0.35} animation="ache" face="sad" time={t} />
+          <PartnerLeo key="leo" position={on(PLACE.shops, 0.82, 0, 0.2)} rotationY={0.1 - ease(p) * 0.35} animation="ache" face="sad" time={t} />
+          <FloatingNumber text="0" color="#ff5548" position={on(PLACE.shops, 0, 1.9, 0.2)} height={0.62} />
+        </>
       ),
     },
+
+    // 6.cannons (2.73s -> split at 1.38s: Aerial river standoff -> Close cannon roll!)
     {
-      cue: "7.fix",
+      cue: "6.cannons",
       subjects: [actorSub("felint")],
-      ...cam.front({
-        actor: on(PLACE.vault, 0, 0.02, 1.4),
-        facing: 0,
-        height: 0.95,
-        dist: 4.7,
-        to: 4.0,
-        side: -20,
+      ...cam.streetOverview({
+        from: on(PLACE.kingdoms, -1.8, 0, 8.0),
+        to: on(PLACE.kingdoms, 1.8, 0, 6.4),
+        on: on(PLACE.kingdoms, -2.6, 1.05, 0.4),
+        onTo: on(PLACE.kingdoms, -2.6, 1.05, 1.4),
+        height: 4.4,
+        fov: 48,
+      }),
+      zone: "kingdoms",
+      look: "overworld-golden",
+      hud: { banner: { text: "KINGDOM ARMS RACES", color: "#ff5548" } },
+      note: "Dramatic golden-hour crane across the river gorge between Red Kingdom and Blue Kingdom with CastleKeep behind!",
+      stage: (t, { p }) => {
+        const push = ease(p) * 0.55;
+        const w = travel(on(PLACE.kingdoms, -2.6, 0, 0.2), on(PLACE.kingdoms, -2.6, 0, 1.6), p);
+        return (
+          <>
+            <Felint key="felint" position={w.position} rotationY={w.rotationY} animation="walk" animDistance={w.animDistance} face="angry" time={t} />
+            <PartnerLeo position={on(PLACE.kingdoms, 2.8, 0, 0.8)} rotationY={-Math.PI / 2} animation="point" face="angry" time={t} />
+            <VoxelCannon position={on(PLACE.kingdoms, -3.5 + push, 0.02, -0.5)} rotationY={Math.PI / 2} />
+            <VoxelCannon position={on(PLACE.kingdoms, 3.5 - push, 0.02, -0.5)} rotationY={-Math.PI / 2} />
+          </>
+        );
+      },
+    },
+    {
+      cue: "6.cannons",
+      cut: 1.38,
+      subjects: [actorSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.kingdoms, 3.0, 1.05, 0.6),
+        dist: 5.2,
+        distTo: 4.1,
+        fromYaw: -34,
+        toYaw: 18,
+        pitch: 10,
+        fov: 44,
+      }),
+      zone: "kingdoms",
+      look: "overworld-golden",
+      hud: { banner: { text: "AFRAID TO DISARM FIRST!", color: "#ffd84d" } },
+      note: "Opposite tight parallax sweep on Blue Kingdom's siege cannon battery burning through gold.",
+      stage: (t, { p }) => (
+        <>
+          <PartnerLeo key="leo" position={on(PLACE.kingdoms, 3.0, 0, 0.8)} rotationY={-1.1 + ease(p) * 0.35} animation="cower" face="worried" time={t} />
+          <VoxelCannon position={on(PLACE.kingdoms, 3.0, 0.02, -0.5)} rotationY={-Math.PI / 2} recoil={Math.sin(t * 8) * 0.08} />
+        </>
+      ),
+    },
+
+    // 7.how (1.87s) — Pattern-interrupt cut to bright sunlit Bridge as Felint walks forward!
+    {
+      cue: "7.how",
+      subjects: [actorSub("felint")],
+      ...cam.track({
+        from: on(PLACE.bridge, 0, 0, -2.0),
+        to: on(PLACE.bridge, 0, 0, 2.0),
+        sideDist: 5.4,
+        side: 1,
+        lead: 1.0,
+        height: 1.7,
+        fov: 44,
+      }),
+      zone: "bridge",
+      look: "overworld-day",
+      hud: { banner: { text: "HOW TO ESCAPE THE TRAP?", color: "#4ce87a" } },
+      note: "Bright sunlit pattern interrupt: tracking Felint across the turquoise ocean bridge.",
+      stage: (t, { p }) => {
+        const w = travel(on(PLACE.bridge, 0, 0, -2.0), on(PLACE.bridge, 0, 0, 2.0), p);
+        return (
+          <Felint key="felint" position={w.position} rotationY={w.rotationY} animation="walk" animDistance={w.animDistance} face="wow" time={t} />
+        );
+      },
+    },
+
+    // 7.again (1.77s) — Both friends walk toward each other on the Village Street!
+    {
+      cue: "7.again",
+      subjects: [actorSub("felint"), actorSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.shops, 0, 1.05, 2.4),
+        dist: 8.4,
+        distTo: 7.0,
+        fromYaw: -24,
+        toYaw: 20,
+        pitch: 10,
+        fov: 46,
+      }),
+      zone: "shops",
+      look: "overworld-day",
+      hud: { clock: "ROUND 2 · TOMORROW" },
+      note: "Felint and Leo stride toward each other on the village street to play again tomorrow!",
+      stage: (t, { p }) => {
+        const a = travel(on(PLACE.shops, -1.25, 0, 2.4), on(PLACE.shops, -0.58, 0, 2.4), p);
+        const b = travel(on(PLACE.shops, 1.25, 0, 2.4), on(PLACE.shops, 0.58, 0, 2.4), p);
+        return (
+          <>
+            <Felint key="felint" position={a.position} rotationY={a.rotationY} animation="walk" animDistance={a.animDistance} face="grin" time={t} />
+            <PartnerLeo key="leo" position={b.position} rotationY={b.rotationY} animation="walk" animDistance={b.animDistance} face="grin" time={t} />
+          </>
+        );
+      },
+    },
+
+    // 7.winner (2.50s -> split at 1.25s: Crowd cheering tournament -> TIT FOR TAT checklist!)
+    {
+      cue: "7.winner",
+      subjects: [actorSub("felint"), actorSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.plaza, 0, 1.05, 0.35),
+        dist: 8.2,
+        distTo: 6.9,
+        fromYaw: 24,
+        toYaw: -20,
+        pitch: 6,
+        fov: 46,
+      }),
+      zone: "plaza",
+      look: "overworld-day",
+      hud: { banner: { text: "TOURNAMENT WINNER:", color: "#ffd84d" } },
+      note: "Heroic sweep on the sunlit plaza as cheering crowd celebrates the winning strategy.",
+      stage: (t, { p }) => (
+        <>
+          <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={0.1 + ease(p) * 0.3} animation="cheer" face="grin" time={t} />
+          <PartnerLeo key="leo" position={on(PLACE.plaza, 0.82, 0, 0.35)} rotationY={-0.1 - ease(p) * 0.3} animation="cheer" face="grin" time={t} />
+          <ExplainerCrowd
+            positions={[
+              on(PLACE.plaza, -2.6, 0, -3.8),
+              on(PLACE.plaza, -1.3, 0, -4.0),
+              on(PLACE.plaza, 0.0, 0, -4.1),
+              on(PLACE.plaza, 1.3, 0, -4.0),
+              on(PLACE.plaza, 2.6, 0, -3.8),
+            ]}
+            animation="cheer"
+            time={t}
+          />
+        </>
+      ),
+    },
+    {
+      cue: "7.winner",
+      cut: 1.25,
+      subjects: [actorSub("felint")],
+      ...cam.sweep({
+        on: on(PLACE.plaza, -0.82, 1.05, 0.35),
+        dist: 4.6,
+        distTo: 3.7,
+        fromYaw: -28,
+        toYaw: 20,
         pitch: 8,
         fov: 44,
       }),
-      zone: "vault",
+      zone: "plaza",
       look: "overworld-day",
-      note: "Pattern interrupt question in sunlit plaza: how do players escape the Prisoner's Dilemma?",
+      hud: {
+        checklist: {
+          title: "TIT FOR TAT",
+          rows: [
+            { text: "1. Start GREEN", done: true },
+            { text: "2. Copy last move", done: true },
+            { text: "3. Forgive fast", done: true },
+          ],
+        },
+      },
+      note: "Crisp Minecraft HUD checklist pops up with the 3 Tit-for-Tat rules while Felint waves.",
       stage: (t, { p }) => (
-        <Felint
-          key="felint"
-          position={on(PLACE.vault, 0, 0.02, 1.4)}
-          rotationY={-0.14 + ease(p) * 0.26}
-          animation="talk"
-          face="wow"
-          time={t}
-        />
+        <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.15 + ease(p) * 0.35} animation="wave" face="grin" time={t} />
       ),
     },
+
+    // 7.round1 (2.27s) — Round 1: Both press GREEN & EmeraldFountain erupts!
     {
-      cue: "7.repeat",
+      cue: "7.round1",
       subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.truck({
-        on: on(PLACE.vault, 0, 0.96, 0.6),
-        by: [0, 0, 1.3],
-        dist: 6.8,
-        yaw: 18,
+      ...cam.sweep({
+        on: on(PLACE.plaza, 0, 1.05, 0.35),
+        dist: 8.2,
+        distTo: 6.9,
+        fromYaw: -24,
+        toYaw: 22,
         pitch: 11,
         fov: 46,
       }),
-      zone: "vault",
+      zone: "plaza",
       look: "overworld-day",
-      note: "Felint and Leo walk forward side-by-side into Round 2 — meeting again tomorrow changes the math!",
+      hud: { banner: { text: "STEP 1: START ON GREEN!", color: "#4ce87a" } },
+      note: "Both friends press GREEN in Round 1 as emerald coins fountain upward between them!",
       stage: (t, { p }) => {
-        const w = ease(p) * 1.3;
+        const gp = ease(clamp01(p * 1.8));
         return (
           <>
-            <Felint
-              key="felint"
-              position={on(PLACE.vault, -0.62, 0.02, 0.6 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="grin"
-              time={t}
-            />
-            <PartnerLeo
-              key="leo"
-              position={on(PLACE.vault, 0.62, 0.02, 0.6 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="grin"
-              time={t}
-            />
+            <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.35 + gp * 0.25} animation="push" face="grin" time={t} />
+            <PartnerLeo key="leo" position={on(PLACE.plaza, 0.82, 0, 0.35)} rotationY={0.35 - gp * 0.25} animation="push" face="grin" time={t} />
+            <BoothConsole position={on(PLACE.plaza, -1.48, 0, 0.88)} rotationY={0.35} greenPress={gp} />
+            <BoothConsole position={on(PLACE.plaza, 1.48, 0, 0.88)} rotationY={-0.35} greenPress={gp} />
+            <EmeraldFountain position={on(PLACE.plaza, 0, 0.2, -0.35)} t={t} count={14} spread={1.4} height={2.0} />
           </>
         );
       },
     },
+
+    // 7.mirror (2.47s -> split at 1.25s: Leo plays move -> Felint mirrors instantly!)
     {
-      cue: "7.rule",
-      subjects: [{ key: "tft", center: [0, 0, 0], size: [2.05, 0.65, 0.25] }, actorSub("felint")],
-      ...cam.push({
-        on: on(PLACE.vault, -0.2, 1.25, 1.6),
-        dist: 7.6,
-        to: 6.8,
-        yaw: -12,
+      cue: "7.mirror",
+      subjects: [actorSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.plaza, 0.82, 1.05, 0.35),
+        dist: 4.8,
+        distTo: 3.8,
+        fromYaw: 30,
+        toYaw: -18,
         pitch: 9,
-        fov: 46,
+        fov: 44,
       }),
-      zone: "vault",
+      zone: "plaza",
       look: "overworld-day",
-      note: "Sub-shot A: 3D StoneBillboard announces the winning tournament strategy: 'TIT FOR TAT'.",
+      hud: { banner: { text: "STEP 2: COPY PARTNER'S MOVE", color: "#52a8ff" } },
+      note: "Close sweep on Leo pressing GREEN in Round 2.",
       stage: (t, { p }) => (
         <>
-          <group key="tft" position={on(PLACE.vault, -0.05, 1.88, 1.5)}>
-            <StoneBillboard text="TIT FOR TAT" width={2.05} height={0.58} bgColor="#1d5e34" textColor="#ffffff" />
-          </group>
-          <Felint
-            key="felint"
-            position={on(PLACE.vault, -0.68, 0.02, 1.65)}
-            rotationY={0.22 - ease(p) * 0.2}
-            animation="talk"
-            face="grin"
-            time={t}
-          />
+          <PartnerLeo key="leo" position={on(PLACE.plaza, 0.82, 0, 0.35)} rotationY={0.35 - ease(p) * 0.3} animation="push" face="grin" time={t} />
+          <BoothConsole position={on(PLACE.plaza, 1.48, 0, 0.88)} rotationY={-0.35} greenPress={1} />
         </>
       ),
     },
     {
-      cue: "7.rule",
-      cut: 1.18,
-      subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.push({
-        on: on(PLACE.vault, 0, 0.96, 1.6),
-        dist: 6.8,
-        to: 6.0,
-        yaw: 20,
-        pitch: 10,
-        fov: 45,
+      cue: "7.mirror",
+      cut: 1.25,
+      subjects: [actorSub("felint")],
+      ...cam.sweep({
+        on: on(PLACE.plaza, -0.82, 1.05, 0.35),
+        dist: 4.8,
+        distTo: 3.8,
+        fromYaw: -30,
+        toYaw: 18,
+        pitch: 9,
+        fov: 44,
       }),
-      zone: "vault",
+      zone: "plaza",
       look: "overworld-day",
-      note: "Sub-shot B: Felint and Leo stride forward to the round levers ready to test the winning rule.",
-      stage: (t, { p }) => {
-        const w = ease(p) * 0.7;
-        return (
-          <>
-            <Felint
-              key="felint"
-              position={on(PLACE.vault, -0.68, 0.02, 1.15 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="smile"
-              time={t}
-            />
-            <PartnerLeo
-              key="leo"
-              position={on(PLACE.vault, 0.68, 0.02, 1.15 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="smile"
-              time={t}
-            />
-          </>
-        );
-      },
-    },
-    {
-      cue: "7.nice",
-      subjects: [actorSub("felint"), { key: "lev", center: [0, 0.35, 0], size: [0.85, 0.72, 0.45] }],
-      ...cam.orbit({
-        on: on(PLACE.vault, -0.45, 0.85, 2.0),
-        dist: 5.4,
-        distTo: 4.6,
-        yaw: -24,
-        yawTo: -6,
-        pitch: 12,
-        fov: 45,
-      }),
-      zone: "vault",
-      look: "overworld-day",
-      note: "Step 1 ('NICE'): Felint starts Round 1 by pulling the bright green COOPERATE lever.",
+      hud: { stamp: { text: "COPIED!", color: "#4ce87a", at: 0.1 } },
+      note: "Reverse sweep onto Felint immediately copying Leo's GREEN move!",
       stage: (t, { p }) => (
         <>
-          <Felint
-            key="felint"
-            position={on(PLACE.vault, -0.78, 0.02, 1.9)}
-            rotationY={0.35 - ease(p) * 0.18}
-            animation="push"
-            face="grin"
-            time={t}
-          />
-          <CellLeverPair key="lev" position={on(PLACE.vault, -0.15, 0.02, 2.15)} greenPull={ease(p)} />
+          <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.35 + ease(p) * 0.3} animation="push" face="grin" time={t} />
+          <BoothConsole position={on(PLACE.plaza, -1.48, 0, 0.88)} rotationY={0.35} greenPress={1} />
         </>
       ),
     },
+
+    // 7.forgive (2.67s -> split at 1.35s: Punish once -> Forgive & sprint together across bridge!)
     {
-      cue: "7.copy",
+      cue: "7.forgive",
       subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.push({
-        on: on(PLACE.vault, 0, 0.96, 1.9),
-        dist: 6.8,
-        to: 6.0,
-        yaw: 18,
+      ...cam.sweep({
+        on: on(PLACE.plaza, 0, 1.05, 0.35),
+        dist: 8.2,
+        distTo: 6.9,
+        fromYaw: 24,
+        toYaw: -18,
         pitch: 10,
         fov: 46,
       }),
-      zone: "vault",
+      zone: "plaza",
       look: "overworld-day",
-      note: "Step 2 ('COPY'): Next round, both players mirror each other's green move and earn emeralds.",
+      hud: { banner: { text: "PUNISH ONCE → THEN FORGIVE!", color: "#ffd84d" } },
+      note: "Quick retaliation check followed immediately by returning to green.",
       stage: (t, { p }) => (
         <>
-          <Felint
-            key="felint"
-            position={on(PLACE.vault, -0.72, 0.02, 1.9)}
-            rotationY={0.3 - ease(p) * 0.2}
-            animation="push"
-            face="grin"
-            time={t}
-          />
-          <PartnerLeo
-            key="leo"
-            position={on(PLACE.vault, 0.72, 0.02, 1.9)}
-            rotationY={-0.3 + ease(p) * 0.2}
-            animation="push"
-            face="grin"
-            time={t}
-          />
-          <Block position={on(PLACE.vault, 0, 1.15 + ease(p) * 0.2, 2.1)} size={[0.36, 0.36, 0.36]} color="#42f578" emissive="#2ce062" emissiveIntensity={0.6} />
+          <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={0.1 + ease(p) * 0.3} animation="point" face="angry" time={t} />
+          <PartnerLeo key="leo" position={on(PLACE.plaza, 0.82, 0, 0.35)} rotationY={-0.1 - ease(p) * 0.3} animation="wave" face="smile" time={t} />
+          <BoothConsole position={on(PLACE.plaza, -1.48, 0, 0.88)} rotationY={0.35} greenPress={1} />
+          <BoothConsole position={on(PLACE.plaza, 1.48, 0, 0.88)} rotationY={-0.35} greenPress={1} />
         </>
       ),
     },
     {
       cue: "7.forgive",
+      cut: 1.35,
       subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.push({
-        on: on(PLACE.vault, 0, 0.96, 1.9),
-        dist: 6.8,
-        to: 6.0,
-        yaw: -20,
-        pitch: 10,
+      ...cam.track({
+        from: on(PLACE.bridge, 0, 0, -2.2),
+        to: on(PLACE.bridge, 0, 0, 2.6),
+        sideDist: 7.4,
+        side: -1,
+        lead: 1.2,
+        height: 1.85,
         fov: 46,
       }),
-      zone: "vault",
+      zone: "bridge",
       look: "overworld-day",
-      note: "Sub-shot A: Punish betrayal once firmly so cheaters cannot exploit you.",
-      stage: (t, { p }) => (
-        <>
-          <Felint
-            key="felint"
-            position={on(PLACE.vault, -0.72, 0.02, 1.9)}
-            rotationY={0.3 - ease(p) * 0.2}
-            animation="guard"
-            face="brave"
-            time={t}
-          />
-          <PartnerLeo
-            key="leo"
-            position={on(PLACE.vault, 0.72, 0.02, 1.9)}
-            rotationY={-0.3 + ease(p) * 0.2}
-            animation="shrug"
-            face="uneasy"
-            time={t}
-          />
-        </>
-      ),
-    },
-    {
-      cue: "7.forgive",
-      cut: 1.38,
-      subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.orbit({
-        on: on(PLACE.vault, 0, 0.96, 1.9),
-        dist: 6.6,
-        distTo: 5.8,
-        yaw: 22,
-        yawTo: 6,
-        pitch: 10,
-        fov: 45,
-      }),
-      zone: "vault",
-      look: "overworld-day",
-      note: "Sub-shot B: Then forgive right away as soon as your partner returns to green!",
-      stage: (t, { p }) => (
-        <>
-          <Felint
-            key="felint"
-            position={on(PLACE.vault, -0.65, 0.02, 1.9)}
-            rotationY={0.35 - ease(p) * 0.2}
-            animation="hug"
-            face="smile"
-            time={t}
-          />
-          <PartnerLeo
-            key="leo"
-            position={on(PLACE.vault, 0.65, 0.02, 1.9)}
-            rotationY={-0.35 + ease(p) * 0.2}
-            animation="wave"
-            face="grin"
-            time={t}
-          />
-        </>
-      ),
-    },
-    {
-      cue: "7.trust",
-      subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.push({
-        on: on(PLACE.vault, 0, 1.0, 1.6),
-        dist: 7.0,
-        to: 6.2,
-        yaw: -16,
-        pitch: 9,
-        fov: 46,
-      }),
-      zone: "vault",
-      look: "overworld-day",
-      note: "Repeated rounds: both trusting teammates walk forward toward tall emerald stacks.",
+      hud: { banner: { text: "TRUST STACKS EMERALDS!", color: "#4ce87a" } },
+      note: "Tracking shot across the sunlit ocean bridge as Felint and Leo run together through an emerald shower!",
       stage: (t, { p }) => {
-        const w = ease(p) * 0.72;
+        const a = travel(on(PLACE.bridge, -0.45, 0, -2.2), on(PLACE.bridge, -0.45, 0, 2.6), p);
+        const b = travel(on(PLACE.bridge, 0.45, 0, -2.2), on(PLACE.bridge, 0.45, 0, 2.6), p);
         return (
           <>
-            <Felint
-              key="felint"
-              position={on(PLACE.vault, -0.72, 0.02, 1.15 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="grin"
-              time={t}
-            />
-            <PartnerLeo
-              key="leo"
-              position={on(PLACE.vault, 0.72, 0.02, 1.15 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="grin"
-              time={t}
-            />
-            <CoinStack position={on(PLACE.vault, -0.25, 0.02, 2.35)} count={12} kind="emerald" />
-            <CoinStack position={on(PLACE.vault, 0.25, 0.02, 2.35)} count={12} kind="emerald" />
+            <Felint key="felint" position={a.position} rotationY={a.rotationY} animation="run" animDistance={a.animDistance} face="grin" time={t} />
+            <PartnerLeo key="leo" position={b.position} rotationY={b.rotationY} animation="run" animDistance={b.animDistance} face="grin" time={t} />
+            <EmeraldFountain position={on(PLACE.bridge, 0, 0.1, 0.2)} t={t} count={16} spread={1.6} height={2.2} />
           </>
         );
       },
     },
+
+    // 8.you (2.03s) — Viewer challenge: back on the sunlit Plaza pointing across at best friend!
     {
       cue: "8.you",
       subjects: [actorSub("felint"), actorSub("leo")],
-      ...cam.push({
-        on: on(PLACE.cells, 0, 1.0, 0.1),
-        dist: 7.0,
-        to: 6.2,
-        yaw: 18,
-        pitch: 10,
+      ...cam.sweep({
+        on: on(PLACE.plaza, 0, 1.05, 0.35),
+        dist: 8.2,
+        distTo: 6.9,
+        fromYaw: -24,
+        toYaw: 20,
+        pitch: 11,
         fov: 46,
       }),
-      zone: "cells",
-      look: "lantern-night",
-      note: "Viewer dilemma: both prisoners pace forward inside the twin soundproof cells.",
+      zone: "plaza",
+      look: "overworld-day",
+      hud: { banner: { text: "YOUR BEST FRIEND IS NEXT DOOR!", color: "#ffd84d" } },
+      note: "Sweeping duo shot across the sunlit plaza with 100 emeralds gleaming between you and your best friend.",
+      stage: (t, { p }) => (
+        <>
+          <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={0.15 + ease(p) * 0.3} animation="point" face="wow" time={t} />
+          <PartnerLeo key="leo" position={on(PLACE.plaza, 0.82, 0, 0.35)} rotationY={-0.15 - ease(p) * 0.3} animation="wave" face="smile" time={t} />
+          <CoinPile position={on(PLACE.plaza, 0, 0.02, 0.35)} count={20} kind="emerald" spread={0.45} />
+        </>
+      ),
+    },
+
+    // 8.pick (1.93s) — Tight close sweep over Green Button vs Red Lever as Felint hesitates!
+    {
+      cue: "8.pick",
+      subjects: [actorSub("felint")],
+      ...cam.sweep({
+        on: on(PLACE.plaza, -0.95, 0.98, 0.55),
+        dist: 4.9,
+        distTo: 3.9,
+        fromYaw: 28,
+        toYaw: -24,
+        pitch: 12,
+        fov: 44,
+      }),
+      zone: "plaza",
+      look: "overworld-day",
+      hud: { banner: { text: "GREEN (50) OR RED (100)?", color: "#4ce87a" } },
+      note: "Close 52-degree sweep as Felint's hand hovers back and forth between GREEN and RED.",
+      stage: (t, { p }) => (
+        <>
+          <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.5 + ease(p) * 0.45} animation="reach" face="uneasy" time={t} />
+          <BoothConsole position={on(PLACE.plaza, -1.48, 0, 0.88)} rotationY={0.35} greenPress={0.35} redPull={0.25} />
+        </>
+      ),
+    },
+
+    // 8.comment (1.70s) — Direct viewer callout walking forward on Village Street with server chat poll!
+    {
+      cue: "8.comment",
+      subjects: [actorSub("felint"), actorSub("leo")],
+      ...cam.sweep({
+        on: on(PLACE.shops, 0, 1.05, 2.2),
+        dist: 8.2,
+        distTo: 6.9,
+        fromYaw: -22,
+        toYaw: 20,
+        pitch: 9,
+        fov: 46,
+      }),
+      zone: "shops",
+      look: "overworld-day",
+      hud: {
+        banner: { text: "COMMENT: GREEN OR RED?", color: "#ffd84d" },
+        chat: [
+          { sender: "Poll", text: "Vote below: [GREEN] or [RED]?", color: "#4ce87a" },
+        ],
+      },
+      note: "Both characters stride forward waving straight at the viewer inviting honest comments.",
       stage: (t, { p }) => {
-        const w = ease(p) * 0.68;
+        const a = travel(on(PLACE.shops, -0.78, 0, 1.4), on(PLACE.shops, -0.78, 0, 2.8), p);
+        const b = travel(on(PLACE.shops, 0.78, 0, 1.4), on(PLACE.shops, 0.78, 0, 2.8), p);
         return (
           <>
-            <Felint
-              key="felint"
-              position={on(PLACE.cells, -0.76, 0, -0.35 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="uneasy"
-              time={t}
-            />
-            <PartnerLeo
-              key="leo"
-              position={on(PLACE.cells, 0.76, 0, -0.35 + w)}
-              rotationY={0}
-              animation="walk"
-              animDistance={w}
-              face="uneasy"
-              time={t}
-            />
+            <Felint key="felint" position={a.position} rotationY={a.rotationY} animation="walk" animDistance={a.animDistance} face="grin" time={t} />
+            <PartnerLeo key="leo" position={b.position} rotationY={b.rotationY} animation="walk" animDistance={b.animDistance} face="grin" time={t} />
           </>
         );
       },
     },
+
+    // 8.loop (3.27s -> split at 1.55s: Tight betrayal reach -> Seamless LOOP_CLOSE_CAM landing on Frame 0!)
     {
-      cue: "8.one",
-      subjects: [actorSub("felint"), { key: "gems", center: [0, 0.45, 0], size: [0.65, 0.85, 0.65] }],
-      ...cam.orbit({
-        on: on(PLACE.cells, -0.45, 0.92, 0.4),
-        dist: 5.6,
-        distTo: 4.8,
-        yaw: -24,
-        yawTo: -6,
-        pitch: 11,
-        fov: 45,
-      }),
-      zone: "cells",
-      look: "lantern-night",
-      note: "One round only — ten gleaming emeralds stacked high on the line.",
-      stage: (t, { p }) => (
-        <>
-          <Felint
-            key="felint"
-            position={on(PLACE.cells, -0.82, 0, 0.25)}
-            rotationY={0.3 - ease(p) * 0.2}
-            animation="reach"
-            face="wow"
-            time={t}
-          />
-          <group key="gems" position={on(PLACE.cells, -0.05, 0, 0.58)}>
-            <CoinStack count={10} kind="emerald" radius={0.2} />
-            <FloatingNumber text="10" color="#54f088" position={[0, 0.95, 0]} height={0.42} />
-          </group>
-        </>
-      ),
-    },
-    {
-      cue: "8.ask",
-      subjects: [{ key: "levers", center: [0, 0.35, 0], size: [0.85, 0.72, 0.45] }, actorSub("felint")],
-      ...cam.push({
-        on: on(PLACE.cells, -0.92, 0.82, 0.42),
-        dist: 5.2,
-        to: 4.5,
-        yaw: 20,
-        pitch: 13,
-        fov: 44,
-      }),
-      zone: "cells",
-      look: "lantern-night",
-      note: "Close choice shot: Felint hovers his hand between glowing GREEN and crimson RED.",
-      stage: (t) => (
-        <>
-          <CellLeverPair
-            key="levers"
-            position={on(PLACE.cells, -1.18, 0, 0.58)}
-            rotationY={0.28}
-            greenPull={0.3 + Math.sin(t * 5) * 0.2}
-            redPull={0.3 - Math.sin(t * 5) * 0.2}
-            scale={1.08}
-          />
-          <Felint
-            key="felint"
-            position={on(PLACE.cells, -0.62, 0, 0.22)}
-            rotationY={-0.38 + Math.sin(t * 4) * 0.18}
-            animation="reach"
-            face="uneasy"
-            time={t}
-          />
-        </>
-      ),
-    },
-    {
-      cue: "8.comment",
+      cue: "8.loop",
       subjects: [actorSub("felint")],
-      ...cam.front({
-        actor: on(PLACE.cells, -0.76, 0, 0.22),
-        facing: 0,
-        height: 0.96,
-        dist: 4.7,
-        to: 4.0,
-        side: -18,
+      ...cam.sweep({
+        on: on(PLACE.plaza, -0.82, 1.05, 0.35),
+        dist: 4.6,
+        distTo: 3.7,
+        fromYaw: -26,
+        toYaw: 18,
         pitch: 8,
         fov: 44,
       }),
-      zone: "cells",
-      look: "lantern-night",
-      note: "Direct-to-viewer engagement beat: 'GREEN OR RED?' bubble pops above Felint.",
+      zone: "plaza",
+      look: "overworld-day",
+      note: "Tight sweep as Felint locks eyes on the crimson RED lever.",
       stage: (t, { p }) => (
         <>
-          <Felint
-            key="felint"
-            position={on(PLACE.cells, -0.76, 0, 0.22)}
-            rotationY={-0.12 + ease(p) * 0.24}
-            animation="point"
-            face="grin"
-            time={t}
-          />
-          <Bubble text="GREEN OR RED?" position={on(PLACE.cells, -0.7, 2.32, 0.22)} scale={0.78 * pop(t, 0.08)} />
+          <Felint key="felint" position={on(PLACE.plaza, -0.82, 0, 0.35)} rotationY={-0.45 + ease(p) * 0.35} animation="push" face="angry" time={t} />
+          <BoothConsole position={on(PLACE.plaza, -1.48, 0, 0.88)} rotationY={0.35} redPull={ease(p) * 0.35} />
         </>
       ),
     },
     {
       cue: "8.loop",
+      cut: 1.55,
       subjects: [actorSub("felint"), actorSub("leo"), actorSub("sterling")],
-      from: on(PLACE.cells, 0, 2.3, 7.8),
-      to: on(PLACE.cells, 0, 2.15, 7.0),
-      target: on(PLACE.cells, 0, 1.25, -0.2),
-      fov: 46,
-      ease: "inOutSine",
-      zone: "cells",
-      look: "lantern-night",
-      note: "Seamless loop bridge: dollies smoothly into the exact Frame-0 [1.hook] camera & climaxCellStage!",
-      stage: (t, { p }) => climaxCellStage(t, 0.25 * ease(p)),
+      ...LOOP_CLOSE_CAM,
+      zone: "plaza",
+      look: "overworld-day",
+      note: "Seamless loop handoff: camera sweeps to exact LOOP_OPEN_CAM start pose at dist=8.2, yaw=-18, pitch=12 as cages begin dropping at progress=0.35!",
+      stage: (t, { p }) => loopPlazaStage(t, 0.35 * ease(p)),
     },
   ],
 });

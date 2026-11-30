@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-only-walked-in-straight-lines",
   "mix": "public/audio/the-player-who-only-walked-in-straight-lines/mix.mp3",
-  "seconds": 97.9667,
+  "seconds": 85.0333,
   "built_from": {
-    "timing.json": "4ae7211097d3578a8ba8d350d763bbbf928c3c78",
-    "sound.json": "cbe908b6855922853e32b3277253a2329186c6ea",
-    "narration.mp3": "bb5710378267fa0c69ba5dcb6f463e540fc497ba"
+    "timing.json": "bdeacc3f8b5dff15394310dcd8e0fc08f796631d",
+    "sound.json": "ba3587c98ad710c6018f9ec3bf7b448130201c06",
+    "narration.mp3": "4106976727a3a68726c8b43a4f8e95c9bff1f3c5"
   },
-  "mix_sha1": "11811668d8db683f71bb98db59ae130fffff7832",
+  "mix_sha1": "83c4337831388e9a91ee939f7ac9a480cea060b3",
   "music_sections": [
     {
       "from": "1.hook",
@@ -19,30 +19,30 @@
     {
       "from": "3.night",
       "mood": "sad",
-      "at": 25.3,
+      "at": 21.4,
       "track": "Topics/ServerLore/up_sad.m4a"
     },
     {
       "from": "5.read",
       "mood": "none",
-      "at": 61.9
+      "at": 50.7
     },
     {
       "from": "5.note",
       "mood": "sad",
-      "at": 64.83,
+      "at": 53.23,
       "track": "Topics/ServerLore/up_sad.m4a"
     },
     {
       "from": "5.ping",
       "mood": "hope",
-      "at": 67.1,
+      "at": 55.43,
       "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
       "from": "6.join",
       "mood": "wonder",
-      "at": 84.3,
+      "at": 71.9,
       "track": "Topics/ServerLore/up_happy.m4a"
     }
   ],
@@ -63,42 +63,28 @@
   "beds": 6,
   "measured": {
     "musicUnderVoiceDb": 19.0,
-    "secondsWithoutMusic": 4.0,
-    "bedsUnderVoiceDb": 27.0,
-    "sfx": 87,
-    "sfxPerMinute": 53.3,
+    "secondsWithoutMusic": 3.6,
+    "bedsUnderVoiceDb": 26.9,
+    "sfx": 78,
+    "sfxPerMinute": 55.0,
     "sfxKinds": 33,
-    "longestGapSeconds": 3.7,
-    "longestGapAt": 79.8,
+    "longestGapSeconds": 3.5,
+    "longestGapAt": 67.6,
     "sfxBuried": 0,
     "voiceOverRestMedianDb": 15.2,
-    "voiceOverRestWorstDb": 5.7,
+    "voiceOverRestWorstDb": 4.5,
     "voiceOverRestWorst": [
       {
-        "db": 5.7,
-        "t": 81.6,
-        "cue": "6.cart",
-        "sounding": []
-      },
-      {
-        "db": 5.7,
-        "t": 44.4,
-        "cue": "4.cast",
+        "db": 4.5,
+        "t": 34.8,
+        "cue": "3.quit",
         "sounding": [
-          "sting",
-          "swish"
+          "power_down",
+          "whoosh"
         ]
       },
       {
-        "db": 6.3,
-        "t": 67.7,
-        "cue": "5.ping",
-        "sounding": [
-          "bell"
-        ]
-      },
-      {
-        "db": 6.8,
+        "db": 5.1,
         "t": 1.9,
         "cue": "1.hook",
         "sounding": [
@@ -107,27 +93,42 @@
         ]
       },
       {
-        "db": 6.9,
-        "t": 26.9,
-        "cue": "3.night",
+        "db": 5.7,
+        "t": 39.4,
+        "cue": "4.cast",
         "sounding": [
-          "dig",
-          "step_stone"
+          "sting"
         ]
       },
       {
-        "db": 7.0,
-        "t": 87.4,
+        "db": 6.2,
+        "t": 59.8,
+        "cue": "5.rally",
+        "sounding": [
+          "coins"
+        ]
+      },
+      {
+        "db": 6.7,
+        "t": 74.9,
         "cue": "6.ride",
         "sounding": [
           "power_up",
           "whoosh"
         ]
+      },
+      {
+        "db": 7.0,
+        "t": 56.2,
+        "cue": "5.ping",
+        "sounding": [
+          "bell"
+        ]
       }
     ],
     "lufs": -14.8,
-    "truePeakDb": -1.2,
-    "limiterMaxDb": 1.4
+    "truePeakDb": -1.1,
+    "limiterMaxDb": 0.9
   },
   "failures": []
 }

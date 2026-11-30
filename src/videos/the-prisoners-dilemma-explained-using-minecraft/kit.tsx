@@ -12,6 +12,7 @@ import {
   Tree,
   Vox,
   Zone,
+  around,
   cam,
   clamp01,
   moveBetween,
@@ -25,18 +26,23 @@ import {
   BarChart,
   Bread,
   BreadShelf,
+  Bridge,
   Bubble,
   CastleGateWall,
   CastleKeep,
+  ChatToast,
   Chest,
   CitizenLead,
+  Coin,
   CoinPile,
   CoinStack,
   CompareChestPair,
   EliteLead,
   EmeraldFountain,
+  ExplainerCrowd,
   Felint,
   FloatingNumber,
+  Hut,
   IngotStack,
   LampPost,
   Official,
@@ -45,14 +51,14 @@ import {
   RuleBoard,
   ShopStand,
   StoneBillboard,
-  SubscribeSign,
+  VillageStreet,
+  Water,
   ease,
-  jolt,
   pop,
   ramp,
   wordClock,
 } from "../../../Topics/Explainer";
-import timingJson from "./timing.json";
+import rawTiming from "./timing.json";
 
 export {
   Arrow,
@@ -62,22 +68,27 @@ export {
   Block,
   Bread,
   BreadShelf,
+  Bridge,
   Bubble,
   CastleGateWall,
   CastleKeep,
+  ChatToast,
   Chest,
   CitizenLead,
   Clouds,
+  Coin,
   CoinPile,
   CoinStack,
   CompareChestPair,
   Dust,
   EliteLead,
   EmeraldFountain,
+  ExplainerCrowd,
   Felint,
   FloatingNumber,
   Glow,
   GodRay,
+  Hut,
   IngotStack,
   LampPost,
   LightPool,
@@ -89,186 +100,312 @@ export {
   Sign,
   SolidBox,
   StoneBillboard,
-  SubscribeSign,
   Torch,
   Tree,
+  VillageStreet,
   Vox,
+  Water,
   Zone,
+  around,
   cam,
   clamp01,
   ease,
-  jolt,
   moveBetween,
   pop,
   ramp,
   storyScene,
 };
 
-export const timing = timingJson as unknown as Timing;
+export const timing = rawTiming as unknown as Timing;
 export const wordAt = wordClock(timing);
 
 export const PLACE = {
-  cells: [0, 0, 0] as Vec3,
-  vault: [120, 0, 0] as Vec3,
-  shops: [240, 0, 0] as Vec3,
-  kingdoms: [360, 0, 0] as Vec3,
+  plaza: [0, 0, 0] as Vec3,
+  bridge: [220, 0, 0] as Vec3,
+  shops: [440, 0, 0] as Vec3,
+  kingdoms: [660, 0, 0] as Vec3,
 };
 
-export const on = (base: Vec3, dx = 0, dy = 0, dz = 0): Vec3 => [
-  base[0] + dx,
-  base[1] + dy,
-  base[2] + dz,
+export const on = (base: Vec3, x: number, y: number, z: number): Vec3 => [
+  base[0] + x,
+  base[1] + y,
+  base[2] + z,
 ];
 
-export const actorSub = (key: string, scale = 1): ShotSubject => ({
+export const actorSub = (key: string): ShotSubject => ({
   key,
-  center: [0, 0.92 * scale, 0],
-  size: [0.54 * scale, 1.82 * scale, 0.46 * scale],
-  body: [0.3 * scale, 1.82 * scale],
+  center: [0, 0.94, 0],
+  size: [0.6, 1.88, 0.45],
+  body: [0.3, 1.88],
 });
 
-/** Partner prisoner Leo — uses CitizenLead variant="sam" (teal coat, dark hair) so he contrasts sharply with Felint! */
-export const PartnerLeo: React.FC<React.ComponentProps<typeof CitizenLead>> = (props) => (
-  <CitizenLead variant="sam" glasses={false} nameTag="Leo" {...props} />
-);
+export const propSub = (
+  key: string,
+  size: Vec3 = [1.5, 1.4, 0.9],
+  centerY = 0.85,
+): ShotSubject => ({
+  key,
+  center: [0, centerY, 0],
+  size,
+});
 
-/** Twin Green ('QUIET') & Red ('SNITCH') Minecraft floor levers inside a cell (`greenPull`, `redPull` in 0..1). */
-export const CellLeverPair: React.FC<{
-  position?: Vec3;
+/** Partner Leo — distinct teal-jacket CitizenLead ("alex" variant). */
+export const PartnerLeo: React.FC<
+  Omit<React.ComponentProps<typeof CitizenLead>, "variant">
+> = (props) => <CitizenLead variant="alex" nameTag="Leo" {...props} />;
+
+/** Seamless Frame-0 / Loop camera pair on the sunlit Emerald Plaza. */
+export const LOOP_FOCUS: Vec3 = on(PLACE.plaza, 0, 1.28, -0.2);
+export const LOOP_OPEN_CAM = {
+  from: around(LOOP_FOCUS, 8.2, -18, 12),
+  to: around(LOOP_FOCUS, 6.8, 14, 10),
+  target: LOOP_FOCUS,
+  fov: 46,
+  ease: "inOutSine" as const,
+};
+export const LOOP_CLOSE_CAM = {
+  from: around(LOOP_FOCUS, 9.2, -32, 15),
+  to: around(LOOP_FOCUS, 8.2, -18, 12),
+  target: LOOP_FOCUS,
+  fov: 46,
+  ease: "inOutSine" as const,
+};
+
+/** Exact 1:1 inOutSine travel helper matching `cam.track` & `cam.sweep` across a shot's `p` (0..1). */
+export function travel(from: Vec3, to: Vec3, p: number) {
+  const k = ease(clamp01(p));
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const dz = to[2] - from[2];
+  const total = Math.hypot(dx, dz);
+  return {
+    position: [from[0] + dx * k, from[1] + dy * k, from[2] + dz * k] as Vec3,
+    rotationY: total > 1e-4 ? Math.atan2(dx, dz) : 0,
+    animDistance: total * k,
+  };
+}
+
+/**
+ * Multi-part Waist-High Booth Console with animated GREEN button & RED snitch lever.
+ * Placed cleanly beside/front-side of each booth so actors stay 100% unobstructed.
+ */
+export const BoothConsole: React.FC<{
+  position: Vec3;
   rotationY?: number;
-  greenPull?: number;
+  greenPress?: number;
   redPull?: number;
-  scale?: number;
-}> = ({ position = [0, 0, 0], rotationY = 0, greenPull = 0, redPull = 0, scale = 1 }) => {
-  const gA = -0.45 + clamp01(greenPull) * 0.95;
-  const rA = -0.45 + clamp01(redPull) * 0.95;
+}> = ({ position, rotationY = 0, greenPress = 0, redPull = 0 }) => {
+  const gp = clamp01(greenPress);
+  const rp = clamp01(redPull);
   return (
-    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-      <Vox kind="cobble" position={[0, 0.14, 0]} size={[0.78, 0.28, 0.38]} />
-      {/* Green QUIET lever */}
-      <group position={[-0.2, 0.28, 0]}>
-        <Block position={[0, 0.03, 0]} size={[0.22, 0.06, 0.22]} color="#257a3e" />
-        <group rotation={[gA, 0, 0]}>
-          <Vox kind="darkPlanks" position={[0, 0.18, 0]} size={[0.055, 0.34, 0.055]} />
-          <Block
-            position={[0, 0.36, 0]}
-            size={[0.13, 0.11, 0.13]}
-            color="#42f578"
-            emissive="#2ce062"
-            emissiveIntensity={0.45 + clamp01(greenPull) * 0.9}
-          />
-        </group>
-      </group>
-      {/* Red SNITCH lever */}
-      <group position={[0.2, 0.28, 0]}>
-        <Block position={[0, 0.03, 0]} size={[0.22, 0.06, 0.22]} color="#7a2222" />
-        <group rotation={[rA, 0, 0]}>
-          <Vox kind="darkPlanks" position={[0, 0.18, 0]} size={[0.055, 0.34, 0.055]} />
-          <Block
-            position={[0, 0.36, 0]}
-            size={[0.13, 0.11, 0.13]}
-            color="#ff453a"
-            emissive="#ff2d20"
-            emissiveIntensity={0.45 + clamp01(redPull) * 0.95}
-          />
-        </group>
-      </group>
-    </group>
-  );
-};
-
-/** 3D Stone Prisoner's Dilemma Payoff Matrix Board with row highlight (`activeRow`: 0 | 1 | 2 | -1). */
-export const PayoffBoard: React.FC<{
-  position?: Vec3;
-  rotationY?: number;
-  activeRow?: number;
-  scale?: number;
-}> = ({ position = [0, 0, 0], rotationY = 0, activeRow = -1, scale = 1 }) => {
-  const rows = [
-    { label: "BOTH GREEN: 1 YR", bg: "#1d5e34", hi: "#32a858" },
-    { label: "RED/GREEN: 0 / 10", bg: "#6e5214", hi: "#c7941e" },
-    { label: "BOTH RED: 5 YRS!", bg: "#6b1f1c", hi: "#c9342e" },
-  ];
-  return (
-    <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-      <Vox kind="stoneBrick" position={[0, 0.16, 0]} size={[2.35, 0.32, 0.44]} />
-      <Vox kind="darkPlanks" position={[-1.02, 1.38, -0.06]} size={[0.16, 2.35, 0.2]} />
-      <Vox kind="darkPlanks" position={[1.02, 1.38, -0.06]} size={[0.16, 2.35, 0.2]} />
-      <StoneBillboard
-        text="3 PRISON RULES"
-        position={[0, 2.38, 0.04]}
-        width={2.05}
-        height={0.44}
-        bgColor="#1c2436"
-        textColor="#ffd84d"
+    <group position={position} rotation={[0, rotationY, 0]}>
+      <Vox kind="stoneBrick" position={[0, 0.34, 0]} size={[0.88, 0.68, 0.48]} />
+      <Block position={[0, 0.7, 0]} size={[0.94, 0.06, 0.54]} color="#2b313d" roughness={0.45} />
+      {/* Left: Glowing GREEN Cooperate Button */}
+      <Block position={[-0.22, 0.75, 0]} size={[0.26, 0.06, 0.26]} color="#1b5e32" />
+      <Block
+        position={[-0.22, 0.82 - gp * 0.05, 0]}
+        size={[0.2, 0.1, 0.2]}
+        color={gp > 0.2 ? "#4dff88" : "#28c75a"}
+        emissive="#25e860"
+        emissiveIntensity={0.28 + gp * 0.75}
       />
-      {rows.map((r, i) => (
-        <StoneBillboard
-          key={i}
-          text={r.label}
-          position={[0, 1.8 - i * 0.58, 0.05 + (activeRow === i ? 0.05 : 0)]}
-          width={2.05}
-          height={0.44}
-          bgColor={activeRow === i ? r.hi : r.bg}
-          textColor="#ffffff"
+      {/* Right: Crimson RED Betray Lever */}
+      <Vox kind="cobble" position={[0.22, 0.76, 0]} size={[0.24, 0.09, 0.24]} />
+      <group position={[0.22, 0.81, 0]} rotation={[-0.48 + rp * 1.05, 0, 0]}>
+        <Block position={[0, 0.17, 0]} size={[0.06, 0.34, 0.06]} color="#7a5430" />
+        <Block
+          position={[0, 0.36, 0]}
+          size={[0.15, 0.13, 0.15]}
+          color="#ff3b30"
+          emissive="#ff2a1f"
+          emissiveIntensity={0.3 + rp * 0.8}
         />
-      ))}
+      </group>
     </group>
   );
 };
 
-/** Multi-block Minecraft Iron & TNT Siege Cannon on oak wheels for the Kingdoms arms-race beat. */
-export const VoxelCannon: React.FC<{
-  position?: Vec3;
+/**
+ * Animated Overhead Iron Drop-Cage (`drop = 0` hovering open at y=3.0, `drop = 1` slammed down around actor).
+ * Front window bars are spaced wide (`±0.48`) so the character's face & acting are 100% readable!
+ */
+export const IronDropCage: React.FC<{
+  position: Vec3;
+  drop: number;
+  dustAt?: number;
+}> = ({ position, drop, dustAt = 0 }) => {
+  const d = clamp01(drop);
+  const y = (1 - d) * 2.95;
+  return (
+    <group position={position}>
+      <group position={[0, y, 0]}>
+        {/* Heavy dark-iron top cap + redstone beacon */}
+        <Block position={[0, 2.22, 0]} size={[1.32, 0.16, 1.32]} color="#3a414d" metalness={0.55} roughness={0.35} />
+        <Block
+          position={[0, 2.36, 0]}
+          size={[0.28, 0.14, 0.28]}
+          color={d > 0.6 ? "#ff3b30" : "#5e6878"}
+          emissive="#ff2a1f"
+          emissiveIntensity={d > 0.6 ? 0.75 : 0.05}
+        />
+        {/* 4 Corner bars + side/back iron bars (front center open so face reads cleanly!) */}
+        {[
+          [-0.56, -0.56],
+          [0.56, -0.56],
+          [-0.56, 0.56],
+          [0.56, 0.56],
+          [-0.2, -0.56],
+          [0.2, -0.56],
+          [-0.56, 0],
+          [0.56, 0],
+        ].map(([bx, bz], i) => (
+          <Block
+            key={i}
+            position={[bx, 1.1, bz]}
+            size={[0.075, 2.2, 0.075]}
+            color="#9aa5b5"
+            metalness={0.6}
+            roughness={0.3}
+          />
+        ))}
+        {/* Horizontal iron ring band at y = 2.05 */}
+        <Block position={[0, 2.05, 0.56]} size={[1.2, 0.08, 0.08]} color="#6f7a8a" metalness={0.55} />
+        <Block position={[0, 2.05, -0.56]} size={[1.2, 0.08, 0.08]} color="#6f7a8a" metalness={0.55} />
+      </group>
+      {dustAt > 0 && d > 0.85 ? (
+        <Puffs position={[0, 0.12, 0]} color="#d8d2c5" count={7} size={0.18} />
+      ) : null}
+    </group>
+  );
+};
+
+/**
+ * Central 100-Emerald Trapdoor Pedestal: when `drop` goes `0 -> 1`, twin oak trapdoors swing down
+ * and glittering emerald coins cascade down into Sterling's GoldMinecart!
+ */
+export const EmeraldTrapPedestal: React.FC<{
+  position: Vec3;
+  drop?: number;
+  t?: number;
+}> = ({ position, drop = 0, t = 0 }) => {
+  const d = clamp01(drop);
+  return (
+    <group position={position}>
+      {/* Stone & gold pedestal frame */}
+      <Vox kind="stoneBrick" position={[-0.55, 0.38, 0]} size={[0.24, 0.76, 0.92]} />
+      <Vox kind="stoneBrick" position={[0.55, 0.38, 0]} size={[0.24, 0.76, 0.92]} />
+      <Block position={[0, 0.78, -0.42]} size={[1.34, 0.08, 0.12]} color="#e0b130" />
+      <Block position={[0, 0.78, 0.42]} size={[1.34, 0.08, 0.12]} color="#e0b130" />
+      {/* Twin hinged trapdoor leaves */}
+      <group position={[-0.42, 0.74, 0]} rotation={[0, 0, -d * 1.35]}>
+        <Vox kind="planks" position={[0.21, 0, 0]} size={[0.42, 0.07, 0.76]} />
+      </group>
+      <group position={[0.42, 0.74, 0]} rotation={[0, 0, d * 1.35]}>
+        <Vox kind="planks" position={[-0.21, 0, 0]} size={[0.42, 0.07, 0.76]} />
+      </group>
+      {/* Overflowing 100-Emerald Chest & Coins (plunge down as trapdoor opens!) */}
+      <group position={[0, 0.78 - d * 0.72, 0]} scale={1 - d * 0.35}>
+        <Chest position={[0, 0, 0]} open={1} gold={1} />
+        <CoinPile position={[0, 0.02, 0.48]} count={12} kind="emerald" spread={0.38} />
+      </group>
+      {/* Cascading emeralds mid-drop */}
+      {d > 0.12 && d < 0.98 ? (
+        <group position={[0, 0.55 - ((t * 2.2) % 0.45), 0]}>
+          <Coin position={[-0.14, 0.2, 0.1]} kind="emerald" />
+          <Coin position={[0.16, 0.05, -0.08]} kind="emerald" />
+          <Coin position={[0.02, 0.32, 0.04]} kind="gold" />
+        </group>
+      ) : null}
+    </group>
+  );
+};
+
+/** Multi-part Gold-Trimmed Minecart packed with emeralds & gold ingots. */
+export const GoldMinecart: React.FC<{
+  position: Vec3;
   rotationY?: number;
-  scale?: number;
-}> = ({ position = [0, 0, 0], rotationY = 0, scale = 1 }) => (
-  <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-    <Vox kind="darkPlanks" position={[0, 0.28, 0]} size={[0.88, 0.26, 1.25]} />
-    {[-0.46, 0.46].map((x) =>
-      [-0.36, 0.36].map((z) => (
-        <Block key={`${x}_${z}`} position={[x, 0.22, z]} size={[0.1, 0.44, 0.44]} color="#4a321c" />
-      )),
-    )}
-    {/* Heavy dark-iron cannon barrel + red TNT breech */}
-    <Block position={[0, 0.62, 0.18]} rotation={[-0.14, 0, 0]} size={[0.46, 0.46, 1.45]} color="#2b313c" metalness={0.45} roughness={0.35} />
-    <Block position={[0, 0.56, -0.45]} size={[0.5, 0.5, 0.36]} color="#d63228" />
-    <Block position={[0, 0.56, -0.45]} size={[0.52, 0.14, 0.38]} color="#f4f1ea" />
+  loot?: number;
+}> = ({ position, rotationY = 0, loot = 1 }) => (
+  <group position={position} rotation={[0, rotationY, 0]}>
+    <Block position={[0, 0.34, 0]} size={[1.15, 0.48, 0.82]} color="#4a5260" metalness={0.6} roughness={0.35} />
+    <Block position={[0, 0.59, 0]} size={[1.2, 0.07, 0.87]} color="#e5b52e" metalness={0.45} roughness={0.35} />
+    {[
+      [-0.4, -0.43],
+      [0.4, -0.43],
+      [-0.4, 0.43],
+      [0.4, 0.43],
+    ].map(([wx, wz], i) => (
+      <Block key={i} position={[wx, 0.13, wz]} size={[0.24, 0.24, 0.08]} color="#232830" metalness={0.7} />
+    ))}
+    {loot > 0.1 ? (
+      <group position={[0, 0.56, 0]} scale={clamp01(loot)}>
+        <CoinPile position={[0, 0, 0]} count={16} kind="emerald" spread={0.36} />
+      </group>
+    ) : null}
   </group>
 );
 
-/** Shared Seamless Climax Stage for [1.hook] Frame-0 and [8.loop] close! */
-export function climaxCellStage(t: number, redPull: number): React.ReactNode {
+/** Multi-part Voxel Siege Cannon on oak carriage wheels. */
+export const VoxelCannon: React.FC<{
+  position: Vec3;
+  rotationY?: number;
+  recoil?: number;
+}> = ({ position, rotationY = 0, recoil = 0 }) => (
+  <group position={position} rotation={[0, rotationY, 0]}>
+    <Vox kind="darkPlanks" position={[0, 0.28, -recoil * 0.22]} size={[0.78, 0.34, 1.32]} />
+    {[
+      [-0.44, -0.36],
+      [0.44, -0.36],
+      [-0.44, 0.36],
+      [0.44, 0.36],
+    ].map(([wx, wz], i) => (
+      <Vox key={i} kind="log" position={[wx, 0.24, wz - recoil * 0.22]} size={[0.12, 0.48, 0.48]} />
+    ))}
+    <group position={[0, 0.64, 0.14 - recoil * 0.28]} rotation={[-0.18, 0, 0]}>
+      <Block position={[0, 0, 0]} size={[0.46, 0.46, 1.55]} color="#353b45" metalness={0.65} roughness={0.3} />
+      <Block position={[0, 0, 0.78]} size={[0.54, 0.54, 0.15]} color="#d4a428" metalness={0.5} roughness={0.35} />
+      <Block position={[0, 0.28, -0.58]} size={[0.08, 0.2, 0.08]} color="#ff6b2b" emissive="#ff5500" emissiveIntensity={0.7} />
+    </group>
+  </group>
+);
+
+/** Shared Frame-0 & [8.loop] climax stage on the sunlit Emerald Plaza! */
+export function loopPlazaStage(t: number, progress: number): React.ReactElement {
+  const slam = clamp01(progress);
   return (
     <>
       <Felint
         key="felint"
-        position={on(PLACE.cells, -0.78, 0, 0.15)}
-        rotationY={0.18 + Math.sin(t * 3) * 0.08}
-        animation={redPull > 0.5 ? "push" : "reach"}
-        face={redPull > 0.5 ? "angry" : "uneasy"}
+        position={on(PLACE.plaza, -0.82, 0, 0.35)}
+        rotationY={0.28 + slam * 0.12}
+        animation={slam > 0.45 ? "panic" : "push"}
+        face={slam > 0.45 ? "wow" : "angry"}
         time={t}
       />
       <PartnerLeo
         key="leo"
-        position={on(PLACE.cells, 0.78, 0, 0.15)}
-        rotationY={-0.18 - Math.sin(t * 3) * 0.08}
-        animation={redPull > 0.5 ? "push" : "reach"}
-        face={redPull > 0.5 ? "angry" : "uneasy"}
+        position={on(PLACE.plaza, 0.82, 0, 0.35)}
+        rotationY={-0.28 - slam * 0.12}
+        animation={slam > 0.45 ? "panic" : "push"}
+        face={slam > 0.45 ? "wow" : "angry"}
         time={t}
       />
       <EliteLead
         key="sterling"
         variant="tycoon"
         nameTag="Sterling"
-        position={on(PLACE.cells, 0, 0.96, -1.8)}
-        rotationY={0.08 + Math.sin(t * 2.5) * 0.14}
+        position={on(PLACE.plaza, 0, 0.58, -2.05)}
+        rotationY={-0.15 + slam * 0.3}
         animation="laugh"
         face="smug"
         time={t}
       />
-      <CellLeverPair position={on(PLACE.cells, -1.25, 0, 0.65)} rotationY={0.35} redPull={redPull} />
-      <CellLeverPair position={on(PLACE.cells, 1.25, 0, 0.65)} rotationY={-0.35} redPull={redPull} />
+      <BoothConsole position={on(PLACE.plaza, -1.48, 0, 0.88)} rotationY={0.35} redPull={slam} />
+      <BoothConsole position={on(PLACE.plaza, 1.48, 0, 0.88)} rotationY={-0.35} redPull={slam} />
+      <IronDropCage position={on(PLACE.plaza, -0.82, 0, 0.35)} drop={slam} dustAt={slam} />
+      <IronDropCage position={on(PLACE.plaza, 0.82, 0, 0.35)} drop={slam} dustAt={slam} />
+      <EmeraldTrapPedestal position={on(PLACE.plaza, 0, 0, -0.55)} drop={slam * 0.85} t={t} />
     </>
   );
 }
