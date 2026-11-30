@@ -17,3 +17,13 @@ This is the owner's review standard for the framework, not a claim about measure
 - Use `lookAt` in the **same space as `position`** (inside a cart group both are cart-local). It fixes head direction from the tilted/crouched neck; idle yaw and pupil darts no longer override it. `turnTowardLook` can assist planted actors but is not a substitute for a staged pivot during motion.
 - Targets aim rigid Minecraft arms, not stretchy IK. A clipped or inaccessible target routes outside the torso. Move the actor or pick the near hand if the hand cannot reach the prop. Use the rendered `gripAttachment` socket for held geometry and check the matching launch/landing mark.
 - Before shortening a shot, separate narration time from performance time. A new reverse or detail should keep the same running action and sound marks across the cut. Review the whole post-hook stretch; passing picture checks or preserving the first three seconds doesn't certify it.
+
+### ServerLore player nametags
+
+Give human player characters persistent in-world usernames across costumes, seats,
+and camera angles. Use the names in the story for named characters. Put nametags
+above the animated head (not at standing height above the feet), billboard them
+through parent rotations, and let walls hide them. Leave mobs unlabeled. When a
+shot deliberately hides a player or their identity, hide the tag too. Check the
+rendered picture for clipped tags and tags covering another player's face; reframe
+introductions as needed rather than forcing tags into screen corners.

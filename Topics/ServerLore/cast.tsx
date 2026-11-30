@@ -136,22 +136,31 @@ export const ServerNameTag: React.FC<{
   rotationY?: number;
   scale?: number;
   color?: string;
-}> = ({ text, position = [0, 2.24, 0], rotationY, scale = 1, color = "#ffffff" }) => {
+  /** Lift from an animated anchor in world-up, not in the actor’s tilted axes. */
+  rise?: number;
+}> = ({ text, position = [0, 2.24, 0], rotationY, scale = 1, color = "#ffffff", rise = 0 }) => {
   const ref = useRef<THREE.Group>(null);
   const tex = useMemo(() => wordTexture(text), [text]);
   const { width: gw } = useMemo(() => wordBitmap(text), [text]);
   const textW = Math.max(0.42, ((gw + 4) / 11) * 0.21);
   const bgW = textW + 0.24;
+  const scratch = useMemo(() => ({ parent: new THREE.Quaternion(), camera: new THREE.Quaternion(), up: new THREE.Vector3() }), []);
   useFrame(({ camera }) => {
-    if (rotationY === undefined && ref.current) {
-      ref.current.quaternion.copy(camera.quaternion);
+    const tag = ref.current;
+    if (!tag?.parent || rotationY !== undefined) return;
+    tag.parent.getWorldQuaternion(scratch.parent).invert();
+    camera.getWorldQuaternion(scratch.camera);
+    tag.quaternion.multiplyQuaternions(scratch.parent, scratch.camera);
+    if (rise) {
+      scratch.up.set(0, rise, 0).applyQuaternion(scratch.parent);
+      tag.position.set(...position).add(scratch.up);
     }
   });
   return (
     <group ref={ref} position={position} rotation={[0, rotationY ?? 0, 0]} scale={scale}>
       <mesh position={[0, 0, -0.01]}>
         <planeGeometry args={[bgW, 0.32]} />
-        <meshBasicMaterial color="#0b0e16" transparent opacity={0.76} side={THREE.DoubleSide} fog={false} />
+        <meshBasicMaterial color="#0b0e16" transparent opacity={0.76} depthWrite={false} toneMapped={false} side={THREE.DoubleSide} fog={false} />
       </mesh>
       <mesh>
         <planeGeometry args={[textW, 0.21]} />

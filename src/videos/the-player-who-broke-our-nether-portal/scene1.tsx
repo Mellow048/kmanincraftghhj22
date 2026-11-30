@@ -141,7 +141,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
   note: 'Ivo raises a block into the empty spot below the narrator’s boot and the narrator shifts forward as it catches.',
   stage: (t)=>{const insert=actionBeat(t,1.43,{windup:.26,strike:.17,recover:.37});const h=lerp([-.86,-.29,1.82],[-.46,.18,1.25],insert.contact);
     return <>{archCliff(t)}{edge()}{stair()}{workStep()}
-    {actor({id:'ivo',p:[-.89,-.91,1.79],yaw:.77,style:'lead',time:t,crouch:.39*(1-insert.drive),look:[.21,.56,.67],hand:h,held:k=>t<1.43?rock(k):null})}
+    {actor({id:'ivo',nameTag:false,p:[-.89,-.91,1.79],yaw:.77,style:'lead',time:t,crouch:.39*(1-insert.drive),look:[.21,.56,.67],hand:h,held:k=>t<1.43?rock(k):null})}
     {t>=1.43&&slab([-.42,-.13,1.26],'lastblock')}
     {actor({id:'narrator',p:[.32,0,.66],time:t,face:'wow',crouch:.78-.22*insert.drive,look:[-.37,.23,1.39],other:[-.12,.93,.67]})}
     {t>=1.43&&t<1.85&&flecks(scorch,smooth(t,1.43,1.85),'#a19387','support-dust')}

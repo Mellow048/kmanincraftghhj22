@@ -18,7 +18,7 @@ function cart(at:V,t:number,options:{id?:string;driver?:string;shake?:number;yaw
    {[-1,1].map(j=><Block key={j} position={[s*.33,.017,j*.31]} size={[.148,.16,.152]} color="#333943"/>)}
  </group>)}
  <Block position={[0,.10,0]} size={[.94,.14,1.0]} color="#4c5b68"/>
- {driver&&actor({id:'rider',p:add(lerp([-.72,-.07,-.12],[0,.16,-.07],boarding),[0,jump(boarding,.26),0]),airborne:boarding<1,effort:.26+shake*.21,recoil:Math.max(0,-shake)*.52,bank:-shake*.08,style:driver,sit:boarding,time:t,face:'wow',hand:[.43,.76,.38],other:[-.37,.74,.37],look:lerp([0,1.3,2.2],[.76,1.18,-.76],glance)})}
+ {driver&&actor({id:driver==='new'?'new':'narrator',p:add(lerp([-.72,-.07,-.12],[0,.16,-.07],boarding),[0,jump(boarding,.26),0]),airborne:boarding<1,effort:.26+shake*.21,recoil:Math.max(0,-shake)*.52,bank:-shake*.08,style:driver,sit:boarding,time:t,face:'wow',hand:[.43,.76,.38],other:[-.37,.74,.37],look:lerp([0,1.3,2.2],[.76,1.18,-.76],glance)})}
  </group>;
 }
 const we=(p:V,t:number,k=1)=><Rain center={add(p,[0,1.48,0])} t={t} area={[8.3,11]} count={29} k={k}/>;
@@ -83,7 +83,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.04',{
  {cue: '1.04', zone:'track', look:dusk,
   from: add(pt(-.58,-9.77,1.0),[1.68,1.01,3.94]),
   to: add(pt(-.58,-9.77,1.0),add([1.68,1.01,3.94],[-.20,-.085,-.19])),
-  target: pt(-.58,-9.77,1.0), fov:60, subjects:[narrator],
+  target: pt(-.05,-10.3,1.05), fov:60, subjects:[narrator,vale],
   note: 'From behind the questioner, Vale keeps his hand by the empty cart, not answering.',
   stage: (t,{p})=>((p:number,t:number)=><>{actor({id:'narrator',p:[-.53,0,-10.2],time:t,walk:move([-.60,0,-9.35],[-.72,0,-10.41],p,.07,.68),look:[.66,1.4,-11.1],hand:[-.17,1.19,-10.29]})}{actor({id:'vale',p:[.55,0,-11.06],time:t,style:'lead',yaw:-.67,look:[-.67,1.35,-10.39]})}{cart(mark(-12.05),t)}</>)(p,t),
  },

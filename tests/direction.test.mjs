@@ -13,7 +13,7 @@ import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'motion', 'avatar-rig', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`, `export { step, compressedImpact } from './src/serverlore-batch/performance';`, `export { directedCoverage } from './src/serverlore-batch/common';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'action-clock', 'blocking', 'footing', 'anim', 'story', 'motion', 'avatar-rig', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).concat(`export { grip, lidGrip } from './src/pilots/directing-proof/blocking';`, `export { step, compressedImpact } from './src/serverlore-batch/performance';`, `export { directedCoverage } from './src/serverlore-batch/common';`, `export { playerNameTag } from './src/serverlore-batch/player-names';`).join('\n'), resolveDir: root }, bundle: true, jsx: 'automatic', format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -39,6 +39,13 @@ test('one performance runs continuously through camera cuts and can trim only it
   assert.equal(insert.stage(0).dur, 2.3);
   assert.throws(() => mod.cutPerformance(lead, {duration: 2.3, rate: 0, cuts: []}), /invalid performance clock/);
   assert.throws(() => mod.cutPerformance(lead, {duration: 2.3, cuts: [{at:.73,angle:{note:' '}}]}), /need an ascending cue offset and a reason/);
+});
+
+test('ServerLore nametags persist across rigs without leaking hidden players or labelling mobs', () => {
+  assert.equal(mod.playerNameTag('aboard'), mod.playerNameTag('narrator'));
+  for (const name of ['Sela', 'Vale', 'Nia', 'Kit', 'Ivo']) assert.equal(mod.playerNameTag(name.toLowerCase()), name);
+  assert.equal(mod.playerNameTag('sela', false), undefined);
+  assert.equal(mod.playerNameTag('pig2'), undefined);
 });
 
 test('cadence reads the compiled picture clock, including an in-line cut', () => {

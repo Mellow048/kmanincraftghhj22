@@ -18,7 +18,7 @@ function Paddle({p,yaw=0,tilt=-.42}:{p:V;yaw?:number;tilt?:number}){return <grou
  <Vox kind="planks" position={[0,-.77,0]} size={[.25,.39,.085]} tint="#bf7e47" />
 </group>}
 function Shield({p}:{p:V}){return <group position={p}><Vox kind="planks" size={[.56,.79,.095]} tint="#b47c52"/><Block position={[0,.34,.057]} size={[.55,.09,.03]} color="#bfc0bd"/><Block position={[0,-.34,.056]} size={[.55,.09,.03]} color="#bfc0bd"/><Block position={[0,0,.068]} size={[.16,.15,.048]} color="#d0c8a8"/></group>}
-function skiff(p:V,yaw:number,t:number,o:{id?:string;crouch?:number;sela?:boolean;viewer?:boolean;farmer?:boolean;rescue?:boolean;helper?:string;row?:boolean;strain?:number;pair?:boolean;fall?:number;duck?:number;arrival?:number}={}){
+function skiff(p:V,yaw:number,t:number,o:{id?:string;hidePlayerTags?:boolean;crouch?:number;sela?:boolean;viewer?:boolean;farmer?:boolean;rescue?:boolean;helper?:string;row?:boolean;strain?:number;pair?:boolean;fall?:number;duck?:number;arrival?:number}={}){
  const stroke=o.row?Math.sin(t*6.4):0, reach=o.row?Math.cos(t*6.4):0;
  const thrust=o.row?1:0, landing=o.fall??0;
  const roll=.075*stroke+.027*Math.sin(t*2.6)-.11*landing+.12*(o.strain??0);
@@ -32,14 +32,14 @@ function skiff(p:V,yaw:number,t:number,o:{id?:string;crouch?:number;sela?:boolea
    <Vox kind="planks" position={[0,.21,s*.32]} size={[.91,.09,.18]} tint="#865334" />
    <Block position={[s*.568,.18,0]} size={[.022,.083,1.49]} color="#865537" />
   </group>)}
-  {o.viewer&&actor({id:'aboard',p:[-.28,.15,-.28],sit:1-.35*(o.crouch??0),crouch:o.crouch??o.duck??0,
+  {o.viewer&&actor({id:'aboard',nameTag:o.hidePlayerTags||o.sela?false:undefined,p:[-.28,.15,-.28],sit:1-.35*(o.crouch??0),crouch:o.crouch??o.duck??0,
     face:o.crouch?'calm':o.farmer?'wow':'brave',yaw:o.farmer?-.58-(o.arrival??0)*.34:0,time:t,
     look:lerp([-.10,.92,1.52],[.36,1.06,-.35],o.arrival??Number(!!o.farmer)),
     effort:o.row&&(!o.sela||o.pair)?.33+.50*reach:0,recoil:landing,bank:-roll*.83,
     hand:o.row&&(!o.sela||o.pair)?add(rowHand(1),[0,0,-.55]):undefined,held:o.row&&(!o.sela||o.pair)?paddle(1):undefined})}
-  {o.sela&&actor({id:'rower',p:[0,.15,.33],sit:1,style:'lead',time:t,face:'brave',
+  {o.sela&&actor({id:'sela',nameTag:o.hidePlayerTags?false:undefined,p:[0,.15,.33],sit:1,style:'lead',time:t,face:'brave',
     hand:rowHand(1),other:rowHand(-1),effort:thrust*(.34+.54*reach),recoil:landing+(o.strain??0),bank:-roll*.7,held:paddle(1)})}
-  {o.helper&&actor({id:'helper-row',p:[0,.15,.33],sit:1,style:o.helper,time:t,face:'brave',
+  {o.helper&&actor({id:o.helper==='helper'?'guard2':'guard1',p:[0,.15,.33],sit:1,style:o.helper,time:t,face:'brave',
     hand:rowHand(1),other:rowHand(-1),effort:thrust*(.34+.54*reach),bank:-roll*.7,held:paddle(1)})}
   {o.farmer&&<Villager position={[o.viewer?.32:0,.20,-.36]} scale={.75} sit hat="straw" rotationY={o.viewer?-.57:0} turn={-.3+.26*Math.sin(t*2.1)} tilt={-roll} lean={landing*.23}/>}
   {o.arrival!==undefined&&!o.farmer&&<Villager position={add(lerp(o.rescue?[.06,.29,.73]:[.39,.59,-1.25],[.32,.20,-.36],o.arrival),[0,jump(o.arrival,.18),0])}
@@ -84,7 +84,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
   to: [-2.78,1.55,-.61],
   target:[.53,.38,3.15], targetTo:[.45,.38,1.64], fov:62,subjects:[boat],
   note:'Cold open from behind the mooring post: Sela rows the last hull away, leaving the mooring post empty.',
-  stage:(t,{p})=><>{skiff(lerp([.56,-.32,3.43],[.44,-.32,1.39],smooth(p,-.24,1.31)),Math.PI,t,{sela:true,row:true})}<Vox kind="log" position={[.95,.16,4.02]} size={[.18,.48,.18]}/></>,
+  stage:(t,{p})=><>{skiff(lerp([.56,-.32,3.43],[.44,-.32,1.39],smooth(p,-.24,1.31)),Math.PI,t,{sela:true,row:true,hidePlayerTags:true})}<Vox kind="log" position={[.95,.16,4.02]} size={[.18,.48,.18]}/></>,
  },
  {cue: '1.01', zone:'river', look:dusk,
   cut: 0.87,
@@ -99,28 +99,28 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.03',{
   to: add(pt(.40,3.66,.24),add([-.59,2.95,4.12],[-.20,-.085,-.19])),
   target: pt(.40,3.66,.24), fov:57, subjects:[boat],
   note: 'Over the pier: three fresh oak hulls splash down, then the next cut shows the last one.',
-  stage: (t,{p})=>((p:number,t:number)=><>{[0,1,2].map(i=>skiff([.78+i*1.31,-.32+.63*(1-compressedImpact(p,.055+i*.09,.30+i*.09,.62+i*.09)),3.57],.10,t,{id:i===0?'boat':`boat${i}`}))}{actor({id:'friend',p:[.59,.09,4.97],style:'friend',time:t,crouch:smooth(p,.08,.41),hand:[.66,.33,4.40]})}</>)(p,t),
+  stage: (t,{p})=>((p:number,t:number)=><>{[0,1,2].map(i=>skiff([.78+i*1.31,-.32+.63*(1-compressedImpact(p,.055+i*.09,.30+i*.09,.62+i*.09)),3.57],.10,t,{id:i===0?'boat':`boat${i}`}))}{actor({id:'guard1',p:[.59,.09,4.97],style:'friend',time:t,crouch:smooth(p,.08,.41),hand:[.66,.33,4.40]})}</>)(p,t),
  },
  {cue: '1.03', zone:'river', look:dark,
   from: add(pt(.50,3.51,.71),[-2.46,2.31,-2.15]),
   to: add(add(pt(.50,3.51,.71),delta(tied,[.53,-.32,3.15])),[-2.79,1.25,-2.39]),
   target: pt(.50,3.51,.71), targetTo:add(pt(.50,3.51,.71),delta(tied,[.53,-.32,3.15])), fov:58, subjects:[sitting],
   note: 'From behind the mooring posts, the narrator ducks beneath the oak rim.',
-  stage: (t,{p})=>((p:number,t:number)=>skiff(path(p,tied,[.53,-.32,3.15]),Math.PI,t,{viewer:true,crouch:.30+.64*smooth(p,.10,.64)}))(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>skiff(path(p,tied,[.53,-.32,3.15]),Math.PI,t,{viewer:true,hidePlayerTags:true,crouch:.30+.64*smooth(p,.10,.64)}))(p,t),
  },
  {cue: '1.04', zone:'river', look:dark,
   from: add(pt(-.29,6.08,.95),[2.23,1.55,-3.72]),
   to: add(pt(-.24,4.83,.97),add([2.23,1.55,-3.72],[-.20,-.085,-.19])),
   target: pt(-.29,6.08,.95), targetTo:pt(-.24,4.83,.97), fov:62, subjects:[crew],
   note: 'From water level, Sela runs between the two torches to the last hull.',
-  stage: (t,{p})=>((p:number,t:number)=>{const w=move(pt(-.61,7.74,.09),pt(-.37,4.49,.09),p,.05,.94);return <>{actor({id:'sela',p:dock,time:t,style:'lead',walk:w,run:true,look:tied})}{skiff(tied,Math.PI,t,{viewer:true,crouch:.94})}</>})(p,t),
+  stage: (t,{p})=>((p:number,t:number)=>{const w=move(pt(-.61,7.74,.09),pt(-.37,4.49,.09),p,.05,.94);return <>{actor({id:'sela',p:dock,time:t,style:'lead',walk:w,run:true,look:tied})}{skiff(tied,Math.PI,t,{viewer:true,hidePlayerTags:true,crouch:.94})}</>})(p,t),
  },
  {cue: '2.01', zone:'river', look:dark,
   from: add(pt(.27,3.82,.75),[1.74,2.40,4.49]),
   to: add(pt(.27,3.82,.75),add([1.74,2.40,4.49],[-.20,-.085,-.19])),
   target: pt(.27,3.82,.75), fov:62, subjects:[crew,boat],
   note: 'See Sela put both feet on the edge and grab the boat before she shoves off.',
-  stage: (t,{p})=>((p:number,t:number)=><>{skiff(tied,Math.PI,t,{viewer:true,crouch:.94})}{actor({id:'sela',p:embark,time:t,style:'lead',walk:move([-.38,.09,4.99],[.04,.09,4.51],p,.03,.48),crouch:smooth(p,.24,.71)*.69,hand:[.48,.31,4.14],look:[.38,.46,3.22],effort:accent(p,.29,.59,.94),other:lerp([-.03,.78,4.58],[.22,.34,4.19],smooth(p,.17,.55))})}</>)(p,t),
+  stage: (t,{p})=>((p:number,t:number)=><>{skiff(tied,Math.PI,t,{viewer:true,hidePlayerTags:true,crouch:.94})}{actor({id:'sela',p:embark,time:t,style:'lead',walk:move([-.38,.09,4.99],[.04,.09,4.51],p,.03,.48),crouch:smooth(p,.24,.71)*.69,hand:[.48,.31,4.14],look:[.38,.46,3.22],effort:accent(p,.29,.59,.94),other:lerp([-.03,.78,4.58],[.22,.34,4.19],smooth(p,.17,.55))})}</>)(p,t),
  },
  {cue: '2.02', zone:'river', look:dark,
   from: add(pt(.66,3.36,.59),[2.15,1.74,-2.95]),

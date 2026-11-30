@@ -1,6 +1,8 @@
 import type {ReactNode} from 'react';
 import {AvatarAimMode, Block, MinecraftAvatar, Vox, blendPose, defineFilm, gaitPose, getPose, storyScene, type ShotSubject, type StoryShot, type Timing, type Vec3} from '../engine';
 import {step} from './performance';
+import {ServerNameTag} from '../../Topics/ServerLore/cast';
+import {playerNameTag} from './player-names';
 import {cutPerformance} from "../engine/action-clock";
 
 export type V=Vec3;
@@ -21,11 +23,12 @@ const colors:Record<string,[string,string,string,string]>={
   friend:['#729853','#322d2d','#b87d53','#344c36'], helper:['#a569af','#452b24','#eaac79','#3e3055'],
   new:['#2ca591','#5b3427','#c59067','#33434e'], guard:['#b47959','#372f36','#a96f51','#44383b'],
 };
-export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other, handSide='right', effort=0, bank=0, recoil=0, airborne=false }: {
+export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, sit=0, crouch=0, run=false, look, hand, held, other, handSide='right', effort=0, bank=0, recoil=0, airborne=false, nameTag }: {
   id:string;p:V;time?:number;style?:string;walk?:Move;yaw?:number;sit?:number;crouch?:number;run?:boolean;
-  effort?:number;bank?:number;recoil?:number;airborne?:boolean;
+  nameTag?:string|false;effort?:number;bank?:number;recoil?:number;airborne?:boolean;
   face?:'calm'|'smile'|'wow'|'fear'|'brave';look?:V;hand?:V;held?:(h:V)=>ReactNode;other?:V;handSide?:'left'|'right';
 }) {
+  const username=playerNameTag(id,nameTag);
   const [shirt,hair,skin,legs]=colors[style]??colors.viewer;
   const at=walk?.position??p, dir=yaw??walk?.rotationY??0, rolling=walk?.moving??false, gait=run?'run':'walk';
   const idle=getPose('idle',time);
@@ -37,6 +40,7 @@ export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, s
     bodyRoll:stance.bodyRoll+bank, bodyY:stance.bodyY-recoil*.08};
   return <MinecraftAvatar key={id} position={at} rotationY={dir} animation={airborne?'jump':rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
     pose={planted} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} turnTowardLook={yaw===undefined&&!walk&&!sit} outfit="tee" plantFeet={!airborne} breath={.64} weightShift={.46}
+    head={username?<ServerNameTag text={username} position={[0,0,0]} rise={.47}/>:undefined}
     handTargets={hand||other?{right:handSide==='right'?hand:other,left:handSide==='left'?hand:other,weight:.97}:undefined}
     gripAttachment={held?grips=>held(grips[handSide]):undefined}/>;
 }
