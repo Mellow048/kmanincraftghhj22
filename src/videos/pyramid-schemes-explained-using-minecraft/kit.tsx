@@ -20,8 +20,8 @@ import {
   storyScene,
 } from "../../../Topics/Explainer";
 import type { CitizenVariant } from "../../../Topics/Explainer";
-import { Block, Clouds, Dust, GodRay, LightPool, Sign, Torch, Vox, clamp01, moveBetween, useFilmTime } from "../../engine";
-import type { Timing, Vec3 } from "../../engine";
+import { Block, Clouds, Dust, GodRay, LightPool, Sign, Torch, Vox, blendPose, clamp01, getPose, moveBetween, useFilmTime } from "../../engine";
+import type { Pose, Timing, Vec3 } from "../../engine";
 import { OpeningChest } from "../../../Topics/ServerLore";
 import { Puffs } from "../../../Topics/Shared";
 import timingData from "./timing.json";
@@ -52,6 +52,105 @@ export const PLACE = {
 };
 
 export const VARIANTS: CitizenVariant[] = ["sam", "alex", "maya", "builder", "leo"];
+
+/** Exact Y yaw turning `from` squarely toward 3D `to` (`+Z` forward convention). */
+export function faceTo(from: Vec3, to: Vec3): number {
+  return Math.atan2(to[0] - from[0], to[2] - from[2]);
+}
+
+/** Energetic clock scaling for crisp avatar animations. */
+export function fastClock(t: number, mult = 1.95, phase = 0): number {
+  return t * mult + phase;
+}
+
+/** Build a complete Pose from partial joint overrides on top of idle. */
+function mkPose(p: Partial<Pose>): Pose {
+  return { ...getPose("idle", 0), ...p };
+}
+
+/** Physical hand-off / deposit / grab pose (`0..0.48` extend -> `0.48..1` pull back). */
+export function reachGrabPose(progress: number, high = false): Pose {
+  const p = clamp01(progress);
+  const armTarget = high ? -2.2 : -1.48;
+  if (p < 0.48) {
+    const u = ease(p / 0.48);
+    return mkPose({
+      torso: [0.16 * u, -0.14 * u, 0],
+      head: [(high ? -0.3 : 0.1) * u, 0.1 * u, 0],
+      armR: [armTarget * u, 0.08 * u, -0.06 * u],
+      armL: [-0.34 * u, 0, 0.18 * u],
+      legR: [0.16 * u, 0, 0],
+      legL: [-0.16 * u, 0, 0],
+      bodyY: high ? 0.05 * u : -0.04 * u,
+    });
+  }
+  const u = ease((p - 0.48) / 0.52);
+  return mkPose({
+    torso: [0.16 * (1 - u), -0.14 + 0.24 * u, 0],
+    head: [(high ? -0.3 : 0.1) * (1 - u), 0.1 * (1 - u), 0],
+    armR: [armTarget + (-0.95 - armTarget) * u, 0.08 * (1 - u), -0.06],
+    armL: [-0.34 - 0.22 * u, 0, 0.18],
+    legR: [0.16 * (1 - u), 0, 0],
+    legL: [-0.16 * (1 - u), 0, 0],
+    bodyY: (high ? 0.05 : -0.04) * (1 - u),
+  });
+}
+
+/** Two-handed physical chest-lid lift pose (eliminates magic self-opening lids!). */
+export function openChestPose(progress: number): Pose {
+  const p = clamp01(progress);
+  if (p < 0.4) {
+    const u = ease(p / 0.4);
+    return mkPose({
+      torso: [0.36 * u, 0, 0],
+      head: [0.28 * u, 0, 0],
+      armR: [-1.26 * u, 0, -0.08 * u],
+      armL: [-1.26 * u, 0, 0.08 * u],
+      legR: [0.12 * u, 0, 0],
+      legL: [-0.12 * u, 0, 0],
+      bodyY: -0.08 * u,
+    });
+  }
+  const u = ease((p - 0.4) / 0.6);
+  return mkPose({
+    torso: [0.36 - 0.24 * u, 0, 0],
+    head: [0.28 - 0.1 * u, 0, 0],
+    armR: [-1.26 - 0.64 * u, 0, -0.14],
+    armL: [-1.26 - 0.64 * u, 0, 0.14],
+    legR: [0.12 * (1 - u), 0, 0],
+    legL: [-0.12 * (1 - u), 0, 0],
+    bodyY: -0.08 + 0.08 * u,
+  });
+}
+
+/** Snappy shock/recoil pose. */
+export function shockRecoilPose(t: number): Pose {
+  const u = ease(clamp01(t * 2.8));
+  return blendPose(
+    getPose("idle", 0),
+    mkPose({
+      torso: [-0.24, 0, 0],
+      head: [-0.16, Math.sin(t * 14) * 0.08, 0],
+      armR: [-1.75, 0, -0.46],
+      armL: [-1.75, 0, 0.46],
+      legR: [-0.14, 0, 0],
+      legL: [0.14, 0, 0],
+      bodyY: 0.06,
+    }),
+    u,
+  );
+}
+
+/** Slumped/defeated posture for bottom-row losers. */
+export function sadPose(t = 0): Pose {
+  return mkPose({
+    torso: [0.24 + Math.sin(t * 2.4) * 0.03, 0, 0],
+    head: [0.38 + Math.sin(t * 2.4) * 0.04, 0, 0],
+    armR: [0.08, 0, -0.06],
+    armL: [0.08, 0, 0.06],
+    bodyY: -0.06,
+  });
+}
 
 export {
   Arrow,
@@ -98,6 +197,41 @@ export const Emerald: React.FC<{ position?: Vec3; scale?: number; spin?: number 
   </group>
 );
 
+/** Emerald physically held inside avatar right hand (`[0, -11*PX, 0]`). */
+export const HeldEmerald: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+  <group position={[0, -0.05, 0.16]} rotation={[Math.PI * 0.5, 0, 0]} scale={scale}>
+    <Emerald scale={0.95} />
+  </group>
+);
+
+/** Vertical-plane Pickaxe physically held inside avatar right hand (`[0, -11*PX, 0]`). */
+export const HeldPickaxe: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+  <group position={[0, -0.04, 0.05]} rotation={[Math.PI * 0.68, 0, 0]} scale={scale}>
+    <Block position={[0, 0.38, 0]} size={[0.07, 0.84, 0.07]} color="#6b4423" />
+    <Block position={[0, 0.76, 0]} size={[0.07, 0.11, 0.56]} color="#b8c4d0" metalness={0.45} roughness={0.35} />
+    <Block position={[0, 0.69, 0.28]} size={[0.06, 0.12, 0.12]} color="#dce6f0" />
+    <Block position={[0, 0.69, -0.28]} size={[0.06, 0.12, 0.12]} color="#dce6f0" />
+  </group>
+);
+
+/** Vertical-plane Iron Sword physically held inside avatar right hand (`[0, -11*PX, 0]`). */
+export const HeldIronSword: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+  <group position={[0, -0.04, 0.06]} rotation={[Math.PI * 0.68, 0, 0]} scale={scale}>
+    <Block position={[0, 0.12, 0]} size={[0.07, 0.24, 0.07]} color="#5c3d22" />
+    <Block position={[0, 0.26, 0]} size={[0.08, 0.07, 0.30]} color="#4a4e54" />
+    <Block position={[0, 0.62, 0]} size={[0.055, 0.68, 0.12]} color="#dce4ec" metalness={0.45} roughness={0.35} />
+    <Block position={[0, 0.99, 0]} size={[0.045, 0.12, 0.08]} color="#f4f8fc" />
+  </group>
+);
+
+/** Fresh baked Bread loaf physically held inside avatar right hand (`[0, -11*PX, 0]`). */
+export const HeldBreadLoaf: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+  <group position={[0, -0.06, 0.2]} rotation={[Math.PI * 0.45, 0, 0]} scale={scale}>
+    <Block position={[0, 0, 0]} size={[0.24, 0.18, 0.42]} color="#c98532" />
+    <Block position={[0, 0.09, 0]} size={[0.18, 0.06, 0.34]} color="#e3a852" />
+  </group>
+);
+
 /** Stack of glowing green Minecraft Emerald blocks. */
 export const EmeraldStack: React.FC<{ position?: Vec3; count?: number; scale?: number }> = ({
   position = [0, 0, 0],
@@ -118,7 +252,7 @@ export const EmeraldStack: React.FC<{ position?: Vec3; count?: number; scale?: n
   </group>
 );
 
-/** Crisp crafted Minecraft Iron Sword prop for real-value comparison (`3.nothing`, `4.ask`). */
+/** Crafted Iron Sword world prop. */
 export const IronSwordProp: React.FC<{ position?: Vec3; rotation?: Vec3; scale?: number }> = ({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
@@ -132,7 +266,7 @@ export const IronSwordProp: React.FC<{ position?: Vec3; rotation?: Vec3; scale?:
   </group>
 );
 
-/** Warm baked golden Minecraft Bread loaf prop (`3.nothing`, `4.ask`). */
+/** Warm baked golden Bread loaf world prop. */
 export const BreadLoafProp: React.FC<{ position?: Vec3; rotation?: Vec3; scale?: number }> = ({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
@@ -146,10 +280,7 @@ export const BreadLoafProp: React.FC<{ position?: Vec3; rotation?: Vec3; scale?:
   </group>
 );
 
-/**
- * Multi-tier 3D Minecraft Gold & Quartz Pyramid with progressive tier reveal (`tiers: 1..4`)
- * AND dramatic tumbling debris collapse (`collapse: 0..1`) for `3.stamp`!
- */
+/** Multi-tier 3D Gold & Quartz Pyramid with progressive tier reveal AND tumbling debris collapse! */
 export const GoldPyramid: React.FC<{
   position?: Vec3;
   tiers?: number;
@@ -159,9 +290,9 @@ export const GoldPyramid: React.FC<{
 }> = ({ position = [0, 0, 0], tiers = 4, collapse = 0, highlightTier = -1, scale = 1 }) => {
   const c = clamp01(collapse);
   const specs = [
-    { w: 3.1, h: 0.52, y: 0.26, col: "#b88a28", trim: "#8c6618", scatter: [-0.7, -0.05, 0.5, 0.45] },
-    { w: 2.35, h: 0.52, y: 0.78, col: "#cfa030", trim: "#9e741c", scatter: [0.65, -0.35, -0.45, -0.55] },
-    { w: 1.6, h: 0.52, y: 1.3, col: "#e6b83a", trim: "#b88d22", scatter: [-0.5, -0.8, -0.35, 0.7] },
+    { w: 3.1, h: 0.52, y: 0.26, col: "#b88a28", trim: "#8c6618", scatter: [-0.75, -0.05, 0.55, 0.45] },
+    { w: 2.35, h: 0.52, y: 0.78, col: "#cfa030", trim: "#9e741c", scatter: [0.7, -0.35, -0.45, -0.55] },
+    { w: 1.6, h: 0.52, y: 1.3, col: "#e6b83a", trim: "#b88d22", scatter: [-0.55, -0.8, -0.35, 0.7] },
     { w: 0.9, h: 0.52, y: 1.82, col: "#ffd64a", trim: "#e6b83a", scatter: [0.35, -1.3, 0.4, -0.8] },
   ];
   return (
@@ -187,7 +318,6 @@ export const GoldPyramid: React.FC<{
           </group>
         );
       })}
-      {/* Broken flying golden debris cubes during collapse */}
       {c > 0.15
         ? [
             [-1.6, 0.4, 1.3], [1.7, 0.5, 1.1], [-1.2, 0.8, -1.4], [1.4, 0.7, -1.2], [0.2, 0.35, 1.9],
@@ -207,29 +337,23 @@ export const GoldPyramid: React.FC<{
   );
 };
 
-/**
- * Multi-block textured Voxel Minecraft Earth with stepped spherical layers, emerald continents,
- * desert gold, snow-white polar ice caps, AND orbiting chunky Minecraft clouds (replaces plastic blue cube!).
- */
+/** Multi-block textured Voxel Minecraft Earth with continents, polar caps, and orbiting clouds. */
 export const VoxelPlanet: React.FC<{ position?: Vec3; scale?: number; spin?: number }> = ({
   position = [0, 0, 0],
   scale = 1,
   spin = 0,
 }) => {
   const t = useFilmTime();
-  const rot = spin || t * 0.55;
+  const rot = spin || t * 0.65;
   return (
     <group position={position} scale={scale}>
       <group rotation={[0.2, rot, 0.12]}>
-        {/* Stepped multi-block voxel ocean sphere */}
         <Block position={[0, 0, 0]} size={[1.65, 1.65, 1.65]} color="#1c68c4" />
         <Block position={[0, 0, 0]} size={[1.95, 1.25, 1.25]} color="#2176d6" />
         <Block position={[0, 0, 0]} size={[1.25, 1.95, 1.25]} color="#1e70cc" />
         <Block position={[0, 0, 0]} size={[1.25, 1.25, 1.95]} color="#2176d6" />
-        {/* Polar ice caps (north & south) */}
         <Block position={[0, 1.0, 0]} size={[0.88, 0.14, 0.88]} color="#f0f6ff" />
         <Block position={[0, -1.0, 0]} size={[0.88, 0.14, 0.88]} color="#e6f0fc" />
-        {/* Emerald green Minecraft continents wrapped around all 4 faces */}
         <Block position={[-0.25, 0.25, 0.96]} size={[0.72, 0.58, 0.12]} color="#42a83c" />
         <Block position={[0.35, -0.22, 0.96]} size={[0.52, 0.62, 0.12]} color="#54bf4a" />
         <Block position={[0.25, 0.35, 0.99]} size={[0.32, 0.24, 0.08]} color="#e0c268" />
@@ -239,7 +363,6 @@ export const VoxelPlanet: React.FC<{ position?: Vec3; scale?: number; spin?: num
         <Block position={[0.15, 0.22, -0.96]} size={[0.78, 0.66, 0.12]} color="#3c9e38" />
         <Block position={[-0.38, -0.25, -0.96]} size={[0.45, 0.48, 0.12]} color="#52bd48" />
       </group>
-      {/* Orbiting white Minecraft voxel clouds */}
       <group rotation={[0.15, -rot * 1.45, 0]}>
         <Block position={[1.38, 0.32, 0.2]} size={[0.22, 0.14, 0.58]} color="#ffffff" opacity={0.88} castShadow={false} />
         <Block position={[-1.35, -0.24, -0.3]} size={[0.22, 0.14, 0.66]} color="#ffffff" opacity={0.85} castShadow={false} />

@@ -1,355 +1,495 @@
 import type React from "react";
 import {
-  Balance,
+  BarChart,
   BreadLoafProp,
   CitizenLead,
+  CoinPile,
+  CompareChestPair,
   EliteLead,
-  Emerald,
-  EmeraldStack,
   Felint,
   GoldPyramid,
+  HeldBreadLoaf,
+  HeldIronSword,
+  IngotStack,
   IronSwordProp,
   OpeningChest,
   PLACE,
   Puffs,
+  ShopStall,
   StoneBillboard,
-  VARIANTS,
   cam,
   ease,
+  faceTo,
+  fastClock,
   moveBetween,
   on,
-  pop,
+  openChestPose,
   ramp,
+  reachGrabPose,
+  sadPose,
+  shockRecoilPose,
   storyScene,
   subActor,
   subProp,
   timing,
-  wordAt,
 } from "./kit";
 
 /**
- * Film 3 Scene 3 (14 shots): Morning Stall + Empty Chests + Dramatic Tumbling Gold Pyramid Collapse + 80% Lose + Balance Scale Lesson + Seamless Frame-0 Loop!
+ * Film 3 Scene 3 (14 cues -> 24 visceral collapse & real-world takeaway sub-cuts!):
+ * - Physical two-handed empty-chest opening (`3.empty`, ZERO self-opening lid!)
+ * - 2-CUT MASSIVE PYRAMID COLLAPSE WITH EARTHQUAKE TREMOR & FLYING GOLD DEBRIS (`3.stamp`)!
+ * - 80% Loser stat punch + Smug Sterling poofing offline with gold vault + Real-product checklist + Seamless loop!
  * Cues: 3.stop .. 4.loop
  */
 export const scene3 = storyScene(timing, {
   id: "scene3",
-  title: "The Inevitable Collapse",
+  title: "The Collapse & The Rule",
   shots: [
+    // ---- 3.stop (2.03s) -> 2 eerie quiet morning cuts: zero new recruits arrive! ----
     {
       cue: "3.stop",
-      ...cam.sweep({ on: on(PLACE.city, 0, 1.2, -3.2), dist: 9.8, distTo: 8.6, fromYaw: -22, toYaw: 16, pitch: 10, fov: 48 }),
+      ...cam.push({ on: on(PLACE.city, 0, 1.1, -1.6), dist: 10.6, to: 9.0, yaw: 14, pitch: 10, fov: 48 }),
       zone: "city",
-      look: "overworld-day",
-      hud: { clock: "NEXT MORNING · NO NEW BUYERS" },
-      subjects: [subActor("wait-a"), subActor("wait-b")],
-      note: "Dead silence on the sunny boulevard: bottom-row buyers pace anxiously outside the empty gold booth waiting for newcomers who never show up!",
+      look: "overworld-night",
+      hud: { clock: "NEXT MORNING · ZERO NEWCOMERS" },
+      subjects: [subActor("felint-wait-m")],
+      note: "Eerie silence: Felint paces looking left and right across the deserted square — nobody new walks up to join!",
       stage: (t) => {
-        const w1 = moveBetween(on(PLACE.city, -1.2, 0, -2.5), on(PLACE.city, -0.8, 0, -1.6), t, 0, 1.4);
-        const w2 = moveBetween(on(PLACE.city, 1.2, 0, -2.5), on(PLACE.city, 0.8, 0, -1.6), t, 0, 1.4);
+        const w = moveBetween(on(PLACE.city, -0.9, 0, -1.8), on(PLACE.city, 0.3, 0, -1.4), t, 0, 0.95);
         return (
           <>
-            <group key="wait-a" position={w1.position}>
-              <CitizenLead variant="alex" rotationY={w1.moving ? w1.rotationY : 0.25} animation={w1.moving ? "walk" : "lookAround"} animDistance={w1.animDistance} face="uneasy" time={t} />
+            <group key="felint-wait-m" position={w.position}>
+              <Felint showNameTag rotationY={w.moving ? w.rotationY : 0.14} animation={w.moving ? "walk" : "lookAround"} animDistance={w.animDistance * 1.1} face="uneasy" time={fastClock(t, 1.8)} />
             </group>
-            <group key="wait-b" position={w2.position}>
-              <CitizenLead variant="builder" rotationY={w2.moving ? w2.rotationY : -0.25} animation={w2.moving ? "walk" : "lookAround"} animDistance={w2.animDistance} face="frown" time={t} phase={0.6} />
+            <Puffs position={on(PLACE.city, -1.8 + t * 2.2, 0.25, -0.4)} color="#9aa4b2" count={6} size={0.18} />
+          </>
+        );
+      },
+    },
+    {
+      cue: "3.stop",
+      cut: 1.02,
+      ...cam.front({ actor: on(PLACE.city, 0.3, 0, -1.4), facing: 0.14, dist: 6.0, to: 5.1, side: -16, pitch: 8, fov: 46, ease: "outExpo" }),
+      zone: "city",
+      look: "overworld-night",
+      subjects: [subActor("felint-dread")],
+      note: "Tense close-up: Felint freezes with sinking dread realizing recruitment has hit a dead wall!",
+      stage: (t) => (
+        <group key="felint-dread" position={on(PLACE.city, 0.3, Math.sin(t * 3) * 0.03, -1.4)}>
+          <Felint showNameTag rotationY={0.14} animation="lookAround" face="scared" time={fastClock(t, 2.0)} />
+        </group>
+      ),
+    },
+
+    // ---- 3.empty (2.57s) -> 2 PHYSICAL EMPTY-CHEST CUTS (ZERO SELF-OPENING LID!) ----
+    {
+      cue: "3.empty",
+      ...cam.push({ on: on(PLACE.city, 0, 1.05, 0.2), dist: 9.2, to: 7.8, yaw: -32, pitch: 11, fov: 48 }),
+      zone: "city",
+      look: "overworld-night",
+      hud: { banner: { text: "0 EMERALDS INSIDE!!", color: "#ff443a" } },
+      subjects: [subActor("open-a"), subProp("empty-chest-a", [0, 0.55, 0], [1.1, 1.1, 0.9])],
+      note: "Cut 1 (Physical lid-lift!): Bottom-row citizens lean forward gripping oak chest latches (`openChestPose`) flinging them open!",
+      stage: (t) => {
+        const chestPos = on(PLACE.city, 0.0, 0, -0.4);
+        const actorPos = on(PLACE.city, -0.1, 0, 0.72);
+        const p = ramp(t, 0.05, 1.15);
+        const openAmt = ease(ramp(p, 0.35, 0.92));
+        return (
+          <>
+            <group key="open-a" position={actorPos}>
+              <CitizenLead variant="sam" rotationY={faceTo(actorPos, chestPos)} pose={openChestPose(p)} face="wow" />
             </group>
+            <group key="empty-chest-a" position={chestPos}>
+              <OpeningChest open={openAmt} />
+            </group>
+            <CitizenLead variant="maya" position={on(PLACE.city, 1.5, 0, 0.6)} rotationY={-0.6} animation="panic" face="fear" time={fastClock(t, 2.2)} />
           </>
         );
       },
     },
     {
       cue: "3.empty",
-      ...cam.sweep({ on: on(PLACE.city, 0, 1.0, 2.2), dist: 9.6, distTo: 8.2, fromYaw: 28, toYaw: -14, pitch: 14, fov: 48 }),
+      cut: 1.28,
+      ...cam.push({ on: on(PLACE.city, 0, 1.0, 0.1), dist: 8.2, to: 7.0, yaw: 18, pitch: 12, fov: 48, ease: "outExpo" }),
       zone: "city",
-      look: "overworld-day",
-      hud: { banner: { text: "CHESTS: 0 EMERALDS!", color: "#ff4b3e" } },
-      subjects: [subActor("e-citizen"), subProp("e-chest", [0, 0.45, 0], [0.95, 0.95, 0.95])],
-      note: "Heart-sinking reveal: Maya throws open her wooden chest finding zero emeralds inside and throws up her hands in shock!",
+      look: "overworld-night",
+      subjects: [subActor("empty-recoil"), subProp("empty-chest-b", [0, 0.55, 0], [1.1, 1.1, 0.9])],
+      note: "Cut 2: Grey cobweb dust puffs out of the bone-empty oak chest as citizens stagger back in shockRecoilPose!",
+      stage: (t) => (
+        <>
+          <group key="empty-chest-b" position={on(PLACE.city, -0.5, Math.sin(t * 8) * 0.03, -0.4)}>
+            <OpeningChest open={1} />
+          </group>
+          <group key="empty-recoil" position={on(PLACE.city, 0.7, Math.sin(Math.min(1, t * 2.5) * Math.PI) * 0.14, 0.55)}>
+            <CitizenLead variant="sam" rotationY={-0.55} pose={shockRecoilPose(t * 1.8)} face="fear" />
+          </group>
+          <Puffs position={on(PLACE.city, -0.5, 0.95, -0.4)} color="#9aa4b2" count={12} size={0.2} />
+        </>
+      ),
+    },
+
+    // ---- 3.stamp (2.63s!) -> 2 MASSIVE EARTHQUAKE PYRAMID COLLAPSE CUTS! ----
+    {
+      cue: "3.stamp",
+      ...cam.push({ on: on(PLACE.city, 0, 1.35, 0.6), dist: 11.8, to: 10.2, yaw: -16, pitch: 10, fov: 50 }),
+      zone: "city",
+      look: "overworld-night",
+      hud: { banner: { text: "CRACK... COLLAPSE!!", color: "#ff443a" } },
+      impacts: [
+        { at: 0.25, amp: 0.18, dur: 0.24 },
+        { at: 0.85, amp: 0.22, dur: 0.28 },
+      ],
+      subjects: [subProp("pyr-crack", [0, 1.0, 0], [3.1, 2.2, 3.1]), subActor("flee-a")],
+      note: "Cut 1: Violent tremor! Golden pyramid begins fracturing and sliding apart while terrified citizens sprint away!",
       stage: (t) => {
-        const op = ease(ramp(t, 0.08, wordAt("3.empty", "zero") + 0.15));
+        const col = ease(ramp(t, 0.12, 1.25)) * 0.45;
+        const f1 = moveBetween(on(PLACE.city, -1.6, 0, 1.6), on(PLACE.city, -2.2, 0, 3.4), t, 0, 1.25);
+        const f2 = moveBetween(on(PLACE.city, 1.6, 0, 1.6), on(PLACE.city, 2.2, 0, 3.4), t, 0, 1.25);
         return (
           <>
-            <group key="e-citizen" position={on(PLACE.city, -0.9, Math.sin(t * 4) * 0.02, 2.2)}>
-              <CitizenLead variant="maya" rotationY={0.55} animation="panic" face="fear" time={t} />
+            <group key="pyr-crack" position={on(PLACE.city, Math.sin(t * 36) * 0.08, 0, 0.4)}>
+              <GoldPyramid tiers={4} collapse={col} />
             </group>
-            <group key="e-chest" position={on(PLACE.city, 0.65, 0, 2.2)}>
-              <OpeningChest rotationY={-0.35} open={op} contents="empty" scale={1.1} />
+            <group key="flee-a" position={f1.position}>
+              <CitizenLead variant="alex" rotationY={f1.rotationY} animation={f1.moving ? "run" : "cower"} animDistance={f1.animDistance * 1.3} face="fear" time={fastClock(t, 2.4)} />
             </group>
+            <CitizenLead variant="maya" position={f2.position} rotationY={f2.rotationY} animation={f2.moving ? "run" : "cower"} animDistance={f2.animDistance * 1.3} face="scared" time={fastClock(t, 2.4, 0.4)} />
+            <Puffs position={on(PLACE.city, 0, 1.4, 0.4)} color="#ffd24a" count={14} size={0.28} />
           </>
         );
       },
     },
     {
       cue: "3.stamp",
-      ...cam.sweep({ on: on(PLACE.colosseum, 0, 1.25, 0), dist: 11.4, distTo: 10.2, fromYaw: -16, toYaw: 16, pitch: 14, fov: 52 }),
-      zone: "colosseum",
-      look: "overworld-sunset",
-      hud: { banner: { text: "COLLAPSE!!", color: "#ff3838" } },
-      subjects: [subProp("crash-pyr", [0, 1.05, 0], [3.1, 2.1, 3.1])],
-      note: "DRAMATIC CLIMAX: the entire 4-tier Gold Pyramid inside the Stonebrick Colosseum shatters and tumbles flat in a shower of flying golden blocks & dust!",
+      cut: 1.32,
+      ...cam.push({ on: on(PLACE.city, 0, 1.1, 0.5), dist: 11.4, to: 9.8, yaw: 18, pitch: 12, fov: 50, ease: "outExpo" }),
+      zone: "city",
+      look: "overworld-night",
+      hud: { banner: { text: "SCHEME CRASHED FLAT!", color: "#ff443a" } },
+      impacts: [{ at: 0.16, amp: 0.26, dur: 0.34 }],
+      subjects: [subProp("pyr-crash", [0, 0.85, 0], [3.2, 1.8, 3.2])],
+      note: "Cut 2: KABOOM!! Entire gold pyramid tumbles completely flat hurling golden debris cubes & huge dust shockwaves!",
       stage: (t) => {
-        const crash = ease(ramp(t, wordAt("3.stamp", "collapses") - 0.15, wordAt("3.stamp", "flat") + 0.25));
+        const col = 0.45 + ease(ramp(t, 0, 0.72)) * 0.55;
         return (
           <>
-            <group key="crash-pyr" position={on(PLACE.colosseum, Math.sin(t * 28) * 0.08 * (1 - crash), -crash * 0.25, 0)}>
-              <GoldPyramid tiers={4} collapse={crash} />
+            <group key="pyr-crash" position={on(PLACE.city, 0, 0, 0.4)}>
+              <GoldPyramid tiers={4} collapse={col} />
             </group>
-            {crash > 0.25 ? <Puffs position={on(PLACE.colosseum, 0, 1.1, 0)} color="#ffd84d" count={16} size={0.34} /> : null}
+            <Puffs position={on(PLACE.city, 0, 1.1, 0.4)} color="#ffd24a" count={20} size={0.32} />
+            <Puffs position={on(PLACE.city, 0, 0.6, 0.8)} color="#c4ccd6" count={16} size={0.28} />
           </>
         );
       },
     },
+
+    // ---- 3.eighty (1.57s) -> stark 80% LOSERS data punch! ----
     {
       cue: "3.eighty",
-      ...cam.sweep({ on: on(PLACE.colosseum, 0, 1.5, 0.8), dist: 12.4, distTo: 10.8, fromYaw: 28, toYaw: -14, pitch: 12, fov: 50 }),
-      zone: "colosseum",
-      look: "overworld-sunset",
-      hud: { banner: { text: "80%+ LOSE THEIR EMERALDS!", color: "#ff4b3e" } },
-      subjects: [subActor("lose-a"), subActor("lose-b"), subProp("eighty-board", [0, 1.5, 0], [3.6, 2.4, 0.5])],
-      note: "Devastated distinct citizens walk past the collapsed rubble below a bold crimson '80%+ LOSE' Colosseum billboard.",
-      stage: (t) => {
-        const w1 = moveBetween(on(PLACE.colosseum, -1.6, 0, 2.0), on(PLACE.colosseum, -1.2, 0, 2.8), t, 0, 1.4);
-        const w2 = moveBetween(on(PLACE.colosseum, 1.6, 0, 2.0), on(PLACE.colosseum, 1.2, 0, 2.8), t, 0, 1.4);
-        return (
-          <>
-            <group key="eighty-board" position={on(PLACE.colosseum, 0, 1.8, -2.4)}>
-              <StoneBillboard text="80%+ LOSE MONEY" width={3.6} height={1.3} bgColor="#2a1518" textColor="#ff5e52" />
-            </group>
-            <group key="lose-a" position={w1.position}>
-              <CitizenLead variant="sam" rotationY={w1.moving ? w1.rotationY : 0.2} animation={w1.moving ? "walk" : "cower"} animDistance={w1.animDistance} face="sad" time={t} />
-            </group>
-            <group key="lose-b" position={w2.position}>
-              <CitizenLead variant="alex" rotationY={w2.moving ? w2.rotationY : -0.2} animation={w2.moving ? "walk" : "cower"} animDistance={w2.animDistance} face="sad" time={t} phase={0.5} />
-            </group>
-          </>
-        );
-      },
+      ...cam.push({ on: on(PLACE.city, 0, 1.3, 0.4), dist: 12.2, to: 10.6, yaw: -14, pitch: 11, fov: 50, ease: "outExpo" }),
+      zone: "city",
+      look: "overworld-night",
+      hud: { banner: { text: "80%+ LOSE THEIR MONEY!", color: "#ff443a" } },
+      subjects: [subProp("chart-80", [0, 1.2, 0], [2.4, 2.4, 1.0]), subActor("slump-a")],
+      note: "Stark visual stat: towering crimson 80% bar dwarfs the tiny winner slice while slumped citizens stand defeated!",
+      stage: (t) => (
+        <>
+          <group key="chart-80" position={on(PLACE.city, 0.7, Math.sin(t * 5) * 0.04, -0.4)}>
+            <BarChart values={[0.55, 2.9]} labels={["WIN", "80%+ LOSE"]} colors={["#4ce87a", "#ff3630"]} grow={ease(ramp(t, 0, 0.55))} />
+          </group>
+          <group key="slump-a" position={on(PLACE.city, -1.45, Math.sin(t * 2.5) * 0.03, 1.1)}>
+            <CitizenLead variant="builder" rotationY={0.3} pose={sadPose(t)} face="sad" />
+          </group>
+          <CitizenLead variant="sam" position={on(PLACE.city, -2.35, 0, 0.5)} rotationY={0.5} pose={sadPose(t + 0.8)} face="sad" />
+        </>
+      ),
     },
+
+    // ---- 3.gone (1.73s) -> smug Sterling poofing offline beside towering gold vault! ----
     {
       cue: "3.gone",
-      ...cam.sweep({ on: on(PLACE.workshop, 3.8, 1.2, -1.6), dist: 8.6, distTo: 7.4, fromYaw: -22, toYaw: 16, pitch: 10, fov: 48 }),
-      zone: "workshop",
-      look: "lantern-night",
-      hud: { chat: [{ text: "Sterling left the game", color: "#ffeb5c" }] },
-      subjects: [subProp("vault-pile", [0, 0.5, 0], [1.6, 1.1, 1.2])],
-      note: "Meanwhile Sterling vanishes in a smug cloud of smoke right beside a towering stack of stolen emeralds in his dark vault!",
+      ...cam.push({ on: on(PLACE.city, 0, 1.25, -4.2), dist: 8.6, to: 7.4, yaw: 18, pitch: 8, fov: 48, ease: "outExpo" }),
+      zone: "city",
+      look: "overworld-night",
+      hud: { banner: { text: "STERLING LOGGED OFF!", color: "#ffd84d" } },
+      subjects: [subProp("gold-vault", [0, 0.65, 0], [1.6, 1.3, 1.2])],
+      note: "Villain escape: Sterling laughs waving beside gleaming stacks of gold ingots then poofs offline in golden smoke!",
       stage: (t) => {
-        const gone = t >= wordAt("3.gone", "off");
+        const gone = t >= 1.12;
         return (
           <>
-            <group key="vault-pile" position={on(PLACE.workshop, 4.4, Math.sin(t * 3) * 0.03, -1.8)}>
-              <EmeraldStack count={12} scale={1.25} />
+            <group key="gold-vault" position={on(PLACE.city, -0.7, Math.sin(t * 4) * 0.03, -4.3)}>
+              <IngotStack scale={1.3} />
+              <CoinPile position={[0.75, 0, 0.35]} count={18} />
             </group>
             {!gone ? (
-              <EliteLead variant="tycoon" crown nameTag="Sterling" position={on(PLACE.workshop, 3.0, 0, -1.6)} rotationY={0.35} animation="wave" face="laugh" time={t} />
-            ) : (
-              <Puffs position={on(PLACE.workshop, 3.0, 1.0, -1.6)} color="#e2ebf5" count={12} size={0.26} />
-            )}
+              <group position={on(PLACE.city, 0.8, Math.abs(Math.sin(t * 7)) * 0.14, -4.3)} scale={1 - ramp(t, 0.85, 1.12) * 0.35}>
+                <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={-0.25} animation="laugh" face="laugh" time={fastClock(t, 2.3)} />
+              </group>
+            ) : null}
+            {gone ? <Puffs position={on(PLACE.city, 0.8, 1.1, -4.3)} color="#ffd84d" count={16} size={0.26} /> : null}
           </>
         );
       },
     },
+
+    // ---- 4.trap (1.67s) -> reflective walkout by Felint ----
     {
       cue: "4.trap",
-      ...cam.front({ actor: on(PLACE.city, 0, 0, 2.2), facing: 0, dist: 6.4, to: 5.2, side: 24, pitch: 8, fov: 46 }),
-      zone: "city",
-      look: "overworld-golden",
-      subjects: [subActor("fl-trap")],
-      note: "Reflective sunset walk: Felint walks slowly forward shaking his head realizing there was never any free emerald shortcut.",
+      ...cam.push({ on: on(PLACE.workshop, 0, 1.1, 0.6), dist: 8.0, to: 6.8, yaw: -16, pitch: 9, fov: 48 }),
+      zone: "workshop",
+      look: "overworld-day",
+      subjects: [subActor("felint-trap")],
+      note: "Bright lesson transition: Felint strides forward across the workshop shaking his head over the shortcut trap!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.city, 0, 0, 1.0), on(PLACE.city, 0, 0, 2.6), t, 0, 1.6);
+        const w = moveBetween(on(PLACE.workshop, -0.5, 0, -1.2), on(PLACE.workshop, 0, 0, 1.6), t, 0, 1.55);
         return (
-          <group key="fl-trap" position={w.position}>
-            <Felint rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="sad" time={t} />
+          <group key="felint-trap" position={w.position}>
+            <Felint showNameTag rotationY={w.rotationY} animation={w.moving ? "walk" : "shrug"} animDistance={w.animDistance * 1.15} face="uneasy" time={fastClock(t, 1.9)} />
+          </group>
+        );
+      },
+    },
+
+    // ---- 4.check (2.47s) -> 2 crisp red-flag checklist cuts! ----
+    {
+      cue: "4.check",
+      ...cam.push({ on: on(PLACE.workshop, 0, 1.25, 0.2), dist: 8.6, to: 7.4, yaw: 16, pitch: 8, fov: 48 }),
+      zone: "workshop",
+      look: "overworld-day",
+      hud: {
+        checklist: {
+          title: "3 PYRAMID RED FLAGS",
+          rows: [
+            { text: "HUGE EASY PROMISES", done: true },
+            { text: "ZERO REAL PRODUCT", done: true },
+            { text: "RECRUIT YOUR FRIENDS", done: false },
+          ],
+        },
+      },
+      subjects: [subActor("felint-check-a")],
+      note: "Cut 1: Felint steps in pointing crisply at the 3 Red Flags checklist!",
+      stage: (t) => {
+        const wf = moveBetween(on(PLACE.workshop, -1.1, 0, -0.4), on(PLACE.workshop, -0.5, 0, 0.6), t, 0, 0.72);
+        return (
+          <group key="felint-check-a" position={wf.position}>
+            <Felint showNameTag rotationY={wf.moving ? wf.rotationY : 0.22} animation={wf.moving ? "walk" : "point"} animDistance={wf.animDistance * 1.15} face="brave" time={fastClock(t, 2.2)} />
           </group>
         );
       },
     },
     {
       cue: "4.check",
-      ...cam.sweep({ on: on(PLACE.colosseum, 0, 1.5, -0.6), dist: 11.4, distTo: 10.2, fromYaw: -18, toYaw: 14, pitch: 10, fov: 50 }),
-      zone: "colosseum",
+      cut: 1.24,
+      ...cam.front({ actor: on(PLACE.workshop, -0.6, 0, 0.4), facing: 0.14, dist: 6.0, to: 5.1, side: -16, pitch: 7, fov: 46, ease: "outExpo" }),
+      zone: "workshop",
       look: "overworld-day",
       hud: {
         checklist: {
-          title: "3 RED FLAGS",
+          title: "3 PYRAMID RED FLAGS",
           rows: [
-            { text: "HUGE PROMISES", at: 0.1, done: "fail", doneAt: 0.4 },
-            { text: "ZERO REAL PRODUCT", at: 0.5, done: "fail", doneAt: 0.8 },
-            { text: "RECRUIT FRIENDS", at: 0.9, done: "fail", doneAt: 1.2 },
+            { text: "HUGE EASY PROMISES", done: true },
+            { text: "ZERO REAL PRODUCT", done: true },
+            { text: "RECRUIT YOUR FRIENDS", done: true },
           ],
         },
       },
-      subjects: [subProp("check-board", [0, 0, 0], [2.8, 1.25, 0.4]), subActor("fl-chk")],
-      note: "Red-flag checklist callout beside the carved Colosseum StoneBillboard listing all 3 warning signs!",
-      stage: (t) => {
-        const wf = moveBetween(on(PLACE.colosseum, -1.0, 0, 0.8), on(PLACE.colosseum, -0.8, 0, 1.3), t, 0, 1.25);
-        return (
-          <>
-            <group key="check-board" position={on(PLACE.colosseum, 0.35, 1.8, -2.2)}>
-              <StoneBillboard text="NO PRODUCT = TRAP" width={2.8} height={1.2} bgColor="#2b1618" textColor="#ff5e52" />
-            </group>
-            <group key="fl-chk" position={wf.position}>
-              <Felint rotationY={wf.moving ? wf.rotationY : 0.4} animation={wf.moving ? "walk" : "point"} animDistance={wf.animDistance} face="frown" time={t} />
-            </group>
-          </>
-        );
-      },
+      subjects: [subActor("felint-check-b")],
+      note: "Cut 2: All 3 red flags check off crisp and bold while Felint emphasizes RECRUIT YOUR FRIENDS!",
+      stage: (t) => (
+        <group key="felint-check-b" position={on(PLACE.workshop, -0.6, Math.abs(Math.sin(t * 7)) * 0.14, 0.4)}>
+          <Felint showNameTag rotationY={0.14} animation="cheer" face="brave" time={fastClock(t, 2.2)} />
+        </group>
+      ),
     },
+
+    // ---- 4.real2 (2.20s) -> 2 snappy VIP-Club satire cuts! ----
     {
       cue: "4.real2",
-      ...cam.sweep({ on: on(PLACE.city, 0, 1.35, -3.2), dist: 9.8, distTo: 8.4, fromYaw: 28, toYaw: -14, pitch: 10, fov: 48 }),
+      ...cam.push({ on: on(PLACE.city, 0, 1.35, -3.5), dist: 9.8, to: 8.4, yaw: -16, pitch: 9, fov: 48 }),
       zone: "city",
       look: "overworld-day",
-      hud: { banner: { text: "SAME TRAP · FANCY NEW NAME", color: "#ffd84d" } },
-      subjects: [subActor("st-fancy")],
-      note: "Real-world parallel: Sterling stands flashing his golden smile beside his flashy VIP booth trying to rebrand the exact same pyramid!",
-      stage: (t) => {
-        const w = moveBetween(on(PLACE.city, 0.6, 0, -3.8), on(PLACE.city, 0, 0, -2.8), t, 0, 1.4);
-        return (
-          <group key="st-fancy" position={w.position}>
-            <EliteLead variant="tycoon" crown nameTag="VIP CLUB" rotationY={w.moving ? w.rotationY : 0.15} animation={w.moving ? "walk" : "wave"} animDistance={w.animDistance} face="grin" time={t} />
-          </group>
-        );
-      },
-    },
-    {
-      cue: "4.rule",
-      ...cam.front({ actor: on(PLACE.workshop, -2.4, 0, -1.2), facing: 0, dist: 6.2, to: 5.0, side: -22, pitch: 8, fov: 46 }),
-      zone: "workshop",
-      look: "warm-room",
-      hud: { banner: { text: "ASK ONE QUESTION FIRST!", color: "#52c8ff" } },
-      subjects: [subActor("fl-rule")],
-      note: "Clear confident teaching beat: Felint steps forward in the warm craft workshop raising one finger with the golden rule!",
-      stage: (t) => {
-        const w = moveBetween(on(PLACE.workshop, -2.8, 0, -1.9), on(PLACE.workshop, -2.3, 0, -1.1), t, 0, 1.25);
-        return (
-          <group key="fl-rule" position={w.position}>
-            <Felint rotationY={w.moving ? w.rotationY : 0.2} animation={w.moving ? "walk" : "point"} animDistance={w.animDistance} face="brave" time={t} />
-          </group>
-        );
-      },
-    },
-    {
-      cue: "4.ask",
-      ...cam.sweep({ on: on(PLACE.workshop, 0, 1.45, -1.6), dist: 8.4, distTo: 7.2, fromYaw: -22, toYaw: 16, pitch: 10, fov: 48 }),
-      zone: "workshop",
-      look: "warm-room",
-      hud: { banner: { text: "REAL CRAFT vs EMPTY HYPE", color: "#4ce87a" } },
-      subjects: [subProp("real-scale", [0, 1.2, 0], [2.4, 2.2, 0.9])],
-      note: "Iconic Explainer 3D Balance Scale tipping decisively toward real crafted Iron Sword & warm Bread vs an empty recruitment pan!",
-      stage: (t) => {
-        const tilt = -0.85 * ease(ramp(t, 0.1, 1.1));
-        return (
-          <group key="real-scale" position={on(PLACE.workshop, 0, Math.sin(t * 2.5) * 0.015, -1.6)}>
-            <Balance
-              tilt={tilt}
-              scale={1.15}
-              left={
-                <group>
-                  <IronSwordProp position={[-0.18, 0, 0]} scale={0.68} />
-                  <BreadLoafProp position={[0.18, 0, 0]} scale={0.75} />
-                </group>
-              }
-              right={<Emerald position={[0, 0.2, 0]} scale={0.55} />}
-            />
-          </group>
-        );
-      },
-    },
-    {
-      cue: "4.or",
-      ...cam.sweep({ on: on(PLACE.workshop, 0.2, 1.4, -1.5), dist: 9.8, distTo: 8.6, fromYaw: 24, toYaw: -14, pitch: 12, fov: 48 }),
-      zone: "workshop",
-      look: "warm-room",
-      hud: { banner: { text: "OR ONLY RECRUITING FRIENDS?", color: "#ff9f43" } },
-      subjects: [subProp("hype-scale", [0, 1.2, 0], [2.4, 2.2, 0.9]), subActor("or-friend")],
-      note: "The 3D Balance tips sharply to the empty recruitment side as a confused citizen shakes his head beside it!",
-      stage: (t) => {
-        const tilt = 0.85 * ease(ramp(t, 0.1, 1.1));
-        return (
-          <>
-            <group key="hype-scale" position={on(PLACE.workshop, -0.45, 0, -1.6)}>
-              <Balance
-                tilt={tilt}
-                scale={1.08}
-                left={<BreadLoafProp position={[0, 0, 0]} scale={0.5} />}
-                right={<EmeraldStack position={[0, 0, 0]} count={4} scale={0.65} />}
-              />
-            </group>
-            <group key="or-friend" position={on(PLACE.workshop, 1.05, Math.sin(t * 3) * 0.02, -1.4)}>
-              <CitizenLead variant="sam" rotationY={-0.5} animation="lookAround" face="uneasy" time={t} />
-            </group>
-          </>
-        );
-      },
-    },
-    {
-      cue: "4.warn",
-      ...cam.front({ actor: on(PLACE.colosseum, 0, 0, 2.2), facing: 0, dist: 6.4, to: 5.2, side: -22, pitch: 8, fov: 46 }),
-      zone: "colosseum",
-      look: "overworld-sunset",
-      hud: { banner: { text: "NO PRODUCT = YOU ARE THE PRODUCT", color: "#ff4b3e" } },
-      subjects: [subActor("fl-warn")],
-      note: "Punchy takeaway line: Felint steps directly toward the camera delivering the unforgettable one-line warning!",
-      stage: (t) => {
-        const w = moveBetween(on(PLACE.colosseum, 0, 0, 1.2), on(PLACE.colosseum, 0, 0, 2.5), t, 0, 1.35);
-        return (
-          <group key="fl-warn" position={w.position}>
-            <Felint rotationY={w.rotationY} animation={w.moving ? "walk" : "point"} animDistance={w.animDistance} face="brave" time={t} />
-          </group>
-        );
-      },
-    },
-    {
-      cue: "4.comment",
-      ...cam.sweep({ on: on(PLACE.city, 0, 1.2, 2.2), dist: 8.8, distTo: 7.4, fromYaw: 24, toYaw: -16, pitch: 10, fov: 48 }),
-      zone: "city",
-      look: "overworld-day",
-      hud: { banner: { text: "COMMENT BELOW IF YOU SPOTTED ONE!", color: "#52c8ff" } },
-      subjects: [subActor("fl-com"), subActor("maya-com")],
-      note: "Warm community engagement beat on the sunlit Emerald Boulevard: Felint and Maya wave cheerfully inviting comments!",
+      subjects: [subActor("sterling-vip"), subProp("vip-sign", [0, 1.0, 0], [2.4, 1.5, 0.4])],
+      note: "Cut 1: Satire reveal — Sterling puts a shiny VIP CLUB sign on the exact same hollow scam booth!",
       stage: (t) => (
         <>
-          <group key="fl-com" position={on(PLACE.city, -0.75, Math.abs(Math.sin(t * 5)) * 0.15, 2.2)}>
-            <Felint rotationY={0.22} animation="wave" face="grin" time={t} />
+          <group key="vip-sign" position={on(PLACE.city, 0, 1.0 + Math.sin(t * 5) * 0.04, -3.5)}>
+            <StoneBillboard text={"VIP WEALTH CLUB\nJOIN TODAY!"} bgColor="#2a1b3d" textColor="#ffd84d" width={2.3} height={1.35} />
           </group>
-          <group key="maya-com" position={on(PLACE.city, 0.85, Math.abs(Math.sin(t * 5 + 1.2)) * 0.15, 2.2)}>
-            <CitizenLead variant="maya" rotationY={-0.22} animation="wave" face="smile" time={t} phase={0.5} />
+          <group key="sterling-vip" position={on(PLACE.city, 1.45, Math.abs(Math.sin(t * 6)) * 0.12, -3.2)}>
+            <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={-0.3} animation="wave" face="grin" time={fastClock(t, 2.2)} />
           </group>
         </>
       ),
     },
     {
-      cue: "4.loop",
-      ...cam.sweep({ on: on(PLACE.colosseum, 0, 1.75, 0.4), dist: 7.6, distTo: 8.4, fromYaw: 12, toYaw: -14, pitch: 12, fov: 54 }),
-      zone: "colosseum",
+      cue: "4.real2",
+      cut: 1.1,
+      ...cam.push({ on: on(PLACE.city, -0.5, 1.1, -2.5), dist: 7.4, to: 6.2, yaw: 18, pitch: 8, fov: 46, ease: "outExpo" }),
+      zone: "city",
       look: "overworld-day",
-      subjects: [subProp("loop-pyramid", [0, 1.05, 0], [3.1, 2.1, 3.1]), subActor("loop-sterling"), subActor("loop-felint")],
-      note: "SEAMLESS FRAME-0 LOOP CLOSER: sweeps smoothly back into the exact Frame-0 opening angle of the sunlit Colosseum Gold Pyramid so the sentence flows effortlessly into 'Pyramid schemes, explained using Minecraft!'",
+      subjects: [subActor("felint-expose")],
+      note: "Cut 2: Felint strides in exposing the disguised VIP Club pointing right at it!",
       stage: (t) => {
-        const rise = (t * 0.85) % 1;
+        const w = moveBetween(on(PLACE.city, -1.6, 0, -2.6), on(PLACE.city, -0.55, 0, -2.2), t, 0, 0.65);
+        return (
+          <group key="felint-expose" position={w.position}>
+            <Felint showNameTag rotationY={w.moving ? w.rotationY : 0.28} animation={w.moving ? "run" : "point"} animDistance={w.animDistance * 1.2} face="brave" time={fastClock(t, 2.2)} />
+          </group>
+        );
+      },
+    },
+
+    // ---- 4.rule (1.63s) -> authoritative close-up ("ASK ONE QUESTION") ----
+    {
+      cue: "4.rule",
+      ...cam.front({ actor: on(PLACE.workshop, 0, 0, 0.8), facing: 0.12, dist: 6.0, to: 5.1, side: 16, pitch: 7, fov: 46, ease: "outExpo" }),
+      zone: "workshop",
+      look: "overworld-day",
+      hud: { banner: { text: "ASK THIS ONE QUESTION!", color: "#ffd84d" } },
+      subjects: [subActor("felint-rule")],
+      note: "Authoritative push-in: Felint steps toward the viewer lifting one finger for the golden scam test!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.workshop, 0, 0, 0.5), on(PLACE.workshop, 0, 0, 1.0), t, 0, 0.65);
+        return (
+          <group key="felint-rule" position={w.position}>
+            <Felint showNameTag rotationY={0.14} animation={w.moving ? "walk" : "point"} animDistance={w.animDistance} face="brave" time={fastClock(t, 2.1)} />
+          </group>
+        );
+      },
+    },
+
+    // ---- 4.ask (1.53s) -> warm physical real-shop trade (real Sword & Bread!) ----
+    {
+      cue: "4.ask",
+      ...cam.push({ on: on(PLACE.workshop, 0.1, 1.15, -1.2), dist: 10.6, to: 9.0, yaw: -10, pitch: 9, fov: 48 }),
+      zone: "workshop",
+      look: "overworld-day",
+      hud: { banner: { text: "REAL ITEMS PEOPLE WANT?", color: "#4ce87a" } },
+      subjects: [subActor("felint-shop"), subActor("buyer-shop")],
+      note: "Warm real-value trade: Felint hands a real fresh bread loaf across a real craft stall while a smiling buyer trades fairly!",
+      stage: (t) => {
+        const wb = moveBetween(on(PLACE.workshop, 1.38, 0, -0.5), on(PLACE.workshop, 0.85, 0, -1.1), t, 0, 0.65);
         return (
           <>
-            <group key="loop-pyramid" position={on(PLACE.colosseum, 0, 0, 0)}>
-              <GoldPyramid tiers={4} highlightTier={3} />
+            <ShopStall position={on(PLACE.workshop, 0, 0, -2.5)} />
+            <group key="felint-shop" position={on(PLACE.workshop, -0.95, 0, -1.1)}>
+              <Felint showNameTag rotationY={0.65} pose={reachGrabPose(ramp(t, 0, 1.1), false)} face="grin">
+                <HeldBreadLoaf scale={1.15} />
+              </Felint>
             </group>
-            <group key="loop-sterling" position={on(PLACE.colosseum, 0, 2.08, 0)}>
-              <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={0.1} animation="wave" face="grin" time={t}>
-                <Emerald position={[0, 0.08, 0.14]} scale={0.95} spin={t * 3} />
-              </EliteLead>
+            <group key="buyer-shop" position={wb.position}>
+              <CitizenLead variant="alex" rotationY={wb.moving ? wb.rotationY : -0.65} animation={wb.moving ? "walk" : "idle"} animDistance={wb.animDistance * 1.15} pose={wb.moving ? undefined : reachGrabPose(ramp(t, 0.65, 1.4), false)} face="smile" time={fastClock(t, 2.0)}>
+                <HeldIronSword scale={1.1} />
+              </CitizenLead>
             </group>
-            <group key="loop-felint" position={on(PLACE.colosseum, -0.85, 0, 2.15)}>
-              <Felint rotationY={0.4} animation="reachUp" face="wow" time={t} />
-            </group>
-            <CitizenLead variant="sam" position={on(PLACE.colosseum, 0.9, 0, 2.15)} rotationY={-0.4} animation="reachUp" face="uneasy" time={t} phase={0.4} />
-            <CitizenLead variant="maya" position={on(PLACE.colosseum, 0, 0, 2.5)} rotationY={0} animation="idle" face="frown" time={t} phase={0.8} />
-            <Emerald position={on(PLACE.colosseum, -0.75 * (1 - rise), 1.0 + rise * 1.9, 1.9 * (1 - rise))} scale={0.85} spin={t * 5} />
-            <Emerald position={on(PLACE.colosseum, 0.75 * (1 - rise), 1.0 + rise * 1.9, 1.9 * (1 - rise))} scale={0.85} spin={-t * 5} />
+            <BreadLoafProp position={on(PLACE.workshop, -0.35, 1.05, -2.1)} scale={1.15} />
+            <IronSwordProp position={on(PLACE.workshop, 0.4, 1.05, -2.1)} scale={1.0} />
           </>
         );
       },
+    },
+
+    // ---- 4.or (1.63s) -> crisp CompareChestPair visual contrast ----
+    {
+      cue: "4.or",
+      ...cam.push({ on: on(PLACE.workshop, 0, 1.15, -0.2), dist: 9.4, to: 8.0, yaw: 14, pitch: 10, fov: 48 }),
+      zone: "workshop",
+      look: "overworld-night",
+      hud: { banner: { text: "OR ONLY RECRUITING?", color: "#ff5548" } },
+      subjects: [subProp("cmp-chests", [0, 0.7, 0], [3.0, 1.5, 1.2])],
+      note: "Side-by-side chest comparison: real goods vs empty recruitment hype!",
+      stage: (t) => (
+        <group key="cmp-chests" position={on(PLACE.workshop, 0, Math.sin(t * 5) * 0.04, -0.2)}>
+          <CompareChestPair leftLabel="PRODUCT" rightLabel="RECRUIT" leftCount={12} rightCount={0} />
+        </group>
+      ),
+    },
+
+    // ---- 4.warn (1.87s) -> punchy viral takeaway push-in! ----
+    {
+      cue: "4.warn",
+      ...cam.dollyZoom({ on: on(PLACE.workshop, 0, 1.2, 0.8), dist: 6.4, to: 5.2, yaw: -16, pitch: 6, fov: 46 }),
+      zone: "workshop",
+      look: "overworld-night",
+      hud: { banner: { text: "YOU ARE THE PRODUCT!", color: "#ff443a" } },
+      impacts: [{ at: 0.42, amp: 0.14, dur: 0.2 }],
+      subjects: [subActor("felint-warn")],
+      note: "Memorable viral punchline: dramatic dolly-zoom push straight onto Felint pointing dead-center!",
+      stage: (t) => (
+        <group key="felint-warn" position={on(PLACE.workshop, 0, Math.abs(Math.sin(t * 7)) * 0.12, 0.8)}>
+          <Felint showNameTag rotationY={0.14} animation="point" face="brave" time={fastClock(t, 2.3)} />
+        </group>
+      ),
+    },
+
+    // ---- 4.comment (1.53s) -> bright community engagement wave! ----
+    {
+      cue: "4.comment",
+      ...cam.push({ on: on(PLACE.workshop, 0, 1.15, 0.8), dist: 9.2, to: 7.8, yaw: 14, pitch: 9, fov: 48 }),
+      zone: "workshop",
+      look: "overworld-day",
+      hud: { banner: { text: "COMMENT BELOW!", color: "#4ce87a" } },
+      subjects: [subActor("felint-cta"), subActor("friend-cta")],
+      note: "Friendly community callout: Felint waves energetically surrounded by smiling workshop friends!",
+      stage: (t) => {
+        const wf = moveBetween(on(PLACE.workshop, -0.85, 0, -0.1), on(PLACE.workshop, -0.6, 0, 1.0), t, 0, 0.72);
+        return (
+          <>
+            <group key="felint-cta" position={wf.position}>
+              <Felint showNameTag rotationY={wf.moving ? wf.rotationY : 0.18} animation={wf.moving ? "walk" : "wave"} animDistance={wf.animDistance * 1.15} face="grin" time={fastClock(t, 2.2)} />
+            </group>
+            <group key="friend-cta" position={on(PLACE.workshop, 0.85, Math.abs(Math.sin(t * 7 + 1)) * 0.18, 0.8)}>
+              <CitizenLead variant="maya" rotationY={-0.18} animation="cheer" face="laugh" time={fastClock(t, 2.2, 0.4)} />
+            </group>
+            <CitizenLead variant="sam" position={on(PLACE.workshop, -1.85, 0, 0.2)} rotationY={0.4} animation="wave" face="smile" time={fastClock(t, 2.1, 0.8)} />
+          </>
+        );
+      },
+    },
+
+    // ---- 4.loop (2.77s!) -> 2 seamless loop-back cuts matching Frame-0! ----
+    {
+      cue: "4.loop",
+      ...cam.orbit({ on: on(PLACE.city, 0, 1.5, 0.6), dist: 10.6, yaw: -20, yawTo: 18, pitch: 10, fov: 50 }),
+      zone: "city",
+      look: "overworld-day",
+      subjects: [subProp("loop-pyr-a", [0, 1.0, 0], [2.4, 2.0, 2.4]), subActor("loop-sterling-a")],
+      note: "Cut 1: Sweeping orbit back onto the gleaming golden pyramid with bottom rows paying Sterling at the apex!",
+      stage: (t) => (
+        <>
+          <group key="loop-pyr-a" position={on(PLACE.city, 0, Math.sin(t * 4) * 0.03, 0.6)}>
+            <GoldPyramid tiers={4} highlightTier={3} scale={0.78} />
+          </group>
+          <group key="loop-sterling-a" position={on(PLACE.city, 0, 1.62 + Math.abs(Math.sin(t * 7)) * 0.16, 0.6)}>
+            <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={0.14} animation="cheer" face="laugh" time={fastClock(t, 2.2)} />
+          </group>
+          <CitizenLead variant="sam" position={on(PLACE.city, -1.8, 0, 1.8)} rotationY={0.4} animation="panic" face="fear" time={fastClock(t, 2.1)} />
+          <CitizenLead variant="maya" position={on(PLACE.city, 1.8, 0, 1.8)} rotationY={-0.4} animation="cower" face="wow" time={fastClock(t, 2.1, 0.5)} />
+        </>
+      ),
+    },
+    {
+      cue: "4.loop",
+      cut: 1.4,
+      ...cam.push({ on: on(PLACE.city, 0, 1.6, 0.6), dist: 9.4, to: 8.4, yaw: -14, pitch: 8, fov: 50 }),
+      zone: "city",
+      look: "overworld-day",
+      hud: { subscribe: true },
+      subjects: [subProp("loop-pyr-b", [0, 1.0, 0], [2.4, 2.0, 2.4]), subActor("loop-sterling-b")],
+      note: "Cut 2: Seamless loop match-cut straight back into Frame-0's golden pyramid hero framing!",
+      stage: (t) => (
+        <>
+          <group key="loop-pyr-b" position={on(PLACE.city, 0, Math.sin(t * 4) * 0.03, 0.6)}>
+            <GoldPyramid tiers={4} highlightTier={3} scale={0.78} />
+          </group>
+          <group key="loop-sterling-b" position={on(PLACE.city, 0, 1.62 + Math.abs(Math.sin(t * 7)) * 0.16, 0.6)}>
+            <EliteLead variant="tycoon" crown nameTag="Sterling" rotationY={0.14} animation="cheer" face="laugh" time={fastClock(t, 2.2)} />
+          </group>
+          <Puffs position={on(PLACE.city, 0, 2.8, 0.6)} color="#1fe066" count={10} size={0.18} />
+        </>
+      ),
     },
   ],
 });

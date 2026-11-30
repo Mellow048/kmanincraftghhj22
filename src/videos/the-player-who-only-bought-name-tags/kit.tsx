@@ -19,7 +19,8 @@ import {
   storyScene,
 } from "../../../Topics/ServerLore";
 import type { Timing, Vec3 } from "../../../Topics/ServerLore";
-import { MinecraftAvatar, moveBetween, useFilmTime } from "../../engine";
+import { MinecraftAvatar, blendPose, getPose, moveBetween, useFilmTime } from "../../engine";
+import type { Pose } from "../../engine";
 import { Fox } from "../../../Topics/InThisTown/foxes";
 import { IronGolem } from "../../../Topics/InThisTown/villagers";
 import { SubscribeSign } from "../../../Topics/InThisTown/creatures";
@@ -53,6 +54,190 @@ export const PLACE = {
   sanctuary: [0, 0, 480] as Vec3,
 };
 
+/** Exact Y yaw turning `from` squarely toward 3D `to` (`+Z` forward convention). */
+export function faceTo(from: Vec3, to: Vec3): number {
+  return Math.atan2(to[0] - from[0], to[2] - from[2]);
+}
+
+/** Energetic clock scaling for snappy Minecraft avatar animations. */
+export function fastClock(t: number, mult = 1.9, phase = 0): number {
+  return t * mult + phase;
+}
+
+/** Build a complete Pose from partial joint overrides on top of idle. */
+function mkPose(p: Partial<Pose>): Pose {
+  return { ...getPose("idle", 0), ...p };
+}
+
+/** Expressive sad/bowed-head pose with gentle breathing sway. */
+export function sadPose(t = 0): Pose {
+  return mkPose({
+    torso: [0.2 + Math.sin(t * 2.2) * 0.03, 0, 0],
+    head: [0.36 + Math.sin(t * 2.2) * 0.04, 0, 0],
+    armR: [0.08, 0, -0.06],
+    armL: [0.08, 0, 0.06],
+    bodyY: -0.06,
+  });
+}
+
+/**
+ * Full-body VERTICAL overhead chop pose (for Rico's Diamond Axe cleaving Owen's fence gate!).
+ * Right arm winds HIGH overhead (`-2.94 rad`) then SLAMS STRAIGHT VERTICALLY DOWN (`-0.36 rad`)
+ * while the torso drives forward in the vertical `Y-Z` plane — ZERO sideways swings!
+ */
+export function chopPose(progress: number): Pose {
+  const p = clamp01(progress);
+  if (p < 0.36) {
+    const u = ease(p / 0.36);
+    return mkPose({
+      torso: [-0.26 * u, -0.3 * u, 0],
+      head: [0.12 * u, 0.24 * u, 0],
+      armR: [-2.94 * u, -0.06 * u, -0.06 * u],
+      armL: [-0.55 * u, 0, 0.32 * u],
+      legR: [-0.24 * u, 0, 0],
+      legL: [0.3 * u, 0, 0],
+      bodyY: 0.05 * u,
+    });
+  }
+  if (p < 0.72) {
+    const u = ease((p - 0.36) / 0.36);
+    return mkPose({
+      torso: [-0.26 + 0.74 * u, -0.3 + 0.62 * u, 0],
+      head: [0.12 - 0.24 * u, 0.24 - 0.42 * u, 0],
+      armR: [-2.94 + 2.58 * u, -0.06 + 0.1 * u, -0.06],
+      armL: [-0.55 + 1.0 * u, 0, 0.32 + 0.2 * u],
+      legR: [-0.24 + 0.62 * u, 0, 0],
+      legL: [0.3 - 0.66 * u, 0, 0],
+      bodyY: 0.05 - 0.14 * u,
+    });
+  }
+  const u = ease((p - 0.72) / 0.28);
+  return mkPose({
+    torso: [0.48 - 0.32 * u, 0.32 - 0.22 * u, 0],
+    head: [-0.12 + 0.12 * u, -0.18 + 0.14 * u, 0],
+    armR: [-0.36 - 0.32 * u, 0.04 * (1 - u), -0.04],
+    armL: [0.45 - 0.35 * u, 0, 0.52 - 0.32 * u],
+    legR: [0.38 - 0.24 * u, 0, 0],
+    legL: [-0.36 + 0.22 * u, 0, 0],
+    bodyY: -0.09 + 0.07 * u,
+  });
+}
+
+/** Physical reach / trade / hang-sign pose (`0..0.48` extend -> `0.48..1` pull back / settle). */
+export function reachGrabPose(progress: number, high = false): Pose {
+  const p = clamp01(progress);
+  const armTarget = high ? -2.28 : -1.48;
+  if (p < 0.48) {
+    const u = ease(p / 0.48);
+    return mkPose({
+      torso: [0.14 * u, -0.14 * u, 0],
+      head: [(high ? -0.35 : 0.08) * u, 0.1 * u, 0],
+      armR: [armTarget * u, 0.08 * u, -0.06 * u],
+      armL: [-0.32 * u, 0, 0.18 * u],
+      legR: [0.16 * u, 0, 0],
+      legL: [-0.16 * u, 0, 0],
+      bodyY: high ? 0.05 * u : -0.04 * u,
+    });
+  }
+  const u = ease((p - 0.48) / 0.52);
+  return mkPose({
+    torso: [0.14 * (1 - u), -0.14 + 0.26 * u, 0],
+    head: [(high ? -0.35 : 0.08) * (1 - u), 0.1 * (1 - u), 0],
+    armR: [armTarget + (-0.95 - armTarget) * u, 0.08 * (1 - u), -0.06],
+    armL: [-0.32 - 0.24 * u, 0, 0.18],
+    legR: [0.16 * (1 - u), 0, 0],
+    legL: [-0.16 * (1 - u), 0, 0],
+    bodyY: (high ? 0.05 : -0.04) * (1 - u),
+  });
+}
+
+/** Snappy crouch / kneel pose (petting Grandpa wolf, tagging Sheep, dropping Anvil!). */
+export function quickCrouchPose(progress: number, reach = true): Pose {
+  const u = ease(clamp01(progress));
+  return mkPose({
+    torso: [0.54 * u, 0, 0],
+    head: [0.24 * u, 0, 0],
+    armR: [(reach ? -1.18 : -0.58) * u, 0, -0.06 * u],
+    armL: [(reach ? -0.92 : -0.46) * u, 0, 0.14 * u],
+    legR: [-0.56 * u, 0, 0],
+    legL: [0.44 * u, 0, 0],
+    bodyY: -0.26 * u,
+  });
+}
+
+/** Two-handed physical chest-lid lift pose (eliminates magic self-opening chests!). */
+export function openChestPose(progress: number): Pose {
+  const p = clamp01(progress);
+  if (p < 0.4) {
+    const u = ease(p / 0.4);
+    return mkPose({
+      torso: [0.36 * u, 0, 0],
+      head: [0.28 * u, 0, 0],
+      armR: [-1.25 * u, 0, -0.08 * u],
+      armL: [-1.25 * u, 0, 0.08 * u],
+      legR: [0.12 * u, 0, 0],
+      legL: [-0.12 * u, 0, 0],
+      bodyY: -0.08 * u,
+    });
+  }
+  const u = ease((p - 0.4) / 0.6);
+  return mkPose({
+    torso: [0.36 - 0.24 * u, 0, 0],
+    head: [0.28 - 0.1 * u, 0, 0],
+    armR: [-1.25 - 0.65 * u, 0, -0.14],
+    armL: [-1.25 - 0.65 * u, 0, 0.14],
+    legR: [0.12 * (1 - u), 0, 0],
+    legL: [-0.12 * (1 - u), 0, 0],
+    bodyY: -0.08 + 0.08 * u,
+  });
+}
+
+/** Two-handed book reading pose (Server Owner actually holds & reads the open book!). */
+export function holdBookPose(progress: number): Pose {
+  const u = ease(clamp01(progress));
+  return mkPose({
+    torso: [0.1 * u, 0, 0],
+    head: [0.32 * u, 0, 0],
+    armR: [-1.28 * u, -0.28 * u, -0.1 * u],
+    armL: [-1.28 * u, 0.28 * u, 0.1 * u],
+    legR: [0.04 * u, 0, 0],
+    legL: [-0.04 * u, 0, 0],
+    bodyY: -0.02 * u,
+  });
+}
+
+/** Tender hand-on-shoulder comfort pose (Owen's mom gently comforting him at his desk). */
+export function restHandPose(progress: number): Pose {
+  const u = ease(clamp01(progress));
+  return mkPose({
+    torso: [0.24 * u, -0.12 * u, 0],
+    head: [0.22 * u, 0.1 * u, 0.08 * u],
+    armR: [-1.15 * u, -0.18 * u, -0.08 * u],
+    armL: [-0.25 * u, 0, 0.1 * u],
+    legR: [0.06 * u, 0, 0],
+    legL: [-0.06 * u, 0, 0],
+    bodyY: -0.06 * u,
+  });
+}
+
+/** Snappy shock/recoil pose. */
+export function shockRecoilPose(t: number): Pose {
+  const u = ease(clamp01(t * 2.8));
+  return blendPose(
+    getPose("idle", 0),
+    mkPose({
+      torso: [-0.22, 0, 0],
+      head: [-0.16, Math.sin(t * 14) * 0.07, 0],
+      armR: [-1.7, 0, -0.45],
+      armL: [-1.7, 0, 0.45],
+      legR: [-0.14, 0, 0],
+      legL: [0.14, 0, 0],
+      bodyY: 0.06,
+    }),
+    u,
+  );
+}
+
 export {
   Block,
   Dust,
@@ -79,7 +264,7 @@ export {
   storyScene,
 };
 
-/** 3D Minecraft Emerald Gem (faceted bright green crystal). */
+/** 3D Minecraft Emerald Gem (world/floating prop). */
 export const EmeraldGem: React.FC<{ position?: Vec3; scale?: number; spin?: number }> = ({
   position = [0, 0, 0],
   scale = 1,
@@ -91,6 +276,13 @@ export const EmeraldGem: React.FC<{ position?: Vec3; scale?: number; spin?: numb
   </group>
 );
 
+/** Emerald physically held inside `<MinecraftAvatar>` right hand pivot (`[0, -11*PX, 0]`). */
+export const HeldEmerald: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+  <group position={[0, -0.05, 0.14]} rotation={[Math.PI * 0.5, 0, 0]} scale={scale}>
+    <EmeraldGem scale={0.95} />
+  </group>
+);
+
 /** Crisp 3D Minecraft Name Tag with leather string loop, gold grommet, and parchment label. */
 export const NameTag3D: React.FC<{
   position?: Vec3;
@@ -99,28 +291,70 @@ export const NameTag3D: React.FC<{
   glow?: number;
 }> = ({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, glow = 0.2 }) => (
   <group position={position} rotation={rotation} scale={scale}>
-    {/* Warm parchment body */}
     <Block position={[0, 0, 0]} size={[0.42, 0.22, 0.04]} color="#e8d6a8" emissive="#ffe599" emissiveIntensity={glow} />
-    {/* Dark ink text lines */}
     <Block position={[0.04, 0.03, 0.024]} size={[0.22, 0.032, 0.01]} color="#4a3924" castShadow={false} />
     <Block position={[0.02, -0.035, 0.024]} size={[0.18, 0.028, 0.01]} color="#6b563a" castShadow={false} />
-    {/* Gold grommet & iron ring */}
     <Block position={[-0.14, 0, 0]} size={[0.06, 0.06, 0.055]} color="#d8a832" />
     <Block position={[-0.24, 0.06, 0]} rotation={[0, 0, 0.6]} size={[0.18, 0.028, 0.028]} color="#a8b4be" metalness={0.4} roughness={0.4} />
     <Block position={[-0.24, -0.06, 0]} rotation={[0, 0, -0.6]} size={[0.18, 0.028, 0.028]} color="#a8b4be" metalness={0.4} roughness={0.4} />
   </group>
 );
 
-/** Gleaming cyan Minecraft Diamond Axe for Rico's griefing scene. */
+/** Name Tag physically held inside `<MinecraftAvatar>` right hand pivot (`[0, -11*PX, 0]`). */
+export const HeldNameTag: React.FC<{ scale?: number; glow?: number }> = ({ scale = 1, glow = 0.35 }) => (
+  <group position={[0, -0.06, 0.2]} rotation={[Math.PI * 0.42, 0, 0.15]} scale={scale}>
+    <NameTag3D scale={1.0} glow={glow} />
+  </group>
+);
+
+/** Signed Book physically held inside `<MinecraftAvatar>` right hand pivot (`[0, -11*PX, 0]`). */
+export const HeldSignedBook: React.FC<{ open?: boolean; scale?: number }> = ({ open = true, scale = 1 }) => (
+  <group position={[-0.14, -0.04, 0.24]} rotation={[Math.PI * 0.42, 0, 0]} scale={scale}>
+    {open ? (
+      <>
+        <Block position={[-0.14, 0, 0]} rotation={[0, 0.28, 0]} size={[0.26, 0.34, 0.035]} color="#f5ebd2" emissive="#ffe5a3" emissiveIntensity={0.22} />
+        <Block position={[0.14, 0, 0]} rotation={[0, -0.28, 0]} size={[0.26, 0.34, 0.035]} color="#f5ebd2" emissive="#ffe5a3" emissiveIntensity={0.22} />
+        <Block position={[0, 0, -0.03]} size={[0.06, 0.36, 0.04]} color="#7a3e1c" />
+        <Block position={[-0.14, 0.06, 0.025]} rotation={[0, 0.28, 0]} size={[0.16, 0.022, 0.01]} color="#4a3824" castShadow={false} />
+        <Block position={[0.14, 0.04, 0.025]} rotation={[0, -0.28, 0]} size={[0.16, 0.022, 0.01]} color="#4a3824" castShadow={false} />
+      </>
+    ) : (
+      <>
+        <Block position={[0, 0, 0]} size={[0.26, 0.34, 0.08]} color="#7a3e1c" />
+        <Block position={[0, 0, 0.045]} size={[0.18, 0.06, 0.015]} color="#f0c432" castShadow={false} />
+      </>
+    )}
+  </group>
+);
+
+/**
+ * VERTICAL-PLANE Minecraft Diamond Axe for Rico's right hand (`[0, -11*PX, 0]`):
+ * Blade is THIN along `X` (0.065m) and extends FORWARD along `+Z` (`Y-Z` plane)!!
+ * Rotating `[Math.PI * 0.68, 0, 0]` aligns the gleaming cyan cutting edge directly forward & down
+ * so `chopPose` (`armR[0]: -2.94 -> -0.38`) delivers a RAZOR-SHARP VERTICAL CHOP!
+ */
+export const HeldDiamondAxe: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+  <group position={[0, -0.04, 0.05]} rotation={[Math.PI * 0.68, 0, 0]} scale={scale}>
+    {/* Sturdy oak handle along +Y */}
+    <Block position={[0, 0.38, 0]} size={[0.072, 0.86, 0.072]} color="#6b4423" />
+    {/* Axe poll & gleaming cyan blade extending FORWARD along +Z (vertical Y-Z plane!) */}
+    <Block position={[0, 0.66, 0.14]} size={[0.068, 0.28, 0.30]} color="#45e6e0" emissive="#1ec4c0" emissiveIntensity={0.4} />
+    <Block position={[0, 0.56, 0.24]} size={[0.05, 0.30, 0.14]} color="#88fff8" emissive="#42e8e0" emissiveIntensity={0.55} castShadow={false} />
+    {/* Back poll nub */}
+    <Block position={[0, 0.68, -0.07]} size={[0.068, 0.16, 0.1]} color="#25b2ad" />
+  </group>
+);
+
+/** Legacy world-mounted Diamond Axe alias (vertical Y-Z plane). */
 export const DiamondAxe: React.FC<{ position?: Vec3; rotation?: Vec3; scale?: number }> = ({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
 }) => (
   <group position={position} rotation={rotation} scale={scale}>
-    <Block position={[0, 0.34, 0]} size={[0.07, 0.72, 0.07]} color="#6b4423" />
-    <Block position={[0.14, 0.56, 0]} size={[0.28, 0.26, 0.08]} color="#45e6e0" emissive="#1ec4c0" emissiveIntensity={0.35} />
-    <Block position={[0.24, 0.48, 0]} size={[0.14, 0.28, 0.06]} color="#88fff8" emissive="#42e8e0" emissiveIntensity={0.4} castShadow={false} />
+    <Block position={[0, 0.38, 0]} size={[0.072, 0.86, 0.072]} color="#6b4423" />
+    <Block position={[0, 0.66, 0.14]} size={[0.068, 0.28, 0.30]} color="#45e6e0" emissive="#1ec4c0" emissiveIntensity={0.4} />
+    <Block position={[0, 0.56, 0.24]} size={[0.05, 0.30, 0.14]} color="#88fff8" emissive="#42e8e0" emissiveIntensity={0.55} castShadow={false} />
   </group>
 );
 
@@ -139,7 +373,7 @@ export const IronAnvil: React.FC<{ position?: Vec3; rotationY?: number; scale?: 
   </group>
 );
 
-/** Diamond armor chestplate & helmet worn by flexing SMP friends / bully Rico. */
+/** Diamond armor helmet & chestplate worn by flexing SMP friends / bully Rico. */
 export const DiamondHelmet: React.FC = () => (
   <group position={[0, 0.24, 0]}>
     <Block position={[0, 0.05, 0]} size={[0.56, 0.16, 0.56]} color="#3ce0dc" emissive="#1aa8a6" emissiveIntensity={0.22} />
@@ -164,23 +398,17 @@ export const FramedGrandpaPhoto: React.FC<{ position?: Vec3; rotationY?: number;
   scale = 1,
 }) => (
   <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-    {/* Warm wood frame & backing */}
     <Block position={[0, 0.26, 0]} size={[0.52, 0.56, 0.05]} color="#8b5a2b" />
     <Block position={[0, 0.26, 0.026]} size={[0.42, 0.46, 0.012]} color="#9fd4f5" castShadow={false} />
-    {/* Sunny grass horizon inside photo */}
     <Block position={[0, 0.1, 0.032]} size={[0.42, 0.14, 0.01]} color="#5ca642" castShadow={false} />
-    {/* Grandpa silhouette (silver hair, warm sweater) */}
     <Block position={[-0.08, 0.34, 0.036]} size={[0.12, 0.12, 0.012]} color="#edd0b2" castShadow={false} />
     <Block position={[-0.08, 0.41, 0.038]} size={[0.13, 0.04, 0.012]} color="#dfe3ea" castShadow={false} />
     <Block position={[-0.08, 0.21, 0.036]} size={[0.14, 0.15, 0.012]} color="#4d6e54" castShadow={false} />
-    {/* Young Owen silhouette beside Grandpa */}
     <Block position={[0.09, 0.28, 0.036]} size={[0.1, 0.1, 0.012]} color="#efd0b2" castShadow={false} />
     <Block position={[0.09, 0.34, 0.038]} size={[0.11, 0.035, 0.012]} color="#5a3820" castShadow={false} />
     <Block position={[0.09, 0.18, 0.036]} size={[0.11, 0.11, 0.012]} color="#3d6e9c" castShadow={false} />
-    {/* Little wolf pixel in photo corner */}
     <Block position={[0.01, 0.11, 0.038]} size={[0.08, 0.06, 0.012]} color="#e0e2e6" castShadow={false} />
     <Block position={[0.01, 0.13, 0.04]} size={[0.08, 0.015, 0.01]} color="#ffd84a" castShadow={false} />
-    {/* Back easel stand */}
     <Block position={[0, 0.14, -0.1]} rotation={[0.38, 0, 0]} size={[0.12, 0.32, 0.03]} color="#69421e" />
   </group>
 );
@@ -189,7 +417,7 @@ export const FramedGrandpaPhoto: React.FC<{ position?: Vec3; rotationY?: number;
 export const GrandpaActor: React.FC<{
   position?: Vec3;
   rotationY?: number;
-  animation?: "idle" | "talk" | "point" | "sit" | "wave";
+  animation?: "idle" | "talk" | "point" | "sit" | "wave" | "cheer";
   time?: number;
 }> = ({ position = [0, 0, 0], rotationY = 0, animation = "talk", time }) => (
   <MinecraftAvatar
@@ -208,10 +436,7 @@ export const GrandpaActor: React.FC<{
   />
 );
 
-/**
- * Articulated 4-legged Minecraft Wolf ("Grandpa") with real leg gait, wagging tail,
- * yellow collar, wet black snout, pointed ears, and auto-billboarding ServerNameTag!
- */
+/** Articulated 4-legged Minecraft Wolf ("Grandpa") with brisk gait, wagging tail & yellow collar! */
 export const WolfPet: React.FC<{
   position?: Vec3;
   rotationY?: number;
@@ -224,38 +449,30 @@ export const WolfPet: React.FC<{
 }> = ({ position = [0, 0, 0], rotationY = 0, scale = 1, walkDist = 0, sit = false, collar = "#ffd84a", nameTag, time }) => {
   const clock = useFilmTime();
   const t = time ?? clock;
-  const stride = sit ? 0 : Math.sin(walkDist * 4.5) * 0.62;
-  const bob = sit ? 0 : Math.abs(Math.sin(walkDist * 4.5)) * 0.06;
-  const wag = Math.sin(t * (sit ? 5.5 : 8.5)) * 0.45;
+  const stride = sit ? 0 : Math.sin(walkDist * 5.2) * 0.68;
+  const bob = sit ? 0 : Math.abs(Math.sin(walkDist * 5.2)) * 0.08;
+  const wag = Math.sin(t * (sit ? 6.5 : 10.5)) * 0.5;
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
-      {/* Torso & fluffy mane */}
       <group position={[0, (sit ? 0.34 : 0.46) + bob, 0]} rotation={[sit ? -0.45 : 0, 0, 0]}>
         <Block position={[0, 0, -0.08]} size={[0.38, 0.34, 0.62]} color="#dfe2e8" />
         <Block position={[0, 0.03, 0.24]} size={[0.46, 0.4, 0.3]} color="#eaedf2" />
-        {/* Bright yellow collar */}
-        <Block position={[0, 0.03, 0.38]} size={[0.48, 0.42, 0.09]} color={collar} emissive={collar} emissiveIntensity={0.22} />
-        {/* Head + ears + snout + expressive eyes */}
-        <group position={[0, 0.08, 0.56]} rotation={[sit ? 0.35 : Math.sin(t * 2.2) * 0.06, 0, 0]}>
+        <Block position={[0, 0.03, 0.38]} size={[0.48, 0.42, 0.09]} color={collar} emissive={collar} emissiveIntensity={0.25} />
+        <group position={[0, 0.08, 0.56]} rotation={[sit ? 0.35 : Math.sin(t * 2.8) * 0.08, 0, 0]}>
           <Block position={[0, 0, 0]} size={[0.38, 0.36, 0.34]} color="#e4e7ed" />
-          {/* Pointed wolf ears */}
           <Block position={[-0.13, 0.24, -0.02]} size={[0.1, 0.14, 0.08]} color="#cfd4dc" />
           <Block position={[0.13, 0.24, -0.02]} size={[0.1, 0.14, 0.08]} color="#cfd4dc" />
-          {/* Snout & dark nose */}
           <Block position={[0, -0.06, 0.24]} size={[0.2, 0.16, 0.2]} color="#c9cfd8" />
           <Block position={[0, -0.02, 0.34]} size={[0.1, 0.07, 0.04]} color="#1d1f24" />
-          {/* Eyes */}
           <Block position={[-0.11, 0.05, 0.175]} size={[0.08, 0.06, 0.02]} color="#ffffff" castShadow={false} />
           <Block position={[0.11, 0.05, 0.175]} size={[0.08, 0.06, 0.02]} color="#ffffff" castShadow={false} />
           <Block position={[-0.095, 0.05, 0.184]} size={[0.045, 0.05, 0.02]} color="#1b1d22" castShadow={false} />
           <Block position={[0.095, 0.05, 0.184]} size={[0.045, 0.05, 0.02]} color="#1b1d22" castShadow={false} />
         </group>
-        {/* Fluffy wagging tail */}
         <group position={[0, 0.06, -0.4]} rotation={[-0.5, wag, 0]}>
           <Block position={[0, 0, -0.22]} size={[0.14, 0.14, 0.44]} color="#d4d9e0" />
         </group>
       </group>
-      {/* 4 articulated legs */}
       {!sit ? (
         <>
           <group position={[-0.13, 0.32, 0.24]} rotation={[stride, 0, 0]}>
@@ -284,7 +501,7 @@ export const WolfPet: React.FC<{
   );
 };
 
-/** Articulated 4-legged fluffy Minecraft Sheep with bobbing wool head & walking gait. */
+/** Articulated 4-legged fluffy Minecraft Sheep with lively walking gait. */
 export const SheepPet: React.FC<{
   position?: Vec3;
   rotationY?: number;
@@ -296,13 +513,13 @@ export const SheepPet: React.FC<{
 }> = ({ position = [0, 0, 0], rotationY = 0, scale = 1, walkDist = 0, wool = "#f5f2e6", nameTag, time }) => {
   const clock = useFilmTime();
   const t = time ?? clock;
-  const stride = Math.sin(walkDist * 4.0) * 0.52;
-  const bob = Math.abs(Math.sin(walkDist * 4.0)) * 0.05;
+  const stride = Math.sin(walkDist * 4.8) * 0.58;
+  const bob = Math.abs(Math.sin(walkDist * 4.8)) * 0.06;
   return (
     <group position={position} rotation={[0, rotationY, 0]} scale={scale}>
       <group position={[0, 0.62 + bob, 0]}>
         <Block position={[0, 0, 0]} size={[0.62, 0.54, 0.86]} color={wool} />
-        <group position={[0, 0.14, 0.52]} rotation={[Math.sin(t * 2.4) * 0.1, 0, 0]}>
+        <group position={[0, 0.14, 0.52]} rotation={[Math.sin(t * 2.8) * 0.1, 0, 0]}>
           <Block position={[0, 0, 0]} size={[0.42, 0.38, 0.42]} color={wool} />
           <Block position={[0, -0.02, 0.2]} size={[0.32, 0.28, 0.12]} color="#d8b59c" />
           <Block position={[-0.1, 0.04, 0.265]} size={[0.08, 0.06, 0.02]} color="#ffffff" castShadow={false} />
@@ -327,7 +544,7 @@ export const SheepPet: React.FC<{
   );
 };
 
-/** Open wooden Double Chest overflowing with 3D glowing golden-ringed Name Tags (replaces ugly empty gray ChestGridUI!). */
+/** Open wooden Double Chest overflowing with 3D glowing golden-ringed Name Tags. */
 export const NameTagVaultChest: React.FC<{
   position?: Vec3;
   rotationY?: number;
@@ -352,17 +569,15 @@ export const NameTagVaultChest: React.FC<{
       {[-0.92, 0, 0.92].map((x) => (
         <Block key={x} position={[x, 0.34, 0]} size={[0.05, 0.7, 0.95]} color="#3a2916" />
       ))}
-      {/* Overflowing 3D Name Tags rising out of the chest */}
       {tagSpots.map(([tx, ty, tz, rz], i) => (
         <NameTag3D
           key={i}
-          position={[tx, ty + k * 0.12, tz]}
+          position={[tx, ty + k * 0.14, tz]}
           rotation={[0.35, (i - 4) * 0.18, rz]}
           scale={0.78 * (0.4 + 0.6 * k)}
-          glow={0.35 * k}
+          glow={0.38 * k}
         />
       ))}
-      {/* Hinged wide oak lid */}
       <group position={[0, 0.68, -0.46]} rotation={[-1.25 * k, 0, 0]}>
         <Vox kind="planks" tint="#a8763a" position={[0, 0.15, 0.46]} size={[1.85, 0.3, 0.92]} />
         <Block position={[0, 0.04, 0.935]} size={[0.18, 0.24, 0.06]} color="#e2e8ee" metalness={0.4} roughness={0.35} />

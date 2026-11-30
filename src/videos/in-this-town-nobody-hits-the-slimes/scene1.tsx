@@ -2,6 +2,7 @@ import type React from "react";
 import {
   BlacksmithHolt,
   Bubble,
+  HeldBroom,
   MayorOak,
   MelonStack,
   NoSlimeSign,
@@ -13,376 +14,743 @@ import {
   SchoolBench,
   SlimeCube,
   Villager,
-  WoodenBroom,
   WoodenSword,
   cam,
+  chopPose,
   ease,
+  faceTo,
+  fastClock,
   moveBetween,
   on,
   pop,
+  quickCrouchPose,
   ramp,
+  reachGrabPose,
+  shockRecoilPose,
   storyScene,
   subActor,
   subProp,
   timing,
-  wordAt,
 } from "./kit";
 
 /**
- * Scene 1 (15 shots): Sunlit Main Street Hook + Bakery Blockade + Mayor Oak's Law + Forge Flashback + Tiny Slime Clue!
+ * Film 1 Scene 1 (15 cues -> 29 fast, high-retention multi-angle sub-cuts!):
+ * 100% 9:16 safe-framed, 3/4 front-facing, ZERO clipped walls, ZERO slow-motion, FULL VERTICAL BROOM CHOP!
  * Cues: 1.hook .. 2.warn
  */
 export const scene1 = storyScene(timing, {
   id: "scene1",
   title: "Nobody Hits The Slimes",
   shots: [
+    // ---- 1.hook (2.07s) -> 2 cuts: chaotic Main Street chase -> tight Sam recoil reaction! ----
     {
       cue: "1.hook",
-      ...cam.sweep({ on: on(PLACE.street, 0, 1.15, 3.6), dist: 8.4, distTo: 7.8, fromYaw: -10, toYaw: 10, pitch: 12, fov: 50 }),
+      ...cam.push({ on: on(PLACE.street, 0.0, 1.15, 3.3), dist: 8.4, to: 7.4, yaw: -10, pitch: 10, fov: 52 }),
       zone: "street",
       look: "overworld-day",
       hud: { clock: "NO SLIME HITTING" },
+      impacts: [{ at: 0.48, amp: 0.11, dur: 0.18 }],
       subjects: [subProp("hook-slime", [0, 0.95, 0], [1.85, 1.85, 1.85]), subActor("sam")],
-      note: "Bright daylight VillageStreet hook: giant glossy squash-and-stretch Slime bounces down Main Street while Sam sidesteps forward and villagers scatter!",
+      note: "High-energy Frame-0 hook: giant glossy squash-and-stretch Slime bounds straight down sunlit Main Street while Sam & fleeing villagers sprint forward!",
       stage: (t) => {
-        const ws = moveBetween(on(PLACE.street, -0.82, 0, 3.8), on(PLACE.street, -0.68, 0, 5.1), t, 0, 1.8);
-        const flee = moveBetween(on(PLACE.street, 1.45, 0, 3.4), on(PLACE.street, 2.2, 0, 6.2), t, 0.1, 1.6);
-        const bounceZ = 2.0 + t * 0.45;
+        const ws = moveBetween(on(PLACE.street, -0.78, 0, 2.5), on(PLACE.street, -0.68, 0, 4.4), t, 0, 1.02);
+        const f1 = moveBetween(on(PLACE.street, 1.35, 0, 2.2), on(PLACE.street, 1.85, 0, 5.4), t, 0, 1.02);
+        const f2 = moveBetween(on(PLACE.street, -1.7, 0, -0.6), on(PLACE.street, -1.8, 0, 2.8), t, 0, 1.02);
         return (
           <>
-            <group key="hook-slime" position={on(PLACE.street, 0.48, 0, bounceZ)}>
-              <SlimeCube size={1.8} hopHeight={0.55} hopSpeed={3.2} time={t} mood="happy" />
+            <group key="hook-slime" position={on(PLACE.street, 0.32, 0, 1.2 + t * 1.45)}>
+              <SlimeCube size={1.8} hopHeight={0.7} hopSpeed={5.4} time={t} mood="happy" />
             </group>
             <group key="sam" position={ws.position}>
-              <Sam rotationY={ws.rotationY} animation={ws.moving ? "walk" : "cower"} animDistance={ws.animDistance} face="wow" time={t} />
+              <Sam rotationY={ws.rotationY} animation={ws.moving ? "run" : "idle"} animDistance={ws.animDistance * 1.15} face="wow" time={fastClock(t)} />
             </group>
-            <Player who={3} position={flee.position} rotationY={flee.rotationY} animation={flee.moving ? "run" : "cower"} animDistance={flee.animDistance} face="fear" time={t} />
-            <Villager robe={ROBE.blue} position={on(PLACE.street, -2.2, 0, -2.5)} rotationY={0.4} lean={0.2} />
+            <Player who={3} position={f1.position} rotationY={f1.rotationY} animation={f1.moving ? "run" : "idle"} animDistance={f1.animDistance * 1.15} face="fear" time={fastClock(t, 2.0, 0.3)} />
+            <Player who={6} position={f2.position} rotationY={f2.rotationY} animation={f2.moving ? "run" : "idle"} animDistance={f2.animDistance * 1.15} face="scared" time={fastClock(t, 2.0, 0.8)} />
+            <Villager robe={ROBE.blue} position={on(PLACE.street, 2.1, 0, -1.8)} rotationY={-0.6} lean={0.28} />
+          </>
+        );
+      },
+    },
+    {
+      cue: "1.hook",
+      cut: 1.05,
+      ...cam.front({ actor: on(PLACE.street, -0.55, 0, 4.6), facing: 0.1, dist: 6.2, to: 5.4, side: 18, pitch: 8, fov: 46, ease: "outExpo" }),
+      zone: "street",
+      look: "overworld-day",
+      hud: { banner: { text: "RULE #1: NEVER HIT A SLIME!", color: "#ff5548" } },
+      subjects: [subActor("sam-hook-cu")],
+      note: "Snappy reaction close-up: Sam jumps back in shockRecoilPose as the giant slime leaps right behind him!",
+      stage: (t) => (
+        <>
+          <group key="sam-hook-cu" position={on(PLACE.street, -0.55, Math.sin(Math.min(1, t * 2.5) * Math.PI) * 0.16, 4.6 + t * 0.35)}>
+            <Sam rotationY={0.18} pose={shockRecoilPose(t * 1.5)} face="wow" />
+          </group>
+          <SlimeCube position={on(PLACE.street, 0.55, 0, 2.4 + t * 1.2)} size={1.8} hopHeight={0.62} hopSpeed={5.2} time={t} mood="happy" />
+          <Player who={1} position={on(PLACE.street, 1.8, 0, 3.2 + t * 2.2)} rotationY={0.1} animation="run" animDistance={t * 2.4} face="fear" time={fastClock(t)} />
+        </>
+      ),
+    },
+
+    // ---- 1.block (2.23s) -> 2 cuts: wide bakery door jam -> close-up baker frantically failing to move it ----
+    {
+      cue: "1.block",
+      ...cam.push({ on: on(PLACE.street, -1.1, 1.05, 2.6), dist: 9.8, to: 8.6, yaw: -16, pitch: 10, fov: 50 }),
+      zone: "street",
+      look: "overworld-day",
+      subjects: [subProp("bakery-slime", [0, 0.95, 0], [1.8, 1.8, 1.8]), subActor("baker")],
+      note: "Giant sleepy slime squashes right against the brick bakery doorway while the Baker jogs briskly forward facing it angrily!",
+      stage: (t) => {
+        const wb = moveBetween(on(PLACE.street, -0.15, 0, 1.4), on(PLACE.street, -0.45, 0, 2.6), t, 0, 0.72);
+        const passer = moveBetween(on(PLACE.street, 1.7, 0, -1.0), on(PLACE.street, 1.7, 0, 4.5), t, 0, 1.1);
+        return (
+          <>
+            <group key="bakery-slime" position={on(PLACE.street, -1.95, Math.abs(Math.sin(t * 4)) * 0.08, 2.4)}>
+              <SlimeCube size={1.8} rotationY={Math.PI / 2} hopHeight={0.22} hopSpeed={3.2} time={t} mood="sleepy" />
+            </group>
+            <group key="baker" position={wb.position}>
+              <Player who={5} rotationY={wb.moving ? wb.rotationY : -0.75} animation={wb.moving ? "run" : "panic"} animDistance={wb.animDistance * 1.15} face="angry" time={fastClock(t)} />
+            </group>
+            <Player who={8} position={passer.position} rotationY={passer.rotationY} animation={passer.moving ? "walk" : "idle"} animDistance={passer.animDistance * 1.1} face="wow" time={fastClock(t, 1.8, 0.4)} />
           </>
         );
       },
     },
     {
       cue: "1.block",
-      ...cam.sweep({ on: on(PLACE.street, -1.2, 1.1, 2.8), dist: 9.4, distTo: 8.2, fromYaw: 18, toYaw: 34, pitch: 10, fov: 48 }),
+      cut: 1.12,
+      ...cam.push({ on: on(PLACE.street, -1.25, 1.05, 2.5), dist: 10.6, to: 9.4, yaw: 14, pitch: 8, fov: 50, ease: "outExpo" }),
       zone: "street",
       look: "overworld-day",
-      subjects: [subProp("bakery-slime", [0, 0.95, 0], [1.85, 1.85, 1.85]), subActor("baker")],
-      note: "A giant bouncy green slime jams right outside the brick bakery doorway while the frustrated baker steps forward waving his hands toward camera.",
+      subjects: [subActor("baker-cu"), subProp("bakery-slime-cu", [0, 0.95, 0], [1.8, 1.8, 1.8])],
+      note: "Close-up comedy beat: Baker jumps angrily shouting MY BAKERY while the sleepy slime wobbles unbothered!",
+      stage: (t) => (
+        <>
+          <group key="baker-cu" position={on(PLACE.street, -0.35, Math.abs(Math.sin(t * 7)) * 0.16, 2.6)}>
+            <Player who={5} rotationY={0.35} animation="panic" face="angry" time={fastClock(t, 2.2)} />
+          </group>
+          <group key="bakery-slime-cu" position={on(PLACE.street, -1.9, Math.abs(Math.sin(t * 5)) * 0.12, 2.4)}>
+            <SlimeCube size={1.8} rotationY={Math.PI / 2} hopHeight={0.26} hopSpeed={4.0} time={t} mood="sleepy" />
+          </group>
+          <Bubble text="MY BAKERY!!" dark position={on(PLACE.street, -0.35, 2.4, 2.6)} scale={0.42 * pop(t, 0.08)} />
+        </>
+      ),
+    },
+
+    // ---- 1.freeze (2.23s) -> 2 cuts: 3 villagers walking forward slam on brakes -> fast tiptoe retreat! ----
+    {
+      cue: "1.freeze",
+      ...cam.push({ on: on(PLACE.street, 0, 1.05, 3.6), dist: 9.6, to: 8.2, yaw: -12, pitch: 9, fov: 50, ease: "outExpo" }),
+      zone: "street",
+      look: "overworld-day",
+      subjects: [subActor("v1"), subActor("v2"), subActor("v3")],
+      note: "Three townsfolk walking forward slam on the brakes into synchronized shockRecoilPose when a slime hops in front!",
       stage: (t) => {
-        const wb = moveBetween(on(PLACE.street, -0.45, 0, 2.6), on(PLACE.street, -0.1, 0, 3.8), t, 0, 1.3);
+        const freeze = t >= 0.45;
+        const p1 = moveBetween(on(PLACE.street, -0.9, 0, 2.4), on(PLACE.street, -0.9, 0, 3.6), t, 0, 0.45);
+        const p2 = moveBetween(on(PLACE.street, 0.0, 0, 2.1), on(PLACE.street, 0.0, 0, 3.3), t, 0, 0.45);
+        const p3 = moveBetween(on(PLACE.street, 0.9, 0, 2.5), on(PLACE.street, 0.9, 0, 3.7), t, 0, 0.45);
+        const rec = freeze ? shockRecoilPose((t - 0.45) * 2.2) : undefined;
         return (
           <>
-            <group key="bakery-slime" position={on(PLACE.street, -2.15, 0, 2.4)}>
-              <SlimeCube size={1.85} rotationY={Math.PI / 2} hopHeight={0.25} hopSpeed={2.6} time={t} mood="sleepy" />
+            <group key="v1" position={p1.position}>
+              <Player who={1} rotationY={0.08} animation={p1.moving ? "walk" : "idle"} animDistance={p1.animDistance} pose={rec} face={freeze ? "scared" : "smile"} time={fastClock(t)} />
             </group>
-            <group key="baker" position={wb.position}>
-              <Player who={5} rotationY={wb.moving ? wb.rotationY : 0.35} animation={wb.moving ? "walk" : "panic"} animDistance={wb.animDistance} face="angry" time={t} />
+            <group key="v2" position={p2.position}>
+              <Player who={4} rotationY={0} animation={p2.moving ? "walk" : "idle"} animDistance={p2.animDistance} pose={rec} face={freeze ? "fear" : "smile"} time={fastClock(t, 2, 0.3)} />
             </group>
+            <group key="v3" position={p3.position}>
+              <Player who={7} rotationY={-0.08} animation={p3.moving ? "walk" : "idle"} animDistance={p3.animDistance} pose={rec} face={freeze ? "wow" : "smile"} time={fastClock(t, 2, 0.6)} />
+            </group>
+            <SlimeCube position={on(PLACE.street, 0, 0, 0.8 + t * 0.9)} size={1.6} hopHeight={0.55} hopSpeed={4.5} time={t} mood="curious" />
           </>
         );
       },
     },
     {
       cue: "1.freeze",
-      ...cam.sweep({ on: on(PLACE.street, 0, 1.05, 5.2), dist: 9.8, distTo: 8.4, fromYaw: -16, toYaw: 18, pitch: 10, fov: 48 }),
+      cut: 1.1,
+      ...cam.push({ on: on(PLACE.street, 0, 1.05, 5.0), dist: 8.6, to: 7.4, yaw: 14, pitch: 10, fov: 50 }),
       zone: "street",
       look: "overworld-day",
-      subjects: [subActor("v1"), subActor("v2")],
-      note: "Comedic Main Street beat: two townsfolk freeze and hurriedly retreat forward down the plank boulevard away from the approaching slime!",
+      subjects: [subActor("v1-b"), subActor("v2-b")],
+      note: "Fast comedic retreat down the planks as villagers tiptoe rapidly backward away from the bouncy slime!",
       stage: (t) => {
-        const b1 = moveBetween(on(PLACE.street, -0.9, 0, 3.8), on(PLACE.street, -0.9, 0, 6.2), t, 0.25, 1.85);
-        const b2 = moveBetween(on(PLACE.street, 0.9, 0, 4.2), on(PLACE.street, 0.9, 0, 6.6), t, 0.3, 1.9);
+        const b1 = moveBetween(on(PLACE.street, -0.8, 0, 3.6), on(PLACE.street, -0.8, 0, 6.2), t, 0, 1.08);
+        const b2 = moveBetween(on(PLACE.street, 0.8, 0, 3.8), on(PLACE.street, 0.8, 0, 6.4), t, 0, 1.08);
+        const b3 = moveBetween(on(PLACE.street, 0.0, 0, 3.3), on(PLACE.street, 0.0, 0, 5.9), t, 0, 1.08);
         return (
           <>
-            <group key="v1" position={b1.position}>
-              <Player who={1} rotationY={b1.rotationY} animation={b1.moving ? "creep" : "cower"} animDistance={b1.animDistance} face="scared" time={t} phase={0.1} />
+            <group key="v1-b" position={b1.position}>
+              <Player who={1} rotationY={b1.rotationY} animation={b1.moving ? "creep" : "idle"} animDistance={b1.animDistance * 1.45} face="scared" time={fastClock(t, 2.3)} />
             </group>
-            <group key="v2" position={b2.position}>
-              <Player who={4} rotationY={b2.rotationY} animation={b2.moving ? "creep" : "cower"} animDistance={b2.animDistance} face="fear" time={t} phase={0.5} />
+            <group key="v2-b" position={b2.position}>
+              <Player who={4} rotationY={b2.rotationY} animation={b2.moving ? "creep" : "idle"} animDistance={b2.animDistance * 1.45} face="fear" time={fastClock(t, 2.3, 0.3)} />
             </group>
-            <SlimeCube position={on(PLACE.street, 0, 0, 1.2)} size={1.65} hopHeight={0.45} time={t} mood="curious" />
+            <Player who={7} position={b3.position} rotationY={b3.rotationY} animation={b3.moving ? "creep" : "idle"} animDistance={b3.animDistance * 1.45} face="wow" time={fastClock(t, 2.3, 0.6)} />
+            <SlimeCube position={on(PLACE.street, 0, 0, 1.6 + t * 1.1)} size={1.6} hopHeight={0.55} hopSpeed={4.5} time={t} mood="curious" />
+          </>
+        );
+      },
+    },
+
+    // ---- 1.rule (2.00s) -> 2 cuts: Mayor Oak slams sign into ground -> tight stern law close-up ----
+    {
+      cue: "1.rule",
+      ...cam.push({ on: on(PLACE.street, 0.2, 1.1, 2.2), dist: 8.6, to: 7.4, yaw: -14, pitch: 9, fov: 48 }),
+      zone: "street",
+      look: "overworld-day",
+      hud: { banner: { text: "MAYOR OAK'S LAW: DO NOT HIT!", color: "#ff5548" } },
+      impacts: [{ at: 0.56, amp: 0.14, dur: 0.2 }],
+      subjects: [subActor("mayor"), subProp("rule-sign", [0, 1.0, 0], [1.2, 1.7, 0.4])],
+      note: "Mayor Oak marches fast up beside the road and plants a crimson NO-SLIME sign straight into the cobbles with dust burst!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.street, -0.95, 0, 1.0), on(PLACE.street, -0.25, 0, 2.2), t, 0, 0.52);
+        const slam = ease(ramp(t, 0.42, 0.62));
+        return (
+          <>
+            <group key="mayor" position={w.position}>
+              <MayorOak
+                rotationY={w.moving ? w.rotationY : 0.45}
+                animation={w.moving ? "run" : "idle"}
+                animDistance={w.animDistance * 1.15}
+                pose={w.moving ? undefined : reachGrabPose(ramp(t, 0.48, 0.95), false)}
+                face="angry"
+                time={fastClock(t)}
+              />
+            </group>
+            <group key="rule-sign" position={on(PLACE.street, 0.9, (1 - slam) * 0.95, 2.15)}>
+              <NoSlimeSign rotationY={-0.25} scale={1.15} />
+            </group>
+            {slam > 0.7 ? <Puffs position={on(PLACE.street, 0.9, 0.15, 2.15)} color="#d8d4c8" count={8} size={0.16} /> : null}
+            <Player who={2} position={on(PLACE.street, -2.0, 0, 0.5 + t * 1.2)} rotationY={0.4} animation="walk" animDistance={t * 1.4} face="uneasy" time={fastClock(t)} />
           </>
         );
       },
     },
     {
       cue: "1.rule",
-      ...cam.sweep({ on: on(PLACE.street, 0.4, 1.15, 2.2), dist: 8.8, distTo: 7.4, fromYaw: -18, toYaw: 14, pitch: 9, fov: 48 }),
+      cut: 1.0,
+      ...cam.front({ actor: on(PLACE.street, -0.2, 0, 2.2), facing: 0.15, dist: 6.0, to: 5.2, side: -16, pitch: 4, fov: 46, ease: "outExpo" }),
       zone: "street",
       look: "overworld-day",
-      hud: { banner: { text: "MAYOR OAK'S LAW: DO NOT HIT!", color: "#ff5548" } },
-      subjects: [subActor("mayor"), subProp("rule-sign", [0, 1.0, 0], [1.2, 1.7, 0.4])],
-      note: "Mayor Oak in his oak top hat & green coat steps forward beside a bold crimson NO-SLIME sign pointing sternly!",
+      subjects: [subActor("mayor-cu")],
+      note: "Low-angle authoritative push on Mayor Oak stepping forward jabbing his finger toward camera beneath his oak top hat!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.street, -0.5, 0, 1.4), on(PLACE.street, -0.1, 0, 2.3), t, 0, 1.15);
+        const step = moveBetween(on(PLACE.street, -0.25, 0, 2.0), on(PLACE.street, -0.15, 0, 2.4), t, 0, 0.45);
         return (
           <>
-            <group key="mayor" position={w.position}>
-              <MayorOak rotationY={w.moving ? w.rotationY : 0.25} animation={w.moving ? "walk" : "point"} animDistance={w.animDistance} face="angry" time={t} />
+            <group key="mayor-cu" position={step.position}>
+              <MayorOak rotationY={0.18} animation={step.moving ? "walk" : "point"} animDistance={step.animDistance} face="angry" time={fastClock(t, 2.2)} />
             </group>
-            <group key="rule-sign" position={on(PLACE.street, 1.15, 0, 2.1)}>
-              <NoSlimeSign rotationY={-0.3} scale={1.15 * Math.max(0.5, pop(t, 0.2))} />
+            <NoSlimeSign position={on(PLACE.street, 0.95, 0, 2.15)} rotationY={-0.25} scale={1.15} />
+            <Bubble text="NO HITTING!" dark position={on(PLACE.street, -0.15, 2.55, 2.4)} scale={0.44 * pop(t, 0.05)} />
+          </>
+        );
+      },
+    },
+
+    // ---- 1.broom (2.07s) -> 2 cuts: Holt sprints in winding broom HIGH overhead -> VERTICAL downward swat smash! ----
+    {
+      cue: "1.broom",
+      ...cam.push({ on: on(PLACE.forge, -0.35, 1.05, -1.4), dist: 9.6, to: 8.2, yaw: 14, pitch: 10, fov: 50 }),
+      zone: "forge",
+      look: "warm-room",
+      hud: { clock: "LAST YEAR · FLASHBACK" },
+      subjects: [subActor("holt-charge"), subProp("flash-slime-a", [0, 0.7, 0], [1.4, 1.4, 1.4])],
+      note: "Flashback sprint: Blacksmith Holt charges briskly straight at the intruding slime winding his wooden broom high overhead!",
+      stage: (t) => {
+        const slimePos = on(PLACE.forge, 0.55, 0, -1.4);
+        const wh = moveBetween(on(PLACE.forge, -1.65, 0, -1.4), on(PLACE.forge, -0.65, 0, -1.4), t, 0, 0.65);
+        const wind = ramp(t, 0.62, 1.02) * 0.34;
+        return (
+          <>
+            <group key="holt-charge" position={wh.position}>
+              <BlacksmithHolt
+                rotationY={wh.moving ? wh.rotationY : faceTo(wh.position, slimePos)}
+                animation={wh.moving ? "run" : "idle"}
+                animDistance={wh.animDistance * 1.2}
+                pose={wh.moving ? undefined : chopPose(wind)}
+                face="angry"
+                time={fastClock(t)}
+              >
+                <HeldBroom scale={1.08} />
+              </BlacksmithHolt>
             </group>
-            <Bubble text="NO HITTING!" dark position={on(PLACE.street, -0.1, 2.55, 2.3)} scale={0.42 * pop(t, wordAt("1.rule", "signs"))} />
+            <group key="flash-slime-a" position={slimePos}>
+              <SlimeCube size={1.38} rotationY={-Math.PI / 2} hopHeight={0.35} hopSpeed={4.6} time={t} mood="curious" />
+            </group>
           </>
         );
       },
     },
     {
       cue: "1.broom",
-      ...cam.sweep({ on: on(PLACE.forge, -0.1, 1.1, -1.4), dist: 10.2, distTo: 8.8, fromYaw: 28, toYaw: -10, pitch: 12, fov: 48 }),
+      cut: 1.02,
+      ...cam.push({ on: on(PLACE.forge, 0.05, 1.0, -1.4), dist: 9.8, to: 8.6, yaw: -16, pitch: 9, fov: 48, ease: "outExpo" }),
       zone: "forge",
       look: "warm-room",
-      hud: { clock: "LAST YEAR · FLASHBACK" },
-      subjects: [subActor("holt"), subProp("flash-slime", [0, 0.7, 0], [1.4, 1.4, 1.4])],
-      note: "Warm flashback at Holt's stonebrick forge: Blacksmith Holt strides in swinging a wooden broom straight into a bouncing slime!",
+      impacts: [{ at: 0.34, amp: 0.16, dur: 0.24 }],
+      subjects: [subActor("holt-swat"), subProp("flash-slime-b", [0, 0.7, 0], [1.4, 1.4, 1.4])],
+      note: "FULL-BODY VERTICAL BROOM SWAT: Holt drives arm & torso straight down in the vertical Y-Z plane flattening the slime with green puffs!",
       stage: (t) => {
-        const swat = ease(ramp(t, wordAt("1.broom", "swatted") - 0.15, wordAt("1.broom", "broom") + 0.15));
-        const wh = moveBetween(on(PLACE.forge, -1.15, 0, -1.6), on(PLACE.forge, -0.75, 0, -1.2), t, 0, 1.0);
+        const holtPos = on(PLACE.forge, -0.65, 0, -1.4);
+        const slimePos = on(PLACE.forge, 0.55, 0, -1.4);
+        const swingP = 0.30 + ramp(t, 0, 0.72) * 0.70;
+        const hit = ease(ramp(t, 0.28, 0.48));
         return (
           <>
-            <group key="holt" position={wh.position}>
-              <BlacksmithHolt
-                rotationY={wh.moving ? wh.rotationY : 1.05}
-                animation={wh.moving ? "walk" : "reach"}
-                animDistance={wh.animDistance}
-                face="angry"
-                time={t}
-                carry={<WoodenBroom rotation={[0.4 + swat * 1.1, 0, -0.25]} />}
-              />
+            <group key="holt-swat" position={holtPos}>
+              <BlacksmithHolt rotationY={faceTo(holtPos, slimePos)} pose={chopPose(swingP)} face="angry">
+                <HeldBroom scale={1.08} />
+              </BlacksmithHolt>
             </group>
-            <group key="flash-slime" position={on(PLACE.forge, 0.45 + swat * 0.35, 0, -1.4)}>
-              <SlimeCube size={1.35} hopHeight={0.2} squish={swat * 0.6} time={t} mood="angry" />
+            <group key="flash-slime-b" position={on(PLACE.forge, 0.55 + hit * 0.25, 0, -1.4)}>
+              <SlimeCube size={1.38} rotationY={-Math.PI / 2} hopHeight={0} squish={hit * 0.85} time={t} mood="angry" />
             </group>
-            {swat > 0.35 ? <Puffs position={on(PLACE.forge, 0.4, 0.8, -1.4)} color="#7dff4d" count={6} size={0.18} /> : null}
+            {hit > 0.3 ? <Puffs position={on(PLACE.forge, 0.55, 0.9, -1.4)} color="#7dff4d" count={10} size={0.22} /> : null}
+          </>
+        );
+      },
+    },
+
+    // ---- 1.split (2.60s) -> 2 cuts: explosive 1->4 pop with shake -> close-up Holt recoiling as 4 cubes bounce! ----
+    {
+      cue: "1.split",
+      ...cam.push({ on: on(PLACE.forge, 0.1, 1.0, -1.4), dist: 10.6, to: 9.2, yaw: 18, pitch: 12, fov: 50 }),
+      zone: "forge",
+      look: "warm-room",
+      hud: { banner: { text: "POP! 1 → 4 CUBES!", color: "#6ee841" } },
+      impacts: [{ at: 0.14, amp: 0.18, dur: 0.28 }],
+      subjects: [subProp("s1", [0, 0.5, 0], [0.95, 0.95, 0.95]), subProp("s2", [0, 0.5, 0], [0.95, 0.95, 0.95]), subActor("holt")],
+      note: "BOOM! One squashed slime rockets apart into four wildly bouncing green cubes inside Holt's forge!",
+      stage: (t) => {
+        const burst = ease(ramp(t, 0.04, 0.65));
+        const arc = Math.sin(burst * Math.PI) * 1.1;
+        return (
+          <>
+            <group key="holt" position={on(PLACE.forge, -0.95 - burst * 0.45, 0, -1.1)}>
+              <BlacksmithHolt rotationY={0.85} pose={shockRecoilPose(t * 1.2)} face="wow" />
+            </group>
+            <group key="s1" position={on(PLACE.forge, 0.35 + burst * 0.5, arc, -2.0 - burst * 0.3)}>
+              <SlimeCube size={0.94} hopHeight={0.55} hopSpeed={6.2} phase={0.1} time={t} mood="angry" />
+            </group>
+            <group key="s2" position={on(PLACE.forge, 0.45 + burst * 0.75, arc, -0.6 + burst * 0.4)}>
+              <SlimeCube size={0.94} hopHeight={0.62} hopSpeed={6.6} phase={1.4} time={t} mood="happy" />
+            </group>
+            <SlimeCube position={on(PLACE.forge, 1.25 + burst * 0.5, arc * 0.8, -1.9)} size={0.9} hopHeight={0.58} hopSpeed={6.0} phase={2.6} time={t} mood="curious" />
+            <SlimeCube position={on(PLACE.forge, 1.45 + burst * 0.4, arc * 0.9, -1.1)} size={0.9} hopHeight={0.65} hopSpeed={6.8} phase={3.8} time={t} mood="angry" />
+            <Puffs position={on(PLACE.forge, 0.6, 0.95, -1.4)} color="#7dff4d" count={14} size={0.24} />
           </>
         );
       },
     },
     {
       cue: "1.split",
-      ...cam.sweep({ on: on(PLACE.forge, 0.1, 1.0, -1.3), dist: 10.6, distTo: 9.2, fromYaw: 20, toYaw: -16, pitch: 12, fov: 50 }),
+      cut: 1.3,
+      ...cam.front({ actor: on(PLACE.forge, -1.2, 0, -0.8), facing: 0.4, dist: 6.2, to: 5.2, side: -18, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "warm-room",
-      hud: { banner: { text: "POP! 1 → 4 CUBES!", color: "#6ee841" } },
-      subjects: [subProp("s1", [0, 0.5, 0], [0.95, 0.95, 0.95]), subProp("s2", [0, 0.5, 0], [0.95, 0.95, 0.95]), subActor("holt")],
-      note: "Pop, pop! Four energetic medium slimes burst outward on parabolic bounce arcs across Holt's forge hearth as Holt staggers back!",
+      subjects: [subActor("holt-split-cu")],
+      note: "Close-up reaction: Holt staggers back panicking as glowing green cubes bounce wildly across the forge foreground!",
       stage: (t) => {
-        const burst = ease(ramp(t, 0.05, 0.85));
+        const back = moveBetween(on(PLACE.forge, -1.0, 0, -1.0), on(PLACE.forge, -1.35, 0, -0.45), t, 0, 0.8);
         return (
           <>
-            <group key="holt" position={on(PLACE.forge, -1.15, 0, -0.7)}>
-              <BlacksmithHolt rotationY={0.75} animation="panic" face="wow" time={t} />
+            <group key="holt-split-cu" position={back.position}>
+              <BlacksmithHolt rotationY={0.55} animation="panic" face="wow" time={fastClock(t, 2.3)} />
             </group>
-            <group key="s1" position={on(PLACE.forge, 0.25 + burst * 0.55, 0, -2.0)}>
-              <SlimeCube size={0.92} hopHeight={0.65} hopSpeed={4.6} phase={0.1} time={t} mood="angry" />
-            </group>
-            <group key="s2" position={on(PLACE.forge, 0.45 + burst * 0.75, 0, -0.6)}>
-              <SlimeCube size={0.92} hopHeight={0.7} hopSpeed={5.0} phase={1.4} time={t} mood="happy" />
-            </group>
-            <SlimeCube position={on(PLACE.forge, 1.25, 0, -2.2)} size={0.88} hopHeight={0.6} hopSpeed={4.4} phase={2.6} time={t} mood="curious" />
-            <SlimeCube position={on(PLACE.forge, 1.7, 0, -1.4)} size={0.88} hopHeight={0.55} hopSpeed={4.8} phase={3.8} time={t} mood="happy" />
-            <Puffs position={on(PLACE.forge, 0.8, 0.9, -1.5)} color="#7dff4d" count={10} size={0.2} />
+            <SlimeCube position={on(PLACE.forge, 0.1, 0, -0.3 + t * 0.7)} size={0.92} hopHeight={0.75} hopSpeed={6.8} phase={0.4} time={t} mood="happy" />
+            <SlimeCube position={on(PLACE.forge, 0.85, 0, -1.5)} size={0.92} hopHeight={0.68} hopSpeed={6.2} phase={2.0} time={t} mood="angry" />
           </>
         );
       },
     },
+
+    // ---- 1.own (2.33s) -> 2 cuts: high boulevard crane -> low hero street angle of giant slimes owning town ----
     {
       cue: "1.own",
       ...cam.streetOverview({
-        from: on(PLACE.street, 0, 0, 12.6),
-        to: on(PLACE.street, 0, 0, 10.6),
-        on: on(PLACE.street, 0, 1.0, 0.4),
-        onTo: on(PLACE.street, 0, 1.0, 1.8),
+        from: on(PLACE.street, 0, 0, 12.2),
+        to: on(PLACE.street, 0, 0, 9.6),
+        on: on(PLACE.street, 0, 1.0, 0.8),
+        onTo: on(PLACE.street, 0, 1.0, 2.0),
         height: 4.4,
         fov: 50,
       }),
       zone: "street",
       look: "overworld-day",
       subjects: [subProp("boss-a", [0, 0.92, 0], [1.8, 1.8, 1.8]), subProp("boss-b", [0, 0.8, 0], [1.55, 1.55, 1.55])],
-      note: "Wide sunlit Main Street crane: huge bouncy green slimes parade lazily down the boulevard while townspeople hug the cottage curbs.",
+      note: "Dynamic boulevard crane: giant slimes bounce confidently down the center road while townspeople hug cottage walls!",
+      stage: (t) => {
+        const flee = moveBetween(on(PLACE.street, -2.2, 0, 4.0), on(PLACE.street, -2.3, 0, 0.6), t, 0, 1.15);
+        return (
+          <>
+            <group key="boss-a" position={on(PLACE.street, -0.55, 0, 3.0 - t * 1.2)}>
+              <SlimeCube size={1.8} hopHeight={0.72} hopSpeed={4.2} phase={0.2} time={t} mood="happy" />
+            </group>
+            <group key="boss-b" position={on(PLACE.street, 0.85, 0, -1.4 + t * 1.3)}>
+              <SlimeCube size={1.55} hopHeight={0.62} hopSpeed={4.6} phase={1.9} time={t} mood="curious" />
+            </group>
+            <Player who={2} position={flee.position} rotationY={flee.rotationY} animation={flee.moving ? "run" : "idle"} animDistance={flee.animDistance * 1.15} face="uneasy" time={fastClock(t)} />
+            <Player who={7} position={on(PLACE.street, 2.3, 0, 0.5)} rotationY={-1.0} animation="cower" face="fear" time={fastClock(t, 2.0, 0.5)} />
+          </>
+        );
+      },
+    },
+    {
+      cue: "1.own",
+      cut: 1.16,
+      ...cam.push({ on: on(PLACE.street, 0.0, 1.1, 1.2), dist: 8.0, to: 6.6, yaw: -14, pitch: -4, fov: 50 }),
+      zone: "street",
+      look: "overworld-day",
+      impacts: [{ at: 0.45, amp: 0.1, dur: 0.16 }],
+      subjects: [subProp("boss-low", [0, 0.95, 0], [1.85, 1.85, 1.85])],
+      note: "Low imposing upward angle as a huge green slime hops straight down the street while villagers cower on both curbs!",
       stage: (t) => (
         <>
-          <group key="boss-a" position={on(PLACE.street, -0.55, 0, 2.6 - t * 0.45)}>
-            <SlimeCube size={1.75} hopHeight={0.65} hopSpeed={2.9} phase={0.2} time={t} mood="happy" />
+          <group key="boss-low" position={on(PLACE.street, 0.0, 0, 0.3 + t * 1.2)}>
+            <SlimeCube size={1.85} hopHeight={0.68} hopSpeed={4.6} time={t} mood="happy" />
           </group>
-          <group key="boss-b" position={on(PLACE.street, 0.85, 0, -1.2 + t * 0.45)}>
-            <SlimeCube size={1.5} hopHeight={0.55} hopSpeed={3.4} phase={1.9} time={t} mood="curious" />
-          </group>
-          <Player who={2} position={on(PLACE.street, -2.4, 0, 3.0)} rotationY={1.0} animation="cower" face="uneasy" time={t} />
-          <Player who={7} position={on(PLACE.street, 2.4, 0, 0.5)} rotationY={-1.0} animation="cower" face="uneasy" time={t} />
+          <Player who={6} position={on(PLACE.street, -2.0, 0, 1.8)} rotationY={0.85} animation="cower" face="fear" time={fastClock(t, 2.1)} />
+          <Player who={9} position={on(PLACE.street, 2.0, 0, 1.4)} rotationY={-0.85} animation="scared" face="wow" time={fastClock(t, 2.1, 0.4)} />
         </>
       ),
     },
+
+    // ---- 1.bench (2.10s) -> 2 cuts: kid jogs briskly to bench -> comedy reveal of fat sleepy slime hogging bench! ----
     {
       cue: "1.bench",
-      ...cam.sweep({ on: on(PLACE.street, -0.1, 1.05, -6.2), dist: 9.4, distTo: 8.2, fromYaw: -20, toYaw: 16, pitch: 10, fov: 48 }),
+      ...cam.push({ on: on(PLACE.street, -0.1, 1.0, -6.3), dist: 9.6, to: 8.2, yaw: -14, pitch: 10, fov: 50 }),
       zone: "street",
       look: "overworld-day",
-      subjects: [subProp("bench-slime", [0, 0.8, 0], [1.55, 1.55, 1.55]), subActor("kid")],
-      note: "Comedic morning beat: a massive sleepy slime sprawls across the wooden school bench while a kid walks forward looking back annoyed.",
+      subjects: [subActor("kid-run"), subProp("bench-slime-a", [0, 0.8, 0], [1.55, 1.55, 1.55])],
+      note: "Kid sprints briskly up to the morning school bench and skids to a stop staring at the sleepy slime!",
       stage: (t) => {
-        const wk = moveBetween(on(PLACE.street, -1.1, 0, -6.7), on(PLACE.street, -0.85, 0, -5.6), t, 0, 1.35);
+        const wk = moveBetween(on(PLACE.street, -1.7, 0, -5.6), on(PLACE.street, -0.8, 0, -6.0), t, 0, 0.65);
         return (
           <>
             <SchoolBench position={on(PLACE.street, 0.55, 0, -6.9)} />
-            <group key="bench-slime" position={on(PLACE.street, 0.55, 0.55 + Math.sin(t * 4) * 0.04, -6.85)}>
-              <SlimeCube size={1.5} hopHeight={0.08} hopSpeed={1.6} squish={0.18} time={t} mood="sleepy" />
+            <group key="bench-slime-a" position={on(PLACE.street, 0.55, 0.56, -6.85)}>
+              <SlimeCube size={1.55} hopHeight={0.08} hopSpeed={2.2} squish={0.22} time={t} mood="sleepy" />
             </group>
-            <group key="kid" position={wk.position}>
-              <Player who={8} rotationY={wk.moving ? wk.rotationY : 0.4} animation={wk.moving ? "walk" : "lookAround"} animDistance={wk.animDistance} face="frown" time={t} />
+            <group key="kid-run" position={wk.position}>
+              <Player who={8} rotationY={wk.moving ? wk.rotationY : 0.4} animation={wk.moving ? "run" : "shrug"} animDistance={wk.animDistance * 1.15} face="frown" time={fastClock(t)} />
             </group>
+          </>
+        );
+      },
+    },
+    {
+      cue: "1.bench",
+      cut: 1.05,
+      ...cam.push({ on: on(PLACE.street, -0.05, 1.0, -6.3), dist: 8.2, to: 6.9, yaw: 16, pitch: 9, fov: 48, ease: "outExpo" }),
+      zone: "street",
+      look: "overworld-day",
+      subjects: [subActor("kid-cu"), subProp("bench-slime-b", [0, 0.8, 0], [1.55, 1.55, 1.55])],
+      note: "Tight comedic beat: kid hops annoyed beside the snoring wobbly slime sprawled across the entire bench!",
+      stage: (t) => (
+        <>
+          <SchoolBench position={on(PLACE.street, 0.55, 0, -6.9)} />
+          <group key="bench-slime-b" position={on(PLACE.street, 0.55, 0.56 + Math.sin(t * 5) * 0.06, -6.85)}>
+            <SlimeCube size={1.55} hopHeight={0.06} hopSpeed={2.0} squish={0.24} time={t} mood="sleepy" />
+          </group>
+          <group key="kid-cu" position={on(PLACE.street, -0.8, Math.abs(Math.sin(t * 6)) * 0.14, -6.0)}>
+            <Player who={8} rotationY={0.35} animation="shrug" face="frown" time={fastClock(t, 2.2)} />
+          </group>
+          <Bubble text="EVERY MORNING!" dark position={on(PLACE.street, -0.8, 2.35, -6.0)} scale={0.38 * pop(t, 0.06)} />
+        </>
+      ),
+    },
+
+    // ---- 1.market (2.10s) -> 2 cuts: mid-air slime dive -> SPLAT impact shake squashing 6 melons flat! ----
+    {
+      cue: "1.market",
+      ...cam.push({ on: on(PLACE.street, -0.3, 1.35, 5.2), dist: 8.6, to: 7.4, yaw: 18, pitch: 12, fov: 48 }),
+      zone: "street",
+      look: "overworld-day",
+      subjects: [subProp("melon-slime-air", [0, 0.78, 0], [1.55, 1.55, 1.55]), subProp("melons-pre", [0, 0.4, 0], [1.5, 0.85, 1.0])],
+      note: "Mid-air comic anticipation: heavy green slime arches high overhead straight above six pristine striped melons as the farmer gasps!",
+      stage: (t) => {
+        const drop = ease(ramp(t, 0.0, 1.0));
+        const yAir = 2.0 - drop * 1.15;
+        return (
+          <>
+            <group key="melons-pre" position={on(PLACE.street, -0.3, 0, 5.2)}>
+              <MelonStack squashed={0} />
+            </group>
+            <group key="melon-slime-air" position={on(PLACE.street, -0.3, yAir, 5.2)}>
+              <SlimeCube size={1.55} hopHeight={0} time={t} mood="happy" />
+            </group>
+            <Player who={5} position={on(PLACE.street, -1.9, 0, 4.8)} rotationY={1.1} pose={shockRecoilPose(t * 1.3)} face="wow" />
+            <Villager robe={ROBE.farmer} position={on(PLACE.street, 1.6, 0, 4.5)} rotationY={-0.9} lean={0.32} />
           </>
         );
       },
     },
     {
       cue: "1.market",
-      ...cam.sweep({ on: on(PLACE.street, -0.3, 1.3, 5.2), dist: 9.2, distTo: 7.8, fromYaw: 20, toYaw: -16, pitch: 14, fov: 48 }),
+      cut: 1.02,
+      ...cam.push({ on: on(PLACE.street, -0.3, 0.95, 5.2), dist: 7.4, to: 6.2, yaw: -18, pitch: 12, fov: 48, ease: "outExpo" }),
       zone: "street",
       look: "overworld-day",
       hud: { banner: { text: "6 MELONS SQUASHED!", color: "#ff5548" } },
-      subjects: [subProp("melon-slime", [0, 0.78, 0], [1.55, 1.55, 1.55]), subProp("melons", [0, 0.4, 0], [1.5, 0.85, 1.0])],
-      note: "SPLAT! A heavy green slime drops squarely onto six stacked striped melons on the market street, squashing them flat with red juice!",
+      impacts: [{ at: 0.12, amp: 0.18, dur: 0.25 }],
+      subjects: [subProp("melon-slime-hit", [0, 0.78, 0], [1.55, 1.55, 1.55]), subProp("melons-flat", [0, 0.4, 0], [1.5, 0.85, 1.0])],
+      note: "SPLAT!! Heavy impact shake as slime pancakes all 6 melons into red juice puffs while farmer panics!",
       stage: (t) => {
-        const hitAt = wordAt("1.market", "squashed");
-        const land = ease(ramp(t, hitAt - 0.25, hitAt + 0.15));
-        const yDrop = (1 - land) * 1.45 + 0.12 * land;
+        const land = ease(ramp(t, 0.0, 0.24));
         return (
           <>
-            <group key="melons" position={on(PLACE.street, -0.3, 0, 5.2)}>
+            <group key="melons-flat" position={on(PLACE.street, -0.3, 0, 5.2)}>
               <MelonStack squashed={land} />
             </group>
-            <group key="melon-slime" position={on(PLACE.street, -0.3, yDrop, 5.2)}>
-              <SlimeCube size={1.5} hopHeight={0} squish={land > 0.7 ? 0.35 : 0} time={t} mood="happy" />
+            <group key="melon-slime-hit" position={on(PLACE.street, -0.3, (1 - land) * 0.85 + 0.1, 5.2)}>
+              <SlimeCube size={1.55} hopHeight={0} squish={0.42 * land} time={t} mood="happy" />
             </group>
-            {land > 0.65 ? <Puffs position={on(PLACE.street, -0.3, 0.35, 5.2)} color="#e84855" count={8} size={0.18} /> : null}
-            <Villager robe={ROBE.farmer} position={on(PLACE.street, -2.0, 0, 4.6)} rotationY={1.1} lean={0.3} />
+            <Puffs position={on(PLACE.street, -0.3, 0.4, 5.2)} color="#e84855" count={12} size={0.22} />
+            <Player who={5} position={on(PLACE.street, -1.9, 0, 4.8)} rotationY={1.1} animation="panic" face="angry" time={fastClock(t, 2.2)} />
           </>
         );
       },
     },
+
+    // ---- 1.wait (1.73s) -> crisp snappy street crossing cut ----
     {
       cue: "1.wait",
-      ...cam.sweep({ on: on(PLACE.street, 0, 1.0, 0.4), dist: 10.6, distTo: 9.2, fromYaw: -16, toYaw: 18, pitch: 10, fov: 50 }),
+      ...cam.push({ on: on(PLACE.street, 0, 1.0, 0.4), dist: 10.6, to: 9.2, yaw: -14, pitch: 10, fov: 50 }),
       zone: "street",
       look: "overworld-day",
       subjects: [subActor("w1"), subActor("w2"), subProp("cross-slime", [0, 0.7, 0], [1.35, 1.35, 1.35])],
-      note: "Pedestrians halt awkwardly on both sides of the plank road while one unbothered green slime leisurely hops straight across!",
+      note: "Impatient villagers shrug & watch an unbothered green slime bounce straight across the plank road!",
       stage: (t) => {
-        const cross = ease(ramp(t, 0, 2.0));
+        const cross = ease(ramp(t, 0, 1.65));
+        const sx = -1.0 + cross * 2.0;
         return (
           <>
-            <group key="w1" position={on(PLACE.street, -1.35, 0, 0.7)}>
-              <Player who={6} rotationY={0.65} animation="idle" lookAt={on(PLACE.street, -1.2 + cross * 2.4, 0.7, -0.3)} face="uneasy" time={t} />
+            <group key="w1" position={on(PLACE.street, -1.35, 0, 0.8)}>
+              <Player who={6} rotationY={0.7} animation="shrug" lookAt={on(PLACE.street, sx, 0.7, -0.2)} face="uneasy" time={fastClock(t, 1.8)} />
             </group>
-            <group key="w2" position={on(PLACE.street, 1.35, 0, 0.7)}>
-              <Player who={9} rotationY={-0.65} animation="idle" lookAt={on(PLACE.street, -1.2 + cross * 2.4, 0.7, -0.3)} face="frown" time={t} />
+            <group key="w2" position={on(PLACE.street, 1.35, 0, 0.8)}>
+              <Player who={9} rotationY={-0.7} animation="lookAround" lookAt={on(PLACE.street, sx, 0.7, -0.2)} face="frown" time={fastClock(t, 1.9, 0.4)} />
             </group>
-            <group key="cross-slime" position={on(PLACE.street, -1.1 + cross * 2.2, 0, -0.3)}>
-              <SlimeCube size={1.35} rotationY={Math.PI / 2} hopHeight={0.5} hopSpeed={3.8} time={t} mood="happy" />
+            <group key="cross-slime" position={on(PLACE.street, sx, 0, -0.2)}>
+              <SlimeCube size={1.38} rotationY={Math.PI / 2} hopHeight={0.55} hopSpeed={4.8} time={t} mood="happy" />
             </group>
+          </>
+        );
+      },
+    },
+
+    // ---- 2.sam (2.57s) -> 2 cuts: energetic tracking jog past forge -> 3/4 front close-up spotting something! ----
+    {
+      cue: "2.sam",
+      ...cam.track({ from: on(PLACE.forge, -2.0, 0, 0.6), to: on(PLACE.forge, 0.2, 0, 2.8), sideDist: 5.2, side: 1, height: 1.55, lead: 1.4, fov: 48 }),
+      zone: "forge",
+      look: "overworld-day",
+      subjects: [subActor("sam")],
+      note: "Brisk tracking shot: Sam jogs energetically past Blacksmith Holt's stonebrick forge yard while Holt hammers near the furnace!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.forge, -2.0, 0, 0.6), on(PLACE.forge, 0.2, 0, 2.8), t, 0, 1.22);
+        return (
+          <>
+            <group key="sam" position={w.position}>
+              <Sam rotationY={w.rotationY} animation={w.moving ? "run" : "idle"} animDistance={w.animDistance * 1.15} face="smile" time={fastClock(t)} />
+            </group>
+            <BlacksmithHolt position={on(PLACE.forge, 1.0, 0, -1.8)} rotationY={-0.4} animation="idle" face="frown" time={fastClock(t, 1.6)} />
+            <SlimeCube position={on(PLACE.forge, -2.4, 0, -1.7)} size={0.52} hopHeight={0.34} hopSpeed={5.8} time={t} mood="happy" />
           </>
         );
       },
     },
     {
       cue: "2.sam",
-      ...cam.sweep({ on: on(PLACE.forge, -0.4, 1.05, 2.2), dist: 8.8, distTo: 7.6, fromYaw: -24, toYaw: 14, pitch: 10, fov: 48 }),
+      cut: 1.28,
+      ...cam.front({ actor: on(PLACE.forge, 0.2, 0, 2.8), facing: 0.2, dist: 6.2, to: 5.3, side: -18, pitch: 8, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
-      subjects: [subActor("sam")],
-      note: "Meet Sam walking forward naturally past Blacksmith Holt's stonebrick forge yard on his daily walk!",
+      subjects: [subActor("sam-intro-cu")],
+      note: "Hero intro close-up: Sam steps in smiling then whips his head left noticing tiny bouncing hops by Holt's fence!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.forge, -1.2, 0, 1.4), on(PLACE.forge, 0.3, 0, 2.7), t, 0, 1.8);
+        const st = moveBetween(on(PLACE.forge, 0.2, 0, 2.6), on(PLACE.forge, 0.05, 0, 3.0), t, 0, 0.5);
         return (
           <>
-            <group key="sam" position={w.position}>
-              <Sam rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="smile" time={t} />
+            <group key="sam-intro-cu" position={st.position}>
+              <Sam rotationY={0.2} animation={st.moving ? "walk" : "lookAround"} animDistance={st.animDistance} lookAt={on(PLACE.forge, -2.3, 0.35, -1.7)} face="wow" time={fastClock(t, 2.0)} />
             </group>
-            <BlacksmithHolt position={on(PLACE.forge, 1.1, 0, -1.8)} rotationY={-0.3} animation="idle" face="frown" time={t} />
+            <BlacksmithHolt position={on(PLACE.forge, 1.0, 0, -1.8)} rotationY={-0.3} animation="idle" face="frown" time={fastClock(t)} />
+          </>
+        );
+      },
+    },
+
+    // ---- 2.tiny (2.43s) -> 2 cuts: adorable shoebox slime hopping fast -> Sam snappy crouch close-up! ----
+    {
+      cue: "2.tiny",
+      ...cam.push({ on: on(PLACE.forge, -1.45, 0.85, -1.2), dist: 10.2, to: 8.8, yaw: -16, pitch: 11, fov: 48 }),
+      zone: "forge",
+      look: "overworld-day",
+      subjects: [subProp("tiny-slime", [0, 0.26, 0], [0.55, 0.55, 0.55]), subActor("sam-approach")],
+      note: "Adorable tiny shoebox slime bounces energetically along Holt's fence while Sam jogs briskly over to look!",
+      stage: (t) => {
+        const ws = moveBetween(on(PLACE.forge, -0.5, 0, 0.0), on(PLACE.forge, -1.35, 0, -0.9), t, 0, 0.95);
+        return (
+          <>
+            <group key="tiny-slime" position={on(PLACE.forge, -2.3, Math.abs(Math.sin(t * 6.4)) * 0.35, -1.7)}>
+              <SlimeCube size={0.54} rotationY={0.65} hopHeight={0.14} hopSpeed={6.4} time={t} mood="happy" />
+            </group>
+            <group key="sam-approach" position={ws.position}>
+              <Sam rotationY={ws.moving ? ws.rotationY : faceTo(ws.position, on(PLACE.forge, -2.3, 0, -1.7))} animation={ws.moving ? "run" : "idle"} animDistance={ws.animDistance * 1.15} face="wow" time={fastClock(t)} />
+            </group>
           </>
         );
       },
     },
     {
       cue: "2.tiny",
-      ...cam.sweep({ on: on(PLACE.forge, -1.8, 0.75, -1.2), dist: 8.8, distTo: 7.4, fromYaw: -20, toYaw: 14, pitch: 12, fov: 46 }),
+      cut: 1.2,
+      ...cam.push({ on: on(PLACE.forge, -1.8, 0.78, -1.3), dist: 7.0, to: 5.9, yaw: 20, pitch: 10, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
-      subjects: [subProp("tiny-slime", [0, 0.26, 0], [0.55, 0.55, 0.55]), subActor("sam")],
-      note: "Close warm reveal: one adorable shoebox-sized tiny green slime bounces cheerfully beside Holt's wooden picket fence as Sam walks up!",
+      subjects: [subActor("sam-crouch"), subProp("tiny-slime-cu", [0, 0.26, 0], [0.55, 0.55, 0.55])],
+      note: "Snappy 0.25s crouch close-up: Sam drops down swiftly in quickCrouchPose reaching gently toward the cheerful tiny slime!",
       stage: (t) => {
-        const ws = moveBetween(on(PLACE.forge, -0.9, 0, -1.1), on(PLACE.forge, -1.35, 0, -0.5), t, 0, 1.35);
+        const samPos = on(PLACE.forge, -1.35, 0, -0.9);
+        const tinyPos = on(PLACE.forge, -2.3, 0, -1.7);
         return (
           <>
-            <group key="tiny-slime" position={on(PLACE.forge, -2.3, Math.abs(Math.sin(t * 5.2)) * 0.28, -1.7)}>
-              <SlimeCube size={0.52} rotationY={0.6} hopHeight={0.14} hopSpeed={5.2} time={t} mood="happy" />
+            <group key="sam-crouch" position={samPos}>
+              <Sam rotationY={faceTo(samPos, tinyPos)} pose={quickCrouchPose(ramp(t, 0, 0.28), true)} face="grin" />
             </group>
-            <group key="sam" position={ws.position}>
-              <Sam rotationY={ws.moving ? ws.rotationY : -0.35} animation={ws.moving ? "walk" : "crouch"} animDistance={ws.animDistance} face="wow" lookAt={on(PLACE.forge, -2.3, 0.3, -1.7)} time={t} />
+            <group key="tiny-slime-cu" position={on(PLACE.forge, -2.3, Math.abs(Math.sin(t * 6.8)) * 0.36, -1.7)}>
+              <SlimeCube size={0.54} rotationY={faceTo(tinyPos, samPos)} hopHeight={0.12} hopSpeed={6.8} time={t} mood="happy" />
             </group>
+          </>
+        );
+      },
+    },
+
+    // ---- 2.holt (2.07s) -> 2 cuts: Holt marches briskly clear of anvil -> tight intimidating glare! ----
+    {
+      cue: "2.holt",
+      ...cam.push({ on: on(PLACE.forge, 0.2, 1.1, -1.2), dist: 7.4, to: 6.2, yaw: -22, pitch: 8, fov: 48 }),
+      zone: "forge",
+      look: "overworld-day",
+      subjects: [subActor("holt-march")],
+      note: "Blacksmith Holt strides fast out from his smithy (cleanly clear of anvil) straight toward anyone nearing his fence!",
+      stage: (t) => {
+        const w = moveBetween(on(PLACE.forge, 0.75, 0, -2.2), on(PLACE.forge, -0.1, 0, -0.6), t, 0, 0.92);
+        return (
+          <>
+            <group key="holt-march" position={w.position}>
+              <BlacksmithHolt rotationY={w.rotationY} animation={w.moving ? "run" : "idle"} animDistance={w.animDistance * 1.15} face="angry" time={fastClock(t)} />
+            </group>
+            <SlimeCube position={on(PLACE.forge, -2.3, 0, -1.7)} size={0.54} hopHeight={0.32} hopSpeed={5.8} time={t} mood="happy" />
           </>
         );
       },
     },
     {
       cue: "2.holt",
-      ...cam.front({ actor: on(PLACE.forge, 0.1, 0, -1.2), facing: 0, dist: 6.2, to: 5.0, side: -42, pitch: 8, fov: 46 }),
+      cut: 1.02,
+      ...cam.front({ actor: on(PLACE.forge, -0.1, 0, -0.6), facing: 0.15, dist: 6.0, to: 5.1, side: -18, pitch: 6, fov: 46, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
-      subjects: [subActor("holt")],
-      note: "Grumpy Blacksmith Holt steps forward in front of his glowing forge furnace glaring sternly toward anyone approaching his fence.",
+      subjects: [subActor("holt-glare")],
+      note: "Intimidating push-in: Holt steps forward scowling under heavy brows jabbing his finger in warning!",
       stage: (t) => {
-        const w = moveBetween(on(PLACE.forge, 0.55, 0, -1.8), on(PLACE.forge, 0.0, 0, -1.0), t, 0, 1.3);
+        const st = moveBetween(on(PLACE.forge, -0.1, 0, -0.75), on(PLACE.forge, -0.1, 0, -0.35), t, 0, 0.45);
         return (
-          <group key="holt" position={w.position}>
-            <BlacksmithHolt rotationY={0.15} animation={w.moving ? "walk" : "point"} animDistance={w.animDistance} face="angry" time={t} />
+          <group key="holt-glare" position={st.position}>
+            <BlacksmithHolt rotationY={0.18} animation={st.moving ? "walk" : "point"} animDistance={st.animDistance} face="angry" time={fastClock(t, 2.2)} />
           </group>
         );
       },
     },
+
+    // ---- 2.sword (1.73s) -> crisp mystery push onto green-scuffed sword + 3/4 side-front Sam pointing! ----
     {
       cue: "2.sword",
-      ...cam.sweep({ on: on(PLACE.forge, -0.5, 1.25, -2.6), dist: 8.2, distTo: 7.0, fromYaw: -22, toYaw: 16, pitch: 8, fov: 48 }),
+      ...cam.push({ on: on(PLACE.forge, -0.35, 1.35, -3.2), dist: 7.4, to: 6.0, yaw: 24, pitch: 8, fov: 48, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
       hud: { banner: { text: "GREEN SLIME SCUFFS?!", color: "#6ee841" } },
-      subjects: [subProp("wall-sword", [0, 0.3, 0], [0.55, 1.15, 0.3]), subActor("sam")],
-      note: "Key mystery clue: Holt's oak wooden sword mounted on the stonebrick smithy wall covered in bright glowing green slime scuffs as Sam steps up noticing!",
+      subjects: [subProp("wall-sword", [0, 0.3, 0], [0.55, 1.15, 0.3]), subActor("sam-clue")],
+      note: "Mystery clue reveal: Sam steps in from the right pointing amazed up at Holt's green-scuffed wooden sword on the stonebrick wall!",
       stage: (t) => {
-        const ws = moveBetween(on(PLACE.forge, -0.75, 0, -2.4), on(PLACE.forge, -0.45, 0, -1.5), t, 0, 1.3);
+        const ws = moveBetween(on(PLACE.forge, 0.35, 0, -1.6), on(PLACE.forge, 0.45, 0, -2.2), t, 0, 0.65);
         return (
           <>
-            <group key="wall-sword" position={on(PLACE.forge, -0.35, 1.75 + Math.sin(t * 4) * 0.04, -4.22)} rotation={[0, 0, 0.25]}>
-              <WoodenSword scale={1.55} scuffed />
+            <group key="wall-sword" position={on(PLACE.forge, -0.55, 1.75 + Math.sin(t * 5) * 0.04, -4.22)} rotation={[0, 0, 0.25]}>
+              <WoodenSword scale={1.6} scuffed />
             </group>
-            <group key="sam" position={ws.position}>
-              <Sam rotationY={ws.moving ? ws.rotationY : 0.4} animation={ws.moving ? "walk" : "point"} animDistance={ws.animDistance} lookAt={on(PLACE.forge, -0.35, 1.8, -4.2)} face="wow" time={t} />
+            <group key="sam-clue" position={ws.position}>
+              <Sam rotationY={ws.moving ? ws.rotationY : -0.35} animation={ws.moving ? "walk" : "point"} animDistance={ws.animDistance * 1.15} lookAt={on(PLACE.forge, -0.55, 1.75, -4.22)} face="wow" time={fastClock(t, 2.0)} />
             </group>
+          </>
+        );
+      },
+    },
+
+    // ---- 2.warn (3.53s!) -> 3 CRISP SUB-CUTS! (Kai sprint -> Kai yell close-up -> Sam stepping back curious!) ----
+    {
+      cue: "2.warn",
+      ...cam.push({ on: on(PLACE.forge, 0.1, 1.05, 1.3), dist: 9.2, to: 7.8, yaw: 18, pitch: 10, fov: 50 }),
+      zone: "forge",
+      look: "overworld-day",
+      subjects: [subActor("kai-sprint"), subActor("sam-wait")],
+      note: "Cut 1: Kai sprints full-speed across the forge yard waving frantically straight toward Sam!",
+      stage: (t) => {
+        const wk = moveBetween(on(PLACE.forge, 1.7, 0, 1.8), on(PLACE.forge, 0.55, 0, 1.2), t, 0, 0.95);
+        return (
+          <>
+            <group key="sam-wait" position={on(PLACE.forge, -0.85, 0, 1.2)}>
+              <Sam rotationY={0.75} animation="idle" lookAt={wk.position} face="wow" time={fastClock(t)} />
+            </group>
+            <group key="kai-sprint" position={wk.position}>
+              <Player who={2} rotationY={wk.moving ? wk.rotationY : -0.75} animation={wk.moving ? "run" : "point"} animDistance={wk.animDistance * 1.25} face="fear" time={fastClock(t, 2.2)} />
+            </group>
+            <SlimeCube position={on(PLACE.forge, -2.3, 0, -1.7)} size={0.54} hopHeight={0.35} hopSpeed={6.0} time={t} mood="happy" />
           </>
         );
       },
     },
     {
       cue: "2.warn",
-      ...cam.sweep({ on: on(PLACE.forge, 0, 1.1, 1.3), dist: 9.6, distTo: 8.2, fromYaw: 42, toYaw: 16, pitch: 9, fov: 48 }),
+      cut: 1.15,
+      ...cam.push({ on: on(PLACE.forge, -0.15, 1.1, 1.2), dist: 7.6, to: 6.4, yaw: -16, pitch: 8, fov: 48, ease: "outExpo" }),
       zone: "forge",
       look: "overworld-day",
-      subjects: [subActor("kai"), subActor("sam")],
-      note: "Sam's friend Kai sprints over grabbing his arm and pointing frantically away from Holt's fence!",
+      subjects: [subActor("kai-yell"), subActor("sam-grabbed")],
+      note: "Cut 2: Tight reaction angle as Kai waves frantically shouting BACK OFF SAM while Sam recoils!",
+      stage: (t) => (
+        <>
+          <group key="kai-yell" position={on(PLACE.forge, 0.55, Math.abs(Math.sin(t * 7)) * 0.14, 1.2)}>
+            <Player who={2} rotationY={-0.55} animation="panic" face="fear" time={fastClock(t, 2.4)} />
+          </group>
+          <group key="sam-grabbed" position={on(PLACE.forge, -0.85, Math.sin(Math.min(1, t * 2.5) * Math.PI) * 0.14, 1.2)}>
+            <Sam rotationY={0.65} pose={shockRecoilPose(t * 1.2)} face="wow" />
+          </group>
+          <Bubble text="BACK OFF SAM!" dark position={on(PLACE.forge, 0.55, 2.45, 1.2)} scale={0.44 * pop(t, 0.05)} />
+        </>
+      ),
+    },
+    {
+      cue: "2.warn",
+      cut: 2.32,
+      ...cam.push({ on: on(PLACE.forge, -0.55, 1.05, 1.9), dist: 7.2, to: 6.0, yaw: 18, pitch: 9, fov: 48 }),
+      zone: "forge",
+      look: "overworld-day",
+      subjects: [subActor("sam-stepback")],
+      note: "Cut 3: Sam walks back down the path glancing curiously toward the tiny bouncing slime!",
       stage: (t) => {
-        const wk = moveBetween(on(PLACE.forge, 1.05, 0, 1.8), on(PLACE.forge, 0.55, 0, 1.2), t, 0, 1.1);
+        const ws = moveBetween(on(PLACE.forge, -0.85, 0, 1.2), on(PLACE.forge, -0.45, 0, 2.4), t, 0, 0.95);
         return (
           <>
-            <group key="sam" position={on(PLACE.forge, -0.75, 0, 1.2)}>
-              <Sam rotationY={0.6} animation="idle" lookAt={wk.position} face="wow" time={t} />
+            <group key="sam-stepback" position={ws.position}>
+              <Sam rotationY={ws.moving ? ws.rotationY : 0.25} animation={ws.moving ? "walk" : "shrug"} animDistance={ws.animDistance * 1.15} face="wow" time={fastClock(t, 2.0)} />
             </group>
-            <group key="kai" position={wk.position}>
-              <Player who={2} rotationY={wk.moving ? wk.rotationY : -0.75} animation={wk.moving ? "run" : "point"} animDistance={wk.animDistance} face="fear" time={t} />
-            </group>
-            <Bubble text="BACK OFF SAM!" dark position={on(PLACE.forge, 0.55, 2.4, 1.2)} scale={0.42 * pop(t, wordAt("2.warn", "back"))} />
+            <BlacksmithHolt position={on(PLACE.forge, 1.0, 0, -1.6)} rotationY={-0.3} animation="idle" face="frown" time={fastClock(t)} />
+            <SlimeCube position={on(PLACE.forge, -2.0, 0, -0.8 + t * 1.2)} size={0.54} hopHeight={0.4} hopSpeed={6.4} time={t} mood="happy" />
           </>
         );
       },
