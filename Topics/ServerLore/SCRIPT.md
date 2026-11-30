@@ -40,3 +40,11 @@ Do **NOT** repeat the 3 AM night-shift mother (`3am-mom`) or the deaf boy saved 
 - **Last line ends with a story-tied `subscribe`** hook (enforced by `topic.json`).
 
 - **Zero wise-old-man / AI-essay prose:** No poetic metaphors or fancy analogies (*"it wasn't just X, it was Y"*, *"beneath the facade"*). Use Grade 3–4 words, 8–12 words per sentence, connected with `So`, `But`, `And`, `Because` (see [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md)).
+
+### Read this before cutting a Server Lore remaster
+
+A reveal of *where the items went* is not the reveal of *why this person kept doing it*. The second reveal changes how viewers judge the player. The owner and the people who got it wrong must do something that costs them time, work, or pride. The ending should prove their repair worked for the same player, not just show another player smiling.
+
+Before recording, identify one visible action for each: **odd habit → social harm → human clue → repair → callback**. If an action needs three seconds of explanation, cut to its physical effect or the other player's reaction. Separate the angry motion from the sad acting: after the loss, a player hesitates, looks at the now-empty spot, and decides whether to try again. Don't spend the interval on a slow spin, a repeated walk, a floating prop or a back view.
+
+Keep the **encoded duration strictly below 2:50**, including any music tail. Going past two minutes is fine when the story earns the time; it isn't a target. Keep the happy and sad tracks distinct. A gain dip or a `sad` label on the happy file is not a cue change. Start the happy reprise when the owner or team *takes action*, not when the narrator says it ended well.

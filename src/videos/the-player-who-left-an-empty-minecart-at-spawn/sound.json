@@ -41,6 +41,13 @@
         "trackFrom": 2.5
       },
       {
+        "from": "5.visit",
+        "mood": "hope",
+        "track": "Topics/ServerLore/up_happy.m4a",
+        "gain": -6.2,
+        "why": "Dip under the quiet line about his brother; the happy theme continues."
+      },
+      {
         "from": "5.04",
         "mood": "wonder",
         "why": "The last image proves the fix mattered.",
@@ -104,7 +111,7 @@
       "sfx": "clank",
       "gain": -11,
       "why": "Cart stops at spawn beside Vale.",
-      "trim": 1.0
+      "trim": 3.45
     },
     {
       "cue": "1.02",
@@ -112,7 +119,7 @@
       "sfx": "clank",
       "gain": -9.5,
       "why": "Alex pulls the section out.",
-      "trim": 1.0
+      "trim": 1.95
     },
     {
       "cue": "1.02",
@@ -127,7 +134,7 @@
       "p": 0.14,
       "sfx": "step_grass",
       "gain": -11,
-      "trim": 1.2,
+      "trim": 2.05,
       "why": "First movement or surface contact before the featured action."
     },
     {
@@ -143,7 +150,7 @@
       "p": 0.71,
       "sfx": "step_grass",
       "gain": -12.3,
-      "trim": 1.35,
+      "trim": 4.6,
       "why": "Follow-through or landing after the featured action."
     },
     {
@@ -167,7 +174,7 @@
       "p": 0.71,
       "sfx": "step_grass",
       "gain": -12.3,
-      "trim": 1.35,
+      "trim": 2.2,
       "why": "Follow-through or landing after the featured action."
     },
     {
@@ -224,7 +231,7 @@
       "sfx": "whoosh",
       "gain": -11,
       "why": "Picture contact at 0.63s into the cue.",
-      "trim": 0.75
+      "trim": 2.5
     },
     {
       "cue": "3.01",
@@ -232,7 +239,7 @@
       "sfx": "hit",
       "gain": -8,
       "why": "Picture contact at 1.62s into the cue.",
-      "trim": 0.75
+      "trim": 3.7
     },
     {
       "cue": "3.01",
@@ -240,7 +247,7 @@
       "sfx": "debris",
       "gain": -11,
       "why": "Picture contact at 1.74s into the cue.",
-      "trim": 0.75
+      "trim": 2.5
     },
     {
       "cue": "3.02",
@@ -255,7 +262,7 @@
       "p": 0.14,
       "sfx": "step_stone",
       "gain": -11,
-      "trim": 1.2,
+      "trim": 2.95,
       "why": "First movement or surface contact before the featured action."
     },
     {
@@ -344,7 +351,7 @@
       "sfx": "step_stone",
       "gain": -12,
       "why": "Picture contact at 1.23s into the cue.",
-      "trim": 0.75
+      "trim": 2.2
     },
     {
       "cue": "4.04",
@@ -429,50 +436,107 @@
     {
       "cue": "1.loop",
       "sfx": "swish",
-      "gain": 1.0,
-      "why": "Then somebody sent the owner a photo of Vale\u2019s desk."
+      "why": "Then somebody sent the owner a photo of Vale\u2019s desk.",
+      "at": 0.35,
+      "trim": 2
     },
     {
       "cue": "2.tag",
       "sfx": "clank",
-      "gain": 1.0,
-      "why": "They named an empty cart VALE\u2019S ONLY FRIEND."
+      "why": "They named an empty cart VALE\u2019S ONLY FRIEND.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "2.cost",
       "sfx": "break",
-      "gain": 1.0,
-      "why": "That night, someone pushed his cart into a cactus."
+      "why": "That night, someone pushed his cart into a cactus.",
+      "at": 1.35,
+      "trim": 2
     },
     {
       "cue": "4.home",
       "sfx": "step_wood",
-      "gain": 1.0,
-      "why": "At home, Vale kept two chairs at his desk."
+      "why": "At home, Vale kept two chairs at his desk.",
+      "at": 0.68,
+      "trim": 3
     },
     {
       "cue": "4.photo",
       "sfx": "rustle",
-      "gain": 1.0,
-      "why": "His little brother used to sit in the second one."
+      "why": "His little brother used to sit in the second one.",
+      "at": 0.82,
+      "trim": 3
     },
     {
       "cue": "4.reason",
       "sfx": "power_down",
-      "gain": 1.0,
-      "why": "The first time they played, his brother spawned alone and quit."
+      "why": "The first time they played, his brother spawned alone and quit.",
+      "at": 0.63,
+      "trim": 2
     },
     {
       "cue": "4.owner",
       "sfx": "pop",
-      "gain": 1.0,
-      "why": "The owner saw the spare chair and called the builders."
+      "why": "The owner saw the spare chair and called the builders.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "5.visit",
       "sfx": "place",
-      "gain": 1.0,
-      "why": "Vale set a second cart down. His brother took it."
+      "why": "Vale set a second cart down. His brother took it.",
+      "at": 1.12,
+      "trim": 2
+    },
+    {
+      "cue": "2.cost",
+      "at": 0.33,
+      "sfx": "clank",
+      "why": "Wheels turn before the crash.",
+      "trim": 1
+    },
+    {
+      "cue": "4.home",
+      "at": 0.94,
+      "sfx": "creak",
+      "why": "Vale settles onto the first chair.",
+      "trim": 1
+    },
+    {
+      "cue": "4.reason",
+      "at": 1.1,
+      "sfx": "step_wood",
+      "why": "His brother steps away from the second chair.",
+      "trim": 1
+    },
+    {
+      "cue": "4.reason",
+      "at": 1.34,
+      "sfx": "step_wood",
+      "why": "The second foot clears the chair.",
+      "trim": 1
+    },
+    {
+      "cue": "5.visit",
+      "at": 0.61,
+      "sfx": "step_stone",
+      "why": "Remy plants a foot before boarding.",
+      "trim": 1
+    },
+    {
+      "cue": "5.visit",
+      "at": 1.86,
+      "sfx": "clank",
+      "why": "The second cart takes the rail.",
+      "trim": 1
+    },
+    {
+      "cue": "2.tag",
+      "at": 0.32,
+      "sfx": "paper",
+      "why": "Rowan turns the name plate to the track.",
+      "trim": 1
     }
   ]
 }

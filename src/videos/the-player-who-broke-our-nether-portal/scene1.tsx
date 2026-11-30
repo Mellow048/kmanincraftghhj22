@@ -1,3 +1,4 @@
+import {roomBeat,townBeat} from '../../serverlore-batch/lore';
 import {actionBeat, Block, Glow, Torch, Vox, getPose, plantForGrip, type Pose, traverse, type StoryShot} from '../../engine';
 import {clamp, directedCoverage, actor, add, flecks, jump, lerp, move, prop, pt, smooth, torso, view, type V} from '../../serverlore-batch/common';
 import {accent, compressedImpact} from '../../serverlore-batch/performance';
@@ -171,6 +172,22 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.01',{
   note:'Whip to the lane where Ivo sprints off with his blocks; the empty tray remains at left.',
   stage:t=>takeStone(t+.93),
  },
+ {cue: '1.tag',
+  zone:'lore-yard', look:'overworld-golden',
+  from: [0.32, 1.74, 3.75],
+  to: [0.22, 1.63, 3.55],
+  target: [0.08, 0.96, 0.12], fov:68, subjects:[torso('guard1'),torso('ivo')],
+  note: "The town put Ivo\u2019s name on the griefing board.",
+  stage: t=>townBeat('portal','label',t),
+ },
+ {cue: '1.cost',
+  zone:'lore-yard', look:'overworld-golden',
+  from: [0.32, 1.74, 3.75],
+  to: [0.22, 1.63, 3.55],
+  target: [0.08, 0.96, 0.12], fov:68, subjects:[torso('guard1'),torso('ivo')],
+  note: "Then Rowan took away his building supplies.",
+  stage: t=>townBeat('portal','cost',t),
+ },
  {cue:'1.04',
   zone:'green',look:day,
   from:[-2.72,1.89,-1.64],
@@ -239,6 +256,30 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.01',{
   note: 'Back in the overworld, Ivo extinguishes the link so nobody else can step onto the wrecked landing.',
   stage: (t,{p})=>close(p,t,-1.02,true),
  },
+ {cue: '3.home',
+  zone:'lore-room', look:'warm-room',
+  from: [1.93, 1.95, 3.78],
+  to: [1.6, 1.83, 3.62],
+  target: [-0.25, 0.99, 1.08], fov:71, subjects:[torso('ivo')],
+  note: "Establish the real desk and the person who has been missing.",
+  stage: t=>roomBeat('portal','home',t),
+ },
+ {cue: '3.photo',
+  zone:'lore-room', look:'warm-room',
+  from: [-2.9, 1.62, 2.35],
+  to: [-2.51, 1.62, 1.76],
+  target: [0.4, 1.01, 0.83], stillReason:'camera-reveal', fov:69, subjects:[torso('ivo')],
+  note: "Show the evidence with the player\u2019s hands in the frame.",
+  stage: t=>roomBeat('portal','photo',t),
+ },
+ {cue: '3.reason',
+  zone:'lore-room', look:'warm-room',
+  from: [-2.72, 1.61, 1.36],
+  to: [-2.41, 1.44, 0.74],
+  target: [0.28, 1.03, 0.71], stillReason:'camera-reveal', fov:69, subjects:[torso('ivo')],
+  note: "Hold on the shared space and the detail that explains the habit.",
+  stage: t=>roomBeat('portal','reason',t),
+ },
  {cue: '3.04', zone:'cliff', look:dark,
   from: add(pt(-2.08,3.60,-.77),[3.26,2.48,3.65]),
   to: add(pt(-1.82,2.62,-.24),[2.11,2.31,4.36]),
@@ -301,6 +342,33 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.01',{
       {place('ivo','lead',[-.50,0,.68],[-.32,.83,.98],[-.28,-.13,1.54],1.67,.40)}
     </>; },
  },
+ {cue: '4.owner',
+  zone:'cliff', look:dark,
+  from:[2.08,2.19,3.39],
+  to:[1.53,1.81,2.98],
+  target:[-.10,1.05,.50], targetTo:[-.02,.97,.96], fov:64, subjects:[torso('owner'),ivo],
+  note:'Owner steps through the same portal, brakes on the new slab, then follows Ivo’s eyes to the missing roof.',
+  stage:t=>{const q=traverse([-.22,0,-.63],[.00,0,.85],t,.08,.78,.13,.20);const stop=smooth(t,.67,1.06);return <>
+   {archCliff(t)}{edge()}{stair()}{slab([.16,-.15,1.37],'support-base')}{slab([-.28,-.13,1.54],'ivo-block')}
+   {actor({id:'owner',style:'helper',p:q.position,walk:q,time:t,look:lerp([.0,.35,1.32],[-.47,1.95,2.00],stop),face:'wow',recoil:.41*stop,other:lerp([-.29,.88,.80],[-.49,1.10,.86],stop)})}
+   {actor({id:'ivo',style:'lead',p:[-.53,0,.87],yaw:.48,look:[-.47,1.95,2.00],time:t,hand:[-.36,1.48,1.17]})}
+   <Vox kind="stone" position={[-.52,1.01,1.90]} size={[.30,2.02,.48]}/><Vox kind="stone" position={[-.23,2.13,1.90]} size={[.88,.26,.48]}/>
+  </>},
+ },
+ {cue: '4.rally',
+  zone:'cliff', look:dark,
+  from:[1.95,2.22,4.97],
+  to:[1.13,1.93,4.69],
+  target:[.00,.73,1.42], fov:64, subjects:[torso('guard1'),ivo],
+  note:'The town joins the build. Rowan brings a block across the doorway and the stone goes back into Ivo’s hands.',
+  stage:t=>{const row=traverse([.47,0,-.40],[.44,0,.89],t,.02,.73,.10,.12);
+    const timing=actionBeat(t,1.16,{windup:.26,strike:.15,recover:.25});const pass:V=[.06,.90,1.17];return <>
+   {archCliff(t)}{edge()}{stair()}{slab([.16,-.15,1.37],'support-base')}{slab([-.28,-.13,1.54],'ivo-block')}{slab([.47,-.13,1.88],'narrator-block')}
+   {actor({id:'guard1',style:'friend',p:row.position,walk:row,time:t,yaw:row.rotationY-.63*smooth(t,.55,.88),hand:lerp(add(row.position,[-.16,.90,.23]),pass,timing.drive),look:[-.47,1.34,.95],held:h=>t<1.16?rock(h):null})}
+   {actor({id:'ivo',style:'lead',p:[-.46,0,.91],yaw:1.12,time:t,look:[.43,1.36,.87],hand:lerp([-.27,.78,1.12],pass,timing.contact),held:h=>t>=1.16?rock(h):null})}
+   {actor({id:'guard2',style:'helper',p:[.03,0,-.40],time:t,yaw:.13,look:[-.45,1.28,.91],hand:[-.20,.87,-.04],held:h=>rock(h)})}
+  </>},
+ },
  {cue: '5.01', zone:'cliff', look:dark,
   from: [4.63,3.88,7.16],
   to: [3.81,3.74,10.10],
@@ -336,6 +404,7 @@ export const scene1=storyScene(timing,directedCoverage(timing,'1.01',{
  },
  ]
 }, {
+ '4.rally':{cut:1.23,reverse:{from:[-2.38,2.08,3.40],to:[-1.97,1.91,3.66],target:[-.29,.92,1.05],subjects:[ivo],fov:65,stillReason:'camera-reveal',note:'Reverse on the returned stone. Stay with Ivo as he accepts it and turns to the half-built roof.'}},
  '2.02':{cut:1.43,reverse:{from:[1.55,1.88,3.10],to:[1.46,1.63,3.54],target:[.49,.45,.82],targetTo:[.33,.28,.87],fov:64,note:'Show Alex from beyond the edge: lava below and no block beyond his boot.',stillReason:'camera-reveal'},opening:{from:[2.08,2.31,-.77],to:[1.53,1.87,.92],target:[.17,.67,.62],targetTo:[.23,.36,.78],fov:61,note:'Float past the narrator’s shoulder and over the edge to put the lava beneath his boot in the same frame.'}},
  '3.02':{cut:1.38,reverse:{from:[2.53,1.58,.32],to:[2.40,1.52,.44],target:[-.60,.98,-.27],targetTo:[-.50,.90,-.38],fov:62,note:'Match the opening’s shutoff from Ivo’s side, now seeing why he keeps anyone else from jumping.'},opening:{from:[2.44,2.04,2.64],to:[1.87,1.79,2.01],target:[-.45,1.05,-.31],targetTo:[-.46,.69,-.46],fov:57,note:'Back from the portal as Ivo stumbles through, then drop with the bucket as he shuts the link.'}},
  '4.04':{cut:1.30,reverse:{from:[-.64,2.44,4.58],to:[-.16,1.84,3.91],target:[-.03,.73,1.33],targetTo:[-.08,.67,1.54],fov:63,note:'Move to the other side of the landing to reveal Ivo snapping his block beside the narrator’s block.'}},

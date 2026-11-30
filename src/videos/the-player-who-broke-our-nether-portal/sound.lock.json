@@ -2,86 +2,94 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-broke-our-nether-portal",
   "mix": "public/audio/the-player-who-broke-our-nether-portal/mix.mp3",
-  "seconds": 54.3667,
+  "seconds": 74.4667,
   "built_from": {
-    "timing.json": "cbf535c97bc469fa9121cdcb15dd01880c722c5d",
-    "sound.json": "ae28e11cd14ae6f39bd2068745e7a10287902afc",
-    "narration.mp3": "078854821a9aab8482d7ffef063ee5896f83086d"
+    "timing.json": "8e0298268cc7361c07b28e1000d60c83d58dd9de",
+    "sound.json": "e6dd357df528aea2881ceaf96b4c9c40772eeadc",
+    "narration.mp3": "b36872edf19386a6269cf228c226015ddafacb0e"
   },
-  "mix_sha1": "a35895ed65b685e214080d48efdcaad60f696ba0",
+  "mix_sha1": "f8e26e40fafd2a51d466fdeef366f07b6de91049",
   "music_sections": [
     {
       "from": "1.01",
-      "mood": "hope",
-      "at": 0.0
-    },
-    {
-      "from": "2.01",
       "mood": "curious",
-      "at": 8.0
+      "at": 0.0,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "3.01",
+      "from": "1.tag",
       "mood": "tense",
-      "at": 19.77
+      "at": 5.53,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "4.01",
+      "from": "3.home",
+      "mood": "sad",
+      "at": 32.13,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "4.owner",
+      "mood": "none",
+      "at": 57.87
+    },
+    {
+      "from": "4.rally",
       "mood": "hope",
-      "at": 29.4
+      "at": 60.43,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "5.01",
+      "from": "5.04",
       "mood": "wonder",
-      "at": 43.5
+      "at": 72.7,
+      "track": "Topics/ServerLore/up_happy.m4a"
     }
   ],
   "music_file": {
     "path": "Topics/ServerLore/up_happy.m4a",
     "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
   },
-  "beds": 5,
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
   "measured": {
-    "musicUnderVoiceDb": 16.0,
-    "secondsWithoutMusic": 0.6,
-    "bedsUnderVoiceDb": 27.0,
-    "sfx": 45,
-    "sfxPerMinute": 49.7,
-    "sfxKinds": 12,
-    "longestGapSeconds": 3.0,
-    "longestGapAt": 15.4,
+    "musicUnderVoiceDb": 12.7,
+    "secondsWithoutMusic": 3.3,
+    "bedsUnderVoiceDb": 26.9,
+    "sfx": 58,
+    "sfxPerMinute": 46.7,
+    "sfxKinds": 17,
+    "longestGapSeconds": 3.2,
+    "longestGapAt": 51.4,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.2,
-    "voiceOverRestWorstDb": 3.9,
+    "voiceOverRestMedianDb": 11.9,
+    "voiceOverRestWorstDb": 4.6,
     "voiceOverRestWorst": [
       {
-        "db": 3.9,
-        "t": 48.5,
-        "cue": "5.02",
+        "db": 4.6,
+        "t": 7.2,
+        "cue": "1.tag",
+        "sounding": []
+      },
+      {
+        "db": 4.8,
+        "t": 1.0,
+        "cue": "1.01",
         "sounding": [
           "power_up"
         ]
       },
       {
-        "db": 5.2,
-        "t": 3.4,
-        "cue": "1.03",
-        "sounding": [
-          "power_down",
-          "scrape",
-          "step_stone"
-        ]
-      },
-      {
-        "db": 6.3,
-        "t": 13.7,
-        "cue": "2.02",
-        "sounding": [
-          "crackle"
-        ]
-      },
-      {
-        "db": 6.6,
+        "db": 5.3,
         "t": 1.7,
         "cue": "1.01",
         "sounding": [
@@ -91,27 +99,35 @@
         ]
       },
       {
-        "db": 7.2,
-        "t": 25.0,
-        "cue": "3.02",
+        "db": 5.4,
+        "t": 3.4,
+        "cue": "1.03",
         "sounding": [
           "power_down",
-          "splash"
+          "scrape",
+          "step_stone"
         ]
       },
       {
-        "db": 7.5,
-        "t": 6.2,
-        "cue": "1.04",
+        "db": 6.0,
+        "t": 49.9,
+        "cue": "4.03",
         "sounding": [
-          "power_up",
-          "step_stone"
+          "scrape"
+        ]
+      },
+      {
+        "db": 6.0,
+        "t": 64.1,
+        "cue": "5.01",
+        "sounding": [
+          "place"
         ]
       }
     ],
     "lufs": -14.8,
-    "truePeakDb": -2.0,
-    "limiterMaxDb": 2.2
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.4
   },
   "failures": []
 }

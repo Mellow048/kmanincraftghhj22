@@ -37,6 +37,7 @@ export const DeskSetup: React.FC<{
   clockText?: string;
   alarm?: number;
   lampOn?: boolean;
+  hideChair?: boolean;
 }> = ({
   position = [0, 0, 0],
   rotationY = 0,
@@ -45,6 +46,7 @@ export const DeskSetup: React.FC<{
   clockText = "3:00 AM",
   alarm = 0,
   lampOn = true,
+  hideChair = false,
 }) => {
   const screenTex = useMemo(() => wordTexture(screenText), [screenText]);
   const screenW = Math.min(0.95, Math.max(0.45, (wordBitmap(screenText).width / 11) * 0.14));
@@ -91,13 +93,13 @@ export const DeskSetup: React.FC<{
       </group>
 
       {/* Gaming / study chair tucked slightly forward at +Z */}
-      <group position={[0, 0, 0.82]}>
+      {!hideChair && <group position={[0, 0, 0.82]}>
         <Block position={[0, 0.45, 0]} size={[0.56, 0.08, 0.54]} color="#283142" />
         <Block position={[0, 0.84, 0.23]} size={[0.56, 0.72, 0.08]} color="#283142" />
         <Block position={[0, 0.84, 0.185]} size={[0.18, 0.56, 0.02]} color="#4276b8" castShadow={false} />
         <Block position={[0, 0.21, 0]} size={[0.09, 0.42, 0.09]} color="#171b22" />
         <Block position={[0, 0.04, 0]} size={[0.5, 0.06, 0.5]} color="#171b22" />
-      </group>
+      </group>}
     </group>
   );
 };

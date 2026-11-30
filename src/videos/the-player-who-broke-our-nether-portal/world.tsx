@@ -1,7 +1,9 @@
+import {LoreSets} from '../../serverlore-batch/lore';
 import {CavernRibs, Hillside} from '../../serverlore-batch/terrain';
 import {Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Zone} from '../../engine';
 import {House} from '../../serverlore-batch/common';
 export function World(){return <>
+ <LoreSets film="portal"/>
  <Zone name="green">
   <Vox kind="grass" position={[0,-.38,0]} size={[27,.76,24]}/>
   <Vox kind="cobble" tint="#a6a59a" position={[0,.009,.96]} size={[3.89,.017,8.6]}/>

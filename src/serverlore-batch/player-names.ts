@@ -4,7 +4,7 @@ const usernames: ReadonlyMap<string,string> = new Map([
   ['narrator','Alex'], ['aboard','Alex'],
   ['sela','Sela'], ['vale','Vale'], ['nia','Nia'], ['kit','Kit'], ['ivo','Ivo'],
   ['guard1','Rowan'], ['guard2','Mira'], ['pal','Finn'],
-  ['new','Jules'], ['new2','Remy'],
+  ['owner','Owner'], ['new','Jules'], ['new2','Remy'],
 ]);
 
 export function playerNameTag(id:string, override?:string|false) {

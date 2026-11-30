@@ -36,7 +36,7 @@
         "from": "4.owner",
         "mood": "hope",
         "why": "Restart the happy theme on the Owner taking action.",
-        "gain": 0,
+        "gain": -2.3,
         "track": "Topics/ServerLore/up_happy.m4a",
         "trackFrom": 2.5
       },
@@ -101,7 +101,7 @@
       "sfx": "step_wood",
       "gain": -10,
       "why": "Retimed to the visible contact or lead-in.",
-      "trim": 0.8
+      "trim": 3.55
     },
     {
       "cue": "1.01",
@@ -148,7 +148,7 @@
       "p": 0.71,
       "sfx": "step_wood",
       "gain": -12.3,
-      "trim": 1.35,
+      "trim": 6.0,
       "why": "Follow-through or landing after the featured action."
     },
     {
@@ -173,7 +173,7 @@
       "sfx": "step_wood",
       "gain": -11,
       "why": "Brakes at the bow.",
-      "trim": 1.0
+      "trim": 2.85
     },
     {
       "cue": "2.01",
@@ -364,7 +364,7 @@
       "p": 0.71,
       "sfx": "step_wood",
       "gain": -12.3,
-      "trim": 1.35,
+      "trim": 3.9,
       "why": "Follow-through or landing after the featured action."
     },
     {
@@ -373,7 +373,7 @@
       "sfx": "swish",
       "gain": -11,
       "why": "Picture contact at 1.01s into the cue.",
-      "trim": 0.75
+      "trim": 3.6
     },
     {
       "cue": "4.04",
@@ -395,24 +395,24 @@
       "cue": "5.01",
       "p": 0.14,
       "sfx": "splash",
-      "gain": -11,
-      "trim": 1.2,
+      "gain": -14,
+      "trim": 5.55,
       "why": "First movement or surface contact before the featured action."
     },
     {
       "cue": "5.01",
       "p": 0.38,
       "sfx": "splash",
-      "gain": -11,
+      "gain": -14,
       "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
+      "trim": 4.15
     },
     {
       "cue": "5.01",
       "p": 0.71,
       "sfx": "splash",
-      "gain": -12.3,
-      "trim": 1.35,
+      "gain": -15.3,
+      "trim": 7.3,
       "why": "Follow-through or landing after the featured action."
     },
     {
@@ -477,7 +477,7 @@
       "sfx": "step_wood",
       "gain": -10,
       "why": "Picture contact at 0.42s into the cue.",
-      "trim": 0.75
+      "trim": 2.6
     },
     {
       "cue": "6.01",
@@ -492,7 +492,7 @@
       "p": 0.14,
       "sfx": "place",
       "gain": -11,
-      "trim": 1.2,
+      "trim": 4.75,
       "why": "First movement or surface contact before the featured action."
     },
     {
@@ -546,50 +546,58 @@
     {
       "cue": "1.label",
       "sfx": "place",
-      "gain": 1.0,
-      "why": "Rowan nailed a THIEF sign to Sela\u2019s dock."
+      "why": "Rowan nailed a THIEF sign to Sela\u2019s dock.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "1.cost",
       "sfx": "creak",
-      "gain": 1.0,
-      "why": "Then he locked up the spare boats."
+      "why": "Then he locked up the spare boats.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "3.home",
       "sfx": "step_wood",
-      "gain": 1.0,
-      "why": "At home, Sela played beside her granddad\u2019s empty chair."
+      "why": "At home, Sela played beside her granddad\u2019s empty chair.",
+      "at": 0.68,
+      "trim": 3
     },
     {
       "cue": "3.photo",
       "sfx": "rustle",
-      "gain": 1.0,
-      "why": "He taught her to fish in that village."
+      "why": "He taught her to fish in that village.",
+      "at": 0.82,
+      "trim": 3
     },
     {
       "cue": "3.reason",
       "sfx": "creak",
-      "gain": 1.0,
-      "why": "After he died, she kept his fishing hut open."
+      "why": "After he died, she kept his fishing hut open.",
+      "at": 0.63,
+      "trim": 2
     },
     {
       "cue": "4.recognize",
       "sfx": "creak",
-      "gain": 1.0,
-      "why": "Rowan ran to his chest. The lock held."
+      "why": "Rowan ran to his chest. The lock held.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "4.owner",
       "sfx": "break",
-      "gain": 1.0,
-      "why": "The owner chopped it open and handed Rowan a shield."
+      "why": "The owner chopped it open and handed Rowan a shield.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "6.repair",
       "sfx": "place",
-      "gain": 1.0,
-      "why": "Rowan took down his sign and built her a ramp."
+      "why": "Rowan took down his sign and built her a ramp.",
+      "at": 0.79,
+      "trim": 2
     }
   ]
 }

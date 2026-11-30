@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 import {AvatarAimMode, Block, MinecraftAvatar, Vox, blendPose, defineFilm, gaitPose, getPose, storyScene, type Pose, type ShotSubject, type StoryShot, type Timing, type Vec3} from '../engine';
 import {step} from './performance';
-import {ServerNameTag} from '../../Topics/ServerLore/cast';
+import {OwnerCrown, ServerNameTag} from '../../Topics/ServerLore/cast';
 import {playerNameTag} from './player-names';
 import {cutPerformance} from "../engine/action-clock";
 
@@ -40,7 +40,8 @@ export function actor({ id, p, time=0, style='viewer', walk, face='calm', yaw, s
     bodyRoll:stance.bodyRoll+bank, bodyY:stance.bodyY-recoil*.08};
   return <MinecraftAvatar key={id} position={at} rotationY={dir} animation={airborne?'jump':rolling?gait:sit>.5?'sit':crouch>.5?'crouch':'idle'} animDistance={walk?.animDistance}
     pose={contactPose?blendPose(planted,contactPose.pose,contactPose.weight):planted} skin={skin} hair={hair} colors={{torso:shirt,arms:'skin',legs}} face={face} lookAt={look} turnTowardLook={yaw===undefined&&!walk&&!sit} outfit="tee" shoes={shoes} plantFeet={!airborne} breath={contactPose?0:.64} weightShift={contactPose?0:.46}
-    head={username?<ServerNameTag text={username} position={[0,0,0]} rise={.47}/>:undefined}
+    head={<>{id==='owner'&&<OwnerCrown position={[0,.26,0]} scale={.83}/>}
+    {username&&<ServerNameTag text={username} position={[0,0,0]} rise={id==='owner'?.68:.47}/>}</>}
     handTargets={hand||other?{right:handSide==='right'?hand:other,left:handSide==='left'?hand:other,weight:contactPose?1:.97}:undefined}
     gripAttachment={held?grips=>held(grips[handSide]):undefined}/>;
 }

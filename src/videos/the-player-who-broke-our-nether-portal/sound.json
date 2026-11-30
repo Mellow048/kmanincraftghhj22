@@ -104,7 +104,7 @@
       "sfx": "power_down",
       "gain": -11,
       "why": "Portal field collapses on impact.",
-      "trim": 1.0
+      "trim": 3.45
     },
     {
       "cue": "1.03",
@@ -128,7 +128,7 @@
       "sfx": "step_stone",
       "gain": -11,
       "why": "Last stone footfall as Ivo runs away.",
-      "trim": 1.0
+      "trim": 4.65
     },
     {
       "cue": "1.04",
@@ -287,7 +287,7 @@
       "p": 0.71,
       "sfx": "step_stone",
       "gain": -12.3,
-      "trim": 1.35,
+      "trim": 2.3,
       "why": "Follow-through or landing after the featured action."
     },
     {
@@ -376,7 +376,7 @@
       "sfx": "place",
       "gain": -10,
       "why": "Picture contact at 0.82s into the cue.",
-      "trim": 0.75
+      "trim": 2.1
     },
     {
       "cue": "5.01",
@@ -424,7 +424,7 @@
       "sfx": "step_stone",
       "gain": -11,
       "why": "Picture contact at 2.18s into the cue.",
-      "trim": 0.75
+      "trim": 3.1
     },
     {
       "cue": "5.04",
@@ -445,44 +445,93 @@
     {
       "cue": "1.tag",
       "sfx": "place",
-      "gain": 1.0,
-      "why": "The town put Ivo\u2019s name on the griefing board."
+      "why": "The town put Ivo\u2019s name on the griefing board.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "1.cost",
       "sfx": "creak",
-      "gain": 1.0,
-      "why": "Then Rowan took away his building supplies."
+      "why": "Then Rowan took away his building supplies.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "3.home",
       "sfx": "step_wood",
-      "gain": 1.0,
-      "why": "At home, Ivo and his sister shared one computer."
+      "why": "At home, Ivo and his sister shared one computer.",
+      "at": 0.68,
+      "trim": 3
     },
     {
       "cue": "3.photo",
       "sfx": "rustle",
-      "gain": 1.0,
-      "why": "He had promised her the next turn after the portal."
+      "why": "He had promised her the next turn after the portal.",
+      "at": 0.82,
+      "trim": 3
     },
     {
       "cue": "3.reason",
       "sfx": "blip",
-      "gain": 1.0,
-      "why": "His sister had never been to the Nether."
+      "why": "His sister had never been to the Nether.",
+      "at": 0.63,
+      "trim": 2
     },
     {
       "cue": "4.owner",
       "sfx": "step_stone",
-      "gain": 1.0,
-      "why": "The owner crossed through and saw their half-built roof."
+      "why": "The owner crossed through and saw their half-built roof.",
+      "at": 0.79,
+      "trim": 3
     },
     {
       "cue": "4.rally",
       "sfx": "place",
-      "gain": 1.0,
-      "why": "She brought the town with her. Rowan brought the stone back."
+      "why": "She brought the town with her. Rowan brought the stone back.",
+      "at": 1.16,
+      "trim": 2
+    },
+    {
+      "cue": "1.tag",
+      "at": 0.32,
+      "sfx": "paper",
+      "why": "Unfold the griefing notice.",
+      "trim": 2.45
+    },
+    {
+      "cue": "1.cost",
+      "at": 0.55,
+      "sfx": "step_grass",
+      "why": "Rowan steps in front of the chest.",
+      "trim": -1
+    },
+    {
+      "cue": "3.photo",
+      "at": 1.21,
+      "sfx": "creak",
+      "why": "His sister leans forward in the spare chair.",
+      "trim": 0.25
+    },
+    {
+      "cue": "4.owner",
+      "at": 0.75,
+      "sfx": "thud",
+      "why": "The Owner brakes on the new slab.",
+      "trim": -1
+    },
+    {
+      "cue": "4.rally",
+      "at": 0.68,
+      "sfx": "step_stone",
+      "why": "Rowan carries the replacement block out of the portal.",
+      "trim": 3.45
+    },
+    {
+      "cue": "4.rally",
+      "at": 1.69,
+      "sfx": "place",
+      "why": "Ivo sets the first stone beside his work.",
+      "trim": 3.55
     }
   ]
 }

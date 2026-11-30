@@ -2,93 +2,89 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-kept-stealing-our-boats",
   "mix": "public/audio/the-player-who-kept-stealing-our-boats/mix.mp3",
-  "seconds": 54.7,
+  "seconds": 76.6333,
   "built_from": {
-    "timing.json": "d119d47c8bd6c8f1835bf8d2aac0277e9d7fb8eb",
-    "sound.json": "e2b0247145c5c6bf567e648c5ffa0664ed6e4031",
-    "narration.mp3": "45f3e44eaa804f39451858ab5a5a28f24b4fce2f"
+    "timing.json": "fbf88657d31afcb8f4865d959e2ca443f7c785ab",
+    "sound.json": "8ff61a526e85308603a024c49f57355e12da84b4",
+    "narration.mp3": "c238a2c5553e1546dec31180f7eb279fe41a8c22"
   },
-  "mix_sha1": "a599cced4b513a0747fd63f63cd74694bae68799",
+  "mix_sha1": "694add8defb575c2f47554ec65e246e3e736b70d",
   "music_sections": [
     {
       "from": "1.01",
-      "mood": "hope",
-      "at": 0.0
-    },
-    {
-      "from": "2.01",
       "mood": "curious",
-      "at": 9.9
+      "at": 0.0,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "3.01",
+      "from": "1.label",
       "mood": "tense",
-      "at": 19.27
+      "at": 5.7,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "4.02",
+      "from": "3.home",
+      "mood": "sad",
+      "at": 34.2,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "4.recognize",
+      "mood": "none",
+      "at": 50.73
+    },
+    {
+      "from": "4.owner",
       "mood": "hope",
-      "at": 28.13
+      "at": 53.67,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "5.01",
+      "from": "6.04",
       "mood": "wonder",
-      "at": 36.7
+      "at": 74.4,
+      "track": "Topics/ServerLore/up_happy.m4a"
     }
   ],
   "music_file": {
     "path": "Topics/ServerLore/up_happy.m4a",
     "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
   },
-  "beds": 6,
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 7,
   "measured": {
-    "musicUnderVoiceDb": 15.4,
-    "secondsWithoutMusic": 0.6,
-    "bedsUnderVoiceDb": 26.3,
-    "sfx": 57,
-    "sfxPerMinute": 62.5,
+    "musicUnderVoiceDb": 13.3,
+    "secondsWithoutMusic": 3.9,
+    "bedsUnderVoiceDb": 26.6,
+    "sfx": 65,
+    "sfxPerMinute": 50.9,
     "sfxKinds": 12,
-    "longestGapSeconds": 2.7,
-    "longestGapAt": 32.3,
+    "longestGapSeconds": 3.1,
+    "longestGapAt": 45.8,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 13.2,
-    "voiceOverRestWorstDb": 6.4,
+    "voiceOverRestMedianDb": 12.3,
+    "voiceOverRestWorstDb": 3.1,
     "voiceOverRestWorst": [
       {
-        "db": 6.4,
-        "t": 19.7,
-        "cue": "3.01",
-        "sounding": [
-          "splash"
-        ]
-      },
-      {
-        "db": 6.5,
-        "t": 3.1,
-        "cue": "1.02",
-        "sounding": [
-          "splash"
-        ]
-      },
-      {
-        "db": 7.1,
-        "t": 38.2,
+        "db": 3.1,
+        "t": 57.4,
         "cue": "5.01",
         "sounding": [
           "splash"
         ]
       },
       {
-        "db": 7.5,
-        "t": 15.6,
-        "cue": "2.03",
-        "sounding": [
-          "swish"
-        ]
-      },
-      {
-        "db": 8.0,
-        "t": 13.9,
+        "db": 3.7,
+        "t": 18.7,
         "cue": "2.02",
         "sounding": [
           "splash",
@@ -96,18 +92,41 @@
         ]
       },
       {
-        "db": 8.2,
-        "t": 35.0,
-        "cue": "4.04",
+        "db": 4.3,
+        "t": 8.9,
+        "cue": "1.cost",
         "sounding": [
-          "break",
+          "creak"
+        ]
+      },
+      {
+        "db": 5.1,
+        "t": 11.5,
+        "cue": "1.03",
+        "sounding": [
+          "step_wood"
+        ]
+      },
+      {
+        "db": 5.7,
+        "t": 3.8,
+        "cue": "1.02",
+        "sounding": [
           "splash"
+        ]
+      },
+      {
+        "db": 5.9,
+        "t": 39.6,
+        "cue": "3.reason",
+        "sounding": [
+          "creak"
         ]
       }
     ],
-    "lufs": -14.7,
+    "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.7
+    "limiterMaxDb": 1.5
   },
   "failures": []
 }

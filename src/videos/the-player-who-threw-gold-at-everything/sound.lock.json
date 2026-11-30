@@ -2,110 +2,126 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-threw-gold-at-everything",
   "mix": "public/audio/the-player-who-threw-gold-at-everything/mix.mp3",
-  "seconds": 53.0667,
+  "seconds": 74.2667,
   "built_from": {
-    "timing.json": "29c7938be89b559321ffb637e72c9c86d06d5783",
-    "sound.json": "a47216e6033ebc355309b00918d4d8a88bc8fc28",
-    "narration.mp3": "2b4effa00a0993fc174d7ab01a25afd1cff40f69"
+    "timing.json": "a6fed2c6eab4585df4a56bda5a1d2fa6beb3e352",
+    "sound.json": "b2bb332c535c3f6f6829ed8bb2525b2ed6c5de5c",
+    "narration.mp3": "079ebe02077369523c9dfa1963e924b098bd9465"
   },
-  "mix_sha1": "33077552869db03d014f135c1482905e7329555b",
+  "mix_sha1": "4807dfb613c2ada53a192e58b5470e52cbf9a45b",
   "music_sections": [
     {
       "from": "1.01",
-      "mood": "hope",
-      "at": 0.0
-    },
-    {
-      "from": "2.01",
       "mood": "curious",
-      "at": 10.47
+      "at": 0.0,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "3.01",
+      "from": "1.ritual",
       "mood": "tense",
-      "at": 18.97
+      "at": 2.9,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "4.01",
+      "from": "2.tag",
+      "mood": "sad",
+      "at": 19.47,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "5.02",
+      "mood": "none",
+      "at": 62.23
+    },
+    {
+      "from": "5.owner",
       "mood": "hope",
-      "at": 28.63
+      "at": 64.83,
+      "track": "Topics/ServerLore/up_happy.m4a"
     },
     {
-      "from": "5.01",
+      "from": "5.04",
       "mood": "wonder",
-      "at": 40.67
+      "at": 71.23,
+      "track": "Topics/ServerLore/up_happy.m4a"
     }
   ],
   "music_file": {
     "path": "Topics/ServerLore/up_happy.m4a",
     "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
   },
-  "beds": 5,
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
   "measured": {
-    "musicUnderVoiceDb": 15.8,
-    "secondsWithoutMusic": 0.7,
-    "bedsUnderVoiceDb": 27.0,
-    "sfx": 44,
-    "sfxPerMinute": 49.7,
-    "sfxKinds": 9,
-    "longestGapSeconds": 3.0,
-    "longestGapAt": 30.1,
+    "musicUnderVoiceDb": 13.8,
+    "secondsWithoutMusic": 5.5,
+    "bedsUnderVoiceDb": 27.4,
+    "sfx": 57,
+    "sfxPerMinute": 46.1,
+    "sfxKinds": 16,
+    "longestGapSeconds": 3.2,
+    "longestGapAt": 47.7,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 14.0,
-    "voiceOverRestWorstDb": 7.2,
+    "voiceOverRestMedianDb": 13.2,
+    "voiceOverRestWorstDb": 3.5,
     "voiceOverRestWorst": [
       {
+        "db": 3.5,
+        "t": 37.7,
+        "cue": "3.04",
+        "sounding": [
+          "step_stone"
+        ]
+      },
+      {
+        "db": 6.6,
+        "t": 65.8,
+        "cue": "5.owner",
+        "sounding": [
+          "step_grass"
+        ]
+      },
+      {
+        "db": 6.9,
+        "t": 68.4,
+        "cue": "5.03",
+        "sounding": [
+          "place"
+        ]
+      },
+      {
+        "db": 7.0,
+        "t": 0.7,
+        "cue": "1.01",
+        "sounding": []
+      },
+      {
+        "db": 7.0,
+        "t": 13.4,
+        "cue": "1.04",
+        "sounding": []
+      },
+      {
         "db": 7.2,
-        "t": 17.3,
-        "cue": "2.04",
-        "sounding": [
-          "rustle"
-        ]
-      },
-      {
-        "db": 8.4,
-        "t": 41.8,
-        "cue": "5.01",
-        "sounding": [
-          "clank"
-        ]
-      },
-      {
-        "db": 8.6,
         "t": 23.5,
-        "cue": "3.02",
+        "cue": "2.cost",
         "sounding": [
-          "step_stone"
-        ]
-      },
-      {
-        "db": 9.1,
-        "t": 44.4,
-        "cue": "5.02",
-        "sounding": [
-          "clank"
-        ]
-      },
-      {
-        "db": 9.4,
-        "t": 20.6,
-        "cue": "3.01",
-        "sounding": [
-          "power_up"
-        ]
-      },
-      {
-        "db": 9.6,
-        "t": 3.4,
-        "cue": "1.02",
-        "sounding": [
-          "step_stone"
+          "coins"
         ]
       }
     ],
-    "lufs": -14.8,
+    "lufs": -14.7,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.4
+    "limiterMaxDb": 1.4
   },
   "failures": []
 }

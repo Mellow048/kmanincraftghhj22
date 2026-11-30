@@ -1,7 +1,9 @@
+import {LoreSets} from '../../serverlore-batch/lore';
 import {CavernRibs} from '../../serverlore-batch/terrain';
 import {Block, Dust, Glow, GodRay, LightPool, Torch, Vox, Zone} from '../../engine';
 import {NetherPortal} from '../in-this-town-nobody-wears-gold/kit';
 export function World(){return <>
+ <LoreSets film="gold"/>
  <Zone name="bridge">
   <Vox kind="lava" position={[0,-2.42,0]} size={[90,.17,87]}/>
   <Vox kind="stoneBrick" tint="#864e44" position={[0,-.25,-.3725]} size={[3.02,.50,8.305]} />

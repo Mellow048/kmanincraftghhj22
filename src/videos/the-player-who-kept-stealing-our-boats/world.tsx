@@ -1,8 +1,10 @@
+import {LoreSets} from '../../serverlore-batch/lore';
 import {Hillside, PostHookSet} from '../../serverlore-batch/terrain';
 import {Block, Dust, Glow, GodRay, LightPool, Torch, Tree, Vox, Water, Zone} from '../../engine';
 import {House, WoodBridge, pt} from '../../serverlore-batch/common';
 
 export function World(){return <>
+ <LoreSets film="boats"/>
  <Zone name="river">
   <PostHookSet after={3.0333} before={<Water position={[0,-.43,0]} size={[42,.13,15.8]} tint="#347d9a"/>}>
    <Water position={[0,-.43,0]} size={[112,.13,15.8]} tint="#347d9a"/>

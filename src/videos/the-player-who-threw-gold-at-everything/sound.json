@@ -23,7 +23,7 @@
         "from": "2.tag",
         "mood": "sad",
         "why": "Play the real sad theme through the loss and reveal.",
-        "gain": 0,
+        "gain": -3.6,
         "track": "Topics/ServerLore/up_sad.m4a"
       },
       {
@@ -288,7 +288,7 @@
       "sfx": "thud",
       "gain": -9.6,
       "why": "Sync to the on-screen movement in this shot.",
-      "trim": 1.2
+      "trim": 5.25
     },
     {
       "cue": "3.04",
@@ -320,7 +320,7 @@
       "sfx": "clank",
       "gain": -13,
       "why": "Picture contact at 1.44s into the cue.",
-      "trim": 0.75
+      "trim": 2.2
     },
     {
       "cue": "4.02",
@@ -336,7 +336,7 @@
       "sfx": "step_stone",
       "gain": -12,
       "why": "Picture contact at 1.94s into the cue.",
-      "trim": 0.75
+      "trim": 2.4
     },
     {
       "cue": "4.03",
@@ -408,7 +408,7 @@
       "sfx": "place",
       "gain": -9,
       "why": "Picture contact at 0.97s into the cue.",
-      "trim": 0.75
+      "trim": 2.6
     },
     {
       "cue": "5.03",
@@ -437,44 +437,93 @@
     {
       "cue": "1.ritual",
       "sfx": "drop",
-      "gain": 1.0,
-      "why": "Every trip, she left gold before she even saw a piglin."
+      "why": "Every trip, she left gold before she even saw a piglin.",
+      "at": 0.73,
+      "trim": 2
     },
     {
       "cue": "2.tag",
       "sfx": "place",
-      "gain": 1.0,
-      "why": "Alex put up a sign calling Nia the server\u2019s worst trader."
+      "why": "Alex put up a sign calling Nia the server\u2019s worst trader.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "2.cost",
       "sfx": "creak",
-      "gain": 1.0,
-      "why": "Then he emptied her emergency chest to prove a point."
+      "why": "Then he emptied her emergency chest to prove a point.",
+      "at": 0.79,
+      "trim": 2
     },
     {
       "cue": "3.home",
       "sfx": "step_wood",
-      "gain": 1.0,
-      "why": "At home, Kit was learning to play with one hand."
+      "why": "At home, Kit was learning to play with one hand.",
+      "at": 0.68,
+      "trim": 3
     },
     {
       "cue": "3.photo",
       "sfx": "stamp",
-      "gain": 1.0,
-      "why": "Nia taped his jump key beside the arrows."
+      "why": "Nia taped his jump key beside the arrows.",
+      "at": 0.82,
+      "trim": 2
     },
     {
       "cue": "3.reason",
       "sfx": "rustle",
-      "gain": 1.0,
-      "why": "She could fight. He needed time to move."
+      "why": "She could fight. He needed time to move.",
+      "at": 0.63,
+      "trim": 3
     },
     {
       "cue": "5.owner",
       "sfx": "pop",
-      "gain": 1.0,
-      "why": "The owner saw the empty chest and sent everyone for stone."
+      "why": "The owner saw the empty chest and sent everyone for stone.",
+      "at": 0.79,
+      "trim": 2
+    },
+    {
+      "cue": "1.ritual",
+      "at": 1.25,
+      "sfx": "step_stone",
+      "why": "Nia leaves the ingot in place and breaks into a run.",
+      "trim": 3.15
+    },
+    {
+      "cue": "2.cost",
+      "at": 1.21,
+      "sfx": "coins",
+      "why": "Alex pulls the emergency stack out of the chest.",
+      "trim": -1
+    },
+    {
+      "cue": "3.home",
+      "at": 0.22,
+      "sfx": "stamp",
+      "why": "Kit reaches for one side of the keyboard.",
+      "trim": -1
+    },
+    {
+      "cue": "3.photo",
+      "at": 0.95,
+      "sfx": "rustle",
+      "why": "Tape pulls smooth over the replacement key.",
+      "trim": -1
+    },
+    {
+      "cue": "5.owner",
+      "at": 1.12,
+      "sfx": "step_grass",
+      "why": "Alex starts the run for stone.",
+      "trim": 0.05
+    },
+    {
+      "cue": "5.03",
+      "at": 0.97,
+      "sfx": "place",
+      "why": "Last torch seats against the new wall.",
+      "trim": 4.65
     }
   ]
 }

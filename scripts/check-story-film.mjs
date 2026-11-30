@@ -163,6 +163,16 @@ function checkSound({ root, slug, dir, film, topic, tag, timing, complete, fail,
   if (own && !playsOwn && !(rules.music.madeBefore ?? []).includes(slug)) {
     info(`${tag}: its music is not the topic's track (${allowedTracks.join(" or ")}). The owner chose that track for this topic's films: add "track": "${own}" to "music" in sound.json; the next \`${build}\` will ask for it.${guide}`);
   }
+  // A mood label alone cannot switch a recorded score. Require the actual sad
+  // file between bright acts in the four Server Lore narrative remasters.
+  if (rules.music?.requireHappySadHappy?.includes(slug)) {
+    const score = sections.map((section) => path.basename(section.track ?? sheetTrack ?? ""));
+    const sad = score.indexOf("up_sad.m4a");
+    const ends = [...score].reverse()[0];
+    if (sad <= 0 || score[0] !== "up_happy.m4a" || ends !== "up_happy.m4a") {
+      fail(`${tag}: mix must actually play Up Happy → Up Sad → Up Happy, not only change mood labels.${guide}`);
+    }
+  }
   // The sections are written with a track too: each one is a turn of the story (silence, or the track stepping back).
   if (rules.minMusicSections && sections.length < rules.minMusicSections) {
     fail(`${tag}: the music has ${sections.length} section(s). The music changes when the story does: at least ${rules.minMusicSections}.${guide}`);

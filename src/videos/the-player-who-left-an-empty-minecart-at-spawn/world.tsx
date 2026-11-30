@@ -1,3 +1,4 @@
+import {LoreSets} from '../../serverlore-batch/lore';
 import {Hillside} from '../../serverlore-batch/terrain';
 import {Block, Dust, Glow, GodRay, LightPool, Sign, Torch, Tree, Vox, Zone} from '../../engine';
 import {House} from '../../serverlore-batch/common';
@@ -6,6 +7,7 @@ export function Track({z,x=0,powered=false}:{z:number;x?:number;powered?:boolean
  {[-1,1].map(s=><Block key={s} position={[.323*s,.041,0]} size={[.065,.059,.996]} color={powered?'#d6a649':'#99a5ad'} metalness={.35}/>)}
 </group>}
 export function World(){return <>
+ <LoreSets film="cart"/>
  <Zone name="track">
   <Vox kind="grass" position={[0,-.40,0]} size={[29,.8,43]}/>
   <Vox kind="stone" tint="#8d8881" position={[0,.008,0]} size={[1.46,.019,34]}/>

@@ -37,7 +37,7 @@
       110
     ],
     "hardMinSeconds": 50,
-    "hardMaxSeconds": 135,
+    "hardMaxSeconds": 169.967,
     "hardMinWords": 170,
     "shotSeconds": [
       0.4,
@@ -64,7 +64,7 @@
       {"films":["the-player-who-broke-our-nether-portal"],"contains":"never even saw the drop","why":"End on the new player walking straight through the safe passage."}
     ],
     "captions": true,
-    "shortsRule": "Target 65-110s (~220-290 words) matching the two 87.9s 50k reference Shorts. Never exceed 2:58."
+    "shortsRule": "Target 65-110s (~220-290 words) matching the two 87.9s 50k reference Shorts. Extended stories may run past two minutes, but the encoded Short must be strictly under 2:50."
   },
   "pack": "Topics/ServerLore/PACK.md",
   "template": "Topics/ServerLore/template",
@@ -82,6 +82,12 @@
         "Topics/ServerLore/up_sad.m4a"
       ],
       "gain": -11,
+      "requireHappySadHappy": [
+        "the-player-who-kept-stealing-our-boats",
+        "the-player-who-left-an-empty-minecart-at-spawn",
+        "the-player-who-threw-gold-at-everything",
+        "the-player-who-broke-our-nether-portal"
+      ],
       "minShare": 0.8,
       "note": "Two-track Up score mastered cleanly (~110% louder presence, Happy pre-trimmed past the silent 0:00-0:01 intro straight to 0:02.000). Switch tracks per scene via music.sections[].track between up_happy.m4a (hook/SMP discovery/Owner rally/payoff/CTA) and up_sad.m4a (IRL struggle/cruel breaking point)."
     },
