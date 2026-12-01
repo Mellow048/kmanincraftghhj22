@@ -46,17 +46,21 @@ jobs:
           run-id: ${{ inputs.inspect_run }}
           github-token: ${{ github.token }}
           path: inspect
+      - name: Install inspection tools
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/review-tools" imageio-ffmpeg
+          echo "REVIEW_FFMPEG=$(PYTHONPATH="$RUNNER_TEMP/review-tools" python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
       - name: Record first-second frames for review
         env:
           COMPOSITION: ${{ inputs.composition }}
         run: |
-          ffmpeg -v error -i "inspect/${COMPOSITION}-preview.mp4" -vf "select='eq(n,0)+eq(n,4)+eq(n,8)+eq(n,12)+eq(n,20)+eq(n,30)',scale=144:256,tile=3x2:padding=3" -frames:v 1 -q:v 10 first.jpg
+          "$REVIEW_FFMPEG" -v error -i "inspect/${COMPOSITION}-preview.mp4" -vf "select='eq(n,0)+eq(n,4)+eq(n,8)+eq(n,12)+eq(n,20)+eq(n,30)',scale=144:256,tile=3x2:padding=3" -frames:v 1 -q:v 10 first.jpg
           python3 -c 'from pathlib import Path; import base64; data=base64.b64encode(Path("first.jpg").read_bytes()).decode(); print("\n".join(f"::notice title=inspection-first-{i//3000:03d}::{data[i:i+3000]}" for i in range(0,len(data),3000)))'
       - name: Record story beats for review
         env:
           COMPOSITION: ${{ inputs.composition }}
         run: |
-          ffmpeg -v error -i "inspect/${COMPOSITION}-preview.mp4" -vf "select='eq(n,50)+eq(n,93)+eq(n,177)+eq(n,235)+eq(n,253)+eq(n,397)+eq(n,414)+eq(n,440)',scale=108:192,tile=4x2:padding=3" -frames:v 1 -q:v 12 beats.jpg
+          "$REVIEW_FFMPEG" -v error -i "inspect/${COMPOSITION}-preview.mp4" -vf "select='eq(n,50)+eq(n,93)+eq(n,177)+eq(n,235)+eq(n,253)+eq(n,397)+eq(n,414)+eq(n,440)',scale=108:192,tile=4x2:padding=3" -frames:v 1 -q:v 12 beats.jpg
           python3 -c 'from pathlib import Path; import base64; data=base64.b64encode(Path("beats.jpg").read_bytes()).decode(); print("\n".join(f"::notice title=inspection-beats-{i//3000:03d}::{data[i:i+3000]}" for i in range(0,len(data),3000)))'
   preview:
     if: inputs.inspect_run == ''
