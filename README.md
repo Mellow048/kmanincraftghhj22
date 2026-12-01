@@ -8,22 +8,26 @@ One folder per video. One TSX file per scene. One shared `world.tsx`. One camera
 
 This is not a template for "a Minecraft video". It is a director's framework with a working 20-second demo, a camera bible, a style bible, a scene contract and a lint script that fails lazy work.
 
-> ## 🚨 STOP — MANDATORY READ FOR EVERY ARENA AGENT (20K+ HIT RULEBOOK)
+> ## Start here: [`AGENTS.md`](AGENTS.md)
 >
-> **If you are an agent starting a new Short in this repository, you MUST read these before writing anything (so the owner never has to repeat the winning formula again):**
+> `AGENTS.md` is the single repository-level agent guide. It routes each request to the right topic and distinguishes
+> framework requirements from optional references. Follow the selected topic's `README.md`; do not read every file in
+> `docs/`, every approved reference, or every source snapshot for an unrelated task.
 >
-> 1. **[`20k-hits/README.md`](20k-hits/README.md)** — Inspect **all 3 × 20k+ hit videos + full source code + shot logs** (*Monster Village Part 1*, *Creeper Parents*, *Enderman Parents*) and **[`docs/WHY-THE-3-HITS-BLEW-UP.md`](docs/WHY-THE-3-HITS-BLEW-UP.md)** so we consistently repeat what made them hit 20k+ instead of stalling at 1.5k.
-> 2. **[`docs/COMPETITOR-STUDY-NEVER-WALK-ALONE.md`](docs/COMPETITOR-STUDY-NEVER-WALK-ALONE.md)** — Study why *Never Walk Alone After Dark* hit **5k views in 15h** (`~1.47s` median shot, `110` cuts, `0.7%` dark frames, literal 3D sight-gags + `<FloatingNumber>` + `<ChatToast>` + dual-color red/gold captions).
-> 3. **[`docs/VOICE-AND-TTS.md`](docs/VOICE-AND-TTS.md)** — **MANDATORY TTS SPEC (supersedes older voice notes):** must pick **Male, No Accent (Natural American), Energetic, Not Old, Not Too Serious**.
-> 4. **[`docs/VIRAL-SHORTS-BLUEPRINT.md`](docs/VIRAL-SHORTS-BLUEPRINT.md)** & **[`docs/FRAMEWORK-REVIEW-AND-REMASTER.md`](docs/FRAMEWORK-REVIEW-AND-REMASTER.md)** — Remaster v2 shaders, camera recipes, and checklists.
-> 5. **If building `--topic explainer`:** MUST read **[`Topics/Explainer/STUDY-NAPOLEON-EXPLAINER.md`](Topics/Explainer/STUDY-NAPOLEON-EXPLAINER.md)**! Always star **`CitizenLead` + `EliteLead`** (NEVER `InThisTown` default hero/Villager), use composite props (`DetailedBookshelf`, `RuleBoard`, `Crown`, `BallotBox`, `StoneBillboard` — zero bare-box laziness), cut fast (`storyScene`), and end on a seamless loop.
+> **Studying the three 20k-hit videos?** Follow the one evidence path in `AGENTS.md`: [`20k-hits/README.md`](20k-hits/README.md)
+> → [`docs/FRAMEWORK-AUDIT.md`](docs/FRAMEWORK-AUDIT.md) → [`docs/WHY-THE-3-HITS-BLEW-UP.md`](docs/WHY-THE-3-HITS-BLEW-UP.md)
+> → the three linked per-video analyses. Open a contact sheet, shot log or source snapshot when a specific craft question
+> needs it. These selected outcomes are references, not proof of why a video received views or a formula for future views.
+>
+> For a new In This Town pitch, read its topic brief and owner notes, then check the existing outlines before proposing
+> a concept. The owner-authored prompts remain in place; this page does not duplicate them. Optional studies of other
+> channels, voice profiles and technical upgrades apply only when the chosen topic or task calls for them.
 >
 > **It makes more than one kind of video.** The 20-second short below is the base. A narrated one-to-three-minute
 > story that begins "In this town, …" is a different kind, a **topic**, with its own rules, pack, starter and
 > sound: see [Topics](#topics-more-than-one-kind-of-video). Decide which one you are making first.
-> [`AGENTS.md`](AGENTS.md) starts with that question. For narrated films, follow the
-> [reference-to-delivery directing pass](docs/DIRECTING.md), including the no-render rehearsal.
-> Using Monster Village Part 1? [Read the study for new Shorts](Topics/InThisTown/reference/monster-village/NEW-SHORT.md).
+> For narrated films, follow the [reference-to-delivery directing pass](docs/DIRECTING.md), including the no-render rehearsal.
+> Using Monster Village Part 1 for a new film? [Read its director's transfer guide](Topics/InThisTown/reference/monster-village/NEW-SHORT.md).
 
 ---
 
@@ -246,9 +250,10 @@ Story films also get `characters.tsx`, a ready-made duo + extra cast. The two le
 
 ## Docs
 
-- `20k-hits/README.md` — Source snapshots, shot logs, contact sheets, and analysis of the 3 × 20k+ hit videos.
-- `docs/WHY-THE-3-HITS-BLEW-UP.md` — Forensic study comparing the 20k+ winners vs 1.5k–2k shorts.
-- `docs/VIRAL-SHORTS-BLUEPRINT.md` — Step-by-step playbook for writing, framing, lighting, and cutting 20k+ Shorts.
+- `20k-hits/README.md` — Evidence-based reading path, metrics, source snapshots, shot logs and contact sheets for the three 20k-hit references.
+- `docs/FRAMEWORK-AUDIT.md` — Measured frame properties and limits of what the framework checks can establish.
+- `docs/WHY-THE-3-HITS-BLEW-UP.md` — Descriptive cross-video observations and hypotheses, not a causal comparison.
+- `docs/VIRAL-SHORTS-BLUEPRINT.md` — Optional idea-development prompts; not a performance formula.
 - `docs/FRAMEWORK-REVIEW-AND-REMASTER.md` — Full technical review and changelog of the Remaster v2 engine & shaders.
 - `AGENTS.md` — hard rules, workflow, review gate, render policy, anti-lazy table.
 - `docs/CAMERA-BIBLE.md` — Zack D camera grammar + Remaster v2 `cam` helpers for 9:16 Minecraft.

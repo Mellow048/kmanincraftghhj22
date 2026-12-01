@@ -1,12 +1,27 @@
 # AGENTS.md — The Director's Contract
 
+`AGENTS.md` is the repository's canonical agent entrypoint for routing and framework rules. The root `README.md` and other onboarding pages should point here instead of maintaining competing agent checklists. Once a topic is selected, its `README.md` supplies the topic-specific production constraints. Keep the owner-authored briefs (`MASTERPROMPT-01.md`, `Topics/InThisTown/MASTERPROMPT.md`, and `OWNER.md`) as creative source material; they are not analytics or promises of performance.
+
 **Directing new InThisTown, ServerLore or Explainer films?** Use the [picture gate](docs/PICTURE-GATE.md) before rendering. It checks the authored lens and required 9:16 subjects on every output frame. The [framework audit](docs/FRAMEWORK-AUDIT.md) documents what the three breakout references do and what the checks can actually prove.
 
-## 0. Before everything: read [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)
+## Evidence-based route for the three 20k-hit references
 
-The owner's standing brief, given 2026-11-11, the day Monster Village Part 1 passed 15,000 views. Read it at the
-start of every turn that touches a film — before a script, a scene, a render or a review. It is short and it is
-above the topic rules:
+When a task asks why the three videos reached 20k views, or asks for an In This Town idea informed by them, use this route:
+
+1. [`20k-hits/README.md`](20k-hits/README.md) — index, measured export metrics, and links to the archive.
+2. [`docs/FRAMEWORK-AUDIT.md`](docs/FRAMEWORK-AUDIT.md) — what the frame metrics establish and where they stop.
+3. [`docs/WHY-THE-3-HITS-BLEW-UP.md`](docs/WHY-THE-3-HITS-BLEW-UP.md) — cross-video observations and hypotheses.
+4. Read the three linked per-video `ANALYSIS.md` files in `20k-hits/` for each story's specific beats.
+5. Open a contact sheet, shot log, or source snapshot only when a particular shot or production choice matters; do not read every archived source by default.
+
+For new In This Town pitches, also check [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md), [`Topics/InThisTown/OWNER.md`](Topics/InThisTown/OWNER.md), [`Topics/InThisTown/outlines/README.md`](Topics/InThisTown/outlines/README.md), and the existing dated idea batches before proposing a concept. Distinguish measured film properties, owner-reported view counts, and interpretation. Three selected hits are not a controlled experiment: do not describe craft observations as proven causes, claim an algorithm effect, or promise views.
+
+## 0. Film tasks: read the general owner brief [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)
+
+The owner's standing brief, given 2026-11-11, the day Monster Village Part 1 passed 15,000 views. First use the
+routing table below to identify the film type, then read this brief before a script, scene, render, or review. It
+captures broad creative preferences; the selected topic's `README.md` still governs topic-specific production
+constraints. For In This Town work, also read its owner-authored `MASTERPROMPT.md` and `OWNER.md` as the topic guide directs.
 
 - a hook in the first three seconds: no logo, no greeting, no empty establishing shot;
 - familiar Minecraft things in an unfamiliar human situation — family, secrets, fear, embarrassment, consequences;
@@ -30,7 +45,7 @@ code.** A film built to the wrong rules cannot be fixed afterwards. It is thrown
 
 | The request… | It is | Read | Start with |
 |---|---|---|---|
-| says "In This Town"; or tells a story that begins "In this town, …"; or asks for a film "like Same Face", "like the monster egg" or "like the treehouse video" | The topic **In This Town** | [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "In This Town, …" --topic in-this-town` |
+| says "In This Town"; or tells a story that begins "In this town, …"; or asks for a film "like Same Face", "like the monster egg" or "like the treehouse video" | The topic **In This Town** | [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md) and its staged reading path. From this file, only sections 9–11 | `npm run new -- "In This Town, …" --topic in-this-town` |
 | asks for wholesome SMP / server lore ("The player who...", "My dad kept watching..."): | The topic **Server Lore** | [`Topics/ServerLore/README.md`](Topics/ServerLore/README.md) (ZERO scoreboards!) | `npm run new -- "The Player Who …" --topic server-lore` |
 | asks to explain one thing: "Explain …", "What is …", "Why does …", "How does … work", a money lesson, inflation; or asks a "What if …" that is answered with facts | The topic **Explainer** | [`Topics/Explainer/README.md`](Topics/Explainer/README.md): a continuous camera flight | `npm run new -- "Why Bread Costs More" --topic explainer` |
 | asks for a first-person story, any world, without the town or power premise | **Stories** | [`Topics/Stories/README.md`](Topics/Stories/README.md) | `npm run new -- "…" --topic stories` |
@@ -56,7 +71,7 @@ What a topic gives a film, that the base does not:
 |---|---|
 | Its own rules, and the numbers the lint enforces | `Topics/<Folder>/README.md`, its playbooks, `topic.json` |
 | A reference film: a finished film of ours that the owner approved and chose, to build like | `reference` in `topic.json`, and its page in `Topics/<Folder>/reference/` |
-| Every other film of ours that the owner approved, each with its source code, its mp4, a log of every shot and what was hard. **Open these before you build** | The topic’s reference index. For In This Town: [`reference/README.md`](Topics/InThisTown/reference/README.md) |
+| An index of other owner-approved films, each with a source snapshot, mp4, shot log and notes. Choose the closest reference for the technique you need; do not read every archive before every build | The topic’s reference index. For In This Town: [`reference/README.md`](Topics/InThisTown/reference/README.md) |
 | A pack of approved people, places and things | `Topics/<Folder>/PACK.md` |
 | A starter film | `Topics/<Folder>/template/`, through `npm run new -- "…" --topic <id>` |
 | Music and sound effects | `scripts/sound.py`, and the topic's `SOUND.md` |

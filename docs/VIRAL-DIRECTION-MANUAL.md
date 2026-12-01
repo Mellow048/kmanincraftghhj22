@@ -1,76 +1,68 @@
-# Viral Direction, Hook, Retention & Payoff Manual (Optional Deep Dive)
+# Story Craft, Retention Questions & 3D Direction Manual (Optional)
 
-> **Optional reference.** `AGENTS.md` already contains the core rules. Open this only if you want deeper narrative or staging examples.
+> **Optional craft reference.** [`AGENTS.md`](../AGENTS.md) is the canonical repository guide; the selected topic's `README.md` and the picture gate provide current production constraints. Open this page only for relevant story or staging prompts.
 
-This guide defines BOTH the **Story Retention Engine** (Hook → Escalation → Payoff) AND the **3D Execution Rules** that separate **1k-view PowerPoint flops** from **20k+–100k+ YouTube Shorts** (`Monster Village Part 1`, `Creeper Parents`, `Enderman Parents`, `Bread/Minimum Wage Explainers`, and `Never Walk Alone`).
+This manual offers editorial heuristics for hooks, visual clarity, payoffs, and 3D staging. It does **not** distinguish 1k-view videos from 20k-view videos or explain recommendation outcomes. See [`docs/FRAMEWORK-AUDIT.md`](FRAMEWORK-AUDIT.md) and [`20k-hits/README.md`](../20k-hits/README.md) for the measured reference set and its limitations. Older numeric cut targets here are optional experiments: the three archived hits measured median shots of 2.03–2.55 seconds, so `1.4–1.8s` is not a description of all three or a proven retention requirement.
 
-If a Short looks pretty in a single static PNG but plays stiffly on a phone, hides behind a flat wall, or explains instead of showing, **viewers swipe away in 1.5 seconds**.
-
----
-
-## Part 1: Hook, Retention & Payoff Architecture (Narrative Engine)
-
-### 1. The Hook Contract (0:00–0:03 / Frame 15 Test)
-A cold YouTube Shorts viewer decides in **0.5 to 1.2 seconds**. Never burn Frame 1 on empty establishing scenery, distant specks (`dist > 10m`), or slow throat-clearing.
-- **Spoken Hook = Concrete Contradiction or Question in `< 1.5s`:**
-  - *In This Town / Stories / WhatIf*: State an impossible visual fact immediately (`"My mum is an enderman. I have never seen her face."`, `"In this town, my family stole things."`, `"What if you could..."`). Zero greeting, zero "once upon a time".
-  - *Explainer*: Start in the **climax problem** (`1.hook`, e.g., Printer spewing cash while Bread jumps `1 -> 100`) saying `"<Topic>, explained using Minecraft."` before jumping to Day 1.
-- **Visual Frame-1 Proof (`lum >= 95`, Clear Subject, Real Motion):**
-  - Frame 1 (`t = 0.0s–0.5s`) MUST be **bright**, have the hero/subject cleanly readable at **45%–80% of phone height** (`dist: 2.5m–6.5m`), and **already be in motion** on Frame 1.
-  - **Architectural Proof Inside the Hook:** Whatever claim the hook makes MUST be proved visibly right in the set (`"Up there, the rich live"` → sunlit multi-story Quartz & Gold **Mansion**, NEVER a flat stone wall; `"My family stole things"` → dashing out of a lit town market carrying a stolen `Sword` & `CookedChicken` with an angry villager chasing, NEVER empty green grass).
-
-### 2. The Mid-Roll Retention Engine (0:03 → Climax)
-Great hooks fail if viewers swipe out at 0:15 or 0:38 when shots feel repetitive.
-- **New Situation / Visual Escalation Every 7–9 Seconds:**
-  - *Full cut (`150–176s`)*: **20–24 distinct situations/locations**. *Short cut / Explainer (`60–118s`)*: **10–15 distinct beats**.
-  - Never trap the camera in one corner/room for 20+ seconds (`world.tsx` `<Zone>` switches: town square → jetty → cottage → cliff steps → mountain top; or bakery → council hall → emerald mine → history plaza).
-- **Open-Loop Stacking (Answer 1 Question, Plant the Next):**
-  - Before resolving the current curiosity (*"How does he buy the town back?"*), plant the next ticking stake (*"I stole the one thing that wasn't for sale — a gift"* or *"Mum got sick and the cure costs 8 gold"*).
-- **Visual-Verbal Lockstep (`wordAt` + `cut:`):**
-  - Every concrete noun or verb spoken by the narrator **MUST be physically depicted on screen on that exact word**.
-  - If the line rapidly lists 2–3 distinct items (*"Down here: rods, a jetty, one boat"*), **split the line with intra-cue `cut:` sub-shots** timed to `wordAt` so each named prop owns its cut instead of showing a generic walk!
-- **Fast Cut & Zero Static Holds:**
-  - Target median shot duration **`1.4s–1.8s`**, longest unbroken still **`<= 0.7s`**, and keep voice brisk (`235–265 WPM` with tight `0.0s–0.3s` gaps cleanly cut).
-
-### 3. The Payoff & Loop Contract (Final 15–20 Seconds)
-A Twist/Payoff only hits hard if it **flips what the viewer saw in the first 30 seconds** — shown visually, not just lectured in narration.
-- **Plant 3–7 Physical Clues Early → Pay Them Off With Flipped Meaning:**
-  - *Enderman Parents*: Mum always staring down at his shoes (`1.face`) + wearing pink knee bands (`2.knees`) + dad carrying kitchen counter → flips at `7.eyes` when we look up and see she was already smiling warmly with a pumpkin on.
-  - *Mountain (`we-live-at-the-bottom`)*: Saving for 11 years in `THE TOP` jar + 9,000 steps + keeper rejecting emeralds at the gate → flips when the bottom townsfolk fish all night together and trade a year's catch (`"The top did not save my mum. The bottom did"`) and peel the `THE TOP` label off the full jar!
-  - *Fox (`my-family-stole-things`)*: Drop-item-for-food fox rule (`2.carry`) + berries under every item in the den (`11.count`) + Iron Golem giving the flower (`6.gave`) → flips into Teller placing a berry in the second empty cup (`13.berry`) while Sister walks cleanly with empty jaws!
-- **Earn the Climax With a Deliberate Pause (`0.35s–0.65s` Breath):**
-  - Let the key reveal frame land right before the climax word with quiet room/music breath so the twist hits emotionally (never rush important reveals under overlapping SFX clutter).
-- **Story-Locked Ending Button & Loop / CTA Last:**
-  - Show the transformed relationship/prop first (*the payoff image*).
-  - Put the Subscribe ask on the final 1–2s line **inside the story's own open curiosity** (`"Subscribe before I find out what he wants for the sword"`, `"Subscribe, and cast one more line"`) — OR for Explainers, end mid-clause looping straight back into the exact Frame-0 climax camera (`1.hook` === `8.loop`). Never slap big 2D "SUBSCRIBE" banners over the emotional climax.
+Readable action, motivated camera movement, and concrete visual evidence are useful craft goals. A metric or a static frame alone does not establish why a particular viewer stayed or swiped.
 
 ---
 
-## Part 2: Non-Negotiable 3D Camera & Staging Laws
+## Part 1: Hook, Development & Payoff Prompts
 
-### Law 1 — NEVER BURY PROPS OR CAMERAS INSIDE SOLID WALLS
+### 1. A hook-readability test (0:00–0:03 / Frame 15)
+
+Treat first-second emphasis as a creative heuristic, not a measured decision window: this repository does not contain comparable viewer data that establishes an exact swipe-decision time. Avoid spending the opening on empty establishing scenery, distant specks (`dist > 10m`), or slow throat-clearing when they do not serve the premise.
+
+- **Spoken opening:** Give the viewer a concrete fact, contradiction, question, or action that belongs to this story. For *In This Town*, the topic's own first-line rules still apply. For an explainer, show the problem being explained rather than promising an answer in the abstract.
+- **Frame-1 proof (phone legibility, not a fixed luma threshold):** Make the subject and action legible in the phone crop, with contrast suited to the intended atmosphere. The archived hits' opening luma values are descriptive, not proof of a universal `lum >= 95` gate. A subject occupying roughly **45%–80% of phone height** (`dist: 2.5m–6.5m`) and purposeful motion can be useful framing prompts; follow the topic's picture gate and allow deliberate story exceptions.
+- **Prove the premise in the set:** If the line says “the rich live up there,” show an unmistakable home or status difference; if it says a character stole food, show the food and the action. Avoid relying on a bare wall or generic walk when the scene's essential claim is not visible.
+
+### 2. Keep developing the story (0:03 → climax)
+
+A useful editorial question is whether the middle keeps changing what the viewer knows or sees. The interval below is a pacing prompt, not a measured retention threshold.
+
+- **Consider a new situation or visual development roughly every 7–9 seconds.** Follow the story and topic rules; do not create arbitrary locations just to hit a count. A town square → jetty → cottage → cliff path can make sense when the action travels; so can staying in one room when its meaning keeps changing.
+- **Optional open-loop pattern:** Answer one question while planting a more specific next question. It is one way to sustain cause and effect, not a mandatory beat order.
+- **Visual-verbal lockstep:** Show the important action, object, and consequence at or near the words that name them. Split a line into sub-shots when a list would otherwise be hard to read; do not force a cut for every noun if the continuous image communicates the beat better.
+- **Cut on story beats; use holds deliberately.** The three archived hits measured median detected shots of **2.03s–2.55s** and longest sampled stills of **0.3s–0.7s**. Those are observations, not required targets. Older `1.4s–1.8s` pacing can be tested where it suits a script, but do not force cuts or remove a purposeful hold to meet it. Keep the voice clear and follow the selected topic's timing and sound rules.
+
+### 3. Payoff and loop options (often the final 15–20 seconds)
+
+A payoff can gain force when it changes how an earlier image reads, and it should be shown clearly when the story allows. This is one useful structure, not a requirement for every genre.
+
+- **Optional pattern: plant physical clues early, then give them new meaning.** The Enderman film revisits the mother's gaze, pink knee bands, carried blocks, and photographs; the Mountain and Fox examples in their own records use different clue systems. Choose only the number and kind the story can actually pay off.
+- **Let a key reveal breathe when the moment needs it.** A short reduction in narration or sound can make an image easier to read; the duration depends on the scene and the voice track.
+- **Show the changed state before the last line.** Put the payoff image or transformed prop on screen before the CTA. Follow the selected topic's ending rules; do not paste a generic subscribe banner over the climax. An explainer may loop to its opening if that is clear and accurate, but a loop is not mandatory for every story.
+
+---
+
+## Part 2: 3D Camera & Staging Checks
+
+The checks below are practical staging guidance. The code-level contract, topic README, and picture gate take precedence when they specify a different requirement.
+
+### Check 1 — Keep props and cameras outside solid geometry
+
 Check every `<Hut />`, `<Mansion />`, and `<Vox />` volume before choosing coordinates:
-- `<Hut at={[hx, 0, hz]} w={w} d={d} h={h} />` is a **SOLID filled cube spanning `z = hz` back to `z = hz - d`**.
-- Putting clues, floor outlines, or camera arcs at `z < hz` buries them **INSIDE A SOLID WALL**! Always stage exterior action, steps, and windowsill props strictly in front (`z >= hz + 0.26`), keeping cameras on `+Z`.
 
-### Law 2 — NEVER SLIDE STANDING ACTORS OR WALK SIDEWAYS
-"Fake movement" (`0.2m` floor slides while waving/shrugging/talking, or walking sideways `rotationY=EAST` while translating along `-Z` just to face the camera) ruins 3D craft immediately (compare `Monster Village Part 1`, `Creeper Parents`, and `Enderman Parents`):
-- **Standing acting stays PLANTED:** Characters talking, shrugging, crying, waving, leaning, or pointing keep fixed feet `[x, y, z]` and act with `animation` (`talk`, `wave`, `shrug`, `cower`, `lean`, `lookAround`, `cheer`), `headPitch`/`headYaw`/`lookAt`, `face`, and props/tears/hearts — NEVER slide their `[x, y, z]` across the floor while standing!
-- **Walking faces direction of travel:** When an actor actually walks or runs (`>= 0.9m` of real ground), `rotationY` MUST align with `atan2(dx, dz)`. Use `walkSegment(a, b, t, start, end, { endYaw })` so feet always point forward during travel and turn toward camera ONLY after coming to a stop.
+- `<Hut at={[hx, 0, hz]} w={w} d={d} h={h} />` is a **solid filled cube spanning `z = hz` back to `z = hz - d`**.
+- A clue, floor outline, or camera arc at `z < hz` may sit inside the solid volume. Stage exterior action, steps, and windowsill props in front (`z >= hz + 0.26`) where the actual set allows it; keep the camera on the visible side.
 
-### Law 3 — CINEMATIC FRAMING (MIX 2.2–3.4m CLOSE-UPS WITH 5.5–12m WIDES)
-- **Intimate Face / Reaction Shots:** **`dist: 2.2m–3.4m`**, **`fov: 36°–42°`** (fills 60–80% of 9:16 height — never push solo faces back to 6m).
-- **Break the Metronome:** Never repeat the same camera recipe (`cam.sweep`, `cam.front`) 3+ times in a row, cap `cheer`/`wave`/`point` to ≤3 each per film, and use `impacts` + `shake` on action beats.
-Follow the exact proven 9:16 lens grammar of `Monster Village Part 1` (`dist median 4.6m, fov 42°`), `Creeper Parents` (`dist 4.6m, fov 44°`), and `Enderman Parents` (`dist 5.6m, fov 46°`):
-- **Normal 1–2 Person Story Shots:** **`dist: 4.4m–6.4m`**, **`fov: 42°–48°`** so characters are readable head-to-toe AND the environment/background proof fills the frame cleanly!
-- **Establishing / Multi-Desk / Bridge / Crowd Shots:** **`dist: 8.5m–16.0m`**, **`fov: 46°–50°`**.
-- **Close-Ups (`dist: 2.6m–3.5m, fov: 38°–40°`):** Reserve strictly for tight face reactions, signs, chests, clocks, or hand details — NEVER shoot whole rooms, multi-character dialogue, or bridges at `dist < 3.8m` (`fov 36°` = 0.8m slit!).
-- **Line-of-Sight Clearance:** Check that NO `LampPost`, `Torch`, `Tree`, beam, or foreground shoulder intersects the `[eye -> target]` ray!
-- **Smooth Camera Flow (`inOutSine` / `linear` / `outExpo`):** Default to `"inOutSine"` (`cam.push`, `cam.orbit`, `cam.pan`, `cam.crane`, `cam.ots`, `cam.top`); `"linear"` on `cam.truck`; `"outExpo"` only on `cam.whip <= 0.85s`. Avoid unnecessary large `screenOffset` pushing subjects against frame edges or pillars.
+### Check 2 — Make actor movement intentional
 
-### Law 4 — OPENING 15 SECONDS AUDIT CHECKLIST (CHUNK 00 + CHUNK 01)
-Before committing or dispatching a GitHub render:
-1. **Frame 15 (`0.5s`):** Bright (`lum >= 95`), unmistakable Minecraft hook, subject filling 45–80% of screen height (`dist <= 8m`), real motion + clear visual proof in set.
-2. **Literal Props on Every Spoken Noun:** Trace `0s–15s` cues line by line — if narration says *"boy", "berries", "sword", "rods", "jetty", "boat", "mansion"*, verify each prop/actor exists inside the camera frustum at that timestamp.
-3. **Zero Solid-Box Clipping:** Check `from/to` and props against every `<Hut>` and terrain box.
-4. **Joined MP4 Only:** Wait for `.github/workflows/render.yml` (`deliver` job cleans intermediate `chunk-*` artifacts) and link the single joined `.mp4` Release.
+Avoid small floor-slides while an actor is supposed to be talking, shrugging, crying, waving, or pointing. Keep planted acting on a fixed mark and use `animation`, `headPitch`, `headYaw`, `lookAt`, face changes, and props to perform the beat. When an actor walks or runs, use a real path and align facing with travel; `walkSegment(a, b, t, start, end, { endYaw })` is available for this.
+
+### Check 3 — Frame for the actual subject and vertical canvas
+
+- The archived references used different working distances and lenses; those are starting points, not an exact proven grammar. Rehearse the authored lens at phone size.
+- Use tighter shots for a face, reaction, sign, chest, or hand detail; use wider views when the relationship, bridge, crowd, or environment is the story.
+- Vary angle and distance when the beat changes. Check that a lamp, tree, beam, or foreground shoulder does not hide the essential sightline. Prefer smooth camera paths that preserve the action over a recipe used for its own sake.
+
+### Check 4 — Opening audit before a render
+
+Before committing or dispatching a render, inspect the opening frames in the actual phone crop:
+
+1. **Frame 15 (`0.5s`):** Is the premise understandable from the subject, action, and set? Is the contrast readable for the chosen look? There is no universal luma threshold established by the hit sample.
+2. **Essential objects and actions:** Trace the first 15 seconds against the narration. Confirm the viewer can see the objects and consequences that matter, without requiring every spoken noun to own a separate cut.
+3. **Geometry:** Check camera paths and props against solid houses and terrain.
+4. **Delivery:** Use the current render workflow and deliver the joined MP4; do not present intermediate chunks as the finished film.

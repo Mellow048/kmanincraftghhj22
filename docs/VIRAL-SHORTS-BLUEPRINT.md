@@ -1,101 +1,52 @@
-# Viral Shorts Blueprint (Optional Deep Dive)
+# Short-form Story Development Notes
 
-> **Optional reference.** Start with `AGENTS.md` (the single source of truth). Open this only when brainstorming fresh story engines.
+> **Optional creative reference—not a views formula.** [`AGENTS.md`](../AGENTS.md) is the repository's canonical guide. For the three 20k-hit videos, follow its route through [`20k-hits/README.md`](../20k-hits/README.md), [`docs/FRAMEWORK-AUDIT.md`](FRAMEWORK-AUDIT.md), the cross-video notes, and all three per-video analyses. This page offers prompts for story development; the current topic guide and checks govern production.
 
-Read [`WHY-THE-3-HITS-BLEW-UP.md`](WHY-THE-3-HITS-BLEW-UP.md) first, then follow this production checklist on every new Short. Never skip Step 1 (Premise Gate) or Step 6 (Visual Audit).
+## 1. Borrow craft, not a fixed formula
 
----
+When studying a reference, write down what is directly present in its images, script, and edit before guessing what might have mattered. Prompts worth exploring include:
 
-## 1. The 5-Question Premise Gate (Before Writing Any Code)
+- Can a viewer read the opening situation from the picture, without waiting for a paragraph of setup?
+- Does the protagonist want something specific, and can the viewer see what gets in the way?
+- Can Minecraft behavior or a concrete prop make part of the story visible rather than merely explained?
+- Is there a clue, choice, or earlier image that gains a new meaning at the payoff?
+- Does the film work on its own, even if it belongs to a larger world?
 
-If any answer below is **No**, rewrite the premise before opening `narration.md`:
+These are design questions, not mandatory beats. A story may be funny, strange, tender, suspenseful, or factual; it does not need an emotional family twist, a raid, a villainous player, or a single “viral” structure.
 
-1. **Instant Frame-1 Recognition:** Does Frame 1 (`t = 0.0s`) show an iconic Minecraft mob/item/block in **bright daylight (`lum >= 95`)** doing something emotionally surprising? *(Bad: generic brown Steve villagers or a dark room at 0.0s.)*
-2. **Real Minecraft Lore Engine:** Does the plot hinge on a **vanilla Minecraft mechanic** every viewer already knows without explanation (sunlight burning, creepers fearing cats, water hurting endermen, iron golems giving poppies, piglins loving gold, wolves taming with bones, wardens blind to crouching)?
-3. **One-Sentence Hook Question:** Can a kid summarize the opening 2 lines in a way that begs a question?
-   - *Good:* `"I have never seen my mum's face."`
-   - *Good:* `"My mum is a creeper. My dad is a creeper. And everyone in town runs from us."`
-   - *Bad:* `"Every morning in Oakhaven, people wore grey coats because the mayor made a law."`
-4. **Emotional Flip (Not Just a Joke or Just Horror):** Does a seemingly strange/strict/scary behavior flip into **love, sacrifice, loyalty, or belonging** by the climax?
-5. **100% Standalone:** Can someone who has never heard of your channel understand every beat from 0:00 to 1:45 without needing `"Part 1"`?
+## 2. What the three archived exports measured
 
----
+| Property | Measured range in the three 20k-hit exports | How to use it |
+|---|---:|---|
+| Runtime | 100.4–175.0s | A wide range, not an ideal. Follow the selected topic's current limits. |
+| Median detected shot | 2.03–2.55s | Describes the edits; does not prove that a particular cadence caused views. Cut on readable action and story beats. |
+| Longest sampled still | 0.3–0.7s | A property of these exports, not a universal retention gate. A deliberate hold can be a story choice. |
+| Opening luma | 101.0–152.5 | The sample is bright, but it does not validate a universal `lum >= 95` threshold. Prioritize subject and action readability in the phone crop. |
+| Dark frames / flat frames | 0.0–2.4% / 0.0% | Useful image-quality observations, not measured causes of view outcomes. |
+| Caption coverage | 99.9–100.0% | A technical property of these exports. Match the current topic's caption rules. |
 
-## 2. Target Pacing & Technical Targets (`film-metrics.py`)
+The same three videos were selected because of their reported view outcomes. There is no matched control group or per-shot retention data in this archive. The sample cannot establish a causal “sweet spot” for runtime, brightness, cuts, narration, captions, or story structure. The older `1.4–1.8s` median-shot target is not the measured median range of these three hits.
 
-Match the exact sweet spot measured across all three 20k+ hits (`cut: "short"` 95–115s, or `cut: "long"` <= 178s strict Shorts ceiling):
+The owner separately reports **5k–6k views** for *I Was Told to Sit*. The repository has its original idea and finished-film records, but no view-count analytics record was found. It is a separate owner-reported outcome—not part of the three-hit sample. Its simple command, visible passage of time, and changed meaning at the end may be worth studying as craft; do not copy its dog, waiting, or absent-owner/return plot, or claim those features caused the reported count.
 
-| Metric | Target Range (20k+ Sweet Spot) | Hard Red Flag (Do Not Ship) |
-|---|---|---|
-| Runtime | **95s–115s** (`short`) or **150s–176s** (`long`) | `>= 179s` (YouTube stops treating it as a Short!) |
-| Median shot duration | **1.4s–1.8s** (`0.55–0.65 cuts/s`) | `> 2.6s` median or two static talking-head shots in a row |
-| Longest unbroken still | **<= 0.7s** (`camera` always moving slightly) | `> 1.5s` freeze without deliberate photograph beat |
-| Opening luma (first 3s) | **100–160** (`overworld-day` or `overworld-golden`) | `< 75` luma on frame 1 (dark/night open) |
-| Dark frames (`lum < 24`) | **0.0%–2.0%** (even in night towns — light the streets!) | `> 10%` dark frames (phone viewers scroll past black mud) |
-| Flat frames | **0.0%** | `> 2%` flat walls/void |
-| Caption coverage | **95%–100%** (`y: 0.72`, `motion: "on-beat"`) | Monochrome low captions or missing `dangerWords` / `highlightWords` |
+## 3. Make the next idea structurally distinct
 
----
+Before pitching, check [`Topics/InThisTown/outlines/README.md`](../Topics/InThisTown/outlines/README.md), all dated idea batches, and the relevant completed references. Compare more than the mob or skin:
 
-## 3. Writing Fresh, Non-Duplicate Story Spines (Never Copy *Creeper* -> *Enderman* Twice)
+| Dimension | Ask |
+|---|---|
+| Teller | Who sees and tells the events? |
+| Setting | What place makes this story possible? |
+| Want | What concrete thing does the teller try to do? |
+| Engine | Is the film a journey, investigation, experiment, deadline, job, contest, comedy of errors, or something else? |
+| Obstacle | What changes the plan, beyond a generic raid or threat? |
+| Reveal / payoff | What action or image resolves the question? |
+| Tone | What should the viewer feel, and how is that different from the recent films? |
 
-The owner warned in [`never-seen-my-mums-face/README.md`](../Topics/InThisTown/reference/never-seen-my-mums-face/README.md) against reusing the exact same beat-for-beat outline (*parent habit -> kid bullied -> night raiders -> sacrifice*). Rotate between **different narrative engines**:
+The Creeper and Enderman films share more of their family-and-raid outline than their mob designs suggest. A fresh story should change its engine, obstacle, setting, and resolution. A dog story about sitting and waiting is also already pitched and built; do not present a renamed version as new.
 
-### Engine A: **The Misunderstood Protector** (Villager/Mob Mystery)
-- *Example Concept — "My Iron Golem Dad Never Sleeps":* A rusty Iron Golem silently places poppies on a kid's windowsill every morning and stares motionless at the fence. The kid thinks he's broken hardware — until a Ravager/Pillager raid hits and the kid finds scratch marks from battles fought every single night while the town slept. (Twist is discovered **before** a big dramatic fight, via physical clues.)
+Use story-engine labels as a way to generate options, not as templates to fill in. Try several different openings for the chosen premise, then have the owner select a direction before scripting or production work proceeds.
 
-### Engine B: **The Forbidden Ability / Cost** (Comedic Escalation -> Heart)
-- *Example Concept — "I Was Born a Skeleton Who Doesn't Burn":* Every Skeleton in his family hides indoors until 7 PM wearing leather helmets. He steps outside at noon cleanly — making him the family's delivery runner and daytime scout — until a thunderstorm hits and he realizes *why* Skeletons stay afraid of bright days (Lightning -> Skeleton Trap / Charged danger, or Stray freeze).
+## 4. Follow the production guide only after a premise is chosen
 
-### Engine C: **The Reverse Rescue** (Kid Saves the Monster)
-- Instead of the parent rescuing the kid at the end, **the human/player kid uses human mechanics** (milk bucket, splash potion, name tag, boat, pumpkin, golden apple) to save an infected/trapped mob friend or parent (*"Nobody knew why the Zombie at our gate only held a wooden sword — until I saw the Name Tag still clipped to his pocket"* — Zombie Villager cured with Weakness + Golden Apple!).
-
-### Engine D: **The Shared Secret** (2-Player Discovery)
-- *Example Concept — "The Warden in Our Basement Isn't Blind — He Just Listens to One Song":* Not a town raid at all — an acoustic Wool/Sculk puzzle where silence vs music blocks (`NoteBlock`) turns a terrifying boss mob into a lonely guardian waiting for its missing Allay/friend.
-
-### Engine E: **The Comedic Job Disaster** (1:30 Pure Escalation)
-- *Example Concept — "I Hired a Piglin as My Shopkeeper":* Pure vanilla Nether barter comedy — Piglin ignores emeralds/diamonds, steals any player's gold boots right off their feet, opens a portal inside the bakery, until a Hoglin charges through the street and only the Piglin's gold barter weapon saves the store.
-
----
-
-## 4. Camera, Framing & Visual + Motion Rules (ZERO SLIDESHOWS — Read [`docs/VIRAL-DIRECTION-MANUAL.md`](VIRAL-DIRECTION-MANUAL.md))
-
-**VISUALS + MOTION IS A MUST:** Do NOT build pretty static PNG slides where characters stand still in `"idle"` or move only 1 inch!
-- **Visual-Verbal Lockstep (`wordAt` + `cut:`):** Every spoken noun and verb MUST be physically depicted on screen right as the narrator says it (if the script says *"rods, a jetty, one boat"*, show the flexing fishing rods + lines, the plank jetty, and the rocking boat — never just someone walking!). Use `cut:` splits whenever 2–3 distinct objects appear in one line.
-- **Architectural & Environmental Proof (Never Bare Walls):** Prove wealth/status/danger visually in the 3D set (a sunlit Quartz/Gold **Mansion** behind *"the rich on top"*, open lit huts/markets for thieves — NEVER bare stone walls or empty grass edges). Keep all exterior staging strictly outside solid `<Hut />` walls (`z >= wallZ + 0.35`).
-- **Real Body Displacement (`>= 1.0m–2.8m`) & Bold Camera Flow (`inOutSine` / `linear` / `outExpo`):** Never translate actors `0.25m` ("1 inch") or place hook cameras `22m` away from `1.4m` kids. Use `>= 0.5m` dolly/truck or `>= 15°` orbit (prefer `cam.front` / `cam.push` / `cam.twoShot` for 75–85% of shots) with lively background crowds and atmospheric FX.
-
-Use the upgraded tools in `src/engine/` on every new film:
-
-1. **Always turn on shaders cleanly:**
-   - Bright day: `look: "overworld-day"` + `post: { shaders: "vibrant-day" }` (or `post: { shaders: true }`)
-   - Warm/emotional afternoon: `look: "overworld-golden"` + `post: { shaders: "warm-sunset" }`
-   - Night danger without black crush: `look: "lantern-night"` (or `overworld-night`) + `post: { shaders: "moonlight" }` (or `"horror-noir"`)
-2. **Use `screenOffset` on talking & close shots:**
-   - Captions sit at `y = 0.72` (lower third). Use `screenOffset: [0, 0.08]` ONLY on tight close-ups where captions actually overlap the face (do not blanket-apply on wide or medium shots) so faces sit cleanly in the **upper third** and never collide with big pixel captions!
-3. **Break static symmetry with `cam` recipes:**
-   - `cam.crane(...)` to establish height gaps (kid at `1.05m` looking up at a `2.9m` Enderman or `2.7m` Iron Golem).
-   - `cam.ots(...)` for two-person conversations instead of flat frontal ping-pong cuts.
-   - `cam.whip(...)` (`0.3–0.45s` `outExpo`) for comedy reactions (cutting cleanly when someone drops an item or a cat hisses).
-   - `cam.dollyZoom(...)` on a single 1.5–2.0s moment of realization or dread.
-   - `cam.fitHeight(height, fov, fillRatio)` so tall/short characters are never accidentally cropped.
-4. **Add life & sight-gags to every funny/high-stakes line (see `COMPETITOR-STUDY-NEVER-WALK-ALONE.md`):**
-   - Never let two narration beats stand around on the same empty street. Give comedic facts a **0.8s–1.8s visual cutaway** and use the built-in 3D props:
-   - `<FloatingNumber text="212" color="#ff4f42" />` for big stakes, tolls, or countdowns over a chase.
-   - `<ChatToast sender="Dad" text="rails broken, walking" />` for in-world Minecraft chat storytelling.
-   - `<Chicken scarf="#d62828" flap={1} />` for cute animal mascots / slow-fall gags.
-   - Use animated `<Water />` blocks in town wells, rivers, or moats (`src/engine/blocks.tsx`).
-   - Place `<EmberDrift />` near torches, campfires, smithies, or boss fights (`src/engine/fx.tsx`).
-   - Put `hairLayer` and `rimColor` on key characters (`src/engine/MinecraftAvatar.tsx`) so silhouettes pop cleanly off night/forest backgrounds.
-5. **Punch danger & hero caption nouns with `dangerWords` + `highlightWords`:**
-   - Pass `captions: { words: timing.words, y: 0.72, motion: "on-beat", dangerWords: ["ALONE", "100", "BROKE", "GONE"], highlightWords: ["CREEPER", "SAVE", "GOLD"] }` so crisis words flash coral-red (`#ff4f42`) and hero words flash gold (`#ffd84d`).
-
----
-
-## 5. Mandatory Voice, TTS & Sound Rules ([`docs/VOICE-AND-TTS.md`](VOICE-AND-TTS.md))
-
-1. **Mandatory TTS Voice Profile (Ignore Older Notes):** **Male, Natural American / No Accent, Energetic, Young / Not Old, Not Too Serious**. Always audition 1 test sentence first and reject flat/old/accented voices (`docs/VOICE-AND-TTS.md`).
-2. **Hook line spoken within `0.0s–0.3s`** — zero breath gap before word 1.
-3. **Every cut on a stressed word or reaction beat**, keeping median shot around **`1.4s–1.8s`** (`~0.55–0.65 cuts/s`).
-4. **Audible contrast:** quiet ambient bed + crisp foley (footsteps, hiss, portal hum, sword swing, door latch) synced in `sound.json` so muted vs unmuted both tell the story cleanly.
-5. **Ending button:** leave 0.6s–1.2s of warm music sustain + final emotional image (no abrupt audio chop mid-word, no `"LIKE AND SUBSCRIBE"` banner pasted across the climax; tie ending line cleanly to `"and that's why"` loop if applicable).
+For an approved In This Town direction, use [`Topics/InThisTown/README.md`](../Topics/InThisTown/README.md), its owner brief and the production sequence in [`docs/DIRECTING.md`](DIRECTING.md). Use [`docs/VIRAL-DIRECTION-MANUAL.md`](VIRAL-DIRECTION-MANUAL.md) as an optional staging/craft reference, not evidence about view counts. The picture gate and topic checks are the production constraints; optional pacing suggestions in older notes are not platform guarantees.
