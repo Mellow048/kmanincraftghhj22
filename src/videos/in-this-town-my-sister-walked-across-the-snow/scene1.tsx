@@ -1,45 +1,57 @@
 import { cam, storyScene } from "../../engine";
-import { timing, pair, edge, path, drift, below, big, little, full, other, boot, lilboot, item, bell, prints } from "./kit";
+import { timing, pair, edge, drift, below, big, little, lilboot } from "./kit";
 
+// The cold open shows the fall once. The later "That morning" scene gives its cause.
 export const scene1 = storyScene(timing, {
   id: "scene1",
   title: "The snow gives way",
   shots: [
     {
-      cue: "1.hook", zone: "ravine", grade: "vibrant-day",
-      note: "Start on the two siblings as his iron boot buckles and she looks back, already safe.", subjects: [big,little],
-      ...cam.push({on:[.16,.68,.05], dist:4.65, to:4.33, yaw:7, pitch:21, fov:46}),
-      stage: pair({powder:true,puff:true,b:{from:edge,to:[-.53,-.62,.18],progress:'drop',anim:'fall',face:'wow'},s:{from:drift,anim:'peek',look:edge}}),
+      cue: "1.hook", zone: "ravine",
+      note: "Hold both siblings and the edge in one fixed frame: his foot gives way while hers stays above the snow.", subjects: [big,little],
+      ...cam.push({on:[.13,.56,.05],dist:4.52,to:4.52,yaw:5,pitch:24,fov:46}),
+      locked: true,
+      stage: pair({powder:true,puff:true,b:{from:edge,to:below,progress:'drop',seconds:.33,anim:'fall',after:'reachUp',face:'fear'},s:{from:drift,anim:'peek',look:edge,face:'wow'}}),
     },
     {
-      cue: "1.school", zone: "ravine", grade: "vibrant-day",
-      note: "Her school bag and small uncertain glance say this walk matters to her.", subjects: [little],
-      ...cam.push({on:[.83,.90,-.29], dist:3.05, to:2.80, yaw:36, pitch:8, fov:46}),
-      stage: pair({powder:true,s:{from:drift,to:[.83,0,-.40],anim:'creep',face:'uneasy',look:edge}}),
+      cue: "1.hook",
+      cut: .70,
+      zone: "ravine",
+      note: "Cut on landing to her reaction. The shovel in her bag is the first clue that she might be able to help.", subjects: [little],
+      ...cam.push({on:[.75,.87,-.14],dist:2.93,to:2.47,yaw:28,pitch:9,fov:43}),
+      stage: pair({powder:true,powderOff:true,s:{from:drift,packed:true,to:[.59,0,-.06],seconds:.35,anim:'creep',after:'peek',look:edge,face:'wow',angle:-.59}}),
     },
     {
-      cue: "1.cross", zone: "ravine", grade: "vibrant-day",
-      note: "Keep the leather soles and snow together as she finishes the crossing, from behind to feature her boots.", subjects: [other],
-      ...cam.push({on:[.76,.54,.01], dist:3.35, to:3.10, yaw:-20, pitch:22, fov:46}),
-      stage: pair({powder:true,s:{from:[.65,0,.38],to:[.86,0,-.26],anim:'walk',angle:2.81}}),
+      cue: "1.school", zone: "ravine",
+      note: "Her shoulders dip toward the hole. Keep the square backpack readable against the snowy school beyond.", subjects: [little],
+      ...cam.truck({on:[.64,.85,-.13],by:[-.25,0,0],dist:3.15,yaw:39,pitch:12,fov:45}),
+      stage: pair({powder:true,powderOff:true,s:{from:[.59,0,-.06],packed:true,anim:'crouch',look:[-.53,.28,.18],face:'uneasy',angle:-.51}}),
     },
     {
-      cue: "1.drop", zone: "ravine", grade: "vibrant-day",
-      note: "One uninterrupted plunge contrasts with the previous clean step.", subjects: [big],
-      ...cam.push({on:[-.50,.72,.18], dist:3.6, to:3.35, yaw:6, pitch:24, fov:46}),
-      stage: pair({powder:true,puff:true,b:{from:edge,to:below,progress:'drop',anim:'fall',face:'fear'}}),
+      cue: "1.cross", zone: "ravine",
+      note: "Low insert: a leather sole lands, and the snow doesn't give. Let the boot, not the lens, move into the shot.", subjects: [lilboot],
+      ...cam.push({on:[.50,.27,.07],dist:2.85,to:2.85,yaw:-20,pitch:19,fov:43}),
+      locked: true,
+      stage: pair({powder:true,powderOff:true,s:{from:[.59,0,-.06],to:[.25,0,.18],seconds:.36,anim:'walk',angle:-.96}}),
     },
     {
-      cue: "1.close", zone: "ravine", grade: "vibrant-day",
-      note: "Brief replay: he waves her in close just before the collapse.", subjects: [big,little],
-      ...cam.push({on:[.08,.76,.05], dist:4.35, to:4.10, yaw:-8, pitch:11, fov:46}),
-      stage: pair({powder:true,b:{from:edge,anim:'wave',look:drift},s:{from:drift,anim:'peek',look:edge}}),
+      cue: "1.drop", zone: "ravine",
+      note: "No second fall: cut to his eyes and hand coming back above the rim for the punch line.", subjects: [big],
+      ...cam.push({on:[-.51,.12,.18],dist:2.95,to:2.95,yaw:9,pitch:25,fov:44}),
+      locked: true,
+      stage: pair({powder:true,powderOff:true,b:{from:[-.53,-1.30,.18],to:below,seconds:.21,anim:'reachUp',face:'wow'}}),
     },
     {
-      cue: "1.chin", zone: "ravine", grade: "vibrant-day",
-      note: "Only his block head and one hand are left at snow height.", subjects: [big],
-      ...cam.push({on:[-.36,.07,.20], dist:3.06, to:2.81, yaw:35, pitch:27, fov:46}),
-      stage: pair({powder:true,powderOff:true,b:{from:[-.53,-1.11,.18],to:below,anim:'reachUp',face:'ouch'}}),
+      cue: "1.close", zone: "ravine",
+      note: "Stay in the present as she crouches at the rim. His frantic beckon reverses the earlier promise without a replay.", subjects: [big,little],
+      ...cam.truck({on:[.06,.41,.10],by:[-.30,0,0],dist:4.35,yaw:8,pitch:22,fov:46}),
+      stage: pair({powder:true,powderOff:true,b:{from:below,anim:'reachUp',face:'uneasy',look:[.25,.85,.18]},s:{from:[.25,0,.18],anim:'crouch',look:edge,face:'uneasy',angle:-.57}}),
+    },
+    {
+      cue: "1.chin", zone: "ravine",
+      note: "An oblique close-up reveals just how deep he's stuck: his chin is level with the edge while his sister stays upright.", subjects: [big],
+      ...cam.push({on:[-.36,.07,.20],dist:3.06,to:2.53,yaw:35,pitch:27,fov:46}),
+      stage: pair({powder:true,powderOff:true,b:{from:[-.53,-1.22,.18],to:below,seconds:.28,anim:'ache',face:'ouch',look:[.25,.82,.18]},s:{from:[.25,0,.18],anim:'peek',look:edge,angle:-.57}}),
     },
   ],
 });

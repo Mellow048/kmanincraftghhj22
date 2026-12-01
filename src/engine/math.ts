@@ -9,6 +9,16 @@ export const inverseLerp = (a: number, b: number, v: number) => (a === b ? 0 : (
 export const remap = (v: number, a: number, b: number, c: number, d: number) =>
   lerp(c, d, clamp01(inverseLerp(a, b, v)));
 export const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+/** Shot-local seconds, NOT normalized shot progress. Let the word clock place
+ * the start, then give the action a physical duration of its own. */
+export function actionProgress(t: number, start: number, seconds: number, ease: EaseName = "linear") {
+  if (!Number.isFinite(t) || !Number.isFinite(start) || !Number.isFinite(seconds) || seconds <= 0) {
+    throw new RangeError("actionProgress needs finite times and a positive action duration");
+  }
+  return easings[ease](clamp01((t - start) / seconds));
+}
+
 export const TAU = Math.PI * 2;
 
 /**

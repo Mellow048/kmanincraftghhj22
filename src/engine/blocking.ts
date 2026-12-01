@@ -58,7 +58,7 @@ export function blockedRoute(label: string, marks: Vec3[], solids: SetSolid[], b
     }
     return [...fixed[0]];
   }
-  return (progress: number) => {
+  const at = (progress: number) => {
     if (!Number.isFinite(progress)) throw Error(`${label}: non-finite route progress`);
     const animDistance = Math.min(1, Math.max(0, progress)) * length;
     // Soften the facing, NOT the path: a spline here would cut the checked corner.
@@ -66,4 +66,14 @@ export function blockedRoute(label: string, marks: Vec3[], solids: SetSolid[], b
     const after = sample(Math.min(length, animDistance + .15));
     return { position: sample(animDistance), rotationY: Math.atan2(after[0] - before[0], after[2] - before[2]), animDistance };
   };
+  return Object.assign(at, {
+    /** Sample checked geometry at a world speed, independent of the shot length. */
+    atSpeed(t: number, start: number, metresPerSecond: number) {
+      if (!Number.isFinite(t) || !Number.isFinite(start) || !Number.isFinite(metresPerSecond) || metresPerSecond <= 0) {
+        throw new RangeError(`${label}: route timing needs finite times and a positive speed`);
+      }
+      const travel = (t - start) * metresPerSecond;
+      return { ...at(length > EPS ? travel / length : 0), walking: length > EPS && travel >= 0 && travel < length };
+    },
+  });
 }

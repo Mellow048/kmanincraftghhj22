@@ -53,7 +53,7 @@ jobs:
           npm run check
           npm run test:direction
           npm run rehearse -- "$COMPOSITION" --draft 2>&1 | tee rehearse.log
-          if grep -Eq "ERROR:|barely moves|resolves to a hold|shots in a row send frozen unchanged props" rehearse.log; then
+          if grep -Eq "ERROR:|shots in a row send frozen unchanged props" rehearse.log; then
             echo "::error::Film failed motion or direction gate!"
             exit 1
           fi
@@ -104,6 +104,31 @@ jobs:
             rehearse.log
           retention-days: 14
           compression-level: 0
+
+      # The marker is only emitted for a rendered 10–15s opening (9:16).
+      # Its existence proves the clip was made, not that anyone reviewed it.
+      - name: Identify an opening preview
+        id: opening
+        env:
+          FRAMES: ${{ inputs.frames }}
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          if [[ "$FRAMES" =~ ^0-[0-9]+$ ]]; then
+            npx remotion ffprobe -v error -select_streams v:0 \
+              -show_entries stream=width,height,duration -of json \
+              "out/${COMPOSITION}-preview.mp4" > out/opening-proof.json
+            if node -e 'const [v] = require("./out/opening-proof.json").streams; const d = Number(v?.duration); process.exit(v && v.width * 16 === v.height * 9 && d >= 9.99 && d <= 15.01 ? 0 : 1)'; then
+              echo 'ready=true' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Attach opening proof
+        if: steps.opening.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: "opening-proof-${{ inputs.composition }}"
+          path: out/opening-proof.json
+          retention-days: 14
 
       - name: Publish preview release asset
         uses: softprops/action-gh-release@v2

@@ -322,7 +322,7 @@ export const Look: React.FC<{ preset?: LookPreset; post?: PostSettings; focus?: 
   return (
     <>
       <color attach="background" args={[look.bg]} />
-      {look.sky ? (
+      {look.sky && post?.artStyle !== "classic-voxel" ? (
         <Sky
           sky={look.sky}
           sunDir={sunDir}

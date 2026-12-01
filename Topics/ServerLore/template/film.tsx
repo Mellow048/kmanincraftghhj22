@@ -20,8 +20,10 @@ export const film = defineFilm({
   title: "__TITLE__",
   topic: "__TOPIC__",
   pictureCheck: true,
+  openingReview: true,
   look: "overworld-golden",
-  post: { shaders: true },
+  // Keep voxel textures, face pixels and practical light in charge of the look.
+  post: { artStyle: "classic-voxel" },
   // Sound pipeline:
   //   1. `python3 scripts/narration.py build __ID__` -> audio: { src: "audio/__ID__/narration.mp3" }
   //   2. `python3 scripts/sound.py draft __ID__ && python3 scripts/sound.py build __ID__`

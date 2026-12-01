@@ -34,7 +34,7 @@ async function main() {
   const [id, mode = '--draft', extra] = process.argv.slice(2), root = process.cwd();
   if (!id || extra || !['--draft', '--final', '--pre-render'].includes(mode)) throw Error('Usage: npm run rehearse -- <film-id> [--final | --pre-render]');
   // These explicitly registered lighting benches have no actors, script or audio.
-  if (['scenery-day', 'scenery-sunset', 'scenery-night'].includes(id)) { console.log('Lighting bench, not a narrative film.'); return; }
+  if (['scenery-day', 'scenery-classic-day', 'scenery-sunset', 'scenery-night'].includes(id)) { console.log('Lighting bench, not a narrative film.'); return; }
   const { film, sampleCameraPose, pilot } = await loadRehearsal(root, id);
   if (pilot && (mode !== '--draft' || !film.pictureCheck || film.totalSeconds < 10 || film.totalSeconds > 15)) {
     throw Error('A picture pilot must use pictureCheck, run 10–15 seconds, and rehearse in --draft mode for the preview workflow.');

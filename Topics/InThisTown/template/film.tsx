@@ -18,11 +18,11 @@ export const film = defineFilm({
   title: "__TITLE__",
   topic: "__TOPIC__",
   pictureCheck: true,
+  openingReview: true,
   __CUT_LINE__
   look: "overworld-day",
-  // Remastered shader chain: `true` uses the remastered `cinematic` defaults (painted sky, vibrance, bloom,
-  // aspect-safe vignette). Or pass a preset: "vibrant-day" | "warm-sunset" | "moonlight" | "horror-noir".
-  post: { shaders: true },
+  // Keep voxel textures, face pixels and practical light in charge of the look.
+  post: { artStyle: "classic-voxel" },
   // Sound, in two steps. Add the line when its file exists:
   //   the voice is recorded (scripts/narration.py build):   audio: { src: "audio/__ID__/narration.mp3" },
   //   the sound is built (scripts/sound.py build):          audio: { src: "audio/__ID__/mix.mp3" },

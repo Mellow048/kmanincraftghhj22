@@ -799,6 +799,7 @@ export type BlockKind =
   | "bricks"
   | "wool"
   | "sand"
+  | "snow"
   | "hay"
   | "basalt"
   | "obsidian"
@@ -821,6 +822,7 @@ export const BLOCK_COLORS: Record<BlockKind, string> = {
   bricks: "#9c5240",
   wool: "#e9e9e9",
   sand: "#dccf9a",
+  snow: "#e1edf3",
   hay: "#c9a53a",
   basalt: "#3d3944",
   obsidian: "#1e172b",
@@ -895,6 +897,15 @@ export function blockTex(kind: BlockKind, tint?: string): THREE.CanvasTexture {
       case "sand":
         noise(0.06);
         speckle(14, -0.12);
+        break;
+      case "snow":
+        noise(0.035);
+        speckle(14, 0.052);
+        for (let i = 0; i < 11; i++) {
+          const x = Math.floor(rand() * N), y = Math.floor(rand() * N);
+          put(x, y, shade(base, -0.105));
+          if (i % 2 === 0) put(x + 1, y, shade(base, -0.068));
+        }
         break;
       case "wool":
         noise(0.05);

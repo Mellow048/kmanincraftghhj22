@@ -62,7 +62,7 @@
       "sfx": "crack",
       "why": "The iron boot gives into powder",
       "trim": 1,
-      "at": 0.55
+      "at": 0.16
     },
     {
       "cue": "1.school",
@@ -80,17 +80,18 @@
       "every": 0.31
     },
     {
-      "cue": "1.drop",
+      "cue": "1.hook",
       "sfx": "drop",
       "why": "The snow gives way",
-      "trim": 1
+      "trim": 1,
+      "at": 0.19
     },
     {
-      "cue": "1.drop",
+      "cue": "1.hook",
       "sfx": "thud",
       "why": "He lands below the surface",
       "trim": 1,
-      "at": 0.42
+      "at": 0.44
     },
     {
       "cue": "1.close",
@@ -222,14 +223,15 @@
       "cue": "3.fell",
       "sfx": "drop",
       "why": "The floor drops away",
-      "trim": 1
+      "trim": 1,
+      "at": 0.15
     },
     {
       "cue": "3.fell",
       "sfx": "thud",
       "why": "He falls into the powder",
       "trim": 5,
-      "at": 0.39
+      "at": 0.44
     },
     {
       "cue": "3.down",
@@ -440,6 +442,13 @@
       "why": "The story has landed; closing button",
       "trim": 1,
       "at": 0.5
+    },
+    {
+      "cue": "1.drop",
+      "sfx": "scrape",
+      "at": 0.12,
+      "trim": 2,
+      "why": "His reaching glove scrapes the rim, without replaying the fall."
     }
   ]
 }

@@ -30,6 +30,10 @@ on:
         required: false
         type: string
         default: "45"
+      approved_opening_run:
+        description: "Reviewed opening preview run ID (required by new InThisTown, ServerLore and Explainer films)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -72,6 +76,13 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      - name: Verify approved opening
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          APPROVED_OPENING_RUN: ${{ inputs.approved_opening_run }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: if [ -f "src/videos/$COMPOSITION/film.tsx" ]; then node scripts/require-opening-review.mjs "$COMPOSITION" "$APPROVED_OPENING_RUN"; fi
 
       - name: Verify contract
         env:

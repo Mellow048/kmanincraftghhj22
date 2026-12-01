@@ -353,8 +353,8 @@ function narration(film, timing, topic, script, covered, frames, r, replayLegacy
   const wanted = topic.sound?.required && !voiceOnly ? mix : timing.audio;
   if (!film.audio?.src || film.audio.volume <= 0 || (film.audio.src !== wanted && !(voiceOnly && film.audio.src === mix))) unfinished.push(`Film is not playing its finished audio (${wanted ?? 'recording missing'}).`);
   if (timing.wordTiming !== undefined && film.captions?.motion !== 'on-beat') unfinished.push('New voice clock, legacy caption motion. Set captions.motion to "on-beat" for this cut.');
-  if (!film.post?.shaders || film.post.shaders.enabled === false) {
-    (timing.wordTiming !== undefined || film.captions?.motion === 'on-beat' ? unfinished : review).push('Built-in shader chain is off. Keep an approved legacy look; new work uses post.shaders, not just post.bloom.');
+  if (film.post?.artStyle !== "classic-voxel" && (!film.post?.shaders || film.post.shaders.enabled === false)) {
+    (timing.wordTiming !== undefined || film.captions?.motion === 'on-beat' ? unfinished : review).push('Built-in shader chain is off. Choose post.artStyle: classic-voxel for the direct voxel look, or opt into post.shaders.');
   }
 }
 
@@ -450,15 +450,11 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       if (![view.start, view.end].every(v => Number.isFinite(v.span) && v.span > 0)) r.errors.push(`${where}: lens has no valid view of its subject.`);
       if (last < first) r.errors.push(`${where}: this shot has no screen frames.`);
       if (!strict && scene.sampleStage && !view.changes && !s.locked) {
-        bucket.push(`${where}: camera resolves to a hold. Change the endpoints, or for a deliberate photograph/POV set locked: true and explain it in the note.`);
+        r.review.push(`${where}: camera resolves to a hold. If the picture reads better locked, mark it locked: true and explain what plays inside the frame.`);
       } else if (!strict && scene.sampleStage && view.changes && !s.locked) {
         if (view.micro) {
-          bucket.push(
-            `${where}: camera barely moves (${view.eyeDist.toFixed(2)}m, ${view.angDeg.toFixed(1)}deg). That reads like a PowerPoint slide. Push >=0.5m, orbit >=15deg, truck with the actor, or set locked: true.`,
-          );
-        } else if (!view.meaningful) {
           r.review.push(
-            `${where}: small camera travel (${view.eyeDist.toFixed(2)}m, ${view.angDeg.toFixed(1)}deg). Give the move more travel so the frame carries real motion energy.`,
+            `${where}: camera barely moves (${view.eyeDist.toFixed(2)}m, ${view.angDeg.toFixed(1)}deg). Keep it only if it reveals something; otherwise let the action play in a deliberate locked frame.`,
           );
         }
       }
@@ -559,6 +555,18 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
             } else if (gaitPts.every((pt) => typeof pt.props.animDistance === 'number')) {
               const dists = gaitPts.map((pt) => pt.props.animDistance);
               const distSpan = Math.max(...dists) - Math.min(...dists);
+              // Flag near slow-motion travel for a human, not as a required speed
+              // for sneaking, limping, children, or a deliberately cautious beat.
+              if (isModern && totalHoriz >= 0.18 && pts.every(pt => pt.props.animation === pts[0].props.animation)) {
+                const gait = pts[0].props.animation;
+                const minimum = gait === 'walk' ? .55 : gait === 'run' ? 1.2 : 0;
+                const actorScale = Math.max(.5, Number(pts[0].props.scale) || 1);
+                const sampledSeconds = (last - first) / fps;
+                const metresPerSecond = sampledSeconds > 0 ? totalHoriz / sampledSeconds : Infinity;
+                if (metresPerSecond < minimum * actorScale) {
+                  r.review.push(`${where}: ${name} averages ${metresPerSecond.toFixed(2)}m/s on a ${gait}. If not deliberate, set travel in metres/second and cut on the arrival; don't stretch a short path across the whole cue.`);
+                }
+              }
               if (distSpan > 0.05 && maxMove < 0.05 && (!hasAlt || hasPos)) {
                 bucket.push(`${where}: ${name} advances animDistance (${distSpan.toFixed(2)}m) while stationary (moved ${maxMove.toFixed(2)}m).`);
               } else if (pts.length >= 5) {
@@ -817,20 +825,20 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
   }
   if (isModern && r.shots >= 10) {
     if (maxSameAxisStreak >= 5) {
-      r.unfinished.push(`Shot monotony: ${maxSameAxisStreak} consecutive shots share the same zone and camera axis (±22°). Vary shot scale and angle (intimate 2.2–3.5m push, reverse angle, over-the-shoulder, truck, or cut to an interior/detail).`);
+      r.review.push(`Shot monotony: ${maxSameAxisStreak} consecutive shots share the same zone and camera axis (±22°). Vary shot scale and angle (intimate 2.2–3.5m push, reverse angle, over-the-shoulder, truck, or cut to an interior/detail).`);
     }
     const maxBinCount = Math.max(0, ...yawBins.values());
     if (maxBinCount / r.shots > 0.72) {
-      r.unfinished.push(`Monotonous single-axis framing: ${Math.round((maxBinCount / r.shots) * 100)}% of shots face the same direction. Shoot from multiple distinct camera axes and distances instead of repeating one angle.`);
+      r.review.push(`Monotonous single-axis framing: ${Math.round((maxBinCount / r.shots) * 100)}% of shots face the same direction. Shoot from multiple distinct camera axes and distances instead of repeating one angle.`);
     }
     if (nonLockedShots >= 8 && lazyCamShots / nonLockedShots > 0.35) {
-      r.unfinished.push(`Dead-tripod camera: ${lazyCamShots}/${nonLockedShots} shots are completely static (<0.25m travel and <2.5° pan). Even a subtle 0.4–0.7m close-up push on an acted beat keeps the frame alive.`);
+      r.review.push(`Little lens travel: ${lazyCamShots}/${nonLockedShots} unmarked shots move less than 0.25m and pan less than 2.5°. Review what the actor or prop does before adding any camera move.`);
     }
     if (cheerCount > 4 || waveCount > 4 || pointCount > 4) {
-      r.unfinished.push(`Pose spam: cheer=${cheerCount}, wave=${waveCount}, point=${pointCount} (cap ≤3–4 each). Replace repeated static poses with motivated verbs (walk, run, hold, reach, talk, guard, scared, cower, shrug, leanOver).`);
+      r.review.push(`Pose spam: cheer=${cheerCount}, wave=${waveCount}, point=${pointCount} (cap ≤3–4 each). Replace repeated static poses with motivated verbs (walk, run, hold, reach, talk, guard, scared, cower, shrug, leanOver).`);
     }
     if (r.shots >= 12 && locomotionShots / r.shots < 0.2) {
-      r.unfinished.push(`Stiff/static staging: only ${locomotionShots}/${r.shots} shots show real A->B actor locomotion (walk/run with animDistance). Show characters physically moving between locations instead of waving on one spot.`);
+      r.review.push(`Little actor travel: ${locomotionShots}/${r.shots} shots show measurable A-to-B actor movement. Check the preview for visible action and reaction; do not add walking just to hit a quota.`);
     }
   }
   if (topic?.film?.captions) narration(film, timing, topic, script, covered, frame, r, replayLegacy);

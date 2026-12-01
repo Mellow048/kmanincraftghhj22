@@ -44,7 +44,7 @@ export const scene1 = storyScene(timing, {
     {
       cue: "1.hook",
       subjects: [lead],
-      grade: "vibrant-day",
+
       ...cam.front({
         actor: on(PLACE.server, 0, 0, -0.2),
         facing: 0,
@@ -148,7 +148,7 @@ export const scene1 = storyScene(timing, {
     {
       cue: "3.irl",
       subjects: [{ key: "noah", center: [0, 1.15, 0], size: [.51, .52, .50] }],
-      grade: "lantern-story",
+
       ...cam.front({
         actor: on(PLACE.irl, 0, 0, -0.38),
         facing: Math.PI,

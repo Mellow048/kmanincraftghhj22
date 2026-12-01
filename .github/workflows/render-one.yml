@@ -19,9 +19,14 @@ on:
         description: "Remotion concurrency (2 is safe on software GL)"
         required: false
         default: "2"
+      approved_opening_run:
+        description: "Reviewed opening preview run ID (required by new InThisTown, ServerLore and Explainer films)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   render:
@@ -36,6 +41,13 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Verify approved opening
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          APPROVED_OPENING_RUN: ${{ inputs.approved_opening_run }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: if [ -f "src/videos/$COMPOSITION/film.tsx" ]; then node scripts/require-opening-review.mjs "$COMPOSITION" "$APPROVED_OPENING_RUN"; fi
 
       - name: Verify
         env:

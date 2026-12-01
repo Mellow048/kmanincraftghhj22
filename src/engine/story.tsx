@@ -32,7 +32,8 @@ export type Timing = {
 export type StageInfo = {
   /** Length of this shot in seconds. */
   dur: number;
-  /** 0 at the cut in, 1 at the cut out. */
+  /** 0 at the cut in, 1 at the cut out. For shot-wide envelopes only; time
+   * physical actions with local seconds (`t`) and their own durations. */
   p: number;
 };
 

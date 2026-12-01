@@ -203,11 +203,9 @@ if (topic) {
   if (run.status === 0) console.log(`Wrote src/videos/${slug}/timing.json (estimated from the placeholder script).`);
   else console.log(`Could not estimate the script (${run.error?.message ?? run.stderr.trim()}). Keeping the starter timing. After you change narration.md, run:\n  ${estimate}`);
   console.log("");
-  console.log("MANDATORY BEFORE STARTING (Read Hook/Retention/Payoff + 20k+ Hit Winners + Voice Standard):");
-  console.log("  0a. MUST READ Hook, Retention, Payoff, Visual-Verbal Lockstep & Motion rules: docs/VIRAL-DIRECTION-MANUAL.md");
-  console.log("  0b. MUST READ all 3 x 20k+ hit videos + source: 20k-hits/README.md + docs/WHY-THE-3-HITS-BLEW-UP.md");
-  console.log("  0c. MUST READ fast-cut 5k/15h teardown (~1.47s/shot, visual sight-gags): docs/COMPETITOR-STUDY-NEVER-WALK-ALONE.md");
-  console.log("  0d. MUST FOLLOW TTS RULE (Male, No Accent, Energetic, Not Old, Not Too Serious): docs/VOICE-AND-TTS.md");
+  console.log("BEFORE STARTING: pick the topic's closest reference and borrow a specific shot or story technique, not its plot.");
+  console.log("  Pitch and first-frame test: docs/PITCH-RULES.md. Action timing and the voxel look: docs/DIRECTING.md.");
+  console.log("  Audition the voice before recording: docs/VOICE-AND-TTS.md.");
   console.log("");
   console.log(`This is a film of the topic "${topic.name}". Its rules are in ${topic.folder}/README.md: read it first.`);
   if (topic.id === "in-this-town") console.log(`Using Monster Village Part 1? Start with ${topic.folder}/reference/monster-village/NEW-SHORT.md (frames and transfer card).`);
@@ -219,10 +217,10 @@ if (topic) {
   if (topic.camera?.continuous) {
     console.log(`  3. STOPS: one for each script line, flown to (${topic.folder}/SHOTS.md), from the pack (${topic.pack ?? topic.folder}).`);
   } else {
-    console.log(`  3. SHOTS: one per script line (${topic.folder}/SHOTS.md), from the pack (${topic.pack ?? topic.folder}).`);
+    console.log(`  3. SHOTS: anchor cuts to cues; let the action decide when a new angle earns its place (${topic.folder}/SHOTS.md), from the pack (${topic.pack ?? topic.folder}).`);
   }
   if (["in-this-town", "server-lore", "explainer"].includes(topic.id)) {
-    console.log("     Keep pictureCheck: true. Key every story-critical subject; see docs/PICTURE-GATE.md.");
+    console.log("     Keep pictureCheck: true. Use shot-local seconds for action, retain textured voxels, and get the opening preview approved before full render. See docs/PICTURE-GATE.md.");
   }
   console.log(`     Rehearse without rendering: npm run rehearse -- ${slug} (docs/DIRECTING.md).`);
   if (topic.sound?.required) {

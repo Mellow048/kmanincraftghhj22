@@ -113,6 +113,19 @@ export const sceneryDay = defineFilm({
   scenes: [SCENE],
 });
 
+// Matched A/B with scenery-day: same geometry, focal lengths, timing and light.
+export const sceneryClassicDay = defineFilm({
+  id: "scenery-classic-day",
+  title: "Scenery — Classic Voxel Noon",
+  fps: 30,
+  width: 1080,
+  height: 1920,
+  look: "overworld-day",
+  post: { artStyle: "classic-voxel" },
+  World,
+  scenes: [SCENE],
+});
+
 export const scenerySunset = defineFilm({
   id: "scenery-sunset",
   title: "Scenery — Sunset",
@@ -139,4 +152,4 @@ export const sceneryNight = defineFilm({
   scenes: [SCENE],
 });
 
-export const SCENERY = [sceneryDay, scenerySunset, sceneryNight, ...BRANDING];
+export const SCENERY = [sceneryDay, sceneryClassicDay, scenerySunset, sceneryNight, ...BRANDING];

@@ -313,6 +313,9 @@ export type ShaderSettings = {
 };
 
 export type PostSettings = {
+  /** Classic palette-lit voxels: flat look background and authored block clouds, not the painted sky.
+   *  Camera effects remain opt-in via shaders or an explicit shot grade. */
+  artStyle?: "classic-voxel";
   /** Tone-mapping exposure. 1.0 is neutral. */
   exposure?: number;
   /** Multiplier on every 3D glow card in the film. This is our fake bloom. */
@@ -322,6 +325,8 @@ export type PostSettings = {
 };
 
 export type FilmConfig = {
+  /** Full cloud renders require an explicitly approved, same-commit opening preview. */
+  openingReview?: true;
   /** Remotion composition id, kebab-case. Also the output filename. */
   id: string;
   /**

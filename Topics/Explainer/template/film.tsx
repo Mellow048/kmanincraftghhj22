@@ -20,8 +20,10 @@ export const film = defineFilm({
   title: "__TITLE__",
   topic: "__TOPIC__",
   pictureCheck: true,
+  openingReview: true,
   look: "overworld-day",
-  post: { shaders: true },
+  // Keep voxel textures, face pixels and practical light in charge of the look.
+  post: { artStyle: "classic-voxel" },
   // Sound, in two steps:
   //   voice recorded (scripts/narration.py build __ID__): audio: { src: "audio/__ID__/narration.mp3" },
   //   sound mix built (scripts/sound.py build __ID__):    audio: { src: "audio/__ID__/mix.mp3" },

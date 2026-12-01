@@ -10,6 +10,7 @@ import { Euler, PerspectiveCamera, Vector3 } from 'three';
 import { createElement } from 'react';
 import { directionReport } from '../scripts/direction-report.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
+import { assertOpeningProof } from '../scripts/require-opening-review.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
@@ -23,8 +24,36 @@ try {
 } finally {
   fs.rmSync(bundleFile, { force: true });
 }
-const { beatFrames, captionBeat, captionPixel, blockedRoute, groundedHip, gaitPose, PX, walkSegment, shotEase, easings, sampleCameraPose } = mod;
+const { actionProgress, beatFrames, captionBeat, captionPixel, blockedRoute, groundedHip, gaitPose, PX, walkSegment, shotEase, easings, sampleCameraPose } = mod;
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} != ${b}`);
+
+test('physical action and walking speed do not depend on the length of a narration cue', () => {
+  near(actionProgress(.45, .5, .2), 0);
+  near(actionProgress(.6, .5, .2), .5);
+  near(actionProgress(.7, .5, .2), 1);
+  near(actionProgress(3, .5, .2), 1);
+  assert.throws(() => actionProgress(1, 0, 0), /positive action duration/);
+  const route = blockedRoute('cross', [[0,0,0],[0,0,1],[2,0,1]], [], {radius:.2,height:1.4});
+  const sample = route.atSpeed(.8, .3, 2);
+  near(sample.animDistance, 1);
+  assert.equal(sample.walking, true);
+  assert.deepEqual(sample.position, [0,0,1]);
+  assert.deepEqual(route.atSpeed(2, .3, 2).position, [2,0,1]);
+  assert.equal(route.atSpeed(2, .3, 2).walking, false);
+  assert.throws(() => route.atSpeed(1, 0, -2), /positive speed/);
+});
+
+test('cloud opening proof must match revision, branch, film and a successful preview workflow', () => {
+  const expected = {sha:'current',branch:'work',composition:'film'};
+  const run = {event:'workflow_dispatch',path:'.github/workflows/render-preview.yml',conclusion:'success',head_sha:'current',head_branch:'work'};
+  const artifacts = [{name:'opening-proof-film',size_in_bytes:123,expired:false}];
+  assert.doesNotThrow(() => assertOpeningProof(run, artifacts, expected));
+  for (const change of [{head_sha:'old'},{head_branch:'other'},{path:'.github/workflows/render.yml'},{conclusion:'failure'}]) {
+    assert.throws(() => assertOpeningProof({...run,...change}, artifacts, expected), /Opening review/);
+  }
+  assert.throws(() => assertOpeningProof(run, artifacts, {...expected,composition:'other'}), /Opening proof/);
+  assert.throws(() => assertOpeningProof(run, [{...artifacts[0],expired:true}], expected), /Opening proof/);
+});
 
 test('caption attack on the nearest output frame, release into silence, random-access sampling', () => {
   const words = [{ w: 'Wait.', s: .179, e: .42 }, { w: 'Now!', s: 1, e: 1.2 }];
@@ -101,9 +130,11 @@ test('an impressive recipe name or a time prop is not a camera move or proof of 
     assert.equal(r.changing, 1); assert.deepEqual(r.review, []); assert.deepEqual(r.errors, []);
   }
   const modern = { fps: 30, captions: { motion: 'on-beat' }, scenes: [{ duration: 1, shots: [shot], sampleStage: onlyClock }] };
-  assert.match(directionReport(modern).unfinished.join(), /camera resolves to a hold/);
+  assert.match(directionReport(modern).review.join(), /camera resolves to a hold/);
+  assert.doesNotMatch(directionReport(modern).unfinished.join(), /camera resolves to a hold/);
   const microSlide = { fps: 30, captions: { motion: 'on-beat' }, scenes: [{ duration: 1, shots: [{ ...shot, to: [0, 1, 2.85] }], sampleStage: (i, t) => createElement(Rig, { position: [t, 0, 0] }) }] };
-  assert.match(directionReport(microSlide).unfinished.join(), /barely moves/);
+  assert.match(directionReport(microSlide).review.join(), /barely moves/);
+  assert.doesNotMatch(directionReport(microSlide).unfinished.join(), /barely moves/);
   const distantHook = { fps: 30, captions: { motion: 'on-beat' }, scenes: [{ duration: 1, shots: [{ ...shot, from: [0, 2, 22], to: [0, 2, 14] }], sampleStage: (i, t) => createElement(Rig, { position: [t, 0, 0] }) }] };
   assert.match(directionReport(distantHook).unfinished.join(), /opening hook camera starts/);
   const twoFrozen = {
@@ -141,6 +172,7 @@ test('delivery distinguishes a measured clock/mix from partial timing, stale cap
   assert.match(report({ scenes: [] }).unfinished.join(), /whole voice/);
   assert.match(report({ audio: { src: timing.audio } }).unfinished.join(), /mix.mp3/);
   assert.match(report({ post: { shaders: { enabled: false } } }).unfinished.join(), /shader chain is off/);
+  assert.deepEqual(report({ post: { artStyle: 'classic-voxel' } }).unfinished, []);
   assert.match(report({ captions: { words: [{ ...words[0], s: .2 }] } }).errors.join(), /displayed captions/);
   assert.match(report({}, { words: [{ ...words[0], e: -.2 }] }).errors.join(), /invalid or overlapping/);
 });
@@ -174,7 +206,13 @@ test('every narrated starter scaffolds with its own identity; drafts rehearse bu
       run(process.execPath, ['scripts/new-video.mjs', id, '--topic', topic], tmp);
       const film = await loadFilm(tmp, id);
       assert.equal(film.topic, topic); assert.equal(film.cut, ['stories', 'in-this-town'].includes(topic) ? 'short' : undefined);
-      assert.equal(film.captions.motion, 'on-beat'); assert.equal(film.post.shaders, true);
+      assert.equal(film.captions.motion, 'on-beat');
+      if (['in-this-town', 'recreation', 'server-lore', 'explainer'].includes(topic)) {
+        assert.equal(film.post.artStyle, 'classic-voxel');
+        assert.equal(film.post.shaders, undefined);
+        assert.equal(film.openingReview, true);
+        assert.ok(film.scenes.every(scene => scene.shots.every(shot => !shot.grade)), 'no default per-shot grade overrides');
+      } else assert.equal(film.post.shaders, true);
       const file = path.join(tmp, 'src/videos', id, 'timing.json'), timing = JSON.parse(fs.readFileSync(file));
       assert.equal(timing.wordTiming, 'estimated');
       assert.deepEqual(directionReport(film, timing, { film: { captions: true } }, undefined, { sampleCameraPose }).errors, [], id);

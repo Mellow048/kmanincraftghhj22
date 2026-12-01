@@ -1,6 +1,8 @@
 # AGENTS.md — The Director's Contract
 
-**Directing new InThisTown, ServerLore or Explainer films?** Use the [picture gate](docs/PICTURE-GATE.md) before rendering. It checks the authored lens and required 9:16 subjects on every output frame. The [framework audit](docs/FRAMEWORK-AUDIT.md) documents what the three breakout references do and what the checks can actually prove.
+**Directing new InThisTown, ServerLore or Explainer films?** Use the [picture gate](docs/PICTURE-GATE.md) before rendering. Keep the classic voxel look by default, time action separately from narration, and get the opening clip approved before a full cloud render. It checks the authored lens and required 9:16 subjects on every output frame. The [framework audit](docs/FRAMEWORK-AUDIT.md) documents what the three breakout references do and what the checks can actually prove.
+
+**Pitching a new InThisTown, ServerLore, or Explainer short?** Follow the [pitch rules](docs/PITCH-RULES.md) before scripting: borrow what a reference beat does, not its plot, and prove the opening before building the full film.
 
 ## 0. Before everything: read [`MASTERPROMPT-01.md`](MASTERPROMPT-01.md)
 
@@ -32,7 +34,7 @@ code.** A film built to the wrong rules cannot be fixed afterwards. It is thrown
 |---|---|---|---|
 | says "In This Town"; or tells a story that begins "In this town, …"; or asks for a film "like Same Face", "like the monster egg" or "like the treehouse video" | The topic **In This Town** | [`Topics/InThisTown/README.md`](Topics/InThisTown/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "In This Town, …" --topic in-this-town` |
 | asks for wholesome SMP / server lore ("The player who...", "My dad kept watching..."): | The topic **Server Lore** | [`Topics/ServerLore/README.md`](Topics/ServerLore/README.md) (ZERO scoreboards!) | `npm run new -- "The Player Who …" --topic server-lore` |
-| asks to explain one thing: "Explain …", "What is …", "Why does …", "How does … work", a money lesson, inflation; or asks a "What if …" that is answered with facts | The topic **Explainer** | [`Topics/Explainer/README.md`](Topics/Explainer/README.md): a continuous camera flight | `npm run new -- "Why Bread Costs More" --topic explainer` |
+| asks to explain one thing: "Explain …", "What is …", "Why does …", "How does … work", a money lesson, inflation; or asks a "What if …" that is answered with facts | The topic **Explainer** | [`Topics/Explainer/README.md`](Topics/Explainer/README.md): authored cuts and a visual loop | `npm run new -- "Why Bread Costs More" --topic explainer` |
 | asks for a first-person story, any world, without the town or power premise | **Stories** | [`Topics/Stories/README.md`](Topics/Stories/README.md) | `npm run new -- "…" --topic stories` |
 | asks for a mundane rule taken literally, told flat, with escalating costs | **Deadpan** | [`Topics/Deadpan/README.md`](Topics/Deadpan/README.md) | `npm run new -- "…" --topic deadpan` |
 | says "What if you could …"; or tells the story of a kid who gets a power | The topic **What If** | [`Topics/WhatIf/README.md`](Topics/WhatIf/README.md) and what it lists. From this file, only sections 9–11 | `npm run new -- "What If You Could …" --topic what-if` |
@@ -47,8 +49,7 @@ short version is the topic's own `cut: "short"`: one to two minutes.
 
 **For a narrated film, follow the [directing pass](docs/DIRECTING.md) before calling it ready.** Pick the
 approved reference for the problem at hand, rehearse the word clock and blocking, then review the actual
-picture and sound. The current topic folders/`topic.json` decide routing: the factual flying camera is
-`explainer`; `stories`, `in-this-town`, `what-if` and `deadpan` use story cuts.
+picture and sound. The current topic folders/`topic.json` decide routing. New `explainer` films use authored cuts and a Frame-0 loop; keep continuous flight only where an archived film uses it.
 
 What a topic gives a film, that the base does not:
 
