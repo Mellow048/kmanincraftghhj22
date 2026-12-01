@@ -1,10 +1,8 @@
-# The reference folder: what a good film of this topic is
+# In This Town reference catalog
 
-Open this before you write a film of this topic. The folders in the first table are films of ours that the owner
-approved, each with its **source code** and its **mp4**. **For a fight or a chase, open
-[`robot-at-18/`](robot-at-18/README.md) first. For how fast to tell a story and how to state the reason for the
-town's rule, open [`iron-golem/`](iron-golem/README.md).** Two are attempts he rejected. One is the video the format
-came from.
+Use this index to choose an owner-approved production reference that fits the technique or situation you are working on. The folders below link to source snapshots, videos, contact sheets, shot logs, and notes; you do not need to read every entry for every task. **For a fight or chase,** [`robot-at-18/`](robot-at-18/README.md) is the relevant craft study. **For pacing and stating a town rule,** [`iron-golem/`](iron-golem/README.md) records the owner's feedback and the approved version. Two entries are rejected attempts; one is the video the format came from.
+
+For the separate question of what the three 20k-hit videos have in common, use the evidence-based route in [`AGENTS.md`](../../../AGENTS.md#evidence-based-route-for-the-three-20k-hit-references) and [`20k-hits/README.md`](../../../20k-hits/README.md). This catalog is for choosing a production example, not for explaining view outcomes.
 
 The owner, 2026-11-13, when he asked for the films to be kept here:
 
@@ -29,7 +27,7 @@ And 2026-11-15, of the cats and dogs film:
 
 | Folder | Film | Size | The owner said | Open it for |
 |---|---|---|---|---|
-| [`same-face/`](same-face/README.md) | *In This Town, Everyone Had the Same Face Except Me* | Short cut. 1:45, 14 beats, 57 shots, 441 words. Day. Full sound | "everything is perfect top to bottom"; "yes its good put it as the topic's reference" | **Everything. This is the topic's reference film** (`reference` in `topic.json`). Start here |
+| [`same-face/`](same-face/README.md) | *In This Town, Everyone Had the Same Face Except Me* | Short cut. 1:45, 14 beats, 57 shots, 441 words. Day. Full sound | "everything is perfect top to bottom"; "yes its good put it as the topic's reference" | Baseline reference when its craft is relevant: staging, pack use, zones, or sound. Not a required plot, pacing, or look template |
 | [`nobody-looked-at-the-moon/`](nobody-looked-at-the-moon/README.md) | *In This Town, Nobody Looked at the Moon* | Short cut. 1:52, 14 beats, 63 shots, 471 words. Night. Full sound | "every single one u made is good" | A film at **night**. How a rejected 20-second idea became a real film. The densest sound sheet (127 effects a minute) and what had to be cut from it to keep the words clear |
 | [`monster-egg/`](monster-egg/README.md) | *In This Town: The Monster Egg* | Full film. 2:57, 18 beats, 93 shots, 746 words. Day, night and a lava lake | "every single one u made is good" | The **long cut**: all 18 beats of `SCRIPT.md`, and three places in one world. **It has a voice and no other sound.** Do not copy that |
 | [`superpower-at-18/`](superpower-at-18/README.md) | *In This Town, Everyone Got a Superpower at 18* (part one) | Full film. 2:48, 18 beats, 90 shots, 710 words. Full sound | "wow i love it, i love how u made the short" | The long cut **with** sound. A story the owner outlined himself, and the ending he threw out first |
@@ -43,7 +41,7 @@ And 2026-11-15, of the cats and dogs film:
 | [`robot-at-18/`](robot-at-18/README.md) | *In This Town, Everyone Gets a Robot at 18* | Full film. 2:54, 86 shots, 697 words (trimmed from 3:25 to be a Short). Sunset forest and sky. Full sound | "now thats MUCH better! 8.8/10 fight scene great job lad" | **A fight.** Sword against a kid in a suit, on the ground and in the air: posed bodies, hit-freezes, cuts inside a line, flying poses. Two rejected fights and what was wrong with each. A sheet of the whole fight at five frames a second |
 | [`pumpkin-heads/`](pumpkin-heads/README.md) | *In This Town, Everyone Wore a Pumpkin on Their Head* | Short cut. 1:56, 14 beats, 58 shots, 490 words. Day and night. Full sound | He approved the script and asked for another ending | A second **short cut** with sound; a teller whose face is a carved pumpkin; an ending that is a picture and not a punchline |
 | [`we-are-all-cats/`](we-are-all-cats/README.md) | *In This Town, We Are All Cats* | Short cut. 1:23, 6 beats, 42 shots, 342 words. Day and one night. Full sound | "this is actually really funny, i love this" (2026-11-15, the first render) | **A whole story in one film** (no part two: he asked for that), and **comedy**: a fight where nobody touches anybody, jokes that are pictures. The owner's own outline. Where the pack's **cats and dogs** come from (`../catsdogs.tsx`). Two crowds from one component; one prop carried from the first beat to the last |
-| [`everyone-runs-away-from-me/`](everyone-runs-away-from-me/README.md) | *In This Town, Everyone Runs Away From Me* | Short cut. 1:40, 6 beats, 50 shots, 402 words. Day and one night. Full sound | "really cute short, i like it" (2026-11-16, the first render) | **The Monster Village recipe in 100 seconds**: one cat in a town of creepers; a famous mob as family, players as the danger, **Minecraft facts as the jokes and the plot**. **How to stage for a tall frame** (shoot along a long thing, not across it). Where the pack's **creeper town** comes from (`../creepertown.tsx`) |
+| [`everyone-runs-away-from-me/`](everyone-runs-away-from-me/README.md) | *In This Town, Everyone Runs Away From Me* | Short cut. 1:40, 6 beats, 50 shots, 402 words. Day and one night. Full sound | "really cute short, i like it" (2026-11-16, the first render) | **A historical application of Monster Village craft**: one cat in a town of creepers. The family and player-danger plot is specific to this film; do not reuse it as a template. Use the Part 1 transfer card to borrow a beat's job while changing the story. **How to stage for a tall frame** (shoot along a long thing, not across it). Where the pack's **creeper town** comes from (`../creepertown.tsx`) |
 | [`never-seen-my-mums-face/`](never-seen-my-mums-face/README.md) | *In This Town, I Have Never Seen My Mum's Face* | Short cut. 1:46, 6 beats, 52 shots, 413 words. Day and one night. Full sound | "another banger idea" (the script); then "i like it but it was kinda similar to the creeper one … it might get me in trouble of reused content" (2026-11-16, the first render) | **Script first, done right**; **a reveal that is a picture, with silence**; seven plants that pay off. A kid raised by endermen. Where the pack's **enderman town** comes from (`../endertown.tsx`). **And a warning: it is the creeper film's outline with another mob, and he saw it.** Its page has the two films side by side and the test to run before the next pitch |
 | [`nobody-wears-gold/`](nobody-wears-gold/README.md) | *In This Town, Nobody Wears Gold* | Short cut. 1:43, 46 shots, 420 words, 245 WPM. Day, dusk, night. Full sound | "Love your work, Please put them into the reference with their source code and mp4, i actually liked this alot. this is the first agent that made awesome shorts." (2026-11-27, v8) | **Remaster v8 benchmark.** True Piglin gold-barter mechanic as twist & payoff; protagonist self-discovery (`4.clue`, `4.sniff`) + explicit villain iron-monopoly motive (`MayorVance` in custom top hat & white mustache); real 3D gold armor boots (`boots="gold"`); zero-Z-fighting 3-zone staging (`village`, `vault`, `pines`), wider 9:16 framing, and 0-buried-SFX mix |
 | [`nobody-hits-the-slimes/`](nobody-hits-the-slimes/README.md) | *In This Town, Nobody Hits the Slimes* | Short cut. 1:46, 87 cuts (46 cues), 431 words, 244 WPM. Day, continuous sunset climax, dawn. Full sound | "okay i like this, Please put them in main branch as reference for those 3 topics" (2026-11-29, v9 polish `render-475`) | **Remaster v9 benchmark.** Real Minecraft slime-splitting & tiny-slime `0`-damage mechanic; 3D `MinecraftHeartBar` (`10/10` hearts), layered voxel `MinecraftFire` + `SpreadingHouseFires`, unified `bodyPitch` `kneelPose`, continuous `overworld-sunset` climax lighting, macro wooden-sword clue insert, and 12.4 dB BGM with 0 buried SFX |
@@ -93,18 +91,13 @@ imports it, so its `import` lines point at folders that are not beside it. **The
 `src/videos/<film id>/`.** An approved film does not change, so the two are the same; if they ever differ, the one
 in `src/videos/` is the film.
 
-## How to use them
+## How to use a selected reference
 
-1. **Read the contact sheet, then the shot log, then `source/narration.md`.** That is the whole film in ten minutes.
-2. **Open one beat in `source/`** next to its row in the shot log, and see how a line of script became a camera
-   move, a `note` and a `stage`. Then open `source/kit.tsx` to see how little a film builds for itself: its teller,
-   its map of places, and what no other film could use. Everything else comes from the pack.
-3. **Build like them.** The same order of work, the same kind of shot, the same density of cuts and sounds. When a
-   number of yours is far from theirs, look at why.
-4. **Never retell them.** No premise, sentence, joke or twist of a finished film goes into a new one. A new film
-   borrows the shape and nothing else.
-5. **They do not change.** If you touch the engine or the pack, prove with `scripts/compare-stills.py` that the
-   stills of every finished film are the same as before ([`../PACK.md`](../PACK.md), "Adding to the pack").
+1. **For the one film relevant to your craft question,** read its contact sheet, then shot log, then `source/narration.md`. This gives a quick view of its pictures, timing, words, and choices.
+2. **Open one beat in `source/`** beside its shot-log entry to study how that line became a camera move, note, and stage. Then inspect `source/kit.tsx` if you need to understand the film-specific kit; shared assets come from the pack.
+3. **Transfer the craft job, not the numbers or story.** A shot can introduce a place, reveal a clue, or show a consequence. Match pacing, staging, and sound to the new premise and current topic requirements; do not copy a reference's plot or treat its measured values as a view target.
+4. **Never retell a finished film.** No premise, sentence, joke, or twist should be carried over as a new idea. Check the existing outlines and compare the story engine, not only the character skin.
+5. **Approved films do not change.** If you touch the engine or pack, prove with `scripts/compare-stills.py` that the stills of every finished film remain the same ([`../PACK.md`](../PACK.md), "Adding to the pack").
 
 ## Where the format came from
 

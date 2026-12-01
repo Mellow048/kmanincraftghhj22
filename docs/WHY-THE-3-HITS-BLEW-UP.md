@@ -1,69 +1,49 @@
-# Why Those 3 Videos Hit 20k+ Views (While the Rest Got 1.5k–2k)
+# What the three 20k-view videos share — and what they do not prove
 
-This is a directional study of the three 20k+ winners in [`20k-hits/`](../20k-hits/README.md), not a causal account of their views or of YouTube recommendations. The [framework audit](FRAMEWORK-AUDIT.md) remeasured the files, including Part 2, and distinguishes opening detail from actual frame difference. Treat observations here as hypotheses to test.
+This is a descriptive comparison of the three selected films in [`20k-hits/`](../20k-hits/README.md), not a causal account of views or YouTube recommendations. [`docs/FRAMEWORK-AUDIT.md`](FRAMEWORK-AUDIT.md) remeasures the rendered files and explains what those metrics can establish. Treat the creative interpretations below as hypotheses, not findings about why a platform distributed a video.
 
----
+## Measured properties of the delivered exports
 
-## 1. The Hard Numbers (`scripts/film-metrics.py`)
+| Film | Outcome label | Runtime | Detected cuts / median shot / longest sampled still | Start / mid / end luma | Dark frames | Flat frames | Opening detail | Caption coverage |
+|---|---|---:|---|---|---:|---:|---:|---:|
+| **Monster Village Part 1** (`in-this-town-monster-village`) | Reported 20k+ | 175.0s | 67 (`0.38/s`) / **2.55s** / 0.5s | **101.0 / 68.7 / 72.7** | 0.2% | 0.0% | 66.5 | 100.0% |
+| **Creeper Parents** (`in-this-town-everyone-runs-away-from-me`) | Reported 20k+ | 100.4s | 48 (`0.48/s`) / **2.03s** / 0.3s | **152.5 / 102.0 / 118.9** | 0.0% | 0.0% | 44.4 | 100.0% |
+| **Enderman Parents** (`in-this-town-i-have-never-seen-my-mums-face`) | Reported 20k+ | 105.6s | 50 (`0.47/s`) / **2.03s** / 0.7s | **121.6 / 93.0 / 86.8** | 2.4% | 0.0% | 67.7 | 99.9% |
 
-| Film | Outcome | Runtime | Cuts / Median Shot / Max Still | Start / Mid / End Lum | Dark % | Flat % | Opening Detail | Captions |
-|---|---|---|---|---|---|---|---|---|
-| **Monster Village Part 1** (`in-this-town-monster-village`) | **20k+ views** | 175.0s | 67 (`0.38/s`) / **2.55s** / 0.5s | **101.0 / 68.7 / 72.7** | **0.2%** | 0.0% | **66.5** | 100.0% |
-| **Creeper Parents** (`in-this-town-everyone-runs-away-from-me`) | **20k+ views** | 100.4s | 48 (`0.48/s`) / **2.03s** / 0.3s | **152.5 / 102.0 / 118.9** | **0.0%** | 0.0% | **44.4** | 100.0% |
-| **Enderman Parents** (`in-this-town-i-have-never-seen-my-mums-face`) | **20k+ views** | 105.6s | 50 (`0.47/s`) / **2.03s** / 0.7s | **121.6 / 93.0 / 86.8** | **2.4%** | 0.0% | **67.7** | 99.9% |
+These are measurements of video files, not viewer behavior. `Opening detail` is not the same as motion, clarity, swipe-through, or retention. The exact outcome and upload-age context are not a matched analytics experiment.
 
----
+## Descriptive observations and hypotheses to test
 
-## 2. The Five Real Reasons Those 3 Blew Up
+### 1. Each opening gives the viewer something specific to read
 
-### Reason 1: Bright Daylight Frame-1 Iconic Mob Contrast (Thumb-Stop Psychology)
-On YouTube Shorts, a cold feed viewer decides in **0.5 to 1.2 seconds** whether to swipe away.
-Look at the starting brightness (`lum`) of all three 20k+ winners:
-- **Creeper Parents:** `152.5` (neon creeper green + grass + blue sky on Frame 1)
-- **Enderman Parents:** `121.6` (towering black/purple Enderman in a sunlit home on Frame 1)
-- **Monster Village Part 1:** `101.0` (sunlit cobblestone village + Zombie & Skeleton neighbours on Frame 1)
+The first images put a child or recognizable mob in an unusual relationship: a human child among friendly hostile mobs; a child with Creeper parents; a small child beside a towering Enderman. The measured opening luma values are 101.0, 152.5, and 121.6. This supports the narrow observation that these exports open with bright, legible subjects. It does **not** establish `lum >= 95` as a threshold, prove that brightness caused the outcomes, or justify forcing daylight into every story. Test clarity and contrast in the actual phone crop; follow the topic's picture gate rather than a supposed view formula.
 
-Compare that with underperformers we inspected:
-- **`in-this-town-monster-village-part-2`**: opens in `look: "overworld-night"` inside a dim underground pig-farm shelter without `post: { shaders: true }`. Its measured opening luma is 78.1; check whether the subject reads clearly before blaming motion.
-- **`in-this-town-same-face`**: opens in daylight, *but* every character is a brown Villager skin with minor face edits (`same-face`), which looks plain compared to instantly recognizable **Creepers, Endermen, Zombies, and Skeletons** doing weird human things.
+### 2. Vanilla Minecraft behavior supplies legible story material
 
-> **Visual rule:** Frame 1 (0.0s–1.5s) MUST be **bright (`lum >= 95`)**, show an **instantly recognizable Minecraft mob or visual contradiction**, and contain **readable opening action**. `hook` in this table is opening detail, not a motion threshold.
+The films use recognizable rules and interactions—hostile mobs in daylight, Creeper behavior, Enderman eye contact and pumpkins, and the player's familiar role in the world. A useful creative hypothesis is that a viewer who recognizes a rule can understand a visual beat with less explanation. The sample does not show that every pitch needs a mob, a known mechanic, or the same kind of joke.
 
----
+### 3. The payoffs reframe earlier details, but the three stories are not one template
 
-### Reason 2: 100% Real Minecraft Game Mechanics Drive Both Comedy AND Plot
-Notice what all three winners share: **zero invented magic rules that take 30 seconds to explain.** Every gag and every danger is something a 9-year-old already knows from playing Minecraft:
-- **Monster Village Part 1:** Skeletons and Zombies burn in daylight -> they huddle under awnings, share baked potatoes, and fear Players hunting them for XP.
-- **Creeper Parents:** Creepers have no arms, flash & hiss when stressed, fear cats, and drop gunpowder -> daily family life becomes physical comedy until Players raid for gunpowder.
-- **Enderman Parents:** Endermen scream on eye contact, teleport away from danger, carry random blocks home, wear/fear carved pumpkins, and hate water -> every family habit makes total Minecraft sense while looking bizarre to outsiders.
+*Monster Village Part 1* uses multiple clues, mistaken assumptions, and a developing relationship with Mo. *Creeper Parents* and *Enderman Parents* use awkward family behavior that gains a more loving meaning. The latter two also share a notably similar outline; the owner explicitly raised that similarity. A viewer may value callbacks and emotional re-interpretation, but these films do not prove that one emotional arc is required or that repeating it helps views. Vary the story engine, setting, obstacle, and resolution.
 
-When an underperforming Short invents an abstract town rule (*"nobody looks at clocks"*, *"everyone whispers on Tuesdays"*), the viewer's brain has to work for 15 seconds just to understand the premise. Iconic Minecraft lore gives you **instant comprehension in 1 second**.
+### 4. The player's role is part of the Minecraft point of view
 
----
+The familiar player can be a threat in the Creeper and Enderman stories; Monster Village includes a more complicated reveal around Mo and a later danger. Recasting a familiar game role is one possible source of surprise. Do not assume every story needs players as villains, a raid, or combat.
 
-### Reason 3: The "Cold Misread -> Protective Family Love" Emotional Curve
-Compare a winner like **Creeper Parents** or **Enderman Parents** against an adult/villager conflict story like *A Stranger Moved Into My House* (or cold horror/thriller shorts):
-- **In the 20k+ hits**, the narrator is a **kid** trying to understand why their monster family is weird, strict, or scary: *"Why can't Mum hug me? Why do I never get to see Mum's face? Why do neighbours lock the doors when humans walk near?"*
-- Halfway through, the weird rule turns out to be **fierce protective love**. The monster parents aren't distant because they don't care — they hold back, wear pumpkins, or fight Players **so the kid stays safe**.
-- Viewers stay to the final second because they want **emotional payoff & validation**, not just a jump scare or a prank.
+### 5. The films open as individual stories
 
----
+Each introduces its premise without requiring a viewer to know the previous episode. That is a useful craft choice for a standalone pitch. It does not measure whether the platform showed the films to new viewers or whether standalone structure caused more views.
 
-### Reason 4: Role Reversal — Normal Minecraft Players Are the Villains
-In vanilla Minecraft, Players are heroes who farm mobs cleanly for loot (XP, bones, gunpowder, ender pearls).
-In **all three 20k+ hits**, normal armed Minecraft Players show up at night looking completely standard — **and act like terrifying raiders**. Because we spent the first 45 seconds falling in love with the monster parent/village, seeing a regular Steve/Alex with a diamond sword gives an instant moral flip that keeps comments buzzing (*"wait WE are the villains?!"*).
+### 6. The cut measurements do not support a single “viral” pace
 
----
+The three median detected shot durations are **2.03s, 2.03s, and 2.55s**. Their runtimes range from 100.4s to 175.0s. These observations differ from older `1.4s–1.8s` playbook targets and show that those targets are not a description of every archived hit. Neither set of numbers is a causal retention rule. Cut on a readable action, a new piece of information, or a reaction; use the topic lint as a production constraint, not as evidence of likely views.
 
-### Reason 5: Self-Contained Standalone Hook (Zero "Sequel Tax")
-- *Monster Village Part 1*, *Creeper Parents*, and *Enderman Parents* all work **100% standalone** for a stranger who has never seen the channel.
-- A sequel that assumes prior knowledge gives cold viewers less context. The sample does not tell us how YouTube distributed it. Even if a story connects to an earlier town, **Frame 1–10s must hook cold viewers on its own premise**.
+## A separate, owner-reported reference: *I Was Told to Sit*
 
----
+The owner reports that the completed dog story received **5k–6k views**. The repository contains its original pitch in [`Topics/InThisTown/outlines/ideas-2026-11-16.md`](../Topics/InThisTown/outlines/ideas-2026-11-16.md) and its production/review records under [`src/videos/in-this-town-i-was-told-to-sit/`](../src/videos/in-this-town-i-was-told-to-sit/), but no view-count analytics record was found in this checkout. Keep the count attributed to the owner; do not present it as a verified repository measurement or add it to the three-hit sample.
 
-## 3. Avoid the "Duplicate Formula" Trap (Critical Owner Note)
+The dog pitch is useful to inspect for a different kind of story construction: a simple command, time made visible through repeated details, and a payoff that changes how the waiting is understood. Those are possible craft observations, not an explanation of the reported views. Do not repeat the dog, the “sit” command, or the absent-owner/return plot.
 
-Look carefully at [`Topics/InThisTown/reference/never-seen-my-mums-face/README.md`](../Topics/InThisTown/reference/never-seen-my-mums-face/README.md):
-Even though **Enderman Parents** passed 20k views, its **6-scene skeleton closely mirrored Creeper Parents** (`parent mob habit` -> `weird dinner/gift rule` -> `kid bullied` -> `player raiders at night` -> `parent sacrifices`). Repeating the same six beats reduces the story’s novelty; we have no evidence of a platform penalty in this sample.
+## What to take forward
 
-Keep the **5 winning pillars** above, and **vary the plot spine, obstacle, setting, and climax every single time** using [`docs/VIRAL-SHORTS-BLUEPRINT.md`](VIRAL-SHORTS-BLUEPRINT.md).
+Use the archive to study how a picture, a Minecraft action, a planted clue, or an emotional beat is made legible. Keep a short note separating (1) what is directly present in the export, (2) what the owner reported, and (3) what you are hypothesizing. To assess performance, compare analytics at similar upload ages and change one major creative variable at a time. These three selected outcomes—and the separate owner report for the dog film—are references, not controlled proof or a guarantee of future views.

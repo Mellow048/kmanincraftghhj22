@@ -1,42 +1,23 @@
 # Hit #01: Monster Village Part 1 (`in-this-town-monster-village`)
 
-- **Length:** `175.0s` (2:55 — just inside the strict 178s Shorts ceiling)
-- **Metrics (`scripts/film-metrics.py`):**
-  - Resolution & pacing: `1080x1920`, **67 cuts** (`0.38/s`), median shot **2.55s**, longest shot **6.4s**, longest still **0.5s**
-  - Visual readability: **0.0% flat frames**, **0.2% dark frames**, **100.0% caption coverage**
-  - Brightness arc (`lum` start / mid / end): **101.0 -> 68.7 -> 72.7** (bright cobblestone morning -> darker siege storm -> warm lantern hideout)
-  - Opening 3s visual activity (`hook`): **66.5**
-- **Preserved files in this folder:**
-  - Source code: [`source/`](source/) (`film.tsx`, `kit.tsx`, `world.tsx`, `scene1.tsx`–`scene10.tsx`, `narration.md`, `timing.json`, `sound.json`, `sound.lock.json`)
-  - Visual sheets: [`contact-sheet-every-5-seconds.jpg`](contact-sheet-every-5-seconds.jpg), [`reading-frames.jpg`](reading-frames.jpg)
-  - Shot breakdown: [`shot-log.md`](shot-log.md)
-  - Video: [`video.mp4`](video.mp4)
+**Scope note:** The archive labels this film as a 20k+ view hit. The notes below describe the delivered edit and offer craft hypotheses; they do not establish why it received those views.
 
----
+- **Length:** `175.0s` (2:55)
+- **Measured export properties (`scripts/film-metrics.py`):** `1080x1920`; 67 detected cuts (`0.38/s`); median shot **2.55s**; longest detected shot **6.4s**; longest sampled still **0.5s**; 0.0% flat frames; 0.2% dark frames; 100.0% caption coverage; start/mid/end luma **101.0 / 68.7 / 72.7**; opening detail **66.5**.
+- **Preserved files:** [`source/`](source/) (film, kit, world, scenes, narration, timing and sound sheets); [`contact-sheet-every-5-seconds.jpg`](contact-sheet-every-5-seconds.jpg); [`reading-frames.jpg`](reading-frames.jpg); [`shot-log.md`](shot-log.md); [delivered MP4](../../Topics/InThisTown/reference/monster-village/in-this-town-monster-village.mp4).
 
-## Why This Video Hit 20k+ Views
+## What is visible in the film and source
 
-### 1. Frame-1 Contrast + Immediate Recognizability
-Open [`reading-frames.jpg`](reading-frames.jpg) or [`contact-sheet-every-5-seconds.jpg`](contact-sheet-every-5-seconds.jpg). On the very first frame, the viewer sees **sunlit cobblestone**, crisp blocky shaders (`post: { shaders: true }` enabled in [`source/film.tsx`](source/film.tsx)), a **small human kid** next to **iconic Minecraft hostile mobs (Zombie, Skeleton)** who are smiling and living peacefully as neighbours in broad daylight. Zero logo, zero black fade, zero throat-clearing.
+- The opening places a human child among familiar hostile mobs that behave like friendly neighbours, in daylight. The premise can be read from the character contrast before the story explains the town.
+- Day, dusk/storm, and lantern-lit shelter accompany different story situations; the lighting progression is present in the export, but its effect on views is not measured here.
+- Minecraft behavior supplies scenes and stakes: hostile mobs avoid daylight, players hunt mobs for drops, and ordinary game roles are shown from the monsters' point of view.
+- Mo's behavior, the ring, the bread/lantern/sneeze/sun details, the door, and the basket are used as clues or later developments. The story revisits details rather than relying on one late explanation.
+- The ending closes one emotional question while opening a larger next-story threat.
 
-### 2. Every Beat Exploits Real Minecraft Rules
-Viewers do not need any exposition because every joke and plot turn uses rules burned into every Minecraft player's brain:
-- Skeletons & Zombies **burn in sunlight** -> here they live under awning shade and village umbrellas while trading baked potatoes.
-- Players normally **hunt mobs for XP & drops** -> here the normal-looking Minecraft Player (`Mo`) becomes the terrifying antagonist/threat at the gate.
-- Monster "weaknesses" become warm slice-of-life comedy before turning deadly serious when the gate breaks.
+## Craft hypotheses—not causes
 
-### 3. Visual Act Progression (`101.0 -> 68.7 -> 72.7` luma)
-Even with sound muted, the lighting literally tells the story:
-1. **Bright sunlit plaza** (`scene1`–`scene3`): funny monster-neighbour premise.
-2. **Cooling dusk & siege** (`scene4`–`scene7`): tension spikes as human players arrive.
-3. **Warm lantern shelter** (`scene8`–`scene10`): sacrifice, diary/cloak reveal, and emotional hook.
+A visually unusual opening, recognizable Minecraft behavior, named details that return with new meaning, and a relationship that develops over time are all choices worth studying. This film alone cannot tell us whether any one of them caused the view outcome. Its 2.55s median shot also cautions against treating the older 1.4–1.8s target as a measured hit requirement.
 
-### 4. Why Sequels Dropped Off (Even in the Same Town)
-*Monster Village Part 1* works as a **100% self-contained story** on someone's cold Shorts feed. Later Parts (like Part 2, which opened at `0.0s` inside a dark `overworld-night` pig farm hideout without `post.shaders` enabled) demanded prior plot knowledge and failed the 1-second daylight thumb-stop test.
+## Transfer carefully
 
----
-
-## Key Craft Lessons to Copy (and What to Improve in Remaster v2)
-
-- **Copy:** `post: { shaders: true }`, bright Frame-1 mob/human contrast, ~2.0–2.5s median shot length, silent visual clarity (`0.0%` flat, `0.2%` dark), and turning **Players** into the threat protecting **Monsters**.
-- **Upgrade with Remaster v2:** Combine this narrative arc with `cam.ots` on conversations, `screenOffset: [0, 0.12]` so captions (`y: 0.72`) never crowd waist/chest details, and `highlightWords` on key emotional nouns (`BAKED`, `BURN`, `SAVE`, `HUMAN`).
+Borrow the *job* a beat performs—make the premise legible, plant a clue, let a relationship change the meaning of an action—not the monster family, Mo, the siege, the basket, dialogue, or shot sequence. For a new story, choose a different narrator, setting, conflict, engine, and payoff. See the cross-video caveats in [`docs/WHY-THE-3-HITS-BLEW-UP.md`](../../docs/WHY-THE-3-HITS-BLEW-UP.md) and the technical limits in [`docs/FRAMEWORK-AUDIT.md`](../../docs/FRAMEWORK-AUDIT.md).

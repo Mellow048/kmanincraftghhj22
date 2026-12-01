@@ -12,7 +12,7 @@
 | All acts have the same look | Historically a film could swap lighting across cuts, but applied one post grade to the whole film. More bloom doesn't fix unreadable faces. | A shot can now select its own grade without recreating GPU targets at every grade cut. `lantern-story` is a lower-bloom, warm-highlight/cool-shadow option; test it against an identical action before adopting it. |
 | Broken previews or weak review evidence | The preview piped logs without consistently preserving the command's failure and didn't package the contact sheet with its clip. The MP4 metrics CLI could crash on an unsupported decoder instead of reporting the cause. | Preview preserves failures and bundles the MP4, contact sheet and rehearsal log. Metrics reports decoder failures and offers `--strict` for delivery checks. |
 
-## What the three hits actually teach
+## What is directly visible in the three hit exports
 
 These are measurements of the existing MP4s, not estimates from scene notes. Luma is the measured opening average (0–255), “detail” is the script's `hook_detail`, and “motion” is `hook_motion` (mean frame difference). Detected cut counts are not the same as authored shot counts.
 

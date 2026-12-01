@@ -1,9 +1,15 @@
-# Outlines the owner has given, not built yet
+# In This Town: Owner Outlines and Agent Pitches
 
 The owner's own words, kept so they are not lost between sessions. Build them in this order, **one at a time**
 (the owner, 2026-11-14: "You cant split your focus, focus on 1 thing first, finish it, then head to the other"):
 
-0. **Newest ideas put to him, no answer yet (2026-11-17):** [`ideas-2026-11-17.md`](ideas-2026-11-17.md). The five of `ideas-2026-11-16.md` are built and on `main`.
+## Agent-generated idea pitches (not owner outlines)
+
+- **2026-11-29:** [`ideas-2026-11-29.md`](ideas-2026-11-29.md). Three concept pitches for owner review; none selected, scripted, or built.
+
+## Owner outlines and earlier batches
+
+0. **Newest earlier ideas put to him, no answer yet (2026-11-17):** [`ideas-2026-11-17.md`](ideas-2026-11-17.md). The five of `ideas-2026-11-16.md` are built and on `main`.
 
 1. **Monster Village, part 3**: DELIVERED 2026-11-15 (`reference/monster-village-part-3/`). His outline: `monster-village-part-3.md`.
 2. **The race** (his outline, below): part 1 BUILT as `src/videos/in-this-town-the-fastest-kid-wins/`. The script was

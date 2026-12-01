@@ -1,4 +1,4 @@
-> **5k-in-10h Pacing & Payoff Study:** Read [`docs/COMPETITOR-STUDY-NEVER-WALK-ALONE.md`](../../docs/COMPETITOR-STUDY-NEVER-WALK-ALONE.md) for the exact hook, 1.47s cut rhythm, concrete-number stakes, and 4-layer stacked payoff + loop anatomy.
+> **Optional outside comparison:** [`docs/COMPETITOR-STUDY-NEVER-WALK-ALONE.md`](../../docs/COMPETITOR-STUDY-NEVER-WALK-ALONE.md) studies one video from another channel; its 1.47s cadence is not an In This Town target. For the three channel hits, follow the evidence-based route in [`AGENTS.md`](../../AGENTS.md#evidence-based-route-for-the-three-20k-hit-references) and [`20k-hits/README.md`](../../20k-hits/README.md).
 
 # In This Town — Minecraft storytime
 
@@ -31,20 +31,13 @@ Using Monster Village Part 1? Open [its director’s readme](reference/monster-v
 
 ## The reference film, and the other films the owner approved
 
-**`in-this-town-same-face`, "In This Town, Everyone Had the Same Face Except Me".** The owner on the picture:
-"everything is perfect top to bottom", "i like the assets". On the finished film with its sound: "yes its good put it
-as the topic's reference". Open it before you write anything, and build like it.
+**`in-this-town-same-face`, "In This Town, Everyone Had the Same Face Except Me"** is the topic's owner-approved visual reference. Its page is [`reference/same-face/`](reference/same-face/README.md): the film, source snapshot, beat and sound notes, and shot log. Use it when its craft is relevant; do not copy its story, and do not treat its look as a requirement for every premise.
 
-Its page is [`reference/same-face/`](reference/same-face/README.md): the film itself, its source, its shape measured
-beat by beat, its sound in numbers, and a log of all 57 shots with the reason for each.
-
-**Every film the owner approved is kept in [`reference/`](reference/README.md), with its source code and its mp4**
-("so that other agents know how to make a good short"). Each folder there holds the film, one picture of all its
-shots, a log of every shot, a snapshot of its source, and a page on what it is good for and what was hard.
+The other owner-approved films are indexed in [`reference/README.md`](reference/README.md). Choose a relevant film for the technique or situation you need. Its page links the video, contact sheet, shot log, source snapshot, and notes; there is no need to inspect every reference before every task.
 
 | Film | The owner said | Use it for |
 |---|---|---|
-| [`reference/same-face/`](reference/same-face/README.md): `in-this-town-same-face` (short cut: 14 beats, 57 shots, 441 words, 1:45). **The reference** | "yes its good put it as the topic's reference" | **Everything.** `narration.md` for the shape of a script. `kit.tsx` for how a film uses the pack. `world.tsx` for a town in zones. Any `sceneN.tsx` for what a shot is. `sound.json` for the sound |
+| [`reference/same-face/`](reference/same-face/README.md): `in-this-town-same-face` (short cut: 14 beats, 57 shots, 441 words, 1:45). **The reference** | "yes its good put it as the topic's reference" | Baseline craft example when relevant: `narration.md` for shape, `kit.tsx` for pack use, `world.tsx` for zones, scene files for shots, and `sound.json` for audio. Not a required plot or pace template |
 | [`reference/nobody-looked-at-the-moon/`](reference/nobody-looked-at-the-moon/README.md): `in-this-town-nobody-looked-at-the-moon` (short cut: 14 beats, 63 shots, 471 words, 1:52) | "every single one u made is good" | A film at NIGHT: a town in warm lantern light, cold moonlight that lies on one place at a time and moves like a character (`skyAt()` in its `kit.tsx`), and every part under "Fields and night" in [`PACK.md`](PACK.md). A remake of a rejected 20-second film. The densest sound sheet, and what was cut from it |
 | [`reference/monster-egg/`](reference/monster-egg/README.md): `in-this-town-monster-egg` (full film: 18 beats, 93 shots, 746 words, 2:57) | "every single one u made is good" | The long cut: how 18 beats are spread over three minutes, and three places in one world. **It has a voice and no other sound**, because it was made before the sound rule. Do not copy that |
 | [`reference/superpower-at-18/`](reference/superpower-at-18/README.md): `in-this-town-superpower-at-18` (full film: 18 beats, 90 shots, 710 words, 2:48) | "wow i love it, i love how u made the short" | The long cut WITH sound, and a story the owner outlined himself. Its page says what he rejected on the way |
@@ -52,7 +45,7 @@ shots, a log of every shot, a snapshot of its source, and a page on what it is g
 | [`reference/robot-at-18/`](reference/robot-at-18/README.md): `in-this-town-robot-at-18` (full film: 86 shots, 697 words, 2:54) | "now thats MUCH better! 8.8/10 fight scene great job lad" | **A FIGHT.** `scene6.tsx` and `fight.tsx`: bodies posed joint by joint, hit-freezes, cuts inside a line, flying poses, and the two fights he rejected first |
 | [`reference/iron-golem/`](reference/iron-golem/README.md): `in-this-town-every-kid-got-an-iron-golem` (middle cut: 14 beats, 61 shots, 516 words, 2:13) | "pretty nice", "this is a good short" (2026-11-15) | **Pace** (234 words a minute with short silences between story steps: he rejected one faster and one slower) and a premise that states its reason in full sentences |
 | [`reference/we-are-all-cats/`](reference/we-are-all-cats/README.md): `in-this-town-we-are-all-cats` (short cut: 6 beats, 42 shots, 342 words, 1:23) | "this is actually really funny, i love this" (2026-11-15) | **A story that ends in one film** (no part two, at his request) and **a funny one**: where the jokes are and why each is a picture. Cats and dogs: the cat and dog players, villagers and golems built for it are in the pack ([`PACK.md`](PACK.md), "Cats and dogs") |
-| [`reference/everyone-runs-away-from-me/`](reference/everyone-runs-away-from-me/README.md): `in-this-town-everyone-runs-away-from-me` (short cut: 6 beats, 50 shots, 402 words, 1:40) | "really cute short, i like it" (2026-11-16) | **The Monster Village recipe in 100 seconds** ([`reference/monster-village/README.md`](reference/monster-village/README.md), "Why this one travelled"): a famous mob as family, the teller the odd one out, players as the danger, **Minecraft facts as the jokes and the plot**. One cat in a town of creepers; whole in one film, funny. Also: **how to stage for a tall frame** (shoot along a long thing, not across it). The creeper family, crowd, houses and players built for it are in the pack ([`PACK.md`](PACK.md), "The creeper town") |
+| [`reference/everyone-runs-away-from-me/`](reference/everyone-runs-away-from-me/README.md): `in-this-town-everyone-runs-away-from-me` (short cut: 6 beats, 50 shots, 402 words, 1:40) | "really cute short, i like it" (2026-11-16) | **A historical application of Monster Village craft** ([`reference/monster-village/NEW-SHORT.md`](reference/monster-village/NEW-SHORT.md)): a famous mob family and player danger are choices in that finished film, not a template for new pitches. Use the transfer card to borrow a beat's job while changing the story. One cat in a town of creepers; whole in one film, funny. Also: **how to stage for a tall frame** (shoot along a long thing, not across it). The creeper family, crowd, houses and players built for it are in the pack ([`PACK.md`](PACK.md), "The creeper town") |
 | [`reference/never-seen-my-mums-face/`](reference/never-seen-my-mums-face/README.md): `in-this-town-i-have-never-seen-my-mums-face` (short cut: 6 beats, 52 shots, 413 words, 1:46) | "another banger idea" (the script), then "i like it but it was kinda similar to the creeper one" (2026-11-16) | **Script first, done right** (he read and heard the script, said yes, and no line changed), **a reveal that is a picture** (her face, with half a second of silence), and **seven plants that pay off**. A kid raised by endermen. **Also the warning: it has the creeper film's shape, and he saw it.** Read "Too close to the creeper film" on its page before pitching anything. The enderman family, crowd, houses, pumpkin players, kitchen and rain built for it are in the pack ([`PACK.md`](PACK.md), "The enderman town") |
 | [`reference/nobody-wears-gold/`](reference/nobody-wears-gold/README.md): `in-this-town-nobody-wears-gold` (short cut: 46 shots, 420 words, 1:43, 245 WPM) | "Love your work, Please put them into the reference with their source code and mp4, i actually liked this alot. this is the first agent that made awesome shorts." (2026-11-27) | **Remaster v8 benchmark.** Piglin gold-peace/barter mechanic as twist & payoff, protagonist self-discovery, explicit Mayor Vance iron-scam motive (custom top hat & white mustache), real 3D gold boots (`boots="gold"`), zero-Z-fighting 3-zone staging, wider 9:16 cameras, and 0-buried-SFX mix |
 
@@ -71,27 +64,13 @@ studied for its shape. The reference film is ours.
 - **Wants:** Premise on screen in Frame 1, bright crisp non-Z-fighting streets/plazas/forests, **cohesive climax lighting** (continuous `overworld-sunset` through evening action sequences — never jarring day↔night flips mid-beat!), unified-`bodyPitch` **`kneelPose(amount, reach)`** (zero detached `pose.torso`), wide 9:16-safe two-shots (`cam.frameDuo`), `InThisTownMusic.aac` leveled warmly at ~`11.5–13.5 dB` under voice with **0 buried SFX**, strict `<= 2:58` ceiling, and visual contact-sheet audit before delivery.
 - **Doesn't want:** Flickering Z-fighting ground slabs, clipped `<Sign>`/`StoneBillboard` text, detached torsos on kneeling poses, jarring lighting jumps mid-scene, overlapping HUD banners, off-screen deus-ex-machina discoveries, copy-pasted mob-family outlines, static talking mannequins, or buried SFX.
 
-## Read in this order
+## Reading path
 
-1. This page, **[`docs/VIRAL-DIRECTION-MANUAL.md`](../../docs/VIRAL-DIRECTION-MANUAL.md)** (**Hook, Retention, Payoff, Visual-Verbal Lockstep & Motion contract**), then [`reference/README.md`](reference/README.md): which films the owner approved, and what each is
-   for. Then the reference film's page, [`reference/same-face/`](reference/same-face/README.md), its contact sheet and
-   its shot log.
-0. [`OWNER.md`](OWNER.md) — what the owner likes, what reviews said, and the rules that came out of them. It wins over the playbooks.
-2. [`SCRIPT.md`](SCRIPT.md) — how the story is written. This is where version 1 failed.
-3. [`SHOTS.md`](SHOTS.md) — how it is cut and shot, and how each Roblox trick becomes a Minecraft one.
-4. [`PACK.md`](PACK.md) — the people, places and things that already exist. One picture, one table for each file.
-5. [`SOUND.md`](SOUND.md) — the music, the air and the effects, and how to write the sound sheet.
-6. [`docs/STORY-FILMS.md`](../../docs/STORY-FILMS.md) — the engine side: script → voice → timing → shots → captions → sound.
-7. [`reference/monster-egg-v1/`](reference/monster-egg-v1/README.md) and
-   [`reference/moon-20-seconds/`](reference/moon-20-seconds/README.md) — one page each on the attempts the owner rejected.
-   Each has an approved film beside it that tells the same idea.
-8. The page of the approved film nearest to yours: night ([`reference/nobody-looked-at-the-moon/`](reference/nobody-looked-at-the-moon/README.md)),
-   the long cut ([`reference/monster-egg/`](reference/monster-egg/README.md)), or the long cut with sound and the
-   ending the owner threw out first ([`reference/superpower-at-18/`](reference/superpower-at-18/README.md)).
-9. [`reference/superpower-at-18-part-2/`](reference/superpower-at-18-part-2/README.md) — the film the owner rated highest
-   ("a banger… peak"), its source, and why its first render was rejected: motion and pace. Read it before any action scene.
-10. [`reference/robot-at-18/`](reference/robot-at-18/README.md) — **the fight** the owner scored 8.8/10, after he rejected
-    two ("it's like I'm watching a png fight another png"). Read it, and its five-frames-a-second sheet, before any fight.
+1. **After routing to this topic in [`AGENTS.md`](../../AGENTS.md), read [`MASTERPROMPT.md`](MASTERPROMPT.md) first**, then [`OWNER.md`](OWNER.md) and this topic guide. The owner brief records creative preferences; this guide and `AGENTS.md` govern current topic and production constraints.
+2. **For new ideas**, read [`outlines/README.md`](outlines/README.md), search the dated idea batches and other existing outlines for overlap, then browse [`reference/README.md`](reference/README.md) to choose a relevant owner-approved craft reference. Do not pitch a renamed version of an existing outline.
+3. **When the task is specifically about the three 20k-hit outcomes**, use the single route in [`AGENTS.md`](../../AGENTS.md#evidence-based-route-for-the-three-20k-hit-references): the archive index, framework audit, cross-video notes, and all three per-video analyses. Open contact sheets, shot logs, and source snapshots only for a specific scene or craft question. This performance-study route is separate from choosing an approved film to study for a production technique.
+4. **For a selected production stage**, use [`SCRIPT.md`](SCRIPT.md) for story writing, [`SHOTS.md`](SHOTS.md) for staging and camera, [`PACK.md`](PACK.md) for existing assets, [`SOUND.md`](SOUND.md) for audio, and [`docs/STORY-FILMS.md`](../../docs/STORY-FILMS.md) for the production pipeline.
+5. Open the rejected-short pages or specialized fight/action references only when the current problem makes them relevant. [`reference/monster-village/NEW-SHORT.md`](reference/monster-village/NEW-SHORT.md) is the transfer guide when using Monster Village Part 1 as a craft reference; it does not make that film's plot a template.
 
 ## What changes from the base rules
 
@@ -109,6 +88,8 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | One world, mounted once | One world, split into zones. Each shot names its zone |
 | "Music: low drone, one pulse"; a hit on the reveal | The owner's own track under the whole film ([`InThisTownMusic.aac`](InThisTownMusic.aac)), the air of each place, and 40 or more sound effects a minute. All of it mixed by `scripts/sound.py` from the film's `sound.json` |
 | Started from `templates/video/` | Started from this topic's `template/`, and built from its pack |
+
+The timing range above is the topic's current production guidance, not a description of every archived hit or evidence that a particular median causes views. The three 20k-hit exports measured median detected shots of 2.03s, 2.03s, and 2.55s; use the [canonical study route](../../AGENTS.md#evidence-based-route-for-the-three-20k-hit-references) when discussing those outcomes. Current topic checks still govern new films.
 
 Everything else in `AGENTS.md` still holds: one folder per film, real 3D sets, something moving in every shot, the
 picture shows what the voice says, deterministic code, atmosphere in the world, and the render policy.

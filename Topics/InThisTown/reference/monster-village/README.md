@@ -1,6 +1,6 @@
 # Reference: "In This Town, I Live in a Monster Village" (part one)
 
-**Making a new Short? Start with [the Part 1 director’s readme](NEW-SHORT.md).** It pairs [frames from the delivered cut](reading-frames.jpg) with the words, the choices they set up, and a transfer card for your own film. Use that page for the latest owner-reported numbers and what “stayed to watch” measures. The dated studies below are kept as written, not as shot or analytics requirements.
+**Making a new Short? Start with [the Part 1 director’s readme](NEW-SHORT.md).** It pairs [frames from the delivered cut](reading-frames.jpg) with the words, the choices they set up, and a transfer card for your own film. For the three 20k-hit videos, use the canonical route in [`AGENTS.md`](../../../../AGENTS.md#evidence-based-route-for-the-three-20k-hit-references) and [`20k-hits/README.md`](../../../../20k-hits/README.md). The dated studies below are historical observations and hypotheses—not causal explanations, required timing, or a recipe to repeat.
 
 **Approved by the owner** ("i liked the superhero and this one"), and kept here at his request with its source, so
 the next agent can build like it. A boy is the only human in a village of monsters who are his family; the one
@@ -25,66 +25,57 @@ the ambush, and a few single lines), with no new recording: `scripts/trim-narrat
 recorded clips. It is now 2:55, 74 shots, 713 words. The extended cut no longer exists in `topic.json`.
 The 3:41 version is in git history (`renders/in-this-town-monster-village.mp4` before this date).
 
-## Why this one travelled: a study (2026-11-15)
+## First retrospective: a single-film comparison (2026-11-15)
 
 The owner, 2026-11-15: "that video got me like.. 5k views on shorts … i have no idea what i did there, and i have no
 idea why people loved it and youtube kept pushing it, so i need you to study that short and make a similar one". His
 other films sat at about 1.3k.
 
-**What this is and is not.** It is one film against the rest, read from its script, its shots and its first frames.
-Nobody here has seen his analytics, so every point below is a reasoned guess, not a measurement. What can be said for
-certain is what this film has that the 1.3k films do not.
+**What this is and is not.** It is a historical comparison of one film's script, shots and opening frames with a small set of earlier films. The scene-level observations below can be checked in the source; interpretations about viewer response remain hypotheses. The films and reported counts were not a matched analytics experiment, so the differences do not identify causes of the view gap.
 
-**It is not the pace.** The first fifteen seconds hold 7 shots and 69 words, the same as every other film of the topic
-(6 to 10 shots, 59 to 83 words). So the difference is in what is shown and said.
+**Pacing is one measured comparison, not an explanation.** The first fifteen seconds hold 7 shots and 69 words; the contemporaneous topic examples ranged from 6 to 10 shots and 59 to 83 words. That overlap means this small comparison does not isolate pacing or establish that the opening's content caused the outcome.
 
-| # | What this film does | What the 1.3k films do |
+| # | Observable in this delivered film | Observed in the earlier comparison films (not matched controls) |
 |---|---|---|
-| 1 | **Frame one is the most famous things in Minecraft, with a kid, doing the wrong thing**: a boy waves and a zombie, a skeleton, a creeper and an enderman pop up behind him, friendly, in daylight. Anybody who has played knows all four on sight, and knows they should be attacking | A kid in a town: nothing a scrolling viewer knows on sight. "Stayed to watch" on a Short is the share who did not swipe away, and that is decided in the first second or two |
+| 1 | **Frame one pairs familiar Minecraft mobs with an unusual relationship**: a boy waves and a zombie, a skeleton, a creeper and an enderman pop up behind him, friendly, in daylight. The contrast is visible in the export | The comparison films open on a kid and a town/rule premise. This is a descriptive frame difference; no matched swipe data establishes which opening worked better |
 | 2 | **Line one is about "I"**: "I was the only one who was not a monster." The teller is the odd one, and he is alone | Line one is about the town's rule ("everyone got a superpower"); the teller arrives later |
 | 3 | **A family in five seconds**: "My mum was a zombie. My dad was a skeleton. And I was a boy they found in a basket." Three shots of about a second each. Somebody to care about, and a question (whose basket?) | The first lines are three "nobody knew"s: questions about a place |
 | 4 | **Two jokes in the first thirteen seconds**, each a famous mob with one habit: the creeper who wants a hug, the slime that is the school bus | The first joke comes later, or is about the rule |
 | 5 | **The game turned inside out**: the monsters are home and the *players* are the raid ("Players. With swords."). The viewer is a player | The danger is something made up for the film |
 | 6 | **Twice the teller thinks the worst and the truth is love**: Mo stares ("I thought he did not like humans"); the door is locked from outside ("because I was the weak one"). Then the ring, facing out, "since the basket" | One mystery, answered once, near the end |
 | 7 | **From 0:57 on, something is answered or goes wrong about every ten seconds**: the ring (1:01), the torches (1:07), players (1:10), mum knocked down (1:20), he runs in (1:25), the sword caught (1:40), red blood (1:45), "I am human too" (1:53), the basket (2:01), they came for him (2:09), "Hug" (2:15), "We always knew" (2:28), the army (2:33), Mo alone (2:45) | Longer stretches of doing between the turns |
-| 8 | **Four clues, said back as a list** ("The bread. The lantern. The sneeze. The sun."): a viewer who caught them feels clever, and one who did not watches again | Clues are fewer, or not named back |
+| 8 | **Four clues, said back as a list** ("The bread. The lantern. The sneeze. The sun."): the film names details previously seen, giving the viewer a chance to connect them | The comparison films use fewer or less-explicit callbacks. Any effect on inference, replays, or retention is unknown |
 | 9 | **Named people who come back** (Hiss, Mo, dad's arm), so a part two has something to be about | |
 
-### The recipe, for the next ones
+### Craft observations to test—not a reusable recipe
 
-1. **Frame one**: a mob every player knows, a kid, and one thing wrong for that mob, in bright light. Pause on frame
-   15 with no sound: would a ten-year-old who plays Minecraft know what is odd?
-2. **Line one**: "In this town, I was the only one who …". The teller is the odd one out.
-3. **Seconds 3 to 6**: mum, dad, and where he came from. One short line and one shot each.
-4. **Seconds 6 to 13**: two neighbours, each a famous mob with one funny habit.
-5. **By 0:30, a friend who is like him**, with three or four small clues that he is not what he looks like.
-6. **By 0:50, one rule that looks unkind.** The teller says why he thinks they do it. He is wrong, and the truth is that
-   they love him.
-7. **At about 40%, the thing from the game that the viewer usually IS** (players, an iron golem, a hero) arrives as
-   the danger.
-8. **At about half, the teller, who is small, stands in front of his family.**
-9. **At about two thirds, the friend's secret**, and the clues said back as a list.
-10. **From the first minute on, a turn every ten seconds.** Then something bigger, somebody left behind, and part two.
-11. Use **true Minecraft facts** as the jokes and the turns (the sun burns zombies; no zombie eats bread). Players know
-    them, and being right about one is a reason to comment.
+These are details of one film, not required timestamps or a proven sequence for the next one. Useful questions for a new pitch might be:
 
-Ask him for the retention graph of this film if he can share it: where the line drops is worth more than this page.
+1. Can the opening picture and first line make the premise legible without a long explanation?
+2. Does a recognizable Minecraft behavior create a visual action, joke, or obstacle that matters to this story?
+3. Is there a relationship, clue, mistaken belief, or choice that gives the teller a personal reason to continue?
+4. Can the viewer see evidence before the narrator explains it, if the story benefits from that kind of mystery?
+5. Does the climax change the situation through a visible action rather than a summary?
+6. Does the ending pay off the opening, or does this story need a different kind of button?
+7. How will the next pitch change its teller, place, objective, obstacle, player role, climax, and tone—not merely its mob?
+
+None of these prompts is mandatory for every genre or evidence that a feature caused views. Use the [Part 1 transfer card](NEW-SHORT.md) to test one useful craft move in a different story. A comparable retention graph or upload-age-matched analytics would be needed to evaluate a performance hypothesis.
 
 ## Studied again, 2026-11-16: 82% stayed to watch
 
 The owner, 2026-11-16: "it got a whopping insane 82% stayed to watch percentage, study it please, the script, the
-hook, the sfx, the idea. everything", and "dont just copy and paste it, study it, learn it, apply it". This is the
-first number from his analytics. "Stayed to watch" on a Short is the share of people who were shown it and did not
-swipe away, so **82% is a verdict on the first two seconds**, and the views (about 5k against 1.3k) are what a
-strong start plus a story that keeps paying buys. The study above guessed at this; the points below were measured
-from the source, and each is set against the two films made since (the creeper and the enderman films).
+hook, the sfx, the idea. everything", and "dont just copy and paste it, study it, learn it, apply it". This is an
+owner-reported analytics value. “Stayed to watch” describes viewers who stayed rather than swiped; by itself it does
+not identify which frame or second affected that choice, measure completion, or explain later distribution. The
+reported view counts and snapshots were not matched by upload age or traffic source. The cut-level details below can
+be checked against the source; any connection to performance remains a hypothesis.
 
 ### The hook, frame by frame
 
-- **The picture changes eleven times in the first two seconds.** `1.town`: the boy hops in at 0.05 s, then a
-  monster pops up behind him at 0.25, 0.5, 0.75 and 1.0 s, then six more every 0.15 s. Every one looks into the
-  lens, and every one has its own `pop`. A thumb that is about to swipe never sees a finished picture. The creeper
-  and enderman films open on a picture that is already complete and holds.
+- **The opening composition changes within one shot.** In `1.town`, the boy hops in at 0.05 s, a monster appears
+  behind him at 0.25, 0.5, 0.75 and 1.0 s, then six more arrive every 0.15 s. Many look into the lens, each with a
+  `pop`. The Creeper and Enderman films open on more-complete compositions that then hold. These are observable
+  editing choices; the archive does not show how either pattern affected swipes.
 - **The teller is in the middle, looking at us, and what is odd is all around him.** One glance reads it.
 - **Four shots in 6.8 s, the three after the first about a second each**: mum, dad, the basket. Each is one short
   sentence and one new face.
@@ -105,9 +96,9 @@ from the source, and each is set against the two films made since (the creeper a
 | Ends | **bigger danger, one left behind, part two** | closed | closed |
 | Voice | x1.33, 245 words a minute | x1.45, 241 | x1.47, 236 |
 
-- **The viewer is ahead of the teller.** "He did not burn. 'It is the hat,' he said." "No zombie eats bread. I did
-  not ask." The teller does not work it out; anybody who plays does, and stays to be proved right. This is the
-  engine of the middle of the film, and the two later films have none of it.
+- **Some clues can be inferred before the teller explains them.** “He did not burn. ‘It is the hat,’ he said.”
+  “No zombie eats bread. I did not ask.” This is one possible middle-story device; whether it helped retention is
+  unknown. The later Creeper and Enderman films use less of this specific clue-and-misbelief pattern.
 - **Three times he says what he thinks, and he is wrong** (Mo does not like humans; the door is locked because he is
   weak; they came for the village). Each time the truth is kinder or bigger.
 - **A truth lands as a picture, then one short sentence**: "And they were facing out." "Red."
@@ -117,8 +108,9 @@ from the source, and each is set against the two films made since (the creeper a
 
 ### The sound
 
-- **Every pop-in, wave, landing and step has a sound on its word**: 254 effects, 40 kinds, `pop` the most used (21).
-  It is 87 a minute, **fewer** than the later films (103 to 128), so more effects is not the secret.
+- **Many pop-ins, waves, landings and steps have a sound on their word**: 254 effects, 40 kinds, `pop` the most
+  used (21). That is 87 a minute, fewer than the later films (103 to 128); these counts do not establish an ideal
+  effect rate or explain the view outcomes.
 - **The music changes mood 23 times in 175 s**, about every 7.6 s, each change on a turn of the story. The later
   films change 14 to 16 times in 100 s, which is about the same rate.
 - **One silence**: "It went quiet" has no music at all.
@@ -129,15 +121,11 @@ from the source, and each is set against the two films made since (the creeper a
 The game the viewer plays, turned inside out, with a family in it: the monsters are home and the players are the
 raid. And a plain kid, so the viewer has somebody to be.
 
-### What to carry into the next films, and what to leave
+### Transfer craft without repeating the outline
 
-**Carry (this is the engine):** a first shot that keeps changing for two seconds round a teller who looks at us; past
-tense; "I"; an unexplained thing in line four; two neighbours whose habit comes back; things the viewer works out
-before the teller; "I thought" said out loud and wrong; other people speaking; a crisis where his own try fails; the
-clues said back as a list; a second, bigger truth; an ending that opens.
+**Possible craft moves to study:** an opening image that develops in-frame; a specific teller; a clue the viewer can infer; a mistaken belief tested by visible evidence; a failed choice before another character acts; a callback that changes meaning; and an ending that resolves one question while opening another. These are options from this film, not a mandatory engine or demonstrated causes of its view count.
 
-**Leave (this is the outline, and using it again is what he called "reused content"):** a kid, a mob mum and dad, a
-basket, players with swords at night, a friend in disguise, "we always knew".
+**Do not copy its outline:** a child in a monster family, a basket origin, players with swords at night, a disguised friend, or “we always knew.” The owner warned against retelling this sequence with a different mob. Change the story's narrator, setting, objective, obstacle, player role, climax, and emotional register.
 
 ## What it is good for
 
