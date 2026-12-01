@@ -163,7 +163,7 @@ const FilmView: React.FC<{ config: FilmConfig }> = ({ config }) => {
               layout="none"
               name={`${scene.id} · ${scene.title}`}
             >
-                <SceneMount def={scene} index={index} authored={config.pictureCheck} />
+                <SceneMount def={scene} index={index} authored={Boolean(config.pictureCheck)} />
               </Sequence>
             ))}
           </ActiveShotContext.Provider>

@@ -27,7 +27,7 @@ CHORDS = [(50, 57, 66), (45, 57, 64), (47, 54, 62), (43, 55, 62),
           (50, 57, 66), (45, 57, 64), (43, 55, 62), (50, 57, 66)]
 
 
-def render(path):
+def pcm():
     length = int((BARS * 4 * BEAT + 0.9) * RATE)
     out = [[0.0] * length for _ in range(2)]
 
@@ -65,9 +65,14 @@ def render(path):
     frames = bytearray(length * 4)
     for i, (left, right) in enumerate(zip(*out)):
         struct.pack_into('<hh', frames, i * 4, round(left * gain), round(right * gain))
+    return frames
+
+
+def render(path):
+    frames = pcm()
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), 'wb') as file:
-        file.setparams((2, 2, RATE, length, 'NONE', 'not compressed'))
+        file.setparams((2, 2, RATE, len(frames) // 4, 'NONE', 'not compressed'))
         file.writeframes(frames)
 
 

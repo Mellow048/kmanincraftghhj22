@@ -1,0 +1,133 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-we-couldnt-make-a-sound",
+  "mix": "public/audio/in-this-town-we-couldnt-make-a-sound/mix.mp3",
+  "seconds": 153.7333,
+  "built_from": {
+    "timing.json": "3d5de03e6abf6b564b4cc1dd74ea10deae8fc830",
+    "sound.json": "d7f527743053ac5cc6fa3cd41832d434efea7301",
+    "narration.mp3": "343311ebcf1e4f27f4ca9cff44fe11c96c84ec8d"
+  },
+  "mix_sha1": "d389adabfe2c17bd58c4b1a2150d64c7e08312f6",
+  "music_sections": [
+    {
+      "from": "1.rule",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "2.route",
+      "mood": "curious",
+      "at": 18.9
+    },
+    {
+      "from": "2.slide",
+      "mood": "wonder",
+      "at": 40.13
+    },
+    {
+      "from": "3.want",
+      "mood": "tense",
+      "at": 54.7
+    },
+    {
+      "from": "4.stop",
+      "mood": "drone",
+      "at": 66.47
+    },
+    {
+      "from": "5.land",
+      "mood": "tense",
+      "at": 93.03
+    },
+    {
+      "from": "5.catch",
+      "mood": "hope",
+      "at": 115.23
+    },
+    {
+      "from": "6.listen",
+      "mood": "playful",
+      "at": 138.37
+    },
+    {
+      "from": "6.end",
+      "mood": "hope",
+      "at": 146.13
+    }
+  ],
+  "music_file": {
+    "path": "Topics/InThisTown/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 3,
+  "measured": {
+    "musicUnderVoiceDb": 17.3,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 31.5,
+    "sfx": 164,
+    "sfxPerMinute": 64.0,
+    "sfxKinds": 22,
+    "longestGapSeconds": 2.8,
+    "longestGapAt": 41.9,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 14.5,
+    "voiceOverRestWorstDb": 3.3,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.3,
+        "t": 151.9,
+        "cue": "6.sub",
+        "sounding": [
+          "rustle",
+          "warden_record"
+        ]
+      },
+      {
+        "db": 3.4,
+        "t": 46.8,
+        "cue": "3.still",
+        "sounding": [
+          "rustle",
+          "warden_record"
+        ]
+      },
+      {
+        "db": 3.4,
+        "t": 127.7,
+        "cue": "6.back",
+        "sounding": [
+          "step_stone"
+        ]
+      },
+      {
+        "db": 3.7,
+        "t": 9.1,
+        "cue": "1.move",
+        "sounding": [
+          "rustle"
+        ]
+      },
+      {
+        "db": 4.7,
+        "t": 145.7,
+        "cue": "6.mum",
+        "sounding": [
+          "warden_record"
+        ]
+      },
+      {
+        "db": 4.8,
+        "t": 123.1,
+        "cue": "6.reply",
+        "sounding": [
+          "rustle"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -0.9,
+    "limiterMaxDb": 1.6
+  },
+  "failures": []
+}

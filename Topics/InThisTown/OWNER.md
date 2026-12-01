@@ -379,3 +379,7 @@ Taken from the outlines he wrote himself (`outlines/`) and from what he said abo
 ## 2026-12-01 — Warden opening: direction before motion
 
 The first cloud preview was stiff despite passing motion and framing checks. The owner preferred the independent six-second doorway study: a readable subject and goal in one frame, a short action on contact, and a reveal that changes the picture. For new cuts, that priority overrides the old camera-type checklist above: cut for a new fact or point of view that helps, not merely to tick off an angle. Judge the new opening in motion; no test here measures retention.
+
+### Warden preview follow-up — stillness and a prop that didn't read
+
+The owner called out both start-stop acting and the spoon being unrecognizable in the rendered opening. For opening proofs, treat a full second without visible story motion as a retention risk to fix, even when action exists elsewhere in the shot. A held lens is fine; a frozen picture is not. Check the gaps between the end of one performance beat and the start of the next on the muted render. Continue with an action, reaction, handoff, or revealing camera move; don't substitute idle loops or a push that reveals nothing. A cue label or a big enough projected box does not count as prop recognition: verify the specific silhouette and its use from the audience's camera.

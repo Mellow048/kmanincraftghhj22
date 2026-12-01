@@ -514,6 +514,17 @@ def sfx(name: str, about: str, gain: float = -10.0, align: str = "start"):
     return wrap
 
 
+@sfx("warden_record", "original D–F-sharp–A tune played by this film's jukebox", -10)
+def _warden_record(rng, dur=18.6, **_):
+    import runpy
+    path = os.path.join(ROOT, "drafts", "in-this-town-we-couldnt-make-a-sound", "score.py")
+    pcm = runpy.run_path(path)["pcm"]()
+    sample = np.frombuffer(pcm, dtype="<i2").reshape(-1, 2).astype(float) / 32768
+    count = n_of(dur)
+    # The bail-out can arrive after one complete loop; Mum's replay restarts from note one.
+    return edges(np.tile(sample, (max(1, math.ceil(count / len(sample))), 1))[:count], .009, .035)
+
+
 # ---- air: cuts and moves
 @sfx("whoosh", "air rushing past: a cut to a new place, a fast camera move", -10, "center")
 def _whoosh(rng, dur=0.42, lo=260.0, hi=3600.0, **_):

@@ -363,8 +363,8 @@ export type FilmConfig = {
   height?: number;
   look?: LookPreset;
   post?: PostSettings;
-  /** Keep authored camera and require frame-by-frame subject/blocking rehearsal. */
-  pictureCheck?: true;
+  /** Keep the authored camera. true checks every shot; declared checks shots with subject bounds. */
+  pictureCheck?: true | 'declared';
   /** Optional full-film music / voiceover file inside /public. */
   audio?: { src: string; volume?: number };
   /** Timed voice or sound-design clips inside /public. `at` and `duration` are seconds. */

@@ -367,9 +367,10 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
   const bucket = isModern ? r.unfinished : r.review;
   const worldItems = expandWorld(film.World);
   const strict = film.pictureCheck === true;
+  const checkDeclared = film.pictureCheck === 'declared';
   const aspect = (film.width ?? 1080) / (film.height ?? 1920);
-  if (strict && Math.abs(aspect - 9 / 16) > 1e-8) r.errors.push('Picture-checked Shorts must be 9:16.');
-  if (strict && !sampleCameraPose) r.errors.push('Picture check requires the engine camera sampler (use npm run rehearse).');
+  if ((strict || checkDeclared) && Math.abs(aspect - 9 / 16) > 1e-8) r.errors.push('Picture-checked Shorts must be 9:16.');
+  if ((strict || checkDeclared) && !sampleCameraPose) r.errors.push('Picture check requires the engine camera sampler (use npm run rehearse).');
   const solidCache = new Map();
   const solidsFor = zone => {
     if (!solidCache.has(zone)) {
@@ -477,7 +478,7 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       alike = similar(prior, view.start) ? alike + 1 : 1;
       if (alike === 3) r.review.push(`${where}: third consecutive opening with nearly the same view angle and frame size. Does the cut reveal anything new?`);
       prior = view.start;
-      if (strict && sampleCameraPose && last >= first) {
+      if ((strict || (checkDeclared && s.subjects?.length)) && sampleCameraPose && last >= first) {
         const solids = solidsFor(s.zone);
         if (!solids.length) r.errors.push(`${where}: No inspectable World solids in ${s.zone ? `zone '${s.zone}'` : 'the set'}. Mount the world and verify the shot's zone; use Vox or named SolidBox proxies.`);
         r.pictureFrames += pictureCheck({

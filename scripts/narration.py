@@ -169,6 +169,7 @@ def find_raw(slug: str, clip: str):
 # Words the aligner's dictionary lacks, in its own phones. Without them a whole clip is timed by guesswork and the
 # captions drift off the voice. Add a word here when `build` says it does not know it.
 SAY = {
+    "sculk": "S K AH L K",
     "fortyone": "F AO R T IY W AH N",
     "pickaxe": "P IH K AE K S",
     "urr": "ER",

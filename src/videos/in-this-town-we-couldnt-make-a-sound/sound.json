@@ -1,0 +1,953 @@
+{
+  "film": "in-this-town-we-couldnt-make-a-sound",
+  "music": {
+    "track": "Topics/InThisTown/InThisTownMusic.aac",
+    "gain": -15,
+    "sections": [
+      {
+        "mood": "town",
+        "gain": 0,
+        "why": "Warm street movement under the cold open.",
+        "from": "1.rule"
+      },
+      {
+        "mood": "curious",
+        "gain": -1,
+        "why": "Pull back slightly as the delivery becomes a choice.",
+        "from": "2.route"
+      },
+      {
+        "mood": "wonder",
+        "gain": -4,
+        "why": "Leave a pocket for the score coming from the slot.",
+        "from": "2.slide"
+      },
+      {
+        "mood": "tense",
+        "gain": -2,
+        "why": "Unease returns when he looks across the gap.",
+        "from": "3.want"
+      },
+      {
+        "mood": "drone",
+        "gain": -1,
+        "why": "Hold a low bed behind the now-silent box.",
+        "from": "4.stop"
+      },
+      {
+        "mood": "tense",
+        "gain": -2,
+        "why": "Make the drop and the three knocks legible.",
+        "from": "5.land"
+      },
+      {
+        "mood": "hope",
+        "gain": 0,
+        "why": "Let the music come up behind the arm lift.",
+        "from": "5.catch"
+      },
+      {
+        "mood": "playful",
+        "gain": -4,
+        "why": "The record leads in the new room.",
+        "from": "6.listen"
+      },
+      {
+        "mood": "hope",
+        "gain": -3,
+        "why": "Stay under the replay rather than covering it.",
+        "from": "6.end"
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.rule",
+      "to": "1.pattern",
+      "bed": "cave",
+      "trim": -9
+    },
+    {
+      "from": "2.route",
+      "to": "6.carry",
+      "bed": "wind",
+      "trim": -7
+    },
+    {
+      "from": "6.room",
+      "to": "6.sub",
+      "bed": "room",
+      "trim": -2
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.rule",
+      "sfx": "swish",
+      "at": 0.12,
+      "why": "Spoon falling away from the cup",
+      "trim": -0.8,
+      "dur": 0.21
+    },
+    {
+      "cue": "1.rule",
+      "sfx": "rustle",
+      "at": 0.31,
+      "why": "Dad catches the spoon in his palm",
+      "trim": 1,
+      "dur": 0.2
+    },
+    {
+      "cue": "1.rule",
+      "sfx": "place",
+      "at": 1.43,
+      "why": "Spoon comes to rest on a soft place",
+      "trim": -0.5
+    },
+    {
+      "cue": "1.dad",
+      "sfx": "rustle",
+      "at": 0.18,
+      "why": "Boy and courier traverse the wool highway",
+      "repeat": 7,
+      "every": 0.47,
+      "pitchStep": 1.02,
+      "trim": 1.3,
+      "dur": 0.13
+    },
+    {
+      "cue": "1.dad",
+      "sfx": "paper",
+      "at": 3.24,
+      "why": "Parcel changes hands",
+      "trim": 1
+    },
+    {
+      "cue": "1.move",
+      "sfx": "clank",
+      "at": 0.43,
+      "why": "Parcel buckle hits bare stone",
+      "f": 825,
+      "ring": 0.15,
+      "trim": 2,
+      "pan": 0.2
+    },
+    {
+      "cue": "1.move",
+      "sfx": "blip",
+      "at": 0.56,
+      "why": "Horns pulse in answer",
+      "trim": 1,
+      "pan": 0.13
+    },
+    {
+      "cue": "1.move",
+      "sfx": "swish",
+      "at": 0.68,
+      "why": "Vendor turns after Mum",
+      "trim": 1
+    },
+    {
+      "cue": "1.move",
+      "sfx": "rustle",
+      "at": 2.16,
+      "why": "Lift the parcel back into the stall",
+      "trim": 1
+    },
+    {
+      "cue": "1.catch",
+      "sfx": "swish",
+      "at": 0.26,
+      "why": "Repeat the little fall"
+    },
+    {
+      "cue": "1.catch",
+      "sfx": "rustle",
+      "at": 0.45,
+      "why": "Dad’s palm catches it again",
+      "trim": 1.5
+    },
+    {
+      "cue": "1.catch",
+      "sfx": "place",
+      "at": 1.53,
+      "why": "Set the spoon flat"
+    },
+    {
+      "cue": "1.quiet",
+      "sfx": "rustle",
+      "at": 0.2,
+      "why": "Quiet steps by the wool seam",
+      "repeat": 3,
+      "every": 0.55,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "1.tap",
+      "sfx": "tick",
+      "at": 0.69,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "1.tap",
+      "sfx": "tick",
+      "at": 0.97,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "1.tap",
+      "sfx": "tick",
+      "at": 1.5299999999999998,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.62,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "1.pattern",
+      "sfx": "rustle",
+      "at": 0.83,
+      "why": "Departure on wool",
+      "repeat": 3,
+      "every": 0.43,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "2.route",
+      "sfx": "rustle",
+      "at": 0.2,
+      "why": "Courier arrives at the bridge",
+      "repeat": 3,
+      "every": 0.39,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "2.promise",
+      "sfx": "rustle",
+      "at": 0.42,
+      "why": "Dad lifts one sleeve to point"
+    },
+    {
+      "cue": "2.promise",
+      "sfx": "rustle",
+      "at": 1.63,
+      "why": "Child stops just before the edge"
+    },
+    {
+      "cue": "2.glint",
+      "sfx": "rustle",
+      "at": 0.55,
+      "why": "Child leans out toward a reflection"
+    },
+    {
+      "cue": "2.glint",
+      "sfx": "sparkle",
+      "at": 2.95,
+      "why": "Glint resolves on the latch",
+      "trim": -0.5
+    },
+    {
+      "cue": "2.glint",
+      "sfx": "gust",
+      "at": 4.42,
+      "why": "Air moves through the gap",
+      "dur": 0.43,
+      "trim": 1
+    },
+    {
+      "cue": "2.latch",
+      "sfx": "place",
+      "at": 0.82,
+      "why": "Parcel goes onto the bank"
+    },
+    {
+      "cue": "2.cross",
+      "sfx": "rustle",
+      "at": 0.23,
+      "why": "Wool masks the child’s footfalls across the gap",
+      "repeat": 6,
+      "every": 0.39,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "2.disc",
+      "sfx": "creak",
+      "at": 0.22,
+      "why": "Chest hinges open",
+      "dur": 0.55
+    },
+    {
+      "cue": "2.disc",
+      "sfx": "scrape",
+      "at": 0.83,
+      "why": "Disc clears the chest lip",
+      "dur": 0.29
+    },
+    {
+      "cue": "2.box",
+      "sfx": "creak",
+      "at": 0.6,
+      "why": "Wooden box frees itself from the chest",
+      "dur": 0.61
+    },
+    {
+      "cue": "2.box",
+      "sfx": "rustle",
+      "at": 1.9,
+      "why": "Sleeves shift to reposition the box"
+    },
+    {
+      "cue": "2.place",
+      "sfx": "thud",
+      "at": 0.96,
+      "why": "Wood settles against wool",
+      "gain": -12
+    },
+    {
+      "cue": "2.slide",
+      "sfx": "scrape",
+      "at": 1.34,
+      "why": "Disc runs into the wooden slot",
+      "dur": 0.23,
+      "trim": 1
+    },
+    {
+      "cue": "2.slide",
+      "sfx": "tick",
+      "at": 1.64,
+      "why": "Disc engages",
+      "trim": 3
+    },
+    {
+      "cue": "2.slide",
+      "sfx": "warden_record",
+      "at": 1.73,
+      "why": "First music: the D F-sharp A wrist melody",
+      "dur": 25.3334,
+      "gain": -11.5,
+      "pan": 0.1
+    },
+    {
+      "cue": "3.music",
+      "sfx": "rustle",
+      "at": 0.47,
+      "why": "Child jerks both arms away from the slot"
+    },
+    {
+      "cue": "3.still",
+      "sfx": "rustle",
+      "at": 0.67,
+      "why": "Weight shifts on soft wool as he moves in again",
+      "repeat": 3,
+      "every": 0.89,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "3.beat",
+      "sfx": "tick",
+      "at": 0.66,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "3.beat",
+      "sfx": "tick",
+      "at": 0.9400000000000001,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "3.beat",
+      "sfx": "tick",
+      "at": 1.5,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.62,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "3.beat",
+      "sfx": "rustle",
+      "at": 3.91,
+      "why": "Wrist drops as he looks toward Dad"
+    },
+    {
+      "cue": "3.want",
+      "sfx": "gust",
+      "at": 1.12,
+      "why": "Cold draft between the two banks",
+      "dur": 1.06,
+      "trim": 1
+    },
+    {
+      "cue": "3.heel",
+      "sfx": "rustle",
+      "at": 0.56,
+      "why": "Child reaches back for the disc"
+    },
+    {
+      "cue": "3.heel",
+      "sfx": "step_stone",
+      "at": 2.94,
+      "why": "Heel lands outside the wool",
+      "trim": 3
+    },
+    {
+      "cue": "3.answer",
+      "sfx": "blip",
+      "at": 0.05,
+      "why": "Sculk signal jumps toward Dad",
+      "repeat": 5,
+      "every": 0.37,
+      "pitchStep": 0.87,
+      "trim": 1.6
+    },
+    {
+      "cue": "3.other",
+      "sfx": "swish",
+      "at": 0.39,
+      "why": "Horns and head swing to one side",
+      "pan": 0.2
+    },
+    {
+      "cue": "3.other",
+      "sfx": "step_stone",
+      "at": 1.03,
+      "why": "Dad starts onto the bridge",
+      "repeat": 2,
+      "every": 0.72,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "4.stop",
+      "sfx": "scrape",
+      "at": 0.62,
+      "why": "Drag the record past the slot as the song cuts",
+      "dur": 0.18,
+      "trim": 3
+    },
+    {
+      "cue": "4.stop",
+      "sfx": "step_stone",
+      "at": 1.02,
+      "why": "Offscreen stone steps after the music cuts",
+      "repeat": 3,
+      "every": 0.7,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "4.lost",
+      "sfx": "rustle",
+      "at": 0.17,
+      "why": "The child backs away across the wool",
+      "repeat": 4,
+      "every": 0.63,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "4.gap",
+      "sfx": "gust",
+      "at": 0.54,
+      "why": "Open drop under the two banks",
+      "dur": 0.68
+    },
+    {
+      "cue": "4.crack",
+      "sfx": "crack",
+      "at": 0.41,
+      "why": "Losing the first piece of the bridge",
+      "trim": 1
+    },
+    {
+      "cue": "4.crack",
+      "sfx": "debris",
+      "at": 1.55,
+      "why": "Grit sifts out below the crack",
+      "dur": 0.73,
+      "trim": 1
+    },
+    {
+      "cue": "4.try",
+      "sfx": "rustle",
+      "at": 0.39,
+      "why": "Both sleeves in the wave",
+      "dur": 0.34,
+      "repeat": 4,
+      "every": 0.63
+    },
+    {
+      "cue": "4.try",
+      "sfx": "step_stone",
+      "at": 2.78,
+      "why": "He still heads for the wrong sound"
+    },
+    {
+      "cue": "4.jump",
+      "sfx": "gust",
+      "at": 0.47,
+      "why": "Draw the ear toward the side of the gap",
+      "dur": 0.67
+    },
+    {
+      "cue": "4.jump",
+      "sfx": "debris",
+      "at": 2.74,
+      "why": "A flake falls past the ledge",
+      "dur": 0.49,
+      "trim": 2
+    },
+    {
+      "cue": "4.plan",
+      "sfx": "rustle",
+      "at": 0.33,
+      "why": "Boy shifts sideways and plants before jumping",
+      "repeat": 3,
+      "every": 0.55,
+      "pitchStep": 1.02,
+      "trim": 1.3,
+      "dur": 0.13
+    },
+    {
+      "cue": "4.cost",
+      "sfx": "scrape",
+      "at": 0.58,
+      "why": "He tests the weight of the wooden box",
+      "dur": 0.55
+    },
+    {
+      "cue": "4.leave",
+      "sfx": "place",
+      "at": 0.69,
+      "why": "The box stays behind on wool"
+    },
+    {
+      "cue": "4.leave",
+      "sfx": "rustle",
+      "at": 1.6,
+      "why": "Slide the disc into the pocket",
+      "dur": 0.38
+    },
+    {
+      "cue": "5.land",
+      "sfx": "swish",
+      "at": 0.48,
+      "why": "Jump past camera",
+      "trim": 1,
+      "dur": 0.51
+    },
+    {
+      "cue": "5.land",
+      "sfx": "hit",
+      "at": 1.23,
+      "why": "Fingertips catch the rim",
+      "gain": -10
+    },
+    {
+      "cue": "5.land",
+      "sfx": "rustle",
+      "at": 1.78,
+      "why": "Legs swing down"
+    },
+    {
+      "cue": "5.land",
+      "sfx": "scrape",
+      "at": 2.64,
+      "why": "Scrape against the vertical face",
+      "dur": 0.36
+    },
+    {
+      "cue": "5.brace",
+      "sfx": "step_stone",
+      "at": 0.69,
+      "why": "His knee lifts onto the near corner",
+      "trim": 1
+    },
+    {
+      "cue": "5.fall",
+      "sfx": "stomp",
+      "at": 0.87,
+      "why": "Dad loads the bridge",
+      "gain": -10
+    },
+    {
+      "cue": "5.fall",
+      "sfx": "crack",
+      "at": 1.34,
+      "why": "A chip breaks past his foot",
+      "trim": 2
+    },
+    {
+      "cue": "5.fall",
+      "sfx": "debris",
+      "at": 1.55,
+      "why": "The chip continues into the drop",
+      "dur": 0.72,
+      "trim": 2
+    },
+    {
+      "cue": "5.fall",
+      "sfx": "rustle",
+      "at": 2.83,
+      "why": "Boy pulls the foot back"
+    },
+    {
+      "cue": "5.choice",
+      "sfx": "heartbeat",
+      "at": 0.39,
+      "why": "Boy has to choose to make a sound",
+      "gain": -14,
+      "repeat": 2,
+      "every": 0.67,
+      "trim": 1.8
+    },
+    {
+      "cue": "5.need",
+      "sfx": "rustle",
+      "at": 0.62,
+      "why": "Sleeve draws across the ledge",
+      "dur": 0.42
+    },
+    {
+      "cue": "5.need",
+      "sfx": "scrape",
+      "at": 1.95,
+      "why": "The other fingers dig in for balance",
+      "dur": 0.29
+    },
+    {
+      "cue": "5.knock",
+      "sfx": "step_stone",
+      "at": 0.91,
+      "why": "Intentional strike against the ledge, repeating the wrist rhythm",
+      "gain": -7,
+      "pitch": 0.95,
+      "pan": -0.12
+    },
+    {
+      "cue": "5.knock",
+      "sfx": "blip",
+      "at": 1.03,
+      "why": "Dad’s horns respond to the sound",
+      "gain": -13,
+      "pitch": 1.0,
+      "pan": 0.25
+    },
+    {
+      "cue": "5.pattern",
+      "sfx": "step_stone",
+      "at": 0.22,
+      "why": "Intentional strike against the ledge, repeating the wrist rhythm",
+      "gain": -7,
+      "pitch": 0.95,
+      "pan": -0.12
+    },
+    {
+      "cue": "5.pattern",
+      "sfx": "blip",
+      "at": 0.33999999999999997,
+      "why": "Dad’s horns respond to the sound",
+      "gain": -13,
+      "pitch": 1.1400000000000001,
+      "pan": 0.25
+    },
+    {
+      "cue": "5.pattern",
+      "sfx": "step_stone",
+      "at": 1.24,
+      "why": "Intentional strike against the ledge, repeating the wrist rhythm",
+      "gain": -5.8,
+      "pitch": 0.74,
+      "pan": -0.12
+    },
+    {
+      "cue": "5.pattern",
+      "sfx": "blip",
+      "at": 1.3599999999999999,
+      "why": "Dad’s horns respond to the sound",
+      "gain": -13,
+      "pitch": 1.28,
+      "pan": 0.25
+    },
+    {
+      "cue": "5.turn",
+      "sfx": "step_stone",
+      "at": 0.42,
+      "why": "Dad pivots away from the open gap"
+    },
+    {
+      "cue": "5.turn",
+      "sfx": "break",
+      "at": 1.48,
+      "why": "The whole stone slips free",
+      "gain": -7
+    },
+    {
+      "cue": "5.turn",
+      "sfx": "drop",
+      "at": 1.6,
+      "why": "The stone falls below the deck",
+      "gain": -10,
+      "dur": 1.22
+    },
+    {
+      "cue": "5.turn",
+      "sfx": "debris",
+      "at": 3.16,
+      "why": "Stone reaches the bottom",
+      "gain": -13,
+      "dur": 0.55
+    },
+    {
+      "cue": "5.catch",
+      "sfx": "whoosh_low",
+      "at": 0.6,
+      "why": "Warden’s arm comes over the edge",
+      "gain": -11,
+      "dur": 0.52
+    },
+    {
+      "cue": "5.catch",
+      "sfx": "rustle",
+      "at": 1.19,
+      "why": "Grip catches the entire arm"
+    },
+    {
+      "cue": "5.arm",
+      "sfx": "rustle",
+      "at": 0.68,
+      "why": "Dad hauls the boy up",
+      "repeat": 2,
+      "every": 0.6,
+      "dur": 0.27
+    },
+    {
+      "cue": "5.arm",
+      "sfx": "place",
+      "at": 2.04,
+      "why": "The child reaches solid wool",
+      "gain": -12,
+      "trim": 1.8
+    },
+    {
+      "cue": "6.reply",
+      "sfx": "tick",
+      "at": 0.94,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "6.reply",
+      "sfx": "tick",
+      "at": 1.22,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "6.reply",
+      "sfx": "tick",
+      "at": 1.7799999999999998,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.62,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "6.reply",
+      "sfx": "rustle",
+      "at": 2.97,
+      "why": "Boy brings his free hand closer"
+    },
+    {
+      "cue": "6.tap",
+      "sfx": "tick",
+      "at": 0.7,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "6.tap",
+      "sfx": "tick",
+      "at": 0.98,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.9,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "6.tap",
+      "sfx": "tick",
+      "at": 1.54,
+      "why": "The wrist pattern: twice short, once long",
+      "pitch": 0.62,
+      "trim": 2,
+      "pan": -0.1
+    },
+    {
+      "cue": "6.back",
+      "sfx": "step_stone",
+      "at": 0.37,
+      "why": "Two sets of feet on the wooden way round",
+      "repeat": 7,
+      "every": 0.46,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "6.carry",
+      "sfx": "creak",
+      "at": 0.16,
+      "why": "Dad raises the heavy jukebox",
+      "dur": 0.29,
+      "trim": -0.8
+    },
+    {
+      "cue": "6.carry",
+      "sfx": "rustle",
+      "at": 0.98,
+      "why": "Dad and boy carry the load side by side",
+      "repeat": 5,
+      "every": 0.44,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "6.room",
+      "sfx": "place",
+      "at": 1.19,
+      "why": "The box arrives on its shelf"
+    },
+    {
+      "cue": "6.room",
+      "sfx": "thud",
+      "at": 1.61,
+      "why": "Wool settles into the wall",
+      "gain": -12,
+      "trim": 1.8
+    },
+    {
+      "cue": "6.wool",
+      "sfx": "rustle",
+      "at": 0.48,
+      "why": "Boy pushes a wool square flat",
+      "dur": 0.46
+    },
+    {
+      "cue": "6.wool",
+      "sfx": "place",
+      "at": 1.51,
+      "why": "Wool slides under the seat"
+    },
+    {
+      "cue": "6.listen",
+      "sfx": "tick",
+      "at": 0.69,
+      "why": "The record engages again"
+    },
+    {
+      "cue": "6.listen",
+      "sfx": "warden_record",
+      "at": 0.75,
+      "why": "Family listening room plays the same melody",
+      "dur": 7.4166,
+      "gain": -12.1,
+      "pan": 0.12
+    },
+    {
+      "cue": "6.listen",
+      "sfx": "rustle",
+      "at": 1.2,
+      "why": "The boy dances on wool",
+      "repeat": 3,
+      "every": 0.47,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "6.mum",
+      "sfx": "rustle",
+      "at": 0.33,
+      "why": "Mum approaches in the quiet room",
+      "repeat": 4,
+      "every": 0.49,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    },
+    {
+      "cue": "6.mum",
+      "sfx": "creak",
+      "at": 3.33,
+      "why": "Mum leans on the stand to inspect",
+      "dur": 0.43
+    },
+    {
+      "cue": "6.end",
+      "sfx": "tick",
+      "at": 0.4,
+      "why": "Music stops; the child waits",
+      "trim": 1
+    },
+    {
+      "cue": "6.end",
+      "sfx": "scrape",
+      "at": 1.4,
+      "why": "Mum lines the record up again",
+      "dur": 0.24
+    },
+    {
+      "cue": "6.end",
+      "sfx": "warden_record",
+      "at": 1.72,
+      "why": "Mum restarts the music",
+      "dur": 5.88,
+      "gain": -12.1,
+      "pan": 0.16
+    },
+    {
+      "cue": "6.sub",
+      "sfx": "rustle",
+      "at": 0.38,
+      "why": "Everyone moves now without fear",
+      "repeat": 6,
+      "every": 0.65,
+      "pitchStep": 1.02,
+      "trim": -0.5,
+      "dur": 0.13
+    }
+  ]
+}

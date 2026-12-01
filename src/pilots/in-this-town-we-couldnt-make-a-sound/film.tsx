@@ -4,7 +4,7 @@ import { World } from './world';
 
 // Only the voiced opening is staged. Remaining narration is an estimated draft.
 export const film = defineFilm({
-  id: 'in-this-town-we-couldnt-make-a-sound',
+  id: 'warden-town-opening-study',
   title: "In This Town, We Couldn't Make a Sound",
   pictureCheck: true,
   openingReview: true,
