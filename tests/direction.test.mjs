@@ -9,6 +9,7 @@ import { build } from 'esbuild';
 import { Euler, PerspectiveCamera, Vector3 } from 'three';
 import { createElement } from 'react';
 import { directionReport } from '../scripts/direction-report.mjs';
+import { pictureCheck } from '../scripts/picture-check.mjs';
 import { loadFilm } from '../scripts/rehearse.mjs';
 import { assertOpeningProof } from '../scripts/require-opening-review.mjs';
 
@@ -39,6 +40,27 @@ test('camera travel uses its own clock, then settles; a hold has no automatic dr
   assert.deepEqual(sampleCameraPose(shot,1.65), sampleCameraPose(shot,4));
   assert.throws(() => defineFilm({ id:'bad-window', scenes:[{ id:'scene1', duration:.3,
     shots:[{ ...move, at:0, dur:.3, note:'late move' }] }] }), /must fit inside a moving shot/);
+});
+
+test('being in frame is not enough for a tiny focal detail', () => {
+  const run = (dist, focus) => {
+    const issues = [];
+    const shot = { ...mod.cam.hold({ on:[0,1,0], dist, fov:40 }), at:0, dur:1,
+      subjects:[{ key:'spoon', center:[0,0,0], size:[.14,.24,.06] }], focus };
+    pictureCheck({ shot, fps:30, aspect:9/16, first:0, last:29,
+      stageAt:t=>createElement('group',{ key:'spoon',position:[0,1-t*.2,0] }),
+      cameraAt:sampleCameraPose, solids:[], print:()=>'', clockMotion:()=>false,
+      report:(frame,msg)=>issues.push([frame,msg]) });
+    return issues;
+  };
+  const focus=[{ key:'spoon', minFill:[.10,.08], during:[.4,.6] }];
+  assert.deepEqual(run(3.9, undefined), []); // legacy safe-box check passes this wide view
+  const [[frame,msg]]=run(3.9,focus);
+  assert.equal(frame,12);
+  assert.match(msg,/Focal detail 'spoon' fills/);
+  assert.deepEqual(run(1.9,focus), []);
+  assert.match(run(1.9,[{...focus[0],key:'missing'}])[0][1], /Focus must name/);
+  assert.match(run(1.9,[{...focus[0],during:[.016,.019]}])[0][1], /contains no output frames/);
 });
 
 test('a continuous take spans cue breaks and shares scene time across angle changes', () => {

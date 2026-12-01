@@ -21,12 +21,12 @@ def tick(at, seconds, amp, hz, grit):
 
 
 # Soft scrape into the hand (no floor clang). Quiet wool feet behind the narrator.
-tick(.28, .13, .085, 260, .82)
-for t in (5.88, 6.25, 6.63, 7.0):
+tick(.30, .13, .085, 260, .82)
+for t in (2.90, 3.25, 3.67, 12.0, 12.34, 12.68):
     tick(t, .14, .046, 103, .68)
 # Off-centre parcel strikes exposed stone, just before the visible heads turn.
-tick(7.88, .29, .24, 144, .49)
-tick(7.93, .26, .039, 257, .24)
+tick(7.91, .29, .24, 144, .49)
+tick(7.96, .26, .039, 257, .24)
 
 out = Path(__file__).resolve().parents[3] / 'public/audio/in-this-town-we-couldnt-make-a-sound/opening-foley.wav'
 with wave.open(str(out), 'wb') as file:

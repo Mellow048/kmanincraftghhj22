@@ -98,6 +98,16 @@ export function pictureCheck({ shot, fps, aspect, first, last, stageAt, cameraAt
     }
     subjects.set(d.key, d);
   }
+  const focus = shot.focus ?? [];
+  const invalidFocus = focus.some(f => !f || !subjects.has(f.key) ||
+    !Array.isArray(f.minFill) || f.minFill.length !== 2 || !f.minFill.every(v => Number.isFinite(v) && v > 0 && v < 1) ||
+    (f.during && (!Array.isArray(f.during) || f.during.length !== 2 || !f.during.every(Number.isFinite) ||
+      f.during[0] < 0 || f.during[1] <= f.during[0] || f.during[1] > shot.dur + 1e-6)));
+  if (invalidFocus) {
+    report(first, 'Focus must name a declared subject, specify positive frame fractions, and fit inside the take.');
+    return 0;
+  }
+  const seenFocus = new Set();
   const sent = new Set(), seen = new Set();
   const warn = (code, frame, message) => {
     if (!sent.has(code)) { sent.add(code); report(frame, message); }
@@ -127,7 +137,7 @@ export function pictureCheck({ shot, fps, aspect, first, last, stageAt, cameraAt
     const blocker = all.find(({ box, blocksCamera, moving }) => blocksCamera && hits(moving ? position : previousEye ?? position, position, box, .22, .22, .22));
     if (blocker) warn('camera', frame, `Camera path clips ${blocker.name}. Reroute the lens or cut across the obstruction; don't rely on auto-rescue.`);
     previousEye = position;
-    const currentBodies = new Map(), visible = new Map();
+    const currentBodies = new Map(), visible = new Map(), focusSizes = new Map();
     let expected = 0;
     for (const d of subjects.values()) {
       if (d.active && (local + 1e-6 < d.active[0] || local + 1e-6 >= d.active[1])) continue;
@@ -146,6 +156,7 @@ export function pictureCheck({ shot, fps, aspect, first, last, stageAt, cameraAt
         const edges = [['left', p => p.x < -.94], ['right', p => p.x > .94], ['top', p => p.y > .94], ['bottom', p => p.y < -.94], ['depth', p => p.z < -1 || p.z > 1]].filter(([, test]) => ndc.some(test)).map(([side]) => side);
         warn(`frame:${d.key}`, frame, `Required subject '${d.key}' leaves the 9:16 safe frame (${edges.join(', ') || 'invalid projection'}). Re-aim, widen or stage subjects in depth.`);
       } else {
+        focusSizes.set(d.key, [span('x') / 2, span('y') / 2]);
         if (Math.max(span('x'), span('y')) < .10) warn(`tiny:${d.key}`, frame, `Required subject '${d.key}' is too small to read on a phone.`);
         if (!d.occlusion?.trim()) {
           const targets = [-.32, 0, .32].map(y => vec([d.center[0], d.center[1] + d.size[1] * y, d.center[2]]).applyMatrix4(transform));
@@ -169,11 +180,22 @@ export function pictureCheck({ shot, fps, aspect, first, last, stageAt, cameraAt
         currentBodies.set(d.key, body);
       }
     }
+    for (const [i, f] of focus.entries()) {
+      if (f.during && (local + 1e-6 < f.during[0] || local + 1e-6 >= f.during[1])) continue;
+      seenFocus.add(i);
+      const size = focusSizes.get(f.key);
+      if (!size) warn(`focus-hidden:${i}`, frame, `Focal detail '${f.key}' is not framed during its story beat.`);
+      else if (size.some((v,k) => v < f.minFill[k])) {
+        const percent = a => a.map(v => `${(v * 100).toFixed(1)}%`).join(' × ');
+        warn(`focus-tiny:${i}`, frame, `Focal detail '${f.key}' fills ${percent(size)} of frame; the shot calls for ${percent(f.minFill)}. Reframe the detail, not its declared bounds.`);
+      }
+    }
     if (!expected) warn('empty', frame, 'No required visible subject at this frame; key the opening object or action until the reveal.');
     previousBodies = currentBodies;
     previousVisible = visible;
   }
   for (const key of subjects.keys()) if (!seen.has(key)) report(first, `Subject '${key}' is never active on an output frame.`);
+  for (const [i, f] of focus.entries()) if (!seenFocus.has(i)) report(first, `Focus window for '${f.key}' contains no output frames.`);
   if (shot.stillReason === 'camera-reveal' && !cameraMoves) report(first, 'A camera-reveal needs visible camera travel, pan or focal change.');
   if (!stageMoves && !['held-beat', 'camera-reveal'].includes(shot.stillReason)) report(first, 'No visible subject motion evidenced. Animate the action/prop on its cue or document a held beat/camera reveal.');
   return last - first + 1;

@@ -91,7 +91,19 @@ export type ShotSubject = {
   occlusion?: string;
 };
 
+/** Keep one story-critical detail large enough for the chosen composition during a local time window. */
+export type ShotFocus = {
+  /** Key of an actual subject declared in subjects. */
+  key: string;
+  /** Minimum fractions [width, height] of the entire output frame. */
+  minFill: [number, number];
+  /** Optional half-open window in seconds from this cut. Defaults to the full take. */
+  during?: [number, number];
+};
+
 export type Shot = {
+  /** Visual priority, not camera target. A focus can be a hand, face or clue. */
+  focus?: ShotFocus[];
   /** Required on every shot of a picture-checked film. Key the actual JSX subject. */
   subjects?: ShotSubject[];
   /** A held expression/photo, or an authored camera reveal with no stage motion. Explain in the note and preview it. */

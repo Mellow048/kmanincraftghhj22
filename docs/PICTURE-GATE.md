@@ -22,6 +22,7 @@ Start by passing `World` to `defineFilm`. Rehearsal rejects a checked shot if it
   cue: '3.open',
   ...cam.front({ actor: feet, facing: yaw, dist: 5.4, to: 4.9 }),
   note: 'The kid lifts the latch; stay wide enough to read his hand and his reaction.',
+  focus: [{ key: 'latch', minFill: [.14, .10], during: [.23, .55] }],
   subjects: [
     { key: 'kid', center: [0, .82, 0], size: [.70, 1.64, .55], body: [.25, 1.64] },
     { key: 'latch', center: [0, 0, 0], size: [.30, .20, .18] },
@@ -34,6 +35,7 @@ Start by passing `World` to `defineFilm`. Rehearsal rejects a checked shot if it
 ```
 
 - **Key the actual subject.** Use a unique JSX key on the actor, prop, or group that owns the pictured action. Bounds are local to that element, relative to its `position`/rotation/scale and any ancestor R3F `<group>` transforms. For an intentional close-up, name the head or hands volume; for a walk, include the feet and upper body. Use actual dimensions, not the same box for a kid and a golem.
+- **Name what the eye must read.** `focus` specifies the actual detail's minimum fractions of frame **width and height**, and when it must reach that size. A shot can pass ordinary framing yet fail this requirement. Measure the actual spoon/latch/face, not the actor's whole body or an oversized proxy. Reframe or cut an insert if the detail is too small. This tests projected size only, not contrast, face direction, actual mesh visibility, or salience against the set.
 - **Make absence intentional.** `active: [start, end]` uses seconds from the cut (start inclusive, end exclusive). Use it for the second subject after a reveal. Key something that tells the story during the first interval. `occlusion: 'reason'` permits a deliberately hidden volume (e.g. in an over-the-shoulder shot); it does not permit cropping or solids intersection.
 - **Author physical routes.** Supply `body: [radius, height]` on required moving actors whose root is at their feet. Use `blockedRoute()` with the same obstacle marks you used for the set, and distance-coupled locomotion (`animDistance`). A pivot/sit or contact interaction may need a smaller pose-appropriate body; don't remove the other actor to pass the check.
 - **Declare awkward geometry.** The gate can inspect many axis-aligned Blocks/Vox in the world. Use named `<SolidBox>` proxies for compound or rotated scenery near the action, as well as moving obstacles returned directly by `stage()`. Mark the wall pieces *around* a door, not a solid cube that seals the opening. Use `blocksCamera={false}` only for an intentional camera nonblocker; it can still block actors.
@@ -48,7 +50,7 @@ Start by passing `World` to `defineFilm`. Rehearsal rejects a checked shot if it
 
 ### Approval before the full cloud render
 
-New starters set `openingReview: true`. Push the version to the working branch, then dispatch `render-preview.yml` for the opening (`frames=0-359` at 30 fps). Watch the rendered clip on a phone, muted first: action, consequence, then something new to wait for. Watch with sound for word/contact timing. A green check or a finished preview isn't approval. Stop if the action floats or two cuts tell the same fact. After the owner approves the preview, dispatch `render.yml` (or `render-one.yml`) with `approved_opening_run=<preview run ID>`. The workflow checks for the successful opening of the same film on the same branch and commit. If the source changes after preview, make a new proof. This gate does not apply retroactively to existing films.
+New starters set `openingReview: true`. Push the version to the working branch, then dispatch `render-preview.yml` for the opening (`frames=0-359` at 30 fps). Inspect the rendered frame at the action and the one immediately after the cut before handing it over. The preview input `review_frames` creates an extra sheet of exact offsets into that MP4. Watch the rendered clip on a phone, muted first: action, consequence, then something new to wait for. Watch with sound for word/contact timing. A green check or a finished preview isn't approval. Stop if the action floats or two cuts tell the same fact. After the owner approves the preview, dispatch `render.yml` (or `render-one.yml`) with `approved_opening_run=<preview run ID>`. The workflow checks for the successful opening of the same film on the same branch and commit. If the source changes after preview, make a new proof. This gate does not apply retroactively to existing films.
 
 ### What the source check cannot see
 

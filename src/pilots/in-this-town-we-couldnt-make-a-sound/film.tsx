@@ -8,11 +8,11 @@ export const film = defineFilm({
   title: "In This Town, We Couldn't Make a Sound",
   pictureCheck: true,
   openingReview: true,
-  look: 'hallway-night',
+  look: 'ward-night',
   post: { artStyle: 'classic-voxel' },
   audio: { src: 'audio/in-this-town-we-couldnt-make-a-sound/opening.wav' },
   audioCues: [{ at: 0, src: 'audio/in-this-town-we-couldnt-make-a-sound/opening-foley.wav' }],
-  captions: { words: timing.words, y: .74, motion: 'on-beat', highlightWords: ['WARDEN','SOUND','SPOON'] },
+  captions: { words: timing.words, y: .79, motion: 'on-beat', highlightWords: ['WARDEN','SOUND','SPOON'] },
   World,
   scenes: [scene1],
 });
