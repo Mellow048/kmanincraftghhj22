@@ -1,0 +1,445 @@
+{
+  "film": "in-this-town-my-sister-walked-across-the-snow",
+  "music": {
+    "track": "Topics/InThisTown/InThisTownMusic.aac",
+    "gain": -13.5,
+    "sections": [
+      {
+        "from": "1.hook",
+        "mood": "town",
+        "gain": 0,
+        "why": "Immediate forward motion"
+      },
+      {
+        "from": "2.door",
+        "mood": "curious",
+        "gain": -0.7,
+        "why": "Pull the music back for the boots and shovel flashback."
+      },
+      {
+        "from": "4.climb",
+        "mood": "tense",
+        "gain": -2,
+        "why": "Leave room for the bell and rescue"
+      },
+      {
+        "from": "5.same",
+        "mood": "hope",
+        "gain": 0,
+        "why": "Restore the brighter bed when the boots work"
+      },
+      {
+        "from": "6.late",
+        "mood": "hope",
+        "gain": -1,
+        "why": "Quiet warmth in the classroom"
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "1.hook",
+      "to": "5.hand",
+      "bed": "wind",
+      "trim": -3
+    },
+    {
+      "from": "6.late",
+      "to": "6.sub",
+      "bed": "classroom",
+      "trim": -1
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "1.hook",
+      "sfx": "gust",
+      "why": "Cold air over the bank",
+      "trim": 1
+    },
+    {
+      "cue": "1.hook",
+      "sfx": "crack",
+      "why": "The iron boot gives into powder",
+      "trim": 1,
+      "at": 0.55
+    },
+    {
+      "cue": "1.school",
+      "sfx": "rustle",
+      "why": "Her bag shifts as she looks back",
+      "trim": 1
+    },
+    {
+      "cue": "1.cross",
+      "sfx": "step_grass",
+      "why": "Leather meets the powder",
+      "trim": 1,
+      "at": 0.2,
+      "repeat": 3,
+      "every": 0.31
+    },
+    {
+      "cue": "1.drop",
+      "sfx": "drop",
+      "why": "The snow gives way",
+      "trim": 1
+    },
+    {
+      "cue": "1.drop",
+      "sfx": "thud",
+      "why": "He lands below the surface",
+      "trim": 1,
+      "at": 0.42
+    },
+    {
+      "cue": "1.close",
+      "sfx": "swish",
+      "why": "His arm waves her in",
+      "trim": 1
+    },
+    {
+      "cue": "1.chin",
+      "sfx": "debris",
+      "why": "Loose granules settle by his head",
+      "trim": 1,
+      "at": 0.25
+    },
+    {
+      "cue": "2.door",
+      "sfx": "creak",
+      "why": "The threshold flashback",
+      "trim": 1
+    },
+    {
+      "cue": "2.door",
+      "sfx": "step_wood",
+      "why": "She steps across the snowy porch",
+      "trim": 5,
+      "at": 0.32,
+      "repeat": 2,
+      "every": 0.31
+    },
+    {
+      "cue": "2.gift",
+      "sfx": "rustle",
+      "why": "She lifts the leather pair",
+      "trim": 1
+    },
+    {
+      "cue": "2.iron",
+      "sfx": "clank",
+      "why": "The iron boot knocks as he lifts it",
+      "trim": 1,
+      "at": 0.38
+    },
+    {
+      "cue": "2.no",
+      "sfx": "swish",
+      "why": "He waves the offer off",
+      "trim": 1
+    },
+    {
+      "cue": "2.bag",
+      "sfx": "rustle",
+      "why": "The school bag opens",
+      "trim": 1
+    },
+    {
+      "cue": "2.bag",
+      "sfx": "thud",
+      "why": "Boots settle in the bag",
+      "trim": 1,
+      "at": 0.6
+    },
+    {
+      "cue": "2.shovel",
+      "sfx": "scrape",
+      "why": "The blade catches the bag clasp",
+      "trim": 1,
+      "at": 0.24
+    },
+    {
+      "cue": "3.bridge",
+      "sfx": "step_stone",
+      "why": "They step along the stone crossing",
+      "trim": 1,
+      "at": 0.15,
+      "repeat": 3,
+      "every": 0.31
+    },
+    {
+      "cue": "3.ask",
+      "sfx": "rustle",
+      "why": "She slows beside him",
+      "trim": 1
+    },
+    {
+      "cue": "3.sure",
+      "sfx": "blip",
+      "why": "The breezy answer",
+      "trim": 1
+    },
+    {
+      "cue": "3.shortcut",
+      "sfx": "swish",
+      "why": "He points toward the drift",
+      "trim": 1
+    },
+    {
+      "cue": "3.step",
+      "sfx": "step_grass",
+      "why": "First step onto powder",
+      "trim": 1,
+      "at": 0.22,
+      "repeat": 2,
+      "every": 0.31
+    },
+    {
+      "cue": "3.held",
+      "sfx": "step_grass",
+      "why": "The snow supports both leather steps",
+      "trim": 5,
+      "at": 0.1,
+      "repeat": 2,
+      "every": 0.31
+    },
+    {
+      "cue": "3.copy",
+      "sfx": "clank",
+      "why": "His iron boot swings forward",
+      "trim": 1,
+      "at": 0.24
+    },
+    {
+      "cue": "3.copy",
+      "sfx": "crack",
+      "why": "The snow edge gives slightly",
+      "trim": 1,
+      "at": 0.6
+    },
+    {
+      "cue": "3.fell",
+      "sfx": "drop",
+      "why": "The floor drops away",
+      "trim": 1
+    },
+    {
+      "cue": "3.fell",
+      "sfx": "thud",
+      "why": "He falls into the powder",
+      "trim": 5,
+      "at": 0.39
+    },
+    {
+      "cue": "3.down",
+      "sfx": "debris",
+      "why": "The loose snow catches up with him",
+      "trim": 1
+    },
+    {
+      "cue": "4.climb",
+      "sfx": "scrape",
+      "why": "A hand scrapes the hard rim",
+      "trim": 1
+    },
+    {
+      "cue": "4.climb",
+      "sfx": "rustle",
+      "why": "His sleeve slips",
+      "trim": 1,
+      "at": 0.42
+    },
+    {
+      "cue": "4.sink",
+      "sfx": "dig",
+      "why": "The iron boots churn powder",
+      "trim": 1,
+      "at": 0.2,
+      "repeat": 2,
+      "every": 0.31
+    },
+    {
+      "cue": "4.bell",
+      "sfx": "school_bell",
+      "why": "First bell from the school",
+      "trim": 1,
+      "at": 0.14
+    },
+    {
+      "cue": "4.go",
+      "sfx": "gust",
+      "why": "Wind in the space between them",
+      "trim": 1
+    },
+    {
+      "cue": "4.steps",
+      "sfx": "step_grass",
+      "why": "Two reluctant footsteps",
+      "trim": 1,
+      "at": 0.15,
+      "repeat": 2,
+      "every": 0.31
+    },
+    {
+      "cue": "4.turn",
+      "sfx": "swish",
+      "why": "She turns back toward the hole",
+      "trim": 1
+    },
+    {
+      "cue": "4.bag",
+      "sfx": "thud",
+      "why": "The bag hits the paved edge",
+      "trim": 1,
+      "at": 0.49
+    },
+    {
+      "cue": "4.tool",
+      "sfx": "rustle",
+      "why": "She pulls the shovel handle free",
+      "trim": 1
+    },
+    {
+      "cue": "4.happy",
+      "sfx": "blip",
+      "why": "His relieved reaction",
+      "trim": 1
+    },
+    {
+      "cue": "5.dig",
+      "sfx": "dig",
+      "why": "Two shovel scoops cut a foothold",
+      "trim": 1,
+      "at": 0.2,
+      "repeat": 2,
+      "every": 0.31
+    },
+    {
+      "cue": "5.dig",
+      "sfx": "debris",
+      "why": "Snow falls from the fresh step",
+      "trim": 1,
+      "at": 0.55
+    },
+    {
+      "cue": "5.out",
+      "sfx": "scrape",
+      "why": "His sleeve pulls up past the ledge",
+      "trim": 1
+    },
+    {
+      "cue": "5.out",
+      "sfx": "thud",
+      "why": "He scrambles onto stone",
+      "trim": 1,
+      "at": 0.58
+    },
+    {
+      "cue": "5.bag",
+      "sfx": "rustle",
+      "why": "She rummages for the spare boots",
+      "trim": 1
+    },
+    {
+      "cue": "5.lap",
+      "sfx": "thud",
+      "why": "The leather pair lands on his lap",
+      "trim": 1,
+      "at": 0.5
+    },
+    {
+      "cue": "5.wear",
+      "sfx": "rustle",
+      "why": "He tugs the boots on",
+      "trim": 1
+    },
+    {
+      "cue": "5.same",
+      "sfx": "step_grass",
+      "why": "One deliberate step onto the same snow",
+      "trim": 1,
+      "at": 0.31
+    },
+    {
+      "cue": "5.stay",
+      "sfx": "step_grass",
+      "why": "Leather stays on top",
+      "trim": 1,
+      "at": 0.1,
+      "repeat": 2,
+      "every": 0.31
+    },
+    {
+      "cue": "5.stay",
+      "sfx": "chime",
+      "why": "The experiment works",
+      "trim": 1,
+      "at": 0.52
+    },
+    {
+      "cue": "5.said",
+      "sfx": "blip",
+      "why": "A sideways smile instead of a reply",
+      "trim": 1
+    },
+    {
+      "cue": "5.hand",
+      "sfx": "rustle",
+      "why": "She reaches her hand out",
+      "trim": 1
+    },
+    {
+      "cue": "6.late",
+      "sfx": "step_wood",
+      "why": "Quiet feet approach the classroom",
+      "trim": 5,
+      "at": 0.17,
+      "repeat": 3,
+      "every": 0.31
+    },
+    {
+      "cue": "6.class",
+      "sfx": "paper",
+      "why": "The class is already working",
+      "trim": 1
+    },
+    {
+      "cue": "6.letgo",
+      "sfx": "rustle",
+      "why": "He lowers his hand",
+      "trim": 1
+    },
+    {
+      "cue": "6.squeeze",
+      "sfx": "step_wood",
+      "why": "She leads him across the threshold",
+      "trim": 1,
+      "at": 0.17,
+      "repeat": 3,
+      "every": 0.31
+    },
+    {
+      "cue": "6.prints",
+      "sfx": "plink",
+      "why": "Meltwater on the warm wood",
+      "trim": 1
+    },
+    {
+      "cue": "6.front",
+      "sfx": "step_wood",
+      "why": "Her steps land before his",
+      "trim": 1,
+      "at": 0.18,
+      "repeat": 3,
+      "every": 0.31
+    },
+    {
+      "cue": "6.sub",
+      "sfx": "ding",
+      "why": "The story has landed; closing button",
+      "trim": 1,
+      "at": 0.5
+    }
+  ]
+}

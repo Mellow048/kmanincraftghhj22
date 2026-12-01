@@ -1,0 +1,114 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-my-sister-walked-across-the-snow",
+  "mix": "public/audio/in-this-town-my-sister-walked-across-the-snow/mix.mp3",
+  "seconds": 85.8667,
+  "built_from": {
+    "timing.json": "91417de47134815c79b68d1dcbd0e6a80a7bae3a",
+    "sound.json": "a92a9d31d983e18836c0ecd6b696ab485144a9b8",
+    "narration.mp3": "164432cf9ba54ffdbdd2f41631afaaa951e0aba9"
+  },
+  "mix_sha1": "e57d4a70bcec133ed388617b7dcac106851e6028",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "2.door",
+      "mood": "curious",
+      "at": 12.87
+    },
+    {
+      "from": "4.climb",
+      "mood": "tense",
+      "at": 40.73
+    },
+    {
+      "from": "5.same",
+      "mood": "hope",
+      "at": 63.93
+    },
+    {
+      "from": "6.late",
+      "mood": "hope",
+      "at": 71.5
+    }
+  ],
+  "music_file": {
+    "path": "Topics/InThisTown/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 2,
+  "measured": {
+    "musicUnderVoiceDb": 15.5,
+    "secondsWithoutMusic": 0.5,
+    "bedsUnderVoiceDb": 27.4,
+    "sfx": 73,
+    "sfxPerMinute": 51.0,
+    "sfxKinds": 20,
+    "longestGapSeconds": 3.3,
+    "longestGapAt": 9.5,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 13.8,
+    "voiceOverRestWorstDb": 4.5,
+    "voiceOverRestWorst": [
+      {
+        "db": 4.5,
+        "t": 74.6,
+        "cue": "6.class",
+        "sounding": [
+          "rustle"
+        ]
+      },
+      {
+        "db": 4.7,
+        "t": 44.2,
+        "cue": "4.bell",
+        "sounding": [
+          "gust",
+          "school_bell"
+        ]
+      },
+      {
+        "db": 4.8,
+        "t": 0.5,
+        "cue": "1.hook",
+        "sounding": [
+          "crack",
+          "gust"
+        ]
+      },
+      {
+        "db": 6.0,
+        "t": 14.9,
+        "cue": "2.door",
+        "sounding": [
+          "rustle"
+        ]
+      },
+      {
+        "db": 6.0,
+        "t": 6.0,
+        "cue": "1.cross",
+        "sounding": [
+          "drop"
+        ]
+      },
+      {
+        "db": 6.5,
+        "t": 66.0,
+        "cue": "5.stay",
+        "sounding": [
+          "chime",
+          "step_grass"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -1.5,
+    "limiterMaxDb": 1.2
+  },
+  "failures": []
+}

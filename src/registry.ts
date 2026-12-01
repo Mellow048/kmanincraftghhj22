@@ -1,3 +1,4 @@
+import { film as snowDay } from "./videos/in-this-town-my-sister-walked-across-the-snow/film";
 import { film as theSchedule } from "./videos/the-schedule/film";
 import { film as theHallway } from "./videos/the-hallway/film";
 import { film as monsterEgg } from "./videos/in-this-town-monster-egg/film";
@@ -68,6 +69,7 @@ import { film as thePrisonersDilemmaExplainedUsingMinecraft } from "./videos/the
  * `npm run new -- "My Title"` appends to this list automatically.
  */
 export const FILMS = [
+  snowDay,
   theSchedule,
   theHallway,
   monsterEgg,

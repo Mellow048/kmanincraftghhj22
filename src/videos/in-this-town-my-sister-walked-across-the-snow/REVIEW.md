@@ -1,0 +1,6 @@
+# Production review — My Sister Walked Across the Snow
+
+- **Reference transfer:** In *Enderman Parents*, the first relationship is legible from silhouettes before the voice explains it. Here the first image contrasts two children on the same drift: her leather soles stay level; his armored boot and body sink. Different want (walk her to school), action (pack and lend boots), and last image (she leads).
+- **Continuity:** The bag contains the spare boots and the little shovel before either is used. The test steps mirror the earlier iron-boot framing. The last prints and the door make the change of leader visible. On preview, check the fall, the boot colors, and whether the caption line competes with the snow edge.
+- **Sound:** Owner-selected voice, 1× speech tempo; long gaps cut before alignment. The 04-first-bell word sidecar maps measured spans from the original take through the dead-air edits. Cue-locked crunch, bell and footsteps over the topic's own background track.
+- **Proof:** All video rendering is performed on GitHub Actions. The source rehearsal checks subject bounds and solids, not the rendered shader, captions, foot contacts, or acting. No local render or playback sign-off is implied.
