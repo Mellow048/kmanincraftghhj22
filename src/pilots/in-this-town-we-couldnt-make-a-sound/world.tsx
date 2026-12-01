@@ -50,6 +50,10 @@ export function World() { return <>
   <Vox kind="stoneBrick" tint="#525765" position={[-1.71,1.6,-6.63]} size={[.68,3.2,.78]} />
   <Vox kind="stoneBrick" tint="#4f5360" position={[-.02,3.24,-6.63]} size={[4,.29,.81]} />
   <Lantern at={[1.63,2.23,-6.18]}/>
+  {/* Keys identify the person doing each beat; distant vaults can stay dark. */}
+  <directionalLight position={[-2.6,5,4.8]} color="#f4dfbc" intensity={.56}/>
+  <pointLight position={[.35,3.05,.85]} color="#ffd3a0" intensity={19} distance={7}/>
+  <pointLight position={[.10,2.06,-4.41]} color="#d9b997" intensity={15} distance={6}/>
   <pointLight position={[-1.80,2.20,2.78]} color="#ffcc91" intensity={31} distance={7} />
   <pointLight position={[2.25,2.6,-1.65]} color="#87b2b0" intensity={10} distance={7} />
   <pointLight position={[-2.8,2.0,-6.3]} color="#ffc17b" intensity={46} distance={8} />

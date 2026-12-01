@@ -59,7 +59,7 @@ export const scene1=storyScene(timing,{
     },
     {
       cue:'1.rule',cut:.59,zone:'market',subjects:[boy],focus:[{key:'boy',minFill:[.14,.095],during:[0,1.32]}],
-      ...cam.hold({on:[-.53,1.28,.32],dist:3.45,yaw:5,pitch:4,fov:41}),
+      ...cam.hold({on:[-.47,1.32,.33],dist:3.45,yaw:44,pitch:4,fov:41}),
       note:'Cut after the catch to the kid’s face, with an unmistakable Warden shoulder on the right. He flinches back, follows the hand up and realizes Dad was helping.',
       stage:(_, {sceneTime})=>Catch(sceneTime),
     },

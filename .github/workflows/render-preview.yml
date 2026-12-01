@@ -110,7 +110,7 @@ jobs:
               -vf "select='$expr',scale=144:256,tile=4x3:padding=4:margin=4" \
               -frames:v 1 -q:v 10 -update 1 "out/${COMPOSITION}-review.jpg"
             # Also publish small JPEG chunks via the checks API when artifact CDN access is unavailable.
-            python3 -c 'from pathlib import Path; import base64,sys; data=base64.b64encode(Path(sys.argv[1]).read_bytes()).decode(); print("\n".join(f"::notice title=preview-review-{i//3500:03d}::{data[i:i+3500]}" for i in range(0,len(data),3500)))' "out/${COMPOSITION}-review.jpg"
+            python3 -c 'from pathlib import Path; import base64,sys; data=base64.b64encode(Path(sys.argv[1]).read_bytes()).decode(); print("\n".join(f"::notice title=preview-review-{i//6000:03d}::{data[i:i+6000]}" for i in range(0,min(60000,len(data)),6000)))' "out/${COMPOSITION}-review.jpg"
           fi
 
       - name: Upload preview artifact
