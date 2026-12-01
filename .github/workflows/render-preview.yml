@@ -68,11 +68,13 @@ jobs:
           set -o pipefail
           mkdir -p out
           public_args=()
-          if [ "$COMPOSITION" = "chickens-had-the-keys" ]; then
-            mkdir -p out/pilot-public/audio
-            cp -R public/audio/chickens-had-the-keys out/pilot-public/audio/
-            public_args+=(--public-dir=out/pilot-public)
-          fi
+          case "$COMPOSITION" in
+            chickens-had-the-keys|in-this-town-we-couldnt-make-a-sound)
+              mkdir -p out/pilot-public/audio
+              cp -R "public/audio/$COMPOSITION" out/pilot-public/audio/
+              public_args+=(--public-dir=out/pilot-public)
+              ;;
+          esac
           npx remotion render src/index.ts "$COMPOSITION" "out/${COMPOSITION}-preview.mp4" \
             --frames="$FRAMES" --scale="$SCALE" "${public_args[@]}" \
             --codec=h264 --crf=18 --concurrency="$CONCURRENCY" --gl=swangle --timeout=240000 \
