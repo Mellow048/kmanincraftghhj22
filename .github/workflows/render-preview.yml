@@ -95,6 +95,9 @@ jobs:
           "$ffmpeg_bin" -hide_banner -loglevel error -y -i "out/${COMPOSITION}-preview.mp4" \
             -vf "fps=1:start_time=0,scale=144:256,tile=4x3:padding=4:margin=4" \
             -frames:v 1 -update 1 "out/${COMPOSITION}-contact.jpg"
+          "$ffmpeg_bin" -hide_banner -loglevel error -y -i "out/${COMPOSITION}-preview.mp4" \
+            -vf "fps=8:start_time=0,scale=144:256,tile=4x3:padding=4:margin=4" \
+            -frames:v 1 -update 1 "out/${COMPOSITION}-first-action.jpg"
 
       - name: Upload preview artifact
         uses: actions/upload-artifact@v4
@@ -103,6 +106,7 @@ jobs:
           path: |
             out/${{ inputs.composition }}-preview.mp4
             out/${{ inputs.composition }}-contact.jpg
+            out/${{ inputs.composition }}-first-action.jpg
             rehearse.log
           retention-days: 14
           compression-level: 0
@@ -147,4 +151,5 @@ jobs:
           files: |
             out/${{ inputs.composition }}-preview.mp4
             out/${{ inputs.composition }}-contact.jpg
+            out/${{ inputs.composition }}-first-action.jpg
           token: ${{ secrets.GITHUB_TOKEN }}

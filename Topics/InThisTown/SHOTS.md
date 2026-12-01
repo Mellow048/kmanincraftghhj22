@@ -1,6 +1,6 @@
 # Shooting an "In This Town" film
 
-> **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second; no two shots in a row alike; every scene has an environment shot, a travelling shot and an odd angle; the owner's outline is the story.
+> **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second. The owner's outline is the story. Use contrast and different angles where they help a viewer follow it; do not collect camera types at the expense of an action.
 
 What the reference video does with the picture, measured, and how we do the same in Minecraft blocks.
 The evidence is in [`reference/treehouse/`](reference/treehouse/README.md): look at the contact sheets before you
@@ -55,11 +55,11 @@ and low. The bright town again for one second. Then the subscribe sign, straight
 
 `topic.json` holds the numbers that `npm run check` enforces.
 
-1. **One script line, one shot.** The line names what the shot shows. 5–12 words is normal; over 18 is two shots.
-2. **Median shot between 1.4 and 2.3 seconds.** No shot over 6. Use a 4–6 second shot three or four times, for waiting.
-3. **Every shot moves**, and moves one way. Use a camera recipe (section 5).
+1. **Cut on a change in the picture, not every line break.** A continuous take may cover several cues with `through`. Use a cut inside a single line if the insert or reaction makes the cause clearer.
+2. **1.4–2.3 seconds is a reference range, not an editing target.** Use a longer hold only when the action, decision or reveal earns it.
+3. **Hold for contact and reaction.** Use `cam.hold` when the picture carries the beat. Start and stop any lens travel on purpose with `cam.during`.
 4. **Come back to the teller** at least every third shot.
-5. **Change the face on the cut**, not during the shot.
+5. **Show the face changing on the event.** Do not cut away before the reaction or reset the acting at a line break.
 6. **Fill the frame.** A person is a medium shot unless the place is the point. Lens 30–46°. Never the 76–88° of
    version 1, which made everyone small.
 7. **One colour world per act.** Set `look` on the shot when the act changes.
@@ -99,7 +99,8 @@ and low. The bright town again for one second. Then the subscribe sign, straight
 
 | Recipe | What it is | Use it for |
 |---|---|---|
-| `cam.push` | Dolly in (`to` smaller than `dist`) or pull out | Almost everything. Faces, objects, reveals |
+| `cam.hold` | Deliberate locked frame | Read a relationship, contact, or reaction without sliding the frame |
+| `cam.push` | Dolly in (`to` smaller than `dist`) or pull out | A specific reveal or shift in attention, not an automatic move |
 | `cam.orbit` | Swing around the subject from `yaw` to `yawTo` | A thought, a decision, a reveal of what is behind someone |
 | `cam.pan` | Camera fixed, the look sweeps from `on` to `onTo` | Along a row, from a face to what it sees |
 | `cam.truck` | Camera and look slide together | Beside a walker |

@@ -1,6 +1,6 @@
 # Writing an "In This Town" script
 
-> **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second; no two shots in a row alike; every scene has an environment shot, a travelling shot and an odd angle; the owner's outline is the story.
+> **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second. The owner's outline is the story. [`SHOTS.md`](SHOTS.md) explains which camera changes help the story and when to hold instead.
 
 This is a study of one script, and then the rules we take from it.
 

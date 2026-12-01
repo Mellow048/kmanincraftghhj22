@@ -13,7 +13,7 @@ import { loadFilm } from '../scripts/rehearse.mjs';
 import { assertOpeningProof } from '../scripts/require-opening-review.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
+const bundle = await build({ stdin: { contents: ['caption-beat', 'blocking', 'footing', 'anim', 'story', 'cam', 'Camera', 'math', 'defineFilm'].map(s => `export * from './src/engine/${s}';`).join('\n'), resolveDir: root }, bundle: true, format: 'esm', write: false, packages: 'external' });
 const cacheDir = path.join(root, 'node_modules/.cache');
 fs.mkdirSync(cacheDir, { recursive: true });
 const bundleFile = path.join(cacheDir, `direction-test-${process.pid}.mjs`);
@@ -26,6 +26,34 @@ try {
 }
 const { actionProgress, beatFrames, captionBeat, captionPixel, blockedRoute, groundedHip, gaitPose, PX, walkSegment, shotEase, easings, sampleCameraPose } = mod;
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} != ${b}`);
+
+test('camera travel uses its own clock, then settles; a hold has no automatic drift', () => {
+  const { cam, defineFilm } = mod;
+  const hold = { ...cam.hold({ on:[0,1,0], dist:4 }), at:0, dur:4 };
+  assert.deepEqual(sampleCameraPose(hold,0), sampleCameraPose(hold,3));
+  const move = cam.during(cam.truck({ on:[0,1,0], dist:4, by:[2,0,0] }), .2, .6);
+  const shot = { ...move, at:1, dur:4 };
+  near(sampleCameraPose(shot,1.1).position.x, 0);
+  near(sampleCameraPose(shot,1.4).position.x, 1);
+  near(sampleCameraPose(shot,1.65).position.x, 2);
+  assert.deepEqual(sampleCameraPose(shot,1.65), sampleCameraPose(shot,4));
+  assert.throws(() => defineFilm({ id:'bad-window', scenes:[{ id:'scene1', duration:.3,
+    shots:[{ ...move, at:0, dur:.3, note:'late move' }] }] }), /must fit inside a moving shot/);
+});
+
+test('a continuous take spans cue breaks and shares scene time across angle changes', () => {
+  const { storyScene } = mod;
+  const timing = { cues:[{id:'a',start:2,end:3},{id:'b',start:3,end:4},{id:'c',start:4,end:5}] };
+  const stage = (t, info) => [t, info.sceneTime];
+  const take = { cue:'a', through:'b', stage };
+  const cut = storyScene(timing, { id:'scene1', shots:[take,{cue:'c',stage},{cue:'c',cut:.5,stage}] });
+  assert.equal(cut.duration,3);
+  assert.deepEqual(cut.shots.map(s=>s.dur),[2,.5,.5]);
+  assert.deepEqual(cut.shots.flatMap(s=>s.cueOnsets),[{id:'a',at:0},{id:'b',at:1},{id:'c',at:2}]);
+  assert.deepEqual(cut.sampleStage(2,.2),[.2,2.7]);
+  assert.throws(()=>storyScene(timing,{id:'scene1',shots:[take,{cue:'b',cut:.5,stage}]}),/already covered/);
+  assert.throws(()=>storyScene({cues:[timing.cues[0],{...timing.cues[1],start:3.1}]},{id:'scene1',shots:[take]}),/contiguous/);
+});
 
 test('physical action and walking speed do not depend on the length of a narration cue', () => {
   near(actionProgress(.45, .5, .2), 0);

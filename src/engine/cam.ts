@@ -6,8 +6,8 @@ import type { Shot } from "./types";
  *
  *   ...cam.push({ on: [0, 1.5, 0], dist: 3, to: 2.3, yaw: 20 })
  *
- * Every recipe MOVES. That is the point: a fast-cut film dies on a locked-off
- * frame, and a hand-typed from/to pair is where still frames and typos come from.
+ * The camera can hold while the actor moves, or travel only during a reveal.
+ * Choose the composition first; do not add travel to satisfy a recipe quota.
  *
  * Angles are degrees.
  *   yaw   — where the camera stands around the subject. 0 = on the +Z side,
@@ -54,6 +54,17 @@ type Framing = {
 };
 
 export const cam = {
+  /** A true lock. Put story motion in the frame instead of moving the frame. */
+  hold(o: Framing): Pick<Shot, "from" | "target" | "fov" | "screenOffset" | "locked"> {
+    return { from: around(o.on, o.dist, o.yaw, o.pitch), target: o.on, fov: o.fov ?? 40,
+      screenOffset: o.screenOffset, locked: true };
+  },
+
+  /** Ask a move to start/finish in shot-local seconds, then hold its last frame. */
+  during(move: Move, start: number, end: number): Move & Pick<Shot, "cameraWindow"> {
+    return { ...move, cameraWindow: [start, end] };
+  },
+
   /** Minimum distance (metres) so a subject of `heightMetres` fits cleanly inside `fillRatio` of the 9:16 height. */
   fitHeight(heightMetres: number, fov = 42, fillRatio = 0.72): number {
     const span = heightMetres / Math.max(0.1, fillRatio);

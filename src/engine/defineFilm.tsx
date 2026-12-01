@@ -226,6 +226,12 @@ export function defineFilm(config: FilmConfig): Film {
     if (scene.duration <= 0) throw new Error(`Scene "${scene.id}" needs a positive duration.`);
     if (scene.shots.length === 0) throw new Error(`Scene "${scene.id}" has no shots.`);
     for (const shot of scene.shots) {
+      if (shot.cameraWindow) {
+        const [start, end] = shot.cameraWindow;
+        if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start || end > shot.dur + 1e-6 || shot.locked) {
+          throw new Error(`Camera window for "${config.id}/${scene.id}/${shot.cue ?? shot.at}" must fit inside a moving shot.`);
+        }
+      }
       if (!shot.note) throw new Error(`A shot in "${scene.id}" is missing its storytelling note.`);
     }
   }

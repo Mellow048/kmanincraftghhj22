@@ -23,9 +23,10 @@ const Stall = ({ at, cloth }: { at: Vec3; cloth: string }) => <group position={a
   <Lantern at={[-.85,2.27,-.2]}/>
 </group>;
 
-export function World() { return <Zone name="market">
+export function World() { return <>
+<Zone name="market">
   <Vox kind="stoneBrick" position={[0,-.25,-3.5]} size={[26,.5,26]} tint="#474454" />
-  {Array.from({length:22},(_,i)=><Vox key={i} kind="wool" tile={.7} position={[-.18+(i%2)*.03,.018,5.7-i*.89]} size={[3.5,.04,.88]} tint={['#5c687b','#627384','#637583'][i%3]} />)}
+  {Array.from({length:22},(_,i)=><Vox key={i} kind="wool" tile={.7} position={[-.18+(i%2)*.03,.018,5.7-i*.89]} size={[2.92,.04,.88]} tint={['#5c687b','#627384','#637583'][i%3]} />)}
   <Vox kind="basalt" position={[0,6,-10.3]} size={[36,12,2]} tint="#242c39" tile={1.5} />
   <Vox kind="basalt" position={[-10.5,6,-2]} size={[2,12,22]} tint="#303744" tile={1.5} />
   <Vox kind="basalt" position={[11.5,6,-3]} size={[2,12,24]} tint="#29313e" tile={1.5} />
@@ -43,11 +44,22 @@ export function World() { return <Zone name="market">
       <Block position={[.08,.031,-.04]} size={[.07+(i%3)*.038,.012,.076]} color="#57c5b6" emissive="#27adb9" emissiveIntensity={.32}/>
     </group>;
   })}
-  <pointLight position={[-2.3,2.7,2.45]} color="#ffdab1" intensity={27} distance={9} />
-  <pointLight position={[2.25,2.6,-1.65]} color="#79dfd7" intensity={19} distance={8} />
+  <pointLight position={[-2.3,2.7,2.45]} color="#ffdab1" intensity={31} distance={9} />
+  <pointLight position={[2.25,2.6,-1.65]} color="#79dfd7" intensity={23} distance={8} />
   <pointLight position={[-2.8,2.0,-6.3]} color="#f4b673" intensity={13} distance={8} />
   <LightPool position={[-2.85,.038,-2.3]} width={2.5} depth={3} color="#f8b16f" opacity={.075}/>
   <Glow position={[4.02,1.87,-6.53]} size={.46} color="#ffc076" opacity={.1} />
   <GodRay position={[4.7,3,-8.8]} width={4} height={7} color="#5ad6c8" opacity={.028}/>
   <Dust position={[0,2.4,-5.8]} area={[12,5,6]} color="#6cb1ae" size={.027} count={22} opacity={.48} />
-</Zone>; }
+</Zone>
+<Zone name="bridge">
+  <Vox kind="stoneBrick" tint="#454452" position={[.55,-.34,-.26]} size={[2.35,.68,3.4]} />
+  <Vox kind="stoneBrick" tint="#3d4353" position={[.48,-1.45,-2.7]} size={[4.1,.6,1.2]} />
+  <Vox kind="basalt" tint="#473f4a" position={[-.72,1.2,.15]} size={[.68,2.4,.67]} />
+  <Vox kind="stoneBrick" tint="#3f4b57" position={[1.88,1.58,-2.4]} size={[.88,3.15,.83]} />
+  <Vox kind="basalt" tint="#283846" position={[0,2.3,-5.4]} size={[14,6,1.3]} />
+  <Vox kind="wool" tint="#7b818a" position={[.15,.02,1.07]} size={[1.18,.04,.63]} tile={.65} />
+  <Vox kind="wool" tint="#717881" position={[-.14,.02,.53]} size={[.46,.04,.41]} tile={.65} />
+  <pointLight position={[.2,1.25,.95]} color="#8edbcf" intensity={8} distance={5}/>
+  <pointLight position={[2.45,1.6,-2.8]} color="#92bccf" intensity={11} distance={6}/>
+</Zone></>; }

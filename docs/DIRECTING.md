@@ -28,6 +28,8 @@ For each beat, name the **cue/word**, who starts the action, what changes on scr
 
 `p` is percentage of the *shot*, not speed. Use it for shot-wide envelopes, not steps, falls, impacts, handoffs or reactions. In `stage(t)`, use `wordAt` to place contact, then `actionProgress(t, start, seconds, ease)` to time the action independently. For example, `actionProgress(t, wordAt(cue, 'snapped'), .17, 'outCubic')` triggers a short recoil on the word regardless of how long the line runs. For curved blocking use `route.atSpeed(t, start, metresPerSecond)` from `blockedRoute()`; switch back to idle after arrival. For a straight move, use `walkSegment` with explicit local times. If an action won't fit, shorten the route, cut on contact, or split across angles; don't stretch or squeeze every action to fill its cue.
 
+The voice clock tells you where the words are, not how long a hand should move or when the picture should cut. Use `through: '1.next'` to keep an action playing across adjacent cues. Use `stage(_, {sceneTime})` with a shared stage function to preserve the same performance, props and blocking across camera cuts. Use `cam.hold(...)` for a truly still lens. Use `cam.during(cam.truck(...), .12, .74)` (seconds from the cut) to finish a reframe while the actor is still speaking. Keep the lens with a moving subject only until you have revealed what matters.
+
 A locked camera showing a change is a complete shot. Mark `locked: true` and say why the frame holds. Use an insert for contact, a track for travel, a reversal for reaction. If a move adds neither information nor emphasis, remove it. Look notes for light lens travel, repeated directions and slow locomotion call for review, not a quota of pushes, orbits or footsteps.
 
 ## Captions, sound and shaders

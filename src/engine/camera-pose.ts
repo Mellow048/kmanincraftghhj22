@@ -58,8 +58,12 @@ export function shotEase(ease: EaseName, p: number, dur: number): number {
 
 /** Camera pose at an output frame, before any legacy collision rescue. */
 export function sampleCameraPose(shot: Shot, t: number, aspect = 9 / 16) {
-  const p = clamp01((t - shot.at) / Math.max(shot.dur, 1e-6));
-  const e = shotEase(shot.ease ?? "inOutCubic", p, shot.dur);
+  const [start, end] = shot.cameraWindow ?? [0, shot.dur];
+  const travel = end - start;
+  const p = clamp01((t - shot.at - start) / Math.max(travel, 1e-6));
+  // Explicit windows deliberately settle; the legacy outExpo tail exists only on old full-shot moves.
+  const ease = shot.ease ?? "inOutCubic";
+  const e = shot.cameraWindow ? easings[ease](p) : shotEase(ease, p, shot.dur);
 
   // Camera position (deterministic: never snaps/flicks via runtime raycasts)
   const position = samplePath(shot.path, shot.from, shot.to, e, shot.arc ?? 0);
@@ -105,7 +109,7 @@ export function sampleCameraPose(shot: Shot, t: number, aspect = 9 / 16) {
   }
 
   // Operator breathing: subtle 0.01 baseline so no shot feels like a dead tripod (pass handheld: 0 to lock).
-  const hhAmp = shot.handheld !== undefined ? shot.handheld : 0.01;
+  const hhAmp = shot.locked ? 0 : (shot.handheld ?? (shot.cameraWindow ? 0 : 0.01));
   if (hhAmp > 0) {
     const amp = hhAmp;
     position.x += wobble(t * 0.53, 11) * amp;

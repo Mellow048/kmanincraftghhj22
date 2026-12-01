@@ -375,3 +375,7 @@ Taken from the outlines he wrote himself (`outlines/`) and from what he said abo
 
 - The faster snow preview still didn't solve the owner's retention concern: “I walked my sister to her first day of school” spends the hook on an ordinary errand. A better cut can't make that question worth waiting for. In the Warden idea the package errand is **the route to the strange discovery**, not the reason to click or stay.
 - Use *Enderman Parents* as a study in successive questions: open on an impossible fact and its visible consequence, then introduce a discovery that changes the kid's goal. Don't just list lore or copy the old plot. For the Warden film, lead with the silent town and its reacting Warden family, then the chest and first song. After the hook works, use animated actions and camera changes that help reveal information; don't use motion as a substitute for the hook.
+
+## 2026-12-01 — Warden opening: direction before motion
+
+The first cloud preview was stiff despite passing motion and framing checks. The owner preferred the independent six-second doorway study: a readable subject and goal in one frame, a short action on contact, and a reveal that changes the picture. For new cuts, that priority overrides the old camera-type checklist above: cut for a new fact or point of view that helps, not merely to tick off an angle. Judge the new opening in motion; no test here measures retention.

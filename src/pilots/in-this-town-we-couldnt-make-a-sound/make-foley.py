@@ -7,7 +7,7 @@ import struct
 import wave
 
 RATE = 44100
-samples = [0.0] * (14 * RATE)
+samples = [0.0] * (15 * RATE)
 noise = random.Random(23)
 
 
@@ -21,12 +21,12 @@ def tick(at, seconds, amp, hz, grit):
 
 
 # Soft scrape into the hand (no floor clang). Quiet wool feet behind the narrator.
-tick(.34, .13, .085, 260, .82)
+tick(.28, .13, .085, 260, .82)
 for t in (5.88, 6.25, 6.63, 7.0):
     tick(t, .14, .046, 103, .68)
 # Off-centre parcel strikes exposed stone, just before the visible heads turn.
-tick(7.81, .29, .24, 144, .49)
-tick(7.87, .26, .039, 257, .24)
+tick(7.88, .29, .24, 144, .49)
+tick(7.93, .26, .039, 257, .24)
 
 out = Path(__file__).resolve().parents[3] / 'public/audio/in-this-town-we-couldnt-make-a-sound/opening-foley.wav'
 with wave.open(str(out), 'wb') as file:

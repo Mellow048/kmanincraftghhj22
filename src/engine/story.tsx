@@ -30,6 +30,8 @@ export type Timing = {
 };
 
 export type StageInfo = {
+  /** Continuous seconds since scene start, unchanged by cutting to another camera. */
+  sceneTime: number;
   /** Length of this shot in seconds. */
   dur: number;
   /** 0 at the cut in, 1 at the cut out. For shot-wide envelopes only; time
@@ -40,6 +42,8 @@ export type StageInfo = {
 export type StoryShot = Omit<Shot, "at" | "dur" | "cue"> & {
   /** Id of the narration line this shot is cut to. */
   cue: string;
+  /** Keep the take rolling through this later, contiguous cue (inclusive). */
+  through?: string;
   /**
    * A cut INSIDE a line. Leave it out and the shot starts with the line. Give seconds (into the line) and this
    * shot takes over from the one before it, which must be on the same cue: an action line can be three or four
@@ -79,35 +83,42 @@ export function storyScene(timing: Timing, def: StorySceneDef): SceneDef {
 
   let cursor = start;
   let previous = "";
-  const begins: number[] = def.shots.map((shot) => {
+  let previousIndex = -1;
+  const groups = def.shots.map((shot) => {
     const cue = cueOf(timing, shot.cue, def.id);
-    if (shot.cut !== undefined && shot.cut > 0) {
-      if (shot.cue !== previous) throw new Error(`[${def.id}] shot "${shot.cue}" has \`cut\` but the shot before it is on another cue.`);
-      if (cue.start + shot.cut >= cue.end) throw new Error(`[${def.id}] shot "${shot.cue}" cuts at ${shot.cut}s, after its line has ended.`);
-      return cue.start + shot.cut;
+    const i = timing.cues.indexOf(cue);
+    const last = shot.through ? timing.cues.indexOf(cueOf(timing, shot.through, def.id)) : i;
+    if (last < i) throw new Error(`[${def.id}] through must not precede its first cue.`);
+    const cut = shot.cut ?? 0;
+    if (!Number.isFinite(cut) || cut < 0 || cut >= cue.end - cue.start) {
+      throw new Error(`[${def.id}] shot "${shot.cue}" cuts outside its cue.`);
     }
-    if (Math.abs(cue.start - cursor) > 1e-3) {
-      throw new Error(
-        `[${def.id}] cue "${shot.cue}" starts at ${cue.start}s but the previous shot ends at ${cursor.toFixed(3)}s. ` +
-          `Shots in a scene must follow narration.md line by line, with none skipped.`,
-      );
+    if (cut > 0) {
+      if (shot.cue !== previous || previousIndex !== i) throw new Error(`[${def.id}] shot "${shot.cue}" cannot cut inside a cue already covered by another take.`);
+    } else if (Math.abs(cue.start - cursor) > 1e-3 || (previousIndex >= 0 && i !== previousIndex + 1)) {
+      throw new Error(`[${def.id}] cue ${shot.cue} must follow the previous take in order.`);
     }
-    cursor = cue.end;
+    const onsets = timing.cues.slice(i, last + 1);
+    if (onsets.some((c, n) => n > 0 && Math.abs(c.start - onsets[n - 1].end) > 1e-3)) {
+      throw new Error(`[${def.id}] a take can only extend through contiguous cues.`);
+    }
+    cursor = onsets[onsets.length - 1].end;
     previous = shot.cue;
-    return cue.start;
+    previousIndex = last;
+    return { begin: cue.start + cut, end: cursor, onsets: cut ? onsets.slice(1) : onsets };
   });
   const shots: Shot[] = def.shots.map((shot, i) => {
-    const cue = cueOf(timing, shot.cue, def.id);
+    const { begin, end: tail, onsets } = groups[i];
     const next = def.shots[i + 1];
-    const end = next && next.cut !== undefined && next.cut > 0 ? begins[i + 1] : cue.end;
-    if (end - begins[i] < 0.1) throw new Error(`[${def.id}] shot ${i} on "${shot.cue}" is shorter than a tenth of a second.`);
-    const { stage: _stage, cut: _cut, ...camera } = shot;
-    return { ...camera, at: begins[i] - start, dur: end - begins[i] };
+    const end = next?.cut ? groups[i + 1].begin : tail;
+    if (end - begin < 0.1) throw new Error(`[${def.id}] shot ${i} on "${shot.cue}" is shorter than a tenth of a second.`);
+    const { stage: _stage, cut: _cut, through: _through, ...camera } = shot;
+    return { ...camera, at: begin - start, dur: end - begin, cueOnsets: onsets.map(c => ({ id: c.id, at: c.start - start })) };
   });
 
   const sampleStage = (index: number, local: number) => {
-    const dur = shots[index].dur;
-    return def.shots[index].stage?.(local, { dur, p: clamp01(local / dur) });
+    const { dur, at } = shots[index];
+    return def.shots[index].stage?.(local, { dur, p: clamp01(local / dur), sceneTime: at + local });
   };
   const Component: React.FC = () => {
     const t = useTime();

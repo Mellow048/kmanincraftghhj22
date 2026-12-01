@@ -1,11 +1,11 @@
-import { Block, MinecraftAvatar, Vox, actionProgress } from '../../engine';
+import { Block, MinecraftAvatar, Vox, actionProgress, walkSegment } from '../../engine';
 import type { Vec3 } from '../../engine';
 import { Euler, Quaternion, Vector3 } from 'three';
 
 export const mix = (a:Vec3,b:Vec3,p:number):Vec3 => [a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p,a[2]+(b[2]-a[2])*p];
-export const catchPoint:Vec3 = [-.16,.37,.57];
-export const dadMark:Vec3 = [.64,.04,-.35];
-export const childMark:Vec3 = [-.53,.04,.38];
+export const catchPoint:Vec3 = [-.14,.55,.46];
+export const dadMark:Vec3 = [.47,.04,-.53];
+export const childMark:Vec3 = [-.53,.04,.42];
 const teal = '#244753';
 
 const Limb = ({ from, to, width, tint }: { from:Vec3; to:Vec3; width:number; tint:string }) => {
@@ -60,20 +60,32 @@ export function Spoon({ at, angle=0 }: {at:Vec3; angle?:number}) { return <group
   <Block position={[0,-.063,.027]} size={[.078,.064,.015]} color="#a5baaf" />
 </group>; }
 
-const release:Vec3=[-.31,.95,.57];
-export const fall = (t:number) => mix(release,[-.145,.442,.59],actionProgress(t,0,.34,'inCubic'));
-export function Catch({ clock, kid=true }: {clock:number; kid?:boolean}) {
-  const bend=actionProgress(clock,0,.32,'outCubic')*(1-.72*actionProgress(clock,.38,.62,'inOutSine'));
-  const hand=mix([-.13,.93,.02],catchPoint,actionProgress(clock,.05,.29,'outCubic'));
-  hand[1]+=.66*actionProgress(clock,.38,.62,'inOutSine');
-  const inspecting=actionProgress(clock,1.09,.35,'outSine')-.63*actionProgress(clock,1.57,.40,'inOutSine');
-  hand[0]-=.23*inspecting;
-  hand[1]+=.14*inspecting;
-  const spoon=clock < .34 ? fall(clock) : [hand[0]+.015,hand[1]+.072,hand[2]+.02] as Vec3;
+const release:Vec3=[-.23,1.04,.65];
+const hit = .28;
+export function Boy({ feet, t, look, surprise=0, walking=false, departure=false }: {feet:Vec3; t:number; look:Vec3; surprise?:number; walking?:boolean; departure?:boolean}) {
+  const gait = departure ? walkSegment([-.12,.04,-1.20], [-.04,.04,-2.71], t, 11.90, 13.08, { ease:'linear' }) :
+    walkSegment(childMark, [-.12,.04,-1.2], t, 2.72, 3.77, { ease:'linear' });
+  return <MinecraftAvatar key="boy" {...((walking || departure) ? gait : {position:feet, rotationY:.72})} scale={.77}
+    animation={(walking || departure) && gait.animation==='walk'?'walk':surprise>.4?'peek':'idle'} plantFeet time={t}
+    lookAt={look} headRoll={-.10*surprise} face={surprise>.44?'wow':'uneasy'}
+    colors={{torso:'#f2c54b',arms:'#dfa64a',legs:'#334b6c'}}/>;
+}
+export function Catch(t:number) {
+  const snap=actionProgress(t,.025,hit-.025,'outCubic');
+  const settle=actionProgress(t,.46,.46,'inOutSine');
+  const returnToBoy=actionProgress(t,1.06,.38,'outCubic');
+  const bend=.60+.35*snap-.52*settle;
+  const hand=mix([-.78,.97,.19],catchPoint,snap);
+  hand[0]-=.06*returnToBoy;
+  hand[1]+=.55*settle;
+  const spoon=t<hit ? mix(release,[-.125,.632,.49],actionProgress(t,0,hit,'inCubic')) :
+    [hand[0]+.015,hand[1]+.082,hand[2]+.03] as Vec3;
+  const flinch=actionProgress(t,hit,.14,'outCubic')-.85*actionProgress(t,.55,.39,'inOutSine');
   return <>
-    <group key="dad" position={dadMark}><Warden at={[0,0,0]} crouch={bend} yawHead={-.38*actionProgress(clock,0,.26,'outCubic')} reach={[hand[0]-dadMark[0],hand[1]-dadMark[1],hand[2]-dadMark[2]]}/></group>
-    {kid && <MinecraftAvatar key="boy" position={childMark} rotationY={.68} scale={.68} face="wow" lookAt={spoon} animation="peek" time={clock} colors={{torso:'#edbe4c',arms:'#d99c34',legs:'#354f6a'}}/>}
-    <group key="spoon" position={spoon}><Spoon at={[0,0,0]} angle={-.35-.92*actionProgress(clock,0,.34,'outCubic')}/></group>
+    <group key="dad" position={dadMark}><Warden at={[0,0,0]} crouch={bend}
+      yawHead={-.14-.51*snap+.43*returnToBoy} reach={[hand[0]-dadMark[0],hand[1]-dadMark[1],hand[2]-dadMark[2]]}/></group>
+    {Boy({feet:[childMark[0]-.18*flinch,.04,childMark[2]+.08*flinch],t,look:mix(spoon,[dadMark[0],2,dadMark[2]],returnToBoy),surprise:flinch})}
+    <group key="spoon" position={spoon}><Spoon at={[0,0,0]} angle={.22-1.38*actionProgress(t,0,hit,'outCubic')+.15*settle}/></group>
   </>;
 }
 

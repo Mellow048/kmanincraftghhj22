@@ -1,104 +1,93 @@
-import { actionProgress, Block, cam, MinecraftAvatar, storyScene, Vox } from '../../engine';
+import { actionProgress, Block, cam, storyScene, Vox } from '../../engine';
 import type { ShotSubject, Timing, Vec3 } from '../../engine';
-import { Catch, childMark, mix, Parcel, Spoon, Warden } from './kit';
+import { Boy, Catch, childMark, mix, Parcel, Warden } from './kit';
 import clock from './timing.json';
 
 export const timing = clock as Timing;
 const spoon:ShotSubject={key:'spoon',center:[0,.04,0],size:[.21,.23,.11]};
-const boy:ShotSubject={key:'boy',center:[0,1.54,0],size:[.47,.47,.46]};
-const dad:ShotSubject={key:'dad',center:[0,2.46,.14],size:[1.07,.86,.62]};
-const mum:ShotSubject={...dad,key:'mum',center:[0,2.56,.025]};
-const neighbor:ShotSubject={...mum,key:'vendor'};
-const courier:ShotSubject={...mum,key:'courier'};
+const boy:ShotSubject={key:'boy',center:[0,1.50,0],size:[.45,.43,.43]};
+const dad:ShotSubject={key:'dad',center:[0,2.14,.25],size:[1.30,1.24,.75]};
+const mum:ShotSubject={key:'mum',center:[0,2.53,.025],size:[1.23,.92,.65]};
+const crate:ShotSubject={key:'crate',center:[0,0,0],size:[.38,.35,.35]};
+const chest:ShotSubject={key:'chest',center:[0,.19,0],size:[.86,.55,.65]};
 
-function Family({t}:{t:number}) { return <>
-  <group key="dad" position={[.65,.04,-.38]} rotation={[0,-.20*actionProgress(t,.07,.54,'outSine'),0]}>
-    <Warden at={[0,0,0]} yawHead={-.39+.25*actionProgress(t,.12,.4,'outCubic')} reach={[-.69,.90+.26*actionProgress(t,.2,.44,'outCubic'),.62]} />
-    <Spoon at={[-.69,.975+.26*actionProgress(t,.2,.44,'outCubic'),.65]} angle={-1.20}/>
-  </group>
-  <MinecraftAvatar key="boy" position={childMark} scale={.68} rotationY={.77} animation="peek" lookAt={[.65,2.5,-.38]} time={t} face="uneasy" colors={{torso:'#edbe4c',arms:'#d99c34',legs:'#354f6a'}}/>
-</>; }
-
-function Market({t, reactive=false}:{t:number;reactive?:boolean}) {
-  const u=actionProgress(t,0,2.2), moving=mix([.55,.04,-4.35],[-.66,.04,-1.62],u);
-  const turn=reactive?actionProgress(t,.49,.20,'outCubic'):0;
-  const vendorGesture=(reactive?1-turn:1)*actionProgress(t,0,.52,'outSine');
+// Everybody and everything is sampled on one time line. The knock insert
+// changes the vantage point, not the kid's route or the crate's position.
+const drop = 7.88;
+const station:Vec3=[.94,.04,-1.8];
+const crateMark:Vec3=[1.48,.173,-.79];
+const poster:Vec3=[.08,.04,-3.33];
+function Market(t:number, pulse=false) {
+  const place=actionProgress(t,6.35,.52,'outSine');
+  const slip=actionProgress(t,7.58,drop-7.58,'inCubic');
+  const rock=actionProgress(t,drop,.26,'outCubic');
+  const notice=actionProgress(t,drop+.10,.16,'outCubic')-actionProgress(t,10.4,.68,'inOutSine');
+  const flinch=actionProgress(t,drop+.16,.15,'outCubic')-actionProgress(t,9.4,.32,'outSine');
+  const exit=actionProgress(t,11.9,1.18,'linear');
+  const look:Vec3=t<7.9?[.83,1.64,-1.64]:mix(crateMark,[1.10,.24,-4.1],exit);
+  const mumYaw=.63+.45*notice;
+  const hand:Vec3=[-.44+.14*place,1.08+.05*place+.44*notice,.79+.10*place];
+  const carry:Vec3=[station[0]+hand[0]*Math.cos(.63)+hand[2]*Math.sin(.63),station[1]+1.08+.05*place+.24,
+    station[2]-hand[0]*Math.sin(.63)+hand[2]*Math.cos(.63)];
+  const parcelAt=mix(carry,crateMark,slip);
+  const noise=actionProgress(t,drop,.53,'outSine');
   return <>
-    <group key="vendor" position={[-2.51,.04,-2.06]} rotation={[0,.78,0]}><Warden at={[0,0,0]} bib="#a97162" yawHead={.28-1.24*turn} trade={vendorGesture*.86}/></group>
-    <Warden at={[-1.29,.04,-1.89]} yaw={-1.58} bib="#666ba4" yawHead={.27+.90*turn} trade={vendorGesture*.55} />
-    <group key="courier" position={moving} rotation={[0,-.43,0]}>
-      <Warden at={[0,0,0]} yawHead={1.18*turn} stride={t*6.7} reach={[-.48,1.11+Math.sin(t*6.7)*.03,.51]}/>
-      <Parcel at={[-.42,1.36+Math.sin(t*6.7)*.03,.53]} />
+    {t<3.77 ? Boy({feet:childMark,t,look,surprise:0,walking:true}):
+      Boy({feet:[-.12-.21*flinch+.08*exit,.04,-1.20-1.51*exit],t,look,surprise:flinch,departure:t>=11.9})}
+    {t<5.1 && <Warden at={[-.72,.04,-2.86]} yaw={.53} yawHead={.3+.27*place} stride={t*4} bib="#78665a" />}
+    <group key="mum" position={station} rotation={[0,mumYaw,0]}>
+      <Warden at={[0,0,0]} yawHead={-.24+1.05*notice} crouch={.08+.17*place*(1-notice)} bib="#ad715b"
+        reach={hand} trade={.38*place*(1-notice)}/>
     </group>
-    <Warden at={[3.31,.04,-2.51]} yaw={-.47} bib="#497f78" yawHead={-.91*turn} trade={vendorGesture*.48}/>
-    <Warden at={[2.05,.04,-5.84]} yaw={.68} yawHead={-.81*turn} stride={t*2.2} />
+    <Warden at={[-1.32,.04,-2.36]} yaw={1.16-.63*notice} yawHead={-.24+.54*notice} bib="#7a618c" trade={.7*place*(1-notice)}/>
+    <Warden at={[1.89,.04,-3.24]} yaw={-.72+.47*notice} yawHead={.34+.23*notice} bib="#567d79" trade={.53*place*(1-notice)} />
+    <Warden at={poster} yaw={-.03+1.18*notice} yawHead={-.24+.61*notice} scale={.92} trade={.59*place*(1-notice)}/>
+    <group key="crate" position={parcelAt} rotation={[0,.17,slip*(1-rock)*.43]}><Parcel at={[0,0,0]}/></group>
+    {pulse&&noise>0&&noise<1&&Array.from({length:8},(_,i)=><Block key={i} position={[crateMark[0]-noise*(.3+i*.20),.055,crateMark[2]-(i%3)*.16*noise]} size={[.105,.04,.11]} color="#a2f9d5" emissive="#56d4cc" emissiveIntensity={.78} opacity={1-noise}/>)}
   </>;
 }
 
-const mark:Vec3=[2.01,.13,-1.06];
-
 export const scene1 = storyScene(timing, {
-  id:'scene1',
-  title:'The town that never makes a sound',
+  id:'scene1', title:'The town that never makes a sound',
   shots:[
     {
-      cue:'1.rule', zone:'market', subjects:[spoon],
-      from:[.13,.54,2.39],
-      target:[-.18,.68,.53], fov:36, locked:true,
-      note:'Start with the spoon already falling. Linger at floor level just long enough to see the giant hand close around it.',
-      stage:(t)=>Catch({clock:t}),
+      cue:'1.rule', zone:'market', subjects:[spoon,boy,dad],
+      ...cam.hold({on:[.08,1.40,.24],dist:5.35,yaw:2,pitch:3,fov:45}),
+      note:'Share the picture: falling spoon between the kid and the Warden. The catch takes less than a third of a second; stay for the flinch and the gentle look back.',
+      stage:(_, {sceneTime})=>Catch(sceneTime),
     },
     {
-      cue:'1.rule',
-      cut:.70, zone:'market', subjects:[spoon,boy,dad],
-      ...cam.crane({on:[.11,1.27,.14],onTo:[.11,1.62,.08],dist:5.9,toDist:5.60,yaw:11,fromPitch:3,toPitch:8,fov:43}),
-      note:'Continue the same catch as Dad straightens. Widen enough to show the child and horns together; it is his parent, not an attack.',
-      stage:(t)=>Catch({clock:t+.70}),
+      cue:'1.dad', zone:'market', subjects:[boy,mum],
+      ...cam.during(cam.truck({on:[.29,1.55,-.90],by:[-.15,0,-1.05],dist:6.50,yaw:8,pitch:8,fov:50}),.04,1.15),
+      note:'Follow the boy past a stall post into his mother’s transaction. Stop when he stops, then let the parcel and the two neighbors carry the frame.',
+      stage:(_, {sceneTime})=>Market(sceneTime),
     },
     {
-      cue:'1.dad', zone:'market', subjects:[dad,boy],
-      ...cam.truck({on:[.07,1.67,.07],by:[-.30,0,0],dist:6.40,yaw:-7,pitch:4,fov:45}),
-      note:'Slide from behind the boy to show Dad lifting the spoon out of reach; give the family line a small, clear joke.',
-      stage:(t)=>Family({t}),
+      cue:'1.move', zone:'market', subjects:[crate],
+      ...cam.hold({on:[1.43,.81,-.77],dist:2.95,yaw:12,pitch:9,fov:42}),
+      note:'The parcel falls out of the transaction onto bare stone. Show the point of impact and the first cyan vibration before cutting away.',
+      stage:(_, {sceneTime})=>Market(sceneTime,true),
     },
     {
-      cue:'1.dad',
-      cut:1.40, zone:'market', subjects:[mum],
-      ...cam.orbit({on:[.93,1.70,-1.02],dist:4.95,yaw:31,yawTo:11,pitch:10,fov:43}),
-      note:'A reverse angle reveals Mum, sorting parcels in the second stall rather than posing for the lens.',
-      stage:(t)=><>
-        <group key="mum" position={[.93,.04,-1.08]} rotation={[0,.22,0]}><Warden at={[0,0,0]} bib="#a16755" yawHead={-.25+.31*actionProgress(t,.17,.31,'outCubic')} reach={[-.63,1.13+.13*actionProgress(t,.04,.36,'outSine'),.62]}/></group>
-        <Parcel at={[.39,1.40+.13*actionProgress(t,.04,.36,'outSine'),-.35]}/>
-        <Vox kind="planks" position={[.43,.52,-.27]} size={[.8,.98,.65]} tint="#82664e"/>
-        <Warden at={[2.57,.04,-3.23]} yaw={-.51} trade={actionProgress(t,0,.7)}/>
-      </>,
+      cue:'1.move',
+      cut:.53,
+      through:'1.catch',
+      zone:'market', subjects:[boy,mum],
+      ...cam.hold({on:[.19,1.56,-1.47],dist:5.96,yaw:-8,pitch:9,fov:51}),
+      note:'The wide is the consequence: the three distracted Wardens turn together, the boy recoils, and the market goes still. Hold past the next line; let him look beyond the wool at the end.',
+      stage:(_, {sceneTime})=>Market(sceneTime,true),
     },
     {
-      cue:'1.dad',
-      cut:2.70, zone:'market', subjects:[courier,neighbor],
-      ...cam.truck({on:[-.98,1.56,-2.43],by:[-.56,0,.38],dist:9.65,yaw:5,pitch:17,fov:53}),
-      note:'Pull the stall and passing courier into one trading street. The moving camera shows how many neighbors are Wardens, not just the parents.',
-      stage:(t)=>Market({t}),
-    },
-    {
-      cue:'1.move', zone:'market', subjects:[courier,neighbor],
-      ...cam.crane({on:[-1.36,1.66,-2.70],onTo:[-1.21,1.69,-2.10],dist:9.65,yaw:3,fromPitch:26,toPitch:18,fov:53}),
-      note:'A floor sensor answers a single knock from the right. Heads turn in one wave while the vendor stops mid-transaction.',
-      stage:(t)=>{
-        const p=actionProgress(t,.33,.65,'outSine');
-        return <>
-          {Market({t,reactive:true})}
-          <Parcel at={[2.20,.17+.37*(1-actionProgress(t,.08,.26,'inCubic')),-.70]}/>
-          <Vox kind="basalt" position={mark} size={[.47,.26,.46]} tint="#318483" tile={.41}/>
-          {p>0&&p<1&&Array.from({length:9},(_,i)=><Block key={i} position={[mark[0]-p*(.2+i*.20),.095,mark[2]-(i%3)*.15*p]} size={[.08,.037,.08]} color="#a2f9d5" emissive="#56d4cc" emissiveIntensity={.78} opacity={1-p}/>)}
-        </>;
-      },
-    },
-    {
-      cue:'1.catch', zone:'market', subjects:[spoon],
-      ...cam.push({on:[-.15,1.01,.56],dist:2.45,to:2.45,yaw:38,pitch:25,fov:39}), locked:true,
-      note:'Return to the already-caught spoon, not a replay. Dad turns it across the wool seam instead of letting it touch stone.',
-      stage:(t)=>Catch({clock:1.02+t*.5}),
+      cue:'1.glimpse', zone:'bridge', subjects:[chest],
+      ...cam.during(cam.truck({on:[.44,.58,-.14],by:[.24,0,.08],dist:3.35,yaw:5,pitch:13,fov:40}),0,.53),
+      stillReason:'camera-reveal',
+      note:'End on a new question: beyond the last scrap of wool, the camera slides past a crumbling pillar to show green caught in a chest latch. No extra spoken line.',
+      stage:()=> <group key="chest" position={[.55,.04,-.16]}>
+        <Vox kind="planks" size={[.80,.41,.61]} position={[0,.205,0]} tint="#ad7c48" tile={.53}/>
+        <Vox kind="darkPlanks" size={[.82,.16,.63]} position={[0,.47,0]} tint="#835333" tile={.48}/>
+        <Block position={[0,.34,.322]} size={[.145,.16,.026]} color="#e1a869"/>
+        <Block position={[.11,.39,.332]} size={[.12,.11,.043]} rotation={[0,0,.39]} color="#95f1a5" emissive="#37ae8a" emissiveIntensity={.38}/>
+      </group>,
     },
   ],
 });

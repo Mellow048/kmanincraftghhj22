@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "duration": 14,
+  "duration": 15,
   "estimated": true,
   "wordTiming": "estimated",
   "cues": [
@@ -25,8 +25,14 @@
     {
       "id": "1.catch",
       "start": 11.1,
-      "end": 14.0,
+      "end": 13.43,
       "text": "Dad won't even let my spoon hit the floor."
+    },
+    {
+      "id": "1.glimpse",
+      "start": 13.43,
+      "end": 15,
+      "text": ""
     }
   ],
   "words": [

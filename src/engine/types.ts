@@ -138,6 +138,11 @@ export type Shot = {
   /** Easing for the move. Default "inOutCubic". Use "linear" for constant tracking. */
   ease?: EaseName;
 
+  /** Seconds from this cut: start and finish camera travel independently of narration. */
+  cameraWindow?: readonly [start: number, end: number];
+  /** Cue onsets carried by this take; populated by storyScene. Times are scene-local. */
+  cueOnsets?: ReadonlyArray<{ id: string; at: number }>;
+
   /** Sideways bow in metres, useful for orbiting arcs. Ignored when `path` is set. */
   arc?: number;
   /** Handheld instability, in metres. Keep 0.005–0.03. Never shake everything. */

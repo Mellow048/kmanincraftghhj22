@@ -8,8 +8,8 @@ import { scene1 } from "./scene1";
  *
  * TODO: the film in three sentences. Who tells it, the rule nobody explains, what the rule was hiding.
  *
- * An "In This Town" film (Topics/InThisTown): the recorded narration is the clock, and every line of
- * narration.md is one shot. Read Topics/InThisTown/README.md before changing anything here.
+ * In This Town: narration drives speech and captions; stage events run in seconds. Cut when the visual
+ * information changes. Use `through` if a take spans lines, and stage `sceneTime` for continuity.
  *
  * `cut: "short"` is the one-to-two-minute cut (14 beats). Delete the line for the three-minute cut (18 beats).
  */

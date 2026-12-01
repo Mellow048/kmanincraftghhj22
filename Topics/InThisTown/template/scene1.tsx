@@ -30,8 +30,7 @@ export const scene1 = storyScene(timing, {
       cue: "1.town",
       subjects: [faceBox, blossom],
 
-      ...cam.push({ on: [-.34, 1.18, 0], dist: 3.85, to: 3.85, yaw: 47, pitch: 8, fov: 41 }),
-      locked: true,
+      ...cam.hold({ on: [-.34, 1.18, 0], dist: 3.85, yaw: 47, pitch: 8, fov: 41 }),
       zone: 'village',
       note: 'Lock the lens so the face, hand and pot share one reference frame. On flinched the stem snaps back in 0.17s, whatever the time between cuts.',
       stage: (t) => <>

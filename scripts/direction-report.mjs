@@ -445,7 +445,9 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       const last = (next ? Math.ceil((next.at - 1e-6) * fps) : duration) - 1;
       const where = `[${s.cue ?? `${scene.id}/${i + 1}`}] frame ${frame + first}`;
       const cueKey = s.cue ?? `${scene.id}/${i + 1}`;
-      if (s.cue && covered.at(-1)?.id !== s.cue) covered.push({ id: s.cue, frame: frame + first });
+      if (s.cueOnsets) {
+        for (const { id, at } of s.cueOnsets) covered.push({ id, frame: frame + Math.ceil(at * fps - 1e-6) });
+      } else if (s.cue && covered.at(-1)?.id !== s.cue) covered.push({ id: s.cue, frame: frame + first });
       const view = camera(s);
       if (![view.start, view.end].every(v => Number.isFinite(v.span) && v.span > 0)) r.errors.push(`${where}: lens has no valid view of its subject.`);
       if (last < first) r.errors.push(`${where}: this shot has no screen frames.`);
