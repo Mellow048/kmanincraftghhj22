@@ -23,6 +23,10 @@ on:
         description: "Optional: up to 12 comma-separated frame offsets within the rendered clip for a review sheet"
         required: false
         default: ""
+      inspect_run:
+        description: "Optional: inspect an existing GitHub preview run; do not rerender"
+        required: false
+        default: ""
       concurrency:
         description: "Remotion concurrency"
         required: false
@@ -32,7 +36,37 @@ permissions:
   contents: write
 
 jobs:
+  inspect:
+    if: inputs.inspect_run != '' && inputs.review_frames != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview-${{ inputs.composition }}
+          run-id: ${{ inputs.inspect_run }}
+          github-token: ${{ github.token }}
+          path: inspect
+      - name: Locate FFmpeg
+        run: |
+          python3 -m pip install --target "$RUNNER_TEMP/review-tools" imageio-ffmpeg
+          echo "REVIEW_FFMPEG=$(PYTHONPATH="$RUNNER_TEMP/review-tools" python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
+      - name: Inspect first six offsets
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          REVIEW_FRAMES: ${{ inputs.review_frames }}
+        run: python3 scripts/preview-review.py "$REVIEW_FFMPEG" "inspect/out/${COMPOSITION}-preview.mp4" "$REVIEW_FRAMES" 0
+      - name: Inspect remaining offsets
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          REVIEW_FRAMES: ${{ inputs.review_frames }}
+        run: python3 scripts/preview-review.py "$REVIEW_FFMPEG" "inspect/out/${COMPOSITION}-preview.mp4" "$REVIEW_FRAMES" 1
   preview:
+    if: inputs.inspect_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -109,8 +143,6 @@ jobs:
             "$ffmpeg_bin" -hide_banner -loglevel error -y -i "out/${COMPOSITION}-preview.mp4" \
               -vf "select='$expr',scale=144:256,tile=4x3:padding=4:margin=4" \
               -frames:v 1 -q:v 10 -update 1 "out/${COMPOSITION}-review.jpg"
-            # Also publish small JPEG chunks via the checks API when artifact CDN access is unavailable.
-            python3 -c 'from pathlib import Path; import base64,sys; data=base64.b64encode(Path(sys.argv[1]).read_bytes()).decode(); print("\n".join(f"::notice title=preview-review-{i//6000:03d}::{data[i:i+6000]}" for i in range(0,min(60000,len(data)),6000)))' "out/${COMPOSITION}-review.jpg"
           fi
 
       - name: Upload preview artifact
