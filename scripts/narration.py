@@ -171,6 +171,7 @@ def find_raw(slug: str, clip: str):
 SAY = {
     "fortyone": "F AO R T IY W AH N",
     "pickaxe": "P IH K AE K S",
+    "sculk": "S K AH L K",
     "urr": "ER",
     "eep": "IY P",
     "creeper": "K R IY P ER",
