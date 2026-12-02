@@ -4,11 +4,11 @@
   "mix": "public/audio/the-player-who-planted-a-tree-every-day/mix.mp3",
   "seconds": 63.7,
   "built_from": {
-    "timing.json": "4b307e1ba87a96df1ffc4daf878cb168328c5dc9",
-    "sound.json": "934cb3a481f55d6a10c350d69aba7ea3ecd94473",
-    "narration.mp3": "35d6fa7d783ff793a92861b76693e4ea90f71254"
+    "timing.json": "35ddb215cd2410b3063ec587fa315662d8cdb336",
+    "sound.json": "035f16faea834f58e0698d72a65be0df6f12e9a0",
+    "narration.mp3": "183d730238f22e16c369a0cc068b9ad35595266a"
   },
-  "mix_sha1": "6769857fbd0c0cf3c532919180fa17877a4747ef",
+  "mix_sha1": "cd5691676476f30ce48f0d9c0924ff469c8f2fc9",
   "music_sections": [
     {
       "from": "1.hook",
@@ -26,6 +26,12 @@
       "from": "4.owner",
       "mood": "hope",
       "at": 36.83,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "5.days",
+      "mood": "wonder",
+      "at": 47.97,
       "track": "Topics/ServerLore/up_happy.m4a"
     }
   ],
@@ -45,64 +51,69 @@
   ],
   "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 12.9,
-    "secondsWithoutMusic": 1.1,
+    "musicUnderVoiceDb": 15.5,
+    "secondsWithoutMusic": 0.7,
     "bedsUnderVoiceDb": 25.6,
-    "sfx": 44,
-    "sfxPerMinute": 41.4,
+    "sfx": 48,
+    "sfxPerMinute": 45.2,
     "sfxKinds": 13,
-    "longestGapSeconds": 3.4,
+    "longestGapSeconds": 3.3,
     "longestGapAt": 26.2,
-    "sfxBuried": 10,
-    "voiceOverRestMedianDb": 12.2,
-    "voiceOverRestWorstDb": 5.4,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 14.1,
+    "voiceOverRestWorstDb": 3.2,
     "voiceOverRestWorst": [
       {
-        "db": 5.4,
-        "t": 40.3,
-        "cue": "4.sorry",
-        "sounding": []
-      },
-      {
-        "db": 6.5,
-        "t": 3.1,
-        "cue": "1.spawn",
-        "sounding": []
-      },
-      {
-        "db": 7.3,
-        "t": 37.2,
-        "cue": "4.owner",
-        "sounding": [
-          "ding"
-        ]
-      },
-      {
-        "db": 7.5,
-        "t": 29.3,
-        "cue": "3.break",
-        "sounding": [
-          "crack"
-        ]
-      },
-      {
-        "db": 7.6,
+        "db": 3.2,
         "t": 61.0,
         "cue": "5.now",
-        "sounding": []
+        "sounding": [
+          "chime"
+        ]
       },
       {
-        "db": 7.8,
+        "db": 6.6,
         "t": 48.2,
         "cue": "5.days",
         "sounding": [
           "chime"
         ]
+      },
+      {
+        "db": 7.1,
+        "t": 8.6,
+        "cue": "1.again",
+        "sounding": [
+          "pop"
+        ]
+      },
+      {
+        "db": 7.3,
+        "t": 61.7,
+        "cue": "5.now",
+        "sounding": [
+          "chime",
+          "ding"
+        ]
+      },
+      {
+        "db": 7.4,
+        "t": 36.0,
+        "cue": "4.post",
+        "sounding": [
+          "pop"
+        ]
+      },
+      {
+        "db": 7.6,
+        "t": 40.3,
+        "cue": "4.sorry",
+        "sounding": []
       }
     ],
-    "lufs": -14.8,
-    "truePeakDb": -2.2,
-    "limiterMaxDb": 0.3
+    "lufs": -14.7,
+    "truePeakDb": -2.5,
+    "limiterMaxDb": 0.0
   },
   "failures": []
 }
