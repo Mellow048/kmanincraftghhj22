@@ -18,5 +18,6 @@
 - **Pose-spam cap**: Budget `cheer`, `wave`, and `point` to **≤3 each per film**. Use expressive verbs (`talk`, `hold`, `reach`, `guard`, `scared`, `cower`, `shrug`, `laugh`, `leanOver`, `creep`, `stagger`, `lie`) and blend poses on exact spoken words (`wordAt()` + `blendTo`/`blend` + `lookAt`).
 
 ## 4. Audio & Pacing
-- Free `edge-tts` (`en-US-GuyNeural`, `--gap 0.42`, `+3%` InThisTown / `+0%` Explainer / `-2%` ServerLore).
+- Free `edge-tts` (`en-US-GuyNeural`, `--gap 0.10` tight flow—use `wait 0.35` only on major reveals; `+3%` InThisTown / `+0%` Explainer / `-2%` ServerLore).
 - Audible BGM (`gain: -12` Explainer/InThisTown, `gain: -11` ServerLore).
+- **Zero `hud.banner` slide headers** on narrative shorts; let 3D action, close-up faces, and captions carry the story.

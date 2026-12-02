@@ -28,28 +28,28 @@ import {
  */
 
 const CLIMAX_CAM = { ...cam.push({
-  on: on(PLACE.hall, 0, 1.45, -2.0),
-  dist: 7.2,
-  to: 6.6,
-  yaw: 5,
+  on: on(PLACE.hall, 0, 1.35, -2.15),
+  dist: 6.1,
+  to: 5.5,
+  yaw: 8,
   pitch: 7,
-  fov: 44,
+  fov: 45,
 }), handheld: 0 };
 
 const person: ShotSubject = { key: 'felint', center: [0, .89, 0], size: [.76, 1.78, .60], body: [.30, 1.66] };
 const market = [person, { key: 'stall', center: [0, 1.25, 0], size: [1.4, 2.5, .85] }] satisfies ShotSubject[];
 const climaxMarket = (t: number) => (
   <>
-    <ShopStall key="stall" price={t > 0.7 ? 20 : 10} position={on(PLACE.hall, 0.47, 0, -2.45)} t={t} />
+    <ShopStall key="stall" price={t > 0.7 ? 20 : 10} position={on(PLACE.hall, 0.28, 0, -2.55)} t={t} />
     <Felint key="felint"
-      position={on(PLACE.hall, -0.78, 0, -1.56)}
-      rotationY={0.35}
+      position={on(PLACE.hall, -0.52, 0, -1.75)}
+      rotationY={0.45}
       animation={t > 0.7 ? "scared" : "point"}
       face={t > 0.7 ? "wow" : "smile"}
-      lookAt={on(PLACE.hall, 0.6, 1.8, -2.3)}
+      lookAt={on(PLACE.hall, 0.35, 1.8, -2.45)}
       time={t}
     />
-    <EmeraldFountain position={on(PLACE.hall, 0.6, 1.6, -2.3)} t={Math.max(0, t - 0.15)} count={18} />
+    <EmeraldFountain position={on(PLACE.hall, 0.35, 1.6, -2.45)} t={Math.max(0, t - 0.15)} count={18} />
   </>
 );
 
@@ -72,12 +72,12 @@ export const scene1 = storyScene(timing, {
       cue: "2.problem",
       subjects: [person, { key: "scale", center: [0, .75, 0], size: [1.45, 1.5, .50] }],
       ...cam.twoShot({
-        a: on(PLACE.square, -0.9, 0, 0.4),
-        b: on(PLACE.square, 0.76, 0, 0.3),
+        a: on(PLACE.square, -0.50, 0, 0.55),
+        b: on(PLACE.square, 0.42, 0, 0.05),
         facing: 0,
-        dist: 7.8,
-        to: 7.1,
-        side: -12,
+        dist: 6.4,
+        to: 5.85,
+        side: -6,
         pitch: 9,
         fov: 46,
       }),
@@ -88,19 +88,19 @@ export const scene1 = storyScene(timing, {
         const tip = ease(ramp(t, Math.max(0.2, problemLook - 0.1), problemLook + 0.5));
         return (
           <>
-            <FloatingItemPyramid count={Math.max(1, Math.round(ramp(t, 0, 0.8) * 10))} position={on(PLACE.square, -0.9, 2.25, 0.6)} t={t} />
+            <FloatingItemPyramid count={Math.max(1, Math.round(ramp(t, 0, 0.8) * 10))} position={on(PLACE.square, -0.50, 2.25, 0.6)} t={t} />
             <Balance key="scale"
-              position={on(PLACE.square, 0.76, 0, 0.3)}
+              position={on(PLACE.square, 0.42, 0, 0.05)}
               tilt={-0.38 * tip}
               right={<Pickaxe scale={0.65} />}
             />
             <Felint key="felint"
-                      position={on(PLACE.square, -1.10 + walk * 0.45, 0, 0.1 + walk * 0.3)}
-              rotationY={walk < 0.95 ? Math.atan2(.45, .30) : .45}
+              position={on(PLACE.square, -0.62 + walk * 0.30, 0, 0.35 + walk * 0.25)}
+              rotationY={walk < 0.95 ? Math.atan2(.30, .25) : .45}
               animation={walk < 0.95 ? "walk" : "shrug"}
-              animDistance={walk * Math.hypot(.45, .30)}
+              animDistance={walk * Math.hypot(.30, .25)}
               face={tip > 0.4 ? "wow" : "frown"}
-              lookAt={on(PLACE.square, .76, 1.2, .3)}
+              lookAt={on(PLACE.square, .42, 1.2, .05)}
               time={t}
             />
           </>

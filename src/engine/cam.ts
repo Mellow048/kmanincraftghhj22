@@ -76,9 +76,9 @@ export const cam = {
     facing?: number;
     /** Height above actor's feet to aim at. Default 1.25 (chest/face). */
     height?: number;
-    /** Start distance in metres. Default 3.6 (intimate 9:16 portrait). */
+    /** Start distance in metres. Default 2.8 (intimate 9:16 portrait). */
     dist?: number;
-    /** End distance in metres. Default dist - 0.7. */
+    /** End distance in metres. Default dist - 0.65. */
     to?: number;
     /** Degrees off the actor's front nose axis (3/4 angle). Default 18. */
     side?: number;
@@ -89,15 +89,15 @@ export const cam = {
   }): Move {
     const on: Vec3 = [o.actor[0], round(o.actor[1] + (o.height ?? 1.25)), o.actor[2]];
     const yaw = round(((o.facing ?? 0) / RAD) + (o.side ?? 18));
-    const dist = Math.max(2.2, o.dist ?? 3.6);
-    const to = o.to ?? round(Math.max(1.9, dist - 0.7));
+    const dist = Math.max(1.6, o.dist ?? 2.8);
+    const to = o.to ?? round(Math.max(1.3, dist - 0.65));
     return cam.push({
       on,
       dist,
       to,
       yaw,
       pitch: o.pitch ?? 6,
-      fov: o.fov ?? 44,
+      fov: o.fov ?? 40,
       ...(o.screenOffset ? { screenOffset: o.screenOffset } : {}),
       ease: o.ease ?? "inOutSine",
     });
@@ -122,16 +122,16 @@ export const cam = {
     screenOffset?: [number, number];
     ease?: Shot["ease"];
   }): Move {
-    const fov = o.fov ?? 46;
+    const fov = o.fov ?? 44;
     const mid: Vec3 = [
       round((o.a[0] + o.b[0]) / 2),
       round((o.a[1] + o.b[1]) / 2 + (o.height ?? 1.25)),
       round((o.a[2] + o.b[2]) / 2),
     ];
     const sep = Math.hypot(o.b[0] - o.a[0], o.b[2] - o.a[2]);
-    const minSafe = Math.max(2.9, cam.fitWidth(sep + 0.85, fov, 0.88));
-    const dist = Math.max(minSafe, o.dist ?? round(minSafe + 0.45));
-    const to = Math.max(minSafe * 0.88, o.to ?? round(dist - 0.65));
+    const minSafe = Math.max(2.4, cam.fitWidth(sep + 0.65, fov, 0.90));
+    const dist = Math.max(minSafe, o.dist ?? round(minSafe + 0.25));
+    const to = Math.max(minSafe * 0.85, o.to ?? round(dist - 0.55));
     const baseYaw =
       o.facing !== undefined
         ? o.facing / RAD

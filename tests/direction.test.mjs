@@ -716,3 +716,30 @@ test('picture-checked builds reject an unmounted World or empty zone, including 
     createElement(mod.Zone, { name: 'coop' }, createElement(Vox, { position: [0, -.5, 0], size: [10, 1, 10] })) });
   assert.match(zone.errors.join(), /No inspectable World solids in zone 'unused'/);
 });
+
+test('anti-PowerPoint gates catch banner spam, chronic wide-shot syndrome, and outExpo freezes under pictureCheck', () => {
+  const shots = Array.from({ length: 10 }, (_, idx) => ({
+    cue: `1.s${idx}`,
+    at: idx * 1.2,
+    dur: 1.2,
+    from: [0, 1.5, 8],
+    to: [0, 1.5, 7],
+    target: [0, 1.2, 0],
+    ease: idx === 0 ? 'outExpo' : 'inOutSine',
+    hud: idx < 4 ? { banner: { text: `SLIDE ${idx}` } } : undefined,
+    subjects: [subject('lead')],
+  }));
+  const report = directionReport({
+    fps: 30,
+    pictureCheck: true,
+    width: 1080,
+    height: 1920,
+    captions: { motion: 'on-beat' },
+    World: () => createElement(Vox, { position: [0, -.5, 0], size: [20, 1, 20] }),
+    scenes: [{ id: 's1', duration: 12, shots, sampleStage: (_, t) => lead([t * 0.4, 0, 0]) }],
+  }, null, { id: 'in-this-town' }, null, { sampleCameraPose });
+  const msg = report.unfinished.join('\n');
+  assert.match(msg, /freezes the tail/);
+  assert.match(msg, /PowerPoint banner spam/);
+  assert.match(msg, /PowerPoint wide-shot syndrome/);
+});

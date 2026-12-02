@@ -48,8 +48,9 @@ export const scene1 = storyScene(timing, {
       ...cam.front({
         actor: on(PLACE.server, 0, 0, -0.2),
         facing: 0,
-        dist: 5.2,
-        to: 4.3,
+        height: 0.95,
+        dist: 4.7,
+        to: 4.0,
         side: -16,
         pitch: 7,
         fov: 44,
@@ -90,11 +91,11 @@ export const scene1 = storyScene(timing, {
       cue: "2.mock",
       subjects: [lead, { ...lead, key: "alex" }, owner],
       ...cam.twoShot({
-        a: on(PLACE.server, -1.10, 0, -0.8),
-        b: on(PLACE.server, 1.10, 0, -0.25),
+        a: on(PLACE.server, -0.72, 0, -0.8),
+        b: on(PLACE.server, 0.68, 0, -0.25),
         facing: 0,
-        dist: 8.0,
-        to: 7.6,
+        dist: 6.4,
+        to: 5.7,
         side: 5,
         pitch: 8,
         fov: 46,
@@ -117,7 +118,7 @@ export const scene1 = storyScene(timing, {
             <ServerPlayer
               key="alex" role="bully"
               nameTag="Alex"
-              position={on(PLACE.server, 0.88, 0, -0.25)}
+              position={on(PLACE.server, 0.68, 0, -0.25)}
               rotationY={-0.75}
               animation="laugh"
               face="smug"
@@ -130,12 +131,12 @@ export const scene1 = storyScene(timing, {
               crown
               badge={t >= ownerSpotWord ? "?" : undefined}
               badgePopStart={ownerSpotWord}
-              position={on(PLACE.server, -1.36 + ownerStep * 0.40, 0, -1.3 + ownerStep * 0.45)}
-              rotationY={Math.atan2(.40, .45)}
+              position={on(PLACE.server, -1.02 + ownerStep * 0.34, 0, -1.2 + ownerStep * 0.40)}
+              rotationY={Math.atan2(.34, .40)}
               animation="walk"
               blendTo="idle"
               blend={1 - ownerStep}
-              animDistance={ownerStep * Math.hypot(.40, .45)}
+              animDistance={ownerStep * Math.hypot(.34, .40)}
               lookAt={on(PLACE.server, 0, 1.4, -0.2)}
               face="worried"
               time={t}

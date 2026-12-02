@@ -11,9 +11,9 @@
   - **Explainer**: `--rate=+0%` (clear, conversational, ~185–205 WPM)
   - **ServerLore**: `--rate=-2%` to `+0%` (warm, unhurried storytelling, ~175–195 WPM)
   - **InThisTown**: `--rate=+2%` to `+3%` (energetic & punchy, NOT frantic, ~205–220 WPM)
-- **Mandatory breath pauses (`scripts/narration.py`):**
-  - Default `--gap` between `# clip` beats is **`0.42s`** (roughly half a second of air so each beat lands).
-  - For major twists, reveals, or questions, add `wait 0.5` on the `# clip` header (e.g., `# clip 04-reveal wait 0.5`).
+- **Tight flow between beats (`scripts/narration.py`):**
+  - Default `--gap` between `# clip` beats is **`0.10s`** (tight, continuous Short flow like the 20k hits—never `0.42s` dead air on every clip).
+  - Only for a single major twist, reveal, or question, add `wait 0.35` on that `# clip` header (e.g., `# clip 04-reveal wait 0.35`).
 
 ---
 

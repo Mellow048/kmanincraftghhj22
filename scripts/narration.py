@@ -197,6 +197,8 @@ SAY = {
     "clocktower": "K L AA K T AW ER",
     "griefer": "G R IY F ER",
     "griefers": "G R IY F ER Z",
+    "griefing": "G R IY F IH NG",
+    "discord": "D IH S K AO R D",
     "shrinkflation": "SH R IH NG K F L EY SH AH N",
     "redeyed": "R EH D AY D",
     "mlg": "EH M EH L JH IY",
@@ -565,7 +567,7 @@ if __name__ == "__main__":
     b = sub.add_parser("build"); b.add_argument("film")
     b.add_argument("--wpm", type=float, default=255.0, help="target pace; the voice is sped up to reach it (default 255)")
     b.add_argument("--tempo", default="auto", help="'auto' (reach --wpm, at most x1.6), or a number such as 1.3")
-    b.add_argument("--gap", type=float, default=0.42, help="seconds of air between two clips (default 0.42 for natural breath pauses)")
+    b.add_argument("--gap", type=float, default=0.10, help="seconds of air between two clips (default 0.10 for tight Short flow; use wait N on major reveals)")
     b.add_argument("--estimate", action="store_true", help="no recordings yet: time the words from --wpm alone")
     b.add_argument("--require-alignment", action="store_true", help="stop before replacing any output if any recorded word needs an estimate")
     b.add_argument("--fps", type=int, default=30)

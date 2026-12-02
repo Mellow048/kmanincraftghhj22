@@ -23,8 +23,8 @@ npm run new -- "The Player Who…" --topic server-lore
    * **`BedroomSet`** — bed mattress top sits at `y = 0.56`; place sleeping character at `position={[bedX, 0.56, bedZ]}` with `animation="sleep"` (rests flush, zero floating!).
    * **`DeskSetup`** — chair seat sits at `z + 0.82`; keep seated actor at `z + 0.78` facing the monitor, and shoot from the **front-side (`yaw ≈ 140°` or `cam.front`)** so both screen and face read cleanly!
 4. **Camera & Pacing:**
-   * **75–85% `cam.front` / `cam.push` / `cam.twoShot` / `cam.truck`** at `dist: 4.4–6.2m, fov: 44–46°` (plus `dist: 10–14m` high-angle wides for whole-server torch rallies).
-   * Cut every **`1.4–1.8s`**, switch day/night `look` cleanly on time-lapse beats (`overworld-night` / `lantern-night` -> `overworld-day`), and never blanket-apply `screenOffset`.
+   * **Frame close & track movement:** Use `cam.front` / `cam.push` with `onTo` tracking at **`dist: 2.2–3.8m`** for faces & reactions, **`3.2–5.0m`** for two-shots/IRL desks, and **`5.5–8.5m`** only for whole-server torch rallies (`fov: 40–44°`).
+   * Cut cleanly on story beats (**`1.7–2.4s`** median, tight `--gap 0.10` between clips), switch day/night `look` cleanly on time-lapse beats (`overworld-night` / `lantern-night` -> `overworld-day`), and do **not** put `hud.banner` slide titles on shots.
 5. **Dual-Track Up Audio (`Topics/ServerLore/SOUND.md`):**
    * Switch cleanly between `up_happy.m4a` (`trackFrom: 2.5`, past the silent intro) for mystery/rally/payoff and `up_sad.m4a` for the IRL secret & heartbreak beat (`gain: -12.8` -> ~14 dB under voice inside `[11, 22]`, with a short 2–3 s emotional silence on the climax reveal and **0 buried SFX**).
 

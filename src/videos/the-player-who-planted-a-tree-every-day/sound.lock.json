@@ -1,0 +1,121 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-planted-a-tree-every-day",
+  "mix": "public/audio/the-player-who-planted-a-tree-every-day/mix.mp3",
+  "seconds": 83.7667,
+  "built_from": {
+    "timing.json": "7fd14981fd82930b3e7737300d9f4e89e49416d3",
+    "sound.json": "72e40bd696c5737c8dc352f5bd5892fdfc028fcd",
+    "narration.mp3": "1cf1773c9ebdeb7c831efe9f36e7593cdaae8cf5"
+  },
+  "mix_sha1": "b73b8a25f2a965c0bf6c7cd5924937641ffda8bb",
+  "music_sections": [
+    {
+      "from": "1.hook",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "2.fire",
+      "mood": "sad",
+      "at": 21.13,
+      "track": "Topics/ServerLore/up_sad.m4a"
+    },
+    {
+      "from": "4.silence",
+      "mood": "none",
+      "at": 50.67
+    },
+    {
+      "from": "4.owner",
+      "mood": "hope",
+      "at": 52.27,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    },
+    {
+      "from": "5.trees",
+      "mood": "wonder",
+      "at": 67.97,
+      "track": "Topics/ServerLore/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "Topics/ServerLore/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "Topics/ServerLore/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "Topics/ServerLore/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 12.7,
+    "secondsWithoutMusic": 2.6,
+    "bedsUnderVoiceDb": 25.6,
+    "sfx": 56,
+    "sfxPerMinute": 40.1,
+    "sfxKinds": 19,
+    "longestGapSeconds": 3.6,
+    "longestGapAt": 53.5,
+    "sfxBuried": 4,
+    "voiceOverRestMedianDb": 11.8,
+    "voiceOverRestWorstDb": 2.7,
+    "voiceOverRestWorst": [
+      {
+        "db": 2.7,
+        "t": 57.1,
+        "cue": "4.rally",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 4.8,
+        "t": 81.4,
+        "cue": "5.end",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 5.0,
+        "t": 30.5,
+        "cue": "2.count",
+        "sounding": []
+      },
+      {
+        "db": 5.3,
+        "t": 48.2,
+        "cue": "3.shame",
+        "sounding": []
+      },
+      {
+        "db": 5.5,
+        "t": 26.6,
+        "cue": "2.nothing",
+        "sounding": []
+      },
+      {
+        "db": 5.6,
+        "t": 52.8,
+        "cue": "4.owner",
+        "sounding": [
+          "ding"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.8
+  },
+  "failures": [
+    "at 57.1s [4.rally] the words are covered: the voice is only 2.7 dB over the rest (bell). Turn that down, or move it off the words."
+  ]
+}

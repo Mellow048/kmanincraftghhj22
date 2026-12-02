@@ -555,10 +555,10 @@ These upgrades extend the Director's Contract above without replacing it — **"
    - Actors and cameras stay 100% locked to their authored coordinates from frame 0 onward (zero frame-1 collision pops, zero raycast camera flicking). Keep characters spaced >= 0.9m apart when staging pairs.
    - `<Captions>` renders as a crisp 2D pixel-art SVG overlay outside `<ThreeCanvas>`, so WebGL `UnrealBloomPass` and sepia filters never make subtitles glow.
 4. **2D Screen-Space HUD (`shot.hud` via `src/engine/Hud.tsx`):**
-   - For narrated topic Shorts (`server-lore`, `explainer`, `in-this-town`), put Minecraft chat (`hud.chat` + `typing: true`), clock badges (`hud.clock`), big callout banners (`hud.banner`), and the CTA pill (`hud.subscribe: true`) in `shot.hud` so UI is always crisp, horizontal, and 100% readable on a phone. (Base 20-second films remain strictly 3D.)
+   - Keep `shot.hud` strictly diegetic: Minecraft chat (`hud.chat` + `typing: true`), clock badges (`hud.clock`), and CTA pill (`hud.subscribe: true`) where the story actually calls for them. **Do NOT spam `hud.banner` slide titles on `in-this-town` or `server-lore` shots**—let 3D action, close-up faces, and captions tell the story (and keep banners rare even in `explainer`). (Base 20-second films remain strictly 3D.)
 5. **ServerLore Topic & Free Edge-TTS Default:**
    - `server-lore` (`Topics/ServerLore`) NEVER uses `<ScoreboardWall>`. Use real SMP server maps (`<CherryCabinMap />`, `<TropicalIslandMap />`, `<CherryCampfireMap />`, `<SpawnHubMap />`) + IRL maps (`<ComputerRoomMap />`, `<HouseLivingRoomMap />`, `<ClassroomHallMap />`), `ServerPlayer`, `BadgePop`, `TearDrops`, `FloatingHeart`, and `shot.hud.chat`.
-   - All voiceovers use free `edge-tts` (`--gap 0.42`, natural speed `+0%`/`-2%`/`+3%`) — never ElevenLabs.
+   - All voiceovers use free `edge-tts` (`--gap 0.10` for tight Short pacing; use `wait 0.35` only on major reveals, natural speed `+0%`/`-2%`/`+3%`) — never ElevenLabs.
 
 
 ## 14. Multi-Map & Universal Set-Piece Catalog (v9 — Stop Reusing One Map!)

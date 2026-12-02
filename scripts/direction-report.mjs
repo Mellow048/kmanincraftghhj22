@@ -361,8 +361,9 @@ function narration(film, timing, topic, script, covered, frames, r, replayLegacy
 export function directionReport(film, timing, topic, script, { replayLegacy = false, sampleCameraPose } = {}) {
   const r = { shots: 0, sampled: 0, changing: 0, pictureFrames: 0, errors: [], unfinished: [], review: [] };
   const { fps } = film, covered = [];
-  let prior, alike = 0, quiet = 0, frame = 0, orbitShots = 0, lazyCamShots = 0, nonLockedShots = 0, locomotionShots = 0, cheerCount = 0, waveCount = 0, pointCount = 0, prevZone = null, prevYawDeg = null, sameAxisStreak = 0, maxSameAxisStreak = 0;
+  let prior, alike = 0, quiet = 0, frame = 0, orbitShots = 0, lazyCamShots = 0, nonLockedShots = 0, locomotionShots = 0, cheerCount = 0, waveCount = 0, pointCount = 0, bannerCount = 0, prevZone = null, prevYawDeg = null, sameAxisStreak = 0, maxSameAxisStreak = 0;
   const yawBins = new Map();
+  const shotDists = [];
   const isModern = timing?.wordTiming !== undefined || film.captions?.motion === 'on-beat';
   const bucket = isModern ? r.unfinished : r.review;
   const worldItems = expandWorld(film.World);
@@ -447,22 +448,24 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
       const cueKey = s.cue ?? `${scene.id}/${i + 1}`;
       if (s.cue && covered.at(-1)?.id !== s.cue) covered.push({ id: s.cue, frame: frame + first });
       const view = camera(s);
+      if (s.hud?.banner) bannerCount++;
+      if (Number.isFinite(view.start.dist)) shotDists.push(view.start.dist);
       if (![view.start, view.end].every(v => Number.isFinite(v.span) && v.span > 0)) r.errors.push(`${where}: lens has no valid view of its subject.`);
       if (last < first) r.errors.push(`${where}: this shot has no screen frames.`);
-      if (!strict && scene.sampleStage && !view.changes && !s.locked) {
+      if (scene.sampleStage && !view.changes && !s.locked && s.stillReason !== 'held-beat') {
         bucket.push(`${where}: camera resolves to a hold. Change the endpoints, or for a deliberate photograph/POV set locked: true and explain it in the note.`);
-      } else if (!strict && scene.sampleStage && view.changes && !s.locked) {
+      } else if (scene.sampleStage && view.changes && !s.locked && s.stillReason !== 'held-beat') {
         if (view.micro) {
           bucket.push(
             `${where}: camera barely moves (${view.eyeDist.toFixed(2)}m, ${view.angDeg.toFixed(1)}deg). That reads like a PowerPoint slide. Push >=0.5m, orbit >=15deg, truck with the actor, or set locked: true.`,
           );
-        } else if (!view.meaningful) {
+        } else if (!strict && !view.meaningful) {
           r.review.push(
             `${where}: small camera travel (${view.eyeDist.toFixed(2)}m, ${view.angDeg.toFixed(1)}deg). Give the move more travel so the frame carries real motion energy.`,
           );
         }
       }
-      if (!strict && s.dur > 0.95 && view.changes && !s.locked && !view.strongFx) {
+      if (s.dur > 0.95 && view.changes && !s.locked && !view.strongFx) {
         const easeName = s.ease ?? 'inOutCubic';
         if (easeName === 'outExpo' || evalEase(easeName, 0.5) >= 0.95) {
           bucket.push(
@@ -470,9 +473,9 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
           );
         }
       }
-      if (r.shots === 1 && view.start.dist > 11 && !s.locked) {
+      if (r.shots === 1 && view.start.dist > 8.5 && !s.locked) {
         bucket.push(
-          `${where}: opening hook camera starts ${view.start.dist.toFixed(1)}m from subject — lead characters read as specks on phones. Frame Frame 1 close (<= 8.5m) with immediate action.`,
+          `${where}: opening hook camera starts ${view.start.dist.toFixed(1)}m from subject — lead characters read as specks on phones. Frame Frame 1 close (2.4–6.0m) with immediate action.`,
         );
       }
       if (s.locked && view.changes) r.errors.push(`${where}: shot says locked but the camera moves.`);
@@ -677,9 +680,9 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
         // 4c. 9:16 Over-Zoom / Text & Two-Shot Cropping check
         const hasTextProp = midStageItems.some((st) => TEXT_STAGE_PROPS.has(st.name));
         const endHSpan = view.end.span * (9 / 16);
-        if ((midActors.length >= 2 || hasTextProp) && endHSpan < 1.15 && view.end.dist < 2.8) {
+        if ((midActors.length >= 2 || hasTextProp) && endHSpan < 0.90 && view.end.dist < 2.2) {
           bucket.push(
-            `${where}: Over-zoomed for 9:16 (frame width only ${endHSpan.toFixed(2)}m at dist ${view.end.dist.toFixed(2)}m with ${midActors.length} actor(s)${hasTextProp ? ' + 3D text/prop' : ''}). Pull back to dist 4.4–6.2m or use cam.twoShot / cam.fitWidth.`,
+            `${where}: Over-zoomed for 9:16 (frame width only ${endHSpan.toFixed(2)}m at dist ${view.end.dist.toFixed(2)}m with ${midActors.length} actor(s)${hasTextProp ? ' + 3D text/prop' : ''}). Re-aim, stagger actors in depth, or use cam.twoShot / cam.fitWidth.`,
           );
         }
 
@@ -831,6 +834,18 @@ export function directionReport(film, timing, topic, script, { replayLegacy = fa
     }
     if (r.shots >= 12 && locomotionShots / r.shots < 0.2) {
       r.unfinished.push(`Stiff/static staging: only ${locomotionShots}/${r.shots} shots show real A->B actor locomotion (walk/run with animDistance). Show characters physically moving between locations instead of waving on one spot.`);
+    }
+    const maxBanners = topic?.id === 'explainer' ? 4 : 2;
+    if (bannerCount > maxBanners) {
+      r.unfinished.push(`PowerPoint banner spam: ${bannerCount}/${r.shots} shots use hud.banner overlays (max ${maxBanners}). Let 3D action, faces, and captions tell the story instead of slide titles.`);
+    }
+    if (shotDists.length >= 10) {
+      const sortedDists = [...shotDists].sort((a, b) => a - b);
+      const medDist = sortedDists[Math.floor(sortedDists.length / 2)];
+      const maxMedDist = topic?.id === 'explainer' ? 7.2 : 6.2;
+      if (medDist > maxMedDist) {
+        r.unfinished.push(`PowerPoint wide-shot syndrome: median camera distance is ${medDist.toFixed(1)}m (target <= ${maxMedDist}m). Shoot faces & reactions close (2.0–3.8m) and track movement with onTo instead of staging every cut from afar.`);
+      }
     }
   }
   if (topic?.film?.captions) narration(film, timing, topic, script, covered, frame, r, replayLegacy);

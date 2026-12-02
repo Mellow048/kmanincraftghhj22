@@ -22,8 +22,8 @@ npm run new -- "Inflation Explained Using Minecraft" --topic explainer
 * **Roof-Mounted Shop Signs & Auto-Fit `<Sign>` (`src/engine/textures.ts`):** Mount booth/shop `<StoneBillboard>` labels above roof awnings (`y ≈ 3.25`) so characters never stand in front of the words, and use `posterTex` (`192×256` auto-fit) so multi-line `<Sign>` captions never clip off horizontal margins.
 
 ## 2. Camera, Framing & Seamless Loop
-* **Front-facing & 9:16-safe:** Use **`cam.front({ actor, facing })`** and **`cam.twoShot({ a, b, facing })`** at `dist: 4.6–6.5m, fov: 44–46°` so giant signs (`PriceBillboard`, `CommandBoard`), floating emerald pyramids, and both characters NEVER get cropped off the narrow 9:16 edges.
-* **75–85% `cam.push` / `cam.front` / `cam.twoShot` / `cam.truck`.** Avoid dizzying orbits and do not blanket-apply `screenOffset`.
+* **Close faces + readable props in 9:16:** Use **`cam.front({ actor, facing })`** (`dist: 2.4–3.8m`) for reactions and **`cam.twoShot({ a, b, facing })`** (`dist: 3.8–5.6m, fov: 42–44°`) when giant signs (`PriceBillboard`, `CommandBoard`) or twin chests must stay unclipped—never stage the entire video at `7m+`.
+* **75–85% `cam.push` / `cam.front` / `cam.twoShot` / `cam.truck`.** Track movement with `onTo`, avoid dizzying orbits, and keep `hud.banner` overlays rare (`<= 2–4` max, never replacing 3D props).
 * **Cold-Open -> Seamless Loop:** Open Frame 0 on the signature visual (`ShopStall` + `10` emeralds + `"<Topic>, explained using Minecraft."`). End mid-clause (`"And that's..."`) on the **exact same Frame-0 camera and stage** so YouTube Shorts loops seamlessly.
 * **Captions & Audio (`Topics/Explainer/SOUND.md`):** `y: 0.72`, `motion: "on-beat"`, `dangerWords` + `highlightWords`. Always use `Topics/Explainer/explainer_bgm_loop.wav` at `gain: -12` (`musicUnderVoiceDb: [9, 21]`) so BGM drives energy without overpowering the voice. The approved `tariffs-explained` reference sits at `-15.4` gain / `17.3 dB` under voice with **0 buried SFX** — match that clarity.
 

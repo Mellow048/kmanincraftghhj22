@@ -197,31 +197,31 @@ export function getPose(name: AnimName, t: number): Pose {
 
   switch (name) {
     case "idle": {
-      p.bodyY = Math.sin(time * 2.1) * 0.018;
-      p.bodyRoll = Math.sin(time * 1.1) * 0.032;
-      p.head = [0.04 + Math.sin(time * 1.3) * 0.06, Math.sin(time * 0.85) * 0.2, Math.sin(time * 0.6) * 0.04];
-      p.armR = [-0.06 + Math.sin(time * 1.5) * 0.11, 0, 0.05 + Math.cos(time * 1.1) * 0.03];
-      p.armL = [-0.06 - Math.sin(time * 1.5) * 0.09, 0, -0.05 - Math.cos(time * 1.1) * 0.03];
-      p.torso = [Math.sin(time * 1.1) * 0.025, Math.sin(time * 0.85) * 0.06, 0];
+      p.bodyY = Math.sin(time * 1.4) * 0.012;
+      p.bodyRoll = Math.sin(time * 0.85) * 0.015;
+      p.head = [0.04 + Math.sin(time * 0.8) * 0.035, Math.sin(time * 0.55) * 0.14, 0];
+      p.armR = [-0.04 + Math.sin(time * 1.3) * 0.05, 0, 0.04];
+      p.armL = [-0.04 - Math.sin(time * 1.3) * 0.05, 0, -0.04];
+      p.torso = [0, Math.sin(time * 0.55) * 0.03, 0];
       return p;
     }
 
     case "lookAround": {
-      p.bodyY = Math.sin(time * 2.0) * 0.015;
-      p.bodyRoll = Math.sin(time * 1.3) * 0.028;
-      p.torso = [0, Math.sin(time * 0.9) * 0.14, 0];
-      p.head = [Math.sin(time * 1.4) * 0.09, Math.sin(time * 0.9) * 0.62, Math.sin(time * 1.1) * 0.05];
-      p.armR = [-0.14 + Math.sin(time * 1.8) * 0.12, 0, 0.08];
-      p.armL = [-0.14 - Math.sin(time * 1.8) * 0.12, 0, -0.08];
+      p.bodyY = Math.sin(time * 1.3) * 0.01;
+      p.bodyRoll = Math.sin(time * 0.9) * 0.016;
+      p.torso = [0, Math.sin(time * 0.65) * 0.08, 0];
+      p.head = [Math.sin(time * 0.95) * 0.06, Math.sin(time * 0.65) * 0.55, Math.sin(time * 0.8) * 0.03];
+      p.armR = [-0.08 + Math.sin(time * 1.2) * 0.06, 0, 0.05];
+      p.armL = [-0.08 - Math.sin(time * 1.2) * 0.06, 0, -0.05];
       return p;
     }
 
     case "talk": {
-      p.bodyY = Math.abs(Math.sin(time * 3.4)) * 0.022;
-      p.head = [Math.sin(time * 4.5) * 0.08, Math.sin(time * 1.8) * 0.22, Math.sin(time * 2.1) * 0.05];
-      p.torso = [Math.sin(time * 2.6) * 0.04, Math.sin(time * 1.6) * 0.11, 0];
-      p.armR = [-0.52 + Math.sin(time * 3.8) * 0.36, 0, 0.22 + Math.cos(time * 2.4) * 0.1];
-      p.armL = [-0.28 + Math.sin(time * 2.9 + 1.2) * 0.26, 0, -0.14 - Math.cos(time * 2.1) * 0.08];
+      p.bodyY = Math.sin(time * 2.0) * 0.014;
+      p.head = [Math.sin(time * 2.8) * 0.055, Math.sin(time * 1.1) * 0.16, Math.sin(time * 1.4) * 0.03];
+      p.torso = [Math.sin(time * 1.6) * 0.025, Math.sin(time * 1.1) * 0.06, 0];
+      p.armR = [-0.42 + Math.sin(time * 2.5) * 0.24, 0, 0.18];
+      p.armL = [-0.18 + Math.sin(time * 1.9 + 1.1) * 0.14, 0, -0.1];
       return p;
     }
 
@@ -328,14 +328,14 @@ export function getPose(name: AnimName, t: number): Pose {
     }
 
     case "press": {
-      const tapR = Math.sin(time * 9.5);
-      const tapL = Math.sin(time * 9.5 + 1.9);
-      p.bodyY = Math.sin(time * 3.2) * 0.015;
-      p.bodyPitch = 0.08 + Math.sin(time * 4.5) * 0.03;
-      p.torso = [0.05, Math.sin(time * 2.2) * 0.07, 0];
-      p.armR = [-1.15 - Math.max(0, tapR) * 0.24, 0, 0.08];
-      p.armL = [-1.12 - Math.max(0, tapL) * 0.22, 0, -0.08];
-      p.head = [0.16 + Math.sin(time * 4.2) * 0.05, Math.sin(time * 2.1) * 0.1, 0];
+      const tapR = Math.sin(time * 5.2);
+      const tapL = Math.sin(time * 5.2 + 1.8);
+      p.bodyY = Math.sin(time * 2.2) * 0.01;
+      p.bodyPitch = 0.06 + Math.sin(time * 2.6) * 0.02;
+      p.torso = [0.04, Math.sin(time * 1.6) * 0.05, 0];
+      p.armR = [-1.18 - Math.max(0, tapR) * 0.22, 0, 0.08];
+      p.armL = [-1.14 - Math.max(0, tapL) * 0.18, 0, -0.08];
+      p.head = [0.14 + Math.sin(time * 2.6) * 0.04, Math.sin(time * 1.4) * 0.08, 0];
       return p;
     }
 

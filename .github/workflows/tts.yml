@@ -17,7 +17,7 @@ on:
       gap:
         description: "Air gap between narration clips in seconds"
         required: false
-        default: "0.42"
+        default: "0.10"
 
 jobs:
   tts:
