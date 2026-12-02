@@ -1,0 +1,127 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-we-couldnt-make-a-sound",
+  "mix": "public/audio/in-this-town-we-couldnt-make-a-sound/mix.mp3",
+  "seconds": 86.6333,
+  "built_from": {
+    "timing.json": "6973a442ebe32ab614141ce41594e52121a47ddf",
+    "sound.json": "f39d325de39220b735f2b60862b1528a2a8f7e0f",
+    "narration.mp3": "f41a26bda731cd8dbb746c8b64f1f7328c2359b9"
+  },
+  "mix_sha1": "8b8f7679583159b127c179c27594b0462609171b",
+  "music_sections": [
+    {
+      "from": "1.town",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "2.route",
+      "mood": "curious",
+      "at": 11.77
+    },
+    {
+      "from": "3.music",
+      "mood": "hope",
+      "at": 26.83
+    },
+    {
+      "from": "3.heel",
+      "mood": "tense",
+      "at": 36.3
+    },
+    {
+      "from": "5.catch",
+      "mood": "dark",
+      "at": 54.83
+    },
+    {
+      "from": "5.knock",
+      "mood": "none",
+      "at": 63.97
+    },
+    {
+      "from": "5.save",
+      "mood": "hope",
+      "at": 70.2
+    },
+    {
+      "from": "6.tap",
+      "mood": "hope",
+      "at": 72.13
+    }
+  ],
+  "music_file": {
+    "path": "Topics/InThisTown/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 17.5,
+    "secondsWithoutMusic": 6.3,
+    "bedsUnderVoiceDb": 24.7,
+    "sfx": 58,
+    "sfxPerMinute": 40.2,
+    "sfxKinds": 21,
+    "longestGapSeconds": 4.5,
+    "longestGapAt": 60.6,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.7,
+    "voiceOverRestWorstDb": 5.1,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.1,
+        "t": 31.7,
+        "cue": "3.beat",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 7.3,
+        "t": 32.4,
+        "cue": "3.beat",
+        "sounding": [
+          "bell",
+          "ding"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 2.2,
+        "cue": "1.town",
+        "sounding": [
+          "sparkle",
+          "thud"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 39.8,
+        "cue": "3.sculk",
+        "sounding": [
+          "sparkle",
+          "whoosh_low"
+        ]
+      },
+      {
+        "db": 8.3,
+        "t": 35.5,
+        "cue": "3.want",
+        "sounding": []
+      },
+      {
+        "db": 9.2,
+        "t": 59.0,
+        "cue": "5.crack",
+        "sounding": [
+          "crack"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 3.2
+  },
+  "failures": []
+}
