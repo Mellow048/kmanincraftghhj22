@@ -43,7 +43,7 @@ export const scene4 = storyScene(timing, {
       note: "Front-side IRL desk cutaway: narrator posts Finn's book into server chat.",
       stage: (t) => (
         <>
-          <Player key="narrator" role="narrator" position={on(PLACE.irl, 0, 0, -0.38)} rotationY={Math.PI} animation="press" face="worried" time={t} />
+          <Player key="narrator" role="friendB" position={on(PLACE.irl, 0, 0, -0.38)} rotationY={Math.PI} animation="press" face="worried" time={t} />
           <OpenBookPage key="book" position={on(PLACE.irl, 0.45, 1.35, -1.25)} scale={0.55} header="412 TREES" lines={["One sapling", "every morning."]} progress={ramp(t, 0.05, 0.9)} />
         </>
       ),
@@ -133,10 +133,10 @@ export const scene4 = storyScene(timing, {
         return (
           <>
             <Player key="owner" role="owner" crown position={w1.position} rotationY={w1.rotationY} animation={w1.moving ? "run" : "idle"} animDistance={w1.animDistance} face="happy" time={t} />
-            <Player key="friend" role="friend" position={w2.position} rotationY={w2.rotationY} animation={w2.moving ? "run" : "idle"} animDistance={w2.animDistance} face="grin" time={t} />
+            <Player key="friend" role="friendA" position={w2.position} rotationY={w2.rotationY} animation={w2.moving ? "run" : "idle"} animDistance={w2.animDistance} face="grin" time={t} />
             <ServerCrowd
               members={[
-                { role: "narrator", position: on(PLACE.spawn, -1.3, 0, -0.8), rotationY: 0.2, animation: "run", animDistance: t * 2.5 },
+                { role: "friendB", position: on(PLACE.spawn, -1.3, 0, -0.8), rotationY: 0.2, animation: "run", animDistance: t * 2.5 },
                 { role: "bully", position: on(PLACE.spawn, 1.3, 0, -0.9), rotationY: -0.2, animation: "run", animDistance: t * 2.5 },
               ]}
               time={t}

@@ -46,7 +46,7 @@ export const scene2 = storyScene(timing, {
         const w = moveBetween(on(PLACE.spawn, -0.55, 0, 0.1), on(PLACE.spawn, -0.32, 0, 0.75), t, 0, 1.1);
         return (
           <>
-            <Player key="narrator" role="narrator" position={w.position} rotationY={w.rotationY} animation={w.moving ? "walk" : "talk"} animDistance={w.animDistance} face="worried" time={t} />
+            <Player key="narrator" role="friendB" position={w.position} rotationY={w.rotationY} animation={w.moving ? "walk" : "talk"} animDistance={w.animDistance} face="worried" time={t} />
             <Finn key="finn" position={on(PLACE.spawn, 0.28, 0, 0.72)} rotationY={-0.65} animation="idle" face="neutral" time={t} />
           </>
         );

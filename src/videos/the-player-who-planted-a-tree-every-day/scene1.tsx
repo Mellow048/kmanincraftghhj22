@@ -194,7 +194,7 @@ export const scene1 = storyScene(timing, {
           <>
             <Finn key="finn" position={on(PLACE.spawn, -0.35, 0, 0.4)} rotationY={0.9} animation="reach" face="neutral" time={t} />
             <FineToken key="fine" subjectKey="fine" position={on(PLACE.spawn, -0.1 + give * 0.45, 1.05, 0.45)} />
-            <Player role="mod" position={on(PLACE.spawn, 0.55, 0, 0.4)} rotationY={-1.1} animation="idle" face="smug" time={t} />
+            <Player role="bully" position={on(PLACE.spawn, 0.55, 0, 0.4)} rotationY={-1.1} animation="idle" face="smug" time={t} />
           </>
         );
       },

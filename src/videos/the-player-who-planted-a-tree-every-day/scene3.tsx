@@ -46,7 +46,7 @@ export const scene3 = storyScene(timing, {
         return (
           <>
             <Finn key="finn" position={w.position} rotationY={w.rotationY} animation={w.moving ? "walk" : "idle"} animDistance={w.animDistance} face="neutral" time={t} />
-            <Player key="mod" role="mod" position={on(PLACE.spawn, 0.35, 0, 0.55)} rotationY={-1.2} animation="guard" face="smug" time={t} />
+            <Player key="mod" role="bully" position={on(PLACE.spawn, 0.35, 0, 0.55)} rotationY={-1.2} animation="guard" face="smug" time={t} />
           </>
         );
       },
@@ -67,7 +67,7 @@ export const scene3 = storyScene(timing, {
       look: "overworld-day",
       note: "Close-up on the Mod pointing sharply down at the stone.",
       stage: (t) => (
-        <Player key="mod" role="mod" position={on(PLACE.spawn, 0.45, 0, 0.55)} rotationY={-0.6} animation="point" face="smug" time={t} />
+        <Player key="mod" role="bully" position={on(PLACE.spawn, 0.45, 0, 0.55)} rotationY={-0.6} animation="point" face="smug" time={t} />
       ),
     },
     {
@@ -111,7 +111,7 @@ export const scene3 = storyScene(timing, {
         const hit = ease(ramp(t, Math.max(0.1, wordAt("3.break", "snapped") - 0.15), wordAt("3.break", "snapped") + 0.35));
         return (
           <>
-            <Player key="mod" role="mod" position={on(PLACE.spawn, 0.42, 0, 0.5)} rotationY={-0.9} animation="reach" face="smug" time={t} />
+            <Player key="mod" role="bully" position={on(PLACE.spawn, 0.42, 0, 0.5)} rotationY={-0.9} animation="reach" face="smug" time={t} />
             <Sapling key="sapling" subjectKey="sapling" position={on(PLACE.spawn, 0.0, 0, 0.68)} lean={hit * 1.1} growth={1 - hit * 0.45} />
           </>
         );
