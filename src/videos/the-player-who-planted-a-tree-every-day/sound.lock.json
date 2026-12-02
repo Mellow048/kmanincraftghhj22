@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "the-player-who-planted-a-tree-every-day",
   "mix": "public/audio/the-player-who-planted-a-tree-every-day/mix.mp3",
-  "seconds": 83.7667,
+  "seconds": 63.7,
   "built_from": {
-    "timing.json": "7fd14981fd82930b3e7737300d9f4e89e49416d3",
-    "sound.json": "72e40bd696c5737c8dc352f5bd5892fdfc028fcd",
-    "narration.mp3": "1cf1773c9ebdeb7c831efe9f36e7593cdaae8cf5"
+    "timing.json": "4b307e1ba87a96df1ffc4daf878cb168328c5dc9",
+    "sound.json": "934cb3a481f55d6a10c350d69aba7ea3ecd94473",
+    "narration.mp3": "35d6fa7d783ff793a92861b76693e4ea90f71254"
   },
-  "mix_sha1": "b73b8a25f2a965c0bf6c7cd5924937641ffda8bb",
+  "mix_sha1": "6769857fbd0c0cf3c532919180fa17877a4747ef",
   "music_sections": [
     {
       "from": "1.hook",
@@ -19,24 +19,13 @@
     {
       "from": "2.fire",
       "mood": "sad",
-      "at": 21.13,
+      "at": 16.93,
       "track": "Topics/ServerLore/up_sad.m4a"
-    },
-    {
-      "from": "4.silence",
-      "mood": "none",
-      "at": 50.67
     },
     {
       "from": "4.owner",
       "mood": "hope",
-      "at": 52.27,
-      "track": "Topics/ServerLore/up_happy.m4a"
-    },
-    {
-      "from": "5.trees",
-      "mood": "wonder",
-      "at": 67.97,
+      "at": 36.83,
       "track": "Topics/ServerLore/up_happy.m4a"
     }
   ],
@@ -54,68 +43,66 @@
       "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
     }
   ],
-  "beds": 6,
+  "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 12.7,
-    "secondsWithoutMusic": 2.6,
+    "musicUnderVoiceDb": 12.9,
+    "secondsWithoutMusic": 1.1,
     "bedsUnderVoiceDb": 25.6,
-    "sfx": 56,
-    "sfxPerMinute": 40.1,
-    "sfxKinds": 19,
-    "longestGapSeconds": 3.6,
-    "longestGapAt": 53.5,
-    "sfxBuried": 4,
-    "voiceOverRestMedianDb": 11.8,
-    "voiceOverRestWorstDb": 2.7,
+    "sfx": 44,
+    "sfxPerMinute": 41.4,
+    "sfxKinds": 13,
+    "longestGapSeconds": 3.4,
+    "longestGapAt": 26.2,
+    "sfxBuried": 10,
+    "voiceOverRestMedianDb": 12.2,
+    "voiceOverRestWorstDb": 5.4,
     "voiceOverRestWorst": [
       {
-        "db": 2.7,
-        "t": 57.1,
-        "cue": "4.rally",
-        "sounding": [
-          "bell"
-        ]
-      },
-      {
-        "db": 4.8,
-        "t": 81.4,
-        "cue": "5.end",
-        "sounding": [
-          "ding"
-        ]
-      },
-      {
-        "db": 5.0,
-        "t": 30.5,
-        "cue": "2.count",
+        "db": 5.4,
+        "t": 40.3,
+        "cue": "4.sorry",
         "sounding": []
       },
       {
-        "db": 5.3,
-        "t": 48.2,
-        "cue": "3.shame",
+        "db": 6.5,
+        "t": 3.1,
+        "cue": "1.spawn",
         "sounding": []
       },
       {
-        "db": 5.5,
-        "t": 26.6,
-        "cue": "2.nothing",
-        "sounding": []
-      },
-      {
-        "db": 5.6,
-        "t": 52.8,
+        "db": 7.3,
+        "t": 37.2,
         "cue": "4.owner",
         "sounding": [
           "ding"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 29.3,
+        "cue": "3.break",
+        "sounding": [
+          "crack"
+        ]
+      },
+      {
+        "db": 7.6,
+        "t": 61.0,
+        "cue": "5.now",
+        "sounding": []
+      },
+      {
+        "db": 7.8,
+        "t": 48.2,
+        "cue": "5.days",
+        "sounding": [
+          "chime"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.8
+    "limiterMaxDb": 0.3
   },
-  "failures": [
-    "at 57.1s [4.rally] the words are covered: the voice is only 2.7 dB over the rest (bell). Turn that down, or move it off the words."
-  ]
+  "failures": []
 }

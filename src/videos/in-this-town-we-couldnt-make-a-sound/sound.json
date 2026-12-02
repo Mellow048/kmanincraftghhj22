@@ -12,7 +12,7 @@
       { "from": "5.catch", "mood": "dark", "why": "Dangling from the ledge as stone cracks above." },
       { "from": "5.knock", "mood": "none", "why": "Silence so the three stone knocks cut through." },
       { "from": "5.save", "mood": "hope", "why": "Dad catches him and pulls him up." },
-      { "from": "6.tap", "mood": "warm", "why": "The tap back and the wool-lined listening room." }
+      { "from": "6.tap", "mood": "hope", "why": "The tap back and the wool-lined listening room." }
     ]
   },
   "beds": [
