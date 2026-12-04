@@ -41,7 +41,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: npm ci && pip install --no-cache-dir pillow
+      - run: npm ci && pip install --no-cache-dir pillow numpy
 
       - uses: actions/cache@v4
         with:

@@ -535,13 +535,20 @@ def check_shot(sid, shot, d, nxt, root, step):
                         near_hits += 1
             if near_hits >= 0.7 * 45:
                 iss.add("FAIL", "WALL", "camera", f, f"{near_hits}/45 rays hit a solid block within 2.0 m (wall fills the frame)", near_hits / 45)
+        # ---- look underground check (e.g. fit re-aim plunged camera into dirt)
+        if pos[1] > 0.5 and look[1] < -0.25 and all(
+                (fig_state(fg, f, d, fid) or {}).get("at", [0, 0, 0])[1] >= -0.1 for fid, fg in figs.items()):
+            iss.add("WARN", "LOOK_UNDERGROUND", "camera", f,
+                    f"camera look.y={look[1]:.2f} aims underground while pos.y={pos[1]:.2f}", -look[1])
         # ---- composition samples (what is actually visible this frame)
         vis = {}
+        fig_pos = {}
         for fid, fg in figs.items():
             if tags.has("ignore", fid, f):
                 continue
             st = fig_state(fg, f, d, fid)
             if st:
+                fig_pos[fid] = (st["at"], st["h"], fg.get("hw", 0.35))
                 hgt = on_screen(V, st["at"], st["h"])
                 top = [st["at"][0], st["at"][1] + st["h"] * 0.9, st["at"][2]]
                 mid = [st["at"][0], st["at"][1] + st["h"] * 0.62, st["at"][2]]
@@ -551,12 +558,38 @@ def check_shot(sid, shot, d, nxt, root, step):
                         or segment_hit(sc, pos, top) is None or segment_hit(sc, pos, mid) is None):
                     vis[fid] = hgt
         seen_pts = set()
+        blocked_see = set()
         for i, it in enumerate(comp_see):
-            if "at" in it and it["f"][0] <= f <= it["f"][1]:
-                q = V.project(it["at"])
-                if q and 0 <= q[0] <= 1 and 0 <= q[1] <= 1 and segment_hit(sc, pos, it["at"]) is None:
+            if not (it["f"][0] <= f <= it["f"][1]):
+                continue
+            tgt = None
+            ignore_fid = it.get("id")
+            if "at" in it:
+                tgt = it["at"]
+                q = V.project(tgt)
+                if q and 0 <= q[0] <= 1 and 0 <= q[1] <= 1 and segment_hit(sc, pos, tgt) is None:
                     seen_pts.add(i)
-        samples.append((f, vis, seen_pts))
+            elif ignore_fid and ignore_fid in fig_pos:
+                at, h, _ = fig_pos[ignore_fid]
+                tgt = [at[0], at[1] + h * 0.65, at[2]]
+            if tgt is not None:
+                # Fail sightline if another figure stands closer directly in front of the spoken subject
+                rp = np.asarray(pos, float)
+                rv = np.asarray(tgt, float) - rp
+                rlen = float(np.linalg.norm(rv))
+                if rlen > 0.5:
+                    rdir = rv / rlen
+                    for ofid, (oat, oh, ohw) in fig_pos.items():
+                        if ofid == ignore_fid:
+                            continue
+                        oc = np.asarray([oat[0], oat[1] + oh * 0.55, oat[2]], float) - rp
+                        t_proj = float(np.dot(oc, rdir))
+                        if 0.25 < t_proj < rlen - 0.35:
+                            closest = rp + rdir * t_proj
+                            if math.hypot(closest[0] - oat[0], closest[2] - oat[2]) < (ohw + 0.12) and oat[1] <= closest[1] <= oat[1] + oh:
+                                blocked_see.add(i)
+                                break
+        samples.append((f, vis, seen_pts, blocked_see))
         if f == frames[0]:
             sky = near = 0
             ts = np.arange(0.1, 96.0, 0.25)
@@ -669,28 +702,34 @@ def check_shot(sid, shot, d, nxt, root, step):
 
 
 def compose_eval(iss, comp, see, samples, shares):
-    """COMPOSE rules from the per-frame samples [(f, {fid: screen height}, {see index})]"""
+    """COMPOSE rules from the per-frame samples [(f, {fid: screen height}, {see index}, {blocked index})]"""
     if not samples:
         return
     sev = "FAIL" if comp else "WARN"
-    f0, vis0, pts0 = samples[0]
+    f0, vis0, pts0, _ = samples[0]
     if not vis0 and not pts0 and comp.get("open", True):
         iss.add(sev, "OPEN", "camera", f0, f"frame {f0:g} shows no figure and no `see` point (sky {100 * shares[0]:.0f} %, "
                 f"wall within 4 m {100 * shares[1]:.0f} % of the frame)", 1)
     for i, it in enumerate(see):
         a, b = it["f"]
-        rows = [(f, v, p) for f, v, p in samples if a <= f <= b]
+        rows = [(f, v, p, blk) for f, v, p, blk in samples if a <= f <= b]
         if not rows:
             continue
         who = it.get("id") or it.get("name", f"see{i}")
-        hit = [(it["id"] in v) if "id" in it else (i in p) for f, v, p in rows]
+        occ = [i in blk for _, _, _, blk in rows]
+        occ_ratio = sum(occ) / len(rows)
+        if occ_ratio > 0.25:
+            bad = next(r[0] for r, b in zip(rows, occ) if b)
+            iss.add("FAIL", "SEE_BLOCKED", who, bad, f"another figure stands between camera and {who} in "
+                    f"{100 * occ_ratio:.0f} % of f{a}-{b} (re-stage off-axis / 2-shot)", occ_ratio)
+        hit = [(it["id"] in v) if "id" in it else (i in p) for f, v, p, _ in rows]
         miss = 1 - sum(hit) / len(rows)
         if miss > 0.25:
             bad = next(r[0] for r, h in zip(rows, hit) if not h)
             iss.add("FAIL", "SEE", who, bad, f"{who} not visible (off screen, behind the lens or behind a block) in "
                     f"{100 * miss:.0f} % of f{a}-{b}", miss)
         elif "id" in it and it.get("min"):
-            hs = sorted(v[it["id"]] for f, v, p in rows if it["id"] in v)
+            hs = sorted(v[it["id"]] for f, v, p, _ in rows if it["id"] in v)
             med = hs[len(hs) // 2]
             if med < it["min"]:
                 iss.add("FAIL", "SEE_SMALL", who, rows[0][0], f"{who} median {100 * med:.0f} % of the frame height "
@@ -698,7 +737,7 @@ def compose_eval(iss, comp, see, samples, shares):
     cnt = comp.get("count")
     if cnt:
         a, b = cnt["f"]
-        rows = [(f, len(v)) for f, v, p in samples if a <= f <= b]
+        rows = [(f, len(v)) for f, v, _, _ in samples if a <= f <= b]
         short = [f for f, k in rows if k < cnt["min"]]
         if rows and len(short) / len(rows) > 0.25:
             iss.add("FAIL", "COUNT", "figures", short[0], f"{min(k for f, k in rows)}-{max(k for f, k in rows)} figures on "

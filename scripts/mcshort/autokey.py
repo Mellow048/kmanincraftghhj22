@@ -296,13 +296,40 @@ def _inside(cells, p):
     return (math.floor(p[0]), math.floor(p[1]), math.floor(p[2])) in cells
 
 
-def _boxes(ck, keys, heights, who, n):
+def _set_mobs(env):
+    """Static mob specs {id: (at, facing, h)} from the staged/source set so fit() respects compose.see set mobs."""
+    try:
+        from mcshort.waves import set_file
+        v = json.loads(set_file(env).read_text(encoding="utf-8"))
+        out = {}
+        for m in v.get("mobs") or []:
+            h = 0.9 if m.get("baby") else (1.95 if m.get("mob") in ("villager", "zombie_villager", "witch", "pillager", "vindicator", "evoker") else 1.8)
+            out[m["id"]] = (list(m["at"]), m.get("facing", 0), h)
+        return out
+    except Exception:
+        return {}
+
+
+def _near_solid(cells, p, r=0.35):
+    for dx in (-r, 0.0, r):
+        for dy in (-0.25, 0.0, 0.3):
+            for dz in (-r, 0.0, r):
+                if _inside(cells, [p[0] + dx, p[1] + dy, p[2] + dz]):
+                    return True
+    return False
+
+
+def _boxes(ck, keys, heights, who, n, see_pts=()):
     out = []
     for f in list(range(0, n, 3)) + [n - 1]:
         for fid in who:
             b = fig_box(ck, keys[fid], f, heights[fid])
             if b != "hidden":
                 out.append(b)
+        for (fa, fb), pt in see_pts:
+            if fa <= f <= fb:
+                p = core.project(ck, f, pt)
+                out.append((p[0] - 0.03, p[0] + 0.03, p[1] - 0.03, p[1] + 0.03) if p else None)
     return out
 
 
@@ -310,52 +337,68 @@ def _fits(bx):
     return all(b is not None and b[0] >= ZONE[0] and b[1] <= ZONE[1] and b[2] >= ZONE[2] and b[3] <= ZONE[3] for b in bx)
 
 
-def fit(sid, ck, keys, heights, who, cells):
-    """keep `who` inside the safe zone: re-aim the look at their centre, then dolly back along the view axis (never
-    into a solid cell), then widen the fov. Returns a short note of what changed."""
+def fit(sid, ck, keys, heights, who, cells, see_pts=()):
+    """Keep `who` (and compose.see landmarks/mobs) inside the Shorts safe zone without plunging look.y underground:
+    nudge only edge overflows (clamped above ground level), then dolly back, then widen fov."""
     who = [w for w in who if w in keys]
     n = N(sid)
-    if not who or _fits(_boxes(ck, keys, heights, who, n)):
+    if (not who and not see_pts) or _fits(_boxes(ck, keys, heights, who, n, see_pts)):
         return "fit ok"
+    orig_look_y = [k["look"][1] for k in ck]
+    min_floor_y = min(heights[w] * 0.25 for w in who) if who else 0.45
     notes = []
-    for _ in range(4):                                   # re-aim: centre the boxes on (0.44, 0.42)
-        bx = [b for b in _boxes(ck, keys, heights, who, n) if b]
-        if not bx:
+    for _ in range(4):                                   # re-aim: only fix zone overflow (never yank foreground feet up to cy=0.42 at background depth)
+        bx = _boxes(ck, keys, heights, who, n, see_pts)
+        if any(b is None for b in bx):
             break
-        cx = (min(b[0] for b in bx) + max(b[1] for b in bx)) / 2
-        cy = (min(b[2] for b in bx) + max(b[3] for b in bx)) / 2
-        dx, dy = cx - 0.44, cy - 0.42
+        if _fits(bx):
+            break
+        bx0, bx1 = min(b[0] for b in bx), max(b[1] for b in bx)
+        by0, by1 = min(b[2] for b in bx), max(b[3] for b in bx)
+        cx = (bx0 + bx1) / 2
+        dx = (bx0 - ZONE[0]) if bx0 < ZONE[0] else ((bx1 - ZONE[1]) if bx1 > ZONE[1] else (cx - 0.44) * 0.5)
+        if by0 < ZONE[2] and by1 > ZONE[3]:
+            dy = 0.0                                     # taller than zone -> needs dolly-back / widen, not pitching into dirt
+        elif by0 < ZONE[2]:
+            dy = by0 - (ZONE[2] + 0.02)
+        elif by1 > ZONE[3]:
+            dy = by1 - (ZONE[3] - 0.02)
+        else:
+            dy = 0.0
         if abs(dx) < 0.02 and abs(dy) < 0.02:
             break
-        for k in ck:
+        for i, k in enumerate(ck):
             d = [l - p for l, p in zip(k["look"], k["pos"])]
             dist = math.sqrt(sum(v * v for v in d))
             th = math.tan(math.radians(k["fov"]) / 2)
             rt = [-d[2], 0, d[0]]
             rn = math.sqrt(rt[0] ** 2 + rt[2] ** 2) or 1
-            k["look"] = [round(k["look"][0] + rt[0] / rn * dx * 2 * th * 1080 / 1920 * dist, 3),
-                         round(k["look"][1] - dy * 2 * th * dist, 3),
-                         round(k["look"][2] + rt[2] / rn * dx * 2 * th * 1080 / 1920 * dist, 3)]
-        notes.append("re-aim")
+            ny = k["look"][1] - dy * 1.4 * th * dist
+            floor_y = min(orig_look_y[i], min_floor_y)
+            k["look"] = [round(k["look"][0] + rt[0] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3),
+                         round(max(floor_y, ny), 3),
+                         round(k["look"][2] + rt[2] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3)]
+        if "re-aim" not in notes:
+            notes.append("re-aim")
     for i in range(12):                                  # dolly back
-        if _fits(_boxes(ck, keys, heights, who, n)):
+        if _fits(_boxes(ck, keys, heights, who, n, see_pts)):
             break
         moved = False
         for k in ck:
             p2 = [l + (p - l) * 1.08 for p, l in zip(k["pos"], k["look"])]
-            if not _inside(cells, p2) and not _inside(cells, [p2[0], p2[1] + 0.3, p2[2]]):
+            if not _near_solid(cells, p2) and abs(p2[0]) <= 24 and abs(p2[2]) <= 24:
                 k["pos"] = [round(v, 3) for v in p2]
                 moved = True
         if not moved:
             break
         notes.append("back") if "back" not in notes else None
     for i in range(6):                                   # widen
-        if _fits(_boxes(ck, keys, heights, who, n)):
+        if _fits(_boxes(ck, keys, heights, who, n, see_pts)):
             break
         for k in ck:
             k["fov"] = min(75, k["fov"] + 3)
         notes.append("fov+") if "fov+" not in notes else None
-    ok = _fits(_boxes(ck, keys, heights, who, n))
+    ok = _fits(_boxes(ck, keys, heights, who, n, see_pts))
     return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
 
 
@@ -401,7 +444,23 @@ def auto(sid, prefix=None):
         env = cast_set(base, f"{prefix or SPEC.get('prefix', 'a')}{sid}", mobs=mobs, props=props)
     note = "no fit"
     if s.get("fit", True):
-        note = fit(sid, ck, keys, heights, s.get("frame") or list(keys), _solid(env))
+        # Include static set mobs referenced in `frame` or `compose.see`, plus `compose.see` point landmarks
+        set_mobs = _set_mobs(base)
+        fit_keys = dict(keys)
+        fit_heights = dict(heights)
+        for mid, (mat, mfc, mh) in set_mobs.items():
+            if mid not in fit_keys:
+                fit_keys[mid] = still(mat, mfc, N(sid))
+                fit_heights[mid] = mh
+        who = list(s.get("frame") or list(keys))
+        see_pts = []
+        for it in (s.get("compose") or {}).get("see") or []:
+            if it.get("id") and it["id"] in fit_keys and it["id"] not in who:
+                who.append(it["id"])
+            if "at" in it:
+                r = it.get("f") or [0, "end"]
+                see_pts.append(((F(sid, r[0]), F(sid, r[1], N(sid) - 1)), _pt(it["at"])))
+        note = fit(sid, ck, fit_keys, fit_heights, who, _solid(env), see_pts=see_pts)
     d = {"cam": ck}
     if c.get("shake"):                  # impact shakes: [{"f": "@BOOM", "amp": 0.3, "len": 12}]
         d["shake"] = [{"f": F(sid, x.get("f", 0)), "amp": x.get("amp", 0.3), "len": x.get("len", 12)} for x in c["shake"]]

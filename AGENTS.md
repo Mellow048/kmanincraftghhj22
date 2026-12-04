@@ -15,6 +15,10 @@ This repository combines the **claude-shorts-skills Minecraft engine** (`src/min
 3. **Engine & Cinematography Skills**: [skills/minecraft-story/SKILL.md](skills/minecraft-story/SKILL.md), [CINEMATOGRAPHY.md](skills/minecraft-story/CINEMATOGRAPHY.md), and [ENGINE_API.md](skills/minecraft-story/ENGINE_API.md).
 
 ## Execution Rules
+- **Visual-Narration Sync (CRITICAL — Zero Narration/Video Mismatch):**
+  1. **Show the spoken subject ON or BEFORE its `@word`, never after**: if the narrator mentions a *villager*, *sunbeam smoking*, *red door*, *golden apple*, or *brewing stand*, that subject must be clearly visible on screen from shot start (`f 0..6`) or on `@word`, never revealed only as the camera pans away at the end of the line.
+  2. **Never park the camera behind the lead's back blocking the subject**: stage an off-axis 3/4 diagonal or over-the-shoulder two-shot so the lead's face/reaction AND the target mob/prop sit cleanly side-by-side inside the frame (`x 0.04..0.84`, `y 0.08..0.75`).
+  3. **Lock `"compose": {"see": [...]}` in `anim/autokey.json` for every named subject/landmark**: never leave `"frame": ["lead"]` alone when a co-star mob or prop is the point of the line — otherwise auto-fit will re-aim off the subject. Keep `look.y >= 0.45` on grounded shots and require `python3 scripts/mccheck/mcq.py gate <slug>/short` (`0 FAIL`, passing `SEE`, `SEE_BLOCKED`, and `LOOK_UNDERGROUND`) before rendering.
 - **Never render full videos locally.** Render MP4s on GitHub Actions (`.github/workflows/render.yml`).
 - Side characters use Mojang's skill villagers (`villager` w/ `type/*` + `profession/*` overlays), vanilla players, and Mojang mobs (`src/minecraft/mobs/models.ts`).
 - Automated pipeline:

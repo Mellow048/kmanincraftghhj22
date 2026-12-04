@@ -24,7 +24,7 @@ A useful editorial question is whether the middle keeps changing what the viewer
 
 - **Consider a new situation or visual development roughly every 7–9 seconds.** Follow the story and topic rules; do not create arbitrary locations just to hit a count. A town square → jetty → cottage → cliff path can make sense when the action travels; so can staying in one room when its meaning keeps changing.
 - **Optional open-loop pattern:** Answer one question while planting a more specific next question. It is one way to sustain cause and effect, not a mandatory beat order.
-- **Visual-verbal lockstep:** Show the important action, object, and consequence at or near the words that name them. Split a line into sub-shots when a list would otherwise be hard to read; do not force a cut for every noun if the continuous image communicates the beat better.
+- **Visual-verbal lockstep (Anti-Mismatch Rule):** Show the important action, object, and consequence **at shot start or on/before the words that name them** — never reveal the brewing stand, smoking arm, or villain *after* the narrator already said its name. Split a line into sub-shots when a list would otherwise be hard to read; do not force a cut for every noun if the continuous image communicates the beat better.
 - **Cut on story beats; use holds deliberately.** The three archived hits measured median detected shots of **2.03s–2.55s** and longest sampled stills of **0.3s–0.7s**. Those are observations, not required targets. Older `1.4s–1.8s` pacing can be tested where it suits a script, but do not force cuts or remove a purposeful hold to meet it. Keep the voice clear and follow the selected topic's timing and sound rules.
 
 ### 3. Payoff and loop options (often the final 15–20 seconds)
@@ -56,7 +56,7 @@ Avoid small floor-slides while an actor is supposed to be talking, shrugging, cr
 
 - The archived references used different working distances and lenses; those are starting points, not an exact proven grammar. Rehearse the authored lens at phone size.
 - Use tighter shots for a face, reaction, sign, chest, or hand detail; use wider views when the relationship, bridge, crowd, or environment is the story.
-- Vary angle and distance when the beat changes. Check that a lamp, tree, beam, or foreground shoulder does not hide the essential sightline. Prefer smooth camera paths that preserve the action over a recipe used for its own sake.
+- Vary angle and distance when the beat changes. **Never trap the camera squarely behind a character's back so they block the subject being talked about**, and never leave `frame` on only the narrator's avatar when another mob or prop (`compose.see`) is the spoken focus — otherwise auto-fit re-aims away from the subject. Check every shot with `"compose": {"see": [...]}` and `mcq.py gate` (`SEE`, `SEE_BLOCKED`, `LOOK_UNDERGROUND`) before rendering. Prefer smooth camera paths that preserve the action over a recipe used for its own sake.
 
 ### Check 4 — Opening audit before a render
 

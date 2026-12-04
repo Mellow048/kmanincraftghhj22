@@ -23,7 +23,7 @@ def stage_demo():
     subprocess.run([sys.executable, str(ROOT / "demo" / "build_demo.py")], cwd=ROOT, check=True)
 
 
-def stage_project(slug: str, base: str = "short"):
+def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     proj = ROOT / "projects" / slug
     if not proj.is_dir():
         raise SystemExit(f"Unknown composition or project: {slug}")
@@ -39,11 +39,11 @@ def stage_project(slug: str, base: str = "short"):
             cwd=ROOT, check=True,
         )
 
-    # Build plan.json + direction.json via mcshort/build.py
-    subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "mcshort" / "build.py"), slug, "--base", base, "--no-gate"],
-        cwd=ROOT, check=True,
-    )
+    # Build plan.json + direction.json via mcshort/build.py (runs framing check & mcq gate unless --no-gate)
+    cmd = [sys.executable, str(ROOT / "scripts" / "mcshort" / "build.py"), slug, "--base", base]
+    if no_gate:
+        cmd.append("--no-gate")
+    subprocess.run(cmd, cwd=ROOT, check=True)
 
     # Stage optional captions (words.json) & mixed audio (mix.mp3)
     out_base = stage_root / base
@@ -60,6 +60,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("composition", help="McDemo, McPreview, or project slug / CompId")
     ap.add_argument("--base", default="short")
+    ap.add_argument("--no-gate", action="store_true", help="Skip mcq.py gate verification")
     args = ap.parse_args()
 
     comp = args.composition
@@ -69,13 +70,13 @@ def main() -> int:
 
     # Match either slug directly or PascalCase CompId -> project slug
     if (ROOT / "projects" / comp).is_dir():
-        stage_project(comp, args.base)
+        stage_project(comp, args.base, no_gate=args.no_gate)
         return 0
 
     for p in sorted((ROOT / "projects").glob("*/anim/project.json")):
         cfg = json.loads(p.read_text(encoding="utf-8"))
         if comp in (cfg.get("comp"), cfg.get("comp60"), cfg.get("slug")):
-            stage_project(cfg["slug"], args.base)
+            stage_project(cfg["slug"], args.base, no_gate=args.no_gate)
             return 0
 
     raise SystemExit(f"No demo or project matched '{comp}'")

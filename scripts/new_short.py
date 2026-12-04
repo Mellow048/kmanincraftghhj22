@@ -196,7 +196,8 @@ def main() -> int:
                 "cam": {"from": "wide", "move": "push", "amt": 0.20, "ease": "inOut"},
                 "figs": {"lead": {"at": "lead", "facing": 165, "look": "cam"}, "colead": {"at": "colead", "facing": -155, "look": "lead"}},
                 "acts": {"lead": [{"kind": "talk", "f": 5, "len": 40}]},
-                "frame": ["lead"],
+                "frame": ["lead", "colead"],
+                "compose": {"see": [{"id": "lead", "min": 0.25, "f": [0, "end"]}], "open": True},
             },
             "02": {
                 "set": "main",
@@ -204,12 +205,14 @@ def main() -> int:
                 "figs": {"lead": {"at": "lead", "facing": 170, "look": "cam"}},
                 "acts": {"lead": [{"kind": "point", "f": 6, "len": 35, "target": "cam"}]},
                 "frame": ["lead"],
+                "compose": {"see": [{"id": "lead", "min": 0.30, "f": [0, "end"]}], "open": True},
             },
             "03": {
                 "set": "main",
                 "cam": {"from": "side", "move": "reveal", "amt": 0.25, "ease": "cubicOut"},
                 "figs": {"lead": {"at": "lead", "facing": 150, "look": "colead"}, "colead": {"at": "colead", "facing": -140, "look": "lead"}},
                 "frame": ["lead", "colead"],
+                "compose": {"see": [{"id": "lead", "min": 0.20, "f": [0, "end"]}, {"id": "colead", "min": 0.20, "f": [0, "end"]}], "open": True},
             },
         },
     }

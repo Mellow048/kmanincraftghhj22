@@ -2,12 +2,9 @@
 """
 build_sets.py — Build the 3 staged worlds + anchors.json for
 `in-this-town-nobody-opens-the-red-door`:
-  1. village-day   : Sunny Plains street + open oak houses + forbidden crimson house + barrel
-  2. porch-inside  : Shaded potion/lantern room behind the crimson door (daylight vs shadow)
-  3. village-night : Lantern-lit sunrise/night village payoff with IttKid + cured Dad
-
-Every side character uses the skill's real Java villagers & zombie_villager overlays.
-Our main character uses `wide/itt-kid`.
+  1. village-day   : Sunny 10m-wide village plaza + open oak cottages + crimson_door + iron-barred windows + barrel
+  2. porch-inside  : Shaded potion/lantern room behind the crimson door (sunlit exit vs brewing table)
+  3. village-night : Lantern-lit village payoff with IttKid, cured Dad, two golden apples, Farmer & Librarian
 """
 from __future__ import annotations
 
@@ -30,7 +27,9 @@ def base_village_ops():
         "s": "spruce_planks",
         "dl": "dark_oak_log",
         "cr": "crimson_planks",
-        "rw": "red_wool",
+        "cd0": "crimson_door[facing=north,half=lower,hinge=left,open=false]",
+        "cd1": "crimson_door[facing=north,half=upper,hinge=left,open=false]",
+        "it": "iron_trapdoor[facing=north,half=bottom,open=true]",
         "lv": "oak_leaves",
         "sg": "short_grass",
         "po": "poppy",
@@ -47,27 +46,31 @@ def base_village_ops():
     blk = lambda a, k: ops.append({"op": "block", "at": list(a), "block": k})
     walls = lambda a, b, k: ops.append({"op": "walls", "from": list(a), "to": list(b), "block": k})
 
-    # Ground + cobblestone center path leading straight to the crimson house
+    # Ground + cobblestone street leading straight to the crimson house (10m clear street x=-4..4)
     fill((-28, -2, -26), (28, -2, 28), "d")
     fill((-28, -1, -26), (28, -1, 28), "g")
     fill((-1, -1, -20), (1, -1, 6), "p")
     fill((-2, -1, 3), (2, -1, 7), "c")
 
-    # Left open-door oak village cottage (contrast with the sealed crimson house)
-    fill((-11, -1, -4), (-5, -1, 2), "w")
-    walls((-11, 0, -4), (-5, 0, 2), "c")
-    walls((-11, 1, -4), (-5, 3, 2), "w")
-    fill((-12, 4, -5), (-4, 4, 3), "s")
-    fill((-5, 0, -1), (-5, 1, -1), "a")  # wide open doorway!
-    blk((-5, 1, -3), "gl"); blk((-5, 2, -3), "gl")
+    # Left open-door oak village cottage (x = -11..-5, z = -3..4) -> street clearing x=-4..4 stays open!
+    fill((-11, -1, -3), (-5, -1, 4), "w")
+    walls((-11, 0, -3), (-5, 0, 4), "c")
+    walls((-11, 1, -3), (-5, 3, 4), "w")
+    fill((-12, 4, -4), (-4, 4, 5), "s")
+    fill((-8, 0, -3), (-7, 1, -3), "a")  # 2-block-wide south-facing open doorway clearly visible in establishing vista!
+    fill((-5, 0, 0), (-5, 1, 0), "a")    # street-facing open doorway!
+    blk((-5, 1, -2), "gl"); blk((-5, 2, -2), "gl")
+    blk((-7, 2, -2), "la")
 
-    # Right open market stall & oak cottage
-    fill((5, -1, -4), (11, -1, 2), "w")
-    walls((5, 0, -4), (11, 0, 2), "c")
-    walls((5, 1, -4), (11, 3, 2), "w")
-    fill((4, 4, -5), (12, 4, 3), "s")
-    fill((5, 0, -1), (5, 1, -1), "a")    # wide open doorway!
-    blk((5, 1, 1), "gl"); blk((5, 2, 1), "gl")
+    # Right open oak cottage (x = 5..11, z = -3..4)
+    fill((5, -1, -3), (11, -1, 4), "w")
+    walls((5, 0, -3), (11, 0, 4), "c")
+    walls((5, 1, -3), (11, 3, 4), "w")
+    fill((4, 4, -4), (12, 4, 5), "s")
+    fill((7, 0, -3), (7, 1, -3), "a")    # south-facing open doorway
+    fill((5, 0, 0), (5, 1, 0), "a")      # street-facing open doorway
+    blk((5, 1, -2), "gl"); blk((5, 2, -2), "gl")
+    blk((7, 2, -1), "la")
 
     # THE FORBIDDEN CRIMSON HOUSE at end of street (x -4..4, z 8..16)
     fill((-4, -1, 8), (4, -1, 16), "cr")
@@ -78,15 +81,22 @@ def base_village_ops():
             fill((x, 0, z), (x, 4, z), "dl")
     fill((-5, 5, 7), (5, 5, 17), "dl")
     fill((-4, 6, 8), (4, 6, 16), "cr")
-    # Bright sealed crimson door at (0, 0..1, 8) + dark tinted shutters
-    fill((0, 0, 8), (0, 1, 8), "rw")
-    blk((0, 2, 8), "rw")
-    for x in (-2, 2):
+    # Real 3D Crimson Door at (0, 0..1, 8) + dark log doorframe
+    fill((-1, 0, 8), (-1, 2, 8), "dl")
+    fill((1, 0, 8), (1, 2, 8), "dl")
+    blk((0, 0, 8), "cd0")
+    blk((0, 1, 8), "cd1")
+    blk((0, 2, 8), "cr")
+    # Iron bars (open vertical iron trapdoors) over tinted glass windows on both sides
+    for x in (-2, -3, 2, 3):
         fill((x, 1, 8), (x, 2, 8), "tg")
+        fill((x, 1, 7), (x, 2, 7), "it")
 
-    # Low wooden perimeter curb + Barrels cleanly out on porch wings (center corridor wide open!)
-    fill((-5, 0, 5), (-3, 0, 5), "sb")
-    fill((3, 0, 5), (5, 0, 5), "sb")
+    # Low wooden fence border at z=3 (open center path at x=-1..1)
+    fill((-4, 0, 3), (-2, 0, 3), "sb")
+    fill((2, 0, 3), (4, 0, 3), "sb")
+    blk((-2, 0, 3), "dl"); blk((2, 0, 3), "dl")
+    # Barrels on porch wings (golden apples rest directly on (-2, 0, 6) -> top surface center [-1.5, 1.2, 6.5])
     blk((-2, 0, 6), "ba")
     blk((2, 0, 6), "ba")
     blk((-3, 0, 7), "c")
@@ -100,7 +110,7 @@ def base_village_ops():
         fill((tx, 0, tz), (tx, 4, tz), "l")
 
     rng = random.Random(19)
-    keep_out = lambda x, z: (-3 <= x <= 3 and -16 <= z <= 17) or (-12 <= x <= 12 and -6 <= z <= 4) or (-5 <= x <= 5 and 4 <= z <= 17)
+    keep_out = lambda x, z: (-4 <= x <= 4 and -16 <= z <= 17) or (-12 <= x <= 12 and -4 <= z <= 6) or (-5 <= x <= 5 and 3 <= z <= 17)
     for _ in range(220):
         x, z = rng.randint(-22, 22), rng.randint(-18, 22)
         if not keep_out(x, z):
@@ -116,22 +126,20 @@ def build_village_day():
         "kind": "VoxelSet",
         "id": "village-day",
         "theme": "village",
-        "mcVersion": "any",
+        "mcVersion": "1.21.10",
         "palette": pal,
         "ops": ops,
         "sky": {"preset": "day", "fogNear": 28, "fogFar": 76},
         "mobs": [
-            {"id": "farmer", "mob": "villager", "overlays": ["type/plains", "profession/farmer"], "at": [-2.2, 0, 4.0], "facing": 155, "action": "idle"},
-            {"id": "lib", "mob": "villager", "overlays": ["type/plains", "profession/librarian"], "at": [2.2, 0, 1.5], "facing": -145, "action": "idle"},
-            {"id": "cleric", "mob": "villager", "overlays": ["type/plains", "profession/cleric"], "at": [-3.0, 0, -2.0], "facing": 115, "action": "idle"},
+            {"id": "cleric", "mob": "villager", "overlays": ["type/plains", "profession/cleric"], "at": [-6.5, 0, -5.0], "facing": 120, "action": "idle"},
         ],
         "props": [
-            {"id": "apple-prop", "item": "golden_apple", "at": [-1.5, 1.05, 6.5], "heldBy": None, "facing": 0, "scale": 1.0}
+            {"id": "apple-prop", "item": "golden_apple", "at": [-1.5, 1.20, 6.5], "heldBy": None, "facing": 0, "scale": 1.25}
         ],
         "characters": [],
         "cameras": [
-            {"id": "hook-wide", "position": [2.2, 2.2, -4.5], "lookAt": [0.0, 1.6, 8.0], "fov": 46},
-            {"id": "porch-close", "position": [-0.2, 1.5, 2.8], "lookAt": [0.0, 1.4, 8.0], "fov": 36},
+            {"id": "hook-wide", "position": [0.8, 1.85, -11.5], "lookAt": [-1.2, 1.35, -1.0], "fov": 54},
+            {"id": "porch-close", "position": [-2.2, 1.65, 0.5], "lookAt": [0.4, 1.25, 6.6], "fov": 52},
         ],
     }
 
@@ -143,34 +151,33 @@ def build_village_night():
         "kind": "VoxelSet",
         "id": "village-night",
         "theme": "village",
-        "mcVersion": "any",
+        "mcVersion": "1.21.10",
         "palette": pal,
         "ops": ops,
-        "sky": {"preset": "night", "fogNear": 22, "fogFar": 62},
-        "mobs": [
-            {"id": "farmer", "mob": "villager", "overlays": ["type/plains", "profession/farmer"], "at": [-2.5, 0, 3.8], "facing": 135, "action": "idle"},
-            {"id": "lib", "mob": "villager", "overlays": ["type/plains", "profession/librarian"], "at": [2.4, 0, 3.2], "facing": -140, "action": "idle"},
-        ],
+        "sky": {"preset": "night", "fogNear": 24, "fogFar": 64},
+        "mobs": [],
         "props": [
-            {"id": "apple-payoff", "item": "golden_apple", "at": [-1.5, 1.05, 6.5], "heldBy": None, "facing": 0, "scale": 1.1}
+            {"id": "apple-payoff-1", "item": "golden_apple", "at": [-1.68, 1.20, 6.5], "heldBy": None, "facing": 0, "scale": 1.15},
+            {"id": "apple-payoff-2", "item": "golden_apple", "at": [-1.28, 1.20, 6.4], "heldBy": None, "facing": 0, "scale": 1.15},
         ],
         "characters": [],
         "cameras": [
-            {"id": "payoff-wide", "position": [2.5, 2.1, -3.5], "lookAt": [-0.5, 1.3, 6.0], "fov": 44},
+            {"id": "payoff-wide", "position": [-3.0, 1.75, 0.2], "lookAt": [-0.3, 1.15, 5.6], "fov": 52},
         ],
     }
 
 
 def build_porch_inside():
     pal = {
-        "a": "air",
         "cr": "crimson_planks",
         "dl": "dark_oak_log",
         "w": "oak_planks",
         "bk": "bookshelf",
         "ba": "barrel",
+        "ca": "water_cauldron[level=3]",
         "la": "lantern",
-        "rw": "red_wool",
+        "cd0o": "crimson_door[facing=south,half=lower,hinge=left,open=true]",
+        "cd1o": "crimson_door[facing=south,half=upper,hinge=left,open=true]",
         "gl": "gold_block",
     }
     ops = []
@@ -178,34 +185,51 @@ def build_porch_inside():
     blk = lambda a, k: ops.append({"op": "block", "at": list(a), "block": k})
     walls = lambda a, b, k: ops.append({"op": "walls", "from": list(a), "to": list(b), "block": k})
 
-    # Spacious interior room so push/pull/orbit cameras stay far inside walls (x -7..7, z -8..8, y 0..6)
+    # Spacious shaded interior room (x -7..7, z -8..8, y 0..6) keeping good lighting
     fill((-7, -1, -8), (7, -1, 8), "w")
     walls((-7, 0, -8), (7, 5, 8), "cr")
     fill((-7, 6, -8), (7, 6, 8), "dl")
-    fill((-5, 0, 6), (-2, 2, 7), "bk")
-    fill((2, 0, 6), (5, 1, 7), "ba")
-    blk((0, 0, 6), "gl")
-    blk((-3, 3, 4), "la")
-    blk((3, 3, 4), "la")
-    fill((0, 0, -8), (0, 2, -8), "a")
-    blk((-1, 1, -8), "rw"); blk((1, 1, -8), "rw")
+
+    # Sunlit open exit crimson doorway at (0, 0..1, -8) + warm sunlit floor strip
+    fill((-1, 0, -8), (1, 2, -8), "dl")
+    blk((0, 0, -8), "cd0o")
+    blk((0, 1, -8), "cd1o")
+    blk((0, 2, -8), "cr")
+    blk((0, -1, -6), "gl"); blk((0, -1, -5), "gl")
+
+    # Alchemy & golden-apple workstation clearly visible along z=5..7
+    fill((-5, 0, 7), (5, 2, 7), "bk")
+    blk((0, 0, 5), "ba")
+    blk((1, 0, 5), "ba")
+    blk((2, 0, 5), "ca")
+    blk((3, 0, 5), "ba")
+    blk((4, 0, 5), "gl")
+    blk((0, 3, 5), "la")
+    blk((3, 3, 5), "la")
+    blk((-3, 3, 3), "la")
+    blk((3, 3, 2), "la")
 
     return {
         "schemaVersion": "1.0.0",
         "kind": "VoxelSet",
         "id": "porch-inside",
         "theme": "cave",
-        "mcVersion": "any",
+        "mcVersion": "1.21.10",
         "palette": pal,
         "ops": ops,
         "sky": {"preset": "cave", "fogNear": 16, "fogFar": 44},
-        "mobs": [
-            {"id": "dad-zv", "mob": "zombie_villager", "overlays": ["type/plains", "profession/farmer"], "at": [0.4, 0, 3.0], "facing": 180, "action": "idle"},
+        "mobs": [],
+        "props": [
+            {"id": "brewing-stand", "item": "brewing_stand", "at": [0.5, 1.38, 5.4], "heldBy": None, "facing": 0, "scale": 1.55},
+            {"id": "splash-potion", "item": "splash_potion", "at": [1.4, 1.28, 5.4], "heldBy": None, "facing": 0, "scale": 1.1},
+            {"id": "cure-apple-1", "item": "golden_apple", "at": [2.85, 1.28, 5.35], "heldBy": None, "facing": 0, "scale": 1.2},
+            {"id": "cure-apple-2", "item": "enchanted_golden_apple", "at": [3.55, 1.28, 5.35], "heldBy": None, "facing": 0, "scale": 1.2},
+            {"id": "cure-apple-3", "item": "golden_apple", "at": [4.35, 1.28, 5.35], "heldBy": None, "facing": 0, "scale": 1.15},
         ],
-        "props": [],
         "characters": [],
         "cameras": [
-            {"id": "inside-reveal", "position": [-0.4, 1.55, -4.5], "lookAt": [0.2, 1.3, 2.5], "fov": 48},
+            {"id": "inside-reveal", "position": [-3.0, 1.65, -3.5], "lookAt": [-0.3, 1.15, 2.0], "fov": 52},
+            {"id": "inside-potion", "position": [-2.2, 1.85, -1.2], "lookAt": [0.8, 1.35, 5.2], "fov": 54},
         ],
     }
 
@@ -219,25 +243,40 @@ def main():
         "defaultSet": "village-day",
         "defaultCamera": "hook-wide",
         "spots": {
-            "kid-street": [0.0, 0.0, 0.0],
-            "kid-lib": [0.8, 0.0, 1.2],
-            "kid-porch": [0.5, 0.0, 6.2],
-            "kid-inside": [-1.2, 0.0, -0.5],
-            "kid-night": [-0.4, 0.0, 4.5],
+            "kid-street": [-0.6, 0.0, -1.5],
+            "kid-lib": [0.0, 0.0, 0.6],
+            "lib-spot": [1.8, 0.0, 1.4],
+            "farmer-barrel": [-1.45, 0.0, 5.2],
+            "kid-porch": [1.4, 0.0, 6.2],
+            "kid-inside": [-1.6, 0.0, 0.4],
+            "dad-zv": [0.7, 0.0, 2.4],
+            "kid-night": [-0.5, 0.0, 4.4],
+            "dad-night": [0.9, 0.0, 4.6],
         },
         "cameras": {
-            "hook-wide": {"pos": [2.2, 2.3, -5.2], "look": [0.0, 1.55, 7.5], "fov": 46},
-            "door-close": {"pos": [-1.4, 1.5, 2.2], "look": [0.2, 1.35, 7.5], "fov": 38},
-            "fence-low": {"pos": [2.8, 1.4, -0.8], "look": [-0.2, 1.2, 5.0], "fov": 44},
-            "lib-two": {"pos": [-0.8, 1.65, -3.2], "look": [1.5, 1.4, 1.3], "fov": 40},
-            "lib-cu": {"pos": [0.2, 1.62, -2.5], "look": [2.0, 1.55, 1.5], "fov": 36},
-            "kid-cu": {"pos": [-0.5, 1.52, -2.8], "look": [0.8, 1.38, 1.2], "fov": 36},
-            "market-side": {"pos": [-3.2, 2.0, -7.2], "look": [0.0, 1.3, 1.5], "fov": 44},
-            "porch-sneak": {"pos": [2.2, 1.5, 1.8], "look": [0.3, 1.25, 6.8], "fov": 42},
-            "inside-reveal": {"pos": [-0.2, 1.55, -5.0], "look": [0.0, 1.35, 2.5], "fov": 48},
-            "inside-potion": {"pos": [-3.4, 1.65, -2.8], "look": [0.5, 1.3, 4.5], "fov": 46},
-            "night-payoff": {"pos": [2.4, 2.0, -2.2], "look": [-0.4, 1.3, 5.2], "fov": 42},
-            "payoff-wide": {"pos": [2.5, 2.1, -3.5], "look": [-0.5, 1.3, 6.0], "fov": 44},
+            "hook-wide": {"pos": [2.2, 1.75, -11.4], "look": [-3.6, 1.25, -2.8], "fov": 56},
+            "door-close": {"pos": [-2.2, 1.65, 0.5], "look": [0.6, 1.25, 6.8], "fov": 52},
+            "fence-low": {"pos": [0.0, 1.65, -5.8], "look": [0.2, 1.15, 1.6], "fov": 52},
+            "barrel-two": {"pos": [-0.2, 1.65, -0.8], "look": [-1.1, 1.12, 5.6], "fov": 52},
+            "bars-cu": {"pos": [0.5, 1.65, -2.0], "look": [1.1, 1.15, 6.2], "fov": 52},
+            "lib-two": {"pos": [-1.2, 1.65, -3.8], "look": [0.9, 1.35, 1.0], "fov": 50},
+            "lib-cu": {"pos": [0.0, 1.6, -2.5], "look": [1.5, 1.38, 1.4], "fov": 44},
+            "lib-whisper": {"pos": [-1.0, 1.6, -3.2], "look": [0.9, 1.35, 1.0], "fov": 48},
+            "rumor-a": {"pos": [1.8, 1.75, -6.5], "look": [-0.2, 1.25, 0.8], "fov": 52},
+            "rumor-b": {"pos": [-2.8, 1.85, -8.2], "look": [0.3, 1.25, 2.0], "fov": 56},
+            "walk-sneak": {"pos": [2.8, 2.1, -5.2], "look": [0.2, 1.25, 2.8], "fov": 50},
+            "porch-sneak": {"pos": [-1.4, 1.58, 1.4], "look": [0.8, 1.15, 6.5], "fov": 52},
+            "porch-tap": {"pos": [-1.8, 1.55, 1.8], "look": [0.9, 1.25, 6.8], "fov": 48},
+            "porch-shake": {"pos": [-0.8, 1.55, 2.0], "look": [1.2, 1.25, 6.2], "fov": 46},
+            "porch-open": {"pos": [-2.5, 1.65, 1.8], "look": [0.8, 1.25, 6.8], "fov": 52},
+            "inside-reveal": {"pos": [-3.0, 1.65, -3.5], "look": [-0.3, 1.15, 2.0], "fov": 52},
+            "dad-stare": {"pos": [-0.5, 1.55, -1.2], "look": [0.65, 1.35, 2.4], "fov": 46},
+            "dad-smoke": {"pos": [-0.2, 1.5, -0.8], "look": [0.6, 1.25, 2.4], "fov": 44},
+            "door-slam": {"pos": [1.8, 1.65, -0.5], "look": [-0.2, 1.25, -6.4], "fov": 52},
+            "inside-potion": {"pos": [-2.2, 1.85, -1.2], "look": [0.8, 1.35, 5.2], "fov": 54},
+            "night-payoff": {"pos": [0.3, 1.68, -2.0], "look": [0.2, 1.25, 4.6], "fov": 56},
+            "night-hug": {"pos": [-1.2, 1.65, -1.6], "look": [0.2, 1.25, 4.5], "fov": 50},
+            "payoff-wide": {"pos": [-0.3, 1.62, 0.8], "look": [-0.5, 1.15, 5.8], "fov": 52},
         },
     }
     (HERE / "anchors.json").write_text(json.dumps(anchors, indent=2) + "\n", encoding="utf-8")
