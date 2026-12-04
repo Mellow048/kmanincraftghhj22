@@ -1,0 +1,12 @@
+{
+  "slug": "in-this-town-nobody-opens-the-red-door",
+  "topic": "in-this-town",
+  "stage": "public/mc-preview/in-this-town-nobody-opens-the-red-door",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownNobodyOpensTheRedDoor",
+  "comp60": "InThisTownNobodyOpensTheRedDoor-60",
+  "sections": { "1": ["01", "23"] },
+  "skins": { "kid": "wide/itt_kid" },
+  "motion": "vanilla",
+  "gaitSync": true
+}

@@ -1,0 +1,26 @@
+{
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      { "from": "01", "mood": "town" },
+      { "from": "09", "mood": "tense", "gain": -2 },
+      { "from": "16", "mood": "none" },
+      { "from": "20", "mood": "hope", "gain": -2 }
+    ]
+  },
+  "sfx": [
+    { "cue": "01", "sfx": "whoosh", "trim": 2 },
+    { "cue": "04", "sfx": "pop", "trim": 0 },
+    { "cue": "06", "sfx": "blip", "trim": 0 },
+    { "cue": "12", "sfx": "step_wood", "repeat": 3, "every": 0.28, "trim": -1 },
+    { "cue": "13", "sfx": "bonk", "repeat": 2, "every": 0.25, "trim": 2 },
+    { "cue": "14", "sfx": "heartbeat", "trim": 2 },
+    { "cue": "15", "sfx": "creak", "trim": 1 },
+    { "cue": "16", "sfx": "boom", "trim": 0 },
+    { "cue": "18", "sfx": "crackle", "trim": 2 },
+    { "cue": "19", "sfx": "thud", "trim": 2 },
+    { "cue": "20", "sfx": "chime", "trim": 0 },
+    { "cue": "23", "sfx": "ding", "trim": 0 }
+  ]
+}

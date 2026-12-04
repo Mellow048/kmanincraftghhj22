@@ -89,13 +89,13 @@ def yard():
         "schemaVersion": "1.0.0", "kind": "VoxelSet", "id": "demo-yard", "theme": "village", "mcVersion": "any",
         "palette": pal, "ops": ops, "sky": {"preset": "day", "fogNear": 28, "fogFar": 75},
         "mobs": [
-            {"id": "hero", "mob": "player", "variant": "wide/steve", "at": [0.5, 0, -6.5], "facing": 0, "action": "idle"},
-            {"id": "vil", "mob": "villager", "at": [3.5, 0, -1.5], "facing": 180, "action": "idle"},
+            {"id": "hero", "mob": "player", "variant": "wide/itt_kid", "at": [0.5, 0, -6.5], "facing": 175, "action": "idle"},
+            {"id": "vil", "mob": "villager", "overlays": ["type/plains", "profession/librarian"], "at": [2.6, 0, -3.5], "facing": -145, "action": "idle"},
         ],
         "props": [], "characters": [],
         "cameras": [
-            {"id": "wide", "position": [8.0, 2.6, -15.0], "lookAt": [0.0, 2.4, 5.0], "fov": 50},
-            {"id": "close", "position": [-3.45, 1.62, -9.36], "lookAt": [2.0, 0.8, -2.2], "fov": 36},
+            {"id": "wide", "position": [2.2, 1.85, -12.5], "lookAt": [1.0, 1.35, -4.5], "fov": 44},
+            {"id": "close", "position": [-1.2, 1.58, -9.2], "lookAt": [1.4, 1.35, -4.8], "fov": 36},
         ],
     }
 
@@ -107,30 +107,38 @@ def yaw(dx, dz):  # Minecraft yaw that looks along (dx, dz)
 
 
 def short():
-    A, B, END = 0, 105, 210
-    to_vil = yaw(3.5 - 0.5, -1.5 + 3.5)
-    to_hero = yaw(0.5 - 3.5, -3.5 + 1.5)
+    # Crisp 3-shot Shorts-paced showcase (~1.8s per shot = 162 frames / 5.4s)
+    S1, S2, END = 54, 108, 162
+    to_vil = yaw(2.6 - 0.5, -3.5 - (-4.5))
+    to_hero = yaw(0.5 - 2.6, -4.5 - (-3.5))
     shots = {
-        "A": {  # wide: the hero walks up the path, the villager waves
-            "cam": [{"f": 0, "pos": [3.0, 2.6, -21.0], "look": [0.9, 1.8, -3.0], "fov": 50},
-                    {"f": B - A, "pos": [3.2, 2.0, -13.0], "look": [1.6, 1.3, -2.0], "fov": 48}],
-            "mobs": {"hero": [{"f": 0, "at": [0.5, 0, -9.5], "facing": 0},
-                              {"f": 85, "at": [0.5, 0, -3.5], "facing": 0},
-                              {"f": 100, "at": [0.5, 0, -3.5], "facing": to_vil}],
-                     "vil": [{"f": 0, "at": [3.5, 0, -1.5], "facing": 200}, {"f": 60, "at": [3.5, 0, -1.5], "facing": to_hero}]},
-            "acts": {"vil": [{"f": 62, "kind": "wave", "len": 16}]},
+        "A": {  # Hook push: itt-kid walks toward lens + points excitedly, librarian watches
+            "cam": [{"f": 0, "pos": [1.4, 1.78, -10.8], "look": [0.7, 1.38, -5.0], "fov": 46},
+                    {"f": S1, "pos": [1.0, 1.62, -8.4], "look": [0.5, 1.36, -4.5], "fov": 38, "ease": "cubicOut"}],
+            "mobs": {"hero": [{"f": 0, "at": [0.5, 0, -6.5], "facing": 170},
+                              {"f": 34, "at": [0.5, 0, -4.5], "facing": 172}],
+                     "vil": [{"f": 0, "at": [2.6, 0, -3.5], "facing": to_hero}]},
+            "acts": {"hero": [{"f": 18, "kind": "point", "target": [1.2, 1.5, -9.0], "len": 28}],
+                     "vil": [{"f": 10, "kind": "wave", "len": 20}]},
         },
-        "B": {  # over the shoulder: they talk; the hero points at the cottage
-            "cam": [{"f": 0, "pos": [-3.45, 1.62, -9.36], "look": [2.0, 0.8, -2.2], "fov": 36},
-                    {"f": END - B, "pos": [-3.2, 1.62, -9.0], "look": [2.0, 0.8, -2.2], "fov": 36}],
-            "mobs": {"hero": [{"f": 0, "at": [0.5, 0, -3.5], "facing": to_vil}],
-                     "vil": [{"f": 0, "at": [3.5, 0, -1.5], "facing": to_hero}]},
-            "acts": {"vil": [{"f": 4, "kind": "talk", "len": 30}, {"f": 78, "kind": "nod"}],
-                     "hero": [{"f": 36, "kind": "doubleTake", "len": 6}, {"f": 50, "kind": "point", "target": [0.5, 2.0, 6.0], "len": 14}]},
+        "B": {  # Reaction orbit: close on dressed plains librarian shaking head & talking
+            "cam": [{"f": 0, "pos": [0.2, 1.68, -6.8], "look": [2.4, 1.48, -3.5], "fov": 34, "cut": True},
+                    {"f": S2 - S1, "pos": [1.8, 1.64, -6.5], "look": [2.6, 1.45, -3.5], "fov": 32, "ease": "inOut"}],
+            "mobs": {"hero": [{"f": 0, "at": [0.5, 0, -4.5], "facing": to_vil}],
+                     "vil": [{"f": 0, "at": [2.6, 0, -3.5], "facing": to_hero}]},
+            "acts": {"vil": [{"f": 4, "kind": "headShake", "len": 18}, {"f": 24, "kind": "talk", "len": 22}]},
+        },
+        "C": {  # Reveal pull-back: both itt-kid and villager framed against the cottage
+            "cam": [{"f": 0, "pos": [-1.8, 1.62, -8.6], "look": [1.3, 1.35, -3.8], "fov": 38, "cut": True},
+                    {"f": END - S2, "pos": [-2.8, 2.1, -11.5], "look": [1.2, 1.5, -2.0], "fov": 48, "ease": "cubicOut"}],
+            "mobs": {"hero": [{"f": 0, "at": [0.5, 0, -4.5], "facing": to_vil}],
+                     "vil": [{"f": 0, "at": [2.6, 0, -3.5], "facing": to_hero}]},
+            "acts": {"hero": [{"f": 6, "kind": "doubleTake", "len": 6}, {"f": 18, "kind": "shrug", "len": 24}],
+                     "vil": [{"f": 14, "kind": "nod"}]},
         },
     }
     plan_shots = []
-    for sid, (s, e) in {"A": (A, B), "B": (B, END)}.items():
+    for sid, (s, e) in {"A": (0, S1), "B": (S1, S2), "C": (S2, END)}.items():
         plan_shots.append({"shotId": sid, "take": None, "startSec": s / FPS, "endSec": e / FPS, "startFrame": s, "endFrame": e,
                            "environmentId": "demo-yard", "charactersPresent": [], "narrationText": "",
                            "cameraDirectives": [{"id": f"c{sid}", "startFrame": s, "endFrame": e, "action": "camera.hold", "anchor": None, "params": {}, "sourceRefs": []}],

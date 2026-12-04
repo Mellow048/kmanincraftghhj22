@@ -1,0 +1,104 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-nobody-opens-the-red-door",
+  "mix": "projects/in-this-town-nobody-opens-the-red-door/audio/mix.mp3",
+  "seconds": 53.5,
+  "built_from": {
+    "timing.json": "c3dc3a5f9d01427a1a0591025e868041db192600",
+    "sound.json": "ed974b4050eaff381029c27911b29d23bac0d282",
+    "narration.mp3": "f2a8441d31dd11947e025349fc289e712048dc01"
+  },
+  "mix_sha1": "b77deca565727b21d1e746504c06f63fb9687df4",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "09",
+      "mood": "tense",
+      "at": 17.17
+    },
+    {
+      "from": "16",
+      "mood": "none",
+      "at": 33.13
+    },
+    {
+      "from": "20",
+      "mood": "hope",
+      "at": 42.57
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 0,
+  "measured": {
+    "musicUnderVoiceDb": 18.1,
+    "secondsWithoutMusic": 9.5,
+    "bedsUnderVoiceDb": null,
+    "sfx": 15,
+    "sfxPerMinute": 16.8,
+    "sfxKinds": 12,
+    "longestGapSeconds": 13.3,
+    "longestGapAt": 10.3,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 18.5,
+    "voiceOverRestWorstDb": 9.6,
+    "voiceOverRestWorst": [
+      {
+        "db": 9.6,
+        "t": 31.0,
+        "cue": "14",
+        "sounding": [
+          "creak"
+        ]
+      },
+      {
+        "db": 9.9,
+        "t": 25.0,
+        "cue": "12",
+        "sounding": [
+          "bonk"
+        ]
+      },
+      {
+        "db": 11.0,
+        "t": 50.4,
+        "cue": "22",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 12.0,
+        "t": 4.1,
+        "cue": "03",
+        "sounding": []
+      },
+      {
+        "db": 12.9,
+        "t": 42.7,
+        "cue": "20",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 13.4,
+        "t": 51.1,
+        "cue": "23",
+        "sounding": [
+          "ding"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.5
+  },
+  "failures": []
+}

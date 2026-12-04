@@ -319,7 +319,7 @@ def build_all():
         skin_hex="#efd0b2", torso_hex="#3d6e9c", arms_hex="#345e86", legs_hex="#2f3848",
         shoes_hex="#e8e3d6", hoodie_strings="#dfe8f2", belt_hex="#232a36",
     )
-    specs.append(("server-hero", s))
+    specs.append(("server_hero", s))
 
     # 4. ServerLore Owner (Crimson coat, gold tie & crown band)
     s = SkinCanvas(4)
@@ -330,7 +330,7 @@ def build_all():
         shoes_hex="#f0c84a", shirt_v_hex="#f6f2e8", tie_hex="#ffd54f", tie_clip_hex="#ffd54f",
         belt_hex="#1b1c24", buckle_hex="#ffd54f",
     )
-    specs.append(("server-owner", s))
+    specs.append(("server_owner", s))
 
     # 5. InThisTown Kid (Amber/Orange hoodie + denim jeans)
     s = SkinCanvas(5)
@@ -339,7 +339,7 @@ def build_all():
         skin_hex="#e2ae86", torso_hex="#e67e22", arms_hex="#d97118", legs_hex="#334d8a",
         shoes_hex="#e8e3d8", hoodie_strings="#fff2e2", belt_hex="#263866",
     )
-    specs.append(("itt-kid", s))
+    specs.append(("itt_kid", s))
 
     # 6. Monster Village Classic Yellow Hero
     s = SkinCanvas(6)
@@ -348,7 +348,7 @@ def build_all():
         skin_hex="#dba47c", torso_hex="#f2b705", arms_hex="#e0a800", legs_hex="#3b3fa0",
         shoes_hex="#eae4d3", hoodie_strings="#fff8d6", belt_hex="#2c2f7a",
     )
-    specs.append(("mv-hero", s))
+    specs.append(("mv_hero", s))
 
     for name, skin in specs:
         out_path = OUT_WIDE / f"{name}.png"
