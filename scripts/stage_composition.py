@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""
+stage_composition.py — Stage a Remotion composition (McDemo, McPreview, or any projects/<slug>/)
+into public/mc-preview/ so Remotion can render it locally or in GitHub Actions.
+
+Usage:
+  python3 scripts/stage_composition.py McDemo
+  python3 scripts/stage_composition.py <slug> [--base short]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def stage_demo():
+    subprocess.run([sys.executable, str(ROOT / "demo" / "build_demo.py")], cwd=ROOT, check=True)
+
+
+def stage_project(slug: str, base: str = "short"):
+    proj = ROOT / "projects" / slug
+    if not proj.is_dir():
+        raise SystemExit(f"Unknown composition or project: {slug}")
+
+    # Stage every voxel set in projects/<slug>/sets/*.voxel.json
+    sets_dir = proj / "sets"
+    stage_root = ROOT / "public" / "mc-preview" / slug
+    for vox in sorted(sets_dir.glob("*.voxel.json")):
+        set_id = json.loads(vox.read_text(encoding="utf-8")).get("id") or vox.stem.replace(".voxel", "")
+        out = stage_root / set_id
+        subprocess.run(
+            ["node", str(ROOT / "src" / "director" / "mc.ts"), "mc-stage", str(vox), "--out", str(out)],
+            cwd=ROOT, check=True,
+        )
+
+    # Build plan.json + direction.json via mcshort/build.py
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "mcshort" / "build.py"), slug, "--base", base, "--no-gate"],
+        cwd=ROOT, check=True,
+    )
+
+    # Stage optional captions (words.json) & mixed audio (mix.mp3)
+    out_base = stage_root / base
+    words = proj / "audio" / "words.json"
+    if words.is_file():
+        shutil.copy2(words, out_base / "words.json")
+    mix = proj / "audio" / "mix.mp3"
+    if mix.is_file():
+        shutil.copy2(mix, out_base / "mix.mp3")
+    print(f"Staged project {slug} -> {out_base.relative_to(ROOT)}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("composition", help="McDemo, McPreview, or project slug / CompId")
+    ap.add_argument("--base", default="short")
+    args = ap.parse_args()
+
+    comp = args.composition
+    if comp in ("McDemo", "McPreview", "demo"):
+        stage_demo()
+        return 0
+
+    # Match either slug directly or PascalCase CompId -> project slug
+    if (ROOT / "projects" / comp).is_dir():
+        stage_project(comp, args.base)
+        return 0
+
+    for p in sorted((ROOT / "projects").glob("*/anim/project.json")):
+        cfg = json.loads(p.read_text(encoding="utf-8"))
+        if comp in (cfg.get("comp"), cfg.get("comp60"), cfg.get("slug")):
+            stage_project(cfg["slug"], args.base)
+            return 0
+
+    raise SystemExit(f"No demo or project matched '{comp}'")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

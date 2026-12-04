@@ -1,11 +1,18 @@
-node_modules
-out
-.remotion
-*.mp4
-# A reference video the user asked agents to study is source material, not a render.
-!Topics/*/reference/**/*.mp4
-!Topics/Recreation/Hus hus reference/*.mp4
-*.mov
-.DS_Store
-__pycache__
+node_modules/
+out/
+.remotion/
+.cache/
+__pycache__/
 .venv/
+.DS_Store
+
+# Mojang's extracted game textures and staged preview assets: NEVER commit to git (public repo)
+mc-assets/
+public/mc-preview/
+
+# Build/render media artifacts (delivered via GitHub Releases / explicit branch commit)
+*.mp4
+*.mov
+renders/*.mp4
+*.log
+scripts/mcshort/usage_calib.json

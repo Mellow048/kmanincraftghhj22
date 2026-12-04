@@ -45,9 +45,18 @@ SR_ALIGN = 16000
 SR_OUT = 44100
 
 
+def project_dir(slug: str) -> str:
+    p = os.path.join(ROOT, "projects", slug)
+    return p if os.path.isdir(p) else os.path.join(ROOT, "src", "videos", slug)
+
+
+def is_mc_project(slug: str) -> bool:
+    return os.path.isdir(os.path.join(ROOT, "projects", slug))
+
+
 # ----------------------------------------------------------------------------- script
 def read_script(slug: str):
-    path = os.path.join(ROOT, "src", "videos", slug, "narration.md")
+    path = os.path.join(project_dir(slug), "narration.md")
     if not os.path.exists(path):
         sys.exit(f"No script at {os.path.relpath(path, ROOT)}")
     raw = open(path, encoding="utf8").read()
@@ -157,11 +166,12 @@ def speech_span(x, rate: int):
 
 
 def find_raw(slug: str, clip: str):
-    base = os.path.join(ROOT, "public", "audio", slug, "raw")
-    for ext in (".mp3", ".wav", ".m4a", ".ogg", ".flac"):
-        p = os.path.join(base, clip + ext)
-        if os.path.exists(p):
-            return p
+    bases = [os.path.join(ROOT, "projects", slug, "audio", "raw"), os.path.join(ROOT, "public", "audio", slug, "raw")]
+    for base in bases:
+        for ext in (".mp3", ".wav", ".m4a", ".ogg", ".flac"):
+            p = os.path.join(base, clip + ext)
+            if os.path.exists(p):
+                return p
     return None
 
 
@@ -491,15 +501,31 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         audio = np.concatenate(track[:-1])
         peak = float(np.max(np.abs(audio))) or 1.0
         audio = audio / peak * 0.89
-        out_dir = os.path.join(ROOT, "public", "audio", slug)
-        os.makedirs(out_dir, exist_ok=True)
-        out_path = os.path.join(out_dir, "narration.mp3")
-        subprocess.run(
-            [ffmpeg_exe(), "-v", "error", "-y", "-f", "f32le", "-ar", str(SR_OUT), "-ac", "1", "-i", "-",
-             "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", str(SR_OUT), "-b:a", "160k", out_path],
-            input=audio.astype(np.float32).tobytes(), check=True,
-        )
-        audio_rel = f"audio/{slug}/narration.mp3"
+        if is_mc_project(slug):
+            out_dir = os.path.join(ROOT, "projects", slug, "audio")
+            os.makedirs(out_dir, exist_ok=True)
+            out_path = os.path.join(out_dir, "narration.mp3")
+            wav_path = os.path.join(out_dir, "vo.wav")
+            subprocess.run(
+                [ffmpeg_exe(), "-v", "error", "-y", "-f", "f32le", "-ar", str(SR_OUT), "-ac", "1", "-i", "-",
+                 "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", str(SR_OUT), "-b:a", "160k", out_path],
+                input=audio.astype(np.float32).tobytes(), check=True,
+            )
+            subprocess.run(
+                [ffmpeg_exe(), "-v", "error", "-y", "-i", out_path, "-ar", str(SR_OUT), "-ac", "1", wav_path],
+                check=True,
+            )
+            audio_rel = f"projects/{slug}/audio/narration.mp3"
+        else:
+            out_dir = os.path.join(ROOT, "public", "audio", slug)
+            os.makedirs(out_dir, exist_ok=True)
+            out_path = os.path.join(out_dir, "narration.mp3")
+            subprocess.run(
+                [ffmpeg_exe(), "-v", "error", "-y", "-f", "f32le", "-ar", str(SR_OUT), "-ac", "1", "-i", "-",
+                 "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", str(SR_OUT), "-b:a", "160k", out_path],
+                input=audio.astype(np.float32).tobytes(), check=True,
+            )
+            audio_rel = f"audio/{slug}/narration.mp3"
 
     # Cuts land a hair before the first word of each line, on a frame boundary.
     q = lambda x: round(x * fps) / fps
@@ -530,7 +556,29 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         "cues": cues,
         "words": [{"w": w["w"], "s": round(w["s"], 3), "e": round(w["e"], 3)} for w in words_out],
     }
-    out = os.path.join(ROOT, "src", "videos", slug, "timing.json")
+    if is_mc_project(slug):
+        adir = os.path.join(ROOT, "projects", slug, "audio")
+        os.makedirs(adir, exist_ok=True)
+        out = os.path.join(adir, "timing.json")
+        with open(os.path.join(adir, "words.json"), "w", encoding="utf8") as f:
+            json.dump(timing["words"], f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        # Also write frame-aligned anim/shots.json for mcshort
+        anim_dir = os.path.join(ROOT, "projects", slug, "anim")
+        os.makedirs(anim_dir, exist_ok=True)
+        shots_out = []
+        for idx, c in enumerate(cues):
+            a_f = 0 if idx == 0 else int(round(c["start"] * fps))
+            b_f = int(round(c["end"] * fps)) - 1
+            if shots_out and a_f <= shots_out[-1]["b"]:
+                a_f = shots_out[-1]["b"] + 1
+            b_f = max(a_f + 1, b_f)
+            shots_out.append({"id": f"{idx + 1:02d}", "a": a_f, "b": b_f, "trans": "cut", "cam": "wide", "cues": []})
+        with open(os.path.join(anim_dir, "shots.json"), "w", encoding="utf8") as f:
+            json.dump({"fps": fps, "shots": shots_out}, f, indent=1)
+            f.write("\n")
+    else:
+        out = os.path.join(ROOT, "src", "videos", slug, "timing.json")
     with open(out, "w", encoding="utf8") as f:
         json.dump(timing, f, indent=1, ensure_ascii=False)
         f.write("\n")

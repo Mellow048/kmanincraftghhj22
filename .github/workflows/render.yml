@@ -1,32 +1,28 @@
 name: Render short
 
-# Renders one film on GitHub's machines, never on the owner's laptop.
-#
-# The film is split into frame ranges of about nine seconds that render side by
-# side (one runner each, at most twenty) and are joined at the end, so three
-# minutes of film takes about as long as twenty seconds. The split is decided
-# by scripts/render-plan.mjs.
+# Renders one Remotion composition on GitHub Actions using chunked parallel runners
+# planned by scripts/render-plan.mjs, then concatenates PCM .mov chunks into MP4.
 
 on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Remotion composition id"
+        description: "Remotion composition id (e.g. McDemo or PascalCase project id)"
         required: true
-        default: "the-hallway"
+        default: "McDemo"
       scale:
-        description: "Size. 1 = the film's own size (1080x1920 for most). 0.75 = 810x1440, 0.5 = 540x960: quicker, for a review copy"
+        description: "Size. 1 = 1080x1920, 0.75 = 810x1440, 0.5 = 540x960"
         required: false
         type: choice
         default: "1"
         options: ["1", "0.75", "0.5", "0.25"]
       commit_to:
-        description: "Optional renders/<name>.mp4: also commit a copy to this non-main branch (for sandboxes that cannot reach release assets)"
+        description: "Optional renders/<name>.mp4 to commit to this non-main branch"
         required: false
         type: string
         default: ""
       commit_max_mb:
-        description: "Size limit of the committed copy in MB (5-95). A bigger render is re-encoded to fit; the release keeps the full-quality file"
+        description: "Size limit of the committed copy in MB (5-95)"
         required: false
         type: string
         default: "45"
@@ -47,7 +43,7 @@ jobs:
       size: ${{ steps.plan.outputs.size }}
 
     steps:
-      - name: Check the inputs
+      - name: Check inputs
         env:
           DESTINATION: ${{ inputs.commit_to }}
           MAX_MB: ${{ inputs.commit_max_mb }}
@@ -58,27 +54,37 @@ jobs:
           esac
           case "$MAX_MB" in
             [5-9]|[1-8][0-9]|9[0-5]) ;;
-            *) echo "commit_max_mb must be a whole number from 5 to 95, got '$MAX_MB'" >&2; exit 1 ;;
+            *) echo "commit_max_mb must be 5..95, got '$MAX_MB'" >&2; exit 1 ;;
           esac
 
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
-      - name: Install
-        run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Verify contract
+      - run: npm ci && pip install --no-cache-dir pillow
+
+      - name: Cache Minecraft extracted assets
+        uses: actions/cache@v4
+        with:
+          path: mc-assets
+          key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
+
+      - name: Setup assets and stage composition
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: npm run typecheck && npm run check && npm run test:direction && { [ ! -f "src/videos/$COMPOSITION/film.tsx" ] || npm run rehearse -- "$COMPOSITION" --pre-render; }
+        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
-      - name: Split the film into chunks
+      - name: Verify contract
+        run: npm run typecheck && npm run check
+
+      - name: Split into chunks
         id: plan
         env:
           COMPOSITION: ${{ inputs.composition }}
@@ -95,19 +101,30 @@ jobs:
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
-      - name: Install
-        run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      # PCM sound in a .mov: the chunks then join without a click or a gap.
+      - run: npm ci && pip install --no-cache-dir pillow
+
+      - name: Cache Minecraft extracted assets
+        uses: actions/cache@v4
+        with:
+          path: mc-assets
+          key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
+
+      - name: Setup assets and stage composition
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
+
       - name: Render frames ${{ matrix.from }}-${{ matrix.to }}
         env:
           COMPOSITION: ${{ inputs.composition }}
@@ -116,8 +133,6 @@ jobs:
           FROM: ${{ matrix.from }}
           TO: ${{ matrix.to }}
         run: |
-          # The log of a failed chunk is put in an annotation as well: an agent can read annotations through the
-          # API when it cannot download the log itself.
           set -o pipefail
           if ! npx remotion render src/index.ts "$COMPOSITION" "out/chunk-$INDEX.mov" \
             --frames="$FROM-$TO" --scale="$SCALE" \
@@ -128,8 +143,7 @@ jobs:
             exit 1
           fi
 
-      - name: Hand the chunk to the join job
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.index }}
           path: out/chunk-${{ matrix.index }}.mov
@@ -144,27 +158,22 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
-      # Only for the ffmpeg that ships with Remotion: the same one that made the chunks.
-      - name: Install
-        run: npm ci
+      - run: npm ci
 
-      - name: Collect the chunks
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
           path: chunks
           merge-multiple: true
 
-      - name: Join the chunks
+      - name: Join chunks
         env:
           COMPOSITION: ${{ inputs.composition }}
           CHUNKS: ${{ needs.plan.outputs.chunks }}
@@ -187,18 +196,14 @@ jobs:
           fi
           ls -la "out/$COMPOSITION.mp4"
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: "${{ inputs.composition }}-mp4"
           path: "out/${{ inputs.composition }}.mp4"
           retention-days: 30
           compression-level: 0
 
-      # Actions' artifact host is not accessible in some sandboxes. A requested
-      # render is delivered inside the repository instead of only as a URL.
-      # GitHub refuses files over 100 MB, so a big render is re-encoded to fit.
-      - name: Commit a copy to the current branch
+      - name: Commit copy to branch
         if: ${{ inputs.commit_to != '' && github.ref_name != 'main' }}
         env:
           COMPOSITION: ${{ inputs.composition }}
@@ -209,40 +214,25 @@ jobs:
         run: |
           master="out/$COMPOSITION.mp4"
           copy="out/copy-to-commit.mp4"
-          note="$SIZE"
           if [ "$(stat -c %s "$master")" -le $((MAX_MB * 1024 * 1024)) ]; then
             cp "$master" "$copy"
           else
             seconds=$(npx remotion ffprobe -v error -show_entries format=duration -of csv=p=0 "$master" | tr -dc '0-9.')
             video_k=$(awk -v mb="$MAX_MB" -v s="$seconds" 'BEGIN { printf "%d", mb * 8192 * 0.94 / s - 128 }')
-            # A budget of 3000k or more holds a blocky 1080x1920 picture: only shrink to 720 wide under that.
             if [ "$video_k" -ge 3000 ]; then wide=1080; else wide=720; fi
-            echo "The render is over $MAX_MB MB: re-encoding a copy at ${video_k}k, at most $wide wide."
             npx remotion ffmpeg -hide_banner -loglevel error -y -i "$master" \
               -vf "scale='min($wide,iw)':-2" -c:v libx264 -preset slow \
               -b:v "${video_k}k" -maxrate "$((video_k * 3 / 2))k" -bufsize "$((video_k * 3))k" \
               -c:a aac -b:a 128k -movflags +faststart "$copy"
-            note="$SIZE master, re-encoded to fit $MAX_MB MB"
           fi
-          ls -la "$copy"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # The branch may have moved while the film rendered: commit on top of its newest tip.
-          for attempt in 1 2 3; do
-            git fetch --quiet --depth=1 origin "$REF_NAME"
-            git checkout --quiet --detach FETCH_HEAD
-            mkdir -p "$(dirname "$DESTINATION")"
-            cp "$copy" "$DESTINATION"
-            git add -f -- "$DESTINATION"
-            if git diff --cached --quiet; then
-              echo "The branch already has this exact file."; exit 0
-            fi
-            git commit --quiet -m "Deliver ${COMPOSITION} render (${note})"
-            if git push origin "HEAD:refs/heads/${REF_NAME}"; then exit 0; fi
-            echo "Push refused (attempt $attempt); trying again on the new tip."
-            sleep 5
-          done
-          exit 1
+          git fetch --quiet --depth=1 origin "$REF_NAME"
+          git checkout --quiet --detach FETCH_HEAD
+          mkdir -p "$(dirname "$DESTINATION")"
+          cp "$copy" "$DESTINATION"
+          git add -f -- "$DESTINATION"
+          git diff --cached --quiet || (git commit --quiet -m "Deliver ${COMPOSITION} render (${SIZE})" && git push origin "HEAD:refs/heads/${REF_NAME}")
 
       - name: Publish release asset
         uses: softprops/action-gh-release@v2
@@ -250,20 +240,5 @@ jobs:
           tag_name: "render-${{ github.run_number }}"
           target_commitish: ${{ github.sha }}
           name: "${{ inputs.composition }} — render ${{ github.run_number }} (${{ needs.plan.outputs.size }})"
-          body: |
-            Rendered automatically by GitHub Actions.
-
-            - Composition: `${{ inputs.composition }}`
-            - Size: ${{ needs.plan.outputs.size }}, ${{ needs.plan.outputs.frames }} frames in ${{ needs.plan.outputs.chunks }} chunk(s)
-            - Commit: `${{ github.sha }}`
           files: "out/${{ inputs.composition }}.mp4"
           token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Remove intermediate chunk artifacts
-        if: always() && success()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RUN_ID: ${{ github.run_id }}
-          REPO: ${{ github.repository }}
-        run: |
-          gh api "repos/${REPO}/actions/runs/${RUN_ID}/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("chunk-")) | .id' | xargs -r -I{} gh api -X DELETE "repos/${REPO}/actions/artifacts/{}" || true

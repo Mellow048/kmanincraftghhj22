@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""
+build_skins.py — Generate crisp 64x64 Minecraft Java skin PNGs for our signature
+channel leads (Explainer, ServerLore, InThisTown, MonsterVillage) in assets/skins/wide/
+and sync them into mc-assets/custom/skins/wide/.
+
+Side characters intentionally use Mojang's extracted vanilla villager, player, and mob
+textures from the minecraft-story skill.
+"""
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT_WIDE = ROOT / "assets" / "skins" / "wide"
+MC_CUSTOM_WIDE = ROOT / "mc-assets" / "custom" / "skins" / "wide"
+
+
+def rgba(hex_s: str, alpha: int = 255) -> tuple[int, int, int, int]:
+    h = hex_s.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+
+
+def mix(c1: tuple[int, int, int, int], c2: tuple[int, int, int, int], t: float) -> tuple[int, int, int, int]:
+    return tuple(int(round(a * (1 - t) + b * t)) for a, b in zip(c1, c2))  # type: ignore[return-value]
+
+
+def shade(hex_s: str, k: float) -> tuple[int, int, int, int]:
+    c = rgba(hex_s)
+    if k >= 0:
+        return mix(c, (255, 255, 255, 255), k)
+    return mix(c, (0, 0, 0, 255), -k)
+
+
+class SkinCanvas:
+    def __init__(self, seed: int = 1):
+        self.im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        self.px = self.im.load()
+        self.seed = seed
+
+    def rect(self, x: int, y: int, w: int, h: int, col: tuple[int, int, int, int]):
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                self.px[xx, yy] = col
+
+    def dot(self, x: int, y: int, col: tuple[int, int, int, int]):
+        self.px[x, y] = col
+
+    def noise_val(self, x: int, y: int) -> int:
+        return ((x * 73 + y * 139 + self.seed * 37) & 255)
+
+    def box_uv(self, u: int, v: int, w: int, h: int, d: int, base: str, texture: bool = True):
+        """Fill all 6 faces of a Minecraft skin box with directional shading and subtle textile grain."""
+        c_front = rgba(base)
+        c_top = shade(base, 0.10)
+        c_side = shade(base, -0.08)
+        c_back = shade(base, -0.13)
+        c_bot = shade(base, -0.20)
+        self.rect(u + d, v, w, d, c_top)                    # top
+        self.rect(u + d + w, v, w, d, c_bot)                # bottom
+        self.rect(u, v + d, d, h, c_side)                   # right
+        self.rect(u + d, v + d, w, h, c_front)              # front
+        self.rect(u + d + w, v + d, d, h, c_side)           # left
+        self.rect(u + d + w + d, v + d, w, h, c_back)       # back
+
+        if not texture:
+            return
+        for yy in range(v + d, v + d + h):
+            for xx in range(u, u + 2 * d + 2 * w):
+                cur = self.px[xx, yy]
+                nv = self.noise_val(xx, yy) % 11
+                if nv == 0:
+                    self.px[xx, yy] = mix(cur, (0, 0, 0, 255), 0.08)
+                elif nv == 5:
+                    self.px[xx, yy] = mix(cur, (255, 255, 255, 255), 0.05)
+
+    def paint_head(self, skin_hex: str, hair_hex: str, iris_hex: str, hair_style: str = "fluffy"):
+        c_skin = rgba(skin_hex)
+        c_skin_sh = shade(skin_hex, -0.09)
+        c_skin_nose = shade(skin_hex, -0.14)
+        c_hair = rgba(hair_hex)
+        c_hair_hi = shade(hair_hex, 0.14)
+        c_hair_sh = shade(hair_hex, -0.18)
+
+        # Keep base face clean & warm so skin dominates and features read crisply
+        self.box_uv(0, 0, 8, 8, 8, skin_hex, texture=False)
+        # Subtle cheek & jaw shading around lower corners
+        self.dot(8, 14, c_skin_sh); self.dot(15, 14, c_skin_sh)
+        self.dot(8, 15, c_skin_sh); self.dot(15, 15, c_skin_sh)
+
+        # Textured hair cap top (8..15, 0..7) + back (24..31, 8..15)
+        for yy in range(0, 8):
+            for xx in range(8, 16):
+                nv = self.noise_val(xx, yy) % 4
+                self.dot(xx, yy, c_hair_hi if nv == 0 else (c_hair_sh if nv == 3 else c_hair))
+        for yy in range(8, 16):
+            for xx in range(24, 32):
+                nv = self.noise_val(xx, yy) % 4
+                self.dot(xx, yy, c_hair_sh if nv == 0 else (c_hair_hi if nv == 2 else c_hair))
+
+        # Side hair (burns + temple cover)
+        for sx in (0, 16):
+            for yy in range(8, 12):
+                for xx in range(sx, sx + 8):
+                    self.dot(xx, yy, c_hair_sh if (xx + yy) % 3 == 0 else c_hair)
+            if sx == 0:
+                self.rect(0, 12, 3, 2, c_hair); self.rect(3, 11, 2, 1, c_hair_sh)
+            else:
+                self.rect(21, 12, 3, 2, c_hair); self.rect(19, 11, 2, 1, c_hair_sh)
+
+        # Front face bangs (row y=8, textured row y=9, temple tips y=10)
+        for xx in range(8, 16):
+            self.dot(xx, 8, c_hair_sh if xx in (8, 15) else c_hair)
+        if hair_style == "swept":
+            for xx in (8, 9, 10, 11, 12, 14, 15):
+                self.dot(xx, 9, c_hair_hi if xx in (10, 11) else c_hair)
+            self.dot(8, 10, c_hair); self.dot(15, 10, c_hair)
+        elif hair_style == "fluffy":
+            for xx in (8, 9, 12, 13, 15):
+                self.dot(xx, 9, c_hair_sh if xx in (8, 15) else c_hair)
+            self.dot(8, 10, c_hair); self.dot(15, 10, c_hair)
+        else:
+            for xx in (8, 9, 14, 15):
+                self.dot(xx, 9, c_hair)
+            self.dot(8, 10, c_hair); self.dot(15, 10, c_hair)
+
+        # Authentic 1px-tall Java Minecraft eyes on row y=12!
+        c_white = (250, 250, 252, 255)
+        c_iris = rgba(iris_hex)
+        # Viewer left eye: x=9 sclera, x=10 iris | Viewer right eye: x=13 iris, x=14 sclera
+        self.dot(9, 12, c_white)
+        self.dot(10, 12, c_iris)
+        self.dot(13, 12, c_iris)
+        self.dot(14, 12, c_white)
+
+        # Expressive brows on row y=11 (matches hair tone slightly darkened)
+        self.rect(9, 11, 2, 1, c_hair_sh)
+        self.rect(13, 11, 2, 1, c_hair_sh)
+        # Subtle nose at y=13 and gentle warm smile at y=14
+        self.rect(11, 13, 2, 1, c_skin_nose)
+        self.rect(11, 14, 2, 1, shade(skin_hex, -0.22))
+        self.dot(10, 14, c_skin_sh); self.dot(13, 14, c_skin_sh)
+
+        # Outer Hair Layer (hat UV 32,0) for 3D depth (hairLayer)
+        for yy in range(0, 8):
+            for xx in range(40, 48):
+                if (xx + yy) % 2 == 0 or yy in (0, 7):
+                    self.dot(xx, yy, c_hair_hi)
+        # Bangs + temples on front hat layer
+        self.rect(40, 8, 8, 2, c_hair_hi)
+        self.dot(40, 10, c_hair); self.dot(41, 10, c_hair_hi)
+        if hair_style == "swept":
+            self.dot(42, 10, c_hair_hi); self.dot(43, 10, c_hair)
+        else:
+            self.dot(44, 10, c_hair_hi)
+        self.dot(47, 10, c_hair)
+        # Side & back outer hair
+        self.rect(32, 8, 8, 2, c_hair)
+        self.rect(32, 10, 3, 2, c_hair)
+        self.rect(48, 8, 8, 2, c_hair)
+        self.rect(53, 10, 3, 2, c_hair)
+        self.rect(56, 8, 8, 6, c_hair)
+
+    def paint_glasses(self, frame_hex: str = "#2a303b"):
+        """Draw lightweight wire spectacles on outer hat layer without hiding brows or reading like goggles."""
+        cf = rgba(frame_hex)
+        # Delicate half-rim wire bridge + outer temples + bottom rim under eyes (keeps y=11 brows clean!)
+        self.dot(40, 12, cf)
+        self.dot(43, 12, cf); self.dot(44, 12, cf)  # thin nose bridge
+        self.dot(47, 12, cf)
+        # Thin under-eye rim
+        self.dot(41, 13, cf); self.dot(42, 13, cf)
+        self.dot(45, 13, cf); self.dot(46, 13, cf)
+        # Wire temple arms along side hat regions
+        self.rect(32, 12, 8, 1, cf)
+        self.rect(48, 12, 8, 1, cf)
+
+    def paint_crown_band(self):
+        """Draw Server Owner gold crown band + front ruby gem on hat top/front border."""
+        cg = rgba("#ffd54f")
+        cg_hi = rgba("#fff090")
+        cg_sh = rgba("#d4a020")
+        cr = rgba("#e53935")
+        self.rect(40, 9, 8, 2, cg)
+        for x in (40, 42, 43, 45, 47):
+            self.dot(x, 8, cg_hi)
+        self.rect(43, 9, 2, 1, cr)
+        self.rect(32, 9, 8, 2, cg_sh)
+        self.rect(48, 9, 8, 2, cg_sh)
+        self.rect(56, 9, 8, 2, cg)
+        for x in (32, 35, 38, 49, 52, 55, 57, 60, 62):
+            self.dot(x, 8, cg_hi)
+
+    def paint_outfit(
+        self,
+        skin_hex: str,
+        torso_hex: str,
+        arms_hex: str,
+        legs_hex: str,
+        shoes_hex: str,
+        shirt_v_hex: str | None = None,
+        tie_hex: str | None = None,
+        tie_clip_hex: str | None = None,
+        satchel_hex: str | None = None,
+        buckle_hex: str | None = None,
+        belt_hex: str | None = "#1e2028",
+        hoodie_strings: str | None = None,
+    ):
+        self.box_uv(16, 16, 8, 12, 4, torso_hex)
+
+        if shirt_v_hex:
+            cs = rgba(shirt_v_hex)
+            self.rect(22, 20, 4, 2, cs)
+            self.rect(23, 22, 2, 4, cs)
+
+        if tie_hex:
+            ct = rgba(tie_hex)
+            self.rect(23, 20, 2, 1, shade(tie_hex, -0.15))
+            self.rect(23, 21, 2, 6, ct)
+            self.dot(23, 27, ct); self.dot(24, 27, ct)
+            if tie_clip_hex:
+                self.rect(23, 24, 2, 1, rgba(tie_clip_hex))
+
+        if hoodie_strings:
+            ch = rgba(hoodie_strings)
+            self.rect(22, 20, 1, 4, ch)
+            self.rect(25, 20, 1, 4, ch)
+            c_sh = shade(torso_hex, -0.22)
+            self.rect(21, 43, 6, 3, shade(torso_hex, -0.10))
+            self.rect(21, 43, 6, 1, c_sh)
+
+        if tie_clip_hex and not satchel_hex:
+            self.dot(21, 40, rgba(tie_clip_hex))
+
+        if belt_hex:
+            cb = rgba(belt_hex)
+            self.rect(20, 30, 8, 1, cb)
+            self.rect(32, 30, 8, 1, cb)
+            self.rect(16, 30, 4, 1, cb)
+            self.rect(28, 30, 4, 1, cb)
+            if buckle_hex or tie_clip_hex:
+                self.rect(23, 30, 2, 1, rgba(buckle_hex or tie_clip_hex or "#ecc034"))
+
+        if satchel_hex:
+            cst = rgba(satchel_hex)
+            cst_hi = shade(satchel_hex, 0.14)
+            for i in range(8):
+                yy = 36 + i + 1
+                xx = 26 - i
+                if 20 <= xx <= 27 and 36 <= yy <= 47:
+                    self.dot(xx, yy, cst)
+                    if xx + 1 <= 27:
+                        self.dot(xx + 1, yy, cst_hi)
+            if buckle_hex:
+                self.rect(20, 43, 2, 2, rgba(buckle_hex))
+            for i in range(8):
+                yy = 36 + i + 1
+                xx = 32 + i
+                if 32 <= xx <= 39 and 36 <= yy <= 47:
+                    self.dot(xx, yy, cst)
+            self.rect(16, 43, 4, 4, cst)
+            self.rect(16, 43, 4, 1, cst_hi)
+
+        self.box_uv(40, 16, 4, 12, 4, arms_hex)
+        self.box_uv(32, 48, 4, 12, 4, arms_hex)
+        c_hand = rgba(skin_hex)
+        c_hand_sh = shade(skin_hex, -0.10)
+        self.rect(40, 30, 16, 2, c_hand)
+        self.rect(48, 16, 4, 4, c_hand_sh)
+        self.rect(32, 62, 16, 2, c_hand)
+        self.rect(40, 48, 4, 4, c_hand_sh)
+        c_cuff = shade(arms_hex, -0.22)
+        self.rect(40, 29, 16, 1, c_cuff)
+        self.rect(32, 61, 16, 1, c_cuff)
+
+        self.box_uv(0, 16, 4, 12, 4, legs_hex)
+        self.box_uv(16, 48, 4, 12, 4, legs_hex)
+        c_shoe = rgba(shoes_hex)
+        c_sole = shade(shoes_hex, -0.22)
+        self.rect(0, 29, 16, 2, c_shoe)
+        self.rect(0, 31, 16, 1, c_sole)
+        self.rect(8, 16, 4, 4, c_sole)
+        self.rect(16, 61, 16, 2, c_shoe)
+        self.rect(16, 63, 16, 1, c_sole)
+        self.rect(24, 48, 4, 4, c_sole)
+
+
+def build_all():
+    OUT_WIDE.mkdir(parents=True, exist_ok=True)
+    specs = []
+
+    # 1. Felint (Explainer Lead 1 — Leo / Felint)
+    s = SkinCanvas(1)
+    s.paint_head("#efc29f", "#7a361a", "#3d2414", hair_style="fluffy")
+    s.paint_glasses("#1c222b")
+    s.paint_outfit(
+        skin_hex="#efc29f", torso_hex="#c85537", arms_hex="#b5482c", legs_hex="#333f52",
+        shoes_hex="#ebe4d3", shirt_v_hex="#f0e8d6", satchel_hex="#5e3a20", buckle_hex="#e0b238",
+        belt_hex="#3d291a",
+    )
+    specs.append(("felint", s))
+
+    # 2. Sterling (Explainer Lead 2 — EliteLead / Pres)
+    s = SkinCanvas(2)
+    s.paint_head("#f3d4bb", "#dcc278", "#2b4a78", hair_style="swept")
+    s.paint_outfit(
+        skin_hex="#f3d4bb", torso_hex="#18274d", arms_hex="#18274d", legs_hex="#101624",
+        shoes_hex="#151720", shirt_v_hex="#f4f2ec", tie_hex="#b82424", tie_clip_hex="#ecc034",
+        belt_hex="#12141c", buckle_hex="#ecc034",
+    )
+    specs.append(("sterling", s))
+
+    # 3. ServerLore Hero
+    s = SkinCanvas(3)
+    s.paint_head("#efd0b2", "#5a3820", "#2f445c", hair_style="fluffy")
+    s.paint_outfit(
+        skin_hex="#efd0b2", torso_hex="#3d6e9c", arms_hex="#345e86", legs_hex="#2f3848",
+        shoes_hex="#e8e3d6", hoodie_strings="#dfe8f2", belt_hex="#232a36",
+    )
+    specs.append(("server-hero", s))
+
+    # 4. ServerLore Owner (Crimson coat, gold tie & crown band)
+    s = SkinCanvas(4)
+    s.paint_head("#e9be96", "#242228", "#4d2f18", hair_style="swept")
+    s.paint_crown_band()
+    s.paint_outfit(
+        skin_hex="#e9be96", torso_hex="#9e2428", arms_hex="#8a1e22", legs_hex="#232530",
+        shoes_hex="#f0c84a", shirt_v_hex="#f6f2e8", tie_hex="#ffd54f", tie_clip_hex="#ffd54f",
+        belt_hex="#1b1c24", buckle_hex="#ffd54f",
+    )
+    specs.append(("server-owner", s))
+
+    # 5. InThisTown Kid (Amber/Orange hoodie + denim jeans)
+    s = SkinCanvas(5)
+    s.paint_head("#e2ae86", "#3b2618", "#2d4c2b", hair_style="fluffy")
+    s.paint_outfit(
+        skin_hex="#e2ae86", torso_hex="#e67e22", arms_hex="#d97118", legs_hex="#334d8a",
+        shoes_hex="#e8e3d8", hoodie_strings="#fff2e2", belt_hex="#263866",
+    )
+    specs.append(("itt-kid", s))
+
+    # 6. Monster Village Classic Yellow Hero
+    s = SkinCanvas(6)
+    s.paint_head("#dba47c", "#3a2415", "#29487d", hair_style="classic")
+    s.paint_outfit(
+        skin_hex="#dba47c", torso_hex="#f2b705", arms_hex="#e0a800", legs_hex="#3b3fa0",
+        shoes_hex="#eae4d3", hoodie_strings="#fff8d6", belt_hex="#2c2f7a",
+    )
+    specs.append(("mv-hero", s))
+
+    for name, skin in specs:
+        out_path = OUT_WIDE / f"{name}.png"
+        skin.im.save(out_path, "PNG")
+        print(f"wrote {out_path.relative_to(ROOT)}")
+
+    if (ROOT / "mc-assets").exists():
+        MC_CUSTOM_WIDE.mkdir(parents=True, exist_ok=True)
+        for p in OUT_WIDE.glob("*.png"):
+            shutil.copy2(p, MC_CUSTOM_WIDE / p.name)
+        print(f"synced {len(specs)} skins -> {MC_CUSTOM_WIDE.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    build_all()

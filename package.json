@@ -1,42 +1,52 @@
 {
-  "name": "zackcraft-films",
-  "version": "1.0.0",
+  "name": "kmanincraftghhj22",
+  "version": "2.0.0",
   "private": true,
-  "type": "module",
-  "description": "A Minecraft-native, Zack D Films-style 3D camera direction framework for vertical shorts. One folder per video, one TSX file per scene, one world file.",
+  "description": "Minecraft-native vertical shorts framework powered by the claude-shorts-skills engine (real Java textures, N8AO + McPost, Gaussian/eased camera choreography), custom main-character skins, automated Edge-TTS/PocketSphinx/sound.py pipeline, pixel captions, and chunked GitHub Actions rendering.",
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "studio": "remotion studio src/index.ts",
     "compositions": "remotion compositions src/index.ts",
-    "typecheck": "tsc --noEmit",
-    "check": "node scripts/check-films.mjs",
-    "new": "node scripts/new-video.mjs",
+    "mc": "node src/director/mc.ts",
+    "fx": "python3 scripts/mc_fx_textures.py",
+    "setup:assets": "python3 scripts/setup_assets.py",
+    "skins": "python3 scripts/build_skins.py && node skills/minecraft-story/scripts/check_skin.mjs assets/skins/wide",
+    "demo": "python3 demo/build_demo.py && python3 scripts/mc_fx_textures.py",
+    "new": "python3 scripts/new_short.py",
+    "tts": "python3 scripts/tts.py",
+    "narration": "python3 scripts/narration.py",
+    "sound": "python3 scripts/sound.py",
+    "build:short": "python3 scripts/mcshort/build.py",
+    "stage": "python3 scripts/stage_composition.py",
+    "check": "node scripts/check-project.mjs",
     "render": "remotion render src/index.ts",
     "still": "remotion still src/index.ts",
-    "stills": "node scripts/stills.mjs",
-    "bundle": "remotion bundle src/index.ts",
-    "shots": "node scripts/shots.mjs",
-    "shot-log": "node scripts/shot-log.mjs",
-    "sound": "python3 scripts/sound.py",
-    "metrics": "python3 scripts/film-metrics.py",
-    "rehearse": "node scripts/rehearse.mjs",
-    "test:direction": "node --test tests/direction.test.mjs"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/director"
+  },
+  "engines": {
+    "node": ">=24"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
-    "@remotion/three": "4.0.542",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "remotion": "4.0.542",
-    "three": "0.187.0"
+    "@react-three/postprocessing": "3.0.4",
+    "@remotion/bundler": "4.0.540",
+    "@remotion/cli": "4.0.540",
+    "@remotion/renderer": "4.0.540",
+    "@remotion/three": "4.0.540",
+    "postprocessing": "6.36.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.540",
+    "three": "0.170.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@remotion/cli": "4.0.542",
     "@types/node": "^24.0.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@types/three": "^0.187.0",
-    "esbuild": "0.28.1",
-    "typescript": "^5.9.0"
+    "@types/react": "^19.3.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "n8ao": "1.10.3"
   }
 }

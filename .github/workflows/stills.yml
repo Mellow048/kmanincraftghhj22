@@ -6,16 +6,15 @@ on:
       composition:
         description: "Remotion composition id"
         required: true
-        default: "the-hallway"
+        default: "McDemo"
       frames:
         description: "Comma separated frame numbers to render as PNG"
         required: false
-        default: "30,100,150,210,270,330,420,480,520,590"
-      commit_review:
-        description: "Temporarily commit diagnostic stills to this branch for offline review"
-        type: boolean
+        default: "0,60,150,240"
+      scale:
+        description: "Still scale"
         required: false
-        default: false
+        default: "0.5"
 
 permissions:
   contents: write
@@ -23,64 +22,47 @@ permissions:
 jobs:
   stills:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-
+    timeout-minutes: 45
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
-      - name: Install
-        run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: npm ci && pip install --no-cache-dir pillow
+
+      - uses: actions/cache@v4
+        with:
+          path: mc-assets
+          key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
+
+      - name: Setup assets and stage composition
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
       - name: Verify contract
         run: npm run typecheck && npm run check
 
       - name: Render stills
-        run: node scripts/stills.mjs "${{ inputs.composition }}" "${{ inputs.frames }}" out/stills
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          FRAMES: ${{ inputs.frames }}
+          SCALE: ${{ inputs.scale }}
+        run: |
+          mkdir -p out/stills
+          for f in ${FRAMES//,/ }; do
+            npx remotion still src/index.ts "$COMPOSITION" "out/stills/${COMPOSITION}_${f}.png" --frame="$f" --scale="$SCALE" --gl=swangle
+          done
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: "stills-${{ inputs.composition }}"
           path: out/stills
           retention-days: 30
-
-      # For sandboxes that can fetch the repository but not Actions' external
-      # artifact-storage host. The frames land in review/<composition>/ on the
-      # branch that ran the workflow. Delete that folder before delivery.
-      - name: Temporarily commit review frames
-        if: ${{ inputs.commit_review && github.ref_name != 'main' }}
-        env:
-          REF_NAME: ${{ github.ref_name }}
-          COMPOSITION: ${{ inputs.composition }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p "review/${COMPOSITION}"
-          cp out/stills/*.png "review/${COMPOSITION}/"
-          git add "review/${COMPOSITION}/"
-          git commit -m "Diagnostic review frames for ${COMPOSITION}"
-          # Somebody may have pushed while the stills rendered: take their commits first, or the push is refused
-          # and ten minutes of frames are lost.
-          git pull --rebase origin "${REF_NAME}" || true
-          git push origin "HEAD:${REF_NAME}"
-
-      - name: Publish release assets
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: "stills-${{ inputs.composition }}-${{ github.run_number }}"
-          name: "${{ inputs.composition }} — stills ${{ github.run_number }}"
-          body: |
-            Diagnostic stills rendered by GitHub Actions at 720x1280.
-
-            - Composition: `${{ inputs.composition }}`
-            - Frames: `${{ inputs.frames }}`
-            - Commit: `${{ github.sha }}`
-          files: "out/stills/*.png"
-          token: ${{ secrets.GITHUB_TOKEN }}

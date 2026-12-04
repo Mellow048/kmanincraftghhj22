@@ -1,12 +1,7 @@
+// CLI defaults for every render / still in this project.
 import { Config } from "@remotion/cli/config";
 
-// Frame-accurate output for a fast pipeline.
-Config.setVideoImageFormat("jpeg");
-Config.setOverwriteOutput(true);
-Config.setCodec("h264");
-Config.setCrf(18);
-
-// WebGL in headless Chrome. If rendering ever fails with "WebGL not supported",
-// run with:  npx remotion render ... --gl=swangle
-// On a machine with a GPU, `--gl=angle` is much faster.
-Config.setChromiumOpenGlRenderer("swangle");
+// Draw WebGL (three.js) on the GPU. The default is a software renderer on the CPU: about 20x slower for these
+// scenes, with identical pictures. Set REMOTION_GL=swangle (or pass --gl=swangle) if your machine has no usable GPU.
+type OpenGlRenderer = "swangle" | "angle" | "egl" | "swiftshader" | "vulkan" | "angle-egl";
+Config.setChromiumOpenGlRenderer((process.env.REMOTION_GL as OpenGlRenderer) || "angle");

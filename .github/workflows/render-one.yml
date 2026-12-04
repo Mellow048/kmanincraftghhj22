@@ -1,22 +1,18 @@
 name: Render one film (single job)
 
-# A fallback renderer: one runner, no chunk planning. Use it when the chunked workflow's plan step fails.
 on:
   workflow_dispatch:
     inputs:
       composition:
         description: "Remotion composition id"
         required: true
-      commit_to:
-        description: "renders/<name>.mp4 to commit back to the branch (leave empty to upload artifact instead)"
-        required: false
-        default: ""
+        default: "McDemo"
       frames:
-        description: "Optional frame range e.g. 0-140 for partial clip renders"
+        description: "Optional frame range e.g. 0-140"
         required: false
         default: ""
       concurrency:
-        description: "Remotion concurrency (2 is safe on software GL)"
+        description: "Remotion concurrency"
         required: false
         default: "2"
 
@@ -32,15 +28,27 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
-      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-      - name: Verify
+      - run: npm ci && pip install --no-cache-dir pillow
+
+      - uses: actions/cache@v4
+        with:
+          path: mc-assets
+          key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
+
+      - name: Setup assets and stage
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: npm run typecheck && npm run check && npm run test:direction && npm run rehearse -- "$COMPOSITION" --pre-render
+        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
+
+      - name: Verify
+        run: npm run typecheck && npm run check
 
       - name: Render
         env:
@@ -53,29 +61,11 @@ jobs:
           FRAME_FLAG=""
           if [ -n "$FRAMES" ]; then FRAME_FLAG="--frames=$FRAMES"; fi
           npx remotion render src/index.ts "$COMPOSITION" out/film.mp4 \
-            --codec=h264 --crf=20 --concurrency=$CONCURRENCY --gl=swangle --timeout=240000 $FRAME_FLAG \
+            --codec=h264 --crf=20 --concurrency="$CONCURRENCY" --gl=swangle --timeout=240000 $FRAME_FLAG \
             2>&1 | tail -40
 
-      - name: Size
-        run: ls -la out/film.mp4 && ffprobe -hide_banner out/film.mp4 2>&1 | head -6 || true
-
-      - name: Upload clip artifact
-        if: inputs.commit_to == ''
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: ${{ inputs.composition }}-clip
           path: out/film.mp4
           retention-days: 3
-
-      - name: Commit it to the branch
-        if: inputs.commit_to != ''
-        env:
-          DEST: ${{ inputs.commit_to }}
-        run: |
-          git config user.name "arena-agent"
-          git config user.email "arena-agent@users.noreply.github.com"
-          mkdir -p "$(dirname "$DEST")"
-          cp out/film.mp4 "$DEST"
-          git add "$DEST"
-          git commit -m "Deliver $(basename "$DEST" .mp4) render (1080x1920)" || echo "nothing to commit"
-          git push

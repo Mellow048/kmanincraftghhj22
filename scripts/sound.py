@@ -1825,6 +1825,18 @@ def file_hash(path: str) -> str:
 
 
 def paths(film: str) -> dict:
+    proj = os.path.join(ROOT, "projects", film)
+    if os.path.isdir(proj):
+        audio = os.path.join(proj, "audio")
+        return {
+            "video": proj,
+            "timing": os.path.join(audio, "timing.json"),
+            "sheet": os.path.join(proj, "sound.json"),
+            "lock": os.path.join(proj, "sound.lock.json"),
+            "voice": os.path.join(audio, "narration.mp3"),
+            "mix": os.path.join(audio, "mix.mp3"),
+            "out": os.path.join(ROOT, "out", "sound", film),
+        }
     video = os.path.join(ROOT, "src", "videos", film)
     audio = os.path.join(ROOT, "public", "audio", film)
     return {

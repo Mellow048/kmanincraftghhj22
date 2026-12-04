@@ -96,7 +96,11 @@ def main() -> None:
         if not clips:
             sys.exit(f"No clips matched --only={args.only}")
 
-    raw_dir = os.path.join(ROOT, "public", "audio", args.film, "raw")
+    proj_dir = os.path.join(ROOT, "projects", args.film)
+    if os.path.isdir(proj_dir):
+        raw_dir = os.path.join(proj_dir, "audio", "raw")
+    else:
+        raw_dir = os.path.join(ROOT, "public", "audio", args.film, "raw")
     os.makedirs(raw_dir, exist_ok=True)
     voice = args.voice or (DEFAULT_EDGE_VOICE if args.engine == "edge" else DEFAULT_KOKORO_VOICE)
     ext = ".mp3" if args.engine == "edge" else ".wav"
