@@ -928,7 +928,7 @@ export type ChickFxTop = {
 
 // ---------------------------------------------------------------- mc-joaquin Wave A (fx-actors): JoaquinFx.tsx,
 // mobs/armor.ts; formats + JSON examples in projects/mc-joaquin/FX.md. Frames = KEY frames local to the shot.
-export type JqTier = "leather" | "iron" | "diamond" | "netherite";
+export type JqTier = "leather" | "iron" | "gold" | "diamond" | "netherite";
 export type JqPiece = "helmet" | "chest" | "legs" | "boots";
 /** an armor change on a frame (the latest key at or before the frame wins; "none" = bare) */
 export type ArmorKey = { f: number; tier: JqTier | "none";

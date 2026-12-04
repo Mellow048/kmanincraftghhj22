@@ -1470,27 +1470,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -1621,27 +1630,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -1752,27 +1770,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -1908,27 +1935,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -2169,27 +2205,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -2319,27 +2364,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -2476,27 +2530,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -2937,17 +3000,19 @@
       "raw": {
         "mines": [
           {
-            "block": [
+            "at": [
               -3,
               0,
               -15
             ],
-            "f": "@One",
-            "len": 30,
-            "by": "hero",
-            "swings": 3,
-            "break": true,
-            "breakTex": "block/cobblestone"
+            "run": [
+              2,
+              48
+            ],
+            "break": 48,
+            "face": "-z",
+            "motes": 8,
+            "chip": "#7a7a7a"
           }
         ]
       },
@@ -3096,27 +3161,36 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -3272,26 +3346,35 @@
       },
       "raw": {
         "armor": {
-          "r1": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r2": {
-            "tier": "gold",
-            "pieces": [
-              "boots",
-              "chest"
-            ]
-          },
-          "r3": {
-            "tier": "gold",
-            "pieces": [
-              "boots"
-            ]
-          }
+          "r1": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r2": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots",
+                "chest"
+              ]
+            }
+          ],
+          "r3": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "boots"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -3389,20 +3472,21 @@
       "raw": {
         "items": [
           {
-            "item": "item/golden_chestplate",
-            "f0": 4,
-            "f1": 60,
+            "item": "golden_chestplate",
+            "f": 4,
             "from": [
               -10.5,
               1.2,
               -5.5
             ],
-            "to": [
+            "land": [
               -7.8,
-              0.35,
+              0.0,
               -1.4
             ],
-            "arc": 0.9
+            "toss": 28,
+            "arc": 0.9,
+            "size": 1.35
           }
         ]
       },
@@ -3796,13 +3880,16 @@
       },
       "raw": {
         "armor": {
-          "hero": {
-            "tier": "gold",
-            "pieces": [
-              "chest",
-              "helmet"
-            ]
-          }
+          "hero": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "chest",
+                "helmet"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -3892,13 +3979,16 @@
       },
       "raw": {
         "armor": {
-          "hero": {
-            "tier": "gold",
-            "pieces": [
-              "chest",
-              "helmet"
-            ]
-          }
+          "hero": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "chest",
+                "helmet"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -3973,13 +4063,16 @@
       },
       "raw": {
         "armor": {
-          "hero": {
-            "tier": "gold",
-            "pieces": [
-              "chest",
-              "helmet"
-            ]
-          }
+          "hero": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "chest",
+                "helmet"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -4065,13 +4158,16 @@
       },
       "raw": {
         "armor": {
-          "hero": {
-            "tier": "gold",
-            "pieces": [
-              "chest",
-              "helmet"
-            ]
-          }
+          "hero": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "chest",
+                "helmet"
+              ]
+            }
+          ]
         }
       },
       "compose": {
@@ -4164,13 +4260,16 @@
       },
       "raw": {
         "armor": {
-          "hero": {
-            "tier": "gold",
-            "pieces": [
-              "chest",
-              "helmet"
-            ]
-          }
+          "hero": [
+            {
+              "f": 0,
+              "tier": "gold",
+              "pieces": [
+                "chest",
+                "helmet"
+              ]
+            }
+          ]
         }
       },
       "compose": {
