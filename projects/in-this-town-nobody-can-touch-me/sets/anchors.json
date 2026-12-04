@@ -1,142 +1,148 @@
 {
-  "defaultSet": "village-day",
+  "defaultSet": "nether-town",
   "defaultCamera": "wide",
   "shotSets": {
-    "01": "village-day",
-    "02": "village-day",
-    "03": "village-day",
-    "04": "village-day",
-    "05": "village-day",
-    "06": "village-day",
-    "07": "village-day",
-    "08": "village-day",
-    "09": "village-day",
-    "10": "village-day",
-    "11": "village-day",
-    "12": "village-day",
-    "13": "village-day",
-    "14": "village-day",
-    "15": "village-day",
-    "16": "village-day",
-    "17": "village-day",
-    "18": "village-day",
-    "19": "village-sunset",
-    "20": "village-sunset",
-    "21": "village-sunset",
-    "22": "village-sunset",
-    "23": "village-sunset",
-    "24": "village-sunset",
-    "25": "village-sunset",
-    "26": "village-sunset",
-    "27": "village-sunset",
-    "28": "village-sunset",
-    "29": "village-sunset-flat",
-    "30": "village-sunset-flat",
-    "31": "village-sunset-flat",
-    "32": "village-sunset-flat",
-    "33": "village-sunset-flat",
-    "34": "village-sunset-flat",
-    "35": "village-sunset-flat",
-    "36": "village-sunset-flat",
-    "37": "village-sunset-flat",
-    "38": "village-sunset-flat"
+    "01": "nether-basket",
+    "02": "nether-basket",
+    "03": "nether-basket",
+    "04": "nether-basket",
+    "05": "nether-town",
+    "06": "nether-town",
+    "07": "nether-town",
+    "08": "nether-town",
+    "09": "nether-town",
+    "10": "nether-town",
+    "11": "nether-town",
+    "12": "nether-town",
+    "13": "nether-town",
+    "14": "nether-town",
+    "15": "nether-town",
+    "16": "nether-town",
+    "17": "nether-town",
+    "18": "nether-town",
+    "19": "nether-town",
+    "20": "nether-town",
+    "21": "nether-town",
+    "22": "nether-town",
+    "23": "nether-town",
+    "24": "nether-town-after",
+    "25": "nether-town-after",
+    "26": "nether-town-after",
+    "27": "nether-town-after",
+    "28": "nether-town-after",
+    "29": "nether-town-after",
+    "30": "nether-town-after",
+    "31": "nether-town-after",
+    "32": "nether-town-after",
+    "33": "nether-town-after",
+    "34": "nether-town-after"
   },
   "spots": {
-    "kid-street": [
-      0.0,
-      0.0,
-      0.0
+    "basket-hero": [
+      -20.0,
+      0.25,
+      -14.0
     ],
-    "piglin-1": [
-      -1.2,
+    "basket-mum": [
+      -18.3,
       0.0,
-      1.6
+      -14.4
     ],
-    "piglin-2": [
-      1.3,
+    "basket-dad": [
+      -21.5,
       0.0,
-      2.2
+      -12.8
     ],
-    "dad-table": [
-      9.5,
+    "table-hero": [
+      -13.5,
       0.0,
-      -11.4
+      14.5
     ],
-    "mum-table": [
-      11.0,
+    "table-dad": [
+      -18.5,
       0.0,
-      -11.2
+      13.5
     ],
-    "kid-table": [
-      9.5,
+    "table-mum": [
+      -20.0,
       0.0,
-      -8.4
+      14.5
     ],
-    "portal-dad": [
-      -8.5,
+    "school-hero": [
+      4.0,
       0.0,
-      -8.6
+      19.2
     ],
-    "portal-kid": [
-      -7.4,
+    "market-hero": [
+      21.2,
       0.0,
-      -8.2
+      3.0
     ],
-    "school-kid": [
-      -8.0,
+    "vault-raiders": [
+      17.4,
       0.0,
-      -5.2
-    ],
-    "anvil-kid": [
-      -5.2,
-      0.0,
-      4.0
+      -15.4
     ],
     "pillar-1": [
-      -0.5,
-      2.0,
-      2.5
+      3.0,
+      3.0,
+      -15.0
     ],
     "pillar-2": [
-      1.5,
-      2.0,
-      2.5
+      0.0,
+      3.0,
+      -13.0
     ],
     "pillar-3": [
-      -2.5,
-      2.0,
-      4.5
+      -3.0,
+      3.0,
+      -15.0
     ],
-    "pillar-4": [
-      3.5,
-      2.0,
-      4.5
+    "forge-hero": [
+      -11.5,
+      0.0,
+      -16.8
+    ],
+    "overlook-hero": [
+      -7.0,
+      0.0,
+      -1.0
+    ],
+    "overlook-dad": [
+      -7.6,
+      0.0,
+      -0.3
+    ],
+    "overlook-mum": [
+      -6.5,
+      0.0,
+      -0.5
     ]
   },
   "cameras": {
     "wide": {
       "pos": [
-        0.8,
-        1.85,
-        -8.5
+        -12.0,
+        2.5,
+        -12.0
       ],
       "look": [
-        0.0,
-        1.15,
-        0.5
+        -6.0,
+        1.0,
+        -2.0
       ],
       "fov": 52
     },
     "close": {
       "pos": [
-        1.1,
-        1.45,
-        -3.5
+        -4.5,
+        1.5,
+        -4.5
       ],
       "look": [
-        0.0,
-        1.15,
-        0.0
+        -7.0,
+        1.1,
+        -1.0
       ],
       "fov": 44
     }

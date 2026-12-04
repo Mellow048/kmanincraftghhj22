@@ -318,6 +318,14 @@ const ZOMBIFIED_PIGLIN: MobModel = {
     { name: "left_ear", at: [4.5, -6, 0], rot: [0, 0, -PI / 6], cubes: [c(51, 6, [0, 0, -2], [1, 5, 4])] },
     { name: "right_ear", at: [-4.5, -6, 0], rot: [0, 0, PI / 6], cubes: [c(39, 6, [-1, 0, -2], [1, 5, 4])] }] }),
 };
+const PIGLIN: MobModel = {
+  ...ZOMBIFIED_PIGLIN, defaultTexture: "entity/piglin/piglin",
+  textures: (t) => t === "entity/piglin/piglin",
+};
+const PIGLIN_BRUTE: MobModel = {
+  ...ZOMBIFIED_PIGLIN, defaultTexture: "entity/piglin/piglin_brute",
+  textures: (t) => t === "entity/piglin/piglin_brute",
+};
 
 /** mc-villager R1: ZombieVillagerModel (HumanoidModel.createMesh + the villager head, hat, hat rim, nose and robe;
  *  separate humanoid arms). The skin is entity/zombie_villager/zombie_villager + type + profession overlays (the
@@ -344,7 +352,7 @@ const ZOMBIE_VILLAGER: MobModel = {
 export const MOB_MODELS: Record<string, MobModel> = {
   cow: COW, pig: PIG, sheep: SHEEP, horse: HORSE, creeper: CREEPER, zombie: ZOMBIE, skeleton: SKELETON, villager: VILLAGER, player: PLAYER_WIDE,
   witch: WITCH, chicken: CHICKEN, pillager: PILLAGER, vindicator: VINDICATOR, evoker: EVOKER, ravager: RAVAGER, vex: VEX,
-  zombified_piglin: ZOMBIFIED_PIGLIN, zombie_villager: ZOMBIE_VILLAGER,
+  zombified_piglin: ZOMBIFIED_PIGLIN, piglin: PIGLIN, piglin_brute: PIGLIN_BRUTE, zombie_villager: ZOMBIE_VILLAGER,
 };
 /** the texture of a model slot by its key (undefined when the set was staged without it) */
 export const slotIndex = (model: MobModel, key: string) => (model.slots ?? []).findIndex((s) => s.tex === key);

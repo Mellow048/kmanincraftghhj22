@@ -8,11 +8,11 @@
   "sections": {
     "1": [
       "01",
-      "38"
+      "34"
     ]
   },
   "skins": {
-    "lead": "wide/itt_kid",
+    "lead": "wide/itt_red",
     "colead": "wide/steve"
   },
   "motion": "vanilla",

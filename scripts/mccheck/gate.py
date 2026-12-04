@@ -853,9 +853,48 @@ def run(base, only=None, step=3, verbose=False, out=print):
                 if pj > 0.45 or lj > 0.65:
                     total_fail += 1
                     out(f"FAIL {curr_s['shotId']} CAM_TELEPORT jumped pos {pj:.2f}m / look {lj:.2f}m from {prev_s['shotId']} (chain with from='prev' + fly, or set explicit cut=true if <= {max_cuts})")
+            # ---- CAST_POP: ban disabling/enabling/teleporting visible characters mid-take on the same set
+            if prev_s["environmentId"] == curr_s["environmentId"] and pc and cc:
+                pmobs = {m["id"]: m for m in (pd.get("mobs") or []) if m.get("id") and m.get("keys")}
+                cmobs = {m["id"]: m for m in (cd.get("mobs") or []) if m.get("id") and m.get("keys")}
+                for mid in sorted(set(pmobs) | set(cmobs)):
+                    p_st = path_at(pmobs[mid]["keys"], max(0, np_f - 1)) if mid in pmobs else None
+                    c_st = path_at(cmobs[mid]["keys"], 0) if mid in cmobs else None
+                    p_acts = {a.get("kind") for a in (pmobs.get(mid, {}).get("acts") or [])}
+                    c_acts = {a.get("kind") for a in (cmobs.get(mid, {}).get("acts") or [])}
+                    if p_st and c_st:
+                        mj = math.dist(p_st["at"], c_st["at"])
+                        if mj > 1.8:
+                            total_fail += 1
+                            out(f"FAIL {curr_s['shotId']} CAST_POP actor '{mid}' jumped {mj:.2f}m from {prev_s['shotId']} without cut=true")
+                    elif p_st and not c_st:
+                        if math.dist(p_st["at"], cc[1]) <= 8.5 and "poof" not in p_acts:
+                            total_fail += 1
+                            out(f"FAIL {curr_s['shotId']} CAST_POP actor '{mid}' disappeared ('disabled') {math.dist(p_st['at'], cc[1]):.1f}m from look after {prev_s['shotId']}")
+                    elif c_st and not p_st:
+                        if math.dist(c_st["at"], cc[1]) <= 8.5 and "spawn" not in c_acts:
+                            total_fail += 1
+                            out(f"FAIL {curr_s['shotId']} CAST_POP actor '{mid}' popped in ('enabled') {math.dist(c_st['at'], cc[1]):.1f}m from look without cut=true")
         if cuts > max_cuts:
             total_fail += 1
             out(f"FAIL EXCESS_CUTS {cuts} hard cuts exceeds Zack D continuous maxCuts={max_cuts}")
+        # ---- SCENE_REUSE: ban returning to the exact same stationary camera spot after leaving for other beats
+        seen_cams: list[tuple[int, str, str, tuple[float, ...], tuple[float, ...]]] = []
+        for idx, curr_s in enumerate(shots):
+            cd = curr_s["_dir"]
+            if not cd.get("cam") or cd.get("revisit"):
+                continue
+            nc_f = max(1, curr_s["endFrame"] - curr_s["startFrame"])
+            c_end = cam_at(cd, max(0, nc_f - 1), hash_id(curr_s["shotId"]))
+            if not c_end:
+                continue
+            for prev_idx, prev_sid, prev_env, p_pos, p_look in seen_cams:
+                if prev_env == curr_s["environmentId"] and (idx - prev_idx) >= 4:
+                    if math.dist(p_pos, c_end[0]) < 1.4 and math.dist(p_look, c_end[1]) < 1.1:
+                        total_fail += 1
+                        out(f"FAIL {curr_s['shotId']} SCENE_REUSE recycles {prev_sid}'s exact camera spot ({c_end[1][0]:.1f},{c_end[1][2]:.1f}) — stage this beat in a fresh location")
+                        break
+            seen_cams.append((idx, curr_s["shotId"], curr_s["environmentId"], c_end[0], c_end[1]))
     if not verbose and total_warn:
         out(f"({total_warn} WARN lines hidden; -v shows them)")
     have = [sid for sid, s, iss, nf in results if s["_dir"].get("compose")]

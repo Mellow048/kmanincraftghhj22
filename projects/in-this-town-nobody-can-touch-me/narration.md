@@ -1,49 +1,46 @@
 # In This Town, Nobody Can Touch Me
 
 ```narration
-# clip 01-hook
-[01] In this town, nobody is allowed to touch me.
-[02] Everyone else here is a Zombified Piglin.
-[03] If I bump one by mistake, the whole street draws golden swords.
-[04] My mum is a Zombified Piglin. My dad is a Zombified Piglin.
-[05] They pulled me out of a broken portal as a baby.
-[06] They love me very much. From five blocks across the room.
-# clip 02-life wait 0.25
-[07] Everyone in Minecraft knows the Piglin rule.
-[08] Hit one, and fifty chase you clear across town.
-[09] Even a harmless snowball sets off the whole street.
-[10] At school, my desk sits four blocks apart from everybody.
-[11] My dad slides my lunch down a six-block oak table.
-[12] All I ever wanted was one single high-five from him.
-# clip 03-tries wait 0.25
-[13] So I tried every cheat I knew.
-[14] First, I carried a golden sword to blend right in.
-[15] One friendly shoulder tap, and my neighbor chased me up a tree.
-[16] Next, I tossed my dad a shiny gold ingot.
-[17] He grinned wide right until my sneaker brushed his toe.
-[18] Even my own mum chased me straight onto the roof.
-# clip 04-players wait 0.25
-[19] Then at sunset, four armored players marched through our gate.
-[20] They wanted gold ingots. And gold comes straight from Piglins.
-[21] Players know the dirtiest trick against my family.
-[22] Stack two cobblestone blocks high, and nobody can reach you.
-[23] My whole town jumped below their boots while swords came down.
-[24] My dad yelled for me to stay behind the stone wall.
-# clip 05-turn wait 0.28
-[25] Wait. Two cobblestone blocks cannot walk away.
-[26] And I still had my iron pickaxe leaning by the anvil.
-[27] So I ducked straight under ten angry golden swords.
-[28] One swing. Two swings. Out went their cobblestone floor.
-[29] All four players dropped right into a ring of glowing swords.
-[30] They dropped every stolen gold ingot and bolted out the gate.
-# clip 06-payoff wait 0.35
-[31] When the dust settled, nobody chased anymore.
-[32] Forty pairs of eyes just stared straight at me.
-[33] Then my dad kept his sword arm down at his side.
-[34] He slowly held his empty left hand out toward mine.
-# clip 07-highfive wait 0.25
-[35] Our palms touched. Nobody moved. Nobody raised a sword.
-[36] Even my mum stepped close and pulled me into a hug.
-[37] Now our dinner table is only two blocks wide.
-[38] Like and subscribe. Just never throw a snowball at my dad.
+# clip 01-basket
+[01] In this town, nobody can hug me without drawing a golden sword.
+[02] Everyone here is a Piglin, deep inside the Nether.
+[03] They pulled me as a baby from a woven basket beside the lava shore.
+[04] Mum loves me fiercely, yet every time I wave, her sword twitches up.
+# clip 02-home wait 0.22
+[05] Because in Minecraft, Piglins attack anyone not wearing real golden armor.
+[06] My parents try fighting their own instincts every single morning.
+[07] Whenever I walk close to Dad, his arm jerks before he forces it down.
+[08] So we share dinner across a five block blackstone table.
+# clip 03-school wait 0.22
+[09] At crimson school, my desk sits alone in the back corner.
+[10] If I toss a mushroom, half the class spins around ready to swing.
+[11] Even down in the barter market, gold ingots cannot buy a hug.
+[12] A merchant smiles at my nugget, then spots my bare red shirt.
+[13] All I ever wanted was for my dad to hold me once without flinching.
+# clip 04-raiders wait 0.25
+[14] Then three armored players strolled right through our bastion gate.
+[15] Every raider wore gleaming golden boots, so not one Piglin attacked them.
+[16] They walked straight up to our sacred town gold vault and grinned.
+[17] One swing smashed a block of gold, and every Piglin snapped.
+# clip 05-pillars wait 0.22
+[18] Immediately, those players stacked three cobblestone blocks straight beneath their boots.
+[19] Three blocks high is out of reach, so Piglin swords hit nothing.
+[20] My dad jumped furiously beneath them while arrows rained down from above.
+[21] Then I spotted my old iron pickaxe resting by the blackstone forge.
+[22] Nobody watches the small human kid sneaking behind the walls.
+# clip 06-collapse wait 0.25
+[23] One swing. Two swings. I cracked the bottom cobblestone block clean out.
+[24] All three pillars dropped straight into a furious circle of Piglins.
+[25] The raiders panicked, tossed their stolen gold, and sprinted across the bridge.
+[26] As they fled, one gleaming golden chestplate hit the floor beside me.
+# clip 07-payoff wait 0.35
+[27] Suddenly the whole bastion went quiet, and forty Piglins stared at me.
+[28] Their sword arms began rising again from pure Nether instinct.
+[29] Then Dad knelt down, lifted that golden chestplate, and slid it onto me.
+[30] The instant the gold clicked tight, every sword in town dropped down.
+# clip 08-hug wait 0.22
+[31] Nobody flinched. Nobody growled. Dad wrapped both arms around me tight.
+[32] Even Mum pulled us both into the longest hug of my life.
+[33] Now I still wear my red shirt underneath shiny Piglin gold every day.
+[34] Like and subscribe, just remember your golden boots before visiting my town.
 ```

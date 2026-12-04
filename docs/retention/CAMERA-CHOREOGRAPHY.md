@@ -7,11 +7,13 @@
 - **By `8–10s`:** Ground the family/origin (*mum, dad, found me as a baby*) so the viewer cares before the gags escalate.
 - **Narrator = Baseline:** Never mention *kids*, *mayor*, *table*, *snowball*, or *brewing stand* while the camera hides them behind a villager's back or shows an empty street. Put the named entity on screen **before or ON `@word`** via `"compose": {"see": [...]}`.
 
-## 2. Continuous Camera Flight (ZERO Teleports, 1 Cut Max)
+## 2. Continuous Camera Flight (ZERO Teleports, ZERO Cast Popping, ZERO Scene Reuse)
 - **BAN Point-A-to-Point-B teleports:** Do NOT cut at every 2-second line! Set `"continuous": true, "maxCuts": 1` in `autokey.json`.
-- **Chain every beat (`from: "prev"`):** Start Shot `k+1` at the exact `(pos, look, fov)` where Shot `k` ended. Use `"move": "fly"` (with `"pos2"`, `"aim"`, `"fov2"`, optional `"lift"` arc) so the audience physically *watches* the camera swoop over village roofs/fences from one beat to the next!
+- **BAN disabling/enabling/popping characters (`CAST_POP` FAIL):** NEVER vanish (`disable`) an actor in one shot and pop them back (`enable`) two shots later on the same set without a `cut`! Keep recurring cast in `"world"` or smoothly move actors offscreen before removing them (`gate.py` enforces `FAIL CAST_POP`).
+- **BAN lazy scene/spot reuse (`SCENE_REUSE` FAIL):** Stage each new beat in a genuinely **distinct spatial zone** of the set (e.g., Nether Shore -> House -> School -> Street -> Vault -> Cobblestone Pillar -> Forge -> Courtyard). Never bounce back and forth to the same camera corridor for unrelated beats (`gate.py` enforces `FAIL SCENE_REUSE`).
+- **Chain every beat (`from: "prev"`):** Start Shot `k+1` at the exact `(pos, look, fov)` where Shot `k` ended. Use `"move": "fly"` (with `"pos2"`, `"aim"`, `"fov2"`, optional `"lift"` arc) so the audience physically *watches* the camera swoop over roofs/bridges from one beat to the next!
 - **Persistent `"world"` cast:** Put shared street/town actors & props in `autokey.json`'s `"world"` per set so nothing pops in/out of existence during continuous camera flights.
-- **1 Cut Max (`cut: true`):** Reserve cuts strictly for true time/sky jumps (e.g., Daytime -> Sunset climax). `gate.py` enforces `FAIL CAM_TELEPORT` and `FAIL EXCESS_CUTS` on continuous shorts.
+- **1 Cut Max (`cut: true`):** Reserve cuts strictly for true time/set jumps (e.g., Baby Basket flashback -> Present or Overworld/Nether transition). `gate.py` enforces `FAIL CAM_TELEPORT`, `FAIL EXCESS_CUTS`, `FAIL CAST_POP`, and `FAIL SCENE_REUSE` on continuous shorts.
 - **Zero locked-off frames:** Even during holds/reactions, chain `push`, `orbit`, `arc`, `crane`, `drop`, or `fly`. Compose subjects above the lower caption bar (`y 0.08..0.72`).
 
 ## 3. Natural Anatomy, Full-Body Acting & Real FX (Ban Stiff/Broken Poses)

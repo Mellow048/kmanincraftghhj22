@@ -1,1162 +1,4245 @@
 {
-  "continuous": true,
-  "maxCuts": 1,
-  "cast": {
-    "kid": { "skin": "wide/itt_kid", "h": 1.35, "scale": 0.75 },
-    "baby": { "skin": "wide/itt_kid", "h": 0.95, "scale": 0.55 },
-    "dad": { "mob": "zombified_piglin", "h": 1.85 },
-    "mum": { "mob": "zombified_piglin", "h": 1.80 },
-    "p1": { "mob": "zombified_piglin", "h": 1.80 },
-    "p2": { "mob": "zombified_piglin", "h": 1.80 },
-    "p3": { "mob": "zombified_piglin", "h": 1.80 },
-    "p4": { "mob": "zombified_piglin", "h": 1.80 },
-    "p5": { "mob": "zombified_piglin", "h": 1.80 },
-    "pl1": { "skin": "wide/steve", "h": 1.80 },
-    "pl2": { "skin": "slim/alex", "h": 1.80 },
-    "pl3": { "skin": "wide/kai", "h": 1.80 },
-    "pl4": { "skin": "wide/noor", "h": 1.80 }
+  "defaults": {
+    "continuous": true,
+    "maxCuts": 1
   },
   "world": {
-    "village-day": {
+    "nether-basket": {
       "figs": {
-        "p3": { "at": [-1.5, 0.0, 6.2], "facing": -166 },
-        "p4": { "at": [1.5, 0.0, 6.8], "facing": 166 },
-        "p5": { "at": [-0.2, 0.0, 9.0], "facing": 180 }
+        "baby": {
+          "at": [
+            -19.6,
+            0.0,
+            -14.0
+          ],
+          "facing": -25
+        },
+        "pdad": {
+          "at": [
+            -21.0,
+            0.0,
+            -12.6
+          ],
+          "facing": -120
+        },
+        "pmum": {
+          "at": [
+            -17.8,
+            0.0,
+            -12.6
+          ],
+          "facing": 85
+        }
       }
     },
-    "village-sunset": {
+    "nether-town": {
       "figs": {
-        "p3": { "at": [-2.2, 0.0, 6.2], "facing": -160 },
-        "p4": { "at": [2.2, 0.0, 6.4], "facing": 160 }
+        "hero": {
+          "at": [
+            -13.0,
+            0.0,
+            15.8
+          ],
+          "facing": 90
+        },
+        "pdad": {
+          "at": [
+            -17.5,
+            0.0,
+            12.8
+          ],
+          "facing": -85
+        },
+        "pmum": {
+          "at": [
+            -19.2,
+            0.0,
+            14.8
+          ],
+          "facing": -90
+        },
+        "p1": {
+          "at": [
+            5.5,
+            0.0,
+            14.8
+          ],
+          "facing": 170
+        },
+        "p2": {
+          "at": [
+            8.5,
+            0.0,
+            14.8
+          ],
+          "facing": 170
+        },
+        "p3": {
+          "at": [
+            7.0,
+            0.0,
+            13.5
+          ],
+          "facing": 0
+        },
+        "merc": {
+          "at": [
+            24.2,
+            0.0,
+            2.2
+          ],
+          "facing": 90
+        },
+        "g1": {
+          "at": [
+            18.0,
+            0.0,
+            -11.5
+          ],
+          "facing": -110
+        },
+        "g2": {
+          "at": [
+            14.0,
+            0.0,
+            -13.5
+          ],
+          "facing": -60
+        },
+        "r1": {
+          "at": [
+            26.0,
+            0.0,
+            -12.0
+          ],
+          "facing": 90
+        },
+        "r2": {
+          "at": [
+            26.5,
+            0.0,
+            -13.5
+          ],
+          "facing": 90
+        },
+        "r3": {
+          "at": [
+            27.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 90
+        }
       }
     },
-    "village-sunset-flat": {
+    "nether-town-after": {
       "figs": {
-        "p3": { "at": [-2.2, 0.0, 6.2], "facing": -160 },
-        "p4": { "at": [2.2, 0.0, 6.4], "facing": 160 }
+        "hero": {
+          "at": [
+            -3.0,
+            0.0,
+            -16.5
+          ],
+          "facing": 0
+        },
+        "pdad": {
+          "at": [
+            -2.0,
+            0.0,
+            -12.0
+          ],
+          "facing": 170
+        },
+        "pmum": {
+          "at": [
+            -8.6,
+            0.0,
+            1.8
+          ],
+          "facing": -120
+        },
+        "p1": {
+          "at": [
+            -6.0,
+            0.0,
+            3.0
+          ],
+          "facing": 180
+        },
+        "p2": {
+          "at": [
+            -8.5,
+            0.0,
+            3.0
+          ],
+          "facing": 180
+        },
+        "p3": {
+          "at": [
+            -10.0,
+            0.0,
+            2.0
+          ],
+          "facing": -135
+        },
+        "merc": {
+          "at": [
+            -5.0,
+            0.0,
+            2.5
+          ],
+          "facing": 170
+        },
+        "g1": {
+          "at": [
+            2.8,
+            0.0,
+            -12.2
+          ],
+          "facing": 175
+        },
+        "g2": {
+          "at": [
+            0.5,
+            0.0,
+            -17.0
+          ],
+          "facing": 0
+        },
+        "r1": {
+          "at": [
+            3.0,
+            0.0,
+            -15.0
+          ],
+          "facing": 90
+        },
+        "r2": {
+          "at": [
+            0.0,
+            0.0,
+            -13.0
+          ],
+          "facing": 90
+        },
+        "r3": {
+          "at": [
+            -3.0,
+            0.0,
+            -15.0
+          ],
+          "facing": 90
+        }
       }
     }
   },
   "shots": {
     "01": {
-      "set": "village-day",
-      "fit": false,
+      "set": "nether-basket",
       "cam": {
-        "from": { "pos": [-0.2, 1.48, -4.4], "look": [0.0, 1.08, 0.65], "fov": 54 },
-        "moves": [
-          { "move": "push", "amt": 0.10, "end": "@nobody", "aim": [0.0, 1.08, 0.65], "ease": "cubicOut" },
-          { "move": "orbit", "amt": -6.0, "push": 0.05, "start": "@nobody", "end": "end", "aim": [0.0, 1.08, 0.65], "fov2": 50, "ease": "inOut" }
-        ]
+        "from": {
+          "pos": [
+            -16.2,
+            2.4,
+            -3.8
+          ],
+          "look": [
+            -19.4,
+            0.85,
+            -13.2
+          ],
+          "fov": 64
+        },
+        "move": "push",
+        "amt": 0.1
       },
       "figs": {
-        "kid": { "at": [0.0, 0.0, 0.0], "facing": "cam", "look": "cam" },
-        "p1": { "at": [-0.75, 0.0, 0.85], "facing": -139, "look": "kid" },
-        "p2": { "at": [0.75, 0.0, 0.90], "facing": 140, "look": "kid" }
+        "baby": {
+          "at": [
+            -19.6,
+            0.0,
+            -14.0
+          ],
+          "facing": -25
+        },
+        "pdad": {
+          "at": [
+            -21.0,
+            0.0,
+            -12.6
+          ],
+          "facing": -120
+        },
+        "pmum": {
+          "at": [
+            -17.8,
+            0.0,
+            -12.6
+          ],
+          "facing": 85
+        }
       },
       "acts": {
-        "kid": [{ "kind": "armsCrossed", "f": 4, "len": 48 }],
-        "p1": [{ "kind": "headShake", "f": "@nobody", "len": 18 }],
-        "p2": [{ "kind": "headShake", "f": "@touch", "len": 18 }]
+        "baby": [
+          {
+            "kind": "wave",
+            "f": 4,
+            "len": 28
+          }
+        ],
+        "pdad": [
+          {
+            "kind": "swordUp",
+            "f": "@golden",
+            "len": 20
+          }
+        ]
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.25, "f": [0, "end"] },
-          { "id": "p1", "min": 0.22, "f": [0, "end"] },
-          { "id": "p2", "min": 0.22, "f": [0, "end"] }
-        ],
-        "open": true
-      }
-    },
-    "02": {
-      "set": "village-day",
-      "cam": {
-        "from": "prev",
-        "moves": [
-          { "move": "fly", "pos2": [-0.6, 2.85, -6.4], "aim": [0.0, 1.15, 3.4], "fov2": 58, "lift": 0.3, "end": "end", "ease": "inOut" }
+          {
+            "id": "baby"
+          },
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "pmum"
+          }
         ]
       },
-      "figs": {
-        "kid": { "at": [0.0, 0.0, 0.0], "facing": "cam", "look": "p1" },
-        "p1": { "walk": { "via": [[-0.75, 0.0, 0.85], [-1.05, 0.0, 2.5]], "start": 6, "speed": 0.05 } },
-        "p2": { "walk": { "via": [[0.75, 0.0, 0.90], [1.15, 0.0, 2.8]], "start": 6, "speed": 0.05 } }
+      "fit": false
+    },
+    "02": {
+      "set": "nether-basket",
+      "cam": {
+        "from": "prev",
+        "move": "orbit",
+        "deg": -8,
+        "fov": 64,
+        "fov2": 62
       },
-      "raw": { "tags": ["wide"] },
+      "figs": {
+        "baby": {
+          "at": [
+            -19.6,
+            0.0,
+            -14.0
+          ],
+          "facing": -25
+        },
+        "pdad": {
+          "at": [
+            -21.0,
+            0.0,
+            -12.6
+          ],
+          "facing": -120
+        },
+        "pmum": {
+          "at": [
+            -17.8,
+            0.0,
+            -12.6
+          ],
+          "facing": 85
+        }
+      },
+      "acts": {
+        "pmum": [
+          {
+            "kind": "look",
+            "f": 0,
+            "target": [
+              -20.0,
+              0.6,
+              -14.0
+            ]
+          }
+        ],
+        "pdad": [
+          {
+            "kind": "look",
+            "f": 0,
+            "target": [
+              -20.0,
+              0.6,
+              -14.0
+            ]
+          }
+        ]
+      },
       "compose": {
-        "see": [{ "id": "kid", "min": 0.14, "f": [0, "end"] }],
-        "count": { "min": 4, "f": ["@Zombified", "end"] },
-        "open": true
+        "see": [
+          {
+            "id": "baby"
+          },
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "pmum"
+          }
+        ]
       }
     },
     "03": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-basket",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-2.4, 1.78, 4.4], "aim": [-0.20, 1.10, 0.70], "fov2": 62, "lift": 0.9, "end": 12, "ease": "cubicOut" },
-          { "move": "orbit", "amt": -6.0, "push": 0.06, "start": "@draws", "end": "end", "aim": [0.1, 1.12, 0.65], "fov2": 56, "ease": "inOut" }
-        ],
-        "shake": [{ "f": "@draws", "amp": 0.16, "len": 10 }]
+          {
+            "move": "fly",
+            "pos2": [
+              -21.0,
+              2.4,
+              -4.0
+            ],
+            "aim": [
+              -19.4,
+              0.85,
+              -13.2
+            ],
+            "fov": 62,
+            "fov2": 60,
+            "lift": 0.2,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.08,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
+        ]
       },
       "figs": {
-        "kid": { "at": [0.25, 0.0, 1.10], "facing": 120, "look": "p1" },
-        "p1": { "at": [-0.30, 0.0, 0.85], "facing": -65, "look": "kid" },
-        "p2": { "at": [0.45, 0.0, 0.15], "facing": 11, "look": "kid" }
+        "baby": {
+          "at": [
+            -19.6,
+            0.0,
+            -14.0
+          ],
+          "facing": -25
+        },
+        "pdad": {
+          "at": [
+            -21.0,
+            0.0,
+            -12.6
+          ],
+          "facing": -120
+        },
+        "pmum": {
+          "at": [
+            -17.8,
+            0.0,
+            -12.6
+          ],
+          "facing": 85
+        }
       },
       "acts": {
-        "kid": [
-          { "kind": "tap", "f": "@bump", "len": 12, "target": [-0.30, 1.05, 0.85] },
-          { "kind": "panicJump", "f": "@draws", "len": 22 }
-        ],
-        "p1": [{ "kind": "swordUp", "f": "@draws", "len": 35 }],
-        "p2": [{ "kind": "swordUp", "f": "@draws", "len": 35 }]
+        "pdad": [
+          {
+            "kind": "reach",
+            "f": "@basket",
+            "target": [
+              -20.0,
+              0.7,
+              -14.0
+            ]
+          }
+        ]
       },
-      "raw": { "tags": ["lead:kid"] },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
-          { "id": "p1", "min": 0.20, "f": [0, "end"] }
-        ],
-        "open": true
+          {
+            "id": "baby"
+          },
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "pmum"
+          }
+        ]
       }
     },
     "04": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-basket",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [11.0, 2.25, -5.8], "aim": [11.4, 1.18, -10.6], "fov2": 66, "lift": 4.6, "end": 18, "ease": "cubicOut" },
-          { "move": "push", "amt": 0.08, "start": 18, "end": "end", "aim": [11.0, 1.18, -10.6], "fov2": 54, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -17.6,
+              2.3,
+              -4.4
+            ],
+            "aim": [
+              -19.2,
+              0.9,
+              -13.2
+            ],
+            "fov": 60,
+            "fov2": 58,
+            "lift": 0.15,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.08,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "mum": { "at": [10.4, 0.0, -10.6], "facing": "cam", "look": "cam" },
-        "dad": { "at": [11.6, 0.0, -10.6], "facing": "cam", "look": "cam" }
+        "baby": {
+          "at": [
+            -19.6,
+            0.0,
+            -14.0
+          ],
+          "facing": -25
+        },
+        "pdad": {
+          "at": [
+            -21.0,
+            0.0,
+            -12.6
+          ],
+          "facing": -120
+        },
+        "pmum": {
+          "at": [
+            -17.8,
+            0.0,
+            -12.6
+          ],
+          "facing": 85
+        }
       },
       "acts": {
-        "mum": [{ "kind": "nod", "f": "@mum", "len": 16 }],
-        "dad": [{ "kind": "nod", "f": "@dad", "len": 16 }]
+        "baby": [
+          {
+            "kind": "wave",
+            "f": 2,
+            "len": 25
+          }
+        ],
+        "pmum": [
+          {
+            "kind": "swordUp",
+            "f": "@twitches",
+            "len": 16
+          }
+        ]
       },
-      "raw": { "tags": ["lead:mum"] },
       "compose": {
         "see": [
-          { "id": "mum", "min": 0.20, "f": ["@Zombified", "end"] },
-          { "id": "dad", "min": 0.20, "f": ["@Zombified#2", "end"] }
-        ],
-        "open": false
+          {
+            "id": "baby"
+          },
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "pmum"
+          }
+        ]
       }
     },
     "05": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
+      "cut": true,
       "cam": {
-        "from": "prev",
-        "moves": [
-          { "move": "fly", "pos2": [-10.2, 1.85, -4.6], "aim": [-8.2, 1.15, -9.2], "fov2": 58, "lift": 3.4, "end": 18, "ease": "cubicOut" },
-          { "move": "push", "amt": 0.08, "start": "@portal", "end": "end", "aim": [-8.2, 1.15, -9.2], "fov2": 56, "ease": "cubicOut" }
-        ]
+        "from": {
+          "pos": [
+            -5.5,
+            2.6,
+            6.5
+          ],
+          "look": [
+            -15.8,
+            1.15,
+            14.2
+          ],
+          "fov": 64
+        },
+        "move": "orbit",
+        "deg": 8
       },
       "figs": {
-        "baby": { "at": [-8.4, 0.0, -8.4], "facing": "cam", "look": "cam" },
-        "dad": { "at": [-7.4, 0.0, -8.4], "facing": 90, "look": "baby" }
+        "hero": {
+          "at": [
+            -13.0,
+            0.0,
+            15.8
+          ],
+          "facing": 115
+        },
+        "pdad": {
+          "at": [
+            -17.5,
+            0.0,
+            12.8
+          ],
+          "facing": -60
+        },
+        "pmum": {
+          "at": [
+            -19.2,
+            0.0,
+            14.8
+          ],
+          "facing": -80
+        }
       },
       "acts": {
-        "dad": [{ "kind": "careTap", "f": "@pulled", "len": 20, "target": [-8.4, 0.75, -8.4] }],
-        "baby": [{ "kind": "armsUp", "f": "@portal-8", "len": 26 }]
+        "pdad": [
+          {
+            "kind": "swordUp",
+            "f": "@attack",
+            "len": 18
+          }
+        ],
+        "hero": [
+          {
+            "kind": "point",
+            "f": "@golden",
+            "target": [
+              -17.5,
+              1.1,
+              12.8
+            ]
+          }
+        ]
       },
-      "raw": { "tags": ["lead:baby"] },
       "compose": {
         "see": [
-          { "id": "dad", "min": 0.16, "f": ["@broken", "end"] },
-          { "id": "baby", "min": 0.14, "f": ["@broken", "end"] },
-          { "name": "broken-portal", "at": [-8.5, 1.5, -9.9], "f": ["@portal", "end"] }
-        ],
-        "open": false
-      }
+          {
+            "id": "hero"
+          },
+          {
+            "id": "pdad"
+          }
+        ]
+      },
+      "fit": false
     },
     "06": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [1.0, 2.15, -10.25], "aim": [10.0, 1.05, -10.25], "fov2": 38, "lift": 2.4, "end": "@much.", "ease": "cubicOut" },
-          { "move": "crane", "amt": 0.35, "push": 0.04, "start": "@From", "end": "end", "aim": [10.0, 1.02, -10.25], "fov2": 38, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -7.8,
+              2.6,
+              6.8
+            ],
+            "aim": [
+              -15.0,
+              1.15,
+              14.2
+            ],
+            "fov": 64,
+            "fov2": 68,
+            "lift": 0.2,
+            "end": 14,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 14,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [13.45, 0.0, -10.25], "facing": 90, "look": "dad" },
-        "mum": { "at": [6.2, 0.0, -10.85], "facing": -85, "look": "kid" },
-        "dad": { "at": [6.2, 0.0, -9.65], "facing": -95, "look": "kid" }
+        "pdad": {
+          "at": [
+            -17.5,
+            0.0,
+            12.8
+          ],
+          "facing": -60
+        },
+        "pmum": {
+          "at": [
+            -19.2,
+            0.0,
+            14.8
+          ],
+          "facing": -80
+        },
+        "hero": {
+          "at": [
+            -13.0,
+            0.0,
+            15.8
+          ],
+          "facing": 115
+        }
       },
       "acts": {
-        "kid": [{ "kind": "reach", "f": "@much.", "len": 34, "target": [12.0, 1.15, -10.3] }]
+        "pmum": [
+          {
+            "kind": "headShake",
+            "f": 6,
+            "len": 22
+          }
+        ],
+        "pdad": [
+          {
+            "kind": "sigh",
+            "f": 10,
+            "len": 22
+          }
+        ]
       },
-      "raw": { "tags": ["lead:kid"] },
       "compose": {
         "see": [
-          { "id": "mum", "min": 0.15, "f": ["@much.", "end"] },
-          { "id": "dad", "min": 0.15, "f": ["@much.", "end"] },
-          { "id": "kid", "min": 0.15, "f": ["@much.", "end"] }
-        ],
-        "open": false
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "pmum"
+          }
+        ]
       }
     },
     "07": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-0.8, 1.68, -4.4], "aim": [0.0, 1.15, 0.9], "fov2": 62, "lift": 1.8, "end": 14, "ease": "cubicOut" },
-          { "move": "push", "amt": 0.10, "start": 14, "end": "end", "aim": [0.0, 1.15, 0.9], "fov2": 52, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -5.0,
+              2.8,
+              4.5
+            ],
+            "aim": [
+              -13.8,
+              1.1,
+              13.8
+            ],
+            "fov": 68,
+            "fov2": 76,
+            "lift": 0.1,
+            "end": 12,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 12,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "walk": { "via": [[1.75, 0.0, 0.8], [0.0, 0.0, 0.6]], "start": 6, "speed": 0.10 } },
-        "p1": { "at": [-0.65, 0.0, 1.35], "facing": -125, "look": "kid" },
-        "p2": { "at": [0.95, 0.0, 1.45], "facing": 125, "look": "kid" }
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -13.0,
+                0.0,
+                15.8
+              ],
+              [
+                -10.5,
+                0.0,
+                14.5
+              ],
+              [
+                -10.5,
+                0.0,
+                12.2
+              ],
+              [
+                -14.2,
+                0.0,
+                11.4
+              ]
+            ],
+            "start": 12,
+            "speed": 0.25
+          },
+          "facing": 85
+        },
+        "pdad": {
+          "at": [
+            -17.5,
+            0.0,
+            12.8
+          ],
+          "facing": -85
+        }
       },
-      "raw": { "tags": ["lead:kid"] },
+      "acts": {
+        "pdad": [
+          {
+            "kind": "swordUp",
+            "f": "@jerks",
+            "len": 12
+          },
+          {
+            "kind": "headDrop",
+            "f": "@down",
+            "len": 16
+          }
+        ]
+      },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.20, "f": ["@Piglin", "end"] },
-          { "id": "p1", "min": 0.20, "f": ["@Piglin", "end"] },
-          { "id": "p2", "min": 0.20, "f": ["@Piglin", "end"] }
-        ],
-        "open": false
+          {
+            "id": "hero"
+          },
+          {
+            "id": "pdad"
+          }
+        ]
       }
     },
     "08": {
-      "set": "village-day",
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "push", "amt": 0.14, "end": "@fifty", "aim": [-0.1, 1.15, 1.1], "fov2": 50, "ease": "cubicOut" },
-          { "move": "fly", "pos2": [2.2, 2.05, -4.6], "aim": [0.0, 1.15, 2.8], "fov2": 56, "start": "@fifty", "end": "end", "ease": "inOut" }
-        ],
-        "shake": [{ "f": "@chase", "amp": 0.14, "len": 12 }]
+          {
+            "move": "fly",
+            "pos2": [
+              -4.0,
+              3.8,
+              2.0
+            ],
+            "aim": [
+              -11.0,
+              1.1,
+              14.5
+            ],
+            "fov": 76,
+            "fov2": 82,
+            "lift": 0.3,
+            "end": 12,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 12,
+            "end": "end",
+            "ease": "linear"
+          }
+        ]
       },
       "figs": {
-        "kid": { "walk": { "via": [[0.0, 0.0, 0.6], [0.0, 0.0, 4.2]], "start": "@fifty", "speed": 0.18 }, "facing": 41 },
-        "p1": { "walk": { "via": [[-0.6, 0.0, 1.3], [-0.4, 0.0, 3.4]], "start": "@fifty+2", "speed": 0.17 } },
-        "p2": { "walk": { "via": [[0.8, 0.0, 1.5], [0.6, 0.0, 3.6]], "start": "@fifty+2", "speed": 0.17 } }
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -14.2,
+                0.0,
+                11.4
+              ],
+              [
+                -10.5,
+                0.0,
+                12.2
+              ],
+              [
+                -5.5,
+                0.0,
+                17.5
+              ]
+            ],
+            "start": 18,
+            "speed": 0.24
+          },
+          "facing": -75
+        },
+        "pdad": {
+          "at": [
+            -17.5,
+            0.0,
+            12.8
+          ],
+          "facing": -80
+        }
       },
       "acts": {
-        "kid": [{ "kind": "tap", "f": 4, "len": 10, "target": [-0.6, 1.15, 1.3] }],
-        "p1": [{ "kind": "swordUp", "f": "@fifty", "len": 40 }],
-        "p2": [{ "kind": "swordUp", "f": "@fifty", "len": 40 }],
-        "p3": [{ "kind": "swordUp", "f": "@chase", "len": 35 }],
-        "p4": [{ "kind": "swordUp", "f": "@chase", "len": 35 }]
+        "hero": [
+          {
+            "kind": "talk",
+            "f": 4,
+            "len": 20
+          }
+        ]
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.20, "f": [0, "end"] },
-          { "id": "p1", "min": 0.20, "f": [0, "end"] }
-        ],
-        "open": true
+          {
+            "id": "hero",
+            "f": [
+              24,
+              52
+            ]
+          }
+        ]
       }
     },
     "09": {
-      "set": "village-day",
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [2.2, 1.52, -0.4], "aim": [0.1, 1.2, 4.2], "fov2": 50, "end": "@sets", "ease": "cubicOut" },
-          { "move": "crash", "amt": 0.20, "start": "@sets", "end": "end", "aim": [-0.8, 1.22, 4.8], "fov2": 42, "ease": "expoOut" }
-        ],
-        "shake": [{ "f": "@sets", "amp": 0.18, "len": 10 }]
+          {
+            "move": "fly",
+            "pos2": [
+              2.5,
+              3.8,
+              2.5
+            ],
+            "aim": [
+              4.8,
+              1.1,
+              16.0
+            ],
+            "fov": 78,
+            "fov2": 76,
+            "lift": 0.3,
+            "end": 16,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 16,
+            "end": "end",
+            "ease": "linear"
+          }
+        ]
       },
       "figs": {
-        "kid": { "at": [0.85, 0.0, 2.0], "facing": 17, "look": "p2" },
-        "p1": { "at": [-1.2, 0.0, 5.2], "facing": -147, "look": "kid" },
-        "p2": { "at": [-0.15, 0.0, 5.3], "facing": -163, "look": "kid" }
-      },
-      "acts": {
-        "kid": [{ "kind": "punch", "f": "@snowball", "len": 10, "target": [-0.15, 1.25, 5.3] }],
-        "p2": [
-          { "kind": "hurt", "f": "@sets", "len": 10 },
-          { "kind": "swordUp", "f": "@sets+2", "len": 36 }
-        ],
-        "p1": [{ "kind": "swordUp", "f": "@off", "len": 36 }],
-        "p3": [{ "kind": "swordUp", "f": "@off", "len": 36 }],
-        "p4": [{ "kind": "swordUp", "f": "@off", "len": 36 }]
-      },
-      "raw": {
-        "items": [
-          { "item": "snowball", "f": "@snowball", "from": [0.7, 1.2, 2.3], "land": [-0.15, 1.25, 5.2], "toss": 14, "arc": 0.45, "until": "@sets+2", "size": 0.9 }
-        ]
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -5.5,
+                0.0,
+                17.5
+              ],
+              [
+                4.0,
+                0.0,
+                19.2
+              ]
+            ],
+            "start": 0,
+            "speed": 0.34
+          },
+          "facing": 170
+        },
+        "p1": {
+          "at": [
+            5.5,
+            0.0,
+            14.8
+          ],
+          "facing": 170
+        },
+        "p2": {
+          "at": [
+            8.5,
+            0.0,
+            14.8
+          ],
+          "facing": 170
+        },
+        "p3": {
+          "at": [
+            7.0,
+            0.0,
+            13.5
+          ],
+          "facing": 0
+        }
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "@sets"] },
-          { "id": "p2", "min": 0.22, "f": ["@snowball", "end"] }
-        ],
-        "open": true
+          {
+            "id": "p1",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "p2",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "10": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-11.2, 2.15, -7.2], "aim": [-7.9, 1.05, -2.5], "fov2": 56, "lift": 2.4, "end": "@desk", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.10, "start": "@four", "end": "end", "aim": [-7.9, 1.05, -2.5], "fov2": 54, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              6.8,
+              3.8,
+              2.5
+            ],
+            "aim": [
+              7.8,
+              1.1,
+              14.8
+            ],
+            "fov": 76,
+            "fov2": 74,
+            "lift": 0.2,
+            "end": 16,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 16,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [-7.8, 0.0, -4.0], "facing": -14, "look": "p2" },
-        "p1": { "at": [-7.6, 0.0, -0.4], "facing": 166, "look": "kid" },
-        "p2": { "at": [-6.4, 0.0, -0.4], "facing": 151, "look": "kid" }
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                4.0,
+                0.0,
+                19.2
+              ],
+              [
+                2.0,
+                0.0,
+                18.0
+              ],
+              [
+                2.0,
+                0.0,
+                11.2
+              ],
+              [
+                14.5,
+                0.0,
+                8.5
+              ]
+            ],
+            "start": 0,
+            "speed": 0.36
+          },
+          "facing": -145
+        },
+        "p1": {
+          "at": [
+            5.5,
+            0.0,
+            14.8
+          ],
+          "facing": 45
+        },
+        "p2": {
+          "at": [
+            8.5,
+            0.0,
+            14.8
+          ],
+          "facing": 65
+        },
+        "p3": {
+          "at": [
+            7.0,
+            0.0,
+            13.5
+          ],
+          "facing": 0
+        }
       },
       "acts": {
-        "kid": [{ "kind": "sigh", "f": "@apart", "len": 24 }]
+        "p1": [
+          {
+            "kind": "swordUp",
+            "f": "@swing",
+            "len": 18
+          }
+        ],
+        "p2": [
+          {
+            "kind": "swordUp",
+            "f": "@swing",
+            "len": 18
+          }
+        ]
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.18, "f": ["@desk", "end"] },
-          { "id": "p2", "min": 0.15, "f": ["@four", "end"] }
-        ],
-        "open": false
+          {
+            "id": "p1",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "p2",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "11": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [2.0, 2.05, -11.0], "aim": [10.0, 1.05, -10.2], "fov2": 38, "lift": 2.2, "end": "@lunch-2", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.04, "start": "@lunch-2", "end": "end", "aim": [10.0, 1.05, -10.2], "fov2": 38, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              7.0,
+              3.6,
+              3.0
+            ],
+            "aim": [
+              19.2,
+              1.15,
+              6.2
+            ],
+            "fov": 74,
+            "fov2": 84,
+            "lift": 0.4,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "dad": { "at": [6.4, 0.0, -10.05], "facing": -90, "look": "kid" },
-        "kid": { "at": [13.45, 0.0, -10.2], "facing": 90, "look": "dad" }
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                14.5,
+                0.0,
+                8.5
+              ],
+              [
+                20.5,
+                0.0,
+                4.0
+              ]
+            ],
+            "start": 16,
+            "speed": 0.24
+          },
+          "facing": -90
+        },
+        "merc": {
+          "at": [
+            24.2,
+            0.0,
+            2.2
+          ],
+          "facing": 90
+        }
       },
       "acts": {
-        "dad": [{ "kind": "careTap", "f": "@slides", "len": 14, "target": [7.5, 1.05, -10.2] }],
-        "kid": [{ "kind": "reach", "f": "@table.", "len": 20, "target": [12.1, 1.05, -10.2] }]
-      },
-      "raw": {
-        "tags": ["lead:dad"],
-        "items": [
-          { "item": "golden_apple", "f": "@slides", "from": [7.1, 1.05, -10.2], "land": [7.4, 1.05, -10.2], "toss": 4, "arc": 0.08,
-            "moves": [{ "f": "@lunch", "to": [12.1, 1.05, -10.2], "len": 24, "kind": "slide" }], "size": 0.9 }
+        "hero": [
+          {
+            "kind": "reach",
+            "f": "@gold",
+            "target": [
+              24.2,
+              1.2,
+              3.0
+            ]
+          }
         ]
       },
       "compose": {
         "see": [
-          { "id": "dad", "min": 0.15, "f": ["@lunch", "end"] },
-          { "id": "kid", "min": 0.16, "f": ["@lunch", "end"] }
-        ],
-        "open": false
+          {
+            "id": "hero",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "merc",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "12": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
-        "moves": [
-          { "move": "fly", "pos2": [10.8, 1.58, -12.8], "aim": [13.45, 1.05, -10.2], "fov2": 52, "lift": 0.2, "end": 24, "ease": "cubicOut" },
-          { "move": "push", "amt": 0.08, "start": 24, "end": "end", "aim": [13.45, 1.05, -10.2], "fov2": 48, "ease": "inOut" }
-        ]
+        "move": "fly",
+        "pos2": [
+          11.5,
+          3.0,
+          3.8
+        ],
+        "aim": [
+          22.2,
+          1.15,
+          3.2
+        ],
+        "fov": 80,
+        "fov2": 72
       },
       "figs": {
-        "kid": { "at": [13.45, 0.0, -10.2], "facing": 90, "look": "dad" },
-        "dad": { "at": [6.4, 0.0, -10.2], "facing": -90, "look": "kid" }
+        "merc": {
+          "at": [
+            24.2,
+            0.0,
+            2.2
+          ],
+          "facing": 90
+        },
+        "hero": {
+          "at": [
+            20.5,
+            0.0,
+            4.0
+          ],
+          "facing": -90
+        }
       },
       "acts": {
-        "kid": [
-          { "kind": "reach", "f": 4, "len": 30, "target": [12.1, 1.1, -10.2] },
-          { "kind": "headDrop", "f": "@high-five", "len": 24 }
+        "merc": [
+          {
+            "kind": "nod",
+            "f": 4,
+            "len": 14
+          },
+          {
+            "kind": "swordUp",
+            "f": "@shirt",
+            "len": 18
+          }
         ]
       },
       "compose": {
-        "see": [{ "id": "kid", "min": 0.25, "f": [0, "end"] }],
-        "open": true
+        "see": [
+          {
+            "id": "merc"
+          },
+          {
+            "id": "hero"
+          }
+        ]
       }
     },
     "13": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "orbit", "amt": -10.0, "push": 0.05, "end": "@cheat", "aim": [13.45, 1.05, -10.2], "fov2": 44, "ease": "cubicOut" },
-          { "move": "crash", "amt": 0.08, "start": "@cheat", "end": "end", "aim": [13.45, 1.05, -10.2], "fov2": 42, "ease": "expoOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              10.5,
+              3.1,
+              -0.5
+            ],
+            "aim": [
+              19.2,
+              1.1,
+              -1.6
+            ],
+            "fov": 68,
+            "fov2": 72,
+            "lift": 0.2,
+            "end": 18,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 18,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [13.45, 0.0, -10.2], "facing": "cam", "look": "cam" }
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                20.5,
+                0.0,
+                4.0
+              ],
+              [
+                18.5,
+                0.0,
+                1.5
+              ],
+              [
+                19.2,
+                0.0,
+                -4.5
+              ]
+            ],
+            "start": 0,
+            "speed": 0.25
+          },
+          "facing": 180
+        },
+        "merc": {
+          "at": [
+            24.2,
+            0.0,
+            2.2
+          ],
+          "facing": 90
+        }
       },
       "acts": {
-        "kid": [{ "kind": "idea", "f": "@tried", "len": 28 }]
+        "hero": [
+          {
+            "kind": "headDrop",
+            "f": 8,
+            "len": 22
+          }
+        ]
       },
       "compose": {
-        "see": [{ "id": "kid", "min": 0.28, "f": [0, "end"] }],
-        "open": true
+        "see": [
+          {
+            "id": "hero",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "14": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [0.8, 1.68, -4.4], "aim": [0.2, 1.12, 0.9], "fov2": 58, "lift": 3.6, "end": 12, "ease": "cubicOut" },
-          { "move": "orbit", "amt": 10.0, "push": 0.06, "start": "@golden", "end": "end", "aim": [0.2, 1.12, 0.9], "fov2": 50, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              10.0,
+              3.3,
+              -1.8
+            ],
+            "aim": [
+              17.2,
+              1.15,
+              -12.0
+            ],
+            "fov": 72,
+            "fov2": 74,
+            "lift": 0.3,
+            "end": 14,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 14,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "walk": { "via": [[-0.2, 0.0, 0.2], [0.35, 0.0, 0.75]], "start": 8, "speed": 0.05 }, "facing": -45, "look": "p2" },
-        "p1": { "at": [-0.85, 0.0, 1.5], "facing": -122, "look": "kid" },
-        "p2": { "at": [1.05, 0.0, 1.1], "facing": 117, "look": "kid" }
+        "r1": {
+          "walk": {
+            "via": [
+              [
+                26.0,
+                0.0,
+                -12.0
+              ],
+              [
+                19.2,
+                0.0,
+                -12.2
+              ]
+            ],
+            "start": 0,
+            "speed": 0.25
+          },
+          "facing": 90
+        },
+        "r2": {
+          "walk": {
+            "via": [
+              [
+                26.5,
+                0.0,
+                -13.5
+              ],
+              [
+                19.8,
+                0.0,
+                -13.5
+              ]
+            ],
+            "start": 0,
+            "speed": 0.25
+          },
+          "facing": 90
+        },
+        "r3": {
+          "walk": {
+            "via": [
+              [
+                27.0,
+                0.0,
+                -10.8
+              ],
+              [
+                20.2,
+                0.0,
+                -11.2
+              ]
+            ],
+            "start": 0,
+            "speed": 0.25
+          },
+          "facing": 90
+        },
+        "g1": {
+          "at": [
+            15.5,
+            0.0,
+            -11.4
+          ],
+          "facing": -110
+        },
+        "g2": {
+          "at": [
+            14.0,
+            0.0,
+            -13.5
+          ],
+          "facing": -75
+        }
       },
-      "props": [{ "id": "kid-gsword", "item": "golden_sword", "heldBy": "kid" }],
-      "raw": { "tags": ["lead:kid"] },
+      "raw": {
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
+      },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.20, "f": ["@golden", "end"] },
-          { "id": "p2", "min": 0.20, "f": ["@golden", "end"] }
-        ],
-        "open": false
+          {
+            "id": "r1",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "g1",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "15": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "push", "amt": 0.10, "end": "@tap", "aim": [0.7, 1.12, 0.9], "fov2": 50, "ease": "cubicOut" },
-          { "move": "fly", "pos2": [3.6, 4.2, -5.2], "aim": [4.8, 2.2, 0.8], "fov2": 56, "start": "@my", "end": "@tree.+6", "lift": 0.5, "ease": "cubicOut" }
-        ],
-        "shake": [{ "f": "@tap", "amp": 0.14, "len": 8 }]
+          {
+            "move": "fly",
+            "pos2": [
+              10.8,
+              2.7,
+              -4.2
+            ],
+            "aim": [
+              17.8,
+              1.05,
+              -12.4
+            ],
+            "fov": 66,
+            "fov2": 64,
+            "lift": 0.2,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.06,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
+        ]
       },
       "figs": {
-        "kid": { "walk": { "via": [[0.35, 0.0, 0.75], [3.5, 0.0, -0.5], [6.35, 3.0, 1.5]], "start": "@my", "speed": 0.30, "arc": 0.9 }, "facing": -63, "look": "p2" },
-        "p2": { "walk": { "via": [[1.05, 0.0, 1.1], [3.5, 0.0, -0.5], [5.4, 0.0, 0.1]], "start": "@chased-2", "speed": 0.22 }, "facing": 117, "look": "kid" }
+        "r1": {
+          "walk": {
+            "via": [
+              [
+                19.2,
+                0.0,
+                -12.2
+              ],
+              [
+                17.6,
+                0.0,
+                -12.8
+              ]
+            ],
+            "start": 0,
+            "speed": 0.14
+          },
+          "facing": 120
+        },
+        "r2": {
+          "walk": {
+            "via": [
+              [
+                19.8,
+                0.0,
+                -13.5
+              ],
+              [
+                19.2,
+                0.0,
+                -13.6
+              ]
+            ],
+            "start": 0,
+            "speed": 0.14
+          },
+          "facing": 120
+        },
+        "r3": {
+          "walk": {
+            "via": [
+              [
+                20.2,
+                0.0,
+                -11.2
+              ],
+              [
+                19.4,
+                0.0,
+                -11.4
+              ]
+            ],
+            "start": 0,
+            "speed": 0.14
+          },
+          "facing": 120
+        },
+        "g1": {
+          "at": [
+            15.5,
+            0.0,
+            -11.4
+          ],
+          "facing": -120
+        },
+        "g2": {
+          "at": [
+            14.0,
+            0.0,
+            -13.5
+          ],
+          "facing": -85
+        }
       },
-      "acts": {
-        "kid": [
-          { "kind": "tap", "f": "@tap", "len": 10, "target": [1.05, 1.15, 1.1] },
-          { "kind": "panicJump", "f": "@tree.", "len": 16 }
-        ],
-        "p2": [{ "kind": "swordUp", "f": "@tap+4", "len": 55 }]
+      "raw": {
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
       },
-      "raw": { "tags": ["airborne:kid@my-end", "lead:kid"] },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.16, "f": [0, "end"] },
-          { "id": "p2", "min": 0.18, "f": [0, "end"] }
-        ],
-        "open": true
+          {
+            "id": "r1",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "g1",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "16": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [0.6, 1.62, -5.2], "aim": [0.25, 1.12, 0.0], "fov2": 54, "lift": 0.6, "end": "@tossed", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.10, "start": "@tossed", "end": "end", "aim": [0.25, 1.12, 0.0], "fov2": 50, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              10.2,
+              2.8,
+              -4.6
+            ],
+            "aim": [
+              17.0,
+              1.15,
+              -13.0
+            ],
+            "fov": 64,
+            "fov2": 66,
+            "lift": 0.2,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.06,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [0.75, 0.0, -0.55], "facing": 42, "look": "dad" },
-        "dad": { "at": [-0.15, 0.0, 0.55], "facing": -138, "look": "kid" }
+        "r1": {
+          "at": [
+            17.6,
+            0.0,
+            -12.8
+          ],
+          "facing": 135
+        },
+        "r2": {
+          "at": [
+            19.2,
+            0.0,
+            -13.6
+          ],
+          "facing": 120
+        },
+        "r3": {
+          "at": [
+            19.4,
+            0.0,
+            -11.4
+          ],
+          "facing": 145
+        },
+        "g1": {
+          "at": [
+            15.5,
+            0.0,
+            -11.4
+          ],
+          "facing": -120
+        },
+        "g2": {
+          "at": [
+            14.0,
+            0.0,
+            -13.5
+          ],
+          "facing": -85
+        }
       },
       "acts": {
-        "kid": [{ "kind": "careTap", "f": "@tossed", "len": 12, "target": [-0.15, 1.1, 0.55] }],
-        "dad": [{ "kind": "nod", "f": "@ingot.", "len": 18 }]
+        "r1": [
+          {
+            "kind": "look",
+            "f": 4,
+            "target": [
+              16.0,
+              1.0,
+              -16.0
+            ]
+          }
+        ]
       },
       "raw": {
-        "items": [
-          { "item": "gold_ingot", "f": "@tossed", "from": [0.55, 1.15, -0.35], "land": [-0.15, 0.0, 0.45], "toss": 12, "arc": 0.55,
-            "pickup": { "f": "@ingot.", "by": "dad", "len": 6 }, "size": 0.9 }
-        ]
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": ["@tossed", "end"] },
-          { "id": "dad", "min": 0.22, "f": ["@tossed", "end"] }
-        ],
-        "open": false
+          {
+            "id": "r1",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "g2",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "17": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-1.4, 1.32, -4.2], "aim": [-0.05, 1.0, 0.0], "fov2": 56, "end": "@until-6", "ease": "cubicOut" },
-          { "move": "crash", "amt": 0.08, "start": "@brushed", "end": "end", "aim": [-0.1, 1.05, 0.05], "fov2": 54, "ease": "expoOut" }
-        ],
-        "shake": [{ "f": "@toe.", "amp": 0.15, "len": 8 }]
+          {
+            "move": "fly",
+            "pos2": [
+              10.6,
+              2.9,
+              -4.4
+            ],
+            "aim": [
+              16.8,
+              1.15,
+              -12.8
+            ],
+            "fov": 66,
+            "fov2": 66,
+            "lift": 0.1,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.06,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
+        ]
       },
       "figs": {
-        "kid": { "walk": { "via": [[0.75, 0.0, -0.55], [0.22, 0.0, 0.12]], "start": "@until", "speed": 0.07 }, "facing": 73, "look": "dad" },
-        "dad": { "at": [-0.55, 0.0, 0.35], "facing": -110, "look": "kid" }
+        "r1": {
+          "at": [
+            17.6,
+            0.0,
+            -12.8
+          ],
+          "facing": 135
+        },
+        "r2": {
+          "at": [
+            19.2,
+            0.0,
+            -13.6
+          ],
+          "facing": 120
+        },
+        "r3": {
+          "at": [
+            19.4,
+            0.0,
+            -11.4
+          ],
+          "facing": 145
+        },
+        "g1": {
+          "walk": {
+            "via": [
+              [
+                15.5,
+                0.0,
+                -11.4
+              ],
+              [
+                16.0,
+                0.0,
+                -12.2
+              ]
+            ],
+            "start": 0,
+            "speed": 0.1
+          },
+          "facing": -135
+        },
+        "g2": {
+          "at": [
+            14.0,
+            0.0,
+            -13.5
+          ],
+          "facing": -100
+        }
       },
       "acts": {
-        "dad": [
-          { "kind": "nod", "f": 2, "len": 14 },
-          { "kind": "swordUp", "f": "@brushed", "len": 35 }
+        "r1": [
+          {
+            "kind": "swing",
+            "f": "@smashed",
+            "target": [
+              16.0,
+              1.0,
+              -16.0
+            ]
+          }
         ],
-        "kid": [{ "kind": "panicJump", "f": "@toe.", "len": 16 }]
+        "g1": [
+          {
+            "kind": "swordUp",
+            "f": "@snapped",
+            "len": 25
+          }
+        ],
+        "g2": [
+          {
+            "kind": "swordUp",
+            "f": "@snapped",
+            "len": 25
+          }
+        ]
       },
-      "raw": { "tags": ["lead:kid"] },
+      "raw": {
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
+      },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.18, "f": ["@until", "end"] },
-          { "id": "dad", "min": 0.18, "f": ["@until", "end"] }
-        ],
-        "open": false
+          {
+            "id": "r1",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "g1",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "18": {
-      "set": "village-day",
-      "hide": ["p3", "p4", "p5"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [3.2, 4.45, 3.6], "aim": [9.5, 3.85, 6.4], "fov2": 58, "lift": 2.6, "end": 16, "ease": "cubicOut" },
-          { "move": "arc", "amt": -6.0, "push": 0.06, "start": "@straight", "end": "end", "aim": [9.5, 3.85, 6.4], "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              2.0,
+              4.0,
+              -0.5
+            ],
+            "aim": [
+              0.0,
+              2.1,
+              -13.5
+            ],
+            "fov": 66,
+            "fov2": 68,
+            "lift": 0.9,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.06,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [10.4, 3.0, 5.6], "facing": 42, "look": "mum" },
-        "mum": { "at": [8.8, 3.0, 7.4], "facing": -138, "look": "kid" }
+        "r1": {
+          "walk": {
+            "via": [
+              [
+                17.6,
+                0.0,
+                -12.8
+              ],
+              [
+                8.0,
+                0.0,
+                -10.0
+              ],
+              [
+                4.6,
+                0.0,
+                -14.8
+              ],
+              [
+                4.6,
+                3.1,
+                -14.8
+              ],
+              [
+                3.0,
+                3.0,
+                -15.0
+              ]
+            ],
+            "start": 0,
+            "speed": 1.15
+          },
+          "facing": 25
+        },
+        "r2": {
+          "walk": {
+            "via": [
+              [
+                19.2,
+                0.0,
+                -13.6
+              ],
+              [
+                8.0,
+                0.0,
+                -9.8
+              ],
+              [
+                0.0,
+                0.0,
+                -11.2
+              ],
+              [
+                0.0,
+                3.1,
+                -11.2
+              ],
+              [
+                0.0,
+                3.0,
+                -13.0
+              ]
+            ],
+            "start": 0,
+            "speed": 1.15
+          },
+          "facing": 0
+        },
+        "r3": {
+          "walk": {
+            "via": [
+              [
+                19.4,
+                0.0,
+                -11.4
+              ],
+              [
+                8.0,
+                0.0,
+                -9.5
+              ],
+              [
+                -4.8,
+                0.0,
+                -9.5
+              ],
+              [
+                -4.8,
+                0.0,
+                -14.8
+              ],
+              [
+                -4.8,
+                3.1,
+                -14.8
+              ],
+              [
+                -3.0,
+                3.0,
+                -15.0
+              ]
+            ],
+            "start": 0,
+            "speed": 1.25
+          },
+          "facing": -25
+        },
+        "g1": {
+          "walk": {
+            "via": [
+              [
+                16.0,
+                0.0,
+                -12.2
+              ],
+              [
+                2.5,
+                0.0,
+                -11.5
+              ]
+            ],
+            "start": 0,
+            "speed": 0.5
+          },
+          "facing": 180
+        },
+        "g2": {
+          "walk": {
+            "via": [
+              [
+                14.0,
+                0.0,
+                -13.5
+              ],
+              [
+                -1.8,
+                0.0,
+                -11.2
+              ]
+            ],
+            "start": 0,
+            "speed": 0.56
+          },
+          "facing": 180
+        },
+        "pdad": {
+          "walk": {
+            "via": [
+              [
+                -17.5,
+                0.0,
+                12.8
+              ],
+              [
+                0.0,
+                0.0,
+                -10.5
+              ]
+            ],
+            "start": 0,
+            "speed": 0.85
+          },
+          "facing": 180
+        },
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                19.2,
+                0.0,
+                -4.5
+              ],
+              [
+                -5.0,
+                0.0,
+                -10.5
+              ]
+            ],
+            "start": 0,
+            "speed": 0.82
+          },
+          "facing": 135
+        }
       },
-      "acts": {
-        "kid": [{ "kind": "panicJump", "f": "@onto", "len": 22 }],
-        "mum": [{ "kind": "swordUp", "f": "@chased", "len": 40 }]
+      "raw": {
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.16, "f": ["@chased", "end"] },
-          { "id": "mum", "min": 0.16, "f": ["@chased", "end"] }
-        ],
-        "open": false
+          {
+            "id": "r1",
+            "f": [
+              28,
+              "end"
+            ]
+          },
+          {
+            "id": "r2",
+            "f": [
+              28,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "19": {
-      "set": "village-sunset",
-      "cut": true,
-      "fit": false,
-      "hide": ["p3", "p4"],
+      "set": "nether-town",
       "cam": {
-        "from": { "pos": [0.5, 1.85, -3.2], "look": [0.5, 1.25, 7.0], "fov": 56 },
+        "from": "prev",
         "moves": [
-          { "move": "push", "amt": 0.10, "end": "@players", "aim": [0.5, 1.25, 7.0], "fov2": 54, "ease": "cubicOut" },
-          { "move": "rise", "amt": 0.25, "start": "@players", "end": "end", "aim": [0.5, 1.28, 7.0], "fov2": 56, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              3.8,
+              3.8,
+              -2.5
+            ],
+            "aim": [
+              0.0,
+              2.0,
+              -13.5
+            ],
+            "fov": 64,
+            "fov2": 62,
+            "lift": 0.2,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.1,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "pl1": { "walk": { "via": [[0.45, 0.0, 12.2], [0.45, 0.0, 6.2]], "start": 2, "speed": 0.18 } },
-        "pl2": { "walk": { "via": [[1.2, 0.0, 12.2], [1.1, 0.0, 6.4]], "start": 2, "speed": 0.18 } },
-        "pl3": { "walk": { "via": [[-1.6, 0.0, 13.0], [-1.6, 0.0, 8.2]], "start": 10, "speed": 0.11 } },
-        "pl4": { "walk": { "via": [[2.2, 0.0, 13.2], [2.4, 0.0, 8.4]], "start": 10, "speed": 0.11 } }
+        "pdad": {
+          "at": [
+            0.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 180
+        },
+        "r1": {
+          "at": [
+            3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": 25
+        },
+        "r2": {
+          "at": [
+            0.0,
+            3.0,
+            -13.0
+          ],
+          "facing": 0
+        },
+        "r3": {
+          "at": [
+            -3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": -25
+        },
+        "g1": {
+          "at": [
+            2.5,
+            0.0,
+            -11.8
+          ],
+          "facing": 180
+        },
+        "g2": {
+          "at": [
+            -1.8,
+            0.0,
+            -11.4
+          ],
+          "facing": 180
+        },
+        "hero": {
+          "at": [
+            -5.0,
+            0.0,
+            -10.5
+          ],
+          "facing": 135
+        }
       },
-      "props": [
-        { "id": "s1", "item": "iron_sword", "heldBy": "pl1" },
-        { "id": "s2", "item": "iron_sword", "heldBy": "pl2" }
-      ],
+      "acts": {
+        "g1": [
+          {
+            "kind": "swordUp",
+            "f": 4,
+            "len": 25
+          }
+        ],
+        "pdad": [
+          {
+            "kind": "panicJump",
+            "f": 6,
+            "len": 25
+          }
+        ]
+      },
       "raw": {
-        "tags": ["lead:pl1"],
-        "armor": { "pl1": "diamond", "pl2": "diamond", "pl3": "iron", "pl4": "iron" }
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
       },
       "compose": {
         "see": [
-          { "id": "pl1", "min": 0.18, "f": ["@players", "end"] },
-          { "id": "pl2", "min": 0.18, "f": ["@players", "end"] }
-        ],
-        "open": true
+          {
+            "id": "r2"
+          },
+          {
+            "id": "pdad"
+          }
+        ]
       }
     },
     "20": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [0.6, 1.95, -3.2], "aim": [0.45, 1.45, 4.2], "fov2": 58, "lift": 0.4, "end": 22, "ease": "cubicOut" },
-          { "move": "arc", "amt": 4.0, "push": 0.06, "start": "@And", "end": "end", "aim": [0.45, 1.50, 4.0], "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -2.8,
+              3.4,
+              -1.8
+            ],
+            "aim": [
+              -1.0,
+              1.8,
+              -13.2
+            ],
+            "fov": 62,
+            "fov2": 62,
+            "lift": 0.2,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.08,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "pl1": { "at": [0.45, 0.0, 5.2], "facing": 175, "look": "dad" },
-        "pl2": { "at": [2.2, 0.0, 5.5], "facing": -170, "look": "p1" },
-        "dad": { "at": [-0.35, 0.0, 1.3], "facing": 0, "look": "pl1" },
-        "p1": { "at": [1.15, 0.0, 1.3], "facing": 0, "look": "pl2" }
+        "pdad": {
+          "at": [
+            0.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 180
+        },
+        "r1": {
+          "at": [
+            3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": 25
+        },
+        "r2": {
+          "at": [
+            0.0,
+            3.0,
+            -13.0
+          ],
+          "facing": 0
+        },
+        "r3": {
+          "at": [
+            -3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": -25
+        },
+        "g1": {
+          "at": [
+            2.5,
+            0.0,
+            -11.8
+          ],
+          "facing": 180
+        },
+        "g2": {
+          "at": [
+            -1.8,
+            0.0,
+            -11.4
+          ],
+          "facing": 180
+        },
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -5.0,
+                0.0,
+                -10.5
+              ],
+              [
+                -8.5,
+                0.0,
+                -12.5
+              ]
+            ],
+            "start": 0,
+            "speed": 0.16
+          },
+          "facing": 135
+        }
       },
-      "props": [
-        { "id": "s1", "item": "iron_sword", "heldBy": "pl1" },
-        { "id": "s2", "item": "iron_sword", "heldBy": "pl2" }
-      ],
+      "acts": {
+        "pdad": [
+          {
+            "kind": "panicJump",
+            "f": 2,
+            "len": 30
+          }
+        ],
+        "r2": [
+          {
+            "kind": "aim",
+            "f": "@arrows",
+            "target": [
+              0.0,
+              1.0,
+              -11.0
+            ]
+          }
+        ]
+      },
       "raw": {
-        "armor": { "pl1": "diamond", "pl2": "diamond" },
-        "items": [{ "item": "gold_ingot", "f": 4, "from": [0.45, 0.5, 3.6], "land": [0.45, 0.0, 3.6], "toss": 6, "arc": 0.15, "size": 1.1 }]
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
       },
       "compose": {
         "see": [
-          { "id": "pl1", "min": 0.15, "f": [0, "end"] },
-          { "id": "dad", "min": 0.16, "f": [24, "end"] }
-        ],
-        "open": true
+          {
+            "id": "pdad",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "r2",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "21": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [0.5, 2.65, -7.2], "aim": [0.4, 2.0, 2.8], "fov2": 62, "end": "@trick", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.10, "start": "@trick", "end": "end", "aim": [0.4, 2.0, 2.8], "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -5.4,
+              3.4,
+              -5.8
+            ],
+            "aim": [
+              -9.8,
+              1.1,
+              -14.8
+            ],
+            "fov": 72,
+            "fov2": 76,
+            "lift": 0.3,
+            "end": 14,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 14,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "pl1": { "at": [-0.5, 2.0, 2.5], "facing": 180, "look": "dad" },
-        "pl2": { "at": [1.5, 2.0, 2.5], "facing": 180, "look": "p1" },
-        "pl3": { "at": [-2.5, 2.0, 4.5], "facing": -155, "look": "cam" },
-        "pl4": { "at": [3.5, 2.0, 4.5], "facing": 155, "look": "cam" },
-        "dad": { "at": [-0.5, 0.0, 1.3], "facing": 0, "look": "pl1" },
-        "p1": { "at": [1.5, 0.0, 1.3], "facing": 0, "look": "pl2" }
+        "pdad": {
+          "at": [
+            0.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 180
+        },
+        "r1": {
+          "at": [
+            3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": 25
+        },
+        "r2": {
+          "at": [
+            0.0,
+            3.0,
+            -13.0
+          ],
+          "facing": 0
+        },
+        "r3": {
+          "at": [
+            -3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": -25
+        },
+        "g1": {
+          "at": [
+            2.5,
+            0.0,
+            -11.8
+          ],
+          "facing": 180
+        },
+        "g2": {
+          "at": [
+            -1.8,
+            0.0,
+            -11.4
+          ],
+          "facing": 180
+        },
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -8.5,
+                0.0,
+                -12.5
+              ],
+              [
+                -11.5,
+                0.0,
+                -16.8
+              ]
+            ],
+            "start": 0,
+            "speed": 0.22
+          },
+          "facing": 145
+        }
       },
-      "props": [{ "id": "s1", "item": "iron_sword", "heldBy": "pl1" }, { "id": "s2", "item": "iron_sword", "heldBy": "pl2" }],
-      "raw": { "armor": { "pl1": "diamond", "pl2": "diamond", "pl3": "iron", "pl4": "iron" } },
+      "acts": {
+        "hero": [
+          {
+            "kind": "reach",
+            "f": "@pickaxe",
+            "target": [
+              -12.0,
+              0.9,
+              -18.0
+            ]
+          }
+        ]
+      },
+      "props": [
+        {
+          "id": "pickaxe",
+          "item": "iron_pickaxe",
+          "heldBy": "hero"
+        }
+      ],
       "compose": {
         "see": [
-          { "id": "pl1", "min": 0.15, "f": ["@trick", "end"] },
-          { "id": "dad", "min": 0.15, "f": ["@trick", "end"] }
-        ],
-        "open": true
+          {
+            "id": "hero",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "22": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [2.2, 2.45, -6.4], "aim": [0.4, 2.0, 2.8], "fov2": 62, "end": "@high", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.10, "start": "@high", "end": "end", "aim": [0.4, 2.0, 2.8], "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -1.5,
+              3.4,
+              -24.5
+            ],
+            "aim": [
+              -6.8,
+              1.1,
+              -16.8
+            ],
+            "fov": 76,
+            "fov2": 76,
+            "lift": 0.6,
+            "end": 16,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 16,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "pl1": { "at": [-0.5, 2.0, 2.5], "facing": 180, "look": "dad" },
-        "pl2": { "at": [1.5, 2.0, 2.5], "facing": 180, "look": "p1" },
-        "pl3": { "at": [-2.5, 2.0, 4.5], "facing": -155, "look": "cam" },
-        "pl4": { "at": [3.5, 2.0, 4.5], "facing": 155, "look": "cam" },
-        "dad": { "at": [-0.5, 0.0, 1.3], "facing": 0, "look": "pl1" },
-        "p1": { "at": [1.5, 0.0, 1.3], "facing": 0, "look": "pl2" }
+        "pdad": {
+          "at": [
+            0.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 180
+        },
+        "r1": {
+          "at": [
+            3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": 25
+        },
+        "r2": {
+          "at": [
+            0.0,
+            3.0,
+            -13.0
+          ],
+          "facing": 0
+        },
+        "r3": {
+          "at": [
+            -3.0,
+            3.0,
+            -15.0
+          ],
+          "facing": -25
+        },
+        "g1": {
+          "at": [
+            2.5,
+            0.0,
+            -11.8
+          ],
+          "facing": 180
+        },
+        "g2": {
+          "at": [
+            -1.8,
+            0.0,
+            -11.4
+          ],
+          "facing": 180
+        },
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -11.5,
+                0.0,
+                -16.8
+              ],
+              [
+                -4.5,
+                0.0,
+                -16.8
+              ]
+            ],
+            "start": 14,
+            "speed": 0.25
+          },
+          "facing": -90
+        }
       },
-      "props": [{ "id": "s1", "item": "iron_sword", "heldBy": "pl1" }, { "id": "s2", "item": "iron_sword", "heldBy": "pl2" }],
       "acts": {
-        "pl1": [{ "kind": "swing", "f": "@high", "len": 16 }],
-        "pl2": [{ "kind": "swing", "f": "@reach", "len": 16 }],
-        "dad": [{ "kind": "swordUp", "f": 4, "len": 60 }],
-        "p1": [{ "kind": "swordUp", "f": 4, "len": 60 }]
+        "hero": [
+          {
+            "kind": "crouchRun",
+            "f": 4,
+            "len": 30
+          }
+        ]
       },
-      "raw": { "armor": { "pl1": "diamond", "pl2": "diamond", "pl3": "iron", "pl4": "iron" } },
+      "props": [
+        {
+          "id": "pickaxe",
+          "item": "iron_pickaxe",
+          "heldBy": "hero"
+        }
+      ],
       "compose": {
         "see": [
-          { "id": "pl1", "min": 0.16, "f": [0, "end"] },
-          { "id": "pl2", "min": 0.16, "f": [0, "end"] }
-        ],
-        "open": true
+          {
+            "id": "hero",
+            "f": [
+              26,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "23": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-2.2, 2.25, -4.8], "aim": [0.2, 1.85, 2.2], "fov2": 60, "end": "@boots", "ease": "cubicOut" },
-          { "move": "crash", "amt": 0.12, "start": "@swords", "end": "end", "aim": [0.2, 1.85, 2.2], "fov2": 62, "ease": "expoOut" }
-        ],
-        "shake": [{ "f": "@swords", "amp": 0.14, "len": 8 }]
+          {
+            "move": "fly",
+            "pos2": [
+              -5.2,
+              2.8,
+              -24.8
+            ],
+            "aim": [
+              -3.6,
+              1.2,
+              -15.6
+            ],
+            "fov": 74,
+            "fov2": 72,
+            "lift": 0.2,
+            "end": 14,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 14,
+            "end": "end",
+            "ease": "linear"
+          }
+        ]
       },
       "figs": {
-        "pl1": { "at": [-0.5, 2.0, 2.5], "facing": 180, "look": "dad" },
-        "pl2": { "at": [1.5, 2.0, 2.5], "facing": 180, "look": "p1" },
-        "dad": { "at": [-0.5, 0.0, 1.3], "facing": 0, "look": "pl1" },
-        "p1": { "at": [1.5, 0.0, 1.3], "facing": 0, "look": "pl2" },
-        "p2": { "at": [0.5, 0.0, 1.0], "facing": 0, "look": "pl1" }
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -4.5,
+                0.0,
+                -16.8
+              ],
+              [
+                -3.0,
+                0.0,
+                -16.8
+              ]
+            ],
+            "start": 0,
+            "speed": 0.08
+          },
+          "facing": 0
+        },
+        "r1": {
+          "walk": {
+            "via": [
+              [
+                3.0,
+                3.0,
+                -15.0
+              ],
+              [
+                4.5,
+                0.0,
+                -15.0
+              ]
+            ],
+            "start": 56,
+            "speed": 0.65
+          },
+          "facing": 25
+        },
+        "r2": {
+          "walk": {
+            "via": [
+              [
+                0.0,
+                3.0,
+                -13.0
+              ],
+              [
+                0.0,
+                0.0,
+                -11.2
+              ]
+            ],
+            "start": 58,
+            "speed": 0.65
+          },
+          "facing": 0
+        },
+        "r3": {
+          "walk": {
+            "via": [
+              [
+                -3.0,
+                3.0,
+                -15.0
+              ],
+              [
+                -4.5,
+                0.0,
+                -15.0
+              ]
+            ],
+            "start": 55,
+            "speed": 0.65
+          },
+          "facing": -25
+        },
+        "pdad": {
+          "at": [
+            0.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 180
+        },
+        "g1": {
+          "at": [
+            2.5,
+            0.0,
+            -11.8
+          ],
+          "facing": 180
+        },
+        "g2": {
+          "at": [
+            -1.8,
+            0.0,
+            -11.4
+          ],
+          "facing": 180
+        }
       },
-      "props": [{ "id": "s1", "item": "iron_sword", "heldBy": "pl1" }, { "id": "s2", "item": "iron_sword", "heldBy": "pl2" }],
       "acts": {
-        "pl1": [{ "kind": "swing", "f": "@boots", "len": 16 }],
-        "dad": [{ "kind": "hurt", "f": "@swords", "len": 12 }, { "kind": "swordUp", "f": 2, "len": 60 }],
-        "p1": [{ "kind": "bounce", "f": "@jumped", "len": 30 }, { "kind": "swordUp", "f": 2, "len": 60 }],
-        "p2": [{ "kind": "hurt", "f": "@down.", "len": 12 }, { "kind": "swordUp", "f": 2, "len": 60 }]
+        "hero": [
+          {
+            "kind": "mine",
+            "f": "@One",
+            "target": [
+              -3.0,
+              0.5,
+              -15.0
+            ]
+          }
+        ]
       },
+      "props": [
+        {
+          "id": "pickaxe",
+          "item": "iron_pickaxe",
+          "heldBy": "hero"
+        }
+      ],
       "raw": {
-        "armor": { "pl1": "diamond", "pl2": "diamond" },
-        "items": [{ "item": "gold_nugget", "f": "@swords", "from": [-0.5, 1.0, 1.3], "land": [-0.3, 0.0, 1.0], "toss": 10, "arc": 0.4, "size": 0.9 }]
+        "mines": [
+          {
+            "block": [
+              -3,
+              0,
+              -15
+            ],
+            "f": "@One",
+            "len": 30,
+            "by": "hero",
+            "swings": 3,
+            "break": true,
+            "breakTex": "block/cobblestone"
+          }
+        ]
       },
       "compose": {
         "see": [
-          { "id": "dad", "min": 0.18, "f": [0, "end"] },
-          { "id": "pl1", "min": 0.16, "f": [0, "end"] }
-        ],
-        "open": true
+          {
+            "id": "hero",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "24": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-0.4, 1.65, -2.2], "aim": [-1.85, 1.35, 2.4], "fov2": 58, "end": 16, "ease": "cubicOut" },
-          { "move": "push", "amt": 0.06, "start": "@stay", "end": "end", "aim": [-1.85, 1.48, 2.4], "fov2": 60, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -6.8,
+              3.8,
+              -2.5
+            ],
+            "aim": [
+              -1.0,
+              1.1,
+              -13.0
+            ],
+            "fov": 68,
+            "fov2": 70,
+            "lift": 0.5,
+            "end": 16,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 16,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "dad": { "at": [-1.35, 0.0, 1.65], "facing": 45, "look": "kid" },
-        "kid": { "at": [-2.5, 0.0, 2.8], "facing": -135, "look": "dad" }
+        "r1": {
+          "at": [
+            4.5,
+            0.0,
+            -15.0
+          ],
+          "facing": 90
+        },
+        "r2": {
+          "at": [
+            0.0,
+            0.0,
+            -11.2
+          ],
+          "facing": 90
+        },
+        "r3": {
+          "at": [
+            -4.5,
+            0.0,
+            -15.0
+          ],
+          "facing": 90
+        },
+        "pdad": {
+          "at": [
+            -2.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 170
+        },
+        "g1": {
+          "at": [
+            2.8,
+            0.0,
+            -12.2
+          ],
+          "facing": 175
+        },
+        "g2": {
+          "at": [
+            0.5,
+            0.0,
+            -17.0
+          ],
+          "facing": 0
+        },
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -3.0,
+                0.0,
+                -16.8
+              ],
+              [
+                -9.0,
+                0.0,
+                -5.0
+              ]
+            ],
+            "start": 0,
+            "speed": 0.35
+          },
+          "facing": -20
+        }
       },
       "acts": {
-        "dad": [{ "kind": "headShake", "f": "@yelled", "len": 22 }],
-        "kid": [{ "kind": "headDrop", "f": "@stay", "len": 18 }]
+        "r1": [
+          {
+            "kind": "fallBack",
+            "f": 4,
+            "len": 16
+          }
+        ],
+        "r2": [
+          {
+            "kind": "fallBack",
+            "f": 5,
+            "len": 16
+          }
+        ],
+        "r3": [
+          {
+            "kind": "fallBack",
+            "f": 4,
+            "len": 16
+          }
+        ],
+        "pdad": [
+          {
+            "kind": "swordUp",
+            "f": 8,
+            "len": 25
+          }
+        ]
+      },
+      "raw": {
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          }
+        }
       },
       "compose": {
         "see": [
-          { "id": "dad", "min": 0.18, "f": ["@dad", "end"] },
-          { "id": "kid", "min": 0.18, "f": ["@stay", "end"] }
-        ],
-        "open": false
+          {
+            "id": "r2",
+            "f": [
+              24,
+              "end"
+            ]
+          },
+          {
+            "id": "pdad",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "25": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-0.4, 1.75, -3.4], "aim": [-1.6, 1.45, 2.6], "fov2": 58, "end": 12, "ease": "cubicOut" },
-          { "move": "fly", "pos2": [0.2, 2.15, -4.4], "aim": [-0.6, 1.95, 2.5], "fov2": 66, "start": "@Two", "end": "@blocks", "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -4.2,
+              3.8,
+              0.2
+            ],
+            "aim": [
+              -11.8,
+              1.15,
+              -6.2
+            ],
+            "fov": 74,
+            "fov2": 78,
+            "lift": 0.4,
+            "end": 12,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 12,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [-2.5, 0.0, 2.8], "facing": -115, "look": [-0.5, 0.85, 1.92] },
-        "pl1": { "at": [-0.5, 2.0, 2.5], "facing": 180, "look": "cam" },
-        "pl2": { "at": [1.5, 2.0, 2.5], "facing": 170, "look": "cam" }
+        "r3": {
+          "walk": {
+            "via": [
+              [
+                -4.5,
+                0.0,
+                -15.0
+              ],
+              [
+                -6.5,
+                0.0,
+                -10.5
+              ],
+              [
+                -12.0,
+                0.0,
+                -7.0
+              ],
+              [
+                -20.0,
+                0.0,
+                -7.0
+              ]
+            ],
+            "start": 0,
+            "speed": 0.55
+          },
+          "facing": 90
+        },
+        "r1": {
+          "walk": {
+            "via": [
+              [
+                4.5,
+                0.0,
+                -15.0
+              ],
+              [
+                -12.0,
+                0.0,
+                -7.0
+              ],
+              [
+                -22.0,
+                0.0,
+                -7.0
+              ]
+            ],
+            "start": 0,
+            "speed": 0.72
+          },
+          "facing": 90
+        },
+        "r2": {
+          "walk": {
+            "via": [
+              [
+                0.0,
+                0.0,
+                -11.2
+              ],
+              [
+                0.0,
+                0.0,
+                -9.2
+              ],
+              [
+                -12.0,
+                0.0,
+                -7.0
+              ],
+              [
+                -24.0,
+                0.0,
+                -7.0
+              ]
+            ],
+            "start": 0,
+            "speed": 0.72
+          },
+          "facing": 90
+        },
+        "pdad": {
+          "at": [
+            -2.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 90
+        },
+        "hero": {
+          "at": [
+            -9.0,
+            0.0,
+            -5.0
+          ],
+          "facing": 90
+        }
       },
-      "acts": {
-        "kid": [{ "kind": "idea", "f": "@Wait.", "len": 22 }]
+      "raw": {
+        "armor": {
+          "r1": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r2": {
+            "tier": "gold",
+            "pieces": [
+              "boots",
+              "chest"
+            ]
+          },
+          "r3": {
+            "tier": "gold",
+            "pieces": [
+              "boots"
+            ]
+          }
+        }
       },
-      "raw": { "tags": ["lead:kid"], "armor": { "pl1": "diamond", "pl2": "diamond" } },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.18, "f": [0, "@Two"] },
-          { "name": "cobble-base", "at": [-0.5, 0.85, 1.92], "f": ["@blocks+6", "end"] }
-        ],
-        "open": true
+          {
+            "id": "r3",
+            "f": [
+              24,
+              52
+            ]
+          }
+        ]
       }
     },
     "26": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-2.6, 2.15, 2.4], "aim": [-4.85, 1.08, 4.75], "fov2": 58, "lift": 3.8, "end": 10, "ease": "cubicOut" },
-          { "move": "push", "amt": 0.06, "start": "@pickaxe", "end": "end", "aim": [-4.85, 1.08, 4.75], "fov2": 54, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -13.0,
+              3.6,
+              -9.2
+            ],
+            "aim": [
+              -8.0,
+              0.85,
+              -3.5
+            ],
+            "fov": 78,
+            "fov2": 76,
+            "lift": 0.2,
+            "end": 12,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.05,
+            "start": 12,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "walk": { "via": [[-4.45, 0.0, 5.55], [-4.65, 0.0, 5.10]], "start": 2, "speed": 0.08 }, "facing": 160, "look": [-5.25, 1.18, 4.5] }
+        "hero": {
+          "walk": {
+            "via": [
+              [
+                -9.0,
+                0.0,
+                -5.0
+              ],
+              [
+                -6.6,
+                0.0,
+                -1.0
+              ]
+            ],
+            "start": 14,
+            "speed": 0.22
+          },
+          "facing": 0
+        },
+        "r3": {
+          "walk": {
+            "via": [
+              [
+                -20.0,
+                0.0,
+                -7.0
+              ],
+              [
+                -28.0,
+                0.0,
+                -7.0
+              ]
+            ],
+            "start": 0,
+            "speed": 0.35
+          },
+          "facing": 90
+        },
+        "pdad": {
+          "at": [
+            -2.0,
+            0.0,
+            -10.8
+          ],
+          "facing": 0
+        }
       },
-      "acts": {
-        "kid": [{ "kind": "reach", "f": "@pickaxe", "len": 22, "target": [-5.25, 1.18, 4.5] }]
+      "raw": {
+        "items": [
+          {
+            "item": "item/golden_chestplate",
+            "f0": 4,
+            "f1": 60,
+            "from": [
+              -10.5,
+              1.2,
+              -5.5
+            ],
+            "to": [
+              -7.8,
+              0.35,
+              -1.4
+            ],
+            "arc": 0.9
+          }
+        ]
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.20, "f": ["@pickaxe-4", "end"] },
-          { "name": "anvil-pick", "at": [-5.25, 1.18, 4.5], "f": ["@pickaxe", "end"] }
-        ],
-        "open": false
+          {
+            "id": "hero",
+            "f": [
+              24,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "27": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [-2.8, 4.4, 2.4], "aim": [-4.2, 1.0, 2.8], "fov2": 62, "end": 8, "ease": "cubicOut" },
-          { "move": "fly", "pos2": [-0.1, 2.10, -4.6], "aim": [-0.6, 1.60, 2.4], "fov2": 62, "start": 8, "end": 24, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -5.0,
+              2.6,
+              -8.8
+            ],
+            "aim": [
+              -7.2,
+              1.15,
+              0.0
+            ],
+            "fov": 58,
+            "fov2": 62,
+            "lift": 0.4,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.1,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "walk": { "via": [[-4.65, 0.0, 5.10], [-4.50, 0.0, 3.45], [-3.40, 0.0, 3.25], [-2.35, 0.0, 2.45], [-1.05, 0.0, 1.45]], "start": 0, "speed": 0.25 }, "facing": 165, "look": [-0.5, 0.85, 1.92] },
-        "dad": { "at": [0.4, 0.0, 1.2], "facing": 35, "look": "pl1" },
-        "p1": { "at": [1.6, 0.0, 1.2], "facing": 5, "look": "pl2" },
-        "pl1": { "at": [-0.5, 2.0, 2.5], "facing": 180, "look": "dad" },
-        "pl2": { "at": [1.5, 2.0, 2.5], "facing": 180, "look": "p1" }
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 90
+        },
+        "pdad": {
+          "facing": -90,
+          "walk": {
+            "via": [
+              [
+                -2.0,
+                0.0,
+                -10.8
+              ],
+              [
+                -8.2,
+                0.0,
+                -1.0
+              ]
+            ],
+            "start": 0,
+            "speed": 0.489
+          }
+        },
+        "pmum": {
+          "at": [
+            -8.6,
+            0.0,
+            1.8
+          ],
+          "facing": -125
+        },
+        "g1": {
+          "facing": 20,
+          "walk": {
+            "via": [
+              [
+                2.8,
+                0.0,
+                -12.2
+              ],
+              [
+                -5.2,
+                0.0,
+                1.4
+              ]
+            ],
+            "start": 0,
+            "speed": 0.627
+          }
+        },
+        "g2": {
+          "facing": 5,
+          "walk": {
+            "via": [
+              [
+                0.5,
+                0.0,
+                -17.0
+              ],
+              [
+                -7.2,
+                0.0,
+                2.0
+              ]
+            ],
+            "start": 0,
+            "speed": 0.808
+          }
+        }
       },
-      "props": [{ "id": "kp", "item": "iron_pickaxe", "heldBy": "kid" }],
-      "acts": {
-        "kid": [{ "kind": "crouchRun", "f": 4, "len": 46, "crouch": 0.7 }],
-        "dad": [{ "kind": "swordUp", "f": 2, "len": 56 }],
-        "p1": [{ "kind": "swordUp", "f": 2, "len": 56 }]
-      },
-      "raw": { "tags": ["lead:kid"], "armor": { "pl1": "diamond", "pl2": "diamond" } },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.16, "f": ["@golden", "end"] },
-          { "id": "dad", "min": 0.16, "f": ["@golden", "end"] }
-        ],
-        "open": false
+          {
+            "id": "hero"
+          },
+          {
+            "id": "pdad",
+            "f": [
+              32,
+              "end"
+            ]
+          }
+        ]
       }
     },
     "28": {
-      "set": "village-sunset",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
-        "moves": [
-          { "move": "arc", "amt": -10.0, "push": 0.05, "end": "@swings.", "aim": [0.2, 1.60, 2.4], "fov2": 62, "ease": "inOut" },
-          { "move": "push", "amt": 0.08, "start": "@Out", "end": "end", "aim": [0.2, 1.60, 2.4], "fov2": 62, "ease": "expoOut" }
-        ],
-        "shake": [
-          { "f": "@swing.", "amp": 0.14, "len": 6 },
-          { "f": "@swings.", "amp": 0.14, "len": 6 },
-          { "f": "@floor.", "amp": 0.30, "len": 14 }
-        ]
+        "move": "orbit",
+        "deg": -10,
+        "fov": 62,
+        "fov2": 60
       },
       "figs": {
-        "kid": { "at": [-1.05, 0.0, 1.45], "facing": -49, "look": [-0.5, 0.85, 1.92] },
-        "pl1": { "walk": { "via": [[-0.5, 2.0, 2.5], [-0.5, 0.0, 1.35]], "start": "@floor.+1", "speed": 0.15, "arc": 0.2 } },
-        "pl2": { "walk": { "via": [[1.5, 2.0, 2.5], [1.5, 0.0, 1.35]], "start": "@floor.+1", "speed": 0.15, "arc": 0.2 } },
-        "pl3": { "walk": { "via": [[-2.5, 2.0, 4.5], [-2.5, 0.0, 3.3]], "start": "@floor.+1", "speed": 0.15, "arc": 0.2 } },
-        "pl4": { "walk": { "via": [[3.5, 2.0, 4.5], [3.5, 0.0, 3.3]], "start": "@floor.+1", "speed": 0.15, "arc": 0.2 } }
+        "pdad": {
+          "at": [
+            -8.2,
+            0.0,
+            -1.0
+          ],
+          "facing": -90
+        },
+        "g1": {
+          "at": [
+            -5.2,
+            0.0,
+            1.4
+          ],
+          "facing": 20
+        },
+        "g2": {
+          "at": [
+            -7.2,
+            0.0,
+            2.0
+          ],
+          "facing": 5
+        },
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 90
+        }
       },
-      "props": [{ "id": "kp", "item": "iron_pickaxe", "heldBy": "kid" }],
       "acts": {
-        "kid": [{ "kind": "mine", "f": "@swing.", "len": 34, "n": 3, "every": 24, "target": [-0.5, 0.85, 1.92] }],
-        "pl1": [{ "kind": "fallBack", "f": "@floor.", "len": 18, "dist": 0.2 }],
-        "pl2": [{ "kind": "fallBack", "f": "@floor.", "len": 18, "dist": 0.2 }]
-      },
-      "raw": {
-        "tags": ["airborne:pl1@floor.", "airborne:pl2@floor.", "airborne:pl3@floor.", "airborne:pl4@floor."],
-        "armor": { "pl1": "diamond", "pl2": "diamond", "pl3": "iron", "pl4": "iron" },
-        "mines": [
-          { "at": [-1, 0, 2], "hits": ["@swing.", "@swings."], "break": "@floor.", "sparks": true },
-          { "at": [-1, 1, 2], "break": "@floor." },
-          { "at": [1, 0, 2], "hits": ["@swings."], "break": "@floor.", "sparks": true },
-          { "at": [1, 1, 2], "break": "@floor." },
-          { "at": [-3, 0, 4], "break": "@floor." },
-          { "at": [-3, 1, 4], "break": "@floor." },
-          { "at": [3, 0, 4], "break": "@floor." },
-          { "at": [3, 1, 4], "break": "@floor." }
+        "pdad": [
+          {
+            "kind": "swordUp",
+            "f": "@rising",
+            "len": 25
+          }
+        ],
+        "g1": [
+          {
+            "kind": "swordUp",
+            "f": "@rising",
+            "len": 25
+          }
+        ],
+        "g2": [
+          {
+            "kind": "swordUp",
+            "f": "@rising",
+            "len": 25
+          }
         ]
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.16, "f": [0, "end"] },
-          { "name": "pillar-base", "at": [-0.5, 0.85, 1.92], "f": [0, "end"] }
-        ],
-        "open": true
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "g1"
+          },
+          {
+            "id": "hero"
+          }
+        ]
       }
     },
     "29": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [0.6, 2.55, -4.2], "aim": [0.25, 1.15, 2.8], "fov2": 58, "lift": 0.3, "end": "@ring", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.08, "start": "@ring", "end": "end", "aim": [0.25, 1.15, 2.8], "fov2": 58, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -6.6,
+              2.2,
+              -7.0
+            ],
+            "aim": [
+              -7.4,
+              1.15,
+              -1.0
+            ],
+            "fov": 60,
+            "fov2": 58,
+            "lift": 0.1,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.1,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [-0.45, 0.0, 1.55], "facing": 3, "look": "pl1" },
-        "pl1": { "at": [0.2, 0.0, 2.6], "facing": 175, "look": "dad" },
-        "pl2": { "at": [1.3, 0.0, 2.6], "facing": -175, "look": "p1" },
-        "dad": { "at": [-0.65, 0.0, 1.7], "facing": -18, "look": "pl1" },
-        "mum": { "at": [0.55, 0.0, 4.1], "facing": 145, "look": "pl1" },
-        "p1": { "at": [1.85, 0.0, 2.3], "facing": 61, "look": "pl2" },
-        "p2": { "at": [-1.15, 0.0, 3.8], "facing": -121, "look": "pl1" }
+        "pdad": {
+          "at": [
+            -8.2,
+            0.0,
+            -1.0
+          ],
+          "facing": -90
+        },
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 90
+        }
       },
       "acts": {
-        "pl1": [{ "kind": "panicJump", "f": "@dropped", "len": 20 }],
-        "pl2": [{ "kind": "panicJump", "f": "@dropped+2", "len": 20 }],
-        "dad": [{ "kind": "swordUp", "f": 2, "len": 64 }],
-        "mum": [{ "kind": "swordUp", "f": 2, "len": 64 }],
-        "p1": [{ "kind": "swordUp", "f": 2, "len": 64 }],
-        "p2": [{ "kind": "swordUp", "f": 2, "len": 64 }]
+        "pdad": [
+          {
+            "kind": "reach",
+            "f": "@slid",
+            "target": [
+              -6.6,
+              1.1,
+              -1.0
+            ]
+          }
+        ]
       },
-      "raw": { "armor": { "pl1": "diamond", "pl2": "diamond" } },
+      "raw": {
+        "armor": {
+          "hero": [
+            {
+              "f": 0,
+              "tier": "none"
+            },
+            {
+              "f": "@slid",
+              "tier": "gold",
+              "pieces": [
+                "chest",
+                "helmet"
+              ]
+            }
+          ]
+        }
+      },
       "compose": {
         "see": [
-          { "id": "pl1", "min": 0.16, "f": [0, "end"] },
-          { "id": "dad", "min": 0.16, "f": ["@ring", "end"] }
-        ],
-        "count": { "min": 5, "f": [6, "end"] },
-        "open": true
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "hero"
+          }
+        ]
       }
     },
     "30": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [2.0, 2.25, -0.6], "aim": [0.2, 1.15, 8.8], "fov2": 56, "end": 24, "ease": "cubicOut" },
-          { "move": "push", "amt": 0.12, "start": "@bolted", "end": "end", "aim": [0.2, 1.18, 10.2], "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -6.2,
+              2.4,
+              -7.8
+            ],
+            "aim": [
+              -7.0,
+              1.2,
+              0.0
+            ],
+            "fov": 58,
+            "fov2": 60,
+            "lift": 0.1,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.1,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "pl1": { "walk": { "via": [[-0.3, 0.0, 3.4], [-0.4, 0.0, 12.2]], "start": "@dropped", "speed": 0.22 } },
-        "pl2": { "walk": { "via": [[1.2, 0.0, 3.6], [1.1, 0.0, 12.5]], "start": "@dropped", "speed": 0.22 } },
-        "dad": { "at": [-1.6, 0.0, 2.0], "facing": -18, "look": "pl1" },
-        "kid": { "at": [-0.9, 0.0, 1.8], "facing": -10, "look": "pl1" }
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 90
+        },
+        "pdad": {
+          "at": [
+            -8.2,
+            0.0,
+            -1.0
+          ],
+          "facing": -90
+        },
+        "g1": {
+          "at": [
+            -5.2,
+            0.0,
+            1.4
+          ],
+          "facing": 20
+        },
+        "g2": {
+          "at": [
+            -7.2,
+            0.0,
+            2.0
+          ],
+          "facing": 5
+        }
+      },
+      "acts": {
+        "g1": [
+          {
+            "kind": "nod",
+            "f": "@dropped",
+            "len": 16
+          }
+        ],
+        "g2": [
+          {
+            "kind": "nod",
+            "f": "@dropped",
+            "len": 16
+          }
+        ]
       },
       "raw": {
-        "tags": ["exit:pl1@out", "exit:pl2@out"],
-        "armor": { "pl1": "diamond", "pl2": "diamond" },
-        "items": [
-          { "item": "gold_ingot", "f": "@dropped", "from": [-0.3, 0.9, 3.4], "land": [-0.3, 0.0, 4.4], "toss": 10, "arc": 0.35, "size": 1.0 },
-          { "item": "gold_ingot", "f": "@dropped+3", "from": [1.2, 0.9, 3.6], "land": [1.1, 0.0, 4.6], "toss": 10, "arc": 0.35, "size": 1.0 }
-        ]
+        "armor": {
+          "hero": {
+            "tier": "gold",
+            "pieces": [
+              "chest",
+              "helmet"
+            ]
+          }
+        }
       },
       "compose": {
         "see": [
-          { "id": "pl1", "min": 0.15, "f": [0, "@gate."] }
-        ],
-        "open": true
+          {
+            "id": "hero"
+          },
+          {
+            "id": "g1"
+          }
+        ]
       }
     },
     "31": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [1.8, 1.62, -2.0], "aim": [-0.10, 1.15, 2.6], "fov2": 56, "lift": 0.4, "end": "@settled+4", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.06, "start": "@settled+4", "end": "end", "aim": [-0.10, 1.15, 2.6], "fov2": 56, "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -6.6,
+              2.1,
+              -6.6
+            ],
+            "aim": [
+              -7.2,
+              1.15,
+              -1.0
+            ],
+            "fov": 60,
+            "fov2": 56,
+            "lift": 0.1,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.1,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [0.2, 0.0, 2.3], "facing": 90, "look": "dad" },
-        "dad": { "at": [-0.85, 0.0, 2.3], "facing": -90, "look": "kid" },
-        "mum": { "at": [-0.55, 0.0, 3.3], "facing": -143, "look": "kid" },
-        "p1": { "at": [0.65, 0.0, 3.2], "facing": 125, "look": "kid" }
+        "pdad": {
+          "at": [
+            -7.8,
+            0.0,
+            -1.0
+          ],
+          "facing": -90
+        },
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 90
+        }
       },
-      "props": [{ "id": "kp", "item": "iron_pickaxe", "heldBy": "kid" }],
+      "acts": {
+        "pdad": [
+          {
+            "kind": "reach",
+            "f": "@wrapped",
+            "target": [
+              -6.6,
+              1.1,
+              -1.0
+            ]
+          }
+        ],
+        "hero": [
+          {
+            "kind": "reach",
+            "f": "@wrapped",
+            "target": [
+              -7.8,
+              1.1,
+              -1.0
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "armor": {
+          "hero": {
+            "tier": "gold",
+            "pieces": [
+              "chest",
+              "helmet"
+            ]
+          }
+        }
+      },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.20, "f": ["@settled+8", "end"] },
-          { "id": "dad", "min": 0.20, "f": ["@settled+8", "end"] }
-        ],
-        "open": false
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "hero"
+          }
+        ]
       }
     },
     "32": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
-        "moves": [
-          { "move": "push", "amt": 0.08, "end": "@stared", "aim": [0.05, 1.15, 2.3], "fov2": 56, "ease": "cubicOut" },
-          { "move": "orbit", "amt": 6.0, "start": "@stared", "end": "end", "aim": [0.05, 1.15, 2.3], "fov2": 54, "ease": "inOut" }
-        ]
+        "move": "orbit",
+        "deg": 12,
+        "fov": 56,
+        "fov2": 58
       },
       "figs": {
-        "kid": { "at": [0.2, 0.0, 2.3], "facing": "cam", "look": "cam" },
-        "dad": { "at": [-0.85, 0.0, 2.3], "facing": -90, "look": "kid" },
-        "mum": { "at": [-0.55, 0.0, 3.3], "facing": -143, "look": "kid" },
-        "p1": { "at": [0.65, 0.0, 3.2], "facing": 125, "look": "kid" }
+        "pmum": {
+          "facing": 160,
+          "walk": {
+            "via": [
+              [
+                -8.6,
+                0.0,
+                1.8
+              ],
+              [
+                -6.0,
+                0.0,
+                0.4
+              ]
+            ],
+            "start": 0,
+            "speed": 0.221
+          }
+        },
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 90
+        },
+        "pdad": {
+          "at": [
+            -7.8,
+            0.0,
+            -1.0
+          ],
+          "facing": -90
+        }
       },
-      "props": [{ "id": "kp", "item": "iron_pickaxe", "heldBy": "kid" }],
       "acts": {
-        "kid": [{ "kind": "lookCam", "f": "@straight", "len": 18, "target": "cam" }]
+        "pmum": [
+          {
+            "kind": "reach",
+            "f": "@pulled",
+            "target": [
+              -6.6,
+              1.1,
+              -1.0
+            ]
+          }
+        ]
+      },
+      "raw": {
+        "armor": {
+          "hero": {
+            "tier": "gold",
+            "pieces": [
+              "chest",
+              "helmet"
+            ]
+          }
+        }
       },
       "compose": {
-        "see": [{ "id": "kid", "min": 0.22, "f": [0, "end"] }],
-        "open": true
+        "see": [
+          {
+            "id": "pmum"
+          },
+          {
+            "id": "hero"
+          },
+          {
+            "id": "pdad"
+          }
+        ]
       }
     },
     "33": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [1.45, 1.48, -1.2], "aim": [-0.25, 1.18, 2.3], "fov2": 50, "end": "@side.-12", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.06, "start": "@side.-12", "end": "end", "aim": [-0.25, 1.18, 2.3], "ease": "inOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -5.8,
+              2.2,
+              -7.2
+            ],
+            "aim": [
+              -6.8,
+              1.15,
+              -0.5
+            ],
+            "fov": 58,
+            "fov2": 60,
+            "lift": 0.1,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.1,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "dad": { "at": [-0.85, 0.0, 2.3], "facing": -90, "look": "kid" },
-        "kid": { "at": [0.35, 0.0, 2.3], "facing": 90, "look": "dad" }
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 180
+        },
+        "pdad": {
+          "at": [
+            -7.8,
+            0.0,
+            -1.0
+          ],
+          "facing": -145
+        },
+        "pmum": {
+          "at": [
+            -6.0,
+            0.0,
+            0.4
+          ],
+          "facing": 170
+        }
       },
       "acts": {
-        "dad": [{ "kind": "nod", "f": "@side.", "len": 14 }]
+        "hero": [
+          {
+            "kind": "thumbsUp",
+            "f": "@wear",
+            "len": 25
+          }
+        ]
+      },
+      "raw": {
+        "armor": {
+          "hero": {
+            "tier": "gold",
+            "pieces": [
+              "chest",
+              "helmet"
+            ]
+          }
+        }
       },
       "compose": {
-        "see": [{ "id": "dad", "min": 0.24, "f": [0, "end"] }],
-        "open": true
+        "see": [
+          {
+            "id": "hero"
+          },
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "pmum"
+          }
+        ]
       }
     },
     "34": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
+      "set": "nether-town-after",
       "cam": {
         "from": "prev",
         "moves": [
-          { "move": "fly", "pos2": [1.35, 1.48, -1.4], "aim": [-0.3, 1.18, 2.3], "fov2": 50, "end": "@left", "ease": "inOut" },
-          { "move": "push", "amt": 0.08, "start": "@left", "end": "end", "aim": [-0.3, 1.18, 2.3], "ease": "cubicOut" }
+          {
+            "move": "fly",
+            "pos2": [
+              -5.2,
+              2.6,
+              -9.0
+            ],
+            "aim": [
+              -6.8,
+              1.2,
+              -0.4
+            ],
+            "fov": 60,
+            "fov2": 64,
+            "lift": 0.4,
+            "end": 22,
+            "ease": "inOut"
+          },
+          {
+            "move": "push",
+            "amt": 0.1,
+            "start": 22,
+            "end": "end",
+            "ease": "linear"
+          }
         ]
       },
       "figs": {
-        "kid": { "at": [0.15, 0.0, 2.3], "facing": 90, "look": "dad" },
-        "dad": { "at": [-0.85, 0.0, 2.3], "facing": -90, "look": "kid" }
+        "hero": {
+          "at": [
+            -6.6,
+            0.0,
+            -1.0
+          ],
+          "facing": 180
+        },
+        "pdad": {
+          "at": [
+            -7.8,
+            0.0,
+            -1.0
+          ],
+          "facing": -145
+        },
+        "pmum": {
+          "at": [
+            -6.0,
+            0.0,
+            0.4
+          ],
+          "facing": 170
+        }
       },
       "acts": {
-        "dad": [{ "kind": "reach", "side": "l", "f": "@left", "len": 40, "target": [0.15, 1.1, 2.3] }],
-        "kid": [{ "kind": "reach", "side": "r", "f": "@toward", "len": 36, "target": [-0.45, 1.1, 2.3] }]
-      },
-      "compose": {
-        "see": [
-          { "id": "dad", "min": 0.22, "f": [0, "end"] },
-          { "id": "kid", "min": 0.22, "f": [0, "end"] }
+        "hero": [
+          {
+            "kind": "wave",
+            "f": 4,
+            "len": 30
+          }
         ],
-        "open": true
-      }
-    },
-    "35": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
-      "cam": {
-        "from": "prev",
-        "moves": [
-          { "move": "push", "amt": 0.08, "end": "@touched.", "aim": [-0.35, 1.18, 2.3], "fov2": 50, "ease": "cubicOut" },
-          { "move": "fly", "pos2": [1.4, 1.75, -2.2], "aim": [0.05, 1.15, 2.4], "fov2": 56, "start": "@Nobody", "end": "end", "ease": "inOut" }
+        "pdad": [
+          {
+            "kind": "wave",
+            "f": 6,
+            "len": 28
+          }
         ]
-      },
-      "figs": {
-        "kid": { "at": [0.05, 0.0, 2.3], "facing": 90, "look": "dad" },
-        "dad": { "at": [-0.75, 0.0, 2.3], "facing": -90, "look": "kid" },
-        "mum": { "at": [-0.35, 0.0, 3.3], "facing": -158, "look": "kid" },
-        "p1": { "at": [0.65, 0.0, 3.5], "facing": 153, "look": "kid" }
-      },
-      "acts": {
-        "dad": [{ "kind": "reach", "side": "l", "f": 0, "len": 32, "target": [0.05, 1.1, 2.3] }],
-        "kid": [{ "kind": "reach", "side": "r", "f": 0, "len": 32, "target": [-0.35, 1.1, 2.3] }],
-        "mum": [{ "kind": "nod", "f": "@Nobody", "len": 24 }],
-        "p1": [{ "kind": "nod", "f": "@raised", "len": 20 }]
-      },
-      "compose": {
-        "see": [
-          { "id": "dad", "min": 0.20, "f": [0, "end"] },
-          { "id": "kid", "min": 0.20, "f": [0, "end"] }
-        ],
-        "open": true
-      }
-    },
-    "36": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
-      "cam": {
-        "from": "prev",
-        "moves": [
-          { "move": "fly", "pos2": [3.1, 1.85, 1.6], "aim": [0.25, 1.15, 2.3], "fov2": 60, "end": "@pulled", "ease": "inOut" },
-          { "move": "fly", "pos2": [-1.2, 1.85, 7.6], "aim": [0.25, 1.15, 2.3], "fov2": 64, "start": "@pulled", "end": "end", "ease": "inOut" }
-        ]
-      },
-      "figs": {
-        "mum": { "walk": { "via": [[0.85, 0.0, 3.05], [0.55, 0.0, 2.55]], "start": 4, "speed": 0.05 }, "facing": 145, "look": "kid" },
-        "kid": { "at": [-0.05, 0.0, 2.0], "facing": -45, "look": "mum" },
-        "dad": { "at": [-0.95, 0.0, 2.35], "facing": -110, "look": "kid" }
-      },
-      "acts": {
-        "mum": [{ "kind": "reach", "side": "l", "f": "@pulled", "len": 32, "target": [-0.05, 1.05, 2.0] }],
-        "kid": [{ "kind": "lift", "f": "@hug.", "len": 22 }]
-      },
-      "compose": {
-        "see": [
-          { "id": "mum", "min": 0.20, "f": [0, "end"] },
-          { "id": "kid", "min": 0.20, "f": [0, "end"] }
-        ],
-        "open": true
-      }
-    },
-    "37": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
-      "cam": {
-        "from": "prev",
-        "moves": [
-          { "move": "fly", "pos2": [15.4, 1.95, -11.4], "aim": [10.4, 1.15, -9.8], "fov2": 58, "lift": 2.4, "end": "@only", "ease": "cubicOut" },
-          { "move": "push", "amt": 0.08, "start": "@only", "end": "end", "aim": [10.4, 1.15, -9.8], "fov2": 56, "ease": "inOut" }
-        ]
-      },
-      "figs": {
-        "kid": { "at": [11.35, 0.0, -9.6], "facing": 90, "look": "dad" },
-        "dad": { "at": [8.35, 0.0, -9.6], "facing": -90, "look": "kid" },
-        "mum": { "at": [8.3, 0.0, -10.5], "facing": -74, "look": "kid" }
-      },
-      "acts": {
-        "dad": [{ "kind": "reach", "side": "l", "f": "@two", "len": 26, "target": [9.8, 1.15, -9.6] }],
-        "kid": [{ "kind": "reach", "side": "r", "f": "@two", "len": 26, "target": [9.6, 1.15, -9.6] }]
-      },
-      "raw": { "tags": ["lead:kid"] },
-      "compose": {
-        "see": [
-          { "id": "dad", "min": 0.16, "f": ["@only", "end"] },
-          { "id": "kid", "min": 0.18, "f": ["@only", "end"] }
-        ],
-        "open": false
-      }
-    },
-    "38": {
-      "set": "village-sunset-flat",
-      "hide": ["p3", "p4"],
-      "cam": {
-        "from": "prev",
-        "moves": [
-          { "move": "push", "amt": 0.06, "end": "@subscribe.", "aim": [10.4, 1.15, -9.8], "fov2": 56, "ease": "cubicOut" },
-          { "move": "crash", "amt": 0.08, "start": "@snowball", "end": "end", "aim": [10.4, 1.15, -9.8], "fov2": 54, "ease": "expoOut" }
-        ],
-        "shake": [{ "f": "@dad.", "amp": 0.16, "len": 8 }]
-      },
-      "figs": {
-        "kid": { "at": [11.35, 0.0, -9.6], "facing": 125, "look": "cam" },
-        "dad": { "at": [8.35, 0.0, -9.6], "facing": -90, "look": "kid" },
-        "mum": { "at": [8.3, 0.0, -10.5], "facing": -74, "look": "kid" }
-      },
-      "acts": {
-        "kid": [
-          { "kind": "thumbsUp", "f": 4, "len": 28 },
-          { "kind": "punch", "f": "@snowball", "len": 8, "target": [8.35, 1.2, -9.6] },
-          { "kind": "panicJump", "f": "@dad.", "len": 16 }
-        ],
-        "dad": [{ "kind": "swordUp", "f": "@dad.", "len": 24 }]
       },
       "raw": {
-        "items": [
-          { "item": "snowball", "f": "@snowball", "from": [11.0, 1.2, -9.6], "land": [8.45, 1.2, -9.6], "toss": 12, "arc": 0.35, "until": "@dad.", "size": 0.9 }
-        ]
+        "armor": {
+          "hero": {
+            "tier": "gold",
+            "pieces": [
+              "chest",
+              "helmet"
+            ]
+          }
+        }
       },
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.18, "f": [0, "end"] },
-          { "id": "dad", "min": 0.16, "f": [0, "end"] }
-        ],
-        "open": true
+          {
+            "id": "hero"
+          },
+          {
+            "id": "pdad"
+          },
+          {
+            "id": "pmum"
+          }
+        ]
       }
+    }
+  },
+  "cast": {
+    "baby": {
+      "skin": "wide/itt_red",
+      "h": 0.9
+    },
+    "hero": {
+      "skin": "wide/itt_red",
+      "h": 1.62
+    },
+    "pmum": {
+      "mob": "piglin",
+      "h": 1.95
+    },
+    "pdad": {
+      "mob": "piglin_brute",
+      "h": 1.95
+    },
+    "p1": {
+      "mob": "piglin",
+      "h": 1.95
+    },
+    "p2": {
+      "mob": "piglin",
+      "h": 1.95
+    },
+    "p3": {
+      "mob": "piglin_brute",
+      "h": 1.95
+    },
+    "merc": {
+      "mob": "piglin",
+      "h": 1.95
+    },
+    "g1": {
+      "mob": "piglin_brute",
+      "h": 1.95
+    },
+    "g2": {
+      "mob": "piglin",
+      "h": 1.95
+    },
+    "r1": {
+      "skin": "wide/steve",
+      "h": 1.8
+    },
+    "r2": {
+      "skin": "wide/server_hero",
+      "h": 1.8
+    },
+    "r3": {
+      "skin": "wide/felint",
+      "h": 1.8
     }
   }
 }

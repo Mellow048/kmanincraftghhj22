@@ -31,7 +31,7 @@ KEYS = ([f"block/destroy_stage_{i}" for i in range(10)] + ["block/water_still", 
            "entity/chest/normal"]
         # wave A (mc-joaquin): armor layers, item frame + sword, lever, beacon + beam, bubbles, glint, haste effect
         + [f"entity/equipment/{k}/{t}" for k in ("humanoid", "humanoid_leggings")
-           for t in ("leather", "leather_overlay", "iron", "diamond", "netherite")]
+           for t in ("leather", "leather_overlay", "iron", "gold", "diamond", "netherite")]
         + ["block/item_frame", "item/iron_sword", "block/lever", "block/beacon", "block/glass", "block/iron_block",
            "entity/beacon/beacon_beam", "particle/bubble", "particle/bubble_pop_0", "particle/bubble_pop_1",
            "particle/bubble_pop_2", "particle/glint", "particle/effect_0", "particle/effect_3", "particle/effect_6"]

@@ -140,6 +140,8 @@ def _base_cam(sid, c, allow_prev=True):
             return list(p0), list(l0), c.get("fov", f0)
     if isinstance(src, dict):
         return list(src["pos"]), list(src["look"]), src.get("fov", 50)
+    if "pos" in c and "look" in c:
+        return list(c["pos"]), list(c["look"]), c.get("fov", 50)
     got = named_cam(src) or named_cam(sid)
     assert got, f"{sid}: camera {src!r} is not in anchors.json cameras (and the shot has no camera of its own)"
     p, l, f = got
@@ -585,6 +587,8 @@ def auto(sid, prefix=None):
     d = {"cam": ck}
     if s.get("cut"):
         d["cut"] = True
+    if s.get("revisit"):
+        d["revisit"] = True
     if c.get("shake"):                  # impact shakes: [{"f": "@BOOM", "amp": 0.3, "len": 12}]
         d["shake"] = [{"f": F(sid, x.get("f", 0)), "amp": x.get("amp", 0.3), "len": x.get("len", 12)} for x in c["shake"]]
     # Emit directional whip-pan blur whenever a camera move specifies "whip" (or "blur": true)

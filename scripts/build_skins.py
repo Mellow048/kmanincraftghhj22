@@ -163,6 +163,39 @@ class SkinCanvas:
         self.rect(53, 10, 3, 2, c_hair)
         self.rect(56, 8, 8, 6, c_hair)
 
+    def paint_classic_smile_head(self, skin_hex: str, hair_hex: str):
+        """Classic InThisTown flat brown hair + wide eyes + open smiley face (matches owner's classic shirt lead)."""
+        c_hair = rgba(hair_hex)
+        c_hair_hi = shade(hair_hex, 0.12)
+        c_hair_sh = shade(hair_hex, -0.15)
+        self.box_uv(0, 0, 8, 8, 8, skin_hex, texture=False)
+        # Clean flat top + back + sideburn cap
+        for yy in range(0, 8):
+            for xx in range(8, 16):
+                nv = self.noise_val(xx, yy) % 4
+                self.dot(xx, yy, c_hair_hi if nv == 0 else (c_hair_sh if nv == 3 else c_hair))
+        for yy in range(8, 16):
+            for xx in range(24, 32):
+                nv = self.noise_val(xx, yy) % 4
+                self.dot(xx, yy, c_hair_sh if nv == 0 else c_hair)
+        for sx in (0, 16):
+            for yy in range(8, 10):
+                for xx in range(sx, sx + 8):
+                    self.dot(xx, yy, c_hair)
+        self.rect(0, 10, 3, 5, c_hair)
+        self.rect(21, 10, 3, 5, c_hair)
+        # Front bangs (rows y=8..9)
+        self.rect(8, 8, 8, 2, c_hair)
+        self.dot(8, 10, c_hair_sh); self.dot(15, 10, c_hair_sh)
+        # Classic wide eyes on row y=11 (outer white, inner dark pupil)
+        c_white = (252, 252, 252, 255)
+        c_dark = (24, 20, 18, 255)
+        self.dot(9, 11, c_white); self.dot(10, 11, c_dark)
+        self.dot(13, 11, c_dark); self.dot(14, 11, c_white)
+        # Wide classic open smile (:D flat top row y=13, 2px center y=14)
+        self.rect(10, 13, 4, 1, c_dark)
+        self.rect(11, 14, 2, 1, c_dark)
+
     def paint_glasses(self, frame_hex: str = "#2a303b"):
         """Draw lightweight wire spectacles on outer hat layer without hiding brows or reading like goggles."""
         cf = rgba(frame_hex)
@@ -349,6 +382,15 @@ def build_all():
         shoes_hex="#eae4d3", hoodie_strings="#fff8d6", belt_hex="#2c2f7a",
     )
     specs.append(("mv_hero", s))
+
+    # 7. InThisTown Classic Red-Shirt Hero (owner's screenshot character with red shirt)
+    s = SkinCanvas(7)
+    s.paint_classic_smile_head("#efc79e", "#633517")
+    s.paint_outfit(
+        skin_hex="#efc79e", torso_hex="#d62424", arms_hex="#c92020", legs_hex="#2e54b8",
+        shoes_hex="#244294",
+    )
+    specs.append(("itt_red", s))
 
     for name, skin in specs:
         out_path = OUT_WIDE / f"{name}.png"
