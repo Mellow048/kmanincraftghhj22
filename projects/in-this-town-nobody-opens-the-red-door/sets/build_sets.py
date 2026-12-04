@@ -176,8 +176,8 @@ def build_porch_inside():
         "ba": "barrel",
         "ca": "water_cauldron[level=3]",
         "la": "lantern",
-        "cd0o": "crimson_door[facing=south,half=lower,hinge=left,open=true]",
-        "cd1o": "crimson_door[facing=south,half=upper,hinge=left,open=true]",
+        "cd0": "crimson_door[facing=south,half=lower,hinge=left,open=false]",
+        "cd1": "crimson_door[facing=south,half=upper,hinge=left,open=false]",
         "gl": "gold_block",
     }
     ops = []
@@ -190,10 +190,10 @@ def build_porch_inside():
     walls((-7, 0, -8), (7, 5, 8), "cr")
     fill((-7, 6, -8), (7, 6, 8), "dl")
 
-    # Sunlit open exit crimson doorway at (0, 0..1, -8) + warm sunlit floor strip
+    # Crimson exit door at (0, 0..1, -8) stored closed in base set so Doors.tsx can swing/slam it 0..1 cleanly
     fill((-1, 0, -8), (1, 2, -8), "dl")
-    blk((0, 0, -8), "cd0o")
-    blk((0, 1, -8), "cd1o")
+    blk((0, 0, -8), "cd0")
+    blk((0, 1, -8), "cd1")
     blk((0, 2, -8), "cr")
     blk((0, -1, -6), "gl"); blk((0, -1, -5), "gl")
 
@@ -256,12 +256,12 @@ def main():
         "cameras": {
             "hook-wide": {"pos": [2.2, 1.75, -11.4], "look": [-3.6, 1.25, -2.8], "fov": 56},
             "door-close": {"pos": [-2.2, 1.65, 0.5], "look": [0.6, 1.25, 6.8], "fov": 52},
-            "fence-low": {"pos": [0.0, 1.65, -5.8], "look": [0.2, 1.15, 1.6], "fov": 52},
+            "fence-low": {"pos": [0.0, 1.65, -6.2], "look": [0.2, 1.15, 1.8], "fov": 56},
             "barrel-two": {"pos": [-0.2, 1.65, -0.8], "look": [-1.1, 1.12, 5.6], "fov": 52},
             "bars-cu": {"pos": [0.5, 1.65, -2.0], "look": [1.1, 1.15, 6.2], "fov": 52},
             "lib-two": {"pos": [-1.2, 1.65, -3.8], "look": [0.9, 1.35, 1.0], "fov": 50},
             "lib-cu": {"pos": [0.0, 1.6, -2.5], "look": [1.5, 1.38, 1.4], "fov": 44},
-            "lib-whisper": {"pos": [-1.0, 1.6, -3.2], "look": [0.9, 1.35, 1.0], "fov": 48},
+            "lib-whisper": {"pos": [-1.0, 1.6, -3.8], "look": [0.85, 1.35, 1.0], "fov": 52},
             "rumor-a": {"pos": [1.8, 1.75, -6.5], "look": [-0.2, 1.25, 0.8], "fov": 52},
             "rumor-b": {"pos": [-2.8, 1.85, -8.2], "look": [0.3, 1.25, 2.0], "fov": 56},
             "walk-sneak": {"pos": [2.8, 2.1, -5.2], "look": [0.2, 1.25, 2.8], "fov": 50},

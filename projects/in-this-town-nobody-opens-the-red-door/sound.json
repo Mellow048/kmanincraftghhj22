@@ -1,26 +1,54 @@
 {
   "music": {
     "track": "assets/music/InThisTownMusic.aac",
-    "gain": -16,
+    "gain": -15,
     "sections": [
       { "from": "01", "mood": "town" },
       { "from": "09", "mood": "tense", "gain": -2 },
       { "from": "16", "mood": "none" },
-      { "from": "20", "mood": "hope", "gain": -2 }
+      { "from": "20", "mood": "hope", "gain": -1 }
     ]
   },
+  "beds": [
+    { "bed": "village", "from": "01", "to": "15", "gain": -26 },
+    { "bed": "cave", "from": "16", "to": "20", "gain": -22 },
+    { "bed": "night", "from": "21", "to": "23", "gain": -24 }
+  ],
   "sfx": [
-    { "cue": "01", "sfx": "whoosh", "trim": 2 },
-    { "cue": "04", "sfx": "pop", "trim": 0 },
-    { "cue": "06", "sfx": "blip", "trim": 0 },
-    { "cue": "12", "sfx": "step_wood", "repeat": 3, "every": 0.28, "trim": -1 },
-    { "cue": "13", "sfx": "bonk", "repeat": 2, "every": 0.25, "trim": 2 },
-    { "cue": "14", "sfx": "heartbeat", "trim": 2 },
-    { "cue": "15", "sfx": "creak", "trim": 1 },
-    { "cue": "16", "sfx": "boom", "trim": 0 },
-    { "cue": "18", "sfx": "crackle", "trim": 2 },
-    { "cue": "19", "sfx": "thud", "trim": 2 },
-    { "cue": "20", "sfx": "chime", "trim": 0 },
-    { "cue": "23", "sfx": "ding", "trim": 0 }
+    { "cue": "01", "sfx": "whoosh", "trim": 1 },
+    { "cue": "02", "word": "red", "sfx": "sting", "trim": -1 },
+    { "cue": "03", "word": "steps", "sfx": "step_wood", "repeat": 2, "every": 0.25, "trim": 3 },
+    { "cue": "04", "word": "golden", "sfx": "pop", "trim": 2 },
+    { "cue": "05", "word": "bars", "sfx": "clank", "trim": 0 },
+    { "cue": "06", "word": "froze", "sfx": "blip", "trim": 2 },
+    { "cue": "07", "word": "shook", "sfx": "swish", "trim": 1 },
+    { "cue": "08", "word": "whispered", "sfx": "gust", "trim": -3 },
+    { "cue": "09", "word": "monster", "sfx": "thud", "trim": 0 },
+    { "cue": "10", "word": "diamonds", "sfx": "sparkle", "trim": 1 },
+    { "cue": "11", "word": "noon", "sfx": "step_grass", "repeat": 4, "every": 0.26, "trim": 0 },
+    { "cue": "12", "word": "crept", "sfx": "step_wood", "repeat": 4, "every": 0.24, "trim": 1 },
+    { "cue": "13", "word": "Tap.", "sfx": "bonk", "trim": 4 },
+    { "cue": "13", "at": 0.96, "sfx": "bonk", "trim": 4 },
+    { "cue": "13", "word": "tapped", "sfx": "thud", "repeat": 2, "every": 0.26, "trim": 5 },
+    { "cue": "13", "word": "inside", "sfx": "hit", "trim": 3 },
+    { "cue": "14", "sfx": "heartbeat", "repeat": 3, "every": 0.55, "trim": 3 },
+    { "cue": "15", "word": "grabbed", "sfx": "clank", "trim": 4 },
+    { "cue": "15", "word": "pulled", "sfx": "creak", "trim": 4 },
+    { "cue": "15", "word": "open", "sfx": "whoosh_low", "trim": 3 },
+    { "cue": "16", "sfx": "boom", "trim": 3 },
+    { "cue": "16", "word": "sunlight", "sfx": "whoosh", "trim": 2 },
+    { "cue": "17", "word": "pale", "sfx": "riser", "dur": 1.3, "trim": 0 },
+    { "cue": "17", "word": "staring", "sfx": "sting", "trim": 2 },
+    { "cue": "18", "word": "arm", "sfx": "fire_whoosh", "trim": 3 },
+    { "cue": "18", "word": "smoking", "sfx": "crackle", "repeat": 2, "every": 0.35, "trim": 4 },
+    { "cue": "19", "word": "slammed", "sfx": "hit", "trim": 5 },
+    { "cue": "19", "word": "shut", "sfx": "thud", "trim": 5 },
+    { "cue": "20", "word": "brewing", "sfx": "chime", "trim": 2 },
+    { "cue": "20", "word": "lanterns", "sfx": "pop", "trim": 2 },
+    { "cue": "20", "word": "golden", "sfx": "sparkle", "trim": 3 },
+    { "cue": "21", "word": "never", "sfx": "whoosh", "trim": 0 },
+    { "cue": "22", "word": "cured", "sfx": "chime", "trim": 2 },
+    { "cue": "23", "word": "apples", "sfx": "pop", "repeat": 2, "every": 0.22, "trim": 2 },
+    { "cue": "23", "word": "too", "sfx": "ding", "trim": 2 }
   ]
 }

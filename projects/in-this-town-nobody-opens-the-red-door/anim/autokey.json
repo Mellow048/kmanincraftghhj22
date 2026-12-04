@@ -9,9 +9,15 @@
   "shots": {
     "01": {
       "set": "village-day",
-      "cam": { "from": "hook-wide", "move": "push", "amt": 0.05, "ease": "cubicOut" },
-      "figs": { "kid": { "at": [-1.3, 0.0, -4.4], "facing": 125, "look": "cam" } },
-      "acts": { "kid": [{ "kind": "point", "f": 6, "len": 28, "target": [-7.0, 1.0, -3.2] }] },
+      "cam": {
+        "from": "hook-wide",
+        "moves": [
+          { "move": "push", "amt": 0.06, "end": "@door", "aim": [-4.2, 1.15, -2.5], "ease": "inOut" },
+          { "move": "push", "amt": 0.06, "start": "@door", "end": "end", "aim": [-4.2, 1.15, -2.8], "fov2": 54, "ease": "cubicOut" }
+        ]
+      },
+      "figs": { "kid": { "at": [-1.2, 0.0, -4.4], "facing": 125, "look": "cam" } },
+      "acts": { "kid": [{ "kind": "point", "f": 4, "len": 30, "target": [-7.0, 1.0, -3.2] }] },
       "fit": false,
       "compose": {
         "see": [
@@ -23,25 +29,38 @@
     },
     "02": {
       "set": "village-day",
-      "cam": { "from": "door-close", "move": "push", "amt": 0.14, "ease": "expoOut" },
-      "figs": { "kid": { "at": [1.5, 0.0, 5.2], "facing": -145, "look": [0.5, 1.1, 7.6] } },
-      "acts": { "kid": [{ "kind": "point", "f": 5, "len": 30, "target": [0.5, 1.1, 7.6] }] },
-      "frame": ["kid"],
+      "cam": {
+        "from": "door-close",
+        "moves": [
+          { "move": "whip", "amt": -10.0, "end": 6, "dir": "h", "blur": 0.7, "aim": [0.6, 1.15, 6.6], "ease": "expoOut" },
+          { "move": "push", "amt": 0.16, "start": 6, "end": "end", "aim": [0.8, 1.1, 6.6], "fov2": 48, "ease": "cubicOut" }
+        ]
+      },
+      "figs": { "kid": { "at": [1.05, 0.0, 5.2], "facing": -145, "look": [0.5, 1.1, 7.6] } },
+      "acts": { "kid": [{ "kind": "point", "f": 6, "len": 34, "target": [0.5, 1.1, 7.6] }] },
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
-          { "name": "red-door", "at": [0.5, 1.1, 7.6], "f": [0, "end"] }
+          { "id": "kid", "min": 0.22, "f": [6, "end"] },
+          { "name": "red-door", "at": [0.5, 1.1, 7.6], "f": [6, "end"] }
         ],
         "open": true
       }
     },
     "03": {
       "set": "village-day",
-      "cam": { "from": "fence-low", "move": "push", "amt": 0.05, "ease": "inOut" },
+      "cam": {
+        "from": "fence-low",
+        "moves": [
+          { "move": "drop", "amt": 0.30, "end": "@past", "aim": [0.3, 1.1, 1.8], "ease": "inOut" },
+          { "move": "push", "amt": 0.08, "start": "@past", "end": "end", "aim": [0.4, 1.05, 1.8], "fov2": 52, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "kid": { "at": [0.3, 0.0, 0.7], "facing": 155, "look": "cam" },
         "farmer": { "at": [-1.0, 0.0, 1.2], "facing": 135, "look": "kid" }
       },
+      "acts": { "farmer": [{ "kind": "armsCrossed", "f": 4, "len": 50 }] },
       "fit": false,
       "compose": {
         "see": [
@@ -53,19 +72,26 @@
     },
     "04": {
       "set": "village-day",
-      "cam": { "from": "barrel-two", "move": "push", "amt": 0.05, "ease": "inOut" },
+      "cam": {
+        "from": "barrel-two",
+        "moves": [
+          { "move": "crane", "amt": -0.25, "push": 0.08, "end": "@golden", "aim": [-1.2, 1.12, 5.6], "ease": "inOut" },
+          { "move": "push", "amt": 0.14, "start": "@golden", "end": "end", "aim": [-1.35, 1.15, 6.2], "fov2": 46, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
-        "farmer": { "at": [-2.0, 0.0, 5.3], "facing": -45, "look": [-1.5, 1.2, 6.4] },
+        "farmer": { "at": [-1.95, 0.0, 5.5], "facing": -35, "look": [-1.5, 1.2, 6.4] },
         "kid": { "at": [-0.3, 0.0, 5.1], "facing": 55, "look": [-1.5, 1.2, 6.4] }
       },
       "acts": {
-        "farmer": [{ "kind": "place", "f": 6, "len": 24, "target": [-1.5, 1.2, 6.4] }]
+        "farmer": [{ "kind": "place", "f": "@leave", "len": 28, "target": [-1.5, 1.2, 6.4] }]
       },
+      "raw": { "tags": ["exit:farmer:@golden", "exit:kid:@golden"] },
       "fit": false,
       "compose": {
         "see": [
-          { "id": "farmer", "min": 0.24, "f": [0, "end"] },
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
+          { "id": "farmer", "min": 0.24, "f": [0, "@golden"] },
+          { "id": "kid", "min": 0.20, "f": [0, "@golden"] },
           { "name": "golden-apple", "at": [-1.5, 1.25, 6.4], "f": [0, "end"] }
         ],
         "open": true
@@ -73,11 +99,17 @@
     },
     "05": {
       "set": "village-day",
-      "cam": { "from": "bars-cu", "move": "push", "amt": 0.06, "ease": "inOut" },
+      "cam": {
+        "from": "bars-cu",
+        "moves": [
+          { "move": "tilt", "amt": 3.5, "end": "@window", "ease": "inOut" },
+          { "move": "push", "amt": 0.12, "start": "@window", "end": "end", "aim": [1.1, 1.25, 6.0], "fov2": 48, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "kid": { "at": [0.2, 0.0, 3.8], "facing": -35, "look": [2.4, 1.8, 6.6] }
       },
-      "acts": { "kid": [{ "kind": "lookUp", "f": 4, "len": 30 }] },
+      "acts": { "kid": [{ "kind": "lookUp", "f": 4, "len": 40 }] },
       "fit": false,
       "compose": {
         "see": [
@@ -89,24 +121,39 @@
     },
     "06": {
       "set": "village-day",
-      "cam": { "from": "lib-two", "move": "orbit", "amt": 6.0, "ease": "inOut" },
+      "cam": {
+        "from": "lib-two",
+        "moves": [
+          { "move": "orbit", "amt": 6.0, "end": "@why", "ease": "inOut" },
+          { "move": "push", "amt": 0.20, "start": "@why", "end": "end", "aim": [1.6, 1.4, 1.3], "fov2": 38, "ease": "expoOut" }
+        ]
+      },
       "figs": {
         "kid": { "at": "kid-lib", "facing": -55, "look": "lib" },
         "lib": { "at": "lib-spot", "facing": 125, "look": "kid" }
       },
-      "acts": { "kid": [{ "kind": "talk", "f": 3, "len": 28 }] },
-      "frame": ["kid", "lib"],
+      "acts": {
+        "kid": [{ "kind": "talk", "f": 2, "len": 28 }],
+        "lib": [{ "kind": "lookCam", "f": "@froze", "len": 24, "target": "cam" }]
+      },
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.25, "f": [0, "end"] },
-          { "id": "lib", "min": 0.25, "f": [0, "end"] }
+          { "id": "kid", "min": 0.22, "f": [0, "@why"] },
+          { "id": "lib", "min": 0.28, "f": [0, "end"] }
         ],
         "open": true
       }
     },
     "07": {
       "set": "village-day",
-      "cam": { "from": "lib-cu", "move": "push", "amt": 0.12, "ease": "inOut" },
+      "cam": {
+        "from": "lib-cu",
+        "moves": [
+          { "move": "tilt", "amt": 5.0, "end": "@sun", "aim": [1.8, 1.9, 1.4], "ease": "inOut" },
+          { "move": "push", "amt": 0.14, "start": "@sun", "end": "end", "aim": [1.8, 1.45, 1.4], "fov2": 36, "ease": "inOut" }
+        ]
+      },
       "figs": {
         "lib": { "at": "lib-spot", "facing": 150, "look": [1.8, 8.0, 1.5] },
         "kid": { "at": [-0.3, 0.0, 0.8], "facing": -65, "look": "lib" }
@@ -114,10 +161,10 @@
       "acts": {
         "lib": [
           { "kind": "lookUp", "f": 4, "len": 26 },
-          { "kind": "headShake", "f": "@shook", "len": 22, "n": 3, "amt": 32 }
+          { "kind": "headShake", "f": "@shook", "len": 24, "n": 3, "amt": 34 }
         ]
       },
-      "frame": ["lib"],
+      "fit": false,
       "compose": {
         "see": [{ "id": "lib", "min": 0.30, "f": [0, "end"] }],
         "open": true
@@ -125,16 +172,22 @@
     },
     "08": {
       "set": "village-day",
-      "cam": { "from": "lib-whisper", "move": "orbit", "amt": -5.0, "ease": "inOut" },
+      "cam": {
+        "from": "lib-whisper",
+        "moves": [
+          { "move": "arc", "amt": -5.0, "push": 0.10, "end": "@whispered", "aim": [0.85, 1.35, 1.0], "ease": "inOut" },
+          { "move": "orbit", "amt": 4.0, "start": "@whispered", "end": "end", "aim": [0.85, 1.35, 1.0], "fov2": 46, "ease": "inOut" }
+        ]
+      },
       "figs": {
         "lib": { "at": "lib-spot", "facing": 135, "look": "kid" },
         "kid": { "at": "kid-lib", "facing": 145, "look": "cam" }
       },
       "acts": {
-        "lib": [{ "kind": "talk", "f": 4, "len": 28 }],
+        "lib": [{ "kind": "talk", "f": 4, "len": 30 }],
         "kid": [{ "kind": "doubleTake", "f": "@daylight-6", "len": 12 }]
       },
-      "frame": ["kid", "lib"],
+      "fit": false,
       "compose": {
         "see": [
           { "id": "kid", "min": 0.25, "f": [0, "end"] },
@@ -145,48 +198,68 @@
     },
     "09": {
       "set": "village-day",
-      "cam": { "from": "rumor-a", "move": "push", "amt": 0.12, "ease": "inOut" },
+      "cam": {
+        "from": "rumor-a",
+        "moves": [
+          { "move": "truck", "amt": -0.9, "end": "@monster", "ease": "inOut" },
+          { "move": "push", "amt": 0.18, "start": "@monster", "end": "end", "aim": [0.0, 1.25, 0.5], "fov2": 44, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "kid": { "at": [0.4, 0.0, -0.6], "facing": 135, "look": "cam" },
         "farmer": { "at": [-1.25, 0.0, 1.0], "facing": 150, "look": "kid" },
         "lib": { "at": [1.8, 0.0, 1.4], "facing": 140, "look": "kid" }
       },
-      "frame": ["kid", "farmer"],
+      "acts": { "kid": [{ "kind": "talk", "f": 6, "len": 36 }] },
+      "fit": false,
       "compose": {
         "see": [
           { "id": "kid", "min": 0.20, "f": [0, "end"] },
-          { "id": "farmer", "min": 0.18, "f": [0, "end"] }
+          { "id": "farmer", "min": 0.16, "f": [0, "end"] }
         ],
         "open": true
       }
     },
     "10": {
       "set": "village-day",
-      "cam": { "from": "rumor-b", "move": "pan", "amt": 5.0, "ease": "inOut" },
+      "cam": {
+        "from": "rumor-b",
+        "moves": [
+          { "move": "whip", "amt": 8.0, "end": 6, "dir": "h", "blur": 0.65, "aim": [0.4, 1.25, 2.0], "ease": "expoOut" },
+          { "move": "push", "amt": 0.16, "start": 6, "end": "end", "aim": [0.5, 1.25, 2.0], "fov2": 48, "ease": "inOut" }
+        ]
+      },
       "figs": {
         "kid": { "at": [-0.3, 0.0, -0.5], "facing": -155, "look": "cam" },
-        "farmer": { "at": [1.6, 0.0, 1.2], "facing": -145, "look": "kid" }
+        "farmer": { "at": [1.5, 0.0, 1.2], "facing": -145, "look": "kid" }
       },
-      "acts": { "kid": [{ "kind": "shrug", "f": 5, "len": 26 }] },
-      "frame": ["kid", "farmer"],
+      "acts": { "kid": [{ "kind": "shrug", "f": 8, "len": 28 }] },
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.18, "f": [0, "end"] },
-          { "name": "crimson-house", "at": [0.0, 1.8, 7.6], "f": [0, "end"] }
+          { "id": "kid", "min": 0.20, "f": [6, "end"] },
+          { "id": "farmer", "min": 0.16, "f": [6, "end"] },
+          { "name": "crimson-house", "at": [0.0, 1.8, 7.6], "f": [6, "end"] }
         ],
         "open": true
       }
     },
     "11": {
       "set": "village-day",
-      "cam": { "from": "walk-sneak", "move": "pan", "amt": -5.0, "ease": "inOut" },
+      "cam": {
+        "from": "walk-sneak",
+        "moves": [
+          { "move": "crane", "amt": -0.45, "push": 0.20, "end": "@crowded", "aim": [0.2, 1.1, 2.2], "ease": "inOut" },
+          { "move": "push", "amt": 0.16, "start": "@crowded", "end": "end", "aim": [0.2, 1.15, 4.0], "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "kid": {
           "walk": { "via": [[0.2, 0.0, 0.4], [0.2, 0.0, 4.0]], "start": 0, "speed": 0.14 },
           "look": [0.5, 1.3, 7.6]
         }
       },
-      "frame": ["kid"],
+      "fit": false,
       "compose": {
         "see": [{ "id": "kid", "min": 0.18, "f": [0, "end"] }],
         "open": true
@@ -194,18 +267,24 @@
     },
     "12": {
       "set": "village-day",
-      "cam": { "from": "porch-sneak", "move": "push", "amt": 0.12, "ease": "inOut" },
+      "cam": {
+        "from": { "pos": [1.8, 1.58, 0.8], "look": [0.15, 1.15, 6.2], "fov": 54 },
+        "moves": [
+          { "move": "drop", "amt": 0.25, "end": "@onto", "aim": [0.2, 1.15, 6.6], "ease": "inOut" },
+          { "move": "push", "amt": 0.18, "start": "@onto", "end": "end", "aim": [0.25, 1.15, 7.2], "fov2": 46, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "kid": {
-          "walk": { "via": [[1.1, 0.0, 4.6], [1.3, 0.0, 6.2]], "start": 0, "speed": 0.10 },
-          "look": [0.5, 1.1, 7.5]
+          "walk": { "via": [[-0.25, 0.0, 4.7], [-0.15, 0.0, 7.22]], "start": 0, "speed": 0.10 },
+          "look": [0.5, 1.15, 7.9]
         }
       },
-      "frame": ["kid"],
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
-          { "name": "red-door", "at": [0.5, 1.1, 7.5], "f": [0, "end"] }
+          { "id": "kid", "min": 0.20, "f": [0, "end"] },
+          { "name": "red-door", "at": [0.5, 1.1, 7.6], "f": [0, "end"] }
         ],
         "open": true
       }
@@ -213,22 +292,33 @@
     "13": {
       "set": "village-day",
       "cam": {
-        "from": "porch-tap",
-        "move": "push",
-        "amt": 0.12,
-        "shake": [{ "f": "@tapped", "amp": 0.18, "len": 8 }]
-      },
-      "figs": { "kid": { "at": "kid-porch", "facing": 35, "look": [0.5, 1.1, 7.6] } },
-      "acts": {
-        "kid": [
-          { "kind": "knock", "f": 3, "len": 20, "target": [0.5, 1.2, 7.6] },
-          { "kind": "doubleTake", "f": "@tapped", "len": 12 }
+        "from": { "pos": [1.3, 1.5, 3.0], "look": [0.15, 1.18, 7.4], "fov": 50 },
+        "moves": [
+          { "move": "arc", "amt": 6.0, "push": 0.12, "end": "@Something", "aim": [0.2, 1.18, 7.5], "fov2": 44, "ease": "inOut" },
+          { "move": "crash", "amt": 0.10, "start": "@Something", "end": "@back", "aim": [0.22, 1.18, 7.5], "ease": "expoOut" },
+          { "move": "pull", "amt": 0.10, "start": "@back", "end": "end", "aim": [0.15, 1.22, 7.3], "ease": "cubicOut" }
+        ],
+        "shake": [
+          { "f": "@Tap.#1", "amp": 0.08, "len": 6 },
+          { "f": "@tapped", "amp": 0.22, "len": 12 }
         ]
       },
-      "frame": ["kid"],
+      "figs": { "kid": { "at": [-0.15, 0.0, 7.25], "facing": -35, "look": [0.5, 1.2, 8.0] } },
+      "acts": {
+        "kid": [
+          { "kind": "knock", "f": "@Tap.#1", "len": 32, "n": 2, "every": 26, "target": [0.48, 1.22, 8.0] },
+          { "kind": "doubleTake", "f": "@tapped", "len": 14 }
+        ]
+      },
+      "raw": {
+        "doors": [
+          { "at": [0, 0, 8], "hinge": "-x", "opens": "+z", "hits": ["@Tap.#1", "@Tap.#2", "@tapped", "@back"], "stages": [-1, -1, -1, -1] }
+        ]
+      },
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
+          { "id": "kid", "min": 0.25, "f": [0, "end"] },
           { "name": "red-door", "at": [0.5, 1.1, 7.6], "f": [0, "end"] }
         ],
         "open": true
@@ -236,31 +326,54 @@
     },
     "14": {
       "set": "village-day",
-      "cam": { "from": "porch-shake", "move": "handheld", "amt": 0.04 },
-      "figs": { "kid": { "at": "kid-porch", "facing": 145, "look": "cam" } },
-      "acts": { "kid": [{ "kind": "headGrab", "f": 5, "len": 24 }] },
-      "frame": ["kid"],
+      "cam": {
+        "from": { "pos": [-0.6, 1.25, 4.8], "look": [0.35, 1.18, 7.15], "fov": 44 },
+        "moves": [
+          { "move": "handheld", "amt": 0.05, "end": "@every" },
+          { "move": "push", "amt": 0.22, "start": "@every", "end": "end", "aim": [0.35, 1.4, 7.15], "fov2": 34, "ease": "expoOut" }
+        ]
+      },
+      "figs": { "kid": { "at": [0.35, 0.0, 7.15], "facing": 155, "look": "cam" } },
+      "acts": { "kid": [{ "kind": "headGrab", "f": 4, "len": 36 }] },
+      "raw": {
+        "doors": [{ "at": [0, 0, 8], "hinge": "-x", "opens": "+z" }]
+      },
+      "fit": false,
       "compose": {
-        "see": [{ "id": "kid", "min": 0.30, "f": [0, "end"] }],
+        "see": [{ "id": "kid", "min": 0.32, "f": [0, "end"] }],
         "open": true
       }
     },
     "15": {
       "set": "village-day",
-      "cam": { "from": "porch-open", "move": "push", "amt": 0.14, "ease": "cubicOut" },
-      "figs": { "kid": { "at": "kid-porch", "facing": 30, "look": [0.5, 1.1, 7.6] } },
-      "acts": { "kid": [{ "kind": "reach", "f": 6, "len": 26, "target": [0.5, 1.15, 7.6] }] },
-      "raw": {
-        "changes": [
-          { "at": [0, 0, 8], "to": "crimson_door[facing=north,half=lower,hinge=left,open=true]", "f0": "@pulled" },
-          { "at": [0, 1, 8], "to": "crimson_door[facing=north,half=upper,hinge=left,open=true]", "f0": "@pulled" }
+      "cam": {
+        "from": { "pos": [0.95, 1.45, 3.2], "look": [0.15, 1.15, 7.4], "fov": 50 },
+        "moves": [
+          { "move": "push", "amt": 0.16, "end": "@anyway", "aim": [-0.05, 1.12, 7.5], "fov2": 48, "ease": "expoOut" },
+          { "move": "arc", "amt": -3.0, "push": 0.10, "start": "@anyway", "end": "end", "aim": [-0.25, 1.15, 7.4], "fov2": 52, "ease": "cubicOut" }
         ]
       },
-      "frame": ["kid"],
+      "figs": {
+        "kid": {
+          "walk": { "via": [[-0.15, 0.0, 7.25], [-0.45, 0.0, 6.95]], "start": "@pulled-4", "speed": 0.08 },
+          "facing": -35,
+          "look": [0.48, 1.08, 8.0]
+        }
+      },
+      "acts": {
+        "kid": [{ "kind": "press", "f": "@grabbed", "len": 28, "target": [0.48, 1.05, 8.0] }]
+      },
+      "raw": {
+        "tags": ["backstep:kid"],
+        "doors": [
+          { "at": [0, 0, 8], "hinge": "-x", "opens": "+z", "hits": ["@iron"], "stages": [-1], "open": [[0, 0], ["@anyway", 0.06], ["end", 1.0]] }
+        ]
+      },
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
-          { "name": "red-door", "at": [0.5, 1.1, 7.6], "f": [0, "end"] }
+          { "id": "kid", "min": 0.20, "f": [0, "end"] },
+          { "name": "red-door-handle", "at": [0.5, 1.08, 7.6], "f": [0, "@open"] }
         ],
         "open": true
       }
@@ -268,64 +381,87 @@
     "16": {
       "set": "porch-inside",
       "cam": {
-        "from": "inside-reveal",
-        "move": "push",
-        "amt": 0.14,
-        "ease": "expoOut",
-        "shake": [{ "f": 2, "amp": 0.18, "len": 8 }]
+        "from": { "pos": [-2.8, 1.58, -5.0], "look": [-0.3, 1.15, 1.6], "fov": 56 },
+        "moves": [
+          { "move": "push", "amt": 0.14, "end": "@across", "aim": [-0.1, 1.15, 1.6], "ease": "cubicOut" },
+          { "move": "orbit", "amt": -6.0, "start": "@across", "end": "end", "aim": [0.0, 1.18, 1.8], "fov2": 50, "ease": "inOut" }
+        ],
+        "shake": [{ "f": 2, "amp": 0.16, "len": 8 }]
       },
       "figs": {
-        "kid": { "at": "kid-inside", "facing": -48, "look": "dad-zv" },
+        "kid": { "at": [-1.45, 0.0, 0.2], "facing": -48, "look": "dad-zv" },
         "dad-zv": { "at": "dad-zv", "facing": -145, "look": "kid" }
       },
-      "frame": ["kid", "dad-zv"],
+      "raw": {
+        "doors": [{ "at": [0, 0, -8], "hinge": "+x", "opens": "-z", "open": [[0, 1.0]] }],
+        "beams": [{ "from": [0.2, 1.85, -7.8], "to": [0.6, 0.0, 2.2], "width": 0.55, "spread": 1.35, "color": "#ffe59c", "opacity": 0.45, "keys": [[0, 0.4], [12, 1.0]] }]
+      },
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
-          { "id": "dad-zv", "min": 0.22, "f": [0, "end"] }
+          { "id": "kid", "min": 0.20, "f": [0, "end"] },
+          { "id": "dad-zv", "min": 0.20, "f": [0, "end"] }
         ],
         "open": true
       }
     },
     "17": {
       "set": "porch-inside",
-      "cam": { "from": "dad-stare", "move": "push", "amt": 0.14, "ease": "inOut" },
+      "cam": {
+        "from": { "pos": [-0.5, 1.38, -1.3], "look": [0.7, 1.15, 2.4], "fov": 46 },
+        "moves": [
+          { "move": "push", "amt": 0.18, "end": "@pale", "aim": [0.7, 1.35, 2.4], "ease": "inOut" },
+          { "move": "crane", "amt": 0.18, "push": 0.18, "start": "@pale", "end": "end", "aim": [0.7, 1.5, 2.4], "fov2": 36, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "dad-zv": { "at": "dad-zv", "facing": -148, "look": "cam" },
         "kid": { "at": [-1.9, 0.0, 0.3], "facing": -50, "look": "dad-zv" }
       },
-      "frame": ["dad-zv"],
+      "raw": {
+        "doors": [{ "at": [0, 0, -8], "hinge": "+x", "opens": "-z", "open": [[0, 1.0]] }],
+        "beams": [{ "from": [0.2, 1.85, -7.8], "to": [0.6, 0.0, 2.2], "width": 0.55, "spread": 1.35, "color": "#ffe59c", "opacity": 0.40 }],
+        "eyes": [{ "mob": "dad-zv", "open": "@staring", "tease": 10 }]
+      },
+      "fit": false,
       "compose": {
-        "see": [{ "id": "dad-zv", "min": 0.32, "f": [0, "end"] }],
+        "see": [{ "id": "dad-zv", "min": 0.30, "f": [0, "end"] }],
         "open": true
       }
     },
     "18": {
       "set": "porch-inside",
-      "cam": { "from": "dad-smoke", "move": "crash", "amt": 0.16, "ease": "expoOut" },
+      "cam": {
+        "from": { "pos": [-0.4, 1.48, -0.7], "look": [0.55, 1.32, 2.25], "fov": 46 },
+        "moves": [
+          { "move": "crash", "amt": 0.15, "end": "@started", "aim": [0.5, 1.25, 2.2], "ease": "expoOut" },
+          { "move": "push", "amt": 0.12, "start": "@started", "end": "end", "aim": [0.48, 1.28, 2.2], "fov2": 38, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
-        "dad-zv": { "at": "dad-zv", "facing": -150, "look": "cam" },
+        "dad-zv": { "at": "dad-zv", "facing": -148, "look": "cam" },
         "kid": { "at": [-1.9, 0.0, 0.8], "facing": -45, "look": "dad-zv" }
       },
       "acts": {
         "dad-zv": [
-          { "kind": "twitch", "f": 4, "len": 20 },
+          { "kind": "reach", "f": 4, "len": 34, "target": [0.2, 1.05, 1.7] },
           { "kind": "hurt", "f": "@smoking", "len": 16 }
         ],
-        "kid": [{ "kind": "panicJump", "f": "@smoking", "len": 18 }]
+        "kid": [{ "kind": "panicJump", "f": "@smoking", "len": 20 }]
       },
       "raw": {
-        "bursts": [
-          { "f": 4, "at": [0.35, 1.15, 2.1], "colors": ["#ffffff", "#ffd54f", "#ff7043"], "n": 14, "speed": 1.6 },
-          { "f": 14, "at": [0.35, 1.15, 2.1], "colors": ["#ffffff", "#ffb74d", "#ff7043"], "n": 18, "speed": 2.0 },
-          { "f": "@sunbeam", "at": [0.35, 1.15, 2.1], "colors": ["#ffffff", "#ffb74d", "#ff5722"], "n": 22, "speed": 2.4 }
+        "doors": [{ "at": [0, 0, -8], "hinge": "+x", "opens": "-z", "open": [[0, 1.0]] }],
+        "beams": [{ "from": [0.1, 1.85, -7.8], "to": [0.35, 0.75, 2.1], "width": 0.45, "spread": 0.9, "color": "#ffe28a", "opacity": 0.50 }],
+        "steams": [
+          { "kind": "steam", "path": [[0.35, 1.02, 2.05], [0.32, 2.35, 2.0]], "keys": [[0, 0.25], ["@arm", 0.9], ["@smoking", 1.0], ["end", 1.0]], "speed": 0.16, "rate": 2.2, "width": 0.28, "size": 0.55, "plume": 0.6, "drift": [0.01, 0.04, 0], "color": "#e8edf2", "opacity": 0.88 },
+          { "kind": "wisp", "path": [[0.32, 1.10, 2.0], [0.28, 2.7, 1.9]], "keys": [[0, 0.2], ["@smoking", 1.0], ["end", 1.0]], "speed": 0.10, "rate": 1.2, "width": 0.22, "size": 0.42, "color": "#ffffff", "opacity": 0.90 }
         ]
       },
-      "frame": ["dad-zv"],
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "dad-zv", "min": 0.32, "f": [0, "end"] },
-          { "name": "smoking-arm", "at": [0.35, 1.15, 2.1], "f": [0, "end"] }
+          { "id": "dad-zv", "min": 0.30, "f": [0, "end"] },
+          { "name": "smoking-arm", "at": [0.35, 1.12, 2.05], "f": [0, "end"] }
         ],
         "open": true
       }
@@ -333,31 +469,32 @@
     "19": {
       "set": "porch-inside",
       "cam": {
-        "from": "door-slam",
-        "move": "pull",
-        "amt": 0.10,
-        "ease": "expoOut",
-        "shake": [{ "f": "@slammed", "amp": 0.25, "len": 10 }]
+        "from": { "pos": [-1.6, 1.52, -1.6], "look": [0.7, 1.22, -7.0], "fov": 54 },
+        "moves": [
+          { "move": "whip", "amt": -6.0, "end": 6, "dir": "h", "blur": 0.7, "aim": [0.75, 1.22, -7.0], "ease": "expoOut" },
+          { "move": "push", "amt": 0.12, "start": 6, "end": "@shut", "aim": [0.75, 1.22, -7.1], "fov2": 48, "ease": "expoOut" },
+          { "move": "pull", "amt": 0.10, "start": "@shut", "end": "end", "aim": [0.75, 1.25, -7.0], "ease": "cubicOut" }
+        ],
+        "shake": [
+          { "f": "@slammed", "amp": 0.22, "len": 10 },
+          { "f": "@shut", "amp": 0.26, "len": 10 }
+        ]
       },
-      "figs": {
-        "kid": { "at": [-0.9, 0.0, -5.0], "facing": 150, "look": [0.5, 1.2, -7.5] }
-      },
+      "figs": { "kid": { "at": [1.15, 0.0, -6.55], "facing": -145, "look": [0.5, 1.2, -7.8] } },
       "acts": {
         "kid": [
-          { "kind": "press", "f": 3, "len": 16, "target": [0.5, 1.2, -7.5] },
-          { "kind": "wipeBrow", "f": 18, "len": 18 }
+          { "kind": "press", "f": "@slammed", "len": 24, "target": [0.5, 1.2, -7.8] },
+          { "kind": "wipeBrow", "f": "@shut", "len": 20 }
         ]
       },
       "raw": {
-        "changes": [
-          { "at": [0, 0, -8], "to": "crimson_door[facing=south,half=lower,hinge=left,open=false]", "f0": "@slammed" },
-          { "at": [0, 1, -8], "to": "crimson_door[facing=south,half=upper,hinge=left,open=false]", "f0": "@slammed" }
-        ]
+        "doors": [{ "at": [0, 0, -8], "hinge": "+x", "opens": "-z", "open": [[0, 1.0], ["@slammed", 0.85], ["@shut", 0.0]], "hits": ["@shut"], "stages": [-1] }],
+        "beams": [{ "from": [0.2, 1.85, -7.8], "to": [0.3, 0.5, -2.5], "width": 0.5, "spread": 1.1, "color": "#ffe59c", "opacity": 0.45, "keys": [[0, 1.0], ["@slammed", 0.7], ["@shut", 0.0]] }]
       },
-      "frame": ["kid"],
+      "fit": false,
       "compose": {
         "see": [
-          { "id": "kid", "min": 0.22, "f": [0, "end"] },
+          { "id": "kid", "min": 0.24, "f": [0, "end"] },
           { "name": "red-door-slam", "at": [0.5, 1.1, -7.5], "f": [0, "end"] }
         ],
         "open": true
@@ -365,33 +502,43 @@
     },
     "20": {
       "set": "porch-inside",
-      "cam": { "from": "inside-potion", "move": "push", "amt": 0.10, "ease": "cubicOut" },
-      "figs": {
-        "kid": { "at": [-1.2, 0.0, 3.0], "facing": -48, "look": [0.5, 1.38, 5.4] }
+      "cam": {
+        "from": { "pos": [-2.6, 1.72, -1.2], "look": [-0.55, 1.32, 4.8], "fov": 56 },
+        "moves": [
+          { "move": "push", "amt": 0.16, "end": "@warm", "aim": [-0.45, 1.38, 5.0], "fov2": 54, "ease": "cubicOut" },
+          { "move": "crane", "amt": 0.35, "push": 0.06, "start": "@warm", "end": "@chests", "aim": [1.5, 2.75, 5.2], "fov2": 50, "ease": "inOut" },
+          { "move": "drop", "amt": 0.25, "start": "@chests", "end": "end", "pos2": [0.8, 1.68, 1.8], "aim": [3.4, 1.28, 5.4], "fov2": 40, "ease": "cubicOut" }
+        ]
       },
-      "acts": {
-        "kid": [{ "kind": "point", "f": 4, "len": 28, "target": [0.5, 1.38, 5.4] }]
-      },
-      "frame": ["kid"],
+      "figs": { "kid": { "at": [-1.85, 0.0, 2.8], "facing": -45, "look": [0.5, 1.38, 5.4] } },
+      "acts": { "kid": [{ "kind": "point", "f": 4, "len": 28, "target": [0.5, 1.38, 5.4] }] },
+      "raw": { "tags": ["exit:kid:@brewing", "ignore:kid:@chests"] },
+      "fit": false,
       "compose": {
         "see": [
-          { "name": "brewing-stand", "at": [0.5, 1.38, 5.4], "f": [0, "end"] },
-          { "name": "golden-apples", "at": [2.85, 1.28, 5.35], "f": [0, "end"] },
-          { "id": "kid", "min": 0.20, "f": [0, "end"] }
+          { "name": "brewing-stand", "at": [0.5, 1.38, 5.4], "f": [0, "@warm"] },
+          { "name": "warm-lanterns", "at": [1.5, 2.75, 5.2], "f": ["@lanterns", "@chests"] },
+          { "name": "golden-apples", "at": [3.55, 1.28, 5.35], "f": ["@golden", "end"] }
         ],
         "open": true
       }
     },
     "21": {
       "set": "village-night",
-      "cam": { "from": "night-payoff", "move": "reveal", "amt": 0.12, "ease": "inOut" },
+      "cam": {
+        "from": "night-payoff",
+        "moves": [
+          { "move": "reveal", "amt": 0.14, "end": "@monster", "ease": "inOut" },
+          { "move": "push", "amt": 0.16, "start": "@monster", "end": "end", "aim": [0.2, 1.3, 4.5], "fov2": 46, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "kid": { "at": [-0.3, 0.0, 4.4], "facing": 155, "look": "dad" },
         "dad": { "at": [0.7, 0.0, 4.5], "facing": -155, "look": "kid" },
         "farmer": { "at": [-0.95, 0.0, 5.2], "facing": 125, "look": "dad" },
         "lib": { "at": [1.25, 0.0, 5.2], "facing": -125, "look": "dad" }
       },
-      "frame": ["kid", "dad"],
+      "fit": false,
       "compose": {
         "see": [
           { "id": "kid", "min": 0.20, "f": [0, "end"] },
@@ -402,16 +549,22 @@
     },
     "22": {
       "set": "village-night",
-      "cam": { "from": "night-hug", "move": "push", "amt": 0.12, "ease": "inOut" },
+      "cam": {
+        "from": { "pos": [-1.2, 1.65, -2.1], "look": [0.2, 1.25, 4.5], "fov": 52 },
+        "moves": [
+          { "move": "arc", "amt": 5.0, "push": 0.10, "end": "@cured", "aim": [0.2, 1.3, 4.5], "ease": "inOut" },
+          { "move": "push", "amt": 0.14, "start": "@cured", "end": "end", "aim": [0.2, 1.32, 4.5], "fov2": 46, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
         "kid": { "at": "kid-night", "facing": -145, "look": "dad" },
         "dad": { "at": "dad-night", "facing": 145, "look": "kid" }
       },
       "acts": {
         "kid": [{ "kind": "nod", "f": 5, "len": 16 }],
-        "dad": [{ "kind": "wave", "f": 8, "len": 24 }]
+        "dad": [{ "kind": "wave", "f": "@cured", "len": 26 }]
       },
-      "frame": ["kid", "dad"],
+      "fit": false,
       "compose": {
         "see": [
           { "id": "kid", "min": 0.22, "f": [0, "end"] },
@@ -422,20 +575,27 @@
     },
     "23": {
       "set": "village-night",
-      "cam": { "from": "payoff-wide", "move": "push", "amt": 0.10, "ease": "cubicOut" },
+      "cam": {
+        "from": { "pos": [0.6, 1.65, 0.8], "look": [-0.5, 1.18, 5.6], "fov": 52 },
+        "moves": [
+          { "move": "push", "amt": 0.16, "end": "@apples", "aim": [-0.8, 1.18, 5.8], "ease": "inOut" },
+          { "move": "crane", "amt": -0.22, "push": 0.18, "start": "@apples", "end": "end", "aim": [-1.45, 1.20, 6.45], "fov2": 36, "ease": "cubicOut" }
+        ]
+      },
       "figs": {
-        "kid": { "at": [-0.6, 0.0, 5.4], "facing": 55, "look": [-1.45, 1.18, 6.45] },
-        "dad": { "at": [0.5, 0.0, 5.5], "facing": 115, "look": "kid" }
+        "kid": { "at": [-0.45, 0.0, 5.3], "facing": 45, "look": [-1.45, 1.18, 6.45] },
+        "dad": { "at": [0.25, 0.0, 5.45], "facing": 115, "look": [-1.45, 1.18, 6.45] }
       },
       "acts": {
-        "kid": [{ "kind": "place", "f": 6, "len": 22, "target": [-1.45, 1.18, 6.45] }]
+        "kid": [{ "kind": "place", "f": "@leave", "len": 24, "target": [-1.45, 1.18, 6.45] }]
       },
-      "frame": ["kid", "dad"],
+      "raw": { "tags": ["exit:kid:@apples", "exit:dad:@apples"] },
+      "fit": false,
       "compose": {
         "see": [
           { "name": "two-apples", "at": [-1.45, 1.2, 6.45], "f": [0, "end"] },
-          { "id": "kid", "min": 0.20, "f": [0, "end"] },
-          { "id": "dad", "min": 0.20, "f": [0, "end"] }
+          { "id": "kid", "min": 0.20, "f": [0, "@apples"] },
+          { "id": "dad", "min": 0.20, "f": [0, "@apples"] }
         ],
         "open": true
       }

@@ -12,8 +12,8 @@
   "ba": "barrel",
   "ca": "water_cauldron[level=3]",
   "la": "lantern",
-  "cd0o": "crimson_door[facing=south,half=lower,hinge=left,open=true]",
-  "cd1o": "crimson_door[facing=south,half=upper,hinge=left,open=true]",
+  "cd0": "crimson_door[facing=south,half=lower,hinge=left,open=false]",
+  "cd1": "crimson_door[facing=south,half=upper,hinge=left,open=false]",
   "gl": "gold_block"
  },
  "ops": [
@@ -80,7 +80,7 @@
     0,
     -8
    ],
-   "block": "cd0o"
+   "block": "cd0"
   },
   {
    "op": "block",
@@ -89,7 +89,7 @@
     1,
     -8
    ],
-   "block": "cd1o"
+   "block": "cd1"
   },
   {
    "op": "block",

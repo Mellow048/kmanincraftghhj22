@@ -5,10 +5,10 @@
   "seconds": 53.5,
   "built_from": {
     "timing.json": "c3dc3a5f9d01427a1a0591025e868041db192600",
-    "sound.json": "ed974b4050eaff381029c27911b29d23bac0d282",
+    "sound.json": "c4bdabf86c34ae434067629720773ab38d51b73c",
     "narration.mp3": "f2a8441d31dd11947e025349fc289e712048dc01"
   },
-  "mix_sha1": "b77deca565727b21d1e746504c06f63fb9687df4",
+  "mix_sha1": "2fbef22945cc2d17f6df2c4a6b27825c00f7154c",
   "music_sections": [
     {
       "from": "01",
@@ -35,61 +35,65 @@
     "path": "assets/music/InThisTownMusic.aac",
     "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
   },
-  "beds": 0,
+  "beds": 3,
   "measured": {
-    "musicUnderVoiceDb": 18.1,
-    "secondsWithoutMusic": 9.5,
-    "bedsUnderVoiceDb": null,
-    "sfx": 15,
-    "sfxPerMinute": 16.8,
-    "sfxKinds": 12,
-    "longestGapSeconds": 13.3,
-    "longestGapAt": 10.3,
+    "musicUnderVoiceDb": 16.8,
+    "secondsWithoutMusic": 9.4,
+    "bedsUnderVoiceDb": 24.4,
+    "sfx": 47,
+    "sfxPerMinute": 52.7,
+    "sfxKinds": 22,
+    "longestGapSeconds": 3.5,
+    "longestGapAt": 46.0,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 18.5,
-    "voiceOverRestWorstDb": 9.6,
+    "voiceOverRestMedianDb": 13.8,
+    "voiceOverRestWorstDb": 4.3,
     "voiceOverRestWorst": [
       {
-        "db": 9.6,
-        "t": 31.0,
-        "cue": "14",
+        "db": 4.3,
+        "t": 37.7,
+        "cue": "17",
         "sounding": [
-          "creak"
+          "sting"
         ]
       },
       {
-        "db": 9.9,
-        "t": 25.0,
-        "cue": "12",
+        "db": 4.8,
+        "t": 32.6,
+        "cue": "15",
         "sounding": [
-          "bonk"
+          "boom",
+          "creak",
+          "whoosh_low"
         ]
       },
       {
-        "db": 11.0,
-        "t": 50.4,
-        "cue": "22",
-        "sounding": [
-          "ding"
-        ]
-      },
-      {
-        "db": 12.0,
-        "t": 4.1,
-        "cue": "03",
-        "sounding": []
-      },
-      {
-        "db": 12.9,
-        "t": 42.7,
+        "db": 5.6,
+        "t": 44.9,
         "cue": "20",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 5.7,
+        "t": 2.6,
+        "cue": "02",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 6.6,
+        "t": 49.7,
+        "cue": "22",
         "sounding": [
           "chime"
         ]
       },
       {
-        "db": 13.4,
-        "t": 51.1,
+        "db": 7.0,
+        "t": 52.6,
         "cue": "23",
         "sounding": [
           "ding"
@@ -98,7 +102,7 @@
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.5
+    "limiterMaxDb": 1.7
   },
   "failures": []
 }

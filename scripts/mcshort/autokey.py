@@ -57,7 +57,8 @@ EYE = 0.89          # eye height / figure height
 # (truck + = right); zoom/crash/punch = fraction the fov narrows (- widens); handheld = wobble in blocks; track = follow
 MOVES = {"hold": 0.0, "drift": 0.04, "push": 0.22, "pull": 0.22, "orbit": 14.0, "pan": 10.0, "rise": 1.0, "drop": 1.0,
          "track": 1.0, "truck": 1.5, "tilt": 12.0, "zoom": 0.25, "crash": 0.45, "crane": 1.5, "arc": 30.0,
-         "dolly_zoom": 0.6, "whip": 70.0, "reveal": 0.35, "handheld": 0.05, "punch": 0.3}
+         "dolly_zoom": 0.6, "whip": 70.0, "reveal": 0.35, "handheld": 0.05, "punch": 0.3,
+         "glide": 0.0, "retarget": 0.0}
 # moves drawn as sampled keys (a curve, or a fov that is not linear in the distance); the rest are one eased key
 SAMPLED = {"arc", "whip", "tilt", "dolly_zoom"}
 # short by default: these end `LEN` frames after their start unless the spec gives "end"
@@ -224,6 +225,10 @@ def _target(mv, amt, k, pos, look, fov, c):
         f2 = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) / (1 + a)))
     if "fov2" in c and mv not in ("zoom", "crash", "dolly_zoom"):
         f2 = fov + (c["fov2"] - fov) * k
+    if "pos2" in c:
+        p2 = lerp(p2, _pt(c["pos2"]), k)
+    if "aim" in c:
+        l2 = lerp(l2, _pt(c["aim"]), k)
     return p2, l2, round(f2, 2)
 
 
@@ -280,7 +285,11 @@ def _move(sid, c, pos, look, fov, keys, heights):
             pos, look, fov = _target(mv, amt, 1.0, pos, look, fov, sg)
             ks.append(cam(f1, pos, look, fov, ease))
     if end > ks[-1]["f"]:
-        ks.append(cam(end, pos, look, fov, "linear"))
+        # Extend subtle final motion instead of locking flat through tail/dissolve frames
+        d_tail = [a - b for a, b in zip(look, pos)]
+        last_mv = segs[-1].get("move", "drift") if segs else "drift"
+        pos_end = pos if last_mv == "hold" else [p + v * 0.03 for p, v in zip(pos, d_tail)]
+        ks.append(cam(end, pos_end, look, fov, "linear"))
     return ks
 
 
@@ -402,6 +411,59 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
     return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
 
 
+_FRAME_KEYS = {"f", "f0", "f1", "pop", "break", "bite", "start", "out"}
+_FRAME_LISTS = {"hits", "press", "front"}
+_KEYPAIR_LISTS = {"open", "keys", "dream", "veil", "storm", "flashback"}
+
+
+def _fval(sid, v):
+    if isinstance(v, str) and (v.startswith("@") or v in ("mid", "end") or v.startswith("end") or v.startswith("mid")):
+        return F(sid, v)
+    return v
+
+
+def _resolve_raw(sid, obj):
+    """Resolve @word / mid / end frame expressions inside direction `raw` blocks so JS gets clean integers."""
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if k == "tags" and isinstance(v, list):
+                resolved_tags = []
+                for tg in v:
+                    if isinstance(tg, str) and ":" in tg:
+                        name, _, rest = tg.partition(":")
+                        if "@" in rest and ":" not in rest:
+                            who, _, rng = rest.partition("@")
+                            if rng.startswith("@"):
+                                parts = rng.split("-", 1)
+                                a = _fval(sid, parts[0])
+                                b = _fval(sid, parts[1]) if len(parts) > 1 and not parts[0].endswith("-" + parts[1]) else (N(sid) + 12)
+                                resolved_tags.append(f"{name}:{who}@{a}-{b}")
+                                continue
+                        elif ":" in rest:
+                            who, _, rng = rest.partition(":")
+                            if "-" in rng and not rng.startswith("@") or (rng.count("-") == 1 and "@" in rng):
+                                a, b = rng.split("-", 1) if rng.count("-") == 1 else (rng, str(N(sid) + 12))
+                                resolved_tags.append(f"{name}:{who}@{_fval(sid, a)}-{_fval(sid, b)}")
+                            else:
+                                resolved_tags.append(f"{name}:{who}@{_fval(sid, rng)}-{N(sid) + 12}")
+                            continue
+                    resolved_tags.append(tg)
+                out[k] = resolved_tags
+            elif k in _FRAME_KEYS:
+                out[k] = _fval(sid, v)
+            elif k in _FRAME_LISTS and isinstance(v, list):
+                out[k] = [_fval(sid, x) for x in v]
+            elif k in _KEYPAIR_LISTS and isinstance(v, list):
+                out[k] = [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in v]
+            else:
+                out[k] = _resolve_raw(sid, v)
+        return out
+    if isinstance(obj, list):
+        return [_resolve_raw(sid, x) for x in obj]
+    return obj
+
+
 def _resolve_act(sid, a, keys, heights, ck):
     a = dict(a)
     f = F(sid, a.get("f", 0))
@@ -443,7 +505,7 @@ def auto(sid, prefix=None):
         props = [{"at": None, "facing": 0, **p} for p in props]
         env = cast_set(base, f"{prefix or SPEC.get('prefix', 'a')}{sid}", mobs=mobs, props=props)
     note = "no fit"
-    if s.get("fit", True):
+    if s.get("fit", True) and not s.get("pov"):
         # Include static set mobs referenced in `frame` or `compose.see`, plus `compose.see` point landmarks
         set_mobs = _set_mobs(base)
         fit_keys = dict(keys)
@@ -464,6 +526,21 @@ def auto(sid, prefix=None):
     d = {"cam": ck}
     if c.get("shake"):                  # impact shakes: [{"f": "@BOOM", "amp": 0.3, "len": 12}]
         d["shake"] = [{"f": F(sid, x.get("f", 0)), "amp": x.get("amp", 0.3), "len": x.get("len", 12)} for x in c["shake"]]
+    # Emit directional whip-pan blur whenever a camera move specifies "whip" (or "blur": true)
+    whips = []
+    cur_f = 0
+    for sg in (c.get("moves") or [c]):
+        f0 = max(F(sid, sg.get("start", 0)), cur_f)
+        mv = sg.get("move", "drift")
+        f1 = max(f0 + 1, F(sid, sg["end"], N(sid) - 1) if "end" in sg else (f0 + LEN[mv] if mv in LEN else N(sid) - 1))
+        if mv == "whip" or sg.get("blur"):
+            whips.append({"f": f0, "len": max(4, f1 - f0), "dir": sg.get("dir", "h"), "amt": sg.get("blur", 1.0) if not isinstance(sg.get("blur"), bool) else 1.0})
+        cur_f = f1
+    if whips:
+        d["whip"] = whips
+    if s.get("pov"):
+        pvs = s["pov"] if isinstance(s["pov"], list) else [s["pov"]]
+        d["pov"] = [_resolve_raw(sid, pv) for pv in pvs]
     if keys:
         d["mobs"] = keys
     acts = {fid: [_resolve_act(sid, a, keys, heights, ck) for a in lst] for fid, lst in (s.get("acts") or {}).items()}
@@ -475,7 +552,8 @@ def auto(sid, prefix=None):
             held[p["heldBy"]] = [{"f": 0, "item": p["id"]}]
     if held:
         d["held"] = held
-    d.update(s.get("raw") or {})
+    if s.get("raw"):
+        d.update(_resolve_raw(sid, s["raw"]))
     if s.get("compose"):
         d["compose"] = _compose(sid, s["compose"])
     d["autokey"] = note
