@@ -31,8 +31,8 @@ Every narration TTS you pick or audition **MUST match ALL FIVE traits**:
    **reject it immediately and pick a better candidate before generating the rest.**
 2. **Delivery speed & clarity:**
    - Natural spoken pace + tuned output via `scripts/narration.py build <film>` around **230–255 words per minute** (`tempo` roughly `1.30x–1.47x`, never muddy or slurred).
-   - Never compress dramatic reveals using frantic fast-forwarding (`> 265 wpm`); instead write crisp 4–10 word punchy sentences!
-   - Use short intentional breath gaps (`# clip <name> wait 0.25` to `0.45`) ONLY right before punchlines or plot twists — never leave dead-air gaps at the start (`0.0s`) or across idle street walks.
+   - **Ban 0.8s–1.0s Edge-TTS sentence delays:** Edge-TTS injects ~0.9s silence at every period. `narration.py build` enforces `--max-pause 0.43` (capping internal dead pauses to **~0.41–0.46s** between sentences) and `--gap 0.10` between clips. Never bypass `--max-pause` with `0`.
+   - Use short intentional breath gaps (`# clip <name> wait 0.25` to `0.45`) ONLY right before punchlines or plot twists — never leave dead-air gaps at the start (`0.0s`) or `0.8s+` gaps between ordinary lines.
 3. **Never write "AI trailer" lines:** No TTS on earth can save *"Little did he know, a shadow awaited."* Keep every line conversational, as if spoken out loud to a 9-year-old friend (`docs/NARRATION-RULES.md`).
 
 ---

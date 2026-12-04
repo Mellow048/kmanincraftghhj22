@@ -3,9 +3,10 @@
 This repository combines the **claude-shorts-skills Minecraft engine** (`src/minecraft/`, `src/director/`, `scripts/mcshort/`, `scripts/mccheck/`, `scripts/mcsound/`, `tools/mc_extract.py`) with our preserved channel characters, retention playbooks, Edge-TTS/PocketSphinx/`sound.py` automation, non-blooming 2D pixel `<Captions>`, and GitHub Actions cloud rendering.
 
 ## Required Reading Before Scripting or Directing
-1. **Retention & Camera Choreography**: [docs/retention/CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md) (constant-motion, word-locked Zack D Films style), [docs/retention/VIRAL-DIRECTION-MANUAL.md](docs/retention/VIRAL-DIRECTION-MANUAL.md), and [docs/retention/WHY-THE-3-HITS-BLEW-UP.md](docs/retention/WHY-THE-3-HITS-BLEW-UP.md)
-   - **0–3s Instant Hook**: No logo, no greeting, no slow crawl. Open directly on an unmistakable visual contradiction or crisis.
-   - **Constant-Motion Word Sync**: Camera never stops moving (`moves` + `aim`/`whip`/`pov`), arrives on/before every spoken `@word`, varies size/angle every beat, uses close `<= 0.75 m` physical contact + hinged `doors` + rising `steams`/`beams`, and pairs every beat with word-synced `sound.json` SFX (`>= 40/min`) + `beds`.
+1. **Engaging Minecraft Shorts — Retention & Camera Choreography**: [docs/retention/CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md) (Zack D continuous flight, narrator-as-baseline, `1 cut max`), [docs/retention/VIRAL-DIRECTION-MANUAL.md](docs/retention/VIRAL-DIRECTION-MANUAL.md), and [docs/retention/WHY-THE-3-HITS-BLEW-UP.md](docs/retention/WHY-THE-3-HITS-BLEW-UP.md)
+   - **0–4s Instant Hook**: Explain *why I'm here / who this town is / the impossible MC rule* inside the first 4 seconds. No logo, no greeting, no slow mystery stall.
+   - **Continuous Camera (`0–1 Cut Max`, Zero Teleports)**: Never jump-cut every line (`"continuous": true`, `"from": "prev"`, `"fly"` + `"world"` persistent cast -> `CAM_TELEPORT` / `EXCESS_CUTS` FAIL). Show literally what the narrator says (`children`, `mayor`, `props`) on or before `@word`.
+   - **Ban Broken Arms & Stiff Acting**: Never point/reach behind an actor's back (`BACKWARD_ARM` FAIL — turn `facing` to target!). Pair every action with full-body motion, close `<= 0.75 m` contact, real FX (`items`, `mines`, `doors`, `steams`, `beams`), `<= 0.43s` TTS pause cap (`narration.py`), and word-synced `sound.json` (`>= 40/min`) + `beds`.
    - **7-Beat Spine**: Hook -> Setup -> Objective -> Complication -> Escalation -> Twist (reframing a planted clue) -> Emotional Payoff + CTA/Loop.
 2. **Topic Bibles & Cast**:
    - Main characters: [topics/CHARACTERS.md](topics/CHARACTERS.md) (`assets/skins/wide/`)

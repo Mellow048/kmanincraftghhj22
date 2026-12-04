@@ -426,8 +426,8 @@ export const TapperScreen: React.FC<{ d: D }> = ({ d }) => {
     <>
       {w && (
         <svg width={0} height={0} style={{ position: "absolute" }}>
-          <filter id={`tapperWhip${w.dir}`} x="-5%" y="-5%" width="110%" height="110%">
-            <feGaussianBlur stdDeviation={w.dir === "h" ? `${w.px} 0` : `0 ${w.px}`} edgeMode="duplicate" />
+          <filter id={`tapperWhip${w.dir}`} x="0%" y="0%" width="100%" height="100%">
+            <feGaussianBlur stdDeviation={w.dir === "h" ? `${Math.min(24, w.px)} 0` : `0 ${Math.min(24, w.px)}`} edgeMode="duplicate" />
           </filter>
         </svg>
       )}

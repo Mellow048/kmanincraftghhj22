@@ -1,20 +1,23 @@
-# Constant-Motion Narration-Locked Camera (Zack D Style)
+# Engaging Minecraft Shorts — Camera Choreography & Retention Rules (Zack D Style)
 
-Core rule: **The camera never stops moving, never lags behind the narrator, and always fills frame above captions (`y 0.08..0.72`) with the exact noun or action spoken right now.**
+> Framework contract for **Engaging Minecraft Shorts**: **The narrator is the baseline. The camera flies smoothly in one continuous 3D take (`0–1 cut max`) to show the EXACT subject being spoken right now — never teleporting between unrelated cuts, never locking off, never bending human arms backward.**
 
-## 1. Lock Every Beat to Words (`~0.8–1.5 s` / 2–4 Words)
-- **Camera leads, never lags:** Start drifting or pushing toward the next subject slightly *before* the chunk finishes so you arrive **on or before** the key `@word`. Never reveal an object *after* the narrator says it.
-- **One subject, literal visuals:** Show what the words name (`red door`, `golden apple`, `smoking arm`, `brewing stand`), large and readable. Zero generic B-roll.
-- **Multi-beat takes (`moves` in `autokey.json`):** Inside one shot, chain 2–3 moves using `"moves"` + per-segment `"aim"` / `"pos2"` / `"fov2"` / `"move": "whip"` (adds directional blur) so angle, height, or target changes on every beat.
-- **Zero locked-off frames:** Even during holds/reactions, keep a subtle `push`, `orbit`, `arc`, `crane`, or `handheld` breath moving.
+## 1. The 4-Second "Why You're Here + Welcome" Hook (20k-Hit DNA)
+- **No mystery stalling:** In `0.0s–4.0s`, explain *who I am*, *who this town is*, and *the impossible vanilla Minecraft rule breaking our life* (e.g., *"In this town, nobody is allowed to touch me. Everyone else here is a Zombified Piglin."*).
+- **By `8–10s`:** Ground the family/origin (*mum, dad, found me as a baby*) so the viewer cares before the gags escalate.
+- **Narrator = Baseline:** Never mention *kids*, *mayor*, *table*, *snowball*, or *brewing stand* while the camera hides them behind a villager's back or shows an empty street. Put the named entity on screen **before or ON `@word`** via `"compose": {"see": [...]}`.
 
-## 2. Size Ladder, Angles & Continuity
-- **Vary every beat:** Never repeat the same shot size + angle + move 3 times in a row. Progress **Wide** (orient) -> **Medium** (interact) -> **Close / ECU** (payoff `@word`). End tight on the payoff, never on a distant wrap-up.
-- **Angle language:** High angle = actions/tabletops (`canted` or `crane` drop); Eye level = reactions/dialogue; Low floor-level = flashbacks/childhood perspective; **Over-the-shoulder** = watching hands work; **First-person `pov`** (`pov` + `attack`/`reach` arm) = whenever someone reaches, grabs, or spots something.
-- **Chain moves across cuts:** Push-in on face -> `whip` into POV or new room; grab door handle -> push *through* the opening doorway into the next shot.
+## 2. Continuous Camera Flight (ZERO Teleports, 1 Cut Max)
+- **BAN Point-A-to-Point-B teleports:** Do NOT cut at every 2-second line! Set `"continuous": true, "maxCuts": 1` in `autokey.json`.
+- **Chain every beat (`from: "prev"`):** Start Shot `k+1` at the exact `(pos, look, fov)` where Shot `k` ended. Use `"move": "fly"` (with `"pos2"`, `"aim"`, `"fov2"`, optional `"lift"` arc) so the audience physically *watches* the camera swoop over village roofs/fences from one beat to the next!
+- **Persistent `"world"` cast:** Put shared street/town actors & props in `autokey.json`'s `"world"` per set so nothing pops in/out of existence during continuous camera flights.
+- **1 Cut Max (`cut: true`):** Reserve cuts strictly for true time/sky jumps (e.g., Daytime -> Sunset climax). `gate.py` enforces `FAIL CAM_TELEPORT` and `FAIL EXCESS_CUTS` on continuous shorts.
+- **Zero locked-off frames:** Even during holds/reactions, chain `push`, `orbit`, `arc`, `crane`, `drop`, or `fly`. Compose subjects above the lower caption bar (`y 0.08..0.72`).
 
-## 3. Physical Contact, Real FX & Word-Synced SFX
-- **Close reach (`<= 0.75 m`):** Never trigger `knock`, `reach`, or `press` from `1.5–2 m` away (looks like waving at air). Step the character right up to the target face (`<= 0.75 m`) and cut tight or use `pov` on the contact.
-- **Hinged doors (`doors`):** Use `doors` specs for knocks (`hits` wobble) and opening/slamming (`open` keys) instead of static block pops.
-- **Real smoke (`steams` + `beams`):** Never use `bursts` (falling cubes) for smoke or burning — use rising `steams` (`big_smoke` wisps) inside `beams` light shafts.
-- **Sound (`sound.json`):** Lock SFX directly to `"word"` (`cue` + `word`) for every knock, handle grab, creak, smoke sizzle, slam, and chime (`>= 40 sfx/min`, no >2.5 s gaps, plus ambient `beds`). Keep `compose.see` + `mcq.py gate` at `0 FAIL` before cloud rendering.
+## 3. Natural Anatomy, Full-Body Acting & Real FX (Ban Stiff/Broken Poses)
+- **BAN backward pointing/reaching (`BACKWARD_ARM` FAIL):** Humans cannot rotate shoulders 180° behind their backs. Always turn `facing` toward the target before `point`, `reach`, `knock`, `press`, or `mine`. (`acts.ts` also clamps `aimReach` anatomically; `gate.py` FAILs any target behind facing.)
+- **BAN stiff "lift-arm-only" acting:** Pair every reach/tap with head aim (`look`), body reaction (`walk`, `panicJump`, `doubleTake`, `headShake`, `crouchRun`, `fallBack`, `swordUp`), close physical distance (`<= 0.75 m`), and live 3D props (`items` flight arcs, `mines` cracks + block breaks, `doors` hinges, rising `steams` + `beams` light shafts).
+
+## 4. Audio Pace & TTS Delay Ban (`<= 0.43s`)
+- **BAN 0.8s–1.0s Edge-TTS delays:** Run `scripts/narration.py build <slug> --require-alignment` (enforces `--max-pause 0.43` -> `~0.41–0.46s` max sentence pauses, `--gap 0.10` between clips). Reserve explicit `# clip ... wait 0.25..0.35` strictly for earned twist/punchline breaths.
+- **Word-locked `sound.json`:** Trigger dense SFX on spoken `"word"` cues (`>= 40/min`, no >2.5s dead gaps) + ambient `beds`, verified at `0` buried SFX in `sound.py` and `0 FAIL` in `mcq.py gate`.

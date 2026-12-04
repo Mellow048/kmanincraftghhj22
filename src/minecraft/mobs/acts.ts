@@ -219,9 +219,15 @@ const bodyMatrix = (at: THREE.Vector3, yawRad: number, b: Body) => {
 /** model-space arm euler [rx, ry, 0] + elbow that put the fingertip of an arm pivoting at `shoulderW` on world point
  *  `tgt` (torso frame `m`). Out of reach: the arm points straight at it. Too close: the elbow bends so the fingertip
  *  stops ON the point instead of going through. */
-const aimReach = (m: THREE.Matrix4, shoulderW: THREE.Vector3, tgt: THREE.Vector3): [number, number, number, number] => {
+const aimReach = (m: THREE.Matrix4, shoulderW: THREE.Vector3, tgt: THREE.Vector3, side?: "r" | "l"): [number, number, number, number] => {
   const inv = new THREE.Matrix4().extractRotation(m).invert();
   const d = tgt.clone().sub(shoulderW).applyMatrix4(inv);     // torso-local: forward +z, up +y, left +x
+  // Biomechanical clamp: humans never rotate arms 180 deg backward behind the shoulder or through the chest.
+  const horiz = Math.hypot(d.x, d.z);
+  const minFwd = Math.max(0.08, horiz * 0.18);
+  if (d.z < minFwd) d.z = minFwd;
+  if (side === "r" && d.x > d.z * 0.75) d.x = d.z * 0.75;
+  if (side === "l" && d.x < -d.z * 0.75) d.x = -d.z * 0.75;
   const D = d.length() * 16;
   const pitch = Math.atan2(Math.hypot(d.x, d.z), -d.y);       // 0 = hanging, pi/2 = level forward
   const yaw = Math.atan2(-d.x, d.z);                          // model ry: + turns the arm to the mob's RIGHT
@@ -1168,7 +1174,7 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
     const w = env(t, Wd + 4, (n - 1) * P + len, 10);
     if (w <= 0) continue;
     const tgt = new THREE.Vector3(...a.target);
-    const aim = aimReach(M, shoulderW(side), tgt);
+    const aim = aimReach(M, shoulderW(side), tgt, side);
     const sg = side === "r" ? 1 : -1;
     // wind-up: punch / place raise the arm up and back, elbow cocked; knock / press cock the forearm
     const wind: A4 = a.kind === "mine" ? [-1.6 * k, 0.25 * sg * k, 0, -1.1 * k]
@@ -1230,7 +1236,7 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
     if (zombie || a.kind === "pose" || t < -14 || t > len + 16) continue;
     if (a.kind === "tap" || a.kind === "reach" || a.kind === "point") {
       const tgt = a.target ? new THREE.Vector3(...a.target) : shoulderW(side).add(new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad));
-      const aim = aimReach(M, shoulderW(side), tgt);
+      const aim = aimReach(M, shoulderW(side), tgt, side);
       // anticipation: a small pull back (-12..-7), reach with overshoot (-7..0), contact recoil, hold, ease back
       const lead = a.kind === "tap" ? 7 : 9;
       const pull = t < -lead ? sm((t + lead + 5) / 5) * (1 - sm((t + lead) / 3)) : 0;

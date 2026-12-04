@@ -1,0 +1,144 @@
+{
+  "defaultSet": "village-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "village-day",
+    "02": "village-day",
+    "03": "village-day",
+    "04": "village-day",
+    "05": "village-day",
+    "06": "village-day",
+    "07": "village-day",
+    "08": "village-day",
+    "09": "village-day",
+    "10": "village-day",
+    "11": "village-day",
+    "12": "village-day",
+    "13": "village-day",
+    "14": "village-day",
+    "15": "village-day",
+    "16": "village-day",
+    "17": "village-day",
+    "18": "village-day",
+    "19": "village-sunset",
+    "20": "village-sunset",
+    "21": "village-sunset",
+    "22": "village-sunset",
+    "23": "village-sunset",
+    "24": "village-sunset",
+    "25": "village-sunset",
+    "26": "village-sunset",
+    "27": "village-sunset",
+    "28": "village-sunset",
+    "29": "village-sunset-flat",
+    "30": "village-sunset-flat",
+    "31": "village-sunset-flat",
+    "32": "village-sunset-flat",
+    "33": "village-sunset-flat",
+    "34": "village-sunset-flat",
+    "35": "village-sunset-flat",
+    "36": "village-sunset-flat",
+    "37": "village-sunset-flat",
+    "38": "village-sunset-flat"
+  },
+  "spots": {
+    "kid-street": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "piglin-1": [
+      -1.2,
+      0.0,
+      1.6
+    ],
+    "piglin-2": [
+      1.3,
+      0.0,
+      2.2
+    ],
+    "dad-table": [
+      9.5,
+      0.0,
+      -11.4
+    ],
+    "mum-table": [
+      11.0,
+      0.0,
+      -11.2
+    ],
+    "kid-table": [
+      9.5,
+      0.0,
+      -8.4
+    ],
+    "portal-dad": [
+      -8.5,
+      0.0,
+      -8.6
+    ],
+    "portal-kid": [
+      -7.4,
+      0.0,
+      -8.2
+    ],
+    "school-kid": [
+      -8.0,
+      0.0,
+      -5.2
+    ],
+    "anvil-kid": [
+      -5.2,
+      0.0,
+      4.0
+    ],
+    "pillar-1": [
+      -0.5,
+      2.0,
+      2.5
+    ],
+    "pillar-2": [
+      1.5,
+      2.0,
+      2.5
+    ],
+    "pillar-3": [
+      -2.5,
+      2.0,
+      4.5
+    ],
+    "pillar-4": [
+      3.5,
+      2.0,
+      4.5
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.8,
+        1.85,
+        -8.5
+      ],
+      "look": [
+        0.0,
+        1.15,
+        0.5
+      ],
+      "fov": 52
+    },
+    "close": {
+      "pos": [
+        1.1,
+        1.45,
+        -3.5
+      ],
+      "look": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "fov": 44
+    }
+  }
+}

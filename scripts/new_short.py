@@ -189,11 +189,13 @@ def main() -> int:
     (proj / "anim" / "shots.json").write_text(json.dumps(shots, indent=2) + "\n", encoding="utf-8")
 
     autokey = {
+        "continuous": True,
+        "maxCuts": 1,
         "cast": {"lead": {"skin": cfg["lead"], "h": 1.8}, "colead": {"skin": cfg["co_lead"], "h": 1.8}, "vil": {"h": 1.95}},
         "shots": {
             "01": {
                 "set": "main",
-                "cam": {"from": "wide", "move": "push", "amt": 0.20, "ease": "inOut"},
+                "cam": {"from": "wide", "move": "push", "amt": 0.22, "ease": "inOut"},
                 "figs": {"lead": {"at": "lead", "facing": 165, "look": "cam"}, "colead": {"at": "colead", "facing": -155, "look": "lead"}},
                 "acts": {"lead": [{"kind": "talk", "f": 5, "len": 40}]},
                 "frame": ["lead", "colead"],
@@ -201,17 +203,15 @@ def main() -> int:
             },
             "02": {
                 "set": "main",
-                "cam": {"from": "close", "move": "orbit", "amt": 14.0, "ease": "inOut"},
+                "cam": {"from": "prev", "move": "arc", "amt": 14.0, "push": 0.15, "ease": "inOut"},
                 "figs": {"lead": {"at": "lead", "facing": 170, "look": "cam"}},
                 "acts": {"lead": [{"kind": "point", "f": 6, "len": 35, "target": "cam"}]},
-                "frame": ["lead"],
                 "compose": {"see": [{"id": "lead", "min": 0.30, "f": [0, "end"]}], "open": True},
             },
             "03": {
                 "set": "main",
-                "cam": {"from": "side", "move": "reveal", "amt": 0.25, "ease": "cubicOut"},
+                "cam": {"from": "prev", "move": "fly", "pos2": "side", "aim": [-0.3, 1.25, -3.6], "lift": 0.4, "ease": "inOut"},
                 "figs": {"lead": {"at": "lead", "facing": 150, "look": "colead"}, "colead": {"at": "colead", "facing": -140, "look": "lead"}},
-                "frame": ["lead", "colead"],
                 "compose": {"see": [{"id": "lead", "min": 0.20, "f": [0, "end"]}, {"id": "colead", "min": 0.20, "f": [0, "end"]}], "open": True},
             },
         },
@@ -229,6 +229,7 @@ def main() -> int:
         "skins": {"lead": cfg["lead"], "colead": cfg["co_lead"]},
         "motion": "vanilla",
         "gaitSync": True,
+        "direction": {"continuous": True, "maxCuts": 1},
     }
     (proj / "anim" / "project.json").write_text(json.dumps(proj_cfg, indent=2) + "\n", encoding="utf-8")
 

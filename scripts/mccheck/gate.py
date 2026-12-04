@@ -487,6 +487,28 @@ def check_shot(sid, shot, d, nxt, root, step):
             diff = ang_diff(s["facing"], mv)
             if diff > 60:
                 iss.add("FAIL", "FACING", fid, f, f"facing {s['facing']:.0f} but moving toward yaw {mv:.0f} ({diff:.0f} deg off, {sp:.2f} m/f)", diff)
+    # ---- backward arm reach/point check (humans do not rotate shoulders 180 deg behind their back)
+    _AIMED = {"point", "reach", "tap", "knock", "press", "punch", "place", "mine", "bell"}
+    for fid, fg in figs.items():
+        if fg["kind"] != "mob" or tags.has("ignore", fid):
+            continue
+        for a in (d.get("acts") or {}).get(fid, []):
+            if a.get("kind") not in _AIMED or not a.get("target"):
+                continue
+            af = a.get("f", 0)
+            st = fig_state(fg, af, d, fid)
+            if not st or st.get("facing") is None:
+                continue
+            tx, _, tz = a["target"]
+            vx, vz = tx - st["at"][0], tz - st["at"][2]
+            dist = math.hypot(vx, vz)
+            if dist <= 0.15:
+                continue
+            rad = -math.radians(st["facing"])
+            dot = (vx * math.sin(rad) + vz * math.cos(rad)) / dist
+            if dot < -0.15:
+                iss.add("FAIL", "BACKWARD_ARM", fid, af,
+                        f"{a['kind']} target behind back (dot={dot:.2f}, facing {st['facing']:.0f}) — turn actor instead of breaking arm", 1.0)
 
     comp = d.get("compose") or {}
     comp_see = comp.get("see") or []
@@ -774,7 +796,8 @@ def run(base, only=None, step=3, verbose=False, out=print):
     base = resolve_base(base)
     plan = json.loads((base / "plan.json").read_text(encoding="utf-8"))
     dpath = base / "direction.json"
-    direction = json.loads(dpath.read_text(encoding="utf-8"))["shots"] if dpath.exists() else {}
+    d_meta = json.loads(dpath.read_text(encoding="utf-8")) if dpath.exists() else {}
+    direction = d_meta.get("shots", {})
     root = base.parent
     shots = plan["shots"]
     for s in shots:
@@ -812,6 +835,27 @@ def run(base, only=None, step=3, verbose=False, out=print):
     for sev, line in details:
         if sev == "FAIL" or verbose:
             out(line)
+    # ---- continuous camera check (Zack D zero-teleport rule, 1 cut max unless configured)
+    if not only and d_meta.get("continuous"):
+        cuts = 0
+        max_cuts = int(d_meta.get("maxCuts", 1))
+        for prev_s, curr_s in zip(shots, shots[1:]):
+            pd, cd = prev_s["_dir"], curr_s["_dir"]
+            if cd.get("cut"):
+                cuts += 1
+                continue
+            np_f = prev_s["endFrame"] - prev_s["startFrame"]
+            pc = cam_at(pd, max(0, np_f - 1), hash_id(prev_s["shotId"])) if pd.get("cam") else None
+            cc = cam_at(cd, 0, hash_id(curr_s["shotId"])) if cd.get("cam") else None
+            if pc and cc:
+                pj = math.dist(pc[0], cc[0])
+                lj = math.dist(pc[1], cc[1])
+                if pj > 0.45 or lj > 0.65:
+                    total_fail += 1
+                    out(f"FAIL {curr_s['shotId']} CAM_TELEPORT jumped pos {pj:.2f}m / look {lj:.2f}m from {prev_s['shotId']} (chain with from='prev' + fly, or set explicit cut=true if <= {max_cuts})")
+        if cuts > max_cuts:
+            total_fail += 1
+            out(f"FAIL EXCESS_CUTS {cuts} hard cuts exceeds Zack D continuous maxCuts={max_cuts}")
     if not verbose and total_warn:
         out(f"({total_warn} WARN lines hidden; -v shows them)")
     have = [sid for sid, s, iss, nf in results if s["_dir"].get("compose")]

@@ -1,0 +1,107 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-nobody-can-touch-me",
+  "mix": "projects/in-this-town-nobody-can-touch-me/audio/mix.mp3",
+  "seconds": 89.2667,
+  "built_from": {
+    "timing.json": "380a1f0e1bd5fdc2eee023b6e0e4f9f85fddaad4",
+    "sound.json": "f10a2d97dc3c6b159ef54d4d51556ad1346de909",
+    "narration.mp3": "85cb1b2e3e548b80a230aa565e7d03e9d8c03c7c"
+  },
+  "mix_sha1": "f2636fea2995def2507bc5d52ffa290a10bc1c78",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "19",
+      "mood": "tense",
+      "at": 40.27
+    },
+    {
+      "from": "31",
+      "mood": "none",
+      "at": 70.23
+    },
+    {
+      "from": "35",
+      "mood": "hope",
+      "at": 78.37
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 2,
+  "measured": {
+    "musicUnderVoiceDb": 17.6,
+    "secondsWithoutMusic": 8.3,
+    "bedsUnderVoiceDb": 25.4,
+    "sfx": 78,
+    "sfxPerMinute": 52.4,
+    "sfxKinds": 23,
+    "longestGapSeconds": 3.3,
+    "longestGapAt": 7.5,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.2,
+    "voiceOverRestWorstDb": 3.6,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.6,
+        "t": 7.4,
+        "cue": "04",
+        "sounding": [
+          "blip"
+        ]
+      },
+      {
+        "db": 4.7,
+        "t": 79.0,
+        "cue": "35",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 5.1,
+        "t": 45.1,
+        "cue": "20",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 5.6,
+        "t": 64.8,
+        "cue": "28",
+        "sounding": [
+          "break",
+          "debris"
+        ]
+      },
+      {
+        "db": 6.6,
+        "t": 81.1,
+        "cue": "35",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 7.0,
+        "t": 11.0,
+        "cue": "05",
+        "sounding": [
+          "sparkle"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.1
+  },
+  "failures": []
+}
