@@ -80,8 +80,6 @@ PAL = {
     "os": "oak_slab",
     "ost": "oak_stairs",
     "of": "oak_fence",
-    "od": "oak_door[facing=south,half=lower,hinge=left,open=true]",
-    "od2": "oak_door[facing=south,half=upper,hinge=left,open=true]",
     "sp": "spruce_planks",
     "sl": "spruce_log",
     "sv": "spruce_leaves",
@@ -255,7 +253,7 @@ def build_finn_house() -> dict:
     fill((-11, 5, 2), (-1, 5, 14), "sp", PAL)
     fill((-7, 0, 3), (-6, 1, 3), "a", PAL)                  # door
     blk((-7, 2, 3), "gp", PAL); blk((-6, 2, 3), "gp", PAL)
-    blk((-8, 0, 6), "od", PAL); blk((-8, 1, 6), "od2", PAL)
+    blk((-8, 0, 6), "sp", PAL)
     #   right room (the empty one): laid out but not finished -> no roof, open walls
     fill((2, -1, 3), (10, -1, 13), "op", PAL)
     walls((2, 0, 3), (10, 0, 13), "c", PAL)
@@ -315,10 +313,8 @@ def build_spawn_rally() -> dict:
     walls((-3, 0, 9), (-3, 3, 9), "sb", PAL)
     walls((3, 0, 9), (3, 3, 9), "sb", PAL)
     fill((-3, 4, 9), (3, 4, 9), "csb", PAL)
-    fill((-2, 0, 9), (-2, 2, 9), "od", PAL)
-    fill((-2, 0, 9), (-2, 2, 9), "od2", PAL)
-    fill((2, 0, 9), (2, 2, 9), "od", PAL)
-    fill((2, 0, 9), (2, 2, 9), "od2", PAL)
+    blk((-2, 1, 9), "csb", PAL)
+    blk((2, 1, 9), "csb", PAL)
     blk((0, 4, 9), "bell", PAL)
     blk((-4, 2, 8), "la", PAL); blk((4, 2, 8), "la", PAL)
     for x in range(-15, 16, 3):
@@ -330,7 +326,7 @@ def build_spawn_rally() -> dict:
                           "rally-door": ((-1.5, 1.60, 2.0), [0.0, 1.55, 9.0], 42),
                           "rally-names": ((0.0, 1.45, 4.0), [-2.0, 1.15, 9.0], 36),
                           "rally-crowd": ((8.0, 1.85, -8.0), [-2.0, 1.30, 2.0], 50),
-                          "rally-finn": ((2.0, 1.65, 3.0), [0.0, 1.35, 0.0], 44),
+                          "rally-finn": ((4.6, 1.65, 4.6), [0.0, 1.35, 0.0], 44),
                           "rally-high": ((-14.0, 4.6, -16.0), [0.0, 1.2, 3.0], 56)})
 
 
@@ -433,7 +429,7 @@ def main() -> None:
             "rally-door": {"pos": [-1.5, 1.60, 2.0], "look": [0.0, 1.55, 9.0], "fov": 42},
             "rally-names": {"pos": [0.0, 1.45, 4.0], "look": [-2.0, 1.15, 9.0], "fov": 36},
             "rally-crowd": {"pos": [8.0, 1.85, -8.0], "look": [-2.0, 1.30, 2.0], "fov": 50},
-            "rally-finn": {"pos": [2.0, 1.65, 3.0], "look": [0.0, 1.35, 0.0], "fov": 44},
+            "rally-finn": {"pos": [4.6, 1.65, 4.6], "look": [0.0, 1.35, 0.0], "fov": 44},
         },
     }
     (HERE / "anchors.json").write_text(json.dumps(anchors, indent=2) + "\n", encoding="utf-8")

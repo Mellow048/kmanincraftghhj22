@@ -104,7 +104,7 @@ def build_market_square() -> dict:
     fill((-30, -2, -30), (30, -2, 30), "d", PAL)
     fill((-30, -1, -30), (30, -1, 30), "g", PAL)
     fill((-14, -1, -6), (14, -1, 10), "ss", PAL)          # paved market square
-    fill((-2, -1, -6), (2, -1, -26), "p", PAL)            # path in from town
+    fill((-2, -1, -26), (2, -1, -6), "p", PAL)            # path in from town
     fill((-6, -1, 10), (-2, -1, 22), "p", PAL)            # path out to the mine
 
     # --- Felint's tool stall, centred at the origin, counter facing -z (camera side) -------------

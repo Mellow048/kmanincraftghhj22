@@ -25,8 +25,6 @@
   "os": "oak_slab",
   "ost": "oak_stairs",
   "of": "oak_fence",
-  "od": "oak_door[facing=south,half=lower,hinge=left,open=true]",
-  "od2": "oak_door[facing=south,half=upper,hinge=left,open=true]",
   "sp": "spruce_planks",
   "sl": "spruce_log",
   "sv": "spruce_leaves",
@@ -2168,60 +2166,22 @@
    "block": "csb"
   },
   {
-   "op": "fill",
-   "from": [
+   "op": "block",
+   "at": [
     -2,
-    0,
+    1,
     9
    ],
-   "to": [
-    -2,
-    2,
-    9
-   ],
-   "block": "od"
+   "block": "csb"
   },
   {
-   "op": "fill",
-   "from": [
-    -2,
-    0,
+   "op": "block",
+   "at": [
+    2,
+    1,
     9
    ],
-   "to": [
-    -2,
-    2,
-    9
-   ],
-   "block": "od2"
-  },
-  {
-   "op": "fill",
-   "from": [
-    2,
-    0,
-    9
-   ],
-   "to": [
-    2,
-    2,
-    9
-   ],
-   "block": "od"
-  },
-  {
-   "op": "fill",
-   "from": [
-    2,
-    0,
-    9
-   ],
-   "to": [
-    2,
-    2,
-    9
-   ],
-   "block": "od2"
+   "block": "csb"
   },
   {
    "op": "block",
@@ -2454,9 +2414,9 @@
   {
    "id": "rally-finn",
    "position": [
-    2.0,
+    4.6,
     1.65,
-    3.0
+    4.6
    ],
    "lookAt": [
     0.0,
