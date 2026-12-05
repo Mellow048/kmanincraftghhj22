@@ -79,7 +79,15 @@ jobs:
       - name: Setup assets and stage composition
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
+        run: |
+          set -o pipefail
+          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" 2>&1 | tee /tmp/setup.log; then
+            echo "::error::setup_assets.py --stage $COMPOSITION failed; tail:"
+            tail -n 25 /tmp/setup.log | sed -e 's/%/%25/g' -e 's/\r//g' | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
 
       - name: Verify contract
         run: npm run typecheck && npm run check
@@ -123,7 +131,15 @@ jobs:
       - name: Setup assets and stage composition
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
+        run: |
+          set -o pipefail
+          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" 2>&1 | tee /tmp/setup.log; then
+            echo "::error::setup_assets.py --stage $COMPOSITION failed; tail:"
+            tail -n 25 /tmp/setup.log | sed -e 's/%/%25/g' -e 's/\r//g' | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          fi
 
       - name: Render frames ${{ matrix.from }}-${{ matrix.to }}
         env:
