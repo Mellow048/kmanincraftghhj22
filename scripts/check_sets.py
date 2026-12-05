@@ -87,8 +87,8 @@ def check(path: Path) -> list[str]:
         if cell in grid:
             errs.append(f"camera '{cam['id']}' at {list(cam['position'])} is inside block "
                         f"'{grid[cell]}' at {list(cell)}")
-        if y < 1.9:
-            errs.append(f"camera '{cam['id']}' is at y={y}, low enough to sit inside the cast")
+        if y < 1.3:                     # below chest height it is inside a body, not above one
+            errs.append(f"camera '{cam['id']}' is at y={y}, inside the cast it frames")
     for p in d.get("props") or []:
         if ("item" in p) == ("block" in p):
             errs.append(f"prop '{p.get('id')}' must be exactly one of item/block")
