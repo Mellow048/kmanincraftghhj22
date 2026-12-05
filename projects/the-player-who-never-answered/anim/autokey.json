@@ -101,7 +101,7 @@
         },
         "owner": {
           "at": [
-            3.4,
+            4.4,
             0.0,
             -1.2
           ],
@@ -118,7 +118,7 @@
           },
           {
             "kind": "handsBehindBack",
-            "f": "@never",
+            "f": "@every",
             "len": 30
           }
         ],
@@ -168,8 +168,8 @@
             "name": "sign",
             "at": [
               0.0,
-              1.9,
-              -9.0
+              2.0,
+              -6.0
             ]
           }
         ],
@@ -183,28 +183,19 @@
         "subject": "finn",
         "blend": 0.3,
         "azimuth": 14,
-        "azimuthTo": -8,
+        "azimuthTo": -10,
         "fov": 44,
         "fovTo": 40
       },
       "figs": {
         "finn": {
           "at": [
-            2.0,
             0.0,
-            -3.0
+            0.0,
+            -4.0
           ],
-          "facing": 175,
+          "facing": 200,
           "look": "cam"
-        },
-        "mom": {
-          "at": [
-            -4.4,
-            0.0,
-            0.4
-          ],
-          "facing": 20,
-          "look": "finn"
         }
       },
       "acts": {
@@ -212,19 +203,12 @@
           {
             "kind": "talk",
             "f": 2,
-            "len": 34
+            "len": 84
           },
           {
-            "kind": "expr",
-            "f": "@rude",
-            "expr": "sad"
-          }
-        ],
-        "mom": [
-          {
-            "kind": "lookCam",
-            "f": 10,
-            "len": 40
+            "kind": "shakeHead",
+            "f": "@answered",
+            "len": 24
           }
         ]
       },
@@ -235,17 +219,17 @@
               "f": 6,
               "sender": "Maya",
               "senderColor": "#55ffff",
-              "text": "you there?"
+              "text": "finn?"
             },
             {
-              "f": 20,
+              "f": 30,
               "sender": "Kai",
               "senderColor": "#ff5555",
               "text": "still nothing"
             },
             {
-              "f": 34,
-              "text": "( Finn stores his blocks )"
+              "f": 58,
+              "text": "..."
             }
           ]
         }
@@ -254,10 +238,6 @@
         "see": [
           {
             "id": "finn"
-          },
-          {
-            "id": "mom",
-            "min": 0.15
           }
         ],
         "open": false
@@ -268,9 +248,9 @@
       "cam": {
         "shot": "over_shoulder",
         "subject": "finn",
-        "blend": 0.32,
-        "azimuth": 130,
-        "azimuthTo": 112,
+        "blend": 0.3,
+        "azimuth": 150,
+        "azimuthTo": 130,
         "fov": 46,
         "fovTo": 42
       },
@@ -279,22 +259,18 @@
           "at": [
             0.0,
             0.0,
-            -5.0
+            -4.0
           ],
-          "facing": 0,
-          "look": [
-            0.0,
-            1.9,
-            -9.0
-          ]
+          "facing": 180,
+          "look": "cam"
         },
         "bully": {
           "at": [
-            2.2,
+            1.8,
             0.0,
-            -6.4
+            -3.6
           ],
-          "facing": 10,
+          "facing": 320,
           "look": "finn"
         }
       },
@@ -303,59 +279,52 @@
           {
             "kind": "talk",
             "f": 2,
-            "len": 30
-          },
-          {
-            "kind": "doubleTake",
-            "f": "@sign",
-            "len": 22
+            "len": 50
           }
         ],
         "bully": [
           {
-            "kind": "talk",
-            "f": "@sign",
-            "len": 30
-          },
-          {
-            "kind": "armsCrossed",
-            "f": 20,
-            "len": 40
+            "kind": "point",
+            "f": "@rude",
+            "len": 24,
+            "target": [
+              0.0,
+              1.6,
+              -5.0
+            ]
           }
         ]
       },
       "raw": {
-        "chatHud": {
-          "lines": [
-            {
-              "f": 10,
-              "sender": "Kai",
-              "senderColor": "#ff5555",
-              "text": "the rude one lol"
-            },
-            {
-              "f": 30,
-              "sender": "Maya",
-              "senderColor": "#55ffff",
-              "text": "...that isn't fair"
-            }
-          ]
-        }
+        "signs": [
+          {
+            "id": "rude",
+            "text": "the rude one",
+            "at": [
+              0.0,
+              1.6,
+              -5.4
+            ],
+            "size": 1.0,
+            "f": [
+              0,
+              "end"
+            ]
+          }
+        ]
       },
       "compose": {
         "see": [
           {
-            "id": "finn",
-            "min": 0.18
+            "id": "finn"
           },
           {
             "name": "sign",
             "at": [
               0.0,
-              1.9,
-              -9.0
-            ],
-            "min": 0.16
+              1.7,
+              -5.4
+            ]
           }
         ],
         "open": false
@@ -366,31 +335,29 @@
       "cam": {
         "shot": "two_shot",
         "subject": "two:finn,bro",
-        "blend": 0.36,
+        "blend": 0.32,
         "azimuth": -14,
         "azimuthTo": 12,
-        "elevation": 3,
-        "elevationTo": 2,
         "fov": 44,
         "fovTo": 40
       },
       "figs": {
         "finn": {
           "at": [
-            -0.9,
             0.0,
-            0.6
+            0.0,
+            1.6
           ],
-          "facing": 20,
+          "facing": 180,
           "look": "bro"
         },
         "bro": {
           "at": [
-            0.9,
             0.0,
-            0.6
+            0.0,
+            -1.8
           ],
-          "facing": 200,
+          "facing": 0,
           "look": "finn"
         }
       },
@@ -399,38 +366,21 @@
           {
             "kind": "talk",
             "f": 2,
-            "len": 40
-          },
-          {
-            "kind": "sigh",
-            "f": "@isn",
-            "len": 26
-          },
-          {
-            "kind": "expr",
-            "f": "@isn",
-            "expr": "sad"
+            "len": 56
           }
         ],
         "bro": [
           {
-            "kind": "nod",
-            "f": "@brother",
-            "len": 24
+            "kind": "talk",
+            "f": 4,
+            "len": 44
           },
           {
-            "kind": "lookUp",
-            "f": "@night",
-            "len": 30
+            "kind": "wave",
+            "f": "@out",
+            "len": 20
           }
         ]
-      },
-      "raw": {
-        "atmo": {
-          "under": 0.0,
-          "density": 0.01,
-          "glow": 0.9
-        }
       },
       "compose": {
         "see": [
@@ -441,7 +391,7 @@
             "id": "bro"
           }
         ],
-        "open": false
+        "open": true
       }
     },
     "05": {
@@ -450,101 +400,21 @@
         "shot": "dolly_focus",
         "subject": "finn",
         "blend": 0.34,
-        "azimuth": -42,
-        "azimuthTo": 20,
+        "azimuth": -22,
+        "azimuthTo": 6,
         "elevation": 7,
-        "elevationTo": 3,
-        "fov": 46,
-        "fovTo": 38
+        "elevationTo": 4,
+        "fov": 48,
+        "fovTo": 44
       },
       "figs": {
         "finn": {
           "at": [
-            -6.0,
             0.0,
-            6.5
-          ],
-          "facing": 0,
-          "look": [
-            -6.0,
-            1.0,
-            11.0
-          ]
-        },
-        "grief": {
-          "at": [
-            3.0,
             0.0,
-            3.0
+            2.4
           ],
-          "facing": 200,
-          "look": "finn"
-        }
-      },
-      "acts": {
-        "finn": [
-          {
-            "kind": "expr",
-            "f": "@broke",
-            "expr": "shock"
-          },
-          {
-            "kind": "fallBack",
-            "f": "@took",
-            "len": 20
-          }
-        ],
-        "grief": [
-          {
-            "kind": "talk",
-            "f": "@took",
-            "len": 26
-          }
-        ]
-      },
-      "raw": {
-        "atmo": {
-          "under": 0.1,
-          "density": 0.014,
-          "cave": false
-        }
-      },
-      "compose": {
-        "see": [
-          {
-            "id": "finn"
-          },
-          {
-            "name": "chests",
-            "at": [
-              -6.0,
-              0.5,
-              11.0
-            ]
-          }
-        ],
-        "open": false
-      }
-    },
-    "06": {
-      "set": "finn-house",
-      "cam": {
-        "shot": "face_closeup",
-        "subject": "face:finn",
-        "blend": 0.3,
-        "azimuth": 12,
-        "azimuthTo": -10,
-        "fov": 42,
-        "fovTo": 36
-      },
-      "figs": {
-        "finn": {
-          "at": [
-            -5.4,
-            0.0,
-            7.0
-          ],
-          "facing": 10,
+          "facing": 180,
           "look": "cam"
         }
       },
@@ -553,16 +423,64 @@
           {
             "kind": "talk",
             "f": 2,
-            "len": 30
+            "len": 70
           },
           {
-            "kind": "headDrop",
-            "f": "@sorry",
+            "kind": "handsBehindBack",
+            "f": "@night",
             "len": 30
+          }
+        ]
+      },
+      "compose": {
+        "see": [
+          {
+            "id": "finn"
+          },
+          {
+            "name": "door",
+            "at": [
+              0.0,
+              1.4,
+              -2.0
+            ]
+          }
+        ],
+        "open": true
+      }
+    },
+    "06": {
+      "set": "finn-house",
+      "cam": {
+        "shot": "face_closeup",
+        "subject": "face:finn",
+        "blend": 0.3,
+        "azimuth": 10,
+        "azimuthTo": -8,
+        "fov": 42,
+        "fovTo": 36
+      },
+      "figs": {
+        "finn": {
+          "at": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "facing": 180,
+          "look": "cam"
+        }
+      },
+      "acts": {
+        "finn": [
+          {
+            "kind": "talk",
+            "f": 2,
+            "len": 50
           },
           {
             "kind": "expr",
-            "f": "@sorry",
+            "f": "@sat",
             "expr": "sad"
           }
         ]
@@ -571,13 +489,11 @@
         "chatHud": {
           "lines": [
             {
-              "f": 12,
-              "sender": "Finn",
-              "senderColor": "#aaaaaa",
-              "text": "sorry"
+              "f": 10,
+              "text": "Finn: Sorry."
             },
             {
-              "f": 40,
+              "f": 34,
               "text": "Finn left the game"
             }
           ]
@@ -586,8 +502,7 @@
       "compose": {
         "see": [
           {
-            "id": "finn",
-            "min": 0.32
+            "id": "finn"
           }
         ],
         "open": false
@@ -598,61 +513,39 @@
       "cam": {
         "shot": "reaction_closeup",
         "subject": "face:owner",
-        "blend": 0.38,
-        "azimuth": 10,
-        "azimuthTo": -8,
+        "blend": 0.3,
+        "azimuth": 12,
+        "azimuthTo": -10,
         "fov": 42,
         "fovTo": 36
       },
       "figs": {
         "owner": {
           "at": [
-            -1.4,
+            4.4,
             0.0,
-            2.4
+            -1.2
           ],
-          "facing": 150,
+          "facing": 200,
           "look": "cam"
-        },
-        "mom": {
-          "at": [
-            1.6,
-            0.0,
-            1.2
-          ],
-          "facing": 210,
-          "look": "owner"
         }
       },
       "acts": {
         "owner": [
           {
             "kind": "talk",
-            "f": 2,
-            "len": 26
-          },
-          {
-            "kind": "badge",
-            "f": "@clicked",
-            "len": 44,
-            "badge": "!"
+            "f": 0,
+            "len": 20
           },
           {
             "kind": "expr",
-            "f": "@clicked",
+            "f": "@said",
             "expr": "shock"
           },
           {
-            "kind": "headGrab",
-            "f": "@clicked",
-            "len": 22
-          }
-        ],
-        "mom": [
-          {
             "kind": "talk",
-            "f": "@messaged",
-            "len": 30
+            "f": "@the",
+            "len": 40
           }
         ]
       },
@@ -660,14 +553,12 @@
         "chatHud": {
           "lines": [
             {
-              "f": 8,
-              "text": "Owner -> Finn: hey, you around?"
+              "f": 6,
+              "text": "Owner: wait."
             },
             {
-              "f": 30,
-              "sender": "Finn",
-              "senderColor": "#aaaaaa",
-              "text": "( typing )"
+              "f": 40,
+              "text": "login log opened"
             }
           ]
         }
@@ -675,8 +566,7 @@
       "compose": {
         "see": [
           {
-            "id": "owner",
-            "min": 0.3
+            "id": "owner"
           }
         ],
         "open": false
@@ -689,27 +579,36 @@
         "subject": "two:owner,mom",
         "blend": 0.32,
         "azimuth": -16,
-        "azimuthTo": 14,
+        "azimuthTo": 10,
         "fov": 46,
         "fovTo": 42
       },
       "figs": {
         "owner": {
           "at": [
-            -1.2,
+            -4.8,
             0.0,
-            2.0
+            3.0
           ],
           "facing": 160,
           "look": "mom"
         },
         "mom": {
           "at": [
-            1.8,
+            -1.6,
             0.0,
-            1.0
+            4.2
           ],
           "facing": 200,
+          "look": "owner"
+        },
+        "bro": {
+          "at": [
+            1.8,
+            0.0,
+            4.2
+          ],
+          "facing": 220,
           "look": "owner"
         }
       },
@@ -718,52 +617,23 @@
           {
             "kind": "talk",
             "f": 2,
-            "len": 40
-          },
-          {
-            "kind": "point",
-            "f": "@login",
-            "len": 28,
-            "target": [
-              0.0,
-              1.6,
-              -9.0
-            ]
+            "len": 48
           }
         ],
         "mom": [
           {
-            "kind": "crouch",
-            "f": "@two",
-            "len": 28,
-            "n": 2
-          },
+            "kind": "nod",
+            "f": "@walked",
+            "len": 22
+          }
+        ],
+        "bro": [
           {
-            "kind": "expr",
-            "f": "@login",
-            "expr": "worried"
+            "kind": "walk",
+            "f": "@single",
+            "len": 40
           }
         ]
-      },
-      "raw": {
-        "chatHud": {
-          "lines": [
-            {
-              "f": 6,
-              "text": "login 21:04  finn"
-            },
-            {
-              "f": 18,
-              "text": "login 16:12  finn"
-            },
-            {
-              "f": 34,
-              "sender": "Owner",
-              "senderColor": "#ffaa00",
-              "text": "two people"
-            }
-          ]
-        }
       },
       "compose": {
         "see": [
@@ -772,6 +642,9 @@
           },
           {
             "id": "mom"
+          },
+          {
+            "id": "bro"
           }
         ],
         "open": false
@@ -789,84 +662,49 @@
           ],
           "h": 0.9
         },
-        "blend": 0.34,
-        "azimuth": 16,
-        "azimuthTo": -8,
-        "elevation": 14,
-        "elevationTo": 8,
+        "blend": 0.3,
+        "azimuth": 8,
+        "azimuthTo": -6,
         "fov": 42,
         "fovTo": 34
       },
       "figs": {
         "grief": {
           "at": [
-            3.0,
+            -10.6,
             0.0,
-            3.2
+            9.4
           ],
-          "facing": 210,
-          "look": [
-            -6.0,
-            0.6,
-            11.0
-          ]
-        },
-        "finn": {
-          "at": [
-            -7.6,
-            0.0,
-            10.0
-          ],
-          "facing": 20,
-          "look": "grief"
+          "facing": 160,
+          "look": "cam"
         }
       },
       "acts": {
         "grief": [
           {
-            "kind": "place",
-            "f": 6,
-            "len": 24,
-            "target": [
-              0.0,
-              0.2,
-              6.0
-            ]
+            "kind": "mine",
+            "f": 4,
+            "len": 46
           },
           {
-            "kind": "talk",
-            "f": "@broke",
-            "len": 26
-          }
-        ],
-        "finn": [
-          {
-            "kind": "expr",
-            "f": "@floor",
-            "expr": "sad"
+            "kind": "walk",
+            "f": "@But",
+            "len": 40
           }
         ]
-      },
-      "raw": {
-        "atmo": {
-          "under": 0.1,
-          "density": 0.014
-        }
       },
       "compose": {
         "see": [
           {
-            "name": "chests",
-            "at": [
-              -6.0,
-              0.5,
-              11.0
-            ],
-            "min": 0.24
+            "id": "grief"
           },
           {
-            "id": "finn",
-            "min": 0.12
+            "name": "chest",
+            "at": [
+              -6.4,
+              0.4,
+              10.4
+            ]
           }
         ],
         "open": false
@@ -877,67 +715,49 @@
       "cam": {
         "shot": "establishing",
         "subject": "owner",
-        "blend": 0.38,
-        "azimuth": -30,
-        "azimuthTo": -12,
-        "elevation": 10,
-        "elevationTo": 6,
-        "fov": 54,
-        "fovTo": 48
+        "blend": 0.35,
+        "azimuth": -26,
+        "azimuthTo": -8,
+        "elevation": 9,
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46
       },
       "figs": {
         "owner": {
           "at": [
-            1.8,
             0.0,
-            2.4
+            0.0,
+            -3.7
           ],
-          "facing": 20,
+          "facing": 180,
           "look": "cam"
         },
         "fa": {
           "at": [
-            -3.0,
+            -3.4,
             0.0,
-            -1.0
+            1.4
           ],
-          "facing": 30,
+          "facing": 20,
           "look": "owner"
         },
         "fb": {
           "at": [
-            4.6,
+            3.4,
             0.0,
-            -1.4
+            1.4
           ],
           "facing": 340,
           "look": "owner"
         },
         "fc": {
           "at": [
-            -5.0,
             0.0,
-            2.0
-          ],
-          "facing": 60,
-          "look": "owner"
-        },
-        "mom": {
-          "at": [
-            3.0,
             0.0,
-            4.6
+            3.6
           ],
-          "facing": 200,
-          "look": "owner"
-        },
-        "v1": {
-          "at": [
-            -2.0,
-            0.0,
-            5.2
-          ],
-          "facing": 180,
+          "facing": 0,
           "look": "owner"
         }
       },
@@ -949,65 +769,44 @@
             "len": 40
           },
           {
-            "kind": "armsUp",
-            "f": "@whole",
-            "len": 30
+            "kind": "point",
+            "f": "@school",
+            "len": 26,
+            "target": [
+              0.0,
+              0.6,
+              2.0
+            ]
           }
         ],
         "fa": [
           {
-            "kind": "carry",
-            "f": 8,
-            "len": 40,
-            "item": "shulker_box"
+            "kind": "walk",
+            "f": "@used",
+            "len": 50
           }
         ],
         "fb": [
           {
-            "kind": "place",
-            "f": "@rebuilt",
-            "len": 26
+            "kind": "walk",
+            "f": "@used",
+            "len": 50
           }
         ]
-      },
-      "raw": {
-        "chatHud": {
-          "lines": [
-            {
-              "f": 4,
-              "text": "Maya joined the game"
-            },
-            {
-              "f": 12,
-              "text": "Kai joined the game"
-            },
-            {
-              "f": 22,
-              "text": "7 players are online"
-            },
-            {
-              "f": 38,
-              "sender": "Kai",
-              "senderColor": "#ff5555",
-              "text": "my bad. i'll help"
-            }
-          ]
-        }
       },
       "compose": {
         "see": [
           {
             "id": "owner"
+          },
+          {
+            "id": "fa"
+          },
+          {
+            "id": "fb"
           }
         ],
-        "count": {
-          "min": 5,
-          "f": [
-            12,
-            "end"
-          ]
-        },
-        "open": false
+        "open": true
       }
     },
     "11": {
@@ -1022,88 +821,55 @@
           ],
           "h": 1.2
         },
-        "blend": 0.32,
-        "azimuth": 12,
-        "azimuthTo": -6,
-        "elevation": 10,
-        "elevationTo": 6,
+        "blend": 0.3,
+        "azimuth": -10,
+        "azimuthTo": 8,
         "fov": 40,
         "fovTo": 34
       },
       "figs": {
-        "mom": {
+        "owner": {
           "at": [
-            -2.6,
             0.0,
-            6.4
+            0.0,
+            5.2
           ],
-          "facing": 190,
-          "look": [
-            0.0,
-            1.4,
-            9.0
-          ]
-        },
-        "fa": {
-          "at": [
-            2.4,
-            0.0,
-            6.6
-          ],
-          "facing": 170,
-          "look": [
-            0.0,
-            1.4,
-            9.0
-          ]
+          "facing": 0,
+          "look": "cam"
         }
       },
       "acts": {
-        "mom": [
+        "owner": [
           {
-            "kind": "place",
-            "f": 6,
-            "len": 26,
+            "kind": "talk",
+            "f": 2,
+            "len": 46
+          },
+          {
+            "kind": "point",
+            "f": "@Finn",
+            "len": 24,
             "target": [
-              -2.0,
-              1.5,
+              0.0,
+              1.6,
               9.0
             ]
-          }
-        ],
-        "fa": [
-          {
-            "kind": "wave",
-            "f": "@brand",
-            "len": 22
           }
         ]
       },
       "raw": {
         "signs": [
           {
-            "id": "name-l",
-            "text": "FINN",
+            "id": "names",
+            "text": "Finn  |  Bro",
             "at": [
-              -2.0,
-              1.45,
-              8.7
+              0.0,
+              1.6,
+              9.0
             ],
+            "size": 1.1,
             "f": [
-              12,
-              "end"
-            ]
-          },
-          {
-            "id": "name-r",
-            "text": "BRO",
-            "at": [
-              2.0,
-              1.45,
-              8.7
-            ],
-            "f": [
-              12,
+              0,
               "end"
             ]
           }
@@ -1112,13 +878,12 @@
       "compose": {
         "see": [
           {
-            "name": "door",
+            "name": "sign",
             "at": [
               0.0,
-              1.4,
+              1.6,
               9.0
-            ],
-            "min": 0.26
+            ]
           }
         ],
         "open": false
@@ -1129,69 +894,50 @@
       "cam": {
         "shot": "two_shot",
         "subject": "two:finn,owner",
-        "blend": 0.34,
-        "azimuth": -14,
-        "azimuthTo": 14,
+        "blend": 0.32,
+        "azimuth": -16,
+        "azimuthTo": 12,
         "fov": 46,
         "fovTo": 42
       },
       "figs": {
         "finn": {
           "at": [
-            -1.4,
             0.0,
-            4.2
+            0.0,
+            -0.6
           ],
-          "facing": 20,
+          "facing": 180,
           "look": "owner"
         },
         "owner": {
           "at": [
-            1.6,
             0.0,
-            2.6
-          ],
-          "facing": 200,
-          "look": "finn"
-        },
-        "mom": {
-          "at": [
-            -4.6,
             0.0,
-            3.4
+            4.7
           ],
-          "facing": 40,
+          "facing": 0,
           "look": "finn"
         }
       },
       "acts": {
         "finn": [
           {
-            "kind": "expr",
-            "f": "@home",
-            "expr": "shock"
-          },
-          {
-            "kind": "expr",
-            "f": "@welcome",
-            "expr": "happy"
-          },
-          {
             "kind": "talk",
-            "f": "@first",
-            "len": 30
+            "f": 2,
+            "len": 60
+          },
+          {
+            "kind": "wave",
+            "f": "@and",
+            "len": 26
           }
         ],
         "owner": [
           {
-            "kind": "nod",
-            "f": "@welcome",
-            "len": 24
-          },
-          {
-            "kind": "wave",
-            "f": "@home",
-            "len": 22
+            "kind": "talk",
+            "f": 4,
+            "len": 50
           }
         ]
       },
@@ -1199,20 +945,18 @@
         "chatHud": {
           "lines": [
             {
-              "f": 4,
+              "f": 8,
               "text": "Finn joined the game"
             },
             {
-              "f": 14,
-              "sender": "Kai",
-              "senderColor": "#ff5555",
-              "text": "welcome home finn"
+              "f": 26,
+              "sender": "Owner",
+              "senderColor": "#ffd84d",
+              "text": "welcome back"
             },
             {
-              "f": 26,
-              "sender": "Finn",
-              "senderColor": "#aaaaaa",
-              "text": "this is the first time anyone asked my name"
+              "f": 44,
+              "text": "Finn: hello."
             }
           ]
         }
@@ -1234,38 +978,38 @@
       "cam": {
         "shot": "wide",
         "subject": "finn",
-        "blend": 0.36,
-        "azimuth": 10,
-        "azimuthTo": -16,
-        "elevation": 6,
-        "elevationTo": 9,
-        "fov": 46,
-        "fovTo": 52
+        "blend": 0.34,
+        "azimuth": 22,
+        "azimuthTo": -6,
+        "elevation": 8,
+        "elevationTo": 5,
+        "fov": 50,
+        "fovTo": 44
       },
       "figs": {
         "finn": {
           "at": [
             0.0,
             0.0,
-            -4.4
+            -0.6
           ],
-          "facing": 175,
+          "facing": 180,
           "look": "cam"
         },
         "owner": {
           "at": [
-            2.4,
+            4.6,
             0.0,
-            -2.0
+            2.2
           ],
-          "facing": 200,
+          "facing": 340,
           "look": "finn"
         },
-        "mom": {
+        "fa": {
           "at": [
-            -4.0,
+            -2.8,
             0.0,
-            -1.6
+            2.4
           ],
           "facing": 20,
           "look": "finn"
@@ -1275,46 +1019,37 @@
         "finn": [
           {
             "kind": "talk",
-            "f": 0,
-            "len": 44
-          },
-          {
-            "kind": "wave",
-            "f": "@subscribe",
-            "len": 30
+            "f": 2,
+            "len": 56
           }
         ],
         "owner": [
           {
             "kind": "wave",
-            "f": "@subscribe",
-            "len": 26
+            "f": "@everything",
+            "len": 28
+          }
+        ],
+        "fa": [
+          {
+            "kind": "jump",
+            "f": "@everything",
+            "len": 24
           }
         ]
       },
       "raw": {
-        "signs": [
-          {
-            "id": "spawn-renamed",
-            "text": "FINN + BRO",
-            "at": [
-              0.0,
-              1.95,
-              -8.7
-            ],
-            "f": [
-              26,
-              "end"
-            ]
-          }
-        ],
         "chatHud": {
           "lines": [
             {
+              "f": 4,
+              "text": "Welcome home, Finn."
+            },
+            {
               "f": 30,
-              "sender": "Kai",
-              "senderColor": "#ff5555",
-              "text": "asked his name, btw"
+              "sender": "Finn",
+              "senderColor": "#55ffff",
+              "text": "this is the first time anyone asked my name"
             }
           ]
         }
@@ -1325,15 +1060,223 @@
             "id": "finn"
           },
           {
+            "id": "owner"
+          }
+        ],
+        "open": false
+      }
+    },
+    "14": {
+      "set": "spawn-rally",
+      "cam": {
+        "shot": "face_closeup",
+        "subject": "face:finn",
+        "blend": 0.3,
+        "azimuth": -8,
+        "azimuthTo": 8,
+        "fov": 42,
+        "fovTo": 36
+      },
+      "figs": {
+        "finn": {
+          "at": [
+            0.0,
+            0.0,
+            -3.6
+          ],
+          "facing": 180,
+          "look": "cam"
+        }
+      },
+      "acts": {
+        "finn": [
+          {
+            "kind": "talk",
+            "f": 2,
+            "len": 44
+          },
+          {
+            "kind": "expr",
+            "f": "@and",
+            "expr": "smile"
+          }
+        ]
+      },
+      "raw": {
+        "chatHud": {
+          "lines": [
+            {
+              "f": 6,
+              "text": "Finn: this is the first time anyone asked my name"
+            }
+          ]
+        }
+      },
+      "compose": {
+        "see": [
+          {
+            "id": "finn"
+          }
+        ],
+        "open": false
+      }
+    },
+    "15": {
+      "set": "server-spawn",
+      "cam": {
+        "shot": "wide",
+        "subject": "finn",
+        "blend": 0.34,
+        "azimuth": -20,
+        "azimuthTo": 6,
+        "elevation": 7,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 44
+      },
+      "figs": {
+        "finn": {
+          "at": [
+            0.0,
+            0.0,
+            -3.2
+          ],
+          "facing": 180,
+          "look": "cam"
+        },
+        "owner": {
+          "at": [
+            4.5,
+            0.0,
+            -0.8
+          ],
+          "facing": 340,
+          "look": "finn"
+        }
+      },
+      "acts": {
+        "finn": [
+          {
+            "kind": "talk",
+            "f": 2,
+            "len": 40
+          },
+          {
+            "kind": "look",
+            "f": "@one",
+            "len": 30,
+            "at": [
+              0.0,
+              1.7,
+              -5.4
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "kind": "nod",
+            "f": "@one",
+            "len": 22
+          }
+        ]
+      },
+      "raw": {
+        "signs": [
+          {
+            "id": "finnsign",
+            "text": "Finn",
+            "at": [
+              0.0,
+              1.7,
+              -5.4
+            ],
+            "size": 1.1,
+            "f": [
+              0,
+              "end"
+            ]
+          }
+        ]
+      },
+      "compose": {
+        "see": [
+          {
+            "id": "finn"
+          },
+          {
             "name": "sign",
             "at": [
               0.0,
-              1.9,
-              -9.0
+              1.8,
+              -5.4
             ]
           }
         ],
         "open": false
+      }
+    },
+    "16": {
+      "set": "server-spawn",
+      "cam": {
+        "shot": "medium",
+        "subject": "finn",
+        "blend": 0.3,
+        "azimuth": 10,
+        "azimuthTo": -8,
+        "fov": 46,
+        "fovTo": 42
+      },
+      "figs": {
+        "finn": {
+          "at": [
+            0.0,
+            0.0,
+            -3.2
+          ],
+          "facing": 180,
+          "look": "cam"
+        },
+        "owner": {
+          "at": [
+            2.2,
+            0.0,
+            -3.5
+          ],
+          "facing": 340,
+          "look": "cam"
+        }
+      },
+      "acts": {
+        "finn": [
+          {
+            "kind": "talk",
+            "f": 2,
+            "len": 40
+          },
+          {
+            "kind": "wave",
+            "f": "@server",
+            "len": 30
+          }
+        ],
+        "owner": [
+          {
+            "kind": "wave",
+            "f": "@server",
+            "len": 28
+          }
+        ]
+      },
+      "compose": {
+        "see": [
+          {
+            "id": "finn"
+          },
+          {
+            "id": "owner"
+          }
+        ],
+        "open": true
       }
     }
   }

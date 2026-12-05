@@ -35,15 +35,15 @@ SHOTS = {
         "cam": {"shot": "two_shot", "subject": "two:felint,sterling", "azimuth": -16, "azimuthTo": 16,
                 "elevation": 4, "elevationTo": 3, "fov": 46, "fovTo": 42},
         "figs": {
-            "felint":   {"at": [0.0, 0.0, 1.4], "facing": 180, "look": "sterling"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "sterling"},
             "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "felint"},
         },
         "acts": {
             "felint":   [{"kind": "talk", "f": 2, "len": 44}, {"kind": "present", "f": "@ten", "len": 28, "target": [0.0, 1.3, 0.0]}],
-            "sterling": [{"kind": "talk", "f": "@twenty", "len": 34}, {"kind": "expr", "f": "@twenty", "expr": "shock"}],
+            "sterling": [{"kind": "talk", "f": "@ten", "len": 34}, {"kind": "expr", "f": "@ten", "expr": "shock"}],
         },
-        "raw": {"signs": [{"id": "price", "text": "10", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "@twenty"]},
-                          {"id": "price2", "text": "20", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": ["@twenty", "end"]}]},
+        "raw": {"signs": [{"id": "price", "text": "10", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "@ten"]},
+                          {"id": "price2", "text": "20", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": ["@ten", "end"]}]},
         "compose": {"see": [{"id": "felint"}, {"id": "sterling"}, {"name": "board", "at": [0.0, 2.7, -0.4]}], "open": True},
     },
 
@@ -53,16 +53,15 @@ SHOTS = {
         "cam": {"shot": "wide", "subject": "felint", "blend": 0.32, "azimuth": 14, "azimuthTo": -12,
                 "elevation": 8, "elevationTo": 5, "fov": 52, "fovTo": 46},
         "figs": {
-            "felint":   {"at": [0.0, 0.0, 1.4], "facing": 180, "look": "cam"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "cam"},
             "sterling": {"at": [-3.0, 0.0, -2.6], "facing": 20, "look": "felint"},
             "v1":       {"at": [-6.4, 0.0, -1.2], "facing": 35, "look": "felint"},
         },
         "acts": {
-            "felint": [{"kind": "handsBehindBack", "f": 4, "len": 40}, {"kind": "talk", "f": "@morning", "len": 34},
-                       {"kind": "place", "f": "@pickaxes", "len": 26, "item": "diamond_pickaxe", "target": [-2.0, 1.3, -1.0]}],
-            "sterling": [{"kind": "hipsHands", "f": 6, "len": 40}],
+            "felint":   [{"kind": "talk", "f": 4, "len": 70}, {"kind": "present", "f": "@one", "len": 30, "target": [0.0, 1.3, 0.0]}],
+            "sterling": [{"kind": "idle", "f": 0, "len": 90}],
         },
-        "compose": {"see": [{"id": "felint"}], "count": {"min": 2, "f": [10, "end"]}, "open": False},
+        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}], "open": False},
     },
 
     # ---------------------------------------------------------------- 03 SETUP (Sterling needs one)
@@ -71,15 +70,14 @@ SHOTS = {
         "cam": {"shot": "over_shoulder", "subject": "sterling", "blend": 0.3, "azimuth": 132, "azimuthTo": 112,
                 "fov": 46, "fovTo": 42},
         "figs": {
-            "sterling": {"at": [-1.2, 0.0, -2.8], "facing": 10, "look": "felint"},
-            "felint":   {"at": [0.6, 0.0, 1.2], "facing": 190, "look": "sterling"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "sterling"},
+            "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "felint"},
         },
         "acts": {
-            "sterling": [{"kind": "talk", "f": 2, "len": 34}, {"kind": "present", "f": "@emeralds", "len": 30, "item": "emerald"}],
-            "felint":   [{"kind": "nod", "f": "@mine", "len": 22}],
+            "felint":   [{"kind": "talk", "f": 0, "len": 42}],
+            "sterling": [{"kind": "talk", "f": 3, "len": 40}, {"kind": "reach", "f": "@pickaxe", "len": 26, "side": "r"}],
         },
-        "raw": {"tags": ["exit:sterling@0-end"]},
-        "compose": {"see": [{"id": "sterling", "min": 0.2}, {"id": "felint", "min": 0.18}], "open": False},
+        "compose": {"see": [{"id": "sterling"}, {"id": "felint"}], "open": True},
     },
 
     # ---------------------------------------------------------------- 04 METAPHOR 1 (the board moves: 10)
@@ -87,65 +85,53 @@ SHOTS = {
         "set": "market-square",
         "cam": {"shot": "prop_closeup", "subject": {"at": [0.0, 2.5, 0.0], "h": 0.9}, "blend": 0.3,
                 "azimuth": 12, "azimuthTo": -8, "fov": 42, "fovTo": 34},
-        "figs": {"felint": {"at": [-1.4, 0.0, 1.4], "facing": 170, "look": "cam"},
-                 "sterling": {"at": [1.6, 0.0, -2.4], "facing": 350, "look": "cam"}},
-        "acts": {"felint": [{"kind": "talk", "f": 2, "len": 40}, {"kind": "lift", "f": "@emerald", "len": 24}]},
+        "figs": {
+            "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "cam"},
+        },
         "raw": {"signs": [{"id": "price", "text": "10", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "end"]}]},
-        "compose": {"see": [{"name": "board", "at": [0.0, 2.7, -0.4], "min": 0.3}], "open": False},
+        "acts": {"sterling": [{"kind": "talk", "f": 2, "len": 56}]},
+        "compose": {"see": [{"name": "board", "at": [0.0, 2.7, -0.4]}], "open": False},
     },
 
-    # ---------------------------------------------------------------- 05 METAPHOR 2 (more emeralds appear)
+    # ---------------------------------------------------------------- 05 METAPHOR 2 (ten pickaxes, price settles at ten)
     "05": {
         "set": "market-square",
         "cam": {"shot": "medium", "subject": "sterling", "blend": 0.28, "azimuth": -12, "azimuthTo": 10,
                 "fov": 44, "fovTo": 40},
         "figs": {
-            "sterling": {"at": [2.6, 0.0, -2.6], "facing": 340, "look": "cam"},
-            "v1":       {"at": [-4.2, 0.0, -2.4], "facing": 30, "look": "felint"},
-            "v2":       {"at": [5.4, 0.0, -1.6], "facing": 320, "look": "felint"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "sterling"},
+            "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "felint"},
         },
         "acts": {
-            "sterling": [{"kind": "expr", "f": "@thirty", "expr": "excited"}, {"kind": "armsUp", "f": "@thirty", "len": 26}],
-            "v1":       [{"kind": "lift", "f": "@everyone", "len": 24, "item": "emerald"}],
-            "v2":       [{"kind": "lift", "f": "@huge", "len": 22, "item": "emerald"}],
+            "felint":   [{"kind": "talk", "f": 2, "len": 52}, {"kind": "present", "f": "@the", "len": 30, "target": [0.0, 1.3, 0.0]}],
+            "sterling": [{"kind": "nod", "f": "@stall", "len": 24}],
         },
-        "compose": {"see": [{"id": "sterling"}], "count": {"min": 3, "f": [12, "end"]}, "open": False},
+        "compose": {"see": [{"id": "sterling"}, {"id": "felint"}], "open": False},
     },
 
-    # ---------------------------------------------------------------- 06 METAPHOR 3 (ten pickaxes, twelve buyers)
+    # ---------------------------------------------------------------- 06 METAPHOR 3 (the board moves)
     "06": {
-        "set": "market-square",
-        "cam": {"shot": "wide", "subject": "felint", "blend": 0.34, "azimuth": -22, "azimuthTo": 6,
-                "elevation": 9, "elevationTo": 5, "fov": 52, "fovTo": 46},
-        "figs": {
-            "felint":   {"at": [0.0, 0.0, 1.4], "facing": 180, "look": "cam"},
-            "sterling": {"at": [-1.6, 0.0, -3.2], "facing": 20, "look": "felint"},
-            "v1":       {"at": [-4.4, 0.0, -3.8], "facing": 25, "look": "felint"},
-            "v2":       {"at": [3.6, 0.0, -4.0], "facing": 340, "look": "felint"},
-            "v3":       {"at": [5.8, 0.0, -2.0], "facing": 320, "look": "felint"},
-            "sam":      {"at": [-6.6, 0.0, -1.6], "facing": 40, "look": "felint"},
-        },
-        "acts": {
-            "felint": [{"kind": "talk", "f": 2, "len": 40}, {"kind": "shrug", "f": "@same", "len": 26}],
-            "v2":     [{"kind": "reach", "f": "@twelve", "len": 24, "target": [0.0, 1.25, -0.6]}],
-            "v3":     [{"kind": "reach", "f": "@fifteen", "len": 22, "target": [0.0, 1.25, -0.6]}],
-        },
-        "compose": {"see": [{"id": "felint"}], "count": {"min": 5, "f": [10, "end"]}, "open": False},
-    },
-
-    # ---------------------------------------------------------------- 07 RESULT (the board hits 20)
-    "07": {
         "set": "market-square",
         "cam": {"shot": "push", "subject": {"at": [0.0, 2.4, 0.0], "h": 1.1}, "blend": 0.3,
                 "azimuth": -6, "azimuthTo": 6, "fov": 42, "fovTo": 36},
-        "figs": {"felint": {"at": [-2.2, 0.0, 1.2], "facing": 160, "look": "cam"},
-                 "sterling": {"at": [2.2, 0.0, -2.0], "facing": 350, "look": "cam"}},
-        "acts": {
-            "felint": [{"kind": "talk", "f": 2, "len": 44}, {"kind": "expr", "f": "@cheaper", "expr": "worried"}],
-            "sterling": [{"kind": "expr", "f": "@pushed", "expr": "shock"}],
+        "figs": {
+            "felint": {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "cam"},
         },
-        "raw": {"signs": [{"id": "price", "text": "20", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "end"]}]},
+        "acts": {"felint": [{"kind": "talk", "f": 2, "len": 64}, {"kind": "point", "f": "@Every", "len": 26, "target": [0.0, 2.7, -0.4]}]},
+        "raw": {"signs": [{"id": "price", "text": "10", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "end"]}]},
         "compose": {"see": [{"name": "board", "at": [0.0, 2.7, -0.4]}, {"id": "felint"}], "open": False},
+    },
+
+    # ---------------------------------------------------------------- 07 RESULT (a new vein, thirty emeralds)
+    "07": {
+        "set": "mine-morning",
+        "cam": {"shot": "wide", "subject": "sam", "blend": 0.36, "azimuth": -24, "azimuthTo": 12,
+                "elevation": 10, "elevationTo": 4, "fov": 54, "fovTo": 48},
+        "figs": {
+            "sam": {"at": [-0.5, 0.0, 2.0], "facing": 200, "look": "cam"},
+        },
+        "acts": {"sam": [{"kind": "talk", "f": 2, "len": 60}, {"kind": "mine", "f": "@Sterling", "len": 34}]},
+        "compose": {"see": [{"id": "sam"}, {"name": "vein", "at": [1.4, 1.2, 4.0]}], "open": True},
     },
 
     # ---------------------------------------------------------------- 08 DEFINITION (two faces, plain words)
@@ -154,88 +140,152 @@ SHOTS = {
         "cam": {"shot": "reaction_closeup", "subject": "face:sterling", "blend": 0.3,
                 "azimuth": 10, "azimuthTo": -8, "fov": 42, "fovTo": 36},
         "figs": {
-            "sterling": {"at": [1.2, 0.0, -2.4], "facing": 355, "look": "felint"},
-            "felint":   {"at": [-0.6, 0.0, 1.2], "facing": 175, "look": "sterling"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "sterling"},
+            "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "felint"},
         },
         "acts": {
-            "sterling": [{"kind": "nod", "f": "@inflation", "len": 26}, {"kind": "expr", "f": "@cheaper", "expr": "worried"}],
-            "felint":   [{"kind": "talk", "f": 2, "len": 46}],
+            "felint":   [{"kind": "talk", "f": 2, "len": 54}],
+            "sterling": [{"kind": "expr", "f": "@he", "expr": "realize"}],
         },
-        "raw": {"tags": ["exit:felint@0-end"]},
-        "compose": {"see": [{"id": "sterling", "min": 0.3}], "open": False},
+        "compose": {"see": [{"id": "sterling"}, {"id": "felint"}], "open": False},
     },
 
-    # ---------------------------------------------------------------- 09 CONTRAST (the flooded mine)
+    # ---------------------------------------------------------------- 09 CONTRAST (greedy stallholder, twelve buyers)
     "09": {
-        "set": "mine-morning",
-        "cam": {"shot": "wide", "subject": "sam", "blend": 0.36,
-                "azimuth": -24, "azimuthTo": 12, "elevation": 10, "elevationTo": 4, "fov": 54, "fovTo": 48},
+        "set": "market-square",
+        "cam": {"shot": "two_shot", "subject": "two:felint,sterling", "blend": 0.34, "azimuth": 16, "azimuthTo": -14,
+                "fov": 46, "fovTo": 42},
         "figs": {
-            "sam":     {"at": [0.0, 0.0, 6.0], "facing": 0, "look": "cam"},
-            "builder": {"at": [-4.2, 0.0, 3.4], "facing": 20, "look": "sam"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "sterling"},
+            "sterling": {"at": [-1.6, 0.0, -3.0], "facing": 0, "look": "felint"},
+            "v1":       {"at": [1.2, 0.0, -1.4], "facing": 300, "look": "felint"},
+            "v2":       {"at": [4.0, 0.0, -2.2], "facing": 310, "look": "felint"},
         },
         "acts": {
-            "sam":     [{"kind": "talk", "f": 2, "len": 36}, {"kind": "expr", "f": "@floods", "expr": "sad"},
-                        {"kind": "point", "f": "@floods", "len": 28, "target": [0.0, 0.4, 12.0]}],
-            "builder": [{"kind": "armsCrossed", "f": 4, "len": 50}],
+            "felint":   [{"kind": "talk", "f": 2, "len": 56}, {"kind": "armsCrossed", "f": "@price", "len": 40}],
+            "sterling": [{"kind": "talk", "f": 4, "len": 50}],
+            "v1":       [{"kind": "raise", "f": "@Ten", "len": 26, "side": "r"}],
         },
-        "compose": {"see": [{"id": "sam"}, {"name": "seam", "at": [0.0, 0.8, 14.0]}], "open": False},
+        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}], "open": False},
     },
 
-    # ---------------------------------------------------------------- 10 CONTRAST (Felint cuts to five)
+    # ---------------------------------------------------------------- 10 CONTRAST (offers climb)
     "10": {
         "set": "market-square",
-        "cam": {"shot": "two_shot", "subject": "two:felint,sterling", "blend": 0.34,
-                "azimuth": 16, "azimuthTo": -14, "fov": 46, "fovTo": 42},
+        "cam": {"shot": "medium", "subject": "sterling", "blend": 0.3, "azimuth": -14, "azimuthTo": 8,
+                "fov": 44, "fovTo": 40},
         "figs": {
-            "felint":   {"at": [0.0, 0.0, 1.4], "facing": 180, "look": "sterling"},
-            "sterling": {"at": [-1.4, 0.0, -3.0], "facing": 15, "look": "felint"},
+            "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "felint"},
+            "v1":       {"at": [1.3, 0.0, -2.0], "facing": 300, "look": "felint"},
+            "v2":       {"at": [3.6, 0.0, -2.8], "facing": 310, "look": "felint"},
         },
         "acts": {
-            "felint":   [{"kind": "talk", "f": 2, "len": 40}, {"kind": "handsBehindBack", "f": "@five", "len": 30}],
-            "sterling": [{"kind": "expr", "f": "@five", "expr": "happy"}],
+            "sterling": [{"kind": "talk", "f": 2, "len": 54}],
+            "v1":       [{"kind": "raise", "f": "@it", "len": 22, "side": "r"}],
+            "v2":       [{"kind": "raise", "f": "@it", "len": 22, "side": "l"}],
         },
-        "raw": {"signs": [{"id": "price", "text": "5", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "end"]}]},
-        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}], "open": False},
+        "compose": {"see": [{"id": "sterling"}, {"id": "v2"}], "open": False},
     },
 
     # ---------------------------------------------------------------- 11 PAYOFF (price is a promise, not a fact)
     "11": {
         "set": "market-square",
-        "cam": {"shot": "establishing", "subject": "felint", "blend": 0.32,
-                "azimuth": -28, "azimuthTo": -10, "elevation": 9, "elevationTo": 5, "fov": 52, "fovTo": 46},
+        "cam": {"shot": "establishing", "subject": "felint", "blend": 0.32, "azimuth": -28, "azimuthTo": -10,
+                "elevation": 9, "elevationTo": 5, "fov": 52, "fovTo": 46},
         "figs": {
-            "felint":   {"at": [0.0, 0.0, 1.4], "facing": 180, "look": "cam"},
-            "sterling": {"at": [2.8, 0.0, -2.4], "facing": 340, "look": "felint"},
-            "sam":      {"at": [-3.2, 0.0, -2.6], "facing": 30, "look": "felint"},
-            "maya":     {"at": [-5.6, 0.0, -0.8], "facing": 40, "look": "felint"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "cam"},
+            "sterling": {"at": [-3.0, 0.0, -2.6], "facing": 20, "look": "felint"},
         },
-        "acts": {
-            "felint": [{"kind": "talk", "f": 2, "len": 46}, {"kind": "present", "f": "@trade", "len": 28, "target": [0.0, 1.3, 0.0]}],
-        },
-        "raw": {"signs": [{"id": "price", "text": "20", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "@today"]},
-                          {"id": "price2", "text": "5", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": ["@today", "end"]}]},
-        "compose": {"see": [{"id": "felint"}, {"name": "board", "at": [0.0, 2.7, -0.4]}], "open": False},
+        "acts": {"felint": [{"kind": "talk", "f": 2, "len": 60}, {"kind": "shakeHead", "f": "@huge", "len": 28}]},
+        "compose": {"see": [{"id": "felint"}, {"name": "board", "at": [0.0, 2.7, -0.4]}], "open": True},
     },
 
-    # ---------------------------------------------------------------- 12 LOOP (Frame-0 staging again)
+    # ---------------------------------------------------------------- 12 CONTRAST (the flooded mine)
     "12": {
+        "set": "mine-morning",
+        "cam": {"shot": "wide", "subject": "sam", "blend": 0.36, "azimuth": 20, "azimuthTo": -8,
+                "elevation": 8, "elevationTo": 3, "fov": 54, "fovTo": 48},
+        "figs": {"sam": {"at": [-1.2, 0.0, 2.4], "facing": 180, "look": "cam"}},
+        "acts": {"sam": [{"kind": "talk", "f": 2, "len": 66}, {"kind": "shrug", "f": "@holds", "len": 30}]},
+        "compose": {"see": [{"id": "sam"}], "open": True},
+    },
+
+    # ---------------------------------------------------------------- 13 PAYOFF (felint cuts to five)
+    "13": {
         "set": "market-square",
-        "cam": {"shot": "two_shot", "subject": "two:felint,sterling", "blend": 0.36,
-                "azimuth": 14, "azimuthTo": -16, "elevation": 3, "elevationTo": 4, "fov": 42, "fovTo": 46},
+        "cam": {"shot": "two_shot", "subject": "two:felint,sterling", "blend": 0.34, "azimuth": -16, "azimuthTo": 14,
+                "elevation": 3, "elevationTo": 4, "fov": 42, "fovTo": 46},
         "figs": {
-            "felint":   {"at": [0.0, 0.0, 1.4], "facing": 180, "look": "sterling"},
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "sterling"},
             "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "felint"},
-            "v1":       {"at": [-4.4, 0.0, -3.6], "facing": 25, "look": "felint"},
         },
         "acts": {
-            "felint":   [{"kind": "talk", "f": 0, "len": 40}, {"kind": "wave", "f": "@subscribe", "len": 28}],
-            "sterling": [{"kind": "lift", "f": "@pickaxe", "len": 26, "item": "diamond_pickaxe"}],
+            "felint":   [{"kind": "talk", "f": 2, "len": 56}],
+            "sterling": [{"kind": "reach", "f": "@Felint", "len": 30, "side": "r"}],
+        },
+        "raw": {"signs": [{"id": "price", "text": "5", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "end"]}]},
+        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}, {"name": "board", "at": [0.0, 2.7, -0.4]}], "open": False},
+    },
+
+    # ---------------------------------------------------------------- 14 LOOP (price is not written into the thing)
+    "14": {
+        "set": "market-square",
+        "cam": {"shot": "push", "subject": {"at": [0.0, 2.5, 0.0], "h": 1.0}, "blend": 0.3,
+                "azimuth": 8, "azimuthTo": -6, "fov": 42, "fovTo": 36},
+        "figs": {"sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "cam"}},
+        "acts": {"sterling": [{"kind": "talk", "f": 2, "len": 58}, {"kind": "point", "f": "@to", "len": 24, "target": [0.0, 2.7, -0.4]}]},
+        "compose": {"see": [{"name": "board", "at": [0.0, 2.7, -0.4]}], "open": False},
+    },
+
+    # ---------------------------------------------------------------- 15 PAYOFF (twenty, then five)
+    "15": {
+        "set": "market-square",
+        "cam": {"shot": "medium", "subject": "felint", "blend": 0.3, "azimuth": -10, "azimuthTo": 12,
+                "fov": 44, "fovTo": 40},
+        "figs": {
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "cam"},
+            "sterling": {"at": [-2.4, 0.0, -2.8], "facing": 25, "look": "felint"},
+        },
+        "acts": {"felint": [{"kind": "talk", "f": 2, "len": 62}, {"kind": "present", "f": "@villager", "len": 26, "target": [0.0, 1.3, 0.0]}]},
+        "raw": {"signs": [{"id": "price", "text": "20", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "@villager"]},
+                          {"id": "price2", "text": "5", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": ["@villager", "end"]}]},
+        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}, {"name": "board", "at": [0.0, 2.7, -0.4]}], "open": False},
+    },
+
+    # ---------------------------------------------------------------- 16 LOOP (ten emeralds, one pickaxe)
+    "16": {
+        "set": "market-square",
+        "cam": {"shot": "two_shot", "subject": "two:felint,sterling", "blend": 0.3, "azimuth": 18, "azimuthTo": -12,
+                "elevation": 5, "elevationTo": 4, "fov": 46, "fovTo": 42},
+        "figs": {
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "sterling"},
+            "sterling": {"at": [0.0, 0.0, -3.4], "facing": 0, "look": "felint"},
+        },
+        "acts": {
+            "felint":   [{"kind": "talk", "f": 2, "len": 44}],
+            "sterling": [{"kind": "nod", "f": "@offers", "len": 24}],
         },
         "raw": {"signs": [{"id": "price", "text": "10", "at": [0.0, 2.72, -0.55], "size": 1.5, "f": [0, "end"]}]},
-        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}], "open": False},
+        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}, {"name": "board", "at": [0.0, 2.7, -0.4]}], "open": False},
+    },
+
+    # ---------------------------------------------------------------- 17 CTA (the board is just a number)
+    "17": {
+        "set": "market-square",
+        "cam": {"shot": "wide", "subject": "felint", "blend": 0.34, "azimuth": 24, "azimuthTo": -6,
+                "elevation": 9, "elevationTo": 6, "fov": 52, "fovTo": 46},
+        "figs": {
+            "felint":   {"at": [0.0, 0.0, 2.4], "facing": 180, "look": "cam"},
+            "sterling": {"at": [-3.0, 0.0, -2.6], "facing": 20, "look": "felint"},
+        },
+        "acts": {
+            "felint":   [{"kind": "talk", "f": 2, "len": 46}, {"kind": "wave", "f": "@greedy", "len": 30}],
+            "sterling": [{"kind": "wave", "f": "@greedy", "len": 30}],
+        },
+        "compose": {"see": [{"id": "felint"}, {"id": "sterling"}, {"name": "board", "at": [0.0, 2.7, -0.4]}], "open": True},
     },
 }
+
 
 PROJECT = {
     "continuous": True,

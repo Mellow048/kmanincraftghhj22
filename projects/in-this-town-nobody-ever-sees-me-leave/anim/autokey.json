@@ -99,18 +99,18 @@
         },
         "mayor": {
           "at": [
-            6.9,
+            5.6,
             0.0,
-            3.3
+            6.2
           ],
           "facing": 250,
           "look": "kid"
         },
         "farmer": {
           "at": [
-            -6.2,
+            -6.0,
             0.0,
-            2.6
+            5.4
           ],
           "facing": 90
         },
@@ -199,7 +199,7 @@
           },
           {
             "kind": "lift",
-            "f": "@torch",
+            "f": "@torches",
             "len": 26,
             "side": "r"
           },
@@ -268,7 +268,7 @@
           },
           {
             "kind": "point",
-            "f": "@gate",
+            "f": "@back",
             "len": 30,
             "target": [
               0.0,
@@ -280,12 +280,12 @@
         "kid": [
           {
             "kind": "talk",
-            "f": "@nights",
+            "f": "@comes",
             "len": 34
           },
           {
             "kind": "expr",
-            "f": "@asked",
+            "f": "@back",
             "expr": "worried"
           }
         ]
@@ -411,7 +411,7 @@
           },
           {
             "kind": "expr",
-            "f": "@music",
+            "f": "@me",
             "expr": "happy"
           }
         ]
@@ -456,12 +456,12 @@
         "kid": [
           {
             "kind": "lookUp",
-            "f": "@behind",
+            "f": "@said",
             "len": 30
           },
           {
             "kind": "expr",
-            "f": "@behind",
+            "f": "@said",
             "expr": "worried"
           }
         ]
@@ -513,7 +513,7 @@
         "kid": [
           {
             "kind": "point",
-            "f": "@torch",
+            "f": "@before",
             "len": 30,
             "target": [
               -3.0,
@@ -523,7 +523,7 @@
           },
           {
             "kind": "expr",
-            "f": "@minute",
+            "f": "@someone",
             "expr": "shock"
           }
         ]
@@ -573,17 +573,17 @@
         "kid": [
           {
             "kind": "panicJump",
-            "f": "@faster",
+            "f": "@lantern",
             "len": 18
           },
           {
             "kind": "expr",
-            "f": "@faster",
+            "f": "@lantern",
             "expr": "worried"
           },
           {
             "kind": "lookUp",
-            "f": "@ran",
+            "f": "@and",
             "len": 24
           }
         ]
@@ -614,7 +614,7 @@
       "figs": {
         "kid": {
           "at": [
-            -5.2,
+            -4.7,
             0.0,
             33.0
           ],
@@ -625,7 +625,7 @@
           "at": [
             -10.4,
             0.0,
-            34.6
+            36.6
           ],
           "facing": 120,
           "look": "kid"
@@ -635,7 +635,7 @@
         "kid": [
           {
             "kind": "expr",
-            "f": "@water",
+            "f": "@The",
             "expr": "shock"
           }
         ],
@@ -689,14 +689,14 @@
           "at": [
             -10.4,
             0.0,
-            34.6
+            36.6
           ],
           "facing": 120,
           "look": "kid"
         },
         "kid": {
           "at": [
-            -6.4,
+            -4.4,
             0.0,
             33.4
           ],
@@ -713,19 +713,19 @@
           },
           {
             "kind": "headShake",
-            "f": "@mob",
+            "f": "@me",
             "len": 26
           },
           {
             "kind": "expr",
-            "f": "@mob",
+            "f": "@me",
             "expr": "neutral"
           }
         ],
         "kid": [
           {
             "kind": "expr",
-            "f": "@villager",
+            "f": "@itself",
             "expr": "shock"
           }
         ]
@@ -761,14 +761,14 @@
           "walk": {
             "via": [
               [
-                -9.4,
+                -1.5,
                 0.0,
-                35.4
+                35.0
               ],
               [
-                -8.2,
+                -1.9,
                 0.0,
-                33.0
+                31.0
               ]
             ],
             "start": 10,
@@ -777,7 +777,7 @@
         },
         "kid": {
           "at": [
-            -5.6,
+            -4.7,
             0.0,
             33.6
           ],
@@ -789,14 +789,14 @@
         "lum": [
           {
             "kind": "wave",
-            "f": "@lips",
+            "f": "@I",
             "len": 24
           }
         ],
         "kid": [
           {
             "kind": "expr",
-            "f": "@lips",
+            "f": "@I",
             "expr": "worried"
           }
         ]
@@ -857,12 +857,12 @@
           },
           {
             "kind": "nod",
-            "f": "@followed",
+            "f": "@later",
             "len": 22
           },
           {
             "kind": "expr",
-            "f": "@followed",
+            "f": "@later",
             "expr": "happy"
           }
         ]
@@ -915,9 +915,9 @@
         },
         "mayor": {
           "at": [
-            6.9,
+            5.6,
             0.0,
-            3.3
+            6.2
           ],
           "facing": 250,
           "look": "kid"
@@ -942,9 +942,9 @@
         },
         "lum": {
           "at": [
-            -5.6,
+            -10.4,
             0.0,
-            2.8
+            36.6
           ],
           "facing": 60,
           "look": "kid"
@@ -978,26 +978,26 @@
         "kid": [
           {
             "kind": "wave",
-            "f": "@sunrise",
+            "f": "@step",
             "len": 28
           },
           {
             "kind": "expr",
-            "f": "@sunrise",
+            "f": "@step",
             "expr": "happy"
           }
         ],
         "mayor": [
           {
             "kind": "lift",
-            "f": "@torch",
+            "f": "@with",
             "len": 30
           }
         ],
         "farmer": [
           {
             "kind": "thumbsUp",
-            "f": "@waiting",
+            "f": "@with",
             "len": 24
           }
         ],
@@ -1011,7 +1011,7 @@
         "lum": [
           {
             "kind": "nod",
-            "f": "@awake",
+            "f": "@was",
             "len": 20
           }
         ]
@@ -1049,9 +1049,9 @@
       "figs": {
         "mayor": {
           "at": [
-            6.9,
+            5.6,
             0.0,
-            3.3
+            6.2
           ],
           "facing": 250,
           "look": "kid"
@@ -1075,7 +1075,7 @@
           },
           {
             "kind": "give",
-            "f": "@whenever",
+            "f": "@then",
             "len": 28,
             "to": "kid"
           }
@@ -1083,7 +1083,7 @@
         "kid": [
           {
             "kind": "reach",
-            "f": "@whenever",
+            "f": "@then",
             "len": 26,
             "target": [
               5.6,
@@ -1093,7 +1093,7 @@
           },
           {
             "kind": "expr",
-            "f": "@whenever",
+            "f": "@then",
             "expr": "excited"
           }
         ]
@@ -1133,9 +1133,9 @@
         },
         "mayor": {
           "at": [
-            6.4,
+            5.2,
             0.0,
-            3.4
+            5.6
           ],
           "facing": 250,
           "look": "kid"
@@ -1145,12 +1145,12 @@
         "kid": [
           {
             "kind": "expr",
-            "f": "@alone",
+            "f": "@one",
             "expr": "sad"
           },
           {
             "kind": "nod",
-            "f": "@because",
+            "f": "@never",
             "len": 26
           }
         ],
@@ -1197,7 +1197,7 @@
         },
         "mayor": {
           "at": [
-            5.8,
+            5.3,
             0.0,
             3.4
           ],
@@ -1215,9 +1215,9 @@
         },
         "lum": {
           "at": [
-            -5.4,
+            -1.5,
             0.0,
-            2.6
+            35.0
           ],
           "facing": 60,
           "look": "kid"
@@ -1232,14 +1232,14 @@
           },
           {
             "kind": "wave",
-            "f": "@subscribe",
+            "f": "@stopped",
             "len": 30
           }
         ],
         "mayor": [
           {
             "kind": "wave",
-            "f": "@together",
+            "f": "@the",
             "len": 26
           }
         ]
