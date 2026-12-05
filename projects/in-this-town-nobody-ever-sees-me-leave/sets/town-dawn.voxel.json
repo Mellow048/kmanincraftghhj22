@@ -3495,5 +3495,48 @@
  "mobs": [],
  "props": [],
  "characters": [],
- "cameras": []
+ "cameras": [
+  {
+   "id": "dawn-crowd",
+   "position": [
+    6.0,
+    1.9,
+    -9.0
+   ],
+   "lookAt": [
+    0.4,
+    1.25,
+    1.0
+   ],
+   "fov": 52
+  },
+  {
+   "id": "dawn-gate",
+   "position": [
+    -3.2,
+    1.65,
+    5.0
+   ],
+   "lookAt": [
+    0.6,
+    1.35,
+    0.0
+   ],
+   "fov": 46
+  },
+  {
+   "id": "dawn-wide",
+   "position": [
+    12.0,
+    3.6,
+    -16.0
+   ],
+   "lookAt": [
+    0.0,
+    1.3,
+    2.0
+   ],
+   "fov": 56
+  }
+ ]
 }

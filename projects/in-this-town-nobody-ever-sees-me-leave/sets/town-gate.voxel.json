@@ -3269,5 +3269,48 @@
  "mobs": [],
  "props": [],
  "characters": [],
- "cameras": []
+ "cameras": [
+  {
+   "id": "gate-wide",
+   "position": [
+    9.0,
+    6.4,
+    -16.0
+   ],
+   "lookAt": [
+    0.0,
+    1.4,
+    0.0
+   ],
+   "fov": 54
+  },
+  {
+   "id": "gate-queue",
+   "position": [
+    -1.2,
+    1.95,
+    -6.0
+   ],
+   "lookAt": [
+    0.2,
+    1.25,
+    6.0
+   ],
+   "fov": 56
+  },
+  {
+   "id": "gate-close",
+   "position": [
+    -2.6,
+    1.6,
+    3.4
+   ],
+   "lookAt": [
+    0.6,
+    1.45,
+    0.2
+   ],
+   "fov": 42
+  }
+ ]
 }

@@ -183,7 +183,10 @@ def build_town_gate() -> dict:
     blk((8, 0, -5), "ba")
     blk((9, 0, -5), "ba")
     blk((8, 1, -6), "la")
-    return _wrap("town-gate", "sunset", OPS, 36, 120)
+    return _wrap("town-gate", "sunset", OPS, 36, 120,
+                 cameras={"gate-wide": ((9.0, 6.4, -16.0), [0.0, 1.4, 0.0], 54),
+                          "gate-queue": ((-1.2, 1.95, -6.0), [0.2, 1.25, 6.0], 56),
+                          "gate-close": ((-2.6, 1.6, 3.4), [0.6, 1.45, 0.2], 42)})
 
 
 def build_night_road() -> dict:
@@ -227,7 +230,11 @@ def build_night_road() -> dict:
     for z in (12, 22, 44):
         blk((4, 0, z), "po")
         blk((-5, 0, z + 1), "da")
-    return _wrap("night-road", "night", OPS, 24, 96)
+    return _wrap("night-road", "night", OPS, 24, 96,
+                 cameras={"road-walk": ((0.6, 1.75, 4.0), [0.0, 1.30, 12.0], 54),
+                          "road-back": ((-1.4, 1.70, 14.0), [0.2, 1.25, 4.0], 52),
+                          "road-pool": ((-3.0, 1.85, 40.0), [-10.0, 1.05, 33.0], 48),
+                          "road-far": ((6.5, 8.5, 20.0), [0.0, 1.2, 33.0], 54)})
 
 
 def build_town_dawn() -> dict:
@@ -251,7 +258,10 @@ def build_town_dawn() -> dict:
     for x in range(-22, 23, 5):
         blk((x, 0, -25), "po")
         blk((x + 2, 0, -26), "da")
-    return _wrap("town-dawn", "day", OPS, 36, 124)
+    return _wrap("town-dawn", "day", OPS, 36, 124,
+                 cameras={"dawn-crowd": ((6.0, 1.90, -9.0), [0.4, 1.25, 1.0], 52),
+                          "dawn-gate": ((-3.2, 1.65, 5.0), [0.6, 1.35, 0.0], 46),
+                          "dawn-wide": ((12.0, 3.6, -16.0), [0.0, 1.3, 2.0], 56)})
 
 
 def build_night_yard() -> dict:
@@ -281,10 +291,12 @@ def build_night_yard() -> dict:
         blk((x, 0, 16), "ol")
         blk((x, 1, 16), "ol")
         fill((x - 1, 2, 15), (x + 1, 4, 17), "lv")
-    return _wrap("night-yard", "night", OPS, 18, 70)
+    return _wrap("night-yard", "night", OPS, 18, 70,
+                 cameras={"yard-window": ((3.4, 1.7, 6.4), [-0.4, 1.5, -1.0], 46),
+                          "yard-fence": ((-3.0, 1.6, 4.0), [0.6, 1.3, -2.0], 48)})
 
 
-def _wrap(set_id: str, preset: str, ops: list[dict], fog_near: int, fog_far: int) -> dict:
+def _wrap(set_id: str, preset: str, ops: list[dict], fog_near: int, fog_far: int, *, cameras: dict) -> dict:
     if MISSING:
         raise SystemExit(f"{set_id}: blocks not in SAFE: {sorted(MISSING)}")
     return {
@@ -299,7 +311,11 @@ def _wrap(set_id: str, preset: str, ops: list[dict], fog_near: int, fog_far: int
         "mobs": [],
         "props": [],
         "characters": [],
-        "cameras": [],
+        # the schema requires at least one mark (zod .min(1)): a set with none cannot be staged at all,
+        # which is what silently failed the first render of this film. These are establishing views; the
+        # film itself shoots the director's solved cameras.
+        "cameras": [{"id": cid, "position": list(pos), "lookAt": list(look), "fov": fov}
+                    for cid, (pos, look, fov) in cameras.items()],
     }
 
 
@@ -311,8 +327,11 @@ def main() -> None:
         "night-yard": build_night_yard,
     }
     for name, fn in sets.items():
-        (HERE / f"{name}.voxel.json").write_text(json.dumps(fn(), indent=1) + "\n", encoding="utf-8")
-        print(f"wrote sets/{name}.voxel.json")
+        d = fn()
+        for field in ("ops", "cameras"):
+            assert d[field], f"{name}: '{field}' is empty - mc-stage rejects the set (zod min(1))"
+        (HERE / f"{name}.voxel.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote sets/{name}.voxel.json  ({len(d['ops'])} ops, {len(d['cameras'])} marks)")
 
 
 if __name__ == "__main__":
