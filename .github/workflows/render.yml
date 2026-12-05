@@ -112,6 +112,19 @@ jobs:
           test -d "projects/$SLUG" || { echo "::error title=preflight::no project folder projects/$SLUG"; exit 1; }
           python3 scripts/preflight.py "$SLUG"
 
+      - name: Keep the staged worlds for local gate runs
+        # The staging gate needs the compiled world.json files, and they only exist after mc-stage runs, which needs
+        # the Minecraft asset manifest - which the dev sandbox does not have. So keep them: a run that stops at the
+        # gate then leaves behind everything needed to run `mcq gate` in a second, instead of a ~10 min CI round per
+        # staging fix. 40 MB for four sets; kept 7 days.
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staged-${{ inputs.composition }}
+          path: public/mc-preview/*/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Verify contract
         # typecheck is a hard gate. The repo-wide voxel contract also covers projects that are not being rendered;
         # their errors are reported but do not block this render (see the 'check:' lines).
