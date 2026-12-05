@@ -9,7 +9,7 @@
   "g": "grass_block",
   "d": "dirt",
   "cd": "coarse_dirt",
-  "p": "dirt_path",
+  "p": "coarse_dirt",
   "c": "cobblestone",
   "m": "mossy_cobblestone",
   "gr": "gravel",
