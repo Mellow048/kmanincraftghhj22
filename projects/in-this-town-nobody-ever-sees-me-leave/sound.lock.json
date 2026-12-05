@@ -1,0 +1,131 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-nobody-ever-sees-me-leave",
+  "mix": "projects/in-this-town-nobody-ever-sees-me-leave/audio/mix.mp3",
+  "seconds": 98.8333,
+  "built_from": {
+    "timing.json": "74feb36892d0ce9f03ef97187992e094669811c7",
+    "sound.json": "6b249b1af6488c29b3fcb13b11e716d215a50a2c",
+    "narration.mp3": "c34e695a9f0f2be7c707ed2a160e192e317de9e7"
+  },
+  "mix_sha1": "cedfdd8aa336353525761adb69f6fd2d37619f8b",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "04",
+      "mood": "curious",
+      "at": 6.73
+    },
+    {
+      "from": "18",
+      "mood": "sneak",
+      "at": 31.87
+    },
+    {
+      "from": "34",
+      "mood": "tense",
+      "at": 61.4
+    },
+    {
+      "from": "39",
+      "mood": "none",
+      "at": 69.33
+    },
+    {
+      "from": "40",
+      "mood": "dark",
+      "at": 70.63
+    },
+    {
+      "from": "47",
+      "mood": "hope",
+      "at": 83.3
+    },
+    {
+      "from": "52",
+      "mood": "sad",
+      "at": 93.0
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 4,
+  "measured": {
+    "musicUnderVoiceDb": 18.5,
+    "secondsWithoutMusic": 1.6,
+    "bedsUnderVoiceDb": 27.8,
+    "sfx": 128,
+    "sfxPerMinute": 77.7,
+    "sfxKinds": 24,
+    "longestGapSeconds": 3.5,
+    "longestGapAt": 57.5,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 16.0,
+    "voiceOverRestWorstDb": 6.9,
+    "voiceOverRestWorst": [
+      {
+        "db": 6.9,
+        "t": 80.9,
+        "cue": "45",
+        "sounding": [
+          "bell",
+          "sting"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 76.6,
+        "cue": "43",
+        "sounding": [
+          "ding",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 8.3,
+        "t": 35.5,
+        "cue": "19",
+        "sounding": [
+          "gust"
+        ]
+      },
+      {
+        "db": 9.0,
+        "t": 67.0,
+        "cue": "37",
+        "sounding": [
+          "step_grass",
+          "sting"
+        ]
+      },
+      {
+        "db": 9.3,
+        "t": 3.6,
+        "cue": "02",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 9.5,
+        "t": 65.8,
+        "cue": "36",
+        "sounding": [
+          "step_grass",
+          "sting",
+          "whoosh"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.1,
+    "limiterMaxDb": 0.5
+  },
+  "failures": []
+}

@@ -1,75 +1,61 @@
 #!/usr/bin/env python3
 """
-build_shots.py — writes anim/shots.json (TIMELINE ONLY, ids match narration.md clip order)
-for `in-this-town-nobody-ever-sees-me-leave`.
+build_shots.py — writes SHOTLIST.md from the three files that actually drive the film, so they cannot drift.
 
-The timeline gets its real frame numbers from `npm run narration -- build <slug>` (word-aligned).
-Until that runs, each shot carries a `trans` + a nominal `dur` (seconds) so the plan is reviewable and
-`check_shotlist.py` can run: `[{"id":"01","a":0,"b":0,...}]` would break the tools, so we emit the
-scaffold shape the existing projects use (a/b from the nominal WPM estimate) and let narration.py
-overwrite a/b at build time.
+Why generated: the rejected version kept a hand-written 30-row storyboard next to a 16-shot autokey.json and
+nothing compared them, so 14 shots were billed in the shotlist and never staged. (`build.py` now fails on that too,
+but a storyboard that is generated from the staging cannot even claim a shot that does not exist.)
+
+Reads: anim/shots.json (the word-aligned clock), anim/autokey.json (set, camera, cast, acts), narration.md (the line).
+Writes: SHOTLIST.md
 """
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-
-# (id, clip/section, set, camera preset, trans, nominal seconds, what the frame must show)
-SHOTS = [
-    ("01", "01-hook",        "town-gate",  "gate-wide",     "cut",   7.0, "kid walking out through the gate at sunset, torches on the wall"),
-    ("02", "01-hook",        "town-gate",  "gate-road",     "cut",   6.0, "kid on the road holding a torch, gate behind"),
-    ("03", "02-setup",       "town-gate",  "gate-mayor",    "cut",   7.5, "mayor standing between kid and gate, lantern lit"),
-    ("04", "02-setup",       "town-gate",  "gate-close",    "cut",   7.0, "mayor's face, lantern blown out"),
-    ("05", "03-complication","night-road", "road-walk",     "cut",   8.0, "kid walking the dusk road, forest on both sides"),
-    ("06", "03-complication","night-road", "road-back",     "cut",   7.5, "kid looking back, torch left on the road"),
-    ("07", "03-complication","night-road", "road-far",      "cut",   7.0, "the road folding away, torch far off"),
-    ("08", "04-escalation",  "night-road", "road-walk",     "cut",   8.0, "kid hurrying, something tracking behind"),
-    ("09", "04-escalation",  "night-road", "road-pool",     "cut",   8.5, "the water, a shape walking when he stops"),
-    ("10", "05-twist",       "night-road", "road-pool",     "cut",   7.5, "villager by the water, finger to lips"),
-    ("11", "05-twist",       "night-road", "road-shelter",  "cut",   7.0, "villager turning back toward the gate, lantern"),
-    ("12", "06-choice",      "night-road", "road-far",      "cut",   8.0, "footprints side by side, kid deciding"),
-    ("13", "07-payoff",      "town-dawn",  "dawn-wide",     "cut",   8.0, "sunrise gate, town awake, crowd waiting"),
-    ("14", "07-payoff",      "town-dawn",  "dawn-mayor",    "cut",   7.5, "mayor holding a new torch"),
-    ("15", "07-payoff",      "town-dawn",  "dawn-gate",     "cut",   7.5, "mayor's face, the handover"),
-    ("16", "08-end",         "town-dawn",  "dawn-crowd",    "cut",   8.0, "kid and the crowd at the open gate"),
-]
-
-
-def wrap(text: str, n: int) -> str:
-    words, lines, cur = text.split(), [], ""
-    for w in words:
-        if len(cur) + len(w) + 1 > n:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = (cur + " " + w).strip()
-    if cur:
-        lines.append(cur)
-    return "\n".join("    " + l for l in lines)
+PROJ = HERE.parent
 
 
 def main() -> None:
-    out = []
-    for sid, clip, set_id, preset, trans, secs, shows in SHOTS:
-        out.append({
-            "id": sid,
-            "clip": clip,
-            "set": set_id,
-            "cam": preset,
-            "trans": trans,
-            "dur": secs,
-            "shows": shows,
-        })
-    doc = {
-        "fps": 30,
-        "note": "a/b frames + cues are written by `npm run narration -- build <slug>`; keep ids 1:1 with narration.md",
-        "shots": out,
-        "cuts": {"max": 1, "budget": "1 hard cut in the whole short (0-1 max); everything else chains with cam blend"},
-    }
-    (HERE / "shots.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote anim/shots.json ({len(out)} shots, {sum(s[5] for s in SHOTS):.1f}s nominal)")
+    timing = json.loads((HERE / "shots.json").read_text(encoding="utf-8"))
+    auto = json.loads((HERE / "autokey.json").read_text(encoding="utf-8"))
+    md = (PROJ / "narration.md").read_text(encoding="utf-8").split("```narration")[1].split("```")[0]
+    lines = {}
+    for line in md.splitlines():
+        m = re.match(r"\s*\[(\d\d)\]\s*(.+)", line)
+        if m:
+            lines[m.group(1)] = m.group(2).strip()
+
+    rows = []
+    for s in timing["shots"]:
+        sid = s["id"]
+        st = auto["shots"].get(sid)
+        line = lines.get(sid, "")
+        if st is None:
+            rows.append(f"| {sid} | {s['a'] / 30:.1f}-{s['b'] / 30:.1f} | **NO STAGING** | — | — | {line} |")
+            continue
+        cam = st.get("cam") or {}
+        shot = cam.get("shot") or cam.get("move") or "?"
+        cast = ", ".join(st.get("figs") or {})
+        see = ", ".join(x.get("id") or x.get("name") or "?" for x in (st.get("compose") or {}).get("see") or [])
+        acts = "; ".join(f"{who}: {', '.join(a['kind'] for a in lst)}"
+                         for who, lst in (st.get("acts") or {}).items() if lst)
+        rows.append(f"| {sid} | {s['a'] / 30:.1f}-{s['b'] / 30:.1f} | {st['set']} | {shot} | {cast} | {line} |"
+                    + (f" {acts} |" if acts else " |")
+                    + (f" _sees {see}_ |" if see else " |"))
+
+    head = (
+        "# SHOTLIST — in-this-town-nobody-ever-sees-me-leave\n\n"
+        "Generated by `anim/build_shots.py` from `anim/shots.json` + `anim/autokey.json` + `narration.md`.\n"
+        "Do not hand-edit: stage the shot, then regenerate.\n\n"
+        f"{len(timing['shots'])} shots, {timing['shots'][-1]['b'] / 30:.1f}s.\n\n"
+        "| shot | seconds | set | camera | cast | line | acts |\n|---|---|---|---|---|---|---|\n"
+    )
+    (PROJ / "SHOTLIST.md").write_text(head + "\n".join(rows) + "\n", encoding="utf-8")
+    print(f"wrote SHOTLIST.md ({len(rows)} shots, {sum('NO STAGING' in r for r in rows)} unstaged)")
 
 
 if __name__ == "__main__":

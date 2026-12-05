@@ -385,6 +385,22 @@ def build_all():
     )
     specs.append(("itt_red", s))
 
+    # 7b. InThisTown Lantern Walkers (the leavers' green shirt / the one who waits on the road)
+    s = SkinCanvas(7)
+    s.paint_head("#e8bb94", "#2f2118", "#24361f", hair_style="classic")
+    s.paint_outfit(
+        skin_hex="#e8bb94", torso_hex="#3f7d3a", arms_hex="#356b31", legs_hex="#3b4256",
+        shoes_hex="#2a2f3d", shirt_v_hex="#e9e6d8", belt_hex="#2a2f3d",
+    )
+    specs.append(("itt_lantern", s))
+    s = SkinCanvas(7)
+    s.paint_head("#dba47c", "#1c1a17", "#2d3a2a", hair_style="fluffy")
+    s.paint_outfit(
+        skin_hex="#dba47c", torso_hex="#2f6b7a", arms_hex="#285c69", legs_hex="#2c3340",
+        shoes_hex="#e6e1d4", shirt_v_hex="#dfe8e6", belt_hex="#232a33",
+    )
+    specs.append(("itt_walker", s))
+
     # 8-10. Explainer Secondary Citizens (from legacy Topics/Explainer/cast.tsx)
     s = SkinCanvas(8)
     s.paint_head("#d9a47c", "#211d1a", "#2f3d4c", hair_style="classic")

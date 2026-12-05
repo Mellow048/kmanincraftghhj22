@@ -1,0 +1,492 @@
+{
+ "schemaVersion": "1.0.0",
+ "kind": "VoxelSet",
+ "id": "night-yard",
+ "theme": "village",
+ "mcVersion": "1.21.10",
+ "palette": {
+  "g": "grass_block",
+  "d": "dirt",
+  "cd": "coarse_dirt",
+  "c": "cobblestone",
+  "m": "mossy_cobblestone",
+  "cw": "cobblestone_wall",
+  "sb": "stone_bricks",
+  "op": "oak_planks",
+  "ol": "oak_log",
+  "lv": "oak_leaves",
+  "os": "oak_slab",
+  "of": "oak_fence",
+  "sp": "spruce_planks",
+  "sl": "spruce_log",
+  "sv": "spruce_leaves",
+  "gl": "glass",
+  "la": "lantern",
+  "tn": "torch",
+  "ba": "barrel",
+  "hy": "hay_block",
+  "wa": "water",
+  "lp": "lily_pad",
+  "po": "poppy",
+  "da": "dandelion",
+  "sg": "short_grass",
+  "be": "bell",
+  "cf": "campfire",
+  "ww": "white_wool",
+  "cs": "cobblestone_stairs",
+  "ch": "chest",
+  "ct": "crafting_table",
+  "fu": "furnace",
+  "bk": "bookshelf",
+  "fb": "flower_pot"
+ },
+ "ops": [
+  {
+   "op": "fill",
+   "from": [
+    -12,
+    -2,
+    -10
+   ],
+   "to": [
+    12,
+    -2,
+    14
+   ],
+   "block": "d"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -12,
+    -1,
+    -10
+   ],
+   "to": [
+    12,
+    -1,
+    14
+   ],
+   "block": "g"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -2,
+    -1,
+    4
+   ],
+   "to": [
+    2,
+    -1,
+    22
+   ],
+   "block": "cd"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -8,
+    0,
+    -6
+   ],
+   "to": [
+    2,
+    3,
+    -5
+   ],
+   "block": "op"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -8,
+    4,
+    -7
+   ],
+   "to": [
+    3,
+    4,
+    -4
+   ],
+   "block": "sp"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -4,
+    1,
+    -5
+   ],
+   "to": [
+    -3,
+    2,
+    -5
+   ],
+   "block": "gl"
+  },
+  {
+   "op": "block",
+   "at": [
+    -5,
+    0,
+    -5
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    -2,
+    2,
+    -6
+   ],
+   "block": "fb"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    -2
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    0
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    2
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    4
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    6
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    8
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    10
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    12
+   ],
+   "block": "of"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    6
+   ],
+   "block": "a"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    5
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    -6,
+    0,
+    2
+   ],
+   "block": "po"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    0,
+    2
+   ],
+   "block": "po"
+  },
+  {
+   "op": "block",
+   "at": [
+    4,
+    0,
+    2
+   ],
+   "block": "po"
+  },
+  {
+   "op": "block",
+   "at": [
+    5,
+    0,
+    8
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    5,
+    1,
+    8
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    5,
+    2,
+    8
+   ],
+   "block": "tn"
+  },
+  {
+   "op": "block",
+   "at": [
+    -10,
+    0,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    -10,
+    1,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -11,
+    2,
+    15
+   ],
+   "to": [
+    -9,
+    4,
+    17
+   ],
+   "block": "lv"
+  },
+  {
+   "op": "block",
+   "at": [
+    -6,
+    0,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    -6,
+    1,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -7,
+    2,
+    15
+   ],
+   "to": [
+    -5,
+    4,
+    17
+   ],
+   "block": "lv"
+  },
+  {
+   "op": "block",
+   "at": [
+    -2,
+    0,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    -2,
+    1,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -3,
+    2,
+    15
+   ],
+   "to": [
+    -1,
+    4,
+    17
+   ],
+   "block": "lv"
+  },
+  {
+   "op": "block",
+   "at": [
+    2,
+    0,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    2,
+    1,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    1,
+    2,
+    15
+   ],
+   "to": [
+    3,
+    4,
+    17
+   ],
+   "block": "lv"
+  },
+  {
+   "op": "block",
+   "at": [
+    6,
+    0,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    6,
+    1,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    5,
+    2,
+    15
+   ],
+   "to": [
+    7,
+    4,
+    17
+   ],
+   "block": "lv"
+  },
+  {
+   "op": "block",
+   "at": [
+    10,
+    0,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    10,
+    1,
+    16
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    9,
+    2,
+    15
+   ],
+   "to": [
+    11,
+    4,
+    17
+   ],
+   "block": "lv"
+  }
+ ],
+ "sky": {
+  "preset": "night",
+  "fogNear": 18,
+  "fogFar": 70
+ },
+ "mobs": [],
+ "props": [],
+ "characters": [],
+ "cameras": []
+}

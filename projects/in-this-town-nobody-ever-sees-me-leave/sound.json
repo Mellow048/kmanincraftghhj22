@@ -1,72 +1,687 @@
 {
-  "music": {
-    "track": "assets/music/InThisTownMusic.aac",
-    "gain": -16,
-    "sections": [
-      {
-        "from": "01",
-        "mood": "town"
-      },
-      {
-        "from": "05",
-        "mood": "tense",
-        "gain": -2
-      },
-      {
-        "from": "10",
-        "mood": "hope",
-        "gain": -4
-      },
-      {
-        "from": "13",
-        "mood": "hope",
-        "gain": 0
-      }
-    ]
-  },
-  "beds": [
-    {
-      "kind": "wind",
-      "from": "05",
-      "to": "12",
-      "gain": -26
-    }
-  ],
-  "sfx": [
-    {
-      "cue": "01",
-      "sfx": "whoosh",
-      "trim": 0
-    },
-    {
-      "cue": "03",
-      "sfx": "lantern_light",
-      "trim": 0
-    },
-    {
-      "cue": "06",
-      "sfx": "torch_place",
-      "trim": 0.05
-    },
-    {
-      "cue": "09",
-      "sfx": "water_ripple",
-      "trim": 0
-    },
-    {
-      "cue": "10",
-      "sfx": "breath_catch",
-      "trim": 0
-    },
-    {
-      "cue": "13",
-      "sfx": "bell_dawn",
-      "trim": 0
-    },
-    {
-      "cue": "16",
-      "sfx": "chime",
-      "trim": 0
-    }
+ "film": "in-this-town-nobody-ever-sees-me-leave",
+ "music": {
+  "track": "assets/music/InThisTownMusic.aac",
+  "gain": -16,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "town",
+    "why": "The town as he knew it."
+   },
+   {
+    "from": "04",
+    "mood": "curious",
+    "why": "A question nobody answers."
+   },
+   {
+    "from": "18",
+    "mood": "sneak",
+    "gain": -4,
+    "why": "Night: the boots, the lantern, the mayor awake."
+   },
+   {
+    "from": "34",
+    "mood": "tense",
+    "gain": -2,
+    "why": "Something is walking behind him."
+   },
+   {
+    "from": "39",
+    "mood": "none",
+    "why": "The held breath before the turn."
+   },
+   {
+    "from": "40",
+    "mood": "dark",
+    "gain": -3,
+    "why": "The reveal comes back lower."
+   },
+   {
+    "from": "47",
+    "mood": "hope",
+    "why": "Sunrise: the town was never the danger."
+   },
+   {
+    "from": "52",
+    "mood": "sad",
+    "gain": -2,
+    "why": "The reason, then the button. Never cheerful."
+   }
   ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "08",
+   "bed": "village"
+  },
+  {
+   "from": "18",
+   "to": "27",
+   "bed": "night"
+  },
+  {
+   "from": "28",
+   "to": "46",
+   "bed": "wind",
+   "trim": -4
+  },
+  {
+   "from": "47",
+   "to": "54",
+   "bed": "crowd",
+   "trim": -6
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "whoosh",
+   "why": "cut in on the gate queue"
+  },
+  {
+   "cue": "01",
+   "word": "sunset",
+   "sfx": "gust",
+   "dur": 1.8,
+   "trim": -2,
+   "why": "open ground past the gate"
+  },
+  {
+   "cue": "02",
+   "sfx": "swish",
+   "why": "cut to the hands: the lantern doesn't need a sound, the cut does"
+  },
+  {
+   "cue": "02",
+   "word": "ever",
+   "sfx": "sting",
+   "trim": -3,
+   "why": "'not ever': the fact lands"
+  },
+  {
+   "cue": "03",
+   "word": "why",
+   "sfx": "tick",
+   "trim": -5,
+   "why": "nobody will say why"
+  },
+  {
+   "cue": "04",
+   "sfx": "swish",
+   "why": "cut to the two-shot"
+  },
+  {
+   "cue": "04",
+   "word": "go",
+   "sfx": "blip",
+   "trim": -4,
+   "why": "the mayor's non-answer"
+  },
+  {
+   "cue": "05",
+   "word": "going",
+   "sfx": "bell",
+   "f": 392,
+   "ring": 1.4,
+   "trim": -4,
+   "why": "the gate bell answers for him (returns at 11 and 45)"
+  },
+  {
+   "cue": "06",
+   "word": "watched",
+   "sfx": "tick",
+   "why": "he turns to watch the gate"
+  },
+  {
+   "cue": "07",
+   "sfx": "whoosh_low",
+   "trim": -2,
+   "why": "cut to the leaver from behind"
+  },
+  {
+   "cue": "07",
+   "word": "lantern",
+   "sfx": "sparkle",
+   "trim": -2,
+   "why": "THE PLANT: a lantern in every hand (returns at 20, 40, 49, 54)"
+  },
+  {
+   "cue": "08",
+   "word": "single",
+   "sfx": "plink",
+   "trim": -3,
+   "why": "'every single one'"
+  },
+  {
+   "cue": "08",
+   "word": "one",
+   "sfx": "plink",
+   "trim": -4,
+   "pitch": 1.08,
+   "why": "the same note again"
+  },
+  {
+   "cue": "09",
+   "sfx": "whoosh",
+   "why": "cut to the town wide"
+  },
+  {
+   "cue": "09",
+   "word": "small",
+   "sfx": "step_grass",
+   "trim": -3,
+   "why": "feet on the road"
+  },
+  {
+   "cue": "10",
+   "sfx": "swish",
+   "why": "cut to the smith"
+  },
+  {
+   "cue": "10",
+   "word": "midnight",
+   "sfx": "clank",
+   "trim": -2,
+   "why": "the hammer on the anvil"
+  },
+  {
+   "cue": "10",
+   "word": "baker",
+   "sfx": "rustle",
+   "trim": -3,
+   "why": "sleeves"
+  },
+  {
+   "cue": "11",
+   "sfx": "swish",
+   "why": "cut to the baker"
+  },
+  {
+   "cue": "11",
+   "word": "well",
+   "sfx": "plink",
+   "trim": -2,
+   "pitch": 0.9,
+   "why": "a drop into the well"
+  },
+  {
+   "cue": "11",
+   "word": "bell",
+   "sfx": "bell",
+   "f": 523,
+   "ring": 1.2,
+   "trim": -5,
+   "why": "the bell is named and rings"
+  },
+  {
+   "cue": "12",
+   "word": "bench",
+   "sfx": "creak",
+   "trim": -3,
+   "why": "the bench nobody sits on"
+  },
+  {
+   "cue": "12",
+   "word": "road",
+   "sfx": "gust",
+   "dur": 1.2,
+   "trim": -2,
+   "why": "the bench faces the open road"
+  },
+  {
+   "cue": "13",
+   "sfx": "whoosh",
+   "trim": -3,
+   "why": "pull back from the bench"
+  },
+  {
+   "cue": "13",
+   "word": "life",
+   "sfx": "chime",
+   "trim": -4,
+   "why": "it was a good life"
+  },
+  {
+   "cue": "14",
+   "word": "leave",
+   "sfx": "drop",
+   "trim": -3,
+   "why": "the question that turns the film"
+  },
+  {
+   "cue": "15",
+   "sfx": "swish",
+   "why": "cut to the baker"
+  },
+  {
+   "cue": "15",
+   "word": "long",
+   "sfx": "gust",
+   "dur": 1.4,
+   "trim": -5,
+   "why": "'the road is long'"
+  },
+  {
+   "cue": "16",
+   "sfx": "swish",
+   "why": "cut to the smith"
+  },
+  {
+   "cue": "16",
+   "word": "dark",
+   "sfx": "whoosh_low",
+   "trim": -1,
+   "why": "'the road is dark'"
+  },
+  {
+   "cue": "17",
+   "sfx": "whoosh",
+   "trim": -2,
+   "why": "whip to the farmer"
+  },
+  {
+   "cue": "17",
+   "word": "walked",
+   "sfx": "step_grass",
+   "repeat": 4,
+   "every": 0.22,
+   "trim": 1,
+   "why": "he walks off"
+  },
+  {
+   "cue": "18",
+   "sfx": "whoosh",
+   "why": "cut to the bedroom window at night"
+  },
+  {
+   "cue": "18",
+   "word": "boots",
+   "sfx": "step_stone",
+   "repeat": 4,
+   "every": 0.34,
+   "trim": -1,
+   "why": "boots on the road outside"
+  },
+  {
+   "cue": "19",
+   "word": "empty",
+   "sfx": "gust",
+   "dur": 1.6,
+   "trim": -3,
+   "why": "the empty road"
+  },
+  {
+   "cue": "20",
+   "word": "lantern",
+   "sfx": "pop",
+   "trim": -2,
+   "why": "THE PLANT RETURNS: the lantern left in the dirt"
+  },
+  {
+   "cue": "20",
+   "word": "dirt",
+   "sfx": "plink",
+   "trim": -5,
+   "why": "it settles in the dust"
+  },
+  {
+   "cue": "21",
+   "sfx": "swish",
+   "why": "cut to the mayor"
+  },
+  {
+   "cue": "21",
+   "word": "awake",
+   "sfx": "tick",
+   "trim": -4,
+   "why": "already awake"
+  },
+  {
+   "cue": "22",
+   "word": "long",
+   "sfx": "heartbeat",
+   "trim": -4,
+   "why": "he stares at the lantern"
+  },
+  {
+   "cue": "23",
+   "word": "alone",
+   "sfx": "sting",
+   "trim": -4,
+   "why": "the rule, with no reason"
+  },
+  {
+   "cue": "24",
+   "word": "away",
+   "sfx": "step_grass",
+   "repeat": 4,
+   "every": 0.26,
+   "trim": -2,
+   "why": "he walks away"
+  },
+  {
+   "cue": "25",
+   "sfx": "whoosh",
+   "trim": -3,
+   "why": "cut up to his face"
+  },
+  {
+   "cue": "25",
+   "word": "silence",
+   "sfx": "tick",
+   "trim": -3,
+   "why": "the silence he names"
+  },
+  {
+   "cue": "26",
+   "word": "lamp",
+   "sfx": "rustle",
+   "trim": -2,
+   "why": "packing the bag"
+  },
+  {
+   "cue": "26",
+   "word": "plan",
+   "sfx": "blip",
+   "trim": -3,
+   "why": "the plan"
+  },
+  {
+   "cue": "27",
+   "word": "decided",
+   "sfx": "step_grass",
+   "repeat": 6,
+   "every": 0.3,
+   "trim": -2,
+   "why": "he sets off"
+  },
+  {
+   "cue": "28",
+   "sfx": "whoosh",
+   "why": "cut to the road at night"
+  },
+  {
+   "cue": "28",
+   "word": "easy",
+   "sfx": "step_grass",
+   "repeat": 6,
+   "every": 0.3,
+   "trim": -2,
+   "why": "the easy walk"
+  },
+  {
+   "cue": "29",
+   "word": "smaller",
+   "sfx": "whoosh_low",
+   "trim": -3,
+   "why": "the pull back: the town shrinks"
+  },
+  {
+   "cue": "30",
+   "sfx": "swish",
+   "why": "cut to the low angle"
+  },
+  {
+   "cue": "30",
+   "word": "folding",
+   "sfx": "creak",
+   "trim": -1,
+   "why": "the road gives under him"
+  },
+  {
+   "cue": "31",
+   "sfx": "whoosh",
+   "trim": -2,
+   "why": "over the shoulder to the gate"
+  },
+  {
+   "cue": "31",
+   "word": "behind",
+   "sfx": "thud",
+   "trim": -3,
+   "why": "a step he did not take"
+  },
+  {
+   "cue": "32",
+   "word": "lantern",
+   "sfx": "place",
+   "trim": -2,
+   "why": "he sets the lantern down"
+  },
+  {
+   "cue": "33",
+   "word": "town",
+   "sfx": "sting",
+   "trim": -6,
+   "why": "the lantern is on the other side of town"
+  },
+  {
+   "cue": "34",
+   "sfx": "whoosh_low",
+   "why": "cut to the walk"
+  },
+  {
+   "cue": "34",
+   "word": "behind",
+   "sfx": "step_grass",
+   "repeat": 5,
+   "every": 0.3,
+   "trim": -1,
+   "why": "the follower's feet, out of sync"
+  },
+  {
+   "cue": "35",
+   "word": "pace",
+   "sfx": "step_stone",
+   "repeat": 5,
+   "every": 0.3,
+   "trim": -2,
+   "why": "exactly his pace"
+  },
+  {
+   "cue": "36",
+   "word": "kept",
+   "sfx": "sting",
+   "trim": -6,
+   "why": "it keeps walking"
+  },
+  {
+   "cue": "37",
+   "sfx": "whoosh",
+   "why": "the run"
+  },
+  {
+   "cue": "37",
+   "word": "ran",
+   "sfx": "step_grass",
+   "repeat": 8,
+   "every": 0.2,
+   "trim": -1,
+   "why": "full stride"
+  },
+  {
+   "cue": "38",
+   "word": "lungs",
+   "sfx": "heartbeat",
+   "repeat": 2,
+   "every": 0.42,
+   "trim": -3,
+   "why": "out of breath"
+  },
+  {
+   "cue": "39",
+   "word": "left",
+   "sfx": "riser",
+   "dur": 1.4,
+   "trim": -3,
+   "why": "rises into the turn"
+  },
+  {
+   "cue": "40",
+   "word": "lantern",
+   "sfx": "boom",
+   "trim": -3,
+   "why": "THE REVEAL: he turns and holds the lantern up"
+  },
+  {
+   "cue": "41",
+   "word": "too",
+   "sfx": "chime",
+   "trim": -3,
+   "why": "it has a lantern too"
+  },
+  {
+   "cue": "42",
+   "sfx": "swish",
+   "why": "cut to the two-shot"
+  },
+  {
+   "cue": "42",
+   "word": "player",
+   "sfx": "blip",
+   "trim": -3,
+   "why": "a player, not a monster"
+  },
+  {
+   "cue": "42",
+   "word": "green",
+   "sfx": "rustle",
+   "trim": -4,
+   "why": "the green shirt"
+  },
+  {
+   "cue": "43",
+   "word": "two",
+   "sfx": "ding",
+   "note": "E6",
+   "trim": -2,
+   "why": "it is carrying two"
+  },
+  {
+   "cue": "44",
+   "sfx": "whoosh",
+   "trim": -3,
+   "why": "orbit to the other side"
+  },
+  {
+   "cue": "44",
+   "word": "alone",
+   "sfx": "sting",
+   "trim": -7,
+   "why": "nobody comes back alone"
+  },
+  {
+   "cue": "45",
+   "word": "lantern",
+   "sfx": "bell",
+   "f": 330,
+   "ring": 1.6,
+   "trim": -6,
+   "why": "the mayor is the one giving them"
+  },
+  {
+   "cue": "46",
+   "word": "mayor",
+   "sfx": "boom",
+   "trim": -4,
+   "why": "he understands: the reveal's boom comes back smaller"
+  },
+  {
+   "cue": "47",
+   "sfx": "whoosh",
+   "why": "cut to sunrise over the gate"
+  },
+  {
+   "cue": "47",
+   "word": "sunrise",
+   "sfx": "chime",
+   "trim": -2,
+   "why": "the town awake"
+  },
+  {
+   "cue": "47",
+   "word": "lantern",
+   "sfx": "sparkle",
+   "trim": -3,
+   "why": "a new lantern"
+  },
+  {
+   "cue": "48",
+   "word": "want",
+   "sfx": "blip",
+   "trim": -3,
+   "why": "'whenever you want'"
+  },
+  {
+   "cue": "49",
+   "sfx": "swish",
+   "why": "cut to the hands"
+  },
+  {
+   "cue": "49",
+   "word": "alone",
+   "sfx": "chime",
+   "trim": -2,
+   "why": "the handover lands on 'alone'"
+  },
+  {
+   "cue": "50",
+   "word": "walked",
+   "sfx": "step_grass",
+   "repeat": 6,
+   "every": 0.3,
+   "trim": -2,
+   "why": "walking together to the gate"
+  },
+  {
+   "cue": "51",
+   "word": "alone",
+   "sfx": "ding",
+   "note": "E6",
+   "trim": -3,
+   "why": "the line repeats, so does the note"
+  },
+  {
+   "cue": "52",
+   "sfx": "whoosh_low",
+   "trim": -3,
+   "why": "low hero on the mayor"
+  },
+  {
+   "cue": "52",
+   "word": "light",
+   "sfx": "sparkle",
+   "trim": -2,
+   "why": "the light"
+  },
+  {
+   "cue": "53",
+   "word": "why",
+   "sfx": "drop",
+   "trim": -3,
+   "why": "the reason rewrites the first line"
+  },
+  {
+   "cue": "54",
+   "sfx": "whoosh",
+   "trim": -3,
+   "why": "cut back into the town"
+  },
+  {
+   "cue": "54",
+   "word": "lantern",
+   "sfx": "sparkle",
+   "trim": -3,
+   "why": "keep your lantern lit"
+  },
+  {
+   "cue": "54",
+   "word": "lit",
+   "sfx": "chime",
+   "trim": -2,
+   "why": "the last note"
+  }
+ ]
 }
