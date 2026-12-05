@@ -21,6 +21,7 @@ import { useThree } from "@react-three/fiber";
 import { chickState, ghostLook } from "./chick";
 import { buildThunder, piglinIdle, syncThunder } from "./thunder";
 import { BLOCK_DISPLAY, blockItem, isBlockItem } from "../props/BlockItem";
+import { buildExprPlane, getExprTexture, mobExprState } from "./expr";
 
 /** the joint of a bending part: mid turns half, low the full angle (about the part's x axis) */
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
@@ -142,6 +143,7 @@ export const headAngles = (model: MobModel, at: THREE.Vector3, yawRad: number, p
 export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, pose: MobPose, acIn?: ActOffsets | null, legComp?: number) => {
   for (const g of parts.values()) {
     g.rotation.copy(g.userData.base as THREE.Euler);
+    g.scale.set(1, 1, 1);
     const b = g.userData.bend as Bend | undefined;
     if (b) { b.mid.rotation.x = 0; b.low.rotation.x = 0; b.mid.rotation.z = 0; b.low.rotation.z = 0; }
   }
@@ -223,6 +225,8 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
       const [roll, pitch] = zombieLurch(pose.age, pose.action !== "idle");
       head.rotation.z += roll; head.rotation.x += pitch;
     }
+    const { bounce } = mobExprState(pose.acts, pose.frame ?? 0);
+    head.scale.set(bounce[0], bounce[1], bounce[0]);
   }
   if (model.idle === "witch") witchIdle(model, parts, at, yawRad, pose);
   if (model.idle === "chicken") chickenIdle(parts, pose);
@@ -451,7 +455,9 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const hands = buildHands(model, b.parts, slots, tex[0]);
     // mc-thunder: the piglin's sword, the charged creeper's swirl shell
     const thunder = buildThunder(model, b.parts, slots);
-    return { ...b, digits, size, hands, thunder };
+    const exprOverlay = buildExprPlane(model, tex[0]);
+    if (exprOverlay) b.parts.get(model.head)?.add(exprOverlay.mesh);
+    return { ...b, digits, size, hands, thunder, exprOverlay };
   }, [model, skin, slots]);
   const yawRad = (-facing * Math.PI) / 180;
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
@@ -517,6 +523,14 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     }
     // lying down: the head mostly rests
     if (headG && hb && root && root.lie > 0) { const d = 1 - 0.75 * root.lie; headG.rotation.y = hb.y + (headG.rotation.y - hb.y) * d; headG.rotation.x = hb.x + (headG.rotation.x - hb.x) * d; }
+    if (built.exprOverlay) {
+      const { expr } = mobExprState(pose.acts, frame);
+      const { mesh, isPiglin, skinHex } = built.exprOverlay;
+      const exTex = getExprTexture(expr, isPiglin, skinHex);
+      const mat = mesh.material as THREE.MeshLambertMaterial;
+      if (mat.map !== exTex) { mat.map = exTex; mat.needsUpdate = true; }
+      mesh.visible = !!exTex;
+    }
     poseRaid(model, built.parts, rs, pose.age, pose.seed, pose.action);
     // a villager sitting / lying in bed: the robe's skirt follows the legs (over the lap)
     if (root && model.rig === "villager") {

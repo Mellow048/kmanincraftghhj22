@@ -1,25 +1,25 @@
-# Engaging Minecraft Shorts — Camera Choreography & Retention Rules (Zack D Style)
+# Engaging Minecraft Shorts — Camera Choreography & Retention Rules (Sketch_Engine + Zack D Style)
 
-> Framework contract for **Engaging Minecraft Shorts**: **The narrator is the baseline. The camera flies smoothly in one continuous 3D take (`0–1 cut max`) to show the EXACT subject being spoken right now — never teleporting between unrelated cuts, never locking off, never bending human arms backward.**
+> Framework contract for **Engaging Minecraft Shorts**: **The narrator is the baseline. The `Sketch_Engine` target-locked continuous camera (`cam_director.py`) glides in one continuous 3D take (`0–1 cut max`) to zoom right onto the exact face, hand, mob, or prop being spoken now — never zoomed-out specks, never teleporting between unrelated cuts, never locking off, never bending arms backward.**
 
 ## 1. The 4-Second "Why You're Here + Welcome" Hook (20k-Hit DNA)
-- **No mystery stalling:** In `0.0s–4.0s`, explain *who I am*, *who this town is*, and *the impossible vanilla Minecraft rule breaking our life* (e.g., *"In this town, nobody is allowed to touch me. Everyone else here is a Zombified Piglin."*).
-- **By `8–10s`:** Ground the family/origin (*mum, dad, found me as a baby*) so the viewer cares before the gags escalate.
-- **Narrator = Baseline:** Never mention *kids*, *mayor*, *table*, *snowball*, or *brewing stand* while the camera hides them behind a villager's back or shows an empty street. Put the named entity on screen **before or ON `@word`** via `"compose": {"see": [...]}`.
+- **Open inside the living world (Frame 1):** Never start in a dark empty corner box while narrating a town! Start in `0.0s–4.0s` right on the bustling town street introducing *who I am*, *who this town is*, and *the impossible vanilla Minecraft rule breaking our life*.
+- **Zoom into faces on names:** Whenever narration names a character (*Mum*, *Dad*, *merchant*, *raiders*) or emotional beat, target `"face:<id>"` with `face_closeup` / `reaction_closeup` (`SIZE_FRAC.close` / `medium`, `fov: 33–40`) — never leave them 10 blocks away at `fov 70`!
+- **By `8–12s`:** Pay off the origin/family context (*found as a baby*, etc.) using at most **1 cut (`cut: true`)**, keeping every connecting shot seamlessly chained via `mixPose`.
 
-## 2. Continuous Camera Flight (ZERO Teleports, ZERO Cast Popping, ZERO Scene Reuse)
-- **BAN Point-A-to-Point-B teleports:** Do NOT cut at every 2-second line! Set `"continuous": true, "maxCuts": 1` in `autokey.json`.
-- **BAN disabling/enabling/popping characters (`CAST_POP` FAIL):** NEVER vanish (`disable`) an actor in one shot and pop them back (`enable`) two shots later on the same set without a `cut`! Keep recurring cast in `"world"` or smoothly move actors offscreen before removing them (`gate.py` enforces `FAIL CAST_POP`).
-- **BAN lazy scene/spot reuse (`SCENE_REUSE` FAIL):** Stage each new beat in a genuinely **distinct spatial zone** of the set (e.g., Nether Shore -> House -> School -> Street -> Vault -> Cobblestone Pillar -> Forge -> Courtyard). Never bounce back and forth to the same camera corridor for unrelated beats (`gate.py` enforces `FAIL SCENE_REUSE`).
-- **Chain every beat (`from: "prev"`):** Start Shot `k+1` at the exact `(pos, look, fov)` where Shot `k` ended. Use `"move": "fly"` (with `"pos2"`, `"aim"`, `"fov2"`, optional `"lift"` arc) so the audience physically *watches* the camera swoop over roofs/bridges from one beat to the next!
-- **Persistent `"world"` cast:** Put shared street/town actors & props in `autokey.json`'s `"world"` per set so nothing pops in/out of existence during continuous camera flights.
-- **1 Cut Max (`cut: true`):** Reserve cuts strictly for true time/set jumps (e.g., Baby Basket flashback -> Present or Overworld/Nether transition). `gate.py` enforces `FAIL CAM_TELEPORT`, `FAIL EXCESS_CUTS`, `FAIL CAST_POP`, and `FAIL SCENE_REUSE` on continuous shorts.
-- **Zero locked-off frames:** Even during holds/reactions, chain `push`, `orbit`, `arc`, `crane`, `drop`, or `fly`. Compose subjects above the lower caption bar (`y 0.08..0.72`).
+## 2. Main Camera System (`scripts/mcshort/cam_director.py`)
+Ported directly from `Sketch_Engine` (`story_compiler.js`) as the primary camera engine in `autokey.py`:
+- **Portrait Sizing (`SIZE_FRAC`):** `wide (0.40)`, `full (0.58)`, `medium (0.88)`, `close (1.18)`, `ecu (1.45)`. Camera distance is computed automatically from subject height & lens FOV (`d = h / (frac * 2 * tan(fov/2))`), eliminating faraway specks.
+- **Presets (`shot`):** `establishing`, `wide`, `medium`, `closeup`, `face_closeup`, `reaction_closeup`, `two_shot`, `prop_closeup`, `over_shoulder`, `ots_dialogue`, `hero`, `dolly_focus`, `spot_distant`, `macro_wide`, `macro_spectacle`, `pull_back`.
+- **Targets (`subject`):** `"<actorId>"`, `"face:<actorId>"` (frames head + shoulders closely without ear clipping), `"two:<a,b>"` (frames both participants side-by-side), `"spot_name"`, or `{"at": [x, y, z], "h": 1.3}`.
+- **Sub-shot chaining & Reveal Snap-Zoom:** Chain multiple framings inside one audio shot with `"shots": [...]` or punch in `0.30–0.60s` early before a key word using `"reveal": {"word": "sword", "subject": "face:pmum", "shot": "reaction_closeup"}`.
+- **Continuous SLERP Transitions (`mixPose`):** Every shot blends smoothly out of the previous shot's live pose over `blend` seconds (`0.35–0.90s`), with only `1 cut max` (`maxCuts: 1`), zero `CAST_POP`, and zero `SCENE_REUSE`.
 
-## 3. Natural Anatomy, Full-Body Acting & Real FX (Ban Stiff/Broken Poses)
-- **BAN backward pointing/reaching (`BACKWARD_ARM` FAIL):** Humans cannot rotate shoulders 180° behind their backs. Always turn `facing` toward the target before `point`, `reach`, `knock`, `press`, or `mine`. (`acts.ts` also clamps `aimReach` anatomically; `gate.py` FAILs any target behind facing.)
-- **BAN stiff "lift-arm-only" acting:** Pair every reach/tap with head aim (`look`), body reaction (`walk`, `panicJump`, `doubleTake`, `headShake`, `crouchRun`, `fallBack`, `swordUp`), close physical distance (`<= 0.75 m`), and live 3D props (`items` flight arcs, `mines` cracks + block breaks, `doors` hinges, rising `steams` + `beams` light shafts).
+## 3. On-Camera Expressions & Elastic Head Bounce (`src/minecraft/mobs/expr.ts`)
+- Whenever any character (`player`, `piglin`, `piglin_brute`, or `CastCard`) changes expression (`{"kind": "expr", "f": "@word", "expr": "shock" | "worried" | "sad" | "angry" | "happy" | "excited" | "neutral"}`), trigger it **while framed on camera** (`face_closeup` / `reaction_closeup`).
+- Every expression transition triggers the exact `0.30s` (9-frame) elastic squash-and-stretch head bounce (`sy: 1.0 -> 0.80 -> 1.22 -> 1.0`, `sx/sz: 1.0 -> 1.18 -> 0.86 -> 1.0`) pivoted cleanly at the neck.
 
-## 4. Audio Pace & TTS Delay Ban (`<= 0.43s`)
-- **BAN 0.8s–1.0s Edge-TTS delays:** Run `scripts/narration.py build <slug> --require-alignment` (enforces `--max-pause 0.43` -> `~0.41–0.46s` max sentence pauses, `--gap 0.10` between clips). Reserve explicit `# clip ... wait 0.25..0.35` strictly for earned twist/punchline breaths.
-- **Word-locked `sound.json`:** Trigger dense SFX on spoken `"word"` cues (`>= 40/min`, no >2.5s dead gaps) + ambient `beds`, verified at `0` buried SFX in `sound.py` and `0 FAIL` in `mcq.py gate`.
+## 4. Seamless Infinite World & Natural Anatomy (`backdropLand.ts`, `gate.py`)
+- **BAN "1-Block Chunk Cutoff" Voids:** Both overworld (`day`/`sunset`/`night`) AND `nether` presets automatically extend endless rolling voxel terrain + trees/fungi into atmospheric fog (`backdropLand.ts`), paired with dense street architecture on both sides of camera corridors.
+- **BAN Backward Arms (`BACKWARD_ARM` FAIL):** Always turn `facing` toward targets before `point`, `reach`, `knock`, `press`, or `mine`.
+- **Audio Pace (`<= 0.43s` Gaps):** Build with `scripts/narration.py build <slug> --require-alignment` + word-locked SFX in `sound.json`.

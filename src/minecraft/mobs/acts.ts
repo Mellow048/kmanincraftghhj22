@@ -82,7 +82,9 @@ export type ActKind = "tap" | "wave" | "talk" | "point" | "headDrop" | "nod" | "
   | "headShake"
   // mc-villager pass 3 (06a): handsBehindBack = humanoid: both hands tucked behind the back (hiding something),
   // eased in over `ein` (default 7, small overshoot), held `len` (default 24) with a shifty sway, out over `eout` (10)
-  | "handsBehindBack";
+  | "handsBehindBack"
+  // Sketch_Engine port: facial expression switch + 0.30s elastic squash-and-stretch head bounce (mobs/expr.ts)
+  | "expr";
 /** a full-body pose: arm / leg euler offsets (rad, model space ZYX) and joint bends (rad; elbows - = forearm forward,
  *  knees + = shin back), head [yaw, pitch]. Poses blend by weight (normalised when they overlap). */
 export type Joints = {
@@ -139,6 +141,9 @@ export type Act = {
   baby?: string; baby2?: string;
   /** careTap: the tap glances off (slides along the face, the hand jerks back) */
   skid?: boolean;
+  /** expr act: expression state ("shock" | "happy" | "sad" | "angry" | "worried" | "excited" | "neutral") and head bounce toggle */
+  expr?: "neutral" | "shock" | "happy" | "sad" | "angry" | "worried" | "excited";
+  bounce?: boolean;
   /** tumble: feet points on the treads (world) the body bounces through; fs = the contact frame per point (default
    *  f + i * every); slam = frames squashed against the last point (a wall); f2 = when it rolls on to `to` over len */
   path?: [number, number, number][]; fs?: number[]; slam?: number; f2?: number;
@@ -1233,7 +1238,7 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
   });
   for (const a of acts) {
     const t = frame - a.f, k = a.amt ?? 1, side = a.side ?? "r", len = a.len ?? 0;
-    if (zombie || a.kind === "pose" || t < -14 || t > len + 16) continue;
+    if (zombie || a.kind === "pose" || a.kind === "expr" || t < -14 || t > len + 16) continue;
     if (a.kind === "tap" || a.kind === "reach" || a.kind === "point") {
       const tgt = a.target ? new THREE.Vector3(...a.target) : shoulderW(side).add(new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad));
       const aim = aimReach(M, shoulderW(side), tgt, side);

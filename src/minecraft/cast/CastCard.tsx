@@ -6,6 +6,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { INK, Pen, bodyFront, townsfolk, type ExprIn, type FrontOpts, type Outfit } from "./toon";
+import { exprBounceScale } from "../mobs/expr";
 
 /** metres per design unit (as the skill's cast: 1000 units = 2.16 m) */
 export const SU = 0.00216;
@@ -65,11 +66,13 @@ export type CastCardProps = {
   at: [number, number, number]; draw: CastDraw; tint: string; outline?: number; k?: number;
   /** squash (+, wider and shorter) / stretch (-), from the soles */
   squash?: number;
+  /** seconds since last expression change -> Sketch_Engine elastic squash-and-stretch pop */
+  exprAge?: number;
   /** extra objects that turn with the card (a held item), in card space: x right, y up, metres */
   children?: React.ReactNode;
 };
 
-export const CastCard: React.FC<CastCardProps> = ({ at, draw, tint, outline = 0, k = 1.4, squash = 0, children }) => {
+export const CastCard: React.FC<CastCardProps> = ({ at, draw, tint, outline = 0, k = 1.4, squash = 0, exprAge = -1, children }) => {
   const key = JSON.stringify({ ...draw, layers: draw.layers?.map((l) => l.src) });
   const tex = useMemo(() => {
     const t = new THREE.CanvasTexture(drawCast(draw, k, outline));
@@ -89,13 +92,14 @@ export const CastCard: React.FC<CastCardProps> = ({ at, draw, tint, outline = 0,
     g.rotation.y = Math.atan2(camera.position.x - at[0], camera.position.z - at[2]);
   });
   const depth = useMemo(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }), [tex]);
+  const [bx, by] = exprBounceScale(exprAge);
   return (
     <group position={at}>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} renderOrder={2}>
         <planeGeometry args={[0.9, 0.55]} />
         <meshBasicMaterial map={blobTexture()} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
       </mesh>
-      <group ref={yawGroup} scale={[1 + 0.6 * squash, 1 - squash, 1]}>
+      <group ref={yawGroup} scale={[(1 + 0.6 * squash) * bx, (1 - squash) * by, 1]}>
         <mesh geometry={geo} castShadow customDepthMaterial={depth} renderOrder={3}>
           <meshBasicMaterial map={tex} color={tint} alphaTest={0.5} side={THREE.DoubleSide} />
         </mesh>

@@ -123,15 +123,15 @@ const upTex = (b: CBlock): string => {
   for (const e of (b as unknown as { elements?: { faces?: Record<string, { tex?: string }> }[] }).elements ?? []) { const t = e.faces?.up?.tex; if (t) return t; }
   return "";
 };
-const GROUND = /grass_block_top|dirt|path|sand|gravel|stone|cobble|podzol|snow|mud|clay|deepslate|tuff|andesite|granite|diorite/;
+const GROUND = /grass_block_top|dirt|path|sand|gravel|stone|cobble|podzol|snow|mud|clay|deepslate|tuff|andesite|granite|diorite|netherrack|crimson_nylium|warped_nylium|blackstone|basalt|soul_sand|soul_soil|magma/;
 const isGround = (b: CBlock) => b.shape === "fluid" || ((b.shape === "cube" || b.shape === "model") && b.layer !== "translucent" && GROUND.test(upTex(b)));
-const isSoil = (b: CBlock) => /grass_block_top|block\/dirt$/.test(upTex(b));
+const isSoil = (b: CBlock) => /grass_block_top|block\/dirt$|netherrack|crimson_nylium|warped_nylium|soul_sand|soul_soil/.test(upTex(b));
 
 /** the backdrop's spec for a world: the file's, or the default for the sky preset (null = none) */
 export const specFor = (world: CompiledWorld, file?: BackdropSpec | null): BackdropSpec | null => {
   if (file?.off) return null;
   if (file) return file;
-  return ["day", "sunset", "night"].includes(world.sky.preset) ? {} : null;
+  return ["day", "sunset", "night", "nether"].includes(world.sky.preset) ? {} : null;
 };
 
 type Inst = Map<CBlock, Map<string, [number, number, number, number]>>; // block -> key -> [x, y, z, scale]
@@ -154,17 +154,20 @@ export const buildBackdrop = (w: CompiledWorld, spec: BackdropSpec) => {
   let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
   for (const k of tops.keys()) { const [x, z] = k.split(",").map(Number); x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); }
   const soilBlocks = w.blocks.filter((b) => isGround(b) && isSoil(b));
-  const grass = soilBlocks.find((b) => upTex(b).includes("grass_block_top")) ?? soilBlocks[0];
-  const dirt = w.blocks.find((b) => b.shape === "cube" && /block\/dirt$/.test(upTex(b))) ?? grass;
+  const isNether = w.sky.preset === "nether";
+  const grass = soilBlocks.find((b) => /grass_block_top|crimson_nylium/.test(upTex(b))) ?? soilBlocks[0];
+  const dirt = w.blocks.find((b) => b.shape === "cube" && (isNether ? /block\/netherrack$/.test(upTex(b)) : /block\/dirt$/.test(upTex(b)))) ?? grass;
   if (!grass && !sea) return null;
   const cubeUp = (re: RegExp) => w.blocks.find((b) => b.shape === "cube" && re.test(upTex(b)));
   const sand = cubeUp(/block\/sand$/) ?? dirt, gravel = cubeUp(/block\/gravel$/) ?? sand;
   const seabed = (dd: number) => (dd >= 3 ? gravel : sand);
   const SD = sea?.depth ?? 16;
-  const leaves = w.blocks.find((b) => /leaves/.test(upTex(b)));
+  const leaves = w.blocks.find((b) => (isNether ? /nether_wart_block|warped_wart_block/.test(upTex(b)) : /leaves/.test(upTex(b))));
   // trunks: oak first (spruce reads as dark pillars in the fog); the side texture tells (the top is the ring)
   const sideTex = (b: CBlock) => { for (const e of (b as unknown as { elements?: { faces?: Record<string, { tex?: string }> }[] }).elements ?? []) { const t = e.faces?.north?.tex; if (t) return t; } return ""; };
-  const log = w.blocks.find((b) => /oak_log$/.test(sideTex(b))) ?? w.blocks.find((b) => /birch_log$|spruce_log$/.test(sideTex(b)));
+  const log = isNether
+    ? (w.blocks.find((b) => /crimson_stem|warped_stem/.test(sideTex(b))) ?? w.blocks.find((b) => /blackstone|basalt/.test(sideTex(b))))
+    : (w.blocks.find((b) => /oak_log$/.test(sideTex(b))) ?? w.blocks.find((b) => /birch_log$|spruce_log$/.test(sideTex(b))));
   // the border column a ring cell continues: its ground height and block (roads carry on, soil turns to hills)
   const edgeAt = (x: number, z: number) => {
     const px = Math.max(x0, Math.min(x1, Math.round(x))), pz = Math.max(z0, Math.min(z1, Math.round(z)));
@@ -263,7 +266,7 @@ export const buildBackdrop = (w: CompiledWorld, spec: BackdropSpec) => {
     for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) if (!filled.has(`${x},${z}`)) seaQuads.push([x, z, 1]);
     seaOut = { y: sea.y + 8 / 9, quads: seaQuads, block: water };
   }
-  return { inst, groundY, rect: [x0, x1, z0, z1] as const, clouds: spec.clouds !== false, cloudY: groundY + 1 + (spec.cloudY ?? 70), cloudLayers: layersFor(spec, groundY), R, land, sea: seaOut };
+  return { inst, groundY, rect: [x0, x1, z0, z1] as const, clouds: spec.clouds ?? !isNether, cloudY: groundY + 1 + (spec.cloudY ?? 70), cloudLayers: layersFor(spec, groundY), R, land, sea: seaOut };
 };
 
 /** the cloud decks in world y: the spec's list, or the one classic deck at cloudY (threshold 0.6 = cover 0.4) */

@@ -45,12 +45,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from mcshort import core  # noqa: E402
+from mcshort import cam_director, core  # noqa: E402
 from mcshort.core import F, N, PLAYER, ZONE, cam, face, fig_box, lerp, named_cam, set_for, spot  # noqa: E402
 from mcshort.motion import T, route, still  # noqa: E402
 
 SPEC = {}
 _PREV_CAM = {}
+_PREV_POSE = {}
 EYE = 0.89          # eye height / figure height
 
 # move -> default amount (see ENGINE_API "Camera moves"): push/pull/drift/dolly_zoom/reveal = fraction of the
@@ -76,15 +77,19 @@ def load(path=None):
     p = Path(path) if path else core._lang_file(core.P / "anim", "autokey", "json")
     SPEC.clear()
     _PREV_CAM.clear()
+    _PREV_POSE.clear()
     if p.exists():
         SPEC.update(json.loads(p.read_text(encoding="utf-8")))
     SPEC.setdefault("cast", {})
     SPEC.setdefault("shots", {})
     SPEC.setdefault("world", {})
-    if SPEC.get("continuous"):
+    defs = SPEC.get("defaults") or {}
+    cont = SPEC.get("continuous", defs.get("continuous"))
+    if cont:
+        SPEC["continuous"] = True
         d = core.CFG.setdefault("direction", {})
         d.setdefault("continuous", True)
-        d.setdefault("maxCuts", SPEC.get("maxCuts", 1))
+        d.setdefault("maxCuts", SPEC.get("maxCuts", defs.get("maxCuts", 1)))
     if not path:                                     # one file per keying agent: anim/autokey/sec<n>.json (its own shots)
         lang = os.environ.get("MC_LANG")
         for f in sorted((core.P / os.environ.get("MC_AUTOKEY_DIR", "anim/autokey")).glob("*.json")):
@@ -143,9 +148,12 @@ def _base_cam(sid, c, allow_prev=True):
     if "pos" in c and "look" in c:
         return list(c["pos"]), list(c["look"]), c.get("fov", 50)
     got = named_cam(src) or named_cam(sid)
+    if got:
+        p, l, f = got
+        return list(p), list(l), c.get("fov", f)
+    if cam_director.is_director_cam(c) or SPEC.get("cameraEngine") == "sketch":
+        return [0.0, 1.8, 4.0], [0.0, 1.2, 0.0], c.get("fov", 44)
     assert got, f"{sid}: camera {src!r} is not in anchors.json cameras (and the shot has no camera of its own)"
-    p, l, f = got
-    return list(p), list(l), c.get("fov", f)
 
 
 def _merged_figs(sid, s, base):
@@ -482,13 +490,18 @@ def _resolve_raw(sid, obj):
                         if "@" in rest and ":" not in rest:
                             who, _, rng = rest.partition("@")
                             parts = rng.split("-", 1)
-                            if len(parts) == 2 and parts[1].isdigit():
+                            if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+                                a, b = int(parts[0]), int(parts[1])
+                            elif len(parts) == 2 and parts[1].isdigit():
                                 a = _fval(sid, "@" + rng)
                                 b = N(sid) + 12
                             elif len(parts) == 2:
-                                p0 = parts[0] if (parts[0].startswith("@") or parts[0] in ("mid", "end")) else ("@" + parts[0])
+                                if parts[0].isdigit():
+                                    a = int(parts[0])
+                                else:
+                                    p0 = parts[0] if (parts[0].startswith("@") or parts[0] in ("mid", "end")) else ("@" + parts[0])
+                                    a = _fval(sid, p0)
                                 p1 = parts[1] if (parts[1].startswith("@") or parts[1] in ("mid", "end") or parts[1].isdigit()) else ("@" + parts[1])
-                                a = _fval(sid, p0)
                                 b = int(p1) if str(p1).isdigit() else _fval(sid, p1)
                             else:
                                 p0 = rng if (rng.startswith("@") or rng in ("mid", "end") or rng.isdigit()) else ("@" + rng)
@@ -546,15 +559,38 @@ def auto(sid, prefix=None):
     base = s.get("set") or set_for(sid) or core.A.get("defaultSet")
     assert base, f"{sid}: no stage set (spec 'set', anchors shotSets or defaultSet)"
     c = s.get("cam") or {}
+    defs = SPEC.get("defaults") or {}
+    use_sketch = cam_director.is_director_cam(c) or bool(s.get("reveal")) or (SPEC.get("cameraEngine") == "sketch") or (defs.get("cameraEngine") == "sketch")
     from_prev = (c.get("from") == "prev") or (bool(SPEC.get("continuous")) and not s.get("cut") and "from" not in c and core.prv(sid) in _PREV_CAM)
-    pos, look, fov = _base_cam(sid, c, allow_prev=not s.get("cut"))
     keys, heights, mobs = _figs(sid, s, base=base)
-    if c.get("eye") in keys:
-        e = keys[c["eye"]][0]["at"]
-        y = e[1] + heights[c["eye"]] * EYE
-        look = [look[0], look[1] + (y - pos[1]), look[2]]
-        pos = [pos[0], y, pos[2]]
-    ck = _move(sid, c, pos, look, fov, keys, heights)
+    set_mobs = _set_mobs(base)
+    cells = _solid(base)
+    whips = []
+    if use_sketch and not ("pos" in c and "look" in c and c.get("move") in ("fly", "glide")):
+        ps = core.prv(sid)
+        prev_pose = None
+        if bool(SPEC.get("continuous", True)) and not s.get("cut") and not c.get("cut") and ps in _PREV_CAM:
+            p0, l0, f0 = _PREV_CAM[ps]
+            prev_pose = dict(_PREV_POSE[ps]) if ps in _PREV_POSE else {"pos": list(p0), "look": list(l0), "fov": float(f0)}
+            prev_pose.update({"pos": list(p0), "look": list(l0), "fov": float(f0)})
+        ck, end_pose, whips = cam_director.build_cam_keys(
+            sid, s, keys, heights, prev_pose, set_mobs, cells, continuous=bool(SPEC.get("continuous", True))
+        )
+        _PREV_POSE[sid] = dict(end_pose)
+        # Re-update any "cam" look targets using real solved frame-0 camera position
+        fmap = _merged_figs(sid, s, base)
+        for fid, fs in fmap.items():
+            if fs.get("look") == "cam" and fid in keys:
+                for k in keys[fid]:
+                    k["look"] = [round(v, 3) for v in ck[0]["pos"]]
+    else:
+        pos, look, fov = _base_cam(sid, c, allow_prev=not s.get("cut"))
+        if c.get("eye") in keys:
+            e = keys[c["eye"]][0]["at"]
+            y = e[1] + heights[c["eye"]] * EYE
+            look = [look[0], look[1] + (y - pos[1]), look[2]]
+            pos = [pos[0], y, pos[2]]
+        ck = _move(sid, c, pos, look, fov, keys, heights)
     env = base
     w_props = list((SPEC.get("world") or {}).get(base, {}).get("props") or [])
     props = w_props + list(s.get("props") or [])         # e.g. [{"id": "pick", "item": "netherite_pickaxe", "heldBy": "griefer"}]: a held item
@@ -562,10 +598,10 @@ def auto(sid, prefix=None):
         from mcshort.waves import cast_set
         props = [{"at": None, "facing": 0, **p} for p in props]
         env = cast_set(base, f"{prefix or SPEC.get('prefix', 'a')}{sid}", mobs=mobs, props=props)
-    note = "no fit"
-    if s.get("fit", not from_prev) and not s.get("pov") and not from_prev:
+        cells = _solid(env)
+    note = "sketch ok" if use_sketch else "no fit"
+    if not use_sketch and s.get("fit", not from_prev) and not s.get("pov") and not from_prev:
         # Include static set mobs referenced in `frame` or `compose.see`, plus `compose.see` point landmarks
-        set_mobs = _set_mobs(base)
         fit_keys = dict(keys)
         fit_heights = dict(heights)
         for mid, (mat, mfc, mh) in set_mobs.items():
@@ -580,7 +616,7 @@ def auto(sid, prefix=None):
             if "at" in it:
                 r = it.get("f") or [0, "end"]
                 see_pts.append(((F(sid, r[0]), F(sid, r[1], N(sid) - 1)), _pt(it["at"])))
-        note = fit(sid, ck, fit_keys, fit_heights, who, _solid(env), see_pts=see_pts)
+        note = fit(sid, ck, fit_keys, fit_heights, who, cells, see_pts=see_pts)
     _ca, _cb, _ck = core.seg(ck, N(sid) - 1)
     _fov_end = _ca["fov"] + (_cb["fov"] - _ca["fov"]) * _ck
     _PREV_CAM[sid] = (core.at_frame(ck, N(sid) - 1, "pos"), core.at_frame(ck, N(sid) - 1, "look"), _fov_end)
@@ -591,16 +627,15 @@ def auto(sid, prefix=None):
         d["revisit"] = True
     if c.get("shake"):                  # impact shakes: [{"f": "@BOOM", "amp": 0.3, "len": 12}]
         d["shake"] = [{"f": F(sid, x.get("f", 0)), "amp": x.get("amp", 0.3), "len": x.get("len", 12)} for x in c["shake"]]
-    # Emit directional whip-pan blur whenever a camera move specifies "whip" (or "blur": true)
-    whips = []
-    cur_f = 0
-    for sg in (c.get("moves") or [c]):
-        f0 = max(F(sid, sg.get("start", 0)), cur_f)
-        mv = sg.get("move", "drift")
-        f1 = max(f0 + 1, F(sid, sg["end"], N(sid) - 1) if "end" in sg else (f0 + LEN[mv] if mv in LEN else N(sid) - 1))
-        if mv == "whip" or sg.get("blur"):
-            whips.append({"f": f0, "len": max(4, f1 - f0), "dir": sg.get("dir", "h"), "amt": sg.get("blur", 1.0) if not isinstance(sg.get("blur"), bool) else 1.0})
-        cur_f = f1
+    if not use_sketch:
+        cur_f = 0
+        for sg in (c.get("moves") or [c]):
+            f0 = max(F(sid, sg.get("start", 0)), cur_f)
+            mv = sg.get("move", "drift")
+            f1 = max(f0 + 1, F(sid, sg["end"], N(sid) - 1) if "end" in sg else (f0 + LEN[mv] if mv in LEN else N(sid) - 1))
+            if mv == "whip" or sg.get("blur"):
+                whips.append({"f": f0, "len": max(4, f1 - f0), "dir": sg.get("dir", "h"), "amt": sg.get("blur", 1.0) if not isinstance(sg.get("blur"), bool) else 1.0})
+            cur_f = f1
     if whips:
         d["whip"] = whips
     if s.get("pov"):
@@ -619,6 +654,26 @@ def auto(sid, prefix=None):
         d["held"] = held
     if s.get("raw"):
         d.update(_resolve_raw(sid, s["raw"]))
+    if use_sketch:
+        tags = list(d.get("tags") or [])
+        if not any(isinstance(t, str) and t.startswith("lead:") for t in tags):
+            subj = (c.get("shots")[0].get("subject") if c.get("shots") else c.get("subject")) or cam_director._default_subject(s, keys)
+            lid = None
+            if isinstance(subj, str):
+                if subj.startswith("face:"):
+                    lid = subj[5:]
+                elif subj.startswith("two:"):
+                    lid = subj[4:].split(",")[0].strip()
+                elif subj in keys:
+                    lid = subj
+            if not lid or lid not in keys:
+                for it in (s.get("compose") or {}).get("see") or []:
+                    if it.get("id") and it["id"] in keys:
+                        lid = it["id"]
+                        break
+            if lid and lid in keys:
+                tags.append(f"lead:{lid}")
+                d["tags"] = tags
     if s.get("compose"):
         d["compose"] = _compose(sid, s["compose"])
     d["autokey"] = note

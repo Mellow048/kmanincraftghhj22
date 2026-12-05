@@ -19,11 +19,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def ensure_assets():
+    """Bootstrap gitignored Mojang vanilla textures + procedural FX if absent on a fresh checkout."""
+    mc_assets = ROOT / "mc-assets"
+    fx_index = ROOT / "public" / "mc-preview" / "_fx" / "index.json"
+    has_vanilla = (mc_assets / "vanilla").is_dir() and any((mc_assets / "vanilla").iterdir())
+    if not (mc_assets / "manifest.json").is_file() or not has_vanilla:
+        print("Bootstrapping Minecraft vanilla textures via scripts/setup_assets.py ...")
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "setup_assets.py")], cwd=ROOT, check=True)
+    if not fx_index.is_file() and (ROOT / "scripts" / "mc_fx_textures.py").is_file():
+        print("Generating procedural FX textures via scripts/mc_fx_textures.py ...")
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "mc_fx_textures.py")], cwd=ROOT, check=True)
+
+
 def stage_demo():
+    ensure_assets()
     subprocess.run([sys.executable, str(ROOT / "demo" / "build_demo.py")], cwd=ROOT, check=True)
 
 
 def stage_project(slug: str, base: str = "short", no_gate: bool = False):
+    ensure_assets()
     proj = ROOT / "projects" / slug
     if not proj.is_dir():
         raise SystemExit(f"Unknown composition or project: {slug}")
@@ -38,6 +53,9 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
             ["node", str(ROOT / "src" / "director" / "mc.ts"), "mc-stage", str(vox), "--out", str(out)],
             cwd=ROOT, check=True,
         )
+        bd = sets_dir / f"{set_id}.backdrop.json"
+        if bd.is_file():
+            shutil.copy2(bd, out / "backdrop.json")
 
     # Build plan.json + direction.json via mcshort/build.py (runs framing check & mcq gate unless --no-gate)
     cmd = [sys.executable, str(ROOT / "scripts" / "mcshort" / "build.py"), slug, "--base", base]

@@ -23,6 +23,7 @@ This repository combines the **claude-shorts-skills Minecraft engine** (`src/min
 - **Never render full videos locally.** Render MP4s on GitHub Actions (`.github/workflows/render.yml`).
 - Side characters use Mojang's skill villagers (`villager` w/ `type/*` + `profession/*` overlays), vanilla players, and Mojang mobs (`src/minecraft/mobs/models.ts`).
 - Automated pipeline:
+  0. `npm run setup:assets` (only needed once on a fresh clone to extract vanilla Mojang textures + procedural FX into `mc-assets/`; `npm run stage -- <slug>` also auto-bootstraps them if missing)
   1. `npm run new -- "Your Title" --topic in-this-town|explainer|server-lore|story`
   2. `npm run tts -- <slug>`
   3. `npm run narration -- build <slug> --require-alignment`

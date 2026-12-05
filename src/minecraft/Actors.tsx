@@ -305,7 +305,7 @@ const RestingProp: React.FC<{ p: Prop; lw: LoadedWorld; age: number; cue?: PropC
 };
 
 /** per-frame acting for a cast member (McShort drives these from the plan's events): face, extra blink, body, held-item swing */
-export type CastCue = { expr?: CastDraw["expr"]; blink?: number; act?: CastDraw["act"]; swing?: number; at?: [number, number, number];
+export type CastCue = { expr?: CastDraw["expr"]; exprAge?: number; blink?: number; act?: CastDraw["act"]; swing?: number; at?: [number, number, number];
   /** crouch squash (+) / stretch (-) */
   squash?: number;
   /** the same beat when the card holds a tool: body pose, tool turn (rad) and grip lift (m) instead of act / swing */
@@ -326,7 +326,7 @@ const CastActor: React.FC<{ c: CompiledWorld["characters"][number]; lw: LoadedWo
   const swing = tool ? tool.swing : (cue?.swing ?? 0), lift = tool?.lift ?? 0;
   const draw: CastDraw = { layers, outfit, look: c.look, seed, blink: Math.round(b * 4) / 4, phase: Math.round(t * 12) / 12, expr: cue?.expr, act };
   return (
-    <CastCard at={cue?.at ?? c.at} squash={cue?.squash} draw={draw} tint={CAST_TINT[lw.world.sky.preset]} outline={c.outline ?? 0}>
+    <CastCard at={cue?.at ?? c.at} squash={cue?.squash} exprAge={cue?.exprAge} draw={draw} tint={CAST_TINT[lw.world.sky.preset]} outline={c.outline ?? 0}>
       {heldObj && (
         <group position={[0.16 + lift * 0.15, 0.6 + lift, 0.04]} rotation={[0, 0, -0.25 + swing]}>
           <primitive object={heldObj} />

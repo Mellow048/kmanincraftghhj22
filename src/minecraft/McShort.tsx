@@ -103,11 +103,12 @@ const shotCues = (shot: PlanShot, fps: number, dir?: ShotDirection): CastCues =>
   // idle life: a slow breath lean, a head that tilts, hat and hair trailing the head
   let lean = Math.sin(t * 1.7 + seed) * 1.6, headTilt = Math.sin(t * 1.1 + seed * 0.7) * 2.5;
   const drag = Math.sin(t * 1.1 + seed * 0.7 - 0.6) * 3;
-  let expr: CastCue["expr"] = base, blink = 0;
+  let expr: CastCue["expr"] = base, blink = 0, exprPopFrame = -9999;
   for (const e of evs) {
     if (e.action === "face.blink") blink = Math.max(blink, bump(f, e.startFrame, e.startFrame + 5));
     if (e.action === "face.expr" && f >= e.startFrame - 3) {
       const k = smooth((f - e.startFrame + 3) / 7);
+      if (f >= e.startFrame && expr !== (e.params.expr as Expr)) exprPopFrame = e.startFrame;
       expr = k >= 1 ? (e.params.expr as Expr) : { from: expr, to: e.params.expr as Expr, k };
       blink = Math.max(blink, bump(f, e.startFrame - 1, e.startFrame + 4));
     }
@@ -186,7 +187,7 @@ const shotCues = (shot: PlanShot, fps: number, dir?: ShotDirection): CastCues =>
       cue.tool = { act: { arm: "up", armK: 0.5 * air, armRaw: true }, swing: -0.5 * air, lift: 0.05 * air };   // tool trails low, never across the face
     }
   }
-  cue.expr = expr; cue.blink = blink;
+  cue.expr = expr; cue.exprAge = (f - exprPopFrame) / fps; cue.blink = blink;
   cue.act = { ...cue.act, lean, headTilt, drag };
   return cue;
 };
