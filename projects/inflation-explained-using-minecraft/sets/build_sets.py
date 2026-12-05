@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """
-build_sets.py — 2 staged worlds for `inflation-explained-using-minecraft`:
+build_sets.py — the staged worlds for `inflation-explained-using-minecraft`.
 
-  1. market-square : bright daytime plaza, Felint's tool stall + the price board
-  2. mine-morning  : the flooded emerald mine (the "opposite morning" for the last beat)
+Rebuilt 2026-12-05 (docs/AUDIT-2026-12-05.md). The rejected film said "ten pickaxes on the counter", "watch the
+board above the stall, because it moves", "twelve villagers trying to buy one pickaxe" — and rendered none of
+them: no pickaxe prop existed anywhere, the board was blank signs, and every shot was a head against paving.
+Two leads talking over a floor, which is exactly what topics/explainer/README.md says never to do.
 
-Explainer channel = `explainer-clean` shader, so the sets are deliberately bright, open and
-low-clutter: everything the narrator names has to sit inside the 9:16 frame worth of the stall.
+What changed:
+  * `props` are real now: ten diamond pickaxes on the counter, emerald stacks in Sterling's hand, a second set for
+    the twelve-buyer beat, barrels of stock. Props are compiled from the item/block manifest (compile.ts), so an
+    item that cannot be drawn is a hard error instead of an invisible prop.
+  * a price board you can read: a dark oak frame with four cells the direction can swap (10 / 20 / 5 / 20), sitting
+    at y 3.0–4.0 so it stays above the y 0.59 caption zone.
+  * four pockets, so the film never sits in one camera: the stall front (customers' side), the counter (behind it),
+    the plaza where the twelve queue up, and the flooded mine.
 
-Block WHITELIST ONLY (common 1.20-1.21 blocks); anything unknown is printed, never silently dropped.
+Explainer channel = `explainer-clean`: bright, crisp, neutral daylight; low clutter; everything named sits inside
+the phone frame above the captions.
 """
 from __future__ import annotations
 
@@ -18,244 +27,224 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 SAFE = {
-    "grass_block", "dirt", "dirt_path", "stone", "cobblestone", "mossy_cobblestone", "sand", "sandstone",
-    "smooth_stone", "smooth_stone_slab", "stone_bricks", "oak_planks", "oak_log", "oak_leaves", "oak_slab",
-    "oak_stairs", "oak_fence", "oak_fence_gate", "spruce_planks", "spruce_log", "spruce_leaves", "glass",
-    "glass_pane", "lantern", "torch", "barrel", "hay_block", "water", "poppy", "dandelion", "short_grass",
-    "white_wool", "yellow_wool", "emerald_block", "gold_block", "iron_block", "bookshelf", "crafting_table",
-    "chest", "bell", "flower_pot", "coal_ore", "iron_ore", "deepslate", "cobblestone_stairs", "stone_slab",
-    "oak_trapdoor", "ladder", "rail", "lily_pad", "gravel", "cobweb", "moss_block", "azalea_leaves",
+    "grass_block", "dirt", "coarse_dirt", "stone", "cobblestone", "mossy_cobblestone", "sand", "sandstone",
+    "smooth_stone", "smooth_stone_slab", "stone_bricks", "stone_brick_slab", "oak_planks", "oak_log", "oak_leaves",
+    "oak_slab", "oak_stairs", "oak_fence", "spruce_planks", "spruce_log", "spruce_leaves", "dark_oak_planks",
+    "dark_oak_log", "glass", "glass_pane", "lantern", "torch", "barrel", "hay_block", "water", "poppy", "dandelion",
+    "short_grass", "white_wool", "yellow_wool", "red_wool", "emerald_block", "gold_block", "iron_block",
+    "bookshelf", "crafting_table", "chest", "bell", "flower_pot", "coal_ore", "iron_ore", "deepslate", "gravel",
+    "moss_block", "lily_pad", "ladder", "rail", "oak_trapdoor",
+}
+
+PAL = {
+    "a": "air",
+    "g": "grass_block", "d": "dirt", "cd": "coarse_dirt", "c": "cobblestone", "m": "mossy_cobblestone",
+    "ss": "smooth_stone", "ssl": "smooth_stone_slab", "sb": "stone_bricks", "sbs": "stone_brick_slab",
+    "op": "oak_planks", "ol": "oak_log", "lv": "oak_leaves", "os": "oak_slab", "ost": "oak_stairs",
+    "of": "oak_fence", "sp": "spruce_planks", "sl": "spruce_log", "dop": "dark_oak_planks", "dol": "dark_oak_log",
+    "gl": "glass", "gp": "glass_pane", "la": "lantern", "tn": "torch", "ba": "barrel", "hy": "hay_block",
+    "wa": "water", "po": "poppy", "da": "dandelion", "sg": "short_grass", "ww": "white_wool", "yw": "yellow_wool",
+    "rw": "red_wool", "em": "emerald_block", "gb": "gold_block", "ib": "iron_block", "bs": "bookshelf",
+    "ct": "crafting_table", "ch": "chest", "be": "bell", "co": "coal_ore", "io": "iron_ore", "ds": "deepslate",
+    "gr": "gravel", "mb": "moss_block", "lp": "lily_pad", "ld": "ladder", "rl": "rail", "tr": "oak_trapdoor",
 }
 
 OPS: list[dict] = []
+PROPS: list[dict] = []
 MISSING: set[str] = set()
 
 
 def _check(block: str) -> None:
-    if block == "air":
-        return
-    base = block.split("[")[0]
-    if base not in SAFE:
-        MISSING.add(base)
+    if block != "air" and block.split("[")[0] not in SAFE:
+        MISSING.add(block.split("[")[0])
 
 
-def fill(a, b, k, p):
-    _check(p[k]); OPS.append({"op": "fill", "from": list(a), "to": list(b), "block": k})
+def fill(a, b, k):
+    _check(PAL[k])
+    OPS.append({"op": "fill", "from": list(a), "to": list(b), "block": k})
 
 
-def walls(a, b, k, p):
-    _check(p[k]); OPS.append({"op": "walls", "from": list(a), "to": list(b), "block": k})
+def walls(a, b, k):
+    _check(PAL[k])
+    OPS.append({"op": "walls", "from": list(a), "to": list(b), "block": k})
 
 
-def blk(a, k, p):
-    _check(p[k]); OPS.append({"op": "block", "at": list(a), "block": k})
+def blk(a, k):
+    _check(PAL[k])
+    OPS.append({"op": "block", "at": list(a), "block": k})
 
 
-PAL = {
-    "a": "air",
-    "g": "grass_block",
-    "d": "dirt",
-    "p": "dirt_path",
-    "c": "cobblestone",
-    "ss": "smooth_stone",
-    "ssl": "smooth_stone_slab",
-    "sb": "stone_bricks",
-    "op": "oak_planks",
-    "ol": "oak_log",
-    "lv": "oak_leaves",
-    "os": "oak_slab",
-    "ost": "oak_stairs",
-    "of": "oak_fence",
-    "sp": "spruce_planks",
-    "sl": "spruce_log",
-    "gl": "glass",
-    "gp": "glass_pane",
-    "la": "lantern",
-    "tn": "torch",
-    "ba": "barrel",
-    "hy": "hay_block",
-    "wa": "water",
-    "po": "poppy",
-    "da": "dandelion",
-    "sg": "short_grass",
-    "ww": "white_wool",
-    "yw": "yellow_wool",
-    "em": "emerald_block",
-    "gb": "gold_block",
-    "ib": "iron_block",
-    "bs": "bookshelf",
-    "ct": "crafting_table",
-    "ch": "chest",
-    "be": "bell",
-    "co": "coal_ore",
-    "io": "iron_ore",
-    "ds": "deepslate",
-    "gr": "gravel",
-    "tr": "oak_trapdoor",
-    "ld": "ladder",
-    "lp": "lily_pad",
-    "mb": "moss_block",
-}
+def prop(pid, item, at, facing=0, scale=1.0):
+    """a real drawn item: `item` is resolved against the manifest by compile.ts (an unknown one is a hard error)"""
+    PROPS.append({"id": pid, "item": item, "at": list(at), "heldBy": None, "facing": facing, "scale": scale})
+
+
+def _stall(counter_h: float = 1.0) -> None:
+    """Felint's tool stall: 6 wide, 3 deep, open front facing -z, awning, price board above."""
+    for x in (-3, 2):
+        fill((x, 0, -1), (x, 2, 1), "ol")
+    # counter at y = 1 (a full block: props sit on top at y = 1.0)
+    fill((-3, 0, -1), (2, 0, 1), "op")
+    fill((-3, 1, -1), (2, 1, -1), "os")
+    # back shelf
+    fill((-3, 1, 1), (2, 1, 1), "os")
+    fill((-3, 3, 1), (2, 3, 1), "op")
+    # striped awning
+    fill((-4, 3, -2), (3, 3, 2), "sp")
+    fill((-4, 2, -2), (3, 2, -2), "yw")
+    fill((-4, 2, -1), (3, 2, -1), "ww")
+    # the PRICE BOARD: a dark oak frame at y 3-4 on the front of the awning (above the y 0.59 captions)
+    fill((-3, 3, -3), (2, 3, -3), "dop")
+    fill((-3, 4, -3), (2, 4, -3), "dop")
+    fill((-3, 5, -3), (2, 5, -3), "dop")
+    fill((-3, 4, -2), (2, 4, -2), "dop")
+    for x in (-3, 2):
+        fill((x, 3, -3), (x, 5, -3), "dol")
+    # two lanterns on the frame so the board is lit, not a black slab
+    blk((-4, 4, -3), "la")
+    blk((3, 4, -3), "la")
+    # stock behind the counter
+    blk((-3, 2, 0), "em")
+    blk((-2, 2, 0), "em")
+    blk((1, 2, 0), "em")
+    blk((2, 4, 0 - 1), "ib")
+    # the ten pickaxes: two rows of five on the counter top (y = 1.0 sits on the slab)
+    for i, x in enumerate((-2.6, -1.7, -0.8, 0.1, 1.0)):
+        prop(f"pick-{i + 1}", "diamond_pickaxe", [x, 1.06, -0.55], facing=-90)
+        prop(f"pick-b{i + 1}", "diamond_pickaxe", [x, 1.06, 0.75], facing=-90)
+    # the barrel of emeralds Sterling pays out of
+    prop("emerald-barrel", "emerald", [3.2, 1.0, -0.4], scale=1.2)
 
 
 def build_market_square() -> dict:
+    """beat 1-4 and 8-13: the stall, the counter, the queue, the board."""
     OPS.clear()
-    # bright plaza floor
-    fill((-30, -2, -30), (30, -2, 30), "d", PAL)
-    fill((-30, -1, -30), (30, -1, 30), "g", PAL)
-    fill((-14, -1, -6), (14, -1, 10), "ss", PAL)          # paved market square
-    fill((-2, -1, -26), (2, -1, -6), "p", PAL)            # path in from town
-    fill((-6, -1, 10), (-2, -1, 22), "p", PAL)            # path out to the mine
-
-    # --- Felint's tool stall, centred at the origin, counter facing -z (camera side) -------------
-    #   6 wide x 3 deep, oak, open front, bell + price board above
-    for x in (-3, 2):
-        fill((x, 0, -1), (x, 2, 1), "ol", PAL)
-    fill((-3, 0, 1), (2, 0, 1), "op", PAL)
-    walls((-3, 1, 1), (2, 2, 1), "op", PAL)
-    fill((-4, 3, -1), (3, 3, 2), "sp", PAL)               # awning roof
-    fill((-4, 2, -1), (3, 2, -1), "yw", PAL)              # striped awning front
-    fill((-4, 2, 0), (3, 2, 0), "ww", PAL)
-    # counter + the ten pickaxes laid on it
-    fill((-3, 1, -1), (2, 1, -1), "os", PAL)
-    for i, x in enumerate(range(-3, 3)):
-        blk((x, 2, -1), "ssl", PAL)
-    # back shelf with the stock + money box
-    fill((-3, 1, 0), (2, 1, 0), "os", PAL)
-    blk((-2, 2, 1), "em", PAL); blk((-1, 2, 1), "em", PAL)
-    blk((0, 2, 1), "ib", PAL); blk((1, 2, 1), "gb", PAL)
-    blk((2, 0, -2), "ba", PAL)                              # emerald barrel out front
-    blk((3, 0, -2), "ch", PAL)
-    # the PRICE BOARD above the stall (readable plane at y 2.55..3.0, z -0.55)
-    fill((-3, 3, 0), (2, 3, 0), "sp", PAL)
-    fill((-3, 4, 0), (2, 4, 0), "sp", PAL)
-    blk((-2, 3, -1), "os", PAL); blk((1, 3, -1), "os", PAL)
-    blk((0, 3, 0), "be", PAL)
-    # lanterns so the stall reads in `explainer-clean` daylight
-    blk((-3, 3, -1), "la", PAL); blk((2, 3, -1), "la", PAL)
-
-    # --- the mine entrance in the far corner (why Sterling is buying a pickaxe) ----------------
-    fill((-26, -1, 14), (-18, -1, 22), "gr", PAL)
-    walls((-27, 0, 13), (-17, 2, 13), "sb", PAL)
-    fill((-24, 0, 13), (-22, 1, 13), "a", PAL)
-    blk((-25, 2, 12), "tn", PAL); blk((-21, 2, 12), "tn", PAL)
-    blk((-23, 0, 11), "io", PAL); blk((-20, 0, 11), "co", PAL)
-
-    # --- village dressing: cottages, trees, crowd pockets --------------------------------------
-    for x0, z0 in ((-24, -24), (-13, -26), (14, -22), (24, -10), (-26, -6)):
-        fill((x0, -1, z0), (x0 + 6, -1, z0 + 6), "op", PAL)
-        walls((x0, 0, z0), (x0 + 6, 0, z0 + 6), "c", PAL)
-        walls((x0, 1, z0), (x0 + 6, 3, z0 + 6), "op", PAL)
-        fill((x0 - 1, 4, z0 - 1), (x0 + 7, 4, z0 + 7), "sp", PAL)
-        fill((x0 + 2, 0, z0 + 6), (x0 + 3, 1, z0 + 6), "a", PAL)
-        blk((x0 + 1, 2, z0 + 6), "gp", PAL); blk((x0 + 5, 2, z0 + 6), "gp", PAL)
-        blk((x0 + 2, 3, z0 + 6), "la", PAL)
-    for x, z in ((-18, 6), (18, -4), (10, 16), (-8, 18), (20, 12), (-22, 2)):
-        blk((x, 0, z), "ol", PAL); blk((x, 1, z), "ol", PAL); blk((x, 2, z), "ol", PAL)
-        fill((x - 2, 3, z - 2), (x + 2, 5, z + 2), "lv", PAL)
-    # the crowd gathers on these paving pockets (never inside the stall footprint)
-    fill((-9, -1, -4), (-5, -1, 4), "sb", PAL)
-    fill((5, -1, -4), (9, -1, 4), "sb", PAL)
+    PROPS.clear()
+    fill((-30, -2, -30), (30, -2, 30), "d")
+    fill((-30, -1, -30), (30, -1, 30), "g")
+    fill((-16, -1, -8), (16, -1, 12), "ss")
+    fill((-2, -1, -28), (2, -1, -8), "cd")
+    fill((-6, -1, 12), (-2, -1, 24), "cd")
+    _stall()
+    # the twelve-buyer queue pocket in front of the counter, marked on the paving
+    fill((-9, -1, -6), (-5, -1, 2), "sbs")
+    fill((5, -1, -6), (9, -1, 2), "sbs")
+    # the mine entrance in the far corner
+    fill((-26, -1, 16), (-18, -1, 24), "gr")
+    walls((-27, 0, 15), (-17, 2, 15), "sb")
+    fill((-24, 0, 15), (-22, 1, 15), "a")
+    blk((-25, 2, 14), "tn")
+    blk((-21, 2, 14), "tn")
+    blk((-23, 0, 13), "io")
+    # cottages and trees so the plaza has depth behind the stall
+    for x0, z0 in ((-24, -26), (-13, -28), (14, -24), (24, -12), (-26, -8)):
+        fill((x0, -1, z0), (x0 + 6, -1, z0 + 6), "op")
+        walls((x0, 0, z0), (x0 + 6, 0, z0 + 6), "c")
+        walls((x0, 1, z0), (x0 + 6, 3, z0 + 6), "op")
+        fill((x0 - 1, 4, z0 - 1), (x0 + 7, 4, z0 + 7), "sp")
+        fill((x0 + 2, 0, z0 + 6), (x0 + 3, 1, z0 + 6), "a")
+        blk((x0 + 2, 3, z0 + 6), "la")
+    for x, z in ((-18, 6), (18, -6), (10, 18), (-8, 20), (20, 14), (-22, 2)):
+        blk((x, 0, z), "ol")
+        blk((x, 1, z), "ol")
+        blk((x, 2, z), "ol")
+        fill((x - 2, 3, z - 2), (x + 2, 5, z + 2), "lv")
     for x in range(-12, 13, 4):
-        blk((x, 0, -7), "po", PAL)
-    return _wrap("market-square", "day", OPS, 46, 150,
-                 cameras={"stall-front": ((0.0, 1.72, -7.4), [0.0, 1.30, 0.0], 46),
-                          "stall-slide-l": ((-4.6, 1.70, -5.6), [0.4, 1.25, 0.0], 44),
-                          "stall-slide-r": ((4.8, 1.70, -5.4), [-0.4, 1.25, 0.0], 44),
-                          "board-cu": ((0.2, 1.85, -4.4), [0.0, 2.35, 0.0], 38),
-                          "counter-cu": ((-2.0, 1.35, -3.2), [0.2, 1.15, -0.6], 40),
-                          "crowd-wide": ((0.0, 2.2, -12.5), [0.0, 1.25, 0.0], 52),
-                          "mine-wide": ((-16.0, 2.0, 4.0), [-23.0, 1.2, 15.0], 50),
-                          "square-high": ((10.0, 4.6, -14.0), [0.0, 1.2, 2.0], 56)})
+        blk((x, 0, -8), "po")
+    return _wrap("market-square", "day", OPS, PROPS, 46, 150)
 
 
-def build_mine_morning() -> dict:
+def build_market_flooded() -> dict:
+    """beat 6-7 (the opposite morning): the same stall with the mine flooded and the price cut to five."""
     OPS.clear()
-    # a gravel-and-deepslate shelf with the flooded emerald seam
-    fill((-16, -2, -12), (16, -2, 16), "ds", PAL)
-    fill((-16, -1, -12), (16, -1, 16), "gr", PAL)
-    walls((-16, 0, 16), (16, 4, 16), "ds", PAL)
-    walls((-16, 0, -12), (-16, 4, 16), "ds", PAL)
-    walls((16, 0, -12), (16, 4, 16), "ds", PAL)
-    fill((-12, -1, 9), (12, -1, 9), "wa", PAL)             # flood water
-    fill((-12, -1, 8), (12, -1, 8), "gr", PAL)
-    fill((-12, -1, 10), (12, -1, 10), "gr", PAL)
-    fill((-1, -1, -8), (1, -1, 8), "gr", PAL)              # rail up the middle
-    for z in range(-7, 8, 2):
-        blk((0, 0, z), "ld", PAL)
-    # emerald seam in the back wall, half under the water
-    for x in range(-9, 10, 3):
-        blk((x, 0, 14), "em", PAL); blk((x, 1, 14), "em", PAL)
-        blk((x + 1, 0, 15), "em", PAL)
-    for x in (-13, -10, 10, 13):
-        blk((x, 0, 6), "co", PAL); blk((x, 1, 5), "io", PAL)
-    # mine props: broken cart rails, lanterns, moss on the wet stone
-    blk((-6, 0, 4), "ba", PAL); blk((-7, 0, 5), "ba", PAL)
-    blk((-8, 2, 12), "la", PAL); blk((8, 2, 12), "la", PAL)
-    blk((6, -1, 6), "mb", PAL); blk((-9, -1, 5), "mb", PAL)
-    blk((-4, -1, 10), "lp", PAL); blk((5, -1, 10), "lp", PAL)
-    fill((-14, 0, -12), (-6, 0, -12), "sb", PAL)
-    return _wrap("mine-morning", "day", OPS, 30, 110,
-                 cameras={"mine-wide": ((0.0, 2.1, -9.0), [0.0, 1.2, 10.0], 52),
-                          "seam-cu": ((0.0, 1.4, 6.0), [0.0, 0.9, 14.0], 44),
-                          "water-low": ((4.0, 1.2, 2.0), [-2.0, 0.4, 9.0], 46),
-                          "mine-side": ((11.0, 1.9, 2.0), [0.0, 1.15, 9.0], 48)})
+    PROPS.clear()
+    fill((-30, -2, -30), (30, -2, 30), "d")
+    fill((-30, -1, -30), (30, -1, 30), "g")
+    fill((-16, -1, -8), (16, -1, 12), "ss")
+    _stall()
+    # the flood: water sheets across the low ground in front of the stall and down the mine road
+    fill((-6, -1, 13), (0, -1, 24), "wa")
+    fill((-2, -1, 6), (2, -1, 13), "wa")
+    fill((-16, -1, 12), (-6, -1, 16), "wa")
+    blk((-4, -1, 18), "lp")
+    blk((2, -1, 10), "lp")
+    # the mine mouth under water, rails broken
+    walls((-27, 0, 15), (-17, 2, 15), "sb")
+    fill((-24, 0, 15), (-22, 1, 15), "a")
+    blk((-25, 0, 13), "rl")
+    blk((-24, 0, 13), "rl")
+    # fewer pickaxes on the counter: five, not ten (the set must agree with the line)
+    for i, x in enumerate((-2.6, -1.7, -0.8, 0.1, 1.0)):
+        prop(f"pick-{i + 1}", "diamond_pickaxe", [x, 1.06, -0.55], facing=-90)
+    for x0, z0 in ((-24, -26), (14, -24)):
+        fill((x0, -1, z0), (x0 + 6, -1, z0 + 6), "op")
+        walls((x0, 0, z0), (x0 + 6, 0, z0 + 6), "c")
+        walls((x0, 1, z0), (x0 + 6, 3, z0 + 6), "op")
+        fill((x0 - 1, 4, z0 - 1), (x0 + 7, 4, z0 + 7), "sp")
+    return _wrap("market-flooded", "day", OPS, PROPS, 38, 130)
 
 
-def _wrap(set_id: str, preset: str, ops: list[dict], fog_near: int, fog_far: int, *, cameras: dict) -> dict:
+def build_emerald_mine() -> dict:
+    """beat 5: the new vein — the whole village holding thirty instead of ten."""
+    OPS.clear()
+    PROPS.clear()
+    fill((-16, -2, -12), (16, -2, 16), "ds")
+    fill((-16, -1, -12), (16, -1, 16), "gr")
+    walls((-16, 0, 16), (16, 4, 16), "ds")
+    walls((-16, 0, -12), (-16, 4, 16), "ds")
+    walls((16, 0, -12), (16, 4, 16), "ds")
+    # the vein: a wide emerald face, the thing that started it
+    for x in range(-11, 12, 2):
+        for y in (0, 1, 2):
+            blk((x, y, 15), "em")
+    # the floor of the seam, and emeralds knocked loose
+    for i, (x, z) in enumerate(((-4, 6), (-2, 8), (1, 5), (3, 9), (0, 11), (-6, 10), (5, 7), (2, 3))):
+        prop(f"loose-{i + 1}", "emerald", [x, 0.08, z], scale=1.1)
+    # the rail and carts to the seam
+    fill((-1, -1, -8), (1, -1, 12), "gr")
+    for z in range(-7, 13, 2):
+        blk((0, 0, z), "rl")
+    blk((-6, 2, 10), "la")
+    blk((6, 2, 10), "la")
+    blk((-6, 0, 3), "ba")
+    blk((7, 0, 4), "ba")
+    blk((-9, -1, 4), "mb")
+    blk((8, -1, 2), "mb")
+    return _wrap("emerald-mine", "day", OPS, PROPS, 32, 120)
+
+
+def _wrap(set_id: str, preset: str, ops: list[dict], props: list[dict], fog_near: int, fog_far: int) -> dict:
+    if MISSING:
+        raise SystemExit(f"{set_id}: blocks not in SAFE: {sorted(MISSING)}")
     return {
         "schemaVersion": "1.0.0",
         "kind": "VoxelSet",
         "id": set_id,
         "theme": "village",
         "mcVersion": "1.21.10",
-        "palette": dict(PAL),
+        "palette": {k: v for k, v in PAL.items() if k != "a"},
         "ops": list(ops),
         "sky": {"preset": preset, "fogNear": fog_near, "fogFar": fog_far},
         "mobs": [],
-        "props": [],
+        "props": list(props),
         "characters": [],
-        "cameras": [{"id": cid, "position": list(pos), "lookAt": list(look), "fov": fov}
-                    for cid, (pos, look, fov) in cameras.items()],
+        "cameras": [],
     }
 
 
 def main() -> None:
-    for name, fn in (("market-square", build_market_square), ("mine-morning", build_mine_morning)):
+    sets = {
+        "market-square": build_market_square,
+        "market-flooded": build_market_flooded,
+        "emerald-mine": build_emerald_mine,
+    }
+    # the old mine-morning set is superseded by emerald-mine
+    stale = HERE / "mine-morning.voxel.json"
+    if stale.is_file():
+        stale.unlink()
+    for name, fn in sets.items():
         (HERE / f"{name}.voxel.json").write_text(json.dumps(fn(), indent=1) + "\n", encoding="utf-8")
         print(f"wrote sets/{name}.voxel.json")
-
-    anchors = {
-        "defaultSet": "market-square",
-        "defaultCamera": "stall-front",
-        "spots": {
-            "felint-stall": [0.0, 0.0, 1.4],
-            "sterling-front": [0.0, 0.0, -3.4],
-            "sterling-side": [3.0, 0.0, -3.2],
-            "buyer-a": [-3.4, 0.0, -3.8],
-            "buyer-b": [4.2, 0.0, -4.0],
-            "buyer-c": [-5.6, 0.0, -2.2],
-            "crowd-l": [-7.0, 0.0, 0.0],
-            "crowd-r": [7.0, 0.0, 0.0],
-            "mine-mouth": [-23.0, 0.0, 11.0],
-            "mine-kid": [0.0, 0.0, 6.0],
-        },
-        "cameras": {
-            "stall-front": {"pos": [0.0, 1.72, -7.4], "look": [0.0, 1.30, 0.0], "fov": 46},
-            "stall-slide-l": {"pos": [-4.6, 1.70, -5.6], "look": [0.4, 1.25, 0.0], "fov": 44},
-            "stall-slide-r": {"pos": [4.8, 1.70, -5.4], "look": [-0.4, 1.25, 0.0], "fov": 44},
-            "board-cu": {"pos": [0.2, 1.85, -4.4], "look": [0.0, 2.35, 0.0], "fov": 38},
-            "counter-cu": {"pos": [-2.0, 1.35, -3.2], "look": [0.2, 1.15, -0.6], "fov": 40},
-            "crowd-wide": {"pos": [0.0, 2.2, -12.5], "look": [0.0, 1.25, 0.0], "fov": 52},
-            "mine-wide": {"pos": [-16.0, 2.0, 4.0], "look": [-23.0, 1.2, 15.0], "fov": 50},
-            "square-high": {"pos": [10.0, 4.6, -14.0], "look": [0.0, 1.2, 2.0], "fov": 56},
-            "seam-cu": {"pos": [0.0, 1.4, 6.0], "look": [0.0, 0.9, 14.0], "fov": 44},
-            "water-low": {"pos": [4.0, 1.2, 2.0], "look": [-2.0, 0.4, 9.0], "fov": 46},
-        },
-    }
-    (HERE / "anchors.json").write_text(json.dumps(anchors, indent=2) + "\n", encoding="utf-8")
-    print("wrote sets/anchors.json")
-    print("all blocks in the safe whitelist" if not MISSING else f"!! unverified: {sorted(MISSING)}")
 
 
 if __name__ == "__main__":

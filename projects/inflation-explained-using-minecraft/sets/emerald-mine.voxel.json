@@ -1,27 +1,33 @@
 {
  "schemaVersion": "1.0.0",
  "kind": "VoxelSet",
- "id": "mine-morning",
+ "id": "emerald-mine",
  "theme": "village",
  "mcVersion": "1.21.10",
  "palette": {
-  "a": "air",
   "g": "grass_block",
   "d": "dirt",
-  "p": "dirt_path",
+  "cd": "coarse_dirt",
   "c": "cobblestone",
+  "m": "mossy_cobblestone",
   "ss": "smooth_stone",
   "ssl": "smooth_stone_slab",
   "sb": "stone_bricks",
+  "sbs": "stone_brick_slab",
   "op": "oak_planks",
   "ol": "oak_log",
   "lv": "oak_leaves",
   "os": "oak_slab",
   "ost": "oak_stairs",
+  "of": "oak_fence",
   "sp": "spruce_planks",
   "sl": "spruce_log",
+  "dop": "dark_oak_planks",
+  "dol": "dark_oak_log",
   "gl": "glass",
+  "gp": "glass_pane",
   "la": "lantern",
+  "tn": "torch",
   "ba": "barrel",
   "hy": "hay_block",
   "wa": "water",
@@ -30,19 +36,23 @@
   "sg": "short_grass",
   "ww": "white_wool",
   "yw": "yellow_wool",
+  "rw": "red_wool",
   "em": "emerald_block",
   "gb": "gold_block",
   "ib": "iron_block",
   "bs": "bookshelf",
   "ct": "crafting_table",
-  "be": "gold_block",
+  "ch": "chest",
+  "be": "bell",
   "co": "coal_ore",
   "io": "iron_ore",
   "ds": "deepslate",
   "gr": "gravel",
-  "ld": "oak_planks",
+  "mb": "moss_block",
   "lp": "lily_pad",
-  "mb": "moss_block"
+  "ld": "ladder",
+  "rl": "rail",
+  "tr": "oak_trapdoor"
  },
  "ops": [
   {
@@ -116,155 +126,9 @@
    "block": "ds"
   },
   {
-   "op": "fill",
-   "from": [
-    -12,
-    -1,
-    9
-   ],
-   "to": [
-    12,
-    -1,
-    9
-   ],
-   "block": "wa"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -12,
-    -1,
-    8
-   ],
-   "to": [
-    12,
-    -1,
-    8
-   ],
-   "block": "gr"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -12,
-    -1,
-    10
-   ],
-   "to": [
-    12,
-    -1,
-    10
-   ],
-   "block": "gr"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -1,
-    -1,
-    -8
-   ],
-   "to": [
-    1,
-    -1,
-    8
-   ],
-   "block": "gr"
-  },
-  {
    "op": "block",
    "at": [
-    0,
-    0,
-    -7
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    0,
-    -5
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    0,
-    -3
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    0,
-    -1
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    0,
-    1
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    0,
-    3
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    0,
-    5
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    0,
-    7
-   ],
-   "block": "ld"
-  },
-  {
-   "op": "block",
-   "at": [
-    -9,
-    0,
-    14
-   ],
-   "block": "em"
-  },
-  {
-   "op": "block",
-   "at": [
-    -9,
-    1,
-    14
-   ],
-   "block": "em"
-  },
-  {
-   "op": "block",
-   "at": [
-    -8,
+    -11,
     0,
     15
    ],
@@ -273,18 +137,72 @@
   {
    "op": "block",
    "at": [
-    -6,
-    0,
-    14
+    -11,
+    1,
+    15
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
-    -6,
+    -11,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
+    0,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
     1,
-    14
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -7,
+    0,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -7,
+    1,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -7,
+    2,
+    15
    ],
    "block": "em"
   },
@@ -300,25 +218,25 @@
   {
    "op": "block",
    "at": [
-    -3,
-    0,
-    14
-   ],
-   "block": "em"
-  },
-  {
-   "op": "block",
-   "at": [
-    -3,
+    -5,
     1,
-    14
+    15
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
-    -2,
+    -5,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
     0,
     15
    ],
@@ -327,18 +245,45 @@
   {
    "op": "block",
    "at": [
-    0,
-    0,
-    14
+    -3,
+    1,
+    15
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
+    -3,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -1,
     0,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -1,
     1,
-    14
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    -1,
+    2,
+    15
    ],
    "block": "em"
   },
@@ -347,6 +292,24 @@
    "at": [
     1,
     0,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    1,
+    1,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    1,
+    2,
     15
    ],
    "block": "em"
@@ -356,7 +319,7 @@
    "at": [
     3,
     0,
-    14
+    15
    ],
    "block": "em"
   },
@@ -365,14 +328,23 @@
    "at": [
     3,
     1,
-    14
+    15
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
-    4,
+    3,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    5,
     0,
     15
    ],
@@ -381,18 +353,18 @@
   {
    "op": "block",
    "at": [
-    6,
-    0,
-    14
+    5,
+    1,
+    15
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
-    6,
-    1,
-    14
+    5,
+    2,
+    15
    ],
    "block": "em"
   },
@@ -408,25 +380,25 @@
   {
    "op": "block",
    "at": [
-    9,
-    0,
-    14
-   ],
-   "block": "em"
-  },
-  {
-   "op": "block",
-   "at": [
-    9,
+    7,
     1,
-    14
+    15
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
-    10,
+    7,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    9,
     0,
     15
    ],
@@ -435,79 +407,183 @@
   {
    "op": "block",
    "at": [
-    -13,
-    0,
-    6
+    9,
+    1,
+    15
    ],
-   "block": "co"
+   "block": "em"
   },
   {
    "op": "block",
    "at": [
-    -13,
+    9,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    11,
+    0,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    11,
     1,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    11,
+    2,
+    15
+   ],
+   "block": "em"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -1,
+    -1,
+    -8
+   ],
+   "to": [
+    1,
+    -1,
+    12
+   ],
+   "block": "gr"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    0,
+    -7
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    0,
+    -5
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    0,
+    -3
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    0,
+    -1
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    0,
+    1
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    0,
+    3
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    0,
     5
    ],
-   "block": "io"
+   "block": "rl"
   },
   {
    "op": "block",
    "at": [
-    -10,
     0,
-    6
-   ],
-   "block": "co"
-  },
-  {
-   "op": "block",
-   "at": [
-    -10,
-    1,
-    5
-   ],
-   "block": "io"
-  },
-  {
-   "op": "block",
-   "at": [
-    10,
     0,
-    6
+    7
    ],
-   "block": "co"
+   "block": "rl"
   },
   {
    "op": "block",
    "at": [
-    10,
-    1,
-    5
-   ],
-   "block": "io"
-  },
-  {
-   "op": "block",
-   "at": [
-    13,
     0,
-    6
+    0,
+    9
    ],
-   "block": "co"
+   "block": "rl"
   },
   {
    "op": "block",
    "at": [
-    13,
-    1,
-    5
+    0,
+    0,
+    11
    ],
-   "block": "io"
+   "block": "rl"
   },
   {
    "op": "block",
    "at": [
     -6,
+    2,
+    10
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    6,
+    2,
+    10
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    -6,
+    0,
+    3
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    7,
     0,
     4
    ],
@@ -516,145 +592,126 @@
   {
    "op": "block",
    "at": [
-    -7,
-    0,
-    5
+    -9,
+    -1,
+    4
    ],
-   "block": "ba"
-  },
-  {
-   "op": "block",
-   "at": [
-    -8,
-    2,
-    12
-   ],
-   "block": "la"
+   "block": "mb"
   },
   {
    "op": "block",
    "at": [
     8,
-    2,
-    12
-   ],
-   "block": "la"
-  },
-  {
-   "op": "block",
-   "at": [
-    6,
     -1,
-    6
+    2
    ],
    "block": "mb"
-  },
-  {
-   "op": "block",
-   "at": [
-    -9,
-    -1,
-    5
-   ],
-   "block": "mb"
-  },
-  {
-   "op": "block",
-   "at": [
-    -4,
-    -1,
-    10
-   ],
-   "block": "lp"
-  },
-  {
-   "op": "block",
-   "at": [
-    5,
-    -1,
-    10
-   ],
-   "block": "lp"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -14,
-    0,
-    -12
-   ],
-   "to": [
-    -6,
-    0,
-    -12
-   ],
-   "block": "sb"
   }
  ],
  "sky": {
   "preset": "day",
-  "fogNear": 30,
-  "fogFar": 110
+  "fogNear": 32,
+  "fogFar": 120
  },
  "mobs": [],
- "props": [],
- "characters": [],
- "cameras": [
+ "props": [
   {
-   "id": "mine-wide",
-   "position": [
-    0.0,
-    2.1,
-    -9.0
+   "id": "loose-1",
+   "item": "emerald",
+   "at": [
+    -4,
+    0.08,
+    6
    ],
-   "lookAt": [
-    0.0,
-    1.2,
-    10.0
-   ],
-   "fov": 52
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
   },
   {
-   "id": "seam-cu",
-   "position": [
-    0.0,
-    1.4,
-    6.0
+   "id": "loose-2",
+   "item": "emerald",
+   "at": [
+    -2,
+    0.08,
+    8
    ],
-   "lookAt": [
-    0.0,
-    0.9,
-    14.0
-   ],
-   "fov": 44
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
   },
   {
-   "id": "water-low",
-   "position": [
-    4.0,
-    1.2,
-    2.0
+   "id": "loose-3",
+   "item": "emerald",
+   "at": [
+    1,
+    0.08,
+    5
    ],
-   "lookAt": [
-    -2.0,
-    0.4,
-    9.0
-   ],
-   "fov": 46
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
   },
   {
-   "id": "mine-side",
-   "position": [
-    11.0,
-    1.9,
-    2.0
+   "id": "loose-4",
+   "item": "emerald",
+   "at": [
+    3,
+    0.08,
+    9
    ],
-   "lookAt": [
-    0.0,
-    1.15,
-    9.0
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
+  },
+  {
+   "id": "loose-5",
+   "item": "emerald",
+   "at": [
+    0,
+    0.08,
+    11
    ],
-   "fov": 48
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
+  },
+  {
+   "id": "loose-6",
+   "item": "emerald",
+   "at": [
+    -6,
+    0.08,
+    10
+   ],
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
+  },
+  {
+   "id": "loose-7",
+   "item": "emerald",
+   "at": [
+    5,
+    0.08,
+    7
+   ],
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
+  },
+  {
+   "id": "loose-8",
+   "item": "emerald",
+   "at": [
+    2,
+    0.08,
+    3
+   ],
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.1
   }
- ]
+ ],
+ "characters": [],
+ "cameras": []
 }

@@ -5,25 +5,29 @@
  "theme": "village",
  "mcVersion": "1.21.10",
  "palette": {
-  "a": "air",
   "g": "grass_block",
   "d": "dirt",
-  "p": "dirt_path",
+  "cd": "coarse_dirt",
   "c": "cobblestone",
+  "m": "mossy_cobblestone",
   "ss": "smooth_stone",
   "ssl": "smooth_stone_slab",
   "sb": "stone_bricks",
+  "sbs": "stone_brick_slab",
   "op": "oak_planks",
   "ol": "oak_log",
   "lv": "oak_leaves",
   "os": "oak_slab",
   "ost": "oak_stairs",
+  "of": "oak_fence",
   "sp": "spruce_planks",
   "sl": "spruce_log",
+  "dop": "dark_oak_planks",
+  "dol": "dark_oak_log",
   "gl": "glass",
-  "gp": "glass",
+  "gp": "glass_pane",
   "la": "lantern",
-  "tn": "lantern",
+  "tn": "torch",
   "ba": "barrel",
   "hy": "hay_block",
   "wa": "water",
@@ -32,19 +36,23 @@
   "sg": "short_grass",
   "ww": "white_wool",
   "yw": "yellow_wool",
+  "rw": "red_wool",
   "em": "emerald_block",
   "gb": "gold_block",
   "ib": "iron_block",
   "bs": "bookshelf",
   "ct": "crafting_table",
-  "ch": "barrel",
-  "be": "gold_block",
+  "ch": "chest",
+  "be": "bell",
   "co": "coal_ore",
   "io": "iron_ore",
   "ds": "deepslate",
   "gr": "gravel",
+  "mb": "moss_block",
   "lp": "lily_pad",
-  "mb": "moss_block"
+  "ld": "ladder",
+  "rl": "rail",
+  "tr": "oak_trapdoor"
  },
  "ops": [
   {
@@ -78,14 +86,14 @@
   {
    "op": "fill",
    "from": [
-    -14,
+    -16,
     -1,
-    -6
+    -8
    ],
    "to": [
-    14,
+    16,
     -1,
-    10
+    12
    ],
    "block": "ss"
   },
@@ -94,28 +102,28 @@
    "from": [
     -2,
     -1,
-    -26
+    -28
    ],
    "to": [
     2,
     -1,
-    -6
+    -8
    ],
-   "block": "p"
+   "block": "cd"
   },
   {
    "op": "fill",
    "from": [
     -6,
     -1,
-    10
+    12
    ],
    "to": [
     -2,
     -1,
-    22
+    24
    ],
-   "block": "p"
+   "block": "cd"
   },
   {
    "op": "fill",
@@ -150,7 +158,7 @@
    "from": [
     -3,
     0,
-    1
+    -1
    ],
    "to": [
     2,
@@ -160,7 +168,21 @@
    "block": "op"
   },
   {
-   "op": "walls",
+   "op": "fill",
+   "from": [
+    -3,
+    1,
+    -1
+   ],
+   "to": [
+    2,
+    1,
+    -1
+   ],
+   "block": "os"
+  },
+  {
+   "op": "fill",
    "from": [
     -3,
     1,
@@ -168,7 +190,21 @@
    ],
    "to": [
     2,
+    1,
+    1
+   ],
+   "block": "os"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -3,
+    3,
+    1
+   ],
+   "to": [
     2,
+    3,
     1
    ],
    "block": "op"
@@ -178,7 +214,7 @@
    "from": [
     -4,
     3,
-    -1
+    -2
    ],
    "to": [
     3,
@@ -192,12 +228,12 @@
    "from": [
     -4,
     2,
-    -1
+    -2
    ],
    "to": [
     3,
     2,
-    -1
+    -2
    ],
    "block": "yw"
   },
@@ -206,12 +242,12 @@
    "from": [
     -4,
     2,
-    0
+    -1
    ],
    "to": [
     3,
     2,
-    0
+    -1
    ],
    "block": "ww"
   },
@@ -219,222 +255,179 @@
    "op": "fill",
    "from": [
     -3,
-    1,
-    -1
+    3,
+    -3
    ],
    "to": [
     2,
-    1,
-    -1
+    3,
+    -3
    ],
-   "block": "os"
-  },
-  {
-   "op": "block",
-   "at": [
-    -3,
-    2,
-    -1
-   ],
-   "block": "ssl"
-  },
-  {
-   "op": "block",
-   "at": [
-    -2,
-    2,
-    -1
-   ],
-   "block": "ssl"
-  },
-  {
-   "op": "block",
-   "at": [
-    -1,
-    2,
-    -1
-   ],
-   "block": "ssl"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    2,
-    -1
-   ],
-   "block": "ssl"
-  },
-  {
-   "op": "block",
-   "at": [
-    1,
-    2,
-    -1
-   ],
-   "block": "ssl"
-  },
-  {
-   "op": "block",
-   "at": [
-    2,
-    2,
-    -1
-   ],
-   "block": "ssl"
+   "block": "dop"
   },
   {
    "op": "fill",
    "from": [
     -3,
-    1,
-    0
+    4,
+    -3
    ],
    "to": [
     2,
-    1,
+    4,
+    -3
+   ],
+   "block": "dop"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -3,
+    5,
+    -3
+   ],
+   "to": [
+    2,
+    5,
+    -3
+   ],
+   "block": "dop"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -3,
+    4,
+    -2
+   ],
+   "to": [
+    2,
+    4,
+    -2
+   ],
+   "block": "dop"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -3,
+    3,
+    -3
+   ],
+   "to": [
+    -3,
+    5,
+    -3
+   ],
+   "block": "dol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    2,
+    3,
+    -3
+   ],
+   "to": [
+    2,
+    5,
+    -3
+   ],
+   "block": "dol"
+  },
+  {
+   "op": "block",
+   "at": [
+    -4,
+    4,
+    -3
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    3,
+    4,
+    -3
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    2,
     0
    ],
-   "block": "os"
+   "block": "em"
   },
   {
    "op": "block",
    "at": [
     -2,
     2,
-    1
+    0
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
-    -1,
+    1,
     2,
-    1
+    0
    ],
    "block": "em"
   },
   {
    "op": "block",
    "at": [
-    0,
     2,
-    1
+    4,
+    -1
    ],
    "block": "ib"
   },
   {
-   "op": "block",
-   "at": [
-    1,
-    2,
-    1
+   "op": "fill",
+   "from": [
+    -9,
+    -1,
+    -6
    ],
-   "block": "gb"
-  },
-  {
-   "op": "block",
-   "at": [
-    2,
-    0,
-    -2
+   "to": [
+    -5,
+    -1,
+    2
    ],
-   "block": "ba"
-  },
-  {
-   "op": "block",
-   "at": [
-    3,
-    0,
-    -2
-   ],
-   "block": "ch"
+   "block": "sbs"
   },
   {
    "op": "fill",
    "from": [
-    -3,
-    3,
-    0
+    5,
+    -1,
+    -6
    ],
    "to": [
-    2,
-    3,
-    0
+    9,
+    -1,
+    2
    ],
-   "block": "sp"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -3,
-    4,
-    0
-   ],
-   "to": [
-    2,
-    4,
-    0
-   ],
-   "block": "sp"
-  },
-  {
-   "op": "block",
-   "at": [
-    -2,
-    3,
-    -1
-   ],
-   "block": "os"
-  },
-  {
-   "op": "block",
-   "at": [
-    1,
-    3,
-    -1
-   ],
-   "block": "os"
-  },
-  {
-   "op": "block",
-   "at": [
-    0,
-    3,
-    0
-   ],
-   "block": "be"
-  },
-  {
-   "op": "block",
-   "at": [
-    -3,
-    3,
-    -1
-   ],
-   "block": "la"
-  },
-  {
-   "op": "block",
-   "at": [
-    2,
-    3,
-    -1
-   ],
-   "block": "la"
+   "block": "sbs"
   },
   {
    "op": "fill",
    "from": [
     -26,
     -1,
-    14
+    16
    ],
    "to": [
     -18,
     -1,
-    22
+    24
    ],
    "block": "gr"
   },
@@ -443,12 +436,12 @@
    "from": [
     -27,
     0,
-    13
+    15
    ],
    "to": [
     -17,
     2,
-    13
+    15
    ],
    "block": "sb"
   },
@@ -457,12 +450,12 @@
    "from": [
     -24,
     0,
-    13
+    15
    ],
    "to": [
     -22,
     1,
-    13
+    15
    ],
    "block": "a"
   },
@@ -471,7 +464,7 @@
    "at": [
     -25,
     2,
-    12
+    14
    ],
    "block": "tn"
   },
@@ -480,7 +473,7 @@
    "at": [
     -21,
     2,
-    12
+    14
    ],
    "block": "tn"
   },
@@ -489,30 +482,21 @@
    "at": [
     -23,
     0,
-    11
+    13
    ],
    "block": "io"
   },
   {
-   "op": "block",
-   "at": [
-    -20,
-    0,
-    11
-   ],
-   "block": "co"
-  },
-  {
    "op": "fill",
    "from": [
     -24,
     -1,
-    -24
+    -26
    ],
    "to": [
     -18,
     -1,
-    -18
+    -20
    ],
    "block": "op"
   },
@@ -521,12 +505,12 @@
    "from": [
     -24,
     0,
-    -24
+    -26
    ],
    "to": [
     -18,
     0,
-    -18
+    -20
    ],
    "block": "c"
   },
@@ -535,12 +519,12 @@
    "from": [
     -24,
     1,
-    -24
+    -26
    ],
    "to": [
     -18,
     3,
-    -18
+    -20
    ],
    "block": "op"
   },
@@ -549,107 +533,10 @@
    "from": [
     -25,
     4,
-    -25
-   ],
-   "to": [
-    -17,
-    4,
-    -17
-   ],
-   "block": "sp"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -22,
-    0,
-    -18
-   ],
-   "to": [
-    -21,
-    1,
-    -18
-   ],
-   "block": "a"
-  },
-  {
-   "op": "block",
-   "at": [
-    -23,
-    2,
-    -18
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
-    -19,
-    2,
-    -18
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
-    -22,
-    3,
-    -18
-   ],
-   "block": "la"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -13,
-    -1,
-    -26
-   ],
-   "to": [
-    -7,
-    -1,
-    -20
-   ],
-   "block": "op"
-  },
-  {
-   "op": "walls",
-   "from": [
-    -13,
-    0,
-    -26
-   ],
-   "to": [
-    -7,
-    0,
-    -20
-   ],
-   "block": "c"
-  },
-  {
-   "op": "walls",
-   "from": [
-    -13,
-    1,
-    -26
-   ],
-   "to": [
-    -7,
-    3,
-    -20
-   ],
-   "block": "op"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -14,
-    4,
     -27
    ],
    "to": [
-    -6,
+    -17,
     4,
     -19
    ],
@@ -658,12 +545,12 @@
   {
    "op": "fill",
    "from": [
-    -11,
+    -22,
     0,
     -20
    ],
    "to": [
-    -10,
+    -21,
     1,
     -20
    ],
@@ -672,25 +559,7 @@
   {
    "op": "block",
    "at": [
-    -12,
-    2,
-    -20
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
-    -8,
-    2,
-    -20
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
-    -11,
+    -22,
     3,
     -20
    ],
@@ -699,14 +568,93 @@
   {
    "op": "fill",
    "from": [
-    14,
+    -13,
+    -1,
+    -28
+   ],
+   "to": [
+    -7,
     -1,
     -22
+   ],
+   "block": "op"
+  },
+  {
+   "op": "walls",
+   "from": [
+    -13,
+    0,
+    -28
+   ],
+   "to": [
+    -7,
+    0,
+    -22
+   ],
+   "block": "c"
+  },
+  {
+   "op": "walls",
+   "from": [
+    -13,
+    1,
+    -28
+   ],
+   "to": [
+    -7,
+    3,
+    -22
+   ],
+   "block": "op"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -14,
+    4,
+    -29
+   ],
+   "to": [
+    -6,
+    4,
+    -21
+   ],
+   "block": "sp"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -11,
+    0,
+    -22
+   ],
+   "to": [
+    -10,
+    1,
+    -22
+   ],
+   "block": "a"
+  },
+  {
+   "op": "block",
+   "at": [
+    -11,
+    3,
+    -22
+   ],
+   "block": "la"
+  },
+  {
+   "op": "fill",
+   "from": [
+    14,
+    -1,
+    -24
    ],
    "to": [
     20,
     -1,
-    -16
+    -18
    ],
    "block": "op"
   },
@@ -715,12 +663,12 @@
    "from": [
     14,
     0,
-    -22
+    -24
    ],
    "to": [
     20,
     0,
-    -16
+    -18
    ],
    "block": "c"
   },
@@ -729,12 +677,12 @@
    "from": [
     14,
     1,
-    -22
+    -24
    ],
    "to": [
     20,
     3,
-    -16
+    -18
    ],
    "block": "op"
   },
@@ -743,12 +691,12 @@
    "from": [
     13,
     4,
-    -23
+    -25
    ],
    "to": [
     21,
     4,
-    -15
+    -17
    ],
    "block": "sp"
   },
@@ -757,39 +705,21 @@
    "from": [
     16,
     0,
-    -16
+    -18
    ],
    "to": [
     17,
     1,
-    -16
+    -18
    ],
    "block": "a"
   },
   {
    "op": "block",
    "at": [
-    15,
-    2,
-    -16
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
-    19,
-    2,
-    -16
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
     16,
     3,
-    -16
+    -18
    ],
    "block": "la"
   },
@@ -798,12 +728,12 @@
    "from": [
     24,
     -1,
-    -10
+    -12
    ],
    "to": [
     30,
     -1,
-    -4
+    -6
    ],
    "block": "op"
   },
@@ -812,12 +742,12 @@
    "from": [
     24,
     0,
-    -10
+    -12
    ],
    "to": [
     30,
     0,
-    -4
+    -6
    ],
    "block": "c"
   },
@@ -826,12 +756,12 @@
    "from": [
     24,
     1,
-    -10
+    -12
    ],
    "to": [
     30,
     3,
-    -4
+    -6
    ],
    "block": "op"
   },
@@ -840,12 +770,12 @@
    "from": [
     23,
     4,
-    -11
+    -13
    ],
    "to": [
     31,
     4,
-    -3
+    -5
    ],
    "block": "sp"
   },
@@ -854,39 +784,21 @@
    "from": [
     26,
     0,
-    -4
+    -6
    ],
    "to": [
     27,
     1,
-    -4
+    -6
    ],
    "block": "a"
   },
   {
    "op": "block",
    "at": [
-    25,
-    2,
-    -4
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
-    29,
-    2,
-    -4
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
     26,
     3,
-    -4
+    -6
    ],
    "block": "la"
   },
@@ -895,12 +807,12 @@
    "from": [
     -26,
     -1,
-    -6
+    -8
    ],
    "to": [
     -20,
     -1,
-    0
+    -2
    ],
    "block": "op"
   },
@@ -909,12 +821,12 @@
    "from": [
     -26,
     0,
-    -6
+    -8
    ],
    "to": [
     -20,
     0,
-    0
+    -2
    ],
    "block": "c"
   },
@@ -923,12 +835,12 @@
    "from": [
     -26,
     1,
-    -6
+    -8
    ],
    "to": [
     -20,
     3,
-    0
+    -2
    ],
    "block": "op"
   },
@@ -937,12 +849,12 @@
    "from": [
     -27,
     4,
-    -7
+    -9
    ],
    "to": [
     -19,
     4,
-    1
+    -1
    ],
    "block": "sp"
   },
@@ -951,39 +863,21 @@
    "from": [
     -24,
     0,
-    0
+    -2
    ],
    "to": [
     -23,
     1,
-    0
+    -2
    ],
    "block": "a"
   },
   {
    "op": "block",
    "at": [
-    -25,
-    2,
-    0
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
-    -21,
-    2,
-    0
-   ],
-   "block": "gp"
-  },
-  {
-   "op": "block",
-   "at": [
     -24,
     3,
-    0
+    -2
    ],
    "block": "la"
   },
@@ -1033,7 +927,7 @@
    "at": [
     18,
     0,
-    -4
+    -6
    ],
    "block": "ol"
   },
@@ -1042,7 +936,7 @@
    "at": [
     18,
     1,
-    -4
+    -6
    ],
    "block": "ol"
   },
@@ -1051,7 +945,7 @@
    "at": [
     18,
     2,
-    -4
+    -6
    ],
    "block": "ol"
   },
@@ -1060,12 +954,12 @@
    "from": [
     16,
     3,
-    -6
+    -8
    ],
    "to": [
     20,
     5,
-    -2
+    -4
    ],
    "block": "lv"
   },
@@ -1074,7 +968,7 @@
    "at": [
     10,
     0,
-    16
+    18
    ],
    "block": "ol"
   },
@@ -1083,7 +977,7 @@
    "at": [
     10,
     1,
-    16
+    18
    ],
    "block": "ol"
   },
@@ -1092,7 +986,7 @@
    "at": [
     10,
     2,
-    16
+    18
    ],
    "block": "ol"
   },
@@ -1101,51 +995,10 @@
    "from": [
     8,
     3,
-    14
-   ],
-   "to": [
-    12,
-    5,
-    18
-   ],
-   "block": "lv"
-  },
-  {
-   "op": "block",
-   "at": [
-    -8,
-    0,
-    18
-   ],
-   "block": "ol"
-  },
-  {
-   "op": "block",
-   "at": [
-    -8,
-    1,
-    18
-   ],
-   "block": "ol"
-  },
-  {
-   "op": "block",
-   "at": [
-    -8,
-    2,
-    18
-   ],
-   "block": "ol"
-  },
-  {
-   "op": "fill",
-   "from": [
-    -10,
-    3,
     16
    ],
    "to": [
-    -6,
+    12,
     5,
     20
    ],
@@ -1154,9 +1007,50 @@
   {
    "op": "block",
    "at": [
+    -8,
+    0,
+    20
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    1,
+    20
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    2,
+    20
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -10,
+    3,
+    18
+   ],
+   "to": [
+    -6,
+    5,
+    22
+   ],
+   "block": "lv"
+  },
+  {
+   "op": "block",
+   "at": [
     20,
     0,
-    12
+    14
    ],
    "block": "ol"
   },
@@ -1165,7 +1059,7 @@
    "at": [
     20,
     1,
-    12
+    14
    ],
    "block": "ol"
   },
@@ -1174,7 +1068,7 @@
    "at": [
     20,
     2,
-    12
+    14
    ],
    "block": "ol"
   },
@@ -1183,12 +1077,12 @@
    "from": [
     18,
     3,
-    10
+    12
    ],
    "to": [
     22,
     5,
-    14
+    16
    ],
    "block": "lv"
   },
@@ -1234,39 +1128,11 @@
    "block": "lv"
   },
   {
-   "op": "fill",
-   "from": [
-    -9,
-    -1,
-    -4
-   ],
-   "to": [
-    -5,
-    -1,
-    4
-   ],
-   "block": "sb"
-  },
-  {
-   "op": "fill",
-   "from": [
-    5,
-    -1,
-    -4
-   ],
-   "to": [
-    9,
-    -1,
-    4
-   ],
-   "block": "sb"
-  },
-  {
    "op": "block",
    "at": [
     -12,
     0,
-    -7
+    -8
    ],
    "block": "po"
   },
@@ -1275,7 +1141,7 @@
    "at": [
     -8,
     0,
-    -7
+    -8
    ],
    "block": "po"
   },
@@ -1284,7 +1150,7 @@
    "at": [
     -4,
     0,
-    -7
+    -8
    ],
    "block": "po"
   },
@@ -1293,7 +1159,7 @@
    "at": [
     0,
     0,
-    -7
+    -8
    ],
    "block": "po"
   },
@@ -1302,7 +1168,7 @@
    "at": [
     4,
     0,
-    -7
+    -8
    ],
    "block": "po"
   },
@@ -1311,7 +1177,7 @@
    "at": [
     8,
     0,
-    -7
+    -8
    ],
    "block": "po"
   },
@@ -1320,7 +1186,7 @@
    "at": [
     12,
     0,
-    -7
+    -8
    ],
    "block": "po"
   }
@@ -1331,120 +1197,140 @@
   "fogFar": 150
  },
  "mobs": [],
- "props": [],
- "characters": [],
- "cameras": [
+ "props": [
   {
-   "id": "stall-front",
-   "position": [
-    0.0,
-    1.72,
-    -7.4
+   "id": "pick-1",
+   "item": "diamond_pickaxe",
+   "at": [
+    -2.6,
+    1.06,
+    -0.55
    ],
-   "lookAt": [
-    0.0,
-    1.3,
-    0.0
-   ],
-   "fov": 46
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
   },
   {
-   "id": "stall-slide-l",
-   "position": [
-    -4.6,
-    1.7,
-    -5.6
+   "id": "pick-b1",
+   "item": "diamond_pickaxe",
+   "at": [
+    -2.6,
+    1.06,
+    0.75
    ],
-   "lookAt": [
-    0.4,
-    1.25,
-    0.0
-   ],
-   "fov": 44
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
   },
   {
-   "id": "stall-slide-r",
-   "position": [
-    4.8,
-    1.7,
-    -5.4
+   "id": "pick-2",
+   "item": "diamond_pickaxe",
+   "at": [
+    -1.7,
+    1.06,
+    -0.55
    ],
-   "lookAt": [
-    -0.4,
-    1.25,
-    0.0
-   ],
-   "fov": 44
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
   },
   {
-   "id": "board-cu",
-   "position": [
-    0.2,
-    1.85,
-    -4.4
+   "id": "pick-b2",
+   "item": "diamond_pickaxe",
+   "at": [
+    -1.7,
+    1.06,
+    0.75
    ],
-   "lookAt": [
-    0.0,
-    2.35,
-    0.0
-   ],
-   "fov": 38
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
   },
   {
-   "id": "counter-cu",
-   "position": [
-    -2.0,
-    1.35,
-    -3.2
+   "id": "pick-3",
+   "item": "diamond_pickaxe",
+   "at": [
+    -0.8,
+    1.06,
+    -0.55
    ],
-   "lookAt": [
-    0.2,
-    1.15,
-    -0.6
-   ],
-   "fov": 40
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
   },
   {
-   "id": "crowd-wide",
-   "position": [
-    0.0,
-    2.2,
-    -12.5
+   "id": "pick-b3",
+   "item": "diamond_pickaxe",
+   "at": [
+    -0.8,
+    1.06,
+    0.75
    ],
-   "lookAt": [
-    0.0,
-    1.25,
-    0.0
-   ],
-   "fov": 52
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
   },
   {
-   "id": "mine-wide",
-   "position": [
-    -16.0,
-    2.0,
-    4.0
+   "id": "pick-4",
+   "item": "diamond_pickaxe",
+   "at": [
+    0.1,
+    1.06,
+    -0.55
    ],
-   "lookAt": [
-    -23.0,
-    1.2,
-    15.0
-   ],
-   "fov": 50
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
   },
   {
-   "id": "square-high",
-   "position": [
-    10.0,
-    4.6,
-    -14.0
+   "id": "pick-b4",
+   "item": "diamond_pickaxe",
+   "at": [
+    0.1,
+    1.06,
+    0.75
    ],
-   "lookAt": [
-    0.0,
-    1.2,
-    2.0
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
+  },
+  {
+   "id": "pick-5",
+   "item": "diamond_pickaxe",
+   "at": [
+    1.0,
+    1.06,
+    -0.55
    ],
-   "fov": 56
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
+  },
+  {
+   "id": "pick-b5",
+   "item": "diamond_pickaxe",
+   "at": [
+    1.0,
+    1.06,
+    0.75
+   ],
+   "heldBy": null,
+   "facing": -90,
+   "scale": 1.0
+  },
+  {
+   "id": "emerald-barrel",
+   "item": "emerald",
+   "at": [
+    3.2,
+    1.0,
+    -0.4
+   ],
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.2
   }
- ]
+ ],
+ "characters": [],
+ "cameras": []
 }
