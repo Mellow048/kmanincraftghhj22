@@ -88,8 +88,11 @@ jobs:
           import re
           raw = open('/tmp/setup.log', errors='replace').read()
           # the last traceback is the real one: print its frame names, not just the exception type
-          # every traceback in the log, innermost first: the first one is the real fault
-          print('::error title=all tracebacks::' + ' | '.join(raw.splitlines()[-400:]).replace('%', '%25')[-52000:])
+          # the framing check prints hundreds of screen-box lines; drop them, keep the fault and its frames
+          import re as _re
+          keep = [l for l in raw.splitlines()
+                  if not _re.search(r'f\s*\d+ \w+: (x |behind the camera)', l)]
+          print('::error title=build log (no framing spam)::' + ' | '.join(keep[-260:]).replace('%', '%25')[-52000:])
           lines = raw.splitlines()
           keep = [l for l in lines if re.search(r'error|Error|Traceback|assert|KeyError|ValueError|SystemExit|FAIL|failed|TOTAL:', l)]
           src = (keep or lines)[-40:]
@@ -165,8 +168,11 @@ jobs:
           import re
           raw = open('/tmp/setup.log', errors='replace').read()
           # the last traceback is the real one: print its frame names, not just the exception type
-          # every traceback in the log, innermost first: the first one is the real fault
-          print('::error title=all tracebacks::' + ' | '.join(raw.splitlines()[-400:]).replace('%', '%25')[-52000:])
+          # the framing check prints hundreds of screen-box lines; drop them, keep the fault and its frames
+          import re as _re
+          keep = [l for l in raw.splitlines()
+                  if not _re.search(r'f\s*\d+ \w+: (x |behind the camera)', l)]
+          print('::error title=build log (no framing spam)::' + ' | '.join(keep[-260:]).replace('%', '%25')[-52000:])
           lines = raw.splitlines()
           keep = [l for l in lines if re.search(r'error|Error|Traceback|assert|KeyError|ValueError|SystemExit|FAIL|failed|TOTAL:', l)]
           src = (keep or lines)[-40:]
