@@ -257,7 +257,7 @@ def build_town_dawn() -> dict:
     return _wrap("town-dawn", "day", OPS, 36, 124,
                  cameras={"dawn-crowd": ((6.0, 2.30, -9.0), [0.4, 1.20, 1.0], 52),
                           "dawn-gate": ((2.6, 2.30, 7.4), [-0.6, 1.35, 0.0], 48),
-                          "dawn-wide": ((12.0, 3.6, -16.0), [0.0, 1.3, 2.0], 56)})
+                          "dawn-wide": ((6.0, 4.2, -9.0), [0.0, 1.3, 2.0], 56)})
 
 
 def build_night_yard() -> dict:
@@ -301,7 +301,10 @@ def _wrap(set_id: str, preset: str, ops: list[dict], fog_near: int, fog_far: int
         "id": set_id,
         "theme": "village",
         "mcVersion": "1.21.10",
-        "palette": {k: v for k, v in PAL.items()},
+        # only the keys an op uses: mc-stage validates every palette entry, so an unused multipart block would
+        # still fail the whole set
+        "palette": {k: PAL[k] for k in sorted({op.get("block") or op.get("with") for op in ops} | {"a"})
+                    if k in PAL},
         "ops": list(ops),
         "sky": {"preset": preset, "fogNear": fog_near, "fogFar": fog_far},
         "mobs": [],

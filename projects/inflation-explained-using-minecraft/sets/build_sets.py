@@ -234,7 +234,10 @@ def _wrap(set_id: str, preset: str, ops: list[dict], props: list[dict], fog_near
         "id": set_id,
         "theme": "village",
         "mcVersion": "1.21.10",
-        "palette": {k: v for k, v in PAL.items() if k != "a"},
+        # only the keys an op uses (mc-stage validates every entry, used or not), and "a" = air so a set can
+        # carve an opening
+        "palette": {k: PAL[k] for k in sorted({op.get("block") or op.get("with") for op in ops} | {"a"})
+                    if k in PAL},
         "ops": list(ops),
         "sky": {"preset": preset, "fogNear": fog_near, "fogFar": fog_far},
         "mobs": [],
