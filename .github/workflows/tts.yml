@@ -18,6 +18,10 @@ on:
         description: "Air gap between narration clips in seconds"
         required: false
         default: "0.10"
+      commit_audio:
+        description: "Commit the generated audio + aligned shots.json back to this branch"
+        required: false
+        default: "true"
 
 jobs:
   tts:
@@ -54,3 +58,20 @@ jobs:
             projects/${{ inputs.composition }}/audio/
             projects/${{ inputs.composition }}/anim/shots.json
           if-no-files-found: warn
+
+      # Artifacts expire and live outside the repo; staging + rendering only need files in the tree.
+      # Committing the audio makes the rest of the pipeline reproducible from any runner.
+      - name: Commit audio back to the branch
+        if: ${{ inputs.commit_audio == 'true' }}
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "projects/$COMPOSITION/audio" "projects/$COMPOSITION/anim/shots.json"
+          if git diff --cached --quiet; then
+            echo "no audio changes to commit"
+            exit 0
+          fi
+          git commit -m "audio($COMPOSITION): tts + word-aligned timing"
+          git push
