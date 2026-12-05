@@ -15,6 +15,7 @@ Usage:  python3 scripts/check_anchors.py [project ...]
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -84,6 +85,32 @@ def main(argv: list[str]) -> int:
                     st = (fs or {}).get("walk", {}).get("start")
                     if isinstance(st, str) and st.startswith("@") and norm(st[1:]) not in said:
                         errs.append(f"{sid}: {who} walk start anchored on @{st[1:]}, not spoken in that shot")
+        # 4. no figure standing inside a block (mc-stage: INSIDE_BLOCK, "mob smith is inside block os")
+        spec_file = proj / "anim" / "autokey.json"
+        if spec_file.is_file():
+            sys.path.insert(0, str(ROOT / "scripts"))
+            from check_sets import expand  # noqa: PLC0415
+            spec = json.loads(spec_file.read_text(encoding="utf-8"))
+            grids = {}
+            for f in sorted((proj / "sets").glob("*.voxel.json")):
+                d = json.loads(f.read_text(encoding="utf-8"))
+                grids[d["id"]] = expand(d.get("ops") or [])
+            height = {k: float((v or {}).get("h") or 1.8) for k, v in (spec.get("cast") or {}).items()}
+            for sid, s in spec["shots"].items():
+                grid = grids.get(s.get("set")) or {}
+                for fid, fs in (s.get("figs") or {}).items():
+                    at = (fs or {}).get("at")
+                    if not at:
+                        continue
+                    h = height.get(fid, 1.8)
+                    for dx in (-0.3, 0.0, 0.3):
+                        for dz in (-0.3, 0.0, 0.3):
+                            x = int(math.floor(at[0] + dx))
+                            z = int(math.floor(at[2] + dz))
+                            for y in range(int(math.floor(at[1])), int(math.floor(at[1] + h))):
+                                if (x, y, z) in grid:
+                                    errs.append(f"{sid}: {fid} stands inside block '{grid[(x, y, z)]}' at {[x, y, z]}")
+
         if errs:
             bad += 1
             print(f"FAIL {slug}")
