@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
 Procedural sets for `why-cant-you-force-yourself-to-poop` (Explainer):
-  - poop-main : Zone 1 Tiled Quartz Bathroom w/ 3D Toilet (x=-4..4, z=2..8),
-                Zone 2 Rectum Chest Vault + Redstone Signal Line (x=11..22),
-                Zone 3 Two Muscular Gates Corridor (Inner Oak Gate x=-19, Outer Iron Gate x=-15).
-  - poop-flash: Lit Redstone Brain Alert blocks + storage filling blocks for `waves`.
+  - poop-main : Zone 1 Tiled Quartz Bathroom w/ 3D Toilet (x=-4..4, z=2..8) [UNTOUCHED 01-03 & 14],
+                Zone 2 Clinical Rectum Pouch + 3D Brain Stage (x=11..22, z=1..7),
+                Zone 3 Dual Muscular Sphincter Gates Stage (Inner Oak x=-19, Outer Iron x=-15, wall z=4).
+  - poop-flash: Clean visual state overlay for `waves` (no random bare redstone clutter).
 """
 from __future__ import annotations
 
@@ -24,9 +24,6 @@ PALETTE = {
     "sb": "stone_bricks",
     "rt": "red_terracotta",
     "pw": "pink_wool",
-    "rb": "redstone_block",
-    "rl0": "redstone_lamp[lit=false]",
-    "rl1": "redstone_lamp[lit=true]",
     "gl": "glass",
     "lt": "lantern",
     "lv": "oak_leaves",
@@ -78,7 +75,7 @@ def build_world(set_id: str, lit_signal: bool = False) -> dict:
     for fx, fz in ((-4, 0), (4, 0), (8, 0), (-8, 0)):
         b.set(fx, 0, fz, "po" if (fx + fz) % 2 == 0 else "dn")
 
-    # ZONE 1 (01..02, 13..14 Loop): Sparkling Checkered Bathroom w/ Quartz Toilet center [0,0,4] (north z=2 back wall, +z SOUTH open for camera)
+    # ZONE 1 (01..03 & 14 Loop): Sparkling Checkered Bathroom w/ Quartz Toilet center [0,0,4] [KEEP IDENTICAL]
     for x in range(-4, 5):
         for z in range(2, 9):
             b.set(x, -1, z, "wc" if (x + z) % 2 == 0 else "qb")
@@ -94,34 +91,28 @@ def build_world(set_id: str, lit_signal: bool = False) -> dict:
     b.set(-3, 2, 3, "lt")
     b.set(3, 2, 3, "lt")
 
-    # ZONE 2 (03..06): Anatomical "STORAGE" Chest Vault & Redstone Alert Line (x=11..22, z=1..7)
-    b.box(11, -1, 1, 22, -1, 7, "qb")
+    # ZONE 2 (04..05): Clean Clinical Rectum Pouch + 3D Brain Anatomy Stage (x=11..22, z=1..7)
+    for x in range(11, 23):
+        for z in range(1, 8):
+            b.set(x, -1, z, "wc" if (x + z) % 2 == 0 else "qb")
     for y in range(0, 4):
         for x in range(11, 23):
-            b.set(x, y, 1, "rt" if y > 0 else "pw")
+            b.set(x, y, 1, "pw" if y == 0 else "wc")
     b.set(12, 0, 2, "lt")
     b.set(21, 0, 2, "lt")
-    # Redstone signal riser along x=15..18 leading up to Brain Alert Lamp [18, 3, 2]
-    b.set(15, 0, 2, "rb")
-    b.set(16, 0, 2, "rl1" if lit_signal else "rl0")
-    b.set(17, 1, 2, "rl1" if lit_signal else "rl0")
-    b.set(18, 2, 2, "rb" if lit_signal else "rt")
-    b.set(18, 3, 2, "rl1" if lit_signal else "rl0")
-    b.set(19, 3, 2, "qb")
     if lit_signal:
-        b.set(14, 1, 3, "dr")  # humorous dirt block popup above storage chest!
+        b.set(14, 1, 3, "dr")
 
-    # ZONE 3 (07..12): Two Muscular Gates Side-by-Side (Inner Oak Door x=-19, Outer Iron Door x=-15, open south z=6..14!)
-    b.box(-24, -1, 1, -11, -1, 8, "qb")
+    # ZONE 3 (06..13): Dual Muscular Sphincter Gates Wall (Inner Oak x=-19, Outer Iron x=-15, wall z=4 -> face z=5.0)
+    for x in range(-24, -10):
+        for z in range(1, 9):
+            b.set(x, -1, z, "wc" if (x + z) % 2 == 0 else "qb")
     for y in range(0, 4):
-        for x in range(-23, -11):
-            b.set(x, y, 4, "sb" if y == 0 else "rt" if x < -17 else "qb")
-    # Clear and mount Gate 1 (Oak Door, INNER AUTO) at [-19, 0..1, 4] and Gate 2 (Iron Door, OUTER YOU) at [-15, 0..1, 4]
+        for x in range(-23, -10):
+            b.set(x, y, 4, "pw" if y == 0 else "wc" if x >= -16 else "qb")
     for y in (0, 1):
         b.set(-19, y, 4, "od0" if y == 0 else "od1")
         b.set(-15, y, 4, "id0" if y == 0 else "id1")
-    b.set(-19, 3, 4, "rl1" if lit_signal else "rl0")
-    b.set(-15, 3, 4, "rl0")
     b.set(-22, 0, 5, "lt")
     b.set(-12, 0, 5, "lt")
 
@@ -160,8 +151,8 @@ def main() -> None:
         "shotSets": {f"{i:02d}": "poop-main" for i in range(1, 15)},
         "spots": {
             "toilet": [0.0, 0.0, 4.5],
-            "rectum-vault": [15.5, 0.0, 3.0],
-            "two-gates": [-17.0, 0.0, 4.0],
+            "rectum-vault": [16.5, 0.0, 3.5],
+            "two-gates": [-16.5, 0.0, 5.0],
         },
         "cameras": {
             "wide": {"pos": [0.8, 1.8, -1.8], "look": [0.0, 1.0, 4.5], "fov": 46},

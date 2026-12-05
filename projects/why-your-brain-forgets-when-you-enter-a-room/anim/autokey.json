@@ -291,6 +291,18 @@
      "heldBy": "hero"
     }
    ],
+   "held": {
+    "hero": [
+     {
+      "f": 0,
+      "item": "pk1"
+     },
+     {
+      "f": "@snapped",
+      "item": null
+     }
+    ]
+   },
    "acts": {
     "hero": [
      {
@@ -312,6 +324,24 @@
       "kind": "expr",
       "f": "@snapped",
       "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": "@snapped",
+      "at": [
+       -16.0,
+       1.1,
+       0.6
+      ],
+      "colors": [
+       "#4de3e8",
+       "#8c5a32"
+      ],
+      "n": 10,
+      "speed": 2.0
      }
     ]
    },
@@ -563,11 +593,11 @@
     "chests": [
      {
       "at": [
-       -2,
+       2,
        0,
        7
       ],
-      "facing": "east",
+      "facing": "west",
       "open": [
        [
         4,
@@ -638,48 +668,41 @@
     "shot": "wide",
     "subject": {
      "at": [
-      17.4,
-      0.0,
-      4.8
+      17.3,
+      0.4,
+      4.7
      ],
-     "h": 2.2,
+     "h": 2.4,
      "facing": 0,
-     "min_d": 9.8
+     "min_d": 11.4
     },
-    "azimuth": -6,
-    "azimuthTo": 6,
-    "elevation": 8,
-    "elevationTo": 5,
+    "azimuth": -4,
+    "azimuthTo": 4,
+    "elevation": 9,
+    "elevationTo": 6,
     "fov": 54,
     "fovTo": 50,
     "headroom": 0.22
    },
    "figs": {
     "mod": {
-     "walk": {
-      "via": [
-       [
-        19.2,
-        0.0,
-        5.4
-       ],
-       [
-        18.6,
-        0.0,
-        4.8
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06
-     },
-     "facing": 35,
-     "look": "hero"
+     "at": [
+      18.8,
+      0.0,
+      4.9
+     ],
+     "facing": 145,
+     "look": [
+      17.5,
+      3.2,
+      2.8
+     ]
     },
     "hero": {
      "at": [
-      15.8,
+      15.7,
       0.0,
-      4.8
+      4.9
      ],
      "facing": -35,
      "look": "mod"
@@ -695,7 +718,17 @@
      {
       "kind": "talk",
       "f": "@brain",
-      "len": 26
+      "len": 28
+     },
+     {
+      "kind": "point",
+      "f": "@brain",
+      "target": [
+       17.5,
+       3.2,
+       2.8
+      ],
+      "len": 24
      }
     ],
     "hero": [
@@ -710,20 +743,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      },
@@ -731,18 +764,18 @@
       "at": [
        20.5,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 2\nHOME",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/quartz_block",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      }
@@ -767,6 +800,37 @@
        ]
       ]
      }
+    ],
+    "brains": [
+     {
+      "at": [
+       17.5,
+       3.1,
+       2.8
+      ],
+      "facing": 0,
+      "scale": 1.25,
+      "pulse": [
+       [
+        0,
+        0.2
+       ],
+       [
+        55,
+        0.85
+       ]
+      ],
+      "alert": [
+       [
+        0,
+        0.1
+       ],
+       [
+        60,
+        0.65
+       ]
+      ]
+     }
     ]
    },
    "compose": {
@@ -775,14 +839,14 @@
      {
       "id": "mod",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      }
@@ -795,31 +859,31 @@
     "shot": "wide",
     "subject": {
      "at": [
-      17.4,
-      0.0,
-      4.8
+      17.3,
+      0.3,
+      4.6
      ],
-     "h": 2.2,
+     "h": 2.4,
      "facing": 0,
      "min_d": 9.4
     },
-    "blend": 0.34,
+    "blend": 0.3,
     "azimuth": 6,
     "azimuthTo": -6,
     "elevation": 8,
     "elevationTo": 5,
-    "fov": 54,
-    "fovTo": 48,
+    "fov": 52,
+    "fovTo": 46,
     "headroom": 0.22
    },
    "figs": {
     "mod": {
      "at": [
-      18.8,
+      19.2,
       0.0,
-      4.8
+      4.9
      ],
-     "facing": 125,
+     "facing": 40,
      "look": [
       17.5,
       1.5,
@@ -828,9 +892,9 @@
     },
     "hero": {
      "at": [
-      15.8,
+      15.4,
       0.0,
-      4.8
+      4.9
      ],
      "facing": -20,
      "look": "cam"
@@ -867,20 +931,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      },
@@ -888,18 +952,18 @@
       "at": [
        20.5,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 2\nHOME",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/quartz_block",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      }
@@ -932,6 +996,29 @@
        ]
       ]
      }
+    ],
+    "brains": [
+     {
+      "at": [
+       17.5,
+       3.1,
+       2.8
+      ],
+      "facing": 0,
+      "scale": 1.25,
+      "pulse": [
+       [
+        0,
+        0.8
+       ]
+      ],
+      "alert": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
     ]
    },
    "compose": {
@@ -940,14 +1027,14 @@
      {
       "id": "mod",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      }
@@ -960,38 +1047,38 @@
     "shot": "wide",
     "subject": {
      "at": [
-      17.4,
-      0.0,
+      17.3,
+      0.3,
       4.6
      ],
-     "h": 2.3,
+     "h": 2.4,
      "facing": 0,
      "min_d": 10.6
     },
-    "blend": 0.34,
+    "blend": 0.3,
     "azimuth": -6,
     "azimuthTo": 6,
     "elevation": 10,
     "elevationTo": 6,
-    "fov": 56,
-    "fovTo": 52,
+    "fov": 54,
+    "fovTo": 50,
     "headroom": 0.22
    },
    "figs": {
     "mod": {
      "at": [
-      19.0,
+      19.2,
       0.0,
-      4.8
+      4.9
      ],
      "facing": 20,
      "look": "cam"
     },
     "hero": {
      "at": [
-      15.6,
+      15.4,
       0.0,
-      4.8
+      4.9
      ],
      "facing": -20,
      "look": "cam"
@@ -1017,20 +1104,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      },
@@ -1038,18 +1125,18 @@
       "at": [
        20.5,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 2\nHOME",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/quartz_block",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      }
@@ -1082,6 +1169,29 @@
        ]
       ]
      }
+    ],
+    "brains": [
+     {
+      "at": [
+       17.5,
+       3.1,
+       2.8
+      ],
+      "facing": 0,
+      "scale": 1.25,
+      "pulse": [
+       [
+        0,
+        0.5
+       ]
+      ],
+      "alert": [
+       [
+        0,
+        0.3
+       ]
+      ]
+     }
     ]
    },
    "compose": {
@@ -1090,14 +1200,14 @@
      {
       "id": "mod",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      }
@@ -1110,29 +1220,29 @@
     "shot": "wide",
     "subject": {
      "at": [
-      14.6,
+      14.4,
       0.0,
-      3.4
+      3.2
      ],
      "h": 2.1,
      "facing": 0,
-     "min_d": 8.6
+     "min_d": 7.6
     },
-    "blend": 0.34,
+    "blend": 0.3,
     "azimuth": 10,
-    "azimuthTo": 2,
-    "elevation": 10,
-    "elevationTo": 6,
-    "fov": 52,
-    "fovTo": 48,
+    "azimuthTo": -2,
+    "elevation": 9,
+    "elevationTo": 5,
+    "fov": 50,
+    "fovTo": 45,
     "headroom": 0.22
    },
    "figs": {
     "hero": {
      "at": [
-      15.8,
+      15.6,
       0.0,
-      3.8
+      4.2
      ],
      "facing": 140,
      "look": [
@@ -1199,20 +1309,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      }
@@ -1244,7 +1354,7 @@
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
@@ -1256,7 +1366,7 @@
        2.5
       ],
       "f": [
-       12,
+       10,
        "end"
       ]
      }
@@ -1270,20 +1380,20 @@
     "subject": {
      "at": [
       17.4,
-      0.0,
+      0.4,
       4.2
      ],
-     "h": 2.2,
+     "h": 2.5,
      "facing": 0,
      "min_d": 10.4
     },
-    "blend": 0.34,
+    "blend": 0.3,
     "azimuth": 4,
     "azimuthTo": 8,
-    "elevation": 10,
+    "elevation": 9,
     "elevationTo": 6,
-    "fov": 56,
-    "fovTo": 52,
+    "fov": 54,
+    "fovTo": 48,
     "headroom": 0.22
    },
    "figs": {
@@ -1291,12 +1401,12 @@
      "walk": {
       "via": [
        [
-        15.4,
+        15.2,
         0.0,
         3.5
        ],
        [
-        18.6,
+        18.8,
         0.0,
         3.5
        ]
@@ -1309,9 +1419,9 @@
     },
     "mod": {
      "at": [
-      19.4,
+      19.6,
       0.0,
-      4.8
+      4.9
      ],
      "facing": 35,
      "look": "hero"
@@ -1330,6 +1440,12 @@
       "kind": "idea",
       "f": "@signals",
       "len": 24
+     },
+     {
+      "kind": "badge",
+      "f": "@signals",
+      "len": 36,
+      "badge": "!"
      }
     ]
    },
@@ -1337,20 +1453,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      },
@@ -1358,18 +1474,18 @@
       "at": [
        20.5,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 2\nHOME",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/quartz_block",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      }
@@ -1403,18 +1519,35 @@
       ]
      }
     ],
-    "waves": [
+    "brains": [
      {
-      "cells": [
+      "at": [
+       17.5,
+       3.1,
+       2.8
+      ],
+      "facing": 0,
+      "scale": 1.32,
+      "pulse": [
        [
-        17,
-        3,
-        3,
-        "@signals"
+        0,
+        0.2
+       ],
+       [
+        28,
+        1.0
        ]
       ],
-      "from": "air",
-      "to": "room-flash"
+      "alert": [
+       [
+        0,
+        0.1
+       ],
+       [
+        28,
+        1.0
+       ]
+      ]
      }
     ]
    },
@@ -1424,14 +1557,14 @@
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
      {
       "id": "mod",
       "f": [
-       12,
+       10,
        "end"
       ]
      }
@@ -1444,29 +1577,29 @@
     "shot": "wide",
     "subject": {
      "at": [
-      17.8,
-      0.0,
-      4.4
+      17.6,
+      0.2,
+      4.6
      ],
-     "h": 2.2,
+     "h": 2.3,
      "facing": 0,
-     "min_d": 10.2
+     "min_d": 11.4
     },
-    "blend": 0.34,
+    "blend": 0.28,
     "azimuth": 4,
-    "azimuthTo": 8,
-    "elevation": 10,
-    "elevationTo": 6,
-    "fov": 56,
-    "fovTo": 52,
+    "azimuthTo": -4,
+    "elevation": 9,
+    "elevationTo": 5,
+    "fov": 54,
+    "fovTo": 48,
     "headroom": 0.22
    },
    "figs": {
     "mod": {
      "at": [
-      18.4,
+      18.3,
       0.0,
-      4.8
+      4.9
      ],
      "facing": 125,
      "look": [
@@ -1477,9 +1610,9 @@
     },
     "hero": {
      "at": [
-      19.6,
+      19.4,
       0.0,
-      4.8
+      4.9
      ],
      "facing": 25,
      "look": "cam"
@@ -1550,20 +1683,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      },
@@ -1571,18 +1704,41 @@
       "at": [
        20.5,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 2\nHOME",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/quartz_block",
       "lit": [
        [
         0,
-        0.85
+        0.95
+       ]
+      ]
+     }
+    ],
+    "brains": [
+     {
+      "at": [
+       17.5,
+       3.1,
+       2.8
+      ],
+      "facing": 0,
+      "scale": 1.25,
+      "pulse": [
+       [
+        0,
+        0.3
+       ]
+      ],
+      "alert": [
+       [
+        0,
+        0.2
        ]
       ]
      }
@@ -1594,14 +1750,14 @@
      {
       "id": "mod",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      }
@@ -1620,23 +1776,23 @@
      ],
      "h": 2.2,
      "facing": 0,
-     "min_d": 10.0
+     "min_d": 9.0
     },
-    "blend": 0.32,
+    "blend": 0.28,
     "azimuth": 4,
     "azimuthTo": 8,
-    "elevation": 10,
-    "elevationTo": 6,
-    "fov": 56,
-    "fovTo": 50,
+    "elevation": 8,
+    "elevationTo": 5,
+    "fov": 50,
+    "fovTo": 45,
     "headroom": 0.22
    },
    "figs": {
     "hero": {
      "at": [
-      18.4,
+      18.5,
       0.0,
-      4.8
+      4.9
      ],
      "facing": 125,
      "look": [
@@ -1647,9 +1803,9 @@
     },
     "mod": {
      "at": [
-      19.6,
+      19.9,
       0.0,
-      4.8
+      4.9
      ],
      "facing": 35,
      "look": "hero"
@@ -1705,20 +1861,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      },
@@ -1726,18 +1882,41 @@
       "at": [
        20.5,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 2\nHOME",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/quartz_block",
       "lit": [
        [
         0,
-        0.85
+        0.95
+       ]
+      ]
+     }
+    ],
+    "brains": [
+     {
+      "at": [
+       17.5,
+       3.1,
+       2.8
+      ],
+      "facing": 0,
+      "scale": 1.25,
+      "pulse": [
+       [
+        0,
+        0.4
+       ]
+      ],
+      "alert": [
+       [
+        0,
+        0.2
        ]
       ]
      }
@@ -1749,14 +1928,14 @@
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
      {
       "id": "mod",
       "f": [
-       12,
+       10,
        "end"
       ]
      }
@@ -1769,21 +1948,21 @@
     "shot": "wide",
     "subject": {
      "at": [
-      17.4,
-      0.0,
+      17.2,
+      0.2,
       4.2
      ],
-     "h": 2.2,
+     "h": 2.3,
      "facing": 0,
-     "min_d": 10.4
+     "min_d": 9.8
     },
-    "blend": 0.32,
+    "blend": 0.28,
     "azimuth": 6,
-    "azimuthTo": -4,
-    "elevation": 10,
+    "azimuthTo": -6,
+    "elevation": 9,
     "elevationTo": 6,
-    "fov": 56,
-    "fovTo": 52,
+    "fov": 52,
+    "fovTo": 48,
     "headroom": 0.22
    },
    "figs": {
@@ -1796,7 +1975,7 @@
         3.5
        ],
        [
-        15.6,
+        15.4,
         0.0,
         3.5
        ]
@@ -1813,9 +1992,9 @@
     },
     "mod": {
      "at": [
-      19.2,
+      19.4,
       0.0,
-      4.8
+      4.9
      ],
      "facing": 45,
      "look": "hero"
@@ -1886,20 +2065,20 @@
     "signs": [
      {
       "at": [
-       13.5,
+       13.8,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 1\nCAVE",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.85
+        0.95
        ]
       ]
      },
@@ -1907,18 +2086,41 @@
       "at": [
        20.5,
        0.0,
-       0.6
+       1.22
       ],
       "facing": 0,
       "text": "ROOM 2\nHOME",
-      "w": 1.65,
+      "w": 1.75,
       "h": 0.85,
-      "post": 1.65,
+      "post": 2.05,
       "planks": "block/quartz_block",
       "lit": [
        [
         0,
-        0.85
+        0.95
+       ]
+      ]
+     }
+    ],
+    "brains": [
+     {
+      "at": [
+       17.5,
+       3.1,
+       2.8
+      ],
+      "facing": 0,
+      "scale": 1.3,
+      "pulse": [
+       [
+        0,
+        0.9
+       ]
+      ],
+      "alert": [
+       [
+        0,
+        0.95
        ]
       ]
      }
@@ -1930,14 +2132,14 @@
      {
       "id": "hero",
       "f": [
-       12,
+       10,
        "end"
       ]
      },
      {
       "id": "mod",
       "f": [
-       12,
+       10,
        "end"
       ]
      }

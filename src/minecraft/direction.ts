@@ -37,6 +37,10 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   computers?: import("./DeskComputer").ComputerSpec[];
   /** Custom 3D porcelain quartz toilet + flush handle props */
   toilets?: import("./ToiletProp").ToiletSpec[];
+  /** Custom 3D Explainer anatomical props (sculpted voxel Brain, striated Muscle Gates, elastic Rectum Pouch + Nerve) */
+  brains?: import("./ExplainerProps").BrainPropSpec[];
+  muscleGates?: import("./ExplainerProps").MuscleGateSpec[];
+  pouches?: import("./ExplainerProps").StretchPouchSpec[];
   /** this shot's dissolve IN length in frames (overrides the default 12 when the plan dissolves into it); the shot
    *  before runs on for the same length. Short (~6) for two angles of the same character, so no ghost double. */
   dissolve?: number;
