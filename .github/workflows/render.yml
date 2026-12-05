@@ -88,8 +88,8 @@ jobs:
           import re
           raw = open('/tmp/setup.log', errors='replace').read()
           # the last traceback is the real one: print its frame names, not just the exception type
-          tb = raw.split('Traceback (most recent call last):')[-1][:8000]
-          print('::error title=last traceback::' + ' | '.join(tb.splitlines()).replace('%', '%25')[-52000:])
+          # every traceback in the log, innermost first: the first one is the real fault
+          print('::error title=all tracebacks::' + ' | '.join(raw.splitlines()[-400:]).replace('%', '%25')[-52000:])
           lines = raw.splitlines()
           keep = [l for l in lines if re.search(r'error|Error|Traceback|assert|KeyError|ValueError|SystemExit|FAIL|failed|TOTAL:', l)]
           src = (keep or lines)[-40:]
@@ -165,8 +165,8 @@ jobs:
           import re
           raw = open('/tmp/setup.log', errors='replace').read()
           # the last traceback is the real one: print its frame names, not just the exception type
-          tb = raw.split('Traceback (most recent call last):')[-1][:8000]
-          print('::error title=last traceback::' + ' | '.join(tb.splitlines()).replace('%', '%25')[-52000:])
+          # every traceback in the log, innermost first: the first one is the real fault
+          print('::error title=all tracebacks::' + ' | '.join(raw.splitlines()[-400:]).replace('%', '%25')[-52000:])
           lines = raw.splitlines()
           keep = [l for l in lines if re.search(r'error|Error|Traceback|assert|KeyError|ValueError|SystemExit|FAIL|failed|TOTAL:', l)]
           src = (keep or lines)[-40:]
