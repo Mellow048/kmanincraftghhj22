@@ -1,6 +1,6 @@
 # Directing & Camera Playbook (`SHOTS.md`)
 
-> Combines **50k SMP storytelling density (`1.2–2.2s` cuts, 3D nametags & chat, IRL cutaways)** with our framework's **shaders + smooth `inOutSine` moving cameras** ([`docs/VIRAL-DIRECTION-MANUAL.md`](../../docs/VIRAL-DIRECTION-MANUAL.md)).
+> Combines **wholesome SMP storytelling density (3D nametags, bottom-left `chatHud`, `crouch` & `[!]`/`heart` badges, IRL cutaways)** with our framework's **BSL-style `"server-shaders"` + target-locked continuous `cam_director.py` camera** ([`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md), [`VIRAL-DIRECTION-MANUAL.md`](../../docs/retention/VIRAL-DIRECTION-MANUAL.md)).
 
 **NEVER fall into static slideshows or 1-inch stiff nudges.** Every cut must earn attention like our best approved shorts while maintaining clear phone-size framing. Reference views are not a production guarantee.
 

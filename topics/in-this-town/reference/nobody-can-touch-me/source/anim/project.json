@@ -1,0 +1,24 @@
+{
+  "slug": "in-this-town-nobody-can-touch-me",
+  "topic": "in-this-town",
+  "stage": "public/mc-preview/in-this-town-nobody-can-touch-me",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownNobodyCanTouchMe",
+  "comp60": "InThisTownNobodyCanTouchMe-60",
+  "sections": {
+    "1": [
+      "01",
+      "32"
+    ]
+  },
+  "skins": {
+    "lead": "wide/itt_red",
+    "colead": "wide/steve"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 1
+  }
+}

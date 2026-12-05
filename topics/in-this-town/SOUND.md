@@ -3,15 +3,12 @@
 A film of this topic is never voice only. Under the voice there is **music**, the **air of the place** the shot is
 in, and a **sound effect for each thing that happens on screen**: about eighty a minute in the reference film.
 
-> **The music is the owner's own track: [`InThisTownMusic.aac`](InThisTownMusic.aac).** He added it on 2026-11-13
+> **The music is the owner's own track: [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac).** He added it on 2026-11-13
 > and said: "the music is used thats the new backround music for the in this town shorts". Every In This Town
-> short made from that day plays it, from the first frame to the last. Section 3 says how. `scripts/sound.py
-> draft` writes it into a new sheet, and `build` refuses a sheet that does not play it. The first film that played
-> it is *Superpower at 18, part 2* (`src/videos/in-this-town-superpower-at-18-part-2/sound.json`): the owner called
-> that film "a banger and a massive upgrade". Copy how its sheet uses the track.
+> short made from that day plays it, from the first frame to the last. Section 3 says how. `scripts/new_short.py --topic in-this-town`
+> writes it into a new sheet automatically.
 >
-> The four films finished before that day keep the music they were approved with, which the tool made from moods
-> (`sound.music.madeBefore` in [`topic.json`](topic.json)). An approved film does not change.
+> Earlier legacy films kept older mixes; new films always use `assets/music/InThisTownMusic.aac`.
 
 The beds and the effects are made in Python by `scripts/sound.py`: computed from a seed, nothing downloaded or
 sampled, so the same sheet always gives the same mix.
@@ -60,7 +57,7 @@ sound moves with the voice. `npm run check` fails a film whose mix is older than
 {
   "film": "in-this-town-nobody-rang-the-bell",
   "music": {
-    "track": "Topics/InThisTown/InThisTownMusic.aac",
+    "track": "assets/music/InThisTownMusic.aac",
     "gain": -16,
     "sections": [
       { "from": "1.face", "mood": "town", "why": "The topic's track, from the first frame." },
@@ -126,7 +123,7 @@ thing it rises into.
 
 ## 3. Music: the owner's track
 
-**One track, under the whole film.** `"track": "Topics/InThisTown/InThisTownMusic.aac"` in `music`. It is 3:36
+**One track, under the whole film.** `"track": "assets/music/InThisTownMusic.aac"` in `music`. It is 3:36
 long, so it covers the longest film of this topic without repeating (a longer film would loop it), and it is steady:
 measured second by second, its level stays inside a band of 5 dB until its own fade begins near the end.
 
@@ -309,9 +306,4 @@ def _bonk(rng, **_):
 | Footsteps that did not match the feet | They were spaced by guess | Read the animation (section 4, rule 2) |
 | The last note cut off with the film | The final section had a 60 ms fade | It fades over half a second |
 
-**What a dense sheet runs into.** The moon film has 127 effects a minute, and its sheet took four rounds to pass
-the limits. What failed and what fixed it is on its page,
-[`reference/nobody-looked-at-the-moon/`](reference/nobody-looked-at-the-moon/README.md), under "What was hard: the
-sound". The short form: the last word of a sentence is 9–13 dB quieter than the rest of it, so put an effect on a
-loud word early in the line; a `sting` hangs for over a second; effects inside the same quarter second bury each
-other; and when a quiet line end still fails with the effects gone, lower that one music section's `gain`.
+**What a dense sheet runs into.** The last word of a sentence is 9–13 dB quieter than the rest of it, so put an effect on a loud word early in the line; a `sting` hangs for over a second; effects inside the same quarter second bury each other; and when a quiet line end still fails with the effects gone, lower that one music section's `gain` (see [`reference/nobody-can-touch-me/source/sound.json`](reference/nobody-can-touch-me/source/sound.json) for a passing 49-cue sheet).

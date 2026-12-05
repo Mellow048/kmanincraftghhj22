@@ -1,8 +1,8 @@
 # The Sound of an Explainer (`SOUND.md`)
 
 > **MANDATORY EXPLAINER BACKGROUND MUSIC (ALL NEW FILMS):**  
-> Every Explainer short **MUST** use **`Topics/Explainer/explainer_bgm_loop.wav`** as its background music track (`"track": "Topics/Explainer/explainer_bgm_loop.wav"`), kept well under the narration (**`gain: -12`**, `9–21 dB` below the voice) so it **NEVER overpowers or competes with the voice**.  
-> `scripts/sound.py draft` inserts this automatically and `scripts/sound.py build` refuses any new Explainer `sound.json` without it.
+> Every Explainer short **MUST** use **[`assets/music/explainer_bgm_loop.wav`](../../assets/music/explainer_bgm_loop.wav)** as its background music track (`"track": "assets/music/explainer_bgm_loop.wav"`), kept well under the narration (**`gain: -12`**, `9–21 dB` below the voice) so it **NEVER overpowers or competes with the voice**.  
+> `scripts/new_short.py --topic explainer` wires this automatically into `projects/<slug>/sound.json`.
 
 An Explainer is never voice only. Under the clear narration sits `explainer_bgm_loop.wav`, ambient room/world bed, and crisp Minecraft-style sound effects timed directly to every visual cut, emerald drop, vote pop, rule change, or lever pull.
 
@@ -11,8 +11,8 @@ An Explainer is never voice only. Under the clear narration sits `explainer_bgm_
 ## Commands
 
 ```bash
-python3 scripts/sound.py draft <film>    # automatically wires Topics/Explainer/explainer_bgm_loop.wav at gain -12
-python3 scripts/sound.py build <film>    # builds public/audio/<film>/mix.mp3 + prints voice-vs-music balance report
+python3 scripts/sound.py draft <film>    # builds initial sound.json for your shots
+python3 scripts/sound.py build <film>    # builds projects/<slug>/audio/mix.mp3 + prints voice-vs-music balance report
 python3 scripts/sound.py check <film>    # checks levels without rebuilding
 ```
 
@@ -24,12 +24,12 @@ python3 scripts/sound.py check <film>    # checks levels without rebuilding
 
 ```json
 "music": {
-  "track": "Topics/Explainer/explainer_bgm_loop.wav",
+  "track": "assets/music/explainer_bgm_loop.wav",
   "gain": -12,
   "sections": [
-    { "from": "1.hook", "mood": "explain" },
-    { "from": "5.climax", "mood": "tense", "gain": -2 },
-    { "from": "8.loop", "mood": "explain", "gain": 0 }
+    { "from": "01", "mood": "explain" },
+    { "from": "10", "mood": "tense", "gain": -2 },
+    { "from": "18", "mood": "explain", "gain": 0 }
   ]
 }
 ```

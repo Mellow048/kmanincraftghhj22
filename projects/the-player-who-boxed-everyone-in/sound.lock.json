@@ -1,0 +1,117 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-boxed-everyone-in",
+  "mix": "projects/the-player-who-boxed-everyone-in/audio/mix.mp3",
+  "seconds": 77.2667,
+  "built_from": {
+    "timing.json": "03b46b390c77b73cd14dbe82a05b2e2aa4115b59",
+    "sound.json": "b37cd27762be13ffae3bdfca0478739e7e480ce6",
+    "narration.mp3": "6ddd884467e89b34654dad45462b1aeea23c41a6"
+  },
+  "mix_sha1": "a088689704d0b3d82a16716088eeb0dfb828e629",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "09",
+      "mood": "sad",
+      "at": 22.37,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "19",
+      "mood": "none",
+      "at": 50.57
+    },
+    {
+      "from": "21",
+      "mood": "hope",
+      "at": 56.5,
+      "track": "assets/music/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "assets/music/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 14.0,
+    "secondsWithoutMusic": 7.1,
+    "bedsUnderVoiceDb": 25.8,
+    "sfx": 74,
+    "sfxPerMinute": 57.5,
+    "sfxKinds": 24,
+    "longestGapSeconds": 3.2,
+    "longestGapAt": 51.3,
+    "sfxBuried": 1,
+    "voiceOverRestMedianDb": 12.5,
+    "voiceOverRestWorstDb": 3.7,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.7,
+        "t": 66.0,
+        "cue": "23",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 4.8,
+        "t": 10.3,
+        "cue": "04",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 5.0,
+        "t": 62.6,
+        "cue": "22",
+        "sounding": [
+          "blip"
+        ]
+      },
+      {
+        "db": 5.5,
+        "t": 57.1,
+        "cue": "21",
+        "sounding": []
+      },
+      {
+        "db": 5.6,
+        "t": 29.8,
+        "cue": "11",
+        "sounding": [
+          "buzz"
+        ]
+      },
+      {
+        "db": 6.0,
+        "t": 3.8,
+        "cue": "02",
+        "sounding": [
+          "creak"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 1.1
+  },
+  "failures": []
+}

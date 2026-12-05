@@ -1,6 +1,6 @@
 # What the three 20k-view videos share — and what they do not prove
 
-This is a descriptive comparison of the three selected films in [`20k-hits/`](../20k-hits/README.md), not a causal account of views or YouTube recommendations. [`docs/FRAMEWORK-AUDIT.md`](FRAMEWORK-AUDIT.md) remeasures the rendered files and explains what those metrics can establish. Treat the creative interpretations below as hypotheses, not findings about why a platform distributed a video.
+This is a descriptive comparison of the three selected films archived in [`topics/in-this-town/reference/`](../../topics/in-this-town/reference/README.md), not a causal account of views or YouTube recommendations. Treat the creative interpretations below as hypotheses, not findings about why a platform distributed a video.
 
 ## Measured properties of the delivered exports
 
@@ -40,7 +40,7 @@ The three median detected shot durations are **2.03s, 2.03s, and 2.55s**. Their 
 
 ## A separate, owner-reported reference: *I Was Told to Sit*
 
-The owner reports that the completed dog story received **5k–6k views**. The repository contains its original pitch in [`Topics/InThisTown/outlines/ideas-2026-11-16.md`](../Topics/InThisTown/outlines/ideas-2026-11-16.md) and its production/review records under [`src/videos/in-this-town-i-was-told-to-sit/`](../src/videos/in-this-town-i-was-told-to-sit/), but no view-count analytics record was found in this checkout. Keep the count attributed to the owner; do not present it as a verified repository measurement or add it to the three-hit sample.
+The owner reports that the completed dog story received **5k–6k views** (no view-count analytics record is stored in this checkout). Keep the count attributed to the owner; do not present it as a verified repository measurement or add it to the three-hit sample.
 
 The dog pitch is useful to inspect for a different kind of story construction: a simple command, time made visible through repeated details, and a payoff that changes how the waiting is understood. Those are possible craft observations, not an explanation of the reported views. Do not repeat the dog, the “sit” command, or the absent-owner/return plot.
 

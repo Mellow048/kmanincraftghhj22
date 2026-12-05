@@ -1,0 +1,107 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-nobody-can-touch-me",
+  "mix": "projects/in-this-town-nobody-can-touch-me/audio/mix.mp3",
+  "seconds": 86.9333,
+  "built_from": {
+    "timing.json": "027a7f58d79f57088660a1225441d972092d5de2",
+    "sound.json": "e9fa19482ee3a46fccc48e8ac915bc82cc3b65cb",
+    "narration.mp3": "a7be3049a53648eeebf29df21941ea90e6a280d6"
+  },
+  "mix_sha1": "6ffc8e47f58863b693a276cc73b9d4e1181fce35",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "13",
+      "mood": "tense",
+      "at": 30.43
+    },
+    {
+      "from": "25",
+      "mood": "none",
+      "at": 64.47
+    },
+    {
+      "from": "28",
+      "mood": "hope",
+      "at": 72.93
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 2,
+  "measured": {
+    "musicUnderVoiceDb": 17.9,
+    "secondsWithoutMusic": 8.7,
+    "bedsUnderVoiceDb": 25.0,
+    "sfx": 56,
+    "sfxPerMinute": 38.7,
+    "sfxKinds": 14,
+    "longestGapSeconds": 3.5,
+    "longestGapAt": 42.2,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.9,
+    "voiceOverRestWorstDb": 3.6,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.6,
+        "t": 73.7,
+        "cue": "28",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 4.6,
+        "t": 20.2,
+        "cue": "08",
+        "sounding": [
+          "whoosh"
+        ]
+      },
+      {
+        "db": 5.4,
+        "t": 12.5,
+        "cue": "05",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 5.9,
+        "t": 29.8,
+        "cue": "12",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 7.1,
+        "t": 33.8,
+        "cue": "14",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 7.7,
+        "t": 74.6,
+        "cue": "28",
+        "sounding": [
+          "bell",
+          "clank"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.0
+  },
+  "failures": []
+}

@@ -1,8 +1,8 @@
 # Story Craft, Retention Questions & 3D Direction Manual (Optional)
 
-> **Optional craft reference.** [`AGENTS.md`](../AGENTS.md) is the canonical repository guide; the selected topic's `README.md` and the picture gate provide current production constraints. Open this page only for relevant story or staging prompts.
+> **Optional craft reference.** [`AGENTS.md`](../../AGENTS.md) is the canonical repository guide; [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md), the selected topic's `README.md`, and `mcq.py gate` provide current production constraints. Open this page only for relevant story or staging prompts.
 
-This manual offers editorial heuristics for hooks, visual clarity, payoffs, and 3D staging. It does **not** distinguish 1k-view videos from 20k-view videos or explain recommendation outcomes. See [`docs/FRAMEWORK-AUDIT.md`](FRAMEWORK-AUDIT.md) and [`20k-hits/README.md`](../20k-hits/README.md) for the measured reference set and its limitations. Older numeric cut targets here are optional experiments: the three archived hits measured median shots of 2.03–2.55 seconds, so `1.4–1.8s` is not a description of all three or a proven retention requirement.
+This manual offers editorial heuristics for hooks, visual clarity, payoffs, and 3D staging. It does **not** distinguish 1k-view videos from 20k-view videos or explain recommendation outcomes. See [`WHY-THE-3-HITS-BLEW-UP.md`](WHY-THE-3-HITS-BLEW-UP.md) and [`topics/in-this-town/reference/`](../../topics/in-this-town/reference/README.md) for the measured reference set and its limitations. Older numeric cut targets here are optional experiments: the three archived hits measured median shots of 2.03–2.55 seconds, so `1.4–1.8s` is not a description of all three or a proven retention requirement.
 
 Readable action, motivated camera movement, and concrete visual evidence are useful craft goals. A metric or a static frame alone does not establish why a particular viewer stayed or swiped.
 

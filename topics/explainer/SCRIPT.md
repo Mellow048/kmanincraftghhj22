@@ -1,6 +1,6 @@
 # Writing a Remastered Explainer Script (`SCRIPT.md`)
 
-> Measured against **[`reference/napoleon/README.md`](reference/napoleon/README.md)** (`80.93s`, `286 words`, `212 WPM`, `44 cuts`, seamless loop).
+> Benchmarked against **[`REFERENCE-STUDY.md`](REFERENCE-STUDY.md)** (full `InflationScript.txt` transcript, `~75s`, continuous visual metaphors, seamless loop).
 
 A great Minecraft Explainer uses a **parable inside a Minecraft server/town**, followed by the **real-world parallel**, stitched together by a **looping irony hook**.
 

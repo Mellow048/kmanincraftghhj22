@@ -1,23 +1,21 @@
 # Direct the short, not the camera rig
 
-Read the [owner's brief](../MASTERPROMPT-01.md) and the chosen topic first. For **In This Town**, the [owner's notes](../Topics/InThisTown/OWNER.md) and [reference index](../Topics/InThisTown/reference/README.md) are the standard. That index also labels rejected versions, origins and work not yet approved. A folder in `reference/` isn't itself an endorsement.
+Read [`MASTERPROMPT.md`](../../topics/in-this-town/MASTERPROMPT.md) and the chosen topic first. For **In This Town**, the [owner's notes](../../topics/in-this-town/OWNER.md) and [reference index](../../topics/in-this-town/reference/README.md) are the standard.
 
 ## Before the script: pick the comparison
 
-Using Monster Village Part 1? Use the [director’s readme and transfer card](../Topics/InThisTown/reference/monster-village/NEW-SHORT.md) at pitch and again at picture review.
-
-Open the actual reference, its shot log and the corresponding scene. Write down **one thing the audience can see** and **where your film needs to do that job**. Don't import its plot. Keep the owner's idea/script/voice approval stops.
+Open the actual reference video, its analysis page, or [`nobody-can-touch-me/source/`](../../topics/in-this-town/reference/nobody-can-touch-me/README.md) for current `McShort` examples. Write down **one thing the audience can see** and **where your film needs to do that job**. Don't import its plot.
 
 | If the problem is… | Study this | Decision it should change |
 |---|---|---|
-| “I don't know what I'm watching” | [Same Face](../Topics/InThisTown/reference/same-face/README.md), then [Monster Village](../Topics/InThisTown/reference/monster-village/README.md) | Put the exception and the rule in one vertical picture. In *Same Face* the kid reads against the repeated faces behind him. In *Monster Village* the monsters become *his family*, not a catalogue of mobs. What is already happening on frame 15 of yours? |
-| “It looks like PNGs” | [Superpower Part 2](../Topics/InThisTown/reference/superpower-at-18-part-2/README.md) (the roots sequence); [Robot at 18](../Topics/InThisTown/reference/robot-at-18/README.md) (inside the action) | Show the wind-up, the distance crossed, the event and the consequence. The first and last pose separated by a cut are **not** the act. Give the witness a reaction. |
-| “It drags, even with fast cuts” | [Iron Golem](../Topics/InThisTown/reference/iron-golem/README.md) | Let a spoken reason have its own picture; let a planted prop come back with a different meaning. A deliberate silence before a reveal is not dead time if the image keeps telling it. Payoff first, CTA after. |
-| “The lighting went missing” | [Nobody Looked at the Moon](../Topics/InThisTown/reference/nobody-looked-at-the-moon/README.md) and the [shader guide](../Topics/Shared/SHADERS.md) | Separate the face, the clue and the background. Light the thing we should notice. A grading pass cannot rescue a black face or a white sleeve blown out by a point light. |
+| “I don't know what I'm watching” | [Monster Village Part 1](../../topics/in-this-town/reference/monster-village-part-1/README.md) & [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md) | Put the exception and the rule in one vertical picture. In *Monster Village* the monsters become *his family*, not a catalogue of mobs. What is already happening on frame 15 of yours? |
+| “It looks like PNGs” | [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md) & [`nobody-can-touch-me/`](../../topics/in-this-town/reference/nobody-can-touch-me/README.md) | Show the wind-up, the distance crossed, the event and the consequence (`acts`, `walk`, `expr`). Give the witness a reaction. |
+| “It drags, even with fast cuts” | [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md) & [Enderman Parents](../../topics/in-this-town/reference/enderman-parents/README.md) | Let a spoken reason have its own picture; let a planted prop come back with a different meaning. Payoff first, CTA after. |
+| “The lighting went missing” | [`STYLE.md`](STYLE.md) & [`topics/server-lore/README.md`](../../topics/server-lore/README.md) | Separate the face, the clue and the background using `shader` rigs (`explainer-clean`, `server-shaders`, `default`). |
 
 ## Stage the verb, then place the lens
 
-For each beat, name the **cue/word**, who starts the action, what changes on screen, and who sees the result. In the town starter (`scene1.tsx`, `marks.ts`, `world.tsx`) a reaching hand makes a flower recoil, the kid walks around the table, and a reverse shows the flower bend the other way. It is a disposable rehearsal, **not** a finished hook, a reusable premise or a shot quota. [See the diagnostic frames](../review/framework-remaster/starter.jpg).
+For each beat, name the **cue/word**, who starts the action, what changes on screen, and who sees the result. Inspect [`demo/build_demo.py`](../../demo/build_demo.py) and [`nobody-can-touch-me/source/anim/build_autokey.py`](../../topics/in-this-town/reference/nobody-can-touch-me/source/anim/build_autokey.py) for grounded `autokey.json` staging.
 
 - Block in metres on the real set. Share origin, dimensions and floor height between `world.tsx` and the marks. Pass the zone's solid boxes to `blockedRoute(label, marks, solids, {radius, height})` **outside** the stage callback. It checks complete straight segments, not just endpoints. A mark on the floor/tabletop is contact; a leg of the route through the table or wall throws with its name. Leave clearance for scaled bodies, door jambs, carried props and the lens.
 - Spread **that same route** into `<Hero {...route(p)} animation="walk" plantFeet />`: position, facing and metres travelled stay together. `plantFeet` adjusts hip height to put the lowest shin or shoe on the actor's local floor. Don't ground a jump or a seat this way. For a doorway use separate solids for posts and lintel, not one sealed wall; for multiple floors use the correct height. It isn't a physics engine. It cannot see unlisted scenery, swinging limbs, another moving actor or a spline you drew instead of the checked route. Inspect those contacts from the side.
@@ -33,9 +31,9 @@ For each beat, name the **cue/word**, who starts the action, what changes on scr
 ## Rehearse cheaply; review the actual delivery
 
 ```sh
-npm run typecheck && npm run check       # all sources, script contracts and sound locks
-npm run rehearse -- <film>               # real camera data and stage JSX, no browser or render
-npm run rehearse -- <film> --final       # also reject unfinished voice, cut, mix or new-look setup
+npm run typecheck && npm run check                       # all sources, skins, and voxel sets
+python3 scripts/stage_composition.py <slug>              # build autokey -> stage sets -> run mcq.py gate (0 FAIL)
+python3 scripts/mccheck/mcq.py gate <slug>/short -v      # re-verify camera bounds, SEE, BACKWARD_ARM, CAST_POP
 ```
 
 `ERROR` is a broken clock/contract. `DRAFT` means a work print can be rehearsed, not signed off. `LOOK` names a cue and frame to inspect. Five samples of unchanged props might drive a child rig with its own clock. Changing props might all be off screen. Neither is a retention score. The render workflows use `--pre-render`: unfinished cuts fail. An otherwise complete legacy recording with mixed clip timings gets a `LOOK` rather than a forced remix; remastered starters/new timing files do not get this exception. An explicit `--final` is strict on any narrated film. An untouched archive keeps its caption style. If you rebuild its clock with this pipeline, the new cut must also use `on-beat` captions and the shader chain for delivery. After changing the framework, run `npm run test:direction`; it also scaffolds the narrated topic starters in a temporary directory.

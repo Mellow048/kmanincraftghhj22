@@ -2,7 +2,7 @@
 
 This is the look. It is deliberately specific: deep-blue night, warm practicals, cold rim light, red carpet, green hospital corridor, pixel faces, volumetric glow. The goal is "a Zack D Films short happened inside a Minecraft world", not "a Minecraft render with a filter".
 
-Read `AGENTS.md`, `docs/CAMERA-BIBLE.md` and `docs/SCENE-CONTRACT.md` first.
+Read [`AGENTS.md`](../../AGENTS.md), [`CAMERA-BIBLE.md`](CAMERA-BIBLE.md), and [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md) first.
 
 ---
 
