@@ -1,0 +1,34 @@
+{
+  "slug": "the-player-who-boxed-everyone-in",
+  "topic": "server-lore",
+  "stage": "public/mc-preview/the-player-who-boxed-everyone-in",
+  "voice": "audio/vo.wav",
+  "comp": "ThePlayerWhoBoxedEveryoneIn",
+  "comp60": "ThePlayerWhoBoxedEveryoneIn-60",
+  "sections": {
+    "1": [
+      "01",
+      "26"
+    ]
+  },
+  "skins": {
+    "lead": "wide/server_hero",
+    "colead": "wide/server_owner"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 6,
+    "shader": "server-shaders",
+    "cameraStyle": "server-lore",
+    "captions": {
+      "style": "smp-pixel",
+      "y": 0.575,
+      "size": 0.88,
+      "letterCase": "upper",
+      "accentColor": "#ffd84d",
+      "motion": "on-beat"
+    }
+  }
+}

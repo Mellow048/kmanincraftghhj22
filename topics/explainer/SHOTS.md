@@ -1,8 +1,6 @@
 # Directing & Camera Guide (`SHOTS.md`)
 
-> Measured against **[`reference/napoleon/README.md`](reference/napoleon/README.md)**: `44 cuts` in `80.93s` (`0.54 cuts/s`, **`1.67s` median shot duration**).
-
-The remastered Explainer uses **`storyScene`** (hard cuts + kinetic camera moves + intra-line `cut:` switches), NOT slow passive floating cameras.
+> Built on [`cam_director.py`](../../scripts/mcshort/cam_director.py) (`cameraStyle: "explainer"`) + [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md) — smooth front/3-quarter lateral glides & continuous framing tuned to [`REFERENCE-STUDY.md`](REFERENCE-STUDY.md).
 
 ---
 
@@ -12,29 +10,7 @@ A single `3.5s` sentence almost always holds **2 visual shots**:
 1. Main shot at `cue: "4.fix"` (`t = 0..1.7s`): `EliteLead` marches into the hall and tears off the old crooked sheets.
 2. Sub-shot with `cut: 1.7`: close-up push on `<RuleBoard mode="order" />` locking cleanly into place with gold trim!
 
-```tsx
-export const scene3 = storyScene(timing, {
-  id: "scene3",
-  title: "Fast Order",
-  shots: [
-    {
-      cue: "4.fix",
-      ...cam.push({ on: [0, 1.3, 0], dist: 3.4, to: 2.7, yaw: 18, pitch: 8, fov: 42 }),
-      zone: "hall",
-      note: "EliteLead enters briskly and clears messy rule sheets while officers flank behind him.",
-      stage: (t) => <CouncilMarch t={t} order={false} />,
-    },
-    {
-      cue: "4.fix",
-      cut: 1.6,
-      ...cam.push({ on: [0, 1.8, -2.6], dist: 2.2, to: 1.75, yaw: 0, pitch: 2, fov: 38 }),
-      zone: "hall",
-      note: "Hard insert onto the bulletin board as one clean charter replaces four crooked sheets.",
-      stage: (t) => <RuleBoardInsert t={t} />,
-    },
-  ],
-});
-```
+- **Continuous shot examples:** Author shots in `anim/autokey.json` targeting `Felint`, `Sterling`, and physical voxel props using `shot: "two_shot" | "face_closeup" | "prop_closeup" | "dolly_focus" | "macro_wide"`, locking `compose.see` so billboards and emerald stacks never clip off the vertical crop.
 
 ---
 

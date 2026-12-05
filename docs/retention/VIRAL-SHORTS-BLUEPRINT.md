@@ -1,6 +1,6 @@
 # Short-form Story Development Notes
 
-> **Optional creative reference—not a views formula.** [`AGENTS.md`](../AGENTS.md) is the repository's canonical guide. For the three 20k-hit videos, follow its route through [`20k-hits/README.md`](../20k-hits/README.md), [`docs/FRAMEWORK-AUDIT.md`](FRAMEWORK-AUDIT.md), the cross-video notes, and all three per-video analyses. This page offers prompts for story development; the current topic guide and checks govern production.
+> **Optional creative reference—not a views formula.** [`AGENTS.md`](../../AGENTS.md) is the repository's canonical guide. For the three 20k-hit videos plus our modern `McShort` benchmark, inspect [`topics/in-this-town/reference/README.md`](../../topics/in-this-town/reference/README.md) and [`WHY-THE-3-HITS-BLEW-UP.md`](WHY-THE-3-HITS-BLEW-UP.md). This page offers prompts for story development; the current topic guide and `mcq.py gate` checks govern production.
 
 ## 1. Borrow craft, not a fixed formula
 
@@ -31,7 +31,7 @@ The owner separately reports **5k–6k views** for *I Was Told to Sit*. The repo
 
 ## 3. Make the next idea structurally distinct
 
-Before pitching, check [`Topics/InThisTown/outlines/README.md`](../Topics/InThisTown/outlines/README.md), all dated idea batches, and the relevant completed references. Compare more than the mob or skin:
+Before pitching, check the relevant completed references in [`topics/in-this-town/reference/README.md`](../../topics/in-this-town/reference/README.md) and active topic READMEs. Compare more than the mob or skin:
 
 | Dimension | Ask |
 |---|---|
@@ -49,4 +49,4 @@ Use story-engine labels as a way to generate options, not as templates to fill i
 
 ## 4. Follow the production guide only after a premise is chosen
 
-For an approved In This Town direction, use [`Topics/InThisTown/README.md`](../Topics/InThisTown/README.md), its owner brief and the production sequence in [`docs/DIRECTING.md`](DIRECTING.md). Use [`docs/VIRAL-DIRECTION-MANUAL.md`](VIRAL-DIRECTION-MANUAL.md) as an optional staging/craft reference, not evidence about view counts. The picture gate and topic checks are the production constraints; optional pacing suggestions in older notes are not platform guarantees.
+For an approved In This Town direction, use [`topics/in-this-town/README.md`](../../topics/in-this-town/README.md), its owner brief [`OWNER.md`](../../topics/in-this-town/OWNER.md), and [`DIRECTING.md`](DIRECTING.md). Use [`VIRAL-DIRECTION-MANUAL.md`](VIRAL-DIRECTION-MANUAL.md) and [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md) for current staging and `mcq.py gate` checks.

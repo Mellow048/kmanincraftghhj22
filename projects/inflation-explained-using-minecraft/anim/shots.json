@@ -1,0 +1,94 @@
+{
+ "fps": 30,
+ "note": "a/b frames + cues are written by `npm run narration -- build <slug>`; ids match narration.md order",
+ "shots": [
+  {
+   "id": "01",
+   "set": "market-square",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "02",
+   "set": "market-square",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "03",
+   "set": "market-square",
+   "cam": "over_shoulder",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "04",
+   "set": "market-square",
+   "cam": "prop_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "05",
+   "set": "market-square",
+   "cam": "medium",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "06",
+   "set": "market-square",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "07",
+   "set": "market-square",
+   "cam": "push",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "08",
+   "set": "market-square",
+   "cam": "reaction_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "09",
+   "set": "mine-morning",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "10",
+   "set": "market-square",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "11",
+   "set": "market-square",
+   "cam": "establishing",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "12",
+   "set": "market-square",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  }
+ ],
+ "cuts": {
+  "max": 6,
+  "budget": "6 cuts max for this channel"
+ }
+}

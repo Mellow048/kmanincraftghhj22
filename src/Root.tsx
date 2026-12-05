@@ -13,5 +13,9 @@ export const Root: React.FC = () => (
     <Composition id="McDemo" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/demo/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownNobodyOpensTheRedDoor" component={McShort} durationInFrames={1605} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-nobody-opens-the-red-door/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownNobodyCanTouchMe" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-nobody-can-touch-me/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="ThePlayerWhoBoxedEveryoneIn" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/the-player-who-boxed-everyone-in/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="InThisTownNobodyEverSeesMeLeave" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-nobody-ever-sees-me-leave/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="InflationExplainedUsingMinecraft" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/inflation-explained-using-minecraft/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="ThePlayerWhoNeverAnswered" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/the-player-who-never-answered/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
   </>
 );

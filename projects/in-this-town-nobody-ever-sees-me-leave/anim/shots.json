@@ -1,0 +1,122 @@
+{
+ "fps": 30,
+ "note": "a/b frames + cues are written by `npm run narration -- build <slug>`; ids match narration.md order",
+ "shots": [
+  {
+   "id": "01",
+   "set": "town-gate",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "02",
+   "set": "town-gate",
+   "cam": "medium",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "03",
+   "set": "town-gate",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "04",
+   "set": "town-gate",
+   "cam": "face_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "05",
+   "set": "night-road",
+   "cam": "medium",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "06",
+   "set": "night-road",
+   "cam": "over_shoulder",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "07",
+   "set": "night-road",
+   "cam": "prop_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "08",
+   "set": "night-road",
+   "cam": "track",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "09",
+   "set": "night-road",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "10",
+   "set": "night-road",
+   "cam": "face_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "11",
+   "set": "night-road",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "12",
+   "set": "night-road",
+   "cam": "prop_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "13",
+   "set": "town-dawn",
+   "cam": "establishing",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "14",
+   "set": "town-dawn",
+   "cam": "medium",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "15",
+   "set": "town-dawn",
+   "cam": "reaction_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "16",
+   "set": "town-dawn",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  }
+ ],
+ "cuts": {
+  "max": 1,
+  "budget": "1 cuts max for this channel"
+ }
+}

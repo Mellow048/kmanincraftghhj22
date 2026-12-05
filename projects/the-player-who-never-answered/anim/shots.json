@@ -1,0 +1,101 @@
+{
+ "fps": 30,
+ "note": "a/b frames + cues are written by `npm run narration -- build <slug>`; ids match narration.md order",
+ "shots": [
+  {
+   "id": "01",
+   "set": "server-spawn",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "02",
+   "set": "server-spawn",
+   "cam": "medium",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "03",
+   "set": "server-spawn",
+   "cam": "over_shoulder",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "04",
+   "set": "finn-room",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "05",
+   "set": "finn-house",
+   "cam": "dolly_focus",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "06",
+   "set": "finn-house",
+   "cam": "face_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "07",
+   "set": "server-spawn",
+   "cam": "reaction_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "08",
+   "set": "server-spawn",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "09",
+   "set": "finn-house",
+   "cam": "prop_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "10",
+   "set": "spawn-rally",
+   "cam": "establishing",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "11",
+   "set": "spawn-rally",
+   "cam": "prop_closeup",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "12",
+   "set": "spawn-rally",
+   "cam": "two_shot",
+   "trans": "cut",
+   "cues": []
+  },
+  {
+   "id": "13",
+   "set": "spawn-rally",
+   "cam": "wide",
+   "trans": "cut",
+   "cues": []
+  }
+ ],
+ "cuts": {
+  "max": 3,
+  "budget": "3 cuts max for this channel"
+ }
+}

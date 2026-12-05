@@ -2,8 +2,8 @@
 
 > **MANDATORY TWO-TRACK UP SCORE (HAPPY + SAD SWITCHING):**  
 > This topic alternates dynamically between TWO pre-mastered tracks supplied by the owner:
-> 1. **[`Topics/ServerLore/up_happy.m4a`](up_happy.m4a)** — *Trimmed past `0:00–0:01` silence directly to **`0:02.000`** so music enters on Frame 0, and loudness-boosted (`-14.3 LUFS`, ~110%+ punchy lift).* Play during the **Hook, Evidence, Owner Rally, Build Montage, Climax Payoff, and Subscribe CTA**.
-> 2. **[`Topics/ServerLore/up_sad.m4a`](up_sad.m4a)** — *Mastered cleanly from `0:00` at matching loudness (`-15.4 LUFS`, ~110%+ lift).* Play during the **Real-World Struggle Cutaway (`IRL` beats) and Cruel Breaking Point**.
+> 1. **[`assets/music/up_happy.m4a`](../../assets/music/up_happy.m4a)** — *Trimmed past `0:00–0:02.5` silence directly to **`0:02.500`** (`trackFrom: 2.5`) so music enters on Frame 0.* Play during the **Hook, Evidence, Owner Rally, Build Montage, Climax Payoff, and Subscribe CTA**.
+> 2. **[`assets/music/up_sad.m4a`](../../assets/music/up_sad.m4a)** — *Emotional piano/strings sad Up theme.* Play during the **Real-World Struggle Cutaway (`IRL` beats) and Cruel Breaking Point**.
 
 `scripts/sound.py` natively supports per-section `"track"` switching inside `music.sections` with automatic **0.5s smooth crossfades** and starts each new track cue freshly at its musical entrance!
 
@@ -15,48 +15,49 @@
 {
   "film": "my-server-lore-film",
   "music": {
-    "track": "Topics/ServerLore/up_happy.m4a",
+    "track": "assets/music/up_happy.m4a",
+    "trackFrom": 2.5,
     "gain": -14,
     "sections": [
       {
-        "from": "1.hook",
+        "from": "01",
         "mood": "hope",
-        "track": "Topics/ServerLore/up_happy.m4a",
+        "track": "assets/music/up_happy.m4a",
         "gain": 0,
-        "why": "Hook + weird habit + open loop: bright Up Happy starts cleanly at 0:02+"
+        "why": "Hook + weird habit + open loop: bright Up Happy starts cleanly at 0:02.5+"
       },
       {
-        "from": "3.irl_truth",
+        "from": "09",
         "mood": "sad",
-        "track": "Topics/ServerLore/up_sad.m4a",
+        "track": "assets/music/up_sad.m4a",
         "gain": 0.5,
         "why": "Real-world cutaway reveals why they struggled -> switch smoothly to Up Sad"
       },
       {
-        "from": "4.betrayal",
+        "from": "13",
         "mood": "sad",
-        "track": "Topics/ServerLore/up_sad.m4a",
+        "track": "assets/music/up_sad.m4a",
         "gain": -1,
         "why": "Griefing + player logs off heartbroken"
       },
       {
-        "from": "5.owner_clue",
+        "from": "17",
         "mood": "none",
-        "why": "1.5s dead silence pause as Owner reads the sad message (!)"
+        "why": "1.5s dead silence pause as Owner reads the clue (!)"
       },
       {
-        "from": "6.rally",
+        "from": "19",
         "mood": "hope",
-        "track": "Topics/ServerLore/up_happy.m4a",
+        "track": "assets/music/up_happy.m4a",
         "gain": 0.5,
         "why": "Entire server rejoins & builds the solution -> bright Up Happy enters cleanly!"
       },
       {
-        "from": "7.payoff",
+        "from": "23",
         "mood": "wonder",
-        "track": "Topics/ServerLore/up_happy.m4a",
+        "track": "assets/music/up_happy.m4a",
         "gain": 1.0,
-        "why": "Lamps light up / hearts burst / scoreboard resets -> Up swells to finale + CTA"
+        "why": "Golems & lanterns light up / hearts burst -> Up swells to finale + CTA"
       }
     ]
   },

@@ -1,0 +1,46 @@
+{
+  "slug": "the-player-who-never-answered",
+  "topic": "server-lore",
+  "stage": "public/mc-preview/the-player-who-never-answered",
+  "voice": "audio/vo.wav",
+  "comp": "ThePlayerWhoNeverAnswered",
+  "comp60": "ThePlayerWhoNeverAnswered-60",
+  "sections": {
+    "1": [
+      "01",
+      "04"
+    ],
+    "2": [
+      "05",
+      "08"
+    ],
+    "3": [
+      "09",
+      "11"
+    ],
+    "4": [
+      "12",
+      "13"
+    ]
+  },
+  "skins": {
+    "finn": "wide/server_hero",
+    "owner": "wide/server_owner"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "server-shaders",
+    "cameraStyle": "server-lore",
+    "captions": {
+      "style": "smp-pixel",
+      "y": 0.575,
+      "size": 0.88,
+      "letterCase": "upper",
+      "accentColor": "#ffd84d",
+      "motion": "on-beat"
+    }
+  }
+}

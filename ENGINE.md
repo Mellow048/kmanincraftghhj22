@@ -96,9 +96,9 @@ Other tools:
   `mcq.py` also answers keying questions (`words`, `at`, `keys`, `acts`, `set`, `ground`). See `scripts/mccheck/README.md`.
 - `python scripts/mccheck/check/plant_test.py`: the gate's own regression test (needs the demo built first).
 
-With Claude Code, the [`minecraft-story`](../../skills/minecraft-story) skill's **jalur R** drives all of this: VO lock,
-one-world shotlist, parallel build agents, per-section keying with the gate, review, sound, and the final 2K 60 fps render.
-The [`cartoon-3d-short`](../../skills/cartoon-3d-short) skill's Minecraft mode uses the same engine.
+With the bundled [`minecraft-story`](skills/minecraft-story/SKILL.md) skill, **jalur R** drives all of this: VO lock,
+one-world shotlist, parallel build agents, per-section keying with the gate, review, sound, and cloud rendering.
+All camera, shader, skin, and topic playbooks live under [`AGENTS.md`](AGENTS.md) and [`topics/`](topics/CHARACTERS.md).
 
 ## Game versions
 

@@ -53,19 +53,19 @@ When running `python3 scripts/sound.py build <film>`:
      ```bash
      python3 scripts/tts.py <slug> --voice en-US-GuyNeural --rate=+10%
      ```
-     This reads `src/videos/<slug>/narration.md` via `narration.read_script(slug)` and writes `public/audio/<slug>/raw/<clip>.mp3`.
+     This reads `projects/<slug>/narration.md` via `narration.read_script(slug)` and writes `projects/<slug>/audio/raw/<clip>.mp3`.
    - **Offline fallback (`kokoro-onnx`):** If outbound `speech.platform.bing.com` is unavailable, use the cached local Kokoro v1.0 model (`~/.cache/hyperframes/tts/models/kokoro-v1.0.onnx` + `voices-v1.0.bin`):
      ```bash
      python3 scripts/tts.py <slug> --engine kokoro --voice am_puck
      ```
 2. **Forced Alignment (`pocketsphinx` via cached `uv` environment):**
-   - `pocketsphinx` (`5.1.1`) and `numpy` (`2.5.5`) are pre-cached in `uv`'s Python `3.14` environment (rather than system `/usr/bin/python3`). Always run `narration.py build` through `uv run --offline`:
+   - Run `narration.py build <slug> --require-alignment` (`npm run narration -- build <slug> --require-alignment`):
      ```bash
-     uv run --offline --with numpy --with pocketsphinx python scripts/narration.py build <slug> --require-alignment
+     python3 scripts/narration.py build <slug> --require-alignment
      ```
    - If any word in `narration.md` is missing from CMUdict, add its ARPAbet pronunciation to `SAY` in `scripts/narration.py` and re-run (`--require-alignment` aborts cleanly without replacing outputs).
 3. **Final Audio Mix (`sound.py`):**
    ```bash
    python3 scripts/sound.py build <slug>
    ```
-   Writes `public/audio/<slug>/mix.mp3` and `src/videos/<slug>/sound.lock.json`. Ensure `film.tsx` sets `audio: { src: "audio/<slug>/mix.mp3" }` and re-run `npm run rehearse -- <slug> --final`.
+   Writes `projects/<slug>/audio/mix.mp3` and `projects/<slug>/sound.lock.json`. Then run `python3 scripts/stage_composition.py <slug>` (`npm run stage -- <slug>`), which stages `mix.mp3` + `voice.wav` and runs `mcq.py gate` (`0 FAIL`).

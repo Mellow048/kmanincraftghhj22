@@ -1,0 +1,60 @@
+{
+  "music": {
+    "track": "assets/music/explainer_bgm_loop.wav",
+    "gain": -12,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "explain"
+      },
+      {
+        "from": "09",
+        "mood": "wonder",
+        "gain": -2
+      },
+      {
+        "from": "11",
+        "mood": "explain",
+        "gain": 0
+      }
+    ]
+  },
+  "beds": [],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "ui_pop",
+      "trim": 0
+    },
+    {
+      "cue": "02",
+      "sfx": "board_flip",
+      "trim": 0
+    },
+    {
+      "cue": "05",
+      "sfx": "emerald_shine",
+      "trim": 0
+    },
+    {
+      "cue": "07",
+      "sfx": "crowd_murmur",
+      "trim": 0
+    },
+    {
+      "cue": "09",
+      "sfx": "board_flip",
+      "trim": 0
+    },
+    {
+      "cue": "11",
+      "sfx": "water_flood",
+      "trim": 0
+    },
+    {
+      "cue": "14",
+      "sfx": "ui_pop",
+      "trim": 0
+    }
+  ]
+}

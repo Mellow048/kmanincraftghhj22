@@ -1,7 +1,6 @@
-# How to Make a Viral Minecraft Explainer (The Napoleon Reference Playbook)
+# How to Make a Viral Minecraft Explainer (Story Structure Notes)
 
-This topic was completely remastered after studying BOTH owner-chosen references: **`Napoleon, explained using Minecraft`** ([contact sheets & metrics](reference/napoleon/README.md)) AND **`Minimum wage, explained using Minecraft`** ([contact sheets & metrics](reference/minimum-wage/README.md)).  
-The old sky-island flying-camera format is retired for new films. Modern Explainers win by combining **sharp real-world ideas**, **two unmistakable contrasting characters**, **hyper-detailed multi-part Minecraft builds**, **fast `~1.5s–2.1s` story cuts**, **`explainer_bgm_loop.wav` sitting smoothly under narration (`-19 dB`)**, and a **seamless loop ending**.
+Combine the rhythm documented here with the active [`McShort`](../../AGENTS.md) framework and the full `InflationScript.txt` benchmark in [`REFERENCE-STUDY.md`](REFERENCE-STUDY.md).
 
 ---
 
@@ -9,14 +8,13 @@ The old sky-island flying-camera format is retired for new films. Modern Explain
 
 Every Explainer runs on a **separate YouTube channel** from *In This Town*. To protect the channel from duplicate-content flags and give viewers instant brand recognition:
 
-- **NEVER use `InThisTown`'s default hero (`Hero`), Steve lookalikes, or `InThisTown` `Villager`s as your leads.**
-- **ALWAYS star our 2 dedicated Explainer Channel Leads** from [`cast.tsx`](cast.tsx):
-  1. **`CitizenLead` ("Miles" — The Struggling / Mistake-Making / Everyday Character):**  
-     Copper-auburn 3D `hairLayer`, terracotta work jacket + satchel strap, cream undershirt, optional wire `Spectacles`, slate slacks, sneakers.  
-     *Dramatic job:* The guy who breaks things, suffers under the bad system, makes the relatable human mistake, votes yes without reading the fine print, or gets hit by inflation.
-  2. **`EliteLead` ("Sterling" — The Rich / Put-Together / Authority / Pres / General):**  
-     Champagne-blonde (`"pres"` / `"tycoon"`) or deep commander (`"general"`) `hairLayer`, tailored midnight-navy coat with 3D brass buttons, crimson tie / gold collar / white sash, warm gold rim, optional `Crown` or `TopHat`.  
-     *Dramatic job:* The "perfect rich one" — President, Emperor, General, Banker, CEO — who always wins smoothly, holds the keys, prints the money, or takes the crown cleanly while Miles watches.
+- **NEVER use `InThisTown`'s default hero (`itt_red`), Steve lookalikes, or Nether/town styles.**
+- **ALWAYS star our dedicated Explainer Channel Leads** ([`../CHARACTERS.md`](../CHARACTERS.md)):
+  1. **`wide/felint` ("Felint" — The Struggling / Everyday Character):**  
+     Copper-auburn layered hair, terracotta work jacket + satchel strap, cream undershirt, **3D half-rim spectacles** (auto-mounted by `Mob.tsx`), slate slacks, sneakers.
+  2. **`wide/sterling` ("Sterling" — The Rich / Put-Together / Authority):**  
+     Champagne-blonde swept hair, tailored midnight-navy suit, crimson tie with gold clip.
+  3. **Supporting cast:** `wide/explainer_sam`, `wide/explainer_maya` (also wears 3D spectacles), `wide/explainer_builder`.
 
 | Explainer Concept | `CitizenLead` (Miles — Struggling / Mistake) | `EliteLead` (Sterling — Rich / Authority) |
 |---|---|---|
@@ -32,9 +30,7 @@ Give both leads floating **`nameTag`** cards when introduced (`<CitizenLead name
 
 > *"The video should actually SHOW things instead of viewers guessing one block is a book — some agents are lazy and just place a single box and call it a day as a bookshelf. Give viewers real quality!"* — Owner mandate
 
-In a 9:16 vertical Explainer, viewers look closely at every prop. **Banned forever:** dropping a flat brown cube and calling it a bookshelf, placing a white square on a table and claiming it's an open book, or building blank unframed gray walls.
-
-Use the multi-part composite props built into [`props.tsx`](props.tsx):
+In a 9:16 vertical Explainer, build recognizable composite voxel scenes in `sets/*.voxel.json`:
 
 | Need | ❌ Lazy Single-Box Mistake (BANNED) | ✅ Remastered Multi-Part Asset (`props.tsx` / Pack) |
 |---|---|---|
@@ -77,5 +73,5 @@ Study the exact rhythm of `Napoleon explained using Minecraft` (`80.9s`, `44 cut
    Even indoor throne halls and council rooms use warm sconces, `LightPool`, `GodRay`, and `overworld-day` / `overworld-golden` lighting so dark frames never exceed ~8%.
 4. **Dual-Color Captions (`y: 0.67`, `motion: "on-beat"`):**
    Highlight power/topic keywords in gold (`highlightWords`) and warnings/stakes in red (`dangerWords`: `["ALONE", "EMPTY", "WAR", "TRAP", "NEVER", "ZERO"]`).
-5. **Voice Standard (`docs/VOICE-AND-TTS.md`):**
-   Must be **Male, Natural American / No Accent, Energetic, Young / Not Old, Not Too Serious** (~210–245 WPM).
+5. **Voice Standard ([`VOICE-AND-TTS.md`](../../docs/retention/VOICE-AND-TTS.md)):**
+   Must be **Male, Natural American / No Accent, Energetic, Young / Not Old, Not Too Serious** (`en-US-GuyNeural` via `scripts/tts.py`, `<= 0.43s` pauses).

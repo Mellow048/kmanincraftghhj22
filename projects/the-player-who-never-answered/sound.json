@@ -1,0 +1,68 @@
+{
+  "music": {
+    "track": "assets/music/up_happy.m4a",
+    "gain": -14,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "hope"
+      },
+      {
+        "from": "05",
+        "mood": "sad",
+        "track": "assets/music/up_sad.m4a"
+      },
+      {
+        "from": "11",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": -2
+      }
+    ]
+  },
+  "beds": [
+    {
+      "kind": "room_tone",
+      "from": "05",
+      "to": "10",
+      "gain": -24
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "chat_ping",
+      "trim": 0
+    },
+    {
+      "cue": "04",
+      "sfx": "door_close",
+      "trim": 0
+    },
+    {
+      "cue": "08",
+      "sfx": "block_break",
+      "trim": 0
+    },
+    {
+      "cue": "10",
+      "sfx": "disconnect",
+      "trim": 0
+    },
+    {
+      "cue": "11",
+      "sfx": "alert_pop",
+      "trim": 0
+    },
+    {
+      "cue": "13",
+      "sfx": "shulker_open",
+      "trim": 0
+    },
+    {
+      "cue": "15",
+      "sfx": "join_sparkle",
+      "trim": 0
+    }
+  ]
+}

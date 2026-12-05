@@ -2,9 +2,7 @@
 
 > **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second; no two shots in a row alike; every scene has an environment shot, a travelling shot and an odd angle; the owner's outline is the story.
 
-What the reference video does with the picture, measured, and how we do the same in Minecraft blocks.
-The evidence is in [`reference/treehouse/`](reference/treehouse/README.md): look at the contact sheets before you
-read on.
+What the town format does with the picture, measured, and how we do the same in Minecraft blocks ([`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md)).
 
 ## 1. What was measured
 
@@ -31,7 +29,7 @@ feel about them. He is almost always centred, waist up, looking near the lens.
 **The face changes on the cut.** The original swaps flat face pictures: bored, glaring, happy, nervous, asleep,
 screaming. There is no lip sync and nobody misses it. A new face with a new shot reads as a new thought.
 
-**VISUALS + MOTION IS A MUST (Rule #1 — Read [`docs/VIRAL-DIRECTION-MANUAL.md`](../../docs/VIRAL-DIRECTION-MANUAL.md)).** Every shot must BOTH look crisp AND show clear, readable physical motion matched to what the narrator is saying right now:
+**VISUALS + MOTION IS A MUST (Rule #1 — Read [`VIRAL-DIRECTION-MANUAL.md`](../../docs/retention/VIRAL-DIRECTION-MANUAL.md) & [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md)).** Every shot must BOTH look crisp AND show clear, readable physical motion matched to what the narrator is saying right now:
 - **Visual-Verbal Lockstep (`wordAt` + `cut:`):** If the narrator says *"rods, a jetty, one boat"*, those EXACT props (`<Rod />`, `<Line />`, jetty planks, `<Boat />`) MUST sit clearly in camera focus — never let an actor just walk down planks while ignoring spoken nouns! Use `cut:` splits inside a line whenever 2–3 distinct objects are listed.
 - **Architectural & Environmental Proof (Never Bare Walls):** If the script says *"Up there, the rich live"*, stage an ornate sunlit **Mansion/Villa** behind them with gold trim, columns, banners, and warm windows — NEVER plain stone walls. Never bury props/actors inside a solid `<Hut />` box (`z < wallZ`).
 - **Real Body Displacement (`>= 1.0m`–`2.8m`), Not 1-Inch Slides:** Never translate a walking/chasing character `0.2m–0.4m` ("1 inch"). Actors must walk, run, dash, snatch, drop, reach, recoil, or gesture dramatically across real metres, surrounded by lively crowds and atmospheric FX.

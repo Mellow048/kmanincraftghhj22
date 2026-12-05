@@ -1,6 +1,6 @@
 # Writing a Server Lore Script (`SCRIPT.md`)
 
-> Modeled on the 50k+ wholesome SMP format ([`reference/3am-mom/`](reference/3am-mom/README.md): `87.9s`, `36` cuts | [`reference/deaf-creeper/`](reference/deaf-creeper/README.md): `87.9s`, `48` cuts).
+> Modeled on our 50k+ wholesome SMP reference transcripts ([`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md): 3 AM Mom, Deaf Creeper Kid, Mateo).
 
 Target **`200–340` words (`65–110s`)** at an expressive third-person storytelling cadence (`155–220 WPM`), with crisp visual cuts (`cut:`) every `1.2–2.2s`.
 

@@ -1,0 +1,97 @@
+{
+  "defaultSet": "smp-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "smp-day",
+    "02": "smp-day",
+    "03": "smp-day",
+    "04": "smp-day",
+    "05": "smp-day",
+    "06": "smp-day",
+    "07": "smp-day",
+    "08": "smp-day",
+    "09": "irl-room",
+    "10": "irl-room",
+    "11": "irl-room",
+    "12": "irl-room",
+    "13": "smp-dusk",
+    "14": "smp-dusk",
+    "15": "smp-dusk",
+    "16": "smp-after",
+    "17": "smp-after",
+    "18": "smp-after",
+    "19": "smp-after",
+    "20": "smp-after",
+    "21": "smp-after",
+    "22": "smp-after",
+    "23": "smp-after",
+    "24": "smp-after",
+    "25": "smp-after",
+    "26": "smp-after"
+  },
+  "spots": {
+    "quarry-chest": [
+      -13.0,
+      0.0,
+      5.0
+    ],
+    "plaza-center": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "irl-desk": [
+      -0.3,
+      0.0,
+      -2.5
+    ],
+    "trail-chest": [
+      -1.0,
+      0.0,
+      -19.0
+    ],
+    "cabin-door": [
+      12.0,
+      0.0,
+      6.5
+    ],
+    "clue-cage": [
+      -22.0,
+      0.0,
+      -20.5
+    ],
+    "fort-court": [
+      1.0,
+      0.0,
+      22.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.5,
+        12.0
+      ],
+      "look": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "fov": 48
+    },
+    "close": {
+      "pos": [
+        -11.5,
+        1.5,
+        10.5
+      ],
+      "look": [
+        -13.0,
+        1.0,
+        6.0
+      ],
+      "fov": 40
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town"
+      },
+      {
+        "from": "05",
+        "mood": "tense",
+        "gain": -2
+      },
+      {
+        "from": "10",
+        "mood": "hope",
+        "gain": -4
+      },
+      {
+        "from": "13",
+        "mood": "hope",
+        "gain": 0
+      }
+    ]
+  },
+  "beds": [
+    {
+      "kind": "wind",
+      "from": "05",
+      "to": "12",
+      "gain": -26
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "whoosh",
+      "trim": 0
+    },
+    {
+      "cue": "03",
+      "sfx": "lantern_light",
+      "trim": 0
+    },
+    {
+      "cue": "06",
+      "sfx": "torch_place",
+      "trim": 0.05
+    },
+    {
+      "cue": "09",
+      "sfx": "water_ripple",
+      "trim": 0
+    },
+    {
+      "cue": "10",
+      "sfx": "breath_catch",
+      "trim": 0
+    },
+    {
+      "cue": "13",
+      "sfx": "bell_dawn",
+      "trim": 0
+    },
+    {
+      "cue": "16",
+      "sfx": "chime",
+      "trim": 0
+    }
+  ]
+}

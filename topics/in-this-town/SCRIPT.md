@@ -4,9 +4,7 @@
 
 This is a study of one script, and then the rules we take from it.
 
-The script is the narration of "In This Town, Everyone Lived In A Treehouse"
-([`reference/treehouse/transcript.md`](reference/treehouse/transcript.md)). The owner chose it as the model: it is
-popular, and in his words it "explained well".
+The script rules below were derived from the owner-approved town references (see [`reference/README.md`](reference/README.md)): high-tempo narration, concrete physical nouns, and an ending that reframes the opening.
 
 **What this study rests on.** The words, the caption timestamps and the video file. It does not rest on the video's
 view count, its retention graph or its comments: none of those were available. So every "this is why people stay"

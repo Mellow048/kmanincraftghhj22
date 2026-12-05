@@ -2,7 +2,7 @@
 
 This is the camera half of the framework. It assumes one continuous 3D world, one film, one camera that never teleports. The goal is not "cool drone shots". The goal is a 20-second story that a phone viewer cannot scroll past.
 
-Read this with [`VIRAL-DIRECTION-MANUAL.md`](VIRAL-DIRECTION-MANUAL.md), `AGENTS.md`, `docs/STYLE.md` and `docs/SCENE-CONTRACT.md`.
+Read this with [`VIRAL-DIRECTION-MANUAL.md`](VIRAL-DIRECTION-MANUAL.md), [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md), [`AGENTS.md`](../../AGENTS.md), and [`STYLE.md`](STYLE.md).
 
 ---
 

@@ -1,0 +1,44 @@
+{
+  "slug": "in-this-town-nobody-ever-sees-me-leave",
+  "topic": "in-this-town",
+  "stage": "public/mc-preview/in-this-town-nobody-ever-sees-me-leave",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownNobodyEverSeesMeLeave",
+  "comp60": "InThisTownNobodyEverSeesMeLeave-60",
+  "sections": {
+    "1": [
+      "01",
+      "04"
+    ],
+    "2": [
+      "05",
+      "08"
+    ],
+    "3": [
+      "09",
+      "12"
+    ],
+    "4": [
+      "13",
+      "16"
+    ]
+  },
+  "skins": {
+    "kid": "wide/itt_red"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 1,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}

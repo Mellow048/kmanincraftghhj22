@@ -1,0 +1,45 @@
+{
+  "slug": "inflation-explained-using-minecraft",
+  "topic": "explainer",
+  "stage": "public/mc-preview/inflation-explained-using-minecraft",
+  "voice": "audio/vo.wav",
+  "comp": "InflationExplainedUsingMinecraft",
+  "comp60": "InflationExplainedUsingMinecraft-60",
+  "sections": {
+    "1": [
+      "01",
+      "03"
+    ],
+    "2": [
+      "04",
+      "06"
+    ],
+    "3": [
+      "07",
+      "09"
+    ],
+    "4": [
+      "10",
+      "12"
+    ]
+  },
+  "skins": {
+    "felint": "wide/felint",
+    "sterling": "wide/sterling"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 6,
+    "shader": "explainer-clean",
+    "cameraStyle": "explainer",
+    "captions": {
+      "style": "clean-sans",
+      "y": 0.59,
+      "size": 1.0,
+      "letterCase": "keep",
+      "motion": "on-beat"
+    }
+  }
+}
