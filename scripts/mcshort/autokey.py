@@ -475,9 +475,9 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
     return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
 
 
-_FRAME_KEYS = {"f", "f0", "f1", "pop", "break", "bite", "start", "out", "until", "burn"}
+_FRAME_KEYS = {"f", "f0", "f1", "pop", "break", "bite", "start", "out", "until", "burn", "appear"}
 _FRAME_LISTS = {"hits", "press", "front"}
-_KEYPAIR_LISTS = {"open", "keys", "dream", "veil", "storm", "flashback"}
+_KEYPAIR_LISTS = {"open", "keys", "dream", "veil", "storm", "flashback", "click", "cycle", "lit", "lid", "flush"}
 
 
 def _fval(sid, v):
@@ -528,6 +528,8 @@ def _resolve_raw(sid, obj):
                             continue
                     resolved_tags.append(tg)
                 out[k] = resolved_tags
+            elif k == "cells" and isinstance(v, list):
+                out[k] = [[*row[:3], _fval(sid, row[3]), *row[4:]] if isinstance(row, list) and len(row) >= 4 else row for row in v]
             elif k in _FRAME_KEYS:
                 out[k] = _fval(sid, v)
             elif k in _FRAME_LISTS and isinstance(v, list):

@@ -1,0 +1,125 @@
+{
+ "fps": 30,
+ "shots": [
+  {
+   "id": "01",
+   "a": 0,
+   "b": 84,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "02",
+   "a": 85,
+   "b": 167,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "03",
+   "a": 168,
+   "b": 257,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "04",
+   "a": 258,
+   "b": 336,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "05",
+   "a": 337,
+   "b": 430,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "06",
+   "a": 431,
+   "b": 515,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "07",
+   "a": 516,
+   "b": 630,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "08",
+   "a": 631,
+   "b": 713,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "09",
+   "a": 714,
+   "b": 814,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "10",
+   "a": 815,
+   "b": 914,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "11",
+   "a": 915,
+   "b": 1003,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "12",
+   "a": 1004,
+   "b": 1089,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "13",
+   "a": 1090,
+   "b": 1172,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "14",
+   "a": 1173,
+   "b": 1250,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  },
+  {
+   "id": "15",
+   "a": 1251,
+   "b": 1339,
+   "trans": "cut",
+   "cam": "wide",
+   "cues": []
+  }
+ ]
+}

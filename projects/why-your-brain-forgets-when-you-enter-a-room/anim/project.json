@@ -1,0 +1,33 @@
+{
+  "slug": "why-your-brain-forgets-when-you-enter-a-room",
+  "topic": "explainer",
+  "stage": "public/mc-preview/why-your-brain-forgets-when-you-enter-a-room",
+  "voice": "audio/vo.wav",
+  "comp": "WhyYourBrainForgetsWhenYouEnterARoom",
+  "comp60": "WhyYourBrainForgetsWhenYouEnterARoom-60",
+  "sections": {
+    "1": [
+      "01",
+      "15"
+    ]
+  },
+  "skins": {
+    "lead": "wide/felint",
+    "colead": "wide/sterling"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 7,
+    "shader": "explainer-clean",
+    "cameraStyle": "explainer",
+    "captions": {
+      "style": "clean-sans",
+      "y": 0.59,
+      "size": 1.0,
+      "letterCase": "keep",
+      "motion": "on-beat"
+    }
+  }
+}

@@ -35,6 +35,7 @@ export const buildMob = (model: MobModel, slotTex: THREE.Texture[], slotTint: (s
     if (p.at) grp.position.set(...p.at);
     grp.rotation.set(p.rot?.[0] ?? 0, p.rot?.[1] ?? 0, p.rot?.[2] ?? 0, "ZYX");
     grp.userData.base = grp.rotation.clone();
+    grp.userData.basePos = grp.position.clone();
     const bySlot = new Map<number, Cube[]>();
     for (const cu of p.cubes) bySlot.set(cu.layer ?? 0, [...(bySlot.get(cu.layer ?? 0) ?? []), cu]);
     // a bending part: three bones in the part's own space (shared by its slot meshes), bound at rest
@@ -145,6 +146,7 @@ export const headAngles = (model: MobModel, at: THREE.Vector3, yawRad: number, p
 export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, pose: MobPose, acIn?: ActOffsets | null, legComp?: number) => {
   for (const g of parts.values()) {
     g.rotation.copy(g.userData.base as THREE.Euler);
+    if (g.userData.basePos) g.position.copy(g.userData.basePos as THREE.Vector3);
     g.scale.set(1, 1, 1);
     const b = g.userData.bend as Bend | undefined;
     if (b) { b.mid.rotation.x = 0; b.low.rotation.x = 0; b.mid.rotation.z = 0; b.low.rotation.z = 0; }
@@ -229,6 +231,18 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
     }
     const { bounce } = mobExprState(pose.acts, pose.frame ?? 0);
     head.scale.set(bounce[0], bounce[1], bounce[0]);
+  }
+  const sneak = model.rig === "humanoid" ? Math.min(1, Math.max(0, ac?.sneak ?? 0)) : 0;
+  if (sneak > 0.001) {
+    // True Minecraft Java sneak posture: torso tilts ~30 deg forward, shoulders/head dip down, feet stay planted on y=0
+    const bdy = parts.get("body"), rl = parts.get("right_leg"), ll = parts.get("left_leg");
+    const ra = parts.get("right_arm"), la = parts.get("left_arm");
+    if (bdy) { bdy.position.y += 2.8 * sneak; bdy.position.z -= 1.0 * sneak; bdy.rotation.x += 0.52 * sneak; }
+    if (rl) { rl.position.z += 4.2 * sneak; }
+    if (ll) { ll.position.z += 4.2 * sneak; }
+    if (ra) { ra.position.y += 2.8 * sneak; ra.position.z -= 1.0 * sneak; ra.rotation.x -= 0.35 * sneak; }
+    if (la) { la.position.y += 2.8 * sneak; la.position.z -= 1.0 * sneak; la.rotation.x -= 0.35 * sneak; }
+    if (head) { head.position.y += 3.2 * sneak; head.position.z -= 1.2 * sneak; }
   }
   if (model.idle === "witch") witchIdle(model, parts, at, yawRad, pose);
   if (model.idle === "chicken") chickenIdle(parts, pose);

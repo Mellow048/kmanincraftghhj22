@@ -5,19 +5,15 @@
   "theme": "village",
   "mcVersion": "1.21.10",
   "palette": {
-    "bc": "black_concrete",
-    "bg": "blue_stained_glass",
     "bk": "bookshelf",
-    "ct": "cyan_terracotta",
     "dk": "dark_oak_planks",
     "gl": "glass",
     "gr": "grass_block",
     "lt": "lantern",
     "lv": "oak_leaves",
     "ol": "oak_log",
-    "op": "oak_planks",
     "rw": "red_wool",
-    "sn": "sea_lantern",
+    "sb": "stone_bricks",
     "sp": "spruce_planks",
     "ww": "white_wool"
   },
@@ -12296,7 +12292,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12305,7 +12301,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12314,7 +12310,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12323,7 +12319,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12332,7 +12328,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12341,7 +12337,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12350,7 +12346,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12359,7 +12355,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12368,7 +12364,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12377,7 +12373,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12386,7 +12382,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12395,7 +12391,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -12620,7 +12616,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12629,7 +12625,7 @@
         0,
         -5
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12638,7 +12634,7 @@
         0,
         -4
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12647,7 +12643,7 @@
         0,
         -3
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12656,7 +12652,7 @@
         0,
         -2
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12665,7 +12661,7 @@
         0,
         -1
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12674,7 +12670,7 @@
         0,
         0
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12683,7 +12679,7 @@
         0,
         1
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12692,7 +12688,7 @@
         0,
         2
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12701,7 +12697,7 @@
         0,
         3
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12710,7 +12706,7 @@
         0,
         4
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12719,7 +12715,7 @@
         0,
         5
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -12737,7 +12733,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12746,7 +12742,7 @@
         1,
         -5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12755,7 +12751,7 @@
         1,
         -4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12764,7 +12760,7 @@
         1,
         -3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12773,7 +12769,7 @@
         1,
         -2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12782,7 +12778,7 @@
         1,
         -1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12791,7 +12787,7 @@
         1,
         0
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12800,7 +12796,7 @@
         1,
         1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12809,7 +12805,7 @@
         1,
         2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12818,7 +12814,7 @@
         1,
         3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12827,7 +12823,7 @@
         1,
         4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12836,7 +12832,7 @@
         1,
         5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12854,7 +12850,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12863,7 +12859,7 @@
         2,
         -5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12872,7 +12868,7 @@
         2,
         -4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12881,7 +12877,7 @@
         2,
         -3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12890,7 +12886,7 @@
         2,
         -2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12899,7 +12895,7 @@
         2,
         -1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12908,7 +12904,7 @@
         2,
         0
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12917,7 +12913,7 @@
         2,
         1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12926,7 +12922,7 @@
         2,
         2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12935,7 +12931,7 @@
         2,
         3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12944,7 +12940,7 @@
         2,
         4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12953,7 +12949,7 @@
         2,
         5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12971,7 +12967,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12980,7 +12976,7 @@
         3,
         -5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12989,7 +12985,7 @@
         3,
         -4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -12998,7 +12994,7 @@
         3,
         -3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13007,7 +13003,7 @@
         3,
         -2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13016,7 +13012,7 @@
         3,
         -1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13025,7 +13021,7 @@
         3,
         0
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13034,7 +13030,7 @@
         3,
         1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13043,7 +13039,7 @@
         3,
         2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13052,7 +13048,7 @@
         3,
         3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13061,7 +13057,7 @@
         3,
         4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13070,7 +13066,7 @@
         3,
         5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13124,7 +13120,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13133,7 +13129,7 @@
         4,
         -5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13142,7 +13138,7 @@
         4,
         -4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13151,7 +13147,7 @@
         4,
         -3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13160,7 +13156,7 @@
         4,
         -2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13169,7 +13165,7 @@
         4,
         -1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13178,7 +13174,7 @@
         4,
         0
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13187,7 +13183,7 @@
         4,
         1
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13196,7 +13192,7 @@
         4,
         2
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13205,7 +13201,7 @@
         4,
         3
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13214,7 +13210,7 @@
         4,
         4
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13223,7 +13219,7 @@
         4,
         5
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13511,7 +13507,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13520,7 +13516,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13529,7 +13525,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13538,7 +13534,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13547,7 +13543,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13556,7 +13552,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13565,7 +13561,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13574,7 +13570,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13583,7 +13579,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13592,7 +13588,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13601,7 +13597,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13610,7 +13606,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -13826,7 +13822,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -13889,7 +13885,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13925,7 +13921,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -13961,7 +13957,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -14015,7 +14011,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -14294,7 +14290,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14303,7 +14299,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14312,7 +14308,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14321,7 +14317,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14330,7 +14326,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14339,7 +14335,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14348,7 +14344,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14357,7 +14353,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14366,7 +14362,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14375,7 +14371,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14384,7 +14380,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14393,7 +14389,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14609,7 +14605,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -14645,7 +14641,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -14654,7 +14650,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -14663,7 +14659,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -14717,7 +14713,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -14969,7 +14965,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14978,7 +14974,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14987,7 +14983,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -14996,7 +14992,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15005,7 +15001,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15014,7 +15010,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15023,7 +15019,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15032,7 +15028,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15041,7 +15037,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15050,7 +15046,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15059,7 +15055,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15068,7 +15064,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15284,7 +15280,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -15320,7 +15316,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -15329,7 +15325,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -15338,7 +15334,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -15347,7 +15343,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -15554,7 +15550,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15563,7 +15559,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15572,7 +15568,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15581,7 +15577,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15590,7 +15586,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15599,7 +15595,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15608,7 +15604,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15617,7 +15613,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15626,7 +15622,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15635,7 +15631,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15644,7 +15640,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15653,7 +15649,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -15869,7 +15865,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -15878,7 +15874,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -15887,7 +15883,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -15896,7 +15892,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -15905,7 +15901,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -16202,7 +16198,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16211,7 +16207,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16220,7 +16216,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16229,7 +16225,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16238,7 +16234,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16247,7 +16243,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16256,7 +16252,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16265,7 +16261,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16274,7 +16270,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16283,7 +16279,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16292,7 +16288,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16301,7 +16297,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16517,7 +16513,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -16535,7 +16531,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -16571,7 +16567,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -16895,7 +16891,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16904,7 +16900,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16913,7 +16909,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16922,7 +16918,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16931,7 +16927,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16940,7 +16936,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16949,7 +16945,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16958,7 +16954,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16967,7 +16963,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16976,7 +16972,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16985,7 +16981,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -16994,7 +16990,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17219,7 +17215,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -17246,16 +17242,7 @@
         1,
         -6
       ],
-      "block": "ct"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        1,
-        -4
-      ],
-      "block": "bc"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -17309,7 +17296,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -17642,7 +17629,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17651,7 +17638,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17660,7 +17647,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17669,7 +17656,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17678,7 +17665,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17687,7 +17674,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17696,7 +17683,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17705,7 +17692,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17714,7 +17701,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17723,7 +17710,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17732,7 +17719,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17741,7 +17728,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -17957,7 +17944,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -17975,16 +17962,7 @@
         1,
         -6
       ],
-      "block": "ct"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        1,
-        -4
-      ],
-      "block": "sn"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -17994,15 +17972,6 @@
         -6
       ],
       "block": "gl"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        2,
-        -4
-      ],
-      "block": "bg"
     },
     {
       "op": "block",
@@ -18020,7 +17989,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -18344,7 +18313,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18353,7 +18322,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18362,7 +18331,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18371,7 +18340,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18380,7 +18349,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18389,7 +18358,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18398,7 +18367,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18407,7 +18376,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18416,7 +18385,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18425,7 +18394,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18434,7 +18403,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18443,7 +18412,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -18659,7 +18628,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -18677,7 +18646,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -18686,7 +18655,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -18695,7 +18664,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -18704,7 +18673,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19001,7 +18970,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19010,7 +18979,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19019,7 +18988,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19028,7 +18997,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19037,7 +19006,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19046,7 +19015,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19055,7 +19024,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19064,7 +19033,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19073,7 +19042,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19082,7 +19051,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19091,7 +19060,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19100,7 +19069,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19316,7 +19285,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -19325,7 +19294,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19334,7 +19303,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19343,7 +19312,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19352,7 +19321,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19559,7 +19528,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19568,7 +19537,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19577,7 +19546,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19586,7 +19555,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19595,7 +19564,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19604,7 +19573,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19613,7 +19582,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19622,7 +19591,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19631,7 +19600,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19640,7 +19609,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19649,7 +19618,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19658,7 +19627,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -19874,7 +19843,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -19883,7 +19852,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19892,7 +19861,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19901,7 +19870,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -19910,7 +19879,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -20117,7 +20086,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20126,7 +20095,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20135,7 +20104,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20144,7 +20113,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20153,7 +20122,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20162,7 +20131,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20171,7 +20140,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20180,7 +20149,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20189,7 +20158,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20198,7 +20167,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20207,7 +20176,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20216,7 +20185,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20432,7 +20401,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -20441,7 +20410,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -20450,7 +20419,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -20459,7 +20428,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -20513,7 +20482,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -20765,7 +20734,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20774,7 +20743,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20783,7 +20752,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20792,7 +20761,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20801,7 +20770,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20810,7 +20779,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20819,7 +20788,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20828,7 +20797,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20837,7 +20806,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20846,7 +20815,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20855,7 +20824,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -20864,7 +20833,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21080,7 +21049,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -21089,7 +21058,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -21098,7 +21067,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -21107,7 +21076,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -21161,7 +21130,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -21440,7 +21409,7 @@
         -1,
         -6
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21449,7 +21418,7 @@
         -1,
         -5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21458,7 +21427,7 @@
         -1,
         -4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21467,7 +21436,7 @@
         -1,
         -3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21476,7 +21445,7 @@
         -1,
         -2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21485,7 +21454,7 @@
         -1,
         -1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21494,7 +21463,7 @@
         -1,
         0
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21503,7 +21472,7 @@
         -1,
         1
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21512,7 +21481,7 @@
         -1,
         2
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21521,7 +21490,7 @@
         -1,
         3
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21530,7 +21499,7 @@
         -1,
         4
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21539,7 +21508,7 @@
         -1,
         5
       ],
-      "block": "op"
+      "block": "dk"
     },
     {
       "op": "block",
@@ -21764,7 +21733,7 @@
         0,
         -6
       ],
-      "block": "dk"
+      "block": "sp"
     },
     {
       "op": "block",
@@ -21782,7 +21751,7 @@
         1,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -21800,7 +21769,7 @@
         2,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -21818,7 +21787,7 @@
         3,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",
@@ -21872,7 +21841,7 @@
         4,
         -6
       ],
-      "block": "ct"
+      "block": "sb"
     },
     {
       "op": "block",

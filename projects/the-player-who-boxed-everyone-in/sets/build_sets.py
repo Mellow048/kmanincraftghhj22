@@ -135,7 +135,7 @@ def add_cottage(b: OpBuilder, x0: int, z0: int, x1: int, z1: int, h: int = 4, do
             b.set(x1 - 1, 2, z1, "gl")
 
 
-def build_overworld_town(set_id: str, sky_preset: str, burned_cabin: bool = False) -> dict:
+def build_overworld_town(set_id: str, sky_preset: str, burned_cabin: bool = False, build_stage: bool = False) -> dict:
     b = OpBuilder()
     b.box(-40, -1, -40, 40, -1, 40, "gr")
 
@@ -152,7 +152,7 @@ def build_overworld_town(set_id: str, sky_preset: str, burned_cabin: bool = Fals
     for tx, tz, th in trees:
         add_oak_tree(b, tx, tz, th)
 
-    # ZONE 1 (01..02): West Quarry & Chest Station (x=-18..-9, z=3..11 — 1 block extra clearance around dirt walls!)
+    # ZONE 1 (01..02): West Quarry & Chest Station (x=-18..-9, z=3..11)
     b.box(-18, -1, 3, -9, -1, 11, "cb")
     b.box(-18, 0, 2, -10, 3, 2, "sb")
     b.box(-18, 0, 2, -18, 3, 9, "cb")
@@ -161,10 +161,12 @@ def build_overworld_town(set_id: str, sky_preset: str, burned_cabin: bool = Fals
     # Chest at (-13, 0, 5) drawn by Chest.tsx (`chests`); barrel beside it at (-11, 0, 5)
     b.set(-11, 0, 5, "br")
     b.set(-16, 0, 4, "lt")
-    # U-dirt walls well clear of actor centers (-13.0, 6.8) and (-11.2, 7.6)
-    b.box(-16, 0, 4, -16, 1, 7, "dr")
-    b.box(-9, 0, 4, -9, 1, 7, "dr")
-    b.box(-16, 0, 4, -9, 1, 4, "dr")
+    if build_stage:
+        # Animated open-front U dirt box around Kai [-15..-11, z=4..7] revealed block-by-block via `waves`
+        b.box(-15, 0, 4, -15, 1, 7, "dr")
+        b.box(-11, 0, 4, -11, 1, 7, "dr")
+        b.box(-15, 0, 4, -11, 1, 4, "dr")
+        b.box(-15, 2, 4, -11, 2, 6, "dr")
 
     # ZONE 2 (03..08): Wide Central Spawn Plaza (-7..7, z=-5..8 — perimeter lanterns OUT of actor lane!)
     b.box(-7, -1, -5, 7, -1, 8, "pa")
@@ -176,17 +178,32 @@ def build_overworld_town(set_id: str, sky_preset: str, burned_cabin: bool = Fals
         b.set(lx, 1, lz, "lt")
     for fx, fz in ((-6, 6), (-5, 7), (5, -4), (6, -3)):
         b.set(fx, 0, fz, "po" if (fx + fz) % 2 == 0 else "dn")
+    if build_stage:
+        # Shot 04 fortress tease columns & golden trim behind Owner (x=1..5, z=-3..-1)
+        for bx in range(1, 6):
+            b.set(bx, 0, -2, "sb")
+            b.set(bx, 1, -2, "op")
+            b.set(bx, 2, -2, "au" if bx in (1, 3, 5) else "qb")
+        b.box(1, 0, -3, 1, 3, -3, "ol")
+        b.box(5, 0, -3, 5, 3, -3, "ol")
+        b.set(1, 3, -2, "lt")
+        b.set(5, 3, -2, "lt")
+
     # Flanking Town Cottages pushed further back behind plaza so cameras at z=2..12 never hit them
     add_cottage(b, -14, -13, -8, -7, h=4, door_face="south")
     add_cottage(b, 8, -13, 14, -7, h=4, door_face="south")
 
-    # ZONE 3 (13..14 in smp-dusk): South Open Forest Trail & Chest (x=-7..6, z=-22..-11)
-    # North-South dirt shield wall popping between Kai (west x=-3.2) and Skeletons (east x=+1.4)
+    # ZONE 3 (05 & 13..14 in smp-dusk): Dusk Trail & Chest (x=-7..6, z=-22..-11)
     b.box(-7, -1, -22, 6, -1, -11, "cb")
     b.box(-7, 0, -22, -7, 3, -15, "ol")
     b.set(1, 0, -19, "br")  # beside chest at (-1, 0, -19)
     b.set(-5, 0, -18, "lt")
-    b.box(-1, 0, -17, -1, 0, -15, "dr")  # N-S base row at x=-1, wave builds y=1!
+    if build_stage:
+        # Dusk Kai mud trap U-box around chest (-1,0,-19) + Shot 14 defensive N-S shield wall [0, 0..1, -19..-16]
+        b.box(-3, 0, -20, -3, 1, -17, "dr")
+        b.box(0, 0, -20, 0, 1, -16, "dr")
+        b.box(-3, 0, -20, 0, 1, -20, "dr")
+        b.box(-3, 2, -20, 0, 2, -18, "dr")
 
     # ZONE 4 / 4B (15 intact, 16..18 burned): East Lakeside Cottage (x=14..21, z=3..10) + Lake (x=23..32, z=1..14)
     b.box(23, -1, 1, 32, -1, 14, "wt")
@@ -271,26 +288,22 @@ def build_irl_bedroom(set_id: str = "irl-room") -> dict:
     for tx, tz, th in ((-6, -15, 5), (0, -16, 6), (7, -15, 5), (-12, -10, 5), (12, -10, 5)):
         add_oak_tree(b, tx, tz, th)
 
-    # Cozy oak room floor (x=-6..7, z=-6..5)
-    b.box(-6, -1, -6, 7, -1, 5, "op")
-    # North & West walls ONLY — open +z and +x so both wide pull-backs & OTS monitor views stay unobstructed!
+    # Dark wood floor (x=-6..7, z=-6..5) & moody slate/spruce walls
+    b.box(-6, -1, -6, 7, -1, 5, "dk")
     for y in range(0, 5):
         for x in range(-6, 8):
-            b.set(x, y, -6, "ct" if y > 0 else "dk")
+            b.set(x, y, -6, "sb" if y > 0 else "sp")
         for z in range(-6, 6):
-            b.set(-6, y, z, "ct" if y > 0 else "dk")
+            b.set(-6, y, z, "sb" if y > 0 else "sp")
 
     # Window on north back wall (-1..1, y=2..3) showing moonlit trees outside
     for wx in (-1, 0, 1):
         for wy in (2, 3):
             b.set(wx, wy, -6, "gl")
 
-    # PC Desk at x=-1..2, z=-4 (monitor glowing cleanly at [1, 1, -4] facing +z toward room & camera!)
+    # Clean PC Desk at x=-1..2, z=-4 (`DeskComputer` renders on top at y=1.0!)
     b.box(-1, 0, -4, 2, 0, -4, "sp")
-    b.set(0, 1, -4, "bc")
-    b.set(1, 1, -4, "sn")  # glowing PC screen clearly visible next to Finn at x=-2!
-    b.set(1, 2, -4, "bg")
-    b.set(-1, 1, -4, "lt")  # warm desk lamp
+    b.set(-1, 1, -4, "lt")  # warm bedside desk lamp
 
     # Bookshelf & Red Bed along west wall
     b.box(-5, 0, -5, -5, 2, -3, "bk")
@@ -319,6 +332,7 @@ def build_irl_bedroom(set_id: str = "irl-room") -> dict:
 def main() -> None:
     specs = [
         ("smp-day", build_overworld_town("smp-day", "day", burned_cabin=False)),
+        ("smp-builds", build_overworld_town("smp-builds", "day", burned_cabin=False, build_stage=True)),
         ("irl-room", build_irl_bedroom("irl-room")),
         ("smp-dusk", build_overworld_town("smp-dusk", "sunset", burned_cabin=False)),
         ("smp-after", build_overworld_town("smp-after", "day", burned_cabin=True)),
@@ -333,8 +347,10 @@ def main() -> None:
 
     shot_sets = {}
     for i in range(1, 27):
-        if i <= 8:
+        if i <= 4 or (6 <= i <= 8):
             shot_sets[f"{i:02d}"] = "smp-day"
+        elif i == 5:
+            shot_sets[f"{i:02d}"] = "smp-dusk"
         elif i <= 12:
             shot_sets[f"{i:02d}"] = "irl-room"
         elif i <= 15:

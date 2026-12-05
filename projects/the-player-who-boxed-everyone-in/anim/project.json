@@ -19,7 +19,7 @@
   "gaitSync": true,
   "direction": {
     "continuous": true,
-    "maxCuts": 6,
+    "maxCuts": 8,
     "shader": "server-shaders",
     "cameraStyle": "server-lore",
     "captions": {

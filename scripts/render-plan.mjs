@@ -36,6 +36,7 @@ if (!id || id.startsWith("--")) {
 const perChunk = Math.max(30, Number(opt("chunk", "270")) || 270);
 const maxChunks = Math.max(1, Number(opt("max", "20")) || 20);
 const scale = Number(opt("scale", "1")) || 1;
+const framesArg = opt("frames", "").trim();
 const chrome = opt("chrome", process.env.REMOTION_CHROME || null);
 const gl = opt("gl", process.env.REMOTION_GL || "swangle");
 
@@ -62,13 +63,32 @@ if (composition.height > composition.width && frames / composition.fps > 180) {
   console.error(`${id} is ${(frames / composition.fps).toFixed(1)}s. STRICT RULE: no vertical film runs over three minutes (YouTube would not treat it as a Short). It will not be rendered. Cut lines (scripts/trim-narration.py) or split the story into parts.`);
   process.exit(1);
 }
-const count = Math.min(maxChunks, Math.ceil(frames / perChunk));
-const include = [];
-for (let i = 0; i < count; i++) {
-  const from = Math.floor((i * frames) / count);
-  const to = Math.floor(((i + 1) * frames) / count) - 1;
-  include.push({ index: String(i).padStart(2, "0"), from, to });
+let ranges = [[0, frames - 1]];
+if (framesArg) {
+  ranges = framesArg.split(",").map((part) => {
+    const m = /^(\d+)\s*-\s*(\d+)$/.exec(part.trim());
+    if (!m) {
+      log(`Invalid --frames range "${part}". Use e.g. 0-1694 or 0-1694,2102-2317`);
+      process.exit(1);
+    }
+    const a = Math.max(0, Math.min(frames - 1, Number(m[1])));
+    const b = Math.max(a, Math.min(frames - 1, Number(m[2])));
+    return [a, b];
+  });
 }
+const targetFrames = ranges.reduce((s, [a, b]) => s + (b - a + 1), 0);
+const include = [];
+let idx = 0;
+for (const [ra, rb] of ranges) {
+  const span = rb - ra + 1;
+  const subCount = Math.max(1, Math.min(maxChunks, Math.ceil(span / perChunk)));
+  for (let i = 0; i < subCount; i++) {
+    const from = ra + Math.floor((i * span) / subCount);
+    const to = ra + Math.floor(((i + 1) * span) / subCount) - 1;
+    include.push({ index: String(idx++).padStart(2, "0"), from, to, range: `${ra}-${rb}` });
+  }
+}
+const count = include.length;
 // H.264 needs whole, even pixels, and Remotion fails in the middle of a render when a scale
 // such as 0.667 gives 1280.64. Say so here, in seconds, not there, after minutes.
 const width = composition.width * scale;
@@ -81,12 +101,13 @@ if (![width, height].every((n) => Number.isInteger(n) && n % 2 === 0)) {
   process.exit(1);
 }
 
-log(`${id}: ${frames} frames at ${composition.fps} fps (${(frames / composition.fps).toFixed(1)}s) → ${count} chunk${count === 1 ? "" : "s"}`);
+log(`${id}: rendering ${targetFrames}/${frames} frames at ${composition.fps} fps (${(targetFrames / composition.fps).toFixed(1)}s) → ${count} chunk${count === 1 ? "" : "s"}`);
 const answer =
   [
     `matrix=${JSON.stringify({ include })}`,
     `chunks=${count}`,
-    `frames=${frames}`,
+    `frames=${targetFrames}`,
+    `total_frames=${frames}`,
     `fps=${composition.fps}`,
     `size=${width}x${height}`,
   ].join("\n") + "\n";

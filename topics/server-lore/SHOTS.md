@@ -38,3 +38,12 @@ Use `shot.hud` for crisp viewer-facing chat or timers. For diegetic signs and pr
 - **Above Heads:** `<ServerPlayer nameTag="Anna" badge={hit ? "!" : undefined} />` — stays crisp at ~`2.25m` above feet with `nameTagYaw` angled toward the camera!
 - **Bottom/Side Chat:** `<ServerChatBox lines={...} position={...} />` placed in world space or offset cleanly in the upper 55% so it **NEVER collides with bottom captions (`y: 0.67`)**.
 - **In-World Readables:** `<Clock3AM time="3:00 AM" />` or a sign, if physically present in the world.
+
+> [!CAUTION]
+> **Narration-to-Visual Alignment & Incremental Patch-Render Alert:**
+> Before finishing any Server Lore film, audit a `2s`/`1fps` contact grid of your rendered MP4 against `plan.json` narration lines:
+> - *"opened a chest"* must animate `ChestSpec.open` (`chests: [{"at": ..., "open": [...]}]`).
+> - *"put a sign"* must place/center the sign clearly at an early `appear` frame (`no invisible wait`), visible for the full beat.
+> - *"crouch"* must frame the new `30°` Shift-sneak torso lean in 3/4 view (`not vertical flat`).
+> - Custom props like IRL gaming PCs/keyboards must use recognizable 3D components (`DeskComputer`), never generic black/glowing blocks.
+> - When fixing localized timestamps (e.g. `0:00–0:54` while `"The owner froze"` -> end is already great), **render ONLY the changed frame range(s)** via `render.yml` `frames` input (`0-1694,2102-2317`) and splice onto untouched MP4 segments with [`scripts/patch_glue.py`](../../scripts/patch_glue.py). See [`DIRECTING.md`](../../docs/retention/DIRECTING.md).

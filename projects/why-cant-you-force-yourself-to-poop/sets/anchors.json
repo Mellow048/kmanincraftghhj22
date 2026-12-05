@@ -1,0 +1,52 @@
+{
+  "defaultSet": "poop-main",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "poop-main",
+    "02": "poop-main",
+    "03": "poop-main",
+    "04": "poop-main",
+    "05": "poop-main",
+    "06": "poop-main",
+    "07": "poop-main",
+    "08": "poop-main",
+    "09": "poop-main",
+    "10": "poop-main",
+    "11": "poop-main",
+    "12": "poop-main",
+    "13": "poop-main",
+    "14": "poop-main"
+  },
+  "spots": {
+    "toilet": [
+      0.0,
+      0.0,
+      4.5
+    ],
+    "rectum-vault": [
+      15.5,
+      0.0,
+      3.0
+    ],
+    "two-gates": [
+      -17.0,
+      0.0,
+      4.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.8,
+        1.8,
+        -1.8
+      ],
+      "look": [
+        0.0,
+        1.0,
+        4.5
+      ],
+      "fov": 46
+    }
+  }
+}

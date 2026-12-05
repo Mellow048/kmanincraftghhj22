@@ -1,0 +1,102 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "why-your-brain-forgets-when-you-enter-a-room",
+  "mix": "projects/why-your-brain-forgets-when-you-enter-a-room/audio/mix.mp3",
+  "seconds": 44.6667,
+  "built_from": {
+    "timing.json": "0182455294f5f221ca2ac0ef70327fdc54beea0f",
+    "sound.json": "31d0075351fbb1dc0c4c53f333304f8c42260a75",
+    "narration.mp3": "5ebb1c8dc730fa6d96742c151081d1749c8f2d2c"
+  },
+  "mix_sha1": "a0d06ba1286dfcf7d2705553164e820c043b7377",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "explain",
+      "at": 0.0
+    },
+    {
+      "from": "05",
+      "mood": "curious",
+      "at": 11.23
+    },
+    {
+      "from": "09",
+      "mood": "explain",
+      "at": 23.8
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/explainer_bgm_loop.wav",
+    "sha1": "a513987a318cf0558b5aa950d8b6634594e7fa83"
+  },
+  "beds": 4,
+  "measured": {
+    "musicUnderVoiceDb": 13.4,
+    "secondsWithoutMusic": 0.2,
+    "bedsUnderVoiceDb": 29.8,
+    "sfx": 33,
+    "sfxPerMinute": 44.3,
+    "sfxKinds": 20,
+    "longestGapSeconds": 2.9,
+    "longestGapAt": 17.2,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 12.3,
+    "voiceOverRestWorstDb": 5.3,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.3,
+        "t": 41.0,
+        "cue": "14",
+        "sounding": [
+          "sparkle",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 6.5,
+        "t": 26.4,
+        "cue": "09",
+        "sounding": []
+      },
+      {
+        "db": 7.0,
+        "t": 43.0,
+        "cue": "15",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 7.1,
+        "t": 5.0,
+        "cue": "02",
+        "sounding": [
+          "bonk",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 7.3,
+        "t": 10.1,
+        "cue": "04",
+        "sounding": [
+          "ding",
+          "step_stone"
+        ]
+      },
+      {
+        "db": 8.1,
+        "t": 20.4,
+        "cue": "07",
+        "sounding": [
+          "whoosh"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.2
+  },
+  "failures": []
+}

@@ -42,3 +42,7 @@ Divide distinct locations with `<Zone name="hall">`, `<Zone name="square">`, `<Z
 - Every set uses grounded textured Minecraft floors (`stoneBrick`, `cobble`, `planks`, `grass`) and rich walls (`DetailedBookshelf`, `RuleBoard`, `BannerFlag`, `CastleGateWall`, `StoneBillboard`).
 - Mount mandatory atmosphere on lit zones (`GodRay`, `LightPool`, `Glow`, `Dust`) and keep **median luma >= 90** (`overworld-day` / `overworld-golden` + warm wall sconces outdoors/indoors).
 - Never stage against empty flat gray background void — frame windows, battlements, trees, banners, or crowds behind every shot.
+
+> [!CAUTION]
+> **Narration-to-Visual Match & Fast Patch Rendering:**
+> Every beat in `autokey.json` must physically depict what is spoken (opening doors, swinging chests, custom 3D props like toilets/computers/gates rather than bare cubes, and clear actor eye-lines). If post-render review catches issues in only part of the video, render **only the changed `--frames` range(s)** on Actions (`render.yml` `frames` input) and splice with [`scripts/patch_glue.py`](../../scripts/patch_glue.py) instead of re-rendering untouched sections. See [`DIRECTING.md`](../../docs/retention/DIRECTING.md).

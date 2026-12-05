@@ -1,6 +1,6 @@
 {
  "continuous": true,
- "maxCuts": 6,
+ "maxCuts": 8,
  "shader": "server-shaders",
  "cameraStyle": "server-lore",
  "captions": {
@@ -63,6 +63,10 @@
   "sk3": {
    "mob": "skeleton",
    "h": 1.99
+  },
+  "zb1": {
+   "mob": "zombie",
+   "h": 1.95
   }
  },
  "shots": {
@@ -70,61 +74,89 @@
    "set": "smp-day",
    "cam": {
     "shot": "two_shot",
-    "subject": "two:hero,kai",
-    "size": "wide",
-    "sizeTo": "full",
-    "azimuth": -12,
+    "subject": {
+     "at": [
+      -12.2,
+      1.1,
+      6.4
+     ],
+     "h": 2.3,
+     "facing": 0,
+     "min_d": 8.4
+    },
+    "azimuth": -10,
     "azimuthTo": 12,
     "elevation": 10,
     "elevationTo": 6,
-    "fov": 52,
-    "fovTo": 46,
+    "fov": 56,
+    "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
     "kai": {
      "at": [
-      -13.2,
+      -13.1,
       0.0,
-      6.8
+      6.2
      ],
-     "facing": 25,
-     "look": [
-      -13.0,
-      0.8,
-      5.0
-     ]
+     "facing": 15,
+     "look": "hero"
     },
     "hero": {
      "walk": {
       "via": [
        [
-        -11.2,
+        -11.0,
         0.0,
-        8.6
+        7.2
        ],
        [
-        -11.5,
+        -11.8,
         0.0,
-        7.6
+        6.4
        ]
       ],
       "start": 0,
-      "speed": 0.06
+      "speed": 0.05
      },
-     "facing": -35,
+     "facing": 55,
      "look": "kai"
     }
    },
+   "props": [
+    {
+     "id": "d1",
+     "item": "dirt",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
      {
       "kind": "place",
+      "f": 10,
+      "target": [
+       -15.0,
+       1.0,
+       5.5
+      ]
+     },
+     {
+      "kind": "place",
       "f": "@boxing",
       "target": [
-       -10.0,
-       1.0,
-       6.0
+       -11.0,
+       1.2,
+       5.5
+      ]
+     },
+     {
+      "kind": "place",
+      "f": "@walls",
+      "target": [
+       -13.0,
+       1.4,
+       4.5
       ]
      },
      {
@@ -160,32 +192,86 @@
      {
       "cells": [
        [
-        -16,
-        1,
-        7,
-        16
+        -15,
+        0,
+        5,
+        10
        ],
        [
-        -9,
-        1,
-        7,
-        22
-       ],
-       [
-        -16,
-        1,
+        -15,
+        0,
         6,
-        28
+        15
        ],
        [
-        -9,
-        1,
+        -15,
+        0,
+        7,
+        20
+       ],
+       [
+        -11,
+        0,
+        5,
+        25
+       ],
+       [
+        -11,
+        0,
         6,
-        34
+        30
+       ],
+       [
+        -11,
+        0,
+        7,
+        35
+       ],
+       [
+        -14,
+        0,
+        4,
+        40
+       ],
+       [
+        -13,
+        0,
+        4,
+        45
+       ],
+       [
+        -12,
+        0,
+        4,
+        50
+       ],
+       [
+        -15,
+        1,
+        5,
+        55
+       ],
+       [
+        -11,
+        1,
+        5,
+        60
+       ],
+       [
+        -14,
+        1,
+        4,
+        65
+       ],
+       [
+        -12,
+        1,
+        4,
+        70
        ]
       ],
       "from": "air",
-      "to": "base"
+      "to": "smp-builds"
      }
     ],
     "chatHud": {
@@ -214,61 +300,97 @@
    "set": "smp-day",
    "cam": {
     "shot": "two_shot",
-    "subject": "two:kai,hero",
-    "size": "wide",
-    "sizeTo": "full",
+    "subject": {
+     "at": [
+      -12.5,
+      1.1,
+      6.0
+     ],
+     "h": 2.3,
+     "facing": 0,
+     "min_d": 7.2
+    },
     "blend": 0.34,
-    "azimuth": 10,
-    "azimuthTo": -12,
-    "elevation": 8,
-    "elevationTo": 4,
+    "azimuth": 12,
+    "azimuthTo": -10,
+    "elevation": 10,
+    "elevationTo": 6,
     "fov": 50,
-    "fovTo": 44,
+    "fovTo": 45,
     "headroom": 0.24
    },
    "figs": {
     "kai": {
      "at": [
-      -13.2,
+      -13.1,
       0.0,
-      6.8
+      6.0
      ],
-     "facing": 20,
-     "look": "cam"
+     "facing": 135,
+     "look": [
+      -13.0,
+      0.6,
+      5.0
+     ]
     },
     "hero": {
      "at": [
-      -11.5,
+      -11.6,
       0.0,
-      7.6
+      6.5
      ],
-     "facing": 15,
+     "facing": 60,
      "look": "kai"
     }
    },
+   "props": [
+    {
+     "id": "d2",
+     "item": "dirt",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "kai": [
      {
-      "kind": "expr",
-      "f": 4,
-      "expr": "angry"
+      "kind": "tap",
+      "f": 8,
+      "target": [
+       -13.0,
+       0.8,
+       5.1
+      ],
+      "len": 22
      },
      {
-      "kind": "shrug",
-      "f": "@chest",
-      "len": 20
+      "kind": "expr",
+      "f": "@dropped",
+      "expr": "angry"
      }
     ],
     "hero": [
      {
-      "kind": "expr",
-      "f": "@Finn",
-      "expr": "sad"
+      "kind": "place",
+      "f": "@dropped",
+      "target": [
+       -13.0,
+       2.0,
+       5.5
+      ]
      },
      {
-      "kind": "wave",
-      "f": "@dropped",
-      "len": 20
+      "kind": "place",
+      "f": "@around",
+      "target": [
+       -15.0,
+       2.0,
+       5.5
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@Finn",
+      "expr": "worried"
      }
     ]
    },
@@ -280,17 +402,208 @@
        0,
        5
       ],
-      "facing": "south"
+      "facing": "south",
+      "open": [
+       [
+        4,
+        0
+       ],
+       [
+        16,
+        1
+       ],
+       [
+        62,
+        1
+       ],
+       [
+        76,
+        0
+       ]
+      ]
+     }
+    ],
+    "waves": [
+     {
+      "cells": [
+       [
+        -15,
+        0,
+        4,
+        0
+       ],
+       [
+        -15,
+        0,
+        5,
+        0
+       ],
+       [
+        -15,
+        0,
+        6,
+        0
+       ],
+       [
+        -15,
+        0,
+        7,
+        0
+       ],
+       [
+        -11,
+        0,
+        4,
+        0
+       ],
+       [
+        -11,
+        0,
+        5,
+        0
+       ],
+       [
+        -11,
+        0,
+        6,
+        0
+       ],
+       [
+        -11,
+        0,
+        7,
+        0
+       ],
+       [
+        -14,
+        0,
+        4,
+        0
+       ],
+       [
+        -13,
+        0,
+        4,
+        0
+       ],
+       [
+        -12,
+        0,
+        4,
+        0
+       ],
+       [
+        -15,
+        1,
+        5,
+        0
+       ],
+       [
+        -11,
+        1,
+        5,
+        0
+       ],
+       [
+        -14,
+        1,
+        4,
+        0
+       ],
+       [
+        -12,
+        1,
+        4,
+        0
+       ],
+       [
+        -15,
+        1,
+        6,
+        18
+       ],
+       [
+        -15,
+        1,
+        7,
+        24
+       ],
+       [
+        -11,
+        1,
+        6,
+        30
+       ],
+       [
+        -11,
+        1,
+        7,
+        36
+       ],
+       [
+        -15,
+        2,
+        4,
+        42
+       ],
+       [
+        -14,
+        2,
+        4,
+        46
+       ],
+       [
+        -13,
+        2,
+        4,
+        50
+       ],
+       [
+        -12,
+        2,
+        4,
+        54
+       ],
+       [
+        -11,
+        2,
+        4,
+        58
+       ],
+       [
+        -15,
+        2,
+        5,
+        62
+       ],
+       [
+        -11,
+        2,
+        5,
+        66
+       ]
+      ],
+      "from": "air",
+      "to": "smp-builds"
      }
     ]
    },
    "compose": {
+    "open": false,
     "see": [
      {
-      "id": "kai"
+      "id": "kai",
+      "f": [
+       12,
+       "end"
+      ]
      },
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       12,
+       "end"
+      ]
      }
     ]
    }
@@ -299,16 +612,23 @@
    "set": "smp-day",
    "cam": {
     "shot": "two_shot",
-    "subject": "two:bully,f2",
-    "size": "wide",
-    "sizeTo": "full",
-    "blend": 0.44,
+    "subject": {
+     "at": [
+      -0.2,
+      1.1,
+      3.2
+     ],
+     "h": 2.3,
+     "facing": 0,
+     "min_d": 8.0
+    },
+    "blend": 0.42,
     "azimuth": -14,
     "azimuthTo": 14,
     "elevation": 10,
     "elevationTo": 6,
-    "fov": 52,
-    "fovTo": 46,
+    "fov": 54,
+    "fovTo": 48,
     "headroom": 0.24
    },
    "figs": {
@@ -316,56 +636,46 @@
      "at": [
       -1.8,
       0.0,
-      2.4
+      2.8
      ],
      "facing": -20,
-     "look": "f2"
+     "look": "hero"
     },
-    "f2": {
+    "griefer": {
      "at": [
       0.8,
       0.0,
-      2.8
+      2.6
      ],
-     "facing": 30,
-     "look": "bully"
+     "facing": 25,
+     "look": "hero"
+    },
+    "f2": {
+     "at": [
+      -0.4,
+      0.0,
+      3.8
+     ],
+     "facing": -10,
+     "look": "cam"
     },
     "f3": {
      "at": [
-      -3.0,
+      2.2,
       0.0,
-      4.2
+      3.4
      ],
-     "facing": -35,
-     "look": "bully"
-    },
-    "owner": {
-     "at": [
-      3.5,
-      0.0,
-      4.5
-     ],
-     "facing": 25,
-     "look": "f2"
+     "facing": 35,
+     "look": "hero"
     },
     "hero": {
-     "walk": {
-      "via": [
-       [
-        -11.5,
-        0.0,
-        7.6
-       ],
-       [
-        -6.0,
-        0.0,
-        4.5
-       ]
-      ],
-      "start": 0,
-      "speed": 0.14
-     },
-     "facing": -75
+     "at": [
+      -3.4,
+      0.0,
+      4.4
+     ],
+     "facing": -55,
+     "look": "bully"
     }
    },
    "acts": {
@@ -376,25 +686,42 @@
       "len": 28
      },
      {
-      "kind": "expr",
+      "kind": "point",
       "f": "@troll",
-      "expr": "angry"
+      "target": [
+       -3.4,
+       1.3,
+       4.4
+      ],
+      "len": 20
      }
     ],
-    "f2": [
+    "griefer": [
      {
       "kind": "expr",
       "f": "@biggest",
-      "expr": "happy"
+      "expr": "angry"
      },
      {
       "kind": "point",
       "f": "@troll",
       "target": [
-       -5.5,
-       1.2,
-       4.5
+       -3.4,
+       1.3,
+       4.4
       ],
+      "len": 22
+     }
+    ],
+    "f2": [
+     {
+      "kind": "expr",
+      "f": "@whole",
+      "expr": "happy"
+     },
+     {
+      "kind": "talk",
+      "f": "@server",
       "len": 20
      }
     ]
@@ -403,15 +730,21 @@
     "chatHud": {
      "lines": [
       {
-       "f": 10,
+       "f": 8,
        "sender": "Rex",
        "senderColor": "#ff5555",
-       "text": "biggest troll on the server"
+       "text": "BIGGEST TROLL ON THE SERVER"
+      },
+      {
+       "f": 26,
+       "sender": "Vex",
+       "text": "ban finn lol"
       }
      ]
     },
     "tags": [
-     "exit:bully@0-10"
+     "exit:bully@0-10",
+     "exit:hero@0-12"
     ]
    },
    "compose": {
@@ -420,14 +753,14 @@
      {
       "id": "bully",
       "f": [
-       18,
+       16,
        "end"
       ]
      },
      {
-      "id": "f2",
+      "id": "griefer",
       "f": [
-       18,
+       16,
        "end"
       ]
      }
@@ -437,54 +770,75 @@
   "04": {
    "set": "smp-day",
    "cam": {
-    "shot": "hero",
-    "subject": "owner",
-    "size": "wide",
-    "sizeTo": "full",
-    "blend": 0.36,
-    "azimuth": 12,
-    "azimuthTo": 22,
-    "elevation": 2,
-    "elevationTo": -2,
-    "fov": 50,
-    "fovTo": 46,
-    "headroom": 0.25
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      1.8,
+      1.3,
+      1.4
+     ],
+     "h": 2.4,
+     "facing": 0,
+     "min_d": 8.4
+    },
+    "blend": 0.34,
+    "azimuth": 10,
+    "azimuthTo": -10,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 56,
+    "fovTo": 50,
+    "headroom": 0.28
    },
    "figs": {
     "owner": {
      "at": [
-      3.5,
+      1.8,
       0.0,
-      4.5
+      2.0
      ],
-     "facing": 20,
+     "facing": 10,
      "look": "cam"
     },
-    "bully": {
+    "kai": {
      "at": [
-      -1.8,
+      3.0,
       0.0,
-      2.4
+      1.6
      ],
-     "facing": -10
+     "facing": 150,
+     "look": [
+      3.5,
+      2.0,
+      -2.0
+     ]
     },
     "f2": {
      "at": [
       0.8,
       0.0,
-      2.8
+      1.8
      ],
-     "facing": 10
-    },
-    "hero": {
-     "at": [
-      -6.0,
-      0.0,
-      4.5
-     ],
-     "facing": 85
+     "facing": -15,
+     "look": [
+      2.5,
+      2.0,
+      -2.0
+     ]
     }
    },
+   "props": [
+    {
+     "id": "ob1",
+     "item": "oak_planks",
+     "heldBy": "kai"
+    },
+    {
+     "id": "au1",
+     "item": "gold_block",
+     "heldBy": "owner"
+    }
+   ],
    "acts": {
     "owner": [
      {
@@ -495,7 +849,7 @@
      {
       "kind": "badge",
       "f": "@why",
-      "len": 40,
+      "len": 34,
       "badge": "?"
      },
      {
@@ -503,9 +857,154 @@
       "f": "@fortress",
       "expr": "happy"
      }
+    ],
+    "kai": [
+     {
+      "kind": "place",
+      "f": "@built",
+      "target": [
+       3.5,
+       2.0,
+       -2.0
+      ]
+     }
     ]
    },
    "raw": {
+    "waves": [
+     {
+      "cells": [
+       [
+        1,
+        0,
+        -2,
+        "@built-8"
+       ],
+       [
+        2,
+        0,
+        -2,
+        "@built-6"
+       ],
+       [
+        3,
+        0,
+        -2,
+        "@built-4"
+       ],
+       [
+        4,
+        0,
+        -2,
+        "@built-2"
+       ],
+       [
+        5,
+        0,
+        -2,
+        "@built"
+       ],
+       [
+        1,
+        1,
+        -2,
+        "@built+3"
+       ],
+       [
+        2,
+        1,
+        -2,
+        "@built+6"
+       ],
+       [
+        3,
+        1,
+        -2,
+        "@built+9"
+       ],
+       [
+        4,
+        1,
+        -2,
+        "@built+12"
+       ],
+       [
+        5,
+        1,
+        -2,
+        "@built+15"
+       ],
+       [
+        1,
+        2,
+        -2,
+        "@built+18"
+       ],
+       [
+        3,
+        2,
+        -2,
+        "@built+21"
+       ],
+       [
+        5,
+        2,
+        -2,
+        "@built+24"
+       ],
+       [
+        1,
+        0,
+        -3,
+        "@built-6"
+       ],
+       [
+        1,
+        1,
+        -3,
+        "@built+4"
+       ],
+       [
+        1,
+        2,
+        -3,
+        "@built+12"
+       ],
+       [
+        1,
+        3,
+        -3,
+        "@built+18"
+       ],
+       [
+        5,
+        0,
+        -3,
+        "@built-4"
+       ],
+       [
+        5,
+        1,
+        -3,
+        "@built+6"
+       ],
+       [
+        5,
+        2,
+        -3,
+        "@built+14"
+       ],
+       [
+        5,
+        3,
+        -3,
+        "@built+20"
+       ]
+      ],
+      "from": "air",
+      "to": "smp-builds"
+     }
+    ],
     "tags": [
      "exit:owner@0-10"
     ]
@@ -516,6 +1015,13 @@
      {
       "id": "owner",
       "f": [
+       12,
+       "end"
+      ]
+     },
+     {
+      "id": "f2",
+      "f": [
        14,
        "end"
       ]
@@ -524,17 +1030,26 @@
    }
   },
   "05": {
-   "set": "smp-day",
+   "set": "smp-dusk",
+   "cut": true,
    "cam": {
     "shot": "two_shot",
-    "subject": "two:kai,f3",
-    "size": "wide",
-    "sizeTo": "full",
-    "blend": 0.36,
-    "azimuth": -12,
+    "subject": {
+     "at": [
+      -0.2,
+      1.1,
+      -17.6
+     ],
+     "h": 2.3,
+     "facing": 0,
+     "min_d": 8.8
+    },
+    "azimuth": -10,
     "azimuthTo": 14,
-    "fov": 54,
-    "fovTo": 48,
+    "elevation": 10,
+    "elevationTo": 6,
+    "fov": 56,
+    "fovTo": 52,
     "headroom": 0.24
    },
    "figs": {
@@ -542,84 +1057,223 @@
      "walk": {
       "via": [
        [
-        -3.8,
+        -2.0,
         0.0,
-        4.2
+        -16.8
        ],
        [
-        -2.2,
+        -1.5,
         0.0,
-        3.6
+        -17.8
        ]
       ],
       "start": 0,
       "speed": 0.06
      },
-     "facing": -35,
-     "look": "f3"
-    },
-    "f3": {
-     "at": [
-      -0.2,
-      0.0,
-      3.8
-     ],
-     "facing": 45,
-     "look": "kai"
-    },
-    "bully": {
-     "at": [
-      1.8,
-      0.0,
-      3.2
-     ],
-     "facing": 55,
-     "look": "kai"
+     "facing": 145,
+     "look": [
+      -1.0,
+      0.7,
+      -19.0
+     ]
     },
     "hero": {
      "at": [
-      -4.6,
+      1.6,
       0.0,
-      5.0
+      -17.2
      ],
-     "facing": 15
+     "facing": 75,
+     "look": "kai"
     }
    },
+   "props": [
+    {
+     "id": "d3",
+     "item": "dirt",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "kai": [
      {
-      "kind": "talk",
-      "f": 18,
-      "len": 26
+      "kind": "tap",
+      "f": "@checked",
+      "target": [
+       -1.0,
+       0.8,
+       -18.8
+      ],
+      "len": 20
      },
      {
       "kind": "expr",
       "f": "@trapped",
-      "expr": "angry"
+      "expr": "shock"
+     },
+     {
+      "kind": "doubleTake",
+      "f": "@mud"
      }
     ],
-    "f3": [
+    "hero": [
      {
-      "kind": "expr",
+      "kind": "place",
+      "f": "@trapped",
+      "target": [
+       -0.5,
+       1.2,
+       -18.0
+      ]
+     },
+     {
+      "kind": "place",
       "f": "@mud",
-      "expr": "shock"
+      "target": [
+       -1.5,
+       2.0,
+       -18.0
+      ]
      }
     ]
    },
    "raw": {
+    "chests": [
+     {
+      "at": [
+       -1,
+       0,
+       -19
+      ],
+      "facing": "south",
+      "open": [
+       [
+        4,
+        0
+       ],
+       [
+        16,
+        1
+       ],
+       [
+        66,
+        1
+       ],
+       [
+        80,
+        0
+       ]
+      ]
+     }
+    ],
+    "waves": [
+     {
+      "cells": [
+       [
+        -3,
+        0,
+        -20,
+        "@trapped-6"
+       ],
+       [
+        -3,
+        1,
+        -20,
+        "@trapped-2"
+       ],
+       [
+        0,
+        0,
+        -20,
+        "@trapped+2"
+       ],
+       [
+        0,
+        1,
+        -20,
+        "@trapped+6"
+       ],
+       [
+        -3,
+        0,
+        -19,
+        "@mud-8"
+       ],
+       [
+        -3,
+        1,
+        -19,
+        "@mud-5"
+       ],
+       [
+        0,
+        0,
+        -19,
+        "@mud-2"
+       ],
+       [
+        0,
+        1,
+        -19,
+        "@mud+1"
+       ],
+       [
+        -3,
+        0,
+        -18,
+        "@mud+4"
+       ],
+       [
+        -3,
+        1,
+        -18,
+        "@mud+7"
+       ],
+       [
+        0,
+        0,
+        -18,
+        "@mud+10"
+       ],
+       [
+        0,
+        1,
+        -18,
+        "@mud+13"
+       ],
+       [
+        -2,
+        2,
+        -19,
+        "@box-4"
+       ],
+       [
+        -1,
+        2,
+        -19,
+        "@box"
+       ],
+       [
+        0,
+        2,
+        -19,
+        "@box+4"
+       ]
+      ],
+      "from": "air",
+      "to": "smp-builds"
+     }
+    ],
     "chatHud": {
      "lines": [
       {
-       "f": 14,
+       "f": "@mud",
        "sender": "Kai",
        "senderColor": "#55ff55",
-       "text": "locked me in mud again!!"
+       "text": "locked me in a mud box!!"
       }
      ]
-    },
-    "tags": [
-     "exit:kai@0-10"
-    ]
+    }
    },
    "compose": {
     "open": false,
@@ -627,14 +1281,14 @@
      {
       "id": "kai",
       "f": [
-       14,
+       12,
        "end"
       ]
      },
      {
-      "id": "f3",
+      "id": "hero",
       "f": [
-       14,
+       12,
        "end"
       ]
      }
@@ -643,71 +1297,110 @@
   },
   "06": {
    "set": "smp-day",
+   "cut": true,
    "cam": {
     "shot": "two_shot",
-    "subject": "two:bully,f2",
-    "size": "wide",
-    "sizeTo": "full",
-    "blend": 0.36,
+    "subject": {
+     "at": [
+      0.2,
+      1.2,
+      2.4
+     ],
+     "h": 2.4,
+     "facing": 0,
+     "min_d": 8.6
+    },
     "azimuth": -12,
     "azimuthTo": 12,
     "elevation": 8,
     "elevationTo": 5,
-    "fov": 52,
-    "fovTo": 46,
+    "fov": 56,
+    "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
     "bully": {
-     "at": [
-      1.6,
-      0.0,
-      3.0
-     ],
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        3.2
+       ],
+       [
+        -1.0,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
      "facing": -45,
      "look": [
-      3.0,
-      1.3,
-      2.5
+      0.4,
+      1.4,
+      2.2
      ]
     },
     "f2": {
      "at": [
-      4.2,
+      1.8,
       0.0,
-      3.2
+      2.6
      ],
-     "facing": 55,
+     "facing": 45,
      "look": [
-      3.0,
-      1.3,
-      2.5
+      0.4,
+      1.4,
+      2.2
      ]
-    },
-    "hero": {
-     "at": [
-      -4.6,
-      0.0,
-      5.0
-     ],
-     "facing": 15
     }
    },
+   "props": [
+    {
+     "id": "os1",
+     "item": "oak_sign",
+     "heldBy": "bully"
+    }
+   ],
    "acts": {
     "bully": [
      {
       "kind": "place",
+      "f": 10,
+      "target": [
+       0.4,
+       1.4,
+       2.2
+      ]
+     },
+     {
+      "kind": "point",
       "f": "@oak",
       "target": [
-       3.0,
-       1.2,
-       2.5
-      ]
+       0.4,
+       1.5,
+       2.2
+      ],
+      "len": 26
      },
      {
       "kind": "expr",
       "f": "@sign",
       "expr": "happy"
+     }
+    ],
+    "f2": [
+     {
+      "kind": "expr",
+      "f": "@giant",
+      "expr": "happy"
+     },
+     {
+      "kind": "talk",
+      "f": "@plaza",
+      "len": 24
      }
     ]
    },
@@ -715,30 +1408,31 @@
     "signs": [
      {
       "at": [
-       3.0,
+       0.4,
        0.0,
-       2.5
+       2.2
       ],
-      "facing": 12,
+      "facing": 0,
       "text": "FINN =\nTROLL!",
-      "w": 1.85,
-      "h": 0.9,
-      "post": 1.15,
-      "appear": "@oak",
+      "w": 2.35,
+      "h": 1.1,
+      "post": 1.3,
+      "appear": 10,
+      "planks": "block/oak_planks",
       "lit": [
        [
-        0,
-        0.25
+        10,
+        0.75
        ],
        [
-        40,
-        0.8
+        28,
+        1.0
        ]
       ]
      }
     ],
     "tags": [
-     "exit:bully@0-8"
+     "exit:bully@0-10"
     ]
    },
    "compose": {
@@ -747,19 +1441,19 @@
      {
       "id": "bully",
       "f": [
-       16,
+       12,
        "end"
       ]
      },
      {
       "name": "sign",
       "at": [
-       3.0,
-       1.2,
-       2.5
+       0.4,
+       1.5,
+       2.2
       ],
       "f": [
-       16,
+       14,
        "end"
       ]
      }
@@ -770,65 +1464,85 @@
    "set": "smp-day",
    "cam": {
     "shot": "two_shot",
-    "subject": "two:f2,hero",
-    "size": "wide",
-    "sizeTo": "full",
-    "blend": 0.4,
-    "azimuth": -16,
-    "azimuthTo": 14,
-    "fov": 52,
-    "fovTo": 46,
+    "subject": {
+     "at": [
+      -0.2,
+      1.2,
+      3.8
+     ],
+     "h": 2.3,
+     "facing": 0,
+     "min_d": 9.0
+    },
+    "blend": 0.36,
+    "azimuth": 10,
+    "azimuthTo": -10,
+    "fov": 56,
+    "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
+    "hero": {
+     "at": [
+      -1.5,
+      0.0,
+      4.8
+     ],
+     "facing": -25,
+     "look": "f2"
+    },
     "f2": {
      "walk": {
       "via": [
        [
-        -1.5,
-        0.0,
-        5.0
-       ],
-       [
-        -2.5,
-        0.0,
-        4.8
-       ]
-      ],
-      "start": 4,
-      "speed": 0.06
-     },
-     "facing": 55,
-     "look": "hero"
-    },
-    "bully": {
-     "walk": {
-      "via": [
-       [
-        1.4,
-        0.0,
-        3.6
-       ],
-       [
-        -1.0,
+        2.2,
         0.0,
         4.2
+       ],
+       [
+        1.2,
+        0.0,
+        3.8
        ]
       ],
       "start": 0,
-      "speed": 0.1
+      "speed": 0.08
      },
-     "facing": 70,
+     "facing": 65,
      "look": "hero"
     },
-    "hero": {
+    "kai": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        5.2
+       ],
+       [
+        0.8,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 6,
+      "speed": 0.08
+     },
+     "facing": 65,
+     "look": "hero"
+    },
+    "bully": {
      "at": [
-      -4.6,
+      2.2,
       0.0,
-      5.0
+      3.0
      ],
-     "facing": -75,
-     "look": "f2"
+     "facing": 55,
+     "look": [
+      0.4,
+      1.8,
+      2.2
+     ]
     }
    },
    "acts": {
@@ -837,11 +1551,28 @@
       "kind": "point",
       "f": "@pointing",
       "target": [
-       -4.6,
-       1.2,
-       5.0
+       -1.5,
+       1.3,
+       4.8
       ],
       "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": "@laughing",
+      "expr": "happy"
+     }
+    ],
+    "kai": [
+     {
+      "kind": "point",
+      "f": "@laughing",
+      "target": [
+       -1.5,
+       1.3,
+       4.8
+      ],
+      "len": 24
      },
      {
       "kind": "expr",
@@ -852,8 +1583,8 @@
     "bully": [
      {
       "kind": "talk",
-      "f": "@laughing",
-      "len": 26
+      "f": "@chat",
+      "len": 24
      }
     ],
     "hero": [
@@ -868,24 +1599,20 @@
     "signs": [
      {
       "at": [
-       3.0,
+       0.4,
        0.0,
-       2.5
+       2.2
       ],
-      "facing": 12,
+      "facing": 0,
       "text": "FINN =\nTROLL!",
-      "w": 1.85,
-      "h": 0.9,
-      "post": 1.15,
-      "appear": "@oak",
+      "w": 2.35,
+      "h": 1.1,
+      "post": 1.3,
+      "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.25
-       ],
-       [
-        40,
-        0.8
+        0.95
        ]
       ]
      }
@@ -893,9 +1620,9 @@
     "chatHud": {
      "lines": [
       {
-       "f": 10,
+       "f": 8,
        "sender": "Vex",
-       "text": "troll lol"
+       "text": "troll lol look at Finn"
       },
       {
        "f": 24,
@@ -904,22 +1631,31 @@
        "text": "ban finn"
       }
      ]
-    }
+    },
+    "tags": [
+     "exit:f2@0-12",
+     "exit:hero@0-10"
+    ]
    },
    "compose": {
     "open": false,
     "see": [
      {
-      "id": "f2",
+      "id": "hero",
       "f": [
-       14,
+       12,
        "end"
       ]
      },
      {
-      "id": "hero",
+      "name": "sign",
+      "at": [
+       0.4,
+       2.25,
+       2.2
+      ],
       "f": [
-       14,
+       12,
        "end"
       ]
      }
@@ -934,10 +1670,12 @@
     "size": "wide",
     "sizeTo": "full",
     "blend": 0.34,
-    "azimuth": 14,
-    "azimuthTo": -10,
-    "fov": 48,
-    "fovTo": 44,
+    "azimuth": 34,
+    "azimuthTo": 14,
+    "elevation": 6,
+    "elevationTo": 2,
+    "fov": 50,
+    "fovTo": 46,
     "headroom": 0.24
    },
    "figs": {
@@ -945,40 +1683,32 @@
      "walk": {
       "via": [
        [
-        -4.6,
+        -1.8,
         0.0,
-        5.0
+        3.2
        ],
        [
-        -4.6,
+        -1.8,
         0.0,
-        5.0
+        3.2
        ],
        [
-        -3.2,
+        -3.8,
         0.0,
-        6.2
+        5.8
        ]
       ],
       "start": "@walked",
-      "speed": 0.08
+      "speed": 0.09
      },
-     "facing": 15,
+     "facing": -45,
      "look": "cam"
-    },
-    "f2": {
-     "at": [
-      -2.5,
-      0.0,
-      4.8
-     ],
-     "facing": 55
     },
     "bully": {
      "at": [
-      -1.0,
+      2.2,
       0.0,
-      4.2
+      3.0
      ],
      "facing": 55
     }
@@ -993,7 +1723,7 @@
      {
       "kind": "crouch",
       "f": "@crouched",
-      "len": 32,
+      "len": 34,
       "n": 2
      },
      {
@@ -1007,24 +1737,20 @@
     "signs": [
      {
       "at": [
-       3.0,
+       0.4,
        0.0,
-       2.5
+       2.2
       ],
-      "facing": 12,
+      "facing": 0,
       "text": "FINN =\nTROLL!",
-      "w": 1.85,
-      "h": 0.9,
-      "post": 1.15,
-      "appear": "@oak",
+      "w": 2.35,
+      "h": 1.1,
+      "post": 1.3,
+      "planks": "block/oak_planks",
       "lit": [
        [
         0,
-        0.25
-       ],
-       [
-        40,
-        0.8
+        0.95
        ]
       ]
      }
@@ -1036,7 +1762,7 @@
      {
       "id": "hero",
       "f": [
-       14,
+       12,
        "end"
       ]
      }
@@ -1047,26 +1773,33 @@
    "set": "irl-room",
    "cut": true,
    "cam": {
-    "shot": "two_shot",
-    "subject": "hero",
-    "size": "wide",
-    "sizeTo": "full",
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -0.3,
+      1.1,
+      -2.5
+     ],
+     "h": 2.0,
+     "facing": 40,
+     "min_d": 4.2
+    },
     "azimuth": 16,
-    "azimuthTo": -12,
-    "elevation": 6,
+    "azimuthTo": -8,
+    "elevation": 8,
     "elevationTo": 4,
-    "fov": 50,
-    "fovTo": 46,
+    "fov": 48,
+    "fovTo": 44,
     "headroom": 0.24
    },
    "figs": {
     "hero": {
      "at": [
-      -1.2,
+      -0.4,
       0.0,
-      -2.6
+      -2.4
      ],
-     "facing": 20,
+     "facing": -145,
      "look": "cam"
     }
    },
@@ -1085,7 +1818,20 @@
     ]
    },
    "raw": {
-    "shader": "server-shaders-night"
+    "shader": "server-shaders-night",
+    "computers": [
+     {
+      "at": [
+       0.45,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "brokenKeys": true,
+      "screen": "mc",
+      "click": []
+     }
+    ]
    },
    "compose": {
     "see": [
@@ -1098,38 +1844,38 @@
   "10": {
    "set": "irl-room",
    "cam": {
-    "shot": "pull_back",
+    "shot": "two_shot",
     "subject": {
      "at": [
-      -0.2,
-      1.1,
+      0.0,
+      1.15,
       -3.0
      ],
-     "h": 2.2,
-     "facing": 0,
-     "min_d": 7.0
+     "h": 2.0,
+     "facing": 36,
+     "min_d": 5.2
     },
-    "blend": 0.42,
-    "azimuth": 6,
-    "azimuthTo": -6,
-    "elevation": 10,
-    "elevationTo": 6,
-    "fov": 56,
-    "fovTo": 56,
+    "blend": 0.4,
+    "azimuth": 12,
+    "azimuthTo": 22,
+    "elevation": 16,
+    "elevationTo": 12,
+    "fov": 54,
+    "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
     "hero": {
      "at": [
-      -0.9,
+      -0.65,
       0.0,
-      -2.6
+      -2.5
      ],
-     "facing": 20,
+     "facing": -135,
      "look": [
-      0.8,
-      1.2,
-      -3.5
+      0.45,
+      1.35,
+      -3.55
      ]
     }
    },
@@ -1143,7 +1889,20 @@
     ]
    },
    "raw": {
-    "shader": "server-shaders-night"
+    "shader": "server-shaders-night",
+    "computers": [
+     {
+      "at": [
+       0.45,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "brokenKeys": true,
+      "screen": "mc",
+      "click": []
+     }
+    ]
    },
    "compose": {
     "open": false,
@@ -1156,11 +1915,11 @@
       ]
      },
      {
-      "name": "monitor",
+      "name": "pc",
       "at": [
-       1.4,
-       1.4,
-       -2.9
+       0.55,
+       1.35,
+       -3.4
       ],
       "f": [
        12,
@@ -1176,35 +1935,35 @@
     "shot": "two_shot",
     "subject": {
      "at": [
-      -0.2,
+      -0.05,
       1.1,
-      -3.0
+      -2.95
      ],
-     "h": 2.2,
-     "facing": 0,
-     "min_d": 6.8
+     "h": 1.9,
+     "facing": 32,
+     "min_d": 4.8
     },
     "blend": 0.36,
-    "azimuth": 2,
-    "azimuthTo": 12,
-    "elevation": 8,
-    "elevationTo": 6,
-    "fov": 56,
-    "fovTo": 52,
+    "azimuth": 16,
+    "azimuthTo": 26,
+    "elevation": 20,
+    "elevationTo": 14,
+    "fov": 54,
+    "fovTo": 48,
     "headroom": 0.24
    },
    "figs": {
     "hero": {
      "at": [
-      -1.2,
+      -0.65,
       0.0,
       -2.5
      ],
-     "facing": -125,
+     "facing": -135,
      "look": [
-      0.8,
-      1.0,
-      -3.5
+      0.35,
+      1.05,
+      -3.26
      ]
     }
    },
@@ -1214,11 +1973,11 @@
       "kind": "tap",
       "f": "@keys",
       "target": [
-       0.5,
-       1.0,
-       -3.6
+       0.32,
+       1.05,
+       -3.26
       ],
-      "len": 26
+      "len": 28
      },
      {
       "kind": "shrug",
@@ -1229,13 +1988,26 @@
    },
    "raw": {
     "shader": "server-shaders-night",
+    "computers": [
+     {
+      "at": [
+       0.45,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "brokenKeys": true,
+      "screen": "mc",
+      "click": []
+     }
+    ],
     "chatHud": {
      "lines": [
       {
-       "f": 18,
+       "f": 16,
        "text": "    _   _   ?",
        "color": "#ff6666",
-       "typeLen": 28
+       "typeLen": 26
       }
      ]
     }
@@ -1253,9 +2025,9 @@
      {
       "name": "keyboard",
       "at": [
-       0.5,
-       1.2,
-       -2.9
+       0.32,
+       1.06,
+       -3.22
       ],
       "f": [
        12,
@@ -1269,14 +2041,21 @@
    "set": "irl-room",
    "cam": {
     "shot": "two_shot",
-    "subject": "two:hero,mom",
-    "size": "wide",
-    "sizeTo": "full",
+    "subject": {
+     "at": [
+      0.35,
+      1.15,
+      -2.5
+     ],
+     "h": 2.1,
+     "facing": 24,
+     "min_d": 5.8
+    },
     "blend": 0.38,
-    "azimuth": -12,
-    "azimuthTo": 12,
-    "elevation": 8,
-    "elevationTo": 6,
+    "azimuth": 14,
+    "azimuthTo": -6,
+    "elevation": 14,
+    "elevationTo": 10,
     "fov": 56,
     "fovTo": 50,
     "headroom": 0.24
@@ -1284,31 +2063,35 @@
    "figs": {
     "hero": {
      "at": [
-      -0.8,
+      -0.55,
       0.0,
-      -2.6
+      -2.45
      ],
-     "facing": 35,
-     "look": "mom"
+     "facing": -125,
+     "look": [
+      0.8,
+      1.05,
+      -3.25
+     ]
     },
     "mom": {
      "walk": {
       "via": [
        [
-        3.0,
+        2.4,
         0.0,
         -1.6
        ],
        [
-        1.6,
+        1.4,
         0.0,
-        -2.0
+        -2.1
        ]
       ],
       "start": 0,
       "speed": 0.08
      },
-     "facing": -45,
+     "facing": 65,
      "look": "hero"
     }
    },
@@ -1327,6 +2110,16 @@
     ],
     "hero": [
      {
+      "kind": "tap",
+      "f": "@click",
+      "target": [
+       0.8,
+       1.05,
+       -3.25
+      ],
+      "len": 24
+     },
+     {
       "kind": "expr",
       "f": "@click",
       "expr": "sad"
@@ -1335,7 +2128,54 @@
    },
    "raw": {
     "shader": "server-shaders-night",
+    "computers": [
+     {
+      "at": [
+       0.45,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "brokenKeys": true,
+      "screen": "mc",
+      "click": [
+       [
+        4,
+        0
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        15,
+        0
+       ],
+       [
+        "@mouse-3",
+        0
+       ],
+       [
+        "@mouse",
+        1
+       ],
+       [
+        "@mouse+5",
+        0
+       ],
+       [
+        "@mouse+11",
+        1
+       ],
+       [
+        "@mouse+16",
+        0
+       ]
+      ]
+     }
+    ],
     "tags": [
+     "exit:mom@0-8",
      "exit:hero@0-8"
     ]
    },
@@ -1352,7 +2192,7 @@
      {
       "id": "mom",
       "f": [
-       12,
+       14,
        "end"
       ]
      }
@@ -1366,16 +2206,16 @@
     "shot": "two_shot",
     "subject": {
      "at": [
-      -1.0,
+      -0.3,
       1.1,
-      -16.0
+      -17.2
      ],
      "h": 2.4,
      "facing": 0,
-     "min_d": 7.4
+     "min_d": 8.6
     },
-    "azimuth": -10,
-    "azimuthTo": 10,
+    "azimuth": -12,
+    "azimuthTo": 12,
     "elevation": 10,
     "elevationTo": 6,
     "fov": 56,
@@ -1385,11 +2225,11 @@
    "figs": {
     "kai": {
      "at": [
-      -2.4,
+      -2.2,
       0.0,
-      -16.5
+      -17.6
      ],
-     "facing": 20,
+     "facing": 135,
      "look": [
       -1.0,
       0.8,
@@ -1400,52 +2240,81 @@
      "walk": {
       "via": [
        [
-        0.8,
+        1.6,
         0.0,
-        -15.6
+        -16.4
        ],
        [
-        0.6,
+        0.9,
         0.0,
-        -16.0
+        -16.8
        ]
       ],
       "start": 0,
-      "speed": 0.05
+      "speed": 0.06
      },
-     "facing": 85,
+     "facing": 95,
      "look": "kai"
     },
     "sk2": {
      "walk": {
       "via": [
        [
-        2.2,
+        3.2,
         0.0,
-        -14.8
+        -17.6
        ],
        [
-        1.8,
+        2.4,
         0.0,
-        -15.2
+        -17.8
        ]
       ],
       "start": 4,
-      "speed": 0.05
+      "speed": 0.06
      },
-     "facing": 85,
+     "facing": 95,
      "look": "kai"
     },
-    "hero": {
-     "at": [
-      -4.2,
-      0.0,
-      -16.2
-     ],
-     "facing": -65
+    "zb1": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        -15.8
+       ],
+       [
+        2.4,
+        0.0,
+        -16.0
+       ]
+      ],
+      "start": 8,
+      "speed": 0.06
+     },
+     "facing": 95,
+     "look": "kai"
     }
    },
    "acts": {
+    "kai": [
+     {
+      "kind": "tap",
+      "f": 10,
+      "target": [
+       -1.0,
+       0.8,
+       -18.8
+      ],
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": "@behind",
+      "expr": "shock"
+     }
+    ],
     "sk1": [
      {
       "kind": "expr",
@@ -1453,15 +2322,20 @@
       "expr": "angry"
      }
     ],
-    "kai": [
+    "zb1": [
      {
-      "kind": "expr",
-      "f": "@behind",
-      "expr": "shock"
+      "kind": "bump",
+      "f": "@sunset",
+      "target": [
+       -2.0,
+       1.2,
+       -17.2
+      ]
      }
     ]
    },
    "raw": {
+    "shader": "server-shaders-night",
     "chests": [
      {
       "at": [
@@ -1469,17 +2343,47 @@
        0,
        -19
       ],
-      "facing": "south"
+      "facing": "south",
+      "open": [
+       [
+        4,
+        0
+       ],
+       [
+        16,
+        1
+       ],
+       [
+        66,
+        1
+       ],
+       [
+        80,
+        0
+       ]
+      ]
      }
+    ],
+    "tags": [
+     "exit:zb1@0-12"
     ]
    },
    "compose": {
+    "open": false,
     "see": [
      {
-      "id": "kai"
+      "id": "kai",
+      "f": [
+       12,
+       "end"
+      ]
      },
      {
-      "id": "sk1"
+      "id": "sk1",
+      "f": [
+       12,
+       "end"
+      ]
      }
     ]
    }
@@ -1490,81 +2394,105 @@
     "shot": "two_shot",
     "subject": {
      "at": [
-      -1.4,
+      -0.3,
       1.1,
-      -16.0
+      -17.0
      ],
      "h": 2.4,
      "facing": 0,
-     "min_d": 7.2
+     "min_d": 8.8
     },
     "blend": 0.36,
-    "azimuth": -10,
-    "azimuthTo": 10,
+    "azimuth": 10,
+    "azimuthTo": -12,
     "fov": 56,
     "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
+    "kai": {
+     "at": [
+      -2.2,
+      0.0,
+      -17.6
+     ],
+     "facing": -75,
+     "look": "hero"
+    },
     "hero": {
      "walk": {
       "via": [
        [
-        -4.2,
+        -3.6,
         0.0,
-        -16.2
+        -15.4
        ],
        [
-        -1.9,
+        -1.3,
         0.0,
-        -16.8
+        -16.4
        ]
       ],
       "start": 0,
-      "speed": 0.12
+      "speed": 0.14
      },
-     "facing": -65,
+     "facing": -75,
      "look": [
-      -1.0,
-      1.0,
-      -16.0
-     ]
-    },
-    "kai": {
-     "at": [
-      -2.8,
       0.0,
-      -15.8
-     ],
-     "facing": 25,
-     "look": "hero"
+      1.2,
+      -17.5
+     ]
     },
     "sk1": {
      "at": [
-      0.6,
+      1.3,
       0.0,
-      -16.0
+      -17.0
      ],
-     "facing": 85
+     "facing": 95
     },
     "sk2": {
      "at": [
-      1.8,
+      2.4,
       0.0,
-      -15.2
+      -17.8
      ],
-     "facing": 85
+     "facing": 95
+    },
+    "zb1": {
+     "at": [
+      1.6,
+      0.0,
+      -15.8
+     ],
+     "facing": 95
     }
    },
+   "props": [
+    {
+     "id": "d4",
+     "item": "dirt",
+     "heldBy": "hero"
+    }
+   ],
    "acts": {
     "hero": [
      {
       "kind": "place",
       "f": "@threw",
       "target": [
-       -1.0,
-       1.0,
-       -15.8
+       0.0,
+       1.2,
+       -17.5
+      ]
+     },
+     {
+      "kind": "place",
+      "f": "@walls",
+      "target": [
+       0.0,
+       1.6,
+       -16.5
       ]
      },
      {
@@ -1572,9 +2500,21 @@
       "f": "@friends",
       "expr": "worried"
      }
+    ],
+    "zb1": [
+     {
+      "kind": "bump",
+      "f": "@walls",
+      "target": [
+       0.4,
+       1.2,
+       -16.5
+      ]
+     }
     ]
    },
    "raw": {
+    "shader": "server-shaders-night",
     "chests": [
      {
       "at": [
@@ -1589,31 +2529,60 @@
      {
       "cells": [
        [
-        -1,
-        1,
-        -17,
+        0,
+        0,
+        -19,
+        14
+       ],
+       [
+        0,
+        0,
+        -18,
         18
        ],
        [
-        -1,
-        1,
-        -16,
-        24
+        0,
+        0,
+        -17,
+        22
        ],
        [
-        -1,
+        0,
+        0,
+        -16,
+        26
+       ],
+       [
+        0,
         1,
-        -15,
+        -19,
         30
+       ],
+       [
+        0,
+        1,
+        -18,
+        34
+       ],
+       [
+        0,
+        1,
+        -17,
+        38
+       ],
+       [
+        0,
+        1,
+        -16,
+        42
        ]
       ],
       "from": "air",
-      "to": "base"
+      "to": "smp-builds"
      }
     ],
     "tags": [
-     "exit:hero@0-10",
-     "exit:sk2@0-25"
+     "exit:hero@0-18"
     ]
    },
    "compose": {
@@ -1622,7 +2591,7 @@
      {
       "id": "hero",
       "f": [
-       16,
+       18,
        "end"
       ]
      },
@@ -1643,65 +2612,65 @@
     "shot": "two_shot",
     "subject": {
      "at": [
-      10.0,
-      1.1,
-      6.8
+      11.6,
+      1.2,
+      6.6
      ],
-     "h": 2.2,
-     "facing": 65,
-     "min_d": 6.4
+     "h": 2.3,
+     "facing": 0,
+     "min_d": 8.4
     },
     "azimuth": -12,
-    "azimuthTo": 12,
+    "azimuthTo": 6,
     "elevation": 8,
     "elevationTo": 5,
-    "fov": 54,
-    "fovTo": 48,
+    "fov": 56,
+    "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
-    "bully": {
+    "griefer": {
      "walk": {
       "via": [
        [
-        8.6,
+        9.6,
         0.0,
-        8.2
+        6.6
        ],
        [
-        11.2,
+        11.0,
         0.0,
-        7.4
+        6.6
        ]
       ],
       "start": 0,
-      "speed": 0.12
+      "speed": 0.08
      },
-     "facing": -105,
+     "facing": -45,
      "look": [
       14.0,
       1.4,
       6.5
      ]
     },
-    "griefer": {
+    "bully": {
      "walk": {
       "via": [
        [
-        8.2,
+        11.8,
         0.0,
-        6.2
+        6.6
        ],
        [
-        11.0,
+        12.8,
         0.0,
-        5.6
+        6.6
        ]
       ],
       "start": 0,
-      "speed": 0.12
+      "speed": 0.08
      },
-     "facing": -105,
+     "facing": -45,
      "look": [
       14.0,
       1.4,
@@ -1727,27 +2696,48 @@
       "kind": "swing",
       "f": "@steel",
       "target": [
-       13.5,
-       1.0,
-       6.0
+       14.0,
+       1.2,
+       5.8
       ]
      }
     ]
    },
    "props": [
     {
-     "id": "flint",
+     "id": "flint1",
      "item": "flint_and_steel",
      "heldBy": "griefer"
+    },
+    {
+     "id": "flint2",
+     "item": "flint_and_steel",
+     "heldBy": "bully"
     }
    ],
+   "raw": {
+    "shader": "server-shaders-night",
+    "tags": [
+     "exit:griefer@0-14",
+     "exit:bully@0-14"
+    ]
+   },
    "compose": {
+    "open": false,
     "see": [
      {
-      "id": "bully"
+      "id": "bully",
+      "f": [
+       12,
+       "end"
+      ]
      },
      {
-      "id": "griefer"
+      "id": "griefer",
+      "f": [
+       12,
+       "end"
+      ]
      }
     ]
    }
@@ -1759,52 +2749,44 @@
     "shot": "wide",
     "subject": {
      "at": [
-      11.5,
-      1.1,
-      6.8
+      13.8,
+      0.0,
+      6.2
      ],
-     "h": 2.2,
-     "facing": 65,
-     "min_d": 5.6
+     "h": 2.3,
+     "facing": 0,
+     "min_d": 10.6
     },
-    "azimuth": -18,
-    "azimuthTo": 16,
+    "azimuth": -10,
+    "azimuthTo": -2,
     "elevation": 10,
     "elevationTo": 6,
-    "fov": 52,
-    "fovTo": 46,
+    "fov": 56,
+    "fovTo": 52,
     "headroom": 0.24
    },
    "figs": {
     "bully": {
      "at": [
-      11.2,
+      12.2,
       0.0,
       7.6
      ],
-     "facing": 60,
+     "facing": 25,
      "look": "cam"
     },
     "griefer": {
      "at": [
-      11.6,
+      13.2,
       0.0,
-      5.4
+      5.6
      ],
-     "facing": -90,
+     "facing": -35,
      "look": [
-      14.0,
-      1.2,
-      5.4
+      15.5,
+      2.0,
+      6.0
      ]
-    },
-    "hero": {
-     "at": [
-      7.5,
-      0.0,
-      6.2
-     ],
-     "facing": -90
     }
    },
    "acts": {
@@ -1835,6 +2817,46 @@
    },
    "raw": {
     "shader": "server-shaders-night",
+    "fires": [
+     {
+      "cells": [
+       [
+        15,
+        3,
+        5,
+        0
+       ],
+       [
+        17,
+        3,
+        6,
+        4
+       ],
+       [
+        19,
+        3,
+        5,
+        8
+       ],
+       [
+        16,
+        2,
+        7,
+        12
+       ],
+       [
+        18,
+        2,
+        8,
+        16
+       ]
+      ],
+      "f0": 0,
+      "f1": 16,
+      "smoke": true,
+      "light": 1.2
+     }
+    ],
     "chatHud": {
      "lines": [
       {
@@ -1866,14 +2888,23 @@
    "set": "smp-after",
    "cam": {
     "shot": "medium",
-    "subject": "hero",
-    "size": "wide",
-    "sizeTo": "full",
-    "blend": 0.36,
-    "azimuth": 14,
-    "azimuthTo": -12,
-    "fov": 50,
-    "fovTo": 46,
+    "subject": {
+     "at": [
+      13.2,
+      0.0,
+      6.2
+     ],
+     "h": 2.2,
+     "facing": 0,
+     "min_d": 10.6
+    },
+    "blend": 0.32,
+    "azimuth": -12,
+    "azimuthTo": -2,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 56,
+    "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
@@ -1881,12 +2912,12 @@
      "walk": {
       "via": [
        [
-        9.2,
+        10.8,
         0.0,
-        6.2
+        6.4
        ],
        [
-        11.0,
+        11.8,
         0.0,
         6.4
        ]
@@ -1894,39 +2925,43 @@
       "start": 0,
       "speed": 0.08
      },
-     "facing": 45,
-     "look": "cam"
+     "facing": -75,
+     "look": [
+      16.5,
+      2.4,
+      6.0
+     ]
     },
     "bully": {
      "walk": {
       "via": [
        [
-        11.2,
+        11.4,
         0.0,
         7.6
        ],
        [
-        10.0,
+        9.6,
         0.0,
-        12.2
+        12.6
        ]
       ],
       "start": 0,
-      "speed": 0.18
+      "speed": 0.2
      }
     },
     "griefer": {
      "walk": {
       "via": [
        [
-        11.6,
+        12.4,
         0.0,
-        5.4
+        5.6
        ],
        [
         8.8,
         0.0,
-        11.8
+        12.0
        ]
       ],
       "start": 0,
@@ -1944,7 +2979,7 @@
      {
       "kind": "crouch",
       "f": "@crouched",
-      "len": 28,
+      "len": 30,
       "n": 1
      },
      {
@@ -1955,6 +2990,46 @@
    },
    "raw": {
     "shader": "server-shaders-night",
+    "fires": [
+     {
+      "cells": [
+       [
+        15,
+        3,
+        5,
+        0
+       ],
+       [
+        17,
+        3,
+        6,
+        4
+       ],
+       [
+        19,
+        3,
+        5,
+        8
+       ],
+       [
+        16,
+        2,
+        7,
+        12
+       ],
+       [
+        18,
+        2,
+        8,
+        16
+       ]
+      ],
+      "f0": 0,
+      "f1": 16,
+      "smoke": true,
+      "light": 1.2
+     }
+    ],
     "chatHud": {
      "lines": [
       {
@@ -1965,7 +3040,7 @@
      ]
     },
     "tags": [
-     "exit:hero@0-10"
+     "exit:hero@0-18"
     ]
    },
    "compose": {
@@ -1974,7 +3049,7 @@
      {
       "id": "hero",
       "f": [
-       12,
+       18,
        "@logged-2"
       ]
      }
@@ -1987,26 +3062,75 @@
     "shot": "pull_back",
     "subject": {
      "at": [
-      15.5,
-      1.3,
-      6.5
+      17.0,
+      2.2,
+      7.0
      ],
-     "h": 2.4,
-     "facing": 65,
-     "min_d": 5.4
+     "h": 2.8,
+     "facing": 25,
+     "min_d": 8.6
     },
     "blend": 0.42,
-    "azimuth": -12,
-    "azimuthTo": 18,
-    "elevation": 10,
-    "elevationTo": 14,
-    "fov": 48,
-    "fovTo": 54,
+    "azimuth": -10,
+    "azimuthTo": 14,
+    "elevation": 12,
+    "elevationTo": 16,
+    "fov": 54,
+    "fovTo": 56,
     "headroom": 0.24
    },
    "figs": {},
    "raw": {
-    "shader": "server-shaders-night",
+    "fires": [
+     {
+      "cells": [
+       [
+        15,
+        3,
+        5,
+        0
+       ],
+       [
+        17,
+        3,
+        6,
+        4
+       ],
+       [
+        19,
+        3,
+        5,
+        8
+       ],
+       [
+        16,
+        2,
+        7,
+        12
+       ],
+       [
+        18,
+        2,
+        8,
+        16
+       ]
+      ],
+      "f0": 0,
+      "f1": 16,
+      "smoke": true,
+      "light": 1.2
+     }
+    ],
+    "cycle": [
+     [
+      0,
+      0.0
+     ],
+     [
+      72,
+      2.6
+     ]
+    ],
     "chatHud": {
      "lines": [
       {
@@ -2023,9 +3147,9 @@
      {
       "name": "cabin",
       "at": [
-       15.5,
-       1.0,
-       6.5
+       17.5,
+       4.2,
+       7.5
       ],
       "f": [
        12,
@@ -2042,20 +3166,20 @@
     "shot": "two_shot",
     "subject": {
      "at": [
-      -18.2,
+      -18.4,
       1.1,
-      -15.4
+      -15.2
      ],
      "h": 2.4,
      "facing": 0,
-     "min_d": 5.8
+     "min_d": 7.6
     },
-    "azimuth": 24,
-    "azimuthTo": 12,
+    "azimuth": 16,
+    "azimuthTo": -6,
     "elevation": 10,
     "elevationTo": 6,
-    "fov": 54,
-    "fovTo": 48,
+    "fov": 56,
+    "fovTo": 50,
     "headroom": 0.24
    },
    "figs": {
@@ -2063,9 +3187,9 @@
      "walk": {
       "via": [
        [
-        -17.2,
+        -16.8,
         0.0,
-        -13.0
+        -13.6
        ],
        [
         -18.0,
@@ -2076,11 +3200,11 @@
       "start": 0,
       "speed": 0.07
      },
-     "facing": 135,
+     "facing": 45,
      "look": [
-      -21.8,
+      -21.5,
       1.2,
-      -21.0
+      -20.5
      ]
     },
     "sk1": {
@@ -2121,7 +3245,6 @@
     ]
    },
    "raw": {
-    "shader": "server-shaders-night",
     "chests": [
      {
       "at": [
@@ -2129,14 +3252,52 @@
        0,
        -15
       ],
-      "facing": "south"
+      "facing": "south",
+      "open": [
+       [
+        4,
+        0
+       ],
+       [
+        18,
+        1
+       ],
+       [
+        72,
+        1
+       ],
+       [
+        86,
+        0
+       ]
+      ]
      }
+    ],
+    "tags": [
+     "exit:owner@0-10"
     ]
    },
    "compose": {
+    "open": false,
     "see": [
      {
-      "id": "owner"
+      "id": "owner",
+      "f": [
+       12,
+       "end"
+      ]
+     },
+     {
+      "name": "chest",
+      "at": [
+       -19.5,
+       0.6,
+       -14.5
+      ],
+      "f": [
+       12,
+       "end"
+      ]
      }
     ]
    }
@@ -2147,9 +3308,9 @@
     "shot": "two_shot",
     "subject": {
      "at": [
-      -21.8,
+      -21.6,
       1.1,
-      -21.0
+      -20.5
      ],
      "h": 2.4,
      "facing": 0,
@@ -2167,11 +3328,11 @@
    "figs": {
     "owner": {
      "at": [
-      -17.4,
+      -18.0,
       0.0,
       -14.8
      ],
-     "facing": 15,
+     "facing": 45,
      "look": "sk2"
     },
     "sk1": {
@@ -2228,7 +3389,6 @@
     ]
    },
    "raw": {
-    "shader": "server-shaders-night",
     "chests": [
      {
       "at": [
@@ -3026,7 +4186,7 @@
     "signs": [
      {
       "at": [
-       -0.2,
+       1.55,
        0.0,
        27.6
       ],
@@ -3034,14 +4194,14 @@
       "text": "FINN'S\nSAFE FORT",
       "w": 1.9,
       "h": 0.9,
-      "post": 1.85,
+      "post": 1.8,
       "lit": [
        [
         0,
-        0.45
+        0.7
        ],
        [
-        35,
+        25,
         1.0
        ]
       ]
@@ -3220,7 +4380,7 @@
     "signs": [
      {
       "at": [
-       -0.2,
+       1.55,
        0.0,
        27.6
       ],
@@ -3228,14 +4388,14 @@
       "text": "FINN'S\nSAFE FORT",
       "w": 1.9,
       "h": 0.9,
-      "post": 1.85,
+      "post": 1.8,
       "lit": [
        [
         0,
-        0.45
+        0.7
        ],
        [
-        35,
+        25,
         1.0
        ]
       ]

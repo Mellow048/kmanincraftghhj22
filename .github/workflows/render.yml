@@ -16,6 +16,11 @@ on:
         type: choice
         default: "1"
         options: ["1", "0.75", "0.5", "0.25"]
+      frames:
+        description: "Optional patch range(s) e.g. 0-1694 or 0-1694,2102-2317 (renders ONLY edited scenes; glue with scripts/patch_glue.py)"
+        required: false
+        type: string
+        default: ""
       commit_to:
         description: "Optional renders/<name>.mp4 to commit to this non-main branch"
         required: false
@@ -89,7 +94,13 @@ jobs:
         env:
           COMPOSITION: ${{ inputs.composition }}
           SCALE: ${{ inputs.scale }}
-        run: node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE"
+          FRAMES: ${{ inputs.frames }}
+        run: |
+          if [ -n "$FRAMES" ]; then
+            node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE" --frames "$FRAMES"
+          else
+            node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE"
+          fi
 
   render:
     name: Frames ${{ matrix.from }}-${{ matrix.to }}
@@ -178,29 +189,63 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
           CHUNKS: ${{ needs.plan.outputs.chunks }}
           FRAMES: ${{ needs.plan.outputs.frames }}
+          PATCH_RANGES: ${{ inputs.frames }}
+          MATRIX_JSON: ${{ needs.plan.outputs.matrix }}
         run: |
           mkdir -p out
           found=$(ls chunks/chunk-*.mov | wc -l)
           if [ "$found" -ne "$CHUNKS" ]; then
             echo "Expected $CHUNKS chunks, found $found" >&2; exit 1
           fi
-          for file in $(ls chunks/chunk-*.mov | sort); do
-            echo "file '$PWD/$file'"
-          done > chunks/list.txt
-          npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
-            -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$COMPOSITION.mp4"
-          joined=$(npx remotion ffprobe -v error -select_streams v:0 -count_packets \
-            -show_entries stream=nb_read_packets -of csv=p=0 "out/$COMPOSITION.mp4" | tr -dc '0-9')
-          if [ "$joined" -ne "$FRAMES" ]; then
-            echo "The joined film has $joined frames, the composition has $FRAMES" >&2; exit 1
+          if [ -z "$PATCH_RANGES" ]; then
+            for file in $(ls chunks/chunk-*.mov | sort); do
+              echo "file '$PWD/$file'"
+            done > chunks/list.txt
+            npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
+              -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$COMPOSITION.mp4"
+            joined=$(npx remotion ffprobe -v error -select_streams v:0 -count_packets \
+              -show_entries stream=nb_read_packets -of csv=p=0 "out/$COMPOSITION.mp4" | tr -dc '0-9')
+            if [ "$joined" -ne "$FRAMES" ]; then
+              echo "The joined film has $joined frames, the composition has $FRAMES" >&2; exit 1
+            fi
+            ls -la "out/$COMPOSITION.mp4"
+          else
+            python3 - << 'PYEOF'
+          import json, os, subprocess
+          comp = os.environ["COMPOSITION"]
+          inc = json.loads(os.environ["MATRIX_JSON"])["include"]
+          by_rng = {}
+          for item in inc:
+              by_rng.setdefault(item["range"], []).append(item["index"])
+          for rng, idxs in by_rng.items():
+              lst = f"chunks/list_{rng}.txt"
+              with open(lst, "w") as f:
+                  for i in sorted(idxs):
+                      f.write(f"file '{os.path.abspath(f'chunks/chunk-{i}.mov')}'\n")
+              out_p = f"out/{comp}_patch_{rng}.mp4"
+              subprocess.run([
+                  "npx", "remotion", "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                  "-f", "concat", "-safe", "0", "-i", lst,
+                  "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out_p,
+              ], check=True)
+              print("Built patch clip:", out_p)
+          PYEOF
           fi
-          ls -la "out/$COMPOSITION.mp4"
 
       - uses: actions/upload-artifact@v4
+        if: ${{ inputs.frames == '' }}
         with:
           name: "${{ inputs.composition }}-mp4"
           path: "out/${{ inputs.composition }}.mp4"
           retention-days: 30
+          compression-level: 0
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.frames != '' }}
+        with:
+          name: "${{ inputs.composition }}-patch"
+          path: "out/*_patch_*.mp4"
+          retention-days: 14
           compression-level: 0
 
       - name: Commit copy to branch
@@ -235,6 +280,7 @@ jobs:
           git diff --cached --quiet || (git commit --quiet -m "Deliver ${COMPOSITION} render (${SIZE})" && git push origin "HEAD:refs/heads/${REF_NAME}")
 
       - name: Publish release asset
+        if: ${{ inputs.frames == '' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "render-${{ github.run_number }}"

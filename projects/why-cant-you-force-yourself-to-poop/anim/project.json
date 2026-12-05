@@ -1,0 +1,33 @@
+{
+  "slug": "why-cant-you-force-yourself-to-poop",
+  "topic": "explainer",
+  "stage": "public/mc-preview/why-cant-you-force-yourself-to-poop",
+  "voice": "audio/vo.wav",
+  "comp": "WhyCantYouForceYourselfToPoop",
+  "comp60": "WhyCantYouForceYourselfToPoop-60",
+  "sections": {
+    "1": [
+      "01",
+      "14"
+    ]
+  },
+  "skins": {
+    "lead": "wide/felint",
+    "colead": "wide/sterling"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 7,
+    "shader": "explainer-clean",
+    "cameraStyle": "explainer",
+    "captions": {
+      "style": "clean-sans",
+      "y": 0.59,
+      "size": 1.0,
+      "letterCase": "keep",
+      "motion": "on-beat"
+    }
+  }
+}

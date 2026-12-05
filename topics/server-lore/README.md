@@ -16,8 +16,12 @@ npm run new -- "The Player Who…" --topic server-lore
    - **`chatHud`** in `autokey.json` / `direction.json` — bottom-left translucent Minecraft chat messages synced to narration lines (`Sunny joined the game`, `<Kai> STOP TROLLING`, live typing `Amigos_` / `[Finn left the game]`).
    - **`badge` act (`"!"` / `"?"` / `"heart"` / `"broken"`):** Trigger red `[!]` alert above `server_owner`'s crown when discovering the clue, and `heart` during reunion!
    - **`crouch` act:** Repeating Shift-sneak bobbing when greeting, apologizing, or uniting together.
-   - **Real Minecraft sets & mobs (`sets/*.voxel.json`):** Use distinct zones per beat (never reuse identical spots across scenes or disable/re-enable visible actors mid-shot), `iron_golem`, `skeleton`, oak `texts` signs, glowing lanterns, redstone lamps, and cozy IRL desk/bedroom voxel sets.
+   - **Real Minecraft sets & mobs (`sets/*.voxel.json`):** Use distinct zones per beat (never reuse identical spots across scenes or disable/re-enable visible actors mid-shot), `skeleton`, `zombie`, `creeper`, `villager`, animated `chests` (`open` lid keyframes), `fires` (`smoke: true`), custom `computers` IRL desk setup, oak `texts` signs, glowing lanterns, redstone lamps, and cozy dark IRL bedroom voxel sets.
 3. **Dual-Track Up Audio ([`SOUND.md`](SOUND.md)):**
    - Crossfade smoothly between [`assets/music/up_happy.m4a`](../../assets/music/up_happy.m4a) (`trackFrom: 2.5`, past silent intro) and [`assets/music/up_sad.m4a`](../../assets/music/up_sad.m4a) for IRL secret & heartbreak beats (`gain: -14`), with a clean `1.0–1.5s` `"mood": "none"` pause right as `server_owner` pops `[!]`.
-4. **Plain 9-Year-Old Storytelling ([`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md)):**
+4. **Plain 9-Year-Old Storytelling & Patch-Render Discipline ([`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md)):**
    - Read [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md), [`SCRIPT.md`](SCRIPT.md), [`SHOTS.md`](SHOTS.md), and [`SOUND.md`](SOUND.md) before authoring — short `So / But / And / Because` sentences (~230–280 words), zero wise-old-man prose, and story-tied `"So subscribe if you'd..., too."` ending.
+
+> [!CAUTION]
+> **Narration-Visual Alignment & Incremental Patch-and-Glue Alert:**
+> Agents must verify every narration phrase renders literally (opening chests via `open`, placed signs centered and visible on-cue, recognizable 3D `DeskComputer` props instead of generic cubes, true 3/4 `crouch` sneak poses, and actors looking toward the thing they react to). When fixing a rendered film where only certain timestamps (e.g. `0:00–0:54`) need changes, **render only the modified frame range(s)** via `render.yml` `frames` (`0-1694,2102-2317`) and glue onto the untouched MP4 segments with [`scripts/patch_glue.py`](../../scripts/patch_glue.py) instead of slowly re-rendering the entire timeline. See [`DIRECTING.md`](../../docs/retention/DIRECTING.md).

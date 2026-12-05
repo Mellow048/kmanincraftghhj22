@@ -314,7 +314,9 @@ export type GhostPistonSpec = {
 /** the Wave B fields of a shot direction */
 /** a chest (the set's `chest` blocks are drawn facing north without an entry; an entry turns one, or adds one that
  *  pops in on `pop`) */
-export type ChestSpec = { at: [number, number, number]; facing?: "north" | "south" | "east" | "west"; pop?: number };
+export type ChestSpec = { at: [number, number, number]; facing?: "north" | "south" | "east" | "west"; pop?: number;
+  /** lid opening 0..1 or [frame, openness 0..1] keys */
+  open?: number | [number, number][] };
 
 /** a per-shot light override (a dark room): the set's sky preset with these values replacing its own. `keys`
  *  ([frame, k] pairs, eased) blend from the preset (0) to the override (1); without keys it is fully on */

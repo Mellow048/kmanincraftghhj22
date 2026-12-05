@@ -1,0 +1,54 @@
+{
+  "film": "why-your-brain-forgets-when-you-enter-a-room",
+  "README": "Explainer SFX + subtle BGM mix (explainer_bgm_loop.wav @ -12 dB under voice).",
+  "music": {
+    "track": "assets/music/explainer_bgm_loop.wav",
+    "gain": -12,
+    "sections": [
+      { "from": "01", "mood": "explain", "gain": 0 },
+      { "from": "05", "mood": "curious", "gain": -2 },
+      { "from": "09", "mood": "explain", "gain": 0 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "02", "bed": "room" },
+    { "from": "03", "to": "04", "bed": "cave" },
+    { "from": "05", "to": "07", "bed": "room" },
+    { "from": "08", "to": "15", "bed": "room" }
+  ],
+  "sfx": [
+    { "cue": "01", "sfx": "pop", "why": "hook sign & Felint pop into view" },
+    { "cue": "01", "word": "explained", "sfx": "blip", "why": "Explained subtitle beat" },
+    { "cue": "02", "sfx": "creak", "why": "door opens into blank room" },
+    { "cue": "02", "word": "blank", "sfx": "bonk", "why": "mind goes blank gag" },
+    { "cue": "03", "sfx": "whoosh", "why": "cut to diamond cave" },
+    { "cue": "03", "word": "mining", "sfx": "dig", "why": "Felint pickaxe strike" },
+    { "cue": "03", "word": "snapped", "sfx": "crack", "why": "pickaxe snaps in half" },
+    { "cue": "04", "word": "remembered", "sfx": "ding", "why": "crafting table idea bulb" },
+    { "cue": "04", "word": "walked", "sfx": "step_stone", "trim": 3, "why": "walking out of cave" },
+    { "cue": "05", "sfx": "creak", "why": "oak door swings open" },
+    { "cue": "05", "word": "stepped", "sfx": "step_wood", "why": "boot lands on oak planks" },
+    { "cue": "05", "word": "reset", "sfx": "power_down", "why": "memory suddenly wipes" },
+    { "cue": "06", "sfx": "swish", "trim": 2, "why": "cut into cabin interior" },
+    { "cue": "06", "word": "clueless", "sfx": "slide_down", "why": "staring cluelessly at chest" },
+    { "cue": "07", "sfx": "step_wood", "why": "Sterling walks up to explain" },
+    { "cue": "07", "word": "automatically", "sfx": "blip", "why": "brain reflex emphasis" },
+    { "cue": "08", "sfx": "whoosh", "why": "reveal doorway effect sign" },
+    { "cue": "08", "word": "doorway", "sfx": "stamp", "why": "DOORWAY EFFECT label lock" },
+    { "cue": "08", "word": "everyone", "sfx": "pop", "why": "alert badge pops" },
+    { "cue": "09", "sfx": "whoosh", "why": "cut to dual-room folders lab" },
+    { "cue": "09", "word": "separate", "sfx": "paper", "why": "split folder cards" },
+    { "cue": "10", "word": "cave", "sfx": "pop", "why": "ROOM 1 CAVE sign cue" },
+    { "cue": "10", "word": "saved", "sfx": "place", "why": "diamonds placed neatly on top" },
+    { "cue": "11", "word": "doorway", "sfx": "creak", "why": "door opens to room 2" },
+    { "cue": "11", "word": "loaded", "sfx": "power_up", "why": "new scene loads redstone lamp" },
+    { "cue": "12", "sfx": "swish", "why": "focus swings to storage door" },
+    { "cue": "12", "word": "closed", "sfx": "thud", "why": "door shuts behind cave folder" },
+    { "cue": "13", "sfx": "whoosh", "why": "reaching toward locked folder" },
+    { "cue": "13", "word": "effort", "sfx": "buzz", "why": "blocked retrieval attempt" },
+    { "cue": "14", "sfx": "creak", "why": "stepping back through oak doorway" },
+    { "cue": "14", "word": "memory", "sfx": "sparkle", "why": "memory floods back cleanly" },
+    { "cue": "15", "sfx": "whoosh", "trim": 2, "why": "loop glide back to front porch" },
+    { "cue": "15", "word": "blame", "sfx": "ding", "why": "final punchline & loop handoff" }
+  ]
+}

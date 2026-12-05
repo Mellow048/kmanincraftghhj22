@@ -95,6 +95,7 @@ Other tools:
   blocks, floating feet, clipping, head cuts and the Shorts safe zone, with no render. Run it before every still.
   `mcq.py` also answers keying questions (`words`, `at`, `keys`, `acts`, `set`, `ground`). See `scripts/mccheck/README.md`.
 - `python scripts/mccheck/check/plant_test.py`: the gate's own regression test (needs the demo built first).
+- **Fast Patch-and-Glue Renders (`scripts/render-plan.mjs --frames` + [`scripts/patch_glue.py`](scripts/patch_glue.py)):** Never re-render an entire short when only specific timestamps changed! Pass `frames` (e.g. `0-1694` or `0-1694,2102-2317`) to `.github/workflows/render.yml` or `render-one.yml`, then splice untouched segments from the prior MP4 with `patch_glue.py`. See [`docs/retention/DIRECTING.md`](docs/retention/DIRECTING.md).
 
 With the bundled [`minecraft-story`](skills/minecraft-story/SKILL.md) skill, **jalur R** drives all of this: VO lock,
 one-world shotlist, parallel build agents, per-section keying with the gate, review, sound, and cloud rendering.

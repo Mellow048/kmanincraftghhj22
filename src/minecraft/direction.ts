@@ -33,6 +33,10 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   shader?: ShaderMode;
   /** SMP bottom-left chat box overlay (Overlays.tsx ChatHud) */
   chatHud?: import("./Overlays").ChatHudSpec;
+  /** Custom 3D workstation PC / monitor / broken keyboard / mouse props */
+  computers?: import("./DeskComputer").ComputerSpec[];
+  /** Custom 3D porcelain quartz toilet + flush handle props */
+  toilets?: import("./ToiletProp").ToiletSpec[];
   /** this shot's dissolve IN length in frames (overrides the default 12 when the plan dissolves into it); the shot
    *  before runs on for the same length. Short (~6) for two angles of the same character, so no ghost double. */
   dissolve?: number;

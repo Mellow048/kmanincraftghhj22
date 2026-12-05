@@ -204,6 +204,8 @@ export type ActOffsets = {
   digits: { rThumb: number; lThumb: number; rFinger: number; lFinger: number };
   /** itw-04: head roll (rad, + = tilts to its left), the sniff tilt */
   headRoll?: number;
+  /** genuine Minecraft Shift-sneak weight 0..1: pitches torso forward (~30 deg) with feet planted */
+  sneak?: number;
 };
 
 // ------------------------------------------------------------------ geometry
@@ -301,7 +303,7 @@ const tumbleEnd = (a: Act) => tumbleTimes(a).rollEnd;
 export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vector3, yawRad: number, armY: number, zombie = false): ActOffsets | null => {
   if (!acts?.length) return null;
   const o: ActOffsets = { r: [0, 0, 0], l: [0, 0, 0], head: [0, 0], rW: 0, lW: 0, rE: 0, lE: 0, rLeg: [0, 0, 0], lLeg: [0, 0, 0], rKn: 0, lKn: 0, legW: 0,
-    body: { dy: 0, pitch: 0, roll: 0, yaw: 0, fwd: 0, lat: 0 }, look: null, digits: { rThumb: 0, lThumb: 0, rFinger: 0, lFinger: 0 } };
+    body: { dy: 0, pitch: 0, roll: 0, yaw: 0, fwd: 0, lat: 0 }, look: null, digits: { rThumb: 0, lThumb: 0, rFinger: 0, lFinger: 0 }, sneak: 0 };
   const add = (side: "r" | "l", v: [number, number, number], w: number, elbow = 0) => {
     const a = o[side]; a[0] += v[0] * w; a[1] += v[1] * w; a[2] += v[2] * w;
     if (side === "r") { o.rW = Math.max(o.rW, w); o.rE += elbow * w; } else { o.lW = Math.max(o.lW, w); o.lE += elbow * w; }
@@ -1290,15 +1292,12 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
       const dir = side === "r" ? -1 : 1;
       o.head[0] += dir * (g + snap) * k; o.head[1] += -0.08 * snap * k;
     } else if (a.kind === "crouch") {
-      // Minecraft Shift-crouch greeting: lean forward & dip hips; optional repeat `n` pulses
+      // Genuine Minecraft Shift-sneak: tilt torso forward (~30 deg) while keeping feet firmly planted on y=0 floor
       const hold = Math.max(len, 12);
       const env = sm((t + 4) / 4) * (1 - sm((t - hold) / 6));
-      const rep = a.n && a.n > 1 ? Math.max(0.1, 0.55 + 0.45 * Math.sin((t / hold) * Math.PI * a.n * 2)) : 1;
+      const rep = a.n && a.n > 1 ? Math.max(0.08, 0.54 + 0.46 * Math.sin((t / hold) * Math.PI * a.n * 2)) : 1;
       const w = env * rep * k;
-      o.body.dy += -0.22 * w;
-      o.body.pitch += 0.28 * w;
-      add("r", [-0.18 * w, 0, 0.08 * w], w * 0.6);
-      add("l", [-0.18 * w, 0, -0.08 * w], w * 0.6);
+      o.sneak = Math.max(o.sneak ?? 0, w);
     }
   }
   return o;

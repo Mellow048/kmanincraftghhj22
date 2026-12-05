@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "VoxelSet",
+  "id": "main",
+  "theme": "village",
+  "mcVersion": "any",
+  "palette": {
+    "a": "air",
+    "g": "grass_block",
+    "d": "dirt",
+    "p": "dirt_path",
+    "c": "cobblestone",
+    "w": "oak_planks",
+    "l": "oak_log",
+    "r": "spruce_planks",
+    "gl": "glass",
+    "lv": "oak_leaves",
+    "sg": "short_grass",
+    "po": "poppy",
+    "tn": "wall_torch[facing=north]"
+  },
+  "ops": [
+    {
+      "op": "fill",
+      "from": [
+        -24,
+        -2,
+        -24
+      ],
+      "to": [
+        24,
+        -2,
+        24
+      ],
+      "block": "d"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -24,
+        -1,
+        -24
+      ],
+      "to": [
+        24,
+        -1,
+        24
+      ],
+      "block": "g"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -1,
+        -1,
+        -18
+      ],
+      "to": [
+        1,
+        -1,
+        4
+      ],
+      "block": "p"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -4,
+        -1,
+        5
+      ],
+      "to": [
+        4,
+        -1,
+        10
+      ],
+      "block": "w"
+    },
+    {
+      "op": "walls",
+      "from": [
+        -4,
+        0,
+        5
+      ],
+      "to": [
+        4,
+        0,
+        10
+      ],
+      "block": "c"
+    },
+    {
+      "op": "walls",
+      "from": [
+        -4,
+        1,
+        5
+      ],
+      "to": [
+        4,
+        3,
+        10
+      ],
+      "block": "w"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -4,
+        4,
+        5
+      ],
+      "to": [
+        4,
+        4,
+        10
+      ],
+      "block": "r"
+    },
+    {
+      "op": "fill",
+      "from": [
+        0,
+        0,
+        5
+      ],
+      "to": [
+        0,
+        1,
+        5
+      ],
+      "block": "a"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -2,
+        1,
+        5
+      ],
+      "to": [
+        -2,
+        2,
+        5
+      ],
+      "block": "gl"
+    },
+    {
+      "op": "fill",
+      "from": [
+        2,
+        1,
+        5
+      ],
+      "to": [
+        2,
+        2,
+        5
+      ],
+      "block": "gl"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        2,
+        4
+      ],
+      "block": "tn"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -9,
+        3,
+        6
+      ],
+      "to": [
+        -5,
+        5,
+        10
+      ],
+      "block": "lv"
+    },
+    {
+      "op": "fill",
+      "from": [
+        -7,
+        0,
+        8
+      ],
+      "to": [
+        -7,
+        4,
+        8
+      ],
+      "block": "l"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        0,
+        -2
+      ],
+      "block": "po"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        0,
+        -4
+      ],
+      "block": "sg"
+    }
+  ],
+  "sky": {
+    "preset": "day",
+    "fogNear": 26,
+    "fogFar": 70
+  },
+  "mobs": [
+    {
+      "id": "vil",
+      "mob": "villager",
+      "overlays": [
+        "type/plains",
+        "profession/librarian"
+      ],
+      "at": [
+        -2.4,
+        0,
+        -2.5
+      ],
+      "facing": 150,
+      "action": "idle"
+    }
+  ],
+  "props": [],
+  "characters": [],
+  "cameras": [
+    {
+      "id": "wide",
+      "position": [
+        0.8,
+        1.85,
+        -10.5
+      ],
+      "lookAt": [
+        -0.3,
+        1.25,
+        -3.8
+      ],
+      "fov": 44
+    },
+    {
+      "id": "close",
+      "position": [
+        -0.2,
+        1.55,
+        -7.2
+      ],
+      "lookAt": [
+        -0.8,
+        1.32,
+        -4.5
+      ],
+      "fov": 36
+    },
+    {
+      "id": "side",
+      "position": [
+        2.8,
+        1.65,
+        -7.8
+      ],
+      "lookAt": [
+        0.0,
+        1.25,
+        -3.6
+      ],
+      "fov": 42
+    }
+  ]
+}

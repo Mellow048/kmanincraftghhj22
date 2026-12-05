@@ -1,0 +1,53 @@
+{
+  "defaultSet": "room-main",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "room-main",
+    "02": "room-main",
+    "03": "room-main",
+    "04": "room-main",
+    "05": "room-main",
+    "06": "room-main",
+    "07": "room-main",
+    "08": "room-main",
+    "09": "room-main",
+    "10": "room-main",
+    "11": "room-main",
+    "12": "room-main",
+    "13": "room-main",
+    "14": "room-main",
+    "15": "room-main"
+  },
+  "spots": {
+    "doorway": [
+      0.0,
+      0.0,
+      4.0
+    ],
+    "cave": [
+      -16.5,
+      0.0,
+      2.0
+    ],
+    "booths": [
+      17.0,
+      0.0,
+      3.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.2,
+        -4.5
+      ],
+      "look": [
+        0.0,
+        1.3,
+        4.0
+      ],
+      "fov": 48
+    }
+  }
+}

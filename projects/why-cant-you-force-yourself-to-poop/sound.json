@@ -1,0 +1,54 @@
+{
+  "film": "why-cant-you-force-yourself-to-poop",
+  "README": "Explainer SFX + subtle BGM mix (explainer_bgm_loop.wav @ -12 dB under voice).",
+  "music": {
+    "track": "assets/music/explainer_bgm_loop.wav",
+    "gain": -12,
+    "sections": [
+      { "from": "01", "mood": "explain", "gain": 0 },
+      { "from": "06", "mood": "curious", "gain": -2 },
+      { "from": "11", "mood": "playful", "gain": -1 },
+      { "from": "13", "mood": "explain", "gain": 0 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "03", "bed": "pool" },
+    { "from": "04", "to": "06", "bed": "room" },
+    { "from": "07", "to": "14", "bed": "room" }
+  ],
+  "sfx": [
+    { "cue": "01", "sfx": "pop", "why": "toilet hook opens" },
+    { "cue": "01", "word": "poop", "sfx": "plink", "trim": 4, "why": "toilet gag punctuation" },
+    { "cue": "02", "word": "pushing", "sfx": "creak", "why": "straining on toilet seat" },
+    { "cue": "02", "word": "nothing", "sfx": "slide_down", "why": "comic fail gag" },
+    { "cue": "03", "sfx": "whoosh", "why": "cut to Sterling explaining" },
+    { "cue": "03", "word": "redstone", "sfx": "power_up", "why": "security system turns on" },
+    { "cue": "04", "sfx": "whoosh", "why": "cut to storage chest vault" },
+    { "cue": "04", "word": "chest", "sfx": "creak", "why": "storage chest lid hinges open" },
+    { "cue": "05", "word": "fills", "sfx": "place", "why": "blocks stack into storage chest" },
+    { "cue": "05", "word": "pings", "sfx": "blip", "trim": 2, "why": "signal travels down redstone wire" },
+    { "cue": "05", "word": "brain", "sfx": "ding", "why": "BRAIN ALERT lamp lights up" },
+    { "cue": "06", "sfx": "whoosh", "why": "cut to twin sphincter doors" },
+    { "cue": "06", "word": "two", "sfx": "clank", "why": "heavy gates lock frame" },
+    { "cue": "07", "word": "gates", "sfx": "pop", "why": "INNER AUTO / OUTER YOU labels" },
+    { "cue": "07", "word": "rules", "sfx": "stamp", "why": "strict dual rules beat" },
+    { "cue": "08", "sfx": "swish", "why": "camera focuses on INNER oak door" },
+    { "cue": "08", "word": "unlocks", "sfx": "creak", "why": "inner oak door swings open automatically" },
+    { "cue": "09", "sfx": "swish", "why": "pan across to OUTER iron door" },
+    { "cue": "09", "word": "locked", "sfx": "clank", "why": "iron door stays bolted tight" },
+    { "cue": "09", "word": "control", "sfx": "hit", "why": "knocking against shut iron gate" },
+    { "cue": "10", "sfx": "whoosh", "why": "wide framing showing both doors" },
+    { "cue": "10", "word": "together", "sfx": "chime", "why": "synchronized release diagram" },
+    { "cue": "11", "sfx": "swish", "why": "tight two-shot on squeezing strain" },
+    { "cue": "11", "word": "squeeze", "sfx": "buzz", "why": "muscular fight wrong-way buzzer" },
+    { "cue": "11", "word": "shut", "sfx": "thud", "why": "outer door slams held shut" },
+    { "cue": "12", "word": "charge", "sfx": "hit", "why": "charging into own held iron door" },
+    { "cue": "12", "word": "closed", "sfx": "bonk", "why": "comic punchline bonk" },
+    { "cue": "13", "sfx": "whoosh", "why": "relief breath beat" },
+    { "cue": "13", "word": "relax", "sfx": "sparkle", "why": "muscles finally relax" },
+    { "cue": "13", "word": "open", "sfx": "creak", "why": "both doors swing open together" },
+    { "cue": "14", "sfx": "whoosh", "trim": 2, "why": "back to bathroom flush" },
+    { "cue": "14", "word": "smooth", "sfx": "splash", "why": "gleaming clean toilet flush splash" },
+    { "cue": "14", "word": "is", "sfx": "ding", "why": "seamless loop handoff ding" }
+  ]
+}

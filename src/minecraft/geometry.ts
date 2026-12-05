@@ -216,6 +216,22 @@ export const fluidGeometry = (cells: FluidCell[], solid: (x: number, y: number, 
 // lock's back) are left out. Model front = +z (south); CHEST_ROT gives the y turn for a facing (north by default).
 export const CHEST_TEX = "entity/chest/normal";
 export const CHEST_ROT: Record<"north" | "south" | "east" | "west", number> = { south: 0, north: 180, east: 270, west: 90 };
+export const chestBottomElements = (tex = CHEST_TEX): CElement[] => {
+  const F = (u0: number, v0: number, u1: number, v1: number) => ({ tex, uv: [u0 / 4, v0 / 4, u1 / 4, v1 / 4] as [number, number, number, number] });
+  return [
+    { from: [1, 0, 1], to: [15, 9, 15], faces: {
+      down: F(14, 19, 28, 33), up: F(28, 19, 42, 33), north: F(14, 42, 28, 33), south: F(42, 42, 56, 33), west: F(0, 42, 14, 33), east: F(28, 42, 42, 33) } },
+  ];
+};
+export const chestLidElements = (tex = CHEST_TEX): CElement[] => {
+  const F = (u0: number, v0: number, u1: number, v1: number) => ({ tex, uv: [u0 / 4, v0 / 4, u1 / 4, v1 / 4] as [number, number, number, number] });
+  return [
+    { from: [1, 9, 1], to: [15, 14, 15], faces: {
+      down: F(14, 0, 28, 14), up: F(28, 14, 42, 0), north: F(14, 19, 28, 14), south: F(42, 19, 56, 14), west: F(0, 19, 14, 14), east: F(28, 19, 42, 14) } },
+    { from: [7, 7, 15], to: [9, 11, 16], faces: {
+      up: F(3, 1, 5, 0), down: F(1, 0, 3, 1), south: F(4, 5, 6, 1), west: F(0, 5, 1, 1), east: F(3, 5, 4, 1) } },
+  ];
+};
 export const chestElements = (tex = CHEST_TEX): CElement[] => {
   // atlas px [u0, vTop, u1, vBottom] -> CFace uv (the atlas is 64 px: 16 uv units = 64 px)
   const F = (u0: number, v0: number, u1: number, v1: number) => ({ tex, uv: [u0 / 4, v0 / 4, u1 / 4, v1 / 4] as [number, number, number, number] });
