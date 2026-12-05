@@ -1,0 +1,169 @@
+{
+ "schemaVersion": "1.0.0",
+ "kind": "VoxelSet",
+ "id": "old-spawn",
+ "theme": "village",
+ "mcVersion": "1.21.10",
+ "palette": {
+  "a": "air",
+  "c": "cobblestone",
+  "cs": "cracked_stone_bricks",
+  "n": "netherrack",
+  "d": "dirt",
+  "st": "stone_bricks",
+  "la": "lantern",
+  "gr": "gravel",
+  "ob": "obsidian"
+ },
+ "ops": [
+  {
+   "op": "fill",
+   "from": [
+    -20,
+    -2,
+    -20
+   ],
+   "to": [
+    20,
+    -2,
+    20
+   ],
+   "block": "d"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -20,
+    -1,
+    -20
+   ],
+   "to": [
+    20,
+    -1,
+    20
+   ],
+   "block": "cs"
+  },
+  {
+   "op": "walls",
+   "from": [
+    -6,
+    0,
+    -6
+   ],
+   "to": [
+    6,
+    3,
+    6
+   ],
+   "block": "c"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -6,
+    0,
+    -6
+   ],
+   "to": [
+    6,
+    0,
+    6
+   ],
+   "block": "a"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -6,
+    0,
+    -6
+   ],
+   "to": [
+    -6,
+    3,
+    6
+   ],
+   "block": "cs"
+  },
+  {
+   "op": "fill",
+   "from": [
+    6,
+    0,
+    -6
+   ],
+   "to": [
+    6,
+    3,
+    6
+   ],
+   "block": "cs"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -2,
+    0,
+    -2
+   ],
+   "to": [
+    2,
+    0,
+    2
+   ],
+   "block": "n"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    1,
+    0
+   ],
+   "block": "ob"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    4
+   ],
+   "block": "gr"
+  },
+  {
+   "op": "block",
+   "at": [
+    4,
+    0,
+    -3
+   ],
+   "block": "gr"
+  }
+ ],
+ "sky": {
+  "preset": "sunset",
+  "fogNear": 20,
+  "fogFar": 60
+ },
+ "mobs": [],
+ "props": [],
+ "characters": [],
+ "cameras": [
+  {
+   "id": "ruin-wide",
+   "position": [
+    3.0,
+    2.0,
+    -10.0
+   ],
+   "lookAt": [
+    0.0,
+    1.2,
+    0.0
+   ],
+   "fov": 50
+  }
+ ]
+}

@@ -1,0 +1,1867 @@
+{
+ "defaults": {
+  "continuous": true,
+  "maxCuts": 6,
+  "cameraEngine": "sketch"
+ },
+ "world": {
+  "hall": {
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0,
+      0.0
+     ],
+     "facing": 0
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0,
+      9.5
+     ],
+     "facing": 180
+    },
+    "trader": {
+     "at": [
+      -8.5,
+      0,
+      5.0
+     ],
+     "facing": 90
+    },
+    "zv": {
+     "at": [
+      -5.0,
+      0,
+      4.0
+     ],
+     "facing": 90
+    }
+   }
+  },
+  "mine": {
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0,
+      4.0
+     ],
+     "facing": 0
+    }
+   }
+  }
+ },
+ "cast": {
+  "felint": {
+   "mob": "player",
+   "skin": "wide/felint",
+   "h": 1.8
+  },
+  "sterling": {
+   "mob": "player",
+   "skin": "wide/sterling",
+   "h": 1.8
+  },
+  "zv": {
+   "mob": "zombie_villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  },
+  "trader": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "hall",
+   "cam": {
+    "shot": "macro_wide",
+    "subject": "sterling",
+    "fov": 50,
+    "fovTo": 46,
+    "azimuth": -22,
+    "azimuthTo": -8,
+    "elevation": 14,
+    "elevationTo": 10
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     },
+     {
+      "name": "vault",
+      "at": [
+       8.5,
+       2,
+       6.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "02": {
+   "set": "mine",
+   "cam": {
+    "shot": "prop_closeup",
+    "subject": {
+     "at": [
+      0,
+      2,
+      8
+     ],
+     "h": 1.5
+    },
+    "elevation": 10,
+    "elevationTo": 6,
+    "azimuth": 12,
+    "azimuthTo": 22
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "point",
+      "f": "@ore",
+      "len": 22,
+      "target": [
+       0,
+       2,
+       8
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "emerald-ore",
+      "at": [
+       0,
+       2,
+       8
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "03": {
+   "set": "hall",
+   "cam": {
+    "shot": "prop_closeup",
+    "subject": {
+     "at": [
+      0.5,
+      2.15,
+      -5.5
+     ],
+     "h": 0.8
+    },
+    "elevation": 12,
+    "elevationTo": 8,
+    "azimuth": -16,
+    "azimuthTo": -6,
+    "shots": [
+     {
+      "shot": "prop_closeup",
+      "subject": {
+       "at": [
+        0.5,
+        2.15,
+        -5.5
+       ],
+       "h": 0.8
+      },
+      "elevation": 12,
+      "elevationTo": 10,
+      "azimuth": -16,
+      "azimuthTo": -10,
+      "start": 0,
+      "end": "@emerald"
+     },
+     {
+      "shot": "prop_closeup",
+      "subject": {
+       "at": [
+        9.5,
+        4.2,
+        6.5
+       ],
+       "h": 1.0
+      },
+      "elevation": 10,
+      "elevationTo": 6,
+      "azimuth": -10,
+      "azimuthTo": -4,
+      "start": "@emerald"
+     }
+    ]
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    }
+   },
+   "cut": true,
+   "compose": {
+    "see": [
+     {
+      "name": "bread",
+      "at": [
+       0.5,
+       2.15,
+       -5.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "name": "emerald",
+      "at": [
+       9.5,
+       4.2,
+       6.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "04": {
+   "set": "mine",
+   "cam": {
+    "shot": "closeup",
+    "subject": "felint",
+    "fov": 46,
+    "fovTo": 40,
+    "azimuth": -12,
+    "azimuthTo": 2
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "shrug",
+      "f": "@How",
+      "len": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "05": {
+   "set": "mine",
+   "cam": {
+    "shot": "medium",
+    "subject": "felint",
+    "azimuth": 16,
+    "azimuthTo": 28,
+    "elevation": 5,
+    "elevationTo": 3
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "mine",
+      "f": "@days",
+      "len": 26,
+      "target": [
+       0,
+       2,
+       8
+      ]
+     },
+     {
+      "kind": "mine",
+      "f": "@ore",
+      "len": 22,
+      "target": [
+       0,
+       2,
+       8
+      ]
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "pick",
+     "item": "diamond_pickaxe",
+     "heldBy": "felint"
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     },
+     {
+      "name": "emerald-ore",
+      "at": [
+       0,
+       2,
+       8
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "06": {
+   "set": "mine",
+   "cam": {
+    "shot": "closeup",
+    "subject": "felint",
+    "azimuth": -8,
+    "azimuthTo": 6,
+    "elevation": 2,
+    "elevationTo": 0
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@rich",
+      "expr": "excited"
+     },
+     {
+      "kind": "lift",
+      "f": "@trophy",
+      "len": 22
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "em",
+     "item": "emerald",
+     "at": [
+      -0.7,
+      0.9,
+      0.3
+     ],
+     "heldBy": null,
+     "facing": 0,
+     "scale": 1.2
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "07": {
+   "set": "hall",
+   "cam": {
+    "shot": "wide",
+    "subject": "felint",
+    "azimuth": -26,
+    "azimuthTo": -12,
+    "elevation": 7,
+    "elevationTo": 5
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "reach",
+      "f": "@hall",
+      "len": 20,
+      "target": "sterling"
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "em",
+     "item": "emerald",
+     "at": [
+      -0.7,
+      0.9,
+      0.3
+     ],
+     "heldBy": null,
+     "facing": 0,
+     "scale": 1.2
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     },
+     {
+      "id": "sterling"
+     }
+    ],
+    "open": true
+   }
+  },
+  "08": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:sterling,felint",
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "elevation": 5,
+    "elevationTo": 3
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "expr",
+      "f": "@smiled",
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@ore",
+      "len": 18
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "em",
+     "item": "emerald",
+     "at": [
+      -0.7,
+      0.9,
+      0.3
+     ],
+     "heldBy": null,
+     "facing": 0,
+     "scale": 1.2
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     },
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "09": {
+   "set": "hall",
+   "cam": {
+    "shot": "prop_closeup",
+    "subject": {
+     "at": [
+      -2,
+      0.8,
+      3
+     ],
+     "h": 1.0
+    },
+    "elevation": 12,
+    "elevationTo": 8,
+    "azimuth": 20,
+    "azimuthTo": 30
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "press",
+      "f": "@printer",
+      "len": 22,
+      "target": [
+       -3,
+       1,
+       3
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "outlines": [
+     {
+      "from": [
+       -4,
+       0,
+       2
+      ],
+      "to": [
+       0,
+       2,
+       4
+      ],
+      "color": "#55ff55",
+      "f": 0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "printer",
+      "at": [
+       -2,
+       0.8,
+       3
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "10": {
+   "set": "hall",
+   "cam": {
+    "shot": "medium",
+    "subject": "trader",
+    "azimuth": 34,
+    "azimuthTo": 46,
+    "elevation": 5,
+    "elevationTo": 3,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "trader",
+      "azimuth": 34,
+      "azimuthTo": 40,
+      "start": 0,
+      "end": "@wheat"
+     },
+     {
+      "shot": "prop_closeup",
+      "subject": {
+       "at": [
+        -8,
+        1,
+        5
+       ],
+       "h": 0.8
+      },
+      "azimuth": 40,
+      "azimuthTo": 46,
+      "start": "@wheat"
+     }
+    ]
+   },
+   "figs": {
+    "trader": {
+     "at": [
+      -8.5,
+      0.0,
+      5.0
+     ],
+     "facing": 90,
+     "look": "felint"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "trader"
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "trader"
+    }
+   },
+   "acts": {
+    "trader": [
+     {
+      "kind": "talk",
+      "f": "@sticks",
+      "len": 26
+     },
+     {
+      "kind": "present",
+      "f": "@wheat",
+      "len": 22
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "stick",
+     "item": "stick",
+     "heldBy": "trader"
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "trader"
+     },
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "11": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:zv,felint",
+    "azimuth": 28,
+    "azimuthTo": 40,
+    "elevation": 5,
+    "elevationTo": 3
+   },
+   "figs": {
+    "zv": {
+     "at": [
+      -5.0,
+      0.0,
+      4.0
+     ],
+     "facing": 90,
+     "look": "felint"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "zv"
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "zv"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "present",
+      "f": "@nothing",
+      "len": 24,
+      "target": "zv"
+     }
+    ],
+    "zv": [
+     {
+      "kind": "expr",
+      "f": "@Cure",
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      10,
+      0.5
+     ],
+     [
+      30,
+      0.0
+     ]
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "zv"
+     },
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "12": {
+   "set": "hall",
+   "cam": {
+    "shot": "prop_closeup",
+    "subject": {
+     "at": [
+      8.5,
+      2,
+      6.5
+     ],
+     "h": 2.0
+    },
+    "elevation": 10,
+    "elevationTo": 6,
+    "azimuth": -30,
+    "azimuthTo": -20
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "point",
+      "f": "@stack",
+      "len": 22,
+      "target": [
+       8.5,
+       2,
+       6.5
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "vault",
+      "at": [
+       8.5,
+       2,
+       6.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "13": {
+   "set": "hall",
+   "cam": {
+    "shot": "macro_wide",
+    "subject": "sterling",
+    "fov": 54,
+    "fovTo": 48,
+    "azimuth": -24,
+    "azimuthTo": -10,
+    "elevation": 15,
+    "elevationTo": 11
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -8.5,
+      0.0,
+      5.0
+     ],
+     "facing": 90,
+     "look": "sterling"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "vault",
+      "at": [
+       8.5,
+       2,
+       6.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sterling"
+     }
+    ],
+    "open": true
+   }
+  },
+  "14": {
+   "set": "hall",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "face:felint",
+    "azimuth": 10,
+    "azimuthTo": 22,
+    "elevation": 2,
+    "elevationTo": 0
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@change",
+      "expr": "shock"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@change",
+      "len": 20
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "em",
+     "item": "emerald",
+     "at": [
+      -0.7,
+      0.9,
+      0.3
+     ],
+     "heldBy": null,
+     "facing": 0,
+     "scale": 1.2
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "15": {
+   "set": "hall",
+   "cam": {
+    "shot": "wide",
+    "subject": "sterling",
+    "azimuth": -28,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 6,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "sterling",
+      "azimuth": -28,
+      "azimuthTo": -20,
+      "start": 0,
+      "end": "@doubled"
+     },
+     {
+      "shot": "prop_closeup",
+      "subject": {
+       "at": [
+        0,
+        3,
+        11
+       ],
+       "h": 1.0
+      },
+      "azimuth": -20,
+      "azimuthTo": -12,
+      "start": "@doubled"
+     }
+    ]
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "raw": {
+    "texts": [
+     {
+      "at": [
+       0,
+       3,
+       11
+      ],
+      "text": "PRICES UP",
+      "mode": "painted",
+      "lights": [
+       {
+        "word": 0,
+        "f": 8
+       }
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "vault",
+      "at": [
+       8.5,
+       2,
+       6.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "16": {
+   "set": "hall",
+   "cam": {
+    "shot": "prop_closeup",
+    "subject": {
+     "at": [
+      0.5,
+      2.15,
+      -5.5
+     ],
+     "h": 0.8
+    },
+    "elevation": 12,
+    "elevationTo": 8,
+    "azimuth": -12,
+    "azimuthTo": -2
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "point",
+      "f": "@five",
+      "len": 20,
+      "target": [
+       0.5,
+       2.15,
+       -5.5
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "texts": [
+     {
+      "at": [
+       0,
+       2,
+       -6
+      ],
+      "text": "1 2 5",
+      "mode": "painted",
+      "lights": [
+       {
+        "word": 0,
+        "f": 6
+       }
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "bread",
+      "at": [
+       0.5,
+       2.15,
+       -5.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "17": {
+   "set": "hall",
+   "cam": {
+    "shot": "closeup",
+    "subject": "felint",
+    "azimuth": 16,
+    "azimuthTo": 28,
+    "elevation": 2,
+    "elevationTo": 0
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@less",
+      "expr": "sad"
+     },
+     {
+      "kind": "shrug",
+      "f": "@less",
+      "len": 22
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "em",
+     "item": "emerald",
+     "at": [
+      -0.7,
+      0.9,
+      0.3
+     ],
+     "heldBy": null,
+     "facing": 0,
+     "scale": 1.2
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "18": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:sterling,felint",
+    "azimuth": -20,
+    "azimuthTo": -8,
+    "elevation": 5,
+    "elevationTo": 3,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:sterling,felint",
+      "azimuth": -20,
+      "azimuthTo": -14,
+      "start": 0,
+      "end": "@rare"
+     },
+     {
+      "shot": "closeup",
+      "subject": "face:sterling",
+      "azimuth": -14,
+      "azimuthTo": -6,
+      "start": "@rare"
+     }
+    ]
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "talk",
+      "f": "@secret",
+      "len": 28
+     },
+     {
+      "kind": "point",
+      "f": "@rare",
+      "len": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     },
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "19": {
+   "set": "hall",
+   "cam": {
+    "shot": "medium",
+    "subject": "sterling",
+    "azimuth": -24,
+    "azimuthTo": -12,
+    "elevation": 6,
+    "elevationTo": 4
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "armsCrossed",
+      "f": "@exists",
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "texts": [
+     {
+      "at": [
+       0,
+       3,
+       11
+      ],
+      "text": "SUPPLY x DEMAND",
+      "mode": "painted",
+      "lights": [
+       {
+        "word": 0,
+        "f": 8
+       }
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     },
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "20": {
+   "set": "mine",
+   "cam": {
+    "shot": "prop_closeup",
+    "subject": {
+     "at": [
+      3,
+      2,
+      8
+     ],
+     "h": 1.5
+    },
+    "elevation": 10,
+    "elevationTo": 6,
+    "azimuth": 18,
+    "azimuthTo": 28
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "point",
+      "f": "@common",
+      "len": 22,
+      "target": [
+       3,
+       2,
+       8
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "diamond-ore",
+      "at": [
+       3,
+       2,
+       8
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "21": {
+   "set": "mine",
+   "cam": {
+    "shot": "closeup",
+    "subject": "felint",
+    "azimuth": -6,
+    "azimuthTo": 8,
+    "elevation": 2,
+    "elevationTo": 0
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@dear",
+      "expr": "excited"
+     },
+     {
+      "kind": "nod",
+      "f": "@dear",
+      "len": 18
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "dia",
+     "item": "diamond",
+     "heldBy": "felint"
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "22": {
+   "set": "hall",
+   "cam": {
+    "shot": "wide",
+    "subject": "sterling",
+    "azimuth": -32,
+    "azimuthTo": -18,
+    "elevation": 8,
+    "elevationTo": 6,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "sterling",
+      "azimuth": -32,
+      "azimuthTo": -24,
+      "start": 0,
+      "end": "@free"
+     },
+     {
+      "shot": "prop_closeup",
+      "subject": {
+       "at": [
+        -6.5,
+        0.2,
+        -3
+       ],
+       "h": 0.8
+      },
+      "azimuth": -24,
+      "azimuthTo": -16,
+      "start": "@free"
+     }
+    ]
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sterling": [
+     {
+      "kind": "point",
+      "f": "@free",
+      "len": 22,
+      "target": [
+       -6.5,
+       0.2,
+       -3
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "texts": [
+     {
+      "at": [
+       0,
+       3,
+       11
+      ],
+      "text": "WATER = FREE",
+      "mode": "painted",
+      "lights": [
+       {
+        "word": 0,
+        "f": 8
+       }
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "name": "water",
+      "at": [
+       -6.5,
+       0.2,
+       -3
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  },
+  "23": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:sterling,felint",
+    "azimuth": -16,
+    "azimuthTo": -4,
+    "elevation": 5,
+    "elevationTo": 3
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "present",
+      "f": "@fortune",
+      "len": 24
+     }
+    ],
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@fortune",
+      "expr": "happy"
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "dia2",
+     "item": "diamond",
+     "heldBy": "sterling"
+    }
+   ],
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     },
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "24": {
+   "set": "hall",
+   "cam": {
+    "shot": "medium",
+    "subject": "felint",
+    "azimuth": 12,
+    "azimuthTo": 24,
+    "elevation": 3,
+    "elevationTo": 1
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@rich",
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@mined",
+      "len": 20
+     }
+    ]
+   },
+   "props": [
+    {
+     "id": "em",
+     "item": "emerald",
+     "at": [
+      -0.7,
+      0.9,
+      0.3
+     ],
+     "heldBy": null,
+     "facing": 0,
+     "scale": 1.2
+    }
+   ],
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      10,
+      0.6
+     ],
+     [
+      40,
+      0.0
+     ]
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ],
+    "open": true
+   }
+  },
+  "25": {
+   "set": "hall",
+   "cam": {
+    "shot": "macro_wide",
+    "subject": "sterling",
+    "fov": 50,
+    "fovTo": 46,
+    "azimuth": -22,
+    "azimuthTo": -8,
+    "elevation": 14,
+    "elevationTo": 10
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      0.0,
+      0.0,
+      9.5
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "facing": 0,
+     "look": "sterling"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     },
+     {
+      "name": "vault",
+      "at": [
+       8.5,
+       2,
+       6.5
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ],
+    "open": true
+   }
+  }
+ }
+}

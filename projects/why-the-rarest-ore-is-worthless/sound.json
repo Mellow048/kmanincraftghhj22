@@ -1,0 +1,317 @@
+{
+  "music": {
+    "track": "assets/music/explainer_bgm_loop.wav",
+    "gain": -12,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "explain"
+      },
+      {
+        "from": "14",
+        "mood": "tense",
+        "gain": -1
+      },
+      {
+        "from": "18",
+        "mood": "explain"
+      }
+    ]
+  },
+  "beds": [
+    {
+      "bed": "cave",
+      "from": "01",
+      "to": "07",
+      "gain": -26
+    },
+    {
+      "bed": "room",
+      "from": "08",
+      "to": "25",
+      "gain": -26
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "01",
+      "word": "using",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "02",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "02",
+      "word": "rarest",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "03",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "03",
+      "word": "less",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "04",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "04",
+      "word": "Cheaper",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "05",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "05",
+      "word": "found",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "06",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "06",
+      "word": "thought",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "07",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "07",
+      "word": "hall",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "08",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "08",
+      "word": "smiled",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "09",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "09",
+      "word": "emerald",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "10",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "10",
+      "word": "sticks.",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "11",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "11",
+      "word": "they",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "12",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "12",
+      "word": "stack",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "13",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "13",
+      "word": "full",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "14",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "14",
+      "word": "become",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "15",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "15",
+      "word": "Prices",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "16",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "16",
+      "word": "Then",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "17",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "17",
+      "word": "less",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "18",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "18",
+      "word": "Value",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "19",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "19",
+      "word": "much",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "20",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "20",
+      "word": "common",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "21",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "21",
+      "word": "diamonds",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "22",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "22",
+      "word": "free.",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "23",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "23",
+      "word": "make,",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "24",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "24",
+      "word": "mined",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "word": "that",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "sfx": "ding",
+      "trim": 2
+    }
+  ]
+}

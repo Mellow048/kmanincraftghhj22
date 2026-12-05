@@ -1,0 +1,664 @@
+{
+ "schemaVersion": "1.0.0",
+ "kind": "VoxelSet",
+ "id": "hall",
+ "theme": "castle",
+ "mcVersion": "1.21.10",
+ "palette": {
+  "a": "air",
+  "q": "quartz_block",
+  "g": "gold_block",
+  "w": "oak_planks",
+  "gl": "glass",
+  "la": "lantern",
+  "em": "emerald_block",
+  "bk": "bookshelf",
+  "ba": "barrel",
+  "ch": "barrel",
+  "rl": "redstone_lamp",
+  "lv": "lever",
+  "rp": "repeater",
+  "st": "stone_bricks",
+  "sl": "smooth_stone_slab",
+  "wa": "water",
+  "sr": "stone"
+ },
+ "ops": [
+  {
+   "op": "fill",
+   "from": [
+    -14,
+    -2,
+    -12
+   ],
+   "to": [
+    14,
+    -2,
+    14
+   ],
+   "block": "st"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -14,
+    -1,
+    -12
+   ],
+   "to": [
+    14,
+    -1,
+    14
+   ],
+   "block": "q"
+  },
+  {
+   "op": "walls",
+   "from": [
+    -14,
+    0,
+    -12
+   ],
+   "to": [
+    14,
+    5,
+    14
+   ],
+   "block": "q"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -14,
+    6,
+    -12
+   ],
+   "to": [
+    14,
+    6,
+    14
+   ],
+   "block": "w"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -3,
+    0,
+    8
+   ],
+   "to": [
+    3,
+    0,
+    11
+   ],
+   "block": "g"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -2,
+    1,
+    9
+   ],
+   "to": [
+    2,
+    1,
+    10
+   ],
+   "block": "sl"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    1,
+    8
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    2,
+    8
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    3,
+    1,
+    8
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    3,
+    2,
+    8
+   ],
+   "block": "la"
+  },
+  {
+   "op": "fill",
+   "from": [
+    6,
+    0,
+    4
+   ],
+   "to": [
+    11,
+    0,
+    9
+   ],
+   "block": "g"
+  },
+  {
+   "op": "fill",
+   "from": [
+    7,
+    1,
+    5
+   ],
+   "to": [
+    10,
+    3,
+    8
+   ],
+   "block": "em"
+  },
+  {
+   "op": "block",
+   "at": [
+    6,
+    1,
+    4
+   ],
+   "block": "ch"
+  },
+  {
+   "op": "block",
+   "at": [
+    11,
+    1,
+    4
+   ],
+   "block": "ch"
+  },
+  {
+   "op": "block",
+   "at": [
+    8,
+    4,
+    6
+   ],
+   "block": "la"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -11,
+    0,
+    2
+   ],
+   "to": [
+    -6,
+    0,
+    2
+   ],
+   "block": "w"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    1,
+    2
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    -11,
+    2,
+    2
+   ],
+   "block": "gl"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -11,
+    0,
+    5
+   ],
+   "to": [
+    -6,
+    0,
+    5
+   ],
+   "block": "w"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    1,
+    5
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    -11,
+    2,
+    5
+   ],
+   "block": "gl"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -11,
+    0,
+    8
+   ],
+   "to": [
+    -6,
+    0,
+    8
+   ],
+   "block": "w"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    1,
+    8
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    -11,
+    2,
+    8
+   ],
+   "block": "gl"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    0,
+    3
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "block",
+   "at": [
+    -3,
+    1,
+    3
+   ],
+   "block": "lv"
+  },
+  {
+   "op": "block",
+   "at": [
+    -2,
+    0,
+    3
+   ],
+   "block": "rp"
+  },
+  {
+   "op": "block",
+   "at": [
+    -1,
+    0,
+    3
+   ],
+   "block": "rl"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -4,
+    0,
+    -6
+   ],
+   "to": [
+    4,
+    0,
+    -6
+   ],
+   "block": "w"
+  },
+  {
+   "op": "block",
+   "at": [
+    -2,
+    1,
+    -6
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    0,
+    1,
+    -6
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    2,
+    1,
+    -6
+   ],
+   "block": "ba"
+  },
+  {
+   "op": "block",
+   "at": [
+    -10,
+    3,
+    0
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    -10,
+    3,
+    8
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    10,
+    3,
+    0
+   ],
+   "block": "la"
+  },
+  {
+   "op": "block",
+   "at": [
+    10,
+    3,
+    8
+   ],
+   "block": "la"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -8,
+    -1,
+    -4
+   ],
+   "to": [
+    -5,
+    -1,
+    -2
+   ],
+   "block": "wa"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
+    0,
+    -5
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
+    0,
+    -1
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    0,
+    -5
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    0,
+    -1
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -7,
+    0,
+    -5
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -7,
+    0,
+    -1
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -6,
+    0,
+    -5
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -6,
+    0,
+    -1
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -5,
+    0,
+    -5
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -5,
+    0,
+    -1
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
+    0,
+    -4
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -4,
+    0,
+    -4
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
+    0,
+    -3
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -4,
+    0,
+    -3
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -9,
+    0,
+    -2
+   ],
+   "block": "sr"
+  },
+  {
+   "op": "block",
+   "at": [
+    -4,
+    0,
+    -2
+   ],
+   "block": "sr"
+  }
+ ],
+ "sky": {
+  "preset": "day",
+  "fogNear": 30,
+  "fogFar": 80
+ },
+ "mobs": [
+  {
+   "id": "trader1",
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "at": [
+    -8.5,
+    0,
+    3.5
+   ],
+   "facing": 90,
+   "action": "idle"
+  },
+  {
+   "id": "trader2",
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "at": [
+    -8.5,
+    0,
+    6.5
+   ],
+   "facing": 90,
+   "action": "idle"
+  }
+ ],
+ "props": [
+  {
+   "id": "bread",
+   "item": "bread",
+   "at": [
+    0.5,
+    2.15,
+    -5.5
+   ],
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.3
+  },
+  {
+   "id": "emerald-pay",
+   "item": "emerald",
+   "at": [
+    9.5,
+    4.2,
+    6.5
+   ],
+   "heldBy": null,
+   "facing": 0,
+   "scale": 1.5
+  }
+ ],
+ "characters": [],
+ "cameras": [
+  {
+   "id": "climax",
+   "position": [
+    2.0,
+    2.0,
+    -2.0
+   ],
+   "lookAt": [
+    6.0,
+    2.0,
+    6.0
+   ],
+   "fov": 46
+  },
+  {
+   "id": "hall-wide",
+   "position": [
+    0.0,
+    2.2,
+    -8.0
+   ],
+   "lookAt": [
+    0.0,
+    1.4,
+    6.0
+   ],
+   "fov": 50
+  }
+ ]
+}

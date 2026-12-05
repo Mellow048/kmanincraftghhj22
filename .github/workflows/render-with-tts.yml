@@ -1,0 +1,115 @@
+name: Render short with Edge TTS
+
+# Generates the voice, aligned timing and sound mix on GitHub, stages the
+# composition, then renders the full MP4 and publishes it as a release asset.
+# Never runs on the owner's laptop.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Project slug under projects/<slug>"
+        required: true
+      composition:
+        description: "Remotion composition id"
+        required: true
+      voice:
+        description: "Edge TTS voice"
+        required: false
+        default: "en-US-GuyNeural"
+      rate:
+        description: "Edge TTS speaking rate"
+        required: false
+        default: "+10%"
+      gap:
+        description: "Air gap between narration clips in seconds"
+        required: false
+        default: "0.10"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install audio tools
+        run: pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+
+      - name: Install JS deps
+        run: npm ci
+
+      - name: Bootstrap assets
+        run: python3 scripts/setup_assets.py
+
+      - name: Generate Edge TTS voice
+        env:
+          SLUG: ${{ inputs.slug }}
+          VOICE: ${{ inputs.voice }}
+          RATE: ${{ inputs.rate }}
+        run: python3 scripts/tts.py "$SLUG" --voice "$VOICE" --rate="$RATE"
+
+      - name: Align narration and rebuild timing
+        env:
+          SLUG: ${{ inputs.slug }}
+          GAP: ${{ inputs.gap }}
+        run: python3 scripts/narration.py build "$SLUG" --require-alignment --gap "$GAP"
+
+      - name: Build music and effects mix
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 scripts/sound.py build "$SLUG"
+
+      - name: Stage composition
+        env:
+          COMP: ${{ inputs.composition }}
+        run: python3 scripts/setup_assets.py --stage "$COMP"
+
+      - name: Typecheck (advisory)
+        continue-on-error: true
+        run: npm run typecheck
+
+      - name: Render full film
+        env:
+          COMP: ${{ inputs.composition }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "$COMP" "out/$COMP.mp4" \
+            --codec=h264 --crf=20 --concurrency=2 --gl=swangle --timeout=240000
+          ls -la "out/$COMP.mp4"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ inputs.composition }}-mp4"
+          path: "out/${{ inputs.composition }}.mp4"
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "render-${{ github.run_number }}"
+          name: "${{ inputs.composition }} — render ${{ github.run_number }}"
+          body: |
+            Full vertical MP4 rendered by GitHub Actions with Edge TTS.
+
+            - Composition: `${{ inputs.composition }}`
+            - Project: `${{ inputs.slug }}`
+            - Voice: `${{ inputs.voice }}` (${{ inputs.rate }})
+            - Commit: `${{ github.sha }}`
+          files: "out/${{ inputs.composition }}.mp4"
+          token: ${{ secrets.GITHUB_TOKEN }}
