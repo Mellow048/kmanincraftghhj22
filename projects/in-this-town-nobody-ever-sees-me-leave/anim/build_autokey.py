@@ -17,6 +17,7 @@ Rules this staging follows (docs/retention + topics/in-this-town):
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -533,6 +534,62 @@ def _resolve_targets(node):
             _resolve_targets(v)
 
 
+def _shot_len(sid: str) -> int:
+    """frames in a shot: from anim/shots.json, the same clock the autokey reads"""
+    global _SHOT_LENS
+    try:
+        _SHOT_LENS
+    except NameError:
+        d = json.loads((HERE / "shots.json").read_text(encoding="utf-8"))
+        _SHOT_LENS = {s["id"]: s["b"] - s["a"] + 1 for s in d["shots"]}
+    return _SHOT_LENS[sid]
+
+
+def _grade(_=None):
+    """Authoritative check: is the shot's own camera subject actually in front of the lens?
+
+    The mcq gate reports this as BEHIND / SEE ("the lead figure is behind the lens", "kid not visible"). Box maths
+    in the sandbox is an approximation that disagrees with the gate, but the subject's position against the camera's
+    forward vector is exact - it is the same `_subject_state` and the same solved camera keys the render uses.
+    """
+    import sys
+    sys.path.insert(0, str(HERE.parents[2] / "scripts"))
+    from mcshort import autokey, cam_director, core, waves  # noqa: PLC0415
+
+    waves.cast_set = lambda src, out_id, mobs=(), props=(), cameras=None: src
+    core.init(HERE.parents[0].name)
+    autokey.load()
+
+    out = {}
+    for sid, s in SHOTS.items():
+        env, d, figs = autokey.auto(sid, prefix="grade")
+        cam = d["cam"]
+        # the subject the camera solver actually aimed at (its own key name, not the renderer's),
+        # and the mob KEYS from the direction (figs is the {id: height} table, which _subject_state cannot use)
+        subj = (s["cam"].get("subject") if isinstance(s["cam"], dict) else None) or ""
+        lead = subj.split(",")[0].replace("face:", "").replace("two:", "").strip()
+        keys = d.get("mobs") or {}
+        st0 = cam_director._subject_state(subj, 0, keys, figs, {}) if subj else None
+        if st0 is None:
+            continue
+        n = _shot_len(sid) - 1
+        behind = []
+        for f in (0, 2, 4, n // 2, n):
+            a, b, k = core.seg(cam, f)
+            pos = core.lerp(a["pos"], b["pos"], k)
+            look = core.lerp(a["look"], b["look"], k)
+            st = cam_director._subject_state(subj, f, keys, figs, {})
+            fw = [look[i] - pos[i] for i in range(3)]
+            nf = math.sqrt(sum(v * v for v in fw)) or 1e-6
+            pv = [st["pos"][i] - pos[i] for i in range(3)]
+            npv = math.sqrt(sum(v * v for v in pv)) or 1e-6
+            if sum(fw[i] * pv[i] for i in range(3)) / (nf * npv) < -0.10:
+                behind.append(f)
+        if behind:
+            out[sid] = behind
+    return out
+
+
 def main() -> None:
     import sys
     sys.path.insert(0, str(HERE.parents[2] / "scripts"))
@@ -542,6 +599,8 @@ def main() -> None:
     if bad:
         raise SystemExit(f"camera presets cam_director does not know: {bad}")
     _resolve_targets(PROJECT["shots"])
+    behind = _grade(None)
+    print(f"subject check: {len(behind)} shot(s) with the camera pointing away from its own lead: {sorted(behind)}")
     bad = [(sid, who, act["kind"], act["target"]) for sid, s in PROJECT["shots"].items()
            for who, lst in (s.get("acts") or {}).items() for act in lst
            if act.get("target") is not None and not (isinstance(act["target"], list) and len(act["target"]) == 3)]
