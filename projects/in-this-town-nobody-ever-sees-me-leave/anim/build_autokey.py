@@ -557,7 +557,7 @@ def _grade(_=None):
     from mcshort import autokey, cam_director, core, waves  # noqa: PLC0415
 
     waves.cast_set = lambda src, out_id, mobs=(), props=(), cameras=None: src
-    core.init(HERE.parents[0].name)
+    core.init(HERE.parent.name)   # project folder name (anim/ -> <slug>/ -> projects/<slug>)
     autokey.load()
 
     out = {}
@@ -578,7 +578,10 @@ def _grade(_=None):
             a, b, k = core.seg(cam, f)
             pos = core.lerp(a["pos"], b["pos"], k)
             look = core.lerp(a["look"], b["look"], k)
-            st = cam_director._subject_state(subj, f, keys, figs, {})
+            # the solver resolves a bare cast id through `keys`, so the subject STRING has to go in, not the id
+            st = cam_director._subject_state(
+                subj if subj in ("",) or ":" in subj else subj,
+                f, keys, figs, {})
             fw = [look[i] - pos[i] for i in range(3)]
             nf = math.sqrt(sum(v * v for v in fw)) or 1e-6
             pv = [st["pos"][i] - pos[i] for i in range(3)]

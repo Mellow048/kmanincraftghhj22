@@ -230,14 +230,22 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
             return {"pos": st["at"], "top": [st["at"][0], st["at"][1] + st["h"], st["at"][2]], "fwd": core.fwd(st["facing"], 1.0), "h": st["h"], "min_d": max(2.15, st["h"] * 1.18)}
         pt = core.spot(subj, None)
         if pt:
-            return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
+            # a resolved landmark point IS the thing (the bell hangs at y 7.5, the gate arch spans y 2.6-4.2): frame
+            # it where it is, not 0.75 above the ground under it
+            return {"pos": list(pt), "top": [pt[0], pt[1] + 1.0, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
     elif isinstance(subj, dict):
         if "at" in subj:
             pt = core.spot(subj["at"], None) if isinstance(subj["at"], str) else list(subj["at"])
             h = float(subj.get("h", 1.5))
+            # a point subj may carry its own vertical offset (`mid`: the point is the object's centre, not its
+            # feet). Without `mid` the framing centre drops mid/2 below the thing it frames: `detail:gate` at
+            # [0, 2.6, -0.5] was framed with the lens aimed 1.85 blocks under the arch.
+            mid = subj.get("mid")
+            pos = [pt[0], pt[1] + (float(mid) - h * 0.5 if mid is not None else 0.0), pt[2]]
             fc = subj.get("facing", 0.0)
             fwd = core.fwd(float(fc), 1.0) if isinstance(fc, (int, float)) else [0.0, 0.0, 1.0]
-            return {"pos": pt, "top": [pt[0], pt[1] + h, pt[2]], "fwd": fwd, "h": h, "min_d": float(subj.get("min_d", 1.6))}
+            return {"pos": pos, "top": [pos[0], pos[1] + h, pos[2]], "fwd": fwd, "h": h,
+                    "min_d": float(subj.get("min_d", 1.6))}
     elif isinstance(subj, (list, tuple)) and len(subj) == 3:
         pt = list(subj)
         return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
@@ -427,6 +435,11 @@ def is_director_cam(c: dict) -> bool:
     return bool(c.get("shot") or c.get("shots") or c.get("subject") or c.get("reveal"))
 
 
+# The first frames of a shot are its own framing, never a blend from the shot before it. `eval_part` uses this as
+# the blend gate: at f < BLEND_START_F it returns the shot's own target pose unchanged (see the note there).
+BLEND_START_F = 3.0
+
+
 def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool, camera_style: str = "in-this-town"):
     """Build dense continuous CamKey list for one shot in Sketch_Engine style, returning (cam_keys, end_pose, whips)."""
     c = dict(s_spec.get("cam") or {})
@@ -520,13 +533,12 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         p = parts[idx]
         tgt = _shot_target(p, f, p["f0"], p["f1"], keys, heights, set_mobs, cells)
         if idx == 0:
-            if prev_pose is None or c.get("cut") or p["move"] == "cut" or not continuous:
-                return tgt
-            blend_f = max(4.0, float(p["blend"]) * FPS)
-            if blend_f <= 0 or f >= blend_f:
-                return tgt
-            w = _ease_fn(p["ease"])(_clamp(f / blend_f, 0.0, 1.0))
-            return _mix_pose(prev_pose, tgt, w, p["arc"], cells)
+            # A shot aims at its OWN subject from frame 0. Blending the opening frames from the previous shot's pose
+            # left 13 of 54 shots in in-this-town (2026-12-05) pointing away from the figure they name - the gate
+            # reads that as BEHIND / OPEN / "the lead figure is behind the lens", and it is also just wrong: the new
+            # shot exists to show something the old one could not. A cut is a cut; the moves inside the shot still
+            # blend (see below).
+            return tgt
         blend_f = max(3.0, float(p["blend"]) * FPS)
         if p["move"] == "cut" or blend_f <= 0 or (f - p["f0"]) >= blend_f:
             return tgt
