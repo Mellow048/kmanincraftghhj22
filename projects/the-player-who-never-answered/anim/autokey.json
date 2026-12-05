@@ -71,41 +71,42 @@
     "01": {
       "set": "server-spawn",
       "cam": {
-        "shot": "wide",
-        "subject": "finn",
-        "azimuth": -18,
-        "azimuthTo": 8,
-        "elevation": 8,
-        "elevationTo": 5,
-        "fov": 52,
-        "fovTo": 46
+        "shot": "two_shot",
+        "azimuth": -12,
+        "azimuthTo": 12,
+        "elevation": 5,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 45,
+        "subject": "two:finn,mom",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
-            0.0,
-            0.0,
-            -4.0
+            -2.6,
+            1.5,
+            -1.0
           ],
           "facing": 180,
           "look": "cam"
         },
         "mom": {
           "at": [
-            -4.6,
-            0.0,
-            0.6
+            -1.0,
+            1.0,
+            -1.0
           ],
-          "facing": 20,
+          "facing": 180,
           "look": "finn"
         },
         "owner": {
           "at": [
-            4.4,
-            0.0,
-            -1.2
+            0.6,
+            1.0,
+            -1.0
           ],
-          "facing": 340,
+          "facing": 180,
           "look": "finn"
         }
       },
@@ -165,12 +166,10 @@
             "id": "finn"
           },
           {
-            "name": "sign",
-            "at": [
-              0.0,
-              2.0,
-              -6.0
-            ]
+            "id": "mom"
+          },
+          {
+            "id": "owner"
           }
         ],
         "open": true
@@ -179,22 +178,24 @@
     "02": {
       "set": "server-spawn",
       "cam": {
-        "shot": "medium",
+        "shot": "wide",
+        "azimuth": -14,
+        "azimuthTo": 10,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46,
         "subject": "finn",
-        "blend": 0.3,
-        "azimuth": 14,
-        "azimuthTo": -10,
-        "fov": 44,
-        "fovTo": 40
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
-            0.0,
-            0.0,
-            -4.0
+            -1.0,
+            1.0,
+            -1.0
           ],
-          "facing": 200,
+          "facing": 180,
           "look": "cam"
         }
       },
@@ -207,7 +208,7 @@
           },
           {
             "kind": "shakeHead",
-            "f": "@answered",
+            "f": "@server",
             "len": 24
           }
         ]
@@ -240,37 +241,40 @@
             "id": "finn"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "03": {
       "set": "server-spawn",
       "cam": {
-        "shot": "over_shoulder",
-        "subject": "finn",
-        "blend": 0.3,
-        "azimuth": 150,
-        "azimuthTo": 130,
-        "fov": 46,
-        "fovTo": 42
+        "shot": "two_shot",
+        "azimuth": -12,
+        "azimuthTo": 12,
+        "elevation": 5,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 45,
+        "subject": "two:finn,bully",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
+            -1.8,
             0.0,
-            0.0,
-            -4.0
+            -1.0
           ],
           "facing": 180,
           "look": "cam"
         },
         "bully": {
           "at": [
-            1.8,
-            0.0,
-            -3.6
+            -0.2,
+            1.0,
+            -1.0
           ],
-          "facing": 320,
+          "facing": 180,
           "look": "finn"
         }
       },
@@ -285,7 +289,7 @@
         "bully": [
           {
             "kind": "point",
-            "f": "@rude",
+            "f": "@he",
             "len": 24,
             "target": [
               0.0,
@@ -319,45 +323,43 @@
             "id": "finn"
           },
           {
-            "name": "sign",
-            "at": [
-              0.0,
-              1.7,
-              -5.4
-            ]
+            "id": "bully"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "04": {
       "set": "finn-room",
       "cam": {
         "shot": "two_shot",
-        "subject": "two:finn,bro",
-        "blend": 0.32,
-        "azimuth": -14,
+        "azimuth": -12,
         "azimuthTo": 12,
-        "fov": 44,
-        "fovTo": 40
+        "elevation": 5,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 45,
+        "subject": "two:finn,bro",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
-            0.0,
-            0.0,
-            1.6
+            -0.8,
+            6.0,
+            0.0
           ],
           "facing": 180,
           "look": "bro"
         },
         "bro": {
           "at": [
-            0.0,
-            0.0,
-            -1.8
+            0.8,
+            6.0,
+            0.0
           ],
-          "facing": 0,
+          "facing": 180,
           "look": "finn"
         }
       },
@@ -377,7 +379,7 @@
           },
           {
             "kind": "wave",
-            "f": "@out",
+            "f": "@put",
             "len": 20
           }
         ]
@@ -392,27 +394,28 @@
           }
         ],
         "open": true
-      }
+      },
+      "cut": true
     },
     "05": {
       "set": "finn-house",
       "cam": {
-        "shot": "dolly_focus",
-        "subject": "finn",
-        "blend": 0.34,
-        "azimuth": -22,
-        "azimuthTo": 6,
+        "shot": "wide",
+        "azimuth": -14,
+        "azimuthTo": 10,
         "elevation": 7,
-        "elevationTo": 4,
-        "fov": 48,
-        "fovTo": 44
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46,
+        "subject": "finn",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
             0.0,
             0.0,
-            2.4
+            0.0
           ],
           "facing": 180,
           "look": "cam"
@@ -427,7 +430,7 @@
           },
           {
             "kind": "handsBehindBack",
-            "f": "@night",
+            "f": "@wasn't",
             "len": 30
           }
         ]
@@ -436,36 +439,31 @@
         "see": [
           {
             "id": "finn"
-          },
-          {
-            "name": "door",
-            "at": [
-              0.0,
-              1.4,
-              -2.0
-            ]
           }
         ],
         "open": true
-      }
+      },
+      "cut": true
     },
     "06": {
       "set": "finn-house",
       "cam": {
-        "shot": "face_closeup",
-        "subject": "face:finn",
-        "blend": 0.3,
-        "azimuth": 10,
-        "azimuthTo": -8,
-        "fov": 42,
-        "fovTo": 36
+        "shot": "wide",
+        "azimuth": -14,
+        "azimuthTo": 10,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46,
+        "subject": "finn",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
             0.0,
             0.0,
-            2.0
+            0.0
           ],
           "facing": 180,
           "look": "cam"
@@ -505,28 +503,31 @@
             "id": "finn"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "07": {
       "set": "server-spawn",
       "cam": {
-        "shot": "reaction_closeup",
-        "subject": "face:owner",
-        "blend": 0.3,
-        "azimuth": 12,
-        "azimuthTo": -10,
-        "fov": 42,
-        "fovTo": 36
+        "shot": "wide",
+        "azimuth": -14,
+        "azimuthTo": 10,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46,
+        "subject": "owner",
+        "blend": 0.0
       },
       "figs": {
         "owner": {
           "at": [
-            4.4,
-            0.0,
-            -1.2
+            -1.0,
+            1.0,
+            -1.0
           ],
-          "facing": 200,
+          "facing": 180,
           "look": "cam"
         }
       },
@@ -569,46 +570,49 @@
             "id": "owner"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "08": {
       "set": "server-spawn",
       "cam": {
         "shot": "two_shot",
+        "azimuth": -12,
+        "azimuthTo": 12,
+        "elevation": 5,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 45,
         "subject": "two:owner,mom",
-        "blend": 0.32,
-        "azimuth": -16,
-        "azimuthTo": 10,
-        "fov": 46,
-        "fovTo": 42
+        "blend": 0.0
       },
       "figs": {
         "owner": {
           "at": [
-            -4.8,
-            0.0,
-            3.0
+            -2.6,
+            1.5,
+            -1.0
           ],
-          "facing": 160,
+          "facing": 180,
           "look": "mom"
         },
         "mom": {
           "at": [
-            -1.6,
-            0.0,
-            4.2
+            -1.0,
+            1.0,
+            -1.0
           ],
-          "facing": 200,
+          "facing": 180,
           "look": "owner"
         },
         "bro": {
           "at": [
-            1.8,
-            0.0,
-            4.2
+            0.6,
+            1.0,
+            -1.0
           ],
-          "facing": 220,
+          "facing": 180,
           "look": "owner"
         }
       },
@@ -623,14 +627,14 @@
         "mom": [
           {
             "kind": "nod",
-            "f": "@walked",
+            "f": "@logged",
             "len": 22
           }
         ],
         "bro": [
           {
             "kind": "walk",
-            "f": "@single",
+            "f": "@one",
             "len": 40
           }
         ]
@@ -647,35 +651,31 @@
             "id": "bro"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "09": {
       "set": "finn-house",
       "cam": {
-        "shot": "prop_closeup",
-        "subject": {
-          "at": [
-            -6.0,
-            0.6,
-            11.0
-          ],
-          "h": 0.9
-        },
-        "blend": 0.3,
-        "azimuth": 8,
-        "azimuthTo": -6,
-        "fov": 42,
-        "fovTo": 34
+        "shot": "wide",
+        "azimuth": -14,
+        "azimuthTo": 10,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46,
+        "subject": "grief",
+        "blend": 0.0
       },
       "figs": {
         "grief": {
           "at": [
-            -10.6,
             0.0,
-            9.4
+            0.0,
+            0.0
           ],
-          "facing": 160,
+          "facing": 180,
           "look": "cam"
         }
       },
@@ -688,7 +688,7 @@
           },
           {
             "kind": "walk",
-            "f": "@But",
+            "f": "@The",
             "len": 40
           }
         ]
@@ -697,67 +697,60 @@
         "see": [
           {
             "id": "grief"
-          },
-          {
-            "name": "chest",
-            "at": [
-              -6.4,
-              0.4,
-              10.4
-            ]
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "10": {
       "set": "spawn-rally",
       "cam": {
-        "shot": "establishing",
-        "subject": "owner",
-        "blend": 0.35,
-        "azimuth": -26,
-        "azimuthTo": -8,
-        "elevation": 9,
-        "elevationTo": 5,
-        "fov": 52,
-        "fovTo": 46
+        "shot": "two_shot",
+        "azimuth": -12,
+        "azimuthTo": 12,
+        "elevation": 5,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 45,
+        "subject": "two:owner,fa",
+        "blend": 0.0
       },
       "figs": {
         "owner": {
           "at": [
+            -3.4,
             0.0,
-            0.0,
-            -3.7
+            -1.0
           ],
           "facing": 180,
           "look": "cam"
         },
         "fa": {
           "at": [
-            -3.4,
+            -1.8,
             0.0,
-            1.4
+            -1.0
           ],
-          "facing": 20,
+          "facing": 180,
           "look": "owner"
         },
         "fb": {
           "at": [
-            3.4,
-            0.0,
-            1.4
+            -0.2,
+            1.0,
+            -1.0
           ],
-          "facing": 340,
+          "facing": 180,
           "look": "owner"
         },
         "fc": {
           "at": [
-            0.0,
-            0.0,
-            3.6
+            1.4,
+            1.0,
+            -1.0
           ],
-          "facing": 0,
+          "facing": 180,
           "look": "owner"
         }
       },
@@ -770,7 +763,7 @@
           },
           {
             "kind": "point",
-            "f": "@school",
+            "f": "@So",
             "len": 26,
             "target": [
               0.0,
@@ -782,14 +775,14 @@
         "fa": [
           {
             "kind": "walk",
-            "f": "@used",
+            "f": "@asked",
             "len": 50
           }
         ],
         "fb": [
           {
             "kind": "walk",
-            "f": "@used",
+            "f": "@asked",
             "len": 50
           }
         ]
@@ -804,37 +797,36 @@
           },
           {
             "id": "fb"
+          },
+          {
+            "id": "fc"
           }
         ],
         "open": true
-      }
+      },
+      "cut": true
     },
     "11": {
       "set": "spawn-rally",
       "cam": {
-        "shot": "prop_closeup",
-        "subject": {
-          "at": [
-            0.0,
-            1.4,
-            9.0
-          ],
-          "h": 1.2
-        },
-        "blend": 0.3,
-        "azimuth": -10,
-        "azimuthTo": 8,
-        "fov": 40,
-        "fovTo": 34
+        "shot": "wide",
+        "azimuth": -14,
+        "azimuthTo": 10,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46,
+        "subject": "owner",
+        "blend": 0.0
       },
       "figs": {
         "owner": {
           "at": [
-            0.0,
-            0.0,
-            5.2
+            -1.0,
+            1.0,
+            -1.0
           ],
-          "facing": 0,
+          "facing": 180,
           "look": "cam"
         }
       },
@@ -847,7 +839,7 @@
           },
           {
             "kind": "point",
-            "f": "@Finn",
+            "f": "@and",
             "len": 24,
             "target": [
               0.0,
@@ -878,45 +870,43 @@
       "compose": {
         "see": [
           {
-            "name": "sign",
-            "at": [
-              0.0,
-              1.6,
-              9.0
-            ]
+            "id": "owner"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "12": {
       "set": "spawn-rally",
       "cam": {
         "shot": "two_shot",
-        "subject": "two:finn,owner",
-        "blend": 0.32,
-        "azimuth": -16,
+        "azimuth": -12,
         "azimuthTo": 12,
-        "fov": 46,
-        "fovTo": 42
+        "elevation": 5,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 45,
+        "subject": "two:finn,owner",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
+            -1.8,
             0.0,
-            0.0,
-            -0.6
+            -1.0
           ],
           "facing": 180,
           "look": "owner"
         },
         "owner": {
           "at": [
-            0.0,
-            0.0,
-            4.7
+            -0.2,
+            1.0,
+            -1.0
           ],
-          "facing": 0,
+          "facing": 180,
           "look": "finn"
         }
       },
@@ -970,48 +960,49 @@
             "id": "owner"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "13": {
       "set": "spawn-rally",
       "cam": {
-        "shot": "wide",
-        "subject": "finn",
-        "blend": 0.34,
-        "azimuth": 22,
-        "azimuthTo": -6,
-        "elevation": 8,
-        "elevationTo": 5,
+        "shot": "two_shot",
+        "azimuth": -12,
+        "azimuthTo": 12,
+        "elevation": 5,
+        "elevationTo": 4,
         "fov": 50,
-        "fovTo": 44
+        "fovTo": 45,
+        "subject": "two:finn,owner",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
-            0.0,
-            0.0,
-            -0.6
+            -2.6,
+            1.5,
+            -1.0
           ],
           "facing": 180,
           "look": "cam"
         },
         "owner": {
           "at": [
-            4.6,
-            0.0,
-            2.2
+            -1.0,
+            1.0,
+            -1.0
           ],
-          "facing": 340,
+          "facing": 180,
           "look": "finn"
         },
         "fa": {
           "at": [
-            -2.8,
-            0.0,
-            2.4
+            0.6,
+            1.0,
+            -1.0
           ],
-          "facing": 20,
+          "facing": 180,
           "look": "finn"
         }
       },
@@ -1026,14 +1017,14 @@
         "owner": [
           {
             "kind": "wave",
-            "f": "@everything",
+            "f": "@right.",
             "len": 28
           }
         ],
         "fa": [
           {
             "kind": "jump",
-            "f": "@everything",
+            "f": "@right.",
             "len": 24
           }
         ]
@@ -1061,28 +1052,34 @@
           },
           {
             "id": "owner"
+          },
+          {
+            "id": "fa"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "14": {
       "set": "spawn-rally",
       "cam": {
-        "shot": "face_closeup",
-        "subject": "face:finn",
-        "blend": 0.3,
-        "azimuth": -8,
-        "azimuthTo": 8,
-        "fov": 42,
-        "fovTo": 36
+        "shot": "wide",
+        "azimuth": -14,
+        "azimuthTo": 10,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 52,
+        "fovTo": 46,
+        "subject": "finn",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
-            0.0,
-            0.0,
-            -3.6
+            -1.0,
+            1.0,
+            -1.0
           ],
           "facing": 180,
           "look": "cam"
@@ -1118,39 +1115,40 @@
             "id": "finn"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "15": {
       "set": "server-spawn",
       "cam": {
-        "shot": "wide",
-        "subject": "finn",
-        "blend": 0.34,
-        "azimuth": -20,
-        "azimuthTo": 6,
-        "elevation": 7,
+        "shot": "two_shot",
+        "azimuth": -12,
+        "azimuthTo": 12,
+        "elevation": 5,
         "elevationTo": 4,
         "fov": 50,
-        "fovTo": 44
+        "fovTo": 45,
+        "subject": "two:finn,owner",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
+            -1.8,
             0.0,
-            0.0,
-            -3.2
+            -1.0
           ],
           "facing": 180,
           "look": "cam"
         },
         "owner": {
           "at": [
-            4.5,
-            0.0,
-            -0.8
+            -0.2,
+            1.0,
+            -1.0
           ],
-          "facing": 340,
+          "facing": 180,
           "look": "finn"
         }
       },
@@ -1163,7 +1161,7 @@
           },
           {
             "kind": "look",
-            "f": "@one",
+            "f": "@on",
             "len": 30,
             "at": [
               0.0,
@@ -1175,7 +1173,7 @@
         "owner": [
           {
             "kind": "nod",
-            "f": "@one",
+            "f": "@on",
             "len": 22
           }
         ]
@@ -1204,45 +1202,43 @@
             "id": "finn"
           },
           {
-            "name": "sign",
-            "at": [
-              0.0,
-              1.8,
-              -5.4
-            ]
+            "id": "owner"
           }
         ],
-        "open": false
-      }
+        "open": true
+      },
+      "cut": true
     },
     "16": {
       "set": "server-spawn",
       "cam": {
-        "shot": "medium",
-        "subject": "finn",
-        "blend": 0.3,
-        "azimuth": 10,
-        "azimuthTo": -8,
-        "fov": 46,
-        "fovTo": 42
+        "shot": "two_shot",
+        "azimuth": -12,
+        "azimuthTo": 12,
+        "elevation": 5,
+        "elevationTo": 4,
+        "fov": 50,
+        "fovTo": 45,
+        "subject": "two:finn,owner",
+        "blend": 0.0
       },
       "figs": {
         "finn": {
           "at": [
+            -1.8,
             0.0,
-            0.0,
-            -3.2
+            -1.0
           ],
           "facing": 180,
           "look": "cam"
         },
         "owner": {
           "at": [
-            2.2,
-            0.0,
-            -3.5
+            -0.2,
+            1.0,
+            -1.0
           ],
-          "facing": 340,
+          "facing": 180,
           "look": "cam"
         }
       },
@@ -1255,14 +1251,14 @@
           },
           {
             "kind": "wave",
-            "f": "@server",
+            "f": "@subscribe",
             "len": 30
           }
         ],
         "owner": [
           {
             "kind": "wave",
-            "f": "@server",
+            "f": "@subscribe",
             "len": 28
           }
         ]
@@ -1277,7 +1273,8 @@
           }
         ],
         "open": true
-      }
+      },
+      "cut": true
     }
   }
 }
