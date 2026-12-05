@@ -49,10 +49,16 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     for vox in sorted(sets_dir.glob("*.voxel.json")):
         set_id = json.loads(vox.read_text(encoding="utf-8")).get("id") or vox.stem.replace(".voxel", "")
         out = stage_root / set_id
-        subprocess.run(
+        r = subprocess.run(
             ["node", str(ROOT / "src" / "director" / "mc.ts"), "mc-stage", str(vox), "--out", str(out)],
-            cwd=ROOT, check=True,
+            cwd=ROOT, capture_output=True, text=True,
         )
+        if r.returncode:
+            # check=True used to throw the command's own explanation away, which is why a staging failure in CI
+            # showed only a CalledProcessError traceback
+            sys.stdout.write(r.stdout)
+            sys.stderr.write(r.stderr)
+            raise SystemExit(f"mc-stage {vox.name} failed (exit {r.returncode})")
         bd = sets_dir / f"{set_id}.backdrop.json"
         if bd.is_file():
             shutil.copy2(bd, out / "backdrop.json")
