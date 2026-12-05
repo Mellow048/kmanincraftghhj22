@@ -244,13 +244,18 @@ def build_town_dawn() -> dict:
     for x in range(-20, 21, 8):
         fill((x, 2, 1), (x, 3, 1), "ww")
     for z in (-2, -6, -10):
-        blk((1, 0, z), "la")
-        blk((-1, 0, z), "la")
-    # the queue that forms at the gate: hay bales and barrels pulled out as seats/stands
-    for x in (-2, 0, 2):
+        # lantern posts beside the gate road, not in it: the dawn shots walk x -1.4..1.6 through here
+        blk((3, 0, z), "ol")
+        blk((3, 1, z), "la")
+        blk((-3, 0, z), "ol")
+        blk((-3, 1, z), "la")
+    # the queue that forms at the gate: hay bales and barrels pulled out as seats/stands.
+    # Out of the road (x -2..2) on purpose: shots 47-53 walk the crowd out through the gate at dawn, and furniture
+    # across the mouth made mc-stage refuse them (INSIDE_BLOCK) and the framing check bury them.
+    for x in (-9, -7, 7, 9):
         blk((x, 0, 6), "hy")
-    blk((4, 0, 6), "ba")
-    blk((-4, 0, 6), "ba")
+    blk((4, 0, 8), "ba")
+    blk((-4, 0, 8), "ba")
     for x in range(-22, 23, 5):
         blk((x, 0, -25), "po")
         blk((x + 2, 0, -26), "da")

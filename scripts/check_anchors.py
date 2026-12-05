@@ -99,17 +99,26 @@ def main(argv: list[str]) -> int:
             for sid, s in spec["shots"].items():
                 grid = grids.get(s.get("set")) or {}
                 for fid, fs in (s.get("figs") or {}).items():
-                    at = (fs or {}).get("at")
-                    if not at:
-                        continue
+                    fs = fs or {}
+                    # a walk route crosses ground a static spot never touches: sample every leg, not just `at`
+                    pts = [fs["at"]] if fs.get("at") else []
+                    walk = fs.get("walk")
+                    if walk:
+                        vias = [[float(c) for c in v] for v in walk.get("via") or []]
+                        for a, b in zip(vias, vias[1:]):
+                            steps = max(2, int(math.dist((a[0], a[2]), (b[0], b[2])) / 0.25))
+                            pts += [[a[i] + (b[i] - a[i]) * k / steps for i in range(3)] for k in range(steps + 1)]
+                        pts = pts or vias
                     h = height.get(fid, 1.8)
-                    for dx in (-0.3, 0.0, 0.3):
-                        for dz in (-0.3, 0.0, 0.3):
-                            x = int(math.floor(at[0] + dx))
-                            z = int(math.floor(at[2] + dz))
-                            for y in range(int(math.floor(at[1])), int(math.floor(at[1] + h))):
-                                if (x, y, z) in grid:
-                                    errs.append(f"{sid}: {fid} stands inside block '{grid[(x, y, z)]}' at {[x, y, z]}")
+                    for at in pts:
+                        for dx in (-0.3, 0.0, 0.3):
+                            for dz in (-0.3, 0.0, 0.3):
+                                x = int(math.floor(at[0] + dx))
+                                z = int(math.floor(at[2] + dz))
+                                for y in range(int(math.floor(at[1])), int(math.floor(at[1] + h))):
+                                    if (x, y, z) in grid:
+                                        errs.append(f"{sid}: {fid} passes through block '{grid[(x, y, z)]}' at "
+                                                    f"{[x, y, z]} (at {[round(v, 1) for v in at]})")
 
         if errs:
             bad += 1
