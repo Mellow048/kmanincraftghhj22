@@ -19,13 +19,12 @@
   "lv": "oak_leaves",
   "os": "oak_slab",
   "ost": "oak_stairs",
-  "of": "oak_fence",
   "sp": "spruce_planks",
   "sl": "spruce_log",
   "dop": "dark_oak_planks",
   "dol": "dark_oak_log",
   "gl": "glass",
-  "gp": "glass_pane",
+  "gp": "glass",
   "la": "lantern",
   "tn": "torch",
   "ba": "barrel",
@@ -42,7 +41,7 @@
   "ib": "iron_block",
   "bs": "bookshelf",
   "ct": "crafting_table",
-  "ch": "chest",
+  "ch": "barrel",
   "be": "bell",
   "co": "coal_ore",
   "io": "iron_ore",
@@ -718,7 +717,7 @@
    "id": "vein-cu",
    "position": [
     0.0,
-    1.4,
+    2.05,
     6.0
    ],
    "lookAt": [
@@ -746,7 +745,7 @@
    "id": "loose-low",
    "position": [
     3.0,
-    1.1,
+    2.05,
     2.0
    ],
    "lookAt": [

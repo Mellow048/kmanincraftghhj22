@@ -5,21 +5,20 @@
  "theme": "village",
  "mcVersion": "1.21.10",
  "palette": {
+  "a": "air",
+  "cw": "stone_bricks",
   "g": "grass_block",
   "d": "dirt",
   "cd": "coarse_dirt",
   "c": "cobblestone",
   "m": "mossy_cobblestone",
-  "cw": "cobblestone_wall",
   "sb": "stone_bricks",
   "op": "oak_planks",
   "ol": "oak_log",
   "lv": "oak_leaves",
   "os": "oak_slab",
-  "of": "oak_fence",
-  "sp": "spruce_planks",
+  "sp": "spruce_leaves",
   "sl": "spruce_log",
-  "sv": "spruce_leaves",
   "gl": "glass",
   "la": "lantern",
   "tn": "torch",
@@ -31,14 +30,11 @@
   "da": "dandelion",
   "sg": "short_grass",
   "be": "bell",
-  "cf": "campfire",
   "ww": "white_wool",
   "cs": "cobblestone_stairs",
-  "ch": "chest",
   "ct": "crafting_table",
   "fu": "furnace",
-  "bk": "bookshelf",
-  "fb": "flower_pot"
+  "bk": "bookshelf"
  },
  "ops": [
   {
@@ -275,7 +271,7 @@
     6,
     0
    ],
-   "block": "of"
+   "block": "ol"
   },
   {
    "op": "block",
@@ -284,7 +280,7 @@
     6,
     0
    ],
-   "block": "of"
+   "block": "ol"
   },
   {
    "op": "block",
@@ -3500,12 +3496,12 @@
    "id": "dawn-crowd",
    "position": [
     6.0,
-    1.9,
+    2.3,
     -9.0
    ],
    "lookAt": [
     0.4,
-    1.25,
+    1.2,
     1.0
    ],
    "fov": 52
@@ -3513,16 +3509,16 @@
   {
    "id": "dawn-gate",
    "position": [
-    -3.2,
-    1.65,
-    5.0
+    2.6,
+    2.3,
+    7.4
    ],
    "lookAt": [
-    0.6,
+    -0.6,
     1.35,
     0.0
    ],
-   "fov": 46
+   "fov": 48
   },
   {
    "id": "dawn-wide",

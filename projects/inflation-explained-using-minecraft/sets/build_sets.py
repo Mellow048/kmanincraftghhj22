@@ -29,10 +29,10 @@ HERE = Path(__file__).resolve().parent
 SAFE = {
     "grass_block", "dirt", "coarse_dirt", "stone", "cobblestone", "mossy_cobblestone", "sand", "sandstone",
     "smooth_stone", "smooth_stone_slab", "stone_bricks", "stone_brick_slab", "oak_planks", "oak_log", "oak_leaves",
-    "oak_slab", "oak_stairs", "oak_fence", "spruce_planks", "spruce_log", "spruce_leaves", "dark_oak_planks",
+    "oak_slab", "oak_stairs", "spruce_planks", "spruce_log", "spruce_leaves", "dark_oak_planks",
     "dark_oak_log", "glass", "glass_pane", "lantern", "torch", "barrel", "hay_block", "water", "poppy", "dandelion",
     "short_grass", "white_wool", "yellow_wool", "red_wool", "emerald_block", "gold_block", "iron_block",
-    "bookshelf", "crafting_table", "chest", "bell", "flower_pot", "coal_ore", "iron_ore", "deepslate", "gravel",
+    "bookshelf", "crafting_table", "bell", "flower_pot", "coal_ore", "iron_ore", "deepslate", "gravel",
     "moss_block", "lily_pad", "ladder", "rail", "oak_trapdoor",
 }
 
@@ -40,12 +40,12 @@ PAL = {
     "a": "air",
     "g": "grass_block", "d": "dirt", "cd": "coarse_dirt", "c": "cobblestone", "m": "mossy_cobblestone",
     "ss": "smooth_stone", "ssl": "smooth_stone_slab", "sb": "stone_bricks", "sbs": "stone_brick_slab",
-    "op": "oak_planks", "ol": "oak_log", "lv": "oak_leaves", "os": "oak_slab", "ost": "oak_stairs",
-    "of": "oak_fence", "sp": "spruce_planks", "sl": "spruce_log", "dop": "dark_oak_planks", "dol": "dark_oak_log",
-    "gl": "glass", "gp": "glass_pane", "la": "lantern", "tn": "torch", "ba": "barrel", "hy": "hay_block",
+    "op": "oak_planks", "ol": "oak_log", "lv": "oak_leaves", "os": "oak_slab", "ost": "oak_stairs", "sp": "spruce_planks", "sl": "spruce_log",
+    "dop": "dark_oak_planks", "dol": "dark_oak_log",
+    "gl": "glass", "gp": "glass", "la": "lantern", "tn": "torch", "ba": "barrel", "hy": "hay_block",
     "wa": "water", "po": "poppy", "da": "dandelion", "sg": "short_grass", "ww": "white_wool", "yw": "yellow_wool",
     "rw": "red_wool", "em": "emerald_block", "gb": "gold_block", "ib": "iron_block", "bs": "bookshelf",
-    "ct": "crafting_table", "ch": "chest", "be": "bell", "co": "coal_ore", "io": "iron_ore", "ds": "deepslate",
+    "ct": "crafting_table", "ch": "barrel", "be": "bell", "co": "coal_ore", "io": "iron_ore", "ds": "deepslate",
     "gr": "gravel", "mb": "moss_block", "lp": "lily_pad", "ld": "ladder", "rl": "rail", "tr": "oak_trapdoor",
 }
 
@@ -152,9 +152,9 @@ def build_market_square() -> dict:
     for x in range(-12, 13, 4):
         blk((x, 0, -8), "po")
     return _wrap("market-square", "day", OPS, PROPS, 46, 150,
-                 cameras={"stall-front": ((0.0, 1.72, -7.4), [0.0, 1.30, 0.0], 46),
-                          "board-cu": ((0.2, 1.85, -4.4), [0.0, 3.60, -2.0], 40),
-                          "counter-cu": ((-2.0, 1.35, -3.2), [0.2, 1.15, -0.6], 40),
+                 cameras={"stall-front": ((0.0, 2.10, -7.4), [0.0, 1.25, 0.0], 46),
+                          "board-cu": ((0.2, 2.15, -4.4), [0.0, 3.60, -2.0], 40),
+                          "counter-cu": ((-2.0, 2.00, -3.6), [0.2, 1.05, -0.6], 42),
                           "crowd-wide": ((0.0, 2.2, -12.5), [0.0, 1.25, 0.0], 52),
                           "square-high": ((10.0, 4.6, -14.0), [0.0, 1.2, 2.0], 56)})
 
@@ -187,9 +187,9 @@ def build_market_flooded() -> dict:
         walls((x0, 1, z0), (x0 + 6, 3, z0 + 6), "op")
         fill((x0 - 1, 4, z0 - 1), (x0 + 7, 4, z0 + 7), "sp")
     return _wrap("market-flooded", "day", OPS, PROPS, 38, 130,
-                 cameras={"stall-front": ((0.0, 1.72, -7.4), [0.0, 1.30, 0.0], 46),
-                          "flood-low": ((4.0, 1.20, 4.0), [-1.0, 0.4, 20.0], 50),
-                          "counter-cu": ((-2.0, 1.35, -3.2), [0.2, 1.15, -0.6], 40)})
+                 cameras={"stall-front": ((0.0, 2.10, -7.4), [0.0, 1.25, 0.0], 46),
+                          "flood-low": ((4.0, 2.10, 4.0), [-1.0, 0.4, 20.0], 50),
+                          "counter-cu": ((-2.0, 2.00, -3.6), [0.2, 1.05, -0.6], 42)})
 
 
 def build_emerald_mine() -> dict:
@@ -219,9 +219,9 @@ def build_emerald_mine() -> dict:
     blk((-9, -1, 4), "mb")
     blk((8, -1, 2), "mb")
     return _wrap("emerald-mine", "day", OPS, PROPS, 32, 120,
-                 cameras={"vein-cu": ((0.0, 1.40, 6.0), [0.0, 0.90, 15.0], 44),
+                 cameras={"vein-cu": ((0.0, 2.05, 6.0), [0.0, 0.90, 15.0], 44),
                           "mine-wide": ((0.0, 2.10, -9.0), [0.0, 1.20, 15.0], 52),
-                          "loose-low": ((3.0, 1.10, 2.0), [-2.0, 0.20, 8.0], 48)})
+                          "loose-low": ((3.0, 2.05, 2.0), [-2.0, 0.20, 8.0], 48)})
 
 
 def _wrap(set_id: str, preset: str, ops: list[dict], props: list[dict], fog_near: int, fog_far: int, *,
@@ -260,6 +260,8 @@ def main() -> None:
         d = fn()
         for field in ("ops", "cameras"):
             assert d[field], f"{name}: '{field}' is empty - mc-stage rejects the set (zod min(1))"
+        for cam in d["cameras"]:
+            assert cam["position"][1] >= 1.95, f"{name}: mark {cam['id']} is too low"
         for pr in d["props"]:
             for req in ("id", "item" if "item" in pr else "block", "at", "heldBy", "facing"):
                 assert req in pr, f"{name}: prop {pr.get('id')} is missing '{req}'"

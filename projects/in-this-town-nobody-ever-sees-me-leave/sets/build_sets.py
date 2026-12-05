@@ -25,8 +25,8 @@ HERE = Path(__file__).resolve().parent
 
 SAFE = {
     "grass_block", "dirt", "coarse_dirt", "stone", "cobblestone", "mossy_cobblestone", "gravel", "sand", "sandstone",
-    "oak_planks", "oak_log", "oak_leaves", "oak_slab", "oak_stairs", "oak_fence", "spruce_planks", "spruce_log",
-    "spruce_leaves", "cobblestone_wall", "stone_bricks", "mossy_stone_bricks", "iron_bars", "glass", "lantern",
+    "oak_planks", "oak_log", "oak_leaves", "oak_slab", "oak_stairs", "spruce_planks", "spruce_log",
+    "spruce_leaves", "stone_bricks", "mossy_stone_bricks", "iron_bars", "glass", "lantern",
     "torch", "barrel", "hay_block", "water", "lily_pad", "poppy", "dandelion", "short_grass", "tall_grass", "fern",
     "bell", "campfire", "white_wool", "cobblestone_stairs", "cobweb", "chest", "crafting_table", "furnace",
     "bookshelf", "white_bed", "red_bed", "oak_door", "flower_pot", "wheat", "farmland",
@@ -34,21 +34,20 @@ SAFE = {
 
 PAL = {
     "a": "air",
+    "cw": "stone_bricks",
     "g": "grass_block",
     "d": "dirt",
     "cd": "coarse_dirt",
     "c": "cobblestone",
     "m": "mossy_cobblestone",
-    "cw": "cobblestone_wall",
     "sb": "stone_bricks",
     "op": "oak_planks",
     "ol": "oak_log",
     "lv": "oak_leaves",
     "os": "oak_slab",
-    "of": "oak_fence",
     "sp": "spruce_planks",
     "sl": "spruce_log",
-    "sv": "spruce_leaves",
+    "sp": "spruce_leaves",
     "gl": "glass",
     "la": "lantern",
     "tn": "torch",
@@ -60,14 +59,11 @@ PAL = {
     "da": "dandelion",
     "sg": "short_grass",
     "be": "bell",
-    "cf": "campfire",
     "ww": "white_wool",
     "cs": "cobblestone_stairs",
-    "ch": "chest",
     "ct": "crafting_table",
     "fu": "furnace",
     "bk": "bookshelf",
-    "fb": "flower_pot",
 }
 
 OPS: list[dict] = []
@@ -115,8 +111,8 @@ def _gatehouse(night: bool) -> None:
     fill((-26, 4, -1), (-5, 4, 0), "cw")
     fill((4, 4, -1), (26, 4, 0), "cw")
     # bell frame over the gate
-    blk((-2, 6, 0), "of")
-    blk((1, 6, 0), "of")
+    blk((-2, 6, 0), "ol")
+    blk((1, 6, 0), "ol")
     blk((-1, 6, 0), "os")
     blk((0, 6, 0), "os")
     blk((0, 7, 0), "be")
@@ -185,8 +181,8 @@ def build_town_gate() -> dict:
     blk((8, 1, -6), "la")
     return _wrap("town-gate", "sunset", OPS, 36, 120,
                  cameras={"gate-wide": ((9.0, 6.4, -16.0), [0.0, 1.4, 0.0], 54),
-                          "gate-queue": ((-1.2, 1.95, -6.0), [0.2, 1.25, 6.0], 56),
-                          "gate-close": ((-2.6, 1.6, 3.4), [0.6, 1.45, 0.2], 42)})
+                          "gate-queue": ((-1.2, 2.35, -6.0), [0.2, 1.25, 6.0], 56),
+                          "gate-close": ((-2.6, 2.25, 4.6), [0.6, 1.35, 0.2], 44)})
 
 
 def build_night_road() -> dict:
@@ -198,7 +194,7 @@ def build_night_road() -> dict:
             blk((x, 0, z), "ol")
             blk((x, 1, z), "ol")
             blk((x, 2, z), "ol")
-            fill((x - 2, 3, z - 2), (x + 2, 5, z + 2), "sv")
+            fill((x - 2, 3, z - 2), (x + 2, 5, z + 2), "sp")
         if z > 22:
             blk((-4, 0, z), "ol")
             blk((-4, 1, z), "ol")
@@ -223,17 +219,17 @@ def build_night_road() -> dict:
     walls((6, 0, 32), (6, 2, 40), "sp")
     walls((11, 0, 32), (11, 2, 40), "sp")
     fill((6, 0, 32), (11, 1, 32), "a")
-    fill((6, 3, 31), (11, 3, 41), "sv")
-    blk((8, 0, 38), "cf")
+    fill((6, 3, 31), (11, 3, 41), "sp")
+    blk((8, 0, 38), "tn")
     blk((9, 1, 37), "la")
     blk((8, 0, 36), "ba")
     for z in (12, 22, 44):
         blk((4, 0, z), "po")
         blk((-5, 0, z + 1), "da")
     return _wrap("night-road", "night", OPS, 24, 96,
-                 cameras={"road-walk": ((0.6, 1.75, 4.0), [0.0, 1.30, 12.0], 54),
-                          "road-back": ((-1.4, 1.70, 14.0), [0.2, 1.25, 4.0], 52),
-                          "road-pool": ((-3.0, 1.85, 40.0), [-10.0, 1.05, 33.0], 48),
+                 cameras={"road-walk": ((0.6, 2.15, 4.0), [0.0, 1.25, 12.0], 54),
+                          "road-back": ((-1.4, 2.15, 14.0), [0.2, 1.20, 4.0], 52),
+                          "road-pool": ((-4.0, 2.35, 24.0), [-10.5, 0.60, 34.0], 50),
                           "road-far": ((6.5, 8.5, 20.0), [0.0, 1.2, 33.0], 54)})
 
 
@@ -259,8 +255,8 @@ def build_town_dawn() -> dict:
         blk((x, 0, -25), "po")
         blk((x + 2, 0, -26), "da")
     return _wrap("town-dawn", "day", OPS, 36, 124,
-                 cameras={"dawn-crowd": ((6.0, 1.90, -9.0), [0.4, 1.25, 1.0], 52),
-                          "dawn-gate": ((-3.2, 1.65, 5.0), [0.6, 1.35, 0.0], 46),
+                 cameras={"dawn-crowd": ((6.0, 2.30, -9.0), [0.4, 1.20, 1.0], 52),
+                          "dawn-gate": ((2.6, 2.30, 7.4), [-0.6, 1.35, 0.0], 48),
                           "dawn-wide": ((12.0, 3.6, -16.0), [0.0, 1.3, 2.0], 56)})
 
 
@@ -275,10 +271,10 @@ def build_night_yard() -> dict:
     fill((-8, 4, -7), (3, 4, -4), "sp")
     fill((-4, 1, -5), (-3, 2, -5), "gl")
     blk((-5, 0, -5), "la")
-    blk((-2, 2, -6), "fb")
+    blk((-2, 2, -6), "la")
     # the fence along the road, a gate in it, a barrel and the dirt where the lantern lands
     for z in range(-2, 14, 2):
-        blk((-3, 0, z), "of")
+        blk((-3, 0, z), "ol")
     blk((-3, 0, 6), "a")
     blk((-3, 0, 5), "ba")
     for x in (-6, -8, 4):
@@ -292,8 +288,8 @@ def build_night_yard() -> dict:
         blk((x, 1, 16), "ol")
         fill((x - 1, 2, 15), (x + 1, 4, 17), "lv")
     return _wrap("night-yard", "night", OPS, 18, 70,
-                 cameras={"yard-window": ((3.4, 1.7, 6.4), [-0.4, 1.5, -1.0], 46),
-                          "yard-fence": ((-3.0, 1.6, 4.0), [0.6, 1.3, -2.0], 48)})
+                 cameras={"yard-window": ((3.4, 2.25, 6.4), [-0.4, 1.45, -1.0], 48),
+                          "yard-fence": ((-3.0, 2.25, 4.0), [0.6, 1.25, -2.0], 50)})
 
 
 def _wrap(set_id: str, preset: str, ops: list[dict], fog_near: int, fog_far: int, *, cameras: dict) -> dict:
@@ -305,7 +301,7 @@ def _wrap(set_id: str, preset: str, ops: list[dict], fog_near: int, fog_far: int
         "id": set_id,
         "theme": "village",
         "mcVersion": "1.21.10",
-        "palette": {k: v for k, v in PAL.items() if k != "a"},
+        "palette": {k: v for k, v in PAL.items()},
         "ops": list(ops),
         "sky": {"preset": preset, "fogNear": fog_near, "fogFar": fog_far},
         "mobs": [],
@@ -330,6 +326,8 @@ def main() -> None:
         d = fn()
         for field in ("ops", "cameras"):
             assert d[field], f"{name}: '{field}' is empty - mc-stage rejects the set (zod min(1))"
+        for cam in d["cameras"]:                      # a mark under 2 blocks is inside the cast it watches
+            assert cam["position"][1] >= 1.95, f"{name}: mark {cam['id']} is too low ({cam['position'][1]})"
         (HERE / f"{name}.voxel.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
         print(f"wrote sets/{name}.voxel.json  ({len(d['ops'])} ops, {len(d['cameras'])} marks)")
 
