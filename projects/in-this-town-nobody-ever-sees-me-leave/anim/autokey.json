@@ -220,7 +220,7 @@
         "leaver-a": [
           {
             "kind": "lift",
-            "f": "@lantern",
+            "f": "@one",
             "len": 30
           }
         ],
@@ -883,7 +883,7 @@
           },
           {
             "kind": "sit",
-            "f": "@nobody",
+            "f": "@bench",
             "len": 30
           }
         ]
@@ -1414,7 +1414,7 @@
           },
           {
             "kind": "lookUp",
-            "f": "@time",
+            "f": "@awake",
             "len": 30
           }
         ]
@@ -1465,7 +1465,7 @@
           },
           {
             "kind": "headShake",
-            "f": "@alone",
+            "f": "@time",
             "len": 26
           }
         ]
@@ -1520,7 +1520,7 @@
                 -9.0
               ]
             ],
-            "start": "@away",
+            "start": "@alone",
             "speed": 0.13
           },
           "facing": 0
@@ -1543,7 +1543,7 @@
           },
           {
             "kind": "lookDown",
-            "f": "@away",
+            "f": "@alone",
             "len": 24
           }
         ]
@@ -1594,7 +1594,7 @@
           },
           {
             "kind": "expr",
-            "f": "@silence",
+            "f": "@away",
             "expr": "worried"
           }
         ]
@@ -1642,7 +1642,7 @@
           },
           {
             "kind": "carry",
-            "f": "@plan",
+            "f": "@silence",
             "len": 26
           }
         ]
@@ -1757,7 +1757,7 @@
           },
           {
             "kind": "lookUp",
-            "f": "@easy",
+            "f": "@next",
             "len": 22
           }
         ]
@@ -1804,7 +1804,7 @@
           },
           {
             "kind": "turn",
-            "f": "@smaller",
+            "f": "@easy",
             "len": 20
           }
         ]
@@ -1864,7 +1864,7 @@
           },
           {
             "kind": "fallBack",
-            "f": "@folding",
+            "f": "@smaller",
             "len": 26
           }
         ]
@@ -1911,7 +1911,7 @@
           },
           {
             "kind": "point",
-            "f": "@behind",
+            "f": "@folding",
             "len": 18,
             "target": "gate"
           }
@@ -1971,7 +1971,7 @@
           },
           {
             "kind": "place",
-            "f": "@lantern",
+            "f": "@behind",
             "len": 26
           }
         ]
@@ -2030,7 +2030,7 @@
           },
           {
             "kind": "turn",
-            "f": "@town",
+            "f": "@lantern",
             "len": 24
           }
         ]
@@ -2119,7 +2119,7 @@
           },
           {
             "kind": "look",
-            "f": "@behind",
+            "f": "@town",
             "len": 20
           }
         ]
@@ -2188,7 +2188,7 @@
           },
           {
             "kind": "lift",
-            "f": "@pace",
+            "f": "@behind",
             "len": 22
           }
         ]
@@ -2359,7 +2359,7 @@
           },
           {
             "kind": "panicJump",
-            "f": "@lungs",
+            "f": "@ran",
             "len": 24
           }
         ]
@@ -2407,7 +2407,7 @@
           },
           {
             "kind": "crouchRun",
-            "f": "@left",
+            "f": "@lungs",
             "len": 20
           }
         ]
@@ -2464,7 +2464,7 @@
           },
           {
             "kind": "present",
-            "f": "@lantern",
+            "f": "@left",
             "len": 26
           }
         ]
@@ -2510,12 +2510,12 @@
         "lum": [
           {
             "kind": "lift",
-            "f": "@too",
+            "f": "@lantern",
             "len": 28
           },
           {
             "kind": "expr",
-            "f": "@too",
+            "f": "@lantern",
             "expr": "happy"
           }
         ]
@@ -2584,14 +2584,14 @@
           },
           {
             "kind": "carry",
-            "f": "@two",
+            "f": "@too",
             "len": 24
           }
         ],
         "kid": [
           {
             "kind": "talk",
-            "f": "@player",
+            "f": "@lantern",
             "len": 20
           }
         ]
@@ -2703,7 +2703,7 @@
           },
           {
             "kind": "point",
-            "f": "@alone",
+            "f": "@two",
             "len": 20,
             "target": "road"
           }
@@ -2711,7 +2711,7 @@
         "kid": [
           {
             "kind": "doubleTake",
-            "f": "@alone",
+            "f": "@two",
             "len": 22
           }
         ]
@@ -2762,7 +2762,7 @@
           },
           {
             "kind": "lift",
-            "f": "@mayor",
+            "f": "@alone",
             "len": 24
           }
         ]
@@ -2897,14 +2897,14 @@
           },
           {
             "kind": "lift",
-            "f": "@lantern",
+            "f": "@night",
             "len": 28
           }
         ],
         "kid": [
           {
             "kind": "talk",
-            "f": "@sunrise",
+            "f": "@single",
             "len": 22
           }
         ]
@@ -2973,14 +2973,14 @@
           },
           {
             "kind": "give",
-            "f": "@lantern",
+            "f": "@sunrise",
             "len": 26
           }
         ],
         "kid": [
           {
             "kind": "talk",
-            "f": "@want",
+            "f": "@first",
             "len": 20
           }
         ]
@@ -3033,14 +3033,14 @@
         "kid": [
           {
             "kind": "reach",
-            "f": "@lantern",
+            "f": "@want",
             "len": 24
           }
         ],
         "mayor": [
           {
             "kind": "present",
-            "f": "@lantern",
+            "f": "@want",
             "len": 24
           }
         ]
@@ -3284,7 +3284,7 @@
           },
           {
             "kind": "lift",
-            "f": "@light",
+            "f": "@alone",
             "len": 24
           }
         ]
@@ -3344,7 +3344,7 @@
           },
           {
             "kind": "expr",
-            "f": "@why",
+            "f": "@light",
             "expr": "sad"
           }
         ]

@@ -95,6 +95,16 @@ jobs:
             exit 1
           fi
 
+      - name: Preflight (sets, anchors, staging maths)
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          # every fault these catch used to surface as a failed render after a queue. The slug is the
+          # composition's kebab folder; the staging output is already on disk from the previous step.
+          SLUG=$(python3 -c "import re,sys;print(re.sub(r'(?<!^)(?=[A-Z])','-',sys.argv[1]).lower())" "$COMPOSITION")
+          test -d "projects/$SLUG" || { echo "::error title=preflight::no project folder projects/$SLUG"; exit 1; }
+          python3 scripts/preflight.py "$SLUG"
+
       - name: Verify contract
         # typecheck is a hard gate. The repo-wide voxel contract also covers projects that are not being rendered;
         # their errors are reported but do not block this render (see the 'check:' lines).

@@ -48,7 +48,7 @@ def main(argv: list[str]) -> int:
         except KeyError as e:
             fails += 1
             print(f"  ! {sid}: KeyError {e}")
-        except Exception as e:                       # a set that cannot be staged stops the walk; report it and go on
+        except (Exception, SystemExit) as e:         # a set that cannot be staged stops the walk; report it and go on
             if "manifest not found" in str(e):
                 print(f"  (stopped at {sid}: staging needs the Minecraft manifest, which only CI has)")
                 break

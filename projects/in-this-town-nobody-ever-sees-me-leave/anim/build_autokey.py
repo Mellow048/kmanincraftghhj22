@@ -68,7 +68,7 @@ shot("02", sets="town-gate",
      figs={"leaver-a": {"at": [0.4, 0.0, -4.0], "facing": 0},
            "leaver-b": {"at": [-1.0, 0.0, -7.0], "facing": 0},
            "leaver-c": {"at": [1.1, 0.0, -10.0], "facing": 0}},
-     acts={"leaver-a": [{"kind": "lift", "f": "@lantern", "len": 30}],
+     acts={"leaver-a": [{"kind": "lift", "f": "@one", "len": 30}],
            "leaver-b": [{"kind": "wave", "f": "@back", "len": 20}]})
 
 shot("03", sets="town-gate",
@@ -152,7 +152,7 @@ shot("12", sets="town-gate",
      cam={"shot": "closeup", "subject": "detail:bench", "move": "tilt", "azimuth": 20, "azimuthTo": 4,
           "elevation": -2, "elevationTo": 4, "fov": 40, "fovTo": 36, "blend": 0.45},
      figs={"kid": {"at": [4.2, 0.0, 3.6], "facing": -70, "look": "cam"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "sit", "f": "@nobody", "len": 30}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "sit", "f": "@bench", "len": 30}]},
      see=[{"id": "kid"}, {"name": "bench", "at": [6.5, 0.6, 2.4], "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 4: comfort, then the itch
@@ -222,22 +222,22 @@ shot("21", sets="night-yard",
           "elevation": 6, "elevationTo": 4, "fov": 44, "fovTo": 40, "blend": 0.45},
      figs={"mayor": {"at": [-1.0, 0.0, -4.0], "facing": 180},
            "kid": {"at": [0.2, 0.0, -3.0], "facing": 180}},
-     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lookUp", "f": "@time", "len": 30}]})
+     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lookUp", "f": "@awake", "len": 30}]})
 
 shot("22", sets="night-yard",
      cam={"shot": "closeup", "subject": "mayor", "move": "push", "azimuth": -12, "azimuthTo": -4,
           "elevation": 2, "elevationTo": 0, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"mayor": {"at": [-1.0, 0.0, -4.0], "facing": 180, "look": "kid"}},
-     acts={"mayor": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "headShake", "f": "@alone", "len": 26}]},
+     acts={"mayor": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "headShake", "f": "@time", "len": 26}]},
      see=[{"id": "mayor"}, {"name": "lantern", "at": [-2.4, 0.2, 4.6], "f": [0, "end"]}])
 
 shot("23", sets="night-yard",
      cam={"shot": "wide", "subject": "mayor", "move": "pull_back", "azimuth": 12, "azimuthTo": -18,
           "elevation": 3, "elevationTo": 10, "fov": 46, "fovTo": 54, "blend": 0.6},
-     figs={"mayor": {"walk": {"via": [[-1.0, 0.0, -4.0], [-2.0, 0.0, -9.0]], "start": "@away", "speed": 0.13},
+     figs={"mayor": {"walk": {"via": [[-1.0, 0.0, -4.0], [-2.0, 0.0, -9.0]], "start": "@alone", "speed": 0.13},
                      "facing": 0},
            "kid": {"at": [0.6, 0.0, -1.0], "facing": 180}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 20}, {"kind": "lookDown", "f": "@away", "len": 24}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 20}, {"kind": "lookDown", "f": "@alone", "len": 24}]},
      see=[{"id": "kid"}, {"id": "mayor"}])
 
 # ---------------------------------------------------------------- beat 8: the decision, packed as things
@@ -245,13 +245,13 @@ shot("24", sets="night-yard",
      cam={"shot": "closeup", "subject": "kid", "move": "tilt", "azimuth": -6, "azimuthTo": 0,
           "elevation": -8, "elevationTo": 6, "fov": 36, "fovTo": 30, "blend": 0.4},
      figs={"kid": {"at": [0.0, 0.0, 8.0], "facing": 180, "look": "cam"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "expr", "f": "@silence", "expr": "worried"}]})
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "expr", "f": "@away", "expr": "worried"}]})
 
 shot("25", sets="night-yard",
      cam={"shot": "medium", "subject": "kid", "move": "track", "azimuth": 26, "azimuthTo": 8,
           "elevation": 3, "elevationTo": 1, "fov": 40, "fovTo": 34, "blend": 0.5},
      figs={"kid": {"at": [0.4, 0.0, 6.0], "facing": 180, "look": "cam"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "carry", "f": "@plan", "len": 26}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "carry", "f": "@silence", "len": 26}]},
      see=[{"id": "kid"}, {"name": "bag", "at": [0.4, 1.0, 6.0], "f": [0, "end"]}])
 
 shot("26", sets="night-yard",
@@ -267,13 +267,13 @@ shot("27", sets="night-road",
           "elevation": 4, "elevationTo": 2, "fov": 46, "fovTo": 40, "blend": 0.5},
      figs={"kid": {"walk": {"via": [[0.0, 0.0, 10.0], [0.0, 0.0, 20.0]], "start": 0, "speed": 0.14},
                    "facing": 0}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lookUp", "f": "@easy", "len": 22}]})
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lookUp", "f": "@next", "len": 22}]})
 
 shot("28", sets="night-road",
      cam={"shot": "macro_wide", "subject": "detail:gate", "move": "pull_back", "azimuth": 10, "azimuthTo": -30,
           "elevation": 6, "elevationTo": 14, "fov": 52, "fovTo": 60, "blend": 0.65},
      figs={"kid": {"at": [0.0, 0.0, 22.0], "facing": 0}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "turn", "f": "@smaller", "len": 20}],
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "turn", "f": "@easy", "len": 20}],
            },
      see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, 0], "f": [0, "end"]}])
 
@@ -281,28 +281,28 @@ shot("29", sets="night-road",
      cam={"shot": "hero", "subject": "kid", "move": "low_hero", "azimuth": -14, "azimuthTo": 2,
           "elevation": -4, "elevationTo": -8, "fov": 42, "fovTo": 36, "blend": 0.4},
      figs={"kid": {"at": [0.0, 0.0, 26.0], "facing": 180, "look": "cam"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 22}, {"kind": "fallBack", "f": "@folding", "len": 26}]})
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 22}, {"kind": "fallBack", "f": "@smaller", "len": 26}]})
 
 # ---------------------------------------------------------------- beat 10: the road moves under his feet
 shot("30", sets="night-road",
      cam={"shot": "over_shoulder", "subject": "kid", "move": "track", "azimuth": 150, "azimuthTo": 120,
           "elevation": 8, "elevationTo": 4, "fov": 48, "fovTo": 42, "blend": 0.55},
      figs={"kid": {"at": [0.0, 0.0, 30.0], "facing": 0}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "point", "f": "@behind", "len": 18, "target": "gate"}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "point", "f": "@folding", "len": 18, "target": "gate"}]},
      see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, 0], "f": [0, "end"]}])
 
 shot("31", sets="night-road",
      cam={"shot": "closeup", "subject": "detail:torch", "move": "push", "azimuth": -40, "azimuthTo": -18,
           "elevation": 2, "elevationTo": 0, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"kid": {"at": [-2.2, 0.0, 32.0], "facing": 180}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "place", "f": "@lantern", "len": 26}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "place", "f": "@behind", "len": 26}]},
      see=[{"name": "torch", "at": [-3.0, 0.6, 32.0], "f": [0, "end"]}, {"id": "kid"}])
 
 shot("32", sets="night-road",
      cam={"shot": "macro_wide", "subject": "detail:torch", "move": "crane", "azimuth": 20, "azimuthTo": -12,
           "elevation": 18, "elevationTo": 8, "fov": 56, "fovTo": 48, "blend": 0.6},
      figs={"kid": {"at": [0.0, 0.0, 36.0], "facing": 0}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 22}, {"kind": "turn", "f": "@town", "len": 24}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 22}, {"kind": "turn", "f": "@lantern", "len": 24}]},
      see=[{"id": "kid"}, {"name": "torch", "at": [-3.0, 0.6, 8.0], "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 11: something is walking behind him
@@ -313,7 +313,7 @@ shot("33", sets="night-road",
                    "facing": 0},
            "lum": {"walk": {"via": [[-1.6, 0.0, 26.0], [-1.4, 0.0, 33.0]], "start": 6, "speed": 0.15},
                    "facing": 0}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 20}, {"kind": "look", "f": "@behind", "len": 20}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 20}, {"kind": "look", "f": "@town", "len": 20}]},
      see=[{"id": "kid"}, {"id": "lum"}])
 
 shot("34", sets="night-road",
@@ -322,7 +322,7 @@ shot("34", sets="night-road",
      figs={"lum": {"walk": {"via": [[-1.4, 0.0, 33.0], [-1.2, 0.0, 39.0]], "start": 0, "speed": 0.15},
                    "facing": 0},
            "kid": {"at": [0.2, 0.0, 42.0], "facing": 0}},
-     acts={"lum": [{"kind": "talk", "f": 0, "len": 18}, {"kind": "lift", "f": "@pace", "len": 22}]},
+     acts={"lum": [{"kind": "talk", "f": 0, "len": 18}, {"kind": "lift", "f": "@behind", "len": 22}]},
      see=[{"id": "lum"}])
 
 shot("35", sets="night-road",
@@ -346,13 +346,13 @@ shot("37", sets="night-road",
      cam={"shot": "closeup", "subject": "kid", "move": "handheld", "azimuth": -10, "azimuthTo": 6,
           "elevation": 1, "elevationTo": 0, "fov": 40, "fovTo": 34, "blend": 0.4},
      figs={"kid": {"at": [0.0, 0.0, 50.0], "facing": 180, "look": "cam"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 16}, {"kind": "panicJump", "f": "@lungs", "len": 24}]})
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 16}, {"kind": "panicJump", "f": "@ran", "len": 24}]})
 
 shot("38", sets="night-road",
      cam={"shot": "medium", "subject": "kid", "move": "hold", "azimuth": 14, "azimuthTo": 4,
           "elevation": 2, "elevationTo": 1, "fov": 42, "fovTo": 36, "blend": 0.35},
      figs={"kid": {"at": [0.0, 0.0, 50.0], "facing": 180, "look": "cam"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 14}, {"kind": "crouchRun", "f": "@left", "len": 20}]})
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 14}, {"kind": "crouchRun", "f": "@lungs", "len": 20}]})
 
 # ---------------------------------------------------------------- beat 13: the turn — he is a player too, and he has two lanterns
 shot("39", sets="night-road",
@@ -360,14 +360,14 @@ shot("39", sets="night-road",
           "elevation": 4, "elevationTo": 3, "fov": 50, "fovTo": 42, "blend": 0.2},
      figs={"kid": {"at": [0.0, 0.0, 50.0], "facing": 180, "look": "lum"},
            "lum": {"at": [-1.8, 0.0, 46.0], "facing": 0, "look": "kid"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 18}, {"kind": "present", "f": "@lantern", "len": 26}]},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 18}, {"kind": "present", "f": "@left", "len": 26}]},
      see=[{"id": "kid"}, {"id": "lum"}])
 
 shot("40", sets="night-road",
      cam={"shot": "closeup", "subject": "lum", "move": "push", "azimuth": 18, "azimuthTo": 4,
           "elevation": 2, "elevationTo": 0, "fov": 40, "fovTo": 32, "blend": 0.3},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"}},
-     acts={"lum": [{"kind": "lift", "f": "@too", "len": 28}, {"kind": "expr", "f": "@too", "expr": "happy"}]},
+     acts={"lum": [{"kind": "lift", "f": "@lantern", "len": 28}, {"kind": "expr", "f": "@lantern", "expr": "happy"}]},
      see=[{"id": "lum"}, {"name": "lantern", "at": [-1.8, 1.4, 46.0], "f": [0, "end"]}])
 
 shot("41", sets="night-road",
@@ -375,8 +375,8 @@ shot("41", sets="night-road",
           "elevation": 5, "elevationTo": 3, "fov": 44, "fovTo": 38, "blend": 0.5},
      figs={"kid": {"at": [-0.2, 0.0, 47.6], "facing": 180, "look": "lum"},
            "lum": {"at": [-1.8, 0.0, 46.0], "facing": 0, "look": "kid"}},
-     acts={"lum": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "carry", "f": "@two", "len": 24}],
-           "kid": [{"kind": "talk", "f": "@player", "len": 20}]})
+     acts={"lum": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "carry", "f": "@too", "len": 24}],
+           "kid": [{"kind": "talk", "f": "@lantern", "len": 20}]})
 
 shot("42", sets="night-road",
      cam={"shot": "closeup", "subject": "detail:lanterns", "move": "push", "azimuth": -20, "azimuthTo": -4,
@@ -391,15 +391,15 @@ shot("43", sets="night-road",
           "elevation": 6, "elevationTo": 4, "fov": 44, "fovTo": 40, "blend": 0.5},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"},
            "kid": {"at": [-0.2, 0.0, 47.6], "facing": 180, "look": "lum"}},
-     acts={"lum": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "point", "f": "@alone", "len": 20, "target": "road"}],
-           "kid": [{"kind": "doubleTake", "f": "@alone", "len": 22}]},
+     acts={"lum": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "point", "f": "@two", "len": 20, "target": "road"}],
+           "kid": [{"kind": "doubleTake", "f": "@two", "len": 22}]},
      see=[{"id": "lum"}, {"id": "kid"}])
 
 shot("44", sets="night-road",
      cam={"shot": "hero", "subject": "lum", "move": "low_hero", "azimuth": 20, "azimuthTo": 8,
           "elevation": -2, "elevationTo": -8, "fov": 38, "fovTo": 32, "blend": 0.4},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"}},
-     acts={"lum": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@mayor", "len": 24}]})
+     acts={"lum": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@alone", "len": 24}]})
 
 shot("45", sets="night-road",
      cam={"shot": "closeup", "subject": "kid", "move": "dolly_zoom", "azimuth": -8, "azimuthTo": 2,
@@ -417,8 +417,8 @@ shot("46", sets="town-dawn",
            "smith": {"at": [3.0, 0.0, 4.8], "facing": 180},
            "leaver-a": {"at": [-4.0, 0.0, 6.2], "facing": 180},
            "leaver-b": {"at": [4.6, 0.0, 6.6], "facing": 180}},
-     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@lantern", "len": 28}],
-           "kid": [{"kind": "talk", "f": "@sunrise", "len": 22}]},
+     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@night", "len": 28}],
+           "kid": [{"kind": "talk", "f": "@single", "len": 22}]},
      see=[{"id": "mayor"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
 
 shot("47", sets="town-dawn",
@@ -426,8 +426,8 @@ shot("47", sets="town-dawn",
           "elevation": 4, "elevationTo": 2, "fov": 42, "fovTo": 38, "blend": 0.45},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180, "look": "kid"},
            "kid": {"at": [0.2, 0.0, 5.4], "facing": 180, "look": "mayor"}},
-     acts={"mayor": [{"kind": "talk", "f": 0, "len": 28}, {"kind": "give", "f": "@lantern", "len": 26}],
-           "kid": [{"kind": "talk", "f": "@want", "len": 20}]},
+     acts={"mayor": [{"kind": "talk", "f": 0, "len": 28}, {"kind": "give", "f": "@sunrise", "len": 26}],
+           "kid": [{"kind": "talk", "f": "@first", "len": 20}]},
      see=[{"id": "mayor"}, {"id": "kid"}])
 
 shot("48", sets="town-dawn",
@@ -435,8 +435,8 @@ shot("48", sets="town-dawn",
           "elevation": 0, "elevationTo": -4, "fov": 36, "fovTo": 28, "blend": 0.3},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180},
            "kid": {"at": [0.2, 0.0, 4.6], "facing": 180}},
-     acts={"kid": [{"kind": "reach", "f": "@lantern", "len": 24}],
-           "mayor": [{"kind": "present", "f": "@lantern", "len": 24}]},
+     acts={"kid": [{"kind": "reach", "f": "@want", "len": 24}],
+           "mayor": [{"kind": "present", "f": "@want", "len": 24}]},
      see=[{"name": "lantern", "at": [0.4, 1.2, 4.0], "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 16: nobody leaves alone (the twin of 15)
@@ -467,14 +467,14 @@ shot("51", sets="town-dawn",
      cam={"shot": "hero", "subject": "mayor", "move": "low_hero", "azimuth": -18, "azimuthTo": -4,
           "elevation": -2, "elevationTo": -8, "fov": 36, "fovTo": 30, "blend": 0.4},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180, "look": "kid"}},
-     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@light", "len": 24}]},
+     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@alone", "len": 24}]},
      see=[{"id": "mayor"}, {"name": "lantern", "at": [0.6, 1.4, 3.4], "f": [0, "end"]}])
 
 shot("52", sets="town-dawn",
      cam={"shot": "closeup", "subject": "kid", "move": "push", "azimuth": 12, "azimuthTo": 2,
           "elevation": 1, "elevationTo": 0, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"kid": {"at": [0.2, 0.0, 5.4], "facing": 180, "look": "cam"}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "expr", "f": "@why", "expr": "sad"}]})
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "expr", "f": "@light", "expr": "sad"}]})
 
 shot("53", sets="town-dawn",
      cam={"shot": "macro_spectacle", "subject": "detail:gate", "move": "reveal", "azimuth": -24, "azimuthTo": 14,
