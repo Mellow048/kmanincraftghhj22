@@ -23,6 +23,9 @@ on:
         required: false
         default: "true"
 
+permissions:
+  contents: write
+
 jobs:
   tts:
     runs-on: ubuntu-latest
@@ -74,4 +77,4 @@ jobs:
             exit 0
           fi
           git commit -m "audio($COMPOSITION): tts + word-aligned timing"
-          git push
+          git push origin "HEAD:${GITHUB_REF_NAME}"
