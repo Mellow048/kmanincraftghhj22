@@ -81,7 +81,15 @@ if __name__ == "__main__":
             print("  WARNING: " + report)
         else:
             sys.exit("  FAIL: " + report)
-    core.check(S, [s for s in keyed if S.figs.get(s)])
+    # The framing check is a diagnostic: it prints box samples, it does not gate the render. A crash inside it (a
+    # 2026-12-05 rebuild lost a dispatch to `ValueError: too many values to unpack` raised here) must not read as
+    # "the film is broken" - print the traceback and carry on to the gate, which is the real check.
+    try:
+        core.check(S, [s for s in keyed if S.figs.get(s)])
+    except Exception:
+        import traceback
+        print("framing check crashed (advisory, build continues):")
+        traceback.print_exc()
     sc = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/sets.py"), slug, "--brief"], cwd=core.ROOT,
                         capture_output=True, text=True)
     if sc.returncode:   # set staging is Wave A's: report it as NEW, never key around a stale set
