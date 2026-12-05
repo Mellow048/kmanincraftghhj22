@@ -151,7 +151,12 @@ def build_market_square() -> dict:
         fill((x - 2, 3, z - 2), (x + 2, 5, z + 2), "lv")
     for x in range(-12, 13, 4):
         blk((x, 0, -8), "po")
-    return _wrap("market-square", "day", OPS, PROPS, 46, 150)
+    return _wrap("market-square", "day", OPS, PROPS, 46, 150,
+                 cameras={"stall-front": ((0.0, 1.72, -7.4), [0.0, 1.30, 0.0], 46),
+                          "board-cu": ((0.2, 1.85, -4.4), [0.0, 3.60, -2.0], 40),
+                          "counter-cu": ((-2.0, 1.35, -3.2), [0.2, 1.15, -0.6], 40),
+                          "crowd-wide": ((0.0, 2.2, -12.5), [0.0, 1.25, 0.0], 52),
+                          "square-high": ((10.0, 4.6, -14.0), [0.0, 1.2, 2.0], 56)})
 
 
 def build_market_flooded() -> dict:
@@ -181,7 +186,10 @@ def build_market_flooded() -> dict:
         walls((x0, 0, z0), (x0 + 6, 0, z0 + 6), "c")
         walls((x0, 1, z0), (x0 + 6, 3, z0 + 6), "op")
         fill((x0 - 1, 4, z0 - 1), (x0 + 7, 4, z0 + 7), "sp")
-    return _wrap("market-flooded", "day", OPS, PROPS, 38, 130)
+    return _wrap("market-flooded", "day", OPS, PROPS, 38, 130,
+                 cameras={"stall-front": ((0.0, 1.72, -7.4), [0.0, 1.30, 0.0], 46),
+                          "flood-low": ((4.0, 1.20, 4.0), [-1.0, 0.4, 20.0], 50),
+                          "counter-cu": ((-2.0, 1.35, -3.2), [0.2, 1.15, -0.6], 40)})
 
 
 def build_emerald_mine() -> dict:
@@ -210,10 +218,14 @@ def build_emerald_mine() -> dict:
     blk((7, 0, 4), "ba")
     blk((-9, -1, 4), "mb")
     blk((8, -1, 2), "mb")
-    return _wrap("emerald-mine", "day", OPS, PROPS, 32, 120)
+    return _wrap("emerald-mine", "day", OPS, PROPS, 32, 120,
+                 cameras={"vein-cu": ((0.0, 1.40, 6.0), [0.0, 0.90, 15.0], 44),
+                          "mine-wide": ((0.0, 2.10, -9.0), [0.0, 1.20, 15.0], 52),
+                          "loose-low": ((3.0, 1.10, 2.0), [-2.0, 0.20, 8.0], 48)})
 
 
-def _wrap(set_id: str, preset: str, ops: list[dict], props: list[dict], fog_near: int, fog_far: int) -> dict:
+def _wrap(set_id: str, preset: str, ops: list[dict], props: list[dict], fog_near: int, fog_far: int, *,
+          cameras: dict) -> dict:
     if MISSING:
         raise SystemExit(f"{set_id}: blocks not in SAFE: {sorted(MISSING)}")
     return {
@@ -228,7 +240,9 @@ def _wrap(set_id: str, preset: str, ops: list[dict], props: list[dict], fog_near
         "mobs": [],
         "props": list(props),
         "characters": [],
-        "cameras": [],
+        # zod .min(1): a set with no camera mark cannot be staged at all
+        "cameras": [{"id": cid, "position": list(pos), "lookAt": list(look), "fov": fov}
+                    for cid, (pos, look, fov) in cameras.items()],
     }
 
 
@@ -243,8 +257,14 @@ def main() -> None:
     if stale.is_file():
         stale.unlink()
     for name, fn in sets.items():
-        (HERE / f"{name}.voxel.json").write_text(json.dumps(fn(), indent=1) + "\n", encoding="utf-8")
-        print(f"wrote sets/{name}.voxel.json")
+        d = fn()
+        for field in ("ops", "cameras"):
+            assert d[field], f"{name}: '{field}' is empty - mc-stage rejects the set (zod min(1))"
+        for pr in d["props"]:
+            for req in ("id", "item" if "item" in pr else "block", "at", "heldBy", "facing"):
+                assert req in pr, f"{name}: prop {pr.get('id')} is missing '{req}'"
+        (HERE / f"{name}.voxel.json").write_text(json.dumps(d, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote sets/{name}.voxel.json  ({len(d['ops'])} ops, {len(d['props'])} props, {len(d['cameras'])} marks)")
 
 
 if __name__ == "__main__":

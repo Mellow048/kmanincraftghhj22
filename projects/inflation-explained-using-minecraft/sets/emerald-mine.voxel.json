@@ -713,5 +713,48 @@
   }
  ],
  "characters": [],
- "cameras": []
+ "cameras": [
+  {
+   "id": "vein-cu",
+   "position": [
+    0.0,
+    1.4,
+    6.0
+   ],
+   "lookAt": [
+    0.0,
+    0.9,
+    15.0
+   ],
+   "fov": 44
+  },
+  {
+   "id": "mine-wide",
+   "position": [
+    0.0,
+    2.1,
+    -9.0
+   ],
+   "lookAt": [
+    0.0,
+    1.2,
+    15.0
+   ],
+   "fov": 52
+  },
+  {
+   "id": "loose-low",
+   "position": [
+    3.0,
+    1.1,
+    2.0
+   ],
+   "lookAt": [
+    -2.0,
+    0.2,
+    8.0
+   ],
+   "fov": 48
+  }
+ ]
 }

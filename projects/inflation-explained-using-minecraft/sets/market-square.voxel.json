@@ -1332,5 +1332,76 @@
   }
  ],
  "characters": [],
- "cameras": []
+ "cameras": [
+  {
+   "id": "stall-front",
+   "position": [
+    0.0,
+    1.72,
+    -7.4
+   ],
+   "lookAt": [
+    0.0,
+    1.3,
+    0.0
+   ],
+   "fov": 46
+  },
+  {
+   "id": "board-cu",
+   "position": [
+    0.2,
+    1.85,
+    -4.4
+   ],
+   "lookAt": [
+    0.0,
+    3.6,
+    -2.0
+   ],
+   "fov": 40
+  },
+  {
+   "id": "counter-cu",
+   "position": [
+    -2.0,
+    1.35,
+    -3.2
+   ],
+   "lookAt": [
+    0.2,
+    1.15,
+    -0.6
+   ],
+   "fov": 40
+  },
+  {
+   "id": "crowd-wide",
+   "position": [
+    0.0,
+    2.2,
+    -12.5
+   ],
+   "lookAt": [
+    0.0,
+    1.25,
+    0.0
+   ],
+   "fov": 52
+  },
+  {
+   "id": "square-high",
+   "position": [
+    10.0,
+    4.6,
+    -14.0
+   ],
+   "lookAt": [
+    0.0,
+    1.2,
+    2.0
+   ],
+   "fov": 56
+  }
+ ]
 }
