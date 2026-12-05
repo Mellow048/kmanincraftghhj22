@@ -551,6 +551,12 @@ def _resolve_act(sid, a, keys, heights, ck):
     if isinstance(a.get("len"), str):
         a["len"] = max(1, F(sid, a["len"]) - f)
     t = a.get("target")
+    if isinstance(t, str) and t not in ("cam",) and t not in keys:
+        # a place name ("gate", "bell", "road") is a landmark: resolve it here, because an act target must reach
+        # the renderer as a POINT. A bare name reached the gate as a string and died unpacking it
+        # (ValueError: too many values to unpack, gate.py:502) after a full staging round.
+        a["target"] = [round(v, 3) for v in spot(t)]
+        t = a["target"]
     if t == "cam":
         a["target"] = [round(v, 3) for v in core.at_frame(ck, f, "pos")]
     elif isinstance(t, str) and t in keys:

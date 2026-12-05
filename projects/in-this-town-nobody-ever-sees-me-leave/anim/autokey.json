@@ -151,7 +151,11 @@
             "kind": "point",
             "f": "@sunset",
             "len": 26,
-            "target": "gate"
+            "target": [
+              0.0,
+              2.6,
+              -0.5
+            ]
           }
         ]
       },
@@ -672,7 +676,11 @@
             "kind": "point",
             "f": "@loud",
             "len": 22,
-            "target": "bell"
+            "target": [
+              0.5,
+              7.5,
+              -3.5
+            ]
           }
         ],
         "baker": [
@@ -817,7 +825,11 @@
             "kind": "point",
             "f": "@well",
             "len": 18,
-            "target": "well"
+            "target": [
+              -7.2,
+              0.6,
+              1.6
+            ]
           }
         ],
         "kid": [
@@ -1062,7 +1074,11 @@
             "kind": "point",
             "f": "@long",
             "len": 20,
-            "target": "road"
+            "target": [
+              0.0,
+              0.0,
+              6.0
+            ]
           }
         ],
         "kid": [
@@ -1913,7 +1929,11 @@
             "kind": "point",
             "f": "@folding",
             "len": 18,
-            "target": "gate"
+            "target": [
+              0.0,
+              2.6,
+              -0.5
+            ]
           }
         ]
       },
@@ -2705,7 +2725,11 @@
             "kind": "point",
             "f": "@two",
             "len": 20,
-            "target": "road"
+            "target": [
+              0.0,
+              0.0,
+              6.0
+            ]
           }
         ],
         "kid": [

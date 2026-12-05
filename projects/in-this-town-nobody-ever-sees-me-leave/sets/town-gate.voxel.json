@@ -27,7 +27,8 @@
   "po": "poppy",
   "sb": "stone_bricks",
   "sp": "spruce_leaves",
-  "tn": "torch"
+  "tn": "torch",
+  "wa": "water"
  },
  "ops": [
   {
@@ -3166,6 +3167,70 @@
     -4
    ],
    "block": "fu"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -8,
+    0,
+    1
+   ],
+   "to": [
+    -6,
+    0,
+    3
+   ],
+   "block": "sb"
+  },
+  {
+   "op": "fill",
+   "from": [
+    -7,
+    0,
+    2
+   ],
+   "to": [
+    -7,
+    0,
+    2
+   ],
+   "block": "wa"
+  },
+  {
+   "op": "block",
+   "at": [
+    -8,
+    1,
+    1
+   ],
+   "block": "sb"
+  },
+  {
+   "op": "block",
+   "at": [
+    -6,
+    1,
+    3
+   ],
+   "block": "sb"
+  },
+  {
+   "op": "block",
+   "at": [
+    -7,
+    1,
+    3
+   ],
+   "block": "ol"
+  },
+  {
+   "op": "block",
+   "at": [
+    -7,
+    2,
+    3
+   ],
+   "block": "la"
   },
   {
    "op": "block",

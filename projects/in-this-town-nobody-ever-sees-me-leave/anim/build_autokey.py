@@ -511,6 +511,28 @@ PROJECT = {
 }
 
 
+LANDMARKS = {
+    # an act `target` names a place: resolve it here, so autokey.json carries a point. `mcshort._resolve_act` can
+    # only resolve a target it can find in that shot's own cast, so the projection has to happen at generation.
+    "gate": (0.0, 2.6, -0.5), "bell": (0.5, 7.5, -3.5), "road": (0.0, 0.0, 6.0), "bench": (7.0, 1.0, 3.0),
+    "well": (-7.2, 0.6, 1.6), "torch": (-3.0, 2.5, 8.0), "lantern": (5.5, 2.5, 8.0), "lanterns": (0.0, 1.5, -8.0),
+    "handover": (6.9, 1.2, 3.2),
+}
+
+
+def _resolve_targets(node):
+    """every act target that is still a place name -> its point (walk the spec, leave lists alone)"""
+    if isinstance(node, dict):
+        for k, v in list(node.items()):
+            if k == "target" and isinstance(v, str) and v in LANDMARKS:
+                node[k] = [round(c, 3) for c in LANDMARKS[v]]
+            else:
+                _resolve_targets(v)
+    elif isinstance(node, list):
+        for v in node:
+            _resolve_targets(v)
+
+
 def main() -> None:
     import sys
     sys.path.insert(0, str(HERE.parents[2] / "scripts"))
@@ -519,6 +541,12 @@ def main() -> None:
     bad = sorted({s["cam"]["shot"] for s in SHOTS.values()} - set(cam_director.SHOT_PRESETS))
     if bad:
         raise SystemExit(f"camera presets cam_director does not know: {bad}")
+    _resolve_targets(PROJECT["shots"])
+    bad = [(sid, who, act["kind"], act["target"]) for sid, s in PROJECT["shots"].items()
+           for who, lst in (s.get("acts") or {}).items() for act in lst
+           if act.get("target") is not None and not (isinstance(act["target"], list) and len(act["target"]) == 3)]
+    if bad:
+        raise SystemExit(f"act targets that are not points: {bad}")
     (HERE / "autokey.json").write_text(json.dumps(PROJECT, indent=2) + "\n", encoding="utf-8")
     sets = sorted({s["set"] for s in SHOTS.values()})
     print(f"wrote anim/autokey.json ({len(SHOTS)} shots, cast {len(CAST)}, sets {', '.join(sets)})")

@@ -171,6 +171,13 @@ def build_town_gate() -> dict:
     fill((-9, -1, -6), (-6, -1, -3), "sb")
     walls((-9, 0, -6), (-6, 0, -6), "sb")
     blk((-8, 0, -4), "fu")
+    # the well (beat 3-4 talk about it): a stone ring with a post and a lantern over it
+    fill((-8, 0, 1), (-6, 0, 3), "sb")
+    fill((-7, 0, 2), (-7, 0, 2), "wa")
+    blk((-8, 1, 1), "sb")
+    blk((-6, 1, 3), "sb")
+    blk((-7, 1, 3), "ol")
+    blk((-7, 2, 3), "la")
     blk((-7, 0, -4), "ct")
     blk((-8, 1, -6), "tn")
     blk((-6, 1, -6), "la")

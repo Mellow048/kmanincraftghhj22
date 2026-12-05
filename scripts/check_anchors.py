@@ -75,6 +75,10 @@ def main(argv: list[str]) -> int:
                 said = {norm(w["w"]) for w in words if a0 <= round(w["s"] * fps) <= b0}
                 for who, lst in (s.get("acts") or {}).items():
                     for act in lst:
+                        tgt = act.get("target")
+                        if tgt is not None and not (isinstance(tgt, list) and len(tgt) == 3):
+                            errs.append(f"{sid}: {who} {act.get('kind')} target is {tgt!r}, not a point "
+                                        f"(the gate unpacks it as [x, y, z] and raises)")
                         for k in ("f", "f2"):
                             v = act.get(k)
                             if isinstance(v, str) and v.startswith("@"):
