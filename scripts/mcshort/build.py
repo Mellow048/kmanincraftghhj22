@@ -95,5 +95,11 @@ if __name__ == "__main__":
     if sc.returncode:   # set staging is Wave A's: report it as NEW, never key around a stale set
         print(sc.stdout.rstrip() + "\n  ^ not the keyer's to fix: report as NEW (mc-builder world re-stages)")
     if "--no-gate" not in av and keyed:
-        r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(keyed)], cwd=core.ROOT)
+        # the gate report is the only useful thing a failing build produces, and the CI annotation limit hides most
+        # of it: keep the whole thing where the workflow can publish it in readable chunks
+        r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(keyed)],
+                           cwd=core.ROOT, capture_output=True, text=True)
+        report = (r.stdout or "") + (r.stderr or "")
+        print(report, end="")
+        Path("/tmp/gate.log").write_text(report, encoding="utf-8")
         raise SystemExit(r.returncode)

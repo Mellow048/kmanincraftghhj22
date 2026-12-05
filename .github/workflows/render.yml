@@ -112,19 +112,6 @@ jobs:
           test -d "projects/$SLUG" || { echo "::error title=preflight::no project folder projects/$SLUG"; exit 1; }
           python3 scripts/preflight.py "$SLUG"
 
-      - name: Keep the staged worlds for local gate runs
-        # The staging gate needs the compiled world.json files, and they only exist after mc-stage runs, which needs
-        # the Minecraft asset manifest - which the dev sandbox does not have. So keep them: a run that stops at the
-        # gate then leaves behind everything needed to run `mcq gate` in a second, instead of a ~10 min CI round per
-        # staging fix. 40 MB for four sets; kept 7 days.
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: staged-${{ inputs.composition }}
-          path: public/mc-preview/*/
-          if-no-files-found: ignore
-          retention-days: 7
-
       - name: Verify contract
         # typecheck is a hard gate. The repo-wide voxel contract also covers projects that are not being rendered;
         # their errors are reported but do not block this render (see the 'check:' lines).
@@ -132,6 +119,49 @@ jobs:
           npm run typecheck
           npm run check || echo "::warning title=check::npm run check reported failures in other projects; this render proceeds"
 
+
+      - name: Publish the staging report
+        # check-run annotations are capped near 4 kB, and a 54-shot gate report is 10-20 kB, so a failing run used to
+        # show a third of its own findings. /tmp/gate.log (written by the reporter inside setup_assets) is split into
+        # numbered 4 kB blocks, one annotation each, so the whole report survives. Framing spam is already dropped.
+        if: always()
+        env:
+          JOB_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'CHUNKS'
+          import pathlib
+          log = pathlib.Path("/tmp/gate.log")
+          if not log.exists():
+              print("::notice title=no gate report::the build stopped before the gate ran")
+              raise SystemExit(0)
+          lines = [l for l in log.read_text(errors="replace").splitlines() if l.strip()]
+          chunk, size, n = [], 0, 0
+          for l in lines:
+              if size + len(l) > 3800 and chunk:
+                  print(f"::error title=gate report {n}::" + chr(10).join(chunk))
+                  chunk, size, n = [], 0, n + 1
+              chunk.append(l); size += len(l) + 1
+          if chunk:
+              print(f"::error title=gate report {n}::" + chr(10).join(chunk))
+          CHUNKS
+          echo "::notice title=gate report:: full log: $JOB_URL"
+
+      - name: Keep the staged worlds (for local gate runs)
+        # The gate needs compiled world.json files, which only exist after mc-stage, which needs the Minecraft asset
+        # manifest the dev sandbox does not have. Committing them lets the gate be re-run locally in seconds instead
+        # of a ~10 minute CI round per staging fix. Only on a failing run, so a good render never sees this.
+        if: failure()
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          git config user.name "staging bot"
+          git config user.email "bot@users.noreply.github.com"
+          find public/mc-preview -mindepth 2 -maxdepth 2 -name world.json | wc -l
+          git add -f public/mc-preview/*/world.json public/mc-preview/*/backdrop.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "staging: the worlds this failed run staged ($COMPOSITION)
+
+          Committed by the failing-render reporter so the staging gate can be re-run locally."
+          git push origin HEAD:${{ github.ref_name }} || echo "::warning title=staged worlds::push failed; rerun the gate in CI"
 
       - name: Split into chunks
         id: plan
