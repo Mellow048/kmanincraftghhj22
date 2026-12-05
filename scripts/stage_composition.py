@@ -58,7 +58,8 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
             # showed only a CalledProcessError traceback
             sys.stdout.write(r.stdout)
             sys.stderr.write(r.stderr)
-            raise SystemExit(f"mc-stage {vox.name} failed (exit {r.returncode})")
+            why = " | ".join(l for l in (r.stdout + r.stderr).splitlines() if "error" in l.lower())[:900]
+            raise SystemExit(f"mc-stage {vox.name} failed (exit {r.returncode}): {why}")
         bd = sets_dir / f"{set_id}.backdrop.json"
         if bd.is_file():
             shutil.copy2(bd, out / "backdrop.json")
