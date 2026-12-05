@@ -86,7 +86,13 @@ def main():
     m = json.loads(mp.read_text(encoding="utf-8"))
     lib = mp.parent
     OUT.mkdir(parents=True, exist_ok=True)
-    index = {"water": m["tints"]["water"], "textures": {}}
+    # a manifest cached from an older tools/mc_extract.py has no "tints" table (or no "water" entry): the water
+    # tint is cosmetic, so fall back to the extractor's plains value instead of aborting the whole asset setup
+    index = {"water": (m.get("tints") or {}).get("water", "#3F76E4"), "textures": {}}
+    if not (m.get("tints") or {}).get("water"):
+        missing_note = "stale manifest (no tints.water): using the plains water tint, re-run tools/mc_extract.py"
+    else:
+        missing_note = None
     missing = []
     for k in KEYS:
         t = find(m["textures"], k)
@@ -118,6 +124,8 @@ def main():
         missing.append("font (re-run tools/mc_extract.py; text draws blank without it)")
 
     print("staged", len(index["textures"]), "fx +", len(raid), "raid textures ->", OUT.relative_to(ROOT).as_posix())
+    if missing_note:
+        print(missing_note)
     if missing:
         print("not in this game version (the effects that use them draw without):", ", ".join(missing))
 
