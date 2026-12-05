@@ -36,8 +36,8 @@
     "captions": {
       "style": "mc-pixel",
       "y": 0.715,
-      "size": 1.05,
-      "letterCase": "upper",
+      "size": 0.86,
+      "letterCase": "keep",
       "motion": "on-beat"
     }
   }

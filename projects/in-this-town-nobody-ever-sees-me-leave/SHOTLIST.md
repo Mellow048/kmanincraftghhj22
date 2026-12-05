@@ -2,19 +2,19 @@
 
 | id | beat | a-b (n f) | @word(f) | where | trans | picture | cast |
 |---|---|---|---|---|---|---|---|
-| 01 | in-this-to | 0-155 (156 f) | @player(27) @torches(90) | `gate-wide` | HC | kid walks out through the gate at sunset, torches on the wall | kid |
-| 02 | in-this-to | 156-274 (119 f) | @Nobody(158) @tonight(202) | `gate-road` | HC | nobody comes back: the kid alone on the road, gate behind | kid |
-| 03 | in-this-to | 275-338 (64 f) | @stopped(285) | `gate-mayor` | HC | the mayor stands between kid and gate with a lantern | kid mayor |
-| 04 | in-this-to | 339-407 (69 f) | @exactly(373) | `gate-close` | HC | the mayor's face: one night, exactly | mayor kid |
-| 05 | in-this-to | 408-543 (136 f) | @someone(443) @lantern(489) | `gate-wide` | HC | he blows the lantern out and walks back inside | mayor kid |
-| 06 | in-this-to | 544-701 (158 f) | @second(586) @started(654) | `road-walk` | HC | kid walking the dusk road, forest on both sides | kid |
-| 07 | in-this-to | 702-856 (155 f) | @torch(717) @standing(812) | `road-back` | HC | the torch he set down, now forty miles away | kid |
-| 08 | in-this-to | 857-1036 (180 f) | @Something(858) @sprinted(990) | `road-walk` | HC | kid runs, something keeping perfect step behind | kid |
-| 09 | in-this-to | 1037-1196 (160 f) | @gained(1049) @walking(1154) | `road-pool` | HC | the water, a shape walking when he stops | kid lum |
-| 10 | in-this-to | 1197-1277 (81 f) | @monster(1241) | `road-pool` | HC | not a mob, not a monster: a villager with a lantern | lum kid |
-| 11 | in-this-to | 1278-1423 (146 f) | @villager(1290) @raised(1357) | `road-shelter` | HC | the villager puts a finger over his lips | lum kid |
-| 12 | in-this-to | 1424-1560 (137 f) | @turned(1433) @footprints(1506) | `road-far` | HC | footprints side by side, the kid deciding | kid lum |
-| 13 | in-this-to | 1561-1731 (171 f) | @somebody(1589) @followed(1701) | `dawn-wide` | HC | sunrise: the whole town awake and waiting at the gate | kid mayor |
-| 14 | in-this-to | 1732-1899 (168 f) | @sunrise(1738) @holding(1866) | `dawn-mayor` | HC | the mayor first in line, holding out a new torch | mayor kid |
-| 15 | in-this-to | 1900-2052 (153 f) | @whenever(1929) @Because(1982) | `dawn-gate` | HC | the handover, the mayor's face, the road's rule | mayor kid |
-| 16 | in-this-to | 2053-2278 (226 f) | @anybody(2102) @subscribe(2207) | `dawn-crowd` | HC | the crowd at the open gate, the sign-off | kid mayor farmer |
+| 01 | itt | 0-76 (77 f) | @In(0) | `gate-wide` | HC | kid walks out through the gate at sunset | kid |
+| 02 | itt | 77-155 (79 f) | @In(79) | `gate-mayor` | HC | the mayor blocks the gate with a lantern | kid mayor |
+| 03 | itt | 156-194 (39 f) | @In(158) | `gate-close` | HC | the mayor's face: one night exactly | mayor |
+| 04 | itt | 195-274 (80 f) | @In(197) | `gate-road` | HC | the lantern goes out, the road is open | mayor kid |
+| 05 | itt | 275-338 (64 f) | @In(276) | `road-walk` | HC | kid walking the dusk road, forest either side | kid |
+| 06 | itt | 339-407 (69 f) | @In(341) | `road-back` | HC | one torch left on the road, the road folding | kid |
+| 07 | itt | 408-476 (69 f) | @In(410) | `road-far` | HC | forty miles of road where the torch was | kid |
+| 08 | itt | 477-543 (67 f) | @In(479) | `road-walk` | HC | something keeping step behind him | kid |
+| 09 | itt | 544-626 (83 f) | @In(546) | `road-pool` | HC | the water: a shape that walks when he stops | kid |
+| 10 | itt | 627-701 (75 f) | @In(629) | `road-pool` | HC | a villager with a lantern, finger to his lips | lum |
+| 11 | itt | 702-773 (72 f) | @In(704) | `road-shelter` | HC | he turns back toward the gate | lum kid |
+| 12 | itt | 774-856 (83 f) | @In(776) | `road-far` | HC | footprints side by side, the kid decides | kid lum |
+| 13 | itt | 857-944 (88 f) | @In(858) | `dawn-wide` | HC | sunrise: the town awake and waiting | kid mayor farmer |
+| 14 | itt | 945-1036 (92 f) | @In(947) | `dawn-mayor` | HC | the mayor holds out a new torch | mayor |
+| 15 | itt | 1037-1120 (84 f) | @In(1039) | `dawn-gate` | HC | the mayor's face at the handover | mayor |
+| 16 | itt | 1121-1196 (76 f) | @In(1123) | `dawn-crowd` | HC | the crowd at the open gate, the sign-off | kid mayor farmer |
