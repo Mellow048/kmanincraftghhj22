@@ -86,7 +86,11 @@ jobs:
             # itself in annotations: the tail of the real output, split so no message is truncated away
             python3 - <<'REPORT'
           import re
-          lines = open('/tmp/setup.log', errors='replace').read().splitlines()
+          raw = open('/tmp/setup.log', errors='replace').read()
+          # the last traceback is the real one: print its frame names, not just the exception type
+          tb = raw.split('Traceback (most recent call last):')[-1][:8000]
+          print('::error title=last traceback::' + ' | '.join(tb.splitlines()).replace('%', '%25')[-52000:])
+          lines = raw.splitlines()
           keep = [l for l in lines if re.search(r'error|Error|Traceback|assert|KeyError|ValueError|SystemExit|FAIL|failed|TOTAL:', l)]
           src = (keep or lines)[-40:]
           body = ' | '.join(l.strip() for l in src).replace('%', '%25').replace('\\r', '')
@@ -159,7 +163,11 @@ jobs:
             # itself in annotations: the tail of the real output, split so no message is truncated away
             python3 - <<'REPORT'
           import re
-          lines = open('/tmp/setup.log', errors='replace').read().splitlines()
+          raw = open('/tmp/setup.log', errors='replace').read()
+          # the last traceback is the real one: print its frame names, not just the exception type
+          tb = raw.split('Traceback (most recent call last):')[-1][:8000]
+          print('::error title=last traceback::' + ' | '.join(tb.splitlines()).replace('%', '%25')[-52000:])
+          lines = raw.splitlines()
           keep = [l for l in lines if re.search(r'error|Error|Traceback|assert|KeyError|ValueError|SystemExit|FAIL|failed|TOTAL:', l)]
           src = (keep or lines)[-40:]
           body = ' | '.join(l.strip() for l in src).replace('%', '%25').replace('\\r', '')
