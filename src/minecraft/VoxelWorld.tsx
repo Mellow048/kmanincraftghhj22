@@ -10,6 +10,8 @@ import type { CBlock, CompiledWorld, CTexture, Dir } from "./types";
 import { DIR_VEC, QuadBuilder, blockGeometry, fluidGeometry, stateMatrix, type FluidCell, type GroupKey } from "./geometry";
 import { Backdrop, SkyDome, backdropSpec, type BackdropSpec } from "./Backdrop";
 
+import type { ShaderMode } from "./direction";
+
 export type SkyLook = { sky: string; fog: string; fogNear: number; fogFar: number; hemiSky: string; hemiGround: string; hemi: number; sun: string; sunI: number; sunDir: [number, number, number]; blockLight: number };
 export const SKY: Record<CompiledWorld["sky"]["preset"], SkyLook> = {
   day: { sky: "#86b5ff", fog: "#bcd6ff", fogNear: 40, fogFar: 140, hemiSky: "#eef4ff", hemiGround: "#b0a080", hemi: 2.2, sun: "#fff4dc", sunI: 2.0, sunDir: [-0.45, 1, -0.6], blockLight: 0 },
@@ -19,6 +21,27 @@ export const SKY: Record<CompiledWorld["sky"]["preset"], SkyLook> = {
   nether: { sky: "#3a0c0c", fog: "#4a1410", fogNear: 10, fogFar: 60, hemiSky: "#ff8a5c", hemiGround: "#3a0806", hemi: 0.9, sun: "#ff9a6a", sunI: 0.3, sunDir: [0.2, 1, 0.3], blockLight: 10 },
   cave: { sky: "#07080b", fog: "#0b0d12", fogNear: 8, fogFar: 45, hemiSky: "#6d7a96", hemiGround: "#141414", hemi: 0.35, sun: "#a0b0d0", sunI: 0, sunDir: [0, 1, 0], blockLight: 12 },
   end: { sky: "#16101f", fog: "#1d1528", fogNear: 25, fogFar: 110, hemiSky: "#c6b6e8", hemiGround: "#2a2338", hemi: 0.9, sun: "#e8dcff", sunI: 0.4, sunDir: [0.3, 1, 0.2], blockLight: 8 },
+};
+
+const SHADER_RIG: Record<Exclude<ShaderMode, "default">, Partial<SkyLook>> = {
+  "explainer-clean": {
+    sky: "#7ab5ff", fog: "#b9dcff", fogNear: 55, fogFar: 195,
+    hemiSky: "#f2f7ff", hemiGround: "#9e9888", hemi: 2.05, sun: "#fff8eb", sunI: 2.15, sunDir: [-0.45, 1, -0.6], blockLight: 0,
+  },
+  "server-shaders": {
+    sky: "#4798ff", fog: "#c4e2ff", fogNear: 68, fogFar: 220,
+    hemiSky: "#7eb8ff", hemiGround: "#665536", hemi: 1.18, sun: "#ffe2a8", sunI: 3.15, sunDir: [-0.72, 0.85, -0.58], blockLight: 8,
+  },
+  "server-shaders-night": {
+    sky: "#14234e", fog: "#1d3266", fogNear: 42, fogFar: 150,
+    hemiSky: "#8ca6ec", hemiGround: "#282848", hemi: 1.15, sun: "#cfe0ff", sunI: 1.55, sunDir: [0.68, 0.95, 0.55], blockLight: 11,
+  },
+};
+
+export const resolveShaderMode = (shader: ShaderMode | undefined, preset: CompiledWorld["sky"]["preset"]): ShaderMode => {
+  if (!shader || shader === "default") return "default";
+  if (shader === "server-shaders" && preset === "night") return "server-shaders-night";
+  return shader;
 };
 
 export type LoadedWorld = { world: CompiledWorld; dir: string; textures: Record<string, THREE.Texture>; images: Record<string, HTMLImageElement>; /** <dir>/backdrop.json, if the set has one */ backdrop?: BackdropSpec | null };
@@ -277,10 +300,15 @@ export const sunAimDir = (s: SunAim): [number, number, number] => {
   return [Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)];
 };
 
-const Lights: React.FC<{ lw: LoadedWorld; cycle?: number; weather?: Weather; light?: LightOverride; time?: GameTime; sunAim?: SunAim }> = ({ lw, cycle, weather, light, time, sunAim }) => {
+const Lights: React.FC<{ lw: LoadedWorld; cycle?: number; weather?: Weather; light?: LightOverride; time?: GameTime; sunAim?: SunAim; shader?: ShaderMode }> = ({ lw, cycle, weather, light, time, sunAim, shader = "default" }) => {
   const world = lw.world;
   const far = !!backdropSpec(lw);
-  const preset = SKY[world.sky.preset];
+  const mode = resolveShaderMode(shader, world.sky.preset);
+  const rawPreset = SKY[world.sky.preset];
+  const preset: SkyLook = mode !== "default" && (world.sky.preset === "day" || world.sky.preset === "night" || world.sky.preset === "sunset")
+    ? { ...rawPreset, ...SHADER_RIG[mode] }
+    : rawPreset;
+  const shaderClouds = mode === "server-shaders" || mode === "server-shaders-night";
   const base = time ? timeLook({ ...preset, sky: world.sky.skyColor ?? preset.sky, fog: world.sky.fogColor ?? preset.fog }, time) : cycle === undefined ? preset : cycleLook(preset, cycle);
   const wk = weather && (weather.storm > 0 || weather.glow > 0) ? weather : null;
   const look0 = wk ? weatherLook(base, wk) : base;
@@ -288,10 +316,10 @@ const Lights: React.FC<{ lw: LoadedWorld; cycle?: number; weather?: Weather; lig
   const look1 = lo ? overrideLook(look0, lo) : look0;
   const look = sunAim ? { ...look1, sunDir: sunAimDir(sunAim) } : look1;
   const { scene } = useThree();
-  const own = cycle === undefined && !time && !wk && !(lo && (lo.to.sky || lo.to.fog));
+  const own = cycle === undefined && !time && !wk && !(lo && (lo.to.sky || lo.to.fog)) && mode === "default";
   const sky = own ? world.sky.skyColor ?? look.sky : look.sky, fog = own ? world.sky.fogColor ?? look.fog : look.fog;
   // with land beyond the set the fog reaches further: hills read as layers fading into the horizon
-  let fogNear = (lo?.to.fogNear !== undefined ? look.fogNear : world.sky.fogNear) ?? (far ? look.fogNear + 5 : look.fogNear), fogFar = (lo?.to.fogFar !== undefined ? look.fogFar : world.sky.fogFar) ?? (far ? look.fogFar + 50 : look.fogFar);
+  let fogNear = (lo?.to.fogNear !== undefined ? look.fogNear : (mode === "default" ? world.sky.fogNear : undefined)) ?? (far ? look.fogNear + 5 : look.fogNear), fogFar = (lo?.to.fogFar !== undefined ? look.fogFar : (mode === "default" ? world.sky.fogFar : undefined)) ?? (far ? look.fogFar + 50 : look.fogFar);
   if (wk) { fogNear += (STORM.fogNear - fogNear) * wk.storm; fogFar += (STORM.fogFar - fogFar) * wk.storm; }
   // mc-thunder F1: a far camera's storm fog starts near its look point and clears well past it
   if (wk?.far && wk.farD) { const D = wk.farD; fogNear += (Math.max(fogNear, D * 0.6) - fogNear) * wk.far; fogFar += (Math.max(fogFar, D * 1.7 + 40) - fogFar) * wk.far; }
@@ -315,7 +343,7 @@ const Lights: React.FC<{ lw: LoadedWorld; cycle?: number; weather?: Weather; lig
   return (
     <>
       <primitive object={target} />
-      <SkyDome sky={sky} fog={fog} />
+      <SkyDome sky={sky} fog={fog} shaderClouds={shaderClouds} sunCol={look.sun} sunDir={look.sunDir} isNight={world.sky.preset === "night" || mode === "server-shaders-night"} />
       <hemisphereLight args={[look.hemiSky, look.hemiGround, look.hemi]} />
       {look.sunI > 0 && (
         <directionalLight position={sunPos.toArray()} target={target} color={look.sun} intensity={look.sunI} castShadow
@@ -343,12 +371,16 @@ export const CameraRig: React.FC<{ shot: CamShot }> = ({ shot }) => {
 };
 
 /** the world; `actors` adds the set's mobs, props and cast (Actors.tsx) */
-export const VoxelWorld: React.FC<{ lw: LoadedWorld; actors?: React.ReactNode; exclude?: Set<string>; /** G3 time-lapse: days elapsed */ cycle?: number; /** N4 storm / lightning */ weather?: Weather; /** Wave B per-shot light override */ light?: LightOverride; /** mc-chickenfall N11 game time */ time?: GameTime; /** mc-joaquin: hide backdrop clouds */ noClouds?: boolean; /** mc-tinted per-shot sun direction */ sunAim?: SunAim }> = ({ lw, actors, exclude, cycle, weather, light, time, noClouds, sunAim }) => (
-  <>
-    <Lights lw={lw} cycle={cycle} weather={weather} light={light} time={time} sunAim={sunAim} />
-    <TextureClock lw={lw} />
-    <BlockMeshes lw={lw} exclude={exclude} />
-    <Backdrop lw={lw} storm={weather?.storm} glow={weather?.glow} noClouds={noClouds} />
-    {actors}
-  </>
-);
+export const VoxelWorld: React.FC<{ lw: LoadedWorld; actors?: React.ReactNode; exclude?: Set<string>; /** G3 time-lapse: days elapsed */ cycle?: number; /** N4 storm / lightning */ weather?: Weather; /** Wave B per-shot light override */ light?: LightOverride; /** mc-chickenfall N11 game time */ time?: GameTime; /** mc-joaquin: hide backdrop clouds */ noClouds?: boolean; /** mc-tinted per-shot sun direction */ sunAim?: SunAim; /** channel visual preset ("server-shaders", "explainer-clean", "default") */ shader?: ShaderMode }> = ({ lw, actors, exclude, cycle, weather, light, time, noClouds, sunAim, shader = "default" }) => {
+  const mode = resolveShaderMode(shader, lw.world.sky.preset);
+  const shaderClouds = mode === "server-shaders" || mode === "server-shaders-night";
+  return (
+    <>
+      <Lights lw={lw} cycle={cycle} weather={weather} light={light} time={time} sunAim={sunAim} shader={mode} />
+      <TextureClock lw={lw} />
+      <BlockMeshes lw={lw} exclude={exclude} />
+      <Backdrop lw={lw} storm={weather?.storm} glow={weather?.glow} noClouds={noClouds} shaderClouds={shaderClouds} />
+      {actors}
+    </>
+  );
+};

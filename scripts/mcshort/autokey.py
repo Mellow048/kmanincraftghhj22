@@ -85,11 +85,20 @@ def load(path=None):
     SPEC.setdefault("world", {})
     defs = SPEC.get("defaults") or {}
     cont = SPEC.get("continuous", defs.get("continuous"))
+    d = core.CFG.setdefault("direction", {})
     if cont:
         SPEC["continuous"] = True
-        d = core.CFG.setdefault("direction", {})
         d.setdefault("continuous", True)
         d.setdefault("maxCuts", SPEC.get("maxCuts", defs.get("maxCuts", 1)))
+    topic = core.CFG.get("topic")
+    topic_defaults = {
+        "explainer": {"shader": "explainer-clean", "cameraStyle": "explainer", "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"}},
+        "server-lore": {"shader": "server-shaders", "cameraStyle": "server-lore", "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"}},
+    }.get(topic or "", {})
+    for k in ("shader", "cameraStyle", "captions"):
+        val = SPEC.get(k, defs.get(k, topic_defaults.get(k)))
+        if val is not None:
+            d.setdefault(k, val)
     if not path:                                     # one file per keying agent: anim/autokey/sec<n>.json (its own shots)
         lang = os.environ.get("MC_LANG")
         for f in sorted((core.P / os.environ.get("MC_AUTOKEY_DIR", "anim/autokey")).glob("*.json")):
@@ -573,8 +582,9 @@ def auto(sid, prefix=None):
             p0, l0, f0 = _PREV_CAM[ps]
             prev_pose = dict(_PREV_POSE[ps]) if ps in _PREV_POSE else {"pos": list(p0), "look": list(l0), "fov": float(f0)}
             prev_pose.update({"pos": list(p0), "look": list(l0), "fov": float(f0)})
+        cam_style = str(SPEC.get("cameraStyle") or defs.get("cameraStyle") or (core.CFG.get("direction") or {}).get("cameraStyle") or "in-this-town")
         ck, end_pose, whips = cam_director.build_cam_keys(
-            sid, s, keys, heights, prev_pose, set_mobs, cells, continuous=bool(SPEC.get("continuous", True))
+            sid, s, keys, heights, prev_pose, set_mobs, cells, continuous=bool(SPEC.get("continuous", True)), camera_style=cam_style
         )
         _PREV_POSE[sid] = dict(end_pose)
         # Re-update any "cam" look targets using real solved frame-0 camera position

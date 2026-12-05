@@ -282,8 +282,11 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   if (cue?.hidden) return null;
   const at = cue?.at ?? m.at, sc = cue?.scale ?? 1;
   const action = cue?.walk === undefined ? m.action : cue.walk ? (cue.run ? "run" : "walk") : "idle";
+  const mainTex = m.textures[0] ?? "";
+  const hasGlasses = mainTex.includes("felint") || mainTex.includes("explainer_maya");
+  const hasCrown = mainTex.includes("server_owner");
   const body = <Mob model={model} skin={skin} slots={slots} at={at} facing={cue?.facing ?? m.facing} baby={m.baby} held={cur?.obj ?? null} grip={cur?.grip} heldPop={pb ? pb.pop : cue?.heldPop} tip={cue?.tip} onParts={glow || reg || armorOn ? onParts : undefined} tilt={cue?.tilt} swell={cue?.swell} white={cue?.white} raid={raid}
-    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
+    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, glasses: hasGlasses, crown: hasCrown, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
   // spawn pop: scale about the feet
   const shown = sc === 1 ? body : <group position={at} scale={Math.max(0.001, sc)}><group position={[-at[0], -at[1], -at[2]]}>{body}</group></group>;
   return house ? <>{shown}<primitive object={bhHolder} /></> : shown;

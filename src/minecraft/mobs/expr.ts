@@ -185,3 +185,81 @@ export function getExprTexture(expr: MobExpr, isPiglin: boolean, skinHex: string
   texCache.set(key, tex);
   return tex;
 }
+
+/** Small 3D half-rim spectacles for Explainer Felint / Maya (mounted at y = -4.65 over eyes, z = -4.55 outside hat layer). */
+export function buildGlassesMesh(): THREE.Group {
+  const g = new THREE.Group();
+  const frameMat = new THREE.MeshLambertMaterial({ color: "#1a1f28" });
+  const lensMat = new THREE.MeshBasicMaterial({ color: "#cdeaff", transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
+  const addBar = (w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.renderOrder = 15; g.add(m);
+  };
+  // Slender small wire frames strictly around the two eyes (keeps brows & mouth 100% open)
+  const yc = -4.65, zf = -4.54, ew = 2.35, eh = 1.25, t = 0.20;
+  for (const sx of [-2.0, 2.0]) {
+    addBar(ew + t, t, t, sx, yc - eh * 0.5, zf, frameMat);
+    addBar(ew + t, t, t, sx, yc + eh * 0.5, zf, frameMat);
+    addBar(t, eh + t, t, sx - ew * 0.5, yc, zf, frameMat);
+    addBar(t, eh + t, t, sx + ew * 0.5, yc, zf, frameMat);
+    const lens = new THREE.Mesh(new THREE.PlaneGeometry(ew, eh), lensMat);
+    lens.position.set(sx, yc, zf + 0.02); lens.renderOrder = 15; g.add(lens);
+  }
+  // Delicate short bridge between left and right lens only
+  addBar(1.65, 0.22, t, 0, yc - 0.15, zf, frameMat);
+  // Slim wire temple arms back to the ears
+  addBar(t, 0.22, 3.8, -3.55, yc - 0.15, -2.7, frameMat);
+  addBar(t, 0.22, 3.8, 3.55, yc - 0.15, -2.7, frameMat);
+  return g;
+}
+
+/** 3D gold crown w/ front crimson ruby for ServerLore Owner (head pixel space: top of head at y = -8). */
+export function buildCrownMesh(): THREE.Group {
+  const g = new THREE.Group();
+  const gold = new THREE.MeshLambertMaterial({ color: "#f5c83c" });
+  const goldSh = new THREE.MeshLambertMaterial({ color: "#d49f1e" });
+  const ruby = new THREE.MeshBasicMaterial({ color: "#e83434", toneMapped: false });
+  const addBox = (w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.castShadow = true; g.add(m);
+  };
+  addBox(8.6, 1.2, 0.8, 0, -8.3, -4.1, gold);
+  addBox(8.6, 1.2, 0.8, 0, -8.3, 4.1, gold);
+  addBox(0.8, 1.2, 8.6, -4.1, -8.3, 0, goldSh);
+  addBox(0.8, 1.2, 8.6, 4.1, -8.3, 0, goldSh);
+  for (const [x, z, h] of [[-3.4, -4.1, 1.7], [0, -4.1, 2.1], [3.4, -4.1, 1.7], [-3.4, 4.1, 1.6], [0, 4.1, 1.9], [3.4, 4.1, 1.6]] as const) {
+    addBox(1.2, h, 0.8, x, -8.9 - h * 0.5, z, gold);
+  }
+  addBox(1.5, 1.0, 0.4, 0, -8.5, -4.55, ruby);
+  return g;
+}
+
+const badgeCache = new Map<string, THREE.CanvasTexture>();
+export function badgeTexture(kind: string): THREE.CanvasTexture {
+  const hit = badgeCache.get(kind);
+  if (hit) return hit;
+  const cv = document.createElement("canvas"); cv.width = 48; cv.height = 48;
+  const g = cv.getContext("2d")!;
+  const bg = kind === "!" ? "rgba(210, 38, 38, 0.92)" : kind === "?" ? "rgba(235, 165, 28, 0.92)" : "rgba(220, 45, 78, 0.92)";
+  g.fillStyle = "#11131a"; g.fillRect(0, 0, 48, 48);
+  g.fillStyle = bg; g.fillRect(4, 4, 40, 40);
+  g.fillStyle = "#ffffff";
+  g.font = "900 32px monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+  const glyph = kind === "heart" ? "♥" : kind === "broken" ? "💔" : kind;
+  g.fillText(glyph, 24, 25);
+  const t = new THREE.CanvasTexture(cv);
+  t.magFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace;
+  badgeCache.set(kind, t);
+  return t;
+}
+
+export function activeBadge(acts: Act[] | undefined, frame: number): { kind: string; pop: number } | null {
+  for (const a of acts ?? []) {
+    if (a.kind !== "badge" || !a.badge) continue;
+    const len = a.len ?? 30, dt = frame - a.f;
+    if (dt < 0 || dt > len) continue;
+    const p = dt < 5 ? 1.18 - 0.18 * (1 - dt / 5) : 1;
+    return { kind: a.badge, pop: p };
+  }
+  return null;
+}

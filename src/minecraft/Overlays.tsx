@@ -101,3 +101,52 @@ export const Hud: React.FC<HudSpec> = ({ label, keys, unit, x = 8, y = 11, size 
     </div>
   );
 };
+
+export type ChatHudLine = {
+  /** Frame when this chat line appears (default 0). */
+  f?: number;
+  /** Optional sender tag rendered inside `<sender>` (e.g. "Sunny", "Kai"). Omit for server notice / typing line. */
+  sender?: string;
+  senderColor?: string;
+  text: string;
+  color?: string;
+  /** Typing reveal duration in frames (e.g. for `Amigos_`). */
+  typeLen?: number;
+};
+export type ChatHudSpec = {
+  lines: ChatHudLine[];
+  from?: number;
+  to?: number;
+  /** Y bottom percentage (default 26% above frame bottom so it sits cleanly below middle-third captions). */
+  bottomPct?: number;
+};
+
+/** SMP bottom-left Minecraft chat overlay (Server Lore): semi-transparent black bar matching ServerLoreReference.mp4. */
+export const ChatHud: React.FC<{ spec: ChatHudSpec; f: number }> = ({ spec, f }) => {
+  const a = spec.from ?? -1e9, b = spec.to ?? 1e9;
+  if (f < a || f > b + 6) return null;
+  const visible = spec.lines.filter((l) => f >= (l.f ?? 0));
+  if (!visible.length) return null;
+  const op = Math.min(spec.from !== undefined ? c01((f - a) / 5) : 1, spec.to !== undefined && f > b ? 1 - c01((f - b) / 5) : 1);
+  if (op <= 0.01) return null;
+  return (
+    <div style={{
+      position: "absolute", left: "4.5%", bottom: `${spec.bottomPct ?? 24}%`, maxWidth: "72%", opacity: op,
+      background: "rgba(0, 0, 0, 0.62)", padding: "12px 16px", borderRadius: 4, pointerEvents: "none",
+      fontFamily: "'Courier New', 'Consolas', monospace", fontWeight: 700, fontSize: 28, lineHeight: 1.32,
+      textShadow: "2px 2px 0 #000", color: "#ffffff",
+    }}>
+      {visible.slice(-5).map((l, i) => {
+        const dt = f - (l.f ?? 0);
+        const chars = l.typeLen ? Math.max(0, Math.min(l.text.length, Math.floor((dt / l.typeLen) * l.text.length))) : l.text.length;
+        const msg = l.typeLen ? l.text.slice(0, chars) + (chars < l.text.length || Math.floor(dt / 8) % 2 === 0 ? "_" : "") : l.text;
+        return (
+          <div key={i} style={{ whiteSpace: "nowrap", overflow: "hidden" }}>
+            {l.sender ? <span style={{ color: l.senderColor ?? "#ffd84d" }}>&lt;{l.sender}&gt; </span> : null}
+            <span style={{ color: l.color ?? (l.sender ? "#ffffff" : "#ffff6e") }}>{msg}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};

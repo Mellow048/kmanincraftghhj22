@@ -9,7 +9,9 @@ Start with:
 npm run new -- "Inflation Explained Using Minecraft" --topic explainer
 ```
 
-**Lead name is always Felint.** For new Explainers use `<Felint />` from the topic kit; it supplies the canonical nameplate. Write **Felint** in narration and captions too, never Leo or Miles. The legacy `variant="leo"` is a skin key, not a character name. Leave approved cuts unchanged.
+> **Channel Differentiation (McShort Framework):** `new_short.py --topic explainer` automatically configures `shader: "explainer-clean"` (crisp neutral Overworld daylight — distinct from Server Lore's golden shaders and InThisTown's dramatic night/Nether haze), `captions.style: "clean-sans"` (rounded modern sans-serif at `y: 0.59` matching `InflationReference.mp4`, NOT the blocky pixel font), `cameraStyle: "explainer"` (smooth front/3-quarter lateral slides & wider diagram headroom), `wide/felint` (w/ **3D small spectacles** & leather satchel) + `wide/sterling` + `wide/explainer_*`, and `explainer_bgm_loop.wav` (`gain: -12`).
+
+**Lead name is always Felint.** Use `wide/felint` in `autokey.json` (automatically mounts small 3D spectacles over expressive faces). Support cast uses `wide/sterling` (navy suit + crimson tie), `wide/explainer_sam`, `wide/explainer_maya`, `wide/explainer_builder`, and Mojang skill villagers.
 
 ## 1. Visual Metaphor Formula (Zero Stiff Talking Heads)
 **Every sentence MUST have a physical 3D gag or metaphor moving on screen** — never just two characters standing in place explaining:

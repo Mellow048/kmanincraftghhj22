@@ -24,8 +24,15 @@ export type HeldKey = { f: number; item: string | null };
 export type DirEvent = { startFrame: number; endFrame: number; action: string; params: Record<string, unknown>; target: { kind: string; id: string }; intensity?: number };
 /** the raid fields (mc-raid Wave A: HUD, bell, arrows, shocks, boundary, imagined look, flows, vex rings, banners) are
  *  documented in types.ts (RaidFxDir) and projects/mc-raid/FX.md */
+export type ShaderMode = "default" | "explainer-clean" | "server-shaders" | "server-shaders-night";
+export type ChannelTheme = "in-this-town" | "explainer" | "server-lore";
+
 export type ShotDirection = import("./types").RaidFxDir & import("./types").MountainFxDir & import("./types").ChickFxDir & import("./types").JoaquinFxDir & import("./types").Itw03FxDir & import("./types").Itw03MudDir & import("./types").Itw04FxDir & import("./types").ThunderFxDir & import("./types").TintedFxDir & import("./types").VillagerFxDir & {
   cam?: CamKey[]; shake?: Shake[];
+  /** optional per-shot shader override ("server-shaders", "explainer-clean", etc.) */
+  shader?: ShaderMode;
+  /** SMP bottom-left chat box overlay (Overlays.tsx ChatHud) */
+  chatHud?: import("./Overlays").ChatHudSpec;
   /** this shot's dissolve IN length in frames (overrides the default 12 when the plan dissolves into it); the shot
    *  before runs on for the same length. Short (~6) for two angles of the same character, so no ghost double. */
   dissolve?: number;
@@ -146,7 +153,18 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   memories?: import("./TapperFx").MemorySpec[];
 };
 /** `atmo` at the top = the default fog for every shot (a shot's own `atmo` wins) */
-export type Direction = import("./types").ChickFxTop & { shots: Record<string, ShotDirection>; atmo?: import("./types").AtmoSpec | false; /** itw-02 default `imagineKeep` for every shot */ imagineKeep?: string[] };
+export type Direction = import("./types").ChickFxTop & {
+  shots: Record<string, ShotDirection>;
+  atmo?: import("./types").AtmoSpec | false;
+  /** itw-02 default `imagineKeep` for every shot */
+  imagineKeep?: string[];
+  /** composition-wide shader preset ("default" | "explainer-clean" | "server-shaders" | "server-shaders-night") */
+  shader?: ShaderMode;
+  /** channel identity camera flavor ("in-this-town" | "explainer" | "server-lore") */
+  cameraStyle?: ChannelTheme;
+  /** composition-wide caption styling override (style: "mc-pixel" | "clean-sans" | "smp-pixel", y, size, ...) */
+  captions?: Omit<import("./Captions").CaptionSettings, "words">;
+};
 
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
 export const EASE: Record<EaseName, (t: number) => number> = {

@@ -84,7 +84,9 @@ export type ActKind = "tap" | "wave" | "talk" | "point" | "headDrop" | "nod" | "
   // eased in over `ein` (default 7, small overshoot), held `len` (default 24) with a shifty sway, out over `eout` (10)
   | "handsBehindBack"
   // Sketch_Engine port: facial expression switch + 0.30s elastic squash-and-stretch head bounce (mobs/expr.ts)
-  | "expr";
+  | "expr"
+  // Server Lore SMP acts: crouch/sneak greeting + floating ! / ? alert badge
+  | "crouch" | "badge";
 /** a full-body pose: arm / leg euler offsets (rad, model space ZYX) and joint bends (rad; elbows - = forearm forward,
  *  knees + = shin back), head [yaw, pitch]. Poses blend by weight (normalised when they overlap). */
 export type Joints = {
@@ -144,6 +146,8 @@ export type Act = {
   /** expr act: expression state ("shock" | "happy" | "sad" | "angry" | "worried" | "excited" | "neutral") and head bounce toggle */
   expr?: "neutral" | "shock" | "happy" | "sad" | "angry" | "worried" | "excited";
   bounce?: boolean;
+  /** badge act (Server Lore): alert badge kind ("!" | "?" | "heart" | "broken") above the head */
+  badge?: "!" | "?" | "heart" | "broken";
   /** tumble: feet points on the treads (world) the body bounces through; fs = the contact frame per point (default
    *  f + i * every); slam = frames squashed against the last point (a wall); f2 = when it rolls on to `to` over len */
   path?: [number, number, number][]; fs?: number[]; slam?: number; f2?: number;
@@ -1238,7 +1242,7 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
   });
   for (const a of acts) {
     const t = frame - a.f, k = a.amt ?? 1, side = a.side ?? "r", len = a.len ?? 0;
-    if (zombie || a.kind === "pose" || a.kind === "expr" || t < -14 || t > len + 16) continue;
+    if (zombie || a.kind === "pose" || a.kind === "expr" || a.kind === "badge" || t < -14 || t > len + 16) continue;
     if (a.kind === "tap" || a.kind === "reach" || a.kind === "point") {
       const tgt = a.target ? new THREE.Vector3(...a.target) : shoulderW(side).add(new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad));
       const aim = aimReach(M, shoulderW(side), tgt, side);
@@ -1285,6 +1289,16 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
       const snap = t < 12 ? 0 : over((t - 12) / 5, 2.2) * (1 - sm((t - 12 - Math.max(len, 18)) / 10)) * 0.75;
       const dir = side === "r" ? -1 : 1;
       o.head[0] += dir * (g + snap) * k; o.head[1] += -0.08 * snap * k;
+    } else if (a.kind === "crouch") {
+      // Minecraft Shift-crouch greeting: lean forward & dip hips; optional repeat `n` pulses
+      const hold = Math.max(len, 12);
+      const env = sm((t + 4) / 4) * (1 - sm((t - hold) / 6));
+      const rep = a.n && a.n > 1 ? Math.max(0.1, 0.55 + 0.45 * Math.sin((t / hold) * Math.PI * a.n * 2)) : 1;
+      const w = env * rep * k;
+      o.body.dy += -0.22 * w;
+      o.body.pitch += 0.28 * w;
+      add("r", [-0.18 * w, 0, 0.08 * w], w * 0.6);
+      add("l", [-0.18 * w, 0, -0.08 * w], w * 0.6);
     }
   }
   return o;

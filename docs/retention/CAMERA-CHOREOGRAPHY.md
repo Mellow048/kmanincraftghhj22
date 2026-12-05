@@ -23,3 +23,9 @@ Ported directly from `Sketch_Engine` (`story_compiler.js`) as the primary camera
 - **BAN "1-Block Chunk Cutoff" Voids:** Both overworld (`day`/`sunset`/`night`) AND `nether` presets automatically extend endless rolling voxel terrain + trees/fungi into atmospheric fog (`backdropLand.ts`), paired with dense street architecture on both sides of camera corridors.
 - **BAN Backward Arms (`BACKWARD_ARM` FAIL):** Always turn `facing` toward targets before `point`, `reach`, `knock`, `press`, or `mine`.
 - **Audio Pace (`<= 0.43s` Gaps):** Build with `scripts/narration.py build <slug> --require-alignment` + word-locked SFX in `sound.json`.
+
+## 5. Channel-Specific Identity Modes (`cameraStyle`, `shader`, `captions`)
+All 3 channels run on `cam_director.py` (never static, never lagging behind spoken words), with distinct visual styles configured in `autokey.json` / `direction.json` (scaffolded automatically by `scripts/new_short.py --topic ...`):
+- **`in-this-town`:** `shader: "default"`, `captions.style: "mc-pixel"` (`y: 0.715` all-caps bitmap), `cameraStyle: "in-this-town"` (`expoOut` blends, tight `face_closeup` emotion pushes, `maxCuts: 1`).
+- **`explainer`:** `shader: "explainer-clean"` (bright crisp neutral daylight), `captions.style: "clean-sans"` (`y: 0.59` rounded sans-serif matching natural case), `cameraStyle: "explainer"` (front/3-quarter lateral slides, flat low arcs, wider diagram headroom `0.19` so billboards, emerald fountains, and scales fit cleanly, `explainer_bgm_loop.wav` + Frame-0 loop).
+- **`server-lore`:** `shader: "server-shaders"` (FBM shader cloud sky dome, sun shafts, warm/sapphire split-tone grade, soft lantern bloom), `captions.style: "smp-pixel"` (`y: 0.575, size: 0.88` w/ offset drop block), `cameraStyle: "server-lore"` (`inOut` slower emotional glides + high-angle spawn sign orbits + IRL room cutaways), plus `chatHud`, `crouch`, `badge` (`!`), and `up_happy.m4a` ↔ `up_sad.m4a`.

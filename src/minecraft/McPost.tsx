@@ -12,12 +12,107 @@ import { LensBlur, GrainEffect } from "../videos/court/lensblur";
 import { GradeEffect, GRADE_NIGHT, type GradeParams } from "../videos/alfatih/grade";
 import { FirstPersonEffect, type FpFrame } from "./FirstPerson";
 import type { AtmoSpec } from "./types";
+import type { ShaderMode } from "./direction";
 import { useMcFrame } from "./mcTime";
 // Minecraft night: the Al-Fatih night curve with the mids lifted and a lighter vignette, so a dark pit still reads on a phone
 const GRADE_MC_NIGHT: GradeParams = { ...GRADE_NIGHT, ky: [0.03, 0.14, 0.3, 0.57, 0.83, 0.95, 1], vig: [0.18, 0.45] };
 // N4 storm: desaturated and cool, flatter mids, highlights keep some colour (fire still reads orange), heavier vignette
 const GRADE_MC_STORM: GradeParams = { ky: [0.025, 0.12, 0.27, 0.52, 0.79, 0.93, 1], sat: [0.55, 0.6, 0.85], tintS: [0.03, -0.012], tintM: [0.018, -0.006], tintH: [0, 0.01], vig: [0.3, 0.4] };
-const ATMO_FOG = new THREE.Color("#1b2a4a"), ATMO_STORM = new THREE.Color("#5d6571");
+// Explainer clean bright daylight grade: crisp grass/wood saturation, lifted neutral whites, minimal vignette
+const GRADE_EXPLAINER: GradeParams = { ky: [0.02, 0.14, 0.34, 0.60, 0.84, 0.95, 1], sat: [1.02, 1.16, 1.20], tintS: [0, 0], tintM: [0, 0], tintH: [-0.004, 0.004], vig: [0.04, 0.58] };
+const ATMO_FOG = new THREE.Color("#1b2a4a"), ATMO_STORM = new THREE.Color("#5d6571"), ATMO_SHADER_DAY = new THREE.Color("#cfe6ff"), ATMO_SHADER_NIGHT = new THREE.Color("#182b5c");
+
+// Server Lore BSL/Complementary Shader pass ported from legacy src/engine/shaders.tsx: radial sun shafts + vibrance/filmic shoulder/golden-sapphire split-tone + pro-mist glass bloom.
+const shaftFrag = /* glsl */ `
+uniform vec2 uSunUv; uniform float uSunVisible; uniform float uShafts; uniform float uDensity; uniform float uDecay;
+float sLum(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+  vec3 base = inputColor.rgb;
+  float amount = uShafts * uSunVisible;
+  if (amount <= 0.001) { outputColor = inputColor; return; }
+  vec2 delta = (uv - uSunUv) * (uDensity / 18.0);
+  vec2 p = uv; float illum = 1.0; vec3 acc = vec3(0.0);
+  for (int i = 0; i < 18; i++) {
+    p -= delta;
+    vec3 s = texture2D(inputBuffer, clamp(p, 0.0, 1.0)).rgb;
+    acc += s * smoothstep(0.62, 0.96, sLum(s)) * illum;
+    illum *= uDecay;
+  }
+  outputColor = vec4(base + (acc / 18.0) * amount, inputColor.a);
+}`;
+class SunShaftsEffect extends Effect {
+  constructor() {
+    super("SunShaftsEffect", shaftFrag, {
+      blendFunction: BlendFunction.NORMAL,
+      uniforms: new Map<string, THREE.Uniform>([
+        ["uSunUv", new THREE.Uniform(new THREE.Vector2(0.5, 0.85))], ["uSunVisible", new THREE.Uniform(0)],
+        ["uShafts", new THREE.Uniform(0.11)], ["uDensity", new THREE.Uniform(0.88)], ["uDecay", new THREE.Uniform(0.95)],
+      ]),
+    });
+  }
+  sync(cam: THREE.Camera, sunDir: [number, number, number], strength: number) {
+    const dir = new THREE.Vector3(...sunDir).normalize();
+    const cf = new THREE.Vector3(); cam.getWorldDirection(cf);
+    const vis = THREE.MathUtils.clamp((dir.dot(cf) + 0.35) / 0.9, 0, 1);
+    const sp = cam.position.clone().addScaledVector(dir, 120).project(cam);
+    (this.uniforms.get("uSunUv")!.value as THREE.Vector2).set(sp.x * 0.5 + 0.5, sp.y * 0.5 + 0.5);
+    this.uniforms.get("uSunVisible")!.value = vis;
+    this.uniforms.get("uShafts")!.value = strength;
+  }
+}
+
+const shaderFinishFrag = /* glsl */ `
+uniform vec2 uTexel; uniform float uSat; uniform float uVibrance; uniform float uContrast;
+uniform float uShoulder; uniform float uLift; uniform float uWarm; uniform float uCool;
+uniform float uVignette; uniform float uDiffusion; uniform float uDiffThreshold; uniform float uAmount;
+float fLum(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+vec3 encS(vec3 c) { c = clamp(c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c)); }
+vec3 decL(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); }
+void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+  vec3 src = encS(inputColor.rgb);
+  vec2 d = uv - 0.5;
+  float asp = uTexel.y / max(uTexel.x, 1e-6);
+  vec2 dAsp = vec2(d.x * min(1.0, asp), d.y * min(1.0, 1.0 / max(asp, 1e-6)));
+  float r2 = dot(dAsp, dAsp);
+  vec3 c = src;
+  vec2 s1 = uTexel * 6.0, s2 = uTexel * 12.5;
+  vec3 hot = vec3(0.0);
+  for (int i = 0; i < 6; i++) {
+    float a = float(i) * 1.0472;
+    vec3 t1 = encS(texture2D(inputBuffer, clamp(uv + vec2(cos(a), sin(a)) * s1, 0.0, 1.0)).rgb);
+    vec3 t2 = encS(texture2D(inputBuffer, clamp(uv + vec2(cos(a + 0.5236), sin(a + 0.5236)) * s2, 0.0, 1.0)).rgb);
+    hot += t1 * clamp((fLum(t1) - uDiffThreshold) / (1.0 - uDiffThreshold), 0.0, 1.0);
+    hot += t2 * clamp((fLum(t2) - uDiffThreshold) / (1.0 - uDiffThreshold), 0.0, 1.0);
+  }
+  c = clamp(c + (hot / 12.0) * uDiffusion, 0.0, 1.0);
+  float l1 = fLum(c), maxC = max(c.r, max(c.g, c.b)), minC = min(c.r, min(c.g, c.b));
+  c = l1 + (c - l1) * (uSat * (1.0 + uVibrance * (1.0 - (maxC - minC))));
+  c = clamp((c - 0.5) * uContrast + 0.5 - uShoulder * pow(max(c, vec3(0.0)), vec3(3.0)), 0.0, 1.0);
+  float l2 = fLum(c);
+  c += uLift * vec3(1.06, 1.0, 0.96) * (1.0 - pow(clamp(l2 / 0.30, 0.0, 1.0), 1.3));
+  float l3 = fLum(c);
+  float hi = pow(clamp((l3 - 0.24) / 0.54, 0.0, 1.0), 1.15) * (1.0 - pow(clamp((l3 - 0.86) / 0.14, 0.0, 1.0), 2.0));
+  float lo = 1.0 - pow(clamp(l3 / 0.24, 0.0, 1.0), 1.4);
+  c += uWarm * vec3(0.075, 0.020, -0.048) * hi;
+  c += uWarm * uCool * vec3(-0.020, -0.002, 0.036) * lo;
+  c *= 1.0 - uVignette * pow(clamp((r2 * 3.1 - 0.14) / 0.88, 0.0, 1.0), 1.45);
+  outputColor = vec4(decL(mix(src, clamp(c, 0.0, 1.0), uAmount)), inputColor.a);
+}`;
+class ShaderFinishEffect extends Effect {
+  constructor() {
+    super("ShaderFinishEffect", shaderFinishFrag, {
+      blendFunction: BlendFunction.NORMAL,
+      uniforms: new Map<string, THREE.Uniform>([
+        ["uTexel", new THREE.Uniform(new THREE.Vector2(1 / 1080, 1 / 1920))],
+        ["uSat", new THREE.Uniform(1.40)], ["uVibrance", new THREE.Uniform(0.36)], ["uContrast", new THREE.Uniform(1.07)],
+        ["uShoulder", new THREE.Uniform(0.11)], ["uLift", new THREE.Uniform(0.038)], ["uWarm", new THREE.Uniform(0.95)],
+        ["uCool", new THREE.Uniform(0.50)], ["uVignette", new THREE.Uniform(0.10)], ["uDiffusion", new THREE.Uniform(0.11)],
+        ["uDiffThreshold", new THREE.Uniform(0.82)], ["uAmount", new THREE.Uniform(1.0)],
+      ]),
+    });
+  }
+  setSize(w: number, h: number) { (this.uniforms.get("uTexel")!.value as THREE.Vector2).set(1 / Math.max(1, w), 1 / Math.max(1, h)); }
+}
 
 type Post = { lens: boolean; ao: boolean; bloom: boolean; grade: boolean; grain: boolean; atmo: boolean };
 /** strengths, overridable per render for A/B stills: inputProps { post: { aoI: 3, bloomT: 0.6 } } */
@@ -252,16 +347,21 @@ export const McPost: React.FC<{ focus: () => THREE.Vector3 | null; cInf?: number
   stormFar?: number;
   /** mc-thunder F2 0..1: the haze colour goes neutral storm grey sooner (at storm 0.6 it is still the navy night fog,
    *  which turns copper purple-maroon); the grade is untouched */
-  stormHue?: number }> = ({ focus, cInf = 9, moon, storm = 0, imagine, bare = false, fp, shimmer, atmo, stormFar = 0, stormHue = 0 }) => {
+  stormHue?: number;
+  /** channel visual look preset: "default" | "explainer-clean" | "server-shaders" | "server-shaders-night" */
+  shader?: ShaderMode;
+  sunDir?: [number, number, number] }> = ({ focus, cInf = 9, moon, storm = 0, imagine, bare = false, fp, shimmer, atmo, stormFar = 0, stormHue = 0, shader = "default", sunDir = [-0.72, 0.85, -0.58] }) => {
   const frame = useCurrentFrame();
   const kf = useMcFrame();
   const { camera, scene } = useThree();
   const on0 = useMemo(toggles, []);
   const tn = useMemo(tune, []);
+  const isServerShader = shader === "server-shaders" || shader === "server-shaders-night";
+  const isExplainerClean = shader === "explainer-clean";
   const on = bare ? { lens: false, ao: false, bloom: false, grade: false, grain: false, atmo: false } : on0;
   const fx = useMemo(() => {
-    const grade = new GradeEffect(GRADE_MC_NIGHT, 1);
-    return { atmo: new AtmosphereEffect(), lens: new LensBlur({ maxCoC: 10, nearScale: 0.8 }), bloom: makeBloom(tn), grade, grain: new GrainEffect({ amount: 0.022, cellPx: 1.6 }), imagine: new ImagineEffect(), fp: new FirstPersonEffect(), shimmer: new ShimmerEffect(), stormK: 0 };
+    const grade = new GradeEffect(isExplainerClean ? GRADE_EXPLAINER : GRADE_MC_NIGHT, 1);
+    return { atmo: new AtmosphereEffect(), lens: new LensBlur({ maxCoC: 10, nearScale: 0.8 }), bloom: makeBloom(tn), grade, grain: new GrainEffect({ amount: 0.022, cellPx: 1.6 }), imagine: new ImagineEffect(), fp: new FirstPersonEffect(), shimmer: new ShimmerEffect(), shafts: new SunShaftsEffect(), finish: new ShaderFinishEffect(), stormK: 0, baseGrade: isExplainerClean ? "explainer" : "night" };
   }, []);
   useLayoutEffect(() => {
     fx.imagine.scene = scene; fx.imagine.cam = camera;
@@ -275,13 +375,22 @@ export const McPost: React.FC<{ focus: () => THREE.Vector3 | null; cInf?: number
     camera.updateMatrixWorld(); fx.atmo.sync(camera);
     if (shimmer) fx.shimmer.sync(camera, shimmer, kf / 30);
     if (moon) fx.atmo.moon = moon;
-    // the storm: blend the grade (only touched when it changes) and thicken the haze to a rain grey
-    if (fx.stormK !== storm) { fx.grade.set(GRADE_MC_NIGHT, GRADE_MC_STORM, storm); fx.stormK = storm; }
+    const baseGrade = isExplainerClean ? GRADE_EXPLAINER : GRADE_MC_NIGHT;
+    const wantTag = isExplainerClean ? "explainer" : "night";
+    if (fx.stormK !== storm || fx.baseGrade !== wantTag) { fx.grade.set(baseGrade, GRADE_MC_STORM, storm); fx.stormK = storm; fx.baseGrade = wantTag; }
+    fx.bloom.intensity = isExplainerClean ? 0.28 : isServerShader ? 0.72 : tn.bloomI;
+    if (isServerShader) {
+      fx.shafts.sync(camera, sunDir, shader === "server-shaders-night" ? 0.06 : 0.11);
+      fx.finish.uniforms.get("uLift")!.value = shader === "server-shaders-night" ? 0.055 : 0.04;
+      fx.finish.uniforms.get("uWarm")!.value = shader === "server-shaders-night" ? 0.55 : 0.90;
+    }
     const fogK = stormHue > 0 ? Math.min(1, storm * (1 + 0.7 * Math.min(1, stormHue))) : storm;
-    (fx.atmo.uniforms.get("fogCol")!.value as THREE.Color).copy(ATMO_FOG).lerp(ATMO_STORM, fogK);
+    const defaultFog = shader === "server-shaders" ? ATMO_SHADER_DAY : shader === "server-shaders-night" ? ATMO_SHADER_NIGHT : ATMO_FOG;
+    (fx.atmo.uniforms.get("fogCol")!.value as THREE.Color).copy(defaultFog).lerp(ATMO_STORM, fogK);
     // F1: a far camera keeps the storm grade, but the storm's extra haze thins (stormFar 0 = the old line exactly)
     const stormHaze = 0.03 * storm * (1 - 0.85 * stormFar) * (1 - 0.5 * Math.min(1, stormHue));
-    fx.atmo.uniforms.get("density")!.value = 0.035 + stormHaze;
+    const baseAtmoD = shader === "server-shaders" ? 0.0025 : shader === "server-shaders-night" ? 0.015 : isExplainerClean ? 0.003 : 0.035;
+    fx.atmo.uniforms.get("density")!.value = baseAtmoD + stormHaze;
     // itw-02 underground / per-shot fog. With no `atmo` and a camera above y -2 every uniform keeps the old value
     const A = atmo || undefined, U = fx.atmo.uniforms, gy = A?.groundY ?? 0;
     U.get("groundY")!.value = gy;
@@ -289,7 +398,7 @@ export const McPost: React.FC<{ focus: () => THREE.Vector3 | null; cInf?: number
     if (A?.density !== undefined) U.get("density")!.value = A.density + stormHaze;
     U.get("falloff")!.value = A?.falloff ?? 0.32;
     U.get("under")!.value = A?.under ?? 0.35;
-    U.get("glow")!.value = A?.glow ?? 1;
+    U.get("glow")!.value = A?.glow ?? (isServerShader ? 1.15 : 1);
     if (A?.color) (U.get("fogCol")!.value as THREE.Color).set(A.color).lerp(ATMO_STORM, fogK);
     const depth = gy - camera.position.y;
     U.get("caveK")!.value = A?.cave === true ? 1 : A?.cave === false ? 0 : THREE.MathUtils.smoothstep(depth, 2, 4);
@@ -297,7 +406,12 @@ export const McPost: React.FC<{ focus: () => THREE.Vector3 | null; cInf?: number
     (U.get("caveCol")!.value as THREE.Color).set(A?.caveColor ?? "#0c0b0e");
   });
   // first person: after the lens and AO (sharp), before bloom / grade (graded with the picture)
-  const list: [boolean, object][] = [[!!shimmer, fx.shimmer], [!!fp, fx.fp], [on.bloom, fx.bloom], [on.grade, fx.grade], [!!imagine, fx.imagine], [on.grain, fx.grain]];
+  const list: [boolean, object][] = [
+    [!!shimmer, fx.shimmer], [!!fp, fx.fp], [isServerShader, fx.shafts],
+    [on.bloom, fx.bloom], [on.grade && !isServerShader, fx.grade], [on.grade && isServerShader, fx.finish],
+    [!!imagine, fx.imagine], [on.grain, fx.grain],
+  ];
+  const aoInt = isExplainerClean ? 1.4 : isServerShader ? 2.8 : tn.aoI;
   // autoClear OFF: the RenderPass clears the frame itself. With it on, every EffectPass that writes into the buffer
   // that owns the depth texture also wipes that depth, so a depth pass two places after the RenderPass (N8AO after
   // the two lens passes) saw an empty scene: AO was silently missing from every Minecraft final until 2026-11-25
@@ -305,10 +419,10 @@ export const McPost: React.FC<{ focus: () => THREE.Vector3 | null; cInf?: number
   return (
     <EffectComposer multisampling={4} autoClear={false}>
       <>
-        {on.atmo && atmo !== false && <primitive object={fx.atmo} dispose={null} />}
+        {on.atmo && atmo !== false && !(isExplainerClean && !atmo) && <primitive object={fx.atmo} dispose={null} />}
         {on.lens && <primitive object={fx.lens.pre} dispose={null} />}
         {on.lens && <primitive object={fx.lens.main} dispose={null} />}
-        {on.ao && <N8AO aoRadius={tn.aoR} distanceFalloff={tn.aoFall} intensity={tn.aoI} aoSamples={16} denoiseSamples={8} denoiseRadius={8} halfRes={false} />}
+        {on.ao && <N8AO aoRadius={tn.aoR} distanceFalloff={tn.aoFall} intensity={aoInt} aoSamples={16} denoiseSamples={8} denoiseRadius={8} halfRes={false} />}
         {list.filter(([u]) => u).map(([, o], i) => <primitive key={i} object={o} dispose={null} />)}
       </>
     </EffectComposer>

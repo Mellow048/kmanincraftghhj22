@@ -9,6 +9,9 @@ Start with:
 npm run new -- "The Player Who…" --topic server-lore
 ```
 
+> **Channel Differentiation & BSL/Complementary Shaders (`McShort` Framework):**
+> `new_short.py --topic server-lore` automatically activates **`"shader": "server-shaders"`** (volumetric FBM shader cloud sky dome in `Backdrop.tsx`, golden radial `SunShaftsEffect`, crisp angled sunlit-vs-sapphire directional shadows, vibrance + filmic highlight shoulder + Pro-Mist lantern bloom in `McPost.tsx`; use `"server-shaders-night"` for moonlit scenes), **`"captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88}`** (compact uppercase pixel bitmap with thick drop block + gold emphasis), **`"cameraStyle": "server-lore"`** (`inOut` gentle emotional glides + high spawn sign orbits + IRL room cutaways), **`wide/server_hero` + `wide/server_owner`** (w/ automatic **3D ruby-gold crown**) + `wide/server_mom` / `server_bully` / `server_griefer` / `server_friend_a/b/c`, bottom-left **`chatHud`**, **`crouch`** Shift-sneak beats, **`badge: "!"`**, and automatic `up_happy.m4a` ↔ `up_sad.m4a` crossfading.
+
 ## 1. Visual & Storytelling Formula (Beat the Reference)
 1. **Always show FACES, never backs:** Use `cam.front({ actor, facing: rotY })` and `cam.twoShot({ a, b, facing })`. In IRL PC desk scenes (`DeskSetup`), place the camera at the **front-side of the monitor** looking into the character's face — NEVER behind their chair!
 2. **Tell half the story through 3D SMP UI & Props (`Topics/ServerLore/props.tsx`):**

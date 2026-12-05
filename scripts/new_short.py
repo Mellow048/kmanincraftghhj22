@@ -23,28 +23,53 @@ TOPICS = {
     "explainer": {
         "lead": "wide/felint",
         "co_lead": "wide/sterling",
+        "extra_cast": {"builder": {"skin": "wide/explainer_builder", "h": 1.8}, "sam": {"skin": "wide/explainer_sam", "h": 1.8}},
         "bgm": "assets/music/explainer_bgm_loop.wav",
+        "bgm_gain": -12,
+        "shader": "explainer-clean",
+        "cameraStyle": "explainer",
+        "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"},
+        "maxCuts": 6,
         "voice": "en-US-GuyNeural",
-        "hook": "This is why one loaf of bread suddenly costs twenty emeralds.",
+        "hook": "Economics explained using Minecraft. A diamond pickaxe costs 10 emeralds.",
     },
     "server-lore": {
         "lead": "wide/server_hero",
         "co_lead": "wide/server_owner",
+        "extra_cast": {"mom": {"skin": "wide/server_mom", "h": 1.8}, "friend": {"skin": "wide/server_friend_a", "h": 1.8}},
         "bgm": "assets/music/up_happy.m4a",
+        "bgm_sad": "assets/music/up_sad.m4a",
+        "bgm_gain": -14,
+        "shader": "server-shaders",
+        "cameraStyle": "server-lore",
+        "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"},
+        "maxCuts": 3,
         "voice": "en-US-GuyNeural",
-        "hook": "Every day at dawn, this player walked to spawn and placed one block.",
+        "hook": "This Minecraft player never typed a single word in chat.",
     },
     "in-this-town": {
-        "lead": "wide/itt_kid",
+        "lead": "wide/itt_red",
         "co_lead": "wide/steve",
+        "extra_cast": {},
         "bgm": "assets/music/InThisTownMusic.aac",
+        "bgm_gain": -16,
+        "shader": "default",
+        "cameraStyle": "in-this-town",
+        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
+        "maxCuts": 1,
         "voice": "en-US-GuyNeural",
         "hook": "In this town, nobody was allowed to open the front door after dark.",
     },
     "story": {
         "lead": "wide/mv_hero",
         "co_lead": "slim/alex",
+        "extra_cast": {},
         "bgm": None,
+        "bgm_gain": -16,
+        "shader": "default",
+        "cameraStyle": "in-this-town",
+        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
+        "maxCuts": 1,
         "voice": "en-US-GuyNeural",
         "hook": "Nobody believed what was waiting behind the cobblestone wall.",
     },
@@ -151,11 +176,18 @@ def main() -> int:
     )
 
     sound_mood = {"explainer": "explain", "server-lore": "hope", "in-this-town": "town", "story": "wonder"}[args.topic]
+    if args.topic == "server-lore":
+        sections = [
+            {"from": "01", "mood": "hope", "track": cfg["bgm"], "gain": 0},
+            {"from": "03", "mood": "sad", "track": cfg.get("bgm_sad", cfg["bgm"]), "gain": 0.5},
+        ]
+    else:
+        sections = [{"from": "01", "mood": sound_mood}]
     sound = {
         "music": (
-            {"track": cfg["bgm"], "gain": -16, "sections": [{"from": "01", "mood": sound_mood}]}
+            {"track": cfg["bgm"], "gain": cfg.get("bgm_gain", -16), "sections": sections}
             if cfg["bgm"]
-            else {"sections": [{"from": "01", "mood": sound_mood}]}
+            else {"sections": sections}
         ),
         "sfx": [{"cue": "01", "sfx": "whoosh", "trim": 0}],
     }
@@ -188,31 +220,46 @@ def main() -> int:
     }
     (proj / "anim" / "shots.json").write_text(json.dumps(shots, indent=2) + "\n", encoding="utf-8")
 
+    lead_acts = (
+        [{"kind": "crouch", "f": 18, "len": 28, "n": 2}, {"kind": "badge", "f": 12, "len": 40, "badge": "!"}]
+        if args.topic == "server-lore"
+        else [{"kind": "talk", "f": 5, "len": 40}, {"kind": "expr", "f": 45, "expr": "excited"}]
+    )
+    shot01_raw = (
+        {"chatHud": {"lines": [{"f": 5, "sender": "Sunny", "senderColor": "#55ffff", "text": "hi!"}, {"f": 24, "text": "Noah joined the game"}]}, "tags": ["exit:colead@0-end"]}
+        if args.topic == "server-lore"
+        else {}
+    )
     autokey = {
         "continuous": True,
-        "maxCuts": 1,
-        "cast": {"lead": {"skin": cfg["lead"], "h": 1.8}, "colead": {"skin": cfg["co_lead"], "h": 1.8}, "vil": {"h": 1.95}},
+        "maxCuts": cfg["maxCuts"],
+        "shader": cfg["shader"],
+        "cameraStyle": cfg["cameraStyle"],
+        "captions": cfg["captions"],
+        "cast": {"lead": {"skin": cfg["lead"], "h": 1.8}, "colead": {"skin": cfg["co_lead"], "h": 1.8}, "vil": {"h": 1.95}, **cfg.get("extra_cast", {})},
         "shots": {
             "01": {
                 "set": "main",
-                "cam": {"from": "wide", "move": "push", "amt": 0.22, "ease": "inOut"},
+                "cam": {"shot": "two_shot" if args.topic == "explainer" else "wide", "subject": "two:lead,colead" if args.topic == "explainer" else "lead"},
                 "figs": {"lead": {"at": "lead", "facing": 165, "look": "cam"}, "colead": {"at": "colead", "facing": -155, "look": "lead"}},
-                "acts": {"lead": [{"kind": "talk", "f": 5, "len": 40}]},
-                "frame": ["lead", "colead"],
-                "compose": {"see": [{"id": "lead", "min": 0.25, "f": [0, "end"]}], "open": True},
+                "acts": {"lead": lead_acts},
+                **({"raw": shot01_raw} if shot01_raw else {}),
+                "compose": {"see": [{"id": "lead"}]},
             },
             "02": {
                 "set": "main",
-                "cam": {"from": "prev", "move": "arc", "amt": 14.0, "push": 0.15, "ease": "inOut"},
-                "figs": {"lead": {"at": "lead", "facing": 170, "look": "cam"}},
-                "acts": {"lead": [{"kind": "point", "f": 6, "len": 35, "target": "cam"}]},
-                "compose": {"see": [{"id": "lead", "min": 0.30, "f": [0, "end"]}], "open": True},
+                "cam": {"shot": "face_closeup", "subject": "face:lead", "blend": 0.25},
+                "figs": {"lead": {"at": "lead", "facing": 165, "look": "cam"}, "colead": {"at": "colead", "facing": -155, "look": "lead"}},
+                "acts": {"lead": [{"kind": "expr", "f": 10, "expr": "shock"}, {"kind": "shrug", "f": 18, "len": 24}]},
+                "raw": {"tags": ["exit:lead@0-8", "exit:colead@0-end"]},
+                "compose": {"open": False, "see": [{"id": "lead", "f": [10, "end"]}]},
             },
             "03": {
                 "set": "main",
-                "cam": {"from": "prev", "move": "fly", "pos2": "side", "aim": [-0.3, 1.25, -3.6], "lift": 0.4, "ease": "inOut"},
+                "cam": {"shot": "two_shot", "subject": "two:lead,colead", "blend": 0.25},
                 "figs": {"lead": {"at": "lead", "facing": 150, "look": "colead"}, "colead": {"at": "colead", "facing": -140, "look": "lead"}},
-                "compose": {"see": [{"id": "lead", "min": 0.20, "f": [0, "end"]}, {"id": "colead", "min": 0.20, "f": [0, "end"]}], "open": True},
+                "raw": {"tags": ["exit:lead@0-8", "exit:colead@0-8"]},
+                "compose": {"open": False, "see": [{"id": "lead", "f": [10, "end"]}, {"id": "colead", "f": [10, "end"]}]},
             },
         },
     }
@@ -229,7 +276,7 @@ def main() -> int:
         "skins": {"lead": cfg["lead"], "colead": cfg["co_lead"]},
         "motion": "vanilla",
         "gaitSync": True,
-        "direction": {"continuous": True, "maxCuts": 1},
+        "direction": {"continuous": True, "maxCuts": cfg["maxCuts"], "shader": cfg["shader"], "cameraStyle": cfg["cameraStyle"], "captions": cfg["captions"]},
     }
     (proj / "anim" / "project.json").write_text(json.dumps(proj_cfg, indent=2) + "\n", encoding="utf-8")
 

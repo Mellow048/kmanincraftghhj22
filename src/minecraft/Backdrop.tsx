@@ -8,6 +8,7 @@
 // Spec: public/<set dir>/backdrop.json (optional). Default: on for the day / sunset / night presets.
 import React, { useLayoutEffect, useMemo } from "react";
 import * as THREE from "three";
+import { KEY_FPS, useMcFrame } from "./mcTime";
 import { blockGeometry } from "./geometry";
 import { makeMaterial, type LoadedWorld } from "./VoxelWorld";
 import { buildBackdrop, decodeMapLayer, fbm, specFor, type BackdropSpec, type FarMapSpec, type MapLayer } from "./backdropLand";
@@ -16,7 +17,7 @@ export type { BackdropSpec };
 /** the backdrop's spec for this world (null = none) */
 export const backdropSpec = (lw: LoadedWorld) => specFor(lw.world, lw.backdrop);
 
-export const Backdrop: React.FC<{ lw: LoadedWorld; /** N4: storm clouds go dark grey; a lightning glow lights them */ storm?: number; glow?: number; /** mc-joaquin: hide the backdrop cloud layer in this shot */ noClouds?: boolean }> = ({ lw, storm = 0, glow = 0, noClouds = false }) => {
+export const Backdrop: React.FC<{ lw: LoadedWorld; /** N4: storm clouds go dark grey; a lightning glow lights them */ storm?: number; glow?: number; /** mc-joaquin: hide the backdrop cloud layer in this shot */ noClouds?: boolean; /** server-shaders uses painterly shader dome clouds instead of boxy slabs */ shaderClouds?: boolean }> = ({ lw, storm = 0, glow = 0, noClouds = false, shaderClouds = false }) => {
   const built = useMemo(() => { const s = backdropSpec(lw); return s ? buildBackdrop(lw.world, s) : null; }, [lw]);
   const meshes = useMemo(() => {
     if (!built) return [];
@@ -56,7 +57,7 @@ export const Backdrop: React.FC<{ lw: LoadedWorld; /** N4: storm clouds go dark 
     return out;
   }, [built, lw.textures]);
   for (const o of meshes) if (o.userData.cloud) {
-    o.visible = !noClouds;
+    o.visible = !noClouds && !shaderClouds;
     const m = (o as THREE.InstancedMesh).material as THREE.MeshLambertMaterial;
     m.color.set("#ffffff").lerp(new THREE.Color("#5c626b"), storm);
     m.emissive.set("#ffffff").lerp(new THREE.Color("#4a5059"), storm).lerp(new THREE.Color("#dde6ff"), glow * storm);
@@ -254,14 +255,63 @@ const sunDisk = (o: { mirror?: boolean; size?: number; arc?: [number, number] })
   return [glow, core];
 };
 
+const SHADER_SKY_FRAG = /* glsl */ `
+uniform vec3 zen; uniform vec3 hor; uniform vec3 sunCol; uniform vec3 sunDir;
+uniform float cloudsOn; uniform float isNight; uniform float uTime;
+varying vec3 vDir;
+float hash31(vec3 p) {
+  p = fract(p * 0.3183099 + vec3(0.71, 0.113, 0.419)); p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float vnoise(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(mix(hash31(i), hash31(i + vec3(1,0,0)), f.x), mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x), f.y),
+    mix(mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x), mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+float fbmCloud(vec3 p) {
+  float a = 0.5, s = 0.0;
+  for (int i = 0; i < 4; i++) { s += a * vnoise(p); p *= 2.04; a *= 0.5; }
+  return s;
+}
+void main() {
+  vec3 d = normalize(vDir); float y = d.y;
+  float k = smoothstep(0.0, 0.42, y);
+  vec3 col = mix(hor, zen, pow(k, 0.8));
+  if (cloudsOn > 0.5 && y > 0.0) {
+    vec3 s = normalize(sunDir);
+    float sd = max(dot(d, s), 0.0);
+    vec3 cp = d / max(y, 0.16) * 8.0;
+    cp.x += uTime * 0.32; cp.z += uTime * 0.10;
+    float cl = fbmCloud(cp * 0.13) + vnoise(cp * 0.36) * 0.14;
+    cl = smoothstep(0.45, 0.72, cl) * smoothstep(0.015, 0.22, y);
+    vec3 shade = isNight > 0.5 ? vec3(0.18, 0.25, 0.44) : vec3(0.76, 0.85, 0.97);
+    vec3 bright = isNight > 0.5 ? vec3(0.42, 0.52, 0.76) : mix(vec3(1.0), sunCol, 0.45);
+    vec3 cloudCol = mix(shade, bright, 0.42 + 0.58 * pow(sd, 2.2)) + sunCol * (pow(cl, 0.55) * pow(sd, 16.0) * 0.55);
+    col = mix(col, cloudCol, clamp(cl * (isNight > 0.5 ? 0.62 : 0.92), 0.0, 1.0));
+    col += sunCol * (pow(sd, 140.0) * (isNight > 0.5 ? 0.35 : 0.85) + pow(sd, 8.0) * (isNight > 0.5 ? 0.10 : 0.22));
+    float band = pow(1.0 - clamp(abs(y), 0.0, 1.0), 7.0);
+    col = mix(col, mix(hor, sunCol, 0.20 * pow(sd, 4.0)), band * 0.52);
+  }
+  gl_FragColor = vec4(col, 1.0);
+#include <colorspace_fragment>
+}`;
+
 /** a sky dome that follows the camera: zenith = the sky colour, the horizon (and below) = the fog colour, so fogged
- *  land meets the sky without a seam. Drawn first, never writes depth (stars, moon, clouds draw over it). */
-export const SkyDome: React.FC<{ sky: string; fog: string }> = ({ sky, fog }) => {
+ *  land meets the sky without a seam. When `shaderClouds` is on (Server Lore shader preset), renders volumetric-style FBM clouds + sun halo. */
+export const SkyDome: React.FC<{ sky: string; fog: string; shaderClouds?: boolean; sunCol?: string; sunDir?: [number, number, number]; isNight?: boolean }> = ({
+  sky, fog, shaderClouds = false, sunCol = "#ffe8bc", sunDir = [-0.72, 0.85, -0.58], isNight = false,
+}) => {
+  const frame = useMcFrame();
   const mesh = useMemo(() => {
     const mat = new THREE.ShaderMaterial({
-      uniforms: { zen: { value: new THREE.Color(sky) }, hor: { value: new THREE.Color(fog) } },
+      uniforms: {
+        zen: { value: new THREE.Color(sky) }, hor: { value: new THREE.Color(fog) },
+        sunCol: { value: new THREE.Color(sunCol) }, sunDir: { value: new THREE.Vector3(...sunDir).normalize() },
+        cloudsOn: { value: shaderClouds ? 1 : 0 }, isNight: { value: isNight ? 1 : 0 }, uTime: { value: 0 },
+      },
       vertexShader: "varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0); gl_Position = p.xyww; }",
-      fragmentShader: "uniform vec3 zen; uniform vec3 hor; varying vec3 vDir; void main(){ float y = normalize(vDir).y; float k = smoothstep(0.0, 0.42, y); gl_FragColor = vec4(mix(hor, zen, pow(k, 0.8)), 1.0); \n#include <colorspace_fragment>\n }",
+      fragmentShader: SHADER_SKY_FRAG,
       side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
     });
     const m = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), mat);
@@ -271,6 +321,11 @@ export const SkyDome: React.FC<{ sky: string; fog: string }> = ({ sky, fog }) =>
   useLayoutEffect(() => {
     const u = (mesh.material as THREE.ShaderMaterial).uniforms;
     u.zen.value.set(sky); u.hor.value.set(fog);
+    u.sunCol.value.set(sunCol);
+    (u.sunDir.value as THREE.Vector3).set(...sunDir).normalize();
+    u.cloudsOn.value = shaderClouds ? 1 : 0;
+    u.isNight.value = isNight ? 1 : 0;
+    u.uTime.value = frame / KEY_FPS;
   });
   return <primitive object={mesh} />;
 };

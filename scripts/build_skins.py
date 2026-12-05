@@ -196,19 +196,12 @@ class SkinCanvas:
         self.rect(10, 13, 4, 1, c_dark)
         self.rect(11, 14, 2, 1, c_dark)
 
-    def paint_glasses(self, frame_hex: str = "#2a303b"):
-        """Draw lightweight wire spectacles on outer hat layer without hiding brows or reading like goggles."""
+    def paint_glasses(self, frame_hex: str = "#1c222b"):
+        """Paint slim temple arms on side hat UVs while leaving front eye UVs clear so 3D small glasses + expr eyes read cleanly."""
         cf = rgba(frame_hex)
-        # Delicate half-rim wire bridge + outer temples + bottom rim under eyes (keeps y=11 brows clean!)
-        self.dot(40, 12, cf)
-        self.dot(43, 12, cf); self.dot(44, 12, cf)  # thin nose bridge
-        self.dot(47, 12, cf)
-        # Thin under-eye rim
-        self.dot(41, 13, cf); self.dot(42, 13, cf)
-        self.dot(45, 13, cf); self.dot(46, 13, cf)
-        # Wire temple arms along side hat regions
-        self.rect(32, 12, 8, 1, cf)
-        self.rect(48, 12, 8, 1, cf)
+        # Slim wire temple arms along left & right side hat regions (keeps front eyes completely clean for 3D spectacles + expr overlay)
+        self.rect(32, 11, 8, 1, cf)
+        self.rect(48, 11, 8, 1, cf)
 
     def paint_crown_band(self):
         """Draw Server Owner gold crown band + front ruby gem on hat top/front border."""
@@ -391,6 +384,81 @@ def build_all():
         shoes_hex="#244294",
     )
     specs.append(("itt_red", s))
+
+    # 8-10. Explainer Secondary Citizens (from legacy Topics/Explainer/cast.tsx)
+    s = SkinCanvas(8)
+    s.paint_head("#d9a47c", "#211d1a", "#2f3d4c", hair_style="classic")
+    s.paint_outfit(
+        skin_hex="#d9a47c", torso_hex="#2b7a78", arms_hex="#236361", legs_hex="#2c3340",
+        shoes_hex="#ebe4d3", hoodie_strings="#e5efed", belt_hex="#1c222b",
+    )
+    specs.append(("explainer_sam", s))
+
+    s = SkinCanvas(9)
+    s.paint_head("#e3b28e", "#3d2314", "#46316e", hair_style="fluffy")
+    s.paint_glasses("#1e2330")
+    s.paint_outfit(
+        skin_hex="#e3b28e", torso_hex="#6c48a6", arms_hex="#5a3b8c", legs_hex="#273347",
+        shoes_hex="#ebe4d3", shirt_v_hex="#f0eaf6", belt_hex="#251d36",
+    )
+    specs.append(("explainer_maya", s))
+
+    s = SkinCanvas(10)
+    s.paint_head("#e8ba92", "#523620", "#3a2e1e", hair_style="classic")
+    s.paint_outfit(
+        skin_hex="#e8ba92", torso_hex="#d49b2a", arms_hex="#b88421", legs_hex="#384252",
+        shoes_hex="#3b2f28", belt_hex="#2b2620", buckle_hex="#d9d0c1",
+    )
+    specs.append(("explainer_builder", s))
+
+    # 11-16. Server Lore Supporting Cast (from legacy Topics/ServerLore/cast.tsx SERVER_ROLES)
+    s = SkinCanvas(11)
+    s.paint_head("#efd0b2", "#7a4424", "#2f5a58", hair_style="fluffy")
+    s.paint_outfit(
+        skin_hex="#efd0b2", torso_hex="#2f8a88", arms_hex="#2f8a88", legs_hex="#2b4d5a",
+        shoes_hex="#eaedf0", shirt_v_hex="#ffffff", belt_hex="#223b45",
+    )
+    specs.append(("server_mom", s))
+
+    s = SkinCanvas(12)
+    s.paint_head("#dfb186", "#1e1a1b", "#4f1e1e", hair_style="classic")
+    s.paint_outfit(
+        skin_hex="#dfb186", torso_hex="#2c2432", arms_hex="#dfb186", legs_hex="#252632",
+        shoes_hex="#b82d2d", belt_hex="#18151d", buckle_hex="#e2473b",
+    )
+    specs.append(("server_bully", s))
+
+    s = SkinCanvas(13)
+    s.paint_head("#d6a57c", "#2b282b", "#4f2718", hair_style="swept")
+    s.paint_outfit(
+        skin_hex="#d6a57c", torso_hex="#48352a", arms_hex="#3a2920", legs_hex="#252528",
+        shoes_hex="#403c3a", hoodie_strings="#ff5533", belt_hex="#1f1a18",
+    )
+    specs.append(("server_griefer", s))
+
+    s = SkinCanvas(14)
+    s.paint_head("#f2cfb0", "#e0952a", "#2b5832", hair_style="fluffy")
+    s.paint_outfit(
+        skin_hex="#f2cfb0", torso_hex="#4a924a", arms_hex="#f2cfb0", legs_hex="#3d465a",
+        shoes_hex="#d8d6ce", hoodie_strings="#f2df74", belt_hex="#2e3545",
+    )
+    specs.append(("server_friend_a", s))
+
+    s = SkinCanvas(15)
+    s.paint_head("#8f5f40", "#1d1a1c", "#3b2316", hair_style="classic")
+    s.paint_outfit(
+        skin_hex="#8f5f40", torso_hex="#c98b32", arms_hex="#b27824", legs_hex="#2b3240",
+        shoes_hex="#ece8df", hoodie_strings="#f7e7ba", belt_hex="#1d222c",
+    )
+    specs.append(("server_friend_b", s))
+
+    s = SkinCanvas(16)
+    s.paint_head("#e8bb94", "#c44536", "#3d2f6e", hair_style="fluffy")
+    s.paint_outfit(
+        skin_hex="#e8bb94", torso_hex="#6d4aa8", arms_hex="#e8bb94", legs_hex="#34374a",
+        shoes_hex="#f0f0f0", shirt_v_hex="#c4a3ff", belt_hex="#252736",
+    )
+    specs.append(("server_friend_c", s))
 
     for name, skin in specs:
         out_path = OUT_WIDE / f"{name}.png"

@@ -1,21 +1,25 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { beatFrames, captionBeat, captionPixel, type CaptionSettings, type CaptionWord } from "./caption-beat";
+import { beatFrames, captionBeat, captionPixel, type CaptionSettings, type CaptionStyle, type CaptionWord } from "./caption-beat";
 import { GLYPH_ROWS, wordBitmap } from "./pixelfont";
 
-export type { CaptionSettings, CaptionWord };
+export type { CaptionSettings, CaptionStyle, CaptionWord };
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 /**
  * One word (or short phrase) on screen at a time, cut to the voice.
  *
- * Rendered as a crisp 2D pixel-art SVG overlay OUTSIDE <ThreeCanvas> so
- * PostFX (Bloom / N8AO / DOF / grade) NEVER blurs or smears the subtitles.
- * Uses the embedded 5x7 bit-table font so no system font installation is needed.
+ * Rendered as a crisp 2D overlay OUTSIDE <ThreeCanvas> so PostFX (Bloom / N8AO / DOF / grade)
+ * NEVER blurs or smears the subtitles.
+ * Supports three channel-distinct styles:
+ *   - "mc-pixel"   (InThisTown): 5x7 blocky Minecraft bit-font, all-caps white + crisp border (y ~ 0.715)
+ *   - "clean-sans" (Explainer):  modern rounded sans-serif matching natural case + soft halo (y ~ 0.60)
+ *   - "smp-pixel"  (ServerLore): compact all-caps pixel bitmap w/ solid drop shadow (y ~ 0.58)
  */
-export function captionText(word: string, letterCase: "upper" | "lower" = "upper"): string {
-  const clean = word.replace(/[^A-Za-z0-9'\-]/g, "").replace(/^['-]+|['-]+$/g, "");
+export function captionText(word: string, letterCase: "upper" | "lower" | "keep" = "upper"): string {
+  const clean = word.replace(letterCase === "keep" ? /[^A-Za-z0-9'\-.,!?]/g : /[^A-Za-z0-9'\-]/g, "").replace(/^['-]+|['-]+$/g, "");
+  if (letterCase === "keep") return clean;
   return letterCase === "upper" ? clean.toUpperCase() : clean.toLowerCase();
 }
 
@@ -85,9 +89,10 @@ function wordSvgPaths(text: string): WordPaths {
 
 export const Captions: React.FC<CaptionSettings> = ({
   words,
-  y = 0.715,
-  size = 1.05,
-  letterCase = "upper",
+  style = "mc-pixel",
+  y,
+  size,
+  letterCase,
   motion = "on-beat",
   accentColor = "#ffd84d",
   highlightWords,
@@ -98,29 +103,67 @@ export const Captions: React.FC<CaptionSettings> = ({
   const frame = useCurrentFrame();
   const { fps, width } = useVideoConfig();
   const t = frame / fps;
+  const resolvedCase = letterCase ?? (style === "clean-sans" ? "keep" : "upper");
+  const resolvedY = y ?? (style === "clean-sans" ? 0.59 : style === "smp-pixel" ? 0.575 : 0.715);
+  const resolvedSize = size ?? (style === "smp-pixel" ? 0.88 : style === "clean-sans" ? 1.0 : 1.05);
 
   const colorLookup = useMemo(() => {
     const map = new Map<string, string>();
-    if (highlightWords) for (const w of highlightWords) map.set(captionText(w, letterCase), accentColor);
-    if (dangerWords) for (const w of dangerWords) map.set(captionText(w, letterCase), dangerColor);
-    if (wordColors) for (const [w, hex] of Object.entries(wordColors)) map.set(captionText(w, letterCase), hex);
+    const put = (w: string, c: string) => {
+      map.set(captionText(w, resolvedCase), c);
+      map.set(captionText(w, "upper"), c);
+    };
+    if (highlightWords) for (const w of highlightWords) put(w, accentColor);
+    if (dangerWords) for (const w of dangerWords) put(w, dangerColor);
+    if (wordColors) for (const [w, hex] of Object.entries(wordColors)) put(w, hex);
     return map;
-  }, [highlightWords, accentColor, dangerWords, dangerColor, wordColors, letterCase]);
+  }, [highlightWords, accentColor, dangerWords, dangerColor, wordColors, resolvedCase]);
 
   const starts = useMemo(() => (motion === "on-beat" ? beatFrames(words, fps) : null), [motion, words, fps]);
   const beat = starts ? captionBeat(words, starts, frame, fps) : null;
   const word = motion === "on-beat" ? beat?.word : activeWord(words, t);
-  const text = word ? captionText(word.w, letterCase) : "";
+  const text = word ? captionText(word.w, resolvedCase) : "";
 
   if (!word || text.length === 0) return null;
 
+  const pop = beat?.scale ?? 1 + 0.16 * Math.pow(1 - clamp01((t - word.s) / 0.1), 2);
+  const topPct = (resolvedY - (beat?.lift ?? 0)) * 100;
+  const wordHex = colorLookup.get(text) ?? colorLookup.get(text.toUpperCase()) ?? "#ffffff";
+
+  if (style === "clean-sans") {
+    const fontPx = Math.round((width / 12.2) * resolvedSize);
+    return (
+      <AbsoluteFill style={{ pointerEvents: "none" }}>
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: `${topPct}%`,
+            maxWidth: "86%",
+            transform: `translate(-50%, -50%) scale(${pop})`,
+            transformOrigin: "center center",
+            fontFamily: "'Arial Rounded MT Bold', 'Nunito', 'Segoe UI', system-ui, sans-serif",
+            fontWeight: 900,
+            fontSize: `${fontPx}px`,
+            lineHeight: 1.05,
+            color: wordHex,
+            textAlign: "center",
+            WebkitTextStroke: `${Math.max(4, Math.round(fontPx * 0.08))}px rgba(10, 12, 18, 0.92)`,
+            paintOrder: "stroke fill",
+            textShadow: "0 4px 14px rgba(0,0,0,0.68), 0 2px 3px rgba(0,0,0,0.9)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {text}
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
   const { w: texW, h: texH, outlineD, glyphD } = wordSvgPaths(text);
-  const px = captionPixel(width, texW, size, !!beat);
-  const pop = beat?.scale ?? 1 + 0.2 * Math.pow(1 - clamp01((t - word.s) / 0.1), 2);
+  const px = captionPixel(width, texW, resolvedSize, !!beat);
   const svgW = texW * px;
   const svgH = texH * px;
-  const topPct = (y - (beat?.lift ?? 0)) * 100;
-  const wordHex = colorLookup.get(text) || "#ffffff";
 
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -134,6 +177,7 @@ export const Captions: React.FC<CaptionSettings> = ({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          filter: style === "smp-pixel" ? "drop-shadow(0px 6px 0px rgba(0,0,0,0.75))" : undefined,
         }}
       >
         <svg

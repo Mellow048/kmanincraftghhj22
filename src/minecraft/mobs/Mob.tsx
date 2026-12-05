@@ -21,7 +21,7 @@ import { useThree } from "@react-three/fiber";
 import { chickState, ghostLook } from "./chick";
 import { buildThunder, piglinIdle, syncThunder } from "./thunder";
 import { BLOCK_DISPLAY, blockItem, isBlockItem } from "../props/BlockItem";
-import { buildExprPlane, getExprTexture, mobExprState } from "./expr";
+import { activeBadge, badgeTexture, buildCrownMesh, buildExprPlane, buildGlassesMesh, getExprTexture, mobExprState } from "./expr";
 
 /** the joint of a bending part: mid turns half, low the full angle (about the part's x axis) */
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
@@ -102,7 +102,9 @@ export type MobPose = { age: number; action: MobAction; seed: number; look: THRE
   /** acting beats (tap, wave, talk ...) and the video frame they are keyed on */ acts?: Act[]; frame?: number;
   /** how much of the chicken's own idle peck / ruffle to keep (mc-chickenfall acts quiet it, default 1) */ idleK?: number;
   /** gaitSync: leg phase from the distance walked (replaces the time-based cycle) and the ground speed */ stride?: number; speed?: number;
-  /** dir.motion "vanilla": the game's straight-limbed swing and idle (types.ts ThunderFxDir.motion) */ vanilla?: boolean };
+  /** dir.motion "vanilla": the game's straight-limbed swing and idle (types.ts ThunderFxDir.motion) */ vanilla?: boolean;
+  /** optional 3D head accessories for Explainer Felint (`glasses`) and ServerLore Owner (`crown`) */
+  glasses?: boolean; crown?: boolean };
 
 const clamp = (v: number, a: number) => Math.max(-a, Math.min(a, v));
 const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultTexture.startsWith("entity/zombie");
@@ -457,8 +459,10 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const thunder = buildThunder(model, b.parts, slots);
     const exprOverlay = buildExprPlane(model, tex[0]);
     if (exprOverlay) b.parts.get(model.head)?.add(exprOverlay.mesh);
+    if (pose.glasses && model.rig === "humanoid") b.parts.get(model.head)?.add(buildGlassesMesh());
+    if (pose.crown && model.rig === "humanoid") b.parts.get(model.head)?.add(buildCrownMesh());
     return { ...b, digits, size, hands, thunder, exprOverlay };
-  }, [model, skin, slots]);
+  }, [model, skin, slots, !!pose.glasses, !!pose.crown]);
   const yawRad = (-facing * Math.PI) / 180;
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
   const outer = useRef<THREE.Group>(null);
@@ -735,6 +739,15 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
       )}
       {rs.tag && shown && !raid?.pov && <NameTag text={rs.tag.text} size={rs.tag.size} opacity={Math.min(1, rs.tag.k)} at={tagAt}
         px={far && far.tagPx ? far.tagPx : undefined} gapPx={far && far.tagPx ? 8 : 0} />}
+      {(() => {
+        const bg = shown && !raid?.pov ? activeBadge(pose.acts, frame) : null;
+        if (!bg) return null;
+        return (
+          <sprite position={[tagAt[0], tagAt[1] + (rs.tag ? 0.56 : 0.25), tagAt[2]]} scale={[0.45 * bg.pop, 0.45 * bg.pop, 1]} renderOrder={1120}>
+            <spriteMaterial map={badgeTexture(bg.kind)} transparent depthTest={false} fog={false} toneMapped={false} />
+          </sprite>
+        );
+      })()}
     </group>
   );
 };

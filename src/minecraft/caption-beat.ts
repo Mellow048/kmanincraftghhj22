@@ -1,12 +1,16 @@
 export type CaptionWord = { w: string; s: number; e: number };
 
+export type CaptionStyle = "mc-pixel" | "clean-sans" | "smp-pixel";
+
 export type CaptionSettings = {
   words: CaptionWord[];
-  /** Vertical position as a fraction of frame height (default 0.715 for Shorts safe zone). */
+  /** Visual typography style per channel: "mc-pixel" (InThisTown), "clean-sans" (Explainer), "smp-pixel" (ServerLore). */
+  style?: CaptionStyle;
+  /** Vertical position as a fraction of frame height (default 0.715 for mc-pixel, 0.60 for clean-sans/smp-pixel). */
   y?: number;
   /** Font scale multiplier (default 1.05). */
   size?: number;
-  letterCase?: "upper" | "lower";
+  letterCase?: "upper" | "lower" | "keep";
   motion?: "cut" | "on-beat";
   accentColor?: string;
   highlightWords?: string[];

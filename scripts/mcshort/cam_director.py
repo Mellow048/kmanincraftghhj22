@@ -249,7 +249,7 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
     return {"pos": [0.0, 0.0, 0.0], "top": [0.0, 1.8, 0.0], "fwd": [0.0, 0.0, 1.0], "h": 1.8, "min_d": 1.9}
 
 
-def _expand_spec(raw: dict, default_subj) -> dict:
+def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") -> dict:
     spec = dict(raw)
     if spec.get("shot") and spec["shot"] in SHOT_PRESETS:
         spec = {**SHOT_PRESETS[spec["shot"]], **spec}
@@ -257,6 +257,24 @@ def _expand_spec(raw: dict, default_subj) -> dict:
     base = MOVES.get(mv, MOVES["push"])
     s = {**base, **spec, "move": mv if mv in MOVES else "push"}
     s.setdefault("subject", default_subj)
+    if camera_style == "explainer":
+        # Distinct Explainer channel feel: crisp lateral front/3-4 slides, clean diagram headroom, flat low arc
+        if "ease" not in spec:
+            s["ease"] = "inOut"
+        if "blend" not in spec:
+            s["blend"] = min(0.22, float(s.get("blend", 0.22)))
+        if "headroom" not in spec:
+            s["headroom"] = max(0.19, float(s.get("headroom", 0.19)))
+        if "arc" not in spec:
+            s["arc"] = float(s.get("arc", 0.04)) * 0.45
+    elif camera_style == "server-lore":
+        # Distinct Server Lore channel feel: gentle contemplative SMP sweeps, wider spawn orbit & smooth blends
+        if "ease" not in spec:
+            s["ease"] = "inOut"
+        if "blend" not in spec:
+            s["blend"] = max(0.34, float(s.get("blend", 0.34)))
+        if "headroom" not in spec:
+            s["headroom"] = 0.17
     if "azimuth" in spec:
         s["az0"] = float(spec["azimuth"])
         s["az1"] = float(spec.get("azimuthTo", s["az0"]))
@@ -409,7 +427,7 @@ def is_director_cam(c: dict) -> bool:
     return bool(c.get("shot") or c.get("shots") or c.get("subject") or c.get("reveal"))
 
 
-def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool):
+def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool, camera_style: str = "in-this-town"):
     """Build dense continuous CamKey list for one shot in Sketch_Engine style, returning (cam_keys, end_pose, whips)."""
     c = dict(s_spec.get("cam") or {})
     if s_spec.get("reveal") and "reveal" not in c:
@@ -424,7 +442,7 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
     if not raw_parts:
         raw_parts = [c]
 
-    parts = [_expand_spec(p, def_subj) for p in raw_parts]
+    parts = [_expand_spec(p, def_subj, camera_style=camera_style) for p in raw_parts]
     # Assign f0, f1 across parts inside 0..n-1
     cur = 0
     for i, p in enumerate(parts):
