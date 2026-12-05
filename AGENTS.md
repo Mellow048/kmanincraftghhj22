@@ -22,6 +22,7 @@ This repository combines the **claude-shorts-skills Minecraft engine** (`src/min
   2. **Never park the camera behind the lead's back blocking the subject**: stage an off-axis 3/4 diagonal or over-the-shoulder two-shot so the lead's face/reaction AND the target mob/prop sit cleanly side-by-side inside the frame (`x 0.04..0.84`, `y 0.08..0.75`).
   3. **Lock `"compose": {"see": [...]}` in `anim/autokey.json` for every named subject/landmark**: never leave `"frame": ["lead"]` alone when a co-star mob or prop is the point of the line — otherwise auto-fit will re-aim off the subject. Keep `look.y >= 0.45` on grounded shots and require `python3 scripts/mccheck/mcq.py gate <slug>/short` (`0 FAIL`, passing `SEE`, `SEE_BLOCKED`, and `LOOK_UNDERGROUND`) before rendering.
 - **Never render full videos locally.** Render MP4s on GitHub Actions (`.github/workflows/render.yml`).
+- **Deliver both the Video AND a `1080x1920` Thumbnail (`scripts/thumbnail.py`, NEVER AI image generation):** After inspecting stills and dispatching the cloud render, generate a matching `1080x1920` thumbnail in `thumbnails/` directly from a captionless (`captions: []`) 3D engine frame + `src/minecraft/pixelfont.ts` glyphs (full-bleed header + nametag pills for `in-this-town` / `explainer`; 2-panel contrast split for `server-lore`) and visually inspect the finished PNG before handoff.
 - Side characters use Mojang's skill villagers (`villager` w/ `type/*` + `profession/*` overlays), vanilla players, and Mojang mobs (`src/minecraft/mobs/models.ts`).
 - Automated pipeline:
   0. `npm run setup:assets` (only needed once on a fresh clone to extract vanilla Mojang textures + procedural FX into `mc-assets/`; `npm run stage -- <slug>` also auto-bootstraps them if missing)
@@ -31,4 +32,5 @@ This repository combines the **claude-shorts-skills Minecraft engine** (`src/min
   4. `npm run sound -- build <slug>`
   5. `npm run stage -- <slug>`
   6. `npm run typecheck && npm run check`
-  7. Render on GitHub Actions via `render.yml`.
+  7. Render on GitHub Actions via `render.yml` (or pass `frames` + splice with `scripts/patch_glue.py`).
+  8. Build & visually inspect the `1080x1920` thumbnail via `npm run thumb` (`scripts/thumbnail.py`).

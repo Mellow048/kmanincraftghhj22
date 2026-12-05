@@ -19,6 +19,7 @@
     "build:short": "python3 scripts/mcshort/build.py",
     "stage": "python3 scripts/stage_composition.py",
     "check": "node scripts/check-project.mjs",
+    "thumb": "python3 scripts/thumbnail.py",
     "render": "remotion render src/index.ts",
     "still": "remotion still src/index.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/director"

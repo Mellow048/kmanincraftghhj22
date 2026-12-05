@@ -54,6 +54,7 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | Captions | `mc-pixel` bitmap (`y: 0.715`, uppercase) |
 | Opening & Ending | First three words `"In this town,"` over living world -> final line turns the opening upside down + story CTA |
 | Music & SFX | [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) (`gain: -16`) + ambient beds + `>= 40` word-synced SFX/min (`scripts/sound.py`) |
+| Thumbnail | Full-bleed captionless 3D confrontation/rule frame + top 2-line `white` / `red` pixel title + HUD nametag pills (`scripts/thumbnail.py`, never AI image gen) |
 
 ## The short cut: one to two minutes
 

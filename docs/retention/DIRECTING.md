@@ -50,3 +50,14 @@ Finally play the **rendered MP4** at speed, first muted, then with sound. Check 
 >    - Never leave empty frames mid-sentence or freeze actors passively on stone plazas while narration describes chaos.
 > 2. **Fast Patch-and-Glue Rule (DO NOT re-render the whole film for localized fixes):**
 >    - When only specific timestamps have mismatches (e.g., `0:00–0:54` failed while `"The owner froze"` -> end was already good), **DO NOT waste time re-rendering the entire 2,000+ frame composition!** Keep `narration.md` & untouched shot ranges unchanged, render **ONLY the fixed frame range(s)** via `render.yml` `frames` input (`--frames 0-1694` or `0-1694,2102-2317`) or `render-one.yml`, and splice the patched clip(s) back onto the existing MP4 + clean audio track in seconds with [`scripts/patch_glue.py`](../../scripts/patch_glue.py).
+
+## Thumbnail Production (Deliver Video + Thumbnail Together)
+
+Every short deliverable should ship with a matching `1080x1920` Shorts thumbnail saved in `thumbnails/` built **strictly inside the Minecraft framework** via [`scripts/thumbnail.py`](../../scripts/thumbnail.py) (`npm run thumb`) — **never AI image generation**:
+
+- **Clean Base Frame(s):** `scripts/thumbnail.py` passes `--props '{"captions": []}'` to Remotion (`--scale=1 --gl=swangle`) so animated word-pop captions are stripped out cleanly, leaving only crisp 3D characters, shaders, props, and world oak signs. You can also pass `--raw` / `--top-raw` + `--bot-raw` to iterate typography & badge layout instantaneously without re-rendering WebGL.
+- **Channel Styles:**
+  - **`in-this-town` (`--layout full --pos top`):** Dramatic hook or guard confrontation frame + bold 2-line `white` / `red` pixel headline + authentic Minecraft nametag/stat pills (`NO GOLD!`, `DANGER!`).
+  - **`server-lore` (`--layout split`):** Two-panel horizontal contrast split (top warm SMP mystery/trap vs dark IRL secret/heartbreak below) divided by a `#000000` center bar with crisp 2-line `white` / `red` pixel title (`BOXED / EVERYONE IN`).
+  - **`explainer` (`--layout full`):** Bright `explainer-clean` hook/metaphor frame placing the 2-line title (`top` or `bottom`) in clear space away from Felint's head and glowing oak signs, plus one readable HUD pill (`WHY AM I HERE?`, `LOCKED!!`).
+- **Always Visually Inspect the Output PNG:** Verify zero text clipping over glowing oak signs, character faces, or HUD badges before handing off both the video link/file and thumbnail path.

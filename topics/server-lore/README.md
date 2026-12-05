@@ -21,6 +21,8 @@ npm run new -- "The Player Who…" --topic server-lore
    - Crossfade smoothly between [`assets/music/up_happy.m4a`](../../assets/music/up_happy.m4a) (`trackFrom: 2.5`, past silent intro) and [`assets/music/up_sad.m4a`](../../assets/music/up_sad.m4a) for IRL secret & heartbreak beats (`gain: -14`), with a clean `1.0–1.5s` `"mood": "none"` pause right as `server_owner` pops `[!]`.
 4. **Plain 9-Year-Old Storytelling & Patch-Render Discipline ([`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md)):**
    - Read [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md), [`SCRIPT.md`](SCRIPT.md), [`SHOTS.md`](SHOTS.md), and [`SOUND.md`](SOUND.md) before authoring — short `So / But / And / Because` sentences (~230–280 words), zero wise-old-man prose, and story-tied `"So subscribe if you'd..., too."` ending.
+5. **Server Lore 2-Panel Split Thumbnail ([`scripts/thumbnail.py`](../../scripts/thumbnail.py)):**
+   - Deliver a `1080x1920` split-frame thumbnail alongside the film (top = daylight SMP misunderstanding/trap, `#000000` center bar with 2-line `white` / `red` pixel hook e.g. `BOXED / EVERYONE IN`, bottom = dark IRL secret / emotional reveal, never AI image generation).
 
 > [!CAUTION]
 > **Narration-Visual Alignment & Incremental Patch-and-Glue Alert:**

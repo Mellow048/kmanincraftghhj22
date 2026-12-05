@@ -96,6 +96,7 @@ Other tools:
   `mcq.py` also answers keying questions (`words`, `at`, `keys`, `acts`, `set`, `ground`). See `scripts/mccheck/README.md`.
 - `python scripts/mccheck/check/plant_test.py`: the gate's own regression test (needs the demo built first).
 - **Fast Patch-and-Glue Renders (`scripts/render-plan.mjs --frames` + [`scripts/patch_glue.py`](scripts/patch_glue.py)):** Never re-render an entire short when only specific timestamps changed! Pass `frames` (e.g. `0-1694` or `0-1694,2102-2317`) to `.github/workflows/render.yml` or `render-one.yml`, then splice untouched segments from the prior MP4 with `patch_glue.py`. See [`docs/retention/DIRECTING.md`](docs/retention/DIRECTING.md).
+- **Framework-Native Thumbnails (`scripts/thumbnail.py` / `npm run thumb`):** Generate `1080x1920` thumbnails without AI image generation from captionless (`captions: []`) 3D engine frames and exact `pixelfont.ts` glyphs (`full` or 2-panel `split` layouts). Saved deliverables go under `thumbnails/`.
 
 With the bundled [`minecraft-story`](skills/minecraft-story/SKILL.md) skill, **jalur R** drives all of this: VO lock,
 one-world shotlist, parallel build agents, per-section keying with the gate, review, sound, and cloud rendering.

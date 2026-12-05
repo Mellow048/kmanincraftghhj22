@@ -21,6 +21,7 @@ Every sentence must stage a **real physical 3D Minecraft world interaction** in 
 - Follow [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md) (`cameraStyle: "explainer"`): keep key signs, chests, and leads cleanly framed above the `y: 0.59` caption zone, lock `"compose": {"see": [...]}` on named props/actors, and validate `0 FAIL` with `python3 scripts/mccheck/mcq.py gate <slug>/short`.
 - **Cold-Open -> Seamless Loop:** Open Frame 0 on the signature visual (`Felint` + the visual metaphor for `"<Topic>, explained using Minecraft."`). End mid-clause (`"...and that's"`) returning to the **exact same Frame-0 stage & camera** so Shorts loops seamlessly.
 
-## 3. Audio & Workflow
+## 3. Audio, Thumbnail & Workflow
 - Always score with [`assets/music/explainer_bgm_loop.wav`](../../assets/music/explainer_bgm_loop.wav) at `gain: -12` (see [`SOUND.md`](SOUND.md)).
 - Study [`REFERENCE-STUDY.md`](REFERENCE-STUDY.md) (exact `InflationScript.txt` benchmark) + [`SCRIPT.md`](SCRIPT.md) + [`SHOTS.md`](SHOTS.md) + [`STUDY-NAPOLEON-EXPLAINER.md`](STUDY-NAPOLEON-EXPLAINER.md) before writing.
+- Deliver a matching `1080x1920` Explainer thumbnail alongside the video using [`scripts/thumbnail.py`](../../scripts/thumbnail.py) (`--layout full`, captionless `explainer-clean` frame with Felint + signature prop/sign visible cleanly without text overlap, never AI image generation).
