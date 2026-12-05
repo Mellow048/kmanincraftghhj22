@@ -19,6 +19,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mcshort import autokey, core  # noqa: E402
 
 
+def placeholder_report(missing, want, fps=30):
+    """The FAIL line for shots nobody staged, or None when every shot is keyed.
+
+    A placeholder is an anchor camera over an empty set with no cast: it passes the gate and renders as nothing.
+    in-this-town-nobody-ever-sees-me-leave 2026-12-05 shipped with 14 of 30 shots like this (41 s of empty gate,
+    including the whole twist and payoff) and the build still printed PASS.
+    """
+    if not missing:
+        return None
+    frames = sum(core.N(s) + 1 for s in missing)
+    return (f"{len(missing)} of {len(want)} shots have no staging = {frames / fps:.1f}s of dead picture: "
+            + " ".join(missing)
+            + "\n  each one renders as an empty set with no cast. Stage them, or pass --allow-placeholders for a work print.")
+
+
 def run_sections(S, nums):
     sys.path.insert(0, str(core.P / "anim"))
     done = []
@@ -61,7 +76,11 @@ if __name__ == "__main__":
         print(f"  auto {sid}: {nt}")
     missing = [s for s in want if s in filled]
     if missing:
-        print("  still placeholders in these sections:", " ".join(missing))
+        report = placeholder_report(missing, want)
+        if "--allow-placeholders" in av:
+            print("  WARNING: " + report)
+        else:
+            sys.exit("  FAIL: " + report)
     core.check(S, [s for s in keyed if S.figs.get(s)])
     sc = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/sets.py"), slug, "--brief"], cwd=core.ROOT,
                         capture_output=True, text=True)
