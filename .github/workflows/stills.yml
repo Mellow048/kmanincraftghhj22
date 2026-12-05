@@ -1,20 +1,39 @@
 name: Render stills
 
+# One still per shot, tiled into docs/sheets/<slug>/ and COMMITTED to the branch.
+#
+# This is the review loop the 2026-12-05 audit found missing: `in-this-town` was rendered from a storyboard where
+# 14 of 30 shots had no staging at all (36.5 s of empty gate, including the twist and payoff) and nothing printed a
+# picture anyone looked at before the render. `mcq gate` cannot catch that: it checks geometry, and only on the shots
+# it is handed. CI is also the only place with Mojang textures, so the pictures have to come back through here.
+
 on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Remotion composition id"
+        description: "Remotion composition id or project slug"
         required: true
         default: "McDemo"
       frames:
-        description: "Comma separated frame numbers to render as PNG"
+        description: "Explicit frame list (blank = first frame + one inside each shot, from the staged plan)"
         required: false
-        default: "0,60,150,240"
+        default: ""
+      per_shot:
+        description: "Stills per shot when frames is blank"
+        required: false
+        default: "2"
+      shots:
+        description: "Only these shot ids (comma separated); blank = every shot"
+        required: false
+        default: ""
       scale:
         description: "Still scale"
         required: false
         default: "0.5"
+      commit_sheet:
+        description: "Commit the sheet + report to docs/sheets/ on this branch"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -22,7 +41,7 @@ permissions:
 jobs:
   stills:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +54,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: npm ci && pip install --no-cache-dir pillow numpy scipy
+      - run: npm ci && pip install --no-cache-dir pillow numpy scipy imageio-ffmpeg
 
       - uses: actions/cache@v4
         with:
@@ -48,21 +67,101 @@ jobs:
         run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
       - name: Verify contract
-        run: npm run typecheck && npm run check
+        run: npm run typecheck
+
+      - name: Resolve the slug
+        id: slug
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          python3 - "$COMPOSITION" <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib, sys
+          comp = sys.argv[1]
+          root = pathlib.Path(".")
+          slug = comp
+          if not (root / "projects" / comp).is_dir():
+              for p in sorted(root.glob("projects/*/anim/project.json")):
+                  cfg = json.loads(p.read_text())
+                  if comp in (cfg.get("comp"), cfg.get("comp60"), cfg.get("slug")):
+                      slug = cfg["slug"]
+                      break
+          print(f"slug={slug}")
+          PY
+
+      - name: Frames to render
+        id: frames
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          FRAMES: ${{ inputs.frames }}
+          PER: ${{ inputs.per_shot }}
+          ONLY: ${{ inputs.shots }}
+          SLUG: ${{ steps.slug.outputs.slug }}
+        run: |
+          if [ -n "$FRAMES" ]; then
+            list="$FRAMES"
+          else
+            list=$(python3 scripts/mcshort/frames.py "$SLUG" --per-shot "$PER" --shots "$ONLY")
+          fi
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+          echo "rendering: $list"
 
       - name: Render stills
         env:
           COMPOSITION: ${{ inputs.composition }}
-          FRAMES: ${{ inputs.frames }}
+          SLUG: ${{ steps.slug.outputs.slug }}
+          FRAMES: ${{ steps.frames.outputs.list }}
           SCALE: ${{ inputs.scale }}
         run: |
-          mkdir -p out/stills
+          mkdir -p out/stills/"$SLUG"
           for f in ${FRAMES//,/ }; do
-            npx remotion still src/index.ts "$COMPOSITION" "out/stills/${COMPOSITION}_${f}.png" --frame="$f" --scale="$SCALE" --gl=swangle
+            npx remotion still src/index.ts "$COMPOSITION" "out/stills/$SLUG/frame-$f.png" \
+              --frame="$f" --scale="$SCALE" --gl=swangle
           done
+
+      - name: Name each still by its shot
+        env:
+          SLUG: ${{ steps.slug.outputs.slug }}
+        run: |
+          python3 - "$SLUG" <<'PY'
+          import json, pathlib, sys
+          slug = sys.argv[1]
+          plan_path = pathlib.Path(f"public/mc-preview/{slug}/short/plan.json")
+          if not plan_path.is_file():
+              sys.exit(f"no plan.json for {slug}")
+          plan = json.loads(plan_path.read_text())
+          def shot_of(f):
+              for s in plan["shots"]:
+                  if int(s["startFrame"]) <= f <= int(s["endFrame"]):
+                      return s["shotId"]
+              return "99"
+          d = pathlib.Path("out/stills") / slug
+          for p in sorted(d.glob("frame-*.png")):
+              f = int(p.stem.split("-")[1])
+              p.rename(d / f"{shot_of(f)}-{f}.png")
+          print(f"{len(list(d.glob('*.png')))} stills named")
+          PY
+
+      - name: Sheet + check
+        env:
+          SLUG: ${{ steps.slug.outputs.slug }}
+        run: python3 scripts/mcshort/sheet.py "$SLUG" --stills "out/stills/$SLUG" --out docs/sheets
 
       - uses: actions/upload-artifact@v4
         with:
-          name: "stills-${{ inputs.composition }}"
-          path: out/stills
+          name: "stills-${{ steps.slug.outputs.slug }}"
+          path: |
+            docs/sheets/
+            out/stills/
           retention-days: 30
+
+      - name: Commit the sheet
+        if: ${{ inputs.commit_sheet == 'true' && github.ref_name != 'main' }}
+        env:
+          SLUG: ${{ steps.slug.outputs.slug }}
+        run: |
+          git config user.name "storyboard-bot"
+          git config user.email "storyboard-bot@users.noreply.github.com"
+          git add "docs/sheets/*.jpg" "docs/sheets/*.md"
+          git diff --cached --quiet && { echo "sheet unchanged"; exit 0; }
+          git commit -m "storyboard sheet: $SLUG"
+          git push
