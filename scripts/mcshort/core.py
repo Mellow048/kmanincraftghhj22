@@ -264,7 +264,21 @@ def set_for(sid, default=None):
 
 
 def spot(name, fallback=None):
-    """a named stand spot from anchors.json: A["spots"][name] or A["stand"][<any shot>][name]"""
+    """a named stand spot from anchors.json: A["spots"][name] or A["stand"][<any shot>][name].
+
+    A `detail:<name>` camera subject is a landmark, not a standing spot: the camera frames the thing (the bell, the
+    bench, the gate), so it resolves through A["landmarks"] first. Without this, every `subject: "detail:gate"`
+    died in staging with "no anchor spot 'detail:gate'" - three CI rounds lost to it.
+    """
+    d = A.get("landmarks") or {}
+    if isinstance(d, dict) and "at" in d:                # flat {name: {at: [...]}}
+        v = d.get(name)
+        if v is not None:
+            return list(v["at"]) if isinstance(v, dict) else list(v)
+    else:
+        for k, v in (d.items() if isinstance(d, dict) else []):
+            if k in name or name in k:
+                return list(v["at"]) if isinstance(v, dict) else list(v)
     for d in [A.get("spots") or {}, *((A.get("stand") or {}).values())]:
         v = d.get(name) if isinstance(d, dict) else None
         if v is not None:
