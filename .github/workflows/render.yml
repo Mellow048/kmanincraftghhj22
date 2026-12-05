@@ -156,8 +156,9 @@ jobs:
         run: |
           git config user.name "staging bot"
           git config user.email "bot@users.noreply.github.com"
-          find public/mc-preview -mindepth 2 -maxdepth 2 -name world.json | wc -l
-          git add -f public/mc-preview/*/world.json public/mc-preview/*/backdrop.json 2>/dev/null || true
+          # public/mc-preview/<slug>/<set>/world.json - three levels, not two
+          echo "worlds staged: $(find public/mc-preview -name world.json | wc -l)"
+          git add -f public/mc-preview/*/*/world.json public/mc-preview/*/*/backdrop.json 2>/dev/null || true
           git diff --cached --quiet || git commit -q -m "staging: the worlds this failed run staged ($COMPOSITION)
 
           Committed by the failing-render reporter so the staging gate can be re-run locally."
