@@ -18,7 +18,6 @@
   "lv": "oak_leaves",
   "os": "oak_slab",
   "ost": "oak_stairs",
-  "of": "oak_fence",
   "sp": "spruce_planks",
   "sl": "spruce_log",
   "gl": "glass",
@@ -45,7 +44,6 @@
   "ds": "deepslate",
   "gr": "gravel",
   "tr": "oak_trapdoor",
-  "ld": "ladder",
   "lp": "lily_pad",
   "mb": "moss_block"
  },
