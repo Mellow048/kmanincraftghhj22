@@ -26,7 +26,7 @@ Do not hand-edit: stage the shot, then regenerate.
 | 17 | 29.8-31.8 | town-gate | medium | farmer, kid | The farmer said, ask the mayor, and walked off. | farmer: talk, wave; kid: talk | _sees farmer, kid_ |
 | 18 | 31.9-34.2 | night-yard | medium | kid | That night I heard boots on the road outside my window. | kid: talk, headGrab | _sees kid_ |
 | 19 | 34.2-36.1 | night-yard | wide | kid | When I opened it, the road was empty. | kid: lookUp | _sees road_ |
-| 20 | 36.1-37.5 | night-yard | closeup | kid | A lantern was sitting in the dirt. | kid: reach; kid2: still | _sees lantern_ |
+| 20 | 36.1-37.5 | night-yard | closeup | kid | A lantern was sitting in the dirt. | kid: reach | _sees lantern_ |
 | 21 | 37.5-39.1 | night-yard | over_shoulder | mayor, kid | The mayor was already awake. | mayor: talk, lookUp | _sees mayor, kid_ |
 | 22 | 39.1-41.0 | night-yard | closeup | mayor | He looked at the lantern for a long time. | mayor: talk, headShake | _sees mayor, lantern_ |
 | 23 | 41.0-43.4 | night-yard | wide | mayor, kid | Then he said the road only eats the ones who walk it alone. | kid: talk, lookDown | _sees kid, mayor_ |

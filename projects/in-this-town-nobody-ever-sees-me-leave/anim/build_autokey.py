@@ -213,8 +213,7 @@ shot("20", sets="night-yard",
      cam={"shot": "closeup", "subject": "detail:lantern", "move": "push", "azimuth": 30, "azimuthTo": 12,
           "elevation": -4, "elevationTo": 2, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"kid": {"at": [-1.6, 0.0, 3.4], "facing": 150, "look": "dirt"}},
-     acts={"kid": [{"kind": "reach", "f": "@lantern", "len": 28}],
-           "kid2": [{"kind": "still", "f": 0, "len": 1}]},
+     acts={"kid": [{"kind": "reach", "f": "@lantern", "len": 28}]},
      see=[{"name": "lantern", "at": [-2.4, 0.2, 4.6], "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 7: the person who should know refuses
