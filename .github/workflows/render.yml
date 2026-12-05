@@ -86,7 +86,7 @@ jobs:
           import re
           lines = open('/tmp/setup.log', errors='replace').read().splitlines()
           keep = [l for l in lines if re.search(r'TOTAL:|^FAIL |Error|error:|Traceback|assert|KeyError|ValueError|SystemExit', l)]
-          src = (keep[-8:] + ['---'] + lines[-16:])[-24:]
+          src = keep[:12] or lines[-12:]
           body = ' | '.join(l.strip() for l in src).replace('%', '%25').replace('\\r', '')
           print('::error title=setup failed::' + body[:60000])
           REPORT
@@ -147,7 +147,7 @@ jobs:
           import re
           lines = open('/tmp/setup.log', errors='replace').read().splitlines()
           keep = [l for l in lines if re.search(r'TOTAL:|^FAIL |Error|error:|Traceback|assert|KeyError|ValueError|SystemExit', l)]
-          src = (keep[-8:] + ['---'] + lines[-16:])[-24:]
+          src = keep[:12] or lines[-12:]
           body = ' | '.join(l.strip() for l in src).replace('%', '%25').replace('\\r', '')
           print('::error title=setup failed::' + body[:60000])
           REPORT
