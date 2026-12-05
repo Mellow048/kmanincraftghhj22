@@ -1,253 +1,111 @@
 {
  "fps": 30,
+ "note": "a/b from audio/timing.json; shot design in SHOTLIST.md + anim/build_autokey.py",
  "shots": [
   {
    "id": "01",
    "a": 0,
-   "b": 82,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "b": 152
   },
   {
    "id": "02",
-   "a": 83,
-   "b": 152,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 153,
+   "b": 266,
+   "trans": "cut"
   },
   {
    "id": "03",
-   "a": 153,
-   "b": 212,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 267,
+   "b": 400,
+   "trans": "cut"
   },
   {
    "id": "04",
-   "a": 213,
-   "b": 266,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 401,
+   "b": 518,
+   "trans": "cut"
   },
   {
    "id": "05",
-   "a": 267,
-   "b": 328,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 519,
+   "b": 606,
+   "trans": "cut"
   },
   {
    "id": "06",
-   "a": 329,
-   "b": 400,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 607,
+   "b": 671,
+   "trans": "cut"
   },
   {
    "id": "07",
-   "a": 401,
-   "b": 459,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 672,
+   "b": 811,
+   "trans": "cut"
   },
   {
    "id": "08",
-   "a": 460,
-   "b": 518,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 812,
+   "b": 956,
+   "trans": "cut"
   },
   {
    "id": "09",
-   "a": 519,
-   "b": 606,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 957,
+   "b": 1102,
+   "trans": "cut"
   },
   {
    "id": "10",
-   "a": 607,
-   "b": 671,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 1103,
+   "b": 1254,
+   "trans": "cut"
   },
   {
    "id": "11",
-   "a": 672,
-   "b": 737,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 1255,
+   "b": 1400,
+   "trans": "cut"
   },
   {
    "id": "12",
-   "a": 738,
-   "b": 811,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 1401,
+   "b": 1541,
+   "trans": "cut"
   },
   {
    "id": "13",
-   "a": 812,
-   "b": 884,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 1542,
+   "b": 1693,
+   "trans": "cut"
   },
   {
    "id": "14",
-   "a": 885,
-   "b": 956,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 1694,
+   "b": 1818,
+   "trans": "cut"
   },
   {
    "id": "15",
-   "a": 957,
-   "b": 1025,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 1819,
+   "b": 1962,
+   "trans": "cut"
   },
   {
    "id": "16",
-   "a": 1026,
-   "b": 1102,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "a": 1963,
+   "b": 2040,
+   "trans": "cut"
   },
   {
    "id": "17",
-   "a": 1103,
-   "b": 1179,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "18",
-   "a": 1180,
-   "b": 1254,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "19",
-   "a": 1255,
-   "b": 1325,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "20",
-   "a": 1326,
-   "b": 1400,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "21",
-   "a": 1401,
-   "b": 1467,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "22",
-   "a": 1468,
-   "b": 1541,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "23",
-   "a": 1542,
-   "b": 1616,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "24",
-   "a": 1617,
-   "b": 1693,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "25",
-   "a": 1694,
-   "b": 1748,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "26",
-   "a": 1749,
-   "b": 1818,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "27",
-   "a": 1819,
-   "b": 1887,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "28",
-   "a": 1888,
-   "b": 1962,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "29",
-   "a": 1963,
-   "b": 2040,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "30",
    "a": 2041,
-   "b": 2120,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
-  },
-  {
-   "id": "31",
-   "a": 2121,
    "b": 2200,
-   "trans": "cut",
-   "cam": "wide",
-   "cues": []
+   "trans": "cut"
   }
- ]
+ ],
+ "cuts": {
+  "max": 1,
+  "budget": "continuous camera"
+ }
 }
