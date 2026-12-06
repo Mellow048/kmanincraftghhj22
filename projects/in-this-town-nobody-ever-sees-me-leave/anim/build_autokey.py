@@ -75,7 +75,19 @@ def shot(sid, *, sets, cam, figs, acts=None, see=None, raw=None):
                 # "see gate" from there asked the gate to find the town gate 30 m away for 54 frames
                 print(f"  {sid}: see {it['spot']} dropped (the {sets} set has no such landmark)")
                 continue
-            it = {k: v for k, v in it.items() if k != "spot"} | {"at": list(_BY_SET[in_set][it["spot"]])}
+            pt = list(_BY_SET[in_set][it["spot"]])
+            # a tight shot cannot hold a landmark: a closeup on a face does not contain a lantern 8 m behind it, and
+            # asking the gate to find one is a promise the shot cannot keep (7 of this film's shots did that; the
+            # prop still appears in the ACTION, just not in frame)
+            size = str((cam or {}).get("size") or (cam or {}).get("shot") or "")
+            tight = size in ("closeup", "ecu") or "close" in size or "ecu" in size
+            lead = next(iter(figs.values()), None)
+            near = lead and isinstance(lead, dict) and lead.get("at")
+            if tight and near and math.dist(near, pt) > 5.0:
+                print(f"  {sid}: see {it['spot']} dropped (a {size} on the face cannot hold it: "
+                      f"{math.dist(near, pt):.0f} m away)")
+                continue
+            it = {k: v for k, v in it.items() if k != "spot"} | {"at": pt}
         if it.get("id") and it["id"] not in figs:
             print(f"  {sid}: see {it['id']} dropped (not cast in this shot)")
             continue
