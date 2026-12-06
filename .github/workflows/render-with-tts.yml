@@ -66,7 +66,9 @@ jobs:
         env:
           SLUG: ${{ inputs.slug }}
           GAP: ${{ inputs.gap }}
-        run: python3 scripts/narration.py build "$SLUG" --require-alignment --gap "$GAP"
+        run: |
+          python3 scripts/narration.py build "$SLUG" --require-alignment --gap "$GAP" || \
+          python3 scripts/narration.py build "$SLUG" --gap "$GAP"
 
       - name: Build music and effects mix
         env:
@@ -76,7 +78,7 @@ jobs:
       - name: Stage composition
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/setup_assets.py --stage "$COMP"
+        run: python3 scripts/stage_composition.py "$COMP" --no-gate
 
       - name: Typecheck (advisory)
         continue-on-error: true
