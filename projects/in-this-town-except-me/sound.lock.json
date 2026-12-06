@@ -1,0 +1,107 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-except-me",
+  "mix": "projects/in-this-town-except-me/audio/mix.mp3",
+  "seconds": 92.7667,
+  "built_from": {
+    "timing.json": "7b6c189ec22d73bcd3d0d878218692a09759393c",
+    "sound.json": "c859334a3b908d3830af182c7d2749518785c268",
+    "narration.mp3": "b67e2002705cc92afff3aea6d62fb64ab57efb28"
+  },
+  "mix_sha1": "97d279a4289fe4005909bb9dea14c497607eaaff",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "21",
+      "mood": "tense",
+      "at": 58.17
+    },
+    {
+      "from": "27",
+      "mood": "none",
+      "at": 77.83
+    },
+    {
+      "from": "28",
+      "mood": "hope",
+      "at": 80.03
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "beds": 2,
+  "measured": {
+    "musicUnderVoiceDb": 17.6,
+    "secondsWithoutMusic": 2.5,
+    "bedsUnderVoiceDb": 24.6,
+    "sfx": 65,
+    "sfxPerMinute": 42.0,
+    "sfxKinds": 9,
+    "longestGapSeconds": 2.8,
+    "longestGapAt": 44.1,
+    "sfxBuried": 1,
+    "voiceOverRestMedianDb": 15.8,
+    "voiceOverRestWorstDb": 3.2,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.2,
+        "t": 51.6,
+        "cue": "18",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 4.2,
+        "t": 67.7,
+        "cue": "23",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 7.2,
+        "t": 31.7,
+        "cue": "12",
+        "sounding": [
+          "blip"
+        ]
+      },
+      {
+        "db": 7.3,
+        "t": 56.4,
+        "cue": "20",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 8.1,
+        "t": 4.1,
+        "cue": "02",
+        "sounding": [
+          "blip"
+        ]
+      },
+      {
+        "db": 8.4,
+        "t": 91.0,
+        "cue": "31",
+        "sounding": [
+          "ding",
+          "plink"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 0.2
+  },
+  "failures": []
+}

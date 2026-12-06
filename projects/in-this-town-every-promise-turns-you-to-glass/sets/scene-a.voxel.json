@@ -12758,33 +12758,6 @@
       "op": "block",
       "at": [
         0,
-        0,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        1,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        2,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
         3,
         -1
       ],
@@ -12807,24 +12780,6 @@
         1
       ],
       "block": "oak_slab_bot"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        3,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        4,
-        2
-      ],
-      "block": "oak_log"
     },
     {
       "op": "block",

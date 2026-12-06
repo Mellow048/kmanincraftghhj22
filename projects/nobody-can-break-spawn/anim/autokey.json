@@ -1,0 +1,3301 @@
+{
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "owner": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8
+  },
+  "kai": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  },
+  "newbie": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  },
+  "friend1": {
+   "mob": "player",
+   "skin": "wide/server_friend_b",
+   "h": 1.8
+  },
+  "friend2": {
+   "mob": "player",
+   "skin": "wide/server_friend_c",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "spawn",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "newbie",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": -10
+   },
+   "figs": {
+    "newbie": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        4.4
+       ],
+       [
+        2.0,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
+     "facing": 42,
+     "look": "owner"
+    },
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -3.4,
+        0.0,
+        4.2
+       ],
+       [
+        -2.2,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 4,
+      "speed": 0.1
+     },
+     "facing": -52,
+     "look": "newbie"
+    },
+    "owner": {
+     "at": [
+      -0.8,
+      0.0,
+      0.6
+     ],
+     "facing": -12,
+     "look": "newbie"
+    }
+   },
+   "props": [
+    {
+     "id": "pick",
+     "item": "diamond_pickaxe",
+     "heldBy": "newbie"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": 18,
+      "target": [
+       2.0,
+       1.2,
+       1.4
+      ],
+      "len": 28
+     }
+    ],
+    "newbie": [
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "excited"
+     }
+    ],
+    "owner": [
+     {
+      "kind": "armsCrossed",
+      "f": 6,
+      "len": 60
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:owner@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "newbie"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "spawn",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "newbie",
+    "headroom": 0.19,
+    "azimuth": 148,
+    "azimuthTo": 138,
+    "blend": 0.22
+   },
+   "figs": {
+    "newbie": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        1.4
+       ],
+       [
+        1.4,
+        0.0,
+        0.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 120,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -2.2,
+      0.0,
+      1.6
+     ],
+     "facing": -58,
+     "look": "newbie"
+    },
+    "owner": {
+     "at": [
+      -0.8,
+      0.0,
+      0.8
+     ],
+     "facing": -35,
+     "look": "newbie"
+    }
+   },
+   "props": [
+    {
+     "id": "pick",
+     "item": "diamond_pickaxe",
+     "heldBy": "newbie"
+    }
+   ],
+   "acts": {
+    "newbie": [
+     {
+      "kind": "mine",
+      "f": "@mine",
+      "len": 20,
+      "target": [
+       0.5,
+       1.3,
+       -1.0
+      ]
+     },
+     {
+      "kind": "doubleTake",
+      "f": "@bounced"
+     },
+     {
+      "kind": "expr",
+      "f": "@bounced",
+      "expr": "shock"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "headShake",
+      "f": "@bounced"
+     }
+    ]
+   },
+   "shake": [
+    [
+     "@bounced",
+     0.16
+    ],
+    [
+     "@bounced+12",
+     0.0
+    ]
+   ],
+   "raw": {
+    "bursts": [
+     {
+      "f": "@bounced",
+      "at": [
+       0.4,
+       1.1,
+       -0.4
+      ],
+      "colors": [
+       "#ffffff",
+       "#6ee7ff",
+       "#ffd84d"
+      ],
+      "n": 14
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:owner@0-end",
+     "exit:newbie@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "newbie",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "03": {
+   "set": "spawn",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "newbie",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 22,
+    "blend": 0.22
+   },
+   "figs": {
+    "newbie": {
+     "at": [
+      0.8,
+      0.0,
+      0.6
+     ],
+     "facing": 18,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -2.2,
+      0.0,
+      1.6
+     ],
+     "facing": -55,
+     "look": "newbie"
+    },
+    "owner": {
+     "at": [
+      -0.8,
+      0.0,
+      0.6
+     ],
+     "facing": -20,
+     "look": "newbie"
+    }
+   },
+   "props": [
+    {
+     "id": "pick",
+     "item": "diamond_pickaxe",
+     "heldBy": "newbie"
+    }
+   ],
+   "acts": {
+    "newbie": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "kind": "shrug",
+      "f": "@protected",
+      "len": 26
+     }
+    ],
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 12,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "text": "Spawn is protected.",
+       "color": "#ff5555"
+      },
+      {
+       "f": "@protected",
+       "text": "Nobody can break it.",
+       "color": "#aaaaaa"
+      }
+     ]
+    },
+    "outlines": [
+     {
+      "from": [
+       -1,
+       0,
+       -3
+      ],
+      "to": [
+       1,
+       2,
+       -1
+      ],
+      "color": "#ff5555",
+      "f": 4,
+      "width": 0.04
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:owner@0-end",
+     "exit:newbie@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "newbie",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "04": {
+   "set": "spawn",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": -28,
+    "azimuthTo": -14,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        -0.8,
+        0.0,
+        0.8
+       ],
+       [
+        0.2,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 24,
+     "look": "cam"
+    },
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -2.6,
+        0.0,
+        2.0
+       ],
+       [
+        -1.8,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -115,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      1.8,
+      0.0,
+      1.6
+     ],
+     "facing": 42,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "lookUp",
+      "f": 14,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": "@beautiful",
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "point",
+      "f": 20,
+      "target": [
+       0.2,
+       2.2,
+       1.0
+      ],
+      "len": 32
+     }
+    ],
+    "newbie": [
+     {
+      "kind": "nod",
+      "f": 32,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "spawn",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:owner,friend1",
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": -4,
+    "elevation": 26,
+    "elevationTo": 18,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.0,
+      0.0,
+      1.4
+     ],
+     "facing": 12,
+     "look": "friend1"
+    },
+    "friend1": {
+     "walk": {
+      "via": [
+       [
+        -2.8,
+        0.0,
+        3.2
+       ],
+       [
+        -1.8,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": -38,
+     "look": "owner"
+    },
+    "friend2": {
+     "walk": {
+      "via": [
+       [
+        2.8,
+        0.0,
+        3.2
+       ],
+       [
+        1.8,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 2,
+      "speed": 0.1
+     },
+     "facing": 38,
+     "look": "owner"
+    },
+    "hero": {
+     "at": [
+      -3.0,
+      0.0,
+      0.8
+     ],
+     "facing": -45,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      3.0,
+      0.0,
+      0.8
+     ],
+     "facing": 45,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "friend1": [
+     {
+      "kind": "lookUp",
+      "f": "@beacon",
+      "len": 26
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "lookUp",
+      "f": "@beacon",
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "friend1": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ],
+     "friend2": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ]
+    },
+    "tags": [
+     "exit:owner@0-18",
+     "exit:friend1@0-18",
+     "exit:friend2@0-18",
+     "exit:hero@0-18",
+     "exit:newbie@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend1",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "06": {
+   "set": "spawn",
+   "cam": {
+    "shots": [
+     {
+      "shot": "ots_left",
+      "subject": "friend1",
+      "headroom": 0.19,
+      "azimuth": 18,
+      "azimuthTo": 28,
+      "start": 0,
+      "end": "end-7"
+     },
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "friend1",
+      "azimuth": 28.0,
+      "azimuthTo": -102.0,
+      "blur": true,
+      "wipe": true,
+      "start": "end-7",
+      "end": "end",
+      "ease": "expoIn"
+     }
+    ],
+    "blend": 0.22
+   },
+   "figs": {
+    "friend1": {
+     "walk": {
+      "via": [
+       [
+        -2.6,
+        0.0,
+        1.8
+       ],
+       [
+        -1.4,
+        0.0,
+        0.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -125,
+     "look": "cam"
+    },
+    "friend2": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        1.8
+       ],
+       [
+        1.4,
+        0.0,
+        0.8
+       ]
+      ],
+      "start": 6,
+      "speed": 0.08
+     },
+     "facing": 125,
+     "look": "friend1"
+    },
+    "hero": {
+     "at": [
+      -2.0,
+      0.0,
+      2.8
+     ],
+     "facing": -35,
+     "look": "friend1"
+    },
+    "owner": {
+     "at": [
+      0.2,
+      0.0,
+      1.6
+     ],
+     "facing": 15,
+     "look": "friend1"
+    },
+    "newbie": {
+     "at": [
+      2.4,
+      0.0,
+      2.8
+     ],
+     "facing": 35,
+     "look": "friend1"
+    }
+   },
+   "acts": {
+    "friend1": [
+     {
+      "kind": "crouch",
+      "f": "@flowers",
+      "len": 30,
+      "n": 2
+     },
+     {
+      "kind": "present",
+      "f": "@flowers",
+      "len": 22,
+      "target": [
+       0.0,
+       0.4,
+       -0.5
+      ]
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "crouch",
+      "f": "@flowers",
+      "len": 30,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "poppy",
+      "from": [
+       -1.2,
+       0.9,
+       0.6
+      ],
+      "land": [
+       -0.6,
+       0.25,
+       -0.2
+      ],
+      "f": "@flowers",
+      "dur": 10
+     },
+     {
+      "item": "poppy",
+      "from": [
+       1.2,
+       0.9,
+       0.6
+      ],
+      "land": [
+       0.6,
+       0.25,
+       -0.2
+      ],
+      "f": 24,
+      "dur": 10
+     }
+    ],
+    "tags": [
+     "exit:friend2@0-end",
+     "exit:hero@0-end",
+     "exit:owner@0-end",
+     "exit:newbie@0-end",
+     "exit:friend1@0-18",
+     "block_ecu",
+     "occluded:friend1@0-end",
+     "exit:friend1@end-9-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "friend1",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "07": {
+   "set": "old-spawn",
+   "cam": {
+    "shots": [
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "kai",
+      "azimuth": 54.0,
+      "azimuthTo": 18.0,
+      "blur": true,
+      "wipe": true,
+      "start": 0,
+      "end": 7,
+      "ease": "expoOut"
+     },
+     {
+      "shot": "dutch",
+      "subject": "kai",
+      "headroom": 0.19,
+      "roll": -10,
+      "rollTo": -14,
+      "start": 7
+     }
+    ]
+   },
+   "figs": {
+    "kai": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        1.4
+       ],
+       [
+        -0.4,
+        0.0,
+        -0.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 24,
+     "look": "cam"
+    },
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        1.4
+       ],
+       [
+        -3.2,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 4,
+      "speed": 0.12
+     },
+     "facing": -45,
+     "look": "kai"
+    },
+    "friend1": {
+     "at": [
+      2.6,
+      0.0,
+      2.2
+     ],
+     "facing": 55,
+     "look": "kai"
+    },
+    "friend2": {
+     "at": [
+      -2.8,
+      0.0,
+      2.4
+     ],
+     "facing": -55,
+     "look": "kai"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "flint",
+     "item": "iron_sword",
+     "heldBy": "kai"
+    }
+   ],
+   "acts": {
+    "kai": [
+     {
+      "kind": "swing",
+      "f": "@burned",
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "angry"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": "@burned",
+      "expr": "shock"
+     }
+    ],
+    "friend1": [
+     {
+      "kind": "armsUp",
+      "f": 18,
+      "len": 26
+     }
+    ]
+   },
+   "shake": [
+    [
+     "@burned",
+     0.22
+    ],
+    [
+     "@burned+14",
+     0.0
+    ]
+   ],
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        -1,
+        0,
+        -4,
+        0
+       ],
+       [
+        0,
+        0,
+        -3,
+        4
+       ],
+       [
+        1,
+        0,
+        -4,
+        10
+       ]
+      ],
+      "f0": 0,
+      "f1": 65,
+      "smoke": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@burned",
+      "at": [
+       0.0,
+       1.2,
+       -2.5
+      ],
+      "colors": [
+       "#ff6b2b",
+       "#2a2a2a",
+       "#ffd84d"
+      ],
+      "n": 16
+     }
+    ],
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      8,
+      0.65
+     ]
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "block_ecu",
+     "occluded:kai@0-end",
+     "exit:kai@0-10"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kai"
+     }
+    ]
+   }
+  },
+  "08": {
+   "set": "old-spawn",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "kai",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": 8,
+    "blend": 0.22
+   },
+   "figs": {
+    "kai": {
+     "at": [
+      -0.4,
+      0.0,
+      -0.6
+     ],
+     "facing": 14,
+     "look": "cam"
+    },
+    "friend1": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        2.2
+       ],
+       [
+        1.8,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 42,
+     "look": "kai"
+    },
+    "friend2": {
+     "walk": {
+      "via": [
+       [
+        -2.8,
+        0.0,
+        2.4
+       ],
+       [
+        -2.0,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -42,
+     "look": "kai"
+    },
+    "hero": {
+     "at": [
+      -3.0,
+      0.0,
+      2.6
+     ],
+     "facing": -36,
+     "look": "kai"
+    }
+   },
+   "acts": {
+    "kai": [
+     {
+      "kind": "headDrop",
+      "f": "@banned",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": "@banned",
+      "expr": "sad"
+     }
+    ],
+    "friend1": [
+     {
+      "kind": "armsUp",
+      "f": "@cheered",
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": "@cheered",
+      "expr": "excited"
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "armsUp",
+      "f": "@cheered",
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "text": "Kai was banned by Owner",
+       "color": "#ff5555"
+      }
+     ]
+    },
+    "tags": [
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "exit:hero@0-end",
+     "exit:kai@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kai",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "09": {
+   "set": "spawn",
+   "cam": {
+    "shot": "ots_right",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -54,
+    "azimuthTo": -44
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      1.8
+     ],
+     "facing": -75,
+     "look": "friend1"
+    },
+    "friend1": {
+     "at": [
+      1.4,
+      0.0,
+      1.6
+     ],
+     "facing": 36,
+     "look": "hero"
+    },
+    "newbie": {
+     "at": [
+      2.6,
+      0.0,
+      2.2
+     ],
+     "facing": 45,
+     "look": "hero"
+    },
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        1.6
+       ],
+       [
+        -0.4,
+        0.0,
+        0.8
+       ]
+      ],
+      "start": 8,
+      "speed": 0.07
+     },
+     "facing": 150,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": "@joke",
+      "expr": "excited"
+     },
+     {
+      "kind": "point",
+      "f": "@ruin",
+      "target": [
+       1.4,
+       1.1,
+       2.2
+      ],
+      "len": 24
+     }
+    ],
+    "friend1": [
+     {
+      "kind": "expr",
+      "f": "@joke",
+      "expr": "happy"
+     }
+    ],
+    "owner": [
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Hero",
+       "senderColor": "#55ffff",
+       "text": "Kai would ruin this too lol",
+       "color": "#ffffff"
+      }
+     ]
+    },
+    "tags": [
+     "exit:friend1@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "10": {
+   "set": "spawn",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": 14,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        -0.4,
+        0.0,
+        0.4
+       ],
+       [
+        0.5,
+        0.0,
+        0.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": 12,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -2.2,
+      0.0,
+      2.2
+     ],
+     "facing": -35,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ],
+     "facing": 35,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      2.8,
+      0.0,
+      2.6
+     ],
+     "facing": 45,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "shrug",
+      "f": "@name",
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "11": {
+   "set": "spawn",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 150,
+    "azimuthTo": 140,
+    "elevation": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.5,
+      0.0,
+      0.8
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -2.2,
+      0.0,
+      2.2
+     ],
+     "facing": -35,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ],
+     "facing": 35,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      2.8,
+      0.0,
+      2.6
+     ],
+     "facing": 45,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "kneel",
+      "f": 4,
+      "len": 70
+     },
+     {
+      "kind": "point",
+      "f": "@sign",
+      "len": 28,
+      "target": [
+       0.5,
+       1.5,
+       -0.02
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": "@tiny",
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "texts": [
+     {
+      "at": [
+       0.5,
+       1.5,
+       -0.02
+      ],
+      "face": "+z",
+      "text": "K",
+      "height": 0.45,
+      "mode": "painted",
+      "color": "#ffd84d",
+      "lights": [
+       {
+        "word": 0,
+        "f": 10
+       }
+      ]
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       0,
+       1,
+       -1
+      ],
+      "to": [
+       0,
+       1,
+       -1
+      ],
+      "color": "#ffd84d",
+      "f": 10,
+      "width": 0.04
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "12": {
+   "set": "spawn",
+   "cam": {
+    "shot": "ecu_eye",
+    "subject": "face:owner",
+    "headroom": 0.19,
+    "azimuth": -8,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.5,
+      0.0,
+      0.8
+     ],
+     "facing": -20,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -2.2,
+      0.0,
+      2.2
+     ],
+     "facing": -35,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      2.0,
+      0.0,
+      2.0
+     ],
+     "facing": 35,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      2.8,
+      0.0,
+      2.6
+     ],
+     "facing": 45,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@quiet",
+      "len": 32
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "13": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": -138,
+    "azimuthTo": -148
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        -0.4
+       ],
+       [
+        0.5,
+        0.0,
+        -1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "owner": [
+     {
+      "kind": "tap",
+      "f": "@folder",
+      "len": 28,
+      "target": [
+       0.5,
+       1.0,
+       -3.5
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 18,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "computers": [
+     {
+      "at": [
+       0.5,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "screen": "chat",
+      "click": [
+       [
+        12,
+        1.0
+       ],
+       [
+        22,
+        0.0
+       ]
+      ]
+     }
+    ],
+    "chatHud": {
+     "lines": [
+      {
+       "f": 10,
+       "text": "[old folder] screenshots & chat logs",
+       "color": "#aaaaaa"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   }
+  },
+  "14": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": -144,
+    "azimuthTo": -154,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.5,
+      0.0,
+      -1.6
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "headShake",
+      "f": "@Please"
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "computers": [
+     {
+      "at": [
+       0.5,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "screen": "chat"
+     }
+    ],
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Kai",
+       "senderColor": "#ffd84d",
+       "text": "Let me fix it. Please.",
+       "color": "#ffffff"
+      }
+     ]
+    },
+    "tags": [
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "15": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "dutch",
+    "subject": "owner",
+    "headroom": 0.19,
+    "roll": -8,
+    "rollTo": -12,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.5,
+      0.0,
+      -1.6
+     ],
+     "facing": -18,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "headGrab",
+      "f": "@alone",
+      "len": 32
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "computers": [
+     {
+      "at": [
+       0.5,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "screen": "mc"
+     }
+    ],
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      10,
+      0.65
+     ],
+     [
+      50,
+      0.0
+     ]
+    ],
+    "tags": [
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "16": {
+   "set": "irl-room",
+   "cam": {
+    "shots": [
+     {
+      "shot": "high_angle",
+      "subject": "owner",
+      "headroom": 0.19,
+      "elevation": 28,
+      "elevationTo": 32,
+      "start": 0,
+      "end": "end-7"
+     },
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "owner",
+      "azimuth": 18.0,
+      "azimuthTo": -86.0,
+      "blur": true,
+      "wipe": true,
+      "start": "end-7",
+      "end": "end",
+      "ease": "expoIn"
+     }
+    ],
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        0.5,
+        0.0,
+        -1.6
+       ],
+       [
+        0.5,
+        0.0,
+        -0.6
+       ]
+      ],
+      "start": 6,
+      "speed": 0.06
+     },
+     "facing": 12,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "headDrop",
+      "f": "@back",
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "computers": [
+     {
+      "at": [
+       0.5,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "screen": "off"
+     }
+    ],
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "text": "Kai left the game",
+       "color": "#ffff6e"
+      }
+     ]
+    },
+    "tags": [
+     "exit:owner@0-18",
+     "block_ecu",
+     "occluded:owner@0-end",
+     "exit:owner@end-9-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "17": {
+   "set": "spawn",
+   "cam": {
+    "shots": [
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "owner",
+      "azimuth": 52.0,
+      "azimuthTo": 24.0,
+      "blur": true,
+      "wipe": true,
+      "start": 0,
+      "end": 7,
+      "ease": "expoOut"
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "owner",
+      "headroom": 0.19,
+      "azimuth": 24,
+      "azimuthTo": 12,
+      "start": 7
+     }
+    ]
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        0.8
+       ],
+       [
+        0.0,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 10,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -2.2,
+      0.0,
+      2.0
+     ],
+     "facing": -75,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      2.2,
+      0.0,
+      2.0
+     ],
+     "facing": 75,
+     "look": "owner"
+    },
+    "friend2": {
+     "at": [
+      -2.8,
+      0.0,
+      3.0
+     ],
+     "facing": -55,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      2.8,
+      0.0,
+      3.0
+     ],
+     "facing": 55,
+     "look": "owner"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "owner": [
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 38
+     },
+     {
+      "kind": "expr",
+      "f": "@protected",
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 24,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "outlines": [
+     {
+      "from": [
+       -1,
+       0,
+       -3
+      ],
+      "to": [
+       1,
+       3,
+       -1
+      ],
+      "color": "#6ee7ff",
+      "f": 6,
+      "width": 0.04
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "exit:newbie@0-end",
+     "block_ecu",
+     "occluded:owner@0-end",
+     "exit:owner@0-10"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   }
+  },
+  "18": {
+   "set": "spawn",
+   "cam": {
+    "shot": "ots_left",
+    "subject": "kai",
+    "headroom": 0.19,
+    "azimuth": 148,
+    "azimuthTo": 158,
+    "blend": 0.22
+   },
+   "figs": {
+    "kai": {
+     "walk": {
+      "via": [
+       [
+        2.2,
+        0.0,
+        0.4
+       ],
+       [
+        1.4,
+        0.0,
+        0.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 135,
+     "look": "owner"
+    },
+    "owner": {
+     "at": [
+      -0.8,
+      0.0,
+      1.4
+     ],
+     "facing": -52,
+     "look": "kai"
+    },
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      2.0
+     ],
+     "facing": -45,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      -2.8,
+      0.0,
+      2.8
+     ],
+     "facing": -40,
+     "look": "kai"
+    },
+    "friend2": {
+     "at": [
+      -1.8,
+      0.0,
+      3.2
+     ],
+     "facing": -35,
+     "look": "kai"
+    },
+    "newbie": {
+     "at": [
+      3.4,
+      0.0,
+      2.4
+     ],
+     "facing": 45,
+     "look": "kai"
+    }
+   },
+   "props": [
+    {
+     "id": "qblock",
+     "item": "quartz_block",
+     "heldBy": "kai"
+    }
+   ],
+   "acts": {
+    "kai": [
+     {
+      "kind": "place",
+      "f": "@apology",
+      "len": 24,
+      "target": [
+       0.5,
+       1.2,
+       -0.5
+      ]
+     },
+     {
+      "kind": "wave",
+      "f": "@blocks",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     }
+    ],
+    "owner": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "flashback": [
+     [
+      0,
+      0.0
+     ],
+     [
+      10,
+      0.55
+     ],
+     [
+      60,
+      0.0
+     ]
+    ],
+    "tags": [
+     "exit:owner@0-end",
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "exit:newbie@0-end",
+     "exit:kai@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kai",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "19": {
+   "set": "spawn",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "friend1",
+    "headroom": 0.19,
+    "azimuth": -148,
+    "azimuthTo": -134,
+    "blend": 0.22
+   },
+   "figs": {
+    "friend1": {
+     "walk": {
+      "via": [
+       [
+        -2.2,
+        0.0,
+        1.8
+       ],
+       [
+        -1.6,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -122,
+     "look": "owner"
+    },
+    "friend2": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        2.4
+       ],
+       [
+        1.8,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 4,
+      "speed": 0.08
+     },
+     "facing": 122,
+     "look": "owner"
+    },
+    "owner": {
+     "at": [
+      0.4,
+      0.0,
+      1.0
+     ],
+     "facing": 45,
+     "look": "friend1"
+    },
+    "hero": {
+     "at": [
+      -3.0,
+      0.0,
+      1.2
+     ],
+     "facing": -70,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      2.8,
+      0.0,
+      2.2
+     ],
+     "facing": 65,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "friend1": [
+     {
+      "kind": "present",
+      "f": "@sorry",
+      "len": 26,
+      "target": [
+       0.0,
+       0.9,
+       0.4
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "sad"
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "headDrop",
+      "f": "@sorry",
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "friend1": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ],
+     "friend2": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ],
+     "owner": [
+      {
+       "f": 0,
+       "item": "poppy"
+      }
+     ]
+    },
+    "tags": [
+     "exit:friend2@0-end",
+     "exit:owner@0-end",
+     "exit:hero@0-end",
+     "exit:newbie@0-end",
+     "exit:friend1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "friend1",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "20": {
+   "set": "spawn",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": -10,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        2.4
+       ],
+       [
+        -2.0,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -35,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      -1.2,
+      0.0,
+      1.8
+     ],
+     "facing": -24,
+     "look": "owner"
+    },
+    "friend2": {
+     "at": [
+      1.4,
+      0.0,
+      1.8
+     ],
+     "facing": 24,
+     "look": "owner"
+    },
+    "newbie": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        2.8
+       ],
+       [
+        2.4,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": 35,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "badge",
+      "f": "@mark",
+      "len": 46,
+      "badge": "!"
+     },
+     {
+      "kind": "expr",
+      "f": "@mark",
+      "expr": "angry"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@crown",
+      "len": 26
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": "@mark",
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "21": {
+   "set": "spawn",
+   "cam": {
+    "shot": "ots_right",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": 8,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.0,
+      0.0,
+      0.8
+     ],
+     "facing": 24,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -2.0,
+      0.0,
+      1.6
+     ],
+     "facing": -40,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      -1.2,
+      0.0,
+      1.8
+     ],
+     "facing": -24,
+     "look": "owner"
+    },
+    "friend2": {
+     "at": [
+      1.4,
+      0.0,
+      1.8
+     ],
+     "facing": 24,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      2.4,
+      0.0,
+      2.0
+     ],
+     "facing": 35,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 36
+     },
+     {
+      "kind": "point",
+      "f": "@Kai",
+      "len": 28,
+      "target": [
+       -2.0,
+       1.2,
+       1.6
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Owner",
+       "senderColor": "#ffd84d",
+       "text": "Kai built this. Nobody touches it.",
+       "color": "#ffffff"
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "22": {
+   "set": "spawn",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:hero,newbie",
+    "headroom": 0.19,
+    "azimuth": -10,
+    "azimuthTo": 8,
+    "elevation": 30,
+    "elevationTo": 24,
+    "fov": 58,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.0,
+      0.0,
+      0.6
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        0.8
+       ],
+       [
+        -1.0,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -12,
+     "look": "owner"
+    },
+    "friend1": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        0.7
+       ],
+       [
+        -1.9,
+        0.0,
+        1.1
+       ]
+      ],
+      "start": 4,
+      "speed": 0.06
+     },
+     "facing": -20,
+     "look": "owner"
+    },
+    "friend2": {
+     "walk": {
+      "via": [
+       [
+        2.4,
+        0.0,
+        0.7
+       ],
+       [
+        1.9,
+        0.0,
+        1.1
+       ]
+      ],
+      "start": 6,
+      "speed": 0.06
+     },
+     "facing": 20,
+     "look": "owner"
+    },
+    "newbie": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        0.8
+       ],
+       [
+        1.0,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 2,
+      "speed": 0.07
+     },
+     "facing": 12,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": "@crouched",
+      "len": 40,
+      "n": 2
+     }
+    ],
+    "friend1": [
+     {
+      "kind": "crouch",
+      "f": "@crouched",
+      "len": 40,
+      "n": 2
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "crouch",
+      "f": "@crouched",
+      "len": 40,
+      "n": 2
+     }
+    ],
+    "newbie": [
+     {
+      "kind": "crouch",
+      "f": "@crouched",
+      "len": 40,
+      "n": 2
+     }
+    ],
+    "owner": [
+     {
+      "kind": "crouch",
+      "f": "@flowers",
+      "len": 32,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "poppy",
+      "from": [
+       -1.2,
+       0.9,
+       0.6
+      ],
+      "land": [
+       -0.7,
+       0.25,
+       0.1
+      ],
+      "f": "@flowers",
+      "dur": 10
+     },
+     {
+      "item": "poppy",
+      "from": [
+       1.4,
+       0.9,
+       0.6
+      ],
+      "land": [
+       0.7,
+       0.25,
+       0.1
+      ],
+      "f": "@flowers",
+      "dur": 10
+     },
+     {
+      "item": "poppy",
+      "from": [
+       -0.7,
+       0.9,
+       1.3
+      ],
+      "land": [
+       -0.3,
+       0.25,
+       0.4
+      ],
+      "f": "@flowers",
+      "dur": 10
+     },
+     {
+      "item": "poppy",
+      "from": [
+       0.7,
+       0.9,
+       1.3
+      ],
+      "land": [
+       0.3,
+       0.25,
+       0.4
+      ],
+      "f": "@flowers",
+      "dur": 10
+     }
+    ],
+    "cycle": [
+     [
+      0,
+      0.0
+     ],
+     [
+      70,
+      0.12
+     ]
+    ],
+    "tags": [
+     "exit:owner@0-18",
+     "exit:hero@0-18",
+     "exit:friend1@0-18",
+     "exit:friend2@0-18",
+     "exit:newbie@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "newbie",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "23": {
+   "set": "spawn",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": 20,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.0,
+      0.0,
+      0.6
+     ],
+     "facing": 0,
+     "look": "friend1"
+    },
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      0.6
+     ],
+     "facing": -30,
+     "look": "cam"
+    },
+    "friend1": {
+     "at": [
+      -0.8,
+      0.0,
+      1.6
+     ],
+     "facing": -12,
+     "look": "cam"
+    },
+    "friend2": {
+     "at": [
+      0.8,
+      0.0,
+      1.6
+     ],
+     "facing": 12,
+     "look": "cam"
+    },
+    "newbie": {
+     "at": [
+      1.6,
+      0.0,
+      0.6
+     ],
+     "facing": 30,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "nod",
+      "f": "@remember",
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     }
+    ],
+    "newbie": [
+     {
+      "kind": "thumbsUp",
+      "f": "@remember",
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -2.6,
+       0.0,
+       1.8
+      ],
+      "facing": 15,
+      "text": "SORRY,\nKAI",
+      "w": 1.6,
+      "h": 0.85,
+      "post": 1.2,
+      "appear": 6,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     },
+     {
+      "at": [
+       2.6,
+       0.0,
+       1.8
+      ],
+      "facing": -15,
+      "text": "WE\nREMEMBER",
+      "w": 1.7,
+      "h": 0.85,
+      "post": 1.2,
+      "appear": 14,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "24": {
+   "set": "spawn",
+   "cam": {
+    "shot": "dolly_zoom",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "fov": 54,
+    "fovTo": 34,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.0,
+      0.0,
+      0.6
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      0.6
+     ],
+     "facing": -24,
+     "look": "owner"
+    },
+    "friend1": {
+     "at": [
+      -0.8,
+      0.0,
+      1.6
+     ],
+     "facing": -10,
+     "look": "owner"
+    },
+    "friend2": {
+     "at": [
+      0.8,
+      0.0,
+      1.6
+     ],
+     "facing": 10,
+     "look": "owner"
+    },
+    "newbie": {
+     "at": [
+      1.6,
+      0.0,
+      0.6
+     ],
+     "facing": 24,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "expr",
+      "f": "@forgave",
+      "expr": "sad"
+     },
+     {
+      "kind": "nod",
+      "f": 28,
+      "n": 2
+     }
+    ],
+    "friend1": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "outlines": [
+     {
+      "from": [
+       -1,
+       0,
+       -3
+      ],
+      "to": [
+       1,
+       3,
+       -1
+      ],
+      "color": "#ffd84d",
+      "f": 8,
+      "width": 0.04
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend1@0-end",
+     "exit:friend2@0-end",
+     "exit:newbie@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "25": {
+   "set": "spawn",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "two:hero,newbie",
+    "headroom": 0.19,
+    "azimuth": -14,
+    "azimuthTo": 0,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      0.0,
+      0.0,
+      0.6
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      0.8
+     ],
+     "facing": -12,
+     "look": "cam"
+    },
+    "newbie": {
+     "at": [
+      1.4,
+      0.0,
+      0.8
+     ],
+     "facing": 12,
+     "look": "cam"
+    },
+    "friend1": {
+     "at": [
+      -2.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "cam"
+    },
+    "friend2": {
+     "at": [
+      2.6,
+      0.0,
+      1.4
+     ],
+     "facing": 20,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "badge",
+      "f": "@subscribe",
+      "len": 46,
+      "badge": "heart"
+     },
+     {
+      "kind": "crouch",
+      "f": "@subscribe",
+      "len": 28,
+      "n": 2
+     }
+    ],
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": "@subscribe",
+      "len": 28,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     }
+    ],
+    "newbie": [
+     {
+      "kind": "wave",
+      "f": "@subscribe",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     }
+    ],
+    "friend1": [
+     {
+      "kind": "crouch",
+      "f": "@subscribe",
+      "len": 28,
+      "n": 2
+     }
+    ],
+    "friend2": [
+     {
+      "kind": "crouch",
+      "f": "@subscribe",
+      "len": 28,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:owner@0-18",
+     "exit:hero@0-18",
+     "exit:newbie@0-18",
+     "exit:friend1@0-18",
+     "exit:friend2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "newbie",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}

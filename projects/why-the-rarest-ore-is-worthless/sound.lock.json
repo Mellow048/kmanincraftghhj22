@@ -1,0 +1,99 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "why-the-rarest-ore-is-worthless",
+  "mix": "projects/why-the-rarest-ore-is-worthless/audio/mix.mp3",
+  "seconds": 57.8333,
+  "built_from": {
+    "timing.json": "9cd562a8cf5d7b63df2dc34471339835a31fc7c5",
+    "sound.json": "f774cd8d49914f4b383e27f5d7911dae9d5b03cb",
+    "narration.mp3": "bccef8505e03f0992ede01c26ff342e3d9c6177e"
+  },
+  "mix_sha1": "392e9a640dfcb91ebd071bcebf6373ecef8c94e1",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "explain",
+      "at": 0.0
+    },
+    {
+      "from": "14",
+      "mood": "tense",
+      "at": 29.8
+    },
+    {
+      "from": "18",
+      "mood": "explain",
+      "at": 39.67
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/explainer_bgm_loop.wav",
+    "sha1": "a513987a318cf0558b5aa950d8b6634594e7fa83"
+  },
+  "beds": 2,
+  "measured": {
+    "musicUnderVoiceDb": 13.0,
+    "secondsWithoutMusic": 0.2,
+    "bedsUnderVoiceDb": 26.0,
+    "sfx": 51,
+    "sfxPerMinute": 52.9,
+    "sfxKinds": 9,
+    "longestGapSeconds": 2.3,
+    "longestGapAt": 21.2,
+    "sfxBuried": 6,
+    "voiceOverRestMedianDb": 11.9,
+    "voiceOverRestWorstDb": 4.2,
+    "voiceOverRestWorst": [
+      {
+        "db": 4.2,
+        "t": 47.3,
+        "cue": "21",
+        "sounding": []
+      },
+      {
+        "db": 4.8,
+        "t": 57.1,
+        "cue": "25",
+        "sounding": [
+          "chime",
+          "ding"
+        ]
+      },
+      {
+        "db": 5.6,
+        "t": 32.6,
+        "cue": "15",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 7.3,
+        "t": 40.1,
+        "cue": "18",
+        "sounding": []
+      },
+      {
+        "db": 7.5,
+        "t": 29.3,
+        "cue": "13",
+        "sounding": [
+          "sparkle",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 20.4,
+        "cue": "10",
+        "sounding": [
+          "chime"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.9
+  },
+  "failures": []
+}

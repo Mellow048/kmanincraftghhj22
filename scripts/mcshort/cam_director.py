@@ -310,6 +310,10 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
             s["blend"] = max(0.34, float(s.get("blend", 0.34)))
         if "headroom" not in spec:
             s["headroom"] = 0.17
+    elif camera_style == "in-this-town":
+        # Story-driven Town drama: continuous smooth camera glide throughout each cue (no early cubicOut freeze)
+        if "ease" not in spec and mv not in ("snap_zoom", "whip"):
+            s["ease"] = "inOut"
     if "azimuth" in spec:
         s["az0"] = float(spec["azimuth"])
         s["az1"] = float(spec.get("azimuthTo", s["az0"]))

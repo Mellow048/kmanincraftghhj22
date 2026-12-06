@@ -10309,15 +10309,6 @@
       "op": "block",
       "at": [
         2,
-        0,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
         1,
         -2
       ],
@@ -10327,15 +10318,6 @@
       "op": "block",
       "at": [
         2,
-        1,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
         2,
         -2
       ],
@@ -10345,28 +10327,10 @@
       "op": "block",
       "at": [
         2,
-        2,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
         3,
         -2
       ],
       "block": "bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        3,
-        2
-      ],
-      "block": "oak_log"
     },
     {
       "op": "block",
@@ -10394,15 +10358,6 @@
         0
       ],
       "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        4,
-        2
-      ],
-      "block": "oak_log"
     },
     {
       "op": "block",

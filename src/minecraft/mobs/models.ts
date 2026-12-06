@@ -348,11 +348,25 @@ const ZOMBIE_VILLAGER: MobModel = {
   ],
 };
 
+/** Vanilla IronGolemModel (128x128): humanoid rig mapping head/body/arms/legs at 2.7m scale with stone nose & chest. */
+const IRON_GOLEM: MobModel = {
+  tex: [128, 128], rig: "humanoid", head: "head", defaultTexture: "entity/iron_golem/iron_golem",
+  textures: (t) => t === "entity/iron_golem/iron_golem" || t.startsWith("entity/iron_golem/iron_golem_crackiness_"),
+  parts: [
+    { name: "head", at: [0, -7, -2], cubes: [c(0, 0, [-4, -12, -5.5], [8, 10, 8]), c(24, 0, [-1, -5, -7.5], [2, 4, 2])] },
+    { name: "body", at: [0, -7, 0], cubes: [c(0, 40, [-9, -2, -6], [18, 12, 11]), c(0, 70, [-4.5, 10, -3], [9, 5, 6], { g: 0.5 })] },
+    { name: "right_arm", at: [-11, -7, 0], cubes: [c(60, 21, [-2, -2.5, -3], [4, 30, 6])] },
+    { name: "left_arm", at: [11, -7, 0], cubes: [c(60, 58, [-2, -2.5, -3], [4, 30, 6])] },
+    { name: "right_leg", at: [-4, 11, 0], cubes: [c(37, 0, [-3.5, -3, -3], [6, 16, 5])] },
+    { name: "left_leg", at: [5, 11, 0], cubes: [c(60, 0, [-3.5, -3, -3], [6, 16, 5])] },
+  ],
+};
+
 /** mob id -> model; player picks wide/slim from the texture path */
 export const MOB_MODELS: Record<string, MobModel> = {
   cow: COW, pig: PIG, sheep: SHEEP, horse: HORSE, creeper: CREEPER, zombie: ZOMBIE, skeleton: SKELETON, villager: VILLAGER, player: PLAYER_WIDE,
   witch: WITCH, chicken: CHICKEN, pillager: PILLAGER, vindicator: VINDICATOR, evoker: EVOKER, ravager: RAVAGER, vex: VEX,
-  zombified_piglin: ZOMBIFIED_PIGLIN, piglin: PIGLIN, piglin_brute: PIGLIN_BRUTE, zombie_villager: ZOMBIE_VILLAGER,
+  zombified_piglin: ZOMBIFIED_PIGLIN, piglin: PIGLIN, piglin_brute: PIGLIN_BRUTE, zombie_villager: ZOMBIE_VILLAGER, iron_golem: IRON_GOLEM,
 };
 /** the texture of a model slot by its key (undefined when the set was staged without it) */
 export const slotIndex = (model: MobModel, key: string) => (model.slots ?? []).findIndex((s) => s.tex === key);

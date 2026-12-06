@@ -8,6 +8,7 @@
     "cobblestone": "cobblestone",
     "deepslate_bricks": "deepslate_bricks",
     "dirt": "dirt",
+    "gilded_blackstone": "gilded_blackstone",
     "grass_block": "grass_block",
     "lantern": "lantern",
     "oak_leaves": "oak_leaves",
@@ -9225,15 +9226,6 @@
       "op": "block",
       "at": [
         -4,
-        0,
-        -2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -4,
         1,
         -5
       ],
@@ -9247,15 +9239,6 @@
         -4
       ],
       "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -4,
-        1,
-        -2
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",
@@ -9928,4470 +9911,6 @@
       "at": [
         -3,
         0,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        1,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        1,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        1,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        2,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        2,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        2,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        3,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        3,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        3,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        4,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        4,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -3,
-        4,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        -1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        0
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        15
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -2,
-        16
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -7
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -6
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -5
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -4
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        15
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        -1,
-        16
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        0,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        0,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        1,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        1,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        2,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        2,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        3,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        3,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        4,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -2,
-        4,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        -1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        0
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        15
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -2,
-        16
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -7
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -6
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -5
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -4
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        15
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        -1,
-        16
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        3,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        3,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        4,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        4,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        -1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        0
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        15
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -2,
-        16
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -7
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -6
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -5
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -4
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        15
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        -1,
-        16
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        3,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        3,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        4,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        4,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        -1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        0
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        15
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -2,
-        16
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -7
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -6
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -5
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -4
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        15
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        -1,
-        16
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        3,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        3,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        4,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        4,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        -1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        0
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        15
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -2,
-        16
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -7
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -6
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -5
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -4
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        15
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        -1,
-        16
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        0,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        0,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        1,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        1,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        2,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        2,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        3,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        3,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        4,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        2,
-        4,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        -1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        0
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        15
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -2,
-        16
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -7
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -6
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -5
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -4
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        15
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        -1,
-        16
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        0,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        0,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        0,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        1,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        1,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        1,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        2,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        2,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        2,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        3,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        3,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        3,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        4,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        4,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
-        4,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        -1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        0
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        1
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        2
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        3
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        4
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        5
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        6
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        7
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        8
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        9
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        10
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        11
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        12
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        13
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        14
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        15
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -2,
-        16
-      ],
-      "block": "dirt"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -7
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -6
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -5
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -4
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        -1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        0
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        1
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        2
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        3
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        4
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        5
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        6
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        7
-      ],
-      "block": "cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        8
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        9
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        10
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        11
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        12
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        13
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        14
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        15
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        -1,
-        16
-      ],
-      "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        0,
-        -5
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        0,
-        -4
-      ],
-      "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        0,
         -2
       ],
       "block": "oak_log"
@@ -14399,7 +9918,7 @@
     {
       "op": "block",
       "at": [
-        4,
+        -3,
         1,
         -5
       ],
@@ -14408,7 +9927,7 @@
     {
       "op": "block",
       "at": [
-        4,
+        -3,
         1,
         -4
       ],
@@ -14417,11 +9936,4403 @@
     {
       "op": "block",
       "at": [
-        4,
+        -3,
         1,
         -2
       ],
       "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        2,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        2,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        3,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        3,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        4,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -3,
+        4,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        -1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        0
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        15
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -2,
+        16
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -6
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -4
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        15
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        -1,
+        16
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        0,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        0,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        1,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        1,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        2,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        2,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        3,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        3,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        4,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        4,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        -1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        0
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        15
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -2,
+        16
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -6
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -4
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        15
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        -1,
+        16
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        3,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        3,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        4,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -1,
+        4,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        -1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        0
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        15
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -2,
+        16
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -6
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -4
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        15
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        -1,
+        16
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        3,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        3,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        4,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        4,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        -1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        0
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        15
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -2,
+        16
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -6
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -4
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        15
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        -1,
+        16
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        3,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        3,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        4,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        1,
+        4,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        -1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        0
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        15
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -2,
+        16
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -6
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -4
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        15
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        -1,
+        16
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        0,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        0,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        1,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        1,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        2,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        2,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        3,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        3,
+        -4
+      ],
+      "block": "gilded_blackstone"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        4,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        2,
+        4,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        -1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        0
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        15
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -2,
+        16
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -6
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -4
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        15
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        -1,
+        16
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        0,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        0,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        0,
+        -2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        1,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        1,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        1,
+        -2
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        2,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        2,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        3,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        3,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        4,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        3,
+        4,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        -1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        0
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        1
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        2
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        3
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        4
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        5
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        6
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        7
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        8
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        9
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        10
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        11
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        12
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        13
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        14
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        15
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -2,
+        16
+      ],
+      "block": "dirt"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -7
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -6
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -5
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -4
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        -1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        0
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        1
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        2
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        3
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        4
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        5
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        6
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        7
+      ],
+      "block": "cobblestone"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        8
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        9
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        10
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        11
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        12
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        13
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        14
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        15
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        -1,
+        16
+      ],
+      "block": "grass_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        0,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        0,
+        -4
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        1,
+        -5
+      ],
+      "block": "deepslate_bricks"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        1,
+        -4
+      ],
+      "block": "deepslate_bricks"
     },
     {
       "op": "block",

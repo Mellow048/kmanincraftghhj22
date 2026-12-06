@@ -442,7 +442,7 @@ const ownFrame = (root: RootPose, scale: number, yaw: number, roll: number, bank
 };
 /** the eye point (world) the raid looks aim from */
 const eyeOf = (model: MobModel, at: THREE.Vector3, yawRad: number, s: number) => {
-  const [h, f] = model.rig === "ravager" ? [1.6, 1.1] : model.rig === "vex" ? [0.6, 0] : model.idle === "chicken" ? [0.62, 0.25] : [1.75, 0];
+  const [h, f] = model.defaultTexture === "entity/iron_golem/iron_golem" ? [2.3, 0] : model.rig === "ravager" ? [1.6, 1.1] : model.rig === "vex" ? [0.6, 0] : model.idle === "chicken" ? [0.62, 0.25] : [1.75, 0];
   return new THREE.Vector3(Math.sin(yawRad) * f * s, h * s, Math.cos(yawRad) * f * s).add(at);
 };
 
@@ -626,7 +626,9 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
       held.position.set(-1, 10.2 - by, -0.2); held.rotation.set(0, 0, 0); held.scale.setScalar(1);
     } else {
       const x = new THREE.Vector3(...h.x), y = new THREE.Vector3(...h.y);
-      held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(h.at[0], h.at[1] - by, h.at[2]);
+      const isGolem = model.defaultTexture === "entity/iron_golem/iron_golem";
+      const [hx, hy, hz] = isGolem ? [0, 26, -2.5] : h.at;
+      held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(hx, hy - by, hz);
       held.matrix.decompose(held.position, held.quaternion, held.scale);
     }
     held.userData.baseScale = held.scale.x;

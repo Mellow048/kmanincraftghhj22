@@ -88,7 +88,7 @@ const sampleSkinHex = (tex?: THREE.Texture): string => {
 const texCache = new Map<string, THREE.CanvasTexture>();
 
 export function buildExprPlane(model: MobModel, baseTex?: THREE.Texture): { mesh: THREE.Mesh; isPiglin: boolean; skinHex: string } | null {
-  if (model.rig !== "humanoid") return null;
+  if (model.rig !== "humanoid" || model.defaultTexture === "entity/iron_golem/iron_golem") return null;
   const isPiglin = model.idle === "piglin";
   const w = isPiglin ? 10 : 8;
   const h = isPiglin ? 4 : 8;

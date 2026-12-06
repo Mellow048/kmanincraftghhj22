@@ -223,6 +223,8 @@ def _figs(sid, s, base=None):
         heights[fid] = h
         if cf.get("mob") and cf["mob"] != "player":     # cast entry {"mob": "witch"} places that mob, not a player
             m = {"id": fid, "mob": cf["mob"], "at": at, "facing": k[0]["facing"], "action": "idle"}
+            if cf.get("baby"):
+                m["baby"] = True
             if cf.get("overlays"):
                 m["overlays"] = cf["overlays"]
         else:

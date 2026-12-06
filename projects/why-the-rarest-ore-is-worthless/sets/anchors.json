@@ -1,0 +1,58 @@
+{
+  "defaultSet": "hall",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "hall",
+    "02": "mine",
+    "03": "hall",
+    "04": "mine",
+    "05": "mine",
+    "06": "mine",
+    "07": "hall",
+    "08": "hall",
+    "09": "hall",
+    "10": "hall",
+    "11": "hall",
+    "12": "hall",
+    "13": "hall",
+    "14": "hall",
+    "15": "hall",
+    "16": "hall",
+    "17": "hall",
+    "18": "hall",
+    "19": "hall",
+    "20": "mine",
+    "21": "mine",
+    "22": "hall",
+    "23": "hall",
+    "24": "hall",
+    "25": "hall"
+  },
+  "spots": {
+    "felint": [
+      -1.4,
+      0.0,
+      1.8
+    ],
+    "sterling": [
+      1.4,
+      0.0,
+      1.6
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

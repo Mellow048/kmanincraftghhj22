@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
 """
-20-shot Shot-Card Choreography for InThisTownEveryPromiseTurnsYouToGlass.
-Enforces:
-  - 0-8s fast conflict hook (no 30s exposition!)
-  - Isolated 3D scenes connected by intentional oak-pillar whip-wipe cuts
-  - Persistent cast inside every scene
-  - Shot Cards with >=12 distinct 3D camera languages (zero consecutive duplicate presets, zero 2D flat side spam)
+Remastered 20-shot Narration-Locked Choreography for InThisTownEveryPromiseTurnsYouToGlass.
+Every spoken beat manifests visually in 3D + smooth continuous inOut camera arcs across full cue duration:
+  - 01: Cyan glass spire flashes beside Maya on "@glass" + held light_blue_stained_glass
+  - 02: Hero walks up under glowing BAKERY eaves to meet worried Maya
+  - 03: Real 3D falling rain (storm) during the rain-night vow memory
+  - 04: Maya hands red scarf item to Hero's wrist (@scarf) then steps under eaves + wipe to Scene B
+  - 05: North deepslate gatehouse behind smug Marcus stepping in to block walking Hero + laughing crowd
+  - 06: Marcus kicks mud burst directly across Hero's boots on "@kicking"
+  - 07: Sweeping Dutch alley pan showing crowd staring at backed-up Hero
+  - 08: Panicked lie closeup with crowd shock recoil on "@rolls"
+  - 09: Marcus literally steps back jaw-dropped ("@stepped") while cyan frost cracks spiderweb under Hero
+  - 10: Cyan chest ring bursts out from Hero's chest ("@freezing") before he bolts down the street
+  - 11-18: Progressive 3D translucent crystal blocks (scene-c -> scene-c-shoes -> scene-c-sleeves) swallow
+           Maya's shoes ("@shoes"), climb past her wool sleeves ("@sleeves"), pour real rain ("@rain"),
+           hero kneels pressing hands onto crystal ("@pressing"), and swears before the whole gathered street
+  - 19: Warm gold cracks + waves shatter crystal blocks -> golden mist -> Maya steps out catching Hero's sleeves
+  - 20: Both walk home side-by-side down glowing lantern street watched by the town
 """
 from __future__ import annotations
 
@@ -18,6 +29,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder
 
+GLASS_SHOES_CELLS = [[-1, 0, 0], [1, 0, 0], [0, 0, 1]]
+GLASS_SLEEVES_CELLS = [
+    [-2, 0, -1], [2, 0, -1], [-1, 1, -1], [0, 1, -1], [1, 1, -1],
+    [-2, 1, -1], [2, 1, -1], [-1, 2, -1], [0, 2, -1], [1, 2, -1],
+]
+
 
 def main() -> None:
     proj_dir = Path(__file__).resolve().parents[1]
@@ -28,450 +45,505 @@ def main() -> None:
 
     # ==================== SCENE A: WARM BAKERY LANTERN COURTYARD (01-04) ====================
 
-    # 01: HOOK RULE — Instant tight 3/4 face closeup on Maya (wide/itt_girl) under glowing lantern
+    # 01: HOOK RULE — Sweeping 3/4 onto Maya + crystal glass flashing beside porch on "@glass"
     sb.add_shot(
         "01",
         set_name="scene-a",
         subject="girl",
-        shot="face_closeup",
-        azimuth=-8,
-        azimuth_to=-2,
-        card="Purpose=Instant curse rule hook on Maya face | Size=MCU face_closeup | Angle=eye-level -8->-2 | Continuity=Girl right, Hero front-left",
+        shot="three_quarter",
+        azimuth=18,
+        azimuth_to=-24,
+        card="Purpose=Instant visual premise: glass curse strikes Maya's porch on '@glass' | Size=3/4 sweep | Action=Maya walks forward holding blue glass unobstructed as crystal pillars rise",
         figs={
-            "girl": {"at": spots["a_seat"], "facing": 22, "look": "cam"},
-            "hero": {"at": spots["a_hero"], "facing": -68, "look": "girl"},
+            "girl": {"walk": {"via": [[4.2, 0.0, 1.2], [4.0, 0.0, 1.6]], "start": 0, "speed": 0.07}, "facing": -18, "look": "cam"},
+            "hero": {"at": [1.4, 0.0, 1.8], "facing": -58, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "talk", "f": 2, "len": 50}, {"kind": "expr", "f": 4, "expr": "nervous"}],
-            "hero": [{"kind": "nod", "f": 26, "n": 2}],
+            "girl": [{"kind": "talk", "f": 4, "len": 46}, {"kind": "expr", "f": "@glass", "expr": "worried"}],
+            "hero": [{"kind": "doubleTake", "f": "@glass"}, {"kind": "expr", "f": "@glass", "expr": "shock"}],
         },
-        raw=a_door_raw,
+        raw={
+            **a_door_raw,
+            "held": {"girl": [{"f": 0, "item": "light_blue_stained_glass"}]},
+            "waves": [{"cells": [[3, 0, 0], [5, 0, 0], [3, 1, 0], [5, 1, 0], [4, 2, 0]], "f0": "@glass", "f1": "@glass+20", "from": "air", "to": "scene-a-glass", "style": "ghost", "ghostColor": "#4de1ff", "ghostAlpha": 0.65}],
+            "bursts": [{"f": "@glass", "at": [4.0, 1.1, 1.0], "colors": ["#6ee7ff", "#ffffff"], "n": 14}],
+        },
     )
 
-    # 02: PERSONAL BOND — Over-Hero-shoulder 3/4 view onto seated Maya smiling on clean porch pad
+    # 02: BAKERY LANTERN MEET — Hero walks up under glowing BAKERY eaves to meet questioning Maya
     sb.add_shot(
         "02",
         set_name="scene-a",
-        subject="girl",
-        shot="three_quarter",
-        azimuth=24,
-        azimuth_to=16,
-        card="Purpose=Establish warm bond with Maya before betrayal | Size=MS 3/4 | Continuity=Hero left, Maya seated clear of backrest",
+        subject="two:hero,girl",
+        shot="two_shot",
+        fov=54,
+        azimuth=16,
+        azimuth_to=-18,
+        card="Purpose=Show Bakery lantern setting & Hero approaching Maya | Size=2-Shot sweep | Action=Hero walks in beneath BAKERY facade as Maya steps close asking",
         figs={
-            "girl": {"at": spots["a_seat"], "facing": 22, "look": "hero"},
-            "hero": {"at": spots["a_hero"], "facing": -68, "look": "girl"},
+            "hero": {"walk": {"via": [[1.4, 0.0, 1.8], [2.2, 0.0, 2.4]], "start": 0, "speed": 0.08}, "facing": 28, "look": "girl"},
+            "girl": {"walk": {"via": [[4.0, 0.0, 1.6], [3.8, 0.0, 2.4]], "start": 4, "speed": 0.06}, "facing": -28, "look": "hero"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 110}, {"kind": "expr", "f": 8, "expr": "smile"}, {"kind": "talk", "f": 18, "len": 40}],
-            "hero": [{"kind": "expr", "f": 14, "expr": "relief"}],
+            "girl": [{"kind": "talk", "f": "@asked", "len": 36}, {"kind": "expr", "f": 8, "expr": "worried"}],
+            "hero": [{"kind": "nod", "f": "@asked+18", "n": 2}, {"kind": "expr", "f": 10, "expr": "happy"}],
+        },
+        raw={
+            **a_door_raw,
+            "held": {"girl": [{"f": 0, "item": "bread"}]},
+            "texts": [{"at": [-3.5, 3.0, 1.0], "face": "+z", "text": "BAKERY", "color": "#ffd84d", "lights": [{"word": 0, "f": 6}]}],
         },
     )
 
-    # 03: THE VOW MEMORY — Off-axis over_shoulder from front-left onto Maya (zero line-of-sight block!)
+    # 03: LAST RAIN VOW — Real 3D falling rain flashback as Hero swears loyalty solemnly
     sb.add_shot(
         "03",
         set_name="scene-a",
-        subject="girl",
-        shot="over_shoulder",
-        azimuth=-24,
-        azimuth_to=-16,
-        card="Purpose=Intimate vow memory inside Scene A | Size=OTS Tight | Angle=off-axis clear of Hero | Continuity=Hero left, Maya center-right",
+        subject="hero",
+        shot="low_angle",
+        azimuth=-28,
+        azimuth_to=16,
+        elevation=6,
+        elevation_to=0,
+        card="Purpose=Match 'last rain, I swore' with real 3D storm rain & oath gesture | Size=Low Angle sweep",
         figs={
-            "girl": {"at": spots["a_seat"], "facing": 22, "look": "hero"},
-            "hero": {"at": spots["a_hero"], "facing": -68, "look": "girl"},
+            "hero": {"at": [2.2, 0.0, 2.4], "facing": 24, "look": "girl"},
+            "girl": {"at": [3.8, 0.0, 2.4], "facing": -28, "look": "hero"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 110}, {"kind": "expr", "f": 6, "expr": "grin"}, {"kind": "nod", "f": 30, "n": 2}],
-            "hero": [{"kind": "talk", "f": 6, "len": 46}, {"kind": "reach", "f": 18, "target": spots["a_seat"], "len": 28}],
+            "hero": [{"kind": "talk", "f": "@rain", "len": 46}, {"kind": "patChest", "f": "@swore", "len": 26}, {"kind": "expr", "f": "@swore", "expr": "determined"}],
+            "girl": [{"kind": "nod", "f": "@swore+12", "n": 2}, {"kind": "expr", "f": 20, "expr": "happy"}],
+        },
+        raw={
+            "storm": {"keys": [[0, 0.58], [45, 0.82], [95, 0.42]], "rain": 0.68},
+            "flashback": [[4, 0.32], [85, 0.32], [110, 0.0]],
         },
     )
 
-    # 04: SEALING THE VOW -> WOOD-PILLAR WHIP-WIPE OUT LEFT PAST (0, 2) TO SCENE B
+    # 04: SCARF LOOPED -> UNDER EAVES BEFORE SCENE CUT
     sb.add_shot(
         "04",
         set_name="scene-a",
-        subject="hero",
+        subject="girl",
         shot="ots_right",
-        azimuth=-16,
-        azimuth_to=-24,
-        wipe_out=True,
-        wipe_az_out=-108,
-        card="Purpose=Reverse coverage on Hero vow then whip-wipe across oak beam (0,2) | Size=OTS Reverse | Continuity=matches reverse eye-line",
+        azimuth=-24,
+        azimuth_to=16,
+        card="Purpose=Visualize faded scarf hand-off + stepping under eaves | Size=OTS Right",
         figs={
-            "hero": {"at": [2.0, 0.0, 1.8], "facing": -50, "look": "girl"},
-            "girl": {"at": spots["a_seat"], "facing": 22, "look": "hero"},
+            "girl": {"walk": {"via": [[3.8, 0.0, 2.4], [3.2, 0.0, 2.2], [4.2, 0.0, 1.4]], "start": 0, "speed": 0.07}, "facing": 36, "look": "hero"},
+            "hero": {"at": [2.2, 0.0, 2.4], "facing": -32, "look": "girl"},
         },
         acts={
-            "hero": [{"kind": "expr", "f": 4, "expr": "determined"}, {"kind": "reach", "f": 16, "target": spots["a_seat"], "len": 26}],
-            "girl": [{"kind": "sit", "f": 0, "len": 110}, {"kind": "reach", "f": 18, "target": [2.0, 0.8, 1.8], "len": 26}],
+            "girl": [{"kind": "present", "f": "@scarf", "len": 22, "target": [2.2, 1.0, 2.4]}, {"kind": "wave", "f": "@eaves", "len": 22}, {"kind": "expr", "f": 6, "expr": "happy"}],
+            "hero": [{"kind": "reach", "f": "@scarf", "target": [3.2, 1.0, 2.2], "len": 22}, {"kind": "expr", "f": "@scarf", "expr": "happy"}],
+        },
+        raw={
+            "held": {"girl": [{"f": 0, "item": "red_wool"}], "hero": [{"f": "@scarf+10", "item": "red_wool"}]},
+            "items": [{"item": "red_wool", "from": [3.2, 1.0, 2.2], "land": [2.2, 1.0, 2.4], "f": "@scarf", "dur": 10}],
+            "glints": [{"actor": "hero", "f": "@scarf+10", "kind": "joy"}],
         },
     )
 
     # ==================== SCENE B: STORMY COBBLESTONE NORTH GATE (05-10) ====================
 
-    # 05: RIVAL BLOCKS GATE — Wipe-in across (3, 2) onto Low Angle menacing Marcus + persistent crowd
+    # 05: MARCUS BLOCKS NORTH GATE — Hero walks up, Marcus strides into gatehouse gap, laughing square behind!
     sb.add_shot(
         "05",
         set_name="scene-b",
         cut=True,
-        wipe_in=True,
-        wipe_az_in=112,
         subject="rival",
         shot="low_angle",
-        azimuth=14,
-        azimuth_to=4,
-        card="Purpose=Power imbalance at Storm Gate via wipe-in | Size=Low Angle | Continuity=Persistent 4-cast (rival/friend/npc1/hero) in Scene B",
+        azimuth=28,
+        azimuth_to=-18,
+        card="Purpose=Hero physically blocked at arched North Gate while square laughs behind Marcus | Size=Low Angle sweep",
         figs={
-            "rival": {"at": spots["b_rival"], "facing": 45, "look": "hero"},
-            "hero": {"at": spots["b_hero"], "facing": -50, "look": "rival"},
-            "friend": {"at": spots["b_friend"], "facing": 52, "look": "hero"},
-            "npc1": {"at": spots["b_npc1"], "facing": 12, "look": "hero"},
+            "rival": {"walk": {"via": [[0.2, 0.0, -0.6], [0.4, 0.0, 1.2]], "start": 0, "speed": 0.08}, "facing": 38, "look": "hero"},
+            "hero": {"walk": {"via": [[-2.2, 0.0, 3.0], [-1.0, 0.0, 2.0]], "start": 4, "speed": 0.09}, "facing": -54, "look": "rival"},
+            "friend": {"at": [2.0, 0.0, -0.2], "facing": 42, "look": "hero"},
+            "npc1": {"at": [-0.8, 0.0, -1.2], "facing": -12, "look": "hero"},
         },
         acts={
-            "rival": [{"kind": "armsCrossed", "f": 6, "len": 56}, {"kind": "expr", "f": 8, "expr": "smug"}],
-            "friend": [{"kind": "expr", "f": 12, "expr": "laugh"}, {"kind": "talk", "f": 14, "len": 40}],
-            "hero": [{"kind": "expr", "f": 16, "expr": "nervous"}],
+            "rival": [{"kind": "armsCrossed", "f": "@blocked", "len": 46}, {"kind": "expr", "f": 8, "expr": "happy"}],
+            "friend": [{"kind": "bounce", "f": "@laughing", "len": 32}, {"kind": "expr", "f": "@laughing", "expr": "excited"}],
+            "npc1": [{"kind": "bounce", "f": "@laughing+4", "len": 28}, {"kind": "expr", "f": "@laughing", "expr": "excited"}],
+            "hero": [{"kind": "expr", "f": 18, "expr": "worried"}],
         },
     )
 
-    # 06: MUD & MOCKERY — Tight OTS Left past Marcus's intimidating shoulder onto Hero
+    # 06: KICKING MUD ACROSS BOOTS — Marcus steps up, sneers, KICKS dirt burst onto Hero's boots!
     sb.add_shot(
         "06",
         set_name="scene-b",
         subject="hero",
         shot="ots_left",
-        azimuth=-14,
-        azimuth_to=-8,
-        elevation=7,
-        card="Purpose=Social pressure trapping Hero behind Rival shoulder | Size=OTS Left | Angle=slight +7 down | Continuity=crowd stays present",
+        azimuth=-26,
+        azimuth_to=12,
+        elevation=10,
+        elevation_to=4,
+        card="Purpose=Literal kick + mud splat across Hero boots on '@kicking' | Size=OTS Left sweep",
         figs={
-            "hero": {"at": spots["b_hero"], "facing": -50, "look": "rival"},
-            "rival": {"at": spots["b_rival"], "facing": 45, "look": "hero"},
-            "friend": {"at": spots["b_friend"], "facing": 52, "look": "hero"},
-            "npc1": {"at": spots["b_npc1"], "facing": 12, "look": "hero"},
+            "rival": {"walk": {"via": [[0.4, 0.0, 1.2], [0.0, 0.0, 1.5]], "start": 0, "speed": 0.06}, "facing": 62, "look": "hero"},
+            "hero": {"at": [-1.0, 0.0, 2.0], "facing": -50, "look": "rival"},
+            "friend": {"at": [2.0, 0.0, -0.2], "facing": 42, "look": "hero"},
+            "npc1": {"at": [-0.8, 0.0, -1.2], "facing": -12, "look": "hero"},
         },
         acts={
-            "rival": [{"kind": "point", "f": 10, "target": spots["b_hero"], "len": 30}, {"kind": "expr", "f": 8, "expr": "slygrin"}],
-            "hero": [{"kind": "headDrop", "f": 18, "len": 24}],
-            "friend": [{"kind": "expr", "f": 10, "expr": "grin"}],
+            "rival": [{"kind": "point", "f": 12, "target": [-1.0, 1.3, 2.0], "len": 24}, {"kind": "kick", "f": "@kicking", "len": 18}, {"kind": "expr", "f": "@sneered", "expr": "angry"}],
+            "hero": [{"kind": "headDrop", "f": "@kicking+6", "len": 24}, {"kind": "expr", "f": "@kicking", "expr": "worried"}],
         },
+        raw={
+            "bursts": [{"f": "@kicking+4", "at": [-0.9, 0.2, 1.9], "colors": ["#5c3a21", "#7a5230", "#3b2314"], "n": 22}],
+        },
+        shake=[["@kicking+4", 0.12], ["@kicking+14", 0.0]],
     )
 
-    # 07: PANIC PARALYSIS — Dutch tilt (-14->-18 deg) closing onto Hero trembling under stare
+    # 07: EVERY EYE LOCKED — Sweeping Dutch crowd pan around cornered Hero stepping back
     sb.add_shot(
         "07",
         set_name="scene-b",
         subject="hero",
         shot="dutch",
-        roll=-14,
-        roll_to=-18,
-        card="Purpose=Psychological suffocation & panic | Size=MCU Dutch | Angle=-14->-18 deg tilt | Emotion=cornered cowardice",
+        azimuth=-28,
+        azimuth_to=22,
+        roll=-12,
+        roll_to=8,
+        card="Purpose=Show closing crowd eyes trapping Hero | Size=Dutch sweeping orbit",
         figs={
-            "hero": {"at": spots["b_hero"], "facing": -40, "look": "cam"},
-            "rival": {"at": spots["b_rival"], "facing": 45, "look": "hero"},
-            "friend": {"at": spots["b_friend"], "facing": 52, "look": "hero"},
-            "npc1": {"at": spots["b_npc1"], "facing": 12, "look": "hero"},
+            "hero": {"walk": {"via": [[-1.0, 0.0, 2.0], [-1.4, 0.0, 2.4]], "start": 4, "speed": 0.06}, "facing": -36, "look": "cam"},
+            "rival": {"at": [0.0, 0.0, 1.5], "facing": 52, "look": "hero"},
+            "friend": {"at": [1.8, 0.0, 0.2], "facing": 45, "look": "hero"},
+            "npc1": {"at": [-0.8, 0.0, -1.0], "facing": -10, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "headShake", "f": 12}, {"kind": "expr", "f": 6, "expr": "fear"}],
-            "rival": [{"kind": "expr", "f": 4, "expr": "smug"}],
+            "hero": [{"kind": "headShake", "f": 14}, {"kind": "expr", "f": "@locked", "expr": "worried"}],
+            "rival": [{"kind": "expr", "f": 6, "expr": "angry"}],
         },
     )
 
-    # 08: THE CRUEL LIE — Extreme Close-Up on Hero's guilty eye + micro-shake when betrayal speaks
+    # 08: MAYA IS NOBODY — Tight face closeup sweep as Hero blurts lie loudly & throws dismissive shrug
     sb.add_shot(
         "08",
         set_name="scene-b",
         subject="face:hero",
-        shot="ecu_eye",
-        azimuth=-12,
-        azimuth_to=4,
-        card="Purpose=Maximize guilt as lie escapes Hero | Size=ECU Eye | Emotion=dread & self-betrayal",
+        shot="face_closeup",
+        azimuth=-20,
+        azimuth_to=18,
+        card="Purpose=Moment of loud verbal betrayal | Size=Face CU 38-deg continuous sweep",
         figs={
-            "hero": {"at": spots["b_hero"], "facing": -32, "look": "cam"},
-            "rival": {"at": spots["b_rival"], "facing": 45, "look": "hero"},
-            "friend": {"at": spots["b_friend"], "facing": 52, "look": "hero"},
-            "npc1": {"at": spots["b_npc1"], "facing": 12, "look": "hero"},
+            "hero": {"at": [-1.4, 0.0, 2.4], "facing": -28, "look": "cam"},
+            "rival": {"at": [0.0, 0.0, 1.5], "facing": 52, "look": "hero"},
+            "friend": {"at": [1.8, 0.0, 0.2], "facing": 45, "look": "hero"},
+            "npc1": {"at": [-0.8, 0.0, -1.0], "facing": -10, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "talk", "f": 4, "len": 48}, {"kind": "expr", "f": 8, "expr": "pained"}],
-            "rival": [{"kind": "expr", "f": 38, "expr": "shock"}],
+            "hero": [{"kind": "talk", "f": 4, "len": 56}, {"kind": "shrug", "f": "@nobody"}, {"kind": "expr", "f": "@nobody", "expr": "angry"}],
+            "rival": [{"kind": "expr", "f": "@rolls", "expr": "shock"}],
         },
-        shake=[[34, 0.16], [52, 0.0]],
+        shake=[["@nobody", 0.14], ["@nobody+14", 0.0]],
     )
 
-    # 09: COLD CURSE TRIGGER — High Angle looking down as crowd recoils & frost flickers on cobbles
-    bfx_b, oln_b = ShotBuilder.floor_crack(-2, 0, 1, 2, f=16, color="#6ee7ff")
+    # 09: SILENCE + MARCUS STEPPED BACK OPEN-MOUTHED — Marcus walks backwards shocked while frost cracks!
+    bfx_b, oln_b = ShotBuilder.floor_crack(-2, 1, 0, 3, f=14, color="#6ee7ff")
     sb.add_shot(
         "09",
         set_name="scene-b",
         subject="two:hero,rival",
-        shot="high_angle",
-        elevation=30,
-        elevation_to=34,
-        card="Purpose=Isolate Hero & reveal eerie frost onset | Size=High Angle 30->34 deg | Composition=cold blue floor cracks beneath feet",
+        shot="two_shot",
+        fov=54,
+        elevation=24,
+        elevation_to=12,
+        azimuth=24,
+        azimuth_to=-20,
+        card="Purpose=Crowd recoil + frost crack curse firing on cobblestones | Size=High-to-mid 2-shot sweep",
         figs={
-            "hero": {"at": spots["b_hero"], "facing": -40, "look": "rival"},
-            "rival": {"at": spots["b_rival"], "facing": 45, "look": "hero"},
-            "friend": {"at": spots["b_friend"], "facing": 52, "look": "hero"},
-            "npc1": {"at": spots["b_npc1"], "facing": 12, "look": "hero"},
+            "hero": {"at": [-1.4, 0.0, 2.4], "facing": -40, "look": "rival"},
+            "rival": {"walk": {"via": [[0.0, 0.0, 1.5], [1.4, 0.0, 2.2]], "start": 34, "speed": 0.08}, "facing": 55, "look": "hero"},
+            "friend": {"at": [2.2, 0.0, 0.2], "facing": 45, "look": "hero"},
+            "npc1": {"at": [-0.8, 0.0, -1.0], "facing": -10, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "expr", "f": 8, "expr": "shock"}, {"kind": "headGrab", "f": 18, "len": 32}],
-            "rival": [{"kind": "doubleTake", "f": 10}, {"kind": "expr", "f": 12, "expr": "shock"}],
-            "friend": [{"kind": "expr", "f": 12, "expr": "fear"}],
-            "npc1": [{"kind": "expr", "f": 14, "expr": "nervous"}],
+            "hero": [{"kind": "headGrab", "f": 24, "len": 32}, {"kind": "expr", "f": 8, "expr": "shock"}],
+            "rival": [{"kind": "doubleTake", "f": 18}, {"kind": "expr", "f": "@stepped", "expr": "shock"}],
+            "friend": [{"kind": "expr", "f": 18, "expr": "worried"}],
+            "npc1": [{"kind": "expr", "f": 18, "expr": "shock"}],
         },
-        raw={"blockfx": bfx_b, "outlines": oln_b},
+        raw={"blockfx": bfx_b, "outlines": oln_b, "tags": ["backstep:rival"]},
     )
 
-    # 10: FRANTIC FLIGHT -> WHIP-WIPE LEFT PAST (-3, 2) INTO FROSTED BAKERY AWNING
+    # 10: FREEZING RING IN CHEST -> SPRINT BACK + WHIP-OUT LEFT (-3, 2)
     sb.add_shot(
         "10",
         set_name="scene-b",
         subject="hero",
         shot="lead_front",
-        azimuth=8,
-        azimuth_to=-8,
-        wipe_out=True,
-        wipe_az_out=-108,
-        card="Purpose=Urgent kinetic sprint & whip-out across left beam (-3,2) | Size=Lead Front tracking sprint",
+        azimuth=20,
+        azimuth_to=-20,
+        fov=44,
+        fov_to=56,
+        card="Purpose=Visualize chest frost pulse & frantic flight sprint down gate street | Size=Lead Front wide sweep",
         figs={
-            "hero": {"walk": {"via": [spots["b_hero"], [-1.6, 0.0, 3.6]], "start": 4, "speed": 0.12}, "facing": 16, "look": "cam"},
-            "rival": {"at": spots["b_rival"], "facing": 45, "look": "hero"},
-            "friend": {"at": spots["b_friend"], "facing": 52, "look": "hero"},
-            "npc1": {"at": spots["b_npc1"], "facing": 12, "look": "hero"},
+            "hero": {"walk": {"via": [[-1.4, 0.0, 2.4], [-2.2, 0.0, 3.8]], "start": 28, "speed": 0.12}, "facing": 18, "look": "cam"},
+            "rival": {"at": [1.4, 0.0, 2.2], "facing": 55, "look": "hero"},
+            "friend": {"at": [2.2, 0.0, 0.2], "facing": 45, "look": "hero"},
+            "npc1": {"at": [-0.8, 0.0, -1.0], "facing": -10, "look": "hero"},
         },
-        acts={"hero": [{"kind": "expr", "f": 4, "expr": "terror"}]},
+        acts={
+            "hero": [{"kind": "patChest", "f": "@freezing", "len": 22}, {"kind": "crouch", "f": "@dropped", "len": 20}, {"kind": "expr", "f": 4, "expr": "shock"}],
+        },
+        raw={
+            "bursts": [{"f": "@freezing", "at": [-1.4, 1.15, 2.4], "colors": ["#6ee7ff", "#bff8ff", "#ffffff"], "n": 24}],
+            "glints": [{"actor": "hero", "f": "@freezing", "kind": "hurt"}],
+        },
         speedlines={"style": "radial", "amt": 0.65},
     )
 
-    # ==================== SCENE C: FROSTED BAKERY OVERLOOK (11-19) ====================
+    # ==================== SCENE C: FROSTED BAKERY OVERLOOK CRYSTAL CLIMAX (11-19) ====================
 
-    # 11: HORROR REVEAL — Wipe-in across (2, 2) -> Low Angle push onto Maya frozen to bench in blue crystal
-    bfx_c1, oln_c1 = ShotBuilder.floor_crack(-1, 0, 2, 2, f=4, color="#5ce1ff")
+    # 11: BLUE CRYSTAL SWALLOWS HER SHOES — Waves pop real translucent glass around Maya's feet!
+    bfx_c1, oln_c1 = ShotBuilder.floor_crack(-1, 0, 1, 2, f=4, color="#5ce1ff")
     sb.add_shot(
         "11",
         set_name="scene-c",
         cut=True,
-        wipe_in=True,
-        wipe_az_in=52,
         subject="girl",
         shot="low_angle",
-        azimuth=24,
-        azimuth_to=12,
-        card="Purpose=Shock discovery of crystal-locked Maya | Size=Low Angle push | Continuity=Scene C isolated overlook with Hero entering front-left",
+        azimuth=16,
+        azimuth_to=-22,
+        card="Purpose=Literally freeze crystal around Maya's shoes on '@shoes' | Size=Low Angle 38-deg sweep",
         figs={
-            "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
-            "hero": {"walk": {"via": [[-2.6, 0.0, 3.0], spots["c_hero"]], "start": 4, "speed": 0.12}, "facing": -55, "look": "girl"},
+            "girl": {"at": spots["c_girl"], "facing": -18, "look": "hero"},
+            "hero": {"walk": {"via": [[-2.6, 0.0, 3.0], [-1.3, 0.0, 1.8]], "start": 4, "speed": 0.12}, "facing": -55, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "expr", "f": 6, "expr": "pained"}],
-            "hero": [{"kind": "expr", "f": 18, "expr": "shock"}],
+            "girl": [{"kind": "lookHands", "f": "@moved", "len": 32}, {"kind": "expr", "f": "@shoes", "expr": "shock"}],
+            "hero": [{"kind": "doubleTake", "f": "@shoes"}, {"kind": "expr", "f": "@shoes", "expr": "shock"}],
         },
-        raw={"blockfx": bfx_c1, "outlines": oln_c1},
+        raw={
+            "blockfx": bfx_c1,
+            "outlines": oln_c1,
+            "waves": [{"cells": GLASS_SHOES_CELLS, "f0": "@shoes", "f1": "@shoes+22", "from": "air", "to": "scene-c-shoes"}],
+            "bursts": [{"f": "@shoes", "at": [0.5, 0.3, 0.6], "colors": ["#6ee7ff", "#ffffff"], "n": 16}],
+        },
     )
 
-    # 12: BRAVE GOODBYE WAVE — Tight reaction close-up on Maya shaking her head sorrowfully
+    # 12: SHAKING HER HEAD, WAVING ME AWAY — Maya rooted in shoe crystal waves Hero back
     sb.add_shot(
         "12",
-        set_name="scene-c",
+        set_name="scene-c-shoes",
         subject="girl",
         shot="reaction_closeup",
-        azimuth=28,
-        azimuth_to=18,
-        card="Purpose=Empathy peak seeing Maya try to protect Hero | Size=CU reaction | Continuity=keep Hero off-axis left",
+        azimuth=12,
+        azimuth_to=-26,
+        card="Purpose=Heroic selflessness: shoe-trapped Maya shaking head & waving away | Size=Reaction CU 38-deg sweep",
         figs={
-            "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
-            "hero": {"at": spots["c_hero"], "facing": -55, "look": "girl"},
+            "girl": {"at": spots["c_girl"], "facing": -18, "look": "hero"},
+            "hero": {"walk": {"via": [[-1.3, 0.0, 1.8], [-1.2, 0.0, 1.8]], "start": 10, "speed": 0.04}, "facing": -55, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "expr", "f": 4, "expr": "sad"}, {"kind": "headShake", "f": 14}, {"kind": "wave", "f": 28, "len": 30}],
-            "hero": [{"kind": "expr", "f": 10, "expr": "terror"}],
+            "girl": [{"kind": "headShake", "f": "@shaking"}, {"kind": "wave", "f": "@wave", "len": 28}, {"kind": "expr", "f": 4, "expr": "sad"}],
+            "hero": [{"kind": "reach", "f": "@wave", "target": spots["c_girl"], "len": 24}, {"kind": "expr", "f": 10, "expr": "worried"}],
         },
     )
 
-    # 13: VERTIGO GUILT REALIZATION — Dolly Zoom push on Hero screaming at the rain
+    # 13: SHOUTED AT THE RAIN — Real 3D falling rain pours as Hero screams skyward in Dolly Zoom
     sb.add_shot(
         "13",
-        set_name="scene-c",
+        set_name="scene-c-shoes",
         subject="hero",
         shot="dolly_zoom",
-        azimuth=26,
-        azimuth_to=16,
-        card="Purpose=Crushing internal collapse | Size=Dolly Zoom fov 58->30 | Emotion=desperation & denial",
+        azimuth=24,
+        azimuth_to=-16,
+        fov=56,
+        fov_to=34,
+        card="Purpose=Match 'shouted at the rain' with real pouring 3D storm | Size=Dolly Zoom 40-deg sweep",
         figs={
-            "hero": {"at": spots["c_hero"], "facing": -55, "look": "cam"},
+            "hero": {"at": [-1.2, 0.0, 1.8], "facing": -42, "look": "lookUp"},
             "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "headGrab", "f": 6, "len": 36}, {"kind": "expr", "f": 4, "expr": "angry"}],
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "expr", "f": 6, "expr": "sad"}],
+            "hero": [{"kind": "armsUp", "f": "@shouted", "len": 28}, {"kind": "headGrab", "f": "@rain+10", "len": 28}, {"kind": "expr", "f": 4, "expr": "angry"}],
+            "girl": [{"kind": "expr", "f": 6, "expr": "sad"}],
         },
-        shake=[[12, 0.14], [32, 0.0]],
+        raw={"storm": {"keys": [[0, 0.72], [45, 0.90]], "rain": 0.78}},
+        shake=[["@shouted", 0.14], ["@shouted+16", 0.0]],
     )
 
-    # 14: CREEPING FROST — High Angle overhead showing cyan frost spiderweb engulfing Maya's platform
+    # 14: FROSTED GLASS CREPT PAST WOOL SLEEVES — Towering translucent ice spires shoot up beside Maya's arms!
     bfx_c2, oln_c2 = ShotBuilder.floor_crack(-2, -1, 2, 3, f=4, color="#38d9ff")
     sb.add_shot(
         "14",
-        set_name="scene-c",
+        set_name="scene-c-shoes",
         subject="girl",
         shot="high_angle",
-        elevation=30,
-        elevation_to=26,
-        card="Purpose=Visual stakes showing crystal cage spreading across overlook | Size=High Angle | Composition=glowing cyan cracks below Girl",
+        elevation=22,
+        elevation_to=12,
+        azimuth=18,
+        azimuth_to=-24,
+        card="Purpose=Frost literally climbs past Maya's wool sleeves via wave blocks + tink glints | Size=High Angle crane sweep",
         figs={
-            "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
-            "hero": {"at": [-0.9, 0.0, 1.3], "facing": -55, "look": "girl"},
+            "girl": {"at": spots["c_girl"], "facing": -18, "look": "hero"},
+            "hero": {"at": [-1.2, 0.0, 1.8], "facing": -55, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "expr", "f": 6, "expr": "cry"}],
-            "hero": [{"kind": "kneel", "f": 24, "len": 80}, {"kind": "expr", "f": 10, "expr": "cry"}],
+            "girl": [{"kind": "expr", "f": 6, "expr": "sad"}],
+            "hero": [{"kind": "kneel", "f": 24, "len": 60}, {"kind": "expr", "f": 10, "expr": "sad"}],
         },
         raw={
             "blockfx": bfx_c2,
             "outlines": oln_c2,
-            "soulFlames": [{"actor": "girl", "color": "#4de1ff", "offset": [0, 0.25, 0.34]}],
+            "waves": [{"cells": GLASS_SLEEVES_CELLS, "f0": "@sleeves", "f1": "@crystal+12", "from": "air", "to": "scene-c-sleeves"}],
+            "glints": [{"actor": "girl", "f": "@crystal", "kind": "tink"}],
+            "bursts": [{"f": "@sleeves", "at": [0.5, 1.2, 0.4], "colors": ["#9ff4ff", "#ffffff"], "n": 18}],
         },
     )
 
-    # ==================== EMOTIONAL CLIMAX UNDER in_this_town_sad.m4a (15-18, ~23s) ====================
-
-    # 15: SAD MUSIC BEGINS — Slow intimate 3/4 glide as Hero kneels beside crystallized Maya
+    # 15: RULE MEASURED CLEANLY — Continuous 3/4 orbit as Hero steps right up beside glass-framed Maya
     sb.add_shot(
         "15",
-        set_name="scene-c",
+        set_name="scene-c-sleeves",
         subject="girl",
         shot="three_quarter",
-        blend=0.35,
-        azimuth=32,
-        azimuth_to=20,
-        elevation=4,
-        card="Purpose=Transition to raw stillness as sad music enters | Size=MS 3/4 | Motion=gentle intimate glide",
+        azimuth=18,
+        azimuth_to=-24,
+        elevation=10,
+        elevation_to=2,
+        card="Purpose=Intimate stake escalation beneath cyan crystal arch | Size=3/4 42-deg continuous orbit",
         figs={
-            "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
-            "hero": {"at": [-0.8, 0.0, 1.2], "facing": -55, "look": "girl"},
+            "girl": {"at": spots["c_girl"], "facing": -18, "look": "hero"},
+            "hero": {"walk": {"via": [[-1.2, 0.0, 1.8], [-1.1, 0.0, 1.8]], "start": 0, "speed": 0.05}, "facing": -55, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "expr", "f": 4, "expr": "sad"}],
-            "hero": [{"kind": "kneel", "f": 0, "len": 115}, {"kind": "expr", "f": 6, "expr": "worried"}],
+            "girl": [{"kind": "expr", "f": 4, "expr": "sad"}],
+            "hero": [{"kind": "talk", "f": "@shook", "len": 32}, {"kind": "expr", "f": 6, "expr": "worried"}],
         },
-        raw={"soulFlames": [{"actor": "girl", "color": "#6ce6ff", "offset": [0, 0.25, 0.34]}]},
+        raw={"soulFlames": [{"actor": "girl", "color": "#6ce6ff", "offset": [0, 0.4, 0.34]}]},
     )
 
-    # 16: MAYA'S WARNING — Over-Hero's-lowered-shoulder close-up on Maya's tearful lips
+    # 16: DO NOT TOUCH FROST — Over-Hero-shoulder onto shivering Maya warning Hero as crystal sparks
     sb.add_shot(
         "16",
-        set_name="scene-c",
+        set_name="scene-c-sleeves",
         subject="girl",
         shot="over_shoulder",
-        azimuth=28,
-        azimuth_to=20,
-        card="Purpose=Intimate tearful warning | Size=CU Over-Shoulder | Continuity=Hero shoulder bottom-left foreground",
+        azimuth=34,
+        azimuth_to=8,
+        card="Purpose=Show fragile ice barrier danger between their hands | Size=OTS continuous arc",
         figs={
             "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
-            "hero": {"at": [-0.8, 0.0, 1.2], "facing": -55, "look": "girl"},
+            "hero": {"at": [-1.1, 0.0, 1.8], "facing": -55, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "talk", "f": 4, "len": 46}, {"kind": "expr", "f": 8, "expr": "cry"}],
-            "hero": [{"kind": "kneel", "f": 0, "len": 115}, {"kind": "expr", "f": 6, "expr": "cry"}],
+            "girl": [{"kind": "talk", "f": 4, "len": 46}, {"kind": "headShake", "f": "@touch"}, {"kind": "expr", "f": 8, "expr": "sad"}],
+            "hero": [{"kind": "expr", "f": 6, "expr": "sad"}],
         },
+        raw={"outlines": [{"from": [0, 0, 1], "to": [1, 1, 2], "color": "#6ee7ff", "f": "@splinter", "width": 0.05}]},
     )
 
-    # 17: LET IT CUT ME THEN — Reverse OTS onto Hero pressing bare palms onto crystal barrier
+    # 17: PRESSING BOTH BARE HANDS ON CRYSTAL — Hero steps right to crystal edge pressing palms onto blue barrier!
     sb.add_shot(
         "17",
-        set_name="scene-c",
+        set_name="scene-c-sleeves",
         subject="hero",
         shot="ots_right",
-        azimuth=-24,
-        azimuth_to=-16,
-        card="Purpose=Selfless sacrifice pressing palms to glass | Size=OTS Right onto Hero | Emotion=love overcoming fear",
+        azimuth=-32,
+        azimuth_to=4,
+        card="Purpose=Hero physically touches freezing crystal on '@pressing' | Size=OTS Right 36-deg sweep",
         figs={
-            "hero": {"at": [-0.8, 0.0, 1.2], "facing": -55, "look": "girl"},
+            "hero": {"walk": {"via": [[-1.1, 0.0, 1.8], [-0.6, 0.0, 1.5]], "start": 0, "speed": 0.06}, "facing": -55, "look": "girl"},
             "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "kneel", "f": 0, "len": 115}, {"kind": "reach", "f": 10, "target": spots["c_girl"], "len": 56}, {"kind": "expr", "f": 6, "expr": "cry"}],
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "expr", "f": 28, "expr": "shock"}],
+            "hero": [{"kind": "press", "f": "@pressing", "target": [0.3, 0.85, 1.4], "len": 46}, {"kind": "expr", "f": 6, "expr": "sad"}],
+            "girl": [{"kind": "expr", "f": 24, "expr": "shock"}],
         },
-        raw={"tethers": [{"fromActor": "hero", "toActor": "girl", "color": "#ffd86b", "yOffset": 0.68}]},
+        raw={
+            "tethers": [{"fromActor": "hero", "toActor": "girl", "color": "#ffd86b", "yOffset": 0.72}],
+            "bursts": [{"f": "@pressing", "at": [0.3, 0.85, 1.4], "colors": ["#6ee7ff", "#ffd86b", "#ffffff"], "n": 18}],
+        },
     )
 
-    # 18: THE TRUE VOW — Dutch recovery (8->0 deg tilt) onto Hero's fierce oath + crack on wall behind Maya
+    # 18: SWORE BEFORE THE WHOLE STREET — Pull wide to show Rival, Friend & Townsfolk gathered witnessing Hero's oath!
     sb.add_shot(
         "18",
-        set_name="scene-c",
-        subject="hero",
-        shot="dutch",
-        azimuth=-8,
-        azimuth_to=4,
-        fov=46,
-        roll=8,
-        roll_to=0,
-        card="Purpose=Horizon levels from tilted dread to moral courage | Size=MCU Dutch-to-level | Continuity=Hero face clear front, Maya + tether right",
+        set_name="scene-c-sleeves",
+        subject="two:hero,girl",
+        shot="two_shot",
+        fov=58,
+        azimuth=-18,
+        azimuth_to=16,
+        elevation=14,
+        elevation_to=8,
+        card="Purpose=Visualize Hero swearing BEFORE THE WHOLE STREET — townsfolk gathered around | Size=Wide 2-shot sweep",
         figs={
-            "hero": {"at": [-0.8, 0.0, 1.2], "facing": -22, "look": "cam"},
-            "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
+            "hero": {"at": [-1.0, 0.0, 1.4], "facing": 24, "look": "cam"},
+            "girl": {"at": spots["c_girl"], "facing": 18, "look": "hero"},
+            "rival": {"at": [3.0, 0.0, 1.6], "facing": -45, "look": "hero"},
+            "friend": {"at": [-2.8, 0.0, 1.6], "facing": 45, "look": "hero"},
+            "npc1": {"at": [2.4, 0.0, 0.2], "facing": -25, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "talk", "f": 4, "len": 50}, {"kind": "expr", "f": 6, "expr": "angry"}],
-            "girl": [{"kind": "sit", "f": 0, "len": 115}, {"kind": "expr", "f": 30, "expr": "happy"}],
+            "hero": [{"kind": "armsUp", "f": "@swore", "len": 30}, {"kind": "talk", "f": "@street", "len": 34}, {"kind": "expr", "f": 4, "expr": "angry"}],
+            "girl": [{"kind": "expr", "f": "@street", "expr": "happy"}],
+            "rival": [{"kind": "doubleTake", "f": "@street"}],
         },
         raw={
-            "cracks": [{"face": "+z", "from": spots["c_wall"], "len": 2, "at": [8, 38], "color": "#8be9ff"}],
-            "tethers": [{"fromActor": "hero", "toActor": "girl", "color": "#ffe27a", "yOffset": 0.42}],
+            "cracks": [{"face": "+z", "from": spots["c_wall"], "len": 2, "at": [8, 38], "color": "#ffd86b"}],
+            "tethers": [{"fromActor": "hero", "toActor": "girl", "color": "#ffe27a", "yOffset": 0.75}],
         },
-        shake=[[22, 0.18], [44, 0.0]],
+        shake=[["@swore", 0.16], ["@swore+12", 0.0]],
     )
 
-    # ==================== WARM RESOLUTION & SEAMLESS LOOP BACK TO FRAME 0 (19-20) ====================
-
-    # 19: CRYSTAL SHATTER REBIRTH -> WHIP-WIPE OUT RIGHT PAST (2, 2) INTO WARM COURTYARD LOOP
+    # 19: WARM CRACKS SHATTER BLUE GLASS -> GOLDEN MIST -> CATCHES SLEEVES
     sb.add_shot(
         "19",
-        set_name="scene-c",
+        set_name="scene-c-sleeves",
         subject="girl",
         shot="low_angle",
-        azimuth=24,
-        azimuth_to=14,
-        wipe_out=True,
-        wipe_az_out=102,
-        card="Purpose=Golden liberation burst lifting Maya out of glass | Size=Low Angle triumphant | Continuity=whip-out across Scene C pillar",
+        azimuth=28,
+        azimuth_to=-18,
+        card="Purpose=Shining liberation: crystal prison explodes into gold dust & Maya steps out grabbing Hero | Size=Low Angle 46-deg sweep",
         figs={
-            "girl": {"at": spots["c_girl"], "facing": 36, "look": "hero"},
-            "hero": {"at": [-0.8, 0.0, 1.2], "facing": -45, "look": "girl"},
+            "girl": {"walk": {"via": [spots["c_girl"], [0.1, 0.0, 1.2]], "start": 24, "speed": 0.08}, "facing": -16, "look": "hero"},
+            "hero": {"at": [-0.9, 0.0, 1.4], "facing": -45, "look": "girl"},
+            "rival": {"at": [3.0, 0.0, 1.6], "facing": -45, "look": "girl"},
+            "friend": {"at": [-2.8, 0.0, 1.6], "facing": 45, "look": "girl"},
+            "npc1": {"at": [2.4, 0.0, 0.2], "facing": -25, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "expr", "f": 4, "expr": "excited"}, {"kind": "reach", "f": 14, "target": [-0.8, 0.9, 1.2], "len": 40}],
-            "hero": [{"kind": "expr", "f": 8, "expr": "happy"}, {"kind": "reach", "f": 14, "target": spots["c_girl"], "len": 40}],
+            "girl": [{"kind": "reach", "f": "@caught", "target": [-0.9, 1.0, 1.4], "len": 34}, {"kind": "expr", "f": 6, "expr": "excited"}],
+            "hero": [{"kind": "reach", "f": "@caught", "target": [0.1, 1.0, 1.2], "len": 34}, {"kind": "expr", "f": 10, "expr": "happy"}],
+            "rival": [{"kind": "nod", "f": "@caught", "n": 2}],
         },
         raw={
-            "bursts": [{"f": 10, "at": [0.4, 1.0, 0.6], "colors": ["#ffd86b", "#8be9ff", "#ffffff"], "n": 18}],
-            "glints": [{"actor": "girl", "f": 14, "mode": "joy", "at": [0.0, 1.5, 0.0], "color": "#fff5c8"}],
+            "cracks": [{"face": "+z", "from": spots["c_wall"], "len": 3, "at": [4, 24], "color": "#ffd86b"}],
+            "waves": [{"cells": GLASS_SHOES_CELLS + GLASS_SLEEVES_CELLS, "f0": "@warm", "f1": "@bursting+8", "from": "scene-c-sleeves", "to": "air"}],
+            "bursts": [{"f": "@bursting", "at": [0.4, 1.0, 0.6], "colors": ["#ffd86b", "#ffaa2b", "#ffffff"], "n": 24}],
+            "glints": [{"actor": "girl", "f": "@caught", "kind": "joy"}],
         },
     )
 
-    # 20: SEAMLESS LOOP CLOSER BACK IN SCENE A — Hero & Maya together warm & happy under lanterns!
+    # 20: WALKING HOME SIDE BY SIDE WATCHED BY TOWN — Both walk down lantern courtyard while town watches warmly!
     sb.add_shot(
         "20",
         set_name="scene-a",
         cut=True,
-        wipe_in=True,
-        wipe_az_in=48,
         subject="two:hero,girl",
-        shot="three_quarter",
-        azimuth=8,
-        azimuth_to=2,
-        card="Purpose=Warm resolution showing Hero & Maya standing side-by-side under lanterns | Size=Medium 3/4 | Continuity=matches Frame-0 warmth",
+        shot="lead_front",
+        fov=54,
+        azimuth=-22,
+        azimuth_to=18,
+        card="Purpose=True visual resolution matching narration: Hero & Maya literally walk side-by-side under lanterns watched by town",
         figs={
-            "girl": {"at": spots["a_seat"], "facing": 18, "look": "cam"},
-            "hero": {"at": [3.2, 0.0, 1.0], "facing": -18, "look": "cam"},
+            "girl": {"walk": {"via": [[3.8, 0.0, 1.0], [2.2, 0.0, 2.8]], "start": 0, "speed": 0.07}, "facing": 8, "look": "cam"},
+            "hero": {"walk": {"via": [[2.8, 0.0, 1.0], [1.2, 0.0, 2.8]], "start": 0, "speed": 0.07}, "facing": -12, "look": "cam"},
+            "rival": {"at": [-2.4, 0.0, 1.2], "facing": -45, "look": "hero"},
+            "friend": {"at": [-3.6, 0.0, 1.8], "facing": -40, "look": "hero"},
+            "npc1": {"at": [-1.2, 0.0, 1.6], "facing": -35, "look": "girl"},
         },
         acts={
-            "girl": [{"kind": "expr", "f": 6, "expr": "happy"}, {"kind": "nod", "f": 28, "n": 2}],
-            "hero": [{"kind": "expr", "f": 8, "expr": "happy"}, {"kind": "nod", "f": 32, "n": 1}],
+            "girl": [{"kind": "wave", "f": "@walking", "len": 28}, {"kind": "expr", "f": 4, "expr": "happy"}],
+            "hero": [{"kind": "nod", "f": "@side", "n": 2}, {"kind": "expr", "f": 4, "expr": "happy"}],
+            "npc1": [{"kind": "nod", "f": "@side", "n": 2}, {"kind": "expr", "f": 6, "expr": "happy"}],
         },
         raw=a_door_raw,
     )

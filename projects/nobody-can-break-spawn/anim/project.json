@@ -1,0 +1,34 @@
+{
+  "slug": "nobody-can-break-spawn",
+  "topic": "server-lore",
+  "stage": "public/mc-preview/nobody-can-break-spawn",
+  "voice": "audio/vo.wav",
+  "comp": "NobodyCanBreakSpawn",
+  "comp60": "NobodyCanBreakSpawn-60",
+  "sections": {
+    "1": [
+      "01",
+      "25"
+    ]
+  },
+  "skins": {
+    "lead": "wide/server_hero",
+    "colead": "wide/server_owner"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 8,
+    "shader": "server-shaders",
+    "cameraStyle": "server-lore",
+    "captions": {
+      "style": "smp-pixel",
+      "y": 0.575,
+      "size": 0.88,
+      "letterCase": "upper",
+      "accentColor": "#ffd84d",
+      "motion": "on-beat"
+    }
+  }
+}

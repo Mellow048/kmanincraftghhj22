@@ -282,6 +282,10 @@ def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set
         if not isinstance(dr, dict) or not _is_v3(dr.get("at")) or dr.get("hinge") not in WALL_FACES:
             fail(f"shot {sid}: doors[{idx}] requires 'at' V3 and 'hinge' in {sorted(WALL_FACES)}")
 
+    for idx, tx in enumerate(raw.get("texts") or []):
+        if not isinstance(tx, dict) or not _is_v3(tx.get("at")) or tx.get("face") not in WALL_FACES or not str(tx.get("text") or "").strip():
+            fail(f"shot {sid}: texts[{idx}] requires 'at' V3, non-empty 'text', and 'face' in {sorted(WALL_FACES)}")
+
     for idx, it in enumerate(raw.get("items") or []):
         if not isinstance(it, dict) or (not it.get("item") and not it.get("mob")) or not _is_v3(it.get("land")):
             fail(f"shot {sid}: items[{idx}] requires 'item' and 'land' V3")

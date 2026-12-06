@@ -1,0 +1,333 @@
+{
+  "music": {
+    "track": "assets/music/up_happy.m4a",
+    "gain": -14,
+    "trackFrom": 2.5,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
+      },
+      {
+        "from": "07",
+        "mood": "sad",
+        "track": "assets/music/up_sad.m4a",
+        "gain": 0.5
+      },
+      {
+        "from": "20",
+        "mood": "none"
+      },
+      {
+        "from": "21",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0.8
+      }
+    ]
+  },
+  "beds": [
+    {
+      "bed": "village",
+      "from": "01",
+      "to": "12",
+      "gain": -26
+    },
+    {
+      "bed": "room",
+      "from": "13",
+      "to": "16",
+      "gain": -27
+    },
+    {
+      "bed": "village",
+      "from": "17",
+      "to": "25",
+      "gain": -26
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "01",
+      "word": "anything.",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "02",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "02",
+      "word": "spawn",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "03",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "03",
+      "word": "protected.",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "04",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "04",
+      "word": "spawn.",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "05",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "05",
+      "word": "beacon",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "06",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "06",
+      "word": "they",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "07",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "07",
+      "word": "burned",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "08",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "08",
+      "word": "whole",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "09",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "09",
+      "word": "joke.",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "10",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "10",
+      "word": "Nobody",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "11",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "11",
+      "word": "tiny",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "12",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "12",
+      "word": "went",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "13",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "13",
+      "word": "folder.",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "14",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "14",
+      "word": "before",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "15",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "15",
+      "word": "built",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "16",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "16",
+      "word": "never",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "17",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "17",
+      "word": "nobody",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "18",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "18",
+      "word": "made.",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "19",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "19",
+      "word": "said",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "20",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "20",
+      "word": "mark",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "21",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "21",
+      "word": "this.",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "22",
+      "sfx": "plink",
+      "trim": 1
+    },
+    {
+      "cue": "22",
+      "word": "placed",
+      "sfx": "blip",
+      "trim": 1
+    },
+    {
+      "cue": "23",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "23",
+      "word": "beam.",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "24",
+      "sfx": "whoosh",
+      "trim": 1
+    },
+    {
+      "cue": "24",
+      "word": "built",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "word": "someone's",
+      "sfx": "swish",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "sfx": "ding",
+      "trim": 2
+    }
+  ]
+}

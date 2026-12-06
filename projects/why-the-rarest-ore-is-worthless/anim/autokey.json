@@ -1,0 +1,3193 @@
+{
+ "continuous": true,
+ "maxCuts": 7,
+ "shader": "explainer-clean",
+ "cameraStyle": "explainer",
+ "captions": {
+  "style": "clean-sans",
+  "y": 0.59,
+  "size": 1.0,
+  "letterCase": "keep",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "felint": {
+   "mob": "player",
+   "skin": "wide/felint",
+   "h": 1.8
+  },
+  "sterling": {
+   "mob": "player",
+   "skin": "wide/sterling",
+   "h": 1.8
+  },
+  "zv": {
+   "mob": "zombie_villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  },
+  "trader": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:felint,sterling",
+    "headroom": 0.26,
+    "azimuth": -12,
+    "azimuthTo": 10,
+    "elevation": 10,
+    "elevationTo": 6,
+    "fov": 58
+   },
+   "figs": {
+    "felint": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        1.2
+       ],
+       [
+        -1.2,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -12,
+     "look": "cam"
+    },
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        1.2
+       ],
+       [
+        1.2,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 2,
+      "speed": 0.08
+     },
+     "facing": 14,
+     "look": "cam"
+    },
+    "trader": {
+     "at": [
+      -4.4,
+      0.0,
+      1.6
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -3.2,
+      0.0,
+      2.4
+     ],
+     "facing": -18,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "present",
+      "f": "@value",
+      "len": 24,
+      "target": [
+       -0.2,
+       1.3,
+       3.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "sterling": [
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "sterling": [
+      {
+       "f": 0,
+       "item": "diamond"
+      }
+     ]
+    },
+    "texts": [
+     {
+      "at": [
+       0.0,
+       3.0,
+       -5.0
+      ],
+      "face": "+z",
+      "text": "VALUE?",
+      "color": "#ffd84d",
+      "lights": [
+       {
+        "word": 0,
+        "f": "@value"
+       }
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     },
+     {
+      "id": "sterling"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "mine",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": -155,
+    "azimuthTo": -140
+   },
+   "figs": {
+    "felint": {
+     "walk": {
+      "via": [
+       [
+        -1.2,
+        0.0,
+        -2.0
+       ],
+       [
+        -0.4,
+        0.0,
+        -2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -135,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "mine",
+      "f": "@rarest",
+      "len": 28,
+      "target": [
+       0.0,
+       1.5,
+       -3.6
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@rarest",
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "diamond_pickaxe"
+      }
+     ]
+    },
+    "outlines": [
+     {
+      "from": [
+       -1,
+       1,
+       -4
+      ],
+      "to": [
+       1,
+       3,
+       -4
+      ],
+      "color": "#2ce66b",
+      "f": 6,
+      "width": 0.05
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@rarest",
+      "at": [
+       0.0,
+       1.6,
+       -3.4
+      ],
+      "colors": [
+       "#2ce66b",
+       "#9effb8",
+       "#ffffff"
+      ],
+      "n": 14
+     }
+    ],
+    "glints": [
+     {
+      "actor": "felint",
+      "f": "@rarest",
+      "kind": "joy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ]
+   }
+  },
+  "03": {
+   "set": "hall",
+   "cam": {
+    "shot": "ots_right",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": -10
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      1.0,
+      0.0,
+      1.4
+     ],
+     "facing": 24,
+     "look": "felint"
+    },
+    "felint": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ],
+     "facing": -32,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -5.2,
+      0.0,
+      1.8
+     ],
+     "facing": -25,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -4.4,
+      0.0,
+      3.0
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sterling": [
+     {
+      "kind": "shrug",
+      "f": "@bread"
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "doubleTake",
+      "f": "@bread"
+     },
+     {
+      "kind": "expr",
+      "f": "@bread",
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sterling": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "felint": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       0.9,
+       1.2,
+       1.4
+      ],
+      "land": [
+       0.2,
+       0.3,
+       -2.5
+      ],
+      "f": "@bread",
+      "dur": 14
+     }
+    ],
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     }
+    ]
+   }
+  },
+  "04": {
+   "set": "mine",
+   "cam": {
+    "shot": "dutch",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": 18,
+    "roll": -6,
+    "rollTo": 4
+   },
+   "figs": {
+    "felint": {
+     "walk": {
+      "via": [
+       [
+        -0.6,
+        0.0,
+        -1.8
+       ],
+       [
+        0.2,
+        0.0,
+        -1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": 12,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "shrug",
+      "f": "@how"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@how+10",
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": "@how",
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "outlines": [
+     {
+      "from": [
+       3,
+       1,
+       -4
+      ],
+      "to": [
+       5,
+       3,
+       -3
+      ],
+      "color": "#4df0ff",
+      "f": 6,
+      "width": 0.05
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ]
+   }
+  },
+  "05": {
+   "set": "mine",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": 124,
+    "azimuthTo": 158,
+    "elevation": 26,
+    "elevationTo": 18,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "walk": {
+      "via": [
+       [
+        0.8,
+        0.0,
+        -1.4
+       ],
+       [
+        0.2,
+        0.0,
+        -2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 143,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "mine",
+      "f": "@mined",
+      "len": 32,
+      "target": [
+       0.0,
+       1.5,
+       -3.6
+      ]
+     },
+     {
+      "kind": "wipeBrow",
+      "f": "@emerald"
+     },
+     {
+      "kind": "expr",
+      "f": "@emerald",
+      "expr": "happy"
+     }
+    ]
+   },
+   "shake": [
+    [
+     "@emerald",
+     0.14
+    ],
+    [
+     "@emerald+10",
+     0.0
+    ]
+   ],
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "diamond_pickaxe"
+      },
+      {
+       "f": "@emerald",
+       "item": "emerald"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": "@emerald",
+      "at": [
+       0.0,
+       1.5,
+       -3.4
+      ],
+      "colors": [
+       "#2ce66b",
+       "#ffffff"
+      ],
+      "n": 14
+     }
+    ],
+    "tags": [
+     "exit:felint@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "06": {
+   "set": "mine",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": -22,
+    "azimuthTo": 14,
+    "elevation": 18,
+    "elevationTo": 10,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.0,
+      0.0,
+      -1.6
+     ],
+     "facing": -10,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "armsUp",
+      "f": "@trophy",
+      "len": 32
+     },
+     {
+      "kind": "bounce",
+      "f": "@rich",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "glints": [
+     {
+      "actor": "felint",
+      "f": "@rich",
+      "kind": "joy"
+     }
+    ],
+    "speedlines": {
+     "dir": "up",
+     "keys": [
+      [
+       0,
+       0.0
+      ],
+      [
+       10,
+       0.55
+      ],
+      [
+       48,
+       0.55
+      ],
+      [
+       68,
+       0.0
+      ]
+     ]
+    },
+    "tags": [
+     "exit:felint@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "07": {
+   "set": "hall",
+   "cam": {
+    "shot": "lead_front",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": -8
+   },
+   "figs": {
+    "felint": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        0.6
+       ],
+       [
+        -1.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.11
+     },
+     "facing": -12,
+     "look": "sterling"
+    },
+    "sterling": {
+     "at": [
+      1.4,
+      0.0,
+      1.8
+     ],
+     "facing": 28,
+     "look": "felint"
+    },
+    "trader": {
+     "at": [
+      -5.2,
+      0.0,
+      1.8
+     ],
+     "facing": -25,
+     "look": "felint"
+    },
+    "zv": {
+     "at": [
+      -4.4,
+      0.0,
+      3.0
+     ],
+     "facing": -20,
+     "look": "felint"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "present",
+      "f": "@hall",
+      "len": 20,
+      "target": [
+       1.4,
+       1.3,
+       1.8
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ]
+   }
+  },
+  "08": {
+   "set": "hall",
+   "cam": {
+    "shot": "ots_left",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": 12,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      1.2,
+      0.0,
+      1.6
+     ],
+     "facing": 48,
+     "look": "felint"
+    },
+    "felint": {
+     "at": [
+      -1.2,
+      0.0,
+      2.4
+     ],
+     "facing": -45,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -5.2,
+      0.0,
+      1.8
+     ],
+     "facing": -25,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -4.4,
+      0.0,
+      3.0
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "armsCrossed",
+      "f": 6,
+      "len": 40
+     },
+     {
+      "kind": "headShake",
+      "f": "@smiled"
+     },
+     {
+      "kind": "expr",
+      "f": "@smiled",
+      "expr": "happy"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@smiled",
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:sterling@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "09": {
+   "set": "hall",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": 92,
+    "azimuthTo": 124,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        1.2,
+        0.0,
+        1.6
+       ],
+       [
+        -2.0,
+        0.0,
+        0.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 110,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      0.2,
+      0.0,
+      2.2
+     ],
+     "facing": 24,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -5.2,
+      0.0,
+      1.8
+     ],
+     "facing": -25,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -4.4,
+      0.0,
+      3.0
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "press",
+      "f": "@printer",
+      "target": [
+       -3.0,
+       1.0,
+       -0.5
+      ],
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": "@printer",
+      "expr": "excited"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "doubleTake",
+      "f": "@printer"
+     }
+    ]
+   },
+   "shake": [
+    [
+     "@printer",
+     0.16
+    ],
+    [
+     "@printer+10",
+     0.0
+    ]
+   ],
+   "raw": {
+    "outlines": [
+     {
+      "from": [
+       -5,
+       0,
+       -3
+      ],
+      "to": [
+       -3,
+       3,
+       -1
+      ],
+      "color": "#2ce66b",
+      "f": "@printer",
+      "width": 0.06
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@printer",
+      "at": [
+       -3.0,
+       1.2,
+       -0.5
+      ],
+      "colors": [
+       "#2ce66b",
+       "#ff3b30",
+       "#ffd84d"
+      ],
+      "n": 16
+     }
+    ],
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:sterling@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "10": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:trader,sterling",
+    "headroom": 0.28,
+    "azimuth": -10,
+    "azimuthTo": 10,
+    "fov": 56,
+    "blend": 0.22
+   },
+   "figs": {
+    "trader": {
+     "at": [
+      -4.4,
+      0.0,
+      1.8
+     ],
+     "facing": -16,
+     "look": "sterling"
+    },
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        0.6
+       ],
+       [
+        -2.6,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 28,
+     "look": "trader"
+    },
+    "felint": {
+     "at": [
+      0.4,
+      0.0,
+      1.6
+     ],
+     "facing": 30,
+     "look": "trader"
+    },
+    "zv": {
+     "at": [
+      -5.8,
+      0.0,
+      0.4
+     ],
+     "facing": -15,
+     "look": "trader"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "present",
+      "f": "@sticks",
+      "len": 16,
+      "target": [
+       -4.4,
+       1.2,
+       1.8
+      ]
+     },
+     {
+      "kind": "present",
+      "f": "@paper",
+      "len": 16,
+      "target": [
+       -4.4,
+       1.2,
+       1.8
+      ]
+     }
+    ],
+    "trader": [
+     {
+      "kind": "nod",
+      "f": "@wheat",
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": "@wheat",
+      "expr": "happy"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sterling": [
+      {
+       "f": 0,
+       "item": "stick"
+      },
+      {
+       "f": "@wheat",
+       "item": "wheat"
+      },
+      {
+       "f": "@paper",
+       "item": "paper"
+      }
+     ],
+     "trader": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       -4.4,
+       1.2,
+       1.8
+      ],
+      "land": [
+       -3.4,
+       0.25,
+       1.9
+      ],
+      "f": "@sticks",
+      "dur": 12
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -4.4,
+       1.2,
+       1.8
+      ],
+      "land": [
+       -3.2,
+       0.25,
+       2.2
+      ],
+      "f": "@wheat",
+      "dur": 12
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -4.4,
+       1.2,
+       1.8
+      ],
+      "land": [
+       -3.0,
+       0.25,
+       1.6
+      ],
+      "f": "@paper",
+      "dur": 12
+     }
+    ],
+    "tags": [
+     "exit:trader@0-18",
+     "exit:sterling@0-18",
+     "exit:felint@0-18",
+     "exit:zv@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "trader",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "11": {
+   "set": "hall",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "zv",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": -8,
+    "blend": 0.22
+   },
+   "figs": {
+    "zv": {
+     "at": [
+      -4.2,
+      0.0,
+      2.8
+     ],
+     "facing": -12,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      -2.8,
+      0.0,
+      1.8
+     ],
+     "facing": 42,
+     "look": "zv"
+    },
+    "trader": {
+     "at": [
+      -5.2,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "zv"
+    },
+    "felint": {
+     "at": [
+      0.4,
+      0.0,
+      2.2
+     ],
+     "facing": 30,
+     "look": "zv"
+    }
+   },
+   "acts": {
+    "zv": [
+     {
+      "kind": "doubleTake",
+      "f": "@cure"
+     },
+     {
+      "kind": "nod",
+      "f": "@nothing",
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": "@cure",
+      "expr": "happy"
+     }
+    ],
+    "sterling": [
+     {
+      "kind": "thumbsUp",
+      "f": "@nothing",
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sterling": [
+      {
+       "f": 0,
+       "item": "golden_apple"
+      }
+     ],
+     "zv": [
+      {
+       "f": "@nothing",
+       "item": "emerald"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": "@cure",
+      "at": [
+       -4.2,
+       1.2,
+       2.8
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ff4da6",
+       "#2ce66b"
+      ],
+      "n": 18
+     }
+    ],
+    "glints": [
+     {
+      "actor": "zv",
+      "f": "@cure",
+      "kind": "realise"
+     }
+    ],
+    "tags": [
+     "exit:sterling@0-end",
+     "exit:trader@0-end",
+     "exit:felint@0-end",
+     "exit:zv@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "zv",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "12": {
+   "set": "hall",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": -12,
+    "elevation": 28,
+    "elevationTo": 20,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        -2.8,
+        0.0,
+        1.8
+       ],
+       [
+        -1.0,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -18,
+     "look": "cam"
+    },
+    "zv": {
+     "at": [
+      -4.2,
+      0.0,
+      2.4
+     ],
+     "facing": -25,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -5.2,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "felint": {
+     "at": [
+      0.8,
+      0.0,
+      2.4
+     ],
+     "facing": 35,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "armsUp",
+      "f": "@stack",
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "headGrab",
+      "f": "@stack",
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": "@stack",
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       -3.6,
+       1.3,
+       1.8
+      ],
+      "land": [
+       -1.4,
+       0.3,
+       1.4
+      ],
+      "f": 4,
+      "dur": 12
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -3.6,
+       1.3,
+       1.8
+      ],
+      "land": [
+       -0.8,
+       0.3,
+       1.6
+      ],
+      "f": 14,
+      "dur": 12
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -3.6,
+       1.3,
+       1.8
+      ],
+      "land": [
+       -1.2,
+       0.3,
+       0.8
+      ],
+      "f": "@stack",
+      "dur": 12
+     },
+     {
+      "item": "emerald",
+      "from": [
+       -3.6,
+       1.3,
+       1.8
+      ],
+      "land": [
+       -0.6,
+       0.3,
+       1.0
+      ],
+      "f": "@stack+6",
+      "dur": 12
+     }
+    ],
+    "tags": [
+     "exit:zv@0-end",
+     "exit:trader@0-end",
+     "exit:felint@0-end",
+     "exit:sterling@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "13": {
+   "set": "hall",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": -88,
+    "azimuthTo": -62,
+    "elevation": 14,
+    "elevationTo": 8,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        -2.6
+       ],
+       [
+        3.0,
+        0.0,
+        -2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -74,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      0.4,
+      0.0,
+      0.2
+     ],
+     "facing": -30,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -4.8,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -3.8,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "point",
+      "f": "@chest",
+      "target": [
+       7.0,
+       1.5,
+       -3.5
+      ],
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "outlines": [
+     {
+      "from": [
+       5,
+       0,
+       -5
+      ],
+      "to": [
+       10,
+       4,
+       -2
+      ],
+      "color": "#2ce66b",
+      "f": 6,
+      "width": 0.05
+     }
+    ],
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:sterling@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "14": {
+   "set": "hall",
+   "cam": {
+    "shot": "dolly_zoom",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": -12,
+    "fov": 50,
+    "fovTo": 62,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      0.2,
+      0.0,
+      0.4
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      2.2,
+      0.0,
+      0.4
+     ],
+     "facing": 24,
+     "look": "felint"
+    },
+    "trader": {
+     "at": [
+      -4.8,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "felint"
+    },
+    "zv": {
+     "at": [
+      -3.8,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "lookHands",
+      "f": 4,
+      "len": 30
+     },
+     {
+      "kind": "headDrop",
+      "f": "@change"
+     },
+     {
+      "kind": "expr",
+      "f": "@change",
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "tags": [
+     "exit:sterling@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:felint@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "15": {
+   "set": "hall",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "azimuthTo": -14,
+    "elevation": 10,
+    "elevationTo": 6,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        1.4,
+        0.0,
+        0.2
+       ],
+       [
+        1.2,
+        0.0,
+        1.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": 12,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.2,
+      0.0,
+      2.0
+     ],
+     "facing": -12,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "armsUp",
+      "f": "@doubled",
+      "len": 32
+     },
+     {
+      "kind": "talk",
+      "f": "@doubled",
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "panicJump",
+      "f": "@tripled"
+     },
+     {
+      "kind": "expr",
+      "f": "@doubled",
+      "expr": "shock"
+     }
+    ]
+   },
+   "shake": [
+    [
+     "@tripled",
+     0.14
+    ],
+    [
+     "@tripled+10",
+     0.0
+    ]
+   ],
+   "raw": {
+    "texts": [
+     {
+      "at": [
+       0.0,
+       3.0,
+       -5.0
+      ],
+      "face": "+z",
+      "text": "PRICES UP",
+      "color": "#ff5555",
+      "lights": [
+       {
+        "word": 0,
+        "f": "@doubled"
+       },
+       {
+        "word": 1,
+        "f": "@tripled"
+       }
+      ]
+     }
+    ],
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       -2.0,
+       2.6,
+       -2.0
+      ],
+      "land": [
+       -0.8,
+       0.25,
+       0.6
+      ],
+      "f": 6,
+      "dur": 16
+     },
+     {
+      "item": "emerald",
+      "from": [
+       0.0,
+       2.6,
+       -2.0
+      ],
+      "land": [
+       0.4,
+       0.25,
+       0.8
+      ],
+      "f": "@doubled",
+      "dur": 16
+     },
+     {
+      "item": "emerald",
+      "from": [
+       2.0,
+       2.6,
+       -2.0
+      ],
+      "land": [
+       1.8,
+       0.25,
+       1.0
+      ],
+      "f": "@tripled",
+      "dur": 16
+     }
+    ],
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:sterling@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "16": {
+   "set": "hall",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": 12,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "walk": {
+      "via": [
+       [
+        -0.6,
+        0.0,
+        0.2
+       ],
+       [
+        -0.2,
+        0.0,
+        1.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 8,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      2.2,
+      0.0,
+      0.8
+     ],
+     "facing": 24,
+     "look": "felint"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "felint"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "shrug",
+      "f": "@five"
+     },
+     {
+      "kind": "expr",
+      "f": "@two",
+      "expr": "shock"
+     }
+    ],
+    "sterling": [
+     {
+      "kind": "nod",
+      "f": "@five",
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "bread"
+      }
+     ]
+    },
+    "texts": [
+     {
+      "at": [
+       0.0,
+       2.9,
+       -5.0
+      ],
+      "face": "+z",
+      "text": "1  2  5",
+      "color": "#ffd84d",
+      "lights": [
+       {
+        "word": 0,
+        "f": "@one"
+       },
+       {
+        "word": 1,
+        "f": "@two"
+       },
+       {
+        "word": 2,
+        "f": "@five"
+       }
+      ]
+     }
+    ],
+    "tags": [
+     "exit:sterling@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:felint@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "17": {
+   "set": "hall",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -0.2,
+      0.0,
+      1.2
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      2.0,
+      0.0,
+      0.6
+     ],
+     "facing": 22,
+     "look": "felint"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "felint"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "headShake",
+      "f": 6
+     },
+     {
+      "kind": "giveUp",
+      "f": "@less",
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "signs": [
+     {
+      "at": [
+       -2.2,
+       0.0,
+       -2.6
+      ],
+      "facing": 15,
+      "text": "BREAD\n5 EMERALDS",
+      "w": 1.8,
+      "h": 0.9,
+      "post": 1.1,
+      "appear": 2,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:sterling@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:felint@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "18": {
+   "set": "hall",
+   "cam": {
+    "shot": "ots_right",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": -10,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        -1.2
+       ],
+       [
+        0.8,
+        0.0,
+        0.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 18,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.8,
+      0.0,
+      1.4
+     ],
+     "facing": -24,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "idea",
+      "f": "@secret"
+     },
+     {
+      "kind": "talk",
+      "f": "@secret",
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "excited"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "nod",
+      "f": "@secret+12"
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "sterling",
+      "f": "@secret",
+      "kind": "realise"
+     }
+    ],
+    "texts": [
+     {
+      "at": [
+       0.0,
+       3.0,
+       -5.0
+      ],
+      "face": "+z",
+      "text": "VALUE RULE",
+      "color": "#4df0ff",
+      "lights": [
+       {
+        "word": 0,
+        "f": "@secret"
+       },
+       {
+        "word": 1,
+        "f": "@secret+10"
+       }
+      ]
+     }
+    ],
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:sterling@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "19": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:sterling,felint",
+    "headroom": 0.28,
+    "azimuth": -16,
+    "azimuthTo": 14,
+    "fov": 54,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "at": [
+      1.0,
+      0.0,
+      0.6
+     ],
+     "facing": 12,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      0.8
+     ],
+     "facing": -12,
+     "look": "cam"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "cam"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "armsUp",
+      "f": "@exists",
+      "len": 22
+     },
+     {
+      "kind": "talk",
+      "f": "@want",
+      "len": 24
+     }
+    ],
+    "felint": [
+     {
+      "kind": "idea",
+      "f": "@want"
+     },
+     {
+      "kind": "nod",
+      "f": "@want+6",
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": "@want",
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "texts": [
+     {
+      "at": [
+       0.0,
+       3.0,
+       -5.0
+      ],
+      "face": "+z",
+      "text": "SUPPLY X DEMAND",
+      "color": "#ffd84d",
+      "lights": [
+       {
+        "word": 0,
+        "f": "@exists"
+       },
+       {
+        "word": 2,
+        "f": "@want"
+       }
+      ]
+     }
+    ],
+    "tags": [
+     "exit:sterling@0-18",
+     "exit:felint@0-18",
+     "exit:trader@0-18",
+     "exit:zv@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "20": {
+   "set": "mine",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": -128,
+    "azimuthTo": -108,
+    "elevation": 14,
+    "elevationTo": 8
+   },
+   "figs": {
+    "felint": {
+     "walk": {
+      "via": [
+       [
+        1.4,
+        0.0,
+        -1.8
+       ],
+       [
+        3.2,
+        0.0,
+        -2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": -103,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "felint": [
+     {
+      "kind": "mine",
+      "f": "@diamond",
+      "len": 26,
+      "target": [
+       3.5,
+       1.5,
+       -3.6
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@diamond",
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "diamond_pickaxe"
+      }
+     ]
+    },
+    "outlines": [
+     {
+      "from": [
+       3,
+       1,
+       -4
+      ],
+      "to": [
+       5,
+       3,
+       -4
+      ],
+      "color": "#4df0ff",
+      "f": 4,
+      "width": 0.05
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@diamond",
+      "at": [
+       3.5,
+       1.6,
+       -3.4
+      ],
+      "colors": [
+       "#4df0ff",
+       "#ffffff"
+      ],
+      "n": 14
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint"
+     }
+    ]
+   }
+  },
+  "21": {
+   "set": "mine",
+   "cam": {
+    "shot": "ecu_eye",
+    "subject": "face:felint",
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": 14,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      3.2,
+      0.0,
+      -1.6
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "present",
+      "f": "@dear",
+      "len": 26,
+      "target": [
+       3.2,
+       1.3,
+       0.2
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@dear+10",
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "diamond"
+      }
+     ]
+    },
+    "glints": [
+     {
+      "actor": "felint",
+      "f": "@dear",
+      "kind": "joy"
+     }
+    ],
+    "tags": [
+     "exit:felint@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "22": {
+   "set": "hall",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": -32,
+    "azimuthTo": -56,
+    "elevation": 28,
+    "elevationTo": 20
+   },
+   "figs": {
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        0.2
+       ],
+       [
+        4.0,
+        0.0,
+        0.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -45,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.2,
+      0.0,
+      2.0
+     ],
+     "facing": -28,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sterling": [
+     {
+      "kind": "point",
+      "f": "@free",
+      "target": [
+       6.5,
+       0.0,
+       0.5
+      ],
+      "len": 28
+     },
+     {
+      "kind": "shrug",
+      "f": "@sell"
+     },
+     {
+      "kind": "expr",
+      "f": "@free",
+      "expr": "happy"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "nod",
+      "f": "@sell"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       4.2,
+       0.0,
+       -2.0
+      ],
+      "facing": -12,
+      "text": "WATER\n= FREE",
+      "w": 1.6,
+      "h": 0.9,
+      "post": 1.1,
+      "appear": 6,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       5,
+       -1,
+       -1
+      ],
+      "to": [
+       9,
+       0,
+       3
+      ],
+      "color": "#4df0ff",
+      "f": 4,
+      "width": 0.05
+     }
+    ],
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling"
+     }
+    ]
+   }
+  },
+  "23": {
+   "set": "hall",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "sterling",
+    "headroom": 0.19,
+    "azimuth": 44,
+    "azimuthTo": 62,
+    "elevation": 14,
+    "elevationTo": 8,
+    "blend": 0.22
+   },
+   "figs": {
+    "sterling": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        0.8
+       ],
+       [
+        1.4,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": 58,
+     "look": "cam"
+    },
+    "felint": {
+     "at": [
+      -1.2,
+      0.0,
+      2.0
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "sterling"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "sterling"
+    }
+   },
+   "acts": {
+    "sterling": [
+     {
+      "kind": "armsUp",
+      "f": "@fortune",
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "felint": [
+     {
+      "kind": "expr",
+      "f": "@fortune",
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sterling": [
+      {
+       "f": 0,
+       "item": "diamond"
+      }
+     ],
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ]
+    },
+    "glints": [
+     {
+      "actor": "sterling",
+      "f": "@fortune",
+      "kind": "joy"
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@fortune",
+      "at": [
+       1.4,
+       1.9,
+       1.4
+      ],
+      "colors": [
+       "#4df0ff",
+       "#ffd84d",
+       "#ffffff"
+      ],
+      "n": 14
+     }
+    ],
+    "tags": [
+     "exit:felint@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:sterling@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "24": {
+   "set": "hall",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "felint",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": -10,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.0,
+      0.0,
+      2.0
+     ],
+     "facing": -10,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      1.4,
+      0.0,
+      1.6
+     ],
+     "facing": 20,
+     "look": "felint"
+    },
+    "trader": {
+     "at": [
+      -4.6,
+      0.0,
+      1.4
+     ],
+     "facing": -20,
+     "look": "felint"
+    },
+    "zv": {
+     "at": [
+      -3.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20,
+     "look": "felint"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "sigh",
+      "f": 10
+     },
+     {
+      "kind": "shrug",
+      "f": "@mined"
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     }
+    ],
+    "sterling": [
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "sterling": [
+      {
+       "f": 0,
+       "item": "diamond"
+      }
+     ]
+    },
+    "tags": [
+     "exit:sterling@0-end",
+     "exit:trader@0-end",
+     "exit:zv@0-end",
+     "exit:felint@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "25": {
+   "set": "hall",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:felint,sterling",
+    "headroom": 0.28,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "fov": 54,
+    "blend": 0.22
+   },
+   "figs": {
+    "felint": {
+     "at": [
+      -1.1,
+      0.0,
+      2.0
+     ],
+     "facing": -10,
+     "look": "cam"
+    },
+    "sterling": {
+     "at": [
+      1.2,
+      0.0,
+      1.8
+     ],
+     "facing": 12,
+     "look": "cam"
+    },
+    "trader": {
+     "at": [
+      -5.2,
+      0.0,
+      1.8
+     ],
+     "facing": -25,
+     "look": "cam"
+    },
+    "zv": {
+     "at": [
+      -4.4,
+      0.0,
+      3.0
+     ],
+     "facing": -20,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "felint": [
+     {
+      "kind": "present",
+      "f": 2,
+      "len": 22,
+      "target": [
+       -0.2,
+       1.3,
+       3.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "excited"
+     }
+    ],
+    "sterling": [
+     {
+      "kind": "present",
+      "f": 4,
+      "len": 22,
+      "target": [
+       0.2,
+       1.3,
+       3.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "felint": [
+      {
+       "f": 0,
+       "item": "emerald"
+      }
+     ],
+     "sterling": [
+      {
+       "f": 0,
+       "item": "diamond"
+      }
+     ]
+    },
+    "tags": [
+     "exit:felint@0-18",
+     "exit:sterling@0-18",
+     "exit:trader@0-18",
+     "exit:zv@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "felint",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "sterling",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}

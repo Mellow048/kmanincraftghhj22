@@ -1,0 +1,117 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "nobody-can-break-spawn",
+  "mix": "projects/nobody-can-break-spawn/audio/mix.mp3",
+  "seconds": 69.9667,
+  "built_from": {
+    "timing.json": "2a54908d1bb6e477262c4dadc626ea7d74bc8b80",
+    "sound.json": "5249fb906a40007733cef38666d3630dd437200a",
+    "narration.mp3": "94f514feaa0b8d56836e7a40cad54499aca3fbcd"
+  },
+  "mix_sha1": "e1e9ccbb2cc0bcd3fbcdf609c2e06b7e68bb3bd6",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "07",
+      "mood": "sad",
+      "at": 18.67,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "20",
+      "mood": "none",
+      "at": 53.07
+    },
+    {
+      "from": "21",
+      "mood": "hope",
+      "at": 56.07,
+      "track": "assets/music/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "assets/music/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 3,
+  "measured": {
+    "musicUnderVoiceDb": 13.9,
+    "secondsWithoutMusic": 4.0,
+    "bedsUnderVoiceDb": 26.1,
+    "sfx": 51,
+    "sfxPerMinute": 43.7,
+    "sfxKinds": 9,
+    "longestGapSeconds": 3.0,
+    "longestGapAt": 9.2,
+    "sfxBuried": 2,
+    "voiceOverRestMedianDb": 13.4,
+    "voiceOverRestWorstDb": 4.9,
+    "voiceOverRestWorst": [
+      {
+        "db": 4.9,
+        "t": 67.4,
+        "cue": "24",
+        "sounding": [
+          "chime",
+          "ding"
+        ]
+      },
+      {
+        "db": 5.1,
+        "t": 3.8,
+        "cue": "02",
+        "sounding": []
+      },
+      {
+        "db": 6.6,
+        "t": 41.0,
+        "cue": "15",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 7.2,
+        "t": 23.3,
+        "cue": "08",
+        "sounding": [
+          "sparkle",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 7.2,
+        "t": 62.4,
+        "cue": "23",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 7.4,
+        "t": 59.0,
+        "cue": "22",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.5
+  },
+  "failures": []
+}

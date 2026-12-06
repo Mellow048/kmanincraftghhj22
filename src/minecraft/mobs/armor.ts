@@ -152,6 +152,9 @@ const buildPiece = (parts: Map<string, THREE.Group>, tier: ArmorTier, piece: Arm
     const t = armorTex(tier, outer, dye, tex, exact);
     const bend = (grp.userData.bend as Bend | undefined)?.at;
     const geo = piece === "boots" ? scaleBoot(geometryOf(cubes, 64, 32, bend), bootK) : geometryOf(cubes, 64, 32, bend);
+    if (piece === "helmet" && pn === "head" && (parts.has("nose") || parts.has("hat_rim"))) {
+      geo.translate(0, -2, 0);
+    }
     const mat = t ? new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.1, side: THREE.DoubleSide })
       : new THREE.MeshLambertMaterial({ color: tier === "leather" ? dye : FLAT[tier] });
     // armor is drawn a hair in front of the skin's outer layer (vanilla inflates more than the jacket's 0.25 px)
