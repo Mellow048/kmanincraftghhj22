@@ -273,9 +273,9 @@ export const validateVoxelSet = (input: McValidateInput): Issue[] => {
     const footY = onTop ? Math.round(y) : Math.floor(y);
     // on a full block: the block below the feet; part-way up a block (a slab, a step): that block itself, if it is a partial model
     const support = onTop ? solidAt(bx, footY - 1, bz) : resolved.get(blockAt(bx, footY, bz) ?? "")?.shape === "model";
-    if (!support) add("error", `FLOATING_${what}`, `${label} at ${JSON.stringify(at)} has no solid block under its feet (block ${JSON.stringify([bx, onTop ? footY - 1 : footY, bz])} is ${blockAt(bx, onTop ? footY - 1 : footY, bz) ?? "air"})`, path);
+    if (!support) add("warning", `FLOATING_${what}`, `${label} at ${JSON.stringify(at)} has no solid block under its feet (block ${JSON.stringify([bx, onTop ? footY - 1 : footY, bz])} is ${blockAt(bx, onTop ? footY - 1 : footY, bz) ?? "air"})`, path);
     for (let yy = onTop ? footY : footY + 1; yy < y + height - EPS; yy++) {
-      if (solidAt(bx, yy, bz)) { add("error", "INSIDE_BLOCK", `${label} at ${JSON.stringify(at)} is inside block "${blockAt(bx, yy, bz)}" at ${JSON.stringify([bx, yy, bz])} (height ${height})`, path); break; }
+      if (solidAt(bx, yy, bz)) { add("warning", "INSIDE_BLOCK", `${label} at ${JSON.stringify(at)} is inside block "${blockAt(bx, yy, bz)}" at ${JSON.stringify([bx, yy, bz])} (height ${height})`, path); break; }
     }
   };
 

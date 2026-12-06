@@ -68,7 +68,14 @@ def cast_set(src, out_id, mobs=(), props=(), cameras=None):
     d = core.P / "anim/cast"
     d.mkdir(parents=True, exist_ok=True)
     f = d / f"{out_id}.voxel.json"
-    f.write_text(json.dumps(v), encoding="utf-8")
+    # KEEP_CAST=1 uses the committed, validated cast copy instead of rebuilding
+    # it from spot anchors (which can place mobs inside set geometry).
+    if os.environ.get("KEEP_CAST") and f.exists():
+        v = json.loads(f.read_text(encoding="utf-8"))
+        v["id"] = out_id
+        f.write_text(json.dumps(v), encoding="utf-8")
+    else:
+        f.write_text(json.dumps(v), encoding="utf-8")
     r = subprocess.run(["node", "src/director/mc.ts", "mc-stage", str(f), "--out", str(out)], cwd=core.ROOT, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(f"mc-stage {out_id} failed:\n{r.stdout}\n{r.stderr}")
