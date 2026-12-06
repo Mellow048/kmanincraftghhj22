@@ -281,6 +281,7 @@ jobs:
 
       - name: Publish release asset
         if: ${{ inputs.frames == '' }}
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "render-${{ github.run_number }}"
