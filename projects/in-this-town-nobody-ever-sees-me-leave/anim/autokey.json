@@ -81,14 +81,14 @@
       "set": "town-gate",
       "cam": {
         "shot": "wide",
-        "subject": "",
-        "move": "crane",
-        "azimuth": -26,
-        "azimuthTo": -6,
-        "elevation": 13,
+        "subject": "kid",
+        "move": "pull_back",
+        "azimuth": -22,
+        "azimuthTo": -8,
+        "elevation": 8,
         "elevationTo": 5,
         "fov": 54,
-        "fovTo": 44,
+        "fovTo": 46,
         "blend": 0.5
       },
       "figs": {
@@ -626,15 +626,15 @@
     "09": {
       "set": "town-gate",
       "cam": {
-        "shot": "macro_wide",
-        "subject": "",
-        "move": "rise",
-        "azimuth": -30,
-        "azimuthTo": -12,
-        "elevation": 16,
-        "elevationTo": 8,
+        "shot": "wide",
+        "subject": "kid",
+        "move": "pull_back",
+        "azimuth": -26,
+        "azimuthTo": -10,
+        "elevation": 7,
+        "elevationTo": 5,
         "fov": 56,
-        "fovTo": 46,
+        "fovTo": 48,
         "blend": 0.6
       },
       "figs": {
@@ -1327,7 +1327,7 @@
             "at": [
               0.0,
               0.2,
-              8.0
+              5.0
             ],
             "f": [
               0,

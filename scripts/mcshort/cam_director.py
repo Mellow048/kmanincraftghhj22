@@ -385,7 +385,7 @@ def _inside_set(pos, top, cells: set, spec: dict):
     p = list(pos)
     for _ in range(24):
         if x0 <= p[0] <= x1 and z0 <= p[2] <= z1:
-            return p
+            break
         p = [p[i] + (top[i] - p[i]) * 0.12 for i in range(3)]
     return p
 
@@ -472,6 +472,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     # (a blended subject's fit distance is already in min_d; no extra pull-back - that ran to 190 m)
     pos = _clear_solid(pos, S["top"], cells)
     pos = _inside_set(pos, S["top"], cells, s)
+    spec_crane = s.get("move") in ("crane", "rise") or float(s.get("el1", el)) > 14.0
     return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]))
 
 

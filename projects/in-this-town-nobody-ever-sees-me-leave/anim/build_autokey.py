@@ -78,8 +78,8 @@ def shot(sid, *, sets, cam, figs, acts=None, see=None, raw=None):
 # ---------------------------------------------------------------- beat 1: the gate at sunset, nobody comes back
 shot("01", sets="town-gate",
      # the fact first: a queue of leavers walking OUT through the gate, seen from inside the town, low, wide
-     cam={"shot": "wide", "subject": "", "move": "crane", "azimuth": -26, "azimuthTo": -6,
-          "elevation": 13, "elevationTo": 5, "fov": 54, "fovTo": 44, "blend": 0.5},
+     cam={"shot": "wide", "subject": "kid", "move": "pull_back", "azimuth": -22, "azimuthTo": -8,
+          "elevation": 8, "elevationTo": 5, "fov": 54, "fovTo": 46, "blend": 0.5},
      figs={"kid": {"at": [-0.9, 0.0, 8.0], "facing": 180, "look": "cam"},
            "leaver-a": {"walk": {"via": [[1.2, 0.0, 4.0], [0.6, 0.0, -6.0]], "start": "@town", "speed": 0.20},
                         "facing": 0},
@@ -148,8 +148,8 @@ shot("08", sets="town-gate",
 
 # ---------------------------------------------------------------- beat 3: the tour is only things
 shot("09", sets="town-gate",
-     cam={"shot": "macro_wide", "subject": "", "move": "rise", "azimuth": -30, "azimuthTo": -12,
-          "elevation": 16, "elevationTo": 8, "fov": 56, "fovTo": 46, "blend": 0.6},
+     cam={"shot": "wide", "subject": "kid", "move": "pull_back", "azimuth": -26, "azimuthTo": -10,
+          "elevation": 7, "elevationTo": 5, "fov": 56, "fovTo": 48, "blend": 0.6},
      figs={"kid": {"at": [0.0, 0.0, 9.0], "facing": 180, "look": "cam"},
            "smith": {"at": [8.4, 0.0, 4.2], "facing": 180},
            "baker": {"at": [-6.8, 0.0, 4.6], "facing": 180}},
@@ -234,7 +234,7 @@ shot("19", sets="night-yard",
           "elevation": 6, "elevationTo": 4, "fov": 50, "fovTo": 44, "blend": 0.5},
      figs={"kid": {"at": [0.4, 0.0, 2.2], "facing": 180}},
      acts={"kid": [{"kind": "lookUp", "f": "@empty", "len": 24}]},
-     see=[{"name": "road", "at": [0.0, 0.2, 8.0], "f": [0, "end"]}])
+     see=[{"name": "road", "at": [0.0, 0.2, 5.0], "f": [0, "end"]}])
 
 shot("20", sets="night-yard",
      cam={"shot": "closeup", "subject": "kid", "move": "push", "azimuth": 30, "azimuthTo": 12,
