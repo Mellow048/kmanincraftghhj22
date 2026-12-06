@@ -159,10 +159,15 @@ jobs:
           # public/mc-preview/<slug>/<set>/world.json - three levels, not two
           echo "worlds staged: $(find public/mc-preview -name world.json | wc -l)"
           git add -f public/mc-preview/*/*/world.json public/mc-preview/*/*/backdrop.json 2>/dev/null || true
-          git diff --cached --quiet || git commit -q -m "staging: the worlds this failed run staged ($COMPOSITION)
+          if git diff --cached --quiet; then
+            echo "::warning title=staged worlds::nothing staged (the build failed before mc-stage wrote a world)"
+          else
+            git commit -q -m "staging: the worlds this failed run staged ($COMPOSITION)
 
           Committed by the failing-render reporter so the staging gate can be re-run locally."
-          git push origin HEAD:${{ github.ref_name }} || echo "::warning title=staged worlds::push failed; rerun the gate in CI"
+            # say why if it cannot land: a silent 'true' here cost a whole CI round
+            git push origin HEAD:${{ github.ref_name }} || echo "::warning title=staged worlds::push failed (protected branch or token); rerun the gate in CI"
+          fi
 
       - name: Split into chunks
         id: plan
