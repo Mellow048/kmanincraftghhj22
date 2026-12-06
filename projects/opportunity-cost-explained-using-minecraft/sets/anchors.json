@@ -1,0 +1,114 @@
+{
+  "defaultSet": "fork-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "fork-day",
+    "02": "fork-day",
+    "03": "fork-day",
+    "04": "fork-day",
+    "05": "fork-day",
+    "06": "fork-day",
+    "07": "fork-day",
+    "08": "fork-day",
+    "09": "fork-day",
+    "10": "fork-day",
+    "11": "fork-day",
+    "12": "fork-day",
+    "13": "fork-day",
+    "14": "fork-day",
+    "15": "fork-day",
+    "16": "fork-day",
+    "17": "fork-day",
+    "18": "fork-day",
+    "19": "fork-day",
+    "20": "fork-day",
+    "21": "fork-day",
+    "22": "fork-day",
+    "23": "fork-day",
+    "24": "fork-day",
+    "25": "fork-day",
+    "26": "fork-day",
+    "27": "fork-day",
+    "28": "fork-day",
+    "29": "fork-day",
+    "30": "fork-day",
+    "31": "fork-day",
+    "32": "fork-day",
+    "33": "fork-day",
+    "34": "fork-day",
+    "35": "fork-day",
+    "36": "fork-day"
+  },
+  "spots": {
+    "felint_start": [
+      -1.6,
+      0.0,
+      3.4
+    ],
+    "sterling_start": [
+      1.7,
+      0.0,
+      2.9
+    ],
+    "fork_mid": [
+      0.0,
+      0.0,
+      2.6
+    ],
+    "sign_at": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "cave_spot": [
+      -10.7,
+      0.0,
+      -1.2
+    ],
+    "cave_mouth": [
+      -11.0,
+      0.0,
+      0.4
+    ],
+    "farm_spot": [
+      10.5,
+      0.0,
+      -0.8
+    ],
+    "farm_sign": [
+      12.0,
+      0.0,
+      0.6
+    ],
+    "sam_gate": [
+      7.5,
+      0.0,
+      3.6
+    ],
+    "gate_left": [
+      7,
+      0,
+      2
+    ],
+    "gate_right": [
+      8,
+      0,
+      2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

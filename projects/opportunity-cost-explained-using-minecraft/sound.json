@@ -1,0 +1,36 @@
+{
+  "film": "opportunity-cost-explained-using-minecraft",
+  "music": {
+    "track": "assets/music/explainer_bgm_loop.wav",
+    "gain": -12,
+    "sections": [
+      { "from": "01", "mood": "explain", "gain": 0 },
+      { "from": "15", "mood": "curious", "gain": -2 },
+      { "from": "29", "mood": "explain", "gain": 0 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "18", "bed": "village", "gain": -27 },
+    { "from": "19", "to": "36", "bed": "room", "gain": -28 }
+  ],
+  "sfx": [
+    { "cue": "01", "sfx": "pop" },
+    { "cue": "06", "word": "cave", "sfx": "whoosh" },
+    { "cue": "07", "word": "farm", "sfx": "gust" },
+    { "cue": "09", "sfx": "step_grass", "repeat": 4, "every": 0.22 },
+    { "cue": "10", "word": "mined", "sfx": "dig", "repeat": 3, "every": 0.32 },
+    { "cue": "10", "word": "diamonds", "sfx": "clank", "repeat": 3, "every": 0.3 },
+    { "cue": "12", "sfx": "step_grass", "repeat": 5, "every": 0.2 },
+    { "cue": "13", "sfx": "step_grass", "repeat": 4, "every": 0.22 },
+    { "cue": "14", "word": "harvested", "sfx": "clippers", "repeat": 4, "every": 0.3 },
+    { "cue": "17", "word": "emeralds", "sfx": "coin", "repeat": 2, "every": 0.24 },
+    { "cue": "18", "word": "shut", "sfx": "creak" },
+    { "cue": "18", "word": "sunset", "sfx": "thud" },
+    { "cue": "24", "sfx": "sting" },
+    { "cue": "26", "sfx": "sting" },
+    { "cue": "29", "word": "cost", "sfx": "riser" },
+    { "cue": "31", "word": "cost", "sfx": "ding" },
+    { "cue": "35", "sfx": "whoosh_low" },
+    { "cue": "36", "word": "that's", "sfx": "ding" }
+  ]
+}

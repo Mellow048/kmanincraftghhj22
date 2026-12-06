@@ -1,0 +1,2762 @@
+{
+ "continuous": true,
+ "maxCuts": 7,
+ "shader": "explainer-clean",
+ "cameraStyle": "explainer",
+ "captions": {
+  "style": "clean-sans",
+  "y": 0.59,
+  "size": 1.0,
+  "letterCase": "keep",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/felint",
+   "h": 1.8
+  },
+  "colead": {
+   "mob": "player",
+   "skin": "wide/sterling",
+   "h": 1.8
+  },
+  "builder": {
+   "mob": "player",
+   "skin": "wide/explainer_builder",
+   "h": 1.8
+  },
+  "sam": {
+   "mob": "player",
+   "skin": "wide/explainer_sam",
+   "h": 1.8
+  },
+  "vil": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "librarian"
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": 16
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 8,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -12,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     },
+     {
+      "kind": "badge",
+      "f": 10,
+      "len": 42,
+      "badge": "?"
+     }
+    ],
+    "colead": [
+     {
+      "kind": "armsCrossed",
+      "f": 12,
+      "len": 34
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "facing": 0,
+      "text": "1 HOUR\n'TIL NIGHT",
+      "w": 2.1,
+      "h": 0.95,
+      "post": 2.2,
+      "planks": "block/oak_planks",
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:colead@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,colead",
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": -6,
+    "fov": 54,
+    "fovTo": 50,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 2,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -6,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 34
+     }
+    ],
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "03": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 8,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 6,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "lean",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "04": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": -22,
+    "azimuthTo": -14,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -25,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "armsCrossed",
+      "f": 2,
+      "len": 44
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:hero,colead",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": 6,
+    "elevation": 34,
+    "elevationTo": 28,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 150,
+     "look": [
+      -11.0,
+      1.2,
+      -4.0
+     ]
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -119,
+     "look": [
+      10.5,
+      0.6,
+      -2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": 8,
+      "target": [
+       -11.0,
+       1.2,
+       -4.0
+      ],
+      "len": 24
+     }
+    ],
+    "colead": [
+     {
+      "kind": "point",
+      "f": 18,
+      "target": [
+       10.5,
+       0.6,
+       -2.0
+      ],
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "06": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "lead_front",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 58,
+    "azimuthTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.2
+     ],
+     "facing": 125,
+     "look": [
+      -12.0,
+      1.4,
+      -4.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": 10,
+      "target": [
+       -12.0,
+       1.4,
+       -4.0
+      ],
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "07": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": -52,
+    "azimuthTo": -40,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -118,
+     "look": [
+      11.0,
+      0.6,
+      -2.0
+     ]
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     },
+     {
+      "kind": "point",
+      "f": 10,
+      "target": [
+       11.0,
+       0.6,
+       -2.0
+      ],
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "08": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 2,
+    "azimuthTo": -2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 2,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     },
+     {
+      "kind": "palms",
+      "f": 8,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "09": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": -46,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "walk": {
+      "via": [
+       [
+        1.7,
+        0.0,
+        2.9
+       ],
+       [
+        -1.5,
+        0.0,
+        1.2
+       ],
+       [
+        -6.0,
+        0.0,
+        0.2
+       ],
+       [
+        -10.3,
+        0.0,
+        0.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.18
+     },
+     "facing": -125,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      3.5
+     ],
+     "facing": -30,
+     "look": "colead"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": 20
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "10": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 20,
+    "elevation": 6,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      -10.7,
+      0.0,
+      -1.2
+     ],
+     "facing": 170,
+     "look": [
+      -11.0,
+      1.4,
+      -5.0
+     ]
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "mine",
+      "f": 6,
+      "len": 66
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "diamond",
+      "from": [
+       -10.0,
+       2.3,
+       -3.4
+      ],
+      "land": [
+       -10.5,
+       0.35,
+       -1.9
+      ],
+      "f": 18,
+      "dur": 14
+     },
+     {
+      "item": "diamond",
+      "from": [
+       -11.2,
+       2.6,
+       -3.4
+      ],
+      "land": [
+       -11.3,
+       0.35,
+       -1.3
+      ],
+      "f": 42,
+      "dur": 14
+     },
+     {
+      "item": "diamond",
+      "from": [
+       -10.6,
+       2.0,
+       -3.4
+      ],
+      "land": [
+       -9.8,
+       0.35,
+       -2.2
+      ],
+      "f": 64,
+      "dur": 14
+     }
+    ],
+    "blockfx": [
+     {
+      "from": [
+       -13,
+       1,
+       -4
+      ],
+      "to": [
+       -8,
+       3,
+       -4
+      ],
+      "taps": [
+       12,
+       34,
+       56
+      ],
+      "glassy": 12,
+      "stagger": 0
+     }
+    ],
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "11": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": -8,
+    "azimuthTo": -2,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      -10.7,
+      0.0,
+      -0.8
+     ],
+     "facing": 165,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "12": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "lead_front",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": -10,
+    "azimuthTo": 14,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "walk": {
+      "via": [
+       [
+        -10.7,
+        0.0,
+        -0.8
+       ],
+       [
+        -6.0,
+        0.0,
+        0.6
+       ],
+       [
+        -1.5,
+        0.0,
+        2.2
+       ],
+       [
+        0.6,
+        0.0,
+        3.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.17
+     },
+     "facing": 30,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     },
+     {
+      "kind": "shuffle",
+      "f": 26,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "13": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 30,
+    "azimuthTo": 54,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        3.4
+       ],
+       [
+        3.0,
+        0.0,
+        2.0
+       ],
+       [
+        7.0,
+        0.0,
+        0.8
+       ],
+       [
+        10.3,
+        0.0,
+        -0.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.18
+     },
+     "facing": 60,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      0.6,
+      0.0,
+      3.1
+     ],
+     "facing": -140,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 26,
+      "expr": "excited"
+     }
+    ],
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 40,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "14": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "elevation": 36,
+    "elevationTo": 30,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      10.5,
+      0.0,
+      -0.8
+     ],
+     "facing": -25,
+     "look": [
+      10.5,
+      0.2,
+      -3.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "mine",
+      "f": 8,
+      "len": 62
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "bread",
+      "from": [
+       10.0,
+       1.6,
+       -2.0
+      ],
+      "land": [
+       10.6,
+       0.3,
+       -1.6
+      ],
+      "f": 22,
+      "dur": 14
+     },
+     {
+      "item": "bread",
+      "from": [
+       11.0,
+       1.9,
+       -3.0
+      ],
+      "land": [
+       10.0,
+       0.3,
+       -2.6
+      ],
+      "f": 46,
+      "dur": 14
+     },
+     {
+      "item": "wheat",
+      "from": [
+       10.6,
+       1.7,
+       -2.6
+      ],
+      "land": [
+       11.3,
+       0.3,
+       -2.2
+      ],
+      "f": 62,
+      "dur": 14
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "15": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 6,
+    "azimuthTo": 2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      10.3,
+      0.0,
+      -0.4
+     ],
+     "facing": 15,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "kind": "lookHands",
+      "f": 12,
+      "len": 36
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "16": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -32,
+    "azimuthTo": -22,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        10.3,
+        0.0,
+        -0.4
+       ],
+       [
+        6.0,
+        0.0,
+        1.2
+       ],
+       [
+        1.6,
+        0.0,
+        3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.2
+     },
+     "facing": 95,
+     "look": "colead"
+    },
+    "colead": {
+     "at": [
+      0.3,
+      0.0,
+      3.3
+     ],
+     "facing": -25,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "worried"
+     }
+    ],
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 26,
+      "at": [
+       0.35,
+       1.05,
+       3.2
+      ],
+      "colors": [
+       "#8be9ff",
+       "#ffffff",
+       "#a8fbff"
+      ],
+      "n": 14
+     }
+    ],
+    "tags": [
+     "exit:colead@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "17": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      0.6,
+      0.0,
+      2.65
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": -20,
+    "fov": 52,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      -0.4,
+      0.0,
+      3.4
+     ],
+     "facing": -126,
+     "look": "sam"
+    },
+    "sam": {
+     "at": [
+      1.6,
+      0.0,
+      1.9
+     ],
+     "facing": 145,
+     "look": "colead"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "reach",
+      "f": 10,
+      "target": [
+       1.5,
+       1.0,
+       1.9
+      ],
+      "len": 34
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ],
+    "sam": [
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "worried"
+     },
+     {
+      "kind": "shrug",
+      "f": 28,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       -0.2,
+       1.6,
+       3.2
+      ],
+      "land": [
+       1.2,
+       0.95,
+       2.2
+      ],
+      "f": 16,
+      "dur": 14
+     }
+    ],
+    "bursts": [
+     {
+      "f": 26,
+      "at": [
+       1.3,
+       1.0,
+       2.3
+      ],
+      "colors": [
+       "#2ee66b",
+       "#ffffff"
+      ],
+      "n": 10
+     }
+    ],
+    "tags": [
+     "exit:colead@0-18",
+     "exit:sam@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "18": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "sam",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "elevation": 30,
+    "blend": 0.22
+   },
+   "figs": {
+    "sam": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        1.9
+       ],
+       [
+        4.5,
+        0.0,
+        2.2
+       ],
+       [
+        6.8,
+        0.0,
+        3.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.17
+     },
+     "facing": 75,
+     "look": [
+      7.5,
+      0.8,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "sam": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "doors": [
+     {
+      "at": [
+       7,
+       0,
+       2
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        0,
+        1
+       ],
+       [
+        34,
+        0
+       ]
+      ]
+     },
+     {
+      "at": [
+       8,
+       0,
+       2
+      ],
+      "hinge": "+x",
+      "opens": "+z",
+      "open": [
+       [
+        0,
+        1
+       ],
+       [
+        34,
+        0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:sam@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "19": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "sam",
+    "headroom": 0.19,
+    "azimuth": -4,
+    "azimuthTo": -10,
+    "blend": 0.22
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      7.5,
+      0.0,
+      3.7
+     ],
+     "facing": 5,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "sam": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     },
+     {
+      "kind": "shrug",
+      "f": 8,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:sam@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "20": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,colead",
+    "headroom": 0.28,
+    "azimuth": 6,
+    "azimuthTo": -6,
+    "fov": 50,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 2,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -6,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "neutral"
+     }
+    ],
+    "colead": [
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "21": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 30,
+    "azimuthTo": 24,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 10,
+     "look": "colead"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -20,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "22": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:hero,colead",
+    "headroom": 0.19,
+    "azimuth": -8,
+    "elevation": 26,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 10,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -10,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 12,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ],
+    "colead": [
+     {
+      "kind": "headDrop",
+      "f": 18,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "23": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "dutch",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -14,
+    "roll": -10,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.3,
+      0.0,
+      3.4
+     ],
+     "facing": 8,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "kind": "headGrab",
+      "f": 16,
+      "len": 34
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "24": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.3,
+      0.0,
+      3.4
+     ],
+     "facing": 6,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "25": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "dutch",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": 8,
+    "roll": 10,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      1.6,
+      0.0,
+      2.9
+     ],
+     "facing": -8,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 12,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "26": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": -6,
+    "azimuthTo": -12,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      1.6,
+      0.0,
+      2.9
+     ],
+     "facing": -6,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "kind": "sigh",
+      "f": 12,
+      "len": 34
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "27": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 40,
+    "azimuthTo": 30,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      3.3
+     ],
+     "facing": 15,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "idea",
+      "f": 10,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "28": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 14,
+    "azimuthTo": 10,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      3.3
+     ],
+     "facing": 5,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headShake",
+      "f": 10,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "29": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "dolly_zoom",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 34,
+    "azimuthTo": 16,
+    "fov": 60,
+    "fovTo": 38,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      3.3
+     ],
+     "facing": 5,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 6,
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "30": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "colead",
+    "headroom": 0.19,
+    "azimuth": -4,
+    "azimuthTo": -8,
+    "blend": 0.22
+   },
+   "figs": {
+    "colead": {
+     "at": [
+      0.4,
+      0.0,
+      3.2
+     ],
+     "facing": -4,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "colead": [
+     {
+      "kind": "talk",
+      "f": 6,
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "31": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,colead",
+    "headroom": 0.28,
+    "azimuth": 0,
+    "azimuthTo": -4,
+    "fov": 50,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 2
+     }
+    ],
+    "colead": [
+     {
+      "kind": "nod",
+      "f": 14,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 10,
+      "at": [
+       0.0,
+       1.35,
+       3.1
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#ffec9e"
+      ],
+      "n": 16
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "32": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:hero,colead",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 8,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      3.3
+     ],
+     "facing": 145,
+     "look": [
+      -2.6,
+      1.3,
+      1.6
+     ]
+    },
+    "colead": {
+     "at": [
+      1.6,
+      0.0,
+      3.1
+     ],
+     "facing": -141,
+     "look": [
+      2.8,
+      1.3,
+      1.6
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": 12,
+      "target": [
+       -2.6,
+       1.3,
+       1.6
+      ],
+      "len": 28
+     }
+    ],
+    "colead": [
+     {
+      "kind": "point",
+      "f": 22,
+      "target": [
+       2.8,
+       1.3,
+       1.6
+      ],
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -2.8,
+       0.0,
+       1.4
+      ],
+      "facing": 0,
+      "text": "HOMEWORK",
+      "w": 1.9,
+      "h": 0.8,
+      "post": 2.0,
+      "planks": "block/oak_planks",
+      "appear": 8,
+      "lit": [
+       [
+        8,
+        0.0
+       ],
+       [
+        12,
+        0.95
+       ]
+      ]
+     },
+     {
+      "at": [
+       3.0,
+       0.0,
+       1.4
+      ],
+      "facing": 0,
+      "text": "GAMES",
+      "w": 1.5,
+      "h": 0.8,
+      "post": 2.0,
+      "planks": "block/spruce_planks",
+      "appear": 18,
+      "lit": [
+       [
+        18,
+        0.0
+       ],
+       [
+        22,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "33": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": -10,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      3.3
+     ],
+     "facing": 145,
+     "look": [
+      -2.5,
+      1.2,
+      1.6
+     ]
+    },
+    "colead": {
+     "at": [
+      1.5,
+      0.0,
+      3.0
+     ],
+     "facing": -140,
+     "look": [
+      2.6,
+      1.2,
+      1.6
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": 12,
+      "target": [
+       -2.5,
+       1.2,
+       1.6
+      ],
+      "len": 28
+     }
+    ],
+    "colead": [
+     {
+      "kind": "point",
+      "f": 20,
+      "target": [
+       2.6,
+       1.2,
+       1.6
+      ],
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -2.7,
+       0.0,
+       1.5
+      ],
+      "facing": 0,
+      "text": "SAVE",
+      "w": 1.4,
+      "h": 0.8,
+      "post": 2.0,
+      "planks": "block/oak_planks",
+      "appear": 8,
+      "lit": [
+       [
+        8,
+        0.95
+       ]
+      ]
+     },
+     {
+      "at": [
+       2.8,
+       0.0,
+       1.5
+      ],
+      "facing": 0,
+      "text": "SPEND",
+      "w": 1.4,
+      "h": 0.8,
+      "post": 2.0,
+      "planks": "block/spruce_planks",
+      "appear": 16,
+      "lit": [
+       [
+        16,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:colead@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "34": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 0,
+    "azimuthTo": -3,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      3.3
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "neutral"
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "35": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:hero,colead",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "azimuthTo": -10,
+    "elevation": 24,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 5,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -5,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "lookCam",
+      "f": 8,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ],
+    "colead": [
+     {
+      "kind": "lookCam",
+      "f": 8,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:colead@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "colead",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "36": {
+   "set": "fork-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": 26,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.4
+     ],
+     "facing": 8,
+     "look": "cam"
+    },
+    "colead": {
+     "at": [
+      1.7,
+      0.0,
+      2.9
+     ],
+     "facing": -12,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": 14,
+      "len": 30
+     }
+    ],
+    "colead": [
+     {
+      "kind": "armsCrossed",
+      "f": 12,
+      "len": 34
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "facing": 0,
+      "text": "1 HOUR\n'TIL NIGHT",
+      "w": 2.1,
+      "h": 0.95,
+      "post": 2.2,
+      "planks": "block/oak_planks",
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:colead@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}

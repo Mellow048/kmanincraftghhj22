@@ -1,0 +1,3656 @@
+{
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "owner": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  },
+  "friend": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  },
+  "f2": {
+   "mob": "player",
+   "skin": "wide/server_friend_b",
+   "h": 1.8
+  },
+  "f3": {
+   "mob": "player",
+   "skin": "wide/server_friend_c",
+   "h": 1.8
+  },
+  "griefer": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  },
+  "sk1": {
+   "mob": "skeleton",
+   "h": 1.99
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -8,
+    "azimuthTo": 10,
+    "fov": 52
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      5.2
+     ],
+     "facing": -78,
+     "look": [
+      7.0,
+      0.4,
+      5.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "place",
+      "f": 10,
+      "target": [
+       7.0,
+       0.4,
+       5.2
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "bed",
+      "from": [
+       3.4,
+       1.8,
+       5.0
+      ],
+      "land": [
+       6.6,
+       0.4,
+       5.2
+      ],
+      "f": 8,
+      "dur": 12
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 8,
+    "azimuthTo": 2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      4.2,
+      0.0,
+      5.1
+     ],
+     "facing": -95,
+     "look": "griefer"
+    },
+    "griefer": {
+     "at": [
+      2.3,
+      0.0,
+      5.1
+     ],
+     "facing": -95,
+     "look": "hero"
+    },
+    "friend": {
+     "at": [
+      -2.2,
+      0.0,
+      6.4
+     ],
+     "facing": -30,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "griefer": [
+     {
+      "kind": "point",
+      "f": 8,
+      "target": [
+       4.2,
+       1.0,
+       5.1
+      ],
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "excited"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "armsCrossed",
+      "f": 12,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "excited"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 14,
+      "len": 22,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 8,
+       "sender": "Griff",
+       "senderColor": "#ff5555",
+       "text": "lol bed boy"
+      },
+      {
+       "f": 26,
+       "sender": "Kai",
+       "senderColor": "#55ff55",
+       "text": "214 beds, lmao"
+      }
+     ]
+    },
+    "tags": [
+     "exit:griefer@0-end",
+     "exit:friend@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "03": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "azimuth": -10,
+    "azimuthTo": 8,
+    "fov": 54,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      7.2,
+      0.0,
+      5.0
+     ],
+     "facing": -80,
+     "look": [
+      10.0,
+      0.6,
+      3.0
+     ]
+    },
+    "owner": {
+     "at": [
+      -3.6,
+      0.0,
+      7.4
+     ],
+     "facing": 10,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "place",
+      "f": 12,
+      "target": [
+       8.0,
+       0.35,
+       4.6
+      ]
+     }
+    ],
+    "owner": [
+     {
+      "kind": "handsBehindBack",
+      "f": 14,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "04": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 30,
+    "azimuthTo": 22,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      7.5,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 6,
+      "len": 54
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "lead_front",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -8,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      7.5,
+      0.0,
+      5.4
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tap",
+      "f": 6,
+      "target": [
+       7.5,
+       0.45,
+       5.15
+      ],
+      "len": 14
+     },
+     {
+      "kind": "fallBack",
+      "f": 22,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 40,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "06": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "azimuth": -30,
+    "azimuthTo": -58,
+    "fov": 55,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        5.2
+       ],
+       [
+        7.3,
+        0.0,
+        4.6
+       ],
+       [
+        9.3,
+        0.0,
+        2.6
+       ],
+       [
+        11.5,
+        0.0,
+        2.0
+       ],
+       [
+        13.6,
+        0.0,
+        2.0
+       ],
+       [
+        16.8,
+        0.0,
+        2.6
+       ],
+       [
+        19.2,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.25
+     },
+     "facing": -60,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "place",
+      "f": 16,
+      "target": [
+       8.0,
+       0.35,
+       4.2
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 38,
+      "target": [
+       12.8,
+       0.35,
+       2.0
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 62,
+      "target": [
+       19.0,
+       0.35,
+       4.6
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "07": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "griefer",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": -16,
+    "blend": 0.22
+   },
+   "figs": {
+    "griefer": {
+     "at": [
+      1.0,
+      0.0,
+      3.6
+     ],
+     "facing": 175,
+     "look": [
+      1.2,
+      1.3,
+      3.0
+     ]
+    },
+    "friend": {
+     "at": [
+      -2.4,
+      0.0,
+      6.2
+     ],
+     "facing": -20,
+     "look": "griefer"
+    },
+    "f2": {
+     "at": [
+      3.0,
+      0.0,
+      6.6
+     ],
+     "facing": -35,
+     "look": "griefer"
+    }
+   },
+   "acts": {
+    "griefer": [
+     {
+      "kind": "place",
+      "f": 10,
+      "target": [
+       1.2,
+       1.5,
+       3.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "excited"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "armsCrossed",
+      "f": 12,
+      "len": 30
+     }
+    ],
+    "f2": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.2,
+       0.0,
+       3.0
+      ],
+      "facing": 0,
+      "text": "BED BOY",
+      "w": 2.3,
+      "h": 0.95,
+      "post": 1.4,
+      "planks": "block/dark_oak_planks",
+      "appear": 14,
+      "lit": [
+       [
+        14,
+        0.0
+       ],
+       [
+        20,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:friend@0-end",
+     "exit:f2@0-end",
+     "exit:griefer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "griefer",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "08": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "griefer",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "elevation": 28,
+    "blend": 0.22
+   },
+   "figs": {
+    "griefer": {
+     "at": [
+      1.6,
+      0.0,
+      4.4
+     ],
+     "facing": -25,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      4.2,
+      0.0,
+      5.1
+     ],
+     "facing": -20,
+     "look": "griefer"
+    }
+   },
+   "acts": {
+    "griefer": [
+     {
+      "kind": "point",
+      "f": 12,
+      "target": [
+       4.2,
+       1.0,
+       5.1
+      ],
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "excited"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 18,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:griefer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "griefer",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "09": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "dutch",
+    "subject": "griefer",
+    "headroom": 0.19,
+    "azimuth": -6,
+    "roll": -8,
+    "blend": 0.22
+   },
+   "figs": {
+    "griefer": {
+     "at": [
+      1.0,
+      0.0,
+      3.8
+     ],
+     "facing": 95,
+     "look": [
+      -1.6,
+      1.25,
+      3.2
+     ]
+    },
+    "hero": {
+     "at": [
+      3.9,
+      0.0,
+      5.0
+     ],
+     "facing": -25,
+     "look": "griefer"
+    }
+   },
+   "acts": {
+    "griefer": [
+     {
+      "kind": "point",
+      "f": 10,
+      "target": [
+       -1.6,
+       1.3,
+       3.2
+      ],
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "excited"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -1.6,
+       0.0,
+       3.2
+      ],
+      "facing": 0,
+      "text": "TIMES LOST: 31",
+      "w": 2.0,
+      "h": 0.8,
+      "post": 1.3,
+      "planks": "block/oak_planks",
+      "appear": 6,
+      "lit": [
+       [
+        6,
+        0.0
+       ],
+       [
+        12,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:griefer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "griefer",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "10": {
+   "set": "smp-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 18,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.9,
+      0.0,
+      5.1
+     ],
+     "facing": -35,
+     "look": [
+      -1.6,
+      1.15,
+      3.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -1.6,
+       0.0,
+       3.2
+      ],
+      "facing": 0,
+      "text": "TIMES LOST: 31",
+      "w": 2.0,
+      "h": 0.8,
+      "post": 1.3,
+      "planks": "block/oak_planks",
+      "lit": [
+       [
+        0,
+        0.9
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "11": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "mom",
+    "headroom": 0.19,
+    "azimuth": -40,
+    "azimuthTo": -32
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      5.4,
+      0.0,
+      0.8
+     ],
+     "facing": -105,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.6
+     ],
+     "facing": 180,
+     "look": [
+      -0.2,
+      1.1,
+      -3.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tap",
+      "f": 10,
+      "target": [
+       0.45,
+       1.05,
+       -3.5
+      ],
+      "len": 10
+     },
+     {
+      "kind": "tap",
+      "f": 24,
+      "target": [
+       0.45,
+       1.05,
+       -3.5
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "props": [
+     {
+      "at": [
+       0.45,
+       1.0,
+       -3.5
+      ],
+      "facing": 0,
+      "brokenKeys": true,
+      "screen": "mc",
+      "click": [
+       [
+        4,
+        0
+       ],
+       [
+        10,
+        1
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        26,
+        1
+       ],
+       [
+        33,
+        0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     }
+    ]
+   }
+  },
+  "12": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -12,
+    "azimuthTo": -6,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.6
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     },
+     {
+      "kind": "headGrab",
+      "f": 12,
+      "len": 34
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "13": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 10,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.6,
+      0.0,
+      -2.2
+     ],
+     "facing": 160,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "footTest",
+      "f": 8,
+      "len": 20
+     },
+     {
+      "kind": "shuffle",
+      "f": 24,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "14": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 4,
+    "azimuthTo": -2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.4
+     ],
+     "facing": 170,
+     "look": "cam"
+    }
+   },
+   "props": [
+    {
+     "id": "map1",
+     "item": "map",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "kind": "headShake",
+      "f": 14,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "15": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -14,
+    "azimuthTo": -8,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.2,
+      0.0,
+      -3.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      2.1,
+      -6.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "sigh",
+      "f": 16,
+      "len": 44
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "16": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.5
+     ],
+     "facing": 170,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "idea",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "17": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 22,
+    "azimuthTo": 16,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.5
+     ],
+     "facing": 175,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "18": {
+   "set": "smp-night",
+   "cam": {
+    "shot": "dutch",
+    "subject": "griefer",
+    "headroom": 0.19,
+    "azimuth": -10,
+    "roll": -8
+   },
+   "figs": {
+    "griefer": {
+     "at": [
+      7.6,
+      0.0,
+      5.1
+     ],
+     "facing": 99,
+     "look": [
+      7.4,
+      0.3,
+      5.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "griefer": [
+     {
+      "kind": "punch",
+      "f": 10,
+      "target": [
+       7.0,
+       0.45,
+       5.0
+      ],
+      "len": 18
+     },
+     {
+      "kind": "punch",
+      "f": 26,
+      "target": [
+       7.0,
+       0.45,
+       5.0
+      ],
+      "len": 18
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 14,
+      "len": 38
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "blockfx": [
+     {
+      "from": [
+       7,
+       0,
+       5
+      ],
+      "to": [
+       8,
+       0,
+       5
+      ],
+      "taps": [
+       10,
+       26
+      ],
+      "glassy": 9,
+      "stagger": 2
+     }
+    ],
+    "bursts": [
+     {
+      "f": 12,
+      "at": [
+       7.5,
+       0.7,
+       5.0
+      ],
+      "colors": [
+       "#c23b2e",
+       "#f2efe6",
+       "#8a6a3f"
+      ],
+      "n": 15
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "griefer"
+     }
+    ]
+   }
+  },
+  "19": {
+   "set": "smp-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "sk1",
+    "headroom": 0.19,
+    "elevation": 30,
+    "elevationTo": 22,
+    "blend": 0.22
+   },
+   "figs": {
+    "sk1": {
+     "at": [
+      13.2,
+      0.0,
+      1.3
+     ],
+     "facing": 52,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      12.1,
+      0.0,
+      2.0
+     ],
+     "facing": -129,
+     "look": "sk1"
+    }
+   },
+   "acts": {
+    "sk1": [
+     {
+      "kind": "punch",
+      "f": 12,
+      "target": [
+       12.1,
+       1.0,
+       2.0
+      ],
+      "len": 20
+     }
+    ],
+    "hero": [
+     {
+      "kind": "hit",
+      "f": 18,
+      "len": 16
+     },
+     {
+      "kind": "fallBack",
+      "f": 20,
+      "len": 24
+     }
+    ]
+   },
+   "shake": [
+    [
+     18,
+     0.16
+    ],
+    [
+     32,
+     0.0
+    ]
+   ],
+   "raw": {
+    "bursts": [
+     {
+      "f": 32,
+      "at": [
+       13.6,
+       0.25,
+       -1.6
+      ],
+      "colors": [
+       "#7fd4ff",
+       "#ffffff",
+       "#3f9fe0"
+      ],
+      "n": 18,
+      "speed": 3
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:sk1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "sk1",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "20": {
+   "set": "smp-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      5.1
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "spawn",
+      "f": 3
+     },
+     {
+      "kind": "sitUp",
+      "f": 12,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 4,
+      "at": [
+       0.0,
+       0.7,
+       5.1
+      ],
+      "colors": [
+       "#ffffff",
+       "#a8fbff"
+      ],
+      "n": 12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "21": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -8,
+    "azimuthTo": -3
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.6
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tap",
+      "f": 8,
+      "target": [
+       0.45,
+       1.05,
+       -3.5
+      ],
+      "len": 10
+     },
+     {
+      "kind": "tap",
+      "f": 14,
+      "target": [
+       0.45,
+       1.05,
+       -3.5
+      ],
+      "len": 10
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 26,
+       "sender": "Noah",
+       "senderColor": "#55ff55",
+       "text": "i dont know where my house is anymore"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "22": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 18,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.6
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "sigh",
+      "f": 12,
+      "len": 48
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "23": {
+   "set": "smp-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": -28,
+    "azimuthTo": -36
+   },
+   "figs": {
+    "owner": {
+     "walk": {
+      "via": [
+       [
+        15.4,
+        0.0,
+        1.8
+       ],
+       [
+        12.0,
+        0.0,
+        2.0
+       ],
+       [
+        9.0,
+        0.0,
+        3.4
+       ],
+       [
+        6.4,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.17
+     },
+     "facing": -105,
+     "look": [
+      5.0,
+      0.4,
+      5.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "owner": [
+     {
+      "kind": "handsBehindBack",
+      "f": 10,
+      "len": 70
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   }
+  },
+  "24": {
+   "set": "smp-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 8,
+    "elevation": 32,
+    "elevationTo": 26,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      12.0,
+      0.0,
+      2.3
+     ],
+     "facing": -60,
+     "look": [
+      12.0,
+      0.2,
+      1.9
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "crouch",
+      "f": 14,
+      "len": 48,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "25": {
+   "set": "smp-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": -26,
+    "fov": 48,
+    "fovTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      12.2,
+      0.0,
+      2.4
+     ],
+     "facing": -40,
+     "look": [
+      7.5,
+      0.2,
+      4.6
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     },
+     {
+      "kind": "idea",
+      "f": 36,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "26": {
+   "set": "smp-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 6,
+    "azimuthTo": 2,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      12.2,
+      0.0,
+      2.4
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "shock"
+     },
+     {
+      "kind": "badge",
+      "f": 14,
+      "len": 56,
+      "badge": "!"
+     }
+    ]
+   },
+   "shake": [
+    [
+     12,
+     0.1
+    ],
+    [
+     26,
+     0.0
+    ]
+   ],
+   "raw": {
+    "tags": [
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "27": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "owner",
+    "headroom": 0.19,
+    "azimuth": 14,
+    "azimuthTo": 8
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      -1.8,
+      0.0,
+      6.4
+     ],
+     "facing": -15,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "owner": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 24,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 12,
+       "sender": "Owner",
+       "senderColor": "#ffd84d",
+       "text": "everyone: we light the way home. tonight."
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   }
+  },
+  "28": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "macro_spectacle",
+    "subject": "two:owner,friend",
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "fov": 58,
+    "fovTo": 54,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      -3.6,
+      0.0,
+      7.6
+     ],
+     "facing": -110,
+     "look": [
+      6.5,
+      0.5,
+      4.0
+     ]
+    },
+    "friend": {
+     "at": [
+      3.4,
+      0.0,
+      4.4
+     ],
+     "facing": -50,
+     "look": [
+      4.0,
+      0.3,
+      5.0
+     ]
+    },
+    "f2": {
+     "at": [
+      6.8,
+      0.0,
+      4.6
+     ],
+     "facing": -40,
+     "look": [
+      7.0,
+      0.3,
+      5.0
+     ]
+    },
+    "f3": {
+     "at": [
+      9.6,
+      0.0,
+      2.2
+     ],
+     "facing": -55,
+     "look": [
+      10.0,
+      0.3,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "handsBehindBack",
+      "f": 10,
+      "len": 60
+     },
+     {
+      "kind": "point",
+      "f": 30,
+      "target": [
+       6.5,
+       0.5,
+       4.0
+      ],
+      "len": 30
+     }
+    ],
+    "friend": [
+     {
+      "kind": "place",
+      "f": 20,
+      "target": [
+       6.6,
+       0.3,
+       5.2
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 44,
+      "target": [
+       7.6,
+       0.3,
+       4.0
+      ]
+     }
+    ],
+    "f2": [
+     {
+      "kind": "place",
+      "f": 26,
+      "target": [
+       9.0,
+       0.3,
+       3.0
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 52,
+      "target": [
+       10.4,
+       0.3,
+       2.2
+      ]
+     }
+    ],
+    "f3": [
+     {
+      "kind": "place",
+      "f": 16,
+      "target": [
+       12.2,
+       0.3,
+       2.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "waves": [
+     {
+      "from": "air",
+      "to": "smp-after",
+      "cells": [
+       [
+        6,
+        -1,
+        4,
+        8.0
+       ],
+       [
+        6,
+        -1,
+        5,
+        9.05
+       ],
+       [
+        6,
+        -1,
+        6,
+        10.1
+       ],
+       [
+        7,
+        -1,
+        4,
+        11.15
+       ],
+       [
+        7,
+        -1,
+        5,
+        12.2
+       ],
+       [
+        7,
+        -1,
+        6,
+        13.25
+       ],
+       [
+        8,
+        -1,
+        1,
+        14.3
+       ],
+       [
+        8,
+        -1,
+        2,
+        15.35
+       ],
+       [
+        8,
+        -1,
+        3,
+        16.4
+       ],
+       [
+        8,
+        -1,
+        4,
+        17.45
+       ],
+       [
+        8,
+        -1,
+        5,
+        18.5
+       ],
+       [
+        8,
+        -1,
+        6,
+        19.55
+       ],
+       [
+        9,
+        -1,
+        1,
+        20.6
+       ],
+       [
+        9,
+        -1,
+        2,
+        21.65
+       ],
+       [
+        9,
+        -1,
+        3,
+        22.7
+       ],
+       [
+        9,
+        -1,
+        4,
+        23.75
+       ],
+       [
+        9,
+        -1,
+        5,
+        24.8
+       ],
+       [
+        9,
+        -1,
+        6,
+        25.85
+       ],
+       [
+        10,
+        -1,
+        1,
+        26.9
+       ],
+       [
+        10,
+        -1,
+        2,
+        27.95
+       ],
+       [
+        10,
+        -1,
+        3,
+        29.0
+       ],
+       [
+        10,
+        -1,
+        4,
+        30.05
+       ],
+       [
+        10,
+        -1,
+        5,
+        31.1
+       ],
+       [
+        10,
+        -1,
+        6,
+        32.15
+       ],
+       [
+        11,
+        -1,
+        1,
+        33.2
+       ],
+       [
+        11,
+        -1,
+        2,
+        34.25
+       ],
+       [
+        11,
+        -1,
+        3,
+        35.3
+       ],
+       [
+        12,
+        -1,
+        1,
+        36.35
+       ],
+       [
+        12,
+        -1,
+        2,
+        37.4
+       ],
+       [
+        12,
+        -1,
+        3,
+        38.45
+       ],
+       [
+        13,
+        -1,
+        1,
+        39.5
+       ],
+       [
+        13,
+        -1,
+        2,
+        40.55
+       ],
+       [
+        13,
+        -1,
+        3,
+        41.6
+       ],
+       [
+        14,
+        -1,
+        1,
+        42.65
+       ],
+       [
+        14,
+        -1,
+        2,
+        43.7
+       ],
+       [
+        14,
+        -1,
+        3,
+        44.75
+       ],
+       [
+        15,
+        -1,
+        1,
+        45.8
+       ],
+       [
+        15,
+        -1,
+        2,
+        46.85
+       ],
+       [
+        15,
+        -1,
+        3,
+        47.9
+       ],
+       [
+        16,
+        -1,
+        1,
+        48.95
+       ],
+       [
+        16,
+        -1,
+        2,
+        50.0
+       ],
+       [
+        16,
+        -1,
+        3,
+        51.05
+       ],
+       [
+        16,
+        -1,
+        4,
+        52.1
+       ],
+       [
+        16,
+        -1,
+        5,
+        53.15
+       ],
+       [
+        16,
+        -1,
+        6,
+        54.2
+       ],
+       [
+        17,
+        -1,
+        1,
+        55.25
+       ],
+       [
+        17,
+        -1,
+        2,
+        56.3
+       ],
+       [
+        17,
+        -1,
+        3,
+        57.35
+       ],
+       [
+        17,
+        -1,
+        4,
+        58.4
+       ],
+       [
+        17,
+        -1,
+        5,
+        59.45
+       ],
+       [
+        17,
+        -1,
+        6,
+        60.5
+       ],
+       [
+        18,
+        -1,
+        1,
+        61.55
+       ],
+       [
+        18,
+        -1,
+        2,
+        62.6
+       ],
+       [
+        18,
+        -1,
+        3,
+        63.65
+       ],
+       [
+        18,
+        -1,
+        4,
+        64.7
+       ],
+       [
+        18,
+        -1,
+        5,
+        65.75
+       ]
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": 40,
+      "at": [
+       8.0,
+       0.4,
+       3.4
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff"
+      ],
+      "n": 10
+     }
+    ],
+    "tags": [
+     "exit:owner@0-18",
+     "exit:friend@0-18",
+     "exit:f2@0-18",
+     "exit:f3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "29": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "wide",
+    "subject": "friend",
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": -44,
+    "fov": 56,
+    "blend": 0.22
+   },
+   "figs": {
+    "friend": {
+     "at": [
+      16.6,
+      0.0,
+      2.6
+     ],
+     "facing": -80,
+     "look": "cam"
+    },
+    "owner": {
+     "at": [
+      -1.0,
+      0.0,
+      6.4
+     ],
+     "facing": -20,
+     "look": "friend"
+    }
+   },
+   "acts": {
+    "friend": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "excited"
+     }
+    ],
+    "owner": [
+     {
+      "kind": "handsBehindBack",
+      "f": 10,
+      "len": 50
+     }
+    ]
+   },
+   "raw": {
+    "waves": [
+     {
+      "from": "air",
+      "to": "smp-after",
+      "cells": [
+       [
+        18,
+        -1,
+        6,
+        6.0
+       ],
+       [
+        19,
+        -1,
+        1,
+        7.3
+       ],
+       [
+        19,
+        -1,
+        2,
+        8.6
+       ],
+       [
+        19,
+        -1,
+        3,
+        9.9
+       ],
+       [
+        19,
+        -1,
+        4,
+        11.2
+       ],
+       [
+        19,
+        -1,
+        5,
+        12.5
+       ],
+       [
+        19,
+        -1,
+        6,
+        13.8
+       ],
+       [
+        20,
+        -1,
+        1,
+        15.1
+       ],
+       [
+        20,
+        -1,
+        2,
+        16.4
+       ],
+       [
+        20,
+        -1,
+        3,
+        17.7
+       ],
+       [
+        20,
+        -1,
+        4,
+        19.0
+       ],
+       [
+        20,
+        -1,
+        5,
+        20.3
+       ],
+       [
+        20,
+        -1,
+        6,
+        21.6
+       ],
+       [
+        7,
+        0,
+        3,
+        22.9
+       ],
+       [
+        9,
+        0,
+        0,
+        24.2
+       ],
+       [
+        9,
+        0,
+        7,
+        25.5
+       ],
+       [
+        12,
+        0,
+        0,
+        26.8
+       ],
+       [
+        15,
+        0,
+        0,
+        28.1
+       ],
+       [
+        18,
+        0,
+        7,
+        29.4
+       ],
+       [
+        20,
+        0,
+        7,
+        30.7
+       ],
+       [
+        7,
+        1,
+        3,
+        32.0
+       ],
+       [
+        9,
+        1,
+        0,
+        33.3
+       ],
+       [
+        9,
+        1,
+        7,
+        34.6
+       ],
+       [
+        12,
+        1,
+        0,
+        35.9
+       ],
+       [
+        15,
+        1,
+        0,
+        37.2
+       ],
+       [
+        18,
+        1,
+        7,
+        38.5
+       ],
+       [
+        20,
+        1,
+        7,
+        39.8
+       ]
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": 12,
+      "at": [
+       7.0,
+       1.5,
+       3.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 8
+     },
+     {
+      "f": 28,
+      "at": [
+       12.0,
+       1.5,
+       0.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 8
+     },
+     {
+      "f": 44,
+      "at": [
+       18.0,
+       1.5,
+       7.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 8
+     }
+    ],
+    "tags": [
+     "exit:friend@0-18",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "30": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:f2,f3",
+    "headroom": 0.19,
+    "azimuth": -14,
+    "elevation": 38,
+    "elevationTo": 30,
+    "blend": 0.22
+   },
+   "figs": {
+    "f2": {
+     "at": [
+      14.6,
+      0.0,
+      5.0
+     ],
+     "facing": 112,
+     "look": [
+      13.2,
+      0.5,
+      4.4
+     ]
+    },
+    "f3": {
+     "at": [
+      11.2,
+      0.0,
+      4.8
+     ],
+     "facing": -108,
+     "look": [
+      12.8,
+      0.5,
+      4.4
+     ]
+    }
+   },
+   "acts": {
+    "f2": [
+     {
+      "kind": "place",
+      "f": 10,
+      "target": [
+       13.6,
+       0.5,
+       4.6
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 30,
+      "target": [
+       13.6,
+       2.1,
+       4.6
+      ]
+     }
+    ],
+    "f3": [
+     {
+      "kind": "place",
+      "f": 18,
+      "target": [
+       12.4,
+       0.5,
+       4.4
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "waves": [
+     {
+      "from": "air",
+      "to": "smp-after",
+      "cells": [
+       [
+        12,
+        0,
+        4,
+        8.0
+       ],
+       [
+        13,
+        0,
+        4,
+        9.5
+       ],
+       [
+        14,
+        0,
+        4,
+        11.0
+       ],
+       [
+        13,
+        0,
+        5,
+        12.5
+       ],
+       [
+        12,
+        1,
+        4,
+        14.0
+       ],
+       [
+        14,
+        1,
+        4,
+        15.5
+       ],
+       [
+        12,
+        2,
+        4,
+        17.0
+       ],
+       [
+        13,
+        2,
+        4,
+        18.5
+       ],
+       [
+        14,
+        2,
+        4,
+        20.0
+       ],
+       [
+        12,
+        2,
+        5,
+        21.5
+       ],
+       [
+        13,
+        2,
+        5,
+        23.0
+       ],
+       [
+        14,
+        2,
+        5,
+        24.5
+       ]
+      ]
+     }
+    ],
+    "chests": [
+     {
+      "at": [
+       13,
+       0,
+       4
+      ],
+      "facing": "south",
+      "open": [
+       [
+        16,
+        0
+       ],
+       [
+        28,
+        1
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:f2@0-18",
+     "exit:f3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "f2",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "f3",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "31": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "friend",
+    "headroom": 0.19,
+    "azimuth": 22,
+    "azimuthTo": 14,
+    "blend": 0.22
+   },
+   "figs": {
+    "friend": {
+     "at": [
+      13.3,
+      0.0,
+      5.7
+     ],
+     "facing": 168,
+     "look": [
+      13.0,
+      0.9,
+      4.3
+     ]
+    }
+   },
+   "acts": {
+    "friend": [
+     {
+      "kind": "kneel",
+      "f": 6,
+      "len": 46
+     },
+     {
+      "kind": "place",
+      "f": 10,
+      "target": [
+       13.0,
+       0.95,
+       4.3
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       13.7,
+       0.0,
+       4.2
+      ],
+      "facing": 0,
+      "text": "SLEEP HERE\nIF LOST",
+      "w": 1.7,
+      "h": 0.85,
+      "post": 1.5,
+      "planks": "block/oak_planks",
+      "appear": 14,
+      "lit": [
+       [
+        14,
+        0.0
+       ],
+       [
+        20,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "32": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "lead_front",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -10,
+    "azimuthTo": 14,
+    "fov": 52,
+    "fovTo": 48,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.4,
+        0.0,
+        5.2
+       ],
+       [
+        4.0,
+        0.0,
+        4.6
+       ],
+       [
+        7.0,
+        0.0,
+        3.8
+       ],
+       [
+        9.2,
+        0.0,
+        2.4
+       ],
+       [
+        11.6,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.22
+     },
+     "facing": -75,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "palms",
+      "f": 10,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 14,
+      "at": [
+       7.0,
+       1.6,
+       3.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 9
+     },
+     {
+      "f": 34,
+      "at": [
+       9.0,
+       1.6,
+       0.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 9
+     },
+     {
+      "f": 54,
+      "at": [
+       12.0,
+       1.6,
+       0.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 9
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "33": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 28,
+    "azimuthTo": 42,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        11.8,
+        0.0,
+        2.1
+       ],
+       [
+        13.8,
+        0.0,
+        2.1
+       ],
+       [
+        16.6,
+        0.0,
+        2.8
+       ],
+       [
+        18.8,
+        0.0,
+        4.4
+       ],
+       [
+        19.6,
+        0.0,
+        6.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.2
+     },
+     "facing": -80,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 26,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 30,
+      "at": [
+       15.0,
+       1.6,
+       0.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 9
+     },
+     {
+      "f": 56,
+      "at": [
+       18.0,
+       1.6,
+       7.0
+      ],
+      "colors": [
+       "#ffd84d",
+       "#fff6c0"
+      ],
+      "n": 9
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "34": {
+   "set": "smp-after",
+   "cam": {
+    "shot": "dolly_zoom",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 8,
+    "fov": 52,
+    "fovTo": 36,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      19.5,
+      0.0,
+      7.0
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "reach",
+      "f": 14,
+      "target": [
+       19.5,
+       1.1,
+       6.05
+      ],
+      "len": 42
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "35": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -10,
+    "azimuthTo": -4
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.6
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tap",
+      "f": 10,
+      "target": [
+       0.45,
+       1.05,
+       -3.5
+      ],
+      "len": 10
+     },
+     {
+      "kind": "tap",
+      "f": 17,
+      "target": [
+       0.45,
+       1.05,
+       -3.5
+      ],
+      "len": 10
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 22,
+       "sender": "Noah",
+       "senderColor": "#55ff55",
+       "text": "i found it. thank u."
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "36": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 12,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.6
+     ],
+     "facing": 175,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     },
+     {
+      "kind": "crouch",
+      "f": 20,
+      "len": 26,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 14,
+       "sender": "Owner",
+       "senderColor": "#ffd84d",
+       "text": "scoreboard: TIMES LOST 0. welcome home."
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "37": {
+   "set": "irl-room",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 8,
+    "azimuthTo": 14,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.4,
+      0.0,
+      -2.5
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": 18,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 20,
+      "at": [
+       -0.4,
+       1.45,
+       -2.3
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff"
+      ],
+      "n": 12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}
