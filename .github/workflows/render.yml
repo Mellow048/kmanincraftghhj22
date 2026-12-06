@@ -163,7 +163,10 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           # public/mc-preview/<slug>/<set>/world.json - three levels, not two
           echo "worlds staged: $(find public/mc-preview -name world.json | wc -l)"
-          git add -f public/mc-preview/*/*/world.json public/mc-preview/*/*/backdrop.json 2>/dev/null || true
+          # one `git add` per pattern: a glob that matches nothing stays literal, git then rejects the WHOLE add
+          # ("pathspec did not match"), and `|| true` hid that. Separate adds, each allowed to be empty.
+          for f in public/mc-preview/*/*/world.json; do [ -e "$f" ] && git add -f "$f"; done
+          for f in public/mc-preview/*/*/backdrop.json; do [ -e "$f" ] && git add -f "$f"; done
           if git diff --cached --quiet; then
             echo "::warning title=staged worlds::nothing staged (the build failed before mc-stage wrote a world)"
           else
