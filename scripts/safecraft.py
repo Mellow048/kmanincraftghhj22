@@ -628,7 +628,26 @@ class ShotBuilder:
         if shake:
             entry["shake"] = shake
         if speedlines:
-            entry["speedlines"] = speedlines
+            if "keys" in speedlines:
+                raw.setdefault("speedlines", dict(speedlines))
+            else:
+                amt = float(speedlines.get("amt", 0.65))
+                sdir = str(speedlines.get("dir", speedlines.get("style", "up")))
+                raw.setdefault("speedlines", {"dir": sdir, "keys": [[0, 0.0], [8, amt], [60, amt], [75, 0.0]]})
+        if raw.get("bursts"):
+            norm_b = []
+            for b in raw["bursts"]:
+                nb = dict(b)
+                if "colors" not in nb:
+                    c_one = nb.pop("color", "#ffffff")
+                    nb["colors"] = [c_one]
+                if "n" not in nb and "count" in nb:
+                    nb["n"] = nb.pop("count")
+                norm_b.append(nb)
+            raw["bursts"] = norm_b
+        for gl in raw.get("glints") or []:
+            if not gl.get("actor"):
+                raise ValueError(f"Shot {sid}: glints item requires 'actor' id (e.g. 'girl' or 'hero')")
         if raw:
             entry["raw"] = raw
         if compose is not None:

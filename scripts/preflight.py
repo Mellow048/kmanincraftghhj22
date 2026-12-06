@@ -299,6 +299,22 @@ def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set
         if not isinstance(wc, dict) or not _is_v3(wc.get("at")) or "hour" not in wc or "minute" not in wc:
             fail(f"shot {sid}: wallClocks[{idx}] requires 'at', 'hour', and 'minute'")
 
+    for idx, b in enumerate(raw.get("bursts") or []):
+        cols = b.get("colors") if isinstance(b, dict) else None
+        if not isinstance(b, dict) or not _is_v3(b.get("at")) or "f" not in b or not isinstance(cols, list) or not cols:
+            fail(f"shot {sid}: bursts[{idx}] requires 'f', 'at' V3, and non-empty 'colors' list (NOT 'color'/'count')")
+
+    for idx, gl in enumerate(raw.get("glints") or []):
+        if not isinstance(gl, dict) or not gl.get("actor") or "f" not in gl:
+            fail(f"shot {sid}: glints[{idx}] requires 'actor' and 'f'")
+        elif actors is not None and gl.get("actor") not in actors:
+            fail(f"shot {sid}: glints[{idx}].actor='{gl.get('actor')}' not in cast/figs")
+
+    sl = raw.get("speedlines")
+    if sl is not None:
+        if not isinstance(sl, dict) or not isinstance(sl.get("keys"), list) or not sl["keys"]:
+            fail(f"shot {sid}: speedlines requires non-empty 'keys' [[f, amt], ...]")
+
 
 def resolve_targets(arg: str | None) -> list[Path]:
     projs = ROOT / "projects"

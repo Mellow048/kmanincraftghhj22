@@ -114,7 +114,7 @@ export const Glints: React.FC<{ specs: GlintSpec[]; actorAt: (id: string, f: num
   return (
     <>
       {specs.map((s, i) => {
-        const feet = actorAt(s.actor, frame);
+        const feet = s.actor ? actorAt(s.actor, frame) : null;
         return feet ? <GlintOne key={i} s={s} feet={feet} cam={cam} frame={frame} /> : null;
       })}
     </>

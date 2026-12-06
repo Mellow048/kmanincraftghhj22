@@ -448,8 +448,8 @@ def main() -> None:
             "hero": [{"kind": "expr", "f": 8, "expr": "happy"}, {"kind": "reach", "f": 14, "target": spots["c_girl"], "len": 40}],
         },
         raw={
-            "bursts": [{"at": [0.4, 1.0, 0.6], "f": 10, "color": "#ffd86b", "count": 18}],
-            "glints": [{"at": [0.5, 1.2, 0.5], "f": 14, "color": "#ffffff"}],
+            "bursts": [{"f": 10, "at": [0.4, 1.0, 0.6], "colors": ["#ffd86b", "#8be9ff", "#ffffff"], "n": 18}],
+            "glints": [{"actor": "girl", "f": 14, "mode": "joy", "at": [0.0, 1.5, 0.0], "color": "#fff5c8"}],
         },
     )
 
