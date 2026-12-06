@@ -1325,9 +1325,9 @@
           {
             "name": "road",
             "at": [
-              0,
+              0.0,
               0.2,
-              12
+              8.0
             ],
             "f": [
               0,
@@ -1342,14 +1342,14 @@
       "set": "night-yard",
       "cam": {
         "shot": "closeup",
-        "subject": "",
+        "subject": "kid",
         "move": "push",
         "azimuth": 30,
         "azimuthTo": 12,
-        "elevation": -4,
-        "elevationTo": 2,
+        "elevation": 8,
+        "elevationTo": 4,
         "fov": 38,
-        "fovTo": 30,
+        "fovTo": 32,
         "blend": 0.3
       },
       "figs": {
@@ -2632,15 +2632,15 @@
     "42": {
       "set": "night-road",
       "cam": {
-        "shot": "closeup",
-        "subject": "",
+        "shot": "two_shot",
+        "subject": "lum",
         "move": "push",
         "azimuth": -20,
         "azimuthTo": -4,
-        "elevation": 0,
-        "elevationTo": -4,
-        "fov": 36,
-        "fovTo": 30,
+        "elevation": 5,
+        "elevationTo": 1,
+        "fov": 44,
+        "fovTo": 34,
         "blend": 0.28
       },
       "figs": {
@@ -3025,15 +3025,15 @@
     "48": {
       "set": "town-dawn",
       "cam": {
-        "shot": "closeup",
+        "shot": "two_shot",
         "subject": "",
         "move": "push",
         "azimuth": 22,
         "azimuthTo": 6,
-        "elevation": 0,
-        "elevationTo": -4,
-        "fov": 36,
-        "fovTo": 28,
+        "elevation": 4,
+        "elevationTo": 0,
+        "fov": 40,
+        "fovTo": 32,
         "blend": 0.3
       },
       "figs": {

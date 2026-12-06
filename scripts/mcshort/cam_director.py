@@ -233,6 +233,23 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
             # a resolved landmark point IS the thing (the bell hangs at y 7.5, the gate arch spans y 2.6-4.2): frame
             # it where it is, not 0.75 above the ground under it
             return {"pos": list(pt), "top": [pt[0], pt[1] + 1.0, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
+    elif isinstance(subj, dict) and subj.get("blend"):
+        # frame two things at once (a figure and the landmark the beat is about): the centre is the middle of the
+        # parts, the distance is capped so the whole spread fits, and `check` lets the caller verify both are seen.
+        parts = [_subject_state(p, f, keys, heights, set_mobs) for p in subj["blend"]]
+        parts = [p for p in parts if p]
+        if not parts:
+            return None
+        lo = [min(p["pos"][i] for p in parts) for i in range(3)]
+        hi = [max(p["top"][i] for p in parts) for i in range(3)]
+        ctr = [(lo[i] + hi[i]) * 0.5 for i in range(3)]
+        span = math.sqrt(sum((hi[i] - lo[i]) ** 2 for i in range(3)))
+        # frame the pair from far enough that the whole spread fits, but never from orbit: a 12 m walk plus a
+        # 4 m bell is a wide shot, not a 190 m one (that is what an unbounded span gave - shot 42 of in-this-town)
+        fit = min(24.0, max(3.0, span * 1.35))
+        return {"pos": [ctr[0], lo[1], ctr[2]], "top": [ctr[0], hi[1], ctr[2]],
+                "fwd": parts[0]["fwd"], "h": max(0.6, hi[1] - lo[1]), "min_d": fit, "span": min(span, 14.0),
+                "check": [p["pos"] for p in parts]}
     elif isinstance(subj, dict):
         if "at" in subj:
             pt = core.spot(subj["at"], None) if isinstance(subj["at"], str) else list(subj["at"])
@@ -351,6 +368,28 @@ def _unstick_pos(pos, cells: set):
     return p
 
 
+def _inside_set(pos, top, cells: set, spec: dict):
+    """Keep the lens inside the set: pull it toward what it is looking at until it is over set ground.
+
+    A wide or a blended subject puts the camera 12-30 m out, and in a walled village that is outside the build,
+    where the render shows void and the gate reports OUT_OF_SET (8 shots of in-this-town, 2026-12-05). The set's
+    own extent comes from the staged world cells (or an explicit `bounds` on the shot: [[x0,z0],[x1,z1]]).
+    """
+    if not cells:
+        return pos
+    xs = [c[0] for c in cells]
+    zs = [c[2] for c in cells]
+    b = spec.get("bounds")
+    x0, x1 = (b[0][0], b[1][0]) if b else (min(xs) - 1, max(xs) + 1)
+    z0, z1 = (b[0][1], b[1][1]) if b else (min(zs) - 1, max(zs) + 1)
+    p = list(pos)
+    for _ in range(24):
+        if x0 <= p[0] <= x1 and z0 <= p[2] <= z1:
+            return p
+        p = [p[i] + (top[i] - p[i]) * 0.12 for i in range(3)]
+    return p
+
+
 def _clear_solid(pos, top, cells: set):
     """Nudge target-based camera out of solid voxels and toward visible clear air above obstacle."""
     if not cells:
@@ -430,23 +469,48 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         if best and best[0] < 1e3:
             pos = best[1]
             _CAND[key] = best[2]
+    # (a blended subject's fit distance is already in min_d; no extra pull-back - that ran to 190 m)
     pos = _clear_solid(pos, S["top"], cells)
+    pos = _inside_set(pos, S["top"], cells, s)
     return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]))
+
+
+def _see_anchors(s_spec: dict) -> list:
+    """resolved points from compose.see: [{"name": ..., "at": [x,y,z]}] (none need staging)"""
+    out = []
+    for it in ((s_spec.get("compose") or {}).get("see") or []):
+        at = it.get("at")
+        if at and len(at) == 3 and not it.get("id"):
+            out.append({"at": list(at), "h": float(it.get("h", 3.0))})
+    return out
 
 
 def _default_subject(s_spec: dict, keys: dict):
     if s_spec.get("subject"):
         return s_spec["subject"]
+    # with no declared subject, frame where the SHOT IS ABOUT half way between its people and the landmark it
+    # promises to show: a `see` item is a promise the gate holds the shot to, so the lens must include it. (Shot 01
+    # of in-this-town aimed at the walkers only and spent 74 frames with the gate off screen.)
+    anchors = _see_anchors(s_spec)
     see = (s_spec.get("compose") or {}).get("see") or []
-    for it in see:
-        if it.get("id") and it["id"] in keys:
-            return it["id"]
-        if it.get("at"):
-            return {"at": it["at"], "h": 1.4}
-    figs = s_spec.get("figs") or {}
-    if figs:
-        return next(iter(figs))
-    return next(iter(keys)) if keys else [0.0, 0.0, 0.0]
+    who = next((it["id"] for it in see if it.get("id") and it["id"] in keys), None)
+    if who is None:
+        figs = s_spec.get("figs") or {}
+        who = next(iter(figs), None) or next(iter(keys), None)
+    if who is not None and anchors:
+        return {"blend": [who, *anchors]}
+
+    def first(seq):
+        return next(iter(seq)) if seq else None
+
+    if who is not None:
+        return who
+    a = first(anchors)
+    if a is not None:
+        return a
+    if isinstance(a, dict):
+        return {"at": a["at"], "h": 1.4}
+    return [0.0, 0.0, 0.0]
 
 
 def is_director_cam(c: dict) -> bool:

@@ -234,11 +234,11 @@ shot("19", sets="night-yard",
           "elevation": 6, "elevationTo": 4, "fov": 50, "fovTo": 44, "blend": 0.5},
      figs={"kid": {"at": [0.4, 0.0, 2.2], "facing": 180}},
      acts={"kid": [{"kind": "lookUp", "f": "@empty", "len": 24}]},
-     see=[{"name": "road", "at": [0, 0.2, 12], "f": [0, "end"]}])
+     see=[{"name": "road", "at": [0.0, 0.2, 8.0], "f": [0, "end"]}])
 
 shot("20", sets="night-yard",
-     cam={"shot": "closeup", "subject": "", "move": "push", "azimuth": 30, "azimuthTo": 12,
-          "elevation": -4, "elevationTo": 2, "fov": 38, "fovTo": 30, "blend": 0.3},
+     cam={"shot": "closeup", "subject": "kid", "move": "push", "azimuth": 30, "azimuthTo": 12,
+          "elevation": 8, "elevationTo": 4, "fov": 38, "fovTo": 32, "blend": 0.3},
      figs={"kid": {"at": [-1.6, 0.0, 3.4], "facing": 150, "look": "dirt"}},
      acts={"kid": [{"kind": "reach", "f": "@lantern", "len": 28}]},
      see=[{"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
@@ -406,8 +406,8 @@ shot("41", sets="night-road",
            "kid": [{"kind": "talk", "f": "@lantern", "len": 20}]})
 
 shot("42", sets="night-road",
-     cam={"shot": "closeup", "subject": "", "move": "push", "azimuth": -20, "azimuthTo": -4,
-          "elevation": 0, "elevationTo": -4, "fov": 36, "fovTo": 30, "blend": 0.28},
+     cam={"shot": "two_shot", "subject": "lum", "move": "push", "azimuth": -20, "azimuthTo": -4,
+          "elevation": 5, "elevationTo": 1, "fov": 44, "fovTo": 34, "blend": 0.28},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"}},
      acts={"lum": [{"kind": "present", "f": 0, "len": 30}]},
      see=[{"name": "lanterns", "spot": "lanterns", "f": [0, "end"]}])
@@ -458,8 +458,8 @@ shot("47", sets="town-dawn",
      see=[{"id": "mayor"}, {"id": "kid"}])
 
 shot("48", sets="town-dawn",
-     cam={"shot": "closeup", "subject": "", "move": "push", "azimuth": 22, "azimuthTo": 6,
-          "elevation": 0, "elevationTo": -4, "fov": 36, "fovTo": 28, "blend": 0.3},
+     cam={"shot": "two_shot", "subject": "", "move": "push", "azimuth": 22, "azimuthTo": 6,
+          "elevation": 4, "elevationTo": 0, "fov": 40, "fovTo": 32, "blend": 0.3},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180},
            "kid": {"at": [0.2, 0.0, 4.6], "facing": 180}},
      acts={"kid": [{"kind": "reach", "f": "@want", "len": 24}],
