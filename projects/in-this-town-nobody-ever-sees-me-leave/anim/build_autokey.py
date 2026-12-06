@@ -40,10 +40,36 @@ CAST = {
 SHOTS: dict[str, dict] = {}
 
 
+# The set's own landmark table - the single source of truth for where the gate, the lantern, the well are.
+# Older rows in this file copied those coordinates by hand, and went stale when the sets moved (shot 49 asked for
+# the gate at z -3 while the arch stood at z -0.5, so the gate was "not visible in 100 % of f0-39").
+_ANCHORS = json.loads((HERE.parent / "sets/anchors.json").read_text(encoding="utf-8")).get("landmarks") or {}
+
+
+def _spot_pt(name: str):
+    hit = _ANCHORS.get(name)
+    return (hit or {}).get("at")
+
+
 def shot(sid, *, sets, cam, figs, acts=None, see=None, raw=None):
     s = {"set": sets, "cam": cam, "figs": figs, "acts": acts or {}}
     see = see or [{"id": k} for k in figs]
-    s["compose"] = {"see": see, "open": True}
+    # a `see` item is a promise the gate holds the shot to, so keep only the ones the shot can keep:
+    #  * `spot: NAME` resolves to the set's anchored point now, never a stale hand-copied coordinate;
+    #  * a figure that is not in this shot's cast is never on screen. Undeclared, the gate reports it
+    #    "not visible ... in 100 % of f0-39" - true, and useless, because the shot never staged it.
+    kept = []
+    for it in see:
+        if it.get("spot"):
+            pt = _spot_pt(it["spot"])
+            if pt is None:
+                raise SystemExit(f"shot {sid}: see spot {it['spot']!r} is not in sets/anchors.json")
+            it = {k: v for k, v in it.items() if k != "spot"} | {"at": list(pt)}
+        if it.get("id") and it["id"] not in figs:
+            print(f"  {sid}: see {it['id']} dropped (not cast in this shot)")
+            continue
+        kept.append(it)
+    s["compose"] = {"see": kept, "open": True}
     if raw:
         s["raw"] = raw
     SHOTS[sid] = s
@@ -60,7 +86,7 @@ shot("01", sets="town-gate",
            "leaver-b": {"walk": {"via": [[-1.4, 0.0, 2.0], [-0.8, 0.0, -8.0]], "start": 0, "speed": 0.17},
                         "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 60}, {"kind": "point", "f": "@sunset", "len": 26, "target": "gate"}]},
-     see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("02", sets="town-gate",
      # the lantern in every hand: the plant the twist pays off. Straight down the road at waist height.
@@ -109,7 +135,7 @@ shot("07", sets="town-gate",
            "leaver-a": {"walk": {"via": [[-0.6, 0.0, -1.0], [-0.4, 0.0, -9.0]], "start": 0, "speed": 0.16},
                         "facing": 0}},
      acts={"leaver-a": [{"kind": "lift", "f": "@lantern", "len": 26}]},
-     see=[{"id": "leaver-a"}, {"name": "lantern", "at": [-0.4, 1.5, -4.0], "f": [0, "end"]}],
+     see=[{"id": "leaver-a"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}],
      raw={"tags": ["exit:kid@0-8"]})
 
 shot("08", sets="town-gate",
@@ -130,7 +156,7 @@ shot("09", sets="town-gate",
      acts={"kid": [{"kind": "talk", "f": 0, "len": 30}],
            "smith": [{"kind": "point", "f": "@loud", "len": 22, "target": "bell"}],
            "baker": [{"kind": "wave", "f": "@small", "len": 20}]},
-     see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("10", sets="town-gate",
      cam={"shot": "medium", "subject": "smith", "move": "track", "azimuth": -8, "azimuthTo": 14,
@@ -168,7 +194,7 @@ shot("14", sets="town-gate",
           "elevation": -6, "elevationTo": -10, "fov": 36, "fovTo": 30, "blend": 0.4},
      figs={"kid": {"at": [2.0, 0.0, 4.0], "facing": 10, "look": "cam"}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "expr", "f": "@leave", "expr": "angry"}]},
-     see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 5: the adults have reasons
 shot("15", sets="town-gate",
@@ -215,7 +241,7 @@ shot("20", sets="night-yard",
           "elevation": -4, "elevationTo": 2, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"kid": {"at": [-1.6, 0.0, 3.4], "facing": 150, "look": "dirt"}},
      acts={"kid": [{"kind": "reach", "f": "@lantern", "len": 28}]},
-     see=[{"name": "lantern", "at": [-2.4, 0.2, 4.6], "f": [0, "end"]}])
+     see=[{"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 7: the person who should know refuses
 shot("21", sets="night-yard",
@@ -230,7 +256,7 @@ shot("22", sets="night-yard",
           "elevation": 2, "elevationTo": 0, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"mayor": {"at": [0.6, 0.0, -3.2], "facing": 180, "look": "kid"}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "headShake", "f": "@time", "len": 26}]},
-     see=[{"id": "mayor"}, {"name": "lantern", "at": [-2.4, 0.2, 4.6], "f": [0, "end"]}])
+     see=[{"id": "mayor"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
 
 shot("23", sets="night-yard",
      cam={"shot": "wide", "subject": "mayor", "move": "pull_back", "azimuth": 12, "azimuthTo": -18,
@@ -276,7 +302,7 @@ shot("28", sets="night-road",
      figs={"kid": {"at": [0.0, 0.0, 22.0], "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "turn", "f": "@easy", "len": 20}],
            },
-     see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, 0], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("29", sets="night-road",
      cam={"shot": "hero", "subject": "kid", "move": "low_hero", "azimuth": -14, "azimuthTo": 2,
@@ -290,7 +316,7 @@ shot("30", sets="night-road",
           "elevation": 8, "elevationTo": 4, "fov": 48, "fovTo": 42, "blend": 0.55},
      figs={"kid": {"at": [0.0, 0.0, 30.0], "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "point", "f": "@folding", "len": 18, "target": "gate"}]},
-     see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, 0], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("31", sets="night-road",
      cam={"shot": "closeup", "subject": "detail:torch", "move": "push", "azimuth": -40, "azimuthTo": -18,
@@ -369,7 +395,7 @@ shot("40", sets="night-road",
           "elevation": 2, "elevationTo": 0, "fov": 40, "fovTo": 32, "blend": 0.3},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"}},
      acts={"lum": [{"kind": "lift", "f": "@lantern", "len": 28}, {"kind": "expr", "f": "@lantern", "expr": "happy"}]},
-     see=[{"id": "lum"}, {"name": "lantern", "at": [-1.8, 1.4, 46.0], "f": [0, "end"]}])
+     see=[{"id": "lum"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
 
 shot("41", sets="night-road",
      cam={"shot": "two_shot", "subject": "two:kid,lum", "move": "arc", "azimuth": -28, "azimuthTo": 6,
@@ -384,7 +410,7 @@ shot("42", sets="night-road",
           "elevation": 0, "elevationTo": -4, "fov": 36, "fovTo": 30, "blend": 0.28},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"}},
      acts={"lum": [{"kind": "present", "f": 0, "len": 30}]},
-     see=[{"name": "lanterns", "at": [-1.8, 1.3, 46.2], "f": [0, "end"]}])
+     see=[{"name": "lanterns", "spot": "lanterns", "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 14: the reason, and the mayor's hand in it
 shot("43", sets="night-road",
@@ -420,7 +446,7 @@ shot("46", sets="town-dawn",
            "leaver-b": {"at": [3.4, 0.0, 8.2], "facing": 180}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@night", "len": 28}],
            "kid": [{"kind": "talk", "f": "@single", "len": 22}]},
-     see=[{"id": "mayor"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
+     see=[{"id": "mayor"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("47", sets="town-dawn",
      cam={"shot": "two_shot", "subject": "two:mayor,kid", "move": "orbit", "azimuth": -30, "azimuthTo": 12,
@@ -438,7 +464,7 @@ shot("48", sets="town-dawn",
            "kid": {"at": [0.2, 0.0, 4.6], "facing": 180}},
      acts={"kid": [{"kind": "reach", "f": "@want", "len": 24}],
            "mayor": [{"kind": "present", "f": "@want", "len": 24}]},
-     see=[{"name": "lantern", "at": [0.4, 1.2, 4.0], "f": [0, "end"]}])
+     see=[{"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 16: nobody leaves alone (the twin of 15)
 shot("49", sets="town-dawn",
@@ -451,7 +477,7 @@ shot("49", sets="town-dawn",
            "leaver-a": {"walk": {"via": [[-1.4, 0.0, 4.0], [-1.2, 0.0, -3.0]], "start": 4, "speed": 0.13},
                         "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 20}]},
-     see=[{"id": "kid"}, {"id": "mayor"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"id": "mayor"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("50", sets="town-dawn",
      cam={"shot": "macro_wide", "subject": "detail:gate", "move": "rise", "azimuth": 18, "azimuthTo": -10,
@@ -461,7 +487,7 @@ shot("50", sets="town-dawn",
            "leaver-c": {"walk": {"via": [[-1.0, 0.0, 2.0], [-0.8, 0.0, -5.0]], "start": 0, "speed": 0.14},
                         "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 18}]},
-     see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 17: the reason rewrites the hook
 shot("51", sets="town-dawn",
@@ -469,7 +495,7 @@ shot("51", sets="town-dawn",
           "elevation": -2, "elevationTo": -8, "fov": 36, "fovTo": 30, "blend": 0.4},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180, "look": "kid"}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@alone", "len": 24}]},
-     see=[{"id": "mayor"}, {"name": "lantern", "at": [0.6, 1.4, 3.4], "f": [0, "end"]}])
+     see=[{"id": "mayor"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
 
 shot("52", sets="town-dawn",
      cam={"shot": "closeup", "subject": "kid", "move": "push", "azimuth": 12, "azimuthTo": 2,
@@ -489,7 +515,7 @@ shot("53", sets="town-dawn",
            "leaver-b": {"walk": {"via": [[2.4, 0.0, 1.0], [2.2, 0.0, -7.0]], "start": 6, "speed": 0.15},
                         "facing": 0}},
      acts={},
-     see=[{"id": "kid"}, {"name": "gate", "at": [0, 2.6, -3], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 # ---------------------------------------------------------------- beat 18: the button
 shot("54", sets="town-gate",
@@ -498,7 +524,7 @@ shot("54", sets="town-gate",
      figs={"kid": {"at": [0.6, 0.0, 6.4], "facing": 180, "look": "cam"}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "lift", "f": "@lantern", "len": 26},
                    {"kind": "wave", "f": "@lit", "len": 24}]},
-     see=[{"id": "kid"}, {"name": "lantern", "at": [0.6, 1.3, 6.4], "f": [0, "end"]}])
+     see=[{"id": "kid"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
 
 
 PROJECT = {

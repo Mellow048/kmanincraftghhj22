@@ -26,6 +26,11 @@ on:
         required: false
         type: string
         default: "45"
+      gate_only:
+        description: "Stop after the staging gate (stage + build + check, no frames). The worlds it staged are committed so the gate can be re-run locally."
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -150,7 +155,7 @@ jobs:
         # The gate needs compiled world.json files, which only exist after mc-stage, which needs the Minecraft asset
         # manifest the dev sandbox does not have. Committing them lets the gate be re-run locally in seconds instead
         # of a ~10 minute CI round per staging fix. Only on a failing run, so a good render never sees this.
-        if: failure()
+        if: failure() || inputs.gate_only
         env:
           COMPOSITION: ${{ inputs.composition }}
         run: |
@@ -171,13 +176,21 @@ jobs:
 
       - name: Split into chunks
         id: plan
+        if: ${{ !inputs.gate_only }}
         env:
           COMPOSITION: ${{ inputs.composition }}
           SCALE: ${{ inputs.scale }}
         run: node scripts/render-plan.mjs "$COMPOSITION" --scale "$SCALE"
 
+      - name: Gate only - stop here
+        if: ${{ inputs.gate_only }}
+        run: |
+          echo "::notice title=gate only::staging finished; no frames planned, no render. The worlds are committed."
+          echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
+
   render:
     name: Frames ${{ matrix.from }}-${{ matrix.to }}
+    if: ${{ !inputs.gate_only }}
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -259,6 +272,7 @@ jobs:
 
   deliver:
     name: Join and deliver
+    if: ${{ !inputs.gate_only }}
     needs: [plan, render]
     runs-on: ubuntu-latest
     timeout-minutes: 30
