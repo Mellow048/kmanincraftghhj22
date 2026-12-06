@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """
-Copy-paste runnable template for an `explainer` short (Zack-D style visual proof).
-
-Key channel rules baked into this template:
-  1. Bright, high-contrast open-+Z classroom / workshop set.
-  2. Never say medical/brain jargon over unrelated redstone props — match props directly to the metaphor!
-  3. Use `signs`, `items`, `doors`, `floor_crack` so concepts are concrete visually on every shot.
+Copy-paste runnable template for an `explainer` short (Zack-D style visual proof with 3D camera variety).
 
 Usage:
   python3 templates/explainer_template.py <slug>
@@ -24,32 +19,37 @@ from safecraft import ShotBuilder, Stage
 
 def build_sets(proj_dir: Path) -> None:
     sets_dir = proj_dir / "sets"
-    st = Stage(sky="day", fog_near=28, fog_far=96)
-    st.set_ground(x0=-20, x1=42, path_z=(4, 7), path_block="oak_planks")
-    st.add_trees([-14, 10, 32], z=-9, h=5)
 
-    # Zone A: Cottage threshold with opening oak door
-    h1 = st.add_house(-3, z0=-3, w=6, d=5, wall="oak_planks", roof="spruce_planks", door="open")
-    st.add_lamp(-5, 2, lit=True, use_lamp=True)
+    # Scene A: Cottage Threshold (isolated) + wood beam wipe on right
+    st_a = Stage(sky="day", fog_near=28, fog_far=96)
+    st_a.set_ground(x0=-16, x1=16, z0=-10, z1=14, path_z=(1, 7), path_block="oak_planks")
+    st_a.add_trees([-10, 8], z=-8, h=5)
+    h1 = st_a.add_house(-3, z0=-4, w=6, d=5, wall="oak_planks", roof="spruce_planks", door="open")
+    st_a.add_lamp(-5, 2, lit=True, use_lamp=True)
+    st_a.add_wipe_pillar(5, 5, h=5, block="oak_log")
+    Stage.write_variant(sets_dir, "scene-a", st_a.build_voxel("scene-a"), backdrop_seed=24)
 
-    # Zone B: Clean two-room comparison lab / classroom
-    cls = st.add_classroom(14, z0=-1)
-    st.add_lamp(13, 2, lit=False, use_lamp=True)
-    st.add_lamp(20, 2, lit=True, use_lamp=True)
+    # Scene B: Dual-Folder Lab (isolated)
+    st_b = Stage(sky="day", fog_near=28, fog_far=96)
+    st_b.set_ground(x0=8, x1=32, z0=-10, z1=14, path_z=(1, 7), path_block="oak_planks")
+    cls = st_b.add_classroom(14, z0=-1)
+    st_b.add_lamp(13, 2, lit=False, use_lamp=True)
+    st_b.add_lamp(20, 2, lit=True, use_lamp=True)
+    st_b.add_wipe_pillar(12, 5, h=5, block="oak_log")
+    Stage.write_variant(sets_dir, "scene-b", st_b.build_voxel("scene-b"), backdrop_seed=30)
 
     spots = {
         "h1_door": h1["door_at"],
         "h1_front": h1["front"],
         "h1_inside": h1["inside"],
         "front_seat": cls["front_seat"],
-        "back_seat": cls["back_seat"],
     }
-    Stage.write_variant(sets_dir, "main", st.build_voxel("main"), backdrop_seed=24)
     Stage.write_anchors(
         sets_dir,
-        "main",
+        "scene-a",
         ["01", "02", "03", "04", "05", "06"],
         {"hero": spots["h1_front"], "colead": spots["front_seat"]},
+        shot_sets={"03": "scene-b", "04": "scene-b", "05": "scene-b"},
     )
     (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
 
@@ -58,18 +58,19 @@ def build_autokey(proj_dir: Path) -> None:
     spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
     sb = ShotBuilder("explainer")
 
-    # 01 HOOK (loop start == 06 end): clear question sign + surprised hero
+    # 01 HOOK: 3/4 Portrait Closeup on Hero's shock + question mark sign
     sb.add_shot(
         "01",
-        subject="two:hero,colead",
-        shot="two_shot",
+        set_name="scene-a",
+        subject="hero",
+        shot="three_quarter",
         figs={
-            "hero": {"at": [-0.8, 0.0, 5.6], "facing": -10, "look": "cam"},
-            "colead": {"at": [1.1, 0.0, 5.0], "facing": 40, "look": "hero"},
+            "hero": {"at": [-0.8, 0.0, 5.4], "facing": -18, "look": "cam"},
+            "colead": {"at": [1.1, 0.0, 4.8], "facing": 35, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "expr", "f": 4, "expr": "shock"}, {"kind": "badge", "f": 10, "len": 40, "badge": "?"}],
-            "colead": [{"kind": "point", "f": 16, "target": [-0.8, 1.2, 5.6], "len": 30}],
+            "colead": [{"kind": "point", "f": 16, "target": [-0.8, 1.2, 5.4], "len": 30}],
         },
         raw={
             "doors": [{"at": spots["h1_door"], "hinge": "-x", "opens": "+z", "open": [[0, 0], [18, 1]]}],
@@ -77,31 +78,35 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 02 THRESHOLD ACTION: hero walks across threshold and wipes blank
+    # 02 THRESHOLD ACTION: Lead-in Reaction shot -> wipe out past wood pillar
     sb.add_shot(
         "02",
+        set_name="scene-a",
         subject="hero",
-        shot="medium",
+        shot="lead_front",
+        wipe_out=True,
         figs={
-            "hero": {"walk": {"via": [spots["h1_inside"], [0.5, 0.0, 5.4]], "frames": [0, 38]}, "look": "cam"},
-            "colead": {"at": [2.2, 0.0, 5.6], "facing": 25, "look": "hero"},
+            "hero": {"walk": {"via": [spots["h1_inside"], [0.4, 0.0, 5.2]], "start": 0, "speed": 0.14}, "look": "cam"},
+            "colead": {"at": [2.0, 0.0, 5.4], "facing": 25, "look": "hero"},
         },
-        acts={"hero": [{"kind": "doubleTake", "f": 40}, {"kind": "shrug", "f": 52, "len": 26}]},
+        acts={"hero": [{"kind": "doubleTake", "f": 38}, {"kind": "shrug", "f": 50, "len": 24}]},
         raw={"doors": [{"at": spots["h1_door"], "hinge": "-x", "opens": "+z", "open": [[0, 1]]}]},
     )
 
-    # 03 RESET VISUAL: floor crack boundary line across doorway threshold
-    bfx, oln = ShotBuilder.floor_crack(-1, 3, 2, 3, f=14, color="#ffd84d")
+    # 03 RESET VISUAL (Scene B via invisible wood-pillar wipe cut): High-angle boundary comparison
+    bfx, oln = ShotBuilder.floor_crack(17, 1, 18, 5, f=14, color="#ffd84d")
     sb.add_shot(
         "03",
+        set_name="scene-b",
         cut=True,
+        wipe_in=True,
         subject="two:colead,hero",
-        shot="wide",
+        shot="high_angle",
         figs={
-            "colead": {"at": [16.5, 0.0, 4.8], "facing": -40, "look": "cam"},
-            "hero": {"at": [18.5, 0.0, 5.4], "facing": 20, "look": "colead"},
+            "colead": {"at": [16.5, 0.0, 4.8], "facing": -35, "look": "cam"},
+            "hero": {"at": [18.5, 0.0, 5.2], "facing": 25, "look": "colead"},
         },
-        acts={"colead": [{"kind": "talk", "f": 4, "len": 48}, {"kind": "point", "f": 24, "target": [18.5, 1.2, 5.4], "len": 30}]},
+        acts={"colead": [{"kind": "talk", "f": 4, "len": 44}, {"kind": "point", "f": 24, "target": [18.5, 1.2, 5.2], "len": 28}]},
         raw={
             "blockfx": bfx,
             "outlines": oln,
@@ -112,42 +117,45 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 04 PROP REVEAL: diamond item drops neatly in front between Hero & Colead inside Room 1
+    # 04 PROP REVEAL: Prop Close-Up / Push on diamond dropping between them
     sb.add_shot(
         "04",
-        subject="two:hero,colead",
-        shot="two_shot",
+        set_name="scene-b",
+        subject="hero",
+        shot="face_closeup",
         figs={
-            "hero": {"at": [16.5, 0.0, 5.0], "facing": -35, "look": "cam"},
+            "hero": {"at": [16.5, 0.0, 5.0], "facing": -30, "look": "cam"},
             "colead": {"at": [18.5, 0.0, 5.2], "facing": 35, "look": "hero"},
         },
-        acts={"hero": [{"kind": "place", "f": 16, "target": [17.5, 0.4, 5.4]}, {"kind": "expr", "f": 20, "expr": "grin"}]},
+        acts={"hero": [{"kind": "place", "f": 16, "target": [17.5, 0.4, 5.4]}, {"kind": "expr", "f": 20, "expr": "happy"}]},
         raw={"items": [{"item": "diamond", "from": [17.5, 1.8, 5.4], "land": [17.5, 0.25, 5.4], "f": 18, "dur": 10}]},
     )
 
-    # 05 CONTRASTING PAYOFF: stepping through swaps active scene
+    # 05 CONTRASTING PAYOFF: OTS over Colead onto Hero crossing into Room 2
     sb.add_shot(
         "05",
-        subject="two:hero,colead",
-        shot="two_shot",
+        set_name="scene-b",
+        subject="colead",
+        shot="over_shoulder",
         figs={
-            "hero": {"walk": {"via": [[16.5, 0.0, 4.8], [20.2, 0.0, 4.8]], "frames": [0, 36]}, "look": "cam"},
-            "colead": {"at": [22.0, 0.0, 5.2], "facing": 20, "look": "hero"},
+            "colead": {"at": [16.8, 0.0, 5.2], "facing": -85, "look": "hero"},
+            "hero": {"walk": {"via": [[18.0, 0.0, 5.0], [20.4, 0.0, 4.8]], "start": 0, "speed": 0.12}, "facing": -60, "look": "cam"},
         },
-        acts={"hero": [{"kind": "nod", "f": 40, "n": 2}], "colead": [{"kind": "talk", "f": 6, "len": 40}]},
+        acts={"hero": [{"kind": "nod", "f": 38, "n": 2}], "colead": [{"kind": "talk", "f": 6, "len": 40}]},
     )
 
-    # 06 LOOP PUNCHLINE: glide back to initial porch spot (matches 01)
+    # 06 LOOP PUNCHLINE: Cut back to isolated Scene A opening pose
     sb.add_shot(
         "06",
+        set_name="scene-a",
         cut=True,
-        subject="two:hero,colead",
-        shot="two_shot",
+        subject="hero",
+        shot="three_quarter",
         figs={
-            "hero": {"at": [-0.8, 0.0, 5.6], "facing": -10, "look": "cam"},
-            "colead": {"at": [1.1, 0.0, 5.0], "facing": 40, "look": "hero"},
+            "hero": {"at": [-0.8, 0.0, 5.4], "facing": -18, "look": "cam"},
+            "colead": {"at": [1.1, 0.0, 4.8], "facing": 35, "look": "hero"},
         },
-        acts={"hero": [{"kind": "expr", "f": 8, "expr": "grin"}, {"kind": "wave", "f": 18, "len": 30}]},
+        acts={"hero": [{"kind": "expr", "f": 8, "expr": "happy"}, {"kind": "wave", "f": 18, "len": 30}]},
         raw={"doors": [{"at": spots["h1_door"], "hinge": "-x", "opens": "+z", "open": [[0, 1], [48, 0]]}]},
     )
 

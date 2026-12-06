@@ -5,6 +5,21 @@ import type { MobModel } from "./models";
 
 export type MobExpr = "neutral" | "shock" | "happy" | "sad" | "angry" | "worried" | "excited";
 
+const EXPR_ALIASES: Record<string, MobExpr> = {
+  neutral: "neutral",
+  shock: "shock", terror: "shock", dazed: "shock",
+  happy: "happy", grin: "happy", smile: "happy", smile_closed: "happy", joy: "happy", relief: "happy", relief_open: "happy", smug: "happy", slygrin: "happy", wink: "happy",
+  sad: "sad", cry: "sad",
+  angry: "angry", furious: "angry", determined: "angry", stern: "angry", disgust: "angry",
+  worried: "worried", nervous: "worried", fear: "worried", pained: "worried", confused: "worried", skeptic: "worried", sheepish: "worried", suspicious: "worried",
+  excited: "excited", laugh: "excited", biggrin: "excited", aha: "excited", idea: "excited", awe: "excited",
+};
+
+export function normalizeMobExpr(raw?: string): MobExpr | null {
+  if (!raw) return "neutral";
+  return EXPR_ALIASES[raw] ?? null;
+}
+
 export const EXPR_POP_SEC = 0.30;
 
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
@@ -89,8 +104,10 @@ export function buildExprPlane(model: MobModel, baseTex?: THREE.Texture): { mesh
   return { mesh, isPiglin, skinHex: isPiglin ? "" : sampleSkinHex(baseTex) };
 }
 
-export function getExprTexture(expr: MobExpr, isPiglin: boolean, skinHex: string): THREE.CanvasTexture | null {
-  if (expr === "neutral") return null;
+export function getExprTexture(expr: MobExpr | string, isPiglin: boolean, skinHex: string): THREE.CanvasTexture | null {
+  const norm = normalizeMobExpr(expr);
+  if (!norm || norm === "neutral") return null;
+  expr = norm;
   const key = `${expr}|${isPiglin ? "pig" : skinHex}`;
   const cached = texCache.get(key);
   if (cached) return cached;

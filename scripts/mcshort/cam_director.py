@@ -40,21 +40,35 @@ MOVES = {
 
 SHOT_PRESETS = {
     "establishing":     {"move": "orbit",        "size": "wide",   "sizeTo": "full",   "azimuth": -32, "azimuthTo": -14, "elevation": 10, "elevationTo": 6,  "fov": 54, "fovTo": 48, "headroom": 0.22},
-    "wide":             {"move": "orbit",        "size": "wide",   "sizeTo": "full",   "azimuth": -18, "azimuthTo": 16,  "elevation": 8,  "elevationTo": 5,  "fov": 52, "fovTo": 46, "headroom": 0.22},
-    "medium":           {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": -14, "azimuthTo": 14,  "elevation": 4,  "elevationTo": 3,  "fov": 44, "fovTo": 40, "headroom": 0.19},
-    "closeup":          {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -12, "azimuthTo": 10,  "elevation": 2,  "elevationTo": 0,  "fov": 44, "fovTo": 38, "headroom": 0.19},
-    "face_closeup":     {"move": "face_closeup", "size": "medium", "sizeTo": "close",  "azimuth": 10,  "azimuthTo": -10, "elevation": 2,  "elevationTo": 0,  "fov": 42, "fovTo": 38, "headroom": 0.19},
-    "reaction_closeup": {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -10, "azimuthTo": 8,   "elevation": 2,  "elevationTo": 0,  "fov": 42, "fovTo": 38, "headroom": 0.19},
-    "two_shot":         {"move": "orbit",        "size": "full",   "sizeTo": "full",   "azimuth": -16, "azimuthTo": 16,  "elevation": 5,  "elevationTo": 4,  "fov": 48, "fovTo": 44, "headroom": 0.21},
-    "prop_closeup":     {"move": "push",         "size": "full",   "sizeTo": "close",  "azimuth": 14,  "azimuthTo": -6,  "elevation": 14, "elevationTo": 10, "fov": 42, "fovTo": 34, "headroom": 0.24},
-    "over_shoulder":    {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 128, "azimuthTo": 108, "elevation": 6,  "elevationTo": 4,  "fov": 46, "fovTo": 42, "headroom": 0.18},
-    "ots_dialogue":     {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 134, "azimuthTo": 114, "elevation": 7,  "elevationTo": 5,  "fov": 46, "fovTo": 40, "headroom": 0.18},
-    "hero":             {"move": "low_hero",     "size": "full",   "sizeTo": "medium", "azimuth": 22,  "azimuthTo": 12,  "elevation": 2,  "elevationTo": -6, "fov": 44, "fovTo": 38, "headroom": 0.18},
+    "wide":             {"move": "orbit",        "size": "wide",   "sizeTo": "full",   "azimuth": -22, "azimuthTo": 18,  "elevation": 8,  "elevationTo": 5,  "fov": 52, "fovTo": 46, "headroom": 0.25},
+    "three_quarter":    {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": -30, "azimuthTo": -16, "elevation": 5,  "elevationTo": 3,  "fov": 44, "fovTo": 40, "headroom": 0.20},
+    "medium":           {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": -18, "azimuthTo": 16,  "elevation": 4,  "elevationTo": 3,  "fov": 44, "fovTo": 40, "headroom": 0.20},
+    "closeup":          {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -16, "azimuthTo": 10,  "elevation": 2,  "elevationTo": 0,  "fov": 44, "fovTo": 36, "headroom": 0.19},
+    "face_closeup":     {"move": "face_closeup", "size": "medium", "sizeTo": "close",  "azimuth": 14,  "azimuthTo": -10, "elevation": 2,  "elevationTo": 0,  "fov": 42, "fovTo": 36, "headroom": 0.19},
+    "reaction_closeup": {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -14, "azimuthTo": 8,   "elevation": 2,  "elevationTo": 0,  "fov": 40, "fovTo": 34, "headroom": 0.19},
+    "ecu_eye":          {"move": "hold",         "size": "close",  "sizeTo": "ecu",    "azimuth": 6,   "azimuthTo": -6,  "elevation": 1,  "elevationTo": 1,  "fov": 34, "fovTo": 28, "headroom": 0.16},
+    "two_shot":         {"move": "orbit",        "size": "full",   "sizeTo": "full",   "azimuth": -22, "azimuthTo": 18,  "elevation": 5,  "elevationTo": 4,  "fov": 46, "fovTo": 42, "headroom": 0.26},
+    "prop_closeup":     {"move": "push",         "size": "full",   "sizeTo": "close",  "azimuth": 18,  "azimuthTo": -8,  "elevation": 14, "elevationTo": 10, "fov": 42, "fovTo": 34, "headroom": 0.24},
+    "over_shoulder":    {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 134, "azimuthTo": 122, "elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 38, "headroom": 0.18},
+    "ots_left":         {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 136, "azimuthTo": 124, "elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 38, "headroom": 0.18},
+    "ots_right":        {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": -136,"azimuthTo": -124,"elevation": 5,  "elevationTo": 4,  "fov": 44, "fovTo": 38, "headroom": 0.18},
+    "ots_dialogue":     {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": 134, "azimuthTo": 118, "elevation": 6,  "elevationTo": 4,  "fov": 44, "fovTo": 38, "headroom": 0.18},
+    "hero":             {"move": "low_hero",     "size": "full",   "sizeTo": "medium", "azimuth": 22,  "azimuthTo": 12,  "elevation": -3, "elevationTo": -8, "fov": 42, "fovTo": 36, "headroom": 0.18},
+    "low_angle":        {"move": "low_hero",     "size": "full",   "sizeTo": "medium", "azimuth": -24, "azimuthTo": -12, "elevation": -6, "elevationTo": -10,"fov": 42, "fovTo": 36, "headroom": 0.18},
+    "high_angle":       {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -26, "azimuthTo": 14,  "elevation": 28, "elevationTo": 22, "fov": 50, "fovTo": 44, "headroom": 0.24},
+    "dutch":            {"move": "push",         "size": "medium", "sizeTo": "close",  "azimuth": -20, "azimuthTo": 12,  "elevation": 4,  "elevationTo": 2,  "fov": 46, "fovTo": 38, "headroom": 0.20, "roll": -10, "rollTo": -13},
+    "follow_rear":      {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": 162, "azimuthTo": 172, "elevation": 8,  "elevationTo": 6,  "fov": 46, "fovTo": 42, "headroom": 0.20},
+    "lead_front":       {"move": "track",        "size": "full",   "sizeTo": "medium", "azimuth": -12, "azimuthTo": 12,  "elevation": 4,  "elevationTo": 2,  "fov": 44, "fovTo": 38, "headroom": 0.20},
+    "ground_level":     {"move": "track",        "size": "wide",   "sizeTo": "full",   "azimuth": -22, "azimuthTo": 14,  "elevation": -10,"elevationTo": -7, "fov": 48, "fovTo": 42, "headroom": 0.26},
+    "overhead":         {"move": "hold",         "size": "wide",   "sizeTo": "wide",   "azimuth": 0,   "azimuthTo": 18,  "elevation": 56, "elevationTo": 48, "fov": 54, "fovTo": 50, "headroom": 0.26},
+    "static_lock":      {"move": "hold",         "size": "medium", "sizeTo": "medium", "azimuth": 18,  "azimuthTo": 18,  "elevation": 4,  "elevationTo": 4,  "fov": 42, "fovTo": 42, "headroom": 0.20},
+    "dolly_zoom":       {"move": "push",         "size": "full",   "sizeTo": "medium", "azimuth": 8,   "azimuthTo": -6,  "elevation": 2,  "elevationTo": 0,  "fov": 58, "fovTo": 30, "headroom": 0.19},
+    "whip_pan":         {"move": "whip",         "size": "full",   "sizeTo": "full",   "azimuth": 20,  "azimuthTo": 78,  "elevation": 4,  "elevationTo": 4,  "fov": 46, "fovTo": 46, "headroom": 0.22, "ease": "expoIn", "blur": True},
     "dolly_focus":      {"move": "orbit",        "size": "full",   "sizeTo": "medium", "azimuth": -42, "azimuthTo": 24,  "elevation": 7,  "elevationTo": 3,  "fov": 46, "fovTo": 38, "headroom": 0.18},
     "spot_distant":     {"move": "orbit",        "size": "wide",   "sizeTo": "medium", "azimuth": -18, "azimuthTo": 10,  "elevation": 14, "elevationTo": 6,  "fov": 52, "fovTo": 34, "headroom": 0.20, "blend": 0.70},
-    "macro_wide":       {"move": "orbit",        "size": "wide",   "sizeTo": "wide",   "azimuth": -24, "azimuthTo": 20,  "elevation": 16, "elevationTo": 10, "fov": 56, "fovTo": 50, "headroom": 0.20},
-    "macro_spectacle":  {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -30, "azimuthTo": 18,  "elevation": 22, "elevationTo": 12, "fov": 56, "fovTo": 48, "headroom": 0.18},
-    "pull_back":        {"move": "pull_back",    "size": "medium", "sizeTo": "wide",   "azimuth": 12,  "azimuthTo": -12, "elevation": 5,  "elevationTo": 10, "fov": 40, "fovTo": 52, "headroom": 0.20},
+    "macro_wide":       {"move": "orbit",        "size": "wide",   "sizeTo": "wide",   "azimuth": -24, "azimuthTo": 20,  "elevation": 16, "elevationTo": 10, "fov": 56, "fovTo": 50, "headroom": 0.24},
+    "macro_spectacle":  {"move": "crane",        "size": "wide",   "sizeTo": "full",   "azimuth": -30, "azimuthTo": 18,  "elevation": 22, "elevationTo": 12, "fov": 56, "fovTo": 48, "headroom": 0.22},
+    "pull_back":        {"move": "pull_back",    "size": "medium", "sizeTo": "wide",   "azimuth": 12,  "azimuthTo": -12, "elevation": 5,  "elevationTo": 10, "fov": 40, "fovTo": 52, "headroom": 0.22},
 }
 
 
@@ -115,7 +129,18 @@ def _slerp_vec(a, b, w: float):
     return _norm(_add(_add(_mul(a, c), _mul(_cross(axis, a), sn)), _mul(axis, _dot(axis, a) * (1.0 - c))))
 
 
-def _aim_pose(pos, tgt, fov: float, aspect: float, x_ndc: float, y_ndc: float):
+def _roll_up(fvec, roll_deg: float):
+    if abs(roll_deg) < 1e-3:
+        return None
+    fwd = _norm(fvec)
+    world_up = [0.0, 1.0, 0.0] if abs(fwd[1]) < 0.96 else [0.0, 0.0, -1.0]
+    right = _norm(_cross(fwd, world_up))
+    up0 = _norm(_cross(right, fwd))
+    r = roll_deg * DEG
+    return _norm(_add(_mul(up0, math.cos(r)), _mul(right, math.sin(r))))
+
+
+def _aim_pose(pos, tgt, fov: float, aspect: float, x_ndc: float, y_ndc: float, roll_deg: float = 0.0):
     """Exact port of Sketch_Engine aimPose: place target point T at screen NDC (x_ndc, y_ndc)."""
     dh = _sub(tgt, pos)
     tan_h = math.tan(fov * DEG * 0.5)
@@ -125,8 +150,12 @@ def _aim_pose(pos, tgt, fov: float, aspect: float, x_ndc: float, y_ndc: float):
     pitch = _clamp(pitch, -1.42, 1.42)
     yaw = yh + math.atan(x_ndc * tan_h * aspect)
     fvec = [math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch)]
-    return {"pos": list(pos), "look": _add(pos, _mul(fvec, 10.0)), "fov": float(fov),
-            "tgt": list(tgt), "xndc": float(x_ndc), "yndc": float(y_ndc)}
+    res = {"pos": list(pos), "look": _add(pos, _mul(fvec, 10.0)), "fov": float(fov),
+           "tgt": list(tgt), "xndc": float(x_ndc), "yndc": float(y_ndc), "roll": float(roll_deg)}
+    up = _roll_up(fvec, roll_deg)
+    if up:
+        res["up"] = up
+    return res
 
 
 def _mix_pose(a, b, w: float, arc: float = 0.0, cells: set | None = None):
@@ -153,7 +182,8 @@ def _mix_pose(a, b, w: float, arc: float = 0.0, cells: set | None = None):
         tgt = _vlerp(a["tgt"], b["tgt"], w_t)
         x_ndc = _lerp(a.get("xndc", 0.0), b.get("xndc", 0.0), w)
         y_ndc = _lerp(a.get("yndc", 0.62), b.get("yndc", 0.62), w)
-        return _aim_pose(pos, tgt, fov, ASPECT, x_ndc, y_ndc)
+        roll_d = _lerp(a.get("roll", 0.0), b.get("roll", 0.0), w)
+        return _aim_pose(pos, tgt, fov, ASPECT, x_ndc, y_ndc, roll_d)
     ya = math.atan2(da[0], da[2])
     yb = math.atan2(db[0], db[2])
     dy = ((yb - ya + math.pi) % (2.0 * math.pi)) - math.pi
@@ -163,6 +193,11 @@ def _mix_pose(a, b, w: float, arc: float = 0.0, cells: set | None = None):
     pitch = _clamp(_lerp(pa, pb, w), -1.35, 1.35)
     vdir = [math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch)]
     res = {"pos": pos, "look": _add(pos, _mul(vdir, 10.0)), "fov": fov}
+    roll_d = _lerp(a.get("roll", 0.0), b.get("roll", 0.0), w)
+    up = _roll_up(vdir, roll_d)
+    if up:
+        res["up"] = up
+    res["roll"] = roll_d
     if "tgt" in b:
         res["tgt"] = list(b["tgt"])
         res["xndc"] = float(b.get("xndc", 0.0))
@@ -291,6 +326,8 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         subj_str = str(s["subject"]) if isinstance(s["subject"], str) else ""
         s["headroom"] = 0.12 if (subj_str.startswith("face:") or s["size1"] in ("close", "ecu")) else 0.14
     s["lead"] = float(s.get("lead", 0.0))
+    s["roll0"] = float(spec.get("roll", s.get("roll", 0.0)))
+    s["roll1"] = float(spec.get("rollTo", spec.get("roll", s.get("rollTo", s["roll0"]))))
     s["blend"] = float(s.get("blend", base["blend"]))
     s["arc"] = float(s.get("arc", base["arc"]))
     s["ease"] = str(s.get("ease", base["ease"]))
@@ -390,7 +427,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         ]
 
     pos = cand_pos(az, el)
-    if cells and (_blocked_pt(pos, cells) or _los_blocked(pos, S["top"], cells) or _los_blocked(pos, chest, cells)):
+    if cells and not s.get("wipe") and not s.get("keepAngle") and (_blocked_pt(pos, cells) or _los_blocked(pos, S["top"], cells) or _los_blocked(pos, chest, cells)):
         found = False
         for scale_d in (1.0, 0.82):
             for da in (0.0, 28.0, -28.0, 60.0, -60.0, 96.0, -96.0, 140.0, -140.0, 180.0):
@@ -404,8 +441,10 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
                     break
             if found:
                 break
-    pos = _clear_solid(pos, S["top"], cells)
-    return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]))
+    if not s.get("wipe"):
+        pos = _clear_solid(pos, S["top"], cells)
+    roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), e)
+    return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
 
 
 def _default_subject(s_spec: dict, keys: dict):
@@ -549,6 +588,6 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         delta = _sub(new_pos, pose["pos"])
         pose["pos"] = new_pos
         pose["look"] = _add(pose["look"], delta)
-        cam_keys.append(cam(f, pose["pos"], pose["look"], round(pose["fov"], 2), "linear"))
+        cam_keys.append(cam(f, pose["pos"], pose["look"], round(pose["fov"], 2), "linear", up=pose.get("up")))
     end_pose = eval_cam(float(n - 1))
     return cam_keys, end_pose, whips

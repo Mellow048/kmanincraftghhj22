@@ -32,12 +32,12 @@ from safecraft import TOPIC_CONFIGS  # noqa: E402
 
 TEMPLATE_SCRIPTS = {
     "in-this-town": [
-        "[01] In this town, nobody was allowed to let their lantern go out after sundown.",
-        "[02] Every evening at six, neighbors sat on their porches watching the amber glow.",
-        "[03] Until one winter midnight, the clock tower chimed and someone hid inside the alley.",
-        "[04] Suddenly, the cobblestones cracked wide open right underneath their boots.",
-        "[05] Down inside the silent chamber, they finally whispered what nobody else knew.",
-        "[06] And by sunrise, the town finally kept every lantern burning together.",
+        "[01] In this town, breaking just one promise turns someone who loves you into glass.",
+        "[02] At sunrise I swore to meet Maya here by sunset, and she waited with a warm smile.",
+        "[03] Across the storm gate, older kids mocked my coat and dared me to deny knowing her.",
+        "[04] Terrified of being laughed at, I looked straight past her and swore she was nobody.",
+        "[05] Freezing rain hit the glass overlook right as cracks spread beneath her shoes.",
+        "[06] Tears burning in my eyes, I knelt down and finally spoke the truth to save her.",
     ],
     "explainer": [
         "[01] Why does your brain go completely blank the moment you walk through a doorway?",

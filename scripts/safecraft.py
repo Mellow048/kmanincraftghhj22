@@ -46,6 +46,12 @@ SAFE_BLOCKS: dict[str, str] = {
     "oak_stairs_n": "oak_stairs[facing=north]",
     "oak_stairs_s": "oak_stairs[facing=south]",
     "glass": "glass",
+    "light_blue_glass": "light_blue_stained_glass",
+    "cyan_glass": "cyan_stained_glass",
+    "ice": "packed_ice",
+    "cracked_stone": "cracked_stone_bricks",
+    "oak_slab_bot": "oak_slab[type=bottom]",
+    "stone_slab_bot": "stone_brick_slab[type=bottom]",
     "oak_leaves": "oak_leaves",
     "bookshelf": "bookshelf",
     "diamond_block": "diamond_block",
@@ -78,11 +84,16 @@ CANONICAL_ACTS = {
     "handsBehindBack", "expr", "crouch", "badge",
 }
 
-CANONICAL_EXPRS = {
-    "neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed",
-    "pained", "smile", "smile_closed", "lick", "sly", "suspicious", "sad", "angry", "crosseyed", "slygrin",
-    "chew", "biggrin", "wink", "dead", "count", "aha", "skeptic", "determined", "sheepish", "awe",
-    "disgust", "fake_smile", "smug", "bored", "confused", "fear", "terror", "cry", "furious", "joy", "idea",
+CANONICAL_EXPRS = {"neutral", "shock", "happy", "sad", "angry", "worried", "excited"}
+
+EXPR_ALIASES: dict[str, str] = {
+    "neutral": "neutral",
+    "shock": "shock", "terror": "shock", "dazed": "shock",
+    "happy": "happy", "grin": "happy", "smile": "happy", "smile_closed": "happy", "joy": "happy", "relief": "happy", "relief_open": "happy", "smug": "happy", "slygrin": "happy",
+    "sad": "sad", "cry": "sad",
+    "angry": "angry", "furious": "angry", "determined": "angry", "stern": "angry",
+    "worried": "worried", "nervous": "worried", "fear": "worried", "pained": "worried", "confused": "worried", "skeptic": "worried",
+    "excited": "excited", "laugh": "excited", "biggrin": "excited", "aha": "excited", "idea": "excited",
 }
 
 TOPIC_CONFIGS: dict[str, dict] = {
@@ -90,10 +101,10 @@ TOPIC_CONFIGS: dict[str, dict] = {
         "shader": "default",
         "cameraStyle": "in-this-town",
         "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
-        "maxCuts": 1,
+        "maxCuts": 3,
         "cast": {
             "hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8},
-            "girl": {"mob": "player", "skin": "wide/server_friend_a", "h": 1.8},
+            "girl": {"mob": "player", "skin": "wide/itt_girl", "h": 1.8},
             "rival": {"mob": "player", "skin": "wide/server_bully", "h": 1.8},
             "friend": {"mob": "player", "skin": "wide/server_friend_c", "h": 1.8},
             "mom": {"mob": "player", "skin": "wide/server_mom", "h": 1.8},
@@ -234,13 +245,20 @@ class Stage:
             "inside": [dx + 0.5, 0.0, float(z0 + 1.6)],
         }
 
+    def add_wipe_pillar(self, x: int, z: int, h: int = 5, block: str = "oak_log") -> dict[str, list]:
+        """Foreground beam/trunk positioned to sweep across camera lens for an invisible wood-wipe cut."""
+        for y in range(0, h):
+            self.set(x, y, z, block)
+        return {"at": [float(x) + 0.5, 1.5, float(z) + 0.5], "cells": [[x, y, z] for y in range(0, h)]}
+
     def add_porch(self, x0: int, z0: int = 0, w: int = 5, wall: str = "spruce_planks") -> dict[str, list[float]]:
         self.fill(x0, -1, z0, x0 + w - 1, -1, z0 + 4, "oak_planks")
         self.fill(x0, 0, z0, x0 + w - 1, 3, z0, wall)
         mx = x0 + w // 2
-        self.set(mx, 0, z0 + 2, "oak_stairs_n")
+        # Place backrest slab 1m BEHIND seat pad [mx+0.5, 0.0, z0+2.6] so sitting legs/torso never clip stairs!
+        self.set(mx, 0, z0 + 1, "oak_stairs_n")
         self.set(x0 + 1, 2, z0 + 1, "lantern")
-        return {"seat": [mx + 0.5, 0.0, float(z0 + 3.3)], "center": [mx + 0.5, 0.0, float(z0 + 3.5)]}
+        return {"seat": [mx + 0.5, 0.0, float(z0 + 2.6)], "center": [mx + 0.5, 0.0, float(z0 + 3.2)]}
 
     def add_clock_tower(self, x0: int, z0: int = -3, h: int = 11) -> dict[str, list]:
         # Keeps belfry open at y=9 with gilded_blackstone frame; never places static bell block
@@ -286,11 +304,11 @@ class Stage:
         self.fill(x0, -1, z0, x0 + 5, -1, z0 + 5, "oak_planks")
         self.fill(x0, 0, z0, x0 + 5, 3, z0, "bricks")
         self.fill(x0 + 1, 1, z0, x0 + 4, 2, z0, "black_concrete")
-        self.set(x0 + 2, 0, z0 + 2, "oak_stairs_n")
-        self.set(x0 + 2, 0, z0 + 4, "oak_stairs_n")
+        self.set(x0 + 2, 0, z0 + 1, "oak_stairs_n")
+        self.set(x0 + 2, 0, z0 + 3, "oak_stairs_n")
         self.set(x0 + 1, 2, z0 + 1, "lantern")
         self.set(x0 + 4, 2, z0 + 1, "lantern")
-        return {"front_seat": [x0 + 2.5, 0.0, z0 + 2.8], "back_seat": [x0 + 2.5, 0.0, z0 + 4.6]}
+        return {"front_seat": [x0 + 2.5, 0.0, z0 + 2.5], "back_seat": [x0 + 2.5, 0.0, z0 + 4.4]}
 
     def add_void_chamber(self, cx: int = 94, w: int = 24, with_bench: bool = True) -> dict[str, list[float]]:
         x0, x1 = cx - w // 2, cx + w // 2
@@ -310,11 +328,13 @@ class Stage:
                 self.set(bx, 0, 2, "oak_stairs_n")
         return {
             "center": [float(cx), 0.0, 4.2],
-            "left_seat": [cx - 0.65, 0.0, 3.8],
-            "right_seat": [cx + 0.65, 0.0, 3.8],
+            "left_seat": [cx - 0.65, 0.0, 3.6],
+            "right_seat": [cx + 0.65, 0.0, 3.6],
         }
 
     def build_voxel(self, set_id: str, cameras: list[dict] | None = None) -> dict:
+        if "_" in set_id or any(c.isupper() for c in set_id):
+            raise ValueError(f"VoxelSet id '{set_id}' must be kebab-case (e.g. 'scene-a', never underscores!).")
         used_keys = sorted(set(self.grid.values()))
         palette = {k: SAFE_BLOCKS[k] for k in used_keys}
         ops = [{"op": "block", "at": [x, y, z], "block": k} for (x, y, z), k in sorted(self.grid.items())]
@@ -368,6 +388,9 @@ class ShotBuilder:
         self.shots: dict[str, dict] = {}
         self._last_x: float | None = None
         self._cuts = 0
+        self._shot_presets: list[str] = []
+        self._prev_set: str | None = None
+        self._prev_figs: set[str] = set()
 
     @staticmethod
     def floor_crack(x0: int, z0: int, x1: int, z1: int, f: int | str = 12,
@@ -416,15 +439,19 @@ class ShotBuilder:
         return [round(sum(p[0] for p in pts) / len(pts), 2), round(min(p[1] for p in pts), 2), round(sum(p[2] for p in pts) / len(pts), 2)]
 
     def add_shot(self, sid: str, *, set_name: str | None = None,
-                 subject=None, shot: str = "two_shot", blend: float = 0.16,
-                 fov: float = 48, fov_to: float = 44,
-                 elevation: float = 5, elevation_to: float = 4,
-                 azimuth: float = -8, azimuth_to: float = 8,
-                 min_d: float = 4.6, headroom: float | None = None,
+                 subject=None, shot: str = "three_quarter", blend: float = 0.22,
+                 fov: float | None = None, fov_to: float | None = None,
+                 elevation: float | None = None, elevation_to: float | None = None,
+                 azimuth: float | None = None, azimuth_to: float | None = None,
+                 roll: float | None = None, roll_to: float | None = None,
+                 min_d: float = 3.2, headroom: float | None = None,
                  figs: dict | None = None, acts: dict | None = None,
                  props: list | None = None, raw: dict | None = None,
                  compose: dict | None = None, shake: list | None = None,
                  speedlines: dict | None = None, cut: bool = False,
+                 wipe_out: bool = False, wipe_in: bool = False,
+                 wipe_az_in: float = 48.0, wipe_az_out: float = -78.0,
+                 card: str | None = None,
                  cam_overrides: dict | None = None) -> None:
         figs = {k: dict(v) for k, v in (figs or {}).items()}
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
@@ -452,11 +479,15 @@ class ShotBuilder:
                         f"Shot {sid}: unknown act kind '{k}' on '{afid}'. "
                         "Common acts: talk, wave, point, crouch, sit, reach, headDrop, headShake, doubleTake, shrug, nod, expr, badge."
                     )
-                if k == "expr" and a.get("expr") not in CANONICAL_EXPRS:
-                    raise ValueError(
-                        f"Shot {sid}: unknown expr '{a.get('expr')}' on '{afid}'. "
-                        "Use: grin, joy, sad, cry, shock, nervous, confused, angry, relief, laugh, aha."
-                    )
+                if k == "expr":
+                    raw_expr = str(a.get("expr") or "neutral")
+                    if raw_expr in EXPR_ALIASES:
+                        a["expr"] = EXPR_ALIASES[raw_expr]
+                    elif raw_expr not in CANONICAL_EXPRS:
+                        raise ValueError(
+                            f"Shot {sid}: unknown expr '{raw_expr}' on '{afid}'. "
+                            f"Use one of the 7 rendered 3D MobExpr values: {sorted(CANONICAL_EXPRS)}."
+                        )
                 if k in ("reach", "point", "punch", "place", "knock", "press") and isinstance(a.get("target"), list):
                     fspec = figs.get(afid, {})
                     fc = fspec.get("facing")
@@ -482,18 +513,13 @@ class ShotBuilder:
                     "Use ShotBuilder.floor_crack(x0, z0, x1, z1) for ground fissures!"
                 )
 
-        # Guard 2: detect actors facing north (abs(facing) > 80) when referenced directly as camera subject
+        # Guard 2: ONLY override facing=0 on frontal flat wide/two_shot/establishing shots so OTS, 3/4, rear, low/high stay truly 3D!
         orig_subject = subject
         subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
-        unsafe_facing = False
-        if isinstance(subj, str):
+        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str):
             check_ids = [x.strip() for x in (subj[4:].split(",") if subj.startswith("two:") else [subj.replace("face:", "")])]
-            for fid in check_ids:
-                fc = figs.get(fid, {}).get("facing")
-                if isinstance(fc, (int, float)) and abs(float(fc)) > 82:
-                    unsafe_facing = True
-        if unsafe_facing:
-            subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": min_d}
+            if any(isinstance(figs.get(fid, {}).get("facing"), (int, float)) and abs(float(figs[fid]["facing"])) > 82 for fid in check_ids):
+                subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": max(min_d, 4.2)}
 
         # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
         sitting = {fid for fid, lst in acts.items() if any(a.get("kind") in ("sit", "fallBack") for a in lst)}
@@ -502,7 +528,7 @@ class ShotBuilder:
             for sf in raw["soulFlames"]:
                 sf = dict(sf)
                 if sf.get("actor") in sitting and "offset" not in sf:
-                    sf["offset"] = [0, 0.68, 0.24]
+                    sf["offset"] = [0, 0.34, 0.30]
                 new_flames.append(sf)
             raw["soulFlames"] = new_flames
         if raw.get("tethers"):
@@ -518,10 +544,32 @@ class ShotBuilder:
         tags = list(raw.get("tags") or [])
         cur_x = self._mean_x(figs)
         is_cut = cut or not self.shots
+        # Tight/directional solo shots (OTS, closeups, 3/4, low_angle, dutch, dolly_zoom) allow persistent companion edges/shoulders
+        solo_subj_id = orig_subject.replace("face:", "") if isinstance(orig_subject, str) and not orig_subject.startswith("two:") else None
+        full_exit_ids: set[str] = set()
+        if solo_subj_id and shot in ("over_shoulder", "ots_left", "ots_right", "ots_dialogue", "face_closeup", "reaction_closeup", "ecu_eye", "dutch", "dolly_zoom", "low_angle", "high_angle", "three_quarter"):
+            for fid in figs:
+                if fid != solo_subj_id:
+                    full_exit_ids.add(fid)
+                    if not any(t == f"exit:{fid}" or t == f"exit:{fid}@0-end" or t.startswith(f"ignore:{fid}") for t in tags):
+                        tags.append(f"exit:{fid}@0-end")
         if not is_cut:
             for fid in figs:
-                if not any(t.startswith(f"exit:{fid}@") or t == f"exit:{fid}" for t in tags):
-                    tags.append(f"exit:{fid}@0-12")
+                if fid not in full_exit_ids and not any(t.startswith(f"exit:{fid}@") or t == f"exit:{fid}" for t in tags):
+                    tags.append(f"exit:{fid}@0-18")
+        if wipe_out or wipe_in:
+            if "block_ecu" not in tags:
+                tags.append("block_ecu")
+            if solo_subj_id:
+                tags.append(f"occluded:{solo_subj_id}@0-end")
+            else:
+                tags.append("occluded")
+            for fid in figs:
+                if fid not in full_exit_ids:
+                    if wipe_in:
+                        tags.append(f"exit:{fid}@0-10")
+                    if wipe_out:
+                        tags.append(f"exit:{fid}@end-9-end")
         for fid, fspec in figs.items():
             via = fspec.get("walk", {}).get("via") or []
             if len(via) >= 2 and any(abs(via[i][1] - via[0][1]) > 0.4 for i in range(1, len(via))):
@@ -530,28 +578,44 @@ class ShotBuilder:
         if tags:
             raw["tags"] = tags
 
-        hr = headroom if headroom is not None else (0.28 if shot in ("wide", "two_shot", "establishing", "macro_wide") else 0.20)
-        cam_obj: dict = {
-            "shot": shot,
-            "subject": subj,
-            "azimuth": azimuth,
-            "azimuthTo": azimuth_to,
-            "elevation": elevation,
-            "elevationTo": elevation_to,
-            "fov": fov,
-            "fovTo": fov_to,
-            "headroom": hr,
-        }
+        hr = headroom if headroom is not None else (0.28 if shot in ("wide", "two_shot", "establishing", "macro_wide", "overhead") else 0.19)
+        cam_obj: dict = {"shot": shot, "subject": subj, "headroom": hr}
+        for k_name, v_val in (
+            ("azimuth", azimuth), ("azimuthTo", azimuth_to),
+            ("elevation", elevation), ("elevationTo", elevation_to),
+            ("fov", fov), ("fovTo", fov_to),
+            ("roll", roll), ("rollTo", roll_to),
+        ):
+            if v_val is not None:
+                cam_obj[k_name] = v_val
         if not is_cut and self.shots:
             cam_obj["blend"] = blend
         if cam_overrides:
             cam_obj.update(cam_overrides)
+
+        if wipe_out or wipe_in:
+            # Wrap camera in multi-part whip wipe crossing foreground wood pillar for ~7 frames at wide orbit radius
+            base_part = {k: v for k, v in cam_obj.items() if k != "blend"}
+            parts = []
+            if wipe_in:
+                parts.append({"move": "whip", "size": "wide", "sizeTo": "wide", "subject": subj, "azimuth": float(wipe_az_in), "azimuthTo": float(azimuth if azimuth is not None else 18.0), "blur": True, "wipe": True, "start": 0, "end": 7, "ease": "expoOut"})
+                base_part["start"] = 7
+            else:
+                base_part["start"] = 0
+            if wipe_out:
+                base_part["end"] = "end-7"
+            parts.append(base_part)
+            if wipe_out:
+                end_az = float(azimuth_to if azimuth_to is not None else (azimuth if azimuth is not None else 18.0))
+                parts.append({"move": "whip", "size": "wide", "sizeTo": "wide", "subject": subj, "azimuth": end_az, "azimuthTo": float(wipe_az_out), "blur": True, "wipe": True, "start": "end-7", "end": "end", "ease": "expoIn"})
+            cam_obj = {"shots": parts, **({"blend": cam_obj["blend"]} if "blend" in cam_obj else {})}
 
         entry: dict = {
             "set": set_name or self.default_set,
             "cam": cam_obj,
             "figs": figs,
         }
+        _ = card  # Shot Card metadata validated during planning; kept readable in build_autokey.py
         if cut:
             self._cuts += 1
             if self._cuts > self.cfg["maxCuts"]:
@@ -581,11 +645,29 @@ class ShotBuilder:
             see_ids = [{"id": fid, **({} if is_cut else {"f": [8, "end"]})} for fid in req_ids]
             entry["compose"] = {"see": see_ids, **({} if is_cut else {"open": False})}
 
+        # Warn on sudden cast disappearance inside the same continuous scene
+        cur_set = set_name or self.default_set
+        cur_figs = set(figs.keys())
+        if not is_cut and self._prev_set == cur_set and cur_x is not None and self._last_x is not None and abs(cur_x - self._last_x) < 4.5:
+            missing_cast = self._prev_figs - cur_figs
+            if missing_cast:
+                print(f"[safecraft WARN] Shot {sid}: {sorted(missing_cast)} disappeared in same spot/scene ({cur_set}) — keep characters persistent!")
+        self._prev_set = cur_set
+        self._prev_figs = cur_figs
+        self._shot_presets.append(shot)
+
         self.shots[sid] = entry
         if cur_x is not None:
             self._last_x = cur_x
 
     def write(self, proj_dir: Path) -> Path:
+        # Guard anti-repetition (>=3 consecutive identical presets banned per CAMERA-TECHNIQUES.md)
+        for i in range(len(self._shot_presets) - 2):
+            if self._shot_presets[i] == self._shot_presets[i + 1] == self._shot_presets[i + 2]:
+                raise ValueError(
+                    f"Cinematography anti-repetition failure: 3 consecutive '{self._shot_presets[i]}' shots! "
+                    "Vary shot types (three_quarter, over_shoulder, ots_right, reaction_closeup, face_closeup, low_angle, high_angle, dutch)."
+                )
         anim_dir = proj_dir / "anim"
         anim_dir.mkdir(parents=True, exist_ok=True)
         out = {

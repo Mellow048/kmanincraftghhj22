@@ -1,0 +1,113 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-every-promise-turns-you-to-glass",
+  "mix": "projects/in-this-town-every-promise-turns-you-to-glass/audio/mix.mp3",
+  "seconds": 77.8,
+  "built_from": {
+    "timing.json": "100fecb9c2fa12ebcb6be6b7b4833a62c9975d1f",
+    "sound.json": "245d454a4864ee97f0fe2ad06844d949eeb6aa9d",
+    "narration.mp3": "a677748211956ee4d749ca0f2dc48c6226f755d3"
+  },
+  "mix_sha1": "f616744e680716867aeaed65079cc577ed42d094",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "15",
+      "mood": "sad",
+      "at": 53.8,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "19",
+      "mood": "town",
+      "at": 69.03,
+      "track": "assets/music/InThisTownMusic.aac"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 17.6,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 25.3,
+    "sfx": 12,
+    "sfxPerMinute": 9.3,
+    "sfxKinds": 11,
+    "longestGapSeconds": 12.4,
+    "longestGapAt": 49.3,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 16.7,
+    "voiceOverRestWorstDb": 5.7,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.7,
+        "t": 26.6,
+        "cue": "08",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 6.5,
+        "t": 73.2,
+        "cue": "19",
+        "sounding": []
+      },
+      {
+        "db": 9.4,
+        "t": 0.2,
+        "cue": "01",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 9.7,
+        "t": 69.4,
+        "cue": "19",
+        "sounding": [
+          "chime",
+          "sparkle"
+        ]
+      },
+      {
+        "db": 9.7,
+        "t": 37.4,
+        "cue": "10",
+        "sounding": [
+          "drop"
+        ]
+      },
+      {
+        "db": 10.1,
+        "t": 25.9,
+        "cue": "07",
+        "sounding": [
+          "sting"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}

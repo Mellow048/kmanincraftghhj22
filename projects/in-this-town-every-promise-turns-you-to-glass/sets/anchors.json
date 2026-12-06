@@ -1,0 +1,53 @@
+{
+  "defaultSet": "scene-a",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "scene-a",
+    "02": "scene-a",
+    "03": "scene-a",
+    "04": "scene-a",
+    "05": "scene-b",
+    "06": "scene-b",
+    "07": "scene-b",
+    "08": "scene-b",
+    "09": "scene-b",
+    "10": "scene-b",
+    "11": "scene-c",
+    "12": "scene-c",
+    "13": "scene-c",
+    "14": "scene-c",
+    "15": "scene-c",
+    "16": "scene-c",
+    "17": "scene-c",
+    "18": "scene-c",
+    "19": "scene-c",
+    "20": "scene-a"
+  },
+  "spots": {
+    "girl": [
+      4.5,
+      0.0,
+      0.6000000000000001
+    ],
+    "hero": [
+      2.0,
+      0.0,
+      1.3
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

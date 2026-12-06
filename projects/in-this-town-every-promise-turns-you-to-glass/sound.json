@@ -1,0 +1,105 @@
+{
+  "film": "in-this-town-every-promise-turns-you-to-glass",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "15",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      },
+      {
+        "from": "19",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "04",
+      "bed": "night"
+    },
+    {
+      "from": "05",
+      "to": "10",
+      "bed": "wind"
+    },
+    {
+      "from": "11",
+      "to": "14",
+      "bed": "night"
+    },
+    {
+      "from": "15",
+      "to": "18",
+      "bed": "cave"
+    },
+    {
+      "from": "19",
+      "to": "20",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "sparkle"
+    },
+    {
+      "cue": "04",
+      "sfx": "whoosh"
+    },
+    {
+      "cue": "06",
+      "sfx": "splash"
+    },
+    {
+      "cue": "08",
+      "sfx": "sting"
+    },
+    {
+      "cue": "09",
+      "sfx": "crack"
+    },
+    {
+      "cue": "10",
+      "sfx": "heartbeat"
+    },
+    {
+      "cue": "11",
+      "sfx": "drop"
+    },
+    {
+      "cue": "14",
+      "sfx": "crackle"
+    },
+    {
+      "cue": "17",
+      "sfx": "thud"
+    },
+    {
+      "cue": "18",
+      "sfx": "break"
+    },
+    {
+      "cue": "19",
+      "sfx": "chime"
+    },
+    {
+      "cue": "19",
+      "sfx": "sparkle"
+    }
+  ]
+}

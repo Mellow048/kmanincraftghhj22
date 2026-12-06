@@ -200,12 +200,14 @@ def cue_check(verbose=False):
 
 
 # ------------------------------------------------------------------ camera / figure keys
-def cam(f, pos, look, fov, ease="inOut", focus=None, cut=False):
+def cam(f, pos, look, fov, ease="inOut", focus=None, cut=False, up=None):
     k = {"f": f, "pos": [round(v, 3) for v in pos], "look": [round(v, 3) for v in look], "fov": fov, "ease": ease}
     if focus:
         k["focus"] = focus
     if cut:
         k["cut"] = True
+    if up:
+        k["up"] = [round(float(v), 4) for v in up]
     return k
 
 

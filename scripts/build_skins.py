@@ -452,6 +452,7 @@ def build_all():
     )
     specs.append(("server_friend_b", s))
 
+    # 16. ServerLore Friend C
     s = SkinCanvas(16)
     s.paint_head("#e8bb94", "#c44536", "#3d2f6e", hair_style="fluffy")
     s.paint_outfit(
@@ -459,6 +460,40 @@ def build_all():
         shoes_hex="#f0f0f0", shirt_v_hex="#c4a3ff", belt_hex="#252736",
     )
     specs.append(("server_friend_c", s))
+
+    # 17. InThisTown Female Lead / Co-lead (itt_girl: long flowing chestnut hair, rose hair ribbon, cardigan & pleated skirt)
+    s = SkinCanvas(17)
+    s.paint_head("#f2cfb0", "#4b2818", "#3a6ea5", hair_style="swept")
+    c_hair = rgba("#4b2818")
+    c_hair_hi = shade("#4b2818", 0.14)
+    c_hair_sh = shade("#4b2818", -0.18)
+    c_rib = rgba("#e84a7f")
+    c_rib_hi = shade("#e84a7f", 0.18)
+    c_lash = rgba("#26150e")
+    # Expressive longer upper lashes + softer warm rose lip
+    s.dot(8, 11, c_lash); s.dot(15, 11, c_lash)
+    s.rect(11, 14, 2, 1, rgba("#c86b6e"))
+    # Cute crimson/rose hair ribbon on side-top hat layer
+    s.rect(40, 8, 3, 2, c_rib); s.dot(41, 8, c_rib_hi)
+    # Full flowing back hair + framing side locks on head & torso overlay
+    s.rect(56, 8, 8, 8, c_hair); s.rect(58, 10, 4, 5, c_hair_hi)
+    s.rect(40, 10, 1, 5, c_hair); s.rect(47, 10, 1, 5, c_hair)
+    s.rect(32, 10, 4, 6, c_hair); s.rect(52, 10, 4, 6, c_hair)
+    s.paint_outfit(
+        skin_hex="#f2cfb0", torso_hex="#9c3b62", arms_hex="#873053", legs_hex="#283149",
+        shoes_hex="#efe7df", shirt_v_hex="#f7eff2", belt_hex="#5c2139", buckle_hex="#f4c7d7",
+    )
+    # Long hair strands cascading onto upper back & front shoulders (jacket hat UV 16,32)
+    s.rect(32, 36, 8, 7, c_hair); s.rect(34, 36, 4, 6, c_hair_sh)
+    s.rect(20, 36, 1, 4, c_hair); s.rect(27, 36, 1, 4, c_hair)
+    # Pleated skirt flare at lower jacket & upper leg overlay (0,32 / 0,48)
+    c_skirt = rgba("#63203d")
+    c_skirt_hi = shade("#63203d", 0.14)
+    for lx in range(0, 16):
+        c_pl = c_skirt_hi if lx % 2 == 0 else c_skirt
+        s.rect(lx, 36, 1, 3, c_pl)
+        s.rect(lx, 52, 1, 3, c_pl)
+    specs.append(("itt_girl", s))
 
     for name, skin in specs:
         out_path = OUT_WIDE / f"{name}.png"

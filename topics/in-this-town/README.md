@@ -31,13 +31,16 @@ goes into a new one.
 
 ## What the Owner Wants / Doesn't Want / Loves (v10 — Emotional Fantasy Rule Standard)
 
-> **Critical Audit (`2026-12-06`):** `In This Town, Nobody Can Touch Me` (`53%` stayed to watch) stalled because by second `0:06` it explained predictable vanilla Minecraft trivia (*"Piglins attack anyone not wearing gold"*). **Breakthrough Pattern (`Love Chains` formula):** Treat Minecraft purely as the visual stage for a **surreal, weird supernatural rule + ticking deadline + fatal consequence** driven by **deep human emotions (hurt, betrayal, unrequited love, self-sacrifice, tearful confession, redemption)**.
+> **Critical Rework Audit (Fast Pacing + 3D Cinema + Originality):**
+> 1. **Zero Plot Copying:** Never clone beats from reference transcripts — invent fresh fantasy/emotional premises (*promises, echoes, fading shadows, glass hearts*, etc.).
+> 2. **Zero 30s Documentary Stalls:** State the rule (`0–6s`) and hit personal conflict BEFORE second `0:08`.
+> 3. **Ban Repetitive 2D Side-View Profiles:** Use [CAMERA-MAP.md](../../docs/retention/CAMERA-MAP.md) (`over_shoulder`, `ots_right`, `three_quarter`, `face_closeup`, `reaction_closeup`, `low_angle`, `high_angle`, `dutch`, `dolly_zoom`) with isolated 3D scene variants (`scene_a`, `scene_b`, `scene_c`) connected by intentional wood-pillar whip-wipe cuts (`maxCuts: 3`). Keep characters persistent inside each scene and use `wide/itt_girl` for girl roles!
 
 - **Loves (Primary Story Engine):**
-  1. **1 Weird Supernatural Town Rule (`0–18s`):** Relatable social/life premise (`"nobody is allowed to be single"` / `"your soul flame goes out if nobody misses you"`) + **ticking clock/ritual** + **harsh irreversible penalty** if broken (`ground swallows you`). Never lecture vanilla MC mob mechanics.
-  2. **Rich Human Relationships & Hurt (`18–65s`):** Named rivals/friends (`hero`, childhood foil, popular outsider), mean teasing -> cruel betrayal/trap right before the deadline -> backfire leaving the foil doomed.
-  3. **Selfless Leap & Sad Void Confession (`65–125s`):** Hero sacrifices safety to plunge after them into pitch-black abyss -> quiet argument turns into raw vulnerability under **one non-looped `<= 39s` play of [`assets/music/in_this_town_sad.m4a`](../../assets/music/in_this_town_sad.m4a) (`"loop": false`)** -> curse breaks when truth/care sparks (`soulFlames` / `tethers` blazing).
-  4. **Emotional Payoff + Loop (`125–155s`):** Gasping townsfolk, crying families hugging, quiet teasing callback -> `"And that's why..."` seamless loop into Frame 0.
+  1. **Immediate Weird Rule + Personal Stakes (`0–10s`):** Relatable social/life supernatural rule hitting the protagonists right away (never lecture background townspeople trivia for 30s).
+  2. **Rich Human Conflict (`10–55s`):** Named characters (`hero`, `girl` w/ `wide/itt_girl`, `rival`), social pressure/hurt, wrong choice with visible consequence (`BlockFx`, `cracks`, `storm`).
+  3. **Emotional Truth Under `in_this_town_sad.m4a` (`"loop": false`, `<= 39s`):** Quiet confrontation / confession -> **one non-looped play of [`assets/music/in_this_town_sad.m4a`](../../assets/music/in_this_town_sad.m4a) (`"loop": false`)**.
+  4. **Heartfelt Payoff + Loop:** Warm resolve looping straight back into Frame 0 (`InThisTownMusic.aac`).
 - **Classic Mode B (Secondary):** Vanilla MC twist shorts (Monster Village, Piglins, Endermen) remain documented in [`reference/`](reference/README.md) only when explicitly requested.
 - **Visual Craft & Hygiene:** Use [`TownRuleProps.tsx`](../../src/minecraft/TownRuleProps.tsx) (`soulFlames`, `tethers`, `wallClocks`) + `cracks` + `waves` + `bursts` + `BellSpec`. Zero `CAST_POP`, zero `SCENE_REUSE`, zero `BACKWARD_ARM`, continuous `cam_director.py` flight (`maxCuts: 1`), `<= 2:58` ceiling, `"compose": {"see": [...]}` (`0 FAIL` on `mcq.py gate`), and visual still check before cloud render.
 
@@ -54,7 +57,7 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | Requirement | In This Town Standard |
 |---|---|
 | Length | `60–176 s` (**never over `178 s`**, YouTube Shorts cap is `3:00`) |
-| Camera | Continuous `cam_director.py` flight (`"continuous": true`, `0–1 cut max`), zooming tight onto faces and named props |
+| Camera | 3D Shot-Card Choreography via `CAMERA-MAP.md` (`three_quarter`, `over_shoulder`, `reaction_closeup`, `low_angle`, `high_angle`, `dutch`, `dolly_zoom`, wood-wipe `maxCuts: 3`) — **no flat side-view spam!** |
 | Narration | Past tense, first person, plain 9-year-old sentences (~220–265 WPM, pauses `<= 0.43 s`) |
 | Captions | `mc-pixel` bitmap (`y: 0.715`, uppercase) |
 | Opening & Ending | First three words `"In this town,"` over living world -> final line turns the opening upside down + story CTA |

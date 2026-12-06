@@ -41,6 +41,7 @@ CLI (repo root):
 import json
 import math
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -498,22 +499,13 @@ def _resolve_raw(sid, obj):
                         name, _, rest = tg.partition(":")
                         if "@" in rest and ":" not in rest:
                             who, _, rng = rest.partition("@")
-                            parts = rng.split("-", 1)
-                            if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
-                                a, b = int(parts[0]), int(parts[1])
-                            elif len(parts) == 2 and parts[1].isdigit():
-                                a = _fval(sid, "@" + rng)
-                                b = N(sid) + 12
-                            elif len(parts) == 2:
-                                if parts[0].isdigit():
-                                    a = int(parts[0])
-                                else:
-                                    p0 = parts[0] if (parts[0].startswith("@") or parts[0] in ("mid", "end")) else ("@" + parts[0])
-                                    a = _fval(sid, p0)
-                                p1 = parts[1] if (parts[1].startswith("@") or parts[1] in ("mid", "end") or parts[1].isdigit()) else ("@" + parts[1])
-                                b = int(p1) if str(p1).isdigit() else _fval(sid, p1)
+                            m_rng = re.match(r"^(.*?)-((?:\d+|mid|end(?:[+-]\d+)?|@[\w'\-.#+-]+))$", rng)
+                            if m_rng:
+                                p0, p1 = m_rng.group(1), m_rng.group(2)
+                                a = int(p0) if p0.isdigit() else _fval(sid, p0 if (p0.startswith("@") or p0.startswith("mid") or p0.startswith("end")) else ("@" + p0))
+                                b = int(p1) if p1.isdigit() else _fval(sid, p1 if (p1.startswith("@") or p1.startswith("mid") or p1.startswith("end")) else ("@" + p1))
                             else:
-                                p0 = rng if (rng.startswith("@") or rng in ("mid", "end") or rng.isdigit()) else ("@" + rng)
+                                p0 = rng if (rng.startswith("@") or rng.startswith("mid") or rng.startswith("end") or rng.isdigit()) else ("@" + rng)
                                 a = int(p0) if str(p0).isdigit() else _fval(sid, p0)
                                 b = N(sid) + 12
                             resolved_tags.append(f"{name}:{who}@{a}-{b}")

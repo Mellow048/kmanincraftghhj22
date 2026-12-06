@@ -1,11 +1,6 @@
 #!/usr/bin/env python3
 """
-Copy-paste runnable template for a `server-lore` SMP story with a wave build & emotional twist.
-
-Key channel rules baked into this template:
-  1. Strong curiosity hook in shot 01 with SMP chatHud toast + crouch habit.
-  2. Multi-variant build reveal (`base` -> `fort`) animated cleanly via `waves`.
-  3. Three-part emotional soundtrack: `up_happy.m4a` -> twist `up_sad.m4a` -> comeback `up_happy.m4a`.
+Copy-paste runnable template for a `server-lore` SMP story with 3D OTS/Low/Wave-build cinematography.
 
 Usage:
   python3 templates/server_lore_template.py <slug>
@@ -34,17 +29,12 @@ def build_sets(proj_dir: Path) -> None:
         st.add_lamp(6, 2, lit=True)
 
         fort_cells = []
-        if with_fort:
-            for fx in range(10, 17):
-                for fy in range(0, 4):
-                    if fx in (10, 16) or fy == 3:
+        for fx in range(10, 17):
+            for fy in range(0, 4):
+                if fx in (10, 16) or fy == 3:
+                    if with_fort:
                         st.set(fx, fy, -1, "stone_bricks")
-                        fort_cells.append([fx, fy, -1])
-        else:
-            for fx in range(10, 17):
-                for fy in range(0, 4):
-                    if fx in (10, 16) or fy == 3:
-                        fort_cells.append([fx, fy, -1])
+                    fort_cells.append([fx, fy, -1])
 
         spots = {
             "h1_front": h1["front"],
@@ -73,11 +63,11 @@ def build_autokey(proj_dir: Path) -> None:
     spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
     sb = ShotBuilder("server-lore")
 
-    # 01 HOOK: hero never speaks in chat, just drops supplies & builds silently
+    # 01 HOOK: 3/4 Lead shot + SMP chatHud toast + secret silent building
     sb.add_shot(
         "01",
         subject="hero",
-        shot="wide",
+        shot="three_quarter",
         figs={
             "hero": {"at": [-0.5, 0.0, 5.2], "facing": 15, "look": "cam"},
             "owner": {"at": [1.6, 0.0, 5.6], "facing": 25, "look": "hero"},
@@ -92,46 +82,46 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 02 BULLY / MISUNDERSTANDING: griefer laughs & punches Hero's build
+    # 02 BULLY / MISUNDERSTANDING: Low Angle on Griefer mocking Hero
     sb.add_shot(
         "02",
-        subject="two:hero,griefer",
-        shot="two_shot",
+        subject="griefer",
+        shot="low_angle",
         figs={
             "hero": {"at": [4.8, 0.0, 5.2], "facing": -25, "look": "griefer"},
             "griefer": {"at": [6.8, 0.0, 5.2], "facing": 35, "look": "hero"},
         },
         acts={
-            "griefer": [{"kind": "expr", "f": 8, "expr": "laugh"}, {"kind": "point", "f": 40, "target": [4.8, 1.0, 5.2], "len": 24}],
+            "griefer": [{"kind": "expr", "f": 8, "expr": "excited"}, {"kind": "point", "f": 40, "target": [4.8, 1.0, 5.2], "len": 24}],
             "hero": [{"kind": "expr", "f": 12, "expr": "sad"}],
         },
     )
 
-    # 03 SAD REVEAL: quiet gift left for teammates (BGM switches to up_sad.m4a)
+    # 03 SAD REVEAL: Reaction Close-Up on Owner realizing why (up_sad.m4a)
     sb.add_shot(
         "03",
         cut=True,
         subject="owner",
-        shot="medium",
+        shot="reaction_closeup",
         figs={
-            "owner": {"at": [12.0, 0.0, 5.2], "facing": -15, "look": "friend"},
+            "owner": {"at": [12.0, 0.0, 5.2], "facing": -15, "look": "cam"},
             "friend": {"at": [13.8, 0.0, 5.2], "facing": 20, "look": "owner"},
         },
         acts={
             "owner": [{"kind": "expr", "f": 14, "expr": "shock"}],
-            "friend": [{"kind": "expr", "f": 20, "expr": "nervous"}],
+            "friend": [{"kind": "expr", "f": 20, "expr": "worried"}],
         },
         raw={
             "signs": [{"at": [13.2, 0.0, 2.2], "facing": 0, "text": "FOR THE\nSERVER", "w": 1.8, "h": 0.9, "post": 1.6, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
         },
     )
 
-    # 04 WAVE BUILD REVEAL: walls assemble automatically from main -> fort!
+    # 04 WAVE BUILD REVEAL: Heroic crane / wide angle showing fortress assemble
     sb.add_shot(
         "04",
         set_name="fort",
-        subject="owner",
-        shot="wide",
+        subject="two:owner,hero",
+        shot="macro_spectacle",
         figs={
             "owner": {"at": [12.5, 0.0, 5.4], "facing": -145, "look": "hero"},
             "hero": {"at": [14.4, 0.0, 5.4], "facing": 35, "look": "owner"},
@@ -140,23 +130,23 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"waves": [{"from": "main", "to": "fort", "cells": spots["fort_cells"], "f": 8, "dt": 1.5}]},
     )
 
-    # 05 COMEBACK: Owner invites Hero back (BGM returns to up_happy.m4a)
+    # 05 COMEBACK: Over-the-shoulder Owner onto Hero's relieved reaction
     sb.add_shot(
         "05",
         set_name="fort",
-        subject="two:owner,hero",
-        shot="two_shot",
+        subject="owner",
+        shot="over_shoulder",
         figs={
-            "hero": {"at": [12.0, 0.0, 5.2], "facing": -20, "look": "owner"},
-            "owner": {"at": [13.8, 0.0, 5.2], "facing": 20, "look": "hero"},
+            "owner": {"at": [13.8, 0.0, 5.6], "facing": 115, "look": "hero"},
+            "hero": {"at": [11.8, 0.0, 4.4], "facing": -55, "look": "owner"},
         },
         acts={
-            "hero": [{"kind": "expr", "f": 10, "expr": "joy"}],
+            "hero": [{"kind": "expr", "f": 10, "expr": "happy"}],
             "owner": [{"kind": "thumbsUp", "f": 24, "len": 36}],
         },
     )
 
-    # 06 SIGNATURE ENDING: entire squad crouching hello in a row
+    # 06 SIGNATURE ENDING: Lead-front row crouching hello in unison
     sb.add_shot(
         "06",
         set_name="fort",
