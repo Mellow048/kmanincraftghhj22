@@ -23,12 +23,12 @@ SETS_DIR = Path(__file__).resolve().parent
 
 PALETTE = {
     "gr": "grass_block", "dp": "dirt_path", "gv": "gravel", "sa": "sand",
-    "cb": "cobblestone", "sb": "stone_bricks", "st": "stone", "cs": "cracked_stone",
+    "cb": "cobblestone", "sb": "stone_bricks", "st": "stone", "cs": "cracked_stone_bricks",
     "ms": "mossy_cobblestone", "qb": "quartz_block", "db": "deepslate_bricks",
     "op": "oak_planks", "ol": "oak_log", "sp": "spruce_planks", "sl": "spruce_log",
     "dk": "dark_oak_planks", "gl": "glass", "lt": "lantern", "bk": "bookshelf",
     "gl2": "gold_block", "gil": "gilded_blackstone", "lv": "oak_leaves",
-    "wt": "water", "osu": "oak_slab_bot", "slt": "oak_stairs_s", "ntr": "oak_stairs_n",
+    "wt": "water", "osu": "oak_slab[type=bottom]", "slt": "oak_stairs[facing=south]", "ntr": "oak_stairs[facing=north]",
     "brk": "bricks", "su": "shroomlight", "em": "emerald_block", "cy": "crying_obsidian",
 }
 

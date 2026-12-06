@@ -12,7 +12,7 @@
     "gr": "grass_block",
     "ol": "oak_log",
     "op": "oak_planks",
-    "osu": "oak_slab_bot"
+    "osu": "oak_slab[type=bottom]"
   },
   "ops": [
     {

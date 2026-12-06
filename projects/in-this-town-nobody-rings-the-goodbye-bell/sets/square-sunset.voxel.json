@@ -6,7 +6,7 @@
   "mcVersion": "1.21.10",
   "palette": {
     "cb": "cobblestone",
-    "cs": "cracked_stone",
+    "cs": "cracked_stone_bricks",
     "db": "deepslate_bricks",
     "dk": "dark_oak_planks",
     "gl": "glass",
@@ -16,7 +16,7 @@
     "lv": "oak_leaves",
     "ol": "oak_log",
     "op": "oak_planks",
-    "osu": "oak_slab_bot",
+    "osu": "oak_slab[type=bottom]",
     "qb": "quartz_block",
     "sb": "stone_bricks",
     "sl": "spruce_log",
