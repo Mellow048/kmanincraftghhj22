@@ -357,15 +357,15 @@
     "05": {
       "set": "town-gate",
       "cam": {
-        "shot": "hero",
-        "subject": "mayor",
+        "shot": "two_shot",
+        "subject": "two:mayor,kid",
         "move": "arc",
-        "azimuth": 26,
-        "azimuthTo": 6,
-        "elevation": -4,
-        "elevationTo": -8,
-        "fov": 40,
-        "fovTo": 34,
+        "azimuth": 30,
+        "azimuthTo": 8,
+        "elevation": 5,
+        "elevationTo": 3,
+        "fov": 48,
+        "fovTo": 40,
         "blend": 0.5
       },
       "figs": {
@@ -1118,16 +1118,16 @@
     "17": {
       "set": "town-gate",
       "cam": {
-        "shot": "medium",
-        "subject": "farmer",
-        "move": "whip",
-        "azimuth": 48,
-        "azimuthTo": 62,
-        "elevation": 3,
-        "elevationTo": 2,
-        "fov": 40,
-        "fovTo": 38,
-        "blend": 0.2
+        "shot": "two_shot",
+        "subject": "two:farmer,kid",
+        "move": "push",
+        "azimuth": 40,
+        "azimuthTo": 26,
+        "elevation": 5,
+        "elevationTo": 3,
+        "fov": 52,
+        "fovTo": 44,
+        "blend": 0.4
       },
       "figs": {
         "farmer": {
@@ -2034,9 +2034,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "id": "lum"
           }
         ],
         "open": true
@@ -2379,9 +2376,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "id": "lum"
           }
         ],
         "open": true
