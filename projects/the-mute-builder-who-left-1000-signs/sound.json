@@ -1,0 +1,64 @@
+{
+  "film": "the-mute-builder-who-left-1000-signs",
+  "music": {
+    "track": "assets/music/up_happy.m4a",
+    "trackFrom": 2.5,
+    "gain": -14,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
+      },
+      {
+        "from": "03",
+        "mood": "sad",
+        "track": "assets/music/up_sad.m4a",
+        "gain": 0.5
+      },
+      {
+        "from": "05",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0.8
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "02",
+      "bed": "village",
+      "gain": -26
+    },
+    {
+      "from": "03",
+      "to": "04",
+      "bed": "night",
+      "gain": -26
+    },
+    {
+      "from": "05",
+      "to": "06",
+      "bed": "village",
+      "gain": -25
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "whoosh"
+    },
+    {
+      "cue": "04",
+      "sfx": "place",
+      "repeat": 3,
+      "every": 0.16
+    },
+    {
+      "cue": "06",
+      "sfx": "chime"
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+{
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "owner": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8
+  },
+  "friend": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  },
+  "griefer": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "main",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.5,
+      0.0,
+      5.2
+     ],
+     "facing": 15,
+     "look": "cam"
+    },
+    "owner": {
+     "at": [
+      1.6,
+      0.0,
+      5.6
+     ],
+     "facing": 25,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 14,
+      "len": 24,
+      "n": 2
+     },
+     {
+      "kind": "place",
+      "f": 42,
+      "target": [
+       -0.5,
+       0.2,
+       6.0
+      ]
+     }
+    ],
+    "owner": [
+     {
+      "kind": "badge",
+      "f": 10,
+      "len": 40,
+      "badge": "?"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "text": "Noa joined the game"
+      },
+      {
+       "f": 26,
+       "sender": "Owner",
+       "senderColor": "#ffd84d",
+       "text": "what are you building?"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "cobblestone",
+      "from": [
+       -0.5,
+       1.0,
+       5.3
+      ],
+      "land": [
+       -0.5,
+       0.1,
+       6.0
+      ],
+      "f": 38,
+      "dur": 10
+     }
+    ],
+    "tags": [
+     "exit:owner@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "main",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "griefer",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      4.8,
+      0.0,
+      5.2
+     ],
+     "facing": -25,
+     "look": "griefer"
+    },
+    "griefer": {
+     "at": [
+      6.8,
+      0.0,
+      5.2
+     ],
+     "facing": 35,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "griefer": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "excited"
+     },
+     {
+      "kind": "point",
+      "f": 40,
+      "target": [
+       4.8,
+       1.0,
+       5.2
+      ],
+      "len": 24
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:griefer@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "griefer",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "03": {
+   "set": "main",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "owner",
+    "headroom": 0.19
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      12.0,
+      0.0,
+      5.2
+     ],
+     "facing": -15,
+     "look": "cam"
+    },
+    "friend": {
+     "at": [
+      13.8,
+      0.0,
+      5.2
+     ],
+     "facing": 20,
+     "look": "owner"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "owner": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "shock"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       13.2,
+       0.0,
+       2.2
+      ],
+      "facing": 0,
+      "text": "FOR THE\nSERVER",
+      "w": 1.8,
+      "h": 0.9,
+      "post": 1.6,
+      "planks": "block/oak_planks",
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:friend@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner"
+     }
+    ]
+   }
+  },
+  "04": {
+   "set": "fort",
+   "cam": {
+    "shot": "macro_spectacle",
+    "subject": "two:owner,hero",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      12.5,
+      0.0,
+      5.4
+     ],
+     "facing": -145,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      14.4,
+      0.0,
+      5.4
+     ],
+     "facing": 35,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "owner": [
+     {
+      "kind": "point",
+      "f": 10,
+      "target": [
+       13.0,
+       2.0,
+       -1.0
+      ],
+      "len": 36
+     }
+    ]
+   },
+   "raw": {
+    "waves": [
+     {
+      "from": "main",
+      "to": "fort",
+      "cells": [
+       [
+        10,
+        0,
+        -1
+       ],
+       [
+        10,
+        1,
+        -1
+       ],
+       [
+        10,
+        2,
+        -1
+       ],
+       [
+        10,
+        3,
+        -1
+       ],
+       [
+        11,
+        3,
+        -1
+       ],
+       [
+        12,
+        3,
+        -1
+       ],
+       [
+        13,
+        3,
+        -1
+       ],
+       [
+        14,
+        3,
+        -1
+       ],
+       [
+        15,
+        3,
+        -1
+       ],
+       [
+        16,
+        0,
+        -1
+       ],
+       [
+        16,
+        1,
+        -1
+       ],
+       [
+        16,
+        2,
+        -1
+       ],
+       [
+        16,
+        3,
+        -1
+       ]
+      ],
+      "f": 8,
+      "dt": 1.5
+     }
+    ],
+    "tags": [
+     "exit:owner@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "fort",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "owner",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "owner": {
+     "at": [
+      13.8,
+      0.0,
+      5.6
+     ],
+     "facing": 115,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      11.8,
+      0.0,
+      4.4
+     ],
+     "facing": -55,
+     "look": "owner"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     }
+    ],
+    "owner": [
+     {
+      "kind": "thumbsUp",
+      "f": 24,
+      "len": 36
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:owner@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "owner",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "06": {
+   "set": "fort",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      11.8,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "owner": {
+     "at": [
+      12.9,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "friend": {
+     "at": [
+      14.0,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 12,
+      "len": 36,
+      "n": 3
+     }
+    ],
+    "owner": [
+     {
+      "kind": "crouch",
+      "f": 12,
+      "len": 36,
+      "n": 3
+     }
+    ],
+    "friend": [
+     {
+      "kind": "crouch",
+      "f": 12,
+      "len": 36,
+      "n": 3
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 10,
+       "sender": "Owner",
+       "senderColor": "#ffd84d",
+       "text": "welcome home <3"
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-18",
+     "exit:owner@0-18",
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}
