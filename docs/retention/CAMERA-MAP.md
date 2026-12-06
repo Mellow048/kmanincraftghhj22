@@ -6,7 +6,7 @@
 
 | Beat / Emotion | Best Shots (`ShotBuilder` preset) | Read Exact Lines |
 |---|---|---|
-| **Natural conversation / confrontation** | `over_shoulder` (`ots_left`), `ots_right`, Shot/Reverse-Shot (`three_quarter`) — **BAN side-view spamming** | [4.1–4.2, 4.18](CAMERA-TECHNIQUES.md#L704-L756) & [10](CAMERA-TECHNIQUES.md#L2505-L2590) |
+| **Natural conversation / confrontation** | `two_shot` (compact `1.6–2.2m`), foreground-stacked `over_shoulder` (`ots_left`/`ots_right`), Shot/Reverse-Shot (`three_quarter`) — **keep both characters or target inside the 9:16 frame when they look at each other** | [4.1–4.2, 4.18](CAMERA-TECHNIQUES.md#L704-L756) & [10](CAMERA-TECHNIQUES.md#L2505-L2590) |
 | **Intimidation / Villain / Power** | `low_angle`, `hero`, Cowboy (`low_hero`) | [3.3, 3.7](CAMERA-TECHNIQUES.md#L461-L563) & [8](CAMERA-TECHNIQUES.md#L2238-L2248) |
 | **Guilt / Vulnerability / Cornered** | `high_angle`, Negative Space, Pull-Back | [3.2, 5.10](CAMERA-TECHNIQUES.md#L441-L460) & [8](CAMERA-TECHNIQUES.md#L2250-L2261) |
 | **Panic / Betrayal / Psychological Dread** | `dutch` (`roll: -10..-13`), `ecu_eye`, Slow Push-In | [3.9](CAMERA-TECHNIQUES.md#L585-L608) & [8](CAMERA-TECHNIQUES.md#L2262-L2274) |
@@ -15,13 +15,22 @@
 | **Sprinting / Chasing** | `lead_front`, `follow_rear`, `ground_level` | [3.8, 6.8–6.11](CAMERA-TECHNIQUES.md#L1648-L1730) & [8](CAMERA-TECHNIQUES.md#L2332-L2345) |
 | **Invisible Wood/Pillar Scene Transition** | Fast `whip` pan across foreground wood pillar (`wipe_out=True`) -> `cut=True, wipe_in=True` to isolated next `.voxel.json` set! | [6.20, 6.25](CAMERA-TECHNIQUES.md#L1896-L2033) |
 
-## 2. Hard Rules Against Past Failures
+## 2. Core Principles — **"It Always Depends on the Scene"**
 
-1. **Ban Flat 2D Side-Profile Spam & Clothsline Sets:** Never arrange 5 beats along one flat X sidewalk and shoot sideways from `+Z`. Build **isolated 3D sets** (`scene_a`, `scene_b`, `scene_c`) so cameras can orbit 360° (OTS, reverse-OTS, low, high, 3/4, rear, front) without neighboring sets appearing behind actors.
-2. **Wood-Pillar Whip-Wipe Cuts (Never Spam, Use When Switching Locations):** Place an oak log/wall edge foreground right (`Stage.add_wipe_pillar`), set `wipe_out=True` at the end of Scene A -> `cut=True, set_name="scene_b", wipe_in=True` to hide old sets cleanly.
-3. **Never Disappear/Reappear Cast Within a Scene:** Keep every character physically present inside their active room until they walk off or a clean scene transition occurs.
-4. **No 30s Documentary Stalls (`in-this-town`):** Introduce the supernatural rule AND personal emotional conflict inside the first `0–8s`.
-5. **Non-Clipping Seating & Female Characters:** Use `wide/itt_girl` for girl leads; keep stairs backrests 1 block behind sitting `[x, 0, z]`.
+> Never treat cinematography rules as rigid `"always do this, never do that"` dogma. Choice of lens, zoom, angle, and where characters look **always depends on the scene**.
+
+1. **Fix 9:16 Solo Side-Look Spam (Do NOT Twist Focused Faces Sideways Off-Screen):**
+   - Because `9:16` Shorts are narrow horizontally, tightly zooming on **one character** (`face_closeup`, `reaction_closeup`, tight `three_quarter` / `low_angle`) crops out characters standing left or right. Setting `"look": "other_actor"` or large `±45°–90°` `facing`/`azimuth` turns the ONLY person visible into a side profile staring into blank screen edge — hiding their eyes/expression and wasting screen attention when there is nothing else in frame to look at except their face.
+   - **Also DO NOT fix this by unzooming every shot wide just to keep sideways looks.** Instead, match zoom + eyeline to what that specific shot is doing:
+     - **Solo focused shot / reaction / narration hook / direct emotion:** Keep their eyes & face toward or near the lens (`"look": "cam"` or `|azimuth| <= 22°`) so the viewer connects directly with their face.
+     - **Character looking at someone or something (`"look": partner/prop`):** Frame **BOTH** the looker and what they are looking at inside the `9:16` frame (depth-stacked foreground/midground `over_shoulder`, compact `two_shot`, or slightly wider interactive beat), so the audience sees what they're reacting to.
+     - **When a sideways look IS right:** Only turn a character away from the camera when the scene specifically needs it (tracking an on-screen moving object/hazard, glancing right before an immediate reveal cut, or intentionally withholding expression for suspense) — **it depends on the scene.**
+2. **Engine Eyeline & Preset Traps (`cam_director.py`):**
+   - `cam_director.py` positions cameras around `subject`'s **body `facing`**, NOT head `look` — `facing: 0` + `"look": "side_actor"` makes the camera shoot frontally while twisting the character's head `60–90°` sideways!
+   - `over_shoulder` / `ots_left` / `ots_right` place the camera **behind `subject`** (`±124–136°`). To frame Speaker B over Foreground A's shoulder, set `subject="personA"` (looking past A's shoulder toward front-facing B) OR frame `subject="personB"` near-frontally (`|azimuth| <= 25°`) with A placed in the close foreground edge.
+3. **Isolated 3D Sets & Clean Scene Transitions:** Build distinct locations as separate kebab-case `.voxel.json` sets (`scene-a`, `scene-b`, `scene-c`) so cameras can orbit freely without neighboring sets bleeding behind actors. Use `wipe_out` -> `cut=True, wipe_in` across a perimeter wood beam **only when a transition needs it** (never spam pillars inside actor walking paths!).
+4. **Never Disappear/Reappear Cast Within a Scene:** Keep every character physically present inside their active room until they walk off or a clean scene transition occurs.
+5. **No 30s Documentary Stalls (`in-this-town`) & Non-Clipping Details:** Introduce the supernatural rule and personal conflict cleanly inside the opening `0–8s` (`it depends on the scene` for exact pacing); use `wide/itt_girl` for girl leads; keep stair backrests 1 block behind sitting `[x, 0, z]`.
 
 ## 3. Mandatory Shot Card & 25/25/20/15/15 Grading Rubric
 

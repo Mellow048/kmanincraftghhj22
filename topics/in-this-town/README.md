@@ -34,7 +34,7 @@ goes into a new one.
 > **Critical Rework Audit (Fast Pacing + 3D Cinema + Originality):**
 > 1. **Zero Plot Copying:** Never clone beats from reference transcripts — invent fresh fantasy/emotional premises (*promises, echoes, fading shadows, glass hearts*, etc.).
 > 2. **Zero 30s Documentary Stalls:** State the rule (`0–6s`) and hit personal conflict BEFORE second `0:08`.
-> 3. **Ban Repetitive 2D Side-View Profiles:** Use [CAMERA-MAP.md](../../docs/retention/CAMERA-MAP.md) (`over_shoulder`, `ots_right`, `three_quarter`, `face_closeup`, `reaction_closeup`, `low_angle`, `high_angle`, `dutch`, `dolly_zoom`) with isolated 3D scene variants (`scene_a`, `scene_b`, `scene_c`) connected by intentional wood-pillar whip-wipe cuts (`maxCuts: 3`). Keep characters persistent inside each scene and use `wide/itt_girl` for girl roles!
+> 3. **Scene-Dependent Framing & Eyelines (Fix Side-Look Spam):** Use [CAMERA-MAP.md](../../docs/retention/CAMERA-MAP.md) (`two_shot`, `over_shoulder`, `three_quarter`, `face_closeup`, `reaction_closeup`, `low_angle`, `high_angle`, `dutch`, `dolly_zoom`). **Remember: "It always depends on the scene."** On tight solo `9:16` close-ups where only one lead is in frame, keep their gaze toward/near `"cam"` instead of twisting their head sideways off-screen (and do NOT solve that by blindly unzooming everything wide!). Only use `"look": partner` when **both** are visible inside the `9:16` frame or a specific scene beat calls for looking aside. Keep characters persistent inside isolated scenes (`scene-a`, `scene-b`, `scene-c`) and use `wide/itt_girl` for girl roles.
 
 - **Loves (Primary Story Engine):**
   1. **Immediate Weird Rule + Personal Stakes (`0–10s`):** Relatable social/life supernatural rule hitting the protagonists right away (never lecture background townspeople trivia for 30s).
@@ -57,7 +57,7 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | Requirement | In This Town Standard |
 |---|---|
 | Length | `60–176 s` (**never over `178 s`**, YouTube Shorts cap is `3:00`) |
-| Camera | 3D Shot-Card Choreography via `CAMERA-MAP.md` (`three_quarter`, `over_shoulder`, `reaction_closeup`, `low_angle`, `high_angle`, `dutch`, `dolly_zoom`, wood-wipe `maxCuts: 3`) — **no flat side-view spam!** |
+| Camera | 3D Shot-Card Choreography via `CAMERA-MAP.md` (`"it depends on the scene"`: no solo off-screen side-look spam, no blind unzooming, keep faces clear) |
 | Narration | Past tense, first person, plain 9-year-old sentences (~220–265 WPM, pauses `<= 0.43 s`) |
 | Captions | `mc-pixel` bitmap (`y: 0.715`, uppercase) |
 | Opening & Ending | First three words `"In this town,"` over living world -> final line turns the opening upside down + story CTA |
