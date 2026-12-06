@@ -237,7 +237,11 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
         run: |
           set -o pipefail
-          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" 2>&1 | tee /tmp/setup.log; then
+          # a review render was allowed past the gate in the plan job; the chunk jobs must agree, or every
+          # chunk re-stages and stops at the same gate the run was told to take as advice
+          GATE_FLAG=""
+          if [ "${{ inputs.allow_gate_failures }}" = "true" ]; then GATE_FLAG="--no-gate"; fi
+          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" $GATE_FLAG 2>&1 | tee /tmp/setup.log; then
             # the Actions log API is not always reachable from the sandbox, so the failure has to explain
             # itself in annotations: the tail of the real output, split so no message is truncated away
             python3 - <<'REPORT'
