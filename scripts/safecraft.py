@@ -483,6 +483,7 @@ class ShotBuilder:
                 )
 
         # Guard 2: detect actors facing north (abs(facing) > 80) when referenced directly as camera subject
+        orig_subject = subject
         subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
         unsafe_facing = False
         if isinstance(subj, str):
@@ -513,13 +514,13 @@ class ShotBuilder:
                 new_teth.append(th)
             raw["tethers"] = new_teth
 
-        # Guard 4: auto-add arrival exit tags & airborne tags on vertical walks
+        # Guard 4: auto-add arrival exit tags on blended shots & airborne tags on vertical walks
         tags = list(raw.get("tags") or [])
         cur_x = self._mean_x(figs)
         is_cut = cut or not self.shots
-        if not is_cut and cur_x is not None and self._last_x is not None and abs(cur_x - self._last_x) >= 2.5:
+        if not is_cut:
             for fid in figs:
-                if not any(t.startswith(f"exit:{fid}@") for t in tags):
+                if not any(t.startswith(f"exit:{fid}@") or t == f"exit:{fid}" for t in tags):
                     tags.append(f"exit:{fid}@0-12")
         for fid, fspec in figs.items():
             via = fspec.get("walk", {}).get("via") or []
@@ -569,10 +570,11 @@ class ShotBuilder:
         if compose is not None:
             entry["compose"] = compose
         else:
-            if isinstance(subj, str) and subj.startswith("two:"):
-                req_ids = [x.strip() for x in subj[4:].split(",") if x.strip() in figs]
-            elif isinstance(subj, str):
-                k = subj.replace("face:", "")
+            ref_subj = orig_subject if isinstance(orig_subject, str) else subj
+            if isinstance(ref_subj, str) and ref_subj.startswith("two:"):
+                req_ids = [x.strip() for x in ref_subj[4:].split(",") if x.strip() in figs]
+            elif isinstance(ref_subj, str):
+                k = ref_subj.replace("face:", "")
                 req_ids = [k] if k in figs else list(figs.keys())[:1]
             else:
                 req_ids = list(figs.keys())[:2]

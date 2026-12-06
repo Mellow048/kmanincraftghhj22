@@ -64,12 +64,12 @@ def build_autokey(proj_dir: Path) -> None:
         subject="two:hero,colead",
         shot="two_shot",
         figs={
-            "hero": {"at": [-0.8, 0.0, 5.2], "facing": -10, "look": "cam"},
-            "colead": {"at": [1.2, 0.0, 5.4], "facing": 20, "look": "hero"},
+            "hero": {"at": [-0.8, 0.0, 5.6], "facing": -10, "look": "cam"},
+            "colead": {"at": [1.1, 0.0, 5.0], "facing": 40, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "expr", "f": 4, "expr": "shock"}, {"kind": "badge", "f": 10, "len": 40, "badge": "?"}],
-            "colead": [{"kind": "point", "f": 16, "target": [0.0, 1.5, 2.0], "len": 30}],
+            "colead": [{"kind": "point", "f": 16, "target": [-0.8, 1.2, 5.6], "len": 30}],
         },
         raw={
             "doors": [{"at": spots["h1_door"], "hinge": "-x", "opens": "+z", "open": [[0, 0], [18, 1]]}],
@@ -95,13 +95,13 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "03",
         cut=True,
-        subject="colead",
+        subject="two:colead,hero",
         shot="wide",
         figs={
-            "colead": {"at": [16.5, 0.0, 4.8], "facing": -12, "look": "cam"},
-            "hero": {"at": [18.5, 0.0, 4.8], "facing": 20, "look": "colead"},
+            "colead": {"at": [16.5, 0.0, 4.8], "facing": -40, "look": "cam"},
+            "hero": {"at": [18.5, 0.0, 5.4], "facing": 20, "look": "colead"},
         },
-        acts={"colead": [{"kind": "talk", "f": 4, "len": 48}, {"kind": "point", "f": 24, "target": [18.0, 1.0, 2.0], "len": 30}]},
+        acts={"colead": [{"kind": "talk", "f": 4, "len": 48}, {"kind": "point", "f": 24, "target": [18.5, 1.2, 5.4], "len": 30}]},
         raw={
             "blockfx": bfx,
             "outlines": oln,
@@ -112,17 +112,17 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 04 PROP REVEAL: diamond item drops neatly inside Room 1
+    # 04 PROP REVEAL: diamond item drops neatly in front between Hero & Colead inside Room 1
     sb.add_shot(
         "04",
-        subject="hero",
-        shot="medium",
+        subject="two:hero,colead",
+        shot="two_shot",
         figs={
-            "hero": {"at": [16.5, 0.0, 4.8], "facing": 180, "look": "cam"},
-            "colead": {"at": [18.5, 0.0, 4.8], "facing": 25, "look": "hero"},
+            "hero": {"at": [16.5, 0.0, 5.0], "facing": -35, "look": "cam"},
+            "colead": {"at": [18.5, 0.0, 5.2], "facing": 35, "look": "hero"},
         },
-        acts={"hero": [{"kind": "place", "f": 16, "target": [16.5, 0.5, 2.5]}, {"kind": "expr", "f": 20, "expr": "grin"}]},
-        raw={"items": [{"item": "diamond", "from": [16.5, 1.6, 2.5], "land": [16.5, 0.25, 2.5], "f": 18, "dur": 10}]},
+        acts={"hero": [{"kind": "place", "f": 16, "target": [17.5, 0.4, 5.4]}, {"kind": "expr", "f": 20, "expr": "grin"}]},
+        raw={"items": [{"item": "diamond", "from": [17.5, 1.8, 5.4], "land": [17.5, 0.25, 5.4], "f": 18, "dur": 10}]},
     )
 
     # 05 CONTRASTING PAYOFF: stepping through swaps active scene
@@ -132,7 +132,7 @@ def build_autokey(proj_dir: Path) -> None:
         shot="two_shot",
         figs={
             "hero": {"walk": {"via": [[16.5, 0.0, 4.8], [20.2, 0.0, 4.8]], "frames": [0, 36]}, "look": "cam"},
-            "colead": {"at": [22.2, 0.0, 5.2], "facing": -20, "look": "hero"},
+            "colead": {"at": [22.0, 0.0, 5.2], "facing": 20, "look": "hero"},
         },
         acts={"hero": [{"kind": "nod", "f": 40, "n": 2}], "colead": [{"kind": "talk", "f": 6, "len": 40}]},
     )
@@ -144,8 +144,8 @@ def build_autokey(proj_dir: Path) -> None:
         subject="two:hero,colead",
         shot="two_shot",
         figs={
-            "hero": {"at": [-0.8, 0.0, 5.2], "facing": -10, "look": "cam"},
-            "colead": {"at": [1.2, 0.0, 5.4], "facing": 20, "look": "hero"},
+            "hero": {"at": [-0.8, 0.0, 5.6], "facing": -10, "look": "cam"},
+            "colead": {"at": [1.1, 0.0, 5.0], "facing": 40, "look": "hero"},
         },
         acts={"hero": [{"kind": "expr", "f": 8, "expr": "grin"}, {"kind": "wave", "f": 18, "len": 30}]},
         raw={"doors": [{"at": spots["h1_door"], "hinge": "-x", "opens": "+z", "open": [[0, 1], [48, 0]]}]},

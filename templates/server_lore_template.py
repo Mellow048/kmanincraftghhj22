@@ -160,12 +160,12 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "06",
         set_name="fort",
-        subject="two:hero,owner",
+        subject="two:hero,friend",
         shot="wide",
         figs={
-            "hero": {"at": [10.8, 0.0, 5.2], "facing": 0, "look": "cam"},
-            "owner": {"at": [12.8, 0.0, 5.2], "facing": 0, "look": "cam"},
-            "friend": {"at": [14.8, 0.0, 5.2], "facing": 0, "look": "cam"},
+            "hero": {"at": [11.8, 0.0, 5.2], "facing": 0, "look": "cam"},
+            "owner": {"at": [12.9, 0.0, 5.2], "facing": 0, "look": "cam"},
+            "friend": {"at": [14.0, 0.0, 5.2], "facing": 0, "look": "cam"},
         },
         acts={
             "hero": [{"kind": "crouch", "f": 12, "len": 36, "n": 3}],
