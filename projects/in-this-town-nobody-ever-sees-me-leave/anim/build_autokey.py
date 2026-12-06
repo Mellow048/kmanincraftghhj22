@@ -340,8 +340,8 @@ shot("29", sets="night-road",
 shot("30", sets="night-road",
      cam={"shot": "over_shoulder", "subject": "kid", "move": "track", "azimuth": 150, "azimuthTo": 120,
           "elevation": 8, "elevationTo": 4, "fov": 48, "fovTo": 42, "blend": 0.55},
-     figs={"kid": {"at": [0.0, 0.0, 30.0], "facing": 0}},
-     acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "turn", "f": "@folding", "len": 8},
+     figs={"kid": {"at": [0.0, 0.0, 30.0], "facing": 180}},
+     acts={"kid": [{"kind": "talk", "f": 0, "len": 26},
                    {"kind": "point", "f": "@folding", "len": 18, "target": "gate"}]},
      see=[{"id": "kid"}])
 
