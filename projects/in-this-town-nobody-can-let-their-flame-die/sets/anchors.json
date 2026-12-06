@@ -1,0 +1,96 @@
+{
+  "defaultSet": "flame-town",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "flame-town",
+    "02": "flame-town",
+    "03": "flame-town",
+    "04": "flame-town",
+    "05": "flame-town",
+    "06": "flame-town",
+    "07": "flame-town",
+    "08": "flame-town",
+    "09": "flame-town",
+    "10": "flame-town",
+    "11": "flame-town",
+    "12": "flame-town",
+    "13": "flame-town",
+    "14": "flame-town",
+    "15": "flame-town",
+    "16": "flame-town",
+    "17": "flame-town",
+    "18": "flame-town",
+    "19": "flame-town",
+    "20": "flame-town",
+    "21": "flame-town",
+    "22": "flame-town",
+    "23": "flame-town",
+    "24": "flame-town",
+    "25": "flame-town",
+    "26": "flame-town",
+    "27": "flame-town",
+    "28": "flame-town",
+    "29": "flame-town",
+    "30": "flame-town",
+    "31": "flame-town",
+    "32": "flame-town",
+    "33": "flame-town",
+    "34": "flame-town",
+    "35": "flame-town",
+    "36": "flame-town",
+    "37": "flame-town",
+    "38": "flame-town",
+    "39": "flame-town",
+    "40": "flame-town",
+    "41": "flame-town",
+    "42": "flame-town",
+    "43": "flame-town"
+  },
+  "spots": {
+    "street": [
+      0.0,
+      0.0,
+      4.5
+    ],
+    "demo-tower": [
+      -8.0,
+      0.0,
+      4.0
+    ],
+    "rivalry": [
+      32.0,
+      0.0,
+      4.0
+    ],
+    "shed": [
+      -33.5,
+      0.0,
+      5.0
+    ],
+    "square": [
+      62.0,
+      0.0,
+      5.0
+    ],
+    "void": [
+      94.0,
+      0.0,
+      4.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

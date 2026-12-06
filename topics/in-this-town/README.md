@@ -29,12 +29,17 @@ All owner-approved references live in [`reference/README.md`](reference/README.m
 Copy how they are **built**. Never copy what they **tell**: no premise, sentence, joke or twist from a finished film
 goes into a new one.
 
-## What the Owner Wants / Doesn't Want / Loves (In This Town v9+ Standard)
+## What the Owner Wants / Doesn't Want / Loves (v10 — Emotional Fantasy Rule Standard)
 
-- **Loves:** Real vanilla Minecraft mechanics driving both sight gags and the twist (Piglins ignoring gold & bartering, Iron Golems, Endermen eye contact), protagonists discovering the loophole themselves, distinct zones per beat, real 3D armor pieces & props, and multi-layer emotional + comedic payoffs.
-- **Wants:** Premise on screen in Frame 1, bright crisp streets/nether bastions, continuous lighting, wide 9:16-safe two-shots (`two_shot`), `InThisTownMusic.aac` leveled warmly at ~`-16` gain with **0 buried SFX**, strict `<= 2:58` ceiling, and visual still audit before cloud dispatch.
-- **Doesn't want:** Cast popping (`CAST_POP` enable/disable mid-take), scene reuse (`SCENE_REUSE` repeating coordinates across beats), static talking mannequins, **camera stuck behind the kid's back hiding the spoken villager/clue**, **subjects revealed only AFTER the narrator names them**, or buried SFX.
-- **Narration-Camera Sync Rule:** Follow [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md). Never jump-cut every line (`"continuous": true`, `"maxCuts": 1`), never freeze the camera, never bend arms backward (`BACKWARD_ARM`), lock `"compose": {"see": [...]}` + `mcq.py gate` (`0 FAIL`), and sync word-level SFX in `sound.json`.
+> **Critical Audit (`2026-12-06`):** `In This Town, Nobody Can Touch Me` (`53%` stayed to watch) stalled because by second `0:06` it explained predictable vanilla Minecraft trivia (*"Piglins attack anyone not wearing gold"*). **Breakthrough Pattern (`Love Chains` formula):** Treat Minecraft purely as the visual stage for a **surreal, weird supernatural rule + ticking deadline + fatal consequence** driven by **deep human emotions (hurt, betrayal, unrequited love, self-sacrifice, tearful confession, redemption)**.
+
+- **Loves (Primary Story Engine):**
+  1. **1 Weird Supernatural Town Rule (`0–18s`):** Relatable social/life premise (`"nobody is allowed to be single"` / `"your soul flame goes out if nobody misses you"`) + **ticking clock/ritual** + **harsh irreversible penalty** if broken (`ground swallows you`). Never lecture vanilla MC mob mechanics.
+  2. **Rich Human Relationships & Hurt (`18–65s`):** Named rivals/friends (`hero`, childhood foil, popular outsider), mean teasing -> cruel betrayal/trap right before the deadline -> backfire leaving the foil doomed.
+  3. **Selfless Leap & Sad Void Confession (`65–125s`):** Hero sacrifices safety to plunge after them into pitch-black abyss -> quiet argument turns into raw vulnerability under **one non-looped `<= 39s` play of [`assets/music/in_this_town_sad.m4a`](../../assets/music/in_this_town_sad.m4a) (`"loop": false`)** -> curse breaks when truth/care sparks (`soulFlames` / `tethers` blazing).
+  4. **Emotional Payoff + Loop (`125–155s`):** Gasping townsfolk, crying families hugging, quiet teasing callback -> `"And that's why..."` seamless loop into Frame 0.
+- **Classic Mode B (Secondary):** Vanilla MC twist shorts (Monster Village, Piglins, Endermen) remain documented in [`reference/`](reference/README.md) only when explicitly requested.
+- **Visual Craft & Hygiene:** Use [`TownRuleProps.tsx`](../../src/minecraft/TownRuleProps.tsx) (`soulFlames`, `tethers`, `wallClocks`) + `cracks` + `waves` + `bursts` + `BellSpec`. Zero `CAST_POP`, zero `SCENE_REUSE`, zero `BACKWARD_ARM`, continuous `cam_director.py` flight (`maxCuts: 1`), `<= 2:58` ceiling, `"compose": {"see": [...]}` (`0 FAIL` on `mcq.py gate`), and visual still check before cloud render.
 
 ## Reading path
 
@@ -53,7 +58,7 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | Narration | Past tense, first person, plain 9-year-old sentences (~220–265 WPM, pauses `<= 0.43 s`) |
 | Captions | `mc-pixel` bitmap (`y: 0.715`, uppercase) |
 | Opening & Ending | First three words `"In this town,"` over living world -> final line turns the opening upside down + story CTA |
-| Music & SFX | [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) (`gain: -16`) + ambient beds + `>= 40` word-synced SFX/min (`scripts/sound.py`) |
+| Music & SFX | [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) (`gain: -16`) + optional single-play emotional track [`assets/music/in_this_town_sad.m4a`](../../assets/music/in_this_town_sad.m4a) (`"loop": false`, `39.2s` max, **never loop**) + `beds` + `>= 40` word-synced SFX/min (`scripts/sound.py`) |
 | Thumbnail | Full-bleed captionless 3D confrontation/rule frame + top 2-line `white` / `red` pixel title + HUD nametag pills (`scripts/thumbnail.py`, never AI image gen) |
 
 ## The short cut: one to two minutes
@@ -91,51 +96,20 @@ The tour and the edge shrink in words, not in number of pictures: they are where
 
 The first film in this cut is `in-this-town-same-face`: 14 beats, 57 shots, 441 words, 1:45.
 
-## What makes this kind of video work
-
-The evidence for each line is in `SCRIPT.md` and `SHOTS.md`.
-
-1. **The title is the first sentence.** "In this town," plus one impossible fact, said over the teller's face.
-2. **Questions before answers.** Three open questions in the first 11 seconds.
-3. **A tour before a problem.** 23 seconds of how the town lives, all of it things you can point a camera at.
-4. **The wish is a question.** "What was down there?" The viewer stays to get the answer, not to see a goal reached.
-5. **The answer is planted.** The teller asks, out loud, the question whose answer is the twist, 90 seconds early.
-6. **Try, fail, try again.** One cheap funny failure, then one attempt that works.
-7. **Slow down at the edge.** The moment before the act gets the most words of any beat after the tour.
-8. **Picture, then explanation.** The reveal is one short sentence about what he saw. The reason comes second.
-9. **A new picture every two seconds.** 87 shots, 8 words each. Every shot is moving.
-10. **The ending rewrites the beginning.** The prison was a shelter. Then four words, and it is over.
-
-## Work order
+## How to build (`projects/<slug>/`)
 
 1. `npm run new -- "In This Town, …" --topic in-this-town`.
-2. Write the premise as four sentences: *In this town, X. Nobody would explain rule Y. I broke it. Y was really Z.*
-   If Z does not change what X means, you do not have a story yet.
-3. Write `src/videos/<film>/narration.md` to the beat sheet in `SCRIPT.md` (18 beats, or about 14 for the short
-   cut). One line of script per shot.
-4. `python3 scripts/narration.py build <film> --estimate`. Fix length and rhythm now, while it is only text.
-5. **Get the script approved by the owner before anything is built.** Then record one clip per `# clip` line and
-   run `build` again without `--estimate`.
-6. Lay out the town in zones in `world.tsx` with the pack's places, and build the one new place this story needs.
-   Then the scenes: one `sceneN.tsx` per beat, one shot per script line, cast from the pack through `kit.tsx`.
-   Each shot has a `cam.*` move, a `note` and a `stage`.
-7. `npm run typecheck && npm run check`.
-8. One still per shot (`npm run shots -- <film>`), read as a contact sheet, fixed, and looked at again. Expect
-   three or four passes.
-9. **The sound** ([`SOUND.md`](SOUND.md)): `python3 scripts/sound.py draft <film>`, write the sheet shot by shot,
-   `python3 scripts/sound.py build <film>`, read the report, and point `film.tsx` at the mix.
-10. `npm run typecheck && npm run check` again, then the render. The render policy in `AGENTS.md` applies.
-11. Hand it over with what you could not judge: the sound was measured, not heard.
-
-`npm run check` tells you where you are at every step: which script line has no shot yet, whether the timing is
-still an estimate, and whether the mix is older than the script.
+2. Write the premise: **1 weird rule + ticking consequence + deep human arc (hurt, betrayal, sacrifice, healing)**. Avoid generic vanilla MC trivia (*"Piglins like gold"*).
+3. Write `projects/<slug>/narration.md` (1 line = 1 shot, past-tense 1st person, plain visual clauses, `60–176s` total, seamless `"And that's why"` / reveal ending).
+4. Run TTS + forced alignment (`npm run tts -- <slug>` -> `npm run narration -- build <slug> --require-alignment`), then build sets (`build_sets.py`), choreography (`build_autokey.py` w/ `"compose": {"see": [...]}`), sound (`npm run sound -- build <slug>`), stage + gate (`npm run stage -- <slug>`), verify (`npm run typecheck && npm run check`), render on GitHub Actions (`render.yml`), and deliver video + thumbnail (`scripts/thumbnail.py`).
 
 ## Folder guide
 
 | File / Folder | Purpose |
 |---|---|
-| `OWNER.md`, `MASTERPROMPT.md` | Owner preferences and creative rules |
-| `SCRIPT.md`, `SHOTS.md`, `SOUND.md`, `WHY-IT-WORKED.md` | Writing, visual rhythm, audio, and 20k-hit breakdown |
-| `reference/` | Approved MP4 references + `nobody-can-touch-me/` full `McShort` source code |
-| `../../assets/music/InThisTownMusic.aac` | Mandatory Town BGM track (`sound.json` -> `"track": "assets/music/InThisTownMusic.aac"`) |
-| `../../assets/skins/wide/itt_red.png` | Canonical main character skin (`wide/itt_red`) |
+| `OWNER.md`, `MASTERPROMPT.md` | Owner preferences (`2026-12-06` emotional shift) and creative brief |
+| `SCRIPT.md`, `SHOTS.md`, `SOUND.md`, `WHY-IT-WORKED.md` | Story arcs, camera pacing, and audio mixing (`in_this_town_sad.m4a` non-looped) |
+| `reference/` | Approved MP4 references + `nobody-can-touch-me/` `McShort` source benchmark |
+| `../../assets/music/InThisTownMusic.aac` | Town theme (`gain: -16`) |
+| `../../assets/music/in_this_town_sad.m4a` | **39.2s non-looped** sad swell (`"loop": false` for void/confession beats) |
+| `../../assets/skins/wide/itt_red.png` | Canonical lead skin (`wide/itt_red`) |

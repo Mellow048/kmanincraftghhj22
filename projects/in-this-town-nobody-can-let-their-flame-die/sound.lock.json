@@ -1,0 +1,128 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-nobody-can-let-their-flame-die",
+  "mix": "projects/in-this-town-nobody-can-let-their-flame-die/audio/mix.mp3",
+  "seconds": 129.2,
+  "built_from": {
+    "timing.json": "aeacff767be1a4e41fe82f1f596007ae6501b93b",
+    "sound.json": "f44b20b676c91fd3f7d6135b09b04fb43ff9a109",
+    "narration.mp3": "f8bcb2f8b74932834b712bc9823c0104afffad98"
+  },
+  "mix_sha1": "8d66b623c7c0b3d28934955b04ea7b5669d77353",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "08",
+      "mood": "tense",
+      "at": 19.2
+    },
+    {
+      "from": "20",
+      "mood": "tense",
+      "at": 53.23
+    },
+    {
+      "from": "26",
+      "mood": "none",
+      "at": 73.7
+    },
+    {
+      "from": "28",
+      "mood": "sad",
+      "at": 80.03,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "40",
+      "mood": "town",
+      "at": 116.97,
+      "track": "assets/music/InThisTownMusic.aac"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 3,
+  "measured": {
+    "musicUnderVoiceDb": 18.8,
+    "secondsWithoutMusic": 6.6,
+    "bedsUnderVoiceDb": 26.1,
+    "sfx": 82,
+    "sfxPerMinute": 38.1,
+    "sfxKinds": 28,
+    "longestGapSeconds": 5.3,
+    "longestGapAt": 89.4,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.4,
+    "voiceOverRestWorstDb": 4.4,
+    "voiceOverRestWorst": [
+      {
+        "db": 4.4,
+        "t": 104.9,
+        "cue": "35",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 5.3,
+        "t": 73.9,
+        "cue": "26",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 6.0,
+        "t": 4.3,
+        "cue": "02",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 6.1,
+        "t": 13.0,
+        "cue": "05",
+        "sounding": [
+          "power_up"
+        ]
+      },
+      {
+        "db": 6.1,
+        "t": 113.8,
+        "cue": "38",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 6.5,
+        "t": 59.3,
+        "cue": "22",
+        "sounding": [
+          "bell"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.3
+  },
+  "failures": []
+}

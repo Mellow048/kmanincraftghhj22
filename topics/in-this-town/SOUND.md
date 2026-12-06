@@ -3,12 +3,11 @@
 A film of this topic is never voice only. Under the voice there is **music**, the **air of the place** the shot is
 in, and a **sound effect for each thing that happens on screen**: about eighty a minute in the reference film.
 
-> **The music is the owner's own track: [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac).** He added it on 2026-11-13
-> and said: "the music is used thats the new backround music for the in this town shorts". Every In This Town
-> short made from that day plays it, from the first frame to the last. Section 3 says how. `scripts/new_short.py --topic in-this-town`
-> writes it into a new sheet automatically.
+> **Town Tracks (`assets/music/`):**
+> 1. **[`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac)** (`gain: -16`) — Continuous setup, tense rule & reunion theme.
+> 2. **[`assets/music/in_this_town_sad.m4a`](../../assets/music/in_this_town_sad.m4a)** (**`39.2s` ONLY — NEVER LOOP, ALWAYS SET `"loop": false`**) — Emotional ambient-to-guitar swell for the **Void / Betrayal / Confession** beat (`<= 39s` long!). Start quietly on the abyss landing and let its swell finish cleanly into the rescue/reunion.
 >
-> Earlier legacy films kept older mixes; new films always use `assets/music/InThisTownMusic.aac`.
+> Earlier legacy films kept older mixes; new films use `InThisTownMusic.aac`, optionally paired once with `in_this_town_sad.m4a` (`"loop": false`) inside `music.sections`.
 
 The beds and the effects are made in Python by `scripts/sound.py`: computed from a seed, nothing downloaded or
 sampled, so the same sheet always gives the same mix.

@@ -1690,8 +1690,8 @@ def decode_stereo(path: str):
     return np.frombuffer(raw.stdout, dtype="<f4").astype(float).reshape(-1, 2)
 
 
-def _normalized_loop(path: str, start_sec: float, length: int, v_level: float, music_gain: float):
-    """Decode stereo track, trim start_sec, normalize overall loudness against voice, and loop to `length`."""
+def _normalized_loop(path: str, start_sec: float, length: int, v_level: float, music_gain: float, loop: bool = True):
+    """Decode stereo track, trim start_sec, normalize overall loudness against voice, and loop (or play once if loop=False)."""
     y = decode_stereo(path)
     start = min(max(0, n_of(start_sec)), max(0, len(y) - 1))
     y = y[start:]
@@ -1702,6 +1702,15 @@ def _normalized_loop(path: str, start_sec: float, length: int, v_level: float, m
     level = math.sqrt(float(np.mean(lit ** 2))) if len(lit) else 1.0
     if level > 0:
         y = y * (v_level * db(music_gain) / level)
+    if not loop:
+        out_arr = np.zeros((length, 2))
+        take = min(len(y), length)
+        seg = y[:take].copy()
+        if len(y) < length:
+            f_out = min(take, n_of(0.8))
+            seg[-f_out:] *= np.linspace(1.0, 0.0, f_out)[:, None] ** 1.5
+        out_arr[:take] = seg
+        return out_arr
     while len(y) < length:
         y = np.concatenate([y, y])
     return y[:length].copy()
@@ -1733,7 +1742,14 @@ def track_music(track: str, sheet, sections, clock, total: int, v_level: float, 
         sys.exit(f"music.track: no file at {track}")
     has_per_section_track = any(part.get("track") for part in sections)
     if not has_per_section_track:
-        y = _normalized_loop(path, float(sheet["music"].get("trackFrom", 0.0)), total, v_level, music_gain)
+        y = _normalized_loop(
+            path,
+            float(sheet["music"].get("trackFrom", 0.0)),
+            total,
+            v_level,
+            music_gain,
+            loop=bool(sheet["music"].get("loop", True)),
+        )
         if sections:
             active = {i for i, part in enumerate(sections) if part["mood"] != "none"}
             y *= _section_curve(sections, active, clock, total)[:, None]
@@ -1743,30 +1759,32 @@ def track_music(track: str, sheet, sections, clock, total: int, v_level: float, 
         return y
 
     # Multi-track mode: group contiguous active sections using the same normalized track path (unless restarted).
-    runs: list[tuple[str, float, float, set[int]]] = []
+    runs: list[tuple[str, float, float, set[int], bool]] = []
     cur_key = None
+    default_loop = bool(sheet["music"].get("loop", True))
     for i, part in enumerate(sections):
         if part["mood"] == "none":
             cur_key = None
             continue
         sec_track = os.path.normpath(part.get("track") or track)
         sec_from = part.get("trackFrom")
-        if cur_key == sec_track and sec_from is None and not part.get("restart"):
+        sec_loop = bool(part.get("loop", False if os.path.basename(sec_track) == "in_this_town_sad.m4a" else default_loop))
+        if cur_key == (sec_track, sec_loop) and sec_from is None and not part.get("restart"):
             runs[-1][3].add(i)
         else:
             start_off = float(sec_from if sec_from is not None else sheet["music"].get("trackFrom", 0.0) if i == 0 else 0.0)
-            runs.append((sec_track, part["t"], start_off, {i}))
-            cur_key = sec_track
+            runs.append((sec_track, part["t"], start_off, {i}, sec_loop))
+            cur_key = (sec_track, sec_loop)
 
     y_mix = np.zeros((total, 2))
     fade_margin = 0.3
-    for sec_track, run_t, start_off, idx_set in runs:
+    for sec_track, run_t, start_off, idx_set, sec_loop in runs:
         sec_path = os.path.join(ROOT, sec_track)
         if not os.path.exists(sec_path):
             sys.exit(f"music.sections.track: no file at {sec_track}")
         env = _section_curve(sections, idx_set, clock, total)
         start_idx = max(0, n_of(run_t - fade_margin))
-        seg = _normalized_loop(sec_path, start_off, total - start_idx, v_level, music_gain)
+        seg = _normalized_loop(sec_path, start_off, total - start_idx, v_level, music_gain, loop=sec_loop)
         y_mix[start_idx : start_idx + len(seg)] += seg * env[start_idx : start_idx + len(seg), None]
 
     y_mix[: n_of(0.05)] *= np.linspace(0.0, 1.0, n_of(0.05))[:, None]

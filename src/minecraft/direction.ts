@@ -41,6 +41,10 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   brains?: import("./ExplainerProps").BrainPropSpec[];
   muscleGates?: import("./ExplainerProps").MuscleGateSpec[];
   pouches?: import("./ExplainerProps").StretchPouchSpec[];
+  /** Custom 3D In This Town supernatural rule props (glowing chest Soul Flames, pixel ankle/hand Tethers, tower Wall Clocks) */
+  soulFlames?: import("./TownRuleProps").SoulFlameSpec[];
+  tethers?: import("./TownRuleProps").TetherSpec[];
+  wallClocks?: import("./TownRuleProps").WallClockSpec[];
   /** this shot's dissolve IN length in frames (overrides the default 12 when the plan dissolves into it); the shot
    *  before runs on for the same length. Short (~6) for two angles of the same character, so no ghost double. */
   dissolve?: number;

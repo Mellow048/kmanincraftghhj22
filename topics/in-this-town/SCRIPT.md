@@ -1,16 +1,25 @@
 # Writing an "In This Town" script
 
-> **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second; no two shots in a row alike; every scene has an environment shot, a travelling shot and an odd angle; the owner's outline is the story.
+> **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second; no two shots in a row alike; never reduce `"In this town"` to dry Minecraft mob mechanics trivia (`Nobody Can Touch Me` hit only 53% stayed-to-watch). Lead with **1 weird supernatural rule + emotional stakes**.
 
-This is a study of one script, and then the rules we take from it.
+## 0. Primary Story Engine: Weird Phenomenal Rule + Rich Emotion (*Love Chains* Standard)
 
-The script rules below were derived from the owner-approved town references (see [`reference/README.md`](reference/README.md)): high-tempo narration, concrete physical nouns, and an ending that reframes the opening.
+Instead of Minecraft ore/mob trivia (`"Piglins hate non-gold"`), anchor the story in **1 surreal town law** with an **irreversible penalty at midnight / birthday / ritual**, powered by **love, hurt, betrayal, sacrifice, confession, and redemption**:
 
-**What this study rests on.** The words, the caption timestamps and the video file. It does not rest on the video's
-view count, its retention graph or its comments: none of those were available. So every "this is why people stay"
-below is an argument from the text and the edit, not a measurement of the audience. The counts are measurements.
+| Time | Beat | What It Does |
+|---|---|---|
+| `0:00–0:22` | **Supernatural Rule & Fatal Clock** | Open mid-world on Frame 0 showing the visual rule (`pink ankle chains`, `glowing chest Soul Flames`). State the rule + countdown + harsh fate if alone/broken (*"nobody ever comes back"*). |
+| `0:22–0:45` | **Childhood Rivalry & Hurt** | Name Lead + Foil (`Lemz` & `Ivy`) + specific daily cruelties (kicking desk, slamming doors, status contrast w/ a "cool" outsider) so viewers feel the emotional history. |
+| `0:45–1:10` | **Betrayal & Abandoned Backfire** | Foil locks/tricks Lead right before deadline to chase status -> the outsider ditches them at `11:59` -> ground/blocks crack around Foil while nobody helps. |
+| `1:10–1:30` | **Selfless Leap on Clock Strikes (`Dong`)** | Lead passes safety to someone beside them and **jumps into the cracking abyss after the person who hurt them**. |
+| `1:30–2:10` | **Limbo Void Confession (`in_this_town_sad.m4a`, `loop: false`)** | Pitch-black stone void + glowing lava cracks (`~38s`, matching the single non-looped sad track). Argument softens into raw confession -> reaching out / holding hands breaks the curse & blasts both back up. |
+| `2:10–2:45` | **Gasps, Tears & Full-Circle Loop** | Whole town stares in shock -> crying families embrace -> playful teasing callback walking home -> *"And that's why"* seamless Frame-0 loop. |
 
-## 1. The numbers
+**Key Writing Upgrade Over Plain Mystery Scripts:** Name 2–3 key characters memorably (Lead + Foil + Rival), keep 90% plain 1-syllable punchy sentences (`<= 12 words`, ~230–255 WPM), put `3–6` rhythmic clock chimes (`"Dong."`) right over cracking blocks, and **make Minecraft strictly the visual canvas for a human story**.
+
+---
+
+## 1. Legacy Mode (Monster Village Numbers & Beats — Study Metrics Only)
 
 | | |
 |---|---|
