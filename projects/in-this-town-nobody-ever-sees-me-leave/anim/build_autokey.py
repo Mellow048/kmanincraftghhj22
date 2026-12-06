@@ -270,9 +270,10 @@ shot("20", sets="night-yard",
 shot("21", sets="night-yard",
      cam={"shot": "over_shoulder", "subject": "mayor", "move": "orbit", "azimuth": 130, "azimuthTo": 104,
           "elevation": 6, "elevationTo": 4, "fov": 44, "fovTo": 40, "blend": 0.45},
-     figs={"mayor": {"at": [0.6, 0.0, -3.2], "facing": 180},
-           "kid": {"at": [0.2, 0.0, -3.0], "facing": 180}},
-     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lookUp", "f": "@awake", "len": 30}]})
+     figs={"mayor": {"at": [0.6, 0.0, -3.2], "facing": 180, "look": "kid"},
+           "kid": {"at": [2.4, 0.0, -1.8], "facing": -70, "look": "mayor"}},
+     acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lookUp", "f": "@awake", "len": 30}]},
+     see=[{"id": "mayor"}])
 
 shot("22", sets="night-yard",
      cam={"shot": "closeup", "subject": "mayor", "move": "push", "azimuth": -12, "azimuthTo": -4,
@@ -469,7 +470,7 @@ shot("46", sets="town-dawn",
            "leaver-b": {"at": [3.4, 0.0, 8.2], "facing": 180}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@night", "len": 28}],
            "kid": [{"kind": "talk", "f": "@single", "len": 22}]},
-     see=[{"id": "mayor"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
+     see=[{"id": "mayor"}])
 
 shot("47", sets="town-dawn",
      cam={"shot": "two_shot", "subject": "two:mayor,kid", "move": "orbit", "azimuth": -30, "azimuthTo": 12,
