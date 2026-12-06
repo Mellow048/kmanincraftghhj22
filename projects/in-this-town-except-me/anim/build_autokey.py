@@ -39,52 +39,53 @@ def main() -> None:
     _spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
     sb = ShotBuilder("in-this-town", cast=CAST, default_set="village-day")
 
-    # 01 HOOK: Low angle looming contrast as golem hands k1 a poppy while helmeted kid walks alone
+    # 01 HOOK: Low angle looming contrast as golem hands k1 a poppy in background while helmeted kid walks toward camera
     sb.add_shot(
         "01",
         set_name="village-day",
         subject="kid",
         shot="low_angle",
-        azimuth=-46,
-        azimuth_to=-32,
-        card="Purpose=Immediate visual hook: every kid gets a flower except helmeted kid | Size=Low Angle | Action=kid walks forward sadly while golem gifts k1",
+        azimuth=-16,
+        azimuth_to=10,
+        card="Purpose=Immediate visual hook: every kid gets a flower except helmeted kid | Size=Low Angle | Action=kid walks forward sadly facing camera while golem gifts k1 behind",
         figs={
-            "kid": {"walk": {"via": [[-2.0, 0.0, 3.2], [-1.0, 0.0, 4.0]], "start": 0, "speed": 0.08}, "facing": -45, "look": "golem"},
-            "golem": {"walk": {"via": [[0.6, 0.0, 2.2], [1.4, 0.0, 2.6]], "start": 4, "speed": 0.06}, "facing": -35, "look": "k1"},
-            "k1": {"at": [2.4, 0.0, 2.4], "facing": 60, "look": "golem"},
+            "kid": {"walk": {"via": [[-1.0, 0.0, 3.2], [-0.8, 0.0, 4.0]], "start": 0, "speed": 0.08}, "facing": -10, "look": "cam"},
+            "golem": {"walk": {"via": [[0.4, 0.0, 2.0], [1.0, 0.0, 2.4]], "start": 4, "speed": 0.06}, "facing": -25, "look": "k1"},
+            "k1": {"at": [2.2, 0.0, 2.4], "facing": 45, "look": "golem"},
             "k2": {"at": [2.8, 0.0, 1.4], "facing": 40, "look": "golem"},
             "k3": {"at": [1.8, 0.0, 1.2], "facing": -20, "look": "golem"},
             "mum": {"at": [-4.4, 0.0, 2.8], "facing": -25, "look": "kid"},
             "elder": {"at": [-2.8, 0.0, 1.0], "facing": -10, "look": "golem"},
         },
         acts={
-            "golem": [{"kind": "present", "f": 18, "len": 28, "target": [2.4, 0.9, 2.4]}],
+            "golem": [{"kind": "present", "f": 18, "len": 28, "target": [2.2, 0.9, 2.4]}],
             "k1": [{"kind": "bounce", "f": 24, "len": 28}, {"kind": "expr", "f": 20, "expr": "happy"}],
             "kid": [{"kind": "headDrop", "f": "@except"}, {"kind": "expr", "f": "@except", "expr": "worried"}],
         },
         raw={"armor": HELMET_ON, "held": {"golem": [{"f": 0, "item": "poppy"}]}},
     )
 
-    # 02 MORNING PATROL: Lead front camera gliding ahead of walking golem distributing red poppies
+    # 02 MORNING PATROL: Depth 2-shot showing golem reaching red poppy right to k1 in 9:16 frame
     sb.add_shot(
         "02",
         set_name="village-day",
-        subject="golem",
-        shot="lead_front",
-        azimuth=16,
-        azimuth_to=4,
-        card="Purpose=Kinetic morning patrol energy | Size=Lead Front | Action=golem strides down cobblestone street gifting poppy while kid trails left",
+        subject="two:golem,k1",
+        shot="two_shot",
+        fov=52,
+        azimuth=-16,
+        azimuth_to=12,
+        card="Purpose=Kinetic morning patrol energy keeping golem & k1 both in 9:16 frame | Size=2-Shot | Action=golem strides down cobblestone street gifting poppy to k1",
         figs={
-            "golem": {"walk": {"via": [[1.4, 0.0, 2.6], [0.8, 0.0, 4.4]], "start": 0, "speed": 0.07}, "facing": 18, "look": "k1"},
-            "k1": {"walk": {"via": [[2.4, 0.0, 2.4], [2.2, 0.0, 3.8]], "start": 4, "speed": 0.07}, "facing": 45, "look": "golem"},
-            "k2": {"at": [3.0, 0.0, 2.6], "facing": 35, "look": "golem"},
+            "golem": {"walk": {"via": [[0.6, 0.0, 2.0], [0.6, 0.0, 3.4]], "start": 0, "speed": 0.07}, "facing": 6, "look": "cam"},
+            "k1": {"walk": {"via": [[2.0, 0.0, 2.6], [1.6, 0.0, 4.0]], "start": 4, "speed": 0.07}, "facing": 24, "look": "golem"},
+            "k2": {"at": [3.0, 0.0, 2.2], "facing": 35, "look": "golem"},
             "k3": {"at": [2.0, 0.0, 1.4], "facing": -15, "look": "golem"},
-            "kid": {"at": [-2.4, 0.0, 3.8], "facing": -28, "look": "golem"},
+            "kid": {"at": [-2.4, 0.0, 3.8], "facing": -20, "look": "golem"},
             "mum": {"at": [-4.4, 0.0, 2.8], "facing": -20, "look": "golem"},
             "elder": {"at": [-2.8, 0.0, 1.0], "facing": -12, "look": "golem"},
         },
         acts={
-            "golem": [{"kind": "present", "f": "@gets", "len": 24, "target": [2.2, 0.8, 3.8]}],
+            "golem": [{"kind": "present", "f": "@gets", "len": 24, "target": [1.6, 0.8, 4.0]}],
             "k1": [{"kind": "bounce", "f": "@gets", "len": 20}, {"kind": "expr", "f": "@gets", "expr": "happy"}],
             "kid": [{"kind": "expr", "f": 10, "expr": "sad"}],
         },
@@ -97,11 +98,11 @@ def main() -> None:
         set_name="village-day",
         subject="kid",
         shot="reaction_closeup",
-        azimuth=-24,
-        azimuth_to=-12,
-        card="Purpose=Emotional isolation beat | Size=Reaction CU | Action=kid shakes head & shrugs wistfully in empty lane",
+        azimuth=-16,
+        azimuth_to=10,
+        card="Purpose=Emotional isolation beat | Size=Reaction CU | Action=kid shakes head & shrugs wistfully toward lens",
         figs={
-            "kid": {"at": [-1.8, 0.0, 4.2], "facing": 16, "look": "cam"},
+            "kid": {"at": [-1.8, 0.0, 4.2], "facing": 8, "look": "cam"},
             "golem": {"walk": {"via": [[0.8, 0.0, 4.2], [1.2, 0.0, 2.4]], "start": 0, "speed": 0.07}, "facing": 160, "look": "k2"},
             "k1": {"at": [2.4, 0.0, 2.4], "facing": 30, "look": "golem"},
             "k2": {"at": [3.0, 0.0, 1.8], "facing": 25, "look": "golem"},
@@ -115,45 +116,46 @@ def main() -> None:
         raw={"armor": HELMET_ON},
     )
 
-    # 04 SKIPPED MY HOUSE: Three-quarter glide as kid walks up to cottage door & points across at golem
+    # 04 SKIPPED MY HOUSE: Three-quarter depth shot keeping kid front-left + golem right inside 9:16 frame
     sb.add_shot(
         "04",
         set_name="village-day",
-        subject="kid",
+        subject="two:kid,golem",
         shot="three_quarter",
-        azimuth=-64,
-        azimuth_to=-46,
-        card="Purpose=Show physical distance between neighbor joy and kid's skipped house | Size=3/4 | Action=kid walks toward door pointing across at golem",
+        fov=54,
+        azimuth=-16,
+        azimuth_to=12,
+        card="Purpose=Show physical distance keeping both kid & skipped golem inside 9:16 frame | Size=3/4 2-Shot | Action=kid points forward toward golem & k1 across courtyard",
         figs={
-            "kid": {"walk": {"via": [[-3.8, 0.0, 3.2], [-2.4, 0.0, 3.4]], "start": 0, "speed": 0.08}, "facing": -75, "look": "golem"},
-            "golem": {"walk": {"via": [[1.2, 0.0, 2.4], [1.6, 0.0, 2.0]], "start": 10, "speed": 0.05}, "facing": 25, "look": "k1"},
-            "k1": {"at": [2.4, 0.0, 2.6], "facing": 55, "look": "golem"},
-            "k2": {"at": [3.0, 0.0, 1.8], "facing": 40, "look": "golem"},
-            "k3": {"at": [1.6, 0.0, 1.0], "facing": 10, "look": "golem"},
+            "kid": {"walk": {"via": [[-1.8, 0.0, 2.0], [-1.0, 0.0, 2.6]], "start": 0, "speed": 0.08}, "facing": -48, "look": "golem"},
+            "golem": {"walk": {"via": [[1.0, 0.0, 3.2], [1.4, 0.0, 3.4]], "start": 10, "speed": 0.05}, "facing": -25, "look": "k1"},
+            "k1": {"at": [2.2, 0.0, 3.6], "facing": 45, "look": "golem"},
+            "k2": {"at": [3.0, 0.0, 2.0], "facing": 40, "look": "golem"},
+            "k3": {"at": [1.6, 0.0, 1.2], "facing": 10, "look": "golem"},
             "mum": {"at": [-4.4, 0.0, 2.6], "facing": -20, "look": "kid"},
             "elder": {"at": [-2.6, 0.0, 1.0], "facing": -18, "look": "kid"},
         },
         acts={
-            "kid": [{"kind": "point", "f": "@skipped", "target": [1.6, 1.4, 2.0], "len": 32}, {"kind": "headDrop", "f": "@skipped+28"}],
+            "kid": [{"kind": "point", "f": "@skipped", "target": [1.4, 1.4, 3.4], "len": 32}, {"kind": "headDrop", "f": "@skipped+28"}],
             "mum": [{"kind": "talk", "f": 18, "len": 32}, {"kind": "expr", "f": 14, "expr": "worried"}],
         },
         raw={"armor": HELMET_ON},
     )
 
-    # 05 WATCHING ALL NIGHT: Dutch angle outside kid's twilight window as towering golem keeps silent vigil
+    # 05 WATCHING ALL NIGHT: Front-facing eerie low-angle Dutch vigil outside kid's twilight window
     sb.add_shot(
         "05",
         set_name="village-day",
         subject="golem",
-        shot="dutch",
-        azimuth=115,
-        azimuth_to=128,
+        shot="low_angle",
+        azimuth=-16,
+        azimuth_to=12,
         roll=-6,
-        roll_to=-3,
-        card="Purpose=Eerie dusk vigil outside kid's window | Size=Dutch | Action=golem stands outside glass window while kid peeks nervously",
+        roll_to=3,
+        card="Purpose=Eerie dusk vigil from golem's towering front face | Size=Low Angle Dutch | Action=golem stands outside window facing lens while kid peeks nervously",
         figs={
-            "golem": {"walk": {"via": [[-2.6, 0.0, 4.8], [-3.8, 0.0, 4.8]], "start": 0, "speed": 0.07}, "facing": 78, "look": "kid"},
-            "kid": {"at": [-4.4, 0.0, 3.2], "facing": -20, "look": "golem"},
+            "golem": {"walk": {"via": [[-1.0, 0.0, 3.6], [-0.6, 0.0, 4.2]], "start": 0, "speed": 0.06}, "facing": 8, "look": "cam"},
+            "kid": {"at": [-2.6, 0.0, 3.2], "facing": -20, "look": "golem"},
             "mum": {"at": [-4.6, 0.0, 2.2], "facing": -15, "look": "golem"},
             "elder": {"at": [-2.0, 0.0, 1.0], "facing": 24, "look": "golem"},
             "k1": {"at": [2.2, 0.0, 1.8], "facing": 35, "look": "golem"},
@@ -269,18 +271,19 @@ def main() -> None:
         raw={"armor": HELMET_ON},
     )
 
-    # 10 MUM & CLERIC EXCUSES: OTS Left onto mum reassuring kid outside doorway while cleric nods north
+    # 10 MUM & CLERIC EXCUSES: 2-shot keeping mum & kid together in 9:16 as mum reassures kid
     sb.add_shot(
         "10",
         set_name="village-day",
-        subject="mum",
-        shot="ots_left",
-        azimuth=24,
-        azimuth_to=12,
-        card="Purpose=Villagers brush off the warning signs | Size=OTS Left on mum | Action=mum walks in talking & shaking hands reassuringly",
+        subject="two:mum,kid",
+        shot="two_shot",
+        fov=50,
+        azimuth=-16,
+        azimuth_to=14,
+        card="Purpose=Villagers brush off warning signs with both mum & kid visible | Size=2-Shot | Action=mum steps in talking reassuringly beside kid",
         figs={
-            "mum": {"walk": {"via": [[-4.4, 0.0, 2.6], [-2.8, 0.0, 3.2]], "start": 0, "speed": 0.08}, "facing": -20, "look": "kid"},
-            "kid": {"at": [-4.2, 0.0, 4.4], "facing": -75, "look": "mum"},
+            "mum": {"walk": {"via": [[-3.6, 0.0, 2.8], [-2.2, 0.0, 3.6]], "start": 0, "speed": 0.08}, "facing": -18, "look": "cam"},
+            "kid": {"at": [-3.6, 0.0, 3.8], "facing": -24, "look": "mum"},
             "elder": {"at": [-1.4, 0.0, 1.2], "facing": 15, "look": "mum"},
             "golem": {"at": [1.6, 0.0, 1.8], "facing": 15, "look": "mum"},
             "k1": {"at": [2.4, 0.0, 2.8], "facing": 30, "look": "mum"},
@@ -294,17 +297,17 @@ def main() -> None:
         raw={"armor": HELMET_ON},
     )
 
-    # 11 WANTED IT MORE: Low angle determined resolve as kid steps center & reaches toward golem's flower
+    # 11 WANTED IT MORE: Front low angle resolve as kid strides toward lens reaching out excitedly
     sb.add_shot(
         "11",
         set_name="village-day",
         subject="kid",
         shot="low_angle",
-        azimuth=-56,
-        azimuth_to=-42,
-        card="Purpose=Desire intensifies | Size=Low Angle | Action=kid charges forward & reaches out determinedly",
+        azimuth=-16,
+        azimuth_to=10,
+        card="Purpose=Desire intensifies facing camera | Size=Low Angle | Action=kid steps forward determinedly reaching toward camera",
         figs={
-            "kid": {"walk": {"via": [[-2.8, 0.0, 3.6], [-1.6, 0.0, 4.2]], "start": 0, "speed": 0.11}, "facing": -58, "look": "golem"},
+            "kid": {"walk": {"via": [[-2.0, 0.0, 3.4], [-1.2, 0.0, 4.4]], "start": 0, "speed": 0.11}, "facing": -10, "look": "cam"},
             "golem": {"at": [1.4, 0.0, 2.2], "facing": 28, "look": "kid"},
             "mum": {"at": [-3.4, 0.0, 2.6], "facing": -25, "look": "kid"},
             "elder": {"at": [-2.0, 0.0, 1.2], "facing": -10, "look": "kid"},
@@ -313,23 +316,24 @@ def main() -> None:
             "k3": {"at": [1.8, 0.0, 1.2], "facing": 20, "look": "kid"},
         },
         acts={
-            "kid": [{"kind": "reach", "f": "@flower", "target": [1.4, 1.4, 2.2], "len": 26}, {"kind": "expr", "f": 10, "expr": "angry"}],
+            "kid": [{"kind": "reach", "f": "@flower", "target": [0.2, 1.2, 4.8], "len": 26}, {"kind": "expr", "f": 10, "expr": "angry"}],
         },
         raw={"armor": HELMET_ON, "held": {"golem": [{"f": 0, "item": "poppy"}]}},
     )
 
-    # 12 STARING AT HELMET: Three-quarter tension shot as golem catches kid's gaze at iron helmet, then turns away
+    # 12 STARING AT HELMET: Two-shot/3/4 tension as golem catches kid's helmet & turns away worried
     sb.add_shot(
         "12",
         set_name="village-day",
-        subject="golem",
-        shot="three_quarter",
+        subject="two:golem,kid",
+        shot="two_shot",
+        fov=52,
         azimuth=-16,
-        azimuth_to=-32,
-        card="Purpose=Plant clue on iron helmet | Size=3/4 | Action=golem stares closely down at kid's helmet then turns away",
+        azimuth_to=10,
+        card="Purpose=Plant clue on iron helmet with both visible | Size=2-Shot | Action=golem stares closely down at kid's helmet then shakes head away",
         figs={
-            "golem": {"walk": {"via": [[1.2, 0.0, 2.4], [0.6, 0.0, 3.0]], "start": 0, "speed": 0.06}, "facing": 32, "look": "kid"},
-            "kid": {"at": [-1.4, 0.0, 4.2], "facing": -35, "look": "golem"},
+            "golem": {"walk": {"via": [[1.2, 0.0, 2.4], [0.6, 0.0, 3.0]], "start": 0, "speed": 0.06}, "facing": 22, "look": "kid"},
+            "kid": {"at": [-1.2, 0.0, 4.2], "facing": -25, "look": "golem"},
             "mum": {"at": [-3.6, 0.0, 2.6], "facing": -25, "look": "golem"},
             "elder": {"at": [-2.0, 0.0, 1.2], "facing": -15, "look": "golem"},
             "k1": {"at": [2.4, 0.0, 2.6], "facing": 35, "look": "golem"},
@@ -343,18 +347,19 @@ def main() -> None:
         raw={"armor": HELMET_ON},
     )
 
-    # 13 NEVER TAKE HELMET OFF: Tight reaction closeup on mum crouching to warn kid urgently
+    # 13 NEVER TAKE HELMET OFF: Tight two-shot crouch warning keeping both mum & kid clearly framed
     sb.add_shot(
         "13",
         set_name="village-day",
-        subject="mum",
+        subject="two:mum,kid",
         shot="reaction_closeup",
-        azimuth=-46,
-        azimuth_to=-32,
-        card="Purpose=Show mum's strict secret rule on helmet | Size=Reaction CU on mum | Action=mum rushes forward crouching & pointing firmly at kid's helmet",
+        fov=48,
+        azimuth=-18,
+        azimuth_to=12,
+        card="Purpose=Show mum's strict secret rule on helmet | Size=2-Shot on mum & kid | Action=mum rushes forward crouching & pointing firmly at kid's helmet",
         figs={
-            "mum": {"walk": {"via": [[-3.6, 0.0, 2.6], [-2.2, 0.0, 3.6]], "start": 0, "speed": 0.08}, "facing": -45, "look": "kid"},
-            "kid": {"at": [-0.8, 0.0, 4.4], "facing": 50, "look": "mum"},
+            "mum": {"walk": {"via": [[-3.2, 0.0, 2.8], [-2.2, 0.0, 3.8]], "start": 0, "speed": 0.08}, "facing": -22, "look": "kid"},
+            "kid": {"at": [-0.8, 0.0, 4.2], "facing": 24, "look": "mum"},
             "golem": {"at": [1.2, 0.0, 2.2], "facing": 20, "look": "mum"},
             "elder": {"at": [-2.0, 0.0, 1.2], "facing": -10, "look": "mum"},
             "k1": {"at": [2.4, 0.0, 2.6], "facing": 30, "look": "mum"},
@@ -362,24 +367,24 @@ def main() -> None:
             "k3": {"at": [1.8, 0.0, 1.2], "facing": 15, "look": "mum"},
         },
         acts={
-            "mum": [{"kind": "crouch", "f": 16, "len": 44, "n": 2}, {"kind": "point", "f": "@helmet", "target": [-0.8, 0.9, 4.4], "len": 28}, {"kind": "headShake", "f": "@never"}, {"kind": "expr", "f": 12, "expr": "worried"}],
+            "mum": [{"kind": "crouch", "f": 16, "len": 44, "n": 2}, {"kind": "point", "f": "@helmet", "target": [-0.8, 0.9, 4.2], "len": 28}, {"kind": "headShake", "f": "@never"}, {"kind": "expr", "f": 12, "expr": "worried"}],
             "kid": [{"kind": "nod", "f": "@never"}],
         },
         raw={"armor": HELMET_ON},
     )
 
-    # 14 ELDER'S CRYPTIC HINT: OTS Left on oldest villager speaking solemnly then turning sideways away
+    # 14 ELDER'S CRYPTIC HINT: Front 3/4 on oldest villager walking forward speaking warning into camera
     sb.add_shot(
         "14",
         set_name="village-day",
         subject="elder",
-        shot="ots_left",
-        azimuth=18,
-        azimuth_to=8,
-        card="Purpose=Foreshadow golem's hidden sight | Size=OTS Left on elder | Action=elder points toward golem & walks away sideways",
+        shot="three_quarter",
+        azimuth=-18,
+        azimuth_to=12,
+        card="Purpose=Foreshadow golem's hidden sight directly to viewer | Size=3/4 on elder | Action=elder walks forward talking & gestures behind toward golem",
         figs={
-            "elder": {"walk": {"via": [[-2.0, 0.0, 1.6], [-0.4, 0.0, 2.8], [-2.4, 0.0, 3.0]], "start": 0, "speed": 0.07}, "facing": -15, "look": "kid"},
-            "kid": {"at": [-1.2, 0.0, 4.4], "facing": -35, "look": "elder"},
+            "elder": {"walk": {"via": [[-1.6, 0.0, 2.0], [-0.8, 0.0, 3.2]], "start": 0, "speed": 0.06}, "facing": -8, "look": "cam"},
+            "kid": {"at": [-1.8, 0.0, 4.0], "facing": -20, "look": "elder"},
             "mum": {"at": [-3.6, 0.0, 3.2], "facing": -30, "look": "elder"},
             "golem": {"at": [1.4, 0.0, 2.0], "facing": 18, "look": "elder"},
             "k1": {"at": [2.4, 0.0, 2.6], "facing": 30, "look": "elder"},
@@ -459,44 +464,46 @@ def main() -> None:
         },
     )
 
-    # 17 KIDS LAUGHED: OTS Right across pointing mocking kids while stone-faced golem won't blink
+    # 17 KIDS LAUGHED: Two-shot across laughing k1 & drooping kid while golem won't blink
     sb.add_shot(
         "17",
         set_name="village-day",
-        subject="k1",
-        shot="ots_right",
-        azimuth=18,
-        azimuth_to=6,
-        card="Purpose=Social humiliation contrasts golem's cold silence | Size=OTS Right on k1 | Action=k1 & k2 laugh & point while kid droops",
+        subject="two:k1,kid",
+        shot="two_shot",
+        fov=54,
+        azimuth=-18,
+        azimuth_to=14,
+        card="Purpose=Social humiliation showing both bullies & hurt kid in 9:16 | Size=2-Shot | Action=k1 laughs & points while kid droops",
         figs={
-            "k1": {"at": [1.6, 0.0, 3.4], "facing": 42, "look": "kid"},
-            "k2": {"at": [2.4, 0.0, 2.8], "facing": 45, "look": "kid"},
-            "k3": {"at": [2.2, 0.0, 1.8], "facing": 35, "look": "kid"},
-            "kid": {"at": [-1.2, 0.0, 4.0], "facing": -35, "look": "k1"},
+            "k1": {"at": [1.4, 0.0, 3.6], "facing": 24, "look": "kid"},
+            "k2": {"at": [2.2, 0.0, 2.8], "facing": 35, "look": "kid"},
+            "k3": {"at": [2.0, 0.0, 1.8], "facing": 25, "look": "kid"},
+            "kid": {"at": [-0.8, 0.0, 3.8], "facing": -18, "look": "cam"},
             "golem": {"at": [0.2, 0.0, 1.6], "facing": 8, "look": "kid"},
             "mum": {"at": [-3.8, 0.0, 2.6], "facing": -30, "look": "kid"},
             "elder": {"at": [-2.4, 0.0, 1.4], "facing": -20, "look": "kid"},
         },
         acts={
-            "k1": [{"kind": "bounce", "f": "@laughed", "len": 28}, {"kind": "point", "f": "@laughed", "target": [-1.2, 0.9, 4.0], "len": 24}, {"kind": "expr", "f": "@laughed", "expr": "excited"}],
+            "k1": [{"kind": "bounce", "f": "@laughed", "len": 28}, {"kind": "point", "f": "@laughed", "target": [-0.8, 0.9, 3.8], "len": 24}, {"kind": "expr", "f": "@laughed", "expr": "excited"}],
             "k2": [{"kind": "bounce", "f": "@laughed+4", "len": 24}, {"kind": "expr", "f": "@laughed+4", "expr": "excited"}],
             "kid": [{"kind": "headDrop", "f": "@laughed+8"}, {"kind": "expr", "f": 10, "expr": "sad"}],
         },
         raw={"armor": HELMET_ON},
     )
 
-    # 18 POLISHED CRACKS & PULLED WEEDS: Three-quarter kinetic devotion montage on arms & feet
+    # 18 POLISHED CRACKS & PULLED WEEDS: Two-shot showing kid + golem together in frame on cracks & weeds
     sb.add_shot(
         "18",
         set_name="village-day",
-        subject="kid",
+        subject="two:kid,golem",
         shot="three_quarter",
-        azimuth=-22,
-        azimuth_to=18,
-        card="Purpose=Deepen bond through physical labor on golem's cracks | Size=3/4 orbit | Action=kid buffs golem's arm with sparks & crouches pulling weeds",
+        fov=54,
+        azimuth=-20,
+        azimuth_to=16,
+        card="Purpose=Deepen bond keeping both kid & golem inside 9:16 frame | Size=2-Shot | Action=kid buffs golem's arm with sparks & crouches pulling weeds",
         figs={
-            "kid": {"walk": {"via": [[0.0, 0.0, 3.0], [0.2, 0.0, 3.4]], "start": 0, "speed": 0.08}, "facing": -12, "look": "golem"},
-            "golem": {"at": [0.8, 0.0, 2.2], "facing": 14, "look": "kid"},
+            "kid": {"walk": {"via": [[-0.2, 0.0, 3.0], [0.0, 0.0, 3.4]], "start": 0, "speed": 0.08}, "facing": -10, "look": "golem"},
+            "golem": {"at": [1.0, 0.0, 2.2], "facing": 14, "look": "kid"},
             "k1": {"at": [2.8, 0.0, 1.4], "facing": 40, "look": "kid"},
             "k2": {"at": [3.2, 0.0, 0.8], "facing": 35, "look": "kid"},
             "k3": {"at": [2.0, 0.0, 0.4], "facing": 25, "look": "kid"},
@@ -543,7 +550,7 @@ def main() -> None:
         raw={"armor": HELMET_ON, "storm": {"keys": [[0, 0.72], [38, 0.92]], "rain": 0.78}},
     )
 
-    # 20 STILL WALKED PAST ME: Dolly Zoom emotional sink as golem marches straight past in rain
+    # 20 STILL WALKED PAST ME: Dolly Zoom front heartbreak on kid while golem marches past behind!
     sb.add_shot(
         "20",
         set_name="village-day",
@@ -551,12 +558,12 @@ def main() -> None:
         shot="dolly_zoom",
         fov=50,
         fov_to=62,
-        azimuth=-26,
-        azimuth_to=-14,
-        card="Purpose=Act 1 heartbreak before night raid twist | Size=Dolly Zoom | Action=golem marches past eastern side while kid drops head",
+        azimuth=-18,
+        azimuth_to=12,
+        card="Purpose=Act 1 heartbreak keeping kid's sad face toward camera as golem walks past behind | Size=Dolly Zoom",
         figs={
-            "kid": {"at": [-0.8, 0.0, 4.0], "facing": -12, "look": "golem"},
-            "golem": {"walk": {"via": [[1.0, 0.0, 1.6], [1.4, 0.0, 5.2]], "start": 0, "speed": 0.08}, "facing": 8, "look": "cam"},
+            "kid": {"at": [-0.6, 0.0, 4.0], "facing": 0, "look": "cam"},
+            "golem": {"walk": {"via": [[1.2, 0.0, 1.6], [1.4, 0.0, 4.8]], "start": 0, "speed": 0.08}, "facing": 8, "look": "cam"},
             "k1": {"at": [4.2, 0.0, 2.0], "facing": 35, "look": "golem"},
             "k2": {"at": [4.6, 0.0, 2.8], "facing": 40, "look": "golem"},
             "k3": {"at": [4.4, 0.0, 1.2], "facing": 25, "look": "golem"},
@@ -796,17 +803,18 @@ def main() -> None:
         raw={"armor": HELMET_OFF, "raidSky": [[0, 0.45], [50, 0.2]]},
     )
 
-    # 28 REMEMBERED THE IRON: Three-quarter flashback glaze & glint as golem softens looking down
+    # 28 REMEMBERED THE IRON: Two-shot flashback glaze & glint as golem softens toward camera above crouching kid
     sb.add_shot(
         "28",
         set_name="village-night",
-        subject="golem",
+        subject="two:golem,kid",
         shot="three_quarter",
-        azimuth=24,
-        azimuth_to=10,
-        card="Purpose=Callback payoff: golem remembers ingots & crack-polishing | Size=3/4 | Action=golem lowers arm & nods softly with realisation glint",
+        fov=50,
+        azimuth=-16,
+        azimuth_to=12,
+        card="Purpose=Callback payoff keeping golem face + crouching kid both visible | Size=2-Shot | Action=golem lowers arm & nods softly with realisation glint",
         figs={
-            "golem": {"at": [0.2, 0.0, 3.4], "facing": 16, "look": "kid"},
+            "golem": {"at": [0.2, 0.0, 3.4], "facing": 10, "look": "cam"},
             "kid": {"at": [-1.0, 0.0, 4.5], "facing": -18, "look": "golem"},
             "pill2": {"at": [2.4, 0.0, 2.8], "facing": 35, "look": "golem"},
             "pill1": {"at": [-2.6, 0.0, 2.6], "facing": 15, "look": "golem"},
@@ -860,18 +868,19 @@ def main() -> None:
         },
     )
 
-    # 30 POPPY FOR ME!: Emotional reaction closeup as golem extends red poppy & kid glows with joy
+    # 30 POPPY FOR ME!: Warm two-shot climax as golem extends red poppy & happy kid faces near lens reaching for it
     sb.add_shot(
         "30",
         set_name="village-night",
-        subject="kid",
+        subject="two:kid,golem",
         shot="reaction_closeup",
-        azimuth=-58,
-        azimuth_to=-38,
-        card="Purpose=Tears payoff: golem finally hands kid the red poppy! | Size=Reaction CU | Action=golem presents glowing poppy & kid reaches joyfully",
+        fov=50,
+        azimuth=-18,
+        azimuth_to=12,
+        card="Purpose=Tears payoff keeping joyful kid + golem + poppy centered in 9:16 | Size=Reaction 2-Shot | Action=golem presents glowing poppy & kid beams reaching",
         figs={
-            "kid": {"at": [-1.0, 0.0, 4.5], "facing": -78, "look": "golem"},
-            "golem": {"at": [0.4, 0.0, 4.4], "facing": 75, "look": "kid"},
+            "kid": {"at": [-0.8, 0.0, 4.1], "facing": -24, "look": "cam"},
+            "golem": {"at": [0.5, 0.0, 3.8], "facing": 36, "look": "kid"},
             "mum": {"at": [-3.8, 0.0, 2.2], "facing": -25, "look": "kid"},
             "elder": {"at": [-2.8, 0.0, 1.0], "facing": -10, "look": "kid"},
             "k1": {"at": [2.8, 0.0, 2.4], "facing": 35, "look": "kid"},
@@ -881,8 +890,8 @@ def main() -> None:
             "pill2": {"at": [3.2, 0.0, 0.4], "facing": -15, "look": "golem"},
         },
         acts={
-            "golem": [{"kind": "present", "f": 4, "len": 30, "target": [-1.0, 0.85, 4.5]}],
-            "kid": [{"kind": "reach", "f": "@poppy", "target": [0.4, 1.3, 4.4], "len": 26}, {"kind": "expr", "f": "@poppy", "expr": "excited"}],
+            "golem": [{"kind": "present", "f": 4, "len": 30, "target": [-0.4, 0.9, 4.3]}],
+            "kid": [{"kind": "reach", "f": "@poppy", "target": [-0.1, 1.1, 4.4], "len": 26}, {"kind": "expr", "f": "@poppy", "expr": "excited"}],
         },
         raw={
             "armor": HELMET_ON,
