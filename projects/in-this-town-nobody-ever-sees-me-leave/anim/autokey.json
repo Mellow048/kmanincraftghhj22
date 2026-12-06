@@ -235,12 +235,6 @@
         "see": [
           {
             "id": "leaver-a"
-          },
-          {
-            "id": "leaver-b"
-          },
-          {
-            "id": "leaver-c"
           }
         ],
         "open": true
@@ -601,9 +595,6 @@
         "see": [
           {
             "id": "leaver-c"
-          },
-          {
-            "id": "leaver-b"
           }
         ],
         "open": true
@@ -749,9 +740,6 @@
         "see": [
           {
             "id": "smith"
-          },
-          {
-            "id": "baker"
           }
         ],
         "open": true

@@ -61,7 +61,12 @@ def _spot_pt(name: str, set_id: str | None = None):
 
 def shot(sid, *, sets, cam, figs, acts=None, see=None, raw=None):
     s = {"set": sets, "cam": cam, "figs": figs, "acts": acts or {}}
-    see = see or [{"id": k} for k in figs]
+    # the default promise is the shot's SUBJECT, not every figure standing in the set: a wide that stages a crowd
+    # of six does not promise the gate can find all six faces. Subjects only - and a two_shot promises both.
+    if see is None:
+        subj = str((cam or {}).get("subject") or "")
+        names = [x for x in subj.replace("two:", "").split(",") if x in figs] if subj else []
+        see = [{"id": k} for k in (names or list(figs)[:1])]
     # a `see` item is a promise the gate holds the shot to, so keep only the ones the shot can keep:
     #  * `spot: NAME` resolves to the set's anchored point now, never a stale hand-copied coordinate;
     #  * a figure that is not in this shot's cast is never on screen. Undeclared, the gate reports it
