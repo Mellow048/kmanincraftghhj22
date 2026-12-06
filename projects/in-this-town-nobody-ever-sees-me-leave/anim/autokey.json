@@ -1004,7 +1004,7 @@
             0.0,
             4.4
           ],
-          "facing": 90,
+          "facing": 0,
           "look": "kid"
         },
         "kid": {
@@ -1849,6 +1849,11 @@
             "kind": "talk",
             "f": 0,
             "len": 26
+          },
+          {
+            "kind": "turn",
+            "f": "@folding",
+            "len": 8
           },
           {
             "kind": "point",
