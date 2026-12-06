@@ -163,18 +163,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "name": "gate",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              0.0,
-              2.6,
-              -0.5
-            ]
           }
         ],
         "open": true
@@ -543,9 +531,9 @@
               "end"
             ],
             "at": [
-              5.5,
-              2.5,
-              8.0
+              3.0,
+              3.5,
+              -4.0
             ]
           }
         ],
@@ -696,18 +684,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "name": "gate",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              0.0,
-              2.6,
-              -0.5
-            ]
           }
         ],
         "open": true
@@ -847,16 +823,7 @@
             "id": "baker"
           },
           {
-            "name": "bench",
-            "at": [
-              6.5,
-              0.6,
-              2.4
-            ],
-            "f": [
-              0,
-              "end"
-            ]
+            "id": "kid"
           }
         ],
         "open": true
@@ -1013,18 +980,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "name": "gate",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              0.0,
-              2.6,
-              -0.5
-            ]
           }
         ],
         "open": true
@@ -3020,12 +2975,12 @@
         "shot": "wide",
         "subject": "kid",
         "move": "track",
-        "azimuth": -40,
-        "azimuthTo": 8,
-        "elevation": 6,
-        "elevationTo": 3,
-        "fov": 50,
-        "fovTo": 44,
+        "azimuth": 168,
+        "azimuthTo": 150,
+        "elevation": 9,
+        "elevationTo": 6,
+        "fov": 58,
+        "fovTo": 50,
         "blend": 0.5
       },
       "figs": {
@@ -3184,18 +3139,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "name": "gate",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              0.0,
-              2.6,
-              -0.5
-            ]
           }
         ],
         "open": true
@@ -3406,18 +3349,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "name": "gate",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              0.0,
-              2.6,
-              -0.5
-            ]
           }
         ],
         "open": true
