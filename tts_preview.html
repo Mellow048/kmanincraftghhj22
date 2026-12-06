@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Shorts TTS Showcase</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent-town: #f43f5e;
+      --accent-server: #38bdf8;
+      --accent-explainer: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px;
+    }
+    header {
+      text-align: center;
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 760px;
+    }
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .card.town::before { background: linear-gradient(90deg, #f43f5e, #fb923c); }
+    .card.server::before { background: linear-gradient(90deg, #38bdf8, #818cf8); }
+    .card.explainer::before { background: linear-gradient(90deg, #10b981, #06b6d4); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+    .tag.town { background: rgba(244, 63, 94, 0.2); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .tag.server { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag.explainer { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .quote-box {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 3px solid rgba(255,255,255,0.2);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+    .audio-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    audio {
+      width: 100%;
+      height: 38px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎧 Voice Selected: Youthful Storyteller</h1>
+    <p class="subtitle">Selected voice-08: energetic, light, natural American male storyteller. Listen to the opening hook clips for all three topics below.</p>
+  </header>
+
+  <div class="grid">
+    <!-- Card 1: In This Town -->
+    <div class="card town">
+      <div class="card-top">
+        <span class="tag town">🔥 Priority 1: In This Town</span>
+        <span style="font-size: 12px; color: #94a3b8;">~250 WPM • Deep Supernatural Emotion</span>
+      </div>
+      <h2>In This Town, Your Shadow Forgets You at Midnight</h2>
+      <div class="quote-box">
+        "In this town, if nobody holds your hands when you turn sixteen, your shadow forgets who you are. The elders called it the Severing. Every midnight, when the copper bell rings across the pine valley, whatever you left unsaid turns into stone..."
+      </div>
+      <div class="audio-wrapper">
+        <audio controls preload="auto" src="audio/tts_in_this_town.mp3"></audio>
+      </div>
+    </div>
+
+    <!-- Card 2: Server Lore -->
+    <div class="card server">
+      <div class="card-top">
+        <span class="tag server">⭐ Priority 2: Server Lore</span>
+        <span style="font-size: 12px; color: #94a3b8;">~175 WPM • Heartwarming SMP Parable</span>
+      </div>
+      <h2>The Mute Builder Who Left 1,000 Signs</h2>
+      <div class="quote-box">
+        "In our survival SMP, nobody knew why Echo never said a single word in chat. For six months, his username was a ghost on the tab list. But whenever a fresh player died in the Nether, three oak signs would appear at spawn: Walk eighty blocks east. Dig down three. Take what you need..."
+      </div>
+      <div class="audio-wrapper">
+        <audio controls preload="auto" src="audio/tts_server_lore.mp3"></audio>
+      </div>
+    </div>
+
+    <!-- Card 3: Explainer -->
+    <div class="card explainer">
+      <div class="card-top">
+        <span class="tag explainer">💡 Topic 3: Explainer</span>
+        <span style="font-size: 12px; color: #94a3b8;">~185 WPM • Fast Visual Parable</span>
+      </div>
+      <h2>The Cantillon Effect Explained Using Minecraft</h2>
+      <div class="quote-box">
+        "The Cantillon Effect, explained using Minecraft. Felint sells bread in the town square for exactly one emerald a loaf. Everything was stable until Mayor Sterling built a secret redstone emerald dispenser beneath the town bank..."
+      </div>
+      <div class="audio-wrapper">
+        <audio controls preload="auto" src="audio/tts_explainer.mp3"></audio>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
