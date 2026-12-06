@@ -266,4 +266,14 @@ const CrackOne: React.FC<{ s: CrackSpec; i: number }> = ({ s, i }) => {
   );
 };
 
-export const Cracks: React.FC<{ specs: CrackSpec[] }> = ({ specs }) => <>{specs.map((s, i) => <CrackOne key={i} s={s} i={i} />)}</>;
+export const Cracks: React.FC<{ specs: CrackSpec[] }> = ({ specs }) => (
+  <>
+    {specs.map((s, i) => {
+      if (!s || !s.face || !FACE[s.face] || !Array.isArray(s.from) || s.from.length < 3) {
+        console.warn(`[Crack] Skipping invalid CrackSpec at index ${i} (use wall face + from, or BlockFx for ground):`, s);
+        return null;
+      }
+      return <CrackOne key={i} s={s} i={i} />;
+    })}
+  </>
+);

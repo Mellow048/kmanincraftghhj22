@@ -1,0 +1,619 @@
+#!/usr/bin/env python3
+"""
+safecraft.py — Safe high-level Stage & Shot builders for weak-model-friendly Minecraft shorts.
+
+Prevents the common 3D failure modes automatically:
+  - Enforces open +Z camera corridor (buildings/trees at z <= 3, path at z = 4..7, camera free at z >= 8).
+  - Restricts blocks to MC 1.21.10 cube-only SAFE_BLOCKS (bans multipart iron_bars/oak_fence & static bells).
+  - Auto-locks camera subject facing=0 when actors turn north (>85 deg) so cameras never enter walls.
+  - Auto-adds arrival exit tags when panning across zones and airborne tags on vertical drops/launches.
+  - Auto-lowers SoulFlame/Tether Y offset when actors sit, and replaces floor box cracks with BlockFx+Outlines.
+  - Auto-syncs anim/project.json section bounds whenever build_autokey.py writes autokey.json.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+SAFE_BLOCKS: dict[str, str] = {
+    "air": "air",
+    "grass_block": "grass_block",
+    "dirt": "dirt",
+    "dirt_path": "dirt_path",
+    "stone": "stone",
+    "stone_bricks": "stone_bricks",
+    "cobblestone": "cobblestone",
+    "mossy_cobblestone": "mossy_cobblestone",
+    "deepslate_bricks": "deepslate_bricks",
+    "gravel": "gravel",
+    "sand": "sand",
+    "smooth_stone": "smooth_stone",
+    "quartz_block": "quartz_block",
+    "black_concrete": "black_concrete",
+    "white_concrete": "white_concrete",
+    "light_gray_concrete": "light_gray_concrete",
+    "cyan_terracotta": "cyan_terracotta",
+    "obsidian": "obsidian",
+    "gilded_blackstone": "gilded_blackstone",
+    "bricks": "bricks",
+    "oak_planks": "oak_planks",
+    "spruce_planks": "spruce_planks",
+    "birch_planks": "birch_planks",
+    "dark_oak_planks": "dark_oak_planks",
+    "oak_log": "oak_log",
+    "spruce_log": "spruce_log",
+    "oak_stairs_n": "oak_stairs[facing=north]",
+    "oak_stairs_s": "oak_stairs[facing=south]",
+    "glass": "glass",
+    "oak_leaves": "oak_leaves",
+    "bookshelf": "bookshelf",
+    "diamond_block": "diamond_block",
+    "gold_block": "gold_block",
+    "emerald_block": "emerald_block",
+    "lantern": "lantern",
+    "shroomlight": "shroomlight",
+    "lamp_off": "redstone_lamp[lit=false]",
+    "lamp_on": "redstone_lamp[lit=true]",
+    "magma_block": "magma_block",
+    "cake": "cake[bites=0]",
+    "oak_door_lower": "oak_door[facing=north,half=lower,hinge=left,open=false]",
+    "oak_door_upper": "oak_door[facing=north,half=upper,hinge=left,open=false]",
+}
+
+BANNED_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell", "stone_brick_wall", "cobblestone_wall"}
+
+CANONICAL_ACTS = {
+    "tap", "wave", "talk", "point", "headDrop", "nod", "doubleTake", "shrug", "lift", "reach", "pose",
+    "punch", "place", "knock", "press", "idea", "frame", "hipsHands", "armsCrossed", "headGrab", "panicJump",
+    "wipeBrow", "brushShoulder", "thumbsUp", "lookCam", "sit", "sigh", "fallBack", "hit", "bump", "giveUp",
+    "spawn", "hurt", "poof", "glowing", "tag", "captain", "phase", "aim", "charge", "fire", "swing", "cast",
+    "cross", "bite", "stun", "roar", "hold", "drink", "block", "clank", "bell", "totem", "throw", "bed",
+    "sitUp", "jumpOut", "wool", "curl", "kick", "wriggle", "fists", "sneeze", "scream", "armsUp", "carry",
+    "careTap", "stomp", "tumble", "peek", "mine", "windup", "rise", "windmill", "fall", "tuck", "lean",
+    "snap", "far", "ghost", "strobe", "flap", "wings", "peck", "peckLunge", "land", "patChest", "lookHands",
+    "footTest", "shuffle", "twitch", "pump", "palms", "bounce", "sitTap", "lookUp", "fist", "attack",
+    "fpDown", "drag", "climb", "scramble", "hang", "balance", "crouchRun", "backWalk", "kneel", "sniff",
+    "brushSand", "ride", "charged", "swordUp", "potion", "potionThrow", "present", "headShake",
+    "handsBehindBack", "expr", "crouch", "badge",
+}
+
+CANONICAL_EXPRS = {
+    "neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed",
+    "pained", "smile", "smile_closed", "lick", "sly", "suspicious", "sad", "angry", "crosseyed", "slygrin",
+    "chew", "biggrin", "wink", "dead", "count", "aha", "skeptic", "determined", "sheepish", "awe",
+    "disgust", "fake_smile", "smug", "bored", "confused", "fear", "terror", "cry", "furious", "joy", "idea",
+}
+
+TOPIC_CONFIGS: dict[str, dict] = {
+    "in-this-town": {
+        "shader": "default",
+        "cameraStyle": "in-this-town",
+        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
+        "maxCuts": 1,
+        "cast": {
+            "hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8},
+            "girl": {"mob": "player", "skin": "wide/server_friend_a", "h": 1.8},
+            "rival": {"mob": "player", "skin": "wide/server_bully", "h": 1.8},
+            "friend": {"mob": "player", "skin": "wide/server_friend_c", "h": 1.8},
+            "mom": {"mob": "player", "skin": "wide/server_mom", "h": 1.8},
+            "dad": {"mob": "player", "skin": "wide/mv_hero", "h": 1.8},
+            "eld1": {"mob": "villager", "type": "plains", "prof": "librarian"},
+            "eld2": {"mob": "villager", "type": "plains", "prof": "farmer"},
+            "npc1": {"mob": "villager", "type": "plains", "prof": "butcher"},
+            "npc2": {"mob": "villager", "type": "plains", "prof": "cleric"},
+        },
+    },
+    "explainer": {
+        "shader": "explainer-clean",
+        "cameraStyle": "explainer",
+        "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"},
+        "maxCuts": 7,
+        "cast": {
+            "hero": {"mob": "player", "skin": "wide/felint", "h": 1.8},
+            "colead": {"mob": "player", "skin": "wide/sterling", "h": 1.8},
+            "builder": {"mob": "player", "skin": "wide/explainer_builder", "h": 1.8},
+            "sam": {"mob": "player", "skin": "wide/explainer_sam", "h": 1.8},
+            "vil": {"mob": "villager", "type": "plains", "prof": "librarian"},
+        },
+    },
+    "server-lore": {
+        "shader": "server-shaders",
+        "cameraStyle": "server-lore",
+        "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"},
+        "maxCuts": 6,
+        "cast": {
+            "hero": {"mob": "player", "skin": "wide/server_hero", "h": 1.8},
+            "owner": {"mob": "player", "skin": "wide/server_owner", "h": 1.8},
+            "friend": {"mob": "player", "skin": "wide/server_friend_a", "h": 1.8},
+            "griefer": {"mob": "player", "skin": "wide/server_griefer", "h": 1.8},
+            "mom": {"mob": "player", "skin": "wide/server_mom", "h": 1.8},
+        },
+    },
+}
+
+
+class Stage:
+    """Linear open-+Z Minecraft set builder with automatic collision & palette safety."""
+
+    def __init__(self, sky: str = "day", fog_near: int = 26, fog_far: int = 92) -> None:
+        self.grid: dict[tuple[int, int, int], str] = {}
+        self.sky = sky
+        self.fog_near = fog_near
+        self.fog_far = fog_far
+
+    def _resolve(self, name: str) -> str:
+        low = name.split("[")[0].replace("minecraft:", "").strip()
+        if low in BANNED_BLOCKS:
+            raise ValueError(
+                f"Block '{name}' is banned in SafeSmall (causes multipart/STALE errors). "
+                "Use 'glass', 'oak_log', or 'gilded_blackstone' instead."
+            )
+        if name in SAFE_BLOCKS:
+            return name
+        for key, full in SAFE_BLOCKS.items():
+            if full == name:
+                return key
+        raise ValueError(f"Unknown block '{name}'. Allowed SAFE_BLOCKS: {sorted(SAFE_BLOCKS)}")
+
+    def set(self, x: int, y: int, z: int, block: str) -> None:
+        key = self._resolve(block)
+        if key == "air":
+            self.grid.pop((int(x), int(y), int(z)), None)
+        else:
+            self.grid[(int(x), int(y), int(z))] = key
+
+    def pop(self, x: int, y: int, z: int) -> None:
+        self.grid.pop((int(x), int(y), int(z)), None)
+
+    def fill(self, x0: int, y0: int, z0: int, x1: int, y1: int, z1: int, block: str) -> None:
+        key = self._resolve(block)
+        xa, xb = sorted((int(x0), int(x1)))
+        ya, yb = sorted((int(y0), int(y1)))
+        za, zb = sorted((int(z0), int(z1)))
+        for y in range(ya, yb + 1):
+            for z in range(za, zb + 1):
+                for x in range(xa, xb + 1):
+                    if key == "air":
+                        self.grid.pop((x, y, z), None)
+                    else:
+                        self.grid[(x, y, z)] = key
+
+    def set_ground(self, x0: int = -48, x1: int = 112, z0: int = -12, z1: int = 24,
+                   top: str = "grass_block", path_z: tuple[int, int] = (4, 7),
+                   path_block: str = "stone_bricks") -> "Stage":
+        self.fill(x0, -2, z0, x1, -2, z1, "dirt")
+        self.fill(x0, -1, z0, x1, -1, z1, top)
+        if path_z:
+            self.fill(x0 + 4, -1, path_z[0], x1 - 4, -1, path_z[1], path_block)
+        return self
+
+    def add_trees(self, xs: list[int] | tuple[int, ...], z: int = -9, h: int = 5) -> None:
+        if z > -6:
+            raise ValueError(f"Trees must be at z <= -6 so foliage stays behind buildings (got z={z}).")
+        for tx in xs:
+            for y in range(0, h):
+                self.set(tx, y, z, "oak_log")
+            self.fill(tx - 2, h - 1, z - 2, tx + 2, h, z + 2, "oak_leaves")
+            self.fill(tx - 1, h + 1, z - 1, tx + 1, h + 1, z + 1, "oak_leaves")
+
+    def add_lamp(self, x: int, z: int = 2, lit: bool = True, use_lamp: bool = False) -> None:
+        self.set(x, 0, z, "oak_log")
+        self.set(x, 1, z, ("lamp_on" if lit else "lamp_off") if use_lamp else "lantern")
+
+    def add_house(self, x0: int, z0: int = -3, w: int = 6, d: int = 5,
+                  wall: str = "bricks", roof: str = "spruce_planks",
+                  door: bool | str = True, lanterns: bool = True) -> dict[str, list]:
+        if z0 + d - 1 > 3:
+            raise ValueError(f"House front z={z0 + d - 1} would invade z>=4 street! Keep z0+d-1 <= 3.")
+        self.fill(x0, -1, z0, x0 + w - 1, -1, z0 + d - 1, "stone_bricks")
+        for y in range(0, 4):
+            blk = wall if y > 0 else "stone_bricks"
+            for x in range(x0, x0 + w):
+                self.set(x, y, z0, blk)
+                self.set(x, y, z0 + d - 1, blk)
+            for z in range(z0, z0 + d):
+                self.set(x0, y, z, blk)
+                self.set(x0 + w - 1, y, z, blk)
+        self.fill(x0, 4, z0, x0 + w - 1, 4, z0 + d - 1, roof)
+        self.fill(x0 + 1, 5, z0 + 1, x0 + w - 2, 5, z0 + d - 2, roof)
+        dz = z0 + d - 1
+        dx = x0 + w // 2
+        if door == "open" or door is False:
+            self.pop(dx, 0, dz)
+            self.pop(dx, 1, dz)
+        else:
+            self.set(dx, 0, dz, "oak_door_lower")
+            self.set(dx, 1, dz, "oak_door_upper")
+        if lanterns:
+            self.set(dx - 1, 2, dz, "lantern")
+        self.set(dx + 1, 1, dz, "glass")
+        return {
+            "door_at": [dx, 0, dz],
+            "front": [dx + 0.5, 0.0, float(dz + 1.6)],
+            "inside": [dx + 0.5, 0.0, float(z0 + 1.6)],
+        }
+
+    def add_porch(self, x0: int, z0: int = 0, w: int = 5, wall: str = "spruce_planks") -> dict[str, list[float]]:
+        self.fill(x0, -1, z0, x0 + w - 1, -1, z0 + 4, "oak_planks")
+        self.fill(x0, 0, z0, x0 + w - 1, 3, z0, wall)
+        mx = x0 + w // 2
+        self.set(mx, 0, z0 + 2, "oak_stairs_n")
+        self.set(x0 + 1, 2, z0 + 1, "lantern")
+        return {"seat": [mx + 0.5, 0.0, float(z0 + 3.3)], "center": [mx + 0.5, 0.0, float(z0 + 3.5)]}
+
+    def add_clock_tower(self, x0: int, z0: int = -3, h: int = 11) -> dict[str, list]:
+        # Keeps belfry open at y=9 with gilded_blackstone frame; never places static bell block
+        self.fill(x0, 0, z0, x0 + 4, h, z0 + 3, "deepslate_bricks")
+        self.pop(x0 + 2, 9, z0 + 3)
+        self.pop(x0 + 2, 9, z0 + 2)
+        self.set(x0 + 2, 10, z0 + 2, "gilded_blackstone")
+        dz = z0 + 3
+        return {
+            "clock_at": [x0 + 2.5, 3.6, dz + 0.15],
+            "bell_at": [x0 + 2, 9, z0 + 2],
+            "square": [x0 + 2.5, 0.0, 5.0],
+        }
+
+    def add_pit(self, x0: int, z0: int = 4, w: int = 3, d: int = 3, depth: int = 4,
+                is_open: bool = False) -> dict[str, list]:
+        x1, z1 = x0 + w - 1, z0 + d - 1
+        bot_y = -(depth + 1)
+        self.fill(x0, bot_y, z0, x1, bot_y, z1, "black_concrete")
+        for yy in range(-depth, -1):
+            for zz in range(z0 - 1, z1 + 2):
+                for xx in range(x0 - 1, x1 + 2):
+                    if xx in (x0 - 1, x1 + 1) or zz in (z0 - 1, z1 + 1):
+                        self.set(xx, yy, zz, "black_concrete")
+            for zz in range(z0, z1 + 1):
+                for xx in range(x0, x1 + 1):
+                    self.pop(xx, yy, zz)
+        if is_open:
+            for zz in range(z0, z1 + 1):
+                for xx in range(x0, x1 + 1):
+                    self.pop(xx, -1, zz)
+        cx, cz = x0 + w / 2.0, z0 + d / 2.0
+        return {
+            "cells": [[xx, -1, zz] for xx in range(x0, x1 + 1) for zz in range(z0, z1 + 1)],
+            "box": [x0, -1, z0, x1, -1, z1],
+            "north_rim": [cx, 0.0, z0 - 0.45],
+            "west_rim": [x0 - 0.6, 0.0, cz],
+            "center": [cx, 0.0, cz],
+            "bottom": [cx, float(-depth), cz],
+        }
+
+    def add_classroom(self, x0: int, z0: int = -1) -> dict[str, list[float]]:
+        self.fill(x0, -1, z0, x0 + 5, -1, z0 + 5, "oak_planks")
+        self.fill(x0, 0, z0, x0 + 5, 3, z0, "bricks")
+        self.fill(x0 + 1, 1, z0, x0 + 4, 2, z0, "black_concrete")
+        self.set(x0 + 2, 0, z0 + 2, "oak_stairs_n")
+        self.set(x0 + 2, 0, z0 + 4, "oak_stairs_n")
+        self.set(x0 + 1, 2, z0 + 1, "lantern")
+        self.set(x0 + 4, 2, z0 + 1, "lantern")
+        return {"front_seat": [x0 + 2.5, 0.0, z0 + 2.8], "back_seat": [x0 + 2.5, 0.0, z0 + 4.6]}
+
+    def add_void_chamber(self, cx: int = 94, w: int = 24, with_bench: bool = True) -> dict[str, list[float]]:
+        x0, x1 = cx - w // 2, cx + w // 2
+        self.fill(x0, -1, -4, x1, -1, 16, "gravel")
+        for dx, fz in ((-7, 1), (-6, 2), (5, 1), (4, 2), (-4, 6), (3, 7)):
+            self.set(cx + dx, -1, fz, "magma_block")
+        # Side walls stop at z=8 so continuous cameras gliding along z>=9 never clip!
+        for y in range(0, 11):
+            for x in range(x0, x1 + 1):
+                self.set(x, y, -4, "black_concrete")
+            for z in range(-4, 9):
+                self.set(x0, y, z, "black_concrete")
+                self.set(x1, y, z, "black_concrete")
+        self.fill(x0, 10, -4, x1, 10, 8, "black_concrete")
+        if with_bench:
+            for bx in (cx - 1, cx, cx + 1):
+                self.set(bx, 0, 2, "oak_stairs_n")
+        return {
+            "center": [float(cx), 0.0, 4.2],
+            "left_seat": [cx - 0.65, 0.0, 3.8],
+            "right_seat": [cx + 0.65, 0.0, 3.8],
+        }
+
+    def build_voxel(self, set_id: str, cameras: list[dict] | None = None) -> dict:
+        used_keys = sorted(set(self.grid.values()))
+        palette = {k: SAFE_BLOCKS[k] for k in used_keys}
+        ops = [{"op": "block", "at": [x, y, z], "block": k} for (x, y, z), k in sorted(self.grid.items())]
+        return {
+            "schemaVersion": "1.0.0",
+            "kind": "VoxelSet",
+            "id": set_id,
+            "theme": "village",
+            "mcVersion": "1.21.10",
+            "palette": palette,
+            "ops": ops,
+            "sky": {"preset": self.sky, "fogNear": self.fog_near, "fogFar": self.fog_far},
+            "mobs": [],
+            "props": [],
+            "characters": [],
+            "cameras": cameras or [{"id": "wide", "position": [0.0, 2.0, 11.5], "lookAt": [0.0, 1.0, 3.5], "fov": 48}],
+        }
+
+    @staticmethod
+    def write_variant(sets_dir: Path, set_id: str, voxel_data: dict, backdrop_seed: int = 41) -> None:
+        sets_dir.mkdir(parents=True, exist_ok=True)
+        (sets_dir / f"{set_id}.voxel.json").write_text(json.dumps(voxel_data, indent=2) + "\n", encoding="utf-8")
+        bd = {"radius": 170, "hills": 5, "mountains": 22, "trees": 0.4, "carry": 20, "clouds": False, "seed": backdrop_seed}
+        (sets_dir / f"{set_id}.backdrop.json").write_text(json.dumps(bd, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {set_id}.voxel.json ({len(voxel_data['ops'])} ops)")
+
+    @staticmethod
+    def write_anchors(sets_dir: Path, default_set: str, shot_ids: list[str],
+                      spots: dict[str, list[float]], shot_sets: dict[str, str] | None = None) -> None:
+        anchors = {
+            "defaultSet": default_set,
+            "defaultCamera": "wide",
+            "shotSets": {sid: (shot_sets or {}).get(sid, default_set) for sid in shot_ids},
+            "spots": spots,
+            "cameras": {"wide": {"pos": [0.0, 2.0, 11.5], "look": [0.0, 1.0, 3.5], "fov": 48}},
+        }
+        (sets_dir / "anchors.json").write_text(json.dumps(anchors, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote anchors.json ({len(shot_ids)} shots)")
+
+
+class ShotBuilder:
+    """Safe continuous shot choreography builder with automatic guardrails for weaker models."""
+
+    def __init__(self, topic: str = "in-this-town", cast: dict | None = None, default_set: str = "main") -> None:
+        if topic not in TOPIC_CONFIGS:
+            raise ValueError(f"Unknown topic '{topic}'. Use one of: {sorted(TOPIC_CONFIGS)}")
+        self.topic = topic
+        self.cfg = TOPIC_CONFIGS[topic]
+        self.cast = cast if cast is not None else dict(self.cfg["cast"])
+        self.default_set = default_set
+        self.shots: dict[str, dict] = {}
+        self._last_x: float | None = None
+        self._cuts = 0
+
+    @staticmethod
+    def floor_crack(x0: int, z0: int, x1: int, z1: int, f: int | str = 12,
+                    color: str = "#ff4040", tap_step: int = 2) -> tuple[list[dict], list[dict]]:
+        """Safe ground fissure visual (BlockFx glassy + white crack flash + glowing red outline)."""
+        blockfx = [{"from": [int(x0), -1, int(z0)], "to": [int(x1), -1, int(z1)],
+                    "taps": [f] if isinstance(f, int) else [12],
+                    "glassy": (f + 4) if isinstance(f, int) else 16,
+                    "stagger": tap_step}]
+        outlines = [{"from": [int(x0), -1, int(z0)], "to": [int(x1), -1, int(z1)],
+                     "color": color, "f": f if isinstance(f, int) else 12, "width": 0.04}]
+        return blockfx, outlines
+
+    def _mean_x(self, figs: dict) -> float | None:
+        xs = []
+        for spec in figs.values():
+            at = spec.get("at") or (spec.get("walk", {}).get("via") or [None])[0]
+            if isinstance(at, list) and len(at) >= 1:
+                xs.append(float(at[0]))
+        return sum(xs) / len(xs) if xs else None
+
+    def _midpoint(self, figs: dict, subj) -> list[float]:
+        ids = []
+        if isinstance(subj, str):
+            if subj.startswith("two:"):
+                ids = [x.strip() for x in subj[4:].split(",") if x.strip()]
+            elif subj.startswith("face:"):
+                ids = [subj[5:].strip()]
+            else:
+                ids = [subj]
+        pts = []
+        for fid in ids:
+            spec = figs.get(fid)
+            if spec:
+                at = spec.get("at") or (spec.get("walk", {}).get("via") or [None])[0]
+                if isinstance(at, list) and len(at) == 3:
+                    pts.append(at)
+        if not pts:
+            for spec in figs.values():
+                at = spec.get("at") or (spec.get("walk", {}).get("via") or [None])[0]
+                if isinstance(at, list) and len(at) == 3:
+                    pts.append(at)
+                    break
+        if not pts:
+            return [0.0, 0.0, 4.5]
+        return [round(sum(p[0] for p in pts) / len(pts), 2), round(min(p[1] for p in pts), 2), round(sum(p[2] for p in pts) / len(pts), 2)]
+
+    def add_shot(self, sid: str, *, set_name: str | None = None,
+                 subject=None, shot: str = "two_shot", blend: float = 0.16,
+                 fov: float = 48, fov_to: float = 44,
+                 elevation: float = 5, elevation_to: float = 4,
+                 azimuth: float = -8, azimuth_to: float = 8,
+                 min_d: float = 4.6, headroom: float | None = None,
+                 figs: dict | None = None, acts: dict | None = None,
+                 props: list | None = None, raw: dict | None = None,
+                 compose: dict | None = None, shake: list | None = None,
+                 speedlines: dict | None = None, cut: bool = False,
+                 cam_overrides: dict | None = None) -> None:
+        figs = {k: dict(v) for k, v in (figs or {}).items()}
+        acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
+        raw = {k: v for k, v in (raw or {}).items()}
+
+        # Auto-translate optional walk["frames"] = [f0, f1] into autokey.py start/speed
+        for fid, fspec in figs.items():
+            w = fspec.get("walk")
+            if isinstance(w, dict) and "frames" in w:
+                fspec["walk"] = dict(w)
+                fr = fspec["walk"].pop("frames")
+                via = fspec["walk"].get("via") or []
+                if isinstance(fr, (list, tuple)) and len(fr) >= 2:
+                    fspec["walk"].setdefault("start", int(fr[0]))
+                    dist = sum(math.dist(via[i], via[i + 1]) for i in range(max(0, len(via) - 1)))
+                    if dist > 0 and "speed" not in fspec["walk"]:
+                        fspec["walk"]["speed"] = round(max(0.04, dist / max(1, int(fr[1]) - int(fr[0]))), 4)
+
+        # Guard 0: validate canonical act kinds & facial expressions
+        for afid, alist in acts.items():
+            for a in alist:
+                k = a.get("kind")
+                if k not in CANONICAL_ACTS:
+                    raise ValueError(
+                        f"Shot {sid}: unknown act kind '{k}' on '{afid}'. "
+                        "Common acts: talk, wave, point, crouch, sit, reach, headDrop, headShake, doubleTake, shrug, nod, expr, badge."
+                    )
+                if k == "expr" and a.get("expr") not in CANONICAL_EXPRS:
+                    raise ValueError(
+                        f"Shot {sid}: unknown expr '{a.get('expr')}' on '{afid}'. "
+                        "Use: grin, joy, sad, cry, shock, nervous, confused, angry, relief, laugh, aha."
+                    )
+                if k in ("reach", "point", "punch", "place", "knock", "press") and isinstance(a.get("target"), list):
+                    fspec = figs.get(afid, {})
+                    fc = fspec.get("facing")
+                    pos = fspec.get("at") or (fspec.get("walk", {}).get("via") or [None])[0]
+                    tgt = a["target"]
+                    if isinstance(fc, (int, float)) and isinstance(pos, list) and len(pos) >= 3 and len(tgt) >= 3:
+                        dx, dz = float(tgt[0]) - float(pos[0]), float(tgt[2]) - float(pos[2])
+                        if math.hypot(dx, dz) > 0.25:
+                            rad = math.radians(float(fc))
+                            dot = (-math.sin(rad) * dx + math.cos(rad) * dz) / math.hypot(dx, dz)
+                            if dot < -0.05:
+                                ideal = round(math.degrees(math.atan2(-dx, dz)))
+                                raise ValueError(
+                                    f"Shot {sid}: '{afid}' facing={fc} would break arm reaching backward to {tgt} "
+                                    f"(remember 0=+Z, -90=+X right, +90=-X left! Set facing={ideal})."
+                                )
+
+        # Guard 1: forbid broken Crack.tsx floor box usage
+        for cr in raw.get("cracks") or []:
+            if "box" in cr or not cr.get("face") or not cr.get("from"):
+                raise ValueError(
+                    f"Shot {sid}: 'cracks' only draws on vertical wall faces (requires 'face' and 'from', NEVER 'box'). "
+                    "Use ShotBuilder.floor_crack(x0, z0, x1, z1) for ground fissures!"
+                )
+
+        # Guard 2: detect actors facing north (abs(facing) > 80) when referenced directly as camera subject
+        subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
+        unsafe_facing = False
+        if isinstance(subj, str):
+            check_ids = [x.strip() for x in (subj[4:].split(",") if subj.startswith("two:") else [subj.replace("face:", "")])]
+            for fid in check_ids:
+                fc = figs.get(fid, {}).get("facing")
+                if isinstance(fc, (int, float)) and abs(float(fc)) > 82:
+                    unsafe_facing = True
+        if unsafe_facing:
+            subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": min_d}
+
+        # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
+        sitting = {fid for fid, lst in acts.items() if any(a.get("kind") in ("sit", "fallBack") for a in lst)}
+        if raw.get("soulFlames"):
+            new_flames = []
+            for sf in raw["soulFlames"]:
+                sf = dict(sf)
+                if sf.get("actor") in sitting and "offset" not in sf:
+                    sf["offset"] = [0, 0.68, 0.24]
+                new_flames.append(sf)
+            raw["soulFlames"] = new_flames
+        if raw.get("tethers"):
+            new_teth = []
+            for th in raw["tethers"]:
+                th = dict(th)
+                if (th.get("fromActor") in sitting or th.get("toActor") in sitting) and "yOffset" not in th:
+                    th["yOffset"] = 0.68
+                new_teth.append(th)
+            raw["tethers"] = new_teth
+
+        # Guard 4: auto-add arrival exit tags & airborne tags on vertical walks
+        tags = list(raw.get("tags") or [])
+        cur_x = self._mean_x(figs)
+        is_cut = cut or not self.shots
+        if not is_cut and cur_x is not None and self._last_x is not None and abs(cur_x - self._last_x) >= 2.5:
+            for fid in figs:
+                if not any(t.startswith(f"exit:{fid}@") for t in tags):
+                    tags.append(f"exit:{fid}@0-12")
+        for fid, fspec in figs.items():
+            via = fspec.get("walk", {}).get("via") or []
+            if len(via) >= 2 and any(abs(via[i][1] - via[0][1]) > 0.4 for i in range(1, len(via))):
+                if not any(t.startswith(f"airborne:{fid}@") for t in tags):
+                    tags.append(f"airborne:{fid}@0-end")
+        if tags:
+            raw["tags"] = tags
+
+        hr = headroom if headroom is not None else (0.28 if shot in ("wide", "two_shot", "establishing", "macro_wide") else 0.20)
+        cam_obj: dict = {
+            "shot": shot,
+            "subject": subj,
+            "azimuth": azimuth,
+            "azimuthTo": azimuth_to,
+            "elevation": elevation,
+            "elevationTo": elevation_to,
+            "fov": fov,
+            "fovTo": fov_to,
+            "headroom": hr,
+        }
+        if not is_cut and self.shots:
+            cam_obj["blend"] = blend
+        if cam_overrides:
+            cam_obj.update(cam_overrides)
+
+        entry: dict = {
+            "set": set_name or self.default_set,
+            "cam": cam_obj,
+            "figs": figs,
+        }
+        if cut:
+            self._cuts += 1
+            if self._cuts > self.cfg["maxCuts"]:
+                raise ValueError(f"Shot {sid}: exceeds maxCuts={self.cfg['maxCuts']} for topic '{self.topic}'")
+            entry["cut"] = True
+        if props:
+            entry["props"] = props
+        if acts:
+            entry["acts"] = acts
+        if shake:
+            entry["shake"] = shake
+        if speedlines:
+            entry["speedlines"] = speedlines
+        if raw:
+            entry["raw"] = raw
+        if compose is not None:
+            entry["compose"] = compose
+        else:
+            if isinstance(subj, str) and subj.startswith("two:"):
+                req_ids = [x.strip() for x in subj[4:].split(",") if x.strip() in figs]
+            elif isinstance(subj, str):
+                k = subj.replace("face:", "")
+                req_ids = [k] if k in figs else list(figs.keys())[:1]
+            else:
+                req_ids = list(figs.keys())[:2]
+            see_ids = [{"id": fid, **({} if is_cut else {"f": [8, "end"]})} for fid in req_ids]
+            entry["compose"] = {"see": see_ids, **({} if is_cut else {"open": False})}
+
+        self.shots[sid] = entry
+        if cur_x is not None:
+            self._last_x = cur_x
+
+    def write(self, proj_dir: Path) -> Path:
+        anim_dir = proj_dir / "anim"
+        anim_dir.mkdir(parents=True, exist_ok=True)
+        out = {
+            "continuous": True,
+            "maxCuts": self.cfg["maxCuts"],
+            "shader": self.cfg["shader"],
+            "cameraStyle": self.cfg["cameraStyle"],
+            "captions": self.cfg["captions"],
+            "cast": self.cast,
+            "shots": self.shots,
+        }
+        autokey_path = anim_dir / "autokey.json"
+        autokey_path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+
+        # Keep project.json sections & shots.json cleanly synchronized
+        sids = sorted(self.shots.keys())
+        pjson = anim_dir / "project.json"
+        if pjson.exists() and sids:
+            cfg = json.loads(pjson.read_text(encoding="utf-8"))
+            cfg["sections"] = {"1": [sids[0], sids[-1]]}
+            pjson.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+
+        sjson = anim_dir / "shots.json"
+        if sids:
+            existing = json.loads(sjson.read_text(encoding="utf-8")).get("shots", []) if sjson.exists() else []
+            by_id = {s["id"]: s for s in existing}
+            merged = []
+            for idx, sid in enumerate(sids):
+                merged.append(by_id.get(sid, {"id": sid, "a": idx * 90, "b": idx * 90 + 89, "trans": "cut", "cam": "wide", "cues": []}))
+            sjson.write_text(json.dumps({"fps": 30, "shots": merged}, indent=2) + "\n", encoding="utf-8")
+
+        print(f"wrote {autokey_path} ({len(self.shots)} shots, synced project.json 1={sids[0]}..{sids[-1]})")
+        return autokey_path

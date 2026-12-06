@@ -1,78 +1,60 @@
 #!/usr/bin/env python3
 """
-new_short.py — Scaffold an automated Minecraft-skill short under projects/<slug>/
-using our signature main-character skins, skill side-character villagers/mobs,
-direction.ts camera moves, and Edge-TTS + PocketSphinx + sound.py automation.
+new_short.py — Weak-model-friendly Minecraft short scaffolder.
+
+Creates projects/<slug>/ powered by scripts/safecraft.py:
+  - narration.md        (clean 6-beat starter script)
+  - sound.json          (exact topic BGM + beds + valid SFX + loop:false sad rule for in-this-town)
+  - sets/build_sets.py  (open-+Z Stage builder — never generates inverted -Z coords!)
+  - anim/build_autokey.py (ShotBuilder choreography — auto-guards cracks/facing/exit/sitting)
+  - anim/project.json   (synced sections & skins)
+  - Registers <Composition id="..." /> in src/Root.tsx
+  - Immediately builds sets/*.voxel.json + anim/autokey.json so preflight passes out of the box!
 
 Usage:
-  python3 scripts/new_short.py "Why Bread Costs More" --topic explainer
-  python3 scripts/new_short.py "In This Town, Nobody Eats Honey" --topic in-this-town
-  python3 scripts/new_short.py "The Player Who Built Half a Bridge" --topic server-lore
+  python3 scripts/new_short.py "In This Town, Nobody Opens Red Doors" --topic in-this-town
+  python3 scripts/new_short.py "Why Stairs Feel Harder Downhill" --topic explainer
+  python3 scripts/new_short.py "The Player Who Guarded One Chest" --topic server-lore
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 
-TOPICS = {
-    "explainer": {
-        "lead": "wide/felint",
-        "co_lead": "wide/sterling",
-        "extra_cast": {"builder": {"skin": "wide/explainer_builder", "h": 1.8}, "sam": {"skin": "wide/explainer_sam", "h": 1.8}},
-        "bgm": "assets/music/explainer_bgm_loop.wav",
-        "bgm_gain": -12,
-        "shader": "explainer-clean",
-        "cameraStyle": "explainer",
-        "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"},
-        "maxCuts": 6,
-        "voice": "en-US-GuyNeural",
-        "hook": "Economics explained using Minecraft. A diamond pickaxe costs 10 emeralds.",
-    },
-    "server-lore": {
-        "lead": "wide/server_hero",
-        "co_lead": "wide/server_owner",
-        "extra_cast": {"mom": {"skin": "wide/server_mom", "h": 1.8}, "friend": {"skin": "wide/server_friend_a", "h": 1.8}},
-        "bgm": "assets/music/up_happy.m4a",
-        "bgm_sad": "assets/music/up_sad.m4a",
-        "bgm_gain": -14,
-        "shader": "server-shaders",
-        "cameraStyle": "server-lore",
-        "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"},
-        "maxCuts": 3,
-        "voice": "en-US-GuyNeural",
-        "hook": "This Minecraft player never typed a single word in chat.",
-    },
-    "in-this-town": {
-        "lead": "wide/itt_red",
-        "co_lead": "wide/steve",
-        "extra_cast": {},
-        "bgm": "assets/music/InThisTownMusic.aac",
-        "bgm_gain": -16,
-        "shader": "default",
-        "cameraStyle": "in-this-town",
-        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
-        "maxCuts": 1,
-        "voice": "en-US-GuyNeural",
-        "hook": "In this town, nobody was allowed to open the front door after dark.",
-    },
-    "story": {
-        "lead": "wide/mv_hero",
-        "co_lead": "slim/alex",
-        "extra_cast": {},
-        "bgm": None,
-        "bgm_gain": -16,
-        "shader": "default",
-        "cameraStyle": "in-this-town",
-        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
-        "maxCuts": 1,
-        "voice": "en-US-GuyNeural",
-        "hook": "Nobody believed what was waiting behind the cobblestone wall.",
-    },
+from safecraft import TOPIC_CONFIGS  # noqa: E402
+
+TEMPLATE_SCRIPTS = {
+    "in-this-town": [
+        "[01] In this town, nobody was allowed to let their lantern go out after sundown.",
+        "[02] Every evening at six, neighbors sat on their porches watching the amber glow.",
+        "[03] Until one winter midnight, the clock tower chimed and someone hid inside the alley.",
+        "[04] Suddenly, the cobblestones cracked wide open right underneath their boots.",
+        "[05] Down inside the silent chamber, they finally whispered what nobody else knew.",
+        "[06] And by sunrise, the town finally kept every lantern burning together.",
+    ],
+    "explainer": [
+        "[01] Why does your brain go completely blank the moment you walk through a doorway?",
+        "[02] Watch how walking from one open room into another wipes the slate clean.",
+        "[03] Each room acts like its own separate save slot with a bright red boundary line.",
+        "[04] When you grab an item inside Room One, everything stays clear in front of you.",
+        "[05] Cross the doorframe, and your brain loads the fresh room instead.",
+        "[06] Step right back out the doorway, and the answer snaps straight back into place.",
+    ],
+    "server-lore": [
+        "[01] Nobody on the server understood why the quietest player kept piling stone all night.",
+        "[02] Every afternoon, griefers laughed in chat and mocked the half-finished wall.",
+        "[03] Until one evening, the owner noticed a tiny wooden sign behind the spawn cabin.",
+        "[04] Stone by stone, the unfinished blocks rose into a shield wall protecting everyone.",
+        "[05] Right before the raid hit spawn, the owner finally ran out to bring him home.",
+        "[06] From that night on, every player on the server crouched hello in a row.",
+    ],
 }
 
 
@@ -85,68 +67,191 @@ def comp_id(slug: str) -> str:
     return "".join(p.capitalize() for p in re.split(r"[^a-zA-Z0-9]+", slug) if p)
 
 
-def build_starter_set(lead: str, co_lead: str) -> dict:
-    pal = {
-        "a": "air",
-        "g": "grass_block", "d": "dirt", "p": "dirt_path", "c": "cobblestone",
-        "w": "oak_planks", "l": "oak_log", "r": "spruce_planks", "gl": "glass",
-        "lv": "oak_leaves", "sg": "short_grass", "po": "poppy",
-        "tn": "wall_torch[facing=north]",
-    }
-    ops = [
-        {"op": "fill", "from": [-24, -2, -24], "to": [24, -2, 24], "block": "d"},
-        {"op": "fill", "from": [-24, -1, -24], "to": [24, -1, 24], "block": "g"},
-        {"op": "fill", "from": [-1, -1, -18], "to": [1, -1, 4], "block": "p"},
-        {"op": "fill", "from": [-4, -1, 5], "to": [4, -1, 10], "block": "w"},
-        {"op": "walls", "from": [-4, 0, 5], "to": [4, 0, 10], "block": "c"},
-        {"op": "walls", "from": [-4, 1, 5], "to": [4, 3, 10], "block": "w"},
-        {"op": "fill", "from": [-4, 4, 5], "to": [4, 4, 10], "block": "r"},
-        {"op": "fill", "from": [0, 0, 5], "to": [0, 1, 5], "block": "a"},
-        {"op": "fill", "from": [-2, 1, 5], "to": [-2, 2, 5], "block": "gl"},
-        {"op": "fill", "from": [2, 1, 5], "to": [2, 2, 5], "block": "gl"},
-        {"op": "block", "at": [-1, 2, 4], "block": "tn"},
-        {"op": "fill", "from": [-9, 3, 6], "to": [-5, 5, 10], "block": "lv"},
-        {"op": "fill", "from": [-7, 0, 8], "to": [-7, 4, 8], "block": "l"},
-        {"op": "block", "at": [3, 0, -2], "block": "po"},
-        {"op": "block", "at": [-3, 0, -4], "block": "sg"},
-    ]
+def build_sound_config(slug: str, topic: str) -> dict:
+    if topic == "in-this-town":
+        return {
+            "film": slug,
+            "music": {
+                "track": "assets/music/InThisTownMusic.aac",
+                "gain": -16,
+                "sections": [
+                    {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+                    {"from": "05", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": False, "gain": -2},
+                    {"from": "06", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+                ],
+            },
+            "beds": [
+                {"from": "01", "to": "04", "bed": "night"},
+                {"from": "05", "to": "05", "bed": "cave"},
+                {"from": "06", "to": "06", "bed": "night"},
+            ],
+            "sfx": [
+                {"cue": "01", "sfx": "sparkle"},
+                {"cue": "04", "sfx": "crack"},
+                {"cue": "06", "sfx": "chime"},
+            ],
+        }
+    if topic == "server-lore":
+        return {
+            "film": slug,
+            "music": {
+                "track": "assets/music/up_happy.m4a",
+                "trackFrom": 2.5,
+                "gain": -14,
+                "sections": [
+                    {"from": "01", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0},
+                    {"from": "03", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": 0.5},
+                    {"from": "05", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0.8},
+                ],
+            },
+            "beds": [
+                {"from": "01", "to": "02", "bed": "village", "gain": -26},
+                {"from": "03", "to": "04", "bed": "night", "gain": -26},
+                {"from": "05", "to": "06", "bed": "village", "gain": -25},
+            ],
+            "sfx": [
+                {"cue": "01", "sfx": "whoosh"},
+                {"cue": "04", "sfx": "place", "repeat": 3, "every": 0.16},
+                {"cue": "06", "sfx": "chime"},
+            ],
+        }
     return {
-        "schemaVersion": "1.0.0",
-        "kind": "VoxelSet",
-        "id": "main",
-        "theme": "village",
-        "mcVersion": "any",
-        "palette": pal,
-        "ops": ops,
-        "sky": {"preset": "day", "fogNear": 26, "fogFar": 70},
-        "mobs": [
-            {"id": "vil", "mob": "villager", "overlays": ["type/plains", "profession/librarian"], "at": [-2.4, 0, -2.5], "facing": 150, "action": "idle"},
-        ],
-        "props": [],
-        "characters": [],
-        "cameras": [
-            {"id": "wide", "position": [0.8, 1.85, -10.5], "lookAt": [-0.3, 1.25, -3.8], "fov": 44},
-            {"id": "close", "position": [-0.2, 1.55, -7.2], "lookAt": [-0.8, 1.32, -4.5], "fov": 36},
-            {"id": "side", "position": [2.8, 1.65, -7.8], "lookAt": [0.0, 1.25, -3.6], "fov": 42},
+        "film": slug,
+        "music": {
+            "track": "assets/music/explainer_bgm_loop.wav",
+            "gain": -12,
+            "sections": [
+                {"from": "01", "mood": "explain", "gain": 0},
+                {"from": "03", "mood": "curious", "gain": -2},
+                {"from": "05", "mood": "explain", "gain": 0},
+            ],
+        },
+        "beds": [{"from": "01", "to": "06", "bed": "room"}],
+        "sfx": [
+            {"cue": "01", "sfx": "pop"},
+            {"cue": "03", "sfx": "stamp"},
+            {"cue": "06", "sfx": "ding"},
         ],
     }
 
 
-def register_in_root(cid: str, slug: str):
+def write_builders_from_template(proj: Path, topic: str) -> None:
+    tpl_map = {
+        "in-this-town": ROOT / "templates" / "in_this_town_template.py",
+        "explainer": ROOT / "templates" / "explainer_template.py",
+        "server-lore": ROOT / "templates" / "server_lore_template.py",
+    }
+    tpl_file = tpl_map[topic]
+    tpl_src = tpl_file.read_text(encoding="utf-8")
+
+    # Split clean single-responsibility builders for sets/build_sets.py and anim/build_autokey.py
+    sets_wrapper = f'''#!/usr/bin/env python3
+"""Rebuild voxel sets for `{proj.name}` using scripts/safecraft.py."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+PROJ = Path(__file__).resolve().parents[1]
+ROOT = PROJ.parents[1]
+sys.path.insert(0, str(ROOT / "templates"))
+from {tpl_file.stem} import build_sets  # edit inline here anytime!
+
+if __name__ == "__main__":
+    build_sets(PROJ)
+'''
+    ak_wrapper = f'''#!/usr/bin/env python3
+"""Rebuild anim/autokey.json for `{proj.name}` using scripts/safecraft.py."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+PROJ = Path(__file__).resolve().parents[1]
+ROOT = PROJ.parents[1]
+sys.path.insert(0, str(ROOT / "templates"))
+from {tpl_file.stem} import build_autokey  # edit inline here anytime!
+
+if __name__ == "__main__":
+    build_autokey(PROJ)
+'''
+    # Better yet: copy the template functions directly into sets/build_sets.py and anim/build_autokey.py
+    # so editing one project NEVER leaks into templates/!
+    _extract_and_write_standalone(tpl_src, proj)
+    _ = sets_wrapper, ak_wrapper
+
+
+def _extract_and_write_standalone(tpl_src: str, proj: Path) -> None:
+    m_ak = tpl_src.index("\ndef build_autokey(")
+    m_main = tpl_src.index("\nif __name__ ==")
+    sets_body = tpl_src[tpl_src.index("def build_sets(") : m_ak].rstrip()
+    ak_body = tpl_src[m_ak + 1 : m_main].rstrip()
+
+    sets_code = f'''#!/usr/bin/env python3
+"""Voxel sets builder for `{proj.name}` (edit coordinates & props freely!)."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+PROJ = Path(__file__).resolve().parents[1]
+ROOT = PROJ.parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from safecraft import Stage
+
+
+{sets_body}
+
+
+if __name__ == "__main__":
+    build_sets(PROJ)
+'''
+    ak_code = f'''#!/usr/bin/env python3
+"""Shot choreography builder for `{proj.name}` (edit shots, acts, and FX freely!)."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+PROJ = Path(__file__).resolve().parents[1]
+ROOT = PROJ.parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from safecraft import ShotBuilder
+
+
+{ak_body}
+
+
+if __name__ == "__main__":
+    build_autokey(PROJ)
+'''
+    (proj / "sets" / "build_sets.py").write_text(sets_code, encoding="utf-8")
+    (proj / "anim" / "build_autokey.py").write_text(ak_code, encoding="utf-8")
+
+
+def register_in_root(cid: str, slug: str) -> None:
     root_tsx = ROOT / "src" / "Root.tsx"
     src = root_tsx.read_text(encoding="utf-8")
     if f'id="{cid}"' in src:
         return
-    line = f'    <Composition id="{cid}" component={{McShort}} durationInFrames={{300}} fps={{30}} width={{1080}} height={{1920}} defaultProps={{{{ ...McShortDefaults, base: "mc-preview/{slug}/short", tail: 0 }}}} calculateMetadata={{mcShortMetadata}} />\n'
+    line = (
+        f'    <Composition id="{cid}" component={{McShort}} durationInFrames={{300}} fps={{30}} '
+        f'width={{1080}} height={{1920}} defaultProps={{{{ ...McShortDefaults, base: "mc-preview/{slug}/short", tail: 0 }}}} '
+        f'calculateMetadata={{mcShortMetadata}} />\n'
+    )
     src = src.replace("  </>\n);", f"{line}  </>\n);")
     root_tsx.write_text(src, encoding="utf-8")
-    print(f"registered <Composition id=\"{cid}\" /> in src/Root.tsx")
+    print(f'registered <Composition id="{cid}" /> in src/Root.tsx')
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("title")
-    ap.add_argument("--topic", choices=sorted(TOPICS), default="explainer")
+    ap.add_argument("--topic", choices=sorted(TEMPLATE_SCRIPTS), default="explainer")
     args = ap.parse_args()
 
     slug = slugify(args.title)
@@ -156,115 +261,25 @@ def main() -> int:
     if proj.exists():
         raise SystemExit(f"projects/{slug} already exists")
 
-    cfg = TOPICS[args.topic]
+    cfg = TOPIC_CONFIGS[args.topic]
     cid = comp_id(slug)
     (proj / "sets").mkdir(parents=True)
     (proj / "anim").mkdir(parents=True)
     (proj / "audio").mkdir(parents=True)
 
+    nar_lines = "\n".join(TEMPLATE_SCRIPTS[args.topic])
     (proj / "narration.md").write_text(
-        f"""# {args.title}
-
-```narration
-# clip 01-hook
-[01] {cfg['hook']}
-[02] Everyone in the village thought it was a joke at first.
-[03] Then the numbers flipped overnight.
-```
-""",
+        f"# {args.title}\n\n```narration\n# clip 01-hook\n{nar_lines}\n```\n",
+        encoding="utf-8",
+    )
+    (proj / "sound.json").write_text(
+        json.dumps(build_sound_config(slug, args.topic), indent=2) + "\n",
         encoding="utf-8",
     )
 
-    sound_mood = {"explainer": "explain", "server-lore": "hope", "in-this-town": "town", "story": "wonder"}[args.topic]
-    if args.topic == "server-lore":
-        sections = [
-            {"from": "01", "mood": "hope", "track": cfg["bgm"], "gain": 0},
-            {"from": "03", "mood": "sad", "track": cfg.get("bgm_sad", cfg["bgm"]), "gain": 0.5},
-        ]
-    else:
-        sections = [{"from": "01", "mood": sound_mood}]
-    sound = {
-        "music": (
-            {"track": cfg["bgm"], "gain": cfg.get("bgm_gain", -16), "sections": sections}
-            if cfg["bgm"]
-            else {"sections": sections}
-        ),
-        "sfx": [{"cue": "01", "sfx": "whoosh", "trim": 0}],
-    }
-    (proj / "sound.json").write_text(json.dumps(sound, indent=2) + "\n", encoding="utf-8")
-
-    (proj / "sets" / "main.voxel.json").write_text(
-        json.dumps(build_starter_set(cfg["lead"], cfg["co_lead"]), indent=2) + "\n",
-        encoding="utf-8",
-    )
-    anchors = {
-        "defaultSet": "main",
-        "defaultCamera": "wide",
-        "shotSets": {"01": "main", "02": "main", "03": "main"},
-        "spots": {"lead": [-0.8, 0, -4.5], "colead": [1.5, 0, -3.2], "vil": [-2.4, 0, -2.5]},
-        "cameras": {
-            "wide": {"pos": [0.8, 1.85, -10.5], "look": [-0.3, 1.25, -3.8], "fov": 44},
-            "close": {"pos": [-0.2, 1.55, -7.2], "look": [-0.8, 1.32, -4.5], "fov": 36},
-            "side": {"pos": [2.8, 1.65, -7.8], "look": [0.0, 1.25, -3.6], "fov": 42},
-        },
-    }
-    (proj / "sets" / "anchors.json").write_text(json.dumps(anchors, indent=2) + "\n", encoding="utf-8")
-
-    shots = {
-        "fps": 30,
-        "shots": [
-            {"id": "01", "a": 0, "b": 89, "trans": "cut", "cam": "wide", "cues": []},
-            {"id": "02", "a": 90, "b": 179, "trans": "cut", "cam": "close", "cues": []},
-            {"id": "03", "a": 180, "b": 269, "trans": "cut", "cam": "side", "cues": []},
-        ],
-    }
-    (proj / "anim" / "shots.json").write_text(json.dumps(shots, indent=2) + "\n", encoding="utf-8")
-
-    lead_acts = (
-        [{"kind": "crouch", "f": 18, "len": 28, "n": 2}, {"kind": "badge", "f": 12, "len": 40, "badge": "!"}]
-        if args.topic == "server-lore"
-        else [{"kind": "talk", "f": 5, "len": 40}, {"kind": "expr", "f": 45, "expr": "excited"}]
-    )
-    shot01_raw = (
-        {"chatHud": {"lines": [{"f": 5, "sender": "Sunny", "senderColor": "#55ffff", "text": "hi!"}, {"f": 24, "text": "Noah joined the game"}]}, "tags": ["exit:colead@0-end"]}
-        if args.topic == "server-lore"
-        else {}
-    )
-    autokey = {
-        "continuous": True,
-        "maxCuts": cfg["maxCuts"],
-        "shader": cfg["shader"],
-        "cameraStyle": cfg["cameraStyle"],
-        "captions": cfg["captions"],
-        "cast": {"lead": {"skin": cfg["lead"], "h": 1.8}, "colead": {"skin": cfg["co_lead"], "h": 1.8}, "vil": {"h": 1.95}, **cfg.get("extra_cast", {})},
-        "shots": {
-            "01": {
-                "set": "main",
-                "cam": {"shot": "two_shot" if args.topic == "explainer" else "wide", "subject": "two:lead,colead" if args.topic == "explainer" else "lead"},
-                "figs": {"lead": {"at": "lead", "facing": 165, "look": "cam"}, "colead": {"at": "colead", "facing": -155, "look": "lead"}},
-                "acts": {"lead": lead_acts},
-                **({"raw": shot01_raw} if shot01_raw else {}),
-                "compose": {"see": [{"id": "lead"}]},
-            },
-            "02": {
-                "set": "main",
-                "cam": {"shot": "face_closeup", "subject": "face:lead", "blend": 0.25},
-                "figs": {"lead": {"at": "lead", "facing": 165, "look": "cam"}, "colead": {"at": "colead", "facing": -155, "look": "lead"}},
-                "acts": {"lead": [{"kind": "expr", "f": 10, "expr": "shock"}, {"kind": "shrug", "f": 18, "len": 24}]},
-                "raw": {"tags": ["exit:lead@0-8", "exit:colead@0-end"]},
-                "compose": {"open": False, "see": [{"id": "lead", "f": [10, "end"]}]},
-            },
-            "03": {
-                "set": "main",
-                "cam": {"shot": "two_shot", "subject": "two:lead,colead", "blend": 0.25},
-                "figs": {"lead": {"at": "lead", "facing": 150, "look": "colead"}, "colead": {"at": "colead", "facing": -140, "look": "lead"}},
-                "raw": {"tags": ["exit:lead@0-8", "exit:colead@0-8"]},
-                "compose": {"open": False, "see": [{"id": "lead", "f": [10, "end"]}, {"id": "colead", "f": [10, "end"]}]},
-            },
-        },
-    }
-    (proj / "anim" / "autokey.json").write_text(json.dumps(autokey, indent=2) + "\n", encoding="utf-8")
-
+    cast_items = list(cfg["cast"].items())
+    lead_skin = cast_items[0][1]["skin"]
+    colead_skin = next((v["skin"] for _, v in cast_items[1:] if "skin" in v), lead_skin)
     proj_cfg = {
         "slug": slug,
         "topic": args.topic,
@@ -272,20 +287,33 @@ def main() -> int:
         "voice": "audio/vo.wav",
         "comp": cid,
         "comp60": f"{cid}-60",
-        "sections": {"1": ["01", "03"]},
-        "skins": {"lead": cfg["lead"], "colead": cfg["co_lead"]},
+        "sections": {"1": ["01", "06"]},
+        "skins": {"hero": lead_skin, "colead": colead_skin},
         "motion": "vanilla",
         "gaitSync": True,
-        "direction": {"continuous": True, "maxCuts": cfg["maxCuts"], "shader": cfg["shader"], "cameraStyle": cfg["cameraStyle"], "captions": cfg["captions"]},
+        "direction": {
+            "continuous": True,
+            "maxCuts": cfg["maxCuts"],
+            "shader": cfg["shader"],
+            "cameraStyle": cfg["cameraStyle"],
+            "captions": cfg["captions"],
+        },
     }
     (proj / "anim" / "project.json").write_text(json.dumps(proj_cfg, indent=2) + "\n", encoding="utf-8")
 
+    write_builders_from_template(proj, args.topic)
+    subprocess.run([sys.executable, str(proj / "sets" / "build_sets.py")], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(proj / "anim" / "build_autokey.py")], cwd=ROOT, check=True)
     register_in_root(cid, slug)
-    print(f"Created projects/{slug}/ (topic={args.topic}, lead={cfg['lead']}, co_lead={cfg['co_lead']})")
-    print("Next:")
-    print(f"  npm run tts -- {slug}")
-    print(f"  npm run narration -- build {slug} --require-alignment")
-    print(f"  npm run stage -- {slug}")
+
+    print(f"\nCreated projects/{slug}/ (topic={args.topic}, comp={cid})")
+    print("Next steps:")
+    print(f"  1. Edit projects/{slug}/narration.md & projects/{slug}/sound.json")
+    print(f"  2. Edit projects/{slug}/sets/build_sets.py & projects/{slug}/anim/build_autokey.py")
+    print(f"  3. python3 scripts/tts.py {slug} && python3 scripts/narration.py build {slug} --require-alignment")
+    print(f"  4. python3 scripts/sound.py build {slug}")
+    print(f"  5. python3 scripts/stage_composition.py {cid}")
+    print(f"  6. npm run smoke -- {cid}   # inspect out/smoke/{slug}/sheet.png!")
     return 0
 
 

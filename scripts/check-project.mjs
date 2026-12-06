@@ -34,4 +34,9 @@ if (existsSync(manifest) && existsSync(projectsDir)) {
   }
 }
 
+// 3. Fast schema/FX/narration/sound preflight across all projects
+if (existsSync(path.join(ROOT, "scripts", "preflight.py"))) {
+  run("python3", [path.join(ROOT, "scripts", "preflight.py")]);
+}
+
 console.log("check: OK");

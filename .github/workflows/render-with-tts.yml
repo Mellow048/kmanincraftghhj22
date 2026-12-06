@@ -55,6 +55,11 @@ jobs:
       - name: Bootstrap assets
         run: python3 scripts/setup_assets.py
 
+      - name: Preflight safety check
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 scripts/preflight.py "$SLUG"
+
       - name: Generate Edge TTS voice
         env:
           SLUG: ${{ inputs.slug }}

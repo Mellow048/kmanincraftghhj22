@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""
+ship_check.py — One-command final audit before pushing to main and launching render.yml.
+
+Verifies:
+  1. sets.py <slug> (0 FAIL, staged worlds match .voxel.json)
+  2. preflight.py <slug> (0 FAIL, schemas/FX/duration/sad-track non-loop)
+  3. Freshness (vo.wav/words.json >= narration.md; mix.mp3 >= sound.json; direction.json >= autokey.json)
+  4. npm run typecheck && npm run check
+  5. Thumbnail thumbnails/thumb_<slug_with_underscores>.png exists (1080x1920)
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def resolve_slug(arg: str) -> tuple[str, str]:
+    projs = ROOT / "projects"
+    if (projs / arg / "anim" / "project.json").is_file():
+        cfg = json.loads((projs / arg / "anim" / "project.json").read_text(encoding="utf-8"))
+        return arg, cfg.get("comp", arg)
+    for pj in sorted(projs.glob("*/anim/project.json")):
+        cfg = json.loads(pj.read_text(encoding="utf-8"))
+        if arg in (cfg.get("comp"), cfg.get("comp60"), cfg.get("slug")):
+            return pj.parent.parent.name, cfg.get("comp", arg)
+    raise SystemExit(f"Unknown project/composition: {arg}")
+
+
+def run(cmd: list[str], label: str) -> None:
+    print(f"==> {label}: {' '.join(cmd)}")
+    r = subprocess.run(cmd, cwd=ROOT)
+    if r.returncode != 0:
+        raise SystemExit(f"FAILED at step '{label}' (exit {r.returncode})")
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        raise SystemExit("Usage: python3 scripts/ship_check.py <slug-or-CompId>")
+    slug, comp = resolve_slug(sys.argv[1])
+    proj = ROOT / "projects" / slug
+    staged = ROOT / "public" / "mc-preview" / slug / "short"
+
+    # 1. Sets + Preflight
+    run([sys.executable, "scripts/mccheck/sets.py", slug], "sets.py")
+    run([sys.executable, "scripts/preflight.py", slug], "preflight.py")
+
+    # 2. Freshness guards
+    nar = proj / "narration.md"
+    words = proj / "audio" / "words.json"
+    snd = proj / "sound.json"
+    mix = proj / "audio" / "mix.mp3"
+    ak = proj / "anim" / "autokey.json"
+    st_dir = staged / "direction.json"
+    st_mix = staged / "mix.mp3"
+
+    if not words.is_file() or words.stat().st_mtime < nar.stat().st_mtime:
+        raise SystemExit(f"STALE AUDIO: narration.md is newer than audio/words.json. Run: npm run tts -- {slug} && npm run narration -- build {slug} --require-alignment")
+    if not mix.is_file() or mix.stat().st_mtime < max(snd.stat().st_mtime, nar.stat().st_mtime):
+        raise SystemExit(f"STALE MIX: audio/mix.mp3 is older than sound.json/narration.md. Run: npm run sound -- build {slug}")
+    if not st_dir.is_file() or st_dir.stat().st_mtime < max(ak.stat().st_mtime, words.stat().st_mtime):
+        raise SystemExit(f"STALE STAGE: short/direction.json is older than autokey.json/words.json. Run: npm run stage -- {slug}")
+    if not st_mix.is_file() or st_mix.stat().st_mtime < mix.stat().st_mtime:
+        raise SystemExit(f"STALE STAGE MIX: re-run npm run stage -- {slug} to copy updated mix.mp3")
+
+    # 3. Typecheck + check
+    run(["npm", "run", "typecheck"], "npm run typecheck")
+    run(["npm", "run", "check"], "npm run check")
+
+    # 4. Thumbnail check
+    thumb_candidates = [
+        ROOT / "thumbnails" / f"thumb_{slug.replace('-', '_')}.png",
+        ROOT / "thumbnails" / f"thumb_{slug.replace('-', '_').replace('_when_you_enter_a_room', '')}.png",
+    ]
+    thumb = next((t for t in thumb_candidates if t.is_file()), None)
+    if not thumb:
+        raise SystemExit(f"MISSING THUMBNAIL: expected {thumb_candidates[0].relative_to(ROOT)} (run scripts/thumbnail.py --comp {comp} ...)")
+    im = Image.open(thumb)
+    if im.size != (1080, 1920):
+        raise SystemExit(f"BAD THUMBNAIL SIZE {thumb}: got {im.size}, expected (1080, 1920)")
+    print(f"OK thumbnail: {thumb.relative_to(ROOT)} ({im.size[0]}x{im.size[1]})")
+
+    print("\nALL SHIP CHECKS PASSED!")
+    print(f"Next commands:\n  git add -A && git commit -m \"feat: add {slug}\" && git push origin main")
+    print(f"  gh workflow run render.yml --ref main -f composition={comp} -f scale=1")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

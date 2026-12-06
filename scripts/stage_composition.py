@@ -43,8 +43,24 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     if not proj.is_dir():
         raise SystemExit(f"Unknown composition or project: {slug}")
 
-    # Stage every voxel set in projects/<slug>/sets/*.voxel.json
+    # Auto-rebuild stale Python generators so edited build_sets.py / build_autokey.py never stay out of date
     sets_dir = proj / "sets"
+    bsets = sets_dir / "build_sets.py"
+    if bsets.is_file():
+        voxs = list(sets_dir.glob("*.voxel.json"))
+        if not voxs or bsets.stat().st_mtime > max(v.stat().st_mtime for v in voxs):
+            subprocess.run([sys.executable, str(bsets)], cwd=ROOT, check=True)
+    bauto = proj / "anim" / "build_autokey.py"
+    ak_json = proj / "anim" / "autokey.json"
+    if bauto.is_file() and (not ak_json.is_file() or bauto.stat().st_mtime > ak_json.stat().st_mtime):
+        subprocess.run([sys.executable, str(bauto)], cwd=ROOT, check=True)
+
+    # Fast schema & FX preflight BEFORE staging voxels
+    pf = ROOT / "scripts" / "preflight.py"
+    if pf.is_file():
+        subprocess.run([sys.executable, str(pf), slug], cwd=ROOT, check=True)
+
+    # Stage every voxel set in projects/<slug>/sets/*.voxel.json
     stage_root = ROOT / "public" / "mc-preview" / slug
     for vox in sorted(sets_dir.glob("*.voxel.json")):
         set_id = json.loads(vox.read_text(encoding="utf-8")).get("id") or vox.stem.replace(".voxel", "")

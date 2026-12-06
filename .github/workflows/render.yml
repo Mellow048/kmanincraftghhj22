@@ -87,7 +87,7 @@ jobs:
         run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
       - name: Verify contract
-        run: npm run typecheck && npm run check
+        run: python3 scripts/preflight.py && npm run typecheck && npm run check
 
       - name: Split into chunks
         id: plan

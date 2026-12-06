@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""
+preflight.py — Fast (<0.5s) schema, asset, narration, sound, and React FX guard.
+Catches hallucinated props, floor-box Cracks crashes, invalid acts, multipart blocks,
+sad-music looping, duration overflows, and missing assets BEFORE rendering or CI.
+
+Usage:
+  python3 scripts/preflight.py                  # check all projects under projects/
+  python3 scripts/preflight.py <slug-or-CompId>
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+VALID_ACTS = {
+    "tap", "wave", "talk", "point", "headDrop", "nod", "doubleTake", "shrug", "lift", "reach", "pose",
+    "punch", "place", "knock", "press", "idea", "frame", "hipsHands", "armsCrossed", "headGrab", "panicJump",
+    "wipeBrow", "brushShoulder", "thumbsUp", "lookCam", "sit", "sigh", "fallBack", "hit", "bump", "giveUp",
+    "spawn", "hurt", "poof", "glowing", "tag", "captain", "phase", "aim", "charge", "fire", "swing", "cast",
+    "cross", "bite", "stun", "roar", "hold", "drink", "block", "clank", "bell", "totem", "throw", "bed",
+    "sitUp", "jumpOut", "wool", "curl", "kick", "wriggle", "fists", "sneeze", "scream", "armsUp", "carry",
+    "careTap", "stomp", "tumble", "peek", "mine", "windup", "rise", "windmill", "fall", "tuck", "lean",
+    "snap", "far", "ghost", "strobe", "flap", "wings", "peck", "peckLunge", "land", "patChest", "lookHands",
+    "footTest", "shuffle", "twitch", "pump", "palms", "bounce", "sitTap", "lookUp", "fist", "attack",
+    "fpDown", "drag", "climb", "scramble", "hang", "balance", "crouchRun", "backWalk", "kneel", "sniff",
+    "brushSand", "ride", "charged", "swordUp", "potion", "potionThrow", "present", "headShake",
+    "handsBehindBack", "expr", "crouch", "badge", "shove", "laugh",
+}
+
+BANNED_SET_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell"}
+VALID_SHADERS = {"default", "explainer-clean", "server-shaders", "server-shaders-night"}
+WALL_FACES = {"-z", "+z", "-x", "+x"}
+
+
+def _load_sound_vocab() -> tuple[set[str], set[str], set[str]]:
+    sp = ROOT / "scripts" / "sound.py"
+    if not sp.is_file():
+        return set(), set(), set()
+    txt = sp.read_text(encoding="utf-8")
+    sfx = set(re.findall(r'^@sfx\("([^"]+)"', txt, re.M))
+    beds = set(re.findall(r'^@bed\("([^"]+)"', txt, re.M))
+    moods = set(re.findall(r'^@mood\("([^"]+)"', txt, re.M)) | {"none"}
+    return sfx, beds, moods
+
+
+VALID_SFX, VALID_BEDS, VALID_MOODS = _load_sound_vocab()
+
+
+def _is_v3(x) -> bool:
+    return isinstance(x, list) and len(x) == 3 and all(isinstance(v, (int, float)) for v in x)
+
+
+def _norm_words(txt: str) -> set[str]:
+    return {re.sub(r"[^a-z0-9']+", "", w.lower()) for w in txt.split()}
+
+
+def _parse_narration(path: Path) -> dict[str, str]:
+    cues: dict[str, str] = {}
+    if not path.is_file():
+        return cues
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^\s*\[(\d+[a-z]?)\]\s+(.+)$", line.strip())
+        if m:
+            cues[m.group(1)] = m.group(2).strip()
+    return cues
+
+
+def check_project(proj: Path) -> tuple[list[str], list[str]]:
+    slug = proj.name
+    fails: list[str] = []
+    warns: list[str] = []
+
+    def fail(msg: str) -> None:
+        fails.append(f"[{slug}] FAIL: {msg}")
+
+    def warn(msg: str) -> None:
+        warns.append(f"[{slug}] WARN: {msg}")
+
+    nar_p = proj / "narration.md"
+    cues = _parse_narration(nar_p)
+    if not cues:
+        fail("narration.md missing or contains no `[01] ...` cues")
+
+    # 1. Check audio timing / Shorts 178s duration limit
+    timing_p = proj / "audio" / "timing.json"
+    words_p = proj / "audio" / "words.json"
+    if timing_p.is_file():
+        try:
+            td = json.loads(timing_p.read_text(encoding="utf-8"))
+            dur = float(td.get("duration", 0) or (td.get("cues", [{}])[-1].get("end", 0) if td.get("cues") else 0))
+            if dur > 178.0:
+                fail(f"total audio duration {dur:.1f}s exceeds 178.0s YouTube Shorts limit")
+        except Exception as e:
+            warn(f"could not inspect audio/timing.json: {e}")
+    elif words_p.is_file():
+        try:
+            ws = json.loads(words_p.read_text(encoding="utf-8"))
+            if ws and float(ws[-1].get("e", ws[-1].get("s", 0))) > 178.0:
+                fail(f"words.json ends past 178.0s YouTube Shorts limit")
+        except Exception as e:
+            warn(f"could not inspect audio/words.json: {e}")
+
+    # 2. Check sets/*.voxel.json for multipart / static bell blocks
+    sets_dir = proj / "sets"
+    set_ids = set()
+    if sets_dir.is_dir():
+        for vf in sorted(sets_dir.glob("*.voxel.json")):
+            sid = vf.stem.replace(".voxel", "")
+            set_ids.add(sid)
+            try:
+                vd = json.loads(vf.read_text(encoding="utf-8"))
+                pal = vd.get("palette") or {}
+                for pk, full_blk in pal.items():
+                    blk_id = str(full_blk).split("[")[0].replace("minecraft:", "")
+                    if blk_id in BANNED_SET_BLOCKS:
+                        fail(f"sets/{vf.name}: banned block '{blk_id}' (key '{pk}') causes mc-validate/STALE errors. Use glass/oak_log/gilded_blackstone.")
+            except Exception as e:
+                fail(f"sets/{vf.name}: invalid JSON ({e})")
+
+    # 3. Check sound.json tracks, sad-track non-loop rule, & run sound.py check
+    sound_p = proj / "sound.json"
+    if sound_p.is_file():
+        try:
+            sd = json.loads(sound_p.read_text(encoding="utf-8"))
+            music = sd.get("music") or {}
+            tracks = []
+            if music.get("track"):
+                tracks.append(("music.track", music["track"], music.get("loop", True)))
+            for idx, sec in enumerate(music.get("sections") or []):
+                if sec.get("track"):
+                    tracks.append((f"music.sections[{idx}].track", sec["track"], sec.get("loop", True)))
+            for loc, tpath, loop_val in tracks:
+                if not (ROOT / tpath).is_file():
+                    fail(f"sound.json {loc}: missing audio file '{tpath}'")
+                if "in_this_town_sad" in str(tpath) and loop_val is not False:
+                    fail(f"sound.json {loc}: 'in_this_town_sad.m4a' MUST have '\"loop\": false' (never loop the 39.2s sad theme!)")
+            for idx, sec in enumerate(music.get("sections") or []):
+                mood = sec.get("mood")
+                if VALID_MOODS and mood and mood not in VALID_MOODS:
+                    fail(f"sound.json music.sections[{idx}].mood='{mood}' unknown (valid: {sorted(VALID_MOODS)})")
+            for idx, bed in enumerate(sd.get("beds") or []):
+                bname = bed.get("bed")
+                if VALID_BEDS and bname and bname not in VALID_BEDS:
+                    fail(f"sound.json beds[{idx}].bed='{bname}' unknown (valid: {sorted(VALID_BEDS)})")
+            for idx, fx in enumerate(sd.get("sfx") or []):
+                sname = fx.get("sfx")
+                if VALID_SFX and sname not in VALID_SFX:
+                    fail(f"sound.json sfx[{idx}]: unknown sfx '{sname}' (run: python3 scripts/sound.py list)")
+                cue_id = str(fx.get("cue", ""))
+                word = fx.get("word")
+                if word and cue_id in cues:
+                    nw = re.sub(r"[^a-z0-9']+", "", str(word).lower())
+                    if nw not in _norm_words(cues[cue_id]):
+                        fail(f"sound.json sfx[{idx}] (cue {cue_id}): word '{word}' not found in narration line [{cue_id}] ('{cues[cue_id]}')")
+        except Exception as e:
+            fail(f"sound.json invalid: {e}")
+
+    # 4. Check anim/project.json vs autokey.json vs staged direction.json FX contracts
+    pjson_p = proj / "anim" / "project.json"
+    autokey_p = proj / "anim" / "autokey.json"
+    staged_dir_p = ROOT / "public" / "mc-preview" / slug / "short" / "direction.json"
+
+    proj_cfg = {}
+    if pjson_p.is_file():
+        proj_cfg = json.loads(pjson_p.read_text(encoding="utf-8"))
+
+    if autokey_p.is_file():
+        ak = json.loads(autokey_p.read_text(encoding="utf-8"))
+        cast = set((ak.get("cast") or {}).keys())
+        shots = ak.get("shots") or {}
+        if ak.get("shader") and ak["shader"] not in VALID_SHADERS:
+            fail(f"autokey.json invalid shader '{ak['shader']}' (valid: {sorted(VALID_SHADERS)})")
+
+        if shots and proj_cfg.get("sections"):
+            sec1 = proj_cfg["sections"].get("1")
+            sids = sorted(shots.keys())
+            if isinstance(sec1, list) and len(sec1) == 2 and sids:
+                if sec1[0] != sids[0] or sec1[1] != sids[-1]:
+                    fail(f"anim/project.json sections['1']={sec1} does not match autokey shots {sids[0]}..{sids[-1]} (rebuild with ShotBuilder or update project.json!)")
+
+        max_cuts = int(ak.get("maxCuts", 6))
+        cuts = sum(1 for v in shots.values() if v.get("cut"))
+        if cuts > max_cuts:
+            fail(f"autokey.json has {cuts} cuts exceeding maxCuts={max_cuts}")
+
+        for sid, sspec in sorted(shots.items()):
+            s_set = sspec.get("set")
+            if s_set and set_ids and s_set not in set_ids:
+                fail(f"autokey shot {sid}: set '{s_set}' not found in sets/ ({sorted(set_ids)})")
+
+            figs = sspec.get("figs") or {}
+            all_actors = cast | set(figs.keys())
+            acts = sspec.get("acts") or {}
+            sitting_actors = set()
+            for afid, alist in acts.items():
+                if afid not in all_actors:
+                    warn(f"autokey shot {sid}: act actor '{afid}' not in cast/figs")
+                for a in alist or []:
+                    kind = a.get("kind")
+                    if kind not in VALID_ACTS:
+                        fail(f"autokey shot {sid}: unknown act kind '{kind}' on '{afid}'")
+                    if kind in ("sit", "fallBack"):
+                        sitting_actors.add(afid)
+
+            raw = sspec.get("raw") or {}
+            _validate_fx_dict(sid, raw, all_actors, set_ids, sitting_actors, cues.get(sid, ""), fail, warn)
+            if sid in cues:
+                cwords = _norm_words(cues[sid])
+                for wref in _find_at_words(sspec):
+                    m = re.fullmatch(r"([\w'\-.]+?)(?:#\d+)?(?:\s*[+-]\s*\d+)?", wref)
+                    token = m.group(1) if m else wref
+                    bare = re.sub(r"[^a-z0-9']+", "", token.lower())
+                    if bare not in cwords:
+                        t = re.fullmatch(r"(.+?)-\d+", token)
+                        if t:
+                            bare = re.sub(r"[^a-z0-9']+", "", t.group(1).lower())
+                    if bare and bare not in cwords:
+                        fail(f"autokey shot {sid}: '@{wref}' not found in narration line [{sid}] ('{cues[sid]}')")
+
+    if staged_dir_p.is_file():
+        dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
+        for sid, dspec in sorted((dd.get("shots") or {}).items()):
+            _validate_fx_dict(f"staged/{sid}", dspec, None, set_ids, set(), cues.get(sid, ""), fail, warn)
+
+    return fails, warns
+
+
+def _find_at_words(obj) -> list[str]:
+    out: list[str] = []
+    if isinstance(obj, str) and obj.startswith("@") and len(obj) > 1 and not re.fullmatch(r"@\d+(-\w+)?", obj):
+        out.append(obj[1:])
+    elif isinstance(obj, list):
+        for v in obj:
+            out.extend(_find_at_words(v))
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            out.extend(_find_at_words(v))
+    return out
+
+
+def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set[str],
+                      sitting: set[str], cue_text: str, fail, warn) -> None:
+    # Cracks MUST be vertical wall face + from (NEVER box!)
+    for idx, cr in enumerate(raw.get("cracks") or []):
+        if not isinstance(cr, dict):
+            fail(f"shot {sid}: cracks[{idx}] must be dict")
+            continue
+        if "box" in cr or cr.get("face") not in WALL_FACES or not _is_v3(cr.get("from")):
+            fail(
+                f"shot {sid}: cracks[{idx}] invalid ({cr}). 'cracks' ONLY works on vertical wall faces "
+                f"(face in {sorted(WALL_FACES)} + from=[x,y,z]) and crashes Crack.tsx if given 'box'! "
+                "Use 'blockfx' + 'outlines' (or ShotBuilder.floor_crack) for ground fissures."
+            )
+
+    for idx, bf in enumerate(raw.get("blockfx") or []):
+        if not isinstance(bf, dict) or not (_is_v3(bf.get("at")) or (_is_v3(bf.get("from")) and _is_v3(bf.get("to")))):
+            fail(f"shot {sid}: blockfx[{idx}] requires 'at' V3 OR both 'from' and 'to' V3")
+
+    for idx, ol in enumerate(raw.get("outlines") or []):
+        if not isinstance(ol, dict) or not (_is_v3(ol.get("from")) and _is_v3(ol.get("to"))):
+            fail(f"shot {sid}: outlines[{idx}] requires 'from' V3 and 'to' V3")
+
+    for idx, wv in enumerate(raw.get("waves") or []):
+        if not isinstance(wv, dict) or not wv.get("cells"):
+            fail(f"shot {sid}: waves[{idx}] requires non-empty 'cells'")
+            continue
+        for side in ("from", "to"):
+            src = wv.get(side)
+            if src and src not in ("base", "air") and set_ids and src not in set_ids:
+                fail(f"shot {sid}: waves[{idx}].{side}='{src}' not in sets/ ({sorted(set_ids)})")
+
+    for idx, dr in enumerate(raw.get("doors") or []):
+        if not isinstance(dr, dict) or not _is_v3(dr.get("at")) or dr.get("hinge") not in WALL_FACES:
+            fail(f"shot {sid}: doors[{idx}] requires 'at' V3 and 'hinge' in {sorted(WALL_FACES)}")
+
+    for idx, it in enumerate(raw.get("items") or []):
+        if not isinstance(it, dict) or (not it.get("item") and not it.get("mob")) or not _is_v3(it.get("land")):
+            fail(f"shot {sid}: items[{idx}] requires 'item' and 'land' V3")
+
+    for idx, sf in enumerate(raw.get("soulFlames") or []):
+        act_id = sf.get("actor")
+        if act_id and actors is not None and act_id not in actors:
+            fail(f"shot {sid}: soulFlames[{idx}].actor='{act_id}' not in cast/figs")
+        if act_id in sitting and sf.get("glow", [[0, 1]]) != [[0, 0.0]]:
+            off = sf.get("offset")
+            if off is None or off[1] > 0.95:
+                warn(f"shot {sid}: sitting actor '{act_id}' has SoulFlame without low offset [0, 0.68, 0.24] — may cover face")
+
+    for idx, wc in enumerate(raw.get("wallClocks") or []):
+        if not isinstance(wc, dict) or not _is_v3(wc.get("at")) or "hour" not in wc or "minute" not in wc:
+            fail(f"shot {sid}: wallClocks[{idx}] requires 'at', 'hour', and 'minute'")
+
+
+def resolve_targets(arg: str | None) -> list[Path]:
+    projs = ROOT / "projects"
+    if not arg:
+        return sorted(p for p in projs.iterdir() if p.is_dir())
+    if (projs / arg).is_dir():
+        return [projs / arg]
+    for pjson in sorted(projs.glob("*/anim/project.json")):
+        cfg = json.loads(pjson.read_text(encoding="utf-8"))
+        if arg in (cfg.get("comp"), cfg.get("comp60"), cfg.get("slug")):
+            return [pjson.parent.parent]
+    raise SystemExit(f"Unknown project/composition: {arg}")
+
+
+def main() -> int:
+    arg = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else None
+    targets = resolve_targets(arg)
+    all_fails: list[str] = []
+    all_warns: list[str] = []
+    for p in targets:
+        f, w = check_project(p)
+        all_fails.extend(f)
+        all_warns.extend(w)
+
+    for w in all_warns:
+        print(w)
+    for f in all_fails:
+        print(f, file=sys.stderr)
+    print(f"preflight: {len(targets)} project(s), {len(all_fails)} FAIL, {len(all_warns)} WARN")
+    return 1 if all_fails else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
