@@ -12,9 +12,11 @@ npm run new -- "The Player Who…" --topic server-lore
 
 ## 1. Visual & Storytelling Formula (Built on `McShort` + `cam_director.py`)
 1. **Always show FACES & real props, never backs:** Stage with `cam_director.py` (`two_shot`, `face_closeup`, `reaction_closeup`, `dolly_focus`, `macro_wide`), keeping `"compose": {"see": [...]}` locked on spoken targets and validating `0 FAIL` via `python3 scripts/mccheck/mcq.py gate <slug>/short`. In IRL PC desk scenes (`irl-room` voxel set), shoot from the **front-side 3/4 view** so the monitor glow, broken/typed controls, and face read together.
-2. **Tell half the story through SMP Chat HUD, Signs, Crouch, and Badges:**
+2. **Expand Storytelling with SMP Chat + Contextual Minecraft UI, Signs, Crouch, and Badges:**
    - **`chatHud`** in `autokey.json` / `direction.json` — bottom-left translucent Minecraft chat messages synced to narration lines (`Sunny joined the game`, `<Kai> STOP TROLLING`, live typing `Amigos_` / `[Finn left the game]`).
+   - **Contextual Minecraft UI (`raw.actionBar`, `raw.hud`, `raw.chickHud`) when the scene calls for it:** Pair chat with vanilla UI beats that heighten SMP survival stakes cleanly without lecturing — e.g., `actionBar` (`"Spawn is protected."`, `"You are out of blocks"`), `chickHud.hearts` (draining to 1 heart) / `chickHud.inventory` (empty survival hotbar except one gift/totem) / `chickHud.timer`, or `hud` counters (`BLOCKS LEFT`, `3:00 AM`). *(It always depends on the scene — use UI selectively for high-value proof or stakes!)*
    - **`badge` act (`"!"` / `"?"` / `"heart"` / `"broken"`):** Trigger red `[!]` alert above `server_owner`'s crown when discovering the clue, and `heart` during reunion!
+   - **Stop Guy-1 → Guy-2 Talking-Head Cuts:** Every cut must advance plot, proof, UI tension, or reaction. On tight solo frames, keep faces angled toward/near `"cam"` rather than staring sideways off-screen.
    - **`crouch` act:** Repeating Shift-sneak bobbing when greeting, apologizing, or uniting together.
    - **Real Minecraft sets & mobs (`sets/*.voxel.json`):** Use distinct zones per beat (never reuse identical spots across scenes or disable/re-enable visible actors mid-shot), `skeleton`, `zombie`, `creeper`, `villager`, animated `chests` (`open` lid keyframes), `fires` (`smoke: true`), custom `computers` IRL desk setup, oak `texts` signs, glowing lanterns, redstone lamps, and cozy dark IRL bedroom voxel sets.
 3. **Dual-Track Up Audio ([`SOUND.md`](SOUND.md)):**

@@ -11,11 +11,15 @@ npm run new -- "Inflation Explained Using Minecraft" --topic explainer
 
 **Lead name is always Felint.** Use `wide/felint` in `autokey.json` (automatically mounts small 3D spectacles over expressive faces). Support cast uses `wide/sterling` (navy suit + crimson tie), `wide/explainer_sam`, `wide/explainer_maya` (also wears 3D spectacles), `wide/explainer_builder`, and Mojang skill villagers. See [`../CHARACTERS.md`](../CHARACTERS.md).
 
-## 1. Visual Metaphor Formula (Zero Stiff Talking Heads)
-Every sentence must stage a **real physical 3D Minecraft world interaction** in `projects/<slug>/sets/` — never two characters standing statically on blank dirt talking:
-- **Economy & Prices:** Build wooden market stalls, barrels, chests, emerald/gold block stacks, furnaces, and block-text price signs (`texts` in `sets/*.voxel.json`) that visibly flip or shrink/grow when money multiplies.
-- **Institutions & Rules:** Distinct color-coded zones (mint/oak market, obsidian vault, emerald printer hall, opposing islands across water or bridge) so viewers understand incentives on sight.
-- **Acting & Props:** Pair `acts` (`wave`, `point`, `mine`, `laugh`, `shrug`, `sad`, `expr` head-bounce) with physical held `items`, continuous camera moves (`cam_director.py`), and for biology/psychology concepts NEVER rely on bare redstone lamps alone when the script mentions the **brain** or **muscles** — use `brains` (sculpted 3D voxel brain w/ pulse & neural alert halo), `muscleGates` (striated sphincter rings that visibly relax/clench), and `pouches` (`ExplainerProps.tsx`). Always mount wall `signs` cleanly OUTSIDE solid blocks (`wall_z + 1.15`, since cell `[x,y,z]` occupies `z..z+1`) and never set door `"hits"` when cracks aren't intentional.
+## 1. Visual Proof + Minecraft UI Formula (Never a Moving Talking-Head Documentary)
+Every shot must **give the viewer visual value** (cause → effect, live metrics, step-by-step demonstration) — NEVER just bounce the camera from Guy 1 to Guy 2 while lecturing:
+- **Use Real Minecraft UI Overlays (`raw` in `build_autokey.py`, documented in `ENGINE_API.md`):** Expand visual clarity beyond bare blocks whenever the scene calls for proof (**it always depends on the scene** — don't spam UI everywhere, pop it on key explanations and hold `~1.2–2.0s` to read cleanly above `y: 0.59` captions):
+  - **`tradeGui` (`VillagerHud.tsx`):** Villager Trade UI panel for economy, supply/demand, inflation, prices striking red → green, cursor clicks, and emerald stacks (`inv`).
+  - **`craftGrid` (`ThunderHud.tsx`):** 3x3 Crafting Grid UI to show how causes/ingredients combine into an outcome (`fills`, `flash`).
+  - **`hud` (`Overlays.tsx`):** Live animated pixel counters (`label`, `keys: [[f, val], ...]`, `unit`) for prices (`$VALUE`), counts, speeds, or percentages.
+  - **`actionBar` (`TintedFx.tsx`) & `chickHud` (`ChickHud.tsx`):** Vanilla status lines (`"Price: 64 Emeralds"`), `hearts`, `timer`, `inventory`, `labels`, `itemIcons` for survival/resource comparisons.
+- **Economy, Institutions & Biology Props:** Combine UI proof with physical sets (wooden market stalls, emerald fountains, opposing islands, animated `doors`, `waves`, `signs`, and for biology `brains`, `muscleGates`, `pouches` in `ExplainerProps.tsx`). Mount wall `signs` cleanly OUTSIDE solid blocks (`wall_z + 1.15`).
+- **9:16 Eyelines ("It Depends on the Scene"):** When solo-focusing Felint or Sterling tightly, look toward/near `"cam"` instead of twisting sideways off-screen; only look across at each other when BOTH fit cleanly inside frame (`two_shot` or depth `over_shoulder`).
 
 ## 2. Camera, Framing & Seamless Loop
 - Follow [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md) (`cameraStyle: "explainer"`): keep key signs, chests, and leads cleanly framed above the `y: 0.59` caption zone, lock `"compose": {"see": [...]}` on named props/actors, and validate `0 FAIL` with `python3 scripts/mccheck/mcq.py gate <slug>/short`.

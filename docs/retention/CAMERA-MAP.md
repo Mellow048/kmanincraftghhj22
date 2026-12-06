@@ -42,3 +42,14 @@ Plan every shot's card BEFORE generating `build_autokey.py`:
   - **Camera Execution (20%):** Clean focus, eyes visible, no clipped benches or wall collisions (`0 FAIL` in `gate.py`).
   - **Continuity (15%):** Consistent 180° screen direction, eyelines, and persistent cast per scene.
   - **Composition (15%):** Foreground/midground/background depth, headroom, looking room.
+
+## 4. Director Instincts (All Topics — Viewer-First Value, Not Documentary)
+
+> **Never just cut or orbit from Guy 1 to Guy 2 while the voice lectures.** Camera movement alone is wallpaper unless the frame gives the viewer **visual value**.
+
+1. **Every Shot Must Pay Rent ("Pass the Mute Test"):** Mute the film. Can a viewer understand the setup, proof/mechanism, escalation, and payoff purely from what happens visually? If a cut just shows another character standing idle or mouth-flapping (`talk`), cut away instead to **proof**: live UI (`tradeGui`, `craftGrid`, `hud`, `actionBar`, `chickHud`, `chatHud`), building/destruction (`waves`, `shatter`), prop transformation, or clear physical consequence.
+2. **Use Minecraft UI to Expand Storytelling (Especially `explainer` & `server-lore`):**
+   - **`explainer`:** Turn numbers, trades, crafting, or limits into readable vanilla UI overlays (`raw.hud` live counters, `raw.tradeGui` emerald price changes/discounts, `raw.craftGrid` recipe combinations, `raw.actionBar`, `raw.chickHud` hearts/timers/labels) paired with 3D world action (`ExplainerProps`, chests, doors, emerald piles) — **depending on the scene** (don't clutter every frame!).
+   - **`server-lore`:** Combine `chatHud`, `crouch`, and `badge` with contextual HUD moments (`raw.actionBar` warnings, `raw.chickHud` draining `hearts` / sparse `inventory` / countdown `timer`, `raw.hud` `BLOCKS LEFT`) when tension or scarcity drives the beat.
+3. **Pace Contrast & Hold to Read:** You cannot sprint every cut at the same speed. Contrast held stillness (`hold` / slow push on eyes or ticking counter) against sudden payoffs (`dolly_zoom`, `waves`, shatter). Whenever a UI panel, floating counter, or oak sign delivers key info, let it hold cleanly (`~1.2–2.0s`) before cutting away.
+4. **Stage Depth Along `Z` (`9:16` Layers):** Stack foreground anchor (framing shoulder, doorframe, prop) + midground subject looking cleanly toward/near lens + background world reactions along `Z`, instead of arranging actors left-right like a flat strip.

@@ -22,6 +22,7 @@ Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real 
 | **"Narrator says anatomy/jargon over plain redstone/blocks"** | [docs/retention/NARRATION-RULES.md](docs/retention/NARRATION-RULES.md) & [topics/explainer/SCRIPT.md](topics/explainer/SCRIPT.md) |
 | **"Camera clips walls / teleports / LOOK_UNDERGROUND / SEE FAIL"** | [docs/retention/CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md), [docs/retention/CAMERA-BIBLE.md](docs/retention/CAMERA-BIBLE.md), [scripts/mccheck/check/README.md](scripts/mccheck/check/README.md) |
 | **Building sets/shots fast & safely in Python** (`Stage`, `ShotBuilder`, `floor_crack`) | [scripts/safecraft.py](scripts/safecraft.py) & `templates/` |
+| **Expanding visual value with Minecraft UI (`hud`, `tradeGui`, `craftGrid`, `actionBar`, `chickHud`, `chatHud`)** | [skills/minecraft-story/ENGINE_API.md](skills/minecraft-story/ENGINE_API.md), [topics/explainer/README.md](topics/explainer/README.md), [topics/server-lore/README.md](topics/server-lore/README.md) |
 | **Need valid `direction.json` fields, acts, FX, or skins** | [skills/minecraft-story/ENGINE_API.md](skills/minecraft-story/ENGINE_API.md), [topics/CHARACTERS.md](topics/CHARACTERS.md), [scripts/mcshort/GOTCHAS.md](scripts/mcshort/GOTCHAS.md) |
 | **"TTS pacing too slow / SFX quiet / sad music looped"** | [docs/retention/VOICE-AND-TTS.md](docs/retention/VOICE-AND-TTS.md), `topics/<topic>/SOUND.md` |
 | **Pre-render QA (`preflight`, `smoke`, `ship`)** | `npm run preflight`, `npm run smoke -- <CompId>`, `npm run ship -- <CompId>` |
