@@ -124,6 +124,7 @@ def main() -> int:
     ap.add_argument("--version", default=DEFAULT_VER)
     ap.add_argument("--jar", type=Path, default=None)
     ap.add_argument("--stage", default=None, help="Optional composition/project id to stage after asset setup")
+    ap.add_argument("--no-gate", action="store_true", help="with --stage: stage without the mcq gate (a review render)")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
@@ -143,7 +144,10 @@ def main() -> int:
     subprocess.run([sys.executable, str(ROOT / "scripts" / "mc_fx_textures.py")], cwd=ROOT, check=True)
 
     if args.stage:
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "stage_composition.py"), args.stage], cwd=ROOT, check=True)
+        cmd = [sys.executable, str(ROOT / "scripts" / "stage_composition.py"), args.stage]
+        if args.no_gate:
+            cmd.append("--no-gate")
+        subprocess.run(cmd, cwd=ROOT, check=True)
     return 0
 
 

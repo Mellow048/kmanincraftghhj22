@@ -26,6 +26,11 @@ on:
         required: false
         type: string
         default: "45"
+      allow_gate_failures:
+        description: "Review render: list the staging gate's findings as warnings and render anyway. Off by default - a film is not delivered over a failing gate."
+        required: false
+        type: boolean
+        default: false
       gate_only:
         description: "Stop after the staging gate (stage + build + check, no frames). The worlds it staged are committed so the gate can be re-run locally."
         required: false
@@ -86,7 +91,13 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
         run: |
           set -o pipefail
-          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" 2>&1 | tee /tmp/setup.log; then
+          # a review render lists the gate's findings and keeps going; every other run stops at the gate
+          GATE_FLAG=""
+          if [ "${{ inputs.allow_gate_failures }}" = "true" ]; then
+            GATE_FLAG="--no-gate"
+            echo "::warning title=review render::staging the film over a failing gate (allow_gate_failures)"
+          fi
+          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" $GATE_FLAG 2>&1 | tee /tmp/setup.log; then
             # the Actions log API is not always reachable from the sandbox, so the failure has to explain
             # itself in annotations: the tail of the real output, split so no message is truncated away
             python3 - <<'REPORT'
