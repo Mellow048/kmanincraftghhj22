@@ -1,0 +1,369 @@
+{
+  "defaultSet": "wall-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "wall-day",
+    "02": "wall-day",
+    "03": "wall-day",
+    "04": "wall-day",
+    "05": "wall-day",
+    "06": "wall-day",
+    "07": "wall-day",
+    "08": "wall-day",
+    "09": "wall-day",
+    "10": "wall-day",
+    "11": "wall-day",
+    "12": "school-day",
+    "13": "school-day",
+    "14": "school-day",
+    "15": "school-day",
+    "16": "school-day",
+    "17": "school-day",
+    "18": "school-day",
+    "19": "school-day",
+    "20": "school-day",
+    "21": "school-day",
+    "22": "school-day",
+    "23": "school-day",
+    "24": "square-sunset",
+    "25": "square-sunset",
+    "26": "square-sunset",
+    "27": "square-sunset",
+    "28": "square-sunset",
+    "29": "square-sunset",
+    "30": "square-sunset",
+    "31": "square-sunset",
+    "32": "square-sunset",
+    "33": "square-sunset",
+    "34": "square-sunset",
+    "35": "square-sunset",
+    "36": "tower-sunset",
+    "37": "tower-sunset",
+    "38": "tower-sunset",
+    "39": "tower-sunset",
+    "40": "tower-sunset",
+    "41": "tower-sunset",
+    "42": "tower-sunset",
+    "43": "tower-sunset",
+    "44": "tower-sunset",
+    "45": "tower-sunset",
+    "46": "tower-sunset",
+    "47": "tower-sunset",
+    "48": "tower-sunset",
+    "49": "tower-sunset",
+    "50": "tower-sunset",
+    "51": "tower-sunset",
+    "52": "tower-sunset",
+    "53": "tower-sunset",
+    "54": "tower-sunset",
+    "55": "tower-sunset",
+    "56": "tower-sunset",
+    "57": "tower-sunset",
+    "58": "tower-sunset",
+    "59": "tower-sunset",
+    "60": "tower-sunset",
+    "61": "tower-sunset",
+    "62": "tower-sunset",
+    "63": "square-sunset",
+    "64": "square-sunset",
+    "65": "square-sunset",
+    "66": "square-sunset",
+    "67": "square-sunset",
+    "68": "square-sunset",
+    "69": "square-sunset",
+    "70": "wall-day",
+    "71": "wall-day",
+    "72": "wall-day",
+    "73": "wall-day"
+  },
+  "spots": {
+    "wall-front": [
+      0.0,
+      0.0,
+      5.0
+    ],
+    "plaque": [
+      0.0,
+      4.0,
+      -3.0
+    ],
+    "stage": [
+      0.0,
+      0.0,
+      -3.0
+    ],
+    "tower-door": [
+      0.0,
+      0.0,
+      5.0
+    ],
+    "home-door": [
+      13.5,
+      0.0,
+      5.2
+    ],
+    "school-table": [
+      0.0,
+      1.0,
+      -0.5
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        3.2,
+        14.0
+      ],
+      "look": [
+        0.0,
+        3.0,
+        -4.0
+      ],
+      "fov": 52
+    },
+    "close": {
+      "pos": [
+        -3.5,
+        2.0,
+        6.0
+      ],
+      "look": [
+        0.0,
+        3.6,
+        -3.5
+      ],
+      "fov": 44
+    }
+  },
+  "letterCells": {
+    "W": [
+      [
+        -7,
+        6,
+        -3
+      ],
+      [
+        -5,
+        6,
+        -3
+      ],
+      [
+        -7,
+        5,
+        -3
+      ],
+      [
+        -5,
+        5,
+        -3
+      ],
+      [
+        -7,
+        4,
+        -3
+      ],
+      [
+        -6,
+        4,
+        -3
+      ],
+      [
+        -5,
+        4,
+        -3
+      ],
+      [
+        -7,
+        3,
+        -3
+      ],
+      [
+        -6,
+        3,
+        -3
+      ],
+      [
+        -5,
+        3,
+        -3
+      ],
+      [
+        -7,
+        2,
+        -3
+      ],
+      [
+        -5,
+        2,
+        -3
+      ]
+    ],
+    "R": [
+      [
+        -4,
+        6,
+        -3
+      ],
+      [
+        -3,
+        6,
+        -3
+      ],
+      [
+        -4,
+        5,
+        -3
+      ],
+      [
+        -2,
+        5,
+        -3
+      ],
+      [
+        -4,
+        4,
+        -3
+      ],
+      [
+        -3,
+        4,
+        -3
+      ],
+      [
+        -4,
+        3,
+        -3
+      ],
+      [
+        -2,
+        3,
+        -3
+      ],
+      [
+        -4,
+        2,
+        -3
+      ],
+      [
+        -2,
+        2,
+        -3
+      ]
+    ],
+    "E": [
+      [
+        0,
+        6,
+        -3
+      ],
+      [
+        1,
+        6,
+        -3
+      ],
+      [
+        2,
+        6,
+        -3
+      ],
+      [
+        0,
+        5,
+        -3
+      ],
+      [
+        0,
+        4,
+        -3
+      ],
+      [
+        1,
+        4,
+        -3
+      ],
+      [
+        0,
+        3,
+        -3
+      ],
+      [
+        0,
+        2,
+        -3
+      ],
+      [
+        1,
+        2,
+        -3
+      ],
+      [
+        2,
+        2,
+        -3
+      ]
+    ],
+    "N": [
+      [
+        3,
+        6,
+        -3
+      ],
+      [
+        5,
+        6,
+        -3
+      ],
+      [
+        3,
+        5,
+        -3
+      ],
+      [
+        4,
+        5,
+        -3
+      ],
+      [
+        5,
+        5,
+        -3
+      ],
+      [
+        3,
+        4,
+        -3
+      ],
+      [
+        4,
+        4,
+        -3
+      ],
+      [
+        5,
+        4,
+        -3
+      ],
+      [
+        3,
+        3,
+        -3
+      ],
+      [
+        5,
+        3,
+        -3
+      ],
+      [
+        3,
+        2,
+        -3
+      ],
+      [
+        5,
+        2,
+        -3
+      ]
+    ]
+  }
+}

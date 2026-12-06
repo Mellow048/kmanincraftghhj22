@@ -1,0 +1,9 @@
+{
+  "radius": 170,
+  "hills": 7,
+  "mountains": 26,
+  "trees": 0.46,
+  "carry": 22,
+  "clouds": true,
+  "seed": 41
+}
