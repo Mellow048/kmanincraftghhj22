@@ -266,7 +266,7 @@ shot("20", sets="night-yard",
           "elevation": 8, "elevationTo": 4, "fov": 38, "fovTo": 32, "blend": 0.3},
      figs={"kid": {"at": [-1.6, 0.0, 3.4], "facing": 150, "look": "dirt"}},
      acts={"kid": [{"kind": "reach", "f": "@lantern", "len": 28}]},
-     see=[{"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
+     see=[{"id": "mayor"}, {"id": "kid"}])
 
 # ---------------------------------------------------------------- beat 7: the person who should know refuses
 shot("21", sets="night-yard",
@@ -282,7 +282,7 @@ shot("22", sets="night-yard",
           "elevation": 2, "elevationTo": 0, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"mayor": {"at": [0.6, 0.0, -3.2], "facing": 180, "look": "kid"}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "headShake", "f": "@time", "len": 26}]},
-     see=[{"id": "mayor"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
+     see=[{"id": "mayor"}])
 
 shot("23", sets="night-yard",
      cam={"shot": "wide", "subject": "mayor", "move": "pull_back", "azimuth": 12, "azimuthTo": -18,
@@ -424,8 +424,8 @@ shot("40", sets="night-road",
      see=[{"id": "lum"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
 
 shot("41", sets="night-road",
-     cam={"shot": "two_shot", "subject": "two:kid,lum", "move": "arc", "azimuth": -28, "azimuthTo": 6,
-          "elevation": 5, "elevationTo": 3, "fov": 44, "fovTo": 38, "blend": 0.5},
+     cam={"shot": "two_shot", "subject": "two:kid,lum", "move": "push", "azimuth": 196, "azimuthTo": 186,
+          "elevation": 7, "elevationTo": 5, "fov": 48, "fovTo": 40, "blend": 0.5},
      figs={"kid": {"at": [-0.2, 0.0, 47.6], "facing": 180, "look": "lum"},
            "lum": {"at": [-1.8, 0.0, 46.0], "facing": 0, "look": "kid"}},
      acts={"lum": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "carry", "f": "@too", "len": 24}],
@@ -475,10 +475,10 @@ shot("46", sets="town-dawn",
      see=[{"id": "mayor"}])
 
 shot("47", sets="town-dawn",
-     cam={"shot": "two_shot", "subject": "two:mayor,kid", "move": "orbit", "azimuth": -30, "azimuthTo": 12,
-          "elevation": 4, "elevationTo": 2, "fov": 42, "fovTo": 38, "blend": 0.45},
-     figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180, "look": "kid"},
-           "kid": {"at": [0.2, 0.0, 5.4], "facing": 180, "look": "mayor"}},
+     cam={"shot": "two_shot", "subject": "two:mayor,kid", "move": "push", "azimuth": 96, "azimuthTo": 104,
+          "elevation": 5, "elevationTo": 3, "fov": 46, "fovTo": 40, "blend": 0.45},
+     figs={"mayor": {"at": [0.2, 0.0, 3.4], "facing": 210, "look": "kid"},
+           "kid": {"at": [2.0, 0.0, 4.4], "facing": 150, "look": "mayor"}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 28}, {"kind": "give", "f": "@sunrise", "len": 26}],
            "kid": [{"kind": "talk", "f": "@first", "len": 20}]},
      see=[{"id": "mayor"}, {"id": "kid"}])
@@ -490,7 +490,7 @@ shot("48", sets="town-dawn",
            "kid": {"at": [0.2, 0.0, 4.6], "facing": 180}},
      acts={"kid": [{"kind": "reach", "f": "@want", "len": 24}],
            "mayor": [{"kind": "present", "f": "@want", "len": 24}]},
-     see=[{"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
+     see=[{"id": "mayor"}, {"id": "kid"}])
 
 # ---------------------------------------------------------------- beat 16: nobody leaves alone (the twin of 15)
 shot("49", sets="town-dawn",
@@ -521,7 +521,7 @@ shot("51", sets="town-dawn",
           "elevation": -2, "elevationTo": -8, "fov": 46, "fovTo": 38, "blend": 0.4},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180, "look": "kid"}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@alone", "len": 24}]},
-     see=[{"id": "mayor"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
+     see=[{"id": "mayor"}])
 
 shot("52", sets="town-dawn",
      cam={"shot": "closeup", "subject": "kid", "move": "push", "azimuth": 12, "azimuthTo": 2,

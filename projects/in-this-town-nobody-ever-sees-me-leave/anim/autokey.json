@@ -1331,7 +1331,11 @@
         ]
       },
       "compose": {
-        "see": [],
+        "see": [
+          {
+            "id": "kid"
+          }
+        ],
         "open": true
       }
     },
@@ -2445,13 +2449,13 @@
       "cam": {
         "shot": "two_shot",
         "subject": "two:kid,lum",
-        "move": "arc",
-        "azimuth": -28,
-        "azimuthTo": 6,
-        "elevation": 5,
-        "elevationTo": 3,
-        "fov": 44,
-        "fovTo": 38,
+        "move": "push",
+        "azimuth": 196,
+        "azimuthTo": 186,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 48,
+        "fovTo": 40,
         "blend": 0.5
       },
       "figs": {
@@ -2813,32 +2817,32 @@
       "cam": {
         "shot": "two_shot",
         "subject": "two:mayor,kid",
-        "move": "orbit",
-        "azimuth": -30,
-        "azimuthTo": 12,
-        "elevation": 4,
-        "elevationTo": 2,
-        "fov": 42,
-        "fovTo": 38,
+        "move": "push",
+        "azimuth": 96,
+        "azimuthTo": 104,
+        "elevation": 5,
+        "elevationTo": 3,
+        "fov": 46,
+        "fovTo": 40,
         "blend": 0.45
       },
       "figs": {
         "mayor": {
           "at": [
-            0.6,
+            0.2,
             0.0,
             3.4
           ],
-          "facing": 180,
+          "facing": 210,
           "look": "kid"
         },
         "kid": {
           "at": [
-            0.2,
+            2.0,
             0.0,
-            5.4
+            4.4
           ],
-          "facing": 180,
+          "facing": 150,
           "look": "mayor"
         }
       },
@@ -2926,16 +2930,10 @@
       "compose": {
         "see": [
           {
-            "name": "lantern",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              3.0,
-              3.5,
-              -4.0
-            ]
+            "id": "mayor"
+          },
+          {
+            "id": "kid"
           }
         ],
         "open": true
@@ -3159,18 +3157,6 @@
         "see": [
           {
             "id": "mayor"
-          },
-          {
-            "name": "lantern",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              3.0,
-              3.5,
-              -4.0
-            ]
           }
         ],
         "open": true
