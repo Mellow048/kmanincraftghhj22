@@ -81,7 +81,7 @@
       "set": "town-gate",
       "cam": {
         "shot": "wide",
-        "subject": "detail:gate",
+        "subject": "",
         "move": "crane",
         "azimuth": -26,
         "azimuthTo": -6,
@@ -484,13 +484,13 @@
       "cam": {
         "shot": "over_shoulder",
         "subject": "leaver-a",
-        "move": "track",
-        "azimuth": 122,
-        "azimuthTo": 100,
-        "elevation": 5,
-        "elevationTo": 3,
-        "fov": 44,
-        "fovTo": 38,
+        "move": "hold",
+        "azimuth": 190,
+        "azimuthTo": 172,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 46,
+        "fovTo": 42,
         "blend": 0.55
       },
       "figs": {
@@ -553,7 +553,8 @@
       },
       "raw": {
         "tags": [
-          "exit:kid@0-8"
+          "exit:kid@0-8",
+          "block_ecu"
         ]
       }
     },
@@ -626,7 +627,7 @@
       "set": "town-gate",
       "cam": {
         "shot": "macro_wide",
-        "subject": "detail:bell",
+        "subject": "",
         "move": "rise",
         "azimuth": -30,
         "azimuthTo": -12,
@@ -865,14 +866,14 @@
       "set": "town-gate",
       "cam": {
         "shot": "closeup",
-        "subject": "detail:bench",
+        "subject": "",
         "move": "tilt",
-        "azimuth": 20,
-        "azimuthTo": 4,
-        "elevation": -2,
-        "elevationTo": 4,
-        "fov": 40,
-        "fovTo": 36,
+        "azimuth": -58,
+        "azimuthTo": -44,
+        "elevation": 6,
+        "elevationTo": 2,
+        "fov": 42,
+        "fovTo": 37,
         "blend": 0.45
       },
       "figs": {
@@ -1290,7 +1291,7 @@
       "set": "night-yard",
       "cam": {
         "shot": "wide",
-        "subject": "detail:road",
+        "subject": "",
         "move": "pan",
         "azimuth": -8,
         "azimuthTo": 22,
@@ -1341,7 +1342,7 @@
       "set": "night-yard",
       "cam": {
         "shot": "closeup",
-        "subject": "detail:lantern",
+        "subject": "",
         "move": "push",
         "azimuth": 30,
         "azimuthTo": 12,
@@ -1688,7 +1689,7 @@
       "set": "night-yard",
       "cam": {
         "shot": "wide",
-        "subject": "detail:road",
+        "subject": "",
         "move": "hold",
         "azimuth": 0,
         "azimuthTo": -10,
@@ -1791,7 +1792,7 @@
       "set": "night-road",
       "cam": {
         "shot": "macro_wide",
-        "subject": "detail:gate",
+        "subject": "",
         "move": "pull_back",
         "azimuth": 10,
         "azimuthTo": -30,
@@ -1962,7 +1963,7 @@
       "set": "night-road",
       "cam": {
         "shot": "closeup",
-        "subject": "detail:torch",
+        "subject": "",
         "move": "push",
         "azimuth": -40,
         "azimuthTo": -18,
@@ -2021,7 +2022,7 @@
       "set": "night-road",
       "cam": {
         "shot": "macro_wide",
-        "subject": "detail:torch",
+        "subject": "",
         "move": "crane",
         "azimuth": 20,
         "azimuthTo": -12,
@@ -2446,13 +2447,13 @@
       "cam": {
         "shot": "wide",
         "subject": "kid",
-        "move": "whip",
-        "azimuth": 62,
-        "azimuthTo": -40,
-        "elevation": 4,
-        "elevationTo": 3,
+        "move": "pan",
+        "azimuth": 46,
+        "azimuthTo": 18,
+        "elevation": 5,
+        "elevationTo": 4,
         "fov": 50,
-        "fovTo": 42,
+        "fovTo": 44,
         "blend": 0.2
       },
       "figs": {
@@ -2632,7 +2633,7 @@
       "set": "night-road",
       "cam": {
         "shot": "closeup",
-        "subject": "detail:lanterns",
+        "subject": "",
         "move": "push",
         "azimuth": -20,
         "azimuthTo": -4,
@@ -2685,13 +2686,13 @@
       "cam": {
         "shot": "two_shot",
         "subject": "two:lum,kid",
-        "move": "orbit",
-        "azimuth": 140,
-        "azimuthTo": 108,
-        "elevation": 6,
-        "elevationTo": 4,
-        "fov": 44,
-        "fovTo": 40,
+        "move": "push",
+        "azimuth": 24,
+        "azimuthTo": 16,
+        "elevation": 7,
+        "elevationTo": 5,
+        "fov": 46,
+        "fovTo": 41,
         "blend": 0.5
       },
       "figs": {
@@ -2852,7 +2853,7 @@
       "set": "town-dawn",
       "cam": {
         "shot": "macro_spectacle",
-        "subject": "detail:gate",
+        "subject": "",
         "move": "crane",
         "azimuth": -34,
         "azimuthTo": -6,
@@ -3025,7 +3026,7 @@
       "set": "town-dawn",
       "cam": {
         "shot": "closeup",
-        "subject": "detail:handover",
+        "subject": "",
         "move": "push",
         "azimuth": 22,
         "azimuthTo": 6,
@@ -3197,7 +3198,7 @@
       "set": "town-dawn",
       "cam": {
         "shot": "macro_wide",
-        "subject": "detail:gate",
+        "subject": "",
         "move": "rise",
         "azimuth": 18,
         "azimuthTo": -10,
@@ -3386,7 +3387,7 @@
       "set": "town-dawn",
       "cam": {
         "shot": "macro_spectacle",
-        "subject": "detail:gate",
+        "subject": "",
         "move": "reveal",
         "azimuth": -24,
         "azimuthTo": 14,

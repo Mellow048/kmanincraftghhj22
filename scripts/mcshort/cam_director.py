@@ -264,7 +264,8 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
     mv = spec.get("move") or ("orbit" if "shot" in spec else "push")
     base = MOVES.get(mv, MOVES["push"])
     s = {**base, **spec, "move": mv if mv in MOVES else "push"}
-    s.setdefault("subject", default_subj)
+    if not s.get("subject"):        # "" means "no subject declared": fall back, do not aim at the empty string
+        s["subject"] = default_subj
     if camera_style == "explainer":
         # Distinct Explainer channel feel: crisp lateral front/3-4 slides, clean diagram headroom, flat low arc
         if "ease" not in spec:
@@ -399,19 +400,36 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
 
     pos = cand_pos(az, el)
     if cells and (_blocked_pt(pos, cells) or _los_blocked(pos, S["top"], cells) or _los_blocked(pos, chest, cells)):
-        found = False
-        for scale_d in (1.0, 0.82):
-            for da in (0.0, 28.0, -28.0, 60.0, -60.0, 96.0, -96.0, 140.0, -140.0, 180.0):
-                for de in (0.0, 10.0, 20.0):
-                    cp = cand_pos(az + da, min(34.0, el + de), scale_d)
-                    if cp[1] >= 0.35 and not _blocked_pt(cp, cells) and not _los_blocked(cp, S["top"], cells) and not _los_blocked(cp, chest, cells):
-                        pos = cp
-                        found = True
-                        break
-                if found:
-                    break
-            if found:
+        # A wall between the lens and the chest is normal over-shoulder framing, not a reason to move the camera:
+        # fighting it threw the camera 10-12 blocks sideways between two frames in in-this-town (2026-12-05, shots
+        # 41/43: the gate saw the lens inside a building and outside the set). Only the lens being IN a block, or the
+        # head being hidden, moves it - and then to the NEAREST clear candidate, not the first one in scan order.
+        def clash(cp):
+            if cp[1] < 0.35 or _blocked_pt(cp, cells):
+                return 2.0 * 1e3
+            return 1e3 if _los_blocked(cp, S["top"], cells) else 0.0
+
+        # STICKY: a shot keeps the offset it found, frame after frame. Re-running the search per frame picked a
+        # different rescue as the subject moved, and the camera hopped 1-3 blocks between neighbouring keys - the
+        # gate's WALL / CAM_SOLID "inside a block" reading, because the jump clipped a corner.
+        key = id(s)
+        order = []
+        if key in _CAND:
+            order.append(_CAND[key])
+        order += [(sc, da, de) for sc in (1.0, 1.2, 0.82)
+                  for da in (0.0, 15.0, -15.0, 30.0, -30.0, 50.0, -50.0, 75.0, -75.0, 110.0, -110.0, 150.0, -150.0, 180.0)
+                  for de in (0.0, 8.0, 16.0, 26.0)]
+        best = None
+        for scale_d, da, de in order:
+            cp = cand_pos(az + da, min(34.0, el + de), scale_d)
+            cost = clash(cp) + abs(da) + 0.6 * de + 40.0 * abs(scale_d - 1.0)
+            if best is None or cost < best[0]:
+                best = (cost, cp, (scale_d, da, de))
+            if cost < 1e3:
                 break
+        if best and best[0] < 1e3:
+            pos = best[1]
+            _CAND[key] = best[2]
     pos = _clear_solid(pos, S["top"], cells)
     return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]))
 
@@ -440,8 +458,12 @@ def is_director_cam(c: dict) -> bool:
 BLEND_START_F = 3.0
 
 
+_CAND: dict[int, tuple] = {}   # id(part spec) -> the (scale, dazimuth, delevation) rescue that cleared it
+
+
 def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool, camera_style: str = "in-this-town"):
     """Build dense continuous CamKey list for one shot in Sketch_Engine style, returning (cam_keys, end_pose, whips)."""
+    _CAND.clear()
     c = dict(s_spec.get("cam") or {})
     if s_spec.get("reveal") and "reveal" not in c:
         c["reveal"] = s_spec["reveal"]

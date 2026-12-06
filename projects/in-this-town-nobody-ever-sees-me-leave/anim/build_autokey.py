@@ -78,7 +78,7 @@ def shot(sid, *, sets, cam, figs, acts=None, see=None, raw=None):
 # ---------------------------------------------------------------- beat 1: the gate at sunset, nobody comes back
 shot("01", sets="town-gate",
      # the fact first: a queue of leavers walking OUT through the gate, seen from inside the town, low, wide
-     cam={"shot": "wide", "subject": "detail:gate", "move": "crane", "azimuth": -26, "azimuthTo": -6,
+     cam={"shot": "wide", "subject": "", "move": "crane", "azimuth": -26, "azimuthTo": -6,
           "elevation": 13, "elevationTo": 5, "fov": 54, "fovTo": 44, "blend": 0.5},
      figs={"kid": {"at": [-0.9, 0.0, 8.0], "facing": 180, "look": "cam"},
            "leaver-a": {"walk": {"via": [[1.2, 0.0, 4.0], [0.6, 0.0, -6.0]], "start": "@town", "speed": 0.20},
@@ -129,14 +129,14 @@ shot("06", sets="town-gate",
                    {"kind": "expr", "f": "@gate", "expr": "worried"}]})
 
 shot("07", sets="town-gate",
-     cam={"shot": "over_shoulder", "subject": "leaver-a", "move": "track", "azimuth": 122, "azimuthTo": 100,
-          "elevation": 5, "elevationTo": 3, "fov": 44, "fovTo": 38, "blend": 0.55},
+     cam={"shot": "over_shoulder", "subject": "leaver-a", "move": "hold", "azimuth": 190, "azimuthTo": 172,
+          "elevation": 7, "elevationTo": 5, "fov": 46, "fovTo": 42, "blend": 0.55},
      figs={"kid": {"at": [0.9, 0.0, 2.0], "facing": 180},
            "leaver-a": {"walk": {"via": [[-0.6, 0.0, -1.0], [-0.4, 0.0, -9.0]], "start": 0, "speed": 0.16},
                         "facing": 0}},
      acts={"leaver-a": [{"kind": "lift", "f": "@lantern", "len": 26}]},
      see=[{"id": "leaver-a"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}],
-     raw={"tags": ["exit:kid@0-8"]})
+     raw={"tags": ["exit:kid@0-8", "block_ecu"]})
 
 shot("08", sets="town-gate",
      cam={"shot": "closeup", "subject": "leaver-c", "move": "push", "azimuth": -14, "azimuthTo": -2,
@@ -148,7 +148,7 @@ shot("08", sets="town-gate",
 
 # ---------------------------------------------------------------- beat 3: the tour is only things
 shot("09", sets="town-gate",
-     cam={"shot": "macro_wide", "subject": "detail:bell", "move": "rise", "azimuth": -30, "azimuthTo": -12,
+     cam={"shot": "macro_wide", "subject": "", "move": "rise", "azimuth": -30, "azimuthTo": -12,
           "elevation": 16, "elevationTo": 8, "fov": 56, "fovTo": 46, "blend": 0.6},
      figs={"kid": {"at": [0.0, 0.0, 9.0], "facing": 180, "look": "cam"},
            "smith": {"at": [8.4, 0.0, 4.2], "facing": 180},
@@ -176,8 +176,8 @@ shot("11", sets="town-gate",
      see=[{"id": "baker"}, {"name": "bench", "at": [6.5, 0.6, 2.4], "f": [0, "end"]}])
 
 shot("12", sets="town-gate",
-     cam={"shot": "closeup", "subject": "detail:bench", "move": "tilt", "azimuth": 20, "azimuthTo": 4,
-          "elevation": -2, "elevationTo": 4, "fov": 40, "fovTo": 36, "blend": 0.45},
+     cam={"shot": "closeup", "subject": "", "move": "tilt", "azimuth": -58, "azimuthTo": -44,
+          "elevation": 6, "elevationTo": 2, "fov": 42, "fovTo": 37, "blend": 0.45},
      figs={"kid": {"at": [4.2, 0.0, 3.6], "facing": -70, "look": "cam"}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "sit", "f": "@bench", "len": 30}]},
      see=[{"id": "kid"}, {"name": "bench", "at": [6.5, 0.6, 2.4], "f": [0, "end"]}])
@@ -230,14 +230,14 @@ shot("18", sets="night-yard",
      see=[{"id": "kid"}], raw={"tags": ["noiseroad:boots@0-end"]})
 
 shot("19", sets="night-yard",
-     cam={"shot": "wide", "subject": "detail:road", "move": "pan", "azimuth": -8, "azimuthTo": 22,
+     cam={"shot": "wide", "subject": "", "move": "pan", "azimuth": -8, "azimuthTo": 22,
           "elevation": 6, "elevationTo": 4, "fov": 50, "fovTo": 44, "blend": 0.5},
      figs={"kid": {"at": [0.4, 0.0, 2.2], "facing": 180}},
      acts={"kid": [{"kind": "lookUp", "f": "@empty", "len": 24}]},
      see=[{"name": "road", "at": [0, 0.2, 12], "f": [0, "end"]}])
 
 shot("20", sets="night-yard",
-     cam={"shot": "closeup", "subject": "detail:lantern", "move": "push", "azimuth": 30, "azimuthTo": 12,
+     cam={"shot": "closeup", "subject": "", "move": "push", "azimuth": 30, "azimuthTo": 12,
           "elevation": -4, "elevationTo": 2, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"kid": {"at": [-1.6, 0.0, 3.4], "facing": 150, "look": "dirt"}},
      acts={"kid": [{"kind": "reach", "f": "@lantern", "len": 28}]},
@@ -282,7 +282,7 @@ shot("25", sets="night-yard",
      see=[{"id": "kid"}, {"name": "bag", "at": [0.4, 1.0, 6.0], "f": [0, "end"]}])
 
 shot("26", sets="night-yard",
-     cam={"shot": "wide", "subject": "detail:road", "move": "hold", "azimuth": 0, "azimuthTo": -10,
+     cam={"shot": "wide", "subject": "", "move": "hold", "azimuth": 0, "azimuthTo": -10,
           "elevation": 8, "elevationTo": 6, "fov": 50, "fovTo": 46, "blend": 0.4},
      figs={"kid": {"walk": {"via": [[0.0, 0.0, 6.0], [0.0, 0.0, 12.0]], "start": 0, "speed": 0.16},
                    "facing": 0}},
@@ -297,7 +297,7 @@ shot("27", sets="night-road",
      acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lookUp", "f": "@next", "len": 22}]})
 
 shot("28", sets="night-road",
-     cam={"shot": "macro_wide", "subject": "detail:gate", "move": "pull_back", "azimuth": 10, "azimuthTo": -30,
+     cam={"shot": "macro_wide", "subject": "", "move": "pull_back", "azimuth": 10, "azimuthTo": -30,
           "elevation": 6, "elevationTo": 14, "fov": 52, "fovTo": 60, "blend": 0.65},
      figs={"kid": {"at": [0.0, 0.0, 22.0], "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "turn", "f": "@easy", "len": 20}],
@@ -319,14 +319,14 @@ shot("30", sets="night-road",
      see=[{"id": "kid"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("31", sets="night-road",
-     cam={"shot": "closeup", "subject": "detail:torch", "move": "push", "azimuth": -40, "azimuthTo": -18,
+     cam={"shot": "closeup", "subject": "", "move": "push", "azimuth": -40, "azimuthTo": -18,
           "elevation": 2, "elevationTo": 0, "fov": 38, "fovTo": 30, "blend": 0.3},
      figs={"kid": {"at": [-1.4, 0.0, 33.0], "facing": 180}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 24}, {"kind": "place", "f": "@behind", "len": 26}]},
      see=[{"name": "torch", "at": [-3.0, 0.6, 32.0], "f": [0, "end"]}, {"id": "kid"}])
 
 shot("32", sets="night-road",
-     cam={"shot": "macro_wide", "subject": "detail:torch", "move": "crane", "azimuth": 20, "azimuthTo": -12,
+     cam={"shot": "macro_wide", "subject": "", "move": "crane", "azimuth": 20, "azimuthTo": -12,
           "elevation": 18, "elevationTo": 8, "fov": 56, "fovTo": 48, "blend": 0.6},
      figs={"kid": {"at": [0.0, 0.0, 36.0], "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 22}, {"kind": "turn", "f": "@lantern", "len": 24}]},
@@ -383,8 +383,8 @@ shot("38", sets="night-road",
 
 # ---------------------------------------------------------------- beat 13: the turn — he is a player too, and he has two lanterns
 shot("39", sets="night-road",
-     cam={"shot": "wide", "subject": "kid", "move": "whip", "azimuth": 62, "azimuthTo": -40,
-          "elevation": 4, "elevationTo": 3, "fov": 50, "fovTo": 42, "blend": 0.2},
+     cam={"shot": "wide", "subject": "kid", "move": "pan", "azimuth": 46, "azimuthTo": 18,
+          "elevation": 5, "elevationTo": 4, "fov": 50, "fovTo": 44, "blend": 0.2},
      figs={"kid": {"at": [0.0, 0.0, 50.0], "facing": 180, "look": "lum"},
            "lum": {"at": [-1.8, 0.0, 46.0], "facing": 0, "look": "kid"}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 18}, {"kind": "present", "f": "@left", "len": 26}]},
@@ -406,7 +406,7 @@ shot("41", sets="night-road",
            "kid": [{"kind": "talk", "f": "@lantern", "len": 20}]})
 
 shot("42", sets="night-road",
-     cam={"shot": "closeup", "subject": "detail:lanterns", "move": "push", "azimuth": -20, "azimuthTo": -4,
+     cam={"shot": "closeup", "subject": "", "move": "push", "azimuth": -20, "azimuthTo": -4,
           "elevation": 0, "elevationTo": -4, "fov": 36, "fovTo": 30, "blend": 0.28},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"}},
      acts={"lum": [{"kind": "present", "f": 0, "len": 30}]},
@@ -414,8 +414,8 @@ shot("42", sets="night-road",
 
 # ---------------------------------------------------------------- beat 14: the reason, and the mayor's hand in it
 shot("43", sets="night-road",
-     cam={"shot": "two_shot", "subject": "two:lum,kid", "move": "orbit", "azimuth": 140, "azimuthTo": 108,
-          "elevation": 6, "elevationTo": 4, "fov": 44, "fovTo": 40, "blend": 0.5},
+     cam={"shot": "two_shot", "subject": "two:lum,kid", "move": "push", "azimuth": 24, "azimuthTo": 16,
+          "elevation": 7, "elevationTo": 5, "fov": 46, "fovTo": 41, "blend": 0.5},
      figs={"lum": {"at": [-1.8, 0.0, 46.0], "facing": 180, "look": "kid"},
            "kid": {"at": [-0.2, 0.0, 47.6], "facing": 180, "look": "lum"}},
      acts={"lum": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "point", "f": "@two", "len": 20, "target": "road"}],
@@ -436,7 +436,7 @@ shot("45", sets="night-road",
 
 # ---------------------------------------------------------------- beat 15: sunrise, the mayor first in line
 shot("46", sets="town-dawn",
-     cam={"shot": "macro_spectacle", "subject": "detail:gate", "move": "crane", "azimuth": -34, "azimuthTo": -6,
+     cam={"shot": "macro_spectacle", "subject": "", "move": "crane", "azimuth": -34, "azimuthTo": -6,
           "elevation": 24, "elevationTo": 10, "fov": 56, "fovTo": 46, "blend": 0.6},
      figs={"kid": {"at": [0.2, 0.0, 9.0], "facing": 180},
            "mayor": {"at": [0.6, 0.0, 3.4], "facing": 180},
@@ -458,7 +458,7 @@ shot("47", sets="town-dawn",
      see=[{"id": "mayor"}, {"id": "kid"}])
 
 shot("48", sets="town-dawn",
-     cam={"shot": "closeup", "subject": "detail:handover", "move": "push", "azimuth": 22, "azimuthTo": 6,
+     cam={"shot": "closeup", "subject": "", "move": "push", "azimuth": 22, "azimuthTo": 6,
           "elevation": 0, "elevationTo": -4, "fov": 36, "fovTo": 28, "blend": 0.3},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180},
            "kid": {"at": [0.2, 0.0, 4.6], "facing": 180}},
@@ -480,7 +480,7 @@ shot("49", sets="town-dawn",
      see=[{"id": "kid"}, {"id": "mayor"}, {"name": "gate", "spot": "gate", "f": [0, "end"]}])
 
 shot("50", sets="town-dawn",
-     cam={"shot": "macro_wide", "subject": "detail:gate", "move": "rise", "azimuth": 18, "azimuthTo": -10,
+     cam={"shot": "macro_wide", "subject": "", "move": "rise", "azimuth": 18, "azimuthTo": -10,
           "elevation": 12, "elevationTo": 20, "fov": 54, "fovTo": 48, "blend": 0.55},
      figs={"kid": {"at": [0.8, 0.0, 1.4], "facing": 0},
            "mayor": {"at": [1.0, 0.0, -0.6], "facing": 0},
@@ -504,7 +504,7 @@ shot("52", sets="town-dawn",
      acts={"kid": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "expr", "f": "@light", "expr": "sad"}]})
 
 shot("53", sets="town-dawn",
-     cam={"shot": "macro_spectacle", "subject": "detail:gate", "move": "reveal", "azimuth": -24, "azimuthTo": 14,
+     cam={"shot": "macro_spectacle", "subject": "", "move": "reveal", "azimuth": -24, "azimuthTo": 14,
           "elevation": 8, "elevationTo": 18, "fov": 50, "fovTo": 56, "blend": 0.6},
      figs={"kid": {"walk": {"via": [[0.0, 0.0, 4.0], [0.0, 0.0, -10.0]], "start": 0, "speed": 0.15},
                    "facing": 0},
@@ -619,6 +619,52 @@ def _grade(_=None):
     return out
 
 
+def _camera_grade(_=None):
+    """Does the lens pass through the set? (the gate's CAM_SOLID failures)
+
+    The gate samples every 3rd frame and interpolates between the camera keys, so a key-frame-only check misses a
+    lens that clips a wall mid-move. This reads the worlds CI staged into public/mc-preview (the failing-render
+    reporter commits them, because mc-stage needs the Minecraft manifest this sandbox does not have) and applies
+    the same sampling. Prints every fault; returns {sid: (frame, detail)}.
+    """
+    import sys
+    sys.path.insert(0, str(HERE.parents[2] / "scripts"))
+    from mcshort import autokey, core, waves  # noqa: PLC0415
+    from mccheck.check.world import PART, SOLID, grid  # noqa: PLC0415
+
+    waves.cast_set = lambda src, out_id, mobs=(), props=(), cameras=None: src
+    core.init(HERE.parent.name)
+    autokey.load()
+
+    stage = HERE.parents[2] / "public/mc-preview" / HERE.parent.name
+    worlds = {p.parent.name: p for p in stage.glob("*/world.json")}
+    if not worlds:
+        print("camera grade skipped: no staged worlds (dispatch render.yml with gate_only=true)")
+        return {}
+    bad = {}
+    for sid, s in SHOTS.items():
+        w = worlds.get(f"a{sid}") or worlds.get(s.get("set") or "town-gate")
+        if w is None:
+            continue
+        g = grid(w)
+        _env, d, _figs = autokey.auto(sid, prefix="camgrade")
+        n = _shot_len(sid)
+        # probe exactly the way the gate does: the lens point plus six 0.15 m offsets (a face within 0.16 m reads as
+        # "camera inside / near-clip" even when the cell under the lens is air)
+        offs = [[0.0, 0.0, 0.0]] + [[dx, dy, dz] for dx in (-0.15, 0.15) for dy in (-0.15, 0.0, 0.15) for dz in (-0.15, 0.15)]
+        for f in range(n):          # every frame: the gate interpolates between keys too
+            a, b, k = core.seg(d["cam"], f)
+            pos = [a["pos"][i] + (b["pos"][i] - a["pos"][i]) * k for i in range(3)]
+            cells = [tuple(int(math.floor(v)) for v in (pos[0] + o[0], pos[1] + o[1], pos[2] + o[2])) for o in offs]
+            if any(int(c) in (SOLID, PART) for c in g.lookup(cells)[0]):
+                bad[sid] = (f, f"lens in/near a solid at {[round(v, 2) for v in pos]} ({w.parent.name})")
+                break
+    for sid in sorted(bad):
+        print(f"  CAM_SOLID {sid} f{bad[sid][0]}: {bad[sid][1]}")
+    print(f"camera grade: {len(bad)} shot(s) with the lens inside the set")
+    return bad
+
+
 def main() -> None:
     import sys
     sys.path.insert(0, str(HERE.parents[2] / "scripts"))
@@ -628,14 +674,17 @@ def main() -> None:
     if bad:
         raise SystemExit(f"camera presets cam_director does not know: {bad}")
     _resolve_targets(PROJECT["shots"])
-    behind = _grade(None)
-    print(f"subject check: {len(behind)} shot(s) with the camera pointing away from its own lead: {sorted(behind)}")
     bad = [(sid, who, act["kind"], act["target"]) for sid, s in PROJECT["shots"].items()
            for who, lst in (s.get("acts") or {}).items() for act in lst
            if act.get("target") is not None and not (isinstance(act["target"], list) and len(act["target"]) == 3)]
     if bad:
         raise SystemExit(f"act targets that are not points: {bad}")
+    # write FIRST, then grade: the grades run through mcshort.autokey, which reads anim/autokey.json, so grading
+    # before the write checks the previous build and reports faults that were just fixed (and misses new ones).
     (HERE / "autokey.json").write_text(json.dumps(PROJECT, indent=2) + "\n", encoding="utf-8")
+    _camera_grade(None)
+    behind = _grade(None)
+    print(f"subject check: {len(behind)} shot(s) with the camera pointing away from its own lead: {sorted(behind)}")
     sets = sorted({s["set"] for s in SHOTS.values()})
     print(f"wrote anim/autokey.json ({len(SHOTS)} shots, cast {len(CAST)}, sets {', '.join(sets)})")
 

@@ -358,6 +358,13 @@ def _move(sid, c, pos, look, fov, keys, heights):
 
 
 def _solid(env):
+    """{(x,y,z)} of the set's solid cubes - what the camera solver steers around.
+
+    `world_cells` needs public/mc-preview/<slug>/<env>/world.json, which only exists after mc-stage. CI commits the
+    staged worlds on a failing run (render.yml "Keep the staged worlds"), so in the dev sandbox they are there too;
+    when they are not, the set reads as empty air and the solver aims cameras through walls (25 CAM_SOLID / WALL
+    failures in in-this-town, 2026-12-05).
+    """
     try:
         from mcshort.waves import world_cells
         return world_cells(env)
