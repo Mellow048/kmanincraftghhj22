@@ -114,12 +114,13 @@ shot("01", sets="town-gate",
 shot("02", sets="town-gate",
      # the lantern in every hand: the plant the twist pays off. Straight down the road at waist height.
      cam={"shot": "macro_wide", "subject": "leaver-a", "move": "track", "azimuth": 34, "azimuthTo": 18,
-          "elevation": 3, "elevationTo": 2, "fov": 46, "fovTo": 42, "blend": 0.6},
+          "elevation": 5, "elevationTo": 3, "fov": 50, "fovTo": 44, "blend": 0.6},
      figs={"leaver-a": {"at": [0.4, 0.0, -4.0], "facing": 0},
-           "leaver-b": {"at": [-1.0, 0.0, -7.0], "facing": 0},
-           "leaver-c": {"at": [1.1, 0.0, -10.0], "facing": 0}},
+           "leaver-b": {"at": [1.4, 0.0, -5.2], "facing": 0},
+           "leaver-c": {"at": [2.4, 0.0, -6.4], "facing": 0}},
      acts={"leaver-a": [{"kind": "lift", "f": "@one", "len": 30}],
-           "leaver-b": [{"kind": "wave", "f": "@back", "len": 20}]})
+           "leaver-b": [{"kind": "wave", "f": "@back", "len": 20}],
+           "leaver-c": [{"kind": "lift", "f": "@back", "len": 24}]})
 
 shot("03", sets="town-gate",
      cam={"shot": "closeup", "subject": "kid", "move": "push", "azimuth": -20, "azimuthTo": -10,
@@ -225,7 +226,8 @@ shot("15", sets="town-gate",
           "elevation": 5, "elevationTo": 3, "fov": 44, "fovTo": 40, "blend": 0.5},
      figs={"baker": {"at": [-6.4, 0.0, 4.4], "facing": 90, "look": "kid"},
            "kid": {"at": [-4.2, 0.0, 6.2], "facing": -90, "look": "baker"}},
-     acts={"baker": [{"kind": "talk", "f": 0, "len": 34}, {"kind": "point", "f": "@long", "len": 20, "target": "road"}],
+     acts={"baker": [{"kind": "talk", "f": 0, "len": 34}, {"kind": "turn", "f": "@long", "len": 6},
+                     {"kind": "point", "f": "@long", "len": 20, "target": "road"}],
            "kid": [{"kind": "nod", "f": "@long", "len": 14}]})
 
 shot("16", sets="town-gate",

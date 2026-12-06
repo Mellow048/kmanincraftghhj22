@@ -176,10 +176,10 @@
         "move": "track",
         "azimuth": 34,
         "azimuthTo": 18,
-        "elevation": 3,
-        "elevationTo": 2,
-        "fov": 46,
-        "fovTo": 42,
+        "elevation": 5,
+        "elevationTo": 3,
+        "fov": 50,
+        "fovTo": 44,
         "blend": 0.6
       },
       "figs": {
@@ -193,17 +193,17 @@
         },
         "leaver-b": {
           "at": [
-            -1.0,
+            1.4,
             0.0,
-            -7.0
+            -5.2
           ],
           "facing": 0
         },
         "leaver-c": {
           "at": [
-            1.1,
+            2.4,
             0.0,
-            -10.0
+            -6.4
           ],
           "facing": 0
         }
@@ -221,6 +221,13 @@
             "kind": "wave",
             "f": "@back",
             "len": 20
+          }
+        ],
+        "leaver-c": [
+          {
+            "kind": "lift",
+            "f": "@back",
+            "len": 24
           }
         ]
       },
@@ -1016,6 +1023,11 @@
             "kind": "talk",
             "f": 0,
             "len": 34
+          },
+          {
+            "kind": "turn",
+            "f": "@long",
+            "len": 6
           },
           {
             "kind": "point",
