@@ -63,16 +63,10 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "02", set_name="wall-day", subject=HERO, shot="three_quarter",
         azimuth=14, azimuth_to=20, fov=54,
-        figs={HERO: {"at": [0.4, 0.0, 5.4], "facing": 172, "look": "cam"},
-              NPC1: {"at": [-4.2, 0.0, 2.4], "facing": 155, "look": HERO},
-              NPC2: {"at": [4.0, 0.0, 2.0], "facing": -150, "look": HERO}},
-        acts={HERO: [{"kind": "expr", "f": 6, "expr": "neutral"}],
-              NPC1: [{"kind": "expr", "f": 10, "expr": "neutral"}],
-              NPC2: [{"kind": "expr", "f": 10, "expr": "neutral"}]},
+        figs={HERO: {"at": [0.4, 0.0, 5.4], "facing": 172, "look": "cam"}},
+        acts={HERO: [{"kind": "expr", "f": 6, "expr": "neutral"}]},
         raw={"soulFlames": [
             {"actor": HERO, "color": "#ffd86b", "offset": [0, 0.95, 0.3]},
-            {"actor": NPC1, "color": "#9aa3ad", "offset": [0, 0.95, 0.3], "glow": [[0, 0.35]]},
-            {"actor": NPC2, "color": "#9aa3ad", "offset": [0, 0.95, 0.3], "glow": [[0, 0.35]]},
         ],
             "tags": ["exit:npc1@end-9-end", "exit:npc2@end-9-end"]},
     )
@@ -94,20 +88,23 @@ def build_autokey(proj_dir: Path) -> None:
     )
     # 05 Every kid in town wears a bell for somebody they lost.
     sb.add_shot(
-        "05", set_name="wall-day", subject="two:npc1,npc2", shot="wide",
-        azimuth=-6, azimuth_to=6, fov=56,
-        figs={NPC1: {"at": [-4.6, 0.0, 3.0], "facing": -160, "look": "cam"},
-              NPC2: {"at": [4.3, 0.0, 2.6], "facing": -140, "look": "cam"},
-              NPC3: {"at": [0.8, 0.0, 1.0], "facing": -20, "look": [0, 4, -4]},
-              HERO: {"at": [0.0, 0.0, 5.6], "facing": 182, "look": [0, 4, -4]}},
+        "05", set_name="wall-day", subject={"at": [0.1, 0.0, 3.1], "facing": 0, "h": 2.2, "min_d": 4.4}, shot="wide",
+        azimuth=-6, azimuth_to=6, fov=58,
+        figs={HERO: {"at": [0.2, 0.0, 1.6], "facing": 2, "look": "cam"},
+              NPC1: {"at": [-4.4, 0.0, 3.4], "facing": -8, "look": "cam"},
+              NPC2: {"at": [4.2, 0.0, 3.2], "facing": 8, "look": "cam"},
+              NPC3: {"at": [-1.8, 0.0, 3.9], "facing": -6, "look": "cam"},
+              NPC4: {"at": [2.0, 0.0, 4.3], "facing": 6, "look": "cam"}},
         acts={NPC1: [{"kind": "expr", "f": 8, "expr": "neutral"}],
               NPC2: [{"kind": "expr", "f": 8, "expr": "neutral"}],
               NPC3: [{"kind": "armsCrossed", "f": 12, "len": 40}],
+              NPC4: [{"kind": "expr", "f": 10, "expr": "neutral"}],
               HERO: [{"kind": "expr", "f": 6, "expr": "sad"}]},
         raw={"soulFlames": [
             {"actor": NPC1, "color": "#9aa3ad", "offset": [0, 0.95, 0.3], "glow": [[0, 0.4]]},
             {"actor": NPC2, "color": "#9aa3ad", "offset": [0, 0.95, 0.3], "glow": [[0, 0.4]]},
             {"actor": NPC3, "color": "#9aa3ad", "offset": [0, 0.95, 0.3], "glow": [[0, 0.4]]},
+            {"actor": NPC4, "color": "#9aa3ad", "offset": [0, 0.95, 0.3], "glow": [[0, 0.4]]},
             {"actor": HERO, "color": "#ffd86b", "offset": [0, 0.95, 0.3]},
         ]},
     )
@@ -118,7 +115,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={HERO: {"at": [0.3, 0.0, 5.2], "facing": 170, "look": "cam"}},
         acts={HERO: [{"kind": "bell", "f": 10, "len": 24}, {"kind": "expr", "f": 6, "expr": "worried"}]},
         raw={"soulFlames": [{"actor": HERO, "color": "#ffd86b", "offset": [0, 0.95, 0.3], "glow": [[0, 0.8], [10, 1.0], [26, 0.85]]}],
-             "bursts": [{"f": 12, "at": [0.3, 1.0, 5.5], "colors": ["#fff3b0", "#ffd86b"], "n": 8}]},
+             "bursts": [{"f": 12, "at": [0.3, 2.35, 5.4], "colors": ["#fff3b0", "#ffd86b"], "n": 10}]},
         shake=[[10, 0.08], [16, 0.0]],
     )
     # 07 Because if nobody says your name out loud that day,
@@ -164,14 +161,14 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "12", set_name="school-day", subject=HERO, shot="three_quarter", cut=True, wipe_in=True,
         azimuth=18, azimuth_to=12,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 105, "look": [0.4, 0.9, -0.6]}},
+        figs={HERO: {"at": [-0.6, 0.0, 4.3], "facing": -90, "look": [0.3, 0.95, 4.0]}},
         acts={HERO: [{"kind": "sit", "f": 2, "len": 60}, {"kind": "crouch", "f": 14, "len": 16, "n": 1}, {"kind": "expr", "f": 6, "expr": "neutral"}]},
     )
     # 13 It still went, mmph, BONG, right through lunch.
     sb.add_shot(
         "13", set_name="school-day", subject=HERO, shot="reaction_closeup",
         azimuth=-8, azimuth_to=-2,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 80, "look": "cam"}},
+        figs={HERO: {"at": [-0.6, 0.0, 4.3], "facing": -90, "look": "cam"}},
         acts={HERO: [{"kind": "bell", "f": 8, "len": 12}, {"kind": "bell", "f": 30, "len": 18}, {"kind": "expr", "f": 6, "expr": "worried"}]},
         raw={"bursts": [{"f": 34, "at": [-1.0, 1.1, -0.6], "colors": ["#fff3b0", "#ffd86b"], "n": 10}]},
         shake=[[8, 0.05], [30, 0.1], [40, 0.0]],
@@ -179,9 +176,9 @@ def build_autokey(proj_dir: Path) -> None:
     # 14 Pip laughed so hard he fell off the bench.
     sb.add_shot(
         "14", set_name="school-day", subject=PIP, shot="three_quarter",
-        azimuth=22, azimuth_to=14,
-        figs={PIP: {"at": [2.6, 0.0, 1.9], "facing": -60, "look": HERO},
-              HERO: {"at": [-1.2, 0.0, -0.6], "facing": 95, "look": "cam"}},
+        azimuth=-8, azimuth_to=-12,
+        figs={PIP: {"at": [2.1, 0.0, 3.6], "facing": 75, "look": HERO},
+              HERO: {"at": [-0.6, 0.0, 4.3], "facing": -105, "look": "pip"}},
         acts={PIP: [{"kind": "sit", "f": 0, "len": 12}, {"kind": "fallBack", "f": 12, "len": 22}, {"kind": "expr", "f": 8, "expr": "excited"}],
               HERO: [{"kind": "expr", "f": 10, "expr": "worried"}]},
         shake=[[12, 0.07], [20, 0.0]],
@@ -189,17 +186,17 @@ def build_autokey(proj_dir: Path) -> None:
     # 15 He called me Bell Boy all year.
     sb.add_shot(
         "15", set_name="school-day", subject=PIP, shot="low_angle",
-        azimuth=6, azimuth_to=-2,
-        figs={PIP: {"at": [2.6, 0.0, 1.9], "facing": 123, "look": HERO},
-              HERO: {"at": [-1.2, 0.0, -0.6], "facing": 65, "look": "pip"}},
-        acts={PIP: [{"kind": "point", "f": 10, "target": [-1.2, 1.0, -0.6], "len": 34}, {"kind": "expr", "f": 8, "expr": "excited"}],
+        azimuth=-16, azimuth_to=-22,
+        figs={PIP: {"at": [2.1, 0.0, 3.6], "facing": 75, "look": HERO},
+              HERO: {"at": [-0.6, 0.0, 4.3], "facing": -105, "look": "pip"}},
+        acts={PIP: [{"kind": "point", "f": 10, "target": [-0.6, 1.1, 4.3], "len": 34}, {"kind": "expr", "f": 8, "expr": "excited"}],
               HERO: [{"kind": "expr", "f": 10, "expr": "sad"}]},
     )
     # 16 I covered my bell with both hands.
     sb.add_shot(
         "16", set_name="school-day", subject=HERO, shot="face_closeup",
         azimuth=-14, azimuth_to=-8,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 80, "look": "cam"}},
+        figs={HERO: {"at": [-0.6, 0.0, 4.3], "facing": -90, "look": "cam"}},
         acts={HERO: [{"kind": "armsCrossed", "f": 8, "len": 44}, {"kind": "expr", "f": 6, "expr": "worried"}]},
         raw={"soulFlames": [{"actor": HERO, "color": "#ffd86b", "offset": [0, 0.95, 0.3], "glow": [[0, 0.9], [20, 0.55]]}]},
     )
@@ -207,7 +204,7 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "17", set_name="school-day", subject=HERO, shot="face_closeup",
         azimuth=4, azimuth_to=10, fov=42,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 84, "look": "cam"}},
+        figs={HERO: {"at": [-0.6, 0.0, 4.3], "facing": -90, "look": "cam"}},
         acts={HERO: [{"kind": "armsCrossed", "f": 0, "len": 56}, {"kind": "expr", "f": 8, "expr": "worried"}]},
         raw={"soulFlames": [{"actor": HERO, "color": "#ffd86b", "offset": [0, 0.95, 0.3], "glow": [[0, 0.6], [12, 0.95], [24, 0.7], [36, 1.0]]}]},
     )
@@ -215,16 +212,16 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "18", set_name="school-day", subject=HERO, shot="reaction_closeup",
         azimuth=10, azimuth_to=4, fov=48,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": -22, "look": "cam"}},
-        acts={HERO: [{"kind": "reach", "f": 8, "target": [-1.1, 0.95, -0.35], "len": 30}, {"kind": "expr", "f": 6, "expr": "sad"}]},
+        figs={HERO: {"at": [-0.6, 0.0, 4.3], "facing": -90, "look": "cam"}},
+        acts={HERO: [{"kind": "reach", "f": 8, "target": [-0.05, 0.95, 4.15], "len": 30}, {"kind": "expr", "f": 6, "expr": "sad"}]},
         raw={"glints": [{"actor": HERO, "f": 16, "mode": "tink", "at": [0, 1.0, 0.3], "color": "#ff6b6b"}]},
     )
     # 19 She said, ring it loud, little brother.
     sb.add_shot(
         "19", set_name="school-day", subject=HERO, shot="three_quarter",
-        azimuth=-20, azimuth_to=-26,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 75, "look": "cam"},
-              WREN: {"at": [-4.4, 0.0, -3.2], "facing": 30, "look": HERO}},
+        azimuth=26, azimuth_to=20,
+        figs={HERO: {"at": [-0.6, 0.0, 4.3], "facing": -90, "look": "cam"},
+              WREN: {"at": [-2.2, 0.0, 3.3], "facing": -58, "look": HERO}},
         acts={HERO: [{"kind": "expr", "f": 6, "expr": "happy"}],
               WREN: [{"kind": "wave", "f": 10, "len": 34}, {"kind": "expr", "f": 8, "expr": "happy"}]},
         raw={"soulFlames": [{"actor": WREN, "color": "#ff9ecf", "offset": [0, 0.85, 0.28], "glow": [[0, 0.9]]}],
@@ -233,29 +230,29 @@ def build_autokey(proj_dir: Path) -> None:
     # 20 Last festival I ran away before my turn.
     sb.add_shot(
         "20", set_name="school-day", subject=HERO, shot="dutch",
-        azimuth=-26, azimuth_to=-18, roll=-9, roll_to=-12,
-        figs={HERO: {"walk": {"via": [[-1.2, 0.0, -0.6], [0.4, 0.0, 0.6], [2.6, 0.0, 2.2], [4.6, 0.0, 4.4]], "start": 0, "speed": 0.3}, "facing": 45, "look": "cam"}},
+        azimuth=28, azimuth_to=36, roll=-9, roll_to=-12,
+        figs={HERO: {"walk": {"via": [[-0.6, 0.0, 4.3], [-2.0, 0.0, 4.6]], "start": 0, "speed": 0.3}, "facing": -90, "look": "cam"}},
         acts={HERO: [{"kind": "shuffle", "f": 6, "len": 40}, {"kind": "expr", "f": 10, "expr": "sad"}]},
     )
     # 21 I thought she was angry at me.
     sb.add_shot(
         "21", set_name="school-day", subject=HERO, shot="reaction_closeup",
         azimuth=16, azimuth_to=10,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 80, "look": "cam"}},
+        figs={HERO: {"at": [-2.0, 0.0, 4.6], "facing": -85, "look": "cam"}},
         acts={HERO: [{"kind": "expr", "f": 4, "expr": "sad"}, {"kind": "headShake", "f": 12, "len": 26}]},
     )
     # 22 So I stopped saying her name.
     sb.add_shot(
         "22", set_name="school-day", subject=HERO, shot="three_quarter",
-        azimuth=-12, azimuth_to=-18,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 75, "look": "cam"}},
+        azimuth=24, azimuth_to=18,
+        figs={HERO: {"at": [-2.0, 0.0, 4.6], "facing": -85, "look": "cam"}},
         acts={HERO: [{"kind": "expr", "f": 4, "expr": "sad"}, {"kind": "headDrop", "f": 12, "len": 44}]},
     )
     # 23 That was the mistake.
     sb.add_shot(
         "23", set_name="school-day", subject=HERO, shot="face_closeup", wipe_out=True,
         azimuth=6, azimuth_to=0,
-        figs={HERO: {"at": [-1.2, 0.0, -0.6], "facing": 80, "look": "cam"}},
+        figs={HERO: {"at": [-2.0, 0.0, 4.6], "facing": -85, "look": "cam"}},
         acts={HERO: [{"kind": "expr", "f": 6, "expr": "worried"}, {"kind": "badge", "f": 14, "len": 40, "badge": "!"}]},
         shake=[[14, 0.08], [22, 0.0]],
     )
@@ -299,7 +296,7 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "28", set_name="square-sunset", subject=HERO, shot="wide",
         azimuth=-14, azimuth_to=-4, fov=58,
-        figs={HERO: {"at": [1.4, 0.0, 3.2], "facing": 180, "look": "pip"},
+        figs={HERO: {"at": [1.4, 0.0, 3.2], "facing": 2, "look": "pip"},
               PIP: {"at": [0.4, 0.0, -1.6], "facing": 8, "look": "cam"},
               NPC1: {"at": [-3.2, 0.0, 2.6], "facing": -25, "look": "cam"},
               NPC2: {"at": [-1.0, 0.0, 3.6], "facing": 10, "look": "cam"},
@@ -323,7 +320,7 @@ def build_autokey(proj_dir: Path) -> None:
         "29", set_name="square-sunset", subject=PIP, shot="over_shoulder",
         azimuth=24, azimuth_to=16,
         figs={PIP: {"at": [1.9, 0.0, 1.2], "facing": -125, "look": HERO},
-              HERO: {"at": [1.2, 0.0, 3.4], "facing": -65, "look": "pip"}},
+              HERO: {"at": [1.2, 0.0, 3.4], "facing": -110, "look": "pip"}},
         acts={PIP: [{"kind": "tap", "f": 8, "target": [1.2, 1.0, 3.4], "len": 10},
                     {"kind": "throw", "f": 22, "len": 16},
                     {"kind": "expr", "f": 6, "expr": "excited"}],
@@ -344,7 +341,7 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "31", set_name="square-sunset", subject=HERO, shot="wide",
         azimuth=-18, azimuth_to=-24, fov=58,
-        figs={HERO: {"at": [1.2, 0.0, 3.4], "facing": -168, "look": [0, 3.8, -3.0]},
+        figs={HERO: {"at": [1.2, 0.0, 3.4], "facing": 8, "look": "cam"},
               PIP: {"at": [0.8, 0.0, -0.6], "facing": -10, "look": HERO}},
         acts={HERO: [{"kind": "bell", "f": 4, "len": 10}, {"kind": "bell", "f": 18, "len": 10}, {"kind": "bell", "f": 32, "len": 10}, {"kind": "expr", "f": 4, "expr": "shock"}],
               PIP: [{"kind": "expr", "f": 12, "expr": "worried"}]},
@@ -388,7 +385,7 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "35", set_name="square-sunset", subject=HERO, shot="lead_front", wipe_out=True,
         azimuth=-12, azimuth_to=10, fov=54,
-        figs={HERO: {"walk": {"via": [[1.6, 0.0, 3.6], [0.2, 0.0, 1.6], [-1.2, 0.0, -1.0], [-1.8, 0.0, -4.2]], "start": 0, "speed": 0.34}, "facing": -170, "look": "cam"}},
+        figs={HERO: {"walk": {"via": [[1.6, 0.0, 3.6], [-1.2, 0.0, -1.6]], "start": 0, "speed": 0.34}, "facing": 152, "look": "cam"}},
         acts={HERO: [{"kind": "panicJump", "f": 6, "len": 20}, {"kind": "expr", "f": 4, "expr": "worried"}]},
     )
 
@@ -397,8 +394,8 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "36", set_name="tower-sunset", subject=KEEPER, shot="over_shoulder", cut=True, wipe_in=True,
         azimuth=-28, azimuth_to=-20,
-        figs={KEEPER: {"at": [-0.8, 0.0, -2.2], "facing": 165, "look": [0, 8.6, -2.0]},
-              HERO: {"at": [0.6, 0.0, 2.6], "facing": 178, "look": "keeper"}},
+        figs={KEEPER: {"at": [-0.8, 0.0, -2.2], "facing": -15, "look": [0, 8.6, -2.0]},
+              HERO: {"at": [0.6, 0.0, 2.6], "facing": 140, "look": "keeper"}},
         acts={KEEPER: [{"kind": "handsBehindBack", "f": 8, "len": 60}, {"kind": "expr", "f": 6, "expr": "neutral"}],
               HERO: [{"kind": "expr", "f": 8, "expr": "worried"}]},
         raw={"glints": [{"actor": KEEPER, "f": 14, "mode": "tink", "at": [0, 2.0, 0], "color": "#ffd86b"},
@@ -417,7 +414,7 @@ def build_autokey(proj_dir: Path) -> None:
         "38", set_name="tower-sunset", subject=HERO, shot="three_quarter",
         azimuth=16, azimuth_to=20,
         figs={HERO: {"at": [0.2, 0.0, 0.4], "facing": -152, "look": [1.0, 4.4, -1.0]},
-              KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 120, "look": HERO}},
+              KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": -84, "look": HERO}},
         acts={HERO: [{"kind": "reach", "f": 8, "target": [1.0, 3.6, -1.0], "len": 26}, {"kind": "expr", "f": 6, "expr": "neutral"}],
               KEEPER: [{"kind": "expr", "f": 10, "expr": "neutral"}]},
     )
@@ -480,7 +477,7 @@ def build_autokey(proj_dir: Path) -> None:
         "45", set_name="tower-sunset", subject=HERO, shot="three_quarter", wipe_in=True,
         azimuth=-18, azimuth_to=-12,
         figs={HERO: {"at": [0.2, 0.0, 0.4], "facing": -156, "look": "keeper"},
-              KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 152, "look": HERO}},
+              KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": -75, "look": HERO}},
         acts={HERO: [{"kind": "expr", "f": 6, "expr": "worried"}],
               KEEPER: [{"kind": "expr", "f": 8, "expr": "neutral"}]},
     )
@@ -488,8 +485,8 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "46", set_name="tower-sunset", subject=KEEPER, shot="over_shoulder",
         azimuth=-24, azimuth_to=-16,
-        figs={KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 152, "look": HERO},
-              HERO: {"at": [0.2, 0.0, 0.4], "facing": -156, "look": "keeper"}},
+        figs={KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 20, "look": HERO},
+              HERO: {"at": [0.2, 0.0, 0.4], "facing": 70, "look": "keeper"}},
         acts={KEEPER: [{"kind": "talk", "f": 6, "len": 44}, {"kind": "expr", "f": 6, "expr": "neutral"}],
               HERO: [{"kind": "expr", "f": 8, "expr": "worried"}]},
     )
@@ -527,8 +524,8 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "51", set_name="tower-sunset", subject=KEEPER, shot="over_shoulder",
         azimuth=-26, azimuth_to=-22,
-        figs={KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 150, "look": "cam"},
-              HERO: {"at": [0.2, 0.0, 0.4], "facing": -156, "look": "keeper"}},
+        figs={KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 15, "look": "cam"},
+              HERO: {"at": [0.2, 0.0, 0.4], "facing": 70, "look": "keeper"}},
         acts={KEEPER: [{"kind": "handsBehindBack", "f": 0, "len": 56}, {"kind": "expr", "f": 6, "expr": "neutral"}]},
         raw={"tags": ["music:none@0-end"]},
     )
@@ -536,8 +533,8 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "52", set_name="tower-sunset", subject=KEEPER, shot="three_quarter",
         azimuth=18, azimuth_to=24,
-        figs={KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 150, "look": HERO},
-              HERO: {"at": [0.2, 0.0, 0.4], "facing": -158, "look": "keeper"}},
+        figs={KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 30, "look": HERO},
+              HERO: {"at": [0.2, 0.0, 0.4], "facing": 75, "look": "keeper"}},
         acts={KEEPER: [{"kind": "talk", "f": 6, "len": 12}, {"kind": "talk", "f": 20, "len": 12}, {"kind": "talk", "f": 34, "len": 12}, {"kind": "expr", "f": 6, "expr": "sad"}],
               HERO: [{"kind": "expr", "f": 10, "expr": "sad"}]},
         raw={"glints": [{"actor": KEEPER, "f": 8, "mode": "tink", "at": [0, 2.0, 0.2], "color": "#ffb3c8"},
@@ -555,8 +552,8 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "54", set_name="tower-sunset", subject=KEEPER, shot="wide",
         azimuth=-30, azimuth_to=-36, fov=52,
-        figs={KEEPER: {"at": [-1.7, 0.0, -2.7], "facing": 148, "look": "cam"},
-              HERO: {"at": [0.3, 0.0, 0.5], "facing": 200, "look": "keeper"}},
+        figs={KEEPER: {"at": [-1.7, 0.0, -2.7], "facing": 12, "look": "cam"},
+              HERO: {"at": [0.3, 0.0, 0.5], "facing": 70, "look": "keeper"}},
         acts={HERO: [{"kind": "headGrab", "f": 6, "len": 52}, {"kind": "expr", "f": 4, "expr": "sad"}],
               KEEPER: [{"kind": "armsCrossed", "f": 10, "len": 46}, {"kind": "expr", "f": 8, "expr": "sad"}]},
     )
@@ -621,7 +618,7 @@ def build_autokey(proj_dir: Path) -> None:
         "61", set_name="tower-sunset", subject=HERO, shot="three_quarter",
         azimuth=-14, azimuth_to=-6,
         figs={HERO: {"at": [0.2, 0.0, 0.4], "facing": -152, "look": [1.0, 3.4, -1.0]},
-              KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": 150, "look": HERO}},
+              KEEPER: {"at": [-1.6, 0.0, -2.6], "facing": -76, "look": HERO}},
         acts={HERO: [{"kind": "reach", "f": 8, "target": [1.0, 3.2, -1.0], "len": 16},
                      {"kind": "crouch", "f": 26, "len": 18, "n": 1},
                      {"kind": "expr", "f": 6, "expr": "happy"}],
@@ -643,12 +640,12 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "63", set_name="square-sunset", subject=HERO, shot="wide", wipe_in=True,
         azimuth=-16, azimuth_to=-6, fov=58,
-        figs={HERO: {"at": [1.2, 0.0, 3.2], "facing": -170, "look": "cam"},
+        figs={HERO: {"at": [1.2, 0.0, 3.2], "facing": 2, "look": "cam"},
               PIP: {"at": [0.8, 0.0, -0.4], "facing": 10, "look": "cam"},
-              NPC1: {"at": [-3.2, 0.0, 2.4], "facing": -15, "look": "cam"},
+              NPC1: {"at": [-3.2, 0.0, 2.4], "facing": -8, "look": "cam"},
               NPC2: {"at": [-1.0, 0.0, 3.6], "facing": 5, "look": "cam"},
-              NPC3: {"at": [4.1, 0.0, 2.2], "facing": -30, "look": "cam"},
-              NPC4: {"at": [-5.4, 0.0, 4.6], "facing": -35, "look": "cam"}},
+              NPC3: {"at": [4.1, 0.0, 2.2], "facing": -10, "look": "cam"},
+              NPC4: {"at": [-5.4, 0.0, 4.6], "facing": -6, "look": "cam"}},
         acts={HERO: [{"kind": "talk", "f": 4, "len": 30}, {"kind": "expr", "f": 4, "expr": "happy"}],
               PIP: [{"kind": "talk", "f": 18, "len": 22}, {"kind": "expr", "f": 14, "expr": "happy"}],
               NPC1: [{"kind": "talk", "f": 10, "len": 24}, {"kind": "expr", "f": 10, "expr": "happy"}],
