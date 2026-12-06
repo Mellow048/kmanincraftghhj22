@@ -473,12 +473,12 @@
         "shot": "over_shoulder",
         "subject": "leaver-a",
         "move": "hold",
-        "azimuth": 190,
-        "azimuthTo": 172,
-        "elevation": 7,
-        "elevationTo": 5,
-        "fov": 46,
-        "fovTo": 42,
+        "azimuth": 175,
+        "azimuthTo": 168,
+        "elevation": 8,
+        "elevationTo": 6,
+        "fov": 56,
+        "fovTo": 50,
         "blend": 0.55
       },
       "figs": {
@@ -525,16 +525,7 @@
             "id": "leaver-a"
           },
           {
-            "name": "lantern",
-            "f": [
-              0,
-              "end"
-            ],
-            "at": [
-              3.0,
-              3.5,
-              -4.0
-            ]
+            "id": "kid"
           }
         ],
         "open": true
@@ -1966,18 +1957,6 @@
         "see": [
           {
             "id": "kid"
-          },
-          {
-            "name": "torch",
-            "at": [
-              -3.0,
-              0.6,
-              8.0
-            ],
-            "f": [
-              0,
-              "end"
-            ]
           }
         ],
         "open": true
@@ -3150,12 +3129,12 @@
         "shot": "hero",
         "subject": "mayor",
         "move": "low_hero",
-        "azimuth": -18,
-        "azimuthTo": -4,
+        "azimuth": 150,
+        "azimuthTo": 162,
         "elevation": -2,
         "elevationTo": -8,
-        "fov": 36,
-        "fovTo": 30,
+        "fov": 46,
+        "fovTo": 38,
         "blend": 0.4
       },
       "figs": {

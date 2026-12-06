@@ -152,13 +152,13 @@ shot("06", sets="town-gate",
                    {"kind": "expr", "f": "@gate", "expr": "worried"}]})
 
 shot("07", sets="town-gate",
-     cam={"shot": "over_shoulder", "subject": "leaver-a", "move": "hold", "azimuth": 190, "azimuthTo": 172,
-          "elevation": 7, "elevationTo": 5, "fov": 46, "fovTo": 42, "blend": 0.55},
+     cam={"shot": "over_shoulder", "subject": "leaver-a", "move": "hold", "azimuth": 175, "azimuthTo": 168,
+          "elevation": 8, "elevationTo": 6, "fov": 56, "fovTo": 50, "blend": 0.55},
      figs={"kid": {"at": [0.9, 0.0, 2.0], "facing": 180},
            "leaver-a": {"walk": {"via": [[-0.6, 0.0, -1.0], [-0.4, 0.0, -9.0]], "start": 0, "speed": 0.16},
                         "facing": 0}},
      acts={"leaver-a": [{"kind": "lift", "f": "@lantern", "len": 26}]},
-     see=[{"id": "leaver-a"}, {"name": "lantern", "spot": "lantern-gate", "f": [0, "end"]}],
+     see=[{"id": "leaver-a"}, {"id": "kid"}],
      raw={"tags": ["exit:kid@0-8", "block_ecu"]})
 
 shot("08", sets="town-gate",
@@ -353,7 +353,7 @@ shot("32", sets="night-road",
           "elevation": 18, "elevationTo": 8, "fov": 56, "fovTo": 48, "blend": 0.6},
      figs={"kid": {"at": [0.0, 0.0, 36.0], "facing": 0}},
      acts={"kid": [{"kind": "talk", "f": 0, "len": 22}, {"kind": "turn", "f": "@lantern", "len": 24}]},
-     see=[{"id": "kid"}, {"name": "torch", "at": [-3.0, 0.6, 8.0], "f": [0, "end"]}])
+     see=[{"id": "kid"}])
 
 # ---------------------------------------------------------------- beat 11: something is walking behind him
 shot("33", sets="night-road",
@@ -514,8 +514,8 @@ shot("50", sets="town-dawn",
 
 # ---------------------------------------------------------------- beat 17: the reason rewrites the hook
 shot("51", sets="town-dawn",
-     cam={"shot": "hero", "subject": "mayor", "move": "low_hero", "azimuth": -18, "azimuthTo": -4,
-          "elevation": -2, "elevationTo": -8, "fov": 36, "fovTo": 30, "blend": 0.4},
+     cam={"shot": "hero", "subject": "mayor", "move": "low_hero", "azimuth": 150, "azimuthTo": 162,
+          "elevation": -2, "elevationTo": -8, "fov": 46, "fovTo": 38, "blend": 0.4},
      figs={"mayor": {"at": [0.6, 0.0, 3.4], "facing": 180, "look": "kid"}},
      acts={"mayor": [{"kind": "talk", "f": 0, "len": 26}, {"kind": "lift", "f": "@alone", "len": 24}]},
      see=[{"id": "mayor"}, {"name": "lantern", "spot": "lantern", "f": [0, "end"]}])
