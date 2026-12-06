@@ -330,5 +330,131 @@
     1.6
    ]
   }
+ },
+ "landmarksBySet": {
+  "_comment": "landmarks are per set: 'lantern' is at x 5.5 in town-gate and at x -5 in the kid's yard, and a shot that promised the wrong one failed the gate for 100 % of its frames",
+  "town-gate": {
+   "lantern": [
+    5.5,
+    2.5,
+    8.0
+   ],
+   "gate": [
+    0.0,
+    2.6,
+    -0.5
+   ],
+   "bell": [
+    0.5,
+    7.5,
+    -3.5
+   ],
+   "bench": [
+    7.0,
+    1.0,
+    3.0
+   ],
+   "well": [
+    -7.2,
+    0.6,
+    1.6
+   ],
+   "torch": [
+    -3.0,
+    2.5,
+    8.0
+   ],
+   "road": [
+    0.0,
+    0.0,
+    6.0
+   ],
+   "handover": [
+    6.9,
+    1.2,
+    3.2
+   ]
+  },
+  "town-dawn": {
+   "lantern": [
+    3.0,
+    3.5,
+    -4.0
+   ],
+   "lanterns": [
+    -3.0,
+    3.5,
+    -12.0
+   ],
+   "gate": [
+    0.0,
+    2.6,
+    -0.5
+   ],
+   "bell": [
+    0.5,
+    7.5,
+    0.0
+   ],
+   "well": [
+    -7.2,
+    0.6,
+    1.6
+   ],
+   "torch": [
+    8.0,
+    1.5,
+    2.0
+   ],
+   "road": [
+    0.0,
+    0.0,
+    2.0
+   ],
+   "bench": [
+    7.0,
+    1.0,
+    3.0
+   ]
+  },
+  "night-road": {
+   "lantern": [
+    9.0,
+    1.6,
+    37.0
+   ],
+   "torch": [
+    -3.0,
+    1.5,
+    24.0
+   ],
+   "road": [
+    0.0,
+    0.0,
+    30.0
+   ]
+  },
+  "night-yard": {
+   "lantern": [
+    -5.0,
+    1.4,
+    -5.0
+   ],
+   "torch": [
+    5.0,
+    2.5,
+    8.0
+   ],
+   "road": [
+    0.0,
+    0.0,
+    8.0
+   ],
+   "window": [
+    -3.5,
+    1.4,
+    -5.0
+   ]
+  }
  }
 }

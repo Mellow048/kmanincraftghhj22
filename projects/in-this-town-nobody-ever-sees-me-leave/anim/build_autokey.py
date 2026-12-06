@@ -43,11 +43,19 @@ SHOTS: dict[str, dict] = {}
 # The set's own landmark table - the single source of truth for where the gate, the lantern, the well are.
 # Older rows in this file copied those coordinates by hand, and went stale when the sets moved (shot 49 asked for
 # the gate at z -3 while the arch stood at z -0.5, so the gate was "not visible in 100 % of f0-39").
-_ANCHORS = json.loads((HERE.parent / "sets/anchors.json").read_text(encoding="utf-8")).get("landmarks") or {}
+_ANCHORS = json.loads((HERE.parent / "sets/anchors.json").read_text(encoding="utf-8"))
+_BY_SET = {k: v for k, v in (_ANCHORS.get("landmarksBySet") or {}).items() if not k.startswith("_")}
 
 
-def _spot_pt(name: str):
-    hit = _ANCHORS.get(name)
+def _spot_pt(name: str, set_id: str | None = None):
+    """a landmark's point IN THE SHOT'S OWN SET (falling back to the global table).
+
+    'lantern' is at x 5.5 in town-gate and at x -5 in the kid's yard. One global table meant every yard shot that
+    promised the lantern pointed at a town-gate corner 20 m away and failed the gate for all its frames.
+    """
+    if set_id and name in (_BY_SET.get(set_id) or {}):
+        return _BY_SET[set_id][name]
+    hit = (_ANCHORS.get("landmarks") or {}).get(name)
     return (hit or {}).get("at")
 
 
@@ -61,10 +69,13 @@ def shot(sid, *, sets, cam, figs, acts=None, see=None, raw=None):
     kept = []
     for it in see:
         if it.get("spot"):
-            pt = _spot_pt(it["spot"])
-            if pt is None:
-                raise SystemExit(f"shot {sid}: see spot {it['spot']!r} is not in sets/anchors.json")
-            it = {k: v for k, v in it.items() if k != "spot"} | {"at": list(pt)}
+            in_set = sets if it["spot"] in (_BY_SET.get(sets) or {}) else str(sets).split(",")[0]
+            if it["spot"] not in (_BY_SET.get(in_set) or {}):
+                # the set does not contain it, so the shot cannot promise to show it: night-road has no gate, and
+                # "see gate" from there asked the gate to find the town gate 30 m away for 54 frames
+                print(f"  {sid}: see {it['spot']} dropped (the {sets} set has no such landmark)")
+                continue
+            it = {k: v for k, v in it.items() if k != "spot"} | {"at": list(_BY_SET[in_set][it["spot"]])}
         if it.get("id") and it["id"] not in figs:
             print(f"  {sid}: see {it['id']} dropped (not cast in this shot)")
             continue
