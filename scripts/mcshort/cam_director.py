@@ -368,6 +368,32 @@ def _unstick_pos(pos, cells: set):
     return p
 
 
+def _stop_at_edge(prev, pos, cells: set):
+    """the farthest point along prev->pos that is still inside the build (binary search, 8 steps)"""
+    if not cells:
+        return pos
+    xs = [c[0] for c in cells]
+    zs = [c[2] for c in cells]
+    x0, x1, z0, z1 = min(xs) - 1, max(xs) + 1, min(zs) - 1, max(zs) + 1
+
+    # stay a metre inside the edge: the gate counts a camera between the last block and the bounds line as out
+    def inside(p):
+        return x0 + 1.0 <= p[0] <= x1 - 1.0 and z0 + 1.0 <= p[2] <= z1 - 1.0
+
+    if inside(pos):
+        return pos
+    if not inside(prev):
+        return pos
+    lo, hi = 0.0, 1.0
+    for _ in range(8):
+        mid = (lo + hi) * 0.5
+        if inside([prev[i] + (pos[i] - prev[i]) * mid for i in range(3)]):
+            lo = mid
+        else:
+            hi = mid
+    return [prev[i] + (pos[i] - prev[i]) * lo for i in range(3)]
+
+
 def _inside_set(pos, top, cells: set, spec: dict):
     """Keep the lens inside the set: pull it toward what it is looking at until it is over set ground.
 
@@ -384,7 +410,7 @@ def _inside_set(pos, top, cells: set, spec: dict):
     z0, z1 = (b[0][1], b[1][1]) if b else (min(zs) - 1, max(zs) + 1)
     p = list(pos)
     for _ in range(24):
-        if x0 <= p[0] <= x1 and z0 <= p[2] <= z1:
+        if x0 + 1.0 <= p[0] <= x1 - 1.0 and z0 + 1.0 <= p[2] <= z1 - 1.0:
             break
         p = [p[i] + (top[i] - p[i]) * 0.12 for i in range(3)]
     return p
@@ -407,7 +433,8 @@ def _clear_solid(pos, top, cells: set):
     return p
 
 
-def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set):
+def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict, set_mobs: dict, cells: set,
+                 prev_pos=None):
     u = _clamp((f - f0) / max(1e-6, float(f1 - f0)), 0.0, 1.0)
     e = _ease_fn(s["ease"])(u)
     S = _subject_state(s["subject"], f, keys, heights, set_mobs)
@@ -472,6 +499,11 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     # (a blended subject's fit distance is already in min_d; no extra pull-back - that ran to 190 m)
     pos = _clear_solid(pos, S["top"], cells)
     pos = _inside_set(pos, S["top"], cells, s)
+    # Moving shots: leaving the set mid-move reads as OUT_OF_SET for the rest of the shot (shot 48 of in-this-town
+    # walked 15 blocks into the dark). A camera that must travel stops at the edge of the build and keeps its aim,
+    # which is the same framing from the last position that is actually inside the set.
+    if prev_pos and cells:
+        pos = _stop_at_edge(prev_pos, pos, cells)
     spec_crane = s.get("move") in ("crane", "rise") or float(s.get("el1", el)) > 14.0
     return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]))
 
@@ -612,13 +644,18 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
     parts[-1]["f1"] = max(parts[-1]["f0"] + 1, n - 1)
 
     whips = []
+    _last_pos = {"v": None}       # last camera position this shot produced (see eval_part)
+
     for p in parts:
         if p["move"] == "whip" or p.get("blur"):
             whips.append({"f": p["f0"], "len": max(4, min(12, p["f1"] - p["f0"])), "dir": p.get("dir", "h"), "amt": 1.0})
 
     def eval_part(idx: int, f: float):
         p = parts[idx]
-        tgt = _shot_target(p, f, p["f0"], p["f1"], keys, heights, set_mobs, cells)
+        # the frame before is what a moving camera may not stray from far (see _shot_target): the previous sample of
+        # THIS shot, not the previous shot's pose
+        tgt = _shot_target(p, f, p["f0"], p["f1"], keys, heights, set_mobs, cells, prev_pos=_last_pos["v"])
+        _last_pos["v"] = tgt["pos"]
         if idx == 0:
             # A shot aims at its OWN subject from frame 0. Blending the opening frames from the previous shot's pose
             # left 13 of 54 shots in in-this-town (2026-12-05) pointing away from the figure they name - the gate
