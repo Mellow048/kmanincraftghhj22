@@ -1,0 +1,136 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-except-me",
+  "mix": "projects/in-this-town-except-me/audio/mix.mp3",
+  "seconds": 118.9667,
+  "built_from": {
+    "timing.json": "ab1557c33286c623552da138af969d53ece0a4ca",
+    "sound.json": "65e871eb4ed9738b39486492c78ee3a379fd4606",
+    "narration.mp3": "20a2a16c4a434df42bcb8562f5795cb1c2fb0179"
+  },
+  "mix_sha1": "03e6fa22ef87db50140f8924179fc6112304ca4a",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "04",
+      "mood": "curious",
+      "at": 8.5
+    },
+    {
+      "from": "07",
+      "mood": "playful",
+      "at": 16.33
+    },
+    {
+      "from": "11",
+      "mood": "sad",
+      "at": 29.3
+    },
+    {
+      "from": "13",
+      "mood": "wonder",
+      "at": 35.5
+    },
+    {
+      "from": "16",
+      "mood": "hope",
+      "at": 44.5
+    },
+    {
+      "from": "18",
+      "mood": "tense",
+      "at": 51.83
+    },
+    {
+      "from": "25",
+      "mood": "sad",
+      "at": 76.6,
+      "track": "assets/music/in_this_town_sad.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 4,
+  "measured": {
+    "musicUnderVoiceDb": 16.4,
+    "secondsWithoutMusic": 3.8,
+    "bedsUnderVoiceDb": 24.6,
+    "sfx": 49,
+    "sfxPerMinute": 24.7,
+    "sfxKinds": 23,
+    "longestGapSeconds": 9.0,
+    "longestGapAt": 106.7,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.1,
+    "voiceOverRestWorstDb": 5.0,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.0,
+        "t": 35.0,
+        "cue": "12",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 5.8,
+        "t": 0.2,
+        "cue": "01",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 6.5,
+        "t": 53.3,
+        "cue": "18",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 6.7,
+        "t": 25.4,
+        "cue": "09",
+        "sounding": []
+      },
+      {
+        "db": 7.8,
+        "t": 43.9,
+        "cue": "15",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 8.3,
+        "t": 99.6,
+        "cue": "31",
+        "sounding": [
+          "chime"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.5
+  },
+  "failures": []
+}

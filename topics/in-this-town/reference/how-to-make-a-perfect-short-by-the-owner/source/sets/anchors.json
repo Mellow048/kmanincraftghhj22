@@ -1,0 +1,68 @@
+{
+  "defaultSet": "village-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "village-day",
+    "02": "village-day",
+    "03": "village-day",
+    "04": "village-day",
+    "05": "village-day",
+    "06": "village-day",
+    "07": "village-day",
+    "08": "village-day",
+    "09": "village-day",
+    "10": "village-day",
+    "11": "village-day",
+    "12": "village-day",
+    "13": "village-day",
+    "14": "village-day",
+    "15": "village-day",
+    "16": "village-day",
+    "17": "village-day",
+    "18": "village-night",
+    "19": "village-night",
+    "20": "village-night",
+    "21": "village-night",
+    "22": "village-night",
+    "23": "village-night",
+    "24": "village-night",
+    "25": "forest-open",
+    "26": "forest-open",
+    "27": "forest-closed",
+    "28": "forest-closed",
+    "29": "forest-closed",
+    "30": "forest-closed",
+    "31": "forest-closed",
+    "32": "forest-closed",
+    "33": "sunrise-street",
+    "34": "sunrise-street",
+    "35": "sunrise-street"
+  },
+  "spots": {
+    "kid": [
+      -22.0,
+      0.0,
+      5.5
+    ],
+    "golem": [
+      -16.0,
+      0.0,
+      5.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
