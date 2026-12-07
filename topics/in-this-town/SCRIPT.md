@@ -1,25 +1,27 @@
 # Writing an "In This Town" script
 
-> **First read [`OWNER.md`](OWNER.md).** Premise on screen in the first second; no two shots in a row alike; never reduce `"In this town"` to dry Minecraft mob mechanics trivia (`Nobody Can Touch Me` hit only 53% stayed-to-watch). Lead with **1 weird supernatural rule + emotional stakes**.
+> **First read [`OWNER.md`](OWNER.md) and [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md).** Hook inside `0–2s`, show clear visual contrast by `2–14s`, keep every story **touching, wholesome, with a genuinely good ending**, speak naturally (never repeat `"nobody knew / nobody knows why"` filler!), move across distinct town zones, and never stall `30s+` on documentary trivia.
 
-## 0. Primary Story Engine: Weird Phenomenal Rule + Rich Emotion (*Love Chains* Standard)
+## 0. Primary Story Engine: Wholesome Empathy + Visual Contrast (`WHOLESOME-STORY-CRAFT.md`)
 
-Instead of Minecraft ore/mob trivia (`"Piglins hate non-gold"`), anchor the story in **1 surreal town law** with an **irreversible penalty at midnight / birthday / ritual**, powered by **love, hurt, betrayal, sacrifice, confession, and redemption**:
+Instead of cold mob trivia (`"Piglins hate non-gold"`) or grim horror twists, drive the plot with **human heart, active trying, selfless courage, and an earned good ending**:
 
 | Time | Beat | What It Does |
 |---|---|---|
-| `0:00–0:22` | **Supernatural Rule & Fatal Clock** | Open mid-world on Frame 0 showing the visual rule (`pink ankle chains`, `glowing chest Soul Flames`). State the rule + countdown + harsh fate if alone/broken (*"nobody ever comes back"*). |
-| `0:22–0:45` | **Childhood Rivalry & Hurt** | Name Lead + Foil (`Lemz` & `Ivy`) + specific daily cruelties (kicking desk, slamming doors, status contrast w/ a "cool" outsider) so viewers feel the emotional history. |
-| `0:45–1:10` | **Betrayal & Abandoned Backfire** | Foil locks/tricks Lead right before deadline to chase status -> the outsider ditches them at `11:59` -> ground/blocks crack around Foil while nobody helps. |
-| `1:10–1:30` | **Selfless Leap on Clock Strikes (`Dong`)** | Lead passes safety to someone beside them and **jumps into the cracking abyss after the person who hurt them**. |
-| `1:30–2:10` | **Limbo Void Confession (`in_this_town_sad.m4a`, `loop: false`)** | Pitch-black stone void + glowing lava cracks (`~38s`, matching the single non-looped sad track). Argument softens into raw confession -> reaching out / holding hands breaks the curse & blasts both back up. |
-| `2:10–2:45` | **Gasps, Tears & Full-Circle Loop** | Whole town stares in shock -> crying families embrace -> playful teasing callback walking home -> *"And that's why"* seamless Frame-0 loop. |
+| `0:00–0:02` | **Curiosity Hook** | Open naturally with an intriguing personal truth (*"In this town, I was hated by others."*). **Never spam `"nobody knew why nobody..."`.** |
+| `0:02–0:14` | **Visual Contrast & Silent Rejection** | Immediately SHOW why others get love and the hero doesn't across movement down the street (e.g., Golem giving flowers -> stops & stares -> hero intimidated -> skips hero for another kid). |
+| `0:14–0:40` | **Active Trying & Relatable Struggle** | Let the hero try to fit in across distinct locations (courtyard, bakery, water well, farm), rooting any disguise/flaw cleanly in Minecraft mob lore (no offensive tropes). |
+| `0:40–1:15` | **Selfless Risk + `in_this_town_sad.m4a` (`loop: false`)** | Protagonist saves the protector cleanly -> cue **one non-looped play of `assets/music/in_this_town_sad.m4a` (`"loop": false`, `<= 39s`)** as the injured helper follows into danger to see the truth. |
+| `1:15–1:38` | **Rain/Mask-Off Reveal & Happy Tears** | Disguise washes away -> hero shuts eyes bracing for rejection -> quiet mercy + `happy_tears` smiling relief. |
+| `1:38–end` | **Golden Sunrise Community Warmth** | Cut from storm to warm sunrise: doors swing open, townspeople witness the hero accepted proudly (`"And I was hated no more"` -> story CTA). |
 
-**Key Writing Upgrade Over Plain Mystery Scripts:** Name 2–3 key characters memorably (Lead + Foil + Rival), keep 90% plain 1-syllable punchy sentences (`<= 12 words`, ~230–255 WPM), put `3–6` rhythmic clock chimes (`"Dong."`) right over cracking blocks, and **make Minecraft strictly the visual canvas for a human story**.
+**Key Writing Rules:** Keep plain Grade 3 conversational sentences (`<= 12 words`, ~220–260 WPM), match every spoken noun/action visually on screen (`Muted Video Test`), never camp `> 2–3` beats in one corner (**it depends on the scene**), and **never loop `in_this_town_sad.m4a`**.
 
 ---
 
-## 1. Legacy Mode (Monster Village Numbers & Beats — Study Metrics Only)
+## 1. Legacy Mode Note (`Monster Village` Historical Reference Only — Do Not Clone!)
+
+*(Metrics preserved below from `Monster Village Part 1` strictly for word-speed reference. **WARNING:** Do NOT use Beat 2's repetitive `"nobody knew"` filler rule, Beat 5's 30s lecture, or a bleak `"world below was dead"` twist on new shorts — follow §0 & `WHOLESOME-STORY-CRAFT.md` instead.)*
 
 | | |
 |---|---|
@@ -77,9 +79,7 @@ Each move is what the script does, the words that do it, and the rule for ours.
 Fifteen words, four seconds, no greeting, no "let me tell you". *Rule: sentence one is "In this town," plus one fact
 that cannot be normal. It is also the title of the video.*
 
-**2. Three questions in eleven seconds.** How did we get here? How do we get down? Why does not even the oldest man
-remember the ground? Nothing has happened yet and the viewer already has three reasons to stay. *Rule: before
-second 12, say "nobody knew" at least twice.*
+**2. Quick intrigue in the opening (Natural Voice — No Filler Spam).** Start with a crisp personal conflict (`"In this town, I was hated by others"`) and show it right away by `0:02–0:14`. *Rule: speak naturally — NEVER repeat buzzwords like `"nobody knew"` or `"nobody knows"` twice in the hook just to stretch runtime.*
 
 **3. Every clause is a picture.** "We collected rainwater in barrels, picked strange fruits growing from the tree,
 and used thick vines to climb between different levels." Barrels. Fruit. Vines. Three clauses, three shots. The tour

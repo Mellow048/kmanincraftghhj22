@@ -26,13 +26,13 @@ Target **180–420 words (`55–110s`)** across ~22–45 spoken cues (split long
 | Beat | Seconds | Job | Visual Anchor |
 |---|---|---|---|
 | **1. Cold Climax Hook** | `0–2s` | Speak `"<Concept>, explained using Minecraft."` | Frame-0 peak climax image (`EliteLead` crowning himself / vault overflowing / chart bursting) — **must match final frame**. |
-| **2. Contradiction Setup** | `2–6s` | Reveal the central paradox right away. | Hard cut to active rebellion/problem -> flash forward to irony. |
-| **3. Broken Status Quo** | `6–15s` | Show 3 visual receipts of chaos (NO abstract lecturing). | Messy `<RuleBoard mode="chaos" />`, empty `<Chest gold={0} />`, warring banners, bare shelves. |
-| **4. Meet the 2 Leads** | `15–23s` | Introduce Character 1 (`<NameTag>`) & Character 2 (`<NameTag>`). | Everyday guy staring up at problem -> rich/perfect leader striding cleanly ahead of results/troops. |
-| **5. The Clean Fix** | `23–34s` | Character 2 takes control and makes everything look better fast. | Swaps to `<RuleBoard mode="order" />`, full chests, organized shelves, calm roads. |
-| **6. Escalating Trap** | `34–47s` | The hidden catch happens while citizens cheer ("99% vote yes!"). | `<BallotBox>` + `<ChatToast>` poll, printing notes, debt gauge climbing behind Character 1. |
-| **7. Climax & Real-World Bridge** | `47–76s` | Iconic turn + explicit real-world date/event (`<StoneBillboard>`). | Snatches crown / vault locks -> cut to historical/real-world era (`1799`, `1971`, `2008`, etc.). |
-| **8. Full-Circle Irony Loop** | `76–81s` | Tie Character 1's mistake directly to the ending loop phrase. | Close reaction on `CitizenLead` -> Frame-0 climax push ending mid-sentence `"and that's"` -> loops seamlessly! |
+| **2. Contradiction Setup** | `2–6s` | Reveal the central paradox right away (**visual proof, never talking heads**). | Hard cut or dynamic reveal to the problem + live `raw.hud` counter or `actionBar` alert. |
+| **3. Broken Status Quo** | `6–15s` | Show 3 visual receipts of chaos (NO abstract lecturing). | Messy shop stalls, empty chests, broken fence lines, `raw.signs` + `raw.tradeGui` / `raw.craftGrid` proof. |
+| **4. Meet the 2 Leads** | `15–23s` | Introduce `Felint` (`wide/felint`) & `Sterling` (`wide/sterling`). | Frame **both** when interacting (`two_shot` / `over_shoulder`), or keep `"look": "cam"` on tight solo focus (`it depends on the scene`). |
+| **5. The Clean Fix** | `23–34s` | Lead B engineers a fix that looks great at first. | Animated `waves`, full emerald chests, organized stalls, clean `raw.tradeGui` discount or `raw.craftGrid` craft. |
+| **6. Escalating Trap** | `34–47s` | The hidden catch happens while citizens cheer! | `raw.hud` price/supply surge or `raw.chickHud` (`hearts` / `timer`) climbing behind Character 1 (hold UI `1.2–2.0s` above `y: 0.59` captions!). |
+| **7. Climax & Real-World Bridge** | `47–76s` | Iconic turn + explicit real-world date/event (`raw.signs`). | Vault/gate `waves` + real-world parallel across an isolated new zone (NEVER camp 1 plaza corner!). |
+| **8. Full-Circle Irony Loop** | `76–81s` | Tie Character 1's mistake directly to the ending loop phrase. | Close reaction on `Felint` -> Frame-0 climax push ending mid-sentence `"and that's"` -> loops seamlessly! |
 
 ---
 

@@ -110,6 +110,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "blockfx": bfx,
             "outlines": oln,
+            "hud": [{"label": "COST", "keys": [[0, 1], [40, 50]], "unit": " EM", "x": 8, "y": 14}],
             "signs": [
                 {"at": [15.5, 0.0, 1.5], "facing": 0, "text": "ROOM 1\nSAVE", "w": 1.8, "h": 0.85, "post": 2.1, "planks": "block/oak_planks", "lit": [[0, 0.95]]},
                 {"at": [20.5, 0.0, 1.5], "facing": 0, "text": "ROOM 2\nNEW", "w": 1.8, "h": 0.85, "post": 2.1, "planks": "block/quartz_block", "lit": [[0, 0.95]]},
@@ -117,18 +118,21 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 04 PROP REVEAL: Prop Close-Up / Push on diamond dropping between them
+    # 04 MINECRAFT UI PROOF + REACTION: Trade GUI shows concrete cause/effect clear of captions
     sb.add_shot(
         "04",
         set_name="scene-b",
         subject="hero",
         shot="face_closeup",
         figs={
-            "hero": {"at": [16.5, 0.0, 5.0], "facing": -30, "look": "cam"},
+            "hero": {"at": [16.5, 0.0, 5.0], "facing": -10, "look": "cam"},
             "colead": {"at": [18.5, 0.0, 5.2], "facing": 35, "look": "hero"},
         },
         acts={"hero": [{"kind": "place", "f": 16, "target": [17.5, 0.4, 5.4]}, {"kind": "expr", "f": 20, "expr": "happy"}]},
-        raw={"items": [{"item": "diamond", "from": [17.5, 1.8, 5.4], "land": [17.5, 0.25, 5.4], "f": 18, "dur": 10}]},
+        raw={
+            "items": [{"item": "diamond", "from": [17.5, 1.8, 5.4], "land": [17.5, 0.25, 5.4], "f": 18, "dur": 10}],
+            "tradeGui": {"f0": 4, "f1": 64, "portrait": {"face": "villager"}, "rows": [{"give": [{"item": "item/emerald", "n": 38}], "get": {"item": "item/bread"}, "price": {"n": 1, "strike": 38, "to": 64}}]},
+        },
     )
 
     # 05 CONTRASTING PAYOFF: OTS over Colead onto Hero crossing into Room 2

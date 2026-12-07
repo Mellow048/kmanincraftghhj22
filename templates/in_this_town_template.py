@@ -176,22 +176,22 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"blockfx": bfx, "outlines": oln},
     )
 
-    # 06 EMOTIONAL CONFESSION (Reverse off-axis Dolly Zoom on Hero kneeling facing Girl, in_this_town_sad.m4a)
+    # 06 EMOTIONAL CONFESSION & MERCY: Frame both together on Dolly Zoom (happy_tears, in_this_town_sad.m4a loop=false!)
     sb.add_shot(
         "06",
         set_name="scene-c",
-        subject="hero",
+        subject="two:hero,girl",
         shot="dolly_zoom",
-        azimuth=30,
-        azimuth_to=14,
-        card="Purpose=Heartfelt confession Vertigo push | Size=Dolly Zoom 58->30 | Emotion=raw regret & forgiveness",
+        fov=54,
+        fov_to=36,
+        card="Purpose=Heartfelt confession & forgiveness | Size=Dolly Zoom 54->36 framing both | Emotion=regret turning to happy_tears",
         figs={
-            "hero": {"at": spots["c_hero"], "facing": -135, "look": "girl"},
-            "girl": {"at": spots["c_girl"], "facing": 40, "look": "hero"},
+            "hero": {"at": spots["c_hero"], "facing": -45, "look": "girl"},
+            "girl": {"at": spots["c_girl"], "facing": 35, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "kneel", "f": 0, "len": 80}, {"kind": "reach", "f": 22, "target": spots["c_girl"]}, {"kind": "expr", "f": 10, "expr": "sad"}],
-            "girl": [{"kind": "sit", "f": 0, "len": 80}, {"kind": "expr", "f": 42, "expr": "happy"}],
+            "girl": [{"kind": "sit", "f": 0, "len": 80}, {"kind": "expr", "f": 42, "expr": "happy_tears"}],
         },
         raw={"items": [{"item": "emerald", "from": [-1.0, 0.8, 1.4], "land": [-0.3, 0.35, 0.8], "f": 24, "dur": 10}]},
     )

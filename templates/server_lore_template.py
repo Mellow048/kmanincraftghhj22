@@ -113,6 +113,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "signs": [{"at": [13.2, 0.0, 2.2], "facing": 0, "text": "FOR THE\nSERVER", "w": 1.8, "h": 0.9, "post": 1.6, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
+            "actionBar": {"text": "CRACK APPROACHING SPAWN", "f0": 6, "f1": 54, "color": "red"},
+            "chickHud": {"hearts": {"keys": [[0, 20], [32, 4]]}},
         },
     )
 

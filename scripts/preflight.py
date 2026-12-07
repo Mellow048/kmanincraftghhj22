@@ -86,9 +86,18 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
     cues = _parse_narration(nar_p)
     if not cues:
         fail("narration.md missing or contains no `[01] ...` cues")
-    for cid, txt in cues.items():
+    hook_fillers = 0
+    total_fillers = 0
+    for idx_c, (cid, txt) in enumerate(cues.items()):
+        low = txt.lower()
+        fcnt = len(re.findall(r"\bnobody kn(?:ew|ows)\b", low))
+        total_fillers += fcnt
+        if idx_c < 3:
+            hook_fillers += fcnt
         for hw in re.findall(r"\b[a-zA-Z]+-[a-zA-Z]+\b", txt):
             warn(f"narration [{cid}]: hyphenated '{hw}' may fail PocketSphinx --require-alignment (write as separate words)")
+    if hook_fillers >= 2 or total_fillers >= 3:
+        warn("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
 
     # 1. Check audio timing / Shorts 178s duration limit
     timing_p = proj / "audio" / "timing.json"
@@ -126,6 +135,14 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
             except Exception as e:
                 fail(f"sets/{vf.name}: invalid JSON ({e})")
 
+    pjson_p = proj / "anim" / "project.json"
+    proj_cfg = {}
+    if pjson_p.is_file():
+        try:
+            proj_cfg = json.loads(pjson_p.read_text(encoding="utf-8"))
+        except Exception:
+            proj_cfg = {}
+
     # 3. Check sound.json tracks, sad-track non-loop rule, & run sound.py check
     sound_p = proj / "sound.json"
     if sound_p.is_file():
@@ -161,17 +178,20 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                     nw = re.sub(r"[^a-z0-9']+", "", str(word).lower())
                     if nw not in _norm_words(cues[cue_id]):
                         fail(f"sound.json sfx[{idx}] (cue {cue_id}): word '{word}' not found in narration line [{cue_id}] ('{cues[cue_id]}')")
+            if "in-this-town" in str(proj_cfg.get("topic") or slug):
+                has_sad_track = any("in_this_town_sad" in str(t[1]) for t in tracks)
+                sad_words = sum(
+                    1 for t in cues.values()
+                    if any(w in t.lower() for w in ("cry", "tears", "hated", "alone", "injured", "cracked", "forgive", "sorry", "rejected", "limbo"))
+                )
+                if sad_words >= 2 and not has_sad_track:
+                    warn("sound.json: sad/deepening beats detected in narration.md without 'assets/music/in_this_town_sad.m4a' ('loop': false)")
         except Exception as e:
             fail(f"sound.json invalid: {e}")
 
     # 4. Check anim/project.json vs autokey.json vs staged direction.json FX contracts
-    pjson_p = proj / "anim" / "project.json"
     autokey_p = proj / "anim" / "autokey.json"
     staged_dir_p = ROOT / "public" / "mc-preview" / slug / "short" / "direction.json"
-
-    proj_cfg = {}
-    if pjson_p.is_file():
-        proj_cfg = json.loads(pjson_p.read_text(encoding="utf-8"))
 
     if autokey_p.is_file():
         ak = json.loads(autokey_p.read_text(encoding="utf-8"))
@@ -194,10 +214,14 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
             fail(f"autokey.json has {cuts} cuts exceeding maxCuts={max_cuts}")
 
         seen_zones: set[tuple[str, int, int]] = set()
+        prev_zone: tuple[str, int, int] | None = None
+        zone_streak = 0
+        streak_start = ""
+        has_explainer_ui = False
         for sid, sspec in sorted(shots.items()):
-            s_set = sspec.get("set")
-            if s_set and set_ids and s_set not in set_ids:
-                fail(f"autokey shot {sid}: set '{s_set}' not found in sets/ ({sorted(set_ids)})")
+            s_set = sspec.get("set") or proj_cfg.get("defaultSet") or ""
+            if sspec.get("set") and set_ids and sspec["set"] not in set_ids:
+                fail(f"autokey shot {sid}: set '{sspec['set']}' not found in sets/ ({sorted(set_ids)})")
 
             figs = sspec.get("figs") or {}
             pts = []
@@ -206,7 +230,36 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                 if _is_v3(p):
                     pts.append(p)
             if pts:
-                seen_zones.add((str(s_set or ""), round(sum(p[0] for p in pts) / len(pts) / 10), round(sum(p[2] for p in pts) / len(pts) / 10)))
+                cur_zone = (str(s_set or ""), round(sum(p[0] for p in pts) / len(pts) / 10), round(sum(p[2] for p in pts) / len(pts) / 10))
+                seen_zones.add(cur_zone)
+                if cur_zone == prev_zone:
+                    zone_streak += 1
+                    if zone_streak == 7:
+                        warn(f"shots {streak_start}..{sid}: 7+ consecutive shots camped in one 10m spot {cur_zone} — move through distinct areas (2-3 max per spot depending on the scene)")
+                else:
+                    prev_zone = cur_zone
+                    zone_streak = 1
+                    streak_start = sid
+
+            cam_spec = sspec.get("cam") or {}
+            shot_preset = str(cam_spec.get("shot") or "")
+            subj = cam_spec.get("subject")
+            if shot_preset in ("face_closeup", "reaction_closeup", "ecu_eye") and isinstance(subj, str) and not subj.startswith(("two:", "face:")):
+                sf = figs.get(subj) or {}
+                slook = sf.get("look")
+                if slook and slook != "cam":
+                    sat = sf.get("at") or ((sf.get("walk") or {}).get("via") or [None])[0]
+                    has_close_partner = False
+                    if _is_v3(sat):
+                        for oid, of in figs.items():
+                            if oid == subj:
+                                continue
+                            oat = of.get("at") or ((of.get("walk") or {}).get("via") or [None])[0]
+                            if _is_v3(oat) and ((oat[0] - sat[0]) ** 2 + (oat[2] - sat[2]) ** 2) ** 0.5 <= 2.4:
+                                has_close_partner = True
+                                break
+                    if not has_close_partner:
+                        warn(f"autokey shot {sid}: tight solo preset '{shot_preset}' has '{subj}' looking away ({slook}) — keep 'look': 'cam' on tight 9:16 solo shots or frame both together (it depends on the scene)")
 
             all_actors = cast | set(figs.keys())
             acts = sspec.get("acts") or {}
@@ -225,6 +278,10 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                         sitting_actors.add(afid)
 
             raw = sspec.get("raw") or {}
+            if any(k in raw for k in ("hud", "tradeGui", "craftGrid", "actionBar", "chickHud", "signs", "waves", "blockfx", "brains", "muscleGates", "pouches")):
+                has_explainer_ui = True
+            if "speedlines" in sspec and "speedlines" not in raw:
+                raw = {**raw, "speedlines": sspec["speedlines"]}
             _validate_fx_dict(sid, raw, all_actors, set_ids, sitting_actors, cues.get(sid, ""), fail, warn)
             if sid in cues:
                 cwords = _norm_words(cues[sid])
@@ -241,6 +298,8 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
 
         if len(shots) >= 12 and len(seen_zones) <= 2:
             warn(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
+        if str(proj_cfg.get("topic") or "") == "explainer" and shots and not has_explainer_ui:
+            warn("explainer has zero Minecraft UI (hud/tradeGui/craftGrid/actionBar/chickHud) or visual diagram props — expand visuals selectively beyond talking heads (depending on the scene)")
 
     if staged_dir_p.is_file():
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
@@ -334,6 +393,20 @@ def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set
     if sl is not None:
         if not isinstance(sl, dict) or not isinstance(sl.get("keys"), list) or not sl["keys"]:
             fail(f"shot {sid}: speedlines requires non-empty 'keys' [[f, amt], ...]")
+        elif sl.get("dir") is not None and sl.get("dir") not in ("up", "down", "radial"):
+            fail(f"shot {sid}: speedlines.dir='{sl.get('dir')}' invalid (must be 'up', 'down', or 'radial')")
+
+    for idx, bl in enumerate(raw.get("bells") or []):
+        if not isinstance(bl, dict) or not _is_v3(bl.get("at")):
+            fail(f"shot {sid}: bells[{idx}] requires 'at' V3")
+        elif "rings" in bl and not isinstance(bl.get("rings"), list):
+            fail(f"shot {sid}: bells[{idx}].rings MUST be a frame-number list (e.g. [8, 22, 36]), not {type(bl.get('rings')).__name__}")
+
+    atmo = raw.get("atmo")
+    if isinstance(atmo, dict):
+        bad_keys = [k for k in atmo if k not in ("groundY", "density", "falloff", "under", "color", "glow")]
+        if bad_keys:
+            fail(f"shot {sid}: atmo has unsupported keys {bad_keys} (use groundY, density, falloff, under, color, glow)")
 
 
 def resolve_targets(arg: str | None) -> list[Path]:

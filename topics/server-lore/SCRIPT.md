@@ -23,8 +23,8 @@ Do **NOT** repeat the 3 AM night-shift mother (`3am-mom`) or the deaf boy saved 
 | Beat | Time | Music Track | Job & Retention Mechanic |
 |---|---|---|---|
 | **1. Hook + Open Loop** | `0:00–0:11` | **`up_happy.m4a`** | Start mid-incident with a visible stat/timestamp/chat callout. Show the mocking label (`"WORST PLAYER"`, `"GRIEFER?"`). End Beat 1 with the **irreversible promise**: *"But when the Owner found out why, the whole server rebuilt..."* |
-| **2. SMP Evidence** | `0:11–0:24` | **`up_happy.m4a`** | 2–3 concrete receipts inside Minecraft: chest contents, Oak sign insult, public Spawn `<ScoreboardWall>`, `<Alex> 48 lol` chat mockery. |
-| **3. IRL Secret Reveal** | `0:24–0:40` | **Crossfade -> `up_sad.m4a`** | Hard cut from pixels to real-world `<HospitalCorridor>`, `<ClassroomRoom>`, or `<DeskSetup>` + lamp & PC. Explain the human truth cleanly in plain simple words. |
+| **2. SMP Evidence** | `0:11–0:24` | **`up_happy.m4a`** | 2–3 visual receipts inside Minecraft: animated `chests`, Oak `signs`, public `raw.hud` scoreboard/counter, `<Alex> 48 lol` `chatHud` mockery, and `actionBar` warnings (never Guy-1 -> Guy-2 talking-head ping-pong!). |
+| **3. IRL Secret Reveal** | `0:24–0:40` | **Crossfade -> `up_sad.m4a`** | Cut from SMP pixels to an isolated `irl-room` set (`DeskComputer` + bedside lamp, NEVER camping the same plaza!). Show the human truth cleanly in plain simple words (only players `crouch`, never non-player mobs). |
 | **4. Cruel Breaking Point** | `0:40–0:55` | **`up_sad.m4a`** | Griefer destroys the secret treasure (chest burned in lava / tower blown up) -> gut-punch chat whisper (`did they forget me?` / `I don't belong here`) -> `[Player left the game]`. |
 | **5. Owner Investigates (`!`)** | `0:55–1:02` | **`none` (1–2s silence breath!)** | `Owner` finds the lone clue/sign/whisper -> `!` badge pops overhead -> sends DM to the whole server Discord/chat. |
 | **6. Community Rally & Craft** | `1:02–1:14` | **`up_happy.m4a`** *(starts cleanly at `0:02+`!)* | Flood of `joined the game` toasts -> players run together down caves/mines/woodlands building the clever Minecraft fix (redstone lamps, torches, chests of books, flower path). |
@@ -34,9 +34,9 @@ Do **NOT** repeat the 3 AM night-shift mother (`3am-mom`) or the deaf boy saved 
 
 ## Voice & Word Rules (9-Year-Old Plain English — See [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md))
 
-- **Third-person empathetic narrator** ("Nobody knew why Leo...", "And every night at three...", "Until the server Owner checked...").
-- **Short punchy beats (6–14 words per cue).** Split long reveals across two lines or two `cut:` shots.
-- **Words paint concrete props & UI:** Always write the name of the chat line, sign text, scoreboard counter, block, or room in plain words so `wordAt(cue, word)` can pop the exact UI card at that syllable!
+- **Third-person empathetic narrator** ("Everyone on the server laughed when Leo...", "Every night at three...", "Until the server Owner checked..."). **Never open with repetitive `"nobody knows why"` filler spam — speak naturally!**
+- **Short punchy beats (6–14 words per cue).** Split long reveals across two lines or two `cut:` shots, and pair key beats selectively with Minecraft UI (`chatHud`, `actionBar`, `hud`, `chickHud`).
+- **Words paint concrete props & UI:** Always write the name of the chat line, sign text, scoreboard counter, block, or room in plain words so `wordAt(cue, word)` pops the exact UI card or prop cleanly!
 - **Last line ends with a story-tied `subscribe`** hook (enforced by `topic.json`).
 
 - **Zero wise-old-man / AI-essay prose:** No poetic metaphors or fancy analogies (*"it wasn't just X, it was Y"*, *"beneath the facade"*). Use Grade 3–4 words, 8–12 words per sentence, connected with `So`, `But`, `And`, `Because` (see [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md)).
