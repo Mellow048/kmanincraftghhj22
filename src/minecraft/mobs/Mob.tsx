@@ -154,6 +154,8 @@ export type MobPose = { age: number; action: MobAction; seed: number; look: THRE
   /** gaitSync: leg phase from the distance walked (replaces the time-based cycle) and the ground speed */ stride?: number; speed?: number;
   /** dir.motion "vanilla": the game's straight-limbed swing and idle (types.ts ThunderFxDir.motion) */ vanilla?: boolean;
   /** optional mud disguise 0..1 (rain wash-off reveal) */ mud?: number;
+  /** baby mob scale awareness (accurate headAngles eye height) */ baby?: boolean;
+  /** inverted water-reflection styling */ mirror?: { alpha?: number; tint?: string };
   /** optional 3D head accessories for Explainer Felint (`glasses`) and ServerLore Owner (`crown`) */
   glasses?: boolean; crown?: boolean };
 
@@ -178,11 +180,13 @@ const glance = (age: number, seed: number): [number, number] => {
  *  look (lookCam, punch) blended over it, the acting head offsets on top */
 export const headAngles = (model: MobModel, at: THREE.Vector3, yawRad: number, pose: MobPose, ac: ActOffsets | null): [number, number] => {
   const { age, seed } = pose;
-  let yaw = Math.sin(age * 0.021 + seed) * 0.35, pitch = Math.sin(age * 0.033 + seed * 2) * 0.1;
+  // Subtle micro-life drift (never sweep ±20 deg sideways on idle actors!)
+  let yaw = Math.sin(age * 0.021 + seed) * 0.05, pitch = Math.sin(age * 0.033 + seed * 2) * 0.04;
   if (pose.vanilla) [yaw, pitch] = glance(age, seed);
   if (pose.look) {
     const base = model.parts.find((p) => p.name === model.head)?.at ?? [0, 0, 0];
-    const eye = new THREE.Vector3(base[0] / 16, 1.5 - base[1] / 16, -base[2] / 16).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad).add(at);
+    const eyeH = model.defaultTexture.startsWith("entity/iron_golem") ? 2.3 : pose.baby ? 0.72 : 1.5;
+    const eye = new THREE.Vector3(base[0] / 16, eyeH - base[1] / 16, -base[2] / 16).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad).add(at);
     const d = pose.look.clone().sub(eye).applyAxisAngle(new THREE.Vector3(0, 1, 0), -yawRad);
     yaw = Math.atan2(d.x, d.z) + (pose.vanilla ? 0 : Math.sin(age * 0.05 + seed) * 0.03);
     pitch = -Math.atan2(d.y, Math.hypot(d.x, d.z));
@@ -711,16 +715,20 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   });
   // the fuse flash: every material glows white (the game's white overlay), off again between flashes; the hurt
   // overlay pulls every skin toward red; a spawning mob fades in (transparent only while it fades)
-  const red = life?.red ?? 0, opacity = (life?.opacity ?? 1) * rs.opacity * (ck.ghost ? 1 - Math.min(1, ck.ghost.w) : 1);
+  const red = life?.red ?? 0, mirAlpha = pose.mirror?.alpha ?? 1;
+  const opacity = (life?.opacity ?? 1) * rs.opacity * (ck.ghost ? 1 - Math.min(1, ck.ghost.w) : 1) * mirAlpha;
   const wool = rs.wool, charging = rs.vexCharge > 0.5;
   const mudVal = pose.mud ?? 0, mudTier = mudVal >= 0.65 ? 2 : mudVal > 0.15 ? 1 : 0;
+  const mirTint = pose.mirror?.tint ?? "";
   useLayoutEffect(() => {
     const w = white ?? 0;
-    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${mudTier}`;
-    if (key === (built.root.userData.fxKey ?? "0|0|1||false|0")) return;
+    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${mudTier}|${mirTint}`;
+    if (key === (built.root.userData.fxKey ?? "0|0|1||false|0|")) return;
     built.root.userData.fxKey = key;
     const wantSkin0 = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).tex : built.tex0;
+    const mt = mirTint ? new THREE.Color(mirTint) : null;
     built.root.traverse((o) => {
+      if (mirTint) (o as THREE.Mesh).castShadow = false;
       const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial | THREE.MeshLambertMaterial[] | undefined;
       for (const x of m ? (Array.isArray(m) ? m : [m]) : []) {
         if (!x.emissive || x.userData.item) continue;
@@ -732,9 +740,11 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
         const base = (x.userData.baseColor ??= x.color.clone()) as THREE.Color;
         // sheep wool dyed (the wool slot multiplied by the dye colour)
         const dye = wool && x.userData.slot === built.hands.woolLayer ? wool : [1, 1, 1];
-        x.color.setRGB(base.r * dye[0] * (1 + 0.25 * red), base.g * dye[1] * (1 - 0.55 * red), base.b * dye[2] * (1 - 0.55 * red));
+        const mR = mt ? mt.r : 1, mG = mt ? mt.g : 1, mB = mt ? mt.b : 1;
+        x.color.setRGB(base.r * dye[0] * mR * (1 + 0.25 * red), base.g * dye[1] * mG * (1 - 0.55 * red), base.b * dye[2] * mB * (1 - 0.55 * red));
         const tr = opacity < 0.999;
         if (x.transparent !== tr) { x.transparent = tr; x.needsUpdate = true; }
+        if (mirTint) x.depthWrite = false;
         x.opacity = opacity;
       }
     });

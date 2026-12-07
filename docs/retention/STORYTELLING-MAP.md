@@ -1,6 +1,6 @@
 # Storytelling Map — Visual Storytelling & Directing Lookup Guide
 
-> **DO NOT brute-force read all 1,407 lines of [STORYTELLING.md](STORYTELLING.md) upfront.** Read this short map + **[WHOLESOME-STORY-CRAFT.md](WHOLESOME-STORY-CRAFT.md)** BEFORE writing `narration.md`, building sets, or staging shots, then jump ONLY to the cited line range in [STORYTELLING.md](STORYTELLING.md) for the exact problem or emotional beat you are directing.
+> **DO NOT brute-force read all 1,407 lines of [STORYTELLING.md](STORYTELLING.md) upfront.** Pair **[Universal Story Director MAP](../story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md)** (`story-craft`, `hook-craft`, `script-writing`, `human-writing`, `storyboarding`) + **[WHOLESOME-STORY-CRAFT.md](WHOLESOME-STORY-CRAFT.md)** BEFORE writing `narration.md`, building sets, or staging shots, then jump ONLY to the cited line range in [STORYTELLING.md](STORYTELLING.md) for the exact problem or emotional beat you are directing.
 
 ---
 

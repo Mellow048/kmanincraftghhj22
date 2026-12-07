@@ -78,6 +78,8 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   /** block states over time (BlockFx.tsx): glassy / gone / taps per block or box */
   /** keyframed muddy coat 0..1 per mob id (for rain wash-off reveals) */
   mudTints?: Record<string, [number, number][]>;
+  /** inverted translucent water-surface reflections rendered under waterY */
+  waterReflections?: { actor: string; waterY: number; alpha?: number; tint?: string; zOffset?: number }[];
   /** acting beats per mob id (mobs/acts.ts). Player: tap, wave, talk, point, headDrop, nod, doubleTake, shrug, lift,
    *  reach, pose; swings at a world point: punch (n hits every 8 f, amt > 1 = big wind-up, crouch 0..1), place, knock
    *  (3 raps), press; gestures held `len`: idea, frame, hipsHands, armsCrossed, headGrab, panicJump (hops every 11 f),

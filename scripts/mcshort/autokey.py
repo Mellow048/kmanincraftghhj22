@@ -190,29 +190,76 @@ def _figs(sid, s, base=None):
     for fid, fs in fmap.items():
         pos0[fid] = _pt(fs["walk"]["via"][0]) if fs.get("walk") else _pt(fs["at"])
     camp = _base_cam(sid, s.get("cam") or {}, allow_prev=not s.get("cut"))[0]
+    def _resolve_fc(fc_val, at_pt):
+        if fc_val == "cam":
+            return face(at_pt, camp)
+        if isinstance(fc_val, str):
+            return face(at_pt, pos0[fc_val])
+        return fc_val
+
+    def _resolve_lk(lk_val):
+        if lk_val == "cam":
+            return list(camp)
+        if isinstance(lk_val, str):
+            if lk_val in pos0:
+                o = pos0[lk_val]
+                return [o[0], o[1] + cast.get(lk_val, {}).get("h", 1.8) * EYE, o[2]]
+            return None
+        return list(lk_val) if isinstance(lk_val, (list, tuple)) else None
+
     for fid, fs in fmap.items():
         cf = cast.get(fid, {})
         h = cf.get("h", 1.8)
         at = pos0[fid]
-        fc = fs.get("facing", "cam")
-        if fc == "cam":
-            fc = face(at, camp)
-        elif isinstance(fc, str):
-            fc = face(at, pos0[fc])
-        look = fs.get("look")
-        if look == "cam":
-            look = camp
-        elif isinstance(look, str):
-            if look in pos0:
-                o = pos0[look]
-                look = [o[0], o[1] + cast.get(look, {}).get("h", 1.8) * EYE, o[2]]
-            else:
-                look = None
+        fc = _resolve_fc(fs.get("facing", "cam"), at)
+        look = _resolve_lk(fs.get("look"))
         if fs.get("walk"):
             w = fs["walk"]
-            k = route([_pt(p) for p in w["via"]], F(sid, w.get("start", 0)), w.get("speed", 0.12), n + T, facing0=fc)
+            f_start = F(sid, w.get("start", 0))
+            k = route([_pt(p) for p in w["via"]], f_start, w.get("speed", 0.12), n + T, facing0=fc)
+            if fs.get("gait"):
+                for x in k:
+                    if x["f"] > f_start:
+                        x["gait"] = fs["gait"]
+            if fs.get("tilt"):
+                for x in k:
+                    x["tilt"] = fs["tilt"]
+        elif fs.get("keys"):
+            k = []
+            for raw_k in fs["keys"]:
+                ka = _pt(raw_k["at"])
+                kf = F(sid, raw_k.get("f", 0), n - 1)
+                kfc = _resolve_fc(raw_k.get("facing", fc), ka)
+                pk = {"f": kf, "at": [round(float(v), 3) for v in ka], "facing": round(float(kfc), 1)}
+                if "look" in raw_k:
+                    klk = _resolve_lk(raw_k["look"])
+                    if klk is not None:
+                        pk["look"] = klk
+                elif look is not None:
+                    pk["look"] = list(look)
+                for opt in ("arc", "tilt", "gait", "ease", "scale", "aim", "squash", "rot", "hidden"):
+                    if opt in raw_k:
+                        pk[opt] = raw_k[opt]
+                if "tilt" not in pk and fs.get("tilt"):
+                    pk["tilt"] = fs["tilt"]
+                k.append(pk)
+            k.sort(key=lambda item: item["f"])
+            if not k:
+                k = still(at, fc, n, look=look)
+            else:
+                if k[0]["f"] > 0:
+                    head0 = {kk: vv for kk, vv in k[0].items() if kk != "arc"}
+                    head0["f"] = 0
+                    k.insert(0, head0)
+                if k[-1]["f"] < n + T:
+                    tail = {kk: vv for kk, vv in k[-1].items() if kk not in ("arc", "gait")}
+                    tail["f"] = n + T
+                    k.append(tail)
         else:
             k = still(at, fc, n, look=look)
+            if fs.get("tilt"):
+                for x in k:
+                    x["tilt"] = fs["tilt"]
         if look and fs.get("walk"):
             for x in k:
                 x["look"] = look
@@ -583,12 +630,28 @@ def auto(sid, prefix=None):
             sid, s, keys, heights, prev_pose, set_mobs, cells, continuous=bool(SPEC.get("continuous", True)), camera_style=cam_style
         )
         _PREV_POSE[sid] = dict(end_pose)
-        # Re-update any "cam" look targets using real solved frame-0 camera position
+        # Re-update any "cam" look targets using real interpolated camera position at each keyframe `f`
         fmap = _merged_figs(sid, s, base)
+        def _ck_pos(ff: float):
+            if not ck:
+                return [0.0, 1.5, 8.0]
+            if ff <= ck[0]["f"]:
+                return ck[0]["pos"]
+            for i in range(1, len(ck)):
+                if ff <= ck[i]["f"]:
+                    a, b = ck[i - 1], ck[i]
+                    u = (ff - a["f"]) / max(1e-6, b["f"] - a["f"])
+                    return [a["pos"][j] + (b["pos"][j] - a["pos"][j]) * u for j in range(3)]
+            return ck[-1]["pos"]
         for fid, fs in fmap.items():
-            if fs.get("look") == "cam" and fid in keys:
+            if fid not in keys:
+                continue
+            top_cam = fs.get("look") == "cam"
+            cam_frames = {F(sid, rk.get("f", 0), N(sid) - 1) for rk in (fs.get("keys") or []) if rk.get("look") == "cam"}
+            if top_cam or cam_frames:
                 for k in keys[fid]:
-                    k["look"] = [round(v, 3) for v in ck[0]["pos"]]
+                    if top_cam or k["f"] in cam_frames or (cam_frames and k["f"] >= max(cam_frames)):
+                        k["look"] = [round(v, 3) for v in _ck_pos(k["f"])]
     else:
         pos, look, fov = _base_cam(sid, c, allow_prev=not s.get("cut"))
         if c.get("eye") in keys:

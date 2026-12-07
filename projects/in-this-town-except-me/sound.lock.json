@@ -2,45 +2,55 @@
   "tool": "scripts/sound.py v1",
   "film": "in-this-town-except-me",
   "mix": "projects/in-this-town-except-me/audio/mix.mp3",
-  "seconds": 111.2333,
+  "seconds": 114.0333,
   "built_from": {
-    "timing.json": "d04367b70ea8c528c4841d43a87160b02efb1955",
-    "sound.json": "81b5fcecf3e9da2b0ffc6f0e76f7e40cb76d25e5",
-    "narration.mp3": "3046abcf93551adb923e11447a3a35712ac00319"
+    "timing.json": "6759bbebeabe24a99cb1e0be1e48e60a774b2742",
+    "sound.json": "ee60964ba8920dcb1fafd7dfac71a7420c81d129",
+    "narration.mp3": "c622b0c44d1f4e7c7415266b7325294f887f9129"
   },
-  "mix_sha1": "b7b0085f82bb1f002dcd52a08e8fd533afc78e5f",
+  "mix_sha1": "b214542cf05712c5ffa78dbd21c59e690d45bef5",
   "music_sections": [
     {
       "from": "01",
       "mood": "town",
-      "at": 0.0
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
     },
     {
-      "from": "06",
+      "from": "04",
       "mood": "curious",
-      "at": 15.5
+      "at": 8.5
     },
     {
-      "from": "10",
-      "mood": "hope",
-      "at": 30.17
+      "from": "07",
+      "mood": "playful",
+      "at": 16.33
+    },
+    {
+      "from": "11",
+      "mood": "sad",
+      "at": 29.3
     },
     {
       "from": "13",
-      "mood": "tense",
-      "at": 41.5
+      "mood": "wonder",
+      "at": 35.5
     },
     {
-      "from": "17",
-      "mood": "sad",
-      "at": 57.57,
-      "track": "assets/music/in_this_town_sad.m4a"
-    },
-    {
-      "from": "26",
+      "from": "16",
       "mood": "hope",
-      "at": 97.17,
-      "track": "assets/music/InThisTownMusic.aac"
+      "at": 44.5
+    },
+    {
+      "from": "18",
+      "mood": "tense",
+      "at": 51.83
+    },
+    {
+      "from": "24",
+      "mood": "sad",
+      "at": 73.03,
+      "track": "assets/music/in_this_town_sad.m4a"
     }
   ],
   "music_file": {
@@ -57,74 +67,68 @@
       "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
     }
   ],
-  "beds": 3,
+  "beds": 4,
   "measured": {
-    "musicUnderVoiceDb": 18.1,
-    "secondsWithoutMusic": 1.2,
-    "bedsUnderVoiceDb": 25.8,
-    "sfx": 50,
-    "sfxPerMinute": 27.0,
-    "sfxKinds": 27,
-    "longestGapSeconds": 8.0,
-    "longestGapAt": 80.0,
+    "musicUnderVoiceDb": 16.4,
+    "secondsWithoutMusic": 2.4,
+    "bedsUnderVoiceDb": 24.7,
+    "sfx": 49,
+    "sfxPerMinute": 25.8,
+    "sfxKinds": 25,
+    "longestGapSeconds": 6.1,
+    "longestGapAt": 106.0,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 16.5,
-    "voiceOverRestWorstDb": 6.7,
+    "voiceOverRestMedianDb": 15.0,
+    "voiceOverRestWorstDb": 4.9,
     "voiceOverRestWorst": [
       {
-        "db": 6.7,
-        "t": 43.0,
-        "cue": "13",
+        "db": 4.9,
+        "t": 35.0,
+        "cue": "12",
         "sounding": [
-          "bell",
-          "riser"
+          "sting"
         ]
       },
       {
-        "db": 7.3,
-        "t": 1.2,
+        "db": 5.7,
+        "t": 0.2,
         "cue": "01",
         "sounding": [
           "sting"
         ]
       },
       {
-        "db": 7.9,
-        "t": 42.2,
-        "cue": "13",
+        "db": 6.4,
+        "t": 99.1,
+        "cue": "31",
         "sounding": [
-          "bell",
-          "riser"
+          "chime"
         ]
       },
       {
-        "db": 8.2,
-        "t": 4.1,
-        "cue": "02",
+        "db": 6.6,
+        "t": 25.4,
+        "cue": "09",
+        "sounding": []
+      },
+      {
+        "db": 7.2,
+        "t": 90.0,
+        "cue": "28",
+        "sounding": []
+      },
+      {
+        "db": 7.5,
+        "t": 43.9,
+        "cue": "15",
         "sounding": [
           "sparkle"
-        ]
-      },
-      {
-        "db": 10.1,
-        "t": 109.4,
-        "cue": "28",
-        "sounding": [
-          "ding"
-        ]
-      },
-      {
-        "db": 10.4,
-        "t": 107.5,
-        "cue": "28",
-        "sounding": [
-          "cheer"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.9
+    "limiterMaxDb": 0.6
   },
   "failures": []
 }

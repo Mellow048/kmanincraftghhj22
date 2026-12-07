@@ -1,40 +1,58 @@
-# In This Town, I Was Hated By Others.
+# In This Town, I Was Hated by Others
 
 ```narration
 # clip 01-hook
 [01] In this town, I was hated by others.
+
 # clip 02-flower-street
-[02] Every morning, the iron golem walked down the street handing bright poppies to all the other children.
-[03] When I stepped closer hoping for one, he stopped right over me and stared.
-[04] I looked away at my shoes, too scared to meet his eyes.
-[05] He did not give me a flower. Instead, he stepped right past me and handed one to another kid.
-# clip 03-copying-and-failing
-[06] So I tried my best to show the golem I was just a kid like them.
-[07] I waved just like they waved, and followed along while the others laughed and played.
-[08] I carried freshly baked bread to the market, but every villager hurried inside without looking back.
-# clip 04-reflection-and-pig-farm
-[09] Then I saw my reflection in the water well. Their faces were smooth, while mine was pale green zombie skin.
-[10] That gave me a desperate idea. Behind the pig farm, deep brown mud filled the pen.
-[11] I jumped straight into the mud and rubbed it across my face until I looked just like every other child.
-[12] That dusk I stepped back onto the lantern street in my mud coat, holding my breath.
-# clip 05-zombie-swarm-rescue
-[13] Suddenly the village alarm rang out as a huge swarm of zombies poured out of the dark!
-[14] There were way too many. Even our iron golem cracked under their blows and crashed to one knee.
-[15] Then the zombies spotted my muddy coat. To them, I looked like one small helpless villager kid.
-[16] Every zombie abandoned the fallen golem and came sprinting right after me into the dark woods!
-# clip 06-injured-golem-follows-sad
-[17] Through cracked stone eyes, the injured golem pushed himself off the grass, thinking a kid had just died for him.
-[18] Limping past dark trunks and twisted roots, he followed our footsteps deeper into the quiet forest.
-[19] The trees stood completely still. Not a single zombie was left anywhere in sight.
-[20] Until he stepped past an old pine and spotted me alone, slamming an oak trap door shut over every zombie trapped inside a pit.
-# clip 07-rain-reveal-and-poppy
-[21] I froze when I finally saw him. Heavy footsteps came closer, clutching one red poppy.
-[22] Then cold rain began falling from the night sky, washing the brown mud straight off my face.
-[23] I had forgotten my helmet. Now my green zombie face was bare. I looked down and squeezed my eyes shut.
-[24] Wait. Nothing happened? I opened my eyes, and the giant was holding that red poppy gently out to me.
-[25] Warm happy tears rolled down my cheeks as I reached up and held my very first flower.
-# clip 08-sunrise-finale
-[26] The next morning at sunrise, villagers pushed open their wooden doors and stepped into the amber light.
-[27] Every villager stopped and stared down the road, watching a tall silhouette march home from the forest.
-[28] Sitting proudly on the iron golem's shoulder with my poppy in hand, I was hated no more. Like and subscribe if you cheered too!
+[02] Every morning, the iron golem walked down the curving lane handing red flowers to all the other kids.
+[03] I walked right up, hoping he would give me one too.
+[04] He stopped right above me and stared straight down at my face.
+[05] I felt so small I looked down at my shoes.
+[06] Then he walked right past me and gave the flower to the kid beside me instead.
+
+# clip 03-trying
+[07] Maybe I just wasn't acting like them, so I tried copying everything the other kids did.
+[08] I waved and hopped along behind them while they laughed and played.
+[09] I even carried warm bread straight from the bakery to share with the villagers.
+[10] Nobody even looked at me. They shook their heads and shut their doors.
+
+# clip 04-reflection
+[11] Then I walked to the village well and looked down into the water.
+[12] In the reflection, their faces were smooth and clean, while mine was ugly mossy green.
+
+# clip 05-mud-and-acceptance
+[13] Wait. Behind the pig farm, thick brown mud filled the whole pen.
+[14] I jumped straight in, scooped the mud up, and rubbed it over my arms and face.
+[15] My green zombie skin was finally gone.
+[16] Nervous, I walked back into the square, and for the first time nobody ran away.
+[17] Even the iron golem paused beside me, nodded kindly, and handed me a red poppy.
+
+# clip 06-zombie-swarm
+[18] That night, the town bell rang out as a huge swarm of zombies poured out of the trees.
+[19] The iron golem charged straight in, swinging both arms and knocking them into the air!
+[20] One after another he threw them back, until more surrounded him from behind.
+[21] Too many hands dragged him down, cracking his stone body onto the grass.
+
+# clip 07-lure-and-trap
+[22] Wait. In this brown mud coat, I looked just like a defenseless kid.
+[23] So I waved both arms under the lantern light, and every zombie chased after me instead.
+[24] Injured and cracked, the golem pushed himself up and followed our tracks into the dark woods.
+[25] Meanwhile I jumped across my hidden pit, and the whole swarm tumbled right inside!
+[26] Just as I slammed the oak trap doors shut over the last zombie, I turned around and froze.
+
+# clip 08-rain-and-eyes
+[27] Heavy footsteps came closer while the golem carried one red flower.
+[28] Then cold rain began falling, washing every drop of brown mud right off my face.
+[29] I forgot my helmet at home. I had nowhere to hide, so I closed my eyes.
+
+# clip 09-mercy wait 1.3
+[30] Nothing happened?
+[31] Then I opened my eyes to see that the golem was handing me a flower.
+[32] Happy tears rolled down my cheeks as I took it in both hands.
+
+# clip 10-sunrise-home
+[33] The next morning, villagers opened their doors and stared down the sunlit street.
+[34] Everyone watched the golem walk home with a small green zombie sitting proudly on his shoulder.
+[35] From that sunrise on, I was hated no more. Like and subscribe if you cheered for us too!
 ```

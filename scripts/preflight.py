@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VALID_ACTS = {
     "tap", "wave", "talk", "point", "headDrop", "nod", "doubleTake", "shrug", "lift", "reach", "pose",
     "punch", "place", "knock", "press", "idea", "frame", "hipsHands", "armsCrossed", "headGrab", "panicJump",
-    "wipeBrow", "brushShoulder", "thumbsUp", "lookCam", "sit", "sigh", "fallBack", "hit", "bump", "giveUp",
+    "wipeBrow", "brushShoulder", "thumbsUp", "lookCam", "sit", "sigh", "fallBack", "golemSmash", "hit", "bump", "giveUp",
     "spawn", "hurt", "poof", "glowing", "tag", "captain", "phase", "aim", "charge", "fire", "swing", "cast",
     "cross", "bite", "stun", "roar", "hold", "drink", "block", "clank", "bell", "totem", "throw", "bed",
     "sitUp", "jumpOut", "wool", "curl", "kick", "wriggle", "fists", "sneeze", "scream", "armsUp", "carry",
@@ -36,6 +36,16 @@ VALID_ACTS = {
 BANNED_SET_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell"}
 VALID_SHADERS = {"default", "explainer-clean", "server-shaders", "server-shaders-night"}
 WALL_FACES = {"-z", "+z", "-x", "+x"}
+
+AI_SLOP_WORDS_RE = re.compile(
+    r"\b(?:delve|tapestry|testament|realm|beacon|symphony|embark|resonate|vibrant|bustling|pivotal|unprecedented|furthermore|moreover|additionally|basking)\b"
+)
+AI_SLOP_PHRASES_RE = re.compile(
+    r"\b(?:here'?s the (?:thing|kicker|catch)|not just [^.,!?]+ but\b|it (?:wasn't|isn't) (?:just|about) [^.,!?]+,? it (?:was|is)\b|what if i told you|have you ever wondered|in this video|let'?s break it down|little did (?:i|he|she|they|we) know|obsidian darkness|golden rays|shattered core|silent resolve)\b"
+)
+HOOK_FILLER_START_RE = re.compile(
+    r"^(?:hey guys|hello everyone|welcome back|so today|let me tell you|imagine a world)\b"
+)
 
 
 def _load_sound_vocab() -> tuple[set[str], set[str], set[str]]:
@@ -88,14 +98,21 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
         fail("narration.md missing or contains no `[01] ...` cues")
     hook_fillers = 0
     total_fillers = 0
+    ai_tell_hits: list[str] = []
     for idx_c, (cid, txt) in enumerate(cues.items()):
         low = txt.lower()
         fcnt = len(re.findall(r"\bnobody kn(?:ew|ows)\b", low))
         total_fillers += fcnt
         if idx_c < 3:
             hook_fillers += fcnt
+        if idx_c == 0 and HOOK_FILLER_START_RE.search(low):
+            warn(f"narration [{cid}]: opening line starts with throat-clearing filler — drop straight into conflict/curiosity (hook-craft)")
+        for m_slop in list(AI_SLOP_WORDS_RE.finditer(low)) + list(AI_SLOP_PHRASES_RE.finditer(low)):
+            ai_tell_hits.append(f"[{cid}] '{m_slop.group(0)}'")
         for hw in re.findall(r"\b[a-zA-Z]+-[a-zA-Z]+\b", txt):
             warn(f"narration [{cid}]: hyphenated '{hw}' may fail PocketSphinx --require-alignment (write as separate words)")
+    if ai_tell_hits:
+        warn(f"narration.md has AI/'wise-old-man' cliché phrasing ({', '.join(ai_tell_hits[:4])}) — rewrite naturally per human-writing / ai-tells.md")
     if hook_fillers >= 2 or total_fillers >= 3:
         warn("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
 

@@ -94,7 +94,9 @@ export type MobCue = { at?: [number, number, number]; facing?: number; walk?: bo
   /** itw-03 R1a: the house on this mob's back this frame (BackHouse.ts) */
   backHouse?: BackHouseCue;
   /** mud coating 0..1 (rain wash-off reveal) */
-  mud?: number };
+  mud?: number;
+  /** water-reflection clone styling */
+  mirror?: { alpha?: number; tint?: string } };
 /** per-frame direction for a resting prop: position, rotation (rad), hidden */
 export type PropCue = { at?: [number, number, number]; rot?: [number, number, number]; hidden?: boolean };
 
@@ -288,7 +290,7 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   const hasGlasses = mainTex.includes("felint") || mainTex.includes("explainer_maya");
   const hasCrown = mainTex.includes("server_owner");
   const body = <Mob model={model} skin={skin} slots={slots} at={at} facing={cue?.facing ?? m.facing} baby={m.baby} held={cur?.obj ?? null} grip={cur?.grip} heldPop={pb ? pb.pop : cue?.heldPop} tip={cue?.tip} onParts={glow || reg || armorOn ? onParts : undefined} tilt={cue?.tilt} swell={cue?.swell} white={cue?.white} raid={raid}
-    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, glasses: hasGlasses, crown: hasCrown, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
+    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, baby: m.baby, mirror: cue?.mirror, glasses: hasGlasses, crown: hasCrown, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
   // spawn pop: scale about the feet
   const shown = sc === 1 ? body : <group position={at} scale={Math.max(0.001, sc)}><group position={[-at[0], -at[1], -at[2]]}>{body}</group></group>;
   return house ? <>{shown}<primitive object={bhHolder} /></> : shown;
@@ -341,7 +343,9 @@ const CastActor: React.FC<{ c: CompiledWorld["characters"][number]; lw: LoadedWo
   );
 };
 
-export const Actors: React.FC<{ lw: LoadedWorld; cues?: CastCues; mobCues?: (id: string, frame: number) => MobCue | undefined; propCues?: (id: string, frame: number) => PropCue | undefined; /** dir.motion "vanilla" */ vanilla?: boolean }> = ({ lw, cues, mobCues, propCues, vanilla }) => {
+export type WaterReflectionSpec = { actor: string; waterY: number; alpha?: number; tint?: string; zOffset?: number };
+
+export const Actors: React.FC<{ lw: LoadedWorld; cues?: CastCues; mobCues?: (id: string, frame: number) => MobCue | undefined; propCues?: (id: string, frame: number) => PropCue | undefined; /** dir.motion "vanilla" */ vanilla?: boolean; waterReflections?: WaterReflectionSpec[] }> = ({ lw, cues, mobCues, propCues, vanilla, waterReflections }) => {
   const frame = useMcFrame();
 
   const t = frame / KEY_FPS, age = t * 20;
@@ -412,6 +416,17 @@ export const Actors: React.FC<{ lw: LoadedWorld; cues?: CastCues; mobCues?: (id:
         return m.baby || riders.has(m.id) ? <group key={m.id} ref={(g) => { if (g) wraps.current.set(m.id, g); else wraps.current.delete(m.id); }}>{a}</group> : a;
       })}
       {world.mobs.flatMap((m, i) => (strobes[i] ?? []).map((c) => <MobActor key={c.key} m={m} lw={lw} age={c.age} held={NONE} cue={c.cue} vanilla={vanilla} />))}
+      {waterReflections?.map((wr, idx) => {
+        const mi = world.mobs.findIndex((x) => x.id === wr.actor);
+        if (mi < 0) return null;
+        const m = world.mobs[mi], cue = cuesNow[mi], mirror = { alpha: wr.alpha ?? 0.58, tint: wr.tint ?? "#8ad4ff" };
+        const ripX = Math.sin(frame * 0.28 + idx) * 0.015;
+        return (
+          <group key={`wr-${wr.actor}-${idx}`} position={[ripX, wr.waterY * 2, wr.zOffset ?? 0]} scale={[1, -1, 1]}>
+            <MobActor m={{ ...m, id: `${m.id}-refl` }} lw={lw} age={age} held={NONE} cue={{ ...(cue ?? {}), mirror }} vanilla={vanilla} />
+          </group>
+        );
+      })}
       {world.props.filter((p) => p.at).map((p) => <RestingProp key={p.id} p={p} lw={lw} age={age} cue={propCues?.(p.id, frame)} />)}
       {world.characters.map((c) => <CastActor key={c.id} c={c} lw={lw} t={t} held={heldBy(c.id)} cue={cues?.(c.id, t)} />)}
     </>

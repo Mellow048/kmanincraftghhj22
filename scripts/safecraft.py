@@ -96,7 +96,7 @@ BANNED_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell"
 CANONICAL_ACTS = {
     "tap", "wave", "talk", "point", "headDrop", "nod", "doubleTake", "shrug", "lift", "reach", "pose",
     "punch", "place", "knock", "press", "idea", "frame", "hipsHands", "armsCrossed", "headGrab", "panicJump",
-    "wipeBrow", "brushShoulder", "thumbsUp", "lookCam", "sit", "sigh", "fallBack", "hit", "bump", "giveUp",
+    "wipeBrow", "brushShoulder", "thumbsUp", "lookCam", "sit", "sigh", "fallBack", "golemSmash", "hit", "bump", "giveUp",
     "spawn", "hurt", "poof", "glowing", "tag", "captain", "phase", "aim", "charge", "fire", "swing", "cast",
     "cross", "bite", "stun", "roar", "hold", "drink", "block", "clank", "bell", "totem", "throw", "bed",
     "sitUp", "jumpOut", "wool", "curl", "kick", "wriggle", "fists", "sneeze", "scream", "armsUp", "carry",

@@ -1,258 +1,287 @@
 #!/usr/bin/env python3
 """
-Multi-world, multi-district stage builder for `in-this-town-except-me`:
-  4 distinct isolated sets (`maxCuts = 3`) + distinct 14-18m neighborhoods inside `village-day`
-  so zero scenes are ever camped or reused endlessly:
-
-  1. `village-day` (Shots 01-12, open +Z street corridor z=3..7, x=-30..92):
-       - Flower Street West  (x = -28..-8)  : sunlit pastel cottages, red poppy borders (`01-04`)
-       - Town Square East    (x = -6..5)    : flower fountain terrace & lane (`05`)
-       - Courtyard & Stalls  (x = 6..18)    : market spruce stalls, berry pots (`06-07`)
-       - Market Bakery       (x = 22..33)   : oak-stone bakery, lit furnace, archway (`08`)
-       - Stone Water Well    (x = 36..46)   : roofed cobble well w/ clear blue water basin (`09`)
-       - Muddy Pig Farm Pen  (x = 50..68)   : red/oak pig barn, low slab pen, mud + packed_mud pit (`10-11`)
-       - Dusk Lantern Avenue (x = 74..90)   : shady oak posts & warm street lanterns (`12`)
-
-  2. `village-night` (Shots 13-17, Outskirts Watch Gate & Grass Trail x=84..124, sky=night):
-       - Bell Watch Gate     (x = 92..106)  : stone belfry & cobbled outskirts gate (`13-15`, `17`)
-       - Forest Trailhead    (x = 108..122) : dark mossy border leading into the spruce woods (`16`)
-
-  3. `forest-night` (Shots 18-25, Deep Spruce & Dark-Oak Woods + Earthen Pit x=-4..56, sky=night):
-       - Winding Roots Trail (x = 2..20)    : dark_oak_log & spruce trunks, mossy floor (`18`)
-       - Empty Moonlight Glade (x = 22..33) : quiet moonlit clearing (`19`)
-       - Old Pine & 3x3 Pit  (x = 34..52)   : carved coarse_dirt pit (y=-5..-1) topped by oak_trapdoor at y=-1 (`20-25`)
-
-  4. `sunrise-street` (Shots 26-28, Golden Dawn Cottages & Flower Avenue x=-28..22, sky=sunset):
-       - Dawn Cottages       (x = -26..-8)  : oak cottages w/ opening Doors (`26`)
-       - Sunrise Flower Ave  (x = -6..20)   : glowing eastern avenue back from the forest (`27-28`)
+Organic multi-set world builder for `in-this-town-except-me`.
+Never builds a ruler-straight village! Uses winding curved paths, buildings on both sides & staggered
+heights, open water mirror well basin (`water` surface at y=-1 over deep cobble pool so `waterReflections`
+shimmer clearly), sunken muddy pig hollow, multi-angle night plaza, open/closed forest trap pit, and
+warm sunrise village doors.
 """
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from safecraft import Stage
+from safecraft import Stage  # noqa: E402
 
 
-def build_flower_cottage(st: Stage, x0: int, z0: int, w: int, d: int, wall: str, roof: str, door: bool = True) -> dict:
-    info = st.add_house(x0, z0=z0, w=w, d=d, wall=wall, roof=roof, door=door, lanterns=True)
-    # Flower bed boxes flanking front door (pops with red poppies)
-    dz = z0 + d
-    for fx in range(x0, x0 + w):
-        if fx != info["door_at"][0]:
-            st.set(fx, -1, dz, "grass_block")
-            if (fx + x0) % 2 == 0:
-                st.set(fx, 0, dz, "poppy")
+def _add_curved_road(st: Stage, pts: list[tuple[float, float]], width: int = 3, block_a: str = "dirt_path", block_b: str = "cobblestone") -> None:
+    """Paint a winding 3-wide village lane through waypoints without any straight ruler look."""
+    for i in range(len(pts) - 1):
+        x0, z0 = pts[i]
+        x1, z1 = pts[i + 1]
+        steps = max(4, int(math.hypot(x1 - x0, z1 - z0) * 2))
+        for s in range(steps + 1):
+            u = s / steps
+            cx = round(x0 + (x1 - x0) * u)
+            cz = round(z0 + (z1 - z0) * u)
+            r = width // 2
+            for dx in range(-r, r + 1):
+                for dz in range(-r, r + 1):
+                    blk = block_b if (cx + cz + dx) % 7 == 0 else block_a
+                    st.set(cx + dx, -1, cz + dz, blk)
+
+
+def _add_cottages_plains(st: Stage, x0: int, z0: int, w: int = 6, d: int = 5, h: int = 4, wall: str = "oak_planks", trim: str = "oak_log", roof: str = "spruce_planks", door_side: str = "south", door_open: bool = False) -> dict:
+    """Custom Minecraft Plains cottage with corner log pillars, cobble foundation, gable roof & door on given side."""
+    # Cobble base + plank walls
+    for x in range(x0, x0 + w):
+        for z in range(z0, z0 + d):
+            st.set(x, -1, z, "cobblestone")
+            st.set(x, h - 1, z, roof)
+    for y in range(0, h - 1):
+        for x in range(x0, x0 + w):
+            for z in range(z0, z0 + d):
+                edge_x = x in (x0, x0 + w - 1)
+                edge_z = z in (z0, z0 + d - 1)
+                if not (edge_x or edge_z):
+                    continue
+                is_pillar = edge_x and edge_z
+                blk = trim if is_pillar else ("cobblestone" if y == 0 else wall)
+                st.set(x, y, z, blk)
+    # Pitched roof ridge
+    for rx in range(x0 - 1, x0 + w + 1):
+        for rz in range(z0, z0 + d):
+            st.set(rx, h, rz, roof)
+    if d >= 5:
+        for rx in range(x0, x0 + w):
+            for rz in range(z0 + 1, z0 + d - 1):
+                st.set(rx, h + 1, rz, roof)
+    # Windows & doorway
+    mx, mz = x0 + w // 2, z0 + d // 2
+    if door_side == "south":
+        door_at = [mx, 0, z0 + d - 1]
+        front = [mx, 0.0, float(z0 + d + 1)]
+        st.pop(mx, 0, z0 + d - 1)
+        st.pop(mx, 1, z0 + d - 1)
+        if not door_open:
+            st.set(mx, 0, z0 + d - 1, "oak_door_lower")
+            st.set(mx, 1, z0 + d - 1, "oak_door_upper")
+        if w >= 5:
+            st.set(x0 + 1, 1, z0 + d - 1, "glass")
+            st.set(x0 + w - 2, 1, z0 + d - 1, "glass")
+        st.set(mx - 1, 1, z0 + d, "lantern")
+    elif door_side == "west":
+        door_at = [x0, 0, mz]
+        front = [float(x0 - 1), 0.0, float(mz)]
+        st.pop(x0, 0, mz)
+        st.pop(x0, 1, mz)
+        if not door_open:
+            st.set(x0, 0, mz, "oak_door_lower")
+            st.set(x0, 1, mz, "oak_door_upper")
+        st.set(x0 - 1, 1, mz - 1, "lantern")
+    else:  # east
+        door_at = [x0 + w - 1, 0, mz]
+        front = [float(x0 + w), 0.0, float(mz)]
+        st.pop(x0 + w - 1, 0, mz)
+        st.pop(x0 + w - 1, 1, mz)
+        if not door_open:
+            st.set(x0 + w - 1, 0, mz, "oak_door_lower")
+            st.set(x0 + w - 1, 1, mz, "oak_door_upper")
+        st.set(x0 + w, 1, mz - 1, "lantern")
+    return {"door_at": door_at, "front": front}
+
+
+def build_village_day(sets_dir: Path) -> None:
+    st = Stage(sky="day", fog_near=28, fog_far=104)
+    st.set_ground(x0=-34, x1=64, z0=-20, z1=20, top="grass_block", path_z=None)
+
+    # Terraced rolling Plains hills in back (-Z) & meadow flowers/tall trees
+    st.fill(-34, 0, -20, 64, 0, -14, "grass_block")
+    st.fill(-28, 1, -20, 18, 1, -17, "grass_block")
+    st.fill(10, 0, -13, 30, 0, -10, "farmland[moisture=7]")
+    for fx in range(11, 29, 2):
+        for fz in (-12, -11):
+            st.set(fx, 1, fz, "wheat[age=7]")
+    st.add_trees([-30, -24, -15, -3, 12, 26, 36, 48, 56], z=-14, h=5)
+    # Foreground meadow dressings only (`short_grass`/poppies/dandelions along z=+8..+11 so camera corridor z>=7 stays 100% unobstructed!)
+    for fx, fz in [(-26, 10), (-12, 11), (10, 10), (32, 10), (48, 10)]:
+        st.set(fx, 0, fz, "short_grass")
+        st.set(fx + 1, 0, fz, "poppy" if fx % 2 == 0 else "dandelion")
+
+    # Winding curved main road (west flower curve -> crossroads square -> east fork to well & pig hollow!)
+    _add_curved_road(st, [(-28, 6), (-18, 5), (-8, 2), (2, 1), (10, 4), (20, 4), (28, 3), (38, 5), (46, 3)], width=3)
+    # Cross-street branching North-South through Town Square (`x=2..5`) & Bakery bend (`x=14..18`)
+    _add_curved_road(st, [(3, -9), (3, -2), (3, 7), (4, 12)], width=3, block_a="cobblestone", block_b="dirt_path")
+
+    # Scatter village poppies & dandelions naturally along the curved lanes (NOT straight rows!)
+    for px, pz in [(-24, 3), (-21, 8), (-14, 2), (-9, 5), (0, -2), (8, 1), (14, 7), (29, 6), (34, 2)]:
+        st.set(px, 0, pz, "poppy" if (px + pz) % 2 == 0 else "dandelion")
+        st.set(px + 1, 0, pz + (1 if px % 2 == 0 else -1), "short_grass")
+
+    # --- 1. West Curved Cottages (`x=-26..-10`) staggered on BOTH sides of winding path ---
+    _add_cottages_plains(st, -25, -4, w=6, d=5, h=4, wall="oak_planks", roof="spruce_planks", door_side="south")
+    _add_cottages_plains(st, -16, -6, w=7, d=5, h=4, wall="white_concrete", roof="oak_planks", door_side="south")
+    # South-side smaller garden shed tucked cleanly on left foreground bend (`z=9..12`, behind hook cam!)
+    _add_cottages_plains(st, -24, 9, w=5, d=4, h=3, wall="spruce_planks", roof="cobblestone", door_side="south")
+    st.add_lamp(-19, 3, lit=True)
+    st.add_lamp(-9, 0, lit=True)
+
+    # --- 2. Central Crossroads Town Square & Stalls (`x=-5..10`) ---
+    for x in range(-4, 9):
+        for z in range(-2, 5):
+            st.set(x, -1, z, "cobblestone" if (x + z) % 3 else "stone_bricks")
+    # Church / Clock Tower facing EAST onto square (`x=-4..-1, z=-9..-4`)
+    ct = st.add_clock_tower(-4, z0=-10, h=9)
+    # Market Bakery diagonal on North-East side of square (`x=8..14, z=-7..-2`)
+    bak = _add_cottages_plains(st, 8, -7, w=7, d=5, h=4, wall="oak_planks", roof="bricks", door_side="south")
+    st.set(10, 0, -1, "oak_planks")
+    st.set(11, 0, -1, "oak_planks")
+    st.set(12, 0, -1, "barrel")
+    st.set(10, 1, -1, "hay_block")
+    st.set(9, 0, 5, "oak_log")
+    st.set(9, 1, 5, "lantern")
+    # Foreground garden bench & flower cart on South-West corner of square (`z=6..8`)
+    st.set(-3, 0, 7, "oak_stairs_n")
+    st.set(-2, 0, 7, "oak_stairs_n")
+    st.set(-1, 0, 7, "flower_pot")
+
+    # --- 3. Open Water Well Mirror Basin (`x=19..27, z=-2..6`) ---
+    # Deep open-topped reflection basin (`y=-3` cobble floor, water plane ONLY at `y=-1` across x=21..24, z=0..3)
+    # Completely flush stone-brick deck around all 4 edges (top=0.0) & posts ONLY at far back z=-2 so 360 camera never clips!
+    for x in range(20, 26):
+        for z in range(-1, 5):
+            st.set(x, -3, z, "cobblestone")
+            st.set(x, -2, z, "air")
+            if 21 <= x <= 24 and 0 <= z <= 3:
+                st.set(x, -1, z, "water")
             else:
-                st.set(fx, 0, dz, "dandelion")
-    return info
+                st.set(x, -1, z, "stone_bricks")
+    # Decorative lanterns strictly behind basin on z=-2 (`y=0..2`) — zero obstruction over water or approach lanes
+    for wx in (20, 25):
+        st.set(wx, 0, -2, "cobblestone")
+        st.set(wx, 1, -2, "oak_log")
+        st.set(wx, 2, -2, "lantern")
+
+    # --- 4. Muddy Pig Farm Hollow (`x=36..49, z=-4..8`) tucked off curved bend ---
+    for x in range(36, 48):
+        for z in range(-2, 7):
+            is_border = x in (36, 47) or z in (-2, 6)
+            if is_border:
+                st.set(x, -1, z, "coarse_dirt")
+                if not (x in (36, 37) and z in (2, 3)):  # open gate on west corner (`36, 2..3`)
+                    is_corner = (x in (36, 47) and z in (-2, 6)) or (x in (36, 41, 47) and z in (-2, 6))
+                    st.set(x, 0, z, "oak_log" if is_corner else "oak_slab_bot")
+            elif 38 <= x <= 45 and 0 <= z <= 4:
+                # Deep sunken pig mud wallow (`y=-1` mud/packed_mud/water puddle!)
+                st.set(x, -2, z, "mud")
+                st.set(x, -1, z, "mud" if (x + z) % 3 else "packed_mud")
+            else:
+                st.set(x, -1, z, "coarse_dirt")
+    st.set(37, 0, -1, "hay_block")
+    st.set(38, 0, -1, "hay_block")
+    st.set(37, 1, -1, "lantern")
+    st.set(45, 0, -1, "barrel")
+    st.set(46, 0, -1, "hay_block")
+    st.set(44, 0, 5, "oak_slab_bot")
+
+    Stage.write_variant(sets_dir, "village-day", st.build_voxel("village-day"), backdrop_seed=19)
+    return {"bell_at": ct["bell_at"], "bak_door": bak["door_at"]}
 
 
-def build_village_day() -> Stage:
-    st = Stage(sky="day", fog_near=32, fog_far=96)
-    st.set_ground(x0=-32, x1=94, z0=-14, z1=22, path_z=(4, 7), path_block="cobblestone")
-    # Street paving variety
-    st.fill(-26, -1, 4, -8, -1, 7, "stone_bricks")
-    st.fill(8, -1, 4, 18, -1, 7, "mossy_cobblestone")
-    st.fill(74, -1, 4, 92, -1, 7, "stone_bricks")
-    # Distant oak backdrop kept at z <= -8 so foliage never blocks cameras
-    st.add_trees([-29, -15, -1, 19, 35, 48, 70, 81, 91], z=-9, h=5)
+def build_village_night(sets_dir: Path) -> None:
+    st = Stage(sky="night", fog_near=18, fog_far=72)
+    st.set_ground(x0=-20, x1=36, z0=-18, z1=18, top="grass_block", path_z=None)
 
-    # 1. Flower Street Cottages (x = -28..4)
-    build_flower_cottage(st, -26, z0=-3, w=6, d=5, wall="oak_planks", roof="bricks")
-    build_flower_cottage(st, -17, z0=-3, w=6, d=5, wall="white_concrete", roof="spruce_planks")
-    build_flower_cottage(st, -7, z0=-3, w=6, d=5, wall="birch_planks", roof="oak_planks")
-    for lx in (-20, -10, 0, 5):
-        st.add_lamp(lx, 2, lit=True)
+    # Matching Town Square + East Dark Pine Escape Trail (`x=14..32`)
+    _add_curved_road(st, [(-14, 4), (-4, 2), (4, 3), (12, 4), (22, 3), (32, 5)], width=3, block_a="cobblestone", block_b="mossy_cobblestone")
+    _add_curved_road(st, [(3, -10), (3, 1), (3, 9)], width=3, block_a="dirt_path", block_b="cobblestone")
 
-    # 2. Sunny Courtyard & Market Stalls (x = 7..19) — pushed back z=-3..1 so z=2..7 foreground stays 100% open!
-    for sx in (8, 14):
-        st.fill(sx, -1, -3, sx + 4, -1, 1, "oak_planks")
-        st.fill(sx, 0, -3, sx + 4, 0, -3, "spruce_planks")
-        st.set(sx, 1, -3, "flower_pot")
-        st.set(sx + 2, 0, 0, "barrel")
-        st.set(sx + 3, 0, 0, "hay_block")
-        for py in range(0, 3):
-            st.set(sx, py, 1, "oak_log")
-            st.set(sx + 4, py, 1, "oak_log")
-        st.fill(sx, 3, -3, sx + 4, 3, 1, "bricks")
-        st.fill(sx + 1, 3, -1, sx + 3, 3, 1, "white_concrete")
+    ct = st.add_clock_tower(-4, z0=-10, h=9)
+    _add_cottages_plains(st, 8, -7, w=7, d=5, h=4, wall="oak_planks", roof="bricks", door_side="south")
+    _add_cottages_plains(st, -14, -7, w=6, d=5, h=4, wall="spruce_planks", roof="cobblestone", door_side="south")
+
+    # Warm pools of lantern light across night plaza + dark trees flanking back & far east ridge (`z <= -10`)
+    st.add_trees([-16, -8, 18, 24, 29, 34], z=-11, h=6)
+    for lx, lz in [(-7, -2), (5, -2), (14, -2), (22, -2)]:
+        st.add_lamp(lx, lz, lit=True)
+
+    Stage.write_variant(sets_dir, "village-night", st.build_voxel("village-night"), backdrop_seed=44)
+
+
+def build_forest_sets(sets_dir: Path) -> None:
+    def _forest_base(pit_closed: bool) -> Stage:
+        st = Stage(sky="night", fog_near=14, fog_far=56)
+        st.set_ground(x0=-4, x1=48, z0=-16, z1=16, top="podzol", path_z=None)
+        # Organic mossy forest floor & elevated dark ridge
+        for fx in range(-4, 48, 2):
+            for fz in range(-14, 14, 3):
+                if (fx * 7 + fz * 11) % 5 == 0 and not (31 <= fx <= 38 and 1 <= fz <= 7):
+                    st.set(fx, -1, fz, "coarse_dirt" if fx % 4 else "grass_block")
+        _add_curved_road(st, [(0, 4), (10, 3), (18, 5), (27, 4), (33, 4), (40, 4)], width=3, block_a="coarse_dirt", block_b="podzol")
+
+        # Tall dark spruce pines staggered along winding forest (keeping trunks cleanly outside z=-5..+8 camera/action corridor!)
+        for px, pz, h in [(4, -7, 6), (11, -8, 7), (17, -7, 6), (24, -7, 7), (31, -7, 6), (40, -7, 7), (9, 10, 5), (22, 10, 5), (41, 10, 6)]:
+            for yy in range(0, h):
+                st.set(px, yy, pz, "spruce_log")
+            for dx in range(-2, 3):
+                for dz in range(-2, 3):
+                    if abs(dx) + abs(dz) <= 3:
+                        st.set(px + dx, h - 1, pz + dz, "spruce_leaves")
+                        if abs(dx) <= 1 and abs(dz) <= 1:
+                            st.set(px + dx, h, pz + dz, "spruce_leaves")
+            st.set(px, h + 1, pz, "spruce_leaves")
+
+        st.add_lamp(29, -2, lit=True)  # one dim forest lantern post by the north edge of trail bend
+
+        # 3x3 Dug Zombie Pit (`x=34..36, z=3..5, y=-4..-1`)
+        for x in range(33, 38):
+            for z in range(2, 7):
+                in_pit = (34 <= x <= 36) and (3 <= z <= 5)
+                if in_pit:
+                    st.set(x, -4, z, "cobblestone")
+                    for yy in (-3, -2):
+                        st.set(x, yy, z, "air")
+                    st.set(x, -1, z, "oak_trapdoor" if pit_closed else "air")
+                else:
+                    for yy in (-4, -3, -2, -1):
+                        st.set(x, yy, z, "coarse_dirt" if yy == -1 else "stone")
+        return st
+
+    Stage.write_variant(sets_dir, "forest-open", _forest_base(pit_closed=False).build_voxel("forest-open"), backdrop_seed=71)
+    Stage.write_variant(sets_dir, "forest-closed", _forest_base(pit_closed=True).build_voxel("forest-closed"), backdrop_seed=71)
+
+
+def build_sunrise_street(sets_dir: Path) -> list[list[int]]:
+    st = Stage(sky="sunset", fog_near=32, fog_far=108)
+    st.set_ground(x0=-24, x1=28, z0=-18, z1=18, top="grass_block", path_z=None)
+
+    # Golden sunrise curved street matching the town's layout (winding around staggered open cottages!)
+    _add_curved_road(st, [(-22, 6), (-12, 4), (-2, 2), (8, 3), (18, 4), (26, 4)], width=3, block_a="cobblestone", block_b="dirt_path")
+    st.add_trees([-18, -8, 12, 22], z=-12, h=5)
+    for fx in range(-18, 22, 4):
+        st.set(fx, 0, -1 if fx % 2 == 0 else 7, "poppy")
+        st.set(fx + 1, 0, 7 if fx % 2 == 0 else -1, "dandelion")
+
+    # 3 staggered Plains cottages with empty doorway slots (`door_open=True`) for animated swinging Doors!
+    c1 = _add_cottages_plains(st, -17, -4, w=6, d=5, h=4, wall="oak_planks", roof="spruce_planks", door_side="south", door_open=True)
+    c2 = _add_cottages_plains(st, -7, -6, w=7, d=5, h=4, wall="white_concrete", roof="bricks", door_side="south", door_open=True)
+    c3 = _add_cottages_plains(st, 4, -5, w=6, d=5, h=4, wall="oak_planks", roof="oak_planks", door_side="south", door_open=True)
+    # Restore closed oak_door blocks cleanly into base set (`Doors.tsx` animates `open` keys cleanly on solid door cells!)
+    for d in (c1["door_at"], c2["door_at"], c3["door_at"]):
+        st.set(d[0], d[1], d[2], "oak_door_lower")
+        st.set(d[0], d[1] + 1, d[2], "oak_door_upper")
+
+    st.add_lamp(-10, 1, lit=True)
+    st.add_lamp(2, 1, lit=True)
     st.add_lamp(13, 1, lit=True)
 
-    # 3. Village Market Bakery (x = 22..33)
-    st.fill(23, -1, -3, 32, -1, 2, "stone_bricks")
-    st.fill(23, 0, -3, 32, 3, -3, "bricks")
-    st.fill(23, 0, -3, 23, 3, 2, "bricks")
-    # Open right/back doorway for elders to walk inside at [29, 0, -2] (keep z=1..3 completely clear!)
-    st.fill(24, 4, -3, 32, 4, 2, "dark_oak_planks")
-    st.set(25, 0, -2, "furnace")
-    st.set(26, 0, -2, "furnace")
-    st.fill(24, 0, 0, 27, 0, 0, "oak_planks")  # low bakery counter back at z=0
-    st.set(24, 1, 0, "cake")
-    st.set(27, 1, 0, "lantern")
-    st.add_lamp(22, 2, lit=True)
-
-    # 4. Stone Water Well (x = 37..45) — open-front low stone rim around crystal blue water at [40..42, 0, 0..1]
-    st.fill(38, -1, -2, 44, -1, 3, "cobblestone")
-    for wx in range(39, 44):
-        for wz in range(-2, 3):
-            if wx in (39, 43) or wz in (-2, 2):
-                st.set(wx, 0, wz, "stone_bricks" if wz < 2 else "stone_slab_bot")
-    for wx in (40, 41, 42):
-        for wz in (-1, 0, 1):
-            st.set(wx, -1, wz, "cobblestone")
-            st.set(wx, 0, wz, "water")
-    # Roof posts ONLY on back corners (z=-2) so front +Z view into water well is 100% open!
-    for px in (39, 43):
-        st.set(px, 1, -2, "oak_log")
-        st.set(px, 2, -2, "oak_log")
-    st.fill(39, 3, -2, 43, 3, 0, "spruce_planks")
-    st.set(41, 2, 0, "lantern")
-
-    # 5. Muddy Pig Farm Pen (x = 50..68) — sunken mud blocks & LOW z=5 slab border (walkway z=6.2 clear!)
-    st.fill(51, -1, -4, 65, -1, 0, "cobblestone")
-    st.fill(52, 0, -4, 64, 3, -4, "bricks")
-    st.fill(52, 4, -4, 64, 4, 0, "oak_planks")
-    for hay_x in (53, 54, 62, 63):
-        st.set(hay_x, 0, -3, "hay_block")
-    st.set(54, 1, -3, "hay_block")
-    st.set(58, 2, 0, "lantern")
-    # Muddy Pen floor (x=52..65, z=1..5)
-    st.fill(52, -1, 1, 65, -1, 5, "mud")
-    for mx, mz in ((53, 2), (55, 4), (58, 2), (61, 4), (63, 3), (57, 5)):
-        st.set(mx, -1, mz, "packed_mud")
-    for cx, cz in ((52, 5), (56, 1), (60, 4), (64, 2)):
-        st.set(cx, -1, cz, "coarse_dirt")
-    for px in (52, 58, 66):
-        st.set(px, 0, 1, "oak_log")
-        st.set(px, 0, 5, "oak_log")
-    for rx in range(53, 66):
-        if rx not in (54, 55, 56, 57, 58, 66):
-            st.set(rx, 0, 5, "oak_slab_bot")
-    for rz in range(2, 5):
-        st.set(52, 0, rz, "oak_slab_bot")
-        st.set(66, 0, rz, "oak_slab_bot")
-    st.add_lamp(50, 1, lit=True)
-    st.add_lamp(66, 1, lit=True)
-
-    # 6. Dusk Lantern Avenue (x = 72..90)
-    build_flower_cottage(st, 74, z0=-3, w=6, d=5, wall="spruce_planks", roof="dark_oak_planks")
-    for lx in (72, 79, 86, 90):
-        st.add_lamp(lx, 2, lit=True)
-
-    return st
-
-
-def build_village_night() -> Stage:
-    st = Stage(sky="night", fog_near=20, fog_far=64)
-    st.set_ground(x0=82, x1=128, z0=-14, z1=22, path_z=(4, 7), path_block="cobblestone")
-    st.fill(108, -1, 4, 126, -1, 7, "mossy_cobblestone")
-    st.add_trees([85, 90, 108, 114, 120], z=-9, h=5)
-
-    # Outskirts Bell Tower (x = 93..98)
-    st.add_clock_tower(93, z0=-3, h=11)
-    build_flower_cottage(st, 85, z0=-3, w=6, d=5, wall="spruce_planks", roof="dark_oak_planks")
-
-    # Broken Stone Village Arch Towers kept safely back at z = -1..0 so road z=4..7 & cam z>=8 never hit blocks
-    for tx in (102, 103):
-        for ty in range(0, 5):
-            st.set(tx, ty, 0, "cracked_stone")
-        st.set(tx, 5, 0, "stone_bricks")
-    st.set(102, 2, 1, "lantern")
-    for bx in (100, 106, 112, 118):
-        st.add_lamp(bx, 1, lit=True)
-
-    # Low stone wall border kept cleanly at z=0
-    for wx in range(100, 105):
-        st.set(wx, 0, 0, "mossy_cobblestone")
-    # Spruce forest edge trees on far east (x >= 116)
-    for fx, fz in ((115, -5), (119, -4), (122, -6)):
-        for fy in range(0, 6):
-            st.set(fx, fy, fz, "spruce_log")
-        st.fill(fx - 2, 4, fz - 2, fx + 2, 5, fz + 2, "spruce_leaves")
-
-    return st
-
-
-def build_forest_night() -> Stage:
-    st = Stage(sky="night", fog_near=18, fog_far=58)
-    st.set_ground(x0=-6, x1=60, z0=-14, z1=22, top="podzol", path_z=(4, 6), path_block="coarse_dirt")
-    for gx in range(-2, 56, 3):
-        for gz in (-4, 0, 2, 8, 10):
-            if (gx + gz) % 2 == 0:
-                st.set(gx, -1, gz, "coarse_dirt")
-            else:
-                st.set(gx, -1, gz, "grass_block")
-        if gx % 6 == 0:
-            st.set(gx, 0, -2, "fern")
-            st.set(gx + 1, 0, 2, "short_grass")
-
-    # Tall Dark-Oak & Spruce forest trunks kept cleanly at z <= 1 (leaves z <= 2 so cameras at z>=8 never clip foliage!)
-    for i, (tx, tz, trunk, leaves, h) in enumerate([
-        (2, -3, "dark_oak_log", "spruce_leaves", 7),
-        (7, -6, "spruce_log", "spruce_leaves", 8),
-        (12, -2, "spruce_log", "spruce_leaves", 7),
-        (18, -5, "dark_oak_log", "oak_leaves", 8),
-        (23, -3, "spruce_log", "spruce_leaves", 7),
-        (29, -6, "dark_oak_log", "spruce_leaves", 8),
-        (34, -2, "spruce_log", "spruce_leaves", 8),
-        (41, -5, "dark_oak_log", "spruce_leaves", 8),
-        (48, -2, "spruce_log", "spruce_leaves", 7),
-        (54, -4, "dark_oak_log", "spruce_leaves", 8),
-    ]):
-        for y in range(0, h):
-            st.set(tx, y, tz, trunk)
-        st.fill(tx - 2, h - 2, tz - 2, tx + 2, h - 1, min(1, tz + 2), leaves)
-        st.fill(tx - 1, h, tz - 1, tx + 1, h + 1, min(1, tz + 1), leaves)
-        if i % 2 == 0:
-            st.set(tx, 1, tz + 1, "lantern")
-
-    # Real 3x3 Deep Earthen Pit at x = 40..42, z = 4..6!
-    # Walls mud / coarse_dirt (y=-4..-1), bottom floor at y=-5 (zombies stand on y=-4.0!), closed oak_trapdoor roof at y=-1
-    px0, px1, pz0, pz1 = 40, 42, 4, 6
-    st.fill(px0, -5, pz0, px1, -5, pz1, "coarse_dirt")
-    for py in range(-4, 0):
-        for px in range(px0 - 1, px1 + 2):
-            for pz in range(pz0 - 1, pz1 + 2):
-                if px in (px0 - 1, px1 + 1) or pz in (pz0 - 1, pz1 + 1):
-                    st.set(px, py, pz, "mud" if (px + py + pz) % 2 == 0 else "coarse_dirt")
-                else:
-                    st.pop(px, py, pz)
-    # Flush closed oak trapdoors at y=-1 (Shot 20 animates them via Waves from="air" -> "base"!)
-    for tx in range(px0, px1 + 1):
-        for tz in range(pz0, pz1 + 1):
-            st.set(tx, -1, tz, "oak_trapdoor")
-    # Subtle glow inside deep pit so zombies inside read dimly before closure
-    st.set(41, -5, 5, "shroomlight")
-
-    return st
-
-
-def build_sunrise_street() -> Stage:
-    st = Stage(sky="sunset", fog_near=36, fog_far=108)
-    st.set_ground(x0=-32, x1=28, z0=-14, z1=22, path_z=(4, 7), path_block="stone_bricks")
-    st.fill(-26, -1, 4, -8, -1, 7, "stone_bricks")
-    st.fill(-6, -1, 4, 22, -1, 7, "cobblestone")
-    st.add_trees([-29, -14, 0, 12, 23], z=-9, h=5)
-
-    # Dawn Cottages with exact Doors at [-23, 0, 1] and [-14, 0, 1] and [-4, 0, 1]
-    c1 = build_flower_cottage(st, -26, z0=-3, w=6, d=5, wall="oak_planks", roof="bricks")
-    c2 = build_flower_cottage(st, -17, z0=-3, w=6, d=5, wall="white_concrete", roof="spruce_planks")
-    c3 = build_flower_cottage(st, -7, z0=-3, w=6, d=5, wall="birch_planks", roof="oak_planks")
-    for lx in (-20, -10, 2, 10, 18):
-        st.add_lamp(lx, 2, lit=True)
-
-    # Extra morning poppy garlands lining the eastern avenue
-    for fx in range(4, 22, 2):
-        st.set(fx, -1, 2, "grass_block")
-        st.set(fx, 0, 2, "poppy")
-
-    _ = (c1, c2, c3)
-    return st
+    Stage.write_variant(sets_dir, "sunrise-street", st.build_voxel("sunrise-street"), backdrop_seed=91)
+    return [c1["door_at"], c2["door_at"], c3["door_at"]]
 
 
 def main() -> None:
@@ -260,35 +289,34 @@ def main() -> None:
     sets_dir = proj_dir / "sets"
     sets_dir.mkdir(parents=True, exist_ok=True)
 
-    for sid, st, seed in (
-        ("village-day", build_village_day(), 81),
-        ("village-night", build_village_night(), 82),
-        ("forest-night", build_forest_night(), 83),
-        ("sunrise-street", build_sunrise_street(), 84),
-    ):
-        v = st.build_voxel(sid)
-        Stage.write_variant(sets_dir, sid, v, backdrop_seed=seed)
+    meta = build_village_day(sets_dir)
+    build_village_night(sets_dir)
+    build_forest_sets(sets_dir)
+    doors = build_sunrise_street(sets_dir)
 
-    shot_sets = {}
-    for i in range(1, 29):
-        sid = f"{i:02d}"
-        if i <= 12:
-            shot_sets[sid] = "village-day"
-        elif i <= 17:
-            shot_sets[sid] = "village-night"
-        elif i <= 25:
-            shot_sets[sid] = "forest-night"
-        else:
-            shot_sets[sid] = "sunrise-street"
-
+    shot_sets = {
+        **{f"{i:02d}": "village-day" for i in range(1, 18)},
+        **{f"{i:02d}": "village-night" for i in range(18, 25)},
+        "25": "forest-open",
+        "26": "forest-open",
+        **{f"{i:02d}": "forest-closed" for i in range(27, 33)},
+        **{f"{i:02d}": "sunrise-street" for i in range(33, 36)},
+    }
     Stage.write_anchors(
         sets_dir,
         "village-day",
-        [f"{i:02d}" for i in range(1, 29)],
-        {"kid": [-22.5, 0.0, 5.4], "golem": [-18.0, 0.0, 5.2]},
+        [f"{i:02d}" for i in range(1, 36)],
+        {"kid": [-22.0, 0.0, 5.5], "golem": [-16.0, 0.0, 5.2]},
         shot_sets=shot_sets,
     )
-    print(f"wrote 4 isolated multi-zone sets for in-this-town-except-me ({len(shot_sets)} shots)")
+    spots = {
+        "bell_at": meta["bell_at"],
+        "bak_door": meta["bak_door"],
+        "sunrise_doors": doors,
+        "pit_cells": [[x, -1, z, 18 + ((x + z) % 3) * 3] for x in range(34, 37) for z in range(3, 6)],
+    }
+    (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
+    print("built 5 organic multi-zone sets + wrote spots.json")
 
 
 if __name__ == "__main__":

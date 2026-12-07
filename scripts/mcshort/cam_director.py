@@ -583,8 +583,9 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
                 idx = i
         return eval_part(idx, f)
 
-    # Sample densely every 2 frames + part boundaries for exact SLERP/arc motion in Remotion linear interpolation
-    sample_fs = sorted({0, n - 1, end_f, *range(0, n, 2), *[p["f0"] for p in parts], *[p["f1"] for p in parts]})
+    # Sample densely every 2 frames + part boundaries (plus f0-1 before internal hard cuts so neither gate nor Remotion interpolates across cuts)
+    cut_frames = {p["f0"] for i, p in enumerate(parts) if i > 0 and p["move"] == "cut"}
+    sample_fs = sorted({0, n - 1, end_f, *range(0, n, 2), *[p["f0"] for p in parts], *[p["f1"] for p in parts], *[max(0, cf - 1) for cf in cut_frames]})
     cam_keys = []
     for f in sample_fs:
         pose = eval_cam(float(min(f, n - 1)))
@@ -592,6 +593,6 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         delta = _sub(new_pos, pose["pos"])
         pose["pos"] = new_pos
         pose["look"] = _add(pose["look"], delta)
-        cam_keys.append(cam(f, pose["pos"], pose["look"], round(pose["fov"], 2), "linear", up=pose.get("up")))
+        cam_keys.append(cam(f, pose["pos"], pose["look"], round(pose["fov"], 2), "linear", cut=(f in cut_frames), up=pose.get("up")))
     end_pose = eval_cam(float(n - 1))
     return cam_keys, end_pose, whips

@@ -20,6 +20,7 @@ import { fallWeights } from "./chick";
 export type ActKind = "tap" | "wave" | "talk" | "point" | "headDrop" | "nod" | "doubleTake" | "shrug" | "lift" | "reach" | "pose"
   | "punch" | "place" | "knock" | "press" | "idea" | "frame" | "hipsHands" | "armsCrossed" | "headGrab" | "panicJump"
   | "wipeBrow" | "brushShoulder" | "thumbsUp" | "lookCam" | "sit" | "sigh" | "fallBack"
+  | "golemSmash"
   | "hit" | "bump" | "giveUp"
   // life beats for every mob (mobs/life.ts, drawn by Mob.tsx): spawn, hurt (non-humanoids also take "hit"), poof
   | "spawn" | "hurt" | "poof"
@@ -1291,6 +1292,18 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
       const snap = t < 12 ? 0 : over((t - 12) / 5, 2.2) * (1 - sm((t - 12 - Math.max(len, 18)) / 10)) * 0.75;
       const dir = side === "r" ? -1 : 1;
       o.head[0] += dir * (g + snap) * k; o.head[1] += -0.08 * snap * k;
+    } else if (a.kind === "golemSmash") {
+      // Iron Golem heavy double-arm upward fling strike (every `every` f, `n` strikes)
+      const n = a.n ?? 2, P = a.every ?? 18;
+      for (let i = 0; i < n; i++) {
+        const u = t - i * P;
+        if (u < -5 || u > 13) continue;
+        const up = u < 0 ? sm((u + 5) / 5) * 0.25 : u < 5 ? over(u / 5, 1.35) : 1 - sm((u - 5) / 8);
+        const w = Math.max(0, Math.min(1.2, up)) * k;
+        add("r", [-2.25 * w, 0.12 * w, -0.08 * w], Math.min(1, w), -0.35 * w);
+        add("l", [-2.25 * w, -0.12 * w, 0.08 * w], Math.min(1, w), -0.35 * w);
+        body(-0.08 * w, (u >= 0 && u < 6 ? -0.16 : 0.1) * w, 0, ((i % 2 === 0 ? 1 : -1) * 0.14) * w);
+      }
     } else if (a.kind === "crouch") {
       // Genuine Minecraft Shift-sneak: tilt torso forward (~30 deg) while keeping feet firmly planted on y=0 floor
       const hold = Math.max(len, 12);
