@@ -143,7 +143,7 @@ def main() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "two_shot", "move": "cut", "subject": {"at": [-14.8, 0.8, 3.8], "facing": 0, "h": 2.7, "min_d": 9.8}, "start": 0, "end": "@hoping", "size": "wide", "azimuth": 4, "azimuthTo": 14, "elevation": 8, "elevationTo": 6, "fov": 58, "fovTo": 54, "headroom": 0.34},
-                {"shot": "medium", "move": "cut", "subject": "kid", "start": "@hoping", "size": "full", "sizeTo": "medium", "azimuth": 10, "azimuthTo": -6, "fov": 46, "fovTo": 42, "headroom": 0.28},
+                {"shot": "three_quarter", "move": "cut", "subject": "kid", "start": "@hoping", "size": "full", "sizeTo": "medium", "azimuth": -62, "azimuthTo": -48, "elevation": 6, "elevationTo": 4, "fov": 48, "fovTo": 44, "headroom": 0.28},
             ]
         },
     )

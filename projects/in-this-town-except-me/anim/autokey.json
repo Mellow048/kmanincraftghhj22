@@ -441,16 +441,18 @@
       "headroom": 0.34
      },
      {
-      "shot": "medium",
+      "shot": "three_quarter",
       "move": "cut",
       "subject": "kid",
       "start": "@hoping",
       "size": "full",
       "sizeTo": "medium",
-      "azimuth": 10,
-      "azimuthTo": -6,
-      "fov": 46,
-      "fovTo": 42,
+      "azimuth": -62,
+      "azimuthTo": -48,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 48,
+      "fovTo": 44,
       "headroom": 0.28
      }
     ]
