@@ -22,7 +22,7 @@
 [12] In the reflection, their faces were smooth and clean, while mine was ugly mossy green.
 
 # clip 05-mud-and-acceptance
-[13] Wait. Behind the pig farm, thick brown mud filled the whole pen.
+[13] Then I looked behind the pig farm, where thick brown mud filled every inch of the pen.
 [14] I jumped straight in, scooped the mud up, and rubbed it over my arms and face.
 [15] My green zombie skin was finally gone.
 [16] Nervous, I walked back into the square, and for the first time nobody ran away.
@@ -30,23 +30,23 @@
 
 # clip 06-zombie-swarm
 [18] That night, the town bell rang out as a huge swarm of zombies poured out of the trees.
-[19] The iron golem charged straight in, swinging both arms and knocking them into the air!
+[19] The iron golem charged right in, swinging both arms and knocking them into the air.
 [20] One after another he threw them back, until more surrounded him from behind.
 [21] Too many hands dragged him down, cracking his stone body onto the grass.
 
 # clip 07-lure-and-trap
-[22] Wait. In this brown mud coat, I looked just like a defenseless kid.
+[22] Looking at my brown mud coat, I realized I looked just like a normal kid.
 [23] So I waved both arms under the lantern light, and every zombie chased after me instead.
 [24] Injured and cracked, the golem pushed himself up and followed our tracks into the dark woods.
-[25] Meanwhile I jumped across my hidden pit, and the whole swarm tumbled right inside!
+[25] I leaped straight over my hidden pit, and the whole swarm tumbled right inside.
 [26] Just as I slammed the oak trap doors shut over the last zombie, I turned around and froze.
 
 # clip 08-rain-and-eyes
 [27] Heavy footsteps came closer while the golem carried one red flower.
 [28] Then cold rain began falling, washing every drop of brown mud right off my face.
-[29] I forgot my helmet at home. I had nowhere to hide, so I closed my eyes.
+[29] My green skin was wide open in the dark. I had nowhere to hide, so I closed my eyes.
 
-# clip 09-mercy wait 1.3
+# clip 09-mercy wait 2.0
 [30] Nothing happened?
 [31] Then I opened my eyes to see that the golem was handing me a flower.
 [32] Happy tears rolled down my cheeks as I took it in both hands.
@@ -54,5 +54,6 @@
 # clip 10-sunrise-home
 [33] The next morning, villagers opened their doors and stared down the sunlit street.
 [34] Everyone watched the golem walk home with a small green zombie sitting proudly on his shoulder.
-[35] From that sunrise on, I was hated no more. Like and subscribe if you cheered for us too!
+[35] From that sunrise on, I was hated no more.
+[36] This is the first time I felt loved without putting a mask on. I finally belong.
 ```

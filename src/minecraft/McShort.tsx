@@ -526,6 +526,8 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
   const stormFar = dir?.storm?.far ? stormFarK(dir.storm, dcam) : 0;  // mc-thunder F1 (0 unless the storm has `far`)
   // an imagined picture: slight desaturation + warm tint, a slow wobble, a warm soft vignette
   const dream = dir?.dream ? keyed(dir.dream, frame, 0) : 0;
+  const eyelids = dir?.eyelids ? clamp01(keyed(dir.eyelids, frame, 0)) : 0;
+  const fadeBlack = dir?.fadeBlack ? clamp01(keyed(dir.fadeBlack, frame, 0)) : 0;
   // mc-chickenfall: altitude fog (the ground stays clear from high up) when no other light override runs
   const pose0 = poseAt(frame);
   const alt = altRig(lw, chickTop);
@@ -576,7 +578,15 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
       {tfx && <TapperScreen d={dir} />}
       {dir?.underwater && <JoaquinScreen d={dir} f={frame} camY={pose0.pos[1]} />}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
+      {eyelids > 0.002 && (
+        <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden" }}>
+          <div style={{ position: "absolute", left: "-6%", width: "112%", top: 0, height: `${55 * eyelids}%`, background: "linear-gradient(180deg, #020305 72%, rgba(2,3,5,0.88) 88%, rgba(2,3,5,0) 100%)", opacity: clamp01(eyelids * 2.2) }} />
+          <div style={{ position: "absolute", left: "-6%", width: "112%", bottom: 0, height: `${55 * eyelids}%`, background: "linear-gradient(0deg, #020305 72%, rgba(2,3,5,0.88) 88%, rgba(2,3,5,0) 100%)", opacity: clamp01(eyelids * 2.2) }} />
+          {eyelids > 0.85 && <AbsoluteFill style={{ background: "#020305", opacity: (eyelids - 0.85) / 0.15 }} />}
+        </AbsoluteFill>
+      )}
       {dir?.speedlines && <SpeedLines {...dir.speedlines} />}
+      {fadeBlack > 0.002 && <AbsoluteFill style={{ background: "#000000", opacity: fadeBlack, pointerEvents: "none" }} />}
       {dir && <ChickMarks d={dir} top={chickTop} f={frame} pose={pose0} actorAt={actorAt} facingAt={facingAt} ct={ct} shotStart={shot.startFrame} />}
       {dir?.hud?.map((h, i) => <Hud key={`hud${i}`} {...h} />)}
       {dir?.chatHud && <ChatHud spec={dir.chatHud} f={frame} />}

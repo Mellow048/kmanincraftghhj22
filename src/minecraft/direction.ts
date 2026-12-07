@@ -163,6 +163,10 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   sizes?: Record<string, number>;
   /** warm faded flashback grade: [frame, 0..1] keys (eased), no card */
   flashback?: [number, number][];
+  /** realistic closing eyelids overlay: [frame, 0..1] keys (0 = open, 1 = completely shut) */
+  eyelids?: [number, number][];
+  /** fade-to-black screen overlay: [frame, 0..1] keys */
+  fadeBlack?: [number, number][];
   /** whip-pan directional blur (8 f) */
   whip?: import("./TapperFx").WhipSpec[];
   /** a soft double-exposed sign over a close-up (a memory) */

@@ -99,6 +99,7 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
     hook_fillers = 0
     total_fillers = 0
     ai_tell_hits: list[str] = []
+    wait_opener_cues: list[str] = []
     for idx_c, (cid, txt) in enumerate(cues.items()):
         low = txt.lower()
         fcnt = len(re.findall(r"\bnobody kn(?:ew|ows)\b", low))
@@ -107,10 +108,14 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
             hook_fillers += fcnt
         if idx_c == 0 and HOOK_FILLER_START_RE.search(low):
             warn(f"narration [{cid}]: opening line starts with throat-clearing filler — drop straight into conflict/curiosity (hook-craft)")
+        if re.match(r"^\s*wait[.,!]\s+", low):
+            wait_opener_cues.append(f"[{cid}]")
         for m_slop in list(AI_SLOP_WORDS_RE.finditer(low)) + list(AI_SLOP_PHRASES_RE.finditer(low)):
             ai_tell_hits.append(f"[{cid}] '{m_slop.group(0)}'")
         for hw in re.findall(r"\b[a-zA-Z]+-[a-zA-Z]+\b", txt):
             warn(f"narration [{cid}]: hyphenated '{hw}' may fail PocketSphinx --require-alignment (write as separate words)")
+    if wait_opener_cues:
+        warn(f"narration {', '.join(wait_opener_cues)} starts with abrupt 'Wait.' — Edge-TTS spikes loudness & shifts tone; bridge sentences naturally instead")
     if ai_tell_hits:
         warn(f"narration.md has AI/'wise-old-man' cliché phrasing ({', '.join(ai_tell_hits[:4])}) — rewrite naturally per human-writing / ai-tells.md")
     if hook_fillers >= 2 or total_fillers >= 3:
@@ -291,6 +296,10 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                         fail(f"autokey shot {sid}: unknown act kind '{kind}' on '{afid}'")
                     if kind in ("crouch", "crouchRun") and mob_type != "player":
                         fail(f"autokey shot {sid}: '{kind}' on non-player '{afid}' (mob='{mob_type}') is banned — only 'player' mobs may crouch (use reach/headDrop/present)")
+                    if kind == "rise":
+                        raw_tags = (sspec.get("raw") or {}).get("tags") or []
+                        if not any(isinstance(t, str) and t.startswith(f"airborne:{afid}") for t in raw_tags):
+                            warn(f"autokey shot {sid}: 'rise' on '{afid}' is a skydiving spin act (0.5 turns/sec) — never use 'rise' to stand a mob up off the ground (use keyframed tilt transitions)")
                     if kind in ("sit", "fallBack"):
                         sitting_actors.add(afid)
 

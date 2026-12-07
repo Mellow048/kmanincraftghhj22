@@ -527,7 +527,7 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
 
 _FRAME_KEYS = {"f", "f0", "f1", "pop", "break", "bite", "start", "out", "until", "burn", "appear"}
 _FRAME_LISTS = {"hits", "press", "front"}
-_KEYPAIR_LISTS = {"open", "keys", "dream", "veil", "storm", "flashback", "click", "cycle", "lit", "lid", "flush"}
+_KEYPAIR_LISTS = {"open", "keys", "dream", "veil", "storm", "flashback", "eyelids", "fadeBlack", "click", "cycle", "lit", "lid", "flush"}
 
 
 def _fval(sid, v):
@@ -577,6 +577,12 @@ def _resolve_raw(sid, obj):
                 out[k] = [_fval(sid, x) for x in v]
             elif k in _KEYPAIR_LISTS and isinstance(v, list):
                 out[k] = [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in v]
+            elif k == "mudTints" and isinstance(v, dict):
+                out[k] = {
+                    actor: [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in pairs]
+                    if isinstance(pairs, list) else pairs
+                    for actor, pairs in v.items()
+                }
             else:
                 out[k] = _resolve_raw(sid, v)
         return out

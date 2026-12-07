@@ -11,7 +11,8 @@ copy whole skill documents into prompts. Read the minimum, then create.
 > **Kmanincraft Engine Mapping (Always Override Generic Tools Here):**
 > - Beat sheet & Storyboard -> [`projects/<slug>/anim/build_autokey.py`](../../AGENTS.md) (`ShotBuilder` cards, acts, expressions, multi-shot `"shots": [...]`)
 > - Sets & Props -> `sets/build_sets.py` (`Stage` organic curved worlds, never straight-line villages)
-> - Voice & Pauses -> `narration.md` (plain human spoken voice + `# clip <name> wait <sec>` silence holds) + `tts.py` + `narration.py --require-alignment` *(never external ElevenLabs/SSML markup)*
+> - **Voice & Pauses ->** `narration.md` (plain human spoken voice, calm `.`/`,` punctuation with ZERO abrupt `"Wait."` starters or `!` TTS shouts + `# clip <name> wait 2.0` silence holds) + `tts.py` + `narration.py --require-alignment` *(per-clip RMS normalized automatically; never external ElevenLabs/SSML markup)*
+- **Emotional Overlays & Props ->** `eyelids` (realistic closing POV eye shutters), `fadeBlack` (graceful end blackout after TTS completes without interrupting heartfelt payoffs with `"like and subscribe"`), `mudTints` (`0.0` until exact contact frame!), and grounded keyframed `tilt` recovery *(NEVER `"rise"`, which skydiving-spins actors 180°!)*
 > - Captions & Grade -> Channel caption component (`mc-pixel`, `clean-sans`, `smp-pixel`) + shaders (`default`, `explainer-clean`, `server-shaders`)
 > - Sound & Score -> `sound.json` + `sound.py build` (`assets/music/in_this_town_sad.m4a` with `"loop": false` for emotional/mercy beats in `in-this-town`)
 > - Minecraft Channel Constraints -> Read [`AGENTS.md`](../../AGENTS.md) & [`docs/retention/HOW-TO-WRITE-A-SCRIPT.md`](../retention/HOW-TO-WRITE-A-SCRIPT.md) (`SCENE_REUSE`, `CAST_POP`, non-player `crouch` ban, `9:16` eyelines, `waterReflections`)

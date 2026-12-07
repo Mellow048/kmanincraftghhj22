@@ -11,7 +11,7 @@
       { "from": "13", "mood": "wonder", "gain": -0.5 },
       { "from": "16", "mood": "hope", "gain": 0.5 },
       { "from": "18", "mood": "tense", "gain": 1.0 },
-      { "from": "24", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 1.5 }
+      { "from": "25", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 1.5 }
     ]
   },
   "beds": [
@@ -33,7 +33,7 @@
     { "cue": "10", "sfx": "creak", "word": "shut" },
     { "cue": "11", "sfx": "plink", "word": "water" },
     { "cue": "12", "sfx": "sting", "word": "green" },
-    { "cue": "13", "sfx": "blip", "word": "Wait" },
+    { "cue": "13", "sfx": "step_grass", "word": "pig" },
     { "cue": "14", "sfx": "splash", "word": "jumped" },
     { "cue": "15", "sfx": "sparkle", "word": "gone" },
     { "cue": "16", "sfx": "step_stone", "word": "square", "repeat": 2, "every": 0.30 },
@@ -44,19 +44,19 @@
     { "cue": "20", "sfx": "crack", "word": "threw" },
     { "cue": "21", "sfx": "crack", "word": "cracking" },
     { "cue": "21", "sfx": "boom", "word": "grass" },
-    { "cue": "22", "sfx": "heartbeat", "word": "Wait" },
+    { "cue": "22", "sfx": "heartbeat", "word": "brown" },
     { "cue": "23", "sfx": "zip", "word": "chased", "trim": 4 },
     { "cue": "24", "sfx": "scrape", "word": "pushed" },
     { "cue": "25", "sfx": "thud", "word": "tumbled", "repeat": 4, "every": 0.22 },
     { "cue": "26", "sfx": "hit", "word": "slammed" },
     { "cue": "27", "sfx": "stomp", "word": "closer", "repeat": 2, "every": 0.45 },
     { "cue": "28", "sfx": "splash", "word": "washing" },
-    { "cue": "29", "sfx": "heartbeat", "word": "closed" },
+    { "cue": "29", "sfx": "heartbeat", "word": "closed", "trim": 3 },
     { "cue": "30", "sfx": "blink", "word": "Nothing" },
     { "cue": "31", "sfx": "chime", "word": "flower" },
     { "cue": "32", "sfx": "sparkle", "word": "tears" },
     { "cue": "33", "sfx": "creak", "word": "opened", "repeat": 2, "every": 0.24 },
     { "cue": "34", "sfx": "cheer", "word": "watched" },
-    { "cue": "35", "sfx": "ding", "word": "subscribe" }
+    { "cue": "36", "sfx": "cheer", "word": "belong" }
   ]
 }

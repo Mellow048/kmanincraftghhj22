@@ -122,9 +122,9 @@ def main() -> None:
     # 03 (6.07-8.50s, 73f): "I walked right up, hoping he would give me one too."
     sb.add_shot(
         "03",
-        shot="over_shoulder",
+        shot="three_quarter",
         subject="kid",
-        card="Kid walks right up hoping to get a flower while golem steps to [-12.5,0,3.6] cleanly",
+        card="Clear +Z South foreground view (no behind-house/golem clipping!) as kid walks up hoping for a flower",
         figs={
             "kid": {"walk": {"via": [[-17.2, 0.0, 4.4], [-14.2, 0.0, 3.8]], "frames": [0, 58]}, "facing": -90, "look": "golem"},
             "golem": {"walk": {"via": [[-15.4, 0.0, 3.8], [-12.5, 0.0, 3.6]], "frames": [0, 42]}, "facing": 85, "look": "kid"},
@@ -138,12 +138,12 @@ def main() -> None:
             ],
         },
         props=[{"id": "gpoppy", "item": "poppy", "heldBy": "golem"}],
-        raw={"tags": ["lead:kid", "ignore:vkid2", "exit:golem@0-14", "exit:vkid1@0-end"]},
-        compose={"see": [{"id": "kid", "f": [8, "end"]}], "open": False},
+        raw={"tags": ["lead:kid", "ignore:vkid2", "exit:vkid1@0-end"]},
+        compose={"see": [{"id": "kid", "f": [8, "end"]}, {"id": "golem", "f": [8, 22]}], "open": False},
         cam_overrides={
             "shots": [
-                {"shot": "ots_right", "subject": "kid", "start": 0, "end": "@hoping", "size": "full", "sizeTo": "medium", "azimuth": -136, "azimuthTo": -118, "fov": 48, "fovTo": 44, "headroom": 0.26},
-                {"shot": "medium", "subject": "kid", "start": "@hoping", "blend": 0.22, "size": "full", "sizeTo": "medium", "azimuth": -24, "azimuthTo": -10, "fov": 44, "fovTo": 38, "headroom": 0.24},
+                {"shot": "two_shot", "move": "cut", "subject": {"at": [-14.8, 0.8, 3.8], "facing": 0, "h": 2.7, "min_d": 9.8}, "start": 0, "end": "@hoping", "size": "wide", "azimuth": 4, "azimuthTo": 14, "elevation": 8, "elevationTo": 6, "fov": 58, "fovTo": 54, "headroom": 0.34},
+                {"shot": "medium", "move": "cut", "subject": "kid", "start": "@hoping", "size": "full", "sizeTo": "medium", "azimuth": 10, "azimuthTo": -6, "fov": 46, "fovTo": 42, "headroom": 0.28},
             ]
         },
     )
@@ -443,7 +443,7 @@ def main() -> None:
                 },
                 {
                     "shot": "high_angle",
-                    "subject": {"at": [21.7, -0.10, 0.30], "facing": 0, "h": 1.5, "min_d": 3.2},
+                    "subject": {"at": [21.7, -0.10, 0.30], "facing": 0, "h": 1.4, "min_d": 2.9},
                     "start": "@mine",
                     "blend": 0.25,
                     "size": "wide",
@@ -451,8 +451,8 @@ def main() -> None:
                     "azimuthTo": -4,
                     "elevation": 32,
                     "elevationTo": 30,
-                    "fov": 44,
-                    "fovTo": 38,
+                    "fov": 40,
+                    "fovTo": 35,
                     "headroom": 0.28,
                     "keepAngle": True,
                 },
@@ -464,74 +464,84 @@ def main() -> None:
     # ACT III: PIG FARM MUD BATH & ACCEPTANCE PAYOFF (13..17 | 35.50s -> 51.83s)
     # =========================================================================
 
-    # 13 (35.50-39.00s, 105f): "Wait. Behind the pig farm, thick brown mud filled the whole pen."
+    # 13 (35.50-39.00s): "Then I looked behind the pig farm, where thick brown mud filled every inch of the pen."
     sb.add_shot(
         "13",
         shot="wide",
         subject="kid",
-        card="Kid walks flat east around well deck [21.7,-0.45]->[25.8,-0.45]->[35.0,2.5] (0 water overlap!) to elevated Pig Hollow view!",
+        card="NO static stall! Bright-green kid trots along pig-pen fence watching pigs splash mud -> tight excited idea reaction!",
         figs={
-            "kid": {"walk": {"via": [[21.8, 0.0, -0.45], [25.8, 0.0, -0.45], [27.5, 0.0, 1.8], [35.0, 0.0, 2.5]], "frames": [0, 76]}, "facing": -90, "look": "pig1"},
-            "pig1": {"at": [42.2, 0.0, 1.4], "facing": 80},
-            "pig2": {"at": [43.0, 0.0, 3.0], "facing": 60},
-            "pigbaby": {"at": [41.8, 0.0, 2.6], "facing": 85},
+            "kid": {"walk": {"via": [[35.6, 0.0, 2.5], [37.4, 0.0, 2.4]], "frames": [0, 38]}, "facing": -90, "look": "pig1"},
+            "pig1": {"at": [41.6, 0.0, 1.8], "facing": 80},
+            "pig2": {"at": [42.6, 0.0, 3.0], "facing": 60},
+            "pigbaby": {"at": [41.2, 0.0, 2.6], "facing": 85},
         },
         acts={
             "kid": [
-                {"kind": "expr", "f": 0, "expr": "excited", "len": 105},
-                {"kind": "idea", "f": 4, "len": 26},
+                {"kind": "expr", "f": 0, "expr": "sad", "len": "@where"},
+                {"kind": "expr", "f": "@where", "expr": "excited", "len": 75},
+                {"kind": "idea", "f": "@where", "len": 30},
             ],
+            "pig1": [{"kind": "bounce", "f": 10, "n": 4, "every": 14, "hop": 0.25}],
+            "pigbaby": [{"kind": "bounce", "f": 16, "n": 4, "every": 14, "hop": 0.22}],
         },
-        raw={"glints": [{"actor": "kid", "f": 6, "kind": "realise"}], "tags": ["lead:kid", "exit:kid@18-62", "exit:vkid1@0-end"]},
-        compose={"see": [{"id": "kid", "f": [4, 16]}, {"id": "pig1", "f": [32, "end"]}], "open": False},
+        raw={
+            "mudTints": {"kid": [[0, 0.0], ["end", 0.0]]},
+            "bursts": [
+                {"f": "@filled", "at": [41.4, 0.15, 2.2], "colors": ["#6b472d", "#4f321f", "#845b3e"], "n": 16, "speed": 2.4, "size": 0.11},
+            ],
+            "glints": [{"actor": "kid", "f": "@where", "kind": "realise"}],
+            "tags": ["clear", "lead:kid", "exit:vkid1@0-end"],
+        },
+        compose={"see": [{"id": "kid", "f": [6, "end"]}], "open": False},
         cam_overrides={
             "shots": [
-                {"shot": "medium", "move": "cut", "subject": {"at": [23.5, 0.5, 0.0], "facing": 0, "h": 1.6, "min_d": 8.8}, "start": 0, "end": "@Behind", "size": "wide", "azimuth": -8, "azimuthTo": 8, "fov": 58, "fovTo": 54, "headroom": 0.34},
-                {"shot": "wide", "move": "cut", "subject": {"at": [40.2, 0.4, 2.2], "facing": 0, "h": 2.2, "min_d": 9.8}, "start": "@Behind", "azimuth": -12, "azimuthTo": 12, "elevation": 24, "elevationTo": 20, "fov": 58, "fovTo": 54, "headroom": 0.30, "keepAngle": True},
+                {"shot": "high_angle", "move": "cut", "subject": {"at": [38.2, 0.5, 2.4], "facing": 0, "h": 2.0, "min_d": 10.4}, "start": 0, "end": "@filled", "size": "wide", "azimuth": -8, "azimuthTo": 8, "elevation": 28, "elevationTo": 22, "fov": 56, "fovTo": 52, "headroom": 0.30, "keepAngle": True},
+                {"shot": "reaction_closeup", "move": "cut", "subject": "face:kid", "start": "@filled", "azimuth": -18, "azimuthTo": -6, "elevation": 6, "elevationTo": 4, "fov": 36, "fovTo": 32, "headroom": 0.22},
             ]
         },
     )
 
-    # 14 (39.00-42.40s, 102f): "I jumped straight in, scooped the mud up, and rubbed it over my arms and face."
+    # 14 (39.00-42.40s): "I jumped straight in, scooped the mud up, and rubbed it over my arms and face."
     sb.add_shot(
         "14",
         shot="dutch",
         subject="kid",
-        card="Clear center-west mud pit for kid jump & closeup mud rub while pigs watch from East side!",
+        card="Kid stays 100% GREEN mid-air until splash impact (@scooped - 2) -> close track + mud splash + happy mud-rubbing closeup!",
         figs={
             "kid": {
                 "keys": [
-                    {"f": 0, "at": [35.0, 0.0, 2.5], "facing": -90, "look": "pig1"},
-                    {"f": "@jumped", "at": [37.2, 0.0, 2.4], "facing": -90},
-                    {"f": "@scooped", "at": [39.2, 0.0, 2.2], "facing": -90, "arc": 1.5, "look": "cam"},
-                    {"f": 48, "at": [39.2, 0.0, 2.2], "facing": 0, "look": "cam"},
+                    {"f": 0, "at": [37.4, 0.0, 2.4], "facing": -90, "look": "pig1"},
+                    {"f": "@jumped", "at": [38.0, 0.0, 2.3], "facing": -90},
+                    {"f": "@scooped + 4", "at": [39.2, 0.0, 2.2], "facing": -90, "arc": 1.35, "look": "cam"},
+                    {"f": 52, "at": [39.2, 0.0, 2.2], "facing": 0, "look": "cam"},
                     {"f": "end", "at": [39.2, 0.0, 2.2], "facing": 0, "look": "cam"},
                 ]
             },
-            "pig1": {"at": [42.2, 0.0, 1.4], "facing": 80},
-            "pig2": {"at": [43.0, 0.0, 3.0], "facing": 60},
-            "pigbaby": {"at": [41.8, 0.0, 2.6], "facing": 85},
+            "pig1": {"at": [41.6, 0.0, 1.8], "facing": 80},
+            "pig2": {"at": [42.6, 0.0, 3.0], "facing": 60},
+            "pigbaby": {"at": [41.2, 0.0, 2.6], "facing": 85},
         },
         acts={
             "kid": [
                 {"kind": "expr", "f": 0, "expr": "excited", "len": 102},
-                {"kind": "brushShoulder", "f": "@scooped", "len": 28},
+                {"kind": "brushShoulder", "f": "@scooped + 4", "len": 26},
                 {"kind": "wipeBrow", "f": "@rubbed", "len": 38},
             ],
         },
         raw={
-            "mudTints": {"kid": [[0, 0.0], ["@scooped", 0.35], ["end", 1.0]]},
+            "mudTints": {"kid": [[0, 0.0], ["@scooped + 2", 0.0], ["@scooped + 7", 0.85], ["@rubbed", 1.0], ["end", 1.0]]},
             "bursts": [
-                {"f": "@scooped", "at": [39.2, 0.1, 2.2], "colors": ["#6b472d", "#4f321f", "#845b3e"], "n": 18, "speed": 2.6, "size": 0.11},
-                {"f": "@rubbed", "at": [39.2, 0.65, 2.2], "colors": ["#6b472d", "#583923"], "n": 10, "speed": 1.5, "size": 0.08},
+                {"f": "@scooped + 4", "at": [39.2, 0.1, 2.2], "colors": ["#6b472d", "#4f321f", "#845b3e"], "n": 24, "speed": 2.8, "size": 0.12},
+                {"f": "@rubbed", "at": [39.2, 0.65, 2.2], "colors": ["#6b472d", "#583923"], "n": 12, "speed": 1.5, "size": 0.08},
             ],
             "tags": ["airborne:kid@8-56", "lead:kid"],
         },
         compose={"see": [{"id": "kid", "f": [6, "end"]}], "open": False},
         cam_overrides={
             "shots": [
-                {"shot": "wide", "subject": {"at": [37.2, 0.7, 2.3], "facing": 0, "h": 2.6, "min_d": 10.6}, "start": 0, "end": "@rubbed", "size": "wide", "azimuth": -6, "azimuthTo": 6, "elevation": 14, "elevationTo": 10, "fov": 58, "fovTo": 54, "headroom": 0.38},
-                {"shot": "face_closeup", "move": "cut", "subject": "face:kid", "start": "@rubbed", "azimuth": -8, "azimuthTo": 8, "elevation": 3, "elevationTo": 1, "fov": 44, "fovTo": 38, "headroom": 0.24},
+                {"shot": "wide", "subject": {"at": [37.8, 0.6, 2.3], "facing": 0, "h": 2.2, "min_d": 7.6}, "start": 0, "end": "@rubbed", "size": "wide", "azimuth": -8, "azimuthTo": 8, "elevation": 14, "elevationTo": 10, "fov": 52, "fovTo": 46, "headroom": 0.34},
+                {"shot": "face_closeup", "move": "cut", "subject": "face:kid", "start": "@rubbed", "azimuth": -8, "azimuthTo": 8, "elevation": 3, "elevationTo": 1, "fov": 42, "fovTo": 36, "headroom": 0.24},
             ]
         },
     )
@@ -892,25 +902,26 @@ def main() -> None:
         },
     )
 
-    # 24 (73.03-76.83s, 114f): [SAD MUSIC STARTS!] "Injured and cracked, the golem pushed himself up and followed our tracks into the dark woods."
+    # 24 (72.83-76.63s): "Injured and cracked, the golem pushed himself up and followed our tracks into the dark woods."
     sb.add_shot(
         "24",
         set_name="village-night",
         shot="low_angle",
         subject="golem-cracked",
-        card="[in_this_town_sad.m4a cues] Badly cracked Golem pushes himself off grass clutching red poppy, limping East",
+        card="FIXED: ZERO rise spin! Injured cracked golem steadily pushes tilt up facing East (-90) clutching red poppy",
         figs={
             "golem-cracked": {
                 "keys": [
                     {"f": 0, "at": [6.9, 0.0, 3.5], "facing": -90, "tilt": [32, -8]},
-                    {"f": "@pushed", "at": [7.2, 0.0, 3.5], "facing": -90, "tilt": [12, 0]},
-                    {"f": "end", "at": [13.0, 0.0, 3.5], "facing": -90, "tilt": [6, 0]},
+                    {"f": "@pushed", "at": [7.4, 0.0, 3.5], "facing": -90, "tilt": [12, 0]},
+                    {"f": "end", "at": [13.0, 0.0, 3.5], "facing": -90, "tilt": [4, 0]},
                 ]
             },
         },
         acts={
-            "golem-cracked": [{"kind": "rise", "f": 4, "len": 40}],
+            "golem-cracked": [{"kind": "headDrop", "f": 0, "len": 24}],
         },
+        shake=[{"f": 20, "amp": 0.10, "len": 8}, {"f": "@followed", "amp": 0.12, "len": 8}],
         props=[{"id": "gpoppy", "item": "poppy", "heldBy": "golem-cracked"}],
         raw={
             "sky": {"moon": [-24, 18, -32], "stars": 36},
@@ -1109,42 +1120,50 @@ def main() -> None:
         cam_overrides={"move": "cut", "size": "full", "sizeTo": "medium", "headroom": 0.24},
     )
 
-    # 29 (90.57-95.60s, 151f): "I forgot my helmet at home. I had nowhere to hide, so I closed my eyes." [INCLUDES 1.3s HELD SILENCE!]
+    # 29 (90.13-96.30s): "My green skin was wide open in the dark. I had nowhere to hide, so I closed my eyes." [INCLUDES 2.0s HELD SILENCE!]
     sb.add_shot(
         "29",
         set_name="forest-closed",
         shot="over_shoulder",
         subject="kid",
-        card="Helmetless bare green kid shuts eyes bracing front-lit during 1.3s held silence!",
+        card="TRUE KID POV! Bare wet green kid reaction -> POV looking down at ground -> tilts up to towering cracked Golem -> realistic closing eyelids through 2.0s silence!",
         figs={
-            "kid": {"at": [37.4, 0.0, 4.4], "facing": 28, "look": "golem-cracked"},
+            "kid": {
+                "keys": [
+                    {"f": 0, "at": [38.0, 0.0, 4.4], "facing": 28, "look": "golem-cracked"},
+                    {"f": "@nowhere - 1", "at": [38.0, 0.0, 4.4], "facing": 28, "look": "golem-cracked"},
+                    {"f": "@nowhere", "at": [38.0, 0.0, 4.4], "facing": -75, "hidden": True},
+                    {"f": "end", "at": [38.0, 0.0, 4.4], "facing": -75, "hidden": True},
+                ]
+            },
             "golem-cracked": {"walk": {"via": [[35.0, 0.0, 4.1], [35.2, 0.0, 4.2]], "frames": [0, 60]}, "facing": -75, "look": "kid"},
         },
         acts={
             "kid": [
-                {"kind": "expr", "f": 0, "expr": "worried", "len": "@closed"},
-                {"kind": "headGrab", "f": 8, "len": 32},
-                {"kind": "expr", "f": "@closed", "expr": "sad", "len": 90},
-                {"kind": "headDrop", "f": "@closed", "len": 80},
+                {"kind": "expr", "f": 0, "expr": "worried", "len": "@nowhere"},
+                {"kind": "headGrab", "f": 6, "len": 28},
             ],
         },
         props=[{"id": "gpoppy", "item": "poppy", "heldBy": "golem-cracked"}],
         raw={
+            "cam": [
+                {"f": 0, "pos": [39.1, 1.35, 6.8], "look": [36.8, 0.85, 4.3], "fov": 46, "ease": "inOut"},
+                {"f": "@nowhere - 1", "pos": [38.8, 1.25, 6.4], "look": [37.0, 0.80, 4.35], "fov": 42, "ease": "inOut"},
+                {"f": "@nowhere", "pos": [38.0, 0.92, 4.42], "look": [35.20, 0.65, 4.20], "fov": 68, "ease": "inOut", "cut": True},
+                {"f": "@hide", "pos": [38.0, 0.92, 4.42], "look": [35.20, 1.65, 4.20], "fov": 64, "ease": "inOut"},
+                {"f": "@closed", "pos": [38.0, 0.92, 4.42], "look": [35.20, 2.25, 4.20], "fov": 60, "ease": "inOut"},
+                {"f": "end", "pos": [38.0, 0.92, 4.42], "look": [35.20, 2.28, 4.20], "fov": 58, "ease": "inOut"},
+            ],
+            "eyelids": [[0, 0.0], ["@closed - 6", 0.0], ["@closed + 4", 0.56], ["@eyes", 0.30], ["@eyes + 14", 1.0], ["end", 1.0]],
             "storm": {"keys": [[0, 1.0], ["end", 0.9]]},
             "mudTints": {"kid": [[0, 0.0], ["end", 0.0]]},
             "rim": {"from": [39, 5, 8], "color": "#ffd9a8", "i": 1.0},
-            "tags": ["lead:kid"],
+            "tags": ["lead:golem-cracked", "ignore:kid", "exit:kid@@nowhere-end"],
         },
-        compose={"see": [{"id": "kid", "f": [8, "end"]}], "open": False},
-        cam_overrides={
-            "shots": [
-                {"shot": "medium", "subject": "kid", "start": 0, "end": "@closed", "size": "full", "azimuth": -14, "azimuthTo": 4, "elevation": 10, "elevationTo": 14, "fov": 42, "fovTo": 38, "headroom": 0.24},
-                {"shot": "face_closeup", "subject": "face:kid", "start": "@closed", "blend": 0.35, "azimuth": 8, "azimuthTo": -8, "elevation": 6, "elevationTo": 10, "fov": 36, "fovTo": 30, "headroom": 0.22},
-            ]
-        },
+        compose={"see": [{"id": "golem-cracked", "f": ["@nowhere + 4", "@eyes + 10"]}], "open": False},
     )
 
-    # 30 (95.60-96.67s, 32f): "Nothing happened?"
+    # 30 (96.30-97.37s): "Nothing happened?"
     sb.add_shot(
         "30",
         set_name="forest-closed",
@@ -1154,7 +1173,7 @@ def main() -> None:
         fov_to=30,
         azimuth=8,
         azimuth_to=-8,
-        card="Kid looks straight at lens blinking wide shocked eyes open under warm rim light!",
+        card="Eyelids blink cleanly back open onto wide shocked eyes: no blow landed!",
         figs={
             "kid": {"at": [37.4, 0.0, 4.4], "facing": 25, "look": "cam"},
             "golem-cracked": {"at": [35.2, 0.0, 4.2], "facing": -75, "look": "kid"},
@@ -1163,7 +1182,12 @@ def main() -> None:
             "kid": [{"kind": "expr", "f": 0, "expr": "shock", "len": 32}],
         },
         props=[{"id": "gpoppy", "item": "poppy", "heldBy": "golem-cracked"}],
-        raw={"storm": {"keys": [[0, 0.85], ["end", 0.65]]}, "rim": {"from": [39, 5, 8], "color": "#ffd9a8", "i": 1.0}, "tags": ["lead:kid"]},
+        raw={
+            "eyelids": [[0, 0.92], [8, 0.0], ["end", 0.0]],
+            "storm": {"keys": [[0, 0.85], ["end", 0.65]]},
+            "rim": {"from": [39, 5, 8], "color": "#ffd9a8", "i": 1.0},
+            "tags": ["lead:kid"],
+        },
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False},
     )
 
@@ -1295,9 +1319,9 @@ def main() -> None:
         figs={
             "golem": {"walk": {"via": [[13.5, 0.0, 3.2], [5.5, 0.0, 2.8]], "frames": [0, 108]}, "facing": 90, "look": "elder1"},
             "kid": {"walk": {"via": [[13.5, 0.0, 3.2], [5.5, 0.0, 2.8]], "frames": [0, 108]}, "facing": 90, "look": "cam"},
-            "elder1": {"walk": {"via": [[-13.0, 0.0, 2.2], [-3.2, 0.0, 1.8]], "frames": [0, 95]}, "facing": -80, "look": "golem"},
-            "mom": {"walk": {"via": [[-2.2, 0.0, 2.0], [-0.8, 0.0, 1.6]], "frames": [0, 90]}, "facing": -50, "look": "golem"},
-            "vkid1": {"walk": {"via": [[8.2, 0.0, 1.6], [3.6, 0.0, 1.7]], "frames": [0, 85]}, "facing": 35, "look": "golem"},
+            "elder1": {"walk": {"via": [[-13.0, 0.0, 2.2], [-4.2, 0.0, 1.8]], "frames": [0, 95]}, "facing": -75, "look": "golem"},
+            "mom": {"walk": {"via": [[-2.2, 0.0, 2.0], [-2.0, 0.0, 4.2]], "frames": [0, 90]}, "facing": -120, "look": "golem"},
+            "vkid1": {"walk": {"via": [[8.2, 0.0, 1.6], [-3.2, 0.0, 4.1]], "frames": [0, 95]}, "facing": -115, "look": "golem"},
         },
         acts={
             "kid": [
@@ -1324,46 +1348,76 @@ def main() -> None:
         },
     )
 
-    # 35 (109.43-114.03s, 138f): "From that sunrise on, I was hated no more. Like and subscribe if you cheered for us too!"
+    # 35 (110.13-112.47s): "From that sunrise on, I was hated no more."
     sb.add_shot(
         "35",
         set_name="sunrise-street",
-        shot="pull_back",
+        shot="follow_rear",
         subject="golem",
-        card="Golden Sunrise Finale: Kid waves red poppy proudly atop Golem's shoulder past cheering villagers right alongside the street!",
+        card="REAR HOMECOMING: Behind-the-golem follow shot heading West back into the sunrise street as villagers & baby kids jump for joy!",
         figs={
-            "golem": {"walk": {"via": [[5.5, 0.0, 2.8], [-1.0, 0.0, 2.5]], "frames": [0, 128]}, "facing": 90, "look": "cam"},
-            "kid": {"walk": {"via": [[5.5, 0.0, 2.8], [-1.0, 0.0, 2.5]], "frames": [0, 128]}, "facing": 90, "look": "cam"},
-            "elder1": {"at": [-3.2, 0.0, 1.8], "facing": -75, "look": "golem"},
-            "mom": {"at": [-0.8, 0.0, 1.6], "facing": -30, "look": "golem"},
-            "vkid1": {"at": [3.6, 0.0, 1.7], "facing": 45, "look": "golem"},
-            "vkid2": {"at": [-4.6, 0.0, 1.9], "facing": -60, "look": "golem"},
+            "golem": {"walk": {"via": [[4.5, 0.0, 2.8], [-1.0, 0.0, 2.8]], "frames": [0, 68]}, "facing": 90, "look": "elder1"},
+            "kid": {"walk": {"via": [[4.5, 0.0, 2.8], [-1.0, 0.0, 2.8]], "frames": [0, 68]}, "facing": 90, "look": "vkid1"},
+            "elder1": {"at": [-7.2, 0.0, 1.15], "facing": -68, "look": "golem"},
+            "mom": {"at": [-8.4, 0.0, 3.95], "facing": -115, "look": "golem"},
+            "vkid1": {"at": [-5.4, 0.0, 1.35], "facing": -65, "look": "golem"},
+            "vkid2": {"at": [-6.6, 0.0, 4.15], "facing": -120, "look": "golem"},
         },
         acts={
             "kid": [
-                {"kind": "expr", "f": 0, "expr": "happy", "len": 138},
+                {"kind": "expr", "f": 0, "expr": "happy", "len": 70},
                 {"kind": "sit", "f": 0, "len": 999},
                 {"kind": "ride", "f": 0, "on": "golem", "side": "r", "len": 999},
-                {"kind": "thumbsUp", "f": "@Like", "len": 56},
-                {"kind": "wave", "f": 10, "side": "l", "len": 50},
+                {"kind": "wave", "f": 6, "side": "l", "len": 60},
             ],
-            "elder1": [{"kind": "wave", "f": 12, "side": "r", "len": 60}, {"kind": "expr", "f": 0, "expr": "happy", "len": 138}],
-            "mom": [{"kind": "wave", "f": 16, "side": "r", "len": 60}, {"kind": "expr", "f": 0, "expr": "happy", "len": 138}],
-            "vkid1": [{"kind": "bounce", "f": "@Like", "n": 3, "every": 14, "hop": 0.25}, {"kind": "expr", "f": 0, "expr": "happy", "len": 138}],
-            "vkid2": [{"kind": "bounce", "f": "@Like", "n": 3, "every": 14, "hop": 0.25}, {"kind": "expr", "f": 0, "expr": "happy", "len": 138}],
+            "elder1": [{"kind": "wave", "f": 8, "side": "r", "len": 60}, {"kind": "bounce", "f": 4, "n": 4, "every": 14, "hop": 0.32}, {"kind": "expr", "f": 0, "expr": "happy", "len": 70}],
+            "mom": [{"kind": "wave", "f": 10, "side": "r", "len": 60}, {"kind": "bounce", "f": 8, "n": 4, "every": 14, "hop": 0.32}, {"kind": "expr", "f": 0, "expr": "happy", "len": 70}],
+            "vkid1": [{"kind": "bounce", "f": 2, "n": 5, "every": 12, "hop": 0.45}, {"kind": "wave", "f": 4, "side": "r", "len": 60}, {"kind": "expr", "f": 0, "expr": "happy", "len": 70}],
+            "vkid2": [{"kind": "bounce", "f": 6, "n": 5, "every": 12, "hop": 0.45}, {"kind": "wave", "f": 6, "side": "l", "len": 60}, {"kind": "expr", "f": 0, "expr": "happy", "len": 70}],
         },
         props=[{"id": "kpoppy", "item": "poppy", "heldBy": "kid"}],
         raw={
-            "glints": [{"actor": "kid", "f": "@Like", "kind": "joy"}],
             "tags": ["clear", "lead:golem", "ignore:kid", "ignore:elder1", "ignore:mom", "ignore:vkid1", "ignore:vkid2"],
         },
         compose={"see": [{"id": "golem", "f": [6, "end"]}], "open": False},
-        cam_overrides={
-            "shots": [
-                {"shot": "lead_front", "subject": "golem", "start": 0, "end": "@Like", "size": "wide", "azimuth": 26, "azimuthTo": 14, "elevation": 2, "elevationTo": 4, "fov": 48, "fovTo": 52, "headroom": 0.34},
-                {"shot": "pull_back", "subject": "golem", "start": "@Like", "blend": 0.28, "size": "wide", "azimuth": 14, "azimuthTo": 32, "elevation": 6, "elevationTo": 12, "fov": 52, "fovTo": 58, "headroom": 0.34},
-            ]
+        cam_overrides={"shot": "follow_rear", "move": "cut", "subject": "golem", "size": "wide", "azimuth": 154, "azimuthTo": 160, "elevation": 16, "elevationTo": 18, "fov": 60, "fovTo": 64, "headroom": 0.32},
+    )
+
+    # 36 (112.47-119.00s): "This is the first time I felt loved without putting a mask on. I finally belong." [NO CTA + JOYFUL BEHIND WALK + FADE TO BLACK]
+    sb.add_shot(
+        "36",
+        set_name="sunrise-street",
+        shot="follow_rear",
+        subject="golem",
+        card="FINAL BEHIND WALK HOME: Golem & poppy-waving green kid walk deeper into sunlit square past villagers/kids jumping for joy -> TTS ends -> soft fade to black!",
+        figs={
+            "golem": {"walk": {"via": [[-1.0, 0.0, 2.8], [-5.2, 0.0, 2.8]], "frames": [0, 175]}, "facing": 90, "look": "elder1"},
+            "kid": {"walk": {"via": [[-1.0, 0.0, 2.8], [-5.2, 0.0, 2.8]], "frames": [0, 175]}, "facing": 90, "look": "vkid1"},
+            "elder1": {"at": [-7.2, 0.0, 1.15], "facing": -68, "look": "golem"},
+            "mom": {"at": [-8.4, 0.0, 3.95], "facing": -115, "look": "golem"},
+            "vkid1": {"at": [-5.4, 0.0, 1.35], "facing": -65, "look": "golem"},
+            "vkid2": {"at": [-6.6, 0.0, 4.15], "facing": -120, "look": "golem"},
         },
+        acts={
+            "kid": [
+                {"kind": "expr", "f": 0, "expr": "happy", "len": 195},
+                {"kind": "sit", "f": 0, "len": 999},
+                {"kind": "ride", "f": 0, "on": "golem", "side": "r", "len": 999},
+                {"kind": "wave", "f": 10, "side": "l", "len": 140},
+            ],
+            "elder1": [{"kind": "bounce", "f": 4, "n": 11, "every": 14, "hop": 0.32}, {"kind": "wave", "f": 4, "side": "r", "len": 150}, {"kind": "expr", "f": 0, "expr": "happy", "len": 195}],
+            "mom": [{"kind": "bounce", "f": 8, "n": 11, "every": 14, "hop": 0.32}, {"kind": "wave", "f": 8, "side": "r", "len": 150}, {"kind": "expr", "f": 0, "expr": "happy", "len": 195}],
+            "vkid1": [{"kind": "bounce", "f": 2, "n": 13, "every": 12, "hop": 0.45}, {"kind": "wave", "f": 2, "side": "r", "len": 150}, {"kind": "expr", "f": 0, "expr": "happy", "len": 195}],
+            "vkid2": [{"kind": "bounce", "f": 6, "n": 13, "every": 12, "hop": 0.45}, {"kind": "wave", "f": 6, "side": "l", "len": 150}, {"kind": "expr", "f": 0, "expr": "happy", "len": 195}],
+        },
+        props=[{"id": "kpoppy", "item": "poppy", "heldBy": "kid"}],
+        raw={
+            "glints": [{"actor": "kid", "f": "@belong", "kind": "joy"}],
+            "fadeBlack": [[0, 0.0], ["@belong + 24", 0.0], ["end", 1.0]],
+            "tags": ["clear", "lead:golem", "ignore:kid", "ignore:elder1", "ignore:mom", "ignore:vkid1", "ignore:vkid2"],
+        },
+        compose={"see": [{"id": "golem", "f": [6, "@belong + 20"]}], "open": False},
+        cam_overrides={"shot": "follow_rear", "subject": "golem", "size": "wide", "azimuth": 160, "azimuthTo": 168, "elevation": 18, "elevationTo": 20, "fov": 64, "fovTo": 68, "headroom": 0.32},
     )
 
     sb.write(proj_dir)

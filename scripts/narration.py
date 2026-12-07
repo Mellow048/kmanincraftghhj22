@@ -589,6 +589,13 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
             clip_info.append(info)
             trim_note = f"  (-{n_trim} pauses)" if n_trim else ""
             print(f"  {clip['name']:<14} {dur:6.2f}s  {len(clip_words):3d} words  {how}{trim_note}")
+            # Normalize per-clip active-speech RMS so separate TTS calls never pop louder/quieter mid-story.
+            active_m = np.abs(xo) > 0.015
+            if np.any(active_m):
+                rms = float(np.sqrt(np.mean(np.square(xo[active_m]))))
+                if rms > 1e-4:
+                    gain = min(2.2, max(0.45, 0.085 / rms))
+                    xo = np.clip(xo * gain, -0.88, 0.88)
             fade = int(0.004 * SR_OUT)
             xo[:fade] *= np.linspace(0, 1, fade)
             xo[-fade:] *= np.linspace(1, 0, fade)
