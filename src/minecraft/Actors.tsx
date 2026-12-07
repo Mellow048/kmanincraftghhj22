@@ -92,7 +92,9 @@ export type MobCue = { at?: [number, number, number]; facing?: number; walk?: bo
   /** mc-joaquin R1: the enchant glint on the held item this frame (k 0..1, stripe phase, colour) */
   heldGlint?: { k: number; phase: number; color?: string };
   /** itw-03 R1a: the house on this mob's back this frame (BackHouse.ts) */
-  backHouse?: BackHouseCue };
+  backHouse?: BackHouseCue;
+  /** mud coating 0..1 (rain wash-off reveal) */
+  mud?: number };
 /** per-frame direction for a resting prop: position, rotation (rad), hidden */
 export type PropCue = { at?: [number, number, number]; rot?: [number, number, number]; hidden?: boolean };
 
@@ -156,8 +158,8 @@ const carryLinks = (id: string, cue: MobCue | undefined, facing: number, frame: 
   }
   return out;
 };
-/** itw-04 R7 ride: a rider on a carrier's back this frame (the act is on the rider; `on` = the carrier id) */
-type RideLink = { rider: string; carrier: string; w: number };
+/** itw-04 R7 ride: a rider on a carrier's back (or shoulder when `side` is set) this frame (the act is on the rider; `on` = the carrier id) */
+type RideLink = { rider: string; carrier: string; w: number; side?: "r" | "l" };
 const rideLink = (id: string, cue: MobCue | undefined, frame: number): RideLink | null => {
   for (const a of cue?.acts ?? []) {
     if (a.kind !== "ride" || !a.on) continue;
@@ -166,7 +168,7 @@ const rideLink = (id: string, cue: MobCue | undefined, frame: number): RideLink 
     let w = Math.min(1, (t + ein) / Math.max(1, ein));
     if (a.eout && t > len) w *= 1 - (t - len) / a.eout;
     w = w * w * (3 - 2 * w);
-    if (w > 0) return { rider: id, carrier: a.on, w };
+    if (w > 0) return { rider: id, carrier: a.on, w, ...(a.side ? { side: a.side } : {}) };
   }
   return null;
 };
@@ -286,7 +288,7 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   const hasGlasses = mainTex.includes("felint") || mainTex.includes("explainer_maya");
   const hasCrown = mainTex.includes("server_owner");
   const body = <Mob model={model} skin={skin} slots={slots} at={at} facing={cue?.facing ?? m.facing} baby={m.baby} held={cur?.obj ?? null} grip={cur?.grip} heldPop={pb ? pb.pop : cue?.heldPop} tip={cue?.tip} onParts={glow || reg || armorOn ? onParts : undefined} tilt={cue?.tilt} swell={cue?.swell} white={cue?.white} raid={raid}
-    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, glasses: hasGlasses, crown: hasCrown, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
+    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, glasses: hasGlasses, crown: hasCrown, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
   // spawn pop: scale about the feet
   const shown = sc === 1 ? body : <group position={at} scale={Math.max(0.001, sc)}><group position={[-at[0], -at[1], -at[2]]}>{body}</group></group>;
   return house ? <>{shown}<primitive object={bhHolder} /></> : shown;
@@ -392,8 +394,11 @@ export const Actors: React.FC<{ lw: LoadedWorld; cues?: CastCues; mobCues?: (id:
       const sR = (rm.baby ? 0.5 : 1) * (rc?.scale ?? 1);
       body.updateWorldMatrix(true, false);
       const sC = body.getWorldScale(new THREE.Vector3()).y * 16 || 1, k = sR / sC;
-      const hip = body.localToWorld(new THREE.Vector3(0, 1.5, 2 + 2 * k + 0.4));
-      const T = hip.sub(new THREE.Vector3(0, 0.75 * sR, 0));
+      const hip = r.side
+        ? body.localToWorld(new THREE.Vector3(r.side === "r" ? -6.5 : 6.5, -2.0, -1.5))
+        : body.localToWorld(new THREE.Vector3(0, 1.5, 2 + 2 * k + 0.4));
+      const sits = (rc?.acts ?? []).some((a) => a.kind === "sit" && a.f <= frame);
+      const T = hip.sub(new THREE.Vector3(0, r.side && sits ? 0.04 * sR : 0.75 * sR, 0));
       const rAt = rc?.at ?? rm.at, A = new THREE.Vector3(rAt[0], rAt[1], rAt[2]);
       const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ((-((cc?.facing ?? cm.facing) - (rc?.facing ?? rm.facing)) * Math.PI) / 180) * r.w);
       g.quaternion.copy(q);

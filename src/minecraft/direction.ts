@@ -76,6 +76,8 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   /** block-break debris: n cubes thrown up from `at` on frame f, falling under gravity */
   bursts?: { f: number; at: V3; colors: string[]; n?: number; speed?: number; size?: number }[];
   /** block states over time (BlockFx.tsx): glassy / gone / taps per block or box */
+  /** keyframed muddy coat 0..1 per mob id (for rain wash-off reveals) */
+  mudTints?: Record<string, [number, number][]>;
   /** acting beats per mob id (mobs/acts.ts). Player: tap, wave, talk, point, headDrop, nod, doubleTake, shrug, lift,
    *  reach, pose; swings at a world point: punch (n hits every 8 f, amt > 1 = big wind-up, crouch 0..1), place, knock
    *  (3 raps), press; gestures held `len`: idea, frame, hipsHands, armsCrossed, headGrab, panicJump (hops every 11 f),

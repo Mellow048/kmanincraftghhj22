@@ -3,12 +3,13 @@ import * as THREE from "three";
 import type { Act } from "./acts";
 import type { MobModel } from "./models";
 
-export type MobExpr = "neutral" | "shock" | "happy" | "sad" | "angry" | "worried" | "excited";
+export type MobExpr = "neutral" | "shock" | "happy" | "happy_tears" | "sad" | "angry" | "worried" | "excited";
 
 const EXPR_ALIASES: Record<string, MobExpr> = {
   neutral: "neutral",
   shock: "shock", terror: "shock", dazed: "shock",
   happy: "happy", grin: "happy", smile: "happy", smile_closed: "happy", joy: "happy", relief: "happy", relief_open: "happy", smug: "happy", slygrin: "happy", wink: "happy",
+  happy_tears: "happy_tears", cry_happy: "happy_tears", tears_of_joy: "happy_tears",
   sad: "sad", cry: "sad",
   angry: "angry", furious: "angry", determined: "angry", stern: "angry", disgust: "angry",
   worried: "worried", nervous: "worried", fear: "worried", pained: "worried", confused: "worried", skeptic: "worried", sheepish: "worried", suspicious: "worried",
@@ -67,7 +68,7 @@ export function mobExprState(acts: Act[] | undefined, frame: number, fps = 30): 
   return { expr, bounce: exprBounceScale((frame - popF) / fps) };
 }
 
-const sampleSkinHex = (tex?: THREE.Texture): string => {
+export const sampleSkinHex = (tex?: THREE.Texture): string => {
   const img = tex?.image as HTMLImageElement | HTMLCanvasElement | undefined;
   if (!img || !("width" in img) || !img.width) return "#efc79e";
   try {
@@ -137,6 +138,10 @@ export function getExprTexture(expr: MobExpr | string, isPiglin: boolean, skinHe
       dot(2, 1, 5, 2, "#2e1610"); dot(13, 1, 5, 2, "#2e1610");
       dot(2, 4, 4, 3, "#ffffff"); dot(3, 5, 2, 2, "#191516");
       dot(14, 4, 4, 3, "#ffffff"); dot(15, 5, 2, 2, "#191516");
+    } else if (expr === "happy_tears") {
+      dot(2, 2, 4, 1, "#3a1e14"); dot(14, 2, 4, 1, "#3a1e14");
+      dot(3, 5, 2, 2, "#ffe59c"); dot(15, 5, 2, 2, "#ffe59c");
+      dot(2, 6, 2, 2, "#6cd4ff"); dot(16, 6, 2, 2, "#6cd4ff");
     } else if (expr === "happy" || expr === "excited") {
       dot(2, 2, 4, 1, "#3a1e14"); dot(14, 2, 4, 1, "#3a1e14");
       dot(3, 5, 2, 2, "#ffe59c"); dot(15, 5, 2, 2, "#ffe59c");
@@ -177,6 +182,17 @@ export function getExprTexture(expr: MobExpr | string, isPiglin: boolean, skinHe
       dot(2, 6, 4, 2, "#ffffff"); dot(4, 6, 2, 2, "#591313");
       dot(10, 6, 4, 2, "#ffffff"); dot(10, 6, 2, 2, "#591313");
       dot(5, 11, 6, 2, dark);
+    } else if (expr === "happy_tears") {
+      dot(2, 4, 4, 1, brow); dot(10, 4, 4, 1, brow);
+      dot(2, 6, 4, 2, "#ffffff"); dot(4, 6, 2, 2, dark); dot(2, 6, 1, 1, "#fff8cf");
+      dot(10, 6, 4, 2, "#ffffff"); dot(10, 6, 2, 2, dark); dot(12, 6, 1, 1, "#fff8cf");
+      // sparkling cyan tears streaming down both cheeks + rosy blush + warm smile
+      dot(2, 8, 2, 3, "#6cd4ff"); dot(2, 8, 1, 2, "#d8f6ff");
+      dot(12, 8, 2, 3, "#6cd4ff"); dot(13, 8, 1, 2, "#d8f6ff");
+      dot(1, 8, 2, 2, "rgba(255, 116, 124, 0.45)");
+      dot(13, 8, 2, 2, "rgba(255, 116, 124, 0.45)");
+      dot(4, 10, 8, 2, dark);
+      dot(6, 12, 4, 1, "#e86b72");
     } else if (expr === "happy" || expr === "excited") {
       dot(2, 4, 4, 1, brow); dot(10, 4, 4, 1, brow);
       if (expr === "happy") {

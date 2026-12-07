@@ -175,7 +175,8 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
 
     if autokey_p.is_file():
         ak = json.loads(autokey_p.read_text(encoding="utf-8"))
-        cast = set((ak.get("cast") or {}).keys())
+        cast_dict = ak.get("cast") or {}
+        cast = set(cast_dict.keys())
         shots = ak.get("shots") or {}
         if ak.get("shader") and ak["shader"] not in VALID_SHADERS:
             fail(f"autokey.json invalid shader '{ak['shader']}' (valid: {sorted(VALID_SHADERS)})")
@@ -192,22 +193,34 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
         if cuts > max_cuts:
             fail(f"autokey.json has {cuts} cuts exceeding maxCuts={max_cuts}")
 
+        seen_zones: set[tuple[str, int, int]] = set()
         for sid, sspec in sorted(shots.items()):
             s_set = sspec.get("set")
             if s_set and set_ids and s_set not in set_ids:
                 fail(f"autokey shot {sid}: set '{s_set}' not found in sets/ ({sorted(set_ids)})")
 
             figs = sspec.get("figs") or {}
+            pts = []
+            for fv in figs.values():
+                p = fv.get("at") or ((fv.get("walk") or {}).get("via") or [None])[0]
+                if _is_v3(p):
+                    pts.append(p)
+            if pts:
+                seen_zones.add((str(s_set or ""), round(sum(p[0] for p in pts) / len(pts) / 10), round(sum(p[2] for p in pts) / len(pts) / 10)))
+
             all_actors = cast | set(figs.keys())
             acts = sspec.get("acts") or {}
             sitting_actors = set()
             for afid, alist in acts.items():
                 if afid not in all_actors:
                     warn(f"autokey shot {sid}: act actor '{afid}' not in cast/figs")
+                mob_type = str((cast_dict.get(afid) or {}).get("mob") or "player")
                 for a in alist or []:
                     kind = a.get("kind")
                     if kind not in VALID_ACTS:
                         fail(f"autokey shot {sid}: unknown act kind '{kind}' on '{afid}'")
+                    if kind in ("crouch", "crouchRun") and mob_type != "player":
+                        fail(f"autokey shot {sid}: '{kind}' on non-player '{afid}' (mob='{mob_type}') is banned — only 'player' mobs may crouch (use reach/headDrop/present)")
                     if kind in ("sit", "fallBack"):
                         sitting_actors.add(afid)
 
@@ -225,6 +238,9 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                             bare = re.sub(r"[^a-z0-9']+", "", t.group(1).lower())
                     if bare and bare not in cwords:
                         fail(f"autokey shot {sid}: '@{wref}' not found in narration line [{sid}] ('{cues[sid]}')")
+
+        if len(shots) >= 12 and len(seen_zones) <= 2:
+            warn(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
 
     if staged_dir_p.is_file():
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))

@@ -21,7 +21,7 @@ import { useThree } from "@react-three/fiber";
 import { chickState, ghostLook } from "./chick";
 import { buildThunder, piglinIdle, syncThunder } from "./thunder";
 import { BLOCK_DISPLAY, blockItem, isBlockItem } from "../props/BlockItem";
-import { activeBadge, badgeTexture, buildCrownMesh, buildExprPlane, buildGlassesMesh, getExprTexture, mobExprState } from "./expr";
+import { activeBadge, badgeTexture, buildCrownMesh, buildExprPlane, buildGlassesMesh, getExprTexture, mobExprState, sampleSkinHex } from "./expr";
 
 /** the joint of a bending part: mid turns half, low the full angle (about the part's x axis) */
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
@@ -98,12 +98,62 @@ export const stackSkins = (texs: THREE.Texture[]): THREE.Texture => {
   return t;
 };
 
+const mudCache = new WeakMap<THREE.Texture, { full: THREE.Texture; wash: THREE.Texture; fullHex: string; washHex: string }>();
+const mudVariant = (src: THREE.Texture, tier: 1 | 2): { tex: THREE.Texture; skinHex: string } => {
+  let entry = mudCache.get(src);
+  if (!entry) {
+    const im = src.image as HTMLImageElement | HTMLCanvasElement | undefined;
+    if (!im || !("width" in im) || !im.width) return { tex: src, skinHex: "#9c6844" };
+    const mk = (wash: boolean): { tex: THREE.Texture; skinHex: string } => {
+      const cv = document.createElement("canvas");
+      cv.width = im.width; cv.height = im.height;
+      const g = cv.getContext("2d")!;
+      g.imageSmoothingEnabled = false;
+      g.drawImage(im, 0, 0);
+      const imgData = g.getImageData(0, 0, cv.width, cv.height);
+      const d = imgData.data;
+      const scY = cv.height / 64;
+      for (let py = 0; py < cv.height; py++) {
+        for (let px = 0; px < cv.width; px++) {
+          const i = (py * cv.width + px) * 4;
+          if (d[i + 3] < 20) continue;
+          const ny = py / scY;
+          // Rain wash-off leaves top/forehead green while brown mud streaks remain lower down
+          const washedTop = wash && (ny < 11 || (ny < 15 && ((px * 3 + py) % 5 < 3)));
+          if (washedTop) continue;
+          const r = d[i], gr = d[i + 1], b = d[i + 2];
+          if (gr > r + 8 && gr > b + 6) {
+            const lum = (0.3 * r + 0.59 * gr + 0.11 * b) / 255;
+            d[i] = Math.min(255, Math.round(lum * 355));
+            d[i + 1] = Math.min(255, Math.round(lum * 238));
+            d[i + 2] = Math.min(255, Math.round(lum * 155));
+          } else if (((px * 7 + py * 13) % 19 === 0) && ny >= 18) {
+            // Subtle muddy splatter specks on villager jacket/sleeves
+            d[i] = Math.round(r * 0.65 + 94 * 0.35);
+            d[i + 1] = Math.round(gr * 0.65 + 59 * 0.35);
+            d[i + 2] = Math.round(b * 0.65 + 34 * 0.35);
+          }
+        }
+      }
+      g.putImageData(imgData, 0, 0);
+      const out = new THREE.CanvasTexture(cv);
+      out.magFilter = THREE.NearestFilter; out.minFilter = THREE.LinearMipmapLinearFilter; out.generateMipmaps = true; out.anisotropy = 16; out.colorSpace = THREE.SRGBColorSpace;
+      return { tex: out, skinHex: sampleSkinHex(out) };
+    };
+    const full = mk(false), wash = mk(true);
+    entry = { full: full.tex, wash: wash.tex, fullHex: full.skinHex, washHex: wash.skinHex };
+    mudCache.set(src, entry);
+  }
+  return tier === 2 ? { tex: entry.full, skinHex: entry.fullHex } : { tex: entry.wash, skinHex: entry.washHex };
+};
+
 export type MobAction = "idle" | "walk" | "run";
 export type MobPose = { age: number; action: MobAction; seed: number; look: THREE.Vector3 | null; /** bow draw 0..1 */ aim?: number;
   /** acting beats (tap, wave, talk ...) and the video frame they are keyed on */ acts?: Act[]; frame?: number;
   /** how much of the chicken's own idle peck / ruffle to keep (mc-chickenfall acts quiet it, default 1) */ idleK?: number;
   /** gaitSync: leg phase from the distance walked (replaces the time-based cycle) and the ground speed */ stride?: number; speed?: number;
   /** dir.motion "vanilla": the game's straight-limbed swing and idle (types.ts ThunderFxDir.motion) */ vanilla?: boolean;
+  /** optional mud disguise 0..1 (rain wash-off reveal) */ mud?: number;
   /** optional 3D head accessories for Explainer Felint (`glasses`) and ServerLore Owner (`crown`) */
   glasses?: boolean; crown?: boolean };
 
@@ -475,7 +525,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (exprOverlay) b.parts.get(model.head)?.add(exprOverlay.mesh);
     if (pose.glasses && model.rig === "humanoid") b.parts.get(model.head)?.add(buildGlassesMesh());
     if (pose.crown && model.rig === "humanoid") b.parts.get(model.head)?.add(buildCrownMesh());
-    return { ...b, digits, size, hands, thunder, exprOverlay };
+    return { ...b, digits, size, hands, thunder, exprOverlay, tex0: tex[0] };
   }, [model, skin, slots, !!pose.glasses, !!pose.crown]);
   const yawRad = (-facing * Math.PI) / 180;
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
@@ -544,7 +594,10 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (built.exprOverlay) {
       const { expr } = mobExprState(pose.acts, frame);
       const { mesh, isPiglin, skinHex } = built.exprOverlay;
-      const exTex = getExprTexture(expr, isPiglin, skinHex);
+      const mVal = pose.mud ?? 0;
+      const mudTier = mVal >= 0.65 ? 2 : mVal > 0.15 ? 1 : 0;
+      const effHex = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).skinHex : skinHex;
+      const exTex = getExprTexture(expr, isPiglin, effHex);
       const mat = mesh.material as THREE.MeshLambertMaterial;
       if (mat.map !== exTex) { mat.map = exTex; mat.needsUpdate = true; }
       mesh.visible = !!exTex;
@@ -660,17 +713,20 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   // overlay pulls every skin toward red; a spawning mob fades in (transparent only while it fades)
   const red = life?.red ?? 0, opacity = (life?.opacity ?? 1) * rs.opacity * (ck.ghost ? 1 - Math.min(1, ck.ghost.w) : 1);
   const wool = rs.wool, charging = rs.vexCharge > 0.5;
+  const mudVal = pose.mud ?? 0, mudTier = mudVal >= 0.65 ? 2 : mudVal > 0.15 ? 1 : 0;
   useLayoutEffect(() => {
     const w = white ?? 0;
-    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}`;
-    if (key === (built.root.userData.fxKey ?? "0|0|1||false")) return;
+    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${mudTier}`;
+    if (key === (built.root.userData.fxKey ?? "0|0|1||false|0")) return;
     built.root.userData.fxKey = key;
+    const wantSkin0 = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).tex : built.tex0;
     built.root.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.MeshLambertMaterial | THREE.MeshLambertMaterial[] | undefined;
       for (const x of m ? (Array.isArray(m) ? m : [m]) : []) {
         if (!x.emissive || x.userData.item) continue;
         // the vex's charging face
         if (built.hands.vexCharging && x.userData.slot === 0) { const want = charging ? built.hands.vexCharging : built.hands.vexBase; if (want && x.map !== want) { x.map = want; x.needsUpdate = true; } }
+        else if (x.userData.slot === 0 && x.map !== wantSkin0) { x.map = wantSkin0; x.needsUpdate = true; }
         // the game's hurt overlay: the skin keeps its pixels, pulled toward red (not a flat red fill)
         x.emissive.setRGB(w + 0.07 * red, w, w); x.emissiveIntensity = 1;
         const base = (x.userData.baseColor ??= x.color.clone()) as THREE.Color;

@@ -59,8 +59,8 @@ const COW: MobModel = {
 };
 
 const PIG: MobModel = {
-  tex: [64, 64], rig: "quadruped", head: "head", defaultTexture: "entity/pig/pig_temperate",
-  textures: (t) => t === "entity/pig/pig_temperate",
+  tex: [64, 64], rig: "quadruped", head: "head", defaultTexture: "entity/pig/temperate_pig",
+  textures: (t) => /^entity\/pig\/(temperate|cold|warm)_pig$/.test(t),
   parts: [
     { name: "head", at: [0, 12, -6], cubes: [c(0, 0, [-4, -4, -8], [8, 8, 8]), c(16, 16, [-2, 0, -9], [4, 3, 1])] },
     { name: "body", at: [0, 11, 2], rot: [PI / 2, 0, 0], cubes: [c(28, 8, [-5, -10, -7], [10, 16, 8])] },

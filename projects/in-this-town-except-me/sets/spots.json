@@ -1,62 +1,72 @@
 {
-  "kid_street": [
-    -0.8,
+  "forge_center": [
+    -48.0,
     0.0,
-    3.0
+    4.4
   ],
-  "golem_plaza": [
-    1.2,
+  "cottage_window_in": [
+    -31.5,
+    0.0,
+    0.4
+  ],
+  "cottage_window_out": [
+    -31.5,
+    0.0,
+    4.2
+  ],
+  "cottage_porch": [
+    -35.5,
+    0.0,
+    4.4
+  ],
+  "plaza_west": [
+    -11.0,
+    0.0,
+    4.8
+  ],
+  "plaza_center": [
+    -5.0,
     0.0,
     4.6
   ],
-  "kid_window": [
-    -4.2,
+  "lantern_street": [
+    16.0,
+    0.0,
+    4.8
+  ],
+  "wheat_farm": [
+    38.0,
+    0.0,
+    3.2
+  ],
+  "cleric_shop": [
+    58.0,
+    0.0,
+    3.2
+  ],
+  "watch_arch": [
+    72.5,
+    0.0,
+    4.4
+  ],
+  "library_bench": [
+    83.0,
+    0.0,
+    1.6
+  ],
+  "library_lane": [
+    84.0,
     0.0,
     4.6
   ],
-  "mum_door": [
-    -4.8,
+  "garden_weeds": [
+    99.0,
     0.0,
-    3.0
+    4.2
   ],
-  "elder_spot": [
-    -2.2,
+  "rain_alley": [
+    109.0,
     0.0,
-    1.4
-  ],
-  "farmer_spot": [
-    4.2,
-    0.0,
-    -2.5
-  ],
-  "cleric_spot": [
-    -4.5,
-    0.0,
-    -2.5
-  ],
-  "k1_spot": [
-    2.4,
-    0.0,
-    2.2
-  ],
-  "k2_spot": [
-    -2.4,
-    0.0,
-    1.8
-  ],
-  "k3_spot": [
-    3.2,
-    0.0,
-    3.8
-  ],
-  "pill1_start": [
-    -1.4,
-    0.0,
-    11.5
-  ],
-  "pill2_start": [
-    2.2,
-    0.0,
-    12.0
+    4.6
   ]
 }

@@ -48,7 +48,8 @@ KEYS = ([f"block/destroy_stage_{i}" for i in range(10)] + ["block/water_still", 
            "block/rail", "block/powered_rail", "block/powered_rail_on", "block/nether_portal", "block/oak_planks",
            "block/dried_ghast_hydration_0_north", "block/dried_ghast_hydration_0_top", "block/dried_ghast_hydration_0_east",
            "item/emerald", "item/enchanted_book", "item/book", "item/paper", "item/lead", "item/splash_potion",
-           "item/potion_overlay", "item/golden_apple", "item/golden_chestplate", "item/golden_helmet", "item/golden_boots", "entity/villager/villager", "entity/villager/type/plains",
+           "item/potion_overlay", "item/potion", "item/brewing_stand", "item/wheat", "block/poppy", "item/iron_helmet",
+           "item/golden_apple", "item/golden_chestplate", "item/golden_helmet", "item/golden_boots", "entity/villager/villager", "entity/villager/type/plains",
            "entity/villager/profession/librarian", "entity/zombie_villager/zombie_villager",
            "entity/zombie_villager/type/plains", "entity/zombie_villager/profession/librarian"])
 

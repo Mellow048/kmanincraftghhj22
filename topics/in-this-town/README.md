@@ -31,10 +31,11 @@ goes into a new one.
 
 ## What the Owner Wants / Doesn't Want / Loves (v10 — Emotional Fantasy Rule Standard)
 
-> **Critical Rework Audit (Fast Pacing + 3D Cinema + Originality):**
-> 1. **Zero Plot Copying:** Never clone beats from reference transcripts — invent fresh fantasy/emotional premises (*promises, echoes, fading shadows, glass hearts*, etc.).
-> 2. **Zero 30s Documentary Stalls:** State the rule (`0–6s`) and hit personal conflict BEFORE second `0:08`.
-> 3. **Scene-Dependent Framing & Eyelines (Fix Side-Look Spam):** Use [CAMERA-MAP.md](../../docs/retention/CAMERA-MAP.md) (`two_shot`, `over_shoulder`, `three_quarter`, `face_closeup`, `reaction_closeup`, `low_angle`, `high_angle`, `dutch`, `dolly_zoom`). **Remember: "It always depends on the scene."** On tight solo `9:16` close-ups where only one lead is in frame, keep their gaze toward/near `"cam"` instead of twisting their head sideways off-screen (and do NOT solve that by blindly unzooming everything wide!). Only use `"look": partner` when **both** are visible inside the `9:16` frame or a specific scene beat calls for looking aside. Keep characters persistent inside isolated scenes (`scene-a`, `scene-b`, `scene-c`) and use `wide/itt_girl` for girl roles.
+> **Critical Rework Audit (Show Don't Tell + Multi-Zone Worlds + Originality):**
+> 1. **Zero Plot Copying & Zero 30s Documentary Stalls:** Never clone beats from reference transcripts — hit the weird rule + personal stakes inside `0–8s`.
+> 2. **Show, Don't Just Narrate ([STORYTELLING-MAP.md](../../docs/retention/STORYTELLING-MAP.md)):** Pass the **Muted Video Test**. When narration says *"farmer grew wheat, cleric brewed potions"*, SHOW the farmer in wheat and cleric brewing potions — NEVER stay zoomed on an unrelated golem! Make characters walk streets, seek attention, react, and visibly suffer rejection/consequences (`Action -> Reaction -> Consequence`).
+> 3. **Ban Reusing One Plaza (`2–3 max`) & Ban Cast Popping (`CAST_POP`):** Villages are large! Stage distinct neighborhoods (`12–16m` apart: cottages, windows, streets, wheat farms, cleric shops, forges, alleys) or isolated `.voxel.json` sets (`scene-a`, `scene-b`, `scene-c`). Returning to a spot `2–3` times max depends on the scene — NEVER trap `35s+` in one plaza, NEVER teleport actors between non-cut shots, and NEVER enable/disable characters on camera!
+> 4. **Scene-Dependent Framing, Only Players Crouch & Honest Sad Music:** Follow [CAMERA-MAP.md](../../docs/retention/CAMERA-MAP.md) (*"It always depends on the scene"*, keep tight solo `9:16` looks toward `"cam"`, frame both actors in interactions, NO unzooming everything). **NEVER make Iron Golems, Villagers, or non-player mobs `crouch`** (only players crouch!). And **ALWAYS switch `sound.json` to `assets/music/in_this_town_sad.m4a` (`"loop": false`) whenever a deepening, sad, rejection, or tearful mercy turn happens!**
 
 - **Loves (Primary Story Engine):**
   1. **Immediate Weird Rule + Personal Stakes (`0–10s`):** Relatable social/life supernatural rule hitting the protagonists right away (never lecture background townspeople trivia for 30s).
@@ -42,13 +43,13 @@ goes into a new one.
   3. **Emotional Truth Under `in_this_town_sad.m4a` (`"loop": false`, `<= 39s`):** Quiet confrontation / confession -> **one non-looped play of [`assets/music/in_this_town_sad.m4a`](../../assets/music/in_this_town_sad.m4a) (`"loop": false`)**.
   4. **Heartfelt Payoff + Loop:** Warm resolve looping straight back into Frame 0 (`InThisTownMusic.aac`).
 - **Classic Mode B (Secondary):** Vanilla MC twist shorts (Monster Village, Piglins, Endermen) remain documented in [`reference/`](reference/README.md) only when explicitly requested.
-- **Visual Craft & Hygiene:** Use [`TownRuleProps.tsx`](../../src/minecraft/TownRuleProps.tsx) (`soulFlames`, `tethers`, `wallClocks`) + `cracks` + `waves` + `bursts` + `BellSpec`. Zero `CAST_POP`, zero `SCENE_REUSE`, zero `BACKWARD_ARM`, continuous `cam_director.py` flight (`maxCuts: 1`), `<= 2:58` ceiling, `"compose": {"see": [...]}` (`0 FAIL` on `mcq.py gate`), and visual still check before cloud render.
+- **Visual Craft & Hygiene:** Use [`TownRuleProps.tsx`](../../src/minecraft/TownRuleProps.tsx) (`soulFlames`, `tethers`, `wallClocks`) + `cracks` + `waves` + `bursts` + `BellSpec`. Zero `CAST_POP`, zero `SCENE_REUSE` (`2–3` uses max per spot depending on the scene), zero non-player `crouch` (only players crouch!), zero `BACKWARD_ARM`, continuous `cam_director.py` flight (`maxCuts: 3`), `<= 2:58` ceiling, `"compose": {"see": [...]}` (`0 FAIL` on `mcq.py gate`), and visual still check before cloud render.
 
 ## Reading path
 
-1. **After routing to this topic in [`AGENTS.md`](../../AGENTS.md), read [`MASTERPROMPT.md`](MASTERPROMPT.md) first**, then [`OWNER.md`](OWNER.md) and this topic guide.
-2. **Study [`reference/README.md`](reference/README.md)** (especially [`reference/nobody-can-touch-me/`](reference/nobody-can-touch-me/README.md) for current `McShort` `sets/` + `anim/build_autokey.py` patterns).
-3. **For production stages**, use [`SCRIPT.md`](SCRIPT.md) for story writing, [`SHOTS.md`](SHOTS.md) for visual rhythm, and [`SOUND.md`](SOUND.md) for `assets/music/InThisTownMusic.aac` audio mixing.
+1. **After routing from [`AGENTS.md`](../../AGENTS.md), read [`MASTERPROMPT.md`](MASTERPROMPT.md) and this topic guide**, plus [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md), [`STORYTELLING-MAP.md`](../../docs/retention/STORYTELLING-MAP.md) & [`CAMERA-MAP.md`](../../docs/retention/CAMERA-MAP.md) (always build a touching, wholesome story with a good ending and natural dialogue — never spam `"nobody knows why"`).
+2. **Study [`reference/README.md`](reference/README.md)** (especially [`reference/nobody-can-touch-me/`](reference/nobody-can-touch-me/README.md) for current 11-zone `McShort` `sets/` + `anim/build_autokey.py` patterns).
+3. **For production stages**, use [`SCRIPT.md`](SCRIPT.md) for story writing, [`SHOTS.md`](SHOTS.md) for visual rhythm, and [`SOUND.md`](SOUND.md) for `assets/music/InThisTownMusic.aac` + `in_this_town_sad.m4a` audio mixing.
 
 ## What changes from the base rules
 
@@ -57,11 +58,11 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | Requirement | In This Town Standard |
 |---|---|
 | Length | `60–176 s` (**never over `178 s`**, YouTube Shorts cap is `3:00`) |
-| Camera | 3D Shot-Card Choreography via `CAMERA-MAP.md` (`"it depends on the scene"`: no solo off-screen side-look spam, no blind unzooming, keep faces clear) |
-| Narration | Past tense, first person, plain 9-year-old sentences (~220–265 WPM, pauses `<= 0.43 s`) |
+| Camera | 3D Shot-Card Choreography via `CAMERA-MAP.md` (`"it depends on the scene"`: no solo off-screen side-look spam, no blind unzooming, keep faces clear, multi-zone world or isolated sets) |
+| Narration | Past tense, first person, plain 9-year-old sentences (~220–265 WPM, pauses `<= 0.43 s`); visuals **literally show every noun/action on screen** |
 | Captions | `mc-pixel` bitmap (`y: 0.715`, uppercase) |
 | Opening & Ending | First three words `"In this town,"` over living world -> final line turns the opening upside down + story CTA |
-| Music & SFX | [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) (`gain: -16`) + optional single-play emotional track [`assets/music/in_this_town_sad.m4a`](../../assets/music/in_this_town_sad.m4a) (`"loop": false`, `39.2s` max, **never loop**) + `beds` + `>= 40` word-synced SFX/min (`scripts/sound.py`) |
+| Music & SFX | [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) (`gain: -16`) + **`assets/music/in_this_town_sad.m4a` (`"loop": false`, `39.2s` max) whenever a deepening, sad, rejection, or mercy turn happens** + `beds` + `>= 40` word-synced SFX/min (`scripts/sound.py`) |
 | Thumbnail | Full-bleed captionless 3D confrontation/rule frame + top 2-line `white` / `red` pixel title + HUD nametag pills (`scripts/thumbnail.py`, never AI image gen) |
 
 ## The short cut: one to two minutes

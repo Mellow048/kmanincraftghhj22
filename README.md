@@ -1,35 +1,46 @@
-# kmanincraftghhj22
+# kmanincraftghhj22 — Universal Agent Map
 
-Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real Java-textured voxel sets, Remotion Three Fiber (`N8AO` + bloom + channel shaders), Gaussian/eased continuous camera choreography, Edge-TTS + PocketSphinx forced alignment, procedural `sound.py` mixes, crisp 2D pixel captions, and chunked GitHub Actions rendering.
+Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real Java-textured voxel sets, Remotion Three Fiber (`N8AO` + bloom + channel shaders), continuous `cam_director.py` camera choreography, Edge-TTS + PocketSphinx forced alignment, procedural `sound.py` mixes, crisp 2D pixel captions, and chunked GitHub Actions rendering.
 
-> **Do NOT read all docs at once.** Brute-forcing 50+ `.md` files causes context bloat and missed constraints. Follow the router below: start with **[AGENTS.md](AGENTS.md)** + ONE topic folder, then open ONLY the playbook matching your task or symptom.
+> **DO NOT brute-force read all 50+ `.md` files or full 1,400–3,100-line manuals upfront.** Follow the **4-Step Reading Order** below, then open ONLY the exact row matching your task or symptom.
 >
-> *(Running `<30` weak / small models? Use the streamlined companion fork **`kmanincraftghhj22-SafeSmall`** with 2,600-word total docs and high-level `safecraft.py` builders.)*
+> *(Using `<200k` / small models? Switch to companion repo **`kmanincraftghhj22-SafeSmall`** with compact maps + line indexes.)*
 
 ---
 
-## Symptom & Task Router (Read Only What You Need)
+## 1. Mandatory 4-Step Reading Order (Lean Context, Zero Missed Rules)
 
-| What you are doing / Symptom reported | Open ONLY this file(s) |
+1. **[AGENTS.md](AGENTS.md)** — Core pipeline + ALL non-negotiable engine, narration-sync, anti-scene-reuse, cast persistence, golem/mob crouch ban, and audio contracts.
+2. **ONE Topic Guide** — Open ONLY your project's channel playbook (`topics/in-this-town/README.md`, `topics/explainer/README.md`, or `topics/server-lore/README.md`).
+3. **[docs/retention/STORYTELLING-MAP.md](docs/retention/STORYTELLING-MAP.md)** + **[WHOLESOME-STORY-CRAFT.md](docs/retention/WHOLESOME-STORY-CRAFT.md)** — Visual storytelling rules (*Show Don't Tell*, Muted Video Test, Wholesome & Touching Story Arcs) + exact line index into [`STORYTELLING.md`](docs/retention/STORYTELLING.md).
+4. **[docs/retention/CAMERA-MAP.md](docs/retention/CAMERA-MAP.md)** — Shot Cards, `"it depends on the scene"` framing & `9:16` eyelines + exact line index into [`CAMERA-TECHNIQUES.md`](docs/retention/CAMERA-TECHNIQUES.md).
+
+---
+
+## 2. Universal Symptom & Task Router (Jump Only Where Needed)
+
+| What you are doing / Symptom you need to fix | Open ONLY this file / section |
 |---|---|
-| **First run / end-to-end build commands** | [AGENTS.md](AGENTS.md) & [ENGINE.md](ENGINE.md) |
-| **Planning Cinematography / Side-Look Spam / Framing** | [docs/retention/CAMERA-MAP.md](docs/retention/CAMERA-MAP.md) -> exact lookup index into [CAMERA-TECHNIQUES.md](docs/retention/CAMERA-TECHNIQUES.md) (**"It depends on the scene"** — avoid `9:16` solo off-screen side-looks; write Shot Cards BEFORE animating!) |
-| **Writing / fixing `in-this-town`** (fast conflict `<8s`, isolated sets + wood wipe, `itt_girl`, `in_this_town_sad.m4a`) | [topics/in-this-town/README.md](topics/in-this-town/README.md), [SCRIPT.md](topics/in-this-town/SCRIPT.md), [SHOTS.md](topics/in-this-town/SHOTS.md), [templates/in_this_town_template.py](templates/in_this_town_template.py) |
-| **Writing / fixing `explainer`** (bright daylight proof, concrete Minecraft visual analogies) | [topics/explainer/README.md](topics/explainer/README.md), [SCRIPT.md](topics/explainer/SCRIPT.md), [REFERENCE-STUDY.md](topics/explainer/REFERENCE-STUDY.md), [templates/explainer_template.py](templates/explainer_template.py) |
-| **Writing / fixing `server-lore`** (`chatHud`, `waves` build, `up_happy`/`up_sad`, SMP comeback) | [topics/server-lore/README.md](topics/server-lore/README.md), [SCRIPT.md](topics/server-lore/SCRIPT.md), [REFERENCE-SCRIPTS.md](topics/server-lore/REFERENCE-SCRIPTS.md), [templates/server_lore_template.py](templates/server_lore_template.py) |
-| **"Too stiff / robot acting / broken arms / flat posing"** | [docs/retention/STYLE.md](docs/retention/STYLE.md) & [skills/minecraft-story/CINEMATOGRAPHY.md](skills/minecraft-story/CINEMATOGRAPHY.md) |
-| **"Weak hook / low retention / <60% stayed to watch"** | [docs/retention/WHY-THE-3-HITS-BLEW-UP.md](docs/retention/WHY-THE-3-HITS-BLEW-UP.md), [docs/retention/VIRAL-DIRECTION-MANUAL.md](docs/retention/VIRAL-DIRECTION-MANUAL.md) |
-| **"Narrator says anatomy/jargon over plain redstone/blocks"** | [docs/retention/NARRATION-RULES.md](docs/retention/NARRATION-RULES.md) & [topics/explainer/SCRIPT.md](topics/explainer/SCRIPT.md) |
-| **"Camera clips walls / teleports / LOOK_UNDERGROUND / SEE FAIL"** | [docs/retention/CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md), [docs/retention/CAMERA-BIBLE.md](docs/retention/CAMERA-BIBLE.md), [scripts/mccheck/check/README.md](scripts/mccheck/check/README.md) |
-| **Building sets/shots fast & safely in Python** (`Stage`, `ShotBuilder`, `floor_crack`) | [scripts/safecraft.py](scripts/safecraft.py) & `templates/` |
-| **Expanding visual value with Minecraft UI (`hud`, `tradeGui`, `craftGrid`, `actionBar`, `chickHud`, `chatHud`)** | [skills/minecraft-story/ENGINE_API.md](skills/minecraft-story/ENGINE_API.md), [topics/explainer/README.md](topics/explainer/README.md), [topics/server-lore/README.md](topics/server-lore/README.md) |
-| **Need valid `direction.json` fields, acts, FX, or skins** | [skills/minecraft-story/ENGINE_API.md](skills/minecraft-story/ENGINE_API.md), [topics/CHARACTERS.md](topics/CHARACTERS.md), [scripts/mcshort/GOTCHAS.md](scripts/mcshort/GOTCHAS.md) |
-| **"TTS pacing too slow / SFX quiet / sad music looped"** | [docs/retention/VOICE-AND-TTS.md](docs/retention/VOICE-AND-TTS.md), `topics/<topic>/SOUND.md` |
-| **Pre-render QA (`preflight`, `smoke`, `ship`)** | `npm run preflight`, `npm run smoke -- <CompId>`, `npm run ship -- <CompId>` |
+| **First run / CLI workflow / Patch-and-Glue CI** | [AGENTS.md](AGENTS.md) & [ENGINE.md](ENGINE.md) |
+| **Narration & video mismatch / "Just narrating, not showing" / Dead statues** | [STORYTELLING-MAP.md](docs/retention/STORYTELLING-MAP.md) & [STORYTELLING.md §2–6](docs/retention/STORYTELLING.md#L45-L412) |
+| **Stuck in 1 plaza/corner (`SCENE_REUSE`, >2–3 uses) / Disappearing cast (`CAST_POP`)** | [AGENTS.md §2](AGENTS.md#L16-L31) & [`in-this-town-nobody-can-touch-me/`](topics/in-this-town/reference/nobody-can-touch-me/README.md) |
+| **Iron Golem or Villager crouching awkwardly** | Never use `crouch` on non-players (`AGENTS.md §2`); use `reach` / `headDrop` / `present` |
+| **In This Town deepening/sad beat lacks emotional music** | [topics/in-this-town/README.md](topics/in-this-town/README.md) (`assets/music/in_this_town_sad.m4a`, `"loop": false`) |
+| **9:16 Side-look spam / Rigid camera presets / Framing** | [docs/retention/CAMERA-MAP.md](docs/retention/CAMERA-MAP.md) -> cited lines in [CAMERA-TECHNIQUES.md](docs/retention/CAMERA-TECHNIQUES.md) |
+| **Channel DNA: `in-this-town` (fast `<8s` conflict, `itt_girl`, sad bridge)** | [topics/in-this-town/README.md](topics/in-this-town/README.md), [OWNER.md](topics/in-this-town/OWNER.md), [SCRIPT.md](topics/in-this-town/SCRIPT.md), [templates/in_this_town_template.py](templates/in_this_town_template.py) |
+| **Channel DNA: `explainer` (visual proof + `tradeGui`/`craftGrid`/`hud`)** | [topics/explainer/README.md](topics/explainer/README.md), [SCRIPT.md](topics/explainer/SCRIPT.md), [REFERENCE-STUDY.md](topics/explainer/REFERENCE-STUDY.md), [templates/explainer_template.py](templates/explainer_template.py) |
+| **Channel DNA: `server-lore` (`chatHud`, `crouch` on players, `waves`, `up_happy`/`up_sad`)** | [topics/server-lore/README.md](topics/server-lore/README.md), [SCRIPT.md](topics/server-lore/SCRIPT.md), [REFERENCE-SCRIPTS.md](topics/server-lore/REFERENCE-SCRIPTS.md), [templates/server_lore_template.py](templates/server_lore_template.py) |
+| **"Too stiff / robot acting / flat lighting / boring pacing"** | [docs/retention/STYLE.md](docs/retention/STYLE.md) & [STORYTELLING.md §3–4, §10](docs/retention/STORYTELLING.md#L144-L316) |
+| **"Weak hook / <60% stayed to watch"** | [docs/retention/WHY-THE-3-HITS-BLEW-UP.md](docs/retention/WHY-THE-3-HITS-BLEW-UP.md) & [docs/retention/VIRAL-DIRECTION-MANUAL.md](docs/retention/VIRAL-DIRECTION-MANUAL.md) |
+| **"Narrator says jargon over unrelated blocks"** | [docs/retention/NARRATION-RULES.md](docs/retention/NARRATION-RULES.md) |
+| **"Camera clips walls / LOOK_UNDERGROUND / SEE FAIL / BACKWARD_ARM"** | [docs/retention/CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md), [scripts/mccheck/check/README.md](scripts/mccheck/check/README.md) |
+| **Fast safe Python builders (`Stage`, `ShotBuilder`, `SAFE_BLOCKS`)** | [scripts/safecraft.py](scripts/safecraft.py) & `templates/` |
+| **Valid `direction.json` FX, Minecraft UI overlays & Skins** | [skills/minecraft-story/ENGINE_API.md](skills/minecraft-story/ENGINE_API.md), [topics/CHARACTERS.md](topics/CHARACTERS.md), [scripts/mcshort/GOTCHAS.md](scripts/mcshort/GOTCHAS.md) |
+| **TTS pacing / SFX sync / `sound.py` mixes** | [docs/retention/VOICE-AND-TTS.md](docs/retention/VOICE-AND-TTS.md) & `topics/<topic>/SOUND.md` |
 
 ---
 
-## Quick Setup & Daily Commands
+## Quick Daily Commands
 
 ```bash
 npm ci && python3 scripts/setup_assets.py   # bootstrap Java textures once

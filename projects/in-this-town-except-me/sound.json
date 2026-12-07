@@ -8,17 +8,30 @@
         "mood": "town"
       },
       {
-        "from": "21",
+        "from": "06",
+        "mood": "curious",
+        "gain": -1
+      },
+      {
+        "from": "10",
+        "mood": "hope"
+      },
+      {
+        "from": "13",
         "mood": "tense",
+        "gain": -1
+      },
+      {
+        "from": "17",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
         "gain": -2
       },
       {
-        "from": "27",
-        "mood": "none"
-      },
-      {
-        "from": "28",
+        "from": "26",
         "mood": "hope",
+        "track": "assets/music/InThisTownMusic.aac",
         "gain": -1
       }
     ]
@@ -27,373 +40,60 @@
     {
       "bed": "village",
       "from": "01",
-      "to": "20",
-      "gain": -25
+      "to": "12",
+      "gain": -26
     },
     {
-      "bed": "fire",
-      "from": "21",
-      "to": "32",
-      "gain": -24
+      "bed": "night",
+      "from": "13",
+      "to": "25",
+      "gain": -26
+    },
+    {
+      "bed": "village",
+      "from": "26",
+      "to": "28",
+      "gain": -25
     }
   ],
   "sfx": [
-    {
-      "cue": "01",
-      "sfx": "whoosh",
-      "trim": 1
-    },
-    {
-      "cue": "01",
-      "word": "gives",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "02",
-      "sfx": "plink",
-      "trim": 1
-    },
-    {
-      "cue": "02",
-      "word": "street,",
-      "sfx": "blip",
-      "trim": 1
-    },
-    {
-      "cue": "03",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "03",
-      "word": "Never",
-      "sfx": "sparkle",
-      "trim": 1
-    },
-    {
-      "cue": "04",
-      "sfx": "whoosh",
-      "trim": 1
-    },
-    {
-      "cue": "04",
-      "word": "others.",
-      "sfx": "clank",
-      "trim": 1
-    },
-    {
-      "cue": "05",
-      "sfx": "chime",
-      "trim": 1
-    },
-    {
-      "cue": "05",
-      "word": "window",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "06",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "06",
-      "word": "houses,",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "07",
-      "sfx": "plink",
-      "trim": 1
-    },
-    {
-      "cue": "07",
-      "word": "brewed",
-      "sfx": "blip",
-      "trim": 1
-    },
-    {
-      "cue": "08",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "08",
-      "word": "good",
-      "sfx": "sparkle",
-      "trim": 1
-    },
-    {
-      "cue": "09",
-      "sfx": "whoosh",
-      "trim": 1
-    },
-    {
-      "cue": "09",
-      "word": "never",
-      "sfx": "clank",
-      "trim": 1
-    },
-    {
-      "cue": "10",
-      "sfx": "chime",
-      "trim": 1
-    },
-    {
-      "cue": "10",
-      "word": "cleric",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "11",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "11",
-      "word": "want",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "12",
-      "sfx": "plink",
-      "trim": 1
-    },
-    {
-      "cue": "12",
-      "word": "helmet.",
-      "sfx": "blip",
-      "trim": 1
-    },
-    {
-      "cue": "13",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "13",
-      "word": "Never",
-      "sfx": "sparkle",
-      "trim": 1
-    },
-    {
-      "cue": "14",
-      "sfx": "whoosh",
-      "trim": 1
-    },
-    {
-      "cue": "14",
-      "word": "sees",
-      "sfx": "clank",
-      "trim": 1
-    },
-    {
-      "cue": "15",
-      "sfx": "chime",
-      "trim": 1
-    },
-    {
-      "cue": "15",
-      "word": "golem",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "16",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "16",
-      "word": "just",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "17",
-      "sfx": "plink",
-      "trim": 1
-    },
-    {
-      "cue": "17",
-      "word": "golem",
-      "sfx": "blip",
-      "trim": 1
-    },
-    {
-      "cue": "18",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "18",
-      "word": "arms.",
-      "sfx": "sparkle",
-      "trim": 1
-    },
-    {
-      "cue": "19",
-      "sfx": "whoosh",
-      "trim": 1
-    },
-    {
-      "cue": "19",
-      "word": "would",
-      "sfx": "clank",
-      "trim": 1
-    },
-    {
-      "cue": "20",
-      "sfx": "chime",
-      "trim": 1
-    },
-    {
-      "cue": "20",
-      "word": "past",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "21",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "21",
-      "word": "Pillagers",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "22",
-      "sfx": "plink",
-      "trim": 1
-    },
-    {
-      "cue": "22",
-      "word": "Arrows",
-      "sfx": "blip",
-      "trim": 1
-    },
-    {
-      "cue": "23",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "23",
-      "word": "swung",
-      "sfx": "sparkle",
-      "trim": 1
-    },
-    {
-      "cue": "24",
-      "sfx": "whoosh",
-      "trim": 1
-    },
-    {
-      "cue": "24",
-      "word": "street",
-      "sfx": "clank",
-      "trim": 1
-    },
-    {
-      "cue": "25",
-      "sfx": "chime",
-      "trim": 1
-    },
-    {
-      "cue": "25",
-      "word": "Dark",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "26",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "26",
-      "word": "kill",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "27",
-      "sfx": "plink",
-      "trim": 1
-    },
-    {
-      "cue": "27",
-      "word": "never",
-      "sfx": "blip",
-      "trim": 1
-    },
-    {
-      "cue": "28",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "28",
-      "word": "gave",
-      "sfx": "sparkle",
-      "trim": 1
-    },
-    {
-      "cue": "29",
-      "sfx": "whoosh",
-      "trim": 1
-    },
-    {
-      "cue": "29",
-      "word": "back",
-      "sfx": "clank",
-      "trim": 1
-    },
-    {
-      "cue": "30",
-      "sfx": "chime",
-      "trim": 1
-    },
-    {
-      "cue": "30",
-      "word": "held",
-      "sfx": "swish",
-      "trim": 1
-    },
-    {
-      "cue": "31",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "31",
-      "word": "busy",
-      "sfx": "pop",
-      "trim": 1
-    },
-    {
-      "cue": "32",
-      "sfx": "plink",
-      "trim": 1
-    },
-    {
-      "cue": "32",
-      "word": "keep",
-      "sfx": "blip",
-      "trim": 1
-    },
-    {
-      "cue": "32",
-      "sfx": "ding",
-      "trim": 2
-    }
+    {"cue": "01", "word": "hated", "sfx": "sting", "trim": -1},
+    {"cue": "02", "sfx": "step_stone", "repeat": 3, "every": 0.35, "trim": -1},
+    {"cue": "02", "word": "poppies", "sfx": "sparkle", "trim": 0},
+    {"cue": "03", "word": "stopped", "sfx": "stomp", "trim": 0},
+    {"cue": "04", "word": "shoes,", "sfx": "swish", "trim": 0},
+    {"cue": "05", "word": "flower.", "sfx": "whoosh_low", "trim": 0},
+    {"cue": "05", "word": "another", "sfx": "pop", "trim": 0},
+    {"cue": "06", "sfx": "step_grass", "repeat": 3, "every": 0.25, "trim": -1},
+    {"cue": "07", "word": "waved", "sfx": "boing", "trim": -1},
+    {"cue": "08", "word": "bread", "sfx": "place", "trim": 0},
+    {"cue": "08", "word": "hurried", "sfx": "whoosh", "trim": 0},
+    {"cue": "09", "word": "water", "sfx": "plink", "trim": 0},
+    {"cue": "10", "word": "idea.", "sfx": "blip", "trim": 0},
+    {"cue": "10", "word": "mud", "sfx": "dig", "trim": 0},
+    {"cue": "11", "word": "jumped", "sfx": "splash", "trim": 2},
+    {"cue": "11", "word": "other", "sfx": "sparkle", "trim": 0},
+    {"cue": "12", "sfx": "step_stone", "repeat": 4, "every": 0.3, "trim": -1},
+    {"cue": "13", "word": "alarm", "sfx": "bell", "trim": 1},
+    {"cue": "13", "word": "zombies", "sfx": "riser", "dur": 1.0, "trim": 0},
+    {"cue": "14", "word": "cracked", "sfx": "hit", "trim": 1},
+    {"cue": "14", "word": "crashed", "sfx": "boom", "trim": 0},
+    {"cue": "15", "word": "spotted", "sfx": "zip", "trim": 0},
+    {"cue": "16", "sfx": "whoosh", "trim": 0},
+    {"cue": "17", "word": "injured", "sfx": "stomp", "trim": 0},
+    {"cue": "18", "sfx": "step_grass", "repeat": 3, "every": 0.4, "trim": 0},
+    {"cue": "19", "word": "still.", "sfx": "gust", "trim": 0},
+    {"cue": "20", "word": "slamming", "sfx": "hit", "trim": 1},
+    {"cue": "20", "word": "trap", "sfx": "creak", "trim": 0},
+    {"cue": "21", "word": "froze", "sfx": "heartbeat", "trim": 2},
+    {"cue": "21", "word": "heavy", "sfx": "stomp", "repeat": 2, "every": 0.6, "trim": 0},
+    {"cue": "22", "word": "rain", "sfx": "splash", "trim": 0},
+    {"cue": "23", "word": "shut.", "sfx": "blink", "trim": 0},
+    {"cue": "24", "word": "opened", "sfx": "chime", "trim": 0},
+    {"cue": "25", "word": "flower.", "sfx": "sparkle", "trim": 1},
+    {"cue": "26", "word": "doors", "sfx": "creak", "trim": 0},
+    {"cue": "27", "word": "road,", "sfx": "stomp", "repeat": 3, "every": 0.45, "trim": 0},
+    {"cue": "28", "word": "shoulder", "sfx": "cheer", "trim": 0},
+    {"cue": "28", "word": "subscribe", "sfx": "ding", "trim": 0}
   ]
 }

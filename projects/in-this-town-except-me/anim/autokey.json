@@ -15,24 +15,43 @@
    "mob": "iron_golem",
    "h": 2.7
   },
+  "golem-cracked": {
+   "mob": "iron_golem",
+   "overlays": [
+    "entity/iron_golem/iron_golem_crackiness_high"
+   ],
+   "h": 2.7
+  },
   "kid": {
    "mob": "zombie_villager",
+   "baby": true,
+   "h": 1.0
+  },
+  "vkid1": {
+   "mob": "villager",
    "overlays": [
-    "type/plains",
-    "profession/nitwit"
+    "type/plains"
    ],
    "baby": true,
    "h": 1.0
   },
-  "mum": {
+  "vkid2": {
    "mob": "villager",
    "overlays": [
-    "type/plains",
-    "profession/farmer"
+    "type/plains"
    ],
-   "h": 1.95
+   "baby": true,
+   "h": 1.0
   },
-  "elder": {
+  "vkid3": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains"
+   ],
+   "baby": true,
+   "h": 1.0
+  },
+  "elder1": {
    "mob": "villager",
    "overlays": [
     "type/plains",
@@ -40,36 +59,53 @@
    ],
    "h": 1.95
   },
-  "k1": {
+  "elder2": {
    "mob": "villager",
    "overlays": [
-    "type/plains"
+    "type/plains",
+    "profession/butcher"
    ],
-   "baby": true,
-   "h": 1.0
-  },
-  "k2": {
-   "mob": "villager",
-   "overlays": [
-    "type/plains"
-   ],
-   "baby": true,
-   "h": 1.0
-  },
-  "k3": {
-   "mob": "villager",
-   "overlays": [
-    "type/plains"
-   ],
-   "baby": true,
-   "h": 1.0
-  },
-  "pill1": {
-   "mob": "pillager",
    "h": 1.95
   },
-  "pill2": {
-   "mob": "pillager",
+  "mom": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  },
+  "pig1": {
+   "mob": "pig",
+   "h": 0.9
+  },
+  "pig2": {
+   "mob": "pig",
+   "h": 0.9
+  },
+  "pigbaby": {
+   "mob": "pig",
+   "baby": true,
+   "h": 0.45
+  },
+  "z1": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z2": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z3": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z4": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z5": {
+   "mob": "zombie",
    "h": 1.95
   }
  },
@@ -77,163 +113,66 @@
   "01": {
    "set": "village-day",
    "cam": {
-    "shot": "low_angle",
+    "shot": "face_closeup",
     "subject": "kid",
     "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": 10
+    "elevation": 4,
+    "fov": 38,
+    "fovTo": 40
    },
    "figs": {
     "kid": {
-     "walk": {
-      "via": [
-       [
-        -1.0,
-        0.0,
-        3.2
-       ],
-       [
-        -0.8,
-        0.0,
-        4.0
-       ]
-      ],
-      "start": 0,
-      "speed": 0.08
-     },
-     "facing": -10,
+     "at": [
+      -23.5,
+      0.0,
+      5.4
+     ],
+     "facing": 0,
      "look": "cam"
     },
     "golem": {
-     "walk": {
-      "via": [
-       [
-        0.4,
-        0.0,
-        2.0
-       ],
-       [
-        1.0,
-        0.0,
-        2.4
-       ]
-      ],
-      "start": 4,
-      "speed": 0.06
-     },
-     "facing": -25,
-     "look": "k1"
-    },
-    "k1": {
      "at": [
-      2.2,
+      -18.5,
       0.0,
-      2.4
+      5.0
      ],
-     "facing": 45,
-     "look": "golem"
+     "facing": -90
     },
-    "k2": {
+    "vkid1": {
      "at": [
-      2.8,
+      -14.0,
       0.0,
-      1.4
+      4.3
      ],
-     "facing": 40,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": -20,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.8
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "golem"
+     "facing": 90
     }
    },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    }
+   ],
    "acts": {
-    "golem": [
-     {
-      "kind": "present",
-      "f": 18,
-      "len": 28,
-      "target": [
-       2.2,
-       0.9,
-       2.4
-      ]
-     }
-    ],
-    "k1": [
-     {
-      "kind": "bounce",
-      "f": 24,
-      "len": 28
-     },
-     {
-      "kind": "expr",
-      "f": 20,
-      "expr": "happy"
-     }
-    ],
     "kid": [
      {
-      "kind": "headDrop",
-      "f": "@except"
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 52
      },
      {
-      "kind": "expr",
-      "f": "@except",
-      "expr": "worried"
+      "kind": "sigh",
+      "f": 12,
+      "len": 24
      }
     ]
    },
    "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "held": {
-     "golem": [
-      {
-       "f": 0,
-       "item": "poppy"
-      }
-     ]
-    },
     "tags": [
      "exit:golem@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end"
+     "exit:vkid1@0-end"
     ]
    },
    "compose": {
@@ -247,636 +186,149 @@
   "02": {
    "set": "village-day",
    "cam": {
-    "shot": "two_shot",
-    "subject": "two:golem,k1",
-    "headroom": 0.28,
-    "azimuth": -16,
-    "azimuthTo": 12,
-    "fov": 52,
-    "blend": 0.22
-   },
-   "figs": {
-    "golem": {
-     "walk": {
-      "via": [
-       [
-        0.6,
-        0.0,
-        2.0
-       ],
-       [
-        0.6,
-        0.0,
-        3.4
-       ]
-      ],
-      "start": 0,
-      "speed": 0.07
-     },
-     "facing": 6,
-     "look": "cam"
-    },
-    "k1": {
-     "walk": {
-      "via": [
-       [
-        2.0,
-        0.0,
-        2.6
-       ],
-       [
-        1.6,
-        0.0,
-        4.0
-       ]
-      ],
-      "start": 4,
-      "speed": 0.07
-     },
-     "facing": 24,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      2.2
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      2.0,
-      0.0,
-      1.4
-     ],
-     "facing": -15,
-     "look": "golem"
-    },
-    "kid": {
-     "at": [
-      -2.4,
-      0.0,
-      3.8
-     ],
-     "facing": -20,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.8
-     ],
-     "facing": -20,
-     "look": "golem"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -12,
-     "look": "golem"
-    }
-   },
-   "acts": {
-    "golem": [
-     {
-      "kind": "present",
-      "f": "@gets",
-      "len": 24,
-      "target": [
-       1.6,
-       0.8,
-       4.0
-      ]
-     }
-    ],
-    "k1": [
-     {
-      "kind": "bounce",
-      "f": "@gets",
-      "len": 20
-     },
-     {
-      "kind": "expr",
-      "f": "@gets",
-      "expr": "happy"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "sad"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "held": {
-     "golem": [
-      {
-       "f": 0,
-       "item": "poppy"
-      }
-     ],
-     "k1": [
-      {
-       "f": "@gets",
-       "item": "poppy"
-      }
-     ]
-    },
-    "tags": [
-     "exit:golem@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:kid@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "k1",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "03": {
-   "set": "village-day",
-   "cam": {
-    "shot": "reaction_closeup",
-    "subject": "kid",
-    "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": 10,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "at": [
-      -1.8,
-      0.0,
-      4.2
-     ],
-     "facing": 8,
-     "look": "cam"
-    },
-    "golem": {
-     "walk": {
-      "via": [
-       [
-        0.8,
-        0.0,
-        4.2
-       ],
-       [
-        1.2,
-        0.0,
-        2.4
-       ]
-      ],
-      "start": 0,
-      "speed": 0.07
-     },
-     "facing": 160,
-     "look": "k2"
-    },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.4
-     ],
-     "facing": 30,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 10,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.8
-     ],
-     "facing": -20,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -12,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "headShake",
-      "f": 6
-     },
-     {
-      "kind": "shrug",
-      "f": "@never"
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "sad"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:golem@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:kid@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "04": {
-   "set": "village-day",
-   "cam": {
     "shot": "three_quarter",
-    "subject": "two:kid,golem",
+    "subject": "golem",
     "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": 12,
-    "fov": 54,
+    "elevation": 10,
+    "fov": 46,
+    "fovTo": 42,
     "blend": 0.22
    },
    "figs": {
-    "kid": {
-     "walk": {
-      "via": [
-       [
-        -1.8,
-        0.0,
-        2.0
-       ],
-       [
-        -1.0,
-        0.0,
-        2.6
-       ]
-      ],
-      "start": 0,
-      "speed": 0.08
-     },
-     "facing": -48,
-     "look": "golem"
-    },
     "golem": {
      "walk": {
       "via": [
        [
-        1.0,
+        -18.5,
         0.0,
-        3.2
+        5.0
        ],
        [
-        1.4,
+        -12.0,
         0.0,
-        3.4
+        5.0
        ]
       ],
-      "start": 10,
-      "speed": 0.05
+      "start": 0,
+      "speed": 0.0707
      },
-     "facing": -25,
-     "look": "k1"
+     "facing": -90,
+     "look": "vkid1"
     },
-    "k1": {
+    "vkid1": {
      "at": [
-      2.2,
+      -14.0,
       0.0,
-      3.6
-     ],
-     "facing": 45,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      2.0
+      4.3
      ],
      "facing": 40,
      "look": "golem"
     },
-    "k3": {
+    "vkid2": {
      "at": [
-      1.6,
+      -9.5,
       0.0,
-      1.2
+      4.3
      ],
-     "facing": 10,
+     "facing": 60,
      "look": "golem"
     },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.6
-     ],
-     "facing": -20,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.6,
-      0.0,
-      1.0
-     ],
-     "facing": -18,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "point",
-      "f": "@skipped",
-      "target": [
-       1.4,
-       1.4,
-       3.4
-      ],
-      "len": 32
-     },
-     {
-      "kind": "headDrop",
-      "f": "@skipped+28"
-     }
-    ],
-    "mum": [
-     {
-      "kind": "talk",
-      "f": 18,
-      "len": 32
-     },
-     {
-      "kind": "expr",
-      "f": 14,
-      "expr": "worried"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:kid@0-18",
-     "exit:golem@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "05": {
-   "set": "village-day",
-   "cam": {
-    "shot": "low_angle",
-    "subject": "golem",
-    "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": 12,
-    "roll": -6,
-    "rollTo": 3,
-    "blend": 0.22
-   },
-   "figs": {
-    "golem": {
+    "kid": {
      "walk": {
       "via": [
        [
-        -1.0,
+        -23.5,
         0.0,
-        3.6
+        5.4
        ],
        [
-        -0.6,
+        -15.5,
         0.0,
-        4.2
+        5.5
        ]
       ],
-      "start": 0,
-      "speed": 0.06
+      "start": 10,
+      "speed": 0.08
      },
-     "facing": 8,
-     "look": "cam"
-    },
-    "kid": {
-     "at": [
-      -2.6,
-      0.0,
-      3.2
-     ],
-     "facing": -20,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -4.6,
-      0.0,
-      2.2
-     ],
-     "facing": -15,
-     "look": "golem"
-    },
-    "elder": {
-     "at": [
-      -2.0,
-      0.0,
-      1.0
-     ],
-     "facing": 24,
-     "look": "golem"
-    },
-    "k1": {
-     "at": [
-      2.2,
-      0.0,
-      1.8
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      2.8,
-      0.0,
-      2.4
-     ],
-     "facing": 42,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      1.4,
-      0.0,
-      1.2
-     ],
-     "facing": 20,
+     "facing": -90,
      "look": "golem"
     }
    },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    },
+    {
+     "id": "k1poppy",
+     "item": "poppy",
+     "heldBy": "vkid1"
+    }
+   ],
    "acts": {
     "golem": [
      {
-      "kind": "lookUp",
-      "f": "@watching",
-      "len": 32
+      "kind": "reach",
+      "f": 40,
+      "len": 28,
+      "target": [
+       -13.5,
+       0.9,
+       4.3
+      ]
+     },
+     {
+      "kind": "reach",
+      "f": 84,
+      "len": 28,
+      "target": [
+       -9.6,
+       0.9,
+       4.3
+      ]
+     }
+    ],
+    "vkid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 120
+     },
+     {
+      "kind": "wave",
+      "f": 32,
+      "len": 40
+     }
+    ],
+    "vkid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited",
+      "len": 120
+     },
+     {
+      "kind": "armsUp",
+      "f": 70,
+      "len": 40
      }
     ],
     "kid": [
      {
-      "kind": "peek",
-      "f": "@watching",
-      "len": 28
-     },
-     {
       "kind": "expr",
-      "f": 10,
-      "expr": "worried"
+      "f": 0,
+      "expr": "worried",
+      "len": 120
      }
     ]
    },
    "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "cycle": [
-     [
-      0,
-      0.36
-     ],
-     [
-      56,
-      0.42
-     ]
-    ],
     "tags": [
+     "exit:vkid1@0-end",
+     "exit:vkid2@0-end",
      "exit:kid@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
      "exit:golem@0-18"
     ]
    },
@@ -893,17 +345,15 @@
     "open": false
    }
   },
-  "06": {
+  "03": {
    "set": "village-day",
    "cam": {
-    "shot": "high_angle",
-    "subject": "kid",
+    "shot": "low_angle",
+    "subject": "two:kid,golem",
     "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 14,
-    "elevation": 28,
-    "elevationTo": 22,
-    "fov": 56,
+    "elevation": -8,
+    "fov": 44,
+    "fovTo": 38,
     "blend": 0.22
    },
    "figs": {
@@ -911,134 +361,498 @@
      "walk": {
       "via": [
        [
-        -3.2,
+        -15.5,
         0.0,
-        3.4
+        5.5
        ],
        [
-        -0.4,
+        -12.2,
         0.0,
-        4.2
+        5.2
        ]
       ],
       "start": 0,
-      "speed": 0.08
+      "speed": 0.0872
      },
-     "facing": -18,
-     "look": "cam"
+     "facing": -90,
+     "look": "golem"
     },
     "golem": {
-     "at": [
-      0.4,
-      0.0,
-      1.4
-     ],
-     "facing": 0,
-     "look": "kid"
-    },
-    "k1": {
      "walk": {
       "via": [
        [
-        2.8,
+        -12.0,
         0.0,
-        1.8
+        5.0
        ],
        [
-        1.6,
+        -10.2,
         0.0,
-        3.2
+        5.0
        ]
       ],
-      "start": 4,
-      "speed": 0.08
+      "start": 0,
+      "speed": 0.0692
      },
-     "facing": 35,
+     "facing": 90,
      "look": "kid"
     },
-    "k2": {
+    "vkid1": {
      "at": [
-      2.6,
+      -14.0,
       0.0,
-      2.4
+      4.3
      ],
-     "facing": 25,
-     "look": "k1"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
+     "facing": -40,
      "look": "golem"
     },
-    "mum": {
+    "vkid2": {
      "at": [
-      -4.4,
+      -9.5,
       0.0,
-      2.6
+      4.3
      ],
+     "facing": 70,
+     "look": "golem"
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 40
+     },
+     {
+      "kind": "armsUp",
+      "f": 28,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 42,
+      "expr": "worried",
+      "len": 52
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:kid@0-18",
+     "exit:golem@0-18",
+     "exit:vkid1@0-18",
+     "exit:vkid2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "04": {
+   "set": "village-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "kid",
+    "headroom": 0.19,
+    "elevation": 12,
+    "fov": 36,
+    "fovTo": 34,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "at": [
+      -12.2,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "look": [
+      -11.8,
+      0.05,
+      5.9
+     ]
+    },
+    "golem": {
+     "at": [
+      -10.2,
+      0.0,
+      5.0
+     ],
+     "facing": 90,
+     "look": "kid"
+    },
+    "vkid1": {
+     "at": [
+      -14.0,
+      0.0,
+      4.3
+     ],
+     "facing": -40,
+     "look": "golem"
+    },
+    "vkid2": {
+     "at": [
+      -9.5,
+      0.0,
+      4.3
+     ],
+     "facing": 70,
+     "look": "golem"
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 73
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 50
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:golem@0-end",
+     "exit:vkid1@0-end",
+     "exit:vkid2@0-end",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "village-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:golem,vkid3",
+    "headroom": 0.28,
+    "elevation": 10,
+    "fov": 50,
+    "fovTo": 46,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -10.2,
+        0.0,
+        5.0
+       ],
+       [
+        -6.8,
+        0.0,
+        4.9
+       ]
+      ],
+      "start": 8,
+      "speed": 0.0567
+     },
+     "facing": -45,
+     "look": "vkid3"
+    },
+    "vkid3": {
+     "at": [
+      -4.8,
+      0.0,
+      4.8
+     ],
+     "facing": 65,
+     "look": "golem"
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -12.2,
+        0.0,
+        5.2
+       ],
+       [
+        -9.2,
+        0.0,
+        5.5
+       ]
+      ],
+      "start": 24,
+      "speed": 0.0419
+     },
+     "facing": -35,
+     "look": "golem"
+    },
+    "vkid1": {
+     "at": [
+      -14.0,
+      0.0,
+      4.3
+     ],
+     "facing": -75,
+     "look": "golem"
+    },
+    "vkid2": {
+     "at": [
+      -9.5,
+      0.0,
+      4.3
+     ],
+     "facing": -75,
+     "look": "golem"
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    },
+    {
+     "id": "k3poppy",
+     "item": "poppy",
+     "heldBy": "vkid3"
+    }
+   ],
+   "acts": {
+    "golem": [
+     {
+      "kind": "reach",
+      "f": 72,
+      "len": 38,
+      "target": [
+       -5.0,
+       0.9,
+       4.8
+      ]
+     }
+    ],
+    "vkid3": [
+     {
+      "kind": "expr",
+      "f": 60,
+      "expr": "excited",
+      "len": 66
+     },
+     {
+      "kind": "wave",
+      "f": 74,
+      "len": 40
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 126
+     },
+     {
+      "kind": "sigh",
+      "f": 72,
+      "len": 36
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "golem": [
+      {
+       "f": 0,
+       "item": "gpoppy"
+      },
+      {
+       "f": 88,
+       "item": null
+      }
+     ],
+     "vkid3": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 88,
+       "item": "k3poppy"
+      }
+     ]
+    },
+    "tags": [
+     "exit:golem@0-18",
+     "exit:vkid3@0-18",
+     "exit:kid@0-18",
+     "exit:vkid1@0-18",
+     "exit:vkid2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "vkid3",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "06": {
+   "set": "village-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "kid",
+    "headroom": 0.19,
+    "azimuth": -100,
+    "azimuthTo": -95,
+    "elevation": 10,
+    "fov": 52,
+    "fovTo": 48,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -9.2,
+        0.0,
+        5.5
+       ],
+       [
+        7.2,
+        0.0,
+        5.3
+       ]
+      ],
+      "gait": "run",
+      "start": 0,
+      "speed": 0.1976
+     },
      "facing": -20,
-     "look": "kid"
+     "look": "cam"
     },
-    "elder": {
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -6.8,
+        0.0,
+        4.9
+       ],
+       [
+        7.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 6,
+      "speed": 0.1932
+     },
+     "facing": -45
+    },
+    "vkid1": {
      "at": [
-      -2.6,
+      10.5,
       0.0,
-      1.2
+      4.1
      ],
-     "facing": -10,
-     "look": "golem"
+     "facing": 20
+    },
+    "vkid2": {
+     "at": [
+      12.0,
+      0.0,
+      4.2
+     ],
+     "facing": -20
     }
    },
    "acts": {
     "kid": [
      {
-      "kind": "lookUp",
-      "f": "@lanterns",
-      "len": 36
-     },
-     {
       "kind": "expr",
-      "f": 6,
-      "expr": "neutral"
+      "f": 0,
+      "expr": "excited",
+      "len": 84
      }
     ],
-    "k1": [
+    "vkid1": [
      {
-      "kind": "bounce",
-      "f": 24,
-      "len": 28
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 84
+     }
+    ],
+    "vkid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 84
      }
     ]
    },
    "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "cycle": [
-     [
-      0,
-      0.0
-     ]
-    ],
     "tags": [
      "exit:golem@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
+     "exit:vkid1@0-end",
+     "exit:vkid2@0-end",
      "exit:kid@0-18"
     ]
    },
@@ -1058,132 +872,1217 @@
   "07": {
    "set": "village-day",
    "cam": {
-    "shot": "ots_right",
-    "subject": "golem",
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      9.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "h": 1.6,
+     "min_d": 8.0
+    },
     "headroom": 0.19,
-    "azimuth": -24,
-    "azimuthTo": -8,
+    "azimuth": 4,
+    "azimuthTo": -14,
+    "elevation": 10,
+    "fov": 56,
+    "fovTo": 48,
     "blend": 0.22
    },
    "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        7.2,
+        0.0,
+        5.3
+       ],
+       [
+        9.6,
+        0.0,
+        5.1
+       ]
+      ],
+      "start": 4,
+      "speed": 0.0482
+     },
+     "facing": 0,
+     "look": "vkid1"
+    },
+    "vkid1": {
+     "at": [
+      10.5,
+      0.0,
+      4.1
+     ],
+     "facing": 0,
+     "look": "golem"
+    },
+    "vkid2": {
+     "at": [
+      12.0,
+      0.0,
+      4.2
+     ],
+     "facing": -25,
+     "look": "golem"
+    },
     "golem": {
      "walk": {
       "via": [
        [
-        0.4,
+        7.5,
         0.0,
-        1.4
+        4.4
        ],
        [
-        1.2,
+        14.5,
+        0.0,
+        4.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0778
+     },
+     "facing": -35
+    }
+   },
+   "acts": {
+    "vkid1": [
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 97
+     }
+    ],
+    "vkid2": [
+     {
+      "kind": "armsUp",
+      "f": 18,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited",
+      "len": 97
+     }
+    ],
+    "kid": [
+     {
+      "kind": "wave",
+      "f": 24,
+      "len": 42
+     },
+     {
+      "kind": "panicJump",
+      "f": 40,
+      "len": 32,
+      "hop": 0.25
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 62,
+      "expr": "worried",
+      "len": 35
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:golem@0-end",
+     "exit:kid@0-18",
+     "exit:vkid1@0-18",
+     "exit:vkid2@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid"
+     },
+     {
+      "id": "vkid1"
+     }
+    ]
+   }
+  },
+  "08": {
+   "set": "village-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      27.8,
+      0.0,
+      4.5
+     ],
+     "facing": 0,
+     "h": 1.9,
+     "min_d": 8.4
+    },
+    "headroom": 0.28,
+    "azimuth": 4,
+    "azimuthTo": -12,
+    "elevation": 12,
+    "fov": 56,
+    "fovTo": 48,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        25.8,
+        0.0,
+        4.8
+       ],
+       [
+        27.6,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 10,
+      "speed": 0.04
+     },
+     "facing": -15,
+     "look": "elder1"
+    },
+    "elder1": {
+     "walk": {
+      "via": [
+       [
+        29.2,
+        0.0,
+        4.2
+       ],
+       [
+        29.2,
+        0.0,
+        4.2
+       ],
+       [
+        29.6,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0425
+     },
+     "facing": 35,
+     "look": "kid"
+    },
+    "elder2": {
+     "walk": {
+      "via": [
+       [
+        30.8,
+        0.0,
+        4.0
+       ],
+       [
+        30.8,
+        0.0,
+        4.0
+       ],
+       [
+        30.8,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 35
+    }
+   },
+   "props": [
+    {
+     "id": "loaf",
+     "item": "bread",
+     "heldBy": "kid"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "lift",
+      "f": 40,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 56
+     },
+     {
+      "kind": "expr",
+      "f": 58,
+      "expr": "sad",
+      "len": 55
+     }
+    ],
+    "elder1": [
+     {
+      "kind": "headShake",
+      "f": 34,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "angry",
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:elder1@55-end",
+     "exit:elder2@55-end",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid"
+     }
+    ],
+    "open": false
+   }
+  },
+  "09": {
+   "set": "village-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      40.8,
+      0.0,
+      3.55
+     ],
+     "facing": 0,
+     "h": 1.4,
+     "min_d": 7.6
+    },
+    "headroom": 0.19,
+    "azimuth": 4,
+    "azimuthTo": -12,
+    "elevation": 26,
+    "fov": 54,
+    "fovTo": 46,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        39.3,
+        0.0,
+        3.85
+       ],
+       [
+        40.1,
+        0.0,
+        3.55
+       ]
+      ],
+      "start": 10,
+      "speed": 0.04
+     },
+     "facing": -35,
+     "look": [
+      41.0,
+      0.2,
+      1.0
+     ]
+    },
+    "vkid1": {
+     "at": [
+      42.0,
+      0.0,
+      3.55
+     ],
+     "facing": 35,
+     "look": [
+      41.0,
+      0.2,
+      1.0
+     ]
+    }
+   },
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 40,
+      "expr": "sad",
+      "len": 106
+     },
+     {
+      "kind": "headDrop",
+      "f": 72,
+      "len": 52
+     }
+    ],
+    "vkid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 146
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:kid@0-18",
+     "exit:vkid1@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid"
+     },
+     {
+      "id": "vkid1"
+     }
+    ],
+    "open": false
+   }
+  },
+  "10": {
+   "set": "village-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "kid",
+    "headroom": 0.19,
+    "azimuth": 0,
+    "elevation": 20,
+    "fov": 52,
+    "fovTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        48.5,
+        0.0,
+        6.4
+       ],
+       [
+        54.4,
+        0.0,
+        6.4
+       ]
+      ],
+      "gait": "run",
+      "start": 6,
+      "speed": 0.118
+     },
+     "facing": -10,
+     "look": "pig1"
+    },
+    "pig1": {
+     "walk": {
+      "via": [
+       [
+        57.5,
+        0.0,
+        3.4
+       ],
+       [
+        59.8,
+        0.0,
+        3.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -60
+    },
+    "pig2": {
+     "at": [
+      62.0,
+      0.0,
+      2.8
+     ],
+     "facing": 45
+    },
+    "pigbaby": {
+     "at": [
+      56.0,
+      0.0,
+      3.8
+     ],
+     "facing": -30
+    }
+   },
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 48,
+      "expr": "excited",
+      "len": 80
+     },
+     {
+      "kind": "idea",
+      "f": 64,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:pig1@0-end",
+     "exit:pig2@0-end",
+     "exit:pigbaby@0-end",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "11": {
+   "set": "village-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      57.2,
+      0.0,
+      4.4
+     ],
+     "facing": 0,
+     "h": 1.6,
+     "min_d": 5.8
+    },
+    "headroom": 0.19,
+    "azimuth": 12,
+    "elevation": 14,
+    "fov": 48,
+    "fovTo": 42,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        54.4,
+        0.0,
+        6.4
+       ],
+       [
+        58.4,
+        0.0,
+        3.6
+       ]
+      ],
+      "arc": 1.35,
+      "start": 6,
+      "speed": 0.1628
+     },
+     "facing": 0,
+     "look": "cam"
+    },
+    "pig1": {
+     "walk": {
+      "via": [
+       [
+        59.8,
+        0.0,
+        3.6
+       ],
+       [
+        60.8,
+        0.0,
+        3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 90,
+     "look": "kid"
+    },
+    "pig2": {
+     "at": [
+      62.0,
+      0.0,
+      2.8
+     ],
+     "facing": 110
+    },
+    "pigbaby": {
+     "walk": {
+      "via": [
+       [
+        56.0,
+        0.0,
+        3.8
+       ],
+       [
+        56.2,
         0.0,
         2.8
        ]
       ],
       "start": 0,
-      "speed": 0.06
+      "speed": 0.04
      },
-     "facing": 12,
+     "facing": -40
+    }
+   },
+   "acts": {
+    "kid": [
+     {
+      "kind": "wipeBrow",
+      "f": 42,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 58,
+      "expr": "happy",
+      "len": 58
+     }
+    ]
+   },
+   "raw": {
+    "mudTints": {
+     "kid": [
+      [
+       0,
+       0.0
+      ],
+      [
+       34,
+       0.0
+      ],
+      [
+       42,
+       0.65
+      ],
+      [
+       58,
+       1.0
+      ],
+      [
+       116,
+       1.0
+      ]
+     ]
+    },
+    "bursts": [
+     {
+      "f": 34,
+      "at": [
+       58.4,
+       0.25,
+       3.6
+      ],
+      "colors": [
+       "#5c3b22",
+       "#875838",
+       "#3e2615"
+      ],
+      "n": 24,
+      "speed": 3.8,
+      "size": 0.11
+     },
+     {
+      "f": 48,
+      "at": [
+       58.4,
+       0.45,
+       3.7
+      ],
+      "colors": [
+       "#754a2c",
+       "#5c3b22"
+      ],
+      "n": 14,
+      "speed": 2.4,
+      "size": 0.09
+     }
+    ],
+    "tags": [
+     "exit:kid@0-18",
+     "exit:pig1@0-18",
+     "exit:pig2@0-18",
+     "exit:pigbaby@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid"
+     }
+    ]
+   }
+  },
+  "12": {
+   "set": "village-day",
+   "cam": {
+    "shots": [
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "kid",
+      "azimuth": 24.0,
+      "azimuthTo": 0.0,
+      "blur": true,
+      "wipe": true,
+      "start": 0,
+      "end": 7,
+      "ease": "expoOut"
+     },
+     {
+      "shot": "wide",
+      "subject": "kid",
+      "headroom": 0.28,
+      "azimuth": 0,
+      "elevation": 12,
+      "fov": 52,
+      "fovTo": 46,
+      "start": 7
+     }
+    ],
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        75.5,
+        0.0,
+        4.6
+       ],
+       [
+        83.2,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 8,
+      "speed": 0.0942
+     },
+     "facing": 0,
      "look": "cam"
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        88.5,
+        0.0,
+        5.0
+       ],
+       [
+        86.0,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": 45
+    }
+   },
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 96
+     }
+    ]
+   },
+   "raw": {
+    "cycle": [
+     [
+      0,
+      0.23
+     ],
+     [
+      96,
+      0.25
+     ]
+    ],
+    "mudTints": {
+     "kid": [
+      [
+       0,
+       1.0
+      ],
+      [
+       96,
+       1.0
+      ]
+     ]
+    },
+    "tags": [
+     "exit:kid@0-18",
+     "exit:golem@0-18",
+     "block_ecu",
+     "occluded:kid@0-end",
+     "exit:kid@0-10",
+     "exit:golem@0-10"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "13": {
+   "set": "village-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:golem,z1",
+    "headroom": 0.28,
+    "elevation": 16,
+    "fov": 54,
+    "fovTo": 50
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      98.5,
+      0.0,
+      5.6
+     ],
+     "facing": -45,
+     "look": "z1"
     },
     "kid": {
      "at": [
-      -1.2,
+      94.5,
       0.0,
-      3.8
+      6.2
      ],
-     "facing": -28,
+     "facing": -35,
      "look": "golem"
     },
-    "k1": {
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        105.0,
+        0.0,
+        4.4
+       ],
+       [
+        100.5,
+        0.0,
+        4.7
+       ]
+      ],
+      "gait": "run",
+      "start": 0,
+      "speed": 0.0524
+     },
+     "facing": 60
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        106.5,
+        0.0,
+        5.0
+       ],
+       [
+        101.2,
+        0.0,
+        5.1
+       ]
+      ],
+      "gait": "run",
+      "start": 4,
+      "speed": 0.0616
+     },
+     "facing": 70
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        107.2,
+        0.0,
+        3.8
+       ],
+       [
+        101.8,
+        0.0,
+        4.0
+       ]
+      ],
+      "gait": "run",
+      "start": 8,
+      "speed": 0.0628
+     },
+     "facing": 60
+    },
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        108.0,
+        0.0,
+        4.7
+       ],
+       [
+        102.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "gait": "run",
+      "start": 10,
+      "speed": 0.0614
+     },
+     "facing": 70
+    },
+    "z5": {
+     "walk": {
+      "via": [
+       [
+        108.8,
+        0.0,
+        5.3
+       ],
+       [
+        103.5,
+        0.0,
+        5.3
+       ]
+      ],
+      "gait": "run",
+      "start": 12,
+      "speed": 0.0589
+     },
+     "facing": 80
+    }
+   },
+   "cut": true,
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 108
+     }
+    ]
+   },
+   "shake": [
+    {
+     "f": 10,
+     "amp": 0.14,
+     "len": 10
+    }
+   ],
+   "raw": {
+    "mudTints": {
+     "kid": [
+      [
+       0,
+       1.0
+      ],
+      [
+       108,
+       1.0
+      ]
+     ]
+    },
+    "bells": [
+     {
+      "at": [
+       95,
+       9,
+       -1
+      ],
+      "rings": [
+       8,
+       22,
+       36,
+       50,
+       64
+      ],
+      "swing": 2.4,
+      "attach": "ceiling"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem"
+     },
+     {
+      "id": "z1"
+     }
+    ]
+   }
+  },
+  "14": {
+   "set": "village-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "golem",
+    "headroom": 0.19,
+    "elevation": 12,
+    "fov": 50,
+    "fovTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
      "at": [
-      2.2,
+      98.5,
       0.0,
-      3.0
+      5.6
      ],
-     "facing": 35,
+     "facing": -35,
+     "tilt": [
+      32,
+      -8
+     ]
+    },
+    "kid": {
+     "at": [
+      94.5,
+      0.0,
+      6.2
+     ],
+     "facing": -35,
      "look": "golem"
     },
-    "k2": {
+    "z1": {
      "at": [
-      2.8,
+      100.5,
       0.0,
-      2.0
+      4.7
      ],
-     "facing": 25,
-     "look": "golem"
+     "facing": 90
     },
-    "k3": {
+    "z2": {
      "at": [
-      1.6,
+      101.2,
       0.0,
-      1.2
+      5.1
      ],
-     "facing": 10,
-     "look": "golem"
+     "facing": 110
     },
-    "mum": {
+    "z3": {
      "at": [
-      -4.4,
+      101.8,
       0.0,
-      2.6
+      4.0
      ],
-     "facing": -20,
-     "look": "golem"
+     "facing": 75
     },
-    "elder": {
+    "z4": {
      "at": [
-      -2.4,
+      102.6,
       0.0,
-      1.0
+      4.8
      ],
-     "facing": -15,
-     "look": "golem"
+     "facing": 90
+    },
+    "z5": {
+     "at": [
+      103.5,
+      0.0,
+      5.2
+     ],
+     "facing": 95
     }
    },
    "acts": {
     "golem": [
      {
-      "kind": "armsCrossed",
-      "f": "@safe",
-      "len": 40
+      "kind": "hurt",
+      "f": 24,
+      "dir": 180
      },
      {
-      "kind": "nod",
-      "f": "@safe+8"
+      "kind": "hurt",
+      "f": 62,
+      "dir": 180
+     },
+     {
+      "kind": "hurt",
+      "f": 94,
+      "dir": 180
+     }
+    ],
+    "z1": [
+     {
+      "kind": "hit",
+      "f": 24,
+      "target": [
+       98.5,
+       1.4,
+       5.6
+      ]
+     },
+     {
+      "kind": "hit",
+      "f": 62,
+      "target": [
+       98.5,
+       1.4,
+       5.6
+      ]
+     }
+    ],
+    "z2": [
+     {
+      "kind": "hit",
+      "f": 40,
+      "target": [
+       98.5,
+       1.4,
+       5.6
+      ]
+     },
+     {
+      "kind": "hit",
+      "f": 94,
+      "target": [
+       98.5,
+       1.4,
+       5.6
+      ]
      }
     ],
     "kid": [
      {
-      "kind": "nod",
-      "f": 28
-     },
-     {
       "kind": "expr",
-      "f": 12,
-      "expr": "happy"
+      "f": 0,
+      "expr": "worried",
+      "len": 127
      }
     ]
    },
+   "shake": [
+    {
+     "f": 62,
+     "amp": 0.18,
+     "len": 8
+    },
+    {
+     "f": 94,
+     "amp": 0.22,
+     "len": 10
+    }
+   ],
    "raw": {
-    "armor": {
+    "mudTints": {
      "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
+      [
+       0,
+       1.0
+      ],
+      [
+       127,
+       1.0
+      ]
      ]
     },
+    "hurtFlash": [
+     {
+      "actor": "golem",
+      "f": 24,
+      "white": 0.7
+     },
+     {
+      "actor": "golem",
+      "f": 62,
+      "white": 0.7
+     },
+     {
+      "actor": "golem",
+      "f": 94,
+      "white": 0.85
+     }
+    ],
+    "bursts": [
+     {
+      "f": 62,
+      "at": [
+       98.5,
+       1.4,
+       5.6
+      ],
+      "colors": [
+       "#cfd4d8",
+       "#7d8287"
+      ],
+      "n": 18,
+      "speed": 3.5
+     }
+    ],
     "tags": [
      "exit:kid@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
+     "exit:z1@0-end",
+     "exit:z2@0-end",
+     "exit:z3@0-end",
+     "exit:z4@0-end",
+     "exit:z5@0-end",
      "exit:golem@0-18"
     ]
    },
@@ -1200,1191 +2099,194 @@
     "open": false
    }
   },
-  "08": {
-   "set": "village-day",
-   "cam": {
-    "shot": "two_shot",
-    "subject": "two:kid,k1",
-    "headroom": 0.28,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      3.6
-     ],
-     "facing": -18,
-     "look": "k1"
-    },
-    "k1": {
-     "at": [
-      0.9,
-      0.0,
-      3.4
-     ],
-     "facing": 18,
-     "look": "kid"
-    },
-    "golem": {
-     "at": [
-      1.2,
-      0.0,
-      1.4
-     ],
-     "facing": 10,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      2.4,
-      0.0,
-      2.0
-     ],
-     "facing": 25,
-     "look": "k1"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "k1"
-    },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.6
-     ],
-     "facing": -20,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.4,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "nod",
-      "f": "@good",
-      "n": 2
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "happy"
-     }
-    ],
-    "k1": [
-     {
-      "kind": "wave",
-      "f": 6,
-      "len": 22
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "excited"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:kid@0-18",
-     "exit:k1@0-18",
-     "exit:golem@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "k1",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "09": {
-   "set": "village-day",
-   "cam": {
-    "shot": "face_closeup",
-    "subject": "face:kid",
-    "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": -4,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "walk": {
-      "via": [
-       [
-        -0.8,
-        0.0,
-        3.6
-       ],
-       [
-        -0.4,
-        0.0,
-        4.4
-       ]
-      ],
-      "start": 0,
-      "speed": 0.07
-     },
-     "facing": 8,
-     "look": "cam"
-    },
-    "golem": {
-     "at": [
-      1.4,
-      0.0,
-      1.6
-     ],
-     "facing": 12,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      2.2,
-      0.0,
-      2.6
-     ],
-     "facing": 25,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      2.8,
-      0.0,
-      2.0
-     ],
-     "facing": 25,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.6
-     ],
-     "facing": -20,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.4,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "headGrab",
-      "f": 18,
-      "len": 28
-     },
-     {
-      "kind": "shrug",
-      "f": "@why"
-     },
-     {
-      "kind": "expr",
-      "f": 20,
-      "expr": "worried"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:golem@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:kid@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "10": {
-   "set": "village-day",
-   "cam": {
-    "shot": "two_shot",
-    "subject": "two:mum,kid",
-    "headroom": 0.28,
-    "azimuth": -16,
-    "azimuthTo": 14,
-    "fov": 50,
-    "blend": 0.22
-   },
-   "figs": {
-    "mum": {
-     "walk": {
-      "via": [
-       [
-        -3.6,
-        0.0,
-        2.8
-       ],
-       [
-        -2.2,
-        0.0,
-        3.6
-       ]
-      ],
-      "start": 0,
-      "speed": 0.08
-     },
-     "facing": -18,
-     "look": "cam"
-    },
-    "kid": {
-     "at": [
-      -3.6,
-      0.0,
-      3.8
-     ],
-     "facing": -24,
-     "look": "mum"
-    },
-    "elder": {
-     "at": [
-      -1.4,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "mum"
-    },
-    "golem": {
-     "at": [
-      1.6,
-      0.0,
-      1.8
-     ],
-     "facing": 15,
-     "look": "mum"
-    },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.8
-     ],
-     "facing": 30,
-     "look": "mum"
-    },
-    "k2": {
-     "at": [
-      2.8,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
-     "look": "mum"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "mum"
-    }
-   },
-   "acts": {
-    "mum": [
-     {
-      "kind": "talk",
-      "f": 14,
-      "len": 46
-     },
-     {
-      "kind": "wave",
-      "f": "@busy",
-      "len": 24
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "happy"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "headDrop",
-      "f": "@busy+20"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:mum@0-18",
-     "exit:kid@0-18",
-     "exit:elder@0-18",
-     "exit:golem@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "mum",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "11": {
-   "set": "village-day",
-   "cam": {
-    "shot": "low_angle",
-    "subject": "kid",
-    "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": 10,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "walk": {
-      "via": [
-       [
-        -2.0,
-        0.0,
-        3.4
-       ],
-       [
-        -1.2,
-        0.0,
-        4.4
-       ]
-      ],
-      "start": 0,
-      "speed": 0.11
-     },
-     "facing": -10,
-     "look": "cam"
-    },
-    "golem": {
-     "at": [
-      1.4,
-      0.0,
-      2.2
-     ],
-     "facing": 28,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -3.4,
-      0.0,
-      2.6
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.0,
-      0.0,
-      1.2
-     ],
-     "facing": -10,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.6
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      1.8
-     ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 20,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "reach",
-      "f": "@flower",
-      "target": [
-       0.2,
-       1.2,
-       4.8
-      ],
-      "len": 26
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "angry"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "held": {
-     "golem": [
-      {
-       "f": 0,
-       "item": "poppy"
-      }
-     ]
-    },
-    "tags": [
-     "exit:golem@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:kid@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "12": {
-   "set": "village-day",
-   "cam": {
-    "shot": "two_shot",
-    "subject": "two:golem,kid",
-    "headroom": 0.28,
-    "azimuth": -16,
-    "azimuthTo": 10,
-    "fov": 52,
-    "blend": 0.22
-   },
-   "figs": {
-    "golem": {
-     "walk": {
-      "via": [
-       [
-        1.2,
-        0.0,
-        2.4
-       ],
-       [
-        0.6,
-        0.0,
-        3.0
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06
-     },
-     "facing": 22,
-     "look": "kid"
-    },
-    "kid": {
-     "at": [
-      -1.2,
-      0.0,
-      4.2
-     ],
-     "facing": -25,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -3.6,
-      0.0,
-      2.6
-     ],
-     "facing": -25,
-     "look": "golem"
-    },
-    "elder": {
-     "at": [
-      -2.0,
-      0.0,
-      1.2
-     ],
-     "facing": -15,
-     "look": "golem"
-    },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.6
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      1.8
-     ],
-     "facing": 30,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 20,
-     "look": "golem"
-    }
-   },
-   "acts": {
-    "golem": [
-     {
-      "kind": "doubleTake",
-      "f": 18
-     },
-     {
-      "kind": "headShake",
-      "f": "@turn"
-     },
-     {
-      "kind": "expr",
-      "f": "@turn",
-      "expr": "worried"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "lookUp",
-      "f": 12,
-      "len": 30
-     },
-     {
-      "kind": "expr",
-      "f": 16,
-      "expr": "worried"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:golem@0-18",
-     "exit:kid@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "13": {
-   "set": "village-day",
-   "cam": {
-    "shot": "reaction_closeup",
-    "subject": "two:mum,kid",
-    "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 12,
-    "fov": 48,
-    "blend": 0.22
-   },
-   "figs": {
-    "mum": {
-     "walk": {
-      "via": [
-       [
-        -3.2,
-        0.0,
-        2.8
-       ],
-       [
-        -2.2,
-        0.0,
-        3.8
-       ]
-      ],
-      "start": 0,
-      "speed": 0.08
-     },
-     "facing": -22,
-     "look": "kid"
-    },
-    "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      4.2
-     ],
-     "facing": 24,
-     "look": "mum"
-    },
-    "golem": {
-     "at": [
-      1.2,
-      0.0,
-      2.2
-     ],
-     "facing": 20,
-     "look": "mum"
-    },
-    "elder": {
-     "at": [
-      -2.0,
-      0.0,
-      1.2
-     ],
-     "facing": -10,
-     "look": "mum"
-    },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.6
-     ],
-     "facing": 30,
-     "look": "mum"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
-     "look": "mum"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "mum"
-    }
-   },
-   "acts": {
-    "mum": [
-     {
-      "kind": "crouch",
-      "f": 16,
-      "len": 44,
-      "n": 2
-     },
-     {
-      "kind": "point",
-      "f": "@helmet",
-      "target": [
-       -0.8,
-       0.9,
-       4.2
-      ],
-      "len": 28
-     },
-     {
-      "kind": "headShake",
-      "f": "@never"
-     },
-     {
-      "kind": "expr",
-      "f": 12,
-      "expr": "worried"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "nod",
-      "f": "@never"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:mum@0-18",
-     "exit:kid@0-18",
-     "exit:golem@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "mum",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "14": {
-   "set": "village-day",
+  "15": {
+   "set": "village-night",
    "cam": {
     "shot": "three_quarter",
-    "subject": "elder",
+    "subject": "kid",
     "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 12,
+    "azimuth": 0,
+    "elevation": 12,
+    "fov": 52,
+    "fovTo": 46,
     "blend": 0.22
    },
    "figs": {
-    "elder": {
+    "kid": {
      "walk": {
       "via": [
        [
-        -1.6,
+        94.5,
         0.0,
-        2.0
+        6.2
        ],
        [
-        -0.8,
+        108.5,
         0.0,
-        3.2
+        6.0
        ]
       ],
-      "start": 0,
-      "speed": 0.06
+      "gait": "run",
+      "start": 6,
+      "speed": 0.2258
      },
-     "facing": -8,
+     "facing": 0,
      "look": "cam"
-    },
-    "kid": {
-     "at": [
-      -1.8,
-      0.0,
-      4.0
-     ],
-     "facing": -20,
-     "look": "elder"
-    },
-    "mum": {
-     "at": [
-      -3.6,
-      0.0,
-      3.2
-     ],
-     "facing": -30,
-     "look": "elder"
     },
     "golem": {
      "at": [
-      1.4,
+      98.5,
       0.0,
-      2.0
+      5.6
      ],
-     "facing": 18,
-     "look": "elder"
-    },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.6
-     ],
-     "facing": 30,
-     "look": "elder"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
-     "look": "elder"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "elder"
-    }
-   },
-   "acts": {
-    "elder": [
-     {
-      "kind": "point",
-      "f": 22,
-      "target": [
-       1.4,
-       1.5,
-       2.0
-      ],
-      "len": 26
-     },
-     {
-      "kind": "talk",
-      "f": 18,
-      "len": 38
-     },
-     {
-      "kind": "expr",
-      "f": 14,
-      "expr": "worried"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "lookUp",
-      "f": "@walked",
-      "len": 26
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
+     "facing": -35,
+     "tilt": [
+      34,
+      -8
      ]
     },
-    "tags": [
-     "exit:kid@0-end",
-     "exit:mum@0-end",
-     "exit:golem@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:elder@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "elder",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "15": {
-   "set": "village-day",
-   "cam": {
-    "shot": "low_angle",
-    "subject": "kid",
-    "headroom": 0.19,
-    "azimuth": 20,
-    "azimuthTo": 6,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      4.2
-     ],
-     "facing": -10,
-     "look": "cam"
-    },
-    "golem": {
-     "at": [
-      1.4,
-      0.0,
-      2.0
-     ],
-     "facing": 18,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -3.6,
-      0.0,
-      2.8
-     ],
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        100.5,
+        0.0,
+        4.7
+       ],
+       [
+        105.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 40,
+      "speed": 0.0625
+     },
      "facing": -25,
      "look": "kid"
     },
-    "elder": {
-     "at": [
-      -2.4,
-      0.0,
-      2.2
-     ],
-     "facing": -20,
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        101.2,
+        0.0,
+        5.1
+       ],
+       [
+        104.8,
+        0.0,
+        5.1
+       ]
+      ],
+      "start": 44,
+      "speed": 0.045
+     },
+     "facing": -25,
      "look": "kid"
     },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.6
-     ],
-     "facing": 30,
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        101.8,
+        0.0,
+        4.0
+       ],
+       [
+        104.2,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 48,
+      "speed": 0.04
+     },
+     "facing": -25,
      "look": "kid"
     },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        102.6,
+        0.0,
+        4.8
+       ],
+       [
+        105.2,
+        0.0,
+        4.9
+       ]
+      ],
+      "start": 48,
+      "speed": 0.04
+     },
+     "facing": -25,
      "look": "kid"
     },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
+    "z5": {
+     "walk": {
+      "via": [
+       [
+        103.5,
+        0.0,
+        5.2
+       ],
+       [
+        106.0,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 50,
+      "speed": 0.04
+     },
+     "facing": -25,
      "look": "kid"
     }
    },
    "acts": {
     "kid": [
      {
-      "kind": "idea",
-      "f": "@decided"
+      "kind": "wave",
+      "f": 52,
+      "len": 64
      },
      {
-      "kind": "pump",
-      "f": "@decided+10",
-      "len": 22
+      "kind": "panicJump",
+      "f": 64,
+      "len": 52,
+      "hop": 0.32
      },
      {
       "kind": "expr",
-      "f": 6,
-      "expr": "excited"
+      "f": 0,
+      "expr": "excited",
+      "len": 138
      }
     ]
    },
    "raw": {
-    "armor": {
+    "mudTints": {
      "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
+      [
+       0,
+       1.0
+      ],
+      [
+       138,
+       1.0
+      ]
      ]
     },
-    "held": {
-     "kid": [
-      {
-       "f": "@decided",
-       "item": "iron_ingot"
-      }
-     ]
-    },
-    "glints": [
-     {
-      "actor": "kid",
-      "f": "@decided",
-      "kind": "realise"
-     }
-    ],
     "tags": [
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4",
+     "ignore:z5",
      "exit:golem@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
      "exit:kid@0-18"
     ]
    },
@@ -2402,14 +2304,15 @@
    }
   },
   "16": {
-   "set": "village-day",
+   "set": "village-night",
    "cam": {
-    "shot": "two_shot",
-    "subject": "two:kid,golem",
+    "shot": "wide",
+    "subject": "kid",
     "headroom": 0.28,
-    "azimuth": -52,
-    "azimuthTo": -28,
-    "fov": 52,
+    "azimuth": -25,
+    "elevation": 14,
+    "fov": 54,
+    "fovTo": 48,
     "blend": 0.22
    },
    "figs": {
@@ -2417,190 +2320,179 @@
      "walk": {
       "via": [
        [
-        -1.6,
+        108.5,
+        0.0,
+        5.8
+       ],
+       [
+        115.5,
+        0.0,
+        5.2
+       ]
+      ],
+      "gait": "run",
+      "start": 6,
+      "speed": 0.0764
+     },
+     "facing": -35
+    },
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        105.5,
+        0.0,
+        4.8
+       ],
+       [
+        113.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "gait": "run",
+      "start": 6,
+      "speed": 0.0851
+     },
+     "facing": -45
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        104.8,
+        0.0,
+        5.1
+       ],
+       [
+        112.5,
+        0.0,
+        5.2
+       ]
+      ],
+      "gait": "run",
+      "start": 8,
+      "speed": 0.0802
+     },
+     "facing": -45
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        104.2,
         0.0,
         4.2
        ],
        [
-        -0.4,
+        111.5,
         0.0,
-        3.6
+        4.3
        ]
       ],
-      "start": 0,
-      "speed": 0.08
+      "gait": "run",
+      "start": 10,
+      "speed": 0.0777
      },
-     "facing": -58,
-     "look": "golem"
+     "facing": -45
+    },
+    "z4": {
+     "walk": {
+      "via": [
+       [
+        105.2,
+        0.0,
+        4.9
+       ],
+       [
+        111.0,
+        0.0,
+        5.0
+       ]
+      ],
+      "gait": "run",
+      "start": 12,
+      "speed": 0.0624
+     },
+     "facing": -45
+    },
+    "z5": {
+     "walk": {
+      "via": [
+       [
+        106.0,
+        0.0,
+        5.2
+       ],
+       [
+        110.5,
+        0.0,
+        5.4
+       ]
+      ],
+      "gait": "run",
+      "start": 14,
+      "speed": 0.0495
+     },
+     "facing": -45
     },
     "golem": {
      "at": [
-      1.0,
+      98.5,
       0.0,
-      3.0
+      5.6
      ],
-     "facing": 52,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -3.6,
-      0.0,
-      2.6
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.4,
-      0.0,
-      1.8
-     ],
-     "facing": -20,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      2.4,
-      0.0,
-      2.6
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      3.0,
-      0.0,
-      1.8
-     ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      1.8,
-      0.0,
-      1.2
-     ],
-     "facing": 20,
-     "look": "kid"
+     "facing": -35,
+     "tilt": [
+      34,
+      -8
+     ]
     }
    },
-   "acts": {
-    "kid": [
-     {
-      "kind": "present",
-      "f": "@ingot",
-      "len": 24,
-      "target": [
-       1.0,
-       1.4,
-       3.0
-      ]
-     },
-     {
-      "kind": "present",
-      "f": "@two",
-      "len": 24,
-      "target": [
-       1.0,
-       1.4,
-       3.0
-      ]
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "excited"
-     },
-     {
-      "kind": "expr",
-      "f": "@nothing",
-      "expr": "sad"
-     }
-    ],
-    "golem": [
-     {
-      "kind": "headShake",
-      "f": "@nothing"
-     }
-    ]
-   },
    "raw": {
-    "armor": {
+    "mudTints": {
      "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
+      [
+       0,
+       1.0
+      ],
+      [
+       109,
+       1.0
+      ]
      ]
     },
-    "held": {
-     "kid": [
-      {
-       "f": 0,
-       "item": "iron_ingot"
-      }
-     ]
-    },
-    "items": [
-     {
-      "item": "iron_ingot",
-      "from": [
-       -0.3,
-       0.85,
-       3.5
-      ],
-      "land": [
-       0.3,
-       0.2,
-       3.1
-      ],
-      "f": "@ingot",
-      "dur": 10
-     },
-     {
-      "item": "iron_ingot",
-      "from": [
-       -0.3,
-       0.85,
-       3.5
-      ],
-      "land": [
-       0.5,
-       0.2,
-       3.3
-      ],
-      "f": "@two",
-      "dur": 10
-     }
-    ],
     "tags": [
      "exit:kid@0-18",
-     "exit:golem@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18"
-    ]
+     "exit:z1@0-18",
+     "exit:z2@0-18",
+     "exit:z3@0-18",
+     "exit:z4@0-18",
+     "exit:z5@0-18",
+     "exit:golem@0-18"
+    ],
+    "speedlines": {
+     "keys": [
+      [
+       0,
+       0.35
+      ],
+      [
+       45,
+       0.72
+      ],
+      [
+       108,
+       0.5
+      ]
+     ],
+     "dir": "radial"
+    }
    },
    "compose": {
     "see": [
      {
       "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "golem",
       "f": [
        8,
        "end"
@@ -2611,1095 +2503,87 @@
    }
   },
   "17": {
-   "set": "village-day",
-   "cam": {
-    "shot": "two_shot",
-    "subject": "two:k1,kid",
-    "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": 14,
-    "fov": 54,
-    "blend": 0.22
-   },
-   "figs": {
-    "k1": {
-     "at": [
-      1.4,
-      0.0,
-      3.6
-     ],
-     "facing": 24,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      2.2,
-      0.0,
-      2.8
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      2.0,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
-     "look": "kid"
-    },
-    "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      3.8
-     ],
-     "facing": -18,
-     "look": "cam"
-    },
-    "golem": {
-     "at": [
-      0.2,
-      0.0,
-      1.6
-     ],
-     "facing": 8,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -3.8,
-      0.0,
-      2.6
-     ],
-     "facing": -30,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.4,
-      0.0,
-      1.4
-     ],
-     "facing": -20,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "k1": [
-     {
-      "kind": "bounce",
-      "f": "@laughed",
-      "len": 28
-     },
-     {
-      "kind": "point",
-      "f": "@laughed",
-      "target": [
-       -0.8,
-       0.9,
-       3.8
-      ],
-      "len": 24
-     },
-     {
-      "kind": "expr",
-      "f": "@laughed",
-      "expr": "excited"
-     }
-    ],
-    "k2": [
-     {
-      "kind": "bounce",
-      "f": "@laughed+4",
-      "len": 24
-     },
-     {
-      "kind": "expr",
-      "f": "@laughed+4",
-      "expr": "excited"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "headDrop",
-      "f": "@laughed+8"
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "sad"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "tags": [
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:kid@0-18",
-     "exit:golem@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "k1",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "18": {
-   "set": "village-day",
-   "cam": {
-    "shot": "three_quarter",
-    "subject": "two:kid,golem",
-    "headroom": 0.19,
-    "azimuth": -20,
-    "azimuthTo": 16,
-    "fov": 54,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "walk": {
-      "via": [
-       [
-        -0.2,
-        0.0,
-        3.0
-       ],
-       [
-        0.0,
-        0.0,
-        3.4
-       ]
-      ],
-      "start": 0,
-      "speed": 0.08
-     },
-     "facing": -10,
-     "look": "golem"
-    },
-    "golem": {
-     "at": [
-      1.0,
-      0.0,
-      2.2
-     ],
-     "facing": 14,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      2.8,
-      0.0,
-      1.4
-     ],
-     "facing": 40,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      3.2,
-      0.0,
-      0.8
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      2.0,
-      0.0,
-      0.4
-     ],
-     "facing": 25,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -3.8,
-      0.0,
-      2.6
-     ],
-     "facing": -28,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.2,
-      0.0,
-      1.4
-     ],
-     "facing": -18,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "brushSand",
-      "f": "@polished",
-      "len": 32
-     },
-     {
-      "kind": "crouch",
-      "f": "@pulled",
-      "len": 38,
-      "n": 2
-     },
-     {
-      "kind": "expr",
-      "f": 8,
-      "expr": "happy"
-     }
-    ],
-    "golem": [
-     {
-      "kind": "nod",
-      "f": "@pulled+8"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "bursts": [
-     {
-      "f": "@polished",
-      "at": [
-       0.6,
-       1.35,
-       2.5
-      ],
-      "colors": [
-       "#ffffff",
-       "#d8f0ff",
-       "#ffd84d"
-      ],
-      "n": 12
-     }
-    ],
-    "tags": [
-     "exit:kid@0-18",
-     "exit:golem@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "19": {
-   "set": "village-day",
-   "cam": {
-    "shot": "high_angle",
-    "subject": "kid",
-    "headroom": 0.19,
-    "azimuth": -20,
-    "azimuthTo": -6,
-    "elevation": 26,
-    "elevationTo": 18,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "at": [
-      0.0,
-      0.0,
-      4.0
-     ],
-     "facing": 0,
-     "look": "lookUp"
-    },
-    "golem": {
-     "at": [
-      1.4,
-      0.0,
-      1.8
-     ],
-     "facing": 18,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      4.2,
-      0.0,
-      2.0
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      4.6,
-      0.0,
-      2.8
-     ],
-     "facing": 40,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      4.4,
-      0.0,
-      1.2
-     ],
-     "facing": 25,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.8
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -3.0,
-      0.0,
-      1.4
-     ],
-     "facing": -15,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "lookUp",
-      "f": "@rain",
-      "len": 36
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "sad"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "storm": {
-     "keys": [
-      [
-       0,
-       0.72
-      ],
-      [
-       38,
-       0.92
-      ]
-     ],
-     "rain": 0.78
-    },
-    "tags": [
-     "exit:golem@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:kid@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "20": {
-   "set": "village-day",
+   "set": "village-night",
    "cam": {
     "shot": "dolly_zoom",
-    "subject": "kid",
-    "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 12,
-    "fov": 50,
-    "fovTo": 62,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "at": [
-      -0.6,
-      0.0,
-      4.0
-     ],
-     "facing": 0,
-     "look": "cam"
-    },
-    "golem": {
-     "walk": {
-      "via": [
-       [
-        1.2,
-        0.0,
-        1.6
-       ],
-       [
-        1.4,
-        0.0,
-        4.8
-       ]
-      ],
-      "start": 0,
-      "speed": 0.08
-     },
-     "facing": 8,
-     "look": "cam"
-    },
-    "k1": {
-     "at": [
-      4.2,
-      0.0,
-      2.0
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      4.6,
-      0.0,
-      2.8
-     ],
-     "facing": 40,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      4.4,
-      0.0,
-      1.2
-     ],
-     "facing": 25,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -4.4,
-      0.0,
-      2.8
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -3.0,
-      0.0,
-      1.4
-     ],
-     "facing": -15,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "headDrop",
-      "f": "@why"
-     },
-     {
-      "kind": "shrug",
-      "f": "@why"
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "sad"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "storm": {
-     "keys": [
-      [
-       0,
-       0.85
-      ],
-      [
-       64,
-       0.2
-      ]
-     ],
-     "rain": 0.5
-    },
-    "tags": [
-     "exit:golem@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:kid@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "21": {
-   "set": "village-night",
-   "cam": {
-    "shot": "low_angle",
-    "subject": "pill1",
-    "headroom": 0.19,
-    "azimuth": -24,
-    "azimuthTo": 12,
-    "elevation": 10,
-    "elevationTo": 4
-   },
-   "figs": {
-    "pill1": {
-     "walk": {
-      "via": [
-       [
-        1.4,
-        0.0,
-        3.2
-       ],
-       [
-        0.6,
-        0.0,
-        4.6
-       ]
-      ],
-      "start": 0,
-      "speed": 0.09
-     },
-     "facing": 18,
-     "look": "golem"
-    },
-    "pill2": {
-     "walk": {
-      "via": [
-       [
-        2.6,
-        0.0,
-        3.6
-       ],
-       [
-        2.0,
-        0.0,
-        4.8
-       ]
-      ],
-      "start": 4,
-      "speed": 0.09
-     },
-     "facing": 24,
-     "look": "golem"
-    },
-    "golem": {
-     "at": [
-      -1.4,
-      0.0,
-      2.6
-     ],
-     "facing": -20,
-     "look": "pill1"
-    },
-    "kid": {
-     "at": [
-      -2.8,
-      0.0,
-      3.2
-     ],
-     "facing": -25,
-     "look": "pill1"
-    },
-    "mum": {
-     "at": [
-      -4.2,
-      0.0,
-      2.0
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "pill1"
-    },
-    "k1": {
-     "at": [
-      3.4,
-      0.0,
-      2.4
-     ],
-     "facing": 35,
-     "look": "pill1"
-    },
-    "k2": {
-     "at": [
-      3.8,
-      0.0,
-      1.6
-     ],
-     "facing": 30,
-     "look": "pill1"
-    },
-    "k3": {
-     "at": [
-      3.0,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "pill1"
-    }
-   },
-   "cut": true,
-   "acts": {
-    "pill1": [
-     {
-      "kind": "aim",
-      "f": "@raid",
-      "len": 40
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "angry"
-     }
-    ],
-    "pill2": [
-     {
-      "kind": "aim",
-      "f": "@raid+10",
-      "len": 40
-     },
-     {
-      "kind": "expr",
-      "f": 14,
-      "expr": "angry"
-     }
-    ],
-    "golem": [
-     {
-      "kind": "windup",
-      "f": "@raid+18",
-      "len": 26
-     },
-     {
-      "kind": "expr",
-      "f": 20,
-      "expr": "angry"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "raidSky": [
-     [
-      0,
-      0.35
-     ],
-     [
-      40,
-      1.0
-     ]
-    ],
-    "fires": [
-     {
-      "cells": [
-       [
-        -9,
-        4,
-        2
-       ],
-       [
-        -7,
-        4,
-        4
-       ],
-       [
-        7,
-        4,
-        2
-       ],
-       [
-        9,
-        4,
-        4
-       ]
-      ],
-      "f0": 8,
-      "f1": 60,
-      "smoke": true
-     }
-    ],
-    "tags": [
-     "exit:pill2@0-end",
-     "exit:golem@0-end",
-     "exit:kid@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "pill1"
-     }
-    ]
-   }
-  },
-  "22": {
-   "set": "village-night",
-   "cam": {
-    "shot": "dutch",
     "subject": "golem",
     "headroom": 0.19,
-    "azimuth": 18,
-    "azimuthTo": -14,
-    "roll": -7,
-    "rollTo": 5,
+    "elevation": 6,
+    "fov": 46,
+    "fovTo": 36,
     "blend": 0.22
    },
    "figs": {
     "golem": {
-     "walk": {
-      "via": [
-       [
-        -1.4,
+     "at": [
+      98.5,
+      0.0,
+      5.6
+     ],
+     "facing": -40,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        98.5,
         0.0,
-        2.6
+        5.6
        ],
-       [
-        -0.4,
-        0.0,
-        4.2
+       "facing": -40,
+       "tilt": [
+        34,
+        -8
        ]
-      ],
-      "start": 0,
-      "speed": 0.1
-     },
-     "facing": -24,
-     "look": "pill1"
-    },
-    "pill1": {
-     "at": [
-      1.4,
-      0.0,
-      4.4
+      },
+      {
+       "f": 55,
+       "at": [
+        98.5,
+        0.0,
+        5.6
+       ],
+       "facing": -55,
+       "tilt": [
+        18,
+        -3
+       ]
+      },
+      {
+       "f": 100,
+       "at": [
+        99.2,
+        0.0,
+        5.6
+       ],
+       "facing": -75,
+       "tilt": [
+        6,
+        0
+       ]
+      }
      ],
-     "facing": 42,
-     "look": "golem"
-    },
-    "pill2": {
-     "at": [
-      2.2,
-      0.0,
-      3.4
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "kid": {
-     "at": [
-      -2.6,
-      0.0,
-      3.2
-     ],
-     "facing": -28,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -4.2,
-      0.0,
-      2.0
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "golem"
-    },
-    "k1": {
-     "at": [
-      3.4,
-      0.0,
-      2.4
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      3.8,
-      0.0,
-      1.6
-     ],
-     "facing": 30,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      3.0,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "golem"
+     "look": [
+      122.0,
+      1.0,
+      5.2
+     ]
     }
    },
    "acts": {
     "golem": [
      {
-      "kind": "punch",
-      "f": 22,
-      "target": [
-       1.4,
-       1.2,
-       4.4
-      ]
-     },
-     {
-      "kind": "swing",
-      "f": "@arrows",
-      "len": 28
-     },
-     {
-      "kind": "expr",
-      "f": 6,
-      "expr": "angry"
-     }
-    ],
-    "pill1": [
-     {
-      "kind": "hurt",
-      "f": 26
-     }
-    ],
-    "pill2": [
-     {
-      "kind": "aim",
-      "f": 12,
-      "len": 30
+      "kind": "headDrop",
+      "f": 8,
+      "len": 46
      }
     ]
    },
-   "shake": [
-    [
-     24,
-     0.22
-    ],
-    [
-     38,
-     0.0
-    ]
-   ],
    "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
+    "atmo": {
+     "color": "#26395e",
+     "density": 0.045
     },
-    "raidSky": [
-     [
-      0,
-      1.0
-     ]
-    ],
-    "fires": [
-     {
-      "cells": [
-       [
-        -9,
-        4,
-        2
-       ],
-       [
-        -7,
-        4,
-        4
-       ],
-       [
-        7,
-        4,
-        2
-       ],
-       [
-        9,
-        4,
-        4
-       ]
-      ],
-      "f0": 0,
-      "f1": 24,
-      "smoke": true
-     }
-    ],
-    "arrows": [
-     {
-      "f": "@arrows",
-      "from": [
-       1.4,
-       1.4,
-       4.4
-      ],
-      "lens": {
-       "side": 0.34,
-       "up": 0.08
-      },
-      "n": 6
-     },
-     {
-      "f": "@arrows+14",
-      "from": [
-       2.2,
-       1.4,
-       3.4
-      ],
-      "to": [
-       -5.95,
-       2.2,
-       2.0
-      ],
-      "n": 7
-     }
-    ],
     "tags": [
-     "exit:pill1@0-end",
-     "exit:pill2@0-end",
-     "exit:kid@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
      "exit:golem@0-18"
     ]
    },
@@ -3716,14 +2600,545 @@
     "open": false
    }
   },
-  "23": {
-   "set": "village-night",
+  "18": {
+   "set": "forest-night",
    "cam": {
     "shot": "three_quarter",
-    "subject": "kid",
+    "subject": "golem-cracked",
     "headroom": 0.19,
-    "azimuth": 14,
-    "azimuthTo": -18,
+    "azimuth": 18,
+    "elevation": 10,
+    "fov": 50,
+    "fovTo": 46
+   },
+   "figs": {
+    "golem-cracked": {
+     "walk": {
+      "via": [
+       [
+        5.0,
+        0.0,
+        5.0
+       ],
+       [
+        19.5,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1169
+     },
+     "facing": -35,
+     "tilt": [
+      9,
+      2
+     ],
+     "look": [
+      24.0,
+      0.8,
+      5.0
+     ]
+    },
+    "z1": {
+     "at": [
+      40.7,
+      -4.0,
+      4.6
+     ],
+     "facing": 90
+    },
+    "z2": {
+     "at": [
+      41.7,
+      -4.0,
+      4.7
+     ],
+     "facing": 120
+    },
+    "z3": {
+     "at": [
+      40.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 40
+    },
+    "z4": {
+     "at": [
+      41.8,
+      -4.0,
+      5.6
+     ],
+     "facing": -40
+    }
+   },
+   "cut": true,
+   "raw": {
+    "mist": {
+     "y": 0.25,
+     "n": 24,
+     "color": "#8ca6cc",
+     "opacity": 0.35
+    },
+    "rim": {
+     "from": [
+      -1,
+      0.6,
+      -1
+     ],
+     "color": "#8cb8ff",
+     "i": 1.1
+    },
+    "tags": [
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem-cracked"
+     }
+    ]
+   }
+  },
+  "19": {
+   "set": "forest-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "golem-cracked",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "azimuthTo": -72,
+    "elevation": 12,
+    "fov": 52,
+    "fovTo": 48,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem-cracked": {
+     "walk": {
+      "via": [
+       [
+        19.5,
+        0.0,
+        5.0
+       ],
+       [
+        30.5,
+        0.0,
+        5.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0909
+     },
+     "facing": -90,
+     "tilt": [
+      7,
+      0
+     ],
+     "look": [
+      40.0,
+      0.8,
+      5.2
+     ]
+    },
+    "z1": {
+     "at": [
+      40.7,
+      -4.0,
+      4.6
+     ],
+     "facing": 90
+    },
+    "z2": {
+     "at": [
+      41.7,
+      -4.0,
+      4.7
+     ],
+     "facing": 120
+    },
+    "z3": {
+     "at": [
+      40.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 40
+    },
+    "z4": {
+     "at": [
+      41.8,
+      -4.0,
+      5.6
+     ],
+     "facing": -40
+    }
+   },
+   "raw": {
+    "sky": {
+     "moon": [
+      34,
+      24,
+      -40
+     ],
+     "stars": 70
+    },
+    "mist": {
+     "y": 0.2,
+     "n": 18,
+     "color": "#8ca6cc",
+     "opacity": 0.3
+    },
+    "tags": [
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4",
+     "exit:golem-cracked@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem-cracked"
+     }
+    ]
+   }
+  },
+  "20": {
+   "set": "forest-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      39.2,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "h": 2.4,
+     "min_d": 8.2
+    },
+    "headroom": 0.19,
+    "azimuth": -8,
+    "azimuthTo": 0,
+    "elevation": 24,
+    "fov": 54,
+    "fovTo": 46,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "at": [
+      39.1,
+      0.0,
+      5.2
+     ],
+     "facing": -45,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        39.1,
+        0.0,
+        5.2
+       ],
+       "facing": -45,
+       "look": [
+        41.0,
+        -1.2,
+        5.0
+       ]
+      },
+      {
+       "f": 68,
+       "at": [
+        39.1,
+        0.0,
+        5.2
+       ],
+       "facing": -45,
+       "look": [
+        41.0,
+        -0.5,
+        5.0
+       ]
+      },
+      {
+       "f": 92,
+       "at": [
+        39.1,
+        0.0,
+        5.2
+       ],
+       "facing": 45,
+       "look": "golem-cracked"
+      },
+      {
+       "f": 144,
+       "at": [
+        39.1,
+        0.0,
+        5.2
+       ],
+       "facing": 45,
+       "look": "golem-cracked"
+      }
+     ]
+    },
+    "golem-cracked": {
+     "walk": {
+      "via": [
+       [
+        30.5,
+        0.0,
+        5.0
+       ],
+       [
+        36.8,
+        0.0,
+        5.1
+       ]
+      ],
+      "start": 10,
+      "speed": 0.0808
+     },
+     "facing": -45,
+     "look": "kid"
+    },
+    "z1": {
+     "at": [
+      40.7,
+      -4.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "kid"
+    },
+    "z2": {
+     "at": [
+      41.7,
+      -4.0,
+      4.7
+     ],
+     "facing": 0,
+     "look": "kid"
+    },
+    "z3": {
+     "at": [
+      40.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180,
+     "look": "kid"
+    },
+    "z4": {
+     "at": [
+      41.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180,
+     "look": "kid"
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem-cracked"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "punch",
+      "f": 40,
+      "target": [
+       40.5,
+       0.0,
+       5.0
+      ],
+      "n": 1
+     },
+     {
+      "kind": "doubleTake",
+      "f": 88,
+      "target": [
+       36.8,
+       1.5,
+       5.1
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 82,
+      "expr": "shock",
+      "len": 63
+     }
+    ],
+    "z1": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 46
+     }
+    ],
+    "z2": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 46
+     }
+    ]
+   },
+   "shake": [
+    {
+     "f": 44,
+     "amp": 0.12,
+     "len": 6
+    }
+   ],
+   "raw": {
+    "mudTints": {
+     "kid": [
+      [
+       0,
+       1.0
+      ],
+      [
+       145,
+       1.0
+      ]
+     ]
+    },
+    "waves": [
+     {
+      "from": "air",
+      "to": "base",
+      "cells": [
+       [
+        40,
+        -1,
+        4,
+        40
+       ],
+       [
+        40,
+        -1,
+        5,
+        43
+       ],
+       [
+        40,
+        -1,
+        6,
+        46
+       ],
+       [
+        41,
+        -1,
+        4,
+        40
+       ],
+       [
+        41,
+        -1,
+        5,
+        43
+       ],
+       [
+        41,
+        -1,
+        6,
+        46
+       ],
+       [
+        42,
+        -1,
+        4,
+        40
+       ],
+       [
+        42,
+        -1,
+        5,
+        43
+       ],
+       [
+        42,
+        -1,
+        6,
+        46
+       ]
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": 46,
+      "at": [
+       41.0,
+       0.1,
+       5.0
+      ],
+      "colors": [
+       "#755534",
+       "#5c3f24"
+      ],
+      "n": 16,
+      "speed": 2.2
+     }
+    ],
+    "tags": [
+     "exit:kid@0-18",
+     "exit:golem-cracked@0-18",
+     "exit:z1@0-18",
+     "exit:z2@0-18",
+     "exit:z3@0-18",
+     "exit:z4@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid"
+     }
+    ]
+   }
+  },
+  "21": {
+   "set": "forest-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      39.0,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "h": 2.7,
+     "min_d": 9.8
+    },
+    "headroom": 0.28,
+    "azimuth": 0,
+    "elevation": 10,
+    "fov": 58,
+    "fovTo": 52,
     "blend": 0.22
    },
    "figs": {
@@ -3731,187 +3146,444 @@
      "walk": {
       "via": [
        [
-        -2.4,
+        39.1,
         0.0,
-        3.2
+        5.2
        ],
        [
+        41.2,
         0.0,
-        0.0,
-        4.6
+        5.2
        ]
       ],
-      "start": 0,
-      "speed": 0.12
+      "start": 36,
+      "speed": 0.04
      },
-     "facing": -18,
-     "look": "pill2"
+     "facing": 35,
+     "look": "golem-cracked"
     },
-    "pill2": {
+    "golem-cracked": {
      "walk": {
       "via": [
        [
-        2.2,
+        36.8,
         0.0,
-        3.6
+        5.1
        ],
        [
-        1.4,
+        39.6,
         0.0,
-        4.8
+        5.2
        ]
       ],
       "start": 10,
-      "speed": 0.09
+      "speed": 0.04
      },
-     "facing": 48,
+     "facing": -35,
      "look": "kid"
     },
-    "pill1": {
+    "z1": {
      "at": [
-      -2.2,
-      0.0,
-      2.6
+      40.7,
+      -4.0,
+      4.6
      ],
-     "facing": 15,
-     "look": "golem"
+     "facing": 0
     },
-    "golem": {
+    "z2": {
      "at": [
-      -0.4,
-      0.0,
-      2.8
+      41.7,
+      -4.0,
+      4.7
      ],
-     "facing": 12,
-     "look": "kid"
+     "facing": 0
     },
-    "mum": {
+    "z3": {
      "at": [
-      -4.2,
-      0.0,
-      2.0
+      40.8,
+      -4.0,
+      5.6
      ],
-     "facing": -25,
-     "look": "kid"
+     "facing": 180
     },
-    "elder": {
+    "z4": {
      "at": [
-      -2.8,
-      0.0,
-      1.0
+      41.8,
+      -4.0,
+      5.6
      ],
-     "facing": -10,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      3.4,
-      0.0,
-      2.4
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      3.8,
-      0.0,
-      1.6
-     ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      3.0,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "kid"
+     "facing": 180
     }
    },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem-cracked"
+    }
+   ],
    "acts": {
-    "pill2": [
-     {
-      "kind": "windup",
-      "f": "@swung",
-      "len": 16
-     },
-     {
-      "kind": "attack",
-      "f": "@swung+10",
-      "len": 20
-     }
-    ],
-    "golem": [
-     {
-      "kind": "doubleTake",
-      "f": "@turned"
-     },
+    "kid": [
      {
       "kind": "expr",
-      "f": "@turned",
-      "expr": "shock"
+      "f": 0,
+      "expr": "worried",
+      "len": 133
      }
     ]
    },
    "raw": {
-    "armor": {
+    "mudTints": {
      "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
+      [
+       0,
+       1.0
+      ],
+      [
+       133,
+       1.0
+      ]
      ]
     },
-    "raidSky": [
-     [
-      0,
-      1.0
-     ]
-    ],
-    "fires": [
+    "tags": [
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4",
+     "exit:kid@0-18",
+     "exit:golem-cracked@0-18",
+     "exit:z1@0-18",
+     "exit:z2@0-18",
+     "exit:z3@0-18",
+     "exit:z4@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
      {
-      "cells": [
+      "id": "golem-cracked"
+     },
+     {
+      "id": "kid"
+     }
+    ]
+   }
+  },
+  "22": {
+   "set": "forest-night",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "kid",
+    "headroom": 0.19,
+    "elevation": 6,
+    "fov": 36,
+    "fovTo": 34,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
        [
-        -9,
-        4,
-        2
+        41.2,
+        0.0,
+        5.2
        ],
        [
-        -7,
-        4,
-        4
-       ],
-       [
-        7,
-        4,
-        2
-       ],
-       [
-        9,
-        4,
-        4
+        46.2,
+        0.0,
+        5.2
        ]
       ],
-      "f0": 0,
-      "f1": 10,
-      "smoke": true
+      "start": 0,
+      "speed": 0.0893
+     },
+     "facing": 0,
+     "look": "cam"
+    },
+    "golem-cracked": {
+     "walk": {
+      "via": [
+       [
+        39.4,
+        0.0,
+        5.2
+       ],
+       [
+        44.0,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0575
+     },
+     "facing": -90,
+     "look": "kid"
+    },
+    "z1": {
+     "at": [
+      40.7,
+      -4.0,
+      4.6
+     ],
+     "facing": 0
+    },
+    "z2": {
+     "at": [
+      41.7,
+      -4.0,
+      4.7
+     ],
+     "facing": 0
+    },
+    "z3": {
+     "at": [
+      40.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180
+    },
+    "z4": {
+     "at": [
+      41.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem-cracked"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 62,
+      "expr": "worried",
+      "len": 51
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.25
+      ],
+      [
+       22,
+       0.85
+      ],
+      [
+       113,
+       0.85
+      ]
+     ],
+     "rain": 0.78,
+     "splash": true
+    },
+    "mudTints": {
+     "kid": [
+      [
+       0,
+       1.0
+      ],
+      [
+       18,
+       1.0
+      ],
+      [
+       50,
+       0.45
+      ],
+      [
+       86,
+       0.0
+      ],
+      [
+       113,
+       0.0
+      ]
+     ]
+    },
+    "tags": [
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4",
+     "exit:golem-cracked@0-end",
+     "exit:kid@0-18"
+    ],
+    "bursts": [
+     {
+      "f": 32,
+      "at": [
+       46.2,
+       0.72,
+       5.4
+      ],
+      "colors": [
+       "#7c4e2e",
+       "#5e3b22"
+      ],
+      "n": 14,
+      "speed": 1.6,
+      "size": 0.06
+     },
+     {
+      "f": 64,
+      "at": [
+       46.2,
+       0.55,
+       5.4
+      ],
+      "colors": [
+       "#7c4e2e",
+       "#5e3b22"
+      ],
+      "n": 16,
+      "speed": 1.5,
+      "size": 0.06
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
      }
     ],
+    "open": false
+   }
+  },
+  "23": {
+   "set": "forest-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "kid",
+    "headroom": 0.19,
+    "elevation": 10,
+    "fov": 38,
+    "fovTo": 35,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "at": [
+      46.2,
+      0.0,
+      5.2
+     ],
+     "facing": 0,
+     "look": [
+      46.0,
+      0.05,
+      6.2
+     ]
+    },
+    "golem-cracked": {
+     "at": [
+      44.0,
+      0.0,
+      5.2
+     ],
+     "facing": -90,
+     "look": "kid"
+    },
+    "z1": {
+     "at": [
+      40.7,
+      -4.0,
+      4.6
+     ],
+     "facing": 0
+    },
+    "z2": {
+     "at": [
+      41.7,
+      -4.0,
+      4.7
+     ],
+     "facing": 0
+    },
+    "z3": {
+     "at": [
+      40.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180
+    },
+    "z4": {
+     "at": [
+      41.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem-cracked"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 157
+     },
+     {
+      "kind": "headDrop",
+      "f": 24,
+      "len": 120
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.8
+      ],
+      [
+       157,
+       0.45
+      ]
+     ],
+     "rain": 0.65,
+     "splash": true
+    },
     "tags": [
-     "exit:pill2@0-end",
-     "exit:pill1@0-end",
-     "exit:golem@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4",
+     "exit:golem-cracked@0-end",
      "exit:kid@0-18"
     ]
    },
@@ -3929,200 +3601,187 @@
    }
   },
   "24": {
-   "set": "village-night",
+   "set": "forest-night",
    "cam": {
-    "shot": "reaction_closeup",
-    "subject": "kid",
-    "headroom": 0.19,
-    "azimuth": -20,
-    "azimuthTo": 14,
+    "shot": "three_quarter",
+    "subject": "two:golem-cracked,kid",
+    "headroom": 0.28,
+    "elevation": 10,
+    "fov": 50,
+    "fovTo": 44,
     "blend": 0.22
    },
    "figs": {
     "kid": {
      "at": [
+      46.2,
       0.0,
-      0.0,
-      4.6
-     ],
-     "facing": -12,
-     "look": "cam"
-    },
-    "pill2": {
-     "at": [
-      1.3,
-      0.0,
-      4.8
-     ],
-     "facing": 75,
-     "look": "kid"
-    },
-    "pill1": {
-     "at": [
-      -2.2,
-      0.0,
-      3.0
-     ],
-     "facing": 15,
-     "look": "kid"
-    },
-    "golem": {
-     "at": [
-      0.2,
-      0.0,
-      2.4
-     ],
-     "facing": 8,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -4.0,
-      0.0,
-      2.2
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      3.2,
-      0.0,
-      2.4
+      5.2
      ],
      "facing": 35,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        46.2,
+        0.0,
+        5.2
+       ],
+       "facing": 35,
+       "look": [
+        45.6,
+        0.1,
+        5.2
+       ]
+      },
+      {
+       "f": 46,
+       "at": [
+        46.2,
+        0.0,
+        5.2
+       ],
+       "facing": 45,
+       "look": "golem-cracked"
+      },
+      {
+       "f": 156,
+       "at": [
+        46.2,
+        0.0,
+        5.2
+       ],
+       "facing": 45,
+       "look": "golem-cracked"
+      }
+     ]
+    },
+    "golem-cracked": {
+     "at": [
+      43.8,
+      0.0,
+      5.2
+     ],
+     "facing": -40,
      "look": "kid"
     },
-    "k2": {
+    "z1": {
      "at": [
-      3.6,
-      0.0,
-      1.6
+      40.7,
+      -4.0,
+      4.6
      ],
-     "facing": 30,
-     "look": "kid"
+     "facing": 0
     },
-    "k3": {
+    "z2": {
      "at": [
-      2.8,
-      0.0,
-      1.0
+      41.7,
+      -4.0,
+      4.7
      ],
-     "facing": 20,
-     "look": "kid"
+     "facing": 0
+    },
+    "z3": {
+     "at": [
+      40.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180
+    },
+    "z4": {
+     "at": [
+      41.8,
+      -4.0,
+      5.6
+     ],
+     "facing": 180
     }
    },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem-cracked"
+    }
+   ],
    "acts": {
-    "pill2": [
+    "golem-cracked": [
      {
-      "kind": "attack",
-      "f": "@knocked",
-      "len": 16
+      "kind": "reach",
+      "f": 52,
+      "len": 96,
+      "target": [
+       45.6,
+       0.85,
+       5.2
+      ]
      }
     ],
     "kid": [
      {
-      "kind": "hurt",
-      "f": "@knocked"
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 38
      },
      {
-      "kind": "fallBack",
-      "f": "@knocked",
-      "len": 26
+      "kind": "doubleTake",
+      "f": 40,
+      "target": [
+       43.8,
+       2.0,
+       5.2
+      ]
      },
      {
       "kind": "expr",
-      "f": "@knocked",
-      "expr": "shock"
-     }
-    ],
-    "golem": [
-     {
-      "kind": "expr",
-      "f": "@quiet",
-      "expr": "shock"
-     }
-    ],
-    "mum": [
-     {
-      "kind": "expr",
-      "f": "@quiet",
-      "expr": "shock"
+      "f": 44,
+      "expr": "shock",
+      "len": 112
      }
     ]
    },
-   "shake": [
-    [
-     "@knocked",
-     0.22
-    ],
-    [
-     "@knocked+14",
-     0.0
-    ]
-   ],
    "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      },
-      {
-       "f": "@knocked",
-       "tier": "none"
-      }
-     ]
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.45
+      ],
+      [
+       80,
+       0.05
+      ],
+      [
+       156,
+       0.0
+      ]
+     ],
+     "rain": 0.4
     },
-    "items": [
-     {
-      "item": "iron_helmet",
-      "from": [
-       0.0,
-       0.95,
-       4.6
-      ],
-      "land": [
-       -0.8,
-       0.25,
-       5.2
-      ],
-      "f": "@knocked",
-      "dur": 14
-     }
-    ],
-    "raidSky": [
-     [
-      0,
-      0.85
-     ]
-    ],
     "tags": [
-     "exit:pill2@0-end",
-     "exit:pill1@0-end",
-     "exit:golem@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:kid@0-18"
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4",
+     "exit:kid@0-18",
+     "exit:golem-cracked@0-18",
+     "exit:z1@0-18",
+     "exit:z2@0-18",
+     "exit:z3@0-18",
+     "exit:z4@0-18"
     ]
    },
    "compose": {
     "see": [
+     {
+      "id": "golem-cracked",
+      "f": [
+       8,
+       "end"
+      ]
+     },
      {
       "id": "kid",
       "f": [
@@ -4135,159 +3794,165 @@
    }
   },
   "25": {
-   "set": "village-night",
+   "set": "forest-night",
    "cam": {
-    "shot": "ecu_eye",
-    "subject": "face:kid",
+    "shot": "reaction_closeup",
+    "subject": "kid",
     "headroom": 0.19,
-    "azimuth": -12,
-    "azimuthTo": 12,
+    "elevation": 4,
+    "fov": 38,
+    "fovTo": 35,
     "blend": 0.22
    },
    "figs": {
     "kid": {
      "at": [
+      46.2,
       0.0,
-      0.0,
-      4.6
+      5.2
      ],
      "facing": 0,
      "look": "cam"
     },
-    "golem": {
+    "golem-cracked": {
      "at": [
-      0.2,
+      44.0,
       0.0,
-      2.2
+      5.2
      ],
-     "facing": 6,
+     "facing": -90,
      "look": "kid"
     },
-    "pill2": {
+    "z1": {
      "at": [
-      1.6,
-      0.0,
-      3.0
-     ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "pill1": {
-     "at": [
-      -2.2,
-      0.0,
-      2.8
-     ],
-     "facing": 15,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
+      40.7,
       -4.0,
-      0.0,
-      2.2
+      4.6
      ],
-     "facing": -25,
-     "look": "kid"
+     "facing": 0
     },
-    "elder": {
+    "z2": {
      "at": [
-      -2.8,
-      0.0,
-      1.0
+      41.7,
+      -4.0,
+      4.7
      ],
-     "facing": -10,
-     "look": "kid"
+     "facing": 0
     },
-    "k1": {
+    "z3": {
      "at": [
-      3.2,
-      0.0,
-      2.4
+      40.8,
+      -4.0,
+      5.6
      ],
-     "facing": 35,
-     "look": "kid"
+     "facing": 180
     },
-    "k2": {
+    "z4": {
      "at": [
-      3.6,
-      0.0,
-      1.6
+      41.8,
+      -4.0,
+      5.6
      ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      2.8,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "kid"
+     "facing": 180
     }
    },
+   "props": [
+    {
+     "id": "gpoppy",
+     "item": "poppy",
+     "heldBy": "golem-cracked"
+    },
+    {
+     "id": "kpoppy",
+     "item": "poppy",
+     "heldBy": "kid"
+    }
+   ],
    "acts": {
     "kid": [
      {
-      "kind": "lookCam",
-      "f": 4,
-      "len": 40
-     },
-     {
-      "kind": "shrug",
-      "f": "@zombie"
-     },
-     {
       "kind": "expr",
-      "f": 4,
-      "expr": "worried"
+      "f": 0,
+      "expr": "happy_tears",
+      "len": 102
+     },
+     {
+      "kind": "lift",
+      "f": 18,
+      "len": 46
+     }
+    ],
+    "golem-cracked": [
+     {
+      "kind": "reach",
+      "f": 0,
+      "len": 36,
+      "target": [
+       45.6,
+       0.85,
+       5.2
+      ]
      }
     ]
    },
    "raw": {
-    "armor": {
+    "held": {
+     "golem-cracked": [
+      {
+       "f": 0,
+       "item": "gpoppy"
+      },
+      {
+       "f": 38,
+       "item": null
+      }
+     ],
      "kid": [
       {
        "f": 0,
-       "tier": "none"
+       "item": null
+      },
+      {
+       "f": 38,
+       "item": "kpoppy"
       }
      ]
     },
-    "items": [
+    "tags": [
+     "ignore:z1",
+     "ignore:z2",
+     "ignore:z3",
+     "ignore:z4",
+     "exit:golem-cracked@0-end",
+     "exit:kid@0-18"
+    ],
+    "bursts": [
      {
-      "item": "iron_helmet",
-      "from": [
-       -0.8,
-       0.25,
-       5.2
+      "f": 40,
+      "at": [
+       46.2,
+       0.9,
+       5.3
       ],
-      "land": [
-       -0.8,
-       0.25,
-       5.2
+      "colors": [
+       "#ffd94a",
+       "#ff4f5a",
+       "#ffffff"
       ],
-      "f": 0,
-      "dur": 1
+      "n": 20,
+      "speed": 2.4,
+      "size": 0.08
      }
     ],
-    "raidSky": [
-     [
-      0,
-      0.7
-     ]
-    ],
-    "tags": [
-     "exit:golem@0-end",
-     "exit:pill2@0-end",
-     "exit:pill1@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:kid@0-18"
-    ]
+    "rim": {
+     "from": [
+      1,
+      0.5,
+      1
+     ],
+     "color": "#ffd580",
+     "i": 1.4
+    }
    },
    "compose": {
     "see": [
@@ -4303,15 +3968,233 @@
    }
   },
   "26": {
-   "set": "village-night",
+   "set": "sunrise-street",
    "cam": {
-    "shot": "low_angle",
-    "subject": "golem",
-    "headroom": 0.19,
-    "azimuth": -22,
-    "azimuthTo": -8,
-    "elevation": 18,
-    "elevationTo": 12,
+    "shot": "wide",
+    "subject": "two:elder1,mom",
+    "headroom": 0.28,
+    "elevation": 12,
+    "fov": 54,
+    "fovTo": 48
+   },
+   "figs": {
+    "elder1": {
+     "walk": {
+      "via": [
+       [
+        -22.5,
+        0.0,
+        2.6
+       ],
+       [
+        -22.5,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 8,
+      "speed": 0.04
+     },
+     "facing": -35,
+     "look": [
+      14.0,
+      1.8,
+      5.2
+     ]
+    },
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        -13.5,
+        0.0,
+        2.6
+       ],
+       [
+        -13.5,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 12,
+      "speed": 0.04
+     },
+     "facing": -35,
+     "look": [
+      14.0,
+      1.8,
+      5.2
+     ]
+    },
+    "vkid1": {
+     "walk": {
+      "via": [
+       [
+        -3.5,
+        0.0,
+        2.6
+       ],
+       [
+        -3.5,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 16,
+      "speed": 0.04
+     },
+     "facing": -35,
+     "look": [
+      14.0,
+      1.8,
+      5.2
+     ]
+    },
+    "vkid2": {
+     "at": [
+      0.2,
+      0.0,
+      4.0
+     ],
+     "facing": -45,
+     "look": [
+      14.0,
+      1.8,
+      5.2
+     ]
+    },
+    "vkid3": {
+     "at": [
+      3.5,
+      0.0,
+      4.0
+     ],
+     "facing": -45,
+     "look": [
+      14.0,
+      1.8,
+      5.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "elder1": [
+     {
+      "kind": "expr",
+      "f": 45,
+      "expr": "shock",
+      "len": 77
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 50,
+      "expr": "excited",
+      "len": 72
+     }
+    ],
+    "vkid1": [
+     {
+      "kind": "wave",
+      "f": 64,
+      "len": 48
+     },
+     {
+      "kind": "expr",
+      "f": 48,
+      "expr": "happy",
+      "len": 74
+     }
+    ]
+   },
+   "raw": {
+    "sunAim": {
+     "az": 90,
+     "el": 14
+    },
+    "doors": [
+     {
+      "at": [
+       -23,
+       0,
+       1
+      ],
+      "hinge": "-x",
+      "opens": "-z",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        1
+       ]
+      ]
+     },
+     {
+      "at": [
+       -14,
+       0,
+       1
+      ],
+      "hinge": "-x",
+      "opens": "-z",
+      "open": [
+       [
+        4,
+        0
+       ],
+       [
+        32,
+        1
+       ]
+      ]
+     },
+     {
+      "at": [
+       -4,
+       0,
+       1
+      ],
+      "hinge": "-x",
+      "opens": "-z",
+      "open": [
+       [
+        8,
+        0
+       ],
+       [
+        36,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "elder1"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   }
+  },
+  "27": {
+   "set": "sunrise-street",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:golem,kid",
+    "headroom": 0.28,
+    "azimuth": 15,
+    "elevation": 8,
+    "fov": 50,
+    "fovTo": 44,
     "blend": 0.22
    },
    "figs": {
@@ -4319,147 +4202,171 @@
      "walk": {
       "via": [
        [
-        0.2,
+        13.5,
         0.0,
-        2.2
+        5.2
        ],
        [
-        0.2,
+        7.5,
         0.0,
-        3.2
+        5.2
+       ]
+      ],
+      "start": 6,
+      "speed": 0.0508
+     },
+     "facing": 40
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        13.5,
+        0.0,
+        5.2
+       ],
+       [
+        7.5,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 6,
+      "speed": 0.0508
+     },
+     "facing": 40
+    },
+    "vkid1": {
+     "walk": {
+      "via": [
+       [
+        -3.5,
+        0.0,
+        4.2
+       ],
+       [
+        -4.5,
+        0.0,
+        4.2
        ]
       ],
       "start": 0,
-      "speed": 0.07
+      "speed": 0.04
      },
-     "facing": 8,
-     "look": "kid"
-    },
-    "kid": {
-     "at": [
-      -1.2,
-      0.0,
-      4.4
-     ],
-     "facing": -14,
+     "facing": -55,
      "look": "golem"
     },
-    "pill2": {
+    "vkid2": {
      "at": [
-      2.2,
+      0.2,
       0.0,
-      3.0
+      4.0
      ],
-     "facing": 35,
+     "facing": -55,
      "look": "golem"
     },
-    "pill1": {
+    "vkid3": {
      "at": [
-      -2.6,
+      3.5,
       0.0,
-      2.8
+      4.0
      ],
-     "facing": 15,
+     "facing": -55,
      "look": "golem"
     },
-    "mum": {
-     "at": [
-      -4.0,
-      0.0,
-      2.2
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
+    "elder1": {
+     "walk": {
+      "via": [
+       [
+        -22.5,
+        0.0,
+        4.0
+       ],
+       [
+        -7.5,
+        0.0,
+        3.9
+       ]
+      ],
+      "gait": "run",
+      "start": 0,
+      "speed": 0.15
+     },
+     "facing": -55,
      "look": "golem"
     },
-    "k1": {
-     "at": [
-      3.2,
-      0.0,
-      2.4
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      3.6,
-      0.0,
-      1.6
-     ],
-     "facing": 30,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      2.8,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        -13.5,
+        0.0,
+        4.0
+       ],
+       [
+        -6.0,
+        0.0,
+        3.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0782
+     },
+     "facing": -55,
      "look": "golem"
     }
    },
+   "props": [
+    {
+     "id": "kpoppy",
+     "item": "poppy",
+     "heldBy": "kid"
+    }
+   ],
    "acts": {
-    "golem": [
-     {
-      "kind": "windup",
-      "f": "@raised",
-      "len": 38
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "angry"
-     }
-    ],
     "kid": [
      {
-      "kind": "crouch",
-      "f": 14,
-      "len": 56,
-      "n": 2
+      "kind": "sit",
+      "f": -20,
+      "len": 200
+     },
+     {
+      "kind": "ride",
+      "f": -20,
+      "on": "golem",
+      "side": "r",
+      "len": 200
      },
      {
       "kind": "expr",
-      "f": 10,
-      "expr": "worried"
+      "f": 0,
+      "expr": "happy",
+      "len": 124
+     }
+    ],
+    "vkid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited",
+      "len": 124
      }
     ]
    },
    "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "none"
-      }
-     ]
+    "sunAim": {
+     "az": 90,
+     "el": 14
     },
-    "raidSky": [
-     [
-      0,
-      0.55
-     ]
-    ],
     "tags": [
-     "exit:kid@0-end",
-     "exit:pill2@0-end",
-     "exit:pill1@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:golem@0-18"
+     "airborne:kid@0-end",
+     "exit:golem@0-18",
+     "exit:kid@0-18",
+     "exit:vkid1@0-18",
+     "exit:vkid2@0-18",
+     "exit:vkid3@0-18",
+     "exit:elder1@0-18",
+     "exit:mom@0-18"
     ]
    },
    "compose": {
@@ -4470,162 +4377,7 @@
        8,
        "end"
       ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "27": {
-   "set": "village-night",
-   "cam": {
-    "shot": "face_closeup",
-    "subject": "kid",
-    "headroom": 0.19,
-    "azimuth": 16,
-    "azimuthTo": 4,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "at": [
-      -1.0,
-      0.0,
-      4.5
-     ],
-     "facing": 4,
-     "look": "cam"
-    },
-    "golem": {
-     "at": [
-      0.2,
-      0.0,
-      3.2
-     ],
-     "facing": 12,
-     "look": "kid"
-    },
-    "pill2": {
-     "at": [
-      2.2,
-      0.0,
-      3.0
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "pill1": {
-     "at": [
-      -2.6,
-      0.0,
-      2.8
-     ],
-     "facing": 15,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -4.0,
-      0.0,
-      2.2
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      3.2,
-      0.0,
-      2.4
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      3.6,
-      0.0,
-      1.6
-     ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      2.8,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "kid"
-    }
-   },
-   "acts": {
-    "kid": [
-     {
-      "kind": "crouch",
-      "f": 0,
-      "len": 50,
-      "n": 2
      },
-     {
-      "kind": "headDrop",
-      "f": "@eyes"
-     },
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "sad"
-     }
-    ],
-    "golem": [
-     {
-      "kind": "sigh",
-      "f": "@never"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "none"
-      }
-     ]
-    },
-    "raidSky": [
-     [
-      0,
-      0.45
-     ],
-     [
-      50,
-      0.2
-     ]
-    ],
-    "tags": [
-     "exit:golem@0-end",
-     "exit:pill2@0-end",
-     "exit:pill1@0-end",
-     "exit:mum@0-end",
-     "exit:elder@0-end",
-     "exit:k1@0-end",
-     "exit:k2@0-end",
-     "exit:k3@0-end",
-     "exit:kid@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
      {
       "id": "kid",
       "f": [
@@ -4638,959 +4390,237 @@
    }
   },
   "28": {
-   "set": "village-night",
+   "set": "sunrise-street",
    "cam": {
     "shot": "three_quarter",
-    "subject": "two:golem,kid",
-    "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": 12,
+    "subject": "two:kid,golem",
+    "headroom": 0.28,
+    "elevation": 8,
     "fov": 50,
+    "fovTo": 44,
     "blend": 0.22
    },
    "figs": {
     "golem": {
+     "walk": {
+      "via": [
+       [
+        7.5,
+        0.0,
+        5.2
+       ],
+       [
+        1.2,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0404
+     },
+     "facing": 35,
+     "look": "cam"
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        7.5,
+        0.0,
+        5.2
+       ],
+       [
+        1.2,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0404
+     },
+     "facing": 0,
+     "look": "cam"
+    },
+    "vkid1": {
+     "walk": {
+      "via": [
+       [
+        -4.5,
+        0.0,
+        4.2
+       ],
+       [
+        -3.2,
+        0.0,
+        4.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -55,
+     "look": "kid"
+    },
+    "vkid2": {
      "at": [
       0.2,
       0.0,
-      3.4
+      3.6
      ],
-     "facing": 10,
-     "look": "cam"
-    },
-    "kid": {
-     "at": [
-      -1.0,
-      0.0,
-      4.5
-     ],
-     "facing": -18,
-     "look": "golem"
-    },
-    "pill2": {
-     "at": [
-      2.4,
-      0.0,
-      2.8
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "pill1": {
-     "at": [
-      -2.6,
-      0.0,
-      2.6
-     ],
-     "facing": 15,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -4.0,
-      0.0,
-      2.2
-     ],
-     "facing": -25,
-     "look": "golem"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "golem"
-    },
-    "k1": {
-     "at": [
-      3.2,
-      0.0,
-      2.4
-     ],
-     "facing": 35,
-     "look": "golem"
-    },
-    "k2": {
-     "at": [
-      3.6,
-      0.0,
-      1.6
-     ],
-     "facing": 30,
-     "look": "golem"
-    },
-    "k3": {
-     "at": [
-      2.8,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "golem"
-    }
-   },
-   "acts": {
-    "golem": [
-     {
-      "kind": "nod",
-      "f": "@remembered",
-      "n": 2
-     },
-     {
-      "kind": "expr",
-      "f": "@remembered",
-      "expr": "sad"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "lookUp",
-      "f": 14,
-      "len": 40
-     },
-     {
-      "kind": "expr",
-      "f": 16,
-      "expr": "worried"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "none"
-      }
-     ]
-    },
-    "flashback": [
-     [
-      10,
-      0.45
-     ],
-     [
-      58,
-      0.45
-     ],
-     [
-      88,
-      0.0
-     ]
-    ],
-    "glints": [
-     {
-      "actor": "golem",
-      "f": "@remembered",
-      "kind": "realise"
-     }
-    ],
-    "raidSky": [
-     [
-      0,
-      0.18
-     ],
-     [
-      40,
-      0.0
-     ]
-    ],
-    "tags": [
-     "exit:golem@0-18",
-     "exit:kid@0-18",
-     "exit:pill2@0-18",
-     "exit:pill1@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "29": {
-   "set": "village-night",
-   "cam": {
-    "shot": "two_shot",
-    "subject": "two:golem,kid",
-    "headroom": 0.28,
-    "azimuth": -22,
-    "azimuthTo": -8,
-    "fov": 50,
-    "blend": 0.22
-   },
-   "figs": {
-    "golem": {
-     "walk": {
-      "via": [
-       [
-        0.2,
-        0.0,
-        3.4
-       ],
-       [
-        0.0,
-        0.0,
-        3.8
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06
-     },
-     "facing": 32,
+     "facing": -35,
      "look": "kid"
     },
-    "kid": {
+    "vkid3": {
      "at": [
-      -1.0,
+      3.5,
       0.0,
-      4.5
-     ],
-     "facing": -24,
-     "look": "golem"
-    },
-    "mum": {
-     "at": [
-      -3.8,
-      0.0,
-      2.2
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      2.8,
-      0.0,
-      2.4
+      3.6
      ],
      "facing": 35,
      "look": "kid"
     },
-    "k2": {
+    "elder1": {
      "at": [
-      3.4,
+      -7.5,
       0.0,
-      1.6
+      3.9
      ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      2.4,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "kid"
-    },
-    "pill1": {
-     "at": [
-      -3.0,
-      0.0,
-      0.4
-     ],
-     "facing": 15,
+     "facing": -65,
      "look": "golem"
     },
-    "pill2": {
+    "mom": {
      "at": [
-      3.2,
-      0.0,
-      0.4
-     ],
-     "facing": -15,
-     "look": "golem"
-    }
-   },
-   "acts": {
-    "golem": [
-     {
-      "kind": "crouch",
-      "f": 10,
-      "len": 46,
-      "n": 2
-     },
-     {
-      "kind": "reach",
-      "f": "@put",
-      "target": [
-       -1.0,
-       0.95,
-       4.5
-      ],
-      "len": 26
-     },
-     {
-      "kind": "expr",
-      "f": "@put",
-      "expr": "happy"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "expr",
-      "f": "@put",
-      "expr": "happy"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "none"
-      },
-      {
-       "f": "@put",
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "items": [
-     {
-      "item": "iron_helmet",
-      "from": [
-       -0.8,
-       0.25,
-       5.2
-      ],
-      "land": [
-       -1.0,
-       0.95,
-       4.5
-      ],
-      "f": 6,
-      "dur": 20
-     }
-    ],
-    "bursts": [
-     {
-      "f": "@put",
-      "at": [
-       -1.0,
-       1.0,
-       4.5
-      ],
-      "colors": [
-       "#ffffff",
-       "#d8ecff"
-      ],
-      "n": 10
-     }
-    ],
-    "tags": [
-     "exit:golem@0-18",
-     "exit:kid@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:pill1@0-18",
-     "exit:pill2@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "30": {
-   "set": "village-night",
-   "cam": {
-    "shot": "reaction_closeup",
-    "subject": "two:kid,golem",
-    "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 12,
-    "fov": 50,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      4.1
-     ],
-     "facing": -24,
-     "look": "cam"
-    },
-    "golem": {
-     "at": [
-      0.5,
+      -6.0,
       0.0,
       3.8
      ],
-     "facing": 36,
-     "look": "kid"
-    },
-    "mum": {
-     "at": [
-      -3.8,
-      0.0,
-      2.2
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.8,
-      0.0,
-      1.0
-     ],
-     "facing": -10,
-     "look": "kid"
-    },
-    "k1": {
-     "at": [
-      2.8,
-      0.0,
-      2.4
-     ],
-     "facing": 35,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      3.4,
-      0.0,
-      1.6
-     ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      2.4,
-      0.0,
-      1.0
-     ],
-     "facing": 20,
-     "look": "kid"
-    },
-    "pill1": {
-     "at": [
-      -3.0,
-      0.0,
-      0.4
-     ],
-     "facing": 15,
-     "look": "golem"
-    },
-    "pill2": {
-     "at": [
-      3.2,
-      0.0,
-      0.4
-     ],
-     "facing": -15,
+     "facing": -60,
      "look": "golem"
     }
    },
-   "acts": {
-    "golem": [
-     {
-      "kind": "present",
-      "f": 4,
-      "len": 30,
-      "target": [
-       -0.4,
-       0.9,
-       4.3
-      ]
-     }
-    ],
-    "kid": [
-     {
-      "kind": "reach",
-      "f": "@poppy",
-      "target": [
-       -0.1,
-       1.1,
-       4.4
-      ],
-      "len": 26
-     },
-     {
-      "kind": "expr",
-      "f": "@poppy",
-      "expr": "excited"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "held": {
-     "golem": [
-      {
-       "f": 0,
-       "item": "poppy"
-      }
-     ],
-     "kid": [
-      {
-       "f": "@poppy",
-       "item": "poppy"
-      }
-     ]
-    },
-    "glints": [
-     {
-      "actor": "kid",
-      "f": "@poppy",
-      "kind": "joy"
-     }
-    ],
-    "tags": [
-     "exit:kid@0-18",
-     "exit:golem@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:pill1@0-18",
-     "exit:pill2@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "31": {
-   "set": "village-night",
-   "cam": {
-    "shot": "dolly_zoom",
-    "subject": "two:golem,kid",
-    "headroom": 0.19,
-    "azimuth": -12,
-    "azimuthTo": 10,
-    "fov": 50,
-    "fovTo": 62,
-    "blend": 0.22
-   },
-   "figs": {
-    "kid": {
-     "walk": {
-      "via": [
-       [
-        -1.0,
-        0.0,
-        4.5
-       ],
-       [
-        -0.7,
-        0.0,
-        4.6
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06
-     },
-     "facing": 0,
-     "look": "golem"
-    },
-    "golem": {
-     "at": [
-      0.4,
-      0.0,
-      3.6
-     ],
-     "facing": 10,
-     "look": "cam"
-    },
-    "mum": {
-     "at": [
-      -3.4,
-      0.0,
-      2.8
-     ],
-     "facing": -25,
-     "look": "kid"
-    },
-    "elder": {
-     "at": [
-      -2.4,
-      0.0,
-      1.8
-     ],
-     "facing": -15,
-     "look": "golem"
-    },
-    "k1": {
-     "at": [
-      2.6,
-      0.0,
-      2.6
-     ],
-     "facing": 30,
-     "look": "kid"
-    },
-    "k2": {
-     "at": [
-      3.2,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
-     "look": "kid"
-    },
-    "k3": {
-     "at": [
-      2.0,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "golem"
-    },
-    "pill1": {
-     "at": [
-      -3.0,
-      0.0,
-      0.4
-     ],
-     "facing": 15,
-     "look": "golem"
-    },
-    "pill2": {
-     "at": [
-      3.2,
-      0.0,
-      0.4
-     ],
-     "facing": -15,
-     "look": "golem"
+   "props": [
+    {
+     "id": "kpoppy",
+     "item": "poppy",
+     "heldBy": "kid"
     }
-   },
-   "acts": {
-    "golem": [
-     {
-      "kind": "armsCrossed",
-      "f": "@alive",
-      "len": 44
-     },
-     {
-      "kind": "nod",
-      "f": "@alive+10"
-     }
-    ],
-    "kid": [
-     {
-      "kind": "expr",
-      "f": 4,
-      "expr": "happy"
-     }
-    ],
-    "mum": [
-     {
-      "kind": "nod",
-      "f": 16,
-      "n": 2
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "happy"
-     }
-    ]
-   },
-   "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "held": {
-     "kid": [
-      {
-       "f": 0,
-       "item": "poppy"
-      }
-     ]
-    },
-    "tags": [
-     "exit:kid@0-18",
-     "exit:golem@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:pill1@0-18",
-     "exit:pill2@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "golem",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "kid",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   }
-  },
-  "32": {
-   "set": "village-night",
-   "cam": {
-    "shot": "low_angle",
-    "subject": "two:golem,kid",
-    "headroom": 0.19,
-    "azimuth": 12,
-    "azimuthTo": 0,
-    "elevation": 14,
-    "elevationTo": 10,
-    "fov": 56,
-    "blend": 0.22
-   },
-   "figs": {
-    "golem": {
-     "at": [
-      0.4,
-      0.0,
-      3.6
-     ],
-     "facing": 4,
-     "look": "cam"
-    },
-    "kid": {
-     "at": [
-      -0.8,
-      0.0,
-      4.6
-     ],
-     "facing": -8,
-     "look": "cam"
-    },
-    "mum": {
-     "at": [
-      -3.4,
-      0.0,
-      2.8
-     ],
-     "facing": -25,
-     "look": "cam"
-    },
-    "elder": {
-     "at": [
-      -2.4,
-      0.0,
-      1.8
-     ],
-     "facing": -15,
-     "look": "cam"
-    },
-    "k1": {
-     "at": [
-      2.6,
-      0.0,
-      2.6
-     ],
-     "facing": 30,
-     "look": "cam"
-    },
-    "k2": {
-     "at": [
-      3.2,
-      0.0,
-      1.8
-     ],
-     "facing": 25,
-     "look": "cam"
-    },
-    "k3": {
-     "at": [
-      2.0,
-      0.0,
-      1.2
-     ],
-     "facing": 15,
-     "look": "cam"
-    },
-    "pill1": {
-     "at": [
-      -3.0,
-      0.0,
-      0.4
-     ],
-     "facing": 15,
-     "look": "golem"
-    },
-    "pill2": {
-     "at": [
-      3.2,
-      0.0,
-      0.4
-     ],
-     "facing": -15,
-     "look": "golem"
-    }
-   },
+   ],
    "acts": {
     "kid": [
      {
-      "kind": "thumbsUp",
-      "f": "@standing",
-      "len": 28
+      "kind": "sit",
+      "f": -20,
+      "len": 240
+     },
+     {
+      "kind": "ride",
+      "f": -20,
+      "on": "golem",
+      "side": "r",
+      "len": 240
      },
      {
       "kind": "expr",
-      "f": 2,
-      "expr": "excited"
+      "f": 0,
+      "expr": "happy_tears",
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 60,
+      "expr": "happy",
+      "len": 116
      }
     ],
-    "golem": [
+    "vkid1": [
      {
       "kind": "wave",
-      "f": 4,
-      "len": 28
+      "f": 10,
+      "len": 140
      },
      {
       "kind": "expr",
-      "f": 6,
-      "expr": "happy"
+      "f": 0,
+      "expr": "happy",
+      "len": 176
+     }
+    ],
+    "vkid2": [
+     {
+      "kind": "armsUp",
+      "f": 20,
+      "len": 120
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited",
+      "len": 176
+     }
+    ],
+    "vkid3": [
+     {
+      "kind": "wave",
+      "f": 16,
+      "len": 140
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 176
      }
     ]
    },
    "raw": {
-    "armor": {
-     "kid": [
-      {
-       "f": 0,
-       "tier": "iron",
-       "pieces": [
-        "helmet"
-       ]
-      }
-     ]
-    },
-    "held": {
-     "kid": [
-      {
-       "f": 0,
-       "item": "poppy"
-      }
-     ]
+    "sunAim": {
+     "az": 90,
+     "el": 16
     },
     "tags": [
+     "airborne:kid@0-end",
+     "ignore:vkid1",
+     "ignore:vkid2",
+     "ignore:vkid3",
+     "ignore:elder1",
+     "ignore:mom",
      "exit:golem@0-18",
      "exit:kid@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:k1@0-18",
-     "exit:k2@0-18",
-     "exit:k3@0-18",
-     "exit:pill1@0-18",
-     "exit:pill2@0-18"
+     "exit:vkid1@0-18",
+     "exit:vkid2@0-18",
+     "exit:vkid3@0-18",
+     "exit:elder1@0-18",
+     "exit:mom@0-18"
+    ],
+    "bursts": [
+     {
+      "f": 20,
+      "at": [
+       6.0,
+       2.5,
+       5.2
+      ],
+      "colors": [
+       "#ffd94a",
+       "#ff4f5a",
+       "#ffffff"
+      ],
+      "n": 22,
+      "speed": 2.8
+     }
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "golem",
+      "id": "kid",
       "f": [
        8,
        "end"
       ]
      },
      {
-      "id": "kid",
+      "id": "golem",
       "f": [
        8,
        "end"

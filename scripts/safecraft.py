@@ -37,6 +37,30 @@ SAFE_BLOCKS: dict[str, str] = {
     "obsidian": "obsidian",
     "gilded_blackstone": "gilded_blackstone",
     "bricks": "bricks",
+    "wheat": "wheat[age=7]",
+    "farmland": "farmland[moisture=7]",
+    "hay_block": "hay_block",
+    "poppy": "poppy",
+    "dandelion": "dandelion",
+    "short_grass": "short_grass",
+    "fern": "fern",
+    "cauldron": "water_cauldron[level=3]",
+    "barrel": "barrel[facing=up,open=false]",
+    "anvil": "anvil[facing=south]",
+    "iron_block": "iron_block",
+    "furnace": "furnace[facing=south,lit=true]",
+    "flower_pot": "flower_pot",
+    "potted_poppy": "potted_poppy",
+    "water": "water",
+    "mud": "mud",
+    "packed_mud": "packed_mud",
+    "coarse_dirt": "coarse_dirt",
+    "podzol": "podzol[snowy=false]",
+    "dark_oak_log": "dark_oak_log[axis=y]",
+    "spruce_leaves": "spruce_leaves",
+    "oak_trapdoor": "oak_trapdoor[facing=north,half=top,open=false]",
+    "oak_trapdoor_open": "oak_trapdoor[facing=north,half=bottom,open=true]",
+    "spruce_trapdoor": "spruce_trapdoor[facing=north,half=top,open=false]",
     "oak_planks": "oak_planks",
     "spruce_planks": "spruce_planks",
     "birch_planks": "birch_planks",
@@ -84,12 +108,13 @@ CANONICAL_ACTS = {
     "handsBehindBack", "expr", "crouch", "badge",
 }
 
-CANONICAL_EXPRS = {"neutral", "shock", "happy", "sad", "angry", "worried", "excited"}
+CANONICAL_EXPRS = {"neutral", "shock", "happy", "happy_tears", "sad", "angry", "worried", "excited"}
 
 EXPR_ALIASES: dict[str, str] = {
     "neutral": "neutral",
     "shock": "shock", "terror": "shock", "dazed": "shock",
     "happy": "happy", "grin": "happy", "smile": "happy", "smile_closed": "happy", "joy": "happy", "relief": "happy", "relief_open": "happy", "smug": "happy", "slygrin": "happy",
+    "happy_tears": "happy_tears", "cry_happy": "happy_tears", "tears_of_joy": "happy_tears",
     "sad": "sad", "cry": "sad",
     "angry": "angry", "furious": "angry", "determined": "angry", "stern": "angry",
     "worried": "worried", "nervous": "worried", "fear": "worried", "pained": "worried", "confused": "worried", "skeptic": "worried",
@@ -391,6 +416,10 @@ class ShotBuilder:
         self._shot_presets: list[str] = []
         self._prev_set: str | None = None
         self._prev_figs: set[str] = set()
+        self._prev_end_pos: dict[str, list[float]] = {}
+        self._prev_zone: tuple[str, int, int] | None = None
+        self._zone_streak: int = 0
+        self._zone_counts: dict[tuple[str, int, int], int] = {}
 
     @staticmethod
     def floor_crack(x0: int, z0: int, x1: int, z1: int, f: int | str = 12,
@@ -457,8 +486,14 @@ class ShotBuilder:
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
         raw = {k: v for k, v in (raw or {}).items()}
 
-        # Auto-translate optional walk["frames"] = [f0, f1] into autokey.py start/speed
+        # Auto-translate optional walk["frames"] = [f0, f1] into autokey.py start/speed & ensure "at" for "keys"
         for fid, fspec in figs.items():
+            if "at" not in fspec and isinstance(fspec.get("keys"), list) and fspec["keys"]:
+                k0 = fspec["keys"][0]
+                if "at" in k0:
+                    fspec["at"] = k0["at"]
+                if "facing" not in fspec and "facing" in k0:
+                    fspec["facing"] = k0["facing"]
             w = fspec.get("walk")
             if isinstance(w, dict) and "frames" in w:
                 fspec["walk"] = dict(w)
@@ -470,14 +505,20 @@ class ShotBuilder:
                     if dist > 0 and "speed" not in fspec["walk"]:
                         fspec["walk"]["speed"] = round(max(0.04, dist / max(1, int(fr[1]) - int(fr[0]))), 4)
 
-        # Guard 0: validate canonical act kinds & facial expressions
+        # Guard 0: validate canonical act kinds, player-only crouch & facial expressions
         for afid, alist in acts.items():
+            mob_type = str((self.cast.get(afid) or {}).get("mob") or "player")
             for a in alist:
                 k = a.get("kind")
                 if k not in CANONICAL_ACTS:
                     raise ValueError(
                         f"Shot {sid}: unknown act kind '{k}' on '{afid}'. "
                         "Common acts: talk, wave, point, crouch, sit, reach, headDrop, headShake, doubleTake, shrug, nod, expr, badge."
+                    )
+                if k in ("crouch", "crouchRun") and mob_type != "player":
+                    raise ValueError(
+                        f"Shot {sid}: '{k}' is forbidden on non-player '{afid}' (mob='{mob_type}') — only 'player' mobs may crouch! "
+                        "Use 'reach', 'headDrop', 'nod', or 'present' instead."
                     )
                 if k == "expr":
                     raw_expr = str(a.get("expr") or "neutral")
@@ -664,13 +705,38 @@ class ShotBuilder:
             see_ids = [{"id": fid, **({} if is_cut else {"f": [8, "end"]})} for fid in req_ids]
             entry["compose"] = {"see": see_ids, **({} if is_cut else {"open": False})}
 
-        # Warn on sudden cast disappearance inside the same continuous scene
+        # Warn on sudden cast disappearance, on-camera teleporting, or excessive same-spot scene reuse
         cur_set = set_name or self.default_set
         cur_figs = set(figs.keys())
-        if not is_cut and self._prev_set == cur_set and cur_x is not None and self._last_x is not None and abs(cur_x - self._last_x) < 4.5:
+        cur_pt = self._midpoint(figs, orig_subject or subject)
+        cur_zone = (cur_set, round(cur_pt[0] / 10), round(cur_pt[2] / 10))
+        self._zone_counts[cur_zone] = self._zone_counts.get(cur_zone, 0) + 1
+        if cur_zone == self._prev_zone and not is_cut:
+            self._zone_streak += 1
+        else:
+            self._zone_streak = 1
+        if self._zone_streak >= 4:
+            print(f"[safecraft WARN] Shot {sid}: {self._zone_streak} consecutive shots in the same area {cur_zone} — move to a distinct location so you don't reuse 1 scene over & over!")
+        if not is_cut and self._prev_set == cur_set and cur_x is not None and self._last_x is not None and abs(cur_x - self._last_x) < 5.0:
             missing_cast = self._prev_figs - cur_figs
             if missing_cast:
                 print(f"[safecraft WARN] Shot {sid}: {sorted(missing_cast)} disappeared in same spot/scene ({cur_set}) — keep characters persistent!")
+            for fid in self._prev_figs & cur_figs:
+                s0 = figs[fid].get("at") or (figs[fid].get("walk", {}).get("via") or [None])[0]
+                p0 = self._prev_end_pos.get(fid)
+                if isinstance(s0, list) and isinstance(p0, list) and len(s0) >= 3 and len(p0) >= 3:
+                    jump = math.hypot(float(s0[0]) - float(p0[0]), float(s0[2]) - float(p0[2]))
+                    if jump > 1.35:
+                        print(f"[safecraft WARN] Shot {sid}: '{fid}' teleported {jump:.1f}m ON CAMERA without a cut/travel ({p0} -> {s0})!")
+        end_pos: dict[str, list[float]] = {}
+        for fid, fspec in figs.items():
+            via = fspec.get("walk", {}).get("via") or []
+            keys = fspec.get("keys") or []
+            ep = via[-1] if via else (keys[-1].get("at") if keys else None) or fspec.get("at")
+            if isinstance(ep, list) and len(ep) >= 3:
+                end_pos[fid] = [float(ep[0]), float(ep[1]), float(ep[2])]
+        self._prev_end_pos = end_pos
+        self._prev_zone = cur_zone
         self._prev_set = cur_set
         self._prev_figs = cur_figs
         self._shot_presets.append(shot)
@@ -680,6 +746,10 @@ class ShotBuilder:
             self._last_x = cur_x
 
     def write(self, proj_dir: Path) -> Path:
+        if len(self.shots) >= 12 and self._zone_counts:
+            top_cnt = max(self._zone_counts.values())
+            if top_cnt > max(4, int(len(self.shots) * 0.45)):
+                print(f"[safecraft WARN] Heavy scene reuse: {top_cnt}/{len(self.shots)} shots clustered in 1 area — spread beats across distinct sets/zones!")
         # Guard anti-repetition (>=3 consecutive identical presets banned per CAMERA-TECHNIQUES.md)
         for i in range(len(self._shot_presets) - 2):
             if self._shot_presets[i] == self._shot_presets[i + 1] == self._shot_presets[i + 2]:

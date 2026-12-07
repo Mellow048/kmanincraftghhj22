@@ -14,37 +14,33 @@
     "10": "village-day",
     "11": "village-day",
     "12": "village-day",
-    "13": "village-day",
-    "14": "village-day",
-    "15": "village-day",
-    "16": "village-day",
-    "17": "village-day",
-    "18": "village-day",
-    "19": "village-day",
-    "20": "village-day",
-    "21": "village-night",
-    "22": "village-night",
-    "23": "village-night",
-    "24": "village-night",
-    "25": "village-night",
-    "26": "village-night",
-    "27": "village-night",
-    "28": "village-night",
-    "29": "village-night",
-    "30": "village-night",
-    "31": "village-night",
-    "32": "village-night"
+    "13": "village-night",
+    "14": "village-night",
+    "15": "village-night",
+    "16": "village-night",
+    "17": "village-night",
+    "18": "forest-night",
+    "19": "forest-night",
+    "20": "forest-night",
+    "21": "forest-night",
+    "22": "forest-night",
+    "23": "forest-night",
+    "24": "forest-night",
+    "25": "forest-night",
+    "26": "sunrise-street",
+    "27": "sunrise-street",
+    "28": "sunrise-street"
   },
   "spots": {
     "kid": [
-      -0.8,
+      -22.5,
       0.0,
-      3.0
+      5.4
     ],
     "golem": [
-      1.2,
+      -18.0,
       0.0,
-      4.6
+      5.2
     ]
   },
   "cameras": {
