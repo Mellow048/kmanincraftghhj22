@@ -588,7 +588,7 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
       {dir?.speedlines && <SpeedLines {...dir.speedlines} />}
       {fadeBlack > 0.002 && <AbsoluteFill style={{ background: "#000000", opacity: fadeBlack, pointerEvents: "none" }} />}
       {dir && <ChickMarks d={dir} top={chickTop} f={frame} pose={pose0} actorAt={actorAt} facingAt={facingAt} ct={ct} shotStart={shot.startFrame} />}
-      {dir?.hud?.map((h, i) => <Hud key={`hud${i}`} {...h} />)}
+      {Array.isArray(dir?.hud) && dir.hud.map((h, i) => <Hud key={`hud${i}`} {...h} />)}
       {dir?.chatHud && <ChatHud spec={dir.chatHud} f={frame} />}
       {dir && <RaidHud d={dir} f={frame} pose={poseAt(frame)} actorAt={(id, f) => actorAt(id, still !== undefined && f >= still && !keepIds.includes(id) ? still : f)} />}
       {dir && <ChickHud d={dir as { chickHud?: ChickHudSpec }} f={frame} pose={poseAt(frame)} actorAt={actorAt} />}
