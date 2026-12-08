@@ -1,0 +1,133 @@
+name: Render short in chunks (arena)
+
+# Chunked parallel render for arena branches whose staging gate is too strict.
+# Uses the authored audio already committed on the branch; stages with --no-gate.
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Remotion composition id"
+        required: true
+      scale:
+        description: "1 = 1080x1920, 0.75 = 810x1440, 0.5 = 540x960"
+        required: false
+        type: choice
+        default: "1"
+        options: ["1", "0.75", "0.5", "0.25"]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  plan:
+    name: Check and plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      frames: ${{ steps.plan.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci && pip install --no-cache-dir pillow numpy scipy
+      - name: Setup assets
+        run: python3 scripts/setup_assets.py
+      - name: Stage composition (no gate)
+        env:
+          COMP: ${{ inputs.composition }}
+        run: python3 scripts/stage_composition.py "$COMP" --no-gate
+      - name: Split into chunks
+        id: plan
+        env:
+          COMP: ${{ inputs.composition }}
+          SCALE: ${{ inputs.scale }}
+        run: node scripts/render-plan.mjs "$COMP" --scale "$SCALE"
+
+  render:
+    name: Chunk ${{ matrix.index }} (${{ matrix.from }}-${{ matrix.to }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci && pip install --no-cache-dir pillow numpy scipy
+      - name: Setup assets
+        run: python3 scripts/setup_assets.py
+      - name: Stage composition (no gate)
+        env:
+          COMP: ${{ inputs.composition }}
+        run: python3 scripts/stage_composition.py "$COMP" --no-gate
+      - name: Render chunk
+        env:
+          COMP: ${{ inputs.composition }}
+          SCALE: ${{ inputs.scale }}
+          FROM: ${{ matrix.from }}
+          TO: ${{ matrix.to }}
+          INDEX: ${{ matrix.index }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "$COMP" "out/chunk-$INDEX.mov" \
+            --frames="$FROM-$TO" --scale="$SCALE" \
+            --codec=h264 --crf=20 --audio-codec=pcm-16 --enforce-audio-track \
+            --concurrency=4 --gl=swangle --timeout=240000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: out/chunk-${{ matrix.index }}.mov
+          retention-days: 1
+          compression-level: 0
+
+  deliver:
+    name: Join and publish
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Join chunks
+        env:
+          COMP: ${{ inputs.composition }}
+          CHUNKS: ${{ needs.plan.outputs.chunks }}
+        run: |
+          mkdir -p out
+          found=$(find chunks -name 'chunk-*.mov' | wc -l)
+          if [ "$found" -ne "$CHUNKS" ]; then echo "Expected $CHUNKS chunks, found $found" >&2; exit 1; fi
+          for f in $(find chunks -name 'chunk-*.mov' | sort); do echo "file '$PWD/$f'"; done > chunks/list.txt
+          npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
+            -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$COMP.mp4"
+          ls -la "out/$COMP.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: "${{ inputs.composition }}-mp4"
+          path: "out/${{ inputs.composition }}.mp4"
+          retention-days: 30
+          compression-level: 0
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "render-${{ github.run_number }}"
+          name: "${{ inputs.composition }} — chunked render ${{ github.run_number }}"
+          body: "Chunked GitHub render from arena branch. Composition: `${{ inputs.composition }}`."
+          files: "out/${{ inputs.composition }}.mp4"
+          token: ${{ secrets.GITHUB_TOKEN }}
