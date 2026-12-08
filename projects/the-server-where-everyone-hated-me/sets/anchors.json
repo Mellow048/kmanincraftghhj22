@@ -1,0 +1,60 @@
+{
+  "defaultSet": "spawn-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "spawn-day",
+    "02": "spawn-day",
+    "03": "spawn-day",
+    "04": "spawn-day",
+    "05": "spawn-day",
+    "06": "spawn-day",
+    "07": "spawn-day",
+    "08": "spawn-day",
+    "09": "spawn-day",
+    "10": "spawn-day",
+    "11": "spawn-day",
+    "12": "spawn-day",
+    "13": "irl-room",
+    "14": "irl-room",
+    "15": "irl-room",
+    "16": "irl-room",
+    "17": "irl-room",
+    "18": "irl-room",
+    "19": "spawn-rally",
+    "20": "spawn-rally",
+    "21": "spawn-rally",
+    "22": "spawn-rally",
+    "23": "spawn-rally",
+    "24": "spawn-rally",
+    "25": "spawn-rally",
+    "26": "spawn-rally",
+    "27": "spawn-rally"
+  },
+  "spots": {
+    "hero": [
+      -10.5,
+      0.0,
+      -3.4
+    ],
+    "owner": [
+      14.5,
+      0.0,
+      4.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

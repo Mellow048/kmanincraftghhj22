@@ -1,0 +1,3311 @@
+{
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8
+  },
+  "girl": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "rival": {
+   "mob": "player",
+   "skin": "wide/server_bully",
+   "h": 1.8
+  },
+  "friend": {
+   "mob": "player",
+   "skin": "wide/server_friend_c",
+   "h": 1.8
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  },
+  "dad": {
+   "mob": "player",
+   "skin": "wide/mv_hero",
+   "h": 1.8
+  },
+  "eld1": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "librarian"
+  },
+  "eld2": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "farmer"
+  },
+  "npc1": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "butcher"
+  },
+  "npc2": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "cleric"
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "village-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -26.0,
+      0.0,
+      5.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      -18.0,
+      0.0,
+      5.2
+     ],
+     "facing": -90,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     },
+     {
+      "kind": "talk",
+      "f": 6,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.06
+       ],
+       [
+        150,
+        0.06
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58",
+      "scale": [
+       [
+        0,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 9,
+      "minute": 15
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "village-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -14.0,
+      0.0,
+      5.0
+     ],
+     "facing": -35
+    },
+    "friend": {
+     "at": [
+      -10.0,
+      0.0,
+      6.0
+     ],
+     "facing": 25
+    },
+    "girl": {
+     "at": [
+      -16.5,
+      0.0,
+      4.5
+     ],
+     "facing": -40
+    }
+   },
+   "acts": {
+    "friend": [
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": 18
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.06
+       ],
+       [
+        119,
+        0.06
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "friend",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "scale": [
+       [
+        0,
+        1.2
+       ],
+       [
+        40,
+        1.35
+       ],
+       [
+        80,
+        1.2
+       ]
+      ]
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.85
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.1
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 9,
+      "minute": 15
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:friend@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "03": {
+   "set": "village-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 22,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -8.0,
+      0.0,
+      5.5
+     ],
+     "facing": -15
+    },
+    "eld1": {
+     "at": [
+      -12.0,
+      0.0,
+      2.8
+     ],
+     "facing": -90,
+     "look": "hero"
+    },
+    "npc1": {
+     "at": [
+      -4.0,
+      0.0,
+      2.5
+     ],
+     "facing": 90
+    }
+   },
+   "acts": {
+    "eld1": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "lookCam",
+      "f": 30
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.06
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "eld1",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ff6b35"
+     },
+     {
+      "actor": "npc1",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 9,
+      "minute": 18
+     }
+    ],
+    "tags": [
+     "exit:eld1@0-end",
+     "exit:npc1@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "04": {
+   "set": "village-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "hero",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -8.0,
+        0.0,
+        5.5
+       ],
+       [
+        -2.0,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 2,
+      "speed": 0.1
+     },
+     "facing": 12
+    },
+    "girl": {
+     "at": [
+      -6.0,
+      0.0,
+      5.8
+     ],
+     "facing": -35,
+     "look": "hero"
+    },
+    "eld1": {
+     "at": [
+      -12.0,
+      0.0,
+      3.0
+     ],
+     "facing": -30
+    },
+    "npc1": {
+     "at": [
+      -4.0,
+      0.0,
+      3.0
+     ],
+     "facing": 30
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 18
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "sad"
+     },
+     {
+      "kind": "lookHands",
+      "f": 55
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.04
+       ],
+       [
+        114,
+        0.04
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 9,
+      "minute": 20
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:eld1@0-end",
+     "exit:npc1@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "village-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -2.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": 18,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        4.2
+       ],
+       [
+        4.0,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 2,
+      "speed": 0.1
+     },
+     "facing": -90
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        -6.0,
+        0.0,
+        5.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 4,
+      "speed": 0.1
+     },
+     "facing": -90
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": 30,
+      "target": [
+       13.5,
+       6.2,
+       -5.92
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 9,
+      "minute": 30
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "06": {
+   "set": "village-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": -6,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      13.0,
+      0.0,
+      3.2
+     ],
+     "facing": 5
+    },
+    "girl": {
+     "at": [
+      10.5,
+      0.0,
+      6.0
+     ],
+     "facing": 20,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "shock"
+     },
+     {
+      "kind": "headDrop",
+      "f": 35
+     }
+    ]
+   },
+   "raw": {
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 9,
+      "minute": 35
+     }
+    ],
+    "blockfx": [
+     {
+      "from": [
+       12,
+       -1,
+       0
+      ],
+      "to": [
+       14,
+       -1,
+       2
+      ],
+      "taps": [
+       12
+      ],
+      "glassy": 16,
+      "stagger": 2
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       12,
+       -1,
+       0
+      ],
+      "to": [
+       14,
+       -1,
+       2
+      ],
+      "color": "#6a0dad",
+      "f": 12,
+      "width": 0.05
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "07": {
+   "set": "village-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "rival",
+    "headroom": 0.19,
+    "elevation": 22,
+    "blend": 0.22
+   },
+   "figs": {
+    "rival": {
+     "at": [
+      32.0,
+      0.0,
+      5.2
+     ],
+     "facing": 35,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      28.0,
+      0.0,
+      5.0
+     ],
+     "facing": -55,
+     "look": "rival"
+    },
+    "friend": {
+     "at": [
+      34.5,
+      0.0,
+      4.0
+     ],
+     "facing": 10
+    }
+   },
+   "acts": {
+    "rival": [
+     {
+      "kind": "point",
+      "f": 12,
+      "target": [
+       28.0,
+       0.8,
+       5.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "angry"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 40
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.04
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 9,
+      "minute": 42
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend@0-end",
+     "exit:rival@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rival",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "08": {
+   "set": "village-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      28.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      27.0,
+      0.0,
+      4.8
+     ],
+     "facing": -90
+    },
+    "girl": {
+     "at": [
+      29.0,
+      0.0,
+      4.8
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "rival": {
+     "at": [
+      32.0,
+      0.0,
+      5.2
+     ],
+     "facing": 40
+    },
+    "friend": {
+     "at": [
+      34.5,
+      0.0,
+      4.0
+     ],
+     "facing": 20
+    }
+   },
+   "acts": {
+    "girl": [
+     {
+      "kind": "kneel",
+      "f": 0,
+      "len": 90
+     },
+     {
+      "kind": "present",
+      "f": 22,
+      "target": [
+       27.0,
+       0.8,
+       4.8
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "worried"
+     },
+     {
+      "kind": "reach",
+      "f": 55,
+      "target": [
+       29.0,
+       0.6,
+       4.8
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.04
+       ],
+       [
+        147,
+        0.04
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.9
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.1
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 10,
+      "minute": 5
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18",
+     "exit:rival@0-18",
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "09": {
+   "set": "village-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        27.0,
+        0.0,
+        4.8
+       ],
+       [
+        28.5,
+        0.0,
+        -1.5
+       ]
+      ],
+      "start": 2,
+      "speed": 0.12
+     },
+     "facing": -10
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        29.0,
+        0.0,
+        4.8
+       ],
+       [
+        30.0,
+        0.0,
+        1.5
+       ]
+      ],
+      "start": 4,
+      "speed": 0.1
+     },
+     "facing": 25,
+     "look": "hero"
+    },
+    "rival": {
+     "at": [
+      34.0,
+      0.0,
+      4.5
+     ],
+     "facing": 20
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "hold",
+      "f": 18,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.06
+       ],
+       [
+        104,
+        0.06
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 10,
+      "minute": 20
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:rival@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "10": {
+   "set": "village-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -18,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      28.5,
+      0.0,
+      -1.5
+     ],
+     "facing": 20,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      30.0,
+      0.0,
+      1.5
+     ],
+     "facing": -15,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "potion",
+      "f": 12
+     },
+     {
+      "kind": "drink",
+      "f": 38
+     },
+     {
+      "kind": "headShake",
+      "f": 72
+     }
+    ],
+    "girl": [
+     {
+      "kind": "handsBehindBack",
+      "f": 20
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.04
+       ],
+       [
+        110,
+        0.04
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "11": {
+   "set": "village-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      28.5,
+      0.0,
+      -1.5
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      30.0,
+      0.0,
+      1.5
+     ],
+     "facing": -10,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "kind": "sigh",
+      "f": 34
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 18,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.02
+       ],
+       [
+        123,
+        0.02
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 10,
+      "minute": 45
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "12": {
+   "set": "village-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "girl",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        30.0,
+        0.0,
+        1.5
+       ],
+       [
+        11.0,
+        0.0,
+        4.5
+       ]
+      ],
+      "start": 2,
+      "speed": 0.12
+     },
+     "facing": -35
+    },
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        28.5,
+        0.0,
+        -1.5
+       ],
+       [
+        14.5,
+        0.0,
+        6.0
+       ]
+      ],
+      "start": 2,
+      "speed": 0.12
+     },
+     "facing": 55,
+     "look": "girl"
+    }
+   },
+   "acts": {
+    "girl": [
+     {
+      "kind": "lookUp",
+      "f": 22
+     },
+     {
+      "kind": "expr",
+      "f": 28,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": [
+       [
+        0,
+        10
+       ],
+       [
+        45,
+        11
+       ]
+      ],
+      "minute": [
+       [
+        0,
+        45
+       ],
+       [
+        45,
+        50
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "13": {
+   "set": "village-storm",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      13.0,
+      0.0,
+      5.0
+     ],
+     "facing": -20
+    },
+    "girl": {
+     "at": [
+      10.0,
+      0.0,
+      5.5
+     ],
+     "facing": -40,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "lookUp",
+      "f": 12
+     },
+     {
+      "kind": "expr",
+      "f": 18,
+      "expr": "worried"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "hold",
+      "f": 4,
+      "len": 60
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.03
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.85
+       ]
+      ],
+      "color": "#ff79b0"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 11,
+      "minute": 45
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "14": {
+   "set": "village-storm",
+   "cam": {
+    "shot": "dutch",
+    "subject": "girl",
+    "headroom": 0.19,
+    "roll": -8,
+    "blend": 0.22
+   },
+   "figs": {
+    "girl": {
+     "at": [
+      10.0,
+      0.0,
+      5.5
+     ],
+     "facing": 5,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      13.5,
+      0.0,
+      5.0
+     ],
+     "facing": 35,
+     "look": "girl"
+    }
+   },
+   "acts": {
+    "girl": [
+     {
+      "kind": "hurt",
+      "f": 10
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "shock"
+     },
+     {
+      "kind": "headShake",
+      "f": 50
+     }
+    ]
+   },
+   "shake": [
+    [
+     18,
+     0.18
+    ],
+    [
+     40,
+     0.0
+    ]
+   ],
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.85
+       ],
+       [
+        30,
+        0.45
+       ],
+       [
+        112,
+        0.45
+       ]
+      ],
+      "color": "#ff79b0"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 11,
+      "minute": 47
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "15": {
+   "set": "village-storm",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "girl",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "girl": {
+     "at": [
+      10.0,
+      0.0,
+      5.5
+     ],
+     "facing": -10
+    },
+    "hero": {
+     "at": [
+      13.0,
+      0.0,
+      4.0
+     ],
+     "facing": 20,
+     "look": "girl"
+    }
+   },
+   "acts": {
+    "girl": [
+     {
+      "kind": "patChest",
+      "f": 12
+     },
+     {
+      "kind": "hurt",
+      "f": 38
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.45
+       ],
+       [
+        60,
+        0.18
+       ],
+       [
+        120,
+        0.18
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.1
+       ],
+       [
+        60,
+        0.6
+       ],
+       [
+        120,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 11,
+      "minute": 50
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "16": {
+   "set": "village-storm",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "rival",
+    "headroom": 0.19,
+    "elevation": 28,
+    "blend": 0.22
+   },
+   "figs": {
+    "rival": {
+     "at": [
+      -10.0,
+      0.0,
+      4.5
+     ],
+     "facing": 35
+    },
+    "hero": {
+     "at": [
+      13.0,
+      0.0,
+      5.0
+     ],
+     "facing": 90
+    },
+    "girl": {
+     "at": [
+      10.0,
+      0.0,
+      5.5
+     ],
+     "facing": -10
+    }
+   },
+   "acts": {
+    "rival": [
+     {
+      "kind": "headDrop",
+      "f": 8
+     },
+     {
+      "kind": "pose",
+      "f": 18
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "doors": [
+     {
+      "at": [
+       -12,
+       0,
+       -4
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        18,
+        1
+       ]
+      ]
+     },
+     {
+      "at": [
+       -2,
+       0,
+       -4
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        22,
+        1
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -5.92
+      ],
+      "facing": "south",
+      "hour": 11,
+      "minute": 52
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:girl@0-end",
+     "exit:rival@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rival",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "17": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      8.5,
+      0.0,
+      3.8
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28
+   },
+   "figs": {
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        8.5,
+        0.0,
+        3.8
+       ],
+       [
+        13.0,
+        0.0,
+        3.8
+       ]
+      ],
+      "start": 4,
+      "speed": 0.06
+     },
+     "facing": -90,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      17.5,
+      0.0,
+      3.8
+     ],
+     "facing": 90,
+     "look": "girl"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "girl": [
+     {
+      "kind": "hurt",
+      "f": 20
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.18
+       ],
+       [
+        114,
+        0.18
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -4.92
+      ],
+      "facing": "south",
+      "hour": 11,
+      "minute": 53
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl"
+     }
+    ]
+   }
+  },
+  "18": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "girl",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "blend": 0.22
+   },
+   "figs": {
+    "girl": {
+     "at": [
+      13.0,
+      0.0,
+      3.8
+     ],
+     "facing": -20,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      17.5,
+      0.0,
+      3.8
+     ],
+     "facing": 75,
+     "look": "girl"
+    }
+   },
+   "acts": {
+    "girl": [
+     {
+      "kind": "headDrop",
+      "f": 16
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.15
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        0.5
+       ]
+      ]
+     }
+    ],
+    "blockfx": [
+     {
+      "from": [
+       8,
+       -1,
+       -2
+      ],
+      "to": [
+       18,
+       -1,
+       0
+      ],
+      "taps": [
+       14
+      ],
+      "glassy": 18,
+      "stagger": 2
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       8,
+       -1,
+       -2
+      ],
+      "to": [
+       18,
+       -1,
+       0
+      ],
+      "color": "#6a0dad",
+      "f": 14,
+      "width": 0.04
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "19": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": -4,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      17.5,
+      0.0,
+      3.8
+     ],
+     "facing": -25,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      13.0,
+      0.0,
+      3.8
+     ],
+     "facing": 45,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     },
+     {
+      "kind": "headDrop",
+      "f": 42
+     },
+     {
+      "kind": "nod",
+      "f": 78,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.03
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.14
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        0.5
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -4.92
+      ],
+      "facing": "south",
+      "hour": 11,
+      "minute": 55
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "20": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        17.5,
+        0.0,
+        3.8
+       ],
+       [
+        14.0,
+        0.0,
+        3.8
+       ]
+      ],
+      "start": 2,
+      "speed": 0.12
+     },
+     "facing": 25
+    },
+    "girl": {
+     "at": [
+      12.0,
+      0.0,
+      3.8
+     ],
+     "facing": -15,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "reach",
+      "f": 18,
+      "target": [
+       12.0,
+       0.8,
+       3.8
+      ]
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 40,
+      "len": 50
+     }
+    ],
+    "girl": [
+     {
+      "kind": "kneel",
+      "f": 30,
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.03
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.14
+       ],
+       [
+        40,
+        0.22
+       ],
+       [
+        111,
+        0.22
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        0.5
+       ],
+       [
+        40,
+        0.7
+       ]
+      ]
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -4.92
+      ],
+      "facing": "south",
+      "hour": 11,
+      "minute": 58
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "21": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "hero",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      14.0,
+      0.0,
+      3.8
+     ],
+     "facing": -10,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      12.0,
+      0.0,
+      3.8
+     ],
+     "facing": -15
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "hurt",
+      "f": 22
+     },
+     {
+      "kind": "expr",
+      "f": 28,
+      "expr": "sad"
+     },
+     {
+      "kind": "sigh",
+      "f": 60
+     }
+    ]
+   },
+   "shake": [
+    [
+     50,
+     0.12
+    ],
+    [
+     80,
+     0.0
+    ]
+   ],
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.03
+       ],
+       [
+        160,
+        0.03
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.22
+       ]
+      ],
+      "color": "#ff79b0"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -4.92
+      ],
+      "facing": "south",
+      "hour": [
+       [
+        0,
+        11
+       ],
+       [
+        80,
+        12
+       ]
+      ],
+      "minute": [
+       [
+        0,
+        58
+       ],
+       [
+        80,
+        0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "22": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      13.5,
+      0.0,
+      2.8
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      11.5,
+      0.0,
+      3.2
+     ],
+     "facing": -10,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "lookHands",
+      "f": 12
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.03
+       ],
+       [
+        52,
+        0.03
+       ]
+      ],
+      "color": "#ff79b0",
+      "deadColor": "#4a4e58"
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        0.24
+       ]
+      ],
+      "color": "#ff79b0"
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -4.92
+      ],
+      "facing": "south",
+      "hour": 12,
+      "minute": 0
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "23": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "dolly_zoom",
+    "subject": "two:hero,girl",
+    "headroom": 0.19,
+    "fov": 52,
+    "fovTo": 38,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      13.5,
+      0.0,
+      2.8
+     ],
+     "facing": 12
+    },
+    "girl": {
+     "at": [
+      11.5,
+      0.0,
+      3.2
+     ],
+     "facing": -12,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "lookHands",
+      "f": 8
+     },
+     {
+      "kind": "expr",
+      "f": 18,
+      "expr": "shock"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        0.04
+       ],
+       [
+        55,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "deadColor": "#4a4e58",
+      "scale": [
+       [
+        0,
+        1.0
+       ],
+       [
+        55,
+        1.45
+       ]
+      ]
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.1
+       ]
+      ]
+     }
+    ],
+    "tethers": [
+     {
+      "fromActor": "girl",
+      "toActor": "hero",
+      "glow": [
+       [
+        0,
+        0.0
+       ],
+       [
+        40,
+        1.0
+       ],
+       [
+        119,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "links": 7
+     }
+    ],
+    "wallClocks": [
+     {
+      "at": [
+       13.5,
+       6.2,
+       -4.92
+      ],
+      "facing": "south",
+      "hour": 12,
+      "minute": 1
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "24": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "wide",
+    "subject": "hero",
+    "headroom": 0.28,
+    "azimuth": 14,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      13.5,
+      0.0,
+      2.8
+     ],
+     "facing": -5,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      11.5,
+      0.0,
+      3.2
+     ],
+     "facing": -20,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "armsUp",
+      "f": 10
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "excited"
+     },
+     {
+      "kind": "glowing",
+      "f": 8
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "scale": [
+       [
+        0,
+        1.5
+       ],
+       [
+        40,
+        1.75
+       ],
+       [
+        121,
+        1.5
+       ]
+      ]
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.25
+       ]
+      ]
+     }
+    ],
+    "tethers": [
+     {
+      "fromActor": "girl",
+      "toActor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "links": 7
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "25": {
+   "set": "bridge-midnight",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      13.2,
+      0.0,
+      2.8
+     ],
+     "facing": 18,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      11.8,
+      0.0,
+      3.2
+     ],
+     "facing": -18,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "reach",
+      "f": 18,
+      "target": [
+       11.8,
+       0.8,
+       3.2
+      ]
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "reach",
+      "f": 22,
+      "target": [
+       13.2,
+       0.8,
+       2.8
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "scale": [
+       [
+        0,
+        1.4
+       ]
+      ]
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.15
+       ]
+      ]
+     }
+    ],
+    "tethers": [
+     {
+      "fromActor": "girl",
+      "toActor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "links": 7
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "26": {
+   "set": "sunrise-street",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,girl",
+    "headroom": 0.28
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -6.0,
+      0.0,
+      4.0
+     ],
+     "facing": -20,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      6.0,
+      0.0,
+      4.0
+     ],
+     "facing": 20,
+     "look": "hero"
+    },
+    "eld1": {
+     "at": [
+      -14.0,
+      0.0,
+      -1.5
+     ],
+     "facing": -85,
+     "look": "hero"
+    },
+    "eld2": {
+     "at": [
+      8.0,
+      0.0,
+      -1.5
+     ],
+     "facing": 85
+    }
+   },
+   "cut": true,
+   "acts": {
+    "eld1": [
+     {
+      "kind": "doubleTake",
+      "f": 12
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": 40
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "scale": [
+       [
+        0,
+        1.35
+       ]
+      ]
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.15
+       ]
+      ]
+     }
+    ],
+    "tethers": [
+     {
+      "fromActor": "girl",
+      "toActor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "links": 7
+     }
+    ],
+    "doors": [
+     {
+      "at": [
+       -14,
+       0,
+       -2
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        8,
+        1
+       ]
+      ]
+     },
+     {
+      "at": [
+       -3,
+       0,
+       -3
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        14,
+        1
+       ]
+      ]
+     },
+     {
+      "at": [
+       8,
+       0,
+       -2
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        20,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "girl"
+     }
+    ]
+   }
+  },
+  "27": {
+   "set": "sunrise-street",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -6.0,
+      0.0,
+      4.0
+     ],
+     "facing": -12,
+     "look": "cam"
+    },
+    "girl": {
+     "at": [
+      6.0,
+      0.0,
+      4.0
+     ],
+     "facing": 25,
+     "look": "hero"
+    },
+    "eld1": {
+     "at": [
+      -14.0,
+      0.0,
+      -1.5
+     ],
+     "facing": -85
+    },
+    "eld2": {
+     "at": [
+      8.0,
+      0.0,
+      -1.5
+     ],
+     "facing": 85
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     },
+     {
+      "kind": "talk",
+      "f": 12,
+      "len": 36
+     },
+     {
+      "kind": "nod",
+      "f": 80,
+      "n": 1
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": 82,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "scale": [
+       [
+        0,
+        1.3
+       ]
+      ]
+     },
+     {
+      "actor": "girl",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ff79b0",
+      "scale": [
+       [
+        0,
+        1.1
+       ]
+      ]
+     }
+    ],
+    "tethers": [
+     {
+      "fromActor": "girl",
+      "toActor": "hero",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "color": "#ffd84d",
+      "links": 7
+     }
+    ],
+    "tags": [
+     "exit:girl@0-end",
+     "exit:eld1@0-end",
+     "exit:eld2@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-server-where-everyone-hated-me",
+  "mix": "projects/the-server-where-everyone-hated-me/audio/mix.mp3",
+  "seconds": 95.7333,
+  "built_from": {
+    "timing.json": "8a917b4e9a35aba5302b9e9e2b05b78705928af5",
+    "sound.json": "998c04bac5f35da936eb512789b34bc96f2e4982",
+    "narration.mp3": "48cae7149603322ab56f4db3049182dac7202646"
+  },
+  "mix_sha1": "9914f4cf43c5729f112bbc8f68c2c3b03edc00b8",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "04",
+      "mood": "hope",
+      "at": 11.33,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "08",
+      "mood": "sad",
+      "at": 25.83,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "13",
+      "mood": "sad",
+      "at": 44.7,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "17",
+      "mood": "none",
+      "at": 60.6
+    },
+    {
+      "from": "19",
+      "mood": "hope",
+      "at": 67.67,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "23",
+      "mood": "wonder",
+      "at": 80.27,
+      "track": "assets/music/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "assets/music/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 3,
+  "measured": {
+    "musicUnderVoiceDb": 14.7,
+    "secondsWithoutMusic": 8.3,
+    "bedsUnderVoiceDb": 26.9,
+    "sfx": 53,
+    "sfxPerMinute": 33.2,
+    "sfxKinds": 22,
+    "longestGapSeconds": 4.6,
+    "longestGapAt": 2.1,
+    "sfxBuried": 2,
+    "voiceOverRestMedianDb": 13.6,
+    "voiceOverRestWorstDb": 7.7,
+    "voiceOverRestWorst": [
+      {
+        "db": 7.7,
+        "t": 48.5,
+        "cue": "13",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 8.1,
+        "t": 31.0,
+        "cue": "09",
+        "sounding": [
+          "crack"
+        ]
+      },
+      {
+        "db": 8.4,
+        "t": 86.9,
+        "cue": "24",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 8.4,
+        "t": 81.6,
+        "cue": "23",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 8.8,
+        "t": 70.6,
+        "cue": "20",
+        "sounding": [
+          "ding",
+          "pop"
+        ]
+      },
+      {
+        "db": 9.0,
+        "t": 55.7,
+        "cue": "15",
+        "sounding": [
+          "drop"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -5.4,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}

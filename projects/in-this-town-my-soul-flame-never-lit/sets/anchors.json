@@ -1,0 +1,60 @@
+{
+  "defaultSet": "village-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "village-day",
+    "02": "village-day",
+    "03": "village-day",
+    "04": "village-day",
+    "05": "village-day",
+    "06": "village-day",
+    "07": "village-day",
+    "08": "village-day",
+    "09": "village-day",
+    "10": "village-day",
+    "11": "village-day",
+    "12": "village-day",
+    "13": "village-storm",
+    "14": "village-storm",
+    "15": "village-storm",
+    "16": "village-storm",
+    "17": "bridge-midnight",
+    "18": "bridge-midnight",
+    "19": "bridge-midnight",
+    "20": "bridge-midnight",
+    "21": "bridge-midnight",
+    "22": "bridge-midnight",
+    "23": "bridge-midnight",
+    "24": "bridge-midnight",
+    "25": "bridge-midnight",
+    "26": "sunrise-street",
+    "27": "sunrise-street"
+  },
+  "spots": {
+    "hero": [
+      -24.0,
+      0.0,
+      4.0
+    ],
+    "maya": [
+      10.0,
+      0.0,
+      3.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
