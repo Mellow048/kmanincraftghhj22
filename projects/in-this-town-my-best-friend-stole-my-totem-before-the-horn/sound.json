@@ -1,0 +1,162 @@
+{
+  "film": "in-this-town-my-best-friend-stole-my-totem-before-the-horn",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "duck": 1.2,
+    "sections": [
+      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
+      { "from": "04", "mood": "curious", "gain": -1.0 },
+      { "from": "07", "mood": "curious", "gain": -1.5 },
+      { "from": "09", "mood": "tense", "gain": 0.0 },
+      { "from": "13", "mood": "tense", "gain": 0.5 },
+      { "from": "18", "mood": "curious", "gain": -1.5 },
+      { "from": "20", "mood": "tense", "gain": 0.5 },
+      { "from": "22", "mood": "hope", "gain": 0.5 },
+      { "from": "23", "mood": "tense", "gain": 1.0 },
+      { "from": "24", "mood": "none", "at": 0.55 },
+      { "from": "25", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 0.5 },
+      { "from": "33", "mood": "hope", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 1.5 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "07", "bed": "village", "gain": -27 },
+    { "from": "08", "to": "12", "bed": "crowd", "gain": -26 },
+    { "from": "13", "to": "19", "bed": "wind", "gain": -25 },
+    { "from": "20", "to": "25", "bed": "room", "gain": -26 },
+    { "from": "26", "to": "26", "bed": "wind", "gain": -25 },
+    { "from": "27", "to": "31", "bed": "room", "gain": -28 },
+    { "from": "32", "to": "36", "bed": "village", "gain": -27 }
+  ],
+  "sfx": [
+    { "cue": "01", "sfx": "bell", "at": 0.05, "trim": -8 },
+    { "cue": "01", "sfx": "rustle", "word": "friend", "trim": -6 },
+    { "cue": "01", "sfx": "sting", "word": "stole", "trim": -9 },
+
+    { "cue": "02", "sfx": "creak", "word": "parents", "trim": -6 },
+    { "cue": "02", "sfx": "thud", "word": "saved", "at": -0.15, "trim": -6 },
+    { "cue": "02", "sfx": "sparkle", "word": "saved", "trim": -3 },
+    { "cue": "02", "sfx": "power_up", "word": "saved", "trim": -7 },
+
+    { "cue": "03", "sfx": "step_grass", "word": "Raiders", "repeat": 2, "every": 0.28, "trim": -6 },
+    { "cue": "03", "sfx": "rustle", "word": "twelve", "at": -0.1, "trim": -5 },
+
+    { "cue": "04", "sfx": "rustle", "word": "none", "at": -0.1, "trim": -9 },
+
+    { "cue": "05", "sfx": "creak", "word": "open", "trim": -6 },
+    { "cue": "05", "sfx": "bell", "word": "rang", "at": -0.15, "trim": -4 },
+    { "cue": "05", "sfx": "step_stone", "word": "while", "repeat": 2, "every": 0.30, "trim": -8 },
+
+    { "cue": "06", "sfx": "creak", "word": "stopped", "at": 0.10, "trim": -5 },
+    { "cue": "06", "sfx": "clank", "word": "drop", "at": -0.10, "trim": -5 },
+
+    { "cue": "07", "sfx": "scrape", "word": "oiled", "repeat": 2, "every": 0.30, "trim": -6 },
+    { "cue": "07", "sfx": "rustle", "word": "burned", "at": -0.10, "trim": -8 },
+
+    { "cue": "08", "sfx": "step_grass", "at": 0.10, "repeat": 3, "every": 0.28, "trim": -5 },
+    { "cue": "08", "sfx": "paper", "word": "brother", "trim": -7 },
+
+    { "cue": "09", "sfx": "boom", "word": "burst", "at": -0.08, "trim": -3 },
+    { "cue": "09", "sfx": "break", "word": "trees", "at": -0.12, "trim": -4 },
+    { "cue": "09", "sfx": "debris", "word": "market", "trim": -6 },
+    { "cue": "09", "sfx": "riser", "word": "with", "trim": -8 },
+    { "cue": "09", "sfx": "clank", "word": "pillagers", "trim": -8 },
+    { "cue": "09", "sfx": "buzz", "word": "evoker", "pitch": 0.75, "trim": -10 },
+
+    { "cue": "10", "sfx": "crack", "word": "flipped", "trim": -3 },
+    { "cue": "10", "sfx": "thud", "word": "onto", "at": -0.05, "trim": -2 },
+    { "cue": "10", "sfx": "debris", "word": "baker", "trim": -6 },
+
+    { "cue": "11", "sfx": "scrape", "word": "lifted", "trim": -5 },
+    { "cue": "11", "sfx": "creak", "word": "off", "trim": -8 },
+    { "cue": "11", "sfx": "rustle", "word": "coat", "at": -0.15, "trim": -6 },
+
+    { "cue": "12", "sfx": "snip", "word": "ripped", "trim": -3 },
+    { "cue": "12", "sfx": "swish", "word": "string", "trim": -6 },
+    { "cue": "12", "sfx": "step_stone", "word": "ran", "repeat": 3, "every": 0.20, "trim": -4 },
+
+    { "cue": "13", "sfx": "hit", "word": "slammed", "trim": -3 },
+    { "cue": "13", "sfx": "bell", "word": "blew", "at": -0.05, "pitch": 0.55, "trim": -8 },
+    { "cue": "13", "sfx": "whoosh_low", "word": "blew", "at": -0.08, "trim": -4 },
+    { "cue": "13", "sfx": "buzz", "word": "blew", "at": -0.05, "pitch": 0.65, "trim": -10 },
+    { "cue": "13", "sfx": "bell", "word": "blew", "at": 0.55, "trim": -9 },
+
+    { "cue": "14", "sfx": "thud", "word": "hiding", "repeat": 2, "every": 0.26, "trim": -10 },
+    { "cue": "14", "sfx": "bell", "word": "totem", "trim": -10 },
+
+    { "cue": "15", "sfx": "zip", "word": "Arrows", "repeat": 3, "every": 0.22, "trim": -6 },
+    { "cue": "15", "sfx": "hit", "word": "stalls", "trim": -6 },
+    { "cue": "15", "sfx": "step_stone", "word": "hid", "repeat": 2, "every": 0.24, "trim": -6 },
+    { "cue": "15", "sfx": "scrape", "word": "bridge", "trim": -8 },
+
+    { "cue": "16", "sfx": "zip", "word": "fell", "at": -0.22, "trim": -6 },
+    { "cue": "16", "sfx": "thud", "word": "fell", "trim": -3 },
+    { "cue": "16", "sfx": "creak", "word": "stopped", "trim": -6 },
+
+    { "cue": "17", "sfx": "creak", "word": "dropping", "trim": -3 },
+    { "cue": "17", "sfx": "step_stone", "word": "families", "repeat": 3, "every": 0.22, "trim": -6 },
+    { "cue": "17", "sfx": "clank", "word": "outside", "at": 0.15, "trim": -5 },
+
+    { "cue": "18", "sfx": "step_wood", "word": "climbing", "repeat": 3, "every": 0.24, "trim": -5 },
+    { "cue": "18", "sfx": "scrape", "word": "bell", "trim": -8 },
+
+    { "cue": "19", "sfx": "step_stone", "word": "ran", "repeat": 3, "every": 0.20, "trim": -4 },
+
+    { "cue": "20", "sfx": "scrape", "word": "pulling", "repeat": 2, "every": 0.35, "trim": -5 },
+    { "cue": "20", "sfx": "creak", "word": "stuck", "trim": -6 },
+    { "cue": "20", "sfx": "rustle", "word": "burned", "trim": -9 },
+
+    { "cue": "21", "sfx": "whoosh", "word": "through", "trim": -6 },
+    { "cue": "21", "sfx": "sparkle", "word": "wall", "trim": -9 },
+    { "cue": "21", "sfx": "boom", "word": "rammed", "at": -0.05, "trim": -3 },
+    { "cue": "21", "sfx": "crack", "word": "tower", "trim": -5 },
+
+    { "cue": "22", "sfx": "scrape", "word": "pulled", "trim": -5 },
+    { "cue": "22", "sfx": "creak", "word": "turned", "trim": -3 },
+    { "cue": "22", "sfx": "bell", "word": "boomed", "at": -0.12, "trim": 0 },
+    { "cue": "22", "sfx": "whoosh_low", "word": "boomed", "at": -0.10, "trim": -4 },
+
+    { "cue": "23", "sfx": "swish", "word": "swung", "trim": -3 },
+    { "cue": "23", "sfx": "clank", "word": "sword", "trim": -6 },
+    { "cue": "23", "sfx": "hit", "word": "knocked", "trim": -3 },
+
+    { "cue": "24", "sfx": "power_up", "word": "flashed", "trim": -3 },
+    { "cue": "24", "sfx": "sparkle", "word": "green", "trim": -2 },
+    { "cue": "24", "sfx": "thud", "word": "hay", "trim": -3 },
+    { "cue": "24", "sfx": "rustle", "word": "hay", "at": 0.08, "trim": -5 },
+
+    { "cue": "25", "sfx": "sparkle", "word": "sparks", "trim": -12 },
+    { "cue": "25", "sfx": "rustle", "word": "sleeve", "trim": -10 },
+
+    { "cue": "26", "sfx": "zip", "word": "shot", "repeat": 2, "every": 0.18, "trim": -6 },
+    { "cue": "26", "sfx": "stomp", "word": "golems", "repeat": 2, "every": 0.35, "trim": -4 },
+    { "cue": "26", "sfx": "thud", "word": "back", "trim": -4 },
+
+    { "cue": "27", "sfx": "step_wood", "word": "ran", "repeat": 3, "every": 0.22, "trim": -6 },
+    { "cue": "27", "sfx": "rustle", "word": "opened", "at": -0.05, "trim": -6 },
+
+    { "cue": "28", "sfx": "rustle", "word": "green", "trim": -11 },
+
+    { "cue": "29", "sfx": "heartbeat", "word": "mine", "trim": -10 },
+
+    { "cue": "30", "sfx": "rustle", "word": "hands", "trim": -10 },
+    { "cue": "30", "sfx": "scrape", "word": "rag", "trim": -10 },
+    { "cue": "30", "sfx": "step_wood", "word": "Climbing", "trim": -10 },
+
+    { "cue": "32", "sfx": "step_wood", "word": "porch", "repeat": 2, "every": 0.28, "trim": -7 },
+    { "cue": "32", "sfx": "rustle", "word": "back", "at": -0.10, "trim": -6 },
+
+    { "cue": "33", "sfx": "rustle", "word": "tying", "trim": -6 },
+
+    { "cue": "34", "sfx": "bell", "word": "rang", "at": -0.10, "trim": -6 },
+    { "cue": "34", "sfx": "swish", "word": "flinched", "trim": -10 },
+    { "cue": "34", "sfx": "rustle", "word": "held", "trim": -7 },
+    { "cue": "34", "sfx": "bell", "word": "her", "trim": -8 },
+
+    { "cue": "35", "sfx": "bell", "word": "gate", "trim": -9 },
+    { "cue": "35", "sfx": "creak", "word": "open", "trim": -7 },
+
+    { "cue": "36", "sfx": "rustle", "word": "friend", "trim": -9 },
+    { "cue": "36", "sfx": "step_grass", "word": "too", "trim": -10 }
+  ]
+}

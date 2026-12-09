@@ -1,0 +1,306 @@
+name: Voice, mix, gate and QA stills
+
+# End-to-end pre-render pipeline for one projects/<slug>/ short on this branch:
+#   Edge-TTS + WordBoundary sidecars -> narration.py --require-alignment (~235 WPM) -> sound.py mix
+#   -> re-anchor sets/autokey -> vanilla assets + mcq geometric gate + typecheck + contract
+#   -> single-bundle QA contact sheets + captionless Minecraft thumbnail -> commit everything back to the branch.
+# Every stage records diagnostics under projects/<slug>/qa/ so failures are inspectable on the branch via git pull.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Project slug under projects/<slug>"
+        required: true
+        type: string
+      wpm:
+        description: "Target narration WPM"
+        required: false
+        type: string
+        default: "235"
+      gap:
+        description: "Seconds of air between clips"
+        required: false
+        type: string
+        default: "0.25"
+      skip_tts:
+        description: "Reuse committed audio/raw + narration/mix (re-anchor + re-gate + re-shoot QA only)"
+        required: false
+        type: boolean
+        default: false
+      thumb_shots:
+        description: "Shot ids for 1080x1920 captionless thumbnail candidates"
+        required: false
+        type: string
+        default: "12,13"
+      thumb_offsets:
+        description: "Fraction(s) into each thumb shot (e.g. 0.62,0.35)"
+        required: false
+        type: string
+        default: "0.62"
+      thumb_pick:
+        description: "0-based candidate index from qa/frames.json thumbs[] for thumbnail.py (-1 = skip text composite)"
+        required: false
+        type: string
+        default: "0"
+      thumb_line1:
+        description: "Thumbnail header line 1"
+        required: false
+        type: string
+        default: "SHE STOLE"
+      thumb_line2:
+        description: "Thumbnail header line 2"
+        required: false
+        type: string
+        default: "MY TOTEM"
+      thumb_line2_color:
+        description: "white | red | gold | green | aqua"
+        required: false
+        type: choice
+        default: "gold"
+        options: ["gold", "white", "red", "green", "aqua"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio-qa-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  audio-qa:
+    name: ${{ inputs.slug }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci && pip install --no-cache-dir numpy scipy pillow edge-tts pocketsphinx imageio-ffmpeg
+
+      - name: Cache Minecraft extracted assets
+        uses: actions/cache@v4
+        with:
+          path: mc-assets
+          key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
+
+      - name: Resolve composition id
+        id: meta
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          set -euo pipefail
+          test -f "projects/$SLUG/narration.md"
+          COMP=$(python3 -c "import json;print(json.load(open('projects/$SLUG/anim/project.json'))['comp'])")
+          mkdir -p "projects/$SLUG/qa"
+          echo "comp=$COMP" >> "$GITHUB_OUTPUT"
+          echo "Resolved $SLUG -> $COMP"
+
+      - name: Synthesize Edge-TTS + word boundaries + build leveled narration
+        id: voice
+        continue-on-error: true
+        if: ${{ !inputs.skip_tts }}
+        env:
+          SLUG: ${{ inputs.slug }}
+          WPM: ${{ inputs.wpm }}
+          GAP: ${{ inputs.gap }}
+        run: |
+          set -o pipefail
+          {
+            python3 scripts/edge_align.py "$SLUG"
+            python3 scripts/narration.py build "$SLUG" --require-alignment --wpm "$WPM" --gap "$GAP"
+          } 2>&1 | tee "projects/$SLUG/qa/voice_build.txt"
+
+      - name: Build music + SFX mix
+        id: mix
+        continue-on-error: true
+        if: ${{ steps.voice.outcome != 'failure' && !inputs.skip_tts }}
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          set -o pipefail
+          python3 scripts/sound.py build "$SLUG" 2>&1 | tee "projects/$SLUG/qa/sound_build.txt"
+          if [ -f "out/sound/$SLUG/timeline.png" ]; then cp "out/sound/$SLUG/timeline.png" "projects/$SLUG/qa/mix_timeline.png"; fi
+          if [ -f "out/sound/$SLUG/effects.txt" ]; then cp "out/sound/$SLUG/effects.txt" "projects/$SLUG/qa/effects.txt"; fi
+
+      - name: Audio, pace, level & sad-window guard
+        id: guard
+        continue-on-error: true
+        if: ${{ steps.voice.outcome != 'failure' }}
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 scripts/qa_audio_guard.py "$SLUG"
+
+      - name: Re-anchor sets & autokey to real clock + preflight
+        id: reanchor
+        continue-on-error: true
+        if: ${{ steps.voice.outcome != 'failure' }}
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          set -euo pipefail
+          if [ -f "projects/$SLUG/sets/build_sets.py" ]; then python3 "projects/$SLUG/sets/build_sets.py"; fi
+          if [ -f "projects/$SLUG/anim/build_autokey.py" ]; then python3 "projects/$SLUG/anim/build_autokey.py"; fi
+          python3 scripts/preflight.py "$SLUG"
+
+      - name: Stage vanilla sets + build + mcq geometric gate + repo contract
+        id: gate
+        continue-on-error: true
+        if: ${{ steps.reanchor.outcome == 'success' }}
+        env:
+          COMP: ${{ steps.meta.outputs.comp }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          set -o pipefail
+          {
+            python3 scripts/setup_assets.py --stage "$COMP"
+            npm run typecheck
+            npm run check
+          } 2>&1 | tee "projects/$SLUG/qa/gate.txt"
+
+      - name: Render per-shot QA contact sheets & captionless thumbnail candidates
+        id: stills
+        continue-on-error: true
+        if: ${{ steps.gate.outcome == 'success' }}
+        env:
+          SLUG: ${{ inputs.slug }}
+          THUMB_SHOTS: ${{ inputs.thumb_shots }}
+          THUMB_OFFSETS: ${{ inputs.thumb_offsets }}
+        run: |
+          node scripts/mcshort/qa_stills.mjs "$SLUG" --scale=0.375 \
+            --thumb-shots="$THUMB_SHOTS" --thumb-offsets="$THUMB_OFFSETS"
+
+      - name: Composite Minecraft pixel thumbnail
+        id: thumb
+        continue-on-error: true
+        if: ${{ steps.stills.outcome == 'success' && inputs.thumb_pick != '-1' }}
+        env:
+          SLUG: ${{ inputs.slug }}
+          PICK: ${{ inputs.thumb_pick }}
+          L1: ${{ inputs.thumb_line1 }}
+          L2: ${{ inputs.thumb_line2 }}
+          C2: ${{ inputs.thumb_line2_color }}
+        run: |
+          set -euo pipefail
+          RAW=$(python3 -c "import json;m=json.load(open('out/qa/$SLUG/manifest.json'));print(m['thumbs'][int('$PICK')]['file'])")
+          mkdir -p thumbnails
+          python3 scripts/thumbnail.py --raw "$RAW" --line1 "$L1" --line2 "$L2" \
+            --line1-color white --line2-color "$C2" --pos top \
+            --out "thumbnails/thumb_${SLUG}.png"
+
+      - name: Write QA run summary
+        if: always()
+        env:
+          SLUG: ${{ inputs.slug }}
+          COMP: ${{ steps.meta.outputs.comp }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          VOICE_ST: ${{ steps.voice.outcome }}
+          MIX_ST: ${{ steps.mix.outcome }}
+          GUARD_ST: ${{ steps.guard.outcome }}
+          GATE_ST: ${{ steps.gate.outcome }}
+          STILLS_ST: ${{ steps.stills.outcome }}
+          THUMB_ST: ${{ steps.thumb.outcome }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          slug = os.environ["SLUG"]
+          qa = pathlib.Path("projects") / slug / "qa"
+          qa.mkdir(parents=True, exist_ok=True)
+          st = {k: os.environ.get(k) or "skipped" for k in ("VOICE_ST", "MIX_ST", "GUARD_ST", "GATE_ST", "STILLS_ST", "THUMB_ST")}
+          summary = {"slug": slug, "comp": os.environ.get("COMP"), "run": os.environ["RUN_URL"], "stages": st}
+          (qa / "run.json").write_text(json.dumps(summary, indent=2) + "\n")
+          lines = [f"# QA run — `{slug}`", "", f"- Actions run: {os.environ['RUN_URL']}", ""]
+          lines += [f"- **{k[:-3].lower()}**: `{v}`" for k, v in st.items()]
+          ar = qa / "audio_report.json"
+          if ar.exists():
+              r = json.loads(ar.read_text())
+              lines += ["", "## Audio", f"- Duration: {r.get('duration')}s ({r.get('totalFrames')} f), {r.get('words')} words, active {r.get('activeWpm')} WPM",
+                        f"- Clip active-RMS spread: {r.get('clipActiveRmsSpreadDb')} dB | sad window: {r.get('sadWindowSeconds')}s"]
+              if r.get("mix"):
+                  m = r["mix"]
+                  lines.append(f"- Mix: {m.get('lufs')} LUFS, true peak {m.get('truePeakDb')} dB, voice/rest {m.get('voiceOverRestMedianDb')} dB, limiter max {m.get('limiterMaxDb')} dB")
+              for f in r.get("fails") or []: lines.append(f"- FAIL: {f}")
+              for w in r.get("warns") or []: lines.append(f"- WARN: {w}")
+          fr = qa / "frames.json"
+          if fr.exists():
+              f = json.loads(fr.read_text())
+              lines += ["", "## Visual sheets"] + [f"- `{s}` ({len(f.get('stills') or [])} beat stills total)" for s in f.get("sheets") or []]
+          (qa / "REPORT.md").write_text("\n".join(lines) + "\n")
+          PY
+
+      - name: Commit voice, mix, re-anchored plan sources & QA to branch
+        if: always()
+        env:
+          SLUG: ${{ inputs.slug }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "projects/$SLUG/audio" "projects/$SLUG/anim" "projects/$SLUG/sets" "projects/$SLUG/qa" \
+                     "projects/$SLUG/sound.lock.json" "projects/$SLUG/SHOTLIST.md" "thumbnails/thumb_${SLUG}.png" "src/Root.tsx"
+          if git diff --cached --quiet; then
+            echo "No file changes to commit."
+            exit 0
+          fi
+          git commit --quiet -m "QA $SLUG: voice, mix, gate & stills (run $RUN_ID)"
+          for attempt in 1 2 3 4; do
+            git fetch --quiet origin "$REF_NAME"
+            if git rebase --quiet "origin/$REF_NAME" && git push --quiet origin "HEAD:refs/heads/$REF_NAME"; then
+              echo "Pushed QA + audio commit for $SLUG"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 4))
+          done
+          echo "Could not push QA commit after retries" >&2
+          exit 1
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "${{ inputs.slug }}-qa"
+          path: |
+            projects/${{ inputs.slug }}/qa/**
+            thumbnails/thumb_${{ inputs.slug }}.png
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Enforce stage outcomes
+        if: always()
+        env:
+          SKIP_TTS: ${{ inputs.skip_tts }}
+          PICK: ${{ inputs.thumb_pick }}
+          VOICE_ST: ${{ steps.voice.outcome }}
+          MIX_ST: ${{ steps.mix.outcome }}
+          GUARD_ST: ${{ steps.guard.outcome }}
+          REANCHOR_ST: ${{ steps.reanchor.outcome }}
+          GATE_ST: ${{ steps.gate.outcome }}
+          STILLS_ST: ${{ steps.stills.outcome }}
+          THUMB_ST: ${{ steps.thumb.outcome }}
+        run: |
+          fail=0
+          if [ "$SKIP_TTS" != "true" ]; then
+            for pair in "voice:$VOICE_ST" "mix:$MIX_ST"; do
+              [ "${pair#*:}" = "success" ] || { echo "FAILED: ${pair%%:*} (${pair#*:})"; fail=1; }
+            done
+          fi
+          for pair in "guard:$GUARD_ST" "reanchor:$REANCHOR_ST" "gate:$GATE_ST" "stills:$STILLS_ST"; do
+            [ "${pair#*:}" = "success" ] || { echo "FAILED: ${pair%%:*} (${pair#*:})"; fail=1; }
+          done
+          if [ "$PICK" != "-1" ] && [ "$THUMB_ST" != "success" ]; then echo "FAILED: thumb ($THUMB_ST)"; fail=1; fi
+          if [ "$fail" -ne 0 ]; then echo "Diagnostics committed under projects/${{ inputs.slug }}/qa/"; exit 1; fi
+          echo "All voice, mix, guard, gate, stills & thumbnail stages passed."

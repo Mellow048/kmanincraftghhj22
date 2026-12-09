@@ -1,0 +1,74 @@
+{
+  "defaultSet": "gate-watch",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "gate-watch",
+    "02": "gate-watch",
+    "03": "gate-watch",
+    "04": "gate-watch",
+    "05": "gate-watch",
+    "06": "gate-watch",
+    "07": "gate-watch",
+    "08": "river-market",
+    "09": "river-market",
+    "10": "river-market",
+    "11": "river-market",
+    "12": "river-market",
+    "13": "gate-watch",
+    "14": "gate-watch",
+    "15": "river-market",
+    "16": "gate-watch",
+    "17": "gate-watch",
+    "18": "gate-watch",
+    "19": "river-market",
+    "20": "tower-inside",
+    "21": "tower-inside",
+    "22": "tower-inside",
+    "23": "tower-inside",
+    "24": "tower-inside",
+    "25": "tower-inside",
+    "26": "gate-watch",
+    "27": "tower-inside",
+    "28": "tower-inside",
+    "29": "tower-inside",
+    "30": "tower-inside",
+    "31": "tower-inside",
+    "32": "friend-porch",
+    "33": "friend-porch",
+    "34": "gate-watch-dawn",
+    "35": "gate-watch-dawn",
+    "36": "gate-watch-dawn"
+  },
+  "spots": {
+    "bell": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "gate": [
+      -4.0,
+      0.0,
+      -4.0
+    ],
+    "door": [
+      9.0,
+      0.0,
+      2.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

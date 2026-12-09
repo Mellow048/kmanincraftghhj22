@@ -27,9 +27,10 @@ def ensure_assets():
     if not (mc_assets / "manifest.json").is_file() or not has_vanilla:
         print("Bootstrapping Minecraft vanilla textures via scripts/setup_assets.py ...")
         subprocess.run([sys.executable, str(ROOT / "scripts" / "setup_assets.py")], cwd=ROOT, check=True)
-    if not fx_index.is_file() and (ROOT / "scripts" / "mc_fx_textures.py").is_file():
+    fx_gen = ROOT / "scripts" / "mc_fx_textures.py"
+    if fx_gen.is_file() and (not fx_index.is_file() or fx_gen.stat().st_mtime > fx_index.stat().st_mtime):
         print("Generating procedural FX textures via scripts/mc_fx_textures.py ...")
-        subprocess.run([sys.executable, str(ROOT / "scripts" / "mc_fx_textures.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(fx_gen)], cwd=ROOT, check=True)
 
 
 def stage_demo():
@@ -48,11 +49,16 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     bsets = sets_dir / "build_sets.py"
     if bsets.is_file():
         voxs = list(sets_dir.glob("*.voxel.json"))
-        if not voxs or bsets.stat().st_mtime > max(v.stat().st_mtime for v in voxs):
+        spots = sets_dir / "spots.json"
+        stale_spots = (not spots.is_file()) or bsets.stat().st_mtime > spots.stat().st_mtime
+        if not voxs or stale_spots or bsets.stat().st_mtime > max(v.stat().st_mtime for v in voxs):
             subprocess.run([sys.executable, str(bsets)], cwd=ROOT, check=True)
     bauto = proj / "anim" / "build_autokey.py"
     ak_json = proj / "anim" / "autokey.json"
-    if bauto.is_file() and (not ak_json.is_file() or bauto.stat().st_mtime > ak_json.stat().st_mtime):
+    # Re-anchor word-timed shots whenever the aligned narration clock or shot table changes too.
+    deps = [bauto, proj / "audio" / "timing.json", proj / "anim" / "shots.json", sets_dir / "spots.json"]
+    newest_dep = max((p.stat().st_mtime for p in deps if p.is_file()), default=0.0)
+    if bauto.is_file() and (not ak_json.is_file() or newest_dep > ak_json.stat().st_mtime):
         subprocess.run([sys.executable, str(bauto)], cwd=ROOT, check=True)
 
     # Fast schema & FX preflight BEFORE staging voxels

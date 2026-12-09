@@ -137,7 +137,7 @@ const ZOMBIE: MobModel = { tex: [64, 64], rig: "humanoid", head: "head", default
 export const PLAYER_ITEM_TEX = ["entity/shield/shield_base_nopattern", "item/ominous_bottle", "item/totem_of_undying", "item/iron_sword", "item/bell",
   "item/stone_pickaxe", "item/iron_pickaxe", "item/golden_pickaxe", "item/water_bucket", "item/diamond_pickaxe", "item/netherite_pickaxe",
   // mc-thunder R11: first-person block items (drawn as the game's block models in the hand, FirstPerson.ts) + the ingot
-  "block/cobblestone", "item/copper_ingot", "block/lightning_rod",
+  "block/cobblestone", "item/copper_ingot", "block/lightning_rod", "item/apple",
   // mc-tinted B1: a tinted glass block in the hand (translucent, props/BlockItem.ts)
   "block/tinted_glass",
   // mc-villager R7: a lead (pov `present`, shot 02) and the golden apple (shot 20)
