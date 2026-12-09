@@ -1481,7 +1481,7 @@ def build() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "face_closeup", "move": "cut", "subject": "face:friend", "start": 0, "end": f34b + 6, "azimuth": 10, "azimuthTo": -8, "fov": 42, "fovTo": 36, "headroom": 0.19},
-                {"shot": "two_shot", "move": "cut", "subject": "two:me,friend", "start": f34b + 6, "azimuth": -14, "azimuthTo": 10, "elevation": 6, "elevationTo": 4, "fov": 44, "fovTo": 38, "headroom": 0.24},
+                {"shot": "two_shot", "move": "push", "blend": 0.6, "subject": "two:me,friend", "start": f34b + 6, "azimuth": -14, "azimuthTo": 10, "elevation": 6, "elevationTo": 4, "fov": 44, "fovTo": 38, "headroom": 0.24},
             ]
         },
     )

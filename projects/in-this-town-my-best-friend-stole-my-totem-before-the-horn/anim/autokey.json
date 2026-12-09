@@ -12924,7 +12924,8 @@
      },
      {
       "shot": "two_shot",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.6,
       "subject": "two:me,friend",
       "start": 44,
       "azimuth": -14,
