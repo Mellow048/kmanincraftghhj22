@@ -1,8 +1,8 @@
 [safecraft WARN] Shot 03: ['drillguard', 'guard2'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 03: 'keeper' teleported 2.8m ON CAMERA without a cut/travel ([-11.9, 0.0, 1.5] -> [-9.1, 0.0, 1.7])!
 [safecraft WARN] Shot 04: ['guard1', 'keeper'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
-[safecraft WARN] Shot 04: 'friend' teleported 3.9m ON CAMERA without a cut/travel ([-8.4, 0.0, 2.9] -> [-5.2, 0.0, 5.2])!
 [safecraft WARN] Shot 04: 'me' teleported 4.7m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.4, 0.0, 6.0])!
+[safecraft WARN] Shot 04: 'friend' teleported 3.9m ON CAMERA without a cut/travel ([-8.4, 0.0, 2.9] -> [-5.2, 0.0, 5.2])!
 [safecraft WARN] Shot 05: ['brother', 'friend', 'me'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 06: ['fam1'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 09: ['baker', 'brother', 'fam2', 'friend', 'me'] disappeared in same spot/scene (river-market) — keep characters persistent!
@@ -185,22 +185,22 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   02 f 56 keeper: x -0.86--0.05 y 0.39-1.49
   02 f 60 keeper: x -0.87--0.06 y 0.39-1.50
   02 f 64 keeper: x -0.87--0.06 y 0.39-1.50
-  02 f 68 keeper: x 0.92-1.25 y 0.22-0.74
-  02 f 72 keeper: x 0.92-1.25 y 0.22-0.74
-  02 f 76 keeper: x 0.92-1.26 y 0.22-0.75
-  02 f 80 keeper: x 0.93-1.27 y 0.22-0.76
-  02 f 84 keeper: x 0.93-1.28 y 0.22-0.77
-  02 f 88 keeper: x 0.94-1.30 y 0.23-0.80
-  02 f 92 keeper: x 0.96-1.33 y 0.23-0.83
-  02 f 96 keeper: x 0.97-1.35 y 0.24-0.88
-  02 f100 keeper: x 0.98-1.37 y 0.25-0.92
-  02 f104 keeper: x 0.99-1.39 y 0.25-0.94
-  02 f108 keeper: x 0.99-1.40 y 0.26-0.96
-  02 f112 keeper: x 0.99-1.41 y 0.26-0.97
-  02 f116 keeper: x 0.99-1.41 y 0.26-0.98
-  02 f120 keeper: x 0.99-1.42 y 0.26-0.98
-  02 f124 keeper: x 0.99-1.42 y 0.26-0.98
-  02 f124 keeper: x 0.99-1.42 y 0.26-0.98
+  02 f 68 keeper: x -0.53-0.15 y 0.33-1.32
+  02 f 72 keeper: x 1.08-1.53 y 0.18-0.87
+  02 f 76 keeper: x 1.16-1.61 y 0.17-0.86
+  02 f 80 keeper: x 1.17-1.64 y 0.17-0.87
+  02 f 84 keeper: x 1.20-1.68 y 0.17-0.90
+  02 f 88 keeper: x 1.24-1.75 y 0.16-0.94
+  02 f 92 keeper: x 1.31-1.84 y 0.15-1.00
+  02 f 96 keeper: x 1.39-1.97 y 0.13-1.08
+  02 f100 keeper: x 1.46-2.07 y 0.11-1.15
+  02 f104 keeper: x 1.51-2.16 y 0.10-1.20
+  02 f108 keeper: x 1.54-2.23 y 0.09-1.24
+  02 f112 keeper: x 1.56-2.27 y 0.08-1.26
+  02 f116 keeper: x 1.56-2.29 y 0.08-1.27
+  02 f120 keeper: x 1.57-2.30 y 0.08-1.28
+  02 f124 keeper: x 1.57-2.30 y 0.08-1.28
+  02 f124 keeper: x 1.57-2.30 y 0.08-1.28
   02 f  0 drillguard: x -3.34--1.25 y 0.86-2.18
   02 f  4 drillguard: x -3.34--1.26 y 0.86-2.18
   02 f  8 drillguard: x -3.34--1.26 y 0.86-2.18
@@ -218,8 +218,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   02 f 56 drillguard: x -3.93--2.07 y 0.65-2.28
   02 f 60 drillguard: x -3.94--2.07 y 0.65-2.28
   02 f 64 drillguard: x -3.94--2.07 y 0.65-2.28
-  02 f 68 drillguard: x 0.31-0.69 y 0.24-0.82
-  02 f 72 drillguard: x 0.31-0.69 y 0.24-0.82
+  02 f 68 drillguard: x -2.76--1.47 y 0.48-1.80
+  02 f 72 drillguard: x 0.23-0.61 y 0.25-0.84
   02 f 76 drillguard: x 0.31-0.69 y 0.24-0.82
   02 f 80 drillguard: x 0.31-0.69 y 0.24-0.84
   02 f 84 drillguard: x 0.30-0.70 y 0.24-0.86
@@ -251,22 +251,22 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   02 f 56 guard2: behind the camera
   02 f 60 guard2: behind the camera
   02 f 64 guard2: behind the camera
-  02 f 68 guard2: x -1.55--0.36 y 0.01-1.50
-  02 f 72 guard2: x -1.56--0.37 y 0.00-1.51
-  02 f 76 guard2: x -1.60--0.38 y -0.01-1.54
-  02 f 80 guard2: x -1.68--0.40 y -0.03-1.60
-  02 f 84 guard2: x -1.82--0.44 y -0.08-1.70
-  02 f 88 guard2: x -2.06--0.50 y -0.16-1.89
-  02 f 92 guard2: x -2.43--0.59 y -0.31-2.21
-  02 f 96 guard2: x -2.99--0.70 y -0.57-2.75
-  02 f100 guard2: x -3.55--0.79 y -0.86-3.40
-  02 f104 guard2: x -4.15--0.81 y -1.13-4.04
-  02 f108 guard2: x -4.72--0.78 y -1.34-4.59
-  02 f112 guard2: x -5.12--0.75 y -1.48-4.99
-  02 f116 guard2: x -5.34--0.73 y -1.56-5.21
-  02 f120 guard2: x -5.44--0.73 y -1.59-5.31
-  02 f124 guard2: x -5.44--0.72 y -1.59-5.32
-  02 f124 guard2: x -5.44--0.72 y -1.59-5.32
+  02 f 68 guard2: behind the camera
+  02 f 72 guard2: x -1.89--1.17 y 0.18-1.05
+  02 f 76 guard2: x -1.68--1.02 y 0.18-1.00
+  02 f 80 guard2: x -1.73--1.05 y 0.18-1.02
+  02 f 84 guard2: x -1.80--1.12 y 0.17-1.04
+  02 f 88 guard2: x -1.91--1.22 y 0.17-1.08
+  02 f 92 guard2: x -2.06--1.36 y 0.16-1.12
+  02 f 96 guard2: x -2.22--1.52 y 0.16-1.18
+  02 f100 guard2: x -2.34--1.65 y 0.16-1.22
+  02 f104 guard2: x -2.44--1.73 y 0.16-1.26
+  02 f108 guard2: x -2.50--1.76 y 0.16-1.27
+  02 f112 guard2: x -2.54--1.78 y 0.16-1.29
+  02 f116 guard2: x -2.56--1.79 y 0.16-1.29
+  02 f120 guard2: x -2.57--1.80 y 0.16-1.29
+  02 f124 guard2: x -2.57--1.80 y 0.16-1.29
+  02 f124 guard2: x -2.57--1.80 y 0.16-1.29
   03 f  0 guard1: x 1.87-2.17 y 0.27-0.56
   03 f  4 guard1: x 1.87-2.17 y 0.27-0.56
   03 f  8 guard1: x 1.96-2.28 y 0.27-0.57
@@ -520,29 +520,6 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   07 f116 brother: x 3.91-12.81 y -1.91-6.92
   07 f120 brother: x 3.91-12.80 y -1.90-6.91
   07 f122 brother: x 3.91-12.80 y -1.90-6.91
-  08 f  0 brother: x 0.83-1.02 y 0.20-0.46
-  08 f  4 brother: x 0.83-1.02 y 0.20-0.46
-  08 f  8 brother: x 0.83-1.01 y 0.20-0.46
-  08 f 12 brother: x 0.83-1.01 y 0.20-0.46
-  08 f 16 brother: x 0.83-1.01 y 0.20-0.46
-  08 f 20 brother: x 0.83-1.01 y 0.20-0.46
-  08 f 24 brother: x 0.83-1.01 y 0.20-0.46
-  08 f 28 brother: x 0.84-1.02 y 0.20-0.46
-  08 f 32 brother: x 0.84-1.03 y 0.20-0.46
-  08 f 36 brother: x 0.86-1.04 y 0.20-0.46
-  08 f 40 brother: x 0.87-1.06 y 0.20-0.46
-  08 f 44 brother: x 0.89-1.08 y 0.20-0.46
-  08 f 48 brother: x 0.90-1.09 y 0.19-0.47
-  08 f 52 brother: x 0.92-1.11 y 0.19-0.47
-  08 f 56 brother: x 0.92-1.12 y 0.19-0.47
-  08 f 60 brother: x 0.93-1.12 y 0.19-0.47
-  08 f 64 brother: x 0.94-1.13 y 0.19-0.47
-  08 f 68 brother: x 0.94-1.13 y 0.19-0.47
-  08 f 72 brother: x 0.94-1.13 y 0.19-0.47
-  08 f 76 brother: x 0.94-1.14 y 0.19-0.47
-  08 f 80 brother: x 0.94-1.14 y 0.19-0.48
-  08 f 84 brother: x 0.94-1.14 y 0.19-0.48
-  08 f 87 brother: x 0.94-1.14 y 0.19-0.48
   08 f  0 baker: x 3.60-4.54 y 0.05-0.84
   08 f  4 baker: x 3.29-4.11 y 0.07-0.79
   08 f  8 baker: x 3.02-3.74 y 0.08-0.75
@@ -602,6 +579,20 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   09 f 52 ravager: x 0.51-0.66 y 0.71-1.00
   09 f 56 ravager: x 0.51-0.66 y 0.71-1.00
   09 f 60 ravager: x 0.51-0.66 y 0.71-1.01
+  09 f 64 ravager: x 0.52-0.68 y 0.70-1.00
+  09 f 68 ravager: x 0.93-1.17 y 0.30-0.72
+  09 f 72 ravager: x 1.06-1.33 y 0.19-0.65
+  09 f 76 ravager: x 1.06-1.33 y 0.19-0.65
+  09 f 80 ravager: x 1.06-1.34 y 0.19-0.65
+  09 f 84 ravager: x 1.07-1.34 y 0.18-0.65
+  09 f 88 ravager: x 1.08-1.36 y 0.18-0.66
+  09 f 92 ravager: x 1.09-1.34 y 0.18-0.66
+  09 f 96 ravager: x 1.09-1.35 y 0.18-0.66
+  09 f100 ravager: x 1.09-1.35 y 0.17-0.66
+  09 f104 ravager: x 1.09-1.35 y 0.17-0.66
+  09 f108 ravager: x 1.10-1.35 y 0.17-0.66
+  09 f112 ravager: x 1.09-1.35 y 0.17-0.66
+  09 f113 ravager: x 1.09-1.35 y 0.17-0.66
   09 f  0 pil1: x 0.10-0.21 y 0.61-0.78
   09 f  4 pil1: x 0.10-0.21 y 0.61-0.78
   09 f  8 pil1: x 0.10-0.21 y 0.61-0.79
@@ -618,6 +609,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   09 f 52 pil1: x -0.03-0.15 y 0.78-1.07
   09 f 56 pil1: x -0.03-0.15 y 0.78-1.07
   09 f 60 pil1: x -0.03-0.15 y 0.78-1.07
+  09 f 64 pil1: x -0.02-0.16 y 0.77-1.06
+  09 f 68 pil1: x 0.19-0.44 y 0.35-0.76
   09 f  0 pil2: x 0.73-0.85 y 0.62-0.80
   09 f  4 pil2: x 0.73-0.85 y 0.62-0.80
   09 f  8 pil2: x 0.73-0.85 y 0.62-0.80
@@ -634,17 +627,37 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   09 f 52 pil2: x 0.93-1.09 y 0.75-1.01
   09 f 56 pil2: x 0.93-1.09 y 0.75-1.01
   09 f 60 pil2: x 0.93-1.09 y 0.75-1.01
-  09 f 20 evoker: x 0.46-0.56 y 0.59-0.76
-  09 f 24 evoker: x 0.45-0.56 y 0.61-0.78
-  09 f 28 evoker: x 0.45-0.56 y 0.62-0.80
-  09 f 32 evoker: x 0.44-0.56 y 0.65-0.84
-  09 f 36 evoker: x 0.43-0.56 y 0.67-0.87
-  09 f 40 evoker: x 0.43-0.55 y 0.68-0.90
-  09 f 44 evoker: x 0.42-0.55 y 0.69-0.92
-  09 f 48 evoker: x 0.42-0.55 y 0.70-0.93
-  09 f 52 evoker: x 0.42-0.55 y 0.71-0.93
-  09 f 56 evoker: x 0.42-0.55 y 0.71-0.94
-  09 f 60 evoker: x 0.42-0.55 y 0.71-0.94
+  09 f 64 pil2: x 0.95-1.12 y 0.73-1.00
+  09 f 68 pil2: x 1.57-1.84 y 0.35-0.74
+  09 f 72 pil2: x 1.77-2.08 y 0.23-0.67
+  09 f 76 pil2: x 1.77-2.09 y 0.23-0.67
+  09 f 80 pil2: x 1.78-2.10 y 0.23-0.68
+  09 f 84 pil2: x 1.80-2.13 y 0.23-0.68
+  09 f 88 pil2: x 1.81-2.16 y 0.23-0.69
+  09 f 92 pil2: x 1.85-2.15 y 0.20-0.67
+  09 f 96 pil2: x 1.86-2.16 y 0.19-0.67
+  09 f100 pil2: x 1.87-2.16 y 0.19-0.68
+  09 f104 pil2: x 1.87-2.16 y 0.19-0.68
+  09 f108 pil2: x 1.87-2.16 y 0.19-0.68
+  09 f112 pil2: x 1.87-2.16 y 0.19-0.68
+  09 f113 pil2: x 1.87-2.16 y 0.19-0.68
+  09 f  0 evoker: x 0.22-0.33 y 0.59-0.75
+  09 f  4 evoker: x 0.22-0.33 y 0.59-0.75
+  09 f  8 evoker: x 0.22-0.32 y 0.59-0.76
+  09 f 12 evoker: x 0.22-0.32 y 0.60-0.76
+  09 f 16 evoker: x 0.21-0.32 y 0.60-0.77
+  09 f 20 evoker: x 0.21-0.32 y 0.61-0.78
+  09 f 24 evoker: x 0.19-0.31 y 0.63-0.81
+  09 f 28 evoker: x 0.18-0.30 y 0.65-0.84
+  09 f 32 evoker: x 0.16-0.29 y 0.67-0.89
+  09 f 36 evoker: x 0.14-0.28 y 0.70-0.93
+  09 f 40 evoker: x 0.13-0.28 y 0.72-0.96
+  09 f 44 evoker: x 0.12-0.27 y 0.73-0.98
+  09 f 48 evoker: x 0.12-0.27 y 0.74-0.99
+  09 f 52 evoker: x 0.12-0.27 y 0.74-1.00
+  09 f 56 evoker: x 0.11-0.27 y 0.74-1.00
+  09 f 60 evoker: x 0.11-0.27 y 0.74-1.00
+  09 f 64 evoker: x 0.12-0.28 y 0.73-0.99
   09 f  0 pil3: x 0.57-0.67 y 0.59-0.75
   09 f  4 pil3: x 0.57-0.67 y 0.59-0.75
   09 f  8 pil3: x 0.57-0.67 y 0.59-0.76
@@ -661,6 +674,20 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   09 f 52 pil3: x 0.62-0.76 y 0.72-0.96
   09 f 56 pil3: x 0.62-0.76 y 0.72-0.96
   09 f 60 pil3: x 0.62-0.76 y 0.72-0.96
+  09 f 64 pil3: x 0.63-0.78 y 0.71-0.95
+  09 f 68 pil3: x 1.08-1.30 y 0.35-0.69
+  09 f 72 pil3: x 1.21-1.46 y 0.25-0.62
+  09 f 76 pil3: x 1.22-1.47 y 0.25-0.62
+  09 f 80 pil3: x 1.23-1.48 y 0.25-0.63
+  09 f 84 pil3: x 1.25-1.50 y 0.25-0.63
+  09 f 88 pil3: x 1.27-1.53 y 0.25-0.63
+  09 f 92 pil3: x 1.30-1.53 y 0.25-0.65
+  09 f 96 pil3: x 1.31-1.55 y 0.25-0.65
+  09 f100 pil3: x 1.32-1.55 y 0.25-0.65
+  09 f104 pil3: x 1.32-1.56 y 0.25-0.65
+  09 f108 pil3: x 1.32-1.56 y 0.25-0.65
+  09 f112 pil3: x 1.32-1.56 y 0.25-0.65
+  09 f113 pil3: x 1.32-1.56 y 0.25-0.65
   10 f 56 baker: x 0.58-0.84 y 0.32-0.75
   10 f 60 baker: x 0.59-0.85 y 0.32-0.75
   10 f 64 baker: x 0.59-0.86 y 0.32-0.76
@@ -880,9 +907,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   12 f 44 me: x 0.17-0.83 y 0.19-1.22
   12 f 48 me: x 0.17-0.83 y 0.19-1.23
   12 f 52 me: x 0.17-0.83 y 0.19-1.23
-  12 f 56 me: x -0.04-0.31 y 0.26-0.78
-  12 f 60 me: x -0.16-0.15 y 0.27-0.74
-  12 f 64 me: x -0.25-0.03 y 0.29-0.71
+  12 f 56 me: x 0.17-0.83 y 0.19-1.23
+  12 f 60 me: x 0.40-1.30 y 0.05-1.44
+  12 f 64 me: x -0.24-0.05 y 0.29-0.71
   12 f 68 me: x -0.33--0.07 y 0.31-0.70
   12 f 72 me: x -0.39--0.15 y 0.33-0.69
   12 f 76 me: x -0.42--0.19 y 0.36-0.71
@@ -906,9 +933,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   12 f 44 friend: x -0.65-0.16 y 0.13-1.38
   12 f 48 friend: x -0.65-0.16 y 0.13-1.39
   12 f 52 friend: x -0.65-0.16 y 0.12-1.40
-  12 f 56 friend: x 0.31-0.69 y 0.24-0.82
-  12 f 60 friend: x 0.31-0.69 y 0.24-0.82
-  12 f 64 friend: x 0.31-0.69 y 0.24-0.83
+  12 f 56 friend: x -0.65-0.16 y 0.12-1.40
+  12 f 60 friend: x -2.54-0.76 y -1.04-3.77
+  12 f 64 friend: x 0.33-0.71 y 0.24-0.83
   12 f 68 friend: x 0.31-0.70 y 0.24-0.84
   12 f 72 friend: x 0.29-0.71 y 0.24-0.88
   12 f 76 friend: x 0.28-0.72 y 0.24-0.94
@@ -932,8 +959,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   12 f 44 brother: x -2.04--0.80 y -0.05-1.84
   12 f 48 brother: x -2.04--0.80 y -0.06-1.86
   12 f 52 brother: x -2.04--0.80 y -0.06-1.87
-  12 f 56 brother: x 0.80-1.19 y 0.24-0.82
-  12 f 60 brother: x 0.57-0.90 y 0.26-0.77
+  12 f 56 brother: x -2.05--0.80 y -0.06-1.87
+  12 f 60 brother: x -0.14-10.07 y -4.17-8.75
   12 f 80 brother: x 0.02-0.25 y 0.39-0.75
   12 f 84 brother: x 0.04-0.28 y 0.41-0.78
   12 f 88 brother: x 0.06-0.31 y 0.42-0.80
@@ -954,9 +981,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   12 f 44 baker: x 2.02-2.44 y 0.24-0.95
   12 f 48 baker: x 2.01-2.43 y 0.25-0.95
   12 f 52 baker: x 2.01-2.43 y 0.25-0.95
-  12 f 56 baker: x -0.80--0.54 y 0.28-0.67
-  12 f 60 baker: x -0.82--0.58 y 0.29-0.65
-  12 f 64 baker: x -0.84--0.62 y 0.30-0.64
+  12 f 56 baker: x 2.00-2.43 y 0.25-0.95
+  12 f 60 baker: x 0.98-1.32 y 0.26-0.83
+  12 f 64 baker: x -0.82--0.60 y 0.30-0.64
   12 f 68 baker: x -0.85--0.65 y 0.32-0.63
   12 f 72 baker: x -0.84--0.65 y 0.34-0.63
   12 f 76 baker: x -0.80--0.63 y 0.37-0.65
@@ -1088,6 +1115,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   15 f 44 me: x 9.04-11.18 y 1.11-3.09
   15 f 48 me: x 9.31-11.56 y 1.14-3.20
   15 f 52 me: x 9.41-11.69 y 1.15-3.24
+  15 f 56 me: x 9.40-11.70 y 1.14-3.26
+  15 f 60 me: x 0.40-0.89 y 0.30-1.06
   15 f  0 brother: x 3.40-3.87 y 0.57-1.08
   15 f  4 brother: x 3.41-3.87 y 0.57-1.08
   15 f  8 brother: x 3.43-3.90 y 0.57-1.08
@@ -1102,6 +1131,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   15 f 44 brother: x 6.91-8.11 y 0.84-2.11
   15 f 48 brother: x 7.07-8.31 y 0.86-2.16
   15 f 52 brother: x 7.12-8.38 y 0.86-2.18
+  15 f 56 brother: x 7.12-8.38 y 0.86-2.19
+  15 f 60 brother: x 1.16-1.67 y 0.30-1.04
   15 f  0 baker: x 3.43-3.85 y 0.51-0.98
   15 f  4 baker: x 3.44-3.85 y 0.51-0.98
   15 f  8 baker: x 3.46-3.88 y 0.51-0.99
@@ -1116,8 +1147,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   15 f 44 baker: x 7.43-8.53 y 0.69-1.91
   15 f 48 baker: x 7.62-8.77 y 0.70-1.96
   15 f 52 baker: x 7.69-8.85 y 0.71-1.98
-  15 f 56 baker: x 0.98-1.28 y 0.18-0.66
-  15 f 60 baker: x 0.98-1.28 y 0.18-0.66
+  15 f 56 baker: x 7.71-8.89 y 0.70-1.99
+  15 f 60 baker: x 2.19-2.85 y 0.21-1.15
   15 f 64 baker: x 0.98-1.28 y 0.18-0.65
   15 f 68 baker: x 0.98-1.28 y 0.18-0.65
   15 f 72 baker: x 0.98-1.28 y 0.18-0.65
@@ -1149,8 +1180,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   15 f 44 vkid: x 8.82-10.09 y 1.60-2.39
   15 f 48 vkid: x 9.10-10.42 y 1.64-2.47
   15 f 52 vkid: x 9.20-10.54 y 1.66-2.50
-  15 f 56 vkid: x 0.64-0.92 y 0.41-0.65
-  15 f 60 vkid: x 0.64-0.92 y 0.41-0.65
+  15 f 56 vkid: x 9.23-10.58 y 1.67-2.51
+  15 f 60 vkid: x 1.57-2.18 y 0.69-1.18
   15 f 64 vkid: x 0.64-0.92 y 0.41-0.65
   15 f 68 vkid: x 0.65-0.92 y 0.41-0.65
   15 f 72 vkid: x 0.65-0.92 y 0.41-0.65
@@ -1442,8 +1473,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   21 f 48 me: x -0.43--0.16 y 0.83-1.18
   21 f 52 me: x -0.43--0.17 y 0.83-1.18
   21 f 56 me: x -0.43--0.17 y 0.83-1.18
-  21 f 60 vex1: x 0.78-0.86 y 0.31-0.37
-  21 f 64 vex1: x 0.78-0.86 y 0.31-0.37
+  21 f 60 me: x -0.43--0.17 y 0.83-1.18
+  21 f 64 me: x -0.29--0.11 y 0.63-0.89
   21 f 68 vex1: x 0.78-0.86 y 0.31-0.37
   21 f 72 vex1: x 0.78-0.86 y 0.31-0.37
   21 f 76 vex1: x 0.78-0.86 y 0.31-0.37
@@ -1459,9 +1490,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   21 f 48 vex2: x 0.71-0.85 y 0.36-0.47
   21 f 52 vex2: x 0.71-0.85 y 0.36-0.47
   21 f 56 vex2: x 0.71-0.85 y 0.36-0.47
-  21 f 60 vex2: x 0.86-0.93 y 0.31-0.37
-  21 f 64 vex2: x 0.86-0.93 y 0.31-0.37
-  21 f 68 vex2: x 0.86-0.93 y 0.31-0.37
+  21 f 60 vex2: x 0.71-0.85 y 0.36-0.47
+  21 f 64 vex2: x 0.79-0.91 y 0.35-0.44
+  21 f 68 vex2: x 0.86-0.94 y 0.32-0.38
   21 f 72 vex2: x 0.86-0.93 y 0.31-0.37
   21 f 76 vex2: x 0.86-0.93 y 0.31-0.37
   21 f 80 vex2: x 0.86-0.93 y 0.31-0.37
@@ -1696,31 +1727,14 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   25 f 72 me: x -2.88--1.13 y 1.35-3.85
   25 f 76 me: x -2.88--1.13 y 1.35-3.86
   25 f 79 me: x -2.89--1.13 y 1.35-3.86
-  26 f 76 archer1: x 0.09-0.22 y 0.05-0.21
-  26 f 80 archer1: x 0.10-0.22 y 0.04-0.21
-  26 f 84 archer1: x 0.84-0.99 y 0.07-0.25
-  26 f 88 archer1: x 0.01-0.16 y 0.06-0.25
-  26 f 92 archer1: x 0.01-0.16 y 0.06-0.25
-  26 f 96 archer1: x 0.01-0.16 y 0.06-0.25
-  26 f 99 archer1: x 0.01-0.16 y 0.06-0.25
+  26 f 52 archer1: x 0.46-0.56 y 0.01-0.16
   26 f  0 archer2: x 0.67-0.84 y 0.24-0.49
   26 f  4 archer2: x 0.67-0.84 y 0.24-0.49
   26 f  8 archer2: x 0.67-0.84 y 0.24-0.49
   26 f 12 archer2: x 0.68-0.84 y 0.24-0.48
   26 f 16 archer2: x 0.68-0.84 y 0.24-0.48
   26 f 20 archer2: x 0.68-0.84 y 0.24-0.48
-  26 f 40 archer2: x 0.05-0.17 y 0.03-0.21
-  26 f 44 archer2: x 0.05-0.17 y 0.03-0.21
-  26 f 48 archer2: x 0.05-0.17 y 0.03-0.21
-  26 f 52 archer2: x 0.05-0.17 y 0.03-0.22
-  26 f 56 archer2: x 0.04-0.16 y 0.03-0.22
-  26 f 60 archer2: x 0.04-0.16 y 0.03-0.22
-  26 f 64 archer2: x 0.03-0.15 y 0.03-0.22
-  26 f 68 archer2: x 0.02-0.14 y 0.04-0.22
-  26 f 72 archer2: x 0.02-0.13 y 0.05-0.23
-  26 f 76 archer2: x -0.06-0.10 y 0.07-0.27
-  26 f 80 archer2: x -0.07-0.10 y 0.07-0.27
-  26 f 84 archer2: x 0.80-0.92 y 0.04-0.20
+  26 f 52 archer2: x 0.11-0.24 y 0.03-0.18
   26 f  0 vex1: behind the camera
   26 f  4 vex1: behind the camera
   26 f  8 vex1: behind the camera
@@ -1731,22 +1745,22 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   26 f 28 vex1: x 7.43-7.99 y 0.53-0.76
   26 f 32 vex1: x 6.93-7.42 y 0.50-0.71
   26 f 36 vex1: x 6.79-7.26 y 0.49-0.70
-  26 f 40 vex1: behind the camera
-  26 f 44 vex1: behind the camera
-  26 f 48 vex1: behind the camera
-  26 f 52 vex1: behind the camera
-  26 f 56 vex1: behind the camera
-  26 f 60 vex1: behind the camera
-  26 f 64 vex1: behind the camera
-  26 f 68 vex1: behind the camera
-  26 f 72 vex1: behind the camera
-  26 f 76 vex1: behind the camera
-  26 f 80 vex1: x -156.31--39.69 y 6.79-18.29
-  26 f 84 vex1: x 1.24-1.31 y 0.01-0.05
-  26 f 88 vex1: behind the camera
-  26 f 92 vex1: behind the camera
-  26 f 96 vex1: behind the camera
-  26 f 99 vex1: behind the camera
+  26 f 40 vex1: x 6.37-6.89 y 0.61-0.79
+  26 f 44 vex1: x 4.63-5.16 y 0.93-0.99
+  26 f 48 vex1: x -2.34--1.96 y 2.08-2.21
+  26 f 52 vex1: x -1.73--1.56 y 0.00-0.07
+  26 f 56 vex1: x -1.32--1.25 y 0.23-0.28
+  26 f 60 vex1: x -1.28--1.20 y 0.23-0.28
+  26 f 64 vex1: x -1.23--1.16 y 0.23-0.28
+  26 f 68 vex1: x -1.17--1.10 y 0.23-0.28
+  26 f 72 vex1: x -1.10--1.03 y 0.23-0.28
+  26 f 76 vex1: x -1.05--0.98 y 0.23-0.28
+  26 f 80 vex1: x -1.02--0.95 y 0.23-0.28
+  26 f 84 vex1: x -1.00--0.93 y 0.23-0.28
+  26 f 88 vex1: x -0.99--0.92 y 0.23-0.28
+  26 f 92 vex1: x -0.98--0.91 y 0.23-0.28
+  26 f 96 vex1: x -0.98--0.91 y 0.23-0.28
+  26 f 99 vex1: x -0.98--0.91 y 0.23-0.28
   26 f  0 vex2: behind the camera
   26 f  4 vex2: behind the camera
   26 f  8 vex2: behind the camera
@@ -1757,22 +1771,22 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   26 f 28 vex2: x 7.67-8.22 y 0.53-0.75
   26 f 32 vex2: x 7.13-7.61 y 0.49-0.70
   26 f 36 vex2: x 6.98-7.44 y 0.49-0.69
-  26 f 40 vex2: behind the camera
-  26 f 44 vex2: behind the camera
-  26 f 48 vex2: behind the camera
-  26 f 52 vex2: behind the camera
-  26 f 56 vex2: behind the camera
-  26 f 60 vex2: behind the camera
-  26 f 64 vex2: behind the camera
-  26 f 68 vex2: behind the camera
-  26 f 72 vex2: behind the camera
-  26 f 76 vex2: behind the camera
-  26 f 80 vex2: behind the camera
-  26 f 84 vex2: x 1.23-1.29 y 0.01-0.05
-  26 f 88 vex2: behind the camera
-  26 f 92 vex2: behind the camera
-  26 f 96 vex2: behind the camera
-  26 f 99 vex2: behind the camera
+  26 f 40 vex2: x 6.55-7.07 y 0.60-0.78
+  26 f 44 vex2: x 4.80-5.34 y 0.92-0.98
+  26 f 48 vex2: x -2.41--2.02 y 2.18-2.32
+  26 f 52 vex2: x -1.84--1.66 y 0.01-0.08
+  26 f 56 vex2: x -1.41--1.33 y 0.23-0.28
+  26 f 60 vex2: x -1.37--1.29 y 0.23-0.28
+  26 f 64 vex2: x -1.32--1.24 y 0.23-0.28
+  26 f 68 vex2: x -1.25--1.17 y 0.23-0.28
+  26 f 72 vex2: x -1.18--1.10 y 0.23-0.28
+  26 f 76 vex2: x -1.12--1.05 y 0.23-0.28
+  26 f 80 vex2: x -1.09--1.02 y 0.23-0.28
+  26 f 84 vex2: x -1.07--1.00 y 0.23-0.28
+  26 f 88 vex2: x -1.05--0.98 y 0.23-0.28
+  26 f 92 vex2: x -1.05--0.98 y 0.23-0.28
+  26 f 96 vex2: x -1.04--0.98 y 0.23-0.28
+  26 f 99 vex2: x -1.04--0.98 y 0.23-0.28
   26 f  0 golem1: x -0.02-0.17 y 1.01-1.30
   26 f  4 golem1: x -0.02-0.18 y 1.01-1.30
   26 f  8 golem1: x -0.01-0.18 y 1.01-1.31
@@ -1783,11 +1797,8 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   26 f 28 golem1: x 0.18-0.36 y 1.05-1.40
   26 f 32 golem1: x 0.20-0.38 y 1.05-1.41
   26 f 36 golem1: x 0.20-0.39 y 1.05-1.41
-  26 f 40 golem1: x -0.23--0.12 y 0.52-0.73
-  26 f 44 golem1: x -0.18--0.07 y 0.52-0.73
-  26 f 48 golem1: x -0.11--0.01 y 0.52-0.73
-  26 f 52 golem1: x -0.05-0.06 y 0.52-0.73
-  26 f 56 golem1: x 0.02-0.12 y 0.51-0.72
+  26 f 40 golem1: x 0.23-0.40 y 1.02-1.32
+  26 f 44 golem1: x 0.31-0.44 y 0.79-0.90
   26 f  0 golem2: x 0.53-0.71 y 1.10-1.41
   26 f  4 golem2: x 0.53-0.71 y 1.10-1.41
   26 f  8 golem2: x 0.54-0.72 y 1.10-1.41
@@ -1798,19 +1809,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   26 f 28 golem2: x 0.79-0.99 y 1.05-1.40
   26 f 32 golem2: x 0.81-1.00 y 1.04-1.39
   26 f 36 golem2: x 0.82-1.01 y 1.04-1.39
-  26 f 40 golem2: x -0.40--0.26 y 0.55-0.80
-  26 f 44 golem2: x -0.38--0.24 y 0.55-0.80
-  26 f 48 golem2: x -0.30--0.16 y 0.54-0.80
-  26 f 52 golem2: x -0.22--0.09 y 0.54-0.80
-  26 f 56 golem2: x -0.14--0.01 y 0.54-0.79
-  26 f 60 golem2: x -0.06-0.06 y 0.54-0.79
-  26 f 64 golem2: x 0.01-0.13 y 0.54-0.78
-  26 f 68 golem2: x 0.08-0.19 y 0.54-0.78
-  26 f 72 golem2: x 0.14-0.25 y 0.54-0.78
-  26 f 88 golem2: x 0.38-0.48 y 0.59-0.78
-  26 f 92 golem2: x 0.37-0.48 y 0.59-0.78
-  26 f 96 golem2: x 0.37-0.48 y 0.59-0.78
-  26 f 99 golem2: x 0.37-0.48 y 0.59-0.78
+  26 f 40 golem2: x 0.79-0.97 y 1.01-1.31
+  26 f 44 golem2: x 0.70-0.85 y 0.80-0.92
+  26 f 48 golem2: x -0.07-0.09 y 0.66-0.67
   26 f  0 ravager: x 0.56-0.66 y 0.74-0.92
   26 f  4 ravager: x 0.55-0.66 y 0.74-0.92
   26 f  8 ravager: x 0.55-0.66 y 0.75-0.92
@@ -1821,13 +1822,19 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   26 f 28 ravager: x 0.38-0.49 y 0.79-0.99
   26 f 32 ravager: x 0.36-0.48 y 0.79-0.99
   26 f 36 ravager: x 0.36-0.47 y 0.80-0.99
-  26 f 72 ravager: x 0.64-0.74 y 0.57-0.75
-  26 f 80 ravager: x 0.84-0.96 y 0.58-0.73
-  26 f 84 ravager: x -0.02-0.10 y 0.52-0.66
-  26 f 88 ravager: x 0.91-1.03 y 0.50-0.64
-  26 f 92 ravager: x 0.93-1.05 y 0.50-0.64
-  26 f 96 ravager: x 0.93-1.05 y 0.50-0.64
-  26 f 99 ravager: x 0.94-1.05 y 0.50-0.63
+  26 f 40 ravager: x 0.36-0.47 y 0.74-0.91
+  26 f 56 ravager: x 0.41-0.51 y 0.57-0.75
+  26 f 60 ravager: x 0.41-0.51 y 0.57-0.75
+  26 f 64 ravager: x 0.41-0.51 y 0.57-0.76
+  26 f 68 ravager: x 0.41-0.51 y 0.58-0.76
+  26 f 72 ravager: x 0.41-0.51 y 0.58-0.78
+  26 f 76 ravager: x 0.41-0.52 y 0.60-0.80
+  26 f 80 ravager: x 0.41-0.53 y 0.62-0.84
+  26 f 84 ravager: x 0.40-0.53 y 0.63-0.86
+  26 f 88 ravager: x 0.40-0.53 y 0.64-0.88
+  26 f 92 ravager: x 0.40-0.53 y 0.65-0.89
+  26 f 96 ravager: x 0.39-0.53 y 0.65-0.89
+  26 f 99 ravager: x 0.39-0.53 y 0.65-0.89
   27 f  0 brother: x 0.31-0.69 y 0.19-0.77
   27 f  4 brother: x 0.31-0.69 y 0.19-0.77
   27 f  8 brother: x 0.31-0.69 y 0.19-0.77
@@ -2223,33 +2230,23 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   33 f 44 me: x -2.06--0.90 y 0.35-1.46
   33 f 48 me: x -2.06--0.90 y 0.35-1.47
   33 f 52 me: x -0.27-0.18 y 0.23-0.85
-  33 f 56 me: x -0.03-0.28 y 0.23-0.67
-  33 f 60 me: x -0.05-0.26 y 0.23-0.67
-  33 f 64 me: x -0.07-0.23 y 0.23-0.66
-  33 f 68 me: x -0.11-0.18 y 0.22-0.65
-  33 f 72 me: x -0.14-0.14 y 0.23-0.64
-  33 f 76 me: x -0.15-0.13 y 0.23-0.64
-  33 f 80 me: x -0.16-0.12 y 0.23-0.63
-  33 f 84 me: x -0.16-0.11 y 0.23-0.63
-  33 f 87 me: x -0.16-0.11 y 0.23-0.63
-  34 f  0 friend: x 0.22-0.78 y 0.19-1.06
-  34 f  4 friend: x 0.22-0.78 y 0.19-1.06staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/short  (36 shots, step 3)
+  33 f 56 me: x -0.03-0.28 y 0.23-0.67staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/short  (36 shots, step 3)
 shot   set                              frames  result
 01     a01                              0-94    WARN 1  (LOOK_UNDERGROUND)
-02     a02                             95-219   WARN 2  (BEHIND SAFE_ZONE)
+02     a02                             95-219   WARN 3  (BEHIND SAFE_ZONE)
 03     a03                            220-312   WARN 1  (LOOK_UNDERGROUND)
 04     a04                            313-373   WARN 4  (LOOK_UNDERGROUND SAFE_ZONE)
 05     a05                            374-448   WARN 1  (OUT_OF_SET)
 06     a06                            449-518   WARN 2  (SAFE_ZONE)
 07     a07                            519-641   WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
-08     a08                            642-729   FAIL 1, WARN 3  (SEE)
-09     a09                            730-843   FAIL 2, WARN 10  (BLOCKED SEE)
+08     a08                            642-729   WARN 1  (LOOK_UNDERGROUND)
+09     a09                            730-843   WARN 8  (HEAD_CUT SAFE_ZONE)
 10     a10                            844-938   WARN 1  (SAFE_ZONE)
 11     a11                            939-1032  FAIL 1, WARN 4  (SEE_BLOCKED)
-12     a12                           1033-1132  FAIL 1, WARN 2  (HEAD_CUT)
+12     a12                           1033-1132  WARN 3  (SAFE_ZONE)
 13     a13                           1133-1204  FAIL 1, WARN 1  (SEE)
 14     a14                           1205-1264  FAIL 1, WARN 1  (OPEN)
-15     a15                           1265-1391  WARN 1  (BLOCKED)
+15     a15                           1265-1391  WARN 3  (BLOCKED HEAD_CUT SAFE_ZONE)
 16     a16                           1392-1492  WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
 17     a17                           1493-1588  WARN 2  (OUT_OF_SET SAFE_ZONE)
 18     a18                           1589-1679  WARN 1  (SAFE_ZONE)
@@ -2260,7 +2257,7 @@ shot   set                              frames  result
 23     a23                           2091-2169  FAIL 1, WARN 4  (SEE)
 24     a24                           2170-2283  WARN 3  (SAFE_ZONE)
 25     a25                           2284-2363  WARN 1  (SAFE_ZONE)
-26     a26                           2364-2463  FAIL 2, WARN 27  (SEE)
+26     a26                           2364-2463  WARN 14  (BEHIND BLOCKED HEAD_CUT SAFE_ZONE)
 27     a27                           2464-2542  WARN 3  (BLOCKED SAFE_ZONE)
 28     a28                           2543-2613  WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
 29     a29                           2614-2678  WARN 5  (LOOK_UNDERGROUND SAFE_ZONE)
@@ -2268,15 +2265,11 @@ shot   set                              frames  result
 31     a31                           2812-2920  WARN 2  (SAFE_ZONE)
 32     a32                           2921-3008  WARN 2  (SAFE_ZONE)
 33     a33                           3009-3096  WARN 3  (LOOK_UNDERGROUND SAFE_ZONE)
-34     a34                           3097-3194  WARN 1  (SAFE_ZONE)
+34     a34                           3097-3194  WARN 2  (SAFE_ZONE)
 35     a35                           3195-3289  WARN 1  (SAFE_ZONE)
 36     a36                           3290-3365  WARN 2  (LOOK_UNDERGROUND OUT_OF_SET)
 
-FAIL 08 f50         brother    SEE        brother not visible (off screen, behind the lens or behind a block) in 44 % of f0-87
-FAIL 09 f62-96      ravager    BLOCKED    head and chest hidden by a block (7.4 m / 7.4 m from the lens)  [worst f62]
-FAIL 09 f64         evoker     SEE        evoker not visible (off screen, behind the lens or behind a block) in 100 % of f64-113
 FAIL 11 f42         friend     SEE_BLOCKED another figure stands between camera and friend in 56 % of f0-93 (re-stage off-axis / 2-shot)
-FAIL 12 f56         me         HEAD_CUT   head cut by the frame edge (head x -0.03-0.24, y 0.26-0.41)
 FAIL 13 f12         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 84 % of f0-71
 FAIL 14 f0          camera     OPEN       frame 0 shows no figure and no `see` point (sky 0 %, wall within 4 m 89 % of the frame)
 FAIL 19 f0          brother    SEE_BLOCKED another figure stands between camera and brother in 64 % of f0-66 (re-stage off-axis / 2-shot)
@@ -2285,16 +2278,14 @@ FAIL 19 f48         me         SEE        me not visible (off screen, behind the
 FAIL 20 f78-123     me         HEAD_CUT   head cut by the frame edge (head x 0.05-0.18, y 0.94-1.00)  [worst f78]
 FAIL 21 f12         vex1       SEE        vex1 not visible (off screen, behind the lens or behind a block) in 38 % of f12-58
 FAIL 23 f15         vex1       SEE        vex1 not visible (off screen, behind the lens or behind a block) in 88 % of f15-78
-FAIL 26 f42         golem1     SEE        golem1 not visible (off screen, behind the lens or behind a block) in 55 % of f41-99
-FAIL 26 f72         ravager    SEE        ravager not visible (off screen, behind the lens or behind a block) in 43 % of f41-99
 FAIL 02 CAM_TELEPORT jumped pos 13.19m / look 11.80m from 01 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 03 CAM_TELEPORT jumped pos 8.77m / look 5.89m from 02 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 03 CAM_TELEPORT jumped pos 7.09m / look 8.55m from 02 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 04 CAM_TELEPORT jumped pos 1.66m / look 6.36m from 03 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 05 CAM_TELEPORT jumped pos 16.93m / look 15.54m from 04 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 06 CAM_TELEPORT jumped pos 19.26m / look 18.29m from 05 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 07 CAM_TELEPORT jumped pos 12.59m / look 7.99m from 06 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 09 CAM_TELEPORT jumped pos 5.98m / look 9.49m from 08 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 10 CAM_TELEPORT jumped pos 17.32m / look 12.25m from 09 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 10 CAM_TELEPORT jumped pos 4.20m / look 12.26m from 09 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 11 CAM_TELEPORT jumped pos 2.38m / look 2.75m from 10 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 12 CAM_TELEPORT jumped pos 3.65m / look 7.90m from 11 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 13 CAM_TELEPORT jumped pos 29.14m / look 34.84m from 12 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
@@ -2308,7 +2299,7 @@ FAIL 21 CAM_TELEPORT jumped pos 5.12m / look 3.48m from 20 (chain with from='pre
 FAIL 22 CAM_TELEPORT jumped pos 14.31m / look 13.73m from 21 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 24 CAM_TELEPORT jumped pos 4.35m / look 7.23m from 23 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 26 CAM_TELEPORT jumped pos 9.64m / look 11.74m from 25 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 27 CAM_TELEPORT jumped pos 9.84m / look 19.72m from 26 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 27 CAM_TELEPORT jumped pos 23.78m / look 24.80m from 26 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 28 CAM_TELEPORT jumped pos 5.05m / look 14.22m from 27 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 30 CAM_TELEPORT jumped pos 4.29m / look 4.26m from 29 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 31 CAM_TELEPORT jumped pos 4.32m / look 7.68m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
@@ -2316,12 +2307,21 @@ FAIL 33 CAM_TELEPORT jumped pos 2.95m / look 3.25m from 32 (chain with from='pre
 FAIL 34 CAM_TELEPORT jumped pos 6.09m / look 6.01m from 33 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 35 CAM_TELEPORT jumped pos 1.99m / look 1.93m from 34 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 36 CAM_TELEPORT jumped pos 1.56m / look 1.58m from 35 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL EXCESS_CUTS 10 hard cuts exceeds Zack D continuous maxCuts=3 (internal: 02@65, 09@62, 12@56, 15@55, 21@59, 26@39, 34@44)
-(110 WARN lines hidden; -v shows them)
-(not WARNed: 486 samples of figures mostly off frame or far specks, 0 of far / occluded extras behind blocks)
+(98 WARN lines hidden; -v shows them)
+(not WARNed: 419 samples of figures mostly off frame or far specks, 0 of far / occluded extras behind blocks)
 
-TOTAL: 45 FAIL, 110 WARN over 36 shots -> FAIL
+TOTAL: 38 FAIL, 98 WARN over 36 shots -> FAIL
 
+  33 f 60 me: x -0.05-0.26 y 0.23-0.67
+  33 f 64 me: x -0.07-0.23 y 0.23-0.66
+  33 f 68 me: x -0.11-0.18 y 0.22-0.65
+  33 f 72 me: x -0.14-0.14 y 0.23-0.64
+  33 f 76 me: x -0.15-0.13 y 0.23-0.64
+  33 f 80 me: x -0.16-0.12 y 0.23-0.63
+  33 f 84 me: x -0.16-0.11 y 0.23-0.63
+  33 f 87 me: x -0.16-0.11 y 0.23-0.63
+  34 f  0 friend: x 0.22-0.78 y 0.19-1.06
+  34 f  4 friend: x 0.22-0.78 y 0.19-1.06
   34 f  8 friend: x 0.22-0.79 y 0.19-1.06
   34 f 12 friend: x 0.21-0.79 y 0.19-1.07
   34 f 16 friend: x 0.21-0.79 y 0.19-1.09
@@ -2331,6 +2331,9 @@ TOTAL: 45 FAIL, 110 WARN over 36 shots -> FAIL
   34 f 32 friend: x 0.17-0.83 y 0.19-1.22
   34 f 36 friend: x 0.17-0.83 y 0.19-1.23
   34 f 40 friend: x 0.17-0.83 y 0.19-1.23
+  34 f 44 friend: x 0.17-0.83 y 0.19-1.23
+  34 f 48 friend: x 0.17-0.80 y 0.19-1.18
+  34 f 52 friend: x 0.17-0.63 y 0.21-0.92
   34 f  0 me: x 1.00-1.61 y 0.18-1.07
   34 f  4 me: x 1.00-1.61 y 0.18-1.07
   34 f  8 me: x 1.00-1.61 y 0.18-1.07
@@ -2342,6 +2345,10 @@ TOTAL: 45 FAIL, 110 WARN over 36 shots -> FAIL
   34 f 32 me: x 1.03-1.64 y 0.21-1.17
   34 f 36 me: x 1.03-1.65 y 0.21-1.17
   34 f 40 me: x 1.00-1.62 y 0.21-1.17
+  34 f 44 me: x 0.87-1.47 y 0.22-1.16
+  34 f 48 me: x 0.85-1.43 y 0.22-1.11
+  34 f 52 me: x 0.72-1.16 y 0.22-0.89
+  34 f 56 me: x 0.57-0.87 y 0.24-0.69
   34 f  0 keeper: x -0.92--0.37 y 0.15-0.98
   34 f  4 keeper: x -0.92--0.37 y 0.15-0.98
   34 f  8 keeper: x -0.93--0.38 y 0.15-0.98
@@ -2353,11 +2360,11 @@ TOTAL: 45 FAIL, 110 WARN over 36 shots -> FAIL
   34 f 32 keeper: x -1.45--0.77 y 0.09-1.23
   34 f 36 keeper: x -1.49--0.79 y 0.09-1.25
   34 f 40 keeper: x -1.50--0.81 y 0.09-1.25
-  34 f 44 keeper: x -0.48--0.18 y 0.21-0.66
-  34 f 48 keeper: x -0.50--0.19 y 0.21-0.66
-  34 f 52 keeper: x -0.54--0.22 y 0.20-0.67
-  34 f 56 keeper: x -0.53--0.21 y 0.20-0.67
-  34 f 60 keeper: x -0.52--0.21 y 0.20-0.67
+  34 f 44 keeper: x -1.46--0.83 y 0.13-1.18
+  34 f 48 keeper: x -1.40--0.78 y 0.13-1.14
+  34 f 52 keeper: x -1.05--0.53 y 0.14-0.93
+  34 f 56 keeper: x -0.62--0.27 y 0.19-0.71
+  34 f 60 keeper: x -0.53--0.21 y 0.20-0.67
   34 f 64 keeper: x -0.51--0.20 y 0.20-0.66
   34 f 68 keeper: x -0.48--0.18 y 0.21-0.66
   34 f 72 keeper: x -0.44--0.15 y 0.21-0.65
@@ -2379,10 +2386,10 @@ TOTAL: 45 FAIL, 110 WARN over 36 shots -> FAIL
   34 f 32 brother: x -1.30-0.64 y -0.37-2.63
   34 f 36 brother: x -1.23-0.74 y -0.39-2.67
   34 f 40 brother: x -1.30-0.62 y -0.37-2.62
-  34 f 44 brother: x -0.46--0.01 y 0.20-0.82
-  34 f 48 brother: x -0.43-0.02 y 0.20-0.83
-  34 f 52 brother: x -0.27-0.18 y 0.19-0.84
-  34 f 56 brother: x -0.24-0.21 y 0.19-0.83
+  34 f 44 brother: x -1.70--0.07 y -0.23-2.29
+  34 f 48 brother: x -1.51-0.01 y -0.19-2.13
+  34 f 52 brother: x -0.60-0.32 y 0.03-1.40
+  34 f 56 brother: x -0.28-0.23 y 0.17-0.91
   34 f 60 brother: x -0.26-0.18 y 0.19-0.83
   34 f 64 brother: x -0.29-0.14 y 0.19-0.82
   34 f 68 brother: x -0.34-0.08 y 0.20-0.80
@@ -2481,4 +2488,4 @@ TOTAL: 45 FAIL, 110 WARN over 36 shots -> FAIL
   36 f 68 golem1: x -3.73--3.10 y -0.01-0.58
   36 f 72 golem1: x -3.73--3.09 y -0.01-0.58
   36 f 75 golem1: x -3.73--3.09 y -0.01-0.58
-framing check: 2325 out-of-zone samples
+framing check: 2339 out-of-zone samples
