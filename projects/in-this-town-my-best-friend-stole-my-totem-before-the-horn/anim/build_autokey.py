@@ -1199,7 +1199,7 @@ def build() -> None:
     f_open = ck.w("27", "opened", 0.68)
     add(
         "27", set_name="tower-inside", subject="brother", shot="medium",
-        azimuth=-18, azimuth_to=14, elevation=6, elevation_to=4, fov=46, fov_to=40,
+        azimuth=30, azimuth_to=42, elevation=6, elevation_to=4, fov=46, fov_to=40,
         figs={
             "brother": {"walk": {"via": [[4.9, 0.0, 5.5], [5.0, 0.0, 3.3]], "start": 0, "speed": 0.11}, "look": [6.1, 1.4, 1.5]},
             "baker": {"walk": {"via": [[4.5, 0.0, 6.3], [4.3, 0.0, 4.0]], "start": 4, "speed": 0.10}, "look": [6.1, 1.4, 1.5]},
