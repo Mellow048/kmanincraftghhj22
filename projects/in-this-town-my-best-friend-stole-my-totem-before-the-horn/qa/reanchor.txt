@@ -1,7 +1,7 @@
 wrote gate-watch.voxel.json (3641 ops)
 wrote gate-watch-dawn.voxel.json (3648 ops)
 wrote river-market.voxel.json (2807 ops)
-wrote tower-inside.voxel.json (1167 ops)
+wrote tower-inside.voxel.json (1168 ops)
 wrote friend-porch.voxel.json (1813 ops)
 wrote anchors.json (36 shots)
 [safecraft WARN] Shot 04: ['guard1', 'keeper'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
@@ -13,7 +13,7 @@ wrote anchors.json (36 shots)
 [safecraft WARN] Shot 10: ['evoker', 'pil1', 'pil2', 'pil3'] disappeared in same spot/scene (river-market) — keep characters persistent!
 [safecraft WARN] Shot 12: ['ravager'] disappeared in same spot/scene (river-market) — keep characters persistent!
 [safecraft WARN] Shot 14: ['friend', 'guard2'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
-[safecraft WARN] Shot 22: 'me' teleported 2.9m ON CAMERA without a cut/travel ([4.4, 0.0, 3.1] -> [5.3, 3.25, 0.35])!
+[safecraft WARN] Shot 22: 'me' teleported 2.9m ON CAMERA without a cut/travel ([4.4, 0.0, 3.1] -> [5.3, 3.0, 0.35])!
 [safecraft WARN] Shot 23: 4 consecutive shots in the same area ('tower-inside', 1, 0) — move to a distinct location so you don't reuse 1 scene over & over!
 [safecraft WARN] Shot 24: 5 consecutive shots in the same area ('tower-inside', 1, 0) — move to a distinct location so you don't reuse 1 scene over & over!
 [safecraft WARN] Shot 24: ['vex1', 'vex2'] disappeared in same spot/scene (tower-inside) — keep characters persistent!

@@ -1,3 +1,4 @@
 $ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/qa_audio_guard.py in-this-town-my-best-friend-stole-my-totem-before-the-horn
 
-ffmpeg not found. Install ffmpeg, or:  pip install imageio-ffmpeg
+qa_audio_guard in-this-town-my-best-friend-stole-my-totem-before-the-horn: 112.20s (3366 f), 424 words, active 234.9 WPM, clip RMS spread 0.26 dB, sad window 36.07s
+  mix: -14.8 LUFS, TP -2.2 dB, voice/rest 15.2 dB
