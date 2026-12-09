@@ -1,12 +1,12 @@
 {
   "slug": "in-this-town-i-laughed-at-my-dads-rabbit-boots",
   "job": "stills",
-  "run_id": "48283893388",
-  "run_number": "441",
-  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48283893388",
-  "sha": "bda0fbb35bd161bd83a186f7a0a0db9182c38f9a",
+  "run_id": "48286274263",
+  "run_number": "442",
+  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48286274263",
+  "sha": "2f96fb57e8f7ac1a698dbaec2fa12b014da7d2a3",
   "audio_built": false,
-  "elapsed_s": 3.9,
+  "elapsed_s": 6.6,
   "failures": [
     "stage/build/mcq gate failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/build.py', 'in-this-town-i-laughed-at-my-dads-rabbit-boots', '--base', 'short']' returned non-zero exit status 1.; see qa/gate.txt"
   ]

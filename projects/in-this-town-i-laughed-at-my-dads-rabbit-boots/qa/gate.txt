@@ -1,18 +1,18 @@
 [safecraft WARN] Shot 03: ['me'] disappeared in same spot/scene (hearth-cabin) — keep characters persistent!
 [safecraft WARN] Shot 03: 'dad' teleported 4.1m ON CAMERA without a cut/travel ([2.6, 0.0, 2.55] -> [5.0, 0.0, -0.8])!
 [safecraft WARN] Shot 06: ['dad'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
-[safecraft WARN] Shot 06: 'guard2' teleported 3.0m ON CAMERA without a cut/travel ([-3.6, 0.0, 2.6] -> [-6.6, 0.0, 2.7])!
 [safecraft WARN] Shot 06: 'me' teleported 2.7m ON CAMERA without a cut/travel ([-2.2, 0.0, -0.5] -> [-2.2, 0.0, 2.2])!
+[safecraft WARN] Shot 06: 'guard2' teleported 3.0m ON CAMERA without a cut/travel ([-3.6, 0.0, 2.6] -> [-6.6, 0.0, 2.7])!
 [safecraft WARN] Shot 08: ['kidB', 'kidC', 'teacher'] disappeared in same spot/scene (school-drift) — keep characters persistent!
 [safecraft WARN] Shot 08: 'kidA' teleported 1.7m ON CAMERA without a cut/travel ([44.6, 0.0, 2.4] -> [44.0, 0.0, 4.0])!
 [safecraft WARN] Shot 10: ['dad'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 12: ['guard1', 'guard2'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
-[safecraft WARN] Shot 12: 'dad' teleported 6.2m ON CAMERA without a cut/travel ([2.9, 0.0, 4.0] -> [0.6, 0.0, -1.8])!
 [safecraft WARN] Shot 12: 'me' teleported 6.1m ON CAMERA without a cut/travel ([1.6, 0.0, 4.8] -> [-0.6, 0.0, -0.9])!
+[safecraft WARN] Shot 12: 'dad' teleported 6.2m ON CAMERA without a cut/travel ([2.9, 0.0, 4.0] -> [0.6, 0.0, -1.8])!
 [safecraft WARN] Shot 16: ['dad', 'me'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 17: ['vill1'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
-[safecraft WARN] Shot 17: 'hunt2' teleported 2.0m ON CAMERA without a cut/travel ([0.9, 0.0, 8.5] -> [1.1, 0.0, 6.5])!
 [safecraft WARN] Shot 17: 'hunt1' teleported 1.6m ON CAMERA without a cut/travel ([-0.6, 0.0, 7.8] -> [-0.7, 0.0, 6.2])!
+[safecraft WARN] Shot 17: 'hunt2' teleported 2.0m ON CAMERA without a cut/travel ([0.9, 0.0, 8.5] -> [1.1, 0.0, 6.5])!
 [safecraft WARN] Shot 23: ['me', 'mum'] disappeared in same spot/scene (snow-pass) — keep characters persistent!
 [safecraft WARN] Shot 23: 'dad' teleported 3.5m ON CAMERA without a cut/travel ([2.9, 0.0, 3.65] -> [2.4, 0.0, 0.2])!
 [safecraft WARN] Shot 24: ['golem', 'hunt1', 'hunt2'] disappeared in same spot/scene (snow-pass) — keep characters persistent!
@@ -25,9 +25,9 @@
 [safecraft WARN] Shot 31: 'me' teleported 2.6m ON CAMERA without a cut/travel ([2.1, 0.0, -0.3] -> [3.3, 0.0, 2.0])!
 [safecraft WARN] Shot 32: 'me' teleported 2.4m ON CAMERA without a cut/travel ([3.3, 0.0, 2.0] -> [1.0, 0.0, 1.3])!
 [safecraft WARN] Shot 34: ['hunt1', 'hunt2'] disappeared in same spot/scene (hearth-cabin) — keep characters persistent!
+[safecraft WARN] Shot 36: 'me' teleported 2.2m ON CAMERA without a cut/travel ([0.3, 0.0, 3.2] -> [0.5, 0.0, 1.0])!
 [safecraft WARN] Shot 36: 'dad' teleported 1.6m ON CAMERA without a cut/travel ([-0.2, 0.0, 2.2] -> [-0.3, 0.0, 0.6])!
 [safecraft WARN] Shot 36: 'mum' teleported 1.8m ON CAMERA without a cut/travel ([-1.9, 0.0, 4.4] -> [-2.0, 0.0, 2.6])!
-[safecraft WARN] Shot 36: 'me' teleported 2.2m ON CAMERA without a cut/travel ([0.3, 0.0, 3.2] -> [0.5, 0.0, 1.0])!
 [safecraft WARN] Shot 37: ['golem'] disappeared in same spot/scene (snow-gate-dawn) — keep characters persistent!
 wrote /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/anim/autokey.json (37 shots, synced project.json 1=01..37)
 shots: 37 | top-level cuts: ['07', '18', '35']
@@ -42,8 +42,11 @@ staged projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sets/snow-gate.vo
 validation: 0 errors, 0 warnings, 0 info
 staged projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sets/snow-pass.voxel.json -> public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/snow-pass (13 block types, 3687 visible blocks, 13 textures)
 validation: 0 errors, 0 warnings, 0 info
-autokey: unknown ease (valid: linear | inOut | cubicOut | expoOut | expoIn | backOut)
-  19.figs.hunt1.keys[3].ease = 'cubicIn'
-  19.figs.hunt2.keys[3].ease = 'cubicIn'
-  20.figs.hunt1.keys[2].ease = 'cubicIn'
-  25.figs.dad.keys[2].ease = 'cubicIn'
+mc-stage a07 failed:
+not staged: projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/anim/cast/a07.voxel.json has errors
+validation: 3 errors, 0 warnings, 0 info
+  error   VOXEL_SCHEMA: ids are kebab-case slugs
+  error   VOXEL_SCHEMA: ids are kebab-case slugs
+  error   VOXEL_SCHEMA: ids are kebab-case slugs
+
+
