@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "wpm": 235,
+  "gap": 0.25,
+  "voice": "en-US-GuyNeural",
+  "rate": "+0%",
+  "qa_scale": 0.375,
+  "force_qa": true,
+  "thumb_shots": ["12", "13"],
+  "thumb_offsets": [0.72, 0.45],
+  "thumb_pick": 0,
+  "thumb": {
+    "line1": "SHE STOLE",
+    "line2": "MY TOTEM",
+    "line1_color": "white",
+    "line2_color": "gold",
+    "pos": "top"
+  }
+}

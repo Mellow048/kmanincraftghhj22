@@ -187,6 +187,12 @@ for page, i0 in enumerate(range(0, len(items), per), 1):
 for old in qa.glob("sheet-*.png"):
     if str(old) not in sheets:
         old.unlink()
+import pathlib as _pl
+for old in qa.glob("thumb_*.jpg"):
+    old.unlink()
+for t in m["thumbs"]:
+    im = Image.open(t["file"]).convert("RGB")
+    im.resize((540, 960), Image.Resampling.LANCZOS).save(qa / f"thumb_{t['shotId']}_f{t['frame']}.jpg", quality=88)
 summary = [{k: v for k, v in x.items() if k != "file"} for x in items]
 (qa / "frames.json").write_text(json.dumps({"slug": m["slug"], "compId": m["compId"], "totalFrames": m["totalFrames"], "seconds": round(m["totalFrames"] / 30, 2), "sheets": [pathlib.Path(s).name for s in sheets], "thumbs": [{"shotId": t["shotId"], "frame": t["frame"]} for t in m["thumbs"]], "stills": summary}, indent=2) + "\\n")
 `;
