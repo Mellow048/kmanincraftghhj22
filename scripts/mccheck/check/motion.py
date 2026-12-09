@@ -79,6 +79,16 @@ def fx_shakes(d):
         if b.get("shake") is not False and b["f"] >= 0:
             amp, ln = b.get("shake") or [0.32, 10]
             out.append((b["f"], amp, ln))
+    # Keep in sync with src/minecraft/direction.ts fxShakes: shocks and heave/jolt effects move the camera too.
+    for s in d.get("shocks") or []:
+        if s.get("shake") is not False:
+            amp, ln = s.get("shake") or [0.3, 12]
+            out.append((s["f"], amp, ln))
+    for h in d.get("heaves") or []:
+        if h.get("shake") is not False:
+            amp, ln = h.get("shake") or [0.28, 12]
+            out.append((h["f"], amp, ln))
+            out.extend((j, 0.1, 6) for j in h.get("jolts") or [])
     return out
 
 

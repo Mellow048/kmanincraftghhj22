@@ -15,6 +15,10 @@ on:
         description: "Still scale"
         required: false
         default: "0.5"
+      capture_bases:
+        description: "Temporarily commit staged base geometry for local QA (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -46,6 +50,7 @@ jobs:
         env:
           COMPOSITION: ${{ inputs.composition }}
           CI_QA_PROBE: ${{ inputs.frames == 'probe' }}
+          CI_CAPTURE_STAGED_BASES: ${{ inputs.capture_bases }}
         run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
       - name: Verify contract

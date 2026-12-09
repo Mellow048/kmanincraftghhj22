@@ -19,6 +19,7 @@ import json
 import os
 import subprocess
 import sys
+import tarfile
 import time
 from pathlib import Path
 
@@ -205,6 +206,21 @@ def _post_inner(slug: str, cfg: dict, stage_error: BaseException | None, stage_l
 
     plan_dir = ROOT / "public" / "mc-preview" / slug / "short"
     plan_ready = (plan_dir / "plan.json").is_file() and (plan_dir / "direction.json").is_file()
+    if os.environ.get("CI_CAPTURE_STAGED_BASES") == "true" and plan_ready:
+        # A small, temporary archive lets a local FAST build use the real compiled block models. The normal
+        # Actions artifact may live on a host unavailable to a local sandbox; the branch's QA commit remains
+        # accessible. It contains only base-set geometry, no game textures or generated per-shot copies.
+        auto_spec = json.loads((proj / "anim" / "autokey.json").read_text(encoding="utf-8"))
+        bases = sorted({s.get("set") for s in (auto_spec.get("shots") or {}).values() if s.get("set")})
+        stage = plan_dir.parent
+        with tarfile.open(qa / "staged-bases.tar.gz", "w:gz") as archive:
+            for ident in bases:
+                for name in ("world.json", "backdrop.json"):
+                    path = stage / ident / name
+                    if path.is_file():
+                        archive.add(path, arcname=f"{ident}/{name}")
+            for name in ("plan.json", "direction.json"):
+                archive.add(plan_dir / name, arcname=f"short/{name}")
     if stage_error is not None and plan_ready:
         # Full WARN/FAIL detail (build.py truncates WARN lines) + visual contact sheets below so red-gate runs
         # still land inspectable frames on the branch; the run stays FAIL via st["failures"].
@@ -285,7 +301,8 @@ def _post_inner(slug: str, cfg: dict, stage_error: BaseException | None, stage_l
         lines += ["", "## Visual contact sheets"] + [f"- `projects/{slug}/qa/{s}`" for s in f.get("sheets") or []]
     if st["failures"]:
         lines += ["", "## Failures"] + [f"- {x}" for x in st["failures"]]
-    lines += ["", "_Agent note: framing, continuity gate, levels and LUFS/peak were verified programmatically and via contact sheets; an agent cannot literally listen to audio._"]
+    lines += ["", "_Audio levels were measured programmatically; audio was not literally auditioned. "
+              "The gate results above and any contact sheets are diagnostic, not a claim of visual approval._"]
     (qa / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     commit_and_push(slug, run_info)

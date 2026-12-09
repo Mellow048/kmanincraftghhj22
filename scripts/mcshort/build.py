@@ -19,6 +19,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from mcshort import autokey, core  # noqa: E402
 
 
+def gate_scope(keyed, all_shots):
+    """Use the full gate when every shot is keyed, including continuity and cut-count checks.
+
+    A shot list intentionally asks mcq for a partial, per-shot-only inspection, even when the list happens to
+    enumerate every shot. Preserve that behavior only for an actual partial build.
+    """
+    return [] if set(keyed) == set(all_shots) else [",".join(keyed)]
+
+
 def run_sections(S, nums):
     sys.path.insert(0, str(core.P / "anim"))
     done = []
@@ -68,5 +77,6 @@ if __name__ == "__main__":
     if sc.returncode:   # set staging is Wave A's: report it as NEW, never key around a stale set
         print(sc.stdout.rstrip() + "\n  ^ not the keyer's to fix: report as NEW (mc-builder world re-stages)")
     if "--no-gate" not in av and keyed:
-        r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(keyed)], cwd=core.ROOT)
+        r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}",
+                            *gate_scope(keyed, core.ORDER)], cwd=core.ROOT)
         raise SystemExit(r.returncode)

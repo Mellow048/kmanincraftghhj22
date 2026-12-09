@@ -334,7 +334,7 @@ def build() -> None:
         figs={
             "keeper": {"at": [-11.9, 0.0, 1.5], "facing": face_to([-11.9, 0, 1.5], [-11.0, 0.8, 0.3]), "look": [-11.0, 0.8, 0.3]},
             "drillguard": {"at": [-13.0, 0.0, 2.4], "facing": 10, "look": "cam"},
-            "guard2": {"at": [-13.6, 0.0, 4.8], "facing": 65, "look": eye_of("drillguard", [-13.0, 0.0, 2.4])},
+            "guard2": {"at": [-13.6, 0.0, 4.8], "facing": face_to([-13.6, 0.0, 4.8], [-13.0, 0.0, 2.4]), "look": eye_of("drillguard", [-13.0, 0.0, 2.4])},
         },
         acts={
             "keeper": [{"kind": "reach", "f": 2, "len": 22, "target": [-11.0, 0.6, 0.5]}, {"kind": "nod", "f": 14, "len": 12}],
@@ -352,8 +352,8 @@ def build() -> None:
                 {"item": "totem_of_undying", "f": 10, "from": [-11.0, 0.7, 0.5], "land": [-11.6, 1.0, -0.4], "spin": 0, "size": 1.25, "until": f_drill - 2},
             ],
             "bursts": [
-                {"f": f_save, "at": [-16.0, 2.2, 3.5], "colors": GOLD_GREEN, "n": 20, "speed": 2.6},
-                {"f": f_save + 5, "at": [-16.0, 1.5, 3.6], "colors": GOLD_GREEN, "n": 14, "speed": 1.8},
+                {"f": f_save, "at": [-13.0, 2.2, 2.4], "colors": GOLD_GREEN, "n": 20, "speed": 2.6},
+                {"f": f_save + 5, "at": [-13.0, 1.5, 2.4], "colors": GOLD_GREEN, "n": 14, "speed": 1.8},
             ],
             "blockProps": [cord([-11.0, 0.85, 0.65], RED, f1=f_drill - 2)],
         },
@@ -675,7 +675,7 @@ def build() -> None:
         azimuth=10, azimuth_to=-8, fov=42, fov_to=36,
         figs={
             "me": {"at": me12, "facing": 8, "look": "cam"},
-            "friend": {"walk": {"via": [[40.9, 0.0, 4.7], [40.9, 0.0, 4.7], [37.0, 0.0, 4.5]], "start": f_run12, "speed": 0.16}},
+            "friend": {"facing": face_to(fr12, me12), "walk": {"via": [[40.9, 0.0, 4.7], [40.9, 0.0, 4.7], [37.0, 0.0, 4.5]], "start": f_run12, "speed": 0.16}},
             "brother": {"at": [40.3, 0.0, 5.3], "facing": -60, "look": "friend"},
             "baker": {"at": [44.6, 0.0, 3.6], "facing": 60},
         },

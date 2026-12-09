@@ -126,13 +126,34 @@ def apply(sb, ck, reset_fn) -> None:  # noqa: C901
         see = list(comp.get("see") or [])
         see_ids = [it["id"] for it in see if it.get("id") in figs]
 
+        # Match cam_director.build_cam_keys: explicit starts take precedence, otherwise parts chain at the
+        # preceding end (not end+1); an unspecified intermediate end shares the remaining time evenly.
         part_ranges = []
+        cur = 0
         for i, p in enumerate(parts):
-            pf0 = frame_of(ck, sid, p.get("start", 0), 0) if i == 0 else part_ranges[-1][1] + 1
-            pf1 = frame_of(ck, sid, p.get("end"), n - 1) if i < len(parts) - 1 or "end" in p else n - 1
-            if i < len(parts) - 1 and "end" not in p:
-                pf1 = min(n - 1, pf0 + max(4, (n - 1 - pf0) // (len(parts) - i)))
-            part_ranges.append((pf0, max(pf0, pf1)))
+            pf0 = frame_of(ck, sid, p.get("start", p.get("at", cur)), cur) if ("start" in p or "at" in p) else cur
+            if i == len(parts) - 1 and "end" not in p:
+                pf1 = n - 1
+            elif "end" in p:
+                pf1 = frame_of(ck, sid, p["end"], n - 1)
+            elif "dur" in p:
+                pf1 = pf0 + max(3, round(float(p["dur"]) * 30))
+            else:
+                pf1 = pf0 + max(6, (n - 1 - pf0) // max(1, len(parts) - i))
+            pf0 = max(0, min(n - 2, pf0))
+            pf1 = max(pf0 + 1, min(n - 1, pf1))
+            part_ranges.append((pf0, pf1))
+            cur = pf1
+        timed_parts = sorted(zip(part_ranges, parts), key=lambda item: item[0][0])
+        parts = [p for _, p in timed_parts]
+        part_ranges = []
+        for i, ((pf0, pf1), _) in enumerate(timed_parts):
+            if i:
+                pf0 = part_ranges[-1][1]
+                pf1 = max(pf0 + 1, pf1)
+            if i == len(timed_parts) - 1:
+                pf1 = max(pf0 + 1, n - 1)
+            part_ranges.append((pf0, pf1))
 
         # 2) Featured participants vs pure scenery.
         featured: set[str] = set(see_ids)
@@ -171,7 +192,7 @@ def apply(sb, ck, reset_fn) -> None:  # noqa: C901
         # 4) Featured figures only needed in an earlier internal part: exit tag after their last see window.
         last_part_ids = set(_subj_ids(parts[-1].get("subject"), figs))
         if len(parts) > 1:
-            for fid in featured:
+            for fid in sorted(featured):
                 wins = []
                 for it in see:
                     if it.get("id") == fid:

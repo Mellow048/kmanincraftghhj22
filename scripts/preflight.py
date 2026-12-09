@@ -350,6 +350,23 @@ def _find_at_words(obj) -> list[str]:
 
 def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set[str],
                       sitting: set[str], cue_text: str, fail, warn) -> None:
+    # fxShakes spreads shake as a tuple in direction.ts; a numeric value crashes the renderer. Shock also
+    # dereferences at[] while the ring is active, so validate both the source spec and staged directions.
+    for kind in ("bolts", "booms", "shocks", "heaves"):
+        for idx, fx in enumerate(raw.get(kind) or []):
+            if not isinstance(fx, dict):
+                fail(f"shot {sid}: {kind}[{idx}] must be a dict")
+                continue
+            if kind == "shocks" and ("f" not in fx or not _is_v3(fx.get("at"))):
+                fail(f"shot {sid}: shocks[{idx}] requires 'f' and 'at' V3")
+            shake = fx.get("shake")
+            if shake is not None and shake is not False:
+                valid = (isinstance(shake, list) and len(shake) == 2 and
+                         all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in shake) and
+                         shake[0] >= 0 and shake[1] > 0)
+                if not valid:
+                    fail(f"shot {sid}: {kind}[{idx}].shake must be [amplitude, positive frame length] or false")
+
     # Cracks MUST be vertical wall face + from (NEVER box!)
     for idx, cr in enumerate(raw.get("cracks") or []):
         if not isinstance(cr, dict):
