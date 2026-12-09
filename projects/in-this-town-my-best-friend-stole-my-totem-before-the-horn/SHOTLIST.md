@@ -5,39 +5,39 @@ Top-level cuts: `08` (river market), `20` (tower interior), `32` (next-morning p
 
 | # | Narration | Frames | Word cues | Camera | Trans | Set |
 |---|-----------|--------|-----------|--------|-------|-----|
-| 01 | In this town, my best friend stole my totem right before the raid horn. | 0-99 (100 f) | @In(0) @my(21) @stole(39) @right(61) | three_quarter(hold) | HC | `gate-watch` |
-| 02 | Our parents beat evokers to get them. Each totem saved your life once. | 100-207 (108 f) | @Our(2) @evokers(24) @them(50) @saved(79) | prop_closeup(cut) → three_quarter(cut) | cut | `gate-watch` |
-| 03 | Raiders came back every year, so kids got their own at twelve. | 208-301 (94 f) | @Raiders(2) @every(24) @kids(54) @own(71) | two_shot(cut) | cut | `gate-watch` |
-| 04 | My brother was eleven, so he had none. | 302-372 (71 f) | @My(2) @was(18) @so(42) @had(54) | overhead(cut) | cut | `gate-watch` |
-| 05 | Our big gate stayed open while the watch bell rang. | 373-442 (70 f) | @Our(1) @gate(13) @open(25) @the(41) | wide(cut) | cut | `gate-watch` |
-| 06 | When the bell stopped, the guards let it drop. | 443-505 (63 f) | @When(2) @bell(14) @the(29) @let(40) | low_angle(cut) | cut | `gate-watch` |
-| 07 | My friend oiled the bell wheel all summer. The rope had burned her hands. | 506-607 (102 f) | @My(2) @the(20) @all(38) @rope(67) | prop_closeup(cut) | cut | `gate-watch` |
-| 08 | Raid week hadn't started, so my brother came outside with us. | 608-690 (83 f) | @Raid(1) @hadn't(13) @so(28) @brother(40) | lead_front(hold) | CUT | `river-market` |
-| 09 | Then a ravager burst from the trees by our market, with pillagers and an evoker. | 691-820 (130 f) | @Then(2) @burst(29) @trees(46) @market(64) | wide(cut) → low_angle(cut) | cut | `river-market` |
-| 10 | It flipped a fruit cart onto the baker before anyone blew the horn. | 821-921 (101 f) | @It(2) @fruit(19) @the(41) @anyone(68) | ground_level(cut) | cut | `river-market` |
-| 11 | While I lifted it off him, my friend hid something in my brother's coat. | 922-1027 (106 f) | @While(2) @it(20) @my(40) @something(58) | over_shoulder(cut) | cut | `river-market` |
-| 12 | Then she ripped my totem off its red string and ran into the watchtower. | 1028-1134 (107 f) | @Then(2) @my(20) @its(42) @and(59) | face_closeup(cut) → follow_rear(cut) | cut | `river-market` |
-| 13 | The door slammed, and our horn finally blew. | 1135-1200 (66 f) | @The(2) @slammed(14) @our(29) @finally(41) | low_angle(hold) | HC | `gate-watch` |
-| 14 | I thought she was hiding in there with my totem. | 1201-1275 (75 f) | @I(2) @she(14) @hiding(26) @there(42) | reaction_closeup(hold) | HC | `gate-watch` |
-| 15 | Arrows hit the stalls. I hid my brother under the stone bridge by the baker. | 1276-1395 (120 f) | @Arrows(2) @stalls(24) @my(49) @the(75) | medium(cut) → ground_level(cut) | cut | `river-market` |
-| 16 | Up the road, the keeper fell on the tower steps, and the bell stopped. | 1396-1500 (105 f) | @Up(2) @the(23) @on(45) @steps(67) | spot_distant(hold) | HC | `gate-watch` |
-| 17 | At the wall, our gate started dropping with families still outside. | 1501-1593 (93 f) | @At(2) @wall(14) @gate(28) @dropping(40) | low_angle(cut) | cut | `gate-watch` |
-| 18 | Through the tower window, I saw my friend climbing toward the bell. | 1594-1691 (98 f) | @Through(1) @window(23) @my(49) @toward(71) | over_shoulder(cut) | cut | `gate-watch` |
-| 19 | I told my brother to stay down and ran after her. | 1692-1772 (81 f) | @I(2) @my(14) @to(30) @down(42) | two_shot(cut) | cut | `river-market` |
-| 20 | She wasn't hiding. She was pulling the stuck rope with both burned hands. | 1773-1871 (99 f) | @She(2) @She(31) @the(53) @with(71) | wide(hold) | CUT | `tower-inside` |
-| 21 | Two vexes flew through the wall. Below us, the ravager rammed the tower. | 1872-1983 (112 f) | @Two(2) @through(20) @Below(45) @ravager(70) | dutch(cut) → low_angle(cut) | cut | `tower-inside` |
-| 22 | I pulled beside her, the wheel turned, and the big bell boomed. | 1984-2071 (88 f) | @I(2) @her(24) @turned(45) @big(65) | two_shot(cut) | cut | `tower-inside` |
-| 23 | One vex swung its sword and knocked her off the landing. | 2072-2148 (77 f) | @One(2) @swung(14) @sword(26) @knocked(38) | three_quarter(hold) | HC | `tower-inside` |
-| 24 | My totem flashed green and gold in her hand as she hit the hay. | 2149-2242 (94 f) | @My(1) @green(24) @in(41) @as(59) | high_angle(cut) | cut | `tower-inside` |
-| 25 | She lay still while gold sparks floated off her sleeve. | 2243-2308 (66 f) | @She(2) @still(13) @gold(25) @floated(37) | reaction_closeup(hold) | HC | `tower-inside` |
-| 26 | Wall archers shot the vexes, and our golems drove the ravager back. | 2309-2406 (98 f) | @Wall(2) @the(24) @our(45) @the(67) | spot_distant(cut) → wide(cut) | cut | `gate-watch` |
-| 27 | My brother ran in with the baker and opened his coat. | 2407-2491 (85 f) | @My(2) @ran(18) @with(30) @baker(42) | medium(hold) | HC | `tower-inside` |
-| 28 | Inside was her totem on its green string. | 2492-2555 (64 f) | @Inside(2) @her(18) @on(35) @green(47) | prop_closeup(cut) | cut | `tower-inside` |
-| 29 | She gave him hers before she took mine. | 2556-2613 (58 f) | @She(1) @him(13) @before(25) @took(41) | two_shot(hold) | HC | `tower-inside` |
-| 30 | The burned hands. The oil rag. Climbing toward the bell. | 2614-2702 (89 f) | @The(2) @hands(14) @oil(33) @Climbing(51) | prop_closeup(cut) → prop_closeup(push) → low_angle(pull) | cut | `tower-inside` |
-| 31 | "He had none," she whispered. "And the gate needed the bell." | 2703-2789 (87 f) | @He(2) @none(14) @whispered(29) @the(52) | two_shot(cut) | cut | `tower-inside` |
-| 32 | Next morning on her porch, my brother gave her totem back. | 2790-2877 (88 f) | @Next(1) @on(17) @porch(29) @brother(44) | two_shot(hold) | CUT | `friend-porch` |
-| 33 | "Next year you get your own," she said, tying it on her wrist. | 2878-2967 (90 f) | @Next(2) @get(19) @she(40) @it(61) | prop_closeup(cut) → two_shot(pull) | cut | `friend-porch` |
-| 34 | When the practice bell rang, she flinched, so I held the rope with her. | 2968-3067 (100 f) | @When(1) @bell(24) @flinched(44) @held(65) | face_closeup(cut) → two_shot(cut) | cut | `gate-watch-dawn` |
-| 35 | My best friend stole my totem, and used it to keep our gate open. | 3068-3168 (101 f) | @My(2) @stole(19) @and(45) @to(62) | wide(hold) | HC | `gate-watch-dawn` |
-| 36 | Subscribe if you have a friend who'd hold the rope too. | 3169-3255 (87 f) | @Subscribe(2) @you(18) @a(30) @who'd(42) | three_quarter(hold) | HC | `gate-watch-dawn` |
+| 01 | In this town, my best friend stole my totem right before the raid horn. | 0-94 (95 f) | @In(0) @my(18) @stole(32) @right(51) | three_quarter(hold) | HC | `gate-watch` |
+| 02 | Our parents beat evokers to get them. Each totem saved your life once. | 95-219 (125 f) | @Our(1) @evokers(22) @them(40) @saved(81) | prop_closeup(cut) → three_quarter(cut) | cut | `gate-watch` |
+| 03 | Raiders came back every year, so kids got their own at twelve. | 220-312 (93 f) | @Raiders(1) @every(21) @kids(42) @own(58) | two_shot(cut) | cut | `gate-watch` |
+| 04 | My brother was eleven, so he had none. | 313-373 (61 f) | @My(2) @was(15) @so(33) @had(40) | overhead(cut) | cut | `gate-watch` |
+| 05 | Our big gate stayed open while the watch bell rang. | 374-448 (75 f) | @Our(1) @gate(11) @open(24) @the(35) | wide(cut) | cut | `gate-watch` |
+| 06 | When the bell stopped, the guards let it drop. | 449-518 (70 f) | @When(2) @bell(8) @the(26) @let(37) | low_angle(cut) | cut | `gate-watch` |
+| 07 | My friend oiled the bell wheel all summer. The rope had burned her hands. | 519-641 (123 f) | @My(2) @the(19) @all(34) @rope(72) | prop_closeup(cut) | cut | `gate-watch` |
+| 08 | Raid week hadn't started, so my brother came outside with us. | 642-729 (88 f) | @Raid(1) @hadn't(11) @so(32) @brother(38) | lead_front(hold) | CUT | `river-market` |
+| 09 | Then a ravager burst from the trees by our market, with pillagers and an evoker. | 730-843 (114 f) | @Then(2) @burst(21) @trees(34) @market(49) | wide(cut) → low_angle(cut) | cut | `river-market` |
+| 10 | It flipped a fruit cart onto the baker before anyone blew the horn. | 844-938 (95 f) | @It(2) @fruit(15) @the(33) @anyone(52) | ground_level(cut) | cut | `river-market` |
+| 11 | While I lifted it off him, my friend hid something in my brother's coat. | 939-1032 (94 f) | @While(1) @it(16) @my(31) @something(44) | over_shoulder(cut) | cut | `river-market` |
+| 12 | Then she ripped my totem off its red string and ran into the watchtower. | 1033-1132 (100 f) | @Then(2) @my(17) @its(34) @and(53) | face_closeup(cut) → follow_rear(cut) | cut | `river-market` |
+| 13 | The door slammed, and our horn finally blew. | 1133-1204 (72 f) | @The(2) @slammed(11) @our(27) @finally(37) | low_angle(hold) | HC | `gate-watch` |
+| 14 | I thought she was hiding in there with my totem. | 1205-1264 (60 f) | @I(2) @she(10) @hiding(18) @there(29) | reaction_closeup(hold) | HC | `gate-watch` |
+| 15 | Arrows hit the stalls. I hid my brother under the stone bridge by the baker. | 1265-1391 (127 f) | @Arrows(2) @stalls(18) @my(59) @the(76) | medium(cut) → ground_level(cut) | cut | `river-market` |
+| 16 | Up the road, the keeper fell on the tower steps, and the bell stopped. | 1392-1492 (101 f) | @Up(2) @the(21) @on(38) @steps(51) | spot_distant(hold) | HC | `gate-watch` |
+| 17 | At the wall, our gate started dropping with families still outside. | 1493-1588 (96 f) | @At(2) @wall(10) @gate(24) @dropping(38) | low_angle(cut) | cut | `gate-watch` |
+| 18 | Through the tower window, I saw my friend climbing toward the bell. | 1589-1679 (91 f) | @Through(1) @window(19) @my(38) @toward(57) | over_shoulder(cut) | cut | `gate-watch` |
+| 19 | I told my brother to stay down and ran after her. | 1680-1746 (67 f) | @I(2) @my(12) @to(24) @down(32) | two_shot(cut) | cut | `river-market` |
+| 20 | She wasn't hiding. She was pulling the stuck rope with both burned hands. | 1747-1870 (124 f) | @She(2) @She(45) @the(62) @with(78) | wide(hold) | CUT | `tower-inside` |
+| 21 | Two vexes flew through the wall. Below us, the ravager rammed the tower. | 1871-1999 (129 f) | @Two(2) @through(22) @Below(59) @ravager(79) | dutch(cut) → low_angle(cut) | cut | `tower-inside` |
+| 22 | I pulled beside her, the wheel turned, and the big bell boomed. | 2000-2090 (91 f) | @I(2) @her(21) @turned(35) @big(53) | two_shot(cut) | cut | `tower-inside` |
+| 23 | One vex swung its sword and knocked her off the landing. | 2091-2169 (79 f) | @One(1) @swung(15) @sword(26) @knocked(36) | three_quarter(hold) | HC | `tower-inside` |
+| 24 | My totem flashed green and gold in her hand as she hit the hay. | 2170-2283 (114 f) | @My(2) @green(23) @in(39) @as(50) | high_angle(cut) | cut | `tower-inside` |
+| 25 | She lay still while gold sparks floated off her sleeve. | 2284-2363 (80 f) | @She(2) @still(10) @gold(22) @floated(37) | reaction_closeup(hold) | HC | `tower-inside` |
+| 26 | Wall archers shot the vexes, and our golems drove the ravager back. | 2364-2463 (100 f) | @Wall(2) @the(23) @our(43) @the(62) | spot_distant(cut) → wide(cut) | cut | `gate-watch` |
+| 27 | My brother ran in with the baker and opened his coat. | 2464-2542 (79 f) | @My(2) @ran(15) @with(24) @baker(30) | medium(hold) | HC | `tower-inside` |
+| 28 | Inside was her totem on its green string. | 2543-2613 (71 f) | @Inside(2) @her(18) @on(31) @green(38) | prop_closeup(cut) | cut | `tower-inside` |
+| 29 | She gave him hers before she took mine. | 2614-2678 (65 f) | @She(2) @him(12) @before(22) @took(34) | two_shot(hold) | HC | `tower-inside` |
+| 30 | The burned hands. The oil rag. Climbing toward the bell. | 2679-2811 (133 f) | @The(2) @hands(14) @oil(49) @Climbing(87) | prop_closeup(cut) → prop_closeup(push) → low_angle(pull) | cut | `tower-inside` |
+| 31 | "He had none," she whispered. "And the gate needed the bell." | 2812-2920 (109 f) | @He(2) @none(10) @whispered(26) @the(61) | two_shot(cut) | cut | `tower-inside` |
+| 32 | Next morning on her porch, my brother gave her totem back. | 2921-3008 (88 f) | @Next(2) @on(15) @porch(22) @brother(38) | two_shot(hold) | CUT | `friend-porch` |
+| 33 | "Next year you get your own," she said, tying it on her wrist. | 3009-3096 (88 f) | @Next(1) @get(17) @she(33) @it(53) | prop_closeup(cut) → two_shot(pull) | cut | `friend-porch` |
+| 34 | When the practice bell rang, she flinched, so I held the rope with her. | 3097-3194 (98 f) | @When(2) @bell(18) @flinched(38) @held(57) | face_closeup(cut) → two_shot(cut) | cut | `gate-watch-dawn` |
+| 35 | My best friend stole my totem, and used it to keep our gate open. | 3195-3289 (95 f) | @My(1) @stole(18) @and(41) @to(52) | wide(hold) | HC | `gate-watch-dawn` |
+| 36 | Subscribe if you have a friend who'd hold the rope too. | 3290-3365 (76 f) | @Subscribe(2) @you(19) @a(26) @who'd(35) | three_quarter(hold) | HC | `gate-watch-dawn` |

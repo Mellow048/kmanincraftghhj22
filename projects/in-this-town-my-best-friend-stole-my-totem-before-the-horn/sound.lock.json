@@ -1,0 +1,160 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-my-best-friend-stole-my-totem-before-the-horn",
+  "mix": "projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/audio/mix.mp3",
+  "seconds": 112.2,
+  "built_from": {
+    "timing.json": "9df7f538c5b63ab4343225ad7a463d3a65891386",
+    "sound.json": "01168199f4c8951d05b1149e73b68125c003b009",
+    "narration.mp3": "3ce28878f709f7e9315c47070a34fafdbb375ac9"
+  },
+  "mix_sha1": "f3482f1c424ff7f00bbd78371b03638369fc7c36",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "04",
+      "mood": "curious",
+      "at": 10.43
+    },
+    {
+      "from": "07",
+      "mood": "curious",
+      "at": 17.3
+    },
+    {
+      "from": "09",
+      "mood": "tense",
+      "at": 24.33
+    },
+    {
+      "from": "13",
+      "mood": "tense",
+      "at": 37.77
+    },
+    {
+      "from": "18",
+      "mood": "curious",
+      "at": 52.97
+    },
+    {
+      "from": "20",
+      "mood": "tense",
+      "at": 58.23
+    },
+    {
+      "from": "22",
+      "mood": "hope",
+      "at": 66.67
+    },
+    {
+      "from": "23",
+      "mood": "tense",
+      "at": 69.7
+    },
+    {
+      "from": "24",
+      "mood": "none",
+      "at": 72.88
+    },
+    {
+      "from": "25",
+      "mood": "sad",
+      "at": 76.13,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "33",
+      "mood": "hope",
+      "at": 100.3,
+      "track": "assets/music/in_this_town_sad.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 7,
+  "measured": {
+    "musicUnderVoiceDb": 16.8,
+    "secondsWithoutMusic": 3.3,
+    "bedsUnderVoiceDb": 26.3,
+    "sfx": 118,
+    "sfxPerMinute": 63.1,
+    "sfxKinds": 27,
+    "longestGapSeconds": 5.9,
+    "longestGapAt": 92.2,
+    "sfxBuried": 47,
+    "voiceOverRestMedianDb": 15.2,
+    "voiceOverRestWorstDb": 3.6,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.6,
+        "t": 90.0,
+        "cue": "30",
+        "sounding": [
+          "rustle"
+        ]
+      },
+      {
+        "db": 6.6,
+        "t": 41.8,
+        "cue": "14",
+        "sounding": [
+          "bell",
+          "zip"
+        ]
+      },
+      {
+        "db": 6.8,
+        "t": 68.9,
+        "cue": "22",
+        "sounding": [
+          "bell",
+          "whoosh_low"
+        ]
+      },
+      {
+        "db": 7.7,
+        "t": 14.2,
+        "cue": "05",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 8.4,
+        "t": 102.5,
+        "cue": "33",
+        "sounding": []
+      },
+      {
+        "db": 9.8,
+        "t": 73.4,
+        "cue": "24",
+        "sounding": [
+          "power_up",
+          "sparkle"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.2
+  },
+  "failures": []
+}

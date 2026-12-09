@@ -1,0 +1,58 @@
+  01-hook          47 word spans (16.54s speech)
+  02-bell-rule     33 word spans (11.22s speech)
+  03-market-attack 85 word spans (27.67s speech)
+  04-gate-drops    63 word spans (21.33s speech)
+  05-tower         63 word spans (22.16s speech)
+  06-truth         70 word spans (27.75s speech)
+  07-morning       63 word spans (19.31s speech)
+edge_align: 7/7 clips with exact WordBoundary sidecars
+  voice as recorded: 174 words/min over 146.0s  ->  tempo x1.348
+  01-hook         12.26s   47 words  aligned
+  02-bell-rule     8.33s   33 words  aligned
+  03-market-attack  20.52s   85 words  aligned
+  04-gate-drops   15.83s   63 words  aligned
+  05-tower        16.44s   63 words  aligned
+  06-truth        20.59s   70 words  aligned
+  07-morning      14.31s   63 words  aligned
+
+  36 shots, 424 words, 112.2s, 228 words/min (word times: aligned)
+  shot length: shortest 2.00s, median 3.13s, longest 4.43s
+  pauses: max internal 0.66s (trimmed 0 TTS dead gaps > 0.43s)
+  ! long internal pause 0.66s at 3.21s (horn. -> Our)
+  ! long internal pause 0.66s at 5.34s (them. -> Each)
+  ! long internal pause 0.64s at 7.38s (once. -> Raiders)
+  ! long internal pause 0.66s at 10.49s (twelve. -> My)
+  ! long internal pause 0.66s at 15.02s (rang. -> When)
+  ! long internal pause 0.65s at 17.36s (drop. -> My)
+  ! long internal pause 0.66s at 19.58s (summer. -> The)
+  ! long internal pause 0.65s at 24.40s (us. -> Then)
+  ! long internal pause 0.65s at 28.19s (evoker. -> It)
+  ! long internal pause 0.66s at 31.34s (horn. -> While)
+  ! long internal pause 0.65s at 34.50s (coat. -> Then)
+  ! long internal pause 0.66s at 37.82s (watchtower. -> The)
+  ! long internal pause 0.65s at 40.22s (blew. -> I)
+  ! long internal pause 0.66s at 43.85s (stalls. -> I)
+  ! long internal pause 0.65s at 46.47s (baker. -> Up)
+  ! long internal pause 0.66s at 49.84s (stopped. -> At)
+  ! long internal pause 0.66s at 53.01s (outside. -> Through)
+  ! long internal pause 0.66s at 56.07s (bell. -> I)
+  ! long internal pause 0.65s at 59.75s (hiding. -> She)
+  ! long internal pause 0.64s at 62.42s (hands. -> Two)
+  ! long internal pause 0.65s at 64.34s (wall. -> Below)
+  ! long internal pause 0.66s at 66.73s (tower. -> I)
+  ! long internal pause 0.65s at 69.75s (boomed. -> One)
+  ! long internal pause 0.66s at 72.40s (landing. -> My)
+  ! long internal pause 0.65s at 78.86s (sleeve. -> Wall)
+  ! long internal pause 0.65s at 82.20s (back. -> My)
+  ! long internal pause 0.65s at 84.82s (coat. -> Inside)
+  ! long internal pause 0.66s at 87.21s (string. -> She)
+  ! long internal pause 0.66s at 89.36s (mine. -> The)
+  ! long internal pause 0.64s at 90.82s (hands. -> The)
+  ! long internal pause 0.65s at 92.19s (rag. -> Climbing)
+  ! long internal pause 0.64s at 93.78s (bell. -> "He)
+  ! long internal pause 0.65s at 95.63s (whispered. -> "And)
+  ! long internal pause 0.66s at 100.35s (back. -> "Next)
+  ! long internal pause 0.66s at 103.30s (wrist. -> When)
+  ! long internal pause 0.66s at 106.54s (her. -> My)
+  ! long internal pause 0.65s at 109.72s (open. -> Subscribe)
+  wrote projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/audio/timing.json and public/projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/audio/narration.mp3

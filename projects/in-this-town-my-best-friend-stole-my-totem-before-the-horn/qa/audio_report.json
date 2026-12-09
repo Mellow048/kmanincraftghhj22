@@ -1,0 +1,81 @@
+{
+  "slug": "in-this-town-my-best-friend-stole-my-totem-before-the-horn",
+  "duration": 112.2,
+  "totalFrames": 3366,
+  "words": 424,
+  "activeSpeechSeconds": 108.294,
+  "activeWpm": 234.9,
+  "clipActiveRmsSpreadDb": 0.26,
+  "clips": [
+    {
+      "clip": "01-hook",
+      "at": 0.0,
+      "wait": 0.0,
+      "seconds": 12.264,
+      "timing": "aligned",
+      "activeRmsDb": -14.1
+    },
+    {
+      "clip": "02-bell-rule",
+      "at": 12.514,
+      "wait": 0.0,
+      "seconds": 8.334,
+      "timing": "aligned",
+      "activeRmsDb": -14.15
+    },
+    {
+      "clip": "03-market-attack",
+      "at": 21.448,
+      "wait": 0.35,
+      "seconds": 20.525,
+      "timing": "aligned",
+      "activeRmsDb": -14.15
+    },
+    {
+      "clip": "04-gate-drops",
+      "at": 42.223,
+      "wait": 0.0,
+      "seconds": 15.829,
+      "timing": "aligned",
+      "activeRmsDb": -14.26
+    },
+    {
+      "clip": "05-tower",
+      "at": 58.302,
+      "wait": 0.0,
+      "seconds": 16.443,
+      "timing": "aligned",
+      "activeRmsDb": -14.26
+    },
+    {
+      "clip": "06-truth",
+      "at": 76.195,
+      "wait": 1.2,
+      "seconds": 20.588,
+      "timing": "aligned",
+      "activeRmsDb": -14.36
+    },
+    {
+      "clip": "07-morning",
+      "at": 97.434,
+      "wait": 0.4,
+      "seconds": 14.311,
+      "timing": "aligned",
+      "activeRmsDb": -14.2
+    }
+  ],
+  "sadWindowSeconds": 36.07,
+  "longGaps": [],
+  "mix": {
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "voiceOverRestMedianDb": 15.2,
+    "musicUnderVoiceDb": 16.8,
+    "secondsWithoutMusic": 3.3,
+    "limiterMaxDb": 0.2,
+    "failures": []
+  },
+  "fails": [],
+  "warns": [],
+  "note": "Numbers & stills checked by agent; an agent cannot literally listen to audio."
+}

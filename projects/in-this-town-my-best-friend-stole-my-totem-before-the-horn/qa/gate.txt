@@ -1,0 +1,38 @@
+[safecraft WARN] Shot 04: ['guard1', 'keeper'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
+[safecraft WARN] Shot 04: 'friend' teleported 3.7m ON CAMERA without a cut/travel ([-8.4, 0.0, 2.9] -> [-5.4, 0.0, 5.0])!
+[safecraft WARN] Shot 04: 'me' teleported 4.2m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.8, 0.0, 5.8])!
+[safecraft WARN] Shot 05: ['brother', 'friend', 'me'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
+[safecraft WARN] Shot 06: ['fam1'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
+[safecraft WARN] Shot 09: ['baker', 'brother', 'fam2', 'friend', 'me'] disappeared in same spot/scene (river-market) — keep characters persistent!
+[safecraft WARN] Shot 10: ['evoker', 'pil1', 'pil2', 'pil3'] disappeared in same spot/scene (river-market) — keep characters persistent!
+[safecraft WARN] Shot 12: ['ravager'] disappeared in same spot/scene (river-market) — keep characters persistent!
+[safecraft WARN] Shot 14: ['friend', 'guard2'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
+[safecraft WARN] Shot 22: 'me' teleported 2.9m ON CAMERA without a cut/travel ([4.4, 0.0, 3.1] -> [5.3, 3.25, 0.35])!
+[safecraft WARN] Shot 23: 4 consecutive shots in the same area ('tower-inside', 1, 0) — move to a distinct location so you don't reuse 1 scene over & over!
+[safecraft WARN] Shot 24: 5 consecutive shots in the same area ('tower-inside', 1, 0) — move to a distinct location so you don't reuse 1 scene over & over!
+[safecraft WARN] Shot 24: ['vex1', 'vex2'] disappeared in same spot/scene (tower-inside) — keep characters persistent!
+[safecraft WARN] Shot 25: 6 consecutive shots in the same area ('tower-inside', 1, 0) — move to a distinct location so you don't reuse 1 scene over & over!
+[safecraft WARN] Shot 25: 'me' teleported 2.5m ON CAMERA without a cut/travel ([5.4, 3.0, 0.2] -> [5.0, 0.0, 2.7])!
+[safecraft WARN] Shot 28: ['baker', 'friend'] disappeared in same spot/scene (tower-inside) — keep characters persistent!
+[safecraft WARN] Shot 30: ['brother'] disappeared in same spot/scene (tower-inside) — keep characters persistent!
+[safecraft WARN] Shot 36: ['baker', 'golem2', 'guard1'] disappeared in same spot/scene (gate-watch-dawn) — keep characters persistent!
+wrote /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/anim/autokey.json (36 shots, synced project.json 1=01..36)
+shots: 36 | top-level cuts: ['08', '20', '32']
+preflight: 1 project(s), 0 FAIL, 0 WARN
+staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/friend-porch.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/friend-porch (17 block types, 1804 visible blocks, 21 textures)
+validation: 0 errors, 0 warnings, 0 info
+staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/gate-watch-dawn.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/gate-watch-dawn (28 block types, 3612 visible blocks, 36 textures)
+validation: 0 errors, 0 warnings, 0 info
+staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/gate-watch.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/gate-watch (27 block types, 3606 visible blocks, 35 textures)
+validation: 0 errors, 0 warnings, 0 info
+staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/river-market.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/river-market (19 block types, 2804 visible blocks, 28 textures)
+validation: 0 errors, 0 warnings, 0 info
+staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/tower-inside.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/tower-inside (16 block types, 1148 visible blocks, 23 textures)
+validation: 0 errors, 0 warnings, 0 info
+mc-stage a01 failed:
+not staged: projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/anim/cast/a01.voxel.json has errors
+validation: 1 errors, 1 warnings, 0 info
+  error   INSIDE_BLOCK: mob "golem1" at [-8.6,0,-0.5] is inside block "barrel" at [-9,0,-1] (height 2.7)
+  warning MOB_NOT_BUILT: mob "iron_golem" is in the manifest but the mob library cannot draw it yet (drawn as a marker box)
+
+

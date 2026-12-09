@@ -1,0 +1,32 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/sound.py build in-this-town-my-best-friend-stole-my-totem-before-the-horn
+
+
+in-this-town-my-best-friend-stole-my-totem-before-the-horn: the mix, in numbers. Levels are as a phone plays them, against the voice.
+  music      16.8 dB under the voice while it speaks. No music for 3.3s of the film.
+  beds       26.3 dB under the voice
+  effects    118 (63 a minute, 27 kinds). Longest stretch with none: 5.9s, from 92.2s.
+             47 cannot be heard: they are under the music and the beds. Raise them ("trim": 3) or cut them:
+                 89.8s [30] rustle: 8.9 dB under
+                 61.2s [20] rustle: 8.7 dB under
+                 41.0s [14] thud: 7.1 dB under
+                 44.0s [15] step_stone: 7.1 dB under
+                 92.2s [30] step_wood: 6.8 dB under
+                 77.1s [25] sparkle: 6.3 dB under
+                  5.7s [02] thud: 6.2 dB under
+                 33.4s [11] rustle: 6.0 dB under
+                104.5s [34] swish: 5.8 dB under
+                110.6s [36] rustle: 5.8 dB under
+  the words  the voice is 15.2 dB over everything else (median). The worst half seconds:
+                 3.6 dB at  90.0s [30]  rustle
+                 6.6 dB at  41.8s [14]  bell, zip
+                 6.8 dB at  68.9s [22]  bell, whoosh_low
+                 7.7 dB at  14.2s [05]  bell
+                 8.4 dB at 102.5s [33]  
+  the file   -14.8 LUFS, true peak -2.2 dB. Raised -1.4 dB; the limiter took off at most 0.2 dB, and over 1 dB for 0.0% of the film.
+
+  wrote projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/audio/mix.mp3  (2.7 MB)
+  wrote projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sound.lock.json
+  wrote out/sound/in-this-town-my-best-friend-stole-my-totem-before-the-horn/effects.txt: every effect, and whether it can be heard
+  wrote out/sound/in-this-town-my-best-friend-stole-my-totem-before-the-horn/timeline.png: the mix as a picture. Look at it
+
+OK by the numbers. Nobody has LISTENED to this: an agent cannot. Say so when you hand the film over.
