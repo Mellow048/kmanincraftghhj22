@@ -10446,8 +10446,8 @@
      "exit:golem2@0-18",
      "exit:ravager@0-18",
      "lead:archer1",
-     "exit:archer1@40-end",
-     "exit:archer2@41-end"
+     "exit:archer2@41-end",
+     "exit:archer1@40-end"
     ],
     "shocks": [
      {
