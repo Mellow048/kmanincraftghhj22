@@ -812,7 +812,7 @@ def build() -> None:
     f_hit16 = ck.w("16", "fell", 0.48)
     add(
         "16", set_name="gate-watch", subject="keeper", shot="spot_distant",
-        azimuth=-18, azimuth_to=10, elevation=12, elevation_to=6, fov=50, fov_to=36,
+        azimuth=30, azimuth_to=42, elevation=12, elevation_to=6, fov=50, fov_to=36,
         figs={
             "keeper": {"keys": [
                 {"f": 0, "at": [5.4, 0.0, 3.6], "facing": 25, "look": [5.5, 2.4, 2.8]},
@@ -842,7 +842,7 @@ def build() -> None:
     n17 = ck.n("17")
     add(
         "17", set_name="gate-watch", subject={"at": [-4.0, 1.6, -4.6], "facing": 0, "h": 3.0, "min_d": 6.6}, shot="low_angle",
-        azimuth=-18, azimuth_to=-8, elevation=-2, elevation_to=4, fov=48, fov_to=44,
+        azimuth=180, azimuth_to=192, elevation=-2, elevation_to=4, fov=48, fov_to=44,
         figs={
             "fam1": {"walk": {"via": [[-5.1, 0.0, -10.0], [-5.0, 0.0, -6.6]], "start": 2, "speed": 0.12}},
             "fam2": {"walk": {"via": [[-3.1, 0.0, -10.4], [-3.4, 0.0, -7.0]], "start": 4, "speed": 0.12}},
