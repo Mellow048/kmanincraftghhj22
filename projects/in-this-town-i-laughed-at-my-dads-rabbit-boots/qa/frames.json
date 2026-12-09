@@ -1,0 +1,260 @@
+{
+  "slug": "in-this-town-i-laughed-at-my-dads-rabbit-boots",
+  "compId": "InThisTownILaughedAtMyDadsRabbitBoots",
+  "totalFrames": 3156,
+  "seconds": 105.2,
+  "sheets": [
+    "sheet-1.png",
+    "sheet-2.png",
+    "sheet-3.png",
+    "sheet-4.png"
+  ],
+  "thumbs": [
+    {
+      "shotId": "17",
+      "frame": 1379
+    },
+    {
+      "shotId": "17",
+      "frame": 1395
+    },
+    {
+      "shotId": "20",
+      "frame": 1640
+    },
+    {
+      "shotId": "20",
+      "frame": 1661
+    }
+  ],
+  "stills": [
+    {
+      "shotId": "01",
+      "frame": 10,
+      "tag": "mid",
+      "set": "a01"
+    },
+    {
+      "shotId": "02",
+      "frame": 118,
+      "tag": "mid",
+      "set": "a02"
+    },
+    {
+      "shotId": "03",
+      "frame": 198,
+      "tag": "mid",
+      "set": "a03"
+    },
+    {
+      "shotId": "04",
+      "frame": 282,
+      "tag": "mid",
+      "set": "a04"
+    },
+    {
+      "shotId": "05",
+      "frame": 381,
+      "tag": "mid",
+      "set": "a05"
+    },
+    {
+      "shotId": "06",
+      "frame": 475,
+      "tag": "mid",
+      "set": "a06"
+    },
+    {
+      "shotId": "07",
+      "frame": 557,
+      "tag": "fx+6",
+      "set": "a07"
+    },
+    {
+      "shotId": "08",
+      "frame": 632,
+      "tag": "mid",
+      "set": "a08"
+    },
+    {
+      "shotId": "09",
+      "frame": 717,
+      "tag": "mid",
+      "set": "a09"
+    },
+    {
+      "shotId": "10",
+      "frame": 813,
+      "tag": "mid",
+      "set": "a10"
+    },
+    {
+      "shotId": "11",
+      "frame": 907,
+      "tag": "mid",
+      "set": "a11"
+    },
+    {
+      "shotId": "12",
+      "frame": 988,
+      "tag": "mid",
+      "set": "a12"
+    },
+    {
+      "shotId": "13",
+      "frame": 1062,
+      "tag": "mid",
+      "set": "a13"
+    },
+    {
+      "shotId": "14",
+      "frame": 1136,
+      "tag": "mid",
+      "set": "a14"
+    },
+    {
+      "shotId": "15",
+      "frame": 1213,
+      "tag": "mid",
+      "set": "a15"
+    },
+    {
+      "shotId": "16",
+      "frame": 1288,
+      "tag": "mid",
+      "set": "a16"
+    },
+    {
+      "shotId": "17",
+      "frame": 1371,
+      "tag": "mid",
+      "set": "a17"
+    },
+    {
+      "shotId": "18",
+      "frame": 1452,
+      "tag": "mid",
+      "set": "a18"
+    },
+    {
+      "shotId": "19",
+      "frame": 1547,
+      "tag": "fx+6",
+      "set": "a19"
+    },
+    {
+      "shotId": "20",
+      "frame": 1653,
+      "tag": "fx+6",
+      "set": "a20"
+    },
+    {
+      "shotId": "21",
+      "frame": 1721,
+      "tag": "mid",
+      "set": "a21"
+    },
+    {
+      "shotId": "22",
+      "frame": 1799,
+      "tag": "mid",
+      "set": "a22"
+    },
+    {
+      "shotId": "23",
+      "frame": 1889,
+      "tag": "fx+6",
+      "set": "a23"
+    },
+    {
+      "shotId": "24",
+      "frame": 1949,
+      "tag": "mid",
+      "set": "a24"
+    },
+    {
+      "shotId": "25",
+      "frame": 2052,
+      "tag": "fx+6",
+      "set": "a25"
+    },
+    {
+      "shotId": "26",
+      "frame": 2117,
+      "tag": "mid",
+      "set": "a26"
+    },
+    {
+      "shotId": "27",
+      "frame": 2202,
+      "tag": "mid",
+      "set": "a27"
+    },
+    {
+      "shotId": "28",
+      "frame": 2314,
+      "tag": "fx+6",
+      "set": "a28"
+    },
+    {
+      "shotId": "29",
+      "frame": 2398,
+      "tag": "mid",
+      "set": "a29"
+    },
+    {
+      "shotId": "30",
+      "frame": 2511,
+      "tag": "fx+6",
+      "set": "a30"
+    },
+    {
+      "shotId": "31",
+      "frame": 2575,
+      "tag": "mid",
+      "set": "a31"
+    },
+    {
+      "shotId": "32",
+      "frame": 2686,
+      "tag": "fx+6",
+      "set": "a32"
+    },
+    {
+      "shotId": "33",
+      "frame": 2761,
+      "tag": "mid",
+      "set": "a33"
+    },
+    {
+      "shotId": "34",
+      "frame": 2860,
+      "tag": "mid",
+      "set": "a34"
+    },
+    {
+      "shotId": "35",
+      "frame": 2956,
+      "tag": "mid",
+      "set": "a35"
+    },
+    {
+      "shotId": "36",
+      "frame": 3037,
+      "tag": "mid",
+      "set": "a36"
+    },
+    {
+      "shotId": "37",
+      "frame": 3116,
+      "tag": "mid",
+      "set": "a37"
+    },
+    {
+      "shotId": "37",
+      "frame": 3136,
+      "tag": "pre-fade",
+      "set": "a37"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-p
 shot   set                              frames  result
 01     a01                              0-79    WARN 1  (LOOK_UNDERGROUND)
 02     a02                             80-160   FAIL 1  (SEE_BLOCKED)
-03     a03                            161-239   FAIL 4, WARN 5  (BLOCKED HEAD_CUT SEE SEE_BLOCKED)
+03     a03                            161-239   FAIL 3, WARN 3  (BLOCKED SEE SEE_BLOCKED)
 04     a04                            240-327   WARN 1  (OUT_OF_SET)
 05     a05                            328-439   FAIL 1  (SEE_BLOCKED)
 06     a06                            440-513   FAIL 2, WARN 2  (BEHIND SEE)
@@ -34,23 +34,20 @@ shot   set                              frames  result
 30     a30                           2448-2530  WARN 1  (LOOK_UNDERGROUND)
 31     a31                           2531-2622  FAIL 5, WARN 3  (BLOCKED CAM_SOLID HEAD_CUT SEE_BLOCKED WALL)
 32     a32                           2623-2719  WARN 1  (SAFE_ZONE)
-33     a33                           2720-2806  FAIL 1, WARN 4  (SEE)
-34     a34                           2807-2917  FAIL 1, WARN 3  (SEE_BLOCKED)
+33     a33                           2720-2806  FAIL 1, WARN 5  (SEE)
+34     a34                           2807-2917  FAIL 1, WARN 2  (SEE_BLOCKED)
 35     a35                           2918-2998  WARN 3  (HEAD_CUT LOOK_UNDERGROUND SAFE_ZONE)
 36     a36                           2999-3079  FAIL 4, WARN 7  (FLOAT HEAD_CUT SEE)
 37     a37                           3080-3155  FAIL 2, WARN 3  (FLOAT)
 
 WARN 01 f0-79       camera     LOOK_UNDERGROUND camera look.y=-0.70 aims underground while pos.y=1.82  [worst f0]
 FAIL 02 f44         dad        SEE_BLOCKED another figure stands between camera and dad in 46 % of f0-80 (re-stage off-axis / 2-shot)
-WARN 03 f0-36       dad        SAFE_ZONE  box x 0.34-0.52 y 0.62-0.89 (zone x 0.04-0.84, y 0.08-0.75)  [worst f0]
+WARN 03 f0-78       dad        SAFE_ZONE  box x 0.34-0.52 y 0.62-0.89 (zone x 0.04-0.84, y 0.08-0.75)  [worst f0]
 FAIL 03 f16         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 100 % of f16-35
 WARN 03 f18         dad        BLOCKED    chest hidden by a block 1.6 m from the lens
-FAIL 03 f20-33      dad        BLOCKED    head and chest hidden by a block (2.0 m / 1.6 m from the lens)  [worst f20]
-WARN 03 f34         dad        BLOCKED    chest hidden by a block 2.5 m from the lens
-FAIL 03 f38         see1       SEE_BLOCKED another figure stands between camera and see1 in 93 % of f35-78 (re-stage off-axis / 2-shot)
-WARN 03 f44-78      camera     LOOK_UNDERGROUND camera look.y=-3.27 aims underground while pos.y=3.42  [worst f48]
-WARN 03 f50-66      dad        SAFE_ZONE  box x 0.27-0.97 y 0.00-0.91 (zone x 0.04-0.84, y 0.08-0.75)  [worst f66]
-FAIL 03 f68-78      dad        HEAD_CUT   head cut by the frame edge (head x 0.34-0.90, y -0.00-0.30)  [worst f68]
+FAIL 03 f20-36      dad        BLOCKED    head and chest hidden by a block (2.0 m / 1.6 m from the lens)  [worst f20]
+WARN 03 f38         dad        BLOCKED    chest hidden by a block 2.0 m from the lens
+FAIL 03 f42         see1       SEE_BLOCKED another figure stands between camera and see1 in 83 % of f35-78 (re-stage off-axis / 2-shot)
 WARN 04 f0          camera     OUT_OF_SET camera outside the set bounds x -24..25 z -26..7 (over the land backdrop)
 FAIL 05 f0          see0       SEE_BLOCKED another figure stands between camera and see0 in 100 % of f0-60 (re-stage off-axis / 2-shot)
 FAIL 06 f0-73       guard2     BEHIND     the lead figure is behind the lens  [worst f0]
@@ -133,9 +130,9 @@ WARN 24 f0-67       dad        SAFE_ZONE  box x 0.28-0.72 y 0.31-0.98 (zone x 0.
 FAIL 25 f0-21       dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f0]
 FAIL 25 f0          hunt1      SEE_BLOCKED another figure stands between camera and hunt1 in 39 % of f0-88 (re-stage off-axis / 2-shot)
 FAIL 25 f53-61      dad        FACING     facing 150 but moving toward yaw -110 (100 deg off, 0.06 m/f)  [worst f54]
-WARN 25 f61-88      dad        SAFE_ZONE  box x 0.71-0.87 y 0.49-0.74 (zone x 0.04-0.84, y 0.08-0.75)  [worst f86]
+WARN 25 f61-88      dad        SAFE_ZONE  box x 0.71-0.87 y 0.49-0.74 (zone x 0.04-0.84, y 0.08-0.75)  [worst f63]
 FAIL 25 f62-88      dad        FLOAT      feet 0.15 above the solid top under them (y -0.85, top -1.00)  [worst f62]
-WARN 26 f0-60       me         BLOCKED    head and chest hidden by a block (7.4 m / 7.4 m from the lens)  [worst f0]
+WARN 26 f0-58       me         BLOCKED    head and chest hidden by a block (7.4 m / 7.4 m from the lens)  [worst f0]
 WARN 26 f0-89       golem      SAFE_ZONE  box x 0.31-0.69 y 0.19-1.08 (zone x 0.04-0.84, y 0.08-0.75)  [worst f89]
 FAIL 26 f0          see1       SEE        see1 not visible (off screen, behind the lens or behind a block) in 100 % of f0-89
 WARN 26 f36-89      mum        SAFE_ZONE  box x 0.12-0.40 y 0.50-0.95 (zone x 0.04-0.84, y 0.08-0.75)  [worst f89]
@@ -172,11 +169,11 @@ WARN 32 f0-36       me         SAFE_ZONE  box x 0.72-0.85 y 0.37-0.54 (zone x 0.
 WARN 33 f0          camera     OUT_OF_SET camera outside the set bounds x -2..12 z -6..7 (over the land backdrop)
 WARN 33 f0-86       dad        SAFE_ZONE  box x 0.28-0.42 y 0.64-0.86 (zone x 0.04-0.84, y 0.08-0.75)  [worst f33]
 WARN 33 f0-86       hunt1      SAFE_ZONE  box x 0.54-0.68 y 0.65-0.87 (zone x 0.04-0.84, y 0.08-0.75)  [worst f0]
-WARN 33 f0-33       hunt2      SAFE_ZONE  box x 0.88-1.04 y 0.67-0.91 (zone x 0.04-0.84, y 0.08-0.75)  [worst f33]
+WARN 33 f0-72       hunt2      SAFE_ZONE  box x 0.90-1.08 y 0.58-0.83 (zone x 0.04-0.84, y 0.08-0.75)  [worst f72]
 FAIL 33 f0          see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 100 % of f0-34
+WARN 33 f64-68      hunt2      BLOCKED    head and chest hidden by a block (4.1 m / 4.2 m from the lens)  [worst f64]
 WARN 34 f0          camera     OUT_OF_SET camera outside the set bounds x -2..12 z -6..7 (over the land backdrop)
-WARN 34 f0-2        me         SAFE_ZONE  box x 0.16-0.41 y 0.62-0.96 (zone x 0.04-0.84, y 0.08-0.75)  [worst f0]
-WARN 34 f0          dad        SAFE_ZONE  box x 0.26-0.44 y 0.50-0.77 (zone x 0.04-0.84, y 0.08-0.75)
+WARN 34 f0-2        me         SAFE_ZONE  box x 0.28-0.47 y 0.64-0.88 (zone x 0.04-0.84, y 0.08-0.75)  [worst f0]
 FAIL 34 f75         dad        SEE_BLOCKED another figure stands between camera and dad in 32 % of f0-110 (re-stage off-axis / 2-shot)
 WARN 35 f0-80       dad        HEAD_CUT   head cut by the frame edge (head x -0.09-0.25, y 0.12-0.30)  [worst f0]
 WARN 35 f0-80       camera     LOOK_UNDERGROUND camera look.y=-1.47 aims underground while pos.y=1.94  [worst f0]
@@ -199,7 +196,7 @@ FAIL 37 f3-75       dad        FLOAT      feet 1.00 above the solid top under th
 WARN 37 f4-6        dad        SAFE_ZONE  box x 0.80-1.09 y 0.19-0.59 (zone x 0.04-0.84, y 0.08-0.75)  [worst f4]
 FAIL 02 CAM_TELEPORT jumped pos 14.11m / look 4.94m from 01 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 03 CAM_TELEPORT jumped pos 6.90m / look 5.00m from 02 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 04 CAM_TELEPORT jumped pos 34.59m / look 19.13m from 03 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 04 CAM_TELEPORT jumped pos 38.57m / look 22.31m from 03 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 05 CAM_TELEPORT jumped pos 46.90m / look 31.50m from 04 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 06 CAM_TELEPORT jumped pos 20.59m / look 18.19m from 05 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 08 CAM_TELEPORT jumped pos 0.88m / look 0.69m from 07 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
@@ -226,7 +223,6 @@ FAIL 30 CAM_TELEPORT jumped pos 14.05m / look 12.47m from 29 (chain with from='p
 FAIL 31 CAM_TELEPORT jumped pos 3.45m / look 5.25m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 32 CAM_TELEPORT jumped pos 10.88m / look 9.01m from 31 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 33 CAM_TELEPORT jumped pos 22.12m / look 4.57m from 32 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 34 CAM_TELEPORT jumped pos 0.48m / look 0.44m from 33 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-(not WARNed: 217 samples of figures mostly off frame or far specks, 10 of far / occluded extras behind blocks)
+(not WARNed: 225 samples of figures mostly off frame or far specks, 10 of far / occluded extras behind blocks)
 
-TOTAL: 105 FAIL, 82 WARN over 37 shots -> FAIL
+TOTAL: 103 FAIL, 80 WARN over 37 shots -> FAIL

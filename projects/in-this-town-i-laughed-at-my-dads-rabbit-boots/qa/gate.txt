@@ -7,8 +7,8 @@
 [safecraft WARN] Shot 08: 'kid-a' teleported 1.7m ON CAMERA without a cut/travel ([44.6, 0.0, 2.4] -> [44.0, 0.0, 4.0])!
 [safecraft WARN] Shot 10: ['dad'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 12: ['guard1', 'guard2'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
-[safecraft WARN] Shot 12: 'dad' teleported 6.2m ON CAMERA without a cut/travel ([2.9, 0.0, 4.0] -> [0.6, 0.0, -1.8])!
 [safecraft WARN] Shot 12: 'me' teleported 6.1m ON CAMERA without a cut/travel ([1.6, 0.0, 4.8] -> [-0.6, 0.0, -0.9])!
+[safecraft WARN] Shot 12: 'dad' teleported 6.2m ON CAMERA without a cut/travel ([2.9, 0.0, 4.0] -> [0.6, 0.0, -1.8])!
 [safecraft WARN] Shot 16: ['dad', 'me'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 17: ['vill1'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 17: 'hunt1' teleported 1.6m ON CAMERA without a cut/travel ([-0.6, 0.0, 7.8] -> [-0.7, 0.0, 6.2])!
@@ -25,9 +25,9 @@
 [safecraft WARN] Shot 31: 'me' teleported 2.6m ON CAMERA without a cut/travel ([2.1, 0.0, -0.3] -> [3.3, 0.0, 2.0])!
 [safecraft WARN] Shot 32: 'me' teleported 2.4m ON CAMERA without a cut/travel ([3.3, 0.0, 2.0] -> [1.0, 0.0, 1.3])!
 [safecraft WARN] Shot 34: ['hunt1', 'hunt2'] disappeared in same spot/scene (hearth-cabin) — keep characters persistent!
-[safecraft WARN] Shot 36: 'mum' teleported 1.8m ON CAMERA without a cut/travel ([-1.9, 0.0, 4.4] -> [-2.0, 0.0, 2.6])!
-[safecraft WARN] Shot 36: 'dad' teleported 1.6m ON CAMERA without a cut/travel ([-0.2, 0.0, 2.2] -> [-0.3, 0.0, 0.6])!
 [safecraft WARN] Shot 36: 'me' teleported 2.2m ON CAMERA without a cut/travel ([0.3, 0.0, 3.2] -> [0.5, 0.0, 1.0])!
+[safecraft WARN] Shot 36: 'dad' teleported 1.6m ON CAMERA without a cut/travel ([-0.2, 0.0, 2.2] -> [-0.3, 0.0, 0.6])!
+[safecraft WARN] Shot 36: 'mum' teleported 1.8m ON CAMERA without a cut/travel ([-1.9, 0.0, 4.4] -> [-2.0, 0.0, 2.6])!
 [safecraft WARN] Shot 37: ['golem'] disappeared in same spot/scene (snow-gate-dawn) — keep characters persistent!
 wrote /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/anim/autokey.json (37 shots, synced project.json 1=01..37)
 shots: 37 | top-level cuts: ['07', '18', '35']
@@ -152,16 +152,18 @@ in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 aut
   03 f 24 dad: x 0.31-0.49 y 0.61-0.88
   03 f 28 dad: x 0.31-0.49 y 0.61-0.88
   03 f 32 dad: x 0.31-0.49 y 0.61-0.88
-  03 f 36 dad: x 0.32-0.49 y 0.61-0.86
-  03 f 48 dad: x 0.29-0.90 y 0.05-0.70
-  03 f 52 dad: x 0.27-0.93 y 0.01-0.83
-  03 f 56 dad: x 0.27-0.94 y 0.01-0.85
-  03 f 60 dad: x 0.26-0.95 y 0.00-0.88
-  03 f 64 dad: x 0.26-0.95 y -0.00-0.90
-  03 f 68 dad: x 0.26-0.96 y -0.00-0.91
-  03 f 72 dad: x 0.26-0.96 y -0.01-0.91
-  03 f 76 dad: x 0.26-0.96 y -0.01-0.92
-  03 f 78 dad: x 0.26-0.96 y -0.01-0.92
+  03 f 36 dad: x 0.31-0.49 y 0.61-0.88
+  03 f 40 dad: x 0.31-0.50 y 0.62-0.89
+  03 f 44 dad: x 0.36-0.55 y 0.57-0.80
+  03 f 48 dad: x 0.38-0.56 y 0.55-0.77
+  03 f 52 dad: x 0.39-0.56 y 0.55-0.77
+  03 f 56 dad: x 0.39-0.57 y 0.55-0.78
+  03 f 60 dad: x 0.40-0.58 y 0.54-0.78
+  03 f 64 dad: x 0.41-0.58 y 0.54-0.78
+  03 f 68 dad: x 0.41-0.59 y 0.54-0.78
+  03 f 72 dad: x 0.41-0.59 y 0.54-0.78
+  03 f 76 dad: x 0.41-0.59 y 0.54-0.78
+  03 f 78 dad: x 0.41-0.59 y 0.54-0.78
   05 f  0 guard2: x -0.15--0.01 y 0.35-0.49
   05 f  4 guard2: x -0.15--0.01 y 0.35-0.49
   05 f  8 guard2: x -0.15--0.01 y 0.35-0.49
@@ -1274,20 +1276,20 @@ in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 aut
   33 f 24 dad: x 0.28-0.42 y 0.64-0.86
   33 f 28 dad: x 0.28-0.42 y 0.64-0.86
   33 f 32 dad: x 0.28-0.42 y 0.64-0.86
-  33 f 36 dad: x 0.22-0.41 y 0.53-0.81
-  33 f 40 dad: x 0.22-0.41 y 0.53-0.81
-  33 f 44 dad: x 0.22-0.41 y 0.53-0.81
-  33 f 48 dad: x 0.22-0.41 y 0.53-0.81
-  33 f 52 dad: x 0.22-0.41 y 0.53-0.81
-  33 f 56 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 60 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 64 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 68 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 72 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 76 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 80 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 84 dad: x 0.22-0.41 y 0.52-0.81
-  33 f 86 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 36 dad: x 0.25-0.40 y 0.55-0.76
+  33 f 40 dad: x 0.25-0.40 y 0.55-0.76
+  33 f 44 dad: x 0.25-0.39 y 0.55-0.76
+  33 f 48 dad: x 0.25-0.39 y 0.55-0.76
+  33 f 52 dad: x 0.25-0.39 y 0.55-0.76
+  33 f 56 dad: x 0.25-0.39 y 0.55-0.76
+  33 f 60 dad: x 0.24-0.38 y 0.54-0.76
+  33 f 64 dad: x 0.24-0.38 y 0.54-0.76
+  33 f 68 dad: x 0.24-0.38 y 0.54-0.76
+  33 f 72 dad: x 0.31-0.45 y 0.55-0.77
+  33 f 76 dad: x 0.30-0.45 y 0.55-0.77
+  33 f 80 dad: x 0.30-0.45 y 0.55-0.77
+  33 f 84 dad: x 0.30-0.45 y 0.55-0.77
+  33 f 86 dad: x 0.30-0.45 y 0.55-0.77
   33 f  0 hunt1: x 0.54-0.68 y 0.65-0.87
   33 f  4 hunt1: x 0.54-0.68 y 0.65-0.87
   33 f  8 hunt1: x 0.54-0.68 y 0.65-0.87
@@ -1297,20 +1299,20 @@ in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 aut
   33 f 24 hunt1: x 0.56-0.71 y 0.64-0.86
   33 f 28 hunt1: x 0.57-0.71 y 0.64-0.86
   33 f 32 hunt1: x 0.57-0.71 y 0.64-0.86
-  33 f 36 hunt1: x 0.59-0.77 y 0.52-0.79
-  33 f 40 hunt1: x 0.59-0.77 y 0.52-0.79
-  33 f 44 hunt1: x 0.59-0.77 y 0.52-0.79
-  33 f 48 hunt1: x 0.59-0.77 y 0.52-0.79
-  33 f 52 hunt1: x 0.59-0.77 y 0.52-0.80
-  33 f 56 hunt1: x 0.59-0.77 y 0.52-0.80
-  33 f 60 hunt1: x 0.59-0.77 y 0.52-0.80
-  33 f 64 hunt1: x 0.59-0.78 y 0.52-0.80
-  33 f 68 hunt1: x 0.59-0.78 y 0.52-0.80
-  33 f 72 hunt1: x 0.59-0.78 y 0.52-0.80
-  33 f 76 hunt1: x 0.59-0.78 y 0.52-0.80
-  33 f 80 hunt1: x 0.59-0.78 y 0.52-0.80
-  33 f 84 hunt1: x 0.59-0.78 y 0.52-0.80
-  33 f 86 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f 36 hunt1: x 0.53-0.67 y 0.56-0.78
+  33 f 40 hunt1: x 0.53-0.67 y 0.56-0.78
+  33 f 44 hunt1: x 0.53-0.67 y 0.56-0.78
+  33 f 48 hunt1: x 0.52-0.67 y 0.56-0.78
+  33 f 52 hunt1: x 0.52-0.67 y 0.56-0.78
+  33 f 56 hunt1: x 0.52-0.66 y 0.56-0.78
+  33 f 60 hunt1: x 0.51-0.65 y 0.55-0.78
+  33 f 64 hunt1: x 0.50-0.64 y 0.55-0.78
+  33 f 68 hunt1: x 0.49-0.64 y 0.55-0.78
+  33 f 72 hunt1: x 0.60-0.74 y 0.55-0.77
+  33 f 76 hunt1: x 0.59-0.74 y 0.55-0.77
+  33 f 80 hunt1: x 0.59-0.74 y 0.55-0.77
+  33 f 84 hunt1: x 0.59-0.74 y 0.55-0.77
+  33 f 86 hunt1: x 0.59-0.74 y 0.55-0.77
   33 f  0 me: x -0.02-0.18 y 0.75-1.04
   33 f  4 me: x -0.02-0.18 y 0.75-1.04
   33 f  8 me: x -0.01-0.19 y 0.74-1.04
@@ -1320,20 +1322,20 @@ in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 aut
   33 f 24 me: x 0.13-0.32 y 0.72-1.01
   33 f 28 me: x 0.14-0.33 y 0.72-1.01
   33 f 32 me: x 0.15-0.34 y 0.72-1.01
-  33 f 36 me: x 0.39-0.70 y 0.64-1.10
-  33 f 40 me: x 0.39-0.70 y 0.64-1.10
-  33 f 44 me: x 0.38-0.69 y 0.64-1.10
-  33 f 48 me: x 0.37-0.68 y 0.64-1.09
-  33 f 52 me: x 0.35-0.66 y 0.63-1.09
-  33 f 56 me: x 0.32-0.62 y 0.63-1.08
-  33 f 60 me: x 0.27-0.57 y 0.62-1.07
-  33 f 64 me: x 0.22-0.52 y 0.61-1.06
-  33 f 68 me: x 0.19-0.49 y 0.61-1.05
-  33 f 72 me: x 0.18-0.47 y 0.60-1.04
-  33 f 76 me: x 0.17-0.46 y 0.60-1.04
-  33 f 80 me: x 0.16-0.45 y 0.60-1.04
-  33 f 84 me: x 0.16-0.45 y 0.60-1.04
-  33 f 86 me: x 0.16-0.45 y 0.60-1.04
+  33 f 36 me: x -0.08-0.13 y 0.65-0.95
+  33 f 40 me: x -0.09-0.13 y 0.65-0.95
+  33 f 44 me: x -0.09-0.13 y 0.65-0.94
+  33 f 48 me: x -0.10-0.12 y 0.64-0.94
+  33 f 52 me: x -0.11-0.11 y 0.64-0.93
+  33 f 56 me: x -0.13-0.09 y 0.63-0.93
+  33 f 60 me: x -0.15-0.06 y 0.62-0.91
+  33 f 64 me: x -0.17-0.03 y 0.62-0.90
+  33 f 68 me: x -0.19-0.01 y 0.61-0.89
+  33 f 72 me: x 0.31-0.51 y 0.63-0.93
+  33 f 76 me: x 0.30-0.50 y 0.63-0.93
+  33 f 80 me: x 0.29-0.49 y 0.63-0.93
+  33 f 84 me: x 0.29-0.49 y 0.63-0.93
+  33 f 86 me: x 0.29-0.49 y 0.63-0.93
   33 f  0 hunt2: x 0.82-0.99 y 0.69-0.94
   33 f  4 hunt2: x 0.82-0.99 y 0.69-0.94
   33 f  8 hunt2: x 0.82-0.99 y 0.69-0.94
@@ -1343,20 +1345,20 @@ in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 aut
   33 f 24 hunt2: x 0.87-1.04 y 0.67-0.91
   33 f 28 hunt2: x 0.88-1.04 y 0.67-0.91
   33 f 32 hunt2: x 0.88-1.04 y 0.67-0.91
-  33 f 36 hunt2: x 1.06-1.28 y 0.54-0.84
-  33 f 40 hunt2: x 1.06-1.28 y 0.54-0.84
-  33 f 44 hunt2: x 1.06-1.28 y 0.54-0.84
-  33 f 48 hunt2: x 1.06-1.28 y 0.54-0.84
-  33 f 52 hunt2: x 1.06-1.28 y 0.54-0.84
-  33 f 56 hunt2: x 1.06-1.28 y 0.54-0.84
-  33 f 60 hunt2: x 1.06-1.28 y 0.54-0.85
-  33 f 64 hunt2: x 1.06-1.28 y 0.54-0.85
-  33 f 68 hunt2: x 1.05-1.27 y 0.54-0.85
-  33 f 72 hunt2: x 1.05-1.27 y 0.54-0.86
-  33 f 76 hunt2: x 1.05-1.27 y 0.54-0.86
-  33 f 80 hunt2: x 1.05-1.27 y 0.54-0.86
-  33 f 84 hunt2: x 1.05-1.27 y 0.54-0.86
-  33 f 86 hunt2: x 1.05-1.27 y 0.54-0.86
+  33 f 36 hunt2: x 0.80-0.98 y 0.60-0.85
+  33 f 40 hunt2: x 0.80-0.98 y 0.60-0.85
+  33 f 44 hunt2: x 0.80-0.98 y 0.60-0.85
+  33 f 48 hunt2: x 0.79-0.98 y 0.60-0.85
+  33 f 52 hunt2: x 0.78-0.97 y 0.60-0.85
+  33 f 56 hunt2: x 0.77-0.95 y 0.59-0.85
+  33 f 60 hunt2: x 0.75-0.93 y 0.59-0.85
+  33 f 64 hunt2: x 0.73-0.90 y 0.59-0.85
+  33 f 68 hunt2: x 0.71-0.89 y 0.59-0.85
+  33 f 72 hunt2: x 0.94-1.11 y 0.57-0.81
+  33 f 76 hunt2: x 0.94-1.11 y 0.57-0.81
+  33 f 80 hunt2: x 0.94-1.11 y 0.57-0.81
+  33 f 84 hunt2: x 0.94-1.11 y 0.57-0.81
+  33 f 86 hunt2: x 0.94-1.11 y 0.57-0.81
   33 f  0 mum: x -0.81--0.60 y 0.74-1.02
   33 f  4 mum: x -0.81--0.60 y 0.74-1.02
   33 f  8 mum: x -0.81--0.59 y 0.74-1.02
@@ -1366,24 +1368,24 @@ in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 aut
   33 f 24 mum: x -0.69--0.49 y 0.72-1.02
   33 f 28 mum: x -0.68--0.47 y 0.72-1.02
   33 f 32 mum: x -0.67--0.47 y 0.72-1.02
-  33 f 36 mum: x -1.25--0.76 y 0.73-1.32
-  33 f 40 mum: x -1.25--0.76 y 0.73-1.32
-  33 f 44 mum: x -1.25--0.76 y 0.73-1.31
-  33 f 48 mum: x -1.25--0.77 y 0.72-1.30
-  33 f 52 mum: x -1.25--0.78 y 0.71-1.28
-  33 f 56 mum: x -1.24--0.79 y 0.69-1.25
-  33 f 60 mum: x -1.24--0.81 y 0.67-1.20
-  33 f 64 mum: x -1.23--0.83 y 0.65-1.17
-  33 f 68 mum: x -1.23--0.84 y 0.64-1.14
-  33 f 72 mum: x -1.22--0.85 y 0.63-1.13
-  33 f 76 mum: x -1.22--0.85 y 0.63-1.12
-  33 f 80 mum: x -1.22--0.85 y 0.63-1.11
-  33 f 84 mum: x -1.22--0.85 y 0.63-1.11
-  33 f 86 mum: x -1.22--0.85 y 0.63-1.11
-  34 f  0 me: x 0.16-0.45 y 0.60-1.02
-  34 f  0 dad: x 0.25-0.44 y 0.52-0.81
-  34 f  0 mum: x -0.92--0.56 y 0.63-1.12
-  34 f  4 mum: x -0.19--0.03 y 0.38-0.61
+  33 f 36 mum: x -0.88--0.64 y 0.63-0.92
+  33 f 40 mum: x -0.88--0.64 y 0.63-0.92
+  33 f 44 mum: x -0.88--0.64 y 0.63-0.92
+  33 f 48 mum: x -0.88--0.65 y 0.63-0.92
+  33 f 52 mum: x -0.88--0.65 y 0.62-0.91
+  33 f 56 mum: x -0.87--0.65 y 0.62-0.89
+  33 f 60 mum: x -0.86--0.65 y 0.61-0.88
+  33 f 64 mum: x -0.85--0.65 y 0.60-0.86
+  33 f 68 mum: x -0.85--0.65 y 0.59-0.85
+  33 f 72 mum: x -0.61--0.37 y 0.65-0.98
+  33 f 76 mum: x -0.61--0.37 y 0.65-0.98
+  33 f 80 mum: x -0.62--0.38 y 0.65-0.97
+  33 f 84 mum: x -0.62--0.38 y 0.65-0.97
+  33 f 86 mum: x -0.62--0.38 y 0.65-0.97
+  34 f  0 me: x 0.29-0.49 y 0.62-0.92
+  34 f  0 dad: x 0.33-0.47 y 0.55-0.77
+  34 f  0 mum: x -0.42--0.18 y 0.65-0.98
+  34 f  4 mum: x -0.16--0.00 y 0.40-0.61
   34 f  8 mum: x -0.06-0.07 y 0.35-0.54
   34 f 12 mum: x -0.06-0.07 y 0.35-0.54
   34 f 16 mum: x -0.06-0.08 y 0.35-0.54
@@ -1507,13 +1509,11 @@ in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 aut
   36 f 16 mum: x -0.99--0.35 y 0.17-0.88
   36 f 20 mum: x -0.98--0.34 y 0.16-0.88
   36 f 24 mum: x -0.97--0.33 y 0.16-0.88
-  36 f 28 mum: x -0.95--0.32 y 0.16-0.88
-  36 f 32 mum: x -0.93--0.30 y 0.16-0.88
-  36 f 36 mum: x -0.90--0.28 y 0.16-0.88staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/short  (37 shots, step 3)
+  36 f 28 mum: x -0.95--0.32 y 0.16-0.88staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/short  (37 shots, step 3)
 shot   set                              frames  result
 01     a01                              0-79    WARN 1  (LOOK_UNDERGROUND)
 02     a02                             80-160   FAIL 1  (SEE_BLOCKED)
-03     a03                            161-239   FAIL 4, WARN 5  (BLOCKED HEAD_CUT SEE SEE_BLOCKED)
+03     a03                            161-239   FAIL 3, WARN 3  (BLOCKED SEE SEE_BLOCKED)
 04     a04                            240-327   WARN 1  (OUT_OF_SET)
 05     a05                            328-439   FAIL 1  (SEE_BLOCKED)
 06     a06                            440-513   FAIL 2, WARN 2  (BEHIND SEE)
@@ -1543,17 +1543,16 @@ shot   set                              frames  result
 30     a30                           2448-2530  WARN 1  (LOOK_UNDERGROUND)
 31     a31                           2531-2622  FAIL 5, WARN 3  (BLOCKED CAM_SOLID HEAD_CUT SEE_BLOCKED WALL)
 32     a32                           2623-2719  WARN 1  (SAFE_ZONE)
-33     a33                           2720-2806  FAIL 1, WARN 4  (SEE)
-34     a34                           2807-2917  FAIL 1, WARN 3  (SEE_BLOCKED)
+33     a33                           2720-2806  FAIL 1, WARN 5  (SEE)
+34     a34                           2807-2917  FAIL 1, WARN 2  (SEE_BLOCKED)
 35     a35                           2918-2998  WARN 3  (HEAD_CUT LOOK_UNDERGROUND SAFE_ZONE)
 36     a36                           2999-3079  FAIL 4, WARN 7  (FLOAT HEAD_CUT SEE)
 37     a37                           3080-3155  FAIL 2, WARN 3  (FLOAT)
 
 FAIL 02 f44         dad        SEE_BLOCKED another figure stands between camera and dad in 46 % of f0-80 (re-stage off-axis / 2-shot)
 FAIL 03 f16         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 100 % of f16-35
-FAIL 03 f20-33      dad        BLOCKED    head and chest hidden by a block (2.0 m / 1.6 m from the lens)  [worst f20]
-FAIL 03 f38         see1       SEE_BLOCKED another figure stands between camera and see1 in 93 % of f35-78 (re-stage off-axis / 2-shot)
-FAIL 03 f68-78      dad        HEAD_CUT   head cut by the frame edge (head x 0.34-0.90, y -0.00-0.30)  [worst f68]
+FAIL 03 f20-36      dad        BLOCKED    head and chest hidden by a block (2.0 m / 1.6 m from the lens)  [worst f20]
+FAIL 03 f42         see1       SEE_BLOCKED another figure stands between camera and see1 in 83 % of f35-78 (re-stage off-axis / 2-shot)
 FAIL 05 f0          see0       SEE_BLOCKED another figure stands between camera and see0 in 100 % of f0-60 (re-stage off-axis / 2-shot)
 FAIL 06 f0-73       guard2     BEHIND     the lead figure is behind the lens  [worst f0]
 FAIL 06 f12         see1       SEE        see1 not visible (off screen, behind the lens or behind a block) in 100 % of f12-73
@@ -1624,11 +1623,42 @@ FAIL 36 f48         see2       SEE        see2 not visible (off screen, behind t
 FAIL 36 f80         dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)
 FAIL 37 f0-75       me         FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f0]
 FAIL 37 f3-75       dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f3]
-(82 WARN lines hidden; -v shows them)
-(not WARNed: 217 samples of figures mostly off frame or far specks, 10 of far / occluded extras behind blocks)
+FAIL 02 CAM_TELEPORT jumped pos 14.11m / look 4.94m from 01 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 03 CAM_TELEPORT jumped pos 6.90m / look 5.00m from 02 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 04 CAM_TELEPORT jumped pos 38.57m / look 22.31m from 03 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 05 CAM_TELEPORT jumped pos 46.90m / look 31.50m from 04 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 06 CAM_TELEPORT jumped pos 20.59m / look 18.19m from 05 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 08 CAM_TELEPORT jumped pos 0.88m / look 0.69m from 07 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 09 CAM_TELEPORT jumped pos 40.10m / look 37.87m from 08 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 11 CAM_TELEPORT jumped pos 3.30m / look 11.78m from 10 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 12 CAM_TELEPORT jumped pos 11.55m / look 5.98m from 11 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 13 CAM_TELEPORT jumped pos 11.15m / look 9.03m from 12 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 14 CAM_TELEPORT jumped pos 27.25m / look 8.78m from 13 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 15 CAM_TELEPORT jumped pos 33.92m / look 14.44m from 14 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 16 CAM_TELEPORT jumped pos 10.94m / look 9.16m from 15 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 17 CAM_TELEPORT jumped pos 2.43m / look 0.65m from 16 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 19 CAM_TELEPORT jumped pos 9.47m / look 4.86m from 18 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 20 CAM_TELEPORT jumped pos 25.11m / look 7.64m from 19 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 21 CAM_TELEPORT jumped pos 16.80m / look 6.70m from 20 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 22 CAM_TELEPORT jumped pos 30.28m / look 20.00m from 21 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 23 CAM_TELEPORT jumped pos 12.55m / look 5.96m from 22 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 24 CAM_TELEPORT jumped pos 7.63m / look 12.19m from 23 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 25 CAM_TELEPORT jumped pos 4.82m / look 3.96m from 24 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 26 CAM_TELEPORT jumped pos 12.92m / look 12.88m from 25 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 27 CAM_TELEPORT jumped pos 8.70m / look 10.69m from 26 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 28 CAM_TELEPORT jumped pos 4.49m / look 8.18m from 27 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 29 CAM_TELEPORT jumped pos 38.26m / look 20.90m from 28 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 30 CAM_TELEPORT jumped pos 14.05m / look 12.47m from 29 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 31 CAM_TELEPORT jumped pos 3.45m / look 5.25m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 32 CAM_TELEPORT jumped pos 10.88m / look 9.01m from 31 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 33 CAM_TELEPORT jumped pos 22.12m / look 4.57m from 32 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+(80 WARN lines hidden; -v shows them)
+(not WARNed: 225 samples of figures mostly off frame or far specks, 10 of far / occluded extras behind blocks)
 
-TOTAL: 75 FAIL, 82 WARN over 37 shots -> FAIL
+TOTAL: 103 FAIL, 80 WARN over 37 shots -> FAIL
 
+  36 f 32 mum: x -0.93--0.30 y 0.16-0.88
+  36 f 36 mum: x -0.90--0.28 y 0.16-0.88
   36 f 40 mum: x -0.86--0.25 y 0.16-0.88
   36 f 44 mum: x -0.82--0.22 y 0.15-0.87
   36 f  0 golem: x 5.09-6.37 y -0.28-0.82
@@ -1669,4 +1699,4 @@ TOTAL: 75 FAIL, 82 WARN over 37 shots -> FAIL
   37 f 48 mum: x -0.00-0.10 y 0.20-0.35
   37 f 52 mum: x 0.02-0.12 y 0.20-0.35
   37 f 56 mum: x 0.03-0.14 y 0.20-0.35
-framing check: 1470 out-of-zone samples
+framing check: 1472 out-of-zone samples

@@ -1,0 +1,3 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/thumbnail.py --raw /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/out/qa/in-this-town-i-laughed-at-my-dads-rabbit-boots/thumb_17_f1379.png --line1 RABBIT BOOTS? --line2 AT THE GATE --line1-color white --line2-color gold --pos top --out /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/thumbnails/thumb_in-this-town-i-laughed-at-my-dads-rabbit-boots.png
+
+wrote /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/thumbnails/thumb_in-this-town-i-laughed-at-my-dads-rabbit-boots.png
