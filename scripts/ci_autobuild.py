@@ -28,6 +28,9 @@ SINGLE_JOBS = {"stills", "plan", "preview", "audio-qa"}
 
 
 def load(slug: str) -> dict | None:
+    # An explicitly ungated render must not run the QA post-hook or report a gate pass it did not check.
+    if os.environ.get("CI_SKIP_AUTOBUILD") == "true":
+        return None
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return None
     if os.environ.get("GITHUB_JOB", "") not in SINGLE_JOBS:

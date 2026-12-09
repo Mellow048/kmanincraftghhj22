@@ -41,6 +41,7 @@ jobs:
       - name: Stage composition (no gate)
         env:
           COMP: ${{ inputs.composition }}
+          CI_SKIP_AUTOBUILD: "true"
         run: python3 scripts/stage_composition.py "$COMP" --no-gate
       - name: Split into chunks
         id: plan
@@ -69,6 +70,7 @@ jobs:
       - name: Stage composition (no gate)
         env:
           COMP: ${{ inputs.composition }}
+          CI_SKIP_AUTOBUILD: "true"
         run: python3 scripts/stage_composition.py "$COMP" --no-gate
       - name: Render chunk
         env:
