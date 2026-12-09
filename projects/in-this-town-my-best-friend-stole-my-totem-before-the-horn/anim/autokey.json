@@ -4778,7 +4778,8 @@
      },
      {
       "shot": "follow_rear",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.3,
       "subject": "friend",
       "start": 56,
       "azimuth": -38,
@@ -5841,7 +5842,8 @@
      },
      {
       "shot": "ground_level",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.3,
       "subject": "two:me,brother",
       "start": 55,
       "azimuth": 10,
@@ -7837,7 +7839,8 @@
      },
      {
       "shot": "low_angle",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.4,
       "subject": {
        "at": [
         6.362,

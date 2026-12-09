@@ -708,7 +708,7 @@ def build() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "face_closeup", "move": "cut", "subject": "face:me", "start": 0, "end": f_run12, "azimuth": 10, "azimuthTo": -8, "fov": 42, "fovTo": 36, "headroom": 0.19},
-                {"shot": "follow_rear", "move": "cut", "subject": "friend", "start": f_run12, "azimuth": -38, "azimuthTo": -24, "elevation": 6, "elevationTo": 5, "fov": 48, "fovTo": 44, "headroom": 0.24},
+                {"shot": "follow_rear", "move": "push", "blend": 0.3, "subject": "friend", "start": f_run12, "azimuth": -38, "azimuthTo": -24, "elevation": 6, "elevationTo": 5, "fov": 48, "fovTo": 44, "headroom": 0.24},
             ]
         },
     )
@@ -803,7 +803,7 @@ def build() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "medium", "move": "cut", "subject": {"at": [48.6, 1.2, 3.1], "facing": 0, "h": 1.8, "min_d": 4.8}, "start": 0, "end": f15b, "azimuth": -14, "azimuthTo": 8, "elevation": 4, "elevationTo": 3, "fov": 46, "fovTo": 40, "headroom": 0.24},
-                {"shot": "ground_level", "move": "cut", "subject": "two:me,brother", "start": f15b, "azimuth": 10, "azimuthTo": -6, "elevation": 2, "elevationTo": 1, "fov": 46, "fovTo": 40, "headroom": 0.24},
+                {"shot": "ground_level", "move": "push", "blend": 0.3, "subject": "two:me,brother", "start": f15b, "azimuth": 10, "azimuthTo": -6, "elevation": 2, "elevationTo": 1, "fov": 46, "fovTo": 40, "headroom": 0.24},
             ]
         },
     )
@@ -975,7 +975,7 @@ def build() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "dutch", "move": "cut", "subject": "two:friend,vex1", "start": 0, "end": f21b, "azimuth": -24, "azimuthTo": -14, "roll": -10, "rollTo": -6, "fov": 46, "fovTo": 40, "headroom": 0.24},
-                {"shot": "low_angle", "move": "cut", "subject": {"at": [8.2, 1.4, 0.6], "facing": 0, "h": 2.4, "min_d": 4.8}, "start": f21b, "azimuth": 16, "azimuthTo": 6, "elevation": -6, "elevationTo": 2, "fov": 48, "fovTo": 42, "headroom": 0.24},
+                {"shot": "low_angle", "move": "push", "blend": 0.4, "subject": {"at": [8.2, 1.4, 0.6], "facing": 0, "h": 2.4, "min_d": 4.8}, "start": f21b, "azimuth": 16, "azimuthTo": 6, "elevation": -6, "elevationTo": 2, "fov": 48, "fovTo": 42, "headroom": 0.24},
             ]
         },
     )
