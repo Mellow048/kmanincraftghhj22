@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/stage_composition.py", line 129, in stage_project
-    _stage_project_inner(slug, base, no_gate, buf)
-  File "/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/stage_composition.py", line 84, in _stage_project_inner
-    _run_tee(["node", str(ROOT / "src" / "director" / "mc.ts"), "mc-stage", str(vox), "--out", str(out)], buf)
-  File "/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/stage_composition.py", line 52, in _run_tee
-    raise subprocess.CalledProcessError(p.returncode, cmd)
-subprocess.CalledProcessError: Command '['node', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/src/director/mc.ts', 'mc-stage', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sets/snow-pass.voxel.json', '--out', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/snow-pass']' returned non-zero exit status 1.

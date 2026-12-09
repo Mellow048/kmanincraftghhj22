@@ -7,7 +7,6 @@
   "palette": {
     "au": "gold_block",
     "cb": "cobblestone",
-    "ce": "chest[facing=south]",
     "cs": "cracked_stone_bricks",
     "lt": "lantern[hanging=false]",
     "lv": "spruce_leaves",
@@ -21620,15 +21619,6 @@
         -24
       ],
       "block": "cs"
-    },
-    {
-      "op": "block",
-      "at": [
-        7,
-        0,
-        -20
-      ],
-      "block": "ce"
     },
     {
       "op": "block",

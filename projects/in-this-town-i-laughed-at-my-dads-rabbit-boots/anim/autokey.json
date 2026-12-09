@@ -804,7 +804,11 @@
     "tags": [
      "exit:mum",
      "exit:guard1",
-     "exit:golem"
+     "exit:golem",
+     "lead:me",
+     "ignore:mum",
+     "ignore:guard1",
+     "ignore:golem"
     ]
    },
    "compose": {
@@ -838,13 +842,14 @@
       "shot": "prop_closeup",
       "subject": {
        "at": [
-        2.9,
-        1.35,
-        1.1
+        2.75,
+        0.675,
+        1.585
        ],
        "facing": 180,
-       "h": 1.2,
-       "min_d": 3.2
+       "h": 2.8,
+       "min_d": 3.2,
+       "span": 3.199
       },
       "headroom": 0.19,
       "azimuth": 14,
@@ -1308,7 +1313,8 @@
     },
     "tags": [
      "exit:me@0-end",
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad"
     ]
    },
    "compose": {
@@ -1358,13 +1364,14 @@
       "move": "cut",
       "subject": {
        "at": [
-        4.9,
-        1.85,
-        -1.6
+        4.95,
+        1.075,
+        -1.575
        ],
        "facing": 180,
-       "h": 1.5,
-       "min_d": 3.6
+       "h": 3.3,
+       "min_d": 3.6,
+       "span": 2.754
       },
       "start": 0,
       "end": 35,
@@ -1832,7 +1839,8 @@
      "sun": "#ffd7a0"
     },
     "tags": [
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad"
     ]
    },
    "compose": {
@@ -1871,13 +1879,14 @@
       "shot": "high_angle",
       "subject": {
        "at": [
-        4.5,
-        0.6,
-        -6.5
+        4.281,
+        0.35,
+        -4.311
        ],
        "facing": 180,
-       "h": 2.4,
-       "min_d": 8.5
+       "h": 3.15,
+       "min_d": 8.5,
+       "span": 10.959
       },
       "headroom": 0.19,
       "azimuth": 8,
@@ -2270,7 +2279,9 @@
     "tags": [
      "exit:dad@0-end",
      "exit:me@0-end",
-     "exit:golem@0-end"
+     "exit:golem@0-end",
+     "lead:dad",
+     "ignore:golem"
     ]
    },
    "compose": {
@@ -2302,13 +2313,14 @@
       "shot": "ground_level",
       "subject": {
        "at": [
-        -2.0,
-        0.6,
-        -3.8
+        -1.5,
+        0.3,
+        -2.7
        ],
        "facing": 0,
-       "h": 1.2,
-       "min_d": 3.4
+       "h": 2.05,
+       "min_d": 3.4,
+       "span": 5.838
       },
       "headroom": 0.19,
       "azimuth": 18,
@@ -2927,7 +2939,9 @@
     "tags": [
      "exit:guard2",
      "exit:dad@0-18",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:dad",
+     "ignore:guard2"
     ]
    },
    "compose": {
@@ -3279,7 +3293,8 @@
     },
     "tags": [
      "exit:me@0-end",
-     "exit:guard2@0-18"
+     "exit:guard2@0-18",
+     "lead:guard2"
     ]
    },
    "compose": {
@@ -3315,13 +3330,14 @@
     "shot": "wide",
     "subject": {
      "at": [
-      42.5,
-      0.8,
-      4.5
+      43.445,
+      0.4,
+      3.045
      ],
      "facing": 0,
-     "h": 2.2,
-     "min_d": 7.5
+     "h": 3.25,
+     "min_d": 7.5,
+     "span": 5.863
     },
     "headroom": 0.28,
     "azimuth": -14,
@@ -3565,7 +3581,9 @@
      "sun": "#ffe9c4"
     },
     "tags": [
-     "exit:teacher@0-end"
+     "exit:teacher@0-end",
+     "lead:kidA",
+     "ignore:kidC"
     ]
    },
    "compose": {
@@ -3750,7 +3768,8 @@
     },
     "tags": [
      "exit:kidA@0-end",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -4160,7 +4179,9 @@
     "tags": [
      "exit:me@0-end",
      "exit:dad@0-end",
-     "exit:mum@0-18"
+     "exit:mum@0-18",
+     "lead:mum",
+     "ignore:dad"
     ]
    },
    "compose": {
@@ -4314,7 +4335,9 @@
     ],
     "tags": [
      "exit:mum@0-end",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me",
+     "ignore:mum"
     ]
    },
    "compose": {
@@ -4444,9 +4467,9 @@
       "f": 63,
       "len": 12,
       "target": [
-       4.9,
+       4.863,
        0.24,
-       3.8
+       3.568
       ],
       "side": "l"
      }
@@ -4783,7 +4806,9 @@
      "exit:me@0-end",
      "exit:guard2@0-end",
      "exit:dad@0-18",
-     "exit:guard1@0-18"
+     "exit:guard1@0-18",
+     "lead:dad",
+     "ignore:guard2"
     ]
    },
    "compose": {
@@ -5306,7 +5331,8 @@
     },
     "tags": [
      "exit:me@0-end",
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad"
     ]
    },
    "compose": {
@@ -5373,9 +5399,9 @@
       "f": "@coil",
       "len": 20,
       "target": [
-       4.709,
+       4.752,
        2.95,
-       2.869
+       2.916
       ],
       "side": "l"
      },
@@ -5673,7 +5699,8 @@
      "sun": "#e9f0fa"
     },
     "tags": [
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad"
     ]
    },
    "compose": {
@@ -5701,13 +5728,14 @@
       "shot": "wide",
       "subject": {
        "at": [
-        3.8,
-        0.8,
-        -2.5
+        3.0,
+        -0.042,
+        -1.962
        ],
        "facing": 180,
-       "h": 2.0,
-       "min_d": 6.0
+       "h": 3.935,
+       "min_d": 6.0,
+       "span": 6.98
       },
       "headroom": 0.28,
       "azimuth": 16,
@@ -6192,7 +6220,9 @@
      "exit:me@0-end",
      "exit:thief@0-18",
      "exit:dad@0-18",
-     "airborne:thief@0-end"
+     "airborne:thief@0-end",
+     "lead:thief",
+     "ignore:me"
     ]
    },
    "compose": {
@@ -6505,7 +6535,8 @@
     },
     "tags": [
      "exit:dad@0-end",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -6525,13 +6556,14 @@
       "shot": "lead_front",
       "subject": {
        "at": [
-        0.2,
-        1.0,
-        8.6
+        0.15,
+        0.5,
+        8.2
        ],
        "facing": 180,
-       "h": 2.2,
-       "min_d": 6.5
+       "h": 3.45,
+       "min_d": 6.5,
+       "span": 2.851
       },
       "headroom": 0.19,
       "azimuth": -16,
@@ -6644,7 +6676,8 @@
     "tags": [
      "exit:vill1@0-end",
      "exit:hunt1@0-18",
-     "exit:hunt2@0-18"
+     "exit:hunt2@0-18",
+     "lead:hunt1"
     ]
    },
    "compose": {
@@ -6664,13 +6697,14 @@
     "shot": "three_quarter",
     "subject": {
      "at": [
-      0.1,
-      0.85,
-      5.3
+      -0.25,
+      0.425,
+      5.4
      ],
      "facing": 0,
-     "h": 1.5,
-     "min_d": 3.6
+     "h": 2.6,
+     "min_d": 3.6,
+     "span": 2.992
     },
     "headroom": 0.19,
     "azimuth": 22,
@@ -7149,7 +7183,9 @@
      "exit:me@0-end",
      "exit:dad@0-18",
      "exit:hunt1@0-18",
-     "exit:hunt2@0-18"
+     "exit:hunt2@0-18",
+     "lead:hunt1",
+     "ignore:me"
     ]
    },
    "compose": {
@@ -7180,13 +7216,14 @@
     "shot": "spot_distant",
     "subject": {
      "at": [
-      7.5,
-      1.3,
-      -18.5
+      7.4,
+      1.05,
+      -19.15
      ],
      "facing": 0,
-     "h": 2.8,
-     "min_d": 9.5
+     "h": 3.55,
+     "min_d": 9.5,
+     "span": 2.481
     },
     "headroom": 0.19,
     "azimuth": -10,
@@ -7601,7 +7638,11 @@
     },
     "tags": [
      "exit:dad@0-end",
-     "exit:me@0-end"
+     "exit:me@0-end",
+     "lead:hunt1",
+     "ignore:hunt2",
+     "ignore:dad",
+     "ignore:me"
     ]
    },
    "compose": {
@@ -7630,13 +7671,14 @@
       "shot": "wide",
       "subject": {
        "at": [
-        6.2,
-        0.7,
-        -5.2
+        7.265,
+        0.013,
+        -7.125
        ],
        "facing": 180,
-       "h": 2.2,
-       "min_d": 6.2
+       "h": 3.825,
+       "min_d": 6.2,
+       "span": 6.994
       },
       "headroom": 0.28,
       "azimuth": 20,
@@ -8307,7 +8349,10 @@
      "exit:dad@0-end",
      "exit:me@0-end",
      "exit:hunt1@0-18",
-     "exit:hunt2@0-18"
+     "exit:hunt2@0-18",
+     "lead:hunt1",
+     "ignore:dad",
+     "ignore:me"
     ]
    },
    "compose": {
@@ -8693,7 +8738,8 @@
     },
     "tags": [
      "exit:hunt2@0-end",
-     "exit:hunt1@0-18"
+     "exit:hunt1@0-18",
+     "lead:hunt1"
     ]
    },
    "compose": {
@@ -8721,13 +8767,14 @@
       "shot": "low_angle",
       "subject": {
        "at": [
-        16.3,
-        3.9,
+        16.6,
+        3.45,
         -13.0
        ],
        "facing": 90,
-       "h": 2.0,
-       "min_d": 6.5
+       "h": 3.15,
+       "min_d": 6.5,
+       "span": 5.555
       },
       "headroom": 0.19,
       "azimuth": -28,
@@ -9108,7 +9155,8 @@
     "tags": [
      "exit:sk1@0-18",
      "exit:sk2@0-18",
-     "exit:sk3@0-18"
+     "exit:sk3@0-18",
+     "lead:sk1"
     ]
    },
    "compose": {
@@ -9135,13 +9183,14 @@
       "shot": "three_quarter",
       "subject": {
        "at": [
-        2.1,
-        1.1,
-        2.0
+        2.45,
+        0.55,
+        2.675
        ],
        "facing": 0,
-       "h": 1.3,
-       "min_d": 3.4
+       "h": 2.65,
+       "min_d": 3.4,
+       "span": 3.358
       },
       "headroom": 0.19,
       "azimuth": -26,
@@ -9829,7 +9878,9 @@
      "exit:me@0-end",
      "exit:mum@0-end",
      "exit:golem@0-end",
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad",
+     "ignore:me"
     ]
    },
    "compose": {
@@ -11139,7 +11190,10 @@
      "exit:hunt1@0-end",
      "exit:hunt2@0-end",
      "exit:golem@0-end",
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad",
+     "ignore:hunt1",
+     "ignore:hunt2"
     ]
    },
    "compose": {
@@ -11746,7 +11800,8 @@
      "radius": 18
     },
     "tags": [
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad"
     ]
    },
    "compose": {
@@ -11777,13 +11832,14 @@
       "shot": "dolly_zoom",
       "subject": {
        "at": [
-        7.2,
-        0.55,
-        -7.6
+        6.766,
+        -0.225,
+        -7.415
        ],
        "facing": 0,
-       "h": 1.6,
-       "min_d": 4.0
+       "h": 3.4,
+       "min_d": 4.0,
+       "span": 3.04
       },
       "headroom": 0.19,
       "azimuth": 18,
@@ -13139,7 +13195,9 @@
     "tags": [
      "exit:hunt2@0-end",
      "exit:hunt1@0-18",
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad",
+     "ignore:hunt2"
     ]
    },
    "compose": {
@@ -14045,7 +14103,8 @@
     "tags": [
      "exit:mum@0-end",
      "exit:me@0-end",
-     "exit:golem@0-18"
+     "exit:golem@0-18",
+     "lead:golem"
     ]
    },
    "compose": {
@@ -14508,7 +14567,8 @@
     },
     "tags": [
      "exit:mum@0-end",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -14624,9 +14684,9 @@
       "f": 99,
       "len": 18,
       "target": [
-       7.034,
+       7.004,
        0.8,
-       -6.741
+       -6.913
       ],
       "side": "l"
      }
@@ -15716,7 +15776,8 @@
     "tags": [
      "exit:dad@0-end",
      "exit:golem@0-end",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -15747,13 +15808,14 @@
       "shot": "three_quarter",
       "subject": {
        "at": [
-        7.4,
-        0.5,
-        -6.8
+        6.113,
+        0.07,
+        -5.015
        ],
        "facing": 0,
-       "h": 1.5,
-       "min_d": 4.2
+       "h": 2.61,
+       "min_d": 4.2,
+       "span": 12.279
       },
       "start": 0,
       "end": 14,
@@ -15770,13 +15832,14 @@
       "move": "cut",
       "subject": {
        "at": [
-        3.2,
-        0.8,
-        1.6
+        2.5,
+        0.4,
+        1.4
        ],
        "facing": 0,
-       "h": 1.8,
-       "min_d": 5.2
+       "h": 2.85,
+       "min_d": 5.2,
+       "span": 4.032
       },
       "start": 14,
       "azimuth": -18,
@@ -15968,9 +16031,9 @@
       "f": 16,
       "len": 20,
       "target": [
-       2.2,
+       1.635,
        0.9,
-       1.2
+       2.882
       ]
      },
      {
@@ -16869,7 +16932,8 @@
      "exit:hunt1@0-end",
      "exit:hunt2@0-end",
      "exit:dad@0-18",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:dad"
     ]
    },
    "compose": {
@@ -17271,7 +17335,8 @@
      "sun": "#ffe4b8"
     },
     "tags": [
-     "exit:me@0-end"
+     "exit:me@0-end",
+     "lead:me"
     ]
    },
    "compose": {
@@ -17783,7 +17848,8 @@
     },
     "tags": [
      "exit:dad@0-end",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -17811,13 +17877,14 @@
       "shot": "three_quarter",
       "subject": {
        "at": [
-        1.9,
-        1.0,
-        0.2
+        1.975,
+        0.6,
+        -0.1
        ],
        "facing": 180,
-       "h": 1.5,
-       "min_d": 3.6
+       "h": 2.55,
+       "min_d": 3.6,
+       "span": 3.318
       },
       "headroom": 0.19,
       "azimuth": 26,
@@ -18308,7 +18375,8 @@
     },
     "tags": [
      "exit:me@0-end",
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:dad"
     ]
    },
    "compose": {
@@ -18347,13 +18415,14 @@
       "shot": "prop_closeup",
       "subject": {
        "at": [
-        5.0,
-        2.75,
-        -2.35
+        5.25,
+        1.375,
+        -1.425
        ],
        "facing": 0,
-       "h": 0.7,
-       "min_d": 2.4
+       "h": 3.7,
+       "min_d": 2.4,
+       "span": 3.411
       },
       "start": 0,
       "end": 34,
@@ -18370,13 +18439,14 @@
       "move": "cut",
       "subject": {
        "at": [
-        4.6,
-        1.25,
-        -0.6
+        5.25,
+        0.625,
+        -0.55
        ],
        "facing": 0,
-       "h": 1.4,
-       "min_d": 3.6
+       "h": 2.9,
+       "min_d": 3.6,
+       "span": 2.472
       },
       "start": 34,
       "azimuth": -16,
@@ -18982,7 +19052,10 @@
      "exit:mum@0-end",
      "exit:me@0-end",
      "exit:dad@0-18",
-     "exit:hunt1@0-18"
+     "exit:hunt1@0-18",
+     "lead:hunt1",
+     "ignore:me",
+     "ignore:mum"
     ]
    },
    "compose": {
@@ -19026,8 +19099,9 @@
       0.9
      ],
      "facing": 0,
-     "h": 2.2,
-     "min_d": 4.2
+     "h": 2.45,
+     "min_d": 4.2,
+     "span": 4.17
     },
     "headroom": 0.28,
     "azimuth": 14,
@@ -19550,7 +19624,9 @@
     "tags": [
      "exit:mum@0-end",
      "exit:me@0-18",
-     "exit:dad@0-18"
+     "exit:dad@0-18",
+     "lead:me",
+     "ignore:mum"
     ]
    },
    "compose": {
@@ -20141,7 +20217,10 @@
     },
     "tags": [
      "exit:mum@0-end",
-     "exit:golem@0-end"
+     "exit:golem@0-end",
+     "lead:me",
+     "ignore:mum",
+     "ignore:golem"
     ]
    },
    "compose": {
@@ -20252,9 +20331,9 @@
       "f": 9,
       "len": 37,
       "target": [
-       0.35,
+       0.325,
        0.85,
-       1.0
+       1.038
       ]
      },
      {
@@ -21193,7 +21272,9 @@
      "exit:mum@0-end",
      "exit:golem@0-end",
      "exit:dad@0-18",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:dad",
+     "ignore:golem"
     ]
    },
    "compose": {
@@ -22031,7 +22112,9 @@
     "tags": [
      "exit:mum@0-end",
      "exit:dad@0-18",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:dad",
+     "ignore:mum"
     ]
    },
    "compose": {

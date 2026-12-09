@@ -333,8 +333,8 @@ def build() -> None:
         azimuth=-14, azimuth_to=-6, fov=44, fov_to=38,
         figs={
             "keeper": {"at": [-11.9, 0.0, 1.5], "facing": face_to([-11.9, 0, 1.5], [-11.0, 0.8, 0.3]), "look": [-11.0, 0.8, 0.3]},
-            "drillguard": {"at": [-16.0, 1.0, 3.4], "facing": 10, "look": "cam"},
-            "guard2": {"at": [-13.6, 0.0, 4.8], "facing": 65, "look": eye_of("drillguard", [-16.0, 1.0, 3.4])},
+            "drillguard": {"at": [-13.0, 0.0, 2.4], "facing": 10, "look": "cam"},
+            "guard2": {"at": [-13.6, 0.0, 4.8], "facing": 65, "look": eye_of("drillguard", [-13.0, 0.0, 2.4])},
         },
         acts={
             "keeper": [{"kind": "reach", "f": 2, "len": 22, "target": [-11.0, 0.6, 0.5]}, {"kind": "nod", "f": 14, "len": 12}],
@@ -512,9 +512,9 @@ def build() -> None:
         "08", set_name="river-market", cut=True, subject="two:me,friend", shot="lead_front",
         azimuth=-12, azimuth_to=12, elevation=5, elevation_to=3, fov=44, fov_to=38,
         figs={
-            "me": {"walk": {"via": [[37.6, 0.0, 5.4], [39.2, 0.0, 5.2]], "start": 0, "speed": 0.065}, "look": "brother"},
-            "friend": {"walk": {"via": [[38.8, 0.0, 6.0], [40.4, 0.0, 5.8]], "start": 0, "speed": 0.065}, "look": "cam"},
-            "brother": {"walk": {"via": [[38.4, 0.0, 4.3], [40.0, 0.0, 4.2]], "start": 0, "speed": 0.065}, "look": "cam"},
+            "me": {"walk": {"via": [[38.2, 0.0, 4.6], [39.8, 0.0, 4.4]], "start": 0, "speed": 0.065}, "look": "brother"},
+            "friend": {"walk": {"via": [[38.0, 0.0, 6.1], [39.6, 0.0, 6.0]], "start": 0, "speed": 0.065}, "look": "cam"},
+            "brother": {"walk": {"via": [[37.5, 0.0, 3.4], [39.1, 0.0, 3.3]], "start": 0, "speed": 0.065}, "look": "cam"},
             "baker": {"at": [43.8, 0.0, 2.2], "facing": 0},
             "fam2": {"at": [38.6, 0.0, 2.6], "facing": 180},
         },
@@ -1182,6 +1182,7 @@ def build() -> None:
                 {"f": 13, "from": [-2.8, 7.3, -4.2], "to": [11.2, 7.5, 2.6], "n": 8, "hit": "vex2", "dist": 0.2},
             ],
             "blockProps": [gate_prop(3.2)],
+            "tags": ["backstep:ravager@40-end"],
             "shocks": [{"f": f26b + 18, "at": [-4.2, 0.0, -7.6], "rings": "ground", "radius": 3.5, "color": "#d6c09a", "shake": [0.18, 10]}],
         },
         compose={"see": [{"id": "archer1", "f": [0, f26b - 1]}, {"id": "golem1", "f": [f26b + 2, "end"]}, {"id": "ravager", "f": [f26b + 2, "end"]}]},
@@ -1548,6 +1549,8 @@ def build() -> None:
         compose={"see": [{"id": "me"}, {"id": "friend"}]},
     )
 
+    from itw_director import apply as apply_director
+    apply_director(sb, ck, reset)
     out = sb.write(PROJ)
     data = json.loads(out.read_text(encoding="utf-8"))
     write_shotlist(ck, data)

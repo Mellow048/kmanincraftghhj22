@@ -1743,6 +1743,8 @@ def build() -> None:
         compose={"see": [{"id": "dad"}, {"id": "me"}]},
     )
 
+    from itw_director import apply as apply_director
+    apply_director(sb, ck, reset)
     out = sb.write(PROJ)
     data = json.loads(out.read_text(encoding="utf-8"))
     write_shotlist(ck, data)

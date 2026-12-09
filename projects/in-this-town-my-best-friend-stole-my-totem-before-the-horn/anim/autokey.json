@@ -807,7 +807,10 @@
     "tags": [
      "exit:keeper",
      "exit:golem1",
-     "exit:guard1"
+     "exit:guard1",
+     "lead:me",
+     "ignore:golem1",
+     "ignore:guard1"
     ]
    },
    "compose": {
@@ -894,9 +897,9 @@
     },
     "drillguard": {
      "at": [
-      -16.0,
-      1.0,
-      3.4
+      -13.0,
+      0.0,
+      2.4
      ],
      "facing": 10,
      "look": "cam"
@@ -909,9 +912,9 @@
      ],
      "facing": 65,
      "look": [
-      -16.0,
-      2.584,
-      3.4
+      -13.0,
+      1.584,
+      2.4
      ]
     }
    },
@@ -1147,7 +1150,8 @@
     "tags": [
      "exit:keeper@0-18",
      "exit:drillguard@0-18",
-     "exit:guard2@0-18"
+     "exit:guard2@0-18",
+     "lead:drillguard"
     ]
    },
    "compose": {
@@ -1262,9 +1266,9 @@
       "f": "@kids",
       "len": 20,
       "target": [
-       -9.8,
+       -9.724,
        1.1,
-       2.9
+       2.941
       ]
      },
      {
@@ -1497,7 +1501,9 @@
      "exit:keeper@0-end",
      "exit:guard1",
      "exit:me@0-18",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:me",
+     "ignore:guard1"
     ]
    },
    "compose": {
@@ -1785,7 +1791,8 @@
     "tags": [
      "exit:friend@0-end",
      "exit:me@0-18",
-     "exit:brother@0-18"
+     "exit:brother@0-18",
+     "lead:brother"
     ]
    },
    "compose": {
@@ -1808,13 +1815,14 @@
       "shot": "wide",
       "subject": {
        "at": [
-        -2.0,
-        1.5,
-        0.2
+        -1.55,
+        0.75,
+        -0.5
        ],
        "facing": 0,
-       "h": 2.8,
-       "min_d": 7.4
+       "h": 4.55,
+       "min_d": 7.4,
+       "span": 9.722
       },
       "headroom": 0.28,
       "azimuth": -14,
@@ -2241,7 +2249,10 @@
      "exit:keeper@0-18",
      "exit:fam1@0-18",
      "exit:golem1@0-18",
-     "exit:guard1@0-18"
+     "exit:guard1@0-18",
+     "lead:keeper",
+     "ignore:fam1",
+     "ignore:golem1"
     ]
    },
    "compose": {
@@ -2268,13 +2279,14 @@
       "shot": "low_angle",
       "subject": {
        "at": [
-        -4.0,
-        2.2,
-        -3.6
+        -3.2,
+        1.1,
+        -2.6
        ],
        "facing": 0,
-       "h": 3.4,
-       "min_d": 5.4
+       "h": 5.85,
+       "min_d": 5.4,
+       "span": 4.09
       },
       "headroom": 0.19,
       "azimuth": -22,
@@ -2567,7 +2579,10 @@
      "exit:guard1@0-18",
      "exit:guard2@0-18",
      "exit:keeper@0-18",
-     "exit:golem1@0-18"
+     "exit:golem1@0-18",
+     "lead:guard1",
+     "ignore:keeper",
+     "ignore:golem1"
     ]
    },
    "compose": {
@@ -2652,9 +2667,9 @@
       "f": 3,
       "len": 22,
       "target": [
-       1.156,
+       1.365,
        1.2,
-       3.651
+       4.335
       ]
      },
      {
@@ -2923,7 +2938,9 @@
     "tags": [
      "exit:me@0-end",
      "exit:brother",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:friend",
+     "ignore:brother"
     ]
    },
    "compose": {
@@ -2952,14 +2969,14 @@
      "walk": {
       "via": [
        [
-        37.6,
+        38.2,
         0.0,
-        5.4
+        4.6
        ],
        [
-        39.2,
+        39.8,
         0.0,
-        5.2
+        4.4
        ]
       ],
       "start": 0,
@@ -2971,14 +2988,14 @@
      "walk": {
       "via": [
        [
-        38.8,
+        38.0,
         0.0,
-        6.0
+        6.1
        ],
        [
-        40.4,
+        39.6,
         0.0,
-        5.8
+        6.0
        ]
       ],
       "start": 0,
@@ -2990,14 +3007,14 @@
      "walk": {
       "via": [
        [
-        38.4,
+        37.5,
         0.0,
-        4.3
+        3.4
        ],
        [
-        40.0,
+        39.1,
         0.0,
-        4.2
+        3.3
        ]
       ],
       "start": 0,
@@ -3355,7 +3372,10 @@
     ],
     "tags": [
      "exit:baker",
-     "exit:fam2"
+     "exit:fam2",
+     "lead:me",
+     "ignore:baker",
+     "ignore:fam2"
     ]
    },
    "compose": {
@@ -3400,13 +3420,14 @@
       "move": "cut",
       "subject": {
        "at": [
-        43.0,
-        1.6,
-        -5.0
+        43.2,
+        0.8,
+        -4.1
        ],
        "facing": 0,
-       "h": 2.8,
-       "min_d": 7.4
+       "h": 4.65,
+       "min_d": 7.4,
+       "span": 3.068
       },
       "start": 0,
       "end": 62,
@@ -3782,7 +3803,9 @@
      "exit:ravager@0-18",
      "exit:pil1@0-18",
      "exit:pil2@0-18",
-     "exit:evoker@0-18"
+     "exit:evoker@0-18",
+     "lead:ravager",
+     "exit:ravager@63-end"
     ]
    },
    "compose": {
@@ -4168,7 +4191,10 @@
      "exit:friend@0-end",
      "exit:brother@0-end",
      "exit:baker@0-18",
-     "exit:ravager@0-18"
+     "exit:ravager@0-18",
+     "lead:baker",
+     "ignore:friend",
+     "ignore:brother"
     ]
    },
    "compose": {
@@ -4711,7 +4737,8 @@
      "exit:ravager",
      "exit:me@0-end",
      "exit:brother@0-end",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:friend"
     ]
    },
    "compose": {
@@ -4834,9 +4861,9 @@
       "f": 8,
       "len": 12,
       "target": [
-       41.5,
+       41.418,
        1.1,
-       4.5
+       5.063
       ]
      },
      {
@@ -4870,9 +4897,9 @@
       "f": 60,
       "len": 20,
       "target": [
-       39.0,
+       39.277,
        1.2,
-       4.6
+       5.584
       ]
      }
     ],
@@ -5124,7 +5151,11 @@
      "exit:friend@0-end",
      "exit:brother",
      "exit:baker",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me",
+     "ignore:brother",
+     "ignore:baker",
+     "exit:me@57-end"
     ]
    },
    "compose": {
@@ -5149,25 +5180,30 @@
   "13": {
    "set": "gate-watch",
    "cam": {
-    "shot": "low_angle",
-    "subject": {
-     "at": [
-      9.4,
-      2.2,
-      2.2
-     ],
-     "facing": 0,
-     "h": 3.2,
-     "min_d": 6.2
-    },
-    "headroom": 0.19,
-    "azimuth": -16,
-    "azimuthTo": -6,
-    "elevation": 2,
-    "elevationTo": 10,
-    "fov": 48,
-    "fovTo": 42,
-    "blend": 0.22
+    "shots": [
+     {
+      "move": "cut",
+      "shot": "low_angle",
+      "subject": {
+       "at": [
+        9.25,
+        1.6,
+        2.15
+       ],
+       "facing": 0,
+       "h": 4.65,
+       "min_d": 6.2,
+       "span": 2.541
+      },
+      "headroom": 0.19,
+      "azimuth": -16,
+      "azimuthTo": -6,
+      "elevation": 2,
+      "elevationTo": 10,
+      "fov": 48,
+      "fovTo": 42
+     }
+    ]
    },
    "figs": {
     "friend": {
@@ -5618,7 +5654,8 @@
      "exit:friend@0-end",
      "exit:me@0-end",
      "exit:keeper",
-     "exit:guard2@0-end"
+     "exit:guard2@0-end",
+     "lead:friend"
     ]
    },
    "compose": {
@@ -5691,9 +5728,9 @@
       "f": "@totem-8",
       "len": 14,
       "target": [
-       9.611,
+       9.379,
        1.25,
-       4.665
+       5.051
       ]
      },
      {
@@ -5745,7 +5782,8 @@
     ],
     "tags": [
      "exit:keeper",
-     "exit:me@0-18"
+     "exit:me@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -6001,7 +6039,9 @@
      "exit:me@0-18",
      "exit:brother@0-18",
      "exit:baker@0-18",
-     "exit:vkid@0-18"
+     "exit:vkid@0-18",
+     "lead:brother",
+     "ignore:vkid"
     ]
    },
    "compose": {
@@ -6037,16 +6077,20 @@
   "16": {
    "set": "gate-watch",
    "cam": {
-    "shot": "spot_distant",
-    "subject": "keeper",
-    "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 10,
-    "elevation": 12,
-    "elevationTo": 6,
-    "fov": 50,
-    "fovTo": 36,
-    "blend": 0.22
+    "shots": [
+     {
+      "move": "cut",
+      "shot": "spot_distant",
+      "subject": "keeper",
+      "headroom": 0.19,
+      "azimuth": -18,
+      "azimuthTo": 10,
+      "elevation": 12,
+      "elevationTo": 6,
+      "fov": 50,
+      "fovTo": 36
+     }
+    ]
    },
    "figs": {
     "keeper": {
@@ -6376,7 +6420,8 @@
      }
     ],
     "tags": [
-     "exit:keeper@0-18"
+     "exit:keeper@0-18",
+     "lead:keeper"
     ]
    },
    "compose": {
@@ -6396,13 +6441,14 @@
       "shot": "low_angle",
       "subject": {
        "at": [
-        -4.0,
-        1.6,
-        -4.6
+        -4.5,
+        0.8,
+        -5.2
        ],
        "facing": 0,
-       "h": 3.0,
-       "min_d": 6.6
+       "h": 4.85,
+       "min_d": 6.6,
+       "span": 4.299
       },
       "headroom": 0.19,
       "azimuth": -18,
@@ -6716,7 +6762,11 @@
      "exit:fam2@0-18",
      "exit:vkid@0-18",
      "exit:guard1@0-18",
-     "exit:golem1@0-18"
+     "exit:golem1@0-18",
+     "lead:fam1",
+     "ignore:fam2",
+     "ignore:vkid",
+     "ignore:golem1"
     ]
    },
    "compose": {
@@ -6806,9 +6856,9 @@
       "f": "@bell-8",
       "len": 22,
       "target": [
-       9.5,
+       10.729,
        7.2,
-       0.6
+       0.445
       ]
      },
      {
@@ -7116,7 +7166,8 @@
      "occluded:me@0-end",
      "airborne:friend@0-end",
      "exit:me@0-18",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:friend"
     ]
    },
    "compose": {
@@ -7300,7 +7351,9 @@
      "exit:baker",
      "exit:vkid",
      "exit:me@0-18",
-     "exit:brother@0-18"
+     "exit:brother@0-18",
+     "lead:me",
+     "ignore:vkid"
     ]
    },
    "compose": {
@@ -7320,13 +7373,14 @@
     "shot": "wide",
     "subject": {
      "at": [
-      5.7,
-      2.3,
-      1.2
+      6.2,
+      1.7,
+      0.8
      ],
      "facing": 0,
-     "h": 3.4,
-     "min_d": 6.8
+     "h": 4.85,
+     "min_d": 6.8,
+     "span": 2.832
     },
     "headroom": 0.28,
     "azimuth": -10,
@@ -7732,6 +7786,9 @@
        }
       ]
      }
+    ],
+    "tags": [
+     "lead:friend"
     ]
    },
    "compose": {
@@ -7782,13 +7839,14 @@
       "move": "cut",
       "subject": {
        "at": [
-        8.2,
-        1.4,
-        0.6
+        6.362,
+        0.7,
+        1.809
        ],
        "facing": 0,
-       "h": 2.4,
-       "min_d": 4.8
+       "h": 4.05,
+       "min_d": 4.8,
+       "span": 5.878
       },
       "start": 59,
       "azimuth": 16,
@@ -8219,7 +8277,10 @@
      "exit:friend@0-18",
      "exit:me@0-18",
      "exit:vex1@0-18",
-     "exit:vex2@0-18"
+     "exit:vex2@0-18",
+     "lead:friend",
+     "exit:vex1@60-end",
+     "exit:friend@60-end"
     ]
    },
    "compose": {
@@ -8785,7 +8846,9 @@
      "exit:vex1",
      "exit:vex2",
      "exit:me@0-18",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:me",
+     "ignore:vex2"
     ]
    },
    "compose": {
@@ -9252,7 +9315,9 @@
      "exit:me@0-end",
      "exit:vex2",
      "exit:vex1@0-end",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:friend",
+     "ignore:vex2"
     ]
    },
    "compose": {
@@ -9620,7 +9685,8 @@
     "tags": [
      "airborne:friend@0-end",
      "exit:me@0-end",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:friend"
     ]
    },
    "compose": {
@@ -9866,7 +9932,8 @@
     ],
     "tags": [
      "exit:me@0-end",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:friend"
     ]
    },
    "compose": {
@@ -9910,13 +9977,14 @@
       "move": "cut",
       "subject": {
        "at": [
-        -4.0,
-        1.5,
-        -6.2
+        -4.6,
+        0.75,
+        -6.881
        ],
        "facing": 0,
-       "h": 2.8,
-       "min_d": 8.0
+       "h": 4.55,
+       "min_d": 8.0,
+       "span": 4.788
       },
       "start": 39,
       "azimuth": -10,
@@ -10368,6 +10436,19 @@
       ]
      }
     ],
+    "tags": [
+     "backstep:ravager@40-end",
+     "exit:archer1@0-18",
+     "exit:archer2@0-18",
+     "exit:vex1@0-18",
+     "exit:vex2@0-18",
+     "exit:golem1@0-18",
+     "exit:golem2@0-18",
+     "exit:ravager@0-18",
+     "lead:archer1",
+     "exit:archer2@41-end",
+     "exit:archer1@40-end"
+    ],
     "shocks": [
      {
       "f": 57,
@@ -10384,15 +10465,6 @@
        10
       ]
      }
-    ],
-    "tags": [
-     "exit:archer1@0-18",
-     "exit:archer2@0-18",
-     "exit:vex1@0-18",
-     "exit:vex2@0-18",
-     "exit:golem1@0-18",
-     "exit:golem2@0-18",
-     "exit:ravager@0-18"
     ]
    },
    "compose": {
@@ -10424,16 +10496,20 @@
   "27": {
    "set": "tower-inside",
    "cam": {
-    "shot": "medium",
-    "subject": "brother",
-    "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 14,
-    "elevation": 6,
-    "elevationTo": 4,
-    "fov": 46,
-    "fovTo": 40,
-    "blend": 0.22
+    "shots": [
+     {
+      "move": "cut",
+      "shot": "medium",
+      "subject": "brother",
+      "headroom": 0.19,
+      "azimuth": -18,
+      "azimuthTo": 14,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 46,
+      "fovTo": 40
+     }
+    ]
    },
    "figs": {
     "brother": {
@@ -10811,7 +10887,8 @@
      "exit:me@0-end",
      "exit:friend@0-end",
      "exit:baker@0-end",
-     "exit:brother@0-18"
+     "exit:brother@0-18",
+     "lead:brother"
     ]
    },
    "compose": {
@@ -11093,7 +11170,8 @@
     "tags": [
      "block_ecu",
      "exit:me@0-end",
-     "exit:brother@0-end"
+     "exit:brother@0-end",
+     "lead:brother"
     ]
    },
    "compose": {
@@ -11354,7 +11432,8 @@
     "tags": [
      "exit:friend@0-end",
      "exit:me@0-18",
-     "exit:brother@0-18"
+     "exit:brother@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -11787,7 +11866,8 @@
     "tags": [
      "block_ecu",
      "exit:me@0-end",
-     "exit:friend@0-end"
+     "exit:friend@0-end",
+     "lead:friend"
     ]
    },
    "compose": {
@@ -12099,7 +12179,8 @@
     ],
     "tags": [
      "exit:me@0-18",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:me"
     ]
    },
    "compose": {
@@ -12478,7 +12559,8 @@
      "el": 24
     },
     "tags": [
-     "exit:me@0-end"
+     "exit:me@0-end",
+     "lead:friend"
     ]
    },
    "compose": {
@@ -12632,9 +12714,9 @@
       "f": "@tying-6",
       "len": 24,
       "target": [
-       0.72,
+       0.603,
        1.12,
-       3.75
+       3.974
       ]
      },
      {
@@ -12787,7 +12869,9 @@
      "block_ecu",
      "exit:me",
      "exit:friend@0-end",
-     "exit:brother@0-end"
+     "exit:brother@0-end",
+     "lead:friend",
+     "ignore:me"
     ]
    },
    "compose": {
@@ -13423,7 +13507,9 @@
      "exit:me@0-end",
      "exit:keeper",
      "exit:brother",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:friend",
+     "ignore:brother"
     ]
    },
    "compose": {
@@ -13458,13 +13544,14 @@
     "shot": "wide",
     "subject": {
      "at": [
-      -1.0,
-      1.6,
-      1.0
+      -0.8,
+      0.8,
+      -0.125
      ],
      "facing": 0,
-     "h": 3.0,
-     "min_d": 7.6
+     "h": 4.85,
+     "min_d": 7.6,
+     "span": 11.174
     },
     "headroom": 0.28,
     "azimuth": 12,
@@ -14001,7 +14088,12 @@
      "exit:keeper@0-end",
      "exit:brother@0-end",
      "exit:me@0-18",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:me",
+     "ignore:keeper",
+     "ignore:golem1",
+     "ignore:golem2",
+     "ignore:guard1"
     ]
    },
    "compose": {
@@ -14599,7 +14691,11 @@
      "exit:keeper",
      "exit:golem1",
      "exit:me@0-18",
-     "exit:friend@0-18"
+     "exit:friend@0-18",
+     "lead:me",
+     "ignore:brother",
+     "ignore:keeper",
+     "ignore:golem1"
     ]
    },
    "compose": {

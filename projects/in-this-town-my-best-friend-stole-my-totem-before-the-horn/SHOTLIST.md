@@ -17,10 +17,10 @@ Top-level cuts: `08` (river market), `20` (tower interior), `32` (next-morning p
 | 10 | It flipped a fruit cart onto the baker before anyone blew the horn. | 844-938 (95 f) | @It(2) @fruit(15) @the(33) @anyone(52) | ground_level(cut) | cut | `river-market` |
 | 11 | While I lifted it off him, my friend hid something in my brother's coat. | 939-1032 (94 f) | @While(1) @it(16) @my(31) @something(44) | over_shoulder(cut) | cut | `river-market` |
 | 12 | Then she ripped my totem off its red string and ran into the watchtower. | 1033-1132 (100 f) | @Then(2) @my(17) @its(34) @and(53) | face_closeup(cut) → follow_rear(cut) | cut | `river-market` |
-| 13 | The door slammed, and our horn finally blew. | 1133-1204 (72 f) | @The(2) @slammed(11) @our(27) @finally(37) | low_angle(hold) | HC | `gate-watch` |
+| 13 | The door slammed, and our horn finally blew. | 1133-1204 (72 f) | @The(2) @slammed(11) @our(27) @finally(37) | low_angle(cut) | cut | `gate-watch` |
 | 14 | I thought she was hiding in there with my totem. | 1205-1264 (60 f) | @I(2) @she(10) @hiding(18) @there(29) | reaction_closeup(hold) | HC | `gate-watch` |
 | 15 | Arrows hit the stalls. I hid my brother under the stone bridge by the baker. | 1265-1391 (127 f) | @Arrows(2) @stalls(18) @my(59) @the(76) | medium(cut) → ground_level(cut) | cut | `river-market` |
-| 16 | Up the road, the keeper fell on the tower steps, and the bell stopped. | 1392-1492 (101 f) | @Up(2) @the(21) @on(38) @steps(51) | spot_distant(hold) | HC | `gate-watch` |
+| 16 | Up the road, the keeper fell on the tower steps, and the bell stopped. | 1392-1492 (101 f) | @Up(2) @the(21) @on(38) @steps(51) | spot_distant(cut) | cut | `gate-watch` |
 | 17 | At the wall, our gate started dropping with families still outside. | 1493-1588 (96 f) | @At(2) @wall(10) @gate(24) @dropping(38) | low_angle(cut) | cut | `gate-watch` |
 | 18 | Through the tower window, I saw my friend climbing toward the bell. | 1589-1679 (91 f) | @Through(1) @window(19) @my(38) @toward(57) | over_shoulder(cut) | cut | `gate-watch` |
 | 19 | I told my brother to stay down and ran after her. | 1680-1746 (67 f) | @I(2) @my(12) @to(24) @down(32) | two_shot(cut) | cut | `river-market` |
@@ -31,7 +31,7 @@ Top-level cuts: `08` (river market), `20` (tower interior), `32` (next-morning p
 | 24 | My totem flashed green and gold in her hand as she hit the hay. | 2170-2283 (114 f) | @My(2) @green(23) @in(39) @as(50) | high_angle(cut) | cut | `tower-inside` |
 | 25 | She lay still while gold sparks floated off her sleeve. | 2284-2363 (80 f) | @She(2) @still(10) @gold(22) @floated(37) | reaction_closeup(hold) | HC | `tower-inside` |
 | 26 | Wall archers shot the vexes, and our golems drove the ravager back. | 2364-2463 (100 f) | @Wall(2) @the(23) @our(43) @the(62) | spot_distant(cut) → wide(cut) | cut | `gate-watch` |
-| 27 | My brother ran in with the baker and opened his coat. | 2464-2542 (79 f) | @My(2) @ran(15) @with(24) @baker(30) | medium(hold) | HC | `tower-inside` |
+| 27 | My brother ran in with the baker and opened his coat. | 2464-2542 (79 f) | @My(2) @ran(15) @with(24) @baker(30) | medium(cut) | cut | `tower-inside` |
 | 28 | Inside was her totem on its green string. | 2543-2613 (71 f) | @Inside(2) @her(18) @on(31) @green(38) | prop_closeup(cut) | cut | `tower-inside` |
 | 29 | She gave him hers before she took mine. | 2614-2678 (65 f) | @She(2) @him(12) @before(22) @took(34) | two_shot(hold) | HC | `tower-inside` |
 | 30 | The burned hands. The oil rag. Climbing toward the bell. | 2679-2811 (133 f) | @The(2) @hands(14) @oil(49) @Climbing(87) | prop_closeup(cut) → prop_closeup(push) → low_angle(pull) | cut | `tower-inside` |

@@ -272,7 +272,10 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
             h = float(subj.get("h", 1.5))
             fc = subj.get("facing", 0.0)
             fwd = core.fwd(float(fc), 1.0) if isinstance(fc, (int, float)) else [0.0, 0.0, 1.0]
-            return {"pos": pt, "top": [pt[0], pt[1] + h, pt[2]], "fwd": fwd, "h": h, "min_d": float(subj.get("min_d", 1.6))}
+            out = {"pos": pt, "top": [pt[0], pt[1] + h, pt[2]], "fwd": fwd, "h": h, "min_d": float(subj.get("min_d", 1.6))}
+            if "span" in subj:
+                out["span"] = float(subj["span"])
+            return out
     elif isinstance(subj, (list, tuple)) and len(subj) == 3:
         pt = list(subj)
         return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}

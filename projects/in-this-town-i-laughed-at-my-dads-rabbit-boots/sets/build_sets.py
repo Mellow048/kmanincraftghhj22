@@ -60,7 +60,6 @@ PALETTE = {
     "av": "anvil[facing=south]",
     "bk": "bookshelf",
     "gl": "glass",
-    "ce": "chest[facing=south]",
     "cp": "carved_pumpkin[facing=south]",
     "sn_st": "stone_brick_stairs[facing=south]",
     "st_n": "stone_brick_stairs[facing=north]",
@@ -413,7 +412,7 @@ def build_snow_pass() -> tuple[OpBuilder, dict]:
     b.box(6, -1, -21, 9, -1, -20, "au")
     b.set(6, 0, -21, "au")
     b.set(9, 0, -21, "au")
-    b.set(7, 0, -20, "ce")
+    # fort gold chest at [7, 0, -20] is drawn by raw.chests (ChestSpec) in shot 18
     b.set(8, 0, -21, "lt")
     b.box(6, 4, -20, 9, 4, -20, "sn")  # snow-topped broken arch beam
     b.box(6, 3, -19, 9, 3, -19, "sb")
