@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "wpm": 235,
+  "gap": 0.25,
+  "voice": "en-US-GuyNeural",
+  "rate": "+0%",
+  "qa_scale": 0.375,
+  "force_qa": true,
+  "thumb_shots": ["17", "20"],
+  "thumb_offsets": [0.58, 0.78],
+  "thumb_pick": 0,
+  "thumb": {
+    "line1": "RABBIT BOOTS?",
+    "line2": "AT THE GATE",
+    "line1_color": "white",
+    "line2_color": "gold",
+    "pos": "top"
+  }
+}

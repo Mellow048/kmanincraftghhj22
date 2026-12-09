@@ -1,0 +1,194 @@
+{
+  "snow_gate": {
+    "hook_post": [
+      -3.0,
+      0.0,
+      3.6
+    ],
+    "guard_post": [
+      3.2,
+      0.0,
+      3.5
+    ],
+    "test_pit": [
+      -2.0,
+      0.0,
+      -4.5
+    ],
+    "anvil_plank": [
+      -7.2,
+      1.0,
+      -2.4
+    ],
+    "anvil_tip": [
+      -7.2,
+      1.02,
+      -3.15
+    ],
+    "anvil_hole": [
+      -7.0,
+      -1.0,
+      -4.0
+    ],
+    "upper_step": [
+      5.0,
+      2.0,
+      2.0
+    ],
+    "south_road": [
+      0.0,
+      0.0,
+      9.5
+    ],
+    "gate_center": [
+      0.0,
+      0.0,
+      0.5
+    ]
+  },
+  "school_drift": {
+    "shortcut_start": [
+      39.0,
+      0.0,
+      5.5
+    ],
+    "school_door": [
+      44.8,
+      0.0,
+      2.2
+    ],
+    "stone_path": [
+      42.0,
+      0.0,
+      9.8
+    ],
+    "snowman": [
+      53.5,
+      0.0,
+      1.5
+    ]
+  },
+  "hearth_cabin": {
+    "table": [
+      2.8,
+      1.02,
+      0.5
+    ],
+    "shelf": [
+      5.0,
+      2.52,
+      -2.35
+    ],
+    "hearth": [
+      7.0,
+      0.5,
+      -1.5
+    ],
+    "bench": [
+      7.4,
+      0.5,
+      1.4
+    ],
+    "room_center": [
+      4.5,
+      0.0,
+      1.0
+    ]
+  },
+  "snow_pass": {
+    "stone_lip": [
+      2.0,
+      0.0,
+      1.5
+    ],
+    "gatepost": [
+      2.0,
+      1.1,
+      1.7
+    ],
+    "golem_stone": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "outer_hook": [
+      4.0,
+      0.0,
+      2.6
+    ],
+    "hunt1_pit": [
+      6.0,
+      -1.0,
+      -8.0
+    ],
+    "hunt2_pit": [
+      9.0,
+      -1.0,
+      -10.0
+    ],
+    "dad_hollow": [
+      8.0,
+      -1.0,
+      -7.0
+    ],
+    "boots_sink": [
+      2.9,
+      -0.05,
+      -1.9
+    ],
+    "fort_chest": [
+      7.5,
+      0.6,
+      -19.8
+    ],
+    "ridge": [
+      17.0,
+      3.0,
+      -13.0
+    ],
+    "field_mid": [
+      5.0,
+      0.0,
+      -5.0
+    ]
+  },
+  "shot_sets": {
+    "01": "snow-gate",
+    "02": "hearth-cabin",
+    "03": "hearth-cabin",
+    "04": "snow-pass",
+    "05": "snow-gate",
+    "06": "snow-gate",
+    "07": "school-drift",
+    "08": "school-drift",
+    "09": "snow-gate",
+    "10": "snow-gate",
+    "11": "snow-gate",
+    "12": "snow-gate",
+    "13": "snow-gate",
+    "14": "snow-pass",
+    "15": "snow-gate",
+    "16": "snow-gate",
+    "17": "snow-gate",
+    "18": "snow-pass",
+    "19": "snow-pass",
+    "20": "snow-pass",
+    "21": "snow-pass",
+    "22": "snow-pass",
+    "23": "snow-pass",
+    "24": "snow-pass",
+    "25": "snow-pass",
+    "26": "snow-pass",
+    "27": "snow-pass",
+    "28": "snow-pass",
+    "29": "snow-pass",
+    "30": "snow-pass",
+    "31": "snow-pass",
+    "32": "snow-pass",
+    "33": "hearth-cabin",
+    "34": "hearth-cabin",
+    "35": "snow-gate-dawn",
+    "36": "snow-gate-dawn",
+    "37": "snow-gate-dawn"
+  }
+}

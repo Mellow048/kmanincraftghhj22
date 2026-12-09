@@ -1,0 +1,33 @@
+{
+  "slug": "in-this-town-i-laughed-at-my-dads-rabbit-boots",
+  "topic": "in-this-town",
+  "stage": "public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownILaughedAtMyDadsRabbitBoots",
+  "comp60": "InThisTownILaughedAtMyDadsRabbitBoots-60",
+  "sections": {
+    "1": [
+      "01",
+      "37"
+    ]
+  },
+  "skins": {
+    "lead": "wide/itt_kid",
+    "dad": "wide/mv_hero"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "defaultSet": "snow-gate",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "snow-gate",
+    "02": "hearth-cabin",
+    "03": "hearth-cabin",
+    "04": "snow-pass",
+    "05": "snow-gate",
+    "06": "snow-gate",
+    "07": "school-drift",
+    "08": "school-drift",
+    "09": "snow-gate",
+    "10": "snow-gate",
+    "11": "snow-gate",
+    "12": "snow-gate",
+    "13": "snow-gate",
+    "14": "snow-pass",
+    "15": "snow-gate",
+    "16": "snow-gate",
+    "17": "snow-gate",
+    "18": "snow-pass",
+    "19": "snow-pass",
+    "20": "snow-pass",
+    "21": "snow-pass",
+    "22": "snow-pass",
+    "23": "snow-pass",
+    "24": "snow-pass",
+    "25": "snow-pass",
+    "26": "snow-pass",
+    "27": "snow-pass",
+    "28": "snow-pass",
+    "29": "snow-pass",
+    "30": "snow-pass",
+    "31": "snow-pass",
+    "32": "snow-pass",
+    "33": "hearth-cabin",
+    "34": "hearth-cabin",
+    "35": "snow-gate-dawn",
+    "36": "snow-gate-dawn",
+    "37": "snow-gate-dawn"
+  },
+  "spots": {
+    "gate": [
+      0.0,
+      0.0,
+      0.5
+    ],
+    "hook": [
+      -3.0,
+      0.0,
+      3.6
+    ],
+    "lip": [
+      2.0,
+      0.0,
+      1.5
+    ],
+    "fort": [
+      7.5,
+      0.6,
+      -19.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
