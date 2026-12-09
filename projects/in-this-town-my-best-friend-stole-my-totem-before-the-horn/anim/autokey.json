@@ -3442,11 +3442,12 @@
      },
      {
       "shot": "low_angle",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.3,
       "subject": "two:pil1,evoker",
       "start": 62,
-      "azimuth": -18,
-      "azimuthTo": -6,
+      "azimuth": 120,
+      "azimuthTo": 132,
       "elevation": -6,
       "elevationTo": -3,
       "fov": 44,
@@ -3494,9 +3495,9 @@
     },
     "evoker": {
      "at": [
-      43.2,
+      41.8,
       0.0,
-      -4.5
+      -3.5
      ],
      "facing": 180,
      "look": "cam"
@@ -3786,9 +3787,9 @@
      {
       "f": 68,
       "at": [
-       43.2,
+       41.8,
        1.6,
-       -4.0
+       -3.5
       ],
       "colors": [
        "#c9a0ff",

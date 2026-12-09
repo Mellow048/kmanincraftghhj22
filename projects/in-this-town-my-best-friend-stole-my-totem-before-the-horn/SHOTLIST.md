@@ -13,7 +13,7 @@ Top-level cuts: `08` (river market), `20` (tower interior), `32` (next-morning p
 | 06 | When the bell stopped, the guards let it drop. | 449-518 (70 f) | @When(2) @bell(8) @the(26) @let(37) | low_angle(cut) | cut | `gate-watch` |
 | 07 | My friend oiled the bell wheel all summer. The rope had burned her hands. | 519-641 (123 f) | @My(2) @the(19) @all(34) @rope(72) | prop_closeup(cut) | cut | `gate-watch` |
 | 08 | Raid week hadn't started, so my brother came outside with us. | 642-729 (88 f) | @Raid(1) @hadn't(11) @so(32) @brother(38) | lead_front(hold) | CUT | `river-market` |
-| 09 | Then a ravager burst from the trees by our market, with pillagers and an evoker. | 730-843 (114 f) | @Then(2) @burst(21) @trees(34) @market(49) | wide(cut) → low_angle(cut) | cut | `river-market` |
+| 09 | Then a ravager burst from the trees by our market, with pillagers and an evoker. | 730-843 (114 f) | @Then(2) @burst(21) @trees(34) @market(49) | wide(cut) → low_angle(push) | cut | `river-market` |
 | 10 | It flipped a fruit cart onto the baker before anyone blew the horn. | 844-938 (95 f) | @It(2) @fruit(15) @the(33) @anyone(52) | ground_level(cut) | cut | `river-market` |
 | 11 | While I lifted it off him, my friend hid something in my brother's coat. | 939-1032 (94 f) | @While(1) @it(16) @my(31) @something(44) | over_shoulder(cut) | cut | `river-market` |
 | 12 | Then she ripped my totem off its red string and ran into the watchtower. | 1033-1132 (100 f) | @Then(2) @my(17) @its(34) @and(53) | face_closeup(cut) → follow_rear(push) | cut | `river-market` |

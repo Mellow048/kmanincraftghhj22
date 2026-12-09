@@ -549,7 +549,7 @@ def build() -> None:
             "ravager": {"walk": {"via": [[43.5, 0.0, -5.4], [43.4, 0.0, -3.2]], "start": 2, "speed": 0.14}},
             "pil1": {"at": [41.3, 0.0, -2.6], "facing": 180, "look": "cam"},
             "pil2": {"at": [45.1, 0.0, -2.8], "facing": 180, "look": "cam"},
-            "evoker": {"at": [43.2, 0.0, -4.5], "facing": 180, "look": "cam"},
+            "evoker": {"at": [41.8, 0.0, -3.5], "facing": 180, "look": "cam"},
             "pil3": {"at": [44.0, 0.0, -3.8], "facing": 175},
         },
         acts={
@@ -563,7 +563,7 @@ def build() -> None:
             "shocks": [{"f": 4, "at": [43.0, 0.0, -5.5], "cells": leaves[:40], "rings": "both", "radius": 6, "color": "#d8c49a", "shake": [0.24, 12]}],
             "bursts": [
                 {"f": 6, "at": [43.0, 1.2, -5.2], "colors": ["#5d7f35", "#7c5a34", "#cbb68d"], "n": 22, "speed": 3.4},
-                {"f": f09b + 6, "at": [43.2, 1.6, -4.0], "colors": ["#c9a0ff", "#7d5ba6", "#e6d6ff"], "n": 12, "speed": 1.6},
+                {"f": f09b + 6, "at": [41.8, 1.6, -3.5], "colors": ["#c9a0ff", "#7d5ba6", "#e6d6ff"], "n": 12, "speed": 1.6},
             ],
             "tags": ["exit:pil3"],
         },
@@ -571,7 +571,7 @@ def build() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "wide", "move": "cut", "subject": {"at": [43.0, 1.6, -5.0], "facing": 0, "h": 2.8, "min_d": 7.4}, "start": 0, "end": f09b, "azimuth": 8, "azimuthTo": -10, "elevation": 8, "elevationTo": 6, "fov": 52, "fovTo": 46, "headroom": 0.28},
-                {"shot": "low_angle", "move": "cut", "subject": "two:pil1,evoker", "start": f09b, "azimuth": -18, "azimuthTo": -6, "elevation": -6, "elevationTo": -3, "fov": 44, "fovTo": 38, "headroom": 0.24},
+                {"shot": "low_angle", "move": "push", "blend": 0.3, "subject": "two:pil1,evoker", "start": f09b, "azimuth": 120, "azimuthTo": 132, "elevation": -6, "elevationTo": -3, "fov": 44, "fovTo": 38, "headroom": 0.24},
             ]
         },
     )
