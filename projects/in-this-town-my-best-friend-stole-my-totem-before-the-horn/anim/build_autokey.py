@@ -361,7 +361,7 @@ def build() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "prop_closeup", "move": "cut", "subject": {"at": [-10.9, 0.8, 0.3], "facing": 0, "h": 1.4, "min_d": 3.6}, "start": 0, "end": f_drill, "azimuth": -14, "azimuthTo": -6, "fov": 44, "fovTo": 38, "headroom": 0.24},
-                {"shot": "three_quarter", "move": "cut", "subject": "drillguard", "start": f_drill, "azimuth": 18, "azimuthTo": 8, "elevation": 8, "elevationTo": 6, "fov": 46, "fovTo": 40, "headroom": 0.24},
+                {"shot": "three_quarter", "move": "push", "blend": 0.3, "subject": "drillguard", "start": f_drill, "azimuth": 60, "azimuthTo": 72, "elevation": 8, "elevationTo": 6, "fov": 46, "fovTo": 40, "headroom": 0.24},
             ]
         },
     )

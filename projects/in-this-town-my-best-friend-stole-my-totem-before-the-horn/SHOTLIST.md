@@ -6,7 +6,7 @@ Top-level cuts: `08` (river market), `20` (tower interior), `32` (next-morning p
 | # | Narration | Frames | Word cues | Camera | Trans | Set |
 |---|-----------|--------|-----------|--------|-------|-----|
 | 01 | In this town, my best friend stole my totem right before the raid horn. | 0-94 (95 f) | @In(0) @my(18) @stole(32) @right(51) | three_quarter(hold) | HC | `gate-watch` |
-| 02 | Our parents beat evokers to get them. Each totem saved your life once. | 95-219 (125 f) | @Our(1) @evokers(22) @them(40) @saved(81) | prop_closeup(cut) → three_quarter(cut) | cut | `gate-watch` |
+| 02 | Our parents beat evokers to get them. Each totem saved your life once. | 95-219 (125 f) | @Our(1) @evokers(22) @them(40) @saved(81) | prop_closeup(cut) → three_quarter(push) | cut | `gate-watch` |
 | 03 | Raiders came back every year, so kids got their own at twelve. | 220-312 (93 f) | @Raiders(1) @every(21) @kids(42) @own(58) | two_shot(cut) | cut | `gate-watch` |
 | 04 | My brother was eleven, so he had none. | 313-373 (61 f) | @My(2) @was(15) @so(33) @had(40) | overhead(cut) | cut | `gate-watch` |
 | 05 | Our big gate stayed open while the watch bell rang. | 374-448 (75 f) | @Our(1) @gate(11) @open(24) @the(35) | wide(cut) | cut | `gate-watch` |
