@@ -7728,7 +7728,7 @@
         -8.0
        ],
        "facing": 170,
-       "ease": "cubicIn"
+       "ease": "expoIn"
       }
      ],
      "at": [
@@ -7775,7 +7775,7 @@
         -10.0
        ],
        "facing": 165,
-       "ease": "cubicIn"
+       "ease": "expoIn"
       }
      ],
      "at": [
@@ -8428,7 +8428,7 @@
         -8.0
        ],
        "facing": 5,
-       "ease": "cubicIn"
+       "ease": "expoIn"
       }
      ]
     },
@@ -11896,7 +11896,7 @@
         -7.0
        ],
        "facing": 150,
-       "ease": "cubicIn"
+       "ease": "expoIn"
       }
      ]
     },

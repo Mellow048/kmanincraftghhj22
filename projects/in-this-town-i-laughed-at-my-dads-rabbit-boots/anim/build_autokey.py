@@ -990,13 +990,13 @@ def build() -> None:
                 {"f": 0, "at": [3.0, 0.0, 0.8], "facing": 165},
                 {"f": max(6, f_drop19 - 16), "at": [5.6, 0.0, -6.8], "facing": 165},
                 {"f": max(10, f_drop19 - 10), "at": [6.0, 0.0, -7.8], "facing": 170},
-                {"f": f_drop19 + 4, "at": [6.0, -1.05, -8.0], "facing": 170, "ease": "cubicIn"},
+                {"f": f_drop19 + 4, "at": [6.0, -1.05, -8.0], "facing": 170, "ease": "expoIn"},
             ]},
             "hunt2": {"keys": [
                 {"f": 0, "at": [4.2, 0.0, 1.6], "facing": 160},
                 {"f": max(6, f_drop19 - 14), "at": [8.4, 0.0, -8.6], "facing": 160},
                 {"f": max(10, f_drop19 - 8), "at": [9.0, 0.0, -9.8], "facing": 165},
-                {"f": f_drop19 + 6, "at": [9.0, -1.05, -10.0], "facing": 165, "ease": "cubicIn"},
+                {"f": f_drop19 + 6, "at": [9.0, -1.05, -10.0], "facing": 165, "ease": "expoIn"},
             ]},
             "dad": {"at": [2.0, 0.0, 1.6], "facing": 175, "look": [6.0, 0.5, -8.0]},
             "me": {"at": [0.8, 0.0, 2.2], "facing": 175, "look": [6.0, 0.5, -8.0]},
@@ -1033,7 +1033,7 @@ def build() -> None:
             "hunt1": {"at": [6.0, -1.0, -8.0], "keys": [
                 {"f": 0, "at": [6.0, -1.05, -8.0], "facing": 5},
                 {"f": "@under", "at": [6.0, -1.10, -8.0], "facing": 5},
-                {"f": min(n20 - 10, ck.w("20", "helmets", 0.72)), "at": [6.0, -1.42, -8.0], "facing": 5, "ease": "cubicIn"},
+                {"f": min(n20 - 10, ck.w("20", "helmets", 0.72)), "at": [6.0, -1.42, -8.0], "facing": 5, "ease": "expoIn"},
             ]},
             "hunt2": {"at": [9.0, -1.0, -10.0], "facing": -10, "look": "hunt1"},
         },
@@ -1219,7 +1219,7 @@ def build() -> None:
             "dad": {"at": [6.6, 0.0, -6.2], "keys": [
                 {"f": 0, "at": [6.6, 0.0, -6.2], "facing": 175},
                 {"f": f_grab + 6, "at": [6.9, 0.0, -6.6], "facing": 175},
-                {"f": min(n25 - 6, f_yank + 6), "at": [8.0, -0.85, -7.0], "facing": 150, "ease": "cubicIn"},
+                {"f": min(n25 - 6, f_yank + 6), "at": [8.0, -0.85, -7.0], "facing": 150, "ease": "expoIn"},
             ]},
             "hunt2": {"at": [9.0, -1.0, -10.0], "facing": -10, "look": "dad"},
         },
