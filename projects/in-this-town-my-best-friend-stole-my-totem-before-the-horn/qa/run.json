@@ -1,12 +1,12 @@
 {
   "slug": "in-this-town-my-best-friend-stole-my-totem-before-the-horn",
   "job": "stills",
-  "run_id": "48292006559",
-  "run_number": "443",
-  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48292006559",
-  "sha": "b39cb030a2754e0bf815f59718ece5a57c327f1d",
+  "run_id": "48294703056",
+  "run_number": "445",
+  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48294703056",
+  "sha": "13f7142601ff7999fe0193d7d6ef6bbbe67e6c0d",
   "audio_built": false,
-  "elapsed_s": 42.0,
+  "elapsed_s": 28.8,
   "failures": [
     "stage/build/mcq gate failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/build.py', 'in-this-town-my-best-friend-stole-my-totem-before-the-horn', '--base', 'short']' returned non-zero exit status 1.; see qa/gate.txt"
   ]

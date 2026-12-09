@@ -1,8 +1,8 @@
 # Autonomous QA — `in-this-town-my-best-friend-stole-my-totem-before-the-horn`
 
-- Run: https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48292006559
+- Run: https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48294703056
 - Audio built this run: `False`
-- Elapsed: 42.0s
+- Elapsed: 28.8s
 - Result: **FAIL**
 
 ## Audio
@@ -19,4 +19,4 @@
 ## Failures
 - stage/build/mcq gate failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/build.py', 'in-this-town-my-best-friend-stole-my-totem-before-the-horn', '--base', 'short']' returned non-zero exit status 1.; see qa/gate.txt
 
-_Agent note: framing, continuity gate, levels and LUFS/peak were verified programmatically and via contact sheets; an agent cannot literally listen to audio._
+_Audio levels were measured programmatically; audio was not literally auditioned. The gate results above and any contact sheets are diagnostic, not a claim of visual approval._

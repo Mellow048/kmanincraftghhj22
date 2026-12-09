@@ -1,8 +1,8 @@
 [safecraft WARN] Shot 03: ['drillguard', 'guard2'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 03: 'keeper' teleported 2.8m ON CAMERA without a cut/travel ([-11.9, 0.0, 1.5] -> [-9.1, 0.0, 1.7])!
 [safecraft WARN] Shot 04: ['guard1', 'keeper'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
-[safecraft WARN] Shot 04: 'me' teleported 4.7m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.4, 0.0, 6.0])!
 [safecraft WARN] Shot 04: 'friend' teleported 3.9m ON CAMERA without a cut/travel ([-8.4, 0.0, 2.9] -> [-5.2, 0.0, 5.2])!
+[safecraft WARN] Shot 04: 'me' teleported 4.7m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.4, 0.0, 6.0])!
 [safecraft WARN] Shot 05: ['brother', 'friend', 'me'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 06: ['fam1'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 09: ['baker', 'brother', 'fam2', 'friend', 'me'] disappeared in same spot/scene (river-market) — keep characters persistent!
@@ -2233,7 +2233,7 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   34 f 97 keeper: x -0.36--0.09 y 0.22-0.63staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/short  (36 shots, step 3)
 shot   set                              frames  result
 01     a01                              0-94    WARN 1  (LOOK_UNDERGROUND)
-02     a02                             95-219   FAIL 1, WARN 2  (BACKWARD_ARM)
+02     a02                             95-219   WARN 2  (BEHIND SAFE_ZONE)
 03     a03                            220-312   WARN 1  (LOOK_UNDERGROUND)
 04     a04                            313-373   WARN 4  (LOOK_UNDERGROUND SAFE_ZONE)
 05     a05                            374-448   WARN 1  (OUT_OF_SET)
@@ -2243,7 +2243,7 @@ shot   set                              frames  result
 09     a09                            730-843   FAIL 2, WARN 10  (BLOCKED SEE)
 10     a10                            844-938   FAIL 1, WARN 2  (HEAD_CUT)
 11     a11                            939-1032  FAIL 1, WARN 4  (SEE_BLOCKED)
-12     a12                           1033-1132  FAIL 2, WARN 2  (BACKWARD_ARM HEAD_CUT)
+12     a12                           1033-1132  FAIL 1, WARN 2  (HEAD_CUT)
 13     a13                           1133-1204  FAIL 1, WARN 1  (SEE)
 14     a14                           1205-1264  FAIL 1, WARN 1  (OPEN)
 15     a15                           1265-1391  WARN 1  (BLOCKED)
@@ -2252,12 +2252,12 @@ shot   set                              frames  result
 18     a18                           1589-1679  WARN 1  (SAFE_ZONE)
 19     a19                           1680-1746  FAIL 3, WARN 3  (HEAD_CUT SEE SEE_BLOCKED)
 20     a20                           1747-1870  FAIL 1, WARN 1  (HEAD_CUT)
-21     a21                           1871-1999  FAIL 1, WARN 3  (SEE)
+21     a21                           1871-1999  FAIL 1, WARN 4  (SEE)
 22     a22                           2000-2090  WARN 1  (FACING)
 23     a23                           2091-2169  FAIL 1, WARN 4  (SEE)
 24     a24                           2170-2283  WARN 3  (SAFE_ZONE)
 25     a25                           2284-2363  WARN 1  (SAFE_ZONE)
-26     a26                           2364-2463  FAIL 2, WARN 25  (SEE)
+26     a26                           2364-2463  FAIL 2, WARN 27  (SEE)
 27     a27                           2464-2542  FAIL 1, WARN 7  (CAM_SOLID)
 28     a28                           2543-2613  WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
 29     a29                           2614-2678  WARN 5  (LOOK_UNDERGROUND SAFE_ZONE)
@@ -2269,13 +2269,11 @@ shot   set                              frames  result
 35     a35                           3195-3289  WARN 1  (SAFE_ZONE)
 36     a36                           3290-3365  WARN 2  (LOOK_UNDERGROUND OUT_OF_SET)
 
-FAIL 02 f67         guard2     BACKWARD_ARM point target behind back (dot=-0.63, facing 65) — turn actor instead of breaking arm
 FAIL 08 f50         brother    SEE        brother not visible (off screen, behind the lens or behind a block) in 44 % of f0-87
 FAIL 09 f62-96      ravager    BLOCKED    head and chest hidden by a block (7.4 m / 7.4 m from the lens)  [worst f62]
 FAIL 09 f64         evoker     SEE        evoker not visible (off screen, behind the lens or behind a block) in 100 % of f64-113
 FAIL 10 f20-94      baker      HEAD_CUT   head cut by the frame edge (head x 0.81-1.03, y 0.30-0.42)  [worst f20]
 FAIL 11 f42         friend     SEE_BLOCKED another figure stands between camera and friend in 56 % of f0-93 (re-stage off-axis / 2-shot)
-FAIL 12 f8          friend     BACKWARD_ARM reach target behind back (dot=-0.52, facing 67) — turn actor instead of breaking arm
 FAIL 12 f56         me         HEAD_CUT   head cut by the frame edge (head x -0.03-0.24, y 0.26-0.41)
 FAIL 13 f12         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 84 % of f0-71
 FAIL 14 f0          camera     OPEN       frame 0 shows no figure and no `see` point (sky 0 %, wall within 4 m 89 % of the frame)
@@ -2294,10 +2292,39 @@ FAIL 23 f15         vex1       SEE        vex1 not visible (off screen, behind t
 FAIL 26 f42         golem1     SEE        golem1 not visible (off screen, behind the lens or behind a block) in 55 % of f41-99
 FAIL 26 f72         ravager    SEE        ravager not visible (off screen, behind the lens or behind a block) in 43 % of f41-99
 FAIL 27 f9          camera     CAM_SOLID  camera within 0.25 m of a solid face (near-clip risk)
-(120 WARN lines hidden; -v shows them)
+FAIL 02 CAM_TELEPORT jumped pos 13.19m / look 11.80m from 01 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 03 CAM_TELEPORT jumped pos 8.77m / look 5.89m from 02 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 04 CAM_TELEPORT jumped pos 1.66m / look 6.36m from 03 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 05 CAM_TELEPORT jumped pos 16.93m / look 15.54m from 04 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 06 CAM_TELEPORT jumped pos 19.26m / look 18.29m from 05 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 07 CAM_TELEPORT jumped pos 12.59m / look 7.99m from 06 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 09 CAM_TELEPORT jumped pos 5.98m / look 9.49m from 08 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 10 CAM_TELEPORT jumped pos 22.48m / look 6.73m from 09 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 11 CAM_TELEPORT jumped pos 8.20m / look 7.31m from 10 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 12 CAM_TELEPORT jumped pos 3.65m / look 7.90m from 11 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 13 CAM_TELEPORT jumped pos 29.14m / look 34.84m from 12 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 14 CAM_TELEPORT jumped pos 0.45m / look 0.12m from 13 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 15 CAM_TELEPORT jumped pos 39.68m / look 39.68m from 14 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 16 CAM_TELEPORT jumped pos 56.64m / look 43.34m from 15 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 17 CAM_TELEPORT jumped pos 28.22m / look 12.78m from 16 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 18 CAM_TELEPORT jumped pos 12.22m / look 10.60m from 17 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 19 CAM_TELEPORT jumped pos 43.45m / look 46.48m from 18 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 21 CAM_TELEPORT jumped pos 5.12m / look 3.48m from 20 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 22 CAM_TELEPORT jumped pos 14.31m / look 13.73m from 21 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 24 CAM_TELEPORT jumped pos 4.35m / look 7.23m from 23 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 26 CAM_TELEPORT jumped pos 9.64m / look 11.74m from 25 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 27 CAM_TELEPORT jumped pos 8.75m / look 18.23m from 26 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 28 CAM_TELEPORT jumped pos 5.10m / look 14.53m from 27 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 30 CAM_TELEPORT jumped pos 4.29m / look 4.26m from 29 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 31 CAM_TELEPORT jumped pos 4.32m / look 7.68m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 33 CAM_TELEPORT jumped pos 2.95m / look 3.25m from 32 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 34 CAM_TELEPORT jumped pos 6.09m / look 6.01m from 33 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 35 CAM_TELEPORT jumped pos 1.99m / look 1.93m from 34 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 36 CAM_TELEPORT jumped pos 1.56m / look 1.58m from 35 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+(123 WARN lines hidden; -v shows them)
 (not WARNed: 517 samples of figures mostly off frame or far specks, 0 of far / occluded extras behind blocks)
 
-TOTAL: 25 FAIL, 120 WARN over 36 shots -> FAIL
+TOTAL: 52 FAIL, 123 WARN over 36 shots -> FAIL
 
   34 f  0 brother: x -1.98--0.39 y -0.14-1.97
   34 f  4 brother: x -1.98--0.38 y -0.14-1.97
