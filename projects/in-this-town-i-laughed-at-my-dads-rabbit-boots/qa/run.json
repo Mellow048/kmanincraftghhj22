@@ -1,13 +1,14 @@
 {
   "slug": "in-this-town-i-laughed-at-my-dads-rabbit-boots",
   "job": "stills",
-  "run_id": "48286274263",
-  "run_number": "442",
-  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48286274263",
-  "sha": "2f96fb57e8f7ac1a698dbaec2fa12b014da7d2a3",
+  "run_id": "48292006986",
+  "run_number": "444",
+  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48292006986",
+  "sha": "b39cb030a2754e0bf815f59718ece5a57c327f1d",
   "audio_built": false,
-  "elapsed_s": 6.6,
+  "elapsed_s": 399.8,
   "failures": [
-    "stage/build/mcq gate failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/build.py', 'in-this-town-i-laughed-at-my-dads-rabbit-boots', '--base', 'short']' returned non-zero exit status 1.; see qa/gate.txt"
+    "stage/build/mcq gate failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/build.py', 'in-this-town-i-laughed-at-my-dads-rabbit-boots', '--base', 'short']' returned non-zero exit status 1.; see qa/gate.txt",
+    "qa_stills.mjs failed (exit 1); see qa/stills.txt"
   ]
 }

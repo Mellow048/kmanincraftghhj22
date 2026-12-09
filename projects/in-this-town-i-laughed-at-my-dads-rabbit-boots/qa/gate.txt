@@ -3,12 +3,12 @@
 [safecraft WARN] Shot 06: ['dad'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 06: 'me' teleported 2.7m ON CAMERA without a cut/travel ([-2.2, 0.0, -0.5] -> [-2.2, 0.0, 2.2])!
 [safecraft WARN] Shot 06: 'guard2' teleported 3.0m ON CAMERA without a cut/travel ([-3.6, 0.0, 2.6] -> [-6.6, 0.0, 2.7])!
-[safecraft WARN] Shot 08: ['kidB', 'kidC', 'teacher'] disappeared in same spot/scene (school-drift) — keep characters persistent!
-[safecraft WARN] Shot 08: 'kidA' teleported 1.7m ON CAMERA without a cut/travel ([44.6, 0.0, 2.4] -> [44.0, 0.0, 4.0])!
+[safecraft WARN] Shot 08: ['kid-b', 'kid-c', 'teacher'] disappeared in same spot/scene (school-drift) — keep characters persistent!
+[safecraft WARN] Shot 08: 'kid-a' teleported 1.7m ON CAMERA without a cut/travel ([44.6, 0.0, 2.4] -> [44.0, 0.0, 4.0])!
 [safecraft WARN] Shot 10: ['dad'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 12: ['guard1', 'guard2'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
-[safecraft WARN] Shot 12: 'me' teleported 6.1m ON CAMERA without a cut/travel ([1.6, 0.0, 4.8] -> [-0.6, 0.0, -0.9])!
 [safecraft WARN] Shot 12: 'dad' teleported 6.2m ON CAMERA without a cut/travel ([2.9, 0.0, 4.0] -> [0.6, 0.0, -1.8])!
+[safecraft WARN] Shot 12: 'me' teleported 6.1m ON CAMERA without a cut/travel ([1.6, 0.0, 4.8] -> [-0.6, 0.0, -0.9])!
 [safecraft WARN] Shot 16: ['dad', 'me'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 17: ['vill1'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 17: 'hunt1' teleported 1.6m ON CAMERA without a cut/travel ([-0.6, 0.0, 7.8] -> [-0.7, 0.0, 6.2])!
@@ -25,9 +25,9 @@
 [safecraft WARN] Shot 31: 'me' teleported 2.6m ON CAMERA without a cut/travel ([2.1, 0.0, -0.3] -> [3.3, 0.0, 2.0])!
 [safecraft WARN] Shot 32: 'me' teleported 2.4m ON CAMERA without a cut/travel ([3.3, 0.0, 2.0] -> [1.0, 0.0, 1.3])!
 [safecraft WARN] Shot 34: ['hunt1', 'hunt2'] disappeared in same spot/scene (hearth-cabin) — keep characters persistent!
-[safecraft WARN] Shot 36: 'me' teleported 2.2m ON CAMERA without a cut/travel ([0.3, 0.0, 3.2] -> [0.5, 0.0, 1.0])!
-[safecraft WARN] Shot 36: 'dad' teleported 1.6m ON CAMERA without a cut/travel ([-0.2, 0.0, 2.2] -> [-0.3, 0.0, 0.6])!
 [safecraft WARN] Shot 36: 'mum' teleported 1.8m ON CAMERA without a cut/travel ([-1.9, 0.0, 4.4] -> [-2.0, 0.0, 2.6])!
+[safecraft WARN] Shot 36: 'dad' teleported 1.6m ON CAMERA without a cut/travel ([-0.2, 0.0, 2.2] -> [-0.3, 0.0, 0.6])!
+[safecraft WARN] Shot 36: 'me' teleported 2.2m ON CAMERA without a cut/travel ([0.3, 0.0, 3.2] -> [0.5, 0.0, 1.0])!
 [safecraft WARN] Shot 37: ['golem'] disappeared in same spot/scene (snow-gate-dawn) — keep characters persistent!
 wrote /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/anim/autokey.json (37 shots, synced project.json 1=01..37)
 shots: 37 | top-level cuts: ['07', '18', '35']
@@ -42,11 +42,1631 @@ staged projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sets/snow-gate.vo
 validation: 0 errors, 0 warnings, 0 info
 staged projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sets/snow-pass.voxel.json -> public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/snow-pass (13 block types, 3687 visible blocks, 13 textures)
 validation: 0 errors, 0 warnings, 0 info
-mc-stage a07 failed:
-not staged: projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/anim/cast/a07.voxel.json has errors
-validation: 3 errors, 0 warnings, 0 info
-  error   VOXEL_SCHEMA: ids are kebab-case slugs
-  error   VOXEL_SCHEMA: ids are kebab-case slugs
-  error   VOXEL_SCHEMA: ids are kebab-case slugs
+in-this-town-i-laughed-at-my-dads-rabbit-boots/short: sections none | hand 0 auto 37 placeholders 0 | 3156 f
+  auto 01: sketch ok
+  auto 02: sketch ok
+  auto 03: sketch ok
+  auto 04: sketch ok
+  auto 05: sketch ok
+  auto 06: sketch ok
+  auto 07: sketch ok
+  auto 08: sketch ok
+  auto 09: sketch ok
+  auto 10: sketch ok
+  auto 11: sketch ok
+  auto 12: sketch ok
+  auto 13: sketch ok
+  auto 14: sketch ok
+  auto 15: sketch ok
+  auto 16: sketch ok
+  auto 17: sketch ok
+  auto 18: sketch ok
+  auto 19: sketch ok
+  auto 20: sketch ok
+  auto 21: sketch ok
+  auto 22: sketch ok
+  auto 23: sketch ok
+  auto 24: sketch ok
+  auto 25: sketch ok
+  auto 26: sketch ok
+  auto 27: sketch ok
+  auto 28: sketch ok
+  auto 29: sketch ok
+  auto 30: sketch ok
+  auto 31: sketch ok
+  auto 32: sketch ok
+  auto 33: sketch ok
+  auto 34: sketch ok
+  auto 35: sketch ok
+  auto 36: sketch ok
+  auto 37: sketch ok
+  01 f  0 mum: x 0.96-1.16 y 0.19-0.45
+  01 f  4 mum: x 0.96-1.16 y 0.19-0.45
+  01 f  8 mum: x 0.96-1.16 y 0.19-0.45
+  01 f 12 mum: x 0.96-1.16 y 0.19-0.45
+  01 f 16 mum: x 0.96-1.16 y 0.19-0.45
+  01 f 20 mum: x 0.96-1.16 y 0.19-0.46
+  01 f 24 mum: x 0.97-1.16 y 0.19-0.46
+  01 f 28 mum: x 0.97-1.17 y 0.19-0.46
+  01 f 32 mum: x 0.98-1.17 y 0.19-0.46
+  01 f 36 mum: x 0.98-1.18 y 0.19-0.46
+  01 f 40 mum: x 0.99-1.19 y 0.19-0.46
+  01 f 44 mum: x 1.00-1.20 y 0.19-0.47
+  01 f 48 mum: x 1.01-1.20 y 0.19-0.47
+  01 f 52 mum: x 1.01-1.21 y 0.19-0.47
+  01 f 56 mum: x 1.01-1.21 y 0.19-0.47
+  01 f 60 mum: x 1.01-1.21 y 0.19-0.47
+  01 f 64 mum: x 1.02-1.22 y 0.19-0.47
+  01 f 68 mum: x 1.02-1.22 y 0.19-0.47
+  01 f 72 mum: x 1.02-1.22 y 0.19-0.47
+  01 f 76 mum: x 1.02-1.22 y 0.19-0.47
+  01 f 79 mum: x 1.02-1.22 y 0.19-0.47
+  01 f  0 guard1: x -0.78--0.50 y 0.19-0.52
+  01 f  4 guard1: x -0.78--0.50 y 0.19-0.52
+  01 f  8 guard1: x -0.78--0.50 y 0.19-0.52
+  01 f 12 guard1: x -0.78--0.50 y 0.19-0.52
+  01 f 16 guard1: x -0.78--0.50 y 0.19-0.52
+  01 f 20 guard1: x -0.78--0.50 y 0.19-0.51
+  01 f 24 guard1: x -0.77--0.49 y 0.19-0.51
+  01 f 28 guard1: x -0.76--0.49 y 0.19-0.51
+  01 f 32 guard1: x -0.75--0.49 y 0.19-0.51
+  01 f 36 guard1: x -0.74--0.48 y 0.19-0.50
+  01 f 40 guard1: x -0.72--0.47 y 0.19-0.50
+  01 f 44 guard1: x -0.71--0.46 y 0.19-0.49
+  01 f 48 guard1: x -0.69--0.46 y 0.19-0.49
+  01 f 52 guard1: x -0.69--0.45 y 0.19-0.49
+  01 f 56 guard1: x -0.68--0.45 y 0.19-0.49
+  01 f 60 guard1: x -0.67--0.45 y 0.19-0.48
+  01 f 64 guard1: x -0.67--0.44 y 0.19-0.48
+  01 f 68 guard1: x -0.67--0.44 y 0.19-0.48
+  01 f 72 guard1: x -0.67--0.44 y 0.19-0.48
+  01 f 76 guard1: x -0.67--0.44 y 0.19-0.48
+  01 f 79 guard1: x -0.67--0.44 y 0.19-0.48
+  01 f  0 golem: x -2.83--2.24 y -0.01-0.56
+  01 f  4 golem: x -2.83--2.24 y -0.01-0.56
+  01 f  8 golem: x -2.82--2.23 y -0.01-0.56
+  01 f 12 golem: x -2.81--2.23 y -0.01-0.55
+  01 f 16 golem: x -2.79--2.21 y -0.01-0.55
+  01 f 20 golem: x -2.76--2.19 y -0.01-0.55
+  01 f 24 golem: x -2.71--2.16 y -0.01-0.54
+  01 f 28 golem: x -2.64--2.12 y -0.00-0.54
+  01 f 32 golem: x -2.56--2.07 y 0.00-0.53
+  01 f 36 golem: x -2.46--2.01 y 0.01-0.52
+  01 f 40 golem: x -2.35--1.94 y 0.02-0.51
+  01 f 44 golem: x -2.25--1.87 y 0.02-0.50
+  01 f 48 golem: x -2.18--1.82 y 0.03-0.49
+  01 f 52 golem: x -2.13--1.79 y 0.03-0.48
+  01 f 56 golem: x -2.09--1.76 y 0.03-0.48
+  01 f 60 golem: x -2.07--1.74 y 0.04-0.48
+  01 f 64 golem: x -2.05--1.73 y 0.04-0.48
+  01 f 68 golem: x -2.04--1.72 y 0.04-0.48
+  01 f 72 golem: x -2.04--1.72 y 0.04-0.48
+  01 f 76 golem: x -2.04--1.72 y 0.04-0.48
+  01 f 79 golem: x -2.04--1.72 y 0.04-0.48
+  03 f  0 dad: x 0.34-0.52 y 0.62-0.89
+  03 f  4 dad: x 0.34-0.52 y 0.62-0.89
+  03 f  8 dad: x 0.34-0.52 y 0.62-0.89
+  03 f 12 dad: x 0.34-0.52 y 0.62-0.89
+  03 f 16 dad: x 0.33-0.51 y 0.62-0.89
+  03 f 20 dad: x 0.32-0.50 y 0.62-0.89
+  03 f 24 dad: x 0.31-0.49 y 0.61-0.88
+  03 f 28 dad: x 0.31-0.49 y 0.61-0.88
+  03 f 32 dad: x 0.31-0.49 y 0.61-0.88
+  03 f 36 dad: x 0.32-0.49 y 0.61-0.86
+  03 f 48 dad: x 0.29-0.90 y 0.05-0.70
+  03 f 52 dad: x 0.27-0.93 y 0.01-0.83
+  03 f 56 dad: x 0.27-0.94 y 0.01-0.85
+  03 f 60 dad: x 0.26-0.95 y 0.00-0.88
+  03 f 64 dad: x 0.26-0.95 y -0.00-0.90
+  03 f 68 dad: x 0.26-0.96 y -0.00-0.91
+  03 f 72 dad: x 0.26-0.96 y -0.01-0.91
+  03 f 76 dad: x 0.26-0.96 y -0.01-0.92
+  03 f 78 dad: x 0.26-0.96 y -0.01-0.92
+  05 f  0 guard2: x -0.15--0.01 y 0.35-0.49
+  05 f  4 guard2: x -0.15--0.01 y 0.35-0.49
+  05 f  8 guard2: x -0.15--0.01 y 0.35-0.49
+  05 f 12 guard2: x -0.15--0.01 y 0.35-0.49
+  05 f 16 guard2: x -0.14--0.01 y 0.35-0.49
+  05 f 20 guard2: x -0.14--0.00 y 0.35-0.49
+  05 f 24 guard2: x -0.14--0.00 y 0.35-0.49
+  05 f 28 guard2: x -0.14-0.00 y 0.35-0.49
+  05 f 32 guard2: x -0.13-0.01 y 0.34-0.49
+  05 f 36 guard2: x -0.13-0.01 y 0.34-0.49
+  05 f 40 guard2: x -0.12-0.02 y 0.34-0.49
+  05 f 44 guard2: x -0.11-0.03 y 0.34-0.49
+  05 f 48 guard2: x -0.10-0.04 y 0.34-0.49
+  05 f 52 guard2: x -0.08-0.05 y 0.34-0.49
+  05 f 56 guard2: x -0.07-0.06 y 0.33-0.48
+  05 f 60 guard2: x -0.05-0.08 y 0.33-0.48
+  05 f 64 guard2: x -0.03-0.09 y 0.33-0.48
+  05 f 68 guard2: x -0.02-0.10 y 0.32-0.48
+  05 f 72 guard2: x -0.01-0.11 y 0.32-0.48
+  05 f 76 guard2: x -0.00-0.12 y 0.32-0.47
+  05 f 80 guard2: x 0.00-0.12 y 0.32-0.47
+  05 f 84 guard2: x 0.01-0.13 y 0.32-0.47
+  05 f 88 guard2: x 0.01-0.13 y 0.32-0.47
+  05 f 92 guard2: x 0.02-0.14 y 0.32-0.47
+  05 f 96 guard2: x 0.02-0.14 y 0.32-0.47
+  05 f100 guard2: x 0.02-0.14 y 0.32-0.47
+  05 f104 guard2: x 0.02-0.14 y 0.32-0.47
+  05 f108 guard2: x 0.02-0.14 y 0.32-0.47
+  05 f111 guard2: x 0.02-0.14 y 0.32-0.47
+  06 f  0 guard2: behind the camera
+  06 f  4 guard2: behind the camera
+  06 f  8 guard2: behind the camera
+  06 f 12 guard2: behind the camera
+  06 f 16 guard2: behind the camera
+  06 f 20 guard2: behind the camera
+  06 f 24 guard2: behind the camera
+  06 f 28 guard2: behind the camera
+  06 f 32 guard2: behind the camera
+  06 f 36 guard2: behind the camera
+  06 f 40 guard2: behind the camera
+  06 f 44 guard2: behind the camera
+  06 f 48 guard2: behind the camera
+  06 f 52 guard2: behind the camera
+  06 f 56 guard2: behind the camera
+  06 f 60 guard2: behind the camera
+  06 f 64 guard2: behind the camera
+  06 f 68 guard2: behind the camera
+  06 f 72 guard2: behind the camera
+  06 f 73 guard2: behind the camera
+  06 f  0 me: x 30.61-244.43 y 2.29-5.28
+  06 f  4 me: x 30.57-242.27 y 2.27-5.28
+  06 f  8 me: x 30.99-270.86 y 2.54-5.35
+  06 f 12 me: behind the camera
+  06 f 16 me: behind the camera
+  06 f 20 me: behind the camera
+  06 f 24 me: behind the camera
+  06 f 28 me: behind the camera
+  06 f 32 me: behind the camera
+  06 f 36 me: behind the camera
+  06 f 40 me: behind the camera
+  06 f 44 me: behind the camera
+  06 f 48 me: behind the camera
+  06 f 52 me: behind the camera
+  06 f 56 me: behind the camera
+  06 f 60 me: behind the camera
+  06 f 64 me: behind the camera
+  06 f 68 me: behind the camera
+  06 f 72 me: behind the camera
+  06 f 73 me: behind the camera
+  07 f  0 kid-a: x -0.12-0.00 y 0.48-0.62
+  07 f  4 kid-a: x -0.04-0.08 y 0.47-0.61
+  07 f  8 kid-a: x 0.04-0.15 y 0.46-0.60
+  07 f  0 kid-b: x -0.26--0.13 y 0.50-0.65
+  07 f  4 kid-b: x -0.26--0.13 y 0.50-0.65
+  07 f  8 kid-b: x -0.18--0.05 y 0.49-0.64
+  07 f 12 kid-b: x -0.10-0.02 y 0.48-0.63
+  07 f 16 kid-b: x -0.03-0.09 y 0.48-0.62
+  08 f  0 me: x -0.23--0.09 y 0.53-0.71
+  08 f  4 me: x 0.27-0.61 y 0.34-0.83
+  08 f  8 me: x 0.31-0.69 y 0.19-0.77
+  08 f 12 me: x 0.31-0.69 y 0.19-0.77
+  08 f 16 me: x 0.31-0.69 y 0.19-0.78
+  08 f 20 me: x 0.31-0.69 y 0.19-0.79
+  08 f 24 me: x 0.30-0.70 y 0.19-0.80
+  08 f 28 me: x 0.30-0.70 y 0.19-0.82
+  08 f 32 me: x 0.29-0.71 y 0.19-0.84
+  08 f 36 me: x 0.28-0.72 y 0.19-0.88
+  08 f 40 me: x 0.27-0.73 y 0.19-0.92
+  08 f 44 me: x 0.25-0.75 y 0.19-0.96
+  08 f 48 me: x 0.24-0.76 y 0.19-0.99
+  08 f 52 me: x 0.24-0.76 y 0.19-1.02
+  08 f 56 me: x 0.23-0.77 y 0.19-1.04
+  08 f 60 me: x 0.23-0.77 y 0.19-1.06
+  08 f 64 me: x 0.22-0.78 y 0.19-1.07
+  08 f 68 me: x 0.22-0.78 y 0.19-1.07
+  08 f 72 me: x 0.22-0.78 y 0.19-1.07
+  08 f 76 me: x 0.22-0.78 y 0.19-1.08
+  08 f 80 me: x 0.22-0.78 y 0.19-1.08
+  08 f 80 me: x 0.22-0.78 y 0.19-1.08
+  08 f  8 kid-a: x -0.34--0.20 y 0.30-0.50
+  08 f 12 kid-a: x -0.33--0.20 y 0.30-0.50
+  08 f 16 kid-a: x -0.33--0.20 y 0.31-0.50
+  08 f 20 kid-a: x -0.34--0.21 y 0.31-0.50
+  08 f 24 kid-a: x -0.33--0.20 y 0.32-0.50
+  08 f 28 kid-a: x -0.32--0.20 y 0.33-0.51
+  08 f 32 kid-a: x -0.32--0.20 y 0.35-0.52
+  08 f 36 kid-a: x -0.34--0.22 y 0.36-0.54
+  08 f 40 kid-a: x -0.37--0.25 y 0.38-0.56
+  08 f 44 kid-a: x -0.40--0.28 y 0.40-0.59
+  08 f 48 kid-a: x -0.86--0.73 y 0.41-0.61
+  08 f 52 kid-a: x -3.01--2.80 y 0.38-0.71
+  08 f 56 kid-a: x -20.35--18.91 y -0.18-1.65
+  08 f 60 kid-a: x -5.37--5.00 y 0.32-0.85
+  08 f 64 kid-a: x -5.12--4.75 y 0.33-0.84
+  08 f 68 kid-a: x -4.84--4.48 y 0.34-0.83
+  08 f 72 kid-a: x -4.55--4.20 y 0.35-0.82
+  08 f 76 kid-a: x -4.26--3.93 y 0.35-0.81
+  08 f 80 kid-a: behind the camera
+  08 f 80 kid-a: behind the camera
+  09 f  0 mum: x 0.86-1.43 y 0.46-1.20
+  09 f  4 mum: x 0.86-1.42 y 0.46-1.20
+  09 f  8 mum: x 0.86-1.43 y 0.46-1.20
+  09 f 12 mum: x 0.86-1.43 y 0.46-1.20
+  09 f 16 mum: x 0.86-1.43 y 0.46-1.21
+  09 f 20 mum: x 0.87-1.43 y 0.46-1.21
+  09 f 24 mum: x 0.87-1.44 y 0.46-1.21
+  09 f 28 mum: x 0.88-1.44 y 0.46-1.22
+  09 f 32 mum: x 0.88-1.45 y 0.46-1.23
+  09 f 36 mum: x 0.89-1.47 y 0.46-1.24
+  09 f 40 mum: x 0.91-1.48 y 0.46-1.26
+  09 f 44 mum: x 0.92-1.50 y 0.47-1.27
+  09 f 48 mum: x 0.93-1.52 y 0.47-1.29
+  09 f 52 mum: x 0.94-1.53 y 0.47-1.31
+  09 f 56 mum: x 0.78-1.46 y 0.49-1.48
+  09 f 60 mum: x 0.79-1.48 y 0.49-1.49
+  09 f 64 mum: x 0.80-1.49 y 0.49-1.50
+  09 f 68 mum: x 0.80-1.50 y 0.50-1.51
+  09 f 72 mum: x 0.81-1.50 y 0.50-1.51
+  09 f 76 mum: x 0.81-1.50 y 0.50-1.51
+  09 f 80 mum: x 0.81-1.51 y 0.50-1.51
+  09 f 84 mum: x 0.81-1.51 y 0.50-1.52
+  09 f 87 mum: x 0.81-1.51 y 0.50-1.51
+  09 f  0 me: x 1.98-2.53 y 0.43-1.05
+  09 f  4 me: x 1.98-2.53 y 0.43-1.05
+  09 f  8 me: x 1.98-2.53 y 0.43-1.05
+  09 f 12 me: x 1.98-2.53 y 0.43-1.05
+  09 f 16 me: x 1.98-2.53 y 0.43-1.05
+  09 f 20 me: x 1.98-2.53 y 0.43-1.05
+  09 f 24 me: x 1.98-2.52 y 0.43-1.05
+  09 f 28 me: x 1.98-2.52 y 0.43-1.05
+  09 f 32 me: x 1.98-2.51 y 0.43-1.06
+  09 f 36 me: x 1.98-2.51 y 0.43-1.06
+  09 f 40 me: x 1.98-2.50 y 0.44-1.06
+  09 f 44 me: x 1.98-2.49 y 0.44-1.07
+  09 f 48 me: x 1.98-2.48 y 0.45-1.08
+  09 f 52 me: x 1.98-2.47 y 0.45-1.09
+  09 f 56 me: x 2.90-3.78 y 0.50-1.55
+  09 f 60 me: x 2.91-3.77 y 0.50-1.55
+  09 f 64 me: x 2.92-3.77 y 0.50-1.55
+  09 f 68 me: x 2.92-3.77 y 0.50-1.55
+  09 f 72 me: x 2.92-3.77 y 0.50-1.55
+  09 f 76 me: x 2.93-3.76 y 0.50-1.55
+  09 f 80 me: x 2.93-3.76 y 0.50-1.55
+  09 f 84 me: x 2.93-3.76 y 0.50-1.55
+  09 f 87 me: x 2.93-3.76 y 0.50-1.55
+  09 f  0 dad: x 1.66-1.91 y 0.37-0.67
+  09 f  4 dad: x 1.66-1.91 y 0.37-0.67
+  09 f  8 dad: x 1.66-1.91 y 0.37-0.67
+  09 f 12 dad: x 1.66-1.91 y 0.37-0.67
+  09 f 16 dad: x 1.66-1.90 y 0.37-0.67
+  09 f 20 dad: x 1.65-1.90 y 0.37-0.68
+  09 f 24 dad: x 1.65-1.89 y 0.37-0.68
+  09 f 28 dad: x 1.64-1.88 y 0.37-0.68
+  09 f 32 dad: x 1.62-1.86 y 0.38-0.69
+  09 f 36 dad: x 1.61-1.84 y 0.38-0.69
+  09 f 40 dad: x 1.58-1.82 y 0.39-0.70
+  09 f 44 dad: x 1.56-1.79 y 0.40-0.71
+  09 f 48 dad: x 1.53-1.76 y 0.40-0.72
+  09 f 52 dad: x 1.51-1.74 y 0.41-0.73
+  09 f 56 dad: x 2.86-3.25 y 0.43-0.91
+  09 f 60 dad: x 2.85-3.22 y 0.44-0.91
+  09 f 64 dad: x 2.84-3.21 y 0.44-0.92
+  09 f 68 dad: x 2.83-3.20 y 0.44-0.92
+  09 f 72 dad: x 2.82-3.19 y 0.44-0.92
+  09 f 76 dad: x 2.82-3.18 y 0.44-0.92
+  09 f 80 dad: x 2.82-3.18 y 0.44-0.92
+  09 f 84 dad: x 2.82-3.18 y 0.44-0.92
+  09 f 87 dad: x 2.82-3.18 y 0.44-0.92
+  10 f  0 me: x 1.93-2.67 y 0.49-1.49
+  10 f  4 me: x 0.44-0.90 y 0.22-0.93
+  10 f  8 me: x 0.31-0.69 y 0.19-0.77
+  10 f 12 me: x 0.31-0.69 y 0.19-0.77
+  10 f 16 me: x 0.31-0.69 y 0.19-0.77
+  10 f 20 me: x 0.31-0.69 y 0.19-0.78
+  10 f 24 me: x 0.31-0.69 y 0.19-0.78
+  10 f 28 me: x 0.31-0.69 y 0.19-0.79
+  10 f 32 me: x 0.30-0.70 y 0.19-0.80
+  10 f 36 me: x 0.30-0.70 y 0.19-0.82
+  10 f 40 me: x 0.29-0.71 y 0.19-0.84
+  10 f 44 me: x 0.29-0.71 y 0.19-0.86
+  10 f 48 me: x 0.28-0.72 y 0.19-0.89
+  10 f 52 me: x 0.27-0.73 y 0.19-0.92
+  10 f 56 me: x 0.26-0.74 y 0.19-0.95
+  10 f 60 me: x 0.25-0.75 y 0.19-0.98
+  10 f 64 me: x 0.24-0.76 y 0.19-1.01
+  10 f 68 me: x 0.23-0.77 y 0.19-1.03
+  10 f 72 me: x 0.23-0.77 y 0.19-1.04
+  10 f 76 me: x 0.22-0.78 y 0.19-1.05
+  10 f 80 me: x 0.22-0.78 y 0.19-1.06
+  10 f 84 me: x 0.22-0.78 y 0.19-1.07
+  10 f 88 me: x 0.22-0.78 y 0.19-1.07
+  10 f 92 me: x 0.22-0.79 y 0.19-1.08
+  10 f 96 me: x 0.21-0.79 y 0.19-1.08
+  10 f100 me: x 0.21-0.79 y 0.19-1.08
+  10 f104 me: x 0.21-0.79 y 0.19-1.08
+  10 f104 me: x 0.21-0.79 y 0.19-1.08
+  10 f  0 mum: x 0.68-1.35 y 0.49-1.49
+  10 f  4 mum: x -0.09-0.28 y 0.26-0.83
+  10 f  8 mum: x -0.01-0.27 y 0.25-0.68
+  10 f 12 mum: x -0.02-0.24 y 0.26-0.67
+  10 f 16 mum: x -0.04-0.22 y 0.27-0.66
+  10 f 20 mum: x -0.05-0.19 y 0.28-0.65
+  10 f 24 mum: x -0.06-0.17 y 0.29-0.64
+  10 f 28 mum: x -0.07-0.16 y 0.30-0.64
+  10 f 32 mum: x -0.07-0.14 y 0.31-0.64
+  10 f 36 mum: x -0.07-0.14 y 0.32-0.64
+  10 f 40 mum: x -0.06-0.15 y 0.33-0.65
+  10 f 44 mum: x -0.05-0.17 y 0.33-0.67
+  10 f 48 mum: x -0.03-0.18 y 0.34-0.68
+  10 f 52 mum: x -0.01-0.21 y 0.36-0.71
+  10 f 56 mum: x 0.00-0.23 y 0.37-0.73
+  10 f 60 mum: x 0.02-0.26 y 0.38-0.74
+  10 f 64 mum: x 0.04-0.28 y 0.39-0.76
+  10 f 68 mum: x 0.05-0.29 y 0.40-0.77
+  10 f 72 mum: x 0.06-0.31 y 0.40-0.78
+  10 f 76 mum: x 0.07-0.32 y 0.41-0.79
+  10 f 80 mum: x 0.08-0.33 y 0.41-0.80
+  10 f 84 mum: x 0.08-0.33 y 0.41-0.80
+  10 f 88 mum: x 0.09-0.34 y 0.42-0.80
+  10 f 92 mum: x 0.09-0.34 y 0.42-0.80
+  10 f 96 mum: x 0.09-0.34 y 0.42-0.81
+  10 f100 mum: x 0.09-0.34 y 0.42-0.81
+  10 f104 mum: x 0.09-0.34 y 0.42-0.81
+  10 f104 mum: x 0.09-0.34 y 0.42-0.81
+  11 f  0 dad: x 0.15-0.77 y 0.34-0.93
+  11 f  4 dad: x 0.15-0.77 y 0.34-0.93
+  11 f  8 dad: x 0.15-0.77 y 0.34-0.94
+  11 f 12 dad: x 0.15-0.77 y 0.34-0.94
+  11 f 16 dad: x 0.14-0.77 y 0.34-0.95
+  11 f 20 dad: x 0.13-0.77 y 0.34-0.96
+  11 f 24 dad: x 0.11-0.77 y 0.34-0.97
+  11 f 28 dad: x 0.09-0.76 y 0.34-0.99
+  11 f 32 dad: x 0.05-0.76 y 0.34-1.02
+  11 f 36 dad: x 0.01-0.75 y 0.34-1.06
+  11 f 40 dad: x -0.03-0.73 y 0.34-1.08
+  11 f 44 dad: x -0.07-0.70 y 0.33-1.10
+  11 f 48 dad: x -0.10-0.68 y 0.32-1.12
+  11 f 52 dad: x -0.12-0.66 y 0.32-1.13
+  11 f 56 dad: x -0.14-0.65 y 0.31-1.14
+  11 f 60 dad: x -0.16-0.64 y 0.31-1.15
+  11 f 64 dad: x -0.17-0.63 y 0.31-1.16
+  11 f 68 dad: x -0.18-0.62 y 0.30-1.16
+  11 f 72 dad: x -0.18-0.62 y 0.30-1.16
+  11 f 76 dad: x -0.18-0.62 y 0.30-1.16
+  11 f 80 dad: x -0.18-0.62 y 0.30-1.16
+  11 f 82 dad: x -0.18-0.62 y 0.30-1.16
+  11 f 48 guard1: x 0.26-0.77 y 0.13-0.75
+  11 f 52 guard1: x 0.26-0.77 y 0.13-0.77
+  11 f 56 guard1: x 0.27-0.78 y 0.13-0.77
+  11 f 60 guard1: x 0.27-0.78 y 0.13-0.78
+  11 f 64 guard1: x 0.27-0.78 y 0.13-0.78
+  11 f 68 guard1: x 0.27-0.79 y 0.13-0.79
+  11 f 72 guard1: x 0.27-0.79 y 0.13-0.79
+  11 f 76 guard1: x 0.27-0.79 y 0.13-0.79
+  11 f 80 guard1: x 0.27-0.79 y 0.13-0.79
+  11 f 82 guard1: x 0.27-0.79 y 0.13-0.79
+  11 f  0 guard2: x 1.35-2.09 y 0.16-0.68
+  11 f  4 guard2: x 1.35-2.09 y 0.16-0.68
+  11 f  8 guard2: x 1.35-2.10 y 0.16-0.68
+  11 f 12 guard2: x 1.35-2.10 y 0.16-0.68
+  11 f 16 guard2: x 1.36-2.12 y 0.16-0.69
+  11 f 20 guard2: x 1.37-2.14 y 0.16-0.70
+  11 f 24 guard2: x 1.39-2.18 y 0.16-0.71
+  11 f 28 guard2: x 1.42-2.24 y 0.16-0.73
+  11 f 32 guard2: x 1.46-2.31 y 0.17-0.76
+  11 f 36 guard2: x 1.50-2.40 y 0.17-0.80
+  11 f 40 guard2: x 1.54-2.46 y 0.18-0.83
+  11 f 44 guard2: x 1.58-2.53 y 0.19-0.86
+  11 f 48 guard2: x 1.61-2.58 y 0.19-0.88
+  11 f 52 guard2: x 1.63-2.62 y 0.20-0.91
+  11 f 56 guard2: x 1.65-2.65 y 0.20-0.92
+  11 f 60 guard2: x 1.67-2.68 y 0.20-0.94
+  11 f 64 guard2: x 1.68-2.70 y 0.20-0.95
+  11 f 68 guard2: x 1.68-2.71 y 0.20-0.95
+  11 f 72 guard2: x 1.69-2.71 y 0.20-0.96
+  11 f 76 guard2: x 1.69-2.72 y 0.20-0.96
+  11 f 80 guard2: x 1.69-2.72 y 0.20-0.96
+  11 f 82 guard2: x 1.69-2.72 y 0.20-0.96
+  11 f  0 me: x -1.68--0.06 y 0.95-1.52
+  11 f  4 me: x -1.68--0.06 y 0.94-1.52
+  11 f  8 me: x -1.69--0.06 y 0.95-1.53
+  11 f 12 me: x -1.72--0.07 y 0.95-1.53
+  11 f 16 me: x -1.77--0.08 y 0.95-1.55
+  11 f 20 me: x -1.86--0.11 y 0.96-1.57
+  11 f 24 me: x -1.99--0.14 y 0.98-1.60
+  11 f 28 me: x -2.19--0.20 y 0.99-1.65
+  11 f 32 me: x -2.48--0.27 y 1.01-1.72
+  11 f 36 me: x -2.87--0.38 y 1.04-1.80
+  11 f 40 me: x -3.03--0.47 y 0.99-1.82
+  11 f 44 me: x -3.16--0.57 y 0.93-1.83
+  11 f 48 me: x -3.26--0.65 y 0.88-1.84
+  11 f 52 me: x -3.34--0.72 y 0.84-1.85
+  11 f 56 me: x -3.39--0.77 y 0.81-1.86
+  11 f 60 me: x -3.43--0.80 y 0.79-1.86
+  11 f 64 me: x -3.45--0.83 y 0.77-1.86
+  11 f 68 me: x -3.47--0.85 y 0.76-1.86
+  11 f 72 me: x -3.48--0.85 y 0.76-1.86
+  11 f 76 me: x -3.48--0.86 y 0.76-1.86
+  11 f 80 me: x -3.48--0.86 y 0.76-1.86
+  11 f 82 me: x -3.48--0.86 y 0.76-1.86
+  12 f  0 dad: x 0.31-0.69 y 0.19-0.76
+  12 f  4 dad: x 0.31-0.69 y 0.19-0.76
+  12 f  8 dad: x 0.31-0.69 y 0.19-0.76
+  12 f 12 dad: x 0.31-0.69 y 0.19-0.77
+  12 f 16 dad: x 0.31-0.69 y 0.19-0.77
+  12 f 20 dad: x 0.30-0.70 y 0.19-0.78
+  12 f 24 dad: x 0.30-0.70 y 0.19-0.80
+  12 f 28 dad: x 0.29-0.71 y 0.19-0.82
+  12 f 32 dad: x 0.28-0.72 y 0.19-0.85
+  12 f 36 dad: x 0.27-0.73 y 0.19-0.88
+  12 f 40 dad: x 0.26-0.74 y 0.19-0.92
+  12 f 44 dad: x 0.25-0.75 y 0.19-0.97
+  12 f 48 dad: x 0.24-0.76 y 0.19-1.00
+  12 f 52 dad: x 0.23-0.77 y 0.19-1.02
+  12 f 56 dad: x 0.22-0.78 y 0.19-1.04
+  12 f 60 dad: x 0.22-0.78 y 0.19-1.05
+  12 f 64 dad: x 0.22-0.78 y 0.19-1.06
+  12 f 68 dad: x 0.22-0.78 y 0.19-1.07
+  12 f 72 dad: x 0.22-0.78 y 0.19-1.07
+  12 f 76 dad: x 0.22-0.78 y 0.19-1.07
+  12 f 78 dad: x 0.22-0.78 y 0.19-1.07
+  12 f  0 me: x 1.16-1.61 y 0.19-0.77
+  12 f  4 me: x 1.16-1.61 y 0.19-0.77
+  12 f  8 me: x 1.16-1.61 y 0.19-0.77
+  12 f 12 me: x 1.16-1.62 y 0.19-0.78
+  12 f 16 me: x 1.17-1.63 y 0.19-0.78
+  12 f 20 me: x 1.18-1.64 y 0.19-0.79
+  12 f 24 me: x 1.20-1.67 y 0.19-0.80
+  12 f 28 me: x 1.22-1.70 y 0.19-0.82
+  12 f 32 me: x 1.24-1.74 y 0.19-0.84
+  12 f 36 me: x 1.28-1.78 y 0.19-0.87
+  12 f 40 me: x 1.32-1.84 y 0.19-0.91
+  12 f 44 me: x 1.35-1.88 y 0.20-0.94
+  12 f 48 me: x 1.38-1.91 y 0.20-0.97
+  12 f 52 me: x 1.39-1.94 y 0.20-0.99
+  12 f 56 me: x 1.41-1.95 y 0.21-1.00
+  12 f 60 me: x 1.42-1.96 y 0.21-1.01
+  12 f 64 me: x 1.42-1.97 y 0.21-1.02
+  12 f 68 me: x 1.43-1.97 y 0.21-1.02
+  12 f 72 me: x 1.43-1.97 y 0.21-1.02
+  12 f 76 me: x 1.43-1.98 y 0.21-1.02
+  12 f 78 me: x 1.43-1.98 y 0.21-1.02
+  13 f  0 dad: x 0.45-0.90 y 0.32-1.00
+  13 f  4 dad: x 0.45-0.90 y 0.32-1.00
+  13 f  8 dad: x 0.45-0.90 y 0.32-1.00
+  13 f 12 dad: x 0.45-0.90 y 0.32-1.00
+  13 f 16 dad: x 0.46-0.91 y 0.32-1.00
+  13 f 20 dad: x 0.46-0.91 y 0.32-1.01
+  13 f 24 dad: x 0.46-0.92 y 0.32-1.02
+  13 f 28 dad: x 0.46-0.93 y 0.33-1.04
+  13 f 32 dad: x 0.46-0.94 y 0.33-1.07
+  13 f 36 dad: x 0.47-0.96 y 0.33-1.10
+  13 f 40 dad: x 0.47-0.98 y 0.34-1.12
+  13 f 44 dad: x 0.47-0.99 y 0.34-1.14
+  13 f 48 dad: x 0.47-0.99 y 0.34-1.15
+  13 f 52 dad: x 0.47-1.00 y 0.34-1.16
+  13 f 56 dad: x 0.47-1.00 y 0.34-1.16
+  13 f 60 dad: x 0.47-1.00 y 0.34-1.17
+  13 f 64 dad: x 0.47-1.00 y 0.34-1.17
+  13 f 66 dad: x 0.47-1.00 y 0.34-1.17
+  15 f  0 me: x 0.22-0.78 y 0.19-1.06
+  15 f  4 me: x 0.22-0.78 y 0.19-1.06
+  15 f  8 me: x 0.22-0.78 y 0.19-1.06
+  15 f 12 me: x 0.21-0.78 y 0.19-1.06
+  15 f 16 me: x 0.21-0.79 y 0.19-1.06
+  15 f 20 me: x 0.21-0.79 y 0.19-1.07
+  15 f 24 me: x 0.21-0.79 y 0.19-1.08
+  15 f 28 me: x 0.20-0.80 y 0.19-1.10
+  15 f 32 me: x 0.20-0.80 y 0.19-1.12
+  15 f 36 me: x 0.19-0.81 y 0.19-1.15
+  15 f 40 me: x 0.18-0.82 y 0.19-1.18
+  15 f 44 me: x 0.18-0.82 y 0.19-1.20
+  15 f 48 me: x 0.17-0.83 y 0.19-1.21
+  15 f 52 me: x 0.17-0.83 y 0.19-1.22
+  15 f 56 me: x 0.17-0.83 y 0.19-1.23
+  15 f 60 me: x 0.17-0.83 y 0.19-1.23
+  15 f 64 me: x 0.17-0.83 y 0.19-1.23
+  15 f 68 me: x 0.17-0.83 y 0.19-1.23
+  15 f 68 me: x 0.17-0.83 y 0.19-1.23
+  15 f  0 dad: x 1.01-1.23 y 0.32-0.65
+  15 f  4 dad: x 1.01-1.23 y 0.32-0.65
+  15 f  8 dad: x 1.01-1.23 y 0.32-0.65
+  15 f 12 dad: x 1.00-1.22 y 0.32-0.65
+  15 f 16 dad: x 0.99-1.21 y 0.32-0.65
+  15 f 20 dad: x 0.98-1.20 y 0.33-0.66
+  15 f 24 dad: x 0.95-1.17 y 0.33-0.66
+  15 f 28 dad: x 0.91-1.13 y 0.34-0.67
+  15 f 32 dad: x 0.86-1.08 y 0.34-0.68
+  15 f 36 dad: x 0.79-1.01 y 0.35-0.70
+  15 f 40 dad: x 0.73-0.96 y 0.36-0.72
+  15 f 44 dad: x 0.69-0.92 y 0.37-0.73
+  15 f 48 dad: x 0.65-0.88 y 0.37-0.74
+  15 f 52 dad: x 0.63-0.86 y 0.38-0.74
+  15 f 56 dad: x 0.62-0.85 y 0.38-0.75
+  15 f 60 dad: x 0.61-0.84 y 0.38-0.75
+  15 f 64 dad: x 0.61-0.84 y 0.38-0.75
+  16 f 44 hunt1: x 0.62-0.79 y 0.50-0.75
+  16 f 48 hunt1: x 0.62-0.79 y 0.50-0.75
+  16 f 52 hunt1: x 0.62-0.79 y 0.50-0.75
+  16 f 56 hunt1: x 0.62-0.79 y 0.50-0.75
+  16 f 60 hunt1: x 0.62-0.79 y 0.50-0.75
+  16 f 64 hunt1: x 0.62-0.78 y 0.50-0.75
+  16 f 68 hunt1: x 0.62-0.78 y 0.50-0.75
+  16 f 72 hunt1: x 0.62-0.78 y 0.50-0.75
+  16 f 76 hunt1: x 0.62-0.78 y 0.50-0.75
+  16 f 80 hunt1: x 0.62-0.78 y 0.50-0.75
+  16 f 82 hunt1: x 0.62-0.78 y 0.50-0.75
+  16 f  0 vill1: x 0.96-1.10 y 0.45-0.66
+  16 f  4 vill1: x 0.96-1.10 y 0.45-0.66
+  16 f  8 vill1: x 0.96-1.10 y 0.45-0.66
+  16 f 12 vill1: x 0.96-1.10 y 0.45-0.66
+  16 f 16 vill1: x 0.96-1.10 y 0.45-0.66
+  16 f 20 vill1: x 0.96-1.10 y 0.45-0.66
+  16 f 24 vill1: x 0.96-1.11 y 0.45-0.67
+  16 f 28 vill1: x 0.97-1.12 y 0.45-0.67
+  16 f 32 vill1: x 0.98-1.12 y 0.45-0.67
+  16 f 36 vill1: x 0.99-1.13 y 0.45-0.67
+  16 f 40 vill1: x 1.00-1.15 y 0.45-0.68
+  16 f 44 vill1: x 1.01-1.16 y 0.45-0.68
+  16 f 48 vill1: x 1.02-1.17 y 0.46-0.68
+  16 f 52 vill1: x 1.03-1.18 y 0.46-0.68
+  16 f 56 vill1: x 1.04-1.19 y 0.46-0.69
+  16 f 60 vill1: x 1.04-1.19 y 0.46-0.69
+  16 f 64 vill1: x 1.05-1.20 y 0.46-0.69
+  16 f 68 vill1: x 1.05-1.20 y 0.46-0.69
+  16 f 72 vill1: x 1.05-1.20 y 0.46-0.69
+  16 f 76 vill1: x 1.05-1.20 y 0.46-0.69
+  16 f 80 vill1: x 1.05-1.20 y 0.46-0.69
+  16 f 82 vill1: x 1.05-1.20 y 0.46-0.69
+  17 f  0 dad: x 0.50-0.76 y 0.59-0.97
+  17 f  0 hunt1: x 0.72-0.93 y 0.53-0.84
+  17 f  0 hunt2: x 0.17-0.37 y 0.53-0.83
+  17 f 24 hunt2: x 0.65-0.84 y 0.40-0.67
+  17 f 28 hunt2: x 0.65-0.85 y 0.39-0.66
+  17 f 32 hunt2: x 0.66-0.85 y 0.39-0.66
+  17 f 36 hunt2: x 0.67-0.86 y 0.39-0.66
+  17 f 40 hunt2: x 0.68-0.87 y 0.39-0.66
+  17 f 44 hunt2: x 0.69-0.88 y 0.38-0.65
+  17 f 48 hunt2: x 0.70-0.88 y 0.38-0.65
+  17 f 52 hunt2: x 0.70-0.89 y 0.38-0.65
+  17 f 56 hunt2: x 0.71-0.89 y 0.38-0.65
+  17 f 60 hunt2: x 0.71-0.90 y 0.38-0.64
+  17 f 64 hunt2: x 0.71-0.90 y 0.38-0.64
+  17 f 68 hunt2: x 0.72-0.90 y 0.38-0.64
+  17 f 72 hunt2: x 0.72-0.90 y 0.38-0.64
+  17 f 76 hunt2: x 0.72-0.90 y 0.38-0.64
+  17 f 80 hunt2: x 0.72-0.90 y 0.38-0.64
+  17 f 81 hunt2: x 0.72-0.90 y 0.38-0.64
+  17 f  0 me: x 1.13-1.37 y 0.55-0.88
+  18 f  0 hunt1: x 1.67-1.77 y 0.19-0.28
+  18 f  4 hunt1: x 1.67-1.77 y 0.19-0.28
+  18 f  8 hunt1: x 1.68-1.77 y 0.19-0.28
+  18 f 12 hunt1: x 1.69-1.78 y 0.19-0.28
+  18 f 16 hunt1: x 1.70-1.80 y 0.20-0.28
+  18 f 20 hunt1: x 1.73-1.83 y 0.20-0.29
+  18 f 24 hunt1: behind the camera
+  18 f 28 hunt1: behind the camera
+  18 f 32 hunt1: behind the camera
+  18 f 56 hunt1: x 0.79-0.85 y 0.36-0.44
+  18 f 60 hunt1: x 0.80-0.86 y 0.36-0.45
+  18 f 64 hunt1: x 0.81-0.87 y 0.37-0.45
+  18 f 68 hunt1: x 0.82-0.87 y 0.37-0.45
+  18 f 72 hunt1: x 0.82-0.88 y 0.37-0.45
+  18 f 76 hunt1: x 0.82-0.88 y 0.37-0.45
+  18 f 79 hunt1: x 0.82-0.88 y 0.37-0.45
+  18 f  0 hunt2: x 1.57-1.65 y 0.18-0.27
+  18 f  4 hunt2: x 1.57-1.65 y 0.18-0.27
+  18 f  8 hunt2: x 1.57-1.66 y 0.18-0.27
+  18 f 12 hunt2: x 1.58-1.66 y 0.19-0.27
+  18 f 16 hunt2: x 1.59-1.68 y 0.19-0.27
+  18 f 20 hunt2: x 1.62-1.71 y 0.20-0.28
+  18 f 24 hunt2: behind the camera
+  18 f 28 hunt2: behind the camera
+  18 f 32 hunt2: behind the camera
+  18 f  0 dad: x 1.81-1.90 y 0.19-0.27
+  18 f  4 dad: x 1.81-1.90 y 0.19-0.27
+  18 f  8 dad: x 1.81-1.91 y 0.19-0.28
+  18 f 12 dad: x 1.82-1.92 y 0.19-0.28
+  18 f 16 dad: x 1.84-1.94 y 0.20-0.28
+  18 f 20 dad: x 1.87-1.97 y 0.20-0.29
+  18 f 24 dad: behind the camera
+  18 f 28 dad: behind the camera
+  18 f 32 dad: behind the camera
+  18 f 44 dad: x 0.81-0.87 y 0.34-0.42
+  18 f 48 dad: x 0.84-0.90 y 0.35-0.43
+  18 f 52 dad: x 0.87-0.92 y 0.35-0.43
+  18 f 56 dad: x 0.89-0.94 y 0.36-0.44
+  18 f 60 dad: x 0.90-0.95 y 0.36-0.44
+  18 f 64 dad: x 0.91-0.96 y 0.36-0.44
+  18 f 68 dad: x 0.91-0.97 y 0.36-0.44
+  18 f 72 dad: x 0.92-0.97 y 0.36-0.44
+  18 f 76 dad: x 0.92-0.97 y 0.36-0.44
+  18 f 79 dad: x 0.92-0.97 y 0.36-0.44
+  18 f  0 me: x 1.90-2.00 y 0.19-0.27
+  18 f  4 me: x 1.90-2.00 y 0.19-0.27
+  18 f  8 me: x 1.91-2.00 y 0.19-0.28
+  18 f 12 me: x 1.92-2.02 y 0.19-0.28
+  18 f 16 me: x 1.94-2.04 y 0.20-0.28
+  18 f 20 me: x 1.97-2.07 y 0.20-0.29
+  18 f 24 me: behind the camera
+  18 f 28 me: behind the camera
+  18 f 32 me: behind the camera
+  18 f 36 me: x 0.80-0.85 y 0.33-0.40
+  18 f 40 me: x 0.84-0.89 y 0.33-0.41
+  18 f 44 me: x 0.88-0.93 y 0.34-0.42
+  18 f 48 me: x 0.91-0.96 y 0.35-0.42
+  18 f 52 me: x 0.93-0.99 y 0.35-0.43
+  18 f 56 me: x 0.95-1.01 y 0.36-0.43
+  18 f 60 me: x 0.97-1.02 y 0.36-0.44
+  18 f 64 me: x 0.98-1.03 y 0.36-0.44
+  18 f 68 me: x 0.98-1.03 y 0.36-0.44
+  18 f 72 me: x 0.98-1.04 y 0.36-0.44
+  18 f 76 me: x 0.98-1.04 y 0.36-0.44
+  18 f 79 me: x 0.98-1.04 y 0.36-0.44
+  19 f  0 hunt1: x 1.00-1.06 y 0.29-0.37
+  19 f  4 hunt1: x 0.99-1.06 y 0.29-0.37
+  19 f  8 hunt1: x 0.97-1.03 y 0.30-0.38
+  19 f 12 hunt1: x 0.89-0.96 y 0.32-0.40
+  19 f  0 hunt2: x 0.91-0.98 y 0.28-0.35
+  19 f  4 hunt2: x 0.91-0.97 y 0.28-0.35
+  19 f  8 hunt2: x 0.87-0.94 y 0.28-0.36
+  19 f  0 dad: x 1.08-1.15 y 0.29-0.36
+  19 f  4 dad: x 1.08-1.15 y 0.29-0.36
+  19 f  8 dad: x 1.08-1.15 y 0.29-0.36
+  19 f 12 dad: x 1.08-1.15 y 0.29-0.36
+  19 f 16 dad: x 1.08-1.15 y 0.29-0.36
+  19 f 20 dad: x 1.08-1.14 y 0.28-0.36
+  19 f 24 dad: x 1.07-1.14 y 0.28-0.36
+  19 f 28 dad: x 1.06-1.13 y 0.28-0.36
+  19 f 32 dad: x 1.06-1.12 y 0.28-0.36
+  19 f 36 dad: x 1.04-1.10 y 0.34-0.42
+  19 f 40 dad: x 1.03-1.09 y 0.34-0.42
+  19 f 44 dad: x 1.01-1.08 y 0.28-0.36
+  19 f 48 dad: x 1.00-1.06 y 0.28-0.36
+  19 f 52 dad: x 0.99-1.04 y 0.34-0.42
+  19 f 56 dad: x 0.98-1.03 y 0.34-0.42
+  19 f 60 dad: x 0.97-1.03 y 0.34-0.42
+  19 f 64 dad: x 0.96-1.02 y 0.34-0.42
+  19 f 68 dad: x 0.96-1.02 y 0.34-0.42
+  19 f 72 dad: x 0.96-1.01 y 0.34-0.42
+  19 f 76 dad: x 0.96-1.01 y 0.34-0.42
+  19 f 80 dad: x 0.96-1.01 y 0.34-0.42
+  19 f 84 dad: x 0.96-1.01 y 0.34-0.42
+  19 f 84 dad: x 0.96-1.01 y 0.34-0.42
+  19 f  0 me: x 1.18-1.25 y 0.28-0.36
+  19 f  4 me: x 1.18-1.25 y 0.28-0.36
+  19 f  8 me: x 1.18-1.25 y 0.28-0.36
+  19 f 12 me: x 1.18-1.25 y 0.28-0.36
+  19 f 16 me: x 1.18-1.25 y 0.28-0.36
+  19 f 20 me: x 1.17-1.24 y 0.28-0.36
+  19 f 24 me: x 1.17-1.24 y 0.28-0.36
+  19 f 28 me: x 1.16-1.23 y 0.28-0.36
+  19 f 32 me: x 1.15-1.22 y 0.28-0.36
+  19 f 36 me: x 1.14-1.20 y 0.34-0.41
+  19 f 40 me: x 1.12-1.18 y 0.34-0.41
+  19 f 44 me: x 1.11-1.17 y 0.28-0.35
+  19 f 48 me: x 1.09-1.16 y 0.28-0.35
+  19 f 52 me: x 1.08-1.13 y 0.34-0.41
+  19 f 56 me: x 1.07-1.12 y 0.34-0.41
+  19 f 60 me: x 1.06-1.11 y 0.34-0.42
+  19 f 64 me: x 1.05-1.11 y 0.34-0.42
+  19 f 68 me: x 1.05-1.11 y 0.34-0.42
+  19 f 72 me: x 1.05-1.10 y 0.34-0.42
+  19 f 76 me: x 1.05-1.10 y 0.34-0.42
+  19 f 80 me: x 1.05-1.10 y 0.34-0.42
+  19 f 84 me: x 1.05-1.10 y 0.34-0.42
+  19 f 84 me: x 1.05-1.10 y 0.34-0.42
+  20 f  0 hunt1: x 0.18-0.58 y 0.34-0.90
+  20 f  4 hunt1: x 0.17-0.58 y 0.34-0.90
+  20 f  8 hunt1: x 0.18-0.58 y 0.34-0.90
+  20 f 12 hunt1: x 0.18-0.58 y 0.35-0.91
+  20 f 16 hunt1: x 0.18-0.58 y 0.35-0.91
+  20 f 20 hunt1: x 0.18-0.58 y 0.36-0.92
+  20 f 24 hunt1: x 0.17-0.58 y 0.36-0.92
+  20 f 28 hunt1: x 0.17-0.58 y 0.36-0.92
+  20 f 32 hunt1: x 0.17-0.58 y 0.36-0.93
+  20 f 36 hunt1: x 0.17-0.58 y 0.36-0.93
+  20 f 40 hunt1: x 0.17-0.58 y 0.36-0.94
+  20 f 44 hunt1: x 0.16-0.58 y 0.36-0.95
+  20 f 48 hunt1: x 0.16-0.58 y 0.37-0.96
+  20 f 52 hunt1: x 0.15-0.58 y 0.38-0.98
+  20 f 56 hunt1: x 0.15-0.58 y 0.39-1.01
+  20 f 60 hunt1: x 0.14-0.58 y 0.41-1.03
+  20 f 64 hunt1: x 0.14-0.58 y 0.44-1.07
+  20 f 68 hunt1: x 0.14-0.58 y 0.50-1.12
+  20 f 72 hunt1: x 0.14-0.58 y 0.50-1.13
+  20 f 76 hunt1: x 0.14-0.58 y 0.50-1.14
+  20 f 80 hunt1: x 0.13-0.59 y 0.50-1.15
+  20 f 84 hunt1: x 0.13-0.59 y 0.50-1.15
+  20 f 88 hunt1: x 0.13-0.59 y 0.50-1.15
+  20 f 92 hunt1: x 0.13-0.59 y 0.51-1.15
+  20 f 96 hunt1: x 0.13-0.59 y 0.51-1.15
+  20 f100 hunt1: x 0.13-0.59 y 0.51-1.15
+  20 f104 hunt1: x 0.13-0.59 y 0.51-1.15
+  20 f105 hunt1: x 0.13-0.59 y 0.51-1.15
+  20 f  0 hunt2: x 1.13-1.41 y 0.26-0.60
+  20 f  4 hunt2: x 1.13-1.41 y 0.26-0.60
+  20 f  8 hunt2: x 1.13-1.41 y 0.26-0.60
+  20 f 12 hunt2: x 1.13-1.41 y 0.26-0.60
+  20 f 16 hunt2: x 1.14-1.41 y 0.26-0.60
+  20 f 20 hunt2: x 1.14-1.42 y 0.26-0.60
+  20 f 24 hunt2: x 1.15-1.43 y 0.26-0.60
+  20 f 28 hunt2: x 1.15-1.44 y 0.26-0.61
+  20 f 32 hunt2: x 1.16-1.45 y 0.26-0.61
+  20 f 36 hunt2: x 1.18-1.47 y 0.27-0.62
+  20 f 40 hunt2: x 1.20-1.49 y 0.27-0.62
+  20 f 44 hunt2: x 1.22-1.52 y 0.27-0.63
+  20 f 48 hunt2: x 1.25-1.55 y 0.28-0.64
+  20 f 52 hunt2: x 1.28-1.59 y 0.28-0.66
+  20 f 56 hunt2: x 1.32-1.63 y 0.28-0.67
+  20 f 60 hunt2: x 1.35-1.67 y 0.29-0.69
+  20 f 64 hunt2: x 1.38-1.71 y 0.29-0.70
+  20 f 68 hunt2: x 1.41-1.73 y 0.30-0.71
+  20 f 72 hunt2: x 1.43-1.76 y 0.30-0.71
+  20 f 76 hunt2: x 1.44-1.77 y 0.30-0.72
+  20 f 80 hunt2: x 1.45-1.79 y 0.30-0.72
+  20 f 84 hunt2: x 1.46-1.80 y 0.30-0.73
+  20 f 88 hunt2: x 1.47-1.81 y 0.30-0.73
+  20 f 92 hunt2: x 1.47-1.81 y 0.30-0.73
+  20 f 96 hunt2: x 1.47-1.81 y 0.30-0.73
+  20 f100 hunt2: x 1.48-1.81 y 0.30-0.73
+  20 f104 hunt2: x 1.48-1.81 y 0.30-0.73
+  20 f105 hunt2: x 1.48-1.81 y 0.30-0.73
+  22 f  0 golem: x -0.15-0.04 y 0.26-0.58
+  22 f  4 golem: x -0.15-0.04 y 0.26-0.58
+  22 f  8 golem: x -0.15-0.04 y 0.26-0.58
+  22 f 12 golem: x -0.15-0.04 y 0.26-0.58
+  22 f 16 golem: x -0.14-0.04 y 0.26-0.58
+  22 f 20 golem: x -0.14-0.04 y 0.26-0.58
+  22 f 24 golem: x -0.14-0.04 y 0.26-0.58
+  22 f 28 golem: x -0.14-0.04 y 0.26-0.58
+  22 f 32 golem: x -0.14-0.04 y 0.26-0.58
+  22 f 36 golem: x -0.14-0.04 y 0.26-0.58
+  22 f 40 golem: x -0.13-0.04 y 0.25-0.57
+  22 f 44 golem: x -0.13-0.04 y 0.25-0.57
+  22 f 48 golem: x -0.12-0.04 y 0.25-0.57
+  22 f 52 golem: x -0.12-0.04 y 0.25-0.57
+  22 f 56 golem: x -0.12-0.04 y 0.25-0.57
+  22 f 60 golem: x -0.12-0.04 y 0.25-0.57
+  22 f 64 golem: x -0.12-0.05 y 0.25-0.57
+  22 f 68 golem: x -0.11-0.05 y 0.25-0.57
+  22 f 72 golem: x -0.11-0.05 y 0.25-0.57
+  22 f 76 golem: x -0.11-0.05 y 0.25-0.57
+  22 f 79 golem: x -0.11-0.05 y 0.25-0.57
+  22 f  0 me: x 0.90-1.06 y 0.37-0.59
+  22 f  4 me: x 0.90-1.06 y 0.37-0.59
+  22 f  8 me: x 0.90-1.06 y 0.37-0.59
+  22 f 12 me: x 0.90-1.06 y 0.37-0.59
+  22 f 16 me: x 0.90-1.06 y 0.37-0.59
+  22 f 20 me: x 0.90-1.06 y 0.38-0.59
+  22 f 24 me: x 0.90-1.06 y 0.38-0.59
+  22 f 28 me: x 0.90-1.06 y 0.38-0.59
+  22 f 32 me: x 0.90-1.06 y 0.38-0.59
+  22 f 36 me: x 0.90-1.06 y 0.38-0.59
+  22 f 40 me: x 0.89-1.06 y 0.38-0.60
+  22 f 44 me: x 0.89-1.06 y 0.38-0.60
+  22 f 48 me: x 0.89-1.05 y 0.38-0.60
+  22 f 52 me: x 0.89-1.05 y 0.38-0.60
+  22 f 56 me: x 0.89-1.05 y 0.38-0.60
+  22 f 60 me: x 0.89-1.05 y 0.38-0.60
+  22 f 64 me: x 0.89-1.05 y 0.38-0.60
+  22 f 68 me: x 0.88-1.05 y 0.38-0.60
+  22 f 72 me: x 0.88-1.05 y 0.38-0.60
+  22 f 76 me: x 0.88-1.05 y 0.38-0.60
+  22 f 79 me: x 0.88-1.05 y 0.38-0.60
+  22 f  0 mum: x 1.10-1.26 y 0.36-0.55
+  22 f  4 mum: x 1.10-1.26 y 0.36-0.55
+  22 f  8 mum: x 1.10-1.26 y 0.36-0.55
+  22 f 12 mum: x 1.10-1.26 y 0.36-0.55
+  22 f 16 mum: x 1.10-1.27 y 0.36-0.56
+  22 f 20 mum: x 1.10-1.27 y 0.36-0.56
+  22 f 24 mum: x 1.11-1.27 y 0.36-0.56
+  22 f 28 mum: x 1.11-1.27 y 0.36-0.56
+  22 f 32 mum: x 1.12-1.28 y 0.36-0.56
+  22 f 36 mum: x 1.12-1.29 y 0.36-0.57
+  22 f 40 mum: x 1.13-1.29 y 0.36-0.57
+  22 f 44 mum: x 1.13-1.30 y 0.36-0.57
+  22 f 48 mum: x 1.14-1.30 y 0.37-0.58
+  22 f 52 mum: x 1.14-1.30 y 0.37-0.58
+  22 f 56 mum: x 1.14-1.31 y 0.37-0.58
+  22 f 60 mum: x 1.14-1.31 y 0.37-0.58
+  22 f 64 mum: x 1.15-1.31 y 0.37-0.58
+  22 f 68 mum: x 1.15-1.31 y 0.37-0.58
+  22 f 72 mum: x 1.15-1.31 y 0.37-0.58
+  22 f 76 mum: x 1.15-1.31 y 0.37-0.58
+  22 f 79 mum: x 1.15-1.31 y 0.37-0.58
+  23 f 56 dad: x 0.32-0.68 y 0.19-0.76
+  23 f 60 dad: x 0.32-0.69 y 0.19-0.76
+  23 f 64 dad: x 0.31-0.69 y 0.19-0.77
+  23 f 68 dad: x 0.31-0.69 y 0.19-0.77
+  23 f 72 dad: x 0.31-0.69 y 0.19-0.77
+  23 f 75 dad: x 0.31-0.69 y 0.19-0.77
+  23 f  0 hunt1: x 1.49-1.63 y 0.33-0.50
+  23 f  4 hunt1: behind the camera
+  23 f  8 hunt1: behind the camera
+  23 f 12 hunt1: behind the camera
+  23 f 16 hunt1: behind the camera
+  23 f 20 hunt1: behind the camera
+  23 f 24 hunt1: behind the camera
+  23 f 28 hunt1: behind the camera
+  23 f 32 hunt1: behind the camera
+  23 f 36 hunt1: behind the camera
+  23 f 40 hunt1: behind the camera
+  23 f 44 hunt1: behind the camera
+  23 f 48 hunt1: x -11.03-13.15 y 9.81-12.24
+  23 f 52 hunt1: x -0.11-3.70 y 1.79-5.58
+  23 f 56 hunt1: x 0.69-2.75 y 1.10-3.61
+  23 f 60 hunt1: x 0.93-2.33 y 0.86-2.69
+  23 f 64 hunt1: x 1.03-2.09 y 0.74-2.16
+  23 f 68 hunt1: x 1.09-1.94 y 0.67-1.83
+  23 f 72 hunt1: x 1.12-1.82 y 0.62-1.59
+  23 f 75 hunt1: x 1.14-1.77 y 0.60-1.48
+  23 f  0 hunt2: x 1.98-2.13 y 0.32-0.48
+  23 f  4 hunt2: behind the camera
+  23 f  8 hunt2: behind the camera
+  23 f 12 hunt2: behind the camera
+  23 f 16 hunt2: behind the camera
+  23 f 20 hunt2: behind the camera
+  23 f 24 hunt2: behind the camera
+  23 f 28 hunt2: behind the camera
+  23 f 32 hunt2: behind the camera
+  23 f 36 hunt2: behind the camera
+  23 f 40 hunt2: behind the camera
+  23 f 44 hunt2: behind the camera
+  23 f 48 hunt2: behind the camera
+  23 f 52 hunt2: behind the camera
+  23 f 56 hunt2: behind the camera
+  23 f 60 hunt2: behind the camera
+  23 f 64 hunt2: behind the camera
+  23 f 68 hunt2: behind the camera
+  23 f 72 hunt2: behind the camera
+  23 f 75 hunt2: behind the camera
+  23 f  0 golem: x -1.16--0.66 y -0.10-0.66
+  23 f  4 golem: x 1.08-1.32 y 0.05-0.50
+  23 f  8 golem: x 1.11-1.34 y 0.06-0.49
+  23 f 12 golem: x 1.13-1.35 y 0.07-0.48
+  23 f 16 golem: x 1.16-1.37 y 0.08-0.47
+  23 f 20 golem: x 1.18-1.39 y 0.09-0.47
+  23 f 24 golem: x 1.20-1.40 y 0.10-0.47
+  23 f 28 golem: x 1.21-1.40 y 0.11-0.47
+  23 f 32 golem: x 1.22-1.40 y 0.12-0.47
+  23 f 36 golem: x 1.22-1.39 y 0.14-0.48
+  23 f 40 golem: x 1.20-1.37 y 0.16-0.49
+  23 f 44 golem: x 1.19-1.35 y 0.17-0.50
+  23 f 48 golem: x 1.18-1.33 y 0.19-0.51
+  23 f 52 golem: x 1.17-1.32 y 0.20-0.51
+  23 f 56 golem: x 1.17-1.31 y 0.21-0.52
+  23 f 60 golem: x 1.16-1.30 y 0.22-0.52
+  23 f 64 golem: x 1.16-1.29 y 0.23-0.51
+  23 f 68 golem: x 1.16-1.29 y 0.23-0.51
+  23 f 72 golem: x 1.16-1.29 y 0.24-0.51
+  23 f 75 golem: x 1.17-1.29 y 0.24-0.51
+  24 f  0 dad: x 0.31-0.69 y 0.29-0.86
+  24 f  4 dad: x 0.31-0.69 y 0.29-0.86
+  24 f  8 dad: x 0.31-0.69 y 0.29-0.86
+  24 f 12 dad: x 0.31-0.69 y 0.29-0.86
+  24 f 16 dad: x 0.31-0.69 y 0.29-0.86
+  24 f 20 dad: x 0.31-0.69 y 0.29-0.87
+  24 f 24 dad: x 0.31-0.69 y 0.30-0.88
+  24 f 28 dad: x 0.30-0.70 y 0.30-0.89
+  24 f 32 dad: x 0.30-0.70 y 0.30-0.90
+  24 f 36 dad: x 0.29-0.71 y 0.30-0.92
+  24 f 40 dad: x 0.29-0.71 y 0.30-0.94
+  24 f 44 dad: x 0.29-0.71 y 0.31-0.95
+  24 f 48 dad: x 0.28-0.72 y 0.31-0.96
+  24 f 52 dad: x 0.28-0.72 y 0.31-0.97
+  24 f 56 dad: x 0.28-0.72 y 0.31-0.97
+  24 f 60 dad: x 0.28-0.72 y 0.31-0.98
+  24 f 64 dad: x 0.28-0.72 y 0.31-0.98
+  24 f 67 dad: x 0.28-0.72 y 0.31-0.98
+  25 f 64 dad: x 0.70-0.87 y 0.49-0.74
+  25 f 68 dad: x 0.71-0.87 y 0.49-0.74
+  25 f 72 dad: x 0.71-0.87 y 0.49-0.74
+  25 f 76 dad: x 0.71-0.87 y 0.49-0.74
+  25 f 80 dad: x 0.71-0.87 y 0.49-0.74
+  25 f 84 dad: x 0.71-0.87 y 0.49-0.74
+  25 f 88 dad: x 0.71-0.87 y 0.49-0.74
+  25 f 88 dad: x 0.71-0.87 y 0.49-0.74
+  25 f  0 hunt2: x 0.99-1.13 y 0.49-0.68
+  25 f  4 hunt2: x 0.99-1.13 y 0.49-0.68
+  25 f  8 hunt2: x 0.99-1.13 y 0.49-0.68
+  25 f 12 hunt2: x 0.99-1.12 y 0.49-0.68
+  25 f 16 hunt2: x 0.99-1.12 y 0.49-0.68
+  25 f 20 hunt2: x 0.99-1.12 y 0.49-0.68
+  25 f 24 hunt2: x 0.99-1.12 y 0.49-0.68
+  25 f 28 hunt2: x 0.98-1.12 y 0.49-0.68
+  25 f 32 hunt2: x 0.98-1.11 y 0.49-0.68
+  25 f 36 hunt2: x 0.97-1.10 y 0.49-0.68
+  25 f 40 hunt2: x 0.97-1.10 y 0.49-0.68
+  25 f 44 hunt2: x 0.96-1.09 y 0.49-0.68
+  25 f 48 hunt2: x 0.95-1.08 y 0.49-0.68
+  25 f 52 hunt2: x 0.94-1.07 y 0.49-0.68
+  25 f 56 hunt2: x 0.94-1.06 y 0.49-0.68
+  25 f 60 hunt2: x 0.93-1.06 y 0.49-0.68
+  25 f 64 hunt2: x 0.93-1.06 y 0.49-0.68
+  25 f 68 hunt2: x 0.93-1.05 y 0.49-0.68
+  25 f 72 hunt2: x 0.93-1.05 y 0.49-0.68
+  25 f 76 hunt2: x 0.92-1.05 y 0.49-0.68
+  25 f 80 hunt2: x 0.92-1.05 y 0.49-0.68
+  25 f 84 hunt2: x 0.92-1.05 y 0.49-0.68
+  25 f 88 hunt2: x 0.92-1.05 y 0.49-0.68
+  25 f 88 hunt2: x 0.92-1.05 y 0.49-0.68
+  26 f  0 golem: x 0.38-0.62 y 0.19-0.77
+  26 f  4 golem: x 0.38-0.63 y 0.19-0.77
+  26 f  8 golem: x 0.38-0.62 y 0.19-0.77
+  26 f 12 golem: x 0.37-0.63 y 0.19-0.77
+  26 f 16 golem: x 0.37-0.63 y 0.19-0.78
+  26 f 20 golem: x 0.37-0.63 y 0.19-0.78
+  26 f 24 golem: x 0.37-0.63 y 0.19-0.79
+  26 f 28 golem: x 0.37-0.63 y 0.19-0.81
+  26 f 32 golem: x 0.36-0.64 y 0.19-0.82
+  26 f 36 golem: x 0.36-0.64 y 0.19-0.85
+  26 f 40 golem: x 0.35-0.65 y 0.19-0.88
+  26 f 44 golem: x 0.35-0.65 y 0.19-0.92
+  26 f 48 golem: x 0.34-0.66 y 0.19-0.95
+  26 f 52 golem: x 0.33-0.67 y 0.19-0.99
+  26 f 56 golem: x 0.33-0.67 y 0.19-1.01
+  26 f 60 golem: x 0.32-0.68 y 0.19-1.03
+  26 f 64 golem: x 0.32-0.68 y 0.19-1.05
+  26 f 68 golem: x 0.31-0.69 y 0.19-1.06
+  26 f 72 golem: x 0.31-0.69 y 0.19-1.07
+  26 f 76 golem: x 0.31-0.69 y 0.19-1.07
+  26 f 80 golem: x 0.31-0.69 y 0.19-1.08
+  26 f 84 golem: x 0.31-0.69 y 0.19-1.08
+  26 f 88 golem: x 0.31-0.69 y 0.19-1.08
+  26 f 89 golem: x 0.31-0.69 y 0.19-1.08
+  26 f 36 mum: x 0.28-0.50 y 0.42-0.76
+  26 f 40 mum: x 0.26-0.49 y 0.43-0.78
+  26 f 44 mum: x 0.24-0.47 y 0.45-0.81
+  26 f 48 mum: x 0.21-0.45 y 0.46-0.84
+  26 f 52 mum: x 0.19-0.44 y 0.47-0.87
+  26 f 56 mum: x 0.17-0.43 y 0.48-0.89
+  26 f 60 mum: x 0.15-0.42 y 0.49-0.91
+  26 f 64 mum: x 0.14-0.41 y 0.49-0.92
+  26 f 68 mum: x 0.13-0.41 y 0.50-0.93
+  26 f 72 mum: x 0.12-0.40 y 0.50-0.94
+  26 f 76 mum: x 0.12-0.40 y 0.50-0.94
+  26 f 80 mum: x 0.12-0.40 y 0.50-0.95
+  26 f 84 mum: x 0.12-0.40 y 0.50-0.95
+  26 f 88 mum: x 0.12-0.40 y 0.50-0.95
+  26 f 89 mum: x 0.12-0.40 y 0.50-0.95
+  26 f 40 me: x 0.01-0.18 y 0.44-0.70
+  26 f 44 me: x -0.03-0.14 y 0.46-0.73
+  26 f 48 me: x -0.08-0.10 y 0.47-0.76
+  26 f 52 me: x -0.13-0.06 y 0.49-0.78
+  26 f 56 me: x -0.16-0.03 y 0.50-0.80
+  26 f 60 me: x -0.19-0.01 y 0.51-0.81
+  26 f 64 me: x -0.22--0.01 y 0.51-0.83
+  26 f 68 me: x -0.23--0.03 y 0.52-0.84
+  26 f 72 me: x -0.25--0.04 y 0.52-0.84
+  26 f 76 me: x -0.25--0.04 y 0.52-0.84
+  26 f 80 me: x -0.26--0.05 y 0.52-0.85
+  26 f 84 me: x -0.26--0.05 y 0.52-0.85
+  26 f 88 me: x -0.26--0.05 y 0.52-0.85
+  26 f 89 me: x -0.26--0.05 y 0.52-0.85
+  27 f  0 me: x 0.14-0.86 y -0.10-0.78
+  27 f  4 me: x 0.24-0.97 y -0.11-0.79
+  27 f  8 me: x 0.62-1.41 y -0.12-0.86
+  27 f 12 me: x 0.33-0.97 y 0.50-1.38
+  27 f 16 me: x 0.33-0.97 y 0.50-1.38
+  27 f 20 me: x 0.33-0.97 y 0.50-1.38
+  27 f 24 me: x 0.33-0.97 y 0.50-1.39
+  27 f 28 me: x 0.34-0.98 y 0.50-1.39
+  27 f 32 me: x 0.34-0.99 y 0.50-1.40
+  27 f 36 me: x 0.35-1.01 y 0.50-1.42
+  27 f 40 me: x 0.37-1.03 y 0.50-1.44
+  27 f 44 me: x 0.39-1.06 y 0.50-1.47
+  27 f 48 me: x 0.41-1.10 y 0.50-1.51
+  27 f 52 me: x 0.43-1.13 y 0.50-1.54
+  27 f 56 me: x 0.44-1.16 y 0.50-1.56
+  27 f 60 me: x 0.45-1.17 y 0.51-1.58
+  27 f 64 me: x 0.46-1.19 y 0.51-1.59
+  27 f 68 me: x 0.46-1.19 y 0.51-1.59
+  27 f 72 me: x 0.47-1.20 y 0.51-1.60
+  27 f 76 me: x 0.47-1.20 y 0.51-1.60
+  27 f 80 me: x 0.47-1.20 y 0.51-1.60
+  27 f 80 me: x 0.47-1.20 y 0.51-1.60
+  27 f  0 mum: x 1.60-2.65 y -0.11-0.68
+  27 f  4 mum: x 1.66-2.74 y -0.11-0.72
+  27 f  8 mum: x 1.93-3.16 y -0.13-0.87
+  27 f 12 mum: x 1.61-2.38 y 0.50-1.38
+  27 f 16 mum: x 1.61-2.38 y 0.50-1.38
+  27 f 20 mum: x 1.61-2.38 y 0.50-1.38
+  27 f 24 mum: x 1.61-2.39 y 0.50-1.39
+  27 f 28 mum: x 1.62-2.39 y 0.50-1.39
+  27 f 32 mum: x 1.63-2.40 y 0.50-1.39
+  27 f 36 mum: x 1.65-2.42 y 0.49-1.40
+  27 f 40 mum: x 1.68-2.44 y 0.49-1.41
+  27 f 44 mum: x 1.71-2.47 y 0.49-1.42
+  27 f 48 mum: x 1.75-2.50 y 0.49-1.44
+  27 f 52 mum: x 1.78-2.52 y 0.49-1.45
+  27 f 56 mum: x 1.80-2.54 y 0.49-1.47
+  27 f 60 mum: x 1.82-2.55 y 0.49-1.47
+  27 f 64 mum: x 1.83-2.56 y 0.50-1.48
+  27 f 68 mum: x 1.84-2.57 y 0.50-1.48
+  27 f 72 mum: x 1.84-2.57 y 0.50-1.48
+  27 f 76 mum: x 1.84-2.57 y 0.50-1.49
+  27 f 80 mum: x 1.84-2.57 y 0.50-1.48
+  27 f 80 mum: x 1.84-2.57 y 0.50-1.48
+  28 f  0 me: x 0.31-0.69 y 0.19-0.77
+  28 f  4 me: x 0.31-0.69 y 0.19-0.77
+  28 f  8 me: x 0.31-0.69 y 0.19-0.77
+  28 f 12 me: x 0.31-0.69 y 0.19-0.77
+  28 f 16 me: x 0.31-0.69 y 0.19-0.77
+  28 f 20 me: x 0.31-0.69 y 0.19-0.77
+  28 f 24 me: x 0.31-0.69 y 0.19-0.78
+  28 f 28 me: x 0.30-0.70 y 0.19-0.79
+  28 f 32 me: x 0.30-0.70 y 0.19-0.80
+  28 f 36 me: x 0.30-0.70 y 0.19-0.81
+  28 f 40 me: x 0.29-0.71 y 0.19-0.83
+  28 f 44 me: x 0.28-0.72 y 0.19-0.85
+  28 f 48 me: x 0.28-0.72 y 0.19-0.88
+  28 f 52 me: x 0.27-0.73 y 0.19-0.91
+  28 f 56 me: x 0.26-0.74 y 0.19-0.94
+  28 f 60 me: x 0.25-0.75 y 0.19-0.97
+  28 f 64 me: x 0.24-0.76 y 0.19-1.00
+  28 f 68 me: x 0.24-0.76 y 0.19-1.02
+  28 f 72 me: x 0.23-0.77 y 0.19-1.03
+  28 f 76 me: x 0.23-0.77 y 0.19-1.05
+  28 f 80 me: x 0.23-0.77 y 0.19-1.06
+  28 f 84 me: x 0.22-0.78 y 0.19-1.06
+  28 f 88 me: x 0.22-0.78 y 0.19-1.07
+  28 f 92 me: x 0.22-0.78 y 0.19-1.07
+  28 f 96 me: x 0.22-0.78 y 0.19-1.07
+  28 f100 me: x 0.22-0.78 y 0.19-1.08
+  28 f104 me: x 0.22-0.78 y 0.19-1.07
+  28 f106 me: x 0.22-0.78 y 0.19-1.07
+  28 f  0 dad: x 4.33-4.88 y 0.49-0.94
+  28 f  4 dad: x 4.33-4.88 y 0.49-0.94
+  28 f  8 dad: x 4.34-4.88 y 0.49-0.94
+  28 f 12 dad: x 4.34-4.88 y 0.49-0.94
+  28 f 16 dad: x 4.34-4.88 y 0.49-0.94
+  28 f 20 dad: x 4.34-4.88 y 0.49-0.95
+  28 f 24 dad: x 4.35-4.88 y 0.49-0.95
+  28 f 28 dad: x 4.36-4.88 y 0.50-0.95
+  28 f 32 dad: x 4.36-4.88 y 0.50-0.96
+  28 f 36 dad: x 4.37-4.87 y 0.50-0.96
+  28 f 40 dad: x 4.38-4.86 y 0.51-0.97
+  28 f 44 dad: x 4.38-4.84 y 0.52-0.98
+  28 f 48 dad: x 4.38-4.81 y 0.52-0.99
+  28 f 52 dad: x 4.37-4.77 y 0.54-1.00
+  28 f 56 dad: behind the camera
+  28 f 60 dad: behind the camera
+  28 f 64 dad: behind the camera
+  28 f 68 dad: behind the camera
+  28 f 72 dad: behind the camera
+  28 f 76 dad: behind the camera
+  28 f 80 dad: behind the camera
+  28 f 84 dad: behind the camera
+  28 f 88 dad: behind the camera
+  28 f 92 dad: behind the camera
+  28 f 96 dad: behind the camera
+  28 f100 dad: behind the camera
+  28 f104 dad: behind the camera
+  28 f106 dad: x -16.46--8.37 y 2.50-14.21
+  29 f 16 hunt2: x 1.04-1.17 y 0.37-0.53
+  29 f 20 hunt2: x 1.04-1.17 y 0.37-0.53
+  29 f 24 hunt2: x 1.04-1.17 y 0.37-0.53
+  29 f 28 hunt2: x 1.04-1.17 y 0.37-0.53
+  29 f 32 hunt2: x 1.05-1.17 y 0.37-0.53
+  29 f 36 hunt2: x 1.05-1.18 y 0.37-0.53
+  29 f 40 hunt2: x 1.05-1.18 y 0.37-0.53
+  29 f 44 hunt2: x 1.06-1.19 y 0.37-0.53
+  29 f 48 hunt2: x 1.07-1.19 y 0.38-0.54
+  29 f 52 hunt2: x 1.07-1.20 y 0.38-0.54
+  29 f 56 hunt2: x 1.08-1.21 y 0.38-0.54
+  29 f 60 hunt2: x 1.09-1.22 y 0.38-0.55
+  29 f 64 hunt2: x 1.10-1.23 y 0.38-0.55
+  29 f 68 hunt2: x 1.10-1.23 y 0.38-0.55
+  29 f 72 hunt2: x 1.10-1.23 y 0.38-0.55
+  29 f 76 hunt2: x 1.11-1.24 y 0.38-0.55
+  29 f 80 hunt2: x 1.11-1.24 y 0.38-0.55
+  29 f 84 hunt2: x 1.11-1.24 y 0.38-0.55
+  29 f 88 hunt2: x 1.11-1.24 y 0.38-0.55
+  29 f 92 hunt2: x 1.11-1.24 y 0.38-0.55
+  29 f 95 hunt2: x 1.11-1.24 y 0.38-0.55
+  29 f  0 golem: x -0.09--0.03 y 0.26-0.36
+  29 f  4 golem: x -0.08--0.03 y 0.26-0.36
+  29 f  8 golem: x -0.06--0.00 y 0.25-0.36
+  29 f 12 golem: x -0.04-0.02 y 0.25-0.36
+  29 f 16 mum: x 1.05-1.20 y 0.40-0.57
+  29 f 20 mum: x 1.05-1.20 y 0.40-0.57
+  29 f 24 mum: x 1.05-1.20 y 0.40-0.57
+  29 f 28 mum: x 1.05-1.20 y 0.40-0.57
+  29 f 32 mum: x 1.06-1.20 y 0.40-0.57
+  29 f 36 mum: x 1.06-1.20 y 0.40-0.57
+  29 f 40 mum: x 1.06-1.20 y 0.40-0.57
+  29 f 44 mum: x 1.06-1.20 y 0.40-0.58
+  29 f 48 mum: x 1.06-1.20 y 0.40-0.58
+  29 f 52 mum: x 1.06-1.20 y 0.40-0.58
+  29 f 56 mum: x 1.06-1.21 y 0.40-0.58
+  29 f 60 mum: x 1.06-1.21 y 0.40-0.59
+  29 f 64 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 68 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 72 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 76 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 80 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 84 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 88 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 92 mum: x 1.06-1.20 y 0.40-0.59
+  29 f 95 mum: x 1.06-1.20 y 0.40-0.59
+  30 f  0 me: x -2.54--0.45 y -0.43-1.01
+  30 f  4 me: x -2.54--0.45 y -0.43-1.01
+  30 f  8 me: x -2.54--0.45 y -0.43-1.01
+  30 f 12 me: x -2.54--0.45 y -0.43-1.02
+  30 f 16 me: x -2.54--0.45 y -0.43-1.02
+  30 f 20 me: x -2.55--0.45 y -0.44-1.02
+  30 f 24 me: x -2.56--0.46 y -0.45-1.03
+  30 f 28 me: x -2.57--0.46 y -0.47-1.04
+  30 f 32 me: x -2.58--0.45 y -0.49-1.06
+  30 f 36 me: x -2.59--0.46 y -0.52-1.08
+  30 f 40 me: x -2.61--0.45 y -0.56-1.10
+  30 f 44 me: x -2.62--0.45 y -0.61-1.13
+  30 f 48 me: x -2.62--0.44 y -0.64-1.16
+  30 f 52 me: x -2.63--0.43 y -0.68-1.17
+  30 f 56 me: x -2.63--0.43 y -0.70-1.19
+  30 f 60 me: x -2.63--0.43 y -0.72-1.20
+  30 f 64 me: x -2.63--0.42 y -0.73-1.21
+  30 f 68 me: x -2.62--0.42 y -0.74-1.21
+  30 f 72 me: x -2.62--0.42 y -0.75-1.21
+  30 f 76 me: x -2.62--0.42 y -0.75-1.21
+  30 f 80 me: x -2.62--0.42 y -0.75-1.21
+  30 f 82 me: x -2.62--0.42 y -0.75-1.21
+  31 f  0 me: x 0.35-1.07 y -0.17-0.65
+  31 f  4 me: x 0.35-1.07 y -0.17-0.65
+  31 f  8 me: x 0.35-1.07 y -0.17-0.65
+  31 f 12 me: x 0.35-1.07 y -0.17-0.65
+  31 f 16 me: x 0.34-1.07 y -0.17-0.65
+  31 f 20 me: x 0.34-1.07 y -0.17-0.65
+  31 f 24 me: x 0.34-1.08 y -0.17-0.66
+  31 f 28 me: x 0.34-1.08 y -0.17-0.66
+  31 f 32 me: x 0.34-1.08 y -0.17-0.67
+  31 f 36 me: x 0.33-1.08 y -0.18-0.67
+  31 f 40 me: x 0.33-1.08 y -0.18-0.68
+  31 f 44 me: x 0.32-1.10 y -0.18-0.67
+  31 f 48 me: x 0.20-0.86 y -0.22-0.61
+  31 f 52 me: x 0.20-0.87 y -0.22-0.62
+  31 f 56 me: x 0.20-0.88 y -0.23-0.62
+  31 f 60 me: x 0.21-0.88 y -0.23-0.63
+  31 f 64 me: x 0.21-0.89 y -0.23-0.64
+  31 f 68 me: x 0.21-0.89 y -0.23-0.64
+  31 f 72 me: x 0.21-0.89 y -0.23-0.64
+  31 f 76 me: x 0.21-0.89 y -0.23-0.64
+  31 f 80 me: x 0.21-0.89 y -0.23-0.64
+  31 f 84 me: x 0.21-0.89 y -0.23-0.65
+  31 f 88 me: x 0.21-0.89 y -0.23-0.65
+  31 f 91 me: x 0.21-0.89 y -0.23-0.65
+  31 f  0 dad: x -0.26-0.34 y -0.25-0.44
+  31 f  4 dad: x -0.26-0.34 y -0.25-0.44
+  31 f  8 dad: x -0.26-0.34 y -0.25-0.44
+  31 f 12 dad: x -0.26-0.34 y -0.25-0.44
+  31 f 16 dad: x -0.26-0.34 y -0.25-0.44
+  31 f 20 dad: x -0.25-0.34 y -0.25-0.44
+  31 f 24 dad: x -0.25-0.34 y -0.25-0.44
+  31 f 28 dad: x -0.24-0.35 y -0.25-0.44
+  31 f 32 dad: x -0.24-0.35 y -0.25-0.44
+  31 f 36 dad: x -0.23-0.36 y -0.25-0.45
+  31 f 40 dad: x -0.22-0.37 y -0.25-0.45
+  31 f 44 dad: x -0.23-0.38 y -0.29-0.42
+  31 f 48 dad: x -0.81-0.39 y -0.11-0.99
+  31 f 52 dad: x -0.84-0.36 y -0.12-1.00
+  31 f 56 dad: x -0.88-0.35 y -0.14-1.01
+  31 f 60 dad: x -0.90-0.33 y -0.15-1.02
+  31 f 64 dad: x -0.92-0.32 y -0.16-1.02
+  31 f 68 dad: x -0.93-0.31 y -0.16-1.02
+  31 f 72 dad: x -0.94-0.30 y -0.17-1.03
+  31 f 76 dad: x -0.95-0.30 y -0.17-1.03
+  31 f 80 dad: x -0.95-0.30 y -0.17-1.03
+  31 f 84 dad: x -0.96-0.30 y -0.17-1.03
+  31 f 88 dad: x -0.96-0.30 y -0.17-1.03
+  31 f 91 dad: x -0.96-0.30 y -0.17-1.03
+  32 f  0 me: x 0.72-0.86 y 0.35-0.54
+  32 f  4 me: x 0.72-0.86 y 0.35-0.54
+  32 f  8 me: x 0.72-0.86 y 0.34-0.54
+  32 f 12 me: x 0.72-0.86 y 0.34-0.54
+  32 f 16 me: x 0.72-0.86 y 0.34-0.54
+  32 f 20 me: x 0.72-0.86 y 0.34-0.54
+  32 f 24 me: x 0.72-0.86 y 0.34-0.54
+  32 f 28 me: x 0.72-0.86 y 0.34-0.54
+  32 f 32 me: x 0.72-0.85 y 0.34-0.54
+  32 f 36 me: x 0.72-0.85 y 0.34-0.54
+  32 f 40 me: x 0.71-0.85 y 0.34-0.54
+  32 f 44 me: x 0.71-0.84 y 0.34-0.54
+  33 f  0 dad: x 0.26-0.40 y 0.64-0.86
+  33 f  4 dad: x 0.26-0.40 y 0.64-0.86
+  33 f  8 dad: x 0.26-0.40 y 0.64-0.86
+  33 f 12 dad: x 0.26-0.40 y 0.64-0.86
+  33 f 16 dad: x 0.27-0.41 y 0.64-0.86
+  33 f 20 dad: x 0.27-0.42 y 0.64-0.86
+  33 f 24 dad: x 0.28-0.42 y 0.64-0.86
+  33 f 28 dad: x 0.28-0.42 y 0.64-0.86
+  33 f 32 dad: x 0.28-0.42 y 0.64-0.86
+  33 f 36 dad: x 0.22-0.41 y 0.53-0.81
+  33 f 40 dad: x 0.22-0.41 y 0.53-0.81
+  33 f 44 dad: x 0.22-0.41 y 0.53-0.81
+  33 f 48 dad: x 0.22-0.41 y 0.53-0.81
+  33 f 52 dad: x 0.22-0.41 y 0.53-0.81
+  33 f 56 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 60 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 64 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 68 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 72 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 76 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 80 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 84 dad: x 0.22-0.41 y 0.52-0.81
+  33 f 86 dad: x 0.22-0.41 y 0.52-0.81
+  33 f  0 hunt1: x 0.54-0.68 y 0.65-0.87
+  33 f  4 hunt1: x 0.54-0.68 y 0.65-0.87
+  33 f  8 hunt1: x 0.54-0.68 y 0.65-0.87
+  33 f 12 hunt1: x 0.54-0.69 y 0.65-0.87
+  33 f 16 hunt1: x 0.55-0.69 y 0.65-0.87
+  33 f 20 hunt1: x 0.56-0.70 y 0.64-0.87
+  33 f 24 hunt1: x 0.56-0.71 y 0.64-0.86
+  33 f 28 hunt1: x 0.57-0.71 y 0.64-0.86
+  33 f 32 hunt1: x 0.57-0.71 y 0.64-0.86
+  33 f 36 hunt1: x 0.59-0.77 y 0.52-0.79
+  33 f 40 hunt1: x 0.59-0.77 y 0.52-0.79
+  33 f 44 hunt1: x 0.59-0.77 y 0.52-0.79
+  33 f 48 hunt1: x 0.59-0.77 y 0.52-0.79
+  33 f 52 hunt1: x 0.59-0.77 y 0.52-0.80
+  33 f 56 hunt1: x 0.59-0.77 y 0.52-0.80
+  33 f 60 hunt1: x 0.59-0.77 y 0.52-0.80
+  33 f 64 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f 68 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f 72 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f 76 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f 80 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f 84 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f 86 hunt1: x 0.59-0.78 y 0.52-0.80
+  33 f  0 me: x -0.02-0.18 y 0.75-1.04
+  33 f  4 me: x -0.02-0.18 y 0.75-1.04
+  33 f  8 me: x -0.01-0.19 y 0.74-1.04
+  33 f 12 me: x 0.01-0.21 y 0.74-1.03
+  33 f 16 me: x 0.05-0.24 y 0.73-1.03
+  33 f 20 me: x 0.10-0.29 y 0.72-1.02
+  33 f 24 me: x 0.13-0.32 y 0.72-1.01
+  33 f 28 me: x 0.14-0.33 y 0.72-1.01
+  33 f 32 me: x 0.15-0.34 y 0.72-1.01
+  33 f 36 me: x 0.39-0.70 y 0.64-1.10
+  33 f 40 me: x 0.39-0.70 y 0.64-1.10
+  33 f 44 me: x 0.38-0.69 y 0.64-1.10
+  33 f 48 me: x 0.37-0.68 y 0.64-1.09
+  33 f 52 me: x 0.35-0.66 y 0.63-1.09
+  33 f 56 me: x 0.32-0.62 y 0.63-1.08
+  33 f 60 me: x 0.27-0.57 y 0.62-1.07
+  33 f 64 me: x 0.22-0.52 y 0.61-1.06
+  33 f 68 me: x 0.19-0.49 y 0.61-1.05
+  33 f 72 me: x 0.18-0.47 y 0.60-1.04
+  33 f 76 me: x 0.17-0.46 y 0.60-1.04
+  33 f 80 me: x 0.16-0.45 y 0.60-1.04
+  33 f 84 me: x 0.16-0.45 y 0.60-1.04
+  33 f 86 me: x 0.16-0.45 y 0.60-1.04
+  33 f  0 hunt2: x 0.82-0.99 y 0.69-0.94
+  33 f  4 hunt2: x 0.82-0.99 y 0.69-0.94
+  33 f  8 hunt2: x 0.82-0.99 y 0.69-0.94
+  33 f 12 hunt2: x 0.83-1.00 y 0.69-0.94
+  33 f 16 hunt2: x 0.85-1.01 y 0.68-0.93
+  33 f 20 hunt2: x 0.86-1.03 y 0.67-0.92
+  33 f 24 hunt2: x 0.87-1.04 y 0.67-0.91
+  33 f 28 hunt2: x 0.88-1.04 y 0.67-0.91
+  33 f 32 hunt2: x 0.88-1.04 y 0.67-0.91
+  33 f 36 hunt2: x 1.06-1.28 y 0.54-0.84
+  33 f 40 hunt2: x 1.06-1.28 y 0.54-0.84
+  33 f 44 hunt2: x 1.06-1.28 y 0.54-0.84
+  33 f 48 hunt2: x 1.06-1.28 y 0.54-0.84
+  33 f 52 hunt2: x 1.06-1.28 y 0.54-0.84
+  33 f 56 hunt2: x 1.06-1.28 y 0.54-0.84
+  33 f 60 hunt2: x 1.06-1.28 y 0.54-0.85
+  33 f 64 hunt2: x 1.06-1.28 y 0.54-0.85
+  33 f 68 hunt2: x 1.05-1.27 y 0.54-0.85
+  33 f 72 hunt2: x 1.05-1.27 y 0.54-0.86
+  33 f 76 hunt2: x 1.05-1.27 y 0.54-0.86
+  33 f 80 hunt2: x 1.05-1.27 y 0.54-0.86
+  33 f 84 hunt2: x 1.05-1.27 y 0.54-0.86
+  33 f 86 hunt2: x 1.05-1.27 y 0.54-0.86
+  33 f  0 mum: x -0.81--0.60 y 0.74-1.02
+  33 f  4 mum: x -0.81--0.60 y 0.74-1.02
+  33 f  8 mum: x -0.81--0.59 y 0.74-1.02
+  33 f 12 mum: x -0.79--0.58 y 0.74-1.02
+  33 f 16 mum: x -0.76--0.55 y 0.73-1.02
+  33 f 20 mum: x -0.72--0.51 y 0.73-1.02
+  33 f 24 mum: x -0.69--0.49 y 0.72-1.02
+  33 f 28 mum: x -0.68--0.47 y 0.72-1.02
+  33 f 32 mum: x -0.67--0.47 y 0.72-1.02
+  33 f 36 mum: x -1.25--0.76 y 0.73-1.32
+  33 f 40 mum: x -1.25--0.76 y 0.73-1.32
+  33 f 44 mum: x -1.25--0.76 y 0.73-1.31
+  33 f 48 mum: x -1.25--0.77 y 0.72-1.30
+  33 f 52 mum: x -1.25--0.78 y 0.71-1.28
+  33 f 56 mum: x -1.24--0.79 y 0.69-1.25
+  33 f 60 mum: x -1.24--0.81 y 0.67-1.20
+  33 f 64 mum: x -1.23--0.83 y 0.65-1.17
+  33 f 68 mum: x -1.23--0.84 y 0.64-1.14
+  33 f 72 mum: x -1.22--0.85 y 0.63-1.13
+  33 f 76 mum: x -1.22--0.85 y 0.63-1.12
+  33 f 80 mum: x -1.22--0.85 y 0.63-1.11
+  33 f 84 mum: x -1.22--0.85 y 0.63-1.11
+  33 f 86 mum: x -1.22--0.85 y 0.63-1.11
+  34 f  0 me: x 0.16-0.45 y 0.60-1.02
+  34 f  0 dad: x 0.25-0.44 y 0.52-0.81
+  34 f  0 mum: x -0.92--0.56 y 0.63-1.12
+  34 f  4 mum: x -0.19--0.03 y 0.38-0.61
+  34 f  8 mum: x -0.06-0.07 y 0.35-0.54
+  34 f 12 mum: x -0.06-0.07 y 0.35-0.54
+  34 f 16 mum: x -0.06-0.08 y 0.35-0.54
+  34 f 20 mum: x -0.06-0.08 y 0.35-0.54
+  34 f 24 mum: x -0.06-0.08 y 0.35-0.54
+  34 f 28 mum: x -0.06-0.08 y 0.35-0.54
+  34 f 32 mum: x -0.06-0.08 y 0.35-0.54
+  34 f 36 mum: x -0.05-0.08 y 0.35-0.54
+  34 f 40 mum: x -0.05-0.08 y 0.35-0.54
+  34 f 44 mum: x -0.05-0.08 y 0.35-0.54
+  34 f 48 mum: x -0.05-0.09 y 0.35-0.54
+  34 f 52 mum: x -0.04-0.09 y 0.35-0.54
+  34 f 56 mum: x -0.04-0.09 y 0.35-0.54
+  34 f 60 mum: x -0.03-0.10 y 0.35-0.54
+  34 f 64 mum: x -0.03-0.10 y 0.35-0.54
+  34 f 68 mum: x -0.03-0.11 y 0.35-0.54
+  34 f 72 mum: x -0.02-0.11 y 0.35-0.54
+  34 f 76 mum: x -0.02-0.11 y 0.35-0.54
+  34 f 80 mum: x -0.02-0.11 y 0.35-0.54
+  34 f 84 mum: x -0.02-0.11 y 0.35-0.54
+  34 f 88 mum: x -0.02-0.11 y 0.35-0.54
+  34 f 92 mum: x -0.02-0.12 y 0.35-0.54
+  34 f 96 mum: x -0.02-0.12 y 0.35-0.54
+  34 f100 mum: x -0.02-0.12 y 0.35-0.54
+  34 f104 mum: x -0.01-0.12 y 0.35-0.54
+  34 f108 mum: x -0.01-0.12 y 0.35-0.54
+  34 f110 mum: x -0.01-0.12 y 0.35-0.54
+  35 f  0 dad: x -0.13-0.32 y 0.11-0.71
+  35 f  4 dad: x -0.13-0.32 y 0.11-0.71
+  35 f  8 dad: x -0.13-0.32 y 0.11-0.71
+  35 f 12 dad: x -0.13-0.33 y 0.11-0.71
+  35 f 16 dad: x -0.13-0.33 y 0.11-0.71
+  35 f 20 dad: x -0.13-0.33 y 0.11-0.71
+  35 f 24 dad: x -0.13-0.33 y 0.11-0.72
+  35 f 28 dad: x -0.13-0.33 y 0.12-0.72
+  35 f 32 dad: x -0.13-0.33 y 0.12-0.73
+  35 f 36 dad: x -0.12-0.34 y 0.12-0.74
+  35 f 40 dad: x -0.12-0.34 y 0.12-0.76
+  35 f 44 dad: x -0.12-0.35 y 0.12-0.77
+  35 f 48 dad: x -0.11-0.36 y 0.12-0.78
+  35 f 52 dad: x -0.11-0.36 y 0.13-0.79
+  35 f 56 dad: x -0.11-0.37 y 0.13-0.80
+  35 f 60 dad: x -0.11-0.37 y 0.13-0.81
+  35 f 64 dad: x -0.11-0.37 y 0.13-0.81
+  35 f 68 dad: x -0.11-0.37 y 0.13-0.81
+  35 f 72 dad: x -0.11-0.37 y 0.13-0.81
+  35 f 76 dad: x -0.11-0.37 y 0.13-0.81
+  35 f 80 dad: x -0.11-0.37 y 0.13-0.81
+  35 f 80 dad: x -0.11-0.37 y 0.13-0.81
+  35 f  0 me: x 0.40-0.95 y 0.13-0.85
+  35 f  4 me: x 0.40-0.95 y 0.13-0.85
+  35 f  8 me: x 0.40-0.95 y 0.13-0.85
+  35 f 12 me: x 0.40-0.95 y 0.13-0.85
+  35 f 16 me: x 0.40-0.95 y 0.13-0.85
+  35 f 20 me: x 0.40-0.95 y 0.13-0.86
+  35 f 24 me: x 0.40-0.95 y 0.13-0.87
+  35 f 28 me: x 0.39-0.95 y 0.12-0.87
+  35 f 32 me: x 0.39-0.95 y 0.12-0.89
+  35 f 36 me: x 0.38-0.95 y 0.12-0.90
+  35 f 40 me: x 0.37-0.95 y 0.12-0.92
+  35 f 44 me: x 0.36-0.95 y 0.11-0.94
+  35 f 48 me: x 0.36-0.96 y 0.11-0.96
+  35 f 52 me: x 0.35-0.96 y 0.11-0.97
+  35 f 56 me: x 0.34-0.96 y 0.11-0.98
+  35 f 60 me: x 0.34-0.96 y 0.11-0.99
+  35 f 64 me: x 0.34-0.96 y 0.11-0.99
+  35 f 68 me: x 0.34-0.96 y 0.10-0.99
+  35 f 72 me: x 0.34-0.96 y 0.10-1.00
+  35 f 76 me: x 0.34-0.96 y 0.10-1.00
+  35 f 80 me: x 0.34-0.96 y 0.10-1.00
+  35 f 80 me: x 0.34-0.96 y 0.10-1.00
+  35 f  0 mum: x -4.67--1.23 y 0.29-1.94
+  35 f  4 mum: x -4.67--1.23 y 0.29-1.94
+  35 f  8 mum: x -4.67--1.24 y 0.29-1.94
+  35 f 12 mum: x -4.67--1.25 y 0.29-1.94
+  35 f 16 mum: x -4.68--1.26 y 0.28-1.94
+  35 f 20 mum: x -4.68--1.29 y 0.26-1.94
+  35 f 24 mum: x -4.69--1.34 y 0.24-1.93
+  35 f 28 mum: x -4.70--1.40 y 0.22-1.93
+  35 f 32 mum: x -4.70--1.48 y 0.18-1.93
+  35 f 36 mum: x -4.69--1.58 y 0.14-1.92
+  35 f 40 mum: x -4.67--1.70 y 0.09-1.91
+  35 f 44 mum: x -4.65--1.82 y 0.05-1.89
+  35 f 48 mum: x -4.63--1.92 y 0.02-1.88
+  35 f 52 mum: x -4.61--1.99 y -0.00-1.87
+  35 f 56 mum: x -4.60--2.04 y -0.02-1.86
+  35 f 60 mum: x -4.59--2.08 y -0.03-1.86
+  35 f 64 mum: x -4.58--2.10 y -0.03-1.85
+  35 f 68 mum: x -4.58--2.12 y -0.04-1.85
+  35 f 72 mum: x -4.58--2.13 y -0.04-1.85
+  35 f 76 mum: x -4.58--2.13 y -0.04-1.85
+  35 f 80 mum: x -4.57--2.13 y -0.04-1.85
+  35 f 80 mum: x -4.57--2.13 y -0.04-1.85
+  35 f  0 golem: x 3.22-4.09 y -0.16-0.52
+  35 f  4 golem: x 3.22-4.09 y -0.16-0.52
+  35 f  8 golem: x 3.23-4.10 y -0.16-0.53
+  35 f 12 golem: x 3.24-4.12 y -0.16-0.53
+  35 f 16 golem: x 3.26-4.15 y -0.16-0.53
+  35 f 20 golem: x 3.31-4.20 y -0.16-0.54
+  35 f 24 golem: x 3.37-4.27 y -0.16-0.55
+  35 f 28 golem: x 3.46-4.39 y -0.17-0.56
+  35 f 32 golem: x 3.59-4.55 y -0.17-0.59
+  35 f 36 golem: x 3.77-4.76 y -0.18-0.61
+  35 f 40 golem: x 4.01-5.06 y -0.19-0.65
+  35 f 44 golem: x 4.28-5.38 y -0.21-0.69
+  35 f 48 golem: x 4.52-5.67 y -0.22-0.73
+  35 f 52 golem: x 4.72-5.91 y -0.24-0.76
+  35 f 56 golem: x 4.88-6.11 y -0.25-0.78
+  35 f 60 golem: x 5.00-6.25 y -0.26-0.79
+  35 f 64 golem: x 5.08-6.36 y -0.27-0.81
+  35 f 68 golem: x 5.14-6.42 y -0.27-0.81
+  35 f 72 golem: x 5.16-6.45 y -0.27-0.82
+  35 f 76 golem: x 5.17-6.46 y -0.27-0.82
+  35 f 80 golem: x 5.17-6.46 y -0.27-0.82
+  35 f 80 golem: x 5.17-6.46 y -0.27-0.82
+  36 f  0 dad: x -0.11-0.23 y 0.15-0.64
+  36 f  0 mum: x -1.80--1.02 y 0.11-0.95
+  36 f  4 mum: x -1.20--0.52 y 0.16-0.90
+  36 f  8 mum: x -1.00--0.35 y 0.17-0.88
+  36 f 12 mum: x -1.00--0.35 y 0.17-0.88
+  36 f 16 mum: x -0.99--0.35 y 0.17-0.88
+  36 f 20 mum: x -0.98--0.34 y 0.16-0.88
+  36 f 24 mum: x -0.97--0.33 y 0.16-0.88
+  36 f 28 mum: x -0.95--0.32 y 0.16-0.88
+  36 f 32 mum: x -0.93--0.30 y 0.16-0.88
+  36 f 36 mum: x -0.90--0.28 y 0.16-0.88staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/short  (37 shots, step 3)
+shot   set                              frames  result
+01     a01                              0-79    WARN 1  (LOOK_UNDERGROUND)
+02     a02                             80-160   FAIL 1  (SEE_BLOCKED)
+03     a03                            161-239   FAIL 4, WARN 5  (BLOCKED HEAD_CUT SEE SEE_BLOCKED)
+04     a04                            240-327   WARN 1  (OUT_OF_SET)
+05     a05                            328-439   FAIL 1  (SEE_BLOCKED)
+06     a06                            440-513   FAIL 2, WARN 2  (BEHIND SEE)
+07     a07                            514-593   FAIL 3, WARN 4  (FLOAT HEAD_CUT)
+08     a08                            594-674   FAIL 4, WARN 5  (BLOCKED CAM_SOLID FLOAT WALL)
+09     a09                            675-762   FAIL 2  (HEAD_CUT SEE)
+10     a10                            763-867   FAIL 1, WARN 1  (SEE)
+11     a11                            868-950   FAIL 2, WARN 3  (HEAD_CUT SEE_BLOCKED)
+12     a12                            951-1029  FAIL 1, WARN 2  (SEE)
+13     a13                           1030-1096  WARN 1  (SAFE_ZONE)
+14     a14                           1097-1179  OK
+15     a15                           1180-1248  WARN 2  (SAFE_ZONE)
+16     a16                           1249-1331  WARN 1  (SAFE_ZONE)
+17     a17                           1332-1413  FAIL 4, WARN 4  (CAM_SOLID OPEN SEE_BLOCKED)
+18     a18                           1414-1493  FAIL 5, WARN 2  (BEHIND BLOCKED HEAD_CUT OPEN SEE)
+19     a19                           1494-1578  FAIL 9, WARN 5  (BLOCKED CLIP FLOAT SEE SUNK)
+20     a20                           1579-1684  FAIL 2, WARN 1  (OUT_OF_SET SUNK)
+21     a21                           1685-1760  WARN 1  (BLOCKED)
+22     a22                           1761-1840  WARN 1  (OUT_OF_SET)
+23     a23                           1841-1916  FAIL 3, WARN 2  (FLOAT OPEN SEE_BLOCKED)
+24     a24                           1917-1984  FAIL 1, WARN 1  (FLOAT)
+25     a25                           1985-2073  FAIL 4, WARN 1  (FACING FLOAT SEE_BLOCKED)
+26     a26                           2074-2163  FAIL 1, WARN 4  (SEE)
+27     a27                           2164-2244  FAIL 2, WARN 2  (HEAD_CUT SEE_BLOCKED)
+28     a28                           2245-2351  FAIL 4, WARN 3  (CAM_SOLID FLOAT SEE SEE_BLOCKED)
+29     a29                           2352-2447  FAIL 6, WARN 2  (FACING FLOAT SEE SEE_BLOCKED)
+30     a30                           2448-2530  WARN 1  (LOOK_UNDERGROUND)
+31     a31                           2531-2622  FAIL 5, WARN 3  (BLOCKED CAM_SOLID HEAD_CUT SEE_BLOCKED WALL)
+32     a32                           2623-2719  WARN 1  (SAFE_ZONE)
+33     a33                           2720-2806  FAIL 1, WARN 4  (SEE)
+34     a34                           2807-2917  FAIL 1, WARN 3  (SEE_BLOCKED)
+35     a35                           2918-2998  WARN 3  (HEAD_CUT LOOK_UNDERGROUND SAFE_ZONE)
+36     a36                           2999-3079  FAIL 4, WARN 7  (FLOAT HEAD_CUT SEE)
+37     a37                           3080-3155  FAIL 2, WARN 3  (FLOAT)
 
+FAIL 02 f44         dad        SEE_BLOCKED another figure stands between camera and dad in 46 % of f0-80 (re-stage off-axis / 2-shot)
+FAIL 03 f16         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 100 % of f16-35
+FAIL 03 f20-33      dad        BLOCKED    head and chest hidden by a block (2.0 m / 1.6 m from the lens)  [worst f20]
+FAIL 03 f38         see1       SEE_BLOCKED another figure stands between camera and see1 in 93 % of f35-78 (re-stage off-axis / 2-shot)
+FAIL 03 f68-78      dad        HEAD_CUT   head cut by the frame edge (head x 0.34-0.90, y -0.00-0.30)  [worst f68]
+FAIL 05 f0          see0       SEE_BLOCKED another figure stands between camera and see0 in 100 % of f0-60 (re-stage off-axis / 2-shot)
+FAIL 06 f0-73       guard2     BEHIND     the lead figure is behind the lens  [worst f0]
+FAIL 06 f12         see1       SEE        see1 not visible (off screen, behind the lens or behind a block) in 100 % of f12-73
+FAIL 07 f0-42       kid-a      FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f0]
+FAIL 07 f0-4        kid-a      HEAD_CUT   head cut by the frame edge (head x -0.10--0.03, y 0.51-0.54)  [worst f0]
+FAIL 07 f12-58      kid-b      FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f12]
+FAIL 08 f0-6        kid-a      FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f0]
+FAIL 08 f76         me         BLOCKED    head and chest hidden by a block (0.5 m / 0.5 m from the lens)
+FAIL 08 f76         camera     WALL       36/45 rays hit a solid block within 2.0 m (wall fills the frame)
+FAIL 08 f78         camera     CAM_SOLID  camera at (34.36, 1.27, 5.25) inside a solid block (cell [34, 1, 5])
+FAIL 09 f0          mum        SEE        mum not visible (off screen, behind the lens or behind a block) in 100 % of f0-87
+FAIL 09 f20-87      mum        HEAD_CUT   head cut by the frame edge (head x 0.96-1.38, y 0.45-0.68)  [worst f20]
+FAIL 10 f2          see1       SEE        see1 not visible (off screen, behind the lens or behind a block) in 75 % of f0-5
+FAIL 11 f0          see0       SEE_BLOCKED another figure stands between camera and see0 in 100 % of f0-82 (re-stage off-axis / 2-shot)
+FAIL 11 f46-82      dad        HEAD_CUT   head cut by the frame edge (head x -0.00-0.61, y 0.33-0.61)  [worst f46]
+FAIL 12 f6          see1       SEE        see1 not visible (off screen, behind the lens or behind a block) in 100 % of f6-78
+FAIL 17 f0          camera     CAM_SOLID  camera at (1.26, 5.06, 0.03) inside a solid block (cell [1, 5, 0])
+FAIL 17 f0          camera     OPEN       frame 0 shows no figure and no `see` point (sky 0 %, wall within 4 m 100 % of the frame)
+FAIL 17 f0          see2       SEE_BLOCKED another figure stands between camera and see2 in 44 % of f0-81 (re-stage off-axis / 2-shot)
+FAIL 17 f8          dad        SEE_BLOCKED another figure stands between camera and dad in 35 % of f0-81 (re-stage off-axis / 2-shot)
+FAIL 18 f0          camera     OPEN       frame 0 shows no figure and no `see` point (sky 13 %, wall within 4 m 0 % of the frame)
+FAIL 18 f0          see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 96 % of f0-79
+FAIL 18 f24-34      hunt1      BEHIND     the lead figure is behind the lens  [worst f24]
+FAIL 18 f36-79      hunt1      BLOCKED    head and chest hidden by a block (2.9 m / 3.9 m from the lens)  [worst f36]
+FAIL 18 f36         hunt1      HEAD_CUT   head cut by the frame edge (head x 0.76-0.81, y -0.05--0.02)
+FAIL 19 f0          hunt1      SEE        hunt1 not visible (off screen, behind the lens or behind a block) in 56 % of f0-84
+FAIL 19 f6          hunt2      CLIP       body inside a block at cell [4, 0, 0] (9/45 body points)
+FAIL 19 f8-9        hunt2      SUNK       feet sunk more than 0.15 into a block at (4.55, 0.00, 0.74)  [worst f8]
+FAIL 19 f10         hunt2      CLIP       body inside a block at cell [4, 0, 0] (9/45 body points)
+FAIL 19 f12-33      hunt1      FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f12]
+FAIL 19 f12-35      hunt2      FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f12]
+FAIL 19 f33-40      hunt1      BLOCKED    head and chest hidden by a block (8.5 m / 8.5 m from the lens)  [worst f33]
+FAIL 19 f50         hunt2      SEE        hunt2 not visible (off screen, behind the lens or behind a block) in 39 % of f0-84
+FAIL 19 f54-84      hunt1      BLOCKED    head and chest hidden by a block (4.8 m / 4.8 m from the lens)  [worst f54]
+FAIL 20 f69-105     hunt1      OUT_OF_SET nothing under the feet at (6.0, -1.4, -8.0)  [worst f69]
+FAIL 20 f69-105     hunt1      SUNK       feet sunk more than 0.15 into a block at (6.00, -1.42, -8.00)  [worst f69]
+FAIL 23 f0          camera     OPEN       frame 0 shows no figure and no `see` point (sky 0 %, wall within 4 m 56 % of the frame)
+FAIL 23 f20-75      dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f20]
+FAIL 23 f58         see1       SEE_BLOCKED another figure stands between camera and see1 in 42 % of f38-75 (re-stage off-axis / 2-shot)
+FAIL 24 f0-67       dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f0]
+FAIL 25 f0-21       dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f0]
+FAIL 25 f0          hunt1      SEE_BLOCKED another figure stands between camera and hunt1 in 39 % of f0-88 (re-stage off-axis / 2-shot)
+FAIL 25 f53-61      dad        FACING     facing 150 but moving toward yaw -110 (100 deg off, 0.06 m/f)  [worst f54]
+FAIL 25 f62-88      dad        FLOAT      feet 0.15 above the solid top under them (y -0.85, top -1.00)  [worst f62]
+FAIL 26 f0          see1       SEE        see1 not visible (off screen, behind the lens or behind a block) in 100 % of f0-89
+FAIL 27 f11         see1       SEE_BLOCKED another figure stands between camera and see1 in 100 % of f11-80 (re-stage off-axis / 2-shot)
+FAIL 27 f50-80      me         HEAD_CUT   head cut by the frame edge (head x 0.54-1.01, y 0.66-0.91)  [worst f50]
+FAIL 28 f52         camera     CAM_SOLID  camera within 0.25 m of a solid face (near-clip risk)
+FAIL 28 f54         see1       SEE        see1 not visible (off screen, behind the lens or behind a block) in 64 % of f53-103
+FAIL 28 f70-106     me         FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f70]
+FAIL 28 f87         see1       SEE_BLOCKED another figure stands between camera and see1 in 33 % of f53-103 (re-stage off-axis / 2-shot)
+FAIL 29 f0          dad        FLOAT      feet 0.15 above the solid top under them (y -0.85, top -1.00)
+FAIL 29 f0          me         FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)
+FAIL 29 f2-13       dad        FACING     facing 150 but moving toward yaw 32 (118 deg off, 2.83 m/f)  [worst f13]
+FAIL 29 f14         dad        SEE_BLOCKED another figure stands between camera and dad in 36 % of f0-95 (re-stage off-axis / 2-shot)
+FAIL 29 f14         me         SEE_BLOCKED another figure stands between camera and me in 68 % of f14-95 (re-stage off-axis / 2-shot)
+FAIL 29 f18         hunt1      SEE        hunt1 not visible (off screen, behind the lens or behind a block) in 100 % of f18-95
+FAIL 31 f0          see0       SEE_BLOCKED another figure stands between camera and see0 in 52 % of f0-91 (re-stage off-axis / 2-shot)
+FAIL 31 f20-91      me         HEAD_CUT   head cut by the frame edge (head x 0.45-0.92, y -0.01-0.23)  [worst f20]
+FAIL 31 f44-46      me         BLOCKED    head and chest hidden by a block (0.2 m / 0.3 m from the lens)  [worst f44]
+FAIL 31 f44-45      camera     CAM_SOLID  camera at (2.25, 2.13, 2.61) inside a solid block (cell [2, 2, 2])  [worst f45]
+FAIL 31 f44         camera     WALL       45/45 rays hit a solid block within 2.0 m (wall fills the frame)
+FAIL 33 f0          see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 100 % of f0-34
+FAIL 34 f75         dad        SEE_BLOCKED another figure stands between camera and dad in 32 % of f0-110 (re-stage off-axis / 2-shot)
+FAIL 36 f46-48      dad        HEAD_CUT   head cut by the frame edge (head x -0.40-0.25, y -0.33-0.05)  [worst f46]
+FAIL 36 f46-48      me         HEAD_CUT   head cut by the frame edge (head x 0.77-1.35, y -0.12-0.20)  [worst f46]
+FAIL 36 f48         see2       SEE        see2 not visible (off screen, behind the lens or behind a block) in 74 % of f46-80
+FAIL 36 f80         dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)
+FAIL 37 f0-75       me         FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f0]
+FAIL 37 f3-75       dad        FLOAT      feet 1.00 above the solid top under them (y 0.00, top -1.00)  [worst f3]
+(82 WARN lines hidden; -v shows them)
+(not WARNed: 217 samples of figures mostly off frame or far specks, 10 of far / occluded extras behind blocks)
 
+TOTAL: 75 FAIL, 82 WARN over 37 shots -> FAIL
+
+  36 f 40 mum: x -0.86--0.25 y 0.16-0.88
+  36 f 44 mum: x -0.82--0.22 y 0.15-0.87
+  36 f  0 golem: x 5.09-6.37 y -0.28-0.82
+  36 f  4 golem: x 4.17-5.16 y -0.13-0.70
+  36 f  8 golem: x 3.98-4.93 y -0.10-0.67
+  36 f 12 golem: x 3.97-4.92 y -0.10-0.67
+  36 f 16 golem: x 3.96-4.89 y -0.10-0.67
+  36 f 20 golem: x 3.94-4.85 y -0.10-0.67
+  36 f 24 golem: x 3.90-4.79 y -0.09-0.66
+  36 f 28 golem: x 3.85-4.71 y -0.09-0.66
+  36 f 32 golem: x 3.79-4.61 y -0.08-0.65
+  36 f 36 golem: x 3.72-4.48 y -0.07-0.64
+  36 f 40 golem: x 3.63-4.34 y -0.06-0.62
+  36 f 44 golem: x 3.55-4.21 y -0.05-0.61
+  36 f 48 golem: x -3.68--2.89 y -0.09-0.66
+  36 f 52 golem: x -3.44--2.74 y -0.06-0.63
+  36 f 56 golem: x -3.23--2.60 y -0.04-0.60
+  36 f 60 golem: x -3.04--2.47 y -0.02-0.58
+  36 f 64 golem: x -2.87--2.35 y -0.01-0.56
+  36 f 68 golem: x -2.71--2.23 y 0.01-0.54
+  36 f 72 golem: x -2.56--2.12 y 0.02-0.52
+  36 f 76 golem: x -2.43--2.02 y 0.03-0.50
+  36 f 80 golem: x -2.31--1.93 y 0.04-0.49
+  36 f 80 golem: x -2.31--1.93 y 0.04-0.49
+  37 f  0 dad: x 1.19-1.62 y 0.18-0.71
+  37 f  4 dad: x 0.73-0.99 y 0.19-0.57
+  37 f  0 me: x 0.60-0.98 y 0.17-0.73
+  37 f  8 mum: x -0.03-0.09 y 0.19-0.36
+  37 f 12 mum: x -0.05-0.07 y 0.19-0.36
+  37 f 16 mum: x -0.07-0.04 y 0.19-0.35
+  37 f 20 mum: x -0.09-0.03 y 0.19-0.35
+  37 f 24 mum: x -0.10-0.02 y 0.19-0.35
+  37 f 28 mum: x -0.10-0.01 y 0.19-0.35
+  37 f 32 mum: x -0.10-0.01 y 0.19-0.35
+  37 f 36 mum: x -0.08-0.02 y 0.19-0.34
+  37 f 40 mum: x -0.06-0.05 y 0.20-0.35
+  37 f 44 mum: x -0.03-0.08 y 0.20-0.35
+  37 f 48 mum: x -0.00-0.10 y 0.20-0.35
+  37 f 52 mum: x 0.02-0.12 y 0.20-0.35
+  37 f 56 mum: x 0.03-0.14 y 0.20-0.35
+framing check: 1470 out-of-zone samples

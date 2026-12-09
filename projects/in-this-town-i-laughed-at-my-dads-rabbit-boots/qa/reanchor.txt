@@ -7,18 +7,18 @@ wrote anchors.json (37 shots)
 [safecraft WARN] Shot 03: ['me'] disappeared in same spot/scene (hearth-cabin) — keep characters persistent!
 [safecraft WARN] Shot 03: 'dad' teleported 4.1m ON CAMERA without a cut/travel ([2.6, 0.0, 2.55] -> [5.0, 0.0, -0.8])!
 [safecraft WARN] Shot 06: ['dad'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
-[safecraft WARN] Shot 06: 'me' teleported 2.7m ON CAMERA without a cut/travel ([-2.2, 0.0, -0.5] -> [-2.2, 0.0, 2.2])!
 [safecraft WARN] Shot 06: 'guard2' teleported 3.0m ON CAMERA without a cut/travel ([-3.6, 0.0, 2.6] -> [-6.6, 0.0, 2.7])!
-[safecraft WARN] Shot 08: ['kidB', 'kidC', 'teacher'] disappeared in same spot/scene (school-drift) — keep characters persistent!
-[safecraft WARN] Shot 08: 'kidA' teleported 1.7m ON CAMERA without a cut/travel ([44.6, 0.0, 2.4] -> [44.0, 0.0, 4.0])!
+[safecraft WARN] Shot 06: 'me' teleported 2.7m ON CAMERA without a cut/travel ([-2.2, 0.0, -0.5] -> [-2.2, 0.0, 2.2])!
+[safecraft WARN] Shot 08: ['kid-b', 'kid-c', 'teacher'] disappeared in same spot/scene (school-drift) — keep characters persistent!
+[safecraft WARN] Shot 08: 'kid-a' teleported 1.7m ON CAMERA without a cut/travel ([44.6, 0.0, 2.4] -> [44.0, 0.0, 4.0])!
 [safecraft WARN] Shot 10: ['dad'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 12: ['guard1', 'guard2'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 12: 'dad' teleported 6.2m ON CAMERA without a cut/travel ([2.9, 0.0, 4.0] -> [0.6, 0.0, -1.8])!
 [safecraft WARN] Shot 12: 'me' teleported 6.1m ON CAMERA without a cut/travel ([1.6, 0.0, 4.8] -> [-0.6, 0.0, -0.9])!
 [safecraft WARN] Shot 16: ['dad', 'me'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
 [safecraft WARN] Shot 17: ['vill1'] disappeared in same spot/scene (snow-gate) — keep characters persistent!
-[safecraft WARN] Shot 17: 'hunt1' teleported 1.6m ON CAMERA without a cut/travel ([-0.6, 0.0, 7.8] -> [-0.7, 0.0, 6.2])!
 [safecraft WARN] Shot 17: 'hunt2' teleported 2.0m ON CAMERA without a cut/travel ([0.9, 0.0, 8.5] -> [1.1, 0.0, 6.5])!
+[safecraft WARN] Shot 17: 'hunt1' teleported 1.6m ON CAMERA without a cut/travel ([-0.6, 0.0, 7.8] -> [-0.7, 0.0, 6.2])!
 [safecraft WARN] Shot 23: ['me', 'mum'] disappeared in same spot/scene (snow-pass) — keep characters persistent!
 [safecraft WARN] Shot 23: 'dad' teleported 3.5m ON CAMERA without a cut/travel ([2.9, 0.0, 3.65] -> [2.4, 0.0, 0.2])!
 [safecraft WARN] Shot 24: ['golem', 'hunt1', 'hunt2'] disappeared in same spot/scene (snow-pass) — keep characters persistent!

@@ -1,0 +1,147 @@
+$ node /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/qa_stills.mjs in-this-town-i-laughed-at-my-dads-rabbit-boots --scale=0.375 --thumb-shots=17,20 --thumb-offsets=0.58,0.78
+
+QA InThisTownILaughedAtMyDadsRabbitBoots: 38 beat stills @ scale 0.375 + 4 captionless thumb candidates (total 3156 f)
+Downloading Chrome Headless Shell https://www.remotion.dev/chrome-headless-shell
+Customize this behavior by adding a onBrowserDownload function to openBrowser().
+Downloading from: https://remotion.media/chromium-headless-shell-linux-x64-158.0.8127.2.zip?clear
+Downloading Chrome Headless Shell - 9.6 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 19.1 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 28.6 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 38.2 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 47.7 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 57.3 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 66.8 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 76.4 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 85.9 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 95.5 Mb/102.5 Mb
+Downloading Chrome Headless Shell - 102.5 Mb/102.5 Mb
+  [01] f=10 mid (18.5s)
+  [02] f=118 mid (9.6s)
+  [03] f=198 mid (9.3s)
+  [04] f=282 mid (11.2s)
+  [05] f=381 mid (15.6s)
+  [06] f=475 mid (20.8s)
+  [07] f=557 fx+6 (15.8s)
+  [08] f=632 mid (16.6s)
+  [09] f=717 mid (18.9s)
+  [10] f=813 mid (19.3s)
+  [11] f=907 mid (15.7s)
+  [12] f=988 mid (16.8s)
+  [13] f=1062 mid (19.4s)
+  [14] f=1136 mid (11.3s)
+  [15] f=1213 mid (17.9s)
+  [16] f=1288 mid (16.3s)
+  [17] f=1371 mid (18.1s)
+  [18] f=1452 mid (12.8s)
+  [19] f=1547 fx+6 (12.0s)
+  [20] f=1653 fx+6 (14.5s)
+  [21] f=1721 mid (10.5s)
+  [22] f=1799 mid (12.4s)
+  [23] f=1889 fx+6 (11.9s)
+  [24] f=1949 mid (13.6s)
+  [browser 25] Uncaught TypeError: (s.shake || [0.3,12]) is not iterable
+    at http://localhost:3000/bundle.js:66534:84
+    at Array.map (<anonymous>)
+    at fxShakes (http://localhost:3000/bundle.js:66534:56)
+    at camAt (http://loc
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+SymbolicateableError [TypeError]: (s.shake || [0.3,12]) is not iterable
+    at http://localhost:3000/bundle.js:66534:84
+    at Array.map (<anonymous>)
+    at fxShakes (http://localhost:3000/bundle.js:66534:56)
+    at camAt (http://localhost:3000/bundle.js:66414:32)
+    at ShotView (http://localhost:3000/bundle.js:108881:87)
+    at renderWithHooks (http://localhost:3000/bundle.js:113962:21)
+    at updateFunctionComponent (http://localhost:3000/bundle.js:116116:15)
+    at beginWork (http://localhost:3000/bundle.js:117175:14)
+    at performUnitOfWork (http://localhost:3000/bundle.js:122024:14)
+    at workLoopSync (http://localhost:3000/bundle.js:121901:37) {
+  stackFrame: [
+    {
+      columnNumber: 83,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: '',
+      lineNumber: 66533
+    },
+    {
+      columnNumber: 55,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'fxShakes',
+      lineNumber: 66533
+    },
+    {
+      columnNumber: 31,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'camAt',
+      lineNumber: 66413
+    },
+    {
+      columnNumber: 86,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'ShotView',
+      lineNumber: 108880
+    },
+    {
+      columnNumber: 20,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'renderWithHooks',
+      lineNumber: 113961
+    },
+    {
+      columnNumber: 14,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'updateFunctionComponent',
+      lineNumber: 116115
+    },
+    {
+      columnNumber: 13,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'beginWork',
+      lineNumber: 117174
+    },
+    {
+      columnNumber: 13,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performUnitOfWork',
+      lineNumber: 122023
+    },
+    {
+      columnNumber: 36,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'workLoopSync',
+      lineNumber: 121900
+    },
+    {
+      columnNumber: 6,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'renderRootSync',
+      lineNumber: 121881
+    },
+    {
+      columnNumber: 39,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performWorkOnRoot',
+      lineNumber: 121432
+    },
+    {
+      columnNumber: 2,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performWorkOnRootViaSchedulerTask',
+      lineNumber: 122884
+    },
+    {
+      columnNumber: 43,
+      fileName: 'http://localhost:3000/bundle.js',
+      functionName: 'performWorkUntilDeadline',
+      lineNumber: 129115
+    }
+  ],
+  delayRenderCall: null,
+  frame: null,
+  chunk: null
+}
+
+Node.js v24.22.3
