@@ -1,0 +1,165 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-i-laughed-at-my-dads-rabbit-boots",
+  "mix": "projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/audio/mix.mp3",
+  "seconds": 105.2,
+  "built_from": {
+    "timing.json": "0d3a9f2f579874fdd788d5b17e6004fa4ec1af8d",
+    "sound.json": "74bc87379dcbdfd4a99944175165e73d5af41ae4",
+    "narration.mp3": "5f75428dbc1d15186818cd17f66b8a5c6a87f58d"
+  },
+  "mix_sha1": "70a3cb1fefa7363d9cca794307f3fa7f43eb82a6",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "04",
+      "mood": "curious",
+      "at": 8.0
+    },
+    {
+      "from": "08",
+      "mood": "curious",
+      "at": 19.8
+    },
+    {
+      "from": "14",
+      "mood": "curious",
+      "at": 36.57
+    },
+    {
+      "from": "16",
+      "mood": "tense",
+      "at": 41.63
+    },
+    {
+      "from": "19",
+      "mood": "tense",
+      "at": 49.8
+    },
+    {
+      "from": "21",
+      "mood": "tense",
+      "at": 56.17
+    },
+    {
+      "from": "23",
+      "mood": "hope",
+      "at": 61.37
+    },
+    {
+      "from": "25",
+      "mood": "tense",
+      "at": 66.17
+    },
+    {
+      "from": "27",
+      "mood": "none",
+      "at": 73.68
+    },
+    {
+      "from": "28",
+      "mood": "sad",
+      "at": 74.83,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "35",
+      "mood": "hope",
+      "at": 97.27,
+      "track": "assets/music/in_this_town_sad.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 11,
+  "measured": {
+    "musicUnderVoiceDb": 16.7,
+    "secondsWithoutMusic": 1.2,
+    "bedsUnderVoiceDb": 25.3,
+    "sfx": 152,
+    "sfxPerMinute": 86.7,
+    "sfxKinds": 21,
+    "longestGapSeconds": 5.3,
+    "longestGapAt": 92.2,
+    "sfxBuried": 110,
+    "voiceOverRestMedianDb": 15.8,
+    "voiceOverRestWorstDb": 9.7,
+    "voiceOverRestWorst": [
+      {
+        "db": 9.7,
+        "t": 101.8,
+        "cue": "36",
+        "sounding": [
+          "step_grass"
+        ]
+      },
+      {
+        "db": 10.3,
+        "t": 59.8,
+        "cue": "22",
+        "sounding": [
+          "creak",
+          "scrape",
+          "swish"
+        ]
+      },
+      {
+        "db": 10.4,
+        "t": 4.1,
+        "cue": "02",
+        "sounding": [
+          "clank",
+          "rustle",
+          "scrape"
+        ]
+      },
+      {
+        "db": 10.7,
+        "t": 12.0,
+        "cue": "05",
+        "sounding": [
+          "thud"
+        ]
+      },
+      {
+        "db": 10.9,
+        "t": 98.6,
+        "cue": "35",
+        "sounding": [
+          "rustle",
+          "swish"
+        ]
+      },
+      {
+        "db": 11.1,
+        "t": 53.3,
+        "cue": "20",
+        "sounding": [
+          "slide_down",
+          "whoosh_low"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.6
+  },
+  "failures": []
+}

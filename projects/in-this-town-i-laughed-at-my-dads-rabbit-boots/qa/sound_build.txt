@@ -1,0 +1,32 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/sound.py build in-this-town-i-laughed-at-my-dads-rabbit-boots
+
+
+in-this-town-i-laughed-at-my-dads-rabbit-boots: the mix, in numbers. Levels are as a phone plays them, against the voice.
+  music      16.7 dB under the voice while it speaks. No music for 1.2s of the film.
+  beds       25.3 dB under the voice
+  effects    152 (87 a minute, 21 kinds). Longest stretch with none: 5.3s, from 92.2s.
+             110 cannot be heard: they are under the music and the beds. Raise them ("trim": 3) or cut them:
+                  3.9s [02] rustle: 11.0 dB under
+                 16.5s [06] gust: 11.0 dB under
+                 89.3s [32] dig: 10.4 dB under
+                  4.0s [02] clank: 10.1 dB under
+                103.5s [37] rustle: 9.7 dB under
+                  4.5s [02] clank: 9.6 dB under
+                 53.3s [20] whoosh_low: 9.2 dB under
+                100.6s [36] rustle: 9.1 dB under
+                 32.1s [12] gust: 8.9 dB under
+                 36.8s [14] step_stone: 8.8 dB under
+  the words  the voice is 15.8 dB over everything else (median). The worst half seconds:
+                 9.7 dB at 101.8s [36]  step_grass
+                10.3 dB at  59.8s [22]  creak, scrape, swish
+                10.4 dB at   4.1s [02]  clank, rustle, scrape
+                10.7 dB at  12.0s [05]  thud
+                10.9 dB at  98.6s [35]  rustle, swish
+  the file   -14.7 LUFS, true peak -2.2 dB. Raised -1.2 dB; the limiter took off at most 0.6 dB, and over 1 dB for 0.0% of the film.
+
+  wrote projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/audio/mix.mp3  (2.5 MB)
+  wrote projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sound.lock.json
+  wrote out/sound/in-this-town-i-laughed-at-my-dads-rabbit-boots/effects.txt: every effect, and whether it can be heard
+  wrote out/sound/in-this-town-i-laughed-at-my-dads-rabbit-boots/timeline.png: the mix as a picture. Look at it
+
+OK by the numbers. Nobody has LISTENED to this: an agent cannot. Say so when you hand the film over.

@@ -1,0 +1,155 @@
+gain: dB against the voice.  over: dB over the music and beds playing under it; under 0 it cannot be heard.
+
+   time  cue          effect        gain    over
+   0.57  01           step_stone     -21    -5.0  BURIED
+   0.67  01           clank          -19    -3.4  BURIED
+   1.34  01           rustle         -20    +4.8
+   1.58  01           step_grass     -18    +6.7
+   3.07  02           step_stone     -23    -2.5  BURIED
+   3.75  02           scrape         -20    -1.0  BURIED
+   3.93  02           rustle         -22   -11.0  BURIED
+   4.03  02           clank          -21   -10.1  BURIED
+   4.49  02           clank          -22    -9.6  BURIED
+   5.90  03           creak          -22    -3.5  BURIED
+   6.16  03           clank          -22    -1.3  BURIED
+   6.53  03           rustle         -19    -3.7  BURIED
+   6.83  03           step_grass     -19    +1.6  faint
+   8.57  04           step_stone     -21    -2.4  BURIED
+   9.20  04           gust           -25    -3.9  BURIED
+  10.02  04           step_stone     -23    -1.1  BURIED
+  10.99  05           clank          -18    -5.7  BURIED
+  11.48  05           whoosh_low     -16    +3.0
+  11.94  05           thud           -16    -1.4  BURIED
+  12.93  05           rustle         -20    -1.8  BURIED
+  13.46  05           step_grass     -18    +1.8  faint
+  14.73  06           scrape         -20    -2.8  BURIED
+  15.04  06           clank          -16    +7.7
+  15.80  06           whoosh_low     -16    +4.5
+  15.94  06           thud           -18    -4.3  BURIED
+  16.51  06           gust           -30   -11.0  BURIED
+  17.38  07           step_grass     -21    -3.4  BURIED
+  17.66  07           step_grass     -21    -1.3  BURIED
+  17.94  07           step_grass     -21    -7.3  BURIED
+  18.20  07           school_bell    -22    -6.4  BURIED
+  18.95  07           rustle         -25    -5.4  BURIED
+  20.24  08           step_stone     -21    -4.5  BURIED
+  20.66  08           step_stone     -21    -3.0  BURIED
+  21.08  08           step_stone     -21    -2.7  BURIED
+  21.22  08           clank          -20    +1.3  faint
+  21.60  08           clank          -19    +3.6
+  21.65  08           scrape         -23    -3.0  BURIED
+  23.16  09           rustle         -22    -5.4  BURIED
+  23.33  09           swish          -21    -4.4  BURIED
+  23.60  09           rustle         -19    +0.9  faint
+  24.62  09           place          -21    +2.2  faint
+  26.05  10           step_stone     -20    -2.5  BURIED
+  27.10  10           clank          -17    +1.7  faint
+  28.06  10           stomp          -16    -0.1  BURIED
+  29.75  11           swish          -20    -3.1  BURIED
+  30.52  11           rustle         -20    +0.6  faint
+  30.76  11           swish          -20    +0.8  faint
+  31.89  12           step_stick     -16    +1.5  faint
+  32.01  12           dig            -20    -4.3  BURIED
+  32.11  12           gust           -27    -8.9  BURIED
+  33.44  12           step_grass     -19    +1.1  faint
+  34.68  13           rustle         -20    -6.1  BURIED
+  34.99  13           scrape         -20    -1.1  BURIED
+  35.73  13           swish          -22    -4.9  BURIED
+  36.78  14           step_stone     -23    -8.8  BURIED
+  37.03  14           step_stone     -23    -3.3  BURIED
+  37.46  14           whoosh_low     -20    -1.5  BURIED
+  37.58  14           thud           -18    -5.3  BURIED
+  37.97  14           stomp          -14    -1.3  BURIED
+  38.37  14           scrape         -21    -2.1  BURIED
+  39.94  15           rustle         -25    -8.1  BURIED
+  40.57  15           whoosh_low     -25    -7.2  BURIED
+  41.98  16           coin           -23    -5.3  BURIED
+  42.85  16           clank          -16    +0.2  faint
+  43.07  16           step_stone     -19    +1.4  faint
+  43.37  16           step_stone     -19    -3.2  BURIED
+  43.54  16           stomp          -15    -4.6  BURIED
+  44.57  17           swish          -21    -0.3  BURIED
+  45.22  17           rustle         -20    -1.2  BURIED
+  45.82  17           clank          -22    -0.8  BURIED
+  46.22  17           whoosh_low     -23    -4.4  BURIED
+  47.30  18           coin           -19    +0.8  faint
+  47.44  18           coins          -21    -7.1  BURIED
+  47.53  18           creak          -19    +3.8
+  48.34  18           gust           -23    -5.9  BURIED
+  49.85  19           step_stone     -19    -6.4  BURIED
+  50.44  19           step_grass     -20    +1.4  faint
+  51.24  19           whoosh_low     -14    +6.2
+  51.36  19           thud           -14    -4.6  BURIED
+  51.74  19           clank          -20    -3.2  BURIED
+  52.84  20           slide_down     -22    -1.6  BURIED
+  53.31  20           whoosh_low     -20    -9.2  BURIED
+  54.89  20           clank          -21    -8.7  BURIED
+  55.40  20           thud           -20    -3.6  BURIED
+  56.58  21           crackle        -23    -6.2  BURIED
+  57.03  21           clank          -22    -3.2  BURIED
+  57.52  21           scrape         -22    -4.1  BURIED
+  57.86  21           creak          -18    +0.2  faint
+  58.92  22           scrape         -17    -2.5  BURIED
+  59.21  22           rustle         -20    -7.0  BURIED
+  59.54  22           creak          -20    -5.8  BURIED
+  60.06  22           swish          -18    -0.7  BURIED
+  60.45  22           swish          -18    +0.2  faint
+  61.70  23           step_grass     -19    -0.8  BURIED
+  62.02  23           step_grass     -19    -3.7  BURIED
+  62.02  23           step_grass     -18    -3.2  BURIED
+  62.34  23           step_grass     -19    +0.4  faint
+  62.73  23           whoosh_low     -21    -0.8  BURIED
+  63.95  24           zip            -17    +1.5  faint
+  64.22  24           thud           -17    +0.8  faint
+  64.46  24           zip            -19    -0.3  BURIED
+  64.73  24           thud           -18    -7.4  BURIED
+  65.01  24           step_grass     -18    +3.7
+  66.67  25           scrape         -17    -2.5  BURIED
+  67.31  25           whoosh_low     -17    -4.3  BURIED
+  67.99  25           creak          -16    -1.7  BURIED
+  68.11  25           whoosh_low     -14    +6.4
+  68.34  25           thud           -14    -0.1  BURIED
+  69.55  26           stomp          -11    -0.9  BURIED
+  69.55  26           clank          -19    -3.5  BURIED
+  70.08  26           creak          -19    +1.8  faint
+  70.66  26           scrape         -19    -6.6  BURIED
+  71.22  26           stomp          -11    +2.3  faint
+  72.31  27           clank          -15    +7.9
+  72.39  27           whoosh         -19    +0.1  faint
+  72.99  27           clank          -18    +0.5  faint
+  73.29  27           rustle         -17    +4.0
+  73.78  27           swish          -19    +3.7
+  74.13  27           place          -21    +1.3  faint
+  75.20  28           step_grass     -17    +1.4  faint
+  76.60  28           step_grass     -19    +1.0  faint
+  76.87  28           step_grass     -19    +0.3  faint
+  77.14  28           step_grass     -19    -0.3  BURIED
+  77.16  28           scrape         -20    -0.8  BURIED
+  78.86  29           scrape         -17    -0.0  faint
+  79.25  29           step_stone     -19    -2.1  BURIED
+  79.90  29           clank          -20    -3.7  BURIED
+  80.61  29           step_stone     -19    +0.5  faint
+  82.59  30           whoosh_low     -19    -0.6  BURIED
+  83.02  30           slide_down     -22    -2.6  BURIED
+  83.34  30           thud           -19    -1.9  BURIED
+  84.57  31           rustle         -21    -3.1  BURIED
+  86.04  31           swish          -21    -4.6  BURIED
+  86.55  31           swish          -21    -4.0  BURIED
+  87.63  32           scrape         -20    -4.5  BURIED
+  88.08  32           rustle         -22    -6.7  BURIED
+  89.11  32           step_stick     -17    -1.9  BURIED
+  89.34  32           dig            -21   -10.4  BURIED
+  89.84  32           step_grass     -21    -5.5  BURIED
+  91.47  33           rustle         -23    -8.7  BURIED
+  91.81  33           clank          -20    -6.8  BURIED
+  92.24  33           clank          -21    -7.9  BURIED
+  97.52  35           step_stone     -23    -7.8  BURIED
+  98.13  35           swish          -21    -7.3  BURIED
+  98.37  35           rustle         -22    -7.0  BURIED
+  99.03  35           swish          -21    -8.2  BURIED
+ 100.26  36           scrape         -20    -3.2  BURIED
+ 100.57  36           rustle         -22    -9.1  BURIED
+ 100.94  36           swish          -22    -7.1  BURIED
+ 101.52  36           step_grass     -21    -7.3  BURIED
+ 101.87  36           step_grass     -21    -6.9  BURIED
+ 103.51  37           rustle         -25    -9.7  BURIED

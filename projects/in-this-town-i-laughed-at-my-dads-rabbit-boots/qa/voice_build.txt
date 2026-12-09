@@ -1,0 +1,57 @@
+  01-hook          66 word spans (23.38s speech)
+  02-school-and-plants 96 word spans (33.17s speech)
+  03-hunters       64 word spans (22.85s speech)
+  04-rescue        68 word spans (21.60s speech)
+  05-save          77 word spans (30.16s speech)
+  06-morning       30 word spans (10.23s speech)
+edge_align: 6/6 clips with exact WordBoundary sidecars
+  voice as recorded: 170 words/min over 141.4s  ->  tempo x1.381
+  01-hook         16.93s   66 words  aligned
+  02-school-and-plants  24.02s   96 words  aligned
+  03-hunters      16.55s   64 words  aligned
+  04-rescue       15.64s   68 words  aligned
+  05-save         21.85s   77 words  aligned
+  06-morning       7.42s   30 words  aligned
+
+  37 shots, 401 words, 105.2s, 230 words/min (word times: aligned)
+  shot length: shortest 2.23s, median 2.73s, longest 3.73s
+  pauses: max internal 0.64s (trimmed 0 TTS dead gaps > 0.43s)
+  ! long internal pause 0.62s at 2.72s (boots. -> My)
+  ! long internal pause 0.63s at 5.43s (helmet. -> Every)
+  ! long internal pause 0.64s at 8.06s (instead. -> Out)
+  ! long internal pause 0.64s at 10.99s (ground. -> Heavy)
+  ! long internal pause 0.63s at 12.93s (it. -> Soft)
+  ! long internal pause 0.64s at 14.73s (top. -> Drop)
+  ! long internal pause 0.64s at 19.87s (morning. -> I)
+  ! long internal pause 0.62s at 22.58s (boots. -> That)
+  ! long internal pause 0.64s at 25.50s (hook. -> I)
+  ! long internal pause 0.62s at 27.10s (them. -> Iron)
+  ! long internal pause 0.63s at 28.99s (guard. -> At)
+  ! long internal pause 0.64s at 31.77s (twice. -> He)
+  ! long internal pause 0.63s at 34.38s (stepped. -> A)
+  ! long internal pause 0.62s at 36.62s (belt. -> When)
+  ! long internal pause 0.63s at 39.41s (stones. -> I)
+  ! long internal pause 0.63s at 44.45s (road. -> They)
+  ! long internal pause 0.63s at 47.18s (face. -> A)
+  ! long internal pause 0.64s at 49.85s (snow. -> Four)
+  ! long internal pause 0.62s at 52.68s (belts. -> Their)
+  ! long internal pause 0.63s at 54.26s (under. -> Only)
+  ! long internal pause 0.62s at 56.21s (up. -> Then)
+  ! long internal pause 0.63s at 61.43s (twice. -> Then)
+  ! long internal pause 0.63s at 63.95s (iron. -> Arrows)
+  ! long internal pause 0.63s at 66.24s (boots. -> One)
+  ! long internal pause 0.63s at 69.19s (in. -> Our)
+  ! long internal pause 0.64s at 72.18s (stone. -> I)
+  ! long internal pause 0.62s at 76.46s (top. -> I)
+  ! long internal pause 0.63s at 78.45s (Dad. -> Together)
+  ! long internal pause 0.63s at 81.65s (stones. -> My)
+  ! long internal pause 0.63s at 84.43s (sight. -> The)
+  ! long internal pause 0.63s at 85.88s (leather. -> Two)
+  ! long internal pause 0.62s at 87.50s (lace. -> The)
+  ! long internal pause 0.62s at 88.99s (belt. -> The)
+  ! long internal pause 0.62s at 90.74s (step. -> The)
+  ! long internal pause 0.64s at 93.64s (helmet. -> Dad)
+  ! long internal pause 0.63s at 95.52s (fight. -> He)
+  ! long internal pause 0.63s at 100.01s (twice. -> Then)
+  ! long internal pause 0.63s at 102.73s (together. -> Subscribe)
+  wrote projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/audio/timing.json and public/projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/audio/narration.mp3

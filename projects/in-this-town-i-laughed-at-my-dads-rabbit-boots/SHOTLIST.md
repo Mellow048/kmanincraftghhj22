@@ -5,40 +5,40 @@ Top-level cuts: `07` (school drift), `18` (across the snow to the fort), `35` (n
 
 | # | Narration | Frames | Word cues | Camera | Trans | Set |
 |---|-----------|--------|-----------|--------|-------|-----|
-| 01 | In this town, I laughed at my dad's soft rabbit boots. | 0-77 (78 f) | @In(0) @town(12) @laughed(27) @my(39) | three_quarter(hold) | HC | `snow-gate` |
-| 02 | My dad captained our gate and cleaned a dented iron helmet. | 78-163 (86 f) | @My(2) @captained(14) @gate(30) @cleaned(42) | prop_closeup(cut) | cut | `hearth-cabin` |
-| 03 | Every night he hung it up and wore patched leather instead. | 164-252 (89 f) | @Every(1) @he(22) @it(34) @and(46) | three_quarter(cut) → prop_closeup(pan) | cut | `hearth-cabin` |
-| 04 | Out past our stones, deep snow looks just like hard ground. | 253-328 (76 f) | @Out(2) @our(14) @deep(29) @looks(41) | high_angle(cut) | cut | `snow-pass` |
-| 05 | Heavy boots drop straight through it. Soft leather stays on top. | 329-416 (88 f) | @Heavy(2) @drop(18) @through(30) @Soft(49) | ground_level(cut) | cut | `snow-gate` |
-| 06 | Drop an anvil out there and it disappears without a sound. | 417-506 (90 f) | @Drop(2) @anvil(14) @there(30) @it(42) | prop_closeup(cut) | cut | `snow-gate` |
-| 07 | Kids ran across that snow to school every single morning. | 507-590 (84 f) | @Kids(2) @across(14) @snow(30) @school(42) | wide(hold) | CUT | `school-drift` |
-| 08 | I took the long stone path in Dad's heavy iron boots. | 591-671 (81 f) | @I(2) @the(14) @stone(25) @in(37) | lead_front(hold) | HC | `school-drift` |
-| 09 | That morning, Mum hung my patched leather pair on the gate hook. | 672-761 (90 f) | @That(2) @hung(27) @leather(45) @the(67) | prop_closeup(cut) | cut | `snow-gate` |
-| 10 | I walked right past them. Iron looked like a real guard. | 762-845 (84 f) | @I(2) @right(14) @them(26) @looked(49) | low_angle(hold) | HC | `snow-gate` |
-| 11 | At the gate, Dad pulled every guard's boot laces twice. | 846-923 (78 f) | @At(2) @gate(14) @pulled(29) @guard's(49) | high_angle(cut) | cut | `snow-gate` |
-| 12 | He poked fresh snow with a long stick before he stepped. | 924-1000 (77 f) | @He(2) @fresh(14) @with(26) @long(38) | three_quarter(cut) | cut | `snow-gate` |
-| 13 | A fat coil of rope never left his belt. | 1001-1065 (65 f) | @A(2) @coil(14) @rope(25) @left(42) | prop_closeup(cut) | cut | `snow-gate` |
-| 14 | When thieves ran onto the snow, he stopped at the stones. | 1066-1145 (80 f) | @When(2) @ran(13) @the(30) @he(45) | wide(cut) | cut | `snow-pass` |
-| 15 | I thought all that checking meant he was scared to fight. | 1146-1221 (76 f) | @I(1) @all(13) @checking(25) @he(41) | reaction_closeup(cut) | cut | `snow-gate` |
-| 16 | Then two treasure hunters in full iron marched up our road. | 1222-1307 (86 f) | @Then(2) @treasure(14) @in(35) @iron(47) | lead_front(cut) | cut | `snow-gate` |
-| 17 | They pointed at Dad's rabbit boots and laughed in his face. | 1308-1384 (77 f) | @They(2) @at(13) @rabbit(25) @and(42) | three_quarter(hold) | HC | `snow-gate` |
-| 18 | A gold chest waited in the old fort across the snow. | 1385-1460 (76 f) | @A(1) @chest(13) @in(25) @old(37) | spot_distant(hold) | CUT | `snow-pass` |
-| 19 | Four steps off the stones, both men dropped to their belts. | 1461-1536 (76 f) | @Four(2) @off(14) @stones(26) @men(41) | wide(cut) | cut | `snow-pass` |
-| 20 | Their swords went under. Only their iron helmets stayed up. | 1537-1627 (91 f) | @Their(1) @went(13) @Only(37) @iron(53) | ground_level(cut) | cut | `snow-pass` |
-| 21 | Then three skeletons stood up on the ridge with bows. | 1628-1702 (75 f) | @Then(2) @skeletons(13) @up(34) @the(46) | low_angle(cut) | cut | `snow-pass` |
-| 22 | Dad tied his rope to the gatepost and pulled the knot twice. | 1703-1789 (87 f) | @Dad(2) @rope(20) @gatepost(37) @the(64) | three_quarter(cut) | cut | `snow-pass` |
-| 23 | Then he walked on top of the snow that swallowed iron. | 1790-1870 (81 f) | @Then(2) @walked(14) @top(26) @the(37) | ground_level(cut) | cut | `snow-pass` |
-| 24 | Arrows hit the snow around his patched boots. | 1871-1933 (63 f) | @Arrows(2) @the(18) @around(30) @patched(46) | low_angle(cut) | cut | `snow-pass` |
-| 25 | One hunter grabbed the rope, sank deeper, and pulled Dad in. | 1934-2021 (88 f) | @One(2) @grabbed(18) @rope(30) @deeper(45) | dolly_zoom(cut) | cut | `snow-pass` |
-| 26 | Our iron golem was too heavy, so it held the rope on stone. | 2022-2121 (100 f) | @Our(1) @was(28) @so(53) @the(71) | low_angle(cut) | cut | `snow-pass` |
-| 27 | I kicked off my iron boots and grabbed Mum's pair off the hook. | 2122-2210 (89 f) | @I(2) @my(20) @and(42) @pair(60) | prop_closeup(cut) → three_quarter(cut) | cut | `snow-pass` |
-| 28 | My feet stayed on top. I ran a second rope out to Dad. | 2211-2305 (95 f) | @My(2) @on(19) @ran(44) @rope(66) | lead_front(cut) | cut | `snow-pass` |
-| 29 | Together we pulled Dad out, then both hunters, onto the stones. | 2306-2401 (96 f) | @Together(2) @pulled(23) @out(35) @both(50) | three_quarter(cut) → wide(cut) | cut | `snow-pass` |
-| 30 | My big iron boots stayed behind, sinking out of sight. | 2402-2484 (83 f) | @My(2) @iron(14) @stayed(30) @sinking(50) | prop_closeup(cut) | cut | `snow-pass` |
-| 31 | The patched leather. Two pulls on every lace. | 2485-2559 (75 f) | @The(2) @leather(14) @pulls(37) @every(49) | high_angle(cut) | cut | `snow-pass` |
-| 32 | The rope on his belt. The stick before every step. | 2560-2645 (86 f) | @The(2) @on(14) @belt(25) @stick(44) | three_quarter(cut) | cut | `snow-pass` |
-| 33 | The first man Dad pulled out gave him that dented iron helmet. | 2646-2733 (88 f) | @The(2) @Dad(20) @gave(38) @dented(56) | prop_closeup(cut) → three_quarter(cut) | cut | `hearth-cabin` |
-| 34 | Dad was never scared to fight. He was ready to go get people. | 2734-2833 (100 f) | @Dad(1) @scared(24) @He(48) @to(71) | two_shot(hold) | HC | `hearth-cabin` |
-| 35 | Next morning, Dad pulled my leather boot laces twice. | 2834-2905 (72 f) | @Next(1) @Dad(21) @my(33) @boot(49) | three_quarter(hold) | CUT | `snow-gate-dawn` |
-| 36 | Then he tied his rope on my belt, and we crossed together. | 2906-2995 (90 f) | @Then(2) @his(20) @my(37) @we(58) | follow_rear(hold) | HC | `snow-gate-dawn` |
-| 37 | Subscribe if someone checks your boots before you go. | 2996-3078 (83 f) | @Subscribe(2) @someone(18) @your(34) @before(46) | three_quarter(hold) | HC | `snow-gate-dawn` |
+| 01 | In this town, I laughed at my dad's soft rabbit boots. | 0-79 (80 f) | @In(0) @town(7) @laughed(20) @my(29) | three_quarter(hold) | HC | `snow-gate` |
+| 02 | My dad captained our gate and cleaned a dented iron helmet. | 80-160 (81 f) | @My(2) @captained(12) @gate(24) @cleaned(33) | prop_closeup(cut) | cut | `hearth-cabin` |
+| 03 | Every night he hung it up and wore patched leather instead. | 161-239 (79 f) | @Every(2) @he(13) @it(21) @and(28) | three_quarter(cut) → prop_closeup(pan) | cut | `hearth-cabin` |
+| 04 | Out past our stones, deep snow looks just like hard ground. | 240-327 (88 f) | @Out(2) @our(14) @deep(31) @looks(41) | high_angle(cut) | cut | `snow-pass` |
+| 05 | Heavy boots drop straight through it. Soft leather stays on top. | 328-439 (112 f) | @Heavy(2) @drop(16) @through(30) @Soft(60) | ground_level(cut) | cut | `snow-gate` |
+| 06 | Drop an anvil out there and it disappears without a sound. | 440-513 (74 f) | @Drop(2) @anvil(11) @there(23) @it(31) | prop_closeup(cut) | cut | `snow-gate` |
+| 07 | Kids ran across that snow to school every single morning. | 514-593 (80 f) | @Kids(1) @across(12) @snow(24) @school(32) | wide(hold) | CUT | `school-drift` |
+| 08 | I took the long stone path in Dad's heavy iron boots. | 594-674 (81 f) | @I(2) @the(10) @stone(19) @in(33) | lead_front(hold) | HC | `school-drift` |
+| 09 | That morning, Mum hung my patched leather pair on the gate hook. | 675-762 (88 f) | @That(2) @hung(25) @leather(43) @the(57) | prop_closeup(cut) | cut | `snow-gate` |
+| 10 | I walked right past them. Iron looked like a real guard. | 763-867 (105 f) | @I(2) @right(13) @them(26) @looked(59) | low_angle(hold) | HC | `snow-gate` |
+| 11 | At the gate, Dad pulled every guard's boot laces twice. | 868-950 (83 f) | @At(2) @gate(9) @pulled(24) @guard's(36) | high_angle(cut) | cut | `snow-gate` |
+| 12 | He poked fresh snow with a long stick before he stepped. | 951-1029 (79 f) | @He(2) @fresh(12) @with(24) @long(30) | three_quarter(cut) | cut | `snow-gate` |
+| 13 | A fat coil of rope never left his belt. | 1030-1096 (67 f) | @A(1) @coil(10) @rope(20) @left(33) | prop_closeup(cut) | cut | `snow-gate` |
+| 14 | When thieves ran onto the snow, he stopped at the stones. | 1097-1179 (83 f) | @When(2) @ran(15) @the(24) @he(39) | wide(cut) | cut | `snow-pass` |
+| 15 | I thought all that checking meant he was scared to fight. | 1180-1248 (69 f) | @I(2) @all(11) @checking(18) @he(31) | reaction_closeup(cut) | cut | `snow-gate` |
+| 16 | Then two treasure hunters in full iron marched up our road. | 1249-1331 (83 f) | @Then(2) @treasure(10) @in(28) @iron(36) | lead_front(cut) | cut | `snow-gate` |
+| 17 | They pointed at Dad's rabbit boots and laughed in his face. | 1332-1413 (82 f) | @They(1) @at(14) @rabbit(25) @and(40) | three_quarter(hold) | HC | `snow-gate` |
+| 18 | A gold chest waited in the old fort across the snow. | 1414-1493 (80 f) | @A(2) @chest(12) @in(26) @old(31) | spot_distant(hold) | CUT | `snow-pass` |
+| 19 | Four steps off the stones, both men dropped to their belts. | 1494-1578 (85 f) | @Four(1) @off(13) @stones(19) @men(39) | wide(cut) | cut | `snow-pass` |
+| 20 | Their swords went under. Only their iron helmets stayed up. | 1579-1684 (106 f) | @Their(1) @went(16) @Only(49) @iron(61) | ground_level(cut) | cut | `snow-pass` |
+| 21 | Then three skeletons stood up on the ridge with bows. | 1685-1760 (76 f) | @Then(1) @skeletons(12) @up(32) @the(38) | low_angle(cut) | cut | `snow-pass` |
+| 22 | Dad tied his rope to the gatepost and pulled the knot twice. | 1761-1840 (80 f) | @Dad(2) @rope(15) @gatepost(25) @the(46) | three_quarter(cut) | cut | `snow-pass` |
+| 23 | Then he walked on top of the snow that swallowed iron. | 1841-1916 (76 f) | @Then(2) @walked(10) @top(20) @the(28) | ground_level(cut) | cut | `snow-pass` |
+| 24 | Arrows hit the snow around his patched boots. | 1917-1984 (68 f) | @Arrows(1) @the(14) @around(23) @patched(33) | low_angle(cut) | cut | `snow-pass` |
+| 25 | One hunter grabbed the rope, sank deeper, and pulled Dad in. | 1985-2073 (89 f) | @One(2) @grabbed(15) @rope(24) @deeper(41) | dolly_zoom(cut) | cut | `snow-pass` |
+| 26 | Our iron golem was too heavy, so it held the rope on stone. | 2074-2163 (90 f) | @Our(2) @was(21) @so(40) @the(51) | low_angle(cut) | cut | `snow-pass` |
+| 27 | I kicked off my iron boots and grabbed Mum's pair off the hook. | 2164-2244 (81 f) | @I(1) @my(15) @and(33) @pair(49) | prop_closeup(cut) → three_quarter(cut) | cut | `snow-pass` |
+| 28 | My feet stayed on top. I ran a second rope out to Dad. | 2245-2351 (107 f) | @My(2) @on(18) @ran(53) @rope(70) | lead_front(cut) | cut | `snow-pass` |
+| 29 | Together we pulled Dad out, then both hunters, onto the stones. | 2352-2447 (96 f) | @Together(1) @pulled(14) @out(25) @both(40) | three_quarter(cut) → wide(cut) | cut | `snow-pass` |
+| 30 | My big iron boots stayed behind, sinking out of sight. | 2448-2530 (83 f) | @My(1) @iron(12) @stayed(24) @sinking(43) | prop_closeup(cut) | cut | `snow-pass` |
+| 31 | The patched leather. Two pulls on every lace. | 2531-2622 (92 f) | @The(2) @leather(16) @pulls(50) @every(61) | high_angle(cut) | cut | `snow-pass` |
+| 32 | The rope on his belt. The stick before every step. | 2623-2719 (97 f) | @The(2) @on(12) @belt(19) @stick(50) | three_quarter(cut) | cut | `snow-pass` |
+| 33 | The first man Dad pulled out gave him that dented iron helmet. | 2720-2806 (87 f) | @The(2) @Dad(18) @gave(34) @dented(47) | prop_closeup(cut) → three_quarter(cut) | cut | `hearth-cabin` |
+| 34 | Dad was never scared to fight. He was ready to go get people. | 2807-2917 (111 f) | @Dad(2) @scared(21) @He(59) @to(73) | two_shot(hold) | HC | `hearth-cabin` |
+| 35 | Next morning, Dad pulled my leather boot laces twice. | 2918-2998 (81 f) | @Next(2) @Dad(20) @my(30) @boot(41) | three_quarter(hold) | CUT | `snow-gate-dawn` |
+| 36 | Then he tied his rope on my belt, and we crossed together. | 2999-3079 (81 f) | @Then(1) @his(14) @my(26) @we(43) | follow_rear(hold) | HC | `snow-gate-dawn` |
+| 37 | Subscribe if someone checks your boots before you go. | 3080-3155 (76 f) | @Subscribe(2) @someone(18) @your(32) @before(43) | three_quarter(hold) | HC | `snow-gate-dawn` |

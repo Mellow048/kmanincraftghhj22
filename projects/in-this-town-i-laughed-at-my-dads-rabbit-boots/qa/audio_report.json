@@ -1,0 +1,73 @@
+{
+  "slug": "in-this-town-i-laughed-at-my-dads-rabbit-boots",
+  "duration": 105.2,
+  "totalFrames": 3156,
+  "words": 401,
+  "activeSpeechSeconds": 102.411,
+  "activeWpm": 234.9,
+  "clipActiveRmsSpreadDb": 0.29,
+  "clips": [
+    {
+      "clip": "01-hook",
+      "at": 0.0,
+      "wait": 0.0,
+      "seconds": 16.927,
+      "timing": "aligned",
+      "activeRmsDb": -14.44
+    },
+    {
+      "clip": "02-school-and-plants",
+      "at": 17.177,
+      "wait": 0.0,
+      "seconds": 24.023,
+      "timing": "aligned",
+      "activeRmsDb": -14.43
+    },
+    {
+      "clip": "03-hunters",
+      "at": 41.7,
+      "wait": 0.25,
+      "seconds": 16.553,
+      "timing": "aligned",
+      "activeRmsDb": -14.21
+    },
+    {
+      "clip": "04-rescue",
+      "at": 58.753,
+      "wait": 0.25,
+      "seconds": 15.645,
+      "timing": "aligned",
+      "activeRmsDb": -14.29
+    },
+    {
+      "clip": "05-save",
+      "at": 74.897,
+      "wait": 0.25,
+      "seconds": 21.845,
+      "timing": "aligned",
+      "activeRmsDb": -14.5
+    },
+    {
+      "clip": "06-morning",
+      "at": 97.343,
+      "wait": 0.35,
+      "seconds": 7.418,
+      "timing": "aligned",
+      "activeRmsDb": -14.38
+    }
+  ],
+  "sadWindowSeconds": 30.37,
+  "longGaps": [],
+  "mix": {
+    "lufs": -14.7,
+    "truePeakDb": -2.2,
+    "voiceOverRestMedianDb": 15.8,
+    "musicUnderVoiceDb": 16.7,
+    "secondsWithoutMusic": 1.2,
+    "limiterMaxDb": 0.6,
+    "failures": []
+  },
+  "fails": [],
+  "warns": [],
+  "note": "Numbers & stills checked by agent; an agent cannot literally listen to audio."
+}

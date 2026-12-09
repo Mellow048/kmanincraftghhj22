@@ -1,0 +1,4 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/qa_audio_guard.py in-this-town-i-laughed-at-my-dads-rabbit-boots
+
+qa_audio_guard in-this-town-i-laughed-at-my-dads-rabbit-boots: 105.20s (3156 f), 401 words, active 234.9 WPM, clip RMS spread 0.29 dB, sad window 30.37s
+  mix: -14.7 LUFS, TP -2.2 dB, voice/rest 15.8 dB
