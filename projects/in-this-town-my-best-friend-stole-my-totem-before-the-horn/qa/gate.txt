@@ -1,6 +1,6 @@
 [safecraft WARN] Shot 04: ['guard1', 'keeper'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
-[safecraft WARN] Shot 04: 'friend' teleported 3.7m ON CAMERA without a cut/travel ([-8.4, 0.0, 2.9] -> [-5.4, 0.0, 5.0])!
-[safecraft WARN] Shot 04: 'me' teleported 4.2m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.8, 0.0, 5.8])!
+[safecraft WARN] Shot 04: 'me' teleported 4.7m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.4, 0.0, 6.0])!
+[safecraft WARN] Shot 04: 'friend' teleported 3.9m ON CAMERA without a cut/travel ([-8.4, 0.0, 2.9] -> [-5.2, 0.0, 5.2])!
 [safecraft WARN] Shot 05: ['brother', 'friend', 'me'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 06: ['fam1'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 09: ['baker', 'brother', 'fam2', 'friend', 'me'] disappeared in same spot/scene (river-market) — keep characters persistent!
@@ -25,14 +25,14 @@ staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/
 validation: 0 errors, 0 warnings, 0 info
 staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/gate-watch.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/gate-watch (27 block types, 3606 visible blocks, 35 textures)
 validation: 0 errors, 0 warnings, 0 info
-staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/river-market.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/river-market (19 block types, 2804 visible blocks, 28 textures)
+staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/river-market.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/river-market (19 block types, 2803 visible blocks, 28 textures)
 validation: 0 errors, 0 warnings, 0 info
 staged projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/sets/tower-inside.voxel.json -> public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/tower-inside (16 block types, 1148 visible blocks, 23 textures)
 validation: 0 errors, 0 warnings, 0 info
-mc-stage a01 failed:
-not staged: projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/anim/cast/a01.voxel.json has errors
-validation: 1 errors, 1 warnings, 0 info
-  error   INSIDE_BLOCK: mob "golem1" at [-8.6,0,-0.5] is inside block "barrel" at [-9,0,-1] (height 2.7)
-  warning MOB_NOT_BUILT: mob "iron_golem" is in the manifest but the mob library cannot draw it yet (drawn as a marker box)
+mc-stage a21 failed:
+not staged: projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/anim/cast/a21.voxel.json has errors
+validation: 2 errors, 0 warnings, 0 info
+  error   FLOATING_MOB: mob "vex1" at [8.8,3.3,0.3] has no solid block under its feet (block [8,3,0] is air)
+  error   FLOATING_MOB: mob "vex2" at [9.4,3.9,-0.5] has no solid block under its feet (block [9,3,-1] is air)
 
 

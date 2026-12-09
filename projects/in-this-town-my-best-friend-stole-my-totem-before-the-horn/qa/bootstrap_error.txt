@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/stage_composition.py", line 129, in stage_project
+    _stage_project_inner(slug, base, no_gate, buf)
+  File "/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/stage_composition.py", line 93, in _stage_project_inner
+    _run_tee(cmd, buf)
+  File "/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/stage_composition.py", line 52, in _run_tee
+    raise subprocess.CalledProcessError(p.returncode, cmd)
+subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/build.py', 'in-this-town-my-best-friend-stole-my-totem-before-the-horn', '--base', 'short']' returned non-zero exit status 1.
