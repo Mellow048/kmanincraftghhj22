@@ -11477,7 +11477,8 @@
     "shots": [
      {
       "shot": "prop_closeup",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.4,
       "subject": {
        "at": [
         6.2,
@@ -12605,7 +12606,8 @@
     "shots": [
      {
       "shot": "prop_closeup",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.4,
       "subject": {
        "at": [
         0.85,

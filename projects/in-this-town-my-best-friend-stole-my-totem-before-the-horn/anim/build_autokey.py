@@ -1318,7 +1318,7 @@ def build() -> None:
         },
         cam_overrides={
             "shots": [
-                {"shot": "prop_closeup", "move": "cut", "subject": {"at": [6.2, 1.32, 1.72], "facing": 0, "h": 0.6, "min_d": 2.5}, "start": 0, "end": "@oil", "azimuth": 12, "azimuthTo": 4, "elevation": 16, "elevationTo": 14, "fov": 40, "fovTo": 36, "headroom": 0.22},
+                {"shot": "prop_closeup", "move": "push", "blend": 0.4, "subject": {"at": [6.2, 1.32, 1.72], "facing": 0, "h": 0.6, "min_d": 2.5}, "start": 0, "end": "@oil", "azimuth": 12, "azimuthTo": 4, "elevation": 16, "elevationTo": 14, "fov": 40, "fovTo": 36, "headroom": 0.22},
                 {"shot": "prop_closeup", "move": "push", "subject": {"at": [6.62, 1.45, 1.42], "facing": 0, "h": 0.7, "min_d": 2.6}, "start": "@oil", "end": "@climbing", "blend": 0.22, "azimuth": -10, "azimuthTo": -16, "elevation": 10, "elevationTo": 8, "fov": 40, "fovTo": 36, "headroom": 0.22},
                 {"shot": "low_angle", "move": "pull", "subject": {"at": [6.5, 4.1, -0.8], "facing": 0, "h": 2.0, "min_d": 4.0}, "start": "@climbing", "blend": 0.25, "azimuth": -14, "azimuthTo": -6, "elevation": -14, "elevationTo": -20, "fov": 46, "fovTo": 42, "headroom": 0.24},
             ]
@@ -1432,7 +1432,7 @@ def build() -> None:
         compose={"see": [{"at": [0.8, 1.12, 3.8], "f": [0, "@tying-2"]}, {"id": "friend", "f": ["@tying+2", "end"]}], "open": True},
         cam_overrides={
             "shots": [
-                {"shot": "prop_closeup", "move": "cut", "subject": {"at": [0.85, 1.12, 3.85], "facing": 0, "h": 0.8, "min_d": 2.8}, "start": 0, "end": "@tying", "azimuth": 14, "azimuthTo": -6, "elevation": 14, "elevationTo": 12, "fov": 42, "fovTo": 36, "headroom": 0.22},
+                {"shot": "prop_closeup", "move": "push", "blend": 0.4, "subject": {"at": [0.85, 1.12, 3.85], "facing": 0, "h": 0.8, "min_d": 2.8}, "start": 0, "end": "@tying", "azimuth": 14, "azimuthTo": -6, "elevation": 14, "elevationTo": 12, "fov": 42, "fovTo": 36, "headroom": 0.22},
                 {"shot": "two_shot", "move": "pull", "subject": "two:friend,brother", "start": "@tying", "blend": 0.28, "azimuth": -10, "azimuthTo": 8, "elevation": 6, "elevationTo": 4, "fov": 44, "fovTo": 38, "headroom": 0.24},
             ]
         },
