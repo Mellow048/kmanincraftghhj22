@@ -1,8 +1,8 @@
 # Autonomous QA — `in-this-town-i-laughed-at-my-dads-rabbit-boots`
 
-- Run: https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48281410673
+- Run: https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48283893388
 - Audio built this run: `False`
-- Elapsed: 4.6s
+- Elapsed: 3.9s
 - Result: **FAIL**
 
 ## Audio
@@ -11,6 +11,6 @@
 - Mix: `-14.7 LUFS`, true peak `-2.2 dB`, voice/rest `15.8 dB`, limiter max `0.6 dB`
 
 ## Failures
-- stage/build/mcq gate failed: Command '['node', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/src/director/mc.ts', 'mc-stage', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sets/snow-pass.voxel.json', '--out', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/snow-pass']' returned non-zero exit status 1.; see qa/gate.txt
+- stage/build/mcq gate failed: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/mcshort/build.py', 'in-this-town-i-laughed-at-my-dads-rabbit-boots', '--base', 'short']' returned non-zero exit status 1.; see qa/gate.txt
 
 _Agent note: framing, continuity gate, levels and LUFS/peak were verified programmatically and via contact sheets; an agent cannot literally listen to audio._
