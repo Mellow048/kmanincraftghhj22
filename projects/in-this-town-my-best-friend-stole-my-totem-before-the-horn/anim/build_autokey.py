@@ -627,7 +627,7 @@ def build() -> None:
     f_tuck = ck.w("11", "hid", 0.58)
     add(
         "11", set_name="river-market", subject="friend", shot="over_shoulder",
-        azimuth=-32, azimuth_to=-18, elevation=6, elevation_to=4, fov=44, fov_to=38,
+        azimuth=120, azimuth_to=132, elevation=6, elevation_to=4, fov=44, fov_to=38,
         figs={
             "me": {"at": me11, "facing": face_to(me11, [43.8, 0.6, 3.2]), "look": [43.8, 0.6, 3.2]},
             "friend": {"at": fr11, "facing": face_to(fr11, br11), "look": eye_of("brother", br11)},
