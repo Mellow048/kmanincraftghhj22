@@ -64,6 +64,24 @@ PHASERS = {"vex"}                 # flies through blocks (no CLIP, no BLOCKED)
 FLYERS = {"vex", "phantom", "bat", "ghast", "allay", "bee", "parrot", "blaze", "wither", "ender_dragon", "happy_ghast"}
 
 
+def _camera_cut_frames(shot):
+    """Distinct visible internal hard-cut frames, excluding the shot boundary and dissolve tail."""
+    duration = shot["endFrame"] - shot["startFrame"]
+    return sorted({key["f"] for key in shot["_dir"].get("cam", [])
+                   if key.get("cut") and 0 < key["f"] < duration})
+
+
+def _boundary_cut(shot):
+    # Only a shot-level cut changes the transition; a key marked cut at f0 cannot establish one.
+    return bool(shot["_dir"].get("cut"))
+
+
+def _camera_cut_count(shots):
+    """Count both explicit shot cuts and real intra-shot cut keys, once per timeline frame."""
+    return sum(len(_camera_cut_frames(shot)) + int(i > 0 and _boundary_cut(shot))
+               for i, shot in enumerate(shots))
+
+
 def flow_at(keys, f):
     """RaidFx.tsx flowAt (straight lines in place of its Catmull-Rom; fall = gravity from rest); swim / float / fall = airborne"""
     n, i = len(keys), 1
@@ -837,12 +855,11 @@ def run(base, only=None, step=3, verbose=False, out=print):
             out(line)
     # ---- continuous camera check (Zack D zero-teleport rule, 1 cut max unless configured)
     if not only and d_meta.get("continuous"):
-        cuts = 0
+        cuts = _camera_cut_count(shots)
         max_cuts = int(d_meta.get("maxCuts", 1))
         for prev_s, curr_s in zip(shots, shots[1:]):
             pd, cd = prev_s["_dir"], curr_s["_dir"]
-            if cd.get("cut"):
-                cuts += 1
+            if _boundary_cut(curr_s):
                 continue
             np_f = prev_s["endFrame"] - prev_s["startFrame"]
             pc = cam_at(pd, max(0, np_f - 1), hash_id(prev_s["shotId"])) if pd.get("cam") else None
@@ -877,7 +894,9 @@ def run(base, only=None, step=3, verbose=False, out=print):
                             out(f"FAIL {curr_s['shotId']} CAST_POP actor '{mid}' popped in ('enabled') {math.dist(c_st['at'], cc[1]):.1f}m from look without cut=true")
         if cuts > max_cuts:
             total_fail += 1
-            out(f"FAIL EXCESS_CUTS {cuts} hard cuts exceeds Zack D continuous maxCuts={max_cuts}")
+            internal = [f"{s['shotId']}@{f}" for s in shots for f in _camera_cut_frames(s)]
+            out(f"FAIL EXCESS_CUTS {cuts} hard cuts exceeds Zack D continuous maxCuts={max_cuts}"
+                + (f" (internal: {', '.join(internal)})" if internal else ""))
         # ---- SCENE_REUSE: ban returning to the exact same stationary camera spot after leaving for other beats
         seen_cams: list[tuple[int, str, str, tuple[float, ...], tuple[float, ...]]] = []
         for idx, curr_s in enumerate(shots):
