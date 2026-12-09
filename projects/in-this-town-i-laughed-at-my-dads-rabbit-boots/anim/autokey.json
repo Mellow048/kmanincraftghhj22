@@ -17382,18 +17382,18 @@
       "subject": {
        "at": [
         3.1,
-        0.35,
+        0.8,
         1.9
        ],
        "facing": 0,
-       "h": 0.8,
-       "min_d": 2.7
+       "h": 1.8,
+       "min_d": 4.2
       },
       "headroom": 0.19,
-      "azimuth": -20,
-      "azimuthTo": -8,
-      "elevation": 32,
-      "elevationTo": 26,
+      "azimuth": -120,
+      "azimuthTo": -108,
+      "elevation": 40,
+      "elevationTo": 36,
       "fov": 44,
       "fovTo": 39
      }

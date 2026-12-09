@@ -1472,8 +1472,8 @@ def build() -> None:
     dd31, me31 = [2.4, 0.0, 1.2], [3.3, 0.0, 2.0]
     f_lace31 = ck.w("31", "Two", 0.45)
     add(
-        "31", set_name="snow-pass", subject={"at": [3.1, 0.35, 1.9], "facing": 0, "h": 0.8, "min_d": 2.7},
-        shot="high_angle", azimuth=-20, azimuth_to=-8, elevation=32, elevation_to=26, fov=44, fov_to=39,
+        "31", set_name="snow-pass", subject={"at": [3.1, 0.8, 1.9], "facing": 0, "h": 1.8, "min_d": 4.2},
+        shot="high_angle", azimuth=-120, azimuth_to=-108, elevation=40, elevation_to=36, fov=44, fov_to=39,
         figs={
             "me": {"at": me31, "facing": -15, "look": [3.2, 0.2, 2.0]},
             "dad": {"at": dd31, "facing": face_to(dd31, me31), "look": [3.2, 0.3, 2.0]},
