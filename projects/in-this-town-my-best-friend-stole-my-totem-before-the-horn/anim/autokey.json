@@ -1521,29 +1521,25 @@
   "04": {
    "set": "gate-watch",
    "cam": {
-    "shots": [
-     {
-      "move": "cut",
-      "shot": "overhead",
-      "subject": {
-       "at": [
-        -6.0,
-        1.0,
-        5.7
-       ],
-       "facing": 0,
-       "h": 1.0,
-       "min_d": 3.4
-      },
-      "headroom": 0.28,
-      "azimuth": -8,
-      "azimuthTo": 4,
-      "elevation": 56,
-      "elevationTo": 48,
-      "fov": 52,
-      "fovTo": 48
-     }
-    ]
+    "shot": "overhead",
+    "subject": {
+     "at": [
+      -6.0,
+      1.0,
+      5.7
+     ],
+     "facing": 0,
+     "h": 1.0,
+     "min_d": 3.4
+    },
+    "headroom": 0.28,
+    "azimuth": -8,
+    "azimuthTo": 4,
+    "elevation": 56,
+    "elevationTo": 48,
+    "fov": 52,
+    "fovTo": 48,
+    "blend": 0.4
    },
    "figs": {
     "me": {

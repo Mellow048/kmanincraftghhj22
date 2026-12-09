@@ -398,7 +398,7 @@ def build() -> None:
     me04, fr04, br04 = [-6.4, 0.0, 6.0], [-5.2, 0.0, 5.2], [-5.8, 0.0, 6.5]
     add(
         "04", set_name="gate-watch", subject={"at": [-6.0, 1.0, 5.7], "facing": 0, "h": 1.0, "min_d": 3.4}, shot="overhead",
-        azimuth=-8, azimuth_to=4, elevation=56, elevation_to=48, fov=52, fov_to=48,
+        blend=0.4, azimuth=-8, azimuth_to=4, elevation=56, elevation_to=48, fov=52, fov_to=48,
         figs={
             "me": {"at": me04, "facing": face_to(me04, br04), "look": [-6.1, 0.9, 6.1]},
             "brother": {"at": br04, "facing": face_to(br04, [-6.2, 0.9, 5.9]), "look": eye_of("me", me04)},
@@ -416,7 +416,6 @@ def build() -> None:
         },
         compose={"see": [{"id": "brother"}, {"id": "me"}]},
     )
-    reset(sb, "04")
 
     # ---------------------------------------------------------------- 05 RULE 3a: bell rings -> gate stays open
     r05 = ck.w("05", "rang", 0.72)
