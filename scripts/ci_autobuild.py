@@ -83,6 +83,12 @@ def prepare(slug: str, cfg: dict) -> None:
     st = cfg["_state"]
     if not _needs_audio(proj, cfg):
         print(f"[ci_autobuild] {slug}: committed aligned audio + mix present; reusing (no TTS)")
+        # post() re-runs qa_audio_guard, which probes ffmpeg via imageio-ffmpeg; fresh runners only install
+        # imageio-ffmpeg on the TTS path, so ensure the wheel is present on reuse runs too.
+        frc = _run_logged([sys.executable, "-m", "pip", "install", "--no-cache-dir", "imageio-ffmpeg"],
+                          qa / "pip_reuse.txt", check=False)
+        if frc:
+            st["failures"].append(f"pip install imageio-ffmpeg (audio reuse) failed (exit {frc}); see qa/pip_reuse.txt")
         return
 
     wpm = str(cfg.get("wpm", 235))

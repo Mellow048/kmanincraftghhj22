@@ -60,7 +60,7 @@ PALETTE = {
     "av": "anvil[facing=south]",
     "bk": "bookshelf",
     "gl": "glass",
-    "ce": "chest[facing=south,type=single]",
+    "ce": "chest[facing=south]",
     "cp": "carved_pumpkin[facing=south]",
     "sn_st": "stone_brick_stairs[facing=south]",
     "st_n": "stone_brick_stairs[facing=north]",

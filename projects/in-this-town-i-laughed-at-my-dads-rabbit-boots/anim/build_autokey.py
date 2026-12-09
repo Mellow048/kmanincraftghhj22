@@ -623,9 +623,9 @@ def build() -> None:
         "07", cut=True, set_name="school-drift", subject={"at": [42.5, 0.8, 4.5], "facing": 0, "h": 2.2, "min_d": 7.5},
         shot="wide", azimuth=-14, azimuth_to=-4, elevation=12, elevation_to=9, fov=50, fov_to=45,
         figs={
-            "kidA": {"walk": {"via": [[39.0, 0.02, 5.6], [42.5, 0.02, 4.6], [44.6, 0.02, 2.4]], "start": 0, "speed": 0.13}},
-            "kidB": {"walk": {"via": [[38.2, 0.02, 6.2], [41.6, 0.02, 5.4], [44.3, 0.02, 2.6]], "start": 4, "speed": 0.12}},
-            "kidC": {"walk": {"via": [[40.0, 0.02, 6.6], [43.2, 0.02, 5.2], [45.2, 0.02, 2.5]], "start": 8, "speed": 0.12}},
+            "kidA": {"walk": {"via": [[39.0, 0.0, 5.6], [42.5, 0.0, 4.6], [44.6, 0.0, 2.4]], "start": 0, "speed": 0.13}},
+            "kidB": {"walk": {"via": [[38.2, 0.0, 6.2], [41.6, 0.0, 5.4], [44.3, 0.0, 2.6]], "start": 4, "speed": 0.12}},
+            "kidC": {"walk": {"via": [[40.0, 0.0, 6.6], [43.2, 0.0, 5.2], [45.2, 0.0, 2.5]], "start": 8, "speed": 0.12}},
             "teacher": {"at": [45.2, 0.0, 2.2], "facing": 20, "look": [42.5, 1.0, 4.5]},
         },
         acts={
@@ -651,7 +651,7 @@ def build() -> None:
         azimuth=24, azimuth_to=14, elevation=6, elevation_to=4, fov=44, fov_to=40,
         figs={
             "me": {"walk": {"via": [me08a, me08b, [35.5, 0.0, 6.8]], "start": 0, "speed": 0.075}, "look": [43.0, 1.0, 4.0]},
-            "kidA": {"walk": {"via": [[44.0, 0.02, 4.0], [44.6, 0.02, 2.4]], "start": 0, "speed": 0.08}},
+            "kidA": {"walk": {"via": [[44.0, 0.0, 4.0], [44.6, 0.0, 2.4]], "start": 0, "speed": 0.08}},
         },
         props=[{"id": "gbread", "item": "apple", "heldBy": "kidA"}],
         acts={
@@ -840,7 +840,7 @@ def build() -> None:
         "14", set_name="snow-pass", subject={"at": [3.8, 0.8, -2.5], "facing": 180, "h": 2.0, "min_d": 6.0},
         shot="wide", azimuth=16, azimuth_to=6, elevation=8, elevation_to=6, fov=48, fov_to=44,
         figs={
-            "thief": {"walk": {"via": [[2.0, 0.02, -0.6], [2.8, -0.85, -3.0], [3.6, -0.9, -5.2]], "start": 2, "speed": 0.11}},
+            "thief": {"walk": {"via": [[2.0, 0.0, -0.6], [2.8, -0.85, -3.0], [3.6, -0.9, -5.2]], "start": 2, "speed": 0.11}},
             "dad": {"walk": {"via": [[2.1, 0.0, 1.6], [2.2, 0.0, 0.6]], "start": 0, "speed": 0.10}, "facing": 180, "look": [2.8, 0.8, -3.0]},
             "me": {"at": me14, "facing": 170, "look": [2.8, 0.8, -3.0]},
         },
@@ -896,7 +896,7 @@ def build() -> None:
         figs={
             "hunt1": {"walk": {"via": [[-0.6, 0.0, 11.5], [-0.6, 0.0, 7.8]], "start": 0, "speed": 0.11}, "look": "cam"},
             "hunt2": {"walk": {"via": [[0.9, 0.0, 12.2], [0.9, 0.0, 8.5]], "start": 0, "speed": 0.11}, "look": "cam"},
-            "vill1": {"at": [-3.1, 0.0, 9.3], "facing": 80, "look": "hunt1"},
+            "vill1": {"at": [-2.9, 0.0, 9.3], "facing": 80, "look": "hunt1"},
         },
         props=[{"id": "hs1", "item": "iron_sword", "heldBy": "hunt1"}, {"id": "hs2", "item": "iron_sword", "heldBy": "hunt2"}],
         acts={
@@ -1030,12 +1030,12 @@ def build() -> None:
         "20", set_name="snow-pass", subject={"at": [6.2, 0.25, -8.0], "facing": 0, "h": 0.9, "min_d": 3.4},
         shot="ground_level", azimuth=-14, azimuth_to=-4, elevation=8, elevation_to=5, fov=46, fov_to=40,
         figs={
-            "hunt1": {"keys": [
+            "hunt1": {"at": [6.0, -1.0, -8.0], "keys": [
                 {"f": 0, "at": [6.0, -1.05, -8.0], "facing": 5},
                 {"f": "@under", "at": [6.0, -1.10, -8.0], "facing": 5},
                 {"f": min(n20 - 10, ck.w("20", "helmets", 0.72)), "at": [6.0, -1.42, -8.0], "facing": 5, "ease": "cubicIn"},
             ]},
-            "hunt2": {"at": [8.6, -1.38, -9.6], "facing": -10, "look": "hunt1"},
+            "hunt2": {"at": [9.0, -1.0, -10.0], "facing": -10, "look": "hunt1"},
         },
         props=[{"id": "hs1", "item": "iron_sword", "heldBy": "hunt1"}],
         acts={
@@ -1049,7 +1049,7 @@ def build() -> None:
             "items": [
                 {"item": "iron_sword", "f": "@swords", "from": [6.3, 0.8, -7.8], "land": [6.8, -1.4, -7.3], "spin": 1.5, "size": 1.0, "until": "@under+10"},
             ],
-            "blockProps": [*drift_collar(6.0, -8.0), *drift_collar(8.6, -9.6)],
+            "blockProps": [*drift_collar(6.0, -8.0), *drift_collar(9.0, -10.0)],
             "bursts": [puff(ck.w("20", "helmets", 0.72), [6.0, 0.08, -8.0], 10, 0.8)],
             "snowfall": LIGHT_SNOW,
             "tags": ["exit:hunt2@0-end"],
@@ -1131,15 +1131,15 @@ def build() -> None:
 
     # ================================================================ 23 REVERSAL WALK: Dad on top of snow that ate iron
     n23 = ck.n("23")
-    p0, p1 = [2.4, 0.02, 0.2], [6.6, 0.02, -6.2]
+    p0, p1 = [2.4, 0.0, 0.2], [6.6, 0.0, -6.2]
     f_end_walk = min(n23 - 4, int(round(math.dist(p0, p1) / 0.105)) + 2)
     add(
         "23", set_name="snow-pass", subject="dad", shot="ground_level",
         azimuth=30, azimuth_to=18, elevation=7, elevation_to=4, fov=46, fov_to=41,
         figs={
-            "dad": {"walk": {"via": [p0, [4.5, 0.02, -3.0], p1], "start": 2, "speed": 0.105}, "look": [6.0, 0.4, -8.0]},
-            "hunt1": {"at": [6.0, -1.35, -8.0], "facing": 5, "look": "dad"},
-            "hunt2": {"at": [9.0, -1.35, -10.0], "facing": -15, "look": "dad"},
+            "dad": {"walk": {"via": [p0, [4.5, 0.0, -3.0], p1], "start": 2, "speed": 0.105}, "look": [6.0, 0.4, -8.0]},
+            "hunt1": {"at": [6.0, -1.0, -8.0], "facing": 5, "look": "dad"},
+            "hunt2": {"at": [9.0, -1.0, -10.0], "facing": -15, "look": "dad"},
             "golem": {"at": [0.0, 0.0, 2.0], "facing": 165},
         },
         acts={
@@ -1171,7 +1171,7 @@ def build() -> None:
 
     # ================================================================ 24 ARROWS hit snow around patched boots
     n24 = ck.n("24")
-    dd24 = [6.6, 0.02, -6.2]
+    dd24 = [6.6, 0.0, -6.2]
     f_ar = ck.w("24", "Arrows", 0.15)
     add(
         "24", set_name="snow-pass", subject={"at": [6.6, 0.7, -6.2], "facing": 0, "h": 1.4, "min_d": 3.6},
@@ -1215,13 +1215,13 @@ def build() -> None:
         "25", set_name="snow-pass", subject={"at": [7.2, 0.55, -7.6], "facing": 0, "h": 1.6, "min_d": 4.0},
         shot="dolly_zoom", azimuth=18, azimuth_to=8, fov=48, fov_to=42,
         figs={
-            "hunt1": {"at": [6.0, -1.30, -8.0], "facing": face_to([6.0, 0, -8.0], [7.2, 0.4, -7.2]), "look": [6.8, 0.8, -7.0]},
-            "dad": {"keys": [
-                {"f": 0, "at": [6.6, 0.02, -6.2], "facing": 175},
-                {"f": f_grab + 6, "at": [6.9, 0.02, -6.6], "facing": 175},
+            "hunt1": {"at": [6.0, -1.0, -8.0], "facing": face_to([6.0, 0, -8.0], [7.2, 0.4, -7.2]), "look": [6.8, 0.8, -7.0]},
+            "dad": {"at": [6.6, 0.0, -6.2], "keys": [
+                {"f": 0, "at": [6.6, 0.0, -6.2], "facing": 175},
+                {"f": f_grab + 6, "at": [6.9, 0.0, -6.6], "facing": 175},
                 {"f": min(n25 - 6, f_yank + 6), "at": [8.0, -0.85, -7.0], "facing": 150, "ease": "cubicIn"},
             ]},
-            "hunt2": {"at": [9.0, -1.35, -10.0], "facing": -10, "look": "dad"},
+            "hunt2": {"at": [9.0, -1.0, -10.0], "facing": -10, "look": "dad"},
         },
         acts={
             "hunt1": [{"kind": "reach", "f": f_grab, "len": max(18, n25 - f_grab - 2), "target": [6.8, 0.75, -7.2]}, expr("shock", "@deeper")],
@@ -1342,15 +1342,15 @@ def build() -> None:
 
     # ================================================================ 28 HERO RUN: my feet stay on top; second rope out (SAD IN)
     n28 = ck.n("28")
-    q0, q1 = [3.2, 0.02, 0.4], [6.9, 0.02, -6.0]
+    q0, q1 = [3.2, 0.0, 0.4], [6.9, 0.0, -6.0]
     f_run = ck.w("28", "ran", 0.45)
     f_arrive = min(n28 - 4, f_run + int(round(math.dist(q0, q1) / 0.115)))
     add(
         "28", set_name="snow-pass", subject="me", shot="lead_front",
         azimuth=28, azimuth_to=16, elevation=8, elevation_to=5, fov=46, fov_to=41,
         figs={
-            "me": {"walk": {"via": [q0, [5.0, 0.02, -2.8], q1], "start": f_run, "speed": 0.115}, "look": [7.8, 0.6, -6.9]},
-            "dad": {"at": [8.0, -0.85, -7.0], "facing": 140, "look": "me"},
+            "me": {"walk": {"via": [q0, [5.0, 0.0, -2.8], q1], "start": f_run, "speed": 0.115}, "look": [7.8, 0.6, -6.9]},
+            "dad": {"at": [8.0, -1.0, -7.0], "facing": 140, "look": "me"},
         },
         acts={
             "me": [{"kind": "footTest", "f": 2, "len": max(12, f_run - 2)}, expr("shock", "@top"), expr("angry", f_run)],
@@ -1391,13 +1391,13 @@ def build() -> None:
              "start": f_haul, "azimuth": -18, "azimuthTo": -6, "elevation": 10, "elevationTo": 7, "fov": 48, "fovTo": 43, "headroom": 0.24},
         ]},
         figs={
-            "dad": {"keys": [
+            "dad": {"at": [8.0, -1.0, -7.0], "keys": [
                 {"f": 0, "at": [8.0, -0.85, -7.0], "facing": 150},
                 {"f": f_haul - 1, "at": [5.4, 0.06, -3.8], "facing": 150},
                 {"f": f_haul, "at": [2.4, 0.0, 1.0], "facing": 20},
             ]},
-            "me": {"keys": [
-                {"f": 0, "at": [6.9, 0.02, -6.0], "facing": 150},
+            "me": {"at": [6.9, 0.0, -6.0], "keys": [
+                {"f": 0, "at": [6.9, 0.0, -6.0], "facing": 150},
                 {"f": f_haul - 1, "at": [4.8, 0.06, -3.2], "facing": 150},
                 {"f": f_haul, "at": [1.2, 0.0, 1.8], "facing": 40},
             ]},
@@ -1668,8 +1668,8 @@ def build() -> None:
 
     # ================================================================ 36 IMAGE PAYOFF: rope on my belt, we cross together
     n36 = ck.n("36")
-    d0, d1 = [-0.3, 0.02, 0.6], [-0.5, 0.02, -4.6]
-    m0, m1 = [0.5, 0.02, 1.0], [0.6, 0.02, -4.2]
+    d0, d1 = [-0.3, 0.0, 0.6], [-0.5, 0.0, -4.6]
+    m0, m1 = [0.5, 0.0, 1.0], [0.6, 0.0, -4.2]
     f_tie = ck.w("36", "tied", 0.22)
     f_cross = min(n36 - 30, ck.w("36", "crossed", 0.62))
     add(
@@ -1716,8 +1716,8 @@ def build() -> None:
         "37", set_name="snow-gate-dawn", subject="two:dad,me", shot="three_quarter",
         azimuth=-16, azimuth_to=-4, elevation=8, elevation_to=6, fov=45, fov_to=42,
         figs={
-            "dad": {"walk": {"via": [[-0.5, 0.02, -4.6], [-0.6, 0.02, -6.8]], "start": 0, "speed": 0.06}, "look": "me"},
-            "me": {"walk": {"via": [[0.6, 0.02, -4.2], [0.65, 0.02, -6.2]], "start": 0, "speed": 0.055}, "look": "cam"},
+            "dad": {"walk": {"via": [[-0.5, 0.0, -4.6], [-0.6, 0.0, -6.8]], "start": 0, "speed": 0.06}, "look": "me"},
+            "me": {"walk": {"via": [[0.6, 0.0, -4.2], [0.65, 0.0, -6.2]], "start": 0, "speed": 0.055}, "look": "cam"},
             "mum": {"at": [-2.0, 0.0, 2.6], "facing": 175, "look": [0.0, 0.8, -5.0]},
         },
         acts={

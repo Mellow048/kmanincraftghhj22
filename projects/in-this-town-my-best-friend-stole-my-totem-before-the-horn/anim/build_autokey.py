@@ -947,8 +947,8 @@ def build() -> None:
         figs={
             "friend": {"at": [6.7, 3.0, 0.1], "facing": 0, "look": [8.6, 4.3, 0.3]},
             "me": {"at": [4.4, 0.0, 3.1], "facing": -25, "look": [8.6, 4.3, 0.3]},
-            "vex1": {"at": [8.8, 3.3, 0.3], "facing": 90},
-            "vex2": {"at": [9.4, 3.9, -0.5], "facing": 90},
+            "vex1": {"at": [8.8, 3.0, 0.3], "facing": 90},
+            "vex2": {"at": [9.4, 3.0, -0.5], "facing": 90},
         },
         acts={
             "friend": [{"kind": "hang", "f": 0, "len": f21b + 6}, expr("shock", "@wall")],
@@ -988,13 +988,13 @@ def build() -> None:
         "22", set_name="tower-inside", subject="two:me,friend", shot="two_shot",
         azimuth=14, azimuth_to=-12, elevation=6, elevation_to=10, fov=44, fov_to=38,
         figs={
-            "me": {"keys": [
+            "me": {"at": [5.3, 3.0, 0.35], "keys": [
                 {"f": 0, "at": [5.3, 3.25, 0.35], "facing": 0, "look": [5.3, 4.1, 0.42]},
                 {"f": 8, "at": me22, "facing": 0, "look": [5.3, 4.1, 0.42]},
             ]},
             "friend": {"at": fr22, "facing": 0, "look": [6.6, 4.2, 0.42]},
-            "vex1": {"at": [8.8, 3.6, 0.4], "facing": 90},
-            "vex2": {"at": [9.4, 4.1, -0.5], "facing": 90},
+            "vex1": {"at": [8.8, 3.0, 0.3], "facing": 90},
+            "vex2": {"at": [9.4, 3.0, -0.5], "facing": 90},
         },
         props=[{"id": "rtotem", "item": "totem_of_undying", "heldBy": "friend"}],
         acts={
@@ -1004,6 +1004,10 @@ def build() -> None:
         },
         raw={
             "atmo": {"under": 0, "density": 0.008},
+            "flows": {
+                "vex1": [{"f": 0, "at": [8.8, 3.6, 0.4], "mode": "float", "facing": 90}, {"f": ck.n("22"), "at": [8.8, 3.6, 0.4], "mode": "float", "facing": 90}],
+                "vex2": [{"f": 0, "at": [9.4, 4.1, -0.5], "mode": "float", "facing": 90}, {"f": ck.n("22"), "at": [9.4, 4.1, -0.5], "mode": "float", "facing": 90}],
+            },
             "bells": [{"at": [6, 5, -1], "attach": "ceiling", "rings": [f_boom], "wave": "both", "radius": 7.0, "color": "#ffe9a3", "ground": 0.0, "swing": 2.4}],
             "blockProps": [
                 wheel_prop([6.6, 3.95, -0.9], turn_keys=[
@@ -1042,8 +1046,8 @@ def build() -> None:
                 {"f": min(ck.n("23") - 3, f_knock + 10), "at": [6.5, 3.15, 0.72], "facing": 10, "tilt": [-28, 0, 12]},
             ]},
             "me": {"at": [5.3, 3.0, 0.15], "facing": face_to([5.3, 3.0, 0.15], [6.7, 3.0, 0.1]), "look": [6.6, 4.1, 0.3]},
-            "vex1": {"at": [7.6, 3.3, 0.4], "facing": 90},
-            "vex2": {"at": [9.0, 4.0, -0.4], "facing": 90},
+            "vex1": {"at": [7.6, 3.0, 0.4], "facing": 90},
+            "vex2": {"at": [9.0, 3.0, -0.4], "facing": 90},
         },
         props=[{"id": "rtotem", "item": "totem_of_undying", "heldBy": "friend"}],
         acts={
@@ -1053,7 +1057,10 @@ def build() -> None:
         },
         raw={
             "atmo": {"under": 0, "density": 0.008},
-            "flows": {"vex1": [{"f": 0, "at": [8.6, 3.3, 0.45], "mode": "float", "facing": 90}, {"f": f_knock + 4, "at": [7.5, 3.3, 0.4], "mode": "float", "facing": 90}]},
+            "flows": {
+                "vex1": [{"f": 0, "at": [8.6, 3.3, 0.45], "mode": "float", "facing": 90}, {"f": f_knock + 4, "at": [7.5, 3.3, 0.4], "mode": "float", "facing": 90}],
+                "vex2": [{"f": 0, "at": [9.0, 4.0, -0.4], "mode": "float", "facing": 90}, {"f": ck.n("23"), "at": [9.0, 4.0, -0.4], "mode": "float", "facing": 90}],
+            },
             "blockProps": [wheel_prop([6.6, 3.95, -0.9]), rope_prop(6.6, 0.42, 0.9, 4.2), rope_prop(5.3, 0.42, 0.9, 4.2), rag_belt([6.95, 3.9, 0.15], f1=f_knock + 8), cord([6.55, 3.8, 0.42], RED, scale=0.85)],
             "rims": [{"actor": "friend", "color": "#ffd9a0", "i": 3.0}],
             "tags": ["airborne:friend@0-end", "exit:me@0-end", "exit:vex2"],
@@ -1146,8 +1153,8 @@ def build() -> None:
         figs={
             "archer1": {"at": [-5.2, 6.0, -4.6], "facing": -35, "look": [10.5, 6.8, 3.2]},
             "archer2": {"at": [-3.0, 6.0, -4.6], "facing": -30, "look": [11.2, 7.2, 2.6]},
-            "vex1": {"at": [10.5, 6.2, 3.2], "facing": 90},
-            "vex2": {"at": [11.2, 6.6, 2.6], "facing": 90},
+            "vex1": {"at": [10.5, 6.0, 2.6], "facing": 90},
+            "vex2": {"at": [11.2, 6.0, 2.6], "facing": 90},
             "golem1": {"walk": {"via": [[-5.2, 0.0, -2.2], [-5.2, 0.0, -6.2]], "start": f26b + 2, "speed": 0.11}},
             "golem2": {"walk": {"via": [[-2.9, 0.0, -2.0], [-3.1, 0.0, -5.8]], "start": f26b + 4, "speed": 0.11}},
             "ravager": {"keys": [
@@ -1166,6 +1173,10 @@ def build() -> None:
             "ravager": [{"kind": "stun", "f": f26b + 20, "len": 24}],
         },
         raw={
+            "flows": {
+                "vex1": [{"f": 0, "at": [10.5, 6.2, 3.2], "mode": "float", "facing": 90}, {"f": ck.n("26"), "at": [10.5, 6.2, 3.2], "mode": "float", "facing": 90}],
+                "vex2": [{"f": 0, "at": [11.2, 6.6, 2.6], "mode": "float", "facing": 90}, {"f": ck.n("26"), "at": [11.2, 6.6, 2.6], "mode": "float", "facing": 90}],
+            },
             "arrows": [
                 {"f": 8, "from": [-5.0, 7.3, -4.2], "to": [10.5, 7.1, 3.2], "n": 8, "hit": "vex1", "dist": 0.2},
                 {"f": 13, "from": [-2.8, 7.3, -4.2], "to": [11.2, 7.5, 2.6], "n": 8, "hit": "vex2", "dist": 0.2},

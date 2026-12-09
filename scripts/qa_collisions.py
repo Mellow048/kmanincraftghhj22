@@ -58,6 +58,80 @@ def samples(fs: dict) -> list[list[float]]:
     return out
 
 
+NON_SOLID = (
+    "poppy", "dandelion", "sapling", "short_grass", "tall_grass", "fern", "wheat", "carrots", "potatoes",
+    "water", "lava", "air", "torch", "_button", "vine", "ladder", "_sign",
+)
+FULL_CUBE_EXTRA = ("powder_snow", "glass", "_leaves", "snow_block", "furnace")
+PARTIAL_MODEL = ("_slab", "_stairs", "snow[layers=", "trapdoor", "_carpet", "lantern", "chest", "campfire", "_fence", "_wall", "_pane", "bell")
+
+
+def body_shape(state: str | None) -> str | None:
+    """Approximate mc.ts shapeAt: 'cube' | 'model' | None (air/cross/fluid)."""
+    if not state:
+        return None
+    b = state.split("[")[0]
+    if any(s in b for s in NON_SOLID):
+        return None
+    if "_door" in b:
+        return "model" if ("open=false" in state or "[" not in state) else None
+    if "_slab" in b:
+        return "cube" if "type=double" in state else "model"
+    if any(s in state for s in PARTIAL_MODEL) or any(s in b for s in PARTIAL_MODEL):
+        return "model"
+    if any(s in b for s in FULL_CUBE_EXTRA):
+        return "cube"
+    return "cube"
+
+
+def check_pos0(slug: str) -> list[tuple]:
+    """Exact port of src/director/validate/minecraft.ts checkBody on each shot's staged pos0 (walk.via[0] else at)."""
+    heights = json.loads((ROOT / "src/director/config/minecraft.json").read_text(encoding="utf-8"))["heights"]
+    proj = ROOT / "projects" / slug
+    auto = json.loads((proj / "anim/autokey.json").read_text(encoding="utf-8"))
+    cast = auto.get("cast") or {}
+    grids: dict[str, dict[tuple[int, int, int], str]] = {}
+    for v in (proj / "sets").glob("*.voxel.json"):
+        d = json.loads(v.read_text(encoding="utf-8"))
+        grids[d["id"]] = {tuple(op["at"]): d["palette"][op["block"]] for op in d["ops"] if op.get("op") == "block"}
+    issues: list[tuple] = []
+    shots = auto.get("shots") or {}
+    shots = list(shots.values()) if isinstance(shots, list) else list(shots.items())
+    for key, s in shots:
+        sid = s.get("id") or key
+        g = grids.get(s.get("set") or "")
+        if g is None:
+            continue
+        for fid, fs in (s.get("figs") or {}).items():
+            at = fs["walk"]["via"][0] if fs.get("walk") else fs.get("at")
+            if not isinstance(at, (list, tuple)) or len(at) != 3:
+                issues.append((sid, fid, "NO_POS0", at))
+                continue
+            c = cast.get(fid) or {}
+            mob = c.get("mob") or "player"
+            h = heights.get(mob, heights["default"]) * (0.5 if c.get("baby") else 1.0)
+            x, y, z = (float(v) for v in at)
+            bx, bz = math.floor(x), math.floor(z)
+            on_top = abs(y - round(y)) < 0.02
+            foot_y = round(y) if on_top else math.floor(y)
+            if on_top:
+                sup = body_shape(g.get((bx, foot_y - 1, bz))) in ("cube", "model", "multipart")
+                sup_cell = (bx, foot_y - 1, bz)
+            else:
+                sup = body_shape(g.get((bx, foot_y, bz))) == "model"
+                sup_cell = (bx, foot_y, bz)
+            if not sup:
+                issues.append((sid, fid, "FLOATING", at, sup_cell, g.get(sup_cell)))
+            yy = foot_y if on_top else foot_y + 1
+            while yy < y + h - 0.02:
+                st = g.get((bx, yy, bz))
+                if body_shape(st) in ("cube", "model", "multipart"):
+                    issues.append((sid, fid, "INSIDE", at, (bx, yy, bz), st))
+                    break
+                yy += 1
+    return issues
+
+
 def check(slug: str, *, radius_scale: float = 1.0, strict_y: bool = False) -> list[tuple]:
     proj = ROOT / "projects" / slug
     auto = json.loads((proj / "anim/autokey.json").read_text(encoding="utf-8"))
@@ -112,12 +186,15 @@ def main() -> int:
     args = ap.parse_args()
     bad = 0
     for slug in args.slugs:
+        p0 = check_pos0(slug)
         hits = check(slug, radius_scale=args.radius_scale, strict_y=args.strict_y)
         center = [h for h in hits if h[6]]
-        print(f"{slug}: {len(center)} center-in-solid, {len(hits) - len(center)} radius-graze")
+        print(f"{slug}: {len(p0)} pos0(gate) errors | {len(center)} center-in-solid, {len(hits) - len(center)} radius-graze")
+        for p in p0:
+            print("   POS0 ", p)
         for h in hits:
             print("  ", "CENTER" if h[6] else "graze ", h[:6])
-        bad += len(center)
+        bad += len(center) + len(p0)
     return 1 if bad else 0
 
 

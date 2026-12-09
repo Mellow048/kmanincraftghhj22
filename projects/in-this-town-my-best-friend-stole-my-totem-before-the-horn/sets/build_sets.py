@@ -287,6 +287,7 @@ def build_tower_inside() -> tuple[Stage, dict]:
     st.set(4, 0, 1, "hay_block")
     # Landing x=6..9, z=-2..0 at y=2 (top y=3.0) supported by oak posts; open drop over +Z edge (z=0.5+) into hay
     st.fill(6, 2, -2, 9, 2, 0, "oak_planks")
+    st.set(5, 2, 0, "oak_planks")  # loft lip under left hemp rope: supports me pos0 at [5.3..5.4, 3.0, 0.15..0.35]
     for px, pz in [(6, -2), (9, -2), (9, 0)]:
         st.set(px, 0, pz, "dark_oak_log")
         st.set(px, 1, pz, "dark_oak_log")

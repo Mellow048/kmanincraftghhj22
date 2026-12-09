@@ -4914,6 +4914,15 @@
       "op": "block",
       "at": [
         5,
+        2,
+        0
+      ],
+      "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        5,
         3,
         -3
       ],
