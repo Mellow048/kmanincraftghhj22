@@ -1489,7 +1489,7 @@ def build() -> None:
     # ---------------------------------------------------------------- 35 LINE-1 FLIP: pull back to open gate & town safe
     add(
         "35", set_name="gate-watch-dawn", subject={"at": [-1.0, 1.6, 1.0], "facing": 0, "h": 3.0, "min_d": 7.6}, shot="wide",
-        azimuth=12, azimuth_to=-10, elevation=6, elevation_to=8, fov=42, fov_to=52,
+        blend=0.5, azimuth=12, azimuth_to=-10, elevation=6, elevation_to=8, fov=42, fov_to=52,
         figs={
             "me": {"at": [2.4, 0.0, 3.55], "facing": 65, "look": [1.25, 1.3, 3.6]},
             "friend": {"at": [1.6, 0.0, 3.3], "facing": 25, "look": [1.18, 1.2, 3.55]},
@@ -1520,7 +1520,7 @@ def build() -> None:
     me36, fr36 = [2.4, 0.0, 3.55], [1.6, 0.0, 3.3]
     add(
         "36", set_name="gate-watch-dawn", subject="two:me,friend", shot="three_quarter",
-        azimuth=-10, azimuth_to=6, elevation=6, elevation_to=7, fov=44, fov_to=47,
+        blend=0.5, azimuth=-10, azimuth_to=6, elevation=6, elevation_to=7, fov=44, fov_to=47,
         figs={
             "me": {"at": me36, "facing": 60, "look": "friend"},
             "friend": {"at": fr36, "facing": 20, "look": "me"},

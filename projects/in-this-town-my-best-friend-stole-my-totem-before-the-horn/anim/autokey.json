@@ -13567,7 +13567,7 @@
     "elevationTo": 8,
     "fov": 42,
     "fovTo": 52,
-    "blend": 0.22
+    "blend": 0.5
    },
    "figs": {
     "me": {
@@ -14137,7 +14137,7 @@
     "elevationTo": 7,
     "fov": 44,
     "fovTo": 47,
-    "blend": 0.22
+    "blend": 0.5
    },
    "figs": {
     "me": {
