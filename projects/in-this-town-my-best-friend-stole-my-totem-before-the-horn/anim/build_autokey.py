@@ -514,7 +514,7 @@ def build() -> None:
         figs={
             "me": {"walk": {"via": [[38.2, 0.0, 4.6], [39.8, 0.0, 4.4]], "start": 0, "speed": 0.065}, "look": "brother"},
             "friend": {"walk": {"via": [[38.0, 0.0, 6.1], [39.6, 0.0, 6.0]], "start": 0, "speed": 0.065}, "look": "cam"},
-            "brother": {"walk": {"via": [[37.5, 0.0, 3.4], [39.1, 0.0, 3.3]], "start": 0, "speed": 0.065}, "look": "cam"},
+            "brother": {"walk": {"via": [[37.5, 0.0, 5.4], [39.1, 0.0, 5.3]], "start": 0, "speed": 0.065}, "look": "cam"},
             "baker": {"at": [43.8, 0.0, 2.2], "facing": 0},
             "fam2": {"at": [38.6, 0.0, 2.6], "facing": 180},
         },
