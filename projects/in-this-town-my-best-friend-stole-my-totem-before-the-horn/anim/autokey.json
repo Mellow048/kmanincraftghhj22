@@ -7388,12 +7388,12 @@
      "span": 2.832
     },
     "headroom": 0.28,
-    "azimuth": -10,
-    "azimuthTo": 6,
+    "azimuth": 15,
+    "azimuthTo": 27,
     "elevation": 6,
     "elevationTo": 10,
     "fov": 52,
-    "fovTo": 44
+    "fovTo": 52
    },
    "figs": {
     "friend": {
@@ -7978,9 +7978,9 @@
       {
        "f": 10,
        "at": [
-        11.0,
+        9.5,
         3.3,
-        0.3
+        0.5
        ],
        "mode": "float",
        "facing": 90

@@ -912,7 +912,7 @@ def build() -> None:
     fr20 = [6.7, 3.0, 0.1]
     add(
         "20", set_name="tower-inside", cut=True, subject={"at": [5.7, 2.3, 1.2], "facing": 0, "h": 3.4, "min_d": 6.8}, shot="wide",
-        azimuth=-10, azimuth_to=6, elevation=6, elevation_to=10, fov=52, fov_to=44,
+        azimuth=15, azimuth_to=27, elevation=6, elevation_to=10, fov=52, fov_to=52,
         figs={
             "friend": {"at": fr20, "facing": 0, "look": [6.6, 4.3, -0.9]},
             "me": {"walk": {"via": [[4.8, 0.0, 4.8], [4.8, 0.0, 3.3]], "start": 0, "speed": 0.10}, "look": eye_of("friend", fr20)},
@@ -959,7 +959,7 @@ def build() -> None:
         raw={
             "atmo": {"under": 0, "density": 0.008},
             "flows": {
-                "vex1": [{"f": 0, "at": [13.2, 3.3, 0.3], "mode": "float"}, {"f": 10, "at": [11.0, 3.3, 0.3], "mode": "float", "facing": 90}, {"f": f21b + 8, "at": [8.6, 3.3, 0.35], "mode": "float", "facing": 90}],
+                "vex1": [{"f": 0, "at": [13.2, 3.3, 0.3], "mode": "float"}, {"f": 10, "at": [9.5, 3.3, 0.5], "mode": "float", "facing": 90}, {"f": f21b + 8, "at": [8.6, 3.3, 0.35], "mode": "float", "facing": 90}],
                 "vex2": [{"f": 0, "at": [13.4, 4.0, -0.6], "mode": "float"}, {"f": 14, "at": [11.0, 4.0, -0.6], "mode": "float", "facing": 90}, {"f": f21b + 10, "at": [9.2, 3.8, -0.4], "mode": "float", "facing": 90}],
             },
             "faceRings": [
