@@ -661,111 +661,117 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   09 f 52 pil3: x 0.62-0.76 y 0.72-0.96
   09 f 56 pil3: x 0.62-0.76 y 0.72-0.96
   09 f 60 pil3: x 0.62-0.76 y 0.72-0.96
-  10 f  0 baker: x 0.77-1.06 y 0.30-0.75
-  10 f  4 baker: x 0.77-1.06 y 0.30-0.75
-  10 f  8 baker: x 0.77-1.06 y 0.30-0.75
-  10 f 12 baker: x 0.77-1.06 y 0.30-0.75
-  10 f 16 baker: x 0.77-1.06 y 0.30-0.75
-  10 f 20 baker: x 0.77-1.06 y 0.30-0.75
-  10 f 24 baker: x 0.77-1.06 y 0.30-0.75
-  10 f 28 baker: x 0.77-1.07 y 0.30-0.76
-  10 f 32 baker: x 0.77-1.08 y 0.30-0.77
-  10 f 36 baker: x 0.78-1.08 y 0.30-0.78
-  10 f 40 baker: x 0.78-1.09 y 0.30-0.79
-  10 f 44 baker: x 0.78-1.10 y 0.30-0.80
-  10 f 48 baker: x 0.78-1.11 y 0.30-0.82
-  10 f 52 baker: x 0.78-1.11 y 0.30-0.84
-  10 f 56 baker: x 0.77-1.12 y 0.30-0.85
-  10 f 60 baker: x 0.77-1.12 y 0.30-0.87
-  10 f 64 baker: x 0.76-1.12 y 0.30-0.88
-  10 f 68 baker: x 0.75-1.11 y 0.30-0.88
-  10 f 72 baker: x 0.75-1.11 y 0.30-0.89
-  10 f 76 baker: x 0.75-1.11 y 0.30-0.89
-  10 f 80 baker: x 0.75-1.11 y 0.30-0.90
-  10 f 84 baker: x 0.75-1.11 y 0.30-0.90
-  10 f 88 baker: x 0.74-1.11 y 0.30-0.90
-  10 f 92 baker: x 0.74-1.11 y 0.30-0.90
-  10 f 94 baker: x 0.74-1.11 y 0.30-0.90
-  10 f  0 ravager: x -0.07-0.07 y 0.29-0.52
-  10 f  4 ravager: x -0.05-0.10 y 0.28-0.54
-  10 f  8 ravager: x -0.02-0.13 y 0.28-0.55
-  10 f 12 ravager: x 0.01-0.17 y 0.28-0.57
-  10 f 16 ravager: x 0.04-0.22 y 0.27-0.59
-  10 f  0 me: x -0.80--0.24 y 0.35-1.03
-  10 f  4 me: x -0.80--0.24 y 0.35-1.03
-  10 f  8 me: x -0.80--0.24 y 0.35-1.03
-  10 f 12 me: x -0.80--0.25 y 0.35-1.03
-  10 f 16 me: x -0.81--0.26 y 0.35-1.03
-  10 f 20 me: x -0.82--0.27 y 0.35-1.03
-  10 f 24 me: x -0.84--0.29 y 0.34-1.03
-  10 f 28 me: x -0.87--0.32 y 0.34-1.02
-  10 f 32 me: x -0.90--0.36 y 0.34-1.02
-  10 f 36 me: x -0.93--0.40 y 0.34-1.01
-  10 f 40 me: x -0.97--0.45 y 0.34-1.00
-  10 f 44 me: x -1.01--0.51 y 0.34-0.99
-  10 f 48 me: x -1.05--0.56 y 0.34-0.97
-  10 f 52 me: x -1.07--0.60 y 0.34-0.96
-  10 f 56 me: x -1.08--0.62 y 0.34-0.95
-  10 f 60 me: x -1.09--0.64 y 0.35-0.95
-  10 f 64 me: x -1.09--0.65 y 0.35-0.94
-  10 f 68 me: x -1.09--0.66 y 0.35-0.94
-  10 f 72 me: x -1.09--0.66 y 0.35-0.93
-  10 f 76 me: x -1.09--0.67 y 0.35-0.93
-  10 f 80 me: x -1.09--0.67 y 0.35-0.93
-  10 f 84 me: x -1.09--0.67 y 0.35-0.93
-  10 f 88 me: x -1.09--0.67 y 0.35-0.93
-  10 f 92 me: x -1.09--0.67 y 0.35-0.93
-  10 f 94 me: x -1.09--0.67 y 0.35-0.93
-  10 f  0 friend: x -1.74--0.95 y 0.35-1.20
-  10 f  4 friend: x -1.74--0.95 y 0.35-1.20
-  10 f  8 friend: x -1.74--0.95 y 0.35-1.20
-  10 f 12 friend: x -1.75--0.95 y 0.35-1.20
-  10 f 16 friend: x -1.75--0.96 y 0.35-1.20
-  10 f 20 friend: x -1.76--0.98 y 0.35-1.19
-  10 f 24 friend: x -1.77--1.00 y 0.35-1.18
-  10 f 28 friend: x -1.79--1.03 y 0.35-1.17
-  10 f 32 friend: x -1.80--1.07 y 0.35-1.15
-  10 f 36 friend: x -1.82--1.11 y 0.34-1.13
-  10 f 40 friend: x -1.82--1.15 y 0.34-1.10
-  10 f 44 friend: x -1.82--1.18 y 0.34-1.07
-  10 f 48 friend: x -1.80--1.21 y 0.34-1.04
-  10 f 52 friend: x -1.78--1.22 y 0.34-1.01
-  10 f 56 friend: x -1.75--1.22 y 0.34-0.99
-  10 f 60 friend: x -1.72--1.22 y 0.34-0.98
-  10 f 64 friend: x -1.70--1.21 y 0.35-0.96
-  10 f 68 friend: x -1.68--1.20 y 0.35-0.96
-  10 f 72 friend: x -1.67--1.20 y 0.35-0.95
-  10 f 76 friend: x -1.66--1.20 y 0.35-0.95
-  10 f 80 friend: x -1.65--1.19 y 0.35-0.94
-  10 f 84 friend: x -1.65--1.19 y 0.35-0.94
-  10 f 88 friend: x -1.65--1.19 y 0.35-0.94
-  10 f 92 friend: x -1.64--1.19 y 0.35-0.94
-  10 f 94 friend: x -1.64--1.19 y 0.35-0.94
-  10 f  0 brother: x -3.78--2.22 y 0.37-1.65
-  10 f  4 brother: x -3.78--2.22 y 0.37-1.65
-  10 f  8 brother: x -3.78--2.22 y 0.37-1.65
-  10 f 12 brother: x -3.77--2.23 y 0.37-1.64
-  10 f 16 brother: x -3.76--2.23 y 0.37-1.63
-  10 f 20 brother: x -3.74--2.24 y 0.36-1.61
-  10 f 24 brother: x -3.70--2.26 y 0.36-1.58
-  10 f 28 brother: x -3.65--2.27 y 0.36-1.54
-  10 f 32 brother: x -3.59--2.29 y 0.35-1.50
-  10 f 36 brother: x -3.49--2.30 y 0.35-1.44
-  10 f 40 brother: x -3.38--2.29 y 0.34-1.37
-  10 f 44 brother: x -3.23--2.26 y 0.34-1.29
-  10 f 48 brother: x -3.06--2.21 y 0.34-1.21
-  10 f 52 brother: x -2.91--2.15 y 0.34-1.15
-  10 f 56 brother: x -2.79--2.10 y 0.34-1.11
-  10 f 60 brother: x -2.69--2.05 y 0.34-1.07
-  10 f 64 brother: x -2.62--2.01 y 0.34-1.05
-  10 f 68 brother: x -2.56--1.98 y 0.34-1.03
-  10 f 72 brother: x -2.52--1.95 y 0.34-1.02
-  10 f 76 brother: x -2.50--1.94 y 0.34-1.01
-  10 f 80 brother: x -2.48--1.93 y 0.34-1.01
-  10 f 84 brother: x -2.47--1.92 y 0.34-1.01
-  10 f 88 brother: x -2.46--1.92 y 0.34-1.01
-  10 f 92 brother: x -2.46--1.92 y 0.34-1.01
-  10 f 94 brother: x -2.46--1.92 y 0.34-1.01
+  10 f 56 baker: x 0.58-0.84 y 0.32-0.75
+  10 f 60 baker: x 0.59-0.85 y 0.32-0.75
+  10 f 64 baker: x 0.59-0.86 y 0.32-0.76
+  10 f 68 baker: x 0.60-0.86 y 0.32-0.76
+  10 f 72 baker: x 0.60-0.87 y 0.32-0.77
+  10 f 76 baker: x 0.60-0.87 y 0.32-0.77
+  10 f 80 baker: x 0.60-0.87 y 0.33-0.77
+  10 f 84 baker: x 0.60-0.87 y 0.33-0.77
+  10 f 88 baker: x 0.60-0.87 y 0.33-0.77
+  10 f 92 baker: x 0.60-0.87 y 0.33-0.77
+  10 f 94 baker: x 0.60-0.87 y 0.33-0.77
+  10 f  0 ravager: x -2.42--1.94 y 0.23-0.77
+  10 f  4 ravager: x -2.10--1.65 y 0.23-0.77
+  10 f  8 ravager: x -1.79--1.36 y 0.23-0.77
+  10 f 12 ravager: x -1.47--1.07 y 0.23-0.77
+  10 f 16 ravager: x -1.16--0.78 y 0.24-0.76
+  10 f 20 ravager: x -0.85--0.49 y 0.24-0.76
+  10 f 24 ravager: x -0.55--0.21 y 0.24-0.76
+  10 f 28 ravager: x -0.32-0.01 y 0.24-0.77
+  10 f 32 ravager: x -0.32-0.00 y 0.24-0.77
+  10 f 36 ravager: x -0.33--0.00 y 0.24-0.77
+  10 f 40 ravager: x -0.33--0.01 y 0.24-0.78
+  10 f 44 ravager: x -0.34--0.01 y 0.24-0.78
+  10 f 48 ravager: x -0.34--0.02 y 0.24-0.79
+  10 f 52 ravager: x -0.35--0.03 y 0.24-0.80
+  10 f 56 ravager: x -0.36--0.03 y 0.24-0.81
+  10 f 60 ravager: x -0.36--0.04 y 0.25-0.81
+  10 f 64 ravager: x -0.37--0.04 y 0.25-0.82
+  10 f 68 ravager: x -0.37--0.04 y 0.25-0.82
+  10 f 72 ravager: x -0.37--0.04 y 0.25-0.82
+  10 f 76 ravager: x -0.37--0.04 y 0.25-0.82
+  10 f 80 ravager: x -0.37--0.05 y 0.25-0.82
+  10 f 84 ravager: x -0.37--0.05 y 0.25-0.82
+  10 f 88 ravager: x -0.37--0.05 y 0.25-0.82
+  10 f 92 ravager: x -0.37--0.05 y 0.25-0.83
+  10 f 94 ravager: x -0.37--0.05 y 0.25-0.83
+  10 f  0 me: x 1.23-1.79 y 0.35-1.04
+  10 f  4 me: x 1.23-1.79 y 0.35-1.04
+  10 f  8 me: x 1.23-1.79 y 0.35-1.04
+  10 f 12 me: x 1.23-1.79 y 0.35-1.04
+  10 f 16 me: x 1.23-1.79 y 0.35-1.04
+  10 f 20 me: x 1.23-1.79 y 0.35-1.05
+  10 f 24 me: x 1.22-1.79 y 0.35-1.05
+  10 f 28 me: x 1.22-1.78 y 0.34-1.06
+  10 f 32 me: x 1.22-1.78 y 0.34-1.07
+  10 f 36 me: x 1.21-1.78 y 0.34-1.08
+  10 f 40 me: x 1.20-1.78 y 0.34-1.10
+  10 f 44 me: x 1.18-1.77 y 0.34-1.12
+  10 f 48 me: x 1.16-1.76 y 0.34-1.14
+  10 f 52 me: x 1.14-1.75 y 0.34-1.16
+  10 f 56 me: x 1.12-1.73 y 0.33-1.18
+  10 f 60 me: x 1.10-1.72 y 0.33-1.20
+  10 f 64 me: x 1.08-1.71 y 0.33-1.21
+  10 f 68 me: x 1.07-1.71 y 0.33-1.22
+  10 f 72 me: x 1.06-1.70 y 0.33-1.23
+  10 f 76 me: x 1.06-1.70 y 0.33-1.23
+  10 f 80 me: x 1.05-1.69 y 0.33-1.24
+  10 f 84 me: x 1.05-1.69 y 0.33-1.24
+  10 f 88 me: x 1.05-1.69 y 0.33-1.24
+  10 f 92 me: x 1.05-1.69 y 0.33-1.24
+  10 f 94 me: x 1.05-1.69 y 0.33-1.24
+  10 f  0 friend: x 1.78-2.65 y 0.36-1.30
+  10 f  4 friend: x 1.78-2.65 y 0.36-1.30
+  10 f  8 friend: x 1.78-2.65 y 0.36-1.30
+  10 f 12 friend: x 1.78-2.65 y 0.35-1.30
+  10 f 16 friend: x 1.77-2.65 y 0.35-1.31
+  10 f 20 friend: x 1.77-2.65 y 0.35-1.31
+  10 f 24 friend: x 1.77-2.65 y 0.35-1.32
+  10 f 28 friend: x 1.77-2.65 y 0.35-1.33
+  10 f 32 friend: x 1.76-2.65 y 0.35-1.35
+  10 f 36 friend: x 1.75-2.65 y 0.35-1.37
+  10 f 40 friend: x 1.73-2.65 y 0.34-1.40
+  10 f 44 friend: x 1.71-2.64 y 0.34-1.43
+  10 f 48 friend: x 1.67-2.63 y 0.33-1.48
+  10 f 52 friend: x 1.64-2.61 y 0.32-1.52
+  10 f 56 friend: x 1.60-2.59 y 0.31-1.55
+  10 f 60 friend: x 1.57-2.57 y 0.31-1.58
+  10 f 64 friend: x 1.55-2.55 y 0.30-1.60
+  10 f 68 friend: x 1.52-2.54 y 0.30-1.62
+  10 f 72 friend: x 1.51-2.52 y 0.30-1.63
+  10 f 76 friend: x 1.50-2.52 y 0.30-1.64
+  10 f 80 friend: x 1.49-2.51 y 0.29-1.64
+  10 f 84 friend: x 1.48-2.51 y 0.29-1.65
+  10 f 88 friend: x 1.48-2.51 y 0.29-1.65
+  10 f 92 friend: x 1.48-2.51 y 0.29-1.65
+  10 f 94 friend: x 1.48-2.51 y 0.29-1.65
+  10 f  0 brother: x 3.20-4.91 y 0.37-1.76
+  10 f  4 brother: x 3.20-4.91 y 0.37-1.76
+  10 f  8 brother: x 3.20-4.91 y 0.37-1.76
+  10 f 12 brother: x 3.20-4.92 y 0.37-1.77
+  10 f 16 brother: x 3.21-4.93 y 0.37-1.77
+  10 f 20 brother: x 3.21-4.95 y 0.37-1.79
+  10 f 24 brother: x 3.23-4.98 y 0.37-1.81
+  10 f 28 brother: x 3.25-5.03 y 0.36-1.84
+  10 f 32 brother: x 3.27-5.09 y 0.36-1.88
+  10 f 36 brother: x 3.30-5.16 y 0.35-1.93
+  10 f 40 brother: x 3.33-5.26 y 0.34-2.00
+  10 f 44 brother: x 3.36-5.36 y 0.33-2.09
+  10 f 48 brother: x 3.40-5.49 y 0.31-2.20
+  10 f 52 brother: x 3.42-5.60 y 0.29-2.32
+  10 f 56 brother: x 3.43-5.68 y 0.27-2.42
+  10 f 60 brother: x 3.43-5.74 y 0.25-2.50
+  10 f 64 brother: x 3.43-5.78 y 0.23-2.57
+  10 f 68 brother: x 3.43-5.81 y 0.22-2.62
+  10 f 72 brother: x 3.42-5.83 y 0.21-2.66
+  10 f 76 brother: x 3.42-5.85 y 0.20-2.69
+  10 f 80 brother: x 3.41-5.85 y 0.20-2.71
+  10 f 84 brother: x 3.41-5.86 y 0.20-2.72
+  10 f 88 brother: x 3.41-5.86 y 0.20-2.73
+  10 f 92 brother: x 3.41-5.86 y 0.20-2.73
+  10 f 94 brother: x 3.41-5.86 y 0.20-2.73
   11 f 48 me: x 0.15-0.47 y 0.28-0.78
   11 f 52 me: x 0.16-0.49 y 0.28-0.80
   11 f 56 me: x 0.17-0.51 y 0.29-0.82
@@ -1164,9 +1170,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   15 f126 vkid: x 0.70-0.96 y 0.41-0.63
   16 f 48 keeper: x 0.31-0.69 y 0.19-0.80
   16 f 52 keeper: x 0.30-0.70 y 0.19-0.85
-  16 f 56 keeper: x 0.29-0.71 y 0.19-0.90
+  16 f 56 keeper: x 0.28-0.71 y 0.19-0.90
   16 f 60 keeper: x 0.27-0.73 y 0.19-0.94
-  16 f 64 keeper: x 0.26-0.73 y 0.19-0.98
+  16 f 64 keeper: x 0.27-0.74 y 0.19-0.98
   16 f 68 keeper: x 0.26-0.74 y 0.19-1.01
   16 f 72 keeper: x 0.25-0.75 y 0.19-1.03
   16 f 76 keeper: x 0.25-0.75 y 0.19-1.04
@@ -1177,66 +1183,106 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   16 f 96 keeper: x 0.24-0.76 y 0.19-1.07
   16 f100 keeper: x 0.24-0.76 y 0.19-1.07
   16 f100 keeper: x 0.24-0.76 y 0.19-1.07
-  17 f  0 fam1: x 0.08-0.25 y 0.59-0.88
-  17 f  4 fam1: x 0.11-0.28 y 0.58-0.86
-  17 f  8 fam1: x 0.18-0.34 y 0.58-0.84
-  17 f 12 fam1: x 0.23-0.38 y 0.57-0.82
-  17 f 16 fam1: x 0.28-0.42 y 0.56-0.80
-  17 f 20 fam1: x 0.33-0.46 y 0.56-0.79
-  17 f 24 fam1: x 0.37-0.49 y 0.56-0.77
-  17 f 28 fam1: x 0.40-0.52 y 0.55-0.76
-  17 f 32 fam1: x 0.42-0.54 y 0.55-0.75
-  17 f 36 fam1: x 0.42-0.54 y 0.55-0.75
-  17 f 40 fam1: x 0.42-0.53 y 0.59-0.75
-  17 f 44 fam1: x 0.41-0.53 y 0.59-0.75
-  17 f  0 fam2: x -0.41--0.24 y 0.58-0.86
-  17 f  4 fam2: x -0.41--0.24 y 0.58-0.86
-  17 f  8 fam2: x -0.31--0.15 y 0.57-0.84
-  17 f 12 fam2: x -0.22--0.07 y 0.57-0.82
-  17 f 16 fam2: x -0.14-0.00 y 0.56-0.80
-  17 f 20 fam2: x -0.07-0.07 y 0.56-0.79
-  17 f 24 fam2: x 0.00-0.13 y 0.56-0.77
-  17 f 28 fam2: x 0.06-0.19 y 0.55-0.76
-  17 f 88 fam2: x 0.74-0.87 y 0.57-0.72
-  17 f 92 fam2: x 0.74-0.87 y 0.57-0.72
-  17 f 95 fam2: x 0.74-0.87 y 0.57-0.72
-  17 f  0 vkid: x -0.09-0.07 y 0.70-0.84
-  17 f  4 vkid: x -0.09-0.07 y 0.70-0.84
-  17 f  8 vkid: x -0.06-0.10 y 0.70-0.83
-  17 f 12 vkid: x 0.00-0.15 y 0.69-0.81
-  17 f 16 vkid: x 0.06-0.20 y 0.68-0.80
-  17 f 20 vkid: x 0.11-0.24 y 0.67-0.79
-  17 f 24 vkid: x 0.15-0.28 y 0.66-0.77
-  17 f 28 vkid: x 0.20-0.32 y 0.66-0.76
-  17 f 32 vkid: x 0.24-0.36 y 0.65-0.75
-  17 f 88 guard1: x -0.06-0.09 y 0.64-0.79
-  17 f 92 guard1: x -0.06-0.09 y 0.64-0.79
-  17 f 95 guard1: x -0.06-0.09 y 0.64-0.79
-  17 f  0 golem1: x 1.12-1.20 y 0.46-0.65
-  17 f  4 golem1: x 1.12-1.20 y 0.46-0.65
-  17 f  8 golem1: x 1.12-1.20 y 0.46-0.65
-  17 f 12 golem1: x 1.12-1.20 y 0.46-0.65
-  17 f 16 golem1: x 1.12-1.20 y 0.46-0.65
-  17 f 20 golem1: x 1.12-1.20 y 0.46-0.65
-  17 f 24 golem1: x 1.12-1.21 y 0.46-0.65
-  17 f 28 golem1: x 1.13-1.21 y 0.46-0.65
-  17 f 32 golem1: x 1.14-1.22 y 0.46-0.65
-  17 f 36 golem1: x 1.14-1.23 y 0.46-0.65
-  17 f 40 golem1: x 1.13-1.25 y 0.36-0.53
-  17 f 44 golem1: x 1.14-1.26 y 0.36-0.53
-  17 f 48 golem1: x 1.15-1.28 y 0.36-0.53
-  17 f 52 golem1: x 1.66-1.81 y 0.48-0.75
-  17 f 56 golem1: x 1.18-1.31 y 0.35-0.53
-  17 f 60 golem1: x 1.19-1.32 y 0.35-0.53
-  17 f 64 golem1: x 1.20-1.33 y 0.35-0.53
-  17 f 68 golem1: x 1.56-1.78 y 0.54-0.76
-  17 f 72 golem1: x 1.56-1.79 y 0.54-0.76
-  17 f 76 golem1: x 1.56-1.79 y 0.54-0.76
-  17 f 80 golem1: x 1.56-1.79 y 0.54-0.76
-  17 f 84 golem1: x 1.56-1.79 y 0.54-0.76
-  17 f 88 golem1: x -0.37--0.22 y 0.35-0.53
-  17 f 92 golem1: x -0.37--0.22 y 0.35-0.53
-  17 f 95 golem1: x -0.37--0.22 y 0.35-0.53
+  17 f  0 fam1: x 0.58-0.75 y 0.59-0.88
+  17 f  4 fam1: x 0.57-0.74 y 0.58-0.87
+  17 f  8 fam1: x 0.56-0.72 y 0.58-0.85
+  17 f 12 fam1: x 0.56-0.71 y 0.57-0.82
+  17 f 16 fam1: x 0.55-0.69 y 0.56-0.81
+  17 f 20 fam1: x 0.54-0.68 y 0.56-0.79
+  17 f 24 fam1: x 0.53-0.66 y 0.56-0.77
+  17 f 28 fam1: x 0.53-0.65 y 0.55-0.76
+  17 f 32 fam1: x 0.52-0.64 y 0.55-0.75
+  17 f 36 fam1: x 0.52-0.64 y 0.55-0.75
+  17 f 40 fam1: x 0.52-0.64 y 0.55-0.75
+  17 f 44 fam1: x 0.51-0.63 y 0.55-0.75
+  17 f 48 fam1: x 0.50-0.62 y 0.56-0.75
+  17 f 52 fam1: x 0.50-0.62 y 0.56-0.75
+  17 f 56 fam1: x 0.49-0.61 y 0.56-0.76
+  17 f 60 fam1: x 0.49-0.61 y 0.56-0.76
+  17 f 64 fam1: x 0.49-0.60 y 0.56-0.76
+  17 f 68 fam1: x 0.48-0.60 y 0.56-0.76
+  17 f 72 fam1: x 0.48-0.60 y 0.56-0.76
+  17 f 76 fam1: x 0.48-0.60 y 0.56-0.76
+  17 f 80 fam1: x 0.48-0.60 y 0.56-0.76
+  17 f 84 fam1: x 0.48-0.60 y 0.56-0.76
+  17 f 88 fam1: x 0.48-0.59 y 0.56-0.76
+  17 f 92 fam1: x 0.48-0.60 y 0.56-0.76
+  17 f 95 fam1: x 0.48-0.60 y 0.56-0.76
+  17 f  0 fam2: x 0.00-0.19 y 0.60-0.91
+  17 f  4 fam2: x 0.00-0.19 y 0.60-0.91
+  17 f  8 fam2: x 0.05-0.22 y 0.59-0.88
+  17 f 12 fam2: x 0.08-0.25 y 0.58-0.85
+  17 f 16 fam2: x 0.12-0.27 y 0.57-0.83
+  17 f 20 fam2: x 0.14-0.29 y 0.57-0.81
+  17 f 24 fam2: x 0.17-0.31 y 0.56-0.79
+  17 f 28 fam2: x 0.19-0.32 y 0.56-0.78
+  17 f 32 fam2: x 0.21-0.34 y 0.55-0.76
+  17 f 36 fam2: x 0.21-0.34 y 0.55-0.76
+  17 f 40 fam2: x 0.21-0.33 y 0.56-0.76
+  17 f 44 fam2: x 0.20-0.33 y 0.56-0.76
+  17 f 48 fam2: x 0.20-0.32 y 0.56-0.76
+  17 f 52 fam2: x 0.19-0.31 y 0.56-0.76
+  17 f 56 fam2: x 0.19-0.31 y 0.56-0.76
+  17 f 60 fam2: x 0.18-0.31 y 0.56-0.76
+  17 f 64 fam2: x 0.18-0.30 y 0.56-0.76
+  17 f 68 fam2: x 0.18-0.30 y 0.56-0.76
+  17 f 72 fam2: x 0.18-0.30 y 0.56-0.76
+  17 f 76 fam2: x 0.18-0.30 y 0.56-0.76
+  17 f 80 fam2: x 0.17-0.30 y 0.56-0.76
+  17 f 84 fam2: x 0.17-0.30 y 0.56-0.76
+  17 f 88 fam2: x 0.17-0.30 y 0.56-0.76
+  17 f 92 fam2: x 0.17-0.30 y 0.56-0.76
+  17 f 95 fam2: x 0.17-0.30 y 0.56-0.76
+  17 f  0 vkid: x 0.29-0.45 y 0.72-0.86
+  17 f  4 vkid: x 0.29-0.45 y 0.72-0.86
+  17 f  8 vkid: x 0.30-0.46 y 0.71-0.85
+  17 f 12 vkid: x 0.31-0.46 y 0.70-0.83
+  17 f 16 vkid: x 0.32-0.46 y 0.69-0.82
+  17 f 20 vkid: x 0.33-0.47 y 0.68-0.80
+  17 f 24 vkid: x 0.34-0.47 y 0.67-0.79
+  17 f 28 vkid: x 0.34-0.47 y 0.66-0.77
+  17 f 32 vkid: x 0.35-0.47 y 0.66-0.76
+  17 f 36 vkid: x 0.35-0.47 y 0.65-0.76
+  17 f 40 vkid: x 0.35-0.47 y 0.65-0.76
+  17 f 44 vkid: x 0.34-0.46 y 0.65-0.76
+  17 f 48 vkid: x 0.34-0.45 y 0.66-0.76
+  17 f 52 vkid: x 0.33-0.45 y 0.66-0.76
+  17 f 56 vkid: x 0.32-0.44 y 0.66-0.76
+  17 f 60 vkid: x 0.32-0.44 y 0.66-0.76
+  17 f 64 vkid: x 0.32-0.43 y 0.66-0.76
+  17 f 68 vkid: x 0.32-0.43 y 0.66-0.76
+  17 f 72 vkid: x 0.31-0.43 y 0.66-0.76
+  17 f 76 vkid: x 0.31-0.43 y 0.66-0.76
+  17 f 80 vkid: x 0.31-0.43 y 0.66-0.76
+  17 f 84 vkid: x 0.31-0.43 y 0.66-0.76
+  17 f 88 vkid: x 0.31-0.43 y 0.66-0.76
+  17 f 92 vkid: x 0.31-0.43 y 0.66-0.76
+  17 f 95 vkid: x 0.31-0.43 y 0.66-0.76
+  17 f  0 golem1: x 0.84-0.91 y 0.46-0.63
+  17 f  4 golem1: x 0.84-0.91 y 0.46-0.63
+  17 f  8 golem1: x 0.84-0.91 y 0.46-0.63
+  17 f 12 golem1: x 0.84-0.91 y 0.46-0.63
+  17 f 16 golem1: x 0.84-0.91 y 0.46-0.63
+  17 f 20 golem1: x 0.84-0.92 y 0.46-0.63
+  17 f 24 golem1: x 0.85-0.92 y 0.46-0.63
+  17 f 28 golem1: x 0.85-0.93 y 0.46-0.63
+  17 f 32 golem1: x 0.86-0.94 y 0.46-0.63
+  17 f 36 golem1: x 0.87-0.95 y 0.46-0.63
+  17 f 40 golem1: x 0.89-0.96 y 0.45-0.62
+  17 f 44 golem1: x 0.90-0.98 y 0.45-0.62
+  17 f 48 golem1: x 0.92-1.00 y 0.45-0.62
+  17 f 52 golem1: x 0.94-1.02 y 0.44-0.62
+  17 f 56 golem1: x 0.95-1.03 y 0.44-0.61
+  17 f 60 golem1: x 0.96-1.05 y 0.44-0.61
+  17 f 64 golem1: x 0.97-1.06 y 0.44-0.61
+  17 f 68 golem1: x 0.98-1.07 y 0.44-0.61
+  17 f 72 golem1: x 0.99-1.07 y 0.43-0.61
+  17 f 76 golem1: x 0.99-1.08 y 0.43-0.61
+  17 f 80 golem1: x 0.99-1.08 y 0.43-0.61
+  17 f 84 golem1: x 1.00-1.08 y 0.43-0.61
+  17 f 88 golem1: x 1.00-1.08 y 0.43-0.61
+  17 f 92 golem1: x 1.00-1.08 y 0.43-0.61
+  17 f 95 golem1: x 1.00-1.08 y 0.43-0.61
   18 f  0 me: x -7.91--3.64 y 6.03-12.22
   18 f  4 me: x -7.91--3.64 y 6.03-12.22
   18 f  8 me: x -7.95--3.65 y 6.04-12.28
@@ -1782,8 +1828,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   26 f 92 ravager: x 0.93-1.05 y 0.50-0.64
   26 f 96 ravager: x 0.93-1.05 y 0.50-0.64
   26 f 99 ravager: x 0.94-1.05 y 0.50-0.63
-  27 f  0 brother: x 0.30-0.70 y 0.19-0.75
-  27 f  4 brother: x 0.30-0.70 y 0.19-0.75
+  27 f  0 brother: x 0.31-0.69 y 0.19-0.77
+  27 f  4 brother: x 0.31-0.69 y 0.19-0.77
+  27 f  8 brother: x 0.31-0.69 y 0.19-0.77
   27 f 12 brother: x 0.31-0.69 y 0.19-0.77
   27 f 16 brother: x 0.31-0.69 y 0.19-0.78
   27 f 20 brother: x 0.31-0.69 y 0.19-0.79
@@ -1792,9 +1839,9 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   27 f 32 brother: x 0.29-0.71 y 0.19-0.85
   27 f 36 brother: x 0.28-0.72 y 0.19-0.89
   27 f 40 brother: x 0.26-0.74 y 0.19-0.93
-  27 f 44 brother: x 0.24-0.76 y 0.19-0.95
-  27 f 48 brother: x 0.23-0.77 y 0.19-0.98
-  27 f 52 brother: x 0.22-0.78 y 0.19-1.01
+  27 f 44 brother: x 0.25-0.75 y 0.19-0.97
+  27 f 48 brother: x 0.24-0.76 y 0.19-1.00
+  27 f 52 brother: x 0.23-0.77 y 0.19-1.03
   27 f 56 brother: x 0.23-0.77 y 0.19-1.05
   27 f 60 brother: x 0.22-0.78 y 0.19-1.06
   27 f 64 brother: x 0.22-0.78 y 0.19-1.07
@@ -1802,67 +1849,69 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   27 f 72 brother: x 0.22-0.78 y 0.19-1.08
   27 f 76 brother: x 0.22-0.78 y 0.19-1.08
   27 f 78 brother: x 0.22-0.78 y 0.19-1.08
-  27 f  8 baker: x 0.35-0.65 y 0.07-0.53
-  27 f 12 baker: x 0.66-0.95 y 0.20-0.67
-  27 f 16 baker: x 0.69-0.99 y 0.20-0.67
-  27 f 20 baker: x 0.73-1.03 y 0.20-0.68
-  27 f 24 baker: x 0.76-1.09 y 0.19-0.72
-  27 f 28 baker: x 0.78-1.15 y 0.17-0.77
-  27 f 32 baker: x 0.81-1.19 y 0.17-0.80
-  27 f 36 baker: x 0.85-1.26 y 0.17-0.83
-  27 f 40 baker: x 0.90-1.33 y 0.16-0.88
-  27 f 44 baker: x 0.73-1.18 y 0.15-0.83
-  27 f 48 baker: x 0.77-1.24 y 0.15-0.86
-  27 f 52 baker: x 0.80-1.29 y 0.14-0.89
-  27 f 56 baker: x 0.83-1.28 y 0.19-0.96
-  27 f 60 baker: x 0.85-1.31 y 0.19-0.97
-  27 f 64 baker: x 0.86-1.33 y 0.19-0.98
-  27 f 68 baker: x 0.86-1.34 y 0.19-0.98
-  27 f 72 baker: x 0.87-1.34 y 0.18-0.99
-  27 f 76 baker: x 0.87-1.34 y 0.18-0.99
-  27 f 78 baker: x 0.87-1.34 y 0.18-0.99
-  27 f  0 me: x 0.22-2.39 y 0.37-2.23
-  27 f  4 me: x 0.05-1.36 y 0.28-1.68
-  27 f  8 me: x -0.04-0.92 y 0.56-1.40
-  27 f 12 me: x -0.71--0.04 y 0.08-1.00
-  27 f 16 me: x -0.46-0.09 y 0.13-0.91
-  27 f 20 me: x -0.28-0.19 y 0.16-0.85
-  27 f 24 me: x -0.31-0.17 y 0.16-0.86
-  27 f 28 me: x -0.34-0.15 y 0.16-0.88
-  27 f 32 me: x -0.38-0.12 y 0.16-0.91
-  27 f 36 me: x -0.42-0.09 y 0.16-0.94
-  27 f 40 me: x -0.47-0.05 y 0.17-0.97
-  27 f 44 me: x -0.56-0.15 y 0.17-1.11
-  27 f 48 me: x -0.62-0.11 y 0.17-1.13
-  27 f 52 me: x -0.66-0.08 y 0.17-1.15
-  27 f 56 me: x -0.63-0.03 y 0.12-1.16
-  27 f 60 me: x -0.65-0.02 y 0.12-1.17
-  27 f 64 me: x -0.67-0.01 y 0.12-1.17
-  27 f 68 me: x -0.68-0.00 y 0.12-1.18
-  27 f 72 me: x -0.68-0.00 y 0.12-1.18
-  27 f 76 me: x -0.68-0.00 y 0.12-1.18
-  27 f 78 me: x -0.68-0.00 y 0.12-1.18
-  27 f  0 friend: behind the camera
-  27 f  4 friend: behind the camera
-  27 f  8 friend: behind the camera
-  27 f 12 friend: x -3.73--1.82 y -1.54-0.65
-  27 f 16 friend: x -2.34--1.13 y -0.95-0.58
-  27 f 20 friend: x -1.62--0.74 y -0.65-0.53
-  27 f 24 friend: x -1.69--0.80 y -0.66-0.54
-  27 f 28 friend: x -1.78--0.89 y -0.66-0.54
-  27 f 32 friend: x -1.89--1.01 y -0.67-0.55
-  27 f 36 friend: x -2.00--1.13 y -0.67-0.55
-  27 f 40 friend: x -2.09--1.26 y -0.65-0.56
-  27 f 44 friend: x -3.51--1.21 y -1.43-0.97
-  27 f 48 friend: x -3.71--1.43 y -1.43-0.96
-  27 f 52 friend: x -3.83--1.59 y -1.42-0.96
-  27 f 56 friend: x -2.93--1.65 y -1.29-0.64
-  27 f 60 friend: x -2.99--1.70 y -1.27-0.64
-  27 f 64 friend: x -3.02--1.73 y -1.26-0.64
-  27 f 68 friend: x -3.04--1.74 y -1.25-0.64
-  27 f 72 friend: x -3.05--1.75 y -1.25-0.64
-  27 f 76 friend: x -3.05--1.75 y -1.25-0.64
-  27 f 78 friend: x -3.05--1.75 y -1.25-0.64
+  27 f  0 baker: x 0.70-1.04 y 0.17-0.72
+  27 f  4 baker: x 0.78-1.10 y 0.18-0.69
+  27 f  8 baker: x 0.81-1.13 y 0.18-0.69
+  27 f 12 baker: x 0.84-1.16 y 0.19-0.69
+  27 f 16 baker: x 0.88-1.20 y 0.19-0.70
+  27 f 20 baker: x 0.92-1.25 y 0.19-0.70
+  27 f 24 baker: x 0.89-1.25 y 0.17-0.75
+  27 f 28 baker: x 0.86-1.26 y 0.15-0.79
+  27 f 32 baker: x 0.88-1.30 y 0.15-0.82
+  27 f 36 baker: x 0.91-1.34 y 0.15-0.86
+  27 f 40 baker: x 0.95-1.40 y 0.15-0.90
+  27 f 44 baker: x 0.98-1.45 y 0.14-0.95
+  27 f 48 baker: x 1.00-1.50 y 0.14-0.98
+  27 f 52 baker: x 1.02-1.53 y 0.14-1.01
+  27 f 56 baker: x 1.04-1.56 y 0.13-1.03
+  27 f 60 baker: x 1.05-1.58 y 0.13-1.04
+  27 f 64 baker: x 1.05-1.60 y 0.13-1.05
+  27 f 68 baker: x 1.05-1.61 y 0.13-1.05
+  27 f 72 baker: x 1.06-1.61 y 0.13-1.06
+  27 f 76 baker: x 1.06-1.61 y 0.13-1.06
+  27 f 78 baker: x 1.06-1.61 y 0.13-1.06
+  27 f  0 me: x -2.85--1.62 y -0.06-1.28
+  27 f  4 me: x -1.91--1.00 y 0.03-1.11
+  27 f  8 me: x -1.29--0.58 y 0.08-1.00
+  27 f 12 me: x -0.86--0.27 y 0.12-0.91
+  27 f 16 me: x -0.54--0.04 y 0.15-0.85
+  27 f 20 me: x -0.29-0.15 y 0.18-0.81
+  27 f 24 me: x -0.31-0.14 y 0.18-0.83
+  27 f 28 me: x -0.33-0.12 y 0.18-0.85
+  27 f 32 me: x -0.36-0.10 y 0.18-0.87
+  27 f 36 me: x -0.40-0.08 y 0.18-0.91
+  27 f 40 me: x -0.45-0.05 y 0.18-0.95
+  27 f 44 me: x -0.49-0.03 y 0.18-0.99
+  27 f 48 me: x -0.52-0.01 y 0.18-1.01
+  27 f 52 me: x -0.55--0.00 y 0.18-1.04
+  27 f 56 me: x -0.57--0.01 y 0.19-1.05
+  27 f 60 me: x -0.58--0.02 y 0.19-1.07
+  27 f 64 me: x -0.59--0.02 y 0.19-1.07
+  27 f 68 me: x -0.60--0.02 y 0.19-1.08
+  27 f 72 me: x -0.60--0.02 y 0.19-1.08
+  27 f 76 me: x -0.60--0.02 y 0.19-1.08
+  27 f 78 me: x -0.60--0.02 y 0.19-1.08
+  27 f  0 friend: x -13.31--7.38 y -3.22-0.83
+  27 f  4 friend: x -6.85--4.22 y -1.68-0.67
+  27 f  8 friend: x -4.30--2.70 y -1.07-0.59
+  27 f 12 friend: x -2.93--1.81 y -0.74-0.55
+  27 f 16 friend: x -2.08--1.23 y -0.54-0.52
+  27 f 20 friend: x -1.50--0.82 y -0.41-0.50
+  27 f 24 friend: x -1.55--0.86 y -0.42-0.50
+  27 f 28 friend: x -1.61--0.92 y -0.43-0.51
+  27 f 32 friend: x -1.69--0.99 y -0.45-0.52
+  27 f 36 friend: x -1.79--1.08 y -0.47-0.53
+  27 f 40 friend: x -1.89--1.18 y -0.49-0.55
+  27 f 44 friend: x -1.97--1.27 y -0.51-0.56
+  27 f 48 friend: x -2.03--1.34 y -0.51-0.57
+  27 f 52 friend: x -2.08--1.38 y -0.52-0.58
+  27 f 56 friend: x -2.13--1.40 y -0.52-0.58
+  27 f 60 friend: x -2.15--1.41 y -0.52-0.59
+  27 f 64 friend: x -2.17--1.42 y -0.52-0.59
+  27 f 68 friend: x -2.18--1.43 y -0.52-0.59
+  27 f 72 friend: x -2.19--1.43 y -0.52-0.59
+  27 f 76 friend: x -2.19--1.43 y -0.52-0.59
+  27 f 78 friend: x -2.19--1.43 y -0.52-0.59
   28 f  0 brother: x 0.06-0.70 y 0.17-0.96
   28 f  4 brother: x 0.06-0.71 y 0.17-0.96
   28 f  8 brother: x 0.06-0.71 y 0.17-0.97
@@ -2184,7 +2233,95 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   33 f 84 me: x -0.16-0.11 y 0.23-0.63
   33 f 87 me: x -0.16-0.11 y 0.23-0.63
   34 f  0 friend: x 0.22-0.78 y 0.19-1.06
-  34 f  4 friend: x 0.22-0.78 y 0.19-1.06
+  34 f  4 friend: x 0.22-0.78 y 0.19-1.06staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/short  (36 shots, step 3)
+shot   set                              frames  result
+01     a01                              0-94    WARN 1  (LOOK_UNDERGROUND)
+02     a02                             95-219   WARN 2  (BEHIND SAFE_ZONE)
+03     a03                            220-312   WARN 1  (LOOK_UNDERGROUND)
+04     a04                            313-373   WARN 4  (LOOK_UNDERGROUND SAFE_ZONE)
+05     a05                            374-448   WARN 1  (OUT_OF_SET)
+06     a06                            449-518   WARN 2  (SAFE_ZONE)
+07     a07                            519-641   WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
+08     a08                            642-729   FAIL 1, WARN 3  (SEE)
+09     a09                            730-843   FAIL 2, WARN 10  (BLOCKED SEE)
+10     a10                            844-938   WARN 1  (SAFE_ZONE)
+11     a11                            939-1032  FAIL 1, WARN 4  (SEE_BLOCKED)
+12     a12                           1033-1132  FAIL 1, WARN 2  (HEAD_CUT)
+13     a13                           1133-1204  FAIL 1, WARN 1  (SEE)
+14     a14                           1205-1264  FAIL 1, WARN 1  (OPEN)
+15     a15                           1265-1391  WARN 1  (BLOCKED)
+16     a16                           1392-1492  WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
+17     a17                           1493-1588  WARN 2  (OUT_OF_SET SAFE_ZONE)
+18     a18                           1589-1679  WARN 1  (SAFE_ZONE)
+19     a19                           1680-1746  FAIL 3, WARN 3  (HEAD_CUT SEE SEE_BLOCKED)
+20     a20                           1747-1870  FAIL 1, WARN 1  (HEAD_CUT)
+21     a21                           1871-1999  FAIL 1, WARN 4  (SEE)
+22     a22                           2000-2090  WARN 1  (FACING)
+23     a23                           2091-2169  FAIL 1, WARN 4  (SEE)
+24     a24                           2170-2283  WARN 3  (SAFE_ZONE)
+25     a25                           2284-2363  WARN 1  (SAFE_ZONE)
+26     a26                           2364-2463  FAIL 2, WARN 27  (SEE)
+27     a27                           2464-2542  WARN 3  (BLOCKED SAFE_ZONE)
+28     a28                           2543-2613  WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
+29     a29                           2614-2678  WARN 5  (LOOK_UNDERGROUND SAFE_ZONE)
+30     a30                           2679-2811  WARN 4  (BEHIND LOOK_UNDERGROUND SAFE_ZONE)
+31     a31                           2812-2920  WARN 2  (SAFE_ZONE)
+32     a32                           2921-3008  WARN 2  (SAFE_ZONE)
+33     a33                           3009-3096  WARN 3  (LOOK_UNDERGROUND SAFE_ZONE)
+34     a34                           3097-3194  WARN 1  (SAFE_ZONE)
+35     a35                           3195-3289  WARN 1  (SAFE_ZONE)
+36     a36                           3290-3365  WARN 2  (LOOK_UNDERGROUND OUT_OF_SET)
+
+FAIL 08 f50         brother    SEE        brother not visible (off screen, behind the lens or behind a block) in 44 % of f0-87
+FAIL 09 f62-96      ravager    BLOCKED    head and chest hidden by a block (7.4 m / 7.4 m from the lens)  [worst f62]
+FAIL 09 f64         evoker     SEE        evoker not visible (off screen, behind the lens or behind a block) in 100 % of f64-113
+FAIL 11 f42         friend     SEE_BLOCKED another figure stands between camera and friend in 56 % of f0-93 (re-stage off-axis / 2-shot)
+FAIL 12 f56         me         HEAD_CUT   head cut by the frame edge (head x -0.03-0.24, y 0.26-0.41)
+FAIL 13 f12         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 84 % of f0-71
+FAIL 14 f0          camera     OPEN       frame 0 shows no figure and no `see` point (sky 0 %, wall within 4 m 89 % of the frame)
+FAIL 19 f0          brother    SEE_BLOCKED another figure stands between camera and brother in 64 % of f0-66 (re-stage off-axis / 2-shot)
+FAIL 19 f48         me         HEAD_CUT   head cut by the frame edge (head x -0.16-0.12, y 0.37-0.53)
+FAIL 19 f48         me         SEE        me not visible (off screen, behind the lens or behind a block) in 29 % of f0-66
+FAIL 20 f78-123     me         HEAD_CUT   head cut by the frame edge (head x 0.05-0.18, y 0.94-1.00)  [worst f78]
+FAIL 21 f12         vex1       SEE        vex1 not visible (off screen, behind the lens or behind a block) in 38 % of f12-58
+FAIL 23 f15         vex1       SEE        vex1 not visible (off screen, behind the lens or behind a block) in 88 % of f15-78
+FAIL 26 f42         golem1     SEE        golem1 not visible (off screen, behind the lens or behind a block) in 55 % of f41-99
+FAIL 26 f72         ravager    SEE        ravager not visible (off screen, behind the lens or behind a block) in 43 % of f41-99
+FAIL 02 CAM_TELEPORT jumped pos 13.19m / look 11.80m from 01 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 03 CAM_TELEPORT jumped pos 8.77m / look 5.89m from 02 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 04 CAM_TELEPORT jumped pos 1.66m / look 6.36m from 03 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 05 CAM_TELEPORT jumped pos 16.93m / look 15.54m from 04 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 06 CAM_TELEPORT jumped pos 19.26m / look 18.29m from 05 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 07 CAM_TELEPORT jumped pos 12.59m / look 7.99m from 06 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 09 CAM_TELEPORT jumped pos 5.98m / look 9.49m from 08 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 10 CAM_TELEPORT jumped pos 17.32m / look 12.25m from 09 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 11 CAM_TELEPORT jumped pos 2.38m / look 2.75m from 10 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 12 CAM_TELEPORT jumped pos 3.65m / look 7.90m from 11 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 13 CAM_TELEPORT jumped pos 29.14m / look 34.84m from 12 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 14 CAM_TELEPORT jumped pos 0.45m / look 0.12m from 13 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 15 CAM_TELEPORT jumped pos 39.68m / look 39.68m from 14 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 16 CAM_TELEPORT jumped pos 52.65m / look 46.83m from 15 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 17 CAM_TELEPORT jumped pos 27.39m / look 9.43m from 16 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 18 CAM_TELEPORT jumped pos 30.75m / look 15.60m from 17 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 19 CAM_TELEPORT jumped pos 43.45m / look 46.48m from 18 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 21 CAM_TELEPORT jumped pos 5.12m / look 3.48m from 20 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 22 CAM_TELEPORT jumped pos 14.31m / look 13.73m from 21 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 24 CAM_TELEPORT jumped pos 4.35m / look 7.23m from 23 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 26 CAM_TELEPORT jumped pos 9.64m / look 11.74m from 25 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 27 CAM_TELEPORT jumped pos 9.84m / look 19.72m from 26 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 28 CAM_TELEPORT jumped pos 5.05m / look 14.22m from 27 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 30 CAM_TELEPORT jumped pos 4.29m / look 4.26m from 29 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 31 CAM_TELEPORT jumped pos 4.32m / look 7.68m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 33 CAM_TELEPORT jumped pos 2.95m / look 3.25m from 32 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 34 CAM_TELEPORT jumped pos 6.09m / look 6.01m from 33 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 35 CAM_TELEPORT jumped pos 1.99m / look 1.93m from 34 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 36 CAM_TELEPORT jumped pos 1.56m / look 1.58m from 35 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL EXCESS_CUTS 10 hard cuts exceeds Zack D continuous maxCuts=3 (internal: 02@65, 09@62, 12@56, 15@55, 21@59, 26@39, 34@44)
+(110 WARN lines hidden; -v shows them)
+(not WARNed: 486 samples of figures mostly off frame or far specks, 0 of far / occluded extras behind blocks)
+
+TOTAL: 45 FAIL, 110 WARN over 36 shots -> FAIL
+
   34 f  8 friend: x 0.22-0.79 y 0.19-1.06
   34 f 12 friend: x 0.21-0.79 y 0.19-1.07
   34 f 16 friend: x 0.21-0.79 y 0.19-1.09
@@ -2230,102 +2367,7 @@ in-this-town-my-best-friend-stole-my-totem-before-the-horn/short: sections none 
   34 f 88 keeper: x -0.36--0.09 y 0.22-0.63
   34 f 92 keeper: x -0.36--0.09 y 0.22-0.63
   34 f 96 keeper: x -0.36--0.09 y 0.22-0.63
-  34 f 97 keeper: x -0.36--0.09 y 0.22-0.63staging check: /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-my-best-friend-stole-my-totem-before-the-horn/short  (36 shots, step 3)
-shot   set                              frames  result
-01     a01                              0-94    WARN 1  (LOOK_UNDERGROUND)
-02     a02                             95-219   WARN 2  (BEHIND SAFE_ZONE)
-03     a03                            220-312   WARN 1  (LOOK_UNDERGROUND)
-04     a04                            313-373   WARN 4  (LOOK_UNDERGROUND SAFE_ZONE)
-05     a05                            374-448   WARN 1  (OUT_OF_SET)
-06     a06                            449-518   WARN 2  (SAFE_ZONE)
-07     a07                            519-641   WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
-08     a08                            642-729   FAIL 1, WARN 3  (SEE)
-09     a09                            730-843   FAIL 2, WARN 10  (BLOCKED SEE)
-10     a10                            844-938   FAIL 1, WARN 2  (HEAD_CUT)
-11     a11                            939-1032  FAIL 1, WARN 4  (SEE_BLOCKED)
-12     a12                           1033-1132  FAIL 1, WARN 2  (HEAD_CUT)
-13     a13                           1133-1204  FAIL 1, WARN 1  (SEE)
-14     a14                           1205-1264  FAIL 1, WARN 1  (OPEN)
-15     a15                           1265-1391  WARN 1  (BLOCKED)
-16     a16                           1392-1492  FAIL 1, WARN 2  (CAM_SOLID)
-17     a17                           1493-1588  FAIL 5, WARN 10  (BLOCKED CAM_SOLID SEE WALL)
-18     a18                           1589-1679  WARN 1  (SAFE_ZONE)
-19     a19                           1680-1746  FAIL 3, WARN 3  (HEAD_CUT SEE SEE_BLOCKED)
-20     a20                           1747-1870  FAIL 1, WARN 1  (HEAD_CUT)
-21     a21                           1871-1999  FAIL 1, WARN 4  (SEE)
-22     a22                           2000-2090  WARN 1  (FACING)
-23     a23                           2091-2169  FAIL 1, WARN 4  (SEE)
-24     a24                           2170-2283  WARN 3  (SAFE_ZONE)
-25     a25                           2284-2363  WARN 1  (SAFE_ZONE)
-26     a26                           2364-2463  FAIL 2, WARN 27  (SEE)
-27     a27                           2464-2542  FAIL 1, WARN 7  (CAM_SOLID)
-28     a28                           2543-2613  WARN 2  (LOOK_UNDERGROUND SAFE_ZONE)
-29     a29                           2614-2678  WARN 5  (LOOK_UNDERGROUND SAFE_ZONE)
-30     a30                           2679-2811  WARN 4  (BEHIND LOOK_UNDERGROUND SAFE_ZONE)
-31     a31                           2812-2920  WARN 2  (SAFE_ZONE)
-32     a32                           2921-3008  WARN 2  (SAFE_ZONE)
-33     a33                           3009-3096  WARN 3  (LOOK_UNDERGROUND SAFE_ZONE)
-34     a34                           3097-3194  WARN 1  (SAFE_ZONE)
-35     a35                           3195-3289  WARN 1  (SAFE_ZONE)
-36     a36                           3290-3365  WARN 2  (LOOK_UNDERGROUND OUT_OF_SET)
-
-FAIL 08 f50         brother    SEE        brother not visible (off screen, behind the lens or behind a block) in 44 % of f0-87
-FAIL 09 f62-96      ravager    BLOCKED    head and chest hidden by a block (7.4 m / 7.4 m from the lens)  [worst f62]
-FAIL 09 f64         evoker     SEE        evoker not visible (off screen, behind the lens or behind a block) in 100 % of f64-113
-FAIL 10 f20-94      baker      HEAD_CUT   head cut by the frame edge (head x 0.81-1.03, y 0.30-0.42)  [worst f20]
-FAIL 11 f42         friend     SEE_BLOCKED another figure stands between camera and friend in 56 % of f0-93 (re-stage off-axis / 2-shot)
-FAIL 12 f56         me         HEAD_CUT   head cut by the frame edge (head x -0.03-0.24, y 0.26-0.41)
-FAIL 13 f12         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 84 % of f0-71
-FAIL 14 f0          camera     OPEN       frame 0 shows no figure and no `see` point (sky 0 %, wall within 4 m 89 % of the frame)
-FAIL 16 f36         camera     CAM_SOLID  camera at (4.76, 2.30, 7.96) inside a solid block (cell [4, 2, 7])
-FAIL 17 f39         see0       SEE        see0 not visible (off screen, behind the lens or behind a block) in 57 % of f0-95
-FAIL 17 f40-81      fam1       BLOCKED    head and chest hidden by a block (3.6 m / 3.7 m from the lens)  [worst f40]
-FAIL 17 f40         fam1       SEE        fam1 not visible (off screen, behind the lens or behind a block) in 43 % of f0-95
-FAIL 17 f50-52      camera     CAM_SOLID  camera at (-14.18, 5.15, -11.58) inside a solid block (cell [-15, 5, -12])  [worst f50]
-FAIL 17 f70         camera     WALL       34/45 rays hit a solid block within 2.0 m (wall fills the frame)
-FAIL 19 f0          brother    SEE_BLOCKED another figure stands between camera and brother in 64 % of f0-66 (re-stage off-axis / 2-shot)
-FAIL 19 f48         me         HEAD_CUT   head cut by the frame edge (head x -0.16-0.12, y 0.37-0.53)
-FAIL 19 f48         me         SEE        me not visible (off screen, behind the lens or behind a block) in 29 % of f0-66
-FAIL 20 f78-123     me         HEAD_CUT   head cut by the frame edge (head x 0.05-0.18, y 0.94-1.00)  [worst f78]
-FAIL 21 f12         vex1       SEE        vex1 not visible (off screen, behind the lens or behind a block) in 38 % of f12-58
-FAIL 23 f15         vex1       SEE        vex1 not visible (off screen, behind the lens or behind a block) in 88 % of f15-78
-FAIL 26 f42         golem1     SEE        golem1 not visible (off screen, behind the lens or behind a block) in 55 % of f41-99
-FAIL 26 f72         ravager    SEE        ravager not visible (off screen, behind the lens or behind a block) in 43 % of f41-99
-FAIL 27 f9          camera     CAM_SOLID  camera within 0.25 m of a solid face (near-clip risk)
-FAIL 02 CAM_TELEPORT jumped pos 13.19m / look 11.80m from 01 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 03 CAM_TELEPORT jumped pos 8.77m / look 5.89m from 02 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 04 CAM_TELEPORT jumped pos 1.66m / look 6.36m from 03 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 05 CAM_TELEPORT jumped pos 16.93m / look 15.54m from 04 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 06 CAM_TELEPORT jumped pos 19.26m / look 18.29m from 05 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 07 CAM_TELEPORT jumped pos 12.59m / look 7.99m from 06 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 09 CAM_TELEPORT jumped pos 5.98m / look 9.49m from 08 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 10 CAM_TELEPORT jumped pos 22.48m / look 6.73m from 09 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 11 CAM_TELEPORT jumped pos 8.20m / look 7.31m from 10 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 12 CAM_TELEPORT jumped pos 3.65m / look 7.90m from 11 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 13 CAM_TELEPORT jumped pos 29.14m / look 34.84m from 12 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 14 CAM_TELEPORT jumped pos 0.45m / look 0.12m from 13 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 15 CAM_TELEPORT jumped pos 39.68m / look 39.68m from 14 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 16 CAM_TELEPORT jumped pos 56.64m / look 43.34m from 15 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 17 CAM_TELEPORT jumped pos 28.22m / look 12.78m from 16 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 18 CAM_TELEPORT jumped pos 12.22m / look 10.60m from 17 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 19 CAM_TELEPORT jumped pos 43.45m / look 46.48m from 18 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 21 CAM_TELEPORT jumped pos 5.12m / look 3.48m from 20 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 22 CAM_TELEPORT jumped pos 14.31m / look 13.73m from 21 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 24 CAM_TELEPORT jumped pos 4.35m / look 7.23m from 23 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 26 CAM_TELEPORT jumped pos 9.64m / look 11.74m from 25 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 27 CAM_TELEPORT jumped pos 8.75m / look 18.23m from 26 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 28 CAM_TELEPORT jumped pos 5.10m / look 14.53m from 27 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 30 CAM_TELEPORT jumped pos 4.29m / look 4.26m from 29 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 31 CAM_TELEPORT jumped pos 4.32m / look 7.68m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 33 CAM_TELEPORT jumped pos 2.95m / look 3.25m from 32 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 34 CAM_TELEPORT jumped pos 6.09m / look 6.01m from 33 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 35 CAM_TELEPORT jumped pos 1.99m / look 1.93m from 34 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 36 CAM_TELEPORT jumped pos 1.56m / look 1.58m from 35 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-(123 WARN lines hidden; -v shows them)
-(not WARNed: 517 samples of figures mostly off frame or far specks, 0 of far / occluded extras behind blocks)
-
-TOTAL: 52 FAIL, 123 WARN over 36 shots -> FAIL
-
+  34 f 97 keeper: x -0.36--0.09 y 0.22-0.63
   34 f  0 brother: x -1.98--0.39 y -0.14-1.97
   34 f  4 brother: x -1.98--0.38 y -0.14-1.97
   34 f  8 brother: x -1.97--0.37 y -0.14-1.98
@@ -2439,4 +2481,4 @@ TOTAL: 52 FAIL, 123 WARN over 36 shots -> FAIL
   36 f 68 golem1: x -3.73--3.10 y -0.01-0.58
   36 f 72 golem1: x -3.73--3.09 y -0.01-0.58
   36 f 75 golem1: x -3.73--3.09 y -0.01-0.58
-framing check: 2276 out-of-zone samples
+framing check: 2325 out-of-zone samples

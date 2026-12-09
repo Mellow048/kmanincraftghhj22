@@ -7,8 +7,8 @@ wrote anchors.json (36 shots)
 [safecraft WARN] Shot 03: ['drillguard', 'guard2'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 03: 'keeper' teleported 2.8m ON CAMERA without a cut/travel ([-11.9, 0.0, 1.5] -> [-9.1, 0.0, 1.7])!
 [safecraft WARN] Shot 04: ['guard1', 'keeper'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
-[safecraft WARN] Shot 04: 'me' teleported 4.7m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.4, 0.0, 6.0])!
 [safecraft WARN] Shot 04: 'friend' teleported 3.9m ON CAMERA without a cut/travel ([-8.4, 0.0, 2.9] -> [-5.2, 0.0, 5.2])!
+[safecraft WARN] Shot 04: 'me' teleported 4.7m ON CAMERA without a cut/travel ([-9.8, 0.0, 2.8] -> [-6.4, 0.0, 6.0])!
 [safecraft WARN] Shot 05: ['brother', 'friend', 'me'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 06: ['fam1'] disappeared in same spot/scene (gate-watch) — keep characters persistent!
 [safecraft WARN] Shot 09: ['baker', 'brother', 'fam2', 'friend', 'me'] disappeared in same spot/scene (river-market) — keep characters persistent!
