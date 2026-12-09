@@ -32,7 +32,7 @@ shot   set                              frames  result
 28     a28                           2245-2351  FAIL 4, WARN 3  (CAM_SOLID FLOAT SEE SEE_BLOCKED)
 29     a29                           2352-2447  FAIL 6, WARN 2  (FACING FLOAT SEE SEE_BLOCKED)
 30     a30                           2448-2530  WARN 1  (LOOK_UNDERGROUND)
-31     a31                           2531-2622  FAIL 5, WARN 3  (BLOCKED CAM_SOLID HEAD_CUT SEE_BLOCKED WALL)
+31     a31                           2531-2622  FAIL 1, WARN 3  (SEE_BLOCKED)
 32     a32                           2623-2719  WARN 1  (SAFE_ZONE)
 33     a33                           2720-2806  FAIL 1, WARN 5  (SEE)
 34     a34                           2807-2917  FAIL 1, WARN 2  (SEE_BLOCKED)
@@ -157,14 +157,10 @@ FAIL 29 f14         dad        SEE_BLOCKED another figure stands between camera 
 FAIL 29 f14         me         SEE_BLOCKED another figure stands between camera and me in 68 % of f14-95 (re-stage off-axis / 2-shot)
 FAIL 29 f18         hunt1      SEE        hunt1 not visible (off screen, behind the lens or behind a block) in 100 % of f18-95
 WARN 30 f0-82       camera     LOOK_UNDERGROUND camera look.y=-3.11 aims underground while pos.y=1.59  [worst f0]
-WARN 31 f0-44       dad        BLOCKED    head and chest hidden by a block (1.4 m / 1.4 m from the lens)  [worst f0]
-WARN 31 f0-91       camera     LOOK_UNDERGROUND camera look.y=-4.02 aims underground while pos.y=2.17  [worst f0]
-WARN 31 f0-18       me         SAFE_ZONE  box x 0.40-0.98 y -0.01-0.65 (zone x 0.04-0.84, y 0.08-0.75)  [worst f0]
-FAIL 31 f0          see0       SEE_BLOCKED another figure stands between camera and see0 in 52 % of f0-91 (re-stage off-axis / 2-shot)
-FAIL 31 f20-91      me         HEAD_CUT   head cut by the frame edge (head x 0.45-0.92, y -0.01-0.23)  [worst f20]
-FAIL 31 f44-46      me         BLOCKED    head and chest hidden by a block (0.2 m / 0.3 m from the lens)  [worst f44]
-FAIL 31 f44-45      camera     CAM_SOLID  camera at (2.25, 2.13, 2.61) inside a solid block (cell [2, 2, 2])  [worst f45]
-FAIL 31 f44         camera     WALL       45/45 rays hit a solid block within 2.0 m (wall fills the frame)
+WARN 31 f0-91       camera     LOOK_UNDERGROUND camera look.y=-1.68 aims underground while pos.y=4.32  [worst f51]
+WARN 31 f0-91       dad        SAFE_ZONE  box x 0.61-1.08 y 0.61-1.03 (zone x 0.04-0.84, y 0.08-0.75)  [worst f91]
+FAIL 31 f0          see0       SEE_BLOCKED another figure stands between camera and see0 in 100 % of f0-91 (re-stage off-axis / 2-shot)
+WARN 31 f54-91      me         SAFE_ZONE  box x 0.25-0.56 y 0.48-0.81 (zone x 0.04-0.84, y 0.08-0.75)  [worst f91]
 WARN 32 f0-36       me         SAFE_ZONE  box x 0.72-0.85 y 0.37-0.54 (zone x 0.04-0.84, y 0.08-0.75)  [worst f0]
 WARN 33 f0          camera     OUT_OF_SET camera outside the set bounds x -2..12 z -6..7 (over the land backdrop)
 WARN 33 f0-86       dad        SAFE_ZONE  box x 0.28-0.42 y 0.64-0.86 (zone x 0.04-0.84, y 0.08-0.75)  [worst f33]
@@ -220,9 +216,10 @@ FAIL 27 CAM_TELEPORT jumped pos 8.70m / look 10.69m from 26 (chain with from='pr
 FAIL 28 CAM_TELEPORT jumped pos 4.49m / look 8.18m from 27 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 29 CAM_TELEPORT jumped pos 38.26m / look 20.90m from 28 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 30 CAM_TELEPORT jumped pos 14.05m / look 12.47m from 29 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 31 CAM_TELEPORT jumped pos 3.45m / look 5.25m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-FAIL 32 CAM_TELEPORT jumped pos 10.88m / look 9.01m from 31 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 31 CAM_TELEPORT jumped pos 4.96m / look 13.53m from 30 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
+FAIL 32 CAM_TELEPORT jumped pos 8.80m / look 7.38m from 31 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
 FAIL 33 CAM_TELEPORT jumped pos 22.12m / look 4.57m from 32 (chain with from='prev' + fly, or set explicit cut=true if <= 3)
-(not WARNed: 225 samples of figures mostly off frame or far specks, 10 of far / occluded extras behind blocks)
+FAIL EXCESS_CUTS 6 hard cuts exceeds Zack D continuous maxCuts=3 (internal: 27@11, 29@14, 33@34)
+(not WARNed: 165 samples of figures mostly off frame or far specks, 10 of far / occluded extras behind blocks)
 
-TOTAL: 103 FAIL, 80 WARN over 37 shots -> FAIL
+TOTAL: 100 FAIL, 80 WARN over 37 shots -> FAIL
