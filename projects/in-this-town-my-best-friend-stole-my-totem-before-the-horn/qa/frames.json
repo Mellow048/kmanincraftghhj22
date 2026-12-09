@@ -1,0 +1,254 @@
+{
+  "slug": "in-this-town-my-best-friend-stole-my-totem-before-the-horn",
+  "compId": "InThisTownMyBestFriendStoleMyTotemBeforeTheHorn",
+  "totalFrames": 3366,
+  "seconds": 112.2,
+  "sheets": [
+    "sheet-1.png",
+    "sheet-2.png",
+    "sheet-3.png",
+    "sheet-4.png"
+  ],
+  "thumbs": [
+    {
+      "shotId": "12",
+      "frame": 1105
+    },
+    {
+      "shotId": "12",
+      "frame": 1078
+    },
+    {
+      "shotId": "13",
+      "frame": 1184
+    },
+    {
+      "shotId": "13",
+      "frame": 1165
+    }
+  ],
+  "stills": [
+    {
+      "shotId": "01",
+      "frame": 10,
+      "tag": "mid",
+      "set": "a01"
+    },
+    {
+      "shotId": "02",
+      "frame": 182,
+      "tag": "fx+6",
+      "set": "a02"
+    },
+    {
+      "shotId": "03",
+      "frame": 264,
+      "tag": "mid",
+      "set": "a03"
+    },
+    {
+      "shotId": "04",
+      "frame": 342,
+      "tag": "mid",
+      "set": "a04"
+    },
+    {
+      "shotId": "05",
+      "frame": 410,
+      "tag": "mid",
+      "set": "a05"
+    },
+    {
+      "shotId": "06",
+      "frame": 482,
+      "tag": "mid",
+      "set": "a06"
+    },
+    {
+      "shotId": "07",
+      "frame": 578,
+      "tag": "mid",
+      "set": "a07"
+    },
+    {
+      "shotId": "08",
+      "frame": 684,
+      "tag": "mid",
+      "set": "a08"
+    },
+    {
+      "shotId": "09",
+      "frame": 804,
+      "tag": "fx+6",
+      "set": "a09"
+    },
+    {
+      "shotId": "10",
+      "frame": 889,
+      "tag": "mid",
+      "set": "a10"
+    },
+    {
+      "shotId": "11",
+      "frame": 984,
+      "tag": "mid",
+      "set": "a11"
+    },
+    {
+      "shotId": "12",
+      "frame": 1081,
+      "tag": "mid",
+      "set": "a12"
+    },
+    {
+      "shotId": "13",
+      "frame": 1167,
+      "tag": "mid",
+      "set": "a13"
+    },
+    {
+      "shotId": "14",
+      "frame": 1233,
+      "tag": "mid",
+      "set": "a14"
+    },
+    {
+      "shotId": "15",
+      "frame": 1325,
+      "tag": "mid",
+      "set": "a15"
+    },
+    {
+      "shotId": "16",
+      "frame": 1440,
+      "tag": "mid",
+      "set": "a16"
+    },
+    {
+      "shotId": "17",
+      "frame": 1539,
+      "tag": "mid",
+      "set": "a17"
+    },
+    {
+      "shotId": "18",
+      "frame": 1632,
+      "tag": "mid",
+      "set": "a18"
+    },
+    {
+      "shotId": "19",
+      "frame": 1712,
+      "tag": "mid",
+      "set": "a19"
+    },
+    {
+      "shotId": "20",
+      "frame": 1806,
+      "tag": "mid",
+      "set": "a20"
+    },
+    {
+      "shotId": "21",
+      "frame": 1944,
+      "tag": "fx+6",
+      "set": "a21"
+    },
+    {
+      "shotId": "22",
+      "frame": 2068,
+      "tag": "fx+6",
+      "set": "a22"
+    },
+    {
+      "shotId": "23",
+      "frame": 2128,
+      "tag": "mid",
+      "set": "a23"
+    },
+    {
+      "shotId": "24",
+      "frame": 2224,
+      "tag": "mid",
+      "set": "a24"
+    },
+    {
+      "shotId": "25",
+      "frame": 2322,
+      "tag": "mid",
+      "set": "a25"
+    },
+    {
+      "shotId": "26",
+      "frame": 2412,
+      "tag": "mid",
+      "set": "a26"
+    },
+    {
+      "shotId": "27",
+      "frame": 2501,
+      "tag": "mid",
+      "set": "a27"
+    },
+    {
+      "shotId": "28",
+      "frame": 2577,
+      "tag": "mid",
+      "set": "a28"
+    },
+    {
+      "shotId": "29",
+      "frame": 2645,
+      "tag": "mid",
+      "set": "a29"
+    },
+    {
+      "shotId": "30",
+      "frame": 2742,
+      "tag": "mid",
+      "set": "a30"
+    },
+    {
+      "shotId": "31",
+      "frame": 2864,
+      "tag": "mid",
+      "set": "a31"
+    },
+    {
+      "shotId": "32",
+      "frame": 2963,
+      "tag": "mid",
+      "set": "a32"
+    },
+    {
+      "shotId": "33",
+      "frame": 3051,
+      "tag": "mid",
+      "set": "a33"
+    },
+    {
+      "shotId": "34",
+      "frame": 3144,
+      "tag": "mid",
+      "set": "a34"
+    },
+    {
+      "shotId": "35",
+      "frame": 3240,
+      "tag": "mid",
+      "set": "a35"
+    },
+    {
+      "shotId": "36",
+      "frame": 3326,
+      "tag": "mid",
+      "set": "a36"
+    },
+    {
+      "shotId": "36",
+      "frame": 3346,
+      "tag": "pre-fade",
+      "set": "a36"
+    }
+  ]
+}

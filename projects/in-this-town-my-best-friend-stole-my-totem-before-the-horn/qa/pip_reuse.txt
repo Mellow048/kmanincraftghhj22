@@ -3,6 +3,6 @@ $ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 -m pip install --no-cache-
 Collecting imageio-ffmpeg
   Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl.metadata (1.5 kB)
 Downloading imageio_ffmpeg-0.8.2-py3-none-manylinux_2_28_x86_64.whl (68.0 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.0/68.0 MB 241.1 MB/s  0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.0/68.0 MB 362.5 MB/s  0:00:00
 Installing collected packages: imageio-ffmpeg
 Successfully installed imageio-ffmpeg-0.8.2

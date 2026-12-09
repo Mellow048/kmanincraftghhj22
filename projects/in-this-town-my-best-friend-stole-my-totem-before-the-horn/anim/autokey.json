@@ -8279,8 +8279,8 @@
      "exit:vex1@0-18",
      "exit:vex2@0-18",
      "lead:friend",
-     "exit:vex1@60-end",
-     "exit:friend@60-end"
+     "exit:friend@60-end",
+     "exit:vex1@60-end"
     ]
    },
    "compose": {
@@ -10446,8 +10446,8 @@
      "exit:golem2@0-18",
      "exit:ravager@0-18",
      "lead:archer1",
-     "exit:archer2@41-end",
-     "exit:archer1@40-end"
+     "exit:archer1@40-end",
+     "exit:archer2@41-end"
     ],
     "shocks": [
      {

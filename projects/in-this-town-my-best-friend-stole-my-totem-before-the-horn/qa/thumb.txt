@@ -1,0 +1,3 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/scripts/thumbnail.py --raw /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/out/qa/in-this-town-my-best-friend-stole-my-totem-before-the-horn/thumb_12_f1105.png --line1 SHE STOLE --line2 MY TOTEM --line1-color white --line2-color gold --pos top --out /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/thumbnails/thumb_in-this-town-my-best-friend-stole-my-totem-before-the-horn.png
+
+wrote /home/runner/work/kmanincraftghhj22/kmanincraftghhj22/thumbnails/thumb_in-this-town-my-best-friend-stole-my-totem-before-the-horn.png
