@@ -30,7 +30,7 @@ Top-level cuts: `08` (river market), `20` (tower interior), `32` (next-morning p
 | 23 | One vex swung its sword and knocked her off the landing. | 2091-2169 (79 f) | @One(1) @swung(15) @sword(26) @knocked(36) | three_quarter(hold) | HC | `tower-inside` |
 | 24 | My totem flashed green and gold in her hand as she hit the hay. | 2170-2283 (114 f) | @My(2) @green(23) @in(39) @as(50) | high_angle(cut) | cut | `tower-inside` |
 | 25 | She lay still while gold sparks floated off her sleeve. | 2284-2363 (80 f) | @She(2) @still(10) @gold(22) @floated(37) | reaction_closeup(hold) | HC | `tower-inside` |
-| 26 | Wall archers shot the vexes, and our golems drove the ravager back. | 2364-2463 (100 f) | @Wall(2) @the(23) @our(43) @the(62) | spot_distant(cut) → wide(cut) | cut | `gate-watch` |
+| 26 | Wall archers shot the vexes, and our golems drove the ravager back. | 2364-2463 (100 f) | @Wall(2) @the(23) @our(43) @the(62) | spot_distant(cut) → wide(push) | cut | `gate-watch` |
 | 27 | My brother ran in with the baker and opened his coat. | 2464-2542 (79 f) | @My(2) @ran(15) @with(24) @baker(30) | medium(cut) | cut | `tower-inside` |
 | 28 | Inside was her totem on its green string. | 2543-2613 (71 f) | @Inside(2) @her(18) @on(31) @green(38) | prop_closeup(cut) | cut | `tower-inside` |
 | 29 | She gave him hers before she took mine. | 2614-2678 (65 f) | @She(2) @him(12) @before(22) @took(34) | two_shot(hold) | HC | `tower-inside` |

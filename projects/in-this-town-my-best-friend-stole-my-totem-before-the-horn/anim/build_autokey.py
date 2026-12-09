@@ -1189,7 +1189,7 @@ def build() -> None:
         cam_overrides={
             "shots": [
                 {"shot": "spot_distant", "move": "cut", "subject": "two:archer1,archer2", "start": 0, "end": f26b, "azimuth": 16, "azimuthTo": -8, "elevation": 10, "elevationTo": 6, "fov": 46, "fovTo": 38, "headroom": 0.24},
-                {"shot": "wide", "move": "cut", "subject": {"at": [-4.0, 1.5, -6.2], "facing": 0, "h": 2.8, "min_d": 8.0}, "start": f26b, "azimuth": -10, "azimuthTo": 8, "elevation": 6, "elevationTo": 8, "fov": 52, "fovTo": 48, "headroom": 0.30},
+                {"shot": "wide", "move": "push", "blend": 0.6, "subject": {"at": [-4.0, 1.5, -6.2], "facing": 0, "h": 2.8, "min_d": 8.0}, "start": f26b, "azimuth": 165, "azimuthTo": 177, "elevation": 6, "elevationTo": 8, "fov": 52, "fovTo": 48, "headroom": 0.30},
             ]
         },
     )

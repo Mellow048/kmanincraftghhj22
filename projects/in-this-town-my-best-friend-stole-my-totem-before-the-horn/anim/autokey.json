@@ -9980,7 +9980,8 @@
      },
      {
       "shot": "wide",
-      "move": "cut",
+      "move": "push",
+      "blend": 0.6,
       "subject": {
        "at": [
         -4.6,
@@ -9993,8 +9994,8 @@
        "span": 4.788
       },
       "start": 39,
-      "azimuth": -10,
-      "azimuthTo": 8,
+      "azimuth": 165,
+      "azimuthTo": 177,
       "elevation": 6,
       "elevationTo": 8,
       "fov": 52,
