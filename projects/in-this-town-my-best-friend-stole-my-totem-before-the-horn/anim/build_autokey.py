@@ -887,11 +887,11 @@ def build() -> None:
     reset(sb, "18")
 
     # ---------------------------------------------------------------- 19 CHOICE: stay down -> run after her
-    me19a, me19b = [54.0, 0.0, 6.3], [52.2, 0.0, 7.6]
+    me19a, me19b = [54.0, 0.0, 6.3], [53.4, 0.0, 6.0]
     br19, bk19 = [54.3, 0.0, 5.4], [55.4, 0.0, 5.0]
     add(
         "19", set_name="river-market", subject="two:me,brother", shot="two_shot",
-        azimuth=-12, azimuth_to=14, elevation=4, elevation_to=5, fov=44, fov_to=46,
+        azimuth=25, azimuth_to=37, elevation=4, elevation_to=5, fov=44, fov_to=46,
         figs={
             "me": {"walk": {"via": [me19a, me19a, me19b], "start": ck.w("19", "ran", 0.62), "speed": 0.15}, "facing": face_to(me19a, br19), "look": eye_of("brother", br19)},
             "brother": {"at": br19, "facing": face_to(br19, me19a), "look": eye_of("me", me19a)},
