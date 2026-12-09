@@ -589,7 +589,7 @@ def build() -> None:
     ]
     add(
         "10", set_name="river-market", subject={"at": [43.9, 0.8, 3.0], "facing": 0, "h": 1.6, "min_d": 4.8}, shot="ground_level",
-        azimuth=-22, azimuth_to=14, elevation=3, elevation_to=1, fov=48, fov_to=42,
+        azimuth=-90, azimuth_to=-78, elevation=3, elevation_to=1, fov=48, fov_to=42,
         figs={
             "baker": {"at": [44.8, 0.0, 3.4], "facing": 35, "look": "cam"},
             "ravager": {"walk": {"via": [[43.6, 0.0, -3.1], [43.7, 0.0, 1.5]], "start": 0, "speed": 0.17}},

@@ -3845,8 +3845,8 @@
        "min_d": 4.8
       },
       "headroom": 0.19,
-      "azimuth": -22,
-      "azimuthTo": 14,
+      "azimuth": -90,
+      "azimuthTo": -78,
       "elevation": 3,
       "elevationTo": 1,
       "fov": 48,
