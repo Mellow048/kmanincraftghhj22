@@ -64,6 +64,30 @@ PHASERS = {"vex"}                 # flies through blocks (no CLIP, no BLOCKED)
 FLYERS = {"vex", "phantom", "bat", "ghast", "allay", "bee", "parrot", "blaze", "wither", "ender_dragon", "happy_ghast"}
 
 
+def _cast_tracks(direction):
+    """Return keyed actors in the staged format (id -> keys), accepting the older list form too."""
+    result = {}
+    for section in ("mobs", "cast"):
+        actors = direction.get(section) or {}
+        if isinstance(actors, dict):
+            result.update({fid: keys for fid, keys in actors.items() if isinstance(keys, list) and keys})
+        elif isinstance(actors, list):
+            result.update({m["id"]: m["keys"] for m in actors
+                           if isinstance(m, dict) and m.get("id") and m.get("keys")})
+    return result
+
+
+def _actor_act_kinds(direction, actor_id):
+    acts = list((direction.get("acts") or {}).get(actor_id) or [])
+    for section in ("mobs", "cast"):
+        actors = direction.get(section) or []
+        if isinstance(actors, list):
+            for actor in actors:
+                if isinstance(actor, dict) and actor.get("id") == actor_id:
+                    acts.extend(actor.get("acts") or [])
+    return {act.get("kind") for act in acts if isinstance(act, dict)}
+
+
 def _camera_cut_frames(shot):
     """Distinct visible internal hard-cut frames, excluding the shot boundary and dissolve tail."""
     duration = shot["endFrame"] - shot["startFrame"]
@@ -872,13 +896,12 @@ def run(base, only=None, step=3, verbose=False, out=print):
                     out(f"FAIL {curr_s['shotId']} CAM_TELEPORT jumped pos {pj:.2f}m / look {lj:.2f}m from {prev_s['shotId']} (chain with from='prev' + fly, or set explicit cut=true if <= {max_cuts})")
             # ---- CAST_POP: ban disabling/enabling/teleporting visible characters mid-take on the same set
             if prev_s["environmentId"] == curr_s["environmentId"] and pc and cc:
-                pmobs = {m["id"]: m for m in (pd.get("mobs") or []) if m.get("id") and m.get("keys")}
-                cmobs = {m["id"]: m for m in (cd.get("mobs") or []) if m.get("id") and m.get("keys")}
+                pmobs, cmobs = _cast_tracks(pd), _cast_tracks(cd)
                 for mid in sorted(set(pmobs) | set(cmobs)):
-                    p_st = path_at(pmobs[mid]["keys"], max(0, np_f - 1)) if mid in pmobs else None
-                    c_st = path_at(cmobs[mid]["keys"], 0) if mid in cmobs else None
-                    p_acts = {a.get("kind") for a in (pmobs.get(mid, {}).get("acts") or [])}
-                    c_acts = {a.get("kind") for a in (cmobs.get(mid, {}).get("acts") or [])}
+                    p_st = path_at(pmobs[mid], max(0, np_f - 1)) if mid in pmobs else None
+                    c_st = path_at(cmobs[mid], 0) if mid in cmobs else None
+                    p_acts = _actor_act_kinds(pd, mid)
+                    c_acts = _actor_act_kinds(cd, mid)
                     if p_st and c_st:
                         mj = math.dist(p_st["at"], c_st["at"])
                         if mj > 1.8:
