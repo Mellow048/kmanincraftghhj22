@@ -717,8 +717,8 @@ def build() -> None:
     f_slam = ck.w("13", "slammed", 0.30)
     f_horn = ck.w("13", "horn", 0.68)
     add(
-        "13", set_name="gate-watch", subject={"at": [9.4, 2.2, 2.2], "facing": 0, "h": 3.2, "min_d": 6.2}, shot="low_angle",
-        azimuth=-16, azimuth_to=-6, elevation=2, elevation_to=10, fov=48, fov_to=42,
+        "13", set_name="gate-watch", subject={"at": [9.25, 0.1, 2.15], "facing": 0, "h": 1.5, "min_d": 4.0, "span": 2.54}, shot="low_angle",
+        azimuth=-40, azimuth_to=-32, elevation=25, elevation_to=28, fov=48, fov_to=42,
         figs={
             "friend": {"walk": {"via": [[9.6, 0.0, 4.6], [9.6, 0.0, 3.4]], "start": 0, "speed": 0.13}},
             "guard2": {"at": [3.5, 6.0, -4.4], "facing": 0, "look": "cam"},
@@ -750,7 +750,7 @@ def build() -> None:
     me14 = [8.4, 0.0, 4.2]
     add(
         "14", set_name="gate-watch", subject="me", shot="reaction_closeup",
-        azimuth=12, azimuth_to=-8, fov=40, fov_to=35,
+        blend=0.3, azimuth=12, azimuth_to=-8, fov=40, fov_to=35,
         figs={
             "me": {"at": me14, "facing": 6, "look": "cam"},
             "keeper": {"at": [0.9, 0.0, 2.8], "facing": 30},
@@ -1551,6 +1551,11 @@ def build() -> None:
 
     from itw_director import apply as apply_director
     apply_director(sb, ck, reset)
+    # Door and hay sit at different depths; the generic span fitter over-enlarges this low-angle shot and
+    # aims it at the tower wall. Use the staged, checked composition to keep both door and hay visible.
+    sb.shots["13"]["cam"]["shots"][0]["subject"] = {
+        "at": [9.25, 0.1, 2.15], "facing": 0, "h": 1.5, "min_d": 4.0, "span": 2.54,
+    }
     out = sb.write(PROJ)
     data = json.loads(out.read_text(encoding="utf-8"))
     write_shotlist(ck, data)

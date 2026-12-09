@@ -5191,19 +5191,19 @@
       "subject": {
        "at": [
         9.25,
-        1.6,
+        0.1,
         2.15
        ],
        "facing": 0,
-       "h": 4.65,
-       "min_d": 6.2,
-       "span": 2.541
+       "h": 1.5,
+       "min_d": 4.0,
+       "span": 2.54
       },
       "headroom": 0.19,
-      "azimuth": -16,
-      "azimuthTo": -6,
-      "elevation": 2,
-      "elevationTo": 10,
+      "azimuth": -40,
+      "azimuthTo": -32,
+      "elevation": 25,
+      "elevationTo": 28,
       "fov": 48,
       "fovTo": 42
      }
@@ -5695,7 +5695,7 @@
     "azimuthTo": -8,
     "fov": 40,
     "fovTo": 35,
-    "blend": 0.22
+    "blend": 0.3
    },
    "figs": {
     "me": {
