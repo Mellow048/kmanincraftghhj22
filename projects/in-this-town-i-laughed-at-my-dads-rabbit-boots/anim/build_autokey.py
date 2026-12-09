@@ -38,9 +38,9 @@ CAST = {
     "mum": {"mob": "player", "skin": "wide/server_mom", "h": 1.8},
     "guard1": {"mob": "player", "skin": "wide/explainer_builder", "h": 1.8},
     "guard2": {"mob": "player", "skin": "wide/server_friend_a", "h": 1.8},
-    "kidA": {"mob": "player", "skin": "wide/itt_girl", "h": 1.8, "scale": 0.78},
-    "kidB": {"mob": "player", "skin": "wide/itt_red", "h": 1.8, "scale": 0.76},
-    "kidC": {"mob": "player", "skin": "wide/server_friend_b", "h": 1.8, "scale": 0.80},
+    "kid-a": {"mob": "player", "skin": "wide/itt_girl", "h": 1.8, "scale": 0.78},
+    "kid-b": {"mob": "player", "skin": "wide/itt_red", "h": 1.8, "scale": 0.76},
+    "kid-c": {"mob": "player", "skin": "wide/server_friend_b", "h": 1.8, "scale": 0.80},
     "teacher": {"mob": "villager", "overlays": ["type/plains", "profession/librarian"], "h": 1.95},
     "hunt1": {"mob": "player", "skin": "wide/sterling", "h": 1.8},
     "hunt2": {"mob": "player", "skin": "wide/explainer_builder", "h": 1.8},
@@ -67,11 +67,11 @@ DAD_ARMOR = [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": RABBIT}]
 ME_IRON_ARMOR = [{"f": 0, "tier": "iron", "pieces": ["boots"]}]
 ME_LEATHER_ARMOR = [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": MY_LEATHER}]
 KID_LEATHER = {
-    "kidA": [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": "#85572f"}],
-    "kidB": [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": "#a66b3d"}],
-    "kidC": [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": "#6f4a2c"}],
+    "kid-a": [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": "#85572f"}],
+    "kid-b": [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": "#a66b3d"}],
+    "kid-c": [{"f": 0, "tier": "leather", "pieces": ["boots"], "dye": "#6f4a2c"}],
 }
-KID_BOOTS = {"kidA": {"scale": 1.0}, "kidB": {"scale": 1.0}, "kidC": {"scale": 1.0}}
+KID_BOOTS = {"kid-a": {"scale": 1.0}, "kid-b": {"scale": 1.0}, "kid-c": {"scale": 1.0}}
 LIGHT_SNOW = {"density": 0.22, "drive": [0.5, -0.15], "size": 0.055, "radius": 18}
 
 
@@ -623,14 +623,14 @@ def build() -> None:
         "07", cut=True, set_name="school-drift", subject={"at": [42.5, 0.8, 4.5], "facing": 0, "h": 2.2, "min_d": 7.5},
         shot="wide", azimuth=-14, azimuth_to=-4, elevation=12, elevation_to=9, fov=50, fov_to=45,
         figs={
-            "kidA": {"walk": {"via": [[39.0, 0.0, 5.6], [42.5, 0.0, 4.6], [44.6, 0.0, 2.4]], "start": 0, "speed": 0.13}},
-            "kidB": {"walk": {"via": [[38.2, 0.0, 6.2], [41.6, 0.0, 5.4], [44.3, 0.0, 2.6]], "start": 4, "speed": 0.12}},
-            "kidC": {"walk": {"via": [[40.0, 0.0, 6.6], [43.2, 0.0, 5.2], [45.2, 0.0, 2.5]], "start": 8, "speed": 0.12}},
+            "kid-a": {"walk": {"via": [[39.0, 0.0, 5.6], [42.5, 0.0, 4.6], [44.6, 0.0, 2.4]], "start": 0, "speed": 0.13}},
+            "kid-b": {"walk": {"via": [[38.2, 0.0, 6.2], [41.6, 0.0, 5.4], [44.3, 0.0, 2.6]], "start": 4, "speed": 0.12}},
+            "kid-c": {"walk": {"via": [[40.0, 0.0, 6.6], [43.2, 0.0, 5.2], [45.2, 0.0, 2.5]], "start": 8, "speed": 0.12}},
             "teacher": {"at": [45.2, 0.0, 2.2], "facing": 20, "look": [42.5, 1.0, 4.5]},
         },
         acts={
-            "kidA": [expr("excited", 0)],
-            "kidB": [expr("happy", 0), {"kind": "wave", "f": "@morning-16", "len": 14}],
+            "kid-a": [expr("excited", 0)],
+            "kid-b": [expr("happy", 0), {"kind": "wave", "f": "@morning-16", "len": 14}],
             "teacher": [{"kind": "wave", "f": 8, "len": 20}, expr("happy", 0)],
         },
         raw={
@@ -641,7 +641,7 @@ def build() -> None:
             "light": {"hemi": 0.95, "sunI": 1.1, "sun": "#ffe9c4"},
             "tags": ["exit:teacher@0-end"],
         },
-        compose={"see": [{"id": "kidA"}, {"id": "kidB"}, {"at": [44.8, 1.8, 1.2]}], "open": True},
+        compose={"see": [{"id": "kid-a"}, {"id": "kid-b"}, {"at": [44.8, 1.8, 1.2]}], "open": True},
     )
 
     # ================================================================ 08 DAILY COST: long stone path in heavy iron boots
@@ -651,19 +651,19 @@ def build() -> None:
         azimuth=24, azimuth_to=14, elevation=6, elevation_to=4, fov=44, fov_to=40,
         figs={
             "me": {"walk": {"via": [me08a, me08b, [35.5, 0.0, 6.8]], "start": 0, "speed": 0.075}, "look": [43.0, 1.0, 4.0]},
-            "kidA": {"walk": {"via": [[44.0, 0.0, 4.0], [44.6, 0.0, 2.4]], "start": 0, "speed": 0.08}},
+            "kid-a": {"walk": {"via": [[44.0, 0.0, 4.0], [44.6, 0.0, 2.4]], "start": 0, "speed": 0.08}},
         },
-        props=[{"id": "gbread", "item": "apple", "heldBy": "kidA"}],
+        props=[{"id": "gbread", "item": "apple", "heldBy": "kid-a"}],
         acts={
             "me": [{"kind": "drag", "f": "@long", "len": 24}, {"kind": "wipeBrow", "f": "@heavy", "len": 18}, expr("sad", "@iron")],
-            "kidA": [expr("happy", 0)],
+            "kid-a": [expr("happy", 0)],
         },
         raw={
             "armor": {"me": ME_IRON_ARMOR, **KID_LEATHER},
             "boots": {"me": {"scale": 1.2, "flop": 0.55}, **KID_BOOTS},
             "sunAim": {"az": 110, "el": 22},
             "light": {"hemi": 0.95, "sunI": 1.1, "sun": "#ffe9c4"},
-            "tags": ["exit:kidA@0-end"],
+            "tags": ["exit:kid-a@0-end"],
         },
         compose={"see": [{"id": "me"}]},
     )

@@ -17,3 +17,7 @@ renders/*.mp4
 !topics/**/reference/**/*.mp4
 *.log
 scripts/mcshort/usage_calib.json
+
+# Derived per-shot staging copies for these autonomous builds; source sets and autokey are authoritative.
+projects/in-this-town-my-best-friend-stole-my-totem-before-the-horn/anim/cast/a*.voxel.json
+projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/anim/cast/a*.voxel.json

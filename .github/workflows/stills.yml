@@ -8,7 +8,7 @@ on:
         required: true
         default: "McDemo"
       frames:
-        description: "Comma separated frame numbers to render as PNG"
+        description: "Comma separated frame numbers to render as PNG, or probe for staging/gate diagnostics only"
         required: false
         default: "0,60,150,240"
       scale:
@@ -45,12 +45,15 @@ jobs:
       - name: Setup assets and stage composition
         env:
           COMPOSITION: ${{ inputs.composition }}
+          CI_QA_PROBE: ${{ inputs.frames == 'probe' }}
         run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
       - name: Verify contract
+        if: ${{ inputs.frames != 'probe' }}
         run: npm run typecheck && npm run check
 
       - name: Render stills
+        if: ${{ inputs.frames != 'probe' }}
         env:
           COMPOSITION: ${{ inputs.composition }}
           FRAMES: ${{ inputs.frames }}
@@ -71,5 +74,9 @@ jobs:
             out/stills
             out/qa
             projects/*/qa
+            public/mc-preview/*/*/world.json
+            public/mc-preview/*/*/backdrop.json
+            public/mc-preview/*/short/plan.json
+            public/mc-preview/*/short/direction.json
           if-no-files-found: ignore
           retention-days: 30

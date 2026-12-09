@@ -37,19 +37,19 @@
    "skin": "wide/server_friend_a",
    "h": 1.8
   },
-  "kidA": {
+  "kid-a": {
    "mob": "player",
    "skin": "wide/itt_girl",
    "h": 1.8,
    "scale": 0.78
   },
-  "kidB": {
+  "kid-b": {
    "mob": "player",
    "skin": "wide/itt_red",
    "h": 1.8,
    "scale": 0.76
   },
-  "kidC": {
+  "kid-c": {
    "mob": "player",
    "skin": "wide/server_friend_b",
    "h": 1.8,
@@ -3348,7 +3348,7 @@
     "fovTo": 45
    },
    "figs": {
-    "kidA": {
+    "kid-a": {
      "walk": {
       "via": [
        [
@@ -3371,7 +3371,7 @@
       "speed": 0.13
      }
     },
-    "kidB": {
+    "kid-b": {
      "walk": {
       "via": [
        [
@@ -3394,7 +3394,7 @@
       "speed": 0.12
      }
     },
-    "kidC": {
+    "kid-c": {
      "walk": {
       "via": [
        [
@@ -3433,14 +3433,14 @@
    },
    "cut": true,
    "acts": {
-    "kidA": [
+    "kid-a": [
      {
       "kind": "expr",
       "f": 0,
       "expr": "excited"
      }
     ],
-    "kidB": [
+    "kid-b": [
      {
       "kind": "expr",
       "f": 0,
@@ -3467,7 +3467,7 @@
    },
    "raw": {
     "armor": {
-     "kidA": [
+     "kid-a": [
       {
        "f": 0,
        "tier": "leather",
@@ -3477,7 +3477,7 @@
        "dye": "#85572f"
       }
      ],
-     "kidB": [
+     "kid-b": [
       {
        "f": 0,
        "tier": "leather",
@@ -3487,7 +3487,7 @@
        "dye": "#a66b3d"
       }
      ],
-     "kidC": [
+     "kid-c": [
       {
        "f": 0,
        "tier": "leather",
@@ -3499,13 +3499,13 @@
      ]
     },
     "boots": {
-     "kidA": {
+     "kid-a": {
       "scale": 1.0
      },
-     "kidB": {
+     "kid-b": {
       "scale": 1.0
      },
-     "kidC": {
+     "kid-c": {
       "scale": 1.0
      }
     },
@@ -3582,17 +3582,17 @@
     },
     "tags": [
      "exit:teacher@0-end",
-     "lead:kidA",
-     "ignore:kidC"
+     "lead:kid-a",
+     "ignore:kid-c"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "kidA"
+      "id": "kid-a"
      },
      {
-      "id": "kidB"
+      "id": "kid-b"
      },
      {
       "at": [
@@ -3648,7 +3648,7 @@
       4.0
      ]
     },
-    "kidA": {
+    "kid-a": {
      "walk": {
       "via": [
        [
@@ -3671,7 +3671,7 @@
     {
      "id": "gbread",
      "item": "apple",
-     "heldBy": "kidA"
+     "heldBy": "kid-a"
     }
    ],
    "acts": {
@@ -3692,7 +3692,7 @@
       "expr": "sad"
      }
     ],
-    "kidA": [
+    "kid-a": [
      {
       "kind": "expr",
       "f": 0,
@@ -3711,7 +3711,7 @@
        ]
       }
      ],
-     "kidA": [
+     "kid-a": [
       {
        "f": 0,
        "tier": "leather",
@@ -3721,7 +3721,7 @@
        "dye": "#85572f"
       }
      ],
-     "kidB": [
+     "kid-b": [
       {
        "f": 0,
        "tier": "leather",
@@ -3731,7 +3731,7 @@
        "dye": "#a66b3d"
       }
      ],
-     "kidC": [
+     "kid-c": [
       {
        "f": 0,
        "tier": "leather",
@@ -3747,13 +3747,13 @@
       "scale": 1.2,
       "flop": 0.55
      },
-     "kidA": {
+     "kid-a": {
       "scale": 1.0
      },
-     "kidB": {
+     "kid-b": {
       "scale": 1.0
      },
-     "kidC": {
+     "kid-c": {
       "scale": 1.0
      }
     },
@@ -3767,7 +3767,7 @@
      "sun": "#ffe9c4"
     },
     "tags": [
-     "exit:kidA@0-end",
+     "exit:kid-a@0-end",
      "exit:me@0-18",
      "lead:me"
     ]

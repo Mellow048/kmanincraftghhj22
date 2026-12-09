@@ -211,7 +211,11 @@ def _post_inner(slug: str, cfg: dict, stage_error: BaseException | None, stage_l
         _run_logged([sys.executable, str(ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/short", "-v"],
                     qa / "gate_verbose.txt", check=False)
     audio_ok = not any("voice/narration" in f or "audio_guard" in f or "sound.py" in f for f in st["failures"])
-    want_qa = (st["audio_built"] or bool(cfg.get("force_qa")) or not (qa / "sheet-1.png").is_file()) and (not st["failures"] or (plan_ready and audio_ok))
+    # A stills workflow can request a quick geometry probe: stage and report, but don't spend 10–15 minutes
+    # rendering sheets which the caller already has. The job still fails normally if the stage/gate fails.
+    want_qa = (os.environ.get("CI_QA_PROBE") != "true" and
+               (st["audio_built"] or bool(cfg.get("force_qa")) or not (qa / "sheet-1.png").is_file()) and
+               (not st["failures"] or (plan_ready and audio_ok)))
     if want_qa:
         thumb_shots = ",".join(cfg.get("thumb_shots") or ["12", "01"])
         thumb_offsets = ",".join(str(x) for x in (cfg.get("thumb_offsets") or [0.62]))
