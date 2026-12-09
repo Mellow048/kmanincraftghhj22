@@ -61,8 +61,15 @@ jobs:
             npx remotion still src/index.ts "$COMPOSITION" "out/stills/${COMPOSITION}_${f}.png" --frame="$f" --scale="$SCALE" --gl=swangle
           done
 
-      - uses: actions/upload-artifact@v4
+      # always(): branch-opt-in ci_autobuild commits qa/ back to the dispatched branch even on red runs; this artifact
+      # is the out-of-band fallback if a push is ever rejected (qa reports + mix timeline + rendered stills).
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: "stills-${{ inputs.composition }}"
-          path: out/stills
+          path: |
+            out/stills
+            out/qa
+            projects/*/qa
+          if-no-files-found: ignore
           retention-days: 30

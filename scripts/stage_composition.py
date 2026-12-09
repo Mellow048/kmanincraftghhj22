@@ -116,23 +116,27 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
 
         auto = ci_autobuild.load(slug)
         if auto:
-            ci_autobuild.prepare(slug, auto)
-            ci_autobuild.reanchor(slug, auto)
-            if any(x.startswith("voice/narration failed") for x in auto["_state"]["failures"]):
-                ci_autobuild.post(slug, auto, None, "")
-                return
+            import traceback
+            buf = []
+            err: BaseException | None = None
+            try:
+                ci_autobuild.prepare(slug, auto)
+                if any(x.startswith(("voice/narration failed", "voice/narration crashed", "pip install"))
+                       for x in auto["_state"]["failures"]):
+                    ci_autobuild.post(slug, auto, None, "")
+                    return
+                ci_autobuild.reanchor(slug, auto)
+                _stage_project_inner(slug, base, no_gate, buf)
+            except BaseException as e:  # capture bootstrap/stage/gate crashes, commit diagnostics, then fail the job
+                if isinstance(e, SystemExit):
+                    raise
+                err = e
+                (ROOT / "projects" / slug / "qa").mkdir(parents=True, exist_ok=True)
+                (ROOT / "projects" / slug / "qa" / "bootstrap_error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+            ci_autobuild.post(slug, auto, err, "".join(buf))
+            return
 
-    if not auto:
-        _stage_project_inner(slug, base, no_gate)
-        return
-
-    buf: list[str] = []
-    err: BaseException | None = None
-    try:
-        _stage_project_inner(slug, base, no_gate, buf)
-    except BaseException as e:  # capture gate/stage output, commit diagnostics, then fail the job
-        err = e
-    ci_autobuild.post(slug, auto, err, "".join(buf))
+    _stage_project_inner(slug, base, no_gate)
 
 
 def main() -> int:

@@ -85,12 +85,27 @@ def prepare(slug: str, cfg: dict) -> None:
         print(f"[ci_autobuild] {slug}: committed aligned audio + mix present; reusing (no TTS)")
         return
 
-    print(f"[ci_autobuild] {slug}: installing TTS/alignment packages ...")
-    subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "edge-tts", "pocketsphinx", "imageio-ffmpeg"], cwd=ROOT, check=True)
     wpm = str(cfg.get("wpm", 235))
     gap = str(cfg.get("gap", 0.25))
     voice = str(cfg.get("voice", "en-US-GuyNeural"))
     rate = str(cfg.get("rate", "+0%"))
+
+    # pocketsphinx 5.1.1 skipped cp312 wheels (sdist needs swig + ALSA headers); 5.0.4 ships cp311..cp313 manylinux.
+    # PocketSphinx is only the forced-aligner fallback when Edge WordBoundary cannot cover a clip, so keep it best-effort
+    # after pinning, while edge-tts + imageio-ffmpeg are required and fully logged to qa/pip.txt.
+    print(f"[ci_autobuild] {slug}: installing TTS/alignment packages ...")
+    prc = _run_logged([sys.executable, "-m", "pip", "install", "--no-cache-dir", "edge-tts>=7.0,<8", "imageio-ffmpeg"],
+                      qa / "pip.txt", check=False)
+    if prc:
+        st["failures"].append(f"pip install edge-tts/imageio-ffmpeg failed (exit {prc}); see qa/pip.txt")
+        return
+    with open(qa / "pip.txt", "a", encoding="utf-8") as fh:
+        fh.write("\n$ pip install --no-cache-dir pocketsphinx==5.0.4 (optional forced-alignment fallback)\n")
+        ps = subprocess.run([sys.executable, "-m", "pip", "install", "--no-cache-dir", "pocketsphinx==5.0.4"],
+                            cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
+        if ps.returncode:
+            fh.write(f"WARNING: pocketsphinx==5.0.4 install exited {ps.returncode}; Edge WordBoundary alignment still active.\n")
+            print(f"[ci_autobuild] WARNING: pocketsphinx install exited {ps.returncode} (continuing with Edge WordBoundary)")
 
     try:
         with open(qa / "voice_build.txt", "w", encoding="utf-8") as fh:
@@ -110,6 +125,11 @@ def prepare(slug: str, cfg: dict) -> None:
         st["audio_built"] = True
     except subprocess.CalledProcessError as e:
         st["failures"].append(f"voice/narration failed (exit {e.returncode}); see qa/voice_build.txt")
+        return
+    except BaseException as e:  # never let an unexpected TTS/FS error skip diagnostics commit-back
+        import traceback
+        (qa / "voice_error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        st["failures"].append(f"voice/narration crashed: {e!r}; see qa/voice_error.txt & qa/voice_build.txt")
         return
 
     rc = _run_logged([sys.executable, str(ROOT / "scripts/sound.py"), "build", slug], qa / "sound_build.txt", check=False)
@@ -142,6 +162,26 @@ def reanchor(slug: str, cfg: dict) -> None:
 
 def post(slug: str, cfg: dict, stage_error: BaseException | None, stage_log: str) -> None:
     """After voxel staging + build.py (+ mcq gate): QA stills, thumbnail, REPORT.md, commit & push; re-raise failures."""
+    try:
+        _post_inner(slug, cfg, stage_error, stage_log)
+    except SystemExit:
+        raise
+    except BaseException as e:
+        # Last-resort net: even a corrupt report JSON or post-crash must still try to land diagnostics on the branch.
+        import traceback
+        qa = ROOT / "projects" / slug / "qa"
+        qa.mkdir(parents=True, exist_ok=True)
+        (qa / "post_error.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        cfg["_state"]["failures"].append(f"post() crashed: {e!r}; see qa/post_error.txt")
+        info = {"slug": slug, "run_number": os.environ.get("GITHUB_RUN_NUMBER"), "failures": cfg["_state"]["failures"]}
+        (qa / "run.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+        try:
+            commit_and_push(slug, info)
+        finally:
+            raise SystemExit("ci_autobuild failed:\n  - " + "\n  - ".join(cfg["_state"]["failures"])) from e
+
+
+def _post_inner(slug: str, cfg: dict, stage_error: BaseException | None, stage_log: str) -> None:
     proj = ROOT / "projects" / slug
     qa = proj / "qa"
     qa.mkdir(parents=True, exist_ok=True)
@@ -248,7 +288,12 @@ def commit_and_push(slug: str, run_info: dict) -> None:
         f"projects/{slug}/sound.lock.json", f"projects/{slug}/SHOTLIST.md", f"projects/{slug}/ci_autobuild.json",
         f"thumbnails/thumb_{slug}.png", "src/Root.tsx",
     ]
-    subprocess.run(["git", "add", "--", *paths], cwd=ROOT, check=True)
+    existing = [p for p in paths if (ROOT / p).exists()]
+    if not existing:
+        print(f"[ci_autobuild] {slug}: no output paths exist yet")
+        return
+    # -A stages new + modified + deleted files under existing roots; never fail on a not-yet-generated thumbnail pathspec.
+    subprocess.run(["git", "add", "-A", "--", *existing], cwd=ROOT, check=True)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         print(f"[ci_autobuild] {slug}: no tracked changes to commit")
         return
