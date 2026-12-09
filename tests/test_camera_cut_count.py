@@ -25,6 +25,11 @@ class CameraCutCountTests(unittest.TestCase):
     def test_opening_is_not_a_cut(self):
         self.assertEqual(_camera_cut_count([shot(0, 60, cut=True, keys=(0,))]), 0)
 
+    def test_no_keyed_camera(self):
+        s = shot(0, 60)
+        s["_dir"]["cam"] = None
+        self.assertEqual(_camera_cut_count([s]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

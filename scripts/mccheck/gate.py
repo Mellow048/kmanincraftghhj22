@@ -67,7 +67,7 @@ FLYERS = {"vex", "phantom", "bat", "ghast", "allay", "bee", "parrot", "blaze", "
 def _camera_cut_frames(shot):
     """Distinct visible internal hard-cut frames, excluding the shot boundary and dissolve tail."""
     duration = shot["endFrame"] - shot["startFrame"]
-    return sorted({key["f"] for key in shot["_dir"].get("cam", [])
+    return sorted({key["f"] for key in (shot["_dir"].get("cam") or [])
                    if key.get("cut") and 0 < key["f"] < duration})
 
 
