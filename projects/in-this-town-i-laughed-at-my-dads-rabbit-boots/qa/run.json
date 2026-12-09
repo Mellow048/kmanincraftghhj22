@@ -1,12 +1,12 @@
 {
   "slug": "in-this-town-i-laughed-at-my-dads-rabbit-boots",
   "job": "stills",
-  "run_id": "48278578064",
-  "run_number": "437",
-  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48278578064",
-  "sha": "2298ea16b52df128995af87e2303d28e73b894c2",
-  "audio_built": true,
-  "elapsed_s": 46.9,
+  "run_id": "48281410673",
+  "run_number": "439",
+  "run_url": "https://github.com/Mellow048/kmanincraftghhj22/actions/runs/48281410673",
+  "sha": "7e1bec0c063439667421f4275c4dcde545745321",
+  "audio_built": false,
+  "elapsed_s": 4.6,
   "failures": [
     "stage/build/mcq gate failed: Command '['node', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/src/director/mc.ts', 'mc-stage', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/projects/in-this-town-i-laughed-at-my-dads-rabbit-boots/sets/snow-pass.voxel.json', '--out', '/home/runner/work/kmanincraftghhj22/kmanincraftghhj22/public/mc-preview/in-this-town-i-laughed-at-my-dads-rabbit-boots/snow-pass']' returned non-zero exit status 1.; see qa/gate.txt"
   ]
