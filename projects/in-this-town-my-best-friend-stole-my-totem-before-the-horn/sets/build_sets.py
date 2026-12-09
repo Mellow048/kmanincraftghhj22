@@ -164,7 +164,7 @@ def build_gate_watch(dawn: bool = False) -> tuple[Stage, dict]:
         "belfry_window": [9.5, 6.0, 1.5],
         "keeper_steps": [5.4, 0.0, 3.6],
         "wall_walk": [-4.5, 6.0, -4.6],
-        "lookout": [4.0, 6.0, -4.0],
+        "lookout": [3.5, 6.0, -4.4],
     }
 
 
@@ -215,7 +215,7 @@ def build_river_market() -> tuple[Stage, dict]:
     stall(47, 0, "hay_block")     # second stall whose +Z posts catch arrows in 15 (post faces z=2.0)
 
     # Baker's cart pocket x=43..45, z=2..4 stays clear of set blocks: cart bed/wheels are blockProps so 10 can tip it
-    st.set(42, 0, 1, "barrel")
+    st.set(41, 0, 1, "barrel")
     st.set(45, 0, 1, "hay_block")
     for ax, az, fl in [(36, 3, "poppy"), (41, 3, "dandelion"), (46, 4, "poppy"), (50, 3, "dandelion")]:
         st.set(ax, 0, az, fl)
@@ -234,7 +234,7 @@ def build_river_market() -> tuple[Stage, dict]:
     st.fill(50, -2, 8, 59, -2, 9, "gravel")
     st.fill(50, -1, 8, 59, -1, 9, "water")
     st.fill(54, 0, 7, 55, 0, 10, "stone_bricks")
-    st.set(53, 0, 7, "stone_bricks")
+    # left end kept flush at y=-1 so runners exit the +Z arch mouth (19) without clipping an end block
     st.set(56, 0, 7, "stone_bricks")
     st.add_trees([32, 59], z=-9, h=5)
     return st, {
@@ -282,9 +282,9 @@ def build_tower_inside() -> tuple[Stage, dict]:
     st.fill(0, 7, -3, 11, 7, -3, "dark_oak_log")
     st.fill(5, 6, -2, 7, 6, -2, "dark_oak_log")   # bell beam at y=6 (BellSpec ceiling at [6,5,-1])
 
-    # Hay stack directly under the landing edge: x=5..7, z=1..2 at y=0 (top y=1.0)
-    st.fill(5, 0, 1, 7, 0, 2, "hay_block")
-    st.set(4, 0, 2, "hay_block")
+    # Hay stack directly under the landing edge: x=5..7, z=0..1 at y=0 (top y=1.0, front face z=2.0 so z>=2.6 walkway is clear)
+    st.fill(5, 0, 0, 7, 0, 1, "hay_block")
+    st.set(4, 0, 1, "hay_block")
     # Landing x=6..9, z=-2..0 at y=2 (top y=3.0) supported by oak posts; open drop over +Z edge (z=0.5+) into hay
     st.fill(6, 2, -2, 9, 2, 0, "oak_planks")
     for px, pz in [(6, -2), (9, -2), (9, 0)]:
@@ -305,8 +305,8 @@ def build_tower_inside() -> tuple[Stage, dict]:
     st.set(1, 0, 0, "hay_block")
     return st, {
         "door": [3.0, 0.0, 4.0],
-        "hay_center": [6.0, 1.0, 1.5],
-        "hay_side": [4.5, 1.0, 2.0],
+        "hay_center": [6.0, 1.0, 1.0],
+        "hay_side": [4.5, 1.0, 1.0],
         "landing_friend": [6.6, 3.0, 0.1],
         "landing_me": [5.4, 3.0, 0.2],
         "wheel": [6.6, 4.3, -0.9],

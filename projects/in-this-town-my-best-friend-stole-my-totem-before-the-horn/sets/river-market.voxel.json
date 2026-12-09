@@ -10435,6 +10435,15 @@
       "at": [
         41,
         0,
+        1
+      ],
+      "block": "barrel"
+    },
+    {
+      "op": "block",
+      "at": [
+        41,
+        0,
         3
       ],
       "block": "dandelion"
@@ -11167,15 +11176,6 @@
         20
       ],
       "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        42,
-        0,
-        1
-      ],
-      "block": "barrel"
     },
     {
       "op": "block",
@@ -19382,15 +19382,6 @@
         53,
         0,
         3
-      ],
-      "block": "stone_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        53,
-        0,
-        7
       ],
       "block": "stone_bricks"
     },

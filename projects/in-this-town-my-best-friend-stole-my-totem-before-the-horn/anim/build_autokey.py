@@ -295,7 +295,7 @@ def build() -> None:
             "friend": {"at": fr01, "facing": face_to(fr01, me01), "look": "me"},
             "brother": {"at": br01, "facing": -18, "look": eye_of("me", me01)},
             "keeper": {"at": [2.9, 0.0, 2.5], "facing": -35, "look": [2.0, 1.2, 1.4]},
-            "golem1": {"at": [-8.6, 0.0, -0.5], "facing": 8},
+            "golem1": {"at": [-7.9, 0.0, 0.8], "facing": 8},
             "guard1": {"at": [-2.4, 0.0, -1.5], "facing": 0},
         },
         props=[*TOTEM_PROPS, {"id": "bapple", "item": "apple", "heldBy": "brother"}],
@@ -334,7 +334,7 @@ def build() -> None:
         figs={
             "keeper": {"at": [-11.9, 0.0, 1.5], "facing": face_to([-11.9, 0, 1.5], [-11.0, 0.8, 0.3]), "look": [-11.0, 0.8, 0.3]},
             "drillguard": {"at": [-16.0, 1.0, 3.4], "facing": 10, "look": "cam"},
-            "guard2": {"at": [-14.5, 0.0, 4.3], "facing": 65, "look": eye_of("drillguard", [-16.0, 1.0, 3.4])},
+            "guard2": {"at": [-13.6, 0.0, 4.8], "facing": 65, "look": eye_of("drillguard", [-16.0, 1.0, 3.4])},
         },
         acts={
             "keeper": [{"kind": "reach", "f": 2, "len": 22, "target": [-11.0, 0.6, 0.5]}, {"kind": "nod", "f": 14, "len": 12}],
@@ -375,7 +375,7 @@ def build() -> None:
             "me": {"at": me03, "facing": -14, "look": "friend"},
             "friend": {"at": fr03, "facing": 16, "look": "me"},
             "keeper": {"at": kp03, "facing": 180, "look": [-9.1, 1.2, 2.8]},
-            "guard1": {"walk": {"via": [[-6.2, 0.0, -1.4], [-3.8, 0.0, -1.4]], "start": 4, "speed": 0.07}},
+            "guard1": {"walk": {"via": [[-5.6, 0.0, -0.9], [-3.6, 0.0, -0.9]], "start": 4, "speed": 0.07}},
         },
         props=TOTEM_PROPS,
         acts={
@@ -395,7 +395,7 @@ def build() -> None:
     reset(sb, "03")
 
     # ---------------------------------------------------------------- 04 STAKE: brother eleven, bare wrist
-    me04, fr04, br04 = [-6.8, 0.0, 5.8], [-5.4, 0.0, 5.0], [-5.8, 0.0, 6.3]
+    me04, fr04, br04 = [-6.4, 0.0, 6.0], [-5.2, 0.0, 5.2], [-5.8, 0.0, 6.5]
     add(
         "04", set_name="gate-watch", subject={"at": [-6.0, 1.0, 5.7], "facing": 0, "h": 1.0, "min_d": 3.4}, shot="overhead",
         azimuth=-8, azimuth_to=4, elevation=56, elevation_to=48, fov=52, fov_to=48,
@@ -426,7 +426,7 @@ def build() -> None:
         figs={
             "keeper": {"at": [0.9, 0.0, 2.8], "facing": face_to([0.9, 0, 2.8], [1.6, 1.2, 1.7]), "look": [0.0, 1.8, 1.0]},
             "fam1": {"walk": {"via": [[-4.3, 0.0, -7.2], [-4.3, 0.0, -1.2]], "start": 6, "speed": 0.11}},
-            "golem1": {"at": [-8.6, 0.0, -0.5], "facing": 12},
+            "golem1": {"at": [-7.9, 0.0, 0.8], "facing": 12},
             "guard1": {"at": [-2.4, 0.0, -1.5], "facing": -20, "look": [0.0, 1.8, 1.0]},
         },
         acts={
@@ -448,9 +448,9 @@ def build() -> None:
         azimuth=-22, azimuth_to=-10, elevation=-4, elevation_to=2, fov=44, fov_to=38,
         figs={
             "guard1": {"at": [-2.4, 0.0, -1.4], "facing": -55, "look": [-4.0, 2.4, -3.8]},
-            "guard2": {"at": [-6.8, 0.0, -1.2], "facing": 45, "look": [-4.0, 2.4, -3.8]},
+            "guard2": {"at": [-5.7, 0.0, -0.6], "facing": 45, "look": [-4.0, 2.4, -3.8]},
             "keeper": {"at": [0.9, 0.0, 2.8], "facing": 35, "look": [-4.0, 2.4, -3.8]},
-            "golem1": {"at": [-8.6, 0.0, -0.5], "facing": 15},
+            "golem1": {"at": [-7.9, 0.0, 0.8], "facing": 15},
         },
         acts={
             "guard1": [{"kind": "wave", "f": d06a + 4, "len": 20}, {"kind": "point", "f": d06a + 10, "len": 18, "target": [-4.0, 2.6, -3.8]}],
@@ -470,7 +470,7 @@ def build() -> None:
     reset(sb, "06")
 
     # ---------------------------------------------------------------- 07 PLANT: oil rag + rope-burned hands (absorbs 0.35s hold)
-    fr07, me07, br07 = [3.2, 0.0, 3.4], [4.4, 0.0, 4.1], [3.9, 0.0, 5.1]
+    fr07, me07, br07 = [3.2, 0.0, 3.4], [4.4, 0.0, 4.1], [3.4, 0.0, 5.6]
     add(
         "07", set_name="gate-watch", subject="friend", shot="prop_closeup",
         azimuth=16, azimuth_to=-10, elevation=8, elevation_to=4, fov=42, fov_to=35,
@@ -546,7 +546,7 @@ def build() -> None:
         "09", set_name="river-market", subject={"at": [43.0, 1.6, -5.0], "facing": 0, "h": 2.8, "min_d": 7.4}, shot="wide",
         azimuth=8, azimuth_to=-10, elevation=8, elevation_to=6, fov=52, fov_to=46,
         figs={
-            "ravager": {"walk": {"via": [[43.0, 0.0, -6.2], [43.2, 0.0, -3.2]], "start": 2, "speed": 0.14}},
+            "ravager": {"walk": {"via": [[43.5, 0.0, -5.4], [43.4, 0.0, -3.2]], "start": 2, "speed": 0.14}},
             "pil1": {"at": [41.3, 0.0, -2.6], "facing": 180, "look": "cam"},
             "pil2": {"at": [45.1, 0.0, -2.8], "facing": 180, "look": "cam"},
             "evoker": {"at": [43.2, 0.0, -4.5], "facing": 180, "look": "cam"},
@@ -592,7 +592,7 @@ def build() -> None:
         azimuth=-22, azimuth_to=14, elevation=3, elevation_to=1, fov=48, fov_to=42,
         figs={
             "baker": {"at": [44.8, 0.0, 3.4], "facing": 35, "look": "cam"},
-            "ravager": {"walk": {"via": [[43.2, 0.0, -3.1], [43.3, 0.0, 1.5]], "start": 0, "speed": 0.17}},
+            "ravager": {"walk": {"via": [[43.6, 0.0, -3.1], [43.7, 0.0, 1.5]], "start": 0, "speed": 0.17}},
             "me": {"at": [41.8, 0.0, 4.4], "facing": face_to([41.8, 0, 4.4], [44.2, 0, 3.0]), "look": [44.2, 0.8, 3.0]},
             "friend": {"at": [41.0, 0.0, 4.7], "facing": -40, "look": [44.2, 0.8, 3.0]},
             "brother": {"at": [40.3, 0.0, 5.3], "facing": -55, "look": [44.2, 0.8, 3.0]},
@@ -633,7 +633,7 @@ def build() -> None:
             "friend": {"at": fr11, "facing": face_to(fr11, br11), "look": eye_of("brother", br11)},
             "brother": {"at": br11, "facing": face_to(br11, fr11), "look": eye_of("friend", fr11)},
             "baker": {"at": bk11, "facing": 20, "look": [43.8, 0.6, 3.2]},
-            "ravager": {"at": [43.5, 0.0, 1.0], "facing": 180},
+            "ravager": {"at": [43.8, 0.0, 1.2], "facing": 180},
         },
         props=[*TOTEM_PROPS],
         acts={
@@ -720,15 +720,15 @@ def build() -> None:
         "13", set_name="gate-watch", subject={"at": [9.4, 2.2, 2.2], "facing": 0, "h": 3.2, "min_d": 6.2}, shot="low_angle",
         azimuth=-16, azimuth_to=-6, elevation=2, elevation_to=10, fov=48, fov_to=42,
         figs={
-            "friend": {"walk": {"via": [[9.6, 0.0, 4.5], [9.6, 0.0, 2.4]], "start": 0, "speed": 0.13}},
-            "guard2": {"at": [4.0, 6.0, -4.0], "facing": 0, "look": "cam"},
+            "friend": {"walk": {"via": [[9.6, 0.0, 4.6], [9.6, 0.0, 3.4]], "start": 0, "speed": 0.13}},
+            "guard2": {"at": [3.5, 6.0, -4.4], "facing": 0, "look": "cam"},
             "keeper": {"at": [0.9, 0.0, 2.8], "facing": 30, "look": [1.6, 1.2, 1.7]},
             "me": {"at": [8.2, 0.0, 5.2], "facing": face_to([8.2, 0, 5.2], [9.5, 1.0, 2.5]), "look": [9.5, 1.2, 2.5]},
         },
         props=[{"id": "rtotem", "item": "totem_of_undying", "heldBy": "friend"}],
         acts={
             "friend": [expr("worried", 0)],
-            "guard2": [{"kind": "reach", "f": max(3, f_horn - 6), "len": 24, "target": [4.0, 7.6, -3.5]}],
+            "guard2": [{"kind": "reach", "f": max(3, f_horn - 6), "len": 24, "target": [3.5, 7.6, -3.9]}],
             "keeper": [{"kind": "bell", "f": max(4, f_horn + 4), "len": 24}],
             "me": [expr("angry", 4), {"kind": "reach", "f": f_slam + 4, "len": 16, "target": [9.4, 1.2, 3.0]}],
         },
@@ -736,7 +736,7 @@ def build() -> None:
             "doors": [{"at": [9, 0, 2], "hinge": "-x", "opens": "+z", "open": [[0, 1.0], [max(2, f_slam - 3), 1.0], [f_slam + 3, 0.0]]}],
             "bells": [{"at": [0, 0, 1], "attach": "floor", "rings": [min(ck.n("13") - 4, f_horn + 10)], "wave": "air", "radius": 3.0}],
             "blockProps": [
-                bprop([4.0, 7.45, -3.55], [box([0.14, 0.14, 0.55], tex="block/iron_block", color="#e8c168"), box([0.26, 0.26, 0.16], tex="block/iron_block", color="#e8c168", off=[0, -0.06, 0.25])], f0=max(2, f_horn - 6)),
+                bprop([3.5, 7.45, -3.95], [box([0.14, 0.14, 0.55], tex="block/iron_block", color="#e8c168"), box([0.26, 0.26, 0.16], tex="block/iron_block", color="#e8c168", off=[0, -0.06, 0.25])], f0=max(2, f_horn - 6)),
                 cord([9.5, 1.15, 4.6], RED, f1=max(3, f_slam - 2)),
                 gate_prop(3.2),
             ],
@@ -848,7 +848,7 @@ def build() -> None:
             "fam2": {"walk": {"via": [[-3.1, 0.0, -10.4], [-3.4, 0.0, -7.0]], "start": 4, "speed": 0.12}},
             "vkid": {"walk": {"via": [[-4.0, 0.0, -9.6], [-4.1, 0.0, -6.8]], "start": 6, "speed": 0.10}},
             "guard1": {"at": [-2.4, 0.0, -2.4], "facing": 160, "look": [-4.5, 1.2, -6.5]},
-            "golem1": {"at": [-7.8, 0.0, -1.6], "facing": 140},
+            "golem1": {"at": [-7.9, 0.0, 0.8], "facing": 140},
         },
         acts={
             "fam1": [{"kind": "panicJump", "f": 12, "len": 20}],
@@ -887,7 +887,7 @@ def build() -> None:
     reset(sb, "18")
 
     # ---------------------------------------------------------------- 19 CHOICE: stay down -> run after her
-    me19a, me19b = [53.6, 0.0, 6.2], [51.8, 0.0, 7.0]
+    me19a, me19b = [54.0, 0.0, 6.3], [52.2, 0.0, 7.6]
     br19, bk19 = [54.3, 0.0, 5.4], [55.4, 0.0, 5.0]
     add(
         "19", set_name="river-market", subject="two:me,brother", shot="two_shot",
@@ -915,7 +915,7 @@ def build() -> None:
         azimuth=-10, azimuth_to=6, elevation=6, elevation_to=10, fov=52, fov_to=44,
         figs={
             "friend": {"at": fr20, "facing": 0, "look": [6.6, 4.3, -0.9]},
-            "me": {"walk": {"via": [[3.5, 0.0, 4.6], [4.3, 0.0, 3.2]], "start": 0, "speed": 0.10}, "look": eye_of("friend", fr20)},
+            "me": {"walk": {"via": [[4.8, 0.0, 4.8], [4.8, 0.0, 3.3]], "start": 0, "speed": 0.10}, "look": eye_of("friend", fr20)},
         },
         props=[{"id": "rtotem", "item": "totem_of_undying", "heldBy": "friend"}],
         acts={
@@ -1189,8 +1189,8 @@ def build() -> None:
         "27", set_name="tower-inside", subject="brother", shot="medium",
         azimuth=-18, azimuth_to=14, elevation=6, elevation_to=4, fov=46, fov_to=40,
         figs={
-            "brother": {"walk": {"via": [[3.5, 0.0, 5.6], [5.0, 0.0, 3.1]], "start": 0, "speed": 0.11}, "look": [6.1, 1.4, 1.5]},
-            "baker": {"walk": {"via": [[3.0, 0.0, 6.4], [4.0, 0.0, 3.9]], "start": 4, "speed": 0.10}, "look": [6.1, 1.4, 1.5]},
+            "brother": {"walk": {"via": [[4.9, 0.0, 5.5], [5.0, 0.0, 3.3]], "start": 0, "speed": 0.11}, "look": [6.1, 1.4, 1.5]},
+            "baker": {"walk": {"via": [[4.5, 0.0, 6.3], [4.3, 0.0, 4.0]], "start": 4, "speed": 0.10}, "look": [6.1, 1.4, 1.5]},
             "me": {"at": [5.7, 0.0, 2.7], "facing": face_to([5.7, 0, 2.7], [5.0, 0, 3.1]), "look": eye_of("brother", [5.0, 0, 3.1])},
             "friend": {"at": [6.2, 1.0, 1.5], "facing": 0, "look": eye_of("brother", [5.0, 0, 3.1])},
         },
@@ -1205,7 +1205,7 @@ def build() -> None:
             "doors": [{"at": [3, 0, 4], "hinge": "-x", "opens": "+z", "open": [[0, 1.0]]}],
             "blockProps": [
                 bprop([5.0, 0.68, 2.95], [box([0.42, 0.44, 0.14], tex="block/white_wool", color="#e07a28")], f1=f_open + 2, keys=[
-                    {"f": 0, "at": [3.5, 0.68, 5.45]}, {"f": max(6, f_open - 8), "at": [5.0, 0.68, 2.95]},
+                    {"f": 0, "at": [4.9, 0.68, 5.4]}, {"f": max(6, f_open - 8), "at": [5.0, 0.68, 2.95]},
                 ]),
                 bprop([4.86, 0.68, 2.92], [box([0.18, 0.44, 0.10], tex="block/white_wool", color="#e07a28", off=[-0.08, 0, 0])], f0=f_open + 2),
                 bprop([5.14, 0.68, 2.92], [box([0.18, 0.44, 0.10], tex="block/white_wool", color="#e07a28", off=[0.08, 0, 0])], f0=f_open + 2),
@@ -1484,7 +1484,7 @@ def build() -> None:
             "keeper": {"at": [0.2, 0.0, 2.5], "facing": -20, "look": [2.2, 1.4, 3.4]},
             "brother": {"at": [0.4, 0.0, 4.5], "facing": -15, "look": [2.2, 1.4, 3.4]},
             "baker": {"at": [-2.2, 0.0, 3.6], "facing": -45, "look": [0.2, 1.4, 2.5]},
-            "golem1": {"at": [-8.6, 0.0, -0.5], "facing": 10},
+            "golem1": {"at": [-7.9, 0.0, 0.8], "facing": 10},
             "golem2": {"at": [0.0, 0.0, -1.4], "facing": 0},
             "guard1": {"at": [-2.5, 0.0, -1.5], "facing": 0},
         },
@@ -1514,7 +1514,7 @@ def build() -> None:
             "friend": {"at": fr36, "facing": 20, "look": "me"},
             "brother": {"at": [0.5, 0.0, 4.5], "facing": -20, "look": [2.2, 1.4, 3.4]},
             "keeper": {"at": [0.2, 0.0, 2.5], "facing": -20},
-            "golem1": {"at": [-8.6, 0.0, -0.5], "facing": 10},
+            "golem1": {"at": [-7.9, 0.0, 0.8], "facing": 10},
         },
         acts={
             "friend": [

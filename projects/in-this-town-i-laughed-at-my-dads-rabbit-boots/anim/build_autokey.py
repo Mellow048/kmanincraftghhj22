@@ -398,7 +398,7 @@ def build() -> None:
             "dad": {"at": dd01, "facing": face_to(dd01, me01), "look": eye_of("me", me01)},
             "mum": {"at": [-2.6, 0.0, 4.6], "facing": 35, "look": [0.0, 1.2, 4.0]},
             "guard1": {"at": [3.2, 0.0, 3.6], "facing": -20, "look": "dad"},
-            "golem": {"at": [6.8, 0.0, 2.6], "facing": 10},
+            "golem": {"at": [7.9, 0.0, 3.4], "facing": 10},
         },
         acts={
             "me": [expr("excited", 2), {"kind": "point", "f": "@laughed", "len": 22, "target": [0.4, 0.25, 4.0]}, expr("worried", "@boots-2")],
@@ -425,13 +425,13 @@ def build() -> None:
 
     # ================================================================ 02 PLANT 1: cleans dented iron helmet
     f_pol = ck.w("02", "cleaned", 0.55)
-    dd02 = [2.8, 0.0, 2.0]
+    dd02 = [2.6, 0.0, 2.55]
     add(
         "02", set_name="hearth-cabin", subject={"at": [2.9, 1.35, 1.1], "facing": 180, "h": 1.2, "min_d": 3.2},
         shot="prop_closeup", azimuth=14, azimuth_to=4, elevation=12, elevation_to=8, fov=46, fov_to=40,
         figs={
             "dad": {"at": dd02, "facing": 180, "look": [2.8, 1.15, 0.6]},
-            "me": {"at": [4.3, 0.0, 1.8], "facing": face_to([4.3, 0, 1.8], [2.8, 1.1, 0.6]), "look": [2.8, 1.1, 0.6]},
+            "me": {"at": [4.3, 0.0, 2.6], "facing": face_to([4.3, 0, 2.6], [2.8, 1.1, 0.6]), "look": [2.8, 1.1, 0.6]},
         },
         acts={
             "dad": [
@@ -532,14 +532,14 @@ def build() -> None:
     n05 = ck.n("05")
     f_drop5 = ck.w("05", "drop", 0.22)
     f_soft5 = ck.w("05", "Soft", 0.62)
-    dd05, me05 = [-1.2, 0.0, -2.6], [-2.9, 0.0, -2.0]
+    dd05, me05 = [-1.0, 0.0, -0.6], [-2.2, 0.0, -0.5]
     add(
         "05", set_name="snow-gate", subject={"at": [-2.0, 0.6, -3.8], "facing": 0, "h": 1.2, "min_d": 3.4},
         shot="ground_level", azimuth=18, azimuth_to=6, elevation=18, elevation_to=12, fov=46, fov_to=39,
         figs={
             "dad": {"at": dd05, "facing": face_to(dd05, [-2.0, 0.2, -4.8]), "look": [-2.0, 0.2, -4.8]},
             "me": {"at": me05, "facing": face_to(me05, [-2.2, 0.2, -4.5]), "look": [-2.0, 0.2, -4.8]},
-            "guard2": {"at": [-4.4, 0.0, -1.6], "facing": 145, "look": [-2.0, 0.4, -4.5]},
+            "guard2": {"at": [-3.6, 0.0, 2.6], "facing": 145, "look": [-2.0, 0.4, -4.5]},
         },
         acts={
             "me": [
@@ -582,13 +582,13 @@ def build() -> None:
     n06 = ck.n("06")
     f_tip = ck.w("06", "Drop", 0.18)
     f_gone = f_tip + 10
-    g206 = [-6.6, 0.0, -1.4]
+    g206 = [-6.6, 0.0, 2.7]
     add(
         "06", set_name="snow-gate", subject={"at": [-7.0, 0.75, -3.6], "facing": 0, "h": 1.2, "min_d": 3.2},
         shot="prop_closeup", azimuth=-26, azimuth_to=-14, elevation=10, elevation_to=14, fov=44, fov_to=40,
         figs={
             "guard2": {"at": g206, "facing": face_to(g206, [-7.2, 1.2, -3.1]), "look": [-7.1, 0.8, -3.6]},
-            "me": {"at": [-5.4, 0.0, -1.2], "facing": face_to([-5.4, 0, -1.2], [-7.0, 0.6, -3.8]), "look": [-7.0, 0.3, -4.0]},
+            "me": {"at": [-2.2, 0.0, 2.2], "facing": face_to([-2.2, 0, 2.2], [-7.0, 0.6, -3.8]), "look": [-7.0, 0.3, -4.0]},
         },
         acts={
             "guard2": [{"kind": "press", "f": max(2, f_tip - 4), "len": 14, "target": [-7.2, 1.25, -3.1]}, {"kind": "shrug", "f": f_gone + 8, "len": 18}, expr("happy", f_gone + 10)],
@@ -727,7 +727,7 @@ def build() -> None:
     )
 
     # ================================================================ 11 PLANT 3: two pulls on every guard's laces
-    dd11, g111, g211 = [3.0, 0.0, 3.9], [3.4, 0.0, 2.8], [4.8, 0.0, 3.2]
+    dd11, g111, g211 = [2.9, 0.0, 4.0], [3.4, 0.0, 2.9], [5.1, 0.0, 3.9]
     f_p1 = ck.w("11", "pulled", 0.35)
     f_p2 = ck.w("11", "twice", 0.78)
     add(
@@ -743,7 +743,7 @@ def build() -> None:
             "dad": [
                 {"kind": "reach", "f": max(2, f_p1 - 4), "len": 14, "target": [3.35, 0.22, 2.95]},
                 {"kind": "reach", "f": max(f_p1 + 12, f_p2 - 6), "len": 14, "target": [3.35, 0.22, 2.95]},
-                {"kind": "reach", "f": min(ck.n("11") - 14, f_p2 + 8), "len": 12, "target": [4.6, 0.24, 3.2], "side": "l"},
+                {"kind": "reach", "f": min(ck.n("11") - 14, f_p2 + 8), "len": 12, "target": [4.9, 0.24, 3.8], "side": "l"},
             ],
             "guard1": [expr("happy", 4), {"kind": "footTest", "f": f_p2 + 6, "len": 14}],
             "me": [{"kind": "sigh", "f": "@every", "len": 20}, expr("worried", "@twice")],
@@ -809,14 +809,14 @@ def build() -> None:
     reset(sb, "12")
 
     # ================================================================ 13 PLANT 5: fat coil never leaves his belt
-    dd13 = [5.0, 2.0, 2.0]
+    dd13 = [5.0, 2.0, 2.65]
     add(
-        "13", set_name="snow-gate", subject={"at": [4.7, 3.0, 2.1], "facing": 0, "h": 1.1, "min_d": 3.0},
+        "13", set_name="snow-gate", subject={"at": [4.7, 3.0, 2.75], "facing": 0, "h": 1.1, "min_d": 3.0},
         shot="prop_closeup", azimuth=-18, azimuth_to=-6, elevation=2, elevation_to=0, fov=44, fov_to=38,
         figs={"dad": {"at": dd13, "facing": -12, "look": "cam"}},
         acts={
             "dad": [
-                {"kind": "reach", "f": "@coil", "len": 20, "target": [4.65, 2.95, 2.12], "side": "l"},
+                {"kind": "reach", "f": "@coil", "len": 20, "target": [4.66, 2.95, 2.78], "side": "l"},
                 {"kind": "patChest", "f": "@belt-4", "len": 16}, expr("neutral", 0),
             ],
         },
@@ -824,13 +824,13 @@ def build() -> None:
             "armor": {"dad": DAD_ARMOR},
             "boots": {"dad": {"scale": 1.0}},
             "blockProps": [
-                coil_prop([4.66, 2.84, 2.12], scale=1.25),
-                bprop([5.0, 2.9, 2.24], [box([0.58, 0.10, 0.08], tex="block/spruce_planks", color="#5e3f24")]),
-                stick_prop([{"f": 0, "at": [5.42, 2.0, 2.1], "rot": [0, 0, -6]}]),
+                coil_prop([4.66, 2.84, 2.78], scale=1.25),
+                bprop([5.0, 2.9, 2.88], [box([0.58, 0.10, 0.08], tex="block/spruce_planks", color="#5e3f24")]),
+                stick_prop([{"f": 0, "at": [5.42, 2.0, 2.75], "rot": [0, 0, -6]}]),
             ],
             "light": {"hemi": 0.9, "sunI": 0.85, "sun": "#e9f0fa"},
         },
-        compose={"see": [{"at": [4.7, 3.0, 2.15], "f": [0, "end"]}]},
+        compose={"see": [{"at": [4.7, 3.0, 2.8], "f": [0, "end"]}]},
     )
     reset(sb, "13")
 
@@ -896,7 +896,7 @@ def build() -> None:
         figs={
             "hunt1": {"walk": {"via": [[-0.6, 0.0, 11.5], [-0.6, 0.0, 7.8]], "start": 0, "speed": 0.11}, "look": "cam"},
             "hunt2": {"walk": {"via": [[0.9, 0.0, 12.2], [0.9, 0.0, 8.5]], "start": 0, "speed": 0.11}, "look": "cam"},
-            "vill1": {"at": [-3.6, 0.0, 8.8], "facing": 80, "look": "hunt1"},
+            "vill1": {"at": [-3.1, 0.0, 9.3], "facing": 80, "look": "hunt1"},
         },
         props=[{"id": "hs1", "item": "iron_sword", "heldBy": "hunt1"}, {"id": "hs2", "item": "iron_sword", "heldBy": "hunt2"}],
         acts={
@@ -993,7 +993,7 @@ def build() -> None:
                 {"f": f_drop19 + 4, "at": [6.0, -1.05, -8.0], "facing": 170, "ease": "cubicIn"},
             ]},
             "hunt2": {"keys": [
-                {"f": 0, "at": [4.0, 0.0, 1.0], "facing": 160},
+                {"f": 0, "at": [4.2, 0.0, 1.6], "facing": 160},
                 {"f": max(6, f_drop19 - 14), "at": [8.4, 0.0, -8.6], "facing": 160},
                 {"f": max(10, f_drop19 - 8), "at": [9.0, 0.0, -9.8], "facing": 165},
                 {"f": f_drop19 + 6, "at": [9.0, -1.05, -10.0], "facing": 165, "ease": "cubicIn"},
@@ -1064,9 +1064,9 @@ def build() -> None:
         "21", set_name="snow-pass", subject={"at": [16.3, 3.9, -13.0], "facing": 90, "h": 2.0, "min_d": 6.5},
         shot="low_angle", azimuth=-28, azimuth_to=-18, elevation=4, elevation_to=2, fov=48, fov_to=43,
         figs={
-            "sk1": {"keys": [{"f": 0, "at": [16.6, 1.55, -11.0], "facing": -85}, {"f": "@stood", "at": [16.6, 3.0, -11.0], "facing": -85}]},
-            "sk2": {"keys": [{"f": 3, "at": [16.8, 1.55, -13.0], "facing": -88}, {"f": "@stood+5", "at": [16.8, 3.0, -13.0], "facing": -88}]},
-            "sk3": {"keys": [{"f": 6, "at": [16.6, 1.55, -15.0], "facing": -82}, {"f": "@stood+10", "at": [16.6, 3.0, -15.0], "facing": -82}]},
+            "sk1": {"keys": [{"f": 0, "at": [17.6, 3.0, -11.0], "facing": -85}, {"f": "@stood", "at": [16.7, 3.0, -11.0], "facing": -85}]},
+            "sk2": {"keys": [{"f": 3, "at": [17.8, 3.0, -13.0], "facing": -88}, {"f": "@stood+5", "at": [16.9, 3.0, -13.0], "facing": -88}]},
+            "sk3": {"keys": [{"f": 6, "at": [17.6, 3.0, -15.0], "facing": -82}, {"f": "@stood+10", "at": [16.7, 3.0, -15.0], "facing": -82}]},
         },
         acts={
             "sk1": [{"kind": "reach", "f": "@bows-10", "len": max(16, n21 - 8), "target": [15.6, 4.1, -11.0]}, expr("angry", "@stood")],
@@ -1088,7 +1088,7 @@ def build() -> None:
 
     # ================================================================ 22 DAD PREP: ties rope to gatepost, pulls twice
     n22 = ck.n("22")
-    dd22, gl22, me22 = [2.3, 0.0, 2.6], [0.0, 0.0, 2.0], [3.5, 0.0, 3.3]
+    dd22, gl22, me22 = [2.9, 0.0, 3.65], [0.0, 0.0, 2.0], [4.2, 0.0, 4.1]
     f_t1 = ck.w("22", "pulled", 0.62)
     f_t2 = ck.w("22", "twice", 0.82)
     add(
@@ -1098,7 +1098,7 @@ def build() -> None:
             "dad": {"at": dd22, "facing": face_to(dd22, [2.0, 1.1, 1.7]), "look": [2.0, 1.15, 1.7]},
             "golem": {"at": gl22, "facing": 165, "look": [2.0, 1.2, 1.8]},
             "me": {"at": me22, "facing": face_to(me22, dd22), "look": [2.0, 1.15, 1.7]},
-            "mum": {"at": [4.6, 0.0, 3.6], "facing": face_to([4.6, 0, 3.6], me22), "look": [4.0, 1.4, 3.0]},
+            "mum": {"at": [5.6, 0.0, 3.9], "facing": face_to([5.6, 0, 3.9], me22), "look": [4.0, 1.4, 3.1]},
         },
         acts={
             "dad": [
@@ -1119,8 +1119,8 @@ def build() -> None:
                 knot_prop([2.0, 1.10, 1.68]),
                 hip_coil(dd22, side=1),
                 *rope_links([(0, [2.0, 1.1, 1.7]), (n22, [2.0, 1.1, 1.7])],
-                            [(0, [2.6, 0.95, 2.55]), (f_t1 + 4, [2.75, 1.0, 2.7]), (f_t1 + 10, [2.6, 0.95, 2.55]),
-                             (f_t2 + 4, [2.75, 1.0, 2.7]), (n22, [2.6, 0.95, 2.55])], n=8, sag=0.08),
+                            [(0, [3.1, 0.95, 3.6]), (f_t1 + 4, [3.25, 1.0, 3.75]), (f_t1 + 10, [3.1, 0.95, 3.6]),
+                             (f_t2 + 4, [3.25, 1.0, 3.75]), (n22, [3.1, 0.95, 3.6])], n=8, sag=0.08),
             ],
             "snowfall": LIGHT_SNOW,
             "tags": ["exit:me@0-end", "exit:mum@0-end", "exit:golem@0-end"],
@@ -1255,7 +1255,7 @@ def build() -> None:
         figs={
             "golem": {"at": gl26, "facing": 155, "look": [7.5, 0.8, -7.0]},
             "mum": {"at": [1.3, 0.0, 2.8], "facing": 150, "look": [7.5, 0.8, -7.0]},
-            "me": {"at": [3.0, 0.0, 2.4], "facing": 160, "look": [7.5, 0.8, -7.0]},
+            "me": {"at": [3.7, 0.0, 3.5], "facing": 160, "look": [7.5, 0.8, -7.0]},
         },
         acts={
             "golem": [{"kind": "lift", "f": 0, "len": ck.n("26")}, {"kind": "stomp", "f": "@stone-8", "len": 14}],
@@ -1282,12 +1282,12 @@ def build() -> None:
     n27 = ck.n("27")
     f_kick = min(n27 // 2 - 4, ck.w("27", "kicked", 0.28))
     f_grab27 = max(f_kick + 8, ck.w("27", "grabbed", 0.68))
-    me27a, me27b = [3.1, 0.0, 2.2], [3.8, 0.0, 2.6]
+    me27a, me27b = [3.4, 0.0, 3.7], [3.9, 0.0, 3.75]
     add(
         "27", set_name="snow-pass", subject={"at": [3.5, 0.8, 2.6], "facing": 0, "h": 1.3, "min_d": 3.2},
         shot="three_quarter", azimuth=-24, azimuth_to=-12, elevation=12, elevation_to=8, fov=46, fov_to=40,
         cam_overrides={"shots": [
-            {"shot": "prop_closeup", "move": "cut", "subject": {"at": [3.2, 0.45, 2.3], "facing": 0, "h": 0.8, "min_d": 2.4},
+            {"shot": "prop_closeup", "move": "cut", "subject": {"at": [3.4, 0.45, 3.7], "facing": 0, "h": 0.8, "min_d": 2.4},
              "start": 0, "end": f_kick + 6, "azimuth": -20, "azimuthTo": -8, "elevation": 26, "elevationTo": 20, "fov": 44, "fovTo": 40, "headroom": 0.24},
             {"shot": "three_quarter", "move": "cut", "subject": {"at": [3.9, 1.1, 2.9], "facing": 0, "h": 1.2, "min_d": 3.0},
              "start": f_kick + 6, "azimuth": 18, "azimuthTo": 8, "elevation": 8, "elevationTo": 5, "fov": 45, "fovTo": 39, "headroom": 0.24},
@@ -1297,7 +1297,7 @@ def build() -> None:
                 {"f": 0, "at": me27a, "facing": -10},
                 {"f": f_kick + 6, "at": me27b, "facing": -35},
             ], "look": [4.0, 1.4, 3.08]},
-            "mum": {"at": [4.8, 0.0, 3.6], "facing": face_to([4.8, 0, 3.6], me27b), "look": eye_of("me", me27b)},
+            "mum": {"at": [5.3, 0.0, 4.0], "facing": face_to([5.3, 0, 4.0], me27b), "look": eye_of("me", me27b)},
         },
         acts={
             "me": [
@@ -1319,7 +1319,7 @@ def build() -> None:
             "bootProps": [
                 # Kicked-off right iron boot arcs toward the snow lip [3.0,0.02,-3.8] (lands there, paid off in 30)
                 {"pair": False, "dye": IRON, "scale": 1.1, "f1": f_kick + 18, "path": [
-                    {"f": f_kick, "at": [3.0, 0.06, 2.1], "rot": [0, 0, 0]},
+                    {"f": f_kick, "at": [3.3, 0.06, 3.6], "rot": [0, 0, 0]},
                     {"f": f_kick + 9, "at": [2.9, 0.9, -0.6], "rot": [-60, 20, 25]},
                     {"f": f_kick + 18, "at": [2.8, 0.04, -1.7], "rot": [-15, 20, 10]},
                 ]},
@@ -1336,7 +1336,7 @@ def build() -> None:
             "snowfall": LIGHT_SNOW,
             "tags": ["exit:mum@0-end"],
         },
-        compose={"see": [{"at": [3.2, 0.3, 2.2], "f": [0, f_kick + 6]}, {"at": [4.0, 1.4, 3.08], "f": [f_kick + 6, "end"]}]},
+        compose={"see": [{"at": [3.4, 0.3, 3.7], "f": [0, f_kick + 6]}, {"at": [4.0, 1.4, 3.08], "f": [f_kick + 6, "end"]}]},
     )
     reset(sb, "27")
 
@@ -1393,18 +1393,18 @@ def build() -> None:
         figs={
             "dad": {"keys": [
                 {"f": 0, "at": [8.0, -0.85, -7.0], "facing": 150},
-                {"f": f_haul - 1, "at": [7.6, -0.4, -6.6], "facing": 150},
+                {"f": f_haul - 1, "at": [5.4, 0.06, -3.8], "facing": 150},
                 {"f": f_haul, "at": [2.4, 0.0, 1.0], "facing": 20},
             ]},
             "me": {"keys": [
                 {"f": 0, "at": [6.9, 0.02, -6.0], "facing": 150},
-                {"f": f_haul - 1, "at": [6.7, 0.02, -5.6], "facing": 150},
+                {"f": f_haul - 1, "at": [4.8, 0.06, -3.2], "facing": 150},
                 {"f": f_haul, "at": [1.2, 0.0, 1.8], "facing": 40},
             ]},
             "hunt1": {"keys": [{"f": f_haul, "at": [3.8, 0.0, 1.6], "facing": 15}]},
-            "hunt2": {"keys": [{"f": f_haul, "at": [5.2, 0.0, 2.0], "facing": 5}]},
+            "hunt2": {"keys": [{"f": f_haul, "at": [5.9, 0.0, 3.4], "facing": 5}]},
             "golem": {"keys": [{"f": f_haul, "at": [0.0, 0.0, 2.2], "facing": 60}]},
-            "mum": {"keys": [{"f": f_haul, "at": [4.4, 0.0, 3.2], "facing": 160}]},
+            "mum": {"keys": [{"f": f_haul, "at": [4.6, 0.0, 4.2], "facing": 160}]},
         },
         acts={
             "dad": [{"kind": "drag", "f": 0, "len": f_haul}, {"kind": "sit", "f": f_haul + 2, "len": n29 - f_haul - 2}, expr("happy", f_haul + 4)],
@@ -1559,9 +1559,9 @@ def build() -> None:
         figs={
             "dad": {"keys": [{"f": f_give, "at": [4.6, 0.0, -0.6], "facing": 90}], "look": [5.8, 1.2, -0.5]},
             "hunt1": {"keys": [{"f": f_give, "at": [5.9, 0.0, -0.5], "facing": -90}], "look": eye_of("dad", [4.6, 0, -0.6])},
-            "me": {"keys": [{"f": f_give, "at": [4.2, 0.0, 0.8], "facing": -35}], "look": [5.2, 1.5, -0.55]},
+            "me": {"keys": [{"f": f_give, "at": [4.5, 0.0, 2.4], "facing": -35}], "look": [5.2, 1.5, -0.55]},
             "hunt2": {"at": [7.2, 0.0, 0.6], "facing": -60},
-            "mum": {"at": [2.0, 0.0, 1.8], "facing": 55},
+            "mum": {"at": [1.8, 0.0, 2.7], "facing": 55},
         },
         acts={
             "hunt1": [{"kind": "present", "f": f_give + 2, "len": max(16, n33 - f_give - 4)}, expr("happy", f_give + 4)],
@@ -1591,14 +1591,14 @@ def build() -> None:
 
     # ================================================================ 34 THESIS: never scared to fight; ready to go get people
     n34 = ck.n("34")
-    me34, dd34 = [4.2, 0.0, 0.9], [4.7, 0.0, -0.5]
+    me34, dd34 = [4.5, 0.0, 2.3], [4.7, 0.0, -0.5]
     add(
         "34", set_name="hearth-cabin", subject="two:me,dad", shot="two_shot",
         azimuth=14, azimuth_to=4, elevation=5, elevation_to=3, fov=45, fov_to=39,
         figs={
             "me": {"at": me34, "facing": face_to(me34, [4.7, 1.3, -0.4]), "look": eye_of("dad", dd34)},
             "dad": {"at": dd34, "facing": face_to(dd34, me34), "look": eye_of("me", me34)},
-            "mum": {"at": [2.2, 0.0, 1.6], "facing": 55, "look": "me"},
+            "mum": {"at": [2.4, 0.0, 2.8], "facing": 55, "look": "me"},
         },
         acts={
             "dad": [{"kind": "careTap", "f": "@ready", "len": 22}, expr("happy", "@ready")],
@@ -1631,8 +1631,8 @@ def build() -> None:
         figs={
             "dad": {"at": dd35, "facing": face_to(dd35, [0.3, 0.25, 3.2]), "look": [0.3, 0.25, 3.2]},
             "me": {"at": me35, "facing": face_to(me35, dd35), "look": eye_of("dad", dd35)},
-            "mum": {"at": [-2.2, 0.0, 3.8], "facing": 60, "look": [0.1, 0.8, 2.8]},
-            "golem": {"at": [4.8, 0.0, 2.6], "facing": 15},
+            "mum": {"at": [-1.9, 0.0, 4.4], "facing": 60, "look": [0.1, 0.8, 2.8]},
+            "golem": {"at": [7.6, 0.0, 3.6], "facing": 15},
         },
         acts={
             "dad": [
@@ -1679,7 +1679,7 @@ def build() -> None:
             "dad": {"walk": {"via": [d0, d1], "start": f_cross, "speed": 0.085}, "look": [0.0, 0.5, -8.0]},
             "me": {"walk": {"via": [m0, m1], "start": f_cross + 2, "speed": 0.085}, "look": "dad"},
             "mum": {"at": [-2.0, 0.0, 2.6], "facing": 170, "look": [0.0, 0.8, -2.0]},
-            "golem": {"at": [3.8, 0.0, 2.4], "facing": 175},
+            "golem": {"at": [7.4, 0.0, 3.6], "facing": 175},
         },
         acts={
             "dad": [{"kind": "reach", "f": f_tie, "len": max(12, f_cross - f_tie), "target": [0.35, 0.85, 1.0]}, expr("happy", 0)],

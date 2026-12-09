@@ -273,7 +273,7 @@ def build_snow_gate(*, dawn: bool = False) -> tuple[OpBuilder, dict]:
         "anvil_plank": [-7.2, 1.0, -2.4],
         "anvil_tip": [-7.2, 1.02, -3.15],
         "anvil_hole": [-7.0, -1.0, -4.0],
-        "upper_step": [5.0, 2.0, 2.0],
+        "upper_step": [5.0, 2.0, 2.65],
         "south_road": [0.0, 0.0, 9.5],
         "gate_center": [0.0, 0.0, 0.5],
     }
@@ -346,8 +346,6 @@ def build_hearth_cabin() -> tuple[OpBuilder, dict]:
     b.set(4, 3, -3, "lt")
     # Block table x=2..3, z=0..1: top y=1.0 (comfortable hand height) + low stools
     b.box(2, 0, 0, 3, 0, 1, "op")
-    b.set(2, 0, 2, "slb")
-    b.set(4, 0, 1, "slb")
     # Stone hearth x=7..8, z=-2: campfire top below mantle
     b.box(6, 0, -2, 9, 0, -2, "cb")
     b.set(7, 0, -2, "cf")
@@ -388,7 +386,7 @@ def build_snow_pass() -> tuple[OpBuilder, dict]:
     b.box(-1, -1, 1, 1, -1, 3, "cb")  # golem brace stone (golem never leaves this stone)
     b.box(4, 0, 2, 4, 2, 2, "sl")     # outer boot hook post matching gate ritual
     b.set(4, 2, 3, "sp")
-    b.set(5, 1, 2, "lt")
+    b.set(5, 2, 2, "lt")
     # Sunken hunter pits + Dad hollow (air at y=-1 over dark y=-2 stone)
     for px, pz in ((6, -8), (9, -10), (8, -7)):
         b.pop(px, -1, pz)
