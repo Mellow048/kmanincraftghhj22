@@ -91,15 +91,20 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libvips-dev
 
-      - name: Recreate narration from the previous job
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recreate narration
         env:
           COMPOSITION: ${{ inputs.composition }}
         run: |
-          sudo apt-get install -y -qq python3-pip >/dev/null
-          pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg
+          python3 -m pip install --no-cache-dir --upgrade pip
+          python3 -m pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg
           python3 scripts/tts.py "$COMPOSITION" --voice "${{ inputs.voice }}" --rate="${{ inputs.rate }}"
           python3 scripts/narration.py build "$COMPOSITION" --gap "${{ inputs.gap }}" || true
           python3 tools/knocking_rescore.py "$COMPOSITION"
+          ls -la "projects/$COMPOSITION/audio"
 
       - name: Install renderer deps
         working-directory: projects/in-this-town-i-kept-knocking
