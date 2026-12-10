@@ -10,9 +10,11 @@ const SHOTS = [
   ...(typeof SHOTS_A4 !== 'undefined' ? SHOTS_A4 : []),
 ];
 
-/* Measured clip lengths; unvoiced beats fall back to their minDur. */
-const AUDIO_DUR = {
-  b01: 2.38, b02: 2.80, b05: 4.00,
+/* Measured clip lengths (audio/durations.json, ffprobe); unvoiced beats fall
+   back to their minDur so the film still plays end to end. */
+const AUDIO_DUR = (typeof MEASURED_DUR !== 'undefined') ? MEASURED_DUR : {
+  b01: 2.38, b02: 2.80, b03: 2.04, b04: 2.38, b05: 4.00, b06: 2.04,
+  b07: 2.38, b08: 2.12, b09: 2.32, b10: 2.46,
 };
 
 const LEAD = 0.22;   // breath before each line

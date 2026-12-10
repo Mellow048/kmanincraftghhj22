@@ -4,11 +4,15 @@
    then muxes the narration with ffmpeg. Verification, not delivery. */
 const fs = require('fs');
 const path = require('path');
-const sharp = require(process.env.SHARP_PATH || 'sharp');
+const sharp = require(process.env.SHARP_PATH ||
+  (() => { try { return require.resolve('sharp', { paths: ['/tmp/b/node_modules', process.cwd()] }); }
+           catch (e) { return 'sharp'; } })());
+sharp.cache(false);
+sharp.concurrency(4);
 const FFMPEG = process.env.FFMPEG || null;
 
 const ROOT = __dirname;
-const SRC = ['01-core.js', '02-cast.js', '03-sets.js', '04-act1.js', '05-act2.js', '06-act3.js', '07-act4.js', '08-timeline.js', '99-compose.js']
+const SRC = ['00-durations.js', '01-core.js', '02-cast.js', '03-sets.js', '04-act1.js', '05-act2.js', '06-act3.js', '07-act4.js', '08-timeline.js', '99-compose.js']
   .map(f => path.join(ROOT, 'src', f))
   .filter(f => fs.existsSync(f));
 
@@ -30,6 +34,8 @@ const outDir = path.join(ROOT, 'out', 'frames');
 fs.mkdirSync(outDir, { recursive: true });
 
 const totalFrames = Math.round(TIMELINE.duration * fpsOut);
+const ffmpeg = require('child_process').spawnSync;
+const FF = FFMPEG || (() => { try { return require('@ffmpeg-installer/ffmpeg').path; } catch (e) { return 'ffmpeg'; } })();
 const picks = [];
 if (only) {
   const ids = only.split('=')[1].split(',');
@@ -56,4 +62,33 @@ if (only) {
     if (made % 25 === 0) process.stdout.write(`  ${made}/${picks.length}\r`);
   }));
   console.log(`\nrendered ${made} PNGs -> ${outDir}`);
+
+  // --- assemble the MP4 (video + narration mix) ---
+  const videoArgs = ['-hide_banner','-loglevel','error','-y','-framerate',String(fpsOut),
+    '-i', path.join(outDir,'f%05d.png'),
+    '-vf','scale=1080:1920:flags=neighbor,format=yuv420p',
+    '-c:v','libx264','-crf','20','-preset','medium','-movflags','+faststart'];
+
+  // narration track: each clip placed at its shot start (+LEAD), padded to the film length
+  const clips = TIMELINE.shots.filter(s => s.audio && fs.existsSync(path.join(ROOT,'audio',s.audio)));
+  let audioArgs = [], filter = [], mixLabels = [];
+  if (clips.length) {
+    clips.forEach((s, i) => {
+      audioArgs.push('-i', path.join(ROOT,'audio',s.audio));
+      const delay = Math.round((s.start + 0.22) * 1000);
+      filter.push(`[${i}:a]adelay=${delay}|${delay},volume=1.0[a${i}]`);
+      mixLabels.push(`[a${i}]`);
+    });
+    filter.push(`${mixLabels.join('')}amix=inputs=${clips.length}:duration=longest:normalize=0,apad=whole_dur=${TIMELINE.duration}[aout]`);
+  }
+  const out = path.join(ROOT,'out','ikeptknocking.mp4');
+  if (only) { console.log('partial render (--only): skipping the MP4'); return; }
+  const args = [...videoArgs];
+  if (clips.length) args.push(...audioArgs, '-filter_complex', filter.join(';'), '-map','0:v','-map','[aout]',
+    '-c:a','aac','-b:a','192k','-t', TIMELINE.duration.toFixed(2));
+  else args.push('-t', TIMELINE.duration.toFixed(2));
+  args.push(out);
+  const r = FF ? ffmpeg(FF, args, { stdio: 'inherit' }) : { status: 1, error: new Error('no ffmpeg') };
+  if (r.error) console.error('ffmpeg not available:', r.error.message);
+  console.log(r.status === 0 ? `MP4 -> ${out}` : 'ffmpeg failed');
 })();
