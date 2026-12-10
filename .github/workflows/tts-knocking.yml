@@ -1,10 +1,16 @@
-name: TTS + align (kept knocking)
+name: Knocking TTS
 
 on:
   workflow_dispatch:
     inputs:
-      voice: { description: "Edge voice", required: false, default: "en-US-GuyNeural" }
-      rate:  { description: "Rate", required: false, default: "+10%" }
+      voice:
+        description: "Edge voice"
+        required: false
+        default: "en-US-GuyNeural"
+      rate:
+        description: "Rate"
+        required: false
+        default: "+10%"
 
 permissions:
   contents: write
@@ -16,7 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with:
+          python-version: "3.12"
 
       - name: Install audio tools
         run: pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg
@@ -24,25 +31,18 @@ jobs:
       - name: Synthesize narration
         run: python3 scripts/tts.py in-this-town-i-kept-knocking --voice "${{ inputs.voice }}" --rate="${{ inputs.rate }}"
 
-      - name: Show what we have
-        run: |
-          ls -la projects/in-this-town-i-kept-knocking/audio/raw || true
-          du -sh projects/in-this-town-i-kept-knocking/audio/raw || true
-
-      - name: Align words (informational)
-        id: align
+      - name: Align words
         continue-on-error: true
         run: python3 scripts/narration.py build in-this-town-i-kept-knocking --require-alignment --gap 0.10
 
-      - name: Fallback align without strict mode
-        if: steps.align.outcome == 'failure'
+      - name: Align words (relaxed)
         continue-on-error: true
         run: python3 scripts/narration.py build in-this-town-i-kept-knocking --gap 0.10
 
-      - name: Commit the audio back to the branch
+      - name: Commit audio back
         run: |
           git config user.name "arena-render"
           git config user.email "arena@users.noreply.github.com"
           git add -f projects/in-this-town-i-kept-knocking/audio
-          git commit -m "Add en-US-GuyNeural narration + word timing for I Kept Knocking" || echo "nothing to commit"
+          git commit -m "Narration (en-US-GuyNeural) + word timing" || echo "nothing to commit"
           git push origin HEAD:${{ github.ref_name }} || echo "push skipped"
