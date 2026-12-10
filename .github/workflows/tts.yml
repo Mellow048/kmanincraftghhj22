@@ -153,7 +153,7 @@ jobs:
         continue-on-error: true
         with:
           pattern: tts-*
-          path: projects/in-this-town-i-kept-knocking/audio
+          path: projects/in-this-town-i-kept-knocking
           merge-multiple: true
           run-id: ${{ inputs.join_run }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -191,6 +191,7 @@ jobs:
         working-directory: projects/in-this-town-i-kept-knocking
         run: |
           ls -la audio | head
+          test -s audio/narration.mp3 || { echo "no narration.mp3 — refusing to ship a silent player" >&2; exit 1; }
           node pack.js
 
       - name: Publish the MP4 as a release asset
