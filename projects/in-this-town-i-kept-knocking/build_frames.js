@@ -70,7 +70,11 @@ if (only) {
     '-c:v','libx264','-crf','20','-preset','medium','-movflags','+faststart'];
 
   // narration track: each clip placed at its shot start (+LEAD), padded to the film length
-  const clips = TIMELINE.shots.filter(s => s.audio && fs.existsSync(path.join(ROOT,'audio',s.audio)));
+  // the repo pipeline produces one mixed narration.mp3 with aligned word timing;
+  // prefer it, fall back to the individual clips I recorded directly.
+  const mixPath = path.join(ROOT,'audio','narration.mp3');
+  const useMix = fs.existsSync(mixPath);
+  const clips = useMix ? [] : TIMELINE.shots.filter(s => s.audio && fs.existsSync(path.join(ROOT,'audio',s.audio)));
   let audioArgs = [], filter = [], mixLabels = [];
   if (clips.length) {
     clips.forEach((s, i) => {
@@ -82,6 +86,16 @@ if (only) {
     filter.push(`${mixLabels.join('')}amix=inputs=${clips.length}:duration=longest:normalize=0,apad=whole_dur=${TIMELINE.duration}[aout]`);
   }
   const out = path.join(ROOT,'out','ikeptknocking.mp4');
+  if (useMix) {
+    // narration.mp3 already sits at the right absolute times, and the music beds
+    // are mixed under it by the repo's sound stage; mux it straight in.
+    videoArgs.push('-i', mixPath);
+    const mixArgs = [...videoArgs, '-map','0:v','-map','1:a','-c:a','aac','-b:a','192k',
+      '-shortest','-t', TIMELINE.duration.toFixed(2), out];
+    const rr = ffmpeg(FF, mixArgs, { stdio: 'inherit' });
+    console.log(rr.status === 0 ? `MP4 (repo narration) -> ${out}` : 'ffmpeg failed');
+    return;
+  }
   if (only) { console.log('partial render (--only): skipping the MP4'); return; }
   const args = [...videoArgs];
   if (clips.length) args.push(...audioArgs, '-filter_complex', filter.join(';'), '-map','0:v','-map','[aout]',
