@@ -65,17 +65,6 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
         run: python3 tools/knocking_rescore.py "$COMPOSITION"
 
-      - name: Render the film (frames + MP4 + narration mix)
-        continue-on-error: true
-        env:
-          COMPOSITION: ${{ inputs.composition }}
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libvips-dev
-          cd "projects/$COMPOSITION"
-          npm install --no-save --no-audit --no-fund sharp@0.33.5
-          FFMPEG=/usr/bin/ffmpeg node build_frames.js --fps=12
-          ls -la out/*.mp4 || true
-
       - name: Commit audio + film back to the branch
         if: ${{ always() && inputs.commit == 'true' }}
         continue-on-error: true
@@ -87,7 +76,7 @@ jobs:
           git config user.email "arena@users.noreply.github.com"
           ls -la "projects/$COMPOSITION/audio" || true
           git status --porcelain | head -20
-          git add -f "projects/$COMPOSITION/audio" "projects/$COMPOSITION/src/00-narration.js" "projects/$COMPOSITION/out/ikeptknocking.mp4"
+          git add -f "projects/$COMPOSITION/audio/narration.mp3" "projects/$COMPOSITION/audio/words.json" "projects/$COMPOSITION/audio/timing.json" "projects/$COMPOSITION/src/00-narration.js"
           git status --porcelain --cached | head -20
           git commit -m "Narration + word timing for $COMPOSITION (${{ inputs.voice }})" || echo "NOTHING TO COMMIT"
           git fetch origin "${{ github.ref_name }}"
