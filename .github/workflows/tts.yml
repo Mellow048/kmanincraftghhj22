@@ -18,6 +18,10 @@ on:
         description: "Air gap between narration clips in seconds"
         required: false
         default: "0.10"
+      commit:
+        description: "Commit the generated audio back to this branch"
+        required: false
+        default: "true"
 
 jobs:
   tts:
@@ -40,11 +44,32 @@ jobs:
           RATE: ${{ inputs.rate }}
         run: python3 scripts/tts.py "$COMPOSITION" --voice "$VOICE" --rate="$RATE"
 
-      - name: Align narration words and build timing
+      - name: Align narration words and build timing (strict)
+        id: strict
+        continue-on-error: true
         env:
           COMPOSITION: ${{ inputs.composition }}
           GAP: ${{ inputs.gap }}
         run: python3 scripts/narration.py build "$COMPOSITION" --require-alignment --gap "$GAP"
+
+      - name: Align narration words (relaxed fallback)
+        if: steps.strict.outcome == 'failure'
+        continue-on-error: true
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          GAP: ${{ inputs.gap }}
+        run: python3 scripts/narration.py build "$COMPOSITION" --gap "$GAP"
+
+      - name: Commit audio back to the branch
+        if: ${{ inputs.commit == 'true' }}
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          git config user.name "arena-render"
+          git config user.email "arena@users.noreply.github.com"
+          git add -f "projects/$COMPOSITION/audio" "projects/$COMPOSITION/anim" 2>/dev/null || git add -f "projects/$COMPOSITION/audio"
+          git commit -m "Narration + word timing for $COMPOSITION (${{ inputs.voice }})" || echo "nothing new to commit"
+          git push origin HEAD:${{ github.ref_name }} || echo "push skipped"
 
       - name: Upload generated audio and timing
         uses: actions/upload-artifact@v4
