@@ -1,6 +1,6 @@
 # AGENTS.md — Kmanincraft Execution Sheet
 
-**Universal Reading Order (Never brute-force read all docs):** Read this sheet -> ONE `topics/<topic>/README.md` -> [Universal Story Director MAP](docs/story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md) -> [HOW-TO-WRITE-A-SCRIPT.md](docs/retention/HOW-TO-WRITE-A-SCRIPT.md) -> [STORYTELLING-MAP.md](docs/retention/STORYTELLING-MAP.md) -> [CAMERA-MAP.md](docs/retention/CAMERA-MAP.md) -> open ONLY the exact file in the **[Universal Router in README.md](README.md)** matching your task/symptom.
+**Universal Reading Order (Never brute-force read all docs):** Read this sheet -> [HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md](topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md) (for `in-this-town`) -> ONE `topics/<topic>/README.md` -> [Universal Story Director MAP](docs/story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md) -> [HOW-TO-WRITE-A-SCRIPT.md](docs/retention/HOW-TO-WRITE-A-SCRIPT.md) -> [STORYTELLING-MAP.md](docs/retention/STORYTELLING-MAP.md) -> [CAMERA-MAP.md](docs/retention/CAMERA-MAP.md) -> open ONLY the exact file in the **[Universal Router in README.md](README.md)** matching your task/symptom.
 
 ## 1. Non-Negotiable Pipeline (All Channels)
 

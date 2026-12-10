@@ -1,9 +1,8 @@
 # In This Town — Minecraft storytime
 
 A kid tells you about the strange town he grew up in, the one rule nobody would explain, and what happened when he
-broke it. One to three minutes. First person, a fast voice with no pauses, continuous Zack D camera locking onto spoken
-subjects, one word of caption at a time (`y: 0.715`), [`InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) and sound effects under all of it, and a last line that turns the first line upside
-down.
+broke it. One to three minutes. First person, natural human pacing (use deliberate `1.3–2.0s` silent holds like `wait 2.0` before big reveals — never abrupt `"Wait."` spikes), continuous Zack D camera locking onto spoken
+subjects, one word of caption at a time (`y: 0.715`), [`InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) and sound effects under all of it, and an earned emotional ending that turns the opening upside down (NEVER interrupt a touching climax with `"Like and subscribe"` bell spam).
 
 **It is never a 20-second short.** Keep new films `60–176s` (`178s` max ceiling under Shorts 3:00 cap).
 
@@ -21,6 +20,7 @@ All owner-approved references live in [`reference/README.md`](reference/README.m
 
 | Film | What to study |
 |---|---|
+| [`reference/how-to-make-a-perfect-short-by-the-owner/`](reference/how-to-make-a-perfect-short-by-the-owner/HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md) | **#1 Owner Master Benchmark (Post-Mortem + Video + Full Source)**: Read FIRST — raw human pacing (`wait 2.0` hold), green-to-mud impact timing, 1st-person POV `eyelids`, behind-golem joyful homecoming + `fadeBlack`, and full `InThisTownExceptMe` source (`118.97s`). |
 | [`reference/monster-village-part-1/`](reference/monster-village-part-1/README.md) | **20k+ hit #1**: Premise legible on daylight Frame 0, recurring clues, dynamic stakes (`175s`). |
 | [`reference/creeper-parents/`](reference/creeper-parents/README.md) | **20k+ hit #2**: Vanilla mob rules driving visual comedy and tall vertical framing (`100.4s`). |
 | [`reference/enderman-parents/`](reference/enderman-parents/README.md) | **20k+ hit #3**: Tight opening question, baby-basket origin, clue callbacks, silent reveal (`105.6s`). |
@@ -61,7 +61,7 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | Camera | 3D Shot-Card Choreography via `CAMERA-MAP.md` (`"it depends on the scene"`: no solo off-screen side-look spam, no blind unzooming, keep faces clear, multi-zone world or isolated sets) |
 | Narration | Past tense, first person, plain 9-year-old sentences (~220–265 WPM, pauses `<= 0.43 s`); visuals **literally show every noun/action on screen** |
 | Captions | `mc-pixel` bitmap (`y: 0.715`, uppercase) |
-| Opening & Ending | First three words `"In this town,"` over living world -> final line turns the opening upside down + story CTA |
+| Opening & Ending | First three words `"In this town,"` over living world -> final line delivers the emotional payoff + peaceful `fadeBlack` (NEVER interrupt an emotional climax with `"Like and subscribe"` bell spam) |
 | Music & SFX | [`assets/music/InThisTownMusic.aac`](../../assets/music/InThisTownMusic.aac) (`gain: -16`) + **`assets/music/in_this_town_sad.m4a` (`"loop": false`, `39.2s` max) whenever a deepening, sad, rejection, or mercy turn happens** + `beds` + `>= 40` word-synced SFX/min (`scripts/sound.py`) |
 | Thumbnail | Full-bleed captionless 3D confrontation/rule frame + top 2-line `white` / `red` pixel title + HUD nametag pills (`scripts/thumbnail.py`, never AI image gen) |
 

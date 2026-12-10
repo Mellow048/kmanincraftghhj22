@@ -299,7 +299,7 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                     if kind == "rise":
                         raw_tags = (sspec.get("raw") or {}).get("tags") or []
                         if not any(isinstance(t, str) and t.startswith(f"airborne:{afid}") for t in raw_tags):
-                            warn(f"autokey shot {sid}: 'rise' on '{afid}' is a skydiving spin act (0.5 turns/sec) — never use 'rise' to stand a mob up off the ground (use keyframed tilt transitions)")
+                            fail(f"autokey shot {sid}: 'rise' on '{afid}' is a skydiving spin act (0.5 turns/sec) — never use 'rise' to stand a mob up off the ground (use keyframed tilt transitions)")
                     if kind in ("sit", "fallBack"):
                         sitting_actors.add(afid)
 
@@ -331,6 +331,49 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
         for sid, dspec in sorted((dd.get("shots") or {}).items()):
             _validate_fx_dict(f"staged/{sid}", dspec, None, set_ids, set(), cues.get(sid, ""), fail, warn)
+            # Ensure timed FX pairs resolved cleanly to numeric frames (no leftover '@word' strings)
+            for fx_name in ("eyelids", "fadeBlack"):
+                for pair in dspec.get(fx_name) or []:
+                    if isinstance(pair, list) and pair and isinstance(pair[0], str) and pair[0].startswith("@"):
+                        fail(f"staged/{sid}: unresolved keyframe '{pair[0]}' in {fx_name}")
+            for actor_id, pairs in (dspec.get("mudTints") or {}).items():
+                for pair in pairs or []:
+                    if isinstance(pair, list) and pair and isinstance(pair[0], str) and pair[0].startswith("@"):
+                        fail(f"staged/{sid}: unresolved keyframe '{pair[0]}' in mudTints['{actor_id}']")
+            # Catch camera-inside-actor collisions across every cam keyframe
+            cam_keys = dspec.get("cam") or []
+            cast_p = proj / "anim" / "cast" / f"a{sid}.voxel.json"
+            if cam_keys and cast_p.is_file():
+                cdata = json.loads(cast_p.read_text(encoding="utf-8"))
+                ents = [e for k in ("mobs", "characters") for e in (cdata.get(k) or []) if isinstance(e, dict)]
+                d_actors = dspec.get("actors") or {}
+                d_tags = [str(t) for t in (dspec.get("tags") or [])]
+                hit_by_actor: dict[str, list[tuple[int, float]]] = {}
+                for ck in cam_keys:
+                    cpos, cf = ck.get("pos"), int(ck.get("f", 0))
+                    if not _is_v3(cpos):
+                        continue
+                    for ent in ents:
+                        aid = str(ent.get("id") or "")
+                        if ent.get("hidden"):
+                            continue
+                        dkeys = (d_actors.get(aid) or {}).get("keys") or ent.get("keys") or []
+                        if any(isinstance(k, dict) and k.get("hidden") and int(k.get("f", 0)) <= cf for k in dkeys):
+                            continue
+                        if any(t.startswith(f"exit:{aid}@") for t in d_tags):
+                            continue
+                        apos = ent.get("at") or ent.get("pos")
+                        if not _is_v3(apos):
+                            continue
+                        dist_xz = ((cpos[0] - apos[0]) ** 2 + (cpos[2] - apos[2]) ** 2) ** 0.5
+                        rad = 0.65 if "golem" in aid else 0.36
+                        ht = 2.6 if "golem" in aid else (0.95 if ent.get("baby") else 1.75)
+                        if dist_xz < rad and 0.0 <= (cpos[1] - apos[1]) <= ht:
+                            hit_by_actor.setdefault(aid, []).append((cf, dist_xz))
+                for aid, hits in hit_by_actor.items():
+                    f0, d0 = min(hits, key=lambda x: x[1])
+                    msg = f"staged/{sid} f={f0}: camera inside '{aid}' ({len(hits)} keyframes, min dist={d0:.2f}m) — adjust azimuth/cam so lens stays clear!"
+                    (fail if len(hits) >= 5 else warn)(msg)
 
     return fails, warns
 
