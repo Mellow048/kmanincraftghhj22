@@ -57,23 +57,26 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 03: TWO_SHOT — dad + friend (blacksmith) at market stall, contrast of useful vs not
+    # 03: WIDE — farmer and blacksmith working hard, dad stands aside unable to help
+    # Narration: "Farmers grew the food, and the blacksmith made the tools. But my dad, people said, could not do a single useful thing."
     sb.add_shot(
         "03",
         set_name="scene-a",
-        subject="two:dad,friend",
-        shot="two_shot",
-        fov=46, fov_to=42,
-        min_d=6.5,
-        card="Purpose=Contrast dad vs blacksmith (useful) | Size=Two-shot | Continuity=dad left, friend right at stall",
+        subject="dad",
+        shot="wide",
+        elevation=10, elevation_to=8, fov=56, fov_to=52,
+        card="Purpose=Farmer and blacksmith working, dad stands aside useless | Size=Wide | Contrast useful vs dad",
         figs={
-            "dad": {"at": [6.0, 0.0, 3.0], "facing": -120, "look": "friend"},
-            "friend": {"at": [4.0, 0.0, 3.5], "facing": 120, "look": "dad"},
+            "dad": {"at": [0.0, 0.0, 4.0], "facing": -90, "look": "cam"},
+            "eld2": {"at": [-4.0, 0.0, 2.0], "facing": 90, "look": "cam"},
+            "friend": {"at": [4.0, 0.0, 2.0], "facing": -90, "look": "cam"},
         },
         acts={
-            "dad": [{"kind": "shrug", "f": 6, "len": 20}],
-            "friend": [{"kind": "nod", "f": 10, "len": 14}, {"kind": "expr", "f": 20, "expr": "happy"}],
+            "dad": [{"kind": "expr", "f": 4, "expr": "sad"}, {"kind": "headDrop", "f": 20, "len": 16}],
+            "eld2": [{"kind": "mine", "f": 4, "target": [-4.0, 1.0, 1.0], "len": 30}],
+            "friend": [{"kind": "mine", "f": 8, "target": [4.0, 1.0, 1.0], "len": 30}],
         },
+        props=[{"id": "dad-pick", "item": "iron_pickaxe", "heldBy": "dad"}],
     )
 
     # 04: FACE_CLOSEUP — dad's face, "could not do a single useful thing"
@@ -209,31 +212,35 @@ def build_autokey(proj_dir: Path) -> None:
         props=[{"id": "dad-pick", "item": "iron_pickaxe", "heldBy": "dad"}],
     )
 
-    # 11: FACE_CLOSEUP — dad replacing cracked timbers, one by one
+    # 11: THREE_QUARTER — dad replacing cracked timbers, one by one (show the ACTION, not just his face)
+    # Narration: "The old timbers were cracked, so he replaced them, one by one."
     sb.add_shot(
         "11",
         set_name="scene-b",
         subject="dad",
-        shot="face_closeup",
-        azimuth=10, azimuth_to=-10, fov=44, fov_to=38,
-        card="Purpose=Dad replacing old timbers | Size=MCU | Action=place act on shaft support",
+        shot="three_quarter",
+        azimuth=14, azimuth_to=6, fov=46, fov_to=40,
+        card="Purpose=Dad replacing cracked timbers on the shaft | Size=MS 3/4 | Action=dad placing new timber",
         figs={
             "dad": {"at": [0.5, 0.0, -5.0], "facing": -90, "look": "cam"},
+            "hero": {"at": [-2.5, 0.0, -3.0], "facing": 30, "look": "dad"},
         },
         acts={
-            "dad": [{"kind": "place", "f": 6, "target": [0.5, 2.0, -7.5], "len": 20}, {"kind": "expr", "f": 24, "expr": "neutral"}],
+            "dad": [{"kind": "place", "f": 6, "target": [0.5, 2.0, -7.5], "len": 24}, {"kind": "expr", "f": 28, "expr": "neutral"}],
+            "hero": [{"kind": "expr", "f": 8, "expr": "worried"}],
         },
         props=[{"id": "dad-pick", "item": "iron_pickaxe", "heldBy": "dad"}],
     )
 
-    # 12: LOW_ANGLE — looking up at the headframe, dad working on the ceiling (left of shaft)
+    # 12: LOW_ANGLE — dad patching the ceiling with fresh planks (show the planks going up)
+    # Narration: "He patched the weakest parts of the ceiling with fresh planks."
     sb.add_shot(
         "12",
         set_name="scene-b",
         subject="dad",
         shot="low_angle",
-        elevation=-8, elevation_to=-4, fov=50, fov_to=46,
-        card="Purpose=Dad patching the ceiling above | Size=Low Angle looking up | Action=dad reaching up",
+        elevation=-6, elevation_to=-2, fov=50, fov_to=46,
+        card="Purpose=Dad patching ceiling with fresh planks | Size=Low Angle looking up at planks being placed",
         figs={
             "dad": {"at": [-6.0, 0.0, -5.0], "facing": -90, "look": "cam"},
         },
@@ -242,7 +249,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 13: WIDE — dad hanging lanterns along the cart track approach
+    # 13: WIDE — dad setting new supports and hanging lanterns along the walls
+    # Narration: "Then he set new supports and hung his lanterns along the walls."
     sb.add_shot(
         "13",
         set_name="scene-b",
@@ -251,7 +259,7 @@ def build_autokey(proj_dir: Path) -> None:
         elevation=6, elevation_to=4, fov=58, fov_to=52,
         azimuth=0, azimuth_to=10,
         cam_overrides={"cut": True},
-        card="Purpose=Dad hanging lanterns — the path he's building | Size=Wide | Action=dad placing lanterns along track",
+        card="Purpose=Dad setting supports and hanging lanterns — building the path | Size=Wide | Action=dad placing lanterns",
         figs={
             "dad": {"at": [0.0, 0.0, 8.0], "facing": -90, "look": "cam"},
             "hero": {"at": [-2.0, 0.0, 7.0], "facing": -45, "look": "dad"},
@@ -316,62 +324,70 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 17: TWO_SHOT — shaft rumbles, ripple through the wells, dad looks up
+    # 17: MEDIUM — the village well water ripples from the tremor (moved to scene-a to show the well)
+    # Narration: "The shaft rumbled, and a ripple rolled through the village wells."
     sb.add_shot(
         "17",
-        set_name="scene-b",
-        subject="two:dad,hero",
-        shot="two_shot",
-        fov=46, fov_to=42,
-        min_d=5.5,
-        shake=[[6, 0.20], [30, 0.12]],
-        card="Purpose=Tremor intensifies — dad and hero react | Size=Two-shot | Emotion=shock",
+        set_name="scene-a",
+        subject="dad",
+        shot="medium",
+        azimuth=10, azimuth_to=4, fov=46, fov_to=40,
+        cam_overrides={"cut": True},
+        shake=[[6, 0.18], [28, 0.10]],
+        card="Purpose=Village well water ripples from the tremor | Size=Medium | Action=water rippling in well",
         figs={
-            "dad": {"at": [0.0, 0.0, -5.0], "facing": -120, "look": "hero"},
-            "hero": {"at": [-1.5, 0.0, -4.0], "facing": 120, "look": "dad"},
+            "dad": {"at": [2.5, 0.0, 3.0], "facing": -90, "look": "cam"},
+            "hero": {"at": [0.0, 0.0, 3.5], "facing": -90, "look": "cam"},
         },
         acts={
-            "dad": [{"kind": "lookUp", "f": 4, "len": 18}, {"kind": "expr", "f": 22, "expr": "worried"}],
+            "dad": [{"kind": "lookCam", "f": 4, "len": 18, "target": [0.0, -1.0, -1.0]}, {"kind": "expr", "f": 20, "expr": "shock"}],
             "hero": [{"kind": "expr", "f": 6, "expr": "shock"}],
         },
     )
 
-    # 18: HIGH_ANGLE — crack splits the ground near the shaft (floor_crack FX)
-    bfx18, oln18 = ShotBuilder.floor_crack(-2, -6, 3, -2, f=8, color="#8a8a8a")
+    # 18: HIGH_ANGLE — crack splits the ground at the market square (moved to scene-a)
+    # Narration: "A crack split the ceiling right above the market square."
+    bfx18, oln18 = ShotBuilder.floor_crack(-1, 3, 3, 5, f=8, color="#8a8a8a")
     sb.add_shot(
         "18",
-        set_name="scene-b",
+        set_name="scene-a",
         subject="dad",
         shot="high_angle",
         elevation=28, elevation_to=22, fov=50, fov_to=46,
-        card="Purpose=Ground cracks open near the shaft | Size=High Angle | FX=floor crack",
+        cam_overrides={"cut": True},
+        card="Purpose=Crack splits the ground at the market square | Size=High Angle | FX=floor crack",
         figs={
-            "dad": {"at": [0.5, 0.0, -5.0], "facing": -90, "look": "cam"},
+            "dad": {"at": [0.0, 0.0, 5.0], "facing": -90, "look": "cam"},
+            "girl": {"at": [2.0, 0.0, 4.0], "facing": -90, "look": "dad"},
         },
         acts={
             "dad": [{"kind": "expr", "f": 4, "expr": "shock"}, {"kind": "backWalk", "f": 16, "len": 18}],
+            "girl": [{"kind": "expr", "f": 8, "expr": "shock"}],
         },
         raw={"blockfx": bfx18, "outlines": oln18},
     )
 
-    # 19: WIDE — rocks crashing down, bursts FX
+    # 19: WIDE — rocks crashing down through the market (moved to scene-a)
+    # Narration: "Rocks came crashing down through the market."
     sb.add_shot(
         "19",
-        set_name="scene-b",
+        set_name="scene-a",
         subject="dad",
         shot="wide",
         elevation=8, elevation_to=6, fov=56, fov_to=50,
         shake=[[4, 0.35], [28, 0.22]],
-        card="Purpose=Rocks crash down through the area | Size=Wide | FX=rock bursts + shake",
+        card="Purpose=Rocks crash down through the market square | Size=Wide | FX=rock bursts + shake",
         figs={
-            "dad": {"at": [0.5, 0.0, -5.0], "facing": -90, "look": "cam"},
-            "hero": {"at": [-2.5, 0.0, -3.0], "facing": -45, "look": "dad"},
+            "dad": {"at": [0.0, 0.0, 5.0], "facing": -90, "look": "cam"},
+            "girl": {"at": [2.0, 0.0, 4.0], "facing": -45, "look": "dad"},
+            "npc1": {"at": [-2.0, 0.0, 4.0], "facing": -45, "look": "dad"},
         },
         acts={
             "dad": [{"kind": "fallBack", "f": 4, "len": 20}],
-            "hero": [{"kind": "fallBack", "f": 8, "len": 20}],
+            "girl": [{"kind": "fallBack", "f": 8, "len": 20}],
+            "npc1": [{"kind": "fallBack", "f": 10, "len": 20}],
         },
-        raw={"bursts": [{"f": 6, "at": [2.0, 2.0, -7.0], "colors": ["#7a7a7a", "#5a5a5a"], "n": 14}]},
+        raw={"bursts": [{"f": 6, "at": [0.0, 2.0, 2.0], "colors": ["#7a7a7a", "#5a5a5a"], "n": 14}]},
     )
 
     # 20: TRACK — villagers run for the mine entrance, calling for children
@@ -380,7 +396,8 @@ def build_autokey(proj_dir: Path) -> None:
         set_name="scene-b",
         subject="eld1",
         shot="track",
-        azimuth=-20, azimuth_to=-8, fov=52, fov_to=46,
+        azimuth=20, azimuth_to=10, fov=52, fov_to=46,
+        cam_overrides={"cut": True},
         card="Purpose=Villagers flee toward the mine entrance | Size=Tracking | Action=villagers running",
         figs={
             "eld1": {"walk": {"via": [[-8.0, 0.0, 2.0], [-2.0, 0.0, -2.0]], "start": 0, "speed": 0.18, "gait": "run"}, "facing": -90, "look": "cam"},
@@ -403,6 +420,7 @@ def build_autokey(proj_dir: Path) -> None:
         shot="wide",
         elevation=8, elevation_to=6, fov=58, fov_to=52,
         azimuth=0, azimuth_to=15,
+        cam_overrides={"cut": True},
         shake=[[4, 0.40], [30, 0.25], [50, 0.0]],
         card="Purpose=Mine entrance collapses — disaster | Size=Wide | FX=collapse bursts + heavy shake",
         figs={
@@ -416,37 +434,42 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"bursts": [{"f": 6, "at": [0.0, 2.0, -8.0], "colors": ["#6a6a6a", "#4a4a4a", "#8a8a8a"], "n": 20}]},
     )
 
-    # 22: FACE_CLOSEUP — dust fills the tunnels, hero can't find his way (track side)
+    # 22: THREE_QUARTER — dust fills the tunnel, hero can't find his way (show the TUNNEL, not just his face)
+    # Narration: "Dust filled the tunnels, and I could not find my way."
     sb.add_shot(
         "22",
-        set_name="scene-b",
+        set_name="scene-c",
         subject="hero",
-        shot="face_closeup",
-        azimuth=5, azimuth_to=-5, fov=46, fov_to=40,
+        shot="three_quarter",
+        azimuth=8, azimuth_to=4, fov=46, fov_to=40,
         min_d=6.0,
         cam_overrides={"cut": True},
-        card="Purpose=Hero lost in dust and chaos | Size=MCU | Emotion=shock, disoriented",
+        card="Purpose=Dust fills the tunnel — hero lost and disoriented | Size=MS 3/4 | Environment=dust-filled tunnel",
         figs={
-            "hero": {"at": [0.0, 0.0, 9.0], "facing": 0, "look": "cam"},
+            "hero": {"at": [0.0, 0.0, 8.0], "facing": -90, "look": "cam"},
+            "dad": {"at": [1.0, 0.0, 6.0], "facing": -90, "look": "cam"},
         },
         acts={
             "hero": [{"kind": "expr", "f": 4, "expr": "shock"}, {"kind": "headShake", "f": 20, "len": 18}],
+            "dad": [{"kind": "expr", "f": 8, "expr": "worried"}],
         },
         raw={"bursts": [{"f": 0, "at": [-2.5, 1.5, -2.0], "colors": ["#9a9a9a", "#bbbbbb"], "n": 8}]},
     )
 
-    # 23: TWO_SHOT — rocks keep falling, sealing side tunnels (shifted to track side)
+    # 23: WIDE — rocks keep falling, sealing the side tunnels (show the TUNNEL SEALING, not just two faces)
+    # Narration: "Rocks kept falling, sealing the side tunnels one by one."
     sb.add_shot(
         "23",
-        set_name="scene-b",
-        subject="two:dad,hero",
-        shot="two_shot",
-        fov=46, fov_to=42,
+        set_name="scene-c",
+        subject="dad",
+        shot="wide",
+        elevation=2, elevation_to=1, fov=56, fov_to=50,
+        azimuth=0, azimuth_to=10,
         shake=[[6, 0.22], [35, 0.14]],
-        card="Purpose=Continued collapse — side tunnels sealing | Size=Two-shot | FX=rock bursts",
+        card="Purpose=Side tunnels sealing — rocks falling | Size=Wide | FX=rock bursts showing tunnel sealing",
         figs={
-            "dad": {"at": [3.0, 0.0, -3.0], "facing": -120, "look": "hero"},
-            "hero": {"at": [2.0, 0.0, -2.5], "facing": 120, "look": "dad"},
+            "dad": {"at": [0.0, 0.0, 4.0], "facing": -90, "look": "cam"},
+            "hero": {"at": [-1.0, 0.0, 3.0], "facing": -90, "look": "dad"},
         },
         acts={
             "dad": [{"kind": "expr", "f": 4, "expr": "worried"}, {"kind": "lookUp", "f": 20, "len": 16}],
@@ -475,19 +498,23 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 25: FACE_CLOSEUP — through the dust, Dad steps out of the shaft
+    # 25: THREE_QUARTER — through the dust, Dad steps out of the shaft (show the EMERGENCE, not just his face)
+    # Narration: "And then, through the dust, Dad stepped out of the shaft."
     sb.add_shot(
         "25",
         set_name="scene-b",
         subject="dad",
-        shot="face_closeup",
-        azimuth=12, azimuth_to=-12, fov=44, fov_to=38,
-        card="Purpose=Dad emerges from the dust — the reveal | Size=MCU | Emotion=determined",
+        shot="three_quarter",
+        azimuth=12, azimuth_to=6, fov=46, fov_to=40,
+        cam_overrides={"cut": True},
+        card="Purpose=Dad steps out of the shaft through the dust — the reveal | Size=MS 3/4 | Action=dad emerging from shaft",
         figs={
-            "dad": {"at": [0.5, 0.0, -5.0], "facing": 0, "look": "cam"},
+            "dad": {"walk": {"via": [[0.5, 0.0, -5.0], [0.5, 0.0, -3.0]], "start": 0, "speed": 0.10}, "facing": 0, "look": "cam"},
+            "hero": {"at": [-2.5, 0.0, -3.0], "facing": 60, "look": "dad"},
         },
         acts={
             "dad": [{"kind": "expr", "f": 4, "expr": "angry"}, {"kind": "nod", "f": 24, "len": 14}],
+            "hero": [{"kind": "expr", "f": 8, "expr": "shock"}],
         },
         raw={"bursts": [{"f": 0, "at": [0.5, 1.5, -4.0], "colors": ["#9a9a9a"], "n": 6}]},
     )
@@ -626,17 +653,19 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 33: FACE_CLOSEUP — the lanterns he hung on quiet nights (hero's POV)
+    # 33: PROP_CLOSEUP — the lanterns he hung on the tunnel walls (show the LANTERNS, not just hero's face)
+    # Narration: "They were the ones he had hung on all those quiet nights."
     sb.add_shot(
         "33",
         set_name="scene-c",
         subject="hero",
-        shot="face_closeup",
-        azimuth=-6, azimuth_to=6, fov=44, fov_to=38,
-        card="Purpose=Hero recognizes the lanterns — dad's quiet nights | Size=MCU | Emotion=realization",
+        shot="prop_closeup",
+        azimuth=10, azimuth_to=4, elevation=10, elevation_to=8, fov=42, fov_to=34,
+        cam_overrides={"cut": True},
+        card="Purpose=The lanterns dad hung on the tunnel walls | Size=Prop Closeup | Action=hero looking at lanterns",
         figs={
-            "hero": {"at": [-1.0, 0.0, -1.0], "facing": 30, "look": "cam"},
-            "dad": {"at": [0.0, 0.0, 0.0], "facing": -90, "look": "cam"},
+            "hero": {"at": [-1.0, 0.0, 0.0], "facing": 30, "look": "cam"},
+            "dad": {"at": [0.0, 0.0, -2.0], "facing": -90, "look": "cam"},
         },
         acts={
             "hero": [{"kind": "expr", "f": 4, "expr": "shock"}, {"kind": "nod", "f": 24, "len": 14}],
@@ -722,19 +751,23 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 38: FACE_CLOSEUP — he goes to the beam beneath the breaking ceiling (deep tunnel)
+    # 38: THREE_QUARTER — he goes to the beam beneath the breaking ceiling (show the ACTION, not just his face)
+    # Narration: "He went to the beam beneath the breaking ceiling."
     sb.add_shot(
         "38",
         set_name="scene-c",
         subject="dad",
-        shot="face_closeup",
-        azimuth=10, azimuth_to=-10, fov=44, fov_to=38,
-        card="Purpose=Dad moves to hold the failing beam | Size=MCU | Action=dad reaching to beam above",
+        shot="three_quarter",
+        azimuth=10, azimuth_to=4, fov=46, fov_to=40,
+        cam_overrides={"cut": True},
+        card="Purpose=Dad moves to hold the failing beam | Size=MS 3/4 | Action=dad approaching the beam",
         figs={
-            "dad": {"at": [0.0, 0.0, -6.0], "facing": 0, "look": "cam"},
+            "dad": {"walk": {"via": [[0.0, 0.0, -5.0], [0.0, 0.0, -6.0]], "start": 0, "speed": 0.10}, "facing": -180, "look": "cam"},
+            "hero": {"at": [-1.0, 0.0, -7.0], "facing": 45, "look": "dad"},
         },
         acts={
-            "dad": [{"kind": "reach", "f": 4, "target": [0.0, 3.0, -6.0], "len": 24}, {"kind": "expr", "f": 28, "expr": "angry"}],
+            "dad": [{"kind": "reach", "f": 10, "target": [0.0, 3.0, -6.0], "len": 24}, {"kind": "expr", "f": 28, "expr": "angry"}],
+            "hero": [{"kind": "expr", "f": 6, "expr": "shock"}],
         },
     )
 
@@ -757,7 +790,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 40: TWO_SHOT — hero spots the mine cart of spare beams, pushes it to dad
+    # 40: TWO_SHOT — hero spots the mine cart full of spare beams, pushes it to dad
     sb.add_shot(
         "40",
         set_name="scene-c",
@@ -878,23 +911,30 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 46: TWO_SHOT — families found their children, everyone safe (exit zone)
+    # 46: WIDE — families found their children, everyone safe (show FAMILIES, not just dad and hero)
+    # Narration: "Families found their children, and everyone was safe."
     sb.add_shot(
         "46",
         set_name="scene-c",
         subject="two:dad,hero",
         shot="two_shot",
-        azimuth=12, azimuth_to=-12, fov=46, fov_to=40,
-        card="Purpose=Relief — everyone is safe | Size=Two-shot | Emotion=happy, relieved",
+        fov=46, fov_to=42,
+        min_d=6.5,
+        cam_overrides={"cut": True},
+        card="Purpose=Families reunite with their children — everyone safe | Size=Two-shot | Emotion=relief, reunion",
         figs={
-            "dad": {"at": [0.0, 0.0, 10.0], "facing": 56, "look": "hero"},
-            "hero": {"at": [-1.5, 0.0, 11.0], "facing": 120, "look": "dad"},
+            "dad": {"at": [0.0, 0.0, 10.0], "facing": 56, "look": "cam"},
+            "hero": {"at": [-1.5, 0.0, 11.0], "facing": -120, "look": "dad"},
             "girl": {"at": [2.0, 0.0, 11.0], "facing": -120, "look": "dad"},
+            "eld1": {"at": [3.0, 0.0, 12.5], "facing": -150, "look": "girl"},
+            "npc1": {"at": [-3.0, 0.0, 13.0], "facing": -150, "look": "hero"},
         },
         acts={
             "dad": [{"kind": "expr", "f": 4, "expr": "happy_tears"}, {"kind": "reach", "f": 20, "target": [-1.5, 1.0, 11.0], "len": 16}],
             "hero": [{"kind": "expr", "f": 6, "expr": "happy_tears"}],
             "girl": [{"kind": "expr", "f": 8, "expr": "happy"}],
+            "eld1": [{"kind": "nod", "f": 10, "len": 14}],
+            "npc1": [{"kind": "nod", "f": 14, "len": 14}],
         },
     )
 
@@ -995,7 +1035,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 52: THREE_QUARTER — everyone waits for dad to show them where to start
+    # 52: TWO_SHOT — everyone waits for dad to show them where to start
     sb.add_shot(
         "52",
         set_name="scene-c",

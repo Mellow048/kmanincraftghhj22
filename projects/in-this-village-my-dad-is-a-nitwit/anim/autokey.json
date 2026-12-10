@@ -258,66 +258,102 @@
   "03": {
    "set": "scene-a",
    "cam": {
-    "shot": "two_shot",
+    "shot": "wide",
     "subject": {
      "at": [
-      5.0,
       0.0,
-      3.25
+      0.0,
+      4.0
      ],
      "facing": 0,
      "h": 2.2,
-     "min_d": 6.5
+     "min_d": 4.2
     },
     "headroom": 0.28,
-    "fov": 46,
-    "fovTo": 42,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 56,
+    "fovTo": 52,
     "blend": 0.22
    },
    "figs": {
     "dad": {
      "at": [
-      6.0,
       0.0,
-      3.0
+      0.0,
+      4.0
      ],
-     "facing": -120,
-     "look": "friend"
+     "facing": -90,
+     "look": "cam"
+    },
+    "eld2": {
+     "at": [
+      -4.0,
+      0.0,
+      2.0
+     ],
+     "facing": 90,
+     "look": "cam"
     },
     "friend": {
      "at": [
       4.0,
       0.0,
-      3.5
+      2.0
      ],
-     "facing": 120,
-     "look": "dad"
+     "facing": -90,
+     "look": "cam"
     }
    },
+   "props": [
+    {
+     "id": "dad-pick",
+     "item": "iron_pickaxe",
+     "heldBy": "dad"
+    }
+   ],
    "acts": {
     "dad": [
      {
-      "kind": "shrug",
-      "f": 6,
-      "len": 20
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 16
+     }
+    ],
+    "eld2": [
+     {
+      "kind": "mine",
+      "f": 4,
+      "target": [
+       -4.0,
+       1.0,
+       1.0
+      ],
+      "len": 30
      }
     ],
     "friend": [
      {
-      "kind": "nod",
-      "f": 10,
-      "len": 14
-     },
-     {
-      "kind": "expr",
-      "f": 20,
-      "expr": "happy"
+      "kind": "mine",
+      "f": 8,
+      "target": [
+       4.0,
+       1.0,
+       1.0
+      ],
+      "len": 30
      }
     ]
    },
    "raw": {
     "tags": [
      "exit:dad@0-18",
+     "exit:eld2@0-18",
      "exit:friend@0-18"
     ]
    },
@@ -325,13 +361,6 @@
     "see": [
      {
       "id": "dad",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "friend",
       "f": [
        8,
        "end"
@@ -922,13 +951,13 @@
   "11": {
    "set": "scene-b",
    "cam": {
-    "shot": "face_closeup",
+    "shot": "three_quarter",
     "subject": "dad",
     "headroom": 0.19,
-    "azimuth": 10,
-    "azimuthTo": -10,
-    "fov": 44,
-    "fovTo": 38,
+    "azimuth": 14,
+    "azimuthTo": 6,
+    "fov": 46,
+    "fovTo": 40,
     "blend": 0.22
    },
    "figs": {
@@ -940,6 +969,15 @@
      ],
      "facing": -90,
      "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -2.5,
+      0.0,
+      -3.0
+     ],
+     "facing": 30,
+     "look": "dad"
     }
    },
    "props": [
@@ -959,17 +997,25 @@
        2.0,
        -7.5
       ],
-      "len": 20
+      "len": 24
      },
      {
       "kind": "expr",
-      "f": 24,
+      "f": 28,
       "expr": "neutral"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
      }
     ]
    },
    "raw": {
     "tags": [
+     "exit:hero@0-end",
      "exit:dad@0-18"
     ]
    },
@@ -992,8 +1038,8 @@
     "shot": "low_angle",
     "subject": "dad",
     "headroom": 0.19,
-    "elevation": -8,
-    "elevationTo": -4,
+    "elevation": -6,
+    "elevationTo": -2,
     "fov": 50,
     "fovTo": 46,
     "blend": 0.22
@@ -1365,55 +1411,54 @@
    }
   },
   "17": {
-   "set": "scene-b",
+   "set": "scene-a",
    "cam": {
-    "shot": "two_shot",
-    "subject": {
-     "at": [
-      -0.75,
-      0.0,
-      -4.5
-     ],
-     "facing": 0,
-     "h": 2.2,
-     "min_d": 5.5
-    },
-    "headroom": 0.28,
+    "shot": "medium",
+    "subject": "dad",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": 4,
     "fov": 46,
-    "fovTo": 42,
-    "blend": 0.22
+    "fovTo": 40,
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "dad": {
      "at": [
+      2.5,
       0.0,
-      0.0,
-      -5.0
+      3.0
      ],
-     "facing": -120,
-     "look": "hero"
+     "facing": -90,
+     "look": "cam"
     },
     "hero": {
      "at": [
-      -1.5,
       0.0,
-      -4.0
+      0.0,
+      3.5
      ],
-     "facing": 120,
-     "look": "dad"
+     "facing": -90,
+     "look": "cam"
     }
    },
    "acts": {
     "dad": [
      {
-      "kind": "lookUp",
+      "kind": "lookCam",
       "f": 4,
-      "len": 18
+      "len": 18,
+      "target": [
+       0.0,
+       -1.0,
+       -1.0
+      ]
      },
      {
       "kind": "expr",
-      "f": 22,
-      "expr": "worried"
+      "f": 20,
+      "expr": "shock"
      }
     ],
     "hero": [
@@ -1427,11 +1472,11 @@
    "shake": [
     [
      6,
-     0.2
+     0.18
     ],
     [
-     30,
-     0.12
+     28,
+     0.1
     ]
    ],
    "raw": {
@@ -1448,20 +1493,13 @@
        8,
        "end"
       ]
-     },
-     {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
      }
     ],
     "open": false
    }
   },
   "18": {
-   "set": "scene-b",
+   "set": "scene-a",
    "cam": {
     "shot": "high_angle",
     "subject": "dad",
@@ -1470,17 +1508,27 @@
     "elevationTo": 22,
     "fov": 50,
     "fovTo": 46,
-    "blend": 0.22
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "dad": {
      "at": [
-      0.5,
       0.0,
-      -5.0
+      0.0,
+      5.0
      ],
      "facing": -90,
      "look": "cam"
+    },
+    "girl": {
+     "at": [
+      2.0,
+      0.0,
+      4.0
+     ],
+     "facing": -90,
+     "look": "dad"
     }
    },
    "acts": {
@@ -1495,20 +1543,27 @@
       "f": 16,
       "len": 18
      }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "shock"
+     }
     ]
    },
    "raw": {
     "blockfx": [
      {
       "from": [
-       -2,
        -1,
-       -6
+       -1,
+       3
       ],
       "to": [
        3,
        -1,
-       -2
+       5
       ],
       "taps": [
        8
@@ -1520,14 +1575,14 @@
     "outlines": [
      {
       "from": [
-       -2,
        -1,
-       -6
+       -1,
+       3
       ],
       "to": [
        3,
        -1,
-       -2
+       5
       ],
       "color": "#8a8a8a",
       "f": 8,
@@ -1535,6 +1590,7 @@
      }
     ],
     "tags": [
+     "exit:girl@0-end",
      "exit:dad@0-18"
     ]
    },
@@ -1552,14 +1608,14 @@
    }
   },
   "19": {
-   "set": "scene-b",
+   "set": "scene-a",
    "cam": {
     "shot": "wide",
     "subject": {
      "at": [
-      0.5,
       0.0,
-      -5.0
+      0.0,
+      5.0
      ],
      "facing": 0,
      "h": 2.2,
@@ -1575,18 +1631,27 @@
    "figs": {
     "dad": {
      "at": [
-      0.5,
       0.0,
-      -5.0
+      0.0,
+      5.0
      ],
      "facing": -90,
      "look": "cam"
     },
-    "hero": {
+    "girl": {
      "at": [
-      -2.5,
+      2.0,
       0.0,
-      -3.0
+      4.0
+     ],
+     "facing": -45,
+     "look": "dad"
+    },
+    "npc1": {
+     "at": [
+      -2.0,
+      0.0,
+      4.0
      ],
      "facing": -45,
      "look": "dad"
@@ -1600,10 +1665,17 @@
       "len": 20
      }
     ],
-    "hero": [
+    "girl": [
      {
       "kind": "fallBack",
       "f": 8,
+      "len": 20
+     }
+    ],
+    "npc1": [
+     {
+      "kind": "fallBack",
+      "f": 10,
       "len": 20
      }
     ]
@@ -1623,9 +1695,9 @@
      {
       "f": 6,
       "at": [
+       0.0,
        2.0,
-       2.0,
-       -7.0
+       2.0
       ],
       "colors": [
        "#7a7a7a",
@@ -1636,7 +1708,8 @@
     ],
     "tags": [
      "exit:dad@0-18",
-     "exit:hero@0-18"
+     "exit:girl@0-18",
+     "exit:npc1@0-18"
     ]
    },
    "compose": {
@@ -1658,11 +1731,12 @@
     "shot": "track",
     "subject": "eld1",
     "headroom": 0.19,
-    "azimuth": -20,
-    "azimuthTo": -8,
+    "azimuth": 20,
+    "azimuthTo": 10,
     "fov": 52,
     "fovTo": 46,
-    "blend": 0.22
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "eld1": {
@@ -1801,7 +1875,8 @@
     "elevationTo": 6,
     "fov": 58,
     "fovTo": 52,
-    "blend": 0.22
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "dad": {
@@ -1889,13 +1964,13 @@
    }
   },
   "22": {
-   "set": "scene-b",
+   "set": "scene-c",
    "cam": {
-    "shot": "face_closeup",
+    "shot": "three_quarter",
     "subject": "hero",
     "headroom": 0.19,
-    "azimuth": 5,
-    "azimuthTo": -5,
+    "azimuth": 8,
+    "azimuthTo": 4,
     "fov": 46,
     "fovTo": 40,
     "blend": 0.22,
@@ -1906,9 +1981,18 @@
      "at": [
       0.0,
       0.0,
-      9.0
+      8.0
      ],
-     "facing": 0,
+     "facing": -90,
+     "look": "cam"
+    },
+    "dad": {
+     "at": [
+      1.0,
+      0.0,
+      6.0
+     ],
+     "facing": -90,
      "look": "cam"
     }
    },
@@ -1923,6 +2007,13 @@
       "kind": "headShake",
       "f": 20,
       "len": 18
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
      }
     ]
    },
@@ -1943,6 +2034,7 @@
      }
     ],
     "tags": [
+     "exit:dad@0-end",
      "exit:hero@0-18"
     ]
    },
@@ -1960,41 +2052,45 @@
    }
   },
   "23": {
-   "set": "scene-b",
+   "set": "scene-c",
    "cam": {
-    "shot": "two_shot",
+    "shot": "wide",
     "subject": {
      "at": [
-      2.5,
       0.0,
-      -2.75
+      0.0,
+      4.0
      ],
      "facing": 0,
      "h": 2.2,
      "min_d": 4.2
     },
     "headroom": 0.28,
-    "fov": 46,
-    "fovTo": 42,
+    "azimuth": 0,
+    "azimuthTo": 10,
+    "elevation": 2,
+    "elevationTo": 1,
+    "fov": 56,
+    "fovTo": 50,
     "blend": 0.22
    },
    "figs": {
     "dad": {
      "at": [
-      3.0,
       0.0,
-      -3.0
+      0.0,
+      4.0
      ],
-     "facing": -120,
-     "look": "hero"
+     "facing": -90,
+     "look": "cam"
     },
     "hero": {
      "at": [
-      2.0,
+      -1.0,
       0.0,
-      -2.5
+      3.0
      ],
-     "facing": 120,
+     "facing": -90,
      "look": "dad"
     }
    },
@@ -2053,13 +2149,6 @@
     "see": [
      {
       "id": "dad",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "hero",
       "f": [
        8,
        "end"
@@ -2192,24 +2281,45 @@
   "25": {
    "set": "scene-b",
    "cam": {
-    "shot": "face_closeup",
+    "shot": "three_quarter",
     "subject": "dad",
     "headroom": 0.19,
     "azimuth": 12,
-    "azimuthTo": -12,
-    "fov": 44,
-    "fovTo": 38,
-    "blend": 0.22
+    "azimuthTo": 6,
+    "fov": 46,
+    "fovTo": 40,
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "dad": {
-     "at": [
-      0.5,
-      0.0,
-      -5.0
-     ],
+     "walk": {
+      "via": [
+       [
+        0.5,
+        0.0,
+        -5.0
+       ],
+       [
+        0.5,
+        0.0,
+        -3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
      "facing": 0,
      "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -2.5,
+      0.0,
+      -3.0
+     ],
+     "facing": 60,
+     "look": "dad"
     }
    },
    "acts": {
@@ -2223,6 +2333,13 @@
       "kind": "nod",
       "f": 24,
       "len": 14
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "shock"
      }
     ]
    },
@@ -2242,6 +2359,7 @@
      }
     ],
     "tags": [
+     "exit:hero@0-end",
      "exit:dad@0-18"
     ]
    },
@@ -2944,21 +3062,24 @@
   "33": {
    "set": "scene-c",
    "cam": {
-    "shot": "face_closeup",
+    "shot": "prop_closeup",
     "subject": "hero",
     "headroom": 0.19,
-    "azimuth": -6,
-    "azimuthTo": 6,
-    "fov": 44,
-    "fovTo": 38,
-    "blend": 0.22
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 42,
+    "fovTo": 34,
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "hero": {
      "at": [
       -1.0,
       0.0,
-      -1.0
+      0.0
      ],
      "facing": 30,
      "look": "cam"
@@ -2967,7 +3088,7 @@
      "at": [
       0.0,
       0.0,
-      0.0
+      -2.0
      ],
      "facing": -90,
      "look": "cam"
@@ -2989,8 +3110,8 @@
    },
    "raw": {
     "tags": [
-     "exit:dad@0-end",
-     "exit:hero@0-18"
+     "exit:hero@0-18",
+     "exit:dad@0-18"
     ]
    },
    "compose": {
@@ -3433,31 +3554,52 @@
   "38": {
    "set": "scene-c",
    "cam": {
-    "shot": "face_closeup",
+    "shot": "three_quarter",
     "subject": "dad",
     "headroom": 0.19,
     "azimuth": 10,
-    "azimuthTo": -10,
-    "fov": 44,
-    "fovTo": 38,
-    "blend": 0.22
+    "azimuthTo": 4,
+    "fov": 46,
+    "fovTo": 40,
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "dad": {
-     "at": [
-      0.0,
-      0.0,
-      -6.0
-     ],
-     "facing": 0,
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        -5.0
+       ],
+       [
+        0.0,
+        0.0,
+        -6.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": -180,
      "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      -7.0
+     ],
+     "facing": 45,
+     "look": "dad"
     }
    },
    "acts": {
     "dad": [
      {
       "kind": "reach",
-      "f": 4,
+      "f": 10,
       "target": [
        0.0,
        3.0,
@@ -3470,10 +3612,18 @@
       "f": 28,
       "expr": "angry"
      }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "shock"
+     }
     ]
    },
    "raw": {
     "tags": [
+     "exit:hero@0-end",
      "exit:dad@0-18"
     ]
    },
@@ -4237,14 +4387,13 @@
      ],
      "facing": 0,
      "h": 2.2,
-     "min_d": 4.2
+     "min_d": 6.5
     },
     "headroom": 0.28,
-    "azimuth": 12,
-    "azimuthTo": -12,
     "fov": 46,
-    "fovTo": 40,
-    "blend": 0.22
+    "fovTo": 42,
+    "blend": 0.22,
+    "cut": true
    },
    "figs": {
     "dad": {
@@ -4254,7 +4403,7 @@
       10.0
      ],
      "facing": 56,
-     "look": "hero"
+     "look": "cam"
     },
     "hero": {
      "at": [
@@ -4262,7 +4411,7 @@
       0.0,
       11.0
      ],
-     "facing": 120,
+     "facing": -120,
      "look": "dad"
     },
     "girl": {
@@ -4273,6 +4422,24 @@
      ],
      "facing": -120,
      "look": "dad"
+    },
+    "eld1": {
+     "at": [
+      3.0,
+      0.0,
+      12.5
+     ],
+     "facing": -150,
+     "look": "girl"
+    },
+    "npc1": {
+     "at": [
+      -3.0,
+      0.0,
+      13.0
+     ],
+     "facing": -150,
+     "look": "hero"
     }
    },
    "acts": {
@@ -4306,13 +4473,29 @@
       "f": 8,
       "expr": "happy"
      }
+    ],
+    "eld1": [
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 14
+     }
+    ],
+    "npc1": [
+     {
+      "kind": "nod",
+      "f": 14,
+      "len": 14
+     }
     ]
    },
    "raw": {
     "tags": [
      "exit:dad@0-18",
      "exit:hero@0-18",
-     "exit:girl@0-18"
+     "exit:girl@0-18",
+     "exit:eld1@0-18",
+     "exit:npc1@0-18"
     ]
    },
    "compose": {
