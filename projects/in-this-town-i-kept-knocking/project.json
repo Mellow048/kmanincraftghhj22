@@ -1,0 +1,9 @@
+{
+  "slug": "in-this-town-i-kept-knocking",
+  "title": "In This Town, I Kept Knocking",
+  "topic": "in-this-town",
+  "engineNote": "Authored with the repo's story-directing rules (STYLE.md three-light rule, AGENTS.md show-don't-tell, CAST persistence, SCENE_REUSE limits, camera variety) but rendered with a self-contained 2.5D voxel-in-SVG stage because Mojang block textures are not available in this sandbox (mc-assets/ is git-ignored and only fetched in CI). Every set, actor and camera below is authored, not copied.",
+  "fps": 30,
+  "size": { "w": 1080, "h": 1920 },
+  "voice": { "id": "voice-00", "gender": "male", "accent": "generic-en", "energy": "high" }
+}

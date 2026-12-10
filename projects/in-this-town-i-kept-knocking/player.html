@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>In This Town, I Kept Knocking</title>
+<style>
+  :root{ color-scheme: dark; }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; min-height:100vh; background:#070a10;
+    display:flex; align-items:center; justify-content:center;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color:#e8dcc2;
+  }
+  #shell{
+    position:relative; width:min(100vw, 540px); aspect-ratio:9/16; max-height:100vh;
+    background:#000; overflow:hidden;
+  }
+  #stage{ position:absolute; inset:0; }
+  #stage svg{ width:100%; height:100%; display:block; }
+  #play{
+    position:absolute; inset:0; display:flex; flex-direction:column; gap:18px;
+    align-items:center; justify-content:center; background:rgba(4,7,12,.86);
+    border:0; color:inherit; cursor:pointer; font:inherit; backdrop-filter:blur(3px);
+  }
+  #play h1{ font-size:15px; letter-spacing:.24em; margin:0; text-transform:uppercase; opacity:.8 }
+  #play h2{ font-size:26px; letter-spacing:.06em; margin:0; text-align:center; line-height:1.25 }
+  #play small{ font-size:11px; letter-spacing:.18em; opacity:.55; text-transform:uppercase }
+  .tri{ width:0;height:0;border-left:20px solid #e8dcc2;border-top:13px solid transparent;border-bottom:13px solid transparent; }
+  #bar{
+    position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.12);
+  }
+  #bar i{ display:block; height:100%; width:0; background:#ffd84d; }
+  #hud{
+    position:absolute; top:10px; right:10px; font-size:10px; letter-spacing:.16em;
+    opacity:.45; text-transform:uppercase;
+  }
+  #mute{
+    position:absolute; top:8px; left:8px; background:transparent; border:1px solid rgba(232,220,194,.3);
+    color:#e8dcc2; font:inherit; font-size:10px; letter-spacing:.14em; padding:5px 8px;
+    border-radius:4px; cursor:pointer; opacity:.6;
+  }
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="stage"></div>
+  <div id="hud"></div>
+  <button id="mute">SOUND ON</button>
+  <div id="bar"><i></i></div>
+  <button id="play">
+    <h2>IN THIS TOWN,<br/>I KEPT KNOCKING</h2>
+    <div class="tri"></div>
+    <small>tap / click to play with sound</small>
+  </button>
+</div>
+
+<script src="src/01-core.js"></script>
+<script src="src/02-cast.js"></script>
+<script src="src/03-sets.js"></script>
+<script src="src/04-act1.js"></script>
+<script src="src/05-act2.js"></script>
+<script src="src/06-act3.js"></script>
+<script src="src/07-act4.js"></script>
+<script src="src/08-timeline.js"></script>
+<script src="src/99-compose.js"></script>
+<script>
+/* ---------------------------------------------------------------------------
+   PLAYER: the same svgFrame() the renderer uses, driven by requestAnimationFrame,
+   with the narration clips scheduled on an AudioContext clock so the picture
+   follows the voice (not the other way round).
+   A WebAudio synth carries the knock motif, the beds' creak and the rumble.
+--------------------------------------------------------------------------- */
+(function(){
+  const stage = document.getElementById('stage');
+  const btn   = document.getElementById('play');
+  const hud   = document.getElementById('hud');
+  const bar   = document.querySelector('#bar i');
+  const muteB = document.getElementById('mute');
+
+  let t0 = 0, playing = false, muted = false, actx = null, master = null;
+  const buffers = new Map();
+  const AUDIO_BASE = 'audio/';
+
+  async function loadClip(name){
+    if (buffers.has(name)) return buffers.get(name);
+    const p = fetch(AUDIO_BASE + name).then(r => r.arrayBuffer()).then(ab => actx.decodeAudioData(ab))
+      .catch(() => null);
+    buffers.set(name, p);
+    return p;
+  }
+
+  function knock(when, gain = 0.5, pitch = 1){
+    // two-body wooden knock: short noise burst through a bandpass
+    const dur = 0.11;
+    const buf = actx.createBuffer(1, Math.ceil(actx.sampleRate*dur), actx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i=0;i<d.length;i++){
+      const k = i/d.length;
+      d[i] = (Math.random()*2-1) * Math.pow(1-k, 6) * 0.9;
+    }
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type='bandpass';
+    bp.frequency.value = 420*pitch; bp.Q.value = 3.4;
+    const g = actx.createGain(); g.gain.value = gain;
+    src.connect(bp).connect(g).connect(master);
+    src.start(when);
+  }
+  function rumble(when, dur = 2.2, gain = 0.36){
+    const buf = actx.createBuffer(1, Math.ceil(actx.sampleRate*dur), actx.sampleRate);
+    const d = buf.getChannelData(0);
+    let last = 0;
+    for (let i=0;i<d.length;i++){
+      last = (last + (Math.random()*2-1)*0.14) * 0.985;
+      const k = i/d.length;
+      d[i] = last * Math.sin(Math.PI*Math.min(1,k*1.6)) * 0.9;
+    }
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const lp = actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 160;
+    const g = actx.createGain(); g.gain.value = gain;
+    src.connect(lp).connect(g).connect(master);
+    src.start(when);
+  }
+  function drone(when, dur, gain=0.10){
+    const o = actx.createOscillator(); o.type='sine'; o.frequency.value = 55;
+    const o2 = actx.createOscillator(); o2.type='sine'; o2.frequency.value = 82.5;
+    const g = actx.createGain();
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(gain, when + dur*0.3);
+    g.gain.linearRampToValueAtTime(0, when + dur);
+    o.connect(g); o2.connect(g); g.connect(master);
+    o.start(when); o2.start(when); o.stop(when+dur); o2.stop(when+dur);
+  }
+
+  function scheduleAudio(){
+    const now = actx.currentTime + 0.06;
+    for (const s of TIMELINE.shots){
+      const at = now + s.start;
+      if (s.audio){
+        loadClip(s.audio).then(buf => {
+          if (!buf) return;
+          const src = actx.createBufferSource();
+          src.buffer = buf;
+          src.connect(master);
+          src.start(at + 0.22);   // LEAD — same as the caption/timeline offset
+        });
+      }
+    }
+    // knock motif: every caption beat that is a tap gets three wooden hits
+    const taps = [
+      [0.30,1],[0.42,1],[0.54,1],
+      [0.20,0.9],[0.30,0.9],[0.40,0.9],
+      [0.62,0.7],[0.72,0.7],[0.82,0.7],
+    ];
+    const a1 = TIMELINE.shots[0];
+    taps.forEach(([u,g]) => knock(now + a1.start + u*a1.dur, 0.32*g, 1));
+    const a2 = TIMELINE.shots[1];
+    [[0.20,.8],[0.30,.8],[0.40,.8],[0.62,.7],[0.72,.7],[0.82,.7]]
+      .forEach(([u,g],i) => knock(now + a2.start + u*a2.dur, 0.3*g, i>2?0.86:1.02));
+    const a4 = TIMELINE.shots[3];
+    [[0.42,.7],[0.52,.7],[0.62,.7],[0.78,.6],[0.86,.6],[0.94,.6]]
+      .forEach(([u,g]) => knock(now + a4.start + u*a4.dur, 0.26*g, 0.9));
+    // act-1 underground rumble under beat 6
+    const a6 = TIMELINE.shots[5];
+    if (a6) rumble(now + a6.start + 0.1, 2.6, 0.34);
+    drone(now, TIMELINE.duration, 0.045);
+  }
+
+  let lastShot = null;
+  function frame(now){
+    if (!playing) return;
+    const t = (now - t0) / 1000;
+    if (t >= TIMELINE.duration){
+      playing = false;
+      hud.textContent = 'END';
+      return;
+    }
+    stage.innerHTML = TIMELINE.frameAt(t);
+    const s = TIMELINE.shotAt(t);
+    if (s !== lastShot){
+      lastShot = s;
+      hud.textContent = 'ACT ' + (s.act || 1) + ' · ' + (s.id || '');
+    }
+    bar.style.width = (t / TIMELINE.duration * 100).toFixed(2) + '%';
+    requestAnimationFrame(frame);
+  }
+
+  async function start(){
+    btn.style.display = 'none';
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') await actx.resume();
+    master = actx.createGain();
+    master.gain.value = muted ? 0 : 1;
+    master.connect(actx.destination);
+    // preload clips before we start the clock so nothing drifts
+    await Promise.all(TIMELINE.shots.filter(s=>s.audio).map(s => loadClip(s.audio)));
+    scheduleAudio();
+    t0 = performance.now();
+    playing = true;
+    lastShot = null;
+    requestAnimationFrame(frame);
+  }
+
+  btn.addEventListener('click', start);
+  muteB.addEventListener('click', () => {
+    muted = !muted;
+    muteB.textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+    if (master) master.gain.value = muted ? 0 : 1;
+  });
+  // scrub with arrow keys (handy for review)
+  document.addEventListener('keydown', (e) => {
+    if (!playing) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      e.preventDefault();
+      const d = e.key === 'ArrowRight' ? 2 : -2;
+      t0 -= d * 1000;
+    }
+  });
+})();
+</script>
+</body>
+</html>
