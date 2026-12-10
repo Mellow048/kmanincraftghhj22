@@ -127,7 +127,6 @@ def build_autokey(proj_dir: Path) -> None:
             "dad": [{"kind": "carry", "f": 4, "len": 30}, {"kind": "expr", "f": 20, "expr": "neutral"}],
             "hero": [{"kind": "expr", "f": 10, "expr": "shock"}],
         },
-        props=[{"id": "lanterns", "item": "lantern", "heldBy": "dad"}],
     )
 
     # 07: TWO_SHOT — silent exchange, dad tells nothing, hero says nothing

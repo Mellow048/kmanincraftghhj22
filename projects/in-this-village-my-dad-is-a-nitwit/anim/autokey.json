@@ -512,13 +512,6 @@
      "look": "dad"
     }
    },
-   "props": [
-    {
-     "id": "lanterns",
-     "item": "lantern",
-     "heldBy": "dad"
-    }
-   ],
    "acts": {
     "dad": [
      {
