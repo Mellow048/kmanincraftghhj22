@@ -18,10 +18,18 @@ on:
         description: "Air gap between narration clips in seconds"
         required: false
         default: "0.10"
+      join_run:
+        description: "Re-join an existing run's chunks instead of rendering (run id)"
+        required: false
+        default: ""
       commit:
         description: "Commit the generated audio back to this branch"
         required: false
         default: "true"
+
+permissions:
+  contents: write
+  actions: read
 
 jobs:
   tts:
@@ -78,6 +86,7 @@ jobs:
   film:
     name: Render chunk ${{ matrix.index }}
     needs: tts
+    if: inputs.join_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -129,6 +138,7 @@ jobs:
   join:
     name: Join and publish
     needs: [tts, film]
+    if: always() && (inputs.join_run != '' || needs.film.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -142,15 +152,22 @@ jobs:
           pattern: chunk-*
           path: projects/in-this-town-i-kept-knocking/chunks
           merge-multiple: true
+          run-id: ${{ inputs.join_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Join the chunks
         working-directory: projects/in-this-town-i-kept-knocking
         run: |
           ls -la chunks
-          for i in 0 1 2 3; do echo "file '$PWD/chunks/chunk-$i.mp4'"; done > chunks/list.txt
+          mkdir -p out
+          for i in 0 1 2 3; do
+            test -s "chunks/chunk-$i.mp4" || { echo "missing chunk-$i.mp4" >&2; exit 1; }
+            echo "file '$PWD/chunks/chunk-$i.mp4'"
+          done > chunks/list.txt
           ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
-            -c copy -movflags +faststart out/ikeptknocking.mp4
-          ls -la out/ikeptknocking.mp4
+            -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart out/ikeptknocking.mp4
+          test -s out/ikeptknocking.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/ikeptknocking.mp4
 
       - uses: actions/upload-artifact@v4
         with:
