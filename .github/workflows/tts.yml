@@ -63,7 +63,7 @@ jobs:
       - name: Rescore narration timing onto my frame indices
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: python3 tools_knocking_rescore.py "$COMPOSITION"
+        run: python3 tools/knocking_rescore.py "$COMPOSITION"
 
       - name: Commit audio back to the branch
         if: ${{ inputs.commit == 'true' }}
