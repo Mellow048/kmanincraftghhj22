@@ -82,6 +82,10 @@ def main(slug: str) -> int:
     js.append("const WORD_LINES = " + json.dumps(out, ensure_ascii=False) + ";")
     js.append("const CLIP_TIMING = " + json.dumps({c["name"]: c for c in clips}, ensure_ascii=False) + ";")
     js.append("const WORDS = WORD_LINES.flatMap(l => l.words);")
+    # also persist a film-scoped timing file for the renderer/player
+    film = os.path.join(audio, "film-timing.json")
+    with open(film, "w", encoding="utf8") as f:
+        json.dump({"lines": out, "clips": {c["name"]: c for c in clips}}, f, ensure_ascii=False)
     dest = os.path.join(proj, "src", "00-narration.js")
     open(dest, "w", encoding="utf8").write("\n".join(js) + "\n")
     print(f"wrote {dest}: {len(out)} lines, {len(words)} words")

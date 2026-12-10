@@ -76,11 +76,14 @@ jobs:
           git config user.email "arena@users.noreply.github.com"
           ls -la "projects/$COMPOSITION/audio" || true
           git status --porcelain | head -20
-          git add -f "projects/$COMPOSITION/audio/narration.mp3" "projects/$COMPOSITION/audio/words.json" "projects/$COMPOSITION/audio/timing.json" "projects/$COMPOSITION/src/00-narration.js"
+          git add -f "projects/$COMPOSITION/audio/narration.mp3" "projects/$COMPOSITION/audio/words.json" "projects/$COMPOSITION/audio/film-timing.json" "projects/$COMPOSITION/src/00-narration.js"
           git status --porcelain --cached | head -20
           git commit -m "Narration + word timing for $COMPOSITION (${{ inputs.voice }})" || echo "NOTHING TO COMMIT"
           git fetch origin "${{ github.ref_name }}"
-          git rebase --autostash "origin/${{ github.ref_name }}"
+          git reset --soft "origin/${{ github.ref_name }}"   # keep only file changes, drop any merge ancestor
+          git checkout --detach "origin/${{ github.ref_name }}" 2>/dev/null || true
+          git add -f "projects/$COMPOSITION/audio/narration.mp3" "projects/$COMPOSITION/audio/words.json" "projects/$COMPOSITION/audio/film-timing.json" "projects/$COMPOSITION/src/00-narration.js"
+          git commit -m "Narration + word timing for $COMPOSITION (${{ inputs.voice }})" || echo "nothing new"
           git push origin HEAD:"${{ github.ref_name }}"
 
       - name: Upload generated audio and timing
