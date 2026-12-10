@@ -10,12 +10,18 @@ const SRC = ['00-durations.js', '00-narration.js', '01-core.js', '02-cast.js', '
   '04-act1.js', '05-act2.js', '06-act3.js', '07-act4.js', '08-timeline.js',
   '09-captions.js', '99-compose.js'].filter(f => fs.existsSync(path.join(ROOT, 'src', f)));
 
+/* player.html only links the core files; narration/timing get prepended below */
+
 let html = fs.readFileSync(path.join(ROOT, 'player.html'), 'utf8');
 
 // 1. inline the stage scripts
-const scriptTags = SRC.map(f => `<script src="src/${f}"></script>`).join('\n');
+const LINKED = SRC.filter(f => !f.startsWith('00-'));
+const scriptTags = LINKED.map(f => `<script src="src/${f}"></script>`).join('\n');
 html = html.replace(scriptTags, () => {
-  return SRC.map(f => `<script>/* ${f} */\n${fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')}\n</script>`).join('\n');
+  const pre = SRC.filter(f => f.startsWith('00-'))
+    .map(f => `<script>/* ${f} */\n${fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')}\n</script>`).join('\n');
+  const body = LINKED.map(f => `<script>/* ${f} */\n${fs.readFileSync(path.join(ROOT, 'src', f), 'utf8')}\n</script>`).join('\n');
+  return pre + '\n' + body;
 });
 
 // 2. inline audio as data URIs, exposed as window.__ASSETS
@@ -28,6 +34,8 @@ const add = (name) => {
   audio[name] = `data:${mime};base64,${b.toString('base64')}`;
 };
 for (const f of fs.readdirSync(path.join(ROOT, 'audio'))) if (/\.(mp3|wav|m4a|aac)$/.test(f)) add(f);
+const MIX = path.join(ROOT, 'audio', 'narration.mp3');
+if (fs.existsSync(MIX)) audio['__mix'] = `data:audio/mpeg;base64,${fs.readFileSync(MIX).toString('base64')}`;
 for (const f of ['InThisTownMusic.aac', 'in_this_town_sad.m4a']) {
   const p = path.join(ROOT, f);
   if (!fs.existsSync(p)) continue;
@@ -43,7 +51,20 @@ html = html.replace(`const AUDIO_BASE = 'audio/';`, `const AUDIO_BASE = '';`);
 html = html.replace("const p = fetch(AUDIO_BASE + name)",
   "const src = (window.__ASSETS && window.__ASSETS[name]) || (AUDIO_BASE + name);\n    const p = fetch(src)");
 
-const out = path.join(ROOT, 'film.html');
+/* one continuous narration track: schedule it once at t=0 instead of 57 clips */
+html = html.replace("for (const s of TIMELINE.shots){\n      const at = now + s.start;",
+`const mix = window.__ASSETS && window.__ASSETS.__mix;
+    if (mix){
+      loadClip('__mix').then(buf => {
+        if (!buf) return;
+        const src = actx.createBufferSource(); src.buffer = buf;
+        src.connect(master); src.start(now);
+      });
+    }
+    for (const s of (mix ? [] : TIMELINE.shots)){
+      const at = now + s.start;`);
+
+const out = path.join(ROOT, 'film-player.html');
 fs.writeFileSync(out, html);
 const mb = (fs.statSync(out).size / 1048576).toFixed(2);
-console.log(`film.html  ${mb} MB  (${Object.keys(audio).length} audio assets inlined)`);
+console.log(`film-player.html  ${mb} MB  (${Object.keys(audio).length} audio assets inlined)`);

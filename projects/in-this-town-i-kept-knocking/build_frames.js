@@ -12,7 +12,7 @@ sharp.concurrency(4);
 const FFMPEG = process.env.FFMPEG || null;
 
 const ROOT = __dirname;
-const SRC = ['00-durations.js', '01-core.js', '02-cast.js', '03-sets.js', '04-act1.js', '05-act2.js', '06-act3.js', '07-act4.js', '08-timeline.js', '99-compose.js']
+const SRC = ['00-durations.js', '00-narration.js', '01-core.js', '02-cast.js', '03-sets.js', '04-act1.js', '05-act2.js', '06-act3.js', '07-act4.js', '08-timeline.js', '99-compose.js']
   .map(f => path.join(ROOT, 'src', f))
   .filter(f => fs.existsSync(f));
 
@@ -53,14 +53,21 @@ if (only) {
 (async () => {
   console.log(`timeline: ${TIMELINE.shots.length} shots, ${TIMELINE.duration.toFixed(2)}s, ${fpsOut}fps, ${picks.length} frames`);
   let made = 0;
-  await Promise.all(picks.map(async (f, i) => {
-    const t = f / fpsOut;
-    const svg = TIMELINE.frameAt(t);
-    const file = path.join(outDir, `f${String(f).padStart(5, '0')}.png`);
-    await sharp(Buffer.from(svg)).resize(W, H).png().toFile(file);
-    made++;
-    if (made % 25 === 0) process.stdout.write(`  ${made}/${picks.length}\r`);
-  }));
+  const queue = picks.slice();
+  const WORKERS = Number(process.env.RENDER_WORKERS || 8);
+  async function worker() {
+    for (;;) {
+      const f = queue.shift();
+      if (f === undefined) return;
+      const t = f / fpsOut;
+      const svg = TIMELINE.frameAt(t);
+      const file = path.join(outDir, `f${String(f).padStart(5, '0')}.png`);
+      await sharp(Buffer.from(svg)).resize(W, H).png().toFile(file);
+      made++;
+      if (made % 50 === 0) console.log(`  ${made}/${picks.length} frames`);
+    }
+  }
+  await Promise.all(Array.from({ length: WORKERS }, worker));
   console.log(`\nrendered ${made} PNGs -> ${outDir}`);
 
   // --- assemble the MP4 (video + narration mix) ---
@@ -102,8 +109,14 @@ if (only) {
     videoArgs.push('-i', mixPath);
     const mixArgs = [...videoArgs, '-map','0:v','-map','1:a','-c:a','aac','-b:a','192k',
       '-shortest','-t', TIMELINE.duration.toFixed(2), out];
+    console.log('muxing repo narration mix:', mixPath);
     const rr = ffmpeg(FF, mixArgs, { stdio: 'inherit' });
-    console.log(rr.status === 0 ? `MP4 (repo narration) -> ${out}` : 'ffmpeg failed');
+    if (rr.error) console.error('ffmpeg error:', rr.error.message);
+    if (rr.status !== 0 || !fs.existsSync(out) || fs.statSync(out).size < 1000) {
+      console.error('MP4 mux failed (status ' + rr.status + ')');
+      process.exit(1);
+    }
+    console.log(`MP4 (repo narration) -> ${out}  ${(fs.statSync(out).size / 1048576).toFixed(2)} MB`);
     return;
   }
   if (only) { console.log('partial render (--only): skipping the MP4'); return; }
@@ -114,5 +127,9 @@ if (only) {
   args.push(out);
   const r = FF ? ffmpeg(FF, args, { stdio: 'inherit' }) : { status: 1, error: new Error('no ffmpeg') };
   if (r.error) console.error('ffmpeg not available:', r.error.message);
-  console.log(r.status === 0 ? `MP4 -> ${out}` : 'ffmpeg failed');
+  if (r.status !== 0 || !fs.existsSync(out) || fs.statSync(out).size < 1000) {
+    console.error('MP4 encode failed (status ' + r.status + ')');
+    process.exit(1);
+  }
+  console.log(`MP4 -> ${out}  ${(fs.statSync(out).size / 1048576).toFixed(2)} MB`);
 })();
