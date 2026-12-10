@@ -1,4 +1,4 @@
-name: Publish film player to GitHub Pages
+name: Publish film player
 
 on:
   push:
@@ -22,23 +22,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - name: Collect the self-contained player
-        run: |
-          mkdir -p _site
-          cp -r projects/in-this-town-i-kept-knocking/. _site/
-          rm -rf _site/out _site/node_modules
-          ls -R _site | head -40
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
+      - name: Build the single-file film
+        working-directory: projects/in-this-town-i-kept-knocking
+        run: node pack.js
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish film.html as a release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "film-player-r${{ github.run_number }}"
+          name: "In This Town, I Kept Knocking — player"
+          body: "Single-file player with all narration inlined. Download and open in a browser."
+          files: projects/in-this-town-i-kept-knocking/film.html
+          token: ${{ secrets.GITHUB_TOKEN }}
