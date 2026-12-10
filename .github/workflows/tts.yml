@@ -65,26 +65,6 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
         run: python3 tools/knocking_rescore.py "$COMPOSITION"
 
-      - name: Commit audio + film back to the branch
-        if: ${{ always() && inputs.commit == 'true' }}
-        continue-on-error: true
-        env:
-          COMPOSITION: ${{ inputs.composition }}
-        run: |
-          set -x
-          git config user.name "arena-render"
-          git config user.email "arena@users.noreply.github.com"
-          ls -la "projects/$COMPOSITION/audio" || true
-          git status --porcelain | head -20
-          git add -f "projects/$COMPOSITION/audio/narration.mp3" "projects/$COMPOSITION/audio/words.json" "projects/$COMPOSITION/audio/film-timing.json" "projects/$COMPOSITION/src/00-narration.js"
-          git status --porcelain --cached | head -20
-          git commit -m "Narration + word timing for $COMPOSITION (${{ inputs.voice }})" || echo "NOTHING TO COMMIT"
-          git fetch origin "${{ github.ref_name }}"
-          git reset --soft "origin/${{ github.ref_name }}"   # keep only file changes, drop any merge ancestor
-          git checkout --detach "origin/${{ github.ref_name }}" 2>/dev/null || true
-          git add -f "projects/$COMPOSITION/audio/narration.mp3" "projects/$COMPOSITION/audio/words.json" "projects/$COMPOSITION/audio/film-timing.json" "projects/$COMPOSITION/src/00-narration.js"
-          git commit -m "Narration + word timing for $COMPOSITION (${{ inputs.voice }})" || echo "nothing new"
-          git push origin HEAD:"${{ github.ref_name }}"
 
       - name: Upload generated audio and timing
         uses: actions/upload-artifact@v4
@@ -94,3 +74,62 @@ jobs:
             projects/${{ inputs.composition }}/audio/
             projects/${{ inputs.composition }}/anim/shots.json
           if-no-files-found: warn
+
+  film:
+    name: Render the film
+    needs: tts
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: System tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libvips-dev
+
+      - name: Recreate narration from the previous job
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          sudo apt-get install -y -qq python3-pip >/dev/null
+          pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg
+          python3 scripts/tts.py "$COMPOSITION" --voice "${{ inputs.voice }}" --rate="${{ inputs.rate }}"
+          python3 scripts/narration.py build "$COMPOSITION" --gap "${{ inputs.gap }}" || true
+          python3 tools/knocking_rescore.py "$COMPOSITION"
+
+      - name: Install renderer deps
+        working-directory: projects/in-this-town-i-kept-knocking
+        run: npm install --no-save --no-audit --no-fund sharp@0.33.5
+
+      - name: Render frames + MP4
+        working-directory: projects/in-this-town-i-kept-knocking
+        env:
+          FFMPEG: /usr/bin/ffmpeg
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node build_frames.js --fps=12
+
+      - name: Inspect output
+        working-directory: projects/in-this-town-i-kept-knocking
+        run: |
+          ls -la out/*.mp4
+          ffprobe -v error -show_entries format=duration,size,bit_rate -of default=nw=1 out/ikeptknocking.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ikeptknocking-film
+          path: projects/in-this-town-i-kept-knocking/out/ikeptknocking.mp4
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish the MP4 as a release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "ikeptknocking-r${{ github.run_number }}"
+          name: "In This Town, I Kept Knocking"
+          body: "Full render: en-US-GuyNeural narration at +10%, word-synced captions, channel music beds."
+          files: projects/in-this-town-i-kept-knocking/out/ikeptknocking.mp4
+          token: ${{ secrets.GITHUB_TOKEN }}
