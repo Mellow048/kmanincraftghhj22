@@ -183,11 +183,16 @@ const SHOTS_A3 = [
   captionBeats: [{t:0.3,text:"HIS MINECART"},{t:1.05,text:"WAS WEDGED"},{t:1.65,text:"BENEATH A FALLEN BEAM."}],
   set: (t) => setMineDeep(t, { collapse: 0.55, light: 1, tremor: 0 }),
   cam: (u) => [
-    { t: 0, x: 540, y: 1250, z: 1.30 },
-    { t: 0.5, x: 540, y: 1290, z: 1.48 },
-    { t: 1, x: 540, y: 1300, z: 1.56 },
+    { t: 0, x: 560, y: 1240, z: 0.98 },
+    { t: 0.5, x: 555, y: 1270, z: 1.08 },
+    { t: 1, x: 548, y: 1285, z: 1.16 },
   ],
-  cast: () => [],
+  cast: (u, t) => [
+    // the brother, pinned on his back with one arm up against the beam
+    { who: 'brother', x: 560, y: 1410, s: 1.02, pose: {
+        lie: 1, face: -1, armL: 2.1 + Math.sin(t * 1.6) * 0.06, brow: 0.7, mouth: 'open',
+        headTilt: -0.12 } },
+  ],
   fx: (u, t) => {
     // the overturned cart, one wheel still turning slowly
     const spin = t * 0.7;

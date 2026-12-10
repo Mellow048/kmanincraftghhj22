@@ -475,7 +475,7 @@ function setTunnel(t, opts = {}) {
     for (let i = 0; i < steps; i++) {
       const d0 = i / steps, d1 = (i + 1) / steps;
       const A = D(d0), B = D(d1);
-      const col = mix(toneNear, toneFar, Math.pow(d0, 0.62));
+      const col = mix(toneNear, toneFar, Math.pow(d0, 1.9));
       if (kind === 'ceil') o += quad([[A.xL, A.yT], [A.xR, A.yT], [B.xR, B.yT], [B.xL, B.yT]], col);
       if (kind === 'floor') o += quad([[A.xL, A.yB], [A.xR, A.yB], [B.xR, B.yB], [B.xL, B.yB]], col);
       if (kind === 'left') o += quad([[A.xL, A.yT], [B.xL, B.yT], [B.xL, B.yB], [A.xL, A.yB]], col);
@@ -484,10 +484,10 @@ function setTunnel(t, opts = {}) {
     return o;
   };
   let out = rect(-400, -400, W + 800, H + 900, '#05070a');
-  out += slice('ceil', 20, '#241d15', '#05070a');
-  out += slice('left', 20, '#3e3427', '#070a0e');
-  out += slice('right', 20, '#332a20', '#070a0e');
-  out += slice('floor', 20, '#20262a', '#05080b');
+  out += slice('ceil', 20, '#2c2419', '#080a0c');
+  out += slice('left', 20, '#6b5b46', '#101317');
+  out += slice('right', 20, '#5a4c3a', '#0e1114');
+  out += slice('floor', 20, '#1f2427', '#080a0c');
 
   // wet reflection: long smear of lantern light running toward the camera
   out += quad([[D(0.02).xL, D(0.02).yB], [D(0.02).xR, D(0.02).yB], [D(0.55).xR, D(0.55).yB], [D(0.55).xL, D(0.55).yB]], '#0f1417', 1);
@@ -542,7 +542,9 @@ function setTunnel(t, opts = {}) {
     out += rect(284, 1150, 512, 26, mix(P.beam, '#9a7048', 0.3), `opacity="${beam}"`);
   }
 
-  out += lightPool(540, 1520, 300, 160, P.lantern, 0.15);
+  out += lightPool(540, 1560, 240, 110, P.lantern, 0.13);
+  // warm wash climbing both walls beside the lantern + a cool fall from the far end
+  out += ellipse(540, 1180, 260, 150, '#9fbcd8', 'opacity=".07" filter="url(#softGlow)"');
   out += motes(t, 200, 700, 1080, 700, 22, 99, '#cfc4ae', 16);
   out += rect(0, 1720, W, 440, '#03050a', 'opacity=".34"');
   return out;
