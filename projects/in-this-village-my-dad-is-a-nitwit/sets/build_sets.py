@@ -20,17 +20,17 @@ def build_sets(proj_dir: Path) -> None:
     st_a = Stage(sky="night", fog_near=24, fog_far=84)
     st_a.set_ground(x0=-16, x1=16, z0=-12, z1=16, path_z=(-2, 6), path_block="stone_bricks")
     st_a.add_trees([-10, 8], z=-9, h=5)
-    h1 = st_a.add_house(-8, z0=-4, w=6, d=5, wall="bricks", roof="spruce_planks", door="open")
-    h2 = st_a.add_house(6, z0=-5, w=6, d=5, wall="bricks", roof="spruce_planks", door="open")
+    h1 = st_a.add_house(-16, z0=-4, w=6, d=5, wall="bricks", roof="spruce_planks", door="open")
+    h2 = st_a.add_house(10, z0=-5, w=6, d=5, wall="bricks", roof="spruce_planks", door="open")
     st_a.add_lamp(-6, 1, lit=True)
     st_a.add_lamp(0, 1, lit=True)
     st_a.add_lamp(6, 1, lit=True)
-    # Market stalls: simple counters + hay bales + cauldron
-    st_a.fill(-3, 0, 2, 0, 1, 2, "oak_planks")
-    st_a.fill(-3, 0, 1, 0, 0, 1, "hay_block")
-    st_a.fill(2, 0, 3, 5, 1, 3, "oak_planks")
-    st_a.fill(2, 0, 2, 5, 0, 2, "hay_block")
-    st_a.set(-1, 0, 4, "cauldron")
+    # Market stalls: simple counters + hay bales + cauldron (kept to the far edges, away from the action corridor)
+    st_a.fill(-15, 0, -10, -12, 1, -10, "oak_planks")
+    st_a.fill(-15, 0, -11, -12, 0, -11, "hay_block")
+    st_a.fill(13, 0, -10, 16, 1, -10, "oak_planks")
+    st_a.fill(13, 0, -11, 16, 0, -11, "hay_block")
+    st_a.set(-15, 0, -12, "cauldron")
     # Village well: stone ring
     for x in range(-2, 3):
         st_a.set(x, 0, -1, "stone_bricks")
@@ -78,32 +78,34 @@ def build_sets(proj_dir: Path) -> None:
 
     # Scene C: Mine tunnel interior (dark, timber supports, lantern line, cart rails on the floor)
     st_c = Stage(sky="night", fog_near=14, fog_far=58)
-    st_c.set_ground(x0=-14, x1=14, z0=-10, z1=14, path_z=(-2, 6), path_block="deepslate_bricks")
+    st_c.set_ground(x0=-14, x1=14, z0=-10, z1=20, path_z=(-2, 6), path_block="deepslate_bricks")
     # Tunnel walls along +Z, open corridor for the camera
-    for z in range(-10, 15):
-        for y in range(0, 5):
+    for z in range(-10, 21):
+        for y in range(0, 6):
             st_c.set(-6, y, z, "deepslate_bricks")
             st_c.set(6, y, z, "deepslate_bricks")
-    # Tunnel ceiling
-    for z in range(-10, 15):
+    # Tunnel ceiling at y=6 (headroom for camera dolly)
+    for z in range(-10, 21):
         for x in range(-5, 6):
-            st_c.set(x, 5, z, "deepslate_bricks")
-    # Timber support arches every 4 blocks
-    for z in range(-8, 12, 4):
+            st_c.set(x, 6, z, "deepslate_bricks")
+    # Timber support posts every 4 blocks (side posts only, no full-width arch — keeps camera corridor clear)
+    for z in range(-8, 18, 4):
         st_c.set(-5, 2, z, "oak_log")
         st_c.set(5, 2, z, "oak_log")
-        st_c.fill(-5, 4, z, 5, 4, z, "oak_log")
+        st_c.set(-5, 5, z, "oak_log")
+        st_c.set(5, 5, z, "oak_log")
     # Lantern line along the right wall
-    for z in range(-6, 12, 4):
+    for z in range(-6, 18, 4):
         st_c.set(5, 2, z, "lantern")
     st_c.set(0, 2, -8, "lantern")
     st_c.set(0, 2, 0, "lantern")
     st_c.set(0, 2, 8, "lantern")
+    st_c.set(0, 2, 16, "lantern")
     # Cart rails on the floor
-    for z in range(-10, 15):
+    for z in range(-10, 21):
         st_c.set(-1, -1, z, "iron_block")
         st_c.set(1, -1, z, "iron_block")
-    wipe_c = st_c.add_wipe_pillar(7, 1, h=5, block="oak_log")
+    wipe_c = st_c.add_wipe_pillar(7, 1, h=6, block="oak_log")
     Stage.write_variant(sets_dir, "scene-c", st_c.build_voxel("scene-c"), backdrop_seed=63)
 
     spots = {
