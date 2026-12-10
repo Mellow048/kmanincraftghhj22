@@ -39,6 +39,11 @@ function svgFrame(shot, u, tAbs, opts = {}) {
       <stop offset="52%" stop-color="#000" stop-opacity="0"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0.46"/>
     </radialGradient>
+    <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04060a" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#04060a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#04060a" stop-opacity="0.9"/>
+    </linearGradient>
     <linearGradient id="capFade" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000" stop-opacity="0"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0.55"/>

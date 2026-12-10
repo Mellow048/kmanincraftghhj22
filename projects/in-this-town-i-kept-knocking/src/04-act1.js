@@ -18,9 +18,9 @@ const SHOTS_A1 = [
   minDur: 2.6,
   set: (t, u) => setBedroom(t, { night: false, dawn: false, bedKept: true }),
   cam: [
-    { t: 0.0, x: 520, y: 1330, z: 1.24 },
-    { t: 0.55, x: 545, y: 1305, z: 1.40 },
-    { t: 1.0, x: 560, y: 1285, z: 1.52 },
+    { t: 0.0, x: 520, y: 1310, z: 0.96 },
+    { t: 0.55, x: 545, y: 1296, z: 1.04 },
+    { t: 1.0, x: 560, y: 1282, z: 1.12 },
   ],
   cast: (u, t) => {
     const k = ease.inOut(clamp(u * 1.5, 0, 1));

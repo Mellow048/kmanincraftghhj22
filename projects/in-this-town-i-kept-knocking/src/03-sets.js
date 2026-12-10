@@ -113,9 +113,23 @@ function setBedroom(t, opts = {}) {
   out += rect(0, 1200, W, 60, shade(wall, 0.8));
   out += rect(0, 1200, W, 8, shade(wall, 1.15));
   // floor
-  out += rect(0, 1260, W, 660, night ? '#2a1f18' : '#3a2b20');
-  out += plankWall(0, 1300, W, 620, night ? '#33251c' : '#473324', 9, { plankH: 64 });
+  out += rect(0, 1260, W, 1400, night ? '#2a1f18' : '#3a2b20');   // overscan: camera zooms past the frame
+  out += plankWall(0, 1300, W, 1360, night ? '#33251c' : '#473324', 9, { plankH: 96 });
   out += rect(0, 1256, W, 8, shade(wall, 0.7));
+  // perspective floor seams — without these the foreground reads as dead space
+  for (let i = -6; i <= 6; i++) {
+    const xFar = 540 + i * 96;
+    const xNear = 540 + i * 250;
+    out += path(`M${xFar} 1300 L${xNear} 2740`, 'none',
+      `stroke="${night ? '#120c09' : '#1e140e'}" stroke-width="${2 + Math.abs(i) * 1.2}" opacity=".9"`);
+  }
+  for (let j = 0; j < 8; j++) {
+    const y = 1380 + j * j * 22;
+    out += line(0, y, W, y, night ? '#1b1310' : '#2a1d15', 2, 'opacity=".22"');
+  }
+  // boards catching a little window light
+  out += poly([[300, 1300], [820, 1300], [960, 1560], [180, 1560]], dawn ? '#ffcf9a' : '#a9c9ff',
+    `opacity="${dawn ? 0.09 : 0.045}" filter="url(#softGlow)"`);
 
   // window (cold moon / warm dawn) — the film's cold key
   const wx = 760, wy = 420, ww = 240, wh = 220;
@@ -202,13 +216,18 @@ function setBedroom(t, opts = {}) {
   out += line(940, 1240, 940, 1180, '#2a1f18', 5);
   if (lanternOn) {
     out += lanternSprite(940, 1216, 15, t, 1);
-    out += lightPool(940, 1330, 330, 260, '#ffb066', 0.20);
+    out += lightPool(940, 1310, 210, 150, '#ffb066', 0.15);
     out += godRay(880, 1230, 120, 400, '#ffb066', 0.07, 60);
   }
 
   // mood: cold from window, warm from lantern
   out += rect(0, 0, W, H, '#0a1220', `opacity="${night ? 0.18 : 0}"`);
   out += motes(t, 200, 700, 700, 800, 16, 12, '#e6dcc6', 12);
+  out += rect(0, 1440, W, 1300, 'url(#floorFade)');
+  // out-of-focus foreground furniture: gives the frame real depth instead of dead floor
+  out += rect(-40, 1700, 300, 260, '#120d0a', 'rx="10" filter="url(#softBlur)"');
+  out += rect(-40, 1680, 300, 30, '#1b1410', 'rx="8" filter="url(#softBlur)"');
+  out += rect(860, 1640, 280, 320, '#0e0a08', 'rx="12" filter="url(#softBlur)"');
   return out;
 }
 
@@ -275,90 +294,84 @@ function setMineDeep(t, opts = {}) {
   const collapse = opts.collapse ?? 0;     // 0..1 how blocked it is
   const lightLevel = opts.light ?? 1;
   const tremor = opts.tremor ?? 0;
-  let out = '';
-  // cave void
-  out += rect(0, 0, W, H, '#080a0d');
-  // back rock — kept low-contrast so the actors stay the brightest thing
-  out += rect(-40, 300, W + 80, 1300, '#3b3835');
-  out += blockWall(-40, 300, 36, 38, 34, '#43403c', 71, { jitter: 0.10, speckle: false });
-  // side tunnels / depth
-  out += rect(0, 900, W, 120, '#4a4540', 'opacity=".5"');
-  // ceiling with rough blocks
-  for (let i = 0; i < 16; i++) {
+  /* Nine of the film's biggest beats happen in here, so the cave has to carry
+     them: a worked gallery, lit, with foreground rock framing the lens. */
+  let out = rect(-300, -200, W + 600, H + 800, '#07090c');
+
+  // far wall: rough rock, low contrast, so the actors stay brightest
+  out += rect(-200, 200, W + 400, 1400, '#3a3733');
+  out += blockWall(-200, 240, 38, 34, 32, '#413d39', 71, { jitter: 0.11, speckle: false });
+  // a worked gallery shelf cut into the far wall, with a dead torch bracket
+  out += rect(-200, 700, W + 400, 26, '#2f2b27');
+  out += rect(-200, 726, W + 400, 120, '#332f2b');
+  for (let i = 0; i < 12; i++) out += cube(-40 + i * 96, 690, 40, '#3c3834');
+
+  // ceiling: uneven blocks plus a cold shard of daylight through a crack
+  for (let i = 0; i < 18; i++) {
     const r = rngAt(120 + i);
-    out += cube(i * 70 - 20, 250 + r() * 60, 70, shade('#4f4a46', 0.9 + r() * 0.25));
+    out += cube(i * 64 - 30, 150 + r() * 80, 72, shade('#4b4641', 0.82 + r() * 0.3));
   }
-  // timber supports (the ones that matter later)
+  out += godRay(742, 130, 96, 760, '#a9c9ff', 0.075, 54);
+  out += ellipse(790, 190, 170, 64, '#a9c9ff', 'opacity=".11" filter="url(#softGlow)"');
+
+  // mid-ground rock shoulders: real depth between lens and action
+  out += poly([[-60, 1920], [-60, 900], [230, 760], [330, 1000], [300, 1920]], '#2b2824');
+  out += poly([[1140, 1920], [1140, 860], [880, 730], [780, 1010], [812, 1920]], '#282521');
+  out += rect(-60, 890, 300, 24, '#3a3531', 'opacity=".8"');
+
+  // timber sets: two posts + a visibly cracked cross-beam
   const post = (px, broken2 = false) => {
-    let o = '';
-    o += rect(px, 760, 34, 620, P.beam);
-    o += rect(px, 760, 34, 620, shade(P.beam, 1.12), 'opacity=".35"');
-    o += rect(px, 760, 34, 12, shade(P.beam, 0.75));
+    let o = rect(px, 760, 34, 760, P.beam);
+    o += rect(px, 760, 34, 760, shade(P.beam, 1.12), 'opacity=".35"');
+    o += rect(px, 760, 34, 12, shade(P.beam, 0.72));
     if (broken2) {
-      o += poly([[px + 34, 1140], [px + 120, 1230], [px + 232, 1210], [px + 250, 1150]],
-        shade(P.beam, 0.95));
+      o += poly([[px + 34, 1140], [px + 120, 1230], [px + 232, 1210], [px + 250, 1150]], shade(P.beam, 0.95));
       o += rect(px + 34, 1100, 220, 46, shade(P.beam, 1.05));
-      o += path(`M${px + 80} ${1100} l30 30 l-40 20 l34 26`, 'none', 'stroke="#3a2a1a" stroke-width="4"');
+      o += path(`M${px + 80} 1100 l30 30 l-40 20 l34 26`, 'none', 'stroke="#3a2a1a" stroke-width="4"');
     }
     return o;
   };
-  out += post(70);
-  out += post(980);
-  // beam across the top, visibly cracked
+  out += post(70) + post(980);
   out += rect(70, 740, 960, 44, P.beam);
   out += rect(70, 740, 960, 10, shade(P.beam, 1.15));
   out += path('M620 740 l24 46 l-30 18 l22 44', 'none', 'stroke="#2e2116" stroke-width="6" stroke-linecap="round"');
   out += path('M760 740 l-16 40 l26 22 l-14 42', 'none', 'stroke="#2e2116" stroke-width="5" stroke-linecap="round"');
 
-  // rails on the floor
-  out += line(120, 1420, 1000, 1380, P.rail, 8);
-  out += line(120, 1462, 1000, 1422, P.rail, 8);
-  for (let i = 0; i < 22; i++) {
-    out += rect(110 + i * 42, 1414 + (i * -1.6), 16, 54, '#4f4032');
-  }
-  out += rect(0, 1400, W, 520, '#3a332c');
-  out += blockWall(0, 1400, 32, 16, 34, '#4a423a', 55, { jitter: 0.14 });
+  // floor: gravel, then rails, then the near lip
+  out += rect(0, 1400, W, 900, '#332d27');
+  out += blockWall(0, 1400, 34, 16, 34, '#433c34', 55, { jitter: 0.15 });
+  out += line(120, 1440, 1000, 1400, P.rail, 8);
+  out += line(120, 1482, 1000, 1442, P.rail, 8);
+  for (let i = 0; i < 24; i++) out += rect(110 + i * 40, 1434 - i * 1.6, 16, 54, '#4f4032');
+  out += rect(0, 1250, W, 150, '#2b2621', 'opacity=".9"');
+  out += rect(0, 1250, W, 8, '#3f3832');
 
-  // mid-ground: a second rock plane and a broken timber, giving the space depth
-  out += rect(0, 830, 300, 520, '#4a4642', 'opacity=".85"');
-  out += rect(780, 830, 300, 520, '#4a4642', 'opacity=".85"');
-  out += rect(0, 830, 300, 50, '#565049');
-  out += rect(780, 830, 300, 50, '#565049');
-  out += path('M120 1340 l24 -180 l-40 -120 l52 -160', 'none', 'stroke="#33241a" stroke-width="16" stroke-linecap="round" opacity=".9"');
-  out += path('M120 1340 l24 -180 l-40 -120 l52 -160', 'none', 'stroke="#6b4a2f" stroke-width="7" stroke-linecap="round" opacity=".8"');
-  // a dark foreground lip: separates the floor from the rubble mass
-  out += rect(0, 1250, W, 170, '#2b2621');
-  out += rect(0, 1250, W, 10, '#3f3832');
-  // the collapse: a wall of rubble sealing the passage
+  // the fall: a rubble wall across the gallery
   if (collapse > 0) {
-    for (let i = 0; i < 46; i++) {
+    for (let i = 0; i < 52; i++) {
       const r = rngAt(600 + i);
-      const rx = 240 + r() * 620;
-      const ry = 1420 - r() * 640 * collapse;
-      const sz = 16 + r() * 22;
-      out += cube(rx, ry, sz, shade(r() > 0.5 ? P.stone : P.stoneDark, 0.62 + r() * 0.3));
+      const rx = 220 + r() * 660;
+      const ry = 1440 - r() * 700 * collapse;
+      const sz = 16 + r() * 26;
+      out += cube(rx, ry, sz, shade(r() > 0.5 ? P.stone : P.stoneDark, 0.55 + r() * 0.34));
     }
-    // the pile sits in shadow, the people are lit
-    out += ellipse(540, 1150, 420, 340, '#0a0c10', 'opacity=".55" filter="url(#softGlow)"');
-    out += ellipse(540, 1180, 380, 300, P.dust, `opacity="${(0.08 * collapse).toFixed(2)}" filter="url(#softGlow)"`);
+    out += ellipse(540, 1120, 440, 360, '#0a0c10', 'opacity=".5" filter="url(#softGlow)"');
+    out += ellipse(540, 1160, 400, 300, P.dust, `opacity="${(0.10 * collapse).toFixed(2)}" filter="url(#softGlow)"`);
   }
-  // lantern light from the near side
+
   if (lightLevel > 0) {
-    out += lightPool(560, 1500, 620, 420, P.lantern, 0.22 * lightLevel);
-    out += godRay(430, 760, 260, 760, P.lantern, 0.05 * lightLevel, 120);
+    out += lightPool(560, 1560, 420, 260, P.lantern, 0.20 * lightLevel);
+    out += godRay(430, 760, 240, 720, P.lantern, 0.05 * lightLevel, 120);
   }
-  // tremor: extra falling grit
   if (tremor > 0) {
     const r = rngAt(Math.floor(t * 12));
-    for (let i = 0; i < 24; i++) {
-      const px = r() * W, py = 300 + r() * 700;
-      out += rect(px, py + ((t * 240) % 500), 4, 6, P.dust, `opacity="${0.5 * tremor}"`);
+    for (let i = 0; i < 26; i++) {
+      const px = r() * W, py = 260 + r() * 760;
+      out += rect(px, py + ((t * 240) % 520), 4, 6, P.dust, `opacity="${0.5 * tremor}"`);
     }
   }
-  out += motes(t, 100, 700, 800, 800, 26, 44, '#cfc4ae', 20);
-  // cold rim from a crack in the roof (three-light rule: warm lantern + cold rim)
-  out += godRay(760, 260, 110, 700, '#a9c9ff', 0.06, 40);
-  out += ellipse(815, 300, 150, 60, '#a9c9ff', 'opacity=".10" filter="url(#softGlow)"');
+  out += motes(t, 120, 640, 880, 840, 26, 44, '#cfc4ae', 20);
+  out += rect(0, 1780, W, 380, '#04060a', 'opacity=".4"');
   return out;
 }
 
@@ -449,43 +462,89 @@ function setPorch(t, opts = {}) {
 function setTunnel(t, opts = {}) {
   const blocked = opts.blocked ?? 0;    // 0..1 gravel in the way
   const beam = opts.beam ?? 0;          // 0..1 new support added
-  let out = '';
-  out += rect(0, 0, W, H, '#07090c');
-  // narrowing perspective: nested frames
-  for (let i = 0; i < 5; i++) {
-    const k = i / 5;
-    const inset = 60 + i * 92;
-    const col = mix('#4a443e', '#14100d', k * 0.7);
-    out += rect(inset, 480 + i * 66, W - inset * 2, 980 - i * 90, col);
-    out += rect(inset + 14, 496 + i * 66, W - inset * 2 - 28, 950 - i * 90, mix('#332c26', '#0c0a08', k));
-  }
-  // centre void where the passage continues
-  out += rect(390, 900, 300, 420, '#05070a');
-  // wet floor
-  out += rect(0, 1420, W, 500, '#2a2622');
-  out += ellipse(540, 1520, 380, 70, P.water, 'opacity=".16"');
-  // dripping water (the clue!)
-  const drip = (t * 0.9) % 1;
-  out += ellipse(300, 900 + drip * 560, 6, 9, '#9fd4e6', `opacity="${(0.7 * (1 - drip)).toFixed(2)}"`);
-  out += circle(300, 1466, 6 + drip * 14, 'none', `stroke="#9fd4e6" stroke-width="2" opacity="${(0.5 * (1 - drip)).toFixed(2)}"`);
-  out += ellipse(300, 1400, 60, 16, P.water, 'opacity=".10"');
-  // gravel blocking the way
-  if (blocked > 0) {
-    for (let i = 0; i < 40; i++) {
-      const r = rngAt(800 + i);
-      const px = 330 + r() * 420;
-      const py = 1400 - r() * 520 * blocked;
-      const sz = 14 + r() * 22;
-      out += cube(px, py, sz, shade(r() > 0.5 ? P.stone : P.dirtDark, 0.8 + r() * 0.45));
+  /* Solid corridor: four lit surfaces in perspective rather than outlines.
+     Every surface is diced along the depth axis so the light falls off toward
+     the dead end. No wireframe — that reads as UI, not as a mine. */
+  const D = (d) => ({                       // frame at depth d (0 = lens, 1 = dead end)
+    xL: lerp(-190, 448, d), xR: lerp(1270, 632, d),
+    yT: lerp(-220, 1000, d), yB: lerp(2420, 1300, d),
+  });
+  const quad = (pts, fill, op) => poly(pts, fill, op == null ? '' : `opacity="${op}"`);
+  const slice = (kind, steps, toneNear, toneFar) => {
+    let o = '';
+    for (let i = 0; i < steps; i++) {
+      const d0 = i / steps, d1 = (i + 1) / steps;
+      const A = D(d0), B = D(d1);
+      const col = mix(toneNear, toneFar, Math.pow(d0, 0.62));
+      if (kind === 'ceil') o += quad([[A.xL, A.yT], [A.xR, A.yT], [B.xR, B.yT], [B.xL, B.yT]], col);
+      if (kind === 'floor') o += quad([[A.xL, A.yB], [A.xR, A.yB], [B.xR, B.yB], [B.xL, B.yB]], col);
+      if (kind === 'left') o += quad([[A.xL, A.yT], [B.xL, B.yT], [B.xL, B.yB], [A.xL, A.yB]], col);
+      if (kind === 'right') o += quad([[A.xR, A.yT], [B.xR, B.yT], [B.xR, B.yB], [A.xR, A.yB]], col);
     }
+    return o;
+  };
+  let out = rect(-400, -400, W + 800, H + 900, '#05070a');
+  out += slice('ceil', 20, '#241d15', '#05070a');
+  out += slice('left', 20, '#3e3427', '#070a0e');
+  out += slice('right', 20, '#332a20', '#070a0e');
+  out += slice('floor', 20, '#20262a', '#05080b');
+
+  // wet reflection: long smear of lantern light running toward the camera
+  out += quad([[D(0.02).xL, D(0.02).yB], [D(0.02).xR, D(0.02).yB], [D(0.55).xR, D(0.55).yB], [D(0.55).xL, D(0.55).yB]], '#0f1417', 1);
+  for (let i = 0; i < 16; i++) {
+    const r = rngAt(1300 + i);
+    const d = 0.05 + r() * 0.65;
+    const F = D(d);
+    const w = (F.xR - F.xL) * (0.06 + r() * 0.2);
+    out += ellipse(F.xL + (F.xR - F.xL) * r(), F.yB - 30 - r() * 90, w, 6 + r() * 9, '#1b2429', 'opacity=".8"');
+  }
+  // brick seams: sparse, only in the near half, so they never read as a grid
+  for (let c = 0; c < 7; c++) {
+    const d = 0.06 + c * 0.085;
+    const A = D(d);
+    for (const [x, dir] of [[A.xL, 1], [A.xR, -1]]) {
+      out += line(x, A.yT + 260, x, A.yB - 60, '#0a0d10', 3, 'opacity=".55"');
+    }
+    out += line(A.xL, A.yT + 240 + (c % 2) * 40, A.xR, A.yT + 240 + (c % 2) * 40, '#0a0d10', 2, 'opacity=".35"');
+  }
+  // one rim light along the near arch: cheap, and it sells the shape
+  const N = D(0.0);
+  out += path(`M${N.xL} ${N.yB} L${N.xL} ${N.yT + 200} Q${N.xL} ${N.yT} ${N.xL + 200} ${N.yT}
+               L${N.xR - 200} ${N.yT} Q${N.xR} ${N.yT} ${N.xR} ${N.yT + 200} L${N.xR} ${N.yB}`,
+    'none', 'stroke="#6d5c46" stroke-width="10" opacity=".35"');
+
+  // dead end + the cold glint of an answer behind the wall
+  const E = D(1);
+  out += rect(E.xL + 10, E.yT + 10, (E.xR - E.xL) - 20, (E.yB - E.yT) - 20, '#04060a');
+  out += ellipse(540, 1160, 80, 46, '#a9d4ff', 'opacity=".18" filter="url(#softGlow)"');
+  out += ellipse(540, 1160, 26, 15, '#e5f3ff', 'opacity=".22"');
+  // the drip that gives the brother away
+  const drip = (t * 0.8) % 1;
+  out += ellipse(300, 1150 + drip * 300, 5, 9, '#9fd4e6', `opacity="${(0.85 * (1 - drip)).toFixed(2)}"`);
+  out += circle(300, 1450, 5 + drip * 24, 'none',
+    `stroke="#9fd4e6" stroke-width="2" opacity="${(0.45 * (1 - drip)).toFixed(2)}"`);
+
+  // gravel choke
+  if (blocked > 0) {
+    for (let i = 0; i < 54; i++) {
+      const r = rngAt(700 + i);
+      const px = 20 + r() * 1040;
+      const py = 1780 - r() * 540 * blocked;
+      const sz = 14 + r() * 28;
+      out += cube(px, py, sz, shade(r() > 0.45 ? P.stone : P.dirtDark, 0.55 + r() * 0.6));
+    }
+    out += ellipse(540, 1540, 470, 220, '#05070c',
+      `opacity="${(0.26 * blocked).toFixed(2)}" filter="url(#softGlow)"`);
   }
   if (beam > 0) {
-    out += rect(430, 900, 30, 520, mix(P.beam, '#8a6440', 0.3), `opacity="${beam.toFixed(2)}"`);
-    out += rect(650, 900, 30, 520, mix(P.beam, '#8a6440', 0.3), `opacity="${beam.toFixed(2)}"`);
-    out += rect(410, 880, 300, 30, mix(P.beam, '#9a7048', 0.3), `opacity="${beam.toFixed(2)}"`);
+    out += rect(300, 1180, 24, 520, mix(P.beam, '#8a6440', 0.3), `opacity="${beam}"`);
+    out += rect(756, 1180, 24, 520, mix(P.beam, '#8a6440', 0.3), `opacity="${beam}"`);
+    out += rect(284, 1150, 512, 26, mix(P.beam, '#9a7048', 0.3), `opacity="${beam}"`);
   }
-  out += lightPool(540, 1200, 520, 420, P.lantern, 0.24);
-  out += motes(t, 200, 700, 700, 700, 20, 99, '#cfc4ae', 16);
+
+  out += lightPool(540, 1520, 300, 160, P.lantern, 0.15);
+  out += motes(t, 200, 700, 1080, 700, 22, 99, '#cfc4ae', 16);
+  out += rect(0, 1720, W, 440, '#03050a', 'opacity=".34"');
   return out;
 }
 

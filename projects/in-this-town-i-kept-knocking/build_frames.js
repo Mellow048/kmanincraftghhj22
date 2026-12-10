@@ -86,6 +86,16 @@ if (only) {
     filter.push(`${mixLabels.join('')}amix=inputs=${clips.length}:duration=longest:normalize=0,apad=whole_dur=${TIMELINE.duration}[aout]`);
   }
   const out = path.join(ROOT,'out','ikeptknocking.mp4');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  // ffmpeg reads the PNG sequence by index, so the frames have to be contiguous
+  const missing = [];
+  for (let f = 0; f < totalFrames; f++) {
+    if (!fs.existsSync(path.join(outDir, f + '.png')) && !fs.existsSync(path.join(outDir, 'f' + String(f).padStart(5,'0') + '.png'))) missing.push(f);
+  }
+  if (missing.length) {
+    console.error('missing ' + missing.length + ' frames: ' + missing.slice(0,8).join(','));
+    process.exit(2);
+  }
   if (useMix) {
     // narration.mp3 already sits at the right absolute times, and the music beds
     // are mixed under it by the repo's sound stage; mux it straight in.
