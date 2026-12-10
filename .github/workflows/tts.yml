@@ -73,7 +73,9 @@ jobs:
           git add -f "projects/$COMPOSITION/audio"
           git status --porcelain --cached | head -20
           git commit -m "Narration + word timing for $COMPOSITION (${{ inputs.voice }})" || echo "NOTHING TO COMMIT"
-          git push origin HEAD:${{ github.ref_name }}
+          git fetch origin "${{ github.ref_name }}"
+          git rebase --autostash "origin/${{ github.ref_name }}"
+          git push origin HEAD:"${{ github.ref_name }}"
 
       - name: Upload generated audio and timing
         uses: actions/upload-artifact@v4

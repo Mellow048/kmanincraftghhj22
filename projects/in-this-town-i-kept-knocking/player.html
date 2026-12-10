@@ -64,6 +64,7 @@
 <script src="src/06-act3.js"></script>
 <script src="src/07-act4.js"></script>
 <script src="src/08-timeline.js"></script>
+<script src="src/09-captions.js"></script>
 <script src="src/99-compose.js"></script>
 <script>
 /* ---------------------------------------------------------------------------
@@ -133,8 +134,29 @@
     o.start(when); o2.start(when); o.stop(when+dur); o2.stop(when+dur);
   }
 
+  async function bed(url, when, dur, gain, loop){
+    return fetch(url).then(r=>r.arrayBuffer()).then(ab=>actx.decodeAudioData(ab)).then(buf=>{
+      const src = actx.createBufferSource();
+      src.buffer = buf; src.loop = !!loop;
+      const g = actx.createGain();
+      // gentle duck under the voice
+      g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(gain, when + 0.8);
+      g.gain.setValueAtTime(gain, when + Math.max(0.9, dur - 1.4));
+      g.gain.linearRampToValueAtTime(0, when + dur);
+      src.connect(g).connect(master);
+      src.start(when); src.stop(when + dur);
+    }).catch(()=>{});
+  }
+
   function scheduleAudio(){
     const now = actx.currentTime + 0.06;
+    // channel beds: InThisTownMusic.aac under the whole film,
+    // in_this_town_sad.m4a (non-looped) across the deepest stretch
+    bed('InThisTownMusic.aac', now, TIMELINE.duration, 0.16, true);
+    const sadStart = TIMELINE.shots.find(s => s.beat === 15) || {start: 40};
+    const sadEnd = TIMELINE.shots.find(s => s.beat === 31) || {start: 150};
+    bed('in_this_town_sad.m4a', now + sadStart.start, Math.min(39.2, (sadEnd.start - sadStart.start) + 6), 0.14, false);
     for (const s of TIMELINE.shots){
       const at = now + s.start;
       if (s.audio){

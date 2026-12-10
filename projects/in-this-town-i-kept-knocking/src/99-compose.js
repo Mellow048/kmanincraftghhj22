@@ -47,7 +47,7 @@ function svgFrame(shot, u, tAbs, opts = {}) {
   ${rect(0, 0, W, H, '#05070a')}
   ${groupCam(cam, setSVG + castSVG + fxSVG)}
   ${rect(0, 0, W, H, 'url(#vig)')}
-  ${captionSVG}
+  ${typeof drawCaptions === 'function' && opts.captions !== false ? drawCaptions(tAbs) : captionSVG}
   ${fadeLayer(opts.fade || 0)}
 </svg>`;
 }

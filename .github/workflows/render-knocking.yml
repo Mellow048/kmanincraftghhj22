@@ -1,0 +1,80 @@
+name: Render "I Kept Knocking" MP4
+
+# The film is authored as a self-contained 2.5D voxel stage (SVG frames) in
+# projects/in-this-town-i-kept-knocking/, separate from the Remotion/Mojang
+# texture pipeline. This job renders the PNG frame sequence and muxes the
+# narration, then attaches the MP4 to a release.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fps:
+        description: "Frames per second (12 = quick proof, 30 = final)"
+        required: true
+        default: "12"
+      publish:
+        description: "Attach the MP4 to a GitHub Release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+
+      - name: System ffmpeg + image headers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libvips-dev
+
+      - name: Install renderer deps
+        working-directory: projects/in-this-town-i-kept-knocking
+        run: npm install --no-save --no-audit --no-fund sharp@0.33.5
+
+      - name: Render PNG frames + MP4
+        working-directory: projects/in-this-town-i-kept-knocking
+        env:
+          FFMPEG: /usr/bin/ffmpeg
+        run: node build_frames.js --fps=${{ inputs.fps }}
+
+      - name: Report
+        working-directory: projects/in-this-town-i-kept-knocking
+        run: |
+          ls -la out/*.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/ikeptknocking.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ikeptknocking-mp4
+          path: projects/in-this-town-i-kept-knocking/out/ikeptknocking.mp4
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish release asset
+        if: ${{ inputs.publish }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "ikeptknocking-r${{ github.run_number }}"
+          name: "In This Town, I Kept Knocking — render ${{ github.run_number }}"
+          body: "Voxel short from branch `${{ github.ref_name }}`."
+          files: projects/in-this-town-i-kept-knocking/out/ikeptknocking.mp4
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Also refresh the live player (GitHub Pages) with the same build.
+      - name: Collect player
+        run: |
+          mkdir -p _site
+          cp -r projects/in-this-town-i-kept-knocking/. _site/
+          rm -rf _site/out _site/node_modules
+          cp projects/in-this-town-i-kept-knocking/out/ikeptknocking.mp4 _site/ 2>/dev/null || true
+      - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
+        with:
+          path: _site
