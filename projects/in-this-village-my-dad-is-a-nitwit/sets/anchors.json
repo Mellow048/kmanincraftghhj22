@@ -1,0 +1,94 @@
+{
+  "defaultSet": "scene-a",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "scene-a",
+    "02": "scene-a",
+    "03": "scene-a",
+    "04": "scene-a",
+    "05": "scene-a",
+    "06": "scene-a",
+    "07": "scene-a",
+    "08": "scene-a",
+    "09": "scene-b",
+    "10": "scene-b",
+    "11": "scene-b",
+    "12": "scene-b",
+    "13": "scene-b",
+    "14": "scene-b",
+    "15": "scene-b",
+    "16": "scene-b",
+    "17": "scene-b",
+    "18": "scene-b",
+    "19": "scene-b",
+    "20": "scene-b",
+    "21": "scene-b",
+    "22": "scene-b",
+    "23": "scene-b",
+    "24": "scene-b",
+    "25": "scene-b",
+    "26": "scene-b",
+    "27": "scene-b",
+    "28": "scene-b",
+    "29": "scene-c",
+    "30": "scene-c",
+    "31": "scene-c",
+    "32": "scene-c",
+    "33": "scene-c",
+    "34": "scene-c",
+    "35": "scene-c",
+    "36": "scene-c",
+    "37": "scene-c",
+    "38": "scene-c",
+    "39": "scene-c",
+    "40": "scene-c",
+    "41": "scene-c",
+    "42": "scene-c",
+    "43": "scene-c",
+    "44": "scene-c",
+    "45": "scene-c",
+    "46": "scene-c",
+    "47": "scene-c",
+    "48": "scene-c",
+    "49": "scene-c",
+    "50": "scene-c",
+    "51": "scene-c",
+    "52": "scene-c",
+    "53": "scene-c",
+    "54": "scene-c",
+    "55": "scene-c",
+    "56": "scene-c"
+  },
+  "spots": {
+    "hero": [
+      0.0,
+      0.0,
+      5.0
+    ],
+    "dad": [
+      2.0,
+      0.0,
+      4.0
+    ],
+    "girl": [
+      -3.5,
+      0.0,
+      5.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

@@ -17,3 +17,6 @@ renders/*.mp4
 !topics/**/reference/**/*.mp4
 *.log
 scripts/mcshort/usage_calib.json
+
+# Intermediate TTS chunks & transcription scratch for the nitwit short
+nitwit-audio/

@@ -1,0 +1,106 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-village-my-dad-is-a-nitwit",
+  "mix": "projects/in-this-village-my-dad-is-a-nitwit/audio/mix.mp3",
+  "seconds": 131.4333,
+  "built_from": {
+    "timing.json": "a17e0fd160b284103dcedd8049257d04a7ee1b4e",
+    "sound.json": "3ebb47cb66903ae32220758325c0f38c9838c496",
+    "narration.mp3": "53c66e483e4a0dac9f2ef2271e1b6222f16cb255"
+  },
+  "mix_sha1": "7058b6d64e5278aa0bb062fa492600d1d5a65e7c",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "05",
+      "mood": "sad",
+      "at": 11.63,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "06",
+      "mood": "town",
+      "at": 14.23,
+      "track": "assets/music/InThisTownMusic.aac"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 3,
+  "measured": {
+    "musicUnderVoiceDb": 24.0,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 26.4,
+    "sfx": 3,
+    "sfxPerMinute": 1.4,
+    "sfxKinds": 3,
+    "longestGapSeconds": 117.2,
+    "longestGapAt": 14.2,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 23.7,
+    "voiceOverRestWorstDb": 11.1,
+    "voiceOverRestWorst": [
+      {
+        "db": 11.1,
+        "t": 14.2,
+        "cue": "05",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 12.1,
+        "t": 0.2,
+        "cue": "01",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 14.5,
+        "t": 93.4,
+        "cue": "39",
+        "sounding": []
+      },
+      {
+        "db": 14.6,
+        "t": 81.6,
+        "cue": "33",
+        "sounding": []
+      },
+      {
+        "db": 14.7,
+        "t": 8.4,
+        "cue": "04",
+        "sounding": []
+      },
+      {
+        "db": 14.9,
+        "t": 111.1,
+        "cue": "47",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.5,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "in-this-village-my-dad-is-a-nitwit",
+  "topic": "in-this-town",
+  "stage": "public/mc-preview/in-this-village-my-dad-is-a-nitwit",
+  "voice": "audio/vo.wav",
+  "comp": "InThisVillageMyDadIsANitwit",
+  "comp60": "InThisVillageMyDadIsANitwit-60",
+  "sections": {
+    "1": [
+      "01",
+      "56"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}

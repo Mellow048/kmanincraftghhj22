@@ -350,6 +350,13 @@ SAY = {
     "zombified": "Z AA M B AH F AY D",
     "highfive": "HH AY F AY V",
     "sixblock": "S IH K S B L AA K",
+    "nitwit": "N IH T W IH T",
+    "nitwits": "N IH T W IH T Z",
+    "cartographer": "K AA R T AH G R AH F ER",
+    "cartographers": "K AA R T AH G R AH F ER Z",
+    "scaffolder": "S K AE F AH L D ER",
+    "scaffolders": "S K AE F AH L D ER Z",
+    "scaffolded": "S K AE F AH L D D",
 }
 
 def assembled_spans(raw, count, length):

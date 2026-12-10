@@ -1,0 +1,59 @@
+{
+  "film": "in-this-village-my-dad-is-a-nitwit",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": -7
+      },
+      {
+        "from": "05",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -9
+      },
+      {
+        "from": "06",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": -7
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "04",
+      "bed": "night"
+    },
+    {
+      "from": "05",
+      "to": "05",
+      "bed": "cave"
+    },
+    {
+      "from": "06",
+      "to": "06",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "sparkle"
+    },
+    {
+      "cue": "04",
+      "sfx": "crack"
+    },
+    {
+      "cue": "06",
+      "sfx": "chime"
+    }
+  ]
+}
