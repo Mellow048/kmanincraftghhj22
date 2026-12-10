@@ -76,52 +76,81 @@ jobs:
           if-no-files-found: warn
 
   film:
-    name: Render the film
+    name: Render chunk ${{ matrix.index }}
     needs: tts
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        index: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
       - name: System tools
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libvips-dev
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Recreate narration
-        env:
-          COMPOSITION: ${{ inputs.composition }}
+      - name: Build narration and timing
         run: |
-          python3 -m pip install --no-cache-dir --upgrade pip
           python3 -m pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg
-          python3 scripts/tts.py "$COMPOSITION" --voice "${{ inputs.voice }}" --rate="${{ inputs.rate }}"
-          python3 scripts/narration.py build "$COMPOSITION" --gap "${{ inputs.gap }}" || true
-          python3 tools/knocking_rescore.py "$COMPOSITION"
-          ls -la "projects/$COMPOSITION/audio"
+          python3 scripts/tts.py "in-this-town-i-kept-knocking" --voice "${{ inputs.voice }}" --rate="${{ inputs.rate }}"
+          python3 scripts/narration.py build "in-this-town-i-kept-knocking" --gap "${{ inputs.gap }}" || true
+          python3 tools/knocking_rescore.py "in-this-town-i-kept-knocking"
 
       - name: Install renderer deps
         working-directory: projects/in-this-town-i-kept-knocking
         run: npm install --no-save --no-audit --no-fund sharp@0.33.5
 
-      - name: Render frames + MP4
+      - name: Render chunk
         working-directory: projects/in-this-town-i-kept-knocking
         env:
           FFMPEG: /usr/bin/ffmpeg
           NODE_OPTIONS: --max-old-space-size=6144
-        run: node build_frames.js --fps=12
+          RENDER_WORKERS: "6"
+          CHUNK: ${{ matrix.index }}
+          CHUNKS: "4"
+        run: node build_chunk.js
 
-      - name: Inspect output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: projects/in-this-town-i-kept-knocking/out/chunk-${{ matrix.index }}.mp4
+          retention-days: 2
+          compression-level: 0
+
+  join:
+    name: Join and publish
+    needs: [tts, film]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: projects/in-this-town-i-kept-knocking/chunks
+          merge-multiple: true
+
+      - name: Join the chunks
         working-directory: projects/in-this-town-i-kept-knocking
         run: |
-          ls -la out/*.mp4
-          test -s out/ikeptknocking.mp4 || (echo "no mp4 produced" && exit 1)
+          ls -la chunks
+          for i in 0 1 2 3; do echo "file '$PWD/chunks/chunk-$i.mp4'"; done > chunks/list.txt
+          ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
+            -c copy -movflags +faststart out/ikeptknocking.mp4
+          ls -la out/ikeptknocking.mp4
 
       - uses: actions/upload-artifact@v4
         with:
@@ -134,7 +163,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: "ikeptknocking-r${{ github.run_number }}"
-          name: "In This Town, I Kept Knocking"
-          body: "Full render: en-US-GuyNeural narration at +10%, word-synced captions, channel music beds."
+          name: "In This Town, I Kept Knocking — full film"
+          body: "1080x1920, en-US-GuyNeural at +10%, word-synced pixel captions, In This Town music beds."
           files: projects/in-this-town-i-kept-knocking/out/ikeptknocking.mp4
           token: ${{ secrets.GITHUB_TOKEN }}
