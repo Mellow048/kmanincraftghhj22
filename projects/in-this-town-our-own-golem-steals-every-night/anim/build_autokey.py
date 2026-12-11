@@ -86,7 +86,7 @@ def main() -> None:
         fov_to=40,
         card="Morning: kid opens porch chest [-19.5,0,0.2] -> camera pushes into open empty chest & shocked kid",
         figs={
-            "kid": {"walk": {"via": [[-21.5, 0.0, 1.1], [-20.7, 0.0, 0.8]], "frames": [0, 22]}, "facing": -75, "look": [-19.5, 0.5, 0.2]},
+            "kid": {"walk": {"via": [[-20.6, 0.0, 1.8], [-20.4, 0.0, 0.9]], "frames": [0, 22]}, "facing": -75, "look": [-19.5, 0.5, 0.2]},
             "golem": {"walk": {"via": [[-10.5, 0.0, 2.8], [-6.5, 0.0, 2.6]], "frames": [0, 82]}, "facing": -90},
         },
         acts={
