@@ -53,6 +53,7 @@ from mcshort.motion import T, route, still  # noqa: E402
 SPEC = {}
 _PREV_CAM = {}
 _PREV_POSE = {}
+_PREV_FIG = {}
 EYE = 0.89          # eye height / figure height
 
 # move -> default amount (see ENGINE_API "Camera moves"): push/pull/drift/dolly_zoom/reveal = fraction of the
@@ -79,6 +80,7 @@ def load(path=None):
     SPEC.clear()
     _PREV_CAM.clear()
     _PREV_POSE.clear()
+    _PREV_FIG.clear()
     if p.exists():
         SPEC.update(json.loads(p.read_text(encoding="utf-8")))
     SPEC.setdefault("cast", {})
@@ -186,11 +188,25 @@ def _figs(sid, s, base=None):
     n = N(sid)
     cast = SPEC["cast"]
     fmap = _merged_figs(sid, s, base) if base else (s.get("figs") or {})
+    prev_figs = _PREV_FIG.get(core.prv(sid), {}) if core.prv(sid) else {}
+    def _fig_pt(fid, v):
+        if v == "prev" and fid in prev_figs:
+            return list(prev_figs[fid][0])
+        return _pt(v)
     pos0 = {}
     for fid, fs in fmap.items():
-        pos0[fid] = _pt(fs["walk"]["via"][0]) if fs.get("walk") else _pt(fs["at"])
+        if fs.get("walk"):
+            pos0[fid] = _fig_pt(fid, fs["walk"]["via"][0])
+        elif "at" in fs:
+            pos0[fid] = _fig_pt(fid, fs["at"])
+        elif fid in prev_figs:
+            pos0[fid] = list(prev_figs[fid][0])
+        else:
+            raise KeyError(f"{sid}: fig {fid!r} missing 'at' (and not in previous shot)")
     camp = _base_cam(sid, s.get("cam") or {}, allow_prev=not s.get("cut"))[0]
-    def _resolve_fc(fc_val, at_pt):
+    def _resolve_fc(fc_val, at_pt, fid=None):
+        if fc_val == "prev" and fid and fid in prev_figs:
+            return prev_figs[fid][1]
         if fc_val == "cam":
             return face(at_pt, camp)
         if isinstance(fc_val, str):
@@ -211,12 +227,12 @@ def _figs(sid, s, base=None):
         cf = cast.get(fid, {})
         h = cf.get("h", 1.8)
         at = pos0[fid]
-        fc = _resolve_fc(fs.get("facing", "cam"), at)
+        fc = _resolve_fc(fs.get("facing", "cam"), at, fid=fid)
         look = _resolve_lk(fs.get("look"))
         if fs.get("walk"):
             w = fs["walk"]
             f_start = F(sid, w.get("start", 0))
-            k = route([_pt(p) for p in w["via"]], f_start, w.get("speed", 0.12), n + T, facing0=fc)
+            k = route([_fig_pt(fid, p) for p in w["via"]], f_start, w.get("speed", 0.12), n + T, facing0=fc)
             if fs.get("gait"):
                 for x in k:
                     if x["f"] > f_start:
@@ -728,7 +744,28 @@ def auto(sid, prefix=None):
     if held:
         d["held"] = held
     if s.get("raw"):
-        d.update(_resolve_raw(sid, s["raw"]))
+        raw_res = _resolve_raw(sid, s["raw"])
+        if "held" in raw_res and "held" in d:
+            merged_held = dict(d["held"])
+            merged_held.update(raw_res["held"])
+            raw_res["held"] = merged_held
+        if "acts" in raw_res and "acts" in d:
+            merged_acts = {k: list(v) for k, v in d["acts"].items()}
+            for ak, av in raw_res["acts"].items():
+                merged_acts[ak] = merged_acts.get(ak, []) + list(av)
+            raw_res["acts"] = merged_acts
+        d.update(raw_res)
+    if keys:
+        pf = {}
+        end_f_shot = max(0, N(sid) - 1)
+        for fid, ks in keys.items():
+            st_a, st_b, kk = core.seg(ks, end_f_shot)
+            end_at = [round(st_a["at"][j] + (st_b["at"][j] - st_a["at"][j]) * kk, 3) for j in range(3)]
+            f0_fc = float(st_a.get("facing", 0.0))
+            f1_fc = float(st_b.get("facing", f0_fc))
+            df_fc = ((f1_fc - f0_fc + 180.0) % 360.0) - 180.0
+            pf[fid] = (end_at, round(f0_fc + df_fc * kk, 1))
+        _PREV_FIG[sid] = pf
     if use_sketch:
         tags = list(d.get("tags") or [])
         if not any(isinstance(t, str) and t.startswith("lead:") for t in tags):

@@ -1,0 +1,5671 @@
+{
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "kid": {
+   "mob": "player",
+   "skin": "wide/itt_kid",
+   "h": 1.8
+  },
+  "baker": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  },
+  "mayor": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8
+  },
+  "smith": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  },
+  "girl": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  },
+  "golem_low": {
+   "mob": "iron_golem",
+   "overlays": [
+    "entity/iron_golem/iron_golem_crackiness_low"
+   ],
+   "h": 2.7
+  },
+  "golem_med": {
+   "mob": "iron_golem",
+   "overlays": [
+    "entity/iron_golem/iron_golem_crackiness_medium"
+   ],
+   "h": 2.7
+  },
+  "golem_high": {
+   "mob": "iron_golem",
+   "overlays": [
+    "entity/iron_golem/iron_golem_crackiness_high"
+   ],
+   "h": 2.7
+  },
+  "z1": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z2": {
+   "mob": "zombie",
+   "h": 1.95
+  },
+  "z3": {
+   "mob": "zombie",
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "village-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "kid",
+    "headroom": 0.19,
+    "fov": 44,
+    "fovTo": 40
+   },
+   "figs": {
+    "kid": {
+     "at": [
+      -21.0,
+      0.0,
+      1.4
+     ],
+     "facing": -35,
+     "look": "cam"
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -14.5,
+        0.0,
+        3.8
+       ],
+       [
+        -11.5,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0527
+     },
+     "facing": -90,
+     "at": [
+      -14.5,
+      0.0,
+      3.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt1",
+     "item": "fx:lantern",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 61
+     },
+     {
+      "kind": "point",
+      "f": 18,
+      "target": [
+       -12.5,
+       1.4,
+       3.4
+      ],
+      "len": 26
+     }
+    ],
+    "golem": [
+     {
+      "kind": "stomp",
+      "f": 12,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "lead:kid"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "village-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "kid",
+    "headroom": 0.19,
+    "azimuth": -68,
+    "azimuthTo": -54,
+    "fov": 46,
+    "fovTo": 40,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -21.0,
+        0.0,
+        1.4
+       ],
+       [
+        -20.0,
+        0.0,
+        1.1
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0402
+     },
+     "facing": -75,
+     "look": "cam",
+     "at": [
+      -21.0,
+      0.0,
+      1.4
+     ]
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -11.5,
+        0.0,
+        3.2
+       ],
+       [
+        -9.0,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -90,
+     "at": [
+      -11.5,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt2",
+     "item": "fx:lantern",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 32
+     },
+     {
+      "kind": "expr",
+      "f": 33,
+      "expr": "shock",
+      "len": 57
+     },
+     {
+      "kind": "headGrab",
+      "f": 46,
+      "len": 32
+     },
+     {
+      "f": 24,
+      "kind": "reach",
+      "target": [
+       -18.5,
+       0.72,
+       0.5
+      ],
+      "len": 10
+     }
+    ],
+    "golem": [
+     {
+      "kind": "carry",
+      "f": 6,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:golem",
+     "exit:kid@0-18"
+    ],
+    "chests": [
+     {
+      "at": [
+       -19,
+       0,
+       0
+      ],
+      "facing": "north",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        28,
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "03": {
+   "set": "village-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:baker,girl",
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": -6,
+    "fov": 46,
+    "fovTo": 41,
+    "blend": 0.22
+   },
+   "figs": {
+    "baker": {
+     "at": [
+      -4.4,
+      0.0,
+      -0.4
+     ],
+     "facing": -25,
+     "look": [
+      -3.0,
+      0.9,
+      -1.6
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        -7.2,
+        0.0,
+        1.6
+       ],
+       [
+        -5.6,
+        0.0,
+        1.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -70,
+     "look": "baker",
+     "at": [
+      -7.2,
+      0.0,
+      1.6
+     ]
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -20.0,
+        0.0,
+        1.1
+       ],
+       [
+        -12.0,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1115
+     },
+     "facing": -90,
+     "look": "baker",
+     "at": [
+      -20.0,
+      0.0,
+      1.1
+     ]
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -9.0,
+        0.0,
+        2.8
+       ],
+       [
+        -1.5,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1043
+     },
+     "facing": -90,
+     "at": [
+      -9.0,
+      0.0,
+      2.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt3",
+     "item": "fx:lantern",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "baker": [
+     {
+      "kind": "doubleTake",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "shrug",
+      "f": 42,
+      "len": 28
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 77
+     },
+     {
+      "kind": "headDrop",
+      "f": 48,
+      "len": 24
+     }
+    ],
+    "kid": [
+     {
+      "kind": "lean",
+      "f": 24,
+      "len": 28
+     }
+    ],
+    "golem": [
+     {
+      "kind": "carry",
+      "f": 12,
+      "len": 36
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:golem",
+     "ignore:kid",
+     "exit:baker@0-18",
+     "exit:girl@0-18",
+     "exit:kid@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "baker",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "04": {
+   "set": "village-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "girl",
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": -14,
+    "fov": 48,
+    "fovTo": 42,
+    "blend": 0.22
+   },
+   "figs": {
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        -5.6,
+        0.0,
+        1.0
+       ],
+       [
+        -0.4,
+        0.0,
+        1.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1005
+     },
+     "facing": -50,
+     "look": [
+      -1.0,
+      2.3,
+      0.0
+     ],
+     "at": [
+      -5.6,
+      0.0,
+      1.0
+     ]
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -12.0,
+        0.0,
+        1.8
+       ],
+       [
+        -2.4,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1715
+     },
+     "facing": -55,
+     "look": [
+      -1.0,
+      2.3,
+      0.0
+     ],
+     "at": [
+      -12.0,
+      0.0,
+      1.8
+     ]
+    },
+    "baker": {
+     "at": [
+      -4.4,
+      0.0,
+      -0.4
+     ],
+     "facing": -85,
+     "look": [
+      -1.0,
+      2.3,
+      0.0
+     ]
+    },
+    "mayor": {
+     "at": [
+      5.5,
+      0.0,
+      1.4
+     ],
+     "facing": 80,
+     "look": [
+      7.0,
+      2.3,
+      0.0
+     ]
+    },
+    "golem": {
+     "walk": {
+      "via": [
+       [
+        -1.5,
+        0.0,
+        2.4
+       ],
+       [
+        9.5,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1571
+     },
+     "facing": -90,
+     "at": [
+      -1.5,
+      0.0,
+      2.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt4",
+     "item": "fx:lantern",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 75
+     },
+     {
+      "kind": "lookUp",
+      "f": 24,
+      "len": 30
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 75
+     },
+     {
+      "kind": "point",
+      "f": 32,
+      "target": [
+       -1.0,
+       2.4,
+       0.0
+      ],
+      "len": 32
+     }
+    ],
+    "baker": [
+     {
+      "kind": "sigh",
+      "f": 20,
+      "len": 30
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 75
+     },
+     {
+      "kind": "hipsHands",
+      "f": 18,
+      "len": 36
+     }
+    ],
+    "golem": [
+     {
+      "kind": "stomp",
+      "f": 10,
+      "len": 32
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:golem",
+     "ignore:baker",
+     "exit:girl@0-18",
+     "exit:kid@0-18",
+     "exit:baker@0-18",
+     "exit:mayor@0-18",
+     "exit:golem@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "village-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      -17.2,
+      0.0,
+      2.55
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "fov": 48,
+    "fovTo": 43
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -20.4,
+        0.0,
+        1.3
+       ],
+       [
+        -18.2,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0594
+     },
+     "facing": -75,
+     "look": "golem_low",
+     "at": [
+      -20.4,
+      0.0,
+      1.3
+     ]
+    },
+    "golem_low": {
+     "walk": {
+      "via": [
+       [
+        -14.0,
+        0.0,
+        3.8
+       ],
+       [
+        -9.2,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0672
+     },
+     "facing": -90,
+     "at": [
+      -14.0,
+      0.0,
+      3.8
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "glnt5",
+     "item": "fx:lantern",
+     "heldBy": "golem_low"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 76
+     },
+     {
+      "kind": "doubleTake",
+      "f": 20,
+      "len": 26
+     }
+    ],
+    "golem_low": [
+     {
+      "kind": "stomp",
+      "f": 14,
+      "len": 32
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid"
+     },
+     {
+      "id": "golem_low"
+     }
+    ]
+   }
+  },
+  "06": {
+   "set": "village-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "golem_low",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": -14,
+    "fov": 46,
+    "fovTo": 40,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -18.2,
+        0.0,
+        1.8
+       ],
+       [
+        -15.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0488
+     },
+     "facing": -90,
+     "look": "golem_low",
+     "at": [
+      -18.2,
+      0.0,
+      1.8
+     ]
+    },
+    "golem_low": {
+     "walk": {
+      "via": [
+       [
+        -9.2,
+        0.0,
+        3.2
+       ],
+       [
+        -3.5,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0682
+     },
+     "facing": -90,
+     "at": [
+      -9.2,
+      0.0,
+      3.2
+     ],
+     "look": "cam"
+    }
+   },
+   "props": [
+    {
+     "id": "glnt6",
+     "item": "fx:lantern",
+     "heldBy": "golem_low"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 87
+     },
+     {
+      "kind": "lean",
+      "f": 28,
+      "len": 32
+     }
+    ],
+    "golem_low": [
+     {
+      "kind": "carry",
+      "f": 4,
+      "len": 46
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:kid",
+     "exit:golem_low@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_low",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "07": {
+   "set": "village-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "golem_low",
+    "headroom": 0.19,
+    "azimuth": -22,
+    "azimuthTo": -10,
+    "fov": 38,
+    "fovTo": 34,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_low": {
+     "walk": {
+      "via": [
+       [
+        -3.5,
+        0.0,
+        2.6
+       ],
+       [
+        -1.5,
+        0.0,
+        2.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0455
+     },
+     "facing": -20,
+     "at": [
+      -3.5,
+      0.0,
+      2.6
+     ]
+    },
+    "kid": {
+     "at": [
+      -15.2,
+      0.0,
+      2.2
+     ],
+     "facing": -90,
+     "look": "golem_low"
+    }
+   },
+   "props": [
+    {
+     "id": "glnt7",
+     "item": "fx:lantern",
+     "heldBy": "golem_low"
+    }
+   ],
+   "acts": {
+    "golem_low": [
+     {
+      "kind": "sigh",
+      "f": 20,
+      "len": 30
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 60
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "golem_low",
+      "f": 24,
+      "mode": "hurt",
+      "at": [
+       0.0,
+       1.5,
+       0.0
+      ]
+     }
+    ],
+    "tags": [
+     "ignore:kid",
+     "exit:golem_low@0-18",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_low",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "08": {
+   "set": "village-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mayor,smith",
+    "headroom": 0.28,
+    "fov": 46,
+    "fovTo": 41
+   },
+   "figs": {
+    "mayor": {
+     "at": [
+      22.0,
+      0.0,
+      1.4
+     ],
+     "facing": 40,
+     "look": "smith"
+    },
+    "smith": {
+     "at": [
+      24.2,
+      0.0,
+      1.2
+     ],
+     "facing": 65,
+     "look": "mayor"
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        18.0,
+        0.0,
+        2.4
+       ],
+       [
+        20.2,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -75,
+     "look": "mayor",
+     "at": [
+      18.0,
+      0.0,
+      2.4
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "msw8",
+     "item": "iron_sword",
+     "heldBy": "mayor"
+    }
+   ],
+   "acts": {
+    "mayor": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 76
+     },
+     {
+      "kind": "swordUp",
+      "f": 18,
+      "len": 36
+     }
+    ],
+    "smith": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 76
+     },
+     {
+      "kind": "nod",
+      "f": 26,
+      "len": 28
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 76
+     },
+     {
+      "kind": "peek",
+      "f": 40,
+      "len": 28
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor"
+     },
+     {
+      "id": "smith"
+     }
+    ]
+   }
+  },
+  "09": {
+   "set": "village-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "kid",
+    "headroom": 0.19,
+    "azimuth": -72,
+    "azimuthTo": -58,
+    "fov": 42,
+    "fovTo": 36,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        20.2,
+        0.0,
+        2.2
+       ],
+       [
+        24.9,
+        0.0,
+        0.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.2032
+     },
+     "facing": -70,
+     "look": "cam",
+     "at": [
+      20.2,
+      0.0,
+      2.2
+     ]
+    },
+    "mayor": {
+     "at": [
+      22.0,
+      0.0,
+      1.4
+     ],
+     "facing": 55,
+     "look": "smith"
+    },
+    "smith": {
+     "at": [
+      24.2,
+      0.0,
+      1.2
+     ],
+     "facing": 65,
+     "look": "mayor"
+    }
+   },
+   "props": [
+    {
+     "id": "iron_ingot",
+     "item": "iron_ingot",
+     "heldBy": "kid"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 76
+     },
+     {
+      "kind": "tuck",
+      "f": 44,
+      "len": 24
+     },
+     {
+      "f": 18,
+      "kind": "reach",
+      "target": [
+       26.5,
+       0.95,
+       0.5
+      ],
+      "len": 10
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "talk",
+      "f": 10,
+      "len": 40
+     }
+    ],
+    "smith": [
+     {
+      "kind": "armsCrossed",
+      "f": 12,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:mayor",
+     "ignore:smith",
+     "exit:kid@0-18",
+     "exit:mayor@0-18",
+     "exit:smith@0-18"
+    ],
+    "held": {
+     "kid": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 26,
+       "item": "iron_ingot"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "iron_ingot",
+      "from": [
+       26.5,
+       0.95,
+       0.5
+      ],
+      "land": [
+       26.5,
+       0.95,
+       0.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 22,
+       "by": "kid",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "10": {
+   "set": "village-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "kid",
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": -6,
+    "fov": 38,
+    "fovTo": 34,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "at": [
+      24.9,
+      0.0,
+      0.9
+     ],
+     "facing": -20,
+     "look": "cam"
+    },
+    "mayor": {
+     "at": [
+      22.0,
+      0.0,
+      1.4
+     ],
+     "facing": 55
+    },
+    "smith": {
+     "at": [
+      24.2,
+      0.0,
+      1.2
+     ],
+     "facing": 65
+    },
+    "golem_med": {
+     "walk": {
+      "via": [
+       [
+        30.5,
+        0.0,
+        2.2
+       ],
+       [
+        33.5,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0441
+     },
+     "facing": -90,
+     "at": [
+      30.5,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 35
+     },
+     {
+      "kind": "expr",
+      "f": 36,
+      "expr": "angry",
+      "len": 38
+     },
+     {
+      "kind": "nod",
+      "f": 38,
+      "len": 24
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "hipsHands",
+      "f": 10,
+      "len": 40
+     }
+    ],
+    "smith": [
+     {
+      "kind": "shrug",
+      "f": 18,
+      "len": 36
+     }
+    ],
+    "golem_med": [
+     {
+      "kind": "stomp",
+      "f": 14,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:mayor",
+     "ignore:smith",
+     "ignore:golem_med",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "11": {
+   "set": "village-sunset",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:mayor,smith",
+    "headroom": 0.28,
+    "fov": 50,
+    "fovTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "mayor": {
+     "at": [
+      22.0,
+      0.0,
+      1.4
+     ],
+     "facing": -45,
+     "look": "smith"
+    },
+    "smith": {
+     "walk": {
+      "via": [
+       [
+        26.0,
+        0.0,
+        1.0
+       ],
+       [
+        24.2,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0431
+     },
+     "facing": 75,
+     "look": "mayor",
+     "at": [
+      26.0,
+      0.0,
+      1.0
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        18.5,
+        0.0,
+        2.2
+       ],
+       [
+        20.5,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0425
+     },
+     "facing": -70,
+     "look": "mayor",
+     "at": [
+      18.5,
+      0.0,
+      2.2
+     ]
+    },
+    "baker": {
+     "at": [
+      19.4,
+      0.0,
+      0.4
+     ],
+     "facing": -55,
+     "look": "mayor"
+    },
+    "kid": {
+     "at": [
+      17.0,
+      0.0,
+      2.6
+     ],
+     "facing": -80,
+     "look": "mayor"
+    }
+   },
+   "acts": {
+    "mayor": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 79
+     },
+     {
+      "kind": "armsUp",
+      "f": 18,
+      "len": 34
+     }
+    ],
+    "smith": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 79
+     },
+     {
+      "kind": "fist",
+      "f": 30,
+      "len": 30
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 79
+     },
+     {
+      "kind": "nod",
+      "f": 38,
+      "len": 26
+     }
+    ],
+    "baker": [
+     {
+      "kind": "talk",
+      "f": 24,
+      "len": 38
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 79
+     },
+     {
+      "kind": "headShake",
+      "f": 42,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "smith",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "12": {
+   "set": "village-sunset",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:mayor,smith",
+    "headroom": 0.28,
+    "fov": 45,
+    "fovTo": 40,
+    "blend": 0.22
+   },
+   "figs": {
+    "mayor": {
+     "at": [
+      22.0,
+      0.0,
+      1.4
+     ],
+     "facing": -65,
+     "look": "smith"
+    },
+    "smith": {
+     "at": [
+      24.2,
+      0.0,
+      1.2
+     ],
+     "facing": -40,
+     "look": "mayor"
+    },
+    "girl": {
+     "at": [
+      20.5,
+      0.0,
+      1.8
+     ],
+     "facing": -75,
+     "look": "mayor"
+    },
+    "baker": {
+     "at": [
+      19.4,
+      0.0,
+      0.4
+     ],
+     "facing": -65,
+     "look": "mayor"
+    },
+    "kid": {
+     "at": [
+      17.0,
+      0.0,
+      2.6
+     ],
+     "facing": -80,
+     "look": "mayor"
+    }
+   },
+   "props": [
+    {
+     "id": "msw12",
+     "item": "iron_sword",
+     "heldBy": "mayor"
+    },
+    {
+     "id": "str12",
+     "item": "fx:torch",
+     "heldBy": "smith"
+    },
+    {
+     "id": "gsw12",
+     "item": "iron_sword",
+     "heldBy": "girl"
+    },
+    {
+     "id": "btr12",
+     "item": "fx:torch",
+     "heldBy": "baker"
+    }
+   ],
+   "acts": {
+    "mayor": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 80
+     },
+     {
+      "kind": "swordUp",
+      "f": 20,
+      "len": 46
+     }
+    ],
+    "smith": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 80
+     },
+     {
+      "kind": "armsUp",
+      "f": 22,
+      "len": 44
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 80
+     },
+     {
+      "kind": "swordUp",
+      "f": 26,
+      "len": 40
+     }
+    ],
+    "baker": [
+     {
+      "kind": "fist",
+      "f": 30,
+      "len": 32
+     }
+    ],
+    "kid": [
+     {
+      "kind": "lean",
+      "f": 18,
+      "len": 34
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        27,
+        1,
+        -3
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": true,
+      "light": 1.2
+     }
+    ],
+    "tags": [
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "smith",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "13": {
+   "set": "village-sunset",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      22.0,
+      0.0,
+      1.4
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "fov": 48,
+    "fovTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        22.0,
+        0.0,
+        1.4
+       ],
+       [
+        33.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1779
+     },
+     "facing": -90,
+     "at": [
+      22.0,
+      0.0,
+      1.4
+     ]
+    },
+    "smith": {
+     "walk": {
+      "via": [
+       [
+        24.2,
+        0.0,
+        1.2
+       ],
+       [
+        34.5,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1664
+     },
+     "facing": -90,
+     "at": [
+      24.2,
+      0.0,
+      1.2
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        20.5,
+        0.0,
+        1.8
+       ],
+       [
+        31.5,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1774
+     },
+     "facing": -90,
+     "at": [
+      20.5,
+      0.0,
+      1.8
+     ]
+    },
+    "baker": {
+     "walk": {
+      "via": [
+       [
+        19.4,
+        0.0,
+        0.4
+       ],
+       [
+        30.0,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1715
+     },
+     "facing": -90,
+     "at": [
+      19.4,
+      0.0,
+      0.4
+     ]
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        17.0,
+        0.0,
+        2.6
+       ],
+       [
+        23.0,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1201
+     },
+     "facing": -90,
+     "look": "mayor",
+     "at": [
+      17.0,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "msw13",
+     "item": "iron_sword",
+     "heldBy": "mayor"
+    },
+    {
+     "id": "str13",
+     "item": "fx:torch",
+     "heldBy": "smith"
+    },
+    {
+     "id": "gsw13",
+     "item": "iron_sword",
+     "heldBy": "girl"
+    },
+    {
+     "id": "btr13",
+     "item": "fx:torch",
+     "heldBy": "baker"
+    }
+   ],
+   "acts": {
+    "mayor": [
+     {
+      "kind": "point",
+      "f": 8,
+      "target": [
+       40.0,
+       1.2,
+       2.0
+      ],
+      "len": 30
+     }
+    ],
+    "smith": [
+     {
+      "kind": "swordUp",
+      "f": 16,
+      "len": 28
+     }
+    ],
+    "girl": [
+     {
+      "kind": "fist",
+      "f": 20,
+      "len": 26
+     }
+    ],
+    "baker": [
+     {
+      "kind": "talk",
+      "f": 12,
+      "len": 28
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 65
+     },
+     {
+      "kind": "crouch",
+      "f": 38,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "14": {
+   "set": "village-sunset",
+   "cam": {
+    "shot": "medium",
+    "subject": "kid",
+    "headroom": 0.19,
+    "fov": 42,
+    "fovTo": 37,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        23.0,
+        0.0,
+        2.8
+       ],
+       [
+        30.5,
+        0.0,
+        3.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.125
+     },
+     "facing": -90,
+     "look": "cam",
+     "at": [
+      23.0,
+      0.0,
+      2.8
+     ]
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        33.0,
+        0.0,
+        2.2
+       ],
+       [
+        38.0,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0833
+     },
+     "facing": -90,
+     "at": [
+      33.0,
+      0.0,
+      2.2
+     ]
+    },
+    "smith": {
+     "walk": {
+      "via": [
+       [
+        34.5,
+        0.0,
+        1.8
+       ],
+       [
+        39.5,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0833
+     },
+     "facing": -90,
+     "at": [
+      34.5,
+      0.0,
+      1.8
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        31.5,
+        0.0,
+        2.0
+       ],
+       [
+        37.0,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0917
+     },
+     "facing": -90,
+     "at": [
+      31.5,
+      0.0,
+      2.0
+     ]
+    },
+    "baker": {
+     "walk": {
+      "via": [
+       [
+        30.0,
+        0.0,
+        1.2
+       ],
+       [
+        36.0,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": -90,
+     "at": [
+      30.0,
+      0.0,
+      1.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "msw14",
+     "item": "iron_sword",
+     "heldBy": "mayor"
+    },
+    {
+     "id": "str14",
+     "item": "fx:torch",
+     "heldBy": "smith"
+    },
+    {
+     "id": "gsw14",
+     "item": "iron_sword",
+     "heldBy": "girl"
+    },
+    {
+     "id": "btr14",
+     "item": "fx:torch",
+     "heldBy": "baker"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 66
+     },
+     {
+      "kind": "crouch",
+      "f": 6,
+      "len": 56
+     },
+     {
+      "kind": "crouchRun",
+      "f": 12,
+      "len": 46
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "armsUp",
+      "f": 10,
+      "len": 30
+     }
+    ],
+    "smith": [
+     {
+      "kind": "talk",
+      "f": 14,
+      "len": 30
+     }
+    ],
+    "girl": [
+     {
+      "kind": "nod",
+      "f": 16,
+      "len": 26
+     }
+    ],
+    "baker": [
+     {
+      "kind": "fist",
+      "f": 18,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:mayor",
+     "ignore:smith",
+     "ignore:girl",
+     "ignore:baker",
+     "exit:kid@0-18",
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "15": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "golem_high",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": -14,
+    "fov": 46,
+    "fovTo": 41,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_high": {
+     "walk": {
+      "via": [
+       [
+        -8.0,
+        0.0,
+        2.8
+       ],
+       [
+        -1.0,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0946
+     },
+     "facing": -90,
+     "at": [
+      -8.0,
+      0.0,
+      2.8
+     ],
+     "look": "cam"
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -14.5,
+        0.0,
+        3.4
+       ],
+       [
+        -10.0,
+        0.0,
+        3.0
+       ]
+      ],
+      "start": 8,
+      "speed": 0.0685
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      -14.5,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt15",
+     "item": "fx:lantern",
+     "heldBy": "golem_high"
+    }
+   ],
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "stomp",
+      "f": 16,
+      "len": 38
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 77
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 60
+     }
+    ]
+   },
+   "raw": {
+    "shake": [
+     {
+      "f": 18,
+      "amp": 0.07,
+      "len": 12
+     },
+     {
+      "f": 44,
+      "amp": 0.07,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "exit:kid@0-end",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "16": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      -5.5,
+      0.0,
+      2.8
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": -20,
+    "azimuthTo": -10,
+    "fov": 46,
+    "fovTo": 41,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        -10.0,
+        0.0,
+        3.0
+       ],
+       [
+        2.5,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1839
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      -10.0,
+      0.0,
+      3.0
+     ]
+    },
+    "golem_high": {
+     "walk": {
+      "via": [
+       [
+        -1.0,
+        0.0,
+        2.6
+       ],
+       [
+        9.5,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1545
+     },
+     "facing": -90,
+     "at": [
+      -1.0,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt16",
+     "item": "fx:lantern",
+     "heldBy": "golem_high"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 71
+     },
+     {
+      "kind": "crouchRun",
+      "f": 4,
+      "len": 60
+     }
+    ],
+    "golem_high": [
+     {
+      "kind": "carry",
+      "f": 8,
+      "len": 44
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:kid@0-18",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "17": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "kid",
+    "headroom": 0.19,
+    "azimuth": -78,
+    "azimuthTo": -62,
+    "fov": 40,
+    "fovTo": 35,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        2.5,
+        0.0,
+        2.6
+       ],
+       [
+        7.6,
+        0.0,
+        0.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1712
+     },
+     "facing": -30,
+     "look": "cam",
+     "at": [
+      2.5,
+      0.0,
+      2.6
+     ]
+    },
+    "golem_high": {
+     "walk": {
+      "via": [
+       [
+        9.5,
+        0.0,
+        2.2
+       ],
+       [
+        15.5,
+        0.0,
+        2.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1001
+     },
+     "facing": -90,
+     "at": [
+      9.5,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt17",
+     "item": "fx:lantern",
+     "heldBy": "golem_high"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 29,
+      "expr": "shock",
+      "len": 35
+     },
+     {
+      "kind": "peek",
+      "f": 34,
+      "len": 26
+     }
+    ],
+    "golem_high": [
+     {
+      "kind": "carry",
+      "f": 10,
+      "len": 38
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "ignore:golem_high",
+     "exit:kid@0-18",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "18": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      15.5,
+      0.0,
+      2.0
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": -28,
+    "azimuthTo": -16,
+    "fov": 52,
+    "fovTo": 46,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "at": [
+      7.6,
+      0.0,
+      0.6
+     ],
+     "facing": -85,
+     "look": "golem_high"
+    },
+    "golem_high": {
+     "walk": {
+      "via": [
+       [
+        15.5,
+        0.0,
+        2.0
+       ],
+       [
+        19.8,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0775
+     },
+     "facing": -90,
+     "at": [
+      15.5,
+      0.0,
+      2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "glnt18",
+     "item": "fx:lantern",
+     "heldBy": "golem_high"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "doubleTake",
+      "f": 18,
+      "len": 26
+     }
+    ],
+    "golem_high": [
+     {
+      "kind": "reach",
+      "f": 40,
+      "target": [
+       22.0,
+       2.2,
+       1.0
+      ],
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "tags": [
+     "ignore:kid",
+     "exit:kid@0-18",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "19": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "golem_high",
+    "headroom": 0.19,
+    "azimuth": -130,
+    "azimuthTo": -110,
+    "fov": 48,
+    "fovTo": 42,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_high": {
+     "walk": {
+      "via": [
+       [
+        19.8,
+        0.0,
+        1.4
+       ],
+       [
+        20.2,
+        0.0,
+        1.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -90,
+     "at": [
+      19.8,
+      0.0,
+      1.4
+     ],
+     "look": "cam"
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        7.6,
+        0.0,
+        0.6
+       ],
+       [
+        13.5,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1274
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      7.6,
+      0.0,
+      0.6
+     ]
+    }
+   },
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "place",
+      "f": 16,
+      "target": [
+       22.0,
+       3.5,
+       0.5
+      ]
+     }
+    ],
+    "kid": [
+     {
+      "kind": "lookUp",
+      "f": 14,
+      "len": 38
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ],
+       [
+        23,
+        1,
+        -2
+       ],
+       [
+        23,
+        1,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.5
+     }
+    ],
+    "tags": [
+     "ignore:kid",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "20": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "golem_high",
+    "headroom": 0.19,
+    "azimuth": -65,
+    "azimuthTo": -45,
+    "fov": 46,
+    "fovTo": 40,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_high": {
+     "walk": {
+      "via": [
+       [
+        20.2,
+        0.0,
+        1.2
+       ],
+       [
+        20.6,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     },
+     "facing": -90,
+     "at": [
+      20.2,
+      0.0,
+      1.2
+     ],
+     "look": "cam"
+    },
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        13.5,
+        0.0,
+        2.2
+       ],
+       [
+        15.5,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0435
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      13.5,
+      0.0,
+      2.2
+     ]
+    }
+   },
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "clank",
+      "f": 22,
+      "len": 28
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 71
+     },
+     {
+      "kind": "point",
+      "f": 24,
+      "target": [
+       24.0,
+       0.5,
+       0.5
+      ],
+      "len": 32
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "tags": [
+     "exit:kid@0-end",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "21": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": -26,
+    "azimuthTo": -14,
+    "fov": 50,
+    "fovTo": 45,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": -90
+    },
+    "kid": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": -90,
+     "look": "golem_high"
+    },
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        28.5,
+        0.0,
+        1.6
+       ],
+       [
+        23.3,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1369
+     },
+     "facing": 90,
+     "look": "golem_high",
+     "at": [
+      28.5,
+      0.0,
+      1.6
+     ]
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        30.0,
+        0.0,
+        0.2
+       ],
+       [
+        23.4,
+        0.0,
+        0.2
+       ]
+      ],
+      "start": 4,
+      "speed": 0.165
+     },
+     "facing": 90,
+     "look": "golem_high",
+     "at": [
+      30.0,
+      0.0,
+      0.2
+     ]
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        31.5,
+        0.0,
+        2.6
+       ],
+       [
+        24.2,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 6,
+      "speed": 0.1588
+     },
+     "facing": 90,
+     "look": "golem_high",
+     "at": [
+      31.5,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "golemSmash",
+      "f": 38,
+      "target": [
+       23.3,
+       1.2,
+       1.4
+      ],
+      "len": 28
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 77
+     },
+     {
+      "kind": "headGrab",
+      "f": 24,
+      "len": 32
+     }
+    ],
+    "z1": [
+     {
+      "kind": "bump",
+      "f": 38,
+      "len": 22
+     }
+    ],
+    "z2": [
+     {
+      "kind": "hit",
+      "f": 44,
+      "len": 22
+     }
+    ],
+    "z3": [
+     {
+      "kind": "attack",
+      "f": 50,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "shake": [
+     {
+      "f": 38,
+      "amp": 0.1,
+      "len": 14
+     }
+    ],
+    "tags": [
+     "exit:golem_high@0-18",
+     "exit:kid@0-18",
+     "exit:z1@0-18",
+     "exit:z2@0-18",
+     "exit:z3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "22": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "golem_high",
+    "headroom": 0.19,
+    "azimuth": -24,
+    "azimuthTo": -12,
+    "fov": 44,
+    "fovTo": 39,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": -90,
+     "look": "cam"
+    },
+    "kid": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": -90,
+     "look": "golem_high"
+    },
+    "z1": {
+     "at": [
+      23.3,
+      0.0,
+      1.4
+     ],
+     "facing": 90,
+     "look": "golem_high"
+    },
+    "z2": {
+     "at": [
+      23.4,
+      0.0,
+      0.2
+     ],
+     "facing": 90,
+     "look": "golem_high"
+    },
+    "z3": {
+     "at": [
+      24.2,
+      0.0,
+      2.4
+     ],
+     "facing": 90,
+     "look": "golem_high"
+    }
+   },
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "windmill",
+      "f": 10,
+      "len": 38
+     }
+    ],
+    "kid": [
+     {
+      "kind": "lean",
+      "f": 14,
+      "len": 30
+     }
+    ],
+    "z1": [
+     {
+      "kind": "hurt",
+      "f": 22,
+      "len": 16
+     }
+    ],
+    "z2": [
+     {
+      "kind": "hurt",
+      "f": 28,
+      "len": 16
+     }
+    ],
+    "z3": [
+     {
+      "kind": "fallBack",
+      "f": 34,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "tags": [
+     "exit:kid@0-end",
+     "exit:z1@0-end",
+     "exit:z2@0-end",
+     "exit:z3@0-end",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "23": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "golem_high",
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": -14,
+    "fov": 42,
+    "fovTo": 36,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": -90
+    },
+    "kid": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": -90,
+     "look": "golem_high"
+    },
+    "z1": {
+     "walk": {
+      "via": [
+       [
+        23.3,
+        0.0,
+        1.4
+       ],
+       [
+        26.5,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 24,
+      "speed": 0.0667
+     },
+     "facing": 90,
+     "look": "golem_high",
+     "at": [
+      23.3,
+      0.0,
+      1.4
+     ]
+    },
+    "z2": {
+     "walk": {
+      "via": [
+       [
+        23.4,
+        0.0,
+        0.2
+       ],
+       [
+        28.0,
+        0.0,
+        0.2
+       ]
+      ],
+      "start": 30,
+      "speed": 0.1045
+     },
+     "facing": 90,
+     "at": [
+      23.4,
+      0.0,
+      0.2
+     ]
+    },
+    "z3": {
+     "walk": {
+      "via": [
+       [
+        24.2,
+        0.0,
+        2.4
+       ],
+       [
+        29.0,
+        0.0,
+        2.4
+       ]
+      ],
+      "start": 34,
+      "speed": 0.1143
+     },
+     "facing": 90,
+     "at": [
+      24.2,
+      0.0,
+      2.4
+     ]
+    }
+   },
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "hit",
+      "f": 14,
+      "len": 24
+     },
+     {
+      "kind": "golemSmash",
+      "f": 42,
+      "target": [
+       24.0,
+       1.2,
+       1.4
+      ],
+      "len": 26
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 81
+     }
+    ],
+    "z1": [
+     {
+      "kind": "attack",
+      "f": 12,
+      "len": 18
+     },
+     {
+      "kind": "poof",
+      "f": 68,
+      "drop": null
+     }
+    ],
+    "z2": [
+     {
+      "kind": "poof",
+      "f": 70,
+      "drop": null
+     }
+    ],
+    "z3": [
+     {
+      "kind": "poof",
+      "f": 72,
+      "drop": null
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.4
+     }
+    ],
+    "glints": [
+     {
+      "actor": "golem_high",
+      "f": 16,
+      "mode": "hurt",
+      "at": [
+       0.0,
+       1.9,
+       0.0
+      ]
+     }
+    ],
+    "haste": [
+     {
+      "actor": "golem_high",
+      "f0": 14,
+      "f1": 46,
+      "arm": "r",
+      "n": 18,
+      "color": "#ffaa44"
+     }
+    ],
+    "shake": [
+     {
+      "f": 14,
+      "amp": 0.12,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "exit:golem_high@0-18",
+     "exit:kid@0-18",
+     "exit:z1@0-18",
+     "exit:z2@0-18",
+     "exit:z3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "24": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      3.5,
+      0.0,
+      1.9
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": -16,
+    "azimuthTo": -6,
+    "fov": 50,
+    "fovTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        4.0,
+        0.0,
+        1.4
+       ],
+       [
+        11.5,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1389
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      4.0,
+      0.0,
+      1.4
+     ]
+    },
+    "smith": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        2.4
+       ],
+       [
+        10.5,
+        0.0,
+        2.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.134
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      3.0,
+      0.0,
+      2.4
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        2.0,
+        0.0,
+        0.6
+       ],
+       [
+        9.5,
+        0.0,
+        0.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1294
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      2.0,
+      0.0,
+      0.6
+     ]
+    },
+    "baker": {
+     "walk": {
+      "via": [
+       [
+        1.5,
+        0.0,
+        1.8
+       ],
+       [
+        8.8,
+        0.0,
+        1.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1217
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      1.5,
+      0.0,
+      1.8
+     ]
+    },
+    "kid": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": 85,
+     "look": "mayor"
+    },
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    }
+   },
+   "props": [
+    {
+     "id": "msw24",
+     "item": "iron_sword",
+     "heldBy": "mayor"
+    },
+    {
+     "id": "str24",
+     "item": "fx:torch",
+     "heldBy": "smith"
+    },
+    {
+     "id": "gsw24",
+     "item": "iron_sword",
+     "heldBy": "girl"
+    },
+    {
+     "id": "btr24",
+     "item": "fx:torch",
+     "heldBy": "baker"
+    }
+   ],
+   "acts": {
+    "mayor": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 75
+     },
+     {
+      "kind": "swordUp",
+      "f": 18,
+      "len": 40
+     }
+    ],
+    "smith": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 75
+     },
+     {
+      "kind": "armsUp",
+      "f": 20,
+      "len": 38
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry",
+      "len": 75
+     },
+     {
+      "kind": "swordUp",
+      "f": 24,
+      "len": 36
+     }
+    ],
+    "baker": [
+     {
+      "kind": "point",
+      "f": 22,
+      "target": [
+       20.6,
+       1.8,
+       1.4
+      ],
+      "len": 32
+     }
+    ],
+    "kid": [
+     {
+      "kind": "wave",
+      "f": 16,
+      "side": "r",
+      "len": 32
+     }
+    ],
+    "golem_high": [
+     {
+      "kind": "sigh",
+      "f": 30,
+      "len": 32
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "tags": [
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18",
+     "exit:kid@0-18",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "smith",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "25": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      16.05,
+      0.0,
+      1.4
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": 10,
+    "fov": 48,
+    "fovTo": 43,
+    "blend": 0.22
+   },
+   "figs": {
+    "mayor": {
+     "at": [
+      11.5,
+      0.0,
+      1.4
+     ],
+     "facing": -90,
+     "look": "golem_high"
+    },
+    "smith": {
+     "at": [
+      10.5,
+      0.0,
+      2.6
+     ],
+     "facing": -90,
+     "look": "golem_high"
+    },
+    "girl": {
+     "at": [
+      9.5,
+      0.0,
+      0.8
+     ],
+     "facing": -90,
+     "look": "golem_high"
+    },
+    "baker": {
+     "at": [
+      8.8,
+      0.0,
+      1.8
+     ],
+     "facing": -90,
+     "look": "golem_high"
+    },
+    "kid": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": -85,
+     "look": "golem_high"
+    },
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    }
+   },
+   "props": [
+    {
+     "id": "msw25",
+     "item": "iron_sword",
+     "heldBy": "mayor"
+    },
+    {
+     "id": "gsw25",
+     "item": "iron_sword",
+     "heldBy": "girl"
+    },
+    {
+     "id": "str25",
+     "item": "fx:torch",
+     "heldBy": "smith"
+    },
+    {
+     "id": "btr25",
+     "item": "fx:torch",
+     "heldBy": "baker"
+    }
+   ],
+   "acts": {
+    "mayor": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 75
+     },
+     {
+      "kind": "doubleTake",
+      "f": 14,
+      "len": 26
+     }
+    ],
+    "smith": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": 75
+     },
+     {
+      "kind": "headDrop",
+      "f": 28,
+      "len": 30
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 75
+     },
+     {
+      "kind": "headGrab",
+      "f": 26,
+      "len": 30
+     }
+    ],
+    "baker": [
+     {
+      "kind": "sigh",
+      "f": 24,
+      "len": 32
+     }
+    ],
+    "kid": [
+     {
+      "kind": "nod",
+      "f": 20,
+      "len": 24
+     }
+    ],
+    "golem_high": [
+     {
+      "kind": "headDrop",
+      "f": 30,
+      "len": 32
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "mayor": [
+      {
+       "f": 0,
+       "item": "msw25"
+      },
+      {
+       "f": 36,
+       "item": null
+      }
+     ],
+     "girl": [
+      {
+       "f": 0,
+       "item": "gsw25"
+      },
+      {
+       "f": 40,
+       "item": null
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "iron_sword",
+      "from": [
+       11.8,
+       1.0,
+       1.4
+      ],
+      "land": [
+       12.1,
+       0.0,
+       1.8
+      ],
+      "f": 36,
+      "arc": 0.25
+     },
+     {
+      "item": "iron_sword",
+      "from": [
+       9.8,
+       1.0,
+       0.8
+      ],
+      "land": [
+       10.1,
+       0.0,
+       1.2
+      ],
+      "f": 40,
+      "arc": 0.25
+     }
+    ],
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "tags": [
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18",
+     "exit:kid@0-18",
+     "exit:golem_high@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mayor",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "26": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "golem_high",
+    "headroom": 0.19,
+    "azimuth": 26,
+    "azimuthTo": 14,
+    "fov": 38,
+    "fovTo": 34,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    },
+    "mayor": {
+     "at": [
+      11.5,
+      0.0,
+      1.4
+     ],
+     "facing": -90
+    },
+    "smith": {
+     "at": [
+      10.5,
+      0.0,
+      2.6
+     ],
+     "facing": -90
+    },
+    "girl": {
+     "at": [
+      9.5,
+      0.0,
+      0.8
+     ],
+     "facing": -90
+    },
+    "baker": {
+     "at": [
+      8.8,
+      0.0,
+      1.8
+     ],
+     "facing": -90
+    },
+    "kid": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": -85,
+     "look": "golem_high"
+    }
+   },
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "sigh",
+      "f": 12,
+      "len": 36
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "headDrop",
+      "f": 14,
+      "len": 30
+     }
+    ],
+    "smith": [
+     {
+      "kind": "sigh",
+      "f": 16,
+      "len": 30
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 60
+     }
+    ],
+    "baker": [
+     {
+      "kind": "headDrop",
+      "f": 18,
+      "len": 30
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 60
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "golem_high",
+      "f": 20,
+      "mode": "hurt",
+      "at": [
+       0.0,
+       1.4,
+       0.0
+      ]
+     }
+    ],
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "tags": [
+     "exit:golem_high@0-18",
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "27": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "golem_high",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": 14,
+    "fov": 42,
+    "fovTo": 34,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "golem_high",
+      "start": 0,
+      "end": 78,
+      "azimuth": 24,
+      "azimuthTo": 16,
+      "fov": 42,
+      "fovTo": 37
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "golem_high",
+      "move": "cut",
+      "start": 78,
+      "end": "end",
+      "azimuth": 22,
+      "azimuthTo": 12,
+      "fov": 36,
+      "fovTo": 32
+     }
+    ]
+   },
+   "figs": {
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    },
+    "kid": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": -85,
+     "look": "golem_high"
+    },
+    "mayor": {
+     "at": [
+      11.5,
+      0.0,
+      1.4
+     ],
+     "facing": -90
+    },
+    "smith": {
+     "at": [
+      10.5,
+      0.0,
+      2.6
+     ],
+     "facing": -90
+    },
+    "girl": {
+     "at": [
+      9.5,
+      0.0,
+      0.8
+     ],
+     "facing": -90
+    },
+    "baker": {
+     "at": [
+      8.8,
+      0.0,
+      1.8
+     ],
+     "facing": -90
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy27",
+     "item": "poppy",
+     "heldBy": "golem_high"
+    }
+   ],
+   "acts": {
+    "golem_high": [
+     {
+      "kind": "kneel",
+      "f": 8,
+      "len": 112
+     },
+     {
+      "kind": "headDrop",
+      "f": 38,
+      "len": 80
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 126
+     },
+     {
+      "kind": "lean",
+      "f": 62,
+      "len": 40
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "sigh",
+      "f": 30,
+      "len": 40
+     }
+    ],
+    "smith": [
+     {
+      "kind": "headDrop",
+      "f": 40,
+      "len": 40
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": 126
+     }
+    ],
+    "baker": [
+     {
+      "kind": "sigh",
+      "f": 50,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "eyelids": [
+     [
+      82,
+      0.0
+     ],
+     [
+      108,
+      0.65
+     ],
+     [
+      125,
+      0.15
+     ]
+    ],
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.2
+     }
+    ],
+    "tags": [
+     "exit:golem_high@0-18",
+     "exit:kid@0-18",
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "28": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      18.05,
+      0.0,
+      1.8
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "azimuth": -16,
+    "azimuthTo": 10,
+    "fov": 46,
+    "fovTo": 40,
+    "blend": 0.22
+   },
+   "figs": {
+    "kid": {
+     "walk": {
+      "via": [
+       [
+        15.5,
+        0.0,
+        2.2
+       ],
+       [
+        19.4,
+        0.0,
+        1.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1315
+     },
+     "facing": -85,
+     "look": "golem_high",
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ]
+    },
+    "golem_high": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        11.5,
+        0.0,
+        1.4
+       ],
+       [
+        14.5,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 20,
+      "speed": 0.0714
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      11.5,
+      0.0,
+      1.4
+     ]
+    },
+    "smith": {
+     "walk": {
+      "via": [
+       [
+        10.5,
+        0.0,
+        2.6
+       ],
+       [
+        13.5,
+        0.0,
+        2.5
+       ]
+      ],
+      "start": 20,
+      "speed": 0.0715
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      10.5,
+      0.0,
+      2.6
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        9.5,
+        0.0,
+        0.8
+       ],
+       [
+        12.5,
+        0.0,
+        0.8
+       ]
+      ],
+      "start": 20,
+      "speed": 0.0714
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      9.5,
+      0.0,
+      0.8
+     ]
+    },
+    "baker": {
+     "walk": {
+      "via": [
+       [
+        8.8,
+        0.0,
+        1.8
+       ],
+       [
+        12.0,
+        0.0,
+        1.9
+       ]
+      ],
+      "start": 20,
+      "speed": 0.0762
+     },
+     "facing": -90,
+     "look": "golem_high",
+     "at": [
+      8.8,
+      0.0,
+      1.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy28",
+     "item": "poppy",
+     "heldBy": "golem_high"
+    },
+    {
+     "id": "iron_ingot",
+     "item": "iron_ingot",
+     "heldBy": "kid"
+    },
+    {
+     "id": "iron_ingot",
+     "item": "iron_ingot",
+     "heldBy": "golem_high"
+    }
+   ],
+   "acts": {
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 38
+     },
+     {
+      "kind": "expr",
+      "f": 39,
+      "expr": "happy_tears",
+      "len": 28
+     },
+     {
+      "kind": "press",
+      "f": 34,
+      "target": [
+       20.6,
+       1.35,
+       1.4
+      ],
+      "len": 26
+     },
+     {
+      "f": 31,
+      "kind": "present",
+      "target": [
+       20.6,
+       1.05,
+       1.4
+      ],
+      "len": 12
+     }
+    ],
+    "golem_high": [
+     {
+      "kind": "kneel",
+      "f": 0,
+      "len": 67
+     },
+     {
+      "f": 35,
+      "kind": "reach",
+      "target": [
+       15.5,
+       1.05,
+       2.2
+      ],
+      "len": 10
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "nod",
+      "f": 46,
+      "len": 18
+     }
+    ],
+    "smith": [
+     {
+      "kind": "thumbsUp",
+      "f": 48,
+      "len": 18
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy_tears",
+      "len": 67
+     }
+    ],
+    "baker": [
+     {
+      "kind": "wave",
+      "f": 50,
+      "side": "r",
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ],
+    "held": {
+     "kid": [
+      {
+       "f": 0,
+       "item": "iron_ingot"
+      },
+      {
+       "f": 36,
+       "item": null
+      }
+     ],
+     "golem_high": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 41,
+       "item": "iron_ingot"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "iron_ingot",
+      "from": [
+       15.5,
+       1.05,
+       2.2
+      ],
+      "land": [
+       15.5,
+       1.05,
+       2.2
+      ],
+      "f": 36,
+      "toss": 1,
+      "pickup": {
+       "f": 37,
+       "by": "golem_high",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "tags": [
+     "exit:kid@0-18",
+     "exit:golem_high@0-18",
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem_high",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "29": {
+   "set": "canyon-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "golem",
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": 12,
+    "fov": 42,
+    "fovTo": 37
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    },
+    "kid": {
+     "at": [
+      19.4,
+      0.0,
+      1.6
+     ],
+     "facing": -85,
+     "look": "golem"
+    },
+    "mayor": {
+     "at": [
+      14.5,
+      0.0,
+      1.4
+     ],
+     "facing": -90,
+     "look": "golem"
+    },
+    "smith": {
+     "at": [
+      13.5,
+      0.0,
+      2.5
+     ],
+     "facing": -90,
+     "look": "golem"
+    },
+    "girl": {
+     "at": [
+      12.5,
+      0.0,
+      0.8
+     ],
+     "facing": -90,
+     "look": "golem"
+    },
+    "baker": {
+     "at": [
+      12.0,
+      0.0,
+      1.9
+     ],
+     "facing": -90,
+     "look": "golem"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "gpoppy29",
+     "item": "poppy",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "golem": [
+     {
+      "kind": "armsUp",
+      "f": 24,
+      "len": 46
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy_tears",
+      "len": 99
+     },
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 46
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "thumbsUp",
+      "f": 36,
+      "len": 38
+     }
+    ],
+    "smith": [
+     {
+      "kind": "bounce",
+      "f": 40,
+      "n": 2,
+      "every": 14,
+      "hop": 0.2
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited",
+      "len": 99
+     },
+     {
+      "kind": "wave",
+      "f": 44,
+      "side": "r",
+      "len": 32
+     }
+    ],
+    "baker": [
+     {
+      "kind": "nod",
+      "f": 38,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "haste": [
+     {
+      "actor": "golem",
+      "f0": 6,
+      "f1": 88,
+      "arm": "r",
+      "n": 28,
+      "color": "#ffd966"
+     },
+     {
+      "actor": "golem",
+      "f0": 6,
+      "f1": 88,
+      "arm": "l",
+      "n": 28,
+      "color": "#ffd966"
+     }
+    ],
+    "glints": [
+     {
+      "actor": "golem",
+      "f": 28,
+      "mode": "joy",
+      "at": [
+       0.0,
+       1.6,
+       0.0
+      ]
+     },
+     {
+      "actor": "kid",
+      "f": 54,
+      "mode": "joy"
+     }
+    ],
+    "fires": [
+     {
+      "cells": [
+       [
+        22,
+        4,
+        -4
+       ],
+       [
+        22,
+        4,
+        -2
+       ],
+       [
+        22,
+        4,
+        0
+       ],
+       [
+        22,
+        4,
+        2
+       ]
+      ],
+      "f0": 0,
+      "f1": 0,
+      "smoke": false,
+      "light": 1.3
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "golem"
+     }
+    ]
+   }
+  },
+  "30": {
+   "set": "canyon-sunrise",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      20.0,
+      0.0,
+      1.5
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "fov": 50,
+    "fovTo": 44,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    },
+    "kid": {
+     "at": [
+      19.4,
+      0.0,
+      1.6
+     ],
+     "facing": -85,
+     "look": "golem"
+    },
+    "mayor": {
+     "walk": {
+      "via": [
+       [
+        14.5,
+        0.0,
+        1.4
+       ],
+       [
+        17.4,
+        0.0,
+        0.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0537
+     },
+     "facing": -75,
+     "look": "golem",
+     "at": [
+      14.5,
+      0.0,
+      1.4
+     ]
+    },
+    "smith": {
+     "walk": {
+      "via": [
+       [
+        13.5,
+        0.0,
+        2.5
+       ],
+       [
+        17.0,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0606
+     },
+     "facing": -105,
+     "look": "golem",
+     "at": [
+      13.5,
+      0.0,
+      2.5
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        12.5,
+        0.0,
+        0.8
+       ],
+       [
+        15.8,
+        0.0,
+        0.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0536
+     },
+     "facing": -80,
+     "look": "golem",
+     "at": [
+      12.5,
+      0.0,
+      0.8
+     ]
+    },
+    "baker": {
+     "walk": {
+      "via": [
+       [
+        12.0,
+        0.0,
+        1.9
+       ],
+       [
+        15.5,
+        0.0,
+        2.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0549
+     },
+     "facing": -95,
+     "look": "golem",
+     "at": [
+      12.0,
+      0.0,
+      1.9
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "gpoppy30",
+     "item": "poppy",
+     "heldBy": "golem"
+    }
+   ],
+   "acts": {
+    "golem": [
+     {
+      "kind": "nod",
+      "f": 26,
+      "len": 30
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 90
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 38,
+      "len": 32
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 90
+     },
+     {
+      "kind": "wave",
+      "f": 46,
+      "side": "r",
+      "len": 28
+     }
+    ],
+    "smith": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 90
+     },
+     {
+      "kind": "nod",
+      "f": 44,
+      "len": 28
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": 90
+     },
+     {
+      "kind": "bounce",
+      "f": 48,
+      "n": 2,
+      "every": 14,
+      "hop": 0.2
+     }
+    ],
+    "baker": [
+     {
+      "kind": "wave",
+      "f": 52,
+      "side": "l",
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:golem@0-18",
+     "exit:kid@0-18",
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "31": {
+   "set": "canyon-sunrise",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      20.0,
+      0.0,
+      1.5
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.2
+    },
+    "headroom": 0.28,
+    "fov": 44,
+    "fovTo": 38,
+    "blend": 0.22
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      20.6,
+      0.0,
+      1.4
+     ],
+     "facing": 90
+    },
+    "kid": {
+     "at": [
+      19.4,
+      0.0,
+      1.6
+     ],
+     "facing": -85,
+     "look": "golem"
+    },
+    "mayor": {
+     "at": [
+      17.4,
+      0.0,
+      0.6
+     ],
+     "facing": -75,
+     "look": "kid"
+    },
+    "smith": {
+     "at": [
+      17.0,
+      0.0,
+      2.8
+     ],
+     "facing": -105,
+     "look": "kid"
+    },
+    "girl": {
+     "at": [
+      15.8,
+      0.0,
+      0.4
+     ],
+     "facing": -80,
+     "look": "kid"
+    },
+    "baker": {
+     "at": [
+      15.5,
+      0.0,
+      2.2
+     ],
+     "facing": -95,
+     "look": "kid"
+    }
+   },
+   "props": [
+    {
+     "id": "poppy",
+     "item": "poppy",
+     "heldBy": "golem"
+    },
+    {
+     "id": "poppy",
+     "item": "poppy",
+     "heldBy": "kid"
+    }
+   ],
+   "acts": {
+    "golem": [
+     {
+      "kind": "kneel",
+      "f": 8,
+      "len": 56
+     },
+     {
+      "f": 27,
+      "kind": "present",
+      "target": [
+       19.4,
+       1.05,
+       1.6
+      ],
+      "len": 12
+     }
+    ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy_tears",
+      "len": 80
+     },
+     {
+      "kind": "present",
+      "f": 42,
+      "len": 30
+     },
+     {
+      "f": 31,
+      "kind": "reach",
+      "target": [
+       20.6,
+       1.05,
+       1.4
+      ],
+      "len": 10
+     }
+    ],
+    "mayor": [
+     {
+      "kind": "thumbsUp",
+      "f": 44,
+      "len": 28
+     }
+    ],
+    "smith": [
+     {
+      "kind": "nod",
+      "f": 46,
+      "len": 26
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy_tears",
+      "len": 80
+     }
+    ],
+    "baker": [
+     {
+      "kind": "wave",
+      "f": 48,
+      "side": "r",
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "kid",
+      "f": 36,
+      "mode": "joy"
+     }
+    ],
+    "fadeBlack": [
+     [
+      64,
+      0.0
+     ],
+     [
+      79,
+      1.0
+     ]
+    ],
+    "held": {
+     "golem": [
+      {
+       "f": 0,
+       "item": "poppy"
+      },
+      {
+       "f": 32,
+       "item": null
+      }
+     ],
+     "kid": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 37,
+       "item": "poppy"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "poppy",
+      "from": [
+       20.6,
+       1.05,
+       1.4
+      ],
+      "land": [
+       20.6,
+       1.05,
+       1.4
+      ],
+      "f": 32,
+      "toss": 1,
+      "pickup": {
+       "f": 33,
+       "by": "kid",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "tags": [
+     "exit:golem@0-18",
+     "exit:kid@0-18",
+     "exit:mayor@0-18",
+     "exit:smith@0-18",
+     "exit:girl@0-18",
+     "exit:baker@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}

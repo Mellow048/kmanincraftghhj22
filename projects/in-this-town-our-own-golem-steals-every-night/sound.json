@@ -1,0 +1,63 @@
+{
+  "film": "in-this-town-our-own-golem-steals-every-night",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
+      { "from": "05", "mood": "curious", "gain": -1.0 },
+      { "from": "11", "mood": "tense", "gain": 0.5 },
+      { "from": "14", "mood": "sneak", "gain": -1.5 },
+      { "from": "18", "mood": "wonder", "gain": 0.0 },
+      { "from": "21", "mood": "tense", "gain": 1.0 },
+      { "from": "25", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 1.5 }
+    ]
+  },
+  "beds": [
+    { "from": "01", "to": "10", "bed": "village", "gain": -26 },
+    { "from": "11", "to": "14", "bed": "wind", "gain": -25 },
+    { "from": "15", "to": "29", "bed": "night", "gain": -24 },
+    { "from": "30", "to": "31", "bed": "village", "gain": -27 }
+  ],
+  "sfx": [
+    { "cue": "01", "sfx": "sting" },
+    { "cue": "01", "sfx": "stomp", "word": "golem", "repeat": 2, "every": 0.40 },
+    { "cue": "02", "sfx": "creak", "word": "open" },
+    { "cue": "02", "sfx": "bonk", "word": "nothing" },
+    { "cue": "03", "sfx": "blip", "word": "stares" },
+    { "cue": "04", "sfx": "swish", "word": "vanished" },
+    { "cue": "05", "sfx": "stomp", "word": "stomping", "repeat": 2, "every": 0.36 },
+    { "cue": "06", "sfx": "whoosh_low", "word": "carrying" },
+    { "cue": "07", "sfx": "crack", "word": "crack" },
+    { "cue": "08", "sfx": "clank", "word": "sword" },
+    { "cue": "09", "sfx": "plink", "word": "ingot" },
+    { "cue": "10", "sfx": "heartbeat", "word": "follow" },
+    { "cue": "11", "sfx": "whoosh", "word": "sunset" },
+    { "cue": "12", "sfx": "fire_whoosh", "word": "torches" },
+    { "cue": "12", "sfx": "clank", "word": "swords" },
+    { "cue": "13", "sfx": "step_stone", "word": "marched", "repeat": 3, "every": 0.28 },
+    { "cue": "14", "sfx": "step_grass", "word": "crouched", "repeat": 2, "every": 0.28 },
+    { "cue": "15", "sfx": "stomp", "word": "footsteps", "repeat": 2, "every": 0.42 },
+    { "cue": "16", "sfx": "sparkle", "word": "lantern" },
+    { "cue": "17", "sfx": "step_grass", "word": "froze" },
+    { "cue": "18", "sfx": "blip", "word": "secret" },
+    { "cue": "19", "sfx": "chime", "word": "bright" },
+    { "cue": "20", "sfx": "clank", "word": "bridge" },
+    { "cue": "21", "sfx": "hit", "word": "slammed" },
+    { "cue": "22", "sfx": "whoosh_low", "word": "stood" },
+    { "cue": "23", "sfx": "hit", "word": "struck" },
+    { "cue": "23", "sfx": "sparkle", "word": "sparks" },
+    { "cue": "24", "sfx": "whoosh", "word": "burst" },
+    { "cue": "25", "sfx": "drop", "word": "drop" },
+    { "cue": "26", "sfx": "plink", "word": "cracks" },
+    { "cue": "27", "sfx": "thud", "word": "knee" },
+    { "cue": "27", "sfx": "heartbeat", "word": "flower", "at": 0.6 },
+    { "cue": "28", "sfx": "step_grass", "word": "ran", "repeat": 2, "every": 0.22 },
+    { "cue": "28", "sfx": "clank", "word": "chest" },
+    { "cue": "29", "sfx": "chime", "word": "golden" },
+    { "cue": "29", "sfx": "sparkle", "word": "disappeared" },
+    { "cue": "30", "sfx": "cheer", "word": "town" },
+    { "cue": "31", "sfx": "chime", "word": "flower" },
+    { "cue": "31", "sfx": "sparkle", "word": "hand" }
+  ]
+}

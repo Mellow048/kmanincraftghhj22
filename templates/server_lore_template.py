@@ -63,7 +63,7 @@ def build_autokey(proj_dir: Path) -> None:
     spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
     sb = ShotBuilder("server-lore")
 
-    # 01 HOOK: 3/4 Lead shot + SMP chatHud toast + secret silent building
+    # 01 HOOK: 3/4 Lead shot + SMP chatHud toast + silent mud block placement (persistent cast!)
     sb.add_shot(
         "01",
         subject="hero",
@@ -71,33 +71,38 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "hero": {"at": [-0.5, 0.0, 5.2], "facing": 15, "look": "cam"},
             "owner": {"at": [1.6, 0.0, 5.6], "facing": 25, "look": "hero"},
+            "griefer": {"at": [3.6, 0.0, 5.2], "facing": 35, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "crouch", "f": 14, "len": 24, "n": 2}, {"kind": "place", "f": 42, "target": [-0.5, 0.2, 6.0]}],
             "owner": [{"kind": "badge", "f": 10, "len": 40, "badge": "?"}],
+            "griefer": [{"kind": "expr", "f": 18, "expr": "excited"}, {"kind": "point", "f": 22, "target": [-0.5, 1.0, 5.2], "len": 24}],
         },
+        props=[{"id": "mud", "item": "mud", "heldBy": "hero"}],
         raw={
-            "chatHud": {"lines": [{"f": 4, "text": "Noa joined the game"}, {"f": 26, "sender": "Owner", "senderColor": "#ffd84d", "text": "what are you building?"}]},
-            "items": [{"item": "cobblestone", "from": [-0.5, 1.0, 5.3], "land": [-0.5, 0.1, 6.0], "f": 38, "dur": 10}],
+            "chatHud": {"lines": [{"f": 4, "text": "Noa joined the game"}, {"f": 26, "sender": "Owner", "senderColor": "#ffd84d", "text": "why mud blocks?"}]},
+            "items": [{"item": "mud", "from": [-0.5, 1.0, 5.3], "land": [-0.5, 0.1, 6.0], "f": 38, "toss": 10}],
         },
     )
 
-    # 02 BULLY / MISUNDERSTANDING: Low Angle on Griefer mocking Hero
+    # 02 BULLY / MISUNDERSTANDING: Low Angle on Griefer laughing while Hero walks mud blocks across plaza
     sb.add_shot(
         "02",
-        subject="griefer",
+        subject="two:hero,griefer",
         shot="low_angle",
         figs={
-            "hero": {"at": [4.8, 0.0, 5.2], "facing": -25, "look": "griefer"},
-            "griefer": {"at": [6.8, 0.0, 5.2], "facing": 35, "look": "hero"},
+            "hero": {"walk": {"via": ["prev", [2.0, 0.0, 5.2]], "start": 0, "speed": 0.08}, "facing": -45, "look": "cam"},
+            "owner": {"at": "prev", "facing": -10, "look": "hero"},
+            "griefer": {"at": "prev", "facing": 35, "look": "hero"},
         },
         acts={
-            "griefer": [{"kind": "expr", "f": 8, "expr": "excited"}, {"kind": "point", "f": 40, "target": [4.8, 1.0, 5.2], "len": 24}],
+            "griefer": [{"kind": "expr", "f": 8, "expr": "happy"}, {"kind": "point", "f": 20, "target": [2.0, 1.0, 5.2], "len": 28}],
             "hero": [{"kind": "expr", "f": 12, "expr": "sad"}],
         },
+        props=[{"id": "mud", "item": "mud", "heldBy": "hero"}],
     )
 
-    # 03 SAD REVEAL: Reaction Close-Up on Owner realizing why (up_sad.m4a)
+    # 03 SAD REVEAL: Cut to Spawn Square — Reaction Close-Up on Owner spotting the crack alert
     sb.add_shot(
         "03",
         cut=True,
@@ -105,7 +110,8 @@ def build_autokey(proj_dir: Path) -> None:
         shot="reaction_closeup",
         figs={
             "owner": {"at": [12.0, 0.0, 5.2], "facing": -15, "look": "cam"},
-            "friend": {"at": [13.8, 0.0, 5.2], "facing": 20, "look": "owner"},
+            "hero": {"at": [14.4, 0.0, 5.4], "facing": 35, "look": "owner"},
+            "friend": {"at": [15.4, 0.0, 5.2], "facing": 20, "look": "owner"},
         },
         acts={
             "owner": [{"kind": "expr", "f": 14, "expr": "shock"}],
@@ -118,46 +124,48 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 04 WAVE BUILD REVEAL: Heroic crane / wide angle showing fortress assemble
+    # 04 WAVE BUILD REVEAL: Macro wide showing mud shield assembling over spawn crack
     sb.add_shot(
         "04",
         set_name="fort",
         subject="two:owner,hero",
         shot="macro_spectacle",
         figs={
-            "owner": {"at": [12.5, 0.0, 5.4], "facing": -145, "look": "hero"},
-            "hero": {"at": [14.4, 0.0, 5.4], "facing": 35, "look": "owner"},
+            "owner": {"at": "prev", "facing": -145, "look": "hero"},
+            "hero": {"at": "prev", "facing": 35, "look": "owner"},
+            "friend": {"at": "prev", "facing": 25, "look": "hero"},
         },
         acts={"owner": [{"kind": "point", "f": 10, "target": [13.0, 2.0, -1.0], "len": 36}]},
         raw={"waves": [{"from": "main", "to": "fort", "cells": spots["fort_cells"], "f": 8, "dt": 1.5}]},
     )
 
-    # 05 COMEBACK: Over-the-shoulder Owner onto Hero's relieved reaction
+    # 05 COMEBACK: Over-the-shoulder Owner walking up to Hero + ThumbsUp!
     sb.add_shot(
         "05",
         set_name="fort",
-        subject="owner",
+        subject="two:owner,hero",
         shot="over_shoulder",
         figs={
-            "owner": {"at": [13.8, 0.0, 5.6], "facing": 115, "look": "hero"},
-            "hero": {"at": [11.8, 0.0, 4.4], "facing": -55, "look": "owner"},
+            "owner": {"walk": {"via": ["prev", [13.1, 0.0, 5.4]], "start": 0, "speed": 0.07}, "facing": -85, "look": "hero"},
+            "hero": {"at": "prev", "facing": 65, "look": "owner"},
+            "friend": {"at": "prev", "facing": 30, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "expr", "f": 10, "expr": "happy"}],
-            "owner": [{"kind": "thumbsUp", "f": 24, "len": 36}],
+            "owner": [{"kind": "thumbsUp", "f": 22, "len": 36}],
         },
     )
 
-    # 06 SIGNATURE ENDING: Lead-front row crouching hello in unison
+    # 06 SIGNATURE ENDING: Persistent trio crouching hello together in unison
     sb.add_shot(
         "06",
         set_name="fort",
-        subject="two:hero,friend",
+        subject="two:hero,owner",
         shot="wide",
         figs={
-            "hero": {"at": [11.8, 0.0, 5.2], "facing": 0, "look": "cam"},
-            "owner": {"at": [12.9, 0.0, 5.2], "facing": 0, "look": "cam"},
-            "friend": {"at": [14.0, 0.0, 5.2], "facing": 0, "look": "cam"},
+            "hero": {"at": "prev", "facing": 0, "look": "cam"},
+            "owner": {"at": "prev", "facing": 0, "look": "cam"},
+            "friend": {"at": "prev", "facing": 0, "look": "cam"},
         },
         acts={
             "hero": [{"kind": "crouch", "f": 12, "len": 36, "n": 3}],

@@ -166,12 +166,11 @@ const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultT
 export const mobActs = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, acts: Act[] | undefined, frame: number) =>
   model.rig === "humanoid" ? actOffsets(acts, frame, at, yawRad, parts.get("right_arm")?.position.y ?? 2, isZombie(model)) : null;
 
-/** motion "vanilla" idle head: like a mob's random look-around, it turns to a new spot every ~2.5 s (about a third of
- *  them straight ahead), gets there in ~0.4 s and holds still (yaw, pitch in rad) */
+/** motion "vanilla" idle head: subtle micro-glances mostly straight ahead (±8 deg max), preventing side-look spam in 9:16 */
 const glance = (age: number, seed: number): [number, number] => {
-  const H = 50, t = age + seed * 37, i = Math.floor(t / H), u = Math.min(1, (t - i * H) / 8), k = u * u * (3 - 2 * u);
+  const H = 60, t = age + seed * 37, i = Math.floor(t / H), u = Math.min(1, (t - i * H) / 10), k = u * u * (3 - 2 * u);
   const r = (n: number, j: number) => { const x = Math.sin(n * 12.9898 + seed * 78.233 + j * 4.1) * 43758.5453; return x - Math.floor(x); };
-  const at = (n: number): [number, number] => (r(n, 0) < 0.35 ? [0, 0] : [(r(n, 1) * 2 - 1) * 0.6, (r(n, 2) * 2 - 1) * 0.12 - 0.02]);
+  const at = (n: number): [number, number] => (r(n, 0) < 0.65 ? [0, 0] : [(r(n, 1) * 2 - 1) * 0.14, (r(n, 2) * 2 - 1) * 0.08 - 0.01]);
   const a = at(i - 1), b = at(i);
   return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 };

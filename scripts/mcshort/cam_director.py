@@ -365,19 +365,31 @@ def _los_blocked(a, b, cells: set) -> bool:
     return False
 
 
-def _unstick_pos(pos, cells: set):
-    """Push camera point ONLY out of nearby solid voxels without chasing the look vector."""
-    if not cells:
-        return list(pos)
+def _actor_blocked(pt, f: float, keys: dict, heights: dict, set_mobs: dict, radius: float = 0.58) -> bool:
+    for fid in set(keys) | set(set_mobs):
+        st = _actor_state(fid, f, keys, heights, set_mobs)
+        if not st or st.get("hidden"):
+            continue
+        ax, ay, az = st["at"]
+        h = st.get("h", 1.8)
+        if ay - 0.10 <= pt[1] <= ay + h + 0.18:
+            if math.hypot(pt[0] - ax, pt[2] - az) < radius:
+                return True
+    return False
+
+
+def _unstick_pos(pos, cells: set, f: float = 0.0, keys: dict | None = None, heights: dict | None = None, set_mobs: dict | None = None):
+    """Push camera point out of solid voxels and out of live actor bodies."""
     p = list(pos)
-    if not _blocked_pt(p, cells):
-        p[1] = max(0.35, p[1])
+    p[1] = max(0.35, p[1])
+    bad = lambda pt: (bool(cells) and _blocked_pt(pt, cells)) or (keys is not None and _actor_blocked(pt, f, keys, heights or {}, set_mobs or {}))
+    if not bad(p):
         return p
-    # Try small local offsets first (up, cardinal horizontal, then higher crane lift)
-    for dy in (0.0, 0.6, 1.2, 2.0, 3.0, 4.2):
-        for dx, dz in ((0.0, 0.0), (0.6, 0.0), (-0.6, 0.0), (0.0, 0.6), (0.0, -0.6)):
+    # Try small local radial offsets first (avoid stepping through actors/walls)
+    for dy in (0.0, 0.45, 0.9, 1.5, 2.4, 3.6):
+        for dx, dz in ((0.0, 0.0), (0.7, 0.0), (-0.7, 0.0), (0.0, 0.7), (0.0, -0.7), (0.7, 0.7), (-0.7, -0.7)):
             c = [p[0] + dx, max(0.35, p[1] + dy), p[2] + dz]
-            if not _blocked_pt(c, cells):
+            if not bad(c):
                 return c
     p[1] = max(0.35, p[1] + 4.5)
     return p
@@ -431,13 +443,14 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         ]
 
     pos = cand_pos(az, el)
-    if cells and not s.get("wipe") and not s.get("keepAngle") and (_blocked_pt(pos, cells) or _los_blocked(pos, S["top"], cells) or _los_blocked(pos, chest, cells)):
+    bad_pt = lambda pt: (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells))) or _actor_blocked(pt, f, keys, heights, set_mobs)
+    if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
         found = False
-        for scale_d in (1.0, 0.82):
+        for scale_d in (1.0, 0.85, 1.12):
             for da in (0.0, 28.0, -28.0, 60.0, -60.0, 96.0, -96.0, 140.0, -140.0, 180.0):
                 for de in (0.0, 10.0, 20.0):
                     cp = cand_pos(az + da, min(34.0, el + de), scale_d)
-                    if cp[1] >= 0.35 and not _blocked_pt(cp, cells) and not _los_blocked(cp, S["top"], cells) and not _los_blocked(cp, chest, cells):
+                    if cp[1] >= 0.35 and not bad_pt(cp):
                         pos = cp
                         found = True
                         break
@@ -588,8 +601,9 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
     sample_fs = sorted({0, n - 1, end_f, *range(0, n, 2), *[p["f0"] for p in parts], *[p["f1"] for p in parts], *[max(0, cf - 1) for cf in cut_frames]})
     cam_keys = []
     for f in sample_fs:
-        pose = eval_cam(float(min(f, n - 1)))
-        new_pos = _unstick_pos(pose["pos"], cells)
+        sf = float(min(f, n - 1))
+        pose = eval_cam(sf)
+        new_pos = _unstick_pos(pose["pos"], cells, sf, keys, heights, set_mobs)
         delta = _sub(new_pos, pose["pos"])
         pose["pos"] = new_pos
         pose["look"] = _add(pose["look"], delta)

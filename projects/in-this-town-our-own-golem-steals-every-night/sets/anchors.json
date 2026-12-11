@@ -1,0 +1,94 @@
+{
+  "defaultSet": "village-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "village-day",
+    "02": "village-day",
+    "03": "village-day",
+    "04": "village-day",
+    "05": "village-day",
+    "06": "village-day",
+    "07": "village-day",
+    "08": "village-day",
+    "09": "village-day",
+    "10": "village-day",
+    "11": "village-sunset",
+    "12": "village-sunset",
+    "13": "village-sunset",
+    "14": "village-sunset",
+    "15": "canyon-night",
+    "16": "canyon-night",
+    "17": "canyon-night",
+    "18": "canyon-night",
+    "19": "canyon-night",
+    "20": "canyon-night",
+    "21": "canyon-night",
+    "22": "canyon-night",
+    "23": "canyon-night",
+    "24": "canyon-night",
+    "25": "canyon-night",
+    "26": "canyon-night",
+    "27": "canyon-night",
+    "28": "canyon-night",
+    "29": "canyon-night",
+    "30": "canyon-sunrise",
+    "31": "canyon-sunrise"
+  },
+  "spots": {
+    "kid_porch": [
+      -21.0,
+      0.0,
+      1.2
+    ],
+    "kid_chest": [
+      -20.0,
+      0.0,
+      0.0
+    ],
+    "baker_rack": [
+      -4.5,
+      0.0,
+      0.5
+    ],
+    "lane_mid": [
+      2.0,
+      0.0,
+      1.5
+    ],
+    "forge_plaza": [
+      23.0,
+      0.0,
+      1.5
+    ],
+    "canyon_trail": [
+      -4.0,
+      0.0,
+      2.5
+    ],
+    "oak_hide": [
+      8.2,
+      0.0,
+      -1.0
+    ],
+    "barricade": [
+      20.8,
+      0.0,
+      1.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
