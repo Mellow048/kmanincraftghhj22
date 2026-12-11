@@ -173,11 +173,21 @@ TOPIC_CONFIGS: dict[str, dict] = {
 class Stage:
     """Linear open-+Z Minecraft set builder with automatic collision & palette safety."""
 
-    def __init__(self, sky: str = "day", fog_near: int = 26, fog_far: int = 92) -> None:
+    VALID_SKY_PRESETS = ("day", "sunset", "night", "nether", "cave", "end")
+
+    def __init__(self, sky: str = "day", fog_near: int = 26, fog_far: int = 92,
+                 sky_color: str | None = None, fog_color: str | None = None) -> None:
+        if sky not in self.VALID_SKY_PRESETS:
+            raise ValueError(
+                f"Invalid sky preset '{sky}'. Must be one of {self.VALID_SKY_PRESETS} "
+                "(use sky='sunset' with sky_color/fog_color for sunrise)."
+            )
         self.grid: dict[tuple[int, int, int], str] = {}
         self.sky = sky
         self.fog_near = fog_near
         self.fog_far = fog_far
+        self.sky_color = sky_color
+        self.fog_color = fog_color
 
     def _resolve(self, name: str) -> str:
         low = name.split("[")[0].replace("minecraft:", "").strip()
@@ -364,6 +374,11 @@ class Stage:
         used_keys = sorted(set(self.grid.values()))
         palette = {k: SAFE_BLOCKS[k] for k in used_keys}
         ops = [{"op": "block", "at": [x, y, z], "block": k} for (x, y, z), k in sorted(self.grid.items())]
+        sky_obj: dict = {"preset": self.sky, "fogNear": self.fog_near, "fogFar": self.fog_far}
+        if self.sky_color:
+            sky_obj["skyColor"] = self.sky_color
+        if self.fog_color:
+            sky_obj["fogColor"] = self.fog_color
         return {
             "schemaVersion": "1.0.0",
             "kind": "VoxelSet",
@@ -372,7 +387,7 @@ class Stage:
             "mcVersion": "1.21.10",
             "palette": palette,
             "ops": ops,
-            "sky": {"preset": self.sky, "fogNear": self.fog_near, "fogFar": self.fog_far},
+            "sky": sky_obj,
             "mobs": [],
             "props": [],
             "characters": [],
@@ -410,6 +425,9 @@ class ShotBuilder:
         self.topic = topic
         self.cfg = TOPIC_CONFIGS[topic]
         self.cast = cast if cast is not None else dict(self.cfg["cast"])
+        for cid in self.cast:
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(cid)):
+                raise ValueError(f"Cast id '{cid}' must be a kebab-case slug (^[a-z0-9]+(-[a-z0-9]+)*$, no underscores).")
         self.default_set = default_set
         self.shots: dict[str, dict] = {}
         self._last_x: float | None = None
@@ -462,7 +480,8 @@ class ShotBuilder:
             if do == "pickup":
                 who = str(act["who"])
                 item = str(act["item"])
-                item_id = str(act.get("prop_id") or item)
+                base_id = str(act.get("prop_id") or item).replace("_", "-")
+                item_id = f"{base_id}-{who}"
                 src = list(act["from"])
                 acts.setdefault(who, []).append({
                     "f": self._shift_f(f, -4), "kind": "reach",
@@ -474,7 +493,7 @@ class ShotBuilder:
                     "pickup": {"f": f, "by": who, "len": int(act.get("fly_len", 5)), "height": float(act.get("height", 0.95))},
                 })
                 if act.get("hold", True):
-                    if not any(p.get("id") == item_id and p.get("heldBy") == who for p in props):
+                    if not any(p.get("id") == item_id for p in props):
                         props.append({"id": item_id, "item": item, "heldBy": who})
                     seq = held.setdefault(who, [{"f": 0, "item": None}])
                     seq.append({"f": self._shift_f(f, 4), "item": item_id})
@@ -482,21 +501,23 @@ class ShotBuilder:
                 giver = str(act["from"])
                 receiver = str(act["to"])
                 item = str(act["item"])
-                item_id = str(act.get("prop_id") or item)
+                base_id = str(act.get("prop_id") or item).replace("_", "-")
+                giver_id = f"{base_id}-{giver}"
+                recv_id = f"{base_id}-{receiver}"
                 gp = list(act.get("from_pt") or _actor_pos(giver))
                 rp = list(act.get("to_pt") or _actor_pos(receiver))
                 g_hand = [round(gp[0], 3), round(gp[1] + 1.05, 3), round(gp[2], 3)]
                 r_hand = [round(rp[0], 3), round(rp[1] + 1.05, 3), round(rp[2], 3)]
                 acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "present", "target": r_hand, "len": 12})
                 acts.setdefault(receiver, []).append({"f": self._shift_f(f, -1), "kind": "reach", "target": g_hand, "len": 10})
-                if not any(p.get("id") == item_id and p.get("heldBy") == giver for p in props):
-                    props.append({"id": item_id, "item": item, "heldBy": giver})
-                if not any(p.get("id") == item_id and p.get("heldBy") == receiver for p in props):
-                    props.append({"id": item_id, "item": item, "heldBy": receiver})
-                g_seq = held.setdefault(giver, [{"f": 0, "item": item_id}])
+                if not any(p.get("id") == giver_id for p in props):
+                    props.append({"id": giver_id, "item": item, "heldBy": giver})
+                if not any(p.get("id") == recv_id for p in props):
+                    props.append({"id": recv_id, "item": item, "heldBy": receiver})
+                g_seq = held.setdefault(giver, [{"f": 0, "item": giver_id}])
                 g_seq.append({"f": f, "item": None})
                 r_seq = held.setdefault(receiver, [{"f": 0, "item": None}])
-                r_seq.append({"f": self._shift_f(f, 5), "item": item_id})
+                r_seq.append({"f": self._shift_f(f, 5), "item": recv_id})
                 items.append({
                     "item": item, "from": g_hand, "land": g_hand, "f": f, "toss": 1,
                     "pickup": {"f": self._shift_f(f, 1), "by": receiver, "len": 5, "height": 1.0},
@@ -629,8 +650,24 @@ class ShotBuilder:
                  cam_overrides: dict | None = None) -> None:
         figs = {k: dict(v) for k, v in (figs or {}).items()}
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
-        props = [dict(p) for p in (props or [])]
         raw = {k: v for k, v in (raw or {}).items()}
+        clean_props: list[dict] = []
+        for p in (props or []):
+            pd = dict(p)
+            it = str(pd.get("item") or "")
+            if it.startswith("fx:"):
+                hb = pd.get("heldBy")
+                if not hb:
+                    raise ValueError(f"Shot {sid}: fx item '{it}' cannot be in VoxelSet props without 'heldBy'; use raw.fxProps instead.")
+                held_map = {k: list(v) for k, v in (raw.get("held") or {}).items()}
+                if hb not in held_map:
+                    held_map[hb] = [{"f": 0, "item": it}]
+                raw["held"] = held_map
+            else:
+                if it and not re.fullmatch(r"[a-z0-9_]+", it):
+                    raise ValueError(f"Shot {sid}: prop item '{it}' must match ^[a-z0-9_]+$ for VoxelSet validation.")
+                clean_props.append(pd)
+        props = clean_props
 
         # Auto-resolve "prev" coordinates/facing, walk["frames"] = [f0, f1], and "keys" start pos
         for fid, fspec in figs.items():
@@ -718,11 +755,11 @@ class ShotBuilder:
                     "Use ShotBuilder.floor_crack(x0, z0, x1, z1) for ground fissures!"
                 )
 
-        # Guard 2: ONLY override facing=0 on frontal flat wide/two_shot/establishing shots so OTS, 3/4, rear, low/high stay truly 3D!
+        # Guard 2: ONLY override facing=0 on frontal flat wide/establishing single-actor shots so OTS, 3/4, rear, low/high & dynamic two:A,B stay truly 3D & framed!
         orig_subject = subject
         subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
-        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str):
-            check_ids = [x.strip() for x in (subj[4:].split(",") if subj.startswith("two:") else [subj.replace("face:", "")])]
+        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str) and not subj.startswith("two:"):
+            check_ids = [subj.replace("face:", "").strip()]
             if any(isinstance(figs.get(fid, {}).get("facing"), (int, float)) and abs(float(figs[fid]["facing"])) > 82 for fid in check_ids):
                 subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": max(min_d, 4.2)}
 
@@ -850,6 +887,8 @@ class ShotBuilder:
         ):
             if v_val is not None:
                 cam_obj[k_name] = v_val
+        if min_d and float(min_d) > 2.4:
+            cam_obj["min_d"] = float(min_d)
         if not is_cut and self.shots:
             cam_obj["blend"] = blend
         if sub_shots:

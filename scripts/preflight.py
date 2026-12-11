@@ -195,6 +195,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             set_ids.add(sid)
             try:
                 vd = json.loads(vf.read_text(encoding="utf-8"))
+                sky_preset = str((vd.get("sky") or {}).get("preset") or "")
+                if sky_preset and sky_preset not in {"day", "sunset", "night", "nether", "cave", "end"}:
+                    fail(f"sets/{vf.name}: invalid sky.preset '{sky_preset}' (must be one of day/sunset/night/nether/cave/end)")
                 pal = vd.get("palette") or {}
                 for pk, full_blk in pal.items():
                     blk_id = str(full_blk).split("[")[0].replace("minecraft:", "")
@@ -340,6 +343,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> 4.0s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
 
             all_actors = cast | set(figs.keys())
+            for cid in cast:
+                if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(cid)):
+                    enforce(f"autokey cast id '{cid}' must be kebab-case (^[a-z0-9]+(-[a-z0-9]+)*$, no underscores)")
             acts = sspec.get("acts") or {}
             sitting_actors = set()
             for afid, alist in acts.items():
@@ -449,6 +455,14 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         if not raw.get("doors") and not (all_act_kinds & {"knock", "reach"}):
                             enforce(f"autokey shot {sid}: narration says '{m_dr.group(0)}' without raw.doors or knock/reach act — use ShotBuilder action 'open_door'!")
                         break
+            for pr in sspec.get("props") or []:
+                pid = str((pr or {}).get("id") or "")
+                if pid and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", pid):
+                    enforce(f"autokey shot {sid}: prop id '{pid}' must be kebab-case (^[a-z0-9]+(-[a-z0-9]+)*$, no underscores)")
+                it = str((pr or {}).get("item") or "")
+                if it and not re.fullmatch(r"[a-z0-9_]+", it):
+                    fail(f"autokey shot {sid}: prop item '{it}' is invalid in VoxelSet props (must match ^[a-z0-9_]+$; use raw.held for 'fx:*' items)")
+            if sid in cues:
                 for m_cr in ACTION_CROUCH_VERBS_RE.finditer(clow):
                     if not NEGATION_LOOKBACK_RE.search(clow[:m_cr.start()]):
                         if not (all_act_kinds & {"crouch", "crouchRun", "kneel"}):

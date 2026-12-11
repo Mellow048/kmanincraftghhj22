@@ -136,8 +136,14 @@ def _build_village_stage(sky: str, fog_near: int, fog_far: int) -> Stage:
     return st
 
 
-def _build_canyon_stage(sky: str, fog_near: int, fog_far: int) -> Stage:
-    st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
+def _build_canyon_stage(sky: str, fog_near: int, fog_far: int, *, is_sunrise: bool = False) -> Stage:
+    st = Stage(
+        sky=sky,
+        fog_near=fog_near,
+        fog_far=fog_far,
+        sky_color="#F2B880" if is_sunrise else None,
+        fog_color="#E8C39E" if is_sunrise else None,
+    )
     st.set_ground(x0=-24, x1=42, z0=-18, z1=18, top="mossy_cobblestone", path_z=None)
 
     # Mossy grass & coarse dirt floor
@@ -187,7 +193,7 @@ def _build_canyon_stage(sky: str, fog_near: int, fog_far: int) -> Stage:
     # Flowers & ferns at safe z=10..12
     for fx in (-14, -4, 6, 16, 26):
         st.set(fx, 0, 11, "short_grass")
-        if sky == "sunrise":
+        if is_sunrise:
             st.set(fx + 1, 0, 11, "poppy")
     return st
 
@@ -212,7 +218,7 @@ def main() -> None:
     Stage.write_variant(sets_dir, "canyon-night",
                         _build_canyon_stage("night", 14, 62).build_voxel("canyon-night"), backdrop_seed=23)
     Stage.write_variant(sets_dir, "canyon-sunrise",
-                        _build_canyon_stage("sunrise", 24, 96).build_voxel("canyon-sunrise"), backdrop_seed=29)
+                        _build_canyon_stage("sunset", 24, 96, is_sunrise=True).build_voxel("canyon-sunrise"), backdrop_seed=29)
 
     spots = {
         "kid_porch": [-21.0, 0.0, 1.2],

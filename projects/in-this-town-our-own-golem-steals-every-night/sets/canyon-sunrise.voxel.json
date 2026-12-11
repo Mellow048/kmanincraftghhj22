@@ -93781,9 +93781,11 @@
     }
   ],
   "sky": {
-    "preset": "sunrise",
+    "preset": "sunset",
     "fogNear": 24,
-    "fogFar": 96
+    "fogFar": 96,
+    "skyColor": "#F2B880",
+    "fogColor": "#E8C39E"
   },
   "mobs": [],
   "props": [],

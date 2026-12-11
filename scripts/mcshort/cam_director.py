@@ -250,10 +250,14 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
                 dx, dz = b["at"][0] - a["at"][0], b["at"][2] - a["at"][2]
                 span = math.hypot(dx, dz) + 0.85
                 if math.hypot(dx, dz) > 0.1:
-                    # perpendicular facing along average actor forward
-                    af = _norm(_add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0)))
+                    # perpendicular facing along average actor forward; on E-W staging (abs(dx)>abs(dz)) keep +Z unless actors clearly face North
+                    af_raw = _add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0))
                     p1 = _norm([-dz, 0.0, dx])
-                    fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
+                    if _len(af_raw) < 0.35 or (abs(dx) > abs(dz) and _norm(af_raw)[2] >= -0.45):
+                        fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
+                    else:
+                        af = _norm(af_raw)
+                        fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
                 else:
                     fwd = core.fwd(a["facing"], 1.0)
                 return {"pos": [mid[0], low_y, mid[2]], "top": [mid[0], high_y, mid[2]], "fwd": fwd, "h": h, "span": span, "min_d": 2.4}
@@ -427,7 +431,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     if "span" in S:
         d_span = S["span"] / max(0.2, 1.42 * tan_h * ASPECT)
         d = max(d, d_span)
-    d = max(d, S.get("min_d", 2.0))
+    d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
     center = [S["pos"][0], S["pos"][1] + S["h"] * 0.5, S["pos"][2]]
     chest = [S["pos"][0], S["pos"][1] + S["h"] * 0.6, S["pos"][2]]
@@ -578,13 +582,19 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         if idx == 0:
             if prev_pose is None or c.get("cut") or p["move"] == "cut" or not continuous:
                 return tgt
-            blend_f = max(4.0, float(p["blend"]) * FPS)
-            if blend_f <= 0 or f >= blend_f:
+            raw_bf = float(p["blend"]) * FPS
+            if raw_bf <= 0.0:
+                return tgt
+            blend_f = max(4.0, raw_bf)
+            if f >= blend_f:
                 return tgt
             w = _ease_fn(p["ease"])(_clamp(f / blend_f, 0.0, 1.0))
             return _mix_pose(prev_pose, tgt, w, p["arc"], cells)
-        blend_f = max(3.0, float(p["blend"]) * FPS)
-        if p["move"] == "cut" or blend_f <= 0 or (f - p["f0"]) >= blend_f:
+        raw_bf = float(p["blend"]) * FPS
+        if p["move"] == "cut" or raw_bf <= 0.0:
+            return tgt
+        blend_f = max(3.0, raw_bf)
+        if (f - p["f0"]) >= blend_f:
             return tgt
         w = _ease_fn(p["ease"])(_clamp((f - p["f0"]) / blend_f, 0.0, 1.0))
         return _mix_pose(eval_part(idx - 1, float(f)), tgt, w, p["arc"], cells)
