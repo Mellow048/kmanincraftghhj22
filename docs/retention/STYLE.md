@@ -1,8 +1,13 @@
-# STYLE — Minecraft night cinema
+# STYLE — Visual Look, Channel Shaders & Lighting Discipline
 
-This is the look. It is deliberately specific: deep-blue night, warm practicals, cold rim light, red carpet, green hospital corridor, pixel faces, volumetric glow. The goal is "a Zack D Films short happened inside a Minecraft world", not "a Minecraft render with a filter".
+> **HOW SETS ARE BUILT NOW (`McShort` Pipeline):**
+> Do **NOT** write raw React JSX (`<Block>`, `<Bed>`, `<MinecraftAvatar>`, `<WindowUnit>`) to build a short! All new shorts build real Minecraft-textured voxel sets via **`Stage`** (`sets/build_sets.py` -> `.voxel.json`) and direct characters/FX/UI via **`ShotBuilder`** (`anim/build_autokey.py` -> `autokey.json`), rendered by `McShort.tsx` (`shader`: `"default"` for `in-this-town`, `"explainer-clean"` for `explainer`, `"server-shaders"` for `server-lore`).
+>
+> Use this guide for **visual principles** (3-scale detail, lighting contrast, silhouette, composition, color worlds). The JSX code snippets in §6 below are **legacy `McDemo` architecture notes kept only for reference** — translate their staging/detail ideas into `Stage` + `ShotBuilder` calls!
 
-Read [`AGENTS.md`](../../AGENTS.md), [`CAMERA-BIBLE.md`](CAMERA-BIBLE.md), and [`CAMERA-CHOREOGRAPHY.md`](CAMERA-CHOREOGRAPHY.md) first.
+This is the look. It is deliberately specific: deep-blue night, warm practicals, cold rim light, pixel faces, atmospheric depth. The goal is "a Zack D Films short happened inside a Minecraft world", not "a flat blockout with a filter".
+
+Read [`AGENTS.md`](../../AGENTS.md), [`CAMERA-MAP.md`](CAMERA-MAP.md), and [`scripts/safecraft.py`](../../scripts/safecraft.py) first.
 
 ---
 

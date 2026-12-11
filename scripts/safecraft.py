@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 
 SAFE_BLOCKS: dict[str, str] = {
@@ -172,11 +173,21 @@ TOPIC_CONFIGS: dict[str, dict] = {
 class Stage:
     """Linear open-+Z Minecraft set builder with automatic collision & palette safety."""
 
-    def __init__(self, sky: str = "day", fog_near: int = 26, fog_far: int = 92) -> None:
+    VALID_SKY_PRESETS = ("day", "sunset", "night", "nether", "cave", "end")
+
+    def __init__(self, sky: str = "day", fog_near: int = 26, fog_far: int = 92,
+                 sky_color: str | None = None, fog_color: str | None = None) -> None:
+        if sky not in self.VALID_SKY_PRESETS:
+            raise ValueError(
+                f"Invalid sky preset '{sky}'. Must be one of {self.VALID_SKY_PRESETS} "
+                "(use sky='sunset' with sky_color/fog_color for sunrise)."
+            )
         self.grid: dict[tuple[int, int, int], str] = {}
         self.sky = sky
         self.fog_near = fog_near
         self.fog_far = fog_far
+        self.sky_color = sky_color
+        self.fog_color = fog_color
 
     def _resolve(self, name: str) -> str:
         low = name.split("[")[0].replace("minecraft:", "").strip()
@@ -363,6 +374,11 @@ class Stage:
         used_keys = sorted(set(self.grid.values()))
         palette = {k: SAFE_BLOCKS[k] for k in used_keys}
         ops = [{"op": "block", "at": [x, y, z], "block": k} for (x, y, z), k in sorted(self.grid.items())]
+        sky_obj: dict = {"preset": self.sky, "fogNear": self.fog_near, "fogFar": self.fog_far}
+        if self.sky_color:
+            sky_obj["skyColor"] = self.sky_color
+        if self.fog_color:
+            sky_obj["fogColor"] = self.fog_color
         return {
             "schemaVersion": "1.0.0",
             "kind": "VoxelSet",
@@ -371,7 +387,7 @@ class Stage:
             "mcVersion": "1.21.10",
             "palette": palette,
             "ops": ops,
-            "sky": {"preset": self.sky, "fogNear": self.fog_near, "fogFar": self.fog_far},
+            "sky": sky_obj,
             "mobs": [],
             "props": [],
             "characters": [],
@@ -409,6 +425,9 @@ class ShotBuilder:
         self.topic = topic
         self.cfg = TOPIC_CONFIGS[topic]
         self.cast = cast if cast is not None else dict(self.cfg["cast"])
+        for cid in self.cast:
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(cid)):
+                raise ValueError(f"Cast id '{cid}' must be a kebab-case slug (^[a-z0-9]+(-[a-z0-9]+)*$, no underscores).")
         self.default_set = default_set
         self.shots: dict[str, dict] = {}
         self._last_x: float | None = None
@@ -417,9 +436,167 @@ class ShotBuilder:
         self._prev_set: str | None = None
         self._prev_figs: set[str] = set()
         self._prev_end_pos: dict[str, list[float]] = {}
+        self._prev_acts: dict[str, list[dict]] = {}
         self._prev_zone: tuple[str, int, int] | None = None
         self._zone_streak: int = 0
         self._zone_counts: dict[tuple[str, int, int], int] = {}
+
+    @staticmethod
+    def _shift_f(f: int | str, delta: int) -> int | str:
+        if isinstance(f, (int, float)):
+            return max(0, int(f) + delta)
+        s = str(f).strip()
+        m = re.fullmatch(r"(end|mid|@[\w'\-.]+(?:#\d+)?)\s*([+-]\s*\d+)?", s)
+        if not m:
+            return s
+        base = m.group(1)
+        off = int(m.group(2).replace(" ", "")) if m.group(2) else 0
+        new_off = off + delta
+        if new_off == 0:
+            return base
+        return f"{base}+{new_off}" if new_off > 0 else f"{base}{new_off}"
+
+    def _compile_actions(self, sid: str, actions: list[dict], figs: dict, acts: dict, props: list, raw: dict) -> None:
+        """Compile high-level physical interactions ('pickup', 'handoff', 'equip', 'open_chest', 'open_door')
+        into real animated acts + item flights + held switches + armor/chest/door keyframes."""
+        held = {k: list(v) for k, v in (raw.get("held") or {}).items()}
+        items = list(raw.get("items") or [])
+        chests = list(raw.get("chests") or [])
+        doors = list(raw.get("doors") or [])
+        armor = dict(raw.get("armor") or {})
+
+        def _actor_pos(fid: str) -> list[float]:
+            fs = figs.get(fid) or {}
+            at = fs.get("at") or (fs.get("walk", {}).get("via") or [None])[0]
+            if isinstance(at, list) and len(at) >= 3:
+                return [float(at[0]), float(at[1]), float(at[2])]
+            if fid in self._prev_end_pos:
+                return list(self._prev_end_pos[fid])
+            return [0.0, 0.0, 4.5]
+
+        for act in actions:
+            do = str(act.get("do") or "")
+            f = act.get("f", "@mid")
+            if do == "pickup":
+                who = str(act["who"])
+                item = str(act["item"])
+                is_fx = item.startswith("fx:")
+                vanilla_item = item[3:] if is_fx else item
+                base_id = re.sub(r"[^a-z0-9-]+", "-", str(act.get("prop_id") or vanilla_item).lower()).strip("-")
+                item_id = f"{base_id}-{who}"
+                src = list(act["from"])
+                acts.setdefault(who, []).append({
+                    "f": self._shift_f(f, -4), "kind": "reach",
+                    "target": [round(src[0], 3), round(src[1], 3), round(src[2], 3)],
+                    "len": int(act.get("len", 10)),
+                })
+                items.append({
+                    "item": vanilla_item, "from": src, "land": src, "f": 0, "toss": 1,
+                    "pickup": {"f": f, "by": who, "len": int(act.get("fly_len", 5)), "height": float(act.get("height", 0.95))},
+                })
+                if act.get("hold", True):
+                    seq = held.setdefault(who, [{"f": 0, "item": None}])
+                    if is_fx:
+                        seq.append({"f": self._shift_f(f, 4), "item": item})
+                    else:
+                        if not any(p.get("id") == item_id for p in props):
+                            props.append({"id": item_id, "item": item, "heldBy": who})
+                        seq.append({"f": self._shift_f(f, 4), "item": item_id})
+            elif do == "handoff":
+                giver = str(act["from"])
+                receiver = str(act["to"])
+                item = str(act["item"])
+                is_fx = item.startswith("fx:")
+                vanilla_item = item[3:] if is_fx else item
+                base_id = re.sub(r"[^a-z0-9-]+", "-", str(act.get("prop_id") or vanilla_item).lower()).strip("-")
+                giver_id = f"{base_id}-{giver}"
+                recv_id = f"{base_id}-{receiver}"
+                gp = list(act.get("from_pt") or _actor_pos(giver))
+                rp = list(act.get("to_pt") or _actor_pos(receiver))
+                g_hand = [round(gp[0], 3), round(gp[1] + 1.05, 3), round(gp[2], 3)]
+                r_hand = [round(rp[0], 3), round(rp[1] + 1.05, 3), round(rp[2], 3)]
+                acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "present", "target": r_hand, "len": 12})
+                acts.setdefault(receiver, []).append({"f": self._shift_f(f, -1), "kind": "reach", "target": g_hand, "len": 10})
+                if is_fx:
+                    g_seq = held.setdefault(giver, [{"f": 0, "item": item}])
+                    g_seq.append({"f": f, "item": None})
+                    r_seq = held.setdefault(receiver, [{"f": 0, "item": None}])
+                    r_seq.append({"f": self._shift_f(f, 5), "item": item})
+                else:
+                    if not any(p.get("id") == giver_id for p in props):
+                        props.append({"id": giver_id, "item": item, "heldBy": giver})
+                    if not any(p.get("id") == recv_id for p in props):
+                        props.append({"id": recv_id, "item": item, "heldBy": receiver})
+                    g_seq = held.setdefault(giver, [{"f": 0, "item": giver_id}])
+                    g_seq.append({"f": f, "item": None})
+                    r_seq = held.setdefault(receiver, [{"f": 0, "item": None}])
+                    r_seq.append({"f": self._shift_f(f, 5), "item": recv_id})
+                items.append({
+                    "item": vanilla_item, "from": g_hand, "land": g_hand, "f": f, "toss": 1,
+                    "pickup": {"f": self._shift_f(f, 1), "by": receiver, "len": 5, "height": 1.0},
+                })
+            elif do == "equip":
+                who = str(act["who"])
+                tier = str(act.get("tier") or "leather")
+                pieces = list(act.get("pieces") or ["chest"])
+                entry = {"f": f, "tier": tier, "pieces": pieces}
+                if act.get("dye"):
+                    entry["dye"] = str(act["dye"])
+                acts.setdefault(who, []).append({"f": self._shift_f(f, -4), "kind": str(act.get("act_kind") or "patChest"), "len": 10})
+                armor[who] = [{"f": 0, "tier": "none"}, entry]
+                if act.get("clear_held", True) and who in held:
+                    held[who].append({"f": f, "item": None})
+            elif do == "open_chest":
+                at = [int(v) for v in act["at"]]
+                facing = str(act.get("facing") or "north")
+                chests.append({"at": at, "facing": facing, "open": [[0, 0], [f, 1]]})
+                who = act.get("who")
+                if who:
+                    acts.setdefault(str(who), []).append({
+                        "f": self._shift_f(f, -4), "kind": "reach",
+                        "target": [at[0] + 0.5, at[1] + 0.72, at[2] + 0.5], "len": 10,
+                    })
+                loot = act.get("loot")
+                if loot:
+                    pop_pt = [at[0] + 0.5, at[1] + 0.85, at[2] + 0.5]
+                    it_entry = {
+                        "item": str(loot), "from": pop_pt,
+                        "land": list(act.get("loot_land") or [at[0] + 0.5, at[1] + 1.05, at[2] + 0.9]),
+                        "f": self._shift_f(f, 2), "arc": 0.4,
+                    }
+                    if who and act.get("take_loot", True):
+                        it_entry["pickup"] = {"f": self._shift_f(f, 10), "by": str(who), "len": 5}
+                    items.append(it_entry)
+            elif do == "open_door":
+                at = [int(v) for v in act["at"]]
+                doors.append({
+                    "at": at, "hinge": str(act.get("hinge") or "-x"),
+                    "opens": str(act.get("opens") or "+z"),
+                    "open": [[0, 0], [f, float(act.get("amount", 1.0))]],
+                    "swing": int(act.get("swing", 90)),
+                })
+                who = act.get("who")
+                if who:
+                    acts.setdefault(str(who), []).append({
+                        "f": self._shift_f(f, -4), "kind": "reach",
+                        "target": [at[0] + 0.5, at[1] + 1.0, at[2] + 0.5], "len": 10,
+                    })
+            else:
+                raise ValueError(
+                    f"Shot {sid}: unknown ShotBuilder action do='{do}'. "
+                    "Use one of: 'pickup', 'handoff', 'equip', 'open_chest', 'open_door'."
+                )
+
+        if held:
+            raw["held"] = held
+        if items:
+            raw["items"] = items
+        if chests:
+            raw["chests"] = chests
+        if doors:
+            raw["doors"] = doors
+        if armor:
+            raw["armor"] = armor
 
     @staticmethod
     def floor_crack(x0: int, z0: int, x1: int, z1: int, f: int | str = 12,
@@ -442,10 +619,29 @@ class ShotBuilder:
         return sum(xs) / len(xs) if xs else None
 
     def _midpoint(self, figs: dict, subj) -> list[float]:
+        if isinstance(subj, dict):
+            if isinstance(subj.get("at"), (list, tuple)) and len(subj["at"]) == 3:
+                return [round(float(v), 2) for v in subj["at"]]
+            if isinstance(subj.get("box"), (list, tuple)) and len(subj["box"]) == 2:
+                a, b = subj["box"][0], subj["box"][1]
+                return [round(0.5 * (float(a[0]) + float(b[0])), 2), round(min(float(a[1]), float(b[1])), 2), round(0.5 * (float(a[2]) + float(b[2])), 2)]
+            if isinstance(subj.get("targets"), (list, tuple)):
+                pts = []
+                for it in subj["targets"]:
+                    if isinstance(it, str) and it in figs:
+                        at = figs[it].get("at") or (figs[it].get("walk", {}).get("via") or [None])[0]
+                        if isinstance(at, list) and len(at) == 3:
+                            pts.append(at)
+                    elif isinstance(it, (list, tuple)) and len(it) == 3:
+                        pts.append([float(v) for v in it])
+                if pts:
+                    return [round(sum(p[0] for p in pts) / len(pts), 2), round(min(p[1] for p in pts), 2), round(sum(p[2] for p in pts) / len(pts), 2)]
         ids = []
         if isinstance(subj, str):
             if subj.startswith("two:"):
                 ids = [x.strip() for x in subj[4:].split(",") if x.strip()]
+            elif subj.startswith("group:"):
+                ids = [x.strip() for x in subj[6:].split(",") if x.strip()]
             elif subj.startswith("face:"):
                 ids = [subj[5:].strip()]
             else:
@@ -481,13 +677,46 @@ class ShotBuilder:
                  wipe_out: bool = False, wipe_in: bool = False,
                  wipe_az_in: float = 48.0, wipe_az_out: float = -78.0,
                  card: str | None = None,
+                 actions: list[dict] | None = None,
+                 sub_shots: list[dict] | None = None,
                  cam_overrides: dict | None = None) -> None:
         figs = {k: dict(v) for k, v in (figs or {}).items()}
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
         raw = {k: v for k, v in (raw or {}).items()}
+        clean_props: list[dict] = []
+        for p in (props or []):
+            pd = dict(p)
+            it = str(pd.get("item") or "")
+            if it.startswith("fx:"):
+                hb = pd.get("heldBy")
+                if not hb:
+                    raise ValueError(f"Shot {sid}: fx item '{it}' cannot be in VoxelSet props without 'heldBy'; use raw.fxProps instead.")
+                held_map = {k: list(v) for k, v in (raw.get("held") or {}).items()}
+                if hb not in held_map:
+                    held_map[hb] = [{"f": 0, "item": it}]
+                raw["held"] = held_map
+            else:
+                if it and not re.fullmatch(r"[a-z0-9_]+", it):
+                    raise ValueError(f"Shot {sid}: prop item '{it}' must match ^[a-z0-9_]+$ for VoxelSet validation.")
+                clean_props.append(pd)
+        props = clean_props
 
-        # Auto-translate optional walk["frames"] = [f0, f1] into autokey.py start/speed & ensure "at" for "keys"
+        # Auto-resolve "prev" coordinates/facing, walk["frames"] = [f0, f1], and "keys" start pos
         for fid, fspec in figs.items():
+            if fspec.get("at") == "prev":
+                if fid not in self._prev_end_pos:
+                    raise ValueError(f"Shot {sid}: '{fid}' used at='prev' but did not exist in the previous shot!")
+                fspec["at"] = list(self._prev_end_pos[fid])
+            if isinstance(fspec.get("walk"), dict):
+                fspec["walk"] = dict(fspec["walk"])
+                via = list(fspec["walk"].get("via") or [])
+                if via and via[0] == "prev":
+                    if fid not in self._prev_end_pos:
+                        raise ValueError(f"Shot {sid}: '{fid}' used walk.via[0]='prev' but did not exist in the previous shot!")
+                    via[0] = list(self._prev_end_pos[fid])
+                    fspec["walk"]["via"] = via
+                if "at" not in fspec and via and isinstance(via[0], list):
+                    fspec["at"] = list(via[0])
             if "at" not in fspec and isinstance(fspec.get("keys"), list) and fspec["keys"]:
                 k0 = fspec["keys"][0]
                 if "at" in k0:
@@ -501,9 +730,13 @@ class ShotBuilder:
                 via = fspec["walk"].get("via") or []
                 if isinstance(fr, (list, tuple)) and len(fr) >= 2:
                     fspec["walk"].setdefault("start", int(fr[0]))
-                    dist = sum(math.dist(via[i], via[i + 1]) for i in range(max(0, len(via) - 1)))
+                    dist = sum(math.dist(via[i], via[i + 1]) for i in range(max(0, len(via) - 1)) if isinstance(via[i], list) and isinstance(via[i + 1], list))
                     if dist > 0 and "speed" not in fspec["walk"]:
                         fspec["walk"]["speed"] = round(max(0.04, dist / max(1, int(fr[1]) - int(fr[0]))), 4)
+
+        # Compile high-level physical interactions ("pickup", "handoff", "equip", "open_chest", "open_door")
+        if actions:
+            self._compile_actions(sid, actions, figs, acts, props, raw)
 
         # Guard 0: validate canonical act kinds, player-only crouch & facial expressions
         for afid, alist in acts.items():
@@ -519,6 +752,11 @@ class ShotBuilder:
                     raise ValueError(
                         f"Shot {sid}: '{k}' is forbidden on non-player '{afid}' (mob='{mob_type}') — only 'player' mobs may crouch! "
                         "Use 'reach', 'headDrop', 'nod', or 'present' instead."
+                    )
+                if k == "carry" and not a.get("baby"):
+                    raise ValueError(
+                        f"Shot {sid}: 'carry' on '{afid}' requires 'baby' id — calling 'carry' without a baby crosses empty arms inward! "
+                        "Use {'kind': 'hold', 'item': '...'} with props/held instead."
                     )
                 if k == "expr":
                     raw_expr = str(a.get("expr") or "neutral")
@@ -554,13 +792,70 @@ class ShotBuilder:
                     "Use ShotBuilder.floor_crack(x0, z0, x1, z1) for ground fissures!"
                 )
 
-        # Guard 2: ONLY override facing=0 on frontal flat wide/two_shot/establishing shots so OTS, 3/4, rear, low/high stay truly 3D!
+        # Guard 2: ONLY override facing=0 on frontal flat wide/establishing single-actor shots so OTS, 3/4, rear, low/high & dynamic two:A,B stay truly 3D & framed!
         orig_subject = subject
         subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
-        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str):
-            check_ids = [x.strip() for x in (subj[4:].split(",") if subj.startswith("two:") else [subj.replace("face:", "")])]
+        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str) and not subj.startswith(("two:", "group:")):
+            check_ids = [subj.replace("face:", "").strip()]
             if any(isinstance(figs.get(fid, {}).get("facing"), (int, float)) and abs(float(figs[fid]["facing"])) > 82 for fid in check_ids):
                 subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": max(min_d, 4.2)}
+
+        # Guard 2b: prevent side-look spam on tight 9:16 solo shots (default omitted look -> "cam", reject off-screen partner looks)
+        _tight_solo_presets = {
+            "face_closeup", "reaction_closeup", "ecu_eye", "closeup", "dutch",
+            "dolly_zoom", "lead_front", "three_quarter", "low_angle", "hero", "high_angle",
+        }
+        _raw_tags = list(raw.get("tags") or [])
+        _allow_sidelook = any(isinstance(t, str) and t == "allow_sidelook" for t in _raw_tags)
+        if not _allow_sidelook and isinstance(orig_subject, str) and not orig_subject.startswith("two:") and shot in _tight_solo_presets:
+            _sfid = orig_subject.replace("face:", "").strip()
+            if _sfid in figs and not figs[_sfid].get("keys"):
+                _lk = figs[_sfid].get("look")
+                if _lk is None and shot != "follow_rear":
+                    figs[_sfid]["look"] = "cam"
+                elif isinstance(_lk, str) and _lk != "cam" and _lk in figs:
+                    _p_self = figs[_sfid].get("at") or (figs[_sfid].get("walk", {}).get("via") or [None])[0]
+                    _p_other = figs[_lk].get("at") or (figs[_lk].get("walk", {}).get("via") or [None])[0]
+                    if isinstance(_p_self, list) and isinstance(_p_other, list) and len(_p_self) >= 3 and len(_p_other) >= 3:
+                        _dx, _dz = float(_p_other[0]) - float(_p_self[0]), float(_p_other[2]) - float(_p_self[2])
+                        _dist = math.hypot(_dx, _dz)
+                        if _dist > 1.35 and abs(math.degrees(math.atan2(_dx, _dz))) > 32.0:
+                            raise ValueError(
+                                f"Shot {sid}: tight solo preset '{shot}' has '{_sfid}' looking sideways at '{_lk}' "
+                                f"({_dist:.1f}m away -> side-look spam in 9:16!). Set 'look': 'cam' so the viewer sees their eyes, "
+                                f"OR switch to 'two_shot'/'over_shoulder' to frame both '{_sfid}' and '{_lk}' inside frame!"
+                            )
+
+        # Guard 2c: prevent frozen mannequin shots (STIFF_SHOT)
+        _has_motion = any(
+            bool(fspec.get("walk"))
+            or (
+                isinstance(fspec.get("keys"), list)
+                and len(fspec["keys"]) >= 2
+                and any(
+                    isinstance(k.get("at"), list)
+                    and isinstance(fspec["keys"][0].get("at"), list)
+                    and math.dist(k["at"], fspec["keys"][0]["at"]) >= 0.15
+                    for k in fspec["keys"][1:]
+                )
+            )
+            for fspec in figs.values()
+        )
+        _has_acts = any(bool(v) for v in acts.values())
+        _interactive_fx_keys = {
+            "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
+            "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers",
+            "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
+            "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
+            "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
+            "chickHud", "signs", "texts", "eyes", "glints", "acts",
+        }
+        _has_fx = bool(actions) or any(bool(raw.get(k)) for k in _interactive_fx_keys)
+        if figs and not (_has_motion or _has_acts or _has_fx):
+            raise ValueError(
+                f"Shot {sid}: frozen mannequin shot (zero acts, zero walk/keys movement, zero interactive FX)! "
+                "Add acting ('acts': {'hero': [{'f': 0, 'kind': 'talk'}]}), movement ('walk'), or ShotBuilder actions=[...]."
+            )
 
         # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
         sitting = {fid for fid, lst in acts.items() if any(a.get("kind") in ("sit", "fallBack") for a in lst)}
@@ -629,8 +924,17 @@ class ShotBuilder:
         ):
             if v_val is not None:
                 cam_obj[k_name] = v_val
+        if min_d and float(min_d) > 2.4:
+            cam_obj["min_d"] = float(min_d)
         if not is_cut and self.shots:
             cam_obj["blend"] = blend
+        if sub_shots:
+            cam_overrides = dict(cam_overrides or {})
+            cam_overrides["shots"] = [dict(ss) for ss in sub_shots]
+            for i in range(len(sub_shots) - 2):
+                p0, p1, p2 = sub_shots[i].get("shot"), sub_shots[i + 1].get("shot"), sub_shots[i + 2].get("shot")
+                if p0 and p0 == p1 == p2:
+                    raise ValueError(f"Shot {sid}: sub_shots repeats '{p0}' 3 times in a row — vary sub-shot framing!")
         if cam_overrides:
             cam_obj.update(cam_overrides)
 
@@ -694,16 +998,34 @@ class ShotBuilder:
         if compose is not None:
             entry["compose"] = compose
         else:
-            ref_subj = orig_subject if isinstance(orig_subject, str) else subj
-            if isinstance(ref_subj, str) and ref_subj.startswith("two:"):
-                req_ids = [x.strip() for x in ref_subj[4:].split(",") if x.strip() in figs]
-            elif isinstance(ref_subj, str):
-                k = ref_subj.replace("face:", "")
-                req_ids = [k] if k in figs else list(figs.keys())[:1]
-            else:
-                req_ids = list(figs.keys())[:2]
-            see_ids = [{"id": fid, **({} if is_cut else {"f": [8, "end"]})} for fid in req_ids]
-            entry["compose"] = {"see": see_ids, **({} if is_cut else {"open": False})}
+            ref_subj = sub_shots[0].get("subject", orig_subject) if sub_shots else (orig_subject if orig_subject is not None else subj)
+            f_span = [0, sub_shots[0].get("end", "end")] if (sub_shots and isinstance(sub_shots[0].get("end"), int)) else ([8, "end"] if not is_cut else None)
+            see_items: list[dict] = []
+            if isinstance(ref_subj, dict):
+                if isinstance(ref_subj.get("at"), (list, tuple)) and len(ref_subj["at"]) == 3:
+                    see_items.append({"at": [float(v) for v in ref_subj["at"]], "name": "target", **({"f": f_span} if f_span else {})})
+                elif isinstance(ref_subj.get("targets"), (list, tuple)):
+                    for idx_t, it in enumerate(ref_subj["targets"]):
+                        if isinstance(it, str) and it in figs:
+                            see_items.append({"id": it, **({"f": f_span} if f_span else {})})
+                        elif isinstance(it, (list, tuple)) and len(it) == 3:
+                            see_items.append({"at": [float(v) for v in it], "name": f"target{idx_t}", **({"f": f_span} if f_span else {})})
+                elif isinstance(ref_subj.get("box"), (list, tuple)) and len(ref_subj["box"]) == 2:
+                    a, b = ref_subj["box"][0], ref_subj["box"][1]
+                    mid = [0.5 * (float(a[0]) + float(b[0])), 0.5 * (float(a[1]) + float(b[1])), 0.5 * (float(a[2]) + float(b[2]))]
+                    see_items.append({"at": mid, "name": "box", **({"f": f_span} if f_span else {})})
+            if not see_items:
+                if isinstance(ref_subj, str) and ref_subj.startswith("two:"):
+                    req_ids = [x.strip() for x in ref_subj[4:].split(",") if x.strip() in figs]
+                elif isinstance(ref_subj, str) and ref_subj.startswith("group:"):
+                    req_ids = [x.strip() for x in ref_subj[6:].split(",") if x.strip() in figs]
+                elif isinstance(ref_subj, str):
+                    k = ref_subj.replace("face:", "")
+                    req_ids = [k] if k in figs else list(figs.keys())[:1]
+                else:
+                    req_ids = list(figs.keys())[:2]
+                see_items = [{"id": fid, **({"f": f_span} if f_span else {})} for fid in req_ids]
+            entry["compose"] = {"see": see_items, **({} if is_cut else {"open": False})}
 
         # Warn on sudden cast disappearance, on-camera teleporting, or excessive same-spot scene reuse
         cur_set = set_name or self.default_set
@@ -717,17 +1039,26 @@ class ShotBuilder:
             self._zone_streak = 1
         if self._zone_streak >= 4:
             print(f"[safecraft WARN] Shot {sid}: {self._zone_streak} consecutive shots in the same area {cur_zone} — move to a distinct location so you don't reuse 1 scene over & over!")
-        if not is_cut and self._prev_set == cur_set and cur_x is not None and self._last_x is not None and abs(cur_x - self._last_x) < 5.0:
-            missing_cast = self._prev_figs - cur_figs
+        if not is_cut and self._prev_set == cur_set:
+            missing_cast = {
+                fid for fid in (self._prev_figs - cur_figs)
+                if not any(a.get("kind") == "poof" for a in self._prev_acts.get(fid, []))
+            }
             if missing_cast:
-                print(f"[safecraft WARN] Shot {sid}: {sorted(missing_cast)} disappeared in same spot/scene ({cur_set}) — keep characters persistent!")
+                raise ValueError(
+                    f"Shot {sid}: CAST_POP — {sorted(missing_cast)} disappeared on camera inside '{cur_set}' without cut=True! "
+                    "Keep characters persistent (e.g. 'at': 'prev') or set cut=True."
+                )
             for fid in self._prev_figs & cur_figs:
                 s0 = figs[fid].get("at") or (figs[fid].get("walk", {}).get("via") or [None])[0]
                 p0 = self._prev_end_pos.get(fid)
                 if isinstance(s0, list) and isinstance(p0, list) and len(s0) >= 3 and len(p0) >= 3:
                     jump = math.hypot(float(s0[0]) - float(p0[0]), float(s0[2]) - float(p0[2]))
-                    if jump > 1.35:
-                        print(f"[safecraft WARN] Shot {sid}: '{fid}' teleported {jump:.1f}m ON CAMERA without a cut/travel ({p0} -> {s0})!")
+                    if jump > 1.0:
+                        raise ValueError(
+                            f"Shot {sid}: '{fid}' teleported {jump:.1f}m ON CAMERA ({p0} -> {s0}) without cut=True! "
+                            f"Either start at 'prev' ({p0}) and walk with 'walk': {{'via': ['prev', {s0}]}} or set cut=True."
+                        )
         end_pos: dict[str, list[float]] = {}
         for fid, fspec in figs.items():
             via = fspec.get("walk", {}).get("via") or []
@@ -736,6 +1067,7 @@ class ShotBuilder:
             if isinstance(ep, list) and len(ep) >= 3:
                 end_pos[fid] = [float(ep[0]), float(ep[1]), float(ep[2])]
         self._prev_end_pos = end_pos
+        self._prev_acts = acts
         self._prev_zone = cur_zone
         self._prev_set = cur_set
         self._prev_figs = cur_figs
@@ -776,6 +1108,7 @@ class ShotBuilder:
         pjson = anim_dir / "project.json"
         if pjson.exists() and sids:
             cfg = json.loads(pjson.read_text(encoding="utf-8"))
+            cfg["frameworkVersion"] = 2
             cfg["sections"] = {"1": [sids[0], sids[-1]]}
             pjson.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 

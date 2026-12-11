@@ -210,6 +210,8 @@ def _ease_fn(name: str):
 
 
 def _actor_state(fid: str, f: float, keys: dict, heights: dict, set_mobs: dict):
+    if not isinstance(fid, str):
+        return None
     if fid in keys:
         st_a, st_b, k = core.seg(keys[fid], f)
         at = _vlerp(st_a["at"], st_b["at"], k)
@@ -250,29 +252,100 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
                 dx, dz = b["at"][0] - a["at"][0], b["at"][2] - a["at"][2]
                 span = math.hypot(dx, dz) + 0.85
                 if math.hypot(dx, dz) > 0.1:
-                    # perpendicular facing along average actor forward
-                    af = _norm(_add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0)))
+                    # perpendicular facing along average actor forward; on E-W staging (abs(dx)>abs(dz)) keep +Z unless actors clearly face North
+                    af_raw = _add(core.fwd(a["facing"], 1.0), core.fwd(b["facing"], 1.0))
                     p1 = _norm([-dz, 0.0, dx])
-                    fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
+                    if _len(af_raw) < 0.35 or (abs(dx) > abs(dz) and _norm(af_raw)[2] >= -0.45):
+                        fwd = p1 if p1[2] >= 0 else [-p1[0], 0.0, -p1[2]]
+                    else:
+                        af = _norm(af_raw)
+                        fwd = p1 if _dot(p1, af) >= 0 else [-p1[0], 0.0, -p1[2]]
                 else:
                     fwd = core.fwd(a["facing"], 1.0)
                 return {"pos": [mid[0], low_y, mid[2]], "top": [mid[0], high_y, mid[2]], "fwd": fwd, "h": h, "span": span, "min_d": 2.4}
             elif sts:
                 st = sts[0]
                 return {"pos": st["at"], "top": [st["at"][0], st["at"][1] + st["h"], st["at"][2]], "fwd": core.fwd(st["facing"], 1.0), "h": st["h"], "min_d": 1.9}
-        st = _actor_state(subj, f, keys, heights, set_mobs)
-        if st:
-            return {"pos": st["at"], "top": [st["at"][0], st["at"][1] + st["h"], st["at"][2]], "fwd": core.fwd(st["facing"], 1.0), "h": st["h"], "min_d": max(2.15, st["h"] * 1.18)}
-        pt = core.spot(subj, None)
-        if pt:
-            return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
-    elif isinstance(subj, dict):
+        if subj.startswith("group:"):
+            subj = {"targets": [x.strip() for x in subj[6:].split(",") if x.strip()]}
+        else:
+            st = _actor_state(subj, f, keys, heights, set_mobs)
+            if st:
+                return {"pos": st["at"], "top": [st["at"][0], st["at"][1] + st["h"], st["at"][2]], "fwd": core.fwd(st["facing"], 1.0), "h": st["h"], "min_d": max(2.15, st["h"] * 1.18)}
+            pt = core.spot(subj, None)
+            if pt:
+                return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
+    if isinstance(subj, dict):
+        if "targets" in subj and isinstance(subj["targets"], (list, tuple)):
+            pts = []
+            lows = []
+            highs = []
+            fwds = []
+            for item in subj["targets"]:
+                if isinstance(item, str):
+                    st = _actor_state(item, f, keys, heights, set_mobs)
+                    if st:
+                        pts.append(st["at"])
+                        lows.append(st["at"][1])
+                        highs.append(st["at"][1] + st["h"])
+                        fwds.append(core.fwd(st["facing"], 1.0))
+                        continue
+                    sp = core.spot(item, None)
+                    if sp:
+                        pts.append(sp)
+                        lows.append(sp[1])
+                        highs.append(sp[1] + float(subj.get("h", 1.5)))
+                elif isinstance(item, dict) and "at" in item:
+                    sp = core.spot(item["at"], None) if isinstance(item["at"], str) else list(item["at"])
+                    pts.append(sp)
+                    lows.append(sp[1])
+                    highs.append(sp[1] + float(item.get("h", subj.get("h", 1.4))))
+                elif isinstance(item, (list, tuple)) and len(item) == 3:
+                    sp = [float(item[0]), float(item[1]), float(item[2])]
+                    pts.append(sp)
+                    lows.append(sp[1])
+                    highs.append(sp[1] + float(subj.get("h", 1.4)))
+            if pts:
+                min_x, max_x = min(p[0] for p in pts), max(p[0] for p in pts)
+                min_z, max_z = min(p[2] for p in pts), max(p[2] for p in pts)
+                low_y = min(lows)
+                high_y = max(highs)
+                h = max(float(subj.get("h", 1.4)), high_y - low_y)
+                pad = float(subj.get("pad", 1.1))
+                span = math.hypot(max_x - min_x, max_z - min_z) + pad
+                mid_x, mid_z = 0.5 * (min_x + max_x), 0.5 * (min_z + max_z)
+                if isinstance(subj.get("facing"), (int, float)):
+                    fwd = core.fwd(float(subj["facing"]), 1.0)
+                elif fwds:
+                    af = _add(fwds[0], fwds[-1]) if len(fwds) > 1 else fwds[0]
+                    fwd = _norm(af) if _len(af) > 0.25 else [0.0, 0.0, 1.0]
+                    if abs(max_x - min_x) > abs(max_z - min_z) and fwd[2] >= -0.45:
+                        fwd = [0.0, 0.0, 1.0]
+                else:
+                    fwd = [0.0, 0.0, 1.0]
+                return {"pos": [mid_x, low_y, mid_z], "top": [mid_x, low_y + h, mid_z], "fwd": fwd,
+                        "h": h, "span": span, "min_d": float(subj.get("min_d", max(2.6, span * 0.85)))}
+        if "box" in subj and isinstance(subj["box"], (list, tuple)) and len(subj["box"]) == 2:
+            a, b = subj["box"][0], subj["box"][1]
+            min_x, max_x = min(a[0], b[0]), max(a[0], b[0])
+            low_y, high_y = min(a[1], b[1]), max(a[1], b[1])
+            min_z, max_z = min(a[2], b[2]), max(a[2], b[2])
+            h = max(float(subj.get("h", 1.4)), high_y - low_y)
+            span = math.hypot(max_x - min_x, max_z - min_z) + float(subj.get("pad", 1.0))
+            fc = subj.get("facing", 0.0)
+            fwd = core.fwd(float(fc), 1.0) if isinstance(fc, (int, float)) else [0.0, 0.0, 1.0]
+            mid_x, mid_z = 0.5 * (min_x + max_x), 0.5 * (min_z + max_z)
+            return {"pos": [mid_x, low_y, mid_z], "top": [mid_x, low_y + h, mid_z], "fwd": fwd,
+                    "h": h, "span": span, "min_d": float(subj.get("min_d", max(2.6, span * 0.85)))}
         if "at" in subj:
             pt = core.spot(subj["at"], None) if isinstance(subj["at"], str) else list(subj["at"])
             h = float(subj.get("h", 1.5))
             fc = subj.get("facing", 0.0)
             fwd = core.fwd(float(fc), 1.0) if isinstance(fc, (int, float)) else [0.0, 0.0, 1.0]
-            return {"pos": pt, "top": [pt[0], pt[1] + h, pt[2]], "fwd": fwd, "h": h, "min_d": float(subj.get("min_d", 1.6))}
+            res = {"pos": pt, "top": [pt[0], pt[1] + h, pt[2]], "fwd": fwd, "h": h, "min_d": float(subj.get("min_d", 1.6))}
+            if "w" in subj:
+                res["span"] = float(subj["w"])
+            return res
     elif isinstance(subj, (list, tuple)) and len(subj) == 3:
         pt = list(subj)
         return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
@@ -365,19 +438,31 @@ def _los_blocked(a, b, cells: set) -> bool:
     return False
 
 
-def _unstick_pos(pos, cells: set):
-    """Push camera point ONLY out of nearby solid voxels without chasing the look vector."""
-    if not cells:
-        return list(pos)
+def _actor_blocked(pt, f: float, keys: dict, heights: dict, set_mobs: dict, radius: float = 0.58) -> bool:
+    for fid in set(keys) | set(set_mobs):
+        st = _actor_state(fid, f, keys, heights, set_mobs)
+        if not st or st.get("hidden"):
+            continue
+        ax, ay, az = st["at"]
+        h = st.get("h", 1.8)
+        if ay - 0.10 <= pt[1] <= ay + h + 0.18:
+            if math.hypot(pt[0] - ax, pt[2] - az) < radius:
+                return True
+    return False
+
+
+def _unstick_pos(pos, cells: set, f: float = 0.0, keys: dict | None = None, heights: dict | None = None, set_mobs: dict | None = None):
+    """Push camera point out of solid voxels and out of live actor bodies."""
     p = list(pos)
-    if not _blocked_pt(p, cells):
-        p[1] = max(0.35, p[1])
+    p[1] = max(0.35, p[1])
+    bad = lambda pt: (bool(cells) and _blocked_pt(pt, cells)) or (keys is not None and _actor_blocked(pt, f, keys, heights or {}, set_mobs or {}))
+    if not bad(p):
         return p
-    # Try small local offsets first (up, cardinal horizontal, then higher crane lift)
-    for dy in (0.0, 0.6, 1.2, 2.0, 3.0, 4.2):
-        for dx, dz in ((0.0, 0.0), (0.6, 0.0), (-0.6, 0.0), (0.0, 0.6), (0.0, -0.6)):
+    # Try small local radial offsets first (avoid stepping through actors/walls)
+    for dy in (0.0, 0.45, 0.9, 1.5, 2.4, 3.6):
+        for dx, dz in ((0.0, 0.0), (0.7, 0.0), (-0.7, 0.0), (0.0, 0.7), (0.0, -0.7), (0.7, 0.7), (-0.7, -0.7)):
             c = [p[0] + dx, max(0.35, p[1] + dy), p[2] + dz]
-            if not _blocked_pt(c, cells):
+            if not bad(c):
                 return c
     p[1] = max(0.35, p[1] + 4.5)
     return p
@@ -415,7 +500,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     if "span" in S:
         d_span = S["span"] / max(0.2, 1.42 * tan_h * ASPECT)
         d = max(d, d_span)
-    d = max(d, S.get("min_d", 2.0))
+    d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
     center = [S["pos"][0], S["pos"][1] + S["h"] * 0.5, S["pos"][2]]
     chest = [S["pos"][0], S["pos"][1] + S["h"] * 0.6, S["pos"][2]]
@@ -431,13 +516,14 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         ]
 
     pos = cand_pos(az, el)
-    if cells and not s.get("wipe") and not s.get("keepAngle") and (_blocked_pt(pos, cells) or _los_blocked(pos, S["top"], cells) or _los_blocked(pos, chest, cells)):
+    bad_pt = lambda pt: (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells))) or _actor_blocked(pt, f, keys, heights, set_mobs)
+    if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
         found = False
-        for scale_d in (1.0, 0.82):
+        for scale_d in (1.0, 0.85, 1.12):
             for da in (0.0, 28.0, -28.0, 60.0, -60.0, 96.0, -96.0, 140.0, -140.0, 180.0):
                 for de in (0.0, 10.0, 20.0):
                     cp = cand_pos(az + da, min(34.0, el + de), scale_d)
-                    if cp[1] >= 0.35 and not _blocked_pt(cp, cells) and not _los_blocked(cp, S["top"], cells) and not _los_blocked(cp, chest, cells):
+                    if cp[1] >= 0.35 and not bad_pt(cp):
                         pos = cp
                         found = True
                         break
@@ -565,13 +651,19 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         if idx == 0:
             if prev_pose is None or c.get("cut") or p["move"] == "cut" or not continuous:
                 return tgt
-            blend_f = max(4.0, float(p["blend"]) * FPS)
-            if blend_f <= 0 or f >= blend_f:
+            raw_bf = float(p["blend"]) * FPS
+            if raw_bf <= 0.0:
+                return tgt
+            blend_f = max(4.0, raw_bf)
+            if f >= blend_f:
                 return tgt
             w = _ease_fn(p["ease"])(_clamp(f / blend_f, 0.0, 1.0))
             return _mix_pose(prev_pose, tgt, w, p["arc"], cells)
-        blend_f = max(3.0, float(p["blend"]) * FPS)
-        if p["move"] == "cut" or blend_f <= 0 or (f - p["f0"]) >= blend_f:
+        raw_bf = float(p["blend"]) * FPS
+        if p["move"] == "cut" or raw_bf <= 0.0:
+            return tgt
+        blend_f = max(3.0, raw_bf)
+        if (f - p["f0"]) >= blend_f:
             return tgt
         w = _ease_fn(p["ease"])(_clamp((f - p["f0"]) / blend_f, 0.0, 1.0))
         return _mix_pose(eval_part(idx - 1, float(f)), tgt, w, p["arc"], cells)
@@ -588,8 +680,9 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
     sample_fs = sorted({0, n - 1, end_f, *range(0, n, 2), *[p["f0"] for p in parts], *[p["f1"] for p in parts], *[max(0, cf - 1) for cf in cut_frames]})
     cam_keys = []
     for f in sample_fs:
-        pose = eval_cam(float(min(f, n - 1)))
-        new_pos = _unstick_pos(pose["pos"], cells)
+        sf = float(min(f, n - 1))
+        pose = eval_cam(sf)
+        new_pos = _unstick_pos(pose["pos"], cells, sf, keys, heights, set_mobs)
         delta = _sub(new_pos, pose["pos"])
         pose["pos"] = new_pos
         pose["look"] = _add(pose["look"], delta)

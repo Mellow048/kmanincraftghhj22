@@ -23,8 +23,8 @@ Input: a script in production format (from `script-writing`). If you get raw tex
 4. **Ban the stock clichés.** Typing hands, handshakes, glowing brains, spinning globes, lightbulbs, chess pieces, people pointing at screens. Use one only as a deliberate joke.
 5. **Motifs carry meaning.** Pick 1–3 visual motifs (an object, a color, a framing) that return and change meaning. The ending should rhyme with the opening.
 6. **Pace with the story.** Faster cuts in escalation, a held shot on the turn, silence-and-stillness before the reveal.
-7. **Respect the bible.** Palette, framing rules, character designs and motion language from `.creator/bible.md` if it exists.
-8. **First frame = hook.** Shot 1 must already be interesting with the sound off.
+7. **Respect the bible & focus on named places/objects.** Palette, framing rules, character designs and motion language from `.creator/bible.md` if it exists. When narration names a place or object (*golem*, *trees*, *chest*, *bridge*), point the camera at **that place or object**, not locked on a speaker; when narration lists many items/objects together (*fish, coconut, house*), choose a wide/group shot showing all of them together rather than jumping frantically.
+8. **First frame = hook & 100/100 match.** Shot 1 must already be interesting with the sound off, and every frame must match the narration 100/100 before rendering (ban narration-to-video mismatches).
 
 ## Procedure
 

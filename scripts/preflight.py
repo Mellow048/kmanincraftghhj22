@@ -44,7 +44,28 @@ AI_SLOP_PHRASES_RE = re.compile(
     r"\b(?:here'?s the (?:thing|kicker|catch)|not just [^.,!?]+ but\b|it (?:wasn't|isn't) (?:just|about) [^.,!?]+,? it (?:was|is)\b|what if i told you|have you ever wondered|in this video|let'?s break it down|little did (?:i|he|she|they|we) know|obsidian darkness|golden rays|shattered core|silent resolve)\b"
 )
 HOOK_FILLER_START_RE = re.compile(
-    r"^(?:hey guys|hello everyone|welcome back|so today|let me tell you|imagine a world)\b"
+    r"^(?:hey guys|hello everyone|welcome back|so today|let me tell you|imagine a world|in this video|today we|let'?s talk about|let'?s explore|have you ever wondered|what if i told you|did you know|for centuries|throughout history|many people think)\b"
+)
+DOC_TRANSITION_RE = re.compile(
+    r"\b(?:for example|in other words|as a result|this means that|historically|research shows|studies show|scientists discovered|in summary|to summarize|in conclusion)\b"
+)
+NEGATION_LOOKBACK_RE = re.compile(
+    r"\b(?:nobody|never|didn't|did not|couldn't|could not|wouldn't|would not|don't|do not|can't|cannot|without|instead of)\b[^.!?]{0,24}$"
+)
+ACTION_ITEM_VERBS_RE = re.compile(
+    r"\b(?:picked up|grabbed|packed|slipped on|put on|wore|handed|gave(?!\s+(?:a\s+)?thumbs\s+up\b|\s+up\b)|tossed|threw|dropped)\b"
+)
+ACTION_WALK_VERBS_RE = re.compile(
+    r"\b(?:walked|ran|sprinted|chased|crept|strolled)\b"
+)
+ACTION_CROUCH_VERBS_RE = re.compile(
+    r"\b(?:crouched|sneaked|knelt)\b"
+)
+ACTION_DOOR_VERBS_RE = re.compile(
+    r"\b(?:opened|slammed|closed|knocked on)\s+(?:the |a |his |her |their )?door\b"
+)
+ACTION_CHEST_VERBS_RE = re.compile(
+    r"\b(?:opened|unlocked|checked)\s+(?:the |a |his |her |their )?chest\b"
 )
 
 
@@ -81,16 +102,28 @@ def _parse_narration(path: Path) -> dict[str, str]:
     return cues
 
 
-def check_project(proj: Path) -> tuple[list[str], list[str]]:
+def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], list[str]]:
     slug = proj.name
     fails: list[str] = []
     warns: list[str] = []
+
+    pjson_p = proj / "anim" / "project.json"
+    proj_cfg = {}
+    if pjson_p.is_file():
+        try:
+            proj_cfg = json.loads(pjson_p.read_text(encoding="utf-8"))
+        except Exception:
+            proj_cfg = {}
+    strict = bool(strict_flag or int(proj_cfg.get("frameworkVersion", 1)) >= 2)
 
     def fail(msg: str) -> None:
         fails.append(f"[{slug}] FAIL: {msg}")
 
     def warn(msg: str) -> None:
         warns.append(f"[{slug}] WARN: {msg}")
+
+    def enforce(msg: str) -> None:
+        (fail if strict else warn)(msg)
 
     nar_p = proj / "narration.md"
     cues = _parse_narration(nar_p)
@@ -99,6 +132,7 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
     hook_fillers = 0
     total_fillers = 0
     ai_tell_hits: list[str] = []
+    doc_hits: list[str] = []
     wait_opener_cues: list[str] = []
     for idx_c, (cid, txt) in enumerate(cues.items()):
         low = txt.lower()
@@ -106,30 +140,42 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
         total_fillers += fcnt
         if idx_c < 3:
             hook_fillers += fcnt
-        if idx_c == 0 and HOOK_FILLER_START_RE.search(low):
-            warn(f"narration [{cid}]: opening line starts with throat-clearing filler — drop straight into conflict/curiosity (hook-craft)")
+        if idx_c == 0:
+            if HOOK_FILLER_START_RE.search(low):
+                enforce(f"narration [{cid}]: opening hook uses weak documentary/throat-clearing opener — throw the main idea/conflict first in 0-3s!")
+            if len(txt.split()) > 16:
+                enforce(f"narration [{cid}]: hook line is {len(txt.split())} words (> 16) — tighten hook so the main idea lands in <= 3.5s!")
         if re.match(r"^\s*wait[.,!]\s+", low):
             wait_opener_cues.append(f"[{cid}]")
         for m_slop in list(AI_SLOP_WORDS_RE.finditer(low)) + list(AI_SLOP_PHRASES_RE.finditer(low)):
             ai_tell_hits.append(f"[{cid}] '{m_slop.group(0)}'")
+        for m_doc in DOC_TRANSITION_RE.finditer(low):
+            doc_hits.append(f"[{cid}] '{m_doc.group(0)}'")
         for hw in re.findall(r"\b[a-zA-Z]+-[a-zA-Z]+\b", txt):
             warn(f"narration [{cid}]: hyphenated '{hw}' may fail PocketSphinx --require-alignment (write as separate words)")
     if wait_opener_cues:
         warn(f"narration {', '.join(wait_opener_cues)} starts with abrupt 'Wait.' — Edge-TTS spikes loudness & shifts tone; bridge sentences naturally instead")
     if ai_tell_hits:
         warn(f"narration.md has AI/'wise-old-man' cliché phrasing ({', '.join(ai_tell_hits[:4])}) — rewrite naturally per human-writing / ai-tells.md")
+    if doc_hits:
+        enforce(f"narration.md reads like a documentary/essay ({', '.join(doc_hits[:3])}) — tell an active story instead of lecturing!")
     if hook_fillers >= 2 or total_fillers >= 3:
         warn("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
 
-    # 1. Check audio timing / Shorts 178s duration limit
+    # 1. Check audio timing / Shorts 178s duration limit & 4.0s retention ceiling
     timing_p = proj / "audio" / "timing.json"
     words_p = proj / "audio" / "words.json"
+    cue_durs: dict[str, float] = {}
     if timing_p.is_file():
         try:
             td = json.loads(timing_p.read_text(encoding="utf-8"))
             dur = float(td.get("duration", 0) or (td.get("cues", [{}])[-1].get("end", 0) if td.get("cues") else 0))
             if dur > 178.0:
                 fail(f"total audio duration {dur:.1f}s exceeds 178.0s YouTube Shorts limit")
+            for c_item in td.get("cues") or []:
+                cid = str(c_item.get("id") or "")
+                if cid and "start" in c_item and "end" in c_item:
+                    cue_durs[cid] = float(c_item["end"]) - float(c_item["start"])
         except Exception as e:
             warn(f"could not inspect audio/timing.json: {e}")
     elif words_p.is_file():
@@ -149,6 +195,9 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
             set_ids.add(sid)
             try:
                 vd = json.loads(vf.read_text(encoding="utf-8"))
+                sky_preset = str((vd.get("sky") or {}).get("preset") or "")
+                if sky_preset and sky_preset not in {"day", "sunset", "night", "nether", "cave", "end"}:
+                    fail(f"sets/{vf.name}: invalid sky.preset '{sky_preset}' (must be one of day/sunset/night/nether/cave/end)")
                 pal = vd.get("palette") or {}
                 for pk, full_blk in pal.items():
                     blk_id = str(full_blk).split("[")[0].replace("minecraft:", "")
@@ -156,14 +205,6 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                         fail(f"sets/{vf.name}: banned block '{blk_id}' (key '{pk}') causes mc-validate/STALE errors. Use glass/oak_log/gilded_blackstone.")
             except Exception as e:
                 fail(f"sets/{vf.name}: invalid JSON ({e})")
-
-    pjson_p = proj / "anim" / "project.json"
-    proj_cfg = {}
-    if pjson_p.is_file():
-        try:
-            proj_cfg = json.loads(pjson_p.read_text(encoding="utf-8"))
-        except Exception:
-            proj_cfg = {}
 
     # 3. Check sound.json tracks, sad-track non-loop rule, & run sound.py check
     sound_p = proj / "sound.json"
@@ -240,6 +281,10 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
         zone_streak = 0
         streak_start = ""
         has_explainer_ui = False
+        prev_set_name: str | None = None
+        prev_figs: set[str] = set()
+        prev_end_pos: dict[str, list[float]] = {}
+        prev_acts: dict[str, list[dict]] = {}
         for sid, sspec in sorted(shots.items()):
             s_set = sspec.get("set") or proj_cfg.get("defaultSet") or ""
             if sspec.get("set") and set_ids and sspec["set"] not in set_ids:
@@ -266,24 +311,41 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
             cam_spec = sspec.get("cam") or {}
             shot_preset = str(cam_spec.get("shot") or "")
             subj = cam_spec.get("subject")
-            if shot_preset in ("face_closeup", "reaction_closeup", "ecu_eye") and isinstance(subj, str) and not subj.startswith(("two:", "face:")):
-                sf = figs.get(subj) or {}
+            raw_tags = (sspec.get("raw") or {}).get("tags") or []
+            allow_sidelook = any(isinstance(t, str) and t == "allow_sidelook" for t in raw_tags)
+            tight_solo = {
+                "face_closeup", "reaction_closeup", "ecu_eye", "closeup", "dutch",
+                "dolly_zoom", "lead_front", "three_quarter", "low_angle", "hero", "high_angle",
+            }
+            if not allow_sidelook and shot_preset in tight_solo and isinstance(subj, str) and not subj.startswith("two:"):
+                sfid = subj[5:] if subj.startswith("face:") else subj
+                sf = figs.get(sfid) or {}
                 slook = sf.get("look")
                 if slook and slook != "cam":
                     sat = sf.get("at") or ((sf.get("walk") or {}).get("via") or [None])[0]
                     has_close_partner = False
                     if _is_v3(sat):
                         for oid, of in figs.items():
-                            if oid == subj:
+                            if oid == sfid:
                                 continue
                             oat = of.get("at") or ((of.get("walk") or {}).get("via") or [None])[0]
-                            if _is_v3(oat) and ((oat[0] - sat[0]) ** 2 + (oat[2] - sat[2]) ** 2) ** 0.5 <= 2.4:
+                            if _is_v3(oat) and ((oat[0] - sat[0]) ** 2 + (oat[2] - sat[2]) ** 2) ** 0.5 <= 1.6:
                                 has_close_partner = True
                                 break
                     if not has_close_partner:
-                        warn(f"autokey shot {sid}: tight solo preset '{shot_preset}' has '{subj}' looking away ({slook}) — keep 'look': 'cam' on tight 9:16 solo shots or frame both together (it depends on the scene)")
+                        enforce(f"autokey shot {sid}: tight solo preset '{shot_preset}' has '{sfid}' looking away ({slook}) — keep 'look': 'cam' on tight 9:16 solo shots or frame both together")
+
+            # Check 4.0s visual hold retention ceiling
+            dur = cue_durs.get(sid)
+            if dur is not None and dur > 4.0:
+                sub_parts = cam_spec.get("shots") or cam_spec.get("moves") or []
+                if len(sub_parts) < 2 and not sspec.get("reveal"):
+                    enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> 4.0s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
 
             all_actors = cast | set(figs.keys())
+            for cid in cast:
+                if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(cid)):
+                    enforce(f"autokey cast id '{cid}' must be kebab-case (^[a-z0-9]+(-[a-z0-9]+)*$, no underscores)")
             acts = sspec.get("acts") or {}
             sitting_actors = set()
             for afid, alist in acts.items():
@@ -296,8 +358,9 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                         fail(f"autokey shot {sid}: unknown act kind '{kind}' on '{afid}'")
                     if kind in ("crouch", "crouchRun") and mob_type != "player":
                         fail(f"autokey shot {sid}: '{kind}' on non-player '{afid}' (mob='{mob_type}') is banned — only 'player' mobs may crouch (use reach/headDrop/present)")
+                    if kind == "carry" and not a.get("baby"):
+                        enforce(f"autokey shot {sid}: 'carry' on '{afid}' has no 'baby' id (crosses empty arms inward!) — use 'hold' + props/held instead")
                     if kind == "rise":
-                        raw_tags = (sspec.get("raw") or {}).get("tags") or []
                         if not any(isinstance(t, str) and t.startswith(f"airborne:{afid}") for t in raw_tags):
                             fail(f"autokey shot {sid}: 'rise' on '{afid}' is a skydiving spin act (0.5 turns/sec) — never use 'rise' to stand a mob up off the ground (use keyframed tilt transitions)")
                     if kind in ("sit", "fallBack"):
@@ -309,6 +372,56 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
             if "speedlines" in sspec and "speedlines" not in raw:
                 raw = {**raw, "speedlines": sspec["speedlines"]}
             _validate_fx_dict(sid, raw, all_actors, set_ids, sitting_actors, cues.get(sid, ""), fail, warn)
+
+            # Check frozen mannequin shot (zero acts, zero movement, zero interactive FX)
+            has_motion = any(
+                bool(fv.get("walk"))
+                or (isinstance(fv.get("keys"), list) and len(fv["keys"]) >= 2 and _is_v3(fv["keys"][0].get("at"))
+                    and any(_is_v3(k.get("at")) and sum((k["at"][j] - fv["keys"][0]["at"][j]) ** 2 for j in range(3)) ** 0.5 >= 0.15 for k in fv["keys"][1:]))
+                for fv in figs.values()
+            )
+            has_acts = any(bool(v) for v in acts.values()) or bool(raw.get("acts"))
+            interactive_fx = {
+                "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
+                "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers",
+                "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
+                "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
+                "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
+                "chickHud", "signs", "texts", "eyes", "glints",
+            }
+            if figs and not (has_motion or has_acts or any(bool(raw.get(k)) for k in interactive_fx)):
+                enforce(f"autokey shot {sid}: frozen mannequin shot (no acts, no walk/keys movement, no interactive FX) — animate the character or props!")
+
+            # Continuous CAST_POP & teleport (> 1.0m without cut=True) checks
+            is_cut = bool(sspec.get("cut"))
+            cur_figs = set(figs.keys())
+            if prev_set_name is not None and not is_cut and str(s_set) == prev_set_name:
+                missing_cast = {
+                    fid for fid in (prev_figs - cur_figs)
+                    if not any(a.get("kind") == "poof" for a in prev_acts.get(fid, []))
+                }
+                if missing_cast:
+                    enforce(f"autokey shot {sid}: CAST_POP — {sorted(missing_cast)} disappeared in '{s_set}' without cut=True")
+                for fid in prev_figs & cur_figs:
+                    s0 = figs[fid].get("at") or ((figs[fid].get("walk") or {}).get("via") or [None])[0]
+                    p0 = prev_end_pos.get(fid)
+                    if _is_v3(s0) and _is_v3(p0):
+                        jump = ((float(s0[0]) - float(p0[0])) ** 2 + (float(s0[2]) - float(p0[2])) ** 2) ** 0.5
+                        if jump > 1.0:
+                            enforce(f"autokey shot {sid}: '{fid}' teleported {jump:.1f}m ({p0} -> {s0}) without cut=True")
+            next_end: dict[str, list[float]] = {}
+            for fid, fv in figs.items():
+                via = (fv.get("walk") or {}).get("via") or []
+                fkeys = fv.get("keys") or []
+                ep = via[-1] if via else (fkeys[-1].get("at") if fkeys else None) or fv.get("at")
+                if _is_v3(ep):
+                    next_end[fid] = [float(ep[0]), float(ep[1]), float(ep[2])]
+            prev_end_pos = next_end
+            prev_acts = acts
+            prev_set_name = str(s_set)
+            prev_figs = cur_figs
+
+            # Narration-to-visual action lock ("Believe me bro" guard)
             if sid in cues:
                 cwords = _norm_words(cues[sid])
                 for wref in _find_at_words(sspec):
@@ -321,6 +434,47 @@ def check_project(proj: Path) -> tuple[list[str], list[str]]:
                             bare = re.sub(r"[^a-z0-9']+", "", t.group(1).lower())
                     if bare and bare not in cwords:
                         fail(f"autokey shot {sid}: '@{wref}' not found in narration line [{sid}] ('{cues[sid]}')")
+
+                clow = cues[sid].lower()
+                all_act_kinds = {str(a.get("kind")) for lst in acts.values() for a in (lst or [])}
+                for m_it in ACTION_ITEM_VERBS_RE.finditer(clow):
+                    if not NEGATION_LOOKBACK_RE.search(clow[:m_it.start()]):
+                        has_item_vis = bool(
+                            sspec.get("props")
+                            or any(raw.get(k) for k in ("held", "items", "armor", "boots", "blockProps", "eggs", "volley"))
+                            or (all_act_kinds & {"reach", "present", "carry", "hold", "potionThrow", "throw", "patChest", "pose"})
+                        )
+                        if not has_item_vis:
+                            enforce(f"autokey shot {sid}: narration says '{m_it.group(0)}' without animated props/held/items/armor/reach — animate it (no 'believe me bro')!")
+                        break
+                for m_ch in ACTION_CHEST_VERBS_RE.finditer(clow):
+                    if not NEGATION_LOOKBACK_RE.search(clow[:m_ch.start()]):
+                        if not raw.get("chests") and not (all_act_kinds & {"reach", "tap"}):
+                            enforce(f"autokey shot {sid}: narration says '{m_ch.group(0)}' without raw.chests or reach act — use ShotBuilder action 'open_chest'!")
+                        break
+                for m_dr in ACTION_DOOR_VERBS_RE.finditer(clow):
+                    if not NEGATION_LOOKBACK_RE.search(clow[:m_dr.start()]):
+                        if not raw.get("doors") and not (all_act_kinds & {"knock", "reach"}):
+                            enforce(f"autokey shot {sid}: narration says '{m_dr.group(0)}' without raw.doors or knock/reach act — use ShotBuilder action 'open_door'!")
+                        break
+            for pr in sspec.get("props") or []:
+                pid = str((pr or {}).get("id") or "")
+                if pid and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", pid):
+                    enforce(f"autokey shot {sid}: prop id '{pid}' must be kebab-case (^[a-z0-9]+(-[a-z0-9]+)*$, no underscores)")
+                it = str((pr or {}).get("item") or "")
+                if it and not re.fullmatch(r"[a-z0-9_]+", it):
+                    fail(f"autokey shot {sid}: prop item '{it}' is invalid in VoxelSet props (must match ^[a-z0-9_]+$; use raw.held for 'fx:*' items)")
+            if sid in cues:
+                for m_cr in ACTION_CROUCH_VERBS_RE.finditer(clow):
+                    if not NEGATION_LOOKBACK_RE.search(clow[:m_cr.start()]):
+                        if not (all_act_kinds & {"crouch", "crouchRun", "kneel"}):
+                            enforce(f"autokey shot {sid}: narration says '{m_cr.group(0)}' without crouch/kneel act!")
+                        break
+                for m_wk in ACTION_WALK_VERBS_RE.finditer(clow):
+                    if not NEGATION_LOOKBACK_RE.search(clow[:m_wk.start()]):
+                        if not has_motion:
+                            enforce(f"autokey shot {sid}: narration says '{m_wk.group(0)}' while actors stand still — add 'walk' path or movement keys!")
+                        break
 
         if len(shots) >= 12 and len(seen_zones) <= 2:
             warn(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
@@ -495,12 +649,14 @@ def resolve_targets(arg: str | None) -> list[Path]:
 
 
 def main() -> int:
-    arg = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else None
+    strict = "--strict" in sys.argv[1:]
+    pos_args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    arg = pos_args[0] if pos_args else None
     targets = resolve_targets(arg)
     all_fails: list[str] = []
     all_warns: list[str] = []
     for p in targets:
-        f, w = check_project(p)
+        f, w = check_project(p, strict_flag=strict)
         all_fails.extend(f)
         all_warns.extend(w)
 

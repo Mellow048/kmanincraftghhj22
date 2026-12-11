@@ -46,9 +46,14 @@ def main() -> int:
     proj = ROOT / "projects" / slug
     staged = ROOT / "public" / "mc-preview" / slug / "short"
 
-    # 1. Sets + Preflight
+    # 1. Sets + Preflight (strict mode for frameworkVersion >= 2 projects)
     run([sys.executable, "scripts/mccheck/sets.py", slug], "sets.py")
-    run([sys.executable, "scripts/preflight.py", slug], "preflight.py")
+    ak_path = proj / "anim" / "autokey.json"
+    ak_ver = 1
+    if ak_path.is_file():
+        ak_ver = int(json.loads(ak_path.read_text(encoding="utf-8")).get("frameworkVersion") or 1)
+    pf_cmd = [sys.executable, "scripts/preflight.py", slug] + (["--strict"] if ak_ver >= 2 else [])
+    run(pf_cmd, "preflight.py")
 
     # 2. Freshness guards
     nar = proj / "narration.md"

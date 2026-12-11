@@ -1,64 +1,16 @@
 # RULES
 
-## HARD LIMITS (satu-satunya daftar; file lain merujuk ke sini, tidak mengulang)
-Batas ini tidak dilanggar demi selera. Semua hal lain (gerak, ukuran shot, panjang shot, transisi) adalah prinsip di
-`CINEMATOGRAPHY.md` dan boleh dilanggar kalau beat-nya menuntut.
+## Hard Engine & Story Limits (`preflight.py` & `ShotBuilder` enforced)
 
-**Teknis**
-1. Kaki di atas blok padat (bunga, rumput, karpet, slab di titik kaki = menembus). `mcq ground` memberi tinggi asli.
-2. Tidak ada yang tembus blok, tidak ada z-fighting.
-3. Kamera tidak pernah di dalam blok.
-4. Figur dan subjek di zona aman Shorts: x 4–84 %, y 8–75 % (bawah 25 % = tanah, atap, atau langit).
-5. Entri `compose` (see / min / count / open) tidak boleh dilemahkan supaya gate lolos: perbaiki kamera atau staging.
-6. Satu pemilik per shot (`build.py` berhenti kalau section menyentuh shot section lain).
-7. Keyer tidak menyentuh `src/`. Builder hanya MENAMBAH ke file renderer bersama (short lama harus render sama).
-8. Jangan membangun renderer pengganti seadanya kalau engine tidak ada (lihat R0 di SKILL.md): berhenti dan lapor.
-9. Tekstur Mojang tidak di-commit dan tidak dibagikan.
-10. Final 2K di-render per chunk (`render_final.mjs`), tidak pernah satu kali jalan.
-
-**Keputusan user**
-11. Gambar jatuh tepat pada katanya (`@word` = frame kata di `words.json`).
-12. Tidak ada figur yang beku: semua figur idle, termasuk figuran.
-13. Tanpa kartu judul, tanggal, atau tempat.
-14. Tanpa depth of field (lens McPost mati).
-15. Botak, kecuali cerita butuh rambut.
-16. Suara: VO mengalir tanpa jeda panjang; SFX dari sound Minecraft atau rekaman CC0, bukan sintetis; mix -14 LUFS,
-    true peak ≤ -1 dBTP, musik di-duck di bawah VO; stems `vo / sfx / music / mix_no_music / mix`.
-17. Kirim: keys 30 fps, final 60 fps; nama file final = judul upload (aman untuk Windows); caption green-screen
-    (skill `captions`, `--fps 60`) selalu ikut. ElevenLabs atau layanan berbayar lain: minta OK dulu.
-
-**Kebiasaan kerja (hemat, berlaku untuk sutradara dan semua agent)**
-- Jangan grep/baca `src/`: baca `ENGINE_API.md`; satu field `mcq.py keys <field>`, satu act `mcq.py acts <kind>`.
-- Tanya `mcq` (`shot | at | words | set | probe | ground | gate`), jangan buka JSON besar (direction, world, plan).
-- Gate dulu, gambar belakangan. Baca contact sheet (`sheet_*.png`, `board_*.png`), bukan still satu-satu.
-- Render panjang (draft, final, captions) = Bash `run_in_background`, bukan agent. Sutradara tidak memantau agent
-  background; ia membaca laporan akhirnya.
-- Output pendek (`tail`/`grep`), Edit bukan Write seluruh file, jangan Read ulang file yang baru diedit.
-- Agent yang konteksnya sudah besar: tulis `STATUS.txt`, lalu agent BARU melanjutkan (lebih murah daripada terus tumbuh).
-- Biaya diukur, bukan dipakai sebagai rem: `python scripts/mcshort/token_report.py since <mulai fase>` → `STATE.md`.
-
-## Format SCRIPT.md
-```
-# <Judul kerja>
-WORLD RULE: <1 kalimat>            (opsional untuk script dari user)
-## VOICEOVER
-B01 | In this town, EVERYONE is born with a timer above their head.
-B02 | ...
-## TRANSLATION (ID)                 (opsional)
-## TITLES                           (opsional)
-```
-- Script dari user: disalin apa adanya. Yang boleh ditambah hanya id beat `Bxx | ` di depan baris dan judul bagian
-  di atas. Kata-katanya tidak diubah satu huruf pun, juga tidak dinilai.
-- Script tulisan Claude (`script-writer`): gaya di `VOICE.md`; ditulis sekali, user membaca, lanjut.
-- Jumlah kata + estimasi durasi (`scripts/word_count.mjs`) hanya dilaporkan satu baris, tidak pernah memblokir.
-  Durasi video = durasi VO terkunci.
-
-## Originality (info, bukan gate)
-- `SERIES_LOG.md`: satu baris per short saat script dipakai. Kalau situasi + hasil mirip salah satu dari 3 short
-  terakhir format yang sama, tulis satu baris peringatan ke user. Tidak ada FAIL.
-- Saat Claude menulis dari script referensi: `node SKILL/scripts/overlap_check.mjs SCRIPT.md refs/` sebagai info.
-  Yang tidak boleh: menyalin kalimat, twist, nama karakter, atau kalimat tanda tangan creator lain.
-
-## Visual
-- Tiap karakter utama memakai skin dari `CAST.md`; ciri skin terbaca di close-up pertamanya.
-- 9:16 (1080×1920) untuk Shorts. Tanpa logo Mojang/Minecraft, brand asli, atau karakter/IP milik orang lain.
+1. **Ground & Collisions:** Feet sit cleanly on solid blocks (`FLOAT` / `SUNK` / `CLIP` banned). Camera never enters solid voxels (`CAM_SOLID`) or live actor bodies.
+2. **9:16 Safe Zone & Eyelines:** Keep lead subjects cleanly framed (`HEAD_CUT` / `SAFE_ZONE`). On zoomed solo `9:16` shots, keep `"look": "cam"` (never twist solo faces sideways off-screen); use `two_shot` / `over_shoulder` when framing two actors looking at each other.
+3. **Continuous Cast & Motion:** Never disappear/pop characters (`CAST_POP`) or teleport `> 1.0m` without `cut=True`. Chain movement cleanly with `"at": "prev"` and `walk: {"via": ["prev", target]}`.
+4. **Zero Frozen Mannequins:** Every shot must have real acting (`acts`), character movement (`walk`/`keys`), or interactive world/UI FX.
+5. **Only Players Crouch:** Never apply `crouch` or `crouchRun` to Iron Golems, Villagers, Zombies, or other non-player mobs. Use `reach`, `headDrop`, `nod`, or `present`.
+6. **Show, Don't Tell & 100/100 Narration-to-Video Match (Ban Mismatches — Do Not Render Until 100/100):** Every item pickup, theft, handoff, gear equip, door/chest open, or movement spoken in narration must visibly animate on screen at `@word` (use `ShotBuilder` `actions=[...]`; never use `carry` without `baby`, use `hold`). **Ban narration-to-video mismatches:** if every frame does not qualify **100/100** against the narration (`preflight.py`, `gate.py`, and visual frame check), **DO NOT render** — fix and re-verify first!
+7. **Focus on Named Places/Objects & Frame Multi-Object Lists Cleanly:** When narration refers to places or objects (e.g., *golem* -> *forest/trees* -> *wall/bridge*), point the camera at **those exact places/objects** (`subject={"at": ...}` or `sub_shots`), NOT locked on a person. When many items/objects are mentioned together (*fish, coconut, house*), do **NOT** jump the camera frantically — use a **wide/group shot** (`wide`, `subject={"targets": [...]}`) showing every object together at once (especially if small), choosing what reads best for the scene.
+8. **3–4 Second Visual Ceiling:** Keep visual setups changing every `1.5–3.8s` (split long lines or use `sub_shots=[...]`, without frantic jumping on object lists).
+9. **Hook First & No Documentary Lecturing:** Drop straight into the conflict/paradox in `0–3s`; never open with `"Today we"`, `"In this video"`, or `"Have you ever wondered"`, and never pad with `"nobody knew"` or essay transitions.
+10. **Distinct Locations (`SCENE_REUSE`):** Spread beats across distinct town districts or isolated sets (`2–3` beats max per spot depending on the scene).
+11. **Audio & Framing Discipline:** `<= 178.0s` total Shorts duration, `-14 LUFS`, `in_this_town_sad.m4a` ALWAYS `"loop": false`, `lens`/DoF off, and no unrequested `"like and subscribe"` endings.
+12. **Technical Guardrails:** `ShotBuilder.floor_crack(...)` (`blockfx` + `outlines`) for ground fissures (`cracks` is wall-only); `SAFE_BLOCKS` only (no multipart `iron_bars`/`oak_fence`/`bell`); never use `rise` to stand a grounded mob up; never edit `src/` from a project script; Mojang textures stay gitignored.

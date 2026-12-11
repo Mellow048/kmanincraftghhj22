@@ -1,0 +1,134 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-our-own-golem-steals-every-night",
+  "mix": "projects/in-this-town-our-own-golem-steals-every-night/audio/mix.mp3",
+  "seconds": 78.7,
+  "built_from": {
+    "timing.json": "ad4b7bc7cbb8e3c9f5f4f4d93f64c653531e16ff",
+    "sound.json": "33c2a0f2f86c7040835492b0caf594c0691788f2",
+    "narration.mp3": "c0f33f034e2993d81f4a8d487a6eec811e789755"
+  },
+  "mix_sha1": "0c8c4b0650760ea27c766d398e4ec244c05f6df0",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "05",
+      "mood": "curious",
+      "at": 10.1
+    },
+    {
+      "from": "11",
+      "mood": "tense",
+      "at": 25.07
+    },
+    {
+      "from": "14",
+      "mood": "sneak",
+      "at": 32.53
+    },
+    {
+      "from": "18",
+      "mood": "wonder",
+      "at": 41.8
+    },
+    {
+      "from": "21",
+      "mood": "tense",
+      "at": 48.93
+    },
+    {
+      "from": "25",
+      "mood": "sad",
+      "at": 58.8,
+      "track": "assets/music/in_this_town_sad.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 4,
+  "measured": {
+    "musicUnderVoiceDb": 17.0,
+    "secondsWithoutMusic": 0.3,
+    "bedsUnderVoiceDb": 24.8,
+    "sfx": 46,
+    "sfxPerMinute": 35.1,
+    "sfxKinds": 21,
+    "longestGapSeconds": 3.7,
+    "longestGapAt": 15.8,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.0,
+    "voiceOverRestWorstDb": 5.0,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.0,
+        "t": 77.8,
+        "cue": "31",
+        "sounding": [
+          "chime",
+          "sparkle"
+        ]
+      },
+      {
+        "db": 5.4,
+        "t": 0.2,
+        "cue": "01",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 6.6,
+        "t": 74.9,
+        "cue": "30",
+        "sounding": [
+          "cheer"
+        ]
+      },
+      {
+        "db": 6.7,
+        "t": 55.9,
+        "cue": "23",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 72.2,
+        "cue": "29",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 4.1,
+        "cue": "02",
+        "sounding": [
+          "bonk"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.6,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}

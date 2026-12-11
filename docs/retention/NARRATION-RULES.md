@@ -1,8 +1,6 @@
 # NARRATION RULES — talk like a person, not a summary
 
-> **Topic films.** This page is written for the base 20-second short. A topic can replace the length and the beat map
-> (`topics/in-this-town/SCRIPT.md` has an 18-beat, 700-word sheet). The voice rules still hold: plain words, one teller,
-> nothing the picture does not show.
+> **Channel Lengths:** Shorts here run `50–165s` depending on topic (`in-this-town`, `explainer`, `server-lore`), capped strictly under `178.0s`. Follow your channel's `topics/<topic>/SCRIPT.md` beat arc while keeping every single line aligned with the voice rules below.
 
 This is the voice contract. Read it before writing a line. If a line breaks a rule here, rewrite the line.
 
@@ -74,16 +72,15 @@ Good:
 
 ## 3. Write the line
 
-1. **One teller.** Pick "I" or "he/she". Stay there for the whole film.
-2. **One tense.** Present tense by default. Do not slide between past and present.
-3. **One idea per line.** 3–10 words. Twelve is the hard ceiling.
-4. **Plain words.** Dark. Quiet. Wrong. Empty. Cold. Not foreboding, malevolent, ethereal or ominous.
-5. **Say the thing.** "The door was open." Not "The door stood ajar, a silent invitation."
-6. **Do not describe what we can see.** The image shows the action. The voice says what it means, what it costs, or what happens next.
-7. **One name per person.** "The boy" or "Miles". Not "the child", "the lad" and "the youth" in alternating lines.
-8. **No stacked metaphors.** One plain comparison at most, and only if a 9-year-old gets it in one beat.
-9. **No rhetorical questions** unless the next shot answers them.
-10. **Read it out loud.** If you run out of breath, cut it. If it sounds like a trailer, rewrite it.
+1. **Throw the main idea first (Hook in 0–3s).** Start straight in the paradox, personal rule, or conflict (`"Printing free emeralds turned one loaf of bread into a sixty four coin ripoff."`). Never warm up with `"In this video"`, `"Today we"`, `"Have you ever wondered"`, or background tours.
+2. **Tell a story, never a documentary.** Drive every beat with a character's desire -> obstacle -> visible reaction -> consequence (`Action -> Reaction -> Consequence`). Ban essay transitions (`"for example"`, `"in other words"`, `"as a result"`, `"historically"`, `"studies show"`).
+3. **One teller, one tense.** Pick `"I"` or `"he/she"` and stay there. Stay in one tense (`past` for personal `in-this-town`/`server-lore` stories, or `present` for live demonstrations) — do not slide between past and present.
+4. **One visual beat every 1.5–3.8 seconds.** Keep cues `6–14` words (`<= 16` max). If a line takes longer than `3.8s`, split it into two cues OR split the visuals with `sub_shots=[...]`.
+5. **No "Believe Me Bro" & 100/100 Visual Match (Ban Mismatches — Never Render Until 100/100).** Never say `"he picked up the bag"`, `"she handed me the emerald"`, `"he stole the lantern"`, or `"he ran into the dark trees"` unless that exact pickup/handoff/object/place visibly appears on screen in `ShotBuilder` (`actions=[...]`, `walk`, `doors`, `chests`, `subject={"at": ...}` / `{"targets": [...]}`). When naming places or objects, the camera focuses on them (and uses a readable wide/group shot when many small objects are named together instead of frantic camera jumping). If any frame fails 100/100 match, do NOT render — fix first.
+6. **Plain words.** Dark. Quiet. Wrong. Empty. Cold. Not foreboding, malevolent, ethereal, or ominous.
+7. **One name per person.** `"The boy"` or `"Miles"`. Not `"the child"`, `"the lad"`, and `"the youth"` in alternating lines.
+8. **No rhetorical filler questions** unless the very next visual beat pays them off.
+9. **Read it out loud.** If you run out of breath, or if it sounds like a trailer or wise old man, rewrite it.
 
 ---
 
@@ -154,50 +151,39 @@ Write the script. Then cut it in half.
 2. **Cut every adjective that does not change the meaning.** "Dark hallway" → "hallway". The image is already dark.
 3. **Cut every line that explains the last line.** The audience is not stupid.
 4. **Read the rest out loud.** Any line that makes you pause or perform is too fancy. Say it like a person.
-5. **Count the lines.** A 20-second film usually needs 4–7. If you have 12, you are writing an audiobook, not a short.
+5. **Match visual cuts to pacing.** Keep each spoken cue tight (`1.5–3.8s`, or split with `sub_shots=[...]`) so the screen never stalls for `4+` seconds on one static setup.
 
 ---
 
 ## 8. Worked example
 
-A bad script for a 20-second film:
+A bad script opening (documentary + wise-old-man + "believe me bro"):
 
-> He is a poor boy. She is a rich girl. He walks into the room. She looks at him. He picks up the coin. She says no. He does not listen. This wasn't just a coin. It was a choice. Little did he know...
+> Today we are exploring why inflation happens in small towns. Little did the boy know, this wasn't just an emerald. He picked up his bag and put on his armor, feeling a sense of dread.
 
-Why it fails: it is an action list, it switches tellers, it uses a wise-old-man line, and it tells us what to feel.
+A good script opening (main idea first + plain words + concrete visual):
 
-A good script:
-
-> She has everything.
-> He has a coin.
-> She says, "Not yours."
-> He picks it up anyway.
-> The room goes quiet.
-> She smiles.
-> He shouldn't have picked it up.
-
-Why it works: short lines. One teller. Plain words. The actions are decisions, not choreography. The last line is a turn, not a moral.
+> Printing free emeralds turned one loaf of bread into a sixty four coin ripoff.
+> I opened the cottage door holding one emerald that used to buy dinner.
+> Inside the market lab, dumping fifty extra gems pushed every price straight up.
 
 ---
 
 ## 9. Where the script lives
 
 Every new film gets a `narration.md` (copied by `npm run new`). Put the spoken
-lines in one block like this:
+lines in numbered `[01]` cues inside a `narration` block:
 
 ````markdown
 ```narration
-The light was on.
-He should have stayed in bed.
-The door opened by itself.
-Something was already in the hall.
+# clip 01-hook
+[01] Printing free emeralds turned one loaf of bread into a sixty four coin ripoff.
+[02] I opened the cottage door holding one emerald that used to buy dinner.
 ```
 ````
 
-One line per beat, in order. `npm run check` lints the block and warns about
-lines over 12 words, banned phrases, and scripts with more than 9 lines. It
-cannot hear tone — that is still your job. Read the block out loud before you
-call it done.
+`npm run preflight` (`scripts/preflight.py`) lints the block for weak documentary openers,
+AI clichés, action-visual mismatches, and `> 4.0s` visual stalls. Read every line out loud before locking audio.
 
 ---
 

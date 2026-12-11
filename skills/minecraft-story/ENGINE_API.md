@@ -5,6 +5,8 @@ later short), never patch src/ from a keying agent.
 
 ## Shot dict (direction.json `shots[sid]`)
 `cam` [{f, pos, look, fov, ease, cut?}] · `mobs`/`cast` {id: [PathKey {f, at, facing, look?, hidden?, scale?, ease}]} · `acts` {id: [Act]} · `dissolve` · `dof` 0 always. Facing yaw: 0 = +z, -90 = +x, 90 = -x, 180 = -z.
+`ShotBuilder` `subject` targets: `"<actorId>"`, `"face:<id>"`, `"two:<a,b>"`, `"group:<a,b,c>"`, `{"at": [x,y,z], "h": ..., "w": ...}` (place/object focus), or `{"targets": [...], "pad": ...}` / `{"box": [minV3, maxV3]}` (wide group framing showing multiple objects at once).
+**Hold vs Carry:** NEVER use `carry` without a `baby` mob (it crosses empty arms inward!). Use `{"kind": "hold", "item": "..."}` + `props`/`held` (Iron Golems mount held props at the bottom-front of their 30-px fist `[0, 27.2, -3.8]`).
 
 ### ShotDirection (57)
 - `cam` CamKey[]

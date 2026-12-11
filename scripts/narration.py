@@ -701,9 +701,14 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
     over = [g for g in int_gaps if max_pause > 0 and g[0] > max(0.55, max_pause + 0.15)]
     for g, w0, w1, at_s in over:
         print(f"  ! long internal pause {g:.2f}s at {at_s:.2f}s ({w0} -> {w1})")
-    long = [c for c in cues if c["end"] - c["start"] > 6.0]
+    long = [c for c in cues if c["end"] - c["start"] > 3.8]
     for c in long:
-        print(f"  ! {c['id']} runs {c['end']-c['start']:.1f}s — split the line into two shots")
+        print(f"  ! {c['id']} runs {c['end']-c['start']:.1f}s (> 3.8s retention limit) — split into two cues OR use sub_shots=[...] in build_autokey.py!")
+    if cues:
+        h_dur = cues[0]["end"] - cues[0]["start"]
+        h_words = len(spoken_words(cues[0]["text"]))
+        if h_dur > 3.5 or h_words > 15:
+            print(f"  ! HOOK {cues[0]['id']} is {h_dur:.1f}s ({h_words} words) — tighten hook so main idea hits in <= 3.5s!")
     print(f"  wrote {os.path.relpath(out, ROOT)}" + (f" and public/{audio_rel}" if audio_rel else ""))
 
 

@@ -166,12 +166,11 @@ const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultT
 export const mobActs = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, acts: Act[] | undefined, frame: number) =>
   model.rig === "humanoid" ? actOffsets(acts, frame, at, yawRad, parts.get("right_arm")?.position.y ?? 2, isZombie(model)) : null;
 
-/** motion "vanilla" idle head: like a mob's random look-around, it turns to a new spot every ~2.5 s (about a third of
- *  them straight ahead), gets there in ~0.4 s and holds still (yaw, pitch in rad) */
+/** motion "vanilla" idle head: subtle micro-glances mostly straight ahead (±8 deg max), preventing side-look spam in 9:16 */
 const glance = (age: number, seed: number): [number, number] => {
-  const H = 50, t = age + seed * 37, i = Math.floor(t / H), u = Math.min(1, (t - i * H) / 8), k = u * u * (3 - 2 * u);
+  const H = 60, t = age + seed * 37, i = Math.floor(t / H), u = Math.min(1, (t - i * H) / 10), k = u * u * (3 - 2 * u);
   const r = (n: number, j: number) => { const x = Math.sin(n * 12.9898 + seed * 78.233 + j * 4.1) * 43758.5453; return x - Math.floor(x); };
-  const at = (n: number): [number, number] => (r(n, 0) < 0.35 ? [0, 0] : [(r(n, 1) * 2 - 1) * 0.6, (r(n, 2) * 2 - 1) * 0.12 - 0.02]);
+  const at = (n: number): [number, number] => (r(n, 0) < 0.65 ? [0, 0] : [(r(n, 1) * 2 - 1) * 0.14, (r(n, 2) * 2 - 1) * 0.08 - 0.01]);
   const a = at(i - 1), b = at(i);
   return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 };
@@ -676,16 +675,27 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     // a bending arm: the prop rides the forearm (the lower bone sits at the elbow)
     const b = arm.userData.bend as Bend | undefined, part: THREE.Object3D = b?.low ?? arm;
     const by = b?.at ?? 0;
-    if (model.rig === "humanoid" && g === "block") {
+    const isGolem = model.defaultTexture === "entity/iron_golem/iron_golem";
+    if (isGolem) {
+      if (g === "block") {
+        held.position.set(0, 26.5 - by, -4.5); held.rotation.set(0, 0.45, 0); held.scale.setScalar(1.45);
+      } else if (g === "hang") {
+        // Iron Golem arm spans y=-2.5..27.5, z=-3..3; hang clearly from front-bottom of fist instead of inside upper arm
+        held.position.set(0, 27.2 - by, -3.8); held.rotation.set(0, 0, 0); held.scale.setScalar(1.45);
+      } else {
+        const x = new THREE.Vector3(...h.x), y = new THREE.Vector3(...h.y);
+        held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(0, 26.5 - by, -3.6);
+        held.matrix.decompose(held.position, held.quaternion, held.scale);
+        held.scale.multiplyScalar(1.35);
+      }
+    } else if (model.rig === "humanoid" && g === "block") {
       // a small cube just past the fist (its base against the fist's end), a little forward, turned to read as a cube
       held.position.set(-1, 10.15 - by, -1.2); held.rotation.set(0, 0.45, 0); held.scale.setScalar(1);
     } else if (model.rig === "humanoid" && g === "hang") {
       held.position.set(-1, 10.2 - by, -0.2); held.rotation.set(0, 0, 0); held.scale.setScalar(1);
     } else {
       const x = new THREE.Vector3(...h.x), y = new THREE.Vector3(...h.y);
-      const isGolem = model.defaultTexture === "entity/iron_golem/iron_golem";
-      const [hx, hy, hz] = isGolem ? [0, 26, -2.5] : h.at;
-      held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(hx, hy - by, hz);
+      held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(h.at[0], h.at[1] - by, h.at[2]);
       held.matrix.decompose(held.position, held.quaternion, held.scale);
     }
     held.userData.baseScale = held.scale.x;

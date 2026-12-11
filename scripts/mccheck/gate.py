@@ -855,16 +855,23 @@ def run(base, only=None, step=3, verbose=False, out=print):
                     out(f"FAIL {curr_s['shotId']} CAM_TELEPORT jumped pos {pj:.2f}m / look {lj:.2f}m from {prev_s['shotId']} (chain with from='prev' + fly, or set explicit cut=true if <= {max_cuts})")
             # ---- CAST_POP: ban disabling/enabling/teleporting visible characters mid-take on the same set
             if prev_s["environmentId"] == curr_s["environmentId"] and pc and cc:
-                pmobs = {m["id"]: m for m in (pd.get("mobs") or []) if m.get("id") and m.get("keys")}
-                cmobs = {m["id"]: m for m in (cd.get("mobs") or []) if m.get("id") and m.get("keys")}
+                def _mob_keys(dir_d):
+                    raw_m = dir_d.get("mobs") or {}
+                    if isinstance(raw_m, dict):
+                        return {mid: ks for mid, ks in raw_m.items() if isinstance(ks, list) and ks}
+                    return {m["id"]: m["keys"] for m in raw_m if isinstance(m, dict) and m.get("id") and m.get("keys")}
+                pmobs = _mob_keys(pd)
+                cmobs = _mob_keys(cd)
+                p_acts_map = pd.get("acts") or {}
+                c_acts_map = cd.get("acts") or {}
                 for mid in sorted(set(pmobs) | set(cmobs)):
-                    p_st = path_at(pmobs[mid]["keys"], max(0, np_f - 1)) if mid in pmobs else None
-                    c_st = path_at(cmobs[mid]["keys"], 0) if mid in cmobs else None
-                    p_acts = {a.get("kind") for a in (pmobs.get(mid, {}).get("acts") or [])}
-                    c_acts = {a.get("kind") for a in (cmobs.get(mid, {}).get("acts") or [])}
+                    p_st = path_at(pmobs[mid], max(0, np_f - 1)) if mid in pmobs else None
+                    c_st = path_at(cmobs[mid], 0) if mid in cmobs else None
+                    p_acts = {a.get("kind") for a in (p_acts_map.get(mid) or [])}
+                    c_acts = {a.get("kind") for a in (c_acts_map.get(mid) or [])}
                     if p_st and c_st:
                         mj = math.dist(p_st["at"], c_st["at"])
-                        if mj > 1.8:
+                        if mj > 1.0:
                             total_fail += 1
                             out(f"FAIL {curr_s['shotId']} CAST_POP actor '{mid}' jumped {mj:.2f}m from {prev_s['shotId']} without cut=true")
                     elif p_st and not c_st:
