@@ -2,8 +2,15 @@
 """
 31-shot continuous choreography for `in-this-town-our-own-golem-steals-every-night` (`frameworkVersion: 2`).
 
-Uses only 3 intentional hard cuts (05 dawn reveal, 08 forge confrontation, 29 healed-golem reveal)
-and seamless continuous camera/actor paths ("at": "prev" / "walk": {"via": ["prev", ...]}) everywhere else.
+100/100 narration-to-video match:
+  - Shot 01: Nighttime hook (`village-night`): golem actually steals glowing fx:lantern off street post at night!
+  - Shots 02..04: Morning thefts (`village-day`): kid opens porch chest (empty), baker stares at empty iron rack, wide group shot of all bare lantern posts down the street!
+  - Shots 05..07: Pre-sunrise suspect (`cycle` 0.93..0.98): golem stomps past porch with glowing lantern (using `hold`, never `carry`), pans to dark pine woods, pushes onto cracked chest (`golem-med`).
+  - Shots 08..14: Mayor + sword, kid pockets spare ingot, sunset forge mob (`village-sunset`), group torch + sword raise, kid crouches into shadows.
+  - Shots 15..29: Pine canyon (`canyon-night`), lantern-lit towering wall focus, iron-braced broken canyon bridge focus, zombie ambush, townsfolk drop swords, kneeled golem with poppy, kid repairs him with hidden ingot -> golden sparks heal all cracks as night melts into dawn (`29` in `canyon-sunrise` + `cycle`).
+  - Shots 30..31: Sunrise town beside us + golem kneels and places poppy in kid's hand (`fadeBlack`).
+
+Uses only 3 intentional hard cuts (`02` morning, `05` pre-sunrise porch, `15` pine canyon).
 """
 from __future__ import annotations
 
@@ -35,74 +42,88 @@ def main() -> None:
     sb = ShotBuilder("in-this-town", cast=CAST, default_set="village-day")
 
     # =========================================================================
-    # ACT I: THE MORNING THEFTS (01..07 | 0.00s -> 17.53s)
+    # ACT I: NIGHT THEFT HOOK & MORNING EVIDENCE (01..07 | 0.00s -> 17.53s)
     # =========================================================================
 
     # 01 (2.03s, 61f): "In this town, our own golem steals every night."
     sb.add_shot(
         "01",
-        shot="medium",
-        subject="kid",
-        fov=44,
-        fov_to=40,
-        card="Hook: kid on cottage porch watching golem walk away down lane holding glowing lantern",
+        set_name="village-night",
+        shot="three_quarter",
+        subject="golem",
+        azimuth=-24,
+        azimuth_to=-10,
+        min_d=5.2,
+        fov=46,
+        fov_to=41,
+        card="Night hook: golem plucks glowing lantern right off village post [-15,2,1] and walks away",
         figs={
-            "kid": {"at": [-21.0, 0.0, 1.4], "facing": -35, "look": "cam"},
-            "golem": {"walk": {"via": [[-14.5, 0.0, 3.8], [-11.5, 0.0, 3.2]], "frames": [0, 58]}, "facing": -90},
+            "golem": {"walk": {"via": [[-15.8, 0.0, 2.7], [-11.8, 0.0, 2.8]], "frames": [12, 58]}, "facing": -90},
         },
         acts={
-            "kid": [
-                {"kind": "expr", "f": 0, "expr": "worried", "len": 61},
-                {"kind": "point", "f": 18, "target": [-12.5, 1.4, 3.4], "len": 26},
+            "golem": [
+                {"kind": "reach", "f": 4, "target": [-15.0, 2.3, 1.0], "len": 16},
+                {"kind": "hold", "f": 16, "item": "fx:lantern", "len": 44},
+                {"kind": "stomp", "f": 24, "len": 28},
             ],
-            "golem": [{"kind": "stomp", "f": 12, "len": 28}],
         },
-        props=[{"id": "glnt1", "item": "fx:lantern", "heldBy": "golem"}],
-        raw={"tags": ["lead:kid"]},
+        actions=[{"do": "pickup", "who": "golem", "item": "fx:lantern", "from": [-15.0, 2.3, 1.0], "f": 10}],
+        raw={"sky": {"moon": [0.35, 0.30, -1.0], "stars": 140}, "tags": ["lead:golem"]},
     )
 
-    # 02 (3.00s, 90f): "Every morning, I open my porch chest and find nothing inside."
+    # 02 (3.00s, 90f) [HARD CUT #1 — morning]: "Every morning, I open my porch chest and find nothing inside."
     sb.add_shot(
         "02",
+        set_name="village-day",
         shot="three_quarter",
-        subject="kid",
-        azimuth=-68,
-        azimuth_to=-54,
+        subject={"targets": ["kid", [-19.5, 0.5, 0.2]], "h": 1.9, "pad": 1.2, "facing": 0},
+        cut=True,
+        blend=0.0,
+        azimuth=16,
+        azimuth_to=6,
+        min_d=4.6,
         fov=46,
         fov_to=40,
-        card="Kid turns to porch chest, opens lid wide, sees nothing inside (headGrab + shock)",
+        card="Morning: kid opens porch chest [-19.5,0,0.2] -> camera pushes into open empty chest & shocked kid",
         figs={
-            "kid": {"walk": {"via": ["prev", [-20.0, 0.0, 1.1]], "frames": [0, 26]}, "facing": -75, "look": "cam"},
-            "golem": {"walk": {"via": ["prev", [-9.0, 0.0, 2.8]], "frames": [0, 82]}, "facing": -90},
+            "kid": {"walk": {"via": [[-21.5, 0.0, 1.1], [-20.7, 0.0, 0.8]], "frames": [0, 22]}, "facing": -75, "look": [-19.5, 0.5, 0.2]},
+            "golem": {"walk": {"via": [[-10.5, 0.0, 2.8], [-6.5, 0.0, 2.6]], "frames": [0, 82]}, "facing": -90},
         },
         acts={
             "kid": [
-                {"kind": "expr", "f": 0, "expr": "worried", "len": 32},
-                {"kind": "expr", "f": 33, "expr": "shock", "len": 57},
-                {"kind": "headGrab", "f": 46, "len": 32},
+                {"kind": "expr", "f": 0, "expr": "worried", "len": 40},
+                {"kind": "expr", "f": 41, "expr": "shock", "len": 49},
+                {"kind": "headGrab", "f": 50, "len": 32},
             ],
-            "golem": [{"kind": "carry", "f": 6, "len": 40}],
+            "golem": [{"kind": "hold", "f": 0, "item": "fx:lantern", "len": 88}],
         },
-        actions=[{"do": "open_chest", "at": [-19, 0, 0], "who": "kid", "f": 28}],
+        actions=[{"do": "open_chest", "at": [-19.5, 0, 0.2], "who": "kid", "f": 22}],
         props=[{"id": "glnt2", "item": "fx:lantern", "heldBy": "golem"}],
-        raw={"tags": ["ignore:golem"]},
+        sub_shots=[
+            {"shot": "three_quarter", "subject": {"targets": ["kid", [-19.5, 0.5, 0.2]], "h": 1.9, "pad": 1.2, "facing": 0},
+             "start": 0, "end": 46, "azimuth": 16, "azimuthTo": 8, "fov": 46, "fovTo": 42},
+            {"shot": "medium", "subject": {"at": [-19.8, 0.5, 0.35], "h": 1.5, "w": 2.2, "facing": 0},
+             "start": 46, "end": "end", "azimuth": 8, "azimuthTo": 0, "fov": 39, "fovTo": 35},
+        ],
+        raw={"tags": ["lead:kid", "ignore:golem"]},
     )
 
     # 03 (2.57s, 77f): "Across the lane, the baker stares at her empty iron rack."
     sb.add_shot(
         "03",
         shot="two_shot",
-        subject="two:baker,girl",
+        subject={"targets": ["baker", [-12.5, 1.0, -1.2]], "h": 2.2, "pad": 1.1, "facing": 0},
         blend=0.0,
-        azimuth=-18,
-        azimuth_to=-6,
-        fov=46,
-        fov_to=41,
-        card="Baker beside her empty outdoor barrel/iron rack reacting in dismay as kid & girl look on",
+        azimuth=4,
+        azimuth_to=14,
+        min_d=5.6,
+        fov=52,
+        fov_to=44,
+        card="Across the lane: baker stares at her empty iron rack [-12.5,1,-2] in dismay",
         figs={
-            "baker": {"at": [-4.4, 0.0, -0.4], "facing": -25, "look": [-3.0, 0.9, -1.6]},
-            "girl": {"walk": {"via": [[-7.2, 0.0, 1.6], [-5.6, 0.0, 1.0]], "frames": [0, 52]}, "facing": -70, "look": "baker"},
-            "kid": {"walk": {"via": ["prev", [-12.0, 0.0, 1.8]], "frames": [0, 72]}, "facing": -90, "look": "baker"},
+            "baker": {"at": [-11.8, 0.0, 0.4], "facing": 150, "look": [-12.5, 1.2, -2.0]},
+            "girl": {"walk": {"via": [[-16.4, 0.0, 2.5], [-13.4, 0.0, 2.2]], "frames": [0, 52]}, "facing": -120, "look": [-12.5, 1.2, -2.0]},
+            "kid": {"walk": {"via": ["prev", [-16.6, 0.0, 2.4]], "frames": [0, 72]}, "facing": -90, "look": "baker"},
             "golem": {"walk": {"via": ["prev", [-1.5, 0.0, 2.4]], "frames": [0, 72]}, "facing": -90},
         },
         acts={
@@ -115,54 +136,66 @@ def main() -> None:
                 {"kind": "headDrop", "f": 48, "len": 24},
             ],
             "kid": [{"kind": "lean", "f": 24, "len": 28}],
-            "golem": [{"kind": "carry", "f": 12, "len": 36}],
+            "golem": [{"kind": "hold", "f": 0, "item": "fx:lantern", "len": 75}],
         },
         props=[{"id": "glnt3", "item": "fx:lantern", "heldBy": "golem"}],
-        raw={"tags": ["ignore:golem", "ignore:kid"]},
+        sub_shots=[
+            {"shot": "two_shot", "subject": {"targets": ["baker", [-12.5, 1.0, -1.2]], "h": 2.2, "pad": 1.1, "facing": 0},
+             "start": 0, "end": 44, "azimuth": -18, "azimuthTo": -10, "fov": 52, "fovTo": 44, "min_d": 5.6},
+            {"shot": "medium", "subject": {"at": [-12.5, 0.9, -1.2], "h": 2.1, "w": 3.2, "facing": 0},
+             "start": 44, "end": "end", "azimuth": -10, "azimuthTo": 2, "fov": 40, "fovTo": 36},
+        ],
+        raw={"tags": ["lead:baker", "ignore:golem", "ignore:kid"]},
     )
 
     # 04 (2.50s, 75f): "Down the street, even the glowing lanterns vanished from their posts."
     sb.add_shot(
         "04",
         shot="wide",
-        subject="girl",
-        azimuth=-28,
-        azimuth_to=-14,
-        fov=48,
-        fov_to=42,
-        card="Kid & girl walk down lane pointing up at bare empty oak_log lantern posts",
+        subject={"targets": [[1.0, 2.5, 0.7], [3.0, 2.5, 0.7], [5.0, 2.5, 0.7]], "h": 2.6, "pad": 0.4, "facing": 0},
+        azimuth=-8,
+        azimuth_to=8,
+        min_d=8.2,
+        fov=60,
+        fov_to=54,
+        card="Group wide shot framing all 3 bare empty lantern posts [1, 3, 5] down the lane together",
         figs={
-            "girl": {"walk": {"via": ["prev", [-0.4, 0.0, 1.5]], "frames": [0, 52]}, "facing": -50, "look": [-1.0, 2.3, 0.0]},
-            "kid": {"walk": {"via": ["prev", [-2.4, 0.0, 2.0]], "frames": [0, 56]}, "facing": -55, "look": [-1.0, 2.3, 0.0]},
-            "baker": {"at": "prev", "facing": -85, "look": [-1.0, 2.3, 0.0]},
-            "mayor": {"at": [5.5, 0.0, 1.4], "facing": 80, "look": [7.0, 2.3, 0.0]},
-            "golem": {"walk": {"via": ["prev", [9.5, 0.0, 2.4]], "frames": [0, 70]}, "facing": -90},
+            "girl": {"walk": {"via": ["prev", [-1.5, 0.0, 2.2]], "frames": [0, 52]}, "facing": -75, "look": [3.0, 2.5, 0.0]},
+            "kid": {"walk": {"via": [[-16.6, 0.0, 2.6], [-3.2, 0.0, 2.6]], "frames": [0, 56]}, "facing": -80, "look": [3.0, 2.5, 0.0]},
+            "baker": {"at": "prev", "facing": -85, "look": [1.0, 2.5, 0.0]},
+            "mayor": {"at": [6.5, 0.0, 2.2], "facing": 85, "look": [3.0, 2.5, 0.0]},
+            "golem": {"walk": {"via": ["prev", [11.5, 0.0, 2.6]], "frames": [0, 70]}, "facing": -90},
         },
         acts={
             "girl": [
                 {"kind": "expr", "f": 0, "expr": "shock", "len": 75},
-                {"kind": "lookUp", "f": 24, "len": 30},
+                {"kind": "lookUp", "f": 20, "len": 36},
             ],
             "kid": [
                 {"kind": "expr", "f": 0, "expr": "worried", "len": 75},
-                {"kind": "point", "f": 32, "target": [-1.0, 2.4, 0.0], "len": 32},
+                {"kind": "point", "f": 26, "target": [3.0, 2.6, 0.0], "len": 38},
             ],
             "baker": [{"kind": "sigh", "f": 20, "len": 30}],
             "mayor": [
                 {"kind": "expr", "f": 0, "expr": "angry", "len": 75},
                 {"kind": "hipsHands", "f": 18, "len": 36},
             ],
-            "golem": [{"kind": "stomp", "f": 10, "len": 32}],
+            "golem": [{"kind": "hold", "f": 0, "item": "fx:lantern", "len": 72}],
         },
         props=[{"id": "glnt4", "item": "fx:lantern", "heldBy": "golem"}],
-        raw={"tags": ["ignore:golem", "ignore:baker"]},
+        sub_shots=[
+            {"shot": "medium", "subject": "girl", "start": 0, "end": 26, "fov": 52, "fovTo": 50},
+            {"shot": "wide", "subject": {"targets": [[1.0, 2.5, 0.7], [3.0, 2.5, 0.7], [5.0, 2.5, 0.7]], "h": 2.6, "pad": 0.4, "facing": 0},
+             "start": 26, "end": "end", "azimuth": -6, "azimuthTo": 8, "fov": 60, "fovTo": 55, "min_d": 8.2},
+        ],
+        raw={"tags": ["lead:kid", "ignore:golem", "ignore:baker", "ignore:kid@0-34"]},
     )
 
-    # 05 (2.53s, 76f) [HARD CUT #1 — dawn next morning]: "Then I caught him stomping past my porch before sunrise."
+    # 05 (2.53s, 76f) [HARD CUT #2 — pre-sunrise porch]: "Then I caught him stomping past my porch before sunrise."
     sb.add_shot(
         "05",
         shot="two_shot",
-        subject="two:kid,golem-low",
+        subject="two:kid,golem-med",
         cut=True,
         blend=0.0,
         azimuth=-18,
@@ -170,91 +203,105 @@ def main() -> None:
         min_d=5.8,
         fov=48,
         fov_to=44,
-        card="Dawn reveal: kid catches slightly cracked golem-low stomping past porch with stolen lanterns",
+        card="Pre-sunrise twilight (cycle 0.93): kid catches golem-med stomping past porch with lit lantern",
         figs={
-            "kid": {"walk": {"via": [[-18.8, 0.0, 1.8], [-17.4, 0.0, 2.0]], "frames": [0, 38]}, "facing": -75, "look": "golem-low"},
-            "golem-low": {"walk": {"via": [[-16.0, 0.0, 2.8], [-13.6, 0.0, 2.8]], "frames": [0, 72]}, "facing": -90},
+            "kid": {"walk": {"via": [[-18.8, 0.0, 1.8], [-17.4, 0.0, 2.0]], "frames": [0, 38]}, "facing": -75, "look": "golem-med"},
+            "golem-med": {"walk": {"via": [[-16.0, 0.0, 2.8], [-12.5, 0.0, 2.8]], "frames": [0, 72]}, "facing": -90},
         },
         acts={
             "kid": [
                 {"kind": "expr", "f": 0, "expr": "shock", "len": 76},
                 {"kind": "doubleTake", "f": 20, "len": 26},
             ],
-            "golem-low": [{"kind": "stomp", "f": 14, "len": 32}],
+            "golem-med": [
+                {"kind": "hold", "f": 0, "item": "fx:lantern", "len": 74},
+                {"kind": "stomp", "f": 14, "len": 32},
+            ],
         },
-        props=[{"id": "glnt5", "item": "fx:lantern", "heldBy": "golem-low"}],
+        props=[{"id": "glnt5", "item": "fx:lantern", "heldBy": "golem-med"}],
+        raw={"cycle": [[0, 0.93], [75, 0.94]]},
     )
 
     # 06 (2.90s, 87f): "Giant iron arms carrying our lanterns straight toward the dark woods."
     sb.add_shot(
         "06",
         shot="low_angle",
-        subject="golem-low",
-        azimuth=-26,
-        azimuth_to=-14,
+        subject="golem-med",
+        azimuth=-24,
+        azimuth_to=-12,
         fov=46,
-        fov_to=40,
-        card="Low heroic/ominous track on golem carrying glowing lanterns East toward woods",
+        fov_to=42,
+        card="Sub-shot 1: golem's giant iron arms holding glowing lantern -> Sub-shot 2: wide toward dark pine woods",
         figs={
-            "kid": {"walk": {"via": ["prev", [-15.2, 0.0, 2.2]], "frames": [0, 62]}, "facing": -90, "look": "golem-low"},
-            "golem-low": {"walk": {"via": ["prev", [-3.5, 0.0, 2.6]], "frames": [0, 84]}, "facing": -90},
+            "kid": {"walk": {"via": ["prev", [4.0, 0.0, 2.2]], "frames": [0, 82]}, "facing": -90, "look": "golem-med"},
+            "golem-med": {"walk": {"via": ["prev", [13.8, 0.0, 2.2]], "frames": [0, 54]}, "facing": -90},
         },
         acts={
             "kid": [
                 {"kind": "expr", "f": 0, "expr": "worried", "len": 87},
                 {"kind": "lean", "f": 28, "len": 32},
             ],
-            "golem-low": [{"kind": "carry", "f": 4, "len": 46}],
+            "golem-med": [{"kind": "hold", "f": 0, "item": "fx:lantern", "len": 85}],
         },
-        props=[{"id": "glnt6", "item": "fx:lantern", "heldBy": "golem-low"}],
-        raw={"tags": ["ignore:kid"]},
+        props=[{"id": "glnt6", "item": "fx:lantern", "heldBy": "golem-med"}],
+        sub_shots=[
+            {"shot": "low_angle", "subject": "golem-med", "start": 0, "end": 54, "azimuth": -24, "azimuthTo": -12, "fov": 46, "fovTo": 42},
+            {"shot": "wide", "subject": "golem-med",
+             "start": 54, "end": "end", "azimuth": -12, "azimuthTo": 0, "fov": 64, "fovTo": 56, "min_d": 7.6},
+        ],
+        raw={"cycle": [[0, 0.94], [86, 0.95]], "tags": ["lead:golem-med", "ignore:kid"]},
     )
 
     # 07 (2.00s, 60f): "A deep crack split right down his heavy stone chest."
     sb.add_shot(
         "07",
         shot="medium",
-        subject="golem-low",
-        azimuth=-22,
-        azimuth_to=-10,
-        fov=38,
-        fov_to=34,
-        card="Tight push on golem chest revealing the fresh crackiness_low fissure (planted clue!)",
+        subject="golem-med",
+        azimuth=-16,
+        azimuth_to=-4,
+        min_d=5.2,
+        fov=46,
+        fov_to=46,
+        card="Tight push on front of golem-med's chest revealing the crackiness_medium fissure",
         figs={
-            "golem-low": {"walk": {"via": ["prev", [-1.5, 0.0, 2.5]], "frames": [0, 44]}, "facing": -20},
-            "kid": {"at": "prev", "facing": -90, "look": "golem-low"},
+            "golem-med": {"walk": {"via": ["prev", [14.5, 0.0, 2.6]], "frames": [0, 40]}, "facing": -12},
+            "kid": {"walk": {"via": ["prev", [11.0, 0.0, 2.4]], "frames": [0, 56]}, "facing": -90, "look": "golem-med"},
         },
         acts={
-            "golem-low": [{"kind": "sigh", "f": 20, "len": 30}],
+            "golem-med": [
+                {"kind": "hold", "f": 0, "item": "fx:lantern", "len": 58},
+                {"kind": "sigh", "f": 20, "len": 30},
+            ],
             "kid": [{"kind": "expr", "f": 0, "expr": "worried", "len": 60}],
         },
-        props=[{"id": "glnt7", "item": "fx:lantern", "heldBy": "golem-low"}],
-        raw={"glints": [{"actor": "golem-low", "f": 24, "mode": "hurt", "at": [0.0, 1.5, 0.0]}],
-             "tags": ["ignore:kid"]},
+        props=[{"id": "glnt7", "item": "fx:lantern", "heldBy": "golem-med"}],
+        raw={"cycle": [[0, 0.96], [59, 0.98]],
+             "glints": [{"actor": "golem-med", "f": 24, "mode": "hurt", "at": [0.0, 1.5, 0.0]}],
+             "tags": ["lead:golem-med", "ignore:kid"]},
     )
 
     # =========================================================================
     # ACT II: NO TRUST, SECRET INGOT & SUNSET MOB (08..14 | 17.53s -> 34.73s)
     # =========================================================================
 
-    # 08 (2.53s, 76f) [HARD CUT #2 — forge plaza]: "Nobody trusted him anymore, not even the mayor with his sword."
+    # 08 (2.53s, 76f): "Nobody trusted him anymore, not even the mayor with his sword."
     sb.add_shot(
         "08",
         shot="two_shot",
         subject="two:mayor,smith",
-        cut=True,
-        fov=46,
-        fov_to=41,
-        card="Mayor waving iron sword angrily beside blacksmith at forge plaza",
+        fov=54,
+        fov_to=48,
+        card="Mayor waving iron sword angrily beside blacksmith at forge plaza -> push onto mayor & sword",
         figs={
-            "mayor": {"at": [22.0, 0.0, 1.4], "facing": 40, "look": "smith"},
-            "smith": {"at": [24.2, 0.0, 1.2], "facing": 65, "look": "mayor"},
-            "kid": {"walk": {"via": [[18.0, 0.0, 2.4], [20.2, 0.0, 2.2]], "frames": [0, 56]}, "facing": -75, "look": "mayor"},
+            "mayor": {"at": [14.4, 0.0, 1.5], "facing": 40, "look": "smith"},
+            "smith": {"at": [15.5, 0.0, 1.4], "facing": 65, "look": "mayor"},
+            "kid": {"walk": {"via": ["prev", [22.5, 0.0, 1.4]], "frames": [0, 56]}, "facing": 75, "look": "mayor"},
+            "golem-med": {"walk": {"via": ["prev", [24.0, 0.0, 2.8]], "frames": [0, 60]}, "facing": -90},
         },
         acts={
             "mayor": [
                 {"kind": "expr", "f": 0, "expr": "angry", "len": 76},
-                {"kind": "swordUp", "f": 18, "len": 36},
+                {"kind": "swordUp", "f": 24, "len": 44},
             ],
             "smith": [
                 {"kind": "expr", "f": 0, "expr": "angry", "len": 76},
@@ -264,24 +311,31 @@ def main() -> None:
                 {"kind": "expr", "f": 0, "expr": "worried", "len": 76},
                 {"kind": "peek", "f": 40, "len": 28},
             ],
+            "golem-med": [{"kind": "hold", "f": 0, "item": "fx:lantern", "len": 70}],
         },
         props=[{"id": "msw8", "item": "iron_sword", "heldBy": "mayor"}],
+        sub_shots=[
+            {"shot": "two_shot", "subject": "two:mayor,smith", "start": 0, "end": 44, "fov": 56, "fovTo": 48, "min_d": 5.4},
+            {"shot": "medium", "subject": "mayor", "start": 44, "end": "end", "azimuth": -18, "azimuthTo": -6, "fov": 48, "fovTo": 44, "min_d": 4.8},
+        ],
+        raw={"tags": ["lead:mayor", "ignore:golem-med", "ignore:kid"]},
     )
 
     # 09 (2.53s, 76f): "I slipped one spare iron ingot quietly into my pocket."
     sb.add_shot(
         "09",
-        shot="medium",
-        subject="kid",
-        azimuth=-72,
-        azimuth_to=-58,
-        fov=42,
-        fov_to=36,
-        card="Kid quietly picks up spare iron ingot from blacksmith barrel and tucks it into pocket",
+        shot="three_quarter",
+        subject={"targets": ["kid", [26.5, 1.15, -0.2]], "h": 1.8, "pad": 1.1, "facing": 0},
+        azimuth=12,
+        azimuth_to=22,
+        fov=43,
+        fov_to=38,
+        card="Kid quietly picks up spare iron ingot from blacksmith barrel [26.5,0.95,-0.5] and tucks it away",
         figs={
-            "kid": {"walk": {"via": ["prev", [24.9, 0.0, 0.9]], "frames": [0, 24]}, "facing": -70, "look": "cam"},
+            "kid": {"walk": {"via": ["prev", [25.5, 0.0, 0.2]], "frames": [0, 22]}, "facing": -125, "look": "cam"},
             "mayor": {"at": "prev", "facing": 55, "look": "smith"},
             "smith": {"at": "prev", "facing": 65, "look": "mayor"},
+            "golem-med": {"at": "prev", "facing": -90},
         },
         acts={
             "kid": [
@@ -292,7 +346,7 @@ def main() -> None:
             "smith": [{"kind": "armsCrossed", "f": 12, "len": 44}],
         },
         actions=[{"do": "pickup", "who": "kid", "item": "iron_ingot", "from": [26.5, 0.95, -0.5], "f": 22}],
-        raw={"tags": ["ignore:mayor", "ignore:smith"]},
+        raw={"tags": ["lead:kid", "ignore:mayor", "ignore:smith", "ignore:golem-med"]},
     )
 
     # 10 (2.47s, 74f): "Something felt wrong, and someone had to follow him tonight."
@@ -304,12 +358,12 @@ def main() -> None:
         azimuth_to=-6,
         fov=38,
         fov_to=34,
-        card="Determined closeup on kid looking to camera while cracked golem passes edge of frame",
+        card="Determined closeup on kid as evening falls (cycle 0.45->0.56) while golem passes edge of frame",
         figs={
             "kid": {"at": "prev", "facing": -20, "look": "cam"},
             "mayor": {"at": "prev", "facing": 55},
             "smith": {"at": "prev", "facing": 65},
-            "golem-med": {"walk": {"via": [[30.5, 0.0, 2.2], [33.5, 0.0, 2.2]], "frames": [0, 68]}, "facing": -90},
+            "golem-med": {"walk": {"via": ["prev", [33.5, 0.0, 2.2]], "frames": [0, 68]}, "facing": -90},
         },
         acts={
             "kid": [
@@ -321,7 +375,7 @@ def main() -> None:
             "smith": [{"kind": "shrug", "f": 18, "len": 36}],
             "golem-med": [{"kind": "stomp", "f": 14, "len": 30}],
         },
-        raw={"tags": ["ignore:mayor", "ignore:smith", "ignore:golem-med"]},
+        raw={"cycle": [[0, 0.45], [73, 0.56]], "tags": ["lead:kid", "ignore:mayor", "ignore:smith", "ignore:golem-med"]},
     )
 
     # 11 (2.63s, 79f): "By sunset, the angry townsfolk gathered beside the blacksmith forge."
@@ -329,10 +383,10 @@ def main() -> None:
         "11",
         set_name="village-sunset",
         shot="wide",
-        subject="two:mayor,smith",
+        subject={"targets": ["mayor", "smith", [27.5, 1.0, -2.5]], "h": 2.3, "pad": 1.6, "facing": 0},
         fov=50,
         fov_to=44,
-        card="Sunset mob gathers outside blacksmith forge with amber sky",
+        card="Sunset mob gathers beside blacksmith forge (anvil, furnace, iron block visible behind)",
         figs={
             "mayor": {"at": [22.0, 0.0, 1.4], "facing": -45, "look": "smith"},
             "smith": {"walk": {"via": [[26.0, 0.0, 1.0], [24.2, 0.0, 1.2]], "frames": [0, 42]}, "facing": 75, "look": "mayor"},
@@ -365,11 +419,12 @@ def main() -> None:
     sb.add_shot(
         "12",
         set_name="village-sunset",
-        shot="two_shot",
-        subject="two:mayor,smith",
-        fov=45,
-        fov_to=40,
-        card="Mayor, smith, girl raise blazing torches & iron swords together at sunset",
+        shot="three_quarter",
+        subject={"targets": ["mayor", "smith", "girl", "baker"], "pad": 0.45, "facing": 0},
+        min_d=6.2,
+        fov=52,
+        fov_to=47,
+        card="Group wide shot: mayor, smith, girl, baker raise blazing fx:torch & cold iron_sword together",
         figs={
             "mayor": {"at": "prev", "facing": -65, "look": "smith"},
             "smith": {"at": "prev", "facing": -40, "look": "mayor"},
@@ -390,7 +445,7 @@ def main() -> None:
                 {"kind": "expr", "f": 0, "expr": "angry", "len": 80},
                 {"kind": "swordUp", "f": 26, "len": 40},
             ],
-            "baker": [{"kind": "fist", "f": 30, "len": 32}],
+            "baker": [{"kind": "armsUp", "f": 24, "len": 40}],
             "kid": [{"kind": "lean", "f": 18, "len": 34}],
         },
         props=[
@@ -407,11 +462,11 @@ def main() -> None:
         "13",
         set_name="village-sunset",
         shot="wide",
-        subject="two:mayor,smith",
+        subject="group:mayor,smith,girl",
         blend=0.0,
         azimuth=-18,
         azimuth_to=8,
-        min_d=6.2,
+        min_d=6.6,
         fov=50,
         fov_to=45,
         card="Angry mob marches East past village gate toward forest while kid holds back",
@@ -443,15 +498,15 @@ def main() -> None:
         set_name="village-sunset",
         shot="medium",
         subject="kid",
-        fov=42,
-        fov_to=37,
-        card="Kid crouches low and slips East past the edge of town while mob argues ahead",
+        fov=50,
+        fov_to=46,
+        card="Sub-shot 1: mob shouting at gate -> Sub-shot 2: kid crouches low into dark tree shadows",
         figs={
-            "kid": {"walk": {"via": ["prev", [30.5, 0.0, 3.0]], "frames": [0, 60]}, "facing": -90, "look": "cam"},
-            "mayor": {"walk": {"via": ["prev", [38.0, 0.0, 2.2]], "frames": [0, 60]}, "facing": -90},
-            "smith": {"walk": {"via": ["prev", [39.5, 0.0, 1.8]], "frames": [0, 60]}, "facing": -90},
-            "girl": {"walk": {"via": ["prev", [37.0, 0.0, 2.0]], "frames": [0, 60]}, "facing": -90},
-            "baker": {"walk": {"via": ["prev", [36.0, 0.0, 1.2]], "frames": [0, 60]}, "facing": -90},
+            "kid": {"walk": {"via": ["prev", [31.5, 0.0, 3.0]], "frames": [0, 32]}, "facing": -90, "look": "cam"},
+            "mayor": {"walk": {"via": ["prev", [32.0, 0.0, 1.8]], "frames": [0, 52]}, "facing": -90},
+            "smith": {"walk": {"via": ["prev", [33.2, 0.0, 1.6]], "frames": [0, 52]}, "facing": -90},
+            "girl": {"walk": {"via": ["prev", [31.5, 0.0, 1.2]], "frames": [0, 52]}, "facing": -90},
+            "baker": {"walk": {"via": ["prev", [30.0, 0.0, 1.0]], "frames": [0, 52]}, "facing": -90},
         },
         acts={
             "kid": [
@@ -470,39 +525,53 @@ def main() -> None:
             {"id": "gsw14", "item": "iron_sword", "heldBy": "girl"},
             {"id": "btr14", "item": "fx:torch", "heldBy": "baker"},
         ],
-        raw={"tags": ["ignore:mayor", "ignore:smith", "ignore:girl", "ignore:baker"]},
+        sub_shots=[
+            {"shot": "two_shot", "subject": "two:mayor,smith", "start": 0, "end": 22, "fov": 46, "fovTo": 44},
+            {"shot": "medium", "subject": "kid", "start": 22, "end": "end", "fov": 50, "fovTo": 46, "min_d": 5.4},
+        ],
+        raw={"tags": ["lead:kid", "ignore:kid@0-27", "ignore:mayor@22-66", "ignore:smith@22-66", "ignore:girl", "ignore:baker"]},
     )
 
     # =========================================================================
-    # ACT III: THE CANYON TRAIL & WALL REVEAL (15..20 | 34.73s -> 48.93s)
+    # ACT III: THE CANYON TRAIL, LANTERN WALL & BRIDGE (15..20 | 34.73s -> 48.93s)
     # =========================================================================
 
-    # 15 (2.57s, 77f): "Deep inside the pine canyon, heavy footsteps shook the dirt."
+    # 15 (2.57s, 77f) [HARD CUT #3 — canyon night]: "Deep inside the pine canyon, heavy footsteps shook the dirt."
     sb.add_shot(
         "15",
         set_name="canyon-night",
-        shot="three_quarter",
+        shot="low_angle",
         subject="golem-high",
+        cut=True,
         blend=0.0,
         azimuth=-95,
-        azimuth_to=-80,
-        min_d=6.0,
+        azimuth_to=-78,
+        min_d=5.8,
         fov=46,
-        fov_to=41,
-        card="Heavy golem stomping down dark pine canyon trail leaving shaking dust puffs",
+        fov_to=40,
+        card="Low angle inside pine canyon: heavy golem footsteps shake dirt + dust bursts",
         figs={
             "golem-high": {"walk": {"via": [[-8.0, 0.0, 2.8], [-4.8, 0.0, 2.6]], "frames": [0, 74]}, "facing": -90},
             "kid": {"walk": {"via": [[-12.5, 0.0, 3.2], [-9.8, 0.0, 3.0]], "frames": [8, 74]}, "facing": -90, "look": "golem-high"},
         },
         acts={
-            "golem-high": [{"kind": "stomp", "f": 16, "len": 38}],
+            "golem-high": [
+                {"kind": "hold", "f": 0, "item": "fx:lantern", "len": 75},
+                {"kind": "stomp", "f": 16, "len": 42},
+            ],
             "kid": [
                 {"kind": "expr", "f": 0, "expr": "worried", "len": 77},
                 {"kind": "crouch", "f": 10, "len": 60},
             ],
         },
         props=[{"id": "glnt15", "item": "fx:lantern", "heldBy": "golem-high"}],
-        raw={"shake": [{"f": 18, "amp": 0.07, "len": 12}, {"f": 44, "amp": 0.07, "len": 12}]},
+        raw={
+            "shake": [{"f": 18, "amp": 0.08, "len": 12}, {"f": 44, "amp": 0.08, "len": 12}],
+            "bursts": [
+                {"f": 18, "at": [-7.0, 0.1, 2.8], "colors": ["#5a4632", "#4a5a3a"], "n": 10, "speed": 1.4},
+                {"f": 44, "at": [-5.6, 0.1, 2.7], "colors": ["#5a4632", "#4a5a3a"], "n": 10, "speed": 1.4},
+            ],
+        },
     )
 
     # 16 (2.37s, 71f): "I trailed his warm lantern glow past the crooked stone cliffs."
@@ -517,7 +586,7 @@ def main() -> None:
         min_d=6.5,
         fov=48,
         fov_to=43,
-        card="Kid sneaks along stone cliff trail following golem's warm golden lantern glow",
+        card="Kid sneaks along crooked stone cliffs following golem's warm glowing fx:lantern held at fist",
         figs={
             "kid": {"walk": {"via": ["prev", [-5.5, 0.0, 2.8]], "frames": [0, 68]}, "facing": -90, "look": "golem-high"},
             "golem-high": {"walk": {"via": ["prev", [-1.5, 0.0, 2.4]], "frames": [0, 68]}, "facing": -90},
@@ -527,7 +596,7 @@ def main() -> None:
                 {"kind": "expr", "f": 0, "expr": "worried", "len": 71},
                 {"kind": "crouchRun", "f": 4, "len": 60},
             ],
-            "golem-high": [{"kind": "carry", "f": 8, "len": 44}],
+            "golem-high": [{"kind": "hold", "f": 0, "item": "fx:lantern", "len": 69}],
         },
         props=[{"id": "glnt16", "item": "fx:lantern", "heldBy": "golem-high"}],
     )
@@ -537,16 +606,17 @@ def main() -> None:
         "17",
         set_name="canyon-night",
         shot="medium",
-        subject="kid",
+        subject={"targets": ["kid", [8.0, 2.2, -2.3]], "h": 2.4, "pad": 1.3, "facing": 0},
         blend=0.0,
-        azimuth=-78,
-        azimuth_to=-62,
-        fov=40,
-        fov_to=35,
-        card="Kid ducks behind mossy oak at [8, 0, -3], peering out in pure shock",
+        azimuth=12,
+        azimuth_to=22,
+        min_d=5.6,
+        fov=45,
+        fov_to=40,
+        card="Kid freezes beside/behind mossy oak [8,0,-3], peering out in shock",
         figs={
-            "kid": {"walk": {"via": ["prev", [4.0, 0.0, 1.2]], "frames": [0, 32]}, "facing": -30, "look": "cam"},
-            "golem-high": {"walk": {"via": ["prev", [11.5, 0.0, 2.0]], "frames": [0, 60]}, "facing": -90},
+            "kid": {"walk": {"via": ["prev", [6.6, 0.0, -1.2]], "frames": [0, 32]}, "facing": -80, "look": "cam"},
+            "golem-high": {"walk": {"via": ["prev", [12.5, 0.0, 2.0]], "frames": [0, 60]}, "facing": -90},
         },
         acts={
             "kid": [
@@ -554,10 +624,10 @@ def main() -> None:
                 {"kind": "expr", "f": 29, "expr": "shock", "len": 35},
                 {"kind": "peek", "f": 34, "len": 26},
             ],
-            "golem-high": [{"kind": "carry", "f": 10, "len": 38}],
+            "golem-high": [{"kind": "hold", "f": 0, "item": "fx:lantern", "len": 62}],
         },
         props=[{"id": "glnt17", "item": "fx:lantern", "heldBy": "golem-high"}],
-        raw={"tags": ["ignore:golem-high"]},
+        raw={"tags": ["lead:kid", "ignore:golem-high"]},
     )
 
     # 18 (2.27s, 68f): "There was no secret pile of stolen treasure waiting inside."
@@ -565,21 +635,24 @@ def main() -> None:
         "18",
         set_name="canyon-night",
         shot="wide",
-        subject="golem-high",
+        subject={"targets": ["golem-high", [20.5, 0.5, 0.2]], "h": 2.8, "pad": 1.6, "facing": 0},
         blend=0.0,
-        azimuth=-95,
-        azimuth_to=-80,
-        min_d=6.2,
-        fov=48,
-        fov_to=43,
-        card="Camera sweeps East to golem at x=18 beside towering defense wall (NO treasure cave!)",
+        azimuth=-20,
+        azimuth_to=-10,
+        min_d=7.2,
+        fov=52,
+        fov_to=46,
+        card="Wide reveal inside canyon clearing: NO treasure pile, just empty mossy stone & wall ahead",
         figs={
             "kid": {"at": "prev", "facing": -85, "look": "golem-high"},
-            "golem-high": {"walk": {"via": ["prev", [18.2, 0.0, 2.4]], "frames": [0, 56]}, "facing": -90},
+            "golem-high": {"walk": {"via": ["prev", [18.8, 0.0, 2.2]], "frames": [0, 56]}, "facing": -90},
         },
         acts={
             "kid": [{"kind": "doubleTake", "f": 18, "len": 26}],
-            "golem-high": [{"kind": "reach", "f": 40, "target": [22.0, 2.2, 1.0], "len": 24}],
+            "golem-high": [
+                {"kind": "hold", "f": 0, "item": "fx:lantern", "len": 40},
+                {"kind": "reach", "f": 40, "target": [22.0, 2.2, 1.0], "len": 24},
+            ],
         },
         props=[{"id": "glnt18", "item": "fx:lantern", "heldBy": "golem-high"}],
         raw={"fires": [{"cells": [[22, 4, -4], [22, 4, -2], [22, 4, 0], [22, 4, 2]], "f0": 0, "f1": 0, "smoke": False, "light": 1.3}],
@@ -591,17 +664,17 @@ def main() -> None:
         "19",
         set_name="canyon-night",
         shot="low_angle",
-        subject="golem-high",
+        subject={"at": [22.0, 2.3, -1.0], "h": 4.4, "w": 4.2, "facing": 0},
         blend=0.0,
-        azimuth=-98,
-        azimuth_to=-82,
-        min_d=6.0,
-        fov=48,
-        fov_to=42,
-        card="Heroic upward sweep on the towering wall glowing with every stolen town lantern",
+        azimuth=-24,
+        azimuth_to=-10,
+        min_d=7.2,
+        fov=54,
+        fov_to=48,
+        card="Heroic upward sweep directly onto the towering wall x=22 glowing with all missing lanterns",
         figs={
-            "golem-high": {"walk": {"via": ["prev", [20.2, 0.0, 2.6]], "frames": [0, 20]}, "facing": -90},
-            "kid": {"walk": {"via": ["prev", [13.5, 0.0, 2.4]], "frames": [0, 48]}, "facing": -90, "look": "golem-high"},
+            "golem-high": {"walk": {"via": ["prev", [20.2, 0.0, 2.0]], "frames": [0, 20]}, "facing": -90},
+            "kid": {"walk": {"via": ["prev", [13.5, 0.0, 2.4]], "frames": [0, 48]}, "facing": -90, "look": [22.0, 4.0, -1.0]},
         },
         acts={
             "golem-high": [{"kind": "place", "f": 16, "target": [22.0, 3.5, 0.5]}],
@@ -609,7 +682,7 @@ def main() -> None:
         },
         raw={
             "fires": [{"cells": [[22, 4, -4], [22, 4, -2], [22, 4, 0], [22, 4, 2], [23, 1, -2], [23, 1, 2]],
-                       "f0": 0, "f1": 0, "smoke": False, "light": 1.5}],
+                       "f0": 0, "f1": 0, "smoke": False, "light": 1.6}],
             "tags": ["ignore:kid"],
         },
     )
@@ -619,23 +692,27 @@ def main() -> None:
         "20",
         set_name="canyon-night",
         shot="three_quarter",
-        subject="golem-high",
+        subject={"at": [24.8, 0.2, 0.2], "h": 2.4, "w": 4.6, "facing": 0},
         blend=0.0,
-        azimuth=-95,
-        azimuth_to=-80,
-        min_d=6.0,
-        fov=46,
-        fov_to=40,
-        card="Showing iron block braces welded onto broken canyon bridge over dark chasm",
+        azimuth=10,
+        azimuth_to=22,
+        min_d=7.2,
+        fov=50,
+        fov_to=45,
+        card="Camera focused directly on the broken canyon bridge & iron blocks [23..26,0,0] over chasm",
         figs={
-            "golem-high": {"walk": {"via": ["prev", [21.2, 0.0, 3.3]], "frames": [0, 36]}, "facing": -90},
-            "kid": {"walk": {"via": ["prev", [15.5, 0.0, 1.4]], "frames": [0, 46]}, "facing": -90, "look": "golem-high"},
+            "golem-high": {"walk": {"via": ["prev", [20.2, 0.0, 2.2]], "frames": [0, 36]}, "facing": -90},
+            "kid": {"walk": {"via": ["prev", [15.5, 0.0, 1.4]], "frames": [0, 46]}, "facing": -90, "look": [24.8, 0.2, 0.2]},
         },
         acts={
             "golem-high": [{"kind": "clank", "f": 22, "len": 28}],
-            "kid": [{"kind": "expr", "f": 0, "expr": "shock", "len": 71}, {"kind": "point", "f": 24, "target": [24.0, 0.5, 0.5], "len": 32}],
+            "kid": [{"kind": "expr", "f": 0, "expr": "shock", "len": 71}, {"kind": "point", "f": 24, "target": [24.8, 0.3, 0.2], "len": 32}],
         },
-        raw={"fires": [{"cells": [[22, 4, -4], [22, 4, -2], [22, 4, 0], [22, 4, 2]], "f0": 0, "f1": 0, "smoke": False, "light": 1.3}]},
+        raw={
+            "outlines": [{"from": [23, -1, -1], "to": [26, 0, 1], "color": "#d8e4f0", "f": 8, "width": 0.035}],
+            "fires": [{"cells": [[22, 4, -4], [22, 4, -2], [22, 4, 0], [22, 4, 2]], "f0": 0, "f1": 0, "smoke": False, "light": 1.3}],
+            "tags": ["ignore:kid", "ignore:golem-high"],
+        },
     )
 
     # =========================================================================
@@ -654,9 +731,9 @@ def main() -> None:
         min_d=6.4,
         fov=54,
         fov_to=48,
-        card="Three zombies lunge from East woods slamming straight into the x=22 iron gate!",
+        card="Three zombies slam straight into the x=22 iron gate/barricade!",
         figs={
-            "golem-high": {"at": "prev", "facing": -90},
+            "golem-high": {"walk": {"via": ["prev", [21.2, 0.0, 3.3]], "frames": [0, 20]}, "facing": -90},
             "kid": {"at": "prev", "facing": -90, "look": "golem-high"},
             "z1": {"walk": {"via": [[26.2, 0.0, 3.6], [24.4, 0.0, 3.5]], "frames": [0, 38]}, "facing": 90, "look": "golem-high"},
             "z2": {"walk": {"via": [[27.6, 0.0, 4.2], [25.4, 0.0, 4.2]], "frames": [4, 44]}, "facing": 90, "look": "golem-high"},
@@ -687,7 +764,7 @@ def main() -> None:
         min_d=6.4,
         fov=46,
         fov_to=41,
-        card="Cracked golem blocks the bridge gap alone swinging giant arms to push zombies back",
+        card="Cracked golem stands alone between monsters and home swinging arms to hold zombies back",
         figs={
             "golem-high": {"at": "prev", "facing": -90},
             "kid": {"at": "prev", "facing": -90, "look": "golem-high"},
@@ -717,7 +794,7 @@ def main() -> None:
         min_d=6.2,
         fov=54,
         fov_to=52,
-        card="Zombie lands heavy blow on golem shoulder -> hurt glint + sparks + zombies driven off (poof)",
+        card="Zombie strikes golem shoulder -> hurt glint + bright spark bursts + zombies driven off (poof)",
         figs={
             "golem-high": {"at": "prev", "facing": -90},
             "kid": {"at": "prev", "facing": -90, "look": "golem-high"},
@@ -735,6 +812,7 @@ def main() -> None:
         raw={
             "fires": [{"cells": [[22, 4, -4], [22, 4, -2], [22, 4, 0], [22, 4, 2]], "f0": 0, "f1": 0, "smoke": False, "light": 1.4}],
             "glints": [{"actor": "golem-high", "f": 16, "mode": "hurt", "at": [0.0, 1.9, 0.0]}],
+            "bursts": [{"f": 16, "at": [21.6, 2.0, 3.3], "colors": ["#ffd966", "#ff9933", "#ffffff"], "n": 18, "speed": 2.4}],
             "haste": [{"actor": "golem-high", "f0": 14, "f1": 46, "arm": "r", "n": 18, "color": "#ffaa44"}],
             "shake": [{"f": 14, "amp": 0.12, "len": 12}],
         },
@@ -745,14 +823,14 @@ def main() -> None:
         "24",
         set_name="canyon-night",
         shot="wide",
-        subject="two:smith,mayor",
+        subject="group:mayor,smith,girl,baker",
         blend=0.0,
         azimuth=-18,
         azimuth_to=8,
-        min_d=6.2,
+        min_d=6.8,
         fov=50,
         fov_to=45,
-        card="Angry townsfolk burst from West woods with raised swords & blazing torches",
+        card="Angry townsfolk burst from pine trees with raised iron_swords & blazing fx:torches",
         figs={
             "mayor": {"walk": {"via": [[14.5, 0.0, 2.4], [17.6, 0.0, 2.6]], "frames": [0, 54]}, "facing": -90, "look": "golem-high"},
             "smith": {"walk": {"via": [[12.5, 0.0, 2.2], [15.8, 0.0, 2.2]], "frames": [0, 56]}, "facing": -90, "look": "golem-high"},
@@ -783,14 +861,14 @@ def main() -> None:
         "25",
         set_name="canyon-night",
         shot="two_shot",
-        subject="two:mayor,golem-high",
+        subject={"at": [22.0, 2.3, -1.0], "h": 4.2, "w": 4.2, "facing": 0},
         blend=0.0,
-        azimuth=-10,
-        azimuth_to=15,
-        min_d=6.0,
-        fov=56,
-        fov_to=52,
-        card="Townsfolk freeze in shock seeing the lantern wall & drop their iron swords to the dirt",
+        azimuth=-22,
+        azimuth_to=12,
+        min_d=6.2,
+        fov=54,
+        fov_to=48,
+        card="Sub-shot 1: burning lantern barricade -> Sub-shot 2: mayor & girl drop iron swords in shock",
         figs={
             "mayor": {"at": "prev", "facing": -90, "look": "golem-high"},
             "smith": {"at": "prev", "facing": -90, "look": "golem-high"},
@@ -800,10 +878,10 @@ def main() -> None:
             "golem-high": {"at": "prev", "facing": 90},
         },
         acts={
-            "mayor": [{"kind": "expr", "f": 0, "expr": "shock", "len": 75}, {"kind": "doubleTake", "f": 14, "len": 26}],
-            "smith": [{"kind": "expr", "f": 0, "expr": "shock", "len": 75}, {"kind": "headDrop", "f": 28, "len": 30}],
-            "girl": [{"kind": "expr", "f": 0, "expr": "sad", "len": 75}, {"kind": "headGrab", "f": 26, "len": 30}],
-            "baker": [{"kind": "sigh", "f": 24, "len": 32}],
+            "mayor": [{"kind": "expr", "f": 0, "expr": "shock", "len": 75}, {"kind": "doubleTake", "f": 24, "len": 26}],
+            "smith": [{"kind": "expr", "f": 0, "expr": "shock", "len": 75}, {"kind": "headDrop", "f": 34, "len": 30}],
+            "girl": [{"kind": "expr", "f": 0, "expr": "sad", "len": 75}, {"kind": "headGrab", "f": 32, "len": 30}],
+            "baker": [{"kind": "sigh", "f": 30, "len": 32}],
             "kid": [{"kind": "nod", "f": 20, "len": 24}],
             "golem-high": [{"kind": "headDrop", "f": 30, "len": 32}],
         },
@@ -813,14 +891,20 @@ def main() -> None:
             {"id": "str25", "item": "fx:torch", "heldBy": "smith"},
             {"id": "btr25", "item": "fx:torch", "heldBy": "baker"},
         ],
+        sub_shots=[
+            {"shot": "low_angle", "subject": {"at": [22.0, 2.3, -1.0], "h": 4.2, "w": 4.2, "facing": 0},
+             "start": 0, "end": 32, "azimuth": -22, "azimuthTo": -10, "fov": 52, "fovTo": 48, "min_d": 6.8},
+            {"shot": "two_shot", "subject": "two:mayor,girl",
+             "start": 32, "end": "end", "azimuth": -10, "azimuthTo": 14, "fov": 52, "fovTo": 48, "min_d": 5.8},
+        ],
         raw={
             "held": {
-                "mayor": [{"f": 0, "item": "msw25"}, {"f": 36, "item": None}],
-                "girl": [{"f": 0, "item": "gsw25"}, {"f": 40, "item": None}],
+                "mayor": [{"f": 0, "item": "msw25"}, {"f": 38, "item": None}],
+                "girl": [{"f": 0, "item": "gsw25"}, {"f": 42, "item": None}],
             },
             "items": [
-                {"item": "iron_sword", "from": [16.8, 1.0, 2.2], "land": [17.1, 0.0, 2.6], "f": 36, "arc": 0.25},
-                {"item": "iron_sword", "from": [13.8, 1.0, 1.0], "land": [14.1, 0.0, 1.4], "f": 40, "arc": 0.25},
+                {"item": "iron_sword", "from": [16.8, 1.0, 2.2], "land": [17.1, 0.0, 2.6], "f": 38, "arc": 0.25},
+                {"item": "iron_sword", "from": [13.8, 1.0, 1.0], "land": [14.1, 0.0, 1.4], "f": 42, "arc": 0.25},
             ],
             "fires": [{"cells": [[22, 4, -4], [22, 4, -2], [22, 4, 0], [22, 4, 2]], "f0": 0, "f1": 0, "smoke": False, "light": 1.3}],
         },
@@ -832,10 +916,10 @@ def main() -> None:
         set_name="canyon-night",
         shot="medium",
         subject="golem-high",
-        azimuth=26,
-        azimuth_to=14,
-        fov=38,
-        fov_to=34,
+        azimuth=18,
+        azimuth_to=6,
+        fov=37,
+        fov_to=32,
         card="Heartbreaking close push onto golem's deeply cracked stone chest",
         figs={
             "golem-high": {"at": "prev", "facing": 90},
@@ -879,6 +963,7 @@ def main() -> None:
         acts={
             "golem-high": [
                 {"kind": "kneel", "f": 8, "len": 112},
+                {"kind": "hold", "f": 0, "item": "poppy", "len": 124},
                 {"kind": "headDrop", "f": 38, "len": 80},
             ],
             "kid": [
@@ -917,7 +1002,7 @@ def main() -> None:
         min_d=5.8,
         fov=54,
         fov_to=48,
-        card="Kid sprints up with the hidden iron ingot and presses it into golem's cracked chest",
+        card="Kid sprints up with hidden iron ingot and presses it into golem's cracked chest",
         figs={
             "kid": {"walk": {"via": ["prev", [19.4, 0.0, 2.6]], "frames": [0, 30]}, "facing": -85, "look": "golem-high"},
             "golem-high": {"at": "prev", "facing": 90},
@@ -943,18 +1028,18 @@ def main() -> None:
         raw={"fires": [{"cells": [[22, 4, -4], [22, 4, -2], [22, 4, 0], [22, 4, 2]], "f0": 0, "f1": 0, "smoke": False, "light": 1.3}]},
     )
 
-    # 29 (3.30s, 99f) [HARD CUT #3 — repaired golem reveal]: "Warm golden sparks swirled around him until every crack disappeared."
+    # 29 (3.30s, 99f): "Warm golden sparks swirled around him until every crack disappeared."
+    # Uses `canyon-sunrise` with `cycle` 0.72->0.98 so night sparks smoothly melt into warm sunrise as cracks heal (zero CAST_POP, zero extra cut!)
     sb.add_shot(
         "29",
-        set_name="canyon-night",
+        set_name="canyon-sunrise",
         shot="medium",
         subject="golem",
-        cut=True,
-        azimuth=75,
-        azimuth_to=90,
+        azimuth=24,
+        azimuth_to=44,
         fov=42,
         fov_to=37,
-        card="Healed clean golem stands tall while warm golden sparks swirl around his whole body",
+        card="Healed clean golem stands tall while warm golden sparks swirl around his body as dawn begins",
         figs={
             "golem": {"at": [21.2, 0.0, 3.3], "facing": 90},
             "kid": {"at": [19.4, 0.0, 2.6], "facing": -85, "look": "golem"},
@@ -964,7 +1049,10 @@ def main() -> None:
             "baker": {"at": "prev", "facing": -90, "look": "golem"},
         },
         acts={
-            "golem": [{"kind": "armsUp", "f": 24, "len": 46}],
+            "golem": [
+                {"kind": "hold", "f": 0, "item": "poppy", "len": 98},
+                {"kind": "armsUp", "f": 24, "len": 46},
+            ],
             "kid": [{"kind": "expr", "f": 0, "expr": "happy_tears", "len": 99}, {"kind": "lookUp", "f": 18, "len": 46}],
             "mayor": [{"kind": "thumbsUp", "f": 36, "len": 38}],
             "smith": [{"kind": "bounce", "f": 40, "n": 2, "every": 14, "hop": 0.2}],
@@ -973,6 +1061,12 @@ def main() -> None:
         },
         props=[{"id": "gpoppy29", "item": "poppy", "heldBy": "golem"}],
         raw={
+            "dissolve": 10,
+            "cycle": [[0, 0.72], [44, 0.72], [96, 0.98]],
+            "bursts": [
+                {"f": 12, "at": [21.2, 1.5, 3.3], "colors": ["#ffd966", "#ffe89e", "#ffffff"], "n": 22, "speed": 2.2},
+                {"f": 34, "at": [21.2, 1.7, 3.3], "colors": ["#ffd966", "#ffbb33", "#ffffff"], "n": 24, "speed": 2.4},
+            ],
             "haste": [
                 {"actor": "golem", "f0": 6, "f1": 88, "arm": "r", "n": 28, "color": "#ffd966"},
                 {"actor": "golem", "f0": 6, "f1": 88, "arm": "l", "n": 28, "color": "#ffd966"},
@@ -990,17 +1084,18 @@ def main() -> None:
         "30",
         set_name="canyon-sunrise",
         shot="wide",
-        subject="two:kid,golem",
-        fov=50,
-        fov_to=44,
-        card="Golden sunrise warms canyon barricade as whole town gathers warmly around golem & kid",
+        subject={"targets": ["kid", "golem", "mayor", "smith", "girl", "baker"], "pad": 0.4, "facing": 0},
+        min_d=6.8,
+        fov=52,
+        fov_to=46,
+        card="Golden sunrise warms canyon barricade as whole town stands warmly beside kid & golem",
         figs={
             "golem": {"at": "prev", "facing": 90},
-            "kid": {"at": "prev", "facing": -85, "look": "golem"},
-            "mayor": {"walk": {"via": ["prev", [17.4, 0.0, 0.6]], "frames": [0, 56]}, "facing": -75, "look": "golem"},
-            "smith": {"walk": {"via": ["prev", [17.0, 0.0, 2.8]], "frames": [0, 58]}, "facing": -105, "look": "golem"},
-            "girl": {"walk": {"via": ["prev", [15.8, 0.0, 0.4]], "frames": [0, 62]}, "facing": -80, "look": "golem"},
-            "baker": {"walk": {"via": ["prev", [15.5, 0.0, 2.2]], "frames": [0, 64]}, "facing": -95, "look": "golem"},
+            "kid": {"at": [19.4, 0.0, 2.6], "facing": -85, "look": "golem"},
+            "mayor": {"walk": {"via": ["prev", [18.0, 0.0, 2.0]], "frames": [0, 56]}, "facing": -75, "look": "golem"},
+            "smith": {"walk": {"via": ["prev", [16.8, 0.0, 2.6]], "frames": [0, 58]}, "facing": -105, "look": "golem"},
+            "girl": {"walk": {"via": ["prev", [15.2, 0.0, 2.5]], "frames": [0, 62]}, "facing": -80, "look": "golem"},
+            "baker": {"walk": {"via": ["prev", [13.8, 0.0, 2.2]], "frames": [0, 64]}, "facing": -95, "look": "golem"},
         },
         acts={
             "golem": [{"kind": "nod", "f": 26, "len": 30}],

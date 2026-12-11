@@ -210,6 +210,8 @@ def _ease_fn(name: str):
 
 
 def _actor_state(fid: str, f: float, keys: dict, heights: dict, set_mobs: dict):
+    if not isinstance(fid, str):
+        return None
     if fid in keys:
         st_a, st_b, k = core.seg(keys[fid], f)
         at = _vlerp(st_a["at"], st_b["at"], k)
@@ -264,19 +266,86 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
             elif sts:
                 st = sts[0]
                 return {"pos": st["at"], "top": [st["at"][0], st["at"][1] + st["h"], st["at"][2]], "fwd": core.fwd(st["facing"], 1.0), "h": st["h"], "min_d": 1.9}
-        st = _actor_state(subj, f, keys, heights, set_mobs)
-        if st:
-            return {"pos": st["at"], "top": [st["at"][0], st["at"][1] + st["h"], st["at"][2]], "fwd": core.fwd(st["facing"], 1.0), "h": st["h"], "min_d": max(2.15, st["h"] * 1.18)}
-        pt = core.spot(subj, None)
-        if pt:
-            return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
-    elif isinstance(subj, dict):
+        if subj.startswith("group:"):
+            subj = {"targets": [x.strip() for x in subj[6:].split(",") if x.strip()]}
+        else:
+            st = _actor_state(subj, f, keys, heights, set_mobs)
+            if st:
+                return {"pos": st["at"], "top": [st["at"][0], st["at"][1] + st["h"], st["at"][2]], "fwd": core.fwd(st["facing"], 1.0), "h": st["h"], "min_d": max(2.15, st["h"] * 1.18)}
+            pt = core.spot(subj, None)
+            if pt:
+                return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
+    if isinstance(subj, dict):
+        if "targets" in subj and isinstance(subj["targets"], (list, tuple)):
+            pts = []
+            lows = []
+            highs = []
+            fwds = []
+            for item in subj["targets"]:
+                if isinstance(item, str):
+                    st = _actor_state(item, f, keys, heights, set_mobs)
+                    if st:
+                        pts.append(st["at"])
+                        lows.append(st["at"][1])
+                        highs.append(st["at"][1] + st["h"])
+                        fwds.append(core.fwd(st["facing"], 1.0))
+                        continue
+                    sp = core.spot(item, None)
+                    if sp:
+                        pts.append(sp)
+                        lows.append(sp[1])
+                        highs.append(sp[1] + float(subj.get("h", 1.5)))
+                elif isinstance(item, dict) and "at" in item:
+                    sp = core.spot(item["at"], None) if isinstance(item["at"], str) else list(item["at"])
+                    pts.append(sp)
+                    lows.append(sp[1])
+                    highs.append(sp[1] + float(item.get("h", subj.get("h", 1.4))))
+                elif isinstance(item, (list, tuple)) and len(item) == 3:
+                    sp = [float(item[0]), float(item[1]), float(item[2])]
+                    pts.append(sp)
+                    lows.append(sp[1])
+                    highs.append(sp[1] + float(subj.get("h", 1.4)))
+            if pts:
+                min_x, max_x = min(p[0] for p in pts), max(p[0] for p in pts)
+                min_z, max_z = min(p[2] for p in pts), max(p[2] for p in pts)
+                low_y = min(lows)
+                high_y = max(highs)
+                h = max(float(subj.get("h", 1.4)), high_y - low_y)
+                pad = float(subj.get("pad", 1.1))
+                span = math.hypot(max_x - min_x, max_z - min_z) + pad
+                mid_x, mid_z = 0.5 * (min_x + max_x), 0.5 * (min_z + max_z)
+                if isinstance(subj.get("facing"), (int, float)):
+                    fwd = core.fwd(float(subj["facing"]), 1.0)
+                elif fwds:
+                    af = _add(fwds[0], fwds[-1]) if len(fwds) > 1 else fwds[0]
+                    fwd = _norm(af) if _len(af) > 0.25 else [0.0, 0.0, 1.0]
+                    if abs(max_x - min_x) > abs(max_z - min_z) and fwd[2] >= -0.45:
+                        fwd = [0.0, 0.0, 1.0]
+                else:
+                    fwd = [0.0, 0.0, 1.0]
+                return {"pos": [mid_x, low_y, mid_z], "top": [mid_x, low_y + h, mid_z], "fwd": fwd,
+                        "h": h, "span": span, "min_d": float(subj.get("min_d", max(2.6, span * 0.85)))}
+        if "box" in subj and isinstance(subj["box"], (list, tuple)) and len(subj["box"]) == 2:
+            a, b = subj["box"][0], subj["box"][1]
+            min_x, max_x = min(a[0], b[0]), max(a[0], b[0])
+            low_y, high_y = min(a[1], b[1]), max(a[1], b[1])
+            min_z, max_z = min(a[2], b[2]), max(a[2], b[2])
+            h = max(float(subj.get("h", 1.4)), high_y - low_y)
+            span = math.hypot(max_x - min_x, max_z - min_z) + float(subj.get("pad", 1.0))
+            fc = subj.get("facing", 0.0)
+            fwd = core.fwd(float(fc), 1.0) if isinstance(fc, (int, float)) else [0.0, 0.0, 1.0]
+            mid_x, mid_z = 0.5 * (min_x + max_x), 0.5 * (min_z + max_z)
+            return {"pos": [mid_x, low_y, mid_z], "top": [mid_x, low_y + h, mid_z], "fwd": fwd,
+                    "h": h, "span": span, "min_d": float(subj.get("min_d", max(2.6, span * 0.85)))}
         if "at" in subj:
             pt = core.spot(subj["at"], None) if isinstance(subj["at"], str) else list(subj["at"])
             h = float(subj.get("h", 1.5))
             fc = subj.get("facing", 0.0)
             fwd = core.fwd(float(fc), 1.0) if isinstance(fc, (int, float)) else [0.0, 0.0, 1.0]
-            return {"pos": pt, "top": [pt[0], pt[1] + h, pt[2]], "fwd": fwd, "h": h, "min_d": float(subj.get("min_d", 1.6))}
+            res = {"pos": pt, "top": [pt[0], pt[1] + h, pt[2]], "fwd": fwd, "h": h, "min_d": float(subj.get("min_d", 1.6))}
+            if "w" in subj:
+                res["span"] = float(subj["w"])
+            return res
     elif isinstance(subj, (list, tuple)) and len(subj) == 3:
         pt = list(subj)
         return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}

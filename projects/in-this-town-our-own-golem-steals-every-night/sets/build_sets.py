@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-4 organic sets for `in-this-town-our-own-golem-steals-every-night`:
-  1. village-day      — Morning thefts along a curved Plains lane (kid cottage, baker rack, bare lantern posts, well, blacksmith).
-  2. village-sunset   — Angry townsfolk gathering by the blacksmith forge at sunset with torches & swords.
-  3. canyon-night     — Dark mossy pine canyon & the towering lantern-lit defense wall + broken canyon bridge at x=22.
-  4. canyon-sunrise   — Warm golden sunrise at the canyon barricade after the golem is repaired.
+5 organic sets for `in-this-town-our-own-golem-steals-every-night`:
+  1. village-night    — Nighttime theft hook (01): golem stealing glowing lantern off village post.
+  2. village-day      — Morning thefts along curved Plains lane (02..10): porch chest, baker's empty rack, bare lantern posts, pre-dawn woods, forge.
+  3. village-sunset   — Angry townsfolk gathering by the blacksmith forge at sunset with torches & swords (11..14).
+  4. canyon-night     — Dark mossy pine canyon & towering lantern-lit defense wall + broken canyon bridge at x=22..26 (15..29).
+  5. canyon-sunrise   — Warm golden sunrise at the canyon barricade after the golem is repaired (30..31).
 
-Every set keeps the South (+Z >= 5) camera corridor clear so no wall or tree blocks closeups or wide tracking shots.
+Every set keeps the South (+Z >= 4) camera corridor clear so no wall or tree blocks closeups or wide tracking shots.
 """
 from __future__ import annotations
 
@@ -73,7 +74,7 @@ def _add_cottage(st: Stage, x0: int, z0: int, w: int = 6, d: int = 5, h: int = 4
         st.set(mx - 1, 1, z0 + d, "lantern")
 
 
-def _build_village_stage(sky: str, fog_near: int, fog_far: int) -> Stage:
+def _build_village_stage(sky: str, fog_near: int, fog_far: int, *, night_hook: bool = False) -> Stage:
     st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
     st.set_ground(x0=-34, x1=48, z0=-20, z1=20, top="grass_block", path_z=None)
 
@@ -84,40 +85,59 @@ def _build_village_stage(sky: str, fog_near: int, fog_far: int) -> Stage:
     for fx in range(-1, 12, 2):
         for fz in (-12, -11):
             st.set(fx, 1, fz, "wheat")
-    st.add_trees([-30, -24, -15, -2, 14, 28, 38], z=-14, h=5)
+    st.add_trees([-30, -24, -15, -2, 14, 28], z=-14, h=5)
 
     # Winding village lane + cross-street
     _add_curved_road(st, [(-28, 5), (-18, 4), (-8, 2), (2, 1), (12, 3), (22, 3), (32, 2), (42, 3)], width=3)
     _add_curved_road(st, [(14, -8), (14, 0), (14, 9)], width=3, block_a="cobblestone", block_b="dirt_path")
 
-    # 1. Kid's cottage (west, porch at [-21, 0, 0], chest slot at [-20, 0, 0])
+    # 1. Kid's cottage (west, porch at [-21, 0, 0], chest slot at [-19.5, 0, 0.2])
     _add_cottage(st, -24, -6, w=6, d=5, h=4, wall="oak_planks", trim="oak_log", roof="spruce_planks")
     st.fill(-24, -1, 0, -19, -1, 0, "cobblestone")
     st.set(-22, 0, 0, "oak_slab_bot")
 
-    # 2. Baker's cottage & empty outdoor iron rack (center-west, x=-10..-4)
+    # 2. Baker's cottage & EMPTY OUTDOOR IRON RACK (x=-14..-11, z=-2)
     _add_cottage(st, -11, -7, w=6, d=5, h=4, wall="birch_planks", trim="oak_log", roof="oak_planks")
-    st.set(-4, 0, -2, "furnace")
-    st.set(-4, 0, -1, "oak_planks")
-    st.set(-3, 0, -1, "oak_planks")
-    st.set(-3, 0, -2, "barrel")
+    # Distinct 3D empty iron rack frame (two oak_log posts + empty top shelf + empty cobble base)
+    st.set(-14, 0, -2, "cobblestone")
+    st.set(-14, 1, -2, "oak_log")
+    st.set(-14, 2, -2, "oak_log")
+    st.set(-11, 0, -2, "cobblestone")
+    st.set(-11, 1, -2, "oak_log")
+    st.set(-11, 2, -2, "oak_log")
+    st.set(-13, 2, -2, "oak_slab_bot")
+    st.set(-12, 2, -2, "oak_slab_bot")
+    st.set(-13, 0, -2, "oak_slab_bot")
+    st.set(-12, 0, -2, "oak_slab_bot")
+    st.set(-14, 0, -1, "furnace")
+    st.set(-11, 0, -1, "barrel")
 
-    # 3. Bare street lantern posts (lanterns stolen! oak_log pillars with empty top!)
-    for lx, lz in [(-15, 1), (-1, 0), (7, 0), (16, 1)]:
+    # 3. Bare street lantern posts along the lane (grouped cleanly at x=1, 3, 5 on z=0; plus night hook at [-15, 0, 1]!)
+    # In night_hook (01), keep one remaining lantern on [5, 3, 0] while golem steals off [-15, 2, 1]; by morning (02..10) all posts are bare!
+    for lx, lz in [(-15, 1), (1, 0), (3, 0), (5, 0)]:
         st.set(lx, 0, lz, "cobblestone")
         st.set(lx, 1, lz, "oak_log")
         st.set(lx, 2, lz, "oak_log")
+        if night_hook and lx == 5:
+            st.set(lx, 3, lz, "lantern")
 
-    # 4. Town Hall & Water Well Plaza (x=1..11)
+    # 4. Town Hall & Water Well Plaza (x=1..12, z=-8..-1)
     _add_cottage(st, 1, -8, w=7, d=5, h=5, wall="stone_bricks", trim="dark_oak_log", roof="spruce_planks")
-    st.fill(9, -1, -4, 12, -1, -1, "cobblestone")
-    st.fill(10, -2, -3, 11, -2, -2, "cobblestone")
-    st.fill(10, -1, -3, 11, -1, -2, "water")
-    st.set(9, 0, -4, "oak_log")
-    st.set(12, 0, -4, "oak_log")
-    st.fill(9, 2, -4, 12, 2, -1, "spruce_planks")
+    st.fill(10, -1, -4, 13, -1, -1, "cobblestone")
+    st.fill(11, -2, -3, 12, -2, -2, "cobblestone")
+    st.fill(11, -1, -3, 12, -1, -2, "water")
+    st.set(10, 0, -4, "oak_log")
+    st.set(13, 0, -4, "oak_log")
+    st.fill(10, 2, -4, 13, 2, -1, "spruce_planks")
 
-    # 5. Blacksmith Forge (x=19..26, z=-7..-2) with anvil, furnace, iron blocks
+    # Dark pine woods peeking past the town square/gate at x=14..18, z=-8..-5 (visible in shot 06!)
+    for tx, tz in [(14, -6), (16, -8), (18, -6)]:
+        for y in range(0, 6):
+            st.set(tx, y, tz, "dark_oak_log")
+        st.fill(tx - 1, 4, tz - 1, tx + 1, 5, tz + 1, "spruce_leaves")
+        st.set(tx, 6, tz, "spruce_leaves")
+
+    # 5. Blacksmith Forge (x=19..26, z=-7..-2) with anvil, furnace, iron blocks, ingot barrel
     _add_cottage(st, 19, -7, w=7, d=5, h=4, wall="cobblestone", trim="oak_log", roof="dark_oak_planks")
     st.set(27, 0, -3, "furnace")
     st.set(28, 0, -3, "anvil")
@@ -125,9 +145,13 @@ def _build_village_stage(sky: str, fog_near: int, fog_far: int) -> Stage:
     st.set(29, 0, -2, "cauldron")
     st.set(26, 0, -1, "barrel")  # spare ingot crate right beside forge!
 
-    # 6. East Gate Cottages & dark forest border (x=31..46)
-    _add_cottage(st, 31, -7, w=6, d=5, h=4, wall="oak_planks", trim="spruce_log", roof="spruce_planks")
-    st.add_trees([40, 44], z=-9, h=6)
+    # 6. East Gate Cottage & DENSE DARK PINE WOODS (x=35..46, z=-11..-3)
+    _add_cottage(st, 30, -8, w=5, d=5, h=4, wall="oak_planks", trim="spruce_log", roof="spruce_planks")
+    for tx, tz in [(36, -6), (38, -4), (40, -7), (42, -5), (44, -8), (39, -9), (43, -3)]:
+        for y in range(0, 6):
+            st.set(tx, y, tz, "dark_oak_log")
+        st.fill(tx - 2, 4, tz - 2, tx + 2, 5, tz + 2, "spruce_leaves")
+        st.fill(tx - 1, 6, tz - 1, tx + 1, 6, tz + 1, "spruce_leaves")
 
     # Low foreground flowers along z=10..11 (far outside z=2..9 camera path)
     for fx in (-24, -14, -4, 8, 22, 34):
@@ -162,14 +186,13 @@ def _build_canyon_stage(sky: str, fog_near: int, fog_far: int, *, is_sunrise: bo
         st.fill(tx - 2, 4, -8, tx + 2, 5, -5, "spruce_leaves")
         st.fill(tx - 1, 6, -7, tx + 1, 6, -6, "spruce_leaves")
 
-    # Iconic Mossy Oak foreground-north tree at [8, 0, -3] where kid freezes behind it!
+    # Iconic Mossy Oak tree at [8, 0, -3] where kid freezes behind it (ground flat at y=-1)!
     for y in range(0, 5):
         st.set(8, y, -3, "oak_log")
     st.fill(6, 4, -5, 10, 5, -2, "oak_leaves")
-    st.set(7, 0, -2, "mossy_cobblestone")
     st.set(9, 0, -2, "fern")
 
-    # THE TOWERING DEFENSE BARRICADE & BROKEN CANYON BRIDGE at x=22..24, z=-5..+2!
+    # THE TOWERING DEFENSE BARRICADE & BROKEN CANYON BRIDGE at x=22..26, z=-5..+2!
     # Built from stolen planks, cobblestone, iron blocks, and topped with ALL THE TOWN'S LANTERNS!
     for z in range(-5, 3):
         st.set(22, 0, z, "cobblestone")
@@ -178,15 +201,17 @@ def _build_canyon_stage(sky: str, fog_near: int, fog_far: int, *, is_sunrise: bo
         st.set(22, 3, z, "oak_planks")
         if z in (-4, -2, 0, 2):
             st.set(22, 4, z, "lantern")
-    # Lower forward bridge brace at x=23..25, z=-1..2 (shows iron holding bridge together!)
+    # Broken Canyon Bridge braced visibly with stolen IRON BLOCKS at x=23..26, z=-1..2!
     for x in range(23, 27):
         st.set(x, -1, 0, "iron_block" if x in (24, 25) else "oak_planks")
         st.set(x, -1, 1, "oak_planks" if x in (24, 25) else "cobblestone")
+        if x in (24, 25):
+            st.set(x, 0, -1, "iron_block")
     st.set(23, 0, -2, "iron_block")
     st.set(23, 1, -2, "lantern")
     st.set(23, 0, 2, "iron_block")
     st.set(23, 1, 2, "lantern")
-    # Ravine chasm markers east of bridge (x=27..38, z=-4..-1 -> dark stone drop)
+    # Ravine chasm east of bridge (x=27..38, z=-4..-1 -> dark stone drop)
     st.fill(27, -2, -4, 38, -2, -1, "deepslate_bricks")
     st.fill(27, -1, -4, 38, -1, -1, "air")
 
@@ -201,8 +226,8 @@ def _build_canyon_stage(sky: str, fog_near: int, fog_far: int, *, is_sunrise: bo
 def main() -> None:
     sets_dir = Path(__file__).resolve().parent
     shot_ids = [f"{i:02d}" for i in range(1, 32)]
-    shot_sets = {}
-    for i in range(1, 11):
+    shot_sets = {"01": "village-night"}
+    for i in range(2, 11):
         shot_sets[f"{i:02d}"] = "village-day"
     for i in range(11, 15):
         shot_sets[f"{i:02d}"] = "village-sunset"
@@ -211,6 +236,8 @@ def main() -> None:
     for i in (30, 31):
         shot_sets[f"{i:02d}"] = "canyon-sunrise"
 
+    Stage.write_variant(sets_dir, "village-night",
+                        _build_village_stage("night", 16, 72, night_hook=True).build_voxel("village-night"), backdrop_seed=13)
     Stage.write_variant(sets_dir, "village-day",
                         _build_village_stage("day", 28, 104).build_voxel("village-day"), backdrop_seed=17)
     Stage.write_variant(sets_dir, "village-sunset",
@@ -222,13 +249,15 @@ def main() -> None:
 
     spots = {
         "kid_porch": [-21.0, 0.0, 1.2],
-        "kid_chest": [-20.0, 0.0, 0.0],
-        "baker_rack": [-4.5, 0.0, 0.5],
-        "lane_mid": [2.0, 0.0, 1.5],
+        "kid_chest": [-19.5, 0.0, 0.2],
+        "baker_rack": [-12.5, 0.0, -1.5],
+        "street_posts": [3.0, 1.5, 0.0],
+        "dark_woods": [39.0, 2.0, -5.5],
         "forge_plaza": [23.0, 0.0, 1.5],
         "canyon_trail": [-4.0, 0.0, 2.5],
         "oak_hide": [8.2, 0.0, -1.0],
-        "barricade": [20.8, 0.0, 1.2],
+        "barricade": [22.0, 2.2, -1.0],
+        "bridge_iron": [24.5, 0.2, 0.2],
     }
     Stage.write_anchors(sets_dir, "village-day", shot_ids, spots, shot_sets=shot_sets)
 

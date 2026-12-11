@@ -45,7 +45,7 @@ Never grep or read `src/`. Never open whole JSON files: ask `mcq`. A feature not
 
 ## Rules
 HARD LIMITS in RULES.md (every shot): feet on blocks, no clipping / z-fighting, camera never inside a block, Shorts
-safe zone, compose never weakened, picture on its word, nobody frozen (extras idle too), no title cards, no DOF, bald.
+safe zone, compose never weakened, **focus on named places/objects (not locked on a person)**, **multi-object lists use wide/group framing (no frantic jumping)**, **100/100 narration-to-video match before render (ban mismatches — never render if any frame fails)**, nobody frozen (extras idle too), no title cards, no DOF, bald. Never use `carry` without `baby` (use `hold`).
 Before you key, read ENGINE_API **Gotchas** to the end: acts that hide the face, bolt `flash`/`glow`, wave styles,
 camera smoothing between keys. They each cost a redo in an earlier run; a face hidden on its own line is a FAIL of
 the card even when the gate passes.

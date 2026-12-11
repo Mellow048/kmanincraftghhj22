@@ -19,14 +19,16 @@ description: Create vertical 1080x1920 Minecraft Shorts rendered in Remotion + t
 3. **Build Worlds (`sets/build_sets.py` using `Stage`):**
    Keep `+Z` open for the camera (`buildings z <= 3`, `paths z = 4..7`), use `SAFE_BLOCKS`, and stage distinct locations (`12–16m` apart or isolated `.voxel.json` scenes) so you never camp in one plaza corner (`SCENE_REUSE`).
 4. **Choreograph Shots (`anim/build_autokey.py` using `ShotBuilder`):**
-   - Use `actions=[{"do": "pickup"|"handoff"|"equip"|"open_chest"|"open_door", ...}]` to auto-compile `reach`/`present` + flying `items` + `held`/`armor`/`chests`/`doors`.
+   - **Focus on named places & objects (`subject={"at": ...}` / `sub_shots`):** When narration names a place or object (*golem*, *trees*, *forest*, *chest*, *bridge*), focus the camera on **that place or object**, NOT locked on a person. When many objects are named together (*fish, coconut, house*), do **NOT** jump the camera frantically — use a **wide / group shot** (`wide`, `subject={"targets": [...]}`) showing every single object together at once (especially when small), choosing what reads best for the scene.
+   - Use `actions=[{"do": "pickup"|"handoff"|"equip"|"open_chest"|"open_door", ...}]` to auto-compile `reach`/`present` + flying `items` + `held`/`armor`/`chests`/`doors` (never use `carry` without `baby`, use `hold`).
    - Use `"at": "prev"` / `walk: {"via": ["prev", target]}` for continuous A-to-B motion (zero teleports, zero `CAST_POP`, zero frozen mannequin shots).
    - Keep `"look": "cam"` on tight solo `9:16` shots (auto-defaulted by `ShotBuilder`); frame both actors (`two_shot` / `over_shoulder`) whenever characters look at each other.
    - Only `player` mobs may `crouch`/`crouchRun`.
 5. **Audio & Alignment:**
    - `npm run tts -- <slug> && npm run narration -- build <slug> --require-alignment`
    - `npm run sound -- build <slug>` (for `in-this-town` sad/mercy beats, use `assets/music/in_this_town_sad.m4a` with `"loop": false`).
-6. **Stage, Validate & Inspect:**
+6. **Stage, Validate & 100/100 Frame Qualification BEFORE Rendering:**
    - `npm run stage -- <CompId>` (rebuilds stale `.py`, runs `preflight.py` strict & `gate.py`).
-   - `npm run smoke -- <CompId>` -> inspect `out/smoke/<slug>/sheet.png`.
+   - `npm run smoke -- <CompId>` -> inspect `out/smoke/<slug>/sheet.png` **every frame against `narration.md`**.
+   - **100/100 Qualification Gate:** Narration-to-video mismatches are banned. If every frame does not qualify **100/100**, **DO NOT render** — fix and re-verify first!
    - `npm run thumb -- --comp <CompId>` -> `npm run ship -- <CompId>`.

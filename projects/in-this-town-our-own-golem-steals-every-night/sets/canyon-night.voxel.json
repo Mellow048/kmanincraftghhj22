@@ -44084,15 +44084,6 @@
       "op": "block",
       "at": [
         7,
-        0,
-        -2
-      ],
-      "block": "mossy_cobblestone"
-    },
-    {
-      "op": "block",
-      "at": [
-        7,
         1,
         -18
       ],
@@ -68447,6 +68438,15 @@
       "op": "block",
       "at": [
         24,
+        0,
+        -1
+      ],
+      "block": "iron_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        24,
         1,
         -18
       ],
@@ -69792,6 +69792,15 @@
         -6
       ],
       "block": "stone"
+    },
+    {
+      "op": "block",
+      "at": [
+        25,
+        0,
+        -1
+      ],
+      "block": "iron_block"
     },
     {
       "op": "block",

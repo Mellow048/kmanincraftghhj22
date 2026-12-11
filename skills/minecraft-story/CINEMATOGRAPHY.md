@@ -13,9 +13,11 @@ Dibaca sutradara sebelum S3 dan S5. Batas yang tidak boleh dilanggar ada di `RUL
 - **Kamera bebas**: tinggi dan sudut dipilih per beat (top-down untuk peta dan rencana, rendah untuk kuasa atau
   ancaman, tinggi untuk kecil dan sendirian). Tidak ada default setinggi mata.
 
-## Ukuran dan urutan
-- **Kontras ukuran antar shot.** Dua shot bersebelahan dengan ukuran, sudut, dan tinggi sama terasa seperti jump cut
-  yang salah. Ganti minimal dua dari ketiganya.
+## Ukuran, Fokus Tempat/Objek, dan Urutan
+- **Fokus pada tempat & objek yang disebut narasi — bukan terkunci pada orangnya.** Kalau narasi menyebut *golem* lalu *hutan/pohon*, atau menyebut *peti / lentera / jembatan / tembok*, arahkan kamera ke **tempat atau objek tersebut** (`subject={"at": ...}` atau `sub_shots` pada `@word`), bukan diam di wajah narator!
+- **Banyak objek sekaligus → wide / group shot (jangan kamera lompat-lompat liar).** Kalau banyak barang disebut bersamaan (*"ikan, kelapa, rumah"*), jangan buat kamera meloncat-loncat gila antar titik; pilih framing terbaik yang paling terbaca — misalnya **wide / group shot** (`wide`, `subject={"targets": [...]}`) yang menampilkan **semua objek sekaligus** (terutama bila kecil).
+- **Larangan total mismatch narasi-ke-video (Gerbang 100/100 sebelum render):** Jika ada satu frame saja yang tidak lolos **100/100** cocok dengan narasi (objek hilang, prop tersembunyi, subjek salah), **JANGAN render** — perbaiki dan verifikasi `0 FAIL` lebih dulu.
+- **Kontras ukuran antar shot.** Dua shot bersebelahan dengan ukuran, sudut, dan tinggi sama terasa seperti jump cut yang salah. Ganti minimal dua dari ketiganya.
 - **Establishing sebelum detail.** Penonton harus tahu di mana mereka berada sebelum close-up; tanpa itu close-up
   tidak punya arti. Pengecualian yang disengaja: hook dibuka dengan detail misterius, lalu dibuka lebar.
 - **Ritme per sekuens.** Sekuens yang memuncak makin rapat dan makin dekat; sekuens yang menjelaskan boleh lebih

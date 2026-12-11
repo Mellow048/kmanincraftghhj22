@@ -2,7 +2,7 @@
   "defaultSet": "village-day",
   "defaultCamera": "wide",
   "shotSets": {
-    "01": "village-day",
+    "01": "village-night",
     "02": "village-day",
     "03": "village-day",
     "04": "village-day",
@@ -41,19 +41,24 @@
       1.2
     ],
     "kid_chest": [
-      -20.0,
+      -19.5,
       0.0,
-      0.0
+      0.2
     ],
     "baker_rack": [
-      -4.5,
+      -12.5,
       0.0,
-      0.5
+      -1.5
     ],
-    "lane_mid": [
+    "street_posts": [
+      3.0,
+      1.5,
+      0.0
+    ],
+    "dark_woods": [
+      39.0,
       2.0,
-      0.0,
-      1.5
+      -5.5
     ],
     "forge_plaza": [
       23.0,
@@ -71,9 +76,14 @@
       -1.0
     ],
     "barricade": [
-      20.8,
-      0.0,
-      1.2
+      22.0,
+      2.2,
+      -1.0
+    ],
+    "bridge_iron": [
+      24.5,
+      0.2,
+      0.2
     ]
   },
   "cameras": {

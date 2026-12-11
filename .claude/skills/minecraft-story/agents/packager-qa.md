@@ -30,6 +30,7 @@ Me-render, mengubah key, set, audio, atau script. Yang kurang dilaporkan, bukan 
    - final 60 fps, 1440×2560, nama file = judul upload; `stems/` berisi vo, sfx, music, mix_no_music, mix
    - mix -14 LUFS ± 1, true peak ≤ -1 dBTP (`ffmpeg -af ebur128=peak=true`)
    - semua karakter utama di CAST.md punya skin
+   - **100/100 kecocokan narasi-ke-video di setiap frame** (tidak ada mismatch objek/tempat/prop; fokus ke tempat/objek saat disebut; grup objek banyak pakai wide/group shot, bukan kamera lompat-lompat liar)
    - tidak ada logo/brand; tidak ada hotbar/chat/debug screen
    - caption green-screen ada (skill `captions`)
 Balas: tabel checklist saja + yang belum selesai.

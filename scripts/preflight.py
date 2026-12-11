@@ -358,6 +358,8 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         fail(f"autokey shot {sid}: unknown act kind '{kind}' on '{afid}'")
                     if kind in ("crouch", "crouchRun") and mob_type != "player":
                         fail(f"autokey shot {sid}: '{kind}' on non-player '{afid}' (mob='{mob_type}') is banned — only 'player' mobs may crouch (use reach/headDrop/present)")
+                    if kind == "carry" and not a.get("baby"):
+                        enforce(f"autokey shot {sid}: 'carry' on '{afid}' has no 'baby' id (crosses empty arms inward!) — use 'hold' + props/held instead")
                     if kind == "rise":
                         if not any(isinstance(t, str) and t.startswith(f"airborne:{afid}") for t in raw_tags):
                             fail(f"autokey shot {sid}: 'rise' on '{afid}' is a skydiving spin act (0.5 turns/sec) — never use 'rise' to stand a mob up off the ground (use keyframed tilt transitions)")

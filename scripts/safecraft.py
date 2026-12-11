@@ -480,7 +480,9 @@ class ShotBuilder:
             if do == "pickup":
                 who = str(act["who"])
                 item = str(act["item"])
-                base_id = str(act.get("prop_id") or item).replace("_", "-")
+                is_fx = item.startswith("fx:")
+                vanilla_item = item[3:] if is_fx else item
+                base_id = re.sub(r"[^a-z0-9-]+", "-", str(act.get("prop_id") or vanilla_item).lower()).strip("-")
                 item_id = f"{base_id}-{who}"
                 src = list(act["from"])
                 acts.setdefault(who, []).append({
@@ -489,19 +491,24 @@ class ShotBuilder:
                     "len": int(act.get("len", 10)),
                 })
                 items.append({
-                    "item": item, "from": src, "land": src, "f": 0, "toss": 1,
+                    "item": vanilla_item, "from": src, "land": src, "f": 0, "toss": 1,
                     "pickup": {"f": f, "by": who, "len": int(act.get("fly_len", 5)), "height": float(act.get("height", 0.95))},
                 })
                 if act.get("hold", True):
-                    if not any(p.get("id") == item_id for p in props):
-                        props.append({"id": item_id, "item": item, "heldBy": who})
                     seq = held.setdefault(who, [{"f": 0, "item": None}])
-                    seq.append({"f": self._shift_f(f, 4), "item": item_id})
+                    if is_fx:
+                        seq.append({"f": self._shift_f(f, 4), "item": item})
+                    else:
+                        if not any(p.get("id") == item_id for p in props):
+                            props.append({"id": item_id, "item": item, "heldBy": who})
+                        seq.append({"f": self._shift_f(f, 4), "item": item_id})
             elif do == "handoff":
                 giver = str(act["from"])
                 receiver = str(act["to"])
                 item = str(act["item"])
-                base_id = str(act.get("prop_id") or item).replace("_", "-")
+                is_fx = item.startswith("fx:")
+                vanilla_item = item[3:] if is_fx else item
+                base_id = re.sub(r"[^a-z0-9-]+", "-", str(act.get("prop_id") or vanilla_item).lower()).strip("-")
                 giver_id = f"{base_id}-{giver}"
                 recv_id = f"{base_id}-{receiver}"
                 gp = list(act.get("from_pt") or _actor_pos(giver))
@@ -510,16 +517,22 @@ class ShotBuilder:
                 r_hand = [round(rp[0], 3), round(rp[1] + 1.05, 3), round(rp[2], 3)]
                 acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "present", "target": r_hand, "len": 12})
                 acts.setdefault(receiver, []).append({"f": self._shift_f(f, -1), "kind": "reach", "target": g_hand, "len": 10})
-                if not any(p.get("id") == giver_id for p in props):
-                    props.append({"id": giver_id, "item": item, "heldBy": giver})
-                if not any(p.get("id") == recv_id for p in props):
-                    props.append({"id": recv_id, "item": item, "heldBy": receiver})
-                g_seq = held.setdefault(giver, [{"f": 0, "item": giver_id}])
-                g_seq.append({"f": f, "item": None})
-                r_seq = held.setdefault(receiver, [{"f": 0, "item": None}])
-                r_seq.append({"f": self._shift_f(f, 5), "item": recv_id})
+                if is_fx:
+                    g_seq = held.setdefault(giver, [{"f": 0, "item": item}])
+                    g_seq.append({"f": f, "item": None})
+                    r_seq = held.setdefault(receiver, [{"f": 0, "item": None}])
+                    r_seq.append({"f": self._shift_f(f, 5), "item": item})
+                else:
+                    if not any(p.get("id") == giver_id for p in props):
+                        props.append({"id": giver_id, "item": item, "heldBy": giver})
+                    if not any(p.get("id") == recv_id for p in props):
+                        props.append({"id": recv_id, "item": item, "heldBy": receiver})
+                    g_seq = held.setdefault(giver, [{"f": 0, "item": giver_id}])
+                    g_seq.append({"f": f, "item": None})
+                    r_seq = held.setdefault(receiver, [{"f": 0, "item": None}])
+                    r_seq.append({"f": self._shift_f(f, 5), "item": recv_id})
                 items.append({
-                    "item": item, "from": g_hand, "land": g_hand, "f": f, "toss": 1,
+                    "item": vanilla_item, "from": g_hand, "land": g_hand, "f": f, "toss": 1,
                     "pickup": {"f": self._shift_f(f, 1), "by": receiver, "len": 5, "height": 1.0},
                 })
             elif do == "equip":
@@ -606,10 +619,29 @@ class ShotBuilder:
         return sum(xs) / len(xs) if xs else None
 
     def _midpoint(self, figs: dict, subj) -> list[float]:
+        if isinstance(subj, dict):
+            if isinstance(subj.get("at"), (list, tuple)) and len(subj["at"]) == 3:
+                return [round(float(v), 2) for v in subj["at"]]
+            if isinstance(subj.get("box"), (list, tuple)) and len(subj["box"]) == 2:
+                a, b = subj["box"][0], subj["box"][1]
+                return [round(0.5 * (float(a[0]) + float(b[0])), 2), round(min(float(a[1]), float(b[1])), 2), round(0.5 * (float(a[2]) + float(b[2])), 2)]
+            if isinstance(subj.get("targets"), (list, tuple)):
+                pts = []
+                for it in subj["targets"]:
+                    if isinstance(it, str) and it in figs:
+                        at = figs[it].get("at") or (figs[it].get("walk", {}).get("via") or [None])[0]
+                        if isinstance(at, list) and len(at) == 3:
+                            pts.append(at)
+                    elif isinstance(it, (list, tuple)) and len(it) == 3:
+                        pts.append([float(v) for v in it])
+                if pts:
+                    return [round(sum(p[0] for p in pts) / len(pts), 2), round(min(p[1] for p in pts), 2), round(sum(p[2] for p in pts) / len(pts), 2)]
         ids = []
         if isinstance(subj, str):
             if subj.startswith("two:"):
                 ids = [x.strip() for x in subj[4:].split(",") if x.strip()]
+            elif subj.startswith("group:"):
+                ids = [x.strip() for x in subj[6:].split(",") if x.strip()]
             elif subj.startswith("face:"):
                 ids = [subj[5:].strip()]
             else:
@@ -721,6 +753,11 @@ class ShotBuilder:
                         f"Shot {sid}: '{k}' is forbidden on non-player '{afid}' (mob='{mob_type}') — only 'player' mobs may crouch! "
                         "Use 'reach', 'headDrop', 'nod', or 'present' instead."
                     )
+                if k == "carry" and not a.get("baby"):
+                    raise ValueError(
+                        f"Shot {sid}: 'carry' on '{afid}' requires 'baby' id — calling 'carry' without a baby crosses empty arms inward! "
+                        "Use {'kind': 'hold', 'item': '...'} with props/held instead."
+                    )
                 if k == "expr":
                     raw_expr = str(a.get("expr") or "neutral")
                     if raw_expr in EXPR_ALIASES:
@@ -758,7 +795,7 @@ class ShotBuilder:
         # Guard 2: ONLY override facing=0 on frontal flat wide/establishing single-actor shots so OTS, 3/4, rear, low/high & dynamic two:A,B stay truly 3D & framed!
         orig_subject = subject
         subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
-        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str) and not subj.startswith("two:"):
+        if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str) and not subj.startswith(("two:", "group:")):
             check_ids = [subj.replace("face:", "").strip()]
             if any(isinstance(figs.get(fid, {}).get("facing"), (int, float)) and abs(float(figs[fid]["facing"])) > 82 for fid in check_ids):
                 subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": max(min_d, 4.2)}
@@ -961,16 +998,34 @@ class ShotBuilder:
         if compose is not None:
             entry["compose"] = compose
         else:
-            ref_subj = orig_subject if isinstance(orig_subject, str) else subj
-            if isinstance(ref_subj, str) and ref_subj.startswith("two:"):
-                req_ids = [x.strip() for x in ref_subj[4:].split(",") if x.strip() in figs]
-            elif isinstance(ref_subj, str):
-                k = ref_subj.replace("face:", "")
-                req_ids = [k] if k in figs else list(figs.keys())[:1]
-            else:
-                req_ids = list(figs.keys())[:2]
-            see_ids = [{"id": fid, **({} if is_cut else {"f": [8, "end"]})} for fid in req_ids]
-            entry["compose"] = {"see": see_ids, **({} if is_cut else {"open": False})}
+            ref_subj = sub_shots[0].get("subject", orig_subject) if sub_shots else (orig_subject if orig_subject is not None else subj)
+            f_span = [0, sub_shots[0].get("end", "end")] if (sub_shots and isinstance(sub_shots[0].get("end"), int)) else ([8, "end"] if not is_cut else None)
+            see_items: list[dict] = []
+            if isinstance(ref_subj, dict):
+                if isinstance(ref_subj.get("at"), (list, tuple)) and len(ref_subj["at"]) == 3:
+                    see_items.append({"at": [float(v) for v in ref_subj["at"]], "name": "target", **({"f": f_span} if f_span else {})})
+                elif isinstance(ref_subj.get("targets"), (list, tuple)):
+                    for idx_t, it in enumerate(ref_subj["targets"]):
+                        if isinstance(it, str) and it in figs:
+                            see_items.append({"id": it, **({"f": f_span} if f_span else {})})
+                        elif isinstance(it, (list, tuple)) and len(it) == 3:
+                            see_items.append({"at": [float(v) for v in it], "name": f"target{idx_t}", **({"f": f_span} if f_span else {})})
+                elif isinstance(ref_subj.get("box"), (list, tuple)) and len(ref_subj["box"]) == 2:
+                    a, b = ref_subj["box"][0], ref_subj["box"][1]
+                    mid = [0.5 * (float(a[0]) + float(b[0])), 0.5 * (float(a[1]) + float(b[1])), 0.5 * (float(a[2]) + float(b[2]))]
+                    see_items.append({"at": mid, "name": "box", **({"f": f_span} if f_span else {})})
+            if not see_items:
+                if isinstance(ref_subj, str) and ref_subj.startswith("two:"):
+                    req_ids = [x.strip() for x in ref_subj[4:].split(",") if x.strip() in figs]
+                elif isinstance(ref_subj, str) and ref_subj.startswith("group:"):
+                    req_ids = [x.strip() for x in ref_subj[6:].split(",") if x.strip() in figs]
+                elif isinstance(ref_subj, str):
+                    k = ref_subj.replace("face:", "")
+                    req_ids = [k] if k in figs else list(figs.keys())[:1]
+                else:
+                    req_ids = list(figs.keys())[:2]
+                see_items = [{"id": fid, **({"f": f_span} if f_span else {})} for fid in req_ids]
+            entry["compose"] = {"see": see_items, **({} if is_cut else {"open": False})}
 
         # Warn on sudden cast disappearance, on-camera teleporting, or excessive same-spot scene reuse
         cur_set = set_name or self.default_set
