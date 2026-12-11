@@ -1,0 +1,840 @@
+{
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8
+  },
+  "girl": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "rival": {
+   "mob": "player",
+   "skin": "wide/server_bully",
+   "h": 1.8
+  },
+  "friend": {
+   "mob": "player",
+   "skin": "wide/server_friend_c",
+   "h": 1.8
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  },
+  "dad": {
+   "mob": "player",
+   "skin": "wide/mv_hero",
+   "h": 1.8
+  },
+  "eld1": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "librarian"
+  },
+  "eld2": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "farmer"
+  },
+  "npc1": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "butcher"
+  },
+  "npc2": {
+   "mob": "villager",
+   "type": "plains",
+   "prof": "cleric"
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "scene-a",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "girl",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "girl": {
+     "at": [
+      4.5,
+      0.0,
+      0.6
+     ],
+     "facing": -12,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ],
+     "facing": -115,
+     "look": "girl"
+    }
+   },
+   "acts": {
+    "girl": [
+     {
+      "kind": "talk",
+      "f": 2,
+      "len": 44
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 24,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "doors": [
+     {
+      "at": [
+       -3,
+       0,
+       0
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ],
+    "blockfx": [
+     {
+      "from": [
+       2,
+       -1,
+       0
+      ],
+      "to": [
+       5,
+       -1,
+       2
+      ],
+      "taps": [
+       16
+      ],
+      "glassy": 20,
+      "stagger": 2
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       2,
+       -1,
+       0
+      ],
+      "to": [
+       5,
+       -1,
+       2
+      ],
+      "color": "#4dd2ff",
+      "f": 16,
+      "width": 0.04
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl"
+     }
+    ]
+   }
+  },
+  "02": {
+   "set": "scene-a",
+   "cam": {
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "two:hero,girl",
+      "headroom": 0.19,
+      "azimuth": 28,
+      "azimuthTo": 18,
+      "min_d": 3.2,
+      "start": 0,
+      "end": "end-7"
+     },
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "two:hero,girl",
+      "azimuth": 18.0,
+      "azimuthTo": 92.0,
+      "blur": true,
+      "wipe": true,
+      "start": "end-7",
+      "end": "end",
+      "ease": "expoIn"
+     }
+    ],
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        2.2
+       ],
+       [
+        3.0,
+        0.0,
+        1.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -65,
+     "look": "girl",
+     "at": [
+      1.8,
+      0.0,
+      2.2
+     ]
+    },
+    "girl": {
+     "at": [
+      4.5,
+      0.0,
+      0.6000000000000001
+     ],
+     "facing": 40,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "emerald-girl",
+     "item": "emerald",
+     "heldBy": "girl"
+    },
+    {
+     "id": "emerald-hero",
+     "item": "emerald",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     },
+     {
+      "f": 19,
+      "kind": "present",
+      "target": [
+       1.8,
+       1.05,
+       2.2
+      ],
+      "len": 12
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 26,
+      "n": 2
+     },
+     {
+      "f": 23,
+      "kind": "reach",
+      "target": [
+       4.5,
+       1.05,
+       0.6
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "girl": [
+      {
+       "f": 0,
+       "item": "emerald-girl"
+      },
+      {
+       "f": 24,
+       "item": null
+      }
+     ],
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 29,
+       "item": "emerald-hero"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       4.5,
+       1.05,
+       0.6
+      ],
+      "land": [
+       4.5,
+       1.05,
+       0.6
+      ],
+      "f": 24,
+      "toss": 1,
+      "pickup": {
+       "f": 25,
+       "by": "hero",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18",
+     "block_ecu",
+     "occluded",
+     "exit:hero@end-9-end",
+     "exit:girl@end-9-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "03": {
+   "set": "scene-b",
+   "cam": {
+    "shots": [
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "two:hero,rival",
+      "azimuth": 92.0,
+      "azimuthTo": 18.0,
+      "blur": true,
+      "wipe": true,
+      "start": 0,
+      "end": 7,
+      "ease": "expoOut"
+     },
+     {
+      "shot": "low_angle",
+      "subject": "two:hero,rival",
+      "headroom": 0.19,
+      "azimuth": 18,
+      "azimuthTo": 6,
+      "min_d": 3.2,
+      "start": 7
+     }
+    ]
+   },
+   "figs": {
+    "rival": {
+     "at": [
+      1.4,
+      0.0,
+      1.4
+     ],
+     "facing": 45,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ],
+     "facing": -45,
+     "look": "rival"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "emerald",
+     "item": "emerald",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "rival": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     },
+     {
+      "kind": "point",
+      "f": 14,
+      "target": [
+       -1.2,
+       0.0,
+       2.2
+      ],
+      "len": 26
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "block_ecu",
+     "occluded",
+     "exit:rival@0-10",
+     "exit:hero@0-10"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "rival"
+     }
+    ]
+   }
+  },
+  "04": {
+   "set": "scene-b",
+   "cam": {
+    "shots": [
+     {
+      "shot": "dutch",
+      "subject": "hero",
+      "headroom": 0.19,
+      "min_d": 3.2,
+      "start": 0,
+      "end": "end-7"
+     },
+     {
+      "move": "whip",
+      "size": "wide",
+      "sizeTo": "wide",
+      "subject": "hero",
+      "azimuth": 18.0,
+      "azimuthTo": -92.0,
+      "blur": true,
+      "wipe": true,
+      "start": "end-7",
+      "end": "end",
+      "ease": "expoIn"
+     }
+    ],
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      2.2
+     ],
+     "facing": -45,
+     "look": "cam"
+    },
+    "rival": {
+     "at": [
+      1.4,
+      0.0,
+      1.4
+     ],
+     "facing": 45,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headShake",
+      "f": 10
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "shake": [
+    [
+     24,
+     0.14
+    ],
+    [
+     42,
+     0.0
+    ]
+   ],
+   "raw": {
+    "tags": [
+     "exit:rival@0-end",
+     "exit:hero@0-18",
+     "block_ecu",
+     "occluded:hero@0-end",
+     "exit:hero@end-9-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  },
+  "05": {
+   "set": "scene-c",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:girl,hero",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        0.6
+       ],
+       [
+        0.4,
+        0.0,
+        0.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": 25,
+     "look": "hero",
+     "at": [
+      1.6,
+      0.0,
+      0.6
+     ]
+    },
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      1.8
+     ],
+     "facing": -145,
+     "look": "girl"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "blockfx": [
+     {
+      "from": [
+       -2,
+       -1,
+       -1
+      ],
+      "to": [
+       2,
+       -1,
+       2
+      ],
+      "taps": [
+       10
+      ],
+      "glassy": 14,
+      "stagger": 2
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       -2,
+       -1,
+       -1
+      ],
+      "to": [
+       2,
+       -1,
+       2
+      ],
+      "color": "#4dd2ff",
+      "f": 10,
+      "width": 0.04
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   }
+  },
+  "06": {
+   "set": "scene-c",
+   "cam": {
+    "shot": "dolly_zoom",
+    "subject": "two:hero,girl",
+    "headroom": 0.19,
+    "fov": 54,
+    "fovTo": 36,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      1.8
+     ],
+     "facing": -45,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      0.4,
+      0.0,
+      0.2
+     ],
+     "facing": 35,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "emerald-hero",
+     "item": "emerald",
+     "heldBy": "hero"
+    },
+    {
+     "id": "emerald-girl",
+     "item": "emerald",
+     "heldBy": "girl"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "kneel",
+      "f": 0,
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "sad"
+     },
+     {
+      "f": 19,
+      "kind": "present",
+      "target": [
+       0.4,
+       1.05,
+       0.2
+      ],
+      "len": 12
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 42,
+      "expr": "happy_tears"
+     },
+     {
+      "f": 23,
+      "kind": "reach",
+      "target": [
+       -1.4,
+       1.05,
+       1.8
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "emerald-hero"
+      },
+      {
+       "f": 24,
+       "item": null
+      }
+     ],
+     "girl": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 29,
+       "item": "emerald-girl"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "emerald",
+      "from": [
+       -1.4,
+       1.05,
+       1.8
+      ],
+      "land": [
+       -1.4,
+       1.05,
+       1.8
+      ],
+      "f": 24,
+      "toss": 1,
+      "pickup": {
+       "f": 25,
+       "by": "girl",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   }
+  }
+ }
+}
