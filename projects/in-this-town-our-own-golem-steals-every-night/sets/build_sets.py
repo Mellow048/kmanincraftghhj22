@@ -123,7 +123,7 @@ def _build_village_stage(sky: str, fog_near: int, fog_far: int) -> Stage:
     st.set(28, 0, -3, "anvil")
     st.set(27, 0, -2, "iron_block")
     st.set(29, 0, -2, "cauldron")
-    st.set(26, 0, 0, "barrel")  # spare ingot crate right beside forge!
+    st.set(26, 0, -1, "barrel")  # spare ingot crate right beside forge!
 
     # 6. East Gate Cottages & dark forest border (x=31..46)
     _add_cottage(st, 31, -7, w=6, d=5, h=4, wall="oak_planks", trim="spruce_log", roof="spruce_planks")

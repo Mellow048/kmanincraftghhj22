@@ -291,7 +291,7 @@ def main() -> None:
             "mayor": [{"kind": "talk", "f": 10, "len": 40}],
             "smith": [{"kind": "armsCrossed", "f": 12, "len": 44}],
         },
-        actions=[{"do": "pickup", "who": "kid", "item": "iron_ingot", "from": [26.5, 0.95, 0.5], "f": 22}],
+        actions=[{"do": "pickup", "who": "kid", "item": "iron_ingot", "from": [26.5, 0.95, -0.5], "f": 22}],
         raw={"tags": ["ignore:mayor", "ignore:smith"]},
     )
 
