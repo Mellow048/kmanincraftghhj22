@@ -167,9 +167,9 @@ def build(proj_dir: Path) -> Film:
                       {"kind": "panicJump", "f": 26}]},
         # The bucket's fall is the raw.items fountain below (props are static placements: the
         # PropPlacement schema is strict and has no `keys`).
-        props=[{"id": "bucket", "item": "water_bucket", "at": [-9.0, 2.4, 0.4], "facing": 0, "heldBy": None}],
+        props=[{"id": "bucket", "item": "water_bucket", "at": [-9.0, 5.0, 0.4], "facing": 0, "heldBy": None}],
         raw={"sunAim": {"elKeys": [[0, 60], ["end", 56]]},
-             "items": [{"item": "water_bucket", "from": [-9.2, 2.2, 0.4], "land": [-9.0, 0.0, 1.8],
+             "items": [{"item": "water_bucket", "from": [-9.0, 5.0, 0.4], "land": [-9.0, 0.0, 2.8],
                         "f": 2, "dur": 24}]},
         cam=dict(fov=48, fov_to=42, elevation=14, elevation_to=10, azimuth=-26, azimuth_to=-6),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
@@ -413,7 +413,7 @@ def build(proj_dir: Path) -> Film:
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "lookHands", "f": 6, "len": 20},
                       {"kind": "lookUp", "f": 26, "len": 16}],
               "mum": [{"kind": "nod", "f": 10, "len": 14}]},
-        props=[{"id": "goldlunch", "block": "gold_block", "at": [-12.4, 0.85, 1.4], "scale": 0.7, "heldBy": None}],
+        props=[{"id": "goldlunch", "block": "gold_block", "at": [-12.5, 1.0, 1.5], "scale": 0.7, "heldBy": None}],
         raw={"sunAim": {"elKeys": [[0, 78], ["end", 76]]}},
         cam=dict(fov=40, fov_to=34, elevation=-8, elevation_to=-2, azimuth=-24, azimuth_to=-2),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})

@@ -524,6 +524,24 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                                  f"Move the figure out of the wall (the set's walkable lane is open ground).")
                             break
             pts = []
+            # props: a prop placed inside set geometry is also rejected by mc-stage
+            # ("INSIDE_BLOCK: prop bucket at [...] is inside a block")
+            if _g:
+                for _pp in (sspec.get("props") or []):
+                    if not isinstance(_pp, dict):
+                        continue
+                    _pa = _pp.get("at")
+                    if not (isinstance(_pa, list) and len(_pa) >= 3):
+                        continue
+                    # mc-stage's exact rule: the single voxel at floor(y + 0.01) must be open
+                    # (a prop resting ON a block has its base 0.01 into the air above it).
+                    import math as _m2
+                    _ph = (_m2.floor(_pa[0]), _m2.floor(_pa[1] + 0.01), _m2.floor(_pa[2]))
+                    _ph = _ph if _ph in _g else None
+                    if _ph:
+                        fail(f"autokey shot {sid}: prop '{_pp.get('id')}' sits inside set block at {list(_ph)} "
+                             f"(at {_pa}) — mc-stage refuses this cast copy (INSIDE_BLOCK). Move it into open space.")
+
             for fv in figs.values():
                 p = fv.get("at") or ((fv.get("walk") or {}).get("via") or [None])[0]
                 if _is_v3(p):
@@ -947,6 +965,10 @@ def main() -> int:
         f, w = check_project(p, strict_flag=strict)
         all_fails.extend(f)
         all_warns.extend(w)
+
+    # a rule can match the same problem through several paths; report each distinct line once
+    all_fails = list(dict.fromkeys(all_fails))
+    all_warns = list(dict.fromkeys(all_warns))
 
     for w in all_warns:
         print(w)
