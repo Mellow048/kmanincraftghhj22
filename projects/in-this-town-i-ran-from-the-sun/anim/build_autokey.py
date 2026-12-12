@@ -45,7 +45,7 @@ def build(proj_dir: Path) -> Film:
     f = Film(proj_dir.name, CAST, default_set=S, sets=[S, D])
 
     # ---- fixed marks in the town (from sets/build_sets.py)
-    KID_HOME = [-13.0, 0.0, 1.6]      # kid's doorway, deep in the shade band
+    KID_HOME = [-13.0, 0.0, 3.6]      # kid's doorway, deep in the shade band
     PIP_HOME = [-6.4, 0.0, 1.4]       # Pip's doorway, next door
     BAKERY = [-11.5, 0.0, 2.4]        # bakery stall in the open sun
     WALL = [-12.6, 0.0, 0.8]          # the bakery wall (kid's favourite shade spot)
@@ -59,8 +59,8 @@ def build(proj_dir: Path) -> Film:
     #    one dark shade strip along the houses, and a tiny piglin already mid-dash inside it.
     f.shot("01", scene=True, subject="kid", shot="wide",
         card="HOOK: white noon square, one shadow strip, a tiny piglin sprinting it flat out",
-        figs={"kid": f.place("kid", [-9.6, 0.0, 1.2], face=[-11.6, 0, 1.4], look="cam", set_name=S,
-                             cut=True, gait="run") | {"walk": {"via": [[-9.6, 0.0, 1.2], [-11.4, 0.0, 1.3]],
+        figs={"kid": f.place("kid", [-9.6, 0.0, 3.4], face=[-11.6, 0, 1.4], look="cam", set_name=S,
+                             cut=True, gait="run") | {"walk": {"via": [[-9.6, 0.0, 3.4], [-11.4, 0.0, 3.4]],
                                                              "frames": [0, 34]}, "gait": "run"},
               "vkid1": {"at": [-1.6, 0.0, 2.8], "facing": -88, "look": "cam"},
               "vkid2": {"at": [1.4, 0.0, 3.6], "facing": -88, "look": "cam"}},
@@ -121,7 +121,7 @@ def build(proj_dir: Path) -> Film:
         card="The dash: kid sprinting a thin shadow strip, bright sand burning past on both sides",
         figs={"kid": f.place("kid", [-13.6, 0.0, 1.2], face=[-11.0, 0, 1.4], look="cam", set_name=S, cut=True,
                              gait="run") | {"gait": "run", "look": "cam",
-                                            "walk": {"via": [[-13.6, 0.0, 1.2], [-10.6, 0.0, 1.4]],
+                                            "walk": {"via": [[-13.6, 0.0, 3.4], [-10.6, 0.0, 3.6]],
                                                      "frames": [0, 30]}}},
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
         raw={"sunAim": {"elKeys": [[0, 64], ["end", 60]]}},
@@ -147,8 +147,8 @@ def build(proj_dir: Path) -> Film:
     #    bucket in both hands, arms tiring visibly, and the sun crosses behind him.
     f.shot("07", scene=True, subject="kid", shot="follow_rear",
         card="All morning: kid walking the shade with the bucket in both hands, arms sagging, sun moving",
-        figs={"kid": f.place("kid", [-11.0, 0.0, 1.2], face=[-8.0, 0, 1.2], look="cam", set_name=S, cut=True)
-                     | {"walk": {"via": [[-11.0, 0.0, 1.2], [-8.2, 0.0, 1.2]], "frames": [0, 44]}}},
+        figs={"kid": f.place("kid", [-11.0, 0.0, 3.4], face=[-8.0, 0, 1.2], look="cam", set_name=S, cut=True)
+                     | {"walk": {"via": [[-11.0, 0.0, 3.4], [-8.2, 0.0, 3.6]], "frames": [0, 44]}}},
         acts={"kid": [{"kind": "expr", "f": 4, "expr": "sad"},
                       {"kind": "headDrop", "f": 26, "len": 26},
                       {"kind": "wipeBrow", "f": 12, "len": 18}]},
@@ -161,7 +161,7 @@ def build(proj_dir: Path) -> Film:
     #    the drop, the water slapping the dust. It has to actually hit the ground.
     f.shot("08", scene=True, subject=[-9.0, 2.2, 0.6], shot="medium",
         card="The accident: bucket on the roof edge, tipping, tumbling, burst of water in the dust below",
-        figs={"kid": {"at": [-10.6, 0.0, 1.6], "facing": -60, "look": [-9.0, 1.6, 0.6]}},
+        figs={"kid": {"at": [-10.6, 0.0, 3.4], "facing": -60, "look": [-9.0, 1.6, 0.6]}},
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "shock"},
                       {"kind": "armsUp", "f": 16, "len": 22},
                       {"kind": "panicJump", "f": 26}]},
@@ -260,7 +260,7 @@ def build(proj_dir: Path) -> Film:
         card="Bucket everywhere: Pip walking past the bakery in open sun, unhurried, bucket swinging",
         figs={"pip": f.place("pip", [-3.0, 0.0, 3.0], face=[8.0, 0, 3.4], look="cam", set_name=S, cut=True)
                      | {"walk": {"via": [[-3.0, 0.0, 3.0], [7.6, 0.0, 3.4]], "frames": [0, 48]}},
-              "vkid1": {"at": [2.0, 0.0, 1.6], "facing": 0, "look": "pip"}},
+              "vkid1": {"at": [2.0, 0.0, 3.4], "facing": 0, "look": "pip"}},
         acts={"pip": [{"kind": "expr", "f": 0, "expr": "happy"}],
               "vkid1": [{"kind": "nod", "f": 12, "len": 16}]},
         props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
@@ -273,7 +273,7 @@ def build(proj_dir: Path) -> Film:
     f.shot("16", scene=True, subject=[-8.0, 1.2, 1.2], shot="wide",
         card="The shady side: Pip pressed along the shadow wall, bright empty street to his left",
         figs={"pip": f.place("pip", [10.6, 0.0, 1.0], face=[3.4, 0, 1.0], look="cam", set_name=S, cut=True)
-                     | {"walk": {"via": [[10.6, 0.0, 1.0], [4.2, 0.0, 1.0]], "frames": [0, 48]}},
+                     | {"walk": {"via": [[10.6, 0.0, 3.6], [4.2, 0.0, 3.6]], "frames": [0, 48]}},
               "kid": {"at": [12.0, 0.0, 2.8], "facing": 200, "look": "pip"}},
         acts={"pip": [{"kind": "expr", "f": 0, "expr": "neutral"}],
               "kid": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "headShake", "f": 16, "len": 20}]},
@@ -326,9 +326,9 @@ def build(proj_dir: Path) -> Film:
     f.shot("20", scene=True, subject="two:kid,pip", shot="two_shot",
         card="The tour starts: kid leading Pip along the shade band, pointing ahead, Pip hurrying to keep up",
         figs={"kid": f.place("kid", [-7.4, 0.0, 1.4], face=[-12.0, 0, 1.0], look="pip", set_name=S, cut=True)
-                     | {"walk": {"via": [[-7.4, 0.0, 1.4], [-11.4, 0.0, 1.0]], "frames": [0, 46]}},
+                     | {"walk": {"via": [[-7.4, 0.0, 3.4], [-11.4, 0.0, 3.6]], "frames": [0, 46]}},
               "pip": f.place("pip", [-6.4, 0.0, 1.8], face=[-11.4, 0, 1.0], look="kid", set_name=S, cut=True)
-                     | {"walk": {"via": [[-6.4, 0.0, 1.8], [-10.6, 0.0, 1.4]], "frames": [0, 48]}}},
+                     | {"walk": {"via": [[-6.4, 0.0, 3.8], [-10.6, 0.0, 3.6]], "frames": [0, 48]}}},
         acts={"kid": [{"kind": "point", "f": 8, "target": [-13.0, 0.4, 0.8], "len": 22},
                       {"kind": "expr", "f": 0, "expr": "neutral"}],
               "pip": [{"kind": "nod", "f": 16, "len": 16}, {"kind": "expr", "f": 0, "expr": "happy"}]},
@@ -341,8 +341,8 @@ def build(proj_dir: Path) -> Film:
     #    flattening himself against it with real affection, Pip arriving behind.
     f.shot("21", scene=True, subject=WALL, shot="medium",
         card="Spot one - the bakery wall: kid pressed flat into the cool shadow, patting the bricks",
-        figs={"kid": {"at": [-12.4, 0.0, 1.0], "facing": 60, "look": "cam"},
-              "pip": {"at": [-10.8, 0.0, 1.4], "facing": -60, "look": "kid"}},
+        figs={"kid": {"at": [-12.4, 0.0, 3.4], "facing": 60, "look": "cam"},
+              "pip": {"at": [-10.8, 0.0, 3.6], "facing": -60, "look": "kid"}},
         acts={"kid": [{"kind": "lean", "f": 0, "len": 9999}, {"kind": "expr", "f": 2, "expr": "happy"},
                       {"kind": "present", "f": 14, "len": 20}],
               "pip": [{"kind": "nod", "f": 18, "len": 16}]},
@@ -367,8 +367,8 @@ def build(proj_dir: Path) -> Film:
     #    on the stone rim like it is his living room. The last stop of the tour.
     f.shot("23", scene=True, subject=WELL, shot="medium",
         card="Spot three - the old well: stone rim, permanent shadow, kid leaning on it, Pip beside him",
-        figs={"kid": {"at": [0.2, 0.0, 1.0], "facing": 90, "look": "cam"},
-              "pip": {"at": [1.8, 0.0, 1.4], "facing": -90, "look": "kid"}},
+        figs={"kid": {"at": [0.2, 0.0, 4.2], "facing": 90, "look": "cam"},
+              "pip": {"at": [1.8, 0.0, 4.4], "facing": -90, "look": "kid"}},
         acts={"kid": [{"kind": "lean", "f": 0, "len": 9999}, {"kind": "sigh", "f": 16, "len": 20},
                       {"kind": "expr", "f": 4, "expr": "happy"}],
               "pip": [{"kind": "nod", "f": 10, "len": 16}, {"kind": "expr", "f": 0, "expr": "happy"}]},
@@ -380,10 +380,10 @@ def build(proj_dir: Path) -> Film:
     #    shot, the two of them walking the route again, in sync.
     f.shot("24", scene=True, subject="two:kid,pip", shot="two_shot",
         card="Every spot: the pair walking the shade route again, Pip nodding at each dark patch",
-        figs={"kid": f.place("kid", [-11.0, 0.0, 1.0], face=[-5.0, 0, 1.0], look="pip", set_name=S, cut=True)
-                     | {"walk": {"via": [[-11.0, 0.0, 1.0], [-5.6, 0.0, 0.8]], "frames": [0, 50]}},
-              "pip": f.place("pip", [-10.2, 0.0, 1.4], face=[-5.0, 0, 0.8], look="kid", set_name=S, cut=True)
-                     | {"walk": {"via": [[-10.2, 0.0, 1.4], [-5.0, 0.0, 1.2]], "frames": [0, 52]}}},
+        figs={"kid": f.place("kid", [-11.0, 0.0, 3.4], face=[-5.0, 0, 1.0], look="pip", set_name=S, cut=True)
+                     | {"walk": {"via": [[-11.0, 0.0, 3.4], [-5.6, 0.0, 3.6]], "frames": [0, 50]}},
+              "pip": f.place("pip", [-10.2, 0.0, 3.8], face=[-5.0, 0, 0.8], look="kid", set_name=S, cut=True)
+                     | {"walk": {"via": [[-10.2, 0.0, 3.8], [-5.0, 0.0, 3.8]], "frames": [0, 52]}}},
         acts={"pip": [{"kind": "nod", "f": 6, "len": 12}, {"kind": "nod", "f": 24, "len": 12},
                       {"kind": "nod", "f": 42, "len": 12}, {"kind": "expr", "f": 0, "expr": "happy"}],
               "kid": [{"kind": "expr", "f": 0, "expr": "neutral"}, {"kind": "nod", "f": 30, "len": 14}]},
@@ -478,7 +478,7 @@ def build(proj_dir: Path) -> Film:
     #    kid behind him. A real spectator, not a narration aside.
     f.shot("31", scene=True, subject="pip", shot="over_shoulder",
         card="Pip watching: his shoulder in foreground, kid collapsed in the shade behind, saying nothing",
-        figs={"pip": {"at": [-11.0, 0.0, 1.6], "facing": 130, "look": "cam"},
+        figs={"pip": {"at": [-11.0, 0.0, 3.6], "facing": 130, "look": "cam"},
               "kid": {"at": [-8.0, 0.0, 2.6], "facing": -60, "look": "pip"}},
         acts={"pip": [{"kind": "armsCrossed", "f": 0, "len": 9999}, {"kind": "expr", "f": 0, "expr": "neutral"},
                       {"kind": "nod", "f": 22, "len": 18}],
@@ -533,7 +533,7 @@ def build(proj_dir: Path) -> Film:
     f.shot("35", scene=True, subject="two:pip,mum", shot="two_shot",
         card="Handover: gold block passing from Pip's hands to Mum's, Pip bowing, kid watching from shade",
         figs={"pip": {"at": [2.6, 0.0, 2.6], "facing": -30, "look": "mum"},
-              "mum": {"at": [1.2, 0.0, 1.4], "facing": 40, "look": "pip"},
+              "mum": {"at": [1.2, 0.0, 4.2], "facing": 40, "look": "pip"},
               "kid": {"at": [4.4, 0.0, 3.2], "facing": -60, "look": "pip"}},
         acts={"pip": [{"kind": "present", "f": 0, "len": 24}, {"kind": "nod", "f": 26, "len": 16}],
               "mum": [{"kind": "present", "f": 22, "len": 18}, {"kind": "expr", "f": 0, "expr": "happy"}],
@@ -549,7 +549,7 @@ def build(proj_dir: Path) -> Film:
         card="The whole square turned: every villager frozen mid-task, staring at the villager in the sun",
         figs={"vkid1": {"at": [5.0, 0.0, 3.4], "facing": 240, "look": "pip"},
               "vkid2": {"at": [7.4, 0.0, 4.0], "facing": 240, "look": "pip"},
-              "baker": {"at": [9.0, 0.0, 2.2], "facing": 250, "look": "pip"},
+              "baker": {"at": [9.0, 0.0, 4.0], "facing": 250, "look": "pip"},
               "kid": {"at": [4.4, 0.0, 3.2], "facing": -60, "look": "pip"},
               "pip": {"at": [2.6, 0.0, 2.6], "facing": 30, "look": "cam"}},
         acts={"vkid1": [{"kind": "expr", "f": 0, "expr": "shock"}],
@@ -583,7 +583,7 @@ def build(proj_dir: Path) -> Film:
     f.shot("38", scene=True, subject="two:pip,kid", shot="over_shoulder",
         card="The offer: Pip talking with the bucket overhead, kid half under it, the shadow between them",
         figs={"pip": {"at": [3.2, 0.0, 2.4], "facing": 220, "look": "kid"},
-              "kid": {"at": [4.6, 0.0, 2.8], "facing": 210, "look": "pip"}},
+              "kid": {"at": [4.6, 0.0, 4.4], "facing": 210, "look": "pip"}},
         acts={"pip": [{"kind": "present", "f": 0, "len": 24}, {"kind": "nod", "f": 26, "len": 16}],
               "kid": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "nod", "f": 20, "len": 14}]},
         props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
@@ -639,7 +639,7 @@ def build(proj_dir: Path) -> Film:
     #    the shade. Her hands are the subject; her face sells the approval.
     f.shot("42", scene=True, subject=[-13.0, 1.4, 0.6], shot="medium",
         card="Mum clapping: hands together in the bakery doorway, proud, watching the two kids cross",
-        figs={"mum": {"at": [-13.0, 0.0, 1.6], "facing": 30, "look": "cam"}},
+        figs={"mum": {"at": [-13.0, 0.0, 3.6], "facing": 30, "look": "cam"}},
         acts={"mum": [{"kind": "armsUp", "f": 0, "len": 9999},
                       {"kind": "bounce", "f": 2, "n": 5, "every": 9, "hop": 0.1},
                       {"kind": "expr", "f": 0, "expr": "happy_tears"},
@@ -783,8 +783,8 @@ def build(proj_dir: Path) -> Film:
         card="The reversal: Pip strolling the bright sand, kid walking the shadow strip, both chatting",
         figs={"pip": f.place("pip", [-9.4, 0.0, 3.4], face=[-2.0, 0, 3.8], look="kid", set_name=S, cut=True)
                      | {"walk": {"via": [[-9.4, 0.0, 3.4], [-2.6, 0.0, 3.8]], "frames": [0, 56]}},
-              "kid": f.place("kid", [-10.4, 0.0, 1.4], face=[-3.0, 0, 1.2], look="pip", set_name=S, cut=True)
-                     | {"walk": {"via": [[-10.4, 0.0, 1.4], [-3.6, 0.0, 1.2]], "frames": [0, 58]}}},
+              "kid": f.place("kid", [-10.4, 0.0, 3.6], face=[-3.0, 0, 1.2], look="pip", set_name=S, cut=True)
+                     | {"walk": {"via": [[-10.4, 0.0, 3.6], [-3.6, 0.0, 1.2]], "frames": [0, 58]}}},
         acts={"pip": [{"kind": "expr", "f": 0, "expr": "happy"}],
               "kid": [{"kind": "expr", "f": 0, "expr": "happy"}, {"kind": "nod", "f": 24, "len": 16}]},
         props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
@@ -798,7 +798,7 @@ def build(proj_dir: Path) -> Film:
         card="Still dashing: kid sprinting the shadow strip exactly as in the opening, old habits, same fear",
         figs={"kid": f.place("kid", [-9.0, 0.0, 1.2], face=[-13.0, 0, 1.4], look="cam", set_name=S, cut=True,
                              gait="run") | {"gait": "run",
-                                            "walk": {"via": [[-9.0, 0.0, 1.2], [-12.8, 0.0, 1.4]],
+                                            "walk": {"via": [[-9.0, 0.0, 3.4], [-12.8, 0.0, 3.6]],
                                                      "frames": [0, 32]}}},
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
         raw={"sunAim": {"elKeys": [[0, 40], ["end", 36]]}},
@@ -822,7 +822,7 @@ def build(proj_dir: Path) -> Film:
     f.shot("54", set_name=D, scene=True, subject=[-5.0, 1.8, 0.0], shot="medium",
         card="Hanging the bucket: dusk, the old shade tree, bucket on a branch, two kids reaching up",
         figs={"kid": {"at": [-5.8, 0.0, 0.9], "facing": 40, "look": "cam"},
-              "pip": {"at": [-4.2, 0.0, 0.8], "facing": 135, "look": "cam"}},
+              "pip": {"at": [-4.2, 0.0, 3.6], "facing": 135, "look": "cam"}},
         acts={"kid": [{"kind": "lift", "f": 4, "len": 26}, {"kind": "expr", "f": 0, "expr": "happy"}],
               "pip": [{"kind": "reach", "f": 10, "target": [-5.0, 1.9, 0.0], "len": 24},
                       {"kind": "nod", "f": 34, "len": 16}]},

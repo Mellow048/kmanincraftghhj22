@@ -17,3 +17,8 @@ renders/*.mp4
 !topics/**/reference/**/*.mp4
 *.log
 scripts/mcshort/usage_calib.json
+
+# generated per shot by mcshort/waves.cast_set() from anim/autokey.json (KEEP_CAST=1 re-uses it).
+# Committing it made it rot: a tracked a01.voxel.json kept a mob position from before a wall fix and
+# mc-stage validated THAT copy instead of the film.
+projects/*/anim/cast/

@@ -245,6 +245,97 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         except Exception as e:
             warn(f"could not inspect audio/words.json: {e}")
 
+    # 1b. BODIES IN WALLS. mc-stage refuses a cast copy whose mob stands inside set geometry
+    # ("INSIDE_BLOCK: mob kid at [...] is inside block oak_planks"), and that only surfaces in CI
+    # after the whole asset setup has run. Catch it here instead: a figure (or any point along its
+    # walk) whose body column intersects a solid set block is unshootable.
+    # mc-stage decides "inside a block" with the manifest's real block SHAPES
+    # (SOLID_SHAPES = cube/model/multipart; a barrel or a slab is not solid). Without a local manifest
+    # the best we can do is a conservative block-name allowlist — and a conservative check that cries
+    # wolf on barrels would train everyone to ignore it, so it only speaks when a manifest is present.
+    _PARTIAL_BLOCKS = {
+        "barrel", "chest", "trapped_chest", "anvil", "cauldron", "composter", "lectern", "stonecutter",
+        "grindstone", "lantern", "soul_lantern", "torch", "wall_torch", "campfire", "soul_campfire",
+        "flower_pot", "lever", "ladder", "scaffolding", "fence", "fence_gate", "glass_pane",
+        "oak_slab", "spruce_slab", "stone_slab", "cobblestone_slab", "oak_stairs", "spruce_stairs",
+        "stone_stairs", "cobblestone_stairs", "oak_fence", "spruce_fence", "birch_fence",
+    }
+    _mc_manifest = ROOT / "mc-assets" / "manifest.json"
+    _shapes: dict = {}
+    if _mc_manifest.is_file():
+        try:
+            _mm = json.loads(_mc_manifest.read_text(encoding="utf-8"))
+            for _bn, _bd in (_mm.get("blocks") or {}).items():
+                if isinstance(_bd, dict) and _bd.get("shape"):
+                    _shapes[str(_bn).split("[")[0].replace("minecraft:", "")] = _bd["shape"]
+        except Exception:
+            _shapes = {}
+    _SOLID_SHAPES = {"cube", "model", "multipart"}
+
+    def _solid_grid(vd: dict) -> set:
+        pal = vd.get("palette") or {}
+        non_solid = {"air", "water", "lava", "short_grass", "grass", "fern", "dandelion", "poppy",
+                     "torch", "oak_sapling", "soil", "farmland"}
+        solid: set = set()
+        for op in vd.get("ops") or []:
+            kind = op.get("op")
+            if kind == "block":
+                pts, blk = [op.get("at")], op.get("block")
+            elif kind == "fill":
+                a, b = op.get("from") or [], op.get("to") or []
+                if len(a) < 3 or len(b) < 3:
+                    continue
+                pts = [[x, y, z] for x in range(min(a[0], b[0]), max(a[0], b[0]) + 1)
+                       for y in range(min(a[1], b[1]), max(a[1], b[1]) + 1)
+                       for z in range(min(a[2], b[2]), max(a[2], b[2]) + 1)]
+                blk = op.get("block")
+            else:
+                continue
+            if blk is None:
+                continue
+            name = str(pal.get(blk, blk)).split("[")[0].replace("minecraft:", "")
+            if name in non_solid:
+                continue
+            # With a manifest, trust the real shape (barrels/slabs/torches are not walls).
+            if _shapes:
+                if _shapes.get(name) not in _SOLID_SHAPES:
+                    continue
+            elif name in _PARTIAL_BLOCKS:
+                continue
+            for q in pts:
+                if isinstance(q, list) and len(q) >= 3:
+                    solid.add((int(q[0]), int(q[1]), int(q[2])))
+        return solid
+
+    _grids: dict = {}
+    _cast_h: dict = {}
+    try:
+        # anim/autokey.json is the document that actually records cast heights (body height matters for
+        # whether the head is in the wall, not just the feet).
+        _akp = proj / "anim" / "autokey.json"
+        _pcfg = json.loads(_akp.read_text(encoding="utf-8")) if _akp.is_file() else {}
+        for _cid, _cs in (_pcfg.get("cast") or {}).items():
+            try:
+                _cast_h[_cid] = float(_cs.get("h") or 1.8)
+            except (TypeError, ValueError):
+                _cast_h[_cid] = 1.8
+    except Exception:
+        pass
+
+    def _body_hits(grid: set, at, h: float) -> tuple | None:
+        """(block, xyz) where the body column is inside solid set geometry, else None."""
+        import math as _m
+        x, y, z = float(at[0]), float(at[1]), float(at[2])
+        bx, bz = _m.floor(x), _m.floor(z)
+        on_top = abs(y - round(y)) < 0.02
+        foot = round(y) if on_top else _m.floor(y)
+        yy = foot if on_top else foot + 1
+        while yy < y + h - 0.02:
+            if (bx, yy, bz) in grid:
+                return (bx, yy, bz)
+            yy += 1
+        return None
+
     # 2. Check sets/*.voxel.json for multipart / static bell blocks
     sets_dir = proj / "sets"
     set_ids = set()
@@ -364,6 +455,48 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 fail(f"autokey shot {sid}: set '{sspec['set']}' not found in sets/ ({sorted(set_ids)})")
 
             figs = sspec.get("figs") or {}
+            # bodies in walls (see 1b above): the figure's own at, its keys, and every point it walks
+            _g = None
+            _sid_set = sspec.get("set") or proj_cfg.get("defaultSet")
+            if sets_dir.is_dir() and _sid_set:
+                _vf = sets_dir / f"{_sid_set}.voxel.json"
+                if _vf.is_file():
+                    if _sid_set not in _grids:
+                        try:
+                            _grids[_sid_set] = _solid_grid(json.loads(_vf.read_text(encoding="utf-8")))
+                        except Exception:
+                            _grids[_sid_set] = set()
+                    _g = _grids[_sid_set]
+            if _g:
+                for _fid, _fs in figs.items():
+                    if not isinstance(_fs, dict):
+                        continue
+                    _hh = _cast_h.get(_fid, 1.8)
+                    _samples = []
+                    _p = _fs.get("at")
+                    if isinstance(_p, list) and len(_p) >= 3:
+                        _samples.append((_p, "at"))
+                    for _k in (_fs.get("keys") or []):
+                        _q = _k.get("at")
+                        if isinstance(_q, list) and len(_q) >= 3:
+                            _samples.append((_q, f"f{_k.get('f')}"))
+                    _via = ((_fs.get("walk") or {}).get("via") or [])
+                    for _i in range(len(_via) - 1):
+                        _A, _B = _via[_i], _via[_i + 1]
+                        if not (isinstance(_A, list) and isinstance(_B, list)) or len(_A) < 3 or len(_B) < 3:
+                            continue
+                        _n = max(2, int((abs(_B[0] - _A[0]) + abs(_B[2] - _A[2])) / 0.25) + 1)
+                        for _t in range(_n + 1):
+                            _samples.append(([_A[0] + (_B[0] - _A[0]) * _t / _n, _A[1],
+                                             _A[2] + (_B[2] - _A[2]) * _t / _n], "walk"))
+                    _hit = None
+                    for _pt, _where in _samples:
+                        _hit = _body_hits(_g, _pt, _hh)
+                        if _hit:
+                            fail(f"autokey shot {sid}: '{_fid}' stands inside set block at {list(_hit)} "
+                                 f"({_where} {list(_pt)}) — mc-stage will refuse this cast copy (INSIDE_BLOCK). "
+                                 f"Move the figure out of the wall (the set's walkable lane is open ground).")
+                            break
             pts = []
             for fv in figs.values():
                 p = fv.get("at") or ((fv.get("walk") or {}).get("via") or [None])[0]
@@ -578,7 +711,12 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         warn(f"autokey shot {sid}: narration names an emotion ('{EMOTION_WORDS_RE.search(clow).group(0)}') but no actor performs it — add expr/body act on the character who feels it")
 
                 # Law 7: tiny keyed moves are snap. A 2-8 cm displacement is not animation.
-                snap_ids = [fid for fid, fv in figs.items() if dc.motion_is_snap(fv)]
+                # A shot that says so is exempt: `held_beat` is the documented "this is deliberately
+                # still" tag (a door slamming, a body keyed `hidden`, a held frame), and it already
+                # exempts the stiffness law. Without this, an author who *means* stillness had to fake
+                # a wander to satisfy the gate.
+                _is_held = "held_beat" in (raw.get("tags") or [])
+                snap_ids = [] if _is_held else [fid for fid, fv in figs.items() if dc.motion_is_snap(fv)]
                 if snap_ids:
                     enforce(f"autokey shot {sid}: {snap_ids} use keyed moves under {dc.MIN_MEANINGFUL_MOVE_M:.2f} m (a snap, not motion) — use a real 'walk' path or a larger arc with anticipation/settle")
             for pr in sspec.get("props") or []:
