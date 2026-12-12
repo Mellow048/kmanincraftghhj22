@@ -1,0 +1,46 @@
+name: Debug stage
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        required: true
+permissions:
+  contents: write
+jobs:
+  dbg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 scripts/setup_assets.py
+      - name: stage every set, keep the output
+        run: |
+          set +e
+          LOG=/tmp/stage.log
+          : > $LOG
+          for f in projects/${{ inputs.slug }}/sets/*.voxel.json; do
+            id=$(basename "$f" .voxel.json)
+            echo "=== set $id" >> $LOG
+            node src/director/mc.ts mc-stage "$f" --out "/tmp/stage/$id" >> $LOG 2>&1
+            echo "exit=$?" >> $LOG
+          done
+          echo "=== stage_composition" >> $LOG
+          python3 scripts/stage_composition.py InThisTownTheBellRingsADayEarly --no-gate >> $LOG 2>&1
+          echo "exit=$?" >> $LOG
+          tail -c 40000 $LOG > "projects/${{ inputs.slug }}/CI-STAGE-LOG.txt"
+          exit 0
+      - name: publish the log on the branch
+        run: |
+          git config user.name "ci-debug"
+          git config user.email "ci-debug@local"
+          git add "projects/${{ inputs.slug }}/CI-STAGE-LOG.txt"
+          git commit -m "ci: staging debug log" || true
+          git push
