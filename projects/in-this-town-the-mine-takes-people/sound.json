@@ -7,53 +7,1175 @@
       {
         "from": "01",
         "mood": "town",
-        "track": "assets/music/InThisTownMusic.aac",
-        "gain": 0
+        "gain": 0,
+        "why": "The topic's track, from the first frame."
       },
       {
         "from": "05",
         "mood": "sad",
-        "track": "assets/music/in_this_town_sad.m4a",
-        "loop": false,
-        "gain": -2
+        "gain": -1.5,
+        "why": "The mine took his brother, and nobody remembers."
       },
       {
-        "from": "06",
-        "mood": "town",
-        "track": "assets/music/InThisTownMusic.aac",
-        "gain": 0
+        "from": "08",
+        "mood": "curious",
+        "gain": -1,
+        "why": "How the forgetting works."
+      },
+      {
+        "from": "11",
+        "mood": "playful",
+        "gain": 0,
+        "why": "The memory of the knocking: warm, for two shots."
+      },
+      {
+        "from": "13",
+        "mood": "sad",
+        "gain": -1,
+        "why": "A cake for a birthday nobody remembers."
+      },
+      {
+        "from": "16",
+        "mood": "tense",
+        "gain": 0.5,
+        "why": "The grown-ups nail the gate."
+      },
+      {
+        "from": "18",
+        "mood": "sneak",
+        "gain": -2.5,
+        "why": "Twelve days of trying."
+      },
+      {
+        "from": "21",
+        "mood": "tense",
+        "gain": 0.5,
+        "why": "The lamps are going out."
+      },
+      {
+        "from": "25",
+        "mood": "sneak",
+        "gain": -2,
+        "why": "Packing, at night."
+      },
+      {
+        "from": "30",
+        "mood": "tense",
+        "gain": 0.5,
+        "why": "The lid comes off."
+      },
+      {
+        "from": "33",
+        "mood": "none",
+        "why": "One breath at the top of the ladder."
+      },
+      {
+        "from": "34",
+        "mood": "drone",
+        "gain": -2.5,
+        "why": "Down there."
+      },
+      {
+        "from": "38",
+        "mood": "none",
+        "why": "He knocks, and waits. Nothing."
+      },
+      {
+        "from": "39",
+        "mood": "hope",
+        "gain": 0.5,
+        "why": "Three knocks come back."
+      },
+      {
+        "from": "42",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": 0,
+        "why": "The sad track, once, never looped: it starts on the reveal, is at its quietest where the dark closes in (45-47), and plays under the sunrise and the hug to the end."
+      },
+      {
+        "from": "45",
+        "mood": "dark",
+        "gain": -2,
+        "why": "The growl, and the last lamp."
+      },
+      {
+        "from": "48",
+        "mood": "hope",
+        "gain": 1,
+        "why": "Sunrise, and the whole town."
+      },
+      {
+        "from": "55",
+        "mood": "sad",
+        "gain": -1,
+        "why": "The button: warm, never cheerful."
       }
     ]
   },
   "beds": [
     {
       "from": "01",
-      "to": "04",
+      "to": "08",
+      "bed": "village"
+    },
+    {
+      "from": "09",
+      "to": "10",
+      "bed": "cave",
+      "trim": -4
+    },
+    {
+      "from": "11",
+      "to": "15",
+      "bed": "village"
+    },
+    {
+      "from": "16",
+      "to": "16",
       "bed": "night"
     },
     {
-      "from": "05",
-      "to": "05",
+      "from": "17",
+      "to": "17",
+      "bed": "village"
+    },
+    {
+      "from": "18",
+      "to": "33",
+      "bed": "night"
+    },
+    {
+      "from": "34",
+      "to": "47",
       "bed": "cave"
     },
     {
-      "from": "06",
-      "to": "06",
-      "bed": "night"
+      "from": "48",
+      "to": "54",
+      "bed": "village"
+    },
+    {
+      "from": "48",
+      "to": "54",
+      "bed": "crowd",
+      "trim": -3
+    },
+    {
+      "from": "55",
+      "to": "57",
+      "bed": "room"
     }
   ],
   "sfx": [
     {
       "cue": "01",
-      "sfx": "sparkle"
+      "word": "town",
+      "sfx": "rustle",
+      "at": 0.45,
+      "trim": -2,
+      "why": "the kid sighs at us"
+    },
+    {
+      "cue": "01",
+      "word": "mine",
+      "sfx": "whoosh",
+      "at": -0.1,
+      "why": "cut to the mine on its name"
+    },
+    {
+      "cue": "01",
+      "word": "takes",
+      "sfx": "whoosh_low",
+      "trim": -3,
+      "why": "the nailed mouth of the mine"
+    },
+    {
+      "cue": "01",
+      "word": "everyone",
+      "sfx": "swish",
+      "at": -0.07,
+      "why": "back to the kid"
+    },
+    {
+      "cue": "01",
+      "word": "forgets",
+      "sfx": "tick",
+      "trim": -2,
+      "why": "Mom's head goes down: she has forgotten"
+    },
+    {
+      "cue": "02",
+      "word": "morning",
+      "sfx": "blip",
+      "trim": -4,
+      "why": "a morning like any other"
+    },
+    {
+      "cue": "02",
+      "at": 0.7667,
+      "sfx": "place",
+      "why": "mom sets it down"
+    },
+    {
+      "cue": "02",
+      "at": 1.2333,
+      "sfx": "place",
+      "why": "mom sets it down"
+    },
+    {
+      "cue": "03",
+      "word": "stared",
+      "sfx": "heartbeat",
+      "trim": 3,
+      "why": "the long stare at the extra plate"
+    },
+    {
+      "cue": "03",
+      "word": "extra",
+      "sfx": "swish",
+      "why": "cut up to Mom's blank face"
     },
     {
       "cue": "04",
-      "sfx": "crack"
+      "word": "put",
+      "sfx": "rustle",
+      "at": -0.2,
+      "why": "she reaches for the plate"
+    },
+    {
+      "cue": "04",
+      "word": "away",
+      "sfx": "whoosh_low",
+      "trim": -4,
+      "why": "the plate goes up, against her"
+    },
+    {
+      "cue": "05",
+      "word": "mine",
+      "sfx": "sting",
+      "trim": -1,
+      "why": "twelve days ago: the bad news, and it comes back on every mine shot after"
+    },
+    {
+      "cue": "05",
+      "word": "ago",
+      "sfx": "whoosh",
+      "at": -0.1,
+      "why": "cut to the mine: his brother on the ladder"
+    },
+    {
+      "cue": "05",
+      "at": 0.4667,
+      "sfx": "step_stick",
+      "repeat": 3,
+      "every": 0.3,
+      "trim": -2,
+      "why": "the brother going down the ladder"
+    },
+    {
+      "cue": "05",
+      "word": "brother",
+      "sfx": "drop",
+      "trim": -3,
+      "why": "the mine took him"
+    },
+    {
+      "cue": "05",
+      "at": 1.2333,
+      "sfx": "step_stick",
+      "repeat": 3,
+      "every": 0.2667,
+      "trim": -2,
+      "why": "bro on the ladder"
     },
     {
       "cue": "06",
-      "sfx": "chime"
+      "word": "remember",
+      "sfx": "sting",
+      "trim": -3,
+      "why": "Mom does not remember"
+    },
+    {
+      "cue": "06",
+      "word": "Nobody",
+      "sfx": "whoosh",
+      "at": -0.07,
+      "why": "cut to the street"
+    },
+    {
+      "cue": "07",
+      "word": "said",
+      "sfx": "rustle",
+      "why": "a grown-up talking"
+    },
+    {
+      "cue": "07",
+      "word": "sad",
+      "sfx": "slide_down",
+      "trim": -3,
+      "why": "'kept us from being sad'"
+    },
+    {
+      "cue": "08",
+      "word": "sun",
+      "sfx": "chime",
+      "trim": -2,
+      "why": "the sun comes in over the lane"
+    },
+    {
+      "cue": "08",
+      "word": "sun",
+      "sfx": "gust",
+      "at": 0.1,
+      "trim": -2,
+      "why": "and the wind of it"
+    },
+    {
+      "cue": "09",
+      "at": 0.0,
+      "sfx": "whoosh_low",
+      "trim": -2,
+      "why": "cut: night, the cellar"
+    },
+    {
+      "cue": "09",
+      "at": 0.6,
+      "sfx": "rustle",
+      "trim": -5,
+      "why": "a sleeping breath"
+    },
+    {
+      "cue": "09",
+      "at": 1.6667,
+      "sfx": "rustle",
+      "trim": -5,
+      "why": "a sleeping breath"
+    },
+    {
+      "cue": "10",
+      "word": "only",
+      "sfx": "blip",
+      "why": "his head comes up"
+    },
+    {
+      "cue": "11",
+      "word": "door",
+      "sfx": "creak",
+      "trim": -4,
+      "why": "the old door under three knocks"
+    },
+    {
+      "cue": "11",
+      "at": 0.3667,
+      "sfx": "hit",
+      "repeat": 3,
+      "every": 0.2333,
+      "trim": -5,
+      "why": "bro knocks on the door"
+    },
+    {
+      "cue": "12",
+      "at": 0.1,
+      "sfx": "hit",
+      "trim": -3,
+      "why": "the door flies open"
+    },
+    {
+      "cue": "12",
+      "at": 0.1333,
+      "sfx": "creak",
+      "why": "the door on its hinge"
+    },
+    {
+      "cue": "12",
+      "word": "yelled",
+      "sfx": "rustle",
+      "why": "the kid yells"
+    },
+    {
+      "cue": "13",
+      "word": "cake",
+      "sfx": "place",
+      "at": -0.33,
+      "why": "the cake lands on the counter"
+    },
+    {
+      "cue": "13",
+      "word": "who",
+      "sfx": "slide_down",
+      "trim": -3,
+      "why": "the baker cannot say who it is for"
+    },
+    {
+      "cue": "13",
+      "at": 0.6,
+      "sfx": "place",
+      "why": "baker sets it down"
+    },
+    {
+      "cue": "14",
+      "word": "gave",
+      "sfx": "chime",
+      "trim": -2,
+      "why": "she gives it to the kid"
+    },
+    {
+      "cue": "14",
+      "word": "gave",
+      "sfx": "pop",
+      "at": 0.13,
+      "trim": -3,
+      "why": "it lands in his hands"
+    },
+    {
+      "cue": "15",
+      "word": "birthday",
+      "sfx": "sparkle",
+      "trim": -2,
+      "why": "his brother's birthday"
+    },
+    {
+      "cue": "16",
+      "at": 0.0,
+      "sfx": "whoosh",
+      "why": "cut: that same night"
+    },
+    {
+      "cue": "16",
+      "at": 0.4667,
+      "sfx": "place",
+      "why": "a board goes on"
+    },
+    {
+      "cue": "16",
+      "at": 0.8,
+      "sfx": "place",
+      "why": "the last board"
+    },
+    {
+      "cue": "16",
+      "at": 0.5333,
+      "sfx": "hit",
+      "trim": -4,
+      "why": "eld1 hammers a board in"
+    },
+    {
+      "cue": "16",
+      "at": 0.8,
+      "sfx": "hit",
+      "trim": -4,
+      "why": "eld2 hammers a board in"
+    },
+    {
+      "cue": "17",
+      "at": 0.0,
+      "sfx": "whoosh",
+      "why": "cut: morning"
+    },
+    {
+      "cue": "17",
+      "word": "who",
+      "sfx": "blip",
+      "why": "who has done it?"
+    },
+    {
+      "cue": "17",
+      "word": "done",
+      "sfx": "tick",
+      "trim": -2,
+      "why": "nobody remembers"
+    },
+    {
+      "cue": "18",
+      "word": "tried",
+      "sfx": "rustle",
+      "why": "he tries to tell her"
+    },
+    {
+      "cue": "18",
+      "word": "Mom",
+      "sfx": "swish",
+      "trim": -3,
+      "why": "cut to her"
+    },
+    {
+      "cue": "19",
+      "word": "felt",
+      "sfx": "blip",
+      "trim": -2,
+      "why": "a hand on his forehead"
+    },
+    {
+      "cue": "19",
+      "word": "bed",
+      "sfx": "whoosh_low",
+      "trim": -3,
+      "why": "back to bed"
+    },
+    {
+      "cue": "20",
+      "word": "lights",
+      "sfx": "whoosh",
+      "at": -0.2,
+      "why": "cut: through the boards"
+    },
+    {
+      "cue": "21",
+      "word": "twelve",
+      "sfx": "count",
+      "trim": -4,
+      "why": "twelve lanterns"
+    },
+    {
+      "cue": "21",
+      "at": 0.6667,
+      "sfx": "plink",
+      "trim": -3,
+      "why": "a drip in the shaft"
+    },
+    {
+      "cue": "22",
+      "word": "seven",
+      "sfx": "tick",
+      "why": "seven"
+    },
+    {
+      "cue": "23",
+      "word": "three",
+      "sfx": "tick",
+      "why": "three"
+    },
+    {
+      "cue": "24",
+      "word": "last",
+      "sfx": "power_down",
+      "at": 0.33,
+      "why": "the last lamp goes out"
+    },
+    {
+      "cue": "24",
+      "word": "monsters",
+      "sfx": "sting",
+      "why": "the monsters"
+    },
+    {
+      "cue": "24",
+      "word": "come",
+      "sfx": "drop",
+      "at": 0.2,
+      "trim": -2,
+      "why": "something moves down there"
+    },
+    {
+      "cue": "25",
+      "at": 0.1,
+      "sfx": "whoosh",
+      "trim": -2,
+      "why": "cut: his room"
+    },
+    {
+      "cue": "25",
+      "word": "packed",
+      "sfx": "rustle",
+      "at": -0.2,
+      "why": "he reaches for the pickaxe"
+    },
+    {
+      "cue": "26",
+      "word": "pickaxe",
+      "sfx": "clank",
+      "at": 0.33,
+      "trim": -3,
+      "why": "the pickaxe flies to his hand"
+    },
+    {
+      "cue": "26",
+      "word": "Three",
+      "sfx": "pop",
+      "at": 0.33,
+      "why": "a lantern"
+    },
+    {
+      "cue": "26",
+      "word": "lanterns",
+      "sfx": "pop",
+      "at": 0.47,
+      "trim": -2,
+      "why": "another"
+    },
+    {
+      "cue": "27",
+      "at": 0.0,
+      "sfx": "sparkle",
+      "trim": -2,
+      "why": "the cake, last"
+    },
+    {
+      "cue": "28",
+      "word": "heavier",
+      "sfx": "thud",
+      "trim": -2,
+      "why": "down on one knee"
+    },
+    {
+      "cue": "28",
+      "at": 0.7176,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "28",
+      "at": 0.8196,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "28",
+      "at": 0.9215,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "28",
+      "at": 1.0235,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "28",
+      "at": 1.1254,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "28",
+      "at": 1.2274,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "29",
+      "word": "stuck",
+      "sfx": "scrape",
+      "why": "the pickaxe under the board"
+    },
+    {
+      "cue": "29",
+      "word": "hung",
+      "sfx": "creak",
+      "why": "he hangs on it"
+    },
+    {
+      "cue": "29",
+      "word": "hung",
+      "sfx": "crack",
+      "at": 0.67,
+      "why": "the board tears loose"
+    },
+    {
+      "cue": "30",
+      "word": "one",
+      "sfx": "crack",
+      "at": 0.07,
+      "repeat": 3,
+      "every": 0.33,
+      "why": "the boards pop off, one by one"
+    },
+    {
+      "cue": "30",
+      "word": "off",
+      "sfx": "debris",
+      "trim": -3,
+      "why": "and land"
+    },
+    {
+      "cue": "31",
+      "word": "ladder",
+      "sfx": "step_stick",
+      "trim": -2,
+      "why": "the ladder down the wall"
+    },
+    {
+      "cue": "31",
+      "word": "dark",
+      "sfx": "plink",
+      "why": "the dark"
+    },
+    {
+      "cue": "32",
+      "word": "scared",
+      "sfx": "heartbeat",
+      "trim": 3,
+      "why": "scared"
+    },
+    {
+      "cue": "32",
+      "word": "ladders",
+      "sfx": "heartbeat",
+      "trim": 2,
+      "why": "of ladders"
+    },
+    {
+      "cue": "33",
+      "word": "breath",
+      "sfx": "rustle",
+      "why": "he takes a breath"
+    },
+    {
+      "cue": "33",
+      "at": 0.7333,
+      "sfx": "step_stick",
+      "repeat": 3,
+      "every": 0.2667,
+      "trim": -2,
+      "why": "kid on the ladder"
+    },
+    {
+      "cue": "34",
+      "at": 0.0,
+      "sfx": "whoosh_low",
+      "why": "CUT: down there"
+    },
+    {
+      "cue": "34",
+      "word": "lanterns",
+      "sfx": "plink",
+      "trim": -2,
+      "why": "a drip"
+    },
+    {
+      "cue": "34",
+      "word": "walls",
+      "sfx": "swish",
+      "why": "cut: his lamps on the wall"
+    },
+    {
+      "cue": "34",
+      "word": "out",
+      "sfx": "tick",
+      "trim": -2,
+      "why": "every single one out"
+    },
+    {
+      "cue": "34",
+      "at": 0.1333,
+      "sfx": "step_stick",
+      "repeat": 2,
+      "every": 0.2667,
+      "trim": -2,
+      "why": "kid on the ladder"
+    },
+    {
+      "cue": "35",
+      "word": "roof",
+      "sfx": "swish",
+      "at": -0.27,
+      "why": "cut: from behind him, the rock"
+    },
+    {
+      "cue": "35",
+      "word": "down",
+      "sfx": "debris",
+      "trim": -3,
+      "why": "the roof that came down"
+    },
+    {
+      "cue": "35",
+      "at": 0.863,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "35",
+      "at": 1.1225,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "36",
+      "word": "called",
+      "sfx": "plink",
+      "trim": -1,
+      "why": "his own voice coming back off the rock"
+    },
+    {
+      "cue": "37",
+      "word": "Nothing",
+      "sfx": "heartbeat",
+      "at": 0.3,
+      "trim": -2,
+      "why": "nothing came back"
+    },
+    {
+      "cue": "38",
+      "at": 2.0667,
+      "sfx": "heartbeat",
+      "repeat": 2,
+      "every": 0.8,
+      "trim": -2,
+      "why": "the wait"
+    },
+    {
+      "cue": "38",
+      "at": 1.1333,
+      "sfx": "clank",
+      "repeat": 3,
+      "every": 0.2333,
+      "trim": -4,
+      "why": "kid knocks on the rock"
+    },
+    {
+      "cue": "39",
+      "word": "knocks",
+      "sfx": "clank",
+      "repeat": 3,
+      "every": 0.233,
+      "trim": -2,
+      "pan": 0.3,
+      "why": "three knocks answer from the other side of the rock"
+    },
+    {
+      "cue": "39",
+      "word": "back",
+      "sfx": "blip",
+      "why": "his eyes go wide"
+    },
+    {
+      "cue": "40",
+      "word": "Best",
+      "sfx": "slide_up",
+      "at": 0.07,
+      "trim": -2,
+      "why": "the laugh gets out before he can stop it"
+    },
+    {
+      "cue": "41",
+      "word": "other",
+      "sfx": "dig",
+      "at": 0.13,
+      "pan": 0.4,
+      "why": "someone on the other side is digging too"
+    },
+    {
+      "cue": "41",
+      "at": 0.1667,
+      "sfx": "dig",
+      "why": "the pickaxe bites the rock"
+    },
+    {
+      "cue": "41",
+      "at": 0.5667,
+      "sfx": "dig",
+      "why": "the pickaxe bites the rock"
+    },
+    {
+      "cue": "41",
+      "at": 0.8,
+      "sfx": "dig",
+      "why": "the pickaxe bites the rock"
+    },
+    {
+      "cue": "42",
+      "word": "broke",
+      "sfx": "break",
+      "why": "the wall breaks"
+    },
+    {
+      "cue": "42",
+      "word": "broke",
+      "sfx": "debris",
+      "at": 0.1,
+      "why": "and comes down"
+    },
+    {
+      "cue": "42",
+      "word": "there",
+      "sfx": "boom",
+      "why": "the reveal: his brother, alive"
+    },
+    {
+      "cue": "42",
+      "at": 0.2667,
+      "sfx": "dig",
+      "why": "the pickaxe bites the rock"
+    },
+    {
+      "cue": "43",
+      "word": "pickaxe",
+      "sfx": "clank",
+      "at": -0.07,
+      "trim": -3,
+      "why": "held up"
+    },
+    {
+      "cue": "43",
+      "word": "lanterns",
+      "sfx": "sparkle",
+      "at": -0.07,
+      "trim": -5,
+      "why": "held up"
+    },
+    {
+      "cue": "43",
+      "word": "cake",
+      "sfx": "chime",
+      "at": -0.07,
+      "trim": -2,
+      "why": "the cake, last"
+    },
+    {
+      "cue": "44",
+      "word": "cried",
+      "sfx": "heartbeat",
+      "trim": -3,
+      "why": "his brother cries"
+    },
+    {
+      "cue": "44",
+      "word": "mostly",
+      "sfx": "crackle",
+      "trim": -6,
+      "why": "lantern smoke"
+    },
+    {
+      "cue": "44",
+      "word": "too",
+      "sfx": "rustle",
+      "at": 0.9,
+      "trim": -2,
+      "why": "he wipes his eyes"
+    },
+    {
+      "cue": "45",
+      "word": "something",
+      "sfx": "sting",
+      "at": 0.2,
+      "trim": -3,
+      "why": "eyes open in the dark"
+    },
+    {
+      "cue": "45",
+      "word": "growled",
+      "sfx": "drop",
+      "trim": -1,
+      "why": "something growls behind him"
+    },
+    {
+      "cue": "46",
+      "word": "out",
+      "sfx": "power_down",
+      "why": "his last lamp goes out"
+    },
+    {
+      "cue": "47",
+      "word": "grabbed",
+      "sfx": "hit",
+      "trim": -4,
+      "why": "hand grabs hand through the hole"
+    },
+    {
+      "cue": "47",
+      "at": 1.221,
+      "sfx": "step_stone",
+      "trim": 0,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "47",
+      "at": 0.8836,
+      "sfx": "step_stone",
+      "trim": 0,
+      "why": "bro's feet"
+    },
+    {
+      "cue": "47",
+      "at": 1.0509,
+      "sfx": "step_stone",
+      "trim": 0,
+      "why": "bro's feet"
+    },
+    {
+      "cue": "47",
+      "at": 1.25,
+      "sfx": "step_stone",
+      "trim": 0,
+      "why": "bro's feet"
+    },
+    {
+      "cue": "47",
+      "at": 0.9333,
+      "sfx": "step_stick",
+      "repeat": 2,
+      "every": 0.2667,
+      "trim": -2,
+      "why": "bro on the ladder"
+    },
+    {
+      "cue": "48",
+      "at": 0.0,
+      "sfx": "whoosh",
+      "why": "CUT: sunrise"
+    },
+    {
+      "cue": "49",
+      "word": "know",
+      "sfx": "blip",
+      "why": "nobody knows"
+    },
+    {
+      "cue": "49",
+      "word": "get",
+      "sfx": "rustle",
+      "trim": -2,
+      "why": "a shrug"
+    },
+    {
+      "cue": "50",
+      "word": "came",
+      "sfx": "heartbeat",
+      "trim": 2,
+      "why": "they came anyway"
+    },
+    {
+      "cue": "51",
+      "word": "out",
+      "sfx": "whoosh",
+      "why": "up out of the hole"
+    },
+    {
+      "cue": "51",
+      "word": "sun",
+      "sfx": "chime",
+      "why": "into the sun"
+    },
+    {
+      "cue": "51",
+      "word": "sun",
+      "sfx": "gust",
+      "at": 0.1,
+      "trim": -2,
+      "why": "the morning air"
+    },
+    {
+      "cue": "51",
+      "at": 0.1333,
+      "sfx": "step_stick",
+      "repeat": 6,
+      "every": 0.2667,
+      "trim": -2,
+      "why": "bro on the ladder"
+    },
+    {
+      "cue": "52",
+      "word": "said",
+      "sfx": "blip",
+      "trim": -2,
+      "why": "Mom says his name"
+    },
+    {
+      "cue": "53",
+      "word": "remembered",
+      "sfx": "sparkle",
+      "why": "a star over every head"
+    },
+    {
+      "cue": "53",
+      "word": "once",
+      "sfx": "cheer",
+      "trim": -2,
+      "why": "everyone remembers him at once"
+    },
+    {
+      "cue": "54",
+      "word": "held",
+      "sfx": "whoosh_low",
+      "trim": -2,
+      "why": "the hug"
+    },
+    {
+      "cue": "54",
+      "word": "held",
+      "sfx": "rustle",
+      "at": 0.05,
+      "why": "arms round both of them"
+    },
+    {
+      "cue": "54",
+      "at": 0.3517,
+      "sfx": "step_stone",
+      "trim": 0,
+      "why": "mom's feet"
+    },
+    {
+      "cue": "54",
+      "at": 0.249,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "54",
+      "at": 0.3471,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "kid's feet"
+    },
+    {
+      "cue": "54",
+      "at": 0.3118,
+      "sfx": "step_stone",
+      "trim": -2,
+      "why": "bro's feet"
+    },
+    {
+      "cue": "55",
+      "at": 0.0,
+      "sfx": "whoosh",
+      "why": "CUT: the next morning"
+    },
+    {
+      "cue": "55",
+      "at": 1.0667,
+      "sfx": "place",
+      "why": "mom sets it down"
+    },
+    {
+      "cue": "55",
+      "at": 1.3667,
+      "sfx": "place",
+      "why": "mom sets it down"
+    },
+    {
+      "cue": "56",
+      "word": "twelve",
+      "sfx": "tick",
+      "trim": -2,
+      "why": "twelve days"
+    },
+    {
+      "cue": "57",
+      "at": 0.0,
+      "sfx": "splash",
+      "trim": -9,
+      "why": "he eats"
+    },
+    {
+      "cue": "57",
+      "word": "breakfast",
+      "sfx": "ding",
+      "at": 0.27,
+      "trim": -3,
+      "why": "thumbs up"
     }
   ]
 }

@@ -9,12 +9,13 @@
   "sections": {
     "1": [
       "01",
-      "06"
+      "57"
     ]
   },
   "skins": {
-    "hero": "wide/itt_red",
-    "colead": "wide/itt_girl"
+    "lead": "wide/itt_kid",
+    "colead": "wide/itt_red",
+    "mom": "wide/server_mom"
   },
   "motion": "vanilla",
   "gaitSync": true,

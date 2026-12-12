@@ -1,0 +1,193 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-the-mine-takes-people",
+  "mix": "projects/in-this-town-the-mine-takes-people/audio/mix.mp3",
+  "seconds": 107.7667,
+  "built_from": {
+    "timing.json": "57cf8fa35edaa9eb7c40a4c486e867303b4e0cc5",
+    "sound.json": "207c2c9335beecbbf2b076820f5d86b9a42b6239",
+    "narration.mp3": "11260535819dfe8ba46ef073f57ac55d4e87372a"
+  },
+  "mix_sha1": "e6d40878f7b41c8c1e354f5497b4ca4371d3a270",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0
+    },
+    {
+      "from": "05",
+      "mood": "sad",
+      "at": 7.53
+    },
+    {
+      "from": "08",
+      "mood": "curious",
+      "at": 14.13
+    },
+    {
+      "from": "11",
+      "mood": "playful",
+      "at": 20.83
+    },
+    {
+      "from": "13",
+      "mood": "sad",
+      "at": 24.37
+    },
+    {
+      "from": "16",
+      "mood": "tense",
+      "at": 28.77
+    },
+    {
+      "from": "18",
+      "mood": "sneak",
+      "at": 32.7
+    },
+    {
+      "from": "21",
+      "mood": "tense",
+      "at": 38.53
+    },
+    {
+      "from": "25",
+      "mood": "sneak",
+      "at": 45.8
+    },
+    {
+      "from": "30",
+      "mood": "tense",
+      "at": 55.2
+    },
+    {
+      "from": "33",
+      "mood": "none",
+      "at": 61.9
+    },
+    {
+      "from": "34",
+      "mood": "drone",
+      "at": 63.23
+    },
+    {
+      "from": "38",
+      "mood": "none",
+      "at": 71.13
+    },
+    {
+      "from": "39",
+      "mood": "hope",
+      "at": 74.73
+    },
+    {
+      "from": "42",
+      "mood": "sad",
+      "at": 78.67,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "45",
+      "mood": "dark",
+      "at": 87.33
+    },
+    {
+      "from": "48",
+      "mood": "hope",
+      "at": 91.73
+    },
+    {
+      "from": "55",
+      "mood": "sad",
+      "at": 102.37
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 10,
+  "measured": {
+    "musicUnderVoiceDb": 17.7,
+    "secondsWithoutMusic": 4.8,
+    "bedsUnderVoiceDb": 25.6,
+    "sfx": 166,
+    "sfxPerMinute": 92.4,
+    "sfxKinds": 35,
+    "longestGapSeconds": 2.2,
+    "longestGapAt": 91.7,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 14.6,
+    "voiceOverRestWorstDb": 4.2,
+    "voiceOverRestWorst": [
+      {
+        "db": 4.2,
+        "t": 40.1,
+        "cue": "21",
+        "sounding": [
+          "count"
+        ]
+      },
+      {
+        "db": 4.5,
+        "t": 45.1,
+        "cue": "24",
+        "sounding": [
+          "drop",
+          "power_down",
+          "sting"
+        ]
+      },
+      {
+        "db": 5.4,
+        "t": 10.3,
+        "cue": "06",
+        "sounding": [
+          "sting",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 6.2,
+        "t": 82.3,
+        "cue": "43",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 6.7,
+        "t": 78.0,
+        "cue": "41",
+        "sounding": [
+          "dig"
+        ]
+      },
+      {
+        "db": 7.0,
+        "t": 97.2,
+        "cue": "51",
+        "sounding": [
+          "chime",
+          "gust",
+          "step_stick",
+          "whoosh"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.6
+  },
+  "failures": []
+}
