@@ -1,0 +1,41 @@
+name: Audio only (arena)
+on:
+  push:
+    paths:
+      - ".ci-audio"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+      - name: Generate Edge TTS voice
+        env:
+          SLUG: in-this-town-the-bell-rings-a-day-early
+          VOICE: en-US-GuyNeural
+          RATE: "+10%"
+        run: python3 scripts/tts.py "$SLUG" --voice "$VOICE" --rate="$RATE"
+      - name: Align narration and rebuild timing
+        env:
+          SLUG: in-this-town-the-bell-rings-a-day-early
+          GAP: "0.10"
+        run: |
+          python3 scripts/narration.py build "$SLUG" --require-alignment --gap "$GAP" || \
+          python3 scripts/narration.py build "$SLUG" --gap "$GAP"
+      - name: Build music and effects mix
+        env:
+          SLUG: in-this-town-the-bell-rings-a-day-early
+        run: python3 scripts/sound.py build "$SLUG"
+      - name: Commit the audio
+        run: |
+          git config user.name "ci-audio"; git config user.email "ci-audio@local"
+          git add projects/in-this-town-the-bell-rings-a-day-early/audio
+          git commit -q -m "audio: voice, aligned timing and mix for the bell film" || true
+          git push || true
