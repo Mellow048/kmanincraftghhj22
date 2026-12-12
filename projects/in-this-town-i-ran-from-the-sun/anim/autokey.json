@@ -370,7 +370,8 @@
       1.0,
       2.2
      ],
-     "facing": 0
+     "facing": 0,
+     "heldBy": null
     },
     {
      "id": "loaf2",
@@ -380,7 +381,8 @@
       1.0,
       2.2
      ],
-     "facing": 0
+     "facing": 0,
+     "heldBy": null
     }
    ],
    "acts": {
@@ -677,7 +679,8 @@
     {
      "id": "jug",
      "item": "water_bucket",
-     "heldBy": "mum"
+     "heldBy": "mum",
+     "at": null
     }
    ],
    "acts": {
@@ -799,7 +802,8 @@
     {
      "id": "bucket",
      "item": "water_bucket",
-     "heldBy": "kid"
+     "heldBy": "kid",
+     "at": null
     }
    ],
    "acts": {
@@ -928,7 +932,8 @@
         1.8
        ]
       }
-     ]
+     ],
+     "heldBy": null
     }
    ],
    "acts": {
@@ -1030,7 +1035,8 @@
     {
      "id": "bucket",
      "item": "water_bucket",
-     "heldBy": "kid"
+     "heldBy": "kid",
+     "at": null
     }
    ],
    "acts": {
@@ -1425,7 +1431,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -1514,7 +1521,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -1621,7 +1629,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -1807,7 +1816,8 @@
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {
@@ -1900,7 +1910,8 @@
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {
@@ -2123,7 +2134,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -2779,7 +2791,8 @@
       0.85,
       1.4
      ],
-     "scale": 0.7
+     "scale": 0.7,
+     "heldBy": null
     }
    ],
    "acts": {
@@ -3080,7 +3093,8 @@
       0.0,
       1.2
      ],
-     "scale": 0.6
+     "scale": 0.6,
+     "heldBy": null
     }
    ],
    "acts": {
@@ -3200,7 +3214,8 @@
       1.4,
       1.2
      ],
-     "scale": 0.32
+     "scale": 0.32,
+     "heldBy": null
     },
     {
      "id": "smoke2",
@@ -3210,7 +3225,8 @@
       1.5,
       1.1
      ],
-     "scale": 0.28
+     "scale": 0.28,
+     "heldBy": null
     }
    ],
    "acts": {
@@ -3416,7 +3432,8 @@
      "id": "goldlunch",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.7
+     "scale": 0.7,
+     "at": null
     }
    ],
    "acts": {
@@ -3545,7 +3562,8 @@
      "id": "goldlunch",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.7
+     "scale": 0.7,
+     "at": null
     }
    ],
    "acts": {
@@ -3651,7 +3669,8 @@
      "id": "goldlunch",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.7
+     "scale": 0.7,
+     "at": null
     }
    ],
    "acts": {
@@ -3752,7 +3771,8 @@
      "id": "goldlunch",
      "block": "gold_block",
      "heldBy": "mum",
-     "scale": 0.7
+     "scale": 0.7,
+     "at": null
     }
    ],
    "acts": {
@@ -3901,7 +3921,8 @@
      "id": "goldlunch",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.7
+     "scale": 0.7,
+     "at": null
     }
    ],
    "acts": {
@@ -4033,7 +4054,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -4144,7 +4166,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -4273,7 +4296,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -4373,7 +4397,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -4521,7 +4546,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -4746,7 +4772,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -4894,7 +4921,8 @@
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {
@@ -5095,13 +5123,15 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     },
     {
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {
@@ -5209,13 +5239,15 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     },
     {
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {
@@ -5322,13 +5354,15 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     },
     {
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {
@@ -5444,7 +5478,8 @@
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {
@@ -5547,7 +5582,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -5691,7 +5727,8 @@
     {
      "id": "pipbucket",
      "item": "water_bucket",
-     "heldBy": "pip"
+     "heldBy": "pip",
+     "at": null
     }
    ],
    "acts": {
@@ -6004,7 +6041,8 @@
     {
      "id": "bucket",
      "item": "water_bucket",
-     "heldBy": "kid"
+     "heldBy": "kid",
+     "at": null
     }
    ],
    "acts": {
@@ -6155,7 +6193,8 @@
      "id": "charm",
      "block": "gold_block",
      "heldBy": "pip",
-     "scale": 0.35
+     "scale": 0.35,
+     "at": null
     }
    ],
    "acts": {

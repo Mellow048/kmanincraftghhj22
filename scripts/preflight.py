@@ -411,6 +411,24 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         cast_dict = ak.get("cast") or {}
         cast = set(cast_dict.keys())
         shots = ak.get("shots") or {}
+    # 1c. PROPS: the voxel PropPlacement schema is a strictObject whose `at` and `heldBy` are REQUIRED
+    # (nullable, but they must be present). A prop written as {"id","item","at"} stages as
+    # "VOXEL_SCHEMA: expected string, received undefined" only after a full CI asset run.
+    for _sid, _ss in (shots or {}).items():
+        for _pi, _pp in enumerate(_ss.get("props") or []):
+            if not isinstance(_pp, dict):
+                continue
+            # mcshort/build.py normalises props as {"at": None, "facing": 0, **p} before staging, so a
+            # HELD prop may legitimately omit `at` and a RESTING prop may omit `heldBy`. What the strict
+            # PropPlacement schema actually needs is exactly one of them - the rest is filled in.
+            _has_at = "at" in _pp
+            _has_held = "heldBy" in _pp
+            if not _has_at and not _has_held:
+                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' is neither placed nor held — give it "
+                     f"`at` or `heldBy` (the schema wants exactly one)")
+            if not any(k in _pp for k in ("item", "block", "chest")):
+                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has none of item/block/chest — nothing to draw")
+
         if ak.get("shader") and ak["shader"] not in VALID_SHADERS:
             fail(f"autokey.json invalid shader '{ak['shader']}' (valid: {sorted(VALID_SHADERS)})")
 
