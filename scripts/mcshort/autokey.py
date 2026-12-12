@@ -650,6 +650,20 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             # shots that had no dolly room left (the lens was already at the set edge).
             k["fov"] = min(78, k["fov"] + 3)
         notes.append("fov+") if "fov+" not in notes else None
+    # PITCH SANITY: a shot of standing figures never needs to stare at the dirt. A look vector that
+    # points below the horizon by more than ~18 deg means the camera is aiming under the cast, so
+    # everyone is out of the top of frame (shot 54: -24.7 deg, both figures invisible 100% of the
+    # shot). Clamp the aim back to a level-ish framing before the clearance pass.
+    for k in ck:
+        d = [l - p for l, p in zip(k["look"], k["pos"])]
+        horiz = math.hypot(d[0], d[2]) or 1e-9
+        pitch = math.atan2(d[1], horiz)
+        max_down = math.radians(-18.0)
+        if pitch < max_down:
+            d[1] = math.tan(max_down) * horiz
+            k["look"] = [round(k["pos"][i] + d[i], 3) for i in range(3)]
+            if "level" not in notes:
+                notes.append("level")
     # FINAL CLEARANCE: the lens must not sit in, or within a hair of, set geometry. cam_director
     # clears each key when it builds it, but every pass above moves the lens, and a camera inside a
     # wall is a black frame (mcq CAM_SOLID / WALL). Lift it out, keeping the aim.

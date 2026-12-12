@@ -806,10 +806,20 @@ def build(proj_dir: Path) -> Film:
 
     # 53 "But now my best friend dashes too." The friend joins the ritual: two kids running the shade line in
     #    a row, a tiny procession. This is the emotional payoff of the entire film.
-    f.shot("53", subject=[-9.0, 1.0, 1.4], shot="wide",
+    f.shot("53", cut=True, subject=[-9.0, 1.0, 1.4], shot="wide",
         card="Both dashing: two kids running the shade line one behind the other, laughing",
-        figs={"kid": f.walk("kid", [-6.0, 0.0, 1.2], frames=46, gait="run", look="cam"),
-              "pip": f.walk("pip", [-7.4, 0.0, 1.6], frames=46, gait="run", look="kid")},
+        # The card says "one behind the other", so they must START in a line on the same lane and
+        # hold it. They used to come from x -12.8 and x -2.6 (10 m apart) and converge only at the
+        # last frame, so for most of the shot one of them was off screen and the two-shot never read.
+        # place() first: walk() starts from the actor's remembered position (shot 52), so both kids
+        # would still enter from 10 m apart and only meet at the last frame. A cut lets us stage
+        # them on the lane immediately, which is what "one behind the other" means.
+        figs={"kid": {**f.place("kid", [-6.2, 0.0, 2.4], look="cam", cut=True),
+                      "walk": {"via": [[-6.2, 0.0, 2.4], [-4.4, 0.0, 2.2]], "start": 0, "speed": 0.039},
+                      "gait": "run"},
+              "pip": {**f.place("pip", [-7.0, 0.0, 3.4], look="kid", cut=True),
+                      "walk": {"via": [[-7.0, 0.0, 3.4], [-5.2, 0.0, 3.2]], "start": 0, "speed": 0.039},
+                      "gait": "run"}},
         acts={"kid": [{"kind": "expr", "f": 6, "expr": "happy"}],
               "pip": [{"kind": "expr", "f": 0, "expr": "happy"}]},
         raw={"sunAim": {"elKeys": [[0, 34], ["end", 30]]}},
