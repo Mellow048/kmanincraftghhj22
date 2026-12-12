@@ -692,6 +692,11 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             # every key must stay inside the set AND out of solid blocks, or this dolly step is
             # refused - a lens pushed into the void is not a fix for a cut head.
             if _in_set(p2) and not _near_solid(cells, p2):
+                # Carry the aim point with the lens. Moving only `pos` leaves `look` stranded at the
+                # old camera position: shot 02 ended up 31 m from its own look target, staring 41 m
+                # down at -18 deg with the figures 90 deg off-axis, which mcq reports as SEE 100 %
+                # (plus BLOCKED and WALL, because the new sightline runs through the town walls).
+                k["look"] = [round(k["look"][i] + (p2[i] - k["pos"][i]), 3) for i in range(3)]
                 k["pos"] = [round(v, 3) for v in p2]
                 moved = True
         if not moved:
