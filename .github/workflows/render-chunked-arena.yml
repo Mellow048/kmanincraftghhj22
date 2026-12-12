@@ -1,7 +1,8 @@
 name: Render short in chunks (arena)
 
 # Chunked parallel render for arena branches whose staging gate is too strict.
-# Uses the authored audio already committed on the branch; stages with --no-gate.
+# Uses the authored audio committed on the branch (or makes it when `slug` is given);
+# stages with --no-gate.
 
 on:
   workflow_dispatch:
@@ -9,6 +10,17 @@ on:
       composition:
         description: "Remotion composition id"
         required: true
+      slug:
+        description: "project slug (generates speech + mix if the audio is not on the branch)"
+        required: false
+      voice:
+        description: "Edge TTS voice"
+        required: false
+        default: "en-US-GuyNeural"
+      rate:
+        description: "Edge TTS rate, e.g. +10%"
+        required: false
+        default: "+10%"
       scale:
         description: "1 = 1080x1920, 0.75 = 810x1440, 0.5 = 540x960"
         required: false
@@ -35,9 +47,20 @@ jobs:
         with: { node-version: 24, cache: npm }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: npm ci && pip install --no-cache-dir pillow numpy scipy
+      - run: npm ci && pip install --no-cache-dir pillow numpy scipy edge-tts pocketsphinx imageio-ffmpeg
       - name: Setup assets
         run: python3 scripts/setup_assets.py
+      - name: Audio if missing
+        if: inputs.slug != ''
+        env:
+          SLUG: ${{ inputs.slug }}
+          VOICE: ${{ inputs.voice }}
+          RATE: ${{ inputs.rate }}
+        run: |
+          if [ -f "projects/$SLUG/audio/mix.mp3" ]; then echo "audio already on the branch"; exit 0; fi
+          python3 scripts/tts.py "$SLUG" --voice "$VOICE" --rate="$RATE"
+          python3 scripts/narration.py build "$SLUG" --require-alignment || python3 scripts/narration.py build "$SLUG"
+          python3 scripts/sound.py build "$SLUG"
       - name: Stage composition (no gate)
         env:
           COMP: ${{ inputs.composition }}
