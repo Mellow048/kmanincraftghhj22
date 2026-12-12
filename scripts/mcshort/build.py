@@ -75,9 +75,11 @@ if __name__ == "__main__":
         sys.stdout.write(r.stdout)
         if r.returncode:
             tail = (r.stdout or "").strip().splitlines()
-            fails = [ln for ln in tail if ln.startswith("FAIL")] or tail[-12:]
+            fails = [ln.strip() for ln in tail if ln.strip().startswith("FAIL")] or tail[-12:]
             sys.stderr.write(r.stderr)
+            # Print them ALL. A cap of 12 turned a 95-finding gate failure into 3 render runs, each
+            # revealing another dozen - the whole list is far cheaper than another CI cycle.
             raise SystemExit(
                 f"\nmcshort/build.py: staging gate refused {slug}/{base} "
-                f"({len(fails)} reported finding(s)):\n  " + "\n  ".join(fails[:12])
+                f"({len(fails)} finding(s)):\n  " + "\n  ".join(fails)
             )
