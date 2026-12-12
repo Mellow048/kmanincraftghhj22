@@ -57,12 +57,18 @@ def hash_id(s):
 
 
 def _cam_raw(d, f):
-    a, b, k, _ = seg(d["cam"], f)
+    # seg() returns (prev, next, eased k, raw); older builds returned 3 values. Unpacking a fixed
+    # arity here is a latent ValueError waiting for whichever shape the staged data has.
+    a, b, k = seg(d["cam"], f)[:3]
     pos, look = lerp3(a["pos"], b["pos"], k), lerp3(a["look"], b["look"], k)
     fov = lerp(a["fov"], b["fov"], k)
     for s in d.get("shake") or []:
-        if s["f"] <= f < s["f"] + s["len"]:
-            e = (1 - (f - s["f"]) / s["len"]) ** 2 * s["amp"]
+        # `shake` is direction.ts `Shake` = {f, amp, len}, but [f, amp, len] tuples appear in older
+        # staged data and in fx_shakes() below. Reading s["f"] on a list raised
+        # "TypeError: list indices must be integers or slices, not str" and killed the gate.
+        f0, amp, ln = (s[0], s[1], s[2]) if isinstance(s, (list, tuple)) else (s["f"], s.get("amp", 0.3), s.get("len", 12))
+        if f0 <= f < f0 + ln:
+            e = (1 - (f - f0) / ln) ** 2 * amp
             look[0] += math.sin(f * 1.3) * e
             look[1] += math.cos(f * 1.7) * e
             look[2] += math.sin(f * 1.1 + 1) * e * 0.6
