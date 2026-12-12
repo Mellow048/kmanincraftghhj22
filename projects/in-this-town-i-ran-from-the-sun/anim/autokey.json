@@ -2930,18 +2930,21 @@
    "set": "town-sun",
    "cam": {
     "shot": "low_angle",
-    "subject": [
-     6.0,
-     7.4,
-     -4.0
-    ],
+    "subject": {
+     "at": [
+      2.2,
+      0.0,
+      2.6
+     ],
+     "h": 1.0
+    },
     "headroom": 0.19,
     "azimuth": -14,
     "azimuthTo": 8,
-    "elevation": -14,
-    "elevationTo": -8,
-    "fov": 50,
-    "fovTo": 44,
+    "elevation": -8,
+    "elevationTo": -3,
+    "fov": 64,
+    "fovTo": 58,
     "min_d": 3.2
    },
    "figs": {
@@ -3009,6 +3012,19 @@
        4,
        "end"
       ]
+     },
+     {
+      "id": "tower",
+      "at": [
+       6.0,
+       7.4,
+       -4.0
+      ],
+      "f": [
+       4,
+       "end"
+      ],
+      "min": 0.1
      }
     ],
     "open": false

@@ -434,14 +434,22 @@ def build(proj_dir: Path) -> Film:
 
     # 28 "\"Before the noon bell rings.\"" A deadline is a clock in frame: the tower against white sky, the
     #    bell, then the kid's face going up at it.
-    f.shot("28", scene=True, subject=TOWER, shot="low_angle",
+    # The SUBJECT is the kid, not the tower: a subject sets where the lens stands, and a tower as
+    # subject puts the lens 7.4 m up aiming at sky with the kid a speck below. The tower rides in the
+    # frame as what he is squinting at (compose.see), which is what the card describes.
+    f.shot("28", scene=True, subject={"at": [2.2, 0.0, 2.6], "h": 1.0}, shot="low_angle",
         card="The deadline: clock tower against hard noon sky, bronze bell, kid squinting up at it",
         figs={"kid": {"at": [2.2, 0.0, 2.6], "facing": 60, "look": TOWER}},
         acts={"kid": [{"kind": "lookUp", "f": 0, "len": 9999}, {"kind": "expr", "f": 8, "expr": "worried"},
                       {"kind": "sigh", "f": 24, "len": 18}]},
         raw={"sunAim": {"elKeys": [[0, 86], ["end", 84]]}},
-        cam=dict(fov=50, fov_to=44, elevation=-14, elevation_to=-8, azimuth=-14, azimuth_to=8),
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        # The card needs BOTH the tower and the kid in frame ("kid squinting up at it"), but the
+        # tower is 7.4 m up and the kid is on the ground. A wide lens from low behind the kid holds
+        # both; the old fov 50 / elevation -14 could only do one, so the fitter chased the kid and
+        # left the camera 7.4 m in the air aiming at sky.
+        cam=dict(fov=64, fov_to=58, elevation=-8, elevation_to=-3, azimuth=-14, azimuth_to=8),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "tower", "at": TOWER, "f": [4, "end"], "min": 0.1}],
+                 "open": False})
 
     # 29 "I took one step into the sun." One step is one shot: the shade line at his toes, the toe out, the
     #    smoke. The camera looks straight down the edge so the two worlds meet at his foot.

@@ -531,7 +531,8 @@ def _boxes(ck, keys, heights, who, n, see_pts=()):
     # Every frame, not every 3rd. The gate checks every frame, so a 3-frame stride left a cut
     # head (or a figure sliding out) invisible to the fitter between samples.
     out = []
-    for f in range(0, n):
+    # n arrives as a float for some shots (N() reads the plan's frame span); range() needs an int.
+    for f in range(0, int(n)):
         for fid in who:
             b = fig_box(ck, keys[fid], f, heights[fid])
             if b != "hidden":
@@ -633,7 +634,16 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             break
         moved = False
         for k in ck:
-            p2 = [l + (p - l) * 1.08 for p, l in zip(k["pos"], k["look"])]
+            # Retreat HORIZONTALLY. Receding along the look vector climbs the lens whenever the
+            # camera looks down (a `low_angle` beat aims up from the floor, so the dolly lifted it to
+            # y 6.9-7.4 and turned a knee-height shot into a rooftop one). Keep the height, back off
+            # along the ground-projected view direction.
+            dx, dz = k["pos"][0] - k["look"][0], k["pos"][2] - k["look"][2]
+            n = math.hypot(dx, dz)
+            if n < 1e-6:
+                continue
+            step = max(0.35, n * 0.08)
+            p2 = [k["pos"][0] + dx / n * step, k["pos"][1], k["pos"][2] + dz / n * step]
             # every key must stay inside the set AND out of solid blocks, or this dolly step is
             # refused - a lens pushed into the void is not a fix for a cut head.
             if _in_set(p2) and not _near_solid(cells, p2):
@@ -672,8 +682,17 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
         if not dirty:
             break
         for k in dirty:
-            k["pos"] = [k["pos"][0], round(k["pos"][1] + 0.55, 3), k["pos"][2]]
-        notes.append("lift") if "lift" not in notes else None
+            # Step back along the ground-plane view direction, not up. Climbing was how a
+            # knee-height beat ended up shot from a rooftop (y 7.2 on a subject at y 0.0): the lens
+            # had to clear a wall, and 0.55 m per step of altitude was the only way it found.
+            dx, dz = k["pos"][0] - k["look"][0], k["pos"][2] - k["look"][2]
+            n = math.hypot(dx, dz) or 1.0
+            cand = [k["pos"][0] + dx / n * 0.45, k["pos"][1], k["pos"][2] + dz / n * 0.45]
+            if not _near_solid(cells, cand, r=0.30) and _in_set(cand):
+                k["pos"] = [round(v, 3) for v in cand]
+            else:
+                k["pos"] = [k["pos"][0], round(k["pos"][1] + 0.45, 3), k["pos"][2]]
+        notes.append("clear") if "clear" not in notes else None
 
     ok = _fits(_boxes(ck, keys, heights, who, n, see_pts))
     return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
