@@ -8,7 +8,7 @@ permissions:
 jobs:
   dbg:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,11 +19,16 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Cache Minecraft extracted assets
+        uses: actions/cache@v4
+        with:
+          path: mc-assets
+          key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
       - run: python3 scripts/setup_assets.py
-      - name: stage every set, keep the output
+      - name: stage and capture
         run: |
           set +e
-          LOG=/tmp/stage.log
+          LOG=projects/in-this-town-the-bell-rings-a-day-early/CI-STAGE-LOG.txt
           : > $LOG
           for f in projects/in-this-town-the-bell-rings-a-day-early/sets/*.voxel.json; do
             id=$(basename "$f" .voxel.json)
@@ -31,15 +36,17 @@ jobs:
             node src/director/mc.ts mc-stage "$f" --out "/tmp/stage/$id" >> $LOG 2>&1
             echo "exit=$?" >> $LOG
           done
-          echo "=== stage_composition" >> $LOG
-          python3 scripts/stage_composition.py InThisTownTheBellRingsADayEarly --no-gate >> $LOG 2>&1
-          echo "exit=$?" >> $LOG
-          tail -c 40000 $LOG > "projects/in-this-town-the-bell-rings-a-day-early/CI-STAGE-LOG.txt"
+          echo "=== build.py" >> $LOG
+          python3 scripts/mcshort/build.py in-this-town-the-bell-rings-a-day-early --base short --no-gate >> $LOG 2>&1
+          echo "build exit=$?" >> $LOG
+          echo "=== gate" >> $LOG
+          python3 scripts/mccheck/mcq.py gate public/mc-preview/in-this-town-the-bell-rings-a-day-early/short >> $LOG 2>&1
+          echo "gate exit=$?" >> $LOG
+          tail -c 60000 $LOG > /tmp/tail.txt && mv /tmp/tail.txt $LOG
           exit 0
-      - name: publish the log on the branch
+      - name: publish
         run: |
-          git config user.name "ci-debug"
-          git config user.email "ci-debug@local"
-          git add "projects/in-this-town-the-bell-rings-a-day-early/CI-STAGE-LOG.txt"
-          git commit -m "ci: staging debug log" || true
-          git push
+          git config user.name "ci-debug"; git config user.email "ci-debug@local"
+          git add projects/in-this-town-the-bell-rings-a-day-early/CI-STAGE-LOG.txt
+          git commit -q -m "ci: staging log" || true
+          git push || true
