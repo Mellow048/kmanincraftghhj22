@@ -1,0 +1,82 @@
+{
+  "defaultSet": "square-old",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "square-old",
+    "02": "square-old",
+    "03": "square-old",
+    "04": "square-new",
+    "05": "square-new",
+    "06": "square-new",
+    "07": "square-old",
+    "08": "square-old",
+    "09": "square-old",
+    "10": "lane-snow",
+    "11": "lane-snow",
+    "12": "lane-snow",
+    "13": "square-old",
+    "14": "square-old",
+    "15": "square-old",
+    "16": "square-new",
+    "17": "square-new",
+    "18": "square-new",
+    "19": "square-old",
+    "20": "square-old",
+    "21": "square-old",
+    "22": "lane-snow",
+    "23": "lane-snow",
+    "24": "lane-snow",
+    "25": "square-cold",
+    "26": "square-cold",
+    "27": "square-cold",
+    "28": "lane-snow",
+    "29": "lane-snow",
+    "30": "lane-snow",
+    "31": "square-cold",
+    "32": "square-cold",
+    "33": "square-cold",
+    "34": "lane-snow",
+    "35": "lane-snow",
+    "36": "lane-snow",
+    "37": "square-cold",
+    "38": "square-cold",
+    "39": "square-cold",
+    "40": "square-brass",
+    "41": "square-brass",
+    "42": "square-cold",
+    "43": "square-cold",
+    "44": "square-new"
+  },
+  "spots": {
+    "hero": [
+      0.0,
+      0.0,
+      8.6
+    ],
+    "herald": [
+      -6.0,
+      0.0,
+      8.2
+    ],
+    "keeper": [
+      0.0,
+      0.0,
+      9.4
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
