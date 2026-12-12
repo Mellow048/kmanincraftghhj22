@@ -70,10 +70,10 @@ def build_sets(proj_dir: Path) -> None:
     spots["tower_face"] = [tower["clock_at"][0], 8.5, tower["clock_at"][2]]
 
     st.add_trees([-23, -22, 21, 22], z=-10, h=5)
-    st.add_lamp(-8, 3, lit=True)
-    st.add_lamp(5, 3, lit=True)
-    st.add_lamp(13, 3, lit=True)
-    st.add_lamp(-20, 3, lit=True)
+    st.add_lamp(-8, 6, lit=True)
+    st.add_lamp(5, 6, lit=True)
+    st.add_lamp(13, 6, lit=True)
+    st.add_lamp(-20, 6, lit=True)
     # an alley between the keeper's shop and the tower, so the camera can stand north
     # of the front row and still look south down the square
     st.fill(0, -1, -1, 1, -1, 3, "cobblestone")
@@ -108,9 +108,9 @@ def build_sets(proj_dir: Path) -> None:
     st.fill(8, -1, 1, 10, -1, 2, "white_concrete")
     spots["hall_step"] = [9.0, 0.0, 1.6]
     st.add_trees([-23, -22, 21, 22], z=-10, h=5)
-    st.add_lamp(-8, 3, lit=True)
-    st.add_lamp(5, 3, lit=True)
-    st.add_lamp(13, 3, lit=True)
+    st.add_lamp(-8, 6, lit=True)
+    st.add_lamp(5, 6, lit=True)
+    st.add_lamp(13, 6, lit=True)
     Stage.write_variant(sets_dir, "square-new", st.build_voxel("square-new"), backdrop_seed=72)
 
     # ---------------------------------------------------------------- lane-snow
@@ -118,10 +118,8 @@ def build_sets(proj_dir: Path) -> None:
     # staggered z, and the storm is meant to arrive here late (it needs open sky).
     st = Stage(sky="sunset", fog_near=24, fog_far=96, sky_color="#e8b47a", fog_color="#d9a878")
     st.set_ground(x0=-26, x1=26, z0=-12, z1=16, path_z=(3, 7), path_block="dirt_path")
-    st.fill(-26, -1, 3, 26, -1, 7, "farmland")
-    st.fill(-26, 0, 3, 26, 0, 7, "wheat")       # one long field of wheat at ankle height
-    st.fill(-26, 1, 7, 26, 1, 7, "air")         # keep the near lane clear for feet
-    st.fill(-26, 0, 7, 26, 0, 7, "dirt_path")
+    st.fill(-26, -1, 3, 26, -1, 7, "dirt_path")   # the lane itself, walked flat
+    st.fill(-26, -1, 8, 26, -1, 12, "grass_block")
 
     # the square's tower still stands at the east end of the lane: its bells are the
     # ones the lane's doors answer to
@@ -165,9 +163,9 @@ def build_sets(proj_dir: Path) -> None:
     st.fill(8, -1, 1, 10, -1, 2, "white_concrete")
     spots["hall_step"] = [9.0, 0.0, 1.6]
     st.add_trees([-23, -22, 21, 22], z=-10, h=5)
-    st.add_lamp(-8, 3, lit=False, use_lamp=True)
-    st.add_lamp(5, 3, lit=False, use_lamp=True)
-    st.add_lamp(13, 3, lit=False, use_lamp=True)
+    st.add_lamp(-8, 6, lit=False, use_lamp=True)
+    st.add_lamp(5, 6, lit=False, use_lamp=True)
+    st.add_lamp(13, 6, lit=False, use_lamp=True)
     st.fill(0, -1, -1, 1, -1, 3, "cobblestone")
     st.fill(0, 0, -1, 1, 3, 3, "air")
     Stage.write_variant(sets_dir, "square-cold", st.build_voxel("square-cold"), backdrop_seed=74)
@@ -207,6 +205,10 @@ def build_sets(proj_dir: Path) -> None:
     spots["hall_step"] = [9.0, 0.0, 1.6]
     st.add_trees([-23, -22, 21, 22], z=-10, h=5)
     st.fill(-14, 0, 1, -14, 1, 1, "dark_oak_log")   # the fence post the bell is dug free with
+    st.fill(-2, 0, 6, -2, 3, 6, "oak_log")           # the mast the stone bell is hung on again
+    st.set(-2, 4, 6, "lantern")
+    spots["mast"] = [-2.0, 3.2, 6.0]
+    spots["ring_at"] = [-1.0, 2.0, 6.0]
     spots["post"] = [-14.0, 0.9, 1.6]
     Stage.write_variant(sets_dir, "square-brass", st.build_voxel("square-brass"), backdrop_seed=75)
 

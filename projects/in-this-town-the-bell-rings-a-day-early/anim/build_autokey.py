@@ -55,6 +55,8 @@ def main() -> None:
     stone_bell = spots["stone_bell"]    # where the frost left it
     stone_night = spots["stone_night"]
     post = spots["post"]
+    mast = spots["mast"]          # the mast the stone bell is hung on again
+    ring_at = spots["ring_at"]
     stone_bell_night = spots["stone_night"]
     alley = spots["alley"]
 
@@ -255,7 +257,7 @@ def main() -> None:
         fov=44, azimuth=-14, azimuth_to=-2, elevation=8, min_d=4.2,
         card="Purpose=the rule gets its reason | Size=OTS | Continuity=keeper's step",
         figs={
-            "keeper": {"at": [shop[0], 0.0, 3.0], "look": "hero"},
+            "keeper": {"at": [shop[0], 0.0, 4.2], "look": "hero"},
             "hero": {"at": [-4.6, 0.0, 7.8], "facing": 178, "look": "keeper"},
         },
         acts={
@@ -469,7 +471,7 @@ def main() -> None:
         fov=44, azimuth=-10, azimuth_to=2, elevation=6, min_d=4.4,
         card="Purpose=the way back | Size=two shot | Continuity=keeper's step",
         figs={
-            "keeper": {"at": [shop[0], 0.0, 3.0], "look": "hero"},
+            "keeper": {"at": [shop[0], 0.0, 4.2], "look": "hero"},
             "hero": {"at": [-5.2, 0.0, 7.6], "facing": 176, "look": "keeper"},
         },
         acts={
@@ -652,26 +654,27 @@ def main() -> None:
     # ============================================================ 31-33  THE RING
     # 31 — I hung the stone bell and rang it, once.
     add_shot(
-        "31", subject="hero", shot="hero",
+        "31", subject="hero", shot="medium",
         fov=44, azimuth=-14, azimuth_to=0, elevation=4, min_d=5.2,
-        card="Purpose=the act | Size=hero | Continuity=the square at night",
-        figs={"hero": {"at": [-1.4, 0.0, 8.0], "facing": 0, "look": "cam"}},
+        card="Purpose=the act | Size=MS | Continuity=the mast at the edge of the square",
+        figs={"hero": {"at": [-1.0, 0.0, 8.4], "facing": 180, "look": "cam"}},
         acts={
-            "hero": [{"kind": "talk", "f": 0, "len": 48}, {"kind": "windup", "f": 10, "len": 12},
-                     {"kind": "swing", "f": 22, "len": 14}],
+            "hero": [{"kind": "talk", "f": 0, "len": 48}, {"kind": "reach", "f": 14, "target": ring_at, "len": 14},
+                     {"kind": "hold", "f": 24, "len": 16, "item": "lead"}, {"kind": "swing", "f": 40, "len": 10}],
         },
-        raw={"bells": [{"at": bell_old, "rings": [30], "swing": 2.2, "wave": "both", "radius": 8}]},
+        raw={"held": {"hero": [{"f": 0, "item": "lead"}]},
+              "bells": [{"at": mast, "rings": [44], "swing": 2.2, "wave": "both", "radius": 8}]},
     )
 
     # 32 — it rang low and long, like an old man clearing his throat.
     add_shot(
-        "32", subject={"at": bell_old, "h": 2.6, "w": 2.6},
+        "32", subject={"at": mast, "h": 2.6, "w": 2.6},
         shot="prop_closeup", fov=34, azimuth=12, azimuth_to=0, elevation=-8, min_d=5.0,
         card="Purpose=the sound made visible | Size=insert | Continuity=the stone bell swinging",
-        figs={"hero": {"at": "prev", "facing": 0, "look": "cam"}},
+        figs={"hero": {"at": "prev", "facing": 180, "look": "cam"}},
         acts={"hero": [{"kind": "talk", "f": 0, "len": 54}]},
-        raw={"bells": [{"at": bell_old, "rings": [2, 20, 38], "swing": 1.6, "wave": "both", "radius": 9}],
-              "waves": [{"cells": [[-1, 9, -3], [0, 9, -3], [-1, 10, -3]], "f0": 4, "f1": 40,
+        raw={"bells": [{"at": mast, "rings": [2, 20, 38], "swing": 1.6, "wave": "both", "radius": 9}],
+              "waves": [{"cells": [[-2, 3, 6], [-2, 4, 6], [-1, 3, 6]], "f0": 4, "f1": 40,
                          "from": "base", "to": "air", "style": "ghost", "ghostColor": "#cfd6c4",
                          "ghostAlpha": 0.6}]},
     )
@@ -837,15 +840,16 @@ def main() -> None:
     # ============================================================ 42-44  THE CLOSE
     # 42 — I ring the stone bell on Friday, for the whole town.
     add_shot(
-        "42", subject="hero", shot="hero",
+        "42", subject="hero", shot="medium",
         fov=44, azimuth=-12, azimuth_to=0, elevation=4, min_d=5.2,
-        card="Purpose=the new job | Size=hero | Continuity=Friday, the square at night",
-        figs={"hero": {"at": [-1.4, 0.0, 8.0], "facing": 0, "look": "cam"}},
+        card="Purpose=the new job | Size=MS | Continuity=Friday, the mast at the square's edge",
+        figs={"hero": {"at": [-1.0, 0.0, 8.4], "facing": 180, "look": "cam"}},
         acts={
-            "hero": [{"kind": "talk", "f": 0, "len": 50}, {"kind": "windup", "f": 10, "len": 10},
-                     {"kind": "swing", "f": 20, "len": 16}],
+            "hero": [{"kind": "talk", "f": 0, "len": 50}, {"kind": "hold", "f": 10, "len": 20, "item": "lead"},
+                     {"kind": "swing", "f": 34, "len": 12}],
         },
-        raw={"bells": [{"at": bell_night, "rings": [28], "swing": 1.6, "wave": "both", "radius": 9}]},
+        raw={"held": {"hero": [{"f": 0, "item": "lead"}]},
+              "bells": [{"at": mast, "rings": [44], "swing": 1.6, "wave": "both", "radius": 9}]},
     )
 
     # 43 — and every week, I am never late.

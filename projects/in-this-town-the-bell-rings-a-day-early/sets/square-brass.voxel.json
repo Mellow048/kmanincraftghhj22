@@ -16969,6 +16969,15 @@
       "op": "block",
       "at": [
         -2,
+        0,
+        6
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
         1,
         -5
       ],
@@ -16982,6 +16991,15 @@
         0
       ],
       "block": "gold_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        1,
+        6
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -17005,6 +17023,15 @@
       "op": "block",
       "at": [
         -2,
+        2,
+        6
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
         3,
         -5
       ],
@@ -17023,6 +17050,15 @@
       "op": "block",
       "at": [
         -2,
+        3,
+        6
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
         4,
         -5
       ],
@@ -17036,6 +17072,15 @@
         0
       ],
       "block": "gold_block"
+    },
+    {
+      "op": "block",
+      "at": [
+        -2,
+        4,
+        6
+      ],
+      "block": "lantern"
     },
     {
       "op": "block",
