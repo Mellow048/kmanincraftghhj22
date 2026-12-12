@@ -26,6 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_VER = os.environ.get("MC_VERSION", "1.21.10")
 PISTON_MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 CACHE_DIR = Path.home() / ".cache" / "mc-assets"
+# The Mojang version manifest is a *network* dependency of every render. Keep the last one on disk so a
+# piston-meta outage (or a rate limit) cannot take the whole render pipeline down with it.
+MANIFEST_CACHE = CACHE_DIR / "version_manifest.json"
 
 
 def fetch_json(url: str) -> dict:
@@ -62,11 +65,23 @@ def find_local_jar(version: str, explicit: Path | None) -> Path | None:
     return None
 
 
+def cached_manifest(version: str) -> dict | None:
+    try:
+        m = json.loads(MANIFEST_CACHE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return m if any(v.get("id") == version for v in m.get("versions", [])) else None
+
+
 def download_vanilla_jar(version: str) -> Path:
     dest = CACHE_DIR / version / f"{version}.jar"
     dest.parent.mkdir(parents=True, exist_ok=True)
     print(f"Fetching Mojang version manifest for {version}...")
-    manifest = fetch_json(PISTON_MANIFEST)
+    manifest = cached_manifest(version)
+    if manifest is None:
+        manifest = fetch_json(PISTON_MANIFEST)
+        MANIFEST_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        MANIFEST_CACHE.write_text(json.dumps(manifest), encoding="utf-8")
     entry = next((v for v in manifest["versions"] if v["id"] == version), None)
     if entry is None:
         raise SystemExit(f"Minecraft version {version} not found in Mojang manifest")

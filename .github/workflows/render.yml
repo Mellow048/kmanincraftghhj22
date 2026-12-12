@@ -78,7 +78,9 @@ jobs:
       - name: Cache Minecraft extracted assets
         uses: actions/cache@v4
         with:
-          path: mc-assets
+          path: |
+            mc-assets
+            ~/.cache/mc-assets/version_manifest.json
           key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
 
       - name: Setup assets and stage composition
@@ -131,7 +133,9 @@ jobs:
       - name: Cache Minecraft extracted assets
         uses: actions/cache@v4
         with:
-          path: mc-assets
+          path: |
+            mc-assets
+            ~/.cache/mc-assets/version_manifest.json
           key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
 
       - name: Setup assets and stage composition
