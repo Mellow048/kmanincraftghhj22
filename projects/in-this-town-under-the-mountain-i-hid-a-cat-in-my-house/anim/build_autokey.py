@@ -598,6 +598,184 @@ def build(proj_dir: Path) -> None:
         props=[{"id": "bed", "block": "red_bed", "at": [-12.2, 0.0, 2.0], "facing": 0}],
         cam=dict(fov=46, fov_to=42, elevation=10, elevation_to=6, azimuth=-32, azimuth_to=-18),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+    # 39 "Mum was standing beside the trap." She is beside it and the trap is the thing to see, so
+    #    the crate stays the subject and she is the figure at its edge.
+    f.shot("39", set_name=C, subject=f.point([5.6, 0.5, 1.2], h=1.9), shot="wide", scene=True,
+        card="Mum beside the sprung trap: crate down, fish under it, her shadow over it",
+        figs={"mum": {"at": [5.4, 0.0, 3.0], "facing": f.face_to([5.4, 0, 3.0], [5.6, 0, 1.2]), "look": [5.6, 0.3, 1.2]},
+              "kid": f.place("kid", [-4.0, 0.0, 3.6], face=[5.6, 0, 1.2], look=[5.6, 0.4, 1.2], set_name=C, cut=True)},
+        acts={"mum": [{"kind": "expr", "f": 0, "expr": "worried"}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        props=[{"id": "crate", "block": "oak_planks", "at": [5.6, 0.0, 1.2], "facing": 0, "scale": 2.2},
+               {"id": "fishbait", "item": "cod", "at": [5.6, 0.0, 1.2], "facing": 0}],
+        cam=dict(fov=52, fov_to=47, elevation=10, elevation_to=6, azimuth=-30, azimuth_to=-14),
+        compose={"see": [{"id": "mum", "f": [4, "end"]}], "open": False})
+
+    # 40 "The crate started shaking." The crate shakes — on camera, in its own frame, with the fish
+    #    still under it. This is the beat the owner means by "show the action".
+    f.shot("40", set_name=C, subject=f.point([5.6, 0.45, 1.2], h=1.5), shot="medium",
+        card="The crate jitters on its own: tight on the crate, fish jiggling, Mum leaning in from the edge",
+        figs={"mum": {"at": [5.4, 0.0, 3.0], "facing": f.face_to([5.4, 0, 3.0], [5.6, 0, 1.2]), "look": [5.6, 0.3, 1.2]}},
+        acts={"mum": [{"kind": "reach", "f": 4, "target": [5.6, 0.7, 1.2], "len": 30},
+                      {"kind": "expr", "f": 12, "expr": "worried"}],
+              "cat": [{"kind": "twitch", "f": 0, "len": 9999}]},
+        props=[{"id": "crate", "block": "oak_planks", "at": [5.6, 0.0, 1.2], "facing": 0, "scale": 2.2},
+               {"id": "fishbait", "item": "cod", "at": [5.6, 0.0, 1.2], "facing": 0}],
+        raw={"tags": ["ignore:cat@0-end"], "shake": [[0, 0.04, "end"]]},
+        cam=dict(fov=44, fov_to=39, elevation=8, elevation_to=4, azimuth=-22, azimuth_to=-6),
+        compose={"see": [{"id": "mum", "f": [4, "end"]}], "open": False})
+
+    # 41 "Mum backed away." Backing away is a direction, so the shot shows the gap opening up: she
+    #    moves off-frame right while the crate stays.
+    f.shot("41", set_name=C, subject="mum", shot="medium",
+        card="Mum retreats without turning her back: real backward steps, crate still wobbling at frame edge",
+        figs={"mum": f.walk("mum", [8.4, 0.0, 3.2], frames=32, look=[5.6, 0.4, 1.2])},
+        acts={"mum": [{"kind": "backWalk", "f": 0, "len": 30},
+                      {"kind": "expr", "f": 4, "expr": "worried"}]},
+        props=[{"id": "crate", "block": "oak_planks", "at": [5.6, 0.0, 1.2], "facing": 0, "scale": 2.2},
+               {"id": "fishbait", "item": "cod", "at": [5.6, 0.0, 1.2], "facing": 0}],
+        raw={"tags": ["ignore:cat@0-end"]},
+        cam=dict(fov=48, fov_to=43, elevation=6, elevation_to=4, azimuth=-46, azimuth_to=-30),
+        compose={"see": [{"id": "mum", "f": [4, "end"]}], "open": False})
+
+    # 42 "Something small was scratching underneath." The scratching is low and under the crate, so
+    #    the camera drops to floor height and we see a paw at the gap. A low angle sells size.
+    f.shot("42", set_name=C, subject=f.point([5.6, 0.18, 1.2], h=0.9), shot="low_angle",
+        card="Floor height: a small paw working at the gap under the crate, dust moving",
+        figs={"mum": {"at": [8.4, 0.0, 3.2], "facing": f.face_to([8.4, 0, 3.2], [5.6, 0, 1.2]), "look": [5.6, 0.2, 1.2]}},
+        acts={"mum": [{"kind": "headDrop", "f": 0, "len": 30}],
+              "cat": [{"kind": "twitch", "f": 0, "len": 9999}]},
+        props=[{"id": "crate", "block": "oak_planks", "at": [5.6, 0.0, 1.2], "facing": 0, "scale": 2.2},
+               {"id": "fishbait", "item": "cod", "at": [5.6, 0.0, 1.2], "facing": 0}],
+        raw={"tags": ["ignore:cat@0-end"], "shake": [[0, 0.02, "end"]]},
+        cam=dict(fov=48, fov_to=42, elevation=-16, elevation_to=-10, azimuth=-16, azimuth_to=-2),
+        compose={"see": [{"id": "mum", "f": [4, "end"]}], "open": False})
+
+    # 43 "Then—" One word. A held breath is not a shot you can hold for 0.3 s and move on: the
+    #    camera pushes in on the crate's shadow and stops. Nothing else happens.
+    f.shot("43", set_name=C, subject=f.point([5.6, 0.35, 1.2], h=1.2), shot="prop_closeup",
+        card="One held beat: crate, shadow, fish, dust settling, no movement at all",
+        figs={},
+        props=[{"id": "crate", "block": "oak_planks", "at": [5.6, 0.0, 1.2], "facing": 0, "scale": 2.2},
+               {"id": "fishbait", "item": "cod", "at": [5.6, 0.0, 1.2], "facing": 0}],
+        raw={"tags": ["held_beat"]},
+        cam=dict(fov=40, fov_to=34, elevation=4, elevation_to=0, azimuth=-18, azimuth_to=-6),
+        compose={"open": False})
+
+    # 44 "The cat shot out of the trap and bolted through the doorway!" The line is speed, so the
+    #    shot is speed: she crosses the whole frame in a real run and the kid is mid-turn behind her.
+    #    The crate is knocked off-centre — the trap is visibly sprung.
+    f.shot("44", set_name=C, subject="cat", shot="wide",
+        card="The escape: cat bursts out and runs the full width east, kid spin-follows, crate displaced",
+        figs={
+            "cat": f.walk("cat", [11.2, 0.0, 3.6], frames=40, gait="run", look=None),
+            "kid": f.walk("kid", [-1.0, 0.0, 3.8], frames=40, gait="run", look="cat"),
+            "mum": {"at": [8.4, 0.0, 3.2], "facing": f.face_to([8.4, 0, 3.2], [11.2, 0, 3.6]), "look": "cat"},
+        },
+        acts={"kid": [{"kind": "expr", "f": 2, "expr": "shock"}],
+              "mum": [{"kind": "armsUp", "f": 2, "len": 20}, {"kind": "expr", "f": 0, "expr": "shock"}]},
+        props=[{"id": "crate", "block": "oak_planks", "at": [6.4, 0.0, 1.6], "facing": 24, "scale": 2.2,
+                "keys": [{"f": 0, "at": [6.4, 0.0, 1.6]}]}],
+        cam=dict(fov=54, fov_to=49, elevation=8, elevation_to=5, azimuth=-14, azimuth_to=6),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.06}], "open": False})
+
+    # 45 "I chased after her through the tunnels." A chase has to read as travel: both of them moving
+    #    in the same direction, the town streaming past, the camera tracking alongside.
+    f.shot("45", set_name=C, subject="kid", shot="follow_rear",
+        card="The chase: kid running east with the cat ahead of him, both in frame, camera moving with them",
+        figs={
+            "kid": f.walk("kid", [12.0, 0.0, 3.9], frames=44, gait="run"),
+            "cat": f.walk("cat", [15.0, 0.0, 3.7], frames=44, gait="run"),
+        },
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        cam=dict(fov=52, fov_to=48, elevation=9, elevation_to=6, azimuth=160, azimuth_to=172),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.05}], "open": False})
+
+    # 46 "She ran straight into the village square." The square is the place, so the shot opens up
+    #    wide and the cat is a small fast shape in the middle of it.
+    f.shot("46", set_name=C, subject=f.point([8.0, 1.2, 3.4], h=2.6), shot="wide",
+        card="The square: wide open ground, cat cutting across it, villagers turning one by one",
+        figs={
+            "cat": f.walk("cat", [10.4, 0.0, 3.2], frames=36, gait="run"),
+            "kid": f.walk("kid", [6.0, 0.0, 4.0], frames=36, gait="run"),
+            "adult1": {"at": [3.0, 0.0, 2.2], "facing": f.face_to([3.0, 0, 2.2], [10.4, 0, 3.2]), "look": "cat"},
+            "adult2": {"at": [11.6, 0.0, 2.0], "facing": f.face_to([11.6, 0, 2.0], [10.4, 0, 3.2]), "look": "cat"},
+            "adult3": {"at": [7.0, 0.0, 1.4], "facing": f.face_to([7.0, 0, 1.4], [10.4, 0, 3.2]), "look": "cat"},
+        },
+        acts={"adult1": [{"kind": "doubleTake", "f": 6, "len": 20}],
+              "adult2": [{"kind": "expr", "f": 10, "expr": "shock"}],
+              "adult3": [{"kind": "armsUp", "f": 4, "len": 18}]},
+        cam=dict(fov=56, fov_to=50, elevation=16, elevation_to=11, azimuth=-26, azimuth_to=-6),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.05}], "open": False})
+
+    # 47 "One creeper spotted her." One face, one moment of noticing: the reaction is the beat, and
+    #    the cat is in the corner of the frame so we know what he is looking at.
+    f.shot("47", set_name=C, subject="adult1", shot="reaction_closeup", scene=True,
+        card="The first one to see her: close on adult1's face, cat blurred past in the frame edge",
+        figs={"adult1": {"at": [3.0, 0.0, 2.2], "facing": -64, "look": "cam"},
+              "cat": {"at": [6.6, 0.0, 2.8], "facing": -80, "look": "cam"}},
+        acts={"adult1": [{"kind": "doubleTake", "f": 2, "len": 22},
+                         {"kind": "expr", "f": 8, "expr": "shock"},
+                         {"kind": "backWalk", "f": 18, "len": 18}],
+              "cat": [{"kind": "nod", "f": 0, "len": 10}]},
+        raw={"tags": ["montage"]},
+        cam=dict(fov=42, fov_to=38, elevation=4, elevation_to=1, azimuth=-30, azimuth_to=-14),
+        compose={"see": [{"id": "adult1", "f": [4, "end"]}], "open": False})
+
+    # 48 "Then another." The same beat, one person further away. A repeat is only funny if the picture
+    #    repeats with it — different person, same reaction, a little bigger.
+    f.shot("48", set_name=C, subject="adult2", shot="reaction_closeup", scene=True,
+        card="And another: adult2 at the square edge, same double take, the cat closer this time",
+        figs={"adult2": {"at": [11.6, 0.0, 2.0], "facing": 96, "look": "cam"},
+              "cat": {"at": [9.4, 0.0, 3.0], "facing": -70, "look": "cam"}},
+        acts={"adult2": [{"kind": "doubleTake", "f": 0, "len": 18},
+                         {"kind": "expr", "f": 6, "expr": "shock"},
+                         {"kind": "panicJump", "f": 14}],
+              "cat": [{"kind": "nod", "f": 0, "len": 10}]},
+        raw={"tags": ["montage"]},
+        cam=dict(fov=40, fov_to=36, elevation=6, elevation_to=2, azimuth=-40, azimuth_to=-24),
+        compose={"see": [{"id": "adult2", "f": [4, "end"]}], "open": False})
+
+    # 49 "Suddenly, the whole village went into panic!" Panic is not one face, it is the whole square:
+    #    a high wide with everyone running, doors slamming, dust. This is the biggest frame so far.
+    f.shot("49", set_name=C, subject=f.point([7.0, 1.4, 3.0], h=3.0), shot="high_angle", scene=True,
+        card="Total panic in one frame: high wide over the square, everyone scattering, cat cutting through",
+        figs={
+            "cat": f.walk("cat", [12.6, 0.0, 3.6], frames=40, gait="run"),
+            "kid": f.walk("kid", [4.0, 0.0, 4.2], frames=40, gait="run"),
+            "adult1": f.walk("adult1", [1.4, 0.0, 1.0], frames=40, gait="run"),
+            "adult2": f.walk("adult2", [13.4, 0.0, 1.2], frames=40, gait="run"),
+            "adult3": f.walk("adult3", [5.0, 0.0, 0.6], frames=40, gait="run"),
+            "mum": f.walk("mum", [9.0, 0.0, 1.4], frames=40, gait="run"),
+        },
+        acts={"adult1": [{"kind": "scream", "f": 4}],
+              "adult2": [{"kind": "armsUp", "f": 2, "len": 9999}],
+              "adult3": [{"kind": "panicJump", "f": 8}]},
+        raw={"shake": [[0, 0.04, 20]], "tags": ["montage"]},
+        cam=dict(fov=58, fov_to=52, elevation=34, elevation_to=27, azimuth=-18, azimuth_to=4),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.05}], "open": False})
+
+    # 50 "Doors slammed. Windows closed. Every house went into lockdown!" A montage in one shot: three
+    #    doors shut in sequence, each one a beat. The camera pans along the house row and the last door
+    #    is the kid's, so the lockdown lands on him.
+    f.shot("50", set_name=C, subject=f.point([-2.0, 1.2, 1.4], h=2.4), shot="medium", scene=True,
+        card="Three doors slam in a row: pan along the house fronts from the far door to the kid's",
+        figs={
+            "adult1": {"at": [-6.0, 0.0, 0.8], "facing": 0, "look": "cam",
+                       "keys": [{"f": 0, "at": [-6.0, 0.0, 0.8]}, {"f": 14, "at": [-6.0, 0.0, -2.2], "hidden": True}]},
+            "adult2": {"at": [2.4, 0.0, 0.8], "facing": 0, "look": "cam",
+                       "keys": [{"f": 0, "at": [2.4, 0.0, 0.8]}, {"f": 16, "at": [2.4, 0.0, 0.8]},
+                                {"f": 30, "at": [2.4, 0.0, -2.2], "hidden": True}]},
+            "kid": {"at": [-11.6, 0.0, 0.9], "facing": 0, "look": "cam",
+                    "keys": [{"f": 0, "at": [-11.6, 0.0, 0.9]}, {"f": 40, "at": [-11.6, 0.0, 0.9]},
+                             {"f": 54, "at": [-11.6, 0.0, -2.2], "hidden": True}]},
+        },
+        acts={"adult1": [{"kind": "backWalk", "f": 0, "len": 14, "amt": 0}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "shock"}]},
+        raw={"tags": ["montage"]},
+        cam=dict(fov=50, fov_to=45, elevation=10, elevation_to=7, azimuth=-24, azimuth_to=-2),
+        compose={"see": [{"id": "kid", "f": [30, "end"]}], "open": False})
+
 
     f.write(proj_dir)
 

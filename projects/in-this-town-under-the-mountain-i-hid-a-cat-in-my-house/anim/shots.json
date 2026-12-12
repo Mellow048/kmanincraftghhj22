@@ -304,6 +304,102 @@
       "trans": "cut",
       "cam": "wide",
       "cues": []
+    },
+    {
+      "id": "39",
+      "a": 3420,
+      "b": 3509,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "40",
+      "a": 3510,
+      "b": 3599,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "41",
+      "a": 3600,
+      "b": 3689,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "42",
+      "a": 3690,
+      "b": 3779,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "43",
+      "a": 3780,
+      "b": 3869,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "44",
+      "a": 3870,
+      "b": 3959,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "45",
+      "a": 3960,
+      "b": 4049,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "46",
+      "a": 4050,
+      "b": 4139,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "47",
+      "a": 4140,
+      "b": 4229,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "48",
+      "a": 4230,
+      "b": 4319,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "49",
+      "a": 4320,
+      "b": 4409,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "50",
+      "a": 4410,
+      "b": 4499,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
     }
   ]
 }

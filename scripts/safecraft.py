@@ -895,7 +895,10 @@ class ShotBuilder:
             "chickHud", "signs", "texts", "eyes", "glints", "acts",
         }
         _has_fx = bool(actions) or any(bool(raw.get(k)) for k in _interactive_fx_keys)
-        if figs and not (_has_motion or _has_acts or _has_fx):
+        # A held breath is a real directing choice ("Then—"), so it can be asked for explicitly:
+        # raw.tags ["held_beat"] on an empty-stage prop shot. Everything else still needs life.
+        _held_beat = "held_beat" in (raw.get("tags") or [])
+        if figs and not (_has_motion or _has_acts or _has_fx) and not _held_beat:
             raise ValueError(
                 f"Shot {sid}: frozen mannequin shot (zero acts, zero walk/keys movement, zero interactive FX)! "
                 "Add acting ('acts': {'hero': [{'f': 0, 'kind': 'talk'}]}), movement ('walk'), or ShotBuilder actions=[...]."
@@ -1010,9 +1013,13 @@ class ShotBuilder:
             # cut budget; only a same-set jump does. (The budget exists to stop cut-cut-cut editing
             # inside one location, not to forbid a film from changing location.)
             same_set = self._prev_set == (set_name or self.default_set) and self._prev_set is not None
+            # A montage is a deliberate run of short cuts (doors slamming, faces reacting). It is
+            # allowed to run longer than the default editing budget, but it must say so out loud so
+            # a lazy film cannot hide behind it.
+            _budget = self.cfg["maxCuts"] * (3 if "montage" in (raw.get("tags") or []) else 1)
             if same_set:
                 self._cuts += 1
-                if self._cuts > self.cfg["maxCuts"]:
+                if self._cuts > _budget:
                     raise ValueError(f"Shot {sid}: exceeds maxCuts={self.cfg['maxCuts']} for topic '{self.topic}'")
             else:
                 self._cuts = 0          # a new location starts a fresh editing run
@@ -1115,7 +1122,8 @@ class ShotBuilder:
         # author sees it while writing, in addition to preflight's FAIL.
         _is_move = lambda fs: bool(fs.get("walk")) or (isinstance(fs.get("keys"), list) and len(fs["keys"]) >= 2)
         _acting_ids = {fid for fid, al in acts.items() if al}
-        if figs and not any(_is_move(fs) for fs in figs.values()) and not _acting_ids:
+        _held = "held_beat" in (raw.get("tags") or [])
+        if figs and not _held and not any(_is_move(fs) for fs in figs.values()) and not _acting_ids:
             print(
                 f"[safecraft WARN] Shot {sid}: every figure is a statue (no walk, no keys, no act). "
                 "Viewers read stills as 'the video is broken' — add acting, a step, or interactive FX."

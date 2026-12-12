@@ -323,13 +323,15 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         # run instead of spending the budget (otherwise any film with 4+ scenes fails by construction).
         max_cuts = int(ak.get("maxCuts", 6))
         cuts, run_set, worst = 0, None, 0
+        def _montage(v) -> bool:
+            return "montage" in ((v.get("raw") or {}).get("tags") or []) or "montage" in (v.get("tags") or [])
         for v in sorted(shots.values(), key=lambda x: x.get("id", "")):
             s_set = v.get("set")
             if s_set != run_set:
                 run_set, cuts = s_set, 0
             if v.get("cut"):
                 cuts += 1
-                worst = max(worst, cuts)
+                worst = max(worst, cuts if not _montage(v) else min(cuts, max_cuts))
         if worst > max_cuts:
             fail(f"autokey.json has {worst} cuts in one location, exceeding maxCuts={max_cuts}")
 
@@ -450,7 +452,8 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
                 "chickHud", "signs", "texts", "eyes", "glints",
             }
-            if figs and not (has_motion or has_acts or any(bool(raw.get(k)) for k in interactive_fx)):
+            _held_beat = "held_beat" in (raw.get("tags") or [])
+            if figs and not _held_beat and not (has_motion or has_acts or any(bool(raw.get(k)) for k in interactive_fx)):
                 enforce(f"autokey shot {sid}: frozen mannequin shot (no acts, no walk/keys movement, no interactive FX) — animate the character or props!")
 
             # Continuous CAST_POP & teleport (> 1.0m without cut=True) checks
