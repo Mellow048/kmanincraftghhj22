@@ -38,6 +38,7 @@ class Film:
         self.sets = sets
         self.sb = ShotBuilder(topic, cast=cast, default_set=default_set, slug=slug)
         self.cast = cast
+        self.default_set = default_set
         # last legal position per (set, actor), so walks start where the actor really is
         self.pos: dict[tuple[str, str], list[float]] = {}
         self.face: dict[tuple[str, str], float] = {}
@@ -137,7 +138,9 @@ class Film:
         and the film's cast is NOT dragged in from the previous shot. It is not a `cut` transition
         (that budget is for in-scene jumps); the renderer already cuts between sets."""
         """One cue = one shot. `speak` names the actor(s) whose mouths must move (contract law 5)."""
-        sn = set_name or self.last_set
+        # A shot with no explicit set returns to the film's default set. Without this, one cue that
+        # dips into a second set (dusk/night/flashback) silently relocates EVERY later shot into it.
+        sn = set_name or (self.default_set if scene else self.last_set)
         figs = dict(figs or {})
         acts = {k: list(v) for k, v in (acts or {}).items()}
         if speak:

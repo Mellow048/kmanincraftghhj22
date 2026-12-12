@@ -86,7 +86,13 @@ jobs:
       - name: Setup assets and stage composition
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
+        run: |
+          set -o pipefail
+          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" 2>&1 | tee setup.log; then
+            MSG=$(grep -v "Downloading\|Downloaded\|%" setup.log | tail -c 2000 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Setup assets failed::$MSG"
+            exit 1
+          fi
 
       - name: Verify contract (DIRECTOR-CONTRACT laws cannot regress)
         run: python3 scripts/test_direction.py
@@ -141,7 +147,13 @@ jobs:
       - name: Setup assets and stage composition
         env:
           COMPOSITION: ${{ inputs.composition }}
-        run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
+        run: |
+          set -o pipefail
+          if ! python3 scripts/setup_assets.py --stage "$COMPOSITION" 2>&1 | tee setup.log; then
+            MSG=$(grep -v "Downloading\|Downloaded\|%" setup.log | tail -c 2000 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+            echo "::error title=Setup assets failed::$MSG"
+            exit 1
+          fi
 
       - name: Render frames ${{ matrix.from }}-${{ matrix.to }}
         env:

@@ -296,7 +296,9 @@ def build() -> dict:
                     {"kind": "fallBack", "f": 29, "facing": 20},
                     {"kind": "expr", "f": "@closed", "expr": "shock"},
                 ],
-                "mod": [{"kind": "laugh", "f": "@holding", "len": 28}, {"kind": "expr", "f": "@closed", "expr": "happy"}],
+                "mod": [{"kind": "bounce", "f": "@holding", "n": 3, "every": 8, "hop": 0.09},
+                            {"kind": "expr", "f": "@holding", "expr": "excited"},
+                            {"kind": "expr", "f": "@closed", "expr": "happy"}],
             },
             "raw": {
                 "doors": doors_inner_open_outer_shut,

@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import director_contract as dc  # noqa: E402  (the DIRECTOR-CONTRACT tunables + shared helpers)
+from safecraft import CANONICAL_ACTS  # noqa: E402  (the act vocabulary's single source of truth)
 
 VALID_ACTS = {
     "tap", "wave", "talk", "point", "headDrop", "nod", "doubleTake", "shrug", "lift", "reach", "pose",
@@ -32,8 +33,13 @@ VALID_ACTS = {
     "footTest", "shuffle", "twitch", "pump", "palms", "bounce", "sitTap", "lookUp", "fist", "attack",
     "fpDown", "drag", "climb", "scramble", "hang", "balance", "crouchRun", "backWalk", "kneel", "sniff",
     "brushSand", "ride", "charged", "swordUp", "potion", "potionThrow", "present", "headShake",
-    "handsBehindBack", "expr", "crouch", "badge", "shove", "laugh",
+    "handsBehindBack", "expr", "crouch", "badge",
 }
+# The act vocabulary has exactly ONE home: safecraft.CANONICAL_ACTS (the builder is what actually
+# refuses to build). Keeping a second hand-maintained copy here let a builder pass preflight and then
+# die inside ShotBuilder — e.g. 'laugh' and 'shove' were accepted here for months but are not acts.
+# So: extend above ONLY after adding the kind to safecraft.CANONICAL_ACTS.
+VALID_ACTS |= CANONICAL_ACTS
 
 BANNED_SET_BLOCKS = {"iron_bars", "oak_fence", "spruce_fence", "birch_fence", "bell"}
 VALID_SHADERS = {"default", "explainer-clean", "server-shaders", "server-shaders-night"}
@@ -71,6 +77,9 @@ ACTION_CHEST_VERBS_RE = re.compile(
 )
 # DIRECTOR-CONTRACT law 1: the frame shows the words. Anything the voice says was, was taken, or
 # was put somewhere must be animated — not asserted. These extend the older pickup/grab list.
+# A "step" is a measuring beat, not a theft: "I took one step into the sun" is locomotion, and the
+# locomotion guards (walk/keys) already prove it. See STEP_PHRASE_RE below.
+STEP_PHRASE_RE = re.compile(r"\b(?:one|a|two|three|another|first|last|small|single|half)\s+steps?\b")
 ACTION_TAKE_VERBS_RE = re.compile(
     r"\b(?:stole|steals|stealing|took|takes|taking|swiped|snatched|nabbed|pinched|borrowed|"
     r"stashed|hid|hides|hiding|wrapped|tied|carried|fetched|collected|counted|filled|poured|"
@@ -192,7 +201,10 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
     promise_cues: list[str] = []
     for cid, txt in cues.items():
         low = txt.lower()
-        if re.search(r"\b(?:stole|steals|stolen|missing|gone|vanished|disappeared|hid|hides|took|takes)\b", low) and not re.search(r"\b(?:no|never|nobody|nothing|wasn't)\b", low):
+        _take = re.search(r"\b(?:stole|steals|stolen|missing|gone|vanished|disappeared|hid|hides|took|takes)\b", low)
+        # "took one step" / "take a step" is locomotion (the walk guards prove it), not a theft.
+        _step = _take and STEP_PHRASE_RE.search(low[_take.start():_take.start() + 24])
+        if _take and not _step and not re.search(r"\b(?:no|never|nobody|nothing|wasn't)\b", low):
             promise_cues.append(f"[{cid}]")
     if promise_cues:
         warn(
@@ -528,6 +540,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 # be performed on screen. Generic take/steal/hide verbs had no guard before this.
                 for m_tk in ACTION_TAKE_VERBS_RE.finditer(clow):
                     if NEGATION_LOOKBACK_RE.search(clow[:m_tk.start()]):
+                        continue
+                    # "took one step" / "take a step" is walking, not taking an object.
+                    if STEP_PHRASE_RE.search(clow[m_tk.start():m_tk.start() + 24]):
                         continue
                     has_take_vis = bool(
                         sspec.get("props")

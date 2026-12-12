@@ -64,10 +64,8 @@ def main() -> None:
     sets_dir.mkdir(parents=True, exist_ok=True)
     meta_d = _build_town(sets_dir, "town-sun", sky="day", seed=71)
     _build_town(sets_dir, "town-dusk", sky="night", seed=72)
-    shot_sets = {
-        **{f"{i:02d}": "town-sun" for i in range(1, 55)},
-        **{f"{i:02d}": "town-dusk" for i in range(55, 56)},
-    }
+    # 11 is the dusk crossing (the whole point of the line), 54-55 hang the bucket at night.
+    shot_sets = {f"{i:02d}": "town-dusk" if i in (11, 54, 55) else "town-sun" for i in range(1, 56)}
     Stage.write_anchors(
         sets_dir, "town-sun", [f"{i:02d}" for i in range(1, 56)],
         {"kid": [-4.0, 0.0, 4.5], "mum": [-12.0, 0.0, 3.4], "pip": [-8.0, 0.0, 4.3],

@@ -2273,9 +2273,16 @@
     ],
     "mod": [
      {
-      "kind": "laugh",
+      "kind": "bounce",
       "f": "@holding",
-      "len": 28
+      "n": 3,
+      "every": 8,
+      "hop": 0.09
+     },
+     {
+      "kind": "expr",
+      "f": "@holding",
+      "expr": "excited"
      },
      {
       "kind": "expr",

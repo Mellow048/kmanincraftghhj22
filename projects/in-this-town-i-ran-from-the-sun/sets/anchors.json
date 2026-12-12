@@ -1,0 +1,108 @@
+{
+  "defaultSet": "town-sun",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "town-sun",
+    "02": "town-sun",
+    "03": "town-sun",
+    "04": "town-sun",
+    "05": "town-sun",
+    "06": "town-sun",
+    "07": "town-sun",
+    "08": "town-sun",
+    "09": "town-sun",
+    "10": "town-sun",
+    "11": "town-dusk",
+    "12": "town-sun",
+    "13": "town-sun",
+    "14": "town-sun",
+    "15": "town-sun",
+    "16": "town-sun",
+    "17": "town-sun",
+    "18": "town-sun",
+    "19": "town-sun",
+    "20": "town-sun",
+    "21": "town-sun",
+    "22": "town-sun",
+    "23": "town-sun",
+    "24": "town-sun",
+    "25": "town-sun",
+    "26": "town-sun",
+    "27": "town-sun",
+    "28": "town-sun",
+    "29": "town-sun",
+    "30": "town-sun",
+    "31": "town-sun",
+    "32": "town-sun",
+    "33": "town-sun",
+    "34": "town-sun",
+    "35": "town-sun",
+    "36": "town-sun",
+    "37": "town-sun",
+    "38": "town-sun",
+    "39": "town-sun",
+    "40": "town-sun",
+    "41": "town-sun",
+    "42": "town-sun",
+    "43": "town-sun",
+    "44": "town-sun",
+    "45": "town-sun",
+    "46": "town-sun",
+    "47": "town-sun",
+    "48": "town-sun",
+    "49": "town-sun",
+    "50": "town-sun",
+    "51": "town-sun",
+    "52": "town-sun",
+    "53": "town-sun",
+    "54": "town-dusk",
+    "55": "town-dusk"
+  },
+  "spots": {
+    "kid": [
+      -4.0,
+      0.0,
+      4.5
+    ],
+    "mum": [
+      -12.0,
+      0.0,
+      3.4
+    ],
+    "pip": [
+      -8.0,
+      0.0,
+      4.3
+    ],
+    "baker": [
+      -11.5,
+      0.0,
+      2.4
+    ],
+    "vkid1": [
+      -2.0,
+      0.0,
+      4.3
+    ],
+    "vkid2": [
+      0.5,
+      0.0,
+      4.4
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
