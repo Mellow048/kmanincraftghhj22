@@ -1,0 +1,21 @@
+commit 402595025cfd1e57e96c3b33e03e8cea57370703
+Author: Mellow048 <142158435+Mellow048@users.noreply.github.com>
+Date:   Sat Dec 12 07:15:11 2026 +0800
+
+    Add InThisTownTheMineTakesPeople scaffold and narration script
+    
+    New in-this-town short: the mine takes people and the sun makes the town forget them; the teller is the only one who remembers his brother and digs him out. 57 lines, 447 words, 14 clips with a 2.0s held silence before the answer. Set and shot builders are still the template scaffold.
+    
+    Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
+
+diff --git a/src/Root.tsx b/src/Root.tsx
+index 40d0fb1..17f6e09 100644
+--- a/src/Root.tsx
++++ b/src/Root.tsx
+@@ -21,5 +21,6 @@ export const Root: React.FC = () => (
+     <Composition id="NobodyCanBreakSpawn" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/nobody-can-break-spawn/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+     <Composition id="InThisTownEveryPromiseTurnsYouToGlass" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-every-promise-turns-you-to-glass/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+     <Composition id="InThisTownOurOwnGolemStealsEveryNight" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-our-own-golem-steals-every-night/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
++    <Composition id="InThisTownTheMineTakesPeople" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-the-mine-takes-people/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+   </>
+ );

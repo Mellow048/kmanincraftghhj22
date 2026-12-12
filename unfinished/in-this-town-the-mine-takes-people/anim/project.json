@@ -1,0 +1,35 @@
+{
+  "slug": "in-this-town-the-mine-takes-people",
+  "topic": "in-this-town",
+  "frameworkVersion": 2,
+  "stage": "public/mc-preview/in-this-town-the-mine-takes-people",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownTheMineTakesPeople",
+  "comp60": "InThisTownTheMineTakesPeople-60",
+  "sections": {
+    "1": [
+      "01",
+      "57"
+    ]
+  },
+  "skins": {
+    "lead": "wide/itt_kid",
+    "colead": "wide/itt_red",
+    "mom": "wide/server_mom"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}
