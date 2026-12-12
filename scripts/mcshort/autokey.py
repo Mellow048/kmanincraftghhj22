@@ -650,6 +650,17 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             # shots that had no dolly room left (the lens was already at the set edge).
             k["fov"] = min(78, k["fov"] + 3)
         notes.append("fov+") if "fov+" not in notes else None
+    # FINAL CLEARANCE: the lens must not sit in, or within a hair of, set geometry. cam_director
+    # clears each key when it builds it, but every pass above moves the lens, and a camera inside a
+    # wall is a black frame (mcq CAM_SOLID / WALL). Lift it out, keeping the aim.
+    for _ in range(8):
+        dirty = [k for k in ck if _near_solid(cells, k["pos"], r=0.30)]
+        if not dirty:
+            break
+        for k in dirty:
+            k["pos"] = [k["pos"][0], round(k["pos"][1] + 0.55, 3), k["pos"][2]]
+        notes.append("lift") if "lift" not in notes else None
+
     ok = _fits(_boxes(ck, keys, heights, who, n, see_pts))
     return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
 
