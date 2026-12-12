@@ -1006,9 +1006,16 @@ class ShotBuilder:
         }
         _ = card  # Shot Card metadata validated during planning; kept readable in build_autokey.py
         if cut:
-            self._cuts += 1
-            if self._cuts > self.cfg["maxCuts"]:
-                raise ValueError(f"Shot {sid}: exceeds maxCuts={self.cfg['maxCuts']} for topic '{self.topic}'")
+            # A set change is already a hard cut in the renderer, so it does not spend the in-scene
+            # cut budget; only a same-set jump does. (The budget exists to stop cut-cut-cut editing
+            # inside one location, not to forbid a film from changing location.)
+            same_set = self._prev_set == (set_name or self.default_set) and self._prev_set is not None
+            if same_set:
+                self._cuts += 1
+                if self._cuts > self.cfg["maxCuts"]:
+                    raise ValueError(f"Shot {sid}: exceeds maxCuts={self.cfg['maxCuts']} for topic '{self.topic}'")
+            else:
+                self._cuts = 0          # a new location starts a fresh editing run
             entry["cut"] = True
         if props:
             entry["props"] = props

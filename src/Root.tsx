@@ -20,6 +20,8 @@ export const Root: React.FC = () => (
     <Composition id="WhyTheRarestOreIsWorthless" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/why-the-rarest-ore-is-worthless/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="NobodyCanBreakSpawn" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/nobody-can-break-spawn/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownEveryPromiseTurnsYouToGlass" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-every-promise-turns-you-to-glass/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="InThisTownUnderTheMountainIHidACatInMyHouse" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="InThisTownIRanFromTheSun" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-i-ran-from-the-sun/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownOurOwnGolemStealsEveryNight" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-our-own-golem-steals-every-night/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
   </>
 );

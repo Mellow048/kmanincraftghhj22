@@ -318,10 +318,20 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 if sec1[0] != sids[0] or sec1[1] != sids[-1]:
                     fail(f"anim/project.json sections['1']={sec1} does not match autokey shots {sids[0]}..{sids[-1]} (rebuild with ShotBuilder or update project.json!)")
 
+        # maxCuts is an *editing-run* budget: how many hard jumps you may make while staying in the
+        # same location. A change of location is already a cut in the renderer, so it starts a new
+        # run instead of spending the budget (otherwise any film with 4+ scenes fails by construction).
         max_cuts = int(ak.get("maxCuts", 6))
-        cuts = sum(1 for v in shots.values() if v.get("cut"))
-        if cuts > max_cuts:
-            fail(f"autokey.json has {cuts} cuts exceeding maxCuts={max_cuts}")
+        cuts, run_set, worst = 0, None, 0
+        for v in sorted(shots.values(), key=lambda x: x.get("id", "")):
+            s_set = v.get("set")
+            if s_set != run_set:
+                run_set, cuts = s_set, 0
+            if v.get("cut"):
+                cuts += 1
+                worst = max(worst, cuts)
+        if worst > max_cuts:
+            fail(f"autokey.json has {worst} cuts in one location, exceeding maxCuts={max_cuts}")
 
         seen_zones: set[tuple[str, int, int]] = set()
         prev_zone: tuple[str, int, int] | None = None

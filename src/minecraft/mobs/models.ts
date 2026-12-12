@@ -8,7 +8,7 @@ export type Cube = { uv: [number, number]; o: V3; s: V3; g?: number; mirror?: bo
 export type Part = { name: string; at?: V3; rot?: V3; cubes: Cube[]; kids?: Part[];
   /** a joint across the part at this pixel y (part space): the mesh bends there (elbow / knee), see Mob.tsx */
   bend?: number };
-export type Rig = "quadruped" | "humanoid" | "villager" | "horse" | "creeper" | "illager" | "ravager" | "vex";
+export type Rig = "quadruped" | "humanoid" | "villager" | "horse" | "creeper" | "illager" | "ravager" | "vex" | "cat";
 export type MobModel = {
   /** texture size in pixels (UVs are divided by it) */
   tex: [number, number];
@@ -26,7 +26,7 @@ export type MobModel = {
   scale?: number;
   /** an extra idle on top of the rig's (Mob.tsx poseMob): "witch" = nose wiggle, head bob, robe sway, hat drag;
    *  "chicken" = head bob + pecks, wing ruffles, flapping on a run */
-  idle?: "witch" | "chicken" | "piglin";
+  idle?: "witch" | "chicken" | "piglin" | "cat";
   /** recolour the skin's red pixels to this colour (keeps their shading): red belongs to one character in a short */
   noRed?: string;
   /** legs' walk swing factor for a villager rig (default 0.5; the witch 0.28 so the legs stay inside the robe) */
@@ -216,6 +216,37 @@ const WITCH: MobModel = {
 /** ChickenModel (1.21.5+ temperate / warm; the cold chicken has another model): the wattle ("red_thing") is left out
  *  and the comb / face reds are recoloured to the beak ochre (Ruby is the only red). Two legs on the quadruped rig's
  *  hind-leg names, so they swing on a walk; wings and pecks come from the "chicken" idle (Mob.tsx). */
+/** CatModel (1.21, 64x32) — the vanilla lying cat, rebuilt from its Java model so the film can use a
+ *  real mob instead of a sprite:
+ *    head   (0,0)  [-2.5,-2,-3]  [5,4,5]                  at (0, 24, -8)  + cheek / ear kids
+ *    body   (20,0) [-2,-3,-8]    [4,6,16]  rot [-PI/2,0,0] at (0, 24, 5)
+ *    tail1  (0,15) [-0.5,0,-1]   [1,8,1]   rot [PI/6,0,0]   at (0, 22, 10)  (rotated by the idle, not the walk)
+ *    tail2  (4,15) [-0.5,0,-1]   [1,8,1]   rot [PI/6,0,0]   kid of tail1 at (0, 8, 0)
+ *    legs   (8,13) [-1,0,-1]x2 per side [2,6,2]            hind (0,26,5) front (0,26,-6)
+ *  Texture slots follow the cat skin: `entity/cat/<variant>` (tabby, black, red, siamese, british_shorthorn,
+ *  calico, persian, ragdoll, white, jellie, all_black). Cats are 0.7 blocks tall and 0.6 wide, one block long.
+ *  The rig is "cat": the quadruped walk swings the four legs, idle "cat" adds the slow tail sway, the ear
+ *  flicks, a head tilt and the blink, and `sneeze` / `sit` / `scratch` read on it without touching the arms. */
+const CAT: MobModel = {
+  tex: [64, 32], rig: "cat", head: "head", defaultTexture: "entity/cat/red",
+  textures: (t) => /^entity\/cat\/(tabby|black|red|siamese|british_shorthair|calico|persian|ragdoll|white|jellie|all_black)$/.test(t) || t === "entity/cat/all_black",
+  idle: "cat",
+  parts: [
+    { name: "head", at: [0, 24, -8], cubes: [
+        c(0, 0, [-2.5, -2, -3], [5, 4, 5]),
+        c(0, 24, [-2, -3, -2], [1, 2, 1]), c(0, 24, [1, -3, -2], [1, 2, 1]),   // ears
+        c(0, 10, [-2, -1, -4], [4, 1, 1]),                                    // nose / muzzle
+      ] },
+    { name: "body", at: [0, 24, 5], rot: [PI / 2, 0, 0], cubes: [c(20, 0, [-2, -3, -8], [4, 6, 16])] },
+    { name: "tail1", at: [0, 22, 10], rot: [PI / 6, 0, 0], cubes: [c(0, 15, [-0.5, 0, -1], [1, 8, 1])],
+      kids: [{ name: "tail2", at: [0, 8, 0], rot: [PI / 6, 0, 0], cubes: [c(4, 15, [-0.5, 0, -1], [1, 8, 1])] }] },
+    { name: "right_hind_leg", at: [-2, 26, 5], cubes: [c(8, 13, [-1, 0, -1], [2, 6, 2])] },
+    { name: "left_hind_leg", at: [2, 26, 5], cubes: [c(8, 13, [-1, 0, -1], [2, 6, 2], { mirror: true })] },
+    { name: "right_front_leg", at: [-2, 26, -6], cubes: [c(8, 13, [-1, 0, -1], [2, 6, 2])] },
+    { name: "left_front_leg", at: [2, 26, -6], cubes: [c(8, 13, [-1, 0, -1], [2, 6, 2], { mirror: true })] },
+  ],
+};
+
 const CHICKEN: MobModel = {
   tex: [64, 32], rig: "quadruped", head: "head", defaultTexture: "entity/chicken/chicken_temperate",
   textures: (t) => /^entity\/chicken\/chicken_(temperate|warm)$/.test(t), idle: "chicken", noRed: "#b98a3e",
@@ -367,6 +398,7 @@ export const MOB_MODELS: Record<string, MobModel> = {
   cow: COW, pig: PIG, sheep: SHEEP, horse: HORSE, creeper: CREEPER, zombie: ZOMBIE, skeleton: SKELETON, villager: VILLAGER, player: PLAYER_WIDE,
   witch: WITCH, chicken: CHICKEN, pillager: PILLAGER, vindicator: VINDICATOR, evoker: EVOKER, ravager: RAVAGER, vex: VEX,
   zombified_piglin: ZOMBIFIED_PIGLIN, piglin: PIGLIN, piglin_brute: PIGLIN_BRUTE, zombie_villager: ZOMBIE_VILLAGER, iron_golem: IRON_GOLEM,
+  cat: CAT,
 };
 /** the texture of a model slot by its key (undefined when the set was staged without it) */
 export const slotIndex = (model: MobModel, key: string) => (model.slots ?? []).findIndex((s) => s.tex === key);

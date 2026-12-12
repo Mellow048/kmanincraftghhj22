@@ -148,7 +148,7 @@ const mudVariant = (src: THREE.Texture, tier: 1 | 2): { tex: THREE.Texture; skin
 };
 
 export type MobAction = "idle" | "walk" | "run";
-export type MobPose = { age: number; action: MobAction; seed: number; look: THREE.Vector3 | null; /** bow draw 0..1 */ aim?: number;
+export type MobPose = { age: number; action: MobAction; /** the cat sits (the `sit` act): tail curls, head settles */ sitting?: boolean; seed: number; look: THREE.Vector3 | null; /** bow draw 0..1 */ aim?: number;
   /** acting beats (tap, wave, talk ...) and the video frame they are keyed on */ acts?: Act[]; frame?: number;
   /** how much of the chicken's own idle peck / ruffle to keep (mc-chickenfall acts quiet it, default 1) */ idleK?: number;
   /** gaitSync: leg phase from the distance walked (replaces the time-based cycle) and the ground speed */ stride?: number; speed?: number;
@@ -162,9 +162,31 @@ export type MobPose = { age: number; action: MobAction; seed: number; look: THRE
 const clamp = (v: number, a: number) => Math.max(-a, Math.min(a, v));
 const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultTexture.startsWith("entity/zombie");
 
-/** the acting offsets for this moment (humanoids only) */
-export const mobActs = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, acts: Act[] | undefined, frame: number) =>
-  model.rig === "humanoid" ? actOffsets(acts, frame, at, yawRad, parts.get("right_arm")?.position.y ?? 2, isZombie(model)) : null;
+/** the acting offsets for this moment. Humanoids get the full act set; the quadruped rigs (cat, cow, pig, sheep,
+ *  chicken, horse) get the body / head channel of the same set — a crouch, a leap, a tremble, a head toss — so an
+ *  animal can be directed instead of standing frozen while the narration talks about it. */
+export const mobActs = (model: MobModel, parts: Map<string, THREE.Group>, at: THREE.Vector3, yawRad: number, acts: Act[] | undefined, frame: number) => {
+  if (!acts?.length) return null;
+  if (model.rig === "humanoid") return actOffsets(acts, frame, at, yawRad, parts.get("right_arm")?.position.y ?? 2, isZombie(model));
+  if (model.rig === "quadruped" || model.rig === "cat" || model.rig === "horse" || model.rig === "creeper") {
+    const o = actOffsets(QUAD_ACTS(acts), frame, at, yawRad, 2, false);
+    if (!o) return null;
+    // limbs are the rig's own walk cycle: drop whatever the humanoid channels put there
+    o.r = [0, 0, 0]; o.l = [0, 0, 0]; o.rW = 0; o.lW = 0; o.rE = 0; o.lE = 0;
+    o.rLeg = [0, 0, 0]; o.lLeg = [0, 0, 0]; o.rKn = 0; o.lKn = 0; o.legW = 0; o.digits = { rThumb: 0, lThumb: 0, rFinger: 0, lFinger: 0 };
+    o.sneak = 0;
+    return o;
+  }
+  return null;
+};
+
+/** the acts an animal can honestly perform with the body it has: everything that moves the head or the whole body,
+ *  and the "life" beats. Arm gestures (wave, point, reach, punch, carry, present) are dropped rather than faked. */
+const QUAD_ACTS = (acts: Act[]): Act[] => acts.filter((a) => !QUAD_NO.includes(a.kind as never));
+const QUAD_NO: readonly string[] = [
+  "wave", "point", "reach", "punch", "place", "knock", "press", "lift", "present", "carry", "careTap",
+  "frame", "hipsHands", "armsCrossed", "headGrab", "throw", "give", "handoff", "pocket", "wipe", "chalk",
+];
 
 /** motion "vanilla" idle head: subtle micro-glances mostly straight ahead (±8 deg max), preventing side-look spam in 9:16 */
 const glance = (age: number, seed: number): [number, number] => {
@@ -272,10 +294,10 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   // head: toward the look target, or a slow look-around (never frozen), acting on top
   const head = parts.get(model.head);
   if (head) {
-    const [yaw, pitch] = headAngles(model, at, yawRad, pose, model.rig === "humanoid" ? ac : null);
+    const [yaw, pitch] = headAngles(model, at, yawRad, pose, ac);
     head.rotation.y += -yaw;
     head.rotation.x += pitch;
-    if (model.rig === "humanoid" && ac?.headRoll) head.rotation.z += ac.headRoll;
+    if (ac?.headRoll) head.rotation.z += ac.headRoll;
     // mc-villager R5 headShake (any rig) + R1 the zombie villager's lurch
     head.rotation.y += headShakeYaw(pose.acts, pose.frame ?? 0);
     if (model.defaultTexture === "entity/zombie_villager/zombie_villager") {
@@ -300,6 +322,39 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   if (model.idle === "witch") witchIdle(model, parts, at, yawRad, pose);
   if (model.idle === "chicken") chickenIdle(parts, pose);
   if (model.idle === "piglin") piglinIdle(parts, pose);
+  if (model.idle === "cat") catIdle(parts, pose);
+};
+
+/** A cat's idle — the thing that makes her read as alive instead of a prop in the corner:
+ *  a slow two-joint tail sway with an occasional tip flick, an ear twitch every few seconds, a curious
+ *  head tilt when she is looked at, a breathing dip, and a real blink (the eyes close, they do not vanish).
+ *  All rotation-only: poseMob resets rotations every frame, never positions. */
+const catIdle = (parts: Map<string, THREE.Group>, pose: MobPose) => {
+  const { age: a, seed: s } = pose, k = pose.idleK ?? 1;
+  const t1 = parts.get("tail1"), t2 = parts.get("tail2"), head = parts.get("head");
+  const sitting = !!pose.sitting;
+  if (t1) {
+    // the tail comes up and sways; sitting cats curl it around the paws, walking cats hold it level and wag it more
+    const base = sitting ? 1.05 : 0.42;
+    t1.rotation.x += (base + 0.10 * Math.sin(a * 0.06 + s)) * k;
+    t1.rotation.y += (0.30 * Math.sin(a * 0.055 + s * 1.7) + 0.07 * Math.sin(a * 0.21)) * k;
+  }
+  if (t2) {
+    t2.rotation.x += (-0.20 + 0.16 * Math.sin(a * 0.07 + 1.2 + s)) * k;
+    // a fast tip flick every ~6 s, offset per cat
+    const u = (a + Math.abs(s) * 41) % 180;
+    if (u < 9) t2.rotation.y += Math.sin((u / 9) * Math.PI) * 0.5 * k;
+  }
+  if (head) {
+    // ear flicks (small, fast, rare) + a curious tilt held for a beat + a slow breathing nod
+    const e = (a + Math.abs(s) * 67) % 240;
+    const flick = e < 6 ? Math.sin((e / 6) * Math.PI) * 0.16 * k : 0;
+    head.rotation.z += (0.05 * Math.sin(a * 0.018 + s) + flick) * k;
+    head.rotation.x += 0.02 * Math.sin(a * 0.12) * k;
+    // blink: 3 ticks shut every 5 s (the lid is a scale, not a texture swap, so the face keeps its shape)
+    const b = (a + Math.abs(s) * 23) % 150;
+    if (b < 3) head.scale.y = Math.max(0.001, 1 - 0.12 * Math.sin((b / 3) * Math.PI));
+  }
 };
 
 /** a chicken's idle on the quadruped rig: a quick head bob, a peck at the ground now and then (seeded), a wing ruffle,
@@ -569,7 +624,8 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     // look target turned back by its pitch / roll), never from the path keys, and the legs do not walk
     const own = root?.own ? ownFrame(root, bs0 * (life?.scale ?? 1), root.yaw ?? yawRad + body.yaw, body.roll * 0.3, bank) : null;
     const lookPose0: MobPose = own ? { ...pose, action: "idle", look: pose.look ? own.up(pose.look) : null } : pose;
-    const lookPose: MobPose = ck.idleK < 1 ? { ...lookPose0, idleK: ck.idleK } : lookPose0;
+    const sitting = !!pose.acts?.some((a) => a.kind === "sit" && frame >= a.f - 4);
+    const lookPose: MobPose = { ...(ck.idleK < 1 ? { ...lookPose0, idleK: ck.idleK } : lookPose0), sitting };
     poseMob(model, built.parts, own?.feet ?? atV, own?.yaw ?? yawRad, lookPose, ac, root ? -root.legRel : body.pitch);
     const headG = built.parts.get(model.head), hb = headG?.userData.base as THREE.Euler | undefined;
     // a raid look (aim, swing, bite, cast at a target) blended over the head's own look

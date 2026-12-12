@@ -45,7 +45,7 @@ MOB_TEXTURE_ALIASES = {
     "elder_guardian": ["guardian/guardian_elder"], "guardian": ["guardian/guardian"],
     "evoker": ["illager/evoker"], "illusioner": ["illager/illusioner"], "pillager": ["illager/pillager"],
     "vindicator": ["illager/vindicator"], "ravager": ["illager/ravager"], "vex": ["illager/vex"],
-    "polar_bear": ["bear/polarbear"], "ocelot": ["cat/ocelot"], "magma_cube": ["slime/magmacube"],
+    "polar_bear": ["bear/polarbear"], "ocelot": ["cat/ocelot"], "cat": ["cat/"], "magma_cube": ["slime/magmacube"],
     "cod": ["fish/cod"], "salmon": ["fish/salmon"], "pufferfish": ["fish/pufferfish"], "tropical_fish": ["fish/tropical_"],
     "zoglin": ["hoglin/zoglin"], "frostbite": ["zombie/frostbite"], "parched": ["skeleton/parched"],
     "camel": ["camel/camel", "camel/camel_baby"], "camel_husk": ["camel/camel_husk"],

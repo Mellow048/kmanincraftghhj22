@@ -1,0 +1,689 @@
+{
+  "film": "in-this-town-under-the-mountain-i-hid-a-cat-in-my-house",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -12,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 1
+      },
+      {
+        "from": "06",
+        "mood": "curious",
+        "gain": 0
+      },
+      {
+        "from": "35",
+        "mood": "town",
+        "gain": -2
+      },
+      {
+        "from": "44",
+        "mood": "town",
+        "gain": 0
+      },
+      {
+        "from": "69",
+        "mood": "town",
+        "gain": -2
+      },
+      {
+        "from": "83",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": 0
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "05",
+      "bed": "village",
+      "gain": -26
+    },
+    {
+      "from": "06",
+      "to": "19",
+      "bed": "wind",
+      "gain": -24
+    },
+    {
+      "from": "20",
+      "to": "82",
+      "bed": "night",
+      "gain": -24
+    },
+    {
+      "from": "83",
+      "to": "98",
+      "bed": "wind",
+      "gain": -24
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "sting"
+    },
+    {
+      "cue": "01",
+      "word": "town,",
+      "sfx": "pop",
+      "trim": -4
+    },
+    {
+      "cue": "02",
+      "word": "mountain.",
+      "sfx": "sparkle",
+      "trim": -14
+    },
+    {
+      "cue": "03",
+      "word": "deliver",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.28,
+      "trim": -3
+    },
+    {
+      "cue": "04",
+      "word": "meow",
+      "sfx": "plink",
+      "trim": -3
+    },
+    {
+      "cue": "05",
+      "word": "Meow.",
+      "sfx": "pop",
+      "repeat": 3,
+      "every": 0.4,
+      "trim": -3
+    },
+    {
+      "cue": "06",
+      "word": "curious.",
+      "sfx": "whoosh",
+      "trim": -2
+    },
+    {
+      "cue": "07",
+      "word": "rain.",
+      "sfx": "splash",
+      "trim": -3
+    },
+    {
+      "cue": "08",
+      "word": "shivering.",
+      "sfx": "rustle",
+      "trim": -3
+    },
+    {
+      "cue": "09",
+      "word": "scare",
+      "sfx": "sting",
+      "trim": -6
+    },
+    {
+      "cue": "10",
+      "word": "inside.",
+      "sfx": "whoosh",
+      "trim": -2
+    },
+    {
+      "cue": "11",
+      "word": "help.",
+      "sfx": "chime",
+      "trim": -4
+    },
+    {
+      "cue": "12",
+      "word": "close.",
+      "sfx": "heartbeat",
+      "trim": -4
+    },
+    {
+      "cue": "13",
+      "word": "idea.",
+      "sfx": "ding",
+      "trim": -4
+    },
+    {
+      "cue": "14",
+      "word": "ran",
+      "sfx": "step_grass",
+      "repeat": 3,
+      "every": 0.22,
+      "trim": -3
+    },
+    {
+      "cue": "15",
+      "word": "box.",
+      "sfx": "pop",
+      "trim": -3
+    },
+    {
+      "cue": "16",
+      "word": "outside.",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.25,
+      "trim": -3
+    },
+    {
+      "cue": "17",
+      "word": "side.",
+      "sfx": "dig",
+      "trim": -3
+    },
+    {
+      "cue": "18",
+      "word": "walked",
+      "sfx": "pop",
+      "trim": -3
+    },
+    {
+      "cue": "19",
+      "word": "shut",
+      "sfx": "rustle",
+      "trim": -3
+    },
+    {
+      "cue": "20",
+      "word": "home.",
+      "sfx": "step_stone",
+      "repeat": 3,
+      "every": 0.3,
+      "trim": -3
+    },
+    {
+      "cue": "21",
+      "word": "meow.",
+      "sfx": "plink",
+      "trim": -5
+    },
+    {
+      "cue": "22",
+      "word": "saw",
+      "sfx": "sting",
+      "trim": -3
+    },
+    {
+      "cue": "23",
+      "word": "box?\"",
+      "sfx": "blip",
+      "trim": -4
+    },
+    {
+      "cue": "24",
+      "word": "gunpowder!\"",
+      "sfx": "chime",
+      "trim": -3
+    },
+    {
+      "cue": "25",
+      "word": "meow.\"",
+      "sfx": "bonk",
+      "trim": -3
+    },
+    {
+      "cue": "26",
+      "word": "holes.\"",
+      "sfx": "pop",
+      "trim": -4
+    },
+    {
+      "cue": "28",
+      "word": "rushed",
+      "sfx": "step_grass",
+      "repeat": 3,
+      "every": 0.22,
+      "trim": -3
+    },
+    {
+      "cue": "29",
+      "word": "curled",
+      "sfx": "plink",
+      "trim": -4
+    },
+    {
+      "cue": "30",
+      "word": "counting",
+      "sfx": "dig",
+      "trim": -3
+    },
+    {
+      "cue": "31",
+      "word": "missing.",
+      "sfx": "bonk",
+      "trim": -3
+    },
+    {
+      "cue": "32",
+      "word": "gone.",
+      "sfx": "drop",
+      "trim": -3
+    },
+    {
+      "cue": "33",
+      "word": "disappeared.",
+      "sfx": "sting",
+      "trim": -3
+    },
+    {
+      "cue": "34",
+      "word": "suspicious.",
+      "sfx": "blip",
+      "trim": -3
+    },
+    {
+      "cue": "35",
+      "word": "trap",
+      "sfx": "scrape",
+      "trim": -3
+    },
+    {
+      "cue": "36",
+      "word": "waited.",
+      "sfx": "rustle",
+      "trim": -4
+    },
+    {
+      "cue": "37",
+      "word": "CLANG!",
+      "sfx": "boom",
+      "trim": -6
+    },
+    {
+      "cue": "38",
+      "word": "noise",
+      "sfx": "pop",
+      "trim": -2
+    },
+    {
+      "cue": "39",
+      "word": "beside",
+      "sfx": "whoosh",
+      "trim": -2
+    },
+    {
+      "cue": "40",
+      "word": "shaking.",
+      "sfx": "crack",
+      "trim": -6
+    },
+    {
+      "cue": "41",
+      "word": "backed",
+      "sfx": "step_stone",
+      "trim": -3
+    },
+    {
+      "cue": "42",
+      "word": "scratching",
+      "sfx": "rustle",
+      "trim": -2
+    },
+    {
+      "cue": "43",
+      "word": "Then\u2014",
+      "sfx": "riser",
+      "trim": -6
+    },
+    {
+      "cue": "44",
+      "word": "shot",
+      "sfx": "zip",
+      "trim": -2
+    },
+    {
+      "cue": "45",
+      "word": "chased",
+      "sfx": "whoosh",
+      "trim": -2
+    },
+    {
+      "cue": "46",
+      "word": "square.",
+      "sfx": "sparkle",
+      "trim": -4
+    },
+    {
+      "cue": "47",
+      "word": "spotted",
+      "sfx": "pop",
+      "trim": -3
+    },
+    {
+      "cue": "48",
+      "word": "another.",
+      "sfx": "pop",
+      "trim": -3
+    },
+    {
+      "cue": "49",
+      "word": "panic!",
+      "sfx": "bonk",
+      "trim": -2
+    },
+    {
+      "cue": "49",
+      "word": "Suddenly,",
+      "sfx": "sting",
+      "trim": -3
+    },
+    {
+      "cue": "50",
+      "word": "slammed.",
+      "sfx": "creak",
+      "repeat": 3,
+      "every": 0.5,
+      "trim": -2
+    },
+    {
+      "cue": "51",
+      "word": "hiding!",
+      "sfx": "rustle",
+      "trim": -3
+    },
+    {
+      "cue": "52",
+      "word": "slowly",
+      "sfx": "heartbeat",
+      "trim": -4
+    },
+    {
+      "cue": "53",
+      "word": "stick",
+      "sfx": "dig",
+      "trim": -3
+    },
+    {
+      "cue": "54",
+      "word": "distance.",
+      "sfx": "pop",
+      "trim": -4
+    },
+    {
+      "cue": "55",
+      "word": "turned",
+      "sfx": "sting",
+      "trim": -3,
+      "gain": -20
+    },
+    {
+      "cue": "56",
+      "word": "MEOW!",
+      "sfx": "ding",
+      "trim": -6
+    },
+    {
+      "cue": "57",
+      "word": "dropped",
+      "sfx": "whoosh_low",
+      "trim": -2
+    },
+    {
+      "cue": "57",
+      "word": "ran!",
+      "sfx": "zip",
+      "trim": -2
+    },
+    {
+      "cue": "58",
+      "word": "sat",
+      "sfx": "plink",
+      "trim": -4
+    },
+    {
+      "cue": "59",
+      "word": "watching",
+      "sfx": "pop",
+      "trim": -4
+    },
+    {
+      "cue": "60",
+      "word": "scared",
+      "sfx": "heartbeat",
+      "trim": -4
+    },
+    {
+      "cue": "61",
+      "word": "walked",
+      "sfx": "step_stone",
+      "repeat": 2,
+      "every": 0.3,
+      "trim": -3
+    },
+    {
+      "cue": "62",
+      "word": "fish",
+      "sfx": "rustle",
+      "trim": -3
+    },
+    {
+      "cue": "63",
+      "word": "eating.",
+      "sfx": "sparkle",
+      "trim": -4
+    },
+    {
+      "cue": "64",
+      "word": "rubbed",
+      "sfx": "chime",
+      "trim": -4
+    },
+    {
+      "cue": "65",
+      "word": "curled",
+      "sfx": "sparkle",
+      "trim": -4
+    },
+    {
+      "cue": "66",
+      "word": "stood",
+      "sfx": "chime",
+      "trim": -4
+    },
+    {
+      "cue": "67",
+      "word": "outside.",
+      "sfx": "pop",
+      "trim": -4
+    },
+    {
+      "cue": "68",
+      "word": "stepped",
+      "sfx": "cheer",
+      "trim": -5
+    },
+    {
+      "cue": "69",
+      "word": "convinced.",
+      "sfx": "drop",
+      "trim": -3
+    },
+    {
+      "cue": "70",
+      "word": "bell.",
+      "sfx": "bell",
+      "repeat": 2,
+      "every": 0.4,
+      "trim": -6
+    },
+    {
+      "cue": "71",
+      "word": "distance",
+      "sfx": "rustle",
+      "trim": -4
+    },
+    {
+      "cue": "72",
+      "word": "Fall.",
+      "sfx": "sting",
+      "trim": -3
+    },
+    {
+      "cue": "73",
+      "word": "player",
+      "sfx": "whoosh",
+      "trim": -3
+    },
+    {
+      "cue": "74",
+      "word": "ran.",
+      "sfx": "whoosh_low",
+      "repeat": 2,
+      "every": 0.35,
+      "trim": -2
+    },
+    {
+      "cue": "75",
+      "word": "first",
+      "sfx": "drop",
+      "trim": -4
+    },
+    {
+      "cue": "76",
+      "word": "back.",
+      "sfx": "sting",
+      "trim": -4
+    },
+    {
+      "cue": "77",
+      "word": "hide",
+      "sfx": "bonk",
+      "trim": -4
+    },
+    {
+      "cue": "78",
+      "word": "quiet.",
+      "sfx": "plink",
+      "trim": -6
+    },
+    {
+      "cue": "79",
+      "word": "scratching",
+      "sfx": "rustle",
+      "trim": -3
+    },
+    {
+      "cue": "80",
+      "word": "turned",
+      "sfx": "pop",
+      "trim": -4
+    },
+    {
+      "cue": "81",
+      "word": "stop",
+      "sfx": "zip",
+      "trim": -3
+    },
+    {
+      "cue": "82",
+      "word": "chased",
+      "sfx": "whoosh",
+      "trim": -2
+    },
+    {
+      "cue": "83",
+      "word": "HUGE",
+      "sfx": "boom",
+      "trim": -6
+    },
+    {
+      "cue": "84",
+      "word": "followed",
+      "sfx": "whoosh",
+      "trim": -3
+    },
+    {
+      "cue": "85",
+      "word": "saw",
+      "sfx": "sting",
+      "trim": -3
+    },
+    {
+      "cue": "86",
+      "word": "cat.",
+      "sfx": "sparkle",
+      "trim": -4
+    },
+    {
+      "cue": "87",
+      "word": "Fall.",
+      "sfx": "drop",
+      "trim": -4
+    },
+    {
+      "cue": "88",
+      "word": "froze.",
+      "sfx": "bonk",
+      "trim": -3
+    },
+    {
+      "cue": "89",
+      "word": "move",
+      "sfx": "heartbeat",
+      "trim": -4
+    },
+    {
+      "cue": "90",
+      "word": "looked",
+      "sfx": "blip",
+      "trim": -4
+    },
+    {
+      "cue": "91",
+      "word": "down",
+      "sfx": "plink",
+      "trim": -4
+    },
+    {
+      "cue": "92",
+      "word": "picked",
+      "sfx": "rustle",
+      "trim": -3
+    },
+    {
+      "cue": "93",
+      "word": "struggle.",
+      "sfx": "chime",
+      "trim": -4
+    },
+    {
+      "cue": "94",
+      "word": "walked",
+      "sfx": "whoosh",
+      "trim": -3
+    },
+    {
+      "cue": "95",
+      "word": "relief.",
+      "sfx": "cheer",
+      "trim": -4
+    },
+    {
+      "cue": "96",
+      "word": "proud",
+      "sfx": "sparkle",
+      "trim": -4
+    },
+    {
+      "cue": "97",
+      "word": "wrong.",
+      "sfx": "plink",
+      "trim": -4
+    },
+    {
+      "cue": "98",
+      "word": "back.",
+      "sfx": "chime",
+      "trim": -4
+    }
+  ]
+}

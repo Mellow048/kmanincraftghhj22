@@ -1,0 +1,35 @@
+{
+  "film": "in-this-town-i-ran-from-the-sun",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -12,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 1},
+      {"from": "13", "mood": "curious", "gain": 0},
+      {"from": "40", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "39", "bed": "village", "gain": -26},
+    {"from": "40", "to": "55", "bed": "night", "gain": -24}
+  ],
+  "sfx": [
+    {"cue": "01", "sfx": "sting"},
+    {"cue": "01", "word": "sun.", "sfx": "sparkle", "trim": -4},
+    {"cue": "03", "word": "baker", "sfx": "pop", "trim": -3},
+    {"cue": "05", "word": "shade", "sfx": "whoosh", "trim": -3},
+    {"cue": "09", "word": "leaked", "sfx": "bonk", "trim": -3},
+    {"cue": "13", "word": "Pip", "sfx": "chime", "trim": -4},
+    {"cue": "15", "word": "bucket", "sfx": "plink", "trim": -3},
+    {"cue": "17", "word": "charm.", "sfx": "sparkle", "trim": -3},
+    {"cue": "18", "word": "snorted", "sfx": "pop", "trim": -3},
+    {"cue": "26", "word": "lunch", "sfx": "ding", "trim": -3},
+    {"cue": "28", "word": "bell", "sfx": "bell", "trim": -6},
+    {"cue": "30", "word": "back!", "sfx": "whoosh_low", "trim": -2},
+    {"cue": "41", "word": "crossed", "sfx": "sparkle", "trim": -4},
+    {"cue": "44", "word": "echoed!", "sfx": "cheer", "trim": -5},
+    {"cue": "48", "word": "bucket.", "sfx": "chime", "trim": -4},
+    {"cue": "53", "word": "friend", "sfx": "cheer", "trim": -5},
+    {"cue": "54", "word": "tree.", "sfx": "plink", "trim": -4}
+  ]
+}
