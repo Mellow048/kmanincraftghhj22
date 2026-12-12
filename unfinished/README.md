@@ -20,6 +20,12 @@ Read `topics/in-this-town/OWNER.md` and `MASTERPROMPT.md` before writing anythin
 | `03-the-clock-runs-two-minutes-slow.md` | 03, Clock | Idea only. No script, no code. |
 | `04-the-river-runs-backwards-at-night.md` | 04, River | Idea only. No script, no code. |
 | `05-we-plant-two-of-everything.md` | 05, Two of Everything | Idea only. No script, no code. |
+| `06-the-cat-in-my-house.md` | 06, Creeper cat rescue | Built and rendered (SafeSmall), owner says it still fails. Improvement notes inside. |
+| `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/` | 06 | Whole project folder snapshot from SafeSmall HEAD. |
+| `07-ran-from-the-sun.md` | 07, Piglin shade kid | Built and rendered (SafeSmall), owner: no visible sun, weak visual storytelling. |
+| `in-this-town-i-ran-from-the-sun/` | 07 | Whole project folder snapshot from SafeSmall HEAD. |
+| `08-nobody-threw-anything-away.md` | 08, Junk rope bridge | Built and rendered (SafeSmall), owner: fake props and mismatches. |
+| `in-this-town-nobody-threw-anything-away/` | 08 | Whole project folder snapshot from SafeSmall HEAD. |
 | `tools/` | 01 | Helper scripts from the last session, described below. |
 
 `in-this-town-the-mine-takes-people/` is the project folder exactly as it was at commit `17e8b9e`
@@ -38,6 +44,13 @@ Everything. That order alternates films that end in the dark with films that end
 two films in a row look alike.
 
 Spare idea, never developed: every bell in town rings a day early, and one morning it rang for him.
+
+Films 06–08 are a second batch, made in the SafeSmall fork and snapshotted here on 2026-12-12 at the
+owner's request. Same status as 01–05: source saved, none of it is finished. Each MD lists what the
+owner found wrong, the known narration/video mismatches by shot number, and port notes for engine
+differences (cat mob support for 06, witch texture key for 08). The lesson they carry, in the last
+session's own words: a passing gate never proved a film qualified — check every named beat in a
+frame, at its word, before rendering.
 
 ## What the last session got wrong
 

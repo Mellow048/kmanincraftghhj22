@@ -1,0 +1,33 @@
+{
+  "slug": "in-this-town-under-the-mountain-i-hid-a-cat-in-my-house",
+  "topic": "in-this-town",
+  "stage": "public/mc-preview/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownUnderTheMountainIHidACatInMyHouse",
+  "comp60": "InThisTownUnderTheMountainIHidACatInMyHouse-60",
+  "sections": {
+    "1": [
+      "01",
+      "98"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}

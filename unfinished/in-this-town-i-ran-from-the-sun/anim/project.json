@@ -1,0 +1,33 @@
+{
+  "slug": "in-this-town-i-ran-from-the-sun",
+  "topic": "in-this-town",
+  "stage": "public/mc-preview/in-this-town-i-ran-from-the-sun",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownIRanFromTheSun",
+  "comp60": "InThisTownIRanFromTheSun-60",
+  "sections": {
+    "1": [
+      "01",
+      "55"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "film": "in-this-town-nobody-threw-anything-away",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -12,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 1},
+      {"from": "08", "mood": "curious", "gain": 0},
+      {"from": "36", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "35", "bed": "village", "gain": -26},
+    {"from": "36", "to": "48", "bed": "night", "gain": -24}
+  ],
+  "sfx": [
+    {"cue": "01", "sfx": "sting"},
+    {"cue": "01", "word": "away.", "sfx": "sparkle", "trim": -4},
+    {"cue": "02", "word": "street.", "sfx": "pop", "trim": -3},
+    {"cue": "05", "word": "jar.", "sfx": "ding", "trim": -3},
+    {"cue": "06", "word": "boat", "sfx": "plink", "trim": -3},
+    {"cue": "08", "word": "Rue", "sfx": "chime", "trim": -4},
+    {"cue": "10", "word": "string", "sfx": "pop", "trim": -3},
+    {"cue": "17", "word": "broke.", "sfx": "bonk", "trim": -3},
+    {"cue": "19", "word": "bell.", "sfx": "bell", "trim": -6},
+    {"cue": "23", "word": "cliffs.", "sfx": "whoosh", "trim": -3},
+    {"cue": "30", "word": "held!", "sfx": "cheer", "trim": -5},
+    {"cue": "31", "word": "Slow.", "sfx": "zip", "trim": -3},
+    {"cue": "34", "word": "bell.", "sfx": "bell", "trim": -6},
+    {"cue": "35", "word": "cheered", "sfx": "cheer", "trim": -5},
+    {"cue": "37", "word": "string.", "sfx": "chime", "trim": -4},
+    {"cue": "42", "word": "hugged", "sfx": "plink", "trim": -4},
+    {"cue": "48", "word": "saves.", "sfx": "chime", "trim": -4}
+  ]
+}
