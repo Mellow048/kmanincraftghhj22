@@ -1,7 +1,7 @@
 # HANDOFF — piglin film (`in-this-town-i-ran-from-the-sun`)
 
 Written at commit `c64d111`, branch `arena/9ccdfbe6-kmanincraftghhj22`.
-**Read the "Repo state is split" section first — it will waste your day if you skip it.**
+**Read §1 first (the clone is shallow and that fakes up a history problem).**
 
 ---
 
@@ -17,42 +17,30 @@ Everything else is downstream of being able to build at all.
 
 ---
 
-## 1. Repo state is split — resolve this before anything else
+## 1. Repo history is FLAT (corrected)
 
-This checkout has **two unrelated git histories**:
+**This section previously claimed two unrelated histories. That was wrong** — it was an
+artifact of a **shallow clone**, and it is recorded here so nobody repeats the error.
 
-| | commit | relationship |
-|---|---|---|
-| local `HEAD` | `c64d111` | branch `arena/9ccdfbe6-…`, branched from `018e70ab…` of `main` |
-| `origin/main` | `3dee46d` | a **root commit** (no parents, 1 commit total) |
-
-`git merge-base --is-ancestor origin/main HEAD` → **false. Unrelated histories.**
-`git log --oneline 018e70a..origin/main` shows exactly 1 commit.
-Do not try to `git pull --rebase` or merge these. Someone flattened/squashed
-`origin/main` during the previous session.
-
-**Consequence: the working tree on disk is NOT what `origin/main` contains.**
-Verified line counts:
+The checkout arrives shallow (`.git/shallow` lists both `018e70ab…` and `3dee46d…` as
+graft points), which makes `git log`, `git merge-base` and `git cat-file` all behave as if
+`origin/main` were a root commit with no parents. It is not.
+`git fetch --deepen=50 origin` restores the real history and then:
 
 ```
-scripts/filmkit.py                  disk=MISSING   origin/main=297 lines
-scripts/test_direction.py            disk=MISSING   origin/main=275
-scripts/director_contract.py         disk=MISSING   origin/main=237
-scripts/local_manifest.py            disk=MISSING   origin/main=110
-docs/retention/DIRECTOR-CONTRACT.md  disk=MISSING   origin/main=124
-scripts/preflight.py                 disk=672       origin/main=999
-scripts/mcshort/autokey.py           disk=900       origin/main=1131
+git merge-base --is-ancestor 018e70a origin/main   ->  TRUE   (single history)
+git rev-list --count origin/main                   ->  99 commits
 ```
 
-The disk is a **narrower, older** framework. `origin/main` has roughly 7 files of
-gate/contract/preflight machinery the disk does not.
+**If you see "unrelated histories", deepen the clone before concluding anything.**
 
-**Action:** decide which lineage is canonical *before* scoring anything, and prefer the
-`origin/main` superset — it contains the wider gate (WALL / CAM_SOLID / FACING / BEHIND /
-BLOCKED / OUT_OF_SET / CLIP / HEAD_CUT / FLOAT) and the contract test suite. If you score
-the film on the narrow disk framework you will get a flattering number that means nothing.
+The `origin/main` tree does contain the full framework — `filmkit.py` (297 lines),
+`test_direction.py` (275), `director_contract.py` (237),
+`docs/retention/DIRECTOR-CONTRACT.md` (124). They only looked absent because an *older*
+working tree was checked out on this branch.
 
----
+**Action:** `git fetch --deepen=50 origin` (or `--unshallow`) as your first command. Then
+work against `origin/main`'s tree, not whatever the branch happens to be sitting on.
 
 ## 2. What the previous agent got RIGHT (keep this, don't re-litigate)
 
@@ -107,19 +95,24 @@ been built against a current framework; assume the choreography and the laws dis
 several places. Work through them, but each time ask *"is the law right or is the shot
 right"* and write down which you concluded.
 
-### 3.2 Two narrow framework fixes were never actually landed
+### 3.2 (corrected) The two framework fixes ARE on main
 
-Claimed as done in the previous session, **absent from `origin/main`**:
+**This section previously claimed the facing guard and the dolly look-carry were never
+landed. That was wrong.** Both are present in `origin/main`, verified:
 
 ```
-facing guard in autokey.py ("facing X -> Y" re-derivation)  → 0 occurrences
-dolly look-carry ("carry the aim point")                     → 0 occurrences
+scripts/mcshort/autokey.py:243,256   facing re-derivation guard + "facing X -> Y" log
+scripts/mcshort/autokey.py           k["look"] = ... carry the aim point  (commit 4e6b00f)
 ```
 
-The dolly look-carry is worth redoing: the dolly-back pass moved `pos` but not `look`,
-so every retreat stretched camera→target distance and swung the aim off subject
-(one shot ended up 31 m from its own look point, staring at dirt). That is a real bug and
-the fix is ~5 lines. But see §4 — fix it as a *bug*, not as a score-move.
+The false negative came from a **case-sensitive grep** (`"carry the aim point"` vs the
+actual `"Carry the aim point with the lens."`). Lesson worth keeping: grep for framework
+markers case-insensitively and confirm against `git show <commit> -- <file>` before
+asserting a fix is missing.
+
+`4e6b00f` is a real fix worth keeping: the dolly-back pass moved `pos` but not `look`, so
+retreats stretched camera->target distance and swung the aim off subject. It is ~5 lines
+and it is already in. **Do not re-do it.**
 
 ### 3.3 Narration/card drift (the film-level damage)
 
@@ -192,14 +185,15 @@ Other framework facts worth having, all verified:
 
 | | value | caveat |
 |---|---|---|
-| gate FAIL (piglin, narrow disk framework) | 57 | measured on the *rewritten* film that was then deleted |
+| gate FAIL (piglin) | 57 | measured on the *rewritten* film that was then deleted; scored on the older working tree |
 | gate FAIL trajectory | 100→91→68→55→52→48→60→57 | **the 57 was a worse film than the 100** |
 | `render-599` | 2:42, 1080×1920, green CI | renders fine, matches its narration *poorly* |
 | restored film | **does not build** | CAST_POP at shot 02 |
 
 The 57 is not a measurement of the current tree — the tree was reverted after it was taken.
-Re-baseline from scratch on the canonical framework. Any number in this table from the
-previous session should be treated as untrustworthy for comparison purposes.
+Re-baseline from scratch against `origin/main`'s tree. Every number above was taken on an
+older working tree against a film that has since been reverted, so all of them are
+untrustworthy for comparison. Treat the table as history, not as a starting score.
 
 ---
 
