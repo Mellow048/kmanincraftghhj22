@@ -215,7 +215,9 @@ def build(proj_dir: Path) -> Film:
     #    sprint dying mid-square, a small body sitting down hard in the open.
     f.shot("12", scene=True, subject="kid", shot="closeup",
         card="The sun wins: noon whiteout, ears smoking, kid collapsing mid-square and sitting down hard",
-        figs={"kid": {"at": [-2.2, 0.0, 3.0], "facing": -88, "look": "cam",
+        # `facing: 90` is -X, which is where the keys walk (-0.6 -> -3.2). It was -88 (i.e. +X), so
+        # the kid moonwalked backwards while the gate reported "174 deg off".
+        figs={"kid": {"at": [-2.2, 0.0, 3.0], "facing": 90, "look": "cam",
                       "keys": [{"f": 0, "at": [-0.6, 0.0, 3.0]},
                                {"f": 12, "at": [-2.0, 0.0, 2.8]},
                                {"f": 30, "at": [-3.2, 0.0, 2.6]}]}},
@@ -455,12 +457,14 @@ def build(proj_dir: Path) -> Film:
     #    smoke. The camera looks straight down the edge so the two worlds meet at his foot.
     f.shot("29", scene=True, subject="kid", shot="low_angle",
         card="The step: kid's toe crossing the shadow line onto hot sand, a wisp of smoke off the ear",
-        figs={"kid": {"at": [-5.4, 0.0, 1.2], "facing": 88, "look": "cam",
-                      "keys": [{"f": 0, "at": [-6.6, 0.0, 1.2]}, {"f": 24, "at": [-5.0, 0.0, 1.2]}]}},
+        # The step goes +X (toward the sun, -6.6 -> -5.0), so facing is -88, not 88, and `at` must
+        # agree with the first key or the body starts 1.2 m from where its own path begins.
+        figs={"kid": {"at": [-6.6, 0.0, 1.7], "facing": -88, "look": "cam",
+                      "keys": [{"f": 0, "at": [-6.6, 0.0, 1.7]}, {"f": 24, "at": [-5.0, 0.0, 1.7]}]}},
         acts={"kid": [{"kind": "footTest", "f": 0, "len": 22},
                       {"kind": "expr", "f": 0, "expr": "worried"},
                       {"kind": "expr", "f": 26, "expr": "shock"}]},
-        props=[{"id": "sunedge", "block": "sand", "at": [-5.0, 0.0, 1.2], "scale": 0.6, "heldBy": None}],
+        props=[{"id": "sunedge", "block": "sand", "at": [-5.0, 0.0, 1.7], "scale": 0.6, "heldBy": None}],
         raw={"sunAim": {"elKeys": [[0, 88], ["end", 86]]}, "shake": [[24, 0.03, 14]]},
         cam=dict(fov=44, fov_to=38, elevation=-20, elevation_to=-14, azimuth=88, azimuth_to=98),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
@@ -469,10 +473,12 @@ def build(proj_dir: Path) -> Film:
     #    both ears, then a scramble backwards into the shadow.
     f.shot("30", scene=True, subject="kid", shot="closeup",
         card="Smoked ears: smoke curling off both ears, kid shrieking, then scrambling back into shadow",
-        figs={"kid": {"at": [-5.0, 0.0, 1.2], "facing": 88, "look": "cam",
-                      "keys": [{"f": 0, "at": [-5.0, 0.0, 1.2]},
-                               {"f": 12, "at": [-5.8, 0.0, 1.2]},
-                               {"f": 30, "at": [-7.4, 0.0, 1.2]}]}},
+        # z 1.2 rubs the z=0 wall row (stone_bricks at x -7/-5): a 0.3 m body radius still reaches
+        # z 0.9, so the shoulder clipped the wall for the whole scramble. z 1.7 clears it.
+        figs={"kid": {"at": [-5.0, 0.0, 1.7], "facing": 88, "look": "cam",
+                      "keys": [{"f": 0, "at": [-5.0, 0.0, 1.7]},
+                               {"f": 12, "at": [-5.8, 0.0, 1.7]},
+                               {"f": 30, "at": [-7.4, 0.0, 1.7]}]}},
         acts={"kid": [{"kind": "scream", "f": 0}, {"kind": "panicJump", "f": 16},
                       {"kind": "expr", "f": 24, "expr": "worried"}, {"kind": "headGrab", "f": 32, "len": 16}]},
         props=[{"id": "smoke1", "block": "gray_concrete", "at": [-4.9, 1.4, 1.2], "scale": 0.32, "heldBy": None},
@@ -603,9 +609,10 @@ def build(proj_dir: Path) -> Film:
     #    only works if the audience remembers exactly where he got burned.
     f.shot("39", scene=True, subject="kid", shot="low_angle",
         card="The second step: kid's toe at the shadow edge again - but now a bucket shadow lies over him",
-        figs={"kid": {"at": [-6.0, 0.0, 2.2], "facing": 88, "look": "cam",
+        # Same as shot 29: the step goes +X, so facing is -88 and `at` matches the first key.
+        figs={"kid": {"at": [-6.8, 0.0, 2.2], "facing": -88, "look": "cam",
                       "keys": [{"f": 0, "at": [-6.8, 0.0, 2.2]}, {"f": 28, "at": [-5.4, 0.0, 2.2]}]},
-              "pip": {"at": [-5.4, 0.0, 1.4], "facing": 90, "look": "cam"}},
+              "pip": {"at": [-5.4, 0.0, 1.9], "facing": 90, "look": "cam"}},
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "peek", "f": 6, "len": 16},
                       {"kind": "expr", "f": 30, "expr": "neutral"}]},
         props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip", "at": None}],

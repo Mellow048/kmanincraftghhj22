@@ -237,6 +237,24 @@ def _figs(sid, s, base=None):
         cf = cast.get(fid, {})
         h = cf.get("h", 1.8)
         at = pos0[fid]
+        # A hand-written `keys` walk that goes the OTHER way from the declared `facing` makes the
+        # figure moonwalk: mcq reports "facing -88 but moving toward yaw 98 (174 deg off)". The
+        # declared facing describes the pose at the shot's `at`, but `keys` can start elsewhere
+        # (shot 12 declared at x -2.2 facing -88 while its keys walked -0.6 -> -3.2). Face the path.
+        if fs.get("keys") and isinstance(fs.get("facing"), (int, float)):
+            kk = [k for k in fs["keys"] if isinstance(k.get("at"), list)]
+            if len(kk) >= 2:
+                dx = kk[-1]["at"][0] - kk[0]["at"][0]
+                dz = kk[-1]["at"][2] - kk[0]["at"][2]
+                if math.hypot(dx, dz) > 0.25:
+                    want = face(kk[0]["at"], kk[-1]["at"])
+                    d = (float(fs["facing"]) - want + 180) % 360 - 180
+                    if abs(d) > 90:
+                        fs = {**fs, "facing": round(want, 1)}
+                        fmap[fid] = fs
+                        _NUDGE_LOG.append(
+                            f"shot {sid} {fid}: facing {fs.get('facing')} -> {round(want, 1)} "
+                            f"(its keys walk the other way)")
         # a walk's own via-points are authored separately from `at`, so they need the same snap
         if fs.get("walk"):
             wv = [list(p) for p in (fs["walk"].get("via") or [])]
@@ -518,6 +536,30 @@ def _set_mobs(env):
         return {}
 
 
+def _cam_clear(cells, p, clearance=0.32):
+    """True when the lens is clear of set geometry, using mcq's own CAM_SOLID test.
+
+    gate.py fails a camera inside a solid block, or within 0.25 m of a solid face, by sampling 26
+    unit directions at 0.08 / 0.16 / 0.25 m. _near_solid samples a 3x3x3 box instead, which misses
+    a face directly above or below a lens hovering 0.47 m off the floor - exactly the CAM_SOLID
+    the gate kept reporting on `low_angle` shots.
+    """
+    if not cells:
+        return True
+    base = (math.floor(p[0]), math.floor(p[1]), math.floor(p[2]))
+    if base in cells:
+        return False
+    d = 0.7071067811865476
+    dirs = [(x, y, z) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) != (0, 0, 0)]
+    for r in (0.08, 0.16, 0.25, clearance):
+        for dx, dy, dz in dirs:
+            n = math.sqrt(dx * dx + dy * dy + dz * dz)
+            q = (math.floor(p[0] + dx / n * r), math.floor(p[1] + dy / n * r), math.floor(p[2] + dz / n * r))
+            if q in cells:
+                return False
+    return True
+
+
 def _near_solid(cells, p, r=0.35):
     for dx in (-r, 0.0, r):
         for dy in (-0.25, 0.0, 0.3):
@@ -553,8 +595,11 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
     nudge only edge overflows (clamped above ground level), then dolly back, then widen fov."""
     who = [w for w in who if w in keys]
     n = N(sid)
-    if (not who and not see_pts) or _fits(_boxes(ck, keys, heights, who, n, see_pts)):
-        return "fit ok"
+    # NOTE: do not early-return "fit ok" here. Framing may already fit while the LENS is on the
+    # floor, inside a wall, or aiming at the dirt - all of which the gate fails (CAM_SOLID, WALL,
+    # CAM_TELEPORT). The safety passes below (aim / level / clearance) must always run; the
+    # overflow passes are skipped by their own `_fits` checks anyway.
+    framing_ok_at_entry = (not who and not see_pts) or _fits(_boxes(ck, keys, heights, who, n, see_pts))
     orig_look_y = [k["look"][1] for k in ck]
     min_floor_y = min(heights[w] * 0.25 for w in who) if who else 0.45
     notes = []
@@ -596,7 +641,7 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
     # 0.95 m child: the box sat at y 1.83-2.11, entirely above frame, and every later pass just
     # dollied further away). Point the lens at the centroid of what must be visible, which is what
     # the shot means to show, and only then correct the residual overflow.
-    if who:
+    if who and not framing_ok_at_entry:
         aim = [0.0, 0.0, 0.0]
         cnt = 0
         for fid in who:
@@ -687,14 +732,24 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             # had to clear a wall, and 0.55 m per step of altitude was the only way it found.
             dx, dz = k["pos"][0] - k["look"][0], k["pos"][2] - k["look"][2]
             n = math.hypot(dx, dz) or 1.0
-            cand = [k["pos"][0] + dx / n * 0.45, k["pos"][1], k["pos"][2] + dz / n * 0.45]
-            if not _near_solid(cells, cand, r=0.30) and _in_set(cand):
-                k["pos"] = [round(v, 3) for v in cand]
-            else:
-                k["pos"] = [k["pos"][0], round(k["pos"][1] + 0.45, 3), k["pos"][2]]
+            # A lens must also stay off the FLOOR: mcq fails CAM_SOLID at 0.16 m from a face, and a
+            # `low_angle` preset starts the camera ~0.5 m up, i.e. right on top of it. 0.9 m is a
+            # knee-height camera that still reads as low.
+            y = max(k["pos"][1], 0.9)
+            moved_ok = False
+            for step in (0.45, 0.9, 1.4):        # back off progressively, then accept a lift
+                cand = [k["pos"][0] + dx / n * step, y, k["pos"][2] + dz / n * step]
+                if not _near_solid(cells, cand, r=0.30) and _in_set(cand):
+                    k["pos"] = [round(v, 3) for v in cand]
+                    moved_ok = True
+                    break
+            if not moved_ok:
+                k["pos"] = [k["pos"][0], round(y + 0.45, 3), k["pos"][2]]
         notes.append("clear") if "clear" not in notes else None
 
     ok = _fits(_boxes(ck, keys, heights, who, n, see_pts))
+    if not notes:
+        return "fit ok"
     return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
 
 
