@@ -21,6 +21,30 @@ def ease_keys(keys, ease="inOut"):
     return keys
 
 
+def gait_keys(at, facing, n, walk_in=8, walk_out=8, dist=0.62, look=None,
+              ease="inOut", tail=0):
+    """A REAL small action move instead of a snap: step forward on `walk_in`, hold, step back on
+    `walk_out`. Use it for "he stepped closer", "she backed away", "it flinched" beats, where keying
+    two points 3-6 cm apart (the old habit) eased to nothing on screen.
+
+    Returns keys ready for `figs[id]["keys"]`; `dist` is blocks travelled (0.4-1.0 reads clearly).
+    """
+    x, y, z = (float(at[0]), float(at[1]), float(at[2]))
+    rad = math.radians(float(facing))
+    fx, fz = -math.sin(rad), math.cos(rad)          # facing 0 = +Z, -90 = +X, +90 = -X
+    end = max(int(n) - int(walk_out), int(walk_in) + 1)
+    keys = [
+        {"f": 0, "at": [round(x, 3), y, round(z, 3)], "ease": ease},
+        {"f": int(walk_in), "at": [round(x + fx * dist, 3), y, round(z + fz * dist, 3)], "ease": ease},
+        {"f": end, "at": [round(x + fx * dist, 3), y, round(z + fz * dist, 3)], "ease": ease},
+        {"f": int(n) - 1 + int(tail), "at": [round(x, 3), y, round(z, 3)], "ease": ease},
+    ]
+    if look is not None:
+        for k in keys:
+            k["look"] = list(look) if isinstance(look, (list, tuple)) else look
+    return keys
+
+
 def route(pts, f0, speed, n_end, facing0=None, step=2):
     """keys walking a polyline of feet points at `speed` blocks/frame from frame f0 (holds before/after), each key
     FACING ITS PATH (smoothed over corners). Stairs: two points per edge (same x/z, y and y+1). Typical speeds:

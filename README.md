@@ -10,6 +10,7 @@ Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real 
 
 ## 1. Mandatory 4-Step Reading Order (Lean Context, Zero Missed Rules)
 
+0. **[docs/retention/DIRECTOR-CONTRACT.md](docs/retention/DIRECTOR-CONTRACT.md)** — **the 12 laws agents keep breaking, each one now machine-checked**, the one-pass workflow, and the gate message reference. Read this before anything else; `npm run test:direction` proves the laws are still enforced.
 1. **[AGENTS.md](AGENTS.md)** — Core pipeline + ALL non-negotiable engine, narration-sync, anti-scene-reuse, cast persistence, golem/mob crouch ban, and audio contracts.
 2. **ONE Topic Guide** — Open ONLY your project's channel playbook (`topics/in-this-town/README.md`, `topics/explainer/README.md`, or `topics/server-lore/README.md`).
 3. **[Universal Story Director MAP](docs/story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md)** + **[HOW-TO-WRITE-A-SCRIPT.md](docs/retention/HOW-TO-WRITE-A-SCRIPT.md)** + **[WHOLESOME-STORY-CRAFT.md](docs/retention/WHOLESOME-STORY-CRAFT.md)** — Progressive specialists (`story-craft`, `hook-craft`, `script-writing`, `human-writing`, `storyboarding`, `sound-design`, `art-direction`, `color-design`, `packaging`) adapted for Kmanincraft + `# clip ... wait 1.3` pauses & exact line index in [`STORYTELLING-MAP.md`](docs/retention/STORYTELLING-MAP.md).
@@ -23,7 +24,7 @@ Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real 
 |---|---|
 | **First run / CLI workflow / Patch-and-Glue CI** | [AGENTS.md](AGENTS.md) & [ENGINE.md](ENGINE.md) |
 | **Story arc / AI-slop voice / Weak hook / Shot-intent planning** | [UNIVERSAL_STORY_DIRECTOR_MAP.md](docs/story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md) -> exact specialist `SKILL.md` |
-| **Narration & video mismatch / "Just narrating, not showing" / Dead statues** | [STORYTELLING-MAP.md](docs/retention/STORYTELLING-MAP.md) & [STORYTELLING.md §2–6](docs/retention/STORYTELLING.md#L45-L412) |
+| **Narration & video mismatch / "Just narrating, not showing" / Dead statues / Mouths not moving / Snaps instead of motion** | [DIRECTOR-CONTRACT.md](docs/retention/DIRECTOR-CONTRACT.md) (the 12 laws + exact gate messages), then [STORYTELLING-MAP.md](docs/retention/STORYTELLING-MAP.md) & [STORYTELLING.md §2–6](docs/retention/STORYTELLING.md#L45-L412) |
 | **Stuck in 1 plaza/corner (`SCENE_REUSE`, >2–3 uses) / Disappearing cast (`CAST_POP`)** | [AGENTS.md §2](AGENTS.md#L16-L31) & [`in-this-town-nobody-can-touch-me/`](topics/in-this-town/reference/nobody-can-touch-me/README.md) |
 | **Iron Golem or Villager crouching awkwardly** | Never use `crouch` on non-players (`AGENTS.md §2`); use `reach` / `headDrop` / `present` |
 | **In This Town deepening/sad beat lacks emotional music** | [topics/in-this-town/README.md](topics/in-this-town/README.md) (`assets/music/in_this_town_sad.m4a`, `"loop": false`) |

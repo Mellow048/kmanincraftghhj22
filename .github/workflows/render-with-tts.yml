@@ -55,6 +55,9 @@ jobs:
       - name: Bootstrap assets
         run: python3 scripts/setup_assets.py
 
+      - name: Director contract (laws cannot regress)
+        run: python3 scripts/test_direction.py
+
       - name: Preflight safety check
         env:
           SLUG: ${{ inputs.slug }}

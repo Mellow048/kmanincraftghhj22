@@ -86,6 +86,9 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
         run: python3 scripts/setup_assets.py --stage "$COMPOSITION"
 
+      - name: Verify contract (DIRECTOR-CONTRACT laws cannot regress)
+        run: python3 scripts/test_direction.py
+
       - name: Verify contract
         run: python3 scripts/preflight.py && npm run typecheck && npm run check
 

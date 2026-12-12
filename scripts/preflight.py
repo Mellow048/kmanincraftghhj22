@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import director_contract as dc  # noqa: E402  (the DIRECTOR-CONTRACT tunables + shared helpers)
 
 VALID_ACTS = {
     "tap", "wave", "talk", "point", "headDrop", "nod", "doubleTake", "shrug", "lift", "reach", "pose",
@@ -67,6 +69,28 @@ ACTION_DOOR_VERBS_RE = re.compile(
 ACTION_CHEST_VERBS_RE = re.compile(
     r"\b(?:opened|unlocked|checked)\s+(?:the |a |his |her |their )?chest\b"
 )
+# DIRECTOR-CONTRACT law 1: the frame shows the words. Anything the voice says was, was taken, or
+# was put somewhere must be animated — not asserted. These extend the older pickup/grab list.
+ACTION_TAKE_VERBS_RE = re.compile(
+    r"\b(?:stole|steals|stealing|took|takes|taking|swiped|snatched|nabbed|pinched|borrowed|"
+    r"stashed|hid|hides|hiding|wrapped|tied|carried|fetched|collected|counted|filled|poured|"
+    r"set|placed|propped|leaned|hammered|nailed|dug|planted|sowed|built|repaired|fixed|"
+    r"unlocked|locked|pushed|pulled|kicked|nudged|tossed|passed|handed)\b"
+)
+# DIRECTOR-CONTRACT law 12: emotion is a body. A line that names a feeling must carry an `expr`
+# (or a body act) on the actor that feels it.
+EMOTION_WORDS_RE = re.compile(
+    r"\b(?:sad|cried|crying|tears|scared|afraid|terrified|furious|angry|laughed|laughing|"
+    r"smiled|smiling|proud|ashamed|embarrassed|nervous|worried|hurt|heartbroken|happy|"
+    r"relieved|shaking|trembled|trembling|froze|frozen)\b"
+)
+# A line about a place or object must not stay locked on a face talking. Shot card subjects that
+# literally equal a person id while the cue names a thing are checked below.
+PLACE_FOCUS_HINT_RE = re.compile(r"\b(?:forest|trees|village|square|gate|mine|cave|mountain|street|road|bridge|river|field|farm)\b")
+
+
+def _words_overlap(a: set[str], b: set[str]) -> bool:
+    return bool(a & b)
 
 
 def _load_sound_vocab() -> tuple[set[str], set[str], set[str]]:
@@ -161,6 +185,29 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         enforce(f"narration.md reads like a documentary/essay ({', '.join(doc_hits[:3])}) — tell an active story instead of lecturing!")
     if hook_fillers >= 2 or total_fillers >= 3:
         warn("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
+
+    # DIRECTOR-CONTRACT law 1, narration side: a line that says something was stolen / taken /
+    # hidden / gone is a promise the frame must keep. Flag the cue list up front so the mismatch is
+    # visible before anyone reaches the shot code (the autokey side below enforces the animation).
+    promise_cues: list[str] = []
+    for cid, txt in cues.items():
+        low = txt.lower()
+        if re.search(r"\b(?:stole|steals|stolen|missing|gone|vanished|disappeared|hid|hides|took|takes)\b", low) and not re.search(r"\b(?:no|never|nobody|nothing|wasn't)\b", low):
+            promise_cues.append(f"[{cid}]")
+    if promise_cues:
+        warn(
+            f"narration {', '.join(promise_cues)} promises a physical change (stolen/taken/hidden/missing) "
+            "— each of those cues MUST animate that exact change on screen (no 'believe me bro')"
+        )
+
+    # DIRECTOR-CONTRACT law 4, narration side: a single cue longer than the beat ceiling without a
+    # natural split point is a retention leak even before timing exists.
+    long_cues = [f"[{cid}] ({len(txt.split())}w)" for cid, txt in cues.items() if len(txt.split()) > 18]
+    if long_cues:
+        warn(
+            f"narration {', '.join(long_cues[:6])} exceed 18 words — split at a full stop into cues of 6-14 words "
+            f"so no visual setup outlives {dc.MAX_BEAT_S:.1f}s"
+        )
 
     # 1. Check audio timing / Shorts 178s duration limit & 4.0s retention ceiling
     timing_p = proj / "audio" / "timing.json"
@@ -335,12 +382,16 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     if not has_close_partner:
                         enforce(f"autokey shot {sid}: tight solo preset '{shot_preset}' has '{sfid}' looking away ({slook}) — keep 'look': 'cam' on tight 9:16 solo shots or frame both together")
 
-            # Check 4.0s visual hold retention ceiling
+            # Check 4.0s visual hold retention ceiling (law 4). ≥ 2x the ceiling is an automatic FAIL:
+            # no amount of camera nudging saves a 6-9 s single setup on a Shorts feed.
             dur = cue_durs.get(sid)
             if dur is not None and dur > 4.0:
                 sub_parts = cam_spec.get("shots") or cam_spec.get("moves") or []
                 if len(sub_parts) < 2 and not sspec.get("reveal"):
-                    enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> 4.0s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
+                    if dur >= dc.MAX_BEAT_S * 2:
+                        fail(f"shot {sid} holds a single visual setup for {dur:.2f}s (>= {dc.MAX_BEAT_S * 2:.1f}s) — a beat must change every {dc.MAX_BEAT_S:.1f}s max; split the line or add sub_shots=[...]")
+                    else:
+                        enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> {dc.MAX_BEAT_S:.1f}s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
 
             all_actors = cast | set(figs.keys())
             for cid in cast:
@@ -428,11 +479,10 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     m = re.fullmatch(r"([\w'\-.]+?)(?:#\d+)?(?:\s*[+-]\s*\d+)?", wref)
                     token = m.group(1) if m else wref
                     bare = re.sub(r"[^a-z0-9']+", "", token.lower())
-                    if bare not in cwords:
-                        t = re.fullmatch(r"(.+?)-\d+", token)
-                        if t:
-                            bare = re.sub(r"[^a-z0-9']+", "", t.group(1).lower())
-                    if bare and bare not in cwords:
+                    t = re.fullmatch(r"(.+?)-\d+", token)
+                    if bare not in cwords and t:
+                        bare = re.sub(r"[^a-z0-9']+", "", t.group(1).lower())
+                    if bare and not dc.word_present(bare, cues[sid]):
                         fail(f"autokey shot {sid}: '@{wref}' not found in narration line [{sid}] ('{cues[sid]}')")
 
                 clow = cues[sid].lower()
@@ -457,6 +507,50 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         if not raw.get("doors") and not (all_act_kinds & {"knock", "reach"}):
                             enforce(f"autokey shot {sid}: narration says '{m_dr.group(0)}' without raw.doors or knock/reach act — use ShotBuilder action 'open_door'!")
                         break
+
+                # ---------------------------------------------------------------- DIRECTOR-CONTRACT
+                # Law 1 (extended): "he stole the lantern", "she took my fish", "I hid the box" must
+                # be performed on screen. Generic take/steal/hide verbs had no guard before this.
+                for m_tk in ACTION_TAKE_VERBS_RE.finditer(clow):
+                    if NEGATION_LOOKBACK_RE.search(clow[:m_tk.start()]):
+                        continue
+                    has_take_vis = bool(
+                        sspec.get("props")
+                        or any(raw.get(k) for k in ("held", "items", "armor", "boots", "blockProps", "eggs", "volley", "chests", "doors", "blockfx"))
+                        or (all_act_kinds & {"reach", "present", "carry", "hold", "throw", "potionThrow", "place", "pickup", "open_chest", "open_door", "tap", "mine", "knock", "press"})
+                    )
+                    if not has_take_vis:
+                        enforce(f"autokey shot {sid}: narration says '{m_tk.group(0)}' but nothing on screen picks up / moves / opens anything — animate the interaction (actions=[...], props, held, items, reach)")
+                    break
+
+                # Law 2/3: when the line names a place or a small thing, the shot card must point at
+                # it, not at a face. Multi-object lines must use a group/box/targets framing.
+                things = dc.named_things(cues[sid])
+                subj_str = str(cam_spec.get("subject") or (sspec.get("cam") or {}).get("subject") or "")
+                is_person_subject = bool(subj_str) and (subj_str in cast or subj_str in figs) and not subj_str.startswith(("two:", "group:"))
+                if things and is_person_subject and not dc.shot_shows_any(sspec) and not PLACE_FOCUS_HINT_RE.search(subj_str):
+                    warn(f"autokey shot {sid}: narration names {sorted(things)} while the camera target is the person '{subj_str}' — frame the named thing (subject={{'at': ...}} / targets) or put it on screen")
+
+                # Law 5: a quoted/dialogue line needs a moving mouth. This is the single most common
+                # "haunting" bug the owner reports: a voice comes out of a statue.
+                if dc.quotes_are_spoken(cues[sid]):
+                    talkers = [aid for aid, alist in acts.items() if any(str(a.get("kind")) == "talk" for a in (alist or []))]
+                    if not talkers:
+                        enforce(f"autokey shot {sid}: line [{sid}] is spoken dialogue ('{cues[sid][:46]}...') but no actor has a 'talk' act — the mouth must move on every speaking actor")
+
+                # Law 12: emotions must be performed, not narrated over a flat face.
+                if EMOTION_WORDS_RE.search(clow) and figs:
+                    has_expr = any(
+                        str(a.get("kind")) in ("expr", "sigh", "cry", "laugh", "headDrop", "scream", "hurt", "sneeze", "panicJump", "shrug", "headShake", "lookHands")
+                        for lst in acts.values() for a in (lst or [])
+                    )
+                    if not has_expr:
+                        warn(f"autokey shot {sid}: narration names an emotion ('{EMOTION_WORDS_RE.search(clow).group(0)}') but no actor performs it — add expr/body act on the character who feels it")
+
+                # Law 7: tiny keyed moves are snap. A 2-8 cm displacement is not animation.
+                snap_ids = [fid for fid, fv in figs.items() if dc.motion_is_snap(fv)]
+                if snap_ids:
+                    enforce(f"autokey shot {sid}: {snap_ids} use keyed moves under {dc.MIN_MEANINGFUL_MOVE_M:.2f} m (a snap, not motion) — use a real 'walk' path or a larger arc with anticipation/settle")
             for pr in sspec.get("props") or []:
                 pid = str((pr or {}).get("id") or "")
                 if pid and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", pid):

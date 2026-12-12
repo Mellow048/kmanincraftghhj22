@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""test_direction.py — the DIRECTOR-CONTRACT's own regression suite.  Run: `npm run test:direction`
+
+Each fixture is a film that agents genuinely shipped and the owner rejected, reduced to the
+smallest project that reproduces the failure. The test asserts that the CURRENT framework now
+catches it. If a check is weakened or deleted, this suite goes red and the PR cannot ship.
+
+Fixtures are built in a temp dir, never in projects/, so `preflight.py` (which scans projects/)
+does not pick them up.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import textwrap
+import traceback
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import director_contract as dc  # noqa: E402
+from safecraft import ShotBuilder  # noqa: E402
+
+import preflight  # noqa: E402
+
+PASS, FAIL = 0, 0
+GREEN, RED, DIM, END = "\033[32m", "\033[31m", "\033[2m", "\033[0m"
+
+
+def _report(name: str, ok: bool, detail: str = "") -> None:
+    global PASS, FAIL
+    if ok:
+        PASS += 1
+        print(f"  {GREEN}ok{END}   {name}")
+    else:
+        FAIL += 1
+        print(f"  {RED}FAIL{END} {name}")
+        if detail:
+            print(textwrap.indent(detail.strip(), DIM + "       " + END))
+
+
+def _project(tmp: Path, slug: str, narration: list[str], autokey: dict, *,
+             words: bool = True, duration: float = 2.0) -> Path:
+    """Write a minimal but schema-valid project the checker can read."""
+    proj = tmp / "projects" / slug
+    (proj / "anim").mkdir(parents=True)
+    (proj / "audio").mkdir(parents=True)
+    (proj / "sets").mkdir(parents=True)
+
+    lines = ["# fixture", "", "```narration", "# clip 01-test"]
+    for i, txt in enumerate(narration, 1):
+        lines.append(f"[{i:02d}] {txt}")
+    lines.append("```")
+    (proj / "narration.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    cues = []
+    t = 0.0
+    for i in range(len(narration)):
+        cues.append({"id": f"{i + 1:02d}", "start": round(t, 3), "end": round(t + duration, 3)})
+        t += duration
+    (proj / "audio" / "timing.json").write_text(
+        json.dumps({"duration": round(t, 3), "cues": cues}), encoding="utf-8")
+    if words:
+        ws, i, t = [], 1, 0.0
+        for txt in narration:
+            for w in txt.split():
+                ws.append({"w": w.strip(".,!?\"'"), "s": round(t, 3), "e": round(t + 0.3, 3)})
+                t += 0.35
+            i += 1
+        (proj / "audio" / "words.json").write_text(json.dumps(ws), encoding="utf-8")
+
+    (proj / "sets" / "town-day.voxel.json").write_text(
+        json.dumps({"palette": {"a": "stone"}, "sky": {"preset": "day"}}), encoding="utf-8")
+    (proj / "sound.json").write_text(json.dumps({"music": {}}), encoding="utf-8")
+    (proj / "anim" / "project.json").write_text(json.dumps({
+        "slug": slug, "topic": "in-this-town", "stage": f"public/mc-preview/{slug}",
+        "comp": "FixtureComp", "motion": "vanilla", "frameworkVersion": 2,
+        "sections": {"1": ["01", f"{len(narration):02d}"]},
+        "direction": {"continuous": True, "maxCuts": 3},
+    }), encoding="utf-8")
+    (proj / "anim" / "autokey.json").write_text(json.dumps(autokey), encoding="utf-8")
+    return proj
+
+
+BASE_CAST = {"hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8}}
+
+
+def _shot(**over) -> dict:
+    s = {
+        "set": "town-day",
+        "cam": {"shot": "medium", "subject": "hero"},
+        "figs": {"hero": {"at": [0, 0, 0], "facing": 0, "look": "cam"}},
+        "acts": {"hero": [{"kind": "talk", "f": 0, "len": 60}]},
+    }
+    s.update(over)
+    return s
+
+
+def check(proj: Path) -> tuple[list[str], list[str]]:
+    return preflight.check_project(proj)
+
+
+# --------------------------------------------------------------------------------- fixtures
+
+def fixture_good_film(tmp: Path) -> None:
+    """Control: a film that satisfies the contract must produce 0 FAIL."""
+    autokey = {
+        "cast": BASE_CAST, "continuous": True, "maxCuts": 3, "shader": "default",
+        "cameraStyle": "in-this-town",
+        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
+        "shots": {
+            "01": _shot(
+                acts={"hero": [{"kind": "talk", "f": 0, "len": 60}]},
+                props=[{"id": "fish-1", "item": "fish", "heldBy": "hero"}],
+                raw={"held": {"hero": [{"f": 0, "item": "fish-1"}]}},
+            ),
+        },
+    }
+    proj = _project(tmp, "fixture-good", ["I carried the fish all the way home."], autokey)
+    fails, warns = check(proj)
+    _report("control: a complete film has 0 FAIL", not fails, "\n".join(fails))
+
+
+def fixture_ventriloquist(tmp: Path) -> None:
+    """The owner's 'voice from a statue' bug: a spoken line with no mouth moving."""
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot(acts={"hero": [{"kind": "nod", "f": 0}]})}}
+    proj = _project(tmp, "fixture-ventriloquist", ['"Gunpowder!" I said. "Lots of gunpowder!"'], autokey)
+    fails, _ = check(proj)
+    hit = any("speaking actor" in f or "talk" in f for f in fails)
+    _report("law 5: dialogue with no 'talk' act is a FAIL", hit, "\n".join(fails))
+
+
+def fixture_believe_me_bro(tmp: Path) -> None:
+    """'He stole the lantern' with nothing on screen performing the theft."""
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot()}}
+    proj = _project(tmp, "fixture-believe-me", ["He stole the lantern from the chest."], autokey)
+    fails, _ = check(proj)
+    hit = any("narration says" in f and "lantern" in f.lower() or "narration says 'stole" in f for f in fails)
+    _report("law 1: a narrated theft with no animated interaction is a FAIL", hit, "\n".join(fails))
+
+
+def fixture_wallpaper_beat(tmp: Path) -> None:
+    """One visual setup held 8 s (the 'no cut for 3-4 s max' retention leak)."""
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot()}}
+    proj = _project(tmp, "fixture-long-beat", ["I waited there for a very long time and nothing changed at all."],
+                    autokey, duration=8.0)
+    fails, _ = check(proj)
+    hit = any("single visual setup" in f for f in fails)
+    _report("law 4: an 8 s single setup is a FAIL", hit, "\n".join(fails))
+
+
+def fixture_snap_motion(tmp: Path) -> None:
+    """Two keys 4 cm apart = the owner's 'stiff, snaps from A to B' note."""
+    figs = {"hero": {"at": [0, 0, 0], "facing": 0, "look": "cam",
+                     "keys": [{"f": 0, "at": [0, 0, 0]}, {"f": 20, "at": [0, 0, 0.04]}]}}
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot(figs=figs)}}
+    proj = _project(tmp, "fixture-snap", ["I stepped closer."], autokey)
+    fails, _ = check(proj)
+    hit = any("snap, not motion" in f for f in fails)
+    _report("law 7: a 4 cm keyed move is a FAIL (snap)", hit, "\n".join(fails))
+
+
+def fixture_missing_word(tmp: Path) -> None:
+    """`@word` keyframes that do not exist in the line, including the plural/stem case."""
+    figs = {"hero": {"at": [0, 0, 0], "facing": 0, "look": "cam"}}
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot(figs=figs, acts={"hero": [{"kind": "reach", "f": "@cat", "target": [0, 1, 1]}]})}}
+    proj = _project(tmp, "fixture-word", ["Cats scare creepers in this town."], autokey)
+    fails, _ = check(proj)
+    # '@cat' must resolve on "Cats" (stem fallback) — so NO failure is the correct outcome here,
+    # while '@lantern' (absent) must still fail.
+    bad_spec = _shot(figs=figs, acts={"hero": [{"kind": "reach", "f": "@lantern", "target": [0, 1, 1]}]})
+    autokey2 = dict(autokey, shots={"01": bad_spec})
+    proj2 = _project(tmp, "fixture-word2", ["Cats scare creepers in this town."], autokey2)
+    fails2, _ = check(proj2)
+    ok = (not any("'@cat'" in f for f in fails)) and any("'@lantern'" in f for f in fails2)
+    _report("word resolution: '@cat' resolves on \"Cats\", '@lantern' still fails", ok,
+            "\n".join(fails + fails2))
+
+
+def fixture_sidelook(tmp: Path) -> None:
+    """Tight solo close-up with the head turned off-screen (side-look spam)."""
+    figs = {"hero": {"at": [0, 0, 0], "facing": 0, "look": "cam"},
+            "mom": {"at": [6, 0, 0], "facing": 0, "look": "cam"}}
+    figs["hero"]["look"] = "mom"
+    autokey = {"cast": dict(BASE_CAST, mom={"mob": "player", "h": 1.8}), "maxCuts": 3,
+               "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot(cam={"shot": "face_closeup", "subject": "hero"}, figs=figs)}}
+    proj = _project(tmp, "fixture-sidelook", ["I looked at her across the square."], autokey)
+    fails, _ = check(proj)
+    hit = any("looking away" in f for f in fails)
+    _report("law 8: tight solo side-look is a FAIL", hit, "\n".join(fails))
+
+
+def fixture_doc_hook(tmp: Path) -> None:
+    """'In this video we will...' throat-clearing opener."""
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot()}}
+    proj = _project(tmp, "fixture-hook", ["In this video we will explore the mine."], autokey)
+    fails, _ = check(proj)
+    hit = any("opening hook" in f for f in fails)
+    _report("law 9: documentary opener is a FAIL", hit, "\n".join(fails))
+
+
+def fixture_auto_talk() -> None:
+    """The builder's safety net: dialogue gets a 'talk' act even if the author forgot."""
+    sb = ShotBuilder("in-this-town", cast=BASE_CAST, default_set="town-day",
+                     cues={"01": '"What is in the box?" he asked.'})
+    sb.add_shot("01", shot="medium", subject="hero", card="box beat",
+                figs={"hero": {"at": [0, 0, 0], "facing": 0, "look": "cam"}},
+                acts={"hero": [{"kind": "headDrop", "f": 0}]})
+    kinds = [a["kind"] for a in sb.shots["01"]["acts"]["hero"]]
+    _report("builder: auto-adds 'talk' on a quoted line", "talk" in kinds, str(kinds))
+
+    sb2 = ShotBuilder("in-this-town", cast=BASE_CAST, default_set="town-day",
+                      cues={"01": "Meow. Meow. Meow."})
+    sb2.add_shot("01", shot="medium", subject="hero", card="cat sound",
+                 figs={"hero": {"at": [0, 0, 0], "facing": 0, "look": "cam"}},
+                 acts={"hero": [{"kind": "nod", "f": 0}]})
+    kinds2 = [a["kind"] for a in sb2.shots["01"]["acts"]["hero"]]
+    _report("builder: does NOT auto-talk an animal sound", "talk" not in kinds2, str(kinds2))
+
+
+def fixture_at_word_on_body() -> None:
+    """contract helper: word_present handles inflection but not invention."""
+    ok1 = dc.word_present("walk", "I walked home slowly.")
+    ok2 = dc.word_present("cat", "Cats scare creepers.")
+    ok3 = not dc.word_present("lantern", "Cats scare creepers.")
+    _report("contract: word_present resolves stems, rejects absent words", ok1 and ok2 and ok3)
+
+
+def fixture_human_speech() -> None:
+    ok = (dc.quotes_are_spoken('"Gunpowder!" I said.') and
+          not dc.quotes_are_spoken("Meow. Meow. Meow.") and
+          not dc.quotes_are_spoken("The cat just sat there.") and
+          not dc.quotes_are_spoken("Nobody answered. So he built all night, alone.") and
+          dc.quotes_are_spoken('Then he said, "Keep it warm till I am back."'))
+    _report("contract: dialogue detection separates speech from sounds", ok)
+
+
+def main() -> int:
+    print("director contract regression suite\n")
+    tmp = Path(tempfile.mkdtemp(prefix="direction-"))
+    try:
+        run = [
+            fixture_good_film, fixture_ventriloquist, fixture_believe_me_bro,
+            fixture_wallpaper_beat, fixture_snap_motion, fixture_missing_word,
+            fixture_sidelook, fixture_doc_hook,
+        ]
+        for fn in run:
+            try:
+                fn(tmp)
+            except Exception:
+                _report(fn.__name__, False, traceback.format_exc())
+        for fn in (fixture_auto_talk, fixture_at_word_on_body, fixture_human_speech):
+            try:
+                fn()
+            except Exception:
+                _report(fn.__name__, False, traceback.format_exc())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    print(f"\n{PASS} passed, {FAIL} failed")
+    return 0 if FAIL == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -15,6 +15,9 @@ from __future__ import annotations
 import json
 import math
 import re
+import sys
+
+import director_contract as dc
 from pathlib import Path
 
 SAFE_BLOCKS: dict[str, str] = {
@@ -419,7 +422,8 @@ class Stage:
 class ShotBuilder:
     """Safe continuous shot choreography builder with automatic guardrails for weaker models."""
 
-    def __init__(self, topic: str = "in-this-town", cast: dict | None = None, default_set: str = "main") -> None:
+    def __init__(self, topic: str = "in-this-town", cast: dict | None = None, default_set: str = "main",
+                 slug: str | None = None, cues: dict[str, str] | None = None) -> None:
         if topic not in TOPIC_CONFIGS:
             raise ValueError(f"Unknown topic '{topic}'. Use one of: {sorted(TOPIC_CONFIGS)}")
         self.topic = topic
@@ -440,6 +444,32 @@ class ShotBuilder:
         self._prev_zone: tuple[str, int, int] | None = None
         self._zone_streak: int = 0
         self._zone_counts: dict[tuple[str, int, int], int] = {}
+        # narration lines for this film, used by the auto-talk / auto-expression safety nets.
+        # Populated from projects/<slug>/narration.md when the caller passes `slug=` (recommended).
+        self._cues: dict[str, str] = {}
+        if cues:
+            self._cues = dict(cues)
+        elif slug:
+            for base in (Path(__file__).resolve().parents[1] / "projects", Path.cwd() / "projects"):
+                nar = base / slug / "narration.md"
+                if nar.is_file():
+                    self._cues = dc.parse_narration(nar)
+                    break
+
+    def _framed_actor(self, subject, figs: dict) -> str | None:
+        """The person id a shot is framed on, for auto-talk / auto-expression."""
+        if isinstance(subject, str):
+            s = subject.replace("face:", "").strip()
+            if s in figs:
+                return s
+            if s.startswith(("two:", "group:")):
+                for part in s.split(":", 1)[1].split(","):
+                    part = part.strip()
+                    if part in figs:
+                        return part
+        if figs:
+            return next(iter(figs))
+        return None
 
     @staticmethod
     def _shift_f(f: int | str, delta: int) -> int | str:
@@ -682,6 +712,10 @@ class ShotBuilder:
                  cam_overrides: dict | None = None) -> None:
         figs = {k: dict(v) for k, v in (figs or {}).items()}
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
+        # Contract law 5 (safety net): a line that quotes an actor gets a `talk` act on that actor
+        # unless the author already keyed one. This is the difference between a film and a
+        # ventriloquist dummy; authors may still override by keying talk themselves.
+        cue_txt = self._cues.get(sid)
         raw = {k: v for k, v in (raw or {}).items()}
         clean_props: list[dict] = []
         for p in (props or []):
@@ -737,6 +771,16 @@ class ShotBuilder:
         # Compile high-level physical interactions ("pickup", "handoff", "equip", "open_chest", "open_door")
         if actions:
             self._compile_actions(sid, actions, figs, acts, props, raw)
+
+        # Auto-talk safety net (contract law 5): a quoted/dialogue line must move a mouth. If the
+        # author keyed none, key one on the actor the shot is framed on. Authors can opt out with
+        # `raw={"no_auto_talk": True}` when a line is deliberately voice-over with nobody speaking.
+        if cue_txt and dc.quotes_are_spoken(cue_txt) and not raw.get("no_auto_talk"):
+            if not any(a.get("kind") == "talk" for al in acts.values() for a in al):
+                guess = self._framed_actor(subject, figs)
+                if guess:
+                    acts.setdefault(guess, []).append({"f": 0, "kind": "talk", "len": 9999})
+                    print(f"[safecraft] Shot {sid}: auto-added 'talk' to '{guess}' (dialogue line, no mouth keyed).")
 
         # Guard 0: validate canonical act kinds, player-only crouch & facial expressions
         for afid, alist in acts.items():
@@ -1059,6 +1103,23 @@ class ShotBuilder:
                             f"Shot {sid}: '{fid}' teleported {jump:.1f}m ON CAMERA ({p0} -> {s0}) without cut=True! "
                             f"Either start at 'prev' ({p0}) and walk with 'walk': {{'via': ['prev', {s0}]}} or set cut=True."
                         )
+        # Contract law 6: nobody stands still. A shot where every figure is a statue (no walk, no
+        # keys, no act) is the "dead statue" film the owner keeps rejecting. Warn loudly here so the
+        # author sees it while writing, in addition to preflight's FAIL.
+        _is_move = lambda fs: bool(fs.get("walk")) or (isinstance(fs.get("keys"), list) and len(fs["keys"]) >= 2)
+        _acting_ids = {fid for fid, al in acts.items() if al}
+        if figs and not any(_is_move(fs) for fs in figs.values()) and not _acting_ids:
+            print(
+                f"[safecraft WARN] Shot {sid}: every figure is a statue (no walk, no keys, no act). "
+                "Viewers read stills as 'the video is broken' — add acting, a step, or interactive FX."
+            )
+        _inert = [fid for fid, fs in figs.items() if fid not in _acting_ids and not _is_move(fs)]
+        if len(_inert) >= 3 and len(figs) >= 4:
+            print(
+                f"[safecraft WARN] Shot {sid}: {len(_inert)} of {len(figs)} figures are inert props "
+                f"({_inert}) — give the background crowd something to do (a turn, a step, a gesture)."
+            )
+
         end_pos: dict[str, list[float]] = {}
         for fid, fspec in figs.items():
             via = fspec.get("walk", {}).get("via") or []
