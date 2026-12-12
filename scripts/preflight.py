@@ -428,6 +428,14 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                      f"`at` or `heldBy` (the schema wants exactly one)")
             if not any(k in _pp for k in ("item", "block", "chest")):
                 fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has none of item/block/chest — nothing to draw")
+            # PropPlacement is a z.strictObject: an unknown key is a hard VOXEL_SCHEMA error
+            # ("Unrecognized key: keys"). A prop is a static placement — animate motion with raw.items,
+            # not by keying the prop.
+            _unknown = sorted(set(_pp) - {"id", "item", "block", "chest", "open", "at", "heldBy", "facing", "scale"})
+            if _unknown:
+                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has unknown key(s) {_unknown} — PropPlacement "
+                     f"is strict (id/item/block/chest/open/at/heldBy/facing/scale). Animate a moving prop "
+                     f"with raw.items or raw.blockfx instead of keying it")
 
         if ak.get("shader") and ak["shader"] not in VALID_SHADERS:
             fail(f"autokey.json invalid shader '{ak['shader']}' (valid: {sorted(VALID_SHADERS)})")

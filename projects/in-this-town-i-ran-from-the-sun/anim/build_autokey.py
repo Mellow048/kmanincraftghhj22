@@ -165,10 +165,9 @@ def build(proj_dir: Path) -> Film:
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "shock"},
                       {"kind": "armsUp", "f": 16, "len": 22},
                       {"kind": "panicJump", "f": 26}]},
-        props=[{"id": "bucket", "item": "water_bucket", "at": [-9.0, 2.4, 0.4], "facing": 0,
-                "keys": [{"f": 0, "at": [-9.0, 2.4, 0.4]},
-                         {"f": 12, "at": [-9.2, 1.4, 1.0]},
-                         {"f": 24, "at": [-9.0, 0.0, 1.8]}], "heldBy": None}],
+        # The bucket's fall is the raw.items fountain below (props are static placements: the
+        # PropPlacement schema is strict and has no `keys`).
+        props=[{"id": "bucket", "item": "water_bucket", "at": [-9.0, 2.4, 0.4], "facing": 0, "heldBy": None}],
         raw={"sunAim": {"elKeys": [[0, 60], ["end", 56]]},
              "items": [{"item": "water_bucket", "from": [-9.2, 2.2, 0.4], "land": [-9.0, 0.0, 1.8],
                         "f": 2, "dur": 24}]},

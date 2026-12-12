@@ -579,8 +579,7 @@ def build(proj_dir: Path) -> None:
                       {"kind": "expr", "f": 0, "expr": "shock"},
                       {"kind": "backWalk", "f": 4, "len": 22}],
               "cat": [{"kind": "sit", "f": 0}]},
-        props=[{"id": "crate", "block": "oak_planks", "at": [5.6, 0.0, 2.6], "facing": 0, "scale": 2.2,
-                "keys": [{"f": 0, "at": [5.6, 0.0, 2.6]}]},
+        props=[{"id": "crate", "block": "oak_planks", "at": [5.6, 0.0, 2.6], "facing": 0, "scale": 2.2},
                {"id": "fishbait", "item": "cod", "at": [5.6, 0.0, 2.6], "facing": 0}],
         raw={"tags": ["ignore:cat@0-end"], "shake": [[0, 0.16, 6]]},
         cam=dict(fov=48, fov_to=44, elevation=8, elevation_to=4, azimuth=-26, azimuth_to=-10),
@@ -675,7 +674,7 @@ def build(proj_dir: Path) -> None:
         acts={"kid": [{"kind": "expr", "f": 2, "expr": "shock"}],
               "mum": [{"kind": "armsUp", "f": 2, "len": 20}, {"kind": "expr", "f": 0, "expr": "shock"}]},
         props=[{"id": "crate", "block": "oak_planks", "at": [6.4, 0.0, 2.6], "facing": 24, "scale": 2.2,
-                "keys": [{"f": 0, "at": [6.4, 0.0, 2.6]}]}],
+}],
         cam=dict(fov=54, fov_to=49, elevation=8, elevation_to=5, azimuth=-14, azimuth_to=6),
         compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.06}], "open": False})
 
@@ -818,8 +817,7 @@ def build(proj_dir: Path) -> None:
               "cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"}},
         acts={"elder": [{"kind": "place", "f": 0, "target": [7.9, 0.1, 3.2], "len": 30}],
               "cat": [{"kind": "sit", "f": 0}]},
-        props=[{"id": "stick", "block": "oak_log", "at": [7.9, 0.02, 3.2], "facing": 90, "scale": 0.9,
-                "keys": [{"f": 0, "at": [8.3, 0.02, 3.2]}, {"f": 30, "at": [7.6, 0.02, 3.2]}]}],
+        props=[{"id": "stick", "block": "oak_log", "at": [7.9, 0.02, 3.2], "facing": 90, "scale": 0.9}],
         # lens almost on the floor: the stick fills the frame, the elder's head comes in from the top
         cam=dict(fov=50, fov_to=42, elevation=-24, elevation_to=-14, azimuth=-14, azimuth_to=0),
         compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
