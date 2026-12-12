@@ -69,4 +69,10 @@ if __name__ == "__main__":
         print(sc.stdout.rstrip() + "\n  ^ not the keyer's to fix: report as NEW (mc-builder world re-stages)")
     if "--no-gate" not in av and keyed:
         r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(keyed)], cwd=core.ROOT)
+        if r.returncode and os.environ.get("GATE_LOG"):
+            # TEMP DEBUG: keep the gate's findings on the branch (CI logs are not reachable from the sandbox)
+            log = Path(os.environ["GATE_LOG"])
+            out = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(keyed)],
+                                 cwd=core.ROOT, capture_output=True, text=True)
+            log.write_text(f"exit {r.returncode}\n{out.stdout}\n{out.stderr}", encoding="utf-8")
         raise SystemExit(r.returncode)
