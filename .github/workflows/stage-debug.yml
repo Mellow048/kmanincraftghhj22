@@ -1,9 +1,8 @@
 name: Debug stage
 on:
-  workflow_dispatch:
-    inputs:
-      slug:
-        required: true
+  push:
+    paths:
+      - ".ci-trigger"
 permissions:
   contents: write
 jobs:
@@ -26,7 +25,7 @@ jobs:
           set +e
           LOG=/tmp/stage.log
           : > $LOG
-          for f in projects/${{ inputs.slug }}/sets/*.voxel.json; do
+          for f in projects/in-this-town-the-bell-rings-a-day-early/sets/*.voxel.json; do
             id=$(basename "$f" .voxel.json)
             echo "=== set $id" >> $LOG
             node src/director/mc.ts mc-stage "$f" --out "/tmp/stage/$id" >> $LOG 2>&1
@@ -35,12 +34,12 @@ jobs:
           echo "=== stage_composition" >> $LOG
           python3 scripts/stage_composition.py InThisTownTheBellRingsADayEarly --no-gate >> $LOG 2>&1
           echo "exit=$?" >> $LOG
-          tail -c 40000 $LOG > "projects/${{ inputs.slug }}/CI-STAGE-LOG.txt"
+          tail -c 40000 $LOG > "projects/in-this-town-the-bell-rings-a-day-early/CI-STAGE-LOG.txt"
           exit 0
       - name: publish the log on the branch
         run: |
           git config user.name "ci-debug"
           git config user.email "ci-debug@local"
-          git add "projects/${{ inputs.slug }}/CI-STAGE-LOG.txt"
+          git add "projects/in-this-town-the-bell-rings-a-day-early/CI-STAGE-LOG.txt"
           git commit -m "ci: staging debug log" || true
           git push
