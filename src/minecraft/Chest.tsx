@@ -14,7 +14,7 @@ import type { CBlock, ChestSpec } from "./types";
 
 const K = (x: number, y: number, z: number) => `${x},${y},${z}`;
 const protoParts: { base?: THREE.Group; lid?: THREE.Group } = {};
-const chestParts = (fx: FxTex) => {
+export const chestParts = (fx: FxTex) => {
   if (!protoParts.base) {
     const mk = (key: string, elements: ReturnType<typeof chestBottomElements>) => {
       const b: CBlock = { key, id: "chest", shape: "model", layer: "cutout", tint: null, rotX: 0, rotY: 0, light: 0, positions: [], elements };

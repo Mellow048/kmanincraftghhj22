@@ -152,7 +152,10 @@ export const compileSet = (setRaw: unknown, m: McManifest, cfg: McConfig = loadM
   const items = m.items as unknown as Record<string, { kind: string; layers?: string[]; blockModel?: string }>;
   const props: CompiledWorld["props"] = set.props.map((p) => {
     const out: CompiledWorld["props"][number] = { ...(p as CompiledWorld["props"][number]) };
-    if (p.block !== undefined) {
+    if ((p as { chest?: boolean }).chest) {
+      // a chest prop is drawn by Actors.tsx (ChestParts) with a working lid: no block model to resolve
+      out.chest = true; out.open = (p as { open?: number | [number, number][] }).open;
+    } else if (p.block !== undefined) {
       const r = parseBlockRef(p.block)!;
       const b = m.blocks[r.id];
       if (!b) throw new Error(`prop "${p.id}": unknown block ${r.id} (run mc-validate first)`);

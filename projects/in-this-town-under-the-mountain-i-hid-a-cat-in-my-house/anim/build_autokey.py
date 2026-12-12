@@ -268,7 +268,7 @@ def build(proj_dir: Path) -> None:
         figs={"kid": f.place("kid", [-12.2, 0.0, 3.6], face=[-14.0, 0.6, 1.5], look=[-14.0, 0.6, 1.6], set_name=C, cut=True)},
         acts={"kid": [{"kind": "reach", "f": "@box", "target": [-14.0, 0.7, 1.5], "len": 24},
                       {"kind": "expr", "f": "@box", "expr": "happy"}]},
-        props=[{"id": "bigbox", "block": "chest", "at": [-14.0, 0.0, 1.5], "facing": 20, "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "at": [-14.0, 0.0, 1.5], "facing": 20, "scale": 1.5}],
         cam=dict(fov=48, fov_to=44, elevation=12, elevation_to=8, azimuth=-40, azimuth_to=-26),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
 
@@ -278,7 +278,7 @@ def build(proj_dir: Path) -> None:
         card="He carries the box out: held prop in the mouth, tracked from the house to the tunnel",
         figs={"kid": f.walk("kid", [-6.4, 0.0, 4.3], frames=52, gait="run", look=[20.0, 1.6, -4.0])},
         acts={"kid": [{"kind": "expr", "f": 4, "expr": "happy"}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         cam=dict(fov=58, fov_to=54, elevation=12, elevation_to=8, azimuth=-30, azimuth_to=-6),
         compose={"see": [{"id": "kid", "f": [6, "end"]}], "open": False})
 
@@ -290,8 +290,8 @@ def build(proj_dir: Path) -> None:
               "cat": {"at": [-6.6, 0.0, -4.6], "facing": -74, "look": "cam"}},
         acts={"kid": [{"kind": "punch", "f": "@side", "target": [-6.0, 0.7, -4.0], "len": 26}],
               "cat": [{"kind": "sit", "f": 0}]},
-        props=[{"id": "bigbox", "block": "chest", "at": [-6.0, 0.0, -4.0], "facing": -30, "scale": 1.5,
-                "keys": [{"f": 0, "roll": 0.0}, {"f": 26, "roll": 1.45}, {"f": 34, "roll": 1.5}]}],
+        props=[{"id": "bigbox", "chest": True, "at": [-6.0, 0.0, -4.0], "facing": -30, "scale": 1.5,
+                "open": 0.55}],
         raw=dict(RAIN),
         cam=dict(fov=46, fov_to=42, elevation=10, elevation_to=6, azimuth=-30, azimuth_to=-14),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
@@ -304,8 +304,8 @@ def build(proj_dir: Path) -> None:
               "kid": {"at": [-4.6, 0.0, -2.6], "facing": f.face_to([-4.6, 0, -2.6], [-6.6, 0, -4.6]), "look": "cat"}},
         acts={"cat": [{"kind": "sit", "f": 56}, {"kind": "nod", "f": 62, "len": 20}],
               "kid": [{"kind": "expr", "f": 26, "expr": "happy"}]},
-        props=[{"id": "bigbox", "block": "chest", "at": [-6.0, 0.0, -4.0], "facing": -30, "scale": 1.5,
-                "keys": [{"f": 0, "roll": 1.5}]}],
+        props=[{"id": "bigbox", "chest": True, "at": [-6.0, 0.0, -4.0], "facing": -30, "scale": 1.5,
+                "open": 0.85}],
         raw=dict(RAIN),
         cam_overrides={"shots": [
             {"shot": "three_quarter", "move": "hold", "subject": {"at": [-6.0, 0.45, -4.0], "facing": 0,
@@ -322,8 +322,8 @@ def build(proj_dir: Path) -> None:
         card="The lid closes on camera: kid nudges with his foot, lid keys shut, cat inside",
         figs={"kid": {"at": [-4.6, 0.0, -2.6], "facing": -36, "look": [-6.0, 0.5, -4.0]}},
         acts={"kid": [{"kind": "tap", "f": "@shut", "target": [-6.0, 0.5, -4.0], "len": 20}]},
-        props=[{"id": "bigbox", "block": "chest", "at": [-6.0, 0.0, -4.0], "facing": -30, "scale": 1.5,
-                "keys": [{"f": 0, "lid": 0}, {"f": 20, "lid": 1}]}],
+        props=[{"id": "bigbox", "chest": True, "at": [-6.0, 0.0, -4.0], "facing": -30, "scale": 1.5,
+                "open": [[0, 0.85], [20, 0.0]]}],
         raw={**RAIN, "tags": ["ignore:cat@0-end"]},
         cam=dict(fov=44, fov_to=40, elevation=8, elevation_to=4, azimuth=-20, azimuth_to=-6),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
@@ -334,7 +334,7 @@ def build(proj_dir: Path) -> None:
         card="Carrying the shut box home: real weight, tracked past the gate lamps toward the tunnel",
         figs={"kid": f.walk("kid", [3.0, 0.0, -1.6], frames=50, look=[20.0, 1.6, -4.0])},
         acts={"kid": [{"kind": "nod", "f": 10, "len": 18}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw=dict(RAIN),
         cam=dict(fov=56, fov_to=52, elevation=10, elevation_to=6, azimuth=-56, azimuth_to=-34),
         compose={"see": [{"id": "kid", "f": [6, "end"]}], "open": False})
@@ -346,7 +346,7 @@ def build(proj_dir: Path) -> None:
         figs={"kid": f.walk("kid", [1.0, 0.0, -0.4], frames=36)},
         acts={"kid": [{"kind": "doubleTake", "f": "@meow", "len": 22}],
               "cat": [{"kind": "sit", "f": 0}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw={**RAIN, "tags": ["ignore:cat@0-end"]},
         cam=dict(fov=40, fov_to=36, elevation=6, elevation_to=2, azimuth=-18, azimuth_to=-4),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
@@ -360,7 +360,7 @@ def build(proj_dir: Path) -> None:
         acts={"elder": [{"kind": "doubleTake", "f": "@turned", "len": 26},
                         {"kind": "headDrop", "f": "@box", "len": 18}],
               "kid": [{"kind": "expr", "f": "@box", "expr": "worried"}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw=dict(RAIN),
         cam=dict(fov=46, fov_to=42, elevation=6, elevation_to=2, azimuth=-64, azimuth_to=-48),
         compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
@@ -373,7 +373,7 @@ def build(proj_dir: Path) -> None:
               "kid": {"at": [1.0, 0.0, -0.4], "facing": -92, "look": "elder"}},
         acts={"elder": [{"kind": "point", "f": "@box", "target": [1.0, 0.9, -0.4], "len": 26}],
               "kid": [{"kind": "expr", "f": 4, "expr": "shock"}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw=dict(RAIN),
         speak="elder",
         cam_overrides={"shots": [
@@ -394,7 +394,7 @@ def build(proj_dir: Path) -> None:
         acts={"kid": [{"kind": "expr", "f": 2, "expr": "happy"},
                       {"kind": "bounce", "f": "@lots", "n": 2, "every": 10, "hop": 0.10}],
               "elder": [{"kind": "armsCrossed", "f": 6, "len": 9999}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw={**RAIN, "shake": [[0, 0.03, "@lots"]]},
         speak="kid",
         cam=dict(fov=46, fov_to=42, elevation=4, elevation_to=2, azimuth=-30, azimuth_to=-14),
@@ -409,7 +409,7 @@ def build(proj_dir: Path) -> None:
         acts={"elder": [{"kind": "armsCrossed", "f": 0, "len": 9999},
                         {"kind": "headShake", "f": "@meow", "len": 24}],
               "kid": [{"kind": "expr", "f": 4, "expr": "worried"}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw=dict(RAIN),
         speak="elder",
         cam=dict(elevation=2, elevation_to=-1, fov=40, fov_to=36, azimuth=-64, azimuth_to=-50),
@@ -425,7 +425,7 @@ def build(proj_dir: Path) -> None:
                       {"kind": "point", "f": "@holes", "target": [1.0, 0.4, -0.4], "len": 22}],
               "elder": [{"kind": "armsCrossed", "f": 0, "len": 9999},
                         {"kind": "headShake", "f": "@holes", "len": 26}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw=dict(RAIN),
         speak="kid",
         cam=dict(fov=48, fov_to=44, elevation=6, elevation_to=3, azimuth=-40, azimuth_to=-26),
@@ -440,7 +440,7 @@ def build(proj_dir: Path) -> None:
         acts={"elder": [{"kind": "headDrop", "f": "@stared", "len": 34}],
               "kid": [{"kind": "headDrop", "f": "@walked", "len": 26},
                       {"kind": "expr", "f": "@walked", "expr": "worried"}]},
-        props=[{"id": "bigbox", "block": "chest", "heldBy": "kid", "scale": 1.5}],
+        props=[{"id": "bigbox", "chest": True, "heldBy": "kid", "scale": 1.5}],
         raw=dict(RAIN),
         cam=dict(fov=54, fov_to=49, elevation=8, elevation_to=5, azimuth=-24, azimuth_to=-8),
         compose={"see": [{"id": "elder", "f": [4, "end"]}, {"id": "kid", "f": [4, "end"]}], "open": False})
@@ -453,10 +453,7 @@ def build(proj_dir: Path) -> None:
                              set_name=C, cut=True)},
         acts={"kid": [{"kind": "punch", "f": "@bed", "target": [-12.2, 0.5, 1.5], "len": 30},
                       {"kind": "headDrop", "f": 40, "len": 24}]},
-        props=[{"id": "bigbox", "block": "chest", "scale": 1.5,
-                "at": [-11.2, 0.0, 2.6], "facing": 20,
-                "keys": [{"f": 0, "at": [-11.2, 0.0, 2.6], "facing": 20},
-                         {"f": 34, "at": [-12.2, 0.0, 1.5], "facing": -14}]}],
+        props=[{"id": "bigbox", "chest": True, "scale": 1.5, "at": [-12.2, 0.0, 1.5], "facing": 20}],
         cam=dict(fov=46, fov_to=42, elevation=14, elevation_to=10, azimuth=-34, azimuth_to=-18),
         compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
 
@@ -469,8 +466,8 @@ def build(proj_dir: Path) -> None:
         acts={"kid": [{"kind": "reach", "f": 0, "target": [-11.4, 0.5, 2.4], "len": 22}],
               "cat": [{"kind": "bounce", "f": "@jumped", "n": 1, "every": 1, "hop": 0.34},
                       {"kind": "sit", "f": "@curled"}]},
-        props=[{"id": "bigbox", "block": "chest", "scale": 1.5,
-                "at": [-11.4, 0.0, 2.4], "facing": 30, "keys": [{"f": 0, "lid": 0}, {"f": 12, "lid": 1}]}],
+        props=[{"id": "bigbox", "chest": True, "scale": 1.5,
+                "at": [-11.4, 0.0, 2.4], "facing": 30, "open": [[0, 0.0], [12, 0.9]]}],
         cam_overrides={"shots": [
             {"shot": "closeup", "move": "hold", "subject": {"at": [-11.4, 0.5, 2.4], "facing": 0,
              "h": 1.0, "min_d": 2.8}, "start": 0, "end": "@jumped", "size": "close",

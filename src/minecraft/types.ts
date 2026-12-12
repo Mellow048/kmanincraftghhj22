@@ -74,6 +74,8 @@ export type CompiledWorld = {
   props: {
     id: string; item?: string; block?: string; at: [number, number, number] | null; heldBy: string | null; facing: number; scale?: number;
     sprite?: string; model?: CBlock;
+    /** draw the real chest model with a working lid (block: "chest" has no geometry of its own) */
+    chest?: boolean; open?: number | [number, number][];
   }[];
   /** cast cards: layers are paths under public/ (staticFile), drawn bottom first; none = a toon figure */
   characters: { id: string; at: [number, number, number]; look: "camera" | "left" | "right"; layers?: string[]; outline?: number; outfit?: { jacket?: string; pants?: string; boots?: string; skin?: string; hat?: "hair" | "cap" | "tophat" | "bonnet" | "diamond_helmet"; armor?: "diamond"; hair?: string; cap?: string } }[];

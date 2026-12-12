@@ -5,7 +5,9 @@ import React, { useCallback, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { KEY_FPS, useMcFrame } from "./mcTime";
 import type { CBlock, CompiledWorld } from "./types";
-import { blockGeometry } from "./geometry";
+import { CHEST_TEX, blockGeometry } from "./geometry";
+import { chestParts } from "./Chest";
+import { useFxTextures } from "./fxTextures";
 import { makeMaterial, type LoadedWorld } from "./VoxelWorld";
 import { Mob, type Bend, type HeldGrip } from "./mobs/Mob";
 import type { Act } from "./mobs/acts";
@@ -298,6 +300,7 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
 
 const RestingProp: React.FC<{ p: Prop; lw: LoadedWorld; age: number; cue?: PropCue }> = ({ p, lw, age, cue }) => {
   const obj = useMemo(() => propObject(p, lw, 1, false), [p, lw]);
+  if (p.chest && p.at && !cue?.hidden) return <ChestProp p={p} cue={cue} />;
   if (!obj || !p.at || cue?.hidden) return null;
   if (cue?.at) return <group position={cue.at} rotation={cue.rot ?? [0, 0, 0]}><primitive object={obj} /></group>;
   const yaw = (-p.facing * Math.PI) / 180;
@@ -309,6 +312,54 @@ const RestingProp: React.FC<{ p: Prop; lw: LoadedWorld; age: number; cue?: PropC
       <primitive object={obj} />
     </group>
   );
+};
+
+/** the chest model (base + hinged lid), built once from the shared chest geometry */
+const ChestParts: React.FC<{ open: number }> = ({ open }) => {
+  const fx = useFxTextures();
+  const parts = useMemo(() => (fx && fx.tex[CHEST_TEX] ? chestParts(fx) : null), [fx]);
+  if (!parts) return null;
+  return (
+    <>
+      <primitive object={parts.base} />
+      <group position={[0, 9 / 16, 7 / 16]} rotation={[-open * Math.PI * 0.44, 0, 0]}>
+        <group position={[0, -9 / 16, -7 / 16]}>
+          <primitive object={parts.lid} />
+        </group>
+      </group>
+    </>
+  );
+};
+
+/** A chest as a *prop you can see and open*. `{block: "chest"}` compiles to no geometry at all (the game draws a
+ *  chest as a block entity), so an author asking for "a big box" used to get an invisible prop. A prop with
+ *  `chest: true` draws the real chest model here, with `open` keys ([frame, 0..1]) driving the lid — the beat
+ *  "she climbs into the box", "he shuts the lid", "it is empty inside" only reads if the lid visibly moves. */
+const ChestProp: React.FC<{ p: Prop; cue?: PropCue }> = ({ p, cue }) => {
+  const frame = useMcFrame();
+  const sc = p.scale ?? 1;
+  const open = typeof p.open === "number" ? p.open : evalChestOpen(p.open, frame);
+  const pos: [number, number, number] = cue?.at ?? p.at!;
+  const yaw = cue?.rot ? cue.rot[1] : (-p.facing * Math.PI) / 180;
+  const roll = cue?.rot ? cue.rot[2] : 0;
+  return (
+    <group position={[pos[0], pos[1], pos[2]]} rotation={[0, yaw, roll]} scale={sc}>
+      <ChestParts open={open} />
+    </group>
+  );
+};
+
+/** eval chest `open` keys ([frame, k], eased) — the same shape as the world-level ChestSpec */
+const evalChestOpen = (keys: number | [number, number][] | undefined, frame: number): number => {
+  if (keys === undefined) return 0;
+  if (typeof keys === "number") return keys;
+  if (!keys.length) return 0;
+  if (frame <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [f0, v0] = keys[i], [f1, v1] = keys[i + 1];
+    if (frame <= f1) { const u = (frame - f0) / Math.max(1, f1 - f0); return v0 + (v1 - v0) * (u * u * (3 - 2 * u)); }
+  }
+  return keys[keys.length - 1][1];
 };
 
 /** per-frame acting for a cast member (McShort drives these from the plan's events): face, extra blink, body, held-item swing */

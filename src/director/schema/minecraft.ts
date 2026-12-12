@@ -82,13 +82,18 @@ export const PropPlacement = z.strictObject({
   /** exactly one of item (a flat item sprite or a block item) or block (a small block model, e.g. a TNT on a table) */
   item: z.string().regex(/^[a-z0-9_]+$/).optional(),
   block: BlockRef.optional(),
+  /** draw the real chest model with a working lid; `block: "chest"` alone compiles to no geometry at all,
+   *  because the game draws chests as block entities (see Chest.tsx) */
+  chest: z.boolean().optional(),
+  /** lid openness 0..1, or [frame, 0..1] keys */
+  open: z.union([z.number(), z.array(z.tuple([z.number(), z.number()]))]).optional(),
   /** where it rests; null when a character or mob holds it */
   at: Vec3.nullable(),
   /** the character or mob instance holding it */
   heldBy: Slug.nullable(),
   facing: Facing,
   scale: z.number().positive().max(4).optional(),
-}).refine((p) => (p.item === undefined) !== (p.block === undefined), { message: "a prop is exactly one of item or block", path: ["item"] })
+}).refine((p) => (p.chest === true ? p.item === undefined : (p.item === undefined) !== (p.block === undefined)), { message: "a prop is exactly one of item or block (or a chest)", path: ["item"] })
   .refine((p) => (p.at === null) !== (p.heldBy === null), { message: "a prop either rests somewhere (at) or is held (heldBy)", path: ["at"] });
 export type PropPlacement = z.infer<typeof PropPlacement>;
 
