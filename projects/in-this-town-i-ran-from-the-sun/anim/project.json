@@ -29,6 +29,5 @@
       "letterCase": "upper",
       "motion": "on-beat"
     }
-  },
-  "frameworkVersion": 2
+  }
 }
