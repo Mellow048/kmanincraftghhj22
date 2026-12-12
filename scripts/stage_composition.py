@@ -77,7 +77,17 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     cmd = [sys.executable, str(ROOT / "scripts" / "mcshort" / "build.py"), slug, "--base", base]
     if no_gate:
         cmd.append("--no-gate")
-    subprocess.run(cmd, cwd=ROOT, check=True)
+    # Capture the child's output: a bare CalledProcessError hides WHY the plan/direction build failed,
+    # and in CI that traceback is all a maintainer ever sees.
+    run = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    sys.stdout.write(run.stdout)
+    sys.stderr.write(run.stderr)
+    if run.returncode:
+        tail = (run.stderr or run.stdout or "").strip().splitlines()[-25:]
+        raise SystemExit(
+            f"stage_composition: mcshort/build.py failed for '{slug}' (exit {run.returncode}).\n"
+            "---- last lines of the plan/direction build ----\n" + "\n".join(tail)
+        )
 
     # Stage optional captions (words.json) & mixed audio (mix.mp3)
     out_base = stage_root / base
