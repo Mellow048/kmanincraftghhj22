@@ -687,7 +687,10 @@ def auto(sid, prefix=None):
     props = w_props + list(s.get("props") or [])         # e.g. [{"id": "pick", "item": "netherite_pickaxe", "heldBy": "griefer"}]: a held item
     if mobs or props:
         from mcshort.waves import cast_set
-        props = [{"at": None, "facing": 0, **p} for p in props]
+        # PropPlacement is a strictObject with `at` and `heldBy` BOTH required (nullable): a resting
+        # prop must carry heldBy: null and a held prop must carry at: null, or zod rejects the copy
+        # with "expected string/array, received undefined". Fill both, let an explicit value win.
+        props = [{"at": None, "heldBy": None, "facing": 0, **p} for p in props]
         env = cast_set(base, f"{prefix or SPEC.get('prefix', 'a')}{sid}", mobs=mobs, props=props)
         cells = _solid(env)
     note = "sketch ok" if use_sketch else "no fit"

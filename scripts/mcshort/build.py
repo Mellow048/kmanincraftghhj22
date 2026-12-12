@@ -68,5 +68,16 @@ if __name__ == "__main__":
     if sc.returncode:   # set staging is Wave A's: report it as NEW, never key around a stale set
         print(sc.stdout.rstrip() + "\n  ^ not the keyer's to fix: report as NEW (mc-builder world re-stages)")
     if "--no-gate" not in av and keyed:
-        r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(keyed)], cwd=core.ROOT)
-        raise SystemExit(r.returncode)
+        # Capture the gate's output: a bare exit code plus CI's log truncation once hid WHY the gate
+        # refused (the help text survived, the real message did not).
+        r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(keyed)],
+                           cwd=core.ROOT, capture_output=True, text=True)
+        sys.stdout.write(r.stdout)
+        if r.returncode:
+            tail = (r.stdout or "").strip().splitlines()
+            fails = [ln for ln in tail if ln.startswith("FAIL")] or tail[-12:]
+            sys.stderr.write(r.stderr)
+            raise SystemExit(
+                f"\nmcshort/build.py: staging gate refused {slug}/{base} "
+                f"({len(fails)} reported finding(s)):\n  " + "\n  ".join(fails[:12])
+            )

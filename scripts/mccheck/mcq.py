@@ -318,6 +318,13 @@ def main():
         print(__doc__)
         return
     c, rest = a[0], a[1:]
+    # `gate` runs the whole staging gate, so a TypeError raised anywhere inside it is a real bug in
+    # gate.py, NOT a bad command line. Re-labelling it "wrong arguments" plus dumping the 60-line
+    # help text buried the true message on CI (where a tail -c truncation kept only the help).
+    if c == "gate":
+        only = gate.sid_list(rest[1:]) or None
+        nf, _, _ = gate.run(rest[0], only, 3, "-v" in rest)
+        sys.exit(1 if nf else 0)
     try:
         if c == "words":
             cmd_words(*rest)
@@ -335,10 +342,6 @@ def main():
             cmd_keys(*rest)
         elif c == "acts":
             cmd_acts(*rest)
-        elif c == "gate":
-            only = gate.sid_list(rest[1:]) or None
-            nf, _, _ = gate.run(rest[0], only, 3, "-v" in rest)
-            sys.exit(1 if nf else 0)
         else:
             raise SystemExit(f"unknown command {c}\n{__doc__}")
     except TypeError as e:

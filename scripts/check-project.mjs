@@ -34,9 +34,12 @@ if (existsSync(manifest) && existsSync(projectsDir)) {
   }
 }
 
-// 3. Fast schema/FX/narration/sound preflight across all projects
+// 3. Fast schema/FX/narration/sound preflight
+//    CHECK_SCOPE=<slug|CompositionId> narrows it to the film being rendered. A bare run checks every
+//    project, so a single pre-existing FAIL in an unrelated film blocks an otherwise healthy render.
+const scope = process.env.CHECK_SCOPE;
 if (existsSync(path.join(ROOT, "scripts", "preflight.py"))) {
-  run("python3", [path.join(ROOT, "scripts", "preflight.py")]);
+  run("python3", [path.join(ROOT, "scripts", "preflight.py"), ...(scope ? [scope] : [])]);
 }
 
 console.log("check: OK");

@@ -421,11 +421,15 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             # mcshort/build.py normalises props as {"at": None, "facing": 0, **p} before staging, so a
             # HELD prop may legitimately omit `at` and a RESTING prop may omit `heldBy`. What the strict
             # PropPlacement schema actually needs is exactly one of them - the rest is filled in.
-            _has_at = "at" in _pp
-            _has_held = "heldBy" in _pp
-            if not _has_at and not _has_held:
-                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' is neither placed nor held — give it "
-                     f"`at` or `heldBy` (the schema wants exactly one)")
+            # Validate the prop the way mcshort/autokey.py:690 actually stages it:
+            #   props = [{"at": None, "heldBy": None, "facing": 0, **p} for p in props]
+            # so `at` / `heldBy` / `facing` may all be omitted in autokey.json and are filled in
+            # before cast_set(). Checking the RAW dict here would flag every such prop.
+            _n = {"at": None, "heldBy": None, "facing": 0, **_pp}
+            # the zod refine: exactly one of at / heldBy is null
+            if (_n.get("at") is None) == (_n.get("heldBy") is None):
+                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' must be exactly one of placed or held "
+                     f"(at={_n.get('at')!r}, heldBy={_n.get('heldBy')!r})")
             if not any(k in _pp for k in ("item", "block", "chest")):
                 fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has none of item/block/chest — nothing to draw")
             # PropPlacement is a z.strictObject: an unknown key is a hard VOXEL_SCHEMA error
@@ -965,6 +969,19 @@ def main() -> int:
         f, w = check_project(p, strict_flag=strict)
         all_fails.extend(f)
         all_warns.extend(w)
+        # The voxel PropPlacement schema is a strictObject and staging normalises props first, so a
+        # hand-rolled Python copy of the rules can drift from the real zod one (it did: `heldBy` is
+        # required-nullable, `keys` is fatal). Validate against the SAME schema mc-stage uses.
+        if (p / "anim" / "autokey.json").is_file():
+            _cp = ROOT / "scripts" / "check_props.mjs"
+            if _cp.is_file():
+                _r = subprocess.run(["node", str(_cp), p.name], cwd=ROOT, capture_output=True, text=True)
+                if _r.returncode == 2:
+                    all_warns.append(f"{p.name}: prop schema check unavailable ({(_r.stderr or '').strip()[:120]})")
+                elif _r.returncode != 0:
+                    for _ln in (_r.stderr or "").strip().splitlines():
+                        if _ln.strip():
+                            all_fails.append(f"{p.name}: {_ln.strip()}")
 
     # a rule can match the same problem through several paths; report each distinct line once
     all_fails = list(dict.fromkeys(all_fails))
