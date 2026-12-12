@@ -6248,12 +6248,12 @@
      "h": 1.1
     },
     "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": -2,
-    "elevation": -12,
-    "elevationTo": -6,
-    "fov": 44,
-    "fovTo": 38,
+    "azimuth": -14,
+    "azimuthTo": 0,
+    "elevation": -24,
+    "elevationTo": -14,
+    "fov": 50,
+    "fovTo": 42,
     "min_d": 3.2,
     "blend": 0.22
    },
@@ -6327,7 +6327,7 @@
      "block": "oak_log",
      "at": [
       7.9,
-      0.0,
+      0.02,
       3.2
      ],
      "facing": 90,
@@ -6337,7 +6337,7 @@
        "f": 0,
        "at": [
         8.3,
-        0.0,
+        0.02,
         3.2
        ]
       },
@@ -6345,7 +6345,7 @@
        "f": 30,
        "at": [
         7.6,
-        0.0,
+        0.02,
         3.2
        ]
       }

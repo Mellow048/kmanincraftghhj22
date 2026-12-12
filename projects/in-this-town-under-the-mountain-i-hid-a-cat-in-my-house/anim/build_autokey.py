@@ -818,9 +818,10 @@ def build(proj_dir: Path) -> None:
               "cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"}},
         acts={"elder": [{"kind": "place", "f": 0, "target": [7.9, 0.1, 3.2], "len": 30}],
               "cat": [{"kind": "sit", "f": 0}]},
-        props=[{"id": "stick", "block": "oak_log", "at": [7.9, 0.0, 3.2], "facing": 90, "scale": 0.9,
-                "keys": [{"f": 0, "at": [8.3, 0.0, 3.2]}, {"f": 30, "at": [7.6, 0.0, 3.2]}]}],
-        cam=dict(fov=44, fov_to=38, elevation=-12, elevation_to=-6, azimuth=-18, azimuth_to=-2),
+        props=[{"id": "stick", "block": "oak_log", "at": [7.9, 0.02, 3.2], "facing": 90, "scale": 0.9,
+                "keys": [{"f": 0, "at": [8.3, 0.02, 3.2]}, {"f": 30, "at": [7.6, 0.02, 3.2]}]}],
+        # lens almost on the floor: the stick fills the frame, the elder's head comes in from the top
+        cam=dict(fov=50, fov_to=42, elevation=-24, elevation_to=-14, azimuth=-14, azimuth_to=0),
         compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
 
     # 54 "He tried to poke the cat from a safe distance." The distance is the joke: he is leaning as far

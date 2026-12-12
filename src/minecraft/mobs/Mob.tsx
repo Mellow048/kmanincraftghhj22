@@ -27,6 +27,20 @@ import { activeBadge, badgeTexture, buildCrownMesh, buildExprPlane, buildGlasses
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
 
 /** the part tree as THREE groups (named), meshes per texture slot */
+/** the model-space y of the lowest point of a mob (its feet): the body is drawn up from here */
+export const feetOffsetPx = (model: MobModel): number => {
+  let low = 0;
+  const walk = (p: Part) => {
+    for (const c of p.cubes) low = Math.max(low, (p.at?.[1] ?? 0) + c.o[1] + c.s[1]);
+    for (const k of p.kids ?? []) walk(k);
+  };
+  for (const p of model.parts) walk(p);
+  // Every mob shipped before the cat was drawn against the constant 1.5 (a 24 px foot line); several
+  // of them measure 25-27 px because an armor/decor cube dips lower than the boots. Only a model that
+  // declares `feet` in its own model space gets a different pivot, so nothing old can shift.
+  return model.feet !== undefined ? model.feet * 16 : 24;
+};
+
 export const buildMob = (model: MobModel, slotTex: THREE.Texture[], slotTint: (string | undefined)[]) => {
   const parts = new Map<string, THREE.Group>();
   const build = (p: Part): THREE.Group => {
@@ -76,8 +90,10 @@ export const buildMob = (model: MobModel, slotTex: THREE.Texture[], slotTint: (s
     return grp;
   };
   // model space -> world: 180 deg about x (y up, the mob faces +z), feet at 0, 1 block = 16 px
+  // The pivot is the model's own lowest point, not a constant: a cat's legs are 32 px (as authored in the
+  // vanilla model) where a cow's are 24, and a hardcoded 1.5 lifted the cat off the floor by half a block.
   const root = new THREE.Group();
-  root.position.y = 1.5;
+  root.position.y = feetOffsetPx(model) / 16;
   root.rotation.x = Math.PI;
   root.scale.setScalar(1 / 16);
   for (const p of model.parts) root.add(build(p));

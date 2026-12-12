@@ -29,6 +29,9 @@ export type MobModel = {
   idle?: "witch" | "chicken" | "piglin" | "cat";
   /** recolour the skin's red pixels to this colour (keeps their shading): red belongs to one character in a short */
   noRed?: string;
+  /** the y of the feet in this model's own pixel space, when it is not the legacy 24 px foot line (the cat:
+   *  32 px, as the vanilla CatModel is authored). Every older model omits it and keeps the 1.5-block pivot. */
+  feet?: number;
   /** legs' walk swing factor for a villager rig (default 0.5; the witch 0.28 so the legs stay inside the robe) */
   legSwing?: number;
   /** illagers: what the arms do when no act says otherwise: "crossbow" (pillager, crossbow carried at the ready),
@@ -228,7 +231,7 @@ const WITCH: MobModel = {
  *  The rig is "cat": the quadruped walk swings the four legs, idle "cat" adds the slow tail sway, the ear
  *  flicks, a head tilt and the blink, and `sneeze` / `sit` / `scratch` read on it without touching the arms. */
 const CAT: MobModel = {
-  tex: [64, 32], rig: "cat", head: "head", defaultTexture: "entity/cat/red",
+  tex: [64, 32], rig: "cat", head: "head", defaultTexture: "entity/cat/red", feet: 32,
   textures: (t) => /^entity\/cat\/(tabby|black|red|siamese|british_shorthair|calico|persian|ragdoll|white|jellie|all_black)$/.test(t) || t === "entity/cat/all_black",
   idle: "cat",
   parts: [

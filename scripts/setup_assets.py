@@ -18,6 +18,7 @@ import json
 import os
 import shutil
 import subprocess
+import time
 import sys
 import urllib.request
 from pathlib import Path
@@ -31,10 +32,21 @@ CACHE_DIR = Path.home() / ".cache" / "mc-assets"
 MANIFEST_CACHE = CACHE_DIR / "version_manifest.json"
 
 
-def fetch_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "kmanincraftghhj22-ci/2.0"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def fetch_json(url: str, tries: int = 4) -> dict:
+    """GET + parse JSON, retrying transient failures. piston-meta drops connections (TLS EOF) often enough
+    that a single attempt turns into a failed render; each retry waits a little longer."""
+    last: Exception | None = None
+    for i in range(tries):
+        req = urllib.request.Request(url, headers={"User-Agent": "kmanincraftghhj22-ci/2.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as e:                      # noqa: BLE001 - any transport/parse failure is retryable
+            last = e
+            if i < tries - 1:
+                time.sleep(2 + 4 * i)
+                print(f"  retry {i + 1}/{tries - 1} for {url.split('/')[2]}: {e}")
+    raise SystemExit(f"could not fetch {url}: {last}")
 
 
 def sha1_of(path: Path) -> str:
@@ -58,6 +70,9 @@ def find_local_jar(version: str, explicit: Path | None) -> Path | None:
     cached = CACHE_DIR / version / f"{version}.jar"
     if cached.is_file():
         return cached
+    in_repo = ROOT / "mc-assets" / version / f"{version}.jar"
+    if in_repo.is_file():
+        return in_repo
     if mc_vers.is_dir():
         for jar in sorted(mc_vers.glob("*/*.jar")):
             if jar.is_file() and jar.name == f"{jar.parent.name}.jar" and "Fabric" not in jar.name and "OptiFine" not in jar.name:
