@@ -348,7 +348,7 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
             return res
     elif isinstance(subj, (list, tuple)) and len(subj) == 3:
         pt = list(subj)
-        return {"pos": pt, "top": [pt[0], pt[1] + 1.5, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": 1.5, "min_d": 1.8}
+        return {"pos": pt, "top": [pt[0], pt[1] + TOP_H, pt[2]], "fwd": [0.0, 0.0, 1.0], "h": TOP_H, "min_d": 1.8}
     # fallback: first cast member
     for fid in keys:
         st = _actor_state(fid, f, keys, heights, set_mobs)
@@ -535,6 +535,13 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         pos = _clear_solid(pos, S["top"], cells)
     roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), e)
     return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
+
+
+# The point a bare `subject: [x, y, z]` aims at. 1.5 m is a standing ADULT's chest; a child, a
+# baby mob or a prop on the floor is far below it, and aiming that high put the subject out of the
+# top of frame (shot 08: aim y 3.7 over a 0.95 m child). Callers that know the subject supply its
+# height via `subject: {at, h}`.
+TOP_H = 1.5
 
 
 def _default_subject(s_spec: dict, keys: dict):

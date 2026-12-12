@@ -590,6 +590,32 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
                          round(k["look"][2] + rt[2] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3)]
         if "re-aim" not in notes:
             notes.append("re-aim")
+    # AIM AT THE SUBJECT FIRST. The re-aim pass above only nudges by the amount a box overflows the
+    # zone, so it cannot recover a camera that is pointed at nothing (shot 08 aimed 2.75 m over a
+    # 0.95 m child: the box sat at y 1.83-2.11, entirely above frame, and every later pass just
+    # dollied further away). Point the lens at the centroid of what must be visible, which is what
+    # the shot means to show, and only then correct the residual overflow.
+    if who:
+        aim = [0.0, 0.0, 0.0]
+        cnt = 0
+        for fid in who:
+            for f in (0, n // 2, n - 1):
+                k = keys[fid]
+                pt = core.at_frame(k, min(f, len(k) - 1), "at") if isinstance(k, list) else k["at"]
+                aim[0] += pt[0]; aim[1] += pt[1] + heights[fid] * 0.55; aim[2] += pt[2]
+                cnt += 1
+        if cnt:
+            aim = [v / cnt for v in aim]
+            for k in ck:
+                d = [l - p for l, p in zip(k["look"], k["pos"])]
+                dist = math.sqrt(sum(v * v for v in d)) or 1.0
+                u = [v / dist for v in d]
+                # keep the lens where it is and swing the look vector onto the subject, preserving
+                # camera->subject distance so the framing scale does not jump
+                newd = [aim[i] - k["pos"][i] for i in range(3)]
+                nd = math.sqrt(sum(v * v for v in newd)) or 1.0
+                k["look"] = [round(k["pos"][i] + newd[i] / nd * dist, 3) for i in range(3)]
+            notes.append("aim")
     # A dolly-back that leaves the set is a worse failure than a slightly loose frame: mcq reports
     # OUT_OF_SET ("camera outside the set bounds ... and no backdrop") and the shot renders against
     # void. The old guard was a hardcoded +-24 that is larger than most sets, so the fitter happily
