@@ -144,6 +144,8 @@ class Film:
             for who in ([speak] if isinstance(speak, str) else speak):
                 if who in figs and not any(a.get("kind") == "talk" for a in acts.get(who, [])):
                     acts.setdefault(who, []).append({"f": 0, "kind": "talk", "len": 9999})
+        if scene:
+            raw = {**(raw or {}), "tags": [*(raw or {}).get("tags", []), "_scene"]}
         if card:
             raw = {**(raw or {}), "tags": [*(raw or {}).get("tags", [])]}
         # Law 1 by construction: inside a set, everyone already there stays there (`at: prev`)

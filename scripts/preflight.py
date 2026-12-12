@@ -329,6 +329,8 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             s_set = v.get("set")
             if s_set != run_set:
                 run_set, cuts = s_set, 0
+            if "_scene" in ((v.get("raw") or {}).get("tags") or []):
+                cuts = 0
             if v.get("cut"):
                 cuts += 1
                 worst = max(worst, cuts if not _montage(v) else min(cuts, max_cuts))

@@ -128,7 +128,14 @@ def motion_is_snap(fig: dict) -> bool:
     if len(pts) < 2:
         return False
     span = max(vec_dist(pts[0], p) for p in pts[1:])
-    return span < MIN_MEANINGFUL_MOVE_M
+    if span >= MIN_MEANINGFUL_MOVE_M:
+        return False
+    # A turn in place is a real performance (a head coming round to a sound, a body squaring up), not
+    # a snap: if the keys rotate the actor by a visible amount it is acting, not a 5 cm shuffle.
+    fr = [float(k["facing"]) for k in keys if isinstance(k, dict) and isinstance(k.get("facing"), (int, float))]
+    if len(fr) >= 2 and max(fr) - min(fr) >= 20.0:
+        return False
+    return True
 
 
 # --------------------------------------------------------------------------- words.json lookup

@@ -710,7 +710,7 @@ def build(proj_dir: Path) -> None:
 
     # 47 "One creeper spotted her." One face, one moment of noticing: the reaction is the beat, and
     #    the cat is in the corner of the frame so we know what he is looking at.
-    f.shot("47", set_name=C, subject="adult1", shot="reaction_closeup", scene=True,
+    f.shot("47", set_name=C, scene=True, subject="adult1", shot="reaction_closeup",
         card="The first one to see her: close on adult1's face, cat blurred past in the frame edge",
         figs={"adult1": {"at": [3.0, 0.0, 2.2], "facing": -64, "look": "cam"},
               "cat": {"at": [6.6, 0.0, 2.8], "facing": -80, "look": "cam"}},
@@ -724,7 +724,7 @@ def build(proj_dir: Path) -> None:
 
     # 48 "Then another." The same beat, one person further away. A repeat is only funny if the picture
     #    repeats with it — different person, same reaction, a little bigger.
-    f.shot("48", set_name=C, subject="adult2", shot="reaction_closeup", scene=True,
+    f.shot("48", set_name=C, scene=True, subject="adult2", shot="reaction_closeup",
         card="And another: adult2 at the square edge, same double take, the cat closer this time",
         figs={"adult2": {"at": [11.6, 0.0, 2.0], "facing": 96, "look": "cam"},
               "cat": {"at": [9.4, 0.0, 3.0], "facing": -70, "look": "cam"}},
@@ -738,7 +738,7 @@ def build(proj_dir: Path) -> None:
 
     # 49 "Suddenly, the whole village went into panic!" Panic is not one face, it is the whole square:
     #    a high wide with everyone running, doors slamming, dust. This is the biggest frame so far.
-    f.shot("49", set_name=C, subject=f.point([7.0, 1.4, 3.0], h=3.0), shot="high_angle", scene=True,
+    f.shot("49", set_name=C, scene=True, subject=f.point([7.0, 1.4, 3.0], h=3.0), shot="high_angle",
         card="Total panic in one frame: high wide over the square, everyone scattering, cat cutting through",
         figs={
             "cat": f.walk("cat", [12.6, 0.0, 3.6], frames=40, gait="run"),
@@ -758,7 +758,7 @@ def build(proj_dir: Path) -> None:
     # 50 "Doors slammed. Windows closed. Every house went into lockdown!" A montage in one shot: three
     #    doors shut in sequence, each one a beat. The camera pans along the house row and the last door
     #    is the kid's, so the lockdown lands on him.
-    f.shot("50", set_name=C, subject=f.point([-2.0, 1.2, 1.4], h=2.4), shot="medium", scene=True,
+    f.shot("50", set_name=C, scene=True, subject=f.point([-2.0, 1.2, 1.4], h=2.4), shot="medium",
         card="Three doors slam in a row: pan along the house fronts from the far door to the kid's",
         figs={
             "adult1": {"at": [-6.0, 0.0, 0.8], "facing": 0, "look": "cam",
@@ -775,6 +775,708 @@ def build(proj_dir: Path) -> None:
         raw={"tags": ["montage"]},
         cam=dict(fov=50, fov_to=45, elevation=10, elevation_to=7, azimuth=-24, azimuth_to=-2),
         compose={"see": [{"id": "kid", "f": [30, "end"]}], "open": False})
+
+    # 51 "Even the biggest creepers were hiding!" The joke is scale: a giant creeper crammed behind a
+    #    doorway too small for him. Comedy from staging, not from a line.
+    f.shot("51", set_name=C, scene=True, subject=f.point([10.6, 1.3, 0.6], h=2.6), shot="medium", 
+        card="The biggest one hiding badly: a huge creeper wedged behind a narrow door, only half inside",
+        figs={"adult3": {"at": [10.8, 0.0, 0.4], "facing": 8, "look": "cam",
+                         "keys": [{"f": 0, "at": [10.8, 0.0, 0.4]}, {"f": 18, "at": [10.8, 0.0, -1.8]}]},
+              "cat": {"at": [6.0, 0.0, 3.2], "facing": -70, "look": "cam"}},
+        acts={"adult3": [{"kind": "armsUp", "f": 4, "len": 22},
+                         {"kind": "expr", "f": 0, "expr": "shock"},
+                         {"kind": "backWalk", "f": 0, "len": 18}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        # the door he hides behind is a real prop: it swings shut on him as he backs in
+        raw={"doors": [{"at": [10, 0, 0], "hinge": "-z", "open": [[0, 1.0], [20, 0.0]]}]},
+        cam=dict(fov=48, fov_to=43, elevation=8, elevation_to=4, azimuth=-38, azimuth_to=-22),
+        compose={"see": [{"id": "adult3", "f": [4, "end"]}], "open": False})
+
+    # 52 "But Elder Hiss slowly approached." Slow is a tempo, so the shot is long and steady: he walks
+    #    the width of the frame while everyone else is frozen. Contrast is the whole beat.
+    f.shot("52", set_name=C, subject="elder", shot="wide",
+        card="The one who moves: Elder Hiss crossing the frozen square, everyone else holding still",
+        figs={
+            "elder": f.place("elder", [13.0, 0.0, 3.4], face=[7.0, 0, 3.2], look="cat", set_name=C, cut=True)
+                     | {"walk": {"via": [[13.0, 0.0, 3.4], [9.6, 0.0, 3.35]], "frames": [0, 60]}},
+            "cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"},
+            "adult1": {"at": [2.0, 0.0, 2.0], "facing": 90, "look": "elder"},
+            "adult2": {"at": [12.0, 0.0, 1.2], "facing": 90, "look": "elder"},
+        },
+        acts={"elder": [{"kind": "headDrop", "f": 30, "len": 26}],
+              "cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 20, "len": 16}],
+              "adult1": [{"kind": "expr", "f": 10, "expr": "worried"}],
+              "adult2": [{"kind": "expr", "f": 14, "expr": "worried"}]},
+        cam=dict(fov=54, fov_to=49, elevation=9, elevation_to=6, azimuth=-24, azimuth_to=-6),
+        compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
+
+    # 53 "He nudged a stick forward with his head." A stick exists, and a head pushes it. Two props on
+    #    the floor and a visible nudge — the line cannot be faked with a gesture in the air.
+    f.shot("53", set_name=C, subject=f.point([7.6, 0.2, 3.2], h=1.1), shot="low_angle",
+        card="The stick trick: a real stick on the floor, his head down, the stick sliding forward",
+        figs={"elder": f.walk("elder", [9.0, 0.0, 3.4], frames=26, look=[7.4, 0.2, 3.2]),
+              "cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"}},
+        acts={"elder": [{"kind": "place", "f": 0, "target": [7.9, 0.1, 3.2], "len": 30}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        props=[{"id": "stick", "block": "oak_log", "at": [7.9, 0.0, 3.2], "facing": 90, "scale": 0.9,
+                "keys": [{"f": 0, "at": [8.3, 0.0, 3.2]}, {"f": 30, "at": [7.6, 0.0, 3.2]}]}],
+        cam=dict(fov=44, fov_to=38, elevation=-12, elevation_to=-6, azimuth=-18, azimuth_to=-2),
+        compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
+
+    # 54 "He tried to poke the cat from a safe distance." The distance is the joke: he is leaning as far
+    #    back as his body allows while the stick does the work. Wide, so we see the gap.
+    f.shot("54", set_name=C, subject="two:elder,cat", shot="wide",
+        card="Poking from far away: Elder at full arm-stretch-back, the stick barely reaching her nose",
+        figs={"elder": {"at": [8.6, 0.0, 3.4], "facing": f.face_to([8.6, 0, 3.4], [7.0, 0, 3.2]), "look": [7.2, 0.35, 3.2]},
+              "cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"}},
+        acts={"elder": [{"kind": "lean", "f": 0, "len": 9999, "amt": 1},
+                        {"kind": "reach", "f": 8, "target": [7.4, 0.3, 3.2], "len": 28}],
+              "cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 24, "len": 14}]},
+        props=[{"id": "stick", "block": "oak_log", "at": [7.6, 0.0, 3.2], "facing": 90, "scale": 0.9}],
+        cam=dict(fov=50, fov_to=45, elevation=7, elevation_to=4, azimuth=-30, azimuth_to=-14),
+        compose={"see": [{"id": "elder", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"]}], "open": False})
+
+    # 55 "The cat turned around." One movement, one frame: she turns her head and then her whole body,
+    #    and that is enough to be terrifying. A close insert, no cut needed.
+    f.shot("55", set_name=C, subject="cat", shot="closeup",
+        card="She turns: head first, then the body follows, eyes finding the lens at the end",
+        figs={"cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"},
+              "elder": {"at": [8.6, 0.0, 3.4], "facing": f.face_to([8.6, 0, 3.4], [7.0, 0, 3.2]), "look": "cat"}},
+        acts={"cat": [{"kind": "sit", "f": 0},
+                      {"kind": "headShake", "f": 0, "len": 14},
+                      {"kind": "nod", "f": 16, "len": 12}],
+              "elder": [{"kind": "lean", "f": 0, "len": 9999, "amt": 1},
+                        {"kind": "expr", "f": 10, "expr": "worried"}]},
+        cam=dict(fov=40, fov_to=35, elevation=6, elevation_to=2, azimuth=-14, azimuth_to=4),
+        compose={"see": [{"id": "cat", "f": [3, "end"], "min": 0.28}], "open": False})
+
+    # 56 "MEOW!" The loudest beat in the film has to be the loudest picture: an extreme close-up of the
+    #    open mouth, a camera punch, and the elder's whole body in the corner of the frame.
+    f.shot("56", set_name=C, subject="cat", shot="ecu_eye",
+        card="MEOW: extreme close-up as her mouth opens, a hard camera punch, Elder recoiling at frame edge",
+        figs={"cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"},
+              "elder": {"at": [8.6, 0.0, 3.4], "facing": f.face_to([8.6, 0, 3.4], [7.0, 0, 3.2]), "look": "cat"}},
+        acts={"cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 0, "len": 8}],
+              "elder": [{"kind": "expr", "f": 0, "expr": "shock"},
+                        {"kind": "panicJump", "f": 1},
+                        {"kind": "backWalk", "f": 2, "len": 16}]},
+        raw={"shake": [[0, 0.18, 7]]},
+        cam=dict(fov=32, fov_to=27, elevation=2, elevation_to=0, azimuth=-8, azimuth_to=2),
+        compose={"see": [{"id": "cat", "f": [3, "end"], "min": 0.40}], "open": False})
+
+    # 57 "Elder Hiss dropped the stick and ran!" Dropping has to be visible: the stick leaves his hand
+    #    and hits the floor while he is already going the other way.
+    f.shot("57", set_name=C, subject="elder", shot="wide",
+        card="He drops it and bolts: the stick falling to the floor in the foreground, Elder fleeing behind",
+        figs={"elder": f.walk("elder", [13.8, 0.0, 2.0], frames=36, gait="run"),
+              "cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"}},
+        acts={"elder": [{"kind": "armsUp", "f": 0, "len": 26},
+                        {"kind": "expr", "f": 0, "expr": "shock"}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        props=[{"id": "stick", "block": "oak_log", "at": [8.0, 0.0, 3.2], "facing": 90, "scale": 0.9}],
+        raw={"items": [{"item": "stick", "from": [8.0, 0.9, 3.2], "land": [8.6, 0.0, 2.6], "f": 2, "dur": 9}]},
+        cam=dict(fov=52, fov_to=47, elevation=8, elevation_to=5, azimuth=-20, azimuth_to=-2),
+        compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
+
+    # 58 "The cat just sat there, licking her paw." The punchline is anti-climax: she does the one thing
+    #    a cat does, in a frame where the town is a wall of faces behind her. Hold it, let it land.
+    f.shot("58", set_name=C, scene=True, subject="cat", shot="three_quarter",
+        card="Anti-climax: she sits, licks her paw, unbothered, the whole town staring from the edges",
+        figs={
+            "cat": {"at": [7.0, 0.0, 3.2], "facing": 96, "look": "cam"},
+            "adult1": {"at": [3.4, 0.0, 1.6], "facing": 90, "look": "cat"},
+            "adult2": {"at": [11.4, 0.0, 1.8], "facing": 90, "look": "cat"},
+            "mum": {"at": [5.0, 0.0, 0.8], "facing": 90, "look": "cat"},
+        },
+        acts={"cat": [{"kind": "sit", "f": 0}, {"kind": "sitTap", "f": 6, "len": 9999}],
+              "adult1": [{"kind": "expr", "f": 0, "expr": "worried"}],
+              "adult2": [{"kind": "headShake", "f": 10, "len": 24}],
+              "mum": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        cam=dict(fov=48, fov_to=43, elevation=6, elevation_to=3, azimuth=-22, azimuth_to=-6),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.14}], "open": False})
+
+    # 59 "Every creeper was watching from their windows." Windows are the image, so the shot is a row of
+    #    faces framed in doorways and windows, and the camera drifts past them like a census.
+    f.shot("59", set_name=C, scene=True, subject=f.point([0.0, 1.6, 0.6], h=2.4), shot="medium",
+        card="A wall of watching faces: doors and windows full of creepers, all eyes the same direction",
+        figs={
+            "adult1": {"at": [-6.4, 0.0, 0.6], "facing": 0, "look": "cam"},
+            "adult2": {"at": [-2.0, 0.0, 0.6], "facing": 0, "look": "cam"},
+            "adult3": {"at": [3.0, 0.0, 0.6], "facing": 0, "look": "cam"},
+            "mum": {"at": [6.4, 0.0, 0.6], "facing": 0, "look": "cam"},
+            "cat": {"at": [9.0, 0.0, 3.2], "facing": 96, "look": "cam"},
+        },
+        acts={"adult1": [{"kind": "peek", "f": 0, "len": 9999}],
+              "adult2": [{"kind": "peek", "f": 4, "len": 9999}],
+              "adult3": [{"kind": "peek", "f": 8, "len": 9999}],
+              "mum": [{"kind": "peek", "f": 12, "len": 9999}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        cam=dict(fov=46, fov_to=41, elevation=12, elevation_to=8, azimuth=-30, azimuth_to=18),
+        compose={"see": [{"id": "adult1", "f": [4, "end"]}, {"id": "mum", "f": [16, "end"]}], "open": False})
+
+    # 60 "I was scared too. But I knew she wouldn't hurt anyone." The turn of the film: the kid is in the
+    #    same frame as the fear and the choice. Two-shot with the cat beyond them.
+    f.shot("60", set_name=C, subject="kid", shot="medium",
+        card="The choice on his face: kid alone in the doorway, cat small in the background, town behind him",
+        figs={"kid": {"at": [1.6, 0.0, 2.0], "facing": f.face_to([1.6, 0, 2.0], [9.0, 0, 3.2]), "look": "cam"},
+              "cat": {"at": [9.0, 0.0, 3.2], "facing": 96, "look": "cam"}},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"},
+                      {"kind": "headDrop", "f": 10, "len": 30},
+                      {"kind": "nod", "f": 44, "len": 18}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        cam=dict(fov=46, fov_to=41, elevation=5, elevation_to=2, azimuth=-34, azimuth_to=-18),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 61 "I slowly walked toward her." Walked, not ran. The whole width of the square, at a crawl, and
+    #    the camera goes with him so the viewer feels every step.
+    f.shot("61", set_name=C, subject="kid", shot="wide",
+        card="The approach in real time: kid crossing the square at a walk, cat growing in the frame",
+        figs={"kid": f.walk("kid", [6.0, 0.0, 3.0], frames=54, look="cat"),
+              "cat": {"at": [9.0, 0.0, 3.2], "facing": 96, "look": "cam"}},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}],
+              "cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 16, "len": 14}]},
+        cam=dict(fov=50, fov_to=45, elevation=7, elevation_to=4, azimuth=-30, azimuth_to=-14),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 62 "My legs were shaking, but I nudged a fish onto the ground." Both halves in one shot: the shake
+    #    and the fish leaving his hand and landing in front of her. The fish is real, on the floor.
+    f.shot("62", set_name=C, subject="kid", shot="medium",
+        card="Shaking hands, one fish: he crouches, sets the fish down, and his whole frame is trembling",
+        figs={"kid": {"at": [6.6, 0.0, 3.0], "facing": f.face_to([6.6, 0, 3.0], [9.0, 0, 3.2]), "look": "cat"},
+              "cat": {"at": [9.0, 0.0, 3.2], "facing": 96, "look": [7.4, 0.2, 3.1]}},
+        acts={"kid": [{"kind": "reach", "f": 0, "target": [7.6, 0.2, 3.1], "len": 30},
+                      {"kind": "expr", "f": 0, "expr": "worried"}],
+              "cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 34, "len": 12}]},
+        props=[{"id": "gift", "item": "cod", "at": [7.6, 0.0, 3.1], "facing": 0}],
+        raw={"shake": [[0, 0.045, 30]]},
+        cam=dict(fov=44, fov_to=39, elevation=6, elevation_to=3, azimuth=-26, azimuth_to=-10),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 63 "She walked over and started eating." The fish gets eaten on camera — she crosses to it, head
+    #    down, and the fish disappears from the floor. That is the payoff of shot 62.
+    f.shot("63", set_name=C, scene=True, subject="cat", shot="medium",
+        card="She takes the fish: cat crosses to the offering, head down, the fish gone by the end",
+        figs={"cat": f.walk("cat", [7.4, 0.0, 3.15], frames=34, look=[7.6, 0.15, 3.1]),
+              "kid": {"at": [6.6, 0.0, 3.0], "facing": f.face_to([6.6, 0, 3.0], [7.6, 0, 3.1]), "look": "cat"}},
+        acts={"cat": [{"kind": "nod", "f": 30, "len": 9999}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        props=[{"id": "gift", "item": "cod", "at": [7.6, 0.0, 3.1], "facing": 0}],
+        raw={"held": {"cat": [{"f": 0, "item": None}, {"f": 34, "item": "gift"}]}},
+        cam=dict(fov=44, fov_to=39, elevation=8, elevation_to=4, azimuth=-28, azimuth_to=-12),
+        compose={"see": [{"id": "cat", "f": [3, "end"], "min": 0.2}], "open": False})
+
+    # 64 "She rubbed her little head against my side." Contact, not proximity. She has to be touching
+    #    him at the end of the shot, and his whole body has to react to it.
+    f.shot("64", set_name=C, subject="two:kid,cat", shot="two_shot",
+        card="The first touch: her head against his side, his reaction rippling through the whole frame",
+        figs={"kid": {"at": [6.6, 0.0, 3.0], "facing": 20, "look": "cat"},
+              "cat": f.walk("cat", [7.15, 0.0, 3.0], frames=32, look="cam")},
+        acts={"kid": [{"kind": "expr", "f": 10, "expr": "happy"},
+                      {"kind": "nod", "f": 30, "len": 16}],
+              "cat": [{"kind": "nod", "f": 24, "len": 9999}]},
+        cam=dict(fov=46, fov_to=41, elevation=4, elevation_to=2, azimuth=-40, azimuth_to=-22),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.16}], "open": False})
+
+    # 65 "Then she curled up beside my feet." The curl is the image — she has to be a curled shape at
+    #    his boots, not a standing cat near them. A high-ish angle makes the curl read.
+    f.shot("65", set_name=C, subject="cat", shot="medium",
+        card="Curled at his feet: a high-ish angle over the boots, her body a tight curled shape",
+        figs={"kid": {"at": [6.6, 0.0, 3.0], "facing": 20, "look": "cat"},
+              "cat": {"at": [6.75, 0.0, 3.15], "facing": 60, "look": "cam"}},
+        acts={"cat": [{"kind": "sit", "f": 0}, {"kind": "curl", "f": 6, "len": 9999}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "happy"}]},
+        cam=dict(fov=42, fov_to=37, elevation=24, elevation_to=16, azimuth=-30, azimuth_to=-8),
+        compose={"see": [{"id": "cat", "f": [3, "end"], "min": 0.2}], "open": False})
+
+    # 66 "I didn't run. I just stood there." Standing still is the achievement, so the shot is a wide
+    #    held frame with both of them small in it and nothing happening — deliberately, for once.
+    f.shot("66", set_name=C, subject=f.point([6.7, 0.9, 3.1], h=2.0), shot="wide",
+        card="He holds his ground: wide, both small, the square empty around them, nothing moving",
+        figs={"kid": {"at": [6.6, 0.0, 3.0], "facing": 20, "look": "cam"},
+              "cat": {"at": [6.75, 0.0, 3.15], "facing": 60, "look": "cam"}},
+        acts={"kid": [{"kind": "expr", "f": 6, "expr": "happy"}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        cam=dict(fov=56, fov_to=51, elevation=10, elevation_to=7, azimuth=-16, azimuth_to=0),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.08}], "open": False})
+
+    # 67 "One by one, creepers peeked outside." The town's turn: a chain of doorways opening along the
+    #    row, each with a face in it. The camera tracks the chain so the sequence is legible.
+    f.shot("67", set_name=C, scene=True, subject=f.point([-3.0, 1.4, 1.0], h=2.4), shot="medium",
+        card="The doors open one by one: a row of faces emerging, each a beat later than the last",
+        figs={
+            "adult1": {"at": [-6.4, 0.0, 1.2], "facing": 0, "look": "cam",
+                       "keys": [{"f": 0, "at": [-6.4, 0.0, -1.6]}, {"f": 14, "at": [-6.4, 0.0, 1.2]}]},
+            "adult2": {"at": [-2.4, 0.0, 1.2], "facing": 0, "look": "cam",
+                       "keys": [{"f": 0, "at": [-2.4, 0.0, -1.6]}, {"f": 26, "at": [-2.4, 0.0, 1.2]}]},
+            "mum": {"at": [1.6, 0.0, 1.2], "facing": 0, "look": "cam",
+                    "keys": [{"f": 0, "at": [1.6, 0.0, -1.6]}, {"f": 38, "at": [1.6, 0.0, 1.2]}]},
+            "kid": {"at": [5.6, 0.0, 3.0], "facing": 20, "look": "cam"},
+            "cat": {"at": [6.0, 0.0, 3.15], "facing": 60, "look": "cam"},
+        },
+        acts={"adult1": [{"kind": "peek", "f": 14, "len": 20}],
+              "adult2": [{"kind": "peek", "f": 26, "len": 20}],
+              "mum": [{"kind": "peek", "f": 38, "len": 20}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        cam=dict(fov=48, fov_to=43, elevation=12, elevation_to=8, azimuth=-28, azimuth_to=16),
+        compose={"see": [{"id": "adult1", "f": [16, "end"]}], "open": False})
+
+    # 68 "Some even stepped out of their houses!" Stepping out is the next rung: they cross the
+    #    threshold onto the street, still keeping a careful distance from the cat.
+    f.shot("68", set_name=C, subject=f.point([0.0, 1.2, 2.6], h=2.2), shot="wide",
+        card="Onto the street: two of them come out past their doors, stopping well short of the cat",
+        figs={
+            "adult1": f.walk("adult1", [-5.0, 0.0, 3.0], frames=40),
+            "adult2": f.walk("adult2", [-1.0, 0.0, 3.2], frames=40),
+            "kid": {"at": [5.6, 0.0, 3.0], "facing": 20, "look": "cam"},
+            "cat": {"at": [6.0, 0.0, 3.15], "facing": 60, "look": "cam"},
+        },
+        acts={"adult1": [{"kind": "expr", "f": 8, "expr": "worried"}],
+              "adult2": [{"kind": "expr", "f": 12, "expr": "worried"}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        cam=dict(fov=52, fov_to=47, elevation=10, elevation_to=6, azimuth=-26, azimuth_to=-4),
+        compose={"see": [{"id": "adult1", "f": [6, "end"]}, {"id": "adult2", "f": [6, "end"]}], "open": False})
+
+    # 69 "But Elder Hiss wasn't convinced." The dissenter gets one frame and one expression, and the
+    #    camera stays just long enough for the "but" to land.
+    f.shot("69", set_name=C, scene=True, subject="elder", shot="reaction_closeup",
+        card="The dissenter: Elder Hiss alone, arms crossed, jaw set, watching the street from his step",
+        figs={"elder": {"at": [10.6, 0.0, 1.4], "facing": 0, "look": "cam"}},
+        acts={"elder": [{"kind": "armsCrossed", "f": 0, "len": 9999},
+                        {"kind": "expr", "f": 0, "expr": "angry"},
+                        {"kind": "headShake", "f": "@convinced", "len": 22}]},
+        cam=dict(fov=40, fov_to=35, elevation=4, elevation_to=1, azimuth=-24, azimuth_to=-8),
+        compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
+
+    # 70 "He rang the big bell." There is a bell, it is up high, and it moves. The camera has to show
+    #    the bell itself swinging or the line is a claim.
+    f.shot("70", set_name=C, scene=True, subject=f.point([-1.0, 5.4, -9.0], h=3.0), shot="low_angle",
+        card="The bell: a real bell up in the tower, Elder reaching up, the bell swinging on @rang",
+        figs={"elder": {"at": [-1.0, 0.0, 1.0], "facing": 0, "look": [0.0, 5.4, -9.0]}},
+        acts={"elder": [{"kind": "bell", "f": "@rang", "target": [0.0, 5.4, -9.0], "len": 26}]},
+        cam=dict(fov=46, fov_to=41, elevation=-14, elevation_to=-8, azimuth=-18, azimuth_to=-2),
+        compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
+
+    # 71 "Everyone gathered, keeping distance from the cat." Distance is the staging: a ring with a
+    #    hole in it, and the cat in the hole. One high wide says it better than five close-ups.
+    f.shot("71", set_name=C, scene=True, subject=f.point([4.0, 1.4, 2.0], h=3.2), shot="high_angle",
+        card="The ring: creepers gathered in a wide arc around the cat, a clear gap all the way round her",
+        figs={
+            "cat": {"at": [4.0, 0.0, 2.4], "facing": 60, "look": "cam"},
+            "kid": {"at": [4.2, 0.0, 4.0], "facing": 0, "look": "cat"},
+            "elder": {"at": [2.2, 0.0, 0.6], "facing": 0, "look": "cat"},
+            "adult1": {"at": [0.4, 0.0, 3.0], "facing": 90, "look": "cat"},
+            "adult2": {"at": [7.6, 0.0, 2.8], "facing": -90, "look": "cat"},
+            "mum": {"at": [5.8, 0.0, 0.8], "facing": 0, "look": "cat"},
+        },
+        acts={"cat": [{"kind": "sit", "f": 0}],
+              "elder": [{"kind": "armsCrossed", "f": 0, "len": 9999}],
+              "mum": [{"kind": "expr", "f": 6, "expr": "worried"}],
+              "adult2": [{"kind": "expr", "f": 10, "expr": "worried"}]},
+        cam=dict(fov=56, fov_to=50, elevation=32, elevation_to=26, azimuth=-20, azimuth_to=6),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.06}], "open": False})
+
+    # 72 "Then he told us about the First Fall." Telling is a fire, a circle and a face lit from below:
+    #    the story beat is a change of light, not a change of subject.
+    f.shot("72", set_name=C, scene=True, subject="elder", shot="medium",
+        card="The storytelling beat: firelight on his face, the ring dark around him, everyone listening",
+        figs={
+            "elder": {"at": [4.0, 0.0, 0.4], "facing": 0, "look": "cam"},
+            "kid": {"at": [2.0, 0.0, 3.2], "facing": 60, "look": "elder"},
+            "mum": {"at": [6.2, 0.0, 3.0], "facing": -60, "look": "elder"},
+            "cat": {"at": [4.4, 0.0, 2.6], "facing": 60, "look": "elder"},
+        },
+        acts={"elder": [{"kind": "present", "f": 0, "len": 9999},
+                        {"kind": "headDrop", "f": 20, "len": 30}],
+              "kid": [{"kind": "expr", "f": 20, "expr": "worried"}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        props=[{"id": "fire", "block": "campfire", "at": [4.0, 0.0, 1.6], "facing": 0, "scale": 1.2}],
+        raw={"fires": [{"at": [4.0, 0.0, 1.6], "height": 0.5}]},
+        cam=dict(fov=44, fov_to=39, elevation=6, elevation_to=3, azimuth=-26, azimuth_to=-10),
+        compose={"see": [{"id": "elder", "f": [4, "end"]}], "open": False})
+
+    # 73 "A player once came down from the mountain with his cat." A memory, so the picture changes
+    #    register: a cool desaturated insert of the event itself. Shown, not described.
+    f.shot("73", set_name=M, scene=True, subject=f.point([2.0, 1.6, -3.0], h=2.6), shot="medium",
+        card="Flashback, cold light: the player coming down the mountain path with a cat at his heels",
+        figs={
+            "pastplayer": {"at": [2.4, 0.0, -2.0], "facing": 200, "look": "cam",
+                           "keys": [{"f": 0, "at": [2.4, 0.0, -3.4]}, {"f": 40, "at": [2.4, 0.0, -0.6]}]},
+            "cat": {"at": [3.2, 0.0, -1.2], "facing": 200, "look": "cam",
+                    "keys": [{"f": 0, "at": [3.2, 0.0, -2.6]}, {"f": 40, "at": [3.2, 0.0, 0.2]}]},
+        },
+        acts={"pastplayer": [{"kind": "expr", "f": 0, "expr": "neutral"}]},
+        raw={"flashback": [[0, 1.0], ["end", 1.0]]},
+        cam=dict(fov=48, fov_to=43, elevation=6, elevation_to=3, azimuth=-24, azimuth_to=-8),
+        compose={"see": [{"id": "pastplayer", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.08}], "open": False})
+
+    # 74 "All the creepers ran. Elder Hiss ran too." The panic from before, but in the memory: the same
+    #    staging, colder. Callback is a directing tool, so use the exact blocking from shot 49.
+    f.shot("74", set_name=M, subject=f.point([2.0, 1.4, -1.0], h=3.0), shot="high_angle", scene=True,
+        card="Flashback panic: the same scatter as 49, cold light, everyone running from one small cat",
+        figs={
+            "cat": {"at": [4.6, 0.0, 0.6], "facing": 200, "look": "cam"},
+            "pastplayer": {"at": [3.4, 0.0, -1.6], "facing": 200, "look": "cam"},
+            "adult1": {"keys": [{"f": 0, "at": [2.2, 0.0, -0.4]}, {"f": 40, "at": [-2.0, 0.0, -1.0]}],
+                       "facing": 200, "look": "cam"},
+            "adult2": {"keys": [{"f": 0, "at": [1.0, 0.0, 0.8]}, {"f": 40, "at": [-4.4, 0.0, 0.4]}],
+                       "facing": 200, "look": "cam"},
+            "adult3": {"keys": [{"f": 0, "at": [3.4, 0.0, 1.6]}, {"f": 40, "at": [1.0, 0.0, 1.2]}],
+                       "facing": 200, "look": "cam"},
+        },
+        acts={"adult1": [{"kind": "scream", "f": 2}],
+              "adult2": [{"kind": "armsUp", "f": 0, "len": 9999}],
+              "adult3": [{"kind": "panicJump", "f": 6}]},
+        raw={"flashback": [[0, 1.0], ["end", 1.0]], "shake": [[0, 0.03, 18]]},
+        cam=dict(fov=56, fov_to=50, elevation=30, elevation_to=24, azimuth=-18, azimuth_to=4),
+        compose={"see": [{"id": "adult1", "f": [4, "end"]}], "open": False})
+
+    # 75 "His big brother was the first to run." The brother is a specific person, so he gets his own
+    #    frame and a name in the staging: biggest, fastest, already at the back of the crowd.
+    f.shot("75", set_name=M, scene=True, subject="brother", shot="medium",
+        card="The brother: one creeper already running, alone in the frame, the rest behind him",
+        figs={"brother": f.place("brother", [-1.0, 0.0, 0.6], face=[-5.0, 0, 1.0], look="cam",
+                                 set_name=M, cut=True)
+                          | {"walk": {"via": [[-1.0, 0.0, 0.6], [-4.6, 0.0, 1.4]], "frames": [0, 44], "gait": "run"}},
+              "cat": {"at": [4.6, 0.0, 0.6], "facing": 200, "look": "cam"}},
+        acts={"brother": [{"kind": "expr", "f": 0, "expr": "shock"},
+                          {"kind": "armsUp", "f": 0, "len": 9999}]},
+        raw={"flashback": [[0, 1.0], ["end", 1.0]]},
+        cam=dict(fov=46, fov_to=41, elevation=8, elevation_to=5, azimuth=-30, azimuth_to=-12),
+        compose={"see": [{"id": "brother", "f": [4, "end"]}], "open": False})
+
+    # 76 "But he never came back." Empty frame. He runs out of the picture and the picture stays empty
+    #    for a beat — the absence is the shot, and it is the only honest way to say this line.
+    f.shot("76", set_name=M, subject=f.point([-4.0, 1.0, 1.0], h=2.2), shot="wide", scene=True,
+        card="The absence: he runs off-frame right, the ledge stays empty, rain, nothing comes back",
+        figs={"brother": {"at": [-4.6, 0.0, 1.4], "facing": -90, "look": None,
+                          "keys": [{"f": 0, "at": [-4.6, 0.0, 1.4]}, {"f": 20, "at": [-9.0, 0.0, 1.4], "hidden": True}]}},
+        acts={"brother": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        raw={"flashback": [[0, 1.0], ["end", 1.0]], "tags": ["held_beat"]},
+        cam=dict(fov=54, fov_to=49, elevation=10, elevation_to=7, azimuth=-20, azimuth_to=-2),
+        compose={"see": [{"id": "brother", "f": [4, 16]}]})
+
+    # 77 "That's why we hide from cats. And that's why we hide from players." Back in the present, the
+    #    ring is still there and the reason has landed. Cut to the crowd, all of them looking at her.
+    f.shot("77", set_name=C, scene=True, subject=f.point([4.0, 1.2, 2.2], h=2.6), shot="medium",
+        card="Back to the ring: the same faces, the fear now explained, every eye on the cat",
+        figs={
+            "cat": {"at": [4.0, 0.0, 2.4], "facing": 60, "look": "cam"},
+            "elder": {"at": [2.2, 0.0, 0.6], "facing": 0, "look": "cat"},
+            "kid": {"at": [4.2, 0.0, 4.0], "facing": 0, "look": "cat"},
+            "mum": {"at": [5.8, 0.0, 0.8], "facing": 0, "look": "cat"},
+            "adult1": {"at": [0.4, 0.0, 3.0], "facing": 90, "look": "cat"},
+            "adult2": {"at": [7.6, 0.0, 2.8], "facing": -90, "look": "cat"},
+        },
+        acts={"cat": [{"kind": "sit", "f": 0}],
+              "elder": [{"kind": "armsCrossed", "f": 0, "len": 9999}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "worried"}],
+              "mum": [{"kind": "headDrop", "f": 6, "len": 24}]},
+        cam=dict(fov=46, fov_to=41, elevation=14, elevation_to=9, azimuth=-26, azimuth_to=8),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.08}], "open": False})
+
+    # 78 "Nobody said anything. Quiet." Silence after a story is a wide of the whole ring not moving,
+    #    with the fire small in it. The one place a still frame is the loudest option.
+    f.shot("78", set_name=C, scene=True, subject=f.point([4.0, 1.0, 2.0], h=2.8), shot="wide",
+        card="The silence: the whole ring held still, firelight, nobody meeting anybody's eyes",
+        figs={
+            "cat": {"at": [4.0, 0.0, 2.4], "facing": 60, "look": "cam"},
+            "elder": {"at": [2.2, 0.0, 0.6], "facing": 0, "look": "cam"},
+            "kid": {"at": [4.2, 0.0, 4.0], "facing": 0, "look": "cat"},
+            "mum": {"at": [5.8, 0.0, 0.8], "facing": 0, "look": "cam"},
+            "adult1": {"at": [0.4, 0.0, 3.0], "facing": 90, "look": "cam"},
+            "adult2": {"at": [7.6, 0.0, 2.8], "facing": -90, "look": "cam"},
+        },
+        acts={"cat": [{"kind": "sit", "f": 0}],
+              "elder": [{"kind": "headDrop", "f": 8, "len": 30}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        props=[{"id": "fire", "block": "campfire", "at": [4.0, 0.0, 1.6], "facing": 0, "scale": 1.2}],
+        raw={"fires": [{"at": [4.0, 0.0, 1.6], "height": 0.4}], "tags": ["held_beat"]},
+        cam=dict(fov=54, fov_to=49, elevation=18, elevation_to=13, azimuth=-22, azimuth_to=6),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.06}], "open": False})
+
+    # 79 "Then we heard scratching at the village gate." A sound from off-frame has to be given a place,
+    #    so the camera goes to the gate — and the gate is scratched on camera.
+    f.shot("79", set_name=C, subject=f.point([20.3, 1.8, -4.0], h=3.2), shot="medium",
+        card="The gate again: dark arch at the east end, something scratching at it, the ring frozen",
+        figs={"kid": {"at": [4.6, 0.0, 3.4], "facing": -90, "look": [20.0, 1.8, -4.0]},
+              "cat": {"at": [4.0, 0.0, 2.4], "facing": 60, "look": "cam"}},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"},
+                      {"kind": "doubleTake", "f": "@scratching", "len": 24}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        raw={"shake": [[0, 0.012, "end"]]},
+        cam=dict(fov=52, fov_to=47, elevation=6, elevation_to=3, azimuth=-22, azimuth_to=-6),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 80 "My cat turned toward the sound." She is the one who heard it, so she is the frame, and her
+    #    head turns all the way east — a real, visible turn, the opposite of a side-look.
+    f.shot("80", set_name=C, subject="cat", shot="closeup",
+        card="Her head comes round: from the lens to the gate, ears up, the whole body following",
+        figs={"cat": {"at": [4.0, 0.0, 2.4], "facing": 60, "look": [20.0, 1.8, -4.0]},
+              "kid": {"at": [4.6, 0.0, 3.4], "facing": -90, "look": "cat"}},
+        acts={"cat": [{"kind": "sit", "f": 0},
+                      {"kind": "headShake", "f": 4, "len": 18},
+                      {"kind": "nod", "f": 24, "len": 14}]},
+        cam=dict(fov=40, fov_to=35, elevation=6, elevation_to=3, azimuth=-14, azimuth_to=2),
+        compose={"see": [{"id": "cat", "f": [3, "end"], "min": 0.26}], "open": False})
+
+    # 81 "Before I could stop her, she ran toward the gate." Speed plus helplessness: she crosses the
+    #    whole square in one unbroken run and the kid's grab misses her by a hand.
+    f.shot("81", set_name=C, subject="cat", shot="wide",
+        card="She bolts for the gate: full cross-frame run, kid's hand closing on nothing behind her",
+        figs={"cat": f.walk("cat", [17.6, 0.0, -2.4], frames=44, gait="run"),
+              "kid": f.walk("kid", [6.0, 0.0, 3.0], frames=44, gait="run", look="cat")},
+        acts={"kid": [{"kind": "reach", "f": 8, "target": [6.4, 0.5, 2.6], "len": 20},
+                      {"kind": "expr", "f": 0, "expr": "worried"}]},
+        cam=dict(fov=54, fov_to=49, elevation=8, elevation_to=5, azimuth=-18, azimuth_to=4),
+        compose={"see": [{"id": "cat", "f": [4, "end"], "min": 0.05}], "open": False})
+
+    # 82 "I chased after her." The chase again, so the staging rhymes with 45: same follow, faster, and
+    #    the gate is now the end of the world at the far edge of frame.
+    f.shot("82", set_name=C, subject="kid", shot="follow_rear",
+        card="The second chase: kid sprinting east after her, the gate looming at the far end",
+        figs={"kid": f.walk("kid", [12.4, 0.0, 3.2], frames=40, gait="run"),
+              "cat": f.walk("cat", [18.4, 0.0, -1.4], frames=40, gait="run")},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        cam=dict(fov=52, fov_to=47, elevation=8, elevation_to=5, azimuth=158, azimuth_to=170),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.05}], "open": False})
+
+    # 83 "And standing above the gate was a HUGE player!" The reveal. A player on top of the gate arch,
+    #    shot from below so he is a silhouette against the cave roof — scale is the whole sentence.
+    f.shot("83", set_name=C, scene=True, subject=f.point([20.5, 3.6, -4.0], h=3.0), shot="low_angle",
+        card="The reveal from below: a player standing on the gate arch, silhouetted, huge against the rock",
+        figs={"playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cam"},
+              "cat": {"at": [19.0, 0.0, -2.0], "facing": 180, "look": "cam"},
+              "kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "playerkid"}},
+        acts={"playerkid": [{"kind": "expr", "f": 0, "expr": "neutral"}],
+              "cat": [{"kind": "sit", "f": 0}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "shock"},
+                      {"kind": "backWalk", "f": 2, "len": 20}]},
+        cam=dict(fov=48, fov_to=42, elevation=-20, elevation_to=-14, azimuth=-16, azimuth_to=-2),
+        compose={"see": [{"id": "playerkid", "f": [4, "end"]}], "open": False})
+
+    # 84 "The other creepers followed." They arrive behind him — a wall of small bodies at his back, and
+    #    the frame is the distance between them and the giant.
+    f.shot("84", set_name=C, subject=f.point([17.0, 1.6, 0.0], h=2.8), shot="wide",
+        card="The crowd at his back: creepers arriving in a line behind the kid, all staring up at the gate",
+        figs={
+            "kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "playerkid"},
+            "mum": f.walk("mum", [11.0, 0.0, 2.4], frames=36),
+            "adult1": f.walk("adult1", [9.0, 0.0, 3.4], frames=36),
+            "adult2": f.walk("adult2", [12.0, 0.0, 1.4], frames=36),
+            "playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cam"},
+            "cat": {"at": [19.0, 0.0, -2.0], "facing": 180, "look": "cam"},
+        },
+        acts={"cat": [{"kind": "sit", "f": 0}],
+              "mum": [{"kind": "expr", "f": 10, "expr": "shock"}],
+              "adult2": [{"kind": "expr", "f": 12, "expr": "worried"}],
+              "adult1": [{"kind": "backWalk", "f": 20, "len": 16}]},
+        cam=dict(fov=52, fov_to=47, elevation=12, elevation_to=8, azimuth=-24, azimuth_to=-4),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 85 "Then they saw him." The reaction is the beat, and it has to be a chain: one looks up, then the
+    #    next, then all of them. The camera drifts along the line as it happens.
+    f.shot("85", set_name=C, subject=f.point([11.0, 1.4, 2.6], h=2.4), shot="medium",
+        card="The chain of looks: one head lifts, then another, then every face tilted up at the giant",
+        figs={
+            "kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "playerkid"},
+            "mum": {"at": [11.0, 0.0, 2.4], "facing": -90, "look": "playerkid"},
+            "adult1": {"at": [9.0, 0.0, 3.4], "facing": -90, "look": "playerkid"},
+            "adult2": {"at": [12.0, 0.0, 1.4], "facing": -90, "look": "playerkid"},
+            "playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cam"},
+        },
+        acts={"kid": [{"kind": "lookUp", "f": 0, "len": 9999}, {"kind": "expr", "f": 0, "expr": "shock"}],
+              "mum": [{"kind": "lookUp", "f": 10, "len": 9999}],
+              "adult1": [{"kind": "lookUp", "f": 20, "len": 9999}],
+              "adult2": [{"kind": "lookUp", "f": 28, "len": 9999}]},
+        cam=dict(fov=46, fov_to=41, elevation=10, elevation_to=6, azimuth=-34, azimuth_to=8),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "adult2", "f": [20, "end"]}], "open": False})
+
+    # 86 "One player. One cat." Two objects, one sentence: split the frame between the giant above and
+    #    the small cat below, and let the proportion do the talking.
+    f.shot("86", set_name=C, subject=f.point([19.6, 1.9, -3.2], h=2.2), shot="over_shoulder",
+        card="The proportion shot: the player high on the arch, the cat small on the ground below him",
+        figs={"playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cat"},
+              "cat": {"at": [19.0, 0.0, -2.0], "facing": 180, "look": "cam"}},
+        acts={"playerkid": [{"kind": "nod", "f": 8, "len": 18}],
+              "cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 24, "len": 14}]},
+        cam=dict(fov=44, fov_to=39, elevation=2, elevation_to=-2, azimuth=-14, azimuth_to=0),
+        compose={"see": [{"id": "playerkid", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.2}], "open": False})
+
+    # 87 "Just like the First Fall." The memory returns, so the picture repeats the exact composition
+    #    from 73, cold and desaturated. Same frame, different year.
+    f.shot("87", set_name=M, scene=True, subject=f.point([2.4, 1.6, -2.6], h=2.4), shot="medium",
+        card="The rhyme: the same cold composition as the flashback, player above, cat at his heels",
+        figs={"pastplayer": {"at": [2.4, 0.0, -1.2], "facing": 200, "look": "cam"},
+              "cat": {"at": [3.0, 0.0, -0.4], "facing": 200, "look": "cam"}},
+        acts={"pastplayer": [{"kind": "expr", "f": 0, "expr": "neutral"}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        raw={"flashback": [[0, 1.0], ["end", 1.0]]},
+        cam=dict(fov=44, fov_to=39, elevation=6, elevation_to=3, azimuth=-20, azimuth_to=-6),
+        compose={"see": [{"id": "pastplayer", "f": [4, "end"]}], "open": False})
+
+    # 88 "Everyone froze. Some started backing away." Freeze then break: the first beat is stillness, the
+    #    second is a slow retreat, and both are in one held wide so the crowd reads as one body.
+    f.shot("88", set_name=C, scene=True, subject=f.point([13.0, 1.4, 2.2], h=2.8), shot="wide",
+        card="Freeze, then the slow break: the whole line holds, then starts to edge backwards",
+        figs={
+            "kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "playerkid"},
+            "mum": {"keys": [{"f": 0, "at": [11.0, 0.0, 2.4]}, {"f": 34, "at": [8.6, 0.0, 2.4]}],
+                    "facing": -90, "look": "playerkid"},
+            "adult1": {"keys": [{"f": 0, "at": [9.0, 0.0, 3.4]}, {"f": 34, "at": [6.4, 0.0, 3.4]}],
+                       "facing": -90, "look": "playerkid"},
+            "adult2": {"keys": [{"f": 0, "at": [12.0, 0.0, 1.4]}, {"f": 34, "at": [9.6, 0.0, 1.4]}],
+                       "facing": -90, "look": "playerkid"},
+            "playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cam"},
+            "cat": {"at": [19.0, 0.0, -2.0], "facing": 180, "look": "cam"},
+        },
+        acts={"cat": [{"kind": "sit", "f": 0}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "shock"}],
+              "mum": [{"kind": "backWalk", "f": 0, "len": 28}],
+              "adult2": [{"kind": "backWalk", "f": 4, "len": 26}]},
+        cam=dict(fov=52, fov_to=47, elevation=11, elevation_to=7, azimuth=-22, azimuth_to=-2),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 89 "I couldn't move either." Him, specifically, failing to move: the feet planted, everything else
+    #    trying. This is the beat that pays off shot 66.
+    f.shot("89", set_name=C, subject="kid", shot="reaction_closeup",
+        card="Rooted: kid's feet and face in one frame, body wanting to go, everything staying put",
+        figs={"kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "cam"}},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"},
+                      {"kind": "headShake", "f": "@move", "len": 20},
+                      {"kind": "armsUp", "f": 14, "len": 18}]},
+        raw={"shake": [[0, 0.02, 26]]},
+        cam=dict(fov=42, fov_to=37, elevation=2, elevation_to=0, azimuth=-30, azimuth_to=-14),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 90 "The player looked at all of us." His gaze is a sweep, so the camera pans the crowd as he does
+    #    it — one continuous movement that binds the two sides of the line.
+    f.shot("90", set_name=C, subject="playerkid", shot="medium",
+        card="The sweep: player on the arch turning his head across the crowd, the camera crossing with him",
+        figs={
+            "playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cam",
+                          "keys": [{"f": 0, "at": [20.5, 3.0, -4.0], "facing": 150},
+                                   {"f": 26, "at": [20.5, 3.0, -4.0], "facing": 210},
+                                   {"f": 44, "at": [20.5, 3.0, -4.0], "facing": 180}]},
+            "kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "playerkid"},
+            "mum": {"at": [8.6, 0.0, 2.4], "facing": -90, "look": "playerkid"},
+        },
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}],
+              "mum": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        cam=dict(fov=48, fov_to=43, elevation=8, elevation_to=5, azimuth=-30, azimuth_to=6),
+        compose={"see": [{"id": "playerkid", "f": [4, "end"]}], "open": False})
+
+    # 91 "Then he looked down at the cat." Down is the whole movement: the giant's eyes drop, and ours
+    #    follow to her. A high angle on him, then the ground in the same frame.
+    f.shot("91", set_name=C, subject=f.point([19.6, 2.2, -3.2], h=2.0), shot="high_angle",
+        card="His eyes drop: player's head tilting down, the cat tiny on the floor at the bottom of frame",
+        figs={"playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cat"},
+              "cat": {"at": [19.0, 0.0, -2.0], "facing": 180, "look": "playerkid"}},
+        acts={"playerkid": [{"kind": "headDrop", "f": 0, "len": 30}],
+              "cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 18, "len": 14}]},
+        cam=dict(fov=44, fov_to=39, elevation=22, elevation_to=15, azimuth=-16, azimuth_to=0),
+        compose={"see": [{"id": "playerkid", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.14}], "open": False})
+
+    # 92 "He carefully picked her up." The one action the whole film has been building to: hands down,
+    #    contact, and she leaves the ground. A three-step action, shown all the way through.
+    f.shot("92", set_name=C, subject="playerkid", shot="medium",
+        card="The lift: hands lower, close, and rise with her in them, her feet leaving the floor",
+        figs={"playerkid": {"at": [20.5, 3.0, -4.0], "facing": 37, "look": "cat"},
+              "cat": {"at": [19.0, 0.0, -2.0], "facing": -143, "look": "playerkid",
+                      "keys": [{"f": 0, "at": [19.0, 0.0, -2.0]},
+                               {"f": 30, "at": [19.6, 2.9, -3.4]}]}},
+        acts={"playerkid": [{"kind": "reach", "f": 0, "target": [19.0, 0.3, -2.0], "len": 26},
+                            {"kind": "lift", "f": 26, "len": 22}],
+              "cat": [{"kind": "sit", "f": 0}]},
+        cam=dict(fov=46, fov_to=41, elevation=12, elevation_to=8, azimuth=-22, azimuth_to=-6),
+        compose={"see": [{"id": "playerkid", "f": [4, "end"]}, {"id": "cat", "f": [4, "end"], "min": 0.14}], "open": False})
+
+    # 93 "She didn't struggle. She just stayed with him." Stillness in his arms is the emotional beat, so
+    #    the frame is close on the two of them and nothing else happens at all.
+    f.shot("93", set_name=C, subject=f.point([19.6, 3.2, -3.4], h=2.2), shot="closeup",
+        card="She stays: close on her in his arms, calm, his hands not moving, nobody else in frame",
+        figs={"playerkid": {"at": [20.5, 3.0, -4.0], "facing": 180, "look": "cam"},
+              "cat": {"at": [19.8, 2.9, -3.4], "facing": 180, "look": "cam"}},
+        acts={"playerkid": [{"kind": "expr", "f": 0, "expr": "neutral"}],
+              "cat": [{"kind": "sit", "f": 0}, {"kind": "nod", "f": 10, "len": 16}]},
+        cam=dict(fov=40, fov_to=35, elevation=4, elevation_to=1, azimuth=-14, azimuth_to=2),
+        compose={"see": [{"id": "cat", "f": [3, "end"], "min": 0.16}], "open": False})
+
+    # 94 "He turned and walked away, carrying her." Leaving is a movement out of the world: he walks
+    #    across the arch and off the far edge, and the frame stays on the empty rock.
+    f.shot("94", set_name=C, subject="playerkid", shot="wide",
+        card="The exit: player crossing the arch with the cat in his arms, then gone off the far edge",
+        figs={"playerkid": {"at": [20.5, 3.0, -4.0], "facing": -90, "look": None,
+                            "keys": [{"f": 0, "at": [20.5, 3.0, -4.0]},
+                                     {"f": 44, "at": [23.6, 3.0, -4.0], "hidden": True}]},
+              "cat": {"at": [19.9, 2.9, -3.4], "facing": -90, "look": None,
+                      "keys": [{"f": 0, "at": [20.5, 2.9, -3.4]},
+                               {"f": 44, "at": [23.6, 2.9, -3.4], "hidden": True}]},
+              "kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "playerkid"}},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}]},
+        cam=dict(fov=52, fov_to=47, elevation=8, elevation_to=5, azimuth=-20, azimuth_to=-2),
+        compose={"see": [{"id": "playerkid", "f": [4, "end"]}], "open": False})
+
+    # 95 "We watched him disappear above the mountain. Then everyone sighed with relief." The relief is
+    #    physical: six bodies dropping at once, and the kid does not.
+    f.shot("95", set_name=C, scene=True, subject=f.point([12.0, 1.2, 2.6], h=2.6), shot="wide",
+        card="The collective exhale: the whole line sags at once, and the kid is the one who does not",
+        figs={
+            "kid": {"at": [14.0, 0.0, 3.0], "facing": -90, "look": "cam"},
+            "mum": {"at": [8.6, 0.0, 2.4], "facing": -90, "look": "cam"},
+            "adult1": {"at": [6.4, 0.0, 3.4], "facing": -90, "look": "cam"},
+            "adult2": {"at": [9.6, 0.0, 1.4], "facing": -90, "look": "cam"},
+            "elder": {"at": [11.0, 0.0, 0.8], "facing": -90, "look": "cam"},
+            "adult3": {"at": [12.6, 0.0, 1.0], "facing": -90, "look": "cam"},
+        },
+        acts={"mum": [{"kind": "sigh", "f": 8, "len": 26}],
+              "adult1": [{"kind": "sigh", "f": 12, "len": 24}],
+              "adult2": [{"kind": "sigh", "f": 10, "len": 26}],
+              "elder": [{"kind": "sigh", "f": 16, "len": 24}],
+              "adult3": [{"kind": "sigh", "f": 14, "len": 24}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "sad"}]},
+        cam=dict(fov=52, fov_to=47, elevation=10, elevation_to=6, azimuth=-24, azimuth_to=2),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 96 "For the first time, I conquered my fear. I was proud." Proud is a posture: chest up, the arch
+    #    behind him, the fish bowl already waiting at the gate.
+    f.shot("96", set_name=C, scene=True, subject="kid", shot="medium",
+        card="Chest up: kid alone at the gate, straight, the fish bowl behind him on the stone",
+        figs={"kid": {"at": [14.6, 0.0, 2.0], "facing": -90, "look": "cam"}},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "happy"},
+                      {"kind": "present", "f": 6, "len": 9999},
+                      {"kind": "bounce", "f": "@conquered", "n": 2, "every": 12, "hop": 0.08}]},
+        props=[{"id": "bowl", "item": "bowl", "at": [16.6, 0.0, -1.6], "facing": 0}],
+        cam=dict(fov=44, fov_to=39, elevation=6, elevation_to=3, azimuth=-28, azimuth_to=-12),
+        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+
+    # 97 "I wonder if everything we were taught about cats and players was wrong." The doubt is quiet, so
+    #    the camera goes in and the background drops to the dark arch.
+    f.shot("97", set_name=C, subject="kid", shot="face_closeup",
+        card="The doubt: close on his face, the dark tunnel behind him, one long look off the lens line",
+        figs={"kid": {"at": [14.6, 0.0, 2.0], "facing": -90, "look": "cam"}},
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"},
+                      {"kind": "headDrop", "f": "@wonder", "len": 30},
+                      {"kind": "nod", "f": 44, "len": 18}]},
+        cam=dict(fov=38, fov_to=33, elevation=2, elevation_to=0, azimuth=-12, azimuth_to=4),
+        compose={"see": [{"id": "kid", "f": [3, "end"]}], "open": False})
+
+    # 98 "Now, every morning, I still leave a fish by the gate. Just in case she comes back." The last
+    #    image has to contain the whole promise: the fish, the gate, and him walking away from both.
+    f.shot("98", set_name=C, scene=True, subject=f.point([17.4, 0.7, -1.2], h=1.6), shot="medium",
+        card="The promise: he sets the fish on the gate stone, stands a beat, then walks back into town",
+        figs={"kid": {"at": [17.0, 0.0, 0.6], "facing": f.face_to([17.0, 0, 0.6], [16.6, 0, -1.6]), "look": [16.6, 0.2, -1.6],
+                      "keys": [{"f": 0, "at": [17.0, 0.0, 0.6]},
+                               {"f": 40, "at": [16.6, 0.0, -0.4]},
+                               {"f": 52, "at": [16.6, 0.0, -0.4], "facing": 200},
+                               {"f": 72, "at": [11.0, 0.0, 2.2], "facing": 200}]}},
+        acts={"kid": [{"kind": "reach", "f": "@gate", "target": [16.6, 0.3, -1.6], "len": 26},
+                      {"kind": "expr", "f": 30, "expr": "happy_tears"},
+                      {"kind": "headDrop", "f": "@back", "len": 22}]},
+        props=[{"id": "bowl", "item": "bowl", "at": [16.6, 0.0, -1.6], "facing": 0},
+               {"id": "lastfish", "item": "cod", "at": [16.6, 0.2, -1.6], "facing": 0}],
+        raw={"fadeBlack": [[0, 0.0], ["end-26", 0.0], ["end", 1.0]]},
+        cam=dict(fov=46, fov_to=41, elevation=10, elevation_to=6, azimuth=-30, azimuth_to=-8),
+        compose={"see": [{"id": "kid", "f": [6, 52]}], "open": False})
 
 
     f.write(proj_dir)

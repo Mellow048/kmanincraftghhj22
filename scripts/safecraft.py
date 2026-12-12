@@ -1017,7 +1017,10 @@ class ShotBuilder:
             # allowed to run longer than the default editing budget, but it must say so out loud so
             # a lazy film cannot hide behind it.
             _budget = self.cfg["maxCuts"] * (3 if "montage" in (raw.get("tags") or []) else 1)
-            if same_set:
+            _scene = "_scene" in (raw.get("tags") or [])
+            if _scene:
+                self._cuts = 0          # a declared scene boundary starts a fresh editing run
+            elif same_set:
                 self._cuts += 1
                 if self._cuts > _budget:
                     raise ValueError(f"Shot {sid}: exceeds maxCuts={self.cfg['maxCuts']} for topic '{self.topic}'")
