@@ -459,8 +459,10 @@ def _near_solid(cells, p, r=0.35):
 
 
 def _boxes(ck, keys, heights, who, n, see_pts=()):
+    # Every frame, not every 3rd. The gate checks every frame, so a 3-frame stride left a cut
+    # head (or a figure sliding out) invisible to the fitter between samples.
     out = []
-    for f in list(range(0, n, 3)) + [n - 1]:
+    for f in range(0, n):
         for fid in who:
             b = fig_box(ck, keys[fid], f, heights[fid])
             if b != "hidden":
@@ -519,13 +521,27 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
                          round(k["look"][2] + rt[2] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3)]
         if "re-aim" not in notes:
             notes.append("re-aim")
+    # A dolly-back that leaves the set is a worse failure than a slightly loose frame: mcq reports
+    # OUT_OF_SET ("camera outside the set bounds ... and no backdrop") and the shot renders against
+    # void. The old guard was a hardcoded +-24 that is larger than most sets, so the fitter happily
+    # pushed lenses past the set edge (23 OUT_OF_SET FAILs). Derive the real bounds from the cells.
+    bx = [c[0] for c in cells] or [0]
+    bz = [c[2] for c in cells] or [0]
+    lim_x = (min(bx) + 1.0, max(bx) + 1.0)
+    lim_z = (min(bz) + 1.0, max(bz) + 1.0)
+
+    def _in_set(p):
+        return lim_x[0] <= p[0] <= lim_x[1] and lim_z[0] <= p[2] <= lim_z[1]
+
     for i in range(12):                                  # dolly back
         if _fits(_boxes(ck, keys, heights, who, n, see_pts)):
             break
         moved = False
         for k in ck:
             p2 = [l + (p - l) * 1.08 for p, l in zip(k["pos"], k["look"])]
-            if not _near_solid(cells, p2) and abs(p2[0]) <= 24 and abs(p2[2]) <= 24:
+            # every key must stay inside the set AND out of solid blocks, or this dolly step is
+            # refused - a lens pushed into the void is not a fix for a cut head.
+            if _in_set(p2) and not _near_solid(cells, p2):
                 k["pos"] = [round(v, 3) for v in p2]
                 moved = True
         if not moved:
@@ -535,7 +551,9 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
         if _fits(_boxes(ck, keys, heights, who, n, see_pts)):
             break
         for k in ck:
-            k["fov"] = min(75, k["fov"] + 3)
+            # 78 deg is still a normal short lens. 75 stopped the pass short of fitting figure-heavy
+            # shots that had no dolly room left (the lens was already at the set edge).
+            k["fov"] = min(78, k["fov"] + 3)
         notes.append("fov+") if "fov+" not in notes else None
     ok = _fits(_boxes(ck, keys, heights, who, n, see_pts))
     return ("fit " + "+".join(notes) + (" ok" if ok else " STILL OUT (fix by hand)"))
@@ -693,8 +711,11 @@ def auto(sid, prefix=None):
         props = [{"at": None, "heldBy": None, "facing": 0, **p} for p in props]
         env = cast_set(base, f"{prefix or SPEC.get('prefix', 'a')}{sid}", mobs=mobs, props=props)
         cells = _solid(env)
-    note = "sketch ok" if use_sketch else "no fit"
-    if not use_sketch and s.get("fit", not from_prev) and not s.get("pov") and not from_prev:
+    # The fitter used to run ONLY for non-sketch cameras. Every shot of a sketch-directed film
+    # therefore skipped the safe-zone guarantee entirely, and the staging gate found 100 framing
+    # FAILs (cut heads, figures off screen) that no build step had ever checked.
+    note = "sketch" if use_sketch else "no fit"
+    if s.get("fit", not from_prev) and not s.get("pov") and not from_prev:
         # Include static set mobs referenced in `frame` or `compose.see`, plus `compose.see` point landmarks
         fit_keys = dict(keys)
         fit_heights = dict(heights)
@@ -702,6 +723,10 @@ def auto(sid, prefix=None):
             if mid not in fit_keys:
                 fit_keys[mid] = still(mat, mfc, N(sid))
                 fit_heights[mid] = mh
+        # Fit the shot's SUBJECTS (`frame`), not every keyed figure. Widening to all keys made the
+        # lens pull back to include background extras that are badly placed, which turned 2
+        # OUT_OF_SET findings into 23: the film's defects were only hidden by tight framing.
+        # A figure the shot does not frame is allowed to sit off screen (the gate skips it).
         who = list(s.get("frame") or list((s.get("figs") or {}).keys()) or list(keys))
         see_pts = []
         for it in (s.get("compose") or {}).get("see") or []:
