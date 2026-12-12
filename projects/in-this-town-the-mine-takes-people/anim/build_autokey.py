@@ -128,7 +128,7 @@ def main() -> None:
 
     LAST: dict[str, list] = {}
     NIGHT_SKY = {"moon": [-26, 18, -30], "stars": 30}
-    CAVE_AIR = {"cave": True, "caveDensity": 0.03}
+    CAVE_AIR = {"density": 0.03}
     SUN_LIGHT = {"rim": {"from": [-9, 4, 2], "color": "#ffb070", "i": 1.2}, "sky": {"stars": 10}}
     PACK = [{"id": "pick", "item": "iron_pickaxe", "heldBy": "kid"}, {"id": "lantern-kid", "item": "lantern", "heldBy": "kid"}]
     CAKE = {"id": "cake-kid", "item": "cake", "heldBy": "kid"}
@@ -224,8 +224,8 @@ def main() -> None:
         figs={"kid": at(KID_P, -8, look="cam"), "mom": at(MOM_COUNTER, 30, look=[-14.9, 1.1, 0.8])},
         acts={"kid": [expr("sad"), act("sigh", "@town", len=30)],
               "mom": [expr("neutral"), act("headDrop", "@everyone", len=50)]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}, {"id": "bowl-mom", "item": "bowl", "heldBy": "mom"}],
-        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plateA", PLATE_A)])},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}, {"id": "bowl-mom", "item": "bowl", "heldBy": "mom"}],
+        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plate-a", PLATE_A)])},
         compose={"see": [{"id": "kid", "f": [0, "@mine - 3"]}, {"at": [18.5, 0.2, 1.5], "f": ["@mine - 3", "@and + 2"]},
                          {"id": "kid", "f": ["@and + 2", "end"]}], "open": True},
         cam_overrides={"shots": [
@@ -242,10 +242,10 @@ def main() -> None:
         acts={"mom": [expr("neutral"), act("place", 18, target=[PLATE_A[0], 0.62, PLATE_A[2]], len=10),
                       act("place", "@two", target=[PLATE_B[0], 0.62, PLATE_B[2]], len=10)],
               "kid": [expr("neutral")]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}, {"id": "plateB", "item": "bowl", "at": PLATE_B},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}, {"id": "plate-b", "item": "bowl", "at": PLATE_B},
                {"id": "bowl-mom", "item": "bowl", "heldBy": "mom"}],
         raw={"waves": [NO_BOARDS, PIT_DARK],
-             "props": dict([plate("plateA", PLATE_A, show=20), plate("plateB", PLATE_B, show="@two + 2")]),
+             "props": dict([plate("plate-a", PLATE_A, show=20), plate("plate-b", PLATE_B, show="@two + 2")]),
              "held": {"mom": [{"f": 0, "item": "bowl-mom"}, {"f": "@two + 2", "item": None}]}},
         compose={"see": [{"id": "mom", "f": [0, "end"]}], "open": False})
 
@@ -254,8 +254,8 @@ def main() -> None:
         card="The extra plate, then Mom's blank face above it",
         figs={"mom": at(MOM_P, 25, look=[PLATE_B[0], 1.1, PLATE_B[2]]), "kid": at(KID_P, 10, look=[PLATE_B[0], 1.1, PLATE_B[2]])},
         acts={"mom": [expr("neutral"), act("headDrop", "@extra", len=50)], "kid": [expr("sad")]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}, {"id": "plateB", "item": "bowl", "at": PLATE_B}],
-        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plateA", PLATE_A), plate("plateB", PLATE_B)])},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}, {"id": "plate-b", "item": "bowl", "at": PLATE_B}],
+        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plate-a", PLATE_A), plate("plate-b", PLATE_B)])},
         compose={"see": [{"id": "mom", "f": ["@extra", "end"]}], "open": False},
         cam_overrides={"shots": [
             {"shot": "prop_closeup", "subject": {"at": [-14.0, 0.9, 2.4], "h": 0.5, "facing": 0, "min_d": 2.2}, "start": 0, "end": "@extra", "azimuth": 10, "azimuthTo": -4, "elevation": 26, "fov": 40},
@@ -268,10 +268,10 @@ def main() -> None:
         figs={"mom": at(MOM_P, 25, look=[PLATE_B[0], 1.1, PLATE_B[2]]), "kid": at(KID_P, 10, look=[PLATE_B[0], 1.1, PLATE_B[2]])},
         acts={"mom": [expr("neutral"), act("reach", "@put - 6", target=[PLATE_B[0], 1.2, PLATE_B[2]], len=8),
                       act("lift", "@put + 6", len=30)], "kid": [expr("sad")]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}, {"id": "plateB", "item": "bowl", "at": PLATE_B},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}, {"id": "plate-b", "item": "bowl", "at": PLATE_B},
                {"id": "bowl-away", "item": "bowl", "heldBy": "mom"}],
         raw={"waves": [NO_BOARDS, PIT_DARK],
-             "props": dict([plate("plateA", PLATE_A), plate("plateB", PLATE_B, hide="@put - 2")]),
+             "props": dict([plate("plate-a", PLATE_A), plate("plate-b", PLATE_B, hide="@put - 2")]),
              "items": [{"item": "bowl", "from": [PLATE_B[0], 0.75, PLATE_B[2]], "land": list(PLATE_B), "f": "@put - 2", "toss": 1,
                         "pickup": {"f": "@put", "by": "mom", "len": 5, "height": 1.3}}],
              "held": {"mom": [{"f": 0, "item": None}, {"f": "@put + 3", "item": "bowl-away"}]}},
@@ -285,8 +285,8 @@ def main() -> None:
                                {"f": "end", "at": [18.5, -2.6, 2.5], "facing": 180, "hidden": True}]}},
         acts={"kid": [expr("sad"), act("headDrop", "@days", len=40)],
               "bro": [act("climb", "@took", target=[18.5, 0.4, 3.0], len=50, every=4, height=0)], "mom": [expr("neutral")]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}],
-        raw={"waves": [NO_BOARDS], "props": dict([plate("plateA", PLATE_A)]), "tags": ["airborne:bro@0-end", "ignore:kid@30-60"]},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}],
+        raw={"waves": [NO_BOARDS], "props": dict([plate("plate-a", PLATE_A)]), "tags": ["airborne:bro@0-end", "ignore:kid@30-60"]},
         compose={"see": [{"id": "kid", "f": [10, "@mine"]}, {"id": "bro", "f": ["@mine + 4", "end-10"]}], "open": False},
         cam_overrides={"shots": [
             {"shot": "closeup", "subject": "kid", "start": 0, "end": "@mine", "azimuth": -10, "azimuthTo": 8, "elevation": 3, "fov": 42, "fovTo": 38},
@@ -302,8 +302,8 @@ def main() -> None:
               "kid": [expr("sad")],
               "eld1": [expr("neutral"), act("headShake", "@town", n=2, amt=26, len=36), act("shrug", "end-22", len=22)],
               "npc1": [expr("neutral"), act("headShake", "@did", n=2, amt=26, len=30)]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}],
-        raw={"waves": [NO_BOARDS], "props": dict([plate("plateA", PLATE_A)])},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}],
+        raw={"waves": [NO_BOARDS], "props": dict([plate("plate-a", PLATE_A)])},
         compose={"see": [{"id": "mom", "f": [0, "@town - 6"]}, {"id": "eld1", "f": ["@town", "end"]}], "open": False},
         cam_overrides={"shots": [
             {"shot": "face_closeup", "subject": "face:mom", "start": 0, "end": "@town - 6", "azimuth": 10, "azimuthTo": -6, "fov": 40, "fovTo": 36},
@@ -451,8 +451,8 @@ def main() -> None:
         figs={"kid": at([-15.4, 0.0, 1.7], -52, look="mom"), "mom": at([-14.7, 0.0, 1.15], 20, look="cam")},
         acts={"kid": [expr("worried"), act("reach", "@tried", target=[-14.75, 1.0, 1.25], len=24), act("talk", "@tell", len=30)],
               "mom": [expr("neutral"), act("headDrop", "@Mom", len=40)]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}],
-        raw={"waves": [PIT_DARK], "props": dict([plate("plateA", PLATE_A)]), "sky": NIGHT_SKY},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}],
+        raw={"waves": [PIT_DARK], "props": dict([plate("plate-a", PLATE_A)]), "sky": NIGHT_SKY},
         compose={"see": [{"id": "kid", "f": [0, "end"]}, {"id": "mom", "f": [0, "end"]}], "open": False})
 
     # 19 (1.93s): "She felt my forehead and put me back to bed."
@@ -464,8 +464,8 @@ def main() -> None:
         acts={"mom": [expr("neutral"), act("reach", 6, target=[-15.3, 1.22, 1.62], len=22), act("careTap", "@forehead", target=[-15.3, 1.22, 1.62], len=12),
                       act("sigh", "@bed", len=24)],
               "kid": [expr("sad"), act("headDrop", "@put", len=40)]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}],
-        raw={"waves": [PIT_DARK], "props": dict([plate("plateA", PLATE_A)]), "sky": NIGHT_SKY},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}],
+        raw={"waves": [PIT_DARK], "props": dict([plate("plate-a", PLATE_A)]), "sky": NIGHT_SKY},
         compose={"see": [{"id": "mom", "f": [0, "end"]}], "open": False})
 
     # 20 (2.03s): "Every night, I watched his lights through the boards."
@@ -749,7 +749,7 @@ def main() -> None:
         card="Close, in profile: he lays the pickaxe down, puts a hand on the rock and calls",
         figs={"kid": at(K_CALL, -107, look=ROCK), **HID},
         acts={"kid": [expr("worried"), act("reach", "@called - 6", target=ROCK, len=12), act("talk", "@called", len=20)], **IDLE},
-        raw=cave(items=PICK_DOWN, held={"kid": [{"f": 0, "item": None}]}, tags=["lead:kid"]),
+        raw=cave(items=PICK_DOWN, held={"kid": [{"f": 0, "item": None}]}, tags=["lead:kid", "allow_sidelook"]),
         compose={"see": [{"id": "kid", "f": [0, "end"]}], "open": False})
 
     # 37 (1.10s): "Nothing came back."
@@ -1047,9 +1047,9 @@ def main() -> None:
               "kid": at(KID_P, -6, look="cam"), "bro": at(BRO_P, 8, look="cam")},
         acts={"mom": [expr("happy"), act("place", "@set", target=[PLATE_A[0], 0.62, PLATE_A[2]], len=10), act("place", "@two", target=[PLATE_B[0], 0.62, PLATE_B[2]], len=10)],
               "kid": [expr("happy")], "bro": [expr("happy"), act("sitTap", "@morning", len=30)]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}, {"id": "plateB", "item": "bowl", "at": PLATE_B},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}, {"id": "plate-b", "item": "bowl", "at": PLATE_B},
                {"id": "bowl-mom", "item": "bowl", "heldBy": "mom"}],
-        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plateA", PLATE_A, show="@set + 4"), plate("plateB", PLATE_B, show="@two + 2")]),
+        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plate-a", PLATE_A, show="@set + 4"), plate("plate-b", PLATE_B, show="@two + 2")]),
              "held": {"mom": [{"f": 0, "item": "bowl-mom"}, {"f": "@set + 6", "item": "bowl-mom"}, {"f": "@two + 2", "item": None}]}},
         compose={"see": [{"id": "bro", "f": [0, "end"]}, {"id": "mom", "f": [0, "end"]}], "open": True})
 
@@ -1059,8 +1059,8 @@ def main() -> None:
         figs={"mom": at([-14.8, 0.0, 1.75], 40, look="bro"), "kid": at(KID_P, -4, look="bro"), "bro": at(BRO_P, 6, look=[BRO_P[0], 1.0, 2.5])},
         acts={"bro": [expr("happy", 0, 30), expr("neutral", "@twelve"), act("lookHands", "@kept", len=50)],
               "kid": [expr("happy", 0, 40), expr("neutral", "@twelve")], "mom": [expr("happy"), act("headDrop", "@twelve", len=40)]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}, {"id": "plateB", "item": "bowl", "at": PLATE_B}],
-        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plateA", PLATE_A), plate("plateB", PLATE_B)])},
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}, {"id": "plate-b", "item": "bowl", "at": PLATE_B}],
+        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plate-a", PLATE_A), plate("plate-b", PLATE_B)])},
         compose={"see": [{"id": "bro", "f": [0, "end"]}], "open": False})
 
     # 57 (1.83s): "It couldn't keep him from breakfast."
@@ -1072,8 +1072,8 @@ def main() -> None:
         acts={"bro": [expr("neutral"), expr("happy", "@keep"), act("drink", 0, len=34), act("thumbsUp", "@breakfast + 8", len=26)],
               "kid": [expr("neutral"), expr("happy", "@couldn't"), act("bounce", "@breakfast", n=1, hop=0.2, len=14)],
               "mom": [expr("happy_tears"), act("lift", "@couldn't + 8", len=999)]},
-        props=[{"id": "plateA", "item": "bowl", "at": PLATE_A}, {"id": "plateB", "item": "bowl", "at": PLATE_B}],
-        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plateA", PLATE_A), plate("plateB", PLATE_B)]),
+        props=[{"id": "plate-a", "item": "bowl", "at": PLATE_A}, {"id": "plate-b", "item": "bowl", "at": PLATE_B}],
+        raw={"waves": [NO_BOARDS, PIT_DARK], "props": dict([plate("plate-a", PLATE_A), plate("plate-b", PLATE_B)]),
              "fadeBlack": [["end-10", 0.0], ["end", 1.0]]},
         compose={"see": [{"id": "bro", "f": [0, "end"]}], "open": False})
 

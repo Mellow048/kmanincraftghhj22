@@ -164,7 +164,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -306,7 +306,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -412,7 +412,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -421,7 +421,7 @@
      ]
     },
     {
-     "id": "plateB",
+     "id": "plate-b",
      "item": "bowl",
      "at": [
       -14.0,
@@ -573,7 +573,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -602,7 +602,7 @@
        ]
       }
      ],
-     "plateB": [
+     "plate-b": [
       {
        "f": 0,
        "at": [
@@ -746,7 +746,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -755,7 +755,7 @@
      ]
     },
     {
-     "id": "plateB",
+     "id": "plate-b",
      "item": "bowl",
      "at": [
       -14.0,
@@ -887,7 +887,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -902,7 +902,7 @@
        ]
       }
      ],
-     "plateB": [
+     "plate-b": [
       {
        "f": 0,
        "at": [
@@ -979,7 +979,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -988,7 +988,7 @@
      ]
     },
     {
-     "id": "plateB",
+     "id": "plate-b",
      "item": "bowl",
      "at": [
       -14.0,
@@ -1135,7 +1135,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -1150,7 +1150,7 @@
        ]
       }
      ],
-     "plateB": [
+     "plate-b": [
       {
        "f": 0,
        "at": [
@@ -1339,7 +1339,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -1417,7 +1417,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -1593,7 +1593,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -1699,7 +1699,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -4682,7 +4682,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -4801,7 +4801,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -4923,7 +4923,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -5052,7 +5052,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -9342,8 +9342,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -9749,8 +9748,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -10045,8 +10043,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -10096,6 +10093,7 @@
     },
     "tags": [
      "lead:kid",
+     "allow_sidelook",
      "ignore:kid@0-3",
      "ignore:bro@0-3",
      "ignore:z1@0-3",
@@ -10389,8 +10387,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -10765,8 +10762,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -11149,8 +11145,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -11526,8 +11521,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -11898,8 +11892,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -12399,8 +12392,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -12924,8 +12916,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -13353,8 +13344,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -13831,8 +13821,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -14198,8 +14187,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -14813,8 +14801,7 @@
      }
     ],
     "atmo": {
-     "cave": true,
-     "caveDensity": 0.03
+     "density": 0.03
     },
     "rims": [
      {
@@ -17531,7 +17518,7 @@
    "cut": true,
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -17540,7 +17527,7 @@
      ]
     },
     {
-     "id": "plateB",
+     "id": "plate-b",
      "item": "bowl",
      "at": [
       -14.0,
@@ -17705,7 +17692,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -17734,7 +17721,7 @@
        ]
       }
      ],
-     "plateB": [
+     "plate-b": [
       {
        "f": 0,
        "at": [
@@ -17850,7 +17837,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -17859,7 +17846,7 @@
      ]
     },
     {
-     "id": "plateB",
+     "id": "plate-b",
      "item": "bowl",
      "at": [
       -14.0,
@@ -18016,7 +18003,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -18031,7 +18018,7 @@
        ]
       }
      ],
-     "plateB": [
+     "plate-b": [
       {
        "f": 0,
        "at": [
@@ -18182,7 +18169,7 @@
    },
    "props": [
     {
-     "id": "plateA",
+     "id": "plate-a",
      "item": "bowl",
      "at": [
       -15.9,
@@ -18191,7 +18178,7 @@
      ]
     },
     {
-     "id": "plateB",
+     "id": "plate-b",
      "item": "bowl",
      "at": [
       -14.0,
@@ -18360,7 +18347,7 @@
      }
     ],
     "props": {
-     "plateA": [
+     "plate-a": [
       {
        "f": 0,
        "at": [
@@ -18375,7 +18362,7 @@
        ]
       }
      ],
-     "plateB": [
+     "plate-b": [
       {
        "f": 0,
        "at": [
