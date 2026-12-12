@@ -849,6 +849,14 @@ def build(proj_dir: Path) -> Film:
 def main() -> None:
     f = build(PROJ)
     f.write(PROJ)
+    # Placement nudges: the builder asked for a spot where a body clips the floor or a neighbour
+    # block, and Film.place() moved it to legal ground. Printed so a director can see them instead
+    # of reading them off a gate failure later.
+    nudges = getattr(f, "_nudges", [])
+    if nudges:
+        print(f"placement nudges ({len(nudges)}):")
+        for n in nudges:
+            print("  -", n)
 
 
 if __name__ == "__main__":

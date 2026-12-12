@@ -203,6 +203,16 @@ def _figs(sid, s, base=None):
             pos0[fid] = list(prev_figs[fid][0])
         else:
             raise KeyError(f"{sid}: fig {fid!r} missing 'at' (and not in previous shot)")
+    # Snap every figure's start onto legal ground before any act/camera math reads it. `cells` is
+    # the set's own solidity, so this is the same test mcq applies (CLIP / FLOAT).
+    _cells_for_ground = _solid(base) if base else {}
+    for _fid, _p0 in list(pos0.items()):
+        _snap, _why = _legal_ground(_cells_for_ground, float(_p0[0]), float(_p0[2]), float(_p0[1]))
+        if _snap is None:
+            _NUDGE_LOG.append(f"shot {sid} {_fid}: {_why}")
+        elif _snap != [round(float(v), 3) for v in _p0[:3]]:
+            _NUDGE_LOG.append(f"shot {sid} {_fid}: {_why}")
+            pos0[_fid] = _snap
     camp = _base_cam(sid, s.get("cam") or {}, allow_prev=not s.get("cut"))[0]
     def _resolve_fc(fc_val, at_pt, fid=None):
         if fc_val == "prev" and fid and fid in prev_figs:
@@ -227,6 +237,20 @@ def _figs(sid, s, base=None):
         cf = cast.get(fid, {})
         h = cf.get("h", 1.8)
         at = pos0[fid]
+        # a walk's own via-points are authored separately from `at`, so they need the same snap
+        if fs.get("walk"):
+            wv = [list(p) for p in (fs["walk"].get("via") or [])]
+            changed = False
+            for i, p in enumerate(wv):
+                sp, _w = _legal_ground(_cells_for_ground, float(p[0]), float(p[2]), float(p[1]))
+                if sp is not None and sp != [round(float(v), 3) for v in p[:3]]:
+                    _NUDGE_LOG.append(f"shot {sid} {fid} walk via[{i}]: {_w}")
+                    wv[i] = sp
+                    changed = True
+            if changed:
+                fs = dict(fs)
+                fs["walk"] = {**fs["walk"], "via": wv}
+                fmap[fid] = fs
         fc = _resolve_fc(fs.get("facing", "cam"), at, fid=fid)
         look = _resolve_lk(fs.get("look"))
         if fs.get("walk"):
@@ -433,6 +457,51 @@ def _solid(env):
 
 def _inside(cells, p):
     return (math.floor(p[0]), math.floor(p[1]), math.floor(p[2])) in cells
+
+
+# ---------------------------------------------------------------- ground legality
+# mcq refuses a render for CLIP ("body inside a block") and FLOAT ("feet above the solid top").
+# Both come from the same mistake: a builder writes a round number like [-12.6, 0.0, 2.2] beside a
+# raised plank floor and a shoulder ends up inside the neighbouring cell. Every figure's position
+# passes through _figs(), so the check belongs here rather than in each builder.
+_NUDGE_LOG: list[str] = []
+
+
+def _legal_ground(cells, x, z, y_hint=0.0, body_r=0.30):
+    """([x, y, z] legal stand, why) or (None, why). Ground under the feet, body footprint open."""
+    if not cells:
+        return None, "no set cells (set not staged)"
+    y0 = math.floor(y_hint)
+
+    def legal(px, pz):
+        xi, zi = math.floor(px), math.floor(pz)
+        top = None
+        for probe in range(y0, y0 + 8):
+            if (xi, probe, zi) not in cells and (xi, probe - 1, zi) in cells:
+                top = probe
+                break
+        if top is None:
+            return None
+        for dy in (1, 2):                      # knees to chest must be clear
+            for ox in (-body_r, 0.0, body_r):
+                for oz in (-body_r, 0.0, body_r):
+                    if (math.floor(px + ox), top + dy - 1, math.floor(pz + oz)) in cells:
+                        return None
+        return [round(px, 3), float(top), round(pz, 3)]
+
+    hit = legal(x, z)
+    if hit:
+        return hit, "ok"
+    best = None
+    for radius in (0.25, 0.5, 0.75, 1.0):
+        for dx, dz in ((radius, 0), (-radius, 0), (0, radius), (0, -radius),
+                       (radius, radius), (-radius, radius), (radius, -radius), (-radius, -radius)):
+            spot = legal(x + dx, z + dz)
+            if spot and (best is None or math.hypot(spot[0] - x, spot[2] - z) < math.hypot(best[0] - x, best[2] - z)):
+                best = spot
+        if best:
+            return best, f"nudged {math.hypot(best[0] - x, best[2] - z):.2f} m onto legal ground"
+    return None, "no legal standing spot within 1 m (no floor, or solid at body height)"
 
 
 def _set_mobs(env):
@@ -922,6 +991,10 @@ if __name__ == "__main__":
     for sid, nt in notes.items():
         print(f"  {sid} {S.ENV[sid]:20s} {nt}")
     print(f"{len(notes)} auto-keyed, {len(kept)} kept from the previous {base}, {len(filled)} placeholders -> {core.OUT}")
+    if _NUDGE_LOG:
+        print(f"ground nudges ({len(_NUDGE_LOG)}):")
+        for n in _NUDGE_LOG:
+            print("  -", n)
     core.check(S, list(notes))
     if "--no-gate" not in av and notes:
         r = subprocess.run([sys.executable, str(core.ROOT / "scripts/mccheck/mcq.py"), "gate", f"{slug}/{base}", ",".join(notes)], cwd=core.ROOT)

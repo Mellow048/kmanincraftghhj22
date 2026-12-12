@@ -43,6 +43,8 @@ class Film:
         self.pos: dict[tuple[str, str], list[float]] = {}
         self.face: dict[tuple[str, str], float] = {}
         self.last_set = default_set
+        self._nudges: list[str] = []
+        self._cur_shot: str = "__next__"
         self._prev: tuple[str, dict] | None = None
 
     # ---------------------------------------------------------------- bookkeeping
@@ -94,6 +96,100 @@ class Film:
         self._remember(sn, {actor: spec})
         return spec
 
+    # ---------------------------------------------------------------- ground
+    def _set_solids(self, set_name: str) -> dict | None:
+        """{(x,y,z): block-id} for a set's voxel file, cached. None when the set has no file."""
+        cache = self.__dict__.setdefault("_solids", {})
+        if set_name in cache:
+            return cache[set_name]
+        from pathlib import Path
+        import json as _json
+        root = Path(__file__).resolve().parents[1]
+        f = root / "projects" / self.slug / "sets" / f"{set_name}.voxel.json"
+        if not f.is_file():
+            cache[set_name] = None
+            return None
+        v = _json.loads(f.read_text(encoding="utf-8"))
+        pal = v.get("palette") or {}
+        cells: dict = {}
+        for o in v.get("ops") or []:
+            op = o.get("op")
+            if op == "block" and o.get("at"):
+                cells[tuple(int(v2) for v2 in o["at"][:3])] = pal.get(o.get("block"), o.get("block"))
+            elif op == "fill":
+                a, b = o.get("from"), o.get("to")
+                if not (isinstance(a, list) and isinstance(b, list)):
+                    continue
+                for x in range(min(a[0], b[0]), max(a[0], b[0]) + 1):
+                    for y in range(min(a[1], b[1]), max(a[1], b[1]) + 1):
+                        for z in range(min(a[2], b[2]), max(a[2], b[2]) + 1):
+                            cells[(x, y, z)] = pal.get(o.get("block"), o.get("block"))
+        cache[set_name] = cells
+        return cells
+
+    def stand_y(self, set_name: str, x: float, z: float, y_hint: float = 0.0) -> float | None:
+        """The y a body's feet belong at, standing at (x, z).
+
+        mcq fails a figure whose body is inside a solid block (CLIP) and a figure floating above the
+        solid top under it (FLOAT). Both come from the same mistake: a caller writing `y=0.0` for a
+        spot where the floor is at y=1 (a plank floor, a step, a log). Returns the height of the
+        first open cell at or above `y_hint` whose cell below is solid, or None if it cannot tell.
+        """
+        cells = self._set_solids(set_name)
+        if cells is None:
+            return None
+        xi, zi = math.floor(x), math.floor(z)
+        y = math.floor(y_hint)
+        for probe in range(y, y + 8):
+            if (xi, probe, zi) not in cells and (xi, probe - 1, zi) in cells:
+                return float(probe)
+        return None
+
+    def legal_spot(self, set_name: str, x: float, z: float, y_hint: float = 0.0,
+                   body_r: float = 0.30) -> tuple[list[float], str] | None:
+        """Nearest (x, y, z) where a body of radius `body_r` stands legally.
+
+        "Legally" is mcq's own test: solid ground under the feet, and no solid cell in the body's
+        footprint from the knees up. A caller writing a round number like [-12.6, 0, 2.2] next to a
+        raised plank floor puts a shoulder inside the neighbouring cell, which mcq reports as
+        CLIP ("body inside a block") and refuses the render for.
+        """
+        cells = self._set_solids(set_name)
+        if cells is None:
+            return None
+
+        def legal(px, pz):
+            xi, zi = math.floor(px), math.floor(pz)
+            top = None
+            for probe in range(math.floor(y_hint), math.floor(y_hint) + 8):
+                if (xi, probe, zi) not in cells and (xi, probe - 1, zi) in cells:
+                    top = probe
+                    break
+            if top is None:
+                return None
+            # the body's footprint at knee and chest height must be open
+            for dy in (1, 2):
+                for ox in (-body_r, 0.0, body_r):
+                    for oz in (-body_r, 0.0, body_r):
+                        if (math.floor(px + ox), top + dy - 1, math.floor(pz + oz)) in cells:
+                            return None
+            return [round(px, 3), float(top), round(pz, 3)]
+
+        hit = legal(x, z)
+        if hit:
+            return hit, "as placed"
+        # spiral out in 0.25 m steps up to 1 m; prefer the closest legal spot
+        for radius in (0.25, 0.5, 0.75, 1.0):
+            best = None
+            for dx, dz in ((radius, 0), (-radius, 0), (0, radius), (0, -radius),
+                           (radius, radius), (-radius, radius), (radius, -radius), (-radius, -radius)):
+                spot = legal(x + dx, z + dz)
+                if spot and (best is None or math.hypot(spot[0] - x, spot[2] - z) < math.hypot(best[0] - x, best[2] - z)):
+                    best = spot
+            if best:
+                return best, f"nudged {math.hypot(best[0] - x, best[2] - z):.2f} m to legal ground"
+        return None
+
     @staticmethod
     def face_to(frm: list[float], to: list[float]) -> float:
         """The engine's facing convention: 0 = +Z, -90 = +X (right), +90 = -X (left)."""
@@ -108,6 +204,16 @@ class Film:
             if jump > 1.0:
                 raise ValueError(
                     f"{self.slug}: place({actor}) jumps {jump:.1f} m inside '{sn}' — use walk() or cut=True")
+        # A body at a round number is often half inside the floor or the block beside it; mcq
+        # refuses the render for that (CLIP). Snap to the nearest legal spot instead.
+        _spot = self.legal_spot(sn, float(at[0]), float(at[2]), float(at[1]))
+        if _spot is not None and _spot[1] != "as placed":
+            at = _spot[0]
+            self._nudges.append(f"shot {self._cur_shot} {actor} in '{sn}': {_spot[1]}")
+        elif _spot is None:
+            self._nudges.append(
+                f"shot {self._cur_shot} {actor} at {list(at)} in '{sn}' has no legal standing spot "
+                f"within 1 m (no floor, or solid at body height) - mcq will refuse this shot")
         if face is not None:
             facing = self.face_to(at, face)
         spec = {"at": [round(float(v), 3) for v in at], "facing": facing}
@@ -140,6 +246,12 @@ class Film:
         """One cue = one shot. `speak` names the actor(s) whose mouths must move (contract law 5)."""
         # A shot with no explicit set returns to the film's default set. Without this, one cue that
         # dips into a second set (dusk/night/flashback) silently relocates EVERY later shot into it.
+        # builders call place() BEFORE shot(), so attribute a nudge to the shot being built: it is
+        # recorded as "next shot" and resolves to sid once this shot starts.
+        if self._nudges:
+            resolved = [n.replace("shot __next__", f"shot {sid}") for n in self._nudges]
+            self._nudges[:] = resolved
+        self._cur_shot = sid
         sn = set_name or (self.default_set if scene else self.last_set)
         figs = dict(figs or {})
         acts = {k: list(v) for k, v in (acts or {}).items()}
