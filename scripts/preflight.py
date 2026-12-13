@@ -880,16 +880,17 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             # Catch camera-inside-actor collisions & back-to-camera facing errors across every cam keyframe
             cam_keys = dspec.get("cam") or []
             cast_p = proj / "anim" / "cast" / f"a{sid}.voxel.json"
+            ak_spec = ak_shots.get(sid) or {}
+            ak_cam = ak_spec.get("cam") or {}
+            ak_shot = str(ak_cam.get("shot") or "")
+            ak_subj = ak_cam.get("subject")
+            subj_fid = ak_subj[5:] if isinstance(ak_subj, str) and ak_subj.startswith("face:") else (ak_subj if isinstance(ak_subj, str) and not ak_subj.startswith(("two:", "group:")) else None)
+            ents: list[dict] = []
             if cam_keys and cast_p.is_file():
                 cdata = json.loads(cast_p.read_text(encoding="utf-8"))
                 ents = [e for k in ("mobs", "characters") for e in (cdata.get(k) or []) if isinstance(e, dict)]
                 d_actors = dspec.get("actors") or {}
                 d_tags = [str(t) for t in (dspec.get("tags") or [])]
-                ak_spec = ak_shots.get(sid) or {}
-                ak_cam = ak_spec.get("cam") or {}
-                ak_shot = str(ak_cam.get("shot") or "")
-                ak_subj = ak_cam.get("subject")
-                subj_fid = ak_subj[5:] if isinstance(ak_subj, str) and ak_subj.startswith("face:") else (ak_subj if isinstance(ak_subj, str) and not ak_subj.startswith(("two:", "group:")) else None)
                 hit_by_actor: dict[str, list[tuple[int, float]]] = {}
                 back_by_actor: dict[str, list[int]] = {}
                 for ck in cam_keys:
@@ -964,11 +965,26 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     if cell in solids:
                         cam_solid_hits.append(cf)
                     if _is_v3(clook):
-                        for frac in (0.35, 0.55, 0.72):
-                            px = cpos[0] + (clook[0] - cpos[0]) * frac
-                            py = cpos[1] + (clook[1] - cpos[1]) * frac
-                            pz = cpos[2] + (clook[2] - cpos[2]) * frac
-                            if ((px - clook[0]) ** 2 + (py - clook[1]) ** 2 + (pz - clook[2]) ** 2) ** 0.5 < 0.6:
+                        # Measure ray length up to the subject (don't overshoot through back walls behind indoor subjects!)
+                        ray_dx, ray_dy, ray_dz = clook[0] - cpos[0], clook[1] - cpos[1], clook[2] - cpos[2]
+                        ray_len = (ray_dx * ray_dx + ray_dy * ray_dy + ray_dz * ray_dz) ** 0.5
+                        subj_cap = ray_len
+                        if isinstance(ak_subj, dict) and _is_v3(ak_subj.get("at")):
+                            sat = ak_subj["at"]
+                            subj_cap = min(subj_cap, ((sat[0] - cpos[0]) ** 2 + (sat[1] - cpos[1]) ** 2 + (sat[2] - cpos[2]) ** 2) ** 0.5)
+                        elif subj_fid:
+                            _s_ent = next((e for e in ents if e.get("id") == subj_fid), None)
+                            _sat = (_s_ent or {}).get("at") or (_s_ent or {}).get("pos")
+                            if _is_v3(_sat):
+                                subj_cap = min(subj_cap, ((_sat[0] - cpos[0]) ** 2 + (_sat[1] + 0.7 - cpos[1]) ** 2 + (_sat[2] - cpos[2]) ** 2) ** 0.5)
+                        max_t = max(0.0, (subj_cap - 0.55) / max(1e-6, ray_len))
+                        for frac in (0.35 * max_t, 0.60 * max_t, 0.85 * max_t):
+                            if frac <= 0.05:
+                                continue
+                            px = cpos[0] + ray_dx * frac
+                            py = cpos[1] + ray_dy * frac
+                            pz = cpos[2] + ray_dz * frac
+                            if py < 0.0:
                                 continue
                             if (_m2.floor(px), _m2.floor(py), _m2.floor(pz)) in solids:
                                 cam_ray_hits.append(cf)

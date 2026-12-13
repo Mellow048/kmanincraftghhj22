@@ -264,6 +264,7 @@ const QUAD_ACTS = (acts: Act[]): Act[] => acts.filter((a) => !QUAD_NO.includes(a
 const QUAD_NO: readonly string[] = [
   "wave", "point", "reach", "punch", "place", "knock", "press", "lift", "present", "carry", "careTap",
   "frame", "hipsHands", "armsCrossed", "headGrab", "throw", "give", "handoff", "pocket", "wipe", "chalk",
+  "sit", "sitTap", "fallBack",
 ];
 
 /** motion "vanilla" idle head: subtle micro-glances mostly straight ahead (±8 deg max), preventing side-look spam in 9:16 */
@@ -284,7 +285,7 @@ export const headAngles = (model: MobModel, at: THREE.Vector3, yawRad: number, p
   if (pose.vanilla) [yaw, pitch] = glance(age, seed);
   if (pose.look) {
     const base = model.parts.find((p) => p.name === model.head)?.at ?? [0, 0, 0];
-    const eyeH = model.defaultTexture.startsWith("entity/iron_golem") ? 2.3 : pose.baby ? 0.72 : 1.5;
+    const eyeH = model.defaultTexture.startsWith("entity/iron_golem") ? 2.3 : model.rig === "cat" ? 2.0 : pose.baby ? 0.72 : 1.5;
     const eye = new THREE.Vector3(base[0] / 16, eyeH - base[1] / 16, -base[2] / 16).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad).add(at);
     const d = pose.look.clone().sub(eye).applyAxisAngle(new THREE.Vector3(0, 1, 0), -yawRad);
     yaw = Math.atan2(d.x, d.z) + (pose.vanilla ? 0 : Math.sin(age * 0.05 + seed) * 0.03);
@@ -324,6 +325,15 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   if (model.rig === "quadruped" || model.rig === "cat" || model.rig === "creeper" || model.rig === "horse") {
     rx("right_hind_leg", swing * 1.4 * amt); rx("left_hind_leg", anti * 1.4 * amt);
     rx("right_front_leg", anti * 1.4 * amt); rx("left_front_leg", swing * 1.4 * amt);
+    if (model.rig === "cat" && pose.sitting && !walk) {
+      const b = parts.get("body"), hd = parts.get("head"), t1 = parts.get("tail1");
+      const rh = parts.get("right_hind_leg"), lh = parts.get("left_hind_leg");
+      if (b) { b.rotation.x -= 0.38; b.position.y += 0.4; }
+      if (hd) { hd.position.y -= 1.6; hd.position.z += 0.8; }
+      if (t1) { t1.position.y += 2.2; }
+      if (rh) { rh.rotation.x -= 1.22; rh.position.y += 3.5; }
+      if (lh) { lh.rotation.x -= 1.22; lh.position.y += 3.5; }
+    }
   }
   if (model.rig === "horse") {
     const tail = parts.get("tail");
@@ -372,6 +382,7 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   // head: toward the look target, or a slow look-around (never frozen), acting on top
   const head = parts.get(model.head);
   if (head) {
+    head.rotation.order = "YXZ";
     const [yaw, pitch] = headAngles(model, at, yawRad, pose, ac);
     head.rotation.y += -yaw;
     head.rotation.x += pitch;
@@ -534,8 +545,8 @@ export type MobProps = {
 const HOLD: Partial<Record<MobModel["rig"], { part: string; at: [number, number, number]; x: [number, number, number]; y: [number, number, number] }>> = {
   // the hand at the end of the right arm; the item's +y (blade) forward, its +x up: tip forward and up
   humanoid: { part: "right_arm", at: [-1, 10, -1], x: [0, -1, 0], y: [0, 0, -1] },
-  // standing up out of the crossed arms
-  villager: { part: "arms", at: [0, 4, -4.2], x: [1, 0, 0], y: [0, -1, 0] },
+  // standing cleanly forward of the crossed arms
+  villager: { part: "arms", at: [0, 3.5, -6.2], x: [1, 0, 0], y: [0, -1, 0] },
   // across the mouth
   quadruped: { part: "head", at: [0, 3, -7], x: [0, 0, -1], y: [1, 0, 0] },
   horse: { part: "head", at: [0, -2, -10], x: [0, 0, -1], y: [1, 0, 0] },
@@ -680,7 +691,11 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   const ck = chickState(pose.acts, frame, at, yawRad, bs0, pose.seed, model.rig === "humanoid", model.idle === "chicken" ? 0.62 : model.rig === "humanoid" ? 1.62 : built.size.h * 0.85);
   // whole-body motion: the acting body offsets, a sprint lean and bob, and an idle sway / breath (never frozen); a
   // baby's acting drops and steps are its own size (a sitting baby sits on the floor)
-  const acBody = ac?.body ? (baby ? { ...ac.body, dy: ac.body.dy * bs0, fwd: ac.body.fwd * bs0, lat: (ac.body.lat ?? 0) * bs0 } : ac.body) : {};
+  const acBody = ac?.body ? (
+    baby ? { ...ac.body, dy: ac.body.dy * bs0, fwd: ac.body.fwd * bs0, lat: (ac.body.lat ?? 0) * bs0 }
+      : model.rig !== "humanoid" ? { ...ac.body, dy: Math.max(-0.08, ac.body.dy) }
+      : ac.body
+  ) : {};
   const body = { dy: 0, pitch: 0, roll: 0, yaw: 0, fwd: 0, lat: 0, ...acBody };
   body.yaw += ck.yaw; body.fwd += ck.fwd * bs0;
   if (model.rig === "humanoid") {

@@ -557,11 +557,9 @@ class Stage:
         self.set(x1 - 1, 0, z0 + 1, "furnace")
         self.set(x1 - 2, 0, z0 + 1, "crafting_table")
         self.set(x1 - 3, 0, z0 + 1, "barrel")
-        # Dining table (z=kz, x=kx..kx+1) at y=0, topped cleanly with iron plates at y=1
+        # Dining table (z=kz, x=kx..kx+1) at y=0 (keep y=1 air clear so plate/food props can sit cleanly on top!)
         self.set(kx, 0, kz, "oak_slab_top")
         self.set(kx + 1, 0, kz, "oak_slab_top")
-        self.set(kx, 1, kz, "plate_iron")
-        self.set(kx + 1, 1, kz, "plate_iron")
         # Pull-up chairs across table (north & south of table? Or left/right ends so cameras see faces!)
         self.set(kx - 1, 0, kz, "oak_stairs_e")
         self.set(kx + 2, 0, kz, "oak_stairs_w")

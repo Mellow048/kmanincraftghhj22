@@ -2,34 +2,42 @@
   "film": "in-this-town-i-ran-from-the-sun",
   "music": {
     "track": "assets/music/InThisTownMusic.aac",
-    "gain": -12,
+    "gain": -13,
     "sections": [
-      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 1},
-      {"from": "13", "mood": "curious", "gain": 0},
-      {"from": "40", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 0}
+      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
+      { "from": "08", "mood": "curious", "gain": -0.5 },
+      { "from": "16", "mood": "tense", "gain": 0.5 },
+      { "from": "24", "mood": "hope", "gain": 0.5 },
+      { "from": "29", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 1.4 }
     ]
   },
   "beds": [
-    {"from": "01", "to": "39", "bed": "village", "gain": -26},
-    {"from": "40", "to": "55", "bed": "night", "gain": -24}
+    { "from": "01", "to": "28", "bed": "village", "gain": -25 },
+    { "from": "29", "to": "36", "bed": "wind", "gain": -24 }
   ],
   "sfx": [
-    {"cue": "01", "sfx": "sting"},
-    {"cue": "01", "word": "sun.", "sfx": "sparkle", "trim": -4},
-    {"cue": "03", "word": "baker", "sfx": "pop", "trim": -3},
-    {"cue": "05", "word": "shade", "sfx": "whoosh", "trim": -3},
-    {"cue": "09", "word": "leaked", "sfx": "bonk", "trim": -3},
-    {"cue": "13", "word": "Pip", "sfx": "chime", "trim": -4},
-    {"cue": "15", "word": "bucket", "sfx": "plink", "trim": -3},
-    {"cue": "17", "word": "charm.", "sfx": "sparkle", "trim": -3},
-    {"cue": "18", "word": "snorted", "sfx": "pop", "trim": -3},
-    {"cue": "26", "word": "lunch", "sfx": "ding", "trim": -3},
-    {"cue": "28", "word": "bell", "sfx": "bell", "trim": -6},
-    {"cue": "30", "word": "back!", "sfx": "whoosh_low", "trim": -2},
-    {"cue": "41", "word": "crossed", "sfx": "sparkle", "trim": -4},
-    {"cue": "44", "word": "echoed!", "sfx": "cheer", "trim": -5},
-    {"cue": "48", "word": "bucket.", "sfx": "chime", "trim": -4},
-    {"cue": "53", "word": "friend", "sfx": "cheer", "trim": -5},
-    {"cue": "54", "word": "tree.", "sfx": "plink", "trim": -4}
+    { "cue": "01", "sfx": "sting", "trim": -3 },
+    { "cue": "02", "sfx": "cheer", "word": "dancing" },
+    { "cue": "03", "sfx": "heartbeat", "word": "pale" },
+    { "cue": "04", "sfx": "zip", "word": "dashed" },
+    { "cue": "05", "sfx": "splash", "word": "water" },
+    { "cue": "06", "sfx": "boom", "word": "tipped" },
+    { "cue": "08", "sfx": "sparkle", "word": "Pip" },
+    { "cue": "09", "sfx": "plink", "word": "bucket" },
+    { "cue": "11", "sfx": "sting", "word": "hissed", "trim": -7 },
+    { "cue": "13", "sfx": "step_stone", "word": "crept", "repeat": 2, "every": 0.28 },
+    { "cue": "15", "sfx": "chime", "word": "well" },
+    { "cue": "18", "sfx": "bell", "word": "bell", "repeat": 2, "every": 0.35, "trim": -6 },
+    { "cue": "19", "sfx": "crack", "word": "smoke" },
+    { "cue": "20", "sfx": "zip", "word": "dive" },
+    { "cue": "22", "sfx": "step_stone", "word": "walked", "repeat": 3, "every": 0.28 },
+    { "cue": "24", "sfx": "splash", "word": "water" },
+    { "cue": "26", "sfx": "splash", "word": "splashed" },
+    { "cue": "27", "sfx": "sparkle", "word": "boldly" },
+    { "cue": "28", "sfx": "cheer", "word": "cheered" },
+    { "cue": "31", "sfx": "chime", "word": "chuckle" },
+    { "cue": "33", "sfx": "sparkle", "word": "sunny" },
+    { "cue": "35", "sfx": "chime", "word": "hang" },
+    { "cue": "36", "sfx": "sparkle", "word": "alone" }
   ]
 }

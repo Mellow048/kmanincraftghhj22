@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Original shot choreography for `in-this-town-i-ran-from-the-sun`.
+"""36-shot Vampire Villager reworked choreography for `in-this-town-i-ran-from-the-sun`.
 
-Story: a baby piglin kid runs shade-to-shade through a sunny villager town (piglins burn in
-the overworld sun). His new neighbour Pip the villager kid secretly practices piglin habits
-(bucket, shady side, gold bell, snort laugh) so the kid will not feel alone. One narration
-line = one shot. Sets: town-sun (sunset) and town-dusk (night), cut only at 55.
+Replaces inaccurate Piglin-sun myth with uneven-skin Vampire Villagers (`vampire: True`)
+who smoke & sizzle in Overworld sunlight, contrasting unmistakably against healthy tanned Pip
+and sharp bright sand plaza (`sun_center`) vs deep awning/canopy/well shadows + visible sunDisc.
 """
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -16,696 +14,550 @@ PROJ = Path(__file__).resolve().parents[1]
 ROOT = PROJ.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from safecraft import ShotBuilder  # noqa: E402
+from filmkit import Film  # noqa: E402
 
 CAST = {
-    "kid": {"mob": "piglin", "baby": True, "h": 0.95},
-    "mum": {"mob": "piglin", "h": 1.9},
-    "pip": {"mob": "villager", "overlays": ["type/plains"], "baby": True, "h": 1.0},
-    "baker": {"mob": "villager", "overlays": ["type/plains", "profession/farmer"], "h": 1.95},
-    "vkid1": {"mob": "villager", "overlays": ["type/plains"], "baby": True, "h": 1.0},
-    "vkid2": {"mob": "villager", "overlays": ["type/plains"], "baby": True, "h": 1.0},
+    "kid": {"mob": "villager", "baby": True, "vampire": True, "overlays": ["type/taiga"], "h": 0.95},
+    "mum": {"mob": "villager", "vampire": True, "overlays": ["type/plains", "profession/cleric"], "h": 1.95},
+    "pip": {"mob": "villager", "baby": True, "overlays": ["type/savanna"], "h": 0.95},
+    "baker": {"mob": "villager", "overlays": ["type/plains", "profession/butcher"], "h": 1.95},
+    "vk1": {"mob": "villager", "baby": True, "overlays": ["type/plains"], "h": 0.95},
+    "vk2": {"mob": "villager", "baby": True, "overlays": ["type/desert"], "h": 0.95},
+    "vk3": {"mob": "villager", "overlays": ["type/savanna", "profession/farmer"], "h": 1.95},
 }
 
-HAT = {"id": "hatkid", "block": "oak_leaves", "heldBy": "kid", "scale": 1.25}
-BUCKET = {"id": "bucket", "item": "water_bucket", "heldBy": "pip"}
-BELL = {"id": "bell", "block": "gold_block", "heldBy": "pip", "scale": 0.45}
-BUCKETKID = {"id": "bucketkid", "item": "water_bucket", "heldBy": "kid"}
-GOLD = {"id": "goldlunch", "block": "gold_block", "scale": 0.9}
+NOON, DAWN, DUSK, H = "town-noon", "town-dawn", "town-sunset", "house-int"
 
 
-def build_autokey(proj_dir: Path) -> None:
-    spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
-    sb = ShotBuilder("in-this-town", cast=CAST, default_set="town-sun")
-    S, D = "town-sun", "town-dusk"
+def build(proj_dir: Path) -> None:
+    f = Film(proj_dir.name, CAST, default_set=NOON, sets=[NOON, DAWN, DUSK, H])
 
-    # 01 HOOK: piglin kid dashing shade to shade while villager kids dance in the sun.
-    sb.add_shot("01", set_name=S, subject="kid", shot="wide", azimuth=-18, azimuth_to=-10, fov=60, fov_to=56,
-        card="Hook=kid dashes shade strips, others dance in sun | Size=wide | Continuity=kid north shade lane, vkids south sun lane",
+    # ================= ACT I: VAMPIRE SKIN IN A SUN-DRENCHED TOWN =================
+    # 01 HOOK Inside house peering out glass window at sunlit plaza, pulling hand back
+    f.place("kid", [0.4, 0.0, -3.1], facing=175, look=[0.5, 1.5, -4.5], set_name=H)
+    f.place("mum", [-2.2, 0.0, -2.0], facing=-45, look="kid", set_name=H)
+    f.shot("01", set_name=H, scene=True, subject="kid", shot="medium",
+        card="HOOK inside dark house: pale uneven vampire kid shrinks away from bright window sunbeam",
         figs={
-            "kid": {"walk": {"via": [[-7.0, 0.0, 2.4], [-3.0, 0.0, 2.3]], "frames": [0, 44]}, "facing": -90, "look": "cam"},
-            "vkid1": {"at": [1.0, 0.0, 4.5], "facing": -70, "look": "cam"},
-            "vkid2": {"at": [3.0, 0.0, 4.4], "facing": -110, "look": "cam"},
+            "kid": {"at": [0.4, 0.0, -3.1], "facing": 175, "look": [0.5, 1.5, -4.5]},
+            "mum": {"at": [-2.2, 0.0, -2.0], "facing": -45, "look": "kid"},
         },
-        acts={
-            "kid": [{"kind": "expr", "f": "@ran", "expr": "worried"}],
-            "vkid1": [{"kind": "bounce", "f": 8, "n": 3, "every": 13, "hop": 0.22}, {"kind": "expr", "f": "@sun", "expr": "happy"}],
-            "vkid2": [{"kind": "bounce", "f": 16, "n": 3, "every": 13, "hop": 0.22}],
-        },
-        props=[],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 60, "fovTo": 56, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "doubleTake", "f": "@burns", "len": 20},
+                      {"kind": "expr", "f": 4, "expr": "worried"}],
+              "mum": [{"kind": "expr", "f": 4, "expr": "sad"}]},
+        cam=dict(fov=46, fov_to=40, elevation=10, elevation_to=6, azimuth=-22, azimuth_to=-6))
 
-    # 02 Everyone else loved the sunshine.
-    sb.add_shot("02", set_name=S, subject="vkid1", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=villager kids loving the sun | Size=medium | Continuity=vkids south lane, arms spread to sky",
+    # 02 Everyone else loved dancing under blazing noon sun across open golden sand plaza
+    f.place("baker", [2.5, 0.0, 3.0], facing=10, look="vk1", set_name=NOON)
+    f.place("vk1", [-0.5, 0.0, 4.2], facing=-30, look="cam", set_name=NOON)
+    f.place("vk2", [4.8, 0.0, 4.2], facing=35, look="vk1", set_name=NOON)
+    f.place("vk3", [-3.8, 0.0, 3.6], facing=-45, look="vk1", set_name=NOON)
+    f.shot("02", set_name=NOON, scene=True, subject=f.point([1.5, 1.4, 4.0], h=2.8), shot="wide",
+        card="Glaring sunDisc over sunny sand plaza while tanned villagers & baker kids dance",
         figs={
-            "vkid1": {"at": [1.0, 0.0, 4.5], "facing": 0, "look": "cam"},
-            "vkid2": {"at": [3.0, 0.0, 4.4], "facing": 20, "look": "cam"},
+            "baker": {"at": [2.5, 0.0, 3.0], "facing": 10, "look": "vk1"},
+            "vk1": {"at": [-0.5, 0.0, 4.2], "facing": -30, "look": "cam"},
+            "vk2": {"at": [4.8, 0.0, 4.2], "facing": 35, "look": "vk1"},
+            "vk3": {"at": [-3.8, 0.0, 3.6], "facing": -45, "look": "vk1"},
         },
-        acts={
-            "vkid1": [{"kind": "armsUp", "f": "@sunshine", "len": 28}, {"kind": "expr", "f": "@sunshine", "expr": "happy"}],
-            "vkid2": [{"kind": "bounce", "f": "@sunshine", "n": 3, "every": 12, "hop": 0.24}],
-        },
-        cam_overrides={"shots": [{"shot": "medium", "move": "hold", "subject": {"at": [2.0, 0.6, 4.5], "facing": 0, "h": 1.2, "min_d": 6.5}, "start": 0, "end": "end", "size": "medium", "azimuth": -12, "azimuthTo": -4, "fov": 50, "fovTo": 46, "blend": 0.0}]},
-        compose={"see": [{"id": "vkid1", "f": [4, "end"]}], "open": False})
+        acts={"vk1": [{"kind": "bounce", "f": 4, "n": 3, "every": 12, "hop": 0.28}],
+              "vk2": [{"kind": "wave", "f": 8, "side": "r", "len": 24}],
+              "baker": [{"kind": "nod", "f": 10, "len": 20}]},
+        raw={"sunDisc": True},
+        cam=dict(fov=56, fov_to=50, elevation=12, elevation_to=8, azimuth=-20, azimuth_to=6))
 
-    # 03 The baker baked bread in the sun.
-    sb.add_shot("03", set_name=S, subject="baker", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=baker working in full sun at his stall | Size=medium | Continuity=baker at stall counter south-facing",
+    # 03 Inside doorway: close contrast showing Kid & Mum's pale blotchy uneven vampire skin!
+    f.place("kid", [0.8, 0.0, -0.5], facing=-10, look="mum", set_name=H, cut=True)
+    f.place("mum", [-1.2, 0.0, -0.7], facing=-25, look="kid", set_name=H, cut=True)
+    f.shot("03", set_name=H, scene=True, subject="kid", shot="two_shot",
+        card="Clear close two-shot of pale uneven vampire Mum & Kid inside cool dark house",
         figs={
-            "baker": {"at": [-11.5, 0.0, 2.4], "facing": 0, "look": "cam"},
-            "kid": {"at": [-6.0, 0.0, 2.3], "facing": -80, "look": "baker"},
+            "kid": {"at": [0.8, 0.0, -0.5], "facing": -10, "look": "mum"},
+            "mum": {"at": [-1.2, 0.0, -0.7], "facing": -25, "look": "kid"},
         },
-        acts={
-            "baker": [{"kind": "present", "f": "@baker", "len": 28}, {"kind": "expr", "f": "@sun", "expr": "happy"}],
-        },
-        props=[{"id": "bread", "item": "bread", "heldBy": "baker"}],
-        compose={"see": [{"id": "baker", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "twitch", "f": "@smoked", "len": 22},
+                      {"kind": "expr", "f": "@smoked", "expr": "sad"}],
+              "mum": [{"kind": "expr", "f": 6, "expr": "worried"}]},
+        raw={"bursts": [{"f": "@smoked", "at": [0.8, 0.9, -0.5], "colors": ["#e5e7ec", "#b8bac4"]}]},
+        cam=dict(fov=42, fov_to=37, elevation=8, elevation_to=4, azimuth=16, azimuth_to=-6))
 
-    # 04 The kids danced in the sun at noon.
-    sb.add_shot("04", set_name=S, subject="vkid2", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=kids dancing at noon | Size=wide | Continuity=vkids spinning in sunny square",
+    # 04 Every morning Kid dashed cleanly from dark porch awning shadow -> bakery awning shadow
+    f.place("kid", [-7.2, 0.0, -0.4], facing=-90, look=[-2.4, 0.8, -0.4], set_name=NOON, cut=True)
+    f.shot("04", set_name=NOON, scene=True, subject={"targets": [[-7.2, 0.0, -0.4], [-2.8, 0.0, -0.4]], "facing": 0}, shot="wide",
+        card="Kid sprints from dark vampire porch roof shadow across sunlit gap into dark bakery awning",
+        figs={"kid": f.walk("kid", [-2.6, 0.0, -0.4], frames=68, start=4, gait="run", look=[-1.0, 0.8, -0.4], set_name=NOON)},
+        acts={"kid": [{"kind": "bounce", "f": 10, "n": 2, "every": 16, "hop": 0.16}]},
+        raw={"sunDisc": True},
+        cam=dict(fov=58, fov_to=52, elevation=10, elevation_to=6, azimuth=-16, azimuth_to=14))
+
+    # 05 Inside cool house: Mum hands heavy iron bucket full of water over to Kid
+    f.place("mum", [-0.8, 0.0, -0.8], facing=-20, look="kid", set_name=H, cut=True)
+    f.place("kid", [0.9, 0.0, -0.6], facing=25, look="mum", set_name=H, cut=True)
+    f.shot("05", set_name=H, scene=True, subject="two:mum,kid", shot="two_shot",
+        card="Mum reaches out handing heavy iron water bucket cleanly into Kid's hands",
         figs={
-            "vkid1": {"at": [0.0, 0.0, 4.5], "facing": -60, "look": "cam"},
-            "vkid2": {"at": [2.5, 0.0, 4.4], "facing": -120, "look": "cam"},
-            "kid": {"at": [-4.0, 0.0, 2.3], "facing": -90, "look": "cam"},
+            "mum": {"at": [-0.8, 0.0, -0.8], "facing": -20, "look": "kid"},
+            "kid": {"at": [0.9, 0.0, -0.6], "facing": 25, "look": "mum"},
         },
-        acts={
-            "vkid1": [{"kind": "bounce", "f": "@danced", "n": 4, "every": 12, "hop": 0.26}],
-            "vkid2": [{"kind": "bounce", "f": "@noon", "n": 4, "every": 12, "hop": 0.26}, {"kind": "expr", "f": "@noon", "expr": "happy"}],
-            "kid": [{"kind": "headDrop", "f": "@noon", "len": 24}],
-        },
-        compose={"see": [{"id": "vkid2", "f": [4, "end"]}], "open": False})
+        acts={"mum": [{"kind": "present", "f": "@handed", "target": [0.9, 0.8, -0.6], "len": 24}],
+              "kid": [{"kind": "reach", "f": "@handed", "target": [-0.8, 1.0, -0.8], "len": 24},
+                      {"kind": "expr", "f": "@handed", "expr": "happy"}]},
+        props=[{"id": "kidbucket", "item": "water_bucket", "heldBy": "kid"}],
+        cam=dict(fov=52, fov_to=46, elevation=9, elevation_to=5, azimuth=14, azimuth_to=-6))
 
-    # 05 But I dashed from shade to shade.
-    sb.add_shot("05", set_name=S, subject="kid", shot="medium", azimuth=-20, azimuth_to=-12,
-        card="Purpose=kid dashing shade strip under tree and well | Size=medium tracking | Continuity=kid north shade lane eastward",
+    # 06 Worked great until steep roof tipped bucket & splashed water over Kid outside bakery awning!
+    f.place("kid", [-0.6, 0.0, -0.3], facing=-25, look=[1.0, 2.2, -1.2], set_name=NOON, cut=True)
+    f.shot("06", set_name=NOON, scene=True, subject="kid", shot="medium",
+        card="Bucket slips & tips off edge pouring splash particles onto porch floor below sunlit roof",
+        figs={"kid": {"at": [-0.6, 0.0, -0.3], "facing": -25, "look": [0.2, 2.4, -0.6]}},
+        acts={"kid": [{"kind": "doubleTake", "f": "@tipped", "len": 18},
+                      {"kind": "expr", "f": "@tipped", "expr": "shock"}]},
+        raw={"sunDisc": True,
+             "items": [{"item": "water_bucket", "f": "@tipped", "from": [-0.6, 2.5, -0.5], "land": [0.4, 0.1, 0.8]}],
+             "bursts": [{"f": "@tipped", "at": [-0.2, 0.8, 0.4], "colors": ["#4cb4ff", "#98d8ff", "#e8f8ff"]}]},
+        cam=dict(fov=48, fov_to=42, elevation=14, elevation_to=9, azimuth=-22, azimuth_to=-4))
+
+    # 07 Dawn & dusk safe vs glaring noon trapping Kid inside deep porch shadow
+    f.place("kid", [2.0, 0.0, 2.5], facing=-90, look=[6.0, 0.9, 2.5], set_name=DAWN)
+    f.shot("07", set_name=DAWN, scene=True, subject="kid", shot="wide",
+        card="Soft cool dawn lets pale Kid step across square safely before blinding noon arrives",
+        figs={"kid": f.walk("kid", [5.2, 0.0, 2.5], frames=48, look=[8.0, 1.0, 2.0], set_name=DAWN)},
+        acts={"kid": [{"kind": "expr", "f": 4, "expr": "happy"}]},
+        cam=dict(fov=54, fov_to=48, elevation=12, elevation_to=8, azimuth=-26, azimuth_to=4))
+
+    # ================= ACT II: PIP ARRIVES & COPIES VAMPIRE HABITS =================
+    # 08 Next morning cheerful warm-tan Pip moves in next door
+    f.place("pip", [-8.2, 0.0, 1.2], facing=75, look="kid", set_name=NOON, cut=True)
+    f.place("kid", [-13.2, 0.0, -0.4], facing=-70, look="pip", set_name=NOON, cut=True)
+    f.shot("08", set_name=NOON, scene=True, subject="two:kid,pip", shot="wide",
+        card="Warm tan neighbor Pip arrives smiling outside neighboring house while Kid watches from awning",
         figs={
-            "kid": {"walk": {"via": [[-6.5, 0.0, 2.3], [-2.5, 0.0, 2.25]], "frames": [0, 40]}, "facing": -90, "look": "cam", "gait": "run"},
+            "pip": f.walk("pip", [-10.0, 0.0, 0.4], frames=48, start=4, look="kid", set_name=NOON),
+            "kid": {"at": [-13.2, 0.0, -0.4], "facing": -70, "look": "pip"},
         },
-        acts={"kid": [{"kind": "expr", "f": "@shade", "expr": "worried"}]},
-        props=[],
-        cam_overrides={"shots": [{"shot": "medium", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": "medium", "azimuth": -78, "azimuthTo": -70, "fov": 52, "fovTo": 48}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "wave", "f": 10, "side": "r", "len": 24},
+                      {"kind": "expr", "f": 0, "expr": "happy"}],
+              "kid": [{"kind": "badge", "f": 18, "badge": "?", "len": 26}]},
+        raw={"sunDisc": True},
+        cam=dict(fov=56, fov_to=50, elevation=10, elevation_to=6, azimuth=-24, azimuth_to=-6))
 
-    # 06 Mum gave me a water bucket.
-    sb.add_shot("06", set_name=S, subject="mum", shot="three_quarter", azimuth=-14, azimuth_to=-8,
-        card="Purpose=mum hands over the water bucket | Size=medium | Continuity=mum at home door, kid taking bucket",
+    # 09 Strangely tanned Pip carries his own water bucket everywhere through town!
+    f.shot("09", set_name=NOON, subject="pip", shot="three_quarter",
+        card="Tracking Pip carrying gleaming iron water bucket across sunlit town street",
         figs={
-            "mum": {"at": [-13.0, 0.0, 3.2], "facing": -30, "look": "kid"},
-            "kid": {"at": [-11.8, 0.0, 4.2], "facing": -20, "look": "mum"},
+            "pip": f.walk("pip", [-3.5, 0.0, 0.2], frames=62, start=2, look=[-2.0, 0.8, 0.2]),
         },
-        acts={
-            "mum": [{"kind": "present", "f": "@bucket", "len": 30}],
-            "kid": [{"kind": "expr", "f": "@gave", "expr": "happy"}],
-        },
-        props=[BUCKETKID],
-        cam_overrides={"shots": [{"shot": "wide", "move": "hold", "subject": {"at": [-12.4, 0.7, 3.8], "facing": 0, "h": 1.9, "min_d": 8.5}, "start": 0, "end": "end", "size": "wide", "azimuth": -12, "azimuthTo": 6, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "mum", "f": [4, "end"]}, {"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "nod", "f": 12, "len": 16}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=52, fov_to=46, elevation=9, elevation_to=6, azimuth=32, azimuth_to=12))
 
-    # 07 I wore the bucket all morning.
-    sb.add_shot("07", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=kid wearing the bucket as a hat | Size=medium | Continuity=kid looking down at the bucket on the path",
-        figs={"kid": {"at": [-11.8, 0.0, 4.2], "facing": 10, "look": "cam"}},
-        acts={"kid": [{"kind": "headDrop", "f": "@morning", "len": 28}, {"kind": "expr", "f": "@bucket", "expr": "worried"}]},
-        props=[BUCKETKID],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 08 The bucket rolled off the roof.
-    sb.add_shot("08", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=bucket rolls off the stall roof | Size=medium | Continuity=kid reaching up as bucket falls",
-        figs={"kid": {"at": [-10.6, 0.0, 3.4], "facing": 165, "look": [-12.0, 3.8, 1.8]}},
-        acts={"kid": [{"kind": "reach", "f": "@rolled", "target": [-12.0, 3.8, 1.8], "len": 28}, {"kind": "expr", "f": "@rolled", "expr": "shock"}]},
-        props=[{"id": "bucketroof", "item": "water_bucket", "at": [-12.0, 4.6, 1.8], "facing": 0}],
-        raw={"items": [{"item": "water_bucket", "from": [-12.0, 4.6, 1.8], "land": [-11.9, 0.1, 2.6], "f": "@rolled", "dur": 10}]},
-        cam_overrides={"shots": [{"shot": "medium", "move": "hold", "subject": {"at": [-11.8, 0.6, 3.4], "facing": 0, "h": 1.4, "min_d": 6.5}, "start": 0, "end": "end", "size": "medium", "azimuth": -10, "azimuthTo": 2, "fov": 52, "fovTo": 48}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 09 Soon the bucket leaked everywhere.
-    sb.add_shot("09", set_name=S, subject="kid", shot="prop_closeup",
-        card="Purpose=leaking bucket held up | Size=prop close-up | Continuity=kid solo holding dripping bucket to lens",
-        figs={"kid": {"at": [-11.8, 0.0, 4.2], "facing": 0, "look": "cam"}},
-        acts={"kid": [{"kind": "present", "f": "@bucket", "len": 28}, {"kind": "expr", "f": "@leaked", "expr": "worried"}, {"kind": "headShake", "f": "@leaked", "len": 20}]},
-        props=[BUCKETKID],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 10 In the morning, I crossed the square.
-    sb.add_shot("10", set_name=S, subject="kid", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=morning crossing works | Size=wide tracking | Continuity=kid strolls east across sunny square",
+    # 10 Hugs cool wall shadow right beside vampire Kid's dark house porch
+    f.place("pip", [-10.0, 0.0, 0.0], facing=75, look="kid", set_name=NOON, cut=True)
+    f.shot("10", set_name=NOON, scene=True, subject="two:kid,pip", shot="two_shot",
+        card="Side by side under dark awning eaves: tanned Pip & pale uneven Kid hugging wall",
         figs={
-            "kid": {"walk": {"via": [[-3.0, 0.0, 4.5], [3.0, 0.0, 4.4]], "frames": [0, 48]}, "facing": -90, "look": "cam"},
-            "vkid1": {"at": [2.0, 0.0, 4.6], "facing": -80, "look": "kid"},
+            "pip": f.walk("pip", [-12.0, 0.0, -0.2], frames=50, start=4, look="kid"),
+            "kid": {"at": [-13.4, 0.0, -0.2], "facing": -30, "look": "pip"},
         },
-        acts={"kid": [{"kind": "expr", "f": "@morning", "expr": "happy"}]},
-        props=[BUCKETKID],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "expr", "f": 16, "expr": "happy"}],
+              "kid": [{"kind": "doubleTake", "f": 18, "len": 18}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=56, fov_to=50, elevation=9, elevation_to=5, azimuth=-18, azimuth_to=4))
 
-    # 11 At dusk, I crossed it too.
-    sb.add_shot("11", set_name=S, subject="kid", shot="wide", azimuth=16, azimuth_to=8, fov=58, fov_to=54,
-        card="Purpose=dusk crossing works | Size=wide tracking | Continuity=kid strolls west across the square",
+    # 11 When sudden sunbeam glares down, Pip covers face & hisses with Kid!
+    f.shot("11", set_name=NOON, subject="two:kid,pip", shot="low_angle",
+        card="Comedic tandem reaction: both Pip and pale Kid dodge/shield faces from sudden sun glare",
         figs={
-            "kid": {"walk": {"via": [[3.0, 0.0, 4.4], [-2.0, 0.0, 4.5]], "frames": [0, 48]}, "facing": 90, "look": "cam"},
-            "vkid2": {"at": [1.0, 0.0, 4.7], "facing": 90, "look": "kid"},
+            "pip": {"at": [-12.2, 0.0, -0.4], "facing": 15, "look": "kid"},
+            "kid": {"at": [-13.4, 0.0, -0.4], "facing": -15, "look": "pip"},
         },
-        acts={"kid": [{"kind": "expr", "f": "@dusk", "expr": "happy"}]},
-        props=[],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": 78, "azimuthTo": 70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "headGrab", "f": "@flashed", "len": 24}, {"kind": "expr", "f": "@flashed", "expr": "shock"}],
+              "kid": [{"kind": "twitch", "f": "@flashed", "len": 24}, {"kind": "expr", "f": "@flashed", "expr": "worried"}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True, "bursts": [{"f": "@flashed", "at": [-12.8, 1.4, 0.4], "colors": ["#ffe66b", "#ffffff"]}]},
+        cam=dict(fov=52, fov_to=47, elevation=8, elevation_to=5, azimuth=-14, azimuth_to=6))
 
-    # 12 But at noon, the sun won.
-    sb.add_shot("12", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=noon defeat in the shade | Size=medium | Continuity=kid cowering under tree, vkids sunny behind",
+    # 12 Kid maps out every cool shadow zone hidden across village
+    f.shot("12", set_name=NOON, subject="two:kid,pip", shot="high_angle",
+        card="Kid points proudly east toward bakery awning, huge oak canopy & stone well shadows",
         figs={
-            "kid": {"at": [-5.0, 0.0, 2.2], "facing": -40, "look": "cam"},
-            "vkid1": {"at": [0.5, 0.0, 4.6], "facing": -80, "look": "kid"},
+            "kid": f.walk("kid", [-5.2, 0.0, -0.2], frames=54, start=2, look=[2.0, 0.8, -0.4]),
+            "pip": f.walk("pip", [-6.6, 0.0, -0.2], frames=54, start=2, look="kid"),
         },
-        acts={
-            "kid": [{"kind": "headDrop", "f": "@won", "len": 30}, {"kind": "expr", "f": "@noon", "expr": "worried"}],
-            "vkid1": [{"kind": "bounce", "f": "@won", "n": 2, "every": 13, "hop": 0.2}],
-        },
-        props=[],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "point", "f": "@shadow", "target": [2.0, 0.8, -0.4], "len": 26},
+                      {"kind": "expr", "f": 4, "expr": "happy"}],
+              "pip": [{"kind": "nod", "f": "@village", "len": 18}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=56, fov_to=50, elevation=10, elevation_to=6, azimuth=24, azimuth_to=6))
 
-    # 13 Then Pip moved in next door.
-    sb.add_shot("13", set_name=S, subject="pip", shot="wide", azimuth=14, azimuth_to=8, fov=58, fov_to=54,
-        card="Purpose=Pip arrives from the next-door house | Size=wide tracking | Continuity=pip walks west to kid home door",
+    # 13 Zone 1: Dark cool awning hugging busy Bakery wall (`x=2.0`)
+    f.place("kid", [0.4, 0.0, -0.2], facing=-20, look="pip", set_name=NOON, cut=True)
+    f.place("pip", [2.0, 0.0, -0.2], facing=20, look="kid", set_name=NOON, cut=True)
+    f.shot("13", set_name=NOON, scene=True, subject="two:kid,pip", shot="three_quarter",
+        card="Shadow zone 1: dark cobbled_deepslate awning floor under bakery roof shadow",
         figs={
-            "pip": {"walk": {"via": [[-6.0, 0.0, 3.2], [-9.5, 0.0, 3.8]], "frames": [0, 44]}, "facing": 90, "look": "kid"},
-            "kid": {"at": [-12.5, 0.0, 4.0], "facing": -60, "look": "pip"},
+            "kid": f.walk("kid", [1.4, 0.0, -0.2], frames=38, start=4, look="pip"),
+            "pip": f.walk("pip", [2.8, 0.0, -0.2], frames=38, start=4, look="kid"),
         },
-        acts={
-            "pip": [{"kind": "wave", "f": "@Pip", "side": "r", "len": 24}],
-            "kid": [{"kind": "expr", "f": "@moved", "expr": "worried"}],
-        },
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "pip", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": 78, "azimuthTo": 70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "nod", "f": 10, "len": 18}],
+              "pip": [{"kind": "nod", "f": 22, "len": 18}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=56, fov_to=50, elevation=8, elevation_to=5, azimuth=-16, azimuth_to=8))
 
-    # 14 Pip was a new villager kid.
-    sb.add_shot("14", set_name=S, subject="two:kid,pip", shot="two_shot", azimuth=-14, azimuth_to=-8,
-        card="Purpose=new neighbour introduction | Size=two-shot | Continuity=kid west, pip east, facing each other",
+    # 14 Zone 2: Giant Oak Canopy shade (`x=10.0, z=0.4`)
+    f.place("kid", [8.4, 0.0, 0.4], facing=-25, look="pip", set_name=NOON, cut=True)
+    f.place("pip", [10.0, 0.0, 0.4], facing=25, look="kid", set_name=NOON, cut=True)
+    f.shot("14", set_name=NOON, scene=True, subject="two:kid,pip", shot="low_angle",
+        card="Shadow zone 2: wide mossy shade beneath massive dense oak tree leaves",
         figs={
-            "kid": {"at": [-10.5, 0.0, 4.2], "facing": -70, "look": "pip"},
-            "pip": {"at": [-9.0, 0.0, 4.1], "facing": 75, "look": "kid"},
+            "kid": f.walk("kid", [9.6, 0.0, 0.4], frames=42, start=4, look=[10.0, 1.5, 0.4]),
+            "pip": f.walk("pip", [11.0, 0.0, 0.4], frames=42, start=4, look=[10.0, 1.5, 0.4]),
         },
-        acts={
-            "kid": [{"kind": "nod", "f": "@new", "len": 18}],
-            "pip": [{"kind": "expr", "f": "@villager", "expr": "happy"}],
-        },
-        props=[BUCKET],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "lookUp", "f": 10, "len": 24}],
+              "pip": [{"kind": "lookUp", "f": 16, "len": 24}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=58, fov_to=52, elevation=5, elevation_to=3, azimuth=-16, azimuth_to=8))
 
-    # 15 Pip carried a bucket everywhere. (PLANT 1)
-    sb.add_shot("15", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=plant: Pip's bucket | Size=medium | Continuity=pip solo presenting bucket, kid at edge",
+    # 15 Zone 3: Cold roofed shade pavilion beside Stone Town Well (`x=18.0, z=1.1` well clear of z=-1 pillars!)
+    f.place("kid", [16.8, 0.0, 1.1], facing=-25, look="pip", set_name=NOON, cut=True)
+    f.place("pip", [18.4, 0.0, 1.1], facing=25, look="kid", set_name=NOON, cut=True)
+    f.shot("15", set_name=NOON, scene=True, subject="two:kid,pip", shot="two_shot",
+        card="Shadow zone 3: cool stone well pavilion roof keeping shadow all day",
         figs={
-            "pip": {"at": [1.2, 0.0, 2.4], "facing": 180, "look": [1.0, 0.5, 0.0]},
-            "kid": {"at": [-1.0, 0.0, 3.0], "facing": -80, "look": "pip"},
+            "kid": f.walk("kid", [17.4, 0.0, 1.1], frames=36, start=4, look="pip"),
+            "pip": f.walk("pip", [19.0, 0.0, 1.1], frames=36, start=4, look="kid"),
         },
-        acts={"pip": [{"kind": "reach", "f": "@bucket", "target": [1.0, 0.5, 0.0], "len": 28}]},
-        cam_overrides={"shots": [{"shot": "medium", "move": "hold", "subject": {"at": [0.8, 0.6, 2.4], "facing": 0, "h": 1.3, "min_d": 6.5}, "start": 0, "end": "end", "size": "medium", "azimuth": -10, "azimuthTo": -2, "fov": 52, "fovTo": 48}]},
-        props=[BUCKET],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "sigh", "f": "@rested", "len": 22}],
+              "pip": [{"kind": "nod", "f": "@well", "len": 18}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=56, fov_to=50, elevation=7, elevation_to=4, azimuth=-14, azimuth_to=8))
 
-    # 16 Pip always walked on the shady side. (PLANT 2)
-    sb.add_shot("16", set_name=S, subject="pip", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=plant: Pip takes the north shade strip | Size=wide | Continuity=pip north strip east, kid south sunny lane",
+    # ================= ACT III: NOON CHALLENGE & BURNING SMOKE =================
+    # 16 Mum waves anxiously from far shaded vampire doorway across sunny sand square
+    f.place("mum", [-14.8, 0.0, -0.5], facing=-35, look=[2.0, 0.4, 4.2], set_name=NOON, cut=True)
+    f.place("kid", [-12.6, 0.0, -0.4], facing=-65, look="mum", set_name=NOON, cut=True)
+    f.place("pip", [1.0, 0.0, -0.4], facing=55, look="mum", set_name=NOON, cut=True)
+    f.shot("16", set_name=NOON, scene=True, subject="mum", shot="medium",
+        card="Vampire Mum waves from dark porch shade pointing anxiously out toward blazing square",
         figs={
-            "pip": {"walk": {"via": [[-9.0, 0.0, 2.3], [-4.5, 0.0, 2.3]], "frames": [0, 44]}, "facing": -90, "look": "cam"},
-            "kid": {"at": [-7.0, 0.0, 4.6], "facing": -80, "look": "pip"},
+            "mum": {"at": [-14.8, 0.0, -0.5], "facing": -35, "look": [2.0, 0.4, 4.2]},
+            "kid": {"at": [-12.6, 0.0, -0.4], "facing": -65, "look": "mum"},
+            "pip": {"at": [1.0, 0.0, -0.4], "facing": 55, "look": "mum"},
         },
-        acts={"kid": [{"kind": "expr", "f": "@shady", "expr": "worried"}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "pip", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"mum": [{"kind": "wave", "f": "@waved", "side": "r", "len": 28},
+                      {"kind": "expr", "f": 4, "expr": "worried"}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "at": [2.5, 0.0, 4.2], "facing": 20, "scale": 0.72},
+               {"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=50, fov_to=44, elevation=10, elevation_to=6, azimuth=-24, azimuth_to=-6))
 
-    # 17 Pip wore a shiny gold charm. (PLANT 3)
-    sb.add_shot("17", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=plant: Pip's gold charm glints | Size=medium | Continuity=pip solo, charm held up",
-        figs={"pip": {"at": [-6.0, 0.0, 3.4], "facing": 10, "look": "cam"}},
-        acts={"pip": [{"kind": "present", "f": "@charm", "len": 28}, {"kind": "expr", "f": "@shiny", "expr": "happy"}]},
-        props=[BELL],
-        raw={"glints": [{"actor": "pip", "f": "@charm", "kind": "joy"}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 18 Pip snorted when he laughed. (PLANT 4)
-    sb.add_shot("18", set_name=S, subject="pip", shot="three_quarter", azimuth=-14, azimuth_to=-8,
-        card="Purpose=plant: Pip's piglin-like snort laugh | Size=medium | Continuity=pip bouncing with laughter, kid smiling",
+    # 17 Shiny golden lunch sitting out alone on blazing sunlit center sand (`z=4.2`)
+    f.place("pip", [1.0, 0.0, 1.8], facing=25, look=[2.5, 0.3, 4.2], set_name=NOON, cut=True)
+    f.shot("17", set_name=NOON, scene=True, subject="pip", shot="three_quarter",
+        card="Golden lunch sits gleaming in bright midday sun square while Pip watches across square",
         figs={
-            "pip": {"at": [-6.0, 0.0, 3.4], "facing": 15, "look": "cam"},
-            "kid": {"at": [-7.2, 0.0, 3.8], "facing": -60, "look": "pip"},
+            "pip": {"at": [1.0, 0.0, 1.8], "facing": 25, "look": [2.5, 0.3, 4.2]},
         },
-        acts={
-            "pip": [{"kind": "bounce", "f": "@snorted", "n": 2, "every": 12, "hop": 0.2}, {"kind": "expr", "f": "@laughed", "expr": "happy"}],
-            "kid": [{"kind": "expr", "f": "@snorted", "expr": "happy"}],
-        },
-        props=[BUCKET, BELL],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "nod", "f": 12, "len": 16}, {"kind": "expr", "f": 0, "expr": "worried"}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "at": [2.5, 0.0, 4.2], "facing": 20, "scale": 0.78},
+               {"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True, "glints": [{"f": 10, "actor": "pip", "color": "#ffd84d"}]},
+        cam=dict(fov=54, fov_to=48, elevation=12, elevation_to=8, azimuth=-18, azimuth_to=6))
 
-    # 19 I thought Pip was scared of the sun.
-    sb.add_shot("19", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=hero misreads Pip | Size=medium | Continuity=kid worried toward pip in shade",
+    # 18 Mum calls softly (talk on mum!)
+    f.place("mum", [-14.8, 0.0, -0.5], facing=-35, look="kid", set_name=NOON, cut=True)
+    f.place("kid", [-12.6, 0.0, -0.4], facing=-65, look="mum", set_name=NOON, cut=True)
+    f.shot("18", set_name=NOON, scene=True, subject="mum", shot="medium", speak="mum",
+        card="Close-up on pale uneven Vampire Mum speaking nervously across street",
         figs={
-            "kid": {"at": [-7.0, 0.0, 2.6], "facing": -50, "look": "pip"},
-            "pip": {"at": [-5.2, 0.0, 3.6], "facing": 70, "look": "kid"},
+            "mum": {"at": [-14.8, 0.0, -0.5], "facing": -35, "look": "kid"},
+            "kid": {"at": [-12.6, 0.0, -0.4], "facing": -65, "look": "mum"},
         },
-        acts={"kid": [{"kind": "expr", "f": "@copying", "expr": "worried"}, {"kind": "headShake", "f": "@copying", "len": 20}]},
-        props=[BUCKET],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"mum": [{"kind": "talk", "f": 0, "len": "end"}, {"kind": "expr", "f": 0, "expr": "worried"}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "at": [2.5, 0.0, 4.2], "facing": 20, "scale": 0.78}],
+        raw={"sunDisc": True, "bells": [{"at": [18, 3, -2], "rings": [18, 30]}]},
+        cam=dict(fov=44, fov_to=39, elevation=6, elevation_to=3, azimuth=-14, azimuth_to=4))
 
-    # 20 So I showed him my shade spots.
-    sb.add_shot("20", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=shade tour begins | Size=medium | Continuity=kid pointing east toward tree and well, pip following",
+    # 19 Kid steps bravely one foot onto blazing sunny sand -> white smoke BURSTS!
+    f.shot("19", set_name=NOON, subject="kid", shot="medium",
+        card="Kid steps out from shadow edge onto sunny sand and white smoke explodes around head",
         figs={
-            "kid": {"at": [-6.5, 0.0, 2.6], "facing": -80, "look": "pip"},
-            "pip": {"at": [-8.0, 0.0, 2.8], "facing": -85, "look": "kid"},
+            "kid": f.walk("kid", [-11.5, 0.0, 2.5], frames=34, look=[2.5, 0.4, 4.2]),
+            "mum": {"at": "prev", "look": "kid"},
         },
-        acts={"kid": [{"kind": "point", "f": "@spots", "target": [-5.0, 1.2, 0.0], "len": 28}]},
-        props=[BUCKET],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "hurt", "f": "@smoke"},
+                      {"kind": "badge", "f": "@smoke", "badge": "!", "len": 26},
+                      {"kind": "expr", "f": "@smoke", "expr": "shock"}],
+              "mum": [{"kind": "panicJump", "f": "@smoke", "len": 18}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "at": [2.5, 0.0, 4.2], "facing": 20, "scale": 0.78}],
+        raw={"sunDisc": True, "bursts": [{"f": "@smoke", "at": [-11.5, 0.9, 2.5], "colors": ["#f5f5f5", "#c8ccd4", "#ff7733"]},
+                                       {"f": 42, "at": [-11.5, 1.05, 2.5], "colors": ["#f8f9fb", "#d2d6de", "#ff8844"]}]},
+        cam=dict(fov=48, fov_to=43, elevation=10, elevation_to=7, azimuth=-22, azimuth_to=-4))
 
-    # 21 The bakery wall was my favorite.
-    sb.add_shot("21", set_name=S, subject="kid", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=spot 1: bakery wall shade | Size=wide | Continuity=kid+pip at stall south shade, baker behind",
+    # 20 Ears burn painfully -> Kid dives fast back under dark porch awning shadow!
+    f.shot("20", set_name=NOON, subject="kid", shot="three_quarter",
+        card="Smoking vampire kid bolts backward into cool dark porch shadow shielding head",
         figs={
-            "kid": {"walk": {"via": [[-13.5, 0.0, 2.7], [-11.8, 0.0, 2.5]], "frames": [0, 26]}, "facing": -90, "look": "pip"},
-            "pip": {"walk": {"via": [[-12.2, 0.0, 2.9], [-10.6, 0.0, 2.7]], "frames": [4, 30]}, "facing": -90, "look": "kid"},
+            "kid": f.walk("kid", [-13.4, 0.0, -0.4], frames=30, gait="run", look=[2.5, 0.4, 4.2]),
+            "mum": {"at": "prev", "look": "kid"},
         },
-        acts={"kid": [{"kind": "point", "f": "@favorite", "target": [-11.0, 0.8, 1.5], "len": 26}]},
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        props=[BUCKET],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "headGrab", "f": 4, "len": 26}, {"kind": "expr", "f": 0, "expr": "sad"}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "at": [2.5, 0.0, 4.2], "facing": 20, "scale": 0.78}],
+        raw={"sunDisc": True, "bursts": [{"f": 6, "at": [-12.2, 0.85, 1.2], "colors": ["#e6e9ef", "#b4b9c2"]}]},
+        cam=dict(fov=50, fov_to=45, elevation=12, elevation_to=8, azimuth=16, azimuth_to=-4))
 
-    # 22 The big tree kept the coolest shade.
-    sb.add_shot("22", set_name=S, subject="kid", shot="three_quarter", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=spot 2: big tree shade | Size=wide | Continuity=kid+pip under the lane tree",
+    # 21 From bakery shade edge, tanned Pip calmly steps forward reaching toward Mum's gold lunch
+    f.place("pip", [1.6, 0.0, 2.2], facing=0, look=[2.5, 0.4, 4.2], set_name=NOON, cut=True)
+    f.shot("21", set_name=NOON, scene=True, subject={"targets": ["pip", [2.5, 0.4, 4.2]], "facing": 0}, shot="wide",
+        card="Pip leaves dark bakery awning walking boldly out into full sun toward gold lunch",
         figs={
-            "kid": {"at": [-5.4, 0.0, 2.2], "facing": 170, "look": [-5.0, 2.5, 0.5]},
-            "pip": {"walk": {"via": [[-4.2, 0.0, 2.4], [-2.0, 0.0, 2.5]], "frames": [4, 44]}, "facing": -90, "look": "kid"},
+            "pip": f.walk("pip", [2.3, 0.0, 3.6], frames=38, start=4, look=[2.5, 0.4, 4.2]),
         },
-        acts={"kid": [{"kind": "point", "f": "@coolest", "target": [-5.0, 2.5, 0.5], "len": 26}, {"kind": "expr", "f": "@tree", "expr": "happy"}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "hold", "subject": {"at": [-4.8, 0.7, 2.3], "facing": 0, "h": 1.8, "min_d": 8.0}, "start": 0, "end": "end", "size": "wide", "azimuth": -10, "azimuthTo": 4, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "reach", "f": "@reached", "target": [2.5, 0.4, 4.2], "len": 20},
+                      {"kind": "expr", "f": 0, "expr": "happy"}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "at": [2.5, 0.0, 4.2], "facing": 20, "scale": 0.78},
+               {"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=58, fov_to=52, elevation=10, elevation_to=6, azimuth=-14, azimuth_to=10))
 
-    # 23 The old well had shade all day.
-    sb.add_shot("23", set_name=S, subject="kid", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=spot 3: well shade | Size=wide | Continuity=kid+pip at well south side",
+    # 22 Pip walks steadily across blinding noon sand carrying Mum's gold lunch without smoking once!
+    f.shot("22", set_name=NOON, subject="pip", shot="low_angle",
+        card="Heroic track across sunny center plaza: Pip walks calmly holding gold block w/ ZERO smoke",
         figs={
-            "kid": {"walk": {"via": [[-1.5, 0.0, 2.4], [0.6, 0.0, 2.4]], "frames": [0, 30]}, "facing": -90, "look": "pip"},
-            "pip": {"walk": {"via": [[-0.2, 0.0, 2.6], [1.8, 0.0, 2.6]], "frames": [4, 34]}, "facing": -90, "look": "cam"},
+            "pip": f.walk("pip", [-11.5, 0.0, 2.2], frames=68, start=2, look=[-12.0, 0.8, 4.5]),
+            "vk1": {"at": [-4.0, 0.0, 0.2], "facing": 25, "look": "pip"},
+            "vk2": {"at": [-0.5, 0.0, 0.2], "facing": 25, "look": "pip"},
         },
-        acts={"kid": [{"kind": "point", "f": "@well", "target": [1.0, 1.2, 0.0], "len": 26}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "hold", "subject": {"at": [1.2, 0.7, 2.5], "facing": 0, "h": 1.8, "min_d": 8.0}, "start": 0, "end": "end", "size": "wide", "azimuth": -10, "azimuthTo": 4, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "present", "f": 6, "len": 9999}],
+              "vk1": [{"kind": "doubleTake", "f": 20, "len": 18}],
+              "vk2": [{"kind": "badge", "f": 24, "badge": "!", "len": 24}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "heldBy": "pip", "scale": 1.15}],
+        raw={"sunDisc": True},
+        cam=dict(fov=54, fov_to=48, elevation=10, elevation_to=6, azimuth=-28, azimuth_to=-10))
 
-    # 24 Pip nodded at every spot.
-    sb.add_shot("24", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=Pip accepts the tour | Size=medium | Continuity=pip at well nodding, kid relieved",
+    # 23 Pip hands shiny gold lunch into Mum's pale hands while kids gasp!
+    f.shot("23", set_name=NOON, scene=True, subject="two:mum,pip", shot="two_shot",
+        card="Pip sets shiny gold lunch safely to Mum as kids watch amazed",
         figs={
-            "pip": {"at": [1.8, 0.0, 2.6], "facing": 20, "look": "cam"},
-            "kid": {"at": [0.6, 0.0, 2.4], "facing": -60, "look": "pip"},
+            "pip": f.walk("pip", [-13.2, 0.0, 0.4], frames=28, look="mum"),
+            "mum": {"at": [-14.8, 0.0, -0.5], "facing": -10, "look": "cam"},
+            "kid": {"at": [-13.4, 0.0, -0.4], "facing": -10, "look": "pip"},
         },
-        acts={
-            "pip": [{"kind": "nod", "f": "@nodded", "len": 24}],
-            "kid": [{"kind": "expr", "f": "@every", "expr": "happy"}],
-        },
-        props=[BUCKET],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "present", "f": 0, "target": [-14.8, 1.0, -0.5], "len": 24}],
+              "mum": [{"kind": "reach", "f": "@Mum's", "target": [-13.2, 0.8, 0.4], "len": 24},
+                      {"kind": "expr", "f": "@Mum's", "expr": "happy"}],
+              "kid": [{"kind": "expr", "f": "@gasped", "expr": "shock"}]},
+        props=[{"id": "goldlunch", "block": "gold_block", "heldBy": "mum", "scale": 1.15}],
+        raw={"sunDisc": True},
+        cam=dict(fov=50, fov_to=45, elevation=9, elevation_to=5, azimuth=-14, azimuth_to=8))
 
-    # 25 That noon, Mum called me over.
-    sb.add_shot("25", set_name=S, subject="mum", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=mum calls from home door at noon | Size=medium | Continuity=mum west waving, kid east turning",
+    # ================= ACT IV: WATER BUCKET UMBRELLA RESCUE =================
+    # 24 Pip raises his dripping water bucket high above both their heads!
+    f.shot("24", set_name=NOON, scene=True, subject="two:kid,pip", shot="three_quarter",
+        card="Pip holds full iron water_bucket high overhead creating cascading shade water spray",
         figs={
-            "mum": {"at": [-13.0, 0.0, 3.2], "facing": -30, "look": "kid"},
-            "kid": {"at": [-9.5, 0.0, 3.4], "facing": 90, "look": "mum"},
+            "pip": f.walk("pip", [-11.8, 0.0, 0.8], frames=20, look="kid"),
+            "kid": {"at": [-13.0, 0.0, 0.8], "facing": -20, "look": "pip"},
         },
-        acts={"mum": [{"kind": "wave", "f": "@called", "side": "r", "len": 26}]},
-        cam_overrides={"shots": [{"shot": "wide", "move": "cut", "subject": {"at": [-12.2, 0.7, 3.5], "facing": 0, "h": 1.9, "min_d": 8.5}, "start": 0, "end": "end", "size": "wide", "azimuth": -12, "azimuthTo": 6, "fov": 58, "fovTo": 54, "headroom": 0.32, "blend": 0.0}]},
-        compose={"see": [{"id": "mum", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "lift", "f": "@raised", "len": 9999}],
+              "kid": [{"kind": "lookUp", "f": "@raised", "len": 24}]},
+        props=[{"id": "umbrellabucket", "item": "water_bucket", "at": [-12.4, 1.48, 0.8], "facing": 0, "scale": 1.15}],
+        raw={"sunDisc": True,
+             "bursts": [{"f": "@raised", "at": [-12.4, 1.38, 0.8], "colors": ["#4eb8ff", "#9ce0ff", "#e8f8ff"]},
+                        {"f": 42, "at": [-12.4, 1.25, 0.8], "colors": ["#4eb8ff", "#9ce0ff", "#ffffff"]}]},
+        cam=dict(fov=50, fov_to=45, elevation=7, elevation_to=4, azimuth=-14, azimuth_to=6))
 
-    # 26 Her shiny gold lunch sat in the sun.
-    sb.add_shot("26", set_name=S, subject="kid", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=gold lunch waiting mid-square in the sun | Size=wide | Continuity=gold stack centre, kid west shade, mum far west",
+    # 25 "Step right under the waterfall with me," Pip grins (talk on pip!)
+    f.shot("25", set_name=NOON, subject="two:kid,pip", shot="medium", speak="pip",
+        card="Close reaction on warm grinning Pip inviting pale vampire Kid under water canopy",
         figs={
-            "kid": {"at": [-2.5, 0.0, 3.0], "facing": -80, "look": "cam"},
-            "mum": {"at": [-12.5, 0.0, 3.2], "facing": -70, "look": "kid"},
+            "pip": {"at": "prev", "facing": 15, "look": "kid"},
+            "kid": {"at": "prev", "facing": -15, "look": "pip"},
         },
-        acts={
-            "kid": [{"kind": "point", "f": "@lunch", "target": [2.0, 0.6, 4.5], "len": 26}],
-            "mum": [{"kind": "expr", "f": "@shiny", "expr": "worried"}],
-        },
-        props=[{**GOLD, "at": [2.0, 0.0, 4.5]}, {"id": "goldlunch2", "block": "gold_block", "at": [2.0, 1.0, 4.5], "scale": 0.9}],
-        raw={"glints": [{"actor": "kid", "f": "@lunch", "kind": "joy"}]},
-        cam_overrides={"shots": [{"shot": "wide", "move": "hold", "subject": {"at": [-0.5, 0.7, 3.8], "facing": 0, "h": 2.0, "min_d": 10.0}, "start": 0, "end": "end", "size": "wide", "azimuth": -10, "azimuthTo": 4, "fov": 60, "fovTo": 56, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "talk", "f": 0, "len": "@grinned"},
+                      {"kind": "expr", "f": 0, "expr": "happy"},
+                      {"kind": "lift", "f": 0, "len": 9999}],
+              "kid": [{"kind": "nod", "f": "@me", "len": 16}]},
+        props=[{"id": "umbrellabucket", "item": "water_bucket", "at": [-12.4, 1.48, 0.8], "facing": 0, "scale": 1.15}],
+        raw={"sunDisc": True,
+             "bursts": [{"f": 12, "at": [-12.4, 1.35, 0.8], "colors": ["#57bfff", "#aee6ff"]},
+                        {"f": 46, "at": [-12.4, 1.25, 0.8], "colors": ["#4eb8ff", "#9ce0ff", "#ffffff"]}]},
+        cam=dict(fov=48, fov_to=43, elevation=7, elevation_to=4, azimuth=12, azimuth_to=-6))
 
-    # 27 "Carry it straight across," Mum said.
-    sb.add_shot("27", set_name=S, subject="two:mum,kid", shot="two_shot", azimuth=-14, azimuth_to=-8,
-        card="Purpose=mum gives the noon task | Size=two-shot | Continuity=mum pointing east across the square",
+    # 26 Cool water splashes across pale Kid as he steps boldly into bright noon!
+    f.shot("26", set_name=NOON, subject="two:kid,pip", shot="two_shot",
+        card="Kid steps smoothly from porch shadow under Pip's water splashes right into sun — NO smoke!",
         figs={
-            "mum": {"at": [-12.5, 0.0, 3.4], "facing": -60, "look": "kid"},
-            "kid": {"at": [-10.8, 0.0, 3.8], "facing": 75, "look": "mum"},
+            "kid": f.walk("kid", [-11.8, 0.0, 2.2], frames=34, look="pip"),
+            "pip": f.walk("pip", [-10.8, 0.0, 2.2], frames=34, look="kid"),
         },
-        acts={"mum": [{"kind": "point", "f": "@across", "target": [2.0, 0.8, 4.5], "len": 28}]},
-        compose={"see": [{"id": "mum", "f": [4, "end"]}, {"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "lift", "f": 0, "len": 9999}],
+              "kid": [{"kind": "expr", "f": "@splashed", "expr": "happy_tears"}]},
+        props=[{"id": "umbrellabucket", "item": "water_bucket", "at": [-11.3, 1.48, 2.2], "facing": 0, "scale": 1.15}],
+        raw={"sunDisc": True,
+             "props": {"umbrellabucket": [{"f": 0, "at": [-12.4, 1.48, 0.8]}, {"f": 34, "at": [-11.3, 1.48, 2.2]}]},
+             "bursts": [{"f": "@splashed", "at": [-11.3, 1.35, 2.2], "colors": ["#4eb8ff", "#a4e2ff", "#ffffff"]},
+                        {"f": 42, "at": [-11.3, 1.3, 2.2], "colors": ["#4eb8ff", "#9ce0ff", "#ffffff"]}]},
+        cam=dict(fov=52, fov_to=46, elevation=9, elevation_to=5, azimuth=-16, azimuth_to=6))
 
-    # 28 "Before the noon bell rings."
-    sb.add_shot("28", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=deadline: the noon bell | Size=medium low | Continuity=kid looking up at clock tower bell",
-        figs={"kid": {"at": [3.0, 0.0, 4.3], "facing": -60, "look": "cam"}},
-        acts={"kid": [{"kind": "expr", "f": "@bell", "expr": "worried"}, {"kind": "headDrop", "f": "@rings", "len": 22}]},
-        cam_overrides={"shots": [{"shot": "low_angle", "move": "hold", "subject": {"at": [4.2, 1.2, 2.5], "facing": 0, "h": 4.0, "min_d": 10.0}, "start": 0, "end": "end", "size": "wide", "azimuth": -14, "azimuthTo": -6, "elevation": -8, "elevationTo": -6, "fov": 58, "fovTo": 54, "headroom": 0.28}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 29 I took one step into the sun.
-    sb.add_shot("29", set_name=S, subject="kid", shot="three_quarter", azimuth=-14, azimuth_to=-8,
-        card="Purpose=first brave step into noon sun | Size=medium tracking | Continuity=kid steps east from shade strip",
-        figs={"kid": {"walk": {"via": [[-1.5, 0.0, 3.2], [0.5, 0.0, 4.4]], "frames": [0, 24]}, "facing": -80, "look": "cam"}},
-        acts={"kid": [{"kind": "expr", "f": "@step", "expr": "worried"}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 30 My ears smoked. I ran back!
-    sb.add_shot("30", set_name=S, subject="kid", shot="medium", azimuth=14, azimuth_to=8,
-        card="Purpose=burn panic, bolts back to shade | Size=medium tracking | Continuity=kid sprints west out of the sun",
+    # 27 Together they walk triumphantly across bright sunlit plaza under water shield!
+    f.place("kid", [-5.5, 0.0, 3.0], facing=-90, look="pip", set_name=NOON, cut=True)
+    f.place("pip", [-4.3, 0.0, 3.0], facing=-90, look="kid", set_name=NOON, cut=True)
+    f.shot("27", set_name=NOON, scene=True, subject="two:kid,pip", shot="wide",
+        card="Side-by-side march across sunny golden sand square while blue water droplets shimmer",
         figs={
-            "kid": {"walk": {"via": [[0.5, 0.0, 4.4], [-3.0, 0.0, 3.4]], "frames": [4, 32]}, "facing": 95, "look": "cam", "gait": "run"},
-            "mum": {"at": [-6.5, 0.0, 3.0], "facing": -80, "look": "kid"},
+            "kid": f.walk("kid", [-1.0, 0.0, 3.0], frames=54, start=2, look="pip"),
+            "pip": f.walk("pip", [0.2, 0.0, 3.0], frames=54, start=2, look="kid"),
+            "vk1": {"at": [-2.5, 0.0, 0.0], "facing": -10, "look": "kid"},
         },
-        acts={
-            "kid": [{"kind": "headShake", "f": "@smoked", "len": 22}, {"kind": "bounce", "f": "@smoked", "n": 3, "every": 7, "hop": 0.14}, {"kind": "expr", "f": "@smoked", "expr": "shock"}],
-            "mum": [{"kind": "expr", "f": "@back", "expr": "shock"}, {"kind": "reach", "f": "@back", "target": [-3.0, 0.8, 3.4], "len": 24}],
-        },
-        props=[{"id": "bucketmum", "item": "water_bucket", "heldBy": "mum"}],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "lift", "f": 0, "len": 9999}, {"kind": "expr", "f": 0, "expr": "happy"}],
+              "kid": [{"kind": "bounce", "f": 10, "n": 3, "every": 14, "hop": 0.14}, {"kind": "expr", "f": 0, "expr": "happy"}],
+              "vk1": [{"kind": "badge", "f": 24, "badge": "heart", "len": 32}]},
+        props=[{"id": "umbrellabucket", "item": "water_bucket", "at": [-2.5, 1.52, 3.0], "facing": 0, "scale": 1.15}],
+        raw={"sunDisc": True,
+             "props": {"umbrellabucket": [{"f": 2, "at": [-4.9, 1.52, 3.0]}, {"f": 56, "at": [-0.4, 1.52, 3.0]}]},
+             "bursts": [{"f": 16, "at": [-3.6, 1.4, 3.0], "colors": ["#4cb4ff", "#a4e2ff"]},
+                        {"f": 44, "at": [-1.4, 1.4, 3.0], "colors": ["#4cb4ff", "#ffffff"]}]},
+        cam=dict(fov=56, fov_to=50, elevation=10, elevation_to=6, azimuth=32, azimuth_to=12))
 
-    # 31 Pip watched from the bakery wall.
-    sb.add_shot("31", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=Pip watching from the shade wall | Size=medium | Continuity=pip at stall shade looking east to square",
+    # 28 Mum claps by bakery awning while baker & cheering kids celebrate!
+    f.place("baker", [4.2, 0.0, 1.5], facing=65, look="kid", set_name=NOON, cut=True)
+    f.shot("28", set_name=NOON, scene=True, subject="mum", shot="three_quarter",
+        card="Town cheering celebration: Mum beaming, baker & kids jumping with heart & cheer badges",
         figs={
-            "pip": {"at": [-11.2, 0.0, 2.6], "facing": -80, "look": "kid"},
-            "kid": {"at": [-3.0, 0.0, 3.2], "facing": 80, "look": "pip"},
+            "mum": {"at": [1.8, 0.0, -0.2], "facing": 10, "look": "kid"},
+            "kid": {"at": [0.5, 0.0, 2.8], "facing": -160, "look": "mum"},
+            "pip": {"at": [2.2, 0.0, 2.8], "facing": 160, "look": "mum"},
+            "baker": {"at": [4.2, 0.0, 1.5], "facing": 65, "look": "kid"},
+            "vk1": {"at": [-2.0, 0.0, 2.2], "facing": -70, "look": "kid"},
+            "vk2": {"at": [5.2, 0.0, 3.0], "facing": 75, "look": "kid"},
         },
-        acts={"pip": [{"kind": "expr", "f": "@watched", "expr": "worried"}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "cut", "subject": {"at": [-7.1, 0.7, 3.0], "facing": 0, "h": 1.8, "min_d": 14.5}, "start": 0, "end": "end", "size": "wide", "azimuth": -10, "azimuthTo": 4, "fov": 58, "fovTo": 54, "headroom": 0.32, "blend": 0.0}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"mum": [{"kind": "wave", "f": 4, "side": "r", "len": 28}, {"kind": "expr", "f": 0, "expr": "happy_tears"}],
+              "vk1": [{"kind": "bounce", "f": 8, "n": 2, "every": 14, "hop": 0.25}],
+              "vk2": [{"kind": "bounce", "f": 12, "n": 2, "every": 14, "hop": 0.25}],
+              "baker": [{"kind": "wave", "f": 10, "side": "l", "len": 26}]},
+        raw={"sunDisc": True},
+        cam=dict(fov=56, fov_to=50, elevation=11, elevation_to=7, azimuth=-22, azimuth_to=8))
 
-    # 32 Then Pip picked up the gold lunch.
-    sb.add_shot("32", set_name=S, subject="pip", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=Pip reaches the gold lunch | Size=wide tracking | Continuity=pip walks east to the gold stack",
+    # ================= ACT V: EMOTIONAL DUSK REVEAL & FRIENDSHIP =================
+    # 29 Sunset glow by big shade oak tree (`town-sunset`, in_this_town_sad.m4a begins!)
+    f.place("kid", [9.2, 0.0, 0.2], facing=-75, look="pip", set_name=DUSK)
+    f.place("pip", [11.2, 0.0, 0.4], facing=75, look="kid", set_name=DUSK)
+    f.shot("29", set_name=DUSK, scene=True, subject="kid", shot="two_shot",
+        card="Quiet warm dusk under oak shade tree as pale vampire Kid turns gently to ask Pip",
         figs={
-            "pip": {"walk": {"via": [[-2.0, 0.0, 4.2], [1.6, 0.0, 4.4]], "frames": [0, 36]}, "facing": -90, "look": "cam"},
-            "kid": {"at": [-3.5, 0.0, 3.0], "facing": -80, "look": "pip"},
+            "kid": {"at": [9.2, 0.0, 0.2], "facing": -75, "look": "pip"},
+            "pip": {"at": [11.2, 0.0, 0.4], "facing": 75, "look": "kid"},
         },
-        acts={"pip": [{"kind": "reach", "f": "@picked", "target": [2.0, 0.6, 4.5], "len": 24}]},
-        props=[{**GOLD, "at": [2.0, 0.0, 4.5]}],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "pip", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "headDrop", "f": 6, "len": 22}, {"kind": "expr", "f": 4, "expr": "worried"}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        cam=dict(fov=46, fov_to=40, elevation=8, elevation_to=5, azimuth=-22, azimuth_to=-6))
 
-    # 33 Pip crossed the whole sunny square.
-    sb.add_shot("33", set_name=S, subject="pip", shot="wide", azimuth=-16, azimuth_to=-8, fov=60, fov_to=56,
-        card="Purpose=Pip crosses the noon square carrying lunch | Size=wide tracking | Continuity=pip strolls east in full sun, gold in hands",
+    # 30 Kid asks softly (talk on kid!)
+    f.shot("30", set_name=DUSK, subject="kid", shot="over_shoulder", speak="kid",
+        card="Intimate closeup on pale blotchy vampire Kid asking Pip softly in warm dusk light",
         figs={
-            "pip": {"walk": {"via": [[2.0, 0.0, 4.4], [7.5, 0.0, 4.3]], "frames": [0, 48]}, "facing": -90, "look": "cam"},
-            "kid": {"at": [-3.0, 0.0, 3.0], "facing": -80, "look": "pip"},
+            "kid": {"at": "prev", "look": "pip"},
+            "pip": {"at": "prev", "look": "kid"},
         },
-        acts={"pip": [{"kind": "expr", "f": "@crossed", "expr": "happy"}]},
-        props=[{"id": "goldlunch", "block": "gold_block", "heldBy": "pip", "scale": 0.9}],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "pip", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 60, "fovTo": 56, "headroom": 0.32}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "talk", "f": 0, "len": "end"}, {"kind": "expr", "f": 0, "expr": "worried"}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        cam=dict(fov=38, fov_to=34, elevation=5, elevation_to=2, azimuth=-14, azimuth_to=2))
 
-    # 34 He did not run. He did not hide.
-    sb.add_shot("34", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=Pip calm in the sun | Size=medium tracking | Continuity=pip slow walk east, unbothered",
+    # 31 Following silent 1.2s breath pause: Pip smiles showing golden charm & water bucket
+    f.shot("31", set_name=DUSK, subject="pip", shot="two_shot",
+        card="Post-silence reveal: warm smiling Pip holds up bucket & golden charm against golden twilight",
         figs={
-            "pip": {"walk": {"via": [[7.5, 0.0, 4.3], [9.8, 0.0, 4.35]], "frames": [0, 40]}, "facing": -90, "look": "cam"},
-            "vkid1": {"at": [6.0, 0.0, 4.8], "facing": -90, "look": "pip"},
+            "pip": {"at": "prev", "look": "kid"},
+            "kid": {"at": "prev", "look": "pip"},
         },
-        acts={"pip": [{"kind": "expr", "f": "@hide", "expr": "happy"}]},
-        props=[{"id": "goldlunch", "block": "gold_block", "heldBy": "pip", "scale": 0.9}],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "present", "f": 8, "target": [9.2, 0.8, 0.2], "len": 26},
+                      {"kind": "expr", "f": 4, "expr": "happy"}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"glints": [{"f": 12, "actor": "pip", "color": "#ffd84d"}]},
+        cam=dict(fov=40, fov_to=35, elevation=5, elevation_to=2, azimuth=16, azimuth_to=-2))
 
-    # 35 He gave the lunch to Mum.
-    sb.add_shot("35", set_name=S, subject="two:pip,mum", shot="two_shot", azimuth=-14, azimuth_to=-8,
-        card="Purpose=Pip delivers lunch to Mum | Size=two-shot | Continuity=pip returns west, hands gold to mum at stall",
+    # 32 "I wanted to feel what your world felt like in bright daylight." (talk on pip!)
+    f.shot("32", set_name=DUSK, subject="pip", shot="medium", speak="pip",
+        card="Emotional face closeup on Pip speaking gently from the heart",
         figs={
-            "pip": {"walk": {"via": [[-6.0, 0.0, 4.2], [-9.8, 0.0, 3.4]], "frames": [0, 40]}, "facing": 90, "look": "mum"},
-            "mum": {"at": [-11.0, 0.0, 3.0], "facing": -60, "look": "pip"},
+            "pip": {"at": "prev", "look": "kid"},
+            "kid": {"at": "prev", "look": "pip"},
         },
-        acts={
-            "pip": [{"kind": "reach", "f": "@gave", "target": [-11.0, 0.9, 3.0], "len": 26}],
-            "mum": [{"kind": "expr", "f": "@Mum", "expr": "happy"}],
-        },
-        props=[{"id": "goldlunch", "block": "gold_block", "heldBy": "pip", "scale": 0.9}],
-        cam_overrides={"shots": [{"shot": "wide", "move": "hold", "subject": {"at": [-9.8, 0.7, 3.4], "facing": 0, "h": 1.9, "min_d": 9.0}, "start": 0, "end": "end", "size": "wide", "azimuth": -12, "azimuthTo": 6, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}, {"id": "mum", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "talk", "f": 0, "len": "end"}, {"kind": "expr", "f": 0, "expr": "happy"}],
+              "kid": [{"kind": "expr", "f": "@bright", "expr": "happy_tears"}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        cam=dict(fov=36, fov_to=33, elevation=4, elevation_to=1, azimuth=14, azimuth_to=-2))
 
-    # 36 Everyone in the square stared.
-    sb.add_shot("36", set_name=S, subject="kid", shot="wide", azimuth=-16, azimuth_to=-8, fov=60, fov_to=56,
-        card="Purpose=whole square staring at Pip | Size=wide | Continuity=all faces turned to pip centre-west",
+    # 33 "Nobody should have to cross every sunny day entirely on their own." (two-shot heart!)
+    f.shot("33", set_name=DUSK, subject="two:kid,pip", shot="two_shot", speak="pip",
+        card="Warm emotional two-shot: tanned Pip & pale uneven Kid smiling side by side under shade oak",
         figs={
-            "kid": {"at": [-3.0, 0.0, 3.0], "facing": -80, "look": "pip"},
-            "pip": {"at": [-9.5, 0.0, 3.4], "facing": 80, "look": "cam"},
-            "baker": {"at": [-11.5, 0.0, 2.8], "facing": -30, "look": "pip"},
-            "vkid1": {"at": [0.0, 0.0, 4.6], "facing": 90, "look": "pip"},
-            "vkid2": {"at": [2.5, 0.0, 4.5], "facing": 100, "look": "pip"},
+            "pip": {"at": [10.8, 0.0, 0.6], "facing": 25, "look": "kid"},
+            "kid": {"at": [9.4, 0.0, 0.4], "facing": -25, "look": "pip"},
         },
-        acts={
-            "kid": [{"kind": "expr", "f": "@stared", "expr": "shock"}],
-            "vkid1": [{"kind": "expr", "f": "@stared", "expr": "shock"}],
-        },
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "hold", "subject": {"at": [-3.0, 0.7, 4.0], "facing": 0, "h": 2.0, "min_d": 11.0}, "start": 0, "end": "end", "size": "wide", "azimuth": -12, "azimuthTo": 6, "fov": 62, "fovTo": 58, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "talk", "f": 0, "len": "end"}, {"kind": "badge", "f": "@own", "badge": "heart", "len": 32}],
+              "kid": [{"kind": "nod", "f": "@sunny", "len": 20}, {"kind": "expr", "f": 0, "expr": "happy_tears"}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        cam=dict(fov=54, fov_to=48, elevation=8, elevation_to=4, azimuth=-14, azimuth_to=8))
 
-    # 37 Then Pip lifted his bucket high.
-    sb.add_shot("37", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=Pip raises the bucket | Size=medium | Continuity=pip reaching high with bucket, kid approaching",
+    # 34 Next day bright noon: Pip still chooses cool shady path right alongside Kid!
+    f.place("kid", [-0.6, 0.0, -0.4], facing=-90, look=[4.0, 0.8, -0.4], set_name=NOON, cut=True)
+    f.place("pip", [-1.8, 0.0, -0.4], facing=-90, look="kid", set_name=NOON, cut=True)
+    f.shot("34", set_name=NOON, scene=True, subject={"targets": ["kid", "pip"], "facing": 0}, shot="three_quarter",
+        card="Bright midday town: Pip & Kid happily walk cool bakery roof shade side-by-side",
         figs={
-            "pip": {"at": [-7.0, 0.0, 3.6], "facing": -60, "look": "kid"},
-            "kid": {"at": [-5.5, 0.0, 3.8], "facing": 80, "look": "pip"},
+            "kid": f.walk("kid", [1.4, 0.0, -0.4], start=2, frames=56, look="pip", set_name=NOON),
+            "pip": f.walk("pip", [0.2, 0.0, -0.4], start=2, frames=56, look="kid", set_name=NOON),
         },
-        acts={"pip": [{"kind": "reach", "f": "@lifted", "target": [-5.5, 1.6, 3.8], "len": 28}]},
-        props=[BUCKET],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "happy"}],
+              "pip": [{"kind": "expr", "f": 0, "expr": "happy"}]},
+        props=[{"id": "pipbucket", "item": "water_bucket", "heldBy": "pip"}],
+        raw={"sunDisc": True},
+        cam=dict(fov=60, fov_to=54, elevation=10, elevation_to=6, azimuth=-8, azimuth_to=8))
 
-    # 38 "Walk under this," Pip said.
-    sb.add_shot("38", set_name=S, subject="two:pip,kid", shot="two_shot", azimuth=-14, azimuth_to=-8,
-        card="Purpose=bucket offered as shade | Size=two-shot | Continuity=pip holding bucket over kid's side",
+    # 35 Every glowing sunset: hang trusty water bucket beside big shade oak tree
+    f.place("kid", [9.2, 0.0, 0.2], facing=-130, look=[10.0, 2.0, -1.8], set_name=DUSK, cut=True)
+    f.place("pip", [11.0, 0.0, 0.4], facing=135, look=[10.0, 2.0, -1.8], set_name=DUSK, cut=True)
+    f.shot("35", set_name=DUSK, scene=True, subject=f.point([10.0, 1.4, -0.8], h=2.4), shot="medium",
+        card="Golden sunset under oak tree: Pip hangs bucket cleanly on post while Kid smiles up",
         figs={
-            "pip": {"at": [-5.8, 0.0, 3.8], "facing": -70, "look": "kid"},
-            "kid": {"at": [-4.6, 0.0, 4.0], "facing": 80, "look": "pip"},
+            "pip": {"at": [11.0, 0.0, 0.4], "facing": 135, "look": [10.0, 2.0, -1.8]},
+            "kid": {"at": [9.2, 0.0, 0.2], "facing": -130, "look": [10.0, 2.0, -1.8]},
         },
-        acts={
-            "pip": [{"kind": "present", "f": "@under", "len": 28}, {"kind": "expr", "f": "@said", "expr": "happy"}],
-            "kid": [{"kind": "expr", "f": "@under", "expr": "worried"}],
-        },
-        props=[BUCKET],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}, {"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"pip": [{"kind": "reach", "f": "@hang", "target": [10.0, 2.0, -1.8], "len": 26},
+                      {"kind": "expr", "f": 0, "expr": "happy"}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "happy_tears"}]},
+        props=[{"id": "treebucket", "item": "water_bucket", "at": [10.0, 2.1, -1.8], "facing": 0, "scale": 0.9}],
+        cam=dict(fov=46, fov_to=41, elevation=10, elevation_to=6, azimuth=-20, azimuth_to=6))
 
-    # 39 I took one step into the sun.
-    sb.add_shot("39", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=rhyme: brave step, now under the bucket | Size=medium | Continuity=kid steps east, pip right behind with bucket",
+    # 36 Behind walk side-by-side into glowing golden dusk horizon, fade cleanly to black
+    f.place("kid", [7.6, 0.0, 2.6], facing=90, look=[2.0, 0.9, 3.0], set_name=DUSK, cut=True)
+    f.place("pip", [7.8, 0.0, 3.7], facing=90, look=[2.0, 0.9, 3.0], set_name=DUSK, cut=True)
+    f.shot("36", set_name=DUSK, scene=True, subject="kid", shot="wide",
+        card="Wholesome ending: pale Kid & tanned Pip walk peacefully home together into glowing sunset",
         figs={
-            "kid": {"walk": {"via": [[-4.0, 0.0, 4.2], [-2.0, 0.0, 4.4]], "frames": [0, 26]}, "facing": -90, "look": "cam"},
-            "pip": {"walk": {"via": [[-5.2, 0.0, 4.0], [-3.2, 0.0, 4.2]], "frames": [0, 26]}, "facing": -90, "look": "kid"},
+            "kid": f.walk("kid", [5.2, 0.0, 2.6], frames=72, start=2, look="pip"),
+            "pip": f.walk("pip", [5.4, 0.0, 3.7], frames=72, start=2, look="kid"),
         },
-        acts={"kid": [{"kind": "expr", "f": "@step", "expr": "worried"}]},
-        props=[BUCKET],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
+        acts={"kid": [{"kind": "expr", "f": 0, "expr": "happy"}],
+              "pip": [{"kind": "wave", "f": 16, "side": "l", "len": 20}]},
+        props=[{"id": "treebucket", "item": "water_bucket", "at": [10.0, 2.1, -1.8], "facing": 0, "scale": 0.9}],
+        raw={"fadeBlack": [[0, 0.0], ["end-24", 0.0], ["end", 1.0]]},
+        cam=dict(fov=56, fov_to=52, elevation=10, elevation_to=6, azimuth=162, azimuth_to=176))
 
-    # 40 Water dripped on my ears.
-    sb.add_shot("40", set_name=S, subject="two:kid,pip", shot="two_shot", azimuth=-16, azimuth_to=-8,
-        card="Purpose=bucket water keeps the kid safe crossing | Size=medium tracking | Continuity=pair walking east under bucket",
-        figs={
-            "kid": {"walk": {"via": [[-2.0, 0.0, 4.4], [1.5, 0.0, 4.35]], "frames": [0, 44]}, "facing": -90, "look": "cam"},
-            "pip": {"walk": {"via": [[-2.9, 0.0, 3.9], [0.6, 0.0, 3.85]], "frames": [0, 44]}, "facing": -90, "look": "kid"},
-        },
-        acts={"kid": [{"kind": "expr", "f": "@dripped", "expr": "happy"}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "pip", "f": [4, "end"]}], "open": False})
+    f.write(proj_dir)
 
-    # 41 I crossed the square with Pip.
-    sb.add_shot("41", set_name=S, subject="kid", shot="wide", azimuth=-16, azimuth_to=-8, fov=60, fov_to=56,
-        card="Purpose=shared crossing in full sun | Size=wide tracking | Continuity=pair east across the square, crowd watching",
-        figs={
-            "kid": {"walk": {"via": [[1.5, 0.0, 4.35], [6.5, 0.0, 4.3]], "frames": [0, 50]}, "facing": -90, "look": "cam"},
-            "pip": {"walk": {"via": [[0.3, 0.0, 4.15], [5.3, 0.0, 4.1]], "frames": [0, 50]}, "facing": -90, "look": "kid"},
-            "vkid1": {"at": [2.0, 0.0, 4.9], "facing": -90, "look": "kid"},
-        },
-        acts={"kid": [{"kind": "expr", "f": "@crossed", "expr": "happy"}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 60, "fovTo": 56, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
 
-    # 42 Mum clapped by the bakery door.
-    sb.add_shot("42", set_name=S, subject="mum", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=mum applauding at the stall | Size=medium | Continuity=mum arms up cheering west end",
-        figs={
-            "mum": {"at": [-11.0, 0.0, 3.0], "facing": -20, "look": "cam"},
-            "kid": {"at": [-5.0, 0.0, 4.2], "facing": 80, "look": "mum"},
-        },
-        acts={"mum": [{"kind": "armsUp", "f": "@clapped", "len": 26}, {"kind": "expr", "f": "@clapped", "expr": "happy"}]},
-        compose={"see": [{"id": "mum", "f": [4, "end"]}], "open": False})
-
-    # 43 The baker and the kids cheered.
-    sb.add_shot("43", set_name=S, subject="baker", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=square cheering | Size=wide | Continuity=baker west, vkids east, all arms up",
-        figs={
-            "baker": {"at": [-11.5, 0.0, 2.4], "facing": 0, "look": "cam"},
-            "vkid1": {"at": [0.5, 0.0, 4.7], "facing": -40, "look": "cam"},
-            "vkid2": {"at": [3.0, 0.0, 4.6], "facing": -10, "look": "cam"},
-            "pip": {"at": [-6.5, 0.0, 4.0], "facing": 80, "look": "baker"},
-        },
-        acts={
-            "baker": [{"kind": "armsUp", "f": "@cheered", "len": 26}],
-            "vkid1": [{"kind": "bounce", "f": "@cheered", "n": 3, "every": 12, "hop": 0.24}],
-            "vkid2": [{"kind": "armsUp", "f": "@kids", "len": 26}],
-        },
-        props=[BUCKET],
-        compose={"see": [{"id": "baker", "f": [4, "end"]}], "open": False})
-
-    # 44 Pip laughed. His snort echoed!
-    sb.add_shot("44", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=snort payoff, joyful close | Size=medium | Continuity=pip laughing solo-ish, kid grinning",
-        figs={
-            "pip": {"at": [-6.5, 0.0, 4.0], "facing": 10, "look": "cam"},
-            "kid": {"at": [-7.8, 0.0, 4.2], "facing": -60, "look": "pip"},
-        },
-        acts={
-            "pip": [{"kind": "bounce", "f": "@echoed", "n": 3, "every": 12, "hop": 0.22}, {"kind": "expr", "f": "@laughed", "expr": "happy"}],
-            "kid": [{"kind": "expr", "f": "@snort", "expr": "happy"}],
-        },
-        props=[BUCKET, BELL],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 45 Then I asked Pip one question.
-    sb.add_shot("45", set_name=S, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=the question beat | Size=medium | Continuity=kid turning to pip, curious",
-        figs={
-            "kid": {"at": [-7.2, 0.0, 4.0], "facing": -60, "look": "pip"},
-            "pip": {"at": [-6.0, 0.0, 3.8], "facing": 70, "look": "kid"},
-        },
-        acts={"kid": [{"kind": "point", "f": "@question", "target": [-6.0, 0.8, 3.8], "len": 26}, {"kind": "expr", "f": "@asked", "expr": "worried"}]},
-        props=[BUCKET],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 46 "Why did you practice hiding from the sun?"
-    sb.add_shot("46", set_name=S, subject="two:kid,pip", shot="two_shot", azimuth=-14, azimuth_to=-8,
-        card="Purpose=asking why | Size=two-shot | Continuity=faces together, the big question",
-        figs={
-            "kid": {"at": [-7.0, 0.0, 3.9], "facing": -65, "look": "pip"},
-            "pip": {"at": [-5.8, 0.0, 3.7], "facing": 70, "look": "kid"},
-        },
-        acts={"kid": [{"kind": "present", "f": "@carry", "len": 28}]},
-        props=[BUCKET, BELL],
-        cam_overrides={"shots": [{"shot": "wide", "move": "hold", "subject": {"at": [-6.4, 0.7, 3.9], "facing": 0, "h": 1.6, "min_d": 7.5}, "start": 0, "end": "end", "size": "wide", "azimuth": -12, "azimuthTo": 6, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}, {"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 47 Pip pointed at his bucket and bell.
-    sb.add_shot("47", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=Pip gestures to the planted props | Size=medium | Continuity=pip pointing at bucket then bell",
-        figs={
-            "pip": {"at": [-5.8, 0.0, 3.7], "facing": 15, "look": "cam"},
-            "kid": {"at": [-7.0, 0.0, 3.9], "facing": -60, "look": "pip"},
-        },
-        acts={"pip": [{"kind": "point", "f": "@pointed", "target": [-5.8, 0.5, 4.4], "len": 28}]},
-        props=[BUCKET, BELL],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 48 "The bucket. The shady side. The bell. The snort." LIST PAYOFF
-    sb.add_shot("48", set_name=S, subject="pip", shot="three_quarter", azimuth=-12, azimuth_to=-6,
-        card="Purpose=plant list re-read | Size=medium push | Continuity=pip with bucket+bell in frame, snort bounce lands last word",
-        figs={"pip": {"at": [-5.8, 0.0, 3.7], "facing": 0, "look": "cam"}},
-        acts={"pip": [{"kind": "present", "f": "@bucket", "len": 40}, {"kind": "bounce", "f": "@snort", "n": 1, "every": 1, "hop": 0.18}]},
-        props=[BUCKET, BELL],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 49 "I practiced being a piglin kid," Pip said.
-    sb.add_shot("49", set_name=S, subject="pip", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=the truth | Size=medium | Continuity=pip earnest to lens",
-        figs={"pip": {"at": [-5.8, 0.0, 3.7], "facing": 0, "look": "cam"}},
-        acts={"pip": [{"kind": "expr", "f": "@job", "expr": "happy"}, {"kind": "nod", "f": "@trained", "len": 20}]},
-        props=[BUCKET, BELL],
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 50 "So you would not feel alone."
-    sb.add_shot("50", set_name=S, subject="kid", shot="face_closeup",
-        card="Purpose=kid receiving the reason | Size=face close-up | Continuity=solo kid, tears to smile",
-        figs={"kid": {"at": [-6.6, 0.0, 3.9], "facing": 0, "look": "cam"}},
-        acts={"kid": [{"kind": "expr", "f": "@faint", "expr": "happy_tears"}, {"kind": "nod", "f": "@carry", "len": 18}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 51 Now Pip walks on the sunny side.
-    sb.add_shot("51", set_name=S, subject="pip", shot="wide", azimuth=-16, azimuth_to=-8, fov=58, fov_to=54,
-        card="Purpose=Pip chooses the sunny lane now | Size=wide tracking | Continuity=pip strutting south sunny strip eastward",
-        figs={
-            "pip": {"walk": {"via": [[-7.0, 0.0, 4.7], [-3.0, 0.0, 4.6]], "frames": [0, 44]}, "facing": -90, "look": "cam"},
-            "kid": {"at": [-6.0, 0.0, 2.6], "facing": -80, "look": "pip"},
-        },
-        acts={"pip": [{"kind": "expr", "f": "@sunny", "expr": "happy"}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "pip", "start": 0, "end": "end", "size": 0.34, "sizeTo": 0.3, "azimuth": -78, "azimuthTo": -70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 52 I still dash from shade to shade.
-    sb.add_shot("52", set_name=S, subject="kid", shot="medium", azimuth=-18, azimuth_to=-10,
-        card="Purpose=kid still dashes (rhyme) | Size=medium tracking | Continuity=kid north shade strip eastward run",
-        figs={"kid": {"walk": {"via": [[-6.0, 0.0, 2.3], [-2.0, 0.0, 2.25]], "frames": [0, 34]}, "facing": -90, "look": "cam", "gait": "run"}},
-        acts={"kid": [{"kind": "expr", "f": "@dash", "expr": "happy"}]},
-        props=[],
-        cam_overrides={"shots": [{"shot": "medium", "move": "track", "subject": "kid", "start": 0, "end": "end", "size": "medium", "azimuth": -78, "azimuthTo": -70, "fov": 52, "fovTo": 48}]},
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 53 But now my best friend dashes too.
-    sb.add_shot("53", set_name=S, subject="pip", shot="three_quarter", azimuth=-18, azimuth_to=-10,
-        card="Purpose=Pip dashes beside him | Size=medium tracking | Continuity=pip north strip run matching kid",
-        figs={
-            "pip": {"walk": {"via": [[-6.0, 0.0, 2.3], [-2.0, 0.0, 2.3]], "frames": [0, 34]}, "facing": -90, "look": "kid", "gait": "run"},
-            "kid": {"walk": {"via": [[-6.4, 0.0, 2.5], [-2.4, 0.0, 2.45]], "frames": [0, 34]}, "facing": -90, "look": "cam", "gait": "run"},
-        },
-        acts={"pip": [{"kind": "bounce", "f": "@friend", "n": 2, "every": 14, "hop": 0.2}]},
-        props=[BUCKET],
-        cam_overrides={"shots": [{"shot": "three_quarter", "move": "track", "subject": "pip", "start": 0, "end": "end", "size": "medium", "azimuth": -78, "azimuthTo": -70, "fov": 52, "fovTo": 48}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    # 54 At dusk, we hung the bucket by the tree. (CUT to town-dusk)
-    sb.add_shot("54", set_name=D, cut=True, subject="kid", shot="medium", azimuth=-14, azimuth_to=-8,
-        card="Purpose=bucket hung by the shade tree for tomorrow | Size=medium | Continuity=kid reaching to tree branch, pip holding bucket up",
-        figs={
-            "kid": {"at": [-6.0, 0.0, 2.6], "facing": -60, "look": "pip"},
-            "pip": {"at": [-4.8, 0.0, 2.5], "facing": 70, "look": "kid"},
-        },
-        acts={
-            "kid": [{"kind": "reach", "f": "@tree", "target": [-4.9, 1.1, 2.5], "len": 28}, {"kind": "expr", "f": "@dusk", "expr": "happy"}],
-            "pip": [{"kind": "expr", "f": "@bucket", "expr": "happy"}],
-        },
-        props=[BUCKET],
-        compose={"see": [{"id": "kid", "f": [4, "end"]}], "open": False})
-
-    # 55 Pip's bell rang all the way home.
-    sb.add_shot("55", set_name=D, subject="pip", shot="wide", azimuth=16, azimuth_to=8, fov=58, fov_to=54,
-        card="Purpose=final image: pair walks home at dusk, bell ringing | Size=wide tracking | Continuity=both westward along lane into lantern light",
-        figs={
-            "pip": {"walk": {"via": [[-4.8, 0.0, 2.5], [-9.0, 0.0, 2.8]], "frames": [0, 50]}, "facing": 90, "look": "cam"},
-            "kid": {"walk": {"via": [[-6.0, 0.0, 2.6], [-10.0, 0.0, 2.9]], "frames": [0, 50]}, "facing": 90, "look": "cam"},
-        },
-        acts={
-            "pip": [{"kind": "expr", "f": "@charm", "expr": "happy"}],
-            "kid": [{"kind": "expr", "f": "@home", "expr": "happy"}],
-        },
-        props=[BELL],
-        raw={"fadeBlack": [[0, 0.0], ["end-20", 0.0], ["end", 1.0]]},
-        cam_overrides={"shots": [{"shot": "wide", "move": "track", "subject": "pip", "start": 0, "end": "end", "size": 0.26, "sizeTo": 0.24, "azimuth": 78, "azimuthTo": 70, "fov": 58, "fovTo": 54, "headroom": 0.32}]},
-        compose={"see": [{"id": "pip", "f": [4, "end"]}], "open": False})
-
-    sb.write(proj_dir)
+def main() -> None:
+    build(PROJ)
 
 
 if __name__ == "__main__":
-    build_autokey(PROJ)
+    main()

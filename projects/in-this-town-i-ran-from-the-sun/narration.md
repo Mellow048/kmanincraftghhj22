@@ -2,69 +2,52 @@
 
 ```narration
 # clip 01-hook
-[01] In this town, I ran from the sun.
-[02] Everyone else loved the sunshine.
-[03] The baker baked bread in the sun.
-[04] The kids danced in the sun at noon.
-[05] But I dashed from shade to shade.
-[06] Mum gave me a water bucket.
-[07] I carried the bucket all morning.
-[08] The bucket rolled off the roof.
-[09] Soon the bucket leaked everywhere.
-[10] In the morning, I crossed the square.
-[11] At dusk, I crossed it too.
-[12] But at noon, the sun won.
+[01] In this town, sunlight burns only one family, and that family is mine.
+[02] Everyone else in the village loved dancing under the bright blazing noon sun.
+[03] Only Mum and I had uneven pale vampire skin that smoked in daylight.
+[04] Every morning I dashed cleanly from one cool dark roof shadow to another.
+[05] To help me cross streets, Mum handed over an iron bucket full of water.
+[06] That worked great until a steep tile roof tipped my heavy bucket over.
+[07] Dawn and dusk let me roam freely, yet glaring noon trapped me inside.
 
 # clip 02-pip
-[13] Then Pip moved in next door.
-[14] Pip was a new villager kid.
-[15] Pip carried a bucket everywhere.
-[16] Pip always walked on the shady side.
-[17] Pip wore a shiny gold charm.
-[18] Pip snorted when he laughed.
-[19] I thought Pip was just copying me.
-[20] So I showed him my shade spots.
-[21] The bakery wall was my favorite.
-[22] The big tree kept the coolest shade.
-[23] The old well had shade all day.
-[24] Pip nodded at every spot.
+[08] Next morning a warm tanned kid named Pip moved into our neighboring house.
+[09] Strangely, Pip carried his own water bucket wherever he walked through town.
+[10] He hugged cool wall shadows beside our house just like I always did.
+[11] When a sudden sunbeam flashed, Pip covered his face and hissed with me!
+[12] So I showed Pip every deep shadow zone hidden across our sunny village.
+[13] First we crept along the dark cool awning hugging our busy bakery wall.
+[14] Next we sheltered under the giant oak canopy blocking every ray above us.
+[15] Finally we rested inside the cold roofed shade beside our stone town well.
 
-# clip 03-task
-[25] That noon, Mum called me over.
-[26] Her shiny gold lunch sat in the sun.
-[27] "Carry it straight across," Mum said.
-[28] "Before the noon bell rings."
-[29] I took one step into the sun.
-[30] My ears smoked. I ran back!
-[31] Pip watched from the bakery wall.
-[32] Then Pip picked up the gold lunch.
-[33] Pip crossed the whole sunny square.
-[34] He did not run. He did not hide.
-[35] He gave the lunch to Mum.
-[36] Everyone in the square stared.
+# clip 03-noon
+[16] That hot afternoon, Mum waved anxiously from our shaded wooden doorway across town.
+[17] She had accidentally dropped her shiny golden lunch out in the open square.
+[18] "Bring it straight back inside before the noon bell rings," Mum called softly.
+[19] I took one brave step onto bright sunny sand, and white smoke burst!
+[20] My vampire ears burned painfully, forcing me to dive back into roof shadow!
+[21] From the bakery wall, Pip calmly stepped forward and reached for Mum's gold.
+[22] He walked steadily straight across the blinding sunbeam without flinching or smoking once!
+[23] Pip placed the shiny lunch safely into Mum's hands as village kids gasped.
 
-# clip 04-bucket
-[37] Then Pip lifted his bucket high.
-[38] "Walk under this," Pip said.
-[39] I took one step into the sun.
-[40] Water dripped on my ears.
-[41] I crossed the square with Pip.
-[42] Mum clapped by the bakery door.
-[43] The baker and the kids cheered.
-[44] Pip laughed. His snort echoed!
+# clip 04-umbrella
+[24] Then Pip raised his dripping water bucket high above both of our heads.
+[25] "Step right under the waterfall with me," Pip grinned, looking back toward me.
+[26] Cool water splashed across my pale skin as I stepped into bright noon!
+[27] Together we walked boldly across the sunlit plaza without a single burn mark!
+[28] Mum clapped joyfully by the doorway while the baker and villagers loudly cheered!
 
-# clip 05-reveal wait 1.3
-[45] Then I asked Pip one question.
-[46] "Why do you carry all that stuff?"
-[47] Pip pointed at his bucket and charm.
-[48] "The bucket. The shady side. The charm. The snort."
-[49] "I trained for the noon market job," Pip said.
-[50] "Piglin kids faint in the sun. I carry water."
+# clip 05-reveal
+[29] Later at dusk by our oak tree, I turned to ask Pip gently.
+[30] "You do not have vampire skin at all, so why dodge sunlight too?"
 
-# clip 06-ending
-[51] Now Pip walks on the sunny side.
-[52] I still dash from shade to shade.
-[53] But now my best friend dashes too.
-[54] At dusk, we hung the bucket by the tree.
-[55] Pip's gold charm flashed all the way home.
+# clip 06-pause wait 1.2
+[31] Pip lifted his bucket and golden charm with a warm quiet chuckle.
+[32] "I wanted to feel what your world felt like in bright daylight."
+[33] "Nobody should have to cross every sunny day entirely on their own."
+
+# clip 07-ending
+[34] Pip never feared sunlight at all, yet he still walks my shady path.
+[35] Every glowing sunset we hang his trusty bucket beside our big shade tree.
+[36] Now pale skin or not, neither of us ever walks the square alone.
 ```

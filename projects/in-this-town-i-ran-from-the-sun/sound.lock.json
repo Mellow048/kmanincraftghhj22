@@ -1,0 +1,121 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-i-ran-from-the-sun",
+  "mix": "projects/in-this-town-i-ran-from-the-sun/audio/mix.mp3",
+  "seconds": 111.2,
+  "built_from": {
+    "timing.json": "887df2738628ea2b83a56a3e5de397984ca3fb2a",
+    "sound.json": "34be09e3502e0bda32a10fbbe987fad99c1b5fba",
+    "narration.mp3": "8946ee2b7b70de1863c28a1808ae65eebd594834"
+  },
+  "mix_sha1": "8463b3751fc4cd4446c88fa62f3e473367453a0c",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "08",
+      "mood": "curious",
+      "at": 21.33
+    },
+    {
+      "from": "16",
+      "mood": "tense",
+      "at": 45.6
+    },
+    {
+      "from": "24",
+      "mood": "hope",
+      "at": 71.53
+    },
+    {
+      "from": "29",
+      "mood": "sad",
+      "at": 87.37,
+      "track": "assets/music/in_this_town_sad.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 2,
+  "measured": {
+    "musicUnderVoiceDb": 13.6,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 24.8,
+    "sfx": 27,
+    "sfxPerMinute": 14.6,
+    "sfxKinds": 12,
+    "longestGapSeconds": 9.1,
+    "longestGapAt": 87.0,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 13.3,
+    "voiceOverRestWorstDb": 5.9,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.9,
+        "t": 61.2,
+        "cue": "20",
+        "sounding": []
+      },
+      {
+        "db": 7.2,
+        "t": 32.9,
+        "cue": "11",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 7.3,
+        "t": 106.3,
+        "cue": "35",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 7.4,
+        "t": 0.2,
+        "cue": "01",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 4.3,
+        "cue": "02",
+        "sounding": [
+          "cheer"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 100.8,
+        "cue": "33",
+        "sounding": [
+          "sparkle"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.1
+  },
+  "failures": []
+}

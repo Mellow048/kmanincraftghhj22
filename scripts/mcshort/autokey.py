@@ -645,27 +645,26 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
     # 0.95 m child: the box sat at y 1.83-2.11, entirely above frame, and every later pass just
     # dollied further away). Point the lens at the centroid of what must be visible, which is what
     # the shot means to show, and only then correct the residual overflow.
-    if who and not framing_ok_at_entry:
-        aim = [0.0, 0.0, 0.0]
-        cnt = 0
+    aim_pt = None
+    if who:
+        _a = [0.0, 0.0, 0.0]
+        _c = 0
         for fid in who:
             for f in (0, n // 2, n - 1):
                 k = keys[fid]
                 pt = core.at_frame(k, min(f, len(k) - 1), "at") if isinstance(k, list) else k["at"]
-                aim[0] += pt[0]; aim[1] += pt[1] + heights[fid] * 0.55; aim[2] += pt[2]
-                cnt += 1
-        if cnt:
-            aim = [v / cnt for v in aim]
-            for k in ck:
-                d = [l - p for l, p in zip(k["look"], k["pos"])]
-                dist = math.sqrt(sum(v * v for v in d)) or 1.0
-                u = [v / dist for v in d]
-                # keep the lens where it is and swing the look vector onto the subject, preserving
-                # camera->subject distance so the framing scale does not jump
-                newd = [aim[i] - k["pos"][i] for i in range(3)]
-                nd = math.sqrt(sum(v * v for v in newd)) or 1.0
-                k["look"] = [round(k["pos"][i] + newd[i] / nd * dist, 3) for i in range(3)]
-            notes.append("aim")
+                _a[0] += pt[0]; _a[1] += pt[1] + heights[fid] * 0.55; _a[2] += pt[2]
+                _c += 1
+        if _c:
+            aim_pt = [v / _c for v in _a]
+    if who and not framing_ok_at_entry and aim_pt:
+        for k in ck:
+            d = [l - p for l, p in zip(k["look"], k["pos"])]
+            dist = math.sqrt(sum(v * v for v in d)) or 1.0
+            newd = [aim_pt[i] - k["pos"][i] for i in range(3)]
+            nd = math.sqrt(sum(v * v for v in newd)) or 1.0
+            k["look"] = [round(k["pos"][i] + newd[i] / nd * max(dist, nd), 3) for i in range(3)]
+        notes.append("aim")
     # A dolly-back that leaves the set is a worse failure than a slightly loose frame: mcq reports
     # OUT_OF_SET ("camera outside the set bounds ... and no backdrop") and the shot renders against
     # void. The old guard was a hardcoded +-24 that is larger than most sets, so the fitter happily
@@ -696,11 +695,14 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             # every key must stay inside the set AND out of solid blocks, or this dolly step is
             # refused - a lens pushed into the void is not a fix for a cut head.
             if _in_set(p2) and not _near_solid(cells, p2):
-                # Carry the aim point with the lens. Moving only `pos` leaves `look` stranded at the
-                # old camera position: shot 02 ended up 31 m from its own look target, staring 41 m
-                # down at -18 deg with the figures 90 deg off-axis, which mcq reports as SEE 100 %
-                # (plus BLOCKED and WALL, because the new sightline runs through the town walls).
-                k["look"] = [round(k["look"][i] + (p2[i] - k["pos"][i]), 3) for i in range(3)]
+                if aim_pt:
+                    newd = [aim_pt[j] - p2[j] for j in range(3)]
+                    nd = math.sqrt(sum(v * v for v in newd)) or 1.0
+                    old_d = math.sqrt(sum((k["look"][j] - k["pos"][j]) ** 2 for j in range(3))) or 1.0
+                    span = max(old_d, nd)
+                    k["look"] = [round(p2[j] + newd[j] / nd * span, 3) for j in range(3)]
+                else:
+                    k["look"] = [round(k["look"][i] + (p2[i] - k["pos"][i]), 3) for i in range(3)]
                 k["pos"] = [round(v, 3) for v in p2]
                 moved = True
         if not moved:
@@ -718,6 +720,10 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
     # points below the horizon by more than ~18 deg means the camera is aiming under the cast, so
     # everyone is out of the top of frame (shot 54: -24.7 deg, both figures invisible 100% of the
     # shot). Clamp the aim back to a level-ish framing before the clearance pass.
+    min_subj_y = min(
+        (core.at_frame(keys[fid], min(f, len(keys[fid]) - 1), "at")[1] if isinstance(keys[fid], list) else keys[fid]["at"][1])
+        for fid in who for f in (0, n // 2, n - 1)
+    ) if who else 0.0
     for k in ck:
         d = [l - p for l, p in zip(k["look"], k["pos"])]
         horiz = math.hypot(d[0], d[2]) or 1e-9
@@ -728,6 +734,14 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             k["look"] = [round(k["pos"][i] + d[i], 3) for i in range(3)]
             if "level" not in notes:
                 notes.append("level")
+        if k["look"][1] < min_subj_y - 0.35 and (k["pos"][1] - (min_subj_y - 0.35)) / max(1.0, horiz) < 0.35:
+            # Never plunge camera look deep underground in front of flat ground subjects
+            if aim_pt:
+                newd = [aim_pt[j] - k["pos"][j] for j in range(3)]
+                nd = math.sqrt(sum(v * v for v in newd)) or 1.0
+                k["look"] = [round(k["pos"][j] + newd[j] / nd * max(horiz, nd), 3) for j in range(3)]
+            else:
+                k["look"] = [k["look"][0], round(max(k["look"][1], min_subj_y - 0.2), 3), k["look"][2]]
     # FINAL CLEARANCE: the lens must not sit in, or within a hair of, set geometry. cam_director
     # clears each key when it builds it, but every pass above moves the lens, and a camera inside a
     # wall is a black frame (mcq CAM_SOLID / WALL). Lift it out, keeping the aim.
