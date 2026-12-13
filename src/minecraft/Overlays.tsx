@@ -3,6 +3,7 @@
 // Everything is a pure function of the frame. Counters sit inside the Shorts safe zone (x 4-84 %, y 8-75 %).
 import React from "react";
 import { AbsoluteFill } from "remotion";
+import * as THREE from "three";
 import { useMcFrame } from "./mcTime";
 import { keysAt } from "./direction";
 
@@ -147,6 +148,72 @@ export const ChatHud: React.FC<{ spec: ChatHudSpec; f: number }> = ({ spec, f })
           </div>
         );
       })}
+    </div>
+  );
+};
+
+export type WorldMarkSpec = { at: [number, number, number]; text: string; color?: string; scale?: number; from?: number; to?: number; bob?: boolean };
+
+const _markTexCache = new Map<string, THREE.Texture>();
+function _worldMarkTexture(text: string, color: string): THREE.Texture {
+  const k = `${text}|${color}`;
+  const hit = _markTexCache.get(k);
+  if (hit) return hit;
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(256, text.length * 140);
+  cv.height = 192;
+  const ctx = cv.getContext("2d")!;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "900 128px 'Arial Black', 'Segoe UI', Arial, sans-serif";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 22;
+  ctx.strokeStyle = "#101218";
+  ctx.strokeText(text, cv.width / 2, cv.height / 2 + 4);
+  ctx.fillStyle = color;
+  ctx.fillText(text, cv.width / 2, cv.height / 2 + 4);
+  const t = new THREE.CanvasTexture(cv);
+  t.colorSpace = THREE.SRGBColorSpace;
+  _markTexCache.set(k, t);
+  return t;
+}
+
+export const WorldMarks: React.FC<{ specs: WorldMarkSpec[] }> = ({ specs }) => {
+  const frame = useMcFrame();
+  return (
+    <>
+      {specs.map((sp, i) => {
+        const a = sp.from ?? -1e9, b = sp.to ?? 1e9;
+        if (frame < a || frame > b + 5) return null;
+        const pin = sp.from !== undefined ? backOut((frame - a) / 6) : 1;
+        const pout = sp.to !== undefined && frame > b ? 1 - c01((frame - b) / 5) : 1;
+        const s = Math.max(0.001, pin * pout) * (sp.scale ?? 1);
+        const col = sp.color ?? (sp.text === "X" ? "#ff3b30" : sp.text === "?" ? "#ffd84d" : "#78ff68");
+        const tex = _worldMarkTexture(sp.text, col);
+        const dy = sp.bob !== false ? Math.sin(frame / 9 + i) * 0.08 : 0;
+        const aspect = Math.max(1.3, sp.text.length * 0.73);
+        return (
+          <sprite key={`wm${i}`} position={[sp.at[0], sp.at[1] + dy, sp.at[2]]} scale={[0.95 * s * aspect, 0.95 * s, 1]} renderOrder={1140}>
+            <spriteMaterial map={tex} transparent depthTest={true} depthFunc={THREE.LessEqualDepth} fog={false} toneMapped={false} />
+          </sprite>
+        );
+      })}
+    </>
+  );
+};
+
+export const EndToast: React.FC<{ spec: { f?: number; text?: string; to?: number }; f: number }> = ({ spec, f }) => {
+  const a = spec.f ?? 0, b = spec.to ?? 1e9;
+  if (f < a || f > b + 5) return null;
+  const s = Math.min(1, backOut((f - a) / 7));
+  return (
+    <div style={{
+      position: "absolute", left: "50%", top: "48%", transform: `translate(-50%, -50%) scale(${s})`,
+      background: "#ffffff", color: "#111111", borderRadius: 999, padding: "12px 26px",
+      fontFamily: "'Segoe UI', Arial, sans-serif", fontWeight: 800, fontSize: 30,
+      boxShadow: "0 8px 24px rgba(0,0,0,0.45)", display: "flex", alignItems: "center", gap: 10, pointerEvents: "none",
+    }}>
+      <span>✓</span><span>{spec.text ?? "Subscribed"}</span>
     </div>
   );
 };

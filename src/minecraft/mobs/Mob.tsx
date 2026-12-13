@@ -172,8 +172,8 @@ export type MobPose = { age: number; action: MobAction; /** the cat sits (the `s
   /** optional mud disguise 0..1 (rain wash-off reveal) */ mud?: number;
   /** baby mob scale awareness (accurate headAngles eye height) */ baby?: boolean;
   /** inverted water-reflection styling */ mirror?: { alpha?: number; tint?: string };
-  /** optional 3D head accessories for Explainer Felint (`glasses`) and ServerLore Owner (`crown`) */
-  glasses?: boolean; crown?: boolean };
+  /** hide default thunder sword/weapon when unarmed or holding an explicit item */
+  glasses?: boolean; crown?: boolean; unarmed?: boolean };
 
 const clamp = (v: number, a: number) => Math.max(-a, Math.min(a, v));
 const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultTexture.startsWith("entity/zombie");
@@ -776,6 +776,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   }, [built, held, model.rig, g]);
   // per frame: pop-in scale, and a hanging item kept upright in the world (tipped forward by `tip`)
   useLayoutEffect(() => {
+    if (built.thunder.sword) built.thunder.sword.visible = !pose.unarmed && !rs.hands.r;
     if (held) held.visible = !rs.hands.r;
     if (!held || model.rig !== "humanoid") return;
     held.scale.setScalar((held.userData.baseScale ?? 1) * (heldPop ?? 1));

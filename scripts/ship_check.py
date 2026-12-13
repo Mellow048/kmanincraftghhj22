@@ -77,7 +77,27 @@ def main() -> int:
     run(["npm", "run", "typecheck"], "npm run typecheck")
     run(["npm", "run", "check"], "npm run check")
 
-    # 4. Thumbnail check
+    # 4. Full-shot visual smoke audit check (mandatory for frameworkVersion >= 2)
+    audit_dir = ROOT / "out" / "smoke" / slug
+    sheet1 = audit_dir / "sheet.png"
+    manifest_p = audit_dir / "audit_manifest.json"
+    if ak_ver >= 2:
+        if not sheet1.is_file() or not manifest_p.is_file():
+            raise SystemExit(
+                f"MISSING VISUAL AUDIT: run 'npm run smoke -- {slug}' and inspect ALL out/smoke/{slug}/sheet*.png with Read before shipping!"
+            )
+        if sheet1.stat().st_mtime < st_dir.stat().st_mtime:
+            raise SystemExit(
+                f"STALE VISUAL AUDIT: direction.json is newer than {sheet1.relative_to(ROOT)}. Re-run 'npm run smoke -- {slug}' and visually inspect every sheet!"
+            )
+        am = json.loads(manifest_p.read_text(encoding="utf-8"))
+        if not am.get("fullCoverage"):
+            raise SystemExit(
+                f"INCOMPLETE VISUAL AUDIT ({am.get('coveredShots')}/{am.get('totalShots')} shots, missing {am.get('missingShots')}): run full 'npm run smoke -- {slug}' (no --quick)!"
+            )
+        print(f"OK visual audit: {am.get('coveredShots')}/{am.get('totalShots')} shots across {am.get('sheets')}")
+
+    # 5. Thumbnail check
     thumb_candidates = [
         ROOT / "thumbnails" / f"thumb_{slug.replace('-', '_')}.png",
         ROOT / "thumbnails" / f"thumb_{slug.replace('-', '_').replace('_when_you_enter_a_room', '')}.png",

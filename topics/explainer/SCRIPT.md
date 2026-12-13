@@ -1,46 +1,23 @@
-# Writing a Remastered Explainer Script (`SCRIPT.md`)
+# Writing an Explainer Script (`InflationScript.txt` 1:1 Cadence)
 
-> Benchmarked against **[`REFERENCE-STUDY.md`](REFERENCE-STUDY.md)** (full `InflationScript.txt` transcript, `~75s`, continuous visual metaphors, seamless loop).
-
-A great Minecraft Explainer uses a **parable inside a Minecraft server/town**, followed by the **real-world parallel**, stitched together by a **looping irony hook**.
+Every line uses crisp, plain everyday English (`Grade 4–5`, `6–14` words per cue) driving a continuous **2.2–3.8s** stream of concrete Minecraft visual metaphors (**zero talking-head filler, zero lecturing**).
 
 ---
 
-## Before a line is written
+## Core Story Structure (`~24–32` cues, `60–85s`)
 
-Fill these four specs at the top of `narration.md`:
-
-1. **The Opening Line (`1.hook`):** `"<Concept>, explained using Minecraft."` (5–8 words max over the climax shot!)
-2. **Character 1 (`Felint` — everyday worker):** What does the everyday guy want, and what mistake does he make? *(e.g. "Felint just wants affordable bread, so he votes for free money.")*
-3. **Character 2 (`EliteLead` — Sterling / authority / rich):** How does the rich/powerful one solve it cleanly on the surface while hoarding control? *(e.g. "President Sterling turns on the emerald printer.")*
-4. **The Loop Closer (`last`):** End mid-clause so the last syllable runs straight back into Line 1!  
-   Example:  
-   `[last] Felint wanted cheap bread, voted for easy money, and that's` -> *(loops to Line 1)* `Inflation, explained using Minecraft.`
+1. **Hook (`0–3s`, 1 cue over Frame-0 Climax/Price Shock):** Drop straight into the weird concrete mystery (`"Why did a loaf of bread jump from 10 emeralds to 20 overnight?"` or `"Why does a stack of diamonds buy less than one loaf?"`).
+2. **Everyday Guy + Setup (`3–12s`):** Meet the shopkeeper (`Paul`) working his stall (`FRI` sign -> `SUN` sign). Show the innocent surface change (`"?` overhead, happy players opening chests).
+3. **Command / Mechanism Twist (`12–28s`):** Reveal who pulled the invisible lever (`MOD`s at the Capitol typing `/give @mods emerald 1000`, chest overflowing with `+1000` emeralds, synchronized crew spending).
+4. **Myth-Busting Beat (`28–38s`):** Call out the fake excuse directly and cross it out visually (`"Maybe owners just got greedy?"` -> `GREEDY?` sign stamped with giant red `X`).
+5. **Visual Proof / Concrete Analogy (`38–58s`):** Put the concept on a physical Minecraft scale (`10 emeralds` for `3 pickaxes` -> double the emeralds, same `3 pickaxes` -> price doubles!). Show multiple fast `2.5s` illustrations across distinct stalls/buildings (**never camp 1 corner**).
+6. **Real-World Bridge + Seamless Loop (`58–76s`):** Show the Authority/Gov treasury printer cranking nonstop -> loop straight back to `Paul`'s shop at Frame 0 so the viewer rewatches without noticing the seam!
 
 ---
 
-## The 8-Beat Story Explainer Spine
+## Non-Negotiable Line Rules
 
-Target **180–420 words (`55–110s`)** across ~22–45 spoken cues (split long lines visually with `cut:` for `1.1–1.9s` median shots).
-
-| Beat | Seconds | Job | Visual Anchor |
-|---|---|---|---|
-| **1. Cold Climax Hook** | `0–2s` | Speak `"<Concept>, explained using Minecraft."` | Frame-0 peak climax image (`EliteLead` crowning himself / vault overflowing / chart bursting) — **must match final frame**. |
-| **2. Contradiction Setup** | `2–6s` | Reveal the central paradox right away (**visual proof, never talking heads**). | Hard cut or dynamic reveal to the problem + live `raw.hud` counter or `actionBar` alert. |
-| **3. Broken Status Quo** | `6–15s` | Show 3 visual receipts of chaos (NO abstract lecturing). | Messy shop stalls, empty chests, broken fence lines, `raw.signs` + `raw.tradeGui` / `raw.craftGrid` proof. |
-| **4. Meet the 2 Leads** | `15–23s` | Introduce `Felint` (`wide/felint`) & `Sterling` (`wide/sterling`). | Frame **both** when interacting (`two_shot` / `over_shoulder`), or keep `"look": "cam"` on tight solo focus (`it depends on the scene`). |
-| **5. The Clean Fix** | `23–34s` | Lead B engineers a fix that looks great at first. | Animated `waves`, full emerald chests, organized stalls, clean `raw.tradeGui` discount or `raw.craftGrid` craft. |
-| **6. Escalating Trap** | `34–47s` | The hidden catch happens while citizens cheer! | `raw.hud` price/supply surge or `raw.chickHud` (`hearts` / `timer`) climbing behind Character 1 (hold UI `1.2–2.0s` above `y: 0.59` captions!). |
-| **7. Climax & Real-World Bridge** | `47–76s` | Iconic turn + explicit real-world date/event (`raw.signs`). | Vault/gate `waves` + real-world parallel across an isolated new zone (NEVER camp 1 plaza corner!). |
-| **8. Full-Circle Irony Loop** | `76–81s` | Tie Character 1's mistake directly to the ending loop phrase. | Close reaction on `Felint` -> Frame-0 climax push ending mid-sentence `"and that's"` -> loops seamlessly! |
-
----
-
-## Rules of every line
-
-- **Show-first verbs:** Every sentence must name something visible (`chest`, `crown`, `bread`, `ballot`, `bar`, `rules`).
-- **6–15 words per cue** (over 16? Split the line into two cues or split visually with `cut:`).
-- **One idea per beat.** Contrast fast: `"Empty chests. Broken rules. Rival clans."` beats a 22-word compound paragraph.
-- **No throat-clearing:** Never say *"Hey guys"*, *"In this video"*, *"Before we start"*, or *"But wait, here's the crazy thing"*.
-- **Spell out awkward symbols** or align digits carefully (`99%` -> `"ninety-nine percent"` in spoken audio if TTS misreads, or verify alignment in `timing.json`).
-- **Loop cleanly:** Test reading the last cue aloud immediately followed by the first cue (`"...and that's" + "Napoleon, explained using Minecraft."`). If there is a bumpy pause, trim the last word.
+- **Show-first nouns on every beat:** Name the exact visible prop (`bread`, `10 emeralds`, `sign`, `command block`, `chest`, `pickaxe`, `red X`, `printer`). If a line has nothing visible happening on screen, rewrite it!
+- **One crisp idea per `[NN]` line (`6–14` words):** Keep every shot under `3.8s` (or add `sub_shots` when an analogy needs 2 camera angles).
+- **Zero fluff:** Ban *"Hey guys"*, *"In today's video"*, *"Before we explain"*, *"Have you ever wondered"*, and *"little did they know"*.
+- **Zero unshown "trust me bro" math:** Whenever you mention a number (`10 -> 20`, `1000`, `3`), display it physically via `raw.worldMarks`, `raw.signs`, `raw.texts`, or `raw.tradeGui`!

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """
-Copy-paste runnable template for an `explainer` short (Zack-D style visual proof with 3D camera variety).
+Copy-paste runnable template for an `explainer` short matching `InflationReference.mp4`:
+  - Bright daylight (`explainer-clean` shader), vibrant town market & Capitol treasury sets
+  - Floating player nametags (`tag`), bold `worldMarks` (?, X, 1000, $20), `FRI -> SUN` time signs
+  - Command-block wall `texts`, synchronized builder crew, rock-steady level camera (`roll=0`)
+  - Exact Frame-0 loop closer (shot 01 matches final beat for seamless replay)
 
 Usage:
   python3 templates/explainer_template.py <slug>
@@ -20,149 +24,159 @@ from safecraft import ShotBuilder, Stage
 def build_sets(proj_dir: Path) -> None:
     sets_dir = proj_dir / "sets"
 
-    # Scene A: Cottage Threshold (isolated) + wood beam wipe on right
-    st_a = Stage(sky="day", fog_near=28, fog_far=96)
-    st_a.set_ground(x0=-16, x1=16, z0=-10, z1=14, path_z=(1, 7), path_block="oak_planks")
-    st_a.add_trees([-10, 8], z=-8, h=5)
-    h1 = st_a.add_house(-3, z0=-4, w=6, d=5, wall="oak_planks", roof="spruce_planks", door="open")
-    st_a.add_lamp(-5, 2, lit=True, use_lamp=True)
-    st_a.add_wipe_pillar(5, 5, h=5, block="oak_log")
-    Stage.write_variant(sets_dir, "scene-a", st_a.build_voxel("scene-a"), backdrop_seed=24)
+    # Scene A: Bright Village Market Stall (isolated street for Paul's bread/emerald shop)
+    st_a = Stage(sky="day", fog_near=32, fog_far=110)
+    st_a.set_ground(x0=-18, x1=18, z0=-10, z1=14, path_z=(2, 7), path_block="dirt_path")
+    st_a.add_trees([-12, -8, 10], z=-8, h=5)
+    h1 = st_a.add_house(-4, z0=-4, w=7, d=5, wall="oak_planks", roof="spruce_planks", door="open")
+    # Emerald counter blocks
+    st_a.fill(-1, 0, 2, 1, 0, 2, "emerald_block")
+    st_a.set(0, 0, 1, "barrel")
+    Stage.write_variant(sets_dir, "market", st_a.build_voxel("market"), backdrop_seed=24)
 
-    # Scene B: Dual-Folder Lab (isolated)
-    st_b = Stage(sky="day", fog_near=28, fog_far=96)
-    st_b.set_ground(x0=8, x1=32, z0=-10, z1=14, path_z=(1, 7), path_block="oak_planks")
-    cls = st_b.add_classroom(14, z0=-1)
-    st_b.add_lamp(13, 2, lit=False, use_lamp=True)
-    st_b.add_lamp(20, 2, lit=True, use_lamp=True)
-    st_b.add_wipe_pillar(12, 5, h=5, block="oak_log")
-    Stage.write_variant(sets_dir, "scene-b", st_b.build_voxel("scene-b"), backdrop_seed=30)
+    # Scene B: Capitol Treasury & Command Wall (isolated grand hall for MOD emerald printing)
+    st_b = Stage(sky="day", fog_near=32, fog_far=110)
+    st_b.set_ground(x0=10, x1=38, z0=-10, z1=14, path_z=(2, 7), path_block="quartz_block")
+    st_b.fill(15, 0, -4, 29, 5, -3, "white_concrete")
+    st_b.fill(18, 0, 0, 26, 0, 1, "gold_block")
+    st_b.set(22, 1, 0, "emerald_block")
+    Stage.write_variant(sets_dir, "capitol", st_b.build_voxel("capitol"), backdrop_seed=30)
 
     spots = {
-        "h1_door": h1["door_at"],
-        "h1_front": h1["front"],
-        "h1_inside": h1["inside"],
-        "front_seat": cls["front_seat"],
+        "paul_shop": [0.0, 0.0, 4.4],
+        "shop_door": h1["door_at"],
+        "treasury": [22.0, 0.0, 4.4],
     }
     Stage.write_anchors(
         sets_dir,
-        "scene-a",
+        "market",
         ["01", "02", "03", "04", "05", "06"],
-        {"hero": spots["h1_front"], "colead": spots["front_seat"]},
-        shot_sets={"03": "scene-b", "04": "scene-b", "05": "scene-b"},
+        {"hero": spots["paul_shop"], "colead": spots["treasury"]},
+        shot_sets={"03": "capitol", "04": "capitol", "05": "capitol"},
     )
     (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
 
 
 def build_autokey(proj_dir: Path) -> None:
-    spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
     sb = ShotBuilder("explainer")
 
-    # 01 HOOK: Main idea first — 64 emeralds for 1 loaf of bread!
+    # 01 HOOK (matches final frame loop!): Paul at emerald shop with glowing price jump
     sb.add_shot(
         "01",
-        set_name="scene-a",
+        set_name="market",
         subject="hero",
         shot="three_quarter",
+        elevation=6,
         figs={
-            "hero": {"at": [-0.8, 0.0, 5.4], "facing": -18, "look": "cam"},
-            "colead": {"at": [1.1, 0.0, 4.8], "facing": 35, "look": "hero"},
+            "hero": {"at": [-0.8, 0.0, 4.5], "facing": -12, "tag": "Paul", "look": "cam"},
+            "sam": {"at": [1.5, 0.0, 4.6], "facing": 35, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "expr", "f": 4, "expr": "shock"}, {"kind": "badge", "f": 10, "len": 40, "badge": "!"}],
-            "colead": [{"kind": "point", "f": 16, "target": [-0.8, 1.2, 5.4], "len": 30}],
+            "hero": [{"kind": "talk", "f": 4, "len": 40}, {"kind": "expr", "f": 10, "expr": "shock"}],
+            "sam": [{"kind": "point", "f": 14, "target": [-0.8, 1.2, 4.5], "len": 28}],
         },
-        props=[{"id": "emerald", "item": "emerald", "heldBy": "hero"}],
+        props=[{"id": "gem", "item": "emerald", "heldBy": "hero"}],
         raw={
-            "signs": [{"at": [0.5, 0.0, 2.8], "facing": 0, "text": "1 BREAD =\n64 GEMS", "w": 2.0, "h": 0.9, "post": 2.4, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
+            "signs": [{"at": [0.4, 0.0, 2.2], "facing": 0, "text": "BREAD\n10 -> 20", "w": 2.2, "h": 0.95, "post": 2.3, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
+            "worldMarks": [{"at": [-0.8, 2.5, 4.5], "text": "$20", "color": "#4ade80", "scale": 1.15, "from": 10}],
         },
     )
 
-    # 02 THRESHOLD ACTION: Hero opens the cottage door and walks out holding one emerald
+    # 02 QUESTION / TIMELAPSE: Question mark overhead + Friday -> Sunday wall sign
     sb.add_shot(
         "02",
-        set_name="scene-a",
-        subject="hero",
-        shot="lead_front",
-        wipe_out=True,
+        set_name="market",
+        subject="two:hero,sam",
+        shot="wide",
+        elevation=8,
         figs={
-            "hero": {"walk": {"via": ["prev", [0.4, 0.0, 5.2]], "start": 0, "speed": 0.08}, "look": "cam"},
-            "colead": {"at": "prev", "facing": 25, "look": "hero"},
+            "hero": {"walk": {"via": ["prev", [0.6, 0.0, 4.8]], "start": 0, "speed": 0.07}, "facing": -25, "tag": "Paul"},
+            "sam": {"at": "prev", "facing": 35, "look": "hero"},
         },
-        acts={"hero": [{"kind": "doubleTake", "f": 28}, {"kind": "shrug", "f": 42, "len": 24}]},
-        props=[{"id": "emerald", "item": "emerald", "heldBy": "hero"}],
-        actions=[{"do": "open_door", "at": spots["h1_door"], "who": "hero", "f": 6}],
+        acts={"hero": [{"kind": "shrug", "f": 20, "len": 24}], "sam": [{"kind": "nod", "f": 18, "n": 2}]},
+        raw={
+            "worldMarks": [{"at": [0.2, 2.6, 4.6], "text": "?", "color": "#ffffff", "scale": 1.35, "from": 4}],
+            "signs": [{"at": [0.4, 0.0, 1.8], "facing": 0, "text": "FRI -> SUN\nPRICES x2", "w": 2.1, "h": 0.9, "post": 2.2, "planks": "block/spruce_planks", "lit": [[0, 0.95]]}],
+        },
     )
 
-    # 03 MARKET LAB (Scene B via wood-pillar wipe cut): Dumping 50 extra gems pushes COST up
-    bfx, oln = ShotBuilder.floor_crack(17, 1, 18, 5, f=14, color="#ffd84d")
+    # 03 COMMAND WALL PROOF (Scene B Capitol): Mods spawn 1000 emeralds — chest burst + command text!
     sb.add_shot(
         "03",
-        set_name="scene-b",
+        set_name="capitol",
         cut=True,
-        wipe_in=True,
-        subject="two:colead,hero",
-        shot="high_angle",
+        subject="colead",
+        shot="three_quarter",
+        elevation=7,
         figs={
-            "colead": {"at": [16.5, 0.0, 4.8], "facing": -35, "look": "cam"},
-            "hero": {"at": [18.5, 0.0, 5.2], "facing": 25, "look": "colead"},
+            "colead": {"at": [21.0, 0.0, 4.5], "facing": 15, "tag": "MOD"},
+            "builder": {"at": [23.6, 0.0, 4.6], "facing": 30, "look": "colead"},
         },
-        acts={"colead": [{"kind": "talk", "f": 4, "len": 44}, {"kind": "point", "f": 24, "target": [18.5, 1.2, 5.2], "len": 28}]},
+        acts={
+            "colead": [{"kind": "point", "f": 10, "target": [22.0, 1.6, -2.5], "len": 32}],
+            "builder": [{"kind": "nod", "f": 16, "n": 2}],
+        },
         raw={
-            "blockfx": bfx,
-            "outlines": oln,
-            "hud": [{"label": "COST", "keys": [[0, 1], [40, 50]], "unit": " EM", "x": 8, "y": 14}],
-            "signs": [
-                {"at": [15.5, 0.0, 1.5], "facing": 0, "text": "MORE\nGEMS", "w": 1.8, "h": 0.85, "post": 2.1, "planks": "block/oak_planks", "lit": [[0, 0.95]]},
-                {"at": [20.5, 0.0, 1.5], "facing": 0, "text": "SAME\nWHEAT", "w": 1.8, "h": 0.85, "post": 2.1, "planks": "block/quartz_block", "lit": [[0, 0.95]]},
-            ],
+            "texts": [{"at": [22.0, 2.6, -2.8], "face": "+z", "text": "/give @mods emerald 1000", "color": "#4ade80"}],
+            "items": [{"item": "emerald", "from": [22.0, 1.2, 0.0], "land": [22.0, 0.3, 2.2], "f": 14, "toss": 12}],
+            "worldMarks": [{"at": [22.0, 2.4, 0.4], "text": "+1000", "color": "#22c55e", "scale": 1.3, "from": 16}],
         },
     )
 
-    # 04 MINECRAFT UI PROOF + REACTION: Trade GUI shows emerald price jumping 38 -> 64 for bread
+    # 04 GREEDY MYTH BUSTED: Big red "X" stamped across "GREEDY?" + scale sign!
     sb.add_shot(
         "04",
-        set_name="scene-b",
-        subject="hero",
-        shot="face_closeup",
+        set_name="capitol",
+        subject="two:colead,builder",
+        shot="high_angle",
+        elevation=18,
         figs={
-            "hero": {"at": "prev", "facing": -10, "look": "cam"},
-            "colead": {"at": "prev", "facing": 35, "look": "hero"},
+            "colead": {"at": "prev", "facing": -20, "tag": "MOD", "look": "builder"},
+            "builder": {"at": "prev", "facing": 40, "look": "colead"},
         },
-        acts={"hero": [{"kind": "place", "f": 16, "target": [17.5, 0.4, 5.4]}, {"kind": "expr", "f": 20, "expr": "worried"}]},
+        acts={"colead": [{"kind": "headShake", "f": 10}], "builder": [{"kind": "talk", "f": 6, "len": 40}]},
         raw={
-            "items": [{"item": "emerald", "from": [17.5, 1.8, 5.4], "land": [17.5, 0.25, 5.4], "f": 18, "toss": 10}],
-            "tradeGui": {"f0": 4, "f1": 64, "portrait": {"face": "villager"}, "rows": [{"give": [{"item": "item/emerald", "n": 38}], "get": {"item": "item/bread"}, "price": {"n": 1, "strike": 38, "to": 64}}]},
+            "signs": [{"at": [22.3, 0.0, 1.4], "facing": 0, "text": "GREEDY?", "w": 2.3, "h": 0.9, "post": 2.4, "planks": "block/white_concrete", "lit": [[0, 0.95]]}],
+            "worldMarks": [{"at": [22.3, 2.55, 1.6], "text": "X", "color": "#ef4444", "scale": 1.9, "from": 14}],
         },
     )
 
-    # 05 CONTRASTING PAYOFF: OTS over Colead onto Hero walking away from the counter
+    # 05 REAL-WORLD BRIDGE: Same money chasing the same 3 pickaxes -> price doubles
     sb.add_shot(
         "05",
-        set_name="scene-b",
-        subject="colead",
-        shot="over_shoulder",
+        set_name="capitol",
+        subject="builder",
+        shot="hero",
+        elevation=5,
         figs={
-            "colead": {"at": "prev", "facing": -85, "look": "hero"},
-            "hero": {"walk": {"via": ["prev", [20.4, 0.0, 4.8]], "start": 0, "speed": 0.09}, "facing": -60, "look": "cam"},
+            "builder": {"walk": {"via": ["prev", [21.8, 0.0, 4.2]], "start": 0, "speed": 0.07}, "facing": 0},
+            "colead": {"at": "prev", "facing": 20, "tag": "MOD", "look": "builder"},
         },
-        acts={"hero": [{"kind": "nod", "f": 38, "n": 2}], "colead": [{"kind": "talk", "f": 6, "len": 40}]},
+        acts={"builder": [{"kind": "lift", "f": 16, "len": 30}, {"kind": "expr", "f": 12, "expr": "worried"}]},
+        props=[{"id": "pick", "item": "diamond_pickaxe", "heldBy": "builder"}],
+        raw={
+            "worldMarks": [{"at": [21.8, 2.6, 4.2], "text": "x2 PRICE", "color": "#facc15", "scale": 1.15, "from": 18}],
+        },
     )
 
-    # 06 LOOP PUNCHLINE: Cut back to Scene A holding real bread
+    # 06 LOOP CLOSER (exact visual match back to Shot 01 Frame 0!)
     sb.add_shot(
         "06",
-        set_name="scene-a",
+        set_name="market",
         cut=True,
         subject="hero",
         shot="three_quarter",
+        elevation=6,
         figs={
-            "hero": {"at": [-0.8, 0.0, 5.4], "facing": -18, "look": "cam"},
-            "colead": {"at": [1.1, 0.0, 4.8], "facing": 35, "look": "hero"},
+            "hero": {"at": [-0.8, 0.0, 4.5], "facing": -12, "tag": "Paul", "look": "cam"},
+            "sam": {"at": [1.5, 0.0, 4.6], "facing": 35, "look": "hero"},
         },
-        acts={"hero": [{"kind": "expr", "f": 8, "expr": "happy"}, {"kind": "wave", "f": 18, "len": 30}]},
-        props=[{"id": "bread", "item": "bread", "heldBy": "hero"}],
-        raw={"doors": [{"at": spots["h1_door"], "hinge": "-x", "opens": "+z", "open": [[0, 1], [48, 0]]}]},
+        acts={"hero": [{"kind": "shrug", "f": 8, "len": 28}, {"kind": "expr", "f": 12, "expr": "worried"}]},
+        props=[{"id": "gem", "item": "emerald", "heldBy": "hero"}],
+        raw={
+            "signs": [{"at": [0.4, 0.0, 2.2], "facing": 0, "text": "BREAD\n10 -> 20", "w": 2.2, "h": 0.95, "post": 2.3, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
+            "worldMarks": [{"at": [-0.8, 2.5, 4.5], "text": "?", "color": "#ffffff", "scale": 1.25, "from": 10}],
+        },
     )
 
     sb.write(proj_dir)

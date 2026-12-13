@@ -171,6 +171,10 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   whip?: import("./TapperFx").WhipSpec[];
   /** a soft double-exposed sign over a close-up (a memory) */
   memories?: import("./TapperFx").MemorySpec[];
+  /** floating 3D world marks ("?", "!", "X", "1000", "3", "$20") matching Inflation/ServerLore visuals */
+  worldMarks?: { at: V3; text: string; color?: string; scale?: number; from?: number; to?: number; bob?: boolean }[];
+  /** ServerLore-style ending Subscribed toast badge */
+  endToast?: { f?: number; text?: string; to?: number };
 };
 /** `atmo` at the top = the default fog for every shot (a shot's own `atmo` wins) */
 export type Direction = import("./types").ChickFxTop & {

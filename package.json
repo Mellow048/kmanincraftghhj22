@@ -21,6 +21,7 @@
     "preflight": "python3 scripts/preflight.py",
     "test:direction": "python3 scripts/test_direction.py",
     "smoke": "node scripts/smoke_render.mjs",
+    "audit": "node scripts/smoke_render.mjs",
     "ship": "python3 scripts/ship_check.py",
     "check": "node scripts/check-project.mjs",
     "thumb": "python3 scripts/thumbnail.py",

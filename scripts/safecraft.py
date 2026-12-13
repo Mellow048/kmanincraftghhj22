@@ -735,8 +735,17 @@ class ShotBuilder:
                 clean_props.append(pd)
         props = clean_props
 
-        # Auto-resolve "prev" coordinates/facing, walk["frames"] = [f0, f1], and "keys" start pos
+        # Auto-resolve "prev" coordinates/facing, tag/unarmed shorthands, walk["frames"] = [f0, f1], and "keys" start pos
         for fid, fspec in figs.items():
+            _tag_val = fspec.pop("tag", None)
+            if _tag_val:
+                acts.setdefault(fid, [])
+                if not any(a.get("kind") == "tag" for a in acts[fid]):
+                    acts[fid].insert(0, {"kind": "tag", "f": 0, "text": str(_tag_val), "len": 999})
+            if fspec.pop("unarmed", False):
+                _held_map = {k: list(v) for k, v in (raw.get("held") or {}).items()}
+                _held_map.setdefault(fid, [{"f": 0, "item": None}])
+                raw["held"] = _held_map
             if fspec.get("at") == "prev":
                 if fid not in self._prev_end_pos:
                     raise ValueError(f"Shot {sid}: '{fid}' used at='prev' but did not exist in the previous shot!")
@@ -844,30 +853,27 @@ class ShotBuilder:
             if any(isinstance(figs.get(fid, {}).get("facing"), (int, float)) and abs(float(figs[fid]["facing"])) > 82 for fid in check_ids):
                 subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": max(min_d, 4.2)}
 
-        # Guard 2b: prevent side-look spam on tight 9:16 solo shots (default omitted look -> "cam", reject off-screen partner looks)
-        _tight_solo_presets = {
-            "face_closeup", "reaction_closeup", "ecu_eye", "closeup", "dutch",
-            "dolly_zoom", "lead_front", "three_quarter", "low_angle", "hero", "high_angle",
-        }
+        # Guard 2b: prevent side-look on tight face reaction closeups without locking normal 3/4, hero, or action shots to "look: cam"
+        _cam_closeups = {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}
         _raw_tags = list(raw.get("tags") or [])
         _allow_sidelook = any(isinstance(t, str) and t == "allow_sidelook" for t in _raw_tags)
-        if not _allow_sidelook and isinstance(orig_subject, str) and not orig_subject.startswith("two:") and shot in _tight_solo_presets:
+        if not _allow_sidelook and isinstance(orig_subject, str) and not orig_subject.startswith(("two:", "group:")) and shot in _cam_closeups:
             _sfid = orig_subject.replace("face:", "").strip()
-            if _sfid in figs and not figs[_sfid].get("keys"):
+            if _sfid in figs and not figs[_sfid].get("keys") and not figs[_sfid].get("walk"):
                 _lk = figs[_sfid].get("look")
-                if _lk is None and shot != "follow_rear":
+                if _lk is None and orig_subject.startswith("face:"):
                     figs[_sfid]["look"] = "cam"
                 elif isinstance(_lk, str) and _lk != "cam" and _lk in figs:
-                    _p_self = figs[_sfid].get("at") or (figs[_sfid].get("walk", {}).get("via") or [None])[0]
+                    _p_self = figs[_sfid].get("at") or [0.0, 0.0, 0.0]
                     _p_other = figs[_lk].get("at") or (figs[_lk].get("walk", {}).get("via") or [None])[0]
                     if isinstance(_p_self, list) and isinstance(_p_other, list) and len(_p_self) >= 3 and len(_p_other) >= 3:
                         _dx, _dz = float(_p_other[0]) - float(_p_self[0]), float(_p_other[2]) - float(_p_self[2])
                         _dist = math.hypot(_dx, _dz)
-                        if _dist > 1.35 and abs(math.degrees(math.atan2(_dx, _dz))) > 32.0:
+                        if _dist > 2.4 and abs(math.degrees(math.atan2(_dx, _dz))) > 55.0:
                             raise ValueError(
-                                f"Shot {sid}: tight solo preset '{shot}' has '{_sfid}' looking sideways at '{_lk}' "
-                                f"({_dist:.1f}m away -> side-look spam in 9:16!). Set 'look': 'cam' so the viewer sees their eyes, "
-                                f"OR switch to 'two_shot'/'over_shoulder' to frame both '{_sfid}' and '{_lk}' inside frame!"
+                                f"Shot {sid}: tight face closeup '{shot}' has '{_sfid}' looking away at off-screen '{_lk}' "
+                                f"({_dist:.1f}m away). Switch to 'two_shot'/'over_shoulder' to show both, "
+                                "or bring them closer / use a natural forward/cam look."
                             )
 
         # Guard 2c: prevent frozen mannequin shots (STIFF_SHOT)
@@ -892,7 +898,7 @@ class ShotBuilder:
             "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
             "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
             "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
-            "chickHud", "signs", "texts", "eyes", "glints", "acts",
+            "chickHud", "signs", "texts", "eyes", "glints", "acts", "worldMarks", "endToast", "sunDisc",
         }
         _has_fx = bool(actions) or any(bool(raw.get(k)) for k in _interactive_fx_keys)
         # A held breath is a real directing choice ("Then—"), so it can be asked for explicitly:

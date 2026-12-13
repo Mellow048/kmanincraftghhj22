@@ -523,9 +523,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     for _pt, _where in _samples:
                         _hit = _body_hits(_g, _pt, _hh)
                         if _hit:
-                            fail(f"autokey shot {sid}: '{_fid}' stands inside set block at {list(_hit)} "
-                                 f"({_where} {list(_pt)}) — mc-stage will refuse this cast copy (INSIDE_BLOCK). "
-                                 f"Move the figure out of the wall (the set's walkable lane is open ground).")
+                            enforce(f"autokey shot {sid}: '{_fid}' stands inside set block at {list(_hit)} "
+                                    f"({_where} {list(_pt)}) — mc-stage will refuse this cast copy (INSIDE_BLOCK). "
+                                    f"Move the figure out of the wall (the set's walkable lane is open ground).")
                             break
             pts = []
             # props: a prop placed inside set geometry is also rejected by mc-stage
@@ -543,8 +543,8 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     _ph = (_m2.floor(_pa[0]), _m2.floor(_pa[1] + 0.01), _m2.floor(_pa[2]))
                     _ph = _ph if _ph in _g else None
                     if _ph:
-                        fail(f"autokey shot {sid}: prop '{_pp.get('id')}' sits inside set block at {list(_ph)} "
-                             f"(at {_pa}) — mc-stage refuses this cast copy (INSIDE_BLOCK). Move it into open space.")
+                        enforce(f"autokey shot {sid}: prop '{_pp.get('id')}' sits inside set block at {list(_ph)} "
+                                f"(at {_pa}) — mc-stage refuses this cast copy (INSIDE_BLOCK). Move it into open space.")
 
             for fv in figs.values():
                 p = fv.get("at") or ((fv.get("walk") or {}).get("via") or [None])[0]
@@ -567,27 +567,18 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             subj = cam_spec.get("subject")
             raw_tags = (sspec.get("raw") or {}).get("tags") or []
             allow_sidelook = any(isinstance(t, str) and t == "allow_sidelook" for t in raw_tags)
-            tight_solo = {
-                "face_closeup", "reaction_closeup", "ecu_eye", "closeup", "dutch",
-                "dolly_zoom", "lead_front", "three_quarter", "low_angle", "hero", "high_angle",
-            }
-            if not allow_sidelook and shot_preset in tight_solo and isinstance(subj, str) and not subj.startswith("two:"):
+            cam_closeups = {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}
+            if not allow_sidelook and shot_preset in cam_closeups and isinstance(subj, str) and not subj.startswith(("two:", "group:")):
                 sfid = subj[5:] if subj.startswith("face:") else subj
                 sf = figs.get(sfid) or {}
                 slook = sf.get("look")
-                if slook and slook != "cam":
+                if isinstance(slook, str) and slook != "cam" and slook in figs and not sf.get("walk") and not sf.get("keys"):
                     sat = sf.get("at") or ((sf.get("walk") or {}).get("via") or [None])[0]
-                    has_close_partner = False
-                    if _is_v3(sat):
-                        for oid, of in figs.items():
-                            if oid == sfid:
-                                continue
-                            oat = of.get("at") or ((of.get("walk") or {}).get("via") or [None])[0]
-                            if _is_v3(oat) and ((oat[0] - sat[0]) ** 2 + (oat[2] - sat[2]) ** 2) ** 0.5 <= 1.6:
-                                has_close_partner = True
-                                break
-                    if not has_close_partner:
-                        enforce(f"autokey shot {sid}: tight solo preset '{shot_preset}' has '{sfid}' looking away ({slook}) — keep 'look': 'cam' on tight 9:16 solo shots or frame both together")
+                    oat = (figs.get(slook) or {}).get("at") or (((figs.get(slook) or {}).get("walk") or {}).get("via") or [None])[0]
+                    if _is_v3(sat) and _is_v3(oat):
+                        dist_lk = ((oat[0] - sat[0]) ** 2 + (oat[2] - sat[2]) ** 2) ** 0.5
+                        if dist_lk > 2.4:
+                            enforce(f"autokey shot {sid}: tight closeup '{shot_preset}' has '{sfid}' looking away at faraway '{slook}' ({dist_lk:.1f}m) — frame both with two_shot/over_shoulder or bring them closer")
 
             # Check 4.0s visual hold retention ceiling (law 4). ≥ 2x the ceiling is an automatic FAIL:
             # no amount of camera nudging saves a 6-9 s single setup on a Shorts feed.
@@ -625,7 +616,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         sitting_actors.add(afid)
 
             raw = sspec.get("raw") or {}
-            if any(k in raw for k in ("hud", "tradeGui", "craftGrid", "actionBar", "chickHud", "signs", "waves", "blockfx", "brains", "muscleGates", "pouches")):
+            if any(k in raw for k in ("hud", "tradeGui", "craftGrid", "actionBar", "chickHud", "signs", "waves", "blockfx", "brains", "muscleGates", "pouches", "worldMarks", "endToast")):
                 has_explainer_ui = True
             if "speedlines" in sspec and "speedlines" not in raw:
                 raw = {**raw, "speedlines": sspec["speedlines"]}
@@ -645,7 +636,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
                 "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
                 "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
-                "chickHud", "signs", "texts", "eyes", "glints",
+                "chickHud", "signs", "texts", "eyes", "glints", "worldMarks", "endToast", "sunDisc",
             }
             _held_beat = "held_beat" in (raw.get("tags") or [])
             if figs and not _held_beat and not (has_motion or has_acts or any(bool(raw.get(k)) for k in interactive_fx)):
@@ -789,10 +780,25 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         if len(shots) >= 12 and len(seen_zones) <= 2:
             warn(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
         if str(proj_cfg.get("topic") or "") == "explainer" and shots and not has_explainer_ui:
-            warn("explainer has zero Minecraft UI (hud/tradeGui/craftGrid/actionBar/chickHud) or visual diagram props — expand visuals selectively beyond talking heads (depending on the scene)")
+            warn("explainer has zero Minecraft UI (hud/tradeGui/craftGrid/actionBar/chickHud/worldMarks) or visual diagram props — expand visuals selectively beyond talking heads (depending on the scene)")
+        if len(shots) >= 10:
+            cam_lock_cnt = sum(
+                1 for sspec in shots.values()
+                if any((fv or {}).get("look") == "cam" for fv in (sspec.get("figs") or {}).values())
+                and str((sspec.get("cam") or {}).get("shot") or "") not in {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}
+            )
+            if cam_lock_cnt > max(4, int(len(shots) * 0.5)):
+                enforce(f"look='cam' stalker spam ({cam_lock_cnt}/{len(shots)} non-closeup shots force look='cam') — let characters look naturally at props, destinations, or partners!")
+            sun_cues = sum(1 for txt in cues.values() if re.search(r"\b(sun|sunlight|sunbeams)\b", txt.lower()))
+            if sun_cues >= 3:
+                sun_disc_cnt = sum(1 for sspec in shots.values() if (sspec.get("raw") or {}).get("sunDisc"))
+                if sun_disc_cnt < 2:
+                    enforce(f"narration mentions sunlight/sun {sun_cues} times, but only {sun_disc_cnt} shot(s) include raw.sunDisc — add a visible glaring sunDisc in outdoor sun shots!")
 
     if staged_dir_p.is_file():
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
+        ak_p = proj / "anim" / "autokey.json"
+        ak_shots = (json.loads(ak_p.read_text(encoding="utf-8")).get("shots") or {}) if ak_p.is_file() else {}
         for sid, dspec in sorted((dd.get("shots") or {}).items()):
             _validate_fx_dict(f"staged/{sid}", dspec, None, set_ids, set(), cues.get(sid, ""), fail, warn)
             # Ensure timed FX pairs resolved cleanly to numeric frames (no leftover '@word' strings)
@@ -804,7 +810,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 for pair in pairs or []:
                     if isinstance(pair, list) and pair and isinstance(pair[0], str) and pair[0].startswith("@"):
                         fail(f"staged/{sid}: unresolved keyframe '{pair[0]}' in mudTints['{actor_id}']")
-            # Catch camera-inside-actor collisions across every cam keyframe
+            # Catch camera-inside-actor collisions & back-to-camera facing errors across every cam keyframe
             cam_keys = dspec.get("cam") or []
             cast_p = proj / "anim" / "cast" / f"a{sid}.voxel.json"
             if cam_keys and cast_p.is_file():
@@ -812,7 +818,13 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 ents = [e for k in ("mobs", "characters") for e in (cdata.get(k) or []) if isinstance(e, dict)]
                 d_actors = dspec.get("actors") or {}
                 d_tags = [str(t) for t in (dspec.get("tags") or [])]
+                ak_spec = ak_shots.get(sid) or {}
+                ak_cam = ak_spec.get("cam") or {}
+                ak_shot = str(ak_cam.get("shot") or "")
+                ak_subj = ak_cam.get("subject")
+                subj_fid = ak_subj[5:] if isinstance(ak_subj, str) and ak_subj.startswith("face:") else (ak_subj if isinstance(ak_subj, str) and not ak_subj.startswith(("two:", "group:")) else None)
                 hit_by_actor: dict[str, list[tuple[int, float]]] = {}
+                back_by_actor: dict[str, list[int]] = {}
                 for ck in cam_keys:
                     cpos, cf = ck.get("pos"), int(ck.get("f", 0))
                     if not _is_v3(cpos):
@@ -827,6 +839,23 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         if any(t.startswith(f"exit:{aid}@") for t in d_tags):
                             continue
                         apos = ent.get("at") or ent.get("pos")
+                        afacing = ent.get("facing", 0.0)
+                        alook = (d_actors.get(aid) or {}).get("look")
+                        if dkeys:
+                            kprev, knext = dkeys[0], dkeys[-1]
+                            for kp in dkeys:
+                                if int(kp.get("f", 0)) <= cf:
+                                    kprev = kp
+                                if int(kp.get("f", 0)) >= cf:
+                                    knext = kp
+                                    break
+                            p0 = kprev.get("at") or apos
+                            p1 = knext.get("at") or p0
+                            f0_k, f1_k = int(kprev.get("f", 0)), int(knext.get("f", 0))
+                            if _is_v3(p0) and _is_v3(p1):
+                                frac = (cf - f0_k) / max(1, f1_k - f0_k) if f1_k > f0_k else 0.0
+                                apos = [p0[j] + (p1[j] - p0[j]) * max(0.0, min(1.0, frac)) for j in range(3)]
+                            afacing = kprev.get("facing", afacing)
                         if not _is_v3(apos):
                             continue
                         dist_xz = ((cpos[0] - apos[0]) ** 2 + (cpos[2] - apos[2]) ** 2) ** 0.5
@@ -834,10 +863,25 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         ht = 2.6 if "golem" in aid else (0.95 if ent.get("baby") else 1.75)
                         if dist_xz < rad and 0.0 <= (cpos[1] - apos[1]) <= ht:
                             hit_by_actor.setdefault(aid, []).append((cf, dist_xz))
+                        if (aid == subj_fid and dist_xz > 0.75 and ak_shot not in {"follow_rear", "over_shoulder", "ots_left", "ots_right", "ots_dialogue", "pov"}
+                                and not dspec.get("reveal") and alook != "cam" and not _is_v3(alook)):
+                            try:
+                                import math as _m
+                                fwd_x = -_m.sin(_m.radians(float(afacing)))
+                                fwd_z = _m.cos(_m.radians(float(afacing)))
+                                vx, vz = (cpos[0] - apos[0]) / dist_xz, (cpos[2] - apos[2]) / dist_xz
+                                if (fwd_x * vx + fwd_z * vz) < -0.45:
+                                    back_by_actor.setdefault(aid, []).append(cf)
+                            except Exception:
+                                pass
                 for aid, hits in hit_by_actor.items():
                     f0, d0 = min(hits, key=lambda x: x[1])
                     msg = f"staged/{sid} f={f0}: camera inside '{aid}' ({len(hits)} keyframes, min dist={d0:.2f}m) — adjust azimuth/cam so lens stays clear!"
                     (fail if len(hits) >= 5 else warn)(msg)
+                for aid, bfs in back_by_actor.items():
+                    if len(bfs) >= max(3, int(len(cam_keys) * 0.6)):
+                        msg = f"staged/{sid}: '{aid}' faces away from camera across {len(bfs)}/{len(cam_keys)} frames (BACK_TO_CAMERA) — rotate facing/azimuth or use over_shoulder/follow_rear!"
+                        (enforce if not any(w in cues.get(sid, "").lower() for w in ("back", "away", "walked off", "left", "behind")) else warn)(msg)
 
     return fails, warns
 
