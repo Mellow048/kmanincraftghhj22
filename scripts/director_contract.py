@@ -218,13 +218,16 @@ SHOWN_BY_FIELDS = (
 
 
 def named_things(cue: str) -> set[str]:
-    """The literal named things in a cue, minus negated ones ('there was no lantern')."""
+    """The literal named things in a cue, minus negated ones and possessive pronouns ('family is mine')."""
     low = cue.lower()
     out: set[str] = set()
-    for word in re.findall(r"\b[a-z]+\b", low):
+    for m in re.finditer(r"\b[a-z]+\b", low):
+        word = m.group(0)
         if word not in NAMED_THINGS:
             continue
-        head = low[: low.find(word)]
+        head = low[: m.start()]
+        if word == "mine" and re.search(r"\b(?:is|are|was|were|be|been|of|becomes?|became)\s+$", head):
+            continue
         if re.search(r"\b(?:no|without|never|not|isn't|wasn't|didn't|don't)\s+(?:a\s+|the\s+|any\s+)?$", head):
             continue
         out.add(word)

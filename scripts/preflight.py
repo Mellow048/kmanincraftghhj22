@@ -79,10 +79,10 @@ ACTION_CHEST_VERBS_RE = re.compile(
 # was put somewhere must be animated — not asserted. These extend the older pickup/grab list.
 # A "step" is a measuring beat, not a theft: "I took one step into the sun" is locomotion, and the
 # locomotion guards (walk/keys) already prove it. See STEP_PHRASE_RE below.
-STEP_PHRASE_RE = re.compile(r"\b(?:one|a|two|three|another|first|last|small|single|half)\s+steps?\b")
+STEP_PHRASE_RE = re.compile(r"\b(?:one|a|two|three|another|first|last|small|single|half)\s+(?:\w+\s+)?steps?\b")
 ACTION_TAKE_VERBS_RE = re.compile(
     r"\b(?:stole|steals|stealing|took|takes|taking|swiped|snatched|nabbed|pinched|borrowed|"
-    r"stashed|hid|hides|hiding|wrapped|tied|carried|fetched|collected|counted|filled|poured|"
+    r"stashed|hid|hides|hiding|vanished|disappeared|wrapped|tied|carried|fetched|collected|counted|filled|poured|"
     r"set|placed|propped|leaned|hammered|nailed|dug|planted|sowed|built|repaired|fixed|"
     r"unlocked|locked|pushed|pulled|kicked|nudged|tossed|passed|handed)\b"
 )
@@ -188,12 +188,15 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             warn(f"narration [{cid}]: hyphenated '{hw}' may fail PocketSphinx --require-alignment (write as separate words)")
     if wait_opener_cues:
         warn(f"narration {', '.join(wait_opener_cues)} starts with abrupt 'Wait.' — Edge-TTS spikes loudness & shifts tone; bridge sentences naturally instead")
-    if ai_tell_hits:
+    slop_phrase_hits = [f"[{cid}] '{m_slop.group(0)}'" for cid, txt in cues.items() for m_slop in AI_SLOP_PHRASES_RE.finditer(txt.lower())]
+    if slop_phrase_hits or len(ai_tell_hits) >= 2:
+        enforce(f"narration.md has AI/'wise-old-man' cliché phrasing ({', '.join((slop_phrase_hits or ai_tell_hits)[:4])}) — rewrite naturally per human-writing / ai-tells.md")
+    elif ai_tell_hits:
         warn(f"narration.md has AI/'wise-old-man' cliché phrasing ({', '.join(ai_tell_hits[:4])}) — rewrite naturally per human-writing / ai-tells.md")
     if doc_hits:
         enforce(f"narration.md reads like a documentary/essay ({', '.join(doc_hits[:3])}) — tell an active story instead of lecturing!")
     if hook_fillers >= 2 or total_fillers >= 3:
-        warn("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
+        enforce("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
 
     # Vanilla Minecraft Lore Guard (Sub-30 Model Anti-Hallucination Gate):
     full_nar_low = " ".join(cues.values()).lower()
@@ -425,7 +428,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     if any(w in t.lower() for w in ("cry", "tears", "hated", "alone", "injured", "cracked", "forgive", "sorry", "rejected", "limbo"))
                 )
                 if sad_words >= 2 and not has_sad_track:
-                    warn("sound.json: sad/deepening beats detected in narration.md without 'assets/music/in_this_town_sad.m4a' ('loop': false)")
+                    enforce("sound.json: sad/deepening beats detected in narration.md without 'assets/music/in_this_town_sad.m4a' ('loop': false)")
         except Exception as e:
             fail(f"sound.json invalid: {e}")
 
@@ -596,7 +599,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 if cur_zone == prev_zone:
                     zone_streak += 1
                     if zone_streak == 7:
-                        warn(f"shots {streak_start}..{sid}: 7+ consecutive shots camped in one 10m spot {cur_zone} — move through distinct areas (2-3 max per spot depending on the scene)")
+                        enforce(f"shots {streak_start}..{sid}: 7+ consecutive shots camped in one 10m spot {cur_zone} — move through distinct areas (2-3 max per spot depending on the scene)")
                 else:
                     prev_zone = cur_zone
                     zone_streak = 1
@@ -771,7 +774,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 subj_str = str(cam_spec.get("subject") or (sspec.get("cam") or {}).get("subject") or "")
                 is_person_subject = bool(subj_str) and (subj_str in cast or subj_str in figs) and not subj_str.startswith(("two:", "group:"))
                 if things and is_person_subject and not dc.shot_shows_any(sspec) and not PLACE_FOCUS_HINT_RE.search(subj_str):
-                    warn(f"autokey shot {sid}: narration names {sorted(things)} while the camera target is the person '{subj_str}' — frame the named thing (subject={{'at': ...}} / targets) or put it on screen")
+                    enforce(f"autokey shot {sid}: narration names {sorted(things)} while the camera target is the person '{subj_str}' — frame the named thing (subject={{'at': ...}} / targets) or put it on screen")
 
                 # Law 5: a quoted/dialogue line needs a moving mouth. This is the single most common
                 # "haunting" bug the owner reports: a voice comes out of a statue.
@@ -787,7 +790,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         for lst in acts.values() for a in (lst or [])
                     )
                     if not has_expr:
-                        warn(f"autokey shot {sid}: narration names an emotion ('{EMOTION_WORDS_RE.search(clow).group(0)}') but no actor performs it — add expr/body act on the character who feels it")
+                        enforce(f"autokey shot {sid}: narration names an emotion ('{EMOTION_WORDS_RE.search(clow).group(0)}') but no actor performs it — add expr/body act on the character who feels it")
 
                 # Law 7: tiny keyed moves are snap. A 2-8 cm displacement is not animation.
                 # A shot that says so is exempt: `held_beat` is the documented "this is deliberately
@@ -818,9 +821,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         break
 
         if len(shots) >= 12 and len(seen_zones) <= 2:
-            warn(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
+            enforce(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
         if str(proj_cfg.get("topic") or "") == "explainer" and shots and not has_explainer_ui:
-            warn("explainer has zero Minecraft UI (hud/tradeGui/craftGrid/actionBar/chickHud/worldMarks) or visual diagram props — expand visuals selectively beyond talking heads (depending on the scene)")
+            enforce("explainer has zero Minecraft UI (hud/tradeGui/craftGrid/actionBar/chickHud/worldMarks) or visual diagram props — expand visuals selectively beyond talking heads (depending on the scene)")
         if len(shots) >= 10:
             cam_lock_cnt = sum(
                 1 for sspec in shots.values()

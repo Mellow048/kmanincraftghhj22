@@ -269,6 +269,53 @@ def fixture_lore_and_shots_gap(tmp: Path) -> None:
     _report("preflight catches fake Piglin-sun lore AND shots.json frame gaps", has_lore and has_gap, f"{fails}")
 
 
+def fixture_law2_and_possessive_mine(tmp: Path) -> None:
+    """Law 2: naming an object/place while camera targets a bare person FAILS; 'is mine' is possessive."""
+    autokey_bad = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+                   "shots": {"01": _shot(cam={"shot": "medium", "subject": "hero"})}}
+    proj_bad = _project(tmp, "fixture-law2-bad", ["A wooden chest sat glowing in the corner."], autokey_bad)
+    fails_bad, _ = check(proj_bad)
+
+    autokey_mine = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+                    "shots": {"01": _shot(cam={"shot": "medium", "subject": "hero"})}}
+    proj_mine = _project(tmp, "fixture-possessive-mine", ["Sunlight burns one family, and that family is mine."], autokey_mine)
+    fails_mine, _ = check(proj_mine)
+    ok = any("names ['chest']" in f for f in fails_bad) and not any("names ['mine']" in f for f in fails_mine)
+    _report("law 2: named thing on bare hero is FAIL; possessive 'is mine' clean", ok, f"{fails_bad} | {fails_mine}")
+
+
+def fixture_law12_deadpan_emotion(tmp: Path) -> None:
+    """Law 12: narrating tears/fear without an expr/emotional body act FAILS."""
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot(acts={"hero": [{"kind": "nod", "f": 0}]})}}
+    proj = _project(tmp, "fixture-law12", ["I felt so scared and cried softly all night."], autokey)
+    fails, _ = check(proj)
+    hit = any("names an emotion" in f for f in fails)
+    _report("law 12: deadpan emotion without expr/act is a FAIL", hit, "\n".join(fails))
+
+
+def fixture_zone_camping(tmp: Path) -> None:
+    """Camping 12 shots inside one 10m corner FAILS against scene reuse."""
+    shots = {f"{i:02d}": _shot() for i in range(1, 13)}
+    cues = [f"Beat {i} at dawn." for i in range(1, 13)]
+    autokey = {"cast": BASE_CAST, "maxCuts": 6, "shader": "default", "cameraStyle": "in-this-town", "shots": shots}
+    proj = _project(tmp, "fixture-zone-camp", cues, autokey)
+    fails, _ = check(proj)
+    hit = any("camped in one 10m spot" in f or "location zone(s)" in f for f in fails)
+    _report("scene reuse: 7+ streak / <=2 zones across 12 shots is a FAIL", hit, "\n".join(fails))
+
+
+def fixture_ai_slop_and_vanished(tmp: Path) -> None:
+    """AI cliché phrasing + 'vanished' with nothing animating on screen FAILS."""
+    autokey = {"cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+               "shots": {"01": _shot()}}
+    proj = _project(tmp, "fixture-slop-vanish", ["Little did he know the treasure vanished from sight."], autokey)
+    fails, _ = check(proj)
+    has_slop = any("AI/'wise-old-man'" in f for f in fails)
+    has_vanish = any("narration says 'vanished'" in f for f in fails)
+    _report("ban AI slop clichés AND un-animated 'vanished' promises", has_slop and has_vanish, "\n".join(fails))
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -277,6 +324,8 @@ def main() -> int:
             fixture_good_film, fixture_ventriloquist, fixture_believe_me_bro,
             fixture_wallpaper_beat, fixture_snap_motion, fixture_missing_word,
             fixture_sidelook, fixture_doc_hook, fixture_lore_and_shots_gap,
+            fixture_law2_and_possessive_mine, fixture_law12_deadpan_emotion,
+            fixture_zone_camping, fixture_ai_slop_and_vanished,
         ]
         for fn in run:
             try:
