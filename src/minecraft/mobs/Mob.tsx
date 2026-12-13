@@ -21,7 +21,7 @@ import { useThree } from "@react-three/fiber";
 import { chickState, ghostLook } from "./chick";
 import { buildThunder, piglinIdle, syncThunder } from "./thunder";
 import { BLOCK_DISPLAY, blockItem, isBlockItem } from "../props/BlockItem";
-import { activeBadge, badgeTexture, buildCrownMesh, buildExprPlane, buildGlassesMesh, getExprTexture, mobExprState, sampleSkinHex } from "./expr";
+import { activeBadge, badgeTexture, buildBeardMesh, buildCrownMesh, buildExprPlane, buildGlassesMesh, getExprTexture, mobExprState, sampleSkinHex } from "./expr";
 
 /** the joint of a bending part: mid turns half, low the full angle (about the part's x axis) */
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
@@ -38,7 +38,7 @@ export const feetOffsetPx = (model: MobModel): number => {
   // Every mob shipped before the cat was drawn against the constant 1.5 (a 24 px foot line); several
   // of them measure 25-27 px because an armor/decor cube dips lower than the boots. Only a model that
   // declares `feet` in its own model space gets a different pivot, so nothing old can shift.
-  return model.feet !== undefined ? model.feet * 16 : 24;
+  return model.feet !== undefined ? (model.feet > 8 ? model.feet : model.feet * 16) : 24;
 };
 
 export const buildMob = (model: MobModel, slotTex: THREE.Texture[], slotTint: (string | undefined)[]) => {
@@ -163,6 +163,68 @@ const mudVariant = (src: THREE.Texture, tier: 1 | 2): { tex: THREE.Texture; skin
   return tier === 2 ? { tex: entry.full, skinHex: entry.fullHex } : { tex: entry.wash, skinHex: entry.washHex };
 };
 
+const vampireCache = new WeakMap<THREE.Texture, { tex: THREE.Texture; skinHex: string }>();
+/** Pale uneven sun-shy vampire skin for villagers: chalky blotches + cool shadows on skin pixels, plus crimson irises. */
+const vampireVariant = (src: THREE.Texture): { tex: THREE.Texture; skinHex: string } => {
+  let entry = vampireCache.get(src);
+  if (!entry) {
+    const im = src.image as HTMLImageElement | HTMLCanvasElement | undefined;
+    if (!im || !("width" in im) || !im.width) return { tex: src, skinHex: "#d6cddb" };
+    const cv = document.createElement("canvas");
+    cv.width = im.width; cv.height = im.height;
+    const g = cv.getContext("2d")!;
+    g.imageSmoothingEnabled = false;
+    g.drawImage(im, 0, 0);
+    const imgData = g.getImageData(0, 0, cv.width, cv.height);
+    const d = imgData.data;
+    const scX = cv.width / 64, scY = cv.height / 64;
+    for (let py = 0; py < cv.height; py++) {
+      for (let px = 0; px < cv.width; px++) {
+        const i = (py * cv.width + px) * 4;
+        if (d[i + 3] < 20) continue;
+        const r = d[i], gr = d[i + 1], b = d[i + 2];
+        const nx = Math.floor(px / scX), ny = Math.floor(py / scY);
+        // Front face emerald eyes -> deep vampire crimson
+        if (nx >= 8 && nx < 16 && ny >= 8 && ny < 16 && gr > r + 18 && gr > b + 18) {
+          d[i] = 178; d[i + 1] = 28; d[i + 2] = 44;
+          continue;
+        }
+        // Warm peach/tan villager skin pixels -> uneven blotchy pale ash-lavender tone
+        const isSkin = r > 120 && r > b + 14 && gr > b + 2 && (nx < 32 || (ny >= 20 && ny < 38));
+        if (isSkin) {
+          const lum = (0.3 * r + 0.59 * gr + 0.11 * b) / 255;
+          const patch = (Math.floor(nx / 2) * 5 + Math.floor(ny / 2) * 7) % 9;
+          const darkEyeShadow = (nx >= 9 && nx <= 14 && ny === 13);
+          if (darkEyeShadow) {
+            d[i] = 128; d[i + 1] = 114; d[i + 2] = 142;
+          } else if (patch <= 2) {
+            // Very pale chalk-ivory blotches
+            d[i] = Math.min(255, Math.round(188 + lum * 62));
+            d[i + 1] = Math.min(255, Math.round(182 + lum * 58));
+            d[i + 2] = Math.min(255, Math.round(196 + lum * 54));
+          } else if (patch <= 5) {
+            // Sallow cool lavender-grey patches (sun-starved unevenness)
+            d[i] = Math.min(255, Math.round(145 + lum * 52));
+            d[i + 1] = Math.min(255, Math.round(136 + lum * 50));
+            d[i + 2] = Math.min(255, Math.round(162 + lum * 54));
+          } else {
+            // Uneven warm-ash intermediate tone
+            d[i] = Math.min(255, Math.round(166 + lum * 54));
+            d[i + 1] = Math.min(255, Math.round(152 + lum * 48));
+            d[i + 2] = Math.min(255, Math.round(165 + lum * 48));
+          }
+        }
+      }
+    }
+    g.putImageData(imgData, 0, 0);
+    const out = new THREE.CanvasTexture(cv);
+    out.magFilter = THREE.NearestFilter; out.minFilter = THREE.LinearMipmapLinearFilter; out.generateMipmaps = true; out.anisotropy = 16; out.colorSpace = THREE.SRGBColorSpace;
+    entry = { tex: out, skinHex: "#d6cddb" };
+    vampireCache.set(src, entry);
+  }
+  return entry;
+};
+
 export type MobAction = "idle" | "walk" | "run";
 export type MobPose = { age: number; action: MobAction; /** the cat sits (the `sit` act): tail curls, head settles */ sitting?: boolean; seed: number; look: THREE.Vector3 | null; /** bow draw 0..1 */ aim?: number;
   /** acting beats (tap, wave, talk ...) and the video frame they are keyed on */ acts?: Act[]; frame?: number;
@@ -173,7 +235,7 @@ export type MobPose = { age: number; action: MobAction; /** the cat sits (the `s
   /** baby mob scale awareness (accurate headAngles eye height) */ baby?: boolean;
   /** inverted water-reflection styling */ mirror?: { alpha?: number; tint?: string };
   /** hide default thunder sword/weapon when unarmed or holding an explicit item */
-  glasses?: boolean; crown?: boolean; unarmed?: boolean };
+  glasses?: boolean; crown?: boolean; beard?: boolean; vampire?: boolean; unarmed?: boolean };
 
 const clamp = (v: number, a: number) => Math.max(-a, Math.min(a, v));
 const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultTexture.startsWith("entity/zombie");
@@ -259,7 +321,7 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   const zombie = isZombie(model);
   const ac: ActOffsets | null = acIn !== undefined ? acIn : mobActs(model, parts, at, yawRad, pose.acts, pose.frame ?? 0);
   const lean = legComp ?? ac?.body.pitch ?? 0;
-  if (model.rig === "quadruped" || model.rig === "creeper" || model.rig === "horse") {
+  if (model.rig === "quadruped" || model.rig === "cat" || model.rig === "creeper" || model.rig === "horse") {
     rx("right_hind_leg", swing * 1.4 * amt); rx("left_hind_leg", anti * 1.4 * amt);
     rx("right_front_leg", anti * 1.4 * amt); rx("left_front_leg", swing * 1.4 * amt);
   }
@@ -477,7 +539,7 @@ const HOLD: Partial<Record<MobModel["rig"], { part: string; at: [number, number,
   // across the mouth
   quadruped: { part: "head", at: [0, 3, -7], x: [0, 0, -1], y: [1, 0, 0] },
   horse: { part: "head", at: [0, -2, -10], x: [0, 0, -1], y: [1, 0, 0] },
-  creeper: { part: "head", at: [0, -2, -5], x: [0, 0, -1], y: [1, 0, 0] },
+  creeper: { part: "head", at: [0, -1.5, -5.8], x: [0, 0, -1], y: [0.45, -0.89, 0] },
   illager: { part: "right_arm", at: [-1, 10, -1], x: [0, -1, 0], y: [0, 0, -1] },
   ravager: { part: "mouth", at: [0, 1, -15], x: [0, 0, -1], y: [1, 0, 0] },
   vex: { part: "right_arm", at: [0, 3.5, 0], x: [0, -1, 0], y: [0, 0, -1] },
@@ -599,8 +661,9 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (exprOverlay) b.parts.get(model.head)?.add(exprOverlay.mesh);
     if (pose.glasses && model.rig === "humanoid") b.parts.get(model.head)?.add(buildGlassesMesh());
     if (pose.crown && model.rig === "humanoid") b.parts.get(model.head)?.add(buildCrownMesh());
+    if (pose.beard) b.parts.get(model.head)?.add(buildBeardMesh());
     return { ...b, digits, size, hands, thunder, exprOverlay, tex0: tex[0] };
-  }, [model, skin, slots, !!pose.glasses, !!pose.crown]);
+  }, [model, skin, slots, !!pose.glasses, !!pose.crown, !!pose.beard]);
   const yawRad = (-facing * Math.PI) / 180;
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
   const outer = useRef<THREE.Group>(null);
@@ -671,7 +734,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
       const { mesh, isPiglin, skinHex } = built.exprOverlay;
       const mVal = pose.mud ?? 0;
       const mudTier = mVal >= 0.65 ? 2 : mVal > 0.15 ? 1 : 0;
-      const effHex = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).skinHex : skinHex;
+      const effHex = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).skinHex : pose.vampire ? vampireVariant(built.tex0).skinHex : skinHex;
       const exTex = getExprTexture(expr, isPiglin, effHex);
       const mat = mesh.material as THREE.MeshLambertMaterial;
       if (mat.map !== exTex) { mat.map = exTex; mat.needsUpdate = true; }
@@ -778,8 +841,8 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   useLayoutEffect(() => {
     if (built.thunder.sword) built.thunder.sword.visible = !pose.unarmed && !rs.hands.r;
     if (held) held.visible = !rs.hands.r;
+    if (held) held.scale.setScalar((held.userData.baseScale ?? 1) * (heldPop ?? 1));
     if (!held || model.rig !== "humanoid") return;
-    held.scale.setScalar((held.userData.baseScale ?? 1) * (heldPop ?? 1));
     if (g !== "hang" || !held.parent) return;
     // the forearm's rotation in the world: outer (yaw + twist) . tilt (pitch, roll) . root (180 about x) . parts
     let q = new THREE.Quaternion();
@@ -803,12 +866,13 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   const wool = rs.wool, charging = rs.vexCharge > 0.5;
   const mudVal = pose.mud ?? 0, mudTier = mudVal >= 0.65 ? 2 : mudVal > 0.15 ? 1 : 0;
   const mirTint = pose.mirror?.tint ?? "";
+  const vampFlag = pose.vampire ? 1 : 0;
   useLayoutEffect(() => {
     const w = white ?? 0;
-    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${mudTier}|${mirTint}`;
-    if (key === (built.root.userData.fxKey ?? "0|0|1||false|0|")) return;
+    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${mudTier}|${mirTint}|${vampFlag}`;
+    if (key === (built.root.userData.fxKey ?? "0|0|1||false|0||0")) return;
     built.root.userData.fxKey = key;
-    const wantSkin0 = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).tex : built.tex0;
+    const wantSkin0 = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).tex : pose.vampire ? vampireVariant(built.tex0).tex : built.tex0;
     const mt = mirTint ? new THREE.Color(mirTint) : null;
     built.root.traverse((o) => {
       if (mirTint) (o as THREE.Mesh).castShadow = false;

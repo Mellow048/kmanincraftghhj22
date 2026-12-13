@@ -245,6 +245,30 @@ def fixture_human_speech() -> None:
     _report("contract: dialogue detection separates speech from sounds", ok)
 
 
+def fixture_lore_and_shots_gap(tmp: Path) -> None:
+    """Sub-30 model rails: Piglins burning in sunlight is banned, and shots.json gaps fail."""
+    autokey = {
+        "cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+        "shots": {"01": _shot(), "02": _shot()},
+    }
+    proj = _project(
+        tmp, "fixture-lore-gap",
+        [
+            "Every Piglin in town burned to ash the second morning sunlight hit them.",
+            "We stayed in deep shade all afternoon.",
+        ],
+        autokey,
+    )
+    (proj / "anim" / "shots.json").write_text(json.dumps({"shots": [
+        {"id": "01", "a": 0, "b": 49, "trans": "cut", "cam": "wide", "cues": []},
+        {"id": "02", "a": 52, "b": 100, "trans": "cut", "cam": "wide", "cues": []},
+    ]}), encoding="utf-8")
+    fails, _ = check(proj)
+    has_lore = any("Vanilla Minecraft lore" in f for f in fails)
+    has_gap = any("expected 50" in f for f in fails)
+    _report("preflight catches fake Piglin-sun lore AND shots.json frame gaps", has_lore and has_gap, f"{fails}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -252,7 +276,7 @@ def main() -> int:
         run = [
             fixture_good_film, fixture_ventriloquist, fixture_believe_me_bro,
             fixture_wallpaper_beat, fixture_snap_motion, fixture_missing_word,
-            fixture_sidelook, fixture_doc_hook,
+            fixture_sidelook, fixture_doc_hook, fixture_lore_and_shots_gap,
         ]
         for fn in run:
             try:

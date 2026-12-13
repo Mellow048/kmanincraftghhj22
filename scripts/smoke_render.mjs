@@ -22,12 +22,14 @@ const args = process.argv.slice(2);
 const target = args.find((a) => !a.startsWith("-"));
 const scaleArg = args.find((a) => a.startsWith("--scale="));
 const shotsArg = args.find((a) => a.startsWith("--shots="));
+const concArg = args.find((a) => a.startsWith("--concurrency="));
 const QUICK = args.includes("--quick");
-const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) : 0.32;
+const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) : 0.22;
+const CONCURRENCY = Math.max(1, Math.min(3, concArg ? Number(concArg.split("=")[1]) || 2 : 2));
 const ONLY_SHOTS = shotsArg ? new Set(shotsArg.split("=")[1].split(",").map((s) => s.trim()).filter(Boolean)) : null;
 
 if (!target) {
-  console.error("Usage: npm run smoke -- <slug-or-CompId> [--scale=0.32] [--shots=01,05] [--quick]");
+  console.error("Usage: npm run smoke -- <slug-or-CompId> [--scale=0.22] [--concurrency=2] [--shots=01,05] [--quick]");
   process.exit(1);
 }
 
@@ -137,35 +139,41 @@ const outDir = path.join(ROOT, "out", "smoke", slug);
 mkdirSync(outDir, { recursive: true });
 const chromiumOptions = { gl: "swangle" };
 
-console.log(`Bundling for ${compId} (${toRender.length}/${allFrames.length} frames @ scale=${SCALE})...`);
+console.log(`Bundling for ${compId} (${toRender.length}/${allFrames.length} frames @ scale=${SCALE}, concurrency=${CONCURRENCY})...`);
 const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "index.ts"), publicDir: path.join(ROOT, "public") });
 const browser = await openBrowser("chrome", { chromiumOptions });
 const renderErrors = [];
 
 try {
   const composition = await selectComposition({ serveUrl, id: compId, puppeteerInstance: browser, chromiumOptions, timeoutInMilliseconds: 240000 });
-  for (let idx = 0; idx < toRender.length; idx++) {
-    const p = toRender[idx];
-    const outPng = path.join(outDir, `shot_${p.shotId}_f${p.frame}.png`);
-    if ((idx + 1) % 8 === 1 || idx === toRender.length - 1) {
-      console.log(`  rendering [${idx + 1}/${toRender.length}] shot ${p.shotId} f=${p.frame} (${p.meta})...`);
+  let nextIdx = 0;
+  const worker = async () => {
+    while (true) {
+      const idx = nextIdx++;
+      if (idx >= toRender.length) break;
+      const p = toRender[idx];
+      const outPng = path.join(outDir, `shot_${p.shotId}_f${p.frame}.png`);
+      if ((idx + 1) % 8 === 1 || idx === toRender.length - 1) {
+        console.log(`  rendering [${idx + 1}/${toRender.length}] shot ${p.shotId} f=${p.frame} (${p.meta})...`);
+      }
+      await renderStill({
+        composition,
+        serveUrl,
+        output: outPng,
+        frame: p.frame,
+        scale: SCALE,
+        imageFormat: "png",
+        puppeteerInstance: browser,
+        chromiumOptions,
+        timeoutInMilliseconds: 240000,
+        onBrowserLog: (log) => {
+          if (log.type === "error") renderErrors.push(`shot ${p.shotId} f=${p.frame}: ${log.text}`);
+        },
+      });
+      p.file = outPng;
     }
-    await renderStill({
-      composition,
-      serveUrl,
-      output: outPng,
-      frame: p.frame,
-      scale: SCALE,
-      imageFormat: "png",
-      puppeteerInstance: browser,
-      chromiumOptions,
-      timeoutInMilliseconds: 240000,
-      onBrowserLog: (log) => {
-        if (log.type === "error") renderErrors.push(`shot ${p.shotId} f=${p.frame}: ${log.text}`);
-      },
-    });
-    p.file = outPng;
-  }
+  };
+  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, Math.max(1, toRender.length)) }, () => worker()));
 } finally {
   await browser.close({ silent: true });
 }

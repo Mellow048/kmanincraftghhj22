@@ -330,6 +330,10 @@ def _figs(sid, s, base=None):
             m = {"id": fid, "mob": cf["mob"], "at": at, "facing": k[0]["facing"], "action": "idle"}
             if cf.get("baby"):
                 m["baby"] = True
+            if cf.get("beard"):
+                m["beard"] = True
+            if cf.get("vampire"):
+                m["vampire"] = True
             if cf.get("overlays"):
                 m["overlays"] = cf["overlays"]
         else:
@@ -684,11 +688,11 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             # y 6.9-7.4 and turned a knee-height shot into a rooftop one). Keep the height, back off
             # along the ground-projected view direction.
             dx, dz = k["pos"][0] - k["look"][0], k["pos"][2] - k["look"][2]
-            n = math.hypot(dx, dz)
-            if n < 1e-6:
+            horiz_d = math.hypot(dx, dz)
+            if horiz_d < 1e-6:
                 continue
-            step = max(0.35, n * 0.08)
-            p2 = [k["pos"][0] + dx / n * step, k["pos"][1], k["pos"][2] + dz / n * step]
+            step = max(0.35, horiz_d * 0.08)
+            p2 = [k["pos"][0] + dx / horiz_d * step, k["pos"][1], k["pos"][2] + dz / horiz_d * step]
             # every key must stay inside the set AND out of solid blocks, or this dolly step is
             # refused - a lens pushed into the void is not a fix for a cut head.
             if _in_set(p2) and not _near_solid(cells, p2):
@@ -823,6 +827,18 @@ def _resolve_raw(sid, obj):
                     else:
                         resolved_items.append(_resolve_raw(sid, item))
                 out[k] = resolved_items
+            elif k == "shake" and isinstance(v, list):
+                resolved_shakes = []
+                for item in v:
+                    if isinstance(item, list) and len(item) >= 3:
+                        f0_v = _fval(sid, item[0])
+                        ln_v = item[2]
+                        if isinstance(ln_v, str):
+                            ln_v = max(1, int(_fval(sid, ln_v)) - int(f0_v)) if isinstance(f0_v, (int, float)) else 12
+                        resolved_shakes.append([f0_v, item[1], ln_v, *item[3:]])
+                    else:
+                        resolved_shakes.append(_resolve_raw(sid, item))
+                out[k] = resolved_shakes
             elif k == "mudTints" and isinstance(v, dict):
                 out[k] = {
                     actor: [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in pairs]

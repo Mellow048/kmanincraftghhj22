@@ -85,7 +85,37 @@ SAFE_BLOCKS: dict[str, str] = {
     "diamond_block": "diamond_block",
     "gold_block": "gold_block",
     "emerald_block": "emerald_block",
+    "andesite": "andesite",
+    "tuff": "tuff",
+    "deepslate": "deepslate[axis=y]",
+    "cobbled_deepslate": "cobbled_deepslate",
+    "polished_deepslate": "polished_deepslate",
+    "dripstone_block": "dripstone_block",
+    "dripstone_down": "pointed_dripstone[thickness=tip,vertical_direction=down]",
+    "moss_block": "moss_block",
+    "lava": "lava",
+    "coal_ore": "coal_ore",
+    "iron_ore": "iron_ore",
+    "emerald_ore": "emerald_ore",
+    "torch": "torch",
     "lantern": "lantern",
+    "lantern_hang": "lantern[hanging=true]",
+    "soul_lantern": "soul_lantern[hanging=false]",
+    "campfire": "campfire[facing=south,lit=true]",
+    "crafting_table": "crafting_table",
+    "spruce_stairs_n": "spruce_stairs[facing=north]",
+    "spruce_stairs_s": "spruce_stairs[facing=south]",
+    "spruce_stairs_e": "spruce_stairs[facing=east]",
+    "spruce_stairs_w": "spruce_stairs[facing=west]",
+    "oak_stairs_e": "oak_stairs[facing=east]",
+    "oak_stairs_w": "oak_stairs[facing=west]",
+    "oak_slab_top": "oak_slab[type=top]",
+    "spruce_slab_bot": "spruce_slab[type=bottom]",
+    "plate_iron": "heavy_weighted_pressure_plate[power=0]",
+    "plate_oak": "oak_pressure_plate[powered=false]",
+    "red_carpet": "red_carpet",
+    "white_carpet": "white_carpet",
+    "brown_carpet": "brown_carpet",
     "shroomlight": "shroomlight",
     "lamp_off": "redstone_lamp[lit=false]",
     "lamp_on": "redstone_lamp[lit=true]",
@@ -369,6 +399,184 @@ class Stage:
             "center": [float(cx), 0.0, 4.2],
             "left_seat": [cx - 0.65, 0.0, 3.6],
             "right_seat": [cx + 0.65, 0.0, 3.6],
+        }
+
+    def add_cavern(
+        self,
+        x0: int = -24,
+        x1: int = 24,
+        z0: int = -14,
+        z1: int = 6,
+        ceil_y: int = 11,
+        with_village: bool = True,
+    ) -> dict[str, list[float]]:
+        """Multi-tier stepped underground cavern w/ waterfall, lavafall, stalactites & optional creeper cliff homes.
+        Keeps foreground camera zone (z >= 1, y in 0..7) unobstructed so cameras never clip ceiling/pillars.
+        """
+        # 1. Deep bedrock & multi-tone stone floor extending past camera range
+        self.fill(x0, -2, z0, x1, -2, z1 + 10, "deepslate")
+        for z in range(z0, z1 + 11):
+            for x in range(x0, x1 + 1):
+                h = (x * 7 + z * 13) % 11
+                blk = "andesite" if h in (1, 4) else ("cobbled_deepslate" if h in (2, 7) else ("mossy_cobblestone" if h == 9 and z < 2 else "stone"))
+                self.set(x, -1, z, blk)
+
+        # 2. Stepped organic back cliff & terraces (rising progressively toward z0)
+        for z in range(z0, -1):
+            depth = -1 - z  # 0 at z=-2, up to 12 at z=-14
+            for x in range(x0, x1 + 1):
+                edge = max(0, max((x0 + 6) - x, x - (x1 - 6)))
+                ridge = ((x * 5 + z * 3) % 3) if depth > 2 else 0
+                wall_h = min(ceil_y, max(0, (depth - 1) // 2 + edge // 2 + (1 if ridge == 0 and depth >= 4 else 0)))
+                # Carve central arch alcove / village path clearance in mid-ground
+                if -5 <= x <= 5 and z >= -8 and wall_h > 3:
+                    wall_h = min(wall_h, 3 if z >= -6 else 5)
+                for y in range(0, wall_h + 1):
+                    rock = "deepslate" if y >= ceil_y - 2 else ("andesite" if (x + y + z) % 5 == 0 else ("tuff" if (x * 3 + y) % 7 == 0 else "stone"))
+                    self.set(x, y, z, rock)
+                if depth >= 5 and (x * 11 + z * 7) % 19 == 0 and 1 <= wall_h <= ceil_y - 2:
+                    ore = "emerald_ore" if (x + z) % 3 == 0 else ("iron_ore" if (x + z) % 2 == 0 else "coal_ore")
+                    self.set(x, wall_h, z, ore)
+
+        # 3. Left & right enclosing rocky wings (stay behind z <= 3 so +Z cameras stay 100% clear)
+        for sx in (range(x0, x0 + 5), range(x1 - 4, x1 + 1)):
+            for x in sx:
+                d_side = min(x - x0, x1 - x)
+                for z in range(z0, 4):
+                    top = max(2, ceil_y - d_side - max(0, z))
+                    for y in range(0, top + 1):
+                        self.set(x, y, z, "cobbled_deepslate" if y < 2 else ("andesite" if (x + y + z) % 4 == 0 else "stone"))
+
+        # 4. Vaulted back cavern ceiling + hanging stalactites (strictly z <= 0, y >= 7)
+        for z in range(z0, 1):
+            for x in range(x0 + 1, x1):
+                cy = ceil_y - (1 if z >= -1 else 0)
+                for y in range(cy, ceil_y + 2):
+                    self.set(x, y, z, "deepslate" if y > ceil_y else "stone")
+                if z <= -3 and (x * 13 + z * 17) % 13 == 0:
+                    drop = 2 if (x + z) % 2 == 0 else 1
+                    for dy in range(1, drop + 1):
+                        self.set(x, cy - dy, z, "dripstone_block" if dy < drop else "dripstone_down")
+
+        # 5. Tall blue waterfall (right cliff -> sunken pool, matching cave reference photos)
+        wx, wz = x1 - 7, -5
+        self.fill(wx - 1, -1, wz - 1, wx + 2, -1, wz + 3, "water")
+        self.fill(wx - 2, -1, wz - 1, wx - 2, -1, wz + 3, "moss_block")
+        for y in range(0, ceil_y):
+            self.set(wx, y, wz - 1, "stone")
+            self.set(wx, y, wz, "water")
+        self.set(wx + 2, 0, wz + 2, "lantern")
+
+        # 6. Warm orange lavafall (left cliff -> magma splash accent)
+        lx, lz = x0 + 6, -6
+        self.fill(lx - 1, -1, lz, lx + 1, -1, lz + 1, "magma_block")
+        for y in range(0, ceil_y - 1):
+            self.set(lx, y, lz - 1, "deepslate")
+            self.set(lx, y, lz, "lava")
+
+        # 7. Underground creeper village cliff homes (optional multi-house terraces)
+        spots: dict[str, list[float]] = {
+            "center": [0.0, 0.0, 2.0],
+            "waterfall": [float(wx - 2.0), 0.0, float(wz + 2.5)],
+            "lavafall": [float(lx + 3.0), 0.0, float(lz + 2.5)],
+        }
+        if with_village:
+            # Left & Right terraced creeper cliff homes facing +Z plaza
+            for side, hx in (("left_home", max(x0 + 8, -14)), ("right_home", min(x1 - 13, 8))):
+                hz = -6
+                self.fill(hx, 0, hz, hx + 4, 4, hz + 3, "air")
+                self.fill(hx, -1, hz, hx + 4, -1, hz + 3, "cobblestone")
+                self.fill(hx, 0, hz, hx + 4, 3, hz, "stone_bricks")
+                self.fill(hx, 0, hz, hx, 3, hz + 3, "oak_log")
+                self.fill(hx + 4, 0, hz, hx + 4, 3, hz + 3, "oak_log")
+                self.fill(hx, 4, hz, hx + 4, 4, hz + 3, "spruce_planks")
+                self.set(hx + 1, 2, hz + 3, "glass")
+                self.set(hx + 3, 2, hz + 3, "glass")
+                self.set(hx + 2, 2, hz + 4, "lantern")
+                self.set(hx + 4, 0, hz + 2, "barrel")
+                spots[side] = [float(hx + 2.0), 0.0, float(hz + 5.0)]
+            # Cozy center lantern path & mossy stepping stones
+            for lx_p in (-7, -3, 3, 7):
+                self.set(lx_p, -1, 1, "mossy_cobblestone")
+            self.set(-5, 0, -2, "lantern")
+            self.set(5, 0, -2, "lantern")
+        return spots
+
+    def add_house_interior(
+        self,
+        cx: int = 0,
+        z0: int = -5,
+        w: int = 12,
+        d: int = 8,
+        h: int = 5,
+    ) -> dict[str, list[float]]:
+        """Enclosed Minecraft house interior (bedroom + kitchen table/plates/stove, open +Z camera side).
+        Gives indoor shots a distinct bedroom (under-bed hiding space) & dining table so indoor narration matches 100%.
+        """
+        x0 = cx - w // 2
+        x1 = x0 + w - 1
+        z1 = z0 + d - 1
+        # Warm plank floor + recessed herringbone rug inlay flush at y=-1 (zero walk collision!)
+        self.fill(x0 - 2, -2, z0 - 4, x1 + 2, -2, z1 + 8, "stone")
+        self.fill(x0, -1, z0, x1, -1, z1 + 4, "oak_planks")
+        self.fill(x0 + 2, -1, z0 + 2, x1 - 2, -1, z0 + 5, "bricks")
+        self.fill(x0, -1, z0, x0, -1, z1 + 4, "spruce_planks")
+        self.fill(x1, -1, z0, x1, -1, z1 + 4, "spruce_planks")
+        # Cavern/backdrop visible behind back window
+        self.fill(x0 - 1, -1, z0 - 3, x1 + 1, h + 1, z0 - 2, "deepslate")
+        self.set(cx, 1, z0 - 1, "lantern")
+
+        # Walls (back z=z0, left x=x0, right x=x1; leave +Z z>=z1 open for camera!)
+        self.fill(x0, 0, z0, x1, h - 1, z0, "oak_planks")
+        self.fill(x0, 0, z0, x0, h - 1, z1 - 1, "oak_planks")
+        self.fill(x1, 0, z0, x1, h - 1, z1 - 1, "oak_planks")
+        for px in (x0, x1):
+            for pz in (z0, z1 - 1):
+                self.fill(px, 0, pz, px, h, pz, "dark_oak_log")
+        # High wooden ceiling over back 5 rows only (clear of cameras!)
+        self.fill(x0, h, z0, x1, h, z0 + 4, "spruce_planks")
+        self.set(x0 + 2, h - 1, z0 + 2, "lantern")
+        self.set(x1 - 2, h - 1, z0 + 2, "lantern")
+
+        # Back cave window looking outside
+        self.fill(cx - 1, 1, z0, cx + 1, 2, z0, "glass")
+
+        # Left side: Cozy Bedroom (2-long bed frame + open chest alcove beside bed)
+        bx = x0 + 1
+        bz = z0 + 1
+        self.set(bx, 0, bz, "oak_planks")
+        self.set(bx + 1, 0, bz, "oak_planks")
+        self.set(bx, 1, bz, "white_carpet")
+        self.set(bx + 1, 1, bz, "red_carpet")
+        self.set(bx + 2, 0, bz, "barrel")
+        self.set(bx + 2, 1, bz, "lantern")
+
+        # Right side: Real Kitchen (lit furnace stove + crafting counter + 2-block oak_slab table + iron plates + chairs)
+        kx = x1 - 4
+        kz = z0 + 3
+        self.set(x1 - 1, 0, z0 + 1, "furnace")
+        self.set(x1 - 2, 0, z0 + 1, "crafting_table")
+        self.set(x1 - 3, 0, z0 + 1, "barrel")
+        # Dining table (z=kz, x=kx..kx+1) at y=0, topped cleanly with iron plates at y=1
+        self.set(kx, 0, kz, "oak_slab_top")
+        self.set(kx + 1, 0, kz, "oak_slab_top")
+        self.set(kx, 1, kz, "plate_iron")
+        self.set(kx + 1, 1, kz, "plate_iron")
+        # Pull-up chairs across table (north & south of table? Or left/right ends so cameras see faces!)
+        self.set(kx - 1, 0, kz, "oak_stairs_e")
+        self.set(kx + 2, 0, kz, "oak_stairs_w")
+
+        return {
+            "center": [float(cx), 0.0, float(z0 + 4.5)],
+            "bed": [float(bx + 1.0), 0.0, float(bz + 1.5)],
+            "chest_spot": [float(bx + 1.8), 0.0, float(bz + 1.8)],
+            "table": [float(kx + 1.0), 1.0, float(kz + 0.5)],
+            "plate_left": [float(kx + 0.5), 1.06, float(kz + 0.5)],
+            "plate_right": [float(kx + 1.5), 1.06, float(kz + 0.5)],
+            "chair_left": [float(kx - 1.2), 0.0, float(kz + 0.5)],
+            "chair_right": [float(kx + 2.8), 0.0, float(kz + 0.5)],
+            "kitchen_front": [float(kx + 0.8), 0.0, float(kz + 2.1)],
+            "window": [float(cx + 0.5), 1.0, float(z0 + 1.0)],
         }
 
     def build_voxel(self, set_id: str, cameras: list[dict] | None = None) -> dict:

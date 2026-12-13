@@ -195,6 +195,33 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
     if hook_fillers >= 2 or total_fillers >= 3:
         warn("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
 
+    # Vanilla Minecraft Lore Guard (Sub-30 Model Anti-Hallucination Gate):
+    full_nar_low = " ".join(cues.values()).lower()
+    if re.search(r"\bpiglins?\b", full_nar_low) and re.search(
+        r"\b(?:sun|sunlight|sunbeams?|daylight|shade|shadows?)\b", full_nar_low
+    ) and re.search(r"\b(?:burn|burns|burned|burning|ash|melt|melts|killed|afraid|scared|hide|hide from|hurts?|pain|burn away)\b", full_nar_low):
+        fail(
+            "Vanilla Minecraft lore violation: Piglins do NOT burn in Overworld sunlight (they zombify in the Overworld even in shade/night!). "
+            "Use Vampire Villagers (mob='villager', vampire=True), Zombies, or Skeletons instead. See docs/retention/MINECRAFT-LORE-TRUTHS.md."
+        )
+
+    shots_p = proj / "anim" / "shots.json"
+    if shots_p.is_file():
+        try:
+            sh_data = json.loads(shots_p.read_text(encoding="utf-8"))
+            sh_list = sh_data.get("shots") or []
+            if sh_list:
+                if int(sh_list[0].get("a", 0)) != 0:
+                    enforce(f"anim/shots.json: first shot starts at frame {sh_list[0].get('a')} instead of 0")
+                prev_b = int(sh_list[0].get("b", -1))
+                for _si in sh_list[1:]:
+                    _sa, _sb = int(_si.get("a", -1)), int(_si.get("b", -1))
+                    if _sa != prev_b + 1:
+                        enforce(f"anim/shots.json: shot {_si.get('id')} starts at frame {_sa}, expected {prev_b + 1} (gap/overlap makes black frames!)")
+                    prev_b = _sb
+        except Exception as e:
+            warn(f"could not inspect anim/shots.json: {e}")
+
     # DIRECTOR-CONTRACT law 1, narration side: a line that says something was stolen / taken /
     # hidden / gone is a promise the frame must keep. Flag the cue list up front so the mismatch is
     # visible before anyone reaches the shot code (the autokey side below enforces the animation).
@@ -485,6 +512,19 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 fail(f"autokey shot {sid}: set '{sspec['set']}' not found in sets/ ({sorted(set_ids)})")
 
             figs = sspec.get("figs") or {}
+            cue_low_indoor = cues.get(sid, "").lower()
+            if re.search(r"\b(?:inside (?:my|the|our) house|in the kitchen|at the (?:kitchen )?table|count(?:ing)? fish on|under my bed|inside my room)\b", cue_low_indoor) and not re.search(r"\b(?:outside|headed toward|walked into|went back into)\b", cue_low_indoor):
+                is_int_name = any(w in s_set.lower() for w in ("house", "int", "room", "kitchen", "bed", "home"))
+                _vf_in = sets_dir / f"{s_set}.voxel.json"
+                has_int_pal = False
+                if _vf_in.is_file():
+                    try:
+                        _pal_vals = " ".join(str(v) for v in (json.loads(_vf_in.read_text(encoding="utf-8")).get("palette") or {}).values())
+                        has_int_pal = any(k in _pal_vals for k in ("furnace", "heavy_weighted_pressure_plate", "red_carpet", "white_carpet", "crafting_table"))
+                    except Exception:
+                        pass
+                if not is_int_name and not has_int_pal:
+                    enforce(f"autokey shot {sid}: narration describes an indoor kitchen/bedroom scene, but set '{s_set}' looks outdoor — stage Stage.add_house_interior(...) instead of reusing outdoor streets!")
             # bodies in walls (see 1b above): the figure's own at, its keys, and every point it walks
             _g = None
             _sid_set = sspec.get("set") or proj_cfg.get("defaultSet")
@@ -799,6 +839,33 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
         ak_p = proj / "anim" / "autokey.json"
         ak_shots = (json.loads(ak_p.read_text(encoding="utf-8")).get("shots") or {}) if ak_p.is_file() else {}
+        staged_solids_cache: dict[str, set[tuple[int, int, int]]] = {}
+
+        def _staged_solids(shot_id: str) -> set[tuple[int, int, int]]:
+            key_set = str((ak_shots.get(shot_id) or {}).get("set") or proj_cfg.get("defaultSet") or "")
+            cand_paths = [
+                ROOT / "public" / "mc-preview" / slug / f"a{shot_id}" / "world.json",
+                ROOT / "public" / "mc-preview" / slug / key_set / "world.json",
+            ]
+            wp = next((p for p in cand_paths if p.is_file()), None)
+            if not wp:
+                return set()
+            ckey = str(wp)
+            if ckey not in staged_solids_cache:
+                sol: set[tuple[int, int, int]] = set()
+                try:
+                    wdata = json.loads(wp.read_text(encoding="utf-8"))
+                    for blk in wdata.get("blocks") or []:
+                        if blk.get("shape") != "cube" or blk.get("layer") != "opaque":
+                            continue
+                        pos_arr = blk.get("positions") or []
+                        for _i in range(0, len(pos_arr) - 2, 3):
+                            sol.add((int(pos_arr[_i]), int(pos_arr[_i + 1]), int(pos_arr[_i + 2])))
+                except Exception:
+                    pass
+                staged_solids_cache[ckey] = sol
+            return staged_solids_cache[ckey]
+
         for sid, dspec in sorted((dd.get("shots") or {}).items()):
             _validate_fx_dict(f"staged/{sid}", dspec, None, set_ids, set(), cues.get(sid, ""), fail, warn)
             # Ensure timed FX pairs resolved cleanly to numeric frames (no leftover '@word' strings)
@@ -882,6 +949,34 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     if len(bfs) >= max(3, int(len(cam_keys) * 0.6)):
                         msg = f"staged/{sid}: '{aid}' faces away from camera across {len(bfs)}/{len(cam_keys)} frames (BACK_TO_CAMERA) — rotate facing/azimuth or use over_shoulder/follow_rear!"
                         (enforce if not any(w in cues.get(sid, "").lower() for w in ("back", "away", "walked off", "left", "behind")) else warn)(msg)
+
+            # Geometric lens guards on staged sets: CAM_SOLID & CAM_RAY_BLOCKED
+            solids = _staged_solids(sid) if cam_keys else set()
+            if solids:
+                import math as _m2
+                cam_solid_hits: list[int] = []
+                cam_ray_hits: list[int] = []
+                for ck in cam_keys:
+                    cpos, clook, cf = ck.get("pos"), ck.get("look"), int(ck.get("f", 0))
+                    if not _is_v3(cpos):
+                        continue
+                    cell = (_m2.floor(cpos[0]), _m2.floor(cpos[1]), _m2.floor(cpos[2]))
+                    if cell in solids:
+                        cam_solid_hits.append(cf)
+                    if _is_v3(clook):
+                        for frac in (0.35, 0.55, 0.72):
+                            px = cpos[0] + (clook[0] - cpos[0]) * frac
+                            py = cpos[1] + (clook[1] - cpos[1]) * frac
+                            pz = cpos[2] + (clook[2] - cpos[2]) * frac
+                            if ((px - clook[0]) ** 2 + (py - clook[1]) ** 2 + (pz - clook[2]) ** 2) ** 0.5 < 0.6:
+                                continue
+                            if (_m2.floor(px), _m2.floor(py), _m2.floor(pz)) in solids:
+                                cam_ray_hits.append(cf)
+                                break
+                if len(cam_solid_hits) >= 2:
+                    enforce(f"staged/{sid}: CAM_SOLID camera inside opaque block across {len(cam_solid_hits)} keyframes (first f={cam_solid_hits[0]}) — pull camera clear of walls/props!")
+                elif len(cam_ray_hits) >= max(4, int(len(cam_keys) * 0.45)):
+                    enforce(f"staged/{sid}: CAM_RAY_BLOCKED solid block obstructs line-of-sight across {len(cam_ray_hits)}/{len(cam_keys)} frames — move camera azimuth/height clear of blocks!")
 
     return fails, warns
 

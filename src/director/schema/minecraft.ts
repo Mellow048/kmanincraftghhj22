@@ -63,6 +63,10 @@ export const MobPlacement = z.strictObject({
   /** a texture of that mob: full key (entity/cow/cow_warm) or its file name (cow_warm); default: the first */
   variant: z.string().regex(/^[a-z0-9_/]+$/).optional(),
   baby: z.boolean().optional(),
+  /** 3D white wizard beard + brows (e.g. Elder Hiss) */
+  beard: z.boolean().optional(),
+  /** uneven pale sun-shy vampire skin tone on villager base textures */
+  vampire: z.boolean().optional(),
   /** textures drawn over the base, bottom first (villager clothes and job): "type/plains", "profession/farmer" */
   overlays: z.array(z.string().regex(/^[a-z0-9_/]+$/)).optional(),
   /** feet position (blocks); x/z are usually a block centre (n + 0.5) */

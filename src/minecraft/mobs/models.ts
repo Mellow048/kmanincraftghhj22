@@ -146,7 +146,8 @@ export const PLAYER_ITEM_TEX = ["entity/shield/shield_base_nopattern", "item/omi
   // mc-villager R7: a lead (pov `present`, shot 02) and the golden apple (shot 20)
   "item/lead", "item/golden_apple",
   // mc-villager B1: the splash potion (bottle + liquid overlay, drawn tinted as one sprite: props/PotionItem.ts)
-  "item/splash_potion", "item/potion_overlay"];
+  "item/splash_potion", "item/potion_overlay",
+  "item/stick", "item/cod", "item/cooked_cod"];
 const PLAYER_WIDE: MobModel = { tex: [64, 64], rig: "humanoid", head: "head", defaultTexture: "entity/player/wide/steve", textures: (t) => t.startsWith("entity/player/wide/"), parts: humanoid("wide"),
   slots: PLAYER_ITEM_TEX.map((tex) => ({ tex })) };
 const PLAYER_SLIM: MobModel = { ...PLAYER_WIDE, defaultTexture: "entity/player/slim/alex", textures: (t) => t.startsWith("entity/player/slim/"), parts: humanoid("slim") };

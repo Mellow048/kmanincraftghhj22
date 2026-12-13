@@ -267,6 +267,28 @@ export function buildCrownMesh(): THREE.Group {
   return g;
 }
 
+/** 3D blocky snow-white elder beard + bushy eyebrows (head pixel space: y down, -z front face). */
+export function buildBeardMesh(): THREE.Group {
+  const g = new THREE.Group();
+  const white = new THREE.MeshLambertMaterial({ color: "#f3f5f8" });
+  const shade = new THREE.MeshLambertMaterial({ color: "#cfd6e0" });
+  const addBox = (w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
+  };
+  // Bushy white eyebrows above eye row
+  addBox(2.8, 1.0, 0.7, -2.1, -6.2, -4.3, white);
+  addBox(2.8, 1.0, 0.7, 2.1, -6.2, -4.3, white);
+  // Left/right side whiskers leaving center mouth gap clear for held sticks
+  addBox(2.5, 1.4, 0.8, -2.45, -1.6, -4.35, shade);
+  addBox(2.5, 1.4, 0.8, 2.45, -1.6, -4.35, shade);
+  // Stepped flowing wizard beard hanging down across chest
+  addBox(6.8, 2.2, 0.9, 0, 0.4, -4.35, white);
+  addBox(5.2, 2.4, 0.9, 0, 2.5, -4.35, shade);
+  addBox(3.4, 2.0, 0.9, 0, 4.4, -4.35, white);
+  return g;
+}
+
 const badgeCache = new Map<string, THREE.CanvasTexture>();
 export function badgeTexture(kind: string): THREE.CanvasTexture {
   const hit = badgeCache.get(kind);

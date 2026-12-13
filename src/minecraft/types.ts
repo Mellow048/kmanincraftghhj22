@@ -67,7 +67,7 @@ export type CompiledWorld = {
   /** mobs with their skins resolved: textures = the stack drawn into one skin (bottom first), slots = the model's
    *  extra texture slots (sheep wool); all are keys in `textures`. look = the head's target point, if any */
   mobs: {
-    id: string; mob: string; variant?: string; baby?: boolean; at: [number, number, number]; facing: number;
+    id: string; mob: string; variant?: string; baby?: boolean; beard?: boolean; vampire?: boolean; at: [number, number, number]; facing: number;
     action: "idle" | "walk"; look: [number, number, number] | null; textures: string[]; slots: string[];
   }[];
   /** props: an item sprite (texture key, extruded) or a block model (positions empty: placed by the prop layer) */

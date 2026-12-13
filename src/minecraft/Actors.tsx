@@ -7,7 +7,7 @@ import { KEY_FPS, useMcFrame } from "./mcTime";
 import type { CBlock, CompiledWorld } from "./types";
 import { CHEST_TEX, blockGeometry } from "./geometry";
 import { chestParts } from "./Chest";
-import { useFxTextures } from "./fxTextures";
+import { useFxTextures, type FxTex } from "./fxTextures";
 import { makeMaterial, type LoadedWorld } from "./VoxelWorld";
 import { Mob, type Bend, type HeldGrip } from "./mobs/Mob";
 import type { Act } from "./mobs/acts";
@@ -292,15 +292,15 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   const hasGlasses = mainTex.includes("felint") || mainTex.includes("explainer_maya");
   const hasCrown = mainTex.includes("server_owner");
   const body = <Mob model={model} skin={skin} slots={slots} at={at} facing={cue?.facing ?? m.facing} baby={m.baby} held={cur?.obj ?? null} grip={cur?.grip} heldPop={pb ? pb.pop : cue?.heldPop} tip={cue?.tip} onParts={glow || reg || armorOn ? onParts : undefined} tilt={cue?.tilt} swell={cue?.swell} white={cue?.white} raid={raid}
-    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, baby: m.baby, mirror: cue?.mirror, unarmed: cue?.held === null || (cue?.held !== undefined && !!cur), glasses: hasGlasses, crown: hasCrown, ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
+    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, baby: m.baby, mirror: cue?.mirror, unarmed: cue?.held === null || (cue?.held !== undefined && !!cur), glasses: hasGlasses, crown: hasCrown, beard: lid === "elder" || !!(m as { beard?: boolean }).beard, vampire: !!(m as { vampire?: boolean }).vampire || lid.includes("vampire"), ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
   // spawn pop: scale about the feet
   const shown = sc === 1 ? body : <group position={at} scale={Math.max(0.001, sc)}><group position={[-at[0], -at[1], -at[2]]}>{body}</group></group>;
   return house ? <>{shown}<primitive object={bhHolder} /></> : shown;
 };
 
-const RestingProp: React.FC<{ p: Prop; lw: LoadedWorld; age: number; cue?: PropCue }> = ({ p, lw, age, cue }) => {
+const RestingProp: React.FC<{ p: Prop; lw: LoadedWorld; age: number; cue?: PropCue; fx?: FxTex }> = ({ p, lw, age, cue, fx }) => {
   const obj = useMemo(() => propObject(p, lw, 1, false), [p, lw]);
-  if (p.chest && p.at && !cue?.hidden) return <ChestProp p={p} cue={cue} />;
+  if (p.chest && p.at && !cue?.hidden) return <ChestProp p={p} cue={cue} fx={fx} />;
   if (!obj || !p.at || cue?.hidden) return null;
   if (cue?.at) return <group position={cue.at} rotation={cue.rot ?? [0, 0, 0]}><primitive object={obj} /></group>;
   const yaw = (-p.facing * Math.PI) / 180;
@@ -315,15 +315,14 @@ const RestingProp: React.FC<{ p: Prop; lw: LoadedWorld; age: number; cue?: PropC
 };
 
 /** the chest model (base + hinged lid), built once from the shared chest geometry */
-const ChestParts: React.FC<{ open: number }> = ({ open }) => {
-  const fx = useFxTextures();
-  const parts = useMemo(() => (fx && fx.tex[CHEST_TEX] ? chestParts(fx) : null), [fx]);
+const ChestParts: React.FC<{ open: number; fx: FxTex }> = ({ open, fx }) => {
+  const parts = useMemo(() => (fx.tex[CHEST_TEX] ? chestParts(fx) : null), [fx]);
   if (!parts) return null;
   return (
     <>
       <primitive object={parts.base} />
-      <group position={[0, 9 / 16, 7 / 16]} rotation={[-open * Math.PI * 0.44, 0, 0]}>
-        <group position={[0, -9 / 16, -7 / 16]}>
+      <group position={[0, 9 / 16, -7 / 16]} rotation={[-open * Math.PI * 0.44, 0, 0]}>
+        <group position={[0, -9 / 16, 7 / 16]}>
           <primitive object={parts.lid} />
         </group>
       </group>
@@ -331,11 +330,16 @@ const ChestParts: React.FC<{ open: number }> = ({ open }) => {
   );
 };
 
+const ChestPartsFallback: React.FC<{ open: number }> = ({ open }) => {
+  const fx = useFxTextures();
+  return fx ? <ChestParts open={open} fx={fx} /> : null;
+};
+
 /** A chest as a *prop you can see and open*. `{block: "chest"}` compiles to no geometry at all (the game draws a
  *  chest as a block entity), so an author asking for "a big box" used to get an invisible prop. A prop with
  *  `chest: true` draws the real chest model here, with `open` keys ([frame, 0..1]) driving the lid — the beat
  *  "she climbs into the box", "he shuts the lid", "it is empty inside" only reads if the lid visibly moves. */
-const ChestProp: React.FC<{ p: Prop; cue?: PropCue }> = ({ p, cue }) => {
+const ChestProp: React.FC<{ p: Prop; cue?: PropCue; fx?: FxTex }> = ({ p, cue, fx }) => {
   const frame = useMcFrame();
   const sc = p.scale ?? 1;
   const open = typeof p.open === "number" ? p.open : evalChestOpen(p.open, frame);
@@ -344,7 +348,7 @@ const ChestProp: React.FC<{ p: Prop; cue?: PropCue }> = ({ p, cue }) => {
   const roll = cue?.rot ? cue.rot[2] : 0;
   return (
     <group position={[pos[0], pos[1], pos[2]]} rotation={[0, yaw, roll]} scale={sc}>
-      <ChestParts open={open} />
+      {fx ? <ChestParts open={open} fx={fx} /> : <ChestPartsFallback open={open} />}
     </group>
   );
 };
@@ -396,7 +400,7 @@ const CastActor: React.FC<{ c: CompiledWorld["characters"][number]; lw: LoadedWo
 
 export type WaterReflectionSpec = { actor: string; waterY: number; alpha?: number; tint?: string; zOffset?: number };
 
-export const Actors: React.FC<{ lw: LoadedWorld; cues?: CastCues; mobCues?: (id: string, frame: number) => MobCue | undefined; propCues?: (id: string, frame: number) => PropCue | undefined; /** dir.motion "vanilla" */ vanilla?: boolean; waterReflections?: WaterReflectionSpec[] }> = ({ lw, cues, mobCues, propCues, vanilla, waterReflections }) => {
+export const Actors: React.FC<{ lw: LoadedWorld; cues?: CastCues; mobCues?: (id: string, frame: number) => MobCue | undefined; propCues?: (id: string, frame: number) => PropCue | undefined; /** dir.motion "vanilla" */ vanilla?: boolean; waterReflections?: WaterReflectionSpec[]; fx?: FxTex }> = ({ lw, cues, mobCues, propCues, vanilla, waterReflections, fx }) => {
   const frame = useMcFrame();
 
   const t = frame / KEY_FPS, age = t * 20;
@@ -478,7 +482,7 @@ export const Actors: React.FC<{ lw: LoadedWorld; cues?: CastCues; mobCues?: (id:
           </group>
         );
       })}
-      {world.props.filter((p) => p.at).map((p) => <RestingProp key={p.id} p={p} lw={lw} age={age} cue={propCues?.(p.id, frame)} />)}
+      {world.props.filter((p) => p.at).map((p) => <RestingProp key={p.id} p={p} lw={lw} age={age} cue={propCues?.(p.id, frame)} fx={fx} />)}
       {world.characters.map((c) => <CastActor key={c.id} c={c} lw={lw} t={t} held={heldBy(c.id)} cue={cues?.(c.id, t)} />)}
     </>
   );
