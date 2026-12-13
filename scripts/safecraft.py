@@ -200,6 +200,21 @@ TOPIC_CONFIGS: dict[str, dict] = {
             "mom": {"mob": "player", "skin": "wide/server_mom", "h": 1.8},
         },
     },
+    "story-time": {
+        "shader": "explainer-clean",
+        "cameraStyle": "story-time",
+        "captions": {"style": "clean-sans", "y": 0.87, "size": 0.68, "letterCase": "keep", "motion": "on-beat"},
+        "maxCuts": 12,
+        "width": 1920,
+        "height": 1080,
+        "cast": {
+            "hero": {"mob": "player", "skin": "wide/server_hero", "h": 1.8},
+            "colead": {"mob": "player", "skin": "wide/server_friend_a", "h": 1.8},
+            "rival": {"mob": "player", "skin": "wide/server_bully", "h": 1.8},
+            "fan1": {"mob": "player", "skin": "wide/server_friend_b", "h": 1.8},
+            "fan2": {"mob": "player", "skin": "wide/itt_girl", "h": 1.8},
+        },
+    },
 }
 
 
@@ -915,6 +930,7 @@ class ShotBuilder:
                  card: str | None = None,
                  actions: list[dict] | None = None,
                  sub_shots: list[dict] | None = None,
+                 media: list[dict] | None = None,
                  cam_overrides: dict | None = None) -> None:
         figs = {k: dict(v) for k, v in (figs or {}).items()}
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
@@ -923,6 +939,8 @@ class ShotBuilder:
         # ventriloquist dummy; authors may still override by keying talk themselves.
         cue_txt = self._cues.get(sid)
         raw = {k: v for k, v in (raw or {}).items()}
+        if media:
+            raw["media"] = [dict(m) for m in media]
         clean_props: list[dict] = []
         for p in (props or []):
             pd = dict(p)
@@ -1100,7 +1118,7 @@ class ShotBuilder:
         _has_acts = any(bool(v) for v in acts.values())
         _interactive_fx_keys = {
             "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
-            "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers",
+            "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers", "media",
             "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
             "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
             "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",

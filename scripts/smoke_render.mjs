@@ -125,9 +125,10 @@ for (let i = 0; i < plan.shots.length; i++) {
 
 let toRender = allFrames;
 if (QUICK) {
-  const step = Math.max(1, Math.floor(allFrames.length / 8));
+  const maxQuick = allFrames.length > 50 ? 16 : 8;
+  const step = Math.max(1, Math.floor(allFrames.length / maxQuick));
   const picked = [];
-  for (let i = 0; i < allFrames.length && picked.length < 7; i += step) picked.push(allFrames[i]);
+  for (let i = 0; i < allFrames.length && picked.length < maxQuick - 1; i += step) picked.push(allFrames[i]);
   if (allFrames.length > 1 && !picked.includes(allFrames[allFrames.length - 1])) {
     picked.push(allFrames[allFrames.length - 1]);
   }

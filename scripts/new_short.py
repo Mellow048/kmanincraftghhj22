@@ -55,6 +55,14 @@ TEMPLATE_SCRIPTS = {
         "[05] The Owner walked over and gave a thumbs up as the whole wall locked in.",
         "[06] From that sunrise on, the whole server crouched hello beside his bridge.",
     ],
+    "story-time": [
+        "[01] Long before giving millions away, Jimmy uploaded Minecraft clips from his cramped bedroom desk.",
+        "[02] Looking back at his earliest YouTube uploads, barely twelve subscribers watched those rough gaming videos.",
+        "[03] Even with nineteen views online, he stayed glued to that desk studying viral titles till midnight.",
+        "[04] Two years of failing nearly crushed his momentum when cash ran low and friends laughed.",
+        "[05] Then one stubborn counting marathon broke the algorithm and rocketed past a million subscribers.",
+        "[06] Every massive challenge today traces back to one teenager typing alone after shutting the camera off.",
+    ],
 }
 
 
@@ -115,6 +123,28 @@ def build_sound_config(slug: str, topic: str) -> dict:
                 {"cue": "06", "sfx": "chime"},
             ],
         }
+    if topic == "story-time":
+        return {
+            "film": slug,
+            "music": {
+                "track": "assets/music/explainer_bgm_loop.wav",
+                "gain": -15,
+                "sections": [
+                    {"from": "01", "mood": "curious", "track": "assets/music/explainer_bgm_loop.wav", "gain": 0},
+                    {"from": "04", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": -2},
+                    {"from": "05", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": -1},
+                ],
+            },
+            "beds": [
+                {"from": "01", "to": "03", "bed": "room", "gain": -28},
+                {"from": "04", "to": "04", "bed": "night", "gain": -26},
+                {"from": "05", "to": "06", "bed": "village", "gain": -27},
+            ],
+            "sfx": [
+                {"cue": "01", "sfx": "pop"},
+                {"cue": "05", "sfx": "chime"},
+            ],
+        }
     return {
         "film": slug,
         "music": {
@@ -140,6 +170,7 @@ def write_builders_from_template(proj: Path, topic: str) -> None:
         "in-this-town": ROOT / "templates" / "in_this_town_template.py",
         "explainer": ROOT / "templates" / "explainer_template.py",
         "server-lore": ROOT / "templates" / "server_lore_template.py",
+        "story-time": ROOT / "templates" / "story_time_template.py",
     }
     tpl_file = tpl_map[topic]
     tpl_src = tpl_file.read_text(encoding="utf-8")
@@ -233,14 +264,14 @@ if __name__ == "__main__":
     (proj / "anim" / "build_autokey.py").write_text(ak_code, encoding="utf-8")
 
 
-def register_in_root(cid: str, slug: str) -> None:
+def register_in_root(cid: str, slug: str, width: int = 1080, height: int = 1920) -> None:
     root_tsx = ROOT / "src" / "Root.tsx"
     src = root_tsx.read_text(encoding="utf-8")
     if f'id="{cid}"' in src:
         return
     line = (
         f'    <Composition id="{cid}" component={{McShort}} durationInFrames={{300}} fps={{30}} '
-        f'width={{1080}} height={{1920}} defaultProps={{{{ ...McShortDefaults, base: "mc-preview/{slug}/short", tail: 0 }}}} '
+        f'width={{{width}}} height={{{height}}} defaultProps={{{{ ...McShortDefaults, base: "mc-preview/{slug}/short", tail: 0 }}}} '
         f'calculateMetadata={{mcShortMetadata}} />\n'
     )
     src = src.replace("  </>\n);", f"{line}  </>\n);")
@@ -266,6 +297,8 @@ def main() -> int:
     (proj / "sets").mkdir(parents=True)
     (proj / "anim").mkdir(parents=True)
     (proj / "audio").mkdir(parents=True)
+    if args.topic == "story-time":
+        (proj / "media").mkdir(parents=True)
 
     nar_lines = "\n".join(TEMPLATE_SCRIPTS[args.topic])
     (proj / "narration.md").write_text(
@@ -284,6 +317,7 @@ def main() -> int:
         "slug": slug,
         "topic": args.topic,
         "frameworkVersion": 2,
+        **({"width": int(cfg["width"]), "height": int(cfg["height"])} if "width" in cfg else {}),
         "stage": f"public/mc-preview/{slug}",
         "voice": "audio/vo.wav",
         "comp": cid,
@@ -305,10 +339,12 @@ def main() -> int:
     write_builders_from_template(proj, args.topic)
     subprocess.run([sys.executable, str(proj / "sets" / "build_sets.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(proj / "anim" / "build_autokey.py")], cwd=ROOT, check=True)
-    register_in_root(cid, slug)
+    register_in_root(cid, slug, width=int(cfg.get("width", 1080)), height=int(cfg.get("height", 1920)))
 
     print(f"\nCreated projects/{slug}/ (topic={args.topic}, comp={cid})")
     print("Next steps:")
+    if args.topic == "story-time":
+        print(f"  0. Fetch verified photos/<=7s fair-use clips & subject skin via scripts/fetch_media.py into projects/{slug}/media/ (read topics/story-time/RESEARCH-AND-MEDIA.md!)")
     print(f"  1. Edit projects/{slug}/narration.md & projects/{slug}/sound.json")
     print(f"  2. Edit projects/{slug}/sets/build_sets.py & projects/{slug}/anim/build_autokey.py")
     print(f"  3. python3 scripts/tts.py {slug} && python3 scripts/narration.py build {slug} --require-alignment")

@@ -89,7 +89,7 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
             "---- last lines of the plan/direction build ----\n" + "\n".join(tail)
         )
 
-    # Stage optional captions (words.json) & mixed audio (mix.mp3)
+    # Stage optional captions (words.json), mixed audio (mix.mp3), & StoryTime media/ assets
     out_base = stage_root / base
     words = proj / "audio" / "words.json"
     if words.is_file():
@@ -97,6 +97,15 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     mix = proj / "audio" / "mix.mp3"
     if mix.is_file():
         shutil.copy2(mix, out_base / "mix.mp3")
+    media_src = proj / "media"
+    if media_src.is_dir():
+        media_dst = out_base / "media"
+        media_dst.mkdir(parents=True, exist_ok=True)
+        for mf in media_src.iterdir():
+            if not mf.is_file() or mf.name == "sources.json" or mf.name.endswith("_inspect.png"):
+                continue
+            if mf.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".mp4", ".mov", ".webm"):
+                shutil.copy2(mf, media_dst / mf.name)
     print(f"Staged project {slug} -> {out_base.relative_to(ROOT)}")
 
 

@@ -52,6 +52,10 @@ def main() -> int:
     ak_ver = 1
     if ak_path.is_file():
         ak_ver = int(json.loads(ak_path.read_text(encoding="utf-8")).get("frameworkVersion") or 1)
+    pj_path = proj / "anim" / "project.json"
+    pj_cfg = json.loads(pj_path.read_text(encoding="utf-8")) if pj_path.is_file() else {}
+    topic = str(pj_cfg.get("topic") or "")
+    expected_thumb_size = (int(pj_cfg.get("width") or 1920), int(pj_cfg.get("height") or 1080)) if topic == "story-time" else (1080, 1920)
     pf_cmd = [sys.executable, "scripts/preflight.py", slug] + (["--strict"] if ak_ver >= 2 else [])
     run(pf_cmd, "preflight.py")
 
@@ -91,7 +95,13 @@ def main() -> int:
                 f"STALE VISUAL AUDIT: direction.json is newer than {sheet1.relative_to(ROOT)}. Re-run 'npm run smoke -- {slug}' and visually inspect every sheet!"
             )
         am = json.loads(manifest_p.read_text(encoding="utf-8"))
-        if not am.get("fullCoverage"):
+        min_storytime_cov = min(16, int(am.get("totalShots") or 16))
+        if topic == "story-time":
+            if int(am.get("coveredShots") or 0) < min_storytime_cov:
+                raise SystemExit(
+                    f"INCOMPLETE VISUAL AUDIT ({am.get('coveredShots')}/{am.get('totalShots')} shots): StoryTime requires >= {min_storytime_cov} smoke frames across chapters (npm run smoke -- {slug} --quick or full)!"
+                )
+        elif not am.get("fullCoverage"):
             raise SystemExit(
                 f"INCOMPLETE VISUAL AUDIT ({am.get('coveredShots')}/{am.get('totalShots')} shots, missing {am.get('missingShots')}): run full 'npm run smoke -- {slug}' (no --quick)!"
             )
@@ -106,8 +116,8 @@ def main() -> int:
     if not thumb:
         raise SystemExit(f"MISSING THUMBNAIL: expected {thumb_candidates[0].relative_to(ROOT)} (run scripts/thumbnail.py --comp {comp} ...)")
     im = Image.open(thumb)
-    if im.size != (1080, 1920):
-        raise SystemExit(f"BAD THUMBNAIL SIZE {thumb}: got {im.size}, expected (1080, 1920)")
+    if im.size != expected_thumb_size:
+        raise SystemExit(f"BAD THUMBNAIL SIZE {thumb}: got {im.size}, expected {expected_thumb_size}")
     print(f"OK thumbnail: {thumb.relative_to(ROOT)} ({im.size[0]}x{im.size[1]})")
 
     print("\nALL SHIP CHECKS PASSED!")

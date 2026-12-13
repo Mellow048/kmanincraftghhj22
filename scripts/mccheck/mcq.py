@@ -57,6 +57,7 @@ def set_of(s):
 
 
 def load(base):
+    View.set_dims_from_base(base)
     plan = json.loads((base / "plan.json").read_text(encoding="utf-8"))
     dp = base / "direction.json"
     dirs = json.loads(dp.read_text(encoding="utf-8"))["shots"] if dp.exists() else {}

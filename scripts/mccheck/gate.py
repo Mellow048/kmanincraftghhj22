@@ -794,6 +794,7 @@ def sid_list(args):
 
 def run(base, only=None, step=3, verbose=False, out=print):
     base = resolve_base(base)
+    View.set_dims_from_base(base)
     plan = json.loads((base / "plan.json").read_text(encoding="utf-8"))
     dpath = base / "direction.json"
     d_meta = json.loads(dpath.read_text(encoding="utf-8")) if dpath.exists() else {}

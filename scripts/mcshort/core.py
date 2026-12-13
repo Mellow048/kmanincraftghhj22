@@ -29,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CFG, P, STAGE, SETS, OUT, BASE, A = {}, None, None, None, None, "short", {}
 FPS, TOTAL = 30, 0
+WIDTH, HEIGHT, ASPECT = 1080, 1920, 1080.0 / 1920.0
 SHOTS, WORDS, CUES, TRANS, CAMNOTE, LOOK = {}, [], {}, {}, {}, {}
 ORDER, SECTIONS, SECTION_OF, SECTION_MODULE, CAMS, SKINS = [], {}, {}, {}, {}, {}
 _TR = {"SD": "sd", "XD": "xd", "HC": "cut", "sd": "sd", "xd": "xd", "cut": "cut", "hc": "cut"}
@@ -60,11 +61,15 @@ def _parse_shotlist(text):
 
 def init(slug, base=None):
     """load project <slug>: config, shots, words, anchors. Fills this module's globals (import * after init)."""
-    global CFG, P, STAGE, SETS, OUT, BASE, A, FPS, TOTAL, ORDER, SECTIONS, SECTION_OF, SECTION_MODULE, CAMS, SKINS
+    global CFG, P, STAGE, SETS, OUT, BASE, A, FPS, TOTAL, WIDTH, HEIGHT, ASPECT, ORDER, SECTIONS, SECTION_OF, SECTION_MODULE, CAMS, SKINS
     P = ROOT / "projects" / slug
     cf = P / "anim/project.json"
     CFG = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else {"slug": slug}
     CFG.setdefault("slug", slug)
+    is_st = CFG.get("topic") == "story-time"
+    WIDTH = int(CFG.get("width") or (1920 if is_st else 1080))
+    HEIGHT = int(CFG.get("height") or (1080 if is_st else 1920))
+    ASPECT = float(WIDTH) / max(1.0, float(HEIGHT))
     STAGE = ROOT / CFG.get("stage", f"public/mc-preview/{slug}")
     SETS = P / "sets"
     BASE = base or os.environ.get("MC_BASE") or os.environ.get(CFG.get("baseEnv", "MC_BASE"), "short")
@@ -434,7 +439,7 @@ def project(camk, f, p, half=0.0):
     if z <= 0.05:
         return None
     th = math.tan(math.radians(fov) / 2)
-    tw = th * 1080 / 1920
+    tw = th * ASPECT
     sx = sum(x * y for x, y in zip(d, rt)) / z / tw
     sy = sum(x * y for x, y in zip(d, up)) / z / th
     if half:

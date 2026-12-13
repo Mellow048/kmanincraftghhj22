@@ -635,9 +635,9 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
             rn = math.sqrt(rt[0] ** 2 + rt[2] ** 2) or 1
             ny = k["look"][1] - dy * 1.4 * th * dist
             floor_y = min(orig_look_y[i], min_floor_y)
-            k["look"] = [round(k["look"][0] + rt[0] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3),
+            k["look"] = [round(k["look"][0] + rt[0] / rn * dx * 1.5 * th * core.ASPECT * dist, 3),
                          round(max(floor_y, ny), 3),
-                         round(k["look"][2] + rt[2] / rn * dx * 1.5 * th * 1080 / 1920 * dist, 3)]
+                         round(k["look"][2] + rt[2] / rn * dx * 1.5 * th * core.ASPECT * dist, 3)]
         if "re-aim" not in notes:
             notes.append("re-aim")
     # AIM AT THE SUBJECT FIRST. The re-aim pass above only nudges by the amount a box overflows the

@@ -101,7 +101,8 @@ export const Captions: React.FC<CaptionSettings> = ({
   wordColors,
 }) => {
   const frame = useCurrentFrame();
-  const { fps, width } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const baseW = Math.min(width, height);
   const t = frame / fps;
   const resolvedCase = letterCase ?? (style === "clean-sans" ? "keep" : "upper");
   const resolvedY = y ?? (style === "clean-sans" ? 0.59 : style === "smp-pixel" ? 0.575 : 0.715);
@@ -131,7 +132,7 @@ export const Captions: React.FC<CaptionSettings> = ({
   const wordHex = colorLookup.get(text) ?? colorLookup.get(text.toUpperCase()) ?? "#ffffff";
 
   if (style === "clean-sans") {
-    const fontPx = Math.round((width / 12.2) * resolvedSize);
+    const fontPx = Math.round((baseW / 12.2) * resolvedSize);
     return (
       <AbsoluteFill style={{ pointerEvents: "none" }}>
         <div
@@ -161,7 +162,7 @@ export const Captions: React.FC<CaptionSettings> = ({
   }
 
   const { w: texW, h: texH, outlineD, glyphD } = wordSvgPaths(text);
-  const px = captionPixel(width, texW, resolvedSize, !!beat);
+  const px = captionPixel(baseW, texW, resolvedSize, !!beat);
   const svgW = texW * px;
   const svgH = texH * px;
 

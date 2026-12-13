@@ -316,6 +316,59 @@ def fixture_ai_slop_and_vanished(tmp: Path) -> None:
     _report("ban AI slop clichés AND un-animated 'vanished' promises", has_slop and has_vanish, "\n".join(fails))
 
 
+def fixture_storytime_rules(tmp: Path) -> None:
+    """StoryTime allows 10-min duration, enforces <=7.5s muted fair-use clips & mixed media."""
+    st_shots = {}
+    for i in range(1, 13):
+        sid = f"{i:02d}"
+        z = ["town-a", "town-b", "town-c"][(i - 1) // 4]
+        st_shots[sid] = _shot(
+            set=z,
+            acts={"hero": [{"kind": "talk", "f": 0, "len": 40}]},
+            raw={"media": [{"kind": "image", "src": "pic.jpg", "layout": "card"}]} if i in (2, 7) else {},
+        )
+    st_cues = [f"Beat {i} at dawn." for i in range(1, 13)]
+    for s in st_shots.values():
+        s["figs"]["hero"] = {"at": [0, 0, 0], "facing": 0, "look": [2, 1, 2]}
+        s["acts"] = {"hero": [{"kind": "talk", "f": 0, "len": 40}, {"kind": "nod", "f": 4, "len": 20}]}
+    autokey_ok = {"cast": BASE_CAST, "maxCuts": 12, "shader": "explainer-clean", "cameraStyle": "story-time", "shots": st_shots}
+    proj = _project(tmp, "fixture-storytime-ok", st_cues, autokey_ok, duration=3.0)
+    tjson = json.loads((proj / "audio" / "timing.json").read_text(encoding="utf-8"))
+    tjson["duration"] = 620.0
+    (proj / "audio" / "timing.json").write_text(json.dumps(tjson), encoding="utf-8")
+    for z in ("town-a", "town-b", "town-c"):
+        (proj / "sets" / f"{z}.voxel.json").write_text(json.dumps({"palette": {"a": "stone"}, "sky": {"preset": "day"}}), encoding="utf-8")
+    pcfg = json.loads((proj / "anim" / "project.json").read_text(encoding="utf-8"))
+    pcfg["topic"] = "story-time"
+    pcfg["width"] = 1920
+    pcfg["height"] = 1080
+    (proj / "anim" / "project.json").write_text(json.dumps(pcfg), encoding="utf-8")
+    (proj / "media").mkdir()
+    (proj / "media" / "pic.jpg").write_bytes(b"stub")
+    # 624s total duration (> 178s Short ceiling!) + 2 card media beats -> 0 FAIL
+    fails_ok, _ = check(proj)
+
+    # Now swap in an un-trimmed 22s video clip + unmuted volume=0.9 -> MUST FAIL for copyright safety!
+    bad_shots = dict(st_shots)
+    bad_shots["02"] = dict(st_shots["02"], raw={"media": [{"kind": "video", "src": "long.mp4", "durationSec": 22.0, "volume": 0.9}]})
+    (proj / "media" / "long.mp4").write_bytes(b"stub")
+    (proj / "anim" / "autokey.json").write_text(json.dumps(dict(autokey_ok, shots=bad_shots)), encoding="utf-8")
+    fails_bad, _ = check(proj)
+
+    # Now strip ALL media -> MUST FAIL hybrid check!
+    nomedia_shots = {k: {kk: vv for kk, vv in v.items() if kk != "raw"} for k, v in st_shots.items()}
+    (proj / "anim" / "autokey.json").write_text(json.dumps(dict(autokey_ok, shots=nomedia_shots)), encoding="utf-8")
+    fails_nomedia, _ = check(proj)
+
+    ok = (
+        not fails_ok
+        and any("copyright fair-use ceiling" in f for f in fails_bad)
+        and any("without fairUseCommentary" in f for f in fails_bad)
+        and any("sourced media" in f for f in fails_nomedia)
+    )
+    _report("story-time: allows 10m duration, blocks >7.5s/unmuted clips & 0-media", ok, f"ok={fails_ok} bad={fails_bad} nm={fails_nomedia}")
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -326,6 +379,7 @@ def main() -> int:
             fixture_sidelook, fixture_doc_hook, fixture_lore_and_shots_gap,
             fixture_law2_and_possessive_mine, fixture_law12_deadpan_emotion,
             fixture_zone_camping, fixture_ai_slop_and_vanished,
+            fixture_storytime_rules,
         ]
         for fn in run:
             try:

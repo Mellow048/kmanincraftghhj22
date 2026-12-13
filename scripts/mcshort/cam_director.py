@@ -16,6 +16,10 @@ ASPECT = 9.0 / 16.0
 FPS = 30.0
 EYE = 0.89
 
+
+def _aspect() -> float:
+    return float(getattr(core, "ASPECT", ASPECT))
+
 SIZE_FRAC = {
     "wide": 0.40,
     "full": 0.58,
@@ -183,7 +187,7 @@ def _mix_pose(a, b, w: float, arc: float = 0.0, cells: set | None = None):
         x_ndc = _lerp(a.get("xndc", 0.0), b.get("xndc", 0.0), w)
         y_ndc = _lerp(a.get("yndc", 0.62), b.get("yndc", 0.62), w)
         roll_d = _lerp(a.get("roll", 0.0), b.get("roll", 0.0), w)
-        return _aim_pose(pos, tgt, fov, ASPECT, x_ndc, y_ndc, roll_d)
+        return _aim_pose(pos, tgt, fov, _aspect(), x_ndc, y_ndc, roll_d)
     ya = math.atan2(da[0], da[2])
     yb = math.atan2(db[0], db[2])
     dy = ((yb - ya + math.pi) % (2.0 * math.pi)) - math.pi
@@ -503,7 +507,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     tan_h = math.tan(fov * DEG * 0.5)
     d = S["h"] / max(0.15, frac * 2.0 * tan_h)
     if "span" in S:
-        d_span = S["span"] / max(0.2, 1.42 * tan_h * ASPECT)
+        d_span = S["span"] / max(0.2, 1.42 * tan_h * _aspect())
         d = max(d, d_span)
     d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
@@ -539,7 +543,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     if not s.get("wipe"):
         pos = _clear_solid(pos, S["top"], cells)
     roll_deg = _lerp(s.get("roll0", 0.0), s.get("roll1", 0.0), e)
-    return _aim_pose(pos, S["top"], fov, ASPECT, s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
+    return _aim_pose(pos, S["top"], fov, _aspect(), s["lead"], 1.0 - 2.0 * float(s["headroom"]), roll_deg)
 
 
 # The point a bare `subject: [x, y, z]` aims at. 1.5 m is a standing ADULT's chest; a child, a

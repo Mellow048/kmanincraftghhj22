@@ -25,7 +25,7 @@ export type DirEvent = { startFrame: number; endFrame: number; action: string; p
 /** the raid fields (mc-raid Wave A: HUD, bell, arrows, shocks, boundary, imagined look, flows, vex rings, banners) are
  *  documented in types.ts (RaidFxDir) and projects/mc-raid/FX.md */
 export type ShaderMode = "default" | "explainer-clean" | "server-shaders" | "server-shaders-night";
-export type ChannelTheme = "in-this-town" | "explainer" | "server-lore";
+export type ChannelTheme = "in-this-town" | "explainer" | "server-lore" | "story-time";
 
 export type ShotDirection = import("./types").RaidFxDir & import("./types").MountainFxDir & import("./types").ChickFxDir & import("./types").JoaquinFxDir & import("./types").Itw03FxDir & import("./types").Itw03MudDir & import("./types").Itw04FxDir & import("./types").ThunderFxDir & import("./types").TintedFxDir & import("./types").VillagerFxDir & {
   cam?: CamKey[]; shake?: Shake[];
@@ -175,6 +175,8 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   worldMarks?: { at: V3; text: string; color?: string; scale?: number; from?: number; to?: number; bob?: boolean }[];
   /** ServerLore-style ending Subscribed toast badge */
   endToast?: { f?: number; text?: string; to?: number };
+  /** StoryTime verified external image / trimmed fair-use clip overlays or cutaways */
+  media?: import("./StoryMedia").StoryMediaSpec[];
 };
 /** `atmo` at the top = the default fog for every shot (a shot's own `atmo` wins) */
 export type Direction = import("./types").ChickFxTop & {

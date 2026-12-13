@@ -187,13 +187,19 @@ def main() -> int:
         if args.layout == "full":
             raw_path = args.raw or render_still(args.comp, args.frame, td / "raw.png")
             canvas = Image.open(raw_path).convert("RGBA")
-            if canvas.size != (1080, 1920):
-                canvas = canvas.resize((1080, 1920), Image.Resampling.LANCZOS)
-            y0 = 40 if args.pos == "top" else 1380
-            add_scrim(canvas, args.pos, 500 if args.pos == "top" else 580, 165 if args.pos == "top" else 195)
-            h1 = paste_centered(canvas, args.line1, y0, 950, args.scale1, COLORS[args.line1_color])
+            is_land = canvas.width > canvas.height
+            target_sz = (1920, 1080) if is_land else (1080, 1920)
+            if canvas.size != target_sz:
+                canvas = canvas.resize(target_sz, Image.Resampling.LANCZOS)
+            max_w = canvas.width - 140
+            y0 = 40 if args.pos == "top" else (canvas.height - (340 if is_land else 540))
+            scrim_h = (320 if args.pos == "top" else 400) if is_land else (500 if args.pos == "top" else 580)
+            add_scrim(canvas, args.pos, scrim_h, 165 if args.pos == "top" else 195)
+            s1 = min(args.scale1, 13) if is_land else args.scale1
+            s2 = min(args.scale2, 16) if is_land else args.scale2
+            h1 = paste_centered(canvas, args.line1, y0, max_w, s1, COLORS[args.line1_color])
             if args.line2:
-                paste_centered(canvas, args.line2, y0 + h1 + 12, 960, args.scale2, COLORS[args.line2_color])
+                paste_centered(canvas, args.line2, y0 + h1 + 12, max_w, s2, COLORS[args.line2_color])
         else:
             top_path = args.top_raw or render_still(args.comp, args.top_frame, td / "top.png")
             bot_path = args.bot_raw or render_still(args.comp, args.bot_frame, td / "bot.png")

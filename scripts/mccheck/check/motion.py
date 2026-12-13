@@ -200,8 +200,26 @@ def ang_diff(a, b):
 
 
 class View:
-    """a pinhole camera at 1080x1920: three.js PerspectiveCamera fov is VERTICAL, aspect 0.5625, up = +y"""
+    """a pinhole camera at WxH (1080x1920 default, 1920x1080 for landscape story-time): three.js PerspectiveCamera fov is VERTICAL."""
     W, H = 1080, 1920
+
+    @classmethod
+    def set_dims_from_base(cls, base_path):
+        from pathlib import Path
+        import json as _j
+        try:
+            bp = Path(base_path).resolve()
+            slug = bp.parent.name
+            pj = bp.parents[3] / "projects" / slug / "anim" / "project.json"
+            if pj.is_file():
+                cfg = _j.loads(pj.read_text(encoding="utf-8"))
+                is_st = cfg.get("topic") == "story-time"
+                cls.W = int(cfg.get("width") or (1920 if is_st else 1080))
+                cls.H = int(cfg.get("height") or (1080 if is_st else 1920))
+                return
+        except Exception:
+            pass
+        cls.W, cls.H = 1080, 1920
 
     def __init__(self, pos, look, fov):
         self.pos, self.fov = pos, fov

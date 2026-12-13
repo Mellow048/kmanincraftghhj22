@@ -251,7 +251,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             f"so no visual setup outlives {dc.MAX_BEAT_S:.1f}s"
         )
 
-    # 1. Check audio timing / Shorts 178s duration limit & 4.0s retention ceiling
+    # 1. Check audio timing / Shorts 178s duration limit vs StoryTime 3-18 min long-form limit
+    topic_name = str(proj_cfg.get("topic") or "")
+    is_storytime = topic_name == "story-time"
     timing_p = proj / "audio" / "timing.json"
     words_p = proj / "audio" / "words.json"
     cue_durs: dict[str, float] = {}
@@ -259,7 +261,12 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         try:
             td = json.loads(timing_p.read_text(encoding="utf-8"))
             dur = float(td.get("duration", 0) or (td.get("cues", [{}])[-1].get("end", 0) if td.get("cues") else 0))
-            if dur > 178.0:
+            if is_storytime:
+                if dur > 1080.0:
+                    fail(f"total story-time duration {dur:.1f}s exceeds 1080.0s (18m CI ceiling)")
+                elif dur < 420.0:
+                    warn(f"story-time duration {dur:.1f}s is under 7 min (target 9-15 min for full StoryTime episodes)")
+            elif dur > 178.0:
                 fail(f"total audio duration {dur:.1f}s exceeds 178.0s YouTube Shorts limit")
             for c_item in td.get("cues") or []:
                 cid = str(c_item.get("id") or "")
@@ -270,8 +277,11 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
     elif words_p.is_file():
         try:
             ws = json.loads(words_p.read_text(encoding="utf-8"))
-            if ws and float(ws[-1].get("e", ws[-1].get("s", 0))) > 178.0:
-                fail(f"words.json ends past 178.0s YouTube Shorts limit")
+            end_s = float(ws[-1].get("e", ws[-1].get("s", 0))) if ws else 0.0
+            if is_storytime and end_s > 1080.0:
+                fail("words.json ends past 1080.0s story-time limit")
+            elif not is_storytime and end_s > 178.0:
+                fail("words.json ends past 178.0s YouTube Shorts limit")
         except Exception as e:
             warn(f"could not inspect audio/words.json: {e}")
 
@@ -505,6 +515,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         zone_streak = 0
         streak_start = ""
         has_explainer_ui = False
+        media_shots_cnt = 0
+        fullscreen_media_cnt = 0
+        checked_clip_durs: dict[str, float] = {}
         prev_set_name: str | None = None
         prev_figs: set[str] = set()
         prev_end_pos: dict[str, list[float]] = {}
@@ -675,12 +688,50 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             has_acts = any(bool(v) for v in acts.values()) or bool(raw.get("acts"))
             interactive_fx = {
                 "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
-                "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers",
+                "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers", "media",
                 "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
                 "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
                 "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
                 "chickHud", "signs", "texts", "eyes", "glints", "worldMarks", "endToast", "sunDisc",
             }
+            if raw.get("media"):
+                media_shots_cnt += 1
+                if any(isinstance(m, dict) and m.get("layout", "card") == "fullscreen" for m in raw["media"]):
+                    fullscreen_media_cnt += 1
+                for m_idx, m_item in enumerate(raw["media"]):
+                    if not isinstance(m_item, dict):
+                        fail(f"autokey shot {sid}: media[{m_idx}] must be an object")
+                        continue
+                    mkind = m_item.get("kind")
+                    msrc = str(m_item.get("src") or "").strip()
+                    mlay = m_item.get("layout", "card")
+                    if mkind not in ("image", "video") or not msrc:
+                        fail(f"autokey shot {sid}: media[{m_idx}] requires kind in ('image','video') and non-empty src")
+                        continue
+                    if mlay not in ("fullscreen", "card", "split-left", "split-right"):
+                        fail(f"autokey shot {sid}: media[{m_idx}] invalid layout '{mlay}'")
+                    rel_src = msrc[6:] if msrc.startswith("media/") else msrc
+                    m_path = proj / "media" / rel_src
+                    if not m_path.is_file():
+                        fail(f"autokey shot {sid}: media[{m_idx}] file missing at projects/{slug}/media/{rel_src} — download/import via scripts/fetch_media.py!")
+                    elif mkind == "video":
+                        if str(m_path) not in checked_clip_durs:
+                            try:
+                                import shutil as _sh
+                                if _sh.which("ffprobe"):
+                                    out_d = subprocess.check_output(
+                                        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                         "-of", "default=noprint_wrappers=1:nokey=1", str(m_path)],
+                                        text=True, stderr=subprocess.DEVNULL,
+                                    ).strip()
+                                    checked_clip_durs[str(m_path)] = float(out_d)
+                            except Exception:
+                                pass
+                        clip_dur = checked_clip_durs.get(str(m_path), float(m_item.get("durationSec") or 0.0))
+                        if clip_dur > 7.5:
+                            fail(f"autokey shot {sid}: media[{m_idx}] video clip '{rel_src}' is {clip_dur:.2f}s (> 7.5s copyright fair-use ceiling!) — slice with scripts/fetch_media.py clip --duration 5")
+                        if float(m_item.get("volume") or 0.0) > 0.15 and not m_item.get("fairUseCommentary"):
+                            fail(f"autokey shot {sid}: media[{m_idx}] clip '{rel_src}' plays audio >0.15 without fairUseCommentary — keep muted (volume=0) for voiceover & DMCA safety")
             _held_beat = "held_beat" in (raw.get("tags") or [])
             if figs and not _held_beat and not (has_motion or has_acts or any(bool(raw.get(k)) for k in interactive_fx)):
                 enforce(f"autokey shot {sid}: frozen mannequin shot (no acts, no walk/keys movement, no interactive FX) — animate the character or props!")
@@ -824,6 +875,11 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             enforce(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
         if str(proj_cfg.get("topic") or "") == "explainer" and shots and not has_explainer_ui:
             enforce("explainer has zero Minecraft UI (hud/tradeGui/craftGrid/actionBar/chickHud/worldMarks) or visual diagram props — expand visuals selectively beyond talking heads (depending on the scene)")
+        if is_storytime and len(shots) >= 10:
+            if media_shots_cnt < 2:
+                enforce(f"story-time has only {media_shots_cnt} shot(s) with sourced media — mix real verified photos/short <=7s clips with Minecraft 3D recreation scenes")
+            elif fullscreen_media_cnt / len(shots) > 0.65:
+                enforce(f"story-time has {fullscreen_media_cnt}/{len(shots)} (>65%) fullscreen B-roll cutaways — keep alternating back into Minecraft voxel animation & desk/bedroom reenactments!")
         if len(shots) >= 10:
             cam_lock_cnt = sum(
                 1 for sspec in shots.values()
