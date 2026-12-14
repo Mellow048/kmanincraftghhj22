@@ -17,10 +17,10 @@ import { resolve } from "node:path";
 const REPO = resolve(import.meta.dirname, "..");
 const STAGER_DEFAULTS = { at: null, heldBy: null, facing: 0 };
 const SPECIAL_RENDERER_HINTS = {
-  chest: "use item='barrel' for held/sliding crates, or props=[{chest:true, ...}] / raw.chests",
-  trapped_chest: "use item='barrel' or props=[{chest:true, ...}]",
-  ender_chest: "use item='barrel' or props=[{chest:true, ...}]",
-  shulker_box: "use item='barrel' or oak_planks",
+  chest: "NEVER swap a chest to 'barrel' when narration says chest! Use props=[{id:'box', chest:true, at:[x,y,z], keys:[...]}] or raw.chests=[...]",
+  trapped_chest: "use props=[{id:'box', chest:true, at:[x,y,z], keys:[...]}] or raw.chests",
+  ender_chest: "use props=[{id:'box', chest:true, at:[x,y,z], keys:[...]}] or raw.chests",
+  shulker_box: "use props=[{id:'box', chest:true, at:[x,y,z]}] or oak_planks",
 };
 
 const manifestPath = resolve(REPO, "mc-assets", "manifest.json");

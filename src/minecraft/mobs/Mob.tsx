@@ -778,11 +778,18 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     const a = pose.age, sd = pose.seed;
     if (pose.vanilla) { /* the game: body upright, no sprint lean or bob, no idle sway */ }
     else if (pose.action === "run") { const ph = a * 0.85 * 0.6662; body.pitch += 0.22; body.dy += 0.05 * Math.abs(Math.sin(ph)); body.roll += 0.04 * Math.sin(ph); }
-    else if (pose.action === "idle") { body.roll += Math.sin(a * 0.04 + sd) * 0.018; body.dy += Math.sin(a * 0.13 + sd) * 0.004; body.pitch += Math.sin(a * 0.13 + sd + 1) * 0.008; }
-  } else if (model.idle === "witch" && pose.action === "idle") {
-    // a witch's weight shift and breath (the villager rig has no body idle of its own)
+    else if (pose.action === "idle") { body.roll += Math.sin(a * 0.055 + sd) * 0.024; body.dy += Math.sin(a * 0.14 + sd) * 0.012; body.pitch += Math.sin(a * 0.11 + sd + 1) * 0.014; }
+  } else if (pose.action === "idle" && !pose.vanilla) {
+    // Organic weight shift & breathing across non-humanoid rigs (villagers, creepers, golems, cats) so pauses never freeze into plastic statues
     const a = pose.age, sd = pose.seed;
-    body.roll += Math.sin(a * 0.045 + sd) * 0.02; body.dy += Math.sin(a * 0.13 + sd) * 0.005; body.pitch += Math.sin(a * 0.11 + sd + 1) * 0.012;
+    const isCatSit = model.rig === "cat" && pose.acts?.some((x) => x.kind === "sit" && frame >= x.f - 4);
+    if (!isCatSit) {
+      body.roll += Math.sin(a * 0.055 + sd) * 0.022;
+      body.dy += Math.sin(a * 0.14 + sd) * 0.011;
+      body.pitch += Math.sin(a * 0.11 + sd + 1) * 0.014;
+    } else {
+      body.dy += Math.sin(a * 0.16 + sd) * 0.008;
+    }
   }
   body.dy += rs.body.dy; body.pitch += rs.body.pitch; body.roll += rs.body.roll; body.yaw += rs.body.yaw; body.fwd += rs.body.fwd;
   if (life) { body.dy += life.hop; body.pitch -= life.recoil; }

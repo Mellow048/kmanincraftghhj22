@@ -137,7 +137,7 @@ def build_autokey(proj_dir: Path) -> None:
         props=[{"id": "emerald-gem", "item": "emerald", "heldBy": "hero"}],
     )
 
-    # 04 THE LIE: Headshake & talk while denying the gem (off-axis two-shot framing keeps rival out of lens path)
+    # 04 THE LIE: Headshake & talk while hiding the gem
     sb.add_shot(
         "04",
         set_name="scene-b",
@@ -152,6 +152,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": [{"kind": "talk", "f": 4, "len": 32}, {"kind": "headShake", "f": 12}, {"kind": "expr", "f": 8, "expr": "worried"}],
             "rival": [{"kind": "armsCrossed", "f": 8, "len": 30}],
         },
+        props=[{"id": "emerald-gem", "item": "emerald", "heldBy": "hero"}],
     )
 
     # 05 GLASS CRACK REVEAL: Overlook cracks beneath them as sister arrives

@@ -208,7 +208,17 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             proj_cfg = json.loads(pjson_p.read_text(encoding="utf-8"))
         except Exception:
             proj_cfg = {}
-    strict = bool(strict_flag or int(proj_cfg.get("frameworkVersion", 1)) >= 2)
+    fw_ver = int(proj_cfg.get("frameworkVersion", 1))
+    _ak_p0 = proj / "anim" / "autokey.json"
+    if _ak_p0.is_file():
+        try:
+            _ak0 = json.loads(_ak_p0.read_text(encoding="utf-8"))
+            if _ak0.get("frameworkVersion") is not None:
+                fw_ver = max(fw_ver, int(_ak0.get("frameworkVersion") or 1))
+        except Exception:
+            pass
+    strict = bool(strict_flag or fw_ver >= 2)
+    is_v3 = bool(fw_ver >= 3)
 
     def fail(msg: str) -> None:
         fails.append(f"[{slug}] FAIL: {msg}")
@@ -219,6 +229,9 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     def enforce(msg: str) -> None:
         (fail if strict else warn)(msg)
 
+    def enforce_v3(msg: str) -> None:
+        (fail if is_v3 else warn)(msg)
+
     nar_p = proj / "narration.md"
     cues = _parse_narration(nar_p)
     if not cues:
@@ -228,6 +241,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     ai_tell_hits: list[str] = []
     doc_hits: list[str] = []
     wait_opener_cues: list[str] = []
+    early_solution_hits: list[str] = []
     for idx_c, (cid, txt) in enumerate(cues.items()):
         low = txt.lower()
         fcnt = len(re.findall(r"\bnobody kn(?:ew|ows)\b", low))
@@ -239,6 +253,11 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 enforce(f"narration [{cid}]: opening hook uses weak documentary/throat-clearing opener — throw the main idea/conflict first in 0-3s!")
             if len(txt.split()) > 16:
                 enforce(f"narration [{cid}]: hook line is {len(txt.split())} words (> 16) — tighten hook so the main idea lands in <= 3.5s!")
+        if len(cues) >= 4 and 1 <= idx_c <= min(2, len(cues) - 3) and re.search(
+            r"\b(?:problem solved|became best friends|welcomed me back|everyone cheered|lived happily|saved the town|finally safe forever)\b",
+            low,
+        ):
+            early_solution_hits.append(f"[{cid}]")
         if re.match(r"^\s*wait[.,!]\s+", low):
             wait_opener_cues.append(f"[{cid}]")
         _cta_cutoff = max(1, len(cues) - 2) if len(cues) >= 4 else max(1, len(cues) - 1)
@@ -262,6 +281,11 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         warn(f"narration.md has AI/'wise-old-man' cliché phrasing ({', '.join(ai_tell_hits[:4])}) — rewrite naturally per human-writing / ai-tells.md")
     if doc_hits:
         enforce(f"narration.md reads like a documentary/essay ({', '.join(doc_hits[:3])}) — tell an active story instead of lecturing!")
+    if early_solution_hits:
+        enforce_v3(
+            f"narration {', '.join(early_solution_hits)}: EARLY_SOLUTION — never solve the core conflict by shot 02-03! "
+            "Chain curious hook -> obstacle/close-call -> bigger twist instead of resolving early."
+        )
     if hook_fillers >= 2 or total_fillers >= 3:
         enforce("narration.md repeats 'nobody knew/knows' filler — write natural conversational lines per WHOLESOME-STORY-CRAFT.md")
 
@@ -281,7 +305,12 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             _ak_pre = json.loads((proj / "anim" / "autokey.json").read_text(encoding="utf-8"))
         except Exception:
             _ak_pre = {}
-    _cast_mobs = {str(v.get("mob") or "") for v in (_ak_pre.get("cast") or {}).values() if isinstance(v, dict)}
+    if _ak_pre.get("frameworkVersion") is not None:
+        fw_ver = max(fw_ver, int(_ak_pre.get("frameworkVersion") or 1))
+        strict = bool(strict_flag or fw_ver >= 2)
+        is_v3 = bool(fw_ver >= 3)
+    _cast_map = _ak_pre.get("cast") if isinstance(_ak_pre.get("cast"), dict) else {}
+    _cast_mobs = {str(v.get("mob") or "") for v in _cast_map.values() if isinstance(v, dict)}
     if re.search(r"\b(?:vampire|villager|golem|zombie|my|his|her|their)\s+ears?\b|\bearlobes?\b", full_nar_low) and not (_cast_mobs & {"bat", "cat", "horse", "trader_llama", "piglin", "piglin_brute", "zombified_piglin"}):
         fail(
             "Anatomical hallucination: narration mentions ears/earlobes, which do NOT exist on Villager/Player/IronGolem rigs. "
@@ -291,6 +320,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         fail("Anatomical hallucination: villager/humanoid rigs have no 3D fangs — narrate pale uneven skin, crimson eyes, or bat form instead.")
 
     shots_p = proj / "anim" / "shots.json"
+    shot_frames: dict[str, int] = {}
     if shots_p.is_file():
         try:
             sh_data = json.loads(shots_p.read_text(encoding="utf-8"))
@@ -299,6 +329,10 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 if int(sh_list[0].get("a", 0)) != 0:
                     enforce(f"anim/shots.json: first shot starts at frame {sh_list[0].get('a')} instead of 0")
                 prev_b = int(sh_list[0].get("b", -1))
+                for _si in sh_list:
+                    _sid_s = str(_si.get("id") or "")
+                    if _sid_s:
+                        shot_frames[_sid_s] = int(_si.get("b", 0)) - int(_si.get("a", 0)) + 1
                 for _si in sh_list[1:]:
                     _sa, _sb = int(_si.get("a", -1)), int(_si.get("b", -1))
                     if _sa != prev_b + 1:
@@ -366,6 +400,23 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 fail("words.json ends past 178.0s YouTube Shorts limit")
         except Exception as e:
             warn(f"could not inspect audio/words.json: {e}")
+
+    if cues and not is_storytime:
+        _TWIST_WORDS_RE = re.compile(
+            r"\b(?:but|until|yet|except|only|banned|forbidden|never|suddenly|one day|nobody|everybody|"
+            r"meow|burned|stole|cracked|broke|hid|hiding|hated|scared|terrified|ran|running|"
+            r"screamed|jumped|dropped|double[sd]?|refused|crouched|secret|trap|cursed|afraid|couldn't)\b|\?"
+        )
+        _ordered_c = list(cues.items())
+        _d0 = cue_durs.get(_ordered_c[0][0], 0.0)
+        _hook_text = _ordered_c[0][1].lower()
+        if len(_ordered_c) >= 2 and (_d0 <= 2.1 or (_d0 + cue_durs.get(_ordered_c[1][0], 0.0)) <= 3.9):
+            _hook_text += " " + _ordered_c[1][1].lower()
+        if not _TWIST_WORDS_RE.search(_hook_text):
+            enforce_v3(
+                "HOOK_NO_TWIST: First 3.5s only states plain setup without landing the weird conflict/twist! "
+                "Establish Setting+Role AND drop the twist inside <= 3.5s (e.g. 'we creepers deliver gunpowder in a cave, then one day I heard a meow!')."
+            )
 
     # 1b. BODIES IN WALLS. mc-stage refuses a cast copy whose mob stands inside set geometry
     # ("INSIDE_BLOCK: mob kid at [...] is inside block oak_planks"), and that only surfaces in CI
@@ -659,7 +710,11 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         prev_spoke: bool = False
         ordered_shots = sorted(shots.items(), key=lambda kv: _shot_sort_key(kv[0]))
         first_sid = ordered_shots[0][0] if ordered_shots else None
-        for sid, sspec in ordered_shots:
+        _cum_nar: list[str] = []
+        for idx_s, (sid, sspec) in enumerate(ordered_shots):
+            _cur_cue = cues.get(sid, "").lower()
+            _cum_nar.append(_cur_cue)
+            _story_so_far = " ".join(_cum_nar)
             s_set = sspec.get("set") or proj_cfg.get("defaultSet") or ""
             if sspec.get("set") and set_ids and sspec["set"] not in set_ids:
                 fail(f"autokey shot {sid}: set '{sspec['set']}' not found in sets/ ({sorted(set_ids)})")
@@ -845,15 +900,22 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     isinstance(m, dict) and str(m.get("from", "0")) not in ("0", "")
                     for m in ((sspec.get("raw") or {}).get("media") or [])
                 )
-                if dur >= dc.MAX_BEAT_S * 2 and not is_storytime:
-                    fail(f"shot {sid} holds a single visual setup for {dur:.2f}s (>= {dc.MAX_BEAT_S * 2:.1f}s) — a beat must change every {dc.MAX_BEAT_S:.1f}s max; split the line or add sub_shots=[...]")
+                _hard_ceil = (dc.MAX_BEAT_S * 2) if is_v3 else max(7.5, dc.MAX_BEAT_S * 2)
+                if dur >= _hard_ceil and not is_storytime:
+                    fail(f"shot {sid} holds a single visual setup for {dur:.2f}s (>= {_hard_ceil:.1f}s) — a beat must change every {dc.MAX_BEAT_S:.1f}s max; split the line or add sub_shots=[...]")
                 elif sid == first_sid and len(sub_parts) < 2 and not sspec.get("reveal"):
                     enforce(f"shot {sid}: HOOK_SLOW — opening hook holds {dur:.2f}s (> 3.8s) on one angle — tighten hook cue or add sub_shots=[...]!")
-                elif dur > 4.0 and len(sub_parts) < 2 and not sspec.get("reveal") and not (is_storytime and _has_mid_media):
-                    if is_storytime and dur > 4.5:
-                        enforce(f"shot {sid} holds {dur:.2f}s (> 4.5s) in story-time without sub_shots or mid-shot media reveal — add sub_shots=[...] or media pop-in!")
-                    elif not is_storytime:
-                        enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> {dc.MAX_BEAT_S:.1f}s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
+                elif not is_storytime and len(sub_parts) < 2 and not sspec.get("reveal"):
+                    if dur > 4.0:
+                        enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> 4.0s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
+                    elif dur > dc.MAX_BEAT_S + 0.15:
+                        enforce_v3(f"shot {sid} holds one camera setup for {dur:.2f}s (> {dc.MAX_BEAT_S:.1f}s target) — shift scene/camera every 2-3s (split cue or add sub_shots=[...]!)")
+                elif is_storytime and dur > 4.5 and len(sub_parts) < 2 and not sspec.get("reveal") and not _has_mid_media:
+                    enforce(f"shot {sid} holds {dur:.2f}s (> 4.5s) in story-time without sub_shots or mid-shot media reveal — add sub_shots=[...] or media pop-in!")
+            elif dur is not None and dur > dc.MAX_BEAT_S + 0.15 and not is_storytime:
+                _sub_p = cam_spec.get("shots") or cam_spec.get("moves") or []
+                if len(_sub_p) < 2 and not sspec.get("reveal"):
+                    enforce_v3(f"shot {sid} holds one camera setup for {dur:.2f}s (> {dc.MAX_BEAT_S:.1f}s target) — shift scene/camera every 2-3s (split cue or add sub_shots=[...]!)")
 
             all_actors = cast | set(figs.keys())
             for cid in cast:
@@ -1003,6 +1065,80 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     enforce(f"autokey shot {sid}: STATUE_EXPR_ONLY — passive expr/badge/sunDisc alone leaves actors standing like statues; add walk/keys motion or a physical body act!")
                 elif not _is_closeup or not has_any_acts:
                     enforce(f"autokey shot {sid}: frozen mannequin shot (no acts, no walk/keys movement, no interactive FX) — animate the character or props!")
+            elif figs and not _held_beat and not _is_closeup and not has_motion and not _has_fx_hit:
+                # Reject stiff v3 scenes >= 42f where figures only do brief micro-nods/twitches without sustained gestures
+                _TRIVIAL_ACTS = {"nod", "twitch", "lookCam", "expr", "badge", "glowing", "tag", "doubleTake"}
+                _n_f = shot_frames.get(sid, int((dur or 2.5) * 30))
+                _subst = [
+                    a for a in _all_act_items
+                    if isinstance(a, dict) and str(a.get("kind") or "") not in _TRIVIAL_ACTS
+                ]
+                def _act_sustained(act_d: dict) -> bool:
+                    ln = act_d.get("len", 20)
+                    if isinstance(ln, (int, float)):
+                        return float(ln) >= 20
+                    return isinstance(ln, str) and bool(ln.strip())
+
+                _has_sustained = any(_act_sustained(a) for a in _subst) or len(_subst) >= 2
+                if _n_f >= 42 and not _has_sustained:
+                    enforce_v3(
+                        f"autokey shot {sid}: STIFF_IDLE_SCENE — {_n_f}f shot leaves characters standing stationary with only brief micro-nods/twitches! "
+                        "Add walk/keys locomotion, props/chests/doors motion, or sustained body acting (len >= 20)."
+                    )
+
+            # Logic & Continuity Guards: BARREL_FOR_CHEST, ARMLESS_HELD_MYSTERY, CREEPER_CAT_LOGIC
+            _ARMLESS_MOBS = {"creeper", "pig", "cow", "sheep", "chicken", "wolf", "cat", "ocelot", "bat", "llama", "trader_llama", "fox", "rabbit", "bee"}
+            _TINY_2D_DUST = {"gunpowder", "sugar", "flint", "bone_meal", "glowstone_dust", "redstone", "clay_ball", "wheat_seeds"}
+            if _cur_cue and re.search(r"\bchests?\b", _cur_cue) and not re.search(r"\bbarrels?\b", _cur_cue):
+                if any(isinstance(pr, dict) and str(pr.get("item") or "") == "barrel" for pr in (sspec.get("props") or [])) or any(isinstance(it, dict) and str(it.get("item") or "") == "barrel" for it in (raw.get("items") or [])):
+                    enforce_v3(
+                        f"autokey shot {sid}: BARREL_FOR_CHEST — narration says 'chest' while props uses item='barrel'! "
+                        "Never substitute a barrel for a chest; use props=[{'id':'box','chest':True,'at':[...],'keys':[...]}] or raw.chests."
+                    )
+            for _pr in (sspec.get("props") or []):
+                if isinstance(_pr, dict) and _pr.get("heldBy"):
+                    _h_id = str(_pr["heldBy"])
+                    _h_mob = str((_cast_map.get(_h_id) or {}).get("mob") or "")
+                    _h_it = str(_pr.get("item") or "")
+                    if _h_mob in _ARMLESS_MOBS and _h_it in _TINY_2D_DUST:
+                        enforce_v3(
+                            f"autokey shot {sid}: ARMLESS_HELD_MYSTERY — armless mob '{_h_id}' ({_h_mob}) floats ambiguous flat item '{_h_it}' in midair! "
+                            "Stage readable 3D props/blocks or delivery bundles (raw.items / chest / crate) instead."
+                        )
+            _creeper_ids = [fid for fid in figs if str((_cast_map.get(fid) or {}).get("mob") or "") == "creeper" and not (figs[fid] or {}).get("hidden")]
+            _cat_ids = [fid for fid in figs if str((_cast_map.get(fid) or {}).get("mob") or "") in ("cat", "ocelot") and not (figs[fid] or {}).get("hidden")]
+            if _creeper_ids and _cat_ids:
+                _calm_bond = bool(re.search(
+                    r"\b(?:trust(?:ed|s)?|curled|licked|pet(?:ted|s)?|fed|ate\s+(?:the\s+)?(?:cod|fish)|froze\s+in\s+silence|knelt\s+down|tamed)\b",
+                    _cur_cue,
+                ))
+                _FEAR_ACTS = {"panicJump", "fallBack", "backWalk", "scream", "headGrab", "twitch", "hurt"}
+                for _cat_id in _cat_ids:
+                    _cat_fv = figs[_cat_id] or {}
+                    _cat_p = _cat_fv.get("at") or ((_cat_fv.get("walk") or {}).get("via") or [None])[0]
+                    if not _is_v3(_cat_p):
+                        continue
+                    for _cr_id in _creeper_ids:
+                        _cr_fv = figs[_cr_id] or {}
+                        _cr_p = _cr_fv.get("at") or ((_cr_fv.get("walk") or {}).get("via") or [None])[0]
+                        if not _is_v3(_cr_p):
+                            continue
+                        _cdist = ((float(_cr_p[0]) - float(_cat_p[0])) ** 2 + (float(_cr_p[2]) - float(_cat_p[2])) ** 2) ** 0.5
+                        if _cdist > 4.2:
+                            continue
+                        _cr_acts = [str((a or {}).get("kind") or "") for a in (acts.get(_cr_id) or [])]
+                        _cr_exprs = [str((a or {}).get("expr") or "") for a in (acts.get(_cr_id) or []) if (a or {}).get("kind") == "expr"]
+                        _cr_walks = ((_cr_fv.get("walk") or {}).get("via") or [])
+                        _retreats = False
+                        if len(_cr_walks) >= 2 and _is_v3(_cr_walks[-1]):
+                            _end_d = ((float(_cr_walks[-1][0]) - float(_cat_p[0])) ** 2 + (float(_cr_walks[-1][2]) - float(_cat_p[2])) ** 2) ** 0.5
+                            _retreats = _end_d > _cdist + 0.5
+                        _has_fear = bool(set(_cr_acts) & _FEAR_ACTS) or any(e in ("shock", "worried", "sad") for e in _cr_exprs) or _retreats
+                        if not _calm_bond and not _has_fear:
+                            enforce_v3(
+                                f"autokey shot {sid}: CREEPER_CAT_LOGIC — creeper '{_cr_id}' stands/nods calmly {_cdist:.1f}m from cat '{_cat_id}' "
+                                "despite vanilla creeper terror of cats! Animate panicJump/fallBack/run fleeing away."
+                            )
 
             # Continuous CAST_POP & teleport (> 1.0m without cut=True) checks
             is_cut = bool(sspec.get("cut"))

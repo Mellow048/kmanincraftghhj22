@@ -475,7 +475,7 @@ def spread(words, start: float, end: float):
 
 
 # ----------------------------------------------------------------------------- build
-def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps: int, tail: float, lead: float, require_alignment: bool = False, max_pause: float = 0.43):
+def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps: int, tail: float, lead: float, require_alignment: bool = False, max_pause: float = 0.28):
     if estimate and require_alignment:
         sys.exit("--estimate is a draft; --require-alignment needs recordings.")
     if not estimate and np is None:
@@ -701,9 +701,9 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
     over = [g for g in int_gaps if max_pause > 0 and g[0] > max(0.55, max_pause + 0.15)]
     for g, w0, w1, at_s in over:
         print(f"  ! long internal pause {g:.2f}s at {at_s:.2f}s ({w0} -> {w1})")
-    long = [c for c in cues if c["end"] - c["start"] > 3.8]
+    long = [c for c in cues if c["end"] - c["start"] > 3.0]
     for c in long:
-        print(f"  ! {c['id']} runs {c['end']-c['start']:.1f}s (> 3.8s retention limit) — split into two cues OR use sub_shots=[...] in build_autokey.py!")
+        print(f"  ! {c['id']} runs {c['end']-c['start']:.1f}s (> 3.0s retention ceiling) — split into two cues OR use sub_shots=[...] in build_autokey.py!")
     if cues:
         h_dur = cues[0]["end"] - cues[0]["start"]
         h_words = len(spoken_words(cues[0]["text"]))
@@ -733,7 +733,7 @@ if __name__ == "__main__":
     b.add_argument("--wpm", type=float, default=255.0, help="target pace; the voice is sped up to reach it (default 255)")
     b.add_argument("--tempo", default="auto", help="'auto' (reach --wpm, at most x1.6), or a number such as 1.3")
     b.add_argument("--gap", type=float, default=0.10, help="seconds of air between two clips (default 0.10 for snappy Shorts pacing)")
-    b.add_argument("--max-pause", type=float, default=0.43, help="cap internal dead-air pauses at this many output seconds (0 = off; default 0.43 gives ~0.4-0.5s sentence breaks)")
+    b.add_argument("--max-pause", type=float, default=0.28, help="cap internal dead-air pauses at this many output seconds (0 = off; default 0.28 gives crisp <=0.3s breathing breaks)")
     b.add_argument("--estimate", action="store_true", help="no recordings yet: time the words from --wpm alone")
     b.add_argument("--require-alignment", action="store_true", help="stop before replacing any output if any recorded word needs an estimate")
     b.add_argument("--fps", type=int, default=30)

@@ -1056,7 +1056,7 @@ class ShotBuilder:
                 if it in ("chest", "trapped_chest", "ender_chest", "shulker_box"):
                     raise ValueError(
                         f"Shot {sid}: item='{it}' has a special renderer and crashes mc-stage (PROP_NOT_DRAWABLE)! "
-                        "Use item='barrel' for held/sliding crates, or props=[{'chest': True, ...}] / raw.chests=[...]."
+                        "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'keys': [...]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
                     )
                 clean_props.append(pd)
         props = clean_props
@@ -1065,7 +1065,7 @@ class ShotBuilder:
                 bad_it = raw_it["item"]
                 raise ValueError(
                     f"Shot {sid}: raw.items[{idx_it}] item='{bad_it}' has a special renderer and fails mc-stage (PROP_NOT_DRAWABLE)! "
-                    "Use item='barrel' for sliding/carried boxes, or raw.chests=[...]."
+                    "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'keys': [...]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
                 )
 
         # Auto-resolve "prev" coordinates/facing, tag/unarmed shorthands, walk["frames"] = [f0, f1], and "keys" start pos
@@ -1586,7 +1586,7 @@ class ShotBuilder:
         pjson = anim_dir / "project.json"
         if pjson.exists() and sids:
             cfg = json.loads(pjson.read_text(encoding="utf-8"))
-            cfg["frameworkVersion"] = 2
+            cfg["frameworkVersion"] = 3
             cfg["sections"] = {"1": [sids[0], sids[-1]]}
             pjson.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
 

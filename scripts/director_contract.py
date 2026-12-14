@@ -19,7 +19,7 @@ import re
 from pathlib import Path
 
 # tunables (the contract quotes these numbers; change them in one place)
-MAX_BEAT_S = 3.8              # hard ceiling for one visual setup
+MAX_BEAT_S = 3.0              # strict retention ceiling: visuals shift every 2-3s (use sub_shots for longer lines)
 MIN_MEANINGFUL_MOVE_M = 0.30  # a keyed move shorter than this is a "snap", not motion
 
 # --------------------------------------------------------------------------- narration parsing

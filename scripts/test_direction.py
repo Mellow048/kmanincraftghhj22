@@ -584,6 +584,119 @@ def fixture_prefabs_and_storytime_order(tmp: Path) -> None:
     )
 
 
+def fixture_v3_logic_motion_retention(tmp: Path) -> None:
+    from prefabs import build_cast, creeper_flee_cat, open_chest_prop, slide_item_across
+
+    # 1. Verify creeper_flee_cat & open_chest_prop helpers
+    cr_fig, cr_acts = creeper_flee_cat([-1.0, 0, 4], [1.5, 0, 4], flee_dist=3.0)
+    cc = open_chest_prop("box", [2.5, 0, 2.0])
+    _report(
+        "prefabs_v3_helpers",
+        cr_fig.get("gait") == "run"
+        and cr_fig["walk"]["via"][-1][0] < -1.0
+        and any(a["kind"] == "panicJump" for a in cr_acts)
+        and cc["chest"] is True
+        and bool(cc["open"]),
+    )
+
+    # 2. v3 preflight must FAIL on: HOOK_NO_TWIST, EARLY_SOLUTION, >3.15s beat, STIFF_IDLE_SCENE,
+    #    BARREL_FOR_CHEST, ARMLESS_HELD_MYSTERY, CREEPER_CAT_LOGIC
+    cast = build_cast({"kid": "creeper_kid", "adult": "creeper", "cat": "cat_red"})
+    p_bad = _project(
+        tmp,
+        "v3-all-traps",
+        [
+            "[01] Every single villager inside this village is a green creeper.",
+            "[02] Immediately the problem solved right away and everyone cheered calmly.",
+            "[03] My creeper friend stood calm with a chest while holding gunpowder.",
+            "[04] Neighbors nodded quietly next to the cat without leaving home.",
+        ],
+        {
+            "frameworkVersion": 3,
+            "cast": cast,
+            "shots": {
+                "01": _shot(
+                    cam={"shot": "wide", "subject": "kid"},
+                    figs={"kid": {"at": [0, 0, 4], "facing": 0}},
+                    acts={"kid": [{"kind": "nod", "f": 4, "n": 2}]},
+                ),
+                "02": _shot(
+                    cam={"shot": "two_shot", "subject": "kid"},
+                    figs={"kid": {"at": [0, 0, 4], "facing": 0}},
+                    acts={"kid": [{"kind": "wave", "f": 4, "len": 24}]},
+                ),
+                "03": _shot(
+                    cam={"shot": "three_quarter", "subject": "kid"},
+                    figs={"kid": {"at": [0, 0, 4], "facing": -85}},
+                    acts={"kid": [{"kind": "reach", "f": 4, "len": 24, "target": [1, 1, 4]}]},
+                    props=[
+                        {"id": "fake-chest", "item": "barrel", "at": [1, 0, 4]},
+                        {"id": "dust", "item": "gunpowder", "heldBy": "kid"},
+                    ],
+                ),
+                "04": _shot(
+                    cam={"shot": "hero", "subject": "two:adult,cat"},
+                    figs={"adult": {"at": [0, 0, 4], "facing": -85, "look": "cat"}, "cat": {"at": [1.8, 0, 4], "facing": 85}},
+                    acts={"adult": [{"kind": "nod", "f": 4, "n": 2}], "cat": [{"kind": "sit", "f": 0, "len": 30}]},
+                ),
+            },
+        },
+        duration=3.45,
+    )
+    f_bad, _ = check(p_bad)
+    j = "\n".join(f_bad)
+    _report(
+        "v3_hard_gates_fire",
+        "HOOK_NO_TWIST" in j
+        and "EARLY_SOLUTION" in j
+        and "STIFF_IDLE_SCENE" in j
+        and "BARREL_FOR_CHEST" in j
+        and "ARMLESS_HELD_MYSTERY" in j
+        and "CREEPER_CAT_LOGIC" in j
+        and "> 3.0s target" in j,
+        j,
+    )
+
+    # 3. Valid v3 creeper_flee_cat + open_chest_prop shot must pass 0 FAIL
+    p_ok = _project(
+        tmp,
+        "v3-valid-creeper",
+        [
+            "[01] We creepers deliver crates in town until I heard a loud meow!",
+            "[02] Our creeper panicked away while I opened the chest and slid fish out.",
+        ],
+        {
+            "frameworkVersion": 3,
+            "cast": cast,
+            "shots": {
+                "01": _shot(
+                    cam={"shot": "three_quarter", "subject": "kid"},
+                    figs={"kid": {"walk": {"via": [[-1, 0, 4], [0, 0, 4]], "start": 0, "speed": 0.08}, "facing": -85}},
+                    acts={"kid": [{"kind": "panicJump", "f": 12, "len": 12}, {"kind": "expr", "f": 10, "expr": "shock"}]},
+                ),
+                "02": _shot(
+                    cam={"shot": "two_shot", "subject": "two:adult,cat"},
+                    figs={
+                        "kid": {"at": "prev", "facing": -45},
+                        "adult": cr_fig,
+                        "cat": {"at": [1.5, 0, 4], "facing": 85},
+                    },
+                    acts={
+                        "kid": [{"kind": "reach", "f": 4, "len": 20, "target": [2.5, 0.5, 2.0]}],
+                        "adult": cr_acts,
+                        "cat": [{"kind": "bounce", "f": 4, "len": 24}],
+                    },
+                    props=[cc],
+                    raw={"items": [slide_item_across("cod", [2.5, 1.0, 2.0], [1.6, 0.3, 3.8], f=10)]},
+                ),
+            },
+        },
+        duration=2.8,
+    )
+    f_ok, _ = check(p_ok)
+    _report("v3_valid_creeper_clean", len(f_ok) == 0, "\n  ".join(f_ok))
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -607,10 +720,11 @@ def main() -> int:
                 fn()
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
-        try:
-            fixture_prefabs_and_storytime_order(tmp)
-        except Exception:
-            _report("fixture_prefabs_and_storytime_order", False, traceback.format_exc())
+        for fn in (fixture_prefabs_and_storytime_order, fixture_v3_logic_motion_retention):
+            try:
+                fn(tmp)
+            except Exception:
+                _report(fn.__name__, False, traceback.format_exc())
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

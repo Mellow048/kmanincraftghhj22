@@ -1,43 +1,32 @@
 # Hook & Retention Blueprint (`HOOK-AND-RETENTION-GUIDE.md`)
 
-> **Use across ALL 4 channels (`in-this-town`, `explainer`, `server-lore`, `story-time`).** Even `30–40 AA` models hit high watch-through when every shot follows these concrete mechanics instead of slow documentaries or AI narration fluff.
+> **Mandatory on ALL `frameworkVersion >= 3` projects (`in-this-town`, `explainer`, `server-lore`, `story-time`).** Preflight (`preflight.py`) hard-blocks slow hooks, >3.1s static camera holds, early problem-solving, chest-to-barrel swaps, stiff motionless shots, and creeper-cat logic errors.
 
 ---
 
-## 1. The First `0–3s` Hook (`Shot 01` Must Land Immediately!)
+## 1. The `0–3s` Slap-In Hook + Chain-of-Hooks Spine
 
-- **Throw the weird conflict or irony in Shot 01 — NEVER clear your throat.**
-  - **Ban:** *"Welcome back"*, *"Have you ever wondered"*, *"Meet Paul"*, *"In today's video"*, *"Throughout history"*, *"Nobody knew why nobody liked..."*
-  - **Use:**
-    - **`in-this-town`:** *"In this town, even my shadow wasn't allowed outside."* (Show vampire kid peeking into glaring `sunDisc`, immediately pulling burned leg back!)
-    - **`explainer`:** *"Why did one loaf of bread jump from 10 emeralds to 20 overnight?"* (Show `BREAD 10 -> 20` sign + shocked Paul!)
-    - **`server-lore`:** *"Every single day, Mateo joined spawn and never said a word — he just crouched like this."* (`chatHud` + live crouch bobs!)
-    - **`story-time`:** *"Before giving away an entire private island, Jimmy spent years making 20-view Minecraft videos nobody clicked."* (Fast alternate: `card` photo + kid grinding `DeskComputer`!)
-- **Hook Length Rule:** Keep Shot 01 **`<= 16 words` and `<= 3.5s`** (or split with `sub_shots`), with physical animation or interactive HUD already moving at Frame 0!
-
----
-
-## 2. Eliminating Mid-Video Retention Drops
-
-1. **Zero Static Camera Holds Past `3.8s`:**
-   - Every spoken beat `> 3.8s` **MUST** include `sub_shots=[...]` (minimum 2 framing angles) OR a mid-shot `media` overlay (`from > 0`) OR split into 2 short lines in `narration.md`.
-2. **Never Repeat the Same Angle 3 Times in a Row:**
-   - Alternate cleanly: `three_quarter` -> `over_shoulder` -> `two_shot` / `reaction_closeup` -> `wide` / `high_angle` / `follow_rear`.
-   - Use `prefabs` (`villagers_dance_joy`, `crowd_gasp_and_scatter`, `chest_open_jump`, `golem_defend_and_heal`) instead of coding stiff single-pose shots.
-3. **Strict Show-Don't-Tell Lock (Zero "Trust Me Bro" Lines):**
-   - If the narrator says **door**, animate `doors` (`door_open_peek`).
-   - If the narrator says **chest**, animate `chests` (`chest_open_jump`).
-   - If the narrator says **carried / slid / threw**, animate `items` (`slide_item_across`) or `heldBy` — never leave plates glued motionless!
-   - If the narrator says **sunlight burned / rain started / sad / happy**, trigger `sunDisc` + `hurtFlash` / `storm` / `expr` + body act (`sad` / `happy_tears` / `headDrop` / `panicJump`).
-4. **Never Ruin Emotional Peaks With Early Subscribe Prompts:**
-   - Save *"Subscribe"* / `endToast` ONLY for the **final 1–2 shots** AFTER the emotional resolution lands and a real silent pause (`# clip ... wait 1.3`) has breathed!
-   - When switching to sad music (`assets/music/in_this_town_sad.m4a` or `up_sad.m4a`, `"loop": false`), **let it carry through the forgiveness/ending** rather than jerking back to upbeat bouncy tracks.
+- **Never waste Shot `01` on boring setup (*"Every single villager in town is a creeper."*).** Establish **WHERE we are + WHAT we're doing + THE WEIRD TWIST** all inside the first **`3.0–3.5 seconds`**:
+  - **GOOD:** *"In this town we creepers live in a cave and deliver gunpowder door-to-door — then one day I heard a meow!"* (`0–1.7s` active gunpowder delivery -> `1.7–3.4s` sudden stop & shock meow at cave entrance!)
+  - **GOOD (`explainer`):** *"Why did one loaf of bread double to twenty emeralds overnight?"* (`BREAD 10 -> 20` sign + shocked shopkeeper!)
+  - **GOOD (`server-lore`):** *"Every day Mateo joined spawn silently and only crouched hello."* (`chatHud` + live crouch!)
+- **Hook -> Hook -> Hook (NEVER Solve Early!):**
+  - Do **NOT** solve the conflict in Shot 02–03 (`EARLY_SOLUTION` fails `preflight.py`!).
+  - Chain open curiosity loops: **Weird Event -> Why Am I Even Doing This? -> Near-Discovery Lie -> Worse Trap / Crisis -> Emotional Climax -> Earned Payoff.**
 
 ---
 
-## 3. Channel Speed Checklist
+## 2. Retention Timing & Motion Rules
 
-- **`in-this-town`:** Organic curved multi-zone neighborhood (`build_organic_village`), real interiors (`build_house_interior`), real cavern tiers (`build_cavern_village`), natural kid-simple narration (`WHOlESOME-STORY-CRAFT.md`), vanilla lore accuracy (`MINECRAFT-LORE-TRUTHS.md`).
-- **`explainer`:** Daylight `explainer-clean`, visual numbers on EVERY claim (`worldMarks`, `signs`, `texts`), exact Shot 01 == Last Shot loop match!
-- **`server-lore`:** Crisp `server-shaders`, live `chatHud` + `tag`, reaction closeups inside `2.2m`, genuine `sad` -> `happy_tears`, warm group reunion + `endToast`.
-- **`story-time` (`16:9`):** Never lecture over static B-roll! Cycle **Voxel Desk/Reenactment -> Card/Split Proof -> <=6s Fair-Use Muted Clip -> Scale Visual**. Keep custom screens neutral or era-authentic (`desk_computer_play`).
+1. **Change Visual Framing Every `2–3s` (`MAX_BEAT_S = 3.0`):**
+   - Any non-StoryTime shot running `> 3.15s` **MUST** split the cue OR add `sub_shots=[...]` (2+ distinct angles!).
+   - **`narration.py` `--max-pause 0.28`:** Keep breathing breaks `<= 0.3s` across dialogue; reserve `wait 1.2` strictly for the single emotional reveal pause.
+2. **Never Ship Stiff / Statue Shots (`STIFF_IDLE_SCENE`):**
+   - Do NOT freeze actors across `1.4s+` shots with only a quick `"nod"`, `"twitch"`, or `"expr"` (`Mob.tsx` also adds subtle organic breathing, **never** excuse for motionless staging!).
+   - Use continuous `walk_path` / `run_path`, animated `doors`/`chests`, physical item throws/slides (`slide_item_across`), or sustained `>= 20f` gestures (`talk`, `present`, `point`, `kneel`, `golemSmash`, `villagers_dance_joy`).
+3. **Never Substitute Props or Break Vanilla Mob Logic:**
+   - **Never use `item='barrel'` when narration says `chest`** (`BARREL_FOR_CHEST`)! Use `chest_carry_slide("box", ...)` (`{"id": "box", "chest": True, ...}`) or `raw.chests`.
+   - **Never float tiny 2D dust (`gunpowder`, `sugar`, `flint`) on armless mobs** (`creeper`, `pig`, `cat` — `ARMLESS_HELD_MYSTERY`); stage recognizable 3D crates/blocks or ground drops.
+   - **Enforce Vanilla Creeper Terror (`CREEPER_CAT_LOGIC`):** Any `creeper` near an unhidden `cat` BEFORE an explicit trust/feeding moment MUST panic/retreat (`creeper_flee_cat`, `panicJump`, `shock`/`worried`) — never stand nodding calmly beside a cat!
+4. **Never Interrupt Climax With Mid-Story Subscribe Prompts (`PREMATURE_CTA`):**
+   - Save *"Subscribe"* / `endToast` strictly for the final 1–2 shots. Let sad music (`loop: false`) finish the emotional arc cleanly.

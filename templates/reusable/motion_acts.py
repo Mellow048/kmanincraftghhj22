@@ -413,6 +413,50 @@ def desk_computer_play(
     return {"fig": fig, "acts": acts, "computer": comp}
 
 
+def open_chest_prop(
+    prop_id: str,
+    at: list[float],
+    *,
+    open_at: int = 4,
+    hold_until: int = 40,
+    scale: float = 1.0,
+) -> dict:
+    """Create a schema-valid interactive 3D Minecraft chest prop (NEVER swap a chest for 'barrel'!)."""
+    return {
+        "id": str(prop_id),
+        "chest": True,
+        "at": _pt3(at),
+        "scale": float(scale),
+        "open": [[max(0, int(open_at) - 1), 0], [max(1, int(open_at) + 5), 0.85], [max(int(open_at) + 8, int(hold_until)), 0.85]],
+    }
+
+
+def creeper_flee_cat(
+    creeper_pos: list[float],
+    cat_pos: list[float],
+    *,
+    f_react: int = 4,
+    flee_dist: float = 3.2,
+    speed: float = 0.135,
+) -> tuple[dict, list[dict]]:
+    """Authentic vanilla Minecraft reaction: creeper panics and sprints/recoils away from a cat."""
+    cp = _pt3(creeper_pos)
+    kp = _pt3(cat_pos)
+    dx, dz = cp[0] - kp[0], cp[2] - kp[2]
+    d = math.hypot(dx, dz) or 1.0
+    dest = [
+        round(cp[0] + (dx / d) * flee_dist, 3),
+        cp[1],
+        round(cp[2] + (dz / d) * flee_dist, 3),
+    ]
+    fig = run_path([cp, dest], start=int(f_react) + 6, speed=speed, facing=face_yaw(cp, kp))
+    acts = [
+        {"kind": "panicJump", "f": int(f_react), "len": 12},
+        {"kind": "expr", "f": max(0, int(f_react) - 1), "expr": "shock"},
+    ]
+    return fig, acts
+
+
 def storytime_media_overlay(
     src: str,
     *,
