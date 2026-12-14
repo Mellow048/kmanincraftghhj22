@@ -76,7 +76,7 @@ def build_sets(proj_dir: Path) -> None:
 
 def build_autokey(proj_dir: Path) -> None:
     spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
-    sb = ShotBuilder("in-this-town")
+    sb = ShotBuilder("in-this-town", slug=proj_dir.name)
 
     # 01 HOOK: 3/4 Face Close-up on Girl + glass floor rule crack tease
     bfx0, oln0 = ShotBuilder.floor_crack(2, 0, 5, 2, f=16, color="#4dd2ff")

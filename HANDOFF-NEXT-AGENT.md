@@ -1,3 +1,5 @@
+> **DEPRECATED HISTORICAL NOTE (2026-11 archive):** Do NOT follow instructions in this file — read [AGENTS.md](AGENTS.md) and [docs/retention/DIRECTOR-CONTRACT.md](docs/retention/DIRECTOR-CONTRACT.md) instead.
+
 # HANDOFF — piglin film (`in-this-town-i-ran-from-the-sun`)
 
 Written at commit `c64d111`, branch `arena/9ccdfbe6-kmanincraftghhj22`.

@@ -13,6 +13,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
@@ -26,7 +27,8 @@ const concArg = args.find((a) => a.startsWith("--concurrency="));
 const QUICK = args.includes("--quick");
 const RESUME = args.includes("--resume");
 const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) : 0.22;
-const CONCURRENCY = Math.max(1, Math.min(3, concArg ? Number(concArg.split("=")[1]) || 2 : 2));
+const DEFAULT_CONC = os.cpus().length <= 4 ? 1 : 2;
+const CONCURRENCY = Math.max(1, Math.min(3, concArg ? Number(concArg.split("=")[1]) || DEFAULT_CONC : DEFAULT_CONC));
 const ONLY_SHOTS = shotsArg ? new Set(shotsArg.split("=")[1].split(",").map((s) => s.trim()).filter(Boolean)) : null;
 
 if (!target) {

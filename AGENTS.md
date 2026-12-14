@@ -2,6 +2,14 @@
 
 **Universal Reading Order (Never brute-force read all docs):** Read [docs/retention/DIRECTOR-CONTRACT.md](docs/retention/DIRECTOR-CONTRACT.md) FIRST + [docs/retention/MINECRAFT-LORE-TRUTHS.md](docs/retention/MINECRAFT-LORE-TRUTHS.md) (vanilla mob truths — no fake Piglin-sun lore!) — it lists the 12 laws (mouths move on dialogue, named things are on screen, no snap, no statue, no >3.8s setup) and the exact `preflight.py` message each one produces. Then this sheet -> [HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md](topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md) (for `in-this-town`) -> ONE `topics/<topic>/README.md` -> [Universal Story Director MAP](docs/story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md) -> [HOW-TO-WRITE-A-SCRIPT.md](docs/retention/HOW-TO-WRITE-A-SCRIPT.md) -> [STORYTELLING-MAP.md](docs/retention/STORYTELLING-MAP.md) -> [CAMERA-MAP.md](docs/retention/CAMERA-MAP.md) -> open ONLY the exact file in the **[Universal Router in README.md](README.md)** matching your task/symptom.
 
+## 0. Five Copy-Paste Safety Recipes (Never Repeat These Mistakes!)
+
+1. **Crates / Chests:** NEVER pass `item="chest"` (crashes `PROP_NOT_DRAWABLE`) — use `item="barrel"` for held/sliding crates, and `props=[{"chest": True, ...}]` / `raw={"chests": [{"at": [ix, iy, iz], "facing": "west", "open": [[0, 0], ["@open", 0.9]]}]}` for opening chests.
+2. **Jumping Over Chests (`CHEST_PHASE` + `FLOAT`):** Never lerp diagonally through a chest box (`cx ± 0.44 * scale`). Use **`ShotBuilder.chest_leap(from_at, chest_at, land_at, ...)`** (climbs straight up outside `±0.55m` BEFORE entering, and `ShotBuilder` auto-tags `airborne:<id>@0-end`).
+3. **Indoor House Sets (No Hills Inside Bedrooms):** Always call **`st.add_interior_subfloor(x0, z0, x1, z1)`** (or `Stage.add_house_interior(...)`) — wood planks without a `y=-2` stone/cobblestone subfloor cause `backdropLand.ts` to grow exterior grass hills inside your rooms (`INTERIOR_HILL_LEAK`).
+4. **Fires, Water Reflections & Rain:** `fires` MUST use `[{"cells": [[x, y, z], ...], "f0": ..., "life": ...}]` (never `"at"/"f"/"len"`); reflection cues MUST set `raw={"waterReflections": ...}`; rain/storm cues MUST set `raw={"storm": ...}`.
+5. **Rendering Rule (Owner Machine):** NEVER run full MP4 Chromium renders locally — dispatch `.github/workflows/render.yml` on GitHub Actions! (`smoke_render.mjs` defaults to `--concurrency=1` on `<=4` core machines; use `npm run stage -- <CompId>` which runs BOTH `preflight` + `mccheck/gate` + post-stage `preflight`!)
+
 ## 1. Non-Negotiable Pipeline (All Channels)
 
 1. **Bootstrap once**: `npm run setup:assets` (auto-runs inside `stage_composition.py` if missing).

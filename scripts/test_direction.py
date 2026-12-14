@@ -390,6 +390,56 @@ def fixture_statue_expr_and_anatomy(tmp: Path) -> None:
     )
 
 
+def fixture_weak_model_traps(tmp: Path) -> None:
+    """Catch chest item crashes, chest-phasing, reflection/storm lies, camera reuse, fires.cells, and indoor hill leaks."""
+    # 1) chest_phase horizontal walk + invalid fires + reflection/storm lies + camera reuse + chest item
+    bad_shots = {}
+    for sid, txt in (
+        ("01", "I stared at my reflection in the pond while pouring rain hit the village."),
+        ("02", "The fire blazed up as I carried the chest."),
+        ("03", "I kept looking around nervously."),
+    ):
+        bad_shots[sid] = _shot(
+            cam={"shot": "medium", "subject": "hero", "azimuth": 15},
+            figs={"hero": {"at": [0, 0, 0], "facing": 0, "look": [2, 1, 2],
+                           "keys": [{"f": 0, "at": [0, 0, 0]}, {"f": 10, "at": [2.0, 0, 2.0]}] if sid == "02" else []}},
+            props=[{"id": "c1", "chest": True, "at": [2.0, 0.0, 2.0], "facing": 0}] + ([{"id": "b1", "item": "chest", "heldBy": "hero"}] if sid == "02" else []),
+            raw={"fires": [{"at": [1, 0, 1]}]} if sid == "02" else {},
+        )
+    autokey = {"cast": BASE_CAST, "maxCuts": 6, "shader": "default", "cameraStyle": "in-this-town", "shots": bad_shots}
+    proj = _project(tmp, "fixture-weak-traps", [
+        "I stared at my reflection in the pond while pouring rain hit the village.",
+        "The fire blazed up as I carried the chest.",
+        "I kept looking around nervously.",
+    ], autokey)
+    # Write a roofed plank interior set WITHOUT y=-2 subfloor or outer collar -> INTERIOR_HILL_LEAK
+    ops = [
+        {"op": "fill", "from": [0, -1, 0], "to": [7, -1, 7], "block": "dark_oak_planks"},
+        {"op": "fill", "from": [0, 4, 0], "to": [7, 4, 7], "block": "oak_planks"},
+    ]
+    (proj / "sets" / "town-day.voxel.json").write_text(json.dumps({"palette": {"a": "dark_oak_planks", "b": "oak_planks"}, "sky": {"preset": "day"}, "ops": ops}), encoding="utf-8")
+    fails, _ = check(proj)
+    sb_chest_ok = False
+    try:
+        sb_t = ShotBuilder("in-this-town")
+        sb_t.add_shot("01", figs={"hero": {"at": [0, 0, 0], "facing": 0}}, props=[{"id": "x", "item": "chest", "heldBy": "hero"}], card="test")
+    except ValueError:
+        sb_chest_ok = True
+    leap = ShotBuilder.chest_leap([-1.5, 0, 2.5], [-0.5, 0, 2.5], [-0.5, 0.62, 2.5])
+    has_refl = any("WATER_REFLECTION_MISMATCH" in f for f in fails)
+    has_storm = any("STORM_MISMATCH" in f for f in fails)
+    has_phase = any("CHEST_PHASE" in f for f in fails)
+    has_fire = any("fires[0] requires non-empty 'cells'" in f for f in fails)
+    has_cam = any("CAMERA_REUSE" in f for f in fails)
+    has_leak = any("INTERIOR_HILL_LEAK" in f for f in fails)
+    ok = has_refl and has_storm and has_phase and has_fire and has_cam and has_leak and sb_chest_ok and len(leap["keys"]) == 5 and leap["keys"][1]["at"][0] == leap["keys"][2]["at"][0]
+    _report(
+        "block chest item, CHEST_PHASE, fires, CAMERA_REUSE, reflection/storm lies, & interior hill leak",
+        ok,
+        f"refl={has_refl} storm={has_storm} phase={has_phase} fire={has_fire} cam={has_cam} leak={has_leak} sb_chest={sb_chest_ok}\n" + "\n".join(fails),
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -401,6 +451,7 @@ def main() -> int:
             fixture_law2_and_possessive_mine, fixture_law12_deadpan_emotion,
             fixture_zone_camping, fixture_ai_slop_and_vanished,
             fixture_storytime_rules, fixture_statue_expr_and_anatomy,
+            fixture_weak_model_traps,
         ]
         for fn in run:
             try:

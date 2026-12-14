@@ -52,7 +52,7 @@ def build_sets(proj_dir: Path) -> None:
 
 def build_autokey(proj_dir: Path) -> None:
     spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
-    sb = ShotBuilder("server-lore")
+    sb = ShotBuilder("server-lore", slug=proj_dir.name)
 
     # 01 HOOK: Mateo joins spawn silently and crouches to greet everyone (no dialogue needed)
     sb.add_shot(

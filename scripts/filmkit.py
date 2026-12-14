@@ -296,5 +296,10 @@ class Film:
         d.update(kw)
         return d
 
+    @staticmethod
+    def chest_leap(from_at: list[float], chest_at: list[float], land_at: list[float], **kw) -> dict:
+        """Jump-over-rim chest arc helper (delegates to ShotBuilder.chest_leap)."""
+        return ShotBuilder.chest_leap(from_at, chest_at, land_at, **kw)
+
     def write(self, proj_dir: Path) -> Path:
         return self.sb.write(proj_dir)

@@ -297,6 +297,25 @@ class Stage:
             self.fill(x0 + 4, -1, path_z[0], x1 - 4, -1, path_z[1], path_block)
         return self
 
+    def add_interior_subfloor(
+        self,
+        x0: int,
+        z0: int,
+        x1: int,
+        z1: int,
+        *,
+        subfloor: str = "cobblestone",
+        collar_block: str = "stone",
+        collar: int = 4,
+    ) -> "Stage":
+        """Lay solid y=-2 ground subfloor + outer y=-1 perimeter collar so backdropLand.ts never injects grass hills into rooms."""
+        xa, xb = sorted((int(x0), int(x1)))
+        za, zb = sorted((int(z0), int(z1)))
+        if collar > 0:
+            self.fill(xa - collar, -1, za - collar, xb + collar, -1, zb + collar, collar_block)
+        self.fill(xa, -2, za, xb, -2, zb, subfloor)
+        return self
+
     def add_trees(self, xs: list[int] | tuple[int, ...], z: int = -9, h: int = 5) -> None:
         if z > -6:
             raise ValueError(f"Trees must be at z <= -6 so foliage stays behind buildings (got z={z}).")
@@ -875,6 +894,48 @@ class ShotBuilder:
                      "color": color, "f": f if isinstance(f, int) else 12, "width": 0.04}]
         return blockfx, outlines
 
+    @staticmethod
+    def chest_leap(
+        from_at: list[float],
+        chest_at: list[float],
+        land_at: list[float],
+        *,
+        start_f: int = 0,
+        takeoff_f: int | str = "@open",
+        peak_f: int | str = "end-6",
+        end_f: int | str = "end",
+        facing: float | None = None,
+        facing_to: float | None = None,
+        lift_y: float = 1.12,
+        peak_y: float = 1.34,
+    ) -> dict:
+        """Build collision-safe chest/fence leap keys (climbs steeply OUTSIDE ±0.55m rim before arcing inside, avoiding CHEST_PHASE & FLOAT)."""
+        fa = [round(float(v), 3) for v in from_at]
+        ca = [round(float(v), 3) for v in chest_at]
+        la = [round(float(v), 3) for v in land_at]
+        dx, dz = ca[0] - fa[0], ca[2] - fa[2]
+        dist = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / dist, dz / dist
+        rim_dist = min(max(0.88, dist - 0.15), 1.05) if dist > 0.95 else 0.92
+        tx = round(ca[0] - ux * rim_dist, 3)
+        tz = round(ca[2] - uz * rim_dist, 3)
+        mx = round(0.5 * (tx + la[0]), 3)
+        mz = round(0.5 * (tz + la[2]), 3)
+        f_approach = facing if facing is not None else round(-math.degrees(math.atan2(dx, dz)), 1)
+        f_end = facing_to if facing_to is not None else f_approach
+        lift = round(max(fa[1] + lift_y, float(lift_y)), 3)
+        return {
+            "at": fa,
+            "facing": f_approach,
+            "keys": [
+                {"f": start_f, "at": fa, "facing": f_approach},
+                {"f": takeoff_f, "at": [tx, fa[1], tz], "facing": f_approach},
+                {"f": f"{takeoff_f}+3" if isinstance(takeoff_f, str) else int(takeoff_f) + 3, "at": [tx, lift, tz], "facing": f_approach},
+                {"f": peak_f, "at": [mx, round(float(peak_y), 3), mz], "facing": f_approach},
+                {"f": end_f, "at": la, "facing": f_end},
+            ],
+        }
+
     def _mean_x(self, figs: dict) -> float | None:
         xs = []
         for spec in figs.values():
@@ -972,8 +1033,20 @@ class ShotBuilder:
             else:
                 if it and not re.fullmatch(r"[a-z0-9_]+", it):
                     raise ValueError(f"Shot {sid}: prop item '{it}' must match ^[a-z0-9_]+$ for VoxelSet validation.")
+                if it in ("chest", "trapped_chest", "ender_chest", "shulker_box"):
+                    raise ValueError(
+                        f"Shot {sid}: item='{it}' has a special renderer and crashes mc-stage (PROP_NOT_DRAWABLE)! "
+                        "Use item='barrel' for held/sliding crates, or props=[{'chest': True, ...}] / raw.chests=[...]."
+                    )
                 clean_props.append(pd)
         props = clean_props
+        for idx_it, raw_it in enumerate(raw.get("items") or []):
+            if isinstance(raw_it, dict) and raw_it.get("item") in ("chest", "trapped_chest", "ender_chest", "shulker_box"):
+                bad_it = raw_it["item"]
+                raise ValueError(
+                    f"Shot {sid}: raw.items[{idx_it}] item='{bad_it}' has a special renderer and fails mc-stage (PROP_NOT_DRAWABLE)! "
+                    "Use item='barrel' for sliding/carried boxes, or raw.chests=[...]."
+                )
 
         # Auto-resolve "prev" coordinates/facing, tag/unarmed shorthands, walk["frames"] = [f0, f1], and "keys" start pos
         for fid, fspec in figs.items():
@@ -1214,6 +1287,11 @@ class ShotBuilder:
             if len(via) >= 2 and any(abs(via[i][1] - via[0][1]) > 0.4 for i in range(1, len(via))):
                 if not any(t.startswith(f"airborne:{fid}@") for t in tags):
                     tags.append(f"airborne:{fid}@0-end")
+            fk_pts = [k.get("at") for k in (fspec.get("keys") or []) if isinstance(k, dict) and isinstance(k.get("at"), (list, tuple)) and len(k.get("at")) == 3]
+            if len(fk_pts) >= 3:
+                ys = [float(p[1]) for p in fk_pts]
+                if max(ys) > max(ys[0], ys[-1]) + 0.35 and not any(t.startswith(f"airborne:{fid}@") for t in tags):
+                    tags.append(f"airborne:{fid}@0-end")
         if tags:
             raw["tags"] = tags
 
@@ -1233,9 +1311,22 @@ class ShotBuilder:
             cam_obj["blend"] = blend
         if sub_shots:
             cam_overrides = dict(cam_overrides or {})
-            cam_overrides["shots"] = [dict(ss) for ss in sub_shots]
-            for i in range(len(sub_shots) - 2):
-                p0, p1, p2 = sub_shots[i].get("shot"), sub_shots[i + 1].get("shot"), sub_shots[i + 2].get("shot")
+            norm_sub = []
+            for ss in sub_shots:
+                d_ss = dict(ss)
+                for sk, ck in (
+                    ("azimuth_to", "azimuthTo"),
+                    ("elevation_to", "elevationTo"),
+                    ("fov_to", "fovTo"),
+                    ("roll_to", "rollTo"),
+                    ("size_to", "sizeTo"),
+                ):
+                    if sk in d_ss and ck not in d_ss:
+                        d_ss[ck] = d_ss.pop(sk)
+                norm_sub.append(d_ss)
+            cam_overrides["shots"] = norm_sub
+            for i in range(len(norm_sub) - 2):
+                p0, p1, p2 = norm_sub[i].get("shot"), norm_sub[i + 1].get("shot"), norm_sub[i + 2].get("shot")
                 if p0 and p0 == p1 == p2:
                     raise ValueError(f"Shot {sid}: sub_shots repeats '{p0}' 3 times in a row — vary sub-shot framing!")
         if cam_overrides:
@@ -1425,6 +1516,21 @@ class ShotBuilder:
             self._last_x = cur_x
 
     def write(self, proj_dir: Path) -> Path:
+        # Backfill spoken dialogue auto-talk even if ShotBuilder was constructed without `slug=`
+        if not self._cues and (proj_dir / "narration.md").is_file():
+            cues = dc.parse_narration(proj_dir / "narration.md")
+            for sid, sentry in self.shots.items():
+                cue_txt = cues.get(sid)
+                raw = sentry.get("raw") or {}
+                acts = sentry.get("acts") or {}
+                figs = sentry.get("figs") or {}
+                if cue_txt and dc.quotes_are_spoken(cue_txt) and not raw.get("no_auto_talk"):
+                    if not any(a.get("kind") == "talk" for al in acts.values() for a in (al or [])):
+                        guess = self._framed_actor((sentry.get("cam") or {}).get("subject"), figs)
+                        if guess:
+                            acts.setdefault(guess, []).append({"f": 0, "kind": "talk", "len": 9999})
+                            sentry["acts"] = acts
+                            print(f"[safecraft] Shot {sid}: auto-added 'talk' to '{guess}' (dialogue line, no mouth keyed).")
         if len(self.shots) >= 12 and self._zone_counts:
             top_cnt = max(self._zone_counts.values())
             if top_cnt > max(4, int(len(self.shots) * 0.45)):

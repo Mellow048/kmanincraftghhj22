@@ -16,6 +16,17 @@ import { resolve } from "node:path";
 
 const REPO = resolve(import.meta.dirname, "..");
 const STAGER_DEFAULTS = { at: null, heldBy: null, facing: 0 };
+const SPECIAL_RENDERER_HINTS = {
+  chest: "use item='barrel' for held/sliding crates, or props=[{chest:true, ...}] / raw.chests",
+  trapped_chest: "use item='barrel' or props=[{chest:true, ...}]",
+  ender_chest: "use item='barrel' or props=[{chest:true, ...}]",
+  shulker_box: "use item='barrel' or oak_planks",
+};
+
+const manifestPath = resolve(REPO, "mc-assets", "manifest.json");
+const manifestItems = existsSync(manifestPath)
+  ? (JSON.parse(readFileSync(manifestPath, "utf8")).items || {})
+  : {};
 
 let PropPlacement;
 try {
@@ -27,6 +38,17 @@ try {
 if (!PropPlacement) {
   console.error("check_props: schema did not export PropPlacement");
   process.exit(2);
+}
+
+function itemDrawError(itemName) {
+  if (!itemName || !manifestItems || !Object.keys(manifestItems).length) return null;
+  const meta = manifestItems[itemName];
+  if (!meta) return `item "${itemName}" is not in mc-assets/manifest.json`;
+  if (!meta.blockModel && !(meta.layers && meta.layers.length)) {
+    const hint = SPECIAL_RENDERER_HINTS[itemName] || "use a normal drawable item or block prop";
+    return `item "${itemName}" is NOT drawable (${meta.kind || "special"} renderer; crashes mc-stage with PROP_NOT_DRAWABLE) — ${hint}`;
+  }
+  return null;
 }
 
 function check(slug) {
@@ -49,6 +71,19 @@ function check(slug) {
           .map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`)
           .join("; ");
         console.error(`  shot ${sid} prop '${raw.id}': ${why}`);
+      }
+      const dErr = itemDrawError(raw.item);
+      if (dErr) {
+        bad += 1;
+        console.error(`  shot ${sid} prop '${raw.id}': ${dErr}`);
+      }
+    }
+    for (const [idx, it] of ((shot.raw && shot.raw.items) || []).entries()) {
+      if (!it || typeof it !== "object" || !it.item) continue;
+      const dErr = itemDrawError(it.item);
+      if (dErr) {
+        bad += 1;
+        console.error(`  shot ${sid} raw.items[${idx}]: ${dErr}`);
       }
     }
   }

@@ -64,7 +64,7 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     # Fast schema & FX preflight BEFORE staging voxels
     pf = ROOT / "scripts" / "preflight.py"
     if pf.is_file():
-        subprocess.run([sys.executable, str(pf), slug], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(pf), slug, "--pre-stage"], cwd=ROOT, check=True)
 
     # Stage every voxel set in projects/<slug>/sets/*.voxel.json
     stage_root = ROOT / "public" / "mc-preview" / slug
@@ -94,6 +94,11 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
             f"stage_composition: mcshort/build.py failed for '{slug}' (exit {run.returncode}).\n"
             "---- last lines of the plan/direction build ----\n" + "\n".join(tail)
         )
+
+    # Re-run preflight AFTER mcshort/build.py writes direction.json so staged framing checks
+    # (PROP_OFFSCREEN, KEY_TELEPORT, DIALOGUE_PARTNER_OFFSCREEN, CAM_RAY_BLOCKED) inspect the fresh file!
+    if pf.is_file() and not no_gate:
+        subprocess.run([sys.executable, str(pf), slug], cwd=ROOT, check=True)
 
     # Stage optional captions (words.json), mixed audio (mix.mp3), & StoryTime media/ assets
     out_base = stage_root / base

@@ -11,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import math
 import re
 import subprocess
 import sys
@@ -190,7 +191,7 @@ def _in_cam_frustum(cpos: list, clook: list, fov_deg: float, pt: list, margin: f
     return abs(xc / zc) <= tan_x * margin and abs(yc / zc) <= tan_y * margin
 
 
-def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], list[str]]:
+def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False) -> tuple[list[str], list[str]]:
     slug = proj.name
     fails: list[str] = []
     warns: list[str] = []
@@ -463,6 +464,52 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                     blk_id = str(full_blk).split("[")[0].replace("minecraft:", "")
                     if blk_id in BANNED_SET_BLOCKS:
                         fail(f"sets/{vf.name}: banned block '{blk_id}' (key '{pk}') causes mc-validate/STALE errors. Use glass/oak_log/gilded_blackstone.")
+                # Check roofed wood/carpet interior rooms have y=-2 ground subfloor OR outer ground collar so backdropLand.ts never grows grass hills indoors!
+                _GROUND_BLKS = {"stone", "cobblestone", "dirt", "grass_block", "coarse_dirt", "sand", "gravel", "bedrock", "deepslate", "andesite"}
+                _fl_xz, _sub_xz, _rf_xz = set(), set(), set()
+                _gmx0, _gmx1, _gmz0, _gmz1 = 9e9, -9e9, 9e9, -9e9
+                for _op in vd.get("ops") or []:
+                    if not isinstance(_op, dict):
+                        continue
+                    _bn = str(_op.get("block") or "").split("[")[0].replace("minecraft:", "")
+                    _k = _op.get("op")
+                    if _k == "block":
+                        _x, _y, _z = _op["at"]
+                        if _bn in _GROUND_BLKS and _y >= -2:
+                            _gmx0, _gmx1 = min(_gmx0, _x), max(_gmx1, _x)
+                            _gmz0, _gmz1 = min(_gmz0, _z), max(_gmz1, _z)
+                        if _y == -1 and ("planks" in _bn or "wool" in _bn or "carpet" in _bn):
+                            _fl_xz.add((_x, _z))
+                        if _y == -2 and _bn in _GROUND_BLKS:
+                            _sub_xz.add((_x, _z))
+                        if _y >= 4 and ("planks" in _bn or "bricks" in _bn or "log" in _bn):
+                            _rf_xz.add((_x, _z))
+                    elif _k == "fill":
+                        _x0, _y0, _z0 = _op["from"]
+                        _x1, _y1, _z1 = _op["to"]
+                        _x0, _x1 = sorted((_x0, _x1))
+                        _y0, _y1 = sorted((_y0, _y1))
+                        _z0, _z1 = sorted((_z0, _z1))
+                        if _bn in _GROUND_BLKS and _y1 >= -2:
+                            _gmx0, _gmx1 = min(_gmx0, _x0), max(_gmx1, _x1)
+                            _gmz0, _gmz1 = min(_gmz0, _z0), max(_gmz1, _z1)
+                        if _y0 <= -1 <= _y1 and ("planks" in _bn or "wool" in _bn or "carpet" in _bn):
+                            for _xx in range(_x0, _x1 + 1):
+                                for _zz in range(_z0, _z1 + 1):
+                                    _fl_xz.add((_xx, _zz))
+                        if _y0 <= -2 <= _y1 and _bn in _GROUND_BLKS:
+                            for _xx in range(_x0, _x1 + 1):
+                                for _zz in range(_z0, _z1 + 1):
+                                    _sub_xz.add((_xx, _zz))
+                        if _y1 >= 4 and ("planks" in _bn or "bricks" in _bn or "log" in _bn):
+                            for _xx in range(_x0, _x1 + 1):
+                                for _zz in range(_z0, _z1 + 1):
+                                    _rf_xz.add((_xx, _zz))
+                _cov = _fl_xz & _rf_xz
+                if len(_cov) >= 48:
+                    _has_collar = (_gmx1 > _gmx0) and all(_gmx0 < _xx < _gmx1 and _gmz0 < _zz < _gmz1 for _xx, _zz in _cov)
+                    if len(_cov & _sub_xz) < len(_cov) * 0.5 and not _has_collar:
+                        enforce(f"sets/{vf.name}: INTERIOR_HILL_LEAK — roofed wood/carpet interior ({len(_cov)} tiles) has no y=-2 stone/cobblestone subfloor or outer ground collar; backdropLand.ts will grow grass hills inside the room! Call st.add_interior_subfloor(x0, z0, x1, z1).")
             except Exception as e:
                 fail(f"sets/{vf.name}: invalid JSON ({e})")
 
@@ -846,6 +893,38 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 ) or any(bool(fv.get("tilt")) for fv in figs.values())
                 if not _has_collapse_vis:
                     enforce(f"autokey shot {sid}: narration describes collapsing/blacking out without fallBack/sit/kneel/tilt/eyelids visuals!")
+            if re.search(r"\breflect(?:ion|ed|ing|s)?\b", _cue_l) and not re.search(r"\bno reflection\b", _cue_l) and not raw.get("waterReflections"):
+                enforce(f"autokey shot {sid}: WATER_REFLECTION_MISMATCH — narration mentions reflection, but raw['waterReflections'] is missing (never just stare at plain water!)")
+            if re.search(r"\b(?:pouring rain|started raining|heavy rain|rain poured|thunderstorm)\b", _cue_l) and not raw.get("storm"):
+                enforce(f"autokey shot {sid}: STORM_MISMATCH — narration describes active rain/storm, but raw['storm'] is missing!")
+            for _hfid, _hfv in figs.items():
+                if _hfv.get("walk") or len(_hfv.get("keys") or []) > 1:
+                    continue
+                if any(a.get("kind") in ("doubleTake", "headShake", "sit", "kneel") for a in (acts.get(_hfid) or [])):
+                    continue
+                _hfc = _hfv.get("facing")
+                _hlk = _hfv.get("look")
+                _hat = _hfv.get("at")
+                if not isinstance(_hfc, (int, float)) or not _is_v3(_hat):
+                    continue
+                _htgt = (
+                    figs[_hlk]["at"] if isinstance(_hlk, str) and _hlk in figs and _is_v3(figs[_hlk].get("at"))
+                    else (_hlk if _is_v3(_hlk) else None)
+                )
+                if not _htgt:
+                    continue
+                _dx, _dz = float(_htgt[0]) - float(_hat[0]), float(_htgt[2]) - float(_hat[2])
+                _hd = math.hypot(_dx, _dz)
+                if _hd < 0.75:
+                    continue
+                _fx = -math.sin(math.radians(float(_hfc)))
+                _fz = math.cos(math.radians(float(_hfc)))
+                _dot_l = max(-1.0, min(1.0, (_fx * _dx + _fz * _dz) / _hd))
+                _ang = math.degrees(math.acos(_dot_l))
+                if abs(float(_hfc)) <= 12.0 and _ang > 125.0:
+                    enforce(f"autokey shot {sid}: HEAD_TWIST — '{_hfid}' left at default facing={_hfc}° while looking at '{_hlk}' ({_ang:.0f}° away)! Set facing={round(-math.degrees(math.atan2(_dx, _dz)), 1)} or use Film.face_to().")
+                elif _ang > 135.0:
+                    warn(f"autokey shot {sid}: HEAD_TWIST — '{_hfid}' body facing={_hfc}° is {_ang:.0f}° away from look target '{_hlk}'.")
             if raw.get("media"):
                 media_shots_cnt += 1
                 if any(isinstance(m, dict) and m.get("layout", "card") == "fullscreen" for m in raw["media"]):
@@ -1084,7 +1163,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 if sun_disc_cnt < 2:
                     enforce(f"narration mentions sunlight/sun {sun_cues} times, but only {sun_disc_cnt} shot(s) include raw.sunDisc — add a visible glaring sunDisc in outdoor sun shots!")
 
-    if staged_dir_p.is_file():
+    if staged_dir_p.is_file() and not pre_stage:
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
         ak_p = proj / "anim" / "autokey.json"
         ak_shots = (json.loads(ak_p.read_text(encoding="utf-8")).get("shots") or {}) if ak_p.is_file() else {}
@@ -1447,13 +1526,14 @@ def resolve_targets(arg: str | None) -> list[Path]:
 
 def main() -> int:
     strict = "--strict" in sys.argv[1:]
+    pre_stage = "--pre-stage" in sys.argv[1:]
     pos_args = [a for a in sys.argv[1:] if not a.startswith("-")]
     arg = pos_args[0] if pos_args else None
     targets = resolve_targets(arg)
     all_fails: list[str] = []
     all_warns: list[str] = []
     for p in targets:
-        f, w = check_project(p, strict_flag=strict)
+        f, w = check_project(p, strict_flag=strict, pre_stage=pre_stage)
         all_fails.extend(f)
         all_warns.extend(w)
         # The voxel PropPlacement schema is a strictObject and staging normalises props first, so a

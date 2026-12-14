@@ -58,7 +58,7 @@ def build_sets(proj_dir: Path) -> None:
 
 
 def build_autokey(proj_dir: Path) -> None:
-    sb = ShotBuilder("explainer")
+    sb = ShotBuilder("explainer", slug=proj_dir.name)
 
     # 01 HOOK (matches final frame loop!): Paul at emerald shop with glowing price jump
     sb.add_shot(

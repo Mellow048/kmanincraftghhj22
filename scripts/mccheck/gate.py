@@ -662,7 +662,8 @@ def check_shot(sid, shot, d, nxt, root, step):
                 top = max(t for t in sup if t is not None)
                 gap = at[1] - top
                 if gap > 0.15:
-                    iss.add("FAIL", "FLOAT", fid, f, f"feet {gap:.2f} above the solid top under them (y {at[1]:.2f}, top {top:.2f})", gap)
+                    hint = " (if intentional leap over chest/fence, use ShotBuilder.chest_leap() or add 'airborne:<id>@start-end' to raw['tags'])" if keyed else ""
+                    iss.add("FAIL", "FLOAT", fid, f, f"feet {gap:.2f} above the solid top under them (y {at[1]:.2f}, top {top:.2f}){hint}", gap)
             if not s["lying"]:
                 hit, _ = sc.collide(np.array([[at[0], at[1] + 0.16, at[2]]]))
                 if hit[0] and not airborne:

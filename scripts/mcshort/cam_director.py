@@ -363,14 +363,23 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
 
 def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") -> dict:
     spec = dict(raw)
-    has_fov = "fov" in raw
-    has_fov_to = "fovTo" in raw
-    has_az = "azimuth" in raw
-    has_az_to = "azimuthTo" in raw
-    has_el = "elevation" in raw
-    has_el_to = "elevationTo" in raw
-    has_size = "size" in raw
-    has_size_to = "sizeTo" in raw
+    for sk, ck in (
+        ("azimuth_to", "azimuthTo"),
+        ("elevation_to", "elevationTo"),
+        ("fov_to", "fovTo"),
+        ("roll_to", "rollTo"),
+        ("size_to", "sizeTo"),
+    ):
+        if sk in spec and ck not in spec:
+            spec[ck] = spec.pop(sk)
+    has_fov = "fov" in spec
+    has_fov_to = "fovTo" in spec
+    has_az = "azimuth" in spec
+    has_az_to = "azimuthTo" in spec
+    has_el = "elevation" in spec
+    has_el_to = "elevationTo" in spec
+    has_size = "size" in spec
+    has_size_to = "sizeTo" in spec
     if spec.get("shot") and spec["shot"] in SHOT_PRESETS:
         spec = {**SHOT_PRESETS[spec["shot"]], **spec}
     mv = spec.get("move") or ("orbit" if "shot" in spec else "push")
@@ -404,17 +413,17 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         if "ease" not in spec and mv not in ("snap_zoom", "whip"):
             s["ease"] = "inOut"
     if has_az:
-        s["az0"] = float(raw["azimuth"])
-        s["az1"] = float(raw["azimuthTo"]) if has_az_to else s["az0"]
+        s["az0"] = float(spec["azimuth"])
+        s["az1"] = float(spec["azimuthTo"]) if has_az_to else s["az0"]
     if has_el:
-        s["el0"] = float(raw["elevation"])
-        s["el1"] = float(raw["elevationTo"]) if has_el_to else s["el0"]
+        s["el0"] = float(spec["elevation"])
+        s["el1"] = float(spec["elevationTo"]) if has_el_to else s["el0"]
     if has_fov:
-        s["fov0"] = float(raw["fov"])
-        s["fov1"] = float(raw["fovTo"]) if has_fov_to else s["fov0"]
+        s["fov0"] = float(spec["fov"])
+        s["fov1"] = float(spec["fovTo"]) if has_fov_to else s["fov0"]
     if has_size:
-        s["size0"] = raw["size"]
-        s["size1"] = raw["sizeTo"] if has_size_to else s["size0"]
+        s["size0"] = spec["size"]
+        s["size1"] = spec["sizeTo"] if has_size_to else s["size0"]
     if "headroom" not in s:
         subj_str = str(s["subject"]) if isinstance(s["subject"], str) else ""
         s["headroom"] = 0.12 if (subj_str.startswith("face:") or s["size1"] in ("close", "ecu")) else 0.14
@@ -536,6 +545,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     bad_pt = lambda pt: (bool(cells) and (_blocked_pt(pt, cells) or _los_blocked(pt, S["top"], cells) or _los_blocked(pt, chest, cells))) or _actor_blocked(pt, f, keys, heights, set_mobs)
     if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
         found = False
+        # Try open front/side angles at current distance before tightening/widening or wrapping around cave walls
         for scale_d in (1.0, 0.85, 1.12):
             for da in (0.0, 28.0, -28.0, 60.0, -60.0, 96.0, -96.0, 140.0, -140.0, 180.0):
                 for de in (0.0, 10.0, 20.0):

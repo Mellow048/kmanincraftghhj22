@@ -75,7 +75,7 @@ def build_sets(proj_dir: Path) -> None:
 
 
 def build_autokey(proj_dir: Path) -> None:
-    sb = ShotBuilder("story-time")
+    sb = ShotBuilder("story-time", slug=proj_dir.name)
     # Detect optional fetched media in projects/<slug>/media/ so clean scaffolds build out of the box too
     mdir = proj_dir / "media"
     has_thumb = (mdir / "first_video.jpg").is_file() or (mdir / "first_video.png").is_file()
