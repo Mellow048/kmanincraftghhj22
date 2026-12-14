@@ -81,7 +81,11 @@ jobs:
       - name: Build music and effects mix
         env:
           SLUG: ${{ inputs.slug }}
-        run: python3 scripts/sound.py build "$SLUG"
+        run: |
+          echo "--- audio dir ---"; ls -la "projects/$SLUG/audio"
+          echo "--- timing head ---"; head -c 400 "projects/$SLUG/audio/timing.json"; echo
+          echo "--- music assets ---"; ls -la assets/music/InThisTownMusic.aac assets/music/in_this_town_sad.m4a
+          python3 -u scripts/sound.py build "$SLUG" 2>&1 | tail -40; exit ${PIPESTATUS[0]}
 
       - name: Stage composition
         env:
