@@ -41,10 +41,40 @@ def face(pos, target) -> float:
 
 # ---------------------------------------------------------------- camera solver
 def _cells(env: str) -> dict:
-    """Occupancy of a STAGED set, classified the same way the staging gate does."""
+    """Occupancy of a set, classified the same way the staging gate does.
+
+    Prefer the STAGED world.json, but fall back to the committed `.voxel.json` source. A fresh
+    clone has no public/ (it is deliberately untracked), and stage_composition.py rebuilds this
+    file BEFORE it stages any voxels -- so on CI the staged world does not exist yet and the
+    solver used to crash with FileNotFoundError before the film could be built at all.
+    """
     sys.path.insert(0, str(ROOT / "scripts"))
     from mccheck.check import world as W
-    w = json.loads((ROOT / "public" / "mc-preview" / PROJ.name / env / "world.json").read_text(encoding="utf-8"))
+    staged = ROOT / "public" / "mc-preview" / PROJ.name / env / "world.json"
+    if staged.is_file():
+        w = json.loads(staged.read_text(encoding="utf-8"))
+        out = {}
+        for b in w["blocks"]:
+            code, _ = W._classify(b)
+            if code in (W.AIR, W.SOFT, W.FLUID):
+                continue
+            pos = b["positions"]
+            for i in range(0, len(pos), 3):
+                out[(pos[i], pos[i + 1], pos[i + 2])] = code
+        return out
+    # Unstaged (a fresh clone: public/ is deliberately untracked, and stage_composition.py runs
+    # this file BEFORE it stages any voxel). Compile the committed set to a scratch dir with the
+    # same stager and read THAT -- an approximation from block names got four scene-c cameras
+    # wrong, because only the stager knows a block's shape, layer and element boxes.
+    import subprocess
+    import tempfile
+    vox = PROJ / "sets" / f"{env}.voxel.json"
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(
+            ["node", str(ROOT / "src" / "director" / "mc.ts"), "mc-stage", str(vox), "--out", tmp],
+            cwd=ROOT, check=True, capture_output=True,
+        )
+        w = json.loads((Path(tmp) / "world.json").read_text(encoding="utf-8"))
     out = {}
     for b in w["blocks"]:
         code, _ = W._classify(b)
