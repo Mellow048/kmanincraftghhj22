@@ -28,6 +28,7 @@ const MAX = Number(opt("--max", "1200"));
 const CONC = Number(opt("--conc", "2"));
 const scale = Number(opt("--scale", String(4 / 3)));
 const only = opt("--only", null);
+const BUDGET = Number(opt("--budget", "0"));   // minutes; 0 = no limit. Stop STARTING chunks past it.
 const stage = (cfg.stage || `public/mc-preview/${slug}`).replace(/^public\//, "");
 const plan = JSON.parse(fs.readFileSync(path.join(REPO, "public", stage, base, "plan.json"), "utf8"));
 const FINAL = opt("--dir", path.join(REPO, "out", slug, "final"));
@@ -68,9 +69,20 @@ const frameCount = (f) => {
     return parseInt(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f]).toString(), 10);
   } catch { return -1; }
 };
+const videoWidth = (f) => {
+  try {
+    return parseInt(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", f]).toString(), 10);
+  } catch { return -1; }
+};
 const render = async ([a, b], conc) => {
   const out = partFile([a, b]);
-  if (fs.existsSync(out) && frameCount(out) === b - a + 1) { log(`${a}-${b} kept`); return true; }
+  const wantFrames = b - a + 1, wantW = Math.round(composition.width * scale);
+  if (fs.existsSync(out)) {                       // resume, but only from parts at THIS resolution
+    const n = frameCount(out), w = videoWidth(out);
+    if (n === wantFrames && w === wantW) { log(`${a}-${b} kept`); return true; }
+    log(`${a}-${b} redo: part is ${n} f ${w}px, want ${wantFrames} f ${wantW}px`);
+    fs.rmSync(out, { force: true });
+  }
   const t0 = Date.now();
   try {
     await renderMedia({
@@ -84,9 +96,15 @@ const render = async ([a, b], conc) => {
   return n === b - a + 1;
 };
 
+const t0 = Date.now();
+const spent = () => (Date.now() - t0) / 60000;
 const done = [];
 const queue = [...chunks];
 while (queue.length) {
+  if (BUDGET > 0 && spent() > BUDGET) {
+    log(`time budget ${BUDGET} min spent after ${done.length}/${chunks.length} chunks: stopping cleanly`);
+    break;
+  }
   const c = queue.shift();
   if (await render(c, CONC)) { done.push(c); continue; }
   const inner = starts.filter((s) => s > c[0] && s <= c[1]);
@@ -98,15 +116,29 @@ while (queue.length) {
   else { log(`${c.join("-")} failed twice as one shot: stop`); process.exit(1); }
 }
 if (only) process.exit(0);
+const missing = chunks.filter((c) => !done.some((d) => d[0] === c[0] && d[1] === c[1]));
+if (missing.length) {                                   // budget ran out, or a chunk kept failing
+  log(`PARTIAL ${done.length}/${chunks.length} chunks done; missing ${missing.map((c) => c.join("-")).join(" ")}`);
+  log(`next run resumes from the kept parts (${PARTS})`);
+  process.exit(2);                                      // 2 = unfinished, not an error: re-run to continue
+}
 
 done.sort((x, y) => x[0] - y[0]);
 const list = path.join(PARTS, "list.txt");
 fs.writeFileSync(list, done.map((c) => `file '${partFile(c).replace(/\\/g, "/")}'`).join("\n") + "\n");
 const video = path.join(PARTS, "video.mp4");
 execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", video]);
+// Where the soundtrack comes from, in order of preference:
+//   1. --audio <file>                 explicit
+//   2. out/<slug>/final/stems/mix.wav the stems built for this render
+//   3. public/audio/<slug>/mix.mp3    the mix the film itself plays (what CI's `sound.py build` writes)
+//   4. projects/<slug>/audio/vo.wav   the raw voice, last resort: no music, no effects
 const mix = path.join(FINAL, "stems", "mix.wav");
-const audio = opt("--audio", fs.existsSync(mix) ? mix : path.join(REPO, "projects", slug, cfg.voice || "audio/vo.wav"));
-if (!fs.existsSync(mix) && !args.includes("--audio")) log(`WARN no stems/mix.wav: muxing ${audio} (voice only)`);
+const filmMix = path.join(REPO, "public", "audio", slug, "mix.mp3");
+const voice = path.join(REPO, "projects", slug, cfg.voice || "audio/vo.wav");
+const audio = opt("--audio", fs.existsSync(mix) ? mix : fs.existsSync(filmMix) ? filmMix : voice);
+if (!fs.existsSync(audio)) throw new Error(`no soundtrack: pass --audio <file> (looked for ${mix}, ${filmMix}, ${voice})`);
+if (!args.includes("--audio")) log(`muxing ${path.relative(REPO, audio)}${audio === voice ? " (voice only: no mix found)" : ""}`);
 const final = path.join(FINAL, `${safe}.mp4`);
 execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-c:a", "aac", "-b:a", "320k", "-shortest", final]);
 const n = frameCount(final);

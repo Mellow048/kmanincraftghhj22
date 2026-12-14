@@ -13,6 +13,10 @@ on:
       composition:
         description: "Remotion composition id"
         required: true
+      title:
+        description: "Output file name (defaults to the composition id)"
+        required: false
+        default: ""
       voice:
         description: "Edge TTS voice"
         required: false
@@ -33,8 +37,17 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    # The chunked 2K render is the long pole. 180 min is what killed the last attempt mid-film;
+    # GitHub's ceiling for a hosted job is 360.
+    timeout-minutes: 350
+    env:
+      # GitHub-hosted runners have no GPU. render_final.mjs defaults to ANGLE, which needs one;
+      # swangle is what the old single-pass step used here and it is what works headless.
+      REMOTION_GL: swangle
     steps:
+      - name: Mark job start
+        run: echo "JOB_START=$(date +%s)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
@@ -48,6 +61,13 @@ jobs:
 
       - name: Install audio tools
         run: pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+
+      - name: Check ffmpeg/ffprobe
+        run: |
+          for t in ffmpeg ffprobe; do
+            command -v $t || { echo "::error title=missing-tool::$t not on PATH"; exit 1; }
+            $t -version 2>&1 | head -1
+          done
 
       - name: Install JS deps
         run: npm ci
@@ -124,20 +144,73 @@ jobs:
         continue-on-error: true
         run: npm run typecheck
 
-      - name: Render full film
+      # A 2K/60 software-GL render of a whole film can outlast the job, and a job killed by its
+      # timeout loses its post-steps and whatever it had not uploaded. So the renderer is given a
+      # time budget shorter than the allowance and told to stop cleanly between chunks; it exits 2
+      # when chunks are still missing. Each attempt uploads the parts it finished, and the next one
+      # restores them and resumes (a part is reused when its frame count AND width match).
+      - name: Restore rendered chunks
+        uses: actions/cache@v4
+        with:
+          path: out/${{ inputs.slug }}/final/parts
+          key: chunks-${{ inputs.slug }}-${{ inputs.composition }}-${{ github.sha }}-${{ github.run_id }}
+          # same commit only: parts from other footage would pass the frame/width check and
+          # silently splice the wrong film into the middle of this one
+          restore-keys: |
+            chunks-${{ inputs.slug }}-${{ inputs.composition }}-${{ github.sha }}-
+
+      - name: Render full film (chunked)
+        id: film
         env:
+          SLUG: ${{ inputs.slug }}
           COMP: ${{ inputs.composition }}
+          TITLE: ${{ inputs.title }}
+          # hard stop for rendering, in minutes after the job started; the job itself is 350
+          RENDER_DEADLINE: 300
         run: |
-          mkdir -p out
-          npx remotion render src/index.ts "$COMP" "out/$COMP.mp4" \
-            --codec=h264 --crf=20 --concurrency=2 --gl=swangle --timeout=240000
-          ls -la "out/$COMP.mp4"
+          set +e
+          TITLE="${TITLE:-$COMP}"
+          mkdir -p "out/$SLUG/final"
+          while :; do
+            left=$(( (JOB_START + RENDER_DEADLINE * 60 - $(date +%s)) / 60 ))
+            if [ "$left" -lt 4 ]; then
+              echo "::error title=render-incomplete::out of time with $left min left; chunks are cached for the next run"
+              exit 1
+            fi
+            echo "budget for this attempt: ${left} min"
+            node scripts/mcshort/render_final.mjs "$SLUG" "$TITLE" --base short --max 1200 --conc 2 --budget "$left"
+            code=$?
+            if [ $code -eq 0 ]; then echo "::notice title=render::film complete"; exit 0; fi
+            if [ $code -ne 2 ]; then echo "::error title=render-failed::renderer exited $code"; exit $code; fi
+          done
+
+      - name: Keep chunks from a partial render
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "chunks-${{ inputs.composition }}"
+          path: out/${{ inputs.slug }}/final/parts/*.mp4
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+
+      - name: Render log tail
+        if: always()
+        run: |
+          LOG="out/${{ inputs.slug }}/final/parts.log"
+          [ -f "$LOG" ] || { echo "::warning title=no-render-log::render produced no parts.log"; exit 0; }
+          tail -n 60 "$LOG" | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::notice title=render::$line"
+          done
+          ls -la "out/${{ inputs.slug }}/final/parts" 2>/dev/null || true
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: "${{ inputs.composition }}-mp4"
-          path: "out/${{ inputs.composition }}.mp4"
+          path: |
+            out/${{ inputs.slug }}/final/*.mp4
+            out/${{ inputs.slug }}/final/parts.log
           retention-days: 30
           compression-level: 0
 
@@ -153,5 +226,5 @@ jobs:
             - Project: `${{ inputs.slug }}`
             - Voice: `${{ inputs.voice }}` (${{ inputs.rate }})
             - Commit: `${{ github.sha }}`
-          files: "out/${{ inputs.composition }}.mp4"
+          files: "out/${{ inputs.slug }}/final/*.mp4"
           token: ${{ secrets.GITHUB_TOKEN }}
