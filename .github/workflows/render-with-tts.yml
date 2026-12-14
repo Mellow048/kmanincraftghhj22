@@ -85,7 +85,19 @@ jobs:
           echo "--- audio dir ---"; ls -la "projects/$SLUG/audio"
           echo "--- timing head ---"; head -c 400 "projects/$SLUG/audio/timing.json"; echo
           echo "--- music assets ---"; ls -la assets/music/InThisTownMusic.aac assets/music/in_this_town_sad.m4a
-          python3 -u scripts/sound.py build "$SLUG" 2>&1 | tail -40; exit ${PIPESTATUS[0]}
+          mkdir -p out
+          set -o pipefail
+          python3 -u scripts/sound.py build "$SLUG" 2>&1 | tee out/sound-log.txt
+      # The mix is the one step whose failure the API will not show us: keep its log as an
+      # artifact so a failed run can be diagnosed instead of guessed at.
+      - name: Sound log (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sound-log
+          path: out/sound-log.txt
+          retention-days: 5
+          if-no-files-found: warn
 
       - name: Stage composition
         env:
