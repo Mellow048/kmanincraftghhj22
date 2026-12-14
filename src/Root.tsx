@@ -23,5 +23,7 @@ export const Root: React.FC = () => (
     <Composition id="InThisTownUnderTheMountainIHidACatInMyHouse" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownIRanFromTheSun" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-i-ran-from-the-sun/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownOurOwnGolemStealsEveryNight" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-our-own-golem-steals-every-night/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="InThisTownOurLanternNeverGoesOut" component={McShort} durationInFrames={2218} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-our-lantern-never-goes-out/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="InThisTownOneChairWasAlwaysEmpty" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-one-chair-was-always-empty/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
   </>
 );

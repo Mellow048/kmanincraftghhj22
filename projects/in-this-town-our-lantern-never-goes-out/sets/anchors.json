@@ -1,0 +1,63 @@
+{
+  "defaultSet": "scene-a",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "scene-a",
+    "02": "scene-a",
+    "03": "scene-a",
+    "04": "scene-a",
+    "05": "scene-a",
+    "06": "scene-a",
+    "07": "scene-a-lit",
+    "08": "scene-a-unlit",
+    "09": "scene-a-unlit",
+    "10": "scene-b-dark",
+    "11": "scene-b-dark",
+    "12": "scene-b",
+    "13": "scene-b",
+    "14": "scene-b",
+    "15": "scene-b",
+    "16": "scene-b",
+    "17": "scene-c",
+    "18": "scene-c",
+    "19": "scene-c",
+    "20": "scene-c",
+    "21": "scene-a-flare",
+    "22": "scene-c",
+    "23": "scene-c",
+    "24": "scene-c",
+    "25": "scene-c"
+  },
+  "spots": {
+    "hero": [
+      -18.5,
+      0.0,
+      5.0
+    ],
+    "nia": [
+      -15.4,
+      0.0,
+      2.6
+    ],
+    "golem": [
+      3.0,
+      0.0,
+      7.4
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

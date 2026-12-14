@@ -1,0 +1,323 @@
+{
+  "film": "in-this-town-our-lantern-never-goes-out",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "09",
+        "mood": "tense",
+        "gain": -2
+      },
+      {
+        "from": "14",
+        "mood": "dark",
+        "gain": -1
+      },
+      {
+        "from": "18",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      },
+      {
+        "from": "21",
+        "mood": "hope",
+        "gain": 0.5
+      },
+      {
+        "from": "24",
+        "mood": "town",
+        "gain": 0
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "05",
+      "bed": "village",
+      "gain": -27
+    },
+    {
+      "from": "06",
+      "to": "09",
+      "bed": "night",
+      "gain": -27
+    },
+    {
+      "from": "10",
+      "to": "18",
+      "bed": "wind",
+      "gain": -25
+    },
+    {
+      "from": "19",
+      "to": "23",
+      "bed": "village",
+      "gain": -26
+    },
+    {
+      "from": "24",
+      "to": "26",
+      "bed": "village",
+      "gain": -27
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "01",
+      "sfx": "sparkle",
+      "trim": 2
+    },
+    {
+      "cue": "01",
+      "word": "lantern",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "02",
+      "sfx": "sting",
+      "trim": 1
+    },
+    {
+      "cue": "02",
+      "word": "lie",
+      "sfx": "heartbeat",
+      "trim": 2
+    },
+    {
+      "cue": "03",
+      "word": "sunset",
+      "sfx": "step_wood",
+      "repeat": 3,
+      "every": 0.3,
+      "trim": 2
+    },
+    {
+      "cue": "03",
+      "word": "hangs",
+      "sfx": "place",
+      "trim": 2
+    },
+    {
+      "cue": "04",
+      "word": "golem",
+      "sfx": "stomp",
+      "trim": 2
+    },
+    {
+      "cue": "05",
+      "word": "never",
+      "sfx": "sting",
+      "trim": 1
+    },
+    {
+      "cue": "05",
+      "word": "home",
+      "sfx": "gust",
+      "trim": -2
+    },
+    {
+      "cue": "06",
+      "word": "trader",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "06",
+      "word": "torch",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "07",
+      "word": "tripped",
+      "sfx": "thud",
+      "trim": 2
+    },
+    {
+      "cue": "07",
+      "word": "jar",
+      "sfx": "clank",
+      "trim": 1
+    },
+    {
+      "cue": "08",
+      "word": "flame",
+      "sfx": "power_down",
+      "trim": 1
+    },
+    {
+      "cue": "08",
+      "word": "palm",
+      "sfx": "crackle",
+      "trim": 1
+    },
+    {
+      "cue": "09",
+      "sfx": "boom",
+      "trim": 3
+    },
+    {
+      "cue": "09",
+      "word": "slammed",
+      "sfx": "hit",
+      "trim": 2
+    },
+    {
+      "cue": "10",
+      "word": "voice",
+      "sfx": "heartbeat",
+      "repeat": 2,
+      "every": 0.6,
+      "trim": 2
+    },
+    {
+      "cue": "11",
+      "word": "kicked",
+      "sfx": "hit",
+      "trim": 2
+    },
+    {
+      "cue": "11",
+      "word": "door",
+      "sfx": "creak",
+      "trim": 2
+    },
+    {
+      "cue": "12",
+      "word": "bag",
+      "sfx": "rustle",
+      "trim": 2
+    },
+    {
+      "cue": "13",
+      "word": "stole",
+      "sfx": "coin",
+      "trim": 2
+    },
+    {
+      "cue": "14",
+      "word": "swept",
+      "sfx": "whoosh_low",
+      "trim": 1
+    },
+    {
+      "cue": "15",
+      "word": "golem",
+      "sfx": "whoosh_low",
+      "trim": 1
+    },
+    {
+      "cue": "15",
+      "word": "stranger",
+      "sfx": "sting",
+      "trim": 2
+    },
+    {
+      "cue": "16",
+      "word": "door",
+      "sfx": "clank",
+      "trim": 2
+    },
+    {
+      "cue": "17",
+      "sfx": "riser",
+      "dur": 1.1,
+      "trim": 0
+    },
+    {
+      "cue": "18",
+      "word": "bread",
+      "sfx": "tick",
+      "trim": 2
+    },
+    {
+      "cue": "18",
+      "word": "scared",
+      "sfx": "heartbeat",
+      "trim": 2
+    },
+    {
+      "cue": "19",
+      "word": "flame",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "20",
+      "sfx": "boom",
+      "trim": 3
+    },
+    {
+      "cue": "20",
+      "word": "limping",
+      "sfx": "step_grass",
+      "repeat": 3,
+      "every": 0.34,
+      "trim": 2
+    },
+    {
+      "cue": "21",
+      "word": "torch",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "22",
+      "word": "door",
+      "sfx": "creak",
+      "repeat": 3,
+      "every": 0.18,
+      "trim": 3
+    },
+    {
+      "cue": "22",
+      "word": "flared",
+      "sfx": "chime",
+      "trim": 0
+    },
+    {
+      "cue": "23",
+      "word": "neighbor",
+      "sfx": "step_grass",
+      "repeat": 4,
+      "every": 0.22,
+      "trim": 1
+    },
+    {
+      "cue": "23",
+      "word": "torch",
+      "sfx": "crackle",
+      "repeat": 3,
+      "every": 0.24,
+      "trim": 1
+    },
+    {
+      "cue": "24",
+      "word": "lantern",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "word": "torch",
+      "sfx": "sparkle",
+      "trim": 0
+    },
+    {
+      "cue": "26",
+      "sfx": "ding",
+      "trim": 1
+    }
+  ]
+}
