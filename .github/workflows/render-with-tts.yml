@@ -81,7 +81,22 @@ jobs:
       - name: Build music and effects mix
         env:
           SLUG: ${{ inputs.slug }}
-        run: python3 scripts/sound.py build "$SLUG"
+        run: |
+          set +e
+          python3 -u scripts/sound.py build "$SLUG" > /tmp/sound.txt 2>&1
+          code=$?
+          cat /tmp/sound.txt
+          exit $code
+
+      # Separate step, always runs, cannot affect the build: publish the tail as annotations
+      # (the checks API is readable even when the log and artifact blobs are not).
+      - name: Sound log tail
+        if: always()
+        run: |
+          tail -c 1500 /tmp/sound.txt 2>/dev/null | while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=sound-tail::$line"
+          done
+          exit 0
 
       - name: Stage composition
         env:
