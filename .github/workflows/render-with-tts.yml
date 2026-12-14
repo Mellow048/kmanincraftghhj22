@@ -97,12 +97,18 @@ jobs:
       # artifact so a failed run can be diagnosed instead of guessed at.
       - name: Sound log (always)
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sound-log
-          path: out/sound-log.txt
-          retention-days: 5
-          if-no-files-found: warn
+        run: |
+          echo "::group::sound-log"
+          cat out/sound-log.txt || true
+          echo "::endgroup::"
+          # A truncated one-line summary lands in the check-run output, which is readable
+          # through the API even when log and artifact blobs are not.
+          tail -c 1500 out/sound-log.txt > /tmp/tail.txt || true
+          if [ -s /tmp/tail.txt ]; then
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error title=sound-tail::$line"
+            done < /tmp/tail.txt
+          fi
 
       - name: Stage composition
         env:
