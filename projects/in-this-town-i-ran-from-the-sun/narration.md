@@ -1,53 +1,61 @@
-# In This Town, I Ran From the Sun
+# In This Town, I Ran From The Sun
 
 ```narration
-# clip 01-hook
-[01] In this town, sunlight burns only one family, and that family is mine.
-[02] Everyone else in the village loved dancing under the bright blazing noon sun.
-[03] Only Mum and I had uneven pale vampire skin that smoked in daylight.
-[04] Every morning I dashed cleanly from one cool dark roof shadow to another.
-[05] To help me cross streets, Mum handed over an iron bucket full of water.
-[06] That worked great until a steep tile roof tipped my heavy bucket over.
-[07] Dawn and dusk let me roam freely, yet glaring noon trapped me inside.
+# clip 01-makeup
+[01] Every morning, Mom smears thick brown makeup over my pale skin.
+[02] She's terrified the town or that giant Iron Golem will find out we're vampires.
+[03] I hated hiding under fake skin, so I drew pictures of the bright daytime on paper.
+[04] I stared at that drawing until my eyelids dropped, and I fell asleep.
 
-# clip 02-pip
-[08] Next morning a warm tanned kid named Pip moved into our neighboring house.
-[09] Strangely, Pip carried his own water bucket wherever he walked through town.
-[10] He hugged cool wall shadows beside our house just like I always did.
-[11] When a sudden sunbeam flashed, Pip covered his face and hissed with me!
-[12] So I showed Pip every deep shadow zone hidden across our sunny village.
-[13] First we crept along the dark cool awning hugging our busy bakery wall.
-[14] Next we sheltered under the giant oak canopy blocking every ray above us.
-[15] Finally we rested inside the cold roofed shade beside our stone town well.
+# clip 02-door   wait 0.20
+[05] By morning, the front door slipped open a crack while Mom was still asleep in her room.
+[06] I glanced back at Mom's bed, crept across the hallway, and peeked outside.
+[07] Real people were out there walking and trading beside that huge white golem.
+[08] They didn't look scary at all, and I forgot my makeup the second I reached the door.
 
-# clip 03-noon
-[16] That hot afternoon, Mum waved anxiously from our shaded wooden doorway across town.
-[17] She had accidentally dropped her shiny golden lunch out in the open square.
-[18] "Bring it straight back inside before the noon bell rings," Mum called softly.
-[19] I took one brave step onto bright sunny sand, and white smoke burst!
-[20] My vampire ears burned painfully, forcing me to dive back into roof shadow!
-[21] From the bakery wall, Pip calmly stepped forward and reached for Mum's gold.
-[22] He walked steadily straight across the blinding sunbeam without flinching or smoking once!
-[23] Pip placed the shiny lunch safely into Mum's hands as village kids gasped.
+# clip 03-burn   wait 0.15
+[09] I swung the door open into the sun, and daylight burned straight into my leg.
+[10] I slammed the door shut, bolted to the kitchen sink, and ran cold tap water over the burn.
+[11] My leg stung like crazy, yet everyone outside kept walking calmly with normal sunny skin.
 
-# clip 04-umbrella
-[24] Then Pip raised his dripping water bucket high above both of our heads.
-[25] "Step right under the waterfall with me," Pip grinned, looking back toward me.
-[26] Cool water splashed across my pale skin as I stepped into bright noon!
-[27] Together we walked boldly across the sunlit plaza without a single burn mark!
-[28] Mum clapped joyfully by the doorway while the baker and villagers loudly cheered!
+# clip 04-hat   wait 0.15
+[12] So I grabbed a wide sun hat and pulled it low over my head before stepping back out.
+[13] The wide brim blocked the glare while I hopped carefully along every strip of shade.
+[14] I spotted villagers trading goods right next to a Wandering Trader and his two llamas.
+[15] Then I watched other villager kids walk up to the Iron Golem and get bright red poppies.
+[16] My hands shook under my hat, because I wanted a flower too.
+[17] The Golem paused for a long silent second, then reached down and handed me a poppy.
+[18] I sprinted home grinning, placed that poppy beside my drawing on the table, and fell asleep.
 
-# clip 05-reveal
-[29] Later at dusk by our oak tree, I turned to ask Pip gently.
-[30] "You do not have vampire skin at all, so why dodge sunlight too?"
+# clip 05-night   wait 0.25
+[19] When I woke up, night had fallen and Mom was reading books at the kitchen table.
+[20] I slipped quietly outside hoping to find everyone again, but the whole village stood completely empty.
+[21] I shifted into a bat and flew high over the dark rooftops, wishing for one more poppy.
+[22] Then out in the dark trees, angry pillagers were marching straight toward our houses.
+[23] I dove straight down over the dark streets, racing to find our protector fast.
+[24] He swung at me in the dark, then stopped the second I shifted back.
+[25] He stared down at my face, softened right up, and held out another poppy.
+[26] No, look behind you! The pillagers are marching straight toward us right now.
+[27] He dropped the poppy on the stones and charged ahead, so I grabbed it fast and ran home.
+[28] I set that second poppy right next to the first one on my bedroom table.
 
-# clip 06-pause wait 1.2
-[31] Pip lifted his bucket and golden charm with a warm quiet chuckle.
-[32] "I wanted to feel what your world felt like in bright daylight."
-[33] "Nobody should have to cross every sunny day entirely on their own."
+# clip 06-battle   wait 0.15
+[29] Seconds later, Mom burst into my room yelling, Help me!
+[30] Outside, our Golem was cracked and sagging with arrows jammed deep into his back and head.
+[31] I shifted into a bat, carried an iron ingot up high, and dropped it down to heal him.
+[32] Fresh iron snapped across his chest, and he threw the angry pillagers clear out of town.
 
-# clip 07-ending
-[34] Pip never feared sunlight at all, yet he still walks my shady path.
-[35] Every glowing sunset we hang his trusty bucket beside our big shade tree.
-[36] Now pale skin or not, neither of us ever walks the square alone.
+# clip 07-dawn   wait 0.20
+[33] I shifted back just as orange morning light hit the square, and my skin started itching bad.
+[34] Within seconds my skin started burning, my legs buckled, and I collapsed onto the ground.
+[35] The Golem rushed up holding out a poppy in panic, not understanding why it wouldn't heal me.
+[36] Mom sprinted straight into the sun to drag me toward shade, even while her own skin burned.
+[37] Just as Mom blacked out, the Golem scooped both of us up and sprinted into the shadows.
+[38] Under the cool dark roof, the burning stopped at last, leaving both of us safe and exhausted.
+
+# clip 08-umbrellas   wait 0.35
+[39] Next morning, I opened our front door just a tiny crack and froze in place.
+[40] Every villager in town was setting up giant colorful umbrellas over every single street.
+[41] They built a shaded town just for Mom and me, and the Golem handed me one more poppy.
+[42] And for the first time ever, my mom and I walked outside together with nothing left to hide.
 ```

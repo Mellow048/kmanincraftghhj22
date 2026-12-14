@@ -72,8 +72,9 @@ const SIDES: Face[] = ["up", "north", "south", "east", "west"];
 
 /** each cell with its ignition frame */
 export const fireCells = (s: FireSpec): { c: V3; f: number }[] => {
-  const n = s.cells.length, f0 = s.f0 ?? 0, f1 = s.f1 ?? f0;
-  return s.cells.map((c, i) => ({ c: [c[0], c[1], c[2]] as V3, f: c.length > 3 ? c[3] : f0 + (n > 1 ? ((f1 - f0) * i) / (n - 1) : 0) }));
+  const cells = Array.isArray(s?.cells) ? s.cells : [];
+  const n = cells.length, f0 = s?.f0 ?? 0, f1 = s?.f1 ?? f0;
+  return cells.map((c, i) => ({ c: [c[0], c[1], c[2]] as V3, f: c.length > 3 ? c[3] : f0 + (n > 1 ? ((f1 - f0) * i) / (n - 1) : 0) }));
 };
 /** cells the fire layer draws itself (charring / burning away): left out of the merged mesh */
 export const fireKeys = (specs: FireSpec[] | undefined) =>

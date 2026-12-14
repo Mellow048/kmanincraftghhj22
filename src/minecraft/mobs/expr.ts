@@ -289,6 +289,31 @@ export function buildBeardMesh(): THREE.Group {
   return g;
 }
 
+/** 3D woven straw sun hat with wide protective brim + red ribbon (casts real shade over villager/player face). */
+export function buildSunHatMesh(tallHead = false): THREE.Group {
+  const g = new THREE.Group();
+  const straw = new THREE.MeshLambertMaterial({ color: "#e8c468" });
+  const strawShade = new THREE.MeshLambertMaterial({ color: "#c29438" });
+  const ribbon = new THREE.MeshLambertMaterial({ color: "#b83228" });
+  const addBox = (w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
+  };
+  const topY = tallHead ? -9.5 : -7.5;
+  // Wide outer brim + inner darker trim casting facial shade
+  addBox(15.6, 0.9, 15.6, 0, topY, 0, straw);
+  addBox(16.0, 0.45, 0.7, 0, topY + 0.1, -7.7, strawShade);
+  addBox(16.0, 0.45, 0.7, 0, topY + 0.1, 7.7, strawShade);
+  addBox(0.7, 0.45, 15.4, -7.7, topY + 0.1, 0, strawShade);
+  addBox(0.7, 0.45, 15.4, 7.7, topY + 0.1, 0, strawShade);
+  // Crimson ribbon band around the crown base
+  addBox(10.0, 0.95, 10.0, 0, topY - 0.85, 0, ribbon);
+  // Woven dome crown
+  addBox(9.6, 2.2, 9.6, 0, topY - 2.2, 0, straw);
+  addBox(7.2, 0.8, 7.2, 0, topY - 3.5, 0, strawShade);
+  return g;
+}
+
 const badgeCache = new Map<string, THREE.CanvasTexture>();
 export function badgeTexture(kind: string): THREE.CanvasTexture {
   const hit = badgeCache.get(kind);

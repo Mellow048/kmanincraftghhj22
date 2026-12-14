@@ -135,6 +135,61 @@ def _parse_narration(path: Path) -> dict[str, str]:
     return cues
 
 
+def _interp_pts(a: list, b: list, step: float = 0.25) -> list[list[float]]:
+    dx = abs(float(b[0]) - float(a[0]))
+    dy = abs(float(b[1]) - float(a[1]))
+    dz = abs(float(b[2]) - float(a[2]))
+    n = max(2, int((dx + dy + dz) / step) + 1)
+    return [
+        [
+            float(a[0]) + (float(b[0]) - float(a[0])) * t / n,
+            float(a[1]) + (float(b[1]) - float(a[1])) * t / n,
+            float(a[2]) + (float(b[2]) - float(a[2])) * t / n,
+        ]
+        for t in range(n + 1)
+    ]
+
+
+_PROP_NOUNS: dict[str, tuple[str, ...]] = {
+    "cod": ("fish", "cod", "salmon"),
+    "salmon": ("fish", "salmon", "cod"),
+    "chest": ("chest", "box", "crate"),
+    "stick": ("stick", "branch"),
+    "paper": ("paper", "drawing", "note"),
+    "poppy": ("poppy", "flower"),
+    "book": ("book", "books"),
+}
+
+
+def _in_cam_frustum(cpos: list, clook: list, fov_deg: float, pt: list, margin: float = 1.25) -> bool:
+    import math as _m
+    fx, fy, fz = float(clook[0]) - float(cpos[0]), float(clook[1]) - float(cpos[1]), float(clook[2]) - float(cpos[2])
+    fl = _m.sqrt(fx * fx + fy * fy + fz * fz)
+    if fl < 1e-6:
+        return True
+    fx, fy, fz = fx / fl, fy / fl, fz / fl
+    # right = normalize(fwd x up(0,1,0)) = (-fz, 0, fx)
+    rx, rz = -fz, fx
+    rl = _m.hypot(rx, rz)
+    if rl < 1e-6:
+        rx, ry, rz = 1.0, 0.0, 0.0
+    else:
+        rx, ry, rz = rx / rl, 0.0, rz / rl
+    # up = right x fwd
+    ux = ry * fz - rz * fy
+    uy = rz * fx - rx * fz
+    uz = rx * fy - ry * fx
+    px, py, pz = float(pt[0]) - float(cpos[0]), float(pt[1]) - float(cpos[1]), float(pt[2]) - float(cpos[2])
+    zc = px * fx + py * fy + pz * fz
+    if zc <= 0.12:
+        return False
+    xc = px * rx + py * ry + pz * rz
+    yc = px * ux + py * uy + pz * uz
+    tan_y = _m.tan(_m.radians(max(15.0, float(fov_deg))) * 0.5)
+    tan_x = tan_y * (9.0 / 16.0)
+    return abs(xc / zc) <= tan_x * margin and abs(yc / zc) <= tan_y * margin
+
+
 def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], list[str]]:
     slug = proj.name
     fails: list[str] = []
@@ -207,6 +262,21 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
             "Vanilla Minecraft lore violation: Piglins do NOT burn in Overworld sunlight (they zombify in the Overworld even in shade/night!). "
             "Use Vampire Villagers (mob='villager', vampire=True), Zombies, or Skeletons instead. See docs/retention/MINECRAFT-LORE-TRUTHS.md."
         )
+    # Anatomical Hallucination Guard: humanoid/villager rigs lack ears, fangs, whiskers, wings unless matching mob exists
+    _ak_pre = {}
+    if (proj / "anim" / "autokey.json").is_file():
+        try:
+            _ak_pre = json.loads((proj / "anim" / "autokey.json").read_text(encoding="utf-8"))
+        except Exception:
+            _ak_pre = {}
+    _cast_mobs = {str(v.get("mob") or "") for v in (_ak_pre.get("cast") or {}).values() if isinstance(v, dict)}
+    if re.search(r"\b(?:vampire|villager|golem|zombie|my|his|her|their)\s+ears?\b|\bearlobes?\b", full_nar_low) and not (_cast_mobs & {"bat", "cat", "horse", "trader_llama", "piglin", "piglin_brute", "zombified_piglin"}):
+        fail(
+            "Anatomical hallucination: narration mentions ears/earlobes, which do NOT exist on Villager/Player/IronGolem rigs. "
+            "Narrate skin, eyes, hat, makeup, legs, or arms (or transform into mob='bat' first). See MINECRAFT-LORE-TRUTHS.md."
+        )
+    if re.search(r"\b(?:vampire\s+fangs?|bared\s+(?:my|his|her|their)\s+fangs?)\b", full_nar_low):
+        fail("Anatomical hallucination: villager/humanoid rigs have no 3D fangs — narrate pale uneven skin, crimson eyes, or bat form instead.")
 
     shots_p = proj / "anim" / "shots.json"
     if shots_p.is_file():
@@ -514,6 +584,9 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         prev_zone: tuple[str, int, int] | None = None
         zone_streak = 0
         streak_start = ""
+        cam_reuse_sig: tuple | None = None
+        cam_reuse_streak = 0
+        cam_reuse_start = ""
         has_explainer_ui = False
         media_shots_cnt = 0
         fullscreen_media_cnt = 0
@@ -522,6 +595,7 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
         prev_figs: set[str] = set()
         prev_end_pos: dict[str, list[float]] = {}
         prev_acts: dict[str, list[dict]] = {}
+        prev_spoke: bool = False
         for sid, sspec in sorted(shots.items()):
             s_set = sspec.get("set") or proj_cfg.get("defaultSet") or ""
             if sspec.get("set") and set_ids and sspec["set"] not in set_ids:
@@ -553,36 +627,73 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         except Exception:
                             _grids[_sid_set] = set()
                     _g = _grids[_sid_set]
-            if _g:
+            _chest_boxes = [
+                (float(pr["at"][0]), float(pr["at"][1]), float(pr["at"][2]), max(0.8, float(pr.get("scale", 1.0))))
+                for pr in (sspec.get("props") or [])
+                if isinstance(pr, dict) and pr.get("chest") and _is_v3(pr.get("at"))
+            ] + [
+                (float(ch["at"][0]) + 0.5, float(ch["at"][1]), float(ch["at"][2]) + 0.5, 1.0)
+                for ch in ((sspec.get("raw") or {}).get("chests") or [])
+                if isinstance(ch, dict) and _is_v3(ch.get("at"))
+            ]
+            if _g or _chest_boxes:
                 for _fid, _fs in figs.items():
-                    if not isinstance(_fs, dict):
+                    if not isinstance(_fs, dict) or _fs.get("hidden"):
                         continue
                     _hh = _cast_h.get(_fid, 1.8)
                     _samples = []
                     _p = _fs.get("at")
                     if isinstance(_p, list) and len(_p) >= 3:
                         _samples.append((_p, "at"))
-                    for _k in (_fs.get("keys") or []):
-                        _q = _k.get("at")
-                        if isinstance(_q, list) and len(_q) >= 3:
-                            _samples.append((_q, f"f{_k.get('f')}"))
+                    _fkeys = [k for k in (_fs.get("keys") or []) if isinstance(k, dict) and _is_v3(k.get("at")) and not k.get("hidden")]
+                    for _k in _fkeys:
+                        _samples.append((_k["at"], f"f{_k.get('f')}"))
+                    for _i in range(len(_fkeys) - 1):
+                        _A, _B = _fkeys[_i]["at"], _fkeys[_i + 1]["at"]
+                        for _pt in _interp_pts(_A, _B):
+                            _samples.append((_pt, f"keys@{_fkeys[_i].get('f')}->{_fkeys[_i + 1].get('f')}"))
                     _via = ((_fs.get("walk") or {}).get("via") or [])
                     for _i in range(len(_via) - 1):
                         _A, _B = _via[_i], _via[_i + 1]
                         if not (isinstance(_A, list) and isinstance(_B, list)) or len(_A) < 3 or len(_B) < 3:
                             continue
-                        _n = max(2, int((abs(_B[0] - _A[0]) + abs(_B[2] - _A[2])) / 0.25) + 1)
-                        for _t in range(_n + 1):
-                            _samples.append(([_A[0] + (_B[0] - _A[0]) * _t / _n, _A[1],
-                                             _A[2] + (_B[2] - _A[2]) * _t / _n], "walk"))
-                    _hit = None
-                    for _pt, _where in _samples:
-                        _hit = _body_hits(_g, _pt, _hh)
-                        if _hit:
-                            enforce(f"autokey shot {sid}: '{_fid}' stands inside set block at {list(_hit)} "
-                                    f"({_where} {list(_pt)}) — mc-stage will refuse this cast copy (INSIDE_BLOCK). "
-                                    f"Move the figure out of the wall (the set's walkable lane is open ground).")
-                            break
+                        for _pt in _interp_pts(_A, _B):
+                            _samples.append((_pt, "walk"))
+                    if _g:
+                        for _pt, _where in _samples:
+                            _hit = _body_hits(_g, _pt, _hh)
+                            if _hit:
+                                enforce(f"autokey shot {sid}: '{_fid}' stands inside set block at {list(_hit)} "
+                                        f"({_where} {list(_pt)}) — mc-stage will refuse this cast copy (INSIDE_BLOCK). "
+                                        f"Move the figure out of the wall (the set's walkable lane is open ground).")
+                                break
+                    if _chest_boxes:
+                        for _cx, _cy, _cz, _csc in _chest_boxes:
+                            _rad = 0.44 * _csc
+                            # Collect dynamic path segments touching chest horizontally without jumping over rim
+                            _segs: list[tuple[list, list, str]] = []
+                            for _i in range(len(_fkeys) - 1):
+                                _segs.append((_fkeys[_i]["at"], _fkeys[_i + 1]["at"], "keys"))
+                            for _i in range(len(_via) - 1):
+                                if isinstance(_via[_i], list) and isinstance(_via[_i + 1], list):
+                                    _segs.append((_via[_i], _via[_i + 1], "walk"))
+                            _phased = False
+                            for _A, _B, _kind_seg in _segs:
+                                _dA = max(abs(float(_A[0]) - _cx), abs(float(_A[2]) - _cz))
+                                _dB = max(abs(float(_B[0]) - _cx), abs(float(_B[2]) - _cz))
+                                if _dA <= _rad and _dB <= _rad:
+                                    continue
+                                for _pt in _interp_pts(_A, _B, step=0.20):
+                                    if abs(_pt[0] - _cx) < _rad and abs(_pt[2] - _cz) < _rad and _pt[1] < _cy + 0.48 * _csc:
+                                        fail(
+                                            f"autokey shot {sid}: CHEST_PHASE — '{_fid}' walks/phases horizontally through chest at "
+                                            f"[{_cx}, {_cy}, {_cz}] ({_kind_seg} {[round(v, 2) for v in _pt]}). "
+                                            f"Animate a jump arc UP over the rim (y >= {_cy + 0.85 * _csc:.2f}) instead of walking through solid wood!"
+                                        )
+                                        _phased = True
+                                        break
+                                if _phased:
+                                    break
             pts = []
             # props: a prop placed inside set geometry is also rejected by mc-stage
             # ("INSIDE_BLOCK: prop bucket at [...] is inside a block")
@@ -612,11 +723,28 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 if cur_zone == prev_zone:
                     zone_streak += 1
                     if zone_streak == 7:
-                        enforce(f"shots {streak_start}..{sid}: 7+ consecutive shots camped in one 10m spot {cur_zone} — move through distinct areas (2-3 max per spot depending on the scene)")
+                        enforce(f"shots {streak_start}..{sid}: 7+ consecutive shots camped in one 10m spot {cur_zone} — move through distinct areas (2-5 max per spot depending on the scene)")
                 else:
                     prev_zone = cur_zone
                     zone_streak = 1
                     streak_start = sid
+            _az_now = (sspec.get("cam") or {}).get("azimuth")
+            _shot_now = str((sspec.get("cam") or {}).get("shot") or "")
+            _subj_now = (sspec.get("cam") or {}).get("subject")
+            _subj_bucket = (
+                (round(float(_subj_now["at"][0]) / 2), round(float(_subj_now["at"][2]) / 2))
+                if isinstance(_subj_now, dict) and _is_v3(_subj_now.get("at"))
+                else str(_subj_now or "")
+            )
+            _sig_now = (str(s_set or ""), _shot_now, round(float(_az_now) / 14) if isinstance(_az_now, (int, float)) else None, _subj_bucket)
+            if not sspec.get("cut") and _sig_now == cam_reuse_sig and not (sspec.get("cam") or {}).get("shots"):
+                cam_reuse_streak += 1
+                if cam_reuse_streak == 3:
+                    enforce(f"shots {cam_reuse_start}..{sid}: CAMERA_REUSE — 3+ consecutive shots use nearly identical camera setup/angle/subject — vary framing, reverse angle, or add sub_shots!")
+            else:
+                cam_reuse_sig = _sig_now
+                cam_reuse_streak = 1
+                cam_reuse_start = sid
 
             cam_spec = sspec.get("cam") or {}
             shot_preset = str(cam_spec.get("shot") or "")
@@ -678,22 +806,46 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 raw = {**raw, "speedlines": sspec["speedlines"]}
             _validate_fx_dict(sid, raw, all_actors, set_ids, sitting_actors, cues.get(sid, ""), fail, warn)
 
-            # Check frozen mannequin shot (zero acts, zero movement, zero interactive FX)
+            # Check frozen mannequin / statue shot (passive expr/badge/sunDisc alone do NOT excuse zero body motion!)
             has_motion = any(
                 bool(fv.get("walk"))
                 or (isinstance(fv.get("keys"), list) and len(fv["keys"]) >= 2 and _is_v3(fv["keys"][0].get("at"))
                     and any(_is_v3(k.get("at")) and sum((k["at"][j] - fv["keys"][0]["at"][j]) ** 2 for j in range(3)) ** 0.5 >= 0.15 for k in fv["keys"][1:]))
                 for fv in figs.values()
             )
-            has_acts = any(bool(v) for v in acts.values()) or bool(raw.get("acts"))
+            _PASSIVE_ACTS = {"expr", "badge", "glowing", "tag"}
+            _all_act_items = [a for v in acts.values() for a in (v or [])] + [a for v in (raw.get("acts") or {}).values() for a in (v or [])]
+            has_acts = any(isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS for a in _all_act_items)
+            has_any_acts = bool(_all_act_items)
             interactive_fx = {
                 "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
                 "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers", "media",
                 "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
                 "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
-                "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
-                "chickHud", "signs", "texts", "eyes", "glints", "worldMarks", "endToast", "sunDisc",
+                "embers", "mudTints", "makeupTints", "waterReflections", "arrows", "banners",
+                "eyelids", "fadeBlack", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
+                "chickHud", "signs", "texts", "eyes", "glints", "worldMarks", "endToast",
             }
+            _shot_kind = str((sspec.get("cam") or {}).get("shot") or "")
+            _is_closeup = _shot_kind in ("face_closeup", "reaction_closeup", "ecu_eye", "detail", "closeup")
+            _cue_l = cues.get(sid, "").lower()
+            _shot_mobs = {str((cast_dict.get(fid) or {}).get("mob") or "") for fid in figs}
+            if re.search(r"\b(?:my|his|her|their|vampire|villager|golem)\s+ears?\b|\bearlobes?\b", _cue_l) and not (_shot_mobs & {"bat", "cat", "horse", "trader_llama"}):
+                fail(f"autokey shot {sid}: narration mentions ears/earlobes, which do not exist on mobs {sorted(_shot_mobs)}!")
+            if re.search(r"\b(?:my|his|her)\s+wings?\b", _cue_l) and not (_shot_mobs & {"bat", "chicken", "vex"}):
+                fail(f"autokey shot {sid}: narration mentions wings without any winged mob ('bat'/'chicken'/'vex') present in shot!")
+            if re.search(r"\b(?:my|our|his|her|their|skin|leg|legs|arm|arms|feet|foot|body|face|ears?)\s+(?:got\s+|started\s+)?(?:burned|burning|scorched|sizzled)\b|\b(?:got|started)\s+(?:to\s+)?burn(?:ed|ing)?\b", _cue_l):
+                _has_burn_vis = has_motion or any(bool(raw.get(k)) for k in ("fires", "embers", "bursts", "hurtFlash", "lavapops", "booms", "eyelids")) or any(
+                    isinstance(a, dict) and a.get("kind") in ("hurt", "panicJump", "fallBack", "headGrab", "wipeBrow") for a in _all_act_items
+                )
+                if not _has_burn_vis:
+                    enforce(f"autokey shot {sid}: narration describes burning/scorching, but zero visual burn/pain FX or reaction acts are present!")
+            if re.search(r"\b(?:collapsed|blacked out|passed out|hit the ground)\b", _cue_l):
+                _has_collapse_vis = any(bool(raw.get(k)) for k in ("eyelids", "fadeBlack")) or any(
+                    isinstance(a, dict) and a.get("kind") in ("fallBack", "sit", "kneel", "headDrop") for a in _all_act_items
+                ) or any(bool(fv.get("tilt")) for fv in figs.values())
+                if not _has_collapse_vis:
+                    enforce(f"autokey shot {sid}: narration describes collapsing/blacking out without fallBack/sit/kneel/tilt/eyelids visuals!")
             if raw.get("media"):
                 media_shots_cnt += 1
                 if any(isinstance(m, dict) and m.get("layout", "card") == "fullscreen" for m in raw["media"]):
@@ -733,8 +885,12 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         if float(m_item.get("volume") or 0.0) > 0.15 and not m_item.get("fairUseCommentary"):
                             fail(f"autokey shot {sid}: media[{m_idx}] clip '{rel_src}' plays audio >0.15 without fairUseCommentary — keep muted (volume=0) for voiceover & DMCA safety")
             _held_beat = "held_beat" in (raw.get("tags") or [])
-            if figs and not _held_beat and not (has_motion or has_acts or any(bool(raw.get(k)) for k in interactive_fx)):
-                enforce(f"autokey shot {sid}: frozen mannequin shot (no acts, no walk/keys movement, no interactive FX) — animate the character or props!")
+            _has_fx_hit = any(bool(raw.get(k)) for k in interactive_fx)
+            if figs and not _held_beat and not (has_motion or has_acts or _has_fx_hit):
+                if has_any_acts and not _is_closeup:
+                    enforce(f"autokey shot {sid}: STATUE_EXPR_ONLY — passive expr/badge/sunDisc alone leaves actors standing like statues; add walk/keys motion or a physical body act!")
+                elif not _is_closeup or not has_any_acts:
+                    enforce(f"autokey shot {sid}: frozen mannequin shot (no acts, no walk/keys movement, no interactive FX) — animate the character or props!")
 
             # Continuous CAST_POP & teleport (> 1.0m without cut=True) checks
             is_cut = bool(sspec.get("cut"))
@@ -747,23 +903,42 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 if missing_cast:
                     enforce(f"autokey shot {sid}: CAST_POP — {sorted(missing_cast)} disappeared in '{s_set}' without cut=True")
                 for fid in prev_figs & cur_figs:
-                    s0 = figs[fid].get("at") or ((figs[fid].get("walk") or {}).get("via") or [None])[0]
+                    _fk_list = [k for k in (figs[fid].get("keys") or []) if isinstance(k, dict) and _is_v3(k.get("at"))]
+                    _via0 = ((figs[fid].get("walk") or {}).get("via") or [None])[0]
+                    _raw_at = figs[fid].get("at")
+                    s0 = (
+                        _fk_list[0]["at"] if _fk_list and _fk_list[0].get("f", 0) in (0, "0")
+                        else (_via0 if _is_v3(_via0) else (_raw_at if _is_v3(_raw_at) else None))
+                    )
                     p0 = prev_end_pos.get(fid)
                     if _is_v3(s0) and _is_v3(p0):
                         jump = ((float(s0[0]) - float(p0[0])) ** 2 + (float(s0[2]) - float(p0[2])) ** 2) ** 0.5
                         if jump > 1.0:
-                            enforce(f"autokey shot {sid}: '{fid}' teleported {jump:.1f}m ({p0} -> {s0}) without cut=True")
+                            enforce(f"autokey shot {sid}: TELEPORT — '{fid}' jumped {jump:.1f}m ({p0} -> {s0}) without cut=True")
+            elif prev_set_name is not None and is_cut and str(s_set) == prev_set_name and prev_spoke and bool(sspec.get("speak")):
+                # Continuous dialogue inside the exact same room/square shouldn't teleport speakers across the map via cut=True
+                for fid in prev_figs & cur_figs:
+                    _via0 = ((figs[fid].get("walk") or {}).get("via") or [None])[0]
+                    _raw_at = figs[fid].get("at")
+                    s0 = _via0 if _is_v3(_via0) else (_raw_at if _is_v3(_raw_at) else None)
+                    p0 = prev_end_pos.get(fid)
+                    if _is_v3(s0) and _is_v3(p0):
+                        jump = ((float(s0[0]) - float(p0[0])) ** 2 + (float(s0[2]) - float(p0[2])) ** 2) ** 0.5
+                        if jump > 2.5:
+                            enforce(f"autokey shot {sid}: DIALOGUE_TELEPORT — '{fid}' teleported {jump:.1f}m during an ongoing conversation in '{s_set}' via cut=True!")
             next_end: dict[str, list[float]] = {}
             for fid, fv in figs.items():
                 via = (fv.get("walk") or {}).get("via") or []
-                fkeys = fv.get("keys") or []
-                ep = via[-1] if via else (fkeys[-1].get("at") if fkeys else None) or fv.get("at")
+                fkeys = [k for k in (fv.get("keys") or []) if isinstance(k, dict) and _is_v3(k.get("at"))]
+                raw_at = fv.get("at")
+                ep = via[-1] if via else (fkeys[-1].get("at") if fkeys else None) or (raw_at if _is_v3(raw_at) else prev_end_pos.get(fid))
                 if _is_v3(ep):
                     next_end[fid] = [float(ep[0]), float(ep[1]), float(ep[2])]
             prev_end_pos = next_end
             prev_acts = acts
             prev_set_name = str(s_set)
             prev_figs = cur_figs
+            prev_spoke = bool(sspec.get("speak"))
 
             # Narration-to-visual action lock ("Believe me bro" guard)
             if sid in cues:
@@ -792,9 +967,24 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                         break
                 for m_ch in ACTION_CHEST_VERBS_RE.finditer(clow):
                     if not NEGATION_LOOKBACK_RE.search(clow[:m_ch.start()]):
-                        if not raw.get("chests") and not (all_act_kinds & {"reach", "tap"}):
-                            enforce(f"autokey shot {sid}: narration says '{m_ch.group(0)}' without raw.chests or reach act — use ShotBuilder action 'open_chest'!")
+                        if not raw.get("chests") and not (all_act_kinds & {"reach", "tap"}) and not any(isinstance(pr, dict) and pr.get("chest") and "open" in pr for pr in (sspec.get("props") or [])):
+                            enforce(f"autokey shot {sid}: narration says '{m_ch.group(0)}' without raw.chests/chest prop or reach act — use ShotBuilder action 'open_chest'!")
                         break
+                _lift_m = re.search(
+                    r"\b(?:lifted|hoisted|picked up|carried)\s+(?:the\s+|a\s+|that\s+|his\s+|her\s+)?(?:heavy\s+)?(?:chest|box|crate|fish|cod|stick)\b"
+                    r"|\bslid\s+(?:the\s+|a\s+|his\s+|her\s+)?(?:chest|box|crate|fish|cod)\s+(?:quietly\s+|closer\s+|over\s+|forward|beside|into|across|to)\b",
+                    clow,
+                )
+                if _lift_m and not NEGATION_LOOKBACK_RE.search(clow[:_lift_m.start()]):
+                    _has_prop_motion = bool(raw.get("held") or raw.get("items") or raw.get("blockfx")) or any(
+                        isinstance(pr, dict) and bool(pr.get("heldBy"))
+                        for pr in (sspec.get("props") or [])
+                    )
+                    if not _has_prop_motion:
+                        enforce(
+                            f"autokey shot {sid}: STATIC_PROP_MISMATCH — narration says '{_lift_m.group(0)}' "
+                            "while props stay glued static on the ground! Animate displacement via raw.items (from/land/moves/pickup), heldBy/raw.held, or raw.blockfx."
+                        )
                 for m_dr in ACTION_DOOR_VERBS_RE.finditer(clow):
                     if not NEGATION_LOOKBACK_RE.search(clow[:m_dr.start()]):
                         if not raw.get("doors") and not (all_act_kinds & {"knock", "reach"}):
@@ -932,10 +1122,11 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 for pair in dspec.get(fx_name) or []:
                     if isinstance(pair, list) and pair and isinstance(pair[0], str) and pair[0].startswith("@"):
                         fail(f"staged/{sid}: unresolved keyframe '{pair[0]}' in {fx_name}")
-            for actor_id, pairs in (dspec.get("mudTints") or {}).items():
-                for pair in pairs or []:
-                    if isinstance(pair, list) and pair and isinstance(pair[0], str) and pair[0].startswith("@"):
-                        fail(f"staged/{sid}: unresolved keyframe '{pair[0]}' in mudTints['{actor_id}']")
+            for tint_key in ("mudTints", "makeupTints"):
+                for actor_id, pairs in (dspec.get(tint_key) or {}).items():
+                    for pair in pairs or []:
+                        if isinstance(pair, list) and pair and isinstance(pair[0], str) and pair[0].startswith("@"):
+                            fail(f"staged/{sid}: unresolved keyframe '{pair[0]}' in {tint_key}['{actor_id}']")
             # Catch camera-inside-actor collisions & back-to-camera facing errors across every cam keyframe
             cam_keys = dspec.get("cam") or []
             cast_p = proj / "anim" / "cast" / f"a{sid}.voxel.json"
@@ -1053,6 +1244,75 @@ def check_project(proj: Path, strict_flag: bool = False) -> tuple[list[str], lis
                 elif len(cam_ray_hits) >= max(4, int(len(cam_keys) * 0.45)):
                     enforce(f"staged/{sid}: CAM_RAY_BLOCKED solid block obstructs line-of-sight across {len(cam_ray_hits)}/{len(cam_keys)} frames — move camera azimuth/height clear of blocks!")
 
+            # Intra-shot keyframe teleport guard (resolved numeric frames) & Narrated prop frustum check
+            d_actors = dspec.get("actors") or {}
+            ak_acts = ak_spec.get("acts") or {}
+            for aid, ad in d_actors.items():
+                dkeys = ad.get("keys") or []
+                has_poof = any(isinstance(a, dict) and a.get("kind") == "poof" for a in (ak_acts.get(aid) or []))
+                for ki in range(len(dkeys) - 1):
+                    k0, k1 = dkeys[ki], dkeys[ki + 1]
+                    if not isinstance(k0, dict) or not isinstance(k1, dict):
+                        continue
+                    if k0.get("hidden") or k1.get("hidden"):
+                        continue
+                    p0, p1 = k0.get("at"), k1.get("at")
+                    df = int(k1.get("f", 0)) - int(k0.get("f", 0))
+                    if 0 <= df <= 3 and _is_v3(p0) and _is_v3(p1):
+                        d3 = ((float(p1[0]) - float(p0[0])) ** 2 + (float(p1[1]) - float(p0[1])) ** 2 + (float(p1[2]) - float(p0[2])) ** 2) ** 0.5
+                        if d3 > 1.0 and not has_poof:
+                            fail(f"staged/{sid}: KEY_TELEPORT — '{aid}' jumps {d3:.1f}m in {df} frame(s) ({p0} -> {p1}) without a cut!")
+
+            if cam_keys and sid in cues:
+                cue_l = cues[sid].lower()
+                mid_ck = [cam_keys[i] for i in range(len(cam_keys) // 4, max(len(cam_keys) // 4 + 1, (3 * len(cam_keys)) // 4))]
+                for pr in (ak_spec.get("props") or []):
+                    if not isinstance(pr, dict) or pr.get("heldBy"):
+                        continue
+                    it = str(pr.get("item") or ("chest" if pr.get("chest") else "")).lower()
+                    nouns = _PROP_NOUNS.get(it, (it,) if it else ())
+                    if not nouns or not any(re.search(rf"\b{re.escape(n)}\b", cue_l) for n in nouns):
+                        continue
+                    pat = pr.get("at")
+                    if isinstance(pr.get("keys"), list) and pr["keys"] and _is_v3(pr["keys"][len(pr["keys"]) // 2].get("at")):
+                        pat = pr["keys"][len(pr["keys"]) // 2]["at"]
+                    if not _is_v3(pat):
+                        continue
+                    seen_prop = any(
+                        _is_v3(ck.get("pos")) and _is_v3(ck.get("look"))
+                        and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), pat)
+                        for ck in mid_ck
+                    )
+                    if not seen_prop:
+                        enforce(
+                            f"staged/{sid}: PROP_OFFSCREEN — narrated prop '{pr.get('id')}' ({it}) at {pat} is completely outside camera view! "
+                            "Adjust subject/azimuth so the narrated prop actually appears in frame."
+                        )
+
+            if cam_keys and ak_spec.get("speak") and sid in cues and dc.quotes_are_spoken(cues[sid]) and len(ents) >= 2:
+                if ak_shot not in {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}:
+                    spk_raw = ak_spec["speak"]
+                    spks = set(spk_raw) if isinstance(spk_raw, list) else {str(spk_raw)}
+                    mid_ck = [cam_keys[i] for i in range(len(cam_keys) // 4, max(len(cam_keys) // 4 + 1, (3 * len(cam_keys)) // 4))]
+                    partner_seen = False
+                    for ent in ents:
+                        eid = str(ent.get("id") or "")
+                        if not eid or eid in spks or ent.get("hidden"):
+                            continue
+                        epos = ent.get("at") or ent.get("pos")
+                        if _is_v3(epos) and any(
+                            _is_v3(ck.get("pos")) and _is_v3(ck.get("look"))
+                            and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), [epos[0], epos[1] + 0.9, epos[2]], margin=1.15)
+                            for ck in mid_ck
+                        ):
+                            partner_seen = True
+                            break
+                    if not partner_seen and any(str(e.get("id") or "") in spks for e in ents):
+                        enforce(
+                            f"staged/{sid}: DIALOGUE_PARTNER_OFFSCREEN — '{sorted(spks)}' speaks quoted dialogue while every partner is off-screen! "
+                            "Use two_shot / over_shoulder framing both speakers or a quick closeup."
+                        )
+
     return fails, warns
 
 
@@ -1129,6 +1389,19 @@ def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set
         cols = b.get("colors") if isinstance(b, dict) else None
         if not isinstance(b, dict) or not _is_v3(b.get("at")) or "f" not in b or not isinstance(cols, list) or not cols:
             fail(f"shot {sid}: bursts[{idx}] requires 'f', 'at' V3, and non-empty 'colors' list (NOT 'color'/'count')")
+
+    for idx, fi in enumerate(raw.get("fires") or []):
+        cells = fi.get("cells") if isinstance(fi, dict) else None
+        if (
+            not isinstance(fi, dict)
+            or not isinstance(cells, list)
+            or not cells
+            or not all(isinstance(c, (list, tuple)) and len(c) in (3, 4) for c in cells)
+        ):
+            fail(
+                f"shot {sid}: fires[{idx}] requires non-empty 'cells' list of [x,y,z] or [x,y,z,f] "
+                "(NEVER 'at'/'f'/'len' — Fire.tsx crashes on missing cells! Use 'cells', 'f0', 'f1', 'life')"
+            )
 
     for idx, gl in enumerate(raw.get("glints") or []):
         if not isinstance(gl, dict) or not gl.get("actor") or "f" not in gl:

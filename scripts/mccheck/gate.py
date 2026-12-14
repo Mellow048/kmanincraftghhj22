@@ -88,8 +88,8 @@ def flow_at(keys, f):
 GHOST = 7                     # override state: drawn hidden (cutaway, door): no view block, no collision, still support
 
 CARD_H = 2.16
-WIDTH = {"player": 0.6, "zombie": 0.6, "skeleton": 0.6, "villager": 0.6, "witch": 0.6, "creeper": 0.6, "enderman": 0.6,
-         "cow": 0.9, "pig": 0.9, "sheep": 0.9, "horse": 1.4, "chicken": 0.4, "cat": 0.5, "wolf": 0.6, "iron_golem": 1.4, "spider": 1.4}
+WIDTH = {"player": 0.6, "zombie": 0.6, "skeleton": 0.6, "villager": 0.6, "wandering_trader": 0.6, "witch": 0.6, "creeper": 0.6, "enderman": 0.6,
+         "cow": 0.9, "pig": 0.9, "sheep": 0.9, "horse": 1.4, "trader_llama": 0.9, "chicken": 0.4, "cat": 0.5, "bat": 0.6, "wolf": 0.6, "iron_golem": 1.4, "spider": 1.4}
 ZONE = (0.04, 0.84, 0.08, 0.75)
 DISSOLVE = 12
 

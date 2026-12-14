@@ -78,6 +78,10 @@ export type ShotDirection = import("./types").RaidFxDir & import("./types").Moun
   /** block states over time (BlockFx.tsx): glassy / gone / taps per block or box */
   /** keyframed muddy coat 0..1 per mob id (for rain wash-off reveals) */
   mudTints?: Record<string, [number, number][]>;
+  /** keyframed warm villager concealer makeup 0..1 per vampire mob id (1 = disguised, 0 = pale vampire skin) */
+  makeupTints?: Record<string, [number, number][]>;
+  /** per-mob wide-brim straw sun hat toggle (boolean or [frame, 0..1] keys) */
+  sunHats?: Record<string, boolean | [number, number][]>;
   /** inverted translucent water-surface reflections rendered under waterY */
   waterReflections?: { actor: string; waterY: number; alpha?: number; tint?: string; zOffset?: number }[];
   /** acting beats per mob id (mobs/acts.ts). Player: tap, wave, talk, point, headDrop, nod, doubleTake, shrug, lift,

@@ -95,8 +95,8 @@ export type MobCue = { at?: [number, number, number]; facing?: number; walk?: bo
   heldGlint?: { k: number; phase: number; color?: string };
   /** itw-03 R1a: the house on this mob's back this frame (BackHouse.ts) */
   backHouse?: BackHouseCue;
-  /** mud coating 0..1 (rain wash-off reveal) */
-  mud?: number;
+  /** mud coating 0..1 (rain wash-off reveal) and makeup concealer 0..1 */
+  mud?: number; makeup?: number; sunHat?: boolean;
   /** water-reflection clone styling */
   mirror?: { alpha?: number; tint?: string } };
 /** per-frame direction for a resting prop: position, rotation (rad), hidden */
@@ -292,7 +292,7 @@ const MobActor: React.FC<{ m: CompiledWorld["mobs"][number]; lw: LoadedWorld; ag
   const hasGlasses = mainTex.includes("felint") || mainTex.includes("explainer_maya");
   const hasCrown = mainTex.includes("server_owner");
   const body = <Mob model={model} skin={skin} slots={slots} at={at} facing={cue?.facing ?? m.facing} baby={m.baby} held={cur?.obj ?? null} grip={cur?.grip} heldPop={pb ? pb.pop : cue?.heldPop} tip={cue?.tip} onParts={glow || reg || armorOn ? onParts : undefined} tilt={cue?.tilt} swell={cue?.swell} white={cue?.white} raid={raid}
-    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, baby: m.baby, mirror: cue?.mirror, unarmed: cue?.held === null || (cue?.held !== undefined && !!cur), glasses: hasGlasses, crown: hasCrown, beard: lid === "elder" || !!(m as { beard?: boolean }).beard, vampire: !!(m as { vampire?: boolean }).vampire || lid.includes("vampire"), ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
+    pose={{ age: age + seed * 7, action, seed, look, vanilla, aim: cue?.aim, acts: cue?.acts, frame: cue?.frame, mud: cue?.mud, makeup: cue?.makeup, baby: m.baby, mirror: cue?.mirror, unarmed: cue?.held === null || (cue?.held !== undefined && !!cur), glasses: hasGlasses, crown: hasCrown, beard: lid === "elder" || !!(m as { beard?: boolean }).beard, sunHat: cue?.sunHat ?? !!(m as { sunHat?: boolean }).sunHat, vampire: !!(m as { vampire?: boolean }).vampire || lid.includes("vampire"), ...(cue?.stride !== undefined ? { stride: cue.stride + seed * 3, speed: cue.speed } : {}) }} />;
   // spawn pop: scale about the feet
   const shown = sc === 1 ? body : <group position={at} scale={Math.max(0.001, sc)}><group position={[-at[0], -at[1], -at[2]]}>{body}</group></group>;
   return house ? <>{shown}<primitive object={bhHolder} /></> : shown;

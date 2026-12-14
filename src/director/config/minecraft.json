@@ -28,7 +28,11 @@
     "piglin",
     "piglin_brute",
     "zombie_villager",
-    "cat"
+    "iron_golem",
+    "cat",
+    "bat",
+    "wandering_trader",
+    "trader_llama"
   ],
   "maxBlocks": 300000,
   "maxExtent": 256,
@@ -59,6 +63,9 @@
     "iron_golem": 2.7,
     "enderman": 2.9,
     "spider": 0.9,
-    "cat": 0.7
+    "cat": 0.7,
+    "bat": 0.9,
+    "wandering_trader": 1.95,
+    "trader_llama": 1.87
   }
 }

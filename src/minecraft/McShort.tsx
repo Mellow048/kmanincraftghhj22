@@ -486,7 +486,9 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
     const jq = joaquinMobCue(dir, id, f, shot.startFrame, fx);
     const bhs = dir?.backHouses?.[id];
     const mudK = dir?.mudTints?.[id];
-    if (!p && !eye && !acts && !boom && !held && !tip && !fl && !pov && !mark && !jq && !bhs && !mudK) return undefined;
+    const makeupK = dir?.makeupTints?.[id];
+    const hatV = dir?.sunHats?.[id];
+    if (!p && !eye && !acts && !boom && !held && !tip && !fl && !pov && !mark && !jq && !bhs && !mudK && !makeupK && hatV === undefined) return undefined;
     const cue: MobCue = p ? { at: p.at, facing: p.facing, walk: p.moving, aim: p.aim, hidden: p.hidden, ...(p.scale !== undefined ? { scale: p.scale } : {}), ...(p.look !== undefined ? { look: p.look } : {}), ...(p.tilt ? { tilt: p.tilt } : {}) } : {};
     // R13 a farm flow drives the body (path keys may still hide / scale it)
     if (fl) { cue.at = fl.at; cue.facing = fl.facing; cue.walk = fl.walk; }
@@ -516,6 +518,8 @@ const ShotView: React.FC<{ shot: PlanShot; lw: LoadedWorld; fps: number; fadeIn:
     // itw-03 R1a: the back-house (BackHouse.ts), swayed by the path's own acceleration
     if (bhs) cue.backHouse = backHouseCue(bhs, f, (g) => pathAt(dir?.mobs?.[id], g));
     if (mudK) cue.mud = keyed(mudK, f, 0);
+    if (makeupK) cue.makeup = keyed(makeupK, f, 0);
+    if (hatV !== undefined) cue.sunHat = typeof hatV === "boolean" ? hatV : keyed(hatV, f, 0) >= 0.5;
     return cue;
   };
   const mobCues = tfx ? (id: string, f: number) => tapperMobCue(dir, id, f, mobCues0(id, f), lw.world.mobs.find((m) => m.id === id)?.at ?? null) : mobCues0;

@@ -363,6 +363,14 @@ def _subject_state(subj, f: float, keys: dict, heights: dict, set_mobs: dict):
 
 def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") -> dict:
     spec = dict(raw)
+    has_fov = "fov" in raw
+    has_fov_to = "fovTo" in raw
+    has_az = "azimuth" in raw
+    has_az_to = "azimuthTo" in raw
+    has_el = "elevation" in raw
+    has_el_to = "elevationTo" in raw
+    has_size = "size" in raw
+    has_size_to = "sizeTo" in raw
     if spec.get("shot") and spec["shot"] in SHOT_PRESETS:
         spec = {**SHOT_PRESETS[spec["shot"]], **spec}
     mv = spec.get("move") or ("orbit" if "shot" in spec else "push")
@@ -395,18 +403,18 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
         # Story-driven Town drama: continuous smooth camera glide throughout each cue (no early cubicOut freeze)
         if "ease" not in spec and mv not in ("snap_zoom", "whip"):
             s["ease"] = "inOut"
-    if "azimuth" in spec:
-        s["az0"] = float(spec["azimuth"])
-        s["az1"] = float(spec.get("azimuthTo", s["az0"]))
-    if "elevation" in spec:
-        s["el0"] = float(spec["elevation"])
-        s["el1"] = float(spec.get("elevationTo", s["el0"]))
-    if "fov" in spec:
-        s["fov0"] = float(spec["fov"])
-        s["fov1"] = float(spec.get("fovTo", s["fov0"]))
-    if "size" in spec:
-        s["size0"] = spec["size"]
-        s["size1"] = spec.get("sizeTo", spec["size"])
+    if has_az:
+        s["az0"] = float(raw["azimuth"])
+        s["az1"] = float(raw["azimuthTo"]) if has_az_to else s["az0"]
+    if has_el:
+        s["el0"] = float(raw["elevation"])
+        s["el1"] = float(raw["elevationTo"]) if has_el_to else s["el0"]
+    if has_fov:
+        s["fov0"] = float(raw["fov"])
+        s["fov1"] = float(raw["fovTo"]) if has_fov_to else s["fov0"]
+    if has_size:
+        s["size0"] = raw["size"]
+        s["size1"] = raw["sizeTo"] if has_size_to else s["size0"]
     if "headroom" not in s:
         subj_str = str(s["subject"]) if isinstance(s["subject"], str) else ""
         s["headroom"] = 0.12 if (subj_str.startswith("face:") or s["size1"] in ("close", "ecu")) else 0.14

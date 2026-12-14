@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "in-this-town-i-ran-from-the-sun",
   "mix": "projects/in-this-town-i-ran-from-the-sun/audio/mix.mp3",
-  "seconds": 111.2,
+  "seconds": 154.0333,
   "built_from": {
-    "timing.json": "887df2738628ea2b83a56a3e5de397984ca3fb2a",
-    "sound.json": "34be09e3502e0bda32a10fbbe987fad99c1b5fba",
-    "narration.mp3": "8946ee2b7b70de1863c28a1808ae65eebd594834"
+    "timing.json": "16fcb82256c2d40825fea055d32893d00195bddc",
+    "sound.json": "e954367b35f28c1e6ec129c9c2094d422480d87d",
+    "narration.mp3": "9916a9b80e1fa9c2dc5776f810d673728174fc2f"
   },
-  "mix_sha1": "8463b3751fc4cd4446c88fa62f3e473367453a0c",
+  "mix_sha1": "64e28ddd38d59cec1fbf5d16e1e546911bb58a5e",
   "music_sections": [
     {
       "from": "01",
@@ -17,24 +17,24 @@
       "track": "assets/music/InThisTownMusic.aac"
     },
     {
-      "from": "08",
-      "mood": "curious",
-      "at": 21.33
-    },
-    {
-      "from": "16",
-      "mood": "tense",
-      "at": 45.6
-    },
-    {
-      "from": "24",
+      "from": "12",
       "mood": "hope",
-      "at": 71.53
+      "at": 38.43
+    },
+    {
+      "from": "20",
+      "mood": "curious",
+      "at": 66.8
     },
     {
       "from": "29",
+      "mood": "tense",
+      "at": 99.0
+    },
+    {
+      "from": "34",
       "mood": "sad",
-      "at": 87.37,
+      "at": 117.23,
       "track": "assets/music/in_this_town_sad.m4a"
     }
   ],
@@ -52,70 +52,70 @@
       "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
     }
   ],
-  "beds": 2,
+  "beds": 8,
   "measured": {
-    "musicUnderVoiceDb": 13.6,
-    "secondsWithoutMusic": 0.4,
-    "bedsUnderVoiceDb": 24.8,
-    "sfx": 27,
-    "sfxPerMinute": 14.6,
-    "sfxKinds": 12,
-    "longestGapSeconds": 9.1,
-    "longestGapAt": 87.0,
+    "musicUnderVoiceDb": 13.5,
+    "secondsWithoutMusic": 0.3,
+    "bedsUnderVoiceDb": 26.5,
+    "sfx": 30,
+    "sfxPerMinute": 11.7,
+    "sfxKinds": 19,
+    "longestGapSeconds": 14.7,
+    "longestGapAt": 14.3,
     "sfxBuried": 0,
     "voiceOverRestMedianDb": 13.3,
-    "voiceOverRestWorstDb": 5.9,
+    "voiceOverRestWorstDb": 4.1,
     "voiceOverRestWorst": [
       {
-        "db": 5.9,
-        "t": 61.2,
-        "cue": "20",
+        "db": 4.1,
+        "t": 136.8,
+        "cue": "38",
         "sounding": []
       },
       {
-        "db": 7.2,
-        "t": 32.9,
-        "cue": "11",
-        "sounding": [
-          "sting"
-        ]
-      },
-      {
-        "db": 7.3,
-        "t": 106.3,
-        "cue": "35",
-        "sounding": [
-          "chime"
-        ]
-      },
-      {
-        "db": 7.4,
-        "t": 0.2,
-        "cue": "01",
-        "sounding": [
-          "sting"
-        ]
-      },
-      {
-        "db": 7.5,
-        "t": 4.3,
-        "cue": "02",
-        "sounding": [
-          "cheer"
-        ]
-      },
-      {
-        "db": 7.5,
-        "t": 100.8,
-        "cue": "33",
+        "db": 6.4,
+        "t": 148.1,
+        "cue": "41",
         "sounding": [
           "sparkle"
+        ]
+      },
+      {
+        "db": 7.2,
+        "t": 71.8,
+        "cue": "21",
+        "sounding": [
+          "whoosh_low"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 77.8,
+        "cue": "22",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 7.6,
+        "t": 81.4,
+        "cue": "23",
+        "sounding": [
+          "whoosh_low"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 28.8,
+        "cue": "09",
+        "sounding": [
+          "fire_whoosh"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.1
+    "limiterMaxDb": 0.6
   },
   "failures": []
 }

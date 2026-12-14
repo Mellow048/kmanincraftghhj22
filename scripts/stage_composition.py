@@ -55,6 +55,12 @@ def stage_project(slug: str, base: str = "short", no_gate: bool = False):
     if bauto.is_file() and (not ak_json.is_file() or bauto.stat().st_mtime > ak_json.stat().st_mtime):
         subprocess.run([sys.executable, str(bauto)], cwd=ROOT, check=True)
 
+    # Drop stale staged direction.json if autokey.json/sets changed so preflight checks fresh geometry only
+    stage_root = ROOT / "public" / "mc-preview" / slug
+    stale_dir = stage_root / base / "direction.json"
+    if stale_dir.is_file() and ak_json.is_file() and ak_json.stat().st_mtime > stale_dir.stat().st_mtime:
+        stale_dir.unlink()
+
     # Fast schema & FX preflight BEFORE staging voxels
     pf = ROOT / "scripts" / "preflight.py"
     if pf.is_file():

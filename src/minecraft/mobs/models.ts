@@ -8,7 +8,7 @@ export type Cube = { uv: [number, number]; o: V3; s: V3; g?: number; mirror?: bo
 export type Part = { name: string; at?: V3; rot?: V3; cubes: Cube[]; kids?: Part[];
   /** a joint across the part at this pixel y (part space): the mesh bends there (elbow / knee), see Mob.tsx */
   bend?: number };
-export type Rig = "quadruped" | "humanoid" | "villager" | "horse" | "creeper" | "illager" | "ravager" | "vex" | "cat";
+export type Rig = "quadruped" | "humanoid" | "villager" | "horse" | "creeper" | "illager" | "ravager" | "vex" | "cat" | "bat";
 export type MobModel = {
   /** texture size in pixels (UVs are divided by it) */
   tex: [number, number];
@@ -26,7 +26,7 @@ export type MobModel = {
   scale?: number;
   /** an extra idle on top of the rig's (Mob.tsx poseMob): "witch" = nose wiggle, head bob, robe sway, hat drag;
    *  "chicken" = head bob + pecks, wing ruffles, flapping on a run */
-  idle?: "witch" | "chicken" | "piglin" | "cat";
+  idle?: "witch" | "chicken" | "piglin" | "cat" | "bat";
   /** recolour the skin's red pixels to this colour (keeps their shading): red belongs to one character in a short */
   noRed?: string;
   /** the y of the feet in this model's own pixel space, when it is not the legacy 24 px foot line (the cat:
@@ -397,12 +397,63 @@ const IRON_GOLEM: MobModel = {
   ],
 };
 
+/** Vanilla Wandering Trader (64x64): uses VillagerModel geometry with the cobalt-blue & gold travelling cloak texture. */
+const WANDERING_TRADER: MobModel = {
+  ...VILLAGER,
+  defaultTexture: "entity/wandering_trader",
+  textures: (t) => t === "entity/wandering_trader",
+};
+
+/** Vanilla LlamaModel (128x64): long-necked pack animal + slot 1 ornate Wandering Trader carpet & trim. */
+const TRADER_LLAMA: MobModel = {
+  tex: [128, 64], rig: "quadruped", head: "head", defaultTexture: "entity/llama/creamy",
+  textures: (t) => /^entity\/llama\/(creamy|brown|gray|white)$/.test(t),
+  slots: [{ tex: "entity/equipment/llama_body/trader_llama" }],
+  parts: [
+    { name: "head", at: [0, 7, -6], cubes: [
+      c(0, 0, [-2, -14, -10], [4, 4, 9]),
+      c(0, 14, [-4, -16, -6], [8, 18, 6]),
+      c(0, 14, [-4, -16, -6], [8, 18, 6], { g: 0.25, layer: 1 }),
+      c(17, 0, [-4, -19, -4], [3, 3, 2]),
+      c(17, 0, [1, -19, -4], [3, 3, 2]),
+    ] },
+    { name: "body", at: [0, 5, 2], rot: [PI / 2, 0, 0], cubes: [
+      c(29, 0, [-6, -10, -7], [12, 18, 10]),
+      c(29, 0, [-6, -10, -7], [12, 18, 10], { g: 0.25, layer: 1 }),
+      c(45, 28, [-8.5, -8, 1], [3, 8, 8]),
+      c(45, 41, [5.5, -8, 1], [3, 8, 8]),
+    ] },
+    ...legs4([29, 29], [4, 14, 4], [-2, 0, -2], 10, 3.5, 6, -5),
+  ],
+};
+
+/** Vanilla 1.21+ BatModel (32x32): compact body + glowing-white sclera eyes + jointed dual-panel flapping wings. */
+const BAT: MobModel = {
+  tex: [32, 32], rig: "bat", head: "head", defaultTexture: "entity/bat", idle: "bat",
+  textures: (t) => t === "entity/bat",
+  parts: [
+    { name: "head", at: [0, 17, 0], cubes: [c(0, 7, [-2, -3, -1], [4, 3, 2])], kids: [
+      { name: "right_ear", cubes: [c(1, 15, [-3.5, -6.5, -0.5], [2, 4, 1])] },
+      { name: "left_ear", cubes: [c(8, 15, [1.5, -6.5, -0.5], [2, 4, 1])] },
+    ] },
+    { name: "body", at: [0, 17, 0], cubes: [c(0, 0, [-1.5, 0, -1], [3, 5, 2])], kids: [
+      { name: "feet", at: [0, 5, 0], cubes: [c(16, 16, [-1.5, 0, 0], [3, 2, 0])] },
+      { name: "right_wing", at: [-1.5, 0, 0], cubes: [c(12, 0, [-2, -2, 0], [2, 7, 0])], kids: [
+        { name: "right_wing_tip", at: [-2, 0, 0], cubes: [c(16, 0, [-6, -2, 0], [6, 8, 0])] },
+      ] },
+      { name: "left_wing", at: [1.5, 0, 0], cubes: [c(12, 7, [0, -2, 0], [2, 7, 0])], kids: [
+        { name: "left_wing_tip", at: [2, 0, 0], cubes: [c(16, 8, [0, -2, 0], [6, 8, 0])] },
+      ] },
+    ] },
+  ],
+};
+
 /** mob id -> model; player picks wide/slim from the texture path */
 export const MOB_MODELS: Record<string, MobModel> = {
   cow: COW, pig: PIG, sheep: SHEEP, horse: HORSE, creeper: CREEPER, zombie: ZOMBIE, skeleton: SKELETON, villager: VILLAGER, player: PLAYER_WIDE,
   witch: WITCH, chicken: CHICKEN, pillager: PILLAGER, vindicator: VINDICATOR, evoker: EVOKER, ravager: RAVAGER, vex: VEX,
   zombified_piglin: ZOMBIFIED_PIGLIN, piglin: PIGLIN, piglin_brute: PIGLIN_BRUTE, zombie_villager: ZOMBIE_VILLAGER, iron_golem: IRON_GOLEM,
-  cat: CAT,
+  cat: CAT, bat: BAT, wandering_trader: WANDERING_TRADER, trader_llama: TRADER_LLAMA,
 };
 /** the texture of a model slot by its key (undefined when the set was staged without it) */
 export const slotIndex = (model: MobModel, key: string) => (model.slots ?? []).findIndex((s) => s.tex === key);

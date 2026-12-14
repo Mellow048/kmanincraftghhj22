@@ -239,7 +239,8 @@ class Film:
              figs: dict | None = None, acts: dict | None = None, props: list | None = None,
              raw: dict | None = None, card: str = "", speak: str | list[str] | None = None,
              cut: bool = False, compose: dict | None = None, cam: dict | None = None,
-             scene: bool = False, **cam_kw) -> None:
+             scene: bool = False, fit: bool | None = None, frame: list[str] | None = None,
+             **cam_kw) -> None:
         """`scene=True` = a new scene starts here (a place/time change): actors may be placed fresh,
         and the film's cast is NOT dragged in from the previous shot. It is not a `cut` transition
         (that budget is for in-scene jumps); the renderer already cuts between sets."""
@@ -266,10 +267,12 @@ class Film:
         # Law 1 by construction: inside a set, everyone already there stays there (`at: prev`)
         # unless the author moves them or genuinely removes them (poof / hidden).
         if not cut and not scene and self._prev and self._prev[0] == sn:
-            for fid, prev_spec in self._prev[1].items():
+            prev_figs = self._prev[1]
+            prev_acts = self._prev[2] if len(self._prev) > 2 else {}
+            for fid, prev_spec in prev_figs.items():
                 if fid in figs:
                     continue
-                if any(a.get("kind") == "poof" for a in self._prev[1].get("__acts__", {}).get(fid, [])):
+                if any(a.get("kind") == "poof" for a in prev_acts.get(fid, [])):
                     continue
                 spec: dict = {"at": "prev"}
                 if (sn, fid) in self.face:
@@ -277,12 +280,12 @@ class Film:
                 figs[fid] = spec
         self._remember(sn, figs)
         self.last_set = sn
-        self._prev = (sn, {k: dict(v) for k, v in figs.items()})
+        self._prev = (sn, {k: dict(v) for k, v in figs.items()}, {k: list(v) for k, v in acts.items()})
         kwargs = {**(cam or {}), **cam_kw}
         self.sb.add_shot(
             sid, set_name=sn, subject=subject if subject is not None else (next(iter(figs)) if figs else None),
             shot=shot, figs=figs, acts=acts, props=props, raw=raw, card=card, cut=cut or scene,
-            compose=compose, **kwargs,
+            compose=compose, fit=fit, frame=frame, **kwargs,
         )
 
     def point(self, at: list[float], h: float = 1.6, w: float | None = None, **kw) -> dict:

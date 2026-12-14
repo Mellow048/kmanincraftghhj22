@@ -73,59 +73,118 @@ def _build_cave(sets_dir: Path) -> dict:
 
 
 def _build_house_interior(sets_dir: Path) -> dict:
-    st = Stage(sky="cave", sky_color="#1d1410", fog_color="#241914", fog_near=14, fog_far=44)
-    spots = st.add_house_interior(cx=0, z0=-5, w=12, d=8, h=5)
+    """Spacious 26x14x6 creeper house interior (bedroom x=-11..-5 | kitchen x=5..11, 16m span = 2 zones)."""
+    st = Stage(sky="cave", sky_color="#1d1410", fog_color="#241914", fog_near=14, fog_far=46)
+    # Continuous ground collar + stone subfloor (`y=-2`) prevents procedural backdrop leaks inside interior
+    st.fill(-18, -1, -10, 18, -1, 12, "stone")
+    st.fill(-13, -2, -6, 13, -2, 6, "cobblestone")
+    # Dark-oak floor + bedroom red rug (`x=-10..-7`) & kitchen dining mat (`x=5..9`)
+    st.fill(-12, -1, -5, 12, -1, 5, "dark_oak_planks")
+    st.fill(-10, -1, -4, -7, -1, -1, "red_wool")
+    st.fill(-9, -1, -3, -8, -1, -2, "white_wool")
+    st.fill(5, -1, -3, 9, -1, 1, "oak_planks")
+    # Perimeter walls (y=0..5) + roof (y=6) + open front doorway (`x=-1..1, y=0..2, z=6`) leading to cave tunnel
+    st.fill(-13, 0, -6, 13, 5, -6, "spruce_planks")
+    st.fill(-13, 0, -5, -13, 5, 6, "spruce_planks")
+    st.fill(13, 0, -5, 13, 5, 6, "spruce_planks")
+    st.fill(-13, 0, 6, 13, 5, 6, "spruce_planks")
+    st.fill(-13, 0, -6, 13, 0, -6, "oak_planks")
+    st.fill(-13, 6, -6, 13, 6, 6, "dark_oak_planks")
+    for lx in (-13, -5, 5, 13):
+        st.fill(lx, 0, -6, lx, 5, -6, "oak_log")
+    # Clear cave doorway opening (`x=-1..1, z=6`) + exterior dark cave landing
+    st.fill(-1, 0, 6, 1, 2, 6, "air")
+    st.set(-2, 1, 6, "glass")
+    st.set(2, 1, 6, "glass")
+    st.set(-2, 2, 7, "lantern")
+    st.set(2, 2, 7, "lantern")
+    # Bedroom West Wing (x = -12..-6): Bed (`-11..-10, -4`), Pillow, Lanterns & Shelf
+    st.set(-11, 0, -4, "white_wool")
+    st.set(-10, 0, -4, "red_wool")
+    st.set(-12, 0, -4, "bookshelf")
+    st.set(-12, 1, -4, "lantern")
+    st.set(-7, 4, -3, "lantern")
+    # Kitchen East Wing (x = 5..12): Lit Stove (`furnace` at 11,-4), Pantry Barrels (`10..11, 2`), Oak Table (`6..8, -2`)
+    st.fill(6, 0, -2, 8, 0, -2, "oak_slab_top")
+    st.set(6, 0, -1, "oak_stairs_n")
+    st.set(8, 0, -1, "oak_stairs_n")
+    st.set(11, 0, -4, "furnace")
+    st.set(10, 0, -4, "crafting_table")
+    st.set(11, 1, -4, "lantern")
+    st.set(11, 0, 2, "barrel")
+    st.set(11, 1, 2, "barrel")
+    st.set(10, 2, 2, "lantern")
+    st.set(0, 4, 0, "lantern")
+    st.set(7, 4, 0, "lantern")
 
-    # Cohesive cozy creeper bedroom + kitchen: keep center doorway open at z=4 for escape shot
-    spots.update({
-        "bed_chest": [-3.0, 0.0, -2.1],
-        "kid_bed": [-1.8, 0.0, -1.6],
-        "kitchen_kid": [0.8, 0.0, -0.2],
-        "kitchen_mum": [4.5, 0.0, -1.5],
-        "trap_crate": [4.0, 0.0, 0.8],
-        "doorway": [0.0, 0.0, 3.8],
-    })
+    spots = {
+        "bed_chest": [-9.2, 0.0, -2.5],
+        "kid_bed": [-8.2, 0.0, -2.0],
+        "kitchen_kid": [6.0, 0.0, -0.5],
+        "kitchen_mum": [8.4, 0.0, -0.6],
+        "trap_crate": [9.4, 0.0, 1.4],
+        "doorway": [0.0, 0.0, 4.5],
+    }
     vd = st.build_voxel("house-int")
     Stage.write_variant(sets_dir, "house-int", vd, backdrop_seed=52)
     return spots
 
 
 def _build_mouth(sets_dir: Path, set_id: str, sky: str, sky_c: str, fog_c: str, seed: int) -> dict:
-    st = Stage(sky=sky, sky_color=sky_c, fog_color=fog_c, fog_near=15, fog_far=56)
-    st.set_ground(x0=-26, x1=26, z0=-14, z1=16, top="grass_block", path_z=(1, 4), path_block="cobblestone")
-    # Mountain ridge + open cave tunnel entrance on left-center (z=-9..-3)
-    for z in range(-12, -2):
+    """Organic terraced cave arch & rocky mountain hillside matching real Minecraft cave architecture."""
+    st = Stage(sky=sky, sky_color=sky_c, fog_color=fog_c, fog_near=15, fog_far=58)
+    st.set_ground(x0=-26, x1=26, z0=-16, z1=16, top="grass_block", path_z=(1, 4), path_block="cobblestone")
+    # Tiered asymmetric rocky mountainside behind & around curved tunnel mouth (no flat rectangular box!)
+    for z in range(-14, 0):
         for x in range(-22, 22):
-            # Arch opening centered at x=-2..2
-            if -2 <= x <= 2 and z >= -8:
+            # Curved arched cave tunnel (`x=-3..3`, higher in center, stepping smoothly inward)
+            arch_r = abs(x) - 0.35 * max(0, z + 6)
+            if abs(x) <= 3 and z >= -10:
                 continue
-            h_max = max(2, 6 - abs(x) // 4 + (-z - 3) // 2)
-            for y in range(0, min(9, h_max)):
-                blk = "deepslate" if (x + y + z) % 5 == 0 else ("andesite" if (x * 3 + y) % 4 == 0 else "stone")
+            dist_c = max(0, abs(x) - 3)
+            depth = max(0, -1 - z)
+            jitter = ((x * 7 + z * 11) % 3) - 1
+            slope = max(1, min(9, int(2 + depth * 0.55 - dist_c * 0.18 + jitter * 0.6)))
+            if abs(x) <= 6 and -5 <= z <= -2:
+                slope = max(slope, 5 - (abs(x) // 3))
+            for y in range(0, slope):
+                blk = (
+                    "mossy_cobblestone" if (y == slope - 1 and z >= -3 and (x + z) % 2 == 0)
+                    else ("deepslate" if (x + y + z) % 5 == 0
+                          else ("andesite" if (x * 3 + y) % 4 == 0 else "stone"))
+                )
                 st.set(x, y, z, blk)
-    # Vaulted arch bridge RIGHT ABOVE the cave gate (where giant player stands!)
-    st.fill(-4, 5, -5, 4, 6, -2, "stone")
-    st.fill(-3, 5, -4, 3, 5, -2, "andesite")
-    st.fill(-2, 4, -5, 2, 4, -3, "deepslate")
-    # Dark interior floor inside tunnel mouth
-    st.fill(-3, -1, -10, 3, -1, -2, "deepslate")
-    st.set(-3, 2, -2, "lantern")
-    st.set(3, 2, -2, "lantern")
-    # Rain puddle / mossy step outside cave mouth (for cat rescue & morning fish gift)
-    st.fill(-5, -1, 1, -4, -1, 2, "water")
-    st.set(-6, -1, 1, "mossy_cobblestone")
-    st.set(2, -1, 1, "mossy_cobblestone")
-    st.set(6, 0, -1, "lantern")
-    # Pine & oak forest bordering mountain flanks (enclosed natural cove around mouth so no void gap appears)
-    st.add_trees([-18, -12, -8, 8, 12, 16, 20], z=-8, h=5)
-    st.add_trees([-15, -9, 9, 15], z=-11, h=6)
-    st.fill(-16, 0, -4, -12, 3, -3, "stone")
-    st.fill(12, 0, -4, 16, 3, -3, "andesite")
+    # Stepped natural rock arch & hanging cave stalactite teeth (`playerkid` stands cleanly on terrace y=6, z=-3!)
+    for x in range(-4, 5):
+        h0 = 5 if abs(x) <= 2 else 4
+        for y in range(h0, 6):
+            for z in (-5, -4, -3):
+                st.set(x, y, z, "stone" if (x + z) % 2 else "andesite")
+        if abs(x) <= 2 and (x % 2 == 0):
+            st.set(x, h0 - 1, -2, "cobblestone")
+    # Clear mossy ridge platform (`x=-2..2, y=5, z=-4..-2`) so giant player boots rest flat & full-body visible!
+    st.fill(-2, 5, -4, 2, 5, -2, "mossy_cobblestone")
+    # Cascading narrow waterfall beside left rocky cliff down into mossy spring pool (`matching cave ref pics!`)
+    for y in range(0, 7):
+        st.set(-7, y, -3, "stone")
+        st.set(-7, y, -2, "water")
+    st.fill(-8, -1, -2, -6, -1, 1, "water")
+    st.fill(-9, -1, -1, -5, -1, 2, "moss_block")
+    # Dark interior floor inside tunnel mouth + warm arch lanterns
+    st.fill(-3, -1, -12, 3, -1, -1, "deepslate")
+    st.set(-4, 2, -1, "lantern")
+    st.set(4, 2, -1, "lantern")
+    st.set(-4, -1, 1, "mossy_cobblestone")
+    st.set(3, -1, 1, "mossy_cobblestone")
+    st.set(7, 0, -1, "lantern")
+    # Pine & oak forest bordering mountain flanks (enclosed cove)
+    st.add_trees([-18, -12, 9, 14, 19], z=-8, h=5)
+    st.add_trees([-15, -10, 11, 16], z=-12, h=6)
 
     vd = st.build_voxel(set_id)
     Stage.write_variant(sets_dir, set_id, vd, backdrop_seed=seed)
     return {
-        "gate_top": [0.0, 7.0, -3.5],
+        "gate_top": [0.0, 6.0, -3.2],
         "cat_ledge": [-2.6, 0.0, 2.3],
         "kid_ledge": [1.4, 0.0, 2.3],
         "gate_step": [0.0, 0.0, 1.5],

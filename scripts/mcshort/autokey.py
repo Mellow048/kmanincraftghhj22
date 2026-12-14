@@ -334,6 +334,8 @@ def _figs(sid, s, base=None):
                 m["beard"] = True
             if cf.get("vampire"):
                 m["vampire"] = True
+            if cf.get("sunHat"):
+                m["sunHat"] = True
             if cf.get("overlays"):
                 m["overlays"] = cf["overlays"]
         else:
@@ -853,7 +855,7 @@ def _resolve_raw(sid, obj):
                     else:
                         resolved_shakes.append(_resolve_raw(sid, item))
                 out[k] = resolved_shakes
-            elif k == "mudTints" and isinstance(v, dict):
+            elif k in ("mudTints", "makeupTints", "sunHats") and isinstance(v, dict):
                 out[k] = {
                     actor: [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in pairs]
                     if isinstance(pairs, list) else pairs

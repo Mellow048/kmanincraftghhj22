@@ -67,6 +67,8 @@ export const MobPlacement = z.strictObject({
   beard: z.boolean().optional(),
   /** uneven pale sun-shy vampire skin tone on villager base textures */
   vampire: z.boolean().optional(),
+  /** 3D woven wide-brim straw sun hat worn on the head */
+  sunHat: z.boolean().optional(),
   /** textures drawn over the base, bottom first (villager clothes and job): "type/plains", "profession/farmer" */
   overlays: z.array(z.string().regex(/^[a-z0-9_/]+$/)).optional(),
   /** feet position (blocks); x/z are usually a block centre (n + 0.5) */

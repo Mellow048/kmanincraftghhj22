@@ -324,6 +324,7 @@ def fixture_storytime_rules(tmp: Path) -> None:
         z = ["town-a", "town-b", "town-c"][(i - 1) // 4]
         st_shots[sid] = _shot(
             set=z,
+            cam={"shot": ["wide", "three_quarter", "medium", "low_angle"][i % 4], "subject": "hero", "azimuth": (i * 25) % 90 - 45},
             acts={"hero": [{"kind": "talk", "f": 0, "len": 40}]},
             raw={"media": [{"kind": "image", "src": "pic.jpg", "layout": "card"}]} if i in (2, 7) else {},
         )
@@ -369,6 +370,26 @@ def fixture_storytime_rules(tmp: Path) -> None:
     _report("story-time: allows 10m duration, blocks >7.5s/unmuted clips & 0-media", ok, f"ok={fails_ok} bad={fails_bad} nm={fails_nomedia}")
 
 
+def fixture_statue_expr_and_anatomy(tmp: Path) -> None:
+    """expr+sunDisc alone on a wide/medium shot MUST FAIL, and ear hallucinations on villagers MUST FAIL."""
+    shot_statue = _shot(
+        acts={"hero": [{"kind": "expr", "f": 0, "len": 40, "expr": "shock"}]},
+        raw={"sunDisc": {"size": 1}},
+    )
+    shot_statue["cam"] = {"shot": "medium", "subject": "hero"}
+    autokey = {"cast": BASE_CAST, "maxCuts": 6, "shader": "default", "cameraStyle": "in-this-town", "shots": {"01": shot_statue}}
+    proj = _project(tmp, "fixture-statue-anat", ["My vampire ears burned under the blazing sun."], autokey)
+    fails, _ = check(proj)
+    has_statue = any("STATUE_EXPR_ONLY" in f for f in fails)
+    has_anat = any("Anatomical hallucination" in f or "ears/earlobes" in f for f in fails)
+    has_burn = any("burning/scorching" in f for f in fails)
+    _report(
+        "block STATUE_EXPR_ONLY + villager ear hallucination + un-animated burn",
+        has_statue and has_anat and has_burn,
+        "\n".join(fails),
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -379,7 +400,7 @@ def main() -> int:
             fixture_sidelook, fixture_doc_hook, fixture_lore_and_shots_gap,
             fixture_law2_and_possessive_mine, fixture_law12_deadpan_emotion,
             fixture_zone_camping, fixture_ai_slop_and_vanished,
-            fixture_storytime_rules,
+            fixture_storytime_rules, fixture_statue_expr_and_anatomy,
         ]
         for fn in run:
             try:

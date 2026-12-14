@@ -21,7 +21,7 @@ import { useThree } from "@react-three/fiber";
 import { chickState, ghostLook } from "./chick";
 import { buildThunder, piglinIdle, syncThunder } from "./thunder";
 import { BLOCK_DISPLAY, blockItem, isBlockItem } from "../props/BlockItem";
-import { activeBadge, badgeTexture, buildBeardMesh, buildCrownMesh, buildExprPlane, buildGlassesMesh, getExprTexture, mobExprState, sampleSkinHex } from "./expr";
+import { activeBadge, badgeTexture, buildBeardMesh, buildCrownMesh, buildExprPlane, buildGlassesMesh, buildSunHatMesh, getExprTexture, mobExprState, sampleSkinHex } from "./expr";
 
 /** the joint of a bending part: mid turns half, low the full angle (about the part's x axis) */
 export type Bend = { mid: THREE.Bone; low: THREE.Bone; at: number };
@@ -189,8 +189,8 @@ const vampireVariant = (src: THREE.Texture): { tex: THREE.Texture; skinHex: stri
           d[i] = 178; d[i + 1] = 28; d[i + 2] = 44;
           continue;
         }
-        // Warm peach/tan villager skin pixels -> uneven blotchy pale ash-lavender tone
-        const isSkin = r > 120 && r > b + 14 && gr > b + 2 && (nx < 32 || (ny >= 20 && ny < 38));
+        // Warm peach/tan villager skin pixels on head + nose UV box (`0..31, 0..17` only — never robe/legs!) -> uneven pale ash-lavender tone
+        const isSkin = r > 120 && r > b + 14 && gr > b + 2 && nx < 32 && ny < 18;
         if (isSkin) {
           const lum = (0.3 * r + 0.59 * gr + 0.11 * b) / 255;
           const patch = (Math.floor(nx / 2) * 5 + Math.floor(ny / 2) * 7) % 9;
@@ -225,17 +225,74 @@ const vampireVariant = (src: THREE.Texture): { tex: THREE.Texture; skinHex: stri
   return entry;
 };
 
+const makeupCache = new WeakMap<THREE.Texture, { full: THREE.Texture; worn: THREE.Texture; fullHex: string; wornHex: string }>();
+/** Warm villager concealer makeup over vampire skin: tier 2 = full blend-in cover; tier 1 = melting/smudged revealing pale skin. */
+const makeupVariant = (src: THREE.Texture, tier: 1 | 2): { tex: THREE.Texture; skinHex: string } => {
+  let entry = makeupCache.get(src);
+  if (!entry) {
+    const im = src.image as HTMLImageElement | HTMLCanvasElement | undefined;
+    if (!im || !("width" in im) || !im.width) return { tex: src, skinHex: "#dfa985" };
+    const mk = (worn: boolean): { tex: THREE.Texture; skinHex: string } => {
+      const cv = document.createElement("canvas");
+      cv.width = im.width; cv.height = im.height;
+      const g = cv.getContext("2d")!;
+      g.imageSmoothingEnabled = false;
+      g.drawImage(im, 0, 0);
+      const imgData = g.getImageData(0, 0, cv.width, cv.height);
+      const d = imgData.data;
+      const scX = cv.width / 64, scY = cv.height / 64;
+      for (let py = 0; py < cv.height; py++) {
+        for (let px = 0; px < cv.width; px++) {
+          const i = (py * cv.width + px) * 4;
+          if (d[i + 3] < 20) continue;
+          const r = d[i], gr = d[i + 1], b = d[i + 2];
+          const nx = Math.floor(px / scX), ny = Math.floor(py / scY);
+          if (nx >= 8 && nx < 16 && ny >= 8 && ny < 16 && gr > r + 18 && gr > b + 18) {
+            if (worn) { d[i] = 152; d[i + 1] = 48; d[i + 2] = 60; }
+            else { d[i] = 72; d[i + 1] = 112; d[i + 2] = 74; }
+            continue;
+          }
+          // Only recolor villager head+nose skin box (`nx < 32 && ny < 18`), keeping biome robes & boots crisp
+          const isSkin = r > 120 && r > b + 14 && gr > b + 2 && nx < 32 && ny < 18;
+          if (isSkin) {
+            const lum = (0.3 * r + 0.59 * gr + 0.11 * b) / 255;
+            const patch = (Math.floor(nx / 2) * 5 + Math.floor(ny / 2) * 7) % 9;
+            if (worn && patch <= 3) {
+              d[i] = Math.min(255, Math.round(176 + lum * 54));
+              d[i + 1] = Math.min(255, Math.round(166 + lum * 52));
+              d[i + 2] = Math.min(255, Math.round(186 + lum * 50));
+            } else {
+              // Warm golden-peach villager concealer powder
+              d[i] = Math.min(255, Math.round(lum * 305 + 12));
+              d[i + 1] = Math.min(255, Math.round(lum * 228 + 8));
+              d[i + 2] = Math.min(255, Math.round(lum * 168 + 6));
+            }
+          }
+        }
+      }
+      g.putImageData(imgData, 0, 0);
+      const out = new THREE.CanvasTexture(cv);
+      out.magFilter = THREE.NearestFilter; out.minFilter = THREE.LinearMipmapLinearFilter; out.generateMipmaps = true; out.anisotropy = 16; out.colorSpace = THREE.SRGBColorSpace;
+      return { tex: out, skinHex: worn ? "#cbb8be" : "#dfa985" };
+    };
+    const full = mk(false), worn = mk(true);
+    entry = { full: full.tex, worn: worn.tex, fullHex: full.skinHex, wornHex: worn.skinHex };
+    makeupCache.set(src, entry);
+  }
+  return tier === 2 ? { tex: entry.full, skinHex: entry.fullHex } : { tex: entry.worn, skinHex: entry.wornHex };
+};
+
 export type MobAction = "idle" | "walk" | "run";
 export type MobPose = { age: number; action: MobAction; /** the cat sits (the `sit` act): tail curls, head settles */ sitting?: boolean; seed: number; look: THREE.Vector3 | null; /** bow draw 0..1 */ aim?: number;
   /** acting beats (tap, wave, talk ...) and the video frame they are keyed on */ acts?: Act[]; frame?: number;
   /** how much of the chicken's own idle peck / ruffle to keep (mc-chickenfall acts quiet it, default 1) */ idleK?: number;
   /** gaitSync: leg phase from the distance walked (replaces the time-based cycle) and the ground speed */ stride?: number; speed?: number;
   /** dir.motion "vanilla": the game's straight-limbed swing and idle (types.ts ThunderFxDir.motion) */ vanilla?: boolean;
-  /** optional mud disguise 0..1 (rain wash-off reveal) */ mud?: number;
+  /** optional mud disguise 0..1 (rain wash-off reveal) */ mud?: number; makeup?: number;
   /** baby mob scale awareness (accurate headAngles eye height) */ baby?: boolean;
   /** inverted water-reflection styling */ mirror?: { alpha?: number; tint?: string };
   /** hide default thunder sword/weapon when unarmed or holding an explicit item */
-  glasses?: boolean; crown?: boolean; beard?: boolean; vampire?: boolean; unarmed?: boolean };
+  glasses?: boolean; crown?: boolean; beard?: boolean; sunHat?: boolean; vampire?: boolean; unarmed?: boolean };
 
 const clamp = (v: number, a: number) => Math.max(-a, Math.min(a, v));
 const isZombie = (model: MobModel) => model.rig === "humanoid" && model.defaultTexture.startsWith("entity/zombie");
@@ -285,7 +342,7 @@ export const headAngles = (model: MobModel, at: THREE.Vector3, yawRad: number, p
   if (pose.vanilla) [yaw, pitch] = glance(age, seed);
   if (pose.look) {
     const base = model.parts.find((p) => p.name === model.head)?.at ?? [0, 0, 0];
-    const eyeH = model.defaultTexture.startsWith("entity/iron_golem") ? 2.3 : model.rig === "cat" ? 2.0 : pose.baby ? 0.72 : 1.5;
+    const eyeH = model.defaultTexture.startsWith("entity/iron_golem") ? 2.3 : model.rig === "cat" ? 2.0 : model.rig === "bat" ? 0.55 : pose.baby ? 0.72 : 1.5;
     const eye = new THREE.Vector3(base[0] / 16, eyeH - base[1] / 16, -base[2] / 16).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad).add(at);
     const d = pose.look.clone().sub(eye).applyAxisAngle(new THREE.Vector3(0, 1, 0), -yawRad);
     yaw = Math.atan2(d.x, d.z) + (pose.vanilla ? 0 : Math.sin(age * 0.05 + seed) * 0.03);
@@ -412,6 +469,23 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   if (model.idle === "chicken") chickenIdle(parts, pose);
   if (model.idle === "piglin") piglinIdle(parts, pose);
   if (model.idle === "cat") catIdle(parts, pose);
+  if (model.idle === "bat") batIdle(parts, pose);
+};
+
+/** 1.21 Bat flying idle: rapid dual-jointed wing flapping, forward air-tilt, and subtle altitude hover bob. */
+const batIdle = (parts: Map<string, THREE.Group>, pose: MobPose) => {
+  const { age: a, seed: s } = pose, walk = pose.action !== "idle";
+  const flap = Math.cos(a * (walk ? 1.25 : 0.92) + s);
+  const body = parts.get("body"), head = parts.get("head");
+  const rw = parts.get("right_wing"), rwt = parts.get("right_wing_tip");
+  const lw = parts.get("left_wing"), lwt = parts.get("left_wing_tip");
+  const bob = Math.sin(a * 0.42 + s) * 0.65;
+  if (body) { body.rotation.x += (walk ? 0.45 : 0.25) + Math.sin(a * 0.42 + s) * 0.08; body.position.y += bob; }
+  if (head) head.position.y += bob;
+  if (rw) rw.rotation.y += flap * 0.85;
+  if (rwt) rwt.rotation.y += flap * 0.55;
+  if (lw) lw.rotation.y -= flap * 0.85;
+  if (lwt) lwt.rotation.y -= flap * 0.55;
 };
 
 /** A cat's idle — the thing that makes her read as alive instead of a prop in the corner:
@@ -554,6 +628,7 @@ const HOLD: Partial<Record<MobModel["rig"], { part: string; at: [number, number,
   illager: { part: "right_arm", at: [-1, 10, -1], x: [0, -1, 0], y: [0, 0, -1] },
   ravager: { part: "mouth", at: [0, 1, -15], x: [0, 0, -1], y: [1, 0, 0] },
   vex: { part: "right_arm", at: [0, 3.5, 0], x: [0, -1, 0], y: [0, 0, -1] },
+  bat: { part: "body", at: [0, 5.2, -1.2], x: [0, 0, -1], y: [1, 0, 0] },
 };
 
 /** a hand digit (thumb / finger): a box coloured with one skin pixel (the hand's), in the forearm bone's space */
@@ -673,8 +748,9 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (pose.glasses && model.rig === "humanoid") b.parts.get(model.head)?.add(buildGlassesMesh());
     if (pose.crown && model.rig === "humanoid") b.parts.get(model.head)?.add(buildCrownMesh());
     if (pose.beard) b.parts.get(model.head)?.add(buildBeardMesh());
+    if (pose.sunHat) b.parts.get(model.head)?.add(buildSunHatMesh(model.rig === "villager" || model.rig === "illager"));
     return { ...b, digits, size, hands, thunder, exprOverlay, tex0: tex[0] };
-  }, [model, skin, slots, !!pose.glasses, !!pose.crown, !!pose.beard]);
+  }, [model, skin, slots, !!pose.glasses, !!pose.crown, !!pose.beard, !!pose.sunHat]);
   const yawRad = (-facing * Math.PI) / 180;
   const atV = useMemo(() => new THREE.Vector3(...at), [at]);
   const outer = useRef<THREE.Group>(null);
@@ -747,9 +823,10 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
     if (built.exprOverlay) {
       const { expr } = mobExprState(pose.acts, frame);
       const { mesh, isPiglin, skinHex } = built.exprOverlay;
-      const mVal = pose.mud ?? 0;
+      const mVal = pose.mud ?? 0, mkVal = pose.makeup ?? 0;
       const mudTier = mVal >= 0.65 ? 2 : mVal > 0.15 ? 1 : 0;
-      const effHex = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).skinHex : pose.vampire ? vampireVariant(built.tex0).skinHex : skinHex;
+      const makeupTier = mkVal >= 0.65 ? 2 : mkVal > 0.15 ? 1 : 0;
+      const effHex = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).skinHex : (pose.vampire && makeupTier) ? makeupVariant(built.tex0, makeupTier as 1 | 2).skinHex : pose.vampire ? vampireVariant(built.tex0).skinHex : skinHex;
       const exTex = getExprTexture(expr, isPiglin, effHex);
       const mat = mesh.material as THREE.MeshLambertMaterial;
       if (mat.map !== exTex) { mat.map = exTex; mat.needsUpdate = true; }
@@ -847,6 +924,7 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
       const x = new THREE.Vector3(...h.x), y = new THREE.Vector3(...h.y);
       held.matrix.makeBasis(x, y, x.clone().cross(y)).setPosition(h.at[0], h.at[1] - by, h.at[2]);
       held.matrix.decompose(held.position, held.quaternion, held.scale);
+      if (model.rig === "bat") held.scale.multiplyScalar(0.65);
     }
     held.userData.baseScale = held.scale.x;
     part.add(held);
@@ -880,14 +958,15 @@ export const Mob: React.FC<MobProps> = ({ model, skin, slots, at, facing, baby, 
   const opacity = (life?.opacity ?? 1) * rs.opacity * (ck.ghost ? 1 - Math.min(1, ck.ghost.w) : 1) * mirAlpha;
   const wool = rs.wool, charging = rs.vexCharge > 0.5;
   const mudVal = pose.mud ?? 0, mudTier = mudVal >= 0.65 ? 2 : mudVal > 0.15 ? 1 : 0;
+  const makeupVal = pose.makeup ?? 0, makeupTier = makeupVal >= 0.65 ? 2 : makeupVal > 0.15 ? 1 : 0;
   const mirTint = pose.mirror?.tint ?? "";
   const vampFlag = pose.vampire ? 1 : 0;
   useLayoutEffect(() => {
     const w = white ?? 0;
-    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${mudTier}|${mirTint}|${vampFlag}`;
-    if (key === (built.root.userData.fxKey ?? "0|0|1||false|0||0")) return;
+    const key = `${w}|${red}|${opacity}|${wool?.map((v) => v.toFixed(3)).join(",") ?? ""}|${charging}|${mudTier}|${makeupTier}|${mirTint}|${vampFlag}`;
+    if (key === (built.root.userData.fxKey ?? "0|0|1||false|0|0||0")) return;
     built.root.userData.fxKey = key;
-    const wantSkin0 = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).tex : pose.vampire ? vampireVariant(built.tex0).tex : built.tex0;
+    const wantSkin0 = mudTier ? mudVariant(built.tex0, mudTier as 1 | 2).tex : (pose.vampire && makeupTier) ? makeupVariant(built.tex0, makeupTier as 1 | 2).tex : pose.vampire ? vampireVariant(built.tex0).tex : built.tex0;
     const mt = mirTint ? new THREE.Color(mirTint) : null;
     built.root.traverse((o) => {
       if (mirTint) (o as THREE.Mesh).castShadow = false;

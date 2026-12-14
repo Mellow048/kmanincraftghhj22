@@ -1,109 +1,140 @@
 {
-  "defaultSet": "town-noon",
+  "defaultSet": "village-day",
   "defaultCamera": "wide",
   "shotSets": {
     "01": "house-int",
-    "02": "town-noon",
+    "02": "house-int",
     "03": "house-int",
-    "04": "town-noon",
+    "04": "house-int",
     "05": "house-int",
-    "06": "town-noon",
-    "07": "town-dawn",
-    "08": "town-noon",
-    "09": "town-noon",
-    "10": "town-noon",
-    "11": "town-noon",
-    "12": "town-noon",
-    "13": "town-noon",
-    "14": "town-noon",
-    "15": "town-noon",
-    "16": "town-noon",
-    "17": "town-noon",
-    "18": "town-noon",
-    "19": "town-noon",
-    "20": "town-noon",
-    "21": "town-noon",
-    "22": "town-noon",
-    "23": "town-noon",
-    "24": "town-noon",
-    "25": "town-noon",
-    "26": "town-noon",
-    "27": "town-noon",
-    "28": "town-noon",
-    "29": "town-sunset",
-    "30": "town-sunset",
-    "31": "town-sunset",
-    "32": "town-sunset",
-    "33": "town-sunset",
-    "34": "town-noon",
-    "35": "town-sunset",
-    "36": "town-sunset"
+    "06": "house-int",
+    "07": "house-int",
+    "08": "house-int",
+    "09": "village-day",
+    "10": "house-int",
+    "11": "house-int",
+    "12": "house-int",
+    "13": "village-day",
+    "14": "village-day",
+    "15": "village-day",
+    "16": "village-day",
+    "17": "village-day",
+    "18": "house-int",
+    "19": "house-int",
+    "20": "village-night",
+    "21": "village-night",
+    "22": "village-night",
+    "23": "village-night",
+    "24": "village-night",
+    "25": "village-night",
+    "26": "village-night",
+    "27": "village-night",
+    "28": "house-int",
+    "29": "house-int",
+    "30": "village-night",
+    "31": "village-night",
+    "32": "village-night",
+    "33": "village-dawn",
+    "34": "village-dawn",
+    "35": "village-dawn",
+    "36": "village-dawn",
+    "37": "village-dawn",
+    "38": "house-int",
+    "39": "house-int",
+    "40": "village-umbrellas",
+    "41": "village-umbrellas",
+    "42": "village-umbrellas"
   },
   "spots": {
-    "vamp_porch": [
-      -15.0,
-      0.0,
-      0.0
-    ],
     "vamp_door": [
-      -15.0,
+      -16.0,
       0.0,
-      -2.0
+      -10.5
     ],
-    "pip_door": [
-      -6.0,
+    "vamp_porch": [
+      -15.5,
       0.0,
-      0.2
+      -10.0
+    ],
+    "vamp_sun_hit": [
+      -12.8,
+      0.0,
+      -5.8
     ],
     "bakery_shade": [
-      2.0,
+      0.0,
+      0.0,
+      -13.5
+    ],
+    "bakery_edge": [
+      1.5,
+      0.0,
+      -8.5
+    ],
+    "market_entry": [
+      7.5,
+      0.0,
+      -1.5
+    ],
+    "trader_camp": [
+      11.2,
+      0.0,
+      -1.8
+    ],
+    "llama_a": [
+      12.5,
       0.0,
       -0.2
     ],
-    "bakery_sun": [
-      2.0,
+    "llama_b": [
+      12.2,
       0.0,
-      1.5
+      -3.5
     ],
-    "tree_shade": [
-      10.0,
+    "plaza_center": [
       0.0,
-      -0.3
-    ],
-    "well_shade": [
-      18.0,
       0.0,
-      0.2
+      2.5
     ],
-    "sun_center": [
-      2.0,
+    "plaza_golem": [
+      -2.8,
       0.0,
-      4.2
+      2.5
     ],
-    "sun_gold": [
-      3.2,
+    "plaza_kid_sun": [
+      -0.8,
       0.0,
-      4.2
+      2.5
     ],
-    "sun_start": [
-      -6.0,
+    "plaza_tree_shade": [
+      -9.5,
       0.0,
-      3.8
+      8.5
     ],
-    "dusk_tree": [
-      10.0,
+    "sky_center": [
       0.0,
-      0.2
+      7.5,
+      0.0
     ],
-    "pip_tree": [
-      11.6,
+    "forest_edge": [
+      19.5,
       0.0,
-      0.5
+      -2.0
     ],
-    "bucket_hook": [
-      10.0,
-      2.2,
-      -1.8
+    "gate_east": [
+      13.5,
+      0.0,
+      -1.5
+    ],
+    "raid_plaza": [
+      1.5,
+      0.0,
+      2.0
+    ],
+    "dawn_spot": [
+      1.5,
+      0.0,
+      2.4
     ]
   },
   "cameras": {

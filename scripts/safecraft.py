@@ -110,7 +110,21 @@ SAFE_BLOCKS: dict[str, str] = {
     "oak_stairs_e": "oak_stairs[facing=east]",
     "oak_stairs_w": "oak_stairs[facing=west]",
     "oak_slab_top": "oak_slab[type=top]",
+    "dark_oak_slab_top": "dark_oak_slab[type=top]",
     "spruce_slab_bot": "spruce_slab[type=bottom]",
+    "lightning_rod": "lightning_rod[facing=up]",
+    "end_rod": "end_rod[facing=up]",
+    "water_cauldron": "water_cauldron[level=3]",
+    "faucet_hook": "tripwire_hook[facing=north,powered=true]",
+    "red_wool": "red_wool",
+    "white_wool": "white_wool",
+    "purple_wool": "purple_wool",
+    "yellow_wool": "yellow_wool",
+    "light_blue_wool": "light_blue_wool",
+    "orange_wool": "orange_wool",
+    "lime_wool": "lime_wool",
+    "magenta_wool": "magenta_wool",
+    "cyan_wool": "cyan_wool",
     "plate_iron": "heavy_weighted_pressure_plate[power=0]",
     "plate_oak": "oak_pressure_plate[powered=false]",
     "red_carpet": "red_carpet",
@@ -931,6 +945,8 @@ class ShotBuilder:
                  actions: list[dict] | None = None,
                  sub_shots: list[dict] | None = None,
                  media: list[dict] | None = None,
+                 fit: bool | None = None,
+                 frame: list[str] | None = None,
                  cam_overrides: dict | None = None) -> None:
         figs = {k: dict(v) for k, v in (figs or {}).items()}
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
@@ -1074,7 +1090,13 @@ class ShotBuilder:
         subj = subject or (next(iter(figs)) if figs else [0.0, 0.0, 4.5])
         if shot in ("wide", "two_shot", "establishing", "macro_wide") and isinstance(subj, str) and not subj.startswith(("two:", "group:")):
             check_ids = [subj.replace("face:", "").strip()]
-            if any(isinstance(figs.get(fid, {}).get("facing"), (int, float)) and abs(float(figs[fid]["facing"])) > 82 for fid in check_ids):
+            if any(
+                isinstance(figs.get(fid, {}).get("facing"), (int, float))
+                and abs(float(figs[fid]["facing"])) > 82
+                and not figs.get(fid, {}).get("walk")
+                and not figs.get(fid, {}).get("keys")
+                for fid in check_ids
+            ):
                 subj = {"at": self._midpoint(figs, subj), "facing": 0, "h": 2.2, "min_d": max(min_d, 4.2)}
 
         # Guard 2b: prevent side-look on tight face reaction closeups without locking normal 3/4, hero, or action shots to "look: cam"
@@ -1115,23 +1137,27 @@ class ShotBuilder:
             )
             for fspec in figs.values()
         )
-        _has_acts = any(bool(v) for v in acts.values())
+        _PASSIVE_ACTS = {"expr", "badge", "glowing", "tag"}
+        _has_acts = any(isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS for v in acts.values() for a in (v or []))
+        _has_raw_acts = any(isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS for v in (raw.get("acts") or {}).values() for a in (v or []))
         _interactive_fx_keys = {
             "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
             "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers", "media",
             "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
             "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
-            "embers", "mudTints", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
-            "chickHud", "signs", "texts", "eyes", "glints", "acts", "worldMarks", "endToast", "sunDisc",
+            "embers", "mudTints", "makeupTints", "waterReflections", "arrows", "banners",
+            "eyelids", "fadeBlack", "tradeGui", "craftGrid", "chatHud", "hud", "actionBar",
+            "chickHud", "signs", "texts", "eyes", "glints", "worldMarks", "endToast",
         }
-        _has_fx = bool(actions) or any(bool(raw.get(k)) for k in _interactive_fx_keys)
+        _has_fx = bool(actions) or _has_raw_acts or any(bool(raw.get(k)) for k in _interactive_fx_keys)
+        _is_cu = str(shot or "") in ("face_closeup", "reaction_closeup", "ecu_eye", "detail", "closeup")
         # A held breath is a real directing choice ("Then—"), so it can be asked for explicitly:
         # raw.tags ["held_beat"] on an empty-stage prop shot. Everything else still needs life.
         _held_beat = "held_beat" in (raw.get("tags") or [])
-        if figs and not (_has_motion or _has_acts or _has_fx) and not _held_beat:
+        if figs and not (_has_motion or _has_acts or _has_fx or (_is_cu and any(bool(v) for v in acts.values()))) and not _held_beat:
             raise ValueError(
-                f"Shot {sid}: frozen mannequin shot (zero acts, zero walk/keys movement, zero interactive FX)! "
-                "Add acting ('acts': {'hero': [{'f': 0, 'kind': 'talk'}]}), movement ('walk'), or ShotBuilder actions=[...]."
+                f"Shot {sid}: frozen mannequin / STATUE_EXPR_ONLY shot (passive expr/badge/sunDisc do not excuse zero physical motion/acts)! "
+                "Add physical acting ('talk', 'crouch', 'headDrop', 'golemSmash', 'fallBack', etc.), movement ('walk'/'keys'), or interactive FX."
             )
 
         # Guard 3: auto-adjust SoulFlames & Tethers lower when actors are sitting
@@ -1290,7 +1316,7 @@ class ShotBuilder:
             entry["compose"] = compose
         else:
             ref_subj = sub_shots[0].get("subject", orig_subject) if sub_shots else (orig_subject if orig_subject is not None else subj)
-            f_span = [0, sub_shots[0].get("end", "end")] if (sub_shots and isinstance(sub_shots[0].get("end"), int)) else ([8, "end"] if not is_cut else None)
+            f_span = [0, sub_shots[0].get("end", "end")] if (sub_shots and isinstance(sub_shots[0].get("end"), (int, str))) else ([8, "end"] if not is_cut else None)
             see_items: list[dict] = []
             if isinstance(ref_subj, dict):
                 if isinstance(ref_subj.get("at"), (list, tuple)) and len(ref_subj["at"]) == 3:
@@ -1317,6 +1343,18 @@ class ShotBuilder:
                     req_ids = list(figs.keys())[:2]
                 see_items = [{"id": fid, **({"f": f_span} if f_span else {})} for fid in req_ids]
             entry["compose"] = {"see": see_items, **({} if is_cut else {"open": False})}
+        if frame is not None:
+            entry["frame"] = [fid for fid in frame if fid in figs]
+        elif entry.get("compose") and fit is not False:
+            # Frame only the spoken/subject actors rather than yanking camera 25m out to cram every background extra in `figs`.
+            see_ids = [it["id"] for it in (entry["compose"].get("see") or []) if it.get("id") and it["id"] in figs]
+            if see_ids:
+                entry["frame"] = see_ids
+        if fit is not None:
+            entry["fit"] = bool(fit)
+        elif sub_shots or isinstance(orig_subject, dict):
+            # cam_director already frames live multi-part sub_shots & point subjects cleanly without single-centroid fit() distortion.
+            entry["fit"] = False
 
         # Warn on sudden cast disappearance, on-camera teleporting, or excessive same-spot scene reuse
         cur_set = set_name or self.default_set
