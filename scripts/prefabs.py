@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""
+prefabs.py — Single clean import facade for `templates/reusable/`.
+
+Both weak (30-40 AA) and strong models can import everything with one line:
+    from prefabs import (
+        build_cast, cast_preset, CAST_PRESETS,
+        walk_path, run_path, jump_arc, chest_open_jump, door_open_peek,
+        villagers_dance_joy, crowd_gasp_and_scatter, golem_defend_and_heal,
+        bat_fly_sweep, slide_item_across, desk_computer_play, storytime_media_overlay,
+        build_organic_village, build_house_interior, build_cavern_village,
+        build_storytime_bedroom, build_smp_spawn_plaza,
+    )
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TPL_DIR = ROOT / "templates"
+if str(TPL_DIR) not in sys.path:
+    sys.path.insert(0, str(TPL_DIR))
+
+from reusable import (  # noqa: E402, F401
+    CAST_PRESETS,
+    TOPIC_CAST_STARTERS,
+    bat_fly_sweep,
+    build_cast,
+    build_cavern_village,
+    build_house_interior,
+    build_organic_village,
+    build_smp_spawn_plaza,
+    build_storytime_bedroom,
+    cast_preset,
+    chest_open_jump,
+    crowd_gasp_and_scatter,
+    desk_computer_play,
+    door_open_peek,
+    face_yaw,
+    golem_defend_and_heal,
+    jump_arc,
+    run_path,
+    slide_item_across,
+    storytime_media_overlay,
+    villagers_dance_joy,
+    walk_path,
+)
+from reusable import __all__  # noqa: E402, F401

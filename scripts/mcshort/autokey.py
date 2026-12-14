@@ -97,6 +97,7 @@ def load(path=None):
     topic_defaults = {
         "explainer": {"shader": "explainer-clean", "cameraStyle": "explainer", "captions": {"style": "clean-sans", "y": 0.59, "size": 1.0, "letterCase": "keep", "motion": "on-beat"}},
         "server-lore": {"shader": "server-shaders", "cameraStyle": "server-lore", "captions": {"style": "smp-pixel", "y": 0.575, "size": 0.88, "letterCase": "upper", "accentColor": "#ffd84d", "motion": "on-beat"}},
+        "story-time": {"shader": "explainer-clean", "cameraStyle": "story-time", "captions": {"style": "clean-sans", "y": 0.87, "size": 0.68, "letterCase": "keep", "motion": "on-beat"}},
     }.get(topic or "", {})
     for k in ("shader", "cameraStyle", "captions"):
         val = SPEC.get(k, defs.get(k, topic_defaults.get(k)))
@@ -781,7 +782,7 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
 _FRAME_KEYS = {"f", "f0", "f1", "pop", "break", "bite", "start", "out", "until", "burn", "appear"}
 _FRAME_LISTS = {"hits", "press", "front"}
 _KEYPAIR_LISTS = {"open", "keys", "dream", "veil", "storm", "flashback", "eyelids", "fadeBlack", "click", "cycle", "lit", "lid", "flush"}
-_TIMED_OVERLAY_KEYS = {"worldMarks", "hud", "endToast"}
+_TIMED_OVERLAY_KEYS = {"worldMarks", "hud", "endToast", "media"}
 
 
 def _fval(sid, v):

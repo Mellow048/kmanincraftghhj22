@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Copy-paste runnable template for an `in-this-town` short:
-  - Fast rule + personal conflict in 0-8s (NO 30s documentary stall!)
-  - Isolated 3D scenes (`scene-a`, `scene-b`, `scene-c`) connected by wood-pillar whip-wipe cuts
-  - Persistent cast per scene + girl skin `wide/itt_girl` + non-clipping slab/backrest seating
-  - Full 3D camera choreography (over_shoulder, ots_right, dutch, low_angle, high_angle, reaction_closeup, dolly_zoom)
+Copy-paste runnable template for an `in-this-town` story built cleanly with `prefabs`:
+  - Curving organic neighborhood (`build_organic_village`, zero straight-line walls)
+  - Separate dark gate & icy blue-glass overlook sets (`cut=True` on zone transitions)
+  - Physical acting on every emotional beat (`talk`, `present`, `kneel`, `happy_tears`, `floor_crack`)
+  - Guaranteed zero chest-phasing, zero sideways sliding, zero statue shots
 
 Usage:
   python3 templates/in_this_town_template.py <slug>
@@ -19,192 +19,177 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder, Stage
+from prefabs import build_cast, build_organic_village, slide_item_across, walk_path
 
 
 def build_sets(proj_dir: Path) -> None:
     sets_dir = proj_dir / "sets"
 
-    # Scene A: Warm evening town cafe (isolated 3D courtyard; oak wipe pillar at x=6, z=1 along right-edge whip arc)
-    st_a = Stage(sky="night", fog_near=24, fog_far=84)
-    st_a.set_ground(x0=-16, x1=16, z0=-12, z1=16, path_z=(-2, 6), path_block="stone_bricks")
-    st_a.add_trees([-10, -7, 8], z=-8, h=5)
-    h1 = st_a.add_house(-6, z0=-4, w=7, d=5, wall="bricks", roof="spruce_planks", door="open")
-    p1 = st_a.add_porch(2, z0=-2, w=5, wall="spruce_planks")
-    st_a.add_lamp(-8, 1, lit=True)
-    st_a.add_lamp(8, 1, lit=True)
-    wipe_a = st_a.add_wipe_pillar(6, 1, h=5, block="oak_log")
-    Stage.write_variant(sets_dir, "scene-a", st_a.build_voxel("scene-a"), backdrop_seed=41)
+    # Scene A: Organic sunlit village neighborhood with staggered cottages & central well
+    st_a, s_spots = build_organic_village(fog_near=24, fog_far=96, sky="day")
+    Stage.write_variant(sets_dir, "scene-a", st_a.build_voxel("scene-a"), backdrop_seed=19)
 
-    # Scene B: Stormy Town Gate Confrontation (isolated scene; oak pillars off to sides on whip arcs)
-    st_b = Stage(sky="night", fog_near=20, fog_far=72)
-    st_b.set_ground(x0=-16, x1=16, z0=-12, z1=16, path_z=(-2, 7), path_block="cobblestone")
-    st_b.fill(-6, 0, -5, 6, 4, -4, "deepslate_bricks")
-    st_b.fill(-1, 0, -5, 1, 2, -4, "air")
-    st_b.add_lamp(-4, -2, lit=True)
-    st_b.add_lamp(4, -2, lit=True)
-    st_b.add_wipe_pillar(3, 2, h=5, block="oak_log")
-    st_b.add_wipe_pillar(-3, 2, h=5, block="oak_log")
-    Stage.write_variant(sets_dir, "scene-b", st_b.build_voxel("scene-b"), backdrop_seed=52)
+    # Scene B: Isolated dark oak outskirts gate (zero line-of-sight bleed from village!)
+    st_b = Stage(sky="night", fog_near=14, fog_far=56)
+    st_b.set_ground(x0=36, x1=68, z0=-10, z1=14, path_z=(3, 7), path_block="cobblestone")
+    st_b.fill(48, 0, -3, 56, 4, -2, "dark_oak_log")
+    st_b.fill(51, 0, -3, 53, 2, -2, "air")
+    st_b.set(49, 2, -1, "soul_lantern")
+    st_b.set(55, 2, -1, "soul_lantern")
+    st_b.add_trees([40, 44, 60, 64], z=-7, h=5)
+    Stage.write_variant(sets_dir, "scene-b", st_b.build_voxel("scene-b"), backdrop_seed=42)
 
-    # Scene C: Cracked Glass Overlook (isolated sunset/rain shrine for emotional climax)
-    st_c = Stage(sky="night", fog_near=18, fog_far=68)
-    st_c.set_ground(x0=-14, x1=14, z0=-10, z1=14, path_z=(-2, 6), path_block="deepslate_bricks")
-    st_c.fill(-3, -1, 0, 3, -1, 4, "light_blue_glass")
-    st_c.fill(-2, 0, -1, 2, 0, -1, "oak_stairs_n")  # Backrest 1m behind sitting spots!
-    st_c.add_lamp(-4, 1, lit=True)
-    st_c.add_lamp(4, 1, lit=True)
+    # Scene C: Translucent cyan-glass overlook platform (ideal for dramatic promise cracks!)
+    st_c = Stage(sky="night", fog_near=16, fog_far=64)
+    st_c.set_ground(x0=76, x1=108, z0=-10, z1=14, path_z=(2, 7), path_block="deepslate_bricks")
+    st_c.fill(88, -1, 1, 96, -1, 6, "cyan_glass")
+    st_c.set(87, 1, 0, "soul_lantern")
+    st_c.set(97, 1, 0, "soul_lantern")
     Stage.write_variant(sets_dir, "scene-c", st_c.build_voxel("scene-c"), backdrop_seed=63)
 
     spots = {
-        "a_door": h1["door_at"],
-        "a_seat": p1["seat"],
-        "a_wipe": wipe_a["at"],
-        "b_hero": [-1.2, 0.0, 2.2],
-        "b_rival": [1.4, 0.0, 1.4],
-        "c_girl": [0.4, 0.0, 0.2],
-        "c_hero": [-1.4, 0.0, 1.8],
+        "a_door": s_spots["west_door"],
+        "a_hero": [-18.2, 0.0, 4.4],
+        "a_girl": [-15.8, 0.0, 4.6],
+        "a_eld1": [0.2, 0.0, 4.8],
+        "b_hero": [50.8, 0.0, 4.6],
+        "b_rival": [52.6, 0.0, 4.6],
+        "c_hero": [90.8, 0.0, 4.5],
+        "c_girl": [93.2, 0.0, 4.5],
     }
     Stage.write_anchors(
         sets_dir,
         "scene-a",
         ["01", "02", "03", "04", "05", "06"],
-        {"hero": h1["front"], "girl": p1["seat"]},
-        shot_sets={"01": "scene-a", "02": "scene-a", "03": "scene-b", "04": "scene-b", "05": "scene-c", "06": "scene-c"},
+        {"hero": spots["a_hero"], "girl": spots["a_girl"], "rival": spots["b_rival"]},
+        shot_sets={"03": "scene-b", "04": "scene-b", "05": "scene-c", "06": "scene-c"},
     )
     (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
 
 
 def build_autokey(proj_dir: Path) -> None:
     spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
-    sb = ShotBuilder("in-this-town", slug=proj_dir.name)
+    cast = build_cast({
+        "hero": "itt_hero",
+        "girl": "itt_girl",
+        "rival": "itt_rival",
+        "eld1": "villager_librarian",
+    })
+    sb = ShotBuilder("in-this-town", cast=cast, slug=proj_dir.name)
 
-    # 01 HOOK: 3/4 Face Close-up on Girl + glass floor rule crack tease
-    bfx0, oln0 = ShotBuilder.floor_crack(2, 0, 5, 2, f=16, color="#4dd2ff")
+    # 01 HOOK: Immediate town curse on glass + open doorway action
     sb.add_shot(
         "01",
         set_name="scene-a",
-        subject="girl",
-        shot="face_closeup",
-        card="Purpose=Hook rule on girl's reaction | Size=MCU | Angle=3/4 eye-level | Continuity=establishes girl right, hero front-left",
+        subject="two:hero,girl",
+        shot="three_quarter",
+        elevation=6,
         figs={
-            "girl": {"at": [4.5, 0.0, 0.6], "facing": -12, "look": "cam"},
-            "hero": {"at": [1.8, 0.0, 2.2], "facing": -115, "look": "girl"},
+            "hero": {"at": spots["a_hero"], "facing": -75, "look": "girl"},
+            "girl": {"at": spots["a_girl"], "facing": 85, "look": "hero"},
+            "eld1": {"at": spots["a_eld1"], "facing": 70, "look": "hero"},
         },
         acts={
-            "girl": [{"kind": "talk", "f": 2, "len": 44}, {"kind": "expr", "f": 4, "expr": "worried"}],
-            "hero": [{"kind": "nod", "f": 24, "n": 2}],
+            "hero": [{"kind": "point", "f": 8, "target": [-17.5, 0.0, 4.6], "len": 24}, {"kind": "expr", "f": 10, "expr": "worried"}],
+            "girl": [{"kind": "talk", "f": 4, "len": 30}],
         },
         raw={
             "doors": [{"at": spots["a_door"], "hinge": "-x", "opens": "+z", "open": [[0, 1]]}],
-            "blockfx": bfx0,
-            "outlines": oln0,
+            "worldMarks": [{"at": [-17.0, 2.3, 4.5], "text": "?", "color": "#38bdf8", "scale": 1.15, "from": 8}],
         },
     )
 
-    # 02 PROMISE HANDOFF: Over-the-shoulder / two-shot — Girl physically hands emerald to Hero!
+    # 02 PROMISE HANDOFF: Sister hands glowing emerald cleanly across
     sb.add_shot(
         "02",
         set_name="scene-a",
         subject="two:hero,girl",
-        shot="three_quarter",
-        azimuth=28,
-        azimuth_to=18,
-        wipe_out=True,
-        wipe_az_out=92,
-        card="Purpose=Warm emerald promise handoff | Size=MS 3/4 | Continuity=hero walks up from prev, girl sits on porch",
+        shot="two_shot",
+        elevation=5,
         figs={
-            "hero": {"walk": {"via": ["prev", [3.0, 0.0, 1.4]], "start": 0, "speed": 0.08}, "facing": -65, "look": "girl"},
-            "girl": {"at": spots["a_seat"], "facing": 40, "look": "hero"},
+            "hero": walk_path(["prev", [-17.4, 0.0, 4.5]], speed=0.05, facing=-85, look="girl"),
+            "girl": {"at": "prev", "facing": 85, "look": "hero"},
+            "eld1": {"at": "prev", "facing": 75, "look": "hero"},
         },
         acts={
-            "girl": [{"kind": "sit", "f": 0, "len": 80}, {"kind": "expr", "f": 10, "expr": "happy"}],
-            "hero": [{"kind": "nod", "f": 26, "n": 2}],
+            "girl": [{"kind": "present", "f": 6, "len": 24, "target": [-17.4, 1.1, 4.5]}, {"kind": "expr", "f": 14, "expr": "happy"}],
+            "hero": [{"kind": "reach", "f": 12, "len": 22, "target": spots["a_girl"]}, {"kind": "nod", "f": 24, "n": 2}],
         },
-        actions=[
-            {"do": "handoff", "from": "girl", "to": "hero", "item": "emerald", "f": 24},
-        ],
+        props=[{"id": "emerald-gem", "item": "emerald", "heldBy": "hero"}],
     )
 
-    # 03 SOCIAL PRESSURE (Scene B after wood-pillar wipe cut): Low Angle menacing Rival off-axis from Hero!
+    # 03 DARK GATE THREAT: Rival demands emerald while hero freezes
     sb.add_shot(
         "03",
         set_name="scene-b",
         cut=True,
-        wipe_in=True,
-        wipe_az_in=92,
         subject="two:hero,rival",
-        shot="low_angle",
-        azimuth=18,
-        azimuth_to=6,
-        card="Purpose=Rival intimidation at dark gate | Size=Cowboy Low Angle | Continuity=frames both Rival and Hero cleanly",
+        shot="over_shoulder",
+        elevation=6,
         figs={
-            "rival": {"at": spots["b_rival"], "facing": 45, "look": "hero"},
-            "hero": {"at": spots["b_hero"], "facing": -45, "look": "rival"},
+            "hero": {"at": spots["b_hero"], "facing": -85, "look": "rival"},
+            "rival": walk_path([[54.6, 0.0, 4.7], spots["b_rival"]], speed=0.06, facing=85, look="hero"),
         },
         acts={
-            "rival": [{"kind": "expr", "f": 6, "expr": "happy"}, {"kind": "point", "f": 14, "target": spots["b_hero"], "len": 26}],
-            "hero": [{"kind": "expr", "f": 16, "expr": "worried"}],
+            "rival": [{"kind": "point", "f": 10, "target": spots["b_hero"], "len": 28}, {"kind": "expr", "f": 8, "expr": "angry"}],
+            "hero": [{"kind": "headDrop", "f": 12, "len": 24}, {"kind": "expr", "f": 10, "expr": "worried"}],
         },
-        props=[{"id": "emerald", "item": "emerald", "heldBy": "hero"}],
+        props=[{"id": "emerald-gem", "item": "emerald", "heldBy": "hero"}],
     )
 
-    # 04 BETRAYAL LIE: Dutch-tilted Reaction Close-up on Hero's guilty face -> whip out left past oak log (-3, 2)!
+    # 04 THE LIE: Headshake & talk while denying the gem (off-axis two-shot framing keeps rival out of lens path)
     sb.add_shot(
         "04",
         set_name="scene-b",
-        subject="hero",
-        shot="dolly_zoom",
-        fov=54,
-        fov_to=36,
-        card="Purpose=Hero's guilty lie | Size=MCU | Angle=clean tense push | Continuity=reverse coverage on Hero",
+        subject="two:hero,rival",
+        shot="hero",
+        elevation=6,
         figs={
-            "hero": {"at": "prev", "facing": -45, "look": "rival"},
-            "rival": {"at": "prev", "facing": 45, "look": "hero"},
+            "hero": {"at": "prev", "facing": -55, "look": "rival"},
+            "rival": {"at": "prev", "facing": 85, "look": "hero"},
         },
-        acts={"hero": [{"kind": "headShake", "f": 10}, {"kind": "expr", "f": 12, "expr": "worried"}]},
-        shake=[[24, 0.14], [42, 0.0]],
+        acts={
+            "hero": [{"kind": "talk", "f": 4, "len": 32}, {"kind": "headShake", "f": 12}, {"kind": "expr", "f": 8, "expr": "worried"}],
+            "rival": [{"kind": "armsCrossed", "f": 8, "len": 30}],
+        },
     )
 
-    # 05 CONSEQUENCE (Scene C isolated Glass Overlook): High Angle onto cracking crystal & Girl walking up
-    bfx, oln = ShotBuilder.floor_crack(-2, -1, 2, 2, f=10, color="#4dd2ff")
+    # 05 GLASS CRACK REVEAL: Overlook cracks beneath them as sister arrives
+    bfx, outs = ShotBuilder.floor_crack(90, 3, 93, 5, f=10, color="#38bdf8", tap_step=4)
     sb.add_shot(
         "05",
         set_name="scene-c",
         cut=True,
-        subject="two:girl,hero",
+        subject={"targets": ["hero", "girl"], "pad": 1.6},
         shot="high_angle",
-        card="Purpose=Vulnerability & cracking consequence | Size=High Angle | Angle=28 deg downward showing floor cracks",
+        elevation=20,
         figs={
-            "girl": {"walk": {"via": [[1.6, 0.0, 0.6], spots["c_girl"]], "start": 0, "speed": 0.08}, "facing": 25, "look": "hero"},
-            "hero": {"at": spots["c_hero"], "facing": -145, "look": "girl"},
+            "hero": {"at": spots["c_hero"], "facing": -85, "look": "girl"},
+            "girl": walk_path([[95.0, 0.0, 4.6], spots["c_girl"]], speed=0.075, facing=85, look="hero"),
         },
         acts={
-            "girl": [{"kind": "expr", "f": 8, "expr": "sad"}],
-            "hero": [{"kind": "expr", "f": 20, "expr": "shock"}],
+            "hero": [{"kind": "panicJump", "f": 14, "len": 12}, {"kind": "expr", "f": 12, "expr": "shock"}],
+            "girl": [{"kind": "expr", "f": 16, "expr": "sad"}],
         },
-        raw={"blockfx": bfx, "outlines": oln},
+        raw={"blockfx": bfx, "outlines": outs},
     )
 
-    # 06 EMOTIONAL CONFESSION & MERCY: Hero kneels & hands back emerald (happy_tears, in_this_town_sad.m4a loop=false!)
+    # 06 WARM REUNION: Hero kneels & hands back emerald -> happy tears!
     sb.add_shot(
         "06",
         set_name="scene-c",
         subject="two:hero,girl",
-        shot="dolly_zoom",
-        fov=54,
-        fov_to=36,
-        card="Purpose=Heartfelt confession & forgiveness | Size=Dolly Zoom 54->36 framing both | Emotion=regret turning to happy_tears",
+        shot="two_shot",
+        elevation=5,
         figs={
-            "hero": {"at": "prev", "facing": -45, "look": "girl"},
-            "girl": {"at": "prev", "facing": 35, "look": "hero"},
+            "hero": {"at": "prev", "facing": -85, "look": "girl"},
+            "girl": {"at": "prev", "facing": 85, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "kneel", "f": 0, "len": 80}, {"kind": "expr", "f": 10, "expr": "sad"}],
-            "girl": [{"kind": "sit", "f": 0, "len": 80}, {"kind": "expr", "f": 42, "expr": "happy_tears"}],
+            "hero": [{"kind": "kneel", "f": 4, "len": 20}, {"kind": "present", "f": 16, "len": 26, "target": spots["c_girl"]}],
+            "girl": [{"kind": "expr", "f": 18, "expr": "happy_tears"}, {"kind": "nod", "f": 22, "n": 2}],
         },
-        actions=[
-            {"do": "handoff", "from": "hero", "to": "girl", "item": "emerald", "f": 24},
-        ],
+        raw={"items": [slide_item_across("emerald", [91.2, 1.1, 4.5], [92.8, 1.1, 4.5], f=16, toss=6)]},
     )
 
     sb.write(proj_dir)

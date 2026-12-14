@@ -22,6 +22,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import director_contract as dc  # noqa: E402  (the DIRECTOR-CONTRACT tunables + shared helpers)
 from safecraft import CANONICAL_ACTS  # noqa: E402  (the act vocabulary's single source of truth)
 
+
+def _shot_sort_key(sid: str) -> tuple[int, str]:
+    m = re.fullmatch(r"(\d+)([A-Za-z_]*)", str(sid).strip())
+    return (int(m.group(1)), m.group(2) or "") if m else (10**9, str(sid))
+
 VALID_ACTS = {
     "tap", "wave", "talk", "point", "headDrop", "nod", "doubleTake", "shrug", "lift", "reach", "pose",
     "punch", "place", "knock", "press", "idea", "frame", "hipsHands", "armsCrossed", "headGrab", "panicJump",
@@ -53,7 +58,7 @@ AI_SLOP_PHRASES_RE = re.compile(
     r"\b(?:here'?s the (?:thing|kicker|catch)|not just [^.,!?]+ but\b|it (?:wasn't|isn't) (?:just|about) [^.,!?]+,? it (?:was|is)\b|what if i told you|have you ever wondered|in this video|let'?s break it down|little did (?:i|he|she|they|we) know|obsidian darkness|golden rays|shattered core|silent resolve)\b"
 )
 HOOK_FILLER_START_RE = re.compile(
-    r"^(?:hey guys|hello everyone|welcome back|so today|let me tell you|imagine a world|in this video|today we|let'?s talk about|let'?s explore|have you ever wondered|what if i told you|did you know|for centuries|throughout history|many people think)\b"
+    r"^(?:hey guys|hello everyone|welcome back|so today|let me tell you|imagine a world|in this video|today we|let'?s talk about|let'?s explore|have you ever wondered|what if i told you|did you know|for centuries|throughout history|many people think|meet [A-Z]?[a-z]+|this is (?:a |the )?(?:video|story) about|on a normal day|once upon a time)\b"
 )
 DOC_TRANSITION_RE = re.compile(
     r"\b(?:for example|in other words|as a result|this means that|historically|research shows|studies show|scientists discovered|in summary|to summarize|in conclusion)\b"
@@ -236,6 +241,12 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 enforce(f"narration [{cid}]: hook line is {len(txt.split())} words (> 16) — tighten hook so the main idea lands in <= 3.5s!")
         if re.match(r"^\s*wait[.,!]\s+", low):
             wait_opener_cues.append(f"[{cid}]")
+        _cta_cutoff = max(1, len(cues) - 2) if len(cues) >= 4 else max(1, len(cues) - 1)
+        if idx_c < _cta_cutoff and re.search(
+            r"\b(?:hit subscribe|like and sub(?:scribe)?|subscribe (?:now|right now|before))\b",
+            low,
+        ):
+            enforce(f"narration [{cid}]: premature subscribe/CTA in middle of story interrupts pacing — move subscribe/endToast to the final 1-2 shots only!")
         for m_slop in list(AI_SLOP_WORDS_RE.finditer(low)) + list(AI_SLOP_PHRASES_RE.finditer(low)):
             ai_tell_hits.append(f"[{cid}] '{m_slop.group(0)}'")
         for m_doc in DOC_TRANSITION_RE.finditer(low):
@@ -634,6 +645,9 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         cam_reuse_sig: tuple | None = None
         cam_reuse_streak = 0
         cam_reuse_start = ""
+        preset_prev: str | None = None
+        preset_streak = 0
+        preset_start = ""
         has_explainer_ui = False
         media_shots_cnt = 0
         fullscreen_media_cnt = 0
@@ -643,7 +657,9 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         prev_end_pos: dict[str, list[float]] = {}
         prev_acts: dict[str, list[dict]] = {}
         prev_spoke: bool = False
-        for sid, sspec in sorted(shots.items()):
+        ordered_shots = sorted(shots.items(), key=lambda kv: _shot_sort_key(kv[0]))
+        first_sid = ordered_shots[0][0] if ordered_shots else None
+        for sid, sspec in ordered_shots:
             s_set = sspec.get("set") or proj_cfg.get("defaultSet") or ""
             if sspec.get("set") and set_ids and sspec["set"] not in set_ids:
                 fail(f"autokey shot {sid}: set '{sspec['set']}' not found in sets/ ({sorted(set_ids)})")
@@ -792,6 +808,15 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 cam_reuse_sig = _sig_now
                 cam_reuse_streak = 1
                 cam_reuse_start = sid
+            _has_sub = bool((sspec.get("cam") or {}).get("shots") or (sspec.get("cam") or {}).get("moves"))
+            if _shot_now and not _has_sub and _shot_now == preset_prev:
+                preset_streak += 1
+                if preset_streak == 3:
+                    enforce(f"shots {preset_start}..{sid}: CAMERA_PRESET_STREAK — 3+ consecutive '{_shot_now}' framing shots without sub_shots — alternate angles (two_shot, over_shoulder, wide, hero, high_angle)!")
+            else:
+                preset_prev = _shot_now if not _has_sub else None
+                preset_streak = 1 if _shot_now and not _has_sub else 0
+                preset_start = sid
 
             cam_spec = sspec.get("cam") or {}
             shot_preset = str(cam_spec.get("shot") or "")
@@ -814,12 +839,20 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             # Check 4.0s visual hold retention ceiling (law 4). ≥ 2x the ceiling is an automatic FAIL:
             # no amount of camera nudging saves a 6-9 s single setup on a Shorts feed.
             dur = cue_durs.get(sid)
-            if dur is not None and dur > 4.0:
+            if dur is not None and dur > 3.8:
                 sub_parts = cam_spec.get("shots") or cam_spec.get("moves") or []
-                if len(sub_parts) < 2 and not sspec.get("reveal"):
-                    if dur >= dc.MAX_BEAT_S * 2:
-                        fail(f"shot {sid} holds a single visual setup for {dur:.2f}s (>= {dc.MAX_BEAT_S * 2:.1f}s) — a beat must change every {dc.MAX_BEAT_S:.1f}s max; split the line or add sub_shots=[...]")
-                    else:
+                _has_mid_media = any(
+                    isinstance(m, dict) and str(m.get("from", "0")) not in ("0", "")
+                    for m in ((sspec.get("raw") or {}).get("media") or [])
+                )
+                if dur >= dc.MAX_BEAT_S * 2 and not is_storytime:
+                    fail(f"shot {sid} holds a single visual setup for {dur:.2f}s (>= {dc.MAX_BEAT_S * 2:.1f}s) — a beat must change every {dc.MAX_BEAT_S:.1f}s max; split the line or add sub_shots=[...]")
+                elif sid == first_sid and len(sub_parts) < 2 and not sspec.get("reveal"):
+                    enforce(f"shot {sid}: HOOK_SLOW — opening hook holds {dur:.2f}s (> 3.8s) on one angle — tighten hook cue or add sub_shots=[...]!")
+                elif dur > 4.0 and len(sub_parts) < 2 and not sspec.get("reveal") and not (is_storytime and _has_mid_media):
+                    if is_storytime and dur > 4.5:
+                        enforce(f"shot {sid} holds {dur:.2f}s (> 4.5s) in story-time without sub_shots or mid-shot media reveal — add sub_shots=[...] or media pop-in!")
+                    elif not is_storytime:
                         enforce(f"shot {sid} holds a single visual setup for {dur:.2f}s (> {dc.MAX_BEAT_S:.1f}s retention ceiling) — split line into two cues OR add sub_shots=[...]!")
 
             all_actors = cast | set(figs.keys())
@@ -1301,11 +1334,19 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         if isinstance(ak_subj, dict) and _is_v3(ak_subj.get("at")):
                             sat = ak_subj["at"]
                             subj_cap = min(subj_cap, ((sat[0] - cpos[0]) ** 2 + (sat[1] - cpos[1]) ** 2 + (sat[2] - cpos[2]) ** 2) ** 0.5)
-                        elif subj_fid:
-                            _s_ent = next((e for e in ents if e.get("id") == subj_fid), None)
-                            _sat = (_s_ent or {}).get("at") or (_s_ent or {}).get("pos")
-                            if _is_v3(_sat):
-                                subj_cap = min(subj_cap, ((_sat[0] - cpos[0]) ** 2 + (_sat[1] + 0.7 - cpos[1]) ** 2 + (_sat[2] - cpos[2]) ** 2) ** 0.5)
+                        else:
+                            cap_ids: list[str] = []
+                            if subj_fid:
+                                cap_ids = [subj_fid]
+                            elif isinstance(ak_subj, str) and ak_subj.startswith(("two:", "group:")):
+                                cap_ids = [x.strip() for x in ak_subj.split(":", 1)[1].split(",") if x.strip()]
+                            elif isinstance(ak_subj, dict) and isinstance(ak_subj.get("targets"), list):
+                                cap_ids = [x for x in ak_subj["targets"] if isinstance(x, str)]
+                            for _cid in cap_ids:
+                                _s_ent = next((e for e in ents if e.get("id") == _cid), None)
+                                _sat = (_s_ent or {}).get("at") or (_s_ent or {}).get("pos")
+                                if _is_v3(_sat):
+                                    subj_cap = min(subj_cap, ((_sat[0] - cpos[0]) ** 2 + (_sat[1] + 0.7 - cpos[1]) ** 2 + (_sat[2] - cpos[2]) ** 2) ** 0.5)
                         max_t = max(0.0, (subj_cap - 0.55) / max(1e-6, ray_len))
                         for frac in (0.35 * max_t, 0.60 * max_t, 0.85 * max_t):
                             if frac <= 0.05:

@@ -4,7 +4,8 @@ Copy-paste runnable template for a `server-lore` SMP story matching `ServerLoreR
   - Bright colorful SMP village spawn (`server-shaders`), player nametags (`tag`)
   - Translucent `chatHud` join/banter/live-typing lines
   - Circle of spawn Oak `signs` + clue sign (`Mi casa`) + floating `?` `worldMarks`
-  - Natural crouch greeting bobs + real `sad`/`happy_tears` expressions (no `look: cam` spam!)
+  - Natural crouch greeting bobs + real `sad`/`happy_tears` expressions (closeup distance <= 2.2m!)
+  - Uses `prefabs` (`build_smp_spawn_plaza`, `walk_path`, `villagers_dance_joy`, `build_cast`)
   - Rock-steady level camera (`roll=0`) + aerial sign reveal + ending `<Subscribed>` `endToast`
 
 Usage:
@@ -20,27 +21,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder, Stage
+from prefabs import build_cast, build_smp_spawn_plaza, walk_path
 
 
 def build_sets(proj_dir: Path) -> None:
     sets_dir = proj_dir / "sets"
-
-    st = Stage(sky="day", fog_near=28, fog_far=96)
-    st.set_ground(x0=-20, x1=26, z0=-12, z1=14, path_z=(2, 7), path_block="cobblestone")
-    st.add_trees([-14, -9, 14, 20], z=-8, h=5)
-    h1 = st.add_house(-6, z0=-4, w=6, d=5, wall="oak_planks", roof="bricks", door=True)
-    # Cozy cabin further down the trail for the personal clue discovery
-    h2 = st.add_house(10, z0=-4, w=6, d=5, wall="birch_planks", roof="spruce_planks", door=True)
-    st.add_lamp(-1, 2, lit=True)
-    st.add_lamp(8, 2, lit=True)
+    st, spots = build_smp_spawn_plaza()
     Stage.write_variant(sets_dir, "spawn", st.build_voxel("spawn"), backdrop_seed=77)
-
-    spots = {
-        "spawn_center": [1.0, 0.0, 4.6],
-        "cabin_door": h2["door_at"],
-        "cabin_front": h2["front"],
-        "h1_front": h1["front"],
-    }
     Stage.write_anchors(
         sets_dir,
         "spawn",
@@ -51,10 +38,15 @@ def build_sets(proj_dir: Path) -> None:
 
 
 def build_autokey(proj_dir: Path) -> None:
-    spots = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))
-    sb = ShotBuilder("server-lore", slug=proj_dir.name)
+    cast = build_cast({
+        "hero": "server_hero",
+        "owner": "server_owner",
+        "friend": "server_friend_a",
+        "griefer": "server_griefer",
+    })
+    sb = ShotBuilder("server-lore", cast=cast, slug=proj_dir.name)
 
-    # 01 HOOK: Mateo joins spawn silently and crouches to greet everyone (no dialogue needed)
+    # 01 HOOK: Mateo joins spawn silently and crouches to greet everyone
     sb.add_shot(
         "01",
         set_name="spawn",
@@ -87,7 +79,7 @@ def build_autokey(proj_dir: Path) -> None:
         shot="two_shot",
         elevation=5,
         figs={
-            "hero": {"walk": {"via": ["prev", [2.0, 0.0, 5.0]], "start": 0, "speed": 0.06}, "facing": -50, "tag": "Mateo", "look": "griefer"},
+            "hero": walk_path(["prev", [2.0, 0.0, 5.0]], speed=0.06, facing=-50, tag="Mateo", look="griefer"),
             "griefer": {"at": "prev", "facing": 45, "tag": "Kai", "look": "hero"},
             "friend": {"at": "prev", "facing": 25, "tag": "Sunny", "look": "hero"},
         },
@@ -113,8 +105,8 @@ def build_autokey(proj_dir: Path) -> None:
         shot="over_shoulder",
         elevation=6,
         figs={
-            "owner": {"at": [11.2, 0.0, 4.6], "facing": 0, "tag": "Owner", "look": [12.4, 1.2, 1.2]},
-            "hero": {"at": [13.8, 0.0, 4.8], "facing": 45, "tag": "Mateo", "look": "owner"},
+            "owner": {"at": [11.2, 0.0, 4.6], "facing": -160.6, "tag": "Owner", "look": [12.4, 1.2, 1.2]},
+            "hero": {"at": [12.9, 0.0, 4.8], "facing": 45, "tag": "Mateo", "look": "owner"},
         },
         acts={
             "owner": [{"kind": "badge", "f": 14, "len": 36, "badge": "!"}, {"kind": "expr", "f": 18, "expr": "shock"}],
@@ -126,7 +118,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 04 HEARTFELT CRYING REACTION: Mateo turns around crying happy_tears when he reads Owner's welcome sign
+    # 04 HEARTFELT CRYING REACTION: owner within 1.7m -> zero closeup side-look glitch!
     sb.add_shot(
         "04",
         set_name="spawn",

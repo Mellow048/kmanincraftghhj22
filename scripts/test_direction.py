@@ -440,6 +440,150 @@ def fixture_weak_model_traps(tmp: Path) -> None:
     )
 
 
+def fixture_prefabs_and_storytime_order(tmp: Path) -> None:
+    from mcshort import core as mcore
+    from prefabs import (
+        bat_fly_sweep,
+        build_cast,
+        build_cavern_village,
+        build_house_interior,
+        build_organic_village,
+        build_smp_spawn_plaza,
+        build_storytime_bedroom,
+        chest_open_jump,
+        crowd_gasp_and_scatter,
+        desk_computer_play,
+        door_open_peek,
+        golem_defend_and_heal,
+        jump_arc,
+        run_path,
+        slide_item_across,
+        storytime_media_overlay,
+        villagers_dance_joy,
+        walk_path,
+    )
+
+    # 1. Natural 3-digit shot ordering ("99" -> "100" -> "105")
+    sample_ids = ["01", "10", "100", "11", "99", "105"]
+    ordered = sorted(sample_ids, key=mcore.shot_sort_key)
+    _report(
+        "shot_sort_key_3digit",
+        ordered == ["01", "10", "11", "99", "100", "105"]
+        and mcore.shot_sort_key("01") <= mcore.shot_sort_key("20") <= mcore.shot_sort_key("120"),
+        f"got={ordered}",
+    )
+
+    # 2. Prefabs cast + locomotion + chest + dance + StoryTime overlay correctness
+    cast = build_cast({
+        "kid": "vampire_kid",
+        "mum": "vampire_mom",
+        "elder": "elder_hiss",
+        "cat": "cat_red",
+        "golem": "iron_golem",
+    })
+    _report(
+        "prefabs_cast_presets",
+        cast["kid"].get("vampire") is True
+        and cast["elder"].get("beard") is True
+        and cast["cat"].get("variant") == "entity/cat/red",
+        f"cast={cast}",
+    )
+    wp = walk_path([[0, 0, 0], [3, 0, 0]])
+    rp = run_path([[0, 0, 0], [0, 0, -4]])
+    ja = jump_arc([0, 0, 0], [2, 0, 0], peak_h=1.4)
+    cj = chest_open_jump([2, 0, 2], [0.4, 0.0, 2.5], [2.5, 0.0, 0.4])
+    dp = door_open_peek([1, 0, -3], [1.0, 0.0, -1.5])
+    d_figs, d_acts = villagers_dance_joy({"golem": [0, 0, 4], "kid": [2, 0, 4]})
+    s_figs, s_acts = crowd_gasp_and_scatter({"kid": [1, 0, 4]}, [4, 0, 4])
+    gh = golem_defend_and_heal([0, 0, 4], [2, 0, 4], helper_id="bat", helper_from=[-3, 2, 4])
+    bf = bat_fly_sweep([-3, 2, 4], [1, 3, 4])
+    si = slide_item_across("cooked_cod", [1, 1, 1], [2, 1, 1])
+    dc = desk_computer_play([0, 1, -2], [0, 0, -0.4])
+    sm = storytime_media_overlay("clip.mp4", kind="video", duration_sec=4.0, from_f=10, to_f=90)
+    _report(
+        "prefabs_motion_helpers",
+        wp["facing"] == -90.0
+        and rp.get("gait") == "run"
+        and max(k["at"][1] for k in ja["keys"]) >= 1.3
+        and max(k["at"][1] for k in cj["fig"]["keys"]) >= 1.15
+        and bool(dp["door"]["open"])
+        and all(a["kind"] != "crouch" for a in d_acts["golem"])
+        and any(a["kind"] == "bounce" for a in d_acts["kid"])
+        and "run" == s_figs["kid"].get("gait")
+        and any(a["kind"] == "golemSmash" for a in gh["acts"]["golem"])
+        and any(a["kind"] == "flap" for a in bf["acts"])
+        and si["land"] == [2.0, 1.0, 1.0]
+        and "chatUser" not in dc["computer"]
+        and sm["durationSec"] == 4.0,
+    )
+
+    # 3. Stage set kits generate clean voxels & anchor spots without errors
+    st1, sp1 = build_organic_village(mud_pen=True)
+    st2, sp2 = build_house_interior()
+    st3, sp3 = build_cavern_village()
+    st4, sp4 = build_storytime_bedroom()
+    st5, sp5 = build_smp_spawn_plaza()
+    _report(
+        "prefabs_set_builders",
+        bool(st1.build_voxel("v")["ops"])
+        and "table" in sp2
+        and "waterfall" in sp3
+        and "desk_top" in sp4
+        and "cabin_front" in sp5
+        and "mud_pool" in sp1,
+    )
+
+    # 4. Preflight strict checks: chest_open_jump clean; HOOK_SLOW / PREMATURE_CTA / CAMERA_PRESET_STREAK caught
+    p_cj = _project(
+        tmp,
+        "good-chest-prefab",
+        ["[01] My red cat opened the chest and jumped right over it cleanly."],
+        {
+            "frameworkVersion": 2,
+            "cast": {"cat": cast["cat"]},
+            "shots": {
+                "01": _shot(
+                    figs={"cat": cj["fig"]},
+                    acts={"cat": cj["acts"]},
+                    raw={"chests": [cj["chest"]]},
+                ),
+            },
+        },
+        duration=2.8,
+    )
+    f_cj, _ = check(p_cj)
+    _report("chest_open_jump_no_phase", len(f_cj) == 0, "\n  ".join(f_cj))
+
+    p_ret = _project(
+        tmp,
+        "retention-leaks",
+        [
+            "[01] Look at how this village handles slow openings on the very first beat.",
+            "[02] Meanwhile please hit subscribe right now before the story continues.",
+            "[03] Everyone walked quickly past the dark gate together.",
+            "[04] At sunrise they cheered happily together.",
+        ],
+        {
+            "frameworkVersion": 2,
+            "cast": {"hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8}},
+            "shots": {
+                "01": _shot(cam={"shot": "wide", "subject": "hero", "azimuth": 10}, figs={"hero": walk_path([[0, 0, 4], [1.5, 0, 4]])}, acts={"hero": [{"kind": "talk", "f": 4, "len": 20}]}),
+                "02": _shot(cam={"shot": "wide", "subject": "hero", "azimuth": -30}, figs={"hero": walk_path([[1.5, 0, 4], [3.0, 0, 4]])}, acts={"hero": [{"kind": "wave", "f": 4, "len": 20}]}),
+                "03": _shot(cam={"shot": "wide", "subject": "hero", "azimuth": 35}, figs={"hero": walk_path([[3.0, 0, 4], [4.5, 0, 4]])}, acts={"hero": [{"kind": "nod", "f": 4, "n": 2}]}),
+                "04": _shot(cam={"shot": "two_shot", "subject": "hero"}, figs={"hero": walk_path([[4.5, 0, 4], [6.0, 0, 4]])}, acts={"hero": [{"kind": "wave", "f": 4, "len": 20}, {"kind": "expr", "f": 6, "expr": "happy"}]}),
+            },
+        },
+        duration=4.6,
+    )
+    f_ret, _ = check(p_ret)
+    joined_ret = "\n".join(f_ret)
+    _report(
+        "retention_guards_fire",
+        "HOOK_SLOW" in joined_ret and "premature subscribe" in joined_ret and "CAMERA_PRESET_STREAK" in joined_ret,
+        joined_ret,
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -463,6 +607,10 @@ def main() -> int:
                 fn()
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
+        try:
+            fixture_prefabs_and_storytime_order(tmp)
+        except Exception:
+            _report("fixture_prefabs_and_storytime_order", False, traceback.format_exc())
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

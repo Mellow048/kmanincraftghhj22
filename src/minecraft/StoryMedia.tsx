@@ -1,7 +1,7 @@
 // Hybrid media layer for StoryTime (16:9 / 9:16): renders verified external photos ("fullscreen", "card", "split-left",
 // "split-right") and short trimmed fair-use video clips (muted by default) right on top of the live Three.js world.
 import React from "react";
-import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, Loop, OffthreadVideo, Sequence, interpolate, staticFile, useVideoConfig } from "remotion";
 import { useMcFrame } from "./mcTime";
 
 export type StoryMediaLayout = "fullscreen" | "card" | "split-left" | "split-right";
@@ -26,6 +26,8 @@ export type StoryMediaSpec = {
   startFrom?: number;
   /** Video audio gain 0..1 (default 0: muted so YouTube voiceover stays crisp & DMCA-safe) */
   volume?: number;
+  /** Set false to freeze on final frame instead of looping when durationSec < shot duration */
+  loop?: boolean;
   /** Documented source duration (s) & URL checked by preflight anti-strike guard */
   durationSec?: number;
   sourceUrl?: string;
@@ -43,8 +45,8 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const POS_CSS: Record<StoryMediaPos, React.CSSProperties> = {
   "top-left": { left: "4.2%", top: "6.5%" },
   "top-right": { right: "4.2%", top: "6.5%" },
-  "bottom-left": { left: "4.2%", bottom: "16%" },
-  "bottom-right": { right: "4.2%", bottom: "16%" },
+  "bottom-left": { left: "4.2%", bottom: "21%" },
+  "bottom-right": { right: "4.2%", bottom: "21%" },
   "center-left": { left: "4.2%", top: "50%", transform: "translateY(-50%)" },
   "center-right": { right: "4.2%", top: "50%", transform: "translateY(-50%)" },
 };
@@ -76,15 +78,21 @@ export const StoryMedia: React.FC<{ specs?: StoryMediaSpec[]; base: string }> = 
         });
         const relSrc = spec.src.includes("/") ? spec.src : `media/${spec.src}`;
         const url = staticFile(`${base}/${relSrc}`);
+        const seqLen = Math.max(1, Math.round(b < 1e5 ? b - a + 1 : fps * 10));
+        const clipFrames = spec.durationSec ? Math.max(1, Math.round(spec.durationSec * fps)) : 0;
+        const videoNode = (
+          <OffthreadVideo
+            src={url}
+            startFrom={spec.startFrom ?? 0}
+            volume={spec.volume ?? 0}
+            style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${zoom})` }}
+          />
+        );
+        const needLoop = clipFrames > 0 && clipFrames < seqLen && spec.loop !== false;
         const mediaEl =
           spec.kind === "video" ? (
-            <Sequence from={a} durationInFrames={Math.max(1, Math.round(b < 1e5 ? b - a + 1 : fps * 10))} layout="none">
-              <OffthreadVideo
-                src={url}
-                startFrom={spec.startFrom ?? 0}
-                volume={spec.volume ?? 0}
-                style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${zoom})` }}
-              />
+            <Sequence from={a} durationInFrames={seqLen} layout="none">
+              {needLoop ? <Loop durationInFrames={clipFrames}>{videoNode}</Loop> : videoNode}
             </Sequence>
           ) : (
             <Img
@@ -191,7 +199,7 @@ export const StoryMedia: React.FC<{ specs?: StoryMediaSpec[]; base: string }> = 
                 style={{
                   position: "absolute",
                   top: "6%",
-                  bottom: isLandscape ? "15%" : "22%",
+                  bottom: isLandscape ? "19%" : "22%",
                   left: isLeft ? "3.2%" : undefined,
                   right: isLeft ? undefined : "3.2%",
                   width: isLandscape ? "44%" : "92%",

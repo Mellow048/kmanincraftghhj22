@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""
+Reusable Set Builders (`templates/reusable/set_builders.py`).
+
+Every builder returns `(stage, spots)` using verified `Stage` methods so weak models
+never build flat 1-line ruler villages, grass-poking indoor floors, or wall-blocked cameras:
+  - `build_organic_village(...)`: curving paths, staggered multi-depth cottages, cobblestone well, optional mud pen
+  - `build_house_interior(...)`: enclosed cozy bedroom + dining kitchen (`plate_iron` tables, stove) + subfloor protection
+  - `build_cavern_village(...)`: vaulted tiered cave with waterfall, lavafall, ore veins, and recessed dwellings
+  - `build_storytime_bedroom(...)`: widescreen `16:9` gamer bedroom + desk slab + warm window + subfloor protection
+  - `build_smp_spawn_plaza(...)`: colorful cobblestone SMP spawn plaza + personal clue cabin down the trail
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from safecraft import Stage  # noqa: E402
+
+
+def build_organic_village(
+    *,
+    fog_near: int = 24,
+    fog_far: int = 96,
+    sky: str = "day",
+    mud_pen: bool = False,
+    campfire: bool = True,
+) -> tuple[Stage, dict[str, list[float]]]:
+    """Curving organic multi-zone neighborhood with staggered Z-depths (zero flat straight-line villages)."""
+    st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
+    st.set_ground(x0=-32, x1=42, z0=-14, z1=26, path_z=(3, 7), path_block="dirt_path")
+    # Winding cobble square & bend dipping forward around central well
+    st.fill(-6, -1, 1, 8, -1, 8, "cobblestone")
+    st.fill(8, -1, 4, 22, -1, 6, "dirt_path")
+    st.fill(-22, -1, 2, -12, -1, 5, "dirt_path")
+
+    # Central cobblestone town well (open foreground side so +Z cameras stay clear!)
+    st.fill(0, 0, -2, 2, 0, 0, "cobblestone")
+    st.set(1, 0, -1, "water")
+    st.set(0, 1, -2, "oak_log")
+    st.set(2, 1, -2, "oak_log")
+    st.set(0, 2, -2, "oak_log")
+    st.set(2, 2, -2, "oak_log")
+    st.fill(0, 3, -2, 2, 3, 0, "spruce_planks")
+    st.set(1, 2, -1, "lantern_hang")
+
+    # Staggered cottages at mixed Z-depths and wood/brick palettes
+    h_west = st.add_house(-22, z0=-4, w=6, d=5, wall="oak_planks", roof="spruce_planks", door="open")
+    h_north = st.add_house(-10, z0=-8, w=7, d=5, wall="birch_planks", roof="bricks", door=True)
+    h_east = st.add_house(10, z0=-4, w=7, d=5, wall="spruce_planks", roof="oak_planks", door="open")
+    h_far = st.add_house(24, z0=-7, w=6, d=5, wall="cobblestone", roof="spruce_planks", door=True)
+
+    # Organic trees, flower patches, and warm street lanterns
+    st.add_trees([-28, -15, -3, 7, 19, 33], z=-11, h=5)
+    st.add_trees([-26, 35], z=-7, h=4)
+    st.add_lamp(-7, 2, lit=True)
+    st.add_lamp(9, 2, lit=True)
+    st.add_lamp(21, 2, lit=True)
+    for fx, fz, flw in ((-4, 1, "poppy"), (-3, 0, "dandelion"), (6, 1, "poppy"), (7, 0, "poppy")):
+        st.set(fx, 0, fz, flw)
+
+    spots: dict[str, list[float]] = {
+        "plaza": [1.0, 0.0, 4.8],
+        "well_front": [1.5, 0.0, 2.6],
+        "west_front": h_west["front"],
+        "west_door": h_west["door_at"],
+        "north_front": h_north["front"],
+        "east_front": h_east["front"],
+        "east_door": h_east["door_at"],
+        "far_front": h_far["front"],
+    }
+    if campfire:
+        st.set(-3, 0, 2, "campfire")
+        spots["campfire"] = [-3.0, 0.0, 3.8]
+    if mud_pen:
+        st.fill(-16, -1, -2, -12, -1, 1, "mud")
+        st.set(-14, 0, -2, "hay_block")
+        st.set(-15, 0, -2, "water_cauldron")
+        spots["mud_pool"] = [-14.0, 0.0, 1.5]
+    return st, spots
+
+
+def build_house_interior(
+    *,
+    cx: int = 34,
+    z0: int = -5,
+    w: int = 12,
+    d: int = 9,
+    sky: str = "day",
+) -> tuple[Stage, dict[str, list[float]]]:
+    """Enclosed wooden house interior (`bed` + `kitchen` dining table & stove) with subfloor protection."""
+    x0 = cx - w // 2
+    st = Stage(sky=sky, fog_near=24, fog_far=88)
+    st.add_interior_subfloor(x0 - 6, z0 - 6, x0 + w + 8, z0 + d + 8)
+    spots = st.add_house_interior(cx=cx, z0=z0, w=w, d=d)
+    # Extra homey accents safely kept clear of walkable lanes & plates
+    st.set(x0 + 1, 0, z0 + 3, "bookshelf")
+    st.set(x0 + 1, 1, z0 + 3, "potted_poppy")
+    spots["chest_at"] = [float(x0 + 3), 0.0, float(z0 + 1)]
+    return st, spots
+
+
+def build_cavern_village(
+    *,
+    x0: int = -24,
+    x1: int = 24,
+    z0: int = -14,
+    z1: int = 6,
+    ceil_y: int = 11,
+    with_village: bool = True,
+) -> tuple[Stage, dict[str, list[float]]]:
+    """Multi-tier arched underground cavern with waterfall, lavafall, ore veins & recessed dwellings."""
+    st = Stage(sky="night", fog_near=18, fog_far=72)
+    spots = st.add_cavern(x0=x0, x1=x1, z0=z0, z1=z1, ceil_y=ceil_y, with_village=with_village)
+    return st, spots
+
+
+def build_storytime_bedroom(
+    *,
+    cx: int = 0,
+    z0: int = -5,
+    w: int = 12,
+    d: int = 9,
+    desk_x: float = -2.0,
+    desk_z: float = -0.5,
+    sky: str = "day",
+) -> tuple[Stage, dict[str, list[float]]]:
+    """Cozy 16:9 creator bedroom for StoryTime computer/night-grind scenes (side desk + open +Z camera lane)."""
+    x0 = cx - w // 2
+    st = Stage(sky=sky, fog_near=28, fog_far=110)
+    st.add_interior_subfloor(x0 - 8, z0 - 6, x0 + w + 8, z0 + d + 20)
+    spots = st.add_house_interior(cx=cx, z0=z0, w=w, d=d)
+    dx, dz = int(round(desk_x)), int(round(desk_z))
+    # Place gaming desk slightly angled along left indoor zone so +Z cameras see face, hands & monitor cleanly
+    st.fill(dx, 0, dz - 1, dx, 0, dz + 1, "spruce_planks")
+    st.set(dx - 1, 0, dz - 2, "bookshelf")
+    st.set(dx - 1, 1, dz - 2, "lantern")
+    st.add_trees([-14, -10, 10, 14], z=z0 - 4, h=5)
+    spots.update({
+        "desk_top": [float(dx + 0.5), 1.0, float(dz + 0.5)],
+        "actor_at_desk": [float(dx + 2.0), 0.0, float(dz + 0.8)],
+        "monitor_look": [float(dx + 0.5), 1.4, float(dz + 0.5)],
+        "bedroom_mid": [float(cx + 1.2), 0.0, float(z0 + 5.6)],
+    })
+    return st, spots
+
+
+def build_smp_spawn_plaza(
+    *,
+    sky: str = "day",
+    fog_near: int = 28,
+    fog_far: int = 96,
+) -> tuple[Stage, dict[str, list[float]]]:
+    """Bright SMP spawn crossroads with staggered colorful builds + clue cabin down the trail."""
+    st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
+    st.set_ground(x0=-24, x1=28, z0=-14, z1=26, path_z=(2, 7), path_block="cobblestone")
+    # Plaza circle paving
+    st.fill(-5, -1, 0, 5, -1, 7, "stone_bricks")
+    st.add_trees([-18, -11, 16, 22], z=-10, h=5)
+    h1 = st.add_house(-8, z0=-5, w=6, d=5, wall="oak_planks", roof="bricks", door=True)
+    h2 = st.add_house(0, z0=-8, w=6, d=5, wall="spruce_planks", roof="cobblestone", door="open")
+    cabin = st.add_house(11, z0=-4, w=6, d=5, wall="birch_planks", roof="spruce_planks", door=True)
+    st.add_lamp(-3, 2, lit=True)
+    st.add_lamp(5, 2, lit=True)
+    st.add_lamp(10, 2, lit=True)
+    return st, {
+        "spawn_center": [0.5, 0.0, 4.8],
+        "h1_front": h1["front"],
+        "h2_front": h2["front"],
+        "cabin_front": cabin["front"],
+        "cabin_door": cabin["door_at"],
+    }

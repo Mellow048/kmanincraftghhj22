@@ -32,8 +32,14 @@ FPS, TOTAL = 30, 0
 WIDTH, HEIGHT, ASPECT = 1080, 1920, 1080.0 / 1920.0
 SHOTS, WORDS, CUES, TRANS, CAMNOTE, LOOK = {}, [], {}, {}, {}, {}
 ORDER, SECTIONS, SECTION_OF, SECTION_MODULE, CAMS, SKINS = [], {}, {}, {}, {}, {}
-_TR = {"SD": "sd", "XD": "xd", "HC": "cut", "sd": "sd", "xd": "xd", "cut": "cut", "hc": "cut"}
+_TR = {"SD": "sd", "xd": "xd", "HC": "cut", "sd": "sd", "cut": "cut", "hc": "cut"}
 norm = lambda w: re.sub(r"[^\w-]", "", str(w).lower())
+
+
+def shot_sort_key(sid: str) -> tuple[int, str]:
+    """Natural shot ordering so 3-digit StoryTime IDs ('100'..'120') sort after '99', not before '11'."""
+    m = re.fullmatch(r"(\d+)([A-Za-z_]*)", str(sid).strip())
+    return (int(m.group(1)), m.group(2) or "") if m else (10**9, str(sid))
 
 
 def _lang_file(p, stem, ext):
@@ -48,7 +54,7 @@ def _parse_shotlist(text):
     out = []
     for line in text.splitlines():
         c = [x.strip() for x in line.split("|")]
-        if len(c) < 8 or not re.fullmatch(r"\d\d[A-Za-z]?", c[1]):
+        if len(c) < 8 or not re.fullmatch(r"\d+[A-Za-z]?", c[1]):
             continue
         m = re.match(r"(\d+)-(\d+)", c[3])
         if not m:
@@ -109,7 +115,7 @@ def init(slug, base=None):
         for w in json.loads(wf.read_text(encoding="utf-8")):
             WORDS.append((w.get("beat"), w["w"], round(w["s"] * FPS)))
     secs = CFG.get("sections") or {"1": [ORDER[0], ORDER[-1]]}
-    SECTIONS = {int(n): [s for s in ORDER if a <= s <= b] for n, (a, b) in secs.items()}
+    SECTIONS = {int(n): [s for s in ORDER if shot_sort_key(a) <= shot_sort_key(s) <= shot_sort_key(b)] for n, (a, b) in secs.items()}
     SECTION_OF = {s: n for n, ss in SECTIONS.items() for s in ss}
     SECTION_MODULE = {int(n): f"sec_{a}_{b}" + os.environ.get("MC_SECTION_SUFFIX", "") for n, (a, b) in secs.items()}  # suffix: A/B re-keys
     CAMS = {k: (v["pos"], v["look"], v.get("fov", 50)) for k, v in (A.get("cameras") or {}).items() if "pos" in v and "look" in v}

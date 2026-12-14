@@ -10,6 +10,9 @@
 4. **Fires, Water Reflections & Rain:** `fires` MUST use `[{"cells": [[x, y, z], ...], "f0": ..., "life": ...}]` (never `"at"/"f"/"len"`); reflection cues MUST set `raw={"waterReflections": ...}`; rain/storm cues MUST set `raw={"storm": ...}`.
 5. **Rendering Rule (Owner Machine):** NEVER run full MP4 Chromium renders locally — dispatch `.github/workflows/render.yml` on GitHub Actions! (`smoke_render.mjs` defaults to `--concurrency=1` on `<=4` core machines; use `npm run stage -- <CompId>` which runs BOTH `preflight` + `mccheck/gate` + post-stage `preflight`!)
 
+- **Reusable Prefabs Library (`templates/RECIPES.md`, `scripts/prefabs.py`, `templates/reusable/`):** Instead of coding skins, organic towns, interiors, chest climbs, doors, crowd dances, or StoryTime gamer desks by hand, **import verified prefabs** (`build_cast`, `vampire_kid`, `elder_hiss`, `walk_path`, `run_path`, `jump_arc`, `chest_open_jump`, `villagers_dance_joy`, `build_organic_village`, `build_house_interior`, `build_storytime_bedroom`, `desk_computer_play`, `storytime_media_overlay`)!
+- **Hook & Retention Standard (`docs/retention/HOOK-AND-RETENTION-GUIDE.md`):** Open Shot `01` `<= 3.8s` (`<= 16` words) straight on the weird premise/conflict; never reuse 3 identical camera presets in a row; never interrupt mid-story sadness with `"subscribe"` (save CTA for final 1-2 shots).
+
 ## 1. Non-Negotiable Pipeline (All Channels)
 
 1. **Bootstrap once**: `npm run setup:assets` (auto-runs inside `stage_composition.py` if missing).

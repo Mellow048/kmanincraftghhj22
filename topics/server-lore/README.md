@@ -24,6 +24,6 @@ npm run new -- "Why This Player Only Crouched" --topic server-lore
 
 ## Required Reading & Audit Flow
 
-1. [`SCRIPT.md`](SCRIPT.md) — 7-beat wholesome SMP spine matching [`ServerLoreScriptReference.txt`](../../../Downloads/ServerLoreScriptReference.txt) (`REFERENCE-SCRIPTS.md`).
+1. [`SCRIPT.md`](SCRIPT.md) — 7-beat wholesome SMP spine matching [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md).
 2. [`templates/server_lore_template.py`](../../templates/server_lore_template.py) — runnable 1:1 starter with `tag`, `chatHud`, `signs`, `worldMarks`, and `endToast`.
 3. Run `nice -n 15 npm run stage -- <slug>` -> `nice -n 15 ionice -c3 npm run smoke -- <slug>` -> inspect **every** `out/smoke/<slug>/sheet*.png` via `read_file` against `narration.md` until **100/100**, then `python3 scripts/ship_check.py <slug>`.

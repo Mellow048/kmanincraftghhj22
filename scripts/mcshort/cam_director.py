@@ -408,6 +408,18 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
             s["blend"] = max(0.32, float(s.get("blend", 0.32)))
         if "headroom" not in spec:
             s["headroom"] = 0.19
+    elif camera_style == "story-time":
+        # Long-form 16:9 documentary/Judelow pace: rock-steady level camera, bottom-caption headroom, smooth glides
+        s["roll"] = 0.0
+        s["rollTo"] = 0.0
+        if "ease" not in spec and mv not in ("snap_zoom", "whip"):
+            s["ease"] = "inOut"
+        if "blend" not in spec:
+            s["blend"] = min(0.28, float(s.get("blend", 0.28)))
+        if "headroom" not in spec:
+            s["headroom"] = max(0.18, float(s.get("headroom", 0.18)))
+        if "arc" not in spec:
+            s["arc"] = float(s.get("arc", 0.03)) * 0.40
     elif camera_style == "in-this-town":
         # Story-driven Town drama: continuous smooth camera glide throughout each cue (no early cubicOut freeze)
         if "ease" not in spec and mv not in ("snap_zoom", "whip"):

@@ -32,7 +32,7 @@ from safecraft import TOPIC_CONFIGS  # noqa: E402
 
 TEMPLATE_SCRIPTS = {
     "in-this-town": [
-        "[01] In this town, anyone who broke a promise saw the glass crack right under their boots.",
+        "[01] In this town, anyone who broke a promise saw the glass crack beneath them.",
         "[02] When my sister handed me a glowing emerald, I promised to guard it all night.",
         "[03] Out by the dark gate, a rival demanded the gem and laughed when I froze.",
         "[04] My voice shook, and I lied that I had never even seen the emerald.",
@@ -40,20 +40,20 @@ TEMPLATE_SCRIPTS = {
         "[06] I knelt and handed back the emerald, and she smiled through happy tears.",
     ],
     "explainer": [
-        "[01] Printing free emeralds turned one loaf of bread into a sixty four coin ripoff.",
-        "[02] I opened the cottage door holding one emerald that used to buy dinner.",
-        "[03] Inside the market lab, dumping fifty extra gems pushed every price straight up.",
-        "[04] Every trader doubled the bread price while the actual wheat harvest stayed tiny.",
-        "[05] More shiny rocks never grow grain, so I walked away from the empty counter.",
-        "[06] Back outside the door, one real loaf of bread still beat a pile of gems.",
+        "[01] Why did one loaf of bread jump to twenty emeralds overnight?",
+        "[02] Paul checked his Friday price sign and wondered what broke.",
+        "[03] Inside the Capitol, mods typed one command and spawned a thousand emeralds.",
+        "[04] People blamed greedy shopkeepers, yet the sign was totally wrong.",
+        "[05] Doubling emeralds against the same tools simply made every price double.",
+        "[06] So when cash gets printed, Paul still ends up charging twenty!",
     ],
     "server-lore": [
-        "[01] Everyone mocked the quietest builder at spawn for hoarding useless blocks of mud.",
-        "[02] Even when a griefer laughed, he kept walking mud blocks across the plaza.",
-        "[03] Later at the square, the Owner spotted the red crack warning and froze.",
-        "[04] Block by block, those mud walls rose into a shield over the spawn crack.",
-        "[05] The Owner walked over and gave a thumbs up as the whole wall locked in.",
-        "[06] From that sunrise on, the whole server crouched hello beside his bridge.",
+        "[01] Every single day, Mateo joined spawn and only crouched like this.",
+        "[02] Players walked past him while Kai typed so rude in server chat.",
+        "[03] Down the trail, Owner spotted Mateo's Mi casa sign and gasped.",
+        "[04] Mateo smiled through happy tears once he realized someone understood.",
+        "[05] So the entire spawn circle gathered by welcome signs and crouched hello.",
+        "[06] Now nobody leaves him out, so subscribe for more wholesome moments!",
     ],
     "story-time": [
         "[01] Long before giving millions away, Jimmy uploaded Minecraft clips from his cramped bedroom desk.",
@@ -231,6 +231,7 @@ ROOT = PROJ.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import Stage
+from prefabs import *  # noqa: F403
 
 
 {sets_body}
@@ -252,6 +253,7 @@ ROOT = PROJ.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder
+from prefabs import *  # noqa: F403
 
 
 {ak_body}

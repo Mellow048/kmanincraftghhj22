@@ -34,7 +34,7 @@ if (!id || id.startsWith("--")) {
   process.exit(1);
 }
 const perChunk = Math.max(30, Number(opt("chunk", "270")) || 270);
-const maxChunks = Math.max(1, Number(opt("max", "20")) || 20);
+const maxArg = opt("max", "").trim();
 const scale = Number(opt("scale", "1")) || 1;
 const framesArg = opt("frames", "").trim();
 const chrome = opt("chrome", process.env.REMOTION_CHROME || null);
@@ -77,6 +77,10 @@ if (framesArg) {
   });
 }
 const targetFrames = ranges.reduce((s, [a, b]) => s + (b - a + 1), 0);
+// Long 16:9 StoryTime films (9-15 min) split across up to 40 runners unless --max was pinned,
+// keeping per-job swangle render times comfortably below GitHub's 120-minute ceiling.
+const autoMax = composition.width > composition.height && targetFrames >= 7200 ? 40 : 20;
+const maxChunks = Math.max(1, Number(maxArg || autoMax) || autoMax);
 const include = [];
 let idx = 0;
 for (const [ra, rb] of ranges) {

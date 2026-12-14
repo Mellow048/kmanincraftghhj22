@@ -1,48 +1,52 @@
-# Directing & Camera Guide (`SHOTS.md`)
+# Explainer Directing & Camera Playbook (`SHOTS.md`)
 
-> Built on [`cam_director.py`](../../scripts/mcshort/cam_director.py) (`cameraStyle: "explainer"`) + [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md) — smooth front/3-quarter lateral glides & continuous framing tuned to [`REFERENCE-STUDY.md`](REFERENCE-STUDY.md).
-
----
-
-## 1. The Cut Rhythm (`1.1s–1.9s` Median Shot)
-
-A single `3.5s` sentence almost always holds **2 visual shots**:
-1. Main shot at `cue: "4.fix"` (`t = 0..1.7s`): `EliteLead` marches into the hall and tears off the old crooked sheets.
-2. Sub-shot with `cut: 1.7`: close-up push on `<RuleBoard mode="order" />` locking cleanly into place with gold trim!
-
-- **Continuous shot examples:** Author shots in `anim/autokey.json` targeting `Felint`, `Sterling`, and physical voxel props using `shot: "two_shot" | "face_closeup" | "prop_closeup" | "dolly_focus" | "macro_wide"`, locking `compose.see` so billboards and emerald stacks never clip off the vertical crop.
+> Built on `ShotBuilder("explainer")` (`scripts/safecraft.py`) + `Stage` (`scripts/prefabs.py` / `templates/reusable/`) + `cam_director.py` (`cameraStyle: "explainer"`). Matches [`InflationReference.mp4`](REFERENCE-STUDY.md) 1:1.
 
 ---
 
-## 2. Visuals + Motion Is Mandatory (No Static PowerPoint Slides!)
+## 1. Visual Rules That Keep Viewers Locked
 
-**Every single shot must show physical acting AND bold camera movement (`>= 0.65m` travel or `>= 22°` orbit):**
-- **Never freeze characters in `"idle"`, `"hold"`, `"point"`, or `stage: () =>` across a shot.** Actors must walk (`route(p)` / `animDistance`), lunge, hand over items, recoil on `wordAt`, react with expressions/head turns, and interact with flying/spawning props (`CoinStack`, `FloatingNumber`, `BreadShelf`, `Printer`).
-- **Use the full `cam.*` toolkit from `src/engine/cam.ts`** (never repeat the same angle twice in a row, and never write `< 0.45m` nudges):
+1. **Rock-Steady Level Framing (`roll=0` enforced):** `ShotBuilder("explainer")` + `cam_director.py` force zero `dutch` rolls and smooth `inOut` pushes/tracks/orbits across 2+ distinct bright daylight sets (`Stage(sky="day")`, e.g., `market` and `capitol`).
+2. **Visual Proof Every `2.2–3.8s`:** Pair every narration beat with concrete world UI or physical props (`raw.worldMarks`, `raw.signs`, `raw.texts`, `raw.items`, `raw.chests`, `raw.tradeGui`, `raw.hud`, `props`). **Zero unshown "trust me bro" claims.**
+3. **Sub-Shot Beat Splitting (`> 3.8s` cues):** If a cue runs longer than `3.8s`, split the visual cleanly with `sub_shots=[...]` or split the narration cue into two lines — never hold a single camera angle past `4.0s`.
+4. **Natural Eyelines (`look`):** Actors look at partners (`"look": "builder"`), props/signs (`[x, y, z]`), or moving chests. Only use `"look": "cam"` briefly on direct fourth-wall explanations (preflight enforces `<= 50%` non-closeup `look="cam"`).
 
-- **`cam.push` / `cam.whip`**: Open on climax (`dist: 4.2 -> 3.0`), track moving characters (`on: start, onTo: end`), punch into shock/discovery (`2.5 -> 1.6`), or whip-pan across rival armies (`>= 25°`).
-- **`cam.orbit`**: Swing boldly (`yaw: -28 -> 24`, `dist: 4.3 -> 3.4`) around a council table, throne dais, or voting queue so the 3D set depth visibly moves across frame.
-- **`cam.crane`**: Start low beside `CitizenLead` and crane up (`fromPitch: -10 -> toPitch: 24`, `dist: 4.5 -> 3.6`) to reveal battlements or towering piles of goods/coins.
-- **`cam.ots` / `cam.truck`**: Shoot dialogue over the shoulder (`push: 0.8`) or track linearly (`cam.truck`) alongside walking characters.
-- **`fitHeight` & `screenOffset`**: Keep the upper 55% framing the action cleanly above captions (`y: 0.67`). Leave bottom-left clean when `<ChatToast>` pops!
+---
+
+## 2. Exact `ShotBuilder("explainer")` Beat Pattern
+
+```python
+from safecraft import ShotBuilder, Stage
+from reusable import villagers_dance_joy, walk_path
+
+# Use distinct bright sets (e.g. "market" and "capitol") + cut=True on set swaps:
+sb.add_shot(
+    "03",
+    set_name="capitol",
+    cut=True,
+    subject="colead",
+    shot="three_quarter",
+    elevation=7,
+    figs={
+        "colead": {"at": [21.0, 0.0, 4.5], "facing": 15, "tag": "MOD"},
+        "builder": {"at": [23.6, 0.0, 4.6], "facing": 30, "look": "colead"},
+    },
+    acts={
+        "colead": [{"kind": "point", "f": 10, "target": [22.0, 1.6, -2.5], "len": 32}],
+        "builder": [{"kind": "nod", "f": 16, "n": 2}],
+    },
+    raw={
+        "texts": [{"at": [22.0, 2.6, -2.8], "face": "+z", "text": "/give @mods emerald 1000", "color": "#4ade80"}],
+        "items": [{"item": "emerald", "from": [22.0, 1.2, 0.0], "land": [22.0, 0.3, 2.2], "f": 14, "toss": 12}],
+        "worldMarks": [{"at": [22.0, 2.4, 0.4], "text": "+1000", "color": "#22c55e", "scale": 1.3, "from": 16}],
+    },
+)
+```
 
 ---
 
 ## 3. Loop Matching Rule (First Shot == Final Shot)
 
-For an infinite loop:
-- **Opening shot (`scene1`, Shot 1)** and **Closing shot (final `sceneN`, last `cut:`)** share the **identical stage setup, camera position/angle, lighting, and character climax pose** (`EliteLead` raising `<Crown>` onto his own head in the throne hall).
-- Because the ending line cuts mid-sentence (`"...and that's"`), when YouTube replays from `00:00` (`"Napoleon, explained using Minecraft."`), the visual frame continues without an awkward black jump!
-
----
-
-## 4. World Staging (`world.tsx` + `<Zone>`)
-
-Divide distinct locations with `<Zone name="hall">`, `<Zone name="square">`, `<Zone name="history">`:
-- Every set uses grounded textured Minecraft floors (`stoneBrick`, `cobble`, `planks`, `grass`) and rich walls (`DetailedBookshelf`, `RuleBoard`, `BannerFlag`, `CastleGateWall`, `StoneBillboard`).
-- Mount mandatory atmosphere on lit zones (`GodRay`, `LightPool`, `Glow`, `Dust`) and keep **median luma >= 90** (`overworld-day` / `overworld-golden` + warm wall sconces outdoors/indoors).
-- Never stage against empty flat gray background void — frame windows, battlements, trees, banners, or crowds behind every shot.
-
-> [!CAUTION]
-> **Narration-to-Visual Match & Fast Patch Rendering:**
-> Every beat in `autokey.json` must physically depict what is spoken (opening doors, swinging chests, custom 3D props like toilets/computers/gates rather than bare cubes, and clear actor eye-lines). If post-render review catches issues in only part of the video, render **only the changed `--frames` range(s)** on Actions (`render.yml` `frames` input) and splice with [`scripts/patch_glue.py`](../../scripts/patch_glue.py) instead of re-rendering untouched sections. See [`DIRECTING.md`](../../docs/retention/DIRECTING.md).
+- Shot `01` Frame `0` and the final shot (`last`) share the **exact same `set_name` (`market`), camera framing (`three_quarter`), actors (`Paul` holding the key prop), and price sign (`BREAD 10 -> 20`)** so looping back to `0:00` feels seamless!
+- Starter template: [`templates/explainer_template.py`](../../templates/explainer_template.py) · Copy-paste presets: [`templates/RECIPES.md`](../../templates/RECIPES.md).
+- For localized fixes after CI render, pass `frames` (`0-269`) to `.github/workflows/render.yml` and splice via [`scripts/patch_glue.py`](../../scripts/patch_glue.py).

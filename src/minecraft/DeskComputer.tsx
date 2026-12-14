@@ -9,10 +9,14 @@ export type ComputerSpec = {
   facing?: number;
   /** Render broken keyboard with half the letter keys missing + loose keycaps beside it */
   brokenKeys?: boolean;
-  /** Optional screen motif: "mc" (default: Overworld + broken chat), "chat", or "off" */
+  /** Optional screen motif: "mc" (default: Overworld), "chat", or "off" */
   screen?: "mc" | "chat" | "off";
   /** Optional [frame, clickAmt 0..1] keys for left mouse button depression */
   click?: [number, number][];
+  /** Optional chat username & message shown on monitor HUD (defaults to neutral Minecraft HUD) */
+  chatUser?: string;
+  chatText?: string;
+  promptText?: string;
 };
 
 const evalKeys = (keys: [number, number][] | undefined, frame: number): number => {
@@ -28,7 +32,12 @@ const evalKeys = (keys: [number, number][] | undefined, frame: number): number =
   return keys[keys.length - 1][1];
 };
 
-const makeScreenTexture = (mode: "mc" | "chat" | "off"): THREE.CanvasTexture => {
+const makeScreenTexture = (
+  mode: "mc" | "chat" | "off",
+  chatUser?: string,
+  chatText?: string,
+  promptText?: string,
+): THREE.CanvasTexture => {
   const cv = document.createElement("canvas");
   cv.width = 256;
   cv.height = 144;
@@ -66,14 +75,15 @@ const makeScreenTexture = (mode: "mc" | "chat" | "off"): THREE.CanvasTexture => 
     g.strokeRect(59, 127, 138, 12);
     g.fillStyle = "#7c5231";
     g.fillRect(63, 129, 10, 8);
-    // Chat prompt on screen showing failed typing `_ _ ?`
+    // Screen overlay banner (neutral gameplay HUD by default, or custom chat prompt)
     g.fillStyle = "rgba(10,12,18,0.85)";
     g.fillRect(8, 86, 122, 32);
-    g.fillStyle = "#ffd84d";
+    g.fillStyle = chatUser ? "#ffd84d" : "#e2e8f0";
     g.font = "bold 11px monospace";
-    g.fillText("<Kai> STOP TROLLING", 12, 99);
-    g.fillStyle = "#ff5555";
-    g.fillText(">   _  _  ?", 12, 113);
+    const banner = chatUser ? `<${chatUser}> ${chatText ?? "..."}` : (chatText ?? "Minecraft 1.21");
+    g.fillText(banner.slice(0, 20), 12, 99);
+    g.fillStyle = chatUser ? "#ff5555" : "#4ade80";
+    g.fillText((promptText ?? (chatUser ? ">   _  _  ?" : "Day 1  Survival")).slice(0, 20), 12, 113);
   }
   const tex = new THREE.CanvasTexture(cv);
   tex.magFilter = THREE.NearestFilter;
@@ -91,7 +101,10 @@ const KEY_MISSING = new Set([
 const ComputerUnit: React.FC<{ spec: ComputerSpec }> = ({ spec }) => {
   const frame = useMcFrame();
   const mode = spec.screen ?? "mc";
-  const screenTex = useMemo(() => makeScreenTexture(mode), [mode]);
+  const screenTex = useMemo(
+    () => makeScreenTexture(mode, spec.chatUser, spec.chatText, spec.promptText),
+    [mode, spec.chatUser, spec.chatText, spec.promptText],
+  );
   const yaw = ((spec.facing ?? 0) * Math.PI) / 180;
   const clickK = evalKeys(spec.click, frame);
 

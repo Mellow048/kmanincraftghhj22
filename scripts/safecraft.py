@@ -20,6 +20,11 @@ import sys
 import director_contract as dc
 from pathlib import Path
 
+def _shot_sort_key(sid: str) -> tuple[int, str]:
+    m = re.fullmatch(r"(\d+)([A-Za-z_]*)", str(sid).strip())
+    return (int(m.group(1)), m.group(2) or "") if m else (10**9, str(sid))
+
+
 SAFE_BLOCKS: dict[str, str] = {
     "air": "air",
     "grass_block": "grass_block",
@@ -681,6 +686,7 @@ class ShotBuilder:
         if topic not in TOPIC_CONFIGS:
             raise ValueError(f"Unknown topic '{topic}'. Use one of: {sorted(TOPIC_CONFIGS)}")
         self.topic = topic
+        self.slug = slug
         self.cfg = TOPIC_CONFIGS[topic]
         self.cast = cast if cast is not None else dict(self.cfg["cast"])
         for cid in self.cast:
@@ -1017,7 +1023,21 @@ class ShotBuilder:
         cue_txt = self._cues.get(sid)
         raw = {k: v for k, v in (raw or {}).items()}
         if media:
-            raw["media"] = [dict(m) for m in media]
+            media_list = [dict(m) for m in media]
+            if self.slug:
+                src_json = Path(__file__).resolve().parents[1] / "projects" / self.slug / "media" / "sources.json"
+                if src_json.is_file():
+                    try:
+                        s_items = json.loads(src_json.read_text(encoding="utf-8")).get("items") or {}
+                        for mi in media_list:
+                            if mi.get("kind") == "video" and "durationSec" not in mi:
+                                ms = str(mi.get("src") or "").removeprefix("media/")
+                                meta = s_items.get(ms) or s_items.get(Path(ms).name)
+                                if isinstance(meta, dict) and meta.get("durationSec"):
+                                    mi["durationSec"] = float(meta["durationSec"])
+                    except Exception:
+                        pass
+            raw["media"] = media_list
         clean_props: list[dict] = []
         for p in (props or []):
             pd = dict(p)
@@ -1509,7 +1529,12 @@ class ShotBuilder:
         self._prev_zone = cur_zone
         self._prev_set = cur_set
         self._prev_figs = cur_figs
-        self._shot_presets.append(shot)
+        eff_shot = (
+            f"{sub_shots[0].get('shot', shot)}+{sub_shots[-1].get('shot', shot)}"
+            if sub_shots and len(sub_shots) >= 2
+            else shot
+        )
+        self._shot_presets.append(eff_shot)
 
         self.shots[sid] = entry
         if cur_x is not None:
@@ -1557,7 +1582,7 @@ class ShotBuilder:
         autokey_path.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
 
         # Keep project.json sections & shots.json cleanly synchronized
-        sids = sorted(self.shots.keys())
+        sids = sorted(self.shots.keys(), key=_shot_sort_key)
         pjson = anim_dir / "project.json"
         if pjson.exists() and sids:
             cfg = json.loads(pjson.read_text(encoding="utf-8"))

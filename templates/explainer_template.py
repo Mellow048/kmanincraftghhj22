@@ -4,6 +4,7 @@ Copy-paste runnable template for an `explainer` short matching `InflationReferen
   - Bright daylight (`explainer-clean` shader), vibrant town market & Capitol treasury sets
   - Floating player nametags (`tag`), bold `worldMarks` (?, X, 1000, $20), `FRI -> SUN` time signs
   - Command-block wall `texts`, synchronized builder crew, rock-steady level camera (`roll=0`)
+  - Uses `prefabs` (`walk_path`, `villagers_dance_joy`, `slide_item_across`, `CAST_PRESETS`)
   - Exact Frame-0 loop closer (shot 01 matches final beat for seamless replay)
 
 Usage:
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder, Stage
+from prefabs import build_cast, slide_item_across, walk_path
 
 
 def build_sets(proj_dir: Path) -> None:
@@ -26,17 +28,16 @@ def build_sets(proj_dir: Path) -> None:
 
     # Scene A: Bright Village Market Stall (isolated street for Paul's bread/emerald shop)
     st_a = Stage(sky="day", fog_near=32, fog_far=110)
-    st_a.set_ground(x0=-18, x1=18, z0=-10, z1=14, path_z=(2, 7), path_block="dirt_path")
+    st_a.set_ground(x0=-20, x1=20, z0=-10, z1=26, path_z=(2, 7), path_block="dirt_path")
     st_a.add_trees([-12, -8, 10], z=-8, h=5)
     h1 = st_a.add_house(-4, z0=-4, w=7, d=5, wall="oak_planks", roof="spruce_planks", door="open")
-    # Emerald counter blocks
     st_a.fill(-1, 0, 2, 1, 0, 2, "emerald_block")
     st_a.set(0, 0, 1, "barrel")
     Stage.write_variant(sets_dir, "market", st_a.build_voxel("market"), backdrop_seed=24)
 
     # Scene B: Capitol Treasury & Command Wall (isolated grand hall for MOD emerald printing)
     st_b = Stage(sky="day", fog_near=32, fog_far=110)
-    st_b.set_ground(x0=10, x1=38, z0=-10, z1=14, path_z=(2, 7), path_block="quartz_block")
+    st_b.set_ground(x0=10, x1=38, z0=-10, z1=26, path_z=(2, 7), path_block="quartz_block")
     st_b.fill(15, 0, -4, 29, 5, -3, "white_concrete")
     st_b.fill(18, 0, 0, 26, 0, 1, "gold_block")
     st_b.set(22, 1, 0, "emerald_block")
@@ -58,7 +59,13 @@ def build_sets(proj_dir: Path) -> None:
 
 
 def build_autokey(proj_dir: Path) -> None:
-    sb = ShotBuilder("explainer", slug=proj_dir.name)
+    cast = build_cast({
+        "hero": "explainer_paul",
+        "colead": "explainer_mod",
+        "builder": "explainer_builder",
+        "sam": "explainer_sam",
+    })
+    sb = ShotBuilder("explainer", cast=cast, slug=proj_dir.name)
 
     # 01 HOOK (matches final frame loop!): Paul at emerald shop with glowing price jump
     sb.add_shot(
@@ -90,7 +97,7 @@ def build_autokey(proj_dir: Path) -> None:
         shot="wide",
         elevation=8,
         figs={
-            "hero": {"walk": {"via": ["prev", [0.6, 0.0, 4.8]], "start": 0, "speed": 0.07}, "facing": -25, "tag": "Paul"},
+            "hero": walk_path(["prev", [0.6, 0.0, 4.8]], speed=0.07, facing=-25, tag="Paul"),
             "sam": {"at": "prev", "facing": 35, "look": "hero"},
         },
         acts={"hero": [{"kind": "shrug", "f": 20, "len": 24}], "sam": [{"kind": "nod", "f": 18, "n": 2}]},
@@ -100,26 +107,26 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 03 COMMAND WALL PROOF (Scene B Capitol): Mods spawn 1000 emeralds — chest burst + command text!
+    # 03 COMMAND WALL PROOF (Scene B Capitol): Mods spawn 1000 emeralds — sliding proof + command text!
     sb.add_shot(
         "03",
         set_name="capitol",
         cut=True,
-        subject="colead",
+        subject="two:colead,builder",
         shot="three_quarter",
         elevation=7,
         figs={
-            "colead": {"at": [21.0, 0.0, 4.5], "facing": 15, "tag": "MOD"},
-            "builder": {"at": [23.6, 0.0, 4.6], "facing": 30, "look": "colead"},
+            "colead": {"at": [20.4, 0.0, 2.2], "facing": -45, "tag": "MOD", "look": [22.2, 0.8, 3.6]},
+            "builder": {"at": [23.8, 0.0, 2.4], "facing": 42, "look": [22.2, 0.8, 3.6]},
         },
         acts={
-            "colead": [{"kind": "point", "f": 10, "target": [22.0, 1.6, -2.5], "len": 32}],
+            "colead": [{"kind": "point", "f": 10, "target": [22.2, 0.8, 3.6], "len": 32}],
             "builder": [{"kind": "nod", "f": 16, "n": 2}],
         },
         raw={
             "texts": [{"at": [22.0, 2.6, -2.8], "face": "+z", "text": "/give @mods emerald 1000", "color": "#4ade80"}],
-            "items": [{"item": "emerald", "from": [22.0, 1.2, 0.0], "land": [22.0, 0.3, 2.2], "f": 14, "toss": 12}],
-            "worldMarks": [{"at": [22.0, 2.4, 0.4], "text": "+1000", "color": "#22c55e", "scale": 1.3, "from": 16}],
+            "items": [slide_item_across("emerald", [22.2, 1.2, 1.8], [22.2, 0.3, 3.6], f=14, toss=12)],
+            "worldMarks": [{"at": [22.2, 2.3, 3.4], "text": "+1000", "color": "#22c55e", "scale": 1.3, "from": 16}],
         },
     )
 
@@ -141,7 +148,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # 05 REAL-WORLD BRIDGE: Same money chasing the same 3 pickaxes -> price doubles
+    # 05 REAL-WORLD BRIDGE: Same money chasing the same pickaxes -> price doubles
     sb.add_shot(
         "05",
         set_name="capitol",
@@ -149,8 +156,8 @@ def build_autokey(proj_dir: Path) -> None:
         shot="hero",
         elevation=5,
         figs={
-            "builder": {"walk": {"via": ["prev", [21.8, 0.0, 4.2]], "start": 0, "speed": 0.07}, "facing": 0},
-            "colead": {"at": "prev", "facing": 20, "tag": "MOD", "look": "builder"},
+            "builder": walk_path(["prev", [21.8, 0.0, 4.2]], speed=0.07, facing=20, look="colead"),
+            "colead": {"at": "prev", "facing": -20, "tag": "MOD", "look": "builder"},
         },
         acts={"builder": [{"kind": "lift", "f": 16, "len": 30}, {"kind": "expr", "f": 12, "expr": "worried"}]},
         props=[{"id": "pick", "item": "diamond_pickaxe", "heldBy": "builder"}],
