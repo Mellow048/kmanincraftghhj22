@@ -636,6 +636,15 @@ def main() -> None:
         },
         **plan_cam("scene-b-dark", [44.0, 0.0, 8.8], 1.0, [[44.0,0.7,8.8]], avoid=_cast_pts()),
         shot="low_angle",
+        # "I stole the bread. I lied about my chores. I was scared." is three admissions: hold him
+        # small on the low angle for the first two, then cut to his face for the last one. Two
+        # real beats instead of one 3.6 s setup, which preflight rejects outright.
+        sub_shots=[
+            {"subject": {"at": [44.0, 0.0, 8.8], "h": 1.0}, "shot": "high_angle",
+             "size": "full", "sizeTo": "medium", "end": 44},
+            {"subject": {"at": [44.0, 0.0, 8.8], "h": 1.0}, "shot": "closeup",
+             "size": "medium", "sizeTo": "close"},
+        ],
     )
 
     # 19 one small flame way down the street: the whole dark gets a horizon again.

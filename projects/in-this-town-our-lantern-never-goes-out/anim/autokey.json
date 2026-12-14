@@ -2506,7 +2506,36 @@
     "fov": 36.0,
     "fovTo": 33.0,
     "min_d": 3.08,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "subject": {
+       "at": [
+        44.0,
+        0.0,
+        8.8
+       ],
+       "h": 1.0
+      },
+      "shot": "high_angle",
+      "size": "full",
+      "sizeTo": "medium",
+      "end": 44
+     },
+     {
+      "subject": {
+       "at": [
+        44.0,
+        0.0,
+        8.8
+       ],
+       "h": 1.0
+      },
+      "shot": "closeup",
+      "size": "medium",
+      "sizeTo": "close"
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -2578,8 +2607,8 @@
       ],
       "name": "target",
       "f": [
-       8,
-       "end"
+       0,
+       44
       ]
      }
     ],
