@@ -1,6 +1,10 @@
 // mcshort: the 2K 60 fps final of a path R Minecraft short, in chunks that START on shot boundaries.
 //   node scripts/mcshort/render_final.mjs <slug> "<Upload Title>" [--base short] [--max 1200] [--conc 2] [--audio <wav>]
-//   [--scale 1.3333] [--only 3]
+//   [--scale 1.3333] [--only 3] [--chunks 18] [--matrix] [--budget 150] [--dir out/<slug>/final]
+// Parallel CI: --chunks 18 --matrix prints matrix={"include":[{index,from,to,frames}]} and the frame cap (max=) it
+// was derived from; then each job renders one chunk with --max <cap> --only <index>, and the deliver job runs this
+// script with --join: no rendering, it validates the parts on disk (contiguous, right frame counts), concatenates
+// them with -c copy and muxes the soundtrack.
 // Why chunks: a 2K render loses the WebGL context when one chunk crosses several set switches (mc-joaquin shots 10, 21;
 // 1540-frame chunks died, <= 1250 lived). So: chunks of whole shots, at most --max frames (60 fps frames), concurrency 2.
 // A chunk that fails is split at its middle shot boundary and retried; a one-shot chunk is retried once at concurrency 1.
@@ -24,7 +28,7 @@ if (!slug || !title || title.startsWith("--")) throw new Error('usage: render_fi
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const cfg = JSON.parse(fs.readFileSync(path.join(REPO, "projects", slug, "anim/project.json"), "utf8"));
 const base = opt("--base", "short");
-const MAX = Number(opt("--max", "1200"));
+let MAX = Number(opt("--max", "1200"));
 const CONC = Number(opt("--conc", "2"));
 const scale = Number(opt("--scale", String(4 / 3)));
 const only = opt("--only", null);
@@ -52,17 +56,42 @@ const k = composition.fps / (plan.fps || 30);
 const starts = plan.shots.map((s) => Math.round(s.startFrame * k)).sort((a, b) => a - b);
 const END = composition.durationInFrames;
 
-// greedy chunks of whole shots, each <= MAX frames (a single longer shot is its own chunk)
-let chunks = [];
-for (let i = 0; i < starts.length;) {
-  let j = i + 1;
-  while (j < starts.length && starts[j] - starts[i] <= MAX && (starts[j + 1] ?? END) - starts[i] <= MAX) j++;
-  chunks.push([starts[i], (starts[j] ?? END) - 1]);
-  i = j;
+// greedy chunks of whole shots, each <= cap frames (a single longer shot is its own chunk)
+const pack = (cap) => {
+  const out = [];
+  for (let i = 0; i < starts.length;) {
+    let j = i + 1;
+    while (j < starts.length && starts[j] - starts[i] <= cap && (starts[j + 1] ?? END) - starts[i] <= cap) j++;
+    out.push([starts[i], (starts[j] ?? END) - 1]);
+    i = j;
+  }
+  return out;
+};
+let chunks = pack(MAX);
+// --chunks N: for a parallel matrix (one job per chunk), aim at N chunks and derive the cap from the film
+const TARGET = Number(opt("--chunks", "0"));
+if (TARGET > 0) {
+  // smallest frame cap whose greedy packing still fits in TARGET chunks: that spreads the film
+  // over TARGET+ jobs without making any chunk longer than it has to be. (A single shot longer
+  // than the cap is its own chunk, so the result can be fewer than TARGET.)
+  let lo = 1, hi = END;
+  while (lo < hi) { const mid = Math.floor((lo + hi) / 2); if (pack(mid).length <= TARGET) hi = mid; else lo = mid + 1; }
+  const capped = pack(lo);
+  if (capped.length <= TARGET) { MAX = lo; chunks = capped; }
+  log(`--chunks ${TARGET}: frame cap ${MAX} -> ${chunks.length} chunks, ${Math.min(...chunks.map(([a, b]) => b - a + 1))}-${Math.max(...chunks.map(([a, b]) => b - a + 1))} f each`);
 }
 log(`${new Date().toISOString()} ${slug} ${cfg.comp60} ${composition.width * scale}x${composition.height * scale} ${END} f, ${chunks.length} chunks: ${chunks.map((c) => c.join("-")).join(" ")}`);
+if (args.includes("--matrix")) {           // one parallel job per chunk: publish the matrix and the cap it came from
+  const include = chunks.map(([from, to], i) => ({ index: i + 1, from, to, frames: to - from + 1 }));
+  const matrix = JSON.stringify({ include });
+  console.log(`matrix=${matrix}`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nchunks=${chunks.length}\nmax=${MAX}\nend=${END}\n`);
+  process.exit(0);
+}
 if (DRY) process.exit(0);
-if (only) chunks = [chunks[Number(only) - 1]];
+if (args.includes("--join")) {                            // CI deliver: the chunks were rendered by other jobs
+  // nothing to render; the join below reads whatever parts are on disk
+} else if (only) chunks = [chunks[Number(only) - 1]];
 
 const partFile = ([a, b]) => path.join(PARTS, `${String(a).padStart(5, "0")}-${String(b).padStart(5, "0")}.mp4`);
 const frameCount = (f) => {
@@ -75,6 +104,7 @@ const videoWidth = (f) => {
     return parseInt(execFileSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width", "-of", "csv=p=0", f]).toString(), 10);
   } catch { return -1; }
 };
+let est = EST;
 const render = async ([a, b], conc) => {
   const out = partFile([a, b]);
   const wantFrames = b - a + 1, wantW = Math.round(composition.width * scale);
@@ -85,7 +115,6 @@ const render = async ([a, b], conc) => {
     fs.rmSync(out, { force: true });
   }
   const t0 = Date.now();
-let est = EST;
   try {
     await renderMedia({
       composition, serveUrl, codec: "h264", outputLocation: out, inputProps, frameRange: [a, b], scale, muted: true,
@@ -103,7 +132,7 @@ let est = EST;
 const t0 = Date.now();
 const spent = () => (Date.now() - t0) / 60000;
 const done = [];
-const queue = [...chunks];
+const queue = args.includes("--join") ? [] : [...chunks];
 while (queue.length) {
   if (BUDGET > 0 && spent() + est > BUDGET) {          // the next chunk could run past the budget: end here, not mid-chunk
     log(`time budget ${BUDGET} min: ${spent().toFixed(1)} spent, next chunk allows ~${est.toFixed(0)}: stopping after ${done.length}/${chunks.length}`);
@@ -120,30 +149,55 @@ while (queue.length) {
   else { log(`${c.join("-")} failed twice as one shot: stop`); process.exit(1); }
 }
 if (only) process.exit(0);
-const missing = chunks.filter((c) => !done.some((d) => d[0] === c[0] && d[1] === c[1]));
-if (missing.length) {                                   // budget ran out, or a chunk kept failing
+const missing = args.includes("--join") ? [] : chunks.filter((c) => !done.some((d) => d[0] === c[0] && d[1] === c[1]));
+if (missing.length) {       // budget ran out, or a chunk kept failing
   log(`PARTIAL ${done.length}/${chunks.length} chunks done; missing ${missing.map((c) => c.join("-")).join(" ")}`);
   log(`next run resumes from the kept parts (${PARTS})`);
   process.exit(2);                                      // 2 = unfinished, not an error: re-run to continue
 }
 
-done.sort((x, y) => x[0] - y[0]);
+// Join every part on disk, in frame order. A chunk that failed and was split into two parts is
+// just two adjacent parts here; the only thing that matters is that the parts tile 0..END-1.
+const parts = fs.existsSync(PARTS) ? fs.readdirSync(PARTS)
+  .map((f) => /^(\d{5})-(\d{5})\.mp4$/.exec(f))
+  .filter(Boolean)
+  .map((m) => [Number(m[1]), Number(m[2]), m[0]])
+  .sort((x, y) => x[0] - y[0]) : [];
+if (!parts.length) { log("no parts to join"); process.exit(1); }
+let cursor = 0;
+const wantW = Math.round(composition.width * scale), wantH = Math.round(composition.height * scale);
+for (const [a, b, file] of parts) {
+  if (a !== cursor) { log(`gap/overlap before ${file}: expected a part starting at ${cursor}`); process.exit(1); }
+  const f = path.join(PARTS, file), n = frameCount(f), w = videoWidth(f);
+  if (n !== b - a + 1) { log(`${file} has ${n} frames, its range is ${b - a + 1}`); process.exit(1); }
+  if (w !== wantW) { log(`${file} is ${w}px wide, the film is ${wantW}px: a part from another --scale cannot be stream-copied in`); process.exit(1); }
+  cursor = b + 1;
+}
+if (cursor !== END) { log(`parts cover 0-${cursor - 1}, the composition is ${END} frames`); process.exit(1); }
+
 const list = path.join(PARTS, "list.txt");
-fs.writeFileSync(list, done.map((c) => `file '${partFile(c).replace(/\\/g, "/")}'`).join("\n") + "\n");
+fs.writeFileSync(list, parts.map(([, , file]) => `file '${path.join(PARTS, file).replace(/\\/g, "/")}'`).join("\n") + "\n");
 const video = path.join(PARTS, "video.mp4");
 execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", video]);
 // Where the soundtrack comes from, in order of preference:
-//   1. --audio <file>                 explicit
-//   2. out/<slug>/final/stems/mix.wav the stems built for this render
-//   3. public/audio/<slug>/mix.mp3    the mix the film itself plays (what CI's `sound.py build` writes)
-//   4. projects/<slug>/audio/vo.wav   the raw voice, last resort: no music, no effects
+//   1. --audio <file>                      explicit
+//   2. out/<slug>/final/stems/mix.wav      the stems built for this render
+//   3. public/<stage>/<base>/mix.mp3       the mix the film itself plays (staged from projects/<slug>/audio/mix.mp3)
+//   4. public/audio/<slug>/mix.mp3         same, for films that live under src/videos
+//   5. projects/<slug>/audio/vo.wav        the raw voice, last resort: no music, no effects
 const mix = path.join(FINAL, "stems", "mix.wav");
-const filmMix = path.join(REPO, "public", "audio", slug, "mix.mp3");
+const filmMix = path.join(REPO, "public", stage, base, "mix.mp3");
+const altMix = path.join(REPO, "public", "audio", slug, "mix.mp3");
 const voice = path.join(REPO, "projects", slug, cfg.voice || "audio/vo.wav");
-const audio = opt("--audio", fs.existsSync(mix) ? mix : fs.existsSync(filmMix) ? filmMix : voice);
-if (!fs.existsSync(audio)) throw new Error(`no soundtrack: pass --audio <file> (looked for ${mix}, ${filmMix}, ${voice})`);
+const audio = opt("--audio", [mix, filmMix, altMix, voice].find((f) => fs.existsSync(f)) || voice);
+if (!fs.existsSync(audio)) throw new Error(`no soundtrack: pass --audio <file> (looked for ${mix}, ${filmMix}, ${altMix}, ${voice})`);
 if (!args.includes("--audio")) log(`muxing ${path.relative(REPO, audio)}${audio === voice ? " (voice only: no mix found)" : ""}`);
 const final = path.join(FINAL, `${safe}.mp4`);
-execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-c:a", "aac", "-b:a", "320k", "-shortest", final]);
+// -t (the composition's exact duration), NOT -shortest: with `apad` padding the audio to infinity,
+// ffmpeg's -shortest never decides the stream is done on a stream-copied video and encodes forever.
+// Measured: -shortest hung > 13 min on a 73.9 s film; -t finished in 0.8 s with the same 4436 frames.
+const durationSec = END / composition.fps;
+execFileSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-c:a", "aac", "-b:a", "320k", "-t", String(durationSec), final]);
 const n = frameCount(final);
-log(`final ${final} ${n} f (${n === END ? "matches" : "MISMATCH vs " + END} the composition)`);
+if (n !== END) { log(`final ${final} ${n} f MISMATCH vs ${END} the composition`); process.exit(1); }
+log(`final ${final} ${n} f matches the composition`);
