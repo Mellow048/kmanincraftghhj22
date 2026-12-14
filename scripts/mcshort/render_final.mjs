@@ -28,7 +28,8 @@ const MAX = Number(opt("--max", "1200"));
 const CONC = Number(opt("--conc", "2"));
 const scale = Number(opt("--scale", String(4 / 3)));
 const only = opt("--only", null);
-const BUDGET = Number(opt("--budget", "0"));   // minutes; 0 = no limit. Stop STARTING chunks past it.
+const BUDGET = Number(opt("--budget", "0"));   // minutes; 0 = no limit. Stop STARTING chunks when the next one could overrun it.
+const EST = Number(opt("--est", "45"));        // minutes a chunk may take, until this run has measured one
 const stage = (cfg.stage || `public/mc-preview/${slug}`).replace(/^public\//, "");
 const plan = JSON.parse(fs.readFileSync(path.join(REPO, "public", stage, base, "plan.json"), "utf8"));
 const FINAL = opt("--dir", path.join(REPO, "out", slug, "final"));
@@ -84,6 +85,7 @@ const render = async ([a, b], conc) => {
     fs.rmSync(out, { force: true });
   }
   const t0 = Date.now();
+let est = EST;
   try {
     await renderMedia({
       composition, serveUrl, codec: "h264", outputLocation: out, inputProps, frameRange: [a, b], scale, muted: true,
@@ -92,7 +94,9 @@ const render = async ([a, b], conc) => {
     });
   } catch (e) { log(`${a}-${b} FAILED conc ${conc}: ${String(e.message || e).slice(0, 160)}`); return false; }
   const n = frameCount(out);
-  log(`${a}-${b} ok=${n === b - a + 1 ? 1 : 0} ${n} f ${((Date.now() - t0) / 60000).toFixed(1)} min`);
+  const took = (Date.now() - t0) / 60000;
+  if (took > est) est = took;                          // this run now knows better than the default
+  log(`${a}-${b} ok=${n === b - a + 1 ? 1 : 0} ${n} f ${took.toFixed(1)} min`);
   return n === b - a + 1;
 };
 
@@ -101,8 +105,8 @@ const spent = () => (Date.now() - t0) / 60000;
 const done = [];
 const queue = [...chunks];
 while (queue.length) {
-  if (BUDGET > 0 && spent() > BUDGET) {
-    log(`time budget ${BUDGET} min spent after ${done.length}/${chunks.length} chunks: stopping cleanly`);
+  if (BUDGET > 0 && spent() + est > BUDGET) {          // the next chunk could run past the budget: end here, not mid-chunk
+    log(`time budget ${BUDGET} min: ${spent().toFixed(1)} spent, next chunk allows ~${est.toFixed(0)}: stopping after ${done.length}/${chunks.length}`);
     break;
   }
   const c = queue.shift();
