@@ -93,9 +93,10 @@ jobs:
       - name: Sound log tail
         if: always()
         run: |
-          tail -c 1500 /tmp/sound.txt 2>/dev/null | while IFS= read -r line; do
-            [ -n "$line" ] && echo "::error title=sound-tail::$line"
-          done
+          { grep -A 40 '^FAIL' /tmp/sound.txt 2>/dev/null || tail -c 1200 /tmp/sound.txt 2>/dev/null || true; } \
+            | while IFS= read -r line; do
+                [ -n "$line" ] && echo "::error title=sound-tail::$line"
+              done
           exit 0
 
       - name: Stage composition
