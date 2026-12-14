@@ -102,7 +102,23 @@ jobs:
       - name: Stage composition
         env:
           COMP: ${{ inputs.composition }}
-        run: python3 scripts/stage_composition.py "$COMP" --no-gate
+        run: |
+          set +e
+          python3 -u scripts/stage_composition.py "$COMP" --no-gate > /tmp/stage.txt 2>&1
+          code=$?
+          cat /tmp/stage.txt
+          exit $code
+
+      # Always runs, cannot change the build: publish the failing lines as annotations so a
+      # staging failure is readable through the API instead of guessed at.
+      - name: Stage log tail
+        if: always()
+        run: |
+          { grep -E 'FAIL|Error|error:|Traceback|rm: |No such' /tmp/stage.txt 2>/dev/null | head -25 || true; } \
+            | while IFS= read -r line; do
+                [ -n "$line" ] && echo "::error title=stage-tail::$line"
+              done
+          exit 0
 
       - name: Typecheck (advisory)
         continue-on-error: true
