@@ -5,6 +5,8 @@
 // was derived from; then each job renders one chunk with --max <cap> --only <index>, and the deliver job runs this
 // script with --join: no rendering, it validates the parts on disk (contiguous, right frame counts), concatenates
 // them with -c copy and muxes the soundtrack.
+// Resume: put the finished parts in --dir, run --pieces (--piecemax 160) to get a matrix of the missing ranges cut
+// at shot boundaries, render each with --range FROM-TO, then --join.
 // Why chunks: a 2K render loses the WebGL context when one chunk crosses several set switches (mc-joaquin shots 10, 21;
 // 1540-frame chunks died, <= 1250 lived). So: chunks of whole shots, at most --max frames (60 fps frames), concurrency 2.
 // A chunk that fails is split at its middle shot boundary and retried; a one-shot chunk is retried once at concurrency 1.
@@ -81,6 +83,28 @@ if (TARGET > 0) {
   log(`--chunks ${TARGET}: frame cap ${MAX} -> ${chunks.length} chunks, ${Math.min(...chunks.map(([a, b]) => b - a + 1))}-${Math.max(...chunks.map(([a, b]) => b - a + 1))} f each`);
 }
 log(`${new Date().toISOString()} ${slug} ${cfg.comp60} ${composition.width * scale}x${composition.height * scale} ${END} f, ${chunks.length} chunks: ${chunks.map((c) => c.join("-")).join(" ")}`);
+if (args.includes("--pieces")) {       // resume: what is missing from the parts on disk, cut into small pieces
+  const PIECEMAX = Number(opt("--piecemax", "160"));   // a 306-frame chunk hit the 120-min job timeout; ~150 finishes
+  const have = fs.existsSync(PARTS) ? fs.readdirSync(PARTS).map((f) => /^(\d{5})-(\d{5})\.mp4$/.exec(f)).filter(Boolean).map((m) => [Number(m[1]), Number(m[2])]) : [];
+  const cov = new Uint8Array(END);
+  for (const [a, b] of have) for (let i = Math.max(0, a); i <= b && i < END; i++) cov[i] = 1;
+  const gaps = [];
+  for (let i = 0; i < END;) { if (cov[i]) { i++; continue; } let j = i; while (j < END && !cov[j]) j++; gaps.push([i, j - 1]); i = j; }
+  const cut = (a, b) => {
+    if (b - a + 1 <= PIECEMAX) return [[a, b]];
+    const inner = starts.filter((s) => s > a && s <= b);
+    if (!inner.length) return [[a, b]];                // one shot longer than the cap: it is what it is
+    const m = inner[Math.floor((inner.length - 1) / 2)];
+    return [...cut(a, m - 1), ...cut(m, b)];
+  };
+  const pieces = gaps.flatMap(([a, b]) => cut(a, b));
+  const include = pieces.map(([from, to], i) => ({ index: i + 1, from, to, frames: to - from + 1 }));
+  const matrix = JSON.stringify({ include });
+  console.log(`have ${have.length} parts; gaps ${gaps.map((g) => g.join("-")).join(" ") || "none"}; ${pieces.length} pieces`);
+  console.log(`matrix=${matrix}`);
+  if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${matrix}\nchunks=${pieces.length}\nmax=${MAX}\nend=${END}\n`);
+  process.exit(0);
+}
 if (args.includes("--matrix")) {           // one parallel job per chunk: publish the matrix and the cap it came from
   const include = chunks.map(([from, to], i) => ({ index: i + 1, from, to, frames: to - from + 1 }));
   const matrix = JSON.stringify({ include });
@@ -89,8 +113,13 @@ if (args.includes("--matrix")) {           // one parallel job per chunk: publis
   process.exit(0);
 }
 if (DRY) process.exit(0);
+const RANGE = opt("--range", null);                       // render exactly this range (a resume piece)
 if (args.includes("--join")) {                            // CI deliver: the chunks were rendered by other jobs
   // nothing to render; the join below reads whatever parts are on disk
+} else if (RANGE) {
+  const m = /^(\d+)-(\d+)$/.exec(RANGE);
+  if (!m) throw new Error(`bad --range ${RANGE}: want FROM-TO, e.g. 2470-2600`);
+  chunks = [[Number(m[1]), Number(m[2])]];
 } else if (only) chunks = [chunks[Number(only) - 1]];
 
 const partFile = ([a, b]) => path.join(PARTS, `${String(a).padStart(5, "0")}-${String(b).padStart(5, "0")}.mp4`);
@@ -148,7 +177,7 @@ while (queue.length) {
   } else if (await render(c, 1)) done.push(c);
   else { log(`${c.join("-")} failed twice as one shot: stop`); process.exit(1); }
 }
-if (only) process.exit(0);
+if (only || RANGE) process.exit(done.length === chunks.length ? 0 : 2);
 const missing = args.includes("--join") ? [] : chunks.filter((c) => !done.some((d) => d[0] === c[0] && d[1] === c[1]));
 if (missing.length) {       // budget ran out, or a chunk kept failing
   log(`PARTIAL ${done.length}/${chunks.length} chunks done; missing ${missing.map((c) => c.join("-")).join(" ")}`);

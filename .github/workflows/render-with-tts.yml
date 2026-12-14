@@ -42,6 +42,10 @@ on:
         description: "How many chunks to split the film into (max 20 = the free-plan parallel runners)"
         required: false
         default: "20"
+      resume_run:
+        description: "Optional run id to resume: reuse its staged world and finished parts, render only what is missing"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -92,6 +96,7 @@ jobs:
         run: python3 scripts/preflight.py "$SLUG"
 
       - name: Generate Edge TTS voice
+        if: ${{ inputs.resume_run == '' }}
         env:
           SLUG: ${{ inputs.slug }}
           VOICE: ${{ inputs.voice }}
@@ -99,6 +104,7 @@ jobs:
         run: python3 scripts/tts.py "$SLUG" --voice "$VOICE" --rate="$RATE"
 
       - name: Align narration and rebuild timing
+        if: ${{ inputs.resume_run == '' }}
         env:
           SLUG: ${{ inputs.slug }}
           GAP: ${{ inputs.gap }}
@@ -107,6 +113,7 @@ jobs:
           python3 scripts/narration.py build "$SLUG" --gap "$GAP"
 
       - name: Build music and effects mix
+        if: ${{ inputs.resume_run == '' }}
         env:
           SLUG: ${{ inputs.slug }}
         run: |
@@ -128,6 +135,7 @@ jobs:
           exit 0
 
       - name: Stage composition
+        if: ${{ inputs.resume_run == '' }}
         env:
           COMP: ${{ inputs.composition }}
         run: |
@@ -152,6 +160,25 @@ jobs:
         continue-on-error: true
         run: npm run typecheck
 
+      - name: Restore the staged world from the run being resumed
+        if: ${{ inputs.resume_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: stage
+          path: public
+
+      - name: Restore the parts already rendered
+        if: ${{ inputs.resume_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: part-*
+          path: out/${{ inputs.slug }}/final/parts
+          merge-multiple: true
+
       - name: Plan the chunks (shot-aligned, matrix for the render jobs)
         id: plan
         env:
@@ -162,9 +189,16 @@ jobs:
         run: |
           TITLE="${TITLE:-$COMP}"
           echo "title=$TITLE" >> "$GITHUB_OUTPUT"
-          node scripts/mcshort/render_final.mjs "$SLUG" "$TITLE" --base short --chunks "$CHUNKS" --matrix
+          if [ -n "${{ inputs.resume_run }}" ]; then
+            # resume: only the frames not already on disk, cut at shot boundaries into
+            # pieces small enough to finish inside a job timeout (160 f ~ 40 min)
+            node scripts/mcshort/render_final.mjs "$SLUG" "$TITLE" --base short --pieces --piecemax 160
+          else
+            node scripts/mcshort/render_final.mjs "$SLUG" "$TITLE" --base short --chunks "$CHUNKS" --matrix
+          fi
 
       - name: Upload staged world + audio
+        if: ${{ inputs.resume_run == '' }}
         uses: actions/upload-artifact@v4
         with:
           # path: public (not public/mc-preview): upload-artifact stores paths relative to the
@@ -193,11 +227,21 @@ jobs:
 
       - run: npm ci
 
-      - name: Restore staged world + audio
+      - name: Restore staged world + audio (this run)
+        if: ${{ inputs.resume_run == '' }}
         uses: actions/download-artifact@v4
         with:
           name: stage
           path: public
+
+      - name: Restore staged world + audio (run being resumed)
+        if: ${{ inputs.resume_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: stage
+          path: public
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       # render_final.mjs shells out to bare `ffmpeg`/`ffprobe`. Runners have no system ffmpeg,
       # but npm ci installs Remotion's own (node_modules/@remotion/compositor-linux-x64-gnu), so
@@ -218,12 +262,13 @@ jobs:
         env:
           SLUG: ${{ inputs.slug }}
           TITLE: ${{ needs.prepare.outputs.title }}
-          CAP: ${{ needs.prepare.outputs.max }}
           INDEX: ${{ matrix.index }}
+          FROM: ${{ matrix.from }}
+          TO: ${{ matrix.to }}
           EXPECT: ${{ matrix.frames }}
         run: |
           set +e
-          node scripts/mcshort/render_final.mjs "$SLUG" "$TITLE" --base short --max "$CAP" --only "$INDEX" --conc 4 > /tmp/render.txt 2>&1
+          node scripts/mcshort/render_final.mjs "$SLUG" "$TITLE" --base short --range "$FROM-$TO" --conc 4 > /tmp/render.txt 2>&1
           code=$?
           cat /tmp/render.txt
           if [ $code -ne 0 ]; then
@@ -286,13 +331,33 @@ jobs:
           ffmpeg -version | head -1
           ffprobe -version | head -1
 
-      - name: Restore staged world + audio
+      - name: Restore staged world + audio (this run)
+        if: ${{ inputs.resume_run == '' }}
         uses: actions/download-artifact@v4
         with:
           name: stage
           path: public
 
-      - name: Collect the chunk parts
+      - name: Restore staged world + audio (run being resumed)
+        if: ${{ inputs.resume_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: stage
+          path: public
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Collect the chunk parts from the run being resumed
+        if: ${{ inputs.resume_run != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: part-*
+          path: out/${{ inputs.slug }}/final/parts
+          merge-multiple: true
+
+      - name: Collect the chunk parts from this run
         uses: actions/download-artifact@v4
         with:
           pattern: part-*
@@ -303,7 +368,6 @@ jobs:
         env:
           SLUG: ${{ inputs.slug }}
           TITLE: ${{ needs.prepare.outputs.title }}
-          CAP: ${{ needs.prepare.outputs.max }}
           CHUNKS: ${{ needs.prepare.outputs.chunks }}
           END: ${{ needs.prepare.outputs.end }}
         run: |
