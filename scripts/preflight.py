@@ -577,6 +577,15 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     sets_dir = proj / "sets"
     set_ids = set()
     _set_blocks: dict[str, set[str]] = {}
+    _set_mob_ids: dict[str, set[str]] = {}
+    _spot_keys: set[str] = set()
+    if (sets_dir / "spots.json").is_file():
+        try:
+            _sp_d = json.loads((sets_dir / "spots.json").read_text(encoding="utf-8"))
+            if isinstance(_sp_d, dict):
+                _spot_keys = set(_sp_d.keys())
+        except Exception:
+            pass
     if sets_dir.is_dir():
         for vf in sorted(sets_dir.glob("*.voxel.json")):
             sid = vf.stem.replace(".voxel", "")
@@ -584,6 +593,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             _sblks: set[str] = set()
             try:
                 vd = json.loads(vf.read_text(encoding="utf-8"))
+                _set_mob_ids[sid] = {str(m["id"]) for m in (vd.get("mobs") or []) if isinstance(m, dict) and m.get("id")}
                 sky_preset = str((vd.get("sky") or {}).get("preset") or "")
                 if sky_preset and sky_preset not in {"day", "sunset", "night", "nether", "cave", "end"}:
                     fail(f"sets/{vf.name}: invalid sky.preset '{sky_preset}' (must be one of day/sunset/night/nether/cave/end)")
@@ -1013,6 +1023,34 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         if dist_lk > 2.4:
                             enforce(f"autokey shot {sid}: tight closeup '{shot_preset}' has '{sfid}' looking away at faraway '{slook}' ({dist_lk:.1f}m) — frame both with two_shot/over_shoulder or bring them closer")
 
+            if is_v3 and figs:
+                _valid_refs = set(figs.keys()) | _set_mob_ids.get(str(s_set or ""), set()) | _spot_keys
+                def _check_subj_ref(sv, label: str) -> None:
+                    refs: list[str] = []
+                    if isinstance(sv, str):
+                        if sv.startswith(("two:", "group:")):
+                            refs = [x.strip() for x in sv.split(":", 1)[1].split(",") if x.strip()]
+                        elif sv.startswith("face:"):
+                            refs = [sv[5:]]
+                        else:
+                            refs = [sv]
+                    elif isinstance(sv, dict) and isinstance(sv.get("targets"), list):
+                        refs = [str(x) for x in sv["targets"] if isinstance(x, str)]
+                    for _rf in refs:
+                        if _rf not in _valid_refs:
+                            enforce_v3(f"autokey shot {sid}: INVALID_CAM_SUBJECT — {label} target '{_rf}' not in shot figs {sorted(figs)}!")
+                if subj is not None:
+                    _check_subj_ref(subj, "cam.subject")
+                for _si, _sp_s in enumerate(cam_spec.get("shots") or []):
+                    if isinstance(_sp_s, dict) and _sp_s.get("subject") is not None:
+                        _check_subj_ref(_sp_s["subject"], f"cam.shots[{_si}].subject")
+                for _fid_l, _fv_l in figs.items():
+                    if not isinstance(_fv_l, dict):
+                        continue
+                    _lk_s = _fv_l.get("look")
+                    if isinstance(_lk_s, str) and _lk_s != "cam" and _lk_s not in _valid_refs:
+                        enforce_v3(f"autokey shot {sid}: INVALID_LOOK_TARGET — '{_fid_l}' has look='{_lk_s}', which is not in shot figs {sorted(figs)}!")
+
             # Check 4.0s visual hold retention ceiling (law 4). ≥ 2x the ceiling is an automatic FAIL:
             # no amount of camera nudging saves a 6-9 s single setup on a Shorts feed.
             dur = cue_durs.get(sid)
@@ -1300,6 +1338,23 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         jump = ((float(s0[0]) - float(p0[0])) ** 2 + (float(s0[2]) - float(p0[2])) ** 2) ** 0.5
                         if jump > 1.0:
                             enforce(f"autokey shot {sid}: TELEPORT — '{fid}' jumped {jump:.1f}m ({p0} -> {s0}) without cut=True")
+            elif prev_set_name is not None and not is_cut and str(s_set) != prev_set_name:
+                _switched_jump = bool(prev_figs - cur_figs)
+                if not _switched_jump:
+                    for fid in prev_figs & cur_figs:
+                        _via0 = ((figs[fid].get("walk") or {}).get("via") or [None])[0]
+                        _raw_at = figs[fid].get("at")
+                        s0 = _via0 if _is_v3(_via0) else (_raw_at if _is_v3(_raw_at) else None)
+                        p0 = prev_end_pos.get(fid)
+                        if _is_v3(s0) and _is_v3(p0):
+                            if ((float(s0[0]) - float(p0[0])) ** 2 + (float(s0[2]) - float(p0[2])) ** 2) ** 0.5 > 1.5:
+                                _switched_jump = True
+                                break
+                if _switched_jump:
+                    enforce_v3(
+                        f"autokey shot {sid}: SET_SWITCH_NO_CUT — switched set '{prev_set_name}' -> '{s_set}' without cut=True "
+                        "while actors changed/jumped! Pass cut=True when jumping to a different set."
+                    )
             elif prev_set_name is not None and is_cut and str(s_set) == prev_set_name and prev_spoke and bool(sspec.get("speak")):
                 # Continuous dialogue inside the exact same room/square shouldn't teleport speakers across the map via cut=True
                 for fid in prev_figs & cur_figs:

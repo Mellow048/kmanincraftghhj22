@@ -559,7 +559,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
         found = False
         # Try open front/side angles at current distance before tightening/widening or wrapping around cave walls
         for scale_d in (1.0, 1.15, 0.85, 1.32):
-            for da in (0.0, 28.0, -28.0, 60.0, -60.0, 96.0, -96.0, 140.0, -140.0, 180.0):
+            for da in (0.0, 28.0, -28.0, 60.0, -60.0, 78.0, -78.0, 96.0, -96.0, 140.0, -140.0, 180.0):
                 for de in (0.0, 10.0, 20.0):
                     cp = cand_pos(az + da, min(34.0, el + de), scale_d)
                     if cp[1] >= 0.35 and not bad_pt(cp):

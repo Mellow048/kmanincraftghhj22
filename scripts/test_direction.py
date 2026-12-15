@@ -946,6 +946,43 @@ def fixture_v3_lantern_locks(tmp: Path) -> None:
         jt,
     )
 
+    # 5. Verify INVALID_CAM_SUBJECT, INVALID_LOOK_TARGET, SET_SWITCH_NO_CUT
+    p_refs = _project(
+        tmp,
+        "v3-bad-refs",
+        [
+            "[01] Everyone stayed quiet until a creeper shook our bridge.",
+            "[02] We sprinted far across town without cutting the camera!",
+        ],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    set="town-day",
+                    cam={"shot": "three_quarter", "subject": "typo-girl"},
+                    figs={"hero": {"walk": {"via": [[0, 0, 4], [1.2, 0, 4]], "start": 0, "speed": 0.05}, "look": "ghost-npc"}},
+                    acts={"hero": [{"kind": "panicJump", "f": 4, "len": 12}]},
+                ),
+                "02": _shot(
+                    set="town-night",
+                    cam={"shot": "hero", "subject": "hero"},
+                    figs={"hero": {"walk": {"via": [[50, 0, 4], [51.2, 0, 4]], "start": 0, "speed": 0.05}}},
+                    acts={"hero": [{"kind": "wave", "f": 4, "len": 20}]},
+                ),
+            },
+        },
+        duration=2.6,
+    )
+    (p_refs / "sets" / "town-night.voxel.json").write_text(json.dumps({"palette": {"a": "stone"}, "sky": {"preset": "night"}}), encoding="utf-8")
+    f_rf, _ = preflight.check_project(p_refs, strict_flag=True, pre_stage=True)
+    jrf = "\n".join(f_rf)
+    _report(
+        "v3_invalid_refs_and_set_cut",
+        "INVALID_CAM_SUBJECT" in jrf and "INVALID_LOOK_TARGET" in jrf and "SET_SWITCH_NO_CUT" in jrf,
+        jrf,
+    )
+
 
 def main() -> int:
     print("director contract regression suite\n")
