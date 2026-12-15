@@ -1,0 +1,226 @@
+name: Render short in chunks with Edge TTS
+
+# GitHub-only pipeline: generate voice + aligned timing + mix, stage the film,
+# render frame chunks in parallel, join them, and publish the MP4 as a release.
+# Nothing renders or synthesizes on a local machine.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Project slug under projects/<slug>"
+        required: true
+      composition:
+        description: "Remotion composition id"
+        required: true
+      voice:
+        description: "Edge TTS voice"
+        required: false
+        default: "en-US-GuyNeural"
+      rate:
+        description: "Edge TTS speaking rate"
+        required: false
+        default: "+10%"
+      gap:
+        description: "Air gap between narration clips in seconds"
+        required: false
+        default: "0.10"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  prepare:
+    name: TTS, mix, stage and split plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      frames: ${{ steps.plan.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install tools
+        run: |
+          pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+          npm ci
+
+      - name: Bootstrap assets
+        run: python3 scripts/setup_assets.py
+
+      - name: Preflight safety check
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 scripts/preflight.py "$SLUG"
+
+      - name: Generate Edge TTS voice
+        env:
+          SLUG: ${{ inputs.slug }}
+          VOICE: ${{ inputs.voice }}
+          RATE: ${{ inputs.rate }}
+        run: python3 scripts/tts.py "$SLUG" --voice "$VOICE" --rate="$RATE"
+
+      - name: Align narration and rebuild timing
+        env:
+          SLUG: ${{ inputs.slug }}
+          GAP: ${{ inputs.gap }}
+        run: |
+          python3 scripts/narration.py build "$SLUG" --require-alignment --gap "$GAP" || \
+          python3 scripts/narration.py build "$SLUG" --gap "$GAP"
+
+      - name: Build music and effects mix
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: python3 scripts/sound.py build "$SLUG"
+
+      - name: Stage composition (gated)
+        env:
+          COMP: ${{ inputs.composition }}
+        run: python3 scripts/stage_composition.py "$COMP"
+
+      - name: Share audio and timing with chunk jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ inputs.slug }}
+          path: |
+            projects/${{ inputs.slug }}/audio/
+            projects/${{ inputs.slug }}/anim/shots.json
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Split into chunks
+        id: plan
+        env:
+          COMP: ${{ inputs.composition }}
+        run: node scripts/render-plan.mjs "$COMP" --scale 1
+
+  render:
+    name: Frames ${{ matrix.from }}-${{ matrix.to }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          npm ci
+          pip install --no-cache-dir numpy pillow scipy
+
+      - name: Bootstrap assets
+        run: python3 scripts/setup_assets.py
+
+      - name: Get audio and timing
+        uses: actions/download-artifact@v4
+        with:
+          name: audio-${{ inputs.slug }}
+          path: .
+
+      - name: Stage composition (gated)
+        env:
+          COMP: ${{ inputs.composition }}
+        run: python3 scripts/stage_composition.py "$COMP"
+
+      - name: Render chunk ${{ matrix.index }}
+        env:
+          COMP: ${{ inputs.composition }}
+          FROM: ${{ matrix.from }}
+          TO: ${{ matrix.to }}
+          INDEX: ${{ matrix.index }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "$COMP" "out/chunk-$INDEX.mov" \
+            --frames="$FROM-$TO" --scale=1 \
+            --codec=h264 --crf=20 --audio-codec=pcm-16 --enforce-audio-track \
+            --concurrency=4 --gl=swangle --timeout=240000
+          ls -la "out/chunk-$INDEX.mov"
+
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: out/chunk-${{ matrix.index }}.mov
+          retention-days: 1
+          compression-level: 0
+
+  deliver:
+    name: Join and publish
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Collect chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Join chunks into MP4
+        env:
+          COMP: ${{ inputs.composition }}
+          CHUNKS: ${{ needs.prepare.outputs.chunks }}
+          FRAMES: ${{ needs.prepare.outputs.frames }}
+        run: |
+          mkdir -p out
+          found=$(find chunks -name 'chunk-*.mov' | wc -l)
+          if [ "$found" -ne "$CHUNKS" ]; then echo "Expected $CHUNKS chunks, found $found" >&2; exit 1; fi
+          for f in $(find chunks -name 'chunk-*.mov' | sort); do echo "file '$PWD/$f'"; done > chunks/list.txt
+          npx remotion ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i chunks/list.txt \
+            -c:v copy -c:a aac -b:a 192k -movflags +faststart "out/$COMP.mp4"
+          ls -la "out/$COMP.mp4"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: "${{ inputs.composition }}-mp4"
+          path: "out/${{ inputs.composition }}.mp4"
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "render-${{ github.run_number }}"
+          name: "${{ inputs.composition }} — chunked render ${{ github.run_number }}"
+          body: |
+            Chunked GitHub render with Edge TTS.
+
+            - Composition: `${{ inputs.composition }}`
+            - Project: `${{ inputs.slug }}`
+            - Voice: `${{ inputs.voice }}` (${{ inputs.rate }})
+            - Commit: `${{ github.sha }}`
+          files: "out/${{ inputs.composition }}.mp4"
+          token: ${{ secrets.GITHUB_TOKEN }}
