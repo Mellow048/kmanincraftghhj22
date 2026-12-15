@@ -84,15 +84,15 @@ jobs:
           COMP: ${{ inputs.composition }}
         run: python3 scripts/stage_composition.py "$COMP"
 
-      - name: Share audio and timing with chunk jobs
-        uses: actions/upload-artifact@v4
-        with:
-          name: audio-${{ inputs.slug }}
-          path: |
-            projects/${{ inputs.slug }}/audio/
-            projects/${{ inputs.slug }}/anim/shots.json
-          retention-days: 1
-          if-no-files-found: error
+      - name: Commit generated audio and timing to the branch
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "projects/$SLUG/audio" "projects/$SLUG/anim/shots.json" "projects/$SLUG/anim/autokey.json" "projects/$SLUG/sets"
+          git commit -m "chore: generated audio and timing for $SLUG"
+          git push origin "HEAD:$GITHUB_REF_NAME"
 
       - name: Split into chunks
         id: plan
@@ -127,12 +127,6 @@ jobs:
 
       - name: Bootstrap assets
         run: python3 scripts/setup_assets.py
-
-      - name: Get audio and timing
-        uses: actions/download-artifact@v4
-        with:
-          name: audio-${{ inputs.slug }}
-          path: .
 
       - name: Stage composition (gated)
         env:
