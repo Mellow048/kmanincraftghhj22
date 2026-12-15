@@ -1058,6 +1058,20 @@ def auto(sid, prefix=None):
                         break
             if lid and lid in keys:
                 tags.append(f"lead:{lid}")
+            frame_ids: list[str] = []
+            if isinstance(subj, str):
+                if subj.startswith(("two:", "group:")):
+                    frame_ids = [x.strip() for x in subj.split(":", 1)[1].split(",") if x.strip()]
+                elif subj.startswith("face:") and subj[5:] in keys:
+                    frame_ids = [subj[5:]]
+                elif subj in keys:
+                    frame_ids = [subj]
+            elif isinstance(subj, dict) and isinstance(subj.get("targets"), list):
+                frame_ids = [str(x) for x in subj["targets"] if isinstance(x, str) and x in keys]
+            for fid_t in frame_ids:
+                if fid_t in keys and f"frame:{fid_t}" not in tags:
+                    tags.append(f"frame:{fid_t}")
+            if tags:
                 d["tags"] = tags
     if s.get("compose"):
         d["compose"] = _compose(sid, s["compose"])

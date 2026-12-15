@@ -130,6 +130,9 @@ class Tags:
                 return who
         return None
 
+    def framed(self):
+        return {who for (n, who) in self.fig if n in ("lead", "frame") and who != "*"}
+
 
 # ------------------------------------------------------------------ block changes over a shot
 def box_cells(fr, to):
@@ -519,7 +522,7 @@ def check_shot(sid, shot, d, nxt, root, step):
     comp = d.get("compose") or {}
     comp_see = comp.get("see") or []
     see_ids = {it["id"] for it in comp_see if isinstance(it, dict) and "id" in it}
-    important_fids = ({lead} if lead else set()) | see_ids
+    important_fids = ({lead} if lead else set()) | see_ids | tags.framed()
     has_keyed_figs = any(bool(fg["keys"]) for fg in figs.values())
     allow_empty_shot = tags.has("exit") or tags.has("empty_beat") or tags.has("block_ecu")
     samples, open_shares = [], (0.0, 0.0)
@@ -724,10 +727,12 @@ def check_shot(sid, shot, d, nxt, root, step):
                 top_cut, side_cut = head_p[1] < 0 or neck[1] > 1, hx0 < 0 or hx1 > 1
                 if (top_cut or side_cut) and not tags.has("exit", fid, f):
                     # top / bottom: framed with the head off (FAIL for keyed figures);
-                    # side: FAIL for lead (any clip), or for explicit see targets when materially cropped (half-head+ or <n tail)
-                    in_see_win = any(it.get("id") == fid and it["f"][0] <= f <= it["f"][1] for it in comp_see if isinstance(it, dict))
+                    # side: FAIL for lead (any clip), or for framed/see targets or stationary non-crowd cast when materially cropped (<n tail)
+                    in_see_win = (fid in important_fids) or any(it.get("id") == fid and it["f"][0] <= f <= it["f"][1] for it in comp_see if isinstance(it, dict))
                     deep_side = (hx0 < -0.10 or hx1 > 1.10) or (hx1 < 0.04 or hx0 > 0.96)
-                    sev = "FAIL" if keyed and (top_cut or fid == lead or (in_see_win and deep_side and f < n)) else "WARN"
+                    is_stationary = not fg["keys"] or len(fg["keys"]) <= 1
+                    stationary_crop = is_stationary and len(figs) <= 4 and deep_side and share >= 0.12
+                    sev = "FAIL" if keyed and (top_cut or fid == lead or ((in_see_win and deep_side or stationary_crop) and f < n)) else "WARN"
                     if sev == "WARN" and (hx1 < 0 or hx0 > 1 or share < EDGE_SHARE or (fid != lead and y1 - y0 < SPECK)):
                         QUIET["edge"] += 1                   # head fully off, or mostly off frame: crossing an edge, not a cut
                         continue

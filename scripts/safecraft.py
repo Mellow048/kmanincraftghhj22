@@ -1570,6 +1570,7 @@ class ShotBuilder:
         anim_dir = proj_dir / "anim"
         anim_dir.mkdir(parents=True, exist_ok=True)
         out = {
+            "frameworkVersion": 3,
             "continuous": True,
             "maxCuts": self.cfg["maxCuts"],
             "shader": self.cfg["shader"],

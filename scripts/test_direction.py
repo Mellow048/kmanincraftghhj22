@@ -717,16 +717,16 @@ def fixture_v3_lantern_locks(tmp: Path) -> None:
     narr = [
         "[01] Everyone stayed inside before curfew until our lantern went dead.",
         "[02] We walked down the path looking for Nia.",
-        "[03] I kicked my front door open in the dark!",
+        "[03] I kept kicking my front door open in the dark!",
         "[04] Two loaves of bread sat in my school bag beside a stray dog.",
-        "[05] The last kid who broke that rule left town crying.",
+        "[05] One day a kid who broke that rule left town crying.",
         "[06] Nia pointed down the cold brick alley.",
         "[07] We searched every porch step together.",
         "[08] Finally a lantern glowed beside the gate.",
     ]
     for i in range(1, 9):
         sid = f"{i:02d}"
-        preset = "over_shoulder" if i in (1, 2, 3, 4) else "three_quarter"
+        preset = "over_shoulder" if i in (1, 2, 3) else "three_quarter"
         figs = {"hero": {"at": [float(i), 0, 4], "facing": 0, "look": "girl"}, "girl": {"at": [float(i) + 1.5, 0, 4], "facing": 60, "look": "hero"}}
         acts = {
             "hero": [{"kind": "reach" if i == 3 else "walk", "f": 4, "len": 22} if i != 5 else {"kind": "cry", "f": 4, "len": 24}],
@@ -734,8 +734,12 @@ def fixture_v3_lantern_locks(tmp: Path) -> None:
         }
         if i == 2:
             acts["hero"] = [{"kind": "wave", "f": 4, "len": 24}]
+        cam_d = (
+            {"shots": [{"shot": "three_quarter", "end": 12}, {"shot": "over_shoulder"}], "subject": "two:hero,girl"}
+            if i == 4 else {"shot": preset, "subject": "two:hero,girl"}
+        )
         bad_shots[sid] = _shot(
-            cam={"shot": preset, "subject": "two:hero,girl"},
+            cam=cam_d,
             figs={"hero": {"walk": {"via": [[float(i), 0, 4], [float(i) + 1.0, 0, 4]], "start": 0, "speed": 0.06}}, "girl": figs["girl"]},
             acts=acts,
         )

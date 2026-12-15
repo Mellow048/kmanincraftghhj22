@@ -76,9 +76,12 @@ ACTION_CROUCH_VERBS_RE = re.compile(
     r"\b(?:crouched|sneaked|knelt)\b"
 )
 ACTION_DOOR_VERBS_RE = re.compile(
-    r"\b(?:opened|slammed|closed|kicked|shoved|banged|forced|shut|unlocked|locked|knocked on|burst through)\s+"
-    r"(?:open\s+)?(?:the |a |an |my |his |her |their |our )?"
+    r"\b(?:open(?:ed|ing)?|slamm?(?:ed|ing)?|clos(?:ed?|ing)|kick(?:ed|ing)?|shov(?:ed?|ing)|bang(?:ed|ing)?|"
+    r"forced|shut(?:ting)?|unlock(?:ed|ing)?|lock(?:ed|ing)?|knock(?:ed|ing)? on|burst(?:ing)? through|ran through)\s+"
+    r"(?:(?:open|in|shut)\s+)?(?:the |a |an |my |his |her |their |our )?"
     r"(?:(?:front|back|side|post|oak|wooden|iron|red|main|own)\s+){0,2}doors?\b"
+    r"|\b(?:front|back|side|post|oak|wooden|iron|red|main|own)?\s*doors?\s+"
+    r"(?:slammed|flew\s+open|swung\s+open|creaked|banged|shut)\b"
 )
 ACTION_CHEST_VERBS_RE = re.compile(
     r"\b(?:opened|unlocked|checked)\s+(?:the |a |his |her |their )?chest\b"
@@ -168,12 +171,26 @@ _PROP_NOUNS: dict[str, tuple[str, ...]] = {
     "book": ("book", "books"),
     "bread": ("bread", "loaf", "loaves"),
     "bundle": ("bag", "backpack", "bundle", "satchel"),
+    "wooden_sword": ("sword", "blade"),
+    "iron_sword": ("sword", "blade"),
+    "diamond_sword": ("sword", "blade"),
+    "apple": ("apple", "apples"),
+    "golden_apple": ("apple", "apples"),
+    "torch": ("torch", "torches"),
+    "redstone_torch": ("torch", "torches"),
+    "lantern": ("lantern", "lanterns"),
+    "soul_lantern": ("lantern", "lanterns"),
+    "emerald": ("emerald", "emeralds"),
+    "iron_ingot": ("ingot", "iron"),
 }
 
 _REAR_SHOT_PRESETS = {"follow_rear", "over_shoulder", "ots_left", "ots_right", "ots_dialogue"}
 
 OTHER_KID_FLASHBACK_RE = re.compile(
-    r"\b(?:the\s+(?:last|previous|other|missing|first|older|new)\s+kid|another\s+(?:kid|boy|girl|child|player)|a\s+stranger|someone\s+else)\b"
+    r"\b(?:the\s+(?:last|previous|other|missing|first|older|new|earlier)\s+(?:kid|boy|girl|child|villager|player)"
+    r"|another\s+(?:kid|boy|girl|child|villager|player)"
+    r"|a\s+stranger|someone\s+else"
+    r"|(?:one\s+day|years\s+ago|long\s+ago|before\s+(?:me|us|that)|once)[,\s]+(?:a|one)\s+(?:kid|boy|girl|child|villager|player))\b"
 )
 
 _NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = [
@@ -188,6 +205,8 @@ _NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = 
     ("lantern", re.compile(r"\b(?:soul\s+)?lanterns?\b"), {"lantern", "soul_lantern", "lantern_hang"}, set()),
     ("torch", re.compile(r"\b(?:(?:redstone|soul)\s+)?torch(?:es)?\b"), {"torch", "wall_torch", "redstone_torch", "redstone_wall_torch", "soul_torch", "soul_wall_torch"}, set()),
     ("bed", re.compile(r"\b(?:my|his|her|our|the|a|under\s+the|beside\s+the)\s+beds?\b"), {"bed", "red_bed", "blue_bed", "white_bed", "red_carpet", "white_carpet"}, set()),
+    ("desk", re.compile(r"\b(?:my|his|her|our|the|bedroom)\s+desks?\b"), {"spruce_planks", "oak_planks", "oak_slab", "oak_slab_bot", "oak_slab_top", "bookshelf", "computers"}, set()),
+    ("porch_rail", re.compile(r"\bporch\s+rails?\b"), {"oak_slab", "oak_slab_bot", "spruce_slab", "oak_planks", "spruce_planks", "cobblestone_wall"}, set()),
 ]
 
 
@@ -941,7 +960,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             _sub_presets = [str((sc or {}).get("shot") or "") for sc in (cam_spec.get("shots") or []) if isinstance(sc, dict)]
             _shot_is_rear = (
                 shot_preset in _REAR_SHOT_PRESETS
-                or (bool(_sub_presets) and all(sp in _REAR_SHOT_PRESETS for sp in _sub_presets))
+                or any(sp in _REAR_SHOT_PRESETS for sp in _sub_presets)
             )
             if sid == first_sid and (shot_preset in _REAR_SHOT_PRESETS | {"pov"} or (_sub_presets and _sub_presets[0] in _REAR_SHOT_PRESETS | {"pov"})) and "allow_rear_hook" not in raw_tags:
                 enforce_v3(
@@ -1350,6 +1369,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     _shot_asset_tokens.add("chest")
                 for _tth in (raw.get("tethers") or []):
                     _shot_asset_tokens.add("lantern")
+                if raw.get("computers"):
+                    _shot_asset_tokens.add("computers")
                 _shot_mobs_vis = {str((cast_dict.get(_fid) or {}).get("mob") or "") for _fid, _fv in figs.items() if not (_fv or {}).get("hidden")}
                 _shot_asset_tokens |= _shot_mobs_vis
                 for _grp_name, _grp_re, _req_tokens, _req_mobs in _NARRATED_ASSET_GROUPS:
@@ -1544,6 +1565,9 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             if cam_keys and cast_p.is_file():
                 cdata = json.loads(cast_p.read_text(encoding="utf-8"))
                 ents = [e for k in ("mobs", "characters") for e in (cdata.get(k) or []) if isinstance(e, dict)]
+                if is_v3 and not tracked_ids and ents:
+                    tracked_ids = [str(e.get("id")) for e in ents if not e.get("hidden") and e.get("id")][:2]
+                    tracked_set = set(tracked_ids)
                 d_actors = dspec.get("actors") or {}
                 _dm_raw = dspec.get("mobs") or {}
                 d_mob_keys = (
@@ -1765,6 +1789,28 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                             f"staged/{sid}: PROP_OFFSCREEN — narrated prop '{pr.get('id')}' ({it}) at {pat} is completely outside camera view! "
                             "Adjust subject/azimuth so the narrated prop actually appears in frame."
                         )
+                if is_v3:
+                    for it_d in ((ak_spec.get("raw") or {}).get("items") or []):
+                        if not isinstance(it_d, dict):
+                            continue
+                        it_n = str(it_d.get("item") or "").lower()
+                        nouns = _PROP_NOUNS.get(it_n, (it_n,) if it_n else ())
+                        if not nouns or not any(re.search(rf"\b{re.escape(n)}\b", cue_l) for n in nouns):
+                            continue
+                        iat = it_d.get("land") or it_d.get("from")
+                        if not _is_v3(iat):
+                            continue
+                        if not any(_is_v3(ck.get("pos")) and _is_v3(ck.get("look")) and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), iat, aspect=proj_aspect) for ck in mid_ck):
+                            enforce_v3(
+                                f"staged/{sid}: PROP_OFFSCREEN — narrated raw.items '{it_n}' at {iat} is completely outside camera view!"
+                            )
+                    if re.search(r"\b(?:stray\s+dogs?|dogs?|pupp(?:y|ies)|wol(?:f|ves))\b", cue_l) and not NEGATION_LOOKBACK_RE.search(cue_l[:re.search(r"\b(?:stray\s+dogs?|dogs?|pupp(?:y|ies)|wol(?:f|ves))\b", cue_l).start()]):
+                        wolf_ents = [e for e in ents if str(e.get("mob") or "") == "wolf" and not e.get("hidden") and _is_v3(e.get("at") or e.get("pos"))]
+                        if wolf_ents and not any(
+                            _is_v3(ck.get("pos")) and _is_v3(ck.get("look")) and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), (we.get("at") or we.get("pos")), aspect=proj_aspect)
+                            for we in wolf_ents for ck in mid_ck
+                        ):
+                            enforce_v3(f"staged/{sid}: PROP_OFFSCREEN — narrated dog/wolf is placed completely outside camera view!")
 
             if cam_keys and ak_spec.get("speak") and sid in cues and dc.quotes_are_spoken(cues[sid]) and len(ents) >= 2:
                 if ak_shot not in {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}:
