@@ -39,6 +39,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       chunks: ${{ steps.plan.outputs.chunks }}
       frames: ${{ steps.plan.outputs.frames }}
+      source_sha: ${{ steps.generated.outputs.source_sha }}
     steps:
       - uses: actions/checkout@v4
 
@@ -85,14 +86,16 @@ jobs:
         run: python3 scripts/stage_composition.py "$COMP"
 
       - name: Commit generated audio and timing to the branch
+        id: generated
         env:
           SLUG: ${{ inputs.slug }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "projects/$SLUG/audio" "projects/$SLUG/anim/shots.json" "projects/$SLUG/anim/autokey.json" "projects/$SLUG/sets"
-          git commit -m "chore: generated audio and timing for $SLUG"
+          git diff --cached --quiet || git commit -m "chore: generated audio and timing for $SLUG"
           git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Split into chunks
         id: plan
@@ -110,6 +113,8 @@ jobs:
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -162,6 +167,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -210,6 +217,6 @@ jobs:
             - Composition: `${{ inputs.composition }}`
             - Project: `${{ inputs.slug }}`
             - Voice: `${{ inputs.voice }}` (${{ inputs.rate }})
-            - Commit: `${{ github.sha }}`
+            - Commit: `${{ needs.prepare.outputs.source_sha }}`
           files: "out/${{ inputs.composition }}.mp4"
           token: ${{ secrets.GITHUB_TOKEN }}
