@@ -1,0 +1,53 @@
+{
+  "fps": 30,
+  "shots": [
+    {
+      "id": "01",
+      "a": 0,
+      "b": 57,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "02",
+      "a": 58,
+      "b": 116,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "03",
+      "a": 117,
+      "b": 181,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "04",
+      "a": 182,
+      "b": 235,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "05",
+      "a": 236,
+      "b": 317,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "06",
+      "a": 318,
+      "b": 398,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    }
+  ]
+}

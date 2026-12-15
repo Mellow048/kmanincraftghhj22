@@ -1,0 +1,338 @@
+{
+ "film": "the-server-where-nobody-heard-me",
+ "fps": 30,
+ "duration": 13.3,
+ "estimated": false,
+ "wordTiming": "aligned",
+ "tempo": 1.6,
+ "wordsPerMinute": 234.2,
+ "audio": "projects/the-server-where-nobody-heard-me/audio/narration.mp3",
+ "clips": [
+  {
+   "name": "01-hook",
+   "at": 0.0,
+   "seconds": 1.898,
+   "timing": "aligned"
+  },
+  {
+   "name": "02-misunderstanding",
+   "at": 1.998,
+   "seconds": 1.855,
+   "timing": "aligned"
+  },
+  {
+   "name": "03-clue",
+   "at": 3.953,
+   "seconds": 2.077,
+   "timing": "aligned"
+  },
+  {
+   "name": "04-heartbreak",
+   "at": 6.13,
+   "seconds": 1.683,
+   "timing": "aligned"
+  },
+  {
+   "name": "05-rally",
+   "at": 7.913,
+   "seconds": 2.636,
+   "timing": "aligned"
+  },
+  {
+   "name": "06-payoff",
+   "at": 10.649,
+   "seconds": 2.176,
+   "timing": "aligned"
+  }
+ ],
+ "cues": [
+  {
+   "id": "01",
+   "start": 0.0,
+   "end": 1.9333,
+   "text": "Everyone on this server talked. Except one player."
+  },
+  {
+   "id": "02",
+   "start": 1.9333,
+   "end": 3.9,
+   "text": "Kai typed, why so quiet? Echo walked away."
+  },
+  {
+   "id": "03",
+   "start": 3.9,
+   "end": 6.0667,
+   "text": "A sign by the cabin: I'm deaf. Echo never heard them."
+  },
+  {
+   "id": "04",
+   "start": 6.0667,
+   "end": 7.8667,
+   "text": "The owner nodded. Echo cried happy tears."
+  },
+  {
+   "id": "05",
+   "start": 7.8667,
+   "end": 10.6,
+   "text": "Voice chat optional. Kindness required. Everyone crouched hello."
+  },
+  {
+   "id": "06",
+   "start": 10.6,
+   "end": 13.3,
+   "text": "Welcome home, Echo. Subscribe for more server stories."
+  }
+ ],
+ "words": [
+  {
+   "w": "Everyone",
+   "s": 0.006,
+   "e": 0.287
+  },
+  {
+   "w": "on",
+   "s": 0.287,
+   "e": 0.375
+  },
+  {
+   "w": "this",
+   "s": 0.375,
+   "e": 0.462
+  },
+  {
+   "w": "server",
+   "s": 0.462,
+   "e": 0.687
+  },
+  {
+   "w": "talked.",
+   "s": 0.687,
+   "e": 0.937
+  },
+  {
+   "w": "Except",
+   "s": 1.199,
+   "e": 1.455
+  },
+  {
+   "w": "one",
+   "s": 1.455,
+   "e": 1.624
+  },
+  {
+   "w": "player.",
+   "s": 1.624,
+   "e": 1.874
+  },
+  {
+   "w": "Kai",
+   "s": 2.004,
+   "e": 2.123
+  },
+  {
+   "w": "typed,",
+   "s": 2.123,
+   "e": 2.399
+  },
+  {
+   "w": "why",
+   "s": 2.399,
+   "e": 2.543
+  },
+  {
+   "w": "so",
+   "s": 2.543,
+   "e": 2.656
+  },
+  {
+   "w": "quiet?",
+   "s": 2.656,
+   "e": 2.939
+  },
+  {
+   "w": "Echo",
+   "s": 3.171,
+   "e": 3.359
+  },
+  {
+   "w": "walked",
+   "s": 3.359,
+   "e": 3.572
+  },
+  {
+   "w": "away.",
+   "s": 3.572,
+   "e": 3.836
+  },
+  {
+   "w": "A",
+   "s": 3.966,
+   "e": 4.003
+  },
+  {
+   "w": "sign",
+   "s": 4.003,
+   "e": 4.196
+  },
+  {
+   "w": "by",
+   "s": 4.196,
+   "e": 4.283
+  },
+  {
+   "w": "the",
+   "s": 4.283,
+   "e": 4.351
+  },
+  {
+   "w": "cabin:",
+   "s": 4.351,
+   "e": 4.706
+  },
+  {
+   "w": "I'm",
+   "s": 4.706,
+   "e": 4.8
+  },
+  {
+   "w": "deaf.",
+   "s": 4.8,
+   "e": 5.042
+  },
+  {
+   "w": "Echo",
+   "s": 5.279,
+   "e": 5.496
+  },
+  {
+   "w": "never",
+   "s": 5.496,
+   "e": 5.689
+  },
+  {
+   "w": "heard",
+   "s": 5.689,
+   "e": 5.845
+  },
+  {
+   "w": "them.",
+   "s": 5.845,
+   "e": 6.001
+  },
+  {
+   "w": "The",
+   "s": 6.137,
+   "e": 6.217
+  },
+  {
+   "w": "owner",
+   "s": 6.217,
+   "e": 6.41
+  },
+  {
+   "w": "nodded.",
+   "s": 6.41,
+   "e": 6.69
+  },
+  {
+   "w": "Echo",
+   "s": 6.957,
+   "e": 7.119
+  },
+  {
+   "w": "cried",
+   "s": 7.119,
+   "e": 7.305
+  },
+  {
+   "w": "happy",
+   "s": 7.305,
+   "e": 7.491
+  },
+  {
+   "w": "tears.",
+   "s": 7.491,
+   "e": 7.79
+  },
+  {
+   "w": "Voice",
+   "s": 7.938,
+   "e": 8.101
+  },
+  {
+   "w": "chat",
+   "s": 8.101,
+   "e": 8.27
+  },
+  {
+   "w": "optional.",
+   "s": 8.27,
+   "e": 8.582
+  },
+  {
+   "w": "Kindness",
+   "s": 8.814,
+   "e": 9.083
+  },
+  {
+   "w": "required.",
+   "s": 9.083,
+   "e": 9.439
+  },
+  {
+   "w": "Everyone",
+   "s": 9.708,
+   "e": 9.989
+  },
+  {
+   "w": "crouched",
+   "s": 9.989,
+   "e": 10.239
+  },
+  {
+   "w": "hello.",
+   "s": 10.239,
+   "e": 10.514
+  },
+  {
+   "w": "Welcome",
+   "s": 10.656,
+   "e": 10.906
+  },
+  {
+   "w": "home,",
+   "s": 10.906,
+   "e": 11.201
+  },
+  {
+   "w": "Echo.",
+   "s": 11.201,
+   "e": 11.459
+  },
+  {
+   "w": "Subscribe",
+   "s": 11.728,
+   "e": 12.067
+  },
+  {
+   "w": "for",
+   "s": 12.067,
+   "e": 12.142
+  },
+  {
+   "w": "more",
+   "s": 12.142,
+   "e": 12.28
+  },
+  {
+   "w": "server",
+   "s": 12.28,
+   "e": 12.5
+  },
+  {
+   "w": "stories.",
+   "s": 12.5,
+   "e": 12.807
+  }
+ ]
+}

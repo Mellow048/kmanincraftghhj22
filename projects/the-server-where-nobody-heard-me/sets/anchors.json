@@ -1,0 +1,39 @@
+{
+  "defaultSet": "spawn",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "spawn",
+    "02": "spawn",
+    "03": "spawn",
+    "04": "spawn",
+    "05": "spawn",
+    "06": "spawn"
+  },
+  "spots": {
+    "hero": [
+      0.5,
+      0.0,
+      4.8
+    ],
+    "owner": [
+      14.5,
+      0.0,
+      1.6
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
