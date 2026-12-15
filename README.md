@@ -3,8 +3,6 @@
 Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real Java-textured voxel sets, Remotion Three Fiber (`N8AO` + bloom + channel shaders), continuous `cam_director.py` camera choreography, Edge-TTS + PocketSphinx forced alignment, procedural `sound.py` mixes, crisp 2D pixel captions, and chunked GitHub Actions rendering.
 
 > **DO NOT brute-force read all 50+ `.md` files or full 1,400–3,100-line manuals upfront.** Follow the **4-Step Reading Order** below, then open ONLY the exact row matching your task or symptom.
->
-> *(Using `<200k` / small models? Switch to companion repo **`kmanincraftghhj22-SafeSmall`** with compact maps + line indexes.)*
 
 ---
 

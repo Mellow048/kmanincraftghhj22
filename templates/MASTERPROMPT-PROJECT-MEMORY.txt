@@ -1,0 +1,162 @@
+# MASTERPROMPT: Install a Universal AI Project-Memory (Anti-Amnesia) System
+
+## Goal
+Set up this repository so that any AI coding agent (any vendor, any context size from 8k to 200k+, with or without auto-compaction or persistent memory) can arrive with zero conversation history, read two short files, and continue the work without repeating earlier effort. Continuity must live in files, not in any model's memory.
+
+## Rules for this task
+- Write scope: create or edit only MODEL_MEMORY_GUIDE.md, PROJECT_STATE.md, optionally DECISIONS.md and WORK_LOG.md, and the pointer block in agent instruction files (Step 5). Do not touch source code, configs, dependencies, or lockfiles. Do not install, migrate, delete, commit, or push.
+- Never overwrite existing docs. If a target file exists, read it, merge, edit in place, and keep the owner's content. If the guide and state file already exist, treat this run as a refresh: update what is stale, don't recreate.
+- Never write secrets (keys, tokens, passwords, connection strings). Name environment variables, never their values.
+- Never invent project state. Label facts [verified] (you observed it this session; give command and date), [claimed] (from a doc, comment, or earlier agent, or inferred), or [unknown]. Put unknowns under "Open Questions" instead of guessing.
+- Keep the audit bounded (about 15 tool calls): no full-repository scan, no re-reading files, cap command output (`| head -50`).
+
+## Step 1: Audit (read-only)
+1. Root listing, depth ≤ 2, skipping .git, node_modules, virtualenvs, and build directories.
+2. Existing agent instruction files and README, relevant sections only: AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules, .github/copilot-instructions.md, or similar. Also note any handoff/notes/TODO/CHANGELOG files, and any agent configuration that affects context or compaction (read-only; do not change it).
+3. If Git: branch, `git status --short`, `git log --oneline -10`, HEAD short sha.
+4. Build/test/run/lint commands from manifests (package.json, pyproject.toml, Makefile, Cargo.toml, ...) and CI config. Run one only if it is quick (under ~2 min) and clearly side-effect-free; otherwise record it as [claimed] with its source.
+5. Current objective and status, from TODOs, README, recent commits, and uncommitted changes. If you cannot determine them, mark [unknown].
+
+## Step 2: Create MODEL_MEMORY_GUIDE.md
+Copy Appendix A verbatim (the text between its BEGIN/END lines). It is deliberately generic and stable; project-specific facts belong only in PROJECT_STATE.md.
+
+## Step 3: Create PROJECT_STATE.md
+Fill in Appendix B from the audit. Replace every <placeholder>; write "None" for empty sections. Maximum 100 lines, bullets of at most 2 lines. Link to existing notes/TODO files instead of copying them. "Immediate Next Action" must be a single concrete action (file or command, plus how to tell it is done); if the objective is unknown, use "Ask the human for the objective (see Open Questions)".
+
+## Step 4: Optional files (default: skip)
+- DECISIONS.md: only if at least 3 non-obvious decisions are evidenced in docs, ADRs, or commit messages and a future agent could plausibly undo them. Per decision: what, why, alternatives, consequences, revisit (yes/no). Otherwise keep decisions in PROJECT_STATE.md.
+- WORK_LOG.md: only if there is milestone history worth keeping; otherwise future agents create it when PROJECT_STATE.md overflows (guide section 2). One line per milestone: date, what, commit. No transcripts.
+
+## Step 5: Wire up the entry points
+Add the Appendix C block to every agent instruction file that already exists (AGENTS.md, CLAUDE.md, GEMINI.md, ...). If none exists, create AGENTS.md containing only that block, plus the file your own tool reads if it differs (e.g. CLAUDE.md, GEMINI.md). Use the START/END markers so re-running replaces the block instead of duplicating it. Do not copy the guide into these files. If an existing instruction conflicts with the guide, leave it unchanged and list the conflict in the report.
+
+## Step 6: Validate (report only checks you actually ran)
+1. All files exist; each instruction file contains the pointer block; `wc -l` within budget (guide ≤ 150, state ≤ 100, pointer block ≤ 10).
+2. Cold-start test. Using only MODEL_MEMORY_GUIDE.md and PROJECT_STATE.md, answer: (a) What is the objective? (b) What is verified vs. claimed? (c) What is in progress? (d) How do I build and test? (e) What must I not repeat? (f) What exactly do I do next? Fix the files for any answer that is missing or vague.
+3. Every path listed in PROJECT_STATE.md exists; spot-check three of its statements against the repo; no contradictions between the guide, state file, and instruction files; no secrets in the new files.
+4. `git status --short` shows only the intended files (build/test caches aside).
+Do not call the task done until all four pass. Then stop; do not start other work.
+
+## Final report (max 20 lines)
+Files created/modified. How a new model starts (read the guide, then the state file). What is [verified] vs. [claimed]/[unknown]. Conflicts or limitations found. Questions for the human, as one batched list. Ready for handoff: yes/no, and why.
+
+
+----- BEGIN APPENDIX A: MODEL_MEMORY_GUIDE.md -----
+# Model Memory Guide
+
+For any AI coding agent (any vendor, any context size) arriving with no history of this project.
+Continuity lives in files, not in any model's memory; chat history is disposable.
+This guide is generic and rarely changes. Project-specific facts go in PROJECT_STATE.md.
+
+## Quick rules (if you read nothing else)
+1. Read PROJECT_STATE.md and start from its "Immediate Next Action" (unless the user asks for something else).
+2. Check the records before redoing anything: verified facts, passing tests, failed approaches, finished setup.
+3. Read in slices and cap tool output; your usable context is smaller than advertised.
+4. Write findings to PROJECT_STATE.md as they happen; sessions can end without warning.
+5. After any reset or compaction, re-read these two files. Never start over.
+
+## 1. Start of every session (~3k tokens)
+1. Read this file (just "Quick rules" if your context is tiny), then PROJECT_STATE.md in full. Read anything else only when needed. Also read the project's instruction file (AGENTS.md, CLAUDE.md, GEMINI.md, ...) if your tool did not load it.
+2. Compare the record with reality (skip git steps if this is not a git repo): `git status --short`, `git log --oneline -5`. If HEAD differs from "Based on commit", or there are uncommitted changes the file does not mention, run `git diff --stat <recorded-sha>..HEAD` and re-verify only what those changes touch. If the recorded commit no longer exists, treat every [verified] item as [claimed].
+3. Tell the user in 4 lines or fewer: objective, what is verified, what is in progress, next action. Then do the user's request; if they gave none, continue from "Immediate Next Action". If the request changes the objective, update PROJECT_STATE.md first. Do not restart or re-plan from scratch.
+4. If PROJECT_STATE.md is missing, build it first from a bounded audit (root listing, README, manifests/CI config, `git log --oneline -10`).
+
+Precedence when sources conflict: the user's current instructions > project instruction files > this guide > PROJECT_STATE.md > DECISIONS.md > WORK_LOG.md > claims from earlier chats or models. Code and fresh command output outrank every document; if a document is wrong, fix it.
+
+## 2. Context hygiene
+Assume your usable context is about half the advertised size and that tool output is what fills it. Spend at most ~20% of context on orientation.
+- Locate, then read: `rg`/`grep -n`, then line ranges. Never read whole lockfiles or generated, minified, or vendored files.
+- Cap output: `| head -50`, `| tail -50` (or your shell's equivalent); `git diff --stat` before `git diff <file>`; `rg -l` before `rg -n`. Send long logs to a file and read only the failing part.
+- No repository-wide scans; start from "Important Files".
+- Write each important finding into PROJECT_STATE.md as soon as you have it (1–3 lines). Quote only the 1–3 decisive lines of any log.
+- Keep memory files small. When PROJECT_STATE.md passes ~100 lines, move finished items to WORK_LOG.md as one-liners (create it if missing).
+- Tool-specific memory features may supplement these files, never replace them.
+
+## 3. Anti-repetition
+Before investigating, installing, building, or testing, check PROJECT_STATE.md.
+- Verified facts: do not recheck unless files they depend on changed since the recorded commit/date.
+- Passing verification: rerun only if the files it covers changed (`git diff --stat <sha> -- <paths>`) or the recorded result was FAIL or partial.
+- Failed approaches: do not retry without the new evidence named in the entry.
+- Setup: if "Environment" says it is done, run its quick check; do not reinstall or rebuild.
+- Do not ask the user for anything already recorded.
+- Investigation limit: after 3 failed attempts, or ~10 tool calls with no new evidence, stop. Record what is known, what is missing, and what you ruled out; then change method or switch to another task.
+
+## 4. Checkpoints
+Update PROJECT_STATE.md when any of these happens, not later: feature finished; bug diagnosed; fix verified; test failed and cause found; technical decision made; approach abandoned; environment quirk found; before a long-running or risky command; before ending a session. Skip trivial commands; a checkpoint is a few lines, not a narrative. Sessions can end without warning, so never leave important state only in the conversation.
+On every update, refresh the header (Last updated, Based on commit). The file must always allow a cold start: objective, done, in progress (including uncommitted or half-done files), remaining, key files, decisions, known bugs, failed approaches, last verification (what, how, result, limits), exact next action.
+
+## 5. After compaction, truncation, reset, or handoff
+Signs: a summary replaced earlier history; you cannot recall the objective or what is done; tool results vanished; this is a new session or a new model.
+1. Stop. Do not redo finished work.
+2. Re-read this file and PROJECT_STATE.md; repeat section 1, step 2.
+3. If recent work is missing from the file, reconstruct it from `git diff` / `git log`, record it as [claimed], and verify only what you need.
+4. Continue with the user's latest request, or "Immediate Next Action".
+
+## 6. Evidence and writing rules
+- Tag facts others will rely on (commands, status, bugs): [verified YYYY-MM-DD] = you observed it (give command and result); [claimed] = from a document, comment, earlier agent, or inference; [unknown] = not checked. Promote a claim only by observing it yourself. Never write a guess as fact, and never trust a note just because it is written down.
+- Write for a reader with no history, who cannot ask the previous agent and does not know which model wrote the note: absolute dates (YYYY-MM-DD), repo-relative paths, exact commands; no "earlier", "recently", "as discussed". Edit in place; do not append transcripts.
+- Never write secrets. Name environment variables, not their values.
+
+## 7. Parallel agents and git
+If PROJECT_STATE.md has changes you did not make, or git shows concurrent work, merge; do not overwrite. Follow the project's git rules; do not commit or push unless the user or project instructions say so.
+----- END APPENDIX A -----
+
+
+----- BEGIN APPENDIX B: PROJECT_STATE.md template -----
+# Project State
+Last updated: <YYYY-MM-DD> · Based on commit: <short sha | n/a> · By: <agent | unknown>
+
+## Immediate Next Action
+<ONE action: what to do, where (file or command), and how to tell it is done.>
+
+## Current Objective
+<1–3 lines.>
+
+## In Progress
+<Half-done work, files mid-edit, uncommitted changes. "None" if clean.>
+
+## Current Status
+<What works and what does not. 3–6 lines; tag non-obvious facts.>
+
+## Blockers and Known Bugs
+- <issue> — <where> — <evidence or suspected cause>
+
+## Commands
+- build: `<cmd>` · test: `<cmd>` · run: `<cmd>` · lint: `<cmd>`
+  (tag each: [verified YYYY-MM-DD] or [claimed: source])
+
+## Environment
+<Versions, setup already done, and one quick command that proves it.>
+
+## Important Files
+- `<path>` — <purpose>
+
+## Technical Decisions
+- <decision> — <reason> — revisit: yes/no (details in DECISIONS.md if present)
+
+## Failed Approaches
+- Tried: <what>. Result: <what happened; key error>. Retry only if: <new evidence>.
+
+## Verification
+- [<YYYY-MM-DD> @<sha>] <what> — `<command>` → PASS/FAIL: <result>. Limits: <what it does not prove>.
+
+## Completed
+- <task> — <date or commit> (older items move to WORK_LOG.md)
+
+## Remaining
+1. <task>
+
+## Open Questions for the Human
+- <question>
+----- END APPENDIX B -----
+
+
+----- BEGIN APPENDIX C: pointer block for instruction files -----
+<!-- MEMORY-SYSTEM:START -->
+## Project memory: read first
+1. Read `MODEL_MEMORY_GUIDE.md`, then `PROJECT_STATE.md`, before any other work.
+2. Follow the guide's anti-repetition and context-hygiene rules.
+3. Update `PROJECT_STATE.md` at each milestone and before ending a session.
+4. If docs and code disagree, the code wins; fix the doc.
+<!-- MEMORY-SYSTEM:END -->
+----- END APPENDIX C -----

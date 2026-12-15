@@ -260,7 +260,7 @@ class Stage:
         low = name.split("[")[0].replace("minecraft:", "").strip()
         if low in BANNED_BLOCKS:
             raise ValueError(
-                f"Block '{name}' is banned in SafeSmall (causes multipart/STALE errors). "
+                f"Block '{name}' is banned in this framework (causes multipart/STALE errors). "
                 "Use 'glass', 'oak_log', or 'gilded_blackstone' instead."
             )
         if name in SAFE_BLOCKS:
