@@ -1,0 +1,34 @@
+{
+  "slug": "the-server-where-nobody-heard-me",
+  "topic": "server-lore",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/the-server-where-nobody-heard-me",
+  "voice": "audio/vo.wav",
+  "comp": "TheServerWhereNobodyHeardMe",
+  "comp60": "TheServerWhereNobodyHeardMe-60",
+  "sections": {
+    "1": ["01", "06"]
+  },
+  "skins": {
+    "hero": "wide/server_hero",
+    "owner": "wide/server_owner",
+    "friend": "wide/server_friend_a",
+    "griefer": "wide/server_griefer"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 6,
+    "shader": "server-shaders",
+    "cameraStyle": "server-lore",
+    "captions": {
+      "style": "smp-pixel",
+      "y": 0.575,
+      "size": 0.88,
+      "letterCase": "upper",
+      "accentColor": "#ffd84d",
+      "motion": "on-beat"
+    }
+  }
+}
