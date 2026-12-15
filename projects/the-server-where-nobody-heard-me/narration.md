@@ -2,15 +2,15 @@
 
 ```narration
 # clip 01-hook
-[01] Everyone on this server talked. Except one player. Echo joined spawn, crouched once, and never said a word.
+[01] Everyone on this server talked. Except one player.
 # clip 02-misunderstanding
-[02] Kai typed, why so quiet? Echo didn't answer. He just walked away. The chat laughed.
+[02] Kai typed, why so quiet? Echo walked away.
 # clip 03-clue
-[03] That night, the owner found a sign by the cabin. Two words. I'm deaf. Echo never ignored them. He never heard them.
+[03] A sign by the cabin: I'm deaf. Echo never heard them.
 # clip 04-heartbreak
-[04] The owner stood beside him. No voice. Just a nod. Echo's eyes filled with happy tears. For the first time, someone listened.
+[04] The owner nodded. Echo cried happy tears.
 # clip 05-rally
-[05] The next morning, the owner changed the rules. Voice chat optional. Kindness required. The whole spawn learned to say hello with a crouch.
+[05] Voice chat optional. Kindness required. Everyone crouched hello.
 # clip 06-payoff
-[06] Now when a new player joins, nobody asks for a mic. They just crouch. Welcome home, Echo. Subscribe for more stories from the server.
+[06] Welcome home, Echo. Subscribe for more server stories.
 ```

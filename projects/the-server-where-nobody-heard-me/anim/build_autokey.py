@@ -134,7 +134,6 @@ def build_autokey(proj_dir: Path) -> None:
                 {"at": [0.0, 0.0, 1.8], "facing": 0, "text": "VOICE CHAT\nOPTIONAL", "w": 2.1, "h": 0.9, "post": 1.6, "planks": "block/oak_planks", "lit": [[0, 0.95]]},
                 {"at": [2.6, 0.0, 1.8], "facing": 0, "text": "KINDNESS\nREQUIRED", "w": 1.9, "h": 0.9, "post": 1.6, "planks": "block/birch_planks", "lit": [[0, 0.95]]},
             ],
-            "chatHud": {"lines": [{"f": 12, "sender": "Owner", "senderColor": "#ffd84d", "text": "welcome home"}]},
         },
     )
 
