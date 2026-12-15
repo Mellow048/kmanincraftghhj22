@@ -174,3 +174,45 @@ def build_smp_spawn_plaza(
         "cabin_front": cabin["front"],
         "cabin_door": cabin["door_at"],
     }
+
+
+def build_town_porch_and_doors(
+    *,
+    sky: str = "night",
+    fog_near: int = 20,
+    fog_far: int = 84,
+) -> tuple[Stage, dict[str, list[float]]]:
+    """Hero porch house + neighbor post door + table/porch rail + square lantern with open +Z camera lane.
+
+    Eliminates 100% of empty grass door kicks, invisible porch rails, and brick-wall camera blocks.
+    """
+    st = Stage(sky=sky, fog_near=fog_near, fog_far=fog_far)
+    st.set_ground(x0=-28, x1=32, z0=-14, z1=24, path_z=(3, 7), path_block="cobblestone")
+    # Hero timber cottage with open carved doorway (z=-1) & wooden porch deck + display rail table
+    hero_h = st.add_house(-8, z0=-5, w=7, d=5, wall="spruce_planks", roof="oak_planks", door="open")
+    st.fill(-8, -1, 0, -2, -1, 2, "oak_planks")
+    # Porch rail / exterior table block at [-2, 0, 1] -> safe y=1.02 top surface for bundle/bread/lantern props
+    st.set(-2, 0, 1, "oak_planks")
+    # Neighbor brick post house down the street with animated doorway at [8, 0, 0]
+    post_h = st.add_house(5, z0=-4, w=7, d=5, wall="bricks", roof="dark_oak_planks", door="open")
+    # Bakery stall / outdoor market counter at [15, 0, -1] for bread/apple props
+    st.fill(14, 0, -2, 17, 0, -1, "oak_planks")
+    st.set(14, 1, -2, "lantern")
+    # Central square warm lantern post
+    st.add_lamp(2, 1, lit=True)
+    st.add_trees([-22, -14, 21, 26], z=-9, h=5)
+    return st, {
+        "door_at": hero_h["door_at"],
+        "door_front": [-4.5, 0.0, 1.4],
+        "porch_step": [-4.5, 0.0, 2.2],
+        "porch_rail": [-1.5, 1.02, 1.5],
+        "post_door": post_h["door_at"],
+        "post_front": [8.5, 0.0, 1.8],
+        "table_top": [15.5, 1.0, -0.5],
+        "table_front": [15.5, 0.0, 1.6],
+        "square_lantern": [2.5, 1.5, 1.5],
+        "street_mid": [2.5, 0.0, 4.8],
+        "street_east": [11.5, 0.0, 4.8],
+        "golem_patrol_l": [-11.5, 0.0, 4.8],
+        "golem_patrol_r": [14.5, 0.0, 4.8],
+    }

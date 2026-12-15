@@ -6,14 +6,19 @@ from .motion_acts import (
     creeper_flee_cat,
     crowd_gasp_and_scatter,
     desk_computer_play,
+    door_kick_open,
     door_open_peek,
     face_yaw,
+    flashback_distinct_kid,
+    front_dialogue_pair,
     golem_defend_and_heal,
     jump_arc,
     open_chest_prop,
+    prop_on_table,
     run_path,
     slide_item_across,
     storytime_media_overlay,
+    town_torch_rescue,
     villagers_dance_joy,
     walk_path,
 )
@@ -23,6 +28,7 @@ from .set_builders import (
     build_organic_village,
     build_smp_spawn_plaza,
     build_storytime_bedroom,
+    build_town_porch_and_doors,
 )
 
 __all__ = [
@@ -38,6 +44,11 @@ __all__ = [
     "chest_open_jump",
     "creeper_flee_cat",
     "door_open_peek",
+    "door_kick_open",
+    "front_dialogue_pair",
+    "prop_on_table",
+    "flashback_distinct_kid",
+    "town_torch_rescue",
     "villagers_dance_joy",
     "crowd_gasp_and_scatter",
     "golem_defend_and_heal",
@@ -50,4 +61,5 @@ __all__ = [
     "build_cavern_village",
     "build_storytime_bedroom",
     "build_smp_spawn_plaza",
+    "build_town_porch_and_doors",
 ]

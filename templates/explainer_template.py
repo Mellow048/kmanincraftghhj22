@@ -71,18 +71,18 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "01",
         set_name="market",
-        subject="hero",
+        subject="two:hero,sam",
         shot="three_quarter",
         elevation=6,
         figs={
             "hero": {"at": [-0.8, 0.0, 4.5], "facing": -12, "tag": "Paul", "look": "cam"},
-            "sam": {"at": [1.5, 0.0, 4.6], "facing": 35, "look": "hero"},
+            "sam": {"at": [1.2, 0.0, 4.6], "facing": 35, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "talk", "f": 4, "len": 40}, {"kind": "expr", "f": 10, "expr": "shock"}],
-            "sam": [{"kind": "point", "f": 14, "target": [-0.8, 1.2, 4.5], "len": 28}],
+            "sam": [{"kind": "present", "f": 14, "target": [-0.8, 1.2, 4.5], "len": 28}],
         },
-        props=[{"id": "gem", "item": "emerald", "heldBy": "hero"}],
+        props=[{"id": "gem", "item": "emerald", "heldBy": "hero"}, {"id": "loaf", "item": "bread", "heldBy": "sam"}],
         raw={
             "signs": [{"at": [0.4, 0.0, 2.2], "facing": 0, "text": "BREAD\n10 -> 20", "w": 2.2, "h": 0.95, "post": 2.3, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
             "worldMarks": [{"at": [-0.8, 2.5, 4.5], "text": "$20", "color": "#4ade80", "scale": 1.15, "from": 10}],
@@ -171,15 +171,15 @@ def build_autokey(proj_dir: Path) -> None:
         "06",
         set_name="market",
         cut=True,
-        subject="hero",
+        subject="two:hero,sam",
         shot="three_quarter",
         elevation=6,
         figs={
             "hero": {"at": [-0.8, 0.0, 4.5], "facing": -12, "tag": "Paul", "look": "cam"},
-            "sam": {"at": [1.5, 0.0, 4.6], "facing": 35, "look": "hero"},
+            "sam": {"at": [1.2, 0.0, 4.6], "facing": 35, "look": "hero"},
         },
         acts={"hero": [{"kind": "shrug", "f": 8, "len": 28}, {"kind": "expr", "f": 12, "expr": "worried"}]},
-        props=[{"id": "gem", "item": "emerald", "heldBy": "hero"}],
+        props=[{"id": "gem", "item": "emerald", "heldBy": "hero"}, {"id": "loaf", "item": "bread", "heldBy": "sam"}],
         raw={
             "signs": [{"at": [0.4, 0.0, 2.2], "facing": 0, "text": "BREAD\n10 -> 20", "w": 2.2, "h": 0.95, "post": 2.3, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
             "worldMarks": [{"at": [-0.8, 2.5, 4.5], "text": "?", "color": "#ffffff", "scale": 1.25, "from": 10}],

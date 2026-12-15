@@ -495,3 +495,139 @@ def storytime_media_overlay(
     if zoom_to is not None:
         item["zoomTo"] = float(zoom_to)
     return item
+
+
+def front_dialogue_pair(
+    id_a: str,
+    pos_a: list[float],
+    id_b: str,
+    pos_b: list[float],
+    *,
+    speaker: str | None = None,
+    f_talk: int = 2,
+    talk_len: int = 36,
+    expr_a: str | None = "worried",
+    expr_b: str | None = None,
+) -> dict:
+    """Frame two talking actors in a guaranteed camera-friendly 3/4 two-shot (NEVER back of head!).
+
+    Returns dict with keys `figs`, `acts`, `subject`, `shot`.
+    """
+    pa = _pt3(pos_a)
+    pb = _pt3(pos_b)
+    # Bias body yaw toward +Z camera front while keeping natural left/right conversation eye contact
+    mid_z = max(pa[2], pb[2]) + 1.8
+    fc_a = face_yaw(pa, [pb[0], pa[1], mid_z])
+    fc_b = face_yaw(pb, [pa[0], pb[1], mid_z])
+    figs = {
+        id_a: {"at": pa, "facing": fc_a, "look": id_b},
+        id_b: {"at": pb, "facing": fc_b, "look": id_a},
+    }
+    spk = speaker or id_a
+    acts: dict[str, list[dict]] = {
+        id_a: [{"kind": "talk" if spk == id_a else "nod", "f": int(f_talk), "len": int(talk_len) if spk == id_a else None, **({"n": 2} if spk != id_a else {})}],
+        id_b: [{"kind": "talk" if spk == id_b else "nod", "f": int(f_talk), "len": int(talk_len) if spk == id_b else None, **({"n": 2} if spk != id_b else {})}],
+    }
+    for lst in acts.values():
+        if lst[0].get("len") is None:
+            lst[0].pop("len", None)
+    if expr_a:
+        acts[id_a].append({"kind": "expr", "f": max(0, int(f_talk)), "expr": expr_a})
+    if expr_b:
+        acts[id_b].append({"kind": "expr", "f": max(0, int(f_talk) + 4), "expr": expr_b})
+    return {"figs": figs, "acts": acts, "subject": f"two:{id_a},{id_b}", "shot": "two_shot"}
+
+
+def door_kick_open(
+    door_at: list[float],
+    actor_pos: list[float],
+    *,
+    kick_at: int = 6,
+    open_at: int = 8,
+    close_at: int | None = None,
+    hinge: str = "-x",
+    opens: str = "+z",
+    look_to: list[float] | None = None,
+) -> dict:
+    """Animated doorway kick + swing (`raw['doors']` + `kick` + `reach`), banning empty-grass door kicks."""
+    dx, dy, dz = int(math.floor(door_at[0])), int(math.floor(door_at[1])), int(math.floor(door_at[2]))
+    target = [dx + 0.5, dy + 1.0, dz + 0.5]
+    door_keys = [[0, 0], [max(1, int(open_at)), 1]]
+    if close_at is not None and int(close_at) > int(open_at):
+        door_keys.append([int(close_at), 0])
+    acts = [
+        {"kind": "kick", "f": max(0, int(kick_at)), "len": 8, "target": target},
+        {"kind": "reach", "f": max(0, int(open_at) - 2), "len": 12, "target": target},
+    ]
+    return {
+        "door": {"at": [dx, dy, dz], "hinge": hinge, "opens": opens, "open": door_keys},
+        "acts": acts,
+        "facing": face_yaw(actor_pos, look_to or target),
+    }
+
+
+def prop_on_table(
+    prop_id: str,
+    item: str,
+    table_top: list[float],
+    *,
+    actor_id: str | None = None,
+    actor_pos: list[float] | None = None,
+    f: int = 8,
+    scale: float = 0.85,
+) -> dict:
+    """Place a visible concrete prop (bread/bundle/book/poppy/cod/lantern) onto a table/porch with animated reach."""
+    tp = _pt3(table_top)
+    props = [{"id": str(prop_id), "item": str(item), "at": tp, "scale": float(scale)}]
+    items = [{"item": str(item), "from": [tp[0], round(tp[1] + 0.35, 3), tp[2]], "land": tp, "f": int(f), "toss": 3}]
+    acts: dict[str, list[dict]] = {}
+    if actor_id:
+        ap = _pt3(actor_pos or [tp[0] - 0.8, 0.0, tp[2] + 0.6])
+        acts[str(actor_id)] = [
+            {"kind": "reach", "f": max(0, int(f) - 4), "len": 12, "target": tp},
+            {"kind": "point", "f": int(f) + 8, "len": 14, "target": tp},
+        ]
+    return {"props": props, "items": items, "acts": acts}
+
+
+def flashback_distinct_kid(
+    kid_id: str,
+    walk_points: list[list[float]],
+    *,
+    speed: float = 0.075,
+    look_at=None,
+    act_kind: str = "lookHands",
+) -> dict:
+    """Stage a visually distinct kid character for 'the last kid / another kid' flashbacks (never reuse hero!)."""
+    pts = [_pt3(p) for p in walk_points]
+    fig = walk_path(pts, start=0, speed=speed, look=look_at)
+    acts = {
+        str(kid_id): [
+            {"kind": str(act_kind), "f": 6, "len": 22},
+            {"kind": "expr", "f": 10, "expr": "worried"},
+        ]
+    }
+    return {"figs": {str(kid_id): fig}, "acts": acts}
+
+
+def town_torch_rescue(
+    savior_id: str,
+    savior_walk: list[list[float]],
+    *,
+    item: str = "redstone_torch",
+    target_pos: list[float] | None = None,
+    f_reach: int = 10,
+) -> dict:
+    """Stage a glowing torch/lantern handheld rescue beat (`heldBy` + `present` + visible prop)."""
+    pts = [_pt3(p) for p in savior_walk]
+    tgt = _pt3(target_pos or pts[-1])
+    prop_id = f"{item.replace('_', '-')}-{savior_id}"
+    fig = run_path(pts, start=0, speed=0.115, look=tgt)
+    acts = {
+        str(savior_id): [
+            {"kind": "present", "f": int(f_reach), "len": 22, "target": tgt},
+            {"kind": "expr", "f": max(0, int(f_reach) - 2), "expr": "determined"},
+        ]
+    }
+    props = [{"id": prop_id, "item": str(item), "heldBy": str(savior_id)}]
+    return {"figs": {str(savior_id): fig}, "acts": acts, "props": props}

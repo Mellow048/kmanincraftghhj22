@@ -101,7 +101,7 @@ class Tags:
         for t in raw or []:
             name, _, rest = t.partition(":")
             who, _, rng = rest.partition("@")
-            if not rest and name in ("block_ecu", "wide"):
+            if not rest and name in ("block_ecu", "wide", "empty_beat", "held_beat"):
                 self.shot.add(name)
                 continue
             if not who and "@" in t:
@@ -110,8 +110,14 @@ class Tags:
             self.fig[(name, who or "*")].append(span)
 
     def has(self, name, who=None, f=None):
+        if name in self.shot:
+            return True
         if who is None:
-            return name in self.shot
+            return any(
+                span is None or f is None or span[0] <= f <= span[1]
+                for (n, _), spans in self.fig.items() if n == name
+                for span in spans
+            )
         for key in ((name, who), (name, "*")):
             for span in self.fig.get(key, []):
                 if span is None or f is None or span[0] <= f <= span[1]:
@@ -512,6 +518,10 @@ def check_shot(sid, shot, d, nxt, root, step):
 
     comp = d.get("compose") or {}
     comp_see = comp.get("see") or []
+    see_ids = {it["id"] for it in comp_see if isinstance(it, dict) and "id" in it}
+    important_fids = ({lead} if lead else set()) | see_ids
+    has_keyed_figs = any(bool(fg["keys"]) for fg in figs.values())
+    allow_empty_shot = tags.has("exit") or tags.has("empty_beat") or tags.has("block_ecu")
     samples, open_shares = [], (0.0, 0.0)
     for f in frames:
         c = cam_at(d, f, seed) if d.get("cam") else (moving_cam(setcam, f, n, seed) if setcam else None)
@@ -546,17 +556,6 @@ def check_shot(sid, shot, d, nxt, root, step):
             if sev == "FAIL" or f == frames[0]:
                 iss.add(sev, "OUT_OF_SET", "camera", f, f"camera outside the set bounds x {g.bmin[0]}..{g.bmax[0]} z {g.bmin[2]}..{g.bmax[2]}"
                         + (f" (over the {backdrop.get('mode', 'land')} backdrop)" if has_backdrop else " and no backdrop"), 0)
-        # ---- 3 wall fills the frame
-        if not tags.has("block_ecu") and not inside:
-            near_hits = 0
-            for gx in range(5):
-                for gy in range(9):
-                    rd = V.ray((gx + 0.5) / 5, (gy + 0.5) / 9)
-                    t = np.arange(0.05, 2.0, 0.05)
-                    if sc.blocks_view(np.array(pos) + np.outer(t, rd)).any():
-                        near_hits += 1
-            if near_hits >= 0.7 * 45:
-                iss.add("FAIL", "WALL", "camera", f, f"{near_hits}/45 rays hit a solid block within 2.0 m (wall fills the frame)", near_hits / 45)
         # ---- look underground check (e.g. fit re-aim plunged camera into dirt)
         if pos[1] > 0.5 and look[1] < -0.25 and all(
                 (fig_state(fg, f, d, fid) or {}).get("at", [0, 0, 0])[1] >= -0.1 for fid, fg in figs.items()):
@@ -611,6 +610,27 @@ def check_shot(sid, shot, d, nxt, root, step):
                             if math.hypot(closest[0] - oat[0], closest[2] - oat[2]) < (ohw + 0.12) and oat[1] <= closest[1] <= oat[1] + oh:
                                 blocked_see.add(i)
                                 break
+        # ---- 3 wall fills the frame (lower threshold when zero figures/see targets are visible!)
+        if not tags.has("block_ecu") and not inside:
+            near_hits = 0
+            near25_hits = 0
+            empty_frame = not vis and not seen_pts and not tags.has("empty_beat", f=f)
+            t_max = 2.5 if empty_frame else 2.0
+            t_grid = np.arange(0.05, t_max, 0.05)
+            pos_arr = np.array(pos)
+            for gx in range(5):
+                for gy in range(9):
+                    rd = V.ray((gx + 0.5) / 5, (gy + 0.5) / 9)
+                    hb = sc.blocks_view(pos_arr + np.outer(t_grid, rd))
+                    if hb.any():
+                        hit_t = t_grid[int(np.argmax(hb))]
+                        if hit_t < 2.0:
+                            near_hits += 1
+                        near25_hits += 1
+            if near_hits >= 0.62 * 45:
+                iss.add("FAIL", "WALL", "camera", f, f"{near_hits}/45 rays hit a solid block within 2.0 m (wall fills the frame)", near_hits / 45)
+            elif empty_frame and has_keyed_figs and near25_hits >= 0.45 * 45:
+                iss.add("FAIL", "WALL", "camera", f, f"{near25_hits}/45 rays hit a solid block within 2.5 m with 0 visible figures (empty wall shot)", near25_hits / 45)
         samples.append((f, vis, seen_pts, blocked_see))
         if f == frames[0]:
             sky = near = 0
@@ -703,9 +723,11 @@ def check_shot(sid, shot, d, nxt, root, step):
                 hx0, hx1 = head_p[0] - hwh * 0.8, head_p[0] + hwh * 0.8
                 top_cut, side_cut = head_p[1] < 0 or neck[1] > 1, hx0 < 0 or hx1 > 1
                 if (top_cut or side_cut) and not tags.has("exit", fid, f):
-                    # top / bottom: framed with the head off (FAIL for keyed figures); side: walking in / out of the
-                    # frame (FAIL only for the lead)
-                    sev = "FAIL" if keyed and (top_cut or fid == lead) else "WARN"
+                    # top / bottom: framed with the head off (FAIL for keyed figures);
+                    # side: FAIL for lead (any clip), or for explicit see targets when materially cropped (half-head+ or <n tail)
+                    in_see_win = any(it.get("id") == fid and it["f"][0] <= f <= it["f"][1] for it in comp_see if isinstance(it, dict))
+                    deep_side = (hx0 < -0.10 or hx1 > 1.10) or (hx1 < 0.04 or hx0 > 0.96)
+                    sev = "FAIL" if keyed and (top_cut or fid == lead or (in_see_win and deep_side and f < n)) else "WARN"
                     if sev == "WARN" and (hx1 < 0 or hx0 > 1 or share < EDGE_SHARE or (fid != lead and y1 - y0 < SPECK)):
                         QUIET["edge"] += 1                   # head fully off, or mostly off frame: crossing an edge, not a cut
                         continue
@@ -720,11 +742,11 @@ def check_shot(sid, shot, d, nxt, root, step):
             if fid == lead and not tags.has("wide") and (y1 - y0) < 0.04:
                 iss.add("WARN", "SMALL", fid, f, f"lead figure {100 * (y1 - y0):.1f} % of the frame height (< 4 %)", 0.04 - (y1 - y0))
     if not d.get("placeholder"):
-        compose_eval(iss, comp, comp_see, samples, open_shares)
+        compose_eval(iss, comp, comp_see, samples, open_shares, has_keyed=has_keyed_figs, allow_empty=allow_empty_shot)
     return iss, len(frames)
 
 
-def compose_eval(iss, comp, see, samples, shares):
+def compose_eval(iss, comp, see, samples, shares, has_keyed=False, allow_empty=False):
     """COMPOSE rules from the per-frame samples [(f, {fid: screen height}, {see index}, {blocked index})]"""
     if not samples:
         return
@@ -733,6 +755,12 @@ def compose_eval(iss, comp, see, samples, shares):
     if not vis0 and not pts0 and comp.get("open", True):
         iss.add(sev, "OPEN", "camera", f0, f"frame {f0:g} shows no figure and no `see` point (sky {100 * shares[0]:.0f} %, "
                 f"wall within 4 m {100 * shares[1]:.0f} % of the frame)", 1)
+    if (has_keyed or comp) and not allow_empty and comp.get("open", True) and len(samples) >= 2:
+        empty_f = [f for f, v, p, _ in samples if not v and not p]
+        if len(empty_f) >= max(2, math.ceil(len(samples) * 0.55)):
+            iss.add("FAIL", "EMPTY_FRAME", "camera", empty_f[0],
+                    f"{len(empty_f)}/{len(samples)} sampled frames show ZERO figures and ZERO `see` targets (camera aimed into empty wall/yard!)",
+                    len(empty_f) / len(samples))
     for i, it in enumerate(see):
         a, b = it["f"]
         rows = [(f, v, p, blk) for f, v, p, blk in samples if a <= f <= b]

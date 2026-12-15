@@ -76,7 +76,9 @@ ACTION_CROUCH_VERBS_RE = re.compile(
     r"\b(?:crouched|sneaked|knelt)\b"
 )
 ACTION_DOOR_VERBS_RE = re.compile(
-    r"\b(?:opened|slammed|closed|knocked on)\s+(?:the |a |his |her |their )?door\b"
+    r"\b(?:opened|slammed|closed|kicked|shoved|banged|forced|shut|unlocked|locked|knocked on|burst through)\s+"
+    r"(?:open\s+)?(?:the |a |an |my |his |her |their |our )?"
+    r"(?:(?:front|back|side|post|oak|wooden|iron|red|main|own)\s+){0,2}doors?\b"
 )
 ACTION_CHEST_VERBS_RE = re.compile(
     r"\b(?:opened|unlocked|checked)\s+(?:the |a |his |her |their )?chest\b"
@@ -164,10 +166,32 @@ _PROP_NOUNS: dict[str, tuple[str, ...]] = {
     "paper": ("paper", "drawing", "note"),
     "poppy": ("poppy", "flower"),
     "book": ("book", "books"),
+    "bread": ("bread", "loaf", "loaves"),
+    "bundle": ("bag", "backpack", "bundle", "satchel"),
 }
 
+_REAR_SHOT_PRESETS = {"follow_rear", "over_shoulder", "ots_left", "ots_right", "ots_dialogue"}
 
-def _in_cam_frustum(cpos: list, clook: list, fov_deg: float, pt: list, margin: float = 1.25) -> bool:
+OTHER_KID_FLASHBACK_RE = re.compile(
+    r"\b(?:the\s+(?:last|previous|other|missing|first|older|new)\s+kid|another\s+(?:kid|boy|girl|child|player)|a\s+stranger|someone\s+else)\b"
+)
+
+_NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = [
+    ("bread", re.compile(r"\b(?:bread|loafs?|loaves)\b"), {"bread", "wheat", "cake", "cookie"}, set()),
+    ("dog", re.compile(r"\b(?:stray\s+dogs?|dogs?|pupp(?:y|ies)|hounds?|wol(?:f|ves))\b"), {"wolf", "wolf_armor", "bone"}, {"wolf"}),
+    ("bag", re.compile(r"\b(?:school\s+bags?|backpacks?|satchels?|bags?|bundles?)\b"), {"bundle", "chest", "barrel", "shulker_box", "ender_chest", "trapped_chest"}, set()),
+    ("sword", re.compile(r"\b(?:(?:wooden|stone|iron|diamond|netherite|gold(?:en)?)\s+)?swords?\b"), {"wooden_sword", "stone_sword", "iron_sword", "golden_sword", "diamond_sword", "netherite_sword"}, set()),
+    ("fish", re.compile(r"\b(?:fish|cod|salmon)\b"), {"cod", "salmon", "cooked_cod", "cooked_salmon", "tropical_fish", "pufferfish"}, set()),
+    ("apple", re.compile(r"\b(?:(?:golden|enchanted)\s+)?apples?\b"), {"apple", "golden_apple", "enchanted_golden_apple"}, set()),
+    ("book", re.compile(r"\b(?:books?|diar(?:y|ies)|journals?|notebooks?)\b"), {"book", "writable_book", "written_book", "enchanted_book", "bookshelf", "lectern"}, set()),
+    ("poppy", re.compile(r"\b(?:popp(?:y|ies)|flowers?)\b"), {"poppy", "dandelion", "potted_poppy", "blue_orchid", "allium", "oxeye_daisy", "rose_bush"}, set()),
+    ("lantern", re.compile(r"\b(?:soul\s+)?lanterns?\b"), {"lantern", "soul_lantern", "lantern_hang"}, set()),
+    ("torch", re.compile(r"\b(?:(?:redstone|soul)\s+)?torch(?:es)?\b"), {"torch", "wall_torch", "redstone_torch", "redstone_wall_torch", "soul_torch", "soul_wall_torch"}, set()),
+    ("bed", re.compile(r"\b(?:my|his|her|our|the|a|under\s+the|beside\s+the)\s+beds?\b"), {"bed", "red_bed", "blue_bed", "white_bed", "red_carpet", "white_carpet"}, set()),
+]
+
+
+def _in_cam_frustum(cpos: list, clook: list, fov_deg: float, pt: list, margin: float = 1.25, aspect: float = 9.0 / 16.0) -> bool:
     import math as _m
     fx, fy, fz = float(clook[0]) - float(cpos[0]), float(clook[1]) - float(cpos[1]), float(clook[2]) - float(cpos[2])
     fl = _m.sqrt(fx * fx + fy * fy + fz * fz)
@@ -192,7 +216,7 @@ def _in_cam_frustum(cpos: list, clook: list, fov_deg: float, pt: list, margin: f
     xc = px * rx + py * ry + pz * rz
     yc = px * ux + py * uy + pz * uz
     tan_y = _m.tan(_m.radians(max(15.0, float(fov_deg))) * 0.5)
-    tan_x = tan_y * (9.0 / 16.0)
+    tan_x = tan_y * float(aspect)
     return abs(xc / zc) <= tan_x * margin and abs(yc / zc) <= tan_y * margin
 
 
@@ -512,10 +536,12 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     # 2. Check sets/*.voxel.json for multipart / static bell blocks
     sets_dir = proj / "sets"
     set_ids = set()
+    _set_blocks: dict[str, set[str]] = {}
     if sets_dir.is_dir():
         for vf in sorted(sets_dir.glob("*.voxel.json")):
             sid = vf.stem.replace(".voxel", "")
             set_ids.add(sid)
+            _sblks: set[str] = set()
             try:
                 vd = json.loads(vf.read_text(encoding="utf-8"))
                 sky_preset = str((vd.get("sky") or {}).get("preset") or "")
@@ -524,8 +550,14 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 pal = vd.get("palette") or {}
                 for pk, full_blk in pal.items():
                     blk_id = str(full_blk).split("[")[0].replace("minecraft:", "")
+                    _sblks.add(blk_id)
                     if blk_id in BANNED_SET_BLOCKS:
                         fail(f"sets/{vf.name}: banned block '{blk_id}' (key '{pk}') causes mc-validate/STALE errors. Use glass/oak_log/gilded_blackstone.")
+                for _op0 in vd.get("ops") or []:
+                    if isinstance(_op0, dict) and _op0.get("block"):
+                        _b0 = str(_op0["block"]).split("[")[0].replace("minecraft:", "")
+                        _sblks.add(str(pal.get(_b0, _b0)).split("[")[0].replace("minecraft:", ""))
+                _set_blocks[sid] = _sblks
                 # Check roofed wood/carpet interior rooms have y=-2 ground subfloor OR outer ground collar so backdropLand.ts never grows grass hills indoors!
                 _GROUND_BLKS = {"stone", "cobblestone", "dirt", "grass_block", "coarse_dirt", "sand", "gravel", "bedrock", "deepslate", "andesite"}
                 _fl_xz, _sub_xz, _rf_xz = set(), set(), set()
@@ -625,11 +657,36 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     autokey_p = proj / "anim" / "autokey.json"
     staged_dir_p = ROOT / "public" / "mc-preview" / slug / "short" / "direction.json"
 
+    main_hero_id: str | None = None
     if autokey_p.is_file():
         ak = json.loads(autokey_p.read_text(encoding="utf-8"))
         cast_dict = ak.get("cast") or {}
         cast = set(cast_dict.keys())
         shots = ak.get("shots") or {}
+        main_hero_id = "hero" if "hero" in cast_dict else ("kid" if "kid" in cast_dict else (next(iter(cast_dict), None)))
+        if len(cast_dict) >= 2:
+            _seen_cast_sigs: dict[tuple, str] = {}
+            for _cid_s, _ccfg in cast_dict.items():
+                if not isinstance(_ccfg, dict) or _ccfg.get("allowClone"):
+                    continue
+                _cmob = str(_ccfg.get("mob") or "")
+                _cskin = str(_ccfg.get("skin") or "")
+                _cvar = str(_ccfg.get("variant") or "")
+                _covs = tuple(sorted(str(x) for x in (_ccfg.get("overlays") or [])))
+                _csig = (_cmob, _cskin, _cvar, _covs, bool(_ccfg.get("baby")), bool(_ccfg.get("vampire")), bool(_ccfg.get("beard")), round(float(_ccfg.get("scale") or 1.0), 2))
+                if _csig in _seen_cast_sigs:
+                    _pcid = _seen_cast_sigs[_csig]
+                    _base_a = re.sub(r"-?\d+$", "", _pcid)
+                    _base_b = re.sub(r"-?\d+$", "", str(_cid_s))
+                    _root_a = _base_a.split("-")[0]
+                    _root_b = _base_b.split("-")[0]
+                    if _base_a != _base_b and not (_root_a == _root_b and len(_root_a) >= 2):
+                        enforce_v3(
+                            f"autokey cast: DUPLICATE_CAST_SKIN — '{_cid_s}' has identical visual appearance to '{_pcid}' "
+                            f"({_cmob}, skin={_cskin or _cvar or _covs}). Give distinct characters distinct skins/variants from `templates/reusable/cast_skins.py`!"
+                        )
+                else:
+                    _seen_cast_sigs[_csig] = str(_cid_s)
     # 1c. PROPS: the voxel PropPlacement schema is a strictObject whose `at` and `heldBy` are REQUIRED
     # (nullable, but they must be present). A prop written as {"id","item","at"} stages as
     # "VOXEL_SCHEMA: expected string, received undefined" only after a full CI asset run.
@@ -711,6 +768,10 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         ordered_shots = sorted(shots.items(), key=lambda kv: _shot_sort_key(kv[0]))
         first_sid = ordered_shots[0][0] if ordered_shots else None
         _cum_nar: list[str] = []
+        established_leads: set[str] = set()
+        rear_shots: list[str] = []
+        rear_streak = 0
+        prev_rear_sid = ""
         for idx_s, (sid, sspec) in enumerate(ordered_shots):
             _cur_cue = cues.get(sid, "").lower()
             _cum_nar.append(_cur_cue)
@@ -877,6 +938,27 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             shot_preset = str(cam_spec.get("shot") or "")
             subj = cam_spec.get("subject")
             raw_tags = (sspec.get("raw") or {}).get("tags") or []
+            _sub_presets = [str((sc or {}).get("shot") or "") for sc in (cam_spec.get("shots") or []) if isinstance(sc, dict)]
+            _shot_is_rear = (
+                shot_preset in _REAR_SHOT_PRESETS
+                or (bool(_sub_presets) and all(sp in _REAR_SHOT_PRESETS for sp in _sub_presets))
+            )
+            if sid == first_sid and (shot_preset in _REAR_SHOT_PRESETS | {"pov"} or (_sub_presets and _sub_presets[0] in _REAR_SHOT_PRESETS | {"pov"})) and "allow_rear_hook" not in raw_tags:
+                enforce_v3(
+                    f"autokey shot {sid}: HOOK_BACK_TO_CAMERA — Shot 01 opens with '{_sub_presets[0] if _sub_presets else shot_preset}' (back of head)! "
+                    "Open Shot 01 facing the character (`three_quarter`, `two_shot`, `low_angle`, `hero`) so viewers see face & expression in 0-3s!"
+                )
+            if _shot_is_rear:
+                rear_shots.append(sid)
+                rear_streak += 1
+                if rear_streak == 2:
+                    enforce_v3(
+                        f"shots {prev_rear_sid}..{sid}: BACK_SHOT_STREAK — 2+ consecutive rear/over-shoulder shots stare at characters' backs! "
+                        "Cut back to frontal three_quarter, two_shot, low_angle, or face_closeup."
+                    )
+                prev_rear_sid = sid
+            else:
+                rear_streak = 0
             allow_sidelook = any(isinstance(t, str) and t == "allow_sidelook" for t in raw_tags)
             cam_closeups = {"face_closeup", "reaction_closeup", "ecu_eye", "closeup"}
             if not allow_sidelook and shot_preset in cam_closeups and isinstance(subj, str) and not subj.startswith(("two:", "group:")):
@@ -1235,9 +1317,64 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         )
                 for m_dr in ACTION_DOOR_VERBS_RE.finditer(clow):
                     if not NEGATION_LOOKBACK_RE.search(clow[:m_dr.start()]):
-                        if not raw.get("doors") and not (all_act_kinds & {"knock", "reach"}):
+                        if is_v3 and not raw.get("doors"):
+                            enforce_v3(
+                                f"autokey shot {sid}: DOOR_MISMATCH — narration says '{m_dr.group(0)}' with ZERO raw.doors! "
+                                "Stage a real doorway block + ShotBuilder action='open_door' or `door_kick_open(...)` (never kick empty air!)."
+                            )
+                        elif not raw.get("doors") and not (all_act_kinds & {"knock", "reach"}):
                             enforce(f"autokey shot {sid}: narration says '{m_dr.group(0)}' without raw.doors or knock/reach act — use ShotBuilder action 'open_door'!")
                         break
+
+                # Concrete v3 asset lock (bread, dog, bag, sword, lantern, torch, poppy, book, fish, apple, bed)
+                _shot_asset_tokens: set[str] = set(_set_blocks.get(str(s_set or ""), set()))
+                for _pr in (sspec.get("props") or []):
+                    if isinstance(_pr, dict):
+                        if _pr.get("item"):
+                            _shot_asset_tokens.add(str(_pr["item"]).lower())
+                        if _pr.get("block"):
+                            _shot_asset_tokens.add(str(_pr["block"]).lower())
+                        if _pr.get("chest"):
+                            _shot_asset_tokens.add("chest")
+                for _it in (raw.get("items") or []):
+                    if isinstance(_it, dict):
+                        if _it.get("item"):
+                            _shot_asset_tokens.add(str(_it["item"]).lower())
+                        if _it.get("mob"):
+                            _shot_asset_tokens.add(str(_it["mob"]).lower())
+                for _hd_seq in (raw.get("held") or {}).values():
+                    for _he in (_hd_seq or []):
+                        if isinstance(_he, dict) and _he.get("item"):
+                            _shot_asset_tokens.add(str(_he["item"]).lower().replace("fx:", ""))
+                for _ch in (raw.get("chests") or []):
+                    _shot_asset_tokens.add("chest")
+                for _tth in (raw.get("tethers") or []):
+                    _shot_asset_tokens.add("lantern")
+                _shot_mobs_vis = {str((cast_dict.get(_fid) or {}).get("mob") or "") for _fid, _fv in figs.items() if not (_fv or {}).get("hidden")}
+                _shot_asset_tokens |= _shot_mobs_vis
+                for _grp_name, _grp_re, _req_tokens, _req_mobs in _NARRATED_ASSET_GROUPS:
+                    for _gm in _grp_re.finditer(clow):
+                        if NEGATION_LOOKBACK_RE.search(clow[:_gm.start()]) or re.search(r"\b(?:no|zero|without)\s+$", clow[:_gm.start()]):
+                            continue
+                        _has_tok = bool(_shot_asset_tokens & _req_tokens)
+                        _has_mob = bool(_shot_mobs_vis & _req_mobs) if _req_mobs else False
+                        if not _has_tok and (not _req_mobs or not _has_mob):
+                            enforce_v3(
+                                f"autokey shot {sid}: MISSING_NARRATED_PROP — narration mentions '{_gm.group(0)}' ({_grp_name}) "
+                                f"without matching prop/mob/set block ({sorted(_req_mobs or _req_tokens)[:4]}) in shot! Never narrate invisible props or animals."
+                            )
+                        break
+
+                _m_ok = OTHER_KID_FLASHBACK_RE.search(clow)
+                if _m_ok and figs:
+                    _active_fids = {fid for fid, fv in figs.items() if not (fv or {}).get("hidden")}
+                    if main_hero_id and main_hero_id in _active_fids:
+                        _new_non_hero = [fid for fid in _active_fids if fid != main_hero_id and fid not in established_leads]
+                        if not _new_non_hero:
+                            enforce_v3(
+                                f"autokey shot {sid}: HERO_PLAYS_OTHER_KID — narration introduces '{_m_ok.group(0)}' while showing '{main_hero_id}' "
+                                "without any distinct kid/stranger character! Use `flashback_distinct_kid(...)` + a separate cast skin so viewers aren't confused."
+                            )
 
                 # ---------------------------------------------------------------- DIRECTOR-CONTRACT
                 # Law 1 (extended): "he stole the lantern", "she took my fish", "I hid the box" must
@@ -1308,6 +1445,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         if not has_motion:
                             enforce(f"autokey shot {sid}: narration says '{m_wk.group(0)}' while actors stand still — add 'walk' path or movement keys!")
                         break
+            established_leads |= {fid for fid, fv in figs.items() if not (fv or {}).get("hidden")}
 
         if len(shots) >= 12 and len(seen_zones) <= 2:
             enforce(f"only {len(seen_zones)} location zone(s) across {len(shots)} shots — avoid reusing the same scene corner over and over (use 2-3 max per spot depending on the scene)")
@@ -1331,6 +1469,11 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 sun_disc_cnt = sum(1 for sspec in shots.values() if (sspec.get("raw") or {}).get("sunDisc"))
                 if sun_disc_cnt < 2:
                     enforce(f"narration mentions sunlight/sun {sun_cues} times, but only {sun_disc_cnt} shot(s) include raw.sunDisc — add a visible glaring sunDisc in outdoor sun shots!")
+        if len(shots) >= 8 and len(rear_shots) > max(2, int(len(shots) * 0.22)):
+            enforce_v3(
+                f"BACK_SHOT_SPAM — {len(rear_shots)}/{len(shots)} shots ({rear_shots}) use rear/over-shoulder angles showing backs of heads! "
+                "Keep rear/OTS angles <= 22% and vary frontal three_quarter, two_shot, low_angle, hero, face_closeup."
+            )
 
     if staged_dir_p.is_file() and not pre_stage:
         dd = json.loads(staged_dir_p.read_text(encoding="utf-8"))
@@ -1363,7 +1506,11 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 staged_solids_cache[ckey] = sol
             return staged_solids_cache[ckey]
 
-        for sid, dspec in sorted((dd.get("shots") or {}).items()):
+        ordered_staged = sorted((dd.get("shots") or {}).items(), key=lambda kv: _shot_sort_key(kv[0]))
+        staged_first_sid = ordered_staged[0][0] if ordered_staged else None
+        staged_rear_shots: list[str] = []
+        proj_aspect = (16.0 / 9.0) if str(proj_cfg.get("topic") or "") == "story-time" else (9.0 / 16.0)
+        for sid, dspec in ordered_staged:
             _validate_fx_dict(f"staged/{sid}", dspec, None, set_ids, set(), cues.get(sid, ""), fail, warn)
             # Ensure timed FX pairs resolved cleanly to numeric frames (no leftover '@word' strings)
             for fx_name in ("eyelids", "fadeBlack"):
@@ -1375,7 +1522,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     for pair in pairs or []:
                         if isinstance(pair, list) and pair and isinstance(pair[0], str) and pair[0].startswith("@"):
                             fail(f"staged/{sid}: unresolved keyframe '{pair[0]}' in {tint_key}['{actor_id}']")
-            # Catch camera-inside-actor collisions & back-to-camera facing errors across every cam keyframe
+            # Catch camera-inside-actor collisions, back-to-camera facing errors, empty frames & cut-off subjects
             cam_keys = dspec.get("cam") or []
             cast_p = proj / "anim" / "cast" / f"a{sid}.voxel.json"
             ak_spec = ak_shots.get(sid) or {}
@@ -1383,27 +1530,67 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             ak_shot = str(ak_cam.get("shot") or "")
             ak_subj = ak_cam.get("subject")
             subj_fid = ak_subj[5:] if isinstance(ak_subj, str) and ak_subj.startswith("face:") else (ak_subj if isinstance(ak_subj, str) and not ak_subj.startswith(("two:", "group:")) else None)
+            if subj_fid:
+                tracked_ids = [subj_fid]
+            elif isinstance(ak_subj, str) and ak_subj.startswith(("two:", "group:")):
+                tracked_ids = [x.strip() for x in ak_subj.split(":", 1)[1].split(",") if x.strip()]
+            elif isinstance(ak_subj, dict) and isinstance(ak_subj.get("targets"), list):
+                tracked_ids = [str(x) for x in ak_subj["targets"] if isinstance(x, str)]
+            else:
+                _spkv = ak_spec.get("speak")
+                tracked_ids = [str(x) for x in _spkv if x] if isinstance(_spkv, list) else ([str(_spkv)] if isinstance(_spkv, str) and _spkv else [])
+            tracked_set = set(tracked_ids)
             ents: list[dict] = []
             if cam_keys and cast_p.is_file():
                 cdata = json.loads(cast_p.read_text(encoding="utf-8"))
                 ents = [e for k in ("mobs", "characters") for e in (cdata.get(k) or []) if isinstance(e, dict)]
                 d_actors = dspec.get("actors") or {}
+                _dm_raw = dspec.get("mobs") or {}
+                d_mob_keys = (
+                    _dm_raw if isinstance(_dm_raw, dict)
+                    else {str(m["id"]): (m.get("keys") or []) for m in _dm_raw if isinstance(m, dict) and m.get("id")}
+                )
                 d_tags = [str(t) for t in (dspec.get("tags") or [])]
                 hit_by_actor: dict[str, list[tuple[int, float]]] = {}
                 back_by_actor: dict[str, list[int]] = {}
+                subj_off_counts: dict[str, int] = {tid: 0 for tid in tracked_ids}
+                total_kfs = 0
+                zero_vis_kfs = 0
+                max_cam_f = max((int(ck.get("f", 0)) for ck in cam_keys), default=0)
+
+                def _actor_in_exit(actor_id: str, frame: int) -> bool:
+                    for tg in d_tags:
+                        if tg == "exit" or tg == f"exit:{actor_id}":
+                            return True
+                        if tg.startswith(f"exit:{actor_id}@"):
+                            rng = tg.split("@", 1)[1]
+                            if "-" in rng:
+                                lo_s, hi_s = rng.split("-", 1)
+                                lo = max_cam_f if lo_s == "end" else (int(lo_s) if lo_s.isdigit() else 0)
+                                hi = max_cam_f if hi_s == "end" else (int(hi_s) if hi_s.isdigit() else max_cam_f)
+                                if lo <= frame <= hi:
+                                    return True
+                            else:
+                                return True
+                    return False
+
                 for ck in cam_keys:
-                    cpos, cf = ck.get("pos"), int(ck.get("f", 0))
+                    cpos, clook, cf = ck.get("pos"), ck.get("look"), int(ck.get("f", 0))
                     if not _is_v3(cpos):
                         continue
+                    cfov = ck.get("fov", 48)
+                    total_kfs += 1
+                    any_vis_here = False
                     for ent in ents:
                         aid = str(ent.get("id") or "")
                         if ent.get("hidden"):
                             continue
-                        dkeys = (d_actors.get(aid) or {}).get("keys") or ent.get("keys") or []
+                        dkeys = d_mob_keys.get(aid) or (d_actors.get(aid) or {}).get("keys") or ent.get("keys") or []
                         if any(isinstance(k, dict) and k.get("hidden") and int(k.get("f", 0)) <= cf for k in dkeys):
                             continue
-                        if any(t.startswith(f"exit:{aid}@") for t in d_tags):
+                        if not is_v3 and any(t.startswith(f"exit:{aid}@") for t in d_tags):
                             continue
+                        in_exit_now = _actor_in_exit(aid, cf)
                         apos = ent.get("at") or ent.get("pos")
                         afacing = ent.get("facing", 0.0)
                         alook = (d_actors.get(aid) or {}).get("look")
@@ -1427,27 +1614,61 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         dist_xz = ((cpos[0] - apos[0]) ** 2 + (cpos[2] - apos[2]) ** 2) ** 0.5
                         rad = 0.65 if "golem" in aid else 0.36
                         ht = 2.6 if "golem" in aid else (0.95 if ent.get("baby") else 1.75)
-                        if dist_xz < rad and 0.0 <= (cpos[1] - apos[1]) <= ht:
+                        if is_v3 and _is_v3(clook):
+                            if _in_cam_frustum(cpos, clook, cfov, [apos[0], apos[1] + ht * 0.55, apos[2]], margin=1.02, aspect=proj_aspect):
+                                any_vis_here = True
+                            if aid in subj_off_counts and not in_exit_now:
+                                if not _in_cam_frustum(cpos, clook, cfov, [apos[0], apos[1] + ht * 0.65, apos[2]], margin=0.92, aspect=proj_aspect):
+                                    subj_off_counts[aid] += 1
+                        if not in_exit_now and dist_xz < rad and 0.0 <= (cpos[1] - apos[1]) <= ht:
                             hit_by_actor.setdefault(aid, []).append((cf, dist_xz))
-                        if (aid == subj_fid and dist_xz > 0.75 and ak_shot not in {"follow_rear", "over_shoulder", "ots_left", "ots_right", "ots_dialogue", "pov"}
-                                and not dspec.get("reveal") and alook != "cam" and not _is_v3(alook)):
+                        _check_back_actor = (aid in tracked_set) if is_v3 else (aid == subj_fid and not _is_v3(alook))
+                        if (_check_back_actor and not in_exit_now and dist_xz > 0.75 and ak_shot not in (_REAR_SHOT_PRESETS | {"pov"})
+                                and not dspec.get("reveal") and alook != "cam"):
                             try:
                                 import math as _m
                                 fwd_x = -_m.sin(_m.radians(float(afacing)))
                                 fwd_z = _m.cos(_m.radians(float(afacing)))
                                 vx, vz = (cpos[0] - apos[0]) / dist_xz, (cpos[2] - apos[2]) / dist_xz
-                                if (fwd_x * vx + fwd_z * vz) < -0.45:
+                                if (fwd_x * vx + fwd_z * vz) < (-0.50 if is_v3 else -0.45):
                                     back_by_actor.setdefault(aid, []).append(cf)
                             except Exception:
                                 pass
+                    if is_v3 and _is_v3(clook) and not any_vis_here:
+                        zero_vis_kfs += 1
                 for aid, hits in hit_by_actor.items():
                     f0, d0 = min(hits, key=lambda x: x[1])
                     msg = f"staged/{sid} f={f0}: camera inside '{aid}' ({len(hits)} keyframes, min dist={d0:.2f}m) — adjust azimuth/cam so lens stays clear!"
                     (fail if len(hits) >= 5 else warn)(msg)
+                _shot_has_back = ak_shot in _REAR_SHOT_PRESETS
                 for aid, bfs in back_by_actor.items():
-                    if len(bfs) >= max(3, int(len(cam_keys) * 0.6)):
+                    _min_back = max(2, int(len(cam_keys) * (0.50 if is_v3 else 0.60)))
+                    if len(bfs) >= _min_back:
+                        _shot_has_back = True
+                        if sid == staged_first_sid and "allow_rear_hook" not in d_tags:
+                            enforce_v3(
+                                f"staged/{sid}: HOOK_BACK_TO_CAMERA — Shot 01 opens facing '{aid}'s back ({len(bfs)}/{len(cam_keys)} frames)! "
+                                "Rotate facing toward camera (+Z) or switch azimuth so viewers see the face in 0-3s."
+                            )
                         msg = f"staged/{sid}: '{aid}' faces away from camera across {len(bfs)}/{len(cam_keys)} frames (BACK_TO_CAMERA) — rotate facing/azimuth or use over_shoulder/follow_rear!"
-                        (enforce if not any(w in cues.get(sid, "").lower() for w in ("back", "away", "walked off", "left", "behind")) else warn)(msg)
+                        _turn_words = ("turned around", "walked away", "walked off", "turned his back", "turned her back", "turned my back", "behind him", "behind her", "behind me") if is_v3 else ("back", "away", "walked off", "left", "behind")
+                        (enforce if not any(w in cues.get(sid, "").lower() for w in _turn_words) else warn)(msg)
+                if _shot_has_back:
+                    staged_rear_shots.append(sid)
+                _has_fs_media = any(isinstance(m, dict) and m.get("layout") == "fullscreen" for m in ((ak_spec.get("raw") or {}).get("media") or []))
+                if is_v3 and total_kfs >= 2 and ents and not ak_spec.get("placeholder") and not _has_fs_media and not any(t in ("empty_beat", "block_ecu", "exit") for t in d_tags):
+                    if zero_vis_kfs >= max(2, int(total_kfs * 0.55)):
+                        enforce_v3(
+                            f"staged/{sid}: EMPTY_FRAME — 0 characters inside camera frustum across {zero_vis_kfs}/{total_kfs} keyframes (empty wall/grass)! "
+                            "Aim camera/subject toward active characters."
+                        )
+                    else:
+                        for tid, off_cnt in subj_off_counts.items():
+                            if any(e.get("id") == tid and not e.get("hidden") for e in ents) and off_cnt >= max(2, int(total_kfs * 0.45)):
+                                enforce_v3(
+                                    f"staged/{sid}: SUBJECT_CUTOFF — target '{tid}' falls outside safe frustum across {off_cnt}/{total_kfs} keyframes! "
+                                    "Widen shot size ('wide'/'three_quarter') or center subject."
+                                )
 
             # Geometric lens guards on staged sets: CAM_SOLID & CAM_RAY_BLOCKED
             solids = _staged_solids(sid) if cam_keys else set()
@@ -1484,8 +1705,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                                 if _is_v3(_sat):
                                     subj_cap = min(subj_cap, ((_sat[0] - cpos[0]) ** 2 + (_sat[1] + 0.7 - cpos[1]) ** 2 + (_sat[2] - cpos[2]) ** 2) ** 0.5)
                         max_t = max(0.0, (subj_cap - 0.55) / max(1e-6, ray_len))
-                        for frac in (0.35 * max_t, 0.60 * max_t, 0.85 * max_t):
-                            if frac <= 0.05:
+                        for frac in (0.12 * max_t, 0.25 * max_t, 0.42 * max_t, 0.62 * max_t, 0.82 * max_t):
+                            if frac <= 0.04:
                                 continue
                             px = cpos[0] + ray_dx * frac
                             py = cpos[1] + ray_dy * frac
@@ -1497,7 +1718,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                                 break
                 if len(cam_solid_hits) >= 2:
                     enforce(f"staged/{sid}: CAM_SOLID camera inside opaque block across {len(cam_solid_hits)} keyframes (first f={cam_solid_hits[0]}) — pull camera clear of walls/props!")
-                elif len(cam_ray_hits) >= max(4, int(len(cam_keys) * 0.45)):
+                elif len(cam_ray_hits) >= (max(2, int(len(cam_keys) * 0.25)) if is_v3 else max(4, int(len(cam_keys) * 0.45))):
                     enforce(f"staged/{sid}: CAM_RAY_BLOCKED solid block obstructs line-of-sight across {len(cam_ray_hits)}/{len(cam_keys)} frames — move camera azimuth/height clear of blocks!")
 
             # Intra-shot keyframe teleport guard (resolved numeric frames) & Narrated prop frustum check
@@ -1536,7 +1757,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         continue
                     seen_prop = any(
                         _is_v3(ck.get("pos")) and _is_v3(ck.get("look"))
-                        and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), pat)
+                        and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), pat, aspect=proj_aspect)
                         for ck in mid_ck
                     )
                     if not seen_prop:
@@ -1558,7 +1779,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         epos = ent.get("at") or ent.get("pos")
                         if _is_v3(epos) and any(
                             _is_v3(ck.get("pos")) and _is_v3(ck.get("look"))
-                            and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), [epos[0], epos[1] + 0.9, epos[2]], margin=1.15)
+                            and _in_cam_frustum(ck["pos"], ck["look"], ck.get("fov", 48), [epos[0], epos[1] + 0.9, epos[2]], margin=1.15, aspect=proj_aspect)
                             for ck in mid_ck
                         ):
                             partner_seen = True
@@ -1568,6 +1789,12 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                             f"staged/{sid}: DIALOGUE_PARTNER_OFFSCREEN — '{sorted(spks)}' speaks quoted dialogue while every partner is off-screen! "
                             "Use two_shot / over_shoulder framing both speakers or a quick closeup."
                         )
+
+        if len(ordered_staged) >= 8 and len(staged_rear_shots) > max(2, int(len(ordered_staged) * 0.22)):
+            enforce_v3(
+                f"staged BACK_SHOT_SPAM — {len(staged_rear_shots)}/{len(ordered_staged)} staged shots ({staged_rear_shots}) look at characters' backs! "
+                "Cut more frontal three_quarter, two_shot, low_angle, hero angles."
+            )
 
     return fails, warns
 

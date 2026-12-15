@@ -89,19 +89,32 @@ CAST_PRESETS: dict[str, dict] = {
     "enderman": {"mob": "enderman", "h": 2.9},
     "skeleton": {"mob": "skeleton", "h": 1.95},
     "wolf": {"mob": "wolf", "h": 0.85},
+    "stray_dog": {"mob": "wolf", "h": 0.85},
+    "stray_cat": {"mob": "cat", "variant": "entity/cat/tabby", "h": 0.62},
     "pig": {"mob": "pig", "h": 0.9},
 
-    # ---------------- Ordinary Villagers (Townsfolk) ----------------
+    # ---------------- Ordinary Villagers (Distinct Biome & Profession Townsfolk) ----------------
     "villager_kid": {"mob": "villager", "baby": True, "overlays": ["type/plains"], "h": 0.95},
     "villager_farmer": {"mob": "villager", "overlays": ["type/plains", "profession/farmer"], "h": 1.95},
     "villager_librarian": {"mob": "villager", "overlays": ["type/plains", "profession/librarian"], "h": 1.95},
     "villager_cleric": {"mob": "villager", "overlays": ["type/plains", "profession/cleric"], "h": 1.95},
     "villager_butcher": {"mob": "villager", "overlays": ["type/savanna", "profession/butcher"], "h": 1.95},
+    "villager_desert": {"mob": "villager", "overlays": ["type/desert", "profession/mason"], "h": 1.95},
+    "villager_taiga": {"mob": "villager", "overlays": ["type/taiga", "profession/fletcher"], "h": 1.95},
+    "villager_savanna": {"mob": "villager", "overlays": ["type/savanna", "profession/shepherd"], "h": 1.95},
+    "villager_snow": {"mob": "villager", "overlays": ["type/snow", "profession/armorer"], "h": 1.95},
+    "villager_swamp": {"mob": "villager", "overlays": ["type/swamp", "profession/fisherman"], "h": 1.95},
+    "villager_nitwit": {"mob": "villager", "overlays": ["type/plains", "profession/nitwit"], "h": 1.95},
+    "villager_blacksmith": {"mob": "villager", "overlays": ["type/plains", "profession/weaponsmith"], "h": 1.95},
 
-    # ---------------- Player Skins (`assets/skins/wide/*.png`) ----------------
+    # ---------------- Player Skins (`assets/skins/wide/*.png` — Always Visually Distinct) ----------------
     "itt_hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8},
     "itt_girl": {"mob": "player", "skin": "wide/itt_girl", "h": 1.8},
     "itt_kid": {"mob": "player", "skin": "wide/itt_kid", "h": 1.35, "scale": 0.75},
+    "kid_blue": {"mob": "player", "skin": "wide/server_friend_a", "h": 1.35, "scale": 0.75},
+    "kid_friend": {"mob": "player", "skin": "wide/server_friend_b", "h": 1.35, "scale": 0.75},
+    "kid_stranger": {"mob": "player", "skin": "wide/explainer_sam", "h": 1.35, "scale": 0.75},
+    "kid_bully": {"mob": "player", "skin": "wide/server_bully", "h": 1.35, "scale": 0.75},
     "itt_mom": {"mob": "player", "skin": "wide/server_mom", "h": 1.8},
     "itt_dad": {"mob": "player", "skin": "wide/mv_hero", "h": 1.8},
     "itt_rival": {"mob": "player", "skin": "wide/server_bully", "h": 1.8},
@@ -172,6 +185,8 @@ TOPIC_CAST_STARTERS: dict[str, dict[str, str]] = {
         "girl": "itt_girl",
         "rival": "itt_rival",
         "friend": "server_friend_c",
+        "other-kid": "kid_stranger",
+        "stray-dog": "stray_dog",
         "mom": "itt_mom",
         "dad": "itt_dad",
         "eld1": "villager_librarian",

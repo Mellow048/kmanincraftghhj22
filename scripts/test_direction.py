@@ -697,6 +697,215 @@ def fixture_v3_logic_motion_retention(tmp: Path) -> None:
     _report("v3_valid_creeper_clean", len(f_ok) == 0, "\n  ".join(f_ok))
 
 
+def fixture_v3_lantern_locks(tmp: Path) -> None:
+    from prefabs import (
+        build_cast,
+        build_town_porch_and_doors,
+        door_kick_open,
+        flashback_distinct_kid,
+        front_dialogue_pair,
+        prop_on_table,
+        town_torch_rescue,
+    )
+    from safecraft import Stage
+
+    # 1. Catch all Lantern failure classes on autokey/narration:
+    #    DUPLICATE_CAST_SKIN, HOOK_BACK_TO_CAMERA, BACK_SHOT_STREAK, BACK_SHOT_SPAM,
+    #    DOOR_MISMATCH (even with aimless reach + 'front door'), MISSING_NARRATED_PROP, HERO_PLAYS_OTHER_KID
+    bad_cast = build_cast({"hero": "itt_hero", "girl": "itt_girl", "clone": "itt_hero"})
+    bad_shots = {}
+    narr = [
+        "[01] Everyone stayed inside before curfew until our lantern went dead.",
+        "[02] We walked down the path looking for Nia.",
+        "[03] I kicked my front door open in the dark!",
+        "[04] Two loaves of bread sat in my school bag beside a stray dog.",
+        "[05] The last kid who broke that rule left town crying.",
+        "[06] Nia pointed down the cold brick alley.",
+        "[07] We searched every porch step together.",
+        "[08] Finally a lantern glowed beside the gate.",
+    ]
+    for i in range(1, 9):
+        sid = f"{i:02d}"
+        preset = "over_shoulder" if i in (1, 2, 3, 4) else "three_quarter"
+        figs = {"hero": {"at": [float(i), 0, 4], "facing": 0, "look": "girl"}, "girl": {"at": [float(i) + 1.5, 0, 4], "facing": 60, "look": "hero"}}
+        acts = {
+            "hero": [{"kind": "reach" if i == 3 else "walk", "f": 4, "len": 22} if i != 5 else {"kind": "cry", "f": 4, "len": 24}],
+            "girl": [{"kind": "point", "f": 6, "target": [float(i), 0, 2], "len": 22}],
+        }
+        if i == 2:
+            acts["hero"] = [{"kind": "wave", "f": 4, "len": 24}]
+        bad_shots[sid] = _shot(
+            cam={"shot": preset, "subject": "two:hero,girl"},
+            figs={"hero": {"walk": {"via": [[float(i), 0, 4], [float(i) + 1.0, 0, 4]], "start": 0, "speed": 0.06}}, "girl": figs["girl"]},
+            acts=acts,
+        )
+    p_bad = _project(tmp, "v3-lantern-traps", narr, {"frameworkVersion": 3, "cast": bad_cast, "shots": bad_shots}, duration=2.6)
+    f_bad, _ = preflight.check_project(p_bad, strict_flag=True, pre_stage=True)
+    jb = "\n".join(f_bad)
+    _report(
+        "v3_lantern_traps_fire",
+        "DUPLICATE_CAST_SKIN" in jb
+        and "HOOK_BACK_TO_CAMERA" in jb
+        and "BACK_SHOT_STREAK" in jb
+        and "BACK_SHOT_SPAM" in jb
+        and "DOOR_MISMATCH" in jb
+        and "MISSING_NARRATED_PROP" in jb
+        and "HERO_PLAYS_OTHER_KID" in jb,
+        jb,
+    )
+
+    # 2. Verify staged geometric locks (BACK_TO_CAMERA with look=[x,y,z]+'left', EMPTY_FRAME, CAM_RAY_BLOCKED at 0.15)
+    #    plus gate.py WALL (27/45) + EMPTY_FRAME in compose_eval
+    st_dir = p_bad / "anim" / "cast"
+    st_dir.mkdir(parents=True, exist_ok=True)
+    (st_dir / "a06.voxel.json").write_text(json.dumps({
+        "characters": [
+            {"id": "hero", "at": [6.0, 0.0, 4.0], "facing": 180.0, "baby": False},
+            {"id": "girl", "at": [7.5, 0.0, 4.0], "facing": 180.0, "baby": False},
+        ],
+    }), encoding="utf-8")
+    (p_bad / "narration.md").write_text(
+        "\n".join(["```narration"] + [
+            "[06] He left his lantern at [0,1,2] and stood facing away in a hallway."
+            if i == 6 else line for i, line in enumerate(narr, 1)
+        ] + ["```"]),
+        encoding="utf-8",
+    )
+    prev_dir = tmp / "public" / "mc-preview" / "v3-lantern-traps" / "short"
+    prev_dir.mkdir(parents=True, exist_ok=True)
+    # Brick wall right between camera (6,1.5,9) and hero (6,1,4) at z=8 (t=0.2 of max_t!) AND camera looking offscreen
+    set_prev = tmp / "public" / "mc-preview" / "v3-lantern-traps" / "town-day"
+    set_prev.mkdir(parents=True, exist_ok=True)
+    (set_prev / "world.json").write_text(json.dumps({
+        "blocks": [{"shape": "cube", "layer": "opaque", "positions": [6, 1, 8, 6, 2, 8]}],
+    }), encoding="utf-8")
+    # Also ensure public/mc-preview resolves relative to preflight.ROOT by monkeypatching ROOT temporarily
+    orig_root = preflight.ROOT
+    try:
+        preflight.ROOT = tmp
+        ak_p = p_bad / "anim" / "autokey.json"
+        ak_d = json.loads(ak_p.read_text(encoding="utf-8"))
+        ak_d["shots"]["06"]["cam"] = {"shot": "two_shot", "subject": "two:hero,girl"}
+        ak_p.write_text(json.dumps(ak_d), encoding="utf-8")
+        # Staged shot 06: hero+girl face away (180) with look=[6,1,0]; shot 06 looks offscreen (-18,1,4) -> EMPTY_FRAME;
+        # Shot 07 looks straight through near-lens brick block (6,1,8) across 2/4 frames -> CAM_RAY_BLOCKED at 0.2 of max_t!
+        (st_dir / "a07.voxel.json").write_text(json.dumps({
+            "characters": [{"id": "hero", "at": [6.0, 0.0, 4.0], "facing": 0.0, "baby": False}],
+        }), encoding="utf-8")
+        (prev_dir / "direction.json").write_text(json.dumps({
+            "shots": {
+                "06": {
+                    "cam": [
+                        {"f": 0, "pos": [6.0, 1.5, 9.2], "look": [-18.0, 1.0, 4.0], "fov": 48},
+                        {"f": 15, "pos": [6.0, 1.5, 9.2], "look": [-18.0, 1.0, 4.0], "fov": 48},
+                        {"f": 30, "pos": [6.0, 1.5, 9.2], "look": [-18.0, 1.0, 4.0], "fov": 48},
+                        {"f": 45, "pos": [6.0, 1.5, 9.2], "look": [6.0, 1.0, 4.0], "fov": 48},
+                    ],
+                    "actors": {
+                        "hero": {"look": [6.0, 1.0, 0.0]},
+                        "girl": {"look": [7.5, 1.0, 0.0]},
+                    },
+                },
+                "07": {
+                    "cam": [
+                        {"f": 0, "pos": [6.0, 1.5, 9.2], "look": [6.0, 1.0, 4.0], "fov": 48},
+                        {"f": 15, "pos": [6.0, 1.5, 9.2], "look": [6.0, 1.0, 4.0], "fov": 48},
+                        {"f": 30, "pos": [6.0, 1.5, 9.2], "look": [6.0, 1.0, 4.0], "fov": 48},
+                        {"f": 45, "pos": [6.0, 1.5, 9.2], "look": [6.0, 1.0, 4.0], "fov": 48},
+                    ],
+                },
+            },
+        }), encoding="utf-8")
+        f_stg, _ = preflight.check_project(p_bad, strict_flag=True, pre_stage=False)
+    finally:
+        preflight.ROOT = orig_root
+    js = "\n".join(f_stg)
+    _report(
+        "v3_staged_camera_guards_fire",
+        "BACK_TO_CAMERA" in js and "EMPTY_FRAME" in js and "CAM_RAY_BLOCKED" in js,
+        js,
+    )
+
+    # Check gate.compose_eval EMPTY_FRAME directly
+    sys.path.insert(0, str(ROOT / "scripts" / "mccheck"))
+    import gate  # noqa: E402
+    g_iss = gate.Issues()
+    gate.compose_eval(g_iss, {}, [], [(0, {}, set(), set()), (15, {}, set(), set()), (30, {}, set(), set())], (0.2, 0.7), has_keyed=True, allow_empty=False)
+    _report("gate_empty_frame_fires", any(it[1] == "EMPTY_FRAME" and it[0] == "FAIL" for it in g_iss.rows), repr(g_iss.rows))
+
+    # 3. Valid v3 build using all sub-30 AA prefabs must pass with 0 FAIL
+    st, spots = build_town_porch_and_doors(sky="night")
+    vox_data = st.build_voxel("town-porch")
+    good_cast = build_cast({
+        "hero": "itt_hero",
+        "girl": "itt_girl",
+        "other-kid": "kid_stranger",
+        "stray-dog": "stray_dog",
+    })
+    d_pair = front_dialogue_pair("hero", spots["street_mid"], "girl", [4.2, 0.0, 4.8], speaker="hero")
+    dk = door_kick_open(spots["door_at"], spots["door_front"])
+    bag = prop_on_table("school-bag", "bundle", spots["porch_rail"], actor_id="hero")
+    loaf = prop_on_table("stolen-bread", "bread", spots["table_top"])
+    fb = flashback_distinct_kid("other-kid", [spots["post_front"], spots["street_east"]])
+    tr = town_torch_rescue("girl", [spots["street_east"], spots["street_mid"]], item="redstone_torch", target_pos=spots["street_mid"])
+    from prefabs import slide_item_across
+    good_shots = {
+        "01": {"set": "town-porch", **d_pair},
+        "02": {
+            "set": "town-porch",
+            "cut": True,
+            "cam": {"shot": "three_quarter", "subject": "hero"},
+            "figs": {"hero": {"at": spots["door_front"], "facing": dk["facing"], "look": spots["door_at"]}},
+            "acts": {"hero": dk["acts"]},
+            "raw": {"doors": [dk["door"]]},
+        },
+        "03": {
+            "set": "town-porch",
+            "cut": True,
+            "cam": {"shot": "wide", "subject": {"targets": ["hero", "stray-dog"], "pad": 1.6}},
+            "figs": {
+                "hero": {"at": spots["table_front"], "facing": 20},
+                "stray-dog": {"at": [13.5, 0.0, 2.2], "facing": -35},
+            },
+            "acts": bag["acts"],
+            "props": bag["props"] + loaf["props"],
+            "raw": {"items": bag["items"] + loaf["items"]},
+        },
+        "04": {
+            "set": "town-porch",
+            "cut": True,
+            "cam": {"shot": "three_quarter", "subject": {"targets": ["other-kid"], "pad": 1.6}},
+            "figs": fb["figs"],
+            "acts": {
+                "other-kid": fb["acts"]["other-kid"] + [{"kind": "reach", "f": 10, "len": 14, "target": spots["street_east"]}],
+            },
+            "raw": {"items": [slide_item_across("torch", spots["post_front"], spots["street_east"], f=10, toss=4)]},
+        },
+        "05": {
+            "set": "town-porch",
+            "cut": True,
+            "cam": {"shot": "hero", "subject": "girl"},
+            **tr,
+        },
+    }
+    p_ok = _project(
+        tmp,
+        "v3-sub30-clean",
+        [
+            "[01] Everyone stayed inside before curfew until our lantern went dead!",
+            "[02] I kicked my front door open into the cold fog!",
+            "[03] Two loaves of bread sat beside my school bag and a stray dog.",
+            "[04] The last kid who walked down this road dropped his torch.",
+            "[05] Nia sprinted up holding a bright redstone torch for me.",
+        ],
+        {"frameworkVersion": 3, "cast": good_cast, "shots": good_shots},
+        duration=2.6,
+    )
+    (p_ok / "sets" / "town-porch.voxel.json").write_text(json.dumps(vox_data), encoding="utf-8")
+    f_ok, _ = check(p_ok)
+    _report("v3_sub30_prefabs_pass", len(f_ok) == 0, "\n  ".join(f_ok))
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -720,7 +929,7 @@ def main() -> int:
                 fn()
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
-        for fn in (fixture_prefabs_and_storytime_order, fixture_v3_logic_motion_retention):
+        for fn in (fixture_prefabs_and_storytime_order, fixture_v3_logic_motion_retention, fixture_v3_lantern_locks):
             try:
                 fn(tmp)
             except Exception:

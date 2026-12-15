@@ -1,6 +1,6 @@
 # Reusable Templates & Prefabs Guide (`templates/RECIPES.md`)
 
-> **Stop hand-building skins, straight ruler towns, chest jumps, crowd dances, or `DeskComputer` math from scratch.** Import battle-tested presets from [`prefabs.py`](../scripts/prefabs.py) (re-exporting [`templates/reusable/`](reusable/__init__.py)) — already available in every project's `build_sets.py` & `build_autokey.py`!
+> **Stop hand-building skins, straight ruler towns, chest jumps, crowd dances, or `DeskComputer` math from scratch.** Read the 1-page [**Sub-30 Quickstart**](SUB30-QUICKSTART.md) first, then import battle-tested presets from [`prefabs.py`](../scripts/prefabs.py) (re-exporting [`templates/reusable/`](reusable/__init__.py))!
 
 ---
 
@@ -15,8 +15,11 @@ cast = build_cast({
     "kid": "vampire_kid",       # Pale uneven vampire villager kid (use makeupTints / sunHats / bat!)
     "mum": "vampire_mom",       # Pale vampire villager mom (cleric robe)
     "bat": "bat",               # Flying bat form
+    "other-kid": "kid_stranger",# Distinct kid skin for flashbacks (also kid_blue, kid_friend, kid_bully!)
+    "stray-dog": "stray_dog",   # Wolf/dog mob whenever narration mentions a stray dog
     "elder": "elder_hiss",      # Bearded wise Creeper elder (`beard=True`)
     "cat": "cat_red",           # Red tabby cat (also cat_tabby, cat_black, cat_calico, cat_siamese, cat_white)
+    "eld2": "villager_desert",  # Distinct biome villagers (`villager_taiga`, `_savanna`, `_snow`, `_swamp`, `_blacksmith`)
     "golem": "iron_golem",      # Also golem_crack_low / golem_crack_med / golem_crack_high
     "trader": "wandering_trader",
     "llama": "trader_llama",
@@ -34,11 +37,12 @@ Every set keeps `z >= 8` clear for cameras and calls `add_interior_subfloor(...)
 
 ```python
 from prefabs import (
-    build_organic_village,    # Curving dirt/cobble street, central well, staggered Z cottages, optional mud_pen=True
-    build_house_interior,     # Bedroom + dining kitchen table w/ stove & plates + automatic interior subfloor!
-    build_cavern_village,     # Vaulted terraced cave + waterfall + lavafall + glowing ore veins + homes
-    build_storytime_bedroom,  # 16:9 bedroom w/ gaming desk + window trees + bookshelf
-    build_smp_spawn_plaza,    # Bright cobblestone crossroads + staggered cottages + cabin down the trail
+    build_town_porch_and_doors, # Hero cottage w/ carved door + porch rail table + neighbor brick post door + square lantern
+    build_organic_village,      # Curving dirt/cobble street, central well, staggered Z cottages, optional mud_pen=True
+    build_house_interior,       # Bedroom + dining kitchen table w/ stove & plates + automatic interior subfloor!
+    build_cavern_village,       # Vaulted terraced cave + waterfall + lavafall + glowing ore veins + homes
+    build_storytime_bedroom,    # 16:9 bedroom w/ gaming desk + window trees + bookshelf
+    build_smp_spawn_plaza,      # Bright cobblestone crossroads + staggered cottages + cabin down the trail
 )
 
 st, spots = build_organic_village(mud_pen=True)
@@ -51,10 +55,13 @@ Stage.write_variant(sets_dir, "town", st.build_voxel("town"), backdrop_seed=19)
 
 | Situation | 1-Liner Helper | Why It Passes Every Gate |
 |---|---|---|
-| **Carry / Slide a Chest** | `chest_carry_slide("box", [(0, p0), (30, p1)])` | Real 3D chest moving across shots — **NEVER substitute `item='barrel'` when narration says chest!** |
-| **Creeper Fleeing a Cat** | `fig, acts = creeper_flee_cat(cr_pos, cat_pos)` | Authentic vanilla `panicJump` + `shock` + sprint retreat away from unhidden cat! |
 | **Interactive 3D Chest** | `open_chest_prop("box", [x, y, z], open_at=4)` | Schema-valid 3D chest prop (`chest=True`) — **NEVER swap a chest for `barrel`!** |
 | **Creeper Fleeing a Cat** | `fig, acts = creeper_flee_cat(cr_pos, cat_pos)` | Authentic vanilla `panicJump` + `shock` + sprint retreat away from unhidden cat! |
+| **Front Two-Shot Dialogue** | `d = front_dialogue_pair("hero", p1, "girl", p2)` | Guaranteed camera-friendly 3/4 dialogue (`two_shot`, **never back-of-head**!) |
+| **Kick Door Open (No Air)** | `d = door_kick_open(door_at, actor_pos)` | Pairs `raw["doors"]` swing with `kick` + `reach` acts (blocks `DOOR_MISMATCH`) |
+| **Prop on Table / Porch** | `p = prop_on_table("loaf", "bread", table_top)` | Places visible `bread`/`bundle`/`book`/`poppy` + item drop (blocks `MISSING_NARRATED_PROP`) |
+| **Flashback Other Kid** | `fb = flashback_distinct_kid("other-kid", [p0, p1])` | Distinct kid character for *"the last kid"* flashbacks (blocks `HERO_PLAYS_OTHER_KID`) |
+| **Torch / Lantern Rescue** | `tr = town_torch_rescue("girl", [p0, p1])` | Sprint rescue holding glowing `redstone_torch` / `lantern` (`heldBy` + `present`) |
 | **Walk / Run cleanly** | `walk_path([pos0, pos1], speed=0.075)` / `run_path(...)` | Auto-computes heading `facing` along path (never left at `0` sideways!) |
 | **Vault / Leap arc** | `jump_arc(frm, to, peak_h=1.25, f0=0, f1=22)` | Smooth 5-point parabolic `keys` with airborne lift |
 | **Jump into Open Chest** | `c = chest_open_jump(chest_at, start, land)` | Opens `raw["chests"]` lid AND climbs OUTSIDE `±0.55m` wood rim (**zero `CHEST_PHASE`!**) |
