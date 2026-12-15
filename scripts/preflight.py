@@ -196,6 +196,18 @@ _PROP_NOUNS: dict[str, tuple[str, ...]] = {
     "potion": ("potion",),
     "splash_potion": ("potion",),
     "shield": ("shield",),
+    "cat": ("cat", "kitten"),
+    "kitten": ("kitten", "cat"),
+    "vase": ("vase",),
+    "flower_pot": ("vase", "pot", "flower"),
+    "letter": ("letter", "note"),
+    "map": ("map",),
+    "clock": ("clock",),
+    "basket": ("basket",),
+    "key": ("key",),
+    "ring": ("ring",),
+    "rope": ("rope", "string"),
+    "bottle": ("bottle",),
 }
 
 _REAR_SHOT_PRESETS = {"follow_rear", "over_shoulder", "ots_left", "ots_right", "ots_dialogue"}
@@ -218,7 +230,9 @@ _NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = 
     ("poppy", re.compile(r"\b(?:popp(?:y|ies)|flowers?)\b"), {"poppy", "dandelion", "potted_poppy", "blue_orchid", "allium", "oxeye_daisy", "rose_bush"}, set()),
     ("lantern", re.compile(r"\b(?:soul\s+)?lanterns?\b"), {"lantern", "soul_lantern", "lantern_hang"}, set()),
     ("torch", re.compile(r"\b(?:(?:redstone|soul)\s+)?torch(?:es)?\b"), {"torch", "wall_torch", "redstone_torch", "redstone_wall_torch", "soul_torch", "soul_wall_torch"}, set()),
-    ("bed", re.compile(r"\b(?:my|his|her|our|the|a|under\s+the|beside\s+the)\s+beds?\b"), {"bed", "red_bed", "blue_bed", "white_bed", "red_carpet", "white_carpet"}, set()),
+    ("cat", re.compile(r"\b(?:kittens?|cats?)\b"), {"cat", "kitten", "ocelot"}, {"cat", "ocelot"}),
+    ("vase", re.compile(r"\b(?:vases?)\b"), {"vase", "flower_pot"}, set()),
+    ("bed", re.compile(r"\b(?:my|his|her|our|the|a|under\s+the|beside\s+the)\s+beds?\b"), {"bed", "red_bed", "blue_bed", "white_bed", "red_wool", "white_wool", "purple_wool", "yellow_wool", "orange_wool", "light_blue_wool", "lime_wool", "cyan_wool", "magenta_wool", "bedprop"}, set()),
     ("desk", re.compile(r"\b(?:my|his|her|our|the|bedroom)\s+desks?\b"), {"spruce_planks", "oak_planks", "oak_slab", "oak_slab_bot", "oak_slab_top", "bookshelf", "computers"}, set()),
     ("porch_rail", re.compile(r"\bporch\s+rails?\b"), {"oak_slab", "oak_slab_bot", "spruce_slab", "oak_planks", "spruce_planks", "cobblestone_wall"}, set()),
     ("pickaxe", re.compile(r"\b(?:(?:wooden|stone|iron|diamond|netherite|gold(?:en)?)\s+)?pickaxes?\b"), {"wooden_pickaxe", "stone_pickaxe", "iron_pickaxe", "golden_pickaxe", "diamond_pickaxe", "netherite_pickaxe"}, set()),
@@ -1135,7 +1149,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             has_acts = any(isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS for a in _all_act_items)
             has_any_acts = bool(_all_act_items)
             interactive_fx = {
-                "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
+                "doors", "chests", "items", "fxProps", "blockProps", "waves", "shatter", "booms", "blockfx", "fires",
                 "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers", "media",
                 "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
                 "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",
@@ -1265,10 +1279,16 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             _ARMLESS_MOBS = {"creeper", "pig", "cow", "sheep", "chicken", "wolf", "cat", "ocelot", "bat", "llama", "trader_llama", "fox", "rabbit", "bee"}
             _TINY_2D_DUST = {"gunpowder", "sugar", "flint", "bone_meal", "glowstone_dust", "redstone", "clay_ball", "wheat_seeds"}
             if _cur_cue and re.search(r"\bchests?\b", _cur_cue) and not re.search(r"\bbarrels?\b", _cur_cue):
-                if any(isinstance(pr, dict) and str(pr.get("item") or "") == "barrel" for pr in (sspec.get("props") or [])) or any(isinstance(it, dict) and str(it.get("item") or "") == "barrel" for it in (raw.get("items") or [])):
+                _barrel_hit = (
+                    any(isinstance(pr, dict) and str(pr.get("item") or "") == "barrel" for pr in (sspec.get("props") or []))
+                    or any(isinstance(it, dict) and str(it.get("item") or "") == "barrel" for it in (raw.get("items") or []))
+                    or any(isinstance(fp, dict) and str(fp.get("item") or "") == "barrel" for fp in ((raw.get("fxProps") or {}).values() if isinstance(raw.get("fxProps"), dict) else []))
+                    or any(bool(any(str(bx.get("tex") or "").startswith("block/barrel") for bx in (bp.get("boxes") or []) if isinstance(bx, dict))) for bp in (raw.get("blockProps") or []) if isinstance(bp, dict))
+                )
+                if _barrel_hit:
                     enforce_v3(
                         f"autokey shot {sid}: BARREL_FOR_CHEST — narration says 'chest' while props uses item='barrel'! "
-                        "Never substitute a barrel for a chest; use props=[{'id':'box','chest':True,'at':[...],'keys':[...]}] or raw.chests."
+                        "Never substitute a barrel for a chest; use props=[{'id':'box','chest':True,'at':[...],'open':[[0,0],[f,0.9]]}] or raw.chests."
                     )
             for _pr in (sspec.get("props") or []):
                 if isinstance(_pr, dict) and _pr.get("heldBy"):
@@ -1458,6 +1478,31 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                             _shot_asset_tokens.add(str(_he["item"]).lower().replace("fx:", ""))
                 for _ch in (raw.get("chests") or []):
                     _shot_asset_tokens.add("chest")
+                for _fp_id, _fp_spec in (raw.get("fxProps") or {}).items() if isinstance(raw.get("fxProps"), dict) else []:
+                    if isinstance(_fp_spec, dict) and _fp_spec.get("item"):
+                        _shot_asset_tokens.add(str(_fp_spec["item"]).lower())
+                for _bp_spec in (raw.get("blockProps") or []):
+                    if not isinstance(_bp_spec, dict):
+                        continue
+                    _bp_has_bed_tex = False
+                    for _bx in (_bp_spec.get("boxes") or []):
+                        if not isinstance(_bx, dict):
+                            continue
+                        _texs = []
+                        if _bx.get("tex"):
+                            _texs.append(str(_bx["tex"]))
+                        for _fv in ((_bx.get("faces") or {}).values() if isinstance(_bx.get("faces"), dict) else []):
+                            if _fv:
+                                _texs.append(str(_fv))
+                        for _tk in _texs:
+                            _shot_asset_tokens.add(_tk.lower())
+                            _shot_asset_tokens.add(_tk.split("/")[-1].lower())
+                            if "wool" in _tk.lower():
+                                _bp_has_bed_tex = True
+                        if _bx.get("color"):
+                            _shot_asset_tokens.add(str(_bx["color"]).lower())
+                    if _bp_has_bed_tex:
+                        _shot_asset_tokens.add("bedprop")
                 for _tth in (raw.get("tethers") or []):
                     _shot_asset_tokens.add("lantern")
                 if raw.get("computers"):
@@ -1505,7 +1550,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         continue
                     has_take_vis = bool(
                         sspec.get("props")
-                        or any(raw.get(k) for k in ("held", "items", "armor", "boots", "blockProps", "eggs", "volley", "chests", "doors", "blockfx"))
+                        or any(raw.get(k) for k in ("held", "items", "armor", "boots", "fxProps", "blockProps", "eggs", "volley", "chests", "doors", "blockfx"))
                         or (all_act_kinds & {"reach", "present", "carry", "hold", "throw", "potionThrow", "place", "pickup", "open_chest", "open_door", "tap", "mine", "knock", "press"})
                     )
                     if not has_take_vis:
@@ -1516,7 +1561,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 # it, not at a face. Multi-object lines must use a group/box/targets framing.
                 things = dc.named_things(cues[sid])
                 subj_str = str(cam_spec.get("subject") or (sspec.get("cam") or {}).get("subject") or "")
-                is_person_subject = bool(subj_str) and (subj_str in cast or subj_str in figs) and not subj_str.startswith(("two:", "group:"))
+                is_person_subject = bool(subj_str) and (subj_str in cast or subj_str in figs) and not subj_str.startswith(("two:", "group:")) and subj_str.lower() not in {t.lower() for t in things} and str((cast_dict.get(subj_str) or {}).get("mob") or "").lower() not in {t.lower() for t in things}
                 if things and is_person_subject and not dc.shot_shows_any(sspec) and not PLACE_FOCUS_HINT_RE.search(subj_str):
                     enforce(f"autokey shot {sid}: narration names {sorted(things)} while the camera target is the person '{subj_str}' — frame the named thing (subject={{'at': ...}} / targets) or put it on screen")
 
@@ -2047,6 +2092,22 @@ def _validate_fx_dict(sid: str, raw: dict, actors: set[str] | None, set_ids: set
             fail(f"shot {sid}: bells[{idx}] requires 'at' V3")
         elif "rings" in bl and not isinstance(bl.get("rings"), list):
             fail(f"shot {sid}: bells[{idx}].rings MUST be a frame-number list (e.g. [8, 22, 36]), not {type(bl.get('rings')).__name__}")
+
+    for _err in dc.validate_fx_props(raw):
+        fail(f"shot {sid}: {_err}")
+    for _err in dc.validate_block_props(raw):
+        fail(f"shot {sid}: {_err}")
+    for _actor, _seq in (raw.get("held") or {}).items():
+        if not isinstance(_seq, list):
+            continue
+        for _idx_h, _he in enumerate(_seq):
+            if not isinstance(_he, dict):
+                continue
+            _it_h = str(_he.get("item") or "")
+            if _it_h.startswith("fx:"):
+                _fx_name = _it_h[3:]
+                if _fx_name not in dc.FX_HELD_ITEMS:
+                    fail(f"shot {sid}: held['{_actor}'][{_idx_h}] fx item '{_it_h}' is not a renderer fx item (valid: {sorted(dc.FX_HELD_ITEMS)})")
 
     atmo = raw.get("atmo")
     if isinstance(atmo, dict):

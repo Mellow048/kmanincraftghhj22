@@ -8,17 +8,17 @@ Unlike pure voxel fiction (`in-this-town`) or talking-head lectures (`documentar
 |---|---|---|
 | **1. Verified Real Photos** (`fullscreen` / `card` / `split`) | Anchor factual proof cleanly (early bedrooms, screenshots of a creator's first upload, news headlines, milestone posts). | `scripts/fetch_media.py image` + inspect via `read_file` vision! |
 | **2. Short Fair-Use Video Clips** (`<= 7.0s` MAX, muted!) | Real moving proof (a tiny `3–6s` slice of their first video or iconic clip) — **NEVER long continuous clips** or you risk a YouTube strike. | `scripts/fetch_media.py clip --start ... --duration 5` (hard cap `<=7s`, inspected via `*_inspect.png`) |
-| **3. Speculative Minecraft Reenactment ("After Turning Off the Camera")** | Fresh 3D storytelling showing what photos don't show: young Jimmy grinding on `DeskComputer` playing Minecraft, tossing bad video ideas in a chest, walking past doubting friends, or watching the sub counter fly (`hud`). | `Stage` (`bedroom`, `street`, `arena`, `studio`) + `ShotBuilder("story-time")` + verified subject skin (`assets/skins/wide/<subject>.png`) |
+| **3. Speculative Minecraft Reenactment ("After Turning Off the Camera")** | Fresh 3D storytelling showing what photos don't show: the subject grinding on `DeskComputer` playing Minecraft, tossing bad video ideas in a chest, walking past doubting friends, or watching a verified milestone counter (`hud`). | `Stage` (`bedroom`, `street`, `arena`, `studio`) + `ShotBuilder("story-time")` + verified subject skin (`assets/skins/wide/<subject>.png`) |
 
 ---
 
 ## Start Command
 
 ```bash
-npm run new -- "The Story of MrBeast" --topic story-time
+npm run new -- "<Subject> Story" --topic story-time
 ```
 
-This creates `projects/the-story-of-mrbeast/` (including `media/`), sets **`1920x1080`** in `anim/project.json` and `src/Root.tsx`, and gives you a starter template.
+This creates `projects/<slug>/` (including `media/`), sets **`1920x1080`** in `anim/project.json` and `src/Root.tsx`, and gives you a starter template.
 
 ---
 
@@ -26,7 +26,7 @@ This creates `projects/the-story-of-mrbeast/` (including `media/`), sets **`1920
 
 1. **Gather Real Facts, Skins & Media First (`RESEARCH-AND-MEDIA.md`):**
    - Run `python3 scripts/fetch_media.py search-yt` and `search-wiki` to confirm real dates, upload titles, view milestones, struggles, and turning points (**never invent fake history**).
-   - Fetch verified photos (`fetch_media.py image`), **short `3–6s` muted fair-use clips** (`fetch_media.py clip`), and real Minecraft skins (`fetch_media.py skin mrbeast MrBeast`).
+   - Fetch verified photos (`fetch_media.py image`), **short `3–6s` muted fair-use clips** (`fetch_media.py clip`), and real Minecraft skins (`fetch_media.py skin <subject> <Name>`).
    - **Visually inspect EVERY image and `*_inspect.png` via `read_file`** to ensure era accuracy and zero weird/wrong clips!
 2. **Write the 9–15 Min Visual Script (`SCRIPT.md`):**
    - Structure in **5 gripping Acts (`~85–125` crisp `[NN]` beats, `540–900s`)**: don't rush turning points AND don't drag out boring lists. Pair every factual beat with either a photo/clip OR a concrete Minecraft "behind the scenes" visual moment!

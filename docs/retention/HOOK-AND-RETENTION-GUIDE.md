@@ -25,8 +25,22 @@
    - Do NOT freeze actors across `1.4s+` shots with only a quick `"nod"`, `"twitch"`, or `"expr"` (`Mob.tsx` also adds subtle organic breathing, **never** excuse for motionless staging!).
    - Use continuous `walk_path` / `run_path`, animated `doors`/`chests`, physical item throws/slides (`slide_item_across`), or sustained `>= 20f` gestures (`talk`, `present`, `point`, `kneel`, `golemSmash`, `villagers_dance_joy`).
 3. **Never Substitute Props or Break Vanilla Mob Logic:**
-   - **Never use `item='barrel'` when narration says `chest`** (`BARREL_FOR_CHEST`)! Use `chest_carry_slide("box", ...)` (`{"id": "box", "chest": True, ...}`) or `raw.chests`.
+   - **Never use `item='barrel'` when narration says `chest`** (`BARREL_FOR_CHEST`; also scans `props`, `items`, `fxProps`, `blockProps` and `held`)! Use `chest_carry_slide("box", frm, to, ...)` (returns a visible `BlockPropSpec` for `raw["blockProps"]`), `open_chest_prop(...)` (`{"id": "box", "chest": True, ...}`) or `raw.chests`.
    - **Never float tiny 2D dust (`gunpowder`, `sugar`, `flint`) on armless mobs** (`creeper`, `pig`, `cat` — `ARMLESS_HELD_MYSTERY`); stage recognizable 3D crates/blocks or ground drops.
    - **Enforce Vanilla Creeper Terror (`CREEPER_CAT_LOGIC`):** Any `creeper` near an unhidden `cat` BEFORE an explicit trust/feeding moment MUST panic/retreat (`creeper_flee_cat`, `panicJump`, `shock`/`worried`) — never stand nodding calmly beside a cat!
 4. **Never Interrupt Climax With Mid-Story Subscribe Prompts (`PREMATURE_CTA`):**
    - Save *"Subscribe"* / `endToast` strictly for the final 1–2 shots. Let sad music (`loop: false`) finish the emotional arc cleanly.
+
+
+---
+
+## 6. Custom Prop + Review Gates (`frameworkVersion >= 3`)
+
+- **`fxProps` and `blockProps` are validated mechanically** (`preflight.py`, `check_props.mjs`, `autokey.py`):
+  - `fxProps` items must be real `FX_ITEMS` (`pouch, pouch_half, megaphone, sandwich, bread, rod, torch, lantern, chisel, hammer, chalk, cap, coin`); held `fx:<name>` also allows `dried_ghast`. Unknown names fail instead of silently drawing coin art.
+  - `blockProps.boxes[].tex` / `faces` must be staged `mc_fx_textures.KEYS`; every box needs `tex`/`faces`/`color`. Unknown textures fail instead of silently flat-colouring.
+  - `blockProps.path[].f`, `f0`, `f1` accept `@word`/`mid`/`end` expressions and are resolved by `autokey.py`.
+  - Use `templates/reusable/props.py` builders (`visible_bed`, `visible_chest`, `chest_carry_slide`, `visible_vase`, ...) for guaranteed-valid custom props.
+- **Narration named things include `cat`/`kitten`/`vase`**; a camera locked on a person while the line names a thing fails (`MISSING_NAMED` / subject-focus check). A shot whose subject is the named animal itself is accepted.
+- **Beds must be visible** (real wool/blockProp build, not `red_carpet`/`white_carpet`); `Stage.add_house_interior` now builds visible wool bed blocks and no barrel-as-chest.
+- **`review.md` is mandatory** for fw3 (`ship_check.py`): card/premise, gate output, frames inspected, fixes made, kept WARNs, and the 4 self-review answers.

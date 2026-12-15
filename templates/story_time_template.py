@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Copy-paste runnable starter template for a `story-time` long-form (`16:9`, `1920x1080`) documentary story:
+Copy-paste runnable starter template for a `story-time` long-form (`16:9`, `1920x1080`) documentary story.
+  - FACT-SAFE: every numeric label/text is a placeholder ("EARLY ERA", "TINY AUDIENCE"). Replace only with facts verified in RESEARCH-AND-MEDIA.md — never copy invented dates/views/subscriber counts.
   - Uses `prefabs` (`build_storytime_bedroom`, `build_organic_village`, `desk_computer_play`,
     `walk_path`, `villagers_dance_joy`, `storytime_media_overlay`, `build_cast`)
   - Desk on left side of room -> actor faces 3/4 sideways so +Z cameras NEVER hit walls/ceilings!
@@ -92,12 +93,12 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": dc1["acts"]},
         raw={
             "computers": [dc1["computer"]],
-            "worldMarks": [{"at": [chair[0], 2.1, chair[2]], "text": "12 SUBS", "color": "#ffd84d", "scale": 1.0, "from": 10}],
+            "worldMarks": [{"at": [chair[0], 2.1, chair[2]], "text": "FIRST UPLOAD", "color": "#ffd84d", "scale": 1.0, "from": 10}],
         },
     )
 
     # 02 FIRST UPLOADS: Late-night editing & tiny audience (smooth +Z sweep)
-    dc2 = desk_computer_play(desk_top, chair, chat_text="Views: 12", prompt_text="Subs: 12", expr="neutral")
+    dc2 = desk_computer_play(desk_top, chair, chat_text="Minecraft 1.21", prompt_text="Uploading #02...", expr="neutral")
     sb.add_shot(
         "02",
         set_name="bedroom",
@@ -109,7 +110,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "tap", "f": 4, "len": 40, "target": desk_top}, {"kind": "sigh", "f": 38, "len": 18}]},
         raw={
             "computers": [dc2["computer"]],
-            "worldMarks": [{"at": [desk_top[0], 2.2, desk_top[2]], "text": "2012", "color": "#38bdf8", "scale": 1.05, "from": 8}],
+            "worldMarks": [{"at": [desk_top[0], 2.2, desk_top[2]], "text": "EARLY ERA", "color": "#38bdf8", "scale": 1.05, "from": 8}],
         },
     )
 
@@ -125,7 +126,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "headDrop", "f": 28, "len": 20}, {"kind": "expr", "f": 18, "expr": "worried"}]},
         raw={
             "computers": [dc2["computer"]],
-            "worldMarks": [{"at": [spots["bedroom_mid"][0], 2.2, spots["bedroom_mid"][2]], "text": "19 VIEWS", "color": "#ffffff", "scale": 1.0, "from": 10}],
+            "worldMarks": [{"at": [spots["bedroom_mid"][0], 2.2, spots["bedroom_mid"][2]], "text": "TINY AUDIENCE", "color": "#ffffff", "scale": 1.0, "from": 10}],
         },
     )
 
@@ -146,7 +147,7 @@ def build_autokey(proj_dir: Path) -> None:
             "rival": [{"kind": "point", "f": 12, "target": [0.8, 1.1, 4.9], "len": 26}, {"kind": "expr", "f": 10, "expr": "angry"}],
             "hero": [{"kind": "headDrop", "f": 18, "len": 24}, {"kind": "expr", "f": 16, "expr": "sad"}],
         },
-        raw={"worldMarks": [{"at": [0.8, 2.5, 4.9], "text": "$0", "color": "#ef4444", "scale": 1.2, "from": 14}]},
+        raw={"worldMarks": [{"at": [0.8, 2.5, 4.9], "text": "DOUBTED", "color": "#ef4444", "scale": 1.2, "from": 14}]},
     )
 
     # 05 BREAKTHROUGH: Arena milestone + animated celebration
@@ -161,11 +162,11 @@ def build_autokey(proj_dir: Path) -> None:
         ],
         figs=a_figs,
         acts=a_acts,
-        raw={"hud": [{"label": "SUBSCRIBERS", "keys": [[0, 12000], [50, 1000000]], "x": 6, "y": 9, "size": 64}]},
+        raw={"hud": [{"label": "MILESTONE", "keys": [[0, 0], [50, 100]], "x": 6, "y": 9, "size": 64}]},
     )
 
     # 06 PAYOFF CALLBACK: Full-circle back to creator typing warmly at his bedroom desk
-    dc6 = desk_computer_play(desk_top, chair, chat_text="100M+ Empire", prompt_text="Still building", expr="happy")
+    dc6 = desk_computer_play(desk_top, chair, chat_text="Minecraft 1.21", prompt_text="Still building", expr="happy")
     sb.add_shot(
         "06",
         set_name="bedroom",

@@ -21,9 +21,9 @@ Split the narrative into **`85–130` short spoken beats** (`[01]..[120]`, `10�
 ## 2. Combining Real Facts With "Off-Camera" Minecraft Imagination
 
 Do **NOT** claim in narration that your Minecraft speculation happened IRL (`"He threw his keyboard into lava"` — false!). Keep **words 100% factually true**, while letting the **Minecraft animation dramatize the emotion behind closed doors**:
-- **Narrator says:** *"After shutting off the camera on a 20-view video, Jimmy stayed up past midnight tearing apart why bigger creators kept getting clicked."* (Factually grounded emotion!)
-- **Screen shows:** Young Jimmy (`mrbeast` skin) in his dark Minecraft bedroom (`DeskComputer`), staring down (`headDrop` + `worried`), tossing crinkled `paper` item props into an overflowing chest while a small `19 VIEWS` `worldMarks` sign glows above!
-- Next beat cuts straight to a **`card` or crisp `fullscreen` real photo** of his 2015 channel stats (`label="2015 Analytics"`) so fact & recreation fuel each other!
+- **Narrator says:** *"After shutting off the camera on an early flop, [SUBJECT] stayed up late tearing apart why bigger creators kept getting clicked."* (Factually grounded emotion — only use a specific view count or date if you verified it in `RESEARCH-AND-MEDIA.md`!)
+- **Screen shows:** [SUBJECT] (`wide/<subject>` skin) in a dark Minecraft bedroom (`DeskComputer`), staring down (`headDrop` + `worried`), tossing crinkled `paper` item props into an overflowing chest while a small `worldMarks` sign glows above — use placeholder labels like `EARLY ERA` unless the number is verified.
+- Next beat cuts straight to a **`card` or crisp `fullscreen` real photo** of verified early channel stats (`label="<verified era/date>"`) so fact & recreation fuel each other! Never fabricate dates, subscriber numbers, view counts, revenue, or upload titles.
 
 ## 3. Rules That Still Apply (Preflight Blocks Violations)
 - Zero AI clichés (`"little did he know"`, `"tapestry"`, `"obsidian darkness"`, `"for example"`).

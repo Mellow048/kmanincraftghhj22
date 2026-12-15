@@ -546,7 +546,7 @@ class Stage:
                 self.set(hx + 1, 2, hz + 3, "glass")
                 self.set(hx + 3, 2, hz + 3, "glass")
                 self.set(hx + 2, 2, hz + 4, "lantern")
-                self.set(hx + 4, 0, hz + 2, "barrel")
+                self.set(hx + 4, 0, hz + 2, "bookshelf")
                 spots[side] = [float(hx + 2.0), 0.0, float(hz + 5.0)]
             # Cozy center lantern path & mossy stepping stones
             for lx_p in (-7, -3, 3, 7):
@@ -594,14 +594,18 @@ class Stage:
         # Back cave window looking outside
         self.fill(cx - 1, 1, z0, cx + 1, 2, z0, "glass")
 
-        # Left side: Cozy Bedroom (2-long bed frame + open chest alcove beside bed)
+        # Left side: Cozy Bedroom — visible 3D wool bed (planks frame + white pillow + red blanket), no fake carpet;
+        # chest alcove beside the bed is a lantern-lit shelf (never a barrel proxy — add a visible chest prop in shots).
         bx = x0 + 1
         bz = z0 + 1
         self.set(bx, 0, bz, "oak_planks")
         self.set(bx + 1, 0, bz, "oak_planks")
-        self.set(bx, 1, bz, "white_carpet")
-        self.set(bx + 1, 1, bz, "red_carpet")
-        self.set(bx + 2, 0, bz, "barrel")
+        self.set(bx, 0, bz, "oak_planks")
+        self.set(bx, 1, bz, "white_wool")
+        self.set(bx + 1, 1, bz, "red_wool")
+        self.set(bx, 1, bz + 2, "white_wool")
+        self.set(bx + 1, 1, bz + 2, "red_wool")
+        self.set(bx + 2, 0, bz, "oak_planks")
         self.set(bx + 2, 1, bz, "lantern")
 
         # Right side: Real Kitchen (lit furnace stove + crafting counter + 2-block oak_slab table + iron plates + chairs)
@@ -609,7 +613,7 @@ class Stage:
         kz = z0 + 3
         self.set(x1 - 1, 0, z0 + 1, "furnace")
         self.set(x1 - 2, 0, z0 + 1, "crafting_table")
-        self.set(x1 - 3, 0, z0 + 1, "barrel")
+        self.set(x1 - 3, 0, z0 + 1, "oak_planks")
         # Dining table (z=kz, x=kx..kx+1) at y=0 (keep y=1 air clear so plate/food props can sit cleanly on top!)
         self.set(kx, 0, kz, "oak_slab_top")
         self.set(kx + 1, 0, kz, "oak_slab_top")
@@ -857,6 +861,76 @@ class ShotBuilder:
                     if who and act.get("take_loot", True):
                         it_entry["pickup"] = {"f": self._shift_f(f, 10), "by": str(who), "len": 5}
                     items.append(it_entry)
+            elif do == "close_chest":
+                at = [int(v) for v in act["at"]]
+                facing = str(act.get("facing") or "north")
+                chests.append({"at": at, "facing": facing, "open": [[0, 1], [f, 0]]})
+                who = act.get("who")
+                if who:
+                    acts.setdefault(str(who), []).append({
+                        "f": self._shift_f(f, -4), "kind": "reach",
+                        "target": [at[0] + 0.5, at[1] + 0.9, at[2] + 0.5], "len": 10,
+                    })
+            elif do in ("slide_prop", "slide_item"):
+                item = str(act["item"])
+                is_fx = item.startswith("fx:")
+                frm = [round(float(v), 3) for v in act["from"]]
+                to = [round(float(v), 3) for v in act["to"]]
+                items.append({
+                    "item": item[3:] if is_fx else item,
+                    "from": frm, "land": frm, "f": 0,
+                    "moves": [{"f": f, "to": to, "kind": "slide", "len": int(act.get("len", 18))}],
+                })
+                who = act.get("who")
+                if who:
+                    acts.setdefault(str(who), []).append({
+                        "f": self._shift_f(f, -4), "kind": "reach", "target": frm, "len": 12,
+                    })
+            elif do == "drop_prop":
+                item = str(act["item"])
+                is_fx = item.startswith("fx:")
+                if is_fx and item[3:] not in dc.FX_HELD_ITEMS:
+                    raise ValueError(f"Shot {sid}: drop_prop fx item '{item}' invalid (valid: {sorted(dc.FX_HELD_ITEMS)})")
+                frm = [round(float(v), 3) for v in act["from"]]
+                to = [round(float(v), 3) for v in act["to"]]
+                items.append({
+                    "item": item[3:] if is_fx else item,
+                    "from": frm, "land": to, "f": f, "toss": int(act.get("toss", 2)),
+                })
+                who = act.get("who")
+                if who and who in held:
+                    held[who].append({"f": f, "item": None})
+            elif do == "fx_prop":
+                # Add a resting/flying Tapper fx sprite prop (`raw.fxProps`)
+                pid = str(act.get("id") or act.get("prop_id") or "")
+                item = str(act.get("item") or "")
+                if item not in dc.FX_ITEMS:
+                    raise ValueError(f"Shot {sid}: fx_prop item '{item}' invalid (valid: {sorted(dc.FX_ITEMS)})")
+                if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", pid):
+                    raise ValueError(f"Shot {sid}: fx_prop id '{pid}' must be kebab-case")
+                spec = {"item": item}
+                if act.get("at") is not None:
+                    spec["at"] = [round(float(v), 3) for v in act["at"]]
+                if act.get("facing") is not None:
+                    spec["facing"] = float(act["facing"])
+                if act.get("scale") is not None:
+                    spec["scale"] = float(act["scale"])
+                if act.get("tint") is not None:
+                    spec["tint"] = str(act["tint"])
+                fxmap = dict(raw.get("fxProps") or {})
+                fxmap[pid] = spec
+                raw["fxProps"] = fxmap
+            elif do == "block_prop":
+                # Add a textured BlockPropSpec (`raw.blockProps`) — validate shape immediately
+                spec = act.get("spec")
+                if not isinstance(spec, dict):
+                    raise ValueError(f"Shot {sid}: block_prop requires a 'spec' dict ({{path, boxes}})")
+                bps = list(raw.get("blockProps") or [])
+                bps.append(spec)
+                raw["blockProps"] = bps
+                errs = dc.validate_block_props({"blockProps": [spec]})
+                if errs:
+                    raise ValueError(f"Shot {sid}: block_prop invalid: {'; '.join(errs)}")
             elif do == "open_door":
                 at = [int(v) for v in act["at"]]
                 doors.append({
@@ -874,7 +948,7 @@ class ShotBuilder:
             else:
                 raise ValueError(
                     f"Shot {sid}: unknown ShotBuilder action do='{do}'. "
-                    "Use one of: 'pickup', 'handoff', 'equip', 'open_chest', 'open_door'."
+                    "Use one of: 'pickup', 'handoff', 'equip', 'open_chest', 'close_chest', 'open_door', 'slide_prop', 'drop_prop', 'fx_prop', 'block_prop'."
                 )
 
         if held:
@@ -1056,7 +1130,7 @@ class ShotBuilder:
                 if it in ("chest", "trapped_chest", "ender_chest", "shulker_box"):
                     raise ValueError(
                         f"Shot {sid}: item='{it}' has a special renderer and crashes mc-stage (PROP_NOT_DRAWABLE)! "
-                        "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'keys': [...]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
+                        "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'open': [[0,0],[f,0.9]]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
                     )
                 clean_props.append(pd)
         props = clean_props
@@ -1065,7 +1139,7 @@ class ShotBuilder:
                 bad_it = raw_it["item"]
                 raise ValueError(
                     f"Shot {sid}: raw.items[{idx_it}] item='{bad_it}' has a special renderer and fails mc-stage (PROP_NOT_DRAWABLE)! "
-                    "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'keys': [...]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
+                    "Use props=[{'id': 'box', 'chest': True, 'at': [x,y,z], 'open': [[0,0],[f,0.9]]}] or raw.chests=[...] (NEVER swap a chest for 'barrel'!)."
                 )
 
         # Auto-resolve "prev" coordinates/facing, tag/unarmed shorthands, walk["frames"] = [f0, f1], and "keys" start pos
@@ -1234,7 +1308,7 @@ class ShotBuilder:
         _has_acts = any(isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS for v in acts.values() for a in (v or []))
         _has_raw_acts = any(isinstance(a, dict) and a.get("kind") not in _PASSIVE_ACTS for v in (raw.get("acts") or {}).values() for a in (v or []))
         _interactive_fx_keys = {
-            "doors", "chests", "items", "waves", "shatter", "booms", "blockfx", "fires",
+            "doors", "chests", "items", "fxProps", "blockProps", "waves", "shatter", "booms", "blockfx", "fires",
             "storm", "snowfall", "slumps", "snifferEggs", "eggs", "volley", "computers", "media",
             "toilets", "brains", "muscleGates", "pouches", "soulFlames", "tethers", "wallClocks",
             "pours", "armor", "boots", "cracks", "bursts", "bolts", "lavaColumns", "lavapops",

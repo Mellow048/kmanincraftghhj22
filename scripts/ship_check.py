@@ -32,6 +32,26 @@ def resolve_slug(arg: str) -> tuple[str, str]:
     raise SystemExit(f"Unknown project/composition: {arg}")
 
 
+def review_errors(slug: str, proj: Path) -> list[str]:
+    """Return missing review.md sections ([] = complete). Required for frameworkVersion >= 3."""
+    review_p = proj / "review.md"
+    if not review_p.is_file():
+        return [f"MISSING REVIEW: write projects/{slug}/review.md (card/premise, gate output, frames inspected, fixes made, kept WARNs, answers to the 4 self-review questions)."]
+    review_txt = review_p.read_text(encoding="utf-8").lower()
+    req_groups = {
+        "card or premise": ("card", "premise", "logline"),
+        "gate output": ("preflight", "gate", "check_prop", "0 fail"),
+        "frames inspected": ("frame", "smoke", "sheet", "still"),
+        "fixes made": ("fix", "changed", "rework"),
+        "kept WARNs": ("warn",),
+        "self-review answers": ("mute", "at its word", "watched", "follow it"),
+    }
+    missing = [label for label, keys in req_groups.items() if not any(k in review_txt for k in keys)]
+    if missing:
+        return [f"INCOMPLETE REVIEW projects/{slug}/review.md: missing {missing}. Must document card/premise, gate output, frames inspected, fixes, kept WARNs, and the 4 self-review answers."]
+    return []
+
+
 def run(cmd: list[str], label: str) -> None:
     print(f"==> {label}: {' '.join(cmd)}")
     r = subprocess.run(cmd, cwd=ROOT)
@@ -106,6 +126,12 @@ def main() -> int:
                 f"INCOMPLETE VISUAL AUDIT ({am.get('coveredShots')}/{am.get('totalShots')} shots, missing {am.get('missingShots')}): run full 'npm run smoke -- {slug}' (no --quick)!"
             )
         print(f"OK visual audit: {am.get('coveredShots')}/{am.get('totalShots')} shots across {am.get('sheets')}")
+
+    # 4b. Mandatory written review (frameworkVersion >= 3): the owner's "no prose-only gate" companion.
+    if ak_ver >= 3:
+        rerrs = review_errors(slug, proj)
+        if rerrs:
+            raise SystemExit(rerrs[0])
 
     # 5. Thumbnail check
     thumb_candidates = [

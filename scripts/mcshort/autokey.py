@@ -856,6 +856,38 @@ def _resolve_raw(sid, obj):
                     else:
                         resolved_shakes.append(_resolve_raw(sid, item))
                 out[k] = resolved_shakes
+            elif k == "fxProps" and isinstance(v, dict):
+                fp_out = {}
+                for pid, spec in v.items():
+                    if isinstance(spec, dict):
+                        ns = dict(spec)
+                        # fxProps has no frame keys in renderer; keep numeric shape intact
+                        fp_out[pid] = ns
+                    else:
+                        fp_out[pid] = spec
+                out[k] = fp_out
+            elif k == "blockProps" and isinstance(v, list):
+                bp_out = []
+                for spec in v:
+                    if not isinstance(spec, dict):
+                        bp_out.append(spec); continue
+                    ns = dict(spec)
+                    if isinstance(ns.get("path"), list):
+                        np = []
+                        for key in ns["path"]:
+                            if isinstance(key, dict):
+                                nk = dict(key)
+                                if "f" in nk:
+                                    nk["f"] = _fval(sid, nk["f"])
+                                np.append(nk)
+                            else:
+                                np.append(key)
+                        ns["path"] = np
+                    for fk in ("f0", "f1"):
+                        if fk in ns:
+                            ns[fk] = _fval(sid, ns[fk])
+                    bp_out.append(ns)
+                out[k] = bp_out
             elif k in ("mudTints", "makeupTints", "sunHats") and isinstance(v, dict):
                 out[k] = {
                     actor: [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in pairs]
@@ -1027,6 +1059,11 @@ def auto(sid, prefix=None):
             for ak, av in raw_res["acts"].items():
                 merged_acts[ak] = merged_acts.get(ak, []) + list(av)
             raw_res["acts"] = merged_acts
+        from . import director_contract as _dc
+        for _err in _dc.validate_fx_props(raw_res):
+            raise ValueError(f"shot {sid}: {_err}")
+        for _err in _dc.validate_block_props(raw_res):
+            raise ValueError(f"shot {sid}: {_err}")
         d.update(raw_res)
     if keys:
         pf = {}

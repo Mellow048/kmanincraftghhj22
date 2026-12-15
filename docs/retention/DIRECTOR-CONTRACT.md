@@ -79,7 +79,7 @@ first line of every review is the card. A card that says `subject="hero"` on a l
    question the gate cannot ask: *is the named thing on screen and readable at phone size at its word?*
    Fix, re-run, look again. Never report a link for a film you have not looked at.
 7. **Render on Actions only.** Full or patched ranges (`patch_glue.py`). Keep the owner's machine idle.
-8. **Review file.** Write `projects/<slug>/review.md` with the card, the gate output, the frames you
+8. **Review file.** Write `projects/<slug>/review.md` (mandatory for `frameworkVersion >= 3`; `ship_check.py` blocks shipping without it) with the card/premise, the gate output (`0 FAIL`), the frames/smoke sheets you actually inspected, the fixes you made, every WARN you kept and why, and answers to the four self-review questions. Required keywords per section: `card`/`premise`, `preflight`/`gate`, `frame`/`smoke`/`sheet`, `fix`/`rework`, `warn`, `mute`/`at its word`/`watched`. It also records the card, the gate output, the frames you
    looked at, what you fixed, and every WARN you kept on purpose.
 
 ---
@@ -122,3 +122,15 @@ A green gate is necessary, not sufficient. Before you call a film done, answer, 
 2. For the three most important lines, name the frame number where the named object is visible **at its word**.
 3. Name every WARN you kept and why it is not a mismatch.
 4. Did you look at the finished file, not just the stills? Say what you watched.
+
+
+---
+
+## Custom Prop Contract (fw3)
+
+- `fxProps` must use real renderer fx item names (`FX_ITEMS`: pouch, pouch_half, megaphone, sandwich, bread, rod, torch, lantern, chisel, hammer, chalk, cap, coin); raw held `fx:*` additionally allows `dried_ghast`. Unknown names FAIL instead of falling back to coin art.
+- `blockProps` boxes need `tex`/`faces`/`color`, and all texture keys must exist in `scripts/mc_fx_textures.py::KEYS`. Unknown textures FAIL instead of silently flat-colouring.
+- `path[].f`, `f0`, `f1` resolve `@word`/`mid`/`end` expressions in `autokey.py`; malformed shapes FAIL in `preflight.py`, `check_props.mjs`, and `autokey.py`.
+- Use `templates/reusable/props.py` builders (`visible_bed`, `visible_chest`, `chest_carry_slide`, `visible_vase`, `visible_letter`, `visible_basket`, `visible_key`, `visible_ring`, `visible_rope`, `visible_ladder`, `visible_mirror`, `visible_clock`, `visible_map`).
+- Named things include `cat`, `kitten`, `vase`; visible beds require real wool/blockProp geometry (no carpet-only fake beds); `BARREL_FOR_CHEST` scans `props`, `items`, `fxProps`, `blockProps`, and `held`.
+- Report: `review.md` is required for fw3 and must contain card/premise, gate output, frames inspected, fixes, kept WARNs, and the 4 self-review answers.

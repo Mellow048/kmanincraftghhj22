@@ -984,6 +984,170 @@ def fixture_v3_lantern_locks(tmp: Path) -> None:
     )
 
 
+
+def fixture_custom_prop_contract(tmp: Path) -> None:
+    """fw3: fxProps / blockProps shapes, unknown fx items, bad texture keys, named kitten/vase/cat,
+    visible-bed rule, barrel-for-chest blockProps, and review.md gate must all fail mechanically."""
+    from prefabs import chest_carry_slide, visible_bed, visible_vase
+
+    # 1. Valid custom props pass validation and preflight
+    good_bed = visible_bed([1.0, 0.0, 1.0], blanket="block/poppy")
+    good_chest = chest_carry_slide("box", [0.0, 0.0, 1.0], [1.0, 0.0, 1.0], f=6, len=12)
+    good_vase = visible_vase([2.0, 0.0, 1.0], flower=True)
+    p_good = _project(
+        tmp,
+        "v3-custom-props-ok",
+        ["[01] I slid the chest beside my bed and set the vase down."],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    cam={"shot": "three_quarter", "subject": {"at": [1.0, 0.5, 1.0], "h": 1.8}},
+                    figs={"hero": {"walk": {"via": [[-1.0, 0, 4], [0.2, 0, 4]], "start": 0, "speed": 0.06}}},
+                    acts={"hero": [{"kind": "reach", "f": 4, "len": 22, "target": [0.0, 0.5, 1.0]}]},
+                    raw={
+                        "held": {"hero": [{"f": 0, "item": "fx:pouch"}]},
+                        "fxProps": {"carried-pouch": {"item": "pouch", "at": [0.4, 1.0, 4.0], "facing": 0, "scale": 1.0}},
+                        "blockProps": [good_bed, good_chest, good_vase],
+                    },
+                ),
+            },
+        },
+        duration=2.4,
+    )
+    f_good, _ = check(p_good)
+    _report("fw3_custom_props_valid_clean", not any("fxProps" in x or "blockProps" in x for x in f_good), "\n".join(f_good))
+
+    # 2. Bad fxProps item / key / blockProps texture / empty boxes must FAIL
+    bad_block = {
+        "path": [{"f": 0, "at": [1.0, 0.0, 1.0]}],
+        "boxes": [{"size": [1, 1, 1], "tex": "block/not_a_real_texture"}],
+    }
+    p_bad = _project(
+        tmp,
+        "v3-custom-props-bad",
+        ["[01] I held the magical pouch beside a strange block."],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    raw={
+                        "held": {"hero": [{"f": 0, "item": "fx:not_a_real_fx"}]},
+                        "fxProps": {"bad-fx": {"item": "totally_fake_item", "keys": [[0, 0]]}},
+                        "blockProps": [bad_block, {"path": [{"f": 0, "at": [0, 0, 0], "bogus": 1}], "boxes": []}],
+                    },
+                ),
+            },
+        },
+        duration=2.0,
+    )
+    f_bad, _ = check(p_bad)
+    jb = "\n".join(f_bad)
+    _report(
+        "fw3_custom_props_bad_fail",
+        "fx item 'fx:not_a_real_fx'" in jb
+        and "not a renderer fx item" in jb
+        and "unsupported keys" in jb
+        and "is not a staged fx texture key" in jb
+        and "boxes must be a non-empty list" in jb,
+        jb,
+    )
+
+    # 3. Named things: kitten/vase/cat fail when camera is locked on hero with no prop; cat subject passes
+    p_named = _project(
+        tmp,
+        "v3-named-kitten",
+        ["[01] A soaking kitten shivered beside the broken vase."],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    cam={"shot": "medium", "subject": "hero"},
+                    raw={},
+                ),
+            },
+        },
+        duration=2.0,
+    )
+    f_named, _ = check(p_named)
+    jn = "\n".join(f_named)
+    _report(
+        "fw3_named_kitten_vase_cat_fail",
+        "narration names" in jn and "'kitten'" in jn and "'vase'" in jn,
+        jn,
+    )
+
+    # 4. Bed narration with only fake carpet tokens FAILS; visible wool/blockProps bed passes
+    p_bed_bad = _project(
+        tmp,
+        "v3-fake-bed",
+        ["[01] I rushed in and hid the box beside my bed."],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    raw={"blockProps": [{"path": [{"f": 0, "at": [1, 0, 1]}], "boxes": [{"size": [1, 0.1, 1], "tex": "block/oak_planks", "color": "#ffffff"}]}]},
+                ),
+            },
+        },
+        duration=2.0,
+    )
+    f_bed_bad, _ = check(p_bed_bad)
+    _report("fw3_fake_carpet_bed_fails", any("MISSING_NARRATED_PROP" in x and "bed" in x for x in f_bed_bad), "\n".join(f_bed_bad))
+
+    p_bed_ok = _project(
+        tmp,
+        "v3-visible-bed",
+        ["[01] I rushed in and hid the box beside my bed."],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    raw={"blockProps": [visible_bed([1.0, 0.0, 1.0])]},
+                ),
+            },
+        },
+        duration=2.0,
+    )
+    f_bed_ok, _ = check(p_bed_ok)
+    _report("fw3_visible_wool_bed_passes", not any("MISSING_NARRATED_PROP" in x and "bed" in x for x in f_bed_ok), "\n".join(f_bed_ok))
+
+    # 5. Barrel substitute in fxProps when narration says chest triggers BARREL_FOR_CHEST too
+    p_barrel = _project(
+        tmp,
+        "v3-barrel-fxprop",
+        ["[01] I slid the chest open on the stone ledge."],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    cam={"shot": "three_quarter", "subject": {"at": [1.0, 0.5, 1.0], "h": 1.8}},
+                    raw={
+                        "chests": [{"at": [1, 0, 1], "facing": "north"}],
+                        "fxProps": {"fake-chest": {"item": "barrel", "at": [1.0, 0.5, 1.0]}},
+                    },
+                ),
+            },
+        },
+        duration=2.0,
+    )
+    f_barrel, _ = check(p_barrel)
+    _report("fw3_barrel_scan_smoke", any("BARREL_FOR_CHEST" in x for x in f_barrel), "\n".join(f_barrel))
+
+    # 6. review.md gate: helper rejects missing/incomplete and accepts complete review
+    import ship_check
+    p_rev = _project(tmp, "v3-review-gate", ["[01] A kitten meowed in the rain."], {"frameworkVersion": 3, "cast": BASE_CAST, "shots": {"01": _shot()}}, duration=2.0)
+    errs_missing = ship_check.review_errors("v3-review-gate", p_rev)
+    (p_rev / "review.md").write_text("card: kitten hook\npreflight: 0 fail\nframes inspected: sheet.png\nfix: reworked\nkept WARN: none\nmute: follow it; at its word; watched\n", encoding="utf-8")
+    errs_ok = ship_check.review_errors("v3-review-gate", p_rev)
+    _report("fw3_review_md_gate", bool(errs_missing) and not errs_ok, f"missing={errs_missing} ok={errs_ok}")
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -1007,7 +1171,7 @@ def main() -> int:
                 fn()
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
-        for fn in (fixture_prefabs_and_storytime_order, fixture_v3_logic_motion_retention, fixture_v3_lantern_locks):
+        for fn in (fixture_prefabs_and_storytime_order, fixture_v3_logic_motion_retention, fixture_v3_lantern_locks, fixture_custom_prop_contract):
             try:
                 fn(tmp)
             except Exception:

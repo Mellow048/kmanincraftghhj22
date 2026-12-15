@@ -53,5 +53,18 @@ from reusable import (  # noqa: E402, F401
     town_torch_rescue,
     villagers_dance_joy,
     walk_path,
+    chest_carry_slide,
+    visible_bed,
+    visible_chest,
+    visible_vase,
+    visible_letter,
+    visible_basket,
+    visible_key,
+    visible_ring,
+    visible_rope,
+    visible_ladder,
+    visible_mirror,
+    visible_clock,
+    visible_map,
 )
 from reusable import __all__  # noqa: E402, F401

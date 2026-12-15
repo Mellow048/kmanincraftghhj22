@@ -206,15 +206,186 @@ NAMED_THINGS = {
     "rope", "string", "wool", "bottle", "potion", "glue", "pickaxe", "sword", "shield", "helmet",
     "boots", "key", "ring", "disc", "flower", "poppy", "seed", "fish", "bread", "apple", "gold",
     "emerald", "diamond", "ingot", "gunpowder", "water",
+    # exact named things agents kept narrating while leaving the frame empty:
+    "kitten", "cat", "vase",
 }
 
 # phrases that mean "the thing is shown" even without a dedicated FX field
 SHOWN_BY_FIELDS = (
-    "props", "held", "items", "armor", "boots", "blockProps", "chests", "doors", "eggs", "volley",
+    "props", "held", "items", "armor", "boots", "fxProps", "blockProps", "chests", "doors", "eggs", "volley",
     "waves", "blockfx", "outlines", "walls", "furnaces", "bells", "signs", "texts", "fires",
     "waterReflections", "snowfall", "storm", "pours", "lavaColumns", "torches", "wallClocks",
     "tradeGui", "craftGrid", "hud", "actionBar", "chickHud", "chatHud", "snifferEggs",
 )
+
+# --------------------------------------------------------------------------- custom prop contracts
+# These mirror the renderer types EXACTLY:
+#   TapperFx.tsx          TapperFxDir.fxProps: Record<string, {item, at?, facing?, scale?, tint?}>
+#   src/minecraft/types.ts BlockPropSpec: {path:[{f, at, ease?, rot?, facing?, hidden?}], boxes:[{size, off?, tex?,
+#                          faces?{top,bottom,side,front}, color?, uv?}], f0?, f1?, shadow?}
+# Unknown fx items silently fall back to coin art and unknown blockProp texture keys silently flat-colour, so both
+# fail the static gate instead of shipping a visually wrong prop.
+
+FX_ITEMS = {
+    "pouch", "pouch_half", "megaphone", "sandwich", "bread", "rod", "torch", "lantern",
+    "chisel", "hammer", "chalk", "cap", "coin",
+}
+FX_HELD_ITEMS = FX_ITEMS | {"dried_ghast"}   # "fx:dried_ghast" is a textured block handled by TapperFx
+EASE_NAMES = {"linear", "inOut", "cubicOut", "expoOut", "backOut", "expoIn"}
+HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?(?:[0-9a-fA-F]{2})?$")
+
+
+def valid_fx_texture_keys() -> set[str]:
+    """Texture keys mc_fx_textures.py stages — the only keys BlockProp can actually draw."""
+    try:
+        import mc_fx_textures as _fxt
+        return set(_fxt.KEYS)
+    except Exception:
+        return set()
+
+
+def _frame_or_int(v) -> bool:
+    if isinstance(v, bool):
+        return False
+    if isinstance(v, int):
+        return True
+    if isinstance(v, float) and float(v).is_integer():
+        return True
+    if isinstance(v, str):
+        s = v.strip()
+        return bool(s) and (s.startswith("@") or s in ("mid", "end") or s.startswith(("mid+", "mid-", "end+", "end-")))
+    return False
+
+
+def _is_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def validate_fx_props(raw: dict) -> list[str]:
+    """Shape check TapperFx.fxProps. Returns human-readable errors ([] = valid)."""
+    fp = raw.get("fxProps")
+    if fp is None:
+        return []
+    if not isinstance(fp, dict):
+        return ["fxProps must be an object mapping id -> {item, at?, facing?, scale?, tint?}"]
+    errs: list[str] = []
+    allowed = {"item", "at", "facing", "scale", "tint"}
+    for pid, spec in fp.items():
+        if not isinstance(pid, str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", pid):
+            errs.append(f"fxProps id '{pid}' must be kebab-case (^[a-z0-9]+(-[a-z0-9]+)*$)")
+        if not isinstance(spec, dict):
+            errs.append(f"fxProps['{pid}'] must be an object")
+            continue
+        extra = sorted(set(spec) - allowed)
+        if extra:
+            errs.append(f"fxProps['{pid}'] has unsupported keys {extra} (allowed: {sorted(allowed)})")
+        item = spec.get("item")
+        if not isinstance(item, str) or item not in FX_ITEMS:
+            errs.append(
+                f"fxProps['{pid}'].item='{item}' is not a renderer fx item "
+                f"(valid: {sorted(FX_ITEMS)}; renderer silently falls back to coin art)"
+            )
+        if "at" in spec and not is_vec3(spec.get("at")):
+            errs.append(f"fxProps['{pid}'].at must be [x,y,z]")
+        if "facing" in spec and not _is_num(spec.get("facing")):
+            errs.append(f"fxProps['{pid}'].facing must be a number (degrees)")
+        if "scale" in spec and (not _is_num(spec.get("scale")) or float(spec["scale"]) <= 0 or float(spec["scale"]) > 4):
+            errs.append(f"fxProps['{pid}'].scale must be a number in (0, 4]")
+        if "tint" in spec and (not isinstance(spec.get("tint"), str) or not HEX_COLOR_RE.match(spec["tint"])):
+            errs.append(f"fxProps['{pid}'].tint must be a #rrggbb colour")
+    return errs
+
+
+def validate_block_props(raw: dict) -> list[str]:
+    """Shape check Itw04Fx BlockPropSpec. Returns human-readable errors ([] = valid)."""
+    bp = raw.get("blockProps")
+    if bp is None:
+        return []
+    if not isinstance(bp, list):
+        return ["blockProps must be a list of BlockPropSpec objects"]
+    tex_keys = valid_fx_texture_keys()
+    errs: list[str] = []
+    allowed_top = {"path", "boxes", "f0", "f1", "shadow"}
+    allowed_path = {"f", "at", "ease", "rot", "facing", "hidden"}
+    allowed_box = {"size", "off", "tex", "faces", "color", "uv"}
+    for idx, spec in enumerate(bp):
+        tag = f"blockProps[{idx}]"
+        if not isinstance(spec, dict):
+            errs.append(f"{tag} must be an object")
+            continue
+        extra = sorted(set(spec) - allowed_top)
+        if extra:
+            errs.append(f"{tag} has unsupported keys {extra} (allowed: {sorted(allowed_top)})")
+        path = spec.get("path")
+        if not isinstance(path, list) or not path:
+            errs.append(f"{tag}.path must be a non-empty list of {{f, at, ...}} keys")
+        else:
+            for kidx, key in enumerate(path):
+                kt = f"{tag}.path[{kidx}]"
+                if not isinstance(key, dict):
+                    errs.append(f"{kt} must be an object")
+                    continue
+                kextra = sorted(set(key) - allowed_path)
+                if kextra:
+                    errs.append(f"{kt} has unsupported keys {kextra} (allowed: {sorted(allowed_path)})")
+                if "f" not in key or not _frame_or_int(key.get("f")):
+                    errs.append(f"{kt}.f must be an integer frame (or @word/mid/end expression)")
+                if not is_vec3(key.get("at")):
+                    errs.append(f"{kt}.at must be [x,y,z]")
+                if "ease" in key and key.get("ease") not in EASE_NAMES:
+                    errs.append(f"{kt}.ease='{key.get('ease')}' invalid (allowed: {sorted(EASE_NAMES)})")
+                if "rot" in key and not is_vec3(key.get("rot")):
+                    errs.append(f"{kt}.rot must be [pitch,yaw,roll] degrees")
+                if "facing" in key and not _is_num(key.get("facing")):
+                    errs.append(f"{kt}.facing must be a number (degrees)")
+                if "hidden" in key and not isinstance(key.get("hidden"), bool):
+                    errs.append(f"{kt}.hidden must be boolean")
+        boxes = spec.get("boxes")
+        if not isinstance(boxes, list) or not boxes:
+            errs.append(f"{tag}.boxes must be a non-empty list (BlockProp builds no mesh otherwise)")
+        else:
+            for bidx, box in enumerate(boxes):
+                bt = f"{tag}.boxes[{bidx}]"
+                if not isinstance(box, dict):
+                    errs.append(f"{bt} must be an object")
+                    continue
+                bextra = sorted(set(box) - allowed_box)
+                if bextra:
+                    errs.append(f"{bt} has unsupported keys {bextra} (allowed: {sorted(allowed_box)})")
+                size = box.get("size")
+                if not is_vec3(size) or any(float(v) <= 0 for v in size):
+                    errs.append(f"{bt}.size must be [w,h,d] with positive numbers")
+                if "off" in box and not is_vec3(box.get("off")):
+                    errs.append(f"{bt}.off must be [x,y,z]")
+                if "tex" in box:
+                    if not isinstance(box.get("tex"), str) or (tex_keys and box["tex"] not in tex_keys):
+                        errs.append(f"{bt}.tex='{box.get('tex')}' is not a staged fx texture key (BlockProp would silently flat-colour)")
+                faces = box.get("faces")
+                if faces is not None:
+                    if not isinstance(faces, dict):
+                        errs.append(f"{bt}.faces must be an object {{top,bottom,side,front}}")
+                    else:
+                        fextra = sorted(set(faces) - {"top", "bottom", "side", "front"})
+                        if fextra:
+                            errs.append(f"{bt}.faces has unsupported keys {fextra}")
+                        for fk, fv in faces.items():
+                            if not isinstance(fv, str) or (tex_keys and fv not in tex_keys):
+                                errs.append(f"{bt}.faces.{fk}='{fv}' is not a staged fx texture key")
+                has_vis = bool(box.get("tex") or faces or box.get("color"))
+                if not has_vis:
+                    errs.append(f"{bt} needs 'tex', 'faces', or 'color' (otherwise BlockProp draws flat #cccccc)")
+                if "color" in box and (not isinstance(box.get("color"), str) or not HEX_COLOR_RE.match(box["color"])):
+                    errs.append(f"{bt}.color must be a #rrggbb colour")
+                if "uv" in box:
+                    uv = box.get("uv")
+                    if not (isinstance(uv, (list, tuple)) and len(uv) == 2 and all(_is_num(v) and float(v) > 0 for v in uv)):
+                        errs.append(f"{bt}.uv must be [u,v] positive repeats")
+        for fk in ("f0", "f1"):
+            if fk in spec and not _frame_or_int(spec.get(fk)):
+                errs.append(f"{tag}.{fk} must be an integer frame")
+        if "shadow" in spec and not isinstance(spec.get("shadow"), bool):
+            errs.append(f"{tag}.shadow must be boolean")
+    return errs
 
 
 def named_things(cue: str) -> set[str]:

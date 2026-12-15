@@ -7,7 +7,7 @@ Think of **Judelow + high-craft documentary storytelling**: even while explainin
 ## 1. The Anti-Monotony Alternating Pattern
 
 Follow a strict **no-repeat visual rhythm** across consecutive shots:
-1. **Voxel Reenactment Shot** (e.g., Jimmy at `DeskComputer`, dynamic `three_quarter` / `over_shoulder` pushing across the glowing monitor).
+1. **Voxel Reenactment Shot** (e.g., the subject at `DeskComputer`, dynamic `three_quarter` / `over_shoulder` pushing across the glowing monitor).
 2. **Minecraft + `card` / `split-right` Media** (Minecraft action keeps moving on the left while a real verified photo/3–5s muted video pops in smoothly on the right!).
 3. **Clean `fullscreen` Photo / Short `<=6s` Clip Cutaway** (blurred mirror-fill behind sharp subject, slow Ken Burns `1.0 -> 1.07` zoom, subtle bottom-left source pill, zero distracting HUD clutter).
 4. **Diagram / Scale Minecraft Scene** (`hud` counters racing up, chest vaults stacking `emerald_block` / `gold_block`, multiple villagers reacting — then cut to a **new room/zone**!).
@@ -37,7 +37,7 @@ sb.add_shot(
         "from": 12,                # pops in cleanly at cue frame 12!
         "to": 140,                 # <= 7.0s real clip duration!
         "volume": 0,               # keep muted under narration
-        "caption": "2012 UPLOAD",
+        "caption": "<verified date/label>",
         "label": "Early Clip (Muted Excerpt)",
     }],
 )

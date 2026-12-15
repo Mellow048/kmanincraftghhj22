@@ -56,12 +56,12 @@ TEMPLATE_SCRIPTS = {
         "[06] Nobody leaves him out now, so subscribe for more stories!",
     ],
     "story-time": [
-        "[01] Long before giving millions away, Jimmy uploaded Minecraft clips from his cramped bedroom desk.",
-        "[02] Looking back at his earliest YouTube uploads, barely twelve subscribers watched those rough gaming videos.",
-        "[03] Even with nineteen views online, he stayed glued to that desk studying viral titles till midnight.",
-        "[04] Two years of failing nearly crushed his momentum when cash ran low and friends laughed.",
-        "[05] Then one stubborn counting marathon broke the algorithm and rocketed past a million subscribers.",
-        "[06] Every massive challenge today traces back to one teenager typing alone after shutting the camera off.",
+        "[01] Long before the headlines, [SUBJECT] started out making rough videos from a cramped bedroom desk.",
+        "[02] The earliest uploads barely got noticed — real numbers go here once you verify them in RESEARCH-AND-MEDIA.md.",
+        "[03] Even with a tiny audience, [SUBJECT] stayed at that desk studying titles and thumbnails late into the night.",
+        "[04] After a stretch of failing uploads, momentum nearly broke when money ran low and people doubted the plan.",
+        "[05] Then one stubborn experiment finally broke through and changed the whole trajectory.",
+        "[06] Everything built later still traces back to that one creator typing alone after shutting the camera off.",
     ],
 }
 

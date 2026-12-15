@@ -56,6 +56,8 @@ Stage.write_variant(sets_dir, "town", st.build_voxel("town"), backdrop_seed=19)
 | Situation | 1-Liner Helper | Why It Passes Every Gate |
 |---|---|---|
 | **Interactive 3D Chest** | `open_chest_prop("box", [x, y, z], open_at=4)` | Schema-valid 3D chest prop (`chest=True`) — **NEVER swap a chest for `barrel`!** |
+| **Sliding / Carried 3D Chest** | `spec = chest_carry_slide("box", frm, to, f=6, len=18)` (`raw={"blockProps": [spec]}`) | Visible textured `BlockPropSpec` that moves with the carrier — passes `BARREL_FOR_CHEST` + `validate_block_props` |
+| **Visible Block Props** | `visible_bed`, `visible_vase`, `visible_letter`, `visible_basket`, `visible_key`, `visible_ring`, `visible_rope`, `visible_ladder`, `visible_mirror`, `visible_clock`, `visible_map`, `visible_chest` | Exact renderer-verified `BlockPropSpec` builders using staged `mc_fx_textures.KEYS`; fake carpet beds / invisible block entities are rejected |
 | **Creeper Fleeing a Cat** | `fig, acts = creeper_flee_cat(cr_pos, cat_pos)` | Authentic vanilla `panicJump` + `shock` + sprint retreat away from unhidden cat! |
 | **Front Two-Shot Dialogue** | `d = front_dialogue_pair("hero", p1, "girl", p2)` | Guaranteed camera-friendly 3/4 dialogue (`two_shot`, **never back-of-head**!) |
 | **Kick Door Open (No Air)** | `d = door_kick_open(door_at, actor_pos)` | Pairs `raw["doors"]` swing with `kick` + `reach` acts (blocks `DOOR_MISMATCH`) |
