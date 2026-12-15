@@ -909,6 +909,43 @@ def fixture_v3_lantern_locks(tmp: Path) -> None:
     f_ok, _ = check(p_ok)
     _report("v3_sub30_prefabs_pass", len(f_ok) == 0, "\n  ".join(f_ok))
 
+    # 4. Verify SUBSHOT_FAKE_CUT and tool/helmet props (and 'forgot my helmet' skip)
+    p_tools = _project(
+        tmp,
+        "v3-subshot-tools",
+        [
+            "[01] Everyone panicked until my iron pickaxe struck bedrock!",
+            "[02] I forgot my helmet at home while carrying a water bucket.",
+        ],
+        {
+            "frameworkVersion": 3,
+            "cast": BASE_CAST,
+            "shots": {
+                "01": _shot(
+                    cam={"shots": [{"shot": "three_quarter", "subject": "hero"}, {"shot": "three_quarter", "subject": "hero"}]},
+                    figs={"hero": {"walk": {"via": [[0, 0, 4], [1.2, 0, 4]], "start": 0, "speed": 0.05}}},
+                    acts={"hero": [{"kind": "mine", "f": 4, "len": 24, "target": [1, 0, 2]}]},
+                ),
+                "02": _shot(
+                    cam={"shot": "hero", "subject": "hero"},
+                    figs={"hero": {"walk": {"via": [[1.2, 0, 4], [2.4, 0, 4]], "start": 0, "speed": 0.05}}},
+                    acts={"hero": [{"kind": "wave", "f": 4, "len": 24}]},
+                ),
+            },
+        },
+        duration=4.2,
+    )
+    f_tl, _ = preflight.check_project(p_tools, strict_flag=True, pre_stage=True)
+    jt = "\n".join(f_tl)
+    _report(
+        "v3_subshot_fake_cut_and_tools",
+        "SUBSHOT_FAKE_CUT" in jt
+        and "(pickaxe)" in jt
+        and "(bucket)" in jt
+        and "(helmet)" not in jt,
+        jt,
+    )
+
 
 def main() -> int:
     print("director contract regression suite\n")

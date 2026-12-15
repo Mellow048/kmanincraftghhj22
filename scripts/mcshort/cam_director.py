@@ -536,7 +536,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     tan_h = math.tan(fov * DEG * 0.5)
     d = S["h"] / max(0.15, frac * 2.0 * tan_h)
     if "span" in S:
-        d_span = S["span"] / max(0.2, 1.42 * tan_h * _aspect())
+        d_span = S["span"] / max(0.2, 1.22 * tan_h * _aspect())
         d = max(d, d_span)
     d = max(d, S.get("min_d", 2.0), float(s.get("min_d", 0.0)))
     fa = math.atan2(S["fwd"][0], S["fwd"][2])
@@ -558,7 +558,7 @@ def _shot_target(s: dict, f: float, f0: int, f1: int, keys: dict, heights: dict,
     if not s.get("wipe") and not s.get("keepAngle") and bad_pt(pos):
         found = False
         # Try open front/side angles at current distance before tightening/widening or wrapping around cave walls
-        for scale_d in (1.0, 0.85, 1.12):
+        for scale_d in (1.0, 1.15, 0.85, 1.32):
             for da in (0.0, 28.0, -28.0, 60.0, -60.0, 96.0, -96.0, 140.0, -140.0, 180.0):
                 for de in (0.0, 10.0, 20.0):
                     cp = cand_pos(az + da, min(34.0, el + de), scale_d)
@@ -730,8 +730,15 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         pose = eval_cam(sf)
         new_pos = _unstick_pos(pose["pos"], cells, sf, keys, heights, set_mobs)
         delta = _sub(new_pos, pose["pos"])
-        pose["pos"] = new_pos
-        pose["look"] = _add(pose["look"], delta)
+        if any(abs(v) > 1e-4 for v in delta):
+            if "tgt" in pose:
+                pose = _aim_pose(
+                    new_pos, pose["tgt"], pose["fov"], _aspect(),
+                    pose.get("xndc", 0.0), pose.get("yndc", 0.62), pose.get("roll", 0.0),
+                )
+            else:
+                pose["pos"] = new_pos
+                pose["look"] = _add(pose["look"], delta)
         cam_keys.append(cam(f, pose["pos"], pose["look"], round(pose["fov"], 2), "linear", cut=(f in cut_frames), up=pose.get("up")))
     end_pose = eval_cam(float(n - 1))
     return cam_keys, end_pose, whips

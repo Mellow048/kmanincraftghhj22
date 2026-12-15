@@ -525,6 +525,8 @@ def check_shot(sid, shot, d, nxt, root, step):
     important_fids = ({lead} if lead else set()) | see_ids | tags.framed()
     has_keyed_figs = any(bool(fg["keys"]) for fg in figs.values())
     allow_empty_shot = tags.has("exit") or tags.has("empty_beat") or tags.has("block_ecu")
+    framed_miss = defaultdict(int)
+    framed_total = defaultdict(int)
     samples, open_shares = [], (0.0, 0.0)
     for f in frames:
         c = cam_at(d, f, seed) if d.get("cam") else (moving_cam(setcam, f, n, seed) if setcam else None)
@@ -661,8 +663,15 @@ def check_shot(sid, shot, d, nxt, root, step):
                 iss.add("FAIL", "OUT_OF_SET", fid, f, f"feet ({at[0]:.1f}, {at[1]:.1f}, {at[2]:.1f}) outside the set x {g.bmin[0]}..{g.bmax[0]} z {g.bmin[2]}..{g.bmax[2]}", 1)
                 continue
             # screen box
+            is_framed_now = (f < n) and not tags.has("exit", fid, f) and any(
+                (n_t == "frame" and w_t == fid and (span is None or span[0] <= f <= span[1]))
+                for (n_t, w_t), spans in tags.fig.items() for span in spans
+            )
             feet_p, head_p = V.project(at), V.project([at[0], at[1] + h, at[2]])
             if feet_p is None or head_p is None:
+                if is_framed_now:
+                    framed_total[fid] += 1
+                    framed_miss[fid] += 1
                 if fid == lead:
                     iss.add("FAIL", "BEHIND", fid, f, "the lead figure is behind the lens", 1)
                 elif keyed and (feet_p is not None or head_p is not None or V.depth(at) > -3):
@@ -672,7 +681,12 @@ def check_shot(sid, shot, d, nxt, root, step):
             x0, x1 = min(feet_p[0] - hwf, head_p[0] - hwh), max(feet_p[0] + hwf, head_p[0] + hwh)
             y0, y1 = head_p[1], feet_p[1]
             if x1 < 0 or x0 > 1 or y1 < 0 or y0 > 1:
+                if is_framed_now:
+                    framed_total[fid] += 1
+                    framed_miss[fid] += 1
                 continue                                     # off frame: not shown
+            if is_framed_now:
+                framed_total[fid] += 1
             share = (max(0.0, min(1, x1) - max(0, x0)) / max(1e-6, x1 - x0)) * (max(0.0, min(1, y1) - max(0, y0)) / max(1e-6, y1 - y0))
             # 6 nothing under it / 4 feet
             airborne = s["airborne"] or s["lying"] or tags.has("airborne", fid, f)
@@ -748,6 +762,12 @@ def check_shot(sid, shot, d, nxt, root, step):
                 iss.add("WARN", "SMALL", fid, f, f"lead figure {100 * (y1 - y0):.1f} % of the frame height (< 4 %)", 0.04 - (y1 - y0))
     if not d.get("placeholder"):
         compose_eval(iss, comp, comp_see, samples, open_shares, has_keyed=has_keyed_figs, allow_empty=allow_empty_shot)
+        if not allow_empty_shot:
+            for fid, tot in framed_total.items():
+                if tot >= 2 and framed_miss[fid] / tot > 0.55:
+                    iss.add("FAIL", "SUBJECT_OFFSCREEN", fid, frames[0],
+                            f"framed subject '{fid}' is completely off-screen in {framed_miss[fid]}/{tot} active frames!",
+                            framed_miss[fid] / tot)
     return iss, len(frames)
 
 

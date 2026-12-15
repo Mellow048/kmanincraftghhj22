@@ -1058,19 +1058,43 @@ def auto(sid, prefix=None):
                         break
             if lid and lid in keys:
                 tags.append(f"lead:{lid}")
-            frame_ids: list[str] = []
-            if isinstance(subj, str):
-                if subj.startswith(("two:", "group:")):
-                    frame_ids = [x.strip() for x in subj.split(":", 1)[1].split(",") if x.strip()]
-                elif subj.startswith("face:") and subj[5:] in keys:
-                    frame_ids = [subj[5:]]
-                elif subj in keys:
-                    frame_ids = [subj]
-            elif isinstance(subj, dict) and isinstance(subj.get("targets"), list):
-                frame_ids = [str(x) for x in subj["targets"] if isinstance(x, str) and x in keys]
-            for fid_t in frame_ids:
-                if fid_t in keys and f"frame:{fid_t}" not in tags:
-                    tags.append(f"frame:{fid_t}")
+            def _extract_subjs(sv):
+                if isinstance(sv, str):
+                    if sv.startswith(("two:", "group:")):
+                        return [x.strip() for x in sv.split(":", 1)[1].split(",") if x.strip() and x.strip() in keys]
+                    if sv.startswith("face:") and sv[5:] in keys:
+                        return [sv[5:]]
+                    if sv in keys:
+                        return [sv]
+                elif isinstance(sv, dict) and isinstance(sv.get("targets"), list):
+                    return [str(x) for x in sv["targets"] if isinstance(x, str) and x in keys]
+                return []
+
+            if isinstance(c.get("shots"), list) and c.get("shots"):
+                n_s = N(sid)
+                cur_s = 0
+                raw_sub_s = list(c["shots"])
+                for idx_ss, sp_ss in enumerate(raw_sub_s):
+                    ss_f0 = F(sid, sp_ss.get("start", sp_ss.get("at", cur_s))) if ("start" in sp_ss or "at" in sp_ss) else cur_s
+                    if idx_ss == len(raw_sub_s) - 1 and "end" not in sp_ss:
+                        ss_f1 = n_s - 1
+                    elif "end" in sp_ss:
+                        ss_f1 = F(sid, sp_ss["end"], n_s - 1)
+                    elif "dur" in sp_ss:
+                        ss_f1 = ss_f0 + max(3, int(round(float(sp_ss["dur"]) * 30.0)))
+                    else:
+                        ss_f1 = ss_f0 + max(6, (n_s - 1 - ss_f0) // max(1, len(raw_sub_s) - idx_ss))
+                    ss_f0 = max(0, min(n_s - 2, ss_f0))
+                    ss_f1 = max(ss_f0 + 1, min(n_s - 1, ss_f1))
+                    cur_s = ss_f1
+                    for fid_t in _extract_subjs(sp_ss.get("subject", c.get("subject"))):
+                        tg = f"frame:{fid_t}@{ss_f0}-{ss_f1}"
+                        if tg not in tags:
+                            tags.append(tg)
+            else:
+                for fid_t in _extract_subjs(subj):
+                    if f"frame:{fid_t}" not in tags:
+                        tags.append(f"frame:{fid_t}")
             if tags:
                 d["tags"] = tags
     if s.get("compose"):

@@ -64,7 +64,7 @@ DOC_TRANSITION_RE = re.compile(
     r"\b(?:for example|in other words|as a result|this means that|historically|research shows|studies show|scientists discovered|in summary|to summarize|in conclusion)\b"
 )
 NEGATION_LOOKBACK_RE = re.compile(
-    r"\b(?:nobody|never|didn't|did not|couldn't|could not|wouldn't|would not|don't|do not|can't|cannot|without|instead of)\b[^.!?]{0,24}$"
+    r"\b(?:nobody|never|didn't|did not|couldn't|could not|wouldn't|would not|don't|do not|can't|cannot|without|instead of|forgot|missing|lost)\b[^.!?]{0,24}$"
 )
 ACTION_ITEM_VERBS_RE = re.compile(
     r"\b(?:picked up|grabbed|packed|slipped on|put on|wore|handed|gave(?!\s+(?:a\s+)?thumbs\s+up\b|\s+up\b)|tossed|threw|dropped)\b"
@@ -182,6 +182,20 @@ _PROP_NOUNS: dict[str, tuple[str, ...]] = {
     "soul_lantern": ("lantern", "lanterns"),
     "emerald": ("emerald", "emeralds"),
     "iron_ingot": ("ingot", "iron"),
+    "wooden_pickaxe": ("pickaxe",),
+    "stone_pickaxe": ("pickaxe",),
+    "iron_pickaxe": ("pickaxe",),
+    "diamond_pickaxe": ("pickaxe",),
+    "netherite_pickaxe": ("pickaxe",),
+    "iron_axe": ("axe",),
+    "diamond_axe": ("axe",),
+    "bucket": ("bucket",),
+    "water_bucket": ("bucket",),
+    "lava_bucket": ("bucket",),
+    "milk_bucket": ("bucket",),
+    "potion": ("potion",),
+    "splash_potion": ("potion",),
+    "shield": ("shield",),
 }
 
 _REAR_SHOT_PRESETS = {"follow_rear", "over_shoulder", "ots_left", "ots_right", "ots_dialogue"}
@@ -207,6 +221,13 @@ _NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = 
     ("bed", re.compile(r"\b(?:my|his|her|our|the|a|under\s+the|beside\s+the)\s+beds?\b"), {"bed", "red_bed", "blue_bed", "white_bed", "red_carpet", "white_carpet"}, set()),
     ("desk", re.compile(r"\b(?:my|his|her|our|the|bedroom)\s+desks?\b"), {"spruce_planks", "oak_planks", "oak_slab", "oak_slab_bot", "oak_slab_top", "bookshelf", "computers"}, set()),
     ("porch_rail", re.compile(r"\bporch\s+rails?\b"), {"oak_slab", "oak_slab_bot", "spruce_slab", "oak_planks", "spruce_planks", "cobblestone_wall"}, set()),
+    ("pickaxe", re.compile(r"\b(?:(?:wooden|stone|iron|diamond|netherite|gold(?:en)?)\s+)?pickaxes?\b"), {"wooden_pickaxe", "stone_pickaxe", "iron_pickaxe", "golden_pickaxe", "diamond_pickaxe", "netherite_pickaxe"}, set()),
+    ("axe", re.compile(r"\b(?:(?:wooden|stone|iron|diamond|netherite|gold(?:en)?)\s+)?axes?\b"), {"wooden_axe", "stone_axe", "iron_axe", "golden_axe", "diamond_axe", "netherite_axe"}, set()),
+    ("shovel", re.compile(r"\b(?:(?:wooden|stone|iron|diamond|netherite|gold(?:en)?)\s+)?shovels?\b"), {"wooden_shovel", "stone_shovel", "iron_shovel", "golden_shovel", "diamond_shovel", "netherite_shovel"}, set()),
+    ("bucket", re.compile(r"\b(?:(?:water|lava|milk|powder\s+snow)\s+)?buckets?\b"), {"bucket", "water_bucket", "lava_bucket", "milk_bucket", "powder_snow_bucket", "water_cauldron", "cauldron"}, set()),
+    ("potion", re.compile(r"\b(?:(?:splash|lingering|healing|invisibility|speed)\s+)?potions?\b"), {"potion", "splash_potion", "lingering_potion", "glass_bottle", "brewing_stand"}, set()),
+    ("shield", re.compile(r"\bshields?\b"), {"shield"}, set()),
+    ("helmet", re.compile(r"\b(?:(?:leather|iron|gold(?:en)?|diamond|netherite|chainmail)\s+)?helmets?\b"), {"helmet_armor", "leather_helmet", "iron_helmet", "golden_helmet", "diamond_helmet", "netherite_helmet", "carved_pumpkin"}, set()),
 ]
 
 
@@ -997,6 +1018,21 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             dur = cue_durs.get(sid)
             if dur is not None and dur > 3.8:
                 sub_parts = cam_spec.get("shots") or cam_spec.get("moves") or []
+                if isinstance(cam_spec.get("shots"), list) and len(cam_spec["shots"]) >= 2 and not is_storytime:
+                    _sigs = {
+                        (
+                            str((sp or {}).get("shot") or ""),
+                            str((sp or {}).get("subject") or ""),
+                            (sp or {}).get("azimuth"),
+                            (sp or {}).get("elevation"),
+                        )
+                        for sp in cam_spec["shots"] if isinstance(sp, dict)
+                    }
+                    if len(_sigs) <= 1:
+                        enforce_v3(
+                            f"shot {sid}: SUBSHOT_FAKE_CUT — sub_shots repeats identical shot/subject/angle across {dur:.2f}s! "
+                            "Vary shot preset, subject, or azimuth between sub_shots."
+                        )
                 _has_mid_media = any(
                     isinstance(m, dict) and str(m.get("from", "0")) not in ("0", "")
                     for m in ((sspec.get("raw") or {}).get("media") or [])
@@ -1371,6 +1407,12 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     _shot_asset_tokens.add("lantern")
                 if raw.get("computers"):
                     _shot_asset_tokens.add("computers")
+                for _aseq in (raw.get("armor") or {}).values():
+                    for _ae in (_aseq or []):
+                        if isinstance(_ae, dict):
+                            for _pc in (_ae.get("pieces") or []):
+                                if _pc in ("head", "helmet"):
+                                    _shot_asset_tokens.add("helmet_armor")
                 _shot_mobs_vis = {str((cast_dict.get(_fid) or {}).get("mob") or "") for _fid, _fv in figs.items() if not (_fv or {}).get("hidden")}
                 _shot_asset_tokens |= _shot_mobs_vis
                 for _grp_name, _grp_re, _req_tokens, _req_mobs in _NARRATED_ASSET_GROUPS:
