@@ -1,0 +1,55 @@
+name: Inspect released video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "Public MP4 URL"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download released MP4
+        env:
+          VIDEO_URL: ${{ inputs.video_url }}
+        run: curl -fL --retry 3 "$VIDEO_URL" -o input.mp4
+
+      - name: Probe streams and duration
+        run: |
+          ffprobe -v error -show_format -show_streams -of json input.mp4 | tee probe.json
+
+      - name: Decode and detect visual failures
+        run: |
+          ffmpeg -hide_banner -nostdin -i input.mp4 -an \
+            -vf "blackdetect=d=0.20:pix_th=0.05,freezedetect=n=0.003:d=1.0" \
+            -f null - 2> visual-check.log
+          cat visual-check.log
+
+      - name: Detect audio failures
+        run: |
+          ffmpeg -hide_banner -nostdin -i input.mp4 -vn \
+            -af "silencedetect=noise=-45dB:d=0.5" -f null - 2> audio-check.log
+          cat audio-check.log
+
+      - name: Extract contact sheet
+        run: |
+          ffmpeg -hide_banner -loglevel error -i input.mp4 \
+            -vf "fps=1,scale=270:480,tile=4x4:padding=4:margin=4" \
+            -frames:v 1 contact-sheet.png
+
+      - name: Upload inspection results
+        uses: actions/upload-artifact@v4
+        with:
+          name: released-video-inspection
+          path: |
+            probe.json
+            visual-check.log
+            audio-check.log
+            contact-sheet.png
+          retention-days: 7
