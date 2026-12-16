@@ -206,7 +206,7 @@ def build_porch_night(*, lantern: bool, sky: str, seed: int) -> tuple[Stage, dic
         "porch_ground_r": [dx + 2.2, 0.0, 2.4],
         "porch_lantern": hero["lantern"],
         "porch_hang": [dx + 0.5, 2.2, 0.15],
-        "porch_crate_l_block": [dx - 1.0, 0.0, 0.5],
+        "porch_crate_l_block": [dx - 0.5, 0.0, 0.5],
         "porch_crate_r_block": [dx + 1.5, 0.0, 0.5],
         "porch_dx": float(dx),
     }
@@ -243,7 +243,8 @@ def build_sets(proj_dir: Path) -> None:
     shot_sets = {
         **{f"{i:02d}": "lane-sunset" for i in (1, 2, 3)},
         **{f"{i:02d}": "creek-sunset" for i in (4, 5)},
-        **{f"{i:02d}": "lane-lit" for i in (6, 7, 8, 9)},
+        **{f"{i:02d}": "lane-lit" for i in (6, 7, 8)},
+        "09": "lane-dusk2",
         **{f"{i:02d}": "lane-dusk2" for i in (10, 11, 12, 13)},
         **{f"{i:02d}": "lane-dark" for i in (14, 15)},
         **{f"{i:02d}": "porch-night" for i in (16, 17, 18, 19, 20, 21)},

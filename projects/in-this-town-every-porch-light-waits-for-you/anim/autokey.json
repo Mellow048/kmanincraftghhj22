@@ -1,7 +1,7 @@
 {
  "frameworkVersion": 3,
  "continuous": true,
- "maxCuts": 3,
+ "maxCuts": 32,
  "shader": "default",
  "cameraStyle": "in-this-town",
  "captions": {
@@ -17,505 +17,332 @@
    "skin": "wide/itt_red",
    "h": 1.8
   },
-  "girl": {
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  },
+  "kid-girl": {
    "mob": "player",
    "skin": "wide/itt_girl",
-   "h": 1.8
+   "h": 1.5,
+   "scale": 0.84
   },
-  "rival": {
+  "kid-boy": {
    "mob": "player",
-   "skin": "wide/server_bully",
-   "h": 1.8
-  },
-  "eld1": {
-   "mob": "villager",
-   "overlays": [
-    "type/plains",
-    "profession/librarian"
-   ],
-   "h": 1.95
+   "skin": "wide/server_friend_a",
+   "h": 1.35,
+   "scale": 0.75
   }
  },
  "shots": {
   "01": {
-   "set": "scene-a",
+   "set": "lane-sunset",
    "cam": {
-    "shot": "three_quarter",
-    "subject": "two:hero,girl",
-    "headroom": 0.19,
-    "elevation": 6,
-    "min_d": 3.2
-   },
-   "figs": {
-    "hero": {
-     "at": [
-      -18.2,
-      0.0,
-      4.4
+    "shot": "wide",
+    "subject": {
+     "targets": [
+      "hero",
+      "kid-girl",
+      "kid-boy"
      ],
-     "facing": -75,
-     "look": "girl"
+     "facing": 0.0,
+     "pad": 0.35
     },
-    "girl": {
-     "at": [
-      -15.8,
-      0.0,
-      4.6
-     ],
-     "facing": 85,
-     "look": "hero"
-    },
-    "eld1": {
-     "at": [
-      0.2,
-      0.0,
-      4.8
-     ],
-     "facing": 70,
-     "look": "hero"
-    }
-   },
-   "acts": {
-    "hero": [
-     {
-      "kind": "point",
-      "f": 8,
-      "target": [
-       -17.5,
-       0.0,
-       4.6
-      ],
-      "len": 24
-     },
-     {
-      "kind": "expr",
-      "f": 10,
-      "expr": "worried"
-     }
-    ],
-    "girl": [
-     {
-      "kind": "talk",
-      "f": 4,
-      "len": 30
-     }
-    ]
-   },
-   "raw": {
-    "doors": [
-     {
-      "at": [
-       -19,
-       0,
-       0
-      ],
-      "hinge": "-x",
-      "opens": "+z",
-      "open": [
-       [
-        0,
-        1
-       ]
-      ]
-     }
-    ],
-    "worldMarks": [
-     {
-      "at": [
-       -17.0,
-       2.3,
-       4.5
-      ],
-      "text": "?",
-      "color": "#38bdf8",
-      "scale": 1.15,
-      "from": 8
-     }
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "hero"
-     },
-     {
-      "id": "girl"
-     }
-    ]
-   },
-   "frame": [
-    "hero",
-    "girl"
-   ]
-  },
-  "02": {
-   "set": "scene-a",
-   "cam": {
-    "shot": "two_shot",
-    "subject": "two:hero,girl",
     "headroom": 0.28,
-    "elevation": 5,
+    "azimuth": 24,
+    "azimuthTo": 16,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 52,
+    "fovTo": 50,
     "min_d": 3.2,
-    "blend": 0.22
+    "shots": [
+     {
+      "shot": "wide",
+      "move": "push",
+      "subject": {
+       "targets": [
+        "hero",
+        "kid-girl",
+        "kid-boy"
+       ],
+       "facing": 0.0,
+       "pad": 0.35
+      },
+      "start": 0,
+      "end": 64,
+      "azimuth": 24,
+      "azimuthTo": 16,
+      "elevation": 10,
+      "elevationTo": 8,
+      "fov": 52,
+      "fovTo": 50
+     },
+     {
+      "shot": "medium",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "hero",
+        "kid-girl",
+        "kid-boy"
+       ],
+       "facing": 0.0,
+       "pad": 0.38
+      },
+      "start": 64,
+      "end": "end",
+      "azimuth": 8,
+      "azimuthTo": 0,
+      "elevation": 8,
+      "elevationTo": 6,
+      "fov": 46,
+      "fovTo": 44
+     }
+    ]
    },
    "figs": {
     "hero": {
      "walk": {
       "via": [
        [
-        -18.2,
+        8.6,
         0.0,
-        4.4
+        5.9
        ],
        [
-        -17.4,
+        10.2,
         0.0,
-        4.5
+        5.6
        ]
       ],
-      "start": 0,
       "speed": 0.05
      },
-     "facing": -85.0,
-     "look": "girl",
+     "facing": -100.6,
+     "look": "kid-girl",
      "at": [
-      -18.2,
+      8.6,
       0.0,
-      4.4
+      5.9
      ]
     },
-    "girl": {
+    "kid-girl": {
      "at": [
-      -15.8,
+      11.5,
       0.0,
-      4.6
+      1.6
      ],
-     "facing": 85,
+     "facing": 18.0,
      "look": "hero"
     },
-    "eld1": {
+    "kid-boy": {
      "at": [
-      0.2,
+      13.0,
       0.0,
-      4.8
+      1.8
      ],
-     "facing": 75,
+     "facing": 36.4,
      "look": "hero"
-    }
-   },
-   "props": [
-    {
-     "id": "emerald-gem",
-     "item": "emerald",
-     "heldBy": "hero"
-    }
-   ],
-   "acts": {
-    "girl": [
-     {
-      "kind": "present",
-      "f": 6,
-      "len": 24,
-      "target": [
-       -17.4,
-       1.1,
-       4.5
-      ]
-     },
-     {
-      "kind": "expr",
-      "f": 14,
-      "expr": "happy"
-     }
-    ],
-    "hero": [
-     {
-      "kind": "reach",
-      "f": 12,
-      "len": 22,
-      "target": [
-       -15.8,
-       0.0,
-       4.6
-      ]
-     },
-     {
-      "kind": "nod",
-      "f": 24,
-      "n": 2
-     }
-    ]
-   },
-   "raw": {
-    "tags": [
-     "exit:hero@0-18",
-     "exit:girl@0-18",
-     "exit:eld1@0-18"
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "hero",
-      "f": [
-       8,
-       "end"
-      ]
-     },
-     {
-      "id": "girl",
-      "f": [
-       8,
-       "end"
-      ]
-     }
-    ],
-    "open": false
-   },
-   "frame": [
-    "hero",
-    "girl"
-   ]
-  },
-  "03": {
-   "set": "scene-b",
-   "cam": {
-    "shot": "over_shoulder",
-    "subject": "two:hero,rival",
-    "headroom": 0.19,
-    "elevation": 6,
-    "min_d": 3.2
-   },
-   "figs": {
-    "hero": {
-     "at": [
-      50.8,
-      0.0,
-      4.6
-     ],
-     "facing": -85,
-     "look": "rival"
-    },
-    "rival": {
-     "walk": {
-      "via": [
-       [
-        54.6,
-        0.0,
-        4.7
-       ],
-       [
-        52.6,
-        0.0,
-        4.6
-       ]
-      ],
-      "start": 0,
-      "speed": 0.06
-     },
-     "facing": 85.0,
-     "look": "hero",
-     "at": [
-      54.6,
-      0.0,
-      4.7
-     ]
     }
    },
    "cut": true,
-   "props": [
-    {
-     "id": "emerald-gem",
-     "item": "emerald",
-     "heldBy": "hero"
-    }
-   ],
    "acts": {
-    "rival": [
+    "hero": [
      {
-      "kind": "point",
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": 41,
+      "len": 24
+     }
+    ],
+    "kid-girl": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Lily",
+      "len": 999
+     },
+     {
+      "kind": "wave",
       "f": 10,
-      "target": [
-       50.8,
-       0.0,
-       4.6
-      ],
+      "len": 26
+     },
+     {
+      "kind": "bounce",
+      "f": 22,
       "len": 28
      },
      {
       "kind": "expr",
-      "f": 8,
-      "expr": "angry"
+      "f": 0,
+      "expr": "happy"
      }
     ],
-    "hero": [
+    "kid-boy": [
      {
-      "kind": "headDrop",
-      "f": 12,
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "bounce",
+      "f": 6,
+      "len": 26
+     },
+     {
+      "kind": "wave",
+      "f": 24,
       "len": 24
      },
      {
       "kind": "expr",
-      "f": 10,
-      "expr": "worried"
-     }
-    ]
-   },
-   "compose": {
-    "see": [
-     {
-      "id": "hero"
-     },
-     {
-      "id": "rival"
-     }
-    ]
-   },
-   "frame": [
-    "hero",
-    "rival"
-   ]
-  },
-  "04": {
-   "set": "scene-b",
-   "cam": {
-    "shot": "hero",
-    "subject": "two:hero,rival",
-    "headroom": 0.19,
-    "elevation": 6,
-    "min_d": 3.2,
-    "blend": 0.22
-   },
-   "figs": {
-    "hero": {
-     "at": [
-      50.8,
-      0.0,
-      4.6
-     ],
-     "facing": -55,
-     "look": "rival"
-    },
-    "rival": {
-     "at": [
-      52.6,
-      0.0,
-      4.6
-     ],
-     "facing": 85,
-     "look": "hero"
-    }
-   },
-   "props": [
-    {
-     "id": "emerald-gem",
-     "item": "emerald",
-     "heldBy": "hero"
-    }
-   ],
-   "acts": {
-    "hero": [
-     {
-      "kind": "talk",
-      "f": 4,
-      "len": 32
-     },
-     {
-      "kind": "headShake",
-      "f": 12
-     },
-     {
-      "kind": "expr",
-      "f": 8,
-      "expr": "worried"
-     }
-    ],
-    "rival": [
-     {
-      "kind": "armsCrossed",
-      "f": 8,
-      "len": 30
+      "f": 0,
+      "expr": "happy"
      }
     ]
    },
    "raw": {
-    "tags": [
-     "exit:hero@0-18",
-     "exit:rival@0-18"
-    ]
+    "bursts": [
+     {
+      "f": 41,
+      "at": [
+       12.5,
+       2.45,
+       -1.45
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.8
+     },
+     {
+      "f": 64,
+      "at": [
+       24.5,
+       2.45,
+       -0.45
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.6
+     },
+     {
+      "f": 76,
+      "at": [
+       15.0,
+       2.4,
+       4.6
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.6
+     }
+    ],
+    "sunDisc": {
+     "size": 1.0
+    }
    },
    "compose": {
     "see": [
      {
       "id": "hero",
       "f": [
-       8,
-       "end"
+       0,
+       64
       ]
      },
      {
-      "id": "rival",
+      "id": "kid-girl",
       "f": [
-       8,
-       "end"
+       0,
+       64
+      ]
+     },
+     {
+      "id": "kid-boy",
+      "f": [
+       0,
+       64
       ]
      }
-    ],
-    "open": false
+    ]
    },
    "frame": [
     "hero",
-    "rival"
-   ]
+    "kid-girl",
+    "kid-boy"
+   ],
+   "fit": false
   },
-  "05": {
-   "set": "scene-c",
+  "02": {
+   "set": "lane-sunset",
    "cam": {
-    "shot": "high_angle",
+    "shot": "three_quarter",
     "subject": {
      "targets": [
-      "hero",
-      "girl"
+      "hero"
      ],
-     "pad": 1.6
+     "facing": 0.0,
+     "pad": 0.28
     },
     "headroom": 0.19,
-    "elevation": 20,
+    "azimuth": -22,
+    "azimuthTo": -14,
+    "elevation": 9,
+    "elevationTo": 7,
+    "fov": 46,
+    "fovTo": 44,
     "min_d": 3.2
    },
    "figs": {
     "hero": {
-     "at": [
-      90.8,
-      0.0,
-      4.5
-     ],
-     "facing": -85,
-     "look": "girl"
-    },
-    "girl": {
      "walk": {
       "via": [
        [
-        95.0,
+        8.6,
         0.0,
-        4.6
+        6.1
        ],
        [
-        93.2,
+        2.2,
         0.0,
-        4.5
+        4.9
        ]
       ],
-      "start": 0,
-      "speed": 0.075
+      "speed": 0.085
      },
-     "facing": 85.0,
-     "look": "hero",
+     "facing": 100.6,
+     "look": [
+      1.5,
+      1.6,
+      2.5
+     ],
      "at": [
-      95.0,
+      8.6,
       0.0,
-      4.6
+      6.1
      ]
     }
    },
@@ -523,59 +350,172 @@
    "acts": {
     "hero": [
      {
-      "kind": "panicJump",
-      "f": 14,
-      "len": 12
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "len": 20
      },
      {
       "kind": "expr",
-      "f": 12,
-      "expr": "shock"
-     }
-    ],
-    "girl": [
+      "f": 0,
+      "expr": "happy"
+     },
      {
-      "kind": "expr",
-      "f": 16,
-      "expr": "sad"
+      "kind": "nod",
+      "f": 50,
+      "n": 2
+     },
+     {
+      "kind": "lookUp",
+      "f": 55,
+      "len": 22
      }
     ]
    },
    "raw": {
-    "blockfx": [
+    "glints": [
      {
-      "from": [
-       90,
-       -1,
-       3
-      ],
-      "to": [
-       93,
-       -1,
-       5
-      ],
-      "taps": [
-       10
-      ],
-      "glassy": 14,
-      "stagger": 4
+      "actor": "hero",
+      "f": 50,
+      "mode": "joy"
      }
     ],
-    "outlines": [
+    "sunDisc": {
+     "size": 1.0
+    }
+   },
+   "compose": {
+    "see": [
      {
-      "from": [
-       90,
-       -1,
-       3
-      ],
-      "to": [
-       93,
-       -1,
-       5
-      ],
-      "color": "#38bdf8",
-      "f": 10,
-      "width": 0.04
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "03": {
+   "set": "lane-sunset",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "targets": [
+      "hero",
+      "kid-girl",
+      "kid-boy"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": 4,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      4.6
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "kid-girl": {
+     "at": [
+      -1.1,
+      0.0,
+      5.0
+     ],
+     "facing": -102.5,
+     "look": "hero"
+    },
+    "kid-boy": {
+     "at": [
+      2.3,
+      0.0,
+      5.0
+     ],
+     "facing": 104.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "patChest",
+      "f": 11,
+      "len": 24
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 54,
+      "len": 9999
+     },
+     {
+      "kind": "headShake",
+      "f": 58,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 58,
+      "expr": "excited"
+     }
+    ],
+    "kid-girl": [
+     {
+      "kind": "bounce",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-boy": [
+     {
+      "kind": "wave",
+      "f": 14,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 11,
+      "mode": "tink"
      }
     ]
    },
@@ -585,98 +525,6327 @@
       "id": "hero"
      },
      {
-      "id": "girl"
+      "id": "kid-girl"
+     },
+     {
+      "id": "kid-boy"
      }
     ]
    },
    "frame": [
     "hero",
-    "girl"
+    "kid-girl",
+    "kid-boy"
    ],
    "fit": false
   },
-  "06": {
-   "set": "scene-c",
+  "04": {
+   "set": "creek-sunset",
    "cam": {
-    "shot": "two_shot",
-    "subject": "two:hero,girl",
-    "headroom": 0.28,
-    "elevation": 5,
-    "min_d": 3.2,
-    "blend": 0.22
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -58,
+    "azimuthTo": -46,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
    },
    "figs": {
     "hero": {
      "at": [
-      90.8,
+      80.5,
       0.0,
-      4.5
+      12.6
      ],
-     "facing": -85,
-     "look": "girl"
-    },
-    "girl": {
-     "at": [
-      93.2,
-      0.0,
-      4.5
-     ],
-     "facing": 85,
-     "look": "hero"
+     "facing": 155.3,
+     "look": [
+      77.0,
+      0.3,
+      5.2
+     ]
     }
    },
+   "cut": true,
    "acts": {
     "hero": [
      {
-      "kind": "kneel",
-      "f": 4,
-      "len": 20
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
      },
      {
       "kind": "present",
-      "f": 16,
-      "len": 26,
+      "f": 48,
+      "len": 12,
       "target": [
-       93.2,
-       0.0,
-       4.5
+       77.6,
+       0.5,
+       6.4
       ]
-     }
-    ],
-    "girl": [
-     {
-      "kind": "expr",
-      "f": 18,
-      "expr": "happy_tears"
      },
      {
-      "kind": "nod",
-      "f": 22,
-      "n": 2
+      "kind": "present",
+      "f": 60,
+      "len": 12,
+      "target": [
+       75.8,
+       0.5,
+       4.6
+      ]
+     },
+     {
+      "kind": "present",
+      "f": 72,
+      "len": 12,
+      "target": [
+       78.4,
+       0.5,
+       5.8
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
      }
     ]
    },
    "raw": {
     "items": [
      {
-      "item": "emerald",
+      "item": "cobblestone",
       "from": [
-       91.2,
-       1.1,
-       4.5
+       80.1,
+       1.15,
+       11.4
       ],
       "land": [
-       92.8,
-       1.1,
-       4.5
+       77.6,
+       0.05,
+       6.2
       ],
-      "f": 16,
-      "toss": 6
+      "f": 52,
+      "toss": 10,
+      "until": 68
+     },
+     {
+      "item": "cobblestone",
+      "from": [
+       80.1,
+       1.15,
+       11.4
+      ],
+      "land": [
+       75.8,
+       0.05,
+       4.4
+      ],
+      "f": 64,
+      "toss": 10,
+      "until": 80
+     },
+     {
+      "item": "cobblestone",
+      "from": [
+       80.1,
+       1.15,
+       11.4
+      ],
+      "land": [
+       78.4,
+       0.05,
+       5.6
+      ],
+      "f": 76,
+      "toss": 10,
+      "until": 92
      }
     ],
-    "tags": [
-     "exit:hero@0-18",
-     "exit:girl@0-18"
+    "bursts": [
+     {
+      "f": 62,
+      "at": [
+       77.6,
+       0.05,
+       6.2
+      ],
+      "colors": [
+       "#d6f1ff",
+       "#ffffff",
+       "#8bd0ff"
+      ],
+      "n": 10,
+      "speed": 1.5
+     },
+     {
+      "f": 74,
+      "at": [
+       75.8,
+       0.05,
+       4.4
+      ],
+      "colors": [
+       "#d6f1ff",
+       "#ffffff",
+       "#8bd0ff"
+      ],
+      "n": 10,
+      "speed": 1.5
+     },
+     {
+      "f": 86,
+      "at": [
+       78.4,
+       0.05,
+       5.6
+      ],
+      "colors": [
+       "#d6f1ff",
+       "#ffffff",
+       "#8bd0ff"
+      ],
+      "n": 10,
+      "speed": 1.5
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "05": {
+   "set": "creek-sunset",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.28
+    },
+    "headroom": 0.28,
+    "azimuth": 36,
+    "azimuthTo": 26,
+    "elevation": 9,
+    "elevationTo": 8,
+    "fov": 50,
+    "fovTo": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      80.5,
+      0.0,
+      12.6
+     ],
+     "facing": 12,
+     "look": [
+      77.0,
+      1.6,
+      4.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 4,
+      "len": 26
+     },
+     {
+      "kind": "present",
+      "f": 12,
+      "len": 18,
+      "target": [
+       78.6,
+       1.8,
+       3.0
+      ]
+     },
+     {
+      "kind": "doubleTake",
+      "f": 33,
+      "len": 16
+     },
+     {
+      "kind": "wriggle",
+      "f": 45,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "cycle": [
+     [
+      0,
+      0.44
+     ],
+     [
+      37,
+      0.5
+     ],
+     [
+      74,
+      0.6
+     ]
+    ],
+    "sunDisc": {
+     "size": 1.0
+    },
+    "bursts": [
+     {
+      "f": 20,
+      "at": [
+       76.0,
+       0.4,
+       4.0
+      ],
+      "colors": [
+       "#ffb347",
+       "#ffd98a",
+       "#ffffff"
+      ],
+      "n": 10,
+      "speed": 1.4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "06": {
+   "set": "lane-lit",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.3
+    },
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": -8,
+    "elevation": 12,
+    "elevationTo": 10,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.3
+     ],
+     "facing": -12,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 7,
+      "len": 16
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral"
+     },
+     {
+      "kind": "expr",
+      "f": 52,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 63,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 52,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 14,
+      "speed": 1.8
+     },
+     {
+      "f": 61,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.5
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 61,
+      "mode": "realise"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "07": {
+   "set": "lane-lit",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "hero",
+      "mom"
+     ],
+     "facing": 0.0,
+     "pad": 0.32
+    },
+    "headroom": 0.28,
+    "azimuth": 14,
+    "azimuthTo": 8,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        5.2
+       ],
+       [
+        0.2,
+        0.0,
+        4.0
+       ]
+      ],
+      "speed": 0.05
+     },
+     "facing": -85.4,
+     "look": "mom",
+     "at": [
+      -1.8,
+      0.0,
+      5.2
+     ]
+    },
+    "mom": {
+     "at": [
+      2.05,
+      0.0,
+      4.15
+     ],
+     "facing": 94.6,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "wriggle",
+      "f": 36,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headShake",
+      "f": 40,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 2,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "mom"
+   ],
+   "fit": false
+  },
+  "08": {
+   "set": "lane-lit",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "hero",
+      "mom"
+     ],
+     "facing": 0.0,
+     "pad": 0.3
+    },
+    "headroom": 0.28,
+    "azimuth": -16,
+    "azimuthTo": -8,
+    "elevation": 7,
+    "elevationTo": 5,
+    "fov": 44,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.2,
+      0.0,
+      4.0
+     ],
+     "facing": -85.4,
+     "look": "mom"
+    },
+    "mom": {
+     "at": [
+      2.05,
+      0.0,
+      4.15
+     ],
+     "facing": 94.6,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 26,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry"
+     },
+     {
+      "kind": "expr",
+      "f": 60,
+      "expr": "worried"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 54,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 0,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 6,
+      "speed": 1.2
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "mom"
+   ],
+   "fit": false
+  },
+  "09": {
+   "set": "lane-dusk2",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 90.0,
+     "pad": 0.28
+    },
+    "headroom": 0.19,
+    "azimuth": -26,
+    "azimuthTo": -18,
+    "elevation": 9,
+    "elevationTo": 7,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.15,
+      0.0,
+      2.05
+     ],
+     "facing": 161.1,
+     "look": [
+      0.5,
+      2.1,
+      0.25
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "punch",
+      "f": 3,
+      "len": 14,
+      "target": [
+       0.5,
+       2.15,
+       0.25
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry"
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "lantern",
+      "from": [
+       0.5,
+       2.15,
+       0.4
+      ],
+      "land": [
+       2.0,
+       0.15,
+       3.9
+      ],
+      "f": 8,
+      "toss": 16,
+      "until": 38
+     }
+    ],
+    "bursts": [
+     {
+      "f": 10,
+      "at": [
+       0.5,
+       2.15,
+       0.35
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 14,
+      "speed": 2.0
+     },
+     {
+      "f": 14,
+      "at": [
+       0.5,
+       2.05,
+       0.4
+      ],
+      "colors": [
+       "#8a8f99",
+       "#5b616c",
+       "#3a3f47"
+      ],
+      "n": 10,
+      "speed": 1.8
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.5,
+         2.3,
+         0.02
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.42,
+         0.08,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#2a2d34"
+       },
+       {
+        "size": [
+         0.07,
+         0.22,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.04,
+         0.06
+        ],
+        "color": "#1c1f24"
+       },
+       {
+        "size": [
+         0.12,
+         0.05,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.22,
+         0.06
+        ],
+        "color": "#1c1f24"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "10": {
+   "set": "lane-dusk2",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero",
+      "mom"
+     ],
+     "facing": 0.0,
+     "pad": 0.3
+    },
+    "headroom": 0.19,
+    "azimuth": -14,
+    "azimuthTo": -6,
+    "elevation": 13,
+    "elevationTo": 11,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.6,
+      0.0,
+      2.5
+     ],
+     "facing": -39.0,
+     "look": [
+      1.45,
+      0.2,
+      3.55
+     ]
+    },
+    "mom": {
+     "at": [
+      2.35,
+      0.0,
+      2.3
+     ],
+     "facing": 56.3,
+     "look": [
+      1.3,
+      0.3,
+      3.4
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 16,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "sigh",
+      "f": 6,
+      "len": 22
+     },
+     {
+      "kind": "headDrop",
+      "f": 18,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 8,
+      "at": [
+       1.55,
+       0.25,
+       3.55
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 14,
+      "speed": 1.9
+     },
+     {
+      "f": 11,
+      "at": [
+       1.55,
+       0.3,
+       3.55
+      ],
+      "colors": [
+       "#8a8f99",
+       "#5b616c",
+       "#3a3f47"
+      ],
+      "n": 12,
+      "speed": 1.9
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.45,
+         0.02,
+         3.52
+        ],
+        "facing": 0.0,
+        "rot": [
+         0.0,
+         0.0,
+         22.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.34,
+         0.07,
+         0.34
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#24272d"
+       },
+       {
+        "size": [
+         0.3,
+         0.06,
+         0.3
+        ],
+        "off": [
+         0.05,
+         0.24,
+         0.0
+        ],
+        "color": "#30343b"
+       },
+       {
+        "size": [
+         0.05,
+         0.2,
+         0.05
+        ],
+        "off": [
+         -0.13,
+         0.07,
+         0.13
+        ],
+        "color": "#3b4049"
+       },
+       {
+        "size": [
+         0.05,
+         0.2,
+         0.05
+        ],
+        "off": [
+         0.13,
+         0.07,
+         0.13
+        ],
+        "color": "#3b4049"
+       },
+       {
+        "size": [
+         0.05,
+         0.2,
+         0.05
+        ],
+        "off": [
+         -0.13,
+         0.07,
+         -0.13
+        ],
+        "color": "#3b4049"
+       },
+       {
+        "size": [
+         0.13,
+         0.16,
+         0.03
+        ],
+        "off": [
+         -0.04,
+         0.07,
+         0.15
+        ],
+        "color": "#ffd36a"
+       },
+       {
+        "size": [
+         0.1,
+         0.11,
+         0.03
+        ],
+        "off": [
+         0.09,
+         0.07,
+         0.14
+        ],
+        "color": "#8a6a3a"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.95,
+         0.02,
+         3.35
+        ],
+        "facing": 0.0,
+        "rot": [
+         0.0,
+         20.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.14,
+         0.03,
+         0.09
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#ffcf6a"
+       },
+       {
+        "size": [
+         0.09,
+         0.03,
+         0.07
+        ],
+        "off": [
+         0.22,
+         0.0,
+         0.12
+        ],
+        "color": "#5b616c"
+       },
+       {
+        "size": [
+         0.11,
+         0.025,
+         0.06
+        ],
+        "off": [
+         -0.2,
+         0.0,
+         0.16
+        ],
+        "color": "#ffd36a"
+       },
+       {
+        "size": [
+         0.07,
+         0.04,
+         0.07
+        ],
+        "off": [
+         0.1,
+         0.0,
+         -0.16
+        ],
+        "color": "#2b2e36"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.5,
+         2.3,
+         0.02
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.42,
+         0.08,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#2a2d34"
+       },
+       {
+        "size": [
+         0.07,
+         0.22,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.04,
+         0.06
+        ],
+        "color": "#1c1f24"
+       },
+       {
+        "size": [
+         0.12,
+         0.05,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.22,
+         0.06
+        ],
+        "color": "#1c1f24"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "mom"
+   ],
+   "fit": false
+  },
+  "11": {
+   "set": "lane-dusk2",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.3
+    },
+    "headroom": 0.19,
+    "azimuth": 16,
+    "azimuthTo": 6,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 44,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      2.6
+     ],
+     "facing": -35,
+     "look": [
+      7.5,
+      1.2,
+      5.6
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "wriggle",
+      "f": 41,
+      "len": 22
+     },
+     {
+      "kind": "headShake",
+      "f": 49,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral"
+     },
+     {
+      "kind": "expr",
+      "f": 49,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.5,
+         2.3,
+         0.02
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.42,
+         0.08,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#2a2d34"
+       },
+       {
+        "size": [
+         0.07,
+         0.22,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.04,
+         0.06
+        ],
+        "color": "#1c1f24"
+       },
+       {
+        "size": [
+         0.12,
+         0.05,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.22,
+         0.06
+        ],
+        "color": "#1c1f24"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "12": {
+   "set": "lane-dusk2",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "targets": [
+      "hero",
+      "kid-girl",
+      "kid-boy"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.28,
+    "azimuth": 26,
+    "azimuthTo": 18,
+    "elevation": 12,
+    "elevationTo": 10,
+    "fov": 52,
+    "fovTo": 50,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      9.4,
+      0.0,
+      4.7
+     ],
+     "facing": -100,
+     "look": [
+      11.5,
+      1.5,
+      2.0
+     ]
+    },
+    "kid-girl": {
+     "at": [
+      11.5,
+      0.0,
+      2.0
+     ],
+     "facing": -10,
+     "look": "cam"
+    },
+    "kid-boy": {
+     "at": [
+      12.9,
+      0.0,
+      2.3
+     ],
+     "facing": 12,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 31,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "kid-girl": [
+     {
+      "kind": "bounce",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-boy": [
+     {
+      "kind": "wave",
+      "f": 18,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 6,
+      "at": [
+       12.5,
+       2.45,
+       -1.45
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.8
+     },
+     {
+      "f": 31,
+      "at": [
+       24.5,
+       2.45,
+       -0.45
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.6
+     },
+     {
+      "f": 41,
+      "at": [
+       15.0,
+       2.4,
+       4.6
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.6
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "kid-girl"
+     },
+     {
+      "id": "kid-boy"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "kid-girl",
+    "kid-boy"
+   ],
+   "fit": false
+  },
+  "13": {
+   "set": "lane-dusk2",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.25
+    },
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": -8,
+    "elevation": 13,
+    "elevationTo": 11,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.2,
+      0.0,
+      2.1
+     ],
+     "facing": -10,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 26
+     },
+     {
+      "kind": "headDrop",
+      "f": 23,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 23,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.5,
+         2.3,
+         0.02
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.42,
+         0.08,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#2a2d34"
+       },
+       {
+        "size": [
+         0.07,
+         0.22,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.04,
+         0.06
+        ],
+        "color": "#1c1f24"
+       },
+       {
+        "size": [
+         0.12,
+         0.05,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.22,
+         0.06
+        ],
+        "color": "#1c1f24"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 23,
+      "mode": "hurt"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "14": {
+   "set": "lane-dark",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.28
+    },
+    "headroom": 0.28,
+    "azimuth": -26,
+    "azimuthTo": -16,
+    "elevation": 12,
+    "elevationTo": 10,
+    "fov": 50,
+    "fovTo": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      3.4
+     ],
+     "facing": 8,
+     "look": [
+      0.8,
+      0.4,
+      4.8
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 11,
+      "len": 30
+     },
+     {
+      "kind": "wriggle",
+      "f": 48,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "15": {
+   "set": "lane-dark",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "face:hero",
+    "headroom": 0.19,
+    "azimuth": 14,
+    "azimuthTo": 2,
+    "elevation": 5,
+    "elevationTo": 4,
+    "fov": 42,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      3.4
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 22,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "wriggle",
+      "f": 12,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 18,
+      "mode": "hurt"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "16": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.28
+    },
+    "headroom": 0.19,
+    "azimuth": 15,
+    "azimuthTo": 6,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 44,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      70.4,
+      0.0,
+      2.7
+     ],
+     "facing": 6,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 9,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "expr",
+      "f": 9,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "17": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "hero",
+      "mom"
+     ],
+     "facing": 0.0,
+     "pad": 0.32
+    },
+    "headroom": 0.28,
+    "azimuth": 12,
+    "azimuthTo": 6,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 50,
+    "fovTo": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      70.5,
+      0.0,
+      2.9
+     ],
+     "facing": 105.9,
+     "look": "mom"
+    },
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        67.5,
+        0.0,
+        2.6
+       ],
+       [
+        69.1,
+        0.0,
+        2.5
+       ]
+      ],
+      "speed": 0.05
+     },
+     "facing": -93.6,
+     "look": "hero",
+     "at": [
+      67.5,
+      0.0,
+      2.6
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 8,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 48,
+      "expr": "worried"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "nod",
+      "f": 23,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         66.9,
+         0.03,
+         2.75
+        ],
+        "facing": 0.0,
+        "rot": [
+         0.0,
+         0.0,
+         14.0
+        ]
+       },
+       {
+        "f": 38,
+        "at": [
+         67.95,
+         0.03,
+         2.65
+        ],
+        "facing": 0.0,
+        "rot": [
+         0.0,
+         0.0,
+         11.0
+        ]
+       },
+       {
+        "f": 76,
+        "at": [
+         68.5,
+         0.03,
+         2.6
+        ],
+        "facing": 0.0,
+        "rot": [
+         0.0,
+         0.0,
+         8.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 48,
+      "at": [
+       68.9,
+       1.5,
+       2.5
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     },
+     {
+      "f": 62,
+      "at": [
+       68.5,
+       1.5,
+       2.5
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     }
+    ],
+    "held": {
+     "mom": [
+      {
+       "f": 0,
+       "item": "fx:lantern"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "mom"
+   ],
+   "fit": false
+  },
+  "18": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "mom",
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": -8,
+    "elevation": 9,
+    "elevationTo": 7,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      69.5,
+      1.0,
+      0.5
+     ],
+     "facing": -105.5,
+     "look": [
+      70.4,
+      2.2,
+      0.1
+     ]
+    },
+    "hero": {
+     "at": [
+      71.6,
+      0.0,
+      2.9
+     ],
+     "facing": 75,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "climb",
+      "f": 12,
+      "len": 18
+     },
+     {
+      "kind": "reach",
+      "f": 19,
+      "len": 9999,
+      "target": [
+       70.4,
+       2.1,
+       0.25
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         69.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         71.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         68.55,
+         0.03,
+         0.28
+        ],
+        "facing": 0.0,
+        "rot": [
+         -8.0,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 29,
+      "at": [
+       70.45,
+       2.28,
+       0.35
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     }
+    ],
+    "held": {
+     "mom": [
+      {
+       "f": 0,
+       "item": "fx:lantern"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "19": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "mom",
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.34
+    },
+    "headroom": 0.28,
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "move": "orbit",
+      "subject": {
+       "targets": [
+        "mom",
+        "hero"
+       ],
+       "facing": 0.0,
+       "pad": 0.34
+      },
+      "start": 0,
+      "end": 55,
+      "azimuth": 10,
+      "azimuthTo": 4,
+      "elevation": 6,
+      "elevationTo": 5,
+      "fov": 46,
+      "fovTo": 44
+     },
+     {
+      "shot": "medium",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "mom",
+        "hero"
+       ],
+       "facing": 0.0,
+       "pad": 0.34
+      },
+      "start": 55,
+      "end": "end",
+      "azimuth": -16,
+      "azimuthTo": -8,
+      "elevation": 6,
+      "elevationTo": 5,
+      "fov": 44,
+      "fovTo": 42
+     }
+    ]
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      69.5,
+      1.0,
+      0.5
+     ],
+     "facing": -51.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      71.6,
+      0.0,
+      2.2
+     ],
+     "facing": 75,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headShake",
+      "f": 16,
+      "len": 14
+     },
+     {
+      "kind": "nod",
+      "f": 55,
+      "n": 2
+     },
+     {
+      "kind": "present",
+      "f": 55,
+      "len": 30,
+      "target": [
+       70.1,
+       1.9,
+       0.5
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 70,
+      "expr": "happy_tears"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "sad"
+     },
+     {
+      "kind": "expr",
+      "f": 59,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "nod",
+      "f": 78,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         69.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         71.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         68.55,
+         0.03,
+         0.28
+        ],
+        "facing": 0.0,
+        "rot": [
+         -8.0,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 55,
+      "at": [
+       69.9,
+       2.0,
+       0.55
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     }
+    ],
+    "held": {
+     "mom": [
+      {
+       "f": 0,
+       "item": "fx:lantern"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom",
+      "f": [
+       0,
+       55
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       0,
+       55
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "targets": [
+      "mom",
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.19,
+    "azimuth": 8,
+    "azimuthTo": 2,
+    "elevation": 8,
+    "elevationTo": 7,
+    "fov": 44,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      69.5,
+      1.0,
+      0.5
+     ],
+     "facing": -90.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      71.5,
+      1.0,
+      0.5
+     ],
+     "facing": 90.0,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "climb",
+      "f": 2,
+      "len": 16
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 41,
+      "expr": "happy"
+     },
+     {
+      "f": 36,
+      "kind": "reach",
+      "target": [
+       69.5,
+       2.05,
+       0.5
+      ],
+      "len": 10
+     }
+    ],
+    "mom": [
+     {
+      "kind": "nod",
+      "f": 41,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 37,
+      "expr": "happy_tears"
+     },
+     {
+      "f": 32,
+      "kind": "present",
+      "target": [
+       71.5,
+       2.05,
+       0.5
+      ],
+      "len": 12
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         69.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         71.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         68.55,
+         0.03,
+         0.28
+        ],
+        "facing": 0.0,
+        "rot": [
+         -8.0,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 41,
+      "at": [
+       70.5,
+       2.15,
+       0.7
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.7
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 41,
+      "mode": "joy"
+     }
+    ],
+    "held": {
+     "mom": [
+      {
+       "f": 0,
+       "item": "fx:lantern"
+      },
+      {
+       "f": 37,
+       "item": null
+      }
+     ],
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 42,
+       "item": "fx:lantern"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "lantern",
+      "from": [
+       69.5,
+       2.05,
+       0.5
+      ],
+      "land": [
+       69.5,
+       2.05,
+       0.5
+      ],
+      "f": 37,
+      "toss": 1,
+      "pickup": {
+       "f": 38,
+       "by": "hero",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "21": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "mom",
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.3
+    },
+    "headroom": 0.28,
+    "azimuth": 3,
+    "azimuthTo": -3,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 42,
+    "fovTo": 40,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      69.5,
+      1.0,
+      0.5
+     ],
+     "facing": -111.0,
+     "look": [
+      70.5,
+      2.15,
+      0.2
+     ]
+    },
+    "hero": {
+     "at": [
+      71.5,
+      1.0,
+      0.5
+     ],
+     "facing": 104.0,
+     "look": [
+      70.5,
+      2.15,
+      0.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "reach",
+      "f": 4,
+      "len": 9999,
+      "target": [
+       70.5,
+       2.08,
+       0.25
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "happy_tears"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "reach",
+      "f": 4,
+      "len": 9999,
+      "target": [
+       70.15,
+       2.08,
+       0.25
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": 52,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         69.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         71.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         68.55,
+         0.03,
+         0.28
+        ],
+        "facing": 0.0,
+        "rot": [
+         -8.0,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 16,
+      "at": [
+       70.5,
+       2.35,
+       0.4
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 16,
+      "speed": 2.0
+     },
+     {
+      "f": 32,
+      "at": [
+       70.5,
+       2.35,
+       0.4
+      ],
+      "colors": [
+       "#ffb347",
+       "#ffd98a",
+       "#ffffff"
+      ],
+      "n": 12,
+      "speed": 1.7
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 24,
+      "mode": "joy"
+     },
+     {
+      "actor": "mom",
+      "f": 26,
+      "mode": "joy"
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "fx:lantern"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "22": {
+   "set": "porch-hung",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "targets": [
+      "mom",
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      69.75,
+      0.0,
+      3.05
+     ],
+     "facing": -90.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      70.95,
+      0.0,
+      3.05
+     ],
+     "facing": 90.0,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "reach",
+      "f": 4,
+      "len": 9999,
+      "target": [
+       70.75,
+       1.32,
+       3.05
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": 23,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "happy_tears"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 23,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         69.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         71.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         68.55,
+         0.03,
+         0.28
+        ],
+        "facing": 0.0,
+        "rot": [
+         -8.0,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 2,
+      "at": [
+       70.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "23": {
+   "set": "porch-hung",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "mom",
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": -6,
+    "elevation": 5,
+    "elevationTo": 4,
+    "fov": 43,
+    "fovTo": 41,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      69.75,
+      0.0,
+      3.05
+     ],
+     "facing": -90.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      70.95,
+      0.0,
+      3.05
+     ],
+     "facing": 90.0,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "reach",
+      "f": 0,
+      "len": 9999,
+      "target": [
+       70.75,
+       1.32,
+       3.05
+      ]
+     },
+     {
+      "kind": "headShake",
+      "f": 24,
+      "len": 12
+     },
+     {
+      "kind": "nod",
+      "f": 45,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 18,
+      "expr": "happy_tears"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "nod",
+      "f": 45,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         69.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         71.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         68.55,
+         0.03,
+         0.28
+        ],
+        "facing": 0.0,
+        "rot": [
+         -8.0,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 2,
+      "at": [
+       70.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "porch-hung",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "targets": [
+      "mom",
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.28
+    },
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": 10,
+    "elevation": 7,
+    "elevationTo": 6,
+    "fov": 42,
+    "fovTo": 40,
+    "min_d": 3.2
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      70.18,
+      0.0,
+      3.02
+     ],
+     "facing": -85.4,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      70.68,
+      0.0,
+      3.06
+     ],
+     "facing": 94.6,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 14
+     },
+     {
+      "kind": "lift",
+      "f": 2,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "expr",
+      "f": 47,
+      "expr": "happy"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "lift",
+      "f": 2,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         69.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         71.5,
+         0.0,
+         0.5
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.94,
+         0.88,
+         0.94
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.98,
+         0.07,
+         0.98
+        ],
+        "off": [
+         0.0,
+         0.93,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         -0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         -0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.94,
+         0.08
+        ],
+        "off": [
+         0.43,
+         0.02,
+         0.43
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         68.55,
+         0.03,
+         0.28
+        ],
+        "facing": 0.0,
+        "rot": [
+         -8.0,
+         0.0,
+         0.0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         -0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.09,
+         2.0,
+         0.09
+        ],
+        "off": [
+         0.26,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.02,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.4000000000000001,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.56,
+         0.08,
+         0.07
+        ],
+        "off": [
+         0.0,
+         1.78,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 10,
+      "at": [
+       70.45,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.7
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 47,
+      "mode": "joy"
+     },
+     {
+      "actor": "mom",
+      "f": 4,
+      "mode": "joy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "mom",
+    "hero"
+   ],
+   "fit": false
+  },
+  "25": {
+   "set": "lane-new",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero",
+      "mom"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.19,
+    "azimuth": 14,
+    "azimuthTo": 8,
+    "elevation": 9,
+    "elevationTo": 8,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      3.9
+     ],
+     "facing": -51.6,
+     "look": "mom"
+    },
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        5.2,
+        0.0,
+        6.1
+       ],
+       [
+        3.4,
+        0.0,
+        5.8
+       ]
+      ],
+      "speed": 0.05
+     },
+     "facing": 99.5,
+     "look": "hero",
+     "at": [
+      5.2,
+      0.0,
+      6.1
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "mom-bread",
+     "item": "bread",
+     "heldBy": "mom"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 26
+     },
+     {
+      "kind": "wave",
+      "f": 32,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "happy"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "wave",
+      "f": 16,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 4,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 8,
+      "speed": 1.4
+     }
+    ],
+    "sunDisc": {
+     "size": 1.0
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "mom"
+   ],
+   "fit": false
+  },
+  "26": {
+   "set": "lane-new",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero"
+     ],
+     "facing": 0.0,
+     "pad": 0.28
+    },
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": -8,
+    "elevation": 12,
+    "elevationTo": 10,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.4,
+      0.0,
+      3.1
+     ],
+     "facing": -8,
+     "look": "cam"
+    },
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        5.6,
+        0.0,
+        5.9
+       ],
+       [
+        4.2,
+        0.0,
+        5.9
+       ]
+      ],
+      "speed": 0.045
+     },
+     "facing": 90.0,
+     "look": "hero",
+     "at": [
+      5.6,
+      0.0,
+      5.9
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "mom-bread",
+     "item": "bread",
+     "heldBy": "mom"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 19,
+      "len": 16
+     },
+     {
+      "kind": "lookUp",
+      "f": 23,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 23,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 42,
+      "expr": "happy_tears"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 23,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 14,
+      "speed": 1.9
+     },
+     {
+      "f": 42,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffb347",
+       "#ffd98a",
+       "#ffffff"
+      ],
+      "n": 12,
+      "speed": 1.7
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 31,
+      "mode": "realise"
+     }
+    ],
+    "sunDisc": {
+     "size": 1.0
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "27": {
+   "set": "lane-new",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "face:hero",
+    "headroom": 0.19,
+    "azimuth": 12,
+    "azimuthTo": -2,
+    "elevation": 5,
+    "elevationTo": 4,
+    "fov": 42,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      3.0
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 15,
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": 56,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 15,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 21,
+      "mode": "joy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "28": {
+   "set": "lane-new",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero",
+      [
+       1.85,
+       0.5,
+       3.2
+      ]
+     ],
+     "facing": 0.0,
+     "pad": 0.3
+    },
+    "headroom": 0.19,
+    "azimuth": 24,
+    "azimuthTo": 16,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "push",
+      "subject": {
+       "targets": [
+        "hero",
+        [
+         1.85,
+         0.5,
+         3.2
+        ]
+       ],
+       "facing": 0.0,
+       "pad": 0.3
+      },
+      "start": 0,
+      "end": 69,
+      "azimuth": 24,
+      "azimuthTo": 16,
+      "elevation": 10,
+      "elevationTo": 8,
+      "fov": 46,
+      "fovTo": 44
+     },
+     {
+      "shot": "medium",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "hero",
+        [
+         1.85,
+         0.5,
+         3.2
+        ]
+       ],
+       "facing": 0.0,
+       "pad": 0.24
+      },
+      "start": 69,
+      "end": "end",
+      "azimuth": 8,
+      "azimuthTo": -4,
+      "elevation": 7,
+      "elevationTo": 5,
+      "fov": 42,
+      "fovTo": 40
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.6,
+      0.0,
+      3.3
+     ],
+     "facing": -94.6,
+     "look": [
+      1.85,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headShake",
+      "f": 13,
+      "len": 16
+     },
+     {
+      "kind": "present",
+      "f": 69,
+      "len": 29,
+      "target": [
+       1.85,
+       0.62,
+       3.2
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 65,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.85,
+         0.0,
+         3.2
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.84,
+         0.08,
+         0.52
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         -0.35,
+         0.0,
+         -0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         0.35,
+         0.0,
+         -0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         -0.35,
+         0.0,
+         0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         0.35,
+         0.0,
+         0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.7,
+         0.11,
+         0.42
+        ],
+        "off": [
+         0.0,
+         0.44,
+         0.0
+        ],
+        "color": "#b83c3c"
+       },
+       {
+        "size": [
+         0.84,
+         0.4,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.44,
+         -0.23
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.68,
+         0.3,
+         0.05
+        ],
+        "off": [
+         0.0,
+         0.49,
+         -0.18
+        ],
+        "color": "#b83c3c"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 69,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.5
+     }
     ]
    },
    "compose": {
@@ -684,24 +6853,300 @@
      {
       "id": "hero",
       "f": [
-       8,
-       "end"
+       0,
+       69
       ]
      },
      {
-      "id": "girl",
+      "at": [
+       1.85,
+       0.5,
+       3.2
+      ],
+      "name": "target1",
       "f": [
-       8,
-       "end"
+       0,
+       69
       ]
      }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "29": {
+   "set": "lane-new",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "targets": [
+      "hero",
+      "mom"
+     ],
+     "facing": 0.0,
+     "pad": 0.35
+    },
+    "headroom": 0.28,
+    "azimuth": -8,
+    "azimuthTo": 0,
+    "elevation": 9,
+    "elevationTo": 8,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.1,
+      0.0,
+      3.5
+     ],
+     "facing": -55.3,
+     "look": "mom"
+    },
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        4.4,
+        0.0,
+        5.4
+       ],
+       [
+        3.0,
+        0.0,
+        5.2
+       ]
+      ],
+      "speed": 0.05
+     },
+     "facing": 98.1,
+     "look": "hero",
+     "at": [
+      4.4,
+      0.0,
+      5.4
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "mom-bread",
+     "item": "bread",
+     "heldBy": "mom"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "wave",
+      "f": 40,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy_tears"
+     }
     ],
-    "open": false
+    "mom": [
+     {
+      "kind": "wave",
+      "f": 50,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.85,
+         0.0,
+         3.2
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.84,
+         0.08,
+         0.52
+        ],
+        "off": [
+         0.0,
+         0.36,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         -0.35,
+         0.0,
+         -0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         0.35,
+         0.0,
+         -0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         -0.35,
+         0.0,
+         0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.08,
+         0.36,
+         0.08
+        ],
+        "off": [
+         0.35,
+         0.0,
+         0.2
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.7,
+         0.11,
+         0.42
+        ],
+        "off": [
+         0.0,
+         0.44,
+         0.0
+        ],
+        "color": "#b83c3c"
+       },
+       {
+        "size": [
+         0.84,
+         0.4,
+         0.07
+        ],
+        "off": [
+         0.0,
+         0.44,
+         -0.23
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.68,
+         0.3,
+         0.05
+        ],
+        "off": [
+         0.0,
+         0.49,
+         -0.18
+        ],
+        "color": "#b83c3c"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 59,
+      "at": [
+       0.5,
+       2.35,
+       0.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.6
+     }
+    ],
+    "fadeBlack": [
+     [
+      0,
+      0.0
+     ],
+     [
+      64,
+      0.0
+     ],
+     [
+      81,
+      1.0
+     ]
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "mom"
+     }
+    ]
    },
    "frame": [
     "hero",
-    "girl"
-   ]
+    "mom"
+   ],
+   "fit": false
   }
  }
 }

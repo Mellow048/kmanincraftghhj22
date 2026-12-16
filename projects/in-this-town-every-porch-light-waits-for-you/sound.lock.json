@@ -1,0 +1,130 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-every-porch-light-waits-for-you",
+  "mix": "projects/in-this-town-every-porch-light-waits-for-you/audio/mix.mp3",
+  "seconds": 68.3,
+  "built_from": {
+    "timing.json": "d21e101de1b0e72b3cf588beb326d2a755dfe169",
+    "sound.json": "76068e7167636e35dbf48668898a7ab252438b05",
+    "narration.mp3": "cb5a36fcd0cd7cd621e71af653556ba8b53c79d6"
+  },
+  "mix_sha1": "1f1571cda01b8f7707ea3a7e32bdacec251b6fca",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "05",
+      "mood": "curious",
+      "at": 11.97
+    },
+    {
+      "from": "09",
+      "mood": "sad",
+      "at": 21.33,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "25",
+      "mood": "hope",
+      "at": 55.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "27",
+      "mood": "town",
+      "at": 59.77
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 17.8,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 26.2,
+    "sfx": 145,
+    "sfxPerMinute": 127.4,
+    "sfxKinds": 29,
+    "longestGapSeconds": 1.9,
+    "longestGapAt": 62.6,
+    "sfxBuried": 56,
+    "voiceOverRestMedianDb": 15.8,
+    "voiceOverRestWorstDb": 5.2,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.2,
+        "t": 34.1,
+        "cue": "15",
+        "sounding": [
+          "heartbeat",
+          "sting",
+          "tick",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 6.4,
+        "t": 38.6,
+        "cue": "17",
+        "sounding": [
+          "sparkle",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 46.1,
+        "cue": "20",
+        "sounding": [
+          "chime",
+          "rustle",
+          "swish"
+        ]
+      },
+      {
+        "db": 8.2,
+        "t": 61.7,
+        "cue": "27",
+        "sounding": [
+          "heartbeat",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 10.2,
+        "t": 37.2,
+        "cue": "17",
+        "sounding": [
+          "creak",
+          "scrape"
+        ]
+      },
+      {
+        "db": 10.3,
+        "t": 9.8,
+        "cue": "04",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.3
+  },
+  "failures": []
+}
