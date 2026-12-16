@@ -1,0 +1,11994 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8
+  },
+  "girl": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "kid1": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "kid2": {
+   "mob": "player",
+   "skin": "wide/server_friend_b",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "kid3": {
+   "mob": "player",
+   "skin": "wide/explainer_sam",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "lamp": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95
+  },
+  "vil1": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  },
+  "vil2": {
+   "mob": "villager",
+   "overlays": [
+    "type/savanna",
+    "profession/butcher"
+   ],
+   "h": 1.95
+  },
+  "vil3": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/cleric"
+   ],
+   "h": 1.95
+  },
+  "vil4": {
+   "mob": "villager",
+   "overlays": [
+    "type/desert",
+    "profession/mason"
+   ],
+   "h": 1.95
+  },
+  "vil5": {
+   "mob": "villager",
+   "overlays": [
+    "type/taiga",
+    "profession/fletcher"
+   ],
+   "h": 1.95
+  },
+  "vil6": {
+   "mob": "villager",
+   "overlays": [
+    "type/savanna",
+    "profession/shepherd"
+   ],
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "pond-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.2,
+      0.8,
+      1.0
+     ],
+     "facing": 0,
+     "h": 1.8,
+     "min_d": 4.8
+    },
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.7,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid1": {
+     "at": [
+      -3.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.8,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.6,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.4,
+      -0.4,
+      1.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@except",
+      "len": 30
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "r",
+      "len": 26
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 8,
+      "n": 2,
+      "every": 20,
+      "hop": 0.1
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.2,
+       0.8,
+       1.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "pond-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:kid2,kid3",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.7,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid1": {
+     "at": [
+      -3.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.8,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.6,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.4,
+      -0.4,
+      1.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@their",
+      "len": 30
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "crouch",
+      "f": "@leaned",
+      "len": "end"
+     },
+     {
+      "kind": "reach",
+      "f": "@leaned",
+      "target": [
+       -3.8,
+       -0.2,
+       0.6
+      ],
+      "len": 24
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "crouch",
+      "f": "@leaned",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 3,
+      "every": 16,
+      "hop": 0.1
+     },
+     {
+      "kind": "reach",
+      "f": "@leaned",
+      "target": [
+       -2.6,
+       -0.2,
+       0.6
+      ],
+      "len": 24
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "crouch",
+      "f": "@leaned",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "l",
+      "len": 22
+     },
+     {
+      "kind": "reach",
+      "f": "@leaned",
+      "target": [
+       -1.4,
+       -0.2,
+       0.6
+      ],
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "kid2",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "kid3",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "kid2",
+    "kid3"
+   ]
+  },
+  "03": {
+   "set": "pond-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.7,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid1": {
+     "at": [
+      -3.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.8,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.6,
+      -0.4,
+      1.2
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.4,
+      -0.4,
+      1.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": "@waved",
+      "side": "r",
+      "len": 24
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 2,
+      "every": 20,
+      "hop": 0.1
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "r",
+      "len": 20
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 10,
+      "n": 2,
+      "every": 20,
+      "hop": 0.1
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "04": {
+   "set": "pond-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.3,
+      0.2,
+      0.7
+     ],
+     "facing": 0,
+     "h": 1.6,
+     "min_d": 4.0
+    },
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.7,
+      -0.5,
+      1.4
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@empty",
+      "len": 30
+     },
+     {
+      "kind": "sigh",
+      "f": "@empty",
+      "len": 30
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.3,
+       0.2,
+       0.7
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "pond-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      2.9,
+      1.6,
+      2.4
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 4.4
+    },
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "lamp": {
+     "at": [
+      2.5,
+      1.0,
+      2.35
+     ],
+     "facing": -81.5,
+     "look": [
+      3.5,
+      2.2,
+      2.5
+     ]
+    },
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "lamp"
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "lamp"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "lamp": [
+     {
+      "kind": "tap",
+      "f": "@tapped",
+      "target": [
+       3.5,
+       2.0,
+       2.5
+      ],
+      "len": 14
+     },
+     {
+      "kind": "headShake",
+      "f": "@shook",
+      "len": 30
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     },
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.9,
+       1.6,
+       2.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "pond-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:lamp,hero",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "lamp": {
+     "at": [
+      2.5,
+      1.0,
+      2.35
+     ],
+     "facing": 98,
+     "look": [
+      0.0,
+      0.1,
+      1.5
+     ]
+    },
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "lamp"
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "lamp"
+    }
+   },
+   "acts": {
+    "lamp": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": "end"
+     },
+     {
+      "kind": "point",
+      "f": 2,
+      "target": [
+       0.0,
+       0.1,
+       1.5
+      ],
+      "len": 34
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@belong",
+      "len": 30
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "tags": [
+     "exit:lamp@0-18",
+     "exit:hero@0-18",
+     "exit:kid2@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "lamp",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "lamp",
+    "hero"
+   ]
+  },
+  "07": {
+   "set": "square-dusk",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -5.5,
+        0.0,
+        5.2
+       ],
+       [
+        -1.5,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": -90,
+     "look": "kid1",
+     "at": [
+      -5.5,
+      0.0,
+      5.2
+     ]
+    },
+    "kid1": {
+     "at": [
+      0.2,
+      0.0,
+      4.0
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "kid2": {
+     "at": [
+      1.6,
+      0.0,
+      4.1
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "kid3": {
+     "at": [
+      2.7,
+      0.0,
+      4.6
+     ],
+     "facing": 90,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "talk",
+      "f": 6,
+      "len": 30
+     },
+     {
+      "kind": "nod",
+      "f": "@belong",
+      "len": 18
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 12,
+      "len": 16
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "08": {
+   "set": "square-dusk",
+   "cam": {
+    "shot": "hero",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.5,
+      0.0,
+      5.2
+     ],
+     "facing": -90,
+     "look": "kid2"
+    },
+    "kid1": {
+     "at": [
+      0.2,
+      0.0,
+      4.0
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "kid2": {
+     "at": [
+      1.6,
+      0.0,
+      4.1
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "kid3": {
+     "at": [
+      2.7,
+      0.0,
+      4.6
+     ],
+     "facing": 90,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "wave",
+      "f": "@waved",
+      "side": "r",
+      "len": 34
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 14
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     },
+     {
+      "kind": "headShake",
+      "f": "@waved",
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "09": {
+   "set": "square-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.2,
+      0.9,
+      4.7
+     ],
+     "facing": 0,
+     "h": 1.8,
+     "min_d": 5.2
+    },
+    "headroom": 0.28,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.5,
+      0.0,
+      5.2
+     ],
+     "facing": -100,
+     "look": [
+      4.0,
+      1.2,
+      4.2
+     ]
+    },
+    "kid1": {
+     "walk": {
+      "via": [
+       [
+        0.2,
+        0.0,
+        4.0
+       ],
+       [
+        4.2,
+        0.0,
+        3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.102
+     },
+     "facing": -90,
+     "at": [
+      0.2,
+      0.0,
+      4.0
+     ]
+    },
+    "kid2": {
+     "walk": {
+      "via": [
+       [
+        1.6,
+        0.0,
+        4.1
+       ],
+       [
+        5.2,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -90,
+     "at": [
+      1.6,
+      0.0,
+      4.1
+     ]
+    },
+    "kid3": {
+     "walk": {
+      "via": [
+       [
+        2.7,
+        0.0,
+        4.6
+       ],
+       [
+        6.0,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0839
+     },
+     "facing": -90,
+     "at": [
+      2.7,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     },
+     {
+      "kind": "sigh",
+      "f": "@away",
+      "len": 30
+     },
+     {
+      "kind": "headDrop",
+      "f": "@away",
+      "len": 30
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.2,
+       0.9,
+       4.7
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "pond-dusk",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -5.5,
+        0.0,
+        -0.45
+       ],
+       [
+        0.7,
+        0.0,
+        -0.45
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1409
+     },
+     "facing": -90,
+     "look": [
+      0.7,
+      0.2,
+      0.9
+     ],
+     "at": [
+      -5.5,
+      0.0,
+      -0.45
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "11": {
+   "set": "pond-dusk",
+   "cam": {
+    "shot": "hero",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.7,
+      -0.6,
+      0.8
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "12": {
+   "set": "pond-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -1.2,
+      0.4,
+      0.9
+     ],
+     "facing": 0,
+     "h": 1.8,
+     "min_d": 5.2
+    },
+    "headroom": 0.28,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.7,
+      -0.5,
+      1.0
+     ]
+    },
+    "kid1": {
+     "at": [
+      -3.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.8,
+      -0.2,
+      1.0
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.6,
+      -0.2,
+      1.0
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.4,
+      -0.2,
+      1.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 4,
+      "every": 12,
+      "hop": 0.18
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "r",
+      "len": 22
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 8,
+      "n": 4,
+      "every": 12,
+      "hop": 0.18
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.2,
+       0.4,
+       0.9
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "pond-dusk",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.6,
+      0.6,
+      0.8
+     ],
+     "facing": 0,
+     "h": 1.8,
+     "min_d": 5.0
+    },
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.6,
+      0.4,
+      -0.4
+     ]
+    },
+    "kid1": {
+     "at": [
+      -3.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.8,
+      -0.2,
+      1.0
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.6,
+      -0.2,
+      1.0
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.4,
+      -0.2,
+      1.0
+     ]
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        5.5,
+        0.0,
+        -0.45
+       ],
+       [
+        1.6,
+        0.0,
+        -0.45
+       ]
+      ],
+      "start": 0,
+      "speed": 0.0886
+     },
+     "facing": 90,
+     "look": "hero",
+     "at": [
+      5.5,
+      0.0,
+      -0.45
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 4,
+      "every": 12,
+      "hop": 0.16
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "l",
+      "len": 22
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 8,
+      "n": 4,
+      "every": 12,
+      "hop": 0.16
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.72,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         5.5,
+         1.42,
+         -0.45
+        ],
+        "facing": 0.0,
+        "ease": "linear"
+       },
+       {
+        "f": 44,
+        "at": [
+         1.6,
+         1.42,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.6,
+       0.6,
+       0.8
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "pond-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": 10,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      1.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "kid1": {
+     "at": [
+      -3.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.8,
+      -0.2,
+      1.0
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.6,
+      -0.2,
+      1.0
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.4,
+      -0.2,
+      1.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": "end"
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@myself",
+      "len": 30
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.72,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.6,
+         1.42,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ]
+  },
+  "15": {
+   "set": "dock-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      1.0,
+      1.5
+     ],
+     "facing": 90,
+     "look": [
+      0.2,
+      0.1,
+      1.6
+     ]
+    },
+    "girl": {
+     "at": [
+      1.6,
+      1.0,
+      2.4
+     ],
+     "facing": 90,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       -0.5,
+       -0.05,
+       1.5
+      ],
+      "len": 24
+     },
+     {
+      "kind": "headDrop",
+      "f": "@down",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.6,
+         2.42,
+         2.4
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "girl"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ]
+  },
+  "16": {
+   "set": "dock-dusk",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:hero,girl",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      1.0,
+      1.5
+     ],
+     "facing": 90,
+     "look": [
+      0.2,
+      -0.2,
+      1.6
+     ]
+    },
+    "girl": {
+     "at": [
+      1.6,
+      1.0,
+      2.4
+     ],
+     "facing": 90,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": "@sat",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": "@sat",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.6,
+         2.42,
+         2.4
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ]
+  },
+  "17": {
+   "set": "dock-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "azimuth": -14,
+    "elevation": 8,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:hero,girl",
+      "start": 0,
+      "end": "@tied",
+      "azimuth": -14,
+      "azimuthTo": 8,
+      "elevation": 8,
+      "elevationTo": 6,
+      "fov": 46,
+      "fovTo": 42
+     },
+     {
+      "shot": "medium",
+      "subject": "girl",
+      "start": "@tied",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": -4,
+      "elevation": 8,
+      "elevationTo": 5,
+      "fov": 44,
+      "fovTo": 38
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      1.0,
+      1.5
+     ],
+     "facing": -60,
+     "look": [
+      2.6,
+      1.8,
+      2.4
+     ]
+    },
+    "girl": {
+     "at": [
+      1.6,
+      1.0,
+      2.4
+     ],
+     "facing": -90,
+     "look": [
+      3.5,
+      2.3,
+      2.5
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.6,
+        1.0,
+        2.4
+       ],
+       "facing": -90
+      },
+      {
+       "f": "@untied",
+       "at": [
+        2.4,
+        1.0,
+        2.38
+       ],
+       "facing": -85
+      },
+      {
+       "f": "@tied",
+       "at": [
+        2.95,
+        1.0,
+        2.35
+       ],
+       "facing": -75
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "reach",
+      "f": "@untied",
+      "target": [
+       2.6,
+       2.25,
+       2.42
+      ],
+      "len": 14
+     },
+     {
+      "kind": "reach",
+      "f": "@tied",
+      "target": [
+       3.5,
+       2.3,
+       2.5
+      ],
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.6,
+         2.42,
+         2.4
+        ],
+        "facing": 0.0,
+        "ease": "linear"
+       },
+       {
+        "f": "@untied",
+        "at": [
+         2.4,
+         2.42,
+         2.38
+        ],
+        "facing": 0.0,
+        "ease": "linear"
+       },
+       {
+        "f": "@tied-8",
+        "at": [
+         2.9,
+         2.42,
+         2.36
+        ],
+        "facing": 0.0,
+        "ease": "linear"
+       },
+       {
+        "f": "@tied",
+        "at": [
+         2.95,
+         2.42,
+         2.35
+        ],
+        "facing": 0.0,
+        "hidden": true
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": true
+       },
+       {
+        "f": "@tied",
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       },
+       {
+        "f": "end",
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.06,
+         0.22,
+         1.06
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.26,
+         0.26,
+         0.24
+        ],
+        "off": [
+         -0.16,
+         0.02,
+         -0.6
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.16,
+         0.66,
+         0.09
+        ],
+        "off": [
+         -0.3,
+         -0.64,
+         -0.54
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.13,
+         0.52,
+         0.08
+        ],
+        "off": [
+         0.02,
+         -0.5,
+         -0.58
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@tied"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       0,
+       "@tied"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ],
+   "fit": false
+  },
+  "18": {
+   "set": "dock-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "azimuth": -12,
+    "azimuthTo": 10,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      1.0,
+      1.5
+     ],
+     "facing": -60,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      2.95,
+      1.0,
+      2.35
+     ],
+     "facing": 70,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "hero-lantern",
+     "item": "lantern",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": "@waiting",
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.06,
+         0.22,
+         1.06
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.26,
+         0.26,
+         0.24
+        ],
+        "off": [
+         -0.16,
+         0.02,
+         -0.6
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.16,
+         0.66,
+         0.09
+        ],
+        "off": [
+         -0.3,
+         -0.64,
+         -0.54
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.13,
+         0.52,
+         0.08
+        ],
+        "off": [
+         0.02,
+         -0.5,
+         -0.58
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ]
+  },
+  "19": {
+   "set": "pond-festival",
+   "cam": {
+    "shot": "establishing",
+    "subject": {
+     "at": [
+      0.2,
+      1.0,
+      0.8
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 6.0
+    },
+    "headroom": 0.28,
+    "azimuth": -22,
+    "azimuthTo": -6,
+    "elevation": 16,
+    "elevationTo": 10,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.9,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.9,
+      -0.4,
+      1.4
+     ]
+    },
+    "girl": {
+     "at": [
+      1.1,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.1,
+      -0.3,
+      1.4
+     ]
+    },
+    "kid1": {
+     "at": [
+      -3.0,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.0,
+      -0.2,
+      1.2
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.0,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.0,
+      -0.2,
+      1.2
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.0,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.0,
+      -0.2,
+      1.2
+     ]
+    },
+    "vil1": {
+     "at": [
+      -4.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil2": {
+     "at": [
+      3.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil3": {
+     "at": [
+      4.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil4": {
+     "at": [
+      -5.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil5": {
+     "at": [
+      5.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil6": {
+     "at": [
+      -3.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.4,
+      2.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "lantern-vil1",
+     "item": "lantern",
+     "heldBy": "vil1"
+    },
+    {
+     "id": "lantern-vil2",
+     "item": "lantern",
+     "heldBy": "vil2"
+    },
+    {
+     "id": "lantern-vil3",
+     "item": "lantern",
+     "heldBy": "vil3"
+    },
+    {
+     "id": "lantern-vil4",
+     "item": "lantern",
+     "heldBy": "vil4"
+    },
+    {
+     "id": "lantern-vil5",
+     "item": "lantern",
+     "heldBy": "vil5"
+    },
+    {
+     "id": "lantern-vil6",
+     "item": "lantern",
+     "heldBy": "vil6"
+    },
+    {
+     "id": "lantern-girl",
+     "item": "lantern",
+     "heldBy": "girl"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     },
+     {
+      "kind": "lookCam",
+      "f": 14,
+      "len": 30
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 3,
+      "every": 18,
+      "hop": 0.14
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 3,
+      "every": 16,
+      "hop": 0.16
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "r",
+      "len": 24
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 8,
+      "n": 3,
+      "every": 16,
+      "hop": 0.16
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "side": "r",
+      "len": 24
+     },
+     {
+      "kind": "bounce",
+      "f": 6,
+      "n": 3,
+      "every": 20,
+      "hop": 0.1
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 3,
+      "every": 20,
+      "hop": 0.1
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "l",
+      "len": 24
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 3,
+      "every": 20,
+      "hop": 0.1
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "r",
+      "len": 24
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 10,
+      "n": 3,
+      "every": 20,
+      "hop": 0.1
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.72,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.2,
+       1.0,
+       0.8
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "pond-festival",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.2,
+      1.1,
+      0.9
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 6.5
+    },
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.9,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.9,
+      -0.4,
+      1.4
+     ]
+    },
+    "girl": {
+     "at": [
+      1.1,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.1,
+      -0.3,
+      1.4
+     ]
+    },
+    "kid1": {
+     "at": [
+      -3.0,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -3.0,
+      -0.2,
+      1.2
+     ]
+    },
+    "kid2": {
+     "at": [
+      -2.0,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -2.0,
+      -0.2,
+      1.2
+     ]
+    },
+    "kid3": {
+     "at": [
+      -1.0,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      -1.0,
+      -0.2,
+      1.2
+     ]
+    },
+    "vil1": {
+     "at": [
+      -4.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil2": {
+     "at": [
+      3.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil3": {
+     "at": [
+      4.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil4": {
+     "at": [
+      -5.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil5": {
+     "at": [
+      5.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.0,
+      0.4,
+      2.0
+     ]
+    },
+    "vil6": {
+     "at": [
+      -3.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.4,
+      2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "lantern-vil1",
+     "item": "lantern",
+     "heldBy": "vil1"
+    },
+    {
+     "id": "lantern-vil2",
+     "item": "lantern",
+     "heldBy": "vil2"
+    },
+    {
+     "id": "lantern-vil3",
+     "item": "lantern",
+     "heldBy": "vil3"
+    },
+    {
+     "id": "lantern-vil4",
+     "item": "lantern",
+     "heldBy": "vil4"
+    },
+    {
+     "id": "lantern-vil5",
+     "item": "lantern",
+     "heldBy": "vil5"
+    },
+    {
+     "id": "lantern-vil6",
+     "item": "lantern",
+     "heldBy": "vil6"
+    },
+    {
+     "id": "lantern-girl",
+     "item": "lantern",
+     "heldBy": "girl"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@float",
+      "len": 28
+     }
+    ],
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 4,
+      "every": 14,
+      "hop": 0.18
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "side": "r",
+      "len": 24
+     },
+     {
+      "kind": "bounce",
+      "f": 6,
+      "n": 4,
+      "every": 14,
+      "hop": 0.18
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 4,
+      "every": 14,
+      "hop": 0.18
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "l",
+      "len": 24
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "present",
+      "f": 4,
+      "target": [
+       -4.6,
+       1.9,
+       -0.2
+      ],
+      "len": 28
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "side": "r",
+      "len": 24
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "present",
+      "f": 2,
+      "target": [
+       3.7,
+       1.9,
+       -0.2
+      ],
+      "len": 28
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "present",
+      "f": 6,
+      "target": [
+       4.7,
+       1.9,
+       -0.2
+      ],
+      "len": 28
+     },
+     {
+      "kind": "bounce",
+      "f": 8,
+      "n": 3,
+      "every": 18,
+      "hop": 0.1
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "present",
+      "f": 4,
+      "target": [
+       -5.6,
+       1.9,
+       -0.2
+      ],
+      "len": 28
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "present",
+      "f": 8,
+      "target": [
+       5.6,
+       1.9,
+       -0.2
+      ],
+      "len": 28
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "present",
+      "f": 6,
+      "target": [
+       -3.6,
+       1.9,
+       -0.2
+      ],
+      "len": 28
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "side": "l",
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid2",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "kid3",
+      "waterY": -0.04,
+      "alpha": 0.72,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18",
+     "exit:vil1@0-18",
+     "exit:vil2@0-18",
+     "exit:vil3@0-18",
+     "exit:vil4@0-18",
+     "exit:vil5@0-18",
+     "exit:vil6@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.2,
+       1.1,
+       0.9
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "pond-festival",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "girl",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "elevation": 6,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "girl",
+      "start": 0,
+      "end": "@lantern",
+      "azimuth": -20,
+      "azimuthTo": -6,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 46,
+      "fovTo": 42
+     },
+     {
+      "shot": "medium",
+      "subject": "girl",
+      "start": "@lantern",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": -4,
+      "elevation": 5,
+      "elevationTo": 3,
+      "fov": 44,
+      "fovTo": 38
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.9,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "vil1": {
+     "at": [
+      -2.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "vil2": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "kid1": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "girl": {
+     "walk": {
+      "via": [
+       [
+        1.1,
+        0.0,
+        -0.45
+       ],
+       [
+        1.5,
+        0.5,
+        0.2
+       ],
+       [
+        1.8,
+        1.0,
+        1.2
+       ],
+       [
+        2.4,
+        1.0,
+        2.9
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1139
+     },
+     "facing": -27,
+     "look": [
+      2.2,
+      1.2,
+      3.6
+     ],
+     "at": [
+      1.1,
+      0.0,
+      -0.45
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "girl-lantern",
+     "item": "lantern",
+     "heldBy": "girl"
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "l",
+      "len": 20
+     },
+     {
+      "kind": "reach",
+      "f": "@lantern",
+      "target": [
+       1.9,
+       1.8,
+       3.3
+      ],
+      "len": 22
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad",
+      "len": "end"
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 3,
+      "every": 16,
+      "hop": 0.12
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "r",
+      "len": 22
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 3,
+      "every": 16,
+      "hop": 0.14
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "vil1",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "vil2",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.06,
+         0.22,
+         1.06
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.26,
+         0.26,
+         0.24
+        ],
+        "off": [
+         -0.16,
+         0.02,
+         -0.6
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.16,
+         0.66,
+         0.09
+        ],
+        "off": [
+         -0.3,
+         -0.64,
+         -0.54
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.13,
+         0.52,
+         0.08
+        ],
+        "off": [
+         0.02,
+         -0.5,
+         -0.58
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:vil1@0-end",
+     "exit:vil2@0-end",
+     "exit:kid1@0-end",
+     "airborne:girl@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       0,
+       "@lantern"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "girl"
+   ],
+   "fit": false
+  },
+  "22": {
+   "set": "pond-festival",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "girl",
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": 8,
+    "elevation": 24,
+    "elevationTo": 18,
+    "min_d": 3.6,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.9,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "vil1": {
+     "at": [
+      -2.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "vil2": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "kid1": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      2.4,
+      1.0,
+      2.9
+     ],
+     "facing": 0,
+     "look": [
+      2.2,
+      0.8,
+      3.8
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "girl-lantern",
+     "item": "lantern",
+     "heldBy": "girl"
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "doubleTake",
+      "f": "@creaked",
+      "len": 14
+     },
+     {
+      "kind": "footTest",
+      "f": "@creaked",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "@cracked"
+     },
+     {
+      "kind": "expr",
+      "f": "@cracked",
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     },
+     {
+      "kind": "expr",
+      "f": "@cracked",
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "@cracked"
+     },
+     {
+      "kind": "expr",
+      "f": "@cracked",
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "vil1",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "vil2",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.06,
+         0.22,
+         1.06
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.26,
+         0.26,
+         0.24
+        ],
+        "off": [
+         -0.16,
+         0.02,
+         -0.6
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.16,
+         0.66,
+         0.09
+        ],
+        "off": [
+         -0.3,
+         -0.64,
+         -0.54
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.13,
+         0.52,
+         0.08
+        ],
+        "off": [
+         0.02,
+         -0.5,
+         -0.58
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "blockfx": [
+     {
+      "from": [
+       1,
+       0,
+       3
+      ],
+      "to": [
+       2,
+       0,
+       4
+      ],
+      "glassy": 34,
+      "stagger": 2
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       1,
+       0,
+       3
+      ],
+      "to": [
+       2,
+       0,
+       4
+      ],
+      "color": "#ffb347",
+      "f": "@cracked",
+      "width": 0.05
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@cracked",
+      "at": [
+       2.2,
+       1.05,
+       3.6
+      ],
+      "colors": [
+       "#8b5a2b",
+       "#6b472d",
+       "#a06a3a",
+       "#4f321f"
+      ],
+      "n": 18,
+      "speed": 2.4,
+      "size": 0.11
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:vil1@0-end",
+     "exit:vil2@0-end",
+     "exit:kid1@0-end",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "girl"
+   ]
+  },
+  "23": {
+   "set": "pond-festival-b",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "girl",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "elevation": 18,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "girl",
+      "start": 0,
+      "end": "@snapped",
+      "azimuth": -20,
+      "azimuthTo": -6,
+      "elevation": 18,
+      "elevationTo": 13,
+      "fov": 46,
+      "fovTo": 42
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "girl",
+        "hero"
+       ]
+      },
+      "start": "@snapped",
+      "end": "end",
+      "azimuth": -16,
+      "azimuthTo": 6,
+      "elevation": 14,
+      "elevationTo": 9,
+      "fov": 50,
+      "fovTo": 46
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.9,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "vil1": {
+     "at": [
+      -2.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "vil2": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "kid1": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      2.4,
+      1.0,
+      2.9
+     ],
+     "facing": 0,
+     "look": [
+      2.2,
+      0.8,
+      3.8
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        2.4,
+        1.0,
+        2.9
+       ],
+       "facing": 0
+      },
+      {
+       "f": "@snapped",
+       "at": [
+        2.4,
+        1.0,
+        3.05
+       ],
+       "facing": 0
+      },
+      {
+       "f": "@snapped+4",
+       "at": [
+        2.4,
+        0.45,
+        3.35
+       ],
+       "facing": 0
+      },
+      {
+       "f": "@fell",
+       "at": [
+        2.1,
+        -0.9,
+        3.7
+       ],
+       "facing": 180
+      },
+      {
+       "f": "end",
+       "at": [
+        2.1,
+        -0.9,
+        3.7
+       ],
+       "facing": 180
+      }
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "girl-lantern",
+     "item": "lantern",
+     "heldBy": "girl"
+    }
+   ],
+   "acts": {
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": "@snapped",
+      "len": "end"
+     },
+     {
+      "kind": "scream",
+      "f": "@fell",
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "@snapped"
+     },
+     {
+      "kind": "expr",
+      "f": "@snapped",
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "armsUp",
+      "f": "@fell",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "@fell"
+     },
+     {
+      "kind": "expr",
+      "f": "@fell",
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "armsUp",
+      "f": "@fell",
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "@fell"
+     },
+     {
+      "kind": "expr",
+      "f": "@fell",
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "@fell"
+     },
+     {
+      "kind": "expr",
+      "f": "@fell",
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "armsUp",
+      "f": "@fell",
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "waterReflections": [
+     {
+      "actor": "kid1",
+      "waterY": -0.04,
+      "alpha": 0.7,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "vil1",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "vil2",
+      "waterY": -0.04,
+      "alpha": 0.68,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.06,
+         0.22,
+         1.06
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.26,
+         0.26,
+         0.24
+        ],
+        "off": [
+         -0.16,
+         0.02,
+         -0.6
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.16,
+         0.66,
+         0.09
+        ],
+        "off": [
+         -0.3,
+         -0.64,
+         -0.54
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.13,
+         0.52,
+         0.08
+        ],
+        "off": [
+         0.02,
+         -0.5,
+         -0.58
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@snapped",
+      "at": [
+       2.35,
+       1.0,
+       3.25
+      ],
+      "colors": [
+       "#8b5a2b",
+       "#6b472d",
+       "#a06a3a",
+       "#4f321f"
+      ],
+      "n": 20,
+      "speed": 2.6,
+      "size": 0.12
+     },
+     {
+      "f": "@fell",
+      "at": [
+       2.1,
+       0.05,
+       3.7
+      ],
+      "colors": [
+       "#6caad8",
+       "#9fd4ff",
+       "#4a86b8",
+       "#d8f0ff"
+      ],
+      "n": 26,
+      "speed": 2.8,
+      "size": 0.12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:vil1@0-end",
+     "exit:vil2@0-end",
+     "exit:kid1@0-end",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "girl",
+      "f": [
+       0,
+       "@snapped"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "girl"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "dock-festival",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      1.9,
+      0.2,
+      2.6
+     ],
+     "facing": 0,
+     "h": 1.6,
+     "min_d": 5.2
+    },
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.9,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero"
+    },
+    "vil1": {
+     "at": [
+      -2.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil2": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil3": {
+     "at": [
+      -3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil4": {
+     "at": [
+      4.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil5": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil6": {
+     "at": [
+      5.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "kid1": {
+     "at": [
+      -4.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "scream",
+      "f": 4,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "fists",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.06,
+         0.22,
+         1.06
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.26,
+         0.26,
+         0.24
+        ],
+        "off": [
+         -0.16,
+         0.02,
+         -0.6
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.16,
+         0.66,
+         0.09
+        ],
+        "off": [
+         -0.3,
+         -0.64,
+         -0.54
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.13,
+         0.52,
+         0.08
+        ],
+        "off": [
+         0.02,
+         -0.5,
+         -0.58
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.9,
+       0.2,
+       2.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "25": {
+   "set": "dock-festival",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -15,
+    "azimuthTo": 8,
+    "elevation": 8,
+    "elevationTo": 10,
+    "min_d": 3.4,
+    "blend": 0.22
+   },
+   "figs": {
+    "vil1": {
+     "at": [
+      -2.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil2": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil3": {
+     "at": [
+      -3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil4": {
+     "at": [
+      4.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil5": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil6": {
+     "at": [
+      5.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "kid1": {
+     "at": [
+      -4.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      0.9,
+      0.0,
+      -0.45
+     ],
+     "facing": -38,
+     "look": [
+      2.0,
+      0.5,
+      3.7
+     ],
+     "gait": "run",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        0.9,
+        0.0,
+        -0.45
+       ],
+       "facing": -38
+      },
+      {
+       "f": "@grabbed-16",
+       "at": [
+        1.6,
+        1.0,
+        0.45
+       ],
+       "facing": -30
+      },
+      {
+       "f": "@grabbed-8",
+       "at": [
+        2.2,
+        1.0,
+        1.6
+       ],
+       "facing": -28
+      },
+      {
+       "f": "@grabbed-3",
+       "at": [
+        2.85,
+        1.0,
+        2.45
+       ],
+       "facing": -78
+      },
+      {
+       "f": "@grabbed",
+       "at": [
+        2.85,
+        1.0,
+        2.45
+       ],
+       "facing": -80
+      },
+      {
+       "f": "end",
+       "at": [
+        2.85,
+        1.0,
+        2.45
+       ],
+       "facing": -80
+      }
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "reach",
+      "f": "@grabbed",
+      "target": [
+       3.5,
+       2.0,
+       2.5
+      ],
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@grabbed"
+     },
+     {
+      "kind": "expr",
+      "f": "@grabbed",
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "armsUp",
+      "f": 6,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "point",
+      "f": 8,
+      "target": [
+       2.5,
+       0.5,
+       2.8
+      ],
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "headGrab",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "armsUp",
+      "f": 8,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "point",
+      "f": 10,
+      "target": [
+       2.5,
+       0.5,
+       2.8
+      ],
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "armsUp",
+      "f": 10,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "headGrab",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": false
+       },
+       {
+        "f": "@grabbed",
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "hidden": true
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.06,
+         0.22,
+         1.06
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.26,
+         0.26,
+         0.24
+        ],
+        "off": [
+         -0.16,
+         0.02,
+         -0.6
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.16,
+         0.66,
+         0.09
+        ],
+        "off": [
+         -0.3,
+         -0.64,
+         -0.54
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.13,
+         0.52,
+         0.08
+        ],
+        "off": [
+         0.02,
+         -0.5,
+         -0.58
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@grabbed-8",
+        "at": [
+         3.5,
+         2.1,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@grabbed",
+        "at": [
+         2.85,
+         2.05,
+         2.45
+        ],
+        "facing": 0.0,
+        "hidden": false
+       },
+       {
+        "f": "end",
+        "at": [
+         2.85,
+         2.05,
+         2.45
+        ],
+        "facing": 0.0,
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.34,
+         0.28,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.15,
+         0.56,
+         0.08
+        ],
+        "off": [
+         0.14,
+         -0.52,
+         0.1
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.4,
+         0.07
+        ],
+        "off": [
+         -0.14,
+         -0.36,
+         0.08
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:vil1@0-18",
+     "exit:vil2@0-18",
+     "exit:vil3@0-18",
+     "exit:vil4@0-18",
+     "exit:vil5@0-18",
+     "exit:vil6@0-18",
+     "exit:kid1@0-18",
+     "exit:girl@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "26": {
+   "set": "dock-festival",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero",
+      "girl"
+     ]
+    },
+    "headroom": 0.19,
+    "azimuth": -16,
+    "azimuthTo": 6,
+    "elevation": 16,
+    "elevationTo": 11,
+    "fov": 46,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.85,
+      1.0,
+      2.45
+     ],
+     "facing": 37,
+     "look": "girl",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        2.85,
+        1.0,
+        2.45
+       ],
+       "facing": 37
+      },
+      {
+       "f": "end",
+       "at": [
+        2.55,
+        1.0,
+        2.85
+       ],
+       "facing": 37
+      }
+     ]
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "crouch",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": "@reach",
+      "target": [
+       2.0,
+       0.0,
+       3.65
+      ],
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 0,
+      "target": [
+       2.5,
+       1.0,
+       2.8
+      ],
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.85,
+         1.8,
+         2.45
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.6,
+         1.55,
+         2.8
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.34,
+         0.28,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.15,
+         0.56,
+         0.08
+        ],
+        "off": [
+         0.14,
+         -0.52,
+         0.1
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.4,
+         0.07
+        ],
+        "off": [
+         -0.14,
+         -0.36,
+         0.08
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "blockfx": [
+     {
+      "from": [
+       2,
+       0,
+       1
+      ],
+      "to": [
+       3,
+       0,
+       2
+      ],
+      "glassy": 16,
+      "stagger": 2
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       2,
+       0,
+       1
+      ],
+      "to": [
+       3,
+       0,
+       2
+      ],
+      "color": "#ffb347",
+      "f": "@cracking",
+      "width": 0.05
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@cracking",
+      "at": [
+       2.7,
+       1.02,
+       2.65
+      ],
+      "colors": [
+       "#8b5a2b",
+       "#6b472d",
+       "#a06a3a",
+       "#4f321f"
+      ],
+      "n": 16,
+      "speed": 2.2,
+      "size": 0.1
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "girl"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ],
+   "fit": false
+  },
+  "27": {
+   "set": "dock-festival",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "hero",
+      "girl"
+     ]
+    },
+    "headroom": 0.24,
+    "azimuth": -12,
+    "azimuthTo": 8,
+    "elevation": 8,
+    "elevationTo": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.55,
+      1.0,
+      2.85
+     ],
+     "facing": -135,
+     "look": "girl",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        2.55,
+        1.0,
+        2.85
+       ],
+       "facing": 37
+      },
+      {
+       "f": "@braced",
+       "at": [
+        2.9,
+        1.0,
+        2.5
+       ],
+       "facing": -85
+      },
+      {
+       "f": "end",
+       "at": [
+        2.9,
+        1.0,
+        2.5
+       ],
+       "facing": -85
+      }
+     ]
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "stomp",
+      "f": "@braced",
+      "len": 24
+     },
+     {
+      "kind": "lean",
+      "f": "@braced",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 60
+     },
+     {
+      "kind": "reach",
+      "f": "@braced",
+      "target": [
+       2.6,
+       1.0,
+       2.8
+      ],
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.6,
+         1.55,
+         2.8
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slid-8",
+        "at": [
+         2.6,
+         1.55,
+         2.8
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slid",
+        "at": [
+         2.85,
+         1.15,
+         2.6
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.85,
+         1.15,
+         2.6
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.34,
+         0.28,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.15,
+         0.56,
+         0.08
+        ],
+        "off": [
+         0.14,
+         -0.52,
+         0.1
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.4,
+         0.07
+        ],
+        "off": [
+         -0.14,
+         -0.36,
+         0.08
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ],
+   "fit": false
+  },
+  "28": {
+   "set": "dock-festival",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "hero",
+      "girl"
+     ]
+    },
+    "headroom": 0.28,
+    "azimuth": -14,
+    "elevation": 10,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": {
+       "targets": [
+        "hero",
+        "girl"
+       ]
+      },
+      "start": 0,
+      "end": "@threw",
+      "azimuth": -14,
+      "azimuthTo": 6,
+      "elevation": 10,
+      "elevationTo": 7,
+      "fov": 46,
+      "fovTo": 42,
+      "headroom": 0.24
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "girl",
+      "start": "@threw",
+      "end": "end",
+      "azimuth": -16,
+      "azimuthTo": -4,
+      "elevation": 6,
+      "elevationTo": 3,
+      "fov": 44,
+      "fovTo": 38
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.9,
+      1.0,
+      2.5
+     ],
+     "facing": 0,
+     "look": [
+      2.0,
+      -0.2,
+      3.7
+     ]
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "windup",
+      "f": "@threw-14",
+      "len": 10
+     },
+     {
+      "kind": "reach",
+      "f": "@threw-6",
+      "target": [
+       2.0,
+       0.0,
+       3.65
+      ],
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 60
+     },
+     {
+      "kind": "reach",
+      "f": "@threw+12",
+      "target": [
+       2.0,
+       0.2,
+       3.6
+      ],
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.9,
+         2.05,
+         2.55
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@threw-8",
+        "at": [
+         2.9,
+         2.05,
+         2.55
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@threw+12",
+        "at": [
+         2.0,
+         0.25,
+         3.7
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.0,
+         0.25,
+         3.7
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.34,
+         0.28,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.15,
+         0.56,
+         0.08
+        ],
+        "off": [
+         0.14,
+         -0.52,
+         0.1
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.4,
+         0.07
+        ],
+        "off": [
+         -0.14,
+         -0.36,
+         0.08
+        ],
+        "color": "#b43327"
+       },
+       {
+        "size": [
+         0.16,
+         0.07,
+         1.3
+        ],
+        "off": [
+         0.0,
+         -0.02,
+         0.8
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@threw"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       0,
+       "@threw"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ],
+   "fit": false
+  },
+  "29": {
+   "set": "dock-festival",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "targets": [
+      "hero",
+      "girl"
+     ]
+    },
+    "headroom": 0.28,
+    "azimuth": 14,
+    "azimuthTo": -6,
+    "elevation": 8,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.9,
+      1.0,
+      2.5
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        2.0,
+        -0.9,
+        3.7
+       ],
+       "facing": 180
+      },
+      {
+       "f": "@caught+6",
+       "at": [
+        1.85,
+        -0.85,
+        3.55
+       ],
+       "facing": 160
+      },
+      {
+       "f": "end",
+       "at": [
+        1.5,
+        -0.8,
+        3.2
+       ],
+       "facing": 150
+      }
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "reach",
+      "f": 0,
+      "target": [
+       1.7,
+       0.0,
+       3.4
+      ],
+      "len": 60
+     },
+     {
+      "kind": "lean",
+      "f": "@pulled",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 24
+     },
+     {
+      "kind": "reach",
+      "f": "@caught",
+      "target": [
+       2.45,
+       1.3,
+       3.05
+      ],
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.9,
+         2.05,
+         2.55
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.05208333333333348,
+         -0.08958333333333335,
+         0.033333333333333215
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.15625,
+         -0.26875000000000004,
+         0.10000000000000009
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.2604166666666665,
+         -0.44791666666666674,
+         0.16666666666666696
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.3645833333333335,
+         -0.6270833333333332,
+         0.2333333333333334
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.46875,
+         -0.8062499999999999,
+         0.30000000000000027
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.5729166666666665,
+         -0.9854166666666666,
+         0.3666666666666667
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.6770833333333335,
+         -1.1645833333333333,
+         0.43333333333333357
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.78125,
+         -1.34375,
+         0.5
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.8854166666666665,
+         -1.5229166666666667,
+         0.5666666666666669
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.9895833333333333,
+         -1.7020833333333332,
+         0.6333333333333337
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -1.09375,
+         -1.8812499999999999,
+         0.7000000000000002
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -1.1979166666666667,
+         -2.060416666666667,
+         0.766666666666667
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ],
+   "fit": false
+  },
+  "30": {
+   "set": "dock-festival-b",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      2.2,
+      0.8,
+      1.6
+     ],
+     "facing": 0,
+     "h": 2.0,
+     "min_d": 5.5
+    },
+    "headroom": 0.19,
+    "azimuth": -18,
+    "azimuthTo": 6,
+    "elevation": 22,
+    "elevationTo": 16,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "vil1": {
+     "at": [
+      -2.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil2": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil3": {
+     "at": [
+      -3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil4": {
+     "at": [
+      4.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil5": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil6": {
+     "at": [
+      5.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "kid1": {
+     "at": [
+      -4.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "hero": {
+     "at": [
+      2.9,
+      1.0,
+      2.5
+     ],
+     "facing": 0,
+     "look": "girl"
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@gasped"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@gasped",
+      "len": 34
+     },
+     {
+      "kind": "expr",
+      "f": "@gasped",
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     },
+     {
+      "kind": "headGrab",
+      "f": "@gasped",
+      "len": 30
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@gasped"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@gasped",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": "@gasped",
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     },
+     {
+      "kind": "point",
+      "f": "@cracked",
+      "target": [
+       2.9,
+       1.0,
+       2.5
+      ],
+      "len": 24
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@gasped"
+     },
+     {
+      "kind": "headGrab",
+      "f": "@gasped",
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": "@gasped",
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@gasped",
+      "len": 26
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@gasped"
+     },
+     {
+      "kind": "point",
+      "f": "@gasped",
+      "target": [
+       2.9,
+       1.0,
+       2.5
+      ],
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": "@gasped",
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "stomp",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "lean",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.9,
+         2.05,
+         2.55
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.05208333333333348,
+         -0.08958333333333335,
+         0.033333333333333215
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.15625,
+         -0.26875000000000004,
+         0.10000000000000009
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.2604166666666665,
+         -0.44791666666666674,
+         0.16666666666666696
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.3645833333333335,
+         -0.6270833333333332,
+         0.2333333333333334
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.46875,
+         -0.8062499999999999,
+         0.30000000000000027
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.5729166666666665,
+         -0.9854166666666666,
+         0.3666666666666667
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.6770833333333335,
+         -1.1645833333333333,
+         0.43333333333333357
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.78125,
+         -1.34375,
+         0.5
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.8854166666666665,
+         -1.5229166666666667,
+         0.5666666666666669
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -0.9895833333333333,
+         -1.7020833333333332,
+         0.6333333333333337
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -1.09375,
+         -1.8812499999999999,
+         0.7000000000000002
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         -1.1979166666666667,
+         -2.060416666666667,
+         0.766666666666667
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "blockfx": [
+     {
+      "from": [
+       2,
+       0,
+       2
+      ],
+      "to": [
+       3,
+       0,
+       2
+      ],
+      "glassy": 20,
+      "stagger": 2
+     }
+    ],
+    "outlines": [
+     {
+      "from": [
+       2,
+       0,
+       2
+      ],
+      "to": [
+       3,
+       0,
+       2
+      ],
+      "color": "#ff5544",
+      "f": "@cracked",
+      "width": 0.05
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@cracked",
+      "at": [
+       2.9,
+       1.05,
+       2.6
+      ],
+      "colors": [
+       "#8b5a2b",
+       "#6b472d",
+       "#a06a3a",
+       "#4f321f"
+      ],
+      "n": 18,
+      "speed": 2.6,
+      "size": 0.11
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.2,
+       0.8,
+       1.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "31": {
+   "set": "dock-festival-b",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.6,
+      0.8,
+      1.4
+     ],
+     "facing": 0,
+     "h": 2.0,
+     "min_d": 6.0
+    },
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        1.6,
+        0.8,
+        1.4
+       ],
+       "facing": 0,
+       "h": 2.0,
+       "min_d": 6.0
+      },
+      "start": 0,
+      "end": "@dragged",
+      "azimuth": -16,
+      "azimuthTo": 4,
+      "elevation": 14,
+      "elevationTo": 10,
+      "fov": 50,
+      "fovTo": 46
+     },
+     {
+      "shot": "medium",
+      "subject": "two:hero,girl",
+      "start": "@dragged",
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": 6,
+      "elevation": 8,
+      "elevationTo": 5,
+      "fov": 44,
+      "fovTo": 40
+     }
+    ]
+   },
+   "figs": {
+    "vil1": {
+     "at": [
+      -2.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil2": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil3": {
+     "at": [
+      -3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil4": {
+     "at": [
+      4.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil5": {
+     "at": [
+      -1.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "vil6": {
+     "at": [
+      5.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "kid1": {
+     "at": [
+      -4.2,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      0.5,
+      2.8
+     ]
+    },
+    "hero": {
+     "at": [
+      2.9,
+      1.0,
+      2.5
+     ],
+     "facing": -85,
+     "look": "girl",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        2.9,
+        1.0,
+        2.5
+       ],
+       "facing": -85
+      },
+      {
+       "f": "@slipped",
+       "at": [
+        2.6,
+        0.7,
+        2.75
+       ],
+       "facing": 40
+      },
+      {
+       "f": "@held",
+       "at": [
+        2.86,
+        1.0,
+        2.48
+       ],
+       "facing": -85
+      },
+      {
+       "f": "end",
+       "at": [
+        2.86,
+        1.0,
+        2.48
+       ],
+       "facing": -85
+      }
+     ]
+    },
+    "girl": {
+     "at": [
+      2.0,
+      -0.9,
+      3.7
+     ],
+     "facing": 180,
+     "look": "hero",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        2.0,
+        -0.9,
+        3.7
+       ],
+       "facing": 180
+      },
+      {
+       "f": "@held",
+       "at": [
+        2.0,
+        -0.9,
+        3.7
+       ],
+       "facing": 180
+      },
+      {
+       "f": "@dragged-20",
+       "at": [
+        1.7,
+        -0.75,
+        3.5
+       ],
+       "facing": 195
+      },
+      {
+       "f": "@dragged-10",
+       "at": [
+        0.6,
+        -0.45,
+        3.0
+       ],
+       "facing": 168
+      },
+      {
+       "f": "@dragged",
+       "at": [
+        0.8,
+        0.0,
+        -0.45
+       ],
+       "facing": -35
+      },
+      {
+       "f": "end",
+       "at": [
+        0.8,
+        0.0,
+        -0.45
+       ],
+       "facing": -35
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@held"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@held",
+      "len": 34
+     },
+     {
+      "kind": "expr",
+      "f": "@held",
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@dragged"
+     },
+     {
+      "kind": "headGrab",
+      "f": "@dragged",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": "@dragged",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "@dragged"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@dragged",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": "@dragged",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     },
+     {
+      "kind": "point",
+      "f": "@dragged",
+      "target": [
+       0.8,
+       0.6,
+       -0.45
+      ],
+      "len": 24
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@held"
+     },
+     {
+      "kind": "headGrab",
+      "f": "@held",
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": "@dragged",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@dragged"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@dragged",
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": "@dragged",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock",
+      "len": "@dragged"
+     },
+     {
+      "kind": "point",
+      "f": "@dragged",
+      "target": [
+       0.8,
+       0.6,
+       -0.45
+      ],
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": "@dragged",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "stomp",
+      "f": 0,
+      "len": 20
+     },
+     {
+      "kind": "lean",
+      "f": "@slipped",
+      "len": 16
+     },
+     {
+      "kind": "reach",
+      "f": "@held",
+      "target": [
+       3.5,
+       2.0,
+       2.5
+      ],
+      "len": 30
+     },
+     {
+      "kind": "lean",
+      "f": "@held",
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "armsUp",
+      "f": 0,
+      "len": 60
+     },
+     {
+      "kind": "reach",
+      "f": 0,
+      "target": [
+       2.86,
+       1.2,
+       2.48
+      ],
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.862,
+         1.956,
+         2.59
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.575,
+         1.669,
+         2.829
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.824,
+         1.927,
+         2.522
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.812,
+         1.936,
+         2.522
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         2.766,
+         1.948,
+         2.502
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         2.774,
+         1.967,
+         2.358
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.774,
+         1.967,
+         2.358
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.788,
+         1.769,
+         2.669
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.525,
+         1.506,
+         2.887
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.752,
+         1.742,
+         2.607
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.715,
+         1.768,
+         2.607
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         2.577,
+         1.805,
+         2.545
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         2.603,
+         1.861,
+         2.114
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.603,
+         1.861,
+         2.114
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.712,
+         1.581,
+         2.748
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.475,
+         1.344,
+         2.946
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.681,
+         1.557,
+         2.692
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.618,
+         1.599,
+         2.692
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         2.389,
+         1.662,
+         2.588
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         2.431,
+         1.755,
+         1.87
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.431,
+         1.755,
+         1.87
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.637,
+         1.394,
+         2.827
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.425,
+         1.181,
+         3.004
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.609,
+         1.373,
+         2.777
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.522,
+         1.431,
+         2.777
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         2.201,
+         1.518,
+         2.632
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         2.259,
+         1.65,
+         1.625
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.259,
+         1.65,
+         1.625
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.562,
+         1.206,
+         2.906
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.375,
+         1.019,
+         3.062
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.538,
+         1.188,
+         2.862
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.425,
+         1.262,
+         2.862
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         2.013,
+         1.375,
+         2.675
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         2.087,
+         1.544,
+         1.381
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         2.087,
+         1.544,
+         1.381
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.487,
+         1.019,
+         2.985
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.325,
+         0.856,
+         3.121
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.466,
+         1.002,
+         2.947
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.328,
+         1.094,
+         2.947
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         1.824,
+         1.232,
+         2.718
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         1.916,
+         1.438,
+         1.137
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         1.916,
+         1.438,
+         1.137
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.413,
+         0.831,
+         3.065
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.275,
+         0.694,
+         3.179
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.394,
+         0.817,
+         3.032
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.232,
+         0.926,
+         3.032
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         1.636,
+         1.088,
+         2.762
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         1.744,
+         1.332,
+         0.893
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         1.744,
+         1.332,
+         0.893
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.337,
+         0.644,
+         3.144
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.225,
+         0.531,
+         3.237
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.322,
+         0.632,
+         3.117
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.135,
+         0.758,
+         3.117
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         1.448,
+         0.945,
+         2.805
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         1.573,
+         1.226,
+         0.649
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         1.573,
+         1.226,
+         0.649
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.263,
+         0.456,
+         3.223
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.175,
+         0.369,
+         3.296
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.251,
+         0.447,
+         3.203
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         2.038,
+         0.589,
+         3.203
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         1.259,
+         0.802,
+         2.848
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         1.401,
+         1.12,
+         0.405
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         1.401,
+         1.12,
+         0.405
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.188,
+         0.269,
+         3.302
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.125,
+         0.206,
+         3.354
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.179,
+         0.262,
+         3.288
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         1.942,
+         0.421,
+         3.288
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         1.071,
+         0.658,
+         2.892
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         1.229,
+         1.015,
+         0.16
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         1.229,
+         1.015,
+         0.16
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.112,
+         0.081,
+         3.381
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.075,
+         0.044,
+         3.413
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.107,
+         0.077,
+         3.373
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         1.845,
+         0.252,
+         3.373
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         0.883,
+         0.515,
+         2.935
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         1.058,
+         0.909,
+         -0.084
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         1.058,
+         0.909,
+         -0.084
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#d94a3d"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         2.038,
+         -0.106,
+         3.46
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@slipped",
+        "at": [
+         2.025,
+         -0.119,
+         3.471
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@held",
+        "at": [
+         2.036,
+         -0.108,
+         3.458
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-20",
+        "at": [
+         1.748,
+         0.084,
+         3.458
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged-10",
+        "at": [
+         0.694,
+         0.372,
+         2.978
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "@dragged",
+        "at": [
+         0.886,
+         0.803,
+         -0.328
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": "end",
+        "at": [
+         0.886,
+         0.803,
+         -0.328
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.2,
+         0.26,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.6,
+       0.8,
+       1.4
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@dragged"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "32": {
+   "set": "dock-festival-b",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": 10,
+    "elevation": 8,
+    "elevationTo": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "vil1": {
+     "at": [
+      -3.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil2": {
+     "at": [
+      -2.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil4": {
+     "at": [
+      2.7,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil5": {
+     "at": [
+      3.5,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil6": {
+     "at": [
+      0.1,
+      0.0,
+      -1.2
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid1": {
+     "at": [
+      -4.3,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.7,
+      -0.4,
+      1.0
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.8,
+      -0.4,
+      1.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": "@breathe",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@breathe",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": "@breathe",
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@breathe",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": "@watched",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 24
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 10,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": "@watched",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": "@watched",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@watched",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": "@watched",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@watched",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 24
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": "@watched",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": "@watched",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@watched",
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": "@watched",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@watched",
+      "expr": "happy",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "girl"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ]
+  },
+  "33": {
+   "set": "dock-festival-b",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      1.2,
+      0.4,
+      1.4
+     ],
+     "facing": 0,
+     "h": 1.8,
+     "min_d": 5.2
+    },
+    "headroom": 0.19,
+    "azimuth": -12,
+    "azimuthTo": 8,
+    "elevation": 22,
+    "elevationTo": 16,
+    "fov": 50,
+    "fovTo": 46,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "vil1": {
+     "at": [
+      -3.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil2": {
+     "at": [
+      -2.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil3": {
+     "at": [
+      -1.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil4": {
+     "at": [
+      2.7,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil5": {
+     "at": [
+      3.5,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil6": {
+     "at": [
+      0.1,
+      0.0,
+      -1.2
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid1": {
+     "at": [
+      -4.3,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.7,
+      -0.4,
+      1.0
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.8,
+      -0.4,
+      1.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "sigh",
+      "f": 8,
+      "len": 28
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 6,
+      "len": 18
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 6,
+      "len": 20
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 12,
+      "len": 18
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 20
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 4,
+      "len": 20
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 999
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 20
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 6,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "tags": [
+     "exit:vil1@0-18",
+     "exit:vil2@0-18",
+     "exit:vil3@0-18",
+     "exit:vil4@0-18",
+     "exit:vil5@0-18",
+     "exit:vil6@0-18",
+     "exit:kid1@0-18",
+     "exit:hero@0-18",
+     "exit:girl@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.2,
+       0.4,
+       1.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "34": {
+   "set": "pond-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.6,
+      0.7,
+      1.2
+     ],
+     "facing": 0,
+     "h": 2.0,
+     "min_d": 5.6
+    },
+    "headroom": 0.28,
+    "azimuth": -18,
+    "azimuthTo": 8,
+    "elevation": 12,
+    "elevationTo": 8,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "vil1": {
+     "at": [
+      -3.6,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "vil2": {
+     "at": [
+      -2.7,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "vil3": {
+     "at": [
+      -1.8,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "vil4": {
+     "at": [
+      2.7,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "vil5": {
+     "at": [
+      3.6,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "vil6": {
+     "at": [
+      4.5,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "kid1": {
+     "at": [
+      -4.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "kid2": {
+     "at": [
+      5.3,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "kid3": {
+     "at": [
+      -5.2,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      0.0,
+      1.8
+     ]
+    },
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      -0.8,
+      1.3
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.8,
+      -0.8,
+      1.3
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "vil1": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 10,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 16,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "vil5": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 10,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "vil6": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 16,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 10,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "point",
+      "f": "@pointed",
+      "target": [
+       1.2,
+       0.0,
+       1.8
+      ],
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 16,
+      "n": 3,
+      "every": 18,
+      "hop": 0.12
+     }
+    ],
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.6,
+       0.7,
+       1.2
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "35": {
+   "set": "pond-dawn",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      1.25,
+      0.1,
+      0.9
+     ],
+     "facing": 0,
+     "h": 1.6,
+     "min_d": 4.6
+    },
+    "headroom": 0.19,
+    "azimuth": -10,
+    "elevation": 32,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "high_angle",
+      "subject": {
+       "at": [
+        1.25,
+        0.1,
+        0.9
+       ],
+       "facing": 0,
+       "h": 1.6,
+       "min_d": 4.6
+      },
+      "start": 0,
+      "end": "@reflection",
+      "azimuth": -10,
+      "azimuthTo": 4,
+      "elevation": 32,
+      "elevationTo": 26,
+      "fov": 50,
+      "fovTo": 46,
+      "headroom": 0.24
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "hero",
+        "girl"
+       ]
+      },
+      "start": "@reflection",
+      "end": "end",
+      "azimuth": -8,
+      "azimuthTo": 6,
+      "elevation": 20,
+      "elevationTo": 14,
+      "fov": 44,
+      "fovTo": 38,
+      "headroom": 0.2
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.7,
+      -0.8,
+      1.0
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.8,
+      -0.8,
+      1.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral",
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": "@reflection",
+      "expr": "happy_tears",
+      "len": 50
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "waterReflections": [
+     {
+      "actor": "hero",
+      "waterY": -0.04,
+      "alpha": 0.78,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.25,
+       0.1,
+       0.9
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@reflection"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "36": {
+   "set": "pond-dawn",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      2.9,
+      1.9,
+      2.4
+     ],
+     "facing": 0,
+     "h": 2.4,
+     "min_d": 4.2
+    },
+    "headroom": 0.19,
+    "azimuth": -14,
+    "elevation": 10,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        2.9,
+        1.9,
+        2.4
+       ],
+       "facing": 0,
+       "h": 2.4,
+       "min_d": 4.2
+      },
+      "start": 0,
+      "end": "@hung",
+      "azimuth": -14,
+      "azimuthTo": 4,
+      "elevation": 10,
+      "elevationTo": 8,
+      "fov": 44,
+      "fovTo": 40,
+      "headroom": 0.22
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        2.3,
+        1.5,
+        2.0
+       ],
+       "facing": 0,
+       "h": 2.6,
+       "min_d": 5.2
+      },
+      "start": "@hung",
+      "end": "end",
+      "azimuth": -10,
+      "azimuthTo": 8,
+      "elevation": 12,
+      "elevationTo": 9,
+      "fov": 48,
+      "fovTo": 44,
+      "headroom": 0.24
+     }
+    ]
+   },
+   "figs": {
+    "lamp": {
+     "at": [
+      2.5,
+      1.0,
+      2.35
+     ],
+     "facing": -81.5,
+     "look": [
+      3.5,
+      2.5,
+      2.5
+     ]
+    },
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      1.4,
+      2.1
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      2.5,
+      1.4,
+      2.1
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "lamp": [
+     {
+      "kind": "reach",
+      "f": "@hung",
+      "target": [
+       3.5,
+       3.5,
+       2.5
+      ],
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": "@hung",
+      "len": 18
+     }
+    ],
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "waterReflections": [
+     {
+      "actor": "hero",
+      "waterY": -0.04,
+      "alpha": 0.78,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "waves": [
+     {
+      "from": "air",
+      "to": "base",
+      "cells": [
+       [
+        3,
+        3,
+        2,
+        "@hung"
+       ]
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@hung",
+      "at": [
+       3.5,
+       3.5,
+       2.5
+      ],
+      "colors": [
+       "#ffd860",
+       "#ffb347",
+       "#fff2c0",
+       "#ff9d2e"
+      ],
+      "n": 20,
+      "speed": 2.6,
+      "size": 0.11
+     },
+     {
+      "f": "@hung+6",
+      "at": [
+       3.5,
+       3.3,
+       2.5
+      ],
+      "colors": [
+       "#ffd860",
+       "#ffb347",
+       "#fff2c0",
+       "#ff9d2e"
+      ],
+      "n": 12,
+      "speed": 1.8,
+      "size": 0.09
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.9,
+       1.9,
+       2.4
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@hung"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "37": {
+   "set": "pond-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.2,
+      0.6,
+      1.0
+     ],
+     "facing": 0,
+     "h": 2.0,
+     "min_d": 5.8
+    },
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": 10,
+    "elevation": 12,
+    "elevationTo": 8,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "lamp": {
+     "at": [
+      2.5,
+      1.0,
+      2.35
+     ],
+     "facing": -81.5,
+     "look": [
+      3.5,
+      2.5,
+      2.5
+     ]
+    },
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.7,
+      -0.4,
+      1.0
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      0.8,
+      -0.4,
+      1.0
+     ]
+    },
+    "kid1": {
+     "walk": {
+      "via": [
+       [
+        -5.2,
+        0.0,
+        -0.45
+       ],
+       [
+        -0.1,
+        0.0,
+        -0.45
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1275
+     },
+     "facing": -90,
+     "at": [
+      -5.2,
+      0.0,
+      -0.45
+     ]
+    },
+    "kid2": {
+     "walk": {
+      "via": [
+       [
+        7.8,
+        0.0,
+        -0.45
+       ],
+       [
+        2.6,
+        0.0,
+        -0.45
+       ]
+      ],
+      "start": 0,
+      "speed": 0.13
+     },
+     "facing": 90,
+     "at": [
+      7.8,
+      0.0,
+      -0.45
+     ]
+    },
+    "kid3": {
+     "walk": {
+      "via": [
+       [
+        8.2,
+        0.0,
+        -0.45
+       ],
+       [
+        3.4,
+        0.0,
+        -0.45
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
+     "facing": 90,
+     "at": [
+      8.2,
+      0.0,
+      -0.45
+     ]
+    }
+   },
+   "acts": {
+    "lamp": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 18
+     },
+     {
+      "kind": "wave",
+      "f": 14,
+      "side": "r",
+      "len": 24
+     }
+    ],
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "r",
+      "len": 18
+     },
+     {
+      "kind": "sit",
+      "f": "@sat",
+      "len": 999
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "l",
+      "len": 18
+     },
+     {
+      "kind": "sit",
+      "f": "@sat",
+      "len": 999
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "r",
+      "len": 18
+     },
+     {
+      "kind": "sit",
+      "f": "@sat",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "waterReflections": [
+     {
+      "actor": "hero",
+      "waterY": -0.04,
+      "alpha": 0.78,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "tags": [
+     "exit:lamp@0-18",
+     "exit:hero@0-18",
+     "exit:girl@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.2,
+       0.6,
+       1.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "38": {
+   "set": "pond-dawn",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,girl",
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": 8,
+    "elevation": 8,
+    "elevationTo": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "lamp": {
+     "at": [
+      2.5,
+      1.0,
+      2.35
+     ],
+     "facing": -81.5,
+     "look": [
+      3.5,
+      2.5,
+      2.5
+     ]
+    },
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.25,
+      0.9,
+      -0.3
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": -60,
+     "look": [
+      1.25,
+      0.9,
+      -0.35
+     ]
+    },
+    "kid1": {
+     "at": [
+      -0.1,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid2": {
+     "at": [
+      2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid3": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": "@wrapped",
+      "len": 18
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": "@wrapped",
+      "target": [
+       1.25,
+       1.0,
+       -0.3
+      ],
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "lamp": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": "@wrapped",
+      "len": 18
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": "@wrapped",
+      "len": 18
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": "@wrapped",
+      "len": 16
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": "@wrapped",
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0,
+        "hidden": false
+       },
+       {
+        "f": "@wrapped",
+        "at": [
+         0.8,
+         0.86,
+         -0.45
+        ],
+        "facing": 0.0,
+        "hidden": true
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.62,
+         0.14,
+         0.62
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.16,
+         0.5,
+         0.08
+        ],
+        "off": [
+         0.16,
+         -0.44,
+         0.32
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.12,
+         0.36,
+         0.07
+        ],
+        "off": [
+         -0.18,
+         -0.3,
+         0.3
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.25,
+         0.98,
+         -0.42
+        ],
+        "hidden": true
+       },
+       {
+        "f": "@wrapped",
+        "at": [
+         1.25,
+         0.98,
+         -0.42
+        ],
+        "hidden": false
+       },
+       {
+        "f": "end",
+        "at": [
+         1.25,
+         0.98,
+         -0.42
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.62,
+         0.2,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.02
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.3,
+         0.72,
+         0.13
+        ],
+        "off": [
+         -0.62,
+         -0.66,
+         0.16
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.3,
+         0.72,
+         0.13
+        ],
+        "off": [
+         0.62,
+         -0.66,
+         0.16
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "waterReflections": [
+     {
+      "actor": "hero",
+      "waterY": -0.04,
+      "alpha": 0.78,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "tags": [
+     "exit:lamp@0-18",
+     "exit:hero@0-18",
+     "exit:girl@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "girl",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "girl"
+   ]
+  },
+  "39": {
+   "set": "pond-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.6,
+      0.9,
+      0.7
+     ],
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 6.0
+    },
+    "headroom": 0.28,
+    "azimuth": -14,
+    "azimuthTo": 10,
+    "elevation": 14,
+    "elevationTo": 10,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "lamp": {
+     "at": [
+      2.5,
+      1.0,
+      2.35
+     ],
+     "facing": -81.5,
+     "look": [
+      1.2,
+      0.8,
+      -0.45
+     ]
+    },
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      -0.3,
+      1.0
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.5,
+      -0.3,
+      1.0
+     ]
+    },
+    "kid1": {
+     "at": [
+      -0.1,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid2": {
+     "at": [
+      2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid3": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 6,
+      "len": 18
+     }
+    ],
+    "lamp": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "side": "r",
+      "len": 24
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "bounce",
+      "f": 6,
+      "n": 2,
+      "every": 20,
+      "hop": 0.08
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 12,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.25,
+         0.98,
+         -0.42
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.62,
+         0.2,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.02
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.3,
+         0.72,
+         0.13
+        ],
+        "off": [
+         -0.62,
+         -0.66,
+         0.16
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.3,
+         0.72,
+         0.13
+        ],
+        "off": [
+         0.62,
+         -0.66,
+         0.16
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "waterReflections": [
+     {
+      "actor": "hero",
+      "waterY": -0.04,
+      "alpha": 0.78,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ],
+    "tags": [
+     "exit:lamp@0-18",
+     "exit:hero@0-18",
+     "exit:girl@0-18",
+     "exit:kid1@0-18",
+     "exit:kid2@0-18",
+     "exit:kid3@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.6,
+       0.9,
+       0.7
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "40": {
+   "set": "pond-dawn-end",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      1.2,
+      0.7,
+      0.9
+     ],
+     "facing": 0,
+     "h": 2.0,
+     "min_d": 6.0
+    },
+    "headroom": 0.26,
+    "azimuth": -12,
+    "azimuthTo": 6,
+    "elevation": 28,
+    "elevationTo": 22,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.7,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.5,
+      -0.5,
+      1.1
+     ]
+    },
+    "girl": {
+     "at": [
+      0.8,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": [
+      1.1,
+      -0.5,
+      1.1
+     ]
+    },
+    "kid1": {
+     "at": [
+      -0.1,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid2": {
+     "at": [
+      2.6,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "kid3": {
+     "at": [
+      3.4,
+      0.0,
+      -0.45
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "lamp": {
+     "at": [
+      2.5,
+      1.0,
+      2.35
+     ],
+     "facing": -81.5,
+     "look": [
+      3.5,
+      2.5,
+      2.5
+     ]
+    },
+    "vil1": {
+     "at": [
+      -3.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil2": {
+     "at": [
+      -2.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil3": {
+     "at": [
+      4.2,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    },
+    "vil4": {
+     "at": [
+      -4.4,
+      0.0,
+      -0.95
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "girl": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "lean",
+      "f": 10,
+      "len": 30
+     }
+    ],
+    "kid1": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "side": "r",
+      "len": 20
+     }
+    ],
+    "kid2": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 16
+     }
+    ],
+    "kid3": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "l",
+      "len": 20
+     }
+    ],
+    "lamp": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "side": "r",
+      "len": 22
+     }
+    ],
+    "vil1": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 6,
+      "len": 18
+     }
+    ],
+    "vil2": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "side": "r",
+      "len": 20
+     }
+    ],
+    "vil3": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 10,
+      "len": 18
+     }
+    ],
+    "vil4": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy",
+      "len": "end"
+     },
+     {
+      "kind": "nod",
+      "f": 12,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         1.25,
+         0.98,
+         -0.42
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         1.62,
+         0.2,
+         0.26
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.02
+        ],
+        "color": "#c0392b"
+       },
+       {
+        "size": [
+         0.3,
+         0.72,
+         0.13
+        ],
+        "off": [
+         -0.62,
+         -0.66,
+         0.16
+        ],
+        "color": "#d94a3d"
+       },
+       {
+        "size": [
+         0.3,
+         0.72,
+         0.13
+        ],
+        "off": [
+         0.62,
+         -0.66,
+         0.16
+        ],
+        "color": "#b43327"
+       }
+      ],
+      "f0": 0,
+      "shadow": false
+     }
+    ],
+    "waterReflections": [
+     {
+      "actor": "hero",
+      "waterY": -0.04,
+      "alpha": 0.78,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     },
+     {
+      "actor": "girl",
+      "waterY": -0.04,
+      "alpha": 0.74,
+      "tint": "#6caad8",
+      "zOffset": 0.72
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.2,
+       0.7,
+       0.9
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  }
+ }
+}

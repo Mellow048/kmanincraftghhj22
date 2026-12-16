@@ -835,14 +835,16 @@ def _actor_pos_visible(sspec: dict, actor: str, frame: float, staged: bool,
                 pkeys.append((int(f), idx, k))
             pkeys.sort(key=lambda x: (x[0], x[1]))
             prev = None
+            prev_f = None
             cur = None
             for f, _, k in pkeys:
                 if f <= frame:
                     cur = k
                     prev = k
+                    prev_f = f
                 else:
                     if prev is not None and _is_v3(prev.get("at")) and _is_v3(k.get("at")):
-                        pf = int(prev.get("f", 0))
+                        pf = int(prev_f if prev_f is not None else prev.get("f", 0))
                         span = max(1, f - pf)
                         t = max(0.0, min(1.0, (frame - pf) / span))
                         at = [float(prev["at"][j]) + (float(k["at"][j]) - float(prev["at"][j])) * t for j in range(3)]
@@ -880,16 +882,20 @@ def _actor_pos_visible(sspec: dict, actor: str, frame: float, staged: bool,
     if pkeys:
         cur = None
         nxt = None
+        cur_f = None
+        nxt_f = None
         for f, _, k in pkeys:
             if f <= frame:
                 cur = k
+                cur_f = f
             elif nxt is None:
                 nxt = k
+                nxt_f = f
         if cur is not None and bool(cur.get("hidden", False)):
             return None
         if cur is not None and nxt is not None and _is_v3(cur.get("at")) and _is_v3(nxt.get("at")):
-            cf = int(cur.get("f", 0))
-            span = max(1, int(nxt.get("f", 0)) - cf)
+            cf = int(cur_f if cur_f is not None else cur.get("f", 0))
+            span = max(1, int(nxt_f if nxt_f is not None else nxt.get("f", 0)) - cf)
             t = max(0.0, min(1.0, (frame - cf) / span))
             return [float(cur["at"][j]) + (float(nxt["at"][j]) - float(cur["at"][j])) * t for j in range(3)]
         if cur is not None and _is_v3(cur.get("at")):

@@ -1,0 +1,73 @@
+{
+  "defaultSet": "pond-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "pond-day",
+    "02": "pond-day",
+    "03": "pond-day",
+    "04": "pond-day",
+    "05": "pond-day",
+    "06": "pond-day",
+    "07": "square-dusk",
+    "08": "square-dusk",
+    "09": "square-dusk",
+    "10": "pond-dusk",
+    "11": "pond-dusk",
+    "12": "pond-dusk",
+    "13": "pond-dusk",
+    "14": "pond-dusk",
+    "15": "dock-dusk",
+    "16": "dock-dusk",
+    "17": "dock-dusk",
+    "18": "dock-dusk",
+    "19": "pond-festival",
+    "20": "pond-festival",
+    "21": "pond-festival",
+    "22": "pond-festival",
+    "23": "pond-festival-b",
+    "24": "dock-festival",
+    "25": "dock-festival",
+    "26": "dock-festival",
+    "27": "dock-festival",
+    "28": "dock-festival",
+    "29": "dock-festival",
+    "30": "dock-festival-b",
+    "31": "dock-festival-b",
+    "32": "dock-festival-b",
+    "33": "dock-festival-b",
+    "34": "pond-dawn",
+    "35": "pond-dawn",
+    "36": "pond-dawn",
+    "37": "pond-dawn",
+    "38": "pond-dawn",
+    "39": "pond-dawn",
+    "40": "pond-dawn-end"
+  },
+  "spots": {
+    "hero": [
+      0.7,
+      0.0,
+      -0.45
+    ],
+    "girl": [
+      1.6,
+      0.0,
+      -0.45
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
