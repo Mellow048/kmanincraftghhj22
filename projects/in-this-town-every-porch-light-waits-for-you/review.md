@@ -73,3 +73,10 @@ A fast kid who says he never needed a night light knocks his porch lantern off t
 - [27] Face closeup of hero smiling with wet eyes as he finally understands the porch light.
 - [28] Hero sits on the porch bench beside the saved seat, lantern and glow behind him.
 - [29] Wide final porch: hero sits out on the bench with the lantern, waiting for late Mom as it fades.
+
+## Final Render
+- CI render run `49775337719` (workflow `render.yml`, `composition=InThisTownEveryPorchLightWaitsForYou`, `scale=1`, `commit_to=renders/in-this-town-every-porch-light-waits-for-you.mp4`): success.
+- MP4 `renders/in-this-town-every-porch-light-waits-for-you.mp4`: 1080x1920, 30 fps, H.264 + stereo AAC, 68.31s, ~41 MB.
+- Verified with ffprobe and inspected a 24-frame contact sheet extracted from the final MP4 (`/tmp/opencode/final_contact.png`): captions, lantern glow, dark porch, ladder/new lantern, hanging, hug, late Mom, and final porch wait all match the narration and the reviewed stills.
+- Thumbnail `thumbnails/thumb_in_this_town_every_porch_light_waits_for_you.png`: 1080x1920, captionless final porch frame with "EVERY PORCH LIGHT / WAITS FOR YOU".
+- `scripts/ship_check.py`: ALL SHIP CHECKS PASSED.
