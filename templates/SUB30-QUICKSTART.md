@@ -14,6 +14,10 @@ npm run new -- "In This Town..." --topic in-this-town    # or explainer | server
 npm run tts -- <slug> && npm run narration -- build <slug> --require-alignment
 npm run sound -- build <slug>
 npm run stage -- <CompId>   # Runs preflight + voxel staging + gate.py -> MUST exit 0 (0 FAIL)!
+npm run test:direction      # Contract fixtures must all pass
+npm run smoke -- <CompId>   # Full 2x2 audit sheets at scale 0.5 + event anchors -> inspect EVERY sheet
+# Then write review.md with one concrete `- [NN] ...` line per shot (>=5 substantive words) and run:
+npm run ship -- <CompId>    # Blocks stale/low-res/partial smoke manifests, missing thumb, weak review
 ```
 
 ---
@@ -30,7 +34,14 @@ npm run stage -- <CompId>   # Runs preflight + voxel staging + gate.py -> MUST e
 3. **Zero Empty-Grass Doors & Zero Invisible Props ("Show, Don't Tell"):**
    - Any *"kicked / opened / slammed / closed door"* line MUST have a staged house door (`door="open"`) AND **`raw["doors"]`** (use **`door_kick_open(...)`** or **`door_open_peek(...)`**).
    - Any concrete noun (**bread, stray dog, school bag, lantern, torch, sword, poppy, book, fish, apple, bed**) MUST physically exist in that shot (`prop_on_table(...)`, `town_torch_rescue(...)`, `cast={"stray-dog": "stray_dog"}`, `props=[...]`, or set blocks).
-4. **Never Trap Cameras in Brick Walls or Chop Characters on the Edge:**
+4. **Show the Exact Narration Event + Pass the Visual Audit (fw3):**
+   - `picked up/grabbed/took` needs a real pickup state change (`raw.held` gain at `f>0`, item pickup, or moving blockProp) timed to the cue word — holding the prop from frame 0 FAILS (`PICKUP_UNANIMATED`/`PICKUP_TIMING`).
+   - `gave/handed/passed` needs a real giver→receiver transfer near the word (`HANDOFF_*`); `dropped/tossed/threw` needs a landing/held loss near the word (`DROP_*`); `hid/stole/missing` needs a physical state change near the word (`PROMISE_*`).
+   - `"all day long"`/`"every day"` over one camera FAILS (`MONTAGE_SINGLE_BEAT`) — add >=2 distinct `sub_shots` or tag `"montage"` with >=2 visual beats.
+   - Named `paper bird` needs `visible_paper_bird(...)` (plain `paper` FAILS); `rose` needs `visible_rose_bush(...)` (plain poppy FAILS); popped waves/cells must be inside the framed camera view (`WAVE_POP_OFFSCREEN`).
+   - `npm run smoke -- <CompId>` now renders 2x2 sheets at scale 0.5 with up to 3 event anchors per shot; inspect every sheet + `audit_manifest.json` evidence (scale >= 0.4, tile short side >= 400px, all shots covered, fresh vs `direction.json`). `scripts/ci_gate.py` is required in CI after smoke.
+   - Write `review.md` with card/premise, gate output, frames inspected, fixes, kept WARNs, 4 self-review answers, **and one `- [NN] ...` line per shot with >=5 substantive words** (range-only tables fail).
+5. **Never Trap Cameras in Brick Walls or Chop Characters on the Edge:**
    - Keep buildings at `z <= 3`, walk lane at `z = 4..7`, and cameras clear at `z >= 8` (already guaranteed by `build_town_porch_and_doors`, `build_organic_village`, `build_house_interior`, `build_storytime_bedroom`).
    - Avoid tight `close` / `ecu` on two spaced actors (`use subject="two:a,b", shot="two_shot"` or `shot="three_quarter"`).
 
@@ -91,3 +102,10 @@ sb.add_shot("03", set_name="town", subject={"targets": ["hero", "stray-dog"], "p
 | `WALL` / `CAM_RAY_BLOCKED` | Move actors/props to `z = 1..6`, keep walls at `z <= 3`, or move to clear `build_town_porch_and_doors` spots. |
 | `EMPTY_FRAME` / `SUBJECT_CUTOFF` | Use `subject="two:a,b"` or `subject={"targets": [...], "pad": 1.6}` with `shot="wide"` or `shot="three_quarter"`. |
 | `HEAD_CUT` | Widen framing (`size="medium"` / `"three_quarter"`), check `face:` only for tight solo closeups, or tag `exit:<id>@f0-f1` if walking off. |
+| `PICKUP_UNANIMATED` / `PICKUP_TIMING` | Animate a real held gain/item pickup/moving blockProp at `f>0` within -10..+36 frames of the word; never hold the prop from frame 0. |
+| `HANDOFF_*` / `DROP_*` / `PROMISE_*` | Key the exact transfer / landing / hide-steal change on the cue word; add held loss+gain, item `from`/`land`/`f`/`toss`, prop/figure change. |
+| `MONTAGE_SINGLE_BEAT` | Split into >=2 distinct `sub_shots` or tag `"montage"` with >=2 visual beats. |
+| `WAVE_POP_OFFSCREEN` | Move popped cells into the framed camera view or keep the camera on the pop. |
+| `MISSING_NARRATED_PROP` (`paper_bird`/`rose`) | Use `visible_paper_bird(...)` / `visible_rose_bush(...)`; generic `paper`/poppy does NOT satisfy. |
+| `VISUAL_AUDIT_*` / `STALE VISUAL AUDIT` / `INCOMPLETE VISUAL AUDIT` | Re-run `npm run smoke -- <CompId>` at default scale 0.5 (no `--quick`/`--shots`), inspect every fresh 2x2 sheet. |
+| `REVIEW_MISSING_PER_SHOT_EVIDENCE` | Add a concrete `- [NN] ...` line for every shot in `review.md`; range tables don't count. |

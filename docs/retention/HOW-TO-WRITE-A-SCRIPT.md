@@ -1,6 +1,6 @@
 # How to Write a Script — Learned from Every 20k–50k Viral Reference
 
-> **Mandatory before touching `narration.md`:** Pair this quick-reference with **[Universal Story Director MAP](../story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md)** (`story-craft`, `hook-craft`, `script-writing`, `human-writing`, `storyboarding`)! Distilled directly from our viral reference transcripts (*Monster Village Part 1*, *Never Walk Alone After Dark*, *The Player Who Logged On at 3 AM*, *The Player Who Never Heard a Creeper*, *Mateo*, *Inflation*), [`WHOLESOME-STORY-CRAFT.md`](WHOLESOME-STORY-CRAFT.md), and direct owner script rewrites (`2026-12-07`).
+> **Mandatory before touching `narration.md`:** Pair this quick-reference with **[Universal Story Director MAP](../story-director/UNIVERSAL_STORY_DIRECTOR_MAP.md)** (`story-craft`, `hook-craft`, `script-writing`, `human-writing`, `storyboarding`) and the canonical story/idea standard **[WHOLESOME-STORY-CRAFT.md](WHOLESOME-STORY-CRAFT.md)** (reference floor: every idea equal-or-better than *Everyone Gets a Flower Except Me*; fill the `Earned Ending Ledger` in `review.md` before TTS; no forced "YAY we sorted it out" endings, unexplained returns, or unearned town-wide joy)! Distilled directly from our viral reference transcripts (*Monster Village Part 1*, *Never Walk Alone After Dark*, *The Player Who Logged On at 3 AM*, *The Player Who Never Heard a Creeper*, *Mateo*, *Inflation*), [`WHOLESOME-STORY-CRAFT.md`](WHOLESOME-STORY-CRAFT.md), and direct owner script rewrites (`2026-12-07`, `2026-12-16`).
 
 ---
 

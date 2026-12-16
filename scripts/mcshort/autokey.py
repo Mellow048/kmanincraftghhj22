@@ -474,8 +474,8 @@ def _move(sid, c, pos, look, fov, keys, heights):
 
 def _solid(env):
     try:
-        from mcshort.waves import world_cells
-        return world_cells(env)
+        from mcshort.waves import world_solid_cells
+        return world_solid_cells(env)
     except Exception:
         return {}
 
@@ -1065,6 +1065,18 @@ def auto(sid, prefix=None):
         for _err in _dc.validate_block_props(raw_res):
             raise ValueError(f"shot {sid}: {_err}")
         d.update(raw_res)
+        # An explicit raw.cam replaces the director camera keys. Keep the continuity pose in sync so the
+        # NEXT continuous shot blends from the camera actually on screen, not the discarded auto pose.
+        if isinstance(raw_res.get("cam"), list) and raw_res["cam"]:
+            try:
+                _ra, _rb, _rk = core.seg(raw_res["cam"], N(sid) - 1)
+                _rp = core.at_frame(raw_res["cam"], N(sid) - 1, "pos")
+                _rl = core.at_frame(raw_res["cam"], N(sid) - 1, "look")
+                _rf = float(_ra.get("fov", 50.0)) + (float(_rb.get("fov", _ra.get("fov", 50.0))) - float(_ra.get("fov", 50.0))) * _rk
+                _PREV_CAM[sid] = (list(_rp), list(_rl), _rf)
+                _PREV_POSE[sid] = {"pos": list(_rp), "look": list(_rl), "fov": _rf}
+            except Exception:
+                pass
     if keys:
         pf = {}
         end_f_shot = max(0, N(sid) - 1)

@@ -227,6 +227,9 @@ _NARRATED_ASSET_GROUPS: list[tuple[str, re.Pattern[str], set[str], set[str]]] = 
     ("fish", re.compile(r"\b(?:fish|cod|salmon)\b"), {"cod", "salmon", "cooked_cod", "cooked_salmon", "tropical_fish", "pufferfish"}, set()),
     ("apple", re.compile(r"\b(?:(?:golden|enchanted)\s+)?apples?\b"), {"apple", "golden_apple", "enchanted_golden_apple"}, set()),
     ("book", re.compile(r"\b(?:books?|diar(?:y|ies)|journals?|notebooks?)\b"), {"book", "writable_book", "written_book", "enchanted_book", "bookshelf", "lectern"}, set()),
+    ("paper_bird", re.compile(r"\bpaper\s+birds?\b"), {"paper_bird"}, set()),
+    ("bird", re.compile(r"(?<!paper\s)\bbirds?\b"), {"bird", "paper_bird"}, set()),
+    ("rose", re.compile(r"\b(?:roses?|rose_bush)\b"), {"rose", "roses", "rose_bush"}, set()),
     ("poppy", re.compile(r"\b(?:popp(?:y|ies)|flowers?)\b"), {"poppy", "dandelion", "potted_poppy", "blue_orchid", "allium", "oxeye_daisy", "rose_bush"}, set()),
     ("lantern", re.compile(r"\b(?:soul\s+)?lanterns?\b"), {"lantern", "soul_lantern", "lantern_hang"}, set()),
     ("torch", re.compile(r"\b(?:(?:redstone|soul)\s+)?torch(?:es)?\b"), {"torch", "wall_torch", "redstone_torch", "redstone_wall_torch", "soul_torch", "soul_wall_torch"}, set()),
@@ -272,6 +275,826 @@ def _in_cam_frustum(cpos: list, clook: list, fov_deg: float, pt: list, margin: f
     tan_y = _m.tan(_m.radians(max(15.0, float(fov_deg))) * 0.5)
     tan_x = tan_y * float(aspect)
     return abs(xc / zc) <= tan_x * margin and abs(yc / zc) <= tan_y * margin
+
+
+
+# ====================================================================== v3 narration<->frame event locks
+# Weak models repeatedly shipped lines whose words had no matching physical event: "she picked it up"
+# while the prop was already in her hand from frame 0, "he gave back the paper bird" with no transfer,
+# off-screen wave pops, and "all day long" over one unchanged two-shot. The helpers below turn the
+# autokey/staged timeline into concrete state-change / pickup / handoff / drop events and compare their
+# timing against the aligned word frames when shots.json + words.json are available.
+
+_PROMISE_RE = re.compile(r"\b(?:stole|steals|stolen|missing|gone|vanished|disappeared|hid|hides|took|takes)\b")
+_PICKUP_VERBS_RE = re.compile(r"\b(?:picked(?:\s+up)?|grabbed|snatched|scooped(?:\s+up)?|took|takes|taking)\b")
+_HANDOFF_VERBS_RE = re.compile(r"\b(?:handed|hands?|handing|gave|gives|giving|passed|passes|passing|tossed\s+to|threw\s+to)\b")
+_DROP_VERBS_RE = re.compile(r"\b(?:dropped|drops?|dropping|tossed|tosses?|tossing|threw|throws?|throwing|flung|flings?|flinging|hurled|hurls?|hurling)\b")
+_MONTAGE_RE = re.compile(r"\b(?:all\s+day(?:\s+long)?|every\s+day|day\s+after\s+day|again\s+and\s+again|over\s+and\s+over)\b", re.I)
+_PICKUP_IDIOM_RE = re.compile(
+    r"\b(?:took|takes|taking|take)\s+(?:(?:a|an|the|one|two|three|another|his|her|my|our|their|its|deep|quick|short|long|last|first|small|big|single)\s+)?"
+    r"(?:breath|look|breaks?|seats?|place|steps?|turns?|nap|shower|chances?|care|time|walk|rest|note|photos?|pictures?|bow|off|over)\b"
+)
+_PAST_TIME_AFTER_RE = re.compile(
+    r"\b(?:in\s+(?:the\s+)?(?:spring|summer|autumn|fall|past)|last\s+(?:year|week|month|winter|summer|spring|autumn|fall|time)|years?\s+ago|long\s+ago|once)\b"
+)
+_HANDOFF_IDIOM_TAIL_RE = re.compile(
+    r"\b(?:a\s+(?:small\s+|little\s+|quick\s+|big\s+|tiny\s+)?(?:wave|smile|laugh|sigh|nod|shrug|shout|glance|look|hug|kiss|cheer)|thumbs\s+up)\b"
+)
+
+
+def _norm_tok(w: str) -> str:
+    return re.sub(r"[^a-z0-9']+", "", str(w).lower())
+
+
+def _add_asset_token(tokens: set[str], val) -> None:
+    if val is None:
+        return
+    t = str(val).strip().lower()
+    if not t:
+        return
+    tokens.add(t)
+    if "-" in t:
+        tokens.add(t.replace("-", "_"))
+        tokens.add(re.sub(r"-[^-]+$", "", t))
+    if "_" in t:
+        tokens.add(t.replace("_", "-"))
+        tokens.add(re.sub(r"_[^_]+$", "", t))
+    if "/" in t:
+        tokens.add(t.split("/")[-1])
+
+
+def _past_time_ref(clow: str, pos: int) -> bool:
+    return bool(_PAST_TIME_AFTER_RE.search(clow[pos:pos + 44]))
+
+
+def _cue_promise_matches(clow: str) -> list[re.Match]:
+    out: list[re.Match] = []
+    for m in _PROMISE_RE.finditer(clow):
+        if NEGATION_LOOKBACK_RE.search(clow[:m.start()]):
+            continue
+        if m.group(0) in ("took", "takes") and STEP_PHRASE_RE.search(clow[m.start():m.start() + 24]):
+            continue
+        if m.group(0) in ("took", "takes") and _past_time_ref(clow, m.end()):
+            continue
+        out.append(m)
+    return out
+
+
+def _resolve_frame_expr(spec, sid: str, shot_bounds: dict | None, word_frames: list[tuple[str, int]] | None) -> int | None:
+    if spec is None or isinstance(spec, bool):
+        return None
+    if isinstance(spec, (int, float)):
+        return int(spec)
+    s = str(spec).strip()
+    if re.fullmatch(r"-?\d+", s):
+        return int(s)
+    m = re.fullmatch(r"(end|mid|@([\w'\-.]+)(?:#(\d+))?)\s*([+-]\s*\d+)?", s)
+    if not m:
+        return None
+    off = int(m.group(4).replace(" ", "")) if m.group(4) else 0
+    bounds = (shot_bounds or {}).get(sid)
+    if m.group(1) == "end":
+        if not bounds:
+            return None
+        base = int(bounds[1]) - int(bounds[0])
+    elif m.group(1) == "mid":
+        if not bounds:
+            return None
+        base = (int(bounds[1]) - int(bounds[0]) + 1) // 2
+    else:
+        if not bounds or not word_frames:
+            return None
+        a, b = int(bounds[0]), int(bounds[1])
+        word, nth = m.group(2), int(m.group(3) or 1) - 1
+
+        def _hits(w: str) -> list[int]:
+            nw = _norm_tok(w)
+            return [gf for tw, gf in word_frames if tw == nw and a - 6 <= gf <= b]
+
+        hits = _hits(word)
+        if len(hits) <= nth:
+            t = re.fullmatch(r"(.+?)-(\d+)", word)
+            if not t:
+                return None
+            word = t.group(1)
+            off = off - int(t.group(2))
+            hits = _hits(word)
+        if len(hits) <= nth:
+            return None
+        base = max(0, hits[nth] - a)
+    return max(0, base + off)
+
+
+def _word_frame_for_match(sid: str, cue: str, match_start: int, shot_bounds: dict | None,
+                          word_frames: list[tuple[str, int]] | None) -> int | None:
+    bounds = (shot_bounds or {}).get(sid)
+    if not bounds or not word_frames:
+        return None
+    m = re.search(r"[A-Za-z0-9']+", cue[match_start:])
+    if not m:
+        return None
+    blob_start = match_start + m.start()
+    tok = _norm_tok(m.group(0))
+    before = re.findall(r"[A-Za-z0-9']+", cue[:blob_start])
+    nth = sum(1 for w in before if _norm_tok(w) == tok)
+    a, b = int(bounds[0]), int(bounds[1])
+    hits = [gf for tw, gf in word_frames if tw == tok and a - 6 <= gf <= b]
+    if len(hits) <= nth:
+        return None
+    return max(0, hits[nth] - a)
+
+
+def _wave_cell_frames(wv: dict, rf) -> list[tuple[list, int]]:
+    cells = wv.get("cells") or []
+    out: list[tuple[list, int]] = []
+    f0 = rf(wv.get("f0", 0))
+    f0 = 0 if f0 is None else int(f0)
+    f1r = wv.get("f1")
+    f1 = rf(f1r) if f1r is not None else f0
+    f1 = f0 if f1 is None else int(f1)
+    n = len(cells)
+    for i, c in enumerate(cells):
+        if not isinstance(c, (list, tuple)) or len(c) < 3:
+            continue
+        if len(c) > 3:
+            cf = rf(c[3])
+            cf = 0 if cf is None else int(cf)
+        else:
+            cf = f0 if n <= 1 else int(round(f0 + (f1 - f0) * i / (n - 1)))
+        out.append((list(c), cf))
+    return out
+
+
+def _cam_at(cam_keys: list, frame: float) -> dict | None:
+    keys = [k for k in (cam_keys or []) if isinstance(k, dict) and _is_v3(k.get("pos")) and _is_v3(k.get("look"))]
+    if not keys:
+        return None
+    keys.sort(key=lambda k: float(k.get("f", 0)))
+    f = float(frame)
+    f0k = float(keys[0].get("f", 0))
+    if f <= f0k:
+        k = keys[0]
+        return {"pos": list(k["pos"]), "look": list(k["look"]), "fov": float(k.get("fov", 48))}
+    last = keys[-1]
+    if f >= float(last.get("f", 0)):
+        return {"pos": list(last["pos"]), "look": list(last["look"]), "fov": float(last.get("fov", 48))}
+    for i in range(len(keys) - 1):
+        a, b = keys[i], keys[i + 1]
+        fa, fb = float(a.get("f", 0)), float(b.get("f", 0))
+        if fa <= f <= fb:
+            t = (f - fa) / max(1e-6, fb - fa)
+            t = max(0.0, min(1.0, t))
+            pos = [float(a["pos"][j]) + (float(b["pos"][j]) - float(a["pos"][j])) * t for j in range(3)]
+            look = [float(a["look"][j]) + (float(b["look"][j]) - float(a["look"][j])) * t for j in range(3)]
+            fov = float(a.get("fov", 48)) + (float(b.get("fov", 48)) - float(a.get("fov", 48))) * t
+            return {"pos": pos, "look": look, "fov": fov}
+    return {"pos": list(last["pos"]), "look": list(last["look"]), "fov": float(last.get("fov", 48))}
+
+
+def _wave_pop_offscreen_errors(sid: str, waves: list, cam_keys: list, proj_aspect: float,
+                               shot_bounds: dict | None = None,
+                               word_frames: list[tuple[str, int]] | None = None) -> list[str]:
+    out: list[str] = []
+    if not cam_keys:
+        return out
+    rf = lambda v: _resolve_frame_expr(v, sid, shot_bounds, word_frames)
+    for wi, wv in enumerate(waves or []):
+        if not isinstance(wv, dict):
+            continue
+        from_src = wv.get("from") or "air"
+        if from_src == "base":
+            continue
+        visible_any = False
+        cells = [(c, cf) for c, cf in _wave_cell_frames(wv, rf)]
+        if not cells:
+            continue
+        for c, cf in cells:
+            cam = _cam_at(cam_keys, cf)
+            if not cam:
+                continue
+            pt = [float(c[0]) + 0.5, float(c[1]) + 0.5, float(c[2]) + 0.5]
+            dist = math.sqrt(sum((pt[j] - cam["pos"][j]) ** 2 for j in range(3)))
+            if dist <= 16.0 and _in_cam_frustum(cam["pos"], cam["look"], cam["fov"], pt, margin=0.9, aspect=proj_aspect):
+                visible_any = True
+                break
+        if cells and not visible_any:
+            first_c, first_f = cells[0]
+            out.append(
+                f"staged/{sid}: WAVE_POP_OFFSCREEN — waves[{wi}] pops {len(cells)} cell(s) from '{from_src}' "
+                f"(first at {first_c[:3]} f={first_f}) completely outside the staged camera view! "
+                "Move the popped cell(s) into frame or keep the camera framed on the pop."
+            )
+    return out
+
+
+def _extract_shot_events(sspec: dict, sid: str, shot_bounds: dict | None,
+                         word_frames: list[tuple[str, int]] | None, staged: bool = False) -> dict:
+    fx = sspec if staged else (sspec.get("raw") or {})
+    if not isinstance(fx, dict):
+        fx = {}
+    rf = lambda v, default=None: (_resolve_frame_expr(v, sid, shot_bounds, word_frames) if v is not None else default)
+    events: list[dict] = []
+    held_seqs: dict[str, list[tuple[int, str | None]]] = {}
+    prop_types: dict[str, str] = {}
+
+    def _add(kind: str, frame, **kw) -> None:
+        ev = {"kind": kind, "frame": frame}
+        ev.update(kw)
+        events.append(ev)
+
+    for src_props in (sspec.get("props"), fx.get("props")):
+        if isinstance(src_props, list):
+            for p in src_props:
+                if isinstance(p, dict) and p.get("id") is not None:
+                    item = p.get("item") or p.get("block") or ("chest" if p.get("chest") else "")
+                    prop_types[str(p["id"]).lower()] = str(item).lower()
+    if isinstance(fx.get("props"), dict):
+        for pid in fx["props"].keys():
+            prop_types.setdefault(str(pid).lower(), str(pid).lower())
+    if isinstance(sspec.get("props"), dict):
+        for pid in sspec["props"].keys():
+            prop_types.setdefault(str(pid).lower(), str(pid).lower())
+
+    held_obj = fx.get("held") if isinstance(fx.get("held"), dict) else (
+        sspec.get("held") if staged and isinstance(sspec.get("held"), dict) else {}
+    )
+    for actor, seq in (held_obj or {}).items():
+        if not isinstance(seq, list):
+            continue
+        entries = []
+        for idx, e in enumerate(seq):
+            if not isinstance(e, dict):
+                continue
+            f = rf(e.get("f", 0), 0)
+            f = 0 if f is None else int(f)
+            item = e.get("item")
+            if item in ("", None):
+                item = None
+            else:
+                item = str(item)
+            entries.append((f, idx, item))
+        entries.sort(key=lambda x: (x[0], x[1]))
+        held_seqs[str(actor)] = [(f, it) for f, _, it in entries]
+        prev = None
+        for f, _, item in entries:
+            if f <= 0:
+                prev = item
+                continue
+            if item != prev:
+                if prev is not None:
+                    _add("held_loss", f, actor=str(actor), item=prev)
+                if item is not None:
+                    _add("held_gain", f, actor=str(actor), item=item)
+                prev = item
+
+    for it in (fx.get("items") or []):
+        if not isinstance(it, dict):
+            continue
+        item = str(it.get("item") or it.get("mob") or "").lower()
+        f0 = rf(it.get("f", 0), 0)
+        f0 = 0 if f0 is None else int(f0)
+        pickup = it.get("pickup")
+        if isinstance(pickup, dict):
+            pf = rf(pickup.get("f", 0), 0)
+            pf = 0 if pf is None else int(pf)
+            _add("item_pickup", pf, actor=str(pickup.get("by") or ""), item=item, item_id=it.get("item"))
+        for mv in (it.get("moves") or []):
+            if not isinstance(mv, dict):
+                continue
+            mf = rf(mv.get("f", 0), 0)
+            mf = 0 if mf is None else int(mf)
+            _add("item_move", mf, item=item, to=mv.get("to"), len=mv.get("len"), move_kind=mv.get("kind"))
+        from_pt = it.get("from")
+        land_pt = it.get("land")
+        if not from_pt and isinstance(it.get("cell"), (list, tuple)) and len(it["cell"]) >= 3:
+            cell = it["cell"]
+            from_pt = [float(cell[0]) + 0.5, float(cell[1]) + 0.35, float(cell[2]) + 0.5]
+            if not land_pt:
+                land_pt = [float(cell[0]) + 0.5, float(cell[1]), float(cell[2]) + 0.5]
+        if _is_v3(from_pt) and _is_v3(land_pt):
+            dxz = math.hypot(float(land_pt[0]) - float(from_pt[0]), float(land_pt[2]) - float(from_pt[2]))
+            dy = abs(float(from_pt[1]) - float(land_pt[1]))
+            toss = it.get("toss")
+            has_toss = isinstance(toss, (int, float)) and not isinstance(toss, bool)
+            moving = dxz > 0.12 or dy > 0.12 or (has_toss and float(toss) > 1)
+            if moving:
+                if has_toss and float(toss) > 0:
+                    land_f = f0 + int(round(float(toss)))
+                else:
+                    land_f = f0 + int(round(8 + 6 * math.sqrt(max(0.0, float(from_pt[1]) - float(land_pt[1])))))
+                _add("item_drop", land_f, start_frame=f0, item=item, from_pt=list(from_pt), land_pt=list(land_pt),
+                     has_toss=has_toss, toss=toss)
+        if "burn" in it:
+            bf = rf(it.get("burn"), 0)
+            _add("item_vanish", 0 if bf is None else int(bf), item=item, why="burn")
+        if "until" in it:
+            uf = rf(it.get("until"), 0)
+            _add("item_vanish", 0 if uf is None else int(uf), item=item, why="until")
+
+    bplist = fx.get("blockProps") or []
+    if not isinstance(bplist, list):
+        bplist = []
+    for bi, spec in enumerate(bplist):
+        if not isinstance(spec, dict):
+            continue
+        path = spec.get("path") or []
+        pkeys = []
+        for idx, k in enumerate(path):
+            if not isinstance(k, dict):
+                continue
+            f = rf(k.get("f", 0), 0)
+            f = 0 if f is None else int(f)
+            pkeys.append((f, idx, k))
+        pkeys.sort(key=lambda x: (x[0], x[1]))
+        if not pkeys:
+            continue
+        prev_at = None
+        prev_f = None
+        prev_hidden = bool(pkeys[0][2].get("hidden", False))
+        for pi, (f, idx, k) in enumerate(pkeys):
+            at = k.get("at")
+            hidden_val = bool(k.get("hidden", False))
+            if pi > 0 and hidden_val != prev_hidden:
+                _add("blockprop_hidden", f, hidden=hidden_val, index=bi, tags=list(spec.get("tags") or []), at=at)
+            prev_hidden = hidden_val
+            if _is_v3(at) and _is_v3(prev_at):
+                dist = math.sqrt(sum((float(at[j]) - float(prev_at[j])) ** 2 for j in range(3)))
+                if dist > 0.25:
+                    _add("blockprop_move", prev_f if prev_f is not None else f, from_pt=list(prev_at), to_pt=list(at),
+                         start_frame=prev_f, end_frame=f, index=bi, tags=list(spec.get("tags") or []), spec=spec)
+            if _is_v3(at):
+                prev_at = at
+            prev_f = f
+
+    props_fx = fx.get("props") if isinstance(fx.get("props"), dict) else (
+        sspec.get("props") if staged and isinstance(sspec.get("props"), dict) else {}
+    )
+    for pid, seq in (props_fx or {}).items():
+        if not isinstance(seq, list):
+            continue
+        pkeys = []
+        for idx, k in enumerate(seq):
+            if not isinstance(k, dict):
+                continue
+            f = rf(k.get("f", 0), 0)
+            f = 0 if f is None else int(f)
+            pkeys.append((f, idx, k))
+        pkeys.sort(key=lambda x: (x[0], x[1]))
+        if not pkeys:
+            continue
+        prev_at = None
+        prev_f = None
+        prev_hidden = bool(pkeys[0][2].get("hidden", False))
+        for pi, (f, idx, k) in enumerate(pkeys):
+            at = k.get("at")
+            hidden_val = bool(k.get("hidden", False))
+            if pi > 0 and hidden_val != prev_hidden:
+                _add("prop_hidden", f, prop_id=str(pid), hidden=hidden_val, at=at)
+            prev_hidden = hidden_val
+            if _is_v3(at) and _is_v3(prev_at):
+                dist = math.sqrt(sum((float(at[j]) - float(prev_at[j])) ** 2 for j in range(3)))
+                if dist > 0.15:
+                    _add("prop_move", prev_f if prev_f is not None else f, prop_id=str(pid),
+                         from_pt=list(prev_at), to_pt=list(at), start_frame=prev_f, end_frame=f)
+            if _is_v3(at):
+                prev_at = at
+            prev_f = f
+
+    def _pair_events(seq, kind: str, **kw) -> None:
+        prev = None
+        for pair in seq or []:
+            if not (isinstance(pair, (list, tuple)) and len(pair) >= 2):
+                continue
+            if prev is not None and pair[1] != prev[1]:
+                f = rf(pair[0], 0)
+                _add(kind, 0 if f is None else int(f), value=pair[1], **kw)
+            prev = pair
+
+    for pr in (sspec.get("props") if isinstance(sspec.get("props"), list) else []):
+        if isinstance(pr, dict) and isinstance(pr.get("open"), list):
+            _pair_events(pr.get("open"), "prop_open", prop_id=str(pr.get("id") or ""))
+    for ch in (fx.get("chests") or []):
+        if isinstance(ch, dict) and isinstance(ch.get("open"), list):
+            _pair_events(ch.get("open"), "chest_open", at=ch.get("at"))
+    for dr in (fx.get("doors") or []):
+        if isinstance(dr, dict) and isinstance(dr.get("open"), list):
+            _pair_events(dr.get("open"), "door_open", at=dr.get("at"))
+
+    for wi, wv in enumerate(fx.get("waves") or []):
+        if not isinstance(wv, dict):
+            continue
+        from_src = wv.get("from") or "air"
+        to_src = wv.get("to") or "base"
+        if from_src == to_src:
+            continue
+        for c, cf in _wave_cell_frames(wv, rf):
+            _add("wave", cf, wave=wi, from_src=from_src, to_src=to_src, cell=c[:3])
+
+    for bf in (fx.get("blockfx") or []):
+        if isinstance(bf, dict) and _is_v3(bf.get("from")) and _is_v3(bf.get("to")):
+            frame = 0
+            if isinstance(bf.get("taps"), list) and bf["taps"]:
+                t = rf(bf["taps"][0], 0)
+                frame = 0 if t is None else int(t)
+            elif bf.get("f") is not None:
+                t = rf(bf.get("f"), 0)
+                frame = 0 if t is None else int(t)
+            _add("blockfx", frame, from_pt=bf.get("from"), to_pt=bf.get("to"))
+
+    for actor, seq in ((fx.get("armor") or {}) if isinstance(fx.get("armor"), dict) else {}).items():
+        if not isinstance(seq, list) or len(seq) < 2:
+            continue
+        prev_sig = None
+        for e in seq:
+            if not isinstance(e, dict):
+                continue
+            sig = (str(e.get("tier") or ""), tuple(e.get("pieces") or []))
+            if prev_sig is not None and sig != prev_sig:
+                f = rf(e.get("f", 0), 0)
+                _add("armor_change", 0 if f is None else int(f), actor=str(actor))
+            prev_sig = sig
+
+    if staged:
+        key_sources = []
+        mobs = sspec.get("mobs")
+        if isinstance(mobs, dict):
+            key_sources.extend(mobs.items())
+        elif isinstance(mobs, list):
+            for m in mobs:
+                if isinstance(m, dict) and m.get("id"):
+                    key_sources.append((m.get("id"), m))
+        actors_d = sspec.get("actors")
+        if isinstance(actors_d, dict):
+            key_sources.extend(actors_d.items())
+        seen_hidden_actors: set[str] = set()
+        for actor, src in key_sources:
+            aid = str(actor)
+            if aid in seen_hidden_actors:
+                continue
+            keys = []
+            static = None
+            if isinstance(src, list):
+                keys = [k for k in src if isinstance(k, dict)]
+            elif isinstance(src, dict):
+                keys = [k for k in (src.get("keys") or []) if isinstance(k, dict)]
+                static = src
+            if not keys and static is None:
+                continue
+            seen_hidden_actors.add(aid)
+            pkeys = []
+            for idx, k in enumerate(keys):
+                if "hidden" not in k:
+                    continue
+                f = rf(k.get("f", 0), 0)
+                pkeys.append((0 if f is None else int(f), idx, bool(k.get("hidden"))))
+            pkeys.sort(key=lambda x: (x[0], x[1]))
+            if not pkeys:
+                continue
+            prev_h = bool((static or {}).get("hidden", False))
+            for f, _, h in pkeys:
+                if f <= 0:
+                    prev_h = h
+                    continue
+                if h != prev_h:
+                    _add("figure_hidden", f, actor=aid, hidden=h)
+                    prev_h = h
+    else:
+        figs = sspec.get("figs") or {}
+        for aid, fv in figs.items():
+            if not isinstance(fv, dict):
+                continue
+            pkeys = []
+            for idx, k in enumerate(fv.get("keys") or []):
+                if not isinstance(k, dict) or "hidden" not in k:
+                    continue
+                f = rf(k.get("f", 0), 0)
+                pkeys.append((0 if f is None else int(f), idx, bool(k.get("hidden"))))
+            pkeys.sort(key=lambda x: (x[0], x[1]))
+            if not pkeys:
+                continue
+            prev_h = bool(fv.get("hidden", False))
+            for f, _, h in pkeys:
+                if f <= 0:
+                    prev_h = h
+                    continue
+                if h != prev_h:
+                    _add("figure_hidden", f, actor=str(aid), hidden=h)
+                    prev_h = h
+
+    act_sources = []
+    for a in (sspec.get("acts"), fx.get("acts")):
+        if isinstance(a, dict):
+            act_sources.append(a)
+    for amap in act_sources:
+        for aid, alist in amap.items():
+            if not isinstance(alist, list):
+                continue
+            for act in alist:
+                if isinstance(act, dict) and str(act.get("kind")) in ("poof", "hide"):
+                    f = rf(act.get("f", 0), 0)
+                    _add("figure_poof", 0 if f is None else int(f), actor=str(aid))
+
+    return {
+        "events": events,
+        "held_sequences": held_seqs,
+        "prop_types": prop_types,
+        "raw": fx,
+    }
+
+
+def _actor_pos_visible(sspec: dict, actor: str, frame: float, staged: bool,
+                       sid: str, shot_bounds: dict | None, word_frames: list[tuple[str, int]] | None) -> list | None:
+    rf = lambda v: _resolve_frame_expr(v, sid, shot_bounds, word_frames)
+    if staged:
+        keys = []
+        static = None
+        mobs = sspec.get("mobs")
+        if isinstance(mobs, dict) and actor in mobs:
+            src = mobs[actor]
+            if isinstance(src, list):
+                keys += [k for k in src if isinstance(k, dict)]
+            elif isinstance(src, dict):
+                keys += [k for k in (src.get("keys") or []) if isinstance(k, dict)]
+                static = src
+        actors_d = sspec.get("actors")
+        if isinstance(actors_d, dict) and actor in actors_d:
+            src = actors_d[actor]
+            if isinstance(src, dict):
+                keys += [k for k in (src.get("keys") or []) if isinstance(k, dict)]
+                static = src
+        if not keys and static is None:
+            return None
+        if static is not None and bool(static.get("hidden", False)) and not keys:
+            return None
+        if keys:
+            pkeys = []
+            for idx, k in enumerate(keys):
+                f = rf(k.get("f", 0))
+                if f is None:
+                    continue
+                pkeys.append((int(f), idx, k))
+            pkeys.sort(key=lambda x: (x[0], x[1]))
+            prev = None
+            cur = None
+            for f, _, k in pkeys:
+                if f <= frame:
+                    cur = k
+                    prev = k
+                else:
+                    if prev is not None and _is_v3(prev.get("at")) and _is_v3(k.get("at")):
+                        pf = int(prev.get("f", 0))
+                        span = max(1, f - pf)
+                        t = max(0.0, min(1.0, (frame - pf) / span))
+                        at = [float(prev["at"][j]) + (float(k["at"][j]) - float(prev["at"][j])) * t for j in range(3)]
+                        if bool(prev.get("hidden", False)):
+                            return None
+                        return at
+                    break
+            if cur is not None:
+                if bool(cur.get("hidden", False)):
+                    return None
+                at = cur.get("at")
+                if _is_v3(at):
+                    return [float(at[0]), float(at[1]), float(at[2])]
+        if static is not None:
+            if bool(static.get("hidden", False)):
+                return None
+            at = static.get("at")
+            if _is_v3(at):
+                return [float(at[0]), float(at[1]), float(at[2])]
+        return None
+    figs = sspec.get("figs") or {}
+    fv = figs.get(actor)
+    if not isinstance(fv, dict):
+        return None
+    if bool(fv.get("hidden", False)):
+        return None
+    keys = [k for k in (fv.get("keys") or []) if isinstance(k, dict)]
+    pkeys = []
+    for idx, k in enumerate(keys):
+        f = rf(k.get("f", 0))
+        if f is None:
+            continue
+        pkeys.append((int(f), idx, k))
+    pkeys.sort(key=lambda x: (x[0], x[1]))
+    if pkeys:
+        cur = None
+        nxt = None
+        for f, _, k in pkeys:
+            if f <= frame:
+                cur = k
+            elif nxt is None:
+                nxt = k
+        if cur is not None and bool(cur.get("hidden", False)):
+            return None
+        if cur is not None and nxt is not None and _is_v3(cur.get("at")) and _is_v3(nxt.get("at")):
+            cf = int(cur.get("f", 0))
+            span = max(1, int(nxt.get("f", 0)) - cf)
+            t = max(0.0, min(1.0, (frame - cf) / span))
+            return [float(cur["at"][j]) + (float(nxt["at"][j]) - float(cur["at"][j])) * t for j in range(3)]
+        if cur is not None and _is_v3(cur.get("at")):
+            at = cur["at"]
+            return [float(at[0]), float(at[1]), float(at[2])]
+    walk = fv.get("walk") or {}
+    via = walk.get("via") or []
+    if _is_v3(fv.get("at")):
+        at = fv["at"]
+        return [float(at[0]), float(at[1]), float(at[2])]
+    if via and _is_v3(via[0]):
+        at = via[0]
+        return [float(at[0]), float(at[1]), float(at[2])]
+    return None
+
+
+def _handoff_events(ev_bundle: dict, sspec: dict, staged: bool, sid: str,
+                    shot_bounds: dict | None, word_frames: list[tuple[str, int]] | None) -> list[dict]:
+    events = ev_bundle["events"]
+    prop_types = ev_bundle.get("prop_types") or {}
+    held_seqs = ev_bundle.get("held_sequences") or {}
+    out: list[dict] = []
+
+    def _same_item(a, b) -> bool:
+        if not a or not b:
+            return False
+        a = str(a).lower()
+        b = str(b).lower()
+        if a == b:
+            return True
+        ta = prop_types.get(a, a)
+        tb = prop_types.get(b, b)
+        if ta == tb:
+            return True
+        ba = re.sub(r"-[^-]+$", "", a)
+        bb = re.sub(r"-[^-]+$", "", b)
+        if ba and ba == bb:
+            return True
+        return ba == tb or bb == ta
+
+    held_losses = [e for e in events if e["kind"] == "held_loss"]
+    held_gains = [e for e in events if e["kind"] == "held_gain"]
+    for loss in held_losses:
+        lf = loss.get("frame")
+        if lf is None:
+            continue
+        for gain in held_gains:
+            if gain.get("actor") == loss.get("actor"):
+                continue
+            gf = gain.get("frame")
+            if gf is None:
+                continue
+            if lf - 2 <= gf <= lf + 12:
+                out.append({"frame": int(lf), "giver": loss.get("actor"), "receiver": gain.get("actor"),
+                            "why": "held_loss_gain", "giver_item": loss.get("item"), "receiver_item": gain.get("item")})
+                break
+
+    for pk in [e for e in events if e["kind"] == "item_pickup"]:
+        recv = pk.get("actor")
+        pf = pk.get("frame")
+        if not recv or pf is None:
+            continue
+        pit = pk.get("item") or pk.get("item_id")
+        for giver, seq in held_seqs.items():
+            if giver == recv:
+                continue
+            cur_item = None
+            for f, it in seq:
+                if f <= pf:
+                    cur_item = it
+            if cur_item is None or not _same_item(cur_item, pit):
+                continue
+            out.append({"frame": int(pf), "giver": giver, "receiver": recv, "why": "pickup_while_holding",
+                        "giver_item": cur_item, "receiver_item": pit})
+            break
+
+    for mv in [e for e in events if e["kind"] == "blockprop_move"]:
+        a_pt, b_pt = mv.get("from_pt"), mv.get("to_pt")
+        mf = mv.get("frame")
+        if not (_is_v3(a_pt) and _is_v3(b_pt)) or mf is None:
+            continue
+        if staged:
+            mobs = sspec.get("mobs")
+            if isinstance(mobs, dict):
+                cand = list(mobs.keys())
+            elif isinstance(mobs, list):
+                cand = [str(m.get("id")) for m in mobs if isinstance(m, dict) and m.get("id")]
+            else:
+                cand = []
+            actors_d = sspec.get("actors")
+            if isinstance(actors_d, dict):
+                for k in actors_d.keys():
+                    if k not in cand:
+                        cand.append(k)
+        else:
+            cand = list((sspec.get("figs") or {}).keys())
+        actors: dict[str, list] = {}
+        for aid in cand:
+            ap = _actor_pos_visible(sspec, str(aid), float(mf), staged, sid, shot_bounds, word_frames)
+            if ap is not None:
+                actors[str(aid)] = ap
+        ids = list(actors.keys())
+        found = None
+        for i in range(len(ids)):
+            for j in range(i + 1, len(ids)):
+                pa, pb = actors[ids[i]], actors[ids[j]]
+                d1a = math.hypot(a_pt[0] - pa[0], a_pt[2] - pa[2])
+                d1b = math.hypot(b_pt[0] - pa[0], b_pt[2] - pa[2])
+                d2a = math.hypot(a_pt[0] - pb[0], a_pt[2] - pb[2])
+                d2b = math.hypot(b_pt[0] - pb[0], b_pt[2] - pb[2])
+                if (d1a <= 1.8 and d2b <= 1.8) or (d1b <= 1.8 and d2a <= 1.8):
+                    found = (ids[i], ids[j])
+                    break
+            if found:
+                break
+        if found:
+            out.append({"frame": int(mf), "giver": found[0], "receiver": found[1], "why": "blockprop_path",
+                        "giver_item": "blockprop", "receiver_item": "blockprop"})
+    return out
+
+
+def _pickup_event_frames(ev_bundle: dict) -> list[tuple[int | None, str]]:
+    out: list[tuple[int | None, str]] = []
+    for e in ev_bundle["events"]:
+        k = e["kind"]
+        if k == "held_gain":
+            out.append((e.get("frame"), "held_gain"))
+        elif k == "item_pickup":
+            out.append((e.get("frame"), "item_pickup"))
+        elif k == "blockprop_move":
+            out.append((e.get("frame"), "blockprop_move"))
+    return out
+
+
+def _drop_event_frames(ev_bundle: dict) -> list[tuple[int | None, str]]:
+    out: list[tuple[int | None, str]] = []
+    for e in ev_bundle["events"]:
+        k = e["kind"]
+        if k == "held_loss":
+            out.append((e.get("frame"), "held_loss"))
+        elif k == "item_drop":
+            out.append((e.get("frame"), "item_drop"))
+        elif k == "item_move":
+            out.append((e.get("frame"), "item_move"))
+        elif k == "blockprop_move":
+            out.append((e.get("frame"), "blockprop_move"))
+        elif k == "prop_move":
+            out.append((e.get("frame"), "prop_move"))
+    return out
+
+
+def _visual_beat_frames(sspec: dict, staged: bool, sid: str, shot_bounds: dict | None,
+                        word_frames: list[tuple[str, int]] | None) -> int:
+    rf = lambda v: _resolve_frame_expr(v, sid, shot_bounds, word_frames)
+    fx = sspec if staged else (sspec.get("raw") or {})
+    if not isinstance(fx, dict):
+        fx = {}
+    frames: set[int] = set()
+    for b in (fx.get("bursts") or []):
+        if isinstance(b, dict):
+            f = rf(b.get("f", 0))
+            if f is not None:
+                frames.add(int(f))
+    for wv in (fx.get("waves") or []):
+        if isinstance(wv, dict):
+            for _c, cf in _wave_cell_frames(wv, rf):
+                frames.add(int(cf))
+    for src_acts in (sspec.get("acts"), fx.get("acts")):
+        if isinstance(src_acts, dict):
+            for alist in src_acts.values():
+                for a in (alist or []):
+                    if isinstance(a, dict) and str(a.get("kind")) not in ("talk", "expr", "badge", "glow", "tag"):
+                        f = rf(a.get("f", 0))
+                        if f is not None:
+                            frames.add(int(f))
+    for it in (fx.get("items") or []):
+        if isinstance(it, dict):
+            f = rf(it.get("f", 0))
+            if f is not None:
+                frames.add(int(f))
+            if isinstance(it.get("pickup"), dict):
+                f = rf(it["pickup"].get("f", 0))
+                if f is not None:
+                    frames.add(int(f))
+            for mv in (it.get("moves") or []):
+                if isinstance(mv, dict):
+                    f = rf(mv.get("f", 0))
+                    if f is not None:
+                        frames.add(int(f))
+    for src_held in (fx.get("held"), sspec.get("held") if staged else None):
+        if isinstance(src_held, dict):
+            for seq in src_held.values():
+                for e in (seq or []):
+                    if isinstance(e, dict):
+                        f = rf(e.get("f", 0))
+                        if f is not None and int(f) > 0:
+                            frames.add(int(f))
+    for spec in (fx.get("blockProps") or []):
+        if isinstance(spec, dict):
+            for k in (spec.get("path") or []):
+                if isinstance(k, dict):
+                    f = rf(k.get("f", 0))
+                    if f is not None and int(f) > 0:
+                        frames.add(int(f))
+    return len(frames)
 
 
 def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False) -> tuple[list[str], list[str]]:
@@ -399,9 +1222,15 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
 
     shots_p = proj / "anim" / "shots.json"
     shot_frames: dict[str, int] = {}
+    shot_bounds: dict[str, tuple[int, int]] = {}
+    fps_val = 30.0
     if shots_p.is_file():
         try:
             sh_data = json.loads(shots_p.read_text(encoding="utf-8"))
+            try:
+                fps_val = float(sh_data.get("fps") or 30.0)
+            except (TypeError, ValueError):
+                fps_val = 30.0
             sh_list = sh_data.get("shots") or []
             if sh_list:
                 if int(sh_list[0].get("a", 0)) != 0:
@@ -411,6 +1240,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     _sid_s = str(_si.get("id") or "")
                     if _sid_s:
                         shot_frames[_sid_s] = int(_si.get("b", 0)) - int(_si.get("a", 0)) + 1
+                        shot_bounds[_sid_s] = (int(_si.get("a", 0)), int(_si.get("b", 0)))
                 for _si in sh_list[1:]:
                     _sa, _sb = int(_si.get("a", -1)), int(_si.get("b", -1))
                     if _sa != prev_b + 1:
@@ -478,6 +1308,17 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 fail("words.json ends past 178.0s YouTube Shorts limit")
         except Exception as e:
             warn(f"could not inspect audio/words.json: {e}")
+
+    word_frames: list[tuple[str, int]] = []
+    if words_p.is_file():
+        try:
+            _ws_all = json.loads(words_p.read_text(encoding="utf-8"))
+            if isinstance(_ws_all, list):
+                for _wobj in _ws_all:
+                    if isinstance(_wobj, dict) and _wobj.get("w") is not None:
+                        word_frames.append((_norm_tok(_wobj.get("w", "")), int(round(float(_wobj.get("s", 0)) * fps_val))))
+        except Exception:
+            word_frames = []
 
     if cues and not is_storytime:
         _TWIST_WORDS_RE = re.compile(
@@ -1460,30 +2301,47 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 _shot_asset_tokens: set[str] = set(_set_blocks.get(str(s_set or ""), set()))
                 for _pr in (sspec.get("props") or []):
                     if isinstance(_pr, dict):
+                        if _pr.get("id"):
+                            _add_asset_token(_shot_asset_tokens, _pr["id"])
                         if _pr.get("item"):
-                            _shot_asset_tokens.add(str(_pr["item"]).lower())
+                            _add_asset_token(_shot_asset_tokens, _pr["item"])
                         if _pr.get("block"):
-                            _shot_asset_tokens.add(str(_pr["block"]).lower())
+                            _add_asset_token(_shot_asset_tokens, _pr["block"])
+                        if _pr.get("tags"):
+                            for _ptg in (_pr["tags"] or []):
+                                _add_asset_token(_shot_asset_tokens, _ptg)
                         if _pr.get("chest"):
                             _shot_asset_tokens.add("chest")
                 for _it in (raw.get("items") or []):
                     if isinstance(_it, dict):
                         if _it.get("item"):
-                            _shot_asset_tokens.add(str(_it["item"]).lower())
+                            _add_asset_token(_shot_asset_tokens, _it["item"])
                         if _it.get("mob"):
-                            _shot_asset_tokens.add(str(_it["mob"]).lower())
+                            _add_asset_token(_shot_asset_tokens, _it["mob"])
                 for _hd_seq in (raw.get("held") or {}).values():
                     for _he in (_hd_seq or []):
                         if isinstance(_he, dict) and _he.get("item"):
-                            _shot_asset_tokens.add(str(_he["item"]).lower().replace("fx:", ""))
+                            _add_asset_token(_shot_asset_tokens, str(_he["item"]).lower().replace("fx:", ""))
                 for _ch in (raw.get("chests") or []):
                     _shot_asset_tokens.add("chest")
                 for _fp_id, _fp_spec in (raw.get("fxProps") or {}).items() if isinstance(raw.get("fxProps"), dict) else []:
                     if isinstance(_fp_spec, dict) and _fp_spec.get("item"):
-                        _shot_asset_tokens.add(str(_fp_spec["item"]).lower())
+                        _add_asset_token(_shot_asset_tokens, _fp_spec["item"])
+                if isinstance(raw.get("props"), dict):
+                    for _rpk, _rpseq in raw["props"].items():
+                        _add_asset_token(_shot_asset_tokens, _rpk)
+                        if isinstance(_rpseq, list):
+                            for _rpk_key in _rpseq:
+                                if isinstance(_rpk_key, dict) and _rpk_key.get("tags"):
+                                    for _ptg in (_rpk_key["tags"] or []):
+                                        _add_asset_token(_shot_asset_tokens, _ptg)
                 for _bp_spec in (raw.get("blockProps") or []):
                     if not isinstance(_bp_spec, dict):
                         continue
+                    if _bp_spec.get("id"):
+                        _add_asset_token(_shot_asset_tokens, _bp_spec["id"])
+                    for _ptg in (_bp_spec.get("tags") or []):
+                        _add_asset_token(_shot_asset_tokens, _ptg)
                     _bp_has_bed_tex = False
                     for _bx in (_bp_spec.get("boxes") or []):
                         if not isinstance(_bx, dict):
@@ -1495,12 +2353,12 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                             if _fv:
                                 _texs.append(str(_fv))
                         for _tk in _texs:
-                            _shot_asset_tokens.add(_tk.lower())
-                            _shot_asset_tokens.add(_tk.split("/")[-1].lower())
+                            _add_asset_token(_shot_asset_tokens, _tk)
+                            _add_asset_token(_shot_asset_tokens, _tk.split("/")[-1])
                             if "wool" in _tk.lower():
                                 _bp_has_bed_tex = True
                         if _bx.get("color"):
-                            _shot_asset_tokens.add(str(_bx["color"]).lower())
+                            _add_asset_token(_shot_asset_tokens, _bx["color"])
                     if _bp_has_bed_tex:
                         _shot_asset_tokens.add("bedprop")
                 for _tth in (raw.get("tethers") or []):
@@ -1527,6 +2385,115 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                                 f"without matching prop/mob/set block ({sorted(_req_mobs or _req_tokens)[:4]}) in shot! Never narrate invisible props or animals."
                             )
                         break
+
+                if is_v3:
+                    _ev_bundle = _extract_shot_events(sspec, sid, shot_bounds, word_frames, staged=False)
+                    _change_events = _ev_bundle["events"]
+                    _chg_frames = [e.get("frame") for e in _change_events if isinstance(e.get("frame"), int)]
+                    # 1) promise cues (stolen/taken/hidden/missing) need a real state change on screen
+                    for _pm in _cue_promise_matches(clow):
+                        _pwf = _word_frame_for_match(sid, cues[sid], _pm.start(), shot_bounds, word_frames)
+                        if not _change_events:
+                            enforce_v3(
+                                f"autokey shot {sid}: PROMISE_UNANIMATED — narration promises '{_pm.group(0)}' "
+                                "but the shot has zero physical state changes (no held/item/prop/wave/figure change)! "
+                                "Animate the exact theft/hiding/disappearance on screen."
+                            )
+                        elif _pwf is not None and not any(_pwf - 10 <= _cf <= _pwf + 36 for _cf in _chg_frames):
+                            enforce_v3(
+                                f"autokey shot {sid}: PROMISE_TIMING — narration promises '{_pm.group(0)}' at local f={_pwf} "
+                                f"but no state change happens near it (events at {sorted(set(_chg_frames))[:8]}). Key the change on the word."
+                            )
+                    # 2) pickup verbs: must be a real held-gain / item pickup / moving blockProp, timed to the word
+                    _pk_frames = _pickup_event_frames(_ev_bundle)
+                    for _pm in _PICKUP_VERBS_RE.finditer(clow):
+                        if NEGATION_LOOKBACK_RE.search(clow[:_pm.start()]):
+                            continue
+                        _verb = _pm.group(0)
+                        if _verb.startswith(("took", "takes", "taking", "take")):
+                            if STEP_PHRASE_RE.search(clow[_pm.start():_pm.start() + 24]):
+                                continue
+                            if _past_time_ref(clow, _pm.end()):
+                                continue
+                        if _PICKUP_IDIOM_RE.search(clow[_pm.start():_pm.start() + 70]):
+                            continue
+                        _pwf = _word_frame_for_match(sid, cues[sid], _pm.start(), shot_bounds, word_frames)
+                        if not _pk_frames:
+                            enforce_v3(
+                                f"autokey shot {sid}: PICKUP_UNANIMATED — narration says '{_verb}' but nothing is picked up "
+                                "(a prop held from frame 0, or a reach act alone, is NOT a pickup). Add a pickup action / raw held gain f>0 / item pickup / moving blockProp."
+                            )
+                        elif _pwf is not None and not any(
+                            isinstance(_pf, int) and _pwf - 10 <= _pf <= _pwf + 36 for _pf, _ in _pk_frames
+                        ):
+                            enforce_v3(
+                                f"autokey shot {sid}: PICKUP_TIMING — narration says '{_verb}' at local f={_pwf} but the pickup event is at "
+                                f"{[pf for pf, _ in _pk_frames]} (expected within {_pwf - 10}..{_pwf + 36})."
+                            )
+                    # 3) handoff verbs: need a real giver->receiver transfer (not a head-of-state held prop)
+                    _ho_events = _handoff_events(_ev_bundle, sspec, False, sid, shot_bounds, word_frames)
+                    for _pm in _HANDOFF_VERBS_RE.finditer(clow):
+                        if NEGATION_LOOKBACK_RE.search(clow[:_pm.start()]):
+                            continue
+                        _after = clow[_pm.end():_pm.end() + 50]
+                        if re.match(r"\s+up", _after) or _HANDOFF_IDIOM_TAIL_RE.search(_after):
+                            continue
+                        if _pm.group(0).lower().startswith("pass") and re.match(r"\s+(?:by|through|along|on|over|into|away)", _after):
+                            continue
+                        _pwf = _word_frame_for_match(sid, cues[sid], _pm.start(), shot_bounds, word_frames)
+                        if not _ho_events:
+                            enforce_v3(
+                                f"autokey shot {sid}: HANDOFF_UNANIMATED — narration says '{_pm.group(0)}' but no giver->receiver transfer exists! "
+                                "Use a handoff action (held loss giver + held gain receiver) or a blockProp path moving between the two visible actors."
+                            )
+                        elif _pwf is not None and not any(_pwf - 10 <= _hf <= _pwf + 36 for _hf in [e.get("frame") for e in _ho_events if isinstance(e.get("frame"), int)]):
+                            enforce_v3(
+                                f"autokey shot {sid}: HANDOFF_TIMING — narration says '{_pm.group(0)}' at local f={_pwf} but the transfer is at "
+                                f"{[e.get('frame') for e in _ho_events]}."
+                            )
+                    # 4) drop/toss verbs: need real object movement / loss, timed to the landing
+                    _dr_frames = _drop_event_frames(_ev_bundle)
+                    for _pm in _DROP_VERBS_RE.finditer(clow):
+                        if NEGATION_LOOKBACK_RE.search(clow[:_pm.start()]):
+                            continue
+                        _pwf = _word_frame_for_match(sid, cues[sid], _pm.start(), shot_bounds, word_frames)
+                        if not _dr_frames:
+                            enforce_v3(
+                                f"autokey shot {sid}: DROP_UNANIMATED — narration says '{_pm.group(0)}' but no held loss / falling raw item / moving prop exists!"
+                            )
+                        elif _pwf is not None and not any(
+                            isinstance(_df, int) and _pwf - 10 <= _df <= _pwf + 36 for _df, _ in _dr_frames
+                        ):
+                            enforce_v3(
+                                f"autokey shot {sid}: DROP_TIMING — narration says '{_pm.group(0)}' at local f={_pwf} but the drop lands at "
+                                f"{[df for df, _ in _dr_frames]} (expected within {_pwf - 10}..{_pwf + 36})."
+                            )
+                    # 5) repeated-time montage ("all day long", "every day") needs >=2 distinct setups or a tagged montage
+                    _mm = _MONTAGE_RE.search(clow)
+                    if _mm:
+                        _cam_sp = sspec.get("cam") or {}
+                        _subs = sspec.get("sub_shots") or _cam_sp.get("shots") or []
+                        _sigs = set()
+                        for _sp in _subs if isinstance(_subs, list) else []:
+                            if not isinstance(_sp, dict):
+                                continue
+                            _sj = _sp.get("subject", _cam_sp.get("subject"))
+                            if isinstance(_sj, (dict, list)):
+                                _sj = json.dumps(_sj, sort_keys=True)
+                            _sigs.add((
+                                str(_sp.get("shot") or _cam_sp.get("shot") or ""),
+                                str(_sj),
+                                round(float(_sp.get("azimuth", _cam_sp.get("azimuth", 0)) or 0), 1),
+                                round(float(_sp.get("elevation", _cam_sp.get("elevation", 0)) or 0), 1),
+                            ))
+                        _tags_all = list(raw.get("tags") or []) + list(sspec.get("tags") or [])
+                        _tagged_montage = "montage" in _tags_all
+                        if len(_sigs) < 2:
+                            if not (_tagged_montage and _visual_beat_frames(sspec, False, sid, shot_bounds, word_frames) >= 2):
+                                enforce_v3(
+                                    f"autokey shot {sid}: MONTAGE_SINGLE_BEAT — narration says '{_mm.group(0)}' (repeated days/beats) "
+                                    "over one unchanged camera setup! Add sub_shots/cam.shots with >=2 distinct setups, or tag 'montage' with >=2 visual beats."
+                                )
 
                 _m_ok = OTHER_KID_FLASHBACK_RE.search(clow)
                 if _m_ok and figs:
@@ -1689,6 +2656,12 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
             cam_keys = dspec.get("cam") or []
             cast_p = proj / "anim" / "cast" / f"a{sid}.voxel.json"
             ak_spec = ak_shots.get(sid) or {}
+            if is_v3 and cam_keys:
+                _st_waves = dspec.get("waves")
+                if _st_waves is None:
+                    _st_waves = (ak_spec.get("raw") or {}).get("waves") or []
+                for _werr in _wave_pop_offscreen_errors(sid, _st_waves, cam_keys, proj_aspect, shot_bounds, word_frames):
+                    enforce_v3(_werr)
             ak_cam = ak_spec.get("cam") or {}
             ak_shot = str(ak_cam.get("shot") or "")
             ak_subj = ak_cam.get("subject")

@@ -207,7 +207,7 @@ NAMED_THINGS = {
     "boots", "key", "ring", "disc", "flower", "poppy", "seed", "fish", "bread", "apple", "gold",
     "emerald", "diamond", "ingot", "gunpowder", "water",
     # exact named things agents kept narrating while leaving the frame empty:
-    "kitten", "cat", "vase",
+    "kitten", "cat", "vase", "rose", "tulip", "bird",
 }
 
 # phrases that mean "the thing is shown" even without a dedicated FX field
@@ -305,7 +305,7 @@ def validate_block_props(raw: dict) -> list[str]:
         return ["blockProps must be a list of BlockPropSpec objects"]
     tex_keys = valid_fx_texture_keys()
     errs: list[str] = []
-    allowed_top = {"path", "boxes", "f0", "f1", "shadow"}
+    allowed_top = {"path", "boxes", "f0", "f1", "shadow", "tags"}
     allowed_path = {"f", "at", "ease", "rot", "facing", "hidden"}
     allowed_box = {"size", "off", "tex", "faces", "color", "uv"}
     for idx, spec in enumerate(bp):
@@ -385,6 +385,10 @@ def validate_block_props(raw: dict) -> list[str]:
                 errs.append(f"{tag}.{fk} must be an integer frame")
         if "shadow" in spec and not isinstance(spec.get("shadow"), bool):
             errs.append(f"{tag}.shadow must be boolean")
+        if "tags" in spec:
+            tags = spec.get("tags")
+            if not isinstance(tags, list) or not all(isinstance(t, str) and t.strip() for t in tags):
+                errs.append(f"{tag}.tags must be a list of non-empty strings")
     return errs
 
 

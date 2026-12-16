@@ -1210,7 +1210,7 @@ export type Itw04FxDir = {
  *  `faces` {top, bottom, side, front (+z)}, `color` a tint (no texture = flat colour), `uv` texture repeat [u, v]. */
 export type BlockPropSpec = { path: { f: number; at: I4V3; ease?: import("./direction").EaseName; rot?: I4V3; facing?: number; hidden?: boolean }[];
   boxes: { size: I4V3; off?: I4V3; tex?: string; faces?: { top?: string; bottom?: string; side?: string; front?: string }; color?: string; uv?: [number, number] }[];
-  f0?: number; f1?: number; shadow?: boolean };
+  f0?: number; f1?: number; shadow?: boolean; tags?: string[] };
 
 // ---- Wave A (mc-thunder) fx: R11 crafting grid icon (ThunderHud.tsx); R3 zombified piglin + R4 charged creeper are
 // a model and acts (mobs/models.ts, mobs/thunder.ts: `charged`, `swordUp`); R11 hand items in PLAYER_ITEM_TEX

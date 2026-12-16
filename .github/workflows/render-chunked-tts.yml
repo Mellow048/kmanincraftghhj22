@@ -25,6 +25,26 @@ on:
         description: "Air gap between narration clips in seconds"
         required: false
         default: "0.10"
+      audit_only:
+        description: "Run TTS/mix/stage/verify/smoke and upload audit artifacts only (skip review gate, commit and render)"
+        required: false
+        type: boolean
+        default: false
+      thumb_frame:
+        description: "Optional frame index for the 1080x1920 thumbnail still (blank = skip)"
+        required: false
+        type: string
+        default: ""
+      thumb_line1:
+        description: "Thumbnail headline line 1"
+        required: false
+        type: string
+        default: ""
+      thumb_line2:
+        description: "Thumbnail headline line 2"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -34,7 +54,7 @@ jobs:
   prepare:
     name: TTS, mix, stage and split plan
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       chunks: ${{ steps.plan.outputs.chunks }}
@@ -85,7 +105,56 @@ jobs:
           COMP: ${{ inputs.composition }}
         run: python3 scripts/stage_composition.py "$COMP"
 
+      - name: Verify contract
+        env:
+          SLUG: ${{ inputs.slug }}
+          COMP: ${{ inputs.composition }}
+        run: |
+          python3 scripts/test_direction.py
+          python3 scripts/preflight.py "$SLUG"
+          npm run typecheck && CHECK_SCOPE="$COMP" npm run check
+
+      - name: Visual audit manifest + per-shot review gate
+        env:
+          COMP: ${{ inputs.composition }}
+          AUDIT_ONLY: ${{ inputs.audit_only }}
+        run: |
+          node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=2
+          if [ "$AUDIT_ONLY" != "true" ]; then
+            python3 scripts/ci_gate.py "$COMP"
+          fi
+
+      - name: Render 1080x1920 thumbnail still
+        if: ${{ inputs.thumb_frame != '' }}
+        env:
+          COMP: ${{ inputs.composition }}
+          FRAME: ${{ inputs.thumb_frame }}
+          LINE1: ${{ inputs.thumb_line1 }}
+          LINE2: ${{ inputs.thumb_line2 }}
+        run: |
+          EXTRA=()
+          if [ -n "$LINE2" ]; then EXTRA+=(--line2 "$LINE2"); fi
+          python3 scripts/thumbnail.py --comp "$COMP" --frame "$FRAME" --line1 "$LINE1" "${EXTRA[@]}" --out out/thumb.png
+
+      - name: Upload audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "audit-${{ inputs.composition }}"
+          path: |
+            out/smoke/${{ inputs.slug }}/
+            out/thumb.png
+            projects/${{ inputs.slug }}/audio/
+            projects/${{ inputs.slug }}/anim/shots.json
+            projects/${{ inputs.slug }}/anim/autokey.json
+            projects/${{ inputs.slug }}/sets/
+            public/mc-preview/${{ inputs.slug }}/short/
+            public/mc-preview/${{ inputs.slug }}/thumbnail.png
+          retention-days: 30
+          if-no-files-found: warn
+
       - name: Commit generated audio and timing to the branch
+        if: ${{ !inputs.audit_only }}
         id: generated
         env:
           SLUG: ${{ inputs.slug }}
@@ -98,6 +167,7 @@ jobs:
           echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Split into chunks
+        if: ${{ !inputs.audit_only }}
         id: plan
         env:
           COMP: ${{ inputs.composition }}
@@ -105,6 +175,7 @@ jobs:
 
   render:
     name: Frames ${{ matrix.from }}-${{ matrix.to }}
+    if: ${{ !inputs.audit_only }}
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -162,6 +233,7 @@ jobs:
 
   deliver:
     name: Join and publish
+    if: ${{ !inputs.audit_only }}
     needs: [prepare, render]
     runs-on: ubuntu-latest
     timeout-minutes: 30

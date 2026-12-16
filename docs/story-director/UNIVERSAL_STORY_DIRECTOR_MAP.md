@@ -78,4 +78,4 @@ Answer each briefly — any **"no"** forces a revision before rendering:
 3. **Show / Muted Test** — Can you follow the plot, rejection, combat, trap, and forgiveness with sound muted?
 4. **Emotion & Pacing** — Are feelings readable in face/body acting, with real breathing silence before reveals?
 5. **Human Voice** — Zero AI tells (`delve`, `testament`, `It's not X, it's Y`, essay morals, `nobody knows` spam)?
-6. **Earned Payoff** — Was the ending image rhymed/planted early (`flower`, `scar`, `pit`, `sunrise`) rather than slapped on?
+6. **Earned Payoff & Reference Floor** — Was the ending image rhymed/planted early (`flower`, `scar`, `pit`, `sunrise`) rather than slapped on? Did the hero's **costly visible act cause** the resolution, was there a witness/proof, and does every return/change/gift have an on-screen cause? Is every idea **equal or better than *Everyone Gets a Flower Except Me***? Fill the **Earned Ending Ledger** in `projects/<slug>/review.md` from [`WHOLESOME-STORY-CRAFT.md`](../retention/WHOLESOME-STORY-CRAFT.md) before writing `narration.md`. A forced "we sorted it out YAY" happy ending fails — rewrite the story, don't render it.

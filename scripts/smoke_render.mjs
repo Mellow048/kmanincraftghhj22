@@ -1,17 +1,21 @@
 #!/usr/bin/env node
 /**
  * smoke_render.mjs — Render key frames across ALL shots of one short in a single Chrome pass
- * and stitch them into annotated 4x4 visual audit contact sheets:
+ * and stitch them into annotated 2x2 visual audit contact sheets:
  *   out/smoke/<slug>/sheet.png, sheet_2.png, ...
  *
  * Each panel includes:
  *   [shotId] f=<frame> (<camPreset> | look=<looks>)
  *   "<exact spoken narration.md text>"
  *
+ * Besides a representative mid frame, it renders resolved event / @word anchor frames from the
+ * staged direction.json (cuts, waves, prop handoffs, pickups, shatter, acts, ...), clamped to the
+ * plan shot bounds, so a narration<->frame mismatch at the cue word is visible on the sheet.
+ *
  * Usage:
- *   npm run smoke -- <slug-or-CompId> [--scale=0.32] [--shots=01,05] [--quick] [--resume]
+ *   npm run smoke -- <slug-or-CompId> [--scale=0.5] [--shots=01,05] [--quick] [--resume]
  */
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
@@ -26,13 +30,13 @@ const shotsArg = args.find((a) => a.startsWith("--shots="));
 const concArg = args.find((a) => a.startsWith("--concurrency="));
 const QUICK = args.includes("--quick");
 const RESUME = args.includes("--resume");
-const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) : 0.22;
+const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) : 0.5;
 const DEFAULT_CONC = os.cpus().length <= 4 ? 1 : 2;
 const CONCURRENCY = Math.max(1, Math.min(3, concArg ? Number(concArg.split("=")[1]) || DEFAULT_CONC : DEFAULT_CONC));
 const ONLY_SHOTS = shotsArg ? new Set(shotsArg.split("=")[1].split(",").map((s) => s.trim()).filter(Boolean)) : null;
 
 if (!target) {
-  console.error("Usage: npm run smoke -- <slug-or-CompId> [--scale=0.22] [--concurrency=2] [--shots=01,05] [--quick] [--resume]");
+  console.error("Usage: npm run smoke -- <slug-or-CompId> [--scale=0.5] [--concurrency=2] [--shots=01,05] [--quick] [--resume]");
   process.exit(1);
 }
 
@@ -99,29 +103,120 @@ function summarizeShot(shotId) {
   return parts.join(" | ");
 }
 
+// Resolved visual anchors come from staged direction.json (all @word refs have already become
+// integer local frames). We collect weighted events, dedupe, clamp to plan shot bounds, and cap
+// at 3 extra anchors per shot so every sheet stays readable.
+function isNum(v) {
+  return typeof v === "number" && Number.isFinite(v);
+}
+function collectAnchorEvents(dirShot) {
+  const ev = [];
+  const push = (f, w) => { if (isNum(f)) ev.push({ f: Math.round(f), w }); };
+  for (const k of dirShot.cam || []) if (k && k.cut) push(k.f, 10);
+  for (const w of dirShot.waves || []) {
+    if (!w) continue;
+    if (Array.isArray(w.cells)) for (const c of w.cells) if (Array.isArray(c) && c.length >= 4) push(c[3], 8);
+    push(w.f0, 8); push(w.f1, 8);
+  }
+  for (const key of ["blockProps", "props"]) {
+    const val = dirShot[key];
+    if (Array.isArray(val)) {
+      for (const bp of val) {
+        if (!bp || typeof bp !== "object") continue;
+        if (Array.isArray(bp.path)) for (const k of bp.path) if (k && isNum(k.f)) push(k.f, 7);
+        if (isNum(bp.f)) push(bp.f, 7);
+      }
+    } else if (val && typeof val === "object") {
+      for (const seq of Object.values(val)) {
+        if (!Array.isArray(seq)) continue;
+        for (const k of seq) if (k && isNum(k.f)) push(k.f, 7);
+      }
+    }
+  }
+  for (const it of dirShot.items || []) {
+    if (!it) continue;
+    push(it.f, 9);
+    if (it.pickup && isNum(it.pickup.f)) push(it.pickup.f, 10);
+    for (const mv of it.moves || []) if (mv && isNum(mv.f)) push(mv.f, 8);
+  }
+  for (const seq of Object.values(dirShot.held || {})) {
+    if (!Array.isArray(seq)) continue;
+    for (let i = 1; i < seq.length; i++) if (seq[i] && isNum(seq[i].f)) push(seq[i].f, 9);
+  }
+  for (const sh of dirShot.shatter || []) if (sh && isNum(sh.f)) push(sh.f, 9);
+  for (const b of dirShot.bursts || []) if (b && isNum(b.f)) push(b.f, 6);
+  for (const fi of dirShot.fires || []) {
+    if (!fi || !Array.isArray(fi.cells)) continue;
+    for (const c of fi.cells) if (Array.isArray(c) && c.length >= 4) push(c[3], 7);
+  }
+  for (const name of ["doors", "chests"]) {
+    for (const obj of dirShot[name] || []) {
+      if (!obj || !Array.isArray(obj.open)) continue;
+      for (const pair of obj.open) if (Array.isArray(pair) && isNum(pair[0])) push(pair[0], 7);
+    }
+  }
+  for (const bf of dirShot.blockfx || []) {
+    if (!bf) continue;
+    if (isNum(bf.f)) push(bf.f, 7);
+    if (Array.isArray(bf.taps)) for (const t of bf.taps) if (isNum(t)) push(t, 7);
+  }
+  for (const name of ["glints", "booms", "eggs"]) {
+    for (const obj of dirShot[name] || []) if (obj && isNum(obj.f)) push(obj.f, 6);
+  }
+  for (const acts of Object.values(dirShot.acts || {})) {
+    for (const a of acts || []) if (a && isNum(a.f) && a.kind !== "talk") push(a.f, 4);
+  }
+  return ev;
+}
+
+function anchorFramesForShot(shot, dirShot) {
+  const len = Math.max(1, shot.endFrame - shot.startFrame);
+  const localMax = len - 1;
+  const byLocal = new Map();
+  for (const ev of collectAnchorEvents(dirShot || {})) {
+    const local = Math.max(0, Math.min(localMax, ev.f));
+    if (local <= 0) continue;
+    const prev = byLocal.get(local);
+    if (prev === undefined || ev.w > prev) byLocal.set(local, ev.w);
+  }
+  const picked = [...byLocal.entries()]
+    .sort((a, b) => (b[1] - a[1]) || (a[0] - b[0]))
+    .slice(0, 3)
+    .map(([local]) => local)
+    .sort((a, b) => a - b);
+  return picked.map((local) => Math.max(shot.startFrame, Math.min(shot.endFrame - 1, shot.startFrame + local)));
+}
+
 const allFrames = [];
 for (let i = 0; i < plan.shots.length; i++) {
   const s = plan.shots[i];
   const len = Math.max(1, s.endFrame - s.startFrame);
   const metaLabel = summarizeShot(s.shotId);
   const text = narLines[s.shotId] || "";
+  const add = (frame, meta, anchor = false) => {
+    if (allFrames.some((x) => x.shotId === s.shotId && x.frame === frame)) return;
+    allFrames.push({ shotId: s.shotId, frame, meta, text, anchor });
+  };
   if (i === 0) {
-    allFrames.push({ shotId: s.shotId, frame: 0, meta: `hook f0 | ${metaLabel}`, text });
+    add(0, `hook f0 | ${metaLabel}`);
     if (len >= 48) {
       const fMid = s.startFrame + Math.floor(len * 0.6);
-      allFrames.push({ shotId: s.shotId, frame: fMid, meta: metaLabel, text });
+      add(fMid, metaLabel);
     }
   } else {
     const subCount = (akShots[s.shotId]?.cam?.shots || []).length;
     if (!QUICK && subCount >= 2 && len >= 36) {
       const f1 = s.startFrame + Math.max(4, Math.floor(len * 0.25));
       const f2 = s.startFrame + Math.min(len - 4, Math.floor(len * 0.78));
-      allFrames.push({ shotId: s.shotId, frame: f1, meta: `subA | ${metaLabel}`, text });
-      allFrames.push({ shotId: s.shotId, frame: f2, meta: `subB | ${metaLabel}`, text });
+      add(f1, `subA | ${metaLabel}`);
+      add(f2, `subB | ${metaLabel}`);
     } else {
       const f = s.startFrame + Math.min(Math.max(4, Math.floor(len * 0.48)), len - 1);
-      allFrames.push({ shotId: s.shotId, frame: f, meta: metaLabel, text });
+      add(f, metaLabel);
     }
+  }
+  for (const af of anchorFramesForShot(s, dir[s.shotId])) {
+    add(af, `anchor | ${metaLabel}`, true);
   }
 }
 
@@ -219,17 +314,18 @@ if (renderErrors.length) {
   process.exit(1);
 }
 
-// Assemble contact sheets (16 tiles per sheet) from fresh tiles on disk
+// Assemble contact sheets (4 tiles per 2x2 sheet) from fresh tiles on disk
 const sheetItems = (QUICK ? toRender : allFrames)
   .map((item) => {
     const fpath = path.join(outDir, `shot_${item.shotId}_f${item.frame}.png`);
     const fresh = existsSync(fpath) && statSync(fpath).mtimeMs >= dirMtimeMs - 1000;
-    return fresh ? { ...item, file: fpath } : null;
+    return fresh ? { ...item, anchor: Boolean(item.anchor), file: fpath } : null;
   })
   .filter(Boolean);
 
+const sheetMetaPath = path.join(outDir, ".sheet_meta.json");
 const pyScript = `
-import json, pathlib, textwrap
+import json, pathlib
 from PIL import Image, ImageDraw, ImageFont
 
 items = json.loads(${JSON.stringify(JSON.stringify(sheetItems))})
@@ -249,45 +345,101 @@ for x in items:
     imgs.append(im)
 
 w, h = imgs[0].size
-header_h = 64
-cols = 4
-per_sheet = 16
+cols = 2
+per_sheet = 4
 pad = 12
-font = ImageFont.load_default()
-written = []
+title_size = max(12, min(24, int(round(w * 0.030))))
+body_size = max(11, min(22, int(round(w * 0.027))))
+line_h = max(14, int(round(body_size * 1.25)))
+title_h = max(16, int(round(title_size * 1.35)))
+header_h = 10 + title_h + 3 * line_h + 6
 
+def load_font(size):
+    for p in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+        "DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ):
+        try:
+            return ImageFont.truetype(p, size)
+        except OSError:
+            pass
+    return ImageFont.load_default()
+
+title_font = load_font(title_size)
+body_font = load_font(body_size)
+
+def fit_pixels(draw, text, font, max_width):
+    if draw.textlength(text, font=font) <= max_width:
+        return text
+    while len(text) > 1 and draw.textlength(text + "…", font=font) > max_width:
+        text = text[:-1]
+    return text.rstrip() + "…"
+
+def wrap_pixels(draw, text, font, max_width, max_lines=3):
+    words = (text or "").split()
+    if not words:
+        return []
+    lines = []
+    cur = ""
+    for word in words:
+        trial = word if not cur else cur + " " + word
+        if draw.textlength(trial, font=font) <= max_width or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = word
+    if cur:
+        lines.append(cur)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = fit_pixels(draw, lines[-1], font, max_width)
+    return lines
+
+written = []
 for s_idx in range(0, len(items), per_sheet):
     chunk_items = items[s_idx:s_idx + per_sheet]
     chunk_imgs = imgs[s_idx:s_idx + per_sheet]
     c_cols = min(cols, len(chunk_imgs))
     c_rows = (len(chunk_imgs) + c_cols - 1) // c_cols
-    sheet = Image.new("RGB", (c_cols * w + (c_cols + 1) * pad, c_rows * (h + header_h) + pad), (18, 20, 26))
+    sheet_w = c_cols * w + (c_cols + 1) * pad
+    sheet_h = c_rows * (h + header_h + pad) + pad
+    sheet = Image.new("RGB", (sheet_w, sheet_h), (18, 20, 26))
     draw = ImageDraw.Draw(sheet)
     for idx, (im, meta) in enumerate(zip(chunk_imgs, chunk_items)):
         r, c = divmod(idx, c_cols)
         x = pad + c * (w + pad)
-        y = pad + r * (h + header_h)
+        y = pad + r * (h + header_h + pad)
         sheet.paste(im, (x, y + header_h))
-        top_line = f"[{meta['shotId']}] f={meta['frame']} ({meta['meta']})"[:54]
-        draw.text((x + 4, y + 3), top_line, fill=(255, 224, 102), font=font)
-        wrapped = textwrap.wrap(meta.get("text") or "", width=48)[:3]
+        anchor_tag = " [anchor]" if meta.get("anchor") else ""
+        top_line = fit_pixels(draw, f"[{meta['shotId']}] f={meta['frame']}{anchor_tag} ({meta['meta']})", title_font, w - 8)
+        draw.text((x + 4, y + 4), top_line, fill=(255, 224, 102), font=title_font)
+        wrapped = wrap_pixels(draw, meta.get("text") or "", body_font, w - 8, 3)
         for li, ln in enumerate(wrapped):
-            draw.text((x + 4, y + 18 + li * 14), ln, fill=(228, 232, 240), font=font)
+            draw.text((x + 4, y + 4 + title_h + li * line_h), ln, fill=(228, 232, 240), font=body_font)
     num = (s_idx // per_sheet) + 1
     out_path = out_dir / ("sheet.png" if num == 1 else f"sheet_{num}.png")
     sheet.save(out_path)
-    written.append(str(out_path))
+    written.append(out_path.name)
     print(f"Wrote audit sheet: {out_path} ({len(chunk_items)} shots)")
+
+pathlib.Path(${JSON.stringify(sheetMetaPath)}).write_text(json.dumps({
+    "tileWidth": w,
+    "tileHeight": h,
+    "cols": cols,
+    "perSheet": per_sheet,
+    "sheets": written,
+}), encoding="utf-8")
 `;
 execFileSync("python3", ["-c", pyScript], { stdio: "inherit" });
+const sheetMeta = JSON.parse(readFileSync(sheetMetaPath, "utf8"));
+try { unlinkSync(sheetMetaPath); } catch {}
 
 const coveredIds = new Set(sheetItems.map((x) => x.shotId));
 const totalIds = plan.shots.map((s) => s.shotId);
 const missingIds = totalIds.filter((id) => !coveredIds.has(id));
-const sheetFiles = [];
-for (let n = 1; n <= Math.ceil(sheetItems.length / 16); n++) {
-  sheetFiles.push(n === 1 ? "sheet.png" : `sheet_${n}.png`);
-}
+const sheetFiles = sheetMeta.sheets || [];
 
 writeFileSync(
   path.join(outDir, "audit_manifest.json"),
@@ -297,11 +449,23 @@ writeFileSync(
       compId,
       directionMtimeMs: dirMtimeMs,
       auditedAtMs: Date.now(),
-      fullCoverage: !QUICK && missingIds.length === 0,
+      scale: SCALE,
+      tileWidth: sheetMeta.tileWidth,
+      tileHeight: sheetMeta.tileHeight,
+      cols: sheetMeta.cols,
+      perSheet: sheetMeta.perSheet,
+      fullCoverage: !QUICK && !ONLY_SHOTS && missingIds.length === 0 && coveredIds.size === totalIds.length,
       coveredShots: coveredIds.size,
       totalShots: totalIds.length,
       missingShots: missingIds,
       sheets: sheetFiles,
+      frames: sheetItems.map((x) => ({
+        shotId: x.shotId,
+        frame: x.frame,
+        meta: x.meta,
+        file: path.relative(outDir, x.file),
+        anchor: Boolean(x.anchor),
+      })),
     },
     null,
     2

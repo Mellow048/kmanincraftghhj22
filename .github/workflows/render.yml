@@ -40,7 +40,7 @@ jobs:
   plan:
     name: Check and plan
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       chunks: ${{ steps.plan.outputs.chunks }}
@@ -110,6 +110,15 @@ jobs:
           # FAIL would block this render forever.
           python3 scripts/preflight.py "$COMPOSITION"
           npm run typecheck && CHECK_SCOPE="$COMPOSITION" npm run check
+
+      - name: Visual audit manifest + per-shot review gate
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          # Render the real 2x2 smoke sheets on the runner, then verify the audit manifest covers
+          # every shot at readable scale and review.md has concrete per-shot evidence (fw3).
+          node scripts/smoke_render.mjs "$COMPOSITION" --scale=0.5 --concurrency=2
+          python3 scripts/ci_gate.py "$COMPOSITION"
 
       - name: Split into chunks
         id: plan
