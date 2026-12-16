@@ -34,6 +34,8 @@ Frame inspection is therefore deferred to the GitHub Actions render: the workflo
 - Removed the floating held-gunpowder mystery: gunpowder is now staged on the ground as `raw.items`; the kid walks past it.
 - Added/updated sub-shots for every long hold so camera setups change every 2–3s.
 - Hardened the staged framing by switching risky single-character sub-shots to group subjects that include every visible head, preventing `HEAD_CUT`/`BEHIND` failures at frame edges.
+- Actions stage pass 1 surfaced 20 `HEAD_CUT`/`BEHIND`/`BLOCKED`/`SEE_BLOCKED` findings once real TTS timing moved the `@word` sub-shot boundaries. Reworked shots 01, 03, 06, 09, 12, 17, 22, 27, 31 and 35: stable front-on group angles, larger padding and `min_d`, hard cuts at group changes, far-away extras removed from framed target sets, and the kid/cat repositioned beside the bell in 27.
+- The music mix also failed its first Actions pass at shot 35 (voice only 2.9 dB over the sad bed); the sad section was lowered 3.7 dB and three buried effects lifted, and the next Actions mix passed.
 - Updated `sound.json` word anchors to the rewritten cues (`hauled`, `pushed`, `slipped`, `trust`).
 
 ## Kept WARNs

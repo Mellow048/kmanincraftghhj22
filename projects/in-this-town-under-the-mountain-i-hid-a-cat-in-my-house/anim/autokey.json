@@ -74,40 +74,25 @@
    "cam": {
     "shot": "wide",
     "subject": {
-     "at": [
-      0.0,
-      1.4,
-      1.0
+     "targets": [
+      "kid",
+      "mum",
+      "elder",
+      "adult1",
+      "adult2"
      ],
-     "h": 3.6
+     "pad": 3.6,
+     "facing": 0
     },
     "headroom": 0.28,
-    "azimuth": -14,
-    "azimuthTo": 6,
-    "elevation": 11,
-    "elevationTo": 8,
-    "fov": 64,
-    "fovTo": 58,
+    "azimuth": -8,
+    "azimuthTo": 2,
+    "elevation": 10,
+    "elevationTo": 7,
+    "fov": 62,
+    "fovTo": 56,
     "min_d": 3.2,
     "shots": [
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        0.0,
-        1.4,
-        1.0
-       ],
-       "h": 3.6
-      },
-      "start": 0,
-      "end": "@meow",
-      "azimuth": -14,
-      "azimuthTo": -2,
-      "elevation": 11,
-      "fov": 64,
-      "fovTo": 60
-     },
      {
       "shot": "wide",
       "subject": {
@@ -118,14 +103,37 @@
         "adult1",
         "adult2"
        ],
-       "pad": 1.6
+       "pad": 3.6,
+       "facing": 0
       },
-      "start": "@meow",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": -4,
-      "elevation": 9,
+      "start": 0,
+      "end": 30,
+      "azimuth": -8,
+      "azimuthTo": 0,
+      "elevation": 10,
       "fov": 62,
+      "fovTo": 58
+     },
+     {
+      "shot": "wide",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "kid",
+        "mum",
+        "elder",
+        "adult1",
+        "adult2"
+       ],
+       "pad": 3.4,
+       "facing": 0
+      },
+      "start": 30,
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": -2,
+      "elevation": 8,
+      "fov": 60,
       "fovTo": 56,
       "headroom": 0.28
      }
@@ -244,15 +252,38 @@
    "compose": {
     "see": [
      {
-      "at": [
-       0.0,
-       1.4,
-       1.0
-      ],
-      "name": "target",
+      "id": "kid",
       "f": [
        0,
-       "@meow"
+       30
+      ]
+     },
+     {
+      "id": "mum",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "elder",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "adult1",
+      "f": [
+       0,
+       30
+      ]
+     },
+     {
+      "id": "adult2",
+      "f": [
+       0,
+       30
       ]
      }
     ]
@@ -474,48 +505,13 @@
     "shot": "medium",
     "subject": "kid",
     "headroom": 0.19,
-    "azimuth": -34,
-    "azimuthTo": -18,
+    "azimuth": -24,
+    "azimuthTo": -10,
     "elevation": 8,
-    "elevationTo": 5,
-    "fov": 46,
-    "fovTo": 41,
-    "min_d": 3.2,
-    "blend": 0.22,
-    "shots": [
-     {
-      "shot": "closeup",
-      "subject": "kid",
-      "start": 0,
-      "end": "@meow",
-      "azimuth": -34,
-      "azimuthTo": -18,
-      "elevation": 8,
-      "fov": 46,
-      "fovTo": 42
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "targets": [
-        "kid",
-        "mum",
-        "elder",
-        "adult1",
-        "adult2"
-       ],
-       "pad": 1.6
-      },
-      "start": "@meow",
-      "end": "end",
-      "azimuth": -6,
-      "azimuthTo": 6,
-      "elevation": 8,
-      "fov": 62,
-      "fovTo": 56,
-      "headroom": 0.28
-     }
-    ]
+    "elevationTo": 6,
+    "fov": 48,
+    "fovTo": 43,
+    "min_d": 3.4
    },
    "figs": {
     "kid": {
@@ -547,21 +543,13 @@
       2.2
      ]
     },
-    "adult2": {
-     "at": [
-      4.2,
-      0.0,
-      -0.2
-     ],
-     "facing": 35.0
-    },
     "mum": {
      "at": [
       -2.2,
       0.0,
       1.5
      ],
-     "facing": -35.0
+     "hidden": true
     },
     "elder": {
      "at": [
@@ -569,7 +557,7 @@
       0.0,
       1.8
      ],
-     "facing": 50.0
+     "hidden": true
     },
     "adult1": {
      "at": [
@@ -577,9 +565,18 @@
       0.0,
       -0.2
      ],
-     "facing": -20.0
+     "hidden": true
+    },
+    "adult2": {
+     "at": [
+      4.2,
+      0.0,
+      -0.2
+     ],
+     "hidden": true
     }
    },
+   "cut": true,
    "acts": {
     "kid": [
      {
@@ -629,25 +626,14 @@
     ]
    },
    "raw": {
-    "tags": [
-     "exit:kid@0-18",
-     "exit:adult2@0-18",
-     "exit:mum@0-18",
-     "exit:elder@0-18",
-     "exit:adult1@0-18"
-    ]
+    "tags": []
    },
    "compose": {
     "see": [
      {
-      "id": "kid",
-      "f": [
-       0,
-       "@meow"
-      ]
+      "id": "kid"
      }
-    ],
-    "open": false
+    ]
    },
    "fit": false
   },
@@ -851,6 +837,7 @@
      },
      {
       "shot": "medium",
+      "move": "cut",
       "subject": {
        "targets": [
         "kid",
@@ -863,15 +850,17 @@
          "h": 1.2
         }
        ],
-       "pad": 1.2
+       "pad": 2.6,
+       "facing": 0,
+       "min_d": 4.2
       },
       "start": "@grabbed",
       "end": "end",
-      "azimuth": 8,
-      "azimuthTo": -6,
+      "azimuth": 4,
+      "azimuthTo": -4,
       "elevation": 12,
-      "fov": 50,
-      "fovTo": 44,
+      "fov": 54,
+      "fovTo": 48,
       "headroom": 0.28
      }
     ]
@@ -1455,40 +1444,60 @@
    "set": "cave",
    "cam": {
     "shot": "wide",
-    "subject": "two:kid,elder",
+    "subject": {
+     "targets": [
+      "kid",
+      "elder"
+     ],
+     "pad": 2.4,
+     "facing": 0
+    },
     "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": -4,
+    "azimuth": -10,
+    "azimuthTo": 0,
     "elevation": 9,
-    "elevationTo": 6,
-    "fov": 48,
-    "fovTo": 43,
+    "elevationTo": 7,
+    "fov": 58,
+    "fovTo": 52,
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "medium",
-      "subject": "elder",
-      "start": 0,
-      "end": "@turned",
-      "azimuth": -18,
-      "azimuthTo": -4,
-      "elevation": 9,
-      "fov": 48,
-      "fovTo": 44
-     },
-     {
       "shot": "two_shot",
+      "move": "cut",
       "subject": {
        "targets": [
         "kid",
         "elder"
        ],
-       "pad": 1.3
+       "pad": 2.4,
+       "facing": 0,
+       "min_d": 4.6
+      },
+      "start": 0,
+      "end": "@turned",
+      "azimuth": -8,
+      "azimuthTo": 0,
+      "elevation": 9,
+      "fov": 58,
+      "fovTo": 54,
+      "headroom": 0.3
+     },
+     {
+      "shot": "two_shot",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "kid",
+        "elder"
+       ],
+       "pad": 2.4,
+       "facing": 0,
+       "min_d": 4.6
       },
       "start": "@turned",
       "end": "end",
       "azimuth": 12,
-      "azimuthTo": -2,
+      "azimuthTo": 4,
       "elevation": 8,
       "fov": 56,
       "fovTo": 50,
@@ -1574,6 +1583,13 @@
    },
    "compose": {
     "see": [
+     {
+      "id": "kid",
+      "f": [
+       0,
+       "@turned"
+      ]
+     },
      {
       "id": "elder",
       "f": [
@@ -1823,28 +1839,38 @@
    "set": "cave",
    "cam": {
     "shot": "medium",
-    "subject": "two:elder,kid",
+    "subject": {
+     "targets": [
+      "elder",
+      "kid"
+     ],
+     "pad": 2.4,
+     "facing": 0
+    },
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "two_shot",
+      "move": "cut",
       "subject": {
        "targets": [
         "elder",
         "kid"
        ],
-       "pad": 1.2
+       "pad": 2.6,
+       "facing": 0,
+       "min_d": 4.8
       },
       "start": 0,
       "end": "@That",
-      "azimuth": -14,
-      "azimuthTo": -4,
-      "fov": 50,
-      "fovTo": 46,
+      "azimuth": -8,
+      "azimuthTo": 0,
+      "fov": 58,
+      "fovTo": 52,
       "elevation": 8,
-      "headroom": 0.28
+      "headroom": 0.3
      },
      {
       "shot": "two_shot",
@@ -1854,16 +1880,18 @@
         "kid",
         "elder"
        ],
-       "pad": 1.3
+       "pad": 2.4,
+       "facing": 0,
+       "min_d": 4.8
       },
       "start": "@That",
       "end": "end",
-      "azimuth": 16,
-      "azimuthTo": 4,
-      "fov": 52,
-      "fovTo": 46,
+      "azimuth": 12,
+      "azimuthTo": 2,
+      "fov": 56,
+      "fovTo": 50,
       "elevation": 8,
-      "headroom": 0.28
+      "headroom": 0.3
      }
     ]
    },
@@ -2719,22 +2747,37 @@
    "cam": {
     "shot": "wide",
     "subject": {
-     "at": [
-      7.5,
-      0.8,
-      -0.7
+     "targets": [
+      "cat",
+      {
+       "at": [
+        7.5,
+        1.05,
+        -1.5
+       ],
+       "h": 0.9
+      },
+      {
+       "at": [
+        6.8,
+        0.2,
+        -0.2
+       ],
+       "h": 0.5
+      }
      ],
-     "h": 2.0,
-     "facing": 0
+     "pad": 2.8,
+     "facing": 0,
+     "min_d": 6.0
     },
     "headroom": 0.28,
-    "azimuth": 16,
-    "azimuthTo": 28,
-    "elevation": 18,
-    "elevationTo": 14,
-    "fov": 62,
-    "fovTo": 56,
-    "min_d": 5.2,
+    "azimuth": 8,
+    "azimuthTo": 0,
+    "elevation": 20,
+    "elevationTo": 16,
+    "fov": 64,
+    "fovTo": 58,
+    "min_d": 6.0,
     "shots": [
      {
       "shot": "wide",
@@ -2758,19 +2801,22 @@
          "h": 0.5
         }
        ],
-       "pad": 1.5
+       "pad": 2.8,
+       "facing": 0,
+       "min_d": 6.0
       },
       "start": 0,
       "end": "@slipped",
-      "azimuth": 16,
-      "azimuthTo": 22,
-      "elevation": 18,
-      "fov": 64,
+      "azimuth": 8,
+      "azimuthTo": 0,
+      "elevation": 20,
+      "fov": 66,
       "fovTo": 60,
       "headroom": 0.28
      },
      {
       "shot": "medium",
+      "move": "cut",
       "subject": {
        "targets": [
         "cat",
@@ -2783,15 +2829,17 @@
          "h": 0.6
         }
        ],
-       "pad": 1.4
+       "pad": 2.4,
+       "facing": 0,
+       "min_d": 5.0
       },
       "start": "@slipped",
       "end": "end",
-      "azimuth": 24,
-      "azimuthTo": 8,
+      "azimuth": 16,
+      "azimuthTo": 4,
       "elevation": 14,
-      "fov": 56,
-      "fovTo": 50,
+      "fov": 58,
+      "fovTo": 52,
       "headroom": 0.28
      }
     ]
@@ -3639,44 +3687,62 @@
    "set": "cave",
    "cam": {
     "shot": "three_quarter",
-    "subject": "elder",
+    "subject": {
+     "targets": [
+      "elder",
+      "cat"
+     ],
+     "pad": 2.8,
+     "facing": 0
+    },
     "headroom": 0.19,
-    "azimuth": -26,
-    "azimuthTo": -8,
+    "azimuth": -8,
+    "azimuthTo": 0,
     "elevation": 9,
     "elevationTo": 6,
-    "fov": 46,
-    "fovTo": 40,
-    "min_d": 3.2,
+    "fov": 62,
+    "fovTo": 56,
+    "min_d": 5.2,
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
-      "subject": "elder",
-      "start": 0,
-      "end": "@creeping",
-      "azimuth": -26,
-      "azimuthTo": -12,
-      "fov": 46,
-      "fovTo": 42
-     },
-     {
-      "shot": "wide",
+      "shot": "two_shot",
+      "move": "cut",
       "subject": {
        "targets": [
         "elder",
-        "cat",
-        "kid",
-        "adult1",
-        "adult2",
-        "bigcrp"
+        "cat"
        ],
-       "pad": 1.6
+       "pad": 2.8,
+       "facing": 0,
+       "min_d": 5.2
+      },
+      "start": 0,
+      "end": "@creeping",
+      "azimuth": -8,
+      "azimuthTo": 0,
+      "elevation": 9,
+      "fov": 60,
+      "fovTo": 54,
+      "headroom": 0.3
+     },
+     {
+      "shot": "wide",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "elder",
+        "cat"
+       ],
+       "pad": 3.0,
+       "facing": 0,
+       "min_d": 5.2
       },
       "start": "@creeping",
       "end": "end",
-      "azimuth": 8,
-      "azimuthTo": -6,
+      "azimuth": 12,
+      "azimuthTo": 2,
+      "elevation": 10,
       "fov": 62,
       "fovTo": 56,
       "headroom": 0.3
@@ -3813,18 +3879,25 @@
    },
    "raw": {
     "tags": [
-     "exit:cat@0-end",
-     "exit:kid@0-end",
-     "exit:adult1@0-end",
-     "exit:adult2@0-end",
-     "exit:bigcrp@0-end",
-     "exit:elder@0-18"
+     "exit:elder@0-18",
+     "exit:cat@0-18",
+     "exit:kid@0-18",
+     "exit:adult1@0-18",
+     "exit:adult2@0-18",
+     "exit:bigcrp@0-18"
     ]
    },
    "compose": {
     "see": [
      {
       "id": "elder",
+      "f": [
+       0,
+       "@creeping"
+      ]
+     },
+     {
+      "id": "cat",
       "f": [
        0,
        "@creeping"
@@ -4515,50 +4588,87 @@
    "cam": {
     "shot": "low_angle",
     "subject": {
-     "at": [
-      0.5,
-      2.2,
-      -3.0
+     "targets": [
+      "elder",
+      "kid",
+      "cat",
+      {
+       "at": [
+        0.5,
+        5.5,
+        -3.0
+       ],
+       "h": 1.5
+      }
      ],
-     "h": 3.8,
+     "pad": 2.8,
      "facing": 0
     },
     "headroom": 0.19,
-    "azimuth": -18,
-    "azimuthTo": 6,
-    "elevation": 6,
-    "elevationTo": 4,
-    "fov": 62,
-    "fovTo": 56,
+    "azimuth": -6,
+    "azimuthTo": 2,
+    "elevation": -2,
+    "elevationTo": 2,
+    "fov": 64,
+    "fovTo": 58,
     "min_d": 6.2,
     "shots": [
      {
       "shot": "low_angle",
-      "subject": "elder",
-      "start": 0,
-      "end": "@bell",
-      "azimuth": -18,
-      "azimuthTo": -4,
-      "fov": 62,
-      "fovTo": 56
-     },
-     {
-      "shot": "wide",
+      "move": "cut",
       "subject": {
        "targets": [
         "elder",
-        "adult1",
-        "adult2",
         "kid",
-        "cat"
+        "cat",
+        {
+         "at": [
+          0.5,
+          5.5,
+          -3.0
+         ],
+         "h": 1.5
+        }
        ],
-       "pad": 1.6
+       "pad": 2.8,
+       "facing": 0,
+       "min_d": 6.2
+      },
+      "start": 0,
+      "end": "@bell",
+      "azimuth": -6,
+      "azimuthTo": 2,
+      "elevation": -2,
+      "fov": 66,
+      "fovTo": 60,
+      "headroom": 0.3
+     },
+     {
+      "shot": "wide",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "elder",
+        "kid",
+        "cat",
+        {
+         "at": [
+          0.5,
+          5.5,
+          -3.0
+         ],
+         "h": 1.5
+        }
+       ],
+       "pad": 3.0,
+       "facing": 0,
+       "min_d": 6.2
       },
       "start": "@bell",
       "end": "end",
-      "azimuth": 12,
+      "azimuth": 10,
       "azimuthTo": 2,
-      "elevation": 7,
+      "elevation": 2,
       "fov": 64,
       "fovTo": 58,
       "headroom": 0.3
@@ -4647,18 +4757,20 @@
     },
     "kid": {
      "at": [
-      5.4,
+      3.2,
       0.0,
-      2.2
+      1.8
      ],
+     "facing": -150,
      "look": "elder"
     },
     "cat": {
      "at": [
-      6.3,
+      3.8,
       0.0,
-      2.6
+      2.4
      ],
+     "facing": -150,
      "look": "elder"
     }
    },
@@ -4728,6 +4840,20 @@
     "see": [
      {
       "id": "elder",
+      "f": [
+       0,
+       "@bell"
+      ]
+     },
+     {
+      "id": "kid",
+      "f": [
+       0,
+       "@bell"
+      ]
+     },
+     {
+      "id": "cat",
       "f": [
        0,
        "@bell"
@@ -5207,38 +5333,58 @@
    "set": "mouth",
    "cam": {
     "shot": "low_angle",
-    "subject": "two:kid,playerkid",
+    "subject": {
+     "targets": [
+      "playerkid",
+      "kid"
+     ],
+     "pad": 2.0,
+     "facing": 0
+    },
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22,
     "shots": [
      {
       "shot": "low_angle",
+      "move": "cut",
       "subject": {
        "targets": [
         "playerkid",
-        "kid",
-        "cat"
+        "kid"
        ],
-       "pad": 1.5
+       "pad": 2.0,
+       "facing": 0,
+       "min_d": 7.0
       },
       "start": 0,
       "end": "@staring",
-      "azimuth": -14,
-      "azimuthTo": 8,
+      "azimuth": -8,
+      "azimuthTo": 4,
       "elevation": -2,
-      "fov": 60,
+      "fov": 64,
+      "fovTo": 58,
       "headroom": 0.3
      },
      {
       "shot": "wide",
-      "subject": "two:kid,playerkid",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "playerkid",
+        "kid"
+       ],
+       "pad": 2.2,
+       "facing": 0,
+       "min_d": 7.0
+      },
       "start": "@staring",
       "end": "end",
-      "azimuth": 14,
-      "azimuthTo": -4,
-      "elevation": -8,
-      "fov": 64,
+      "azimuth": 10,
+      "azimuthTo": 0,
+      "elevation": -6,
+      "fov": 66,
+      "fovTo": 60,
       "headroom": 0.28
      }
     ]
@@ -5310,13 +5456,6 @@
      },
      {
       "id": "kid",
-      "f": [
-       0,
-       "@staring"
-      ]
-     },
-     {
-      "id": "cat",
       "f": [
        0,
        "@staring"
@@ -5764,18 +5903,28 @@
    "set": "cave",
    "cam": {
     "shot": "wide",
-    "subject": "two:kid,elder",
+    "subject": {
+     "targets": [
+      "kid",
+      "elder",
+      "mum",
+      "cat"
+     ],
+     "pad": 3.0,
+     "facing": 0
+    },
     "headroom": 0.28,
-    "azimuth": -18,
-    "azimuthTo": 8,
-    "elevation": 10,
-    "elevationTo": 6,
-    "fov": 50,
-    "fovTo": 44,
-    "min_d": 3.2,
+    "azimuth": -6,
+    "azimuthTo": 2,
+    "elevation": 14,
+    "elevationTo": 10,
+    "fov": 62,
+    "fovTo": 56,
+    "min_d": 5.0,
     "shots": [
      {
       "shot": "wide",
+      "move": "cut",
       "subject": {
        "targets": [
         "kid",
@@ -5783,34 +5932,39 @@
         "mum",
         "cat"
        ],
-       "pad": 1.6
+       "pad": 3.0,
+       "facing": 0,
+       "min_d": 5.0
       },
       "start": 0,
       "end": "@cats",
-      "azimuth": -18,
-      "azimuthTo": -6,
-      "elevation": 10,
-      "fov": 58,
-      "fovTo": 52,
+      "azimuth": -6,
+      "azimuthTo": 2,
+      "elevation": 14,
+      "fov": 62,
+      "fovTo": 56,
       "headroom": 0.3
      },
      {
       "shot": "medium",
+      "move": "cut",
       "subject": {
        "targets": [
         "elder",
         "cat",
         "mum"
        ],
-       "pad": 1.4
+       "pad": 2.8,
+       "facing": 0,
+       "min_d": 5.0
       },
       "start": "@cats",
       "end": "end",
-      "azimuth": 18,
-      "azimuthTo": 6,
-      "elevation": 8,
-      "fov": 54,
-      "fovTo": 48,
+      "azimuth": 10,
+      "azimuthTo": 2,
+      "elevation": 10,
+      "fov": 58,
+      "fovTo": 52,
       "headroom": 0.3
      }
     ]
