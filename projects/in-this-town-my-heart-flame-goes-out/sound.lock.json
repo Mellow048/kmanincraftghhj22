@@ -1,0 +1,147 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-my-heart-flame-goes-out",
+  "mix": "projects/in-this-town-my-heart-flame-goes-out/audio/mix.mp3",
+  "seconds": 68.8667,
+  "built_from": {
+    "timing.json": "eeb80a191be03f2b8436d020ca9256b2746968de",
+    "sound.json": "6f81fe3cfc4c2c23fc4f3b860377f5deb6a0cf3d",
+    "narration.mp3": "b53d40bdb7c2fc70b1d1a9f12da7d0b04cad3bdb"
+  },
+  "mix_sha1": "35d0f885fb67cad56b4508eca5f2083fac08e668",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "03",
+      "mood": "hope",
+      "at": 5.67
+    },
+    {
+      "from": "06",
+      "mood": "curious",
+      "at": 12.13
+    },
+    {
+      "from": "10",
+      "mood": "party",
+      "at": 21.4
+    },
+    {
+      "from": "13",
+      "mood": "sad",
+      "at": 28.5,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "16",
+      "mood": "dark",
+      "at": 36.23
+    },
+    {
+      "from": "19",
+      "mood": "hope",
+      "at": 43.33
+    },
+    {
+      "from": "23",
+      "mood": "sad",
+      "at": 52.5
+    },
+    {
+      "from": "25",
+      "mood": "hope",
+      "at": 57.77,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "27",
+      "mood": "town",
+      "at": 63.17
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 17.8,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 26.2,
+    "sfx": 16,
+    "sfxPerMinute": 13.9,
+    "sfxKinds": 14,
+    "longestGapSeconds": 9.2,
+    "longestGapAt": 43.3,
+    "sfxBuried": 2,
+    "voiceOverRestMedianDb": 16.7,
+    "voiceOverRestWorstDb": 7.1,
+    "voiceOverRestWorst": [
+      {
+        "db": 7.1,
+        "t": 22.3,
+        "cue": "10",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 7.7,
+        "t": 9.4,
+        "cue": "04",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 8.6,
+        "t": 28.6,
+        "cue": "13",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 8.7,
+        "t": 65.8,
+        "cue": "27",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 9.4,
+        "t": 36.0,
+        "cue": "15",
+        "sounding": [
+          "power_down"
+        ]
+      },
+      {
+        "db": 9.4,
+        "t": 1.9,
+        "cue": "01",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 0.6
+  },
+  "failures": []
+}

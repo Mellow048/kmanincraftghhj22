@@ -1,0 +1,5787 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 30,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8
+  },
+  "ana": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.5,
+   "scale": 0.84
+  },
+  "bo": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95
+  },
+  "kid-blue": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "kid-friend": {
+   "mob": "player",
+   "skin": "wide/server_friend_b",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "kid-bully": {
+   "mob": "player",
+   "skin": "wide/server_bully",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  },
+  "elder": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "square-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "targets": [
+      "hero",
+      "ana",
+      "kid-blue",
+      "kid-friend"
+     ],
+     "pad": 0.4
+    },
+    "headroom": 0.19,
+    "azimuth": 14,
+    "azimuthTo": 4,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "move": "orbit",
+      "subject": {
+       "targets": [
+        "hero",
+        "ana",
+        "kid-blue",
+        "kid-friend"
+       ],
+       "pad": 0.4
+      },
+      "start": 0,
+      "end": 80,
+      "azimuth": 14,
+      "azimuthTo": 4,
+      "elevation": 8,
+      "elevationTo": 6,
+      "fov": 48,
+      "fovTo": 46
+     },
+     {
+      "shot": "closeup",
+      "move": "cut",
+      "subject": "hero",
+      "start": 80,
+      "end": "end",
+      "azimuth": -12,
+      "azimuthTo": -16,
+      "elevation": 4,
+      "elevationTo": 3,
+      "fov": 40,
+      "fovTo": 38
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.2,
+      0.0,
+      4.9
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "ana": {
+     "at": [
+      0.7,
+      0.0,
+      4.4
+     ],
+     "facing": 60.9,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      -1.0,
+      0.0,
+      4.5
+     ],
+     "facing": -63.4,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      1.95,
+      0.0,
+      4.15
+     ],
+     "facing": 70.8,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 80
+     },
+     {
+      "kind": "present",
+      "f": 72,
+      "len": 22,
+      "target": [
+       0.0,
+       1.15,
+       5.35
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 82,
+      "expr": "worried"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "bounce",
+      "f": 6,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "bounce",
+      "f": 14,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        76,
+        1.0
+       ],
+       [
+        92,
+        0.62
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.2
+       ],
+       [
+        76,
+        1.2
+       ],
+       [
+        92,
+        0.92
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.9
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.0
+       ]
+      ]
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.9
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.0
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.9
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.0
+       ]
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": 43,
+      "at": [
+       -0.2,
+       1.35,
+       5.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.6
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       80
+      ]
+     },
+     {
+      "id": "ana",
+      "f": [
+       0,
+       80
+      ]
+     },
+     {
+      "id": "kid-blue",
+      "f": [
+       0,
+       80
+      ]
+     },
+     {
+      "id": "kid-friend",
+      "f": [
+       0,
+       80
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "square-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "face:hero",
+    "headroom": 0.19,
+    "azimuth": 10,
+    "azimuthTo": -6,
+    "elevation": 5,
+    "elevationTo": 4,
+    "fov": 42,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.2,
+      0.0,
+      4.9
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "patChest",
+      "f": 39,
+      "len": 22
+     },
+     {
+      "kind": "nod",
+      "f": 43,
+      "n": 1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.2
+       ]
+      ],
+      "light": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 7,
+      "at": [
+       -0.2,
+       1.25,
+       5.15
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.6
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 21,
+      "mode": "joy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "03": {
+   "set": "square-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,ana",
+    "headroom": 0.28,
+    "azimuth": -8,
+    "azimuthTo": -14,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      4.8
+     ],
+     "facing": -127.9,
+     "look": "ana"
+    },
+    "ana": {
+     "at": [
+      2.2,
+      0.0,
+      3.4
+     ],
+     "facing": 52.1,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 22,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 28,
+      "expr": "worried"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "wriggle",
+      "f": 0,
+      "len": 38
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.95
+       ],
+       [
+        62,
+        1.08
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.08
+       ],
+       [
+        62,
+        1.18
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.42
+       ],
+       [
+        62,
+        0.55
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.6
+       ],
+       [
+        62,
+        0.72
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana"
+   ]
+  },
+  "04": {
+   "set": "square-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,ana",
+    "headroom": 0.28,
+    "azimuth": 12,
+    "azimuthTo": 8,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -103.2,
+     "look": "ana"
+    },
+    "ana": {
+     "at": [
+      2.7,
+      0.0,
+      4.2
+     ],
+     "facing": 76.8,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "glowstone-dust-hero",
+     "item": "glowstone_dust",
+     "heldBy": "hero"
+    },
+    {
+     "id": "glowstone-dust-ana",
+     "item": "glowstone_dust",
+     "heldBy": "ana"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 39
+     },
+     {
+      "kind": "reach",
+      "f": 9,
+      "len": 12,
+      "target": [
+       1.8,
+       1.2,
+       4.4
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 39,
+      "expr": "happy"
+     },
+     {
+      "f": 34,
+      "kind": "present",
+      "target": [
+       2.7,
+       1.05,
+       4.2
+      ],
+      "len": 12
+     }
+    ],
+    "ana": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 47,
+      "expr": "happy"
+     },
+     {
+      "f": 38,
+      "kind": "reach",
+      "target": [
+       1.0,
+       1.05,
+       4.6
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 39,
+      "at": [
+       1.9,
+       1.2,
+       4.5
+      ],
+      "colors": [
+       "#ffb347",
+       "#ffd98a",
+       "#ffffff"
+      ],
+      "n": 14,
+      "speed": 1.8
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.05
+       ],
+       [
+        9,
+        1.05
+       ],
+       [
+        45,
+        0.92
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.15
+       ],
+       [
+        45,
+        1.0
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.5
+       ],
+       [
+        39,
+        0.5
+       ],
+       [
+        49,
+        0.72
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.65
+       ],
+       [
+        49,
+        0.85
+       ]
+      ]
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "glowstone-dust-hero"
+      },
+      {
+       "f": 39,
+       "item": null
+      }
+     ],
+     "ana": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 44,
+       "item": "glowstone-dust-ana"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "glowstone_dust",
+      "from": [
+       1.0,
+       1.05,
+       4.6
+      ],
+      "land": [
+       1.0,
+       1.05,
+       4.6
+      ],
+      "f": 39,
+      "toss": 1,
+      "pickup": {
+       "f": 40,
+       "by": "ana",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana"
+   ]
+  },
+  "05": {
+   "set": "square-day",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "ana",
+    "headroom": 0.19,
+    "azimuth": 18,
+    "azimuthTo": 8,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 42,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "ana": {
+     "at": [
+      2.7,
+      0.0,
+      4.2
+     ],
+     "facing": 6,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -103.2,
+     "look": "ana"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "spark-ana",
+     "item": "glowstone_dust",
+     "heldBy": "ana"
+    }
+   ],
+   "acts": {
+    "ana": [
+     {
+      "kind": "present",
+      "f": 13,
+      "len": 28,
+      "target": [
+       2.55,
+       1.2,
+       4.5
+      ]
+     },
+     {
+      "kind": "wriggle",
+      "f": 0,
+      "len": 38
+     },
+     {
+      "kind": "sigh",
+      "f": 42,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 44,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 13,
+      "at": [
+       2.55,
+       1.2,
+       4.45
+      ],
+      "colors": [
+       "#ffb347",
+       "#ffd98a",
+       "#ffffff"
+      ],
+      "n": 10,
+      "speed": 1.5
+     }
+    ],
+    "glints": [
+     {
+      "actor": "ana",
+      "f": 13,
+      "mode": "joy"
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.95
+       ],
+       [
+        69,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     }
+    ],
+    "tags": [
+     "_scene",
+     "exit:hero@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "ana"
+   ]
+  },
+  "06": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,bo",
+    "headroom": 0.28,
+    "azimuth": 12,
+    "azimuthTo": 8,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -15.0,
+        0.0,
+        4.9
+       ],
+       [
+        -14.2,
+        0.0,
+        4.8
+       ]
+      ],
+      "speed": 0.03
+     },
+     "facing": -95.4,
+     "look": "bo",
+     "at": [
+      -15.0,
+      0.0,
+      4.9
+     ]
+    },
+    "bo": {
+     "at": [
+      -12.9,
+      0.0,
+      4.7
+     ],
+     "facing": 85.6,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "bo-lantern",
+     "item": "lantern",
+     "at": [
+      -12.45,
+      0.0,
+      4.95
+     ],
+     "facing": 0
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     },
+     {
+      "kind": "doubleTake",
+      "f": 37,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 54,
+      "expr": "happy"
+     }
+    ],
+    "bo": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 24
+     },
+     {
+      "kind": "sneeze",
+      "f": 31,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.9
+       ],
+       [
+        75,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ],
+       [
+        75,
+        1.15
+       ]
+      ],
+      "light": true
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "bo"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "bo"
+   ]
+  },
+  "07": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,bo",
+    "headroom": 0.28,
+    "azimuth": 15,
+    "azimuthTo": 10,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -14.2,
+      0.0,
+      4.8
+     ],
+     "facing": -94.4,
+     "look": "bo"
+    },
+    "bo": {
+     "at": [
+      -12.9,
+      0.0,
+      4.7
+     ],
+     "facing": 85.6,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "glowstone-dust-hero",
+     "item": "glowstone_dust",
+     "heldBy": "hero"
+    },
+    {
+     "id": "glowstone-dust-bo",
+     "item": "glowstone_dust",
+     "heldBy": "bo"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 57,
+      "expr": "worried"
+     },
+     {
+      "kind": "lookHands",
+      "f": 60,
+      "len": 11
+     },
+     {
+      "f": 5,
+      "kind": "present",
+      "target": [
+       -12.9,
+       1.05,
+       4.7
+      ],
+      "len": 12
+     }
+    ],
+    "bo": [
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "nod",
+      "f": 22,
+      "n": 2
+     },
+     {
+      "kind": "wave",
+      "f": 12,
+      "len": 22
+     },
+     {
+      "f": 9,
+      "kind": "reach",
+      "target": [
+       -14.2,
+       1.05,
+       4.8
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 10,
+      "at": [
+       -13.55,
+       1.15,
+       4.75
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.6
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.9
+       ],
+       [
+        55,
+        0.86
+       ],
+       [
+        70,
+        0.52
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ],
+       [
+        55,
+        0.98
+       ],
+       [
+        70,
+        0.7
+       ]
+      ],
+      "light": true
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "glowstone-dust-hero"
+      },
+      {
+       "f": 10,
+       "item": null
+      }
+     ],
+     "bo": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 15,
+       "item": "glowstone-dust-bo"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "glowstone_dust",
+      "from": [
+       -14.2,
+       1.05,
+       4.8
+      ],
+      "land": [
+       -14.2,
+       1.05,
+       4.8
+      ],
+      "f": 10,
+      "toss": 1,
+      "pickup": {
+       "f": 11,
+       "by": "bo",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "bo"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "bo"
+   ]
+  },
+  "08": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,ana,kid-blue,kid-friend",
+    "headroom": 0.28,
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 52,
+    "fovTo": 50,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -13.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": [
+      -13.6,
+      0.7,
+      5.5
+     ]
+    },
+    "ana": {
+     "at": [
+      -12.2,
+      0.0,
+      4.6
+     ],
+     "facing": 25,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      -15.0,
+      0.0,
+      4.7
+     ],
+     "facing": -25,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      -10.9,
+      0.0,
+      4.5
+     ],
+     "facing": 30,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookHands",
+      "f": 4,
+      "len": 30
+     },
+     {
+      "kind": "headDrop",
+      "f": 14,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "bounce",
+      "f": 6,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "bounce",
+      "f": 10,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "wave",
+      "f": 14,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.52
+       ],
+       [
+        69,
+        0.34
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.72
+       ],
+       [
+        69,
+        0.5
+       ]
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "kid-blue"
+     },
+     {
+      "id": "kid-friend"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend"
+   ]
+  },
+  "09": {
+   "set": "lane-dusk",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -6,
+    "azimuthTo": -12,
+    "elevation": 6,
+    "elevationTo": 4,
+    "fov": 44,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -13.6,
+      0.0,
+      4.8
+     ],
+     "facing": -8,
+     "look": [
+      -13.3,
+      1.4,
+      6.0
+     ]
+    },
+    "ana": {
+     "at": [
+      -12.2,
+      0.0,
+      4.6
+     ],
+     "facing": 25,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      -15.0,
+      0.0,
+      4.7
+     ],
+     "facing": -25,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      -10.9,
+      0.0,
+      4.5
+     ],
+     "facing": 30,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "handsBehindBack",
+      "f": 0,
+      "len": 50
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 18,
+      "expr": "happy"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "wave",
+      "f": 6,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "bounce",
+      "f": 20,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.52
+       ],
+       [
+        60,
+        0.34
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.72
+       ],
+       [
+        60,
+        0.5
+       ]
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:ana@0-end",
+     "exit:kid-blue@0-end",
+     "exit:kid-friend@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend"
+   ]
+  },
+  "10": {
+   "set": "square-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,ana,kid-blue,kid-friend,kid-bully,mom",
+    "headroom": 0.28,
+    "azimuth": -8,
+    "azimuthTo": 0,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 52,
+    "fovTo": 50,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      4.8
+     ],
+     "facing": -25,
+     "look": [
+      1.0,
+      1.4,
+      5.6
+     ]
+    },
+    "mom": {
+     "at": [
+      -1.7,
+      0.0,
+      4.4
+     ],
+     "facing": -20,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      -0.85,
+      0.0,
+      4.7
+     ],
+     "facing": -15,
+     "look": "hero"
+    },
+    "ana": {
+     "at": [
+      0.9,
+      0.0,
+      4.3
+     ],
+     "facing": 15,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      2.6,
+      0.0,
+      4.4
+     ],
+     "facing": 20,
+     "look": "hero"
+    },
+    "kid-bully": {
+     "at": [
+      1.75,
+      0.0,
+      4.8
+     ],
+     "facing": 15,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "sigh",
+      "f": 40,
+      "len": 24
+     }
+    ],
+    "ana": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "wave",
+      "f": 16,
+      "len": 24
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "bounce",
+      "f": 6,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "bounce",
+      "f": 10,
+      "len": 34
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     },
+     {
+      "kind": "wave",
+      "f": 24,
+      "len": 24
+     }
+    ],
+    "kid-bully": [
+     {
+      "kind": "bounce",
+      "f": 4,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "wave",
+      "f": 12,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.34
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.5
+       ]
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.65
+       ],
+       [
+        58,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.85
+       ],
+       [
+        58,
+        1.15
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.65
+       ],
+       [
+        58,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.85
+       ],
+       [
+        58,
+        1.15
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.65
+       ],
+       [
+        58,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.85
+       ],
+       [
+        58,
+        1.15
+       ]
+      ]
+     },
+     {
+      "actor": "kid-bully",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.65
+       ],
+       [
+        58,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.85
+       ],
+       [
+        58,
+        1.15
+       ]
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": 20,
+      "at": [
+       0.9,
+       2.2,
+       4.55
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 18,
+      "speed": 2.0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "kid-blue"
+     },
+     {
+      "id": "kid-friend"
+     },
+     {
+      "id": "kid-bully"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend",
+    "kid-bully",
+    "mom"
+   ]
+  },
+  "11": {
+   "set": "square-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,ana",
+    "headroom": 0.28,
+    "azimuth": 12,
+    "azimuthTo": 6,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        4.8
+       ],
+       [
+        2.0,
+        0.0,
+        4.5
+       ]
+      ],
+      "speed": 0.05
+     },
+     "facing": -94.1,
+     "look": "ana",
+     "at": [
+      0.0,
+      0.0,
+      4.8
+     ]
+    },
+    "ana": {
+     "at": [
+      3.4,
+      0.0,
+      4.4
+     ],
+     "facing": 85.9,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "wriggle",
+      "f": 18,
+      "len": 34
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "worried"
+     },
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.28
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.42
+       ]
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        59,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana"
+   ]
+  },
+  "12": {
+   "set": "square-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,ana",
+    "headroom": 0.28,
+    "azimuth": 20,
+    "azimuthTo": 14,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.0,
+      0.0,
+      4.5
+     ],
+     "facing": -94.1,
+     "look": "ana"
+    },
+    "ana": {
+     "at": [
+      3.4,
+      0.0,
+      4.4
+     ],
+     "facing": 85.9,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "twitch",
+      "f": 10,
+      "len": 20
+     },
+     {
+      "kind": "present",
+      "f": 26,
+      "len": 24,
+      "target": [
+       3.0,
+       1.15,
+       4.45
+      ]
+     }
+    ],
+    "ana": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     },
+     {
+      "kind": "sigh",
+      "f": 40,
+      "len": 22
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 48,
+      "len": 9999
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.28
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.42
+       ]
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        69,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana"
+   ]
+  },
+  "13": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "group:hero,ana,kid-blue,kid-friend",
+    "headroom": 0.19,
+    "azimuth": -6,
+    "azimuthTo": -12,
+    "elevation": 7,
+    "elevationTo": 5,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.0,
+      0.0,
+      4.5
+     ],
+     "facing": -98.3,
+     "look": [
+      4.4,
+      1.2,
+      4.15
+     ]
+    },
+    "ana": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        4.4
+       ],
+       [
+        4.5,
+        0.0,
+        4.1
+       ]
+      ],
+      "start": 40,
+      "speed": 0.04
+     },
+     "facing": 85.9,
+     "at": [
+      3.4,
+      0.0,
+      4.4
+     ]
+    },
+    "kid-blue": {
+     "at": [
+      5.2,
+      0.0,
+      3.8
+     ],
+     "facing": 77.7,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      5.9,
+      0.0,
+      4.5
+     ],
+     "facing": 90,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "lookHands",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 12,
+      "len": 30
+     }
+    ],
+    "ana": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "headShake",
+      "f": 17,
+      "len": 20
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.25
+       ],
+       [
+        40,
+        0.2
+       ],
+       [
+        75,
+        0.04
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.42
+       ],
+       [
+        75,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45"
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        75,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        75,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        75,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:ana@0-end",
+     "exit:kid-blue@0-end",
+     "exit:kid-friend@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "kid-blue"
+     },
+     {
+      "id": "kid-friend"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend"
+   ]
+  },
+  "14": {
+   "set": "square-night",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "ana",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "azimuthTo": -12,
+    "elevation": 4,
+    "elevationTo": 3,
+    "fov": 42,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.0,
+      0.0,
+      4.5
+     ],
+     "facing": -97.4,
+     "look": "ana"
+    },
+    "ana": {
+     "at": [
+      4.3,
+      0.0,
+      4.2
+     ],
+     "facing": 82.6,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "ana": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 44,
+      "len": 26
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 9999
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 30,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.04
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45"
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        79,
+        1.05
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     }
+    ],
+    "tags": [
+     "_scene",
+     "exit:hero@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "ana"
+   ]
+  },
+  "15": {
+   "set": "square-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,ana,kid-blue,kid-friend,kid-bully,mom",
+    "headroom": 0.28,
+    "azimuth": 0,
+    "azimuthTo": 6,
+    "elevation": 11,
+    "elevationTo": 8,
+    "fov": 54,
+    "fovTo": 52,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.0,
+      0.0,
+      4.5
+     ],
+     "facing": 0,
+     "look": [
+      1.6,
+      1.3,
+      5.6
+     ]
+    },
+    "ana": {
+     "walk": {
+      "via": [
+       [
+        3.95,
+        0.0,
+        4.35
+       ],
+       [
+        4.75,
+        0.0,
+        4.4
+       ]
+      ],
+      "start": 44,
+      "speed": 0.04
+     },
+     "facing": -85.0,
+     "at": [
+      3.95,
+      0.0,
+      4.35
+     ]
+    },
+    "kid-blue": {
+     "walk": {
+      "via": [
+       [
+        4.75,
+        0.0,
+        4.05
+       ],
+       [
+        5.25,
+        0.0,
+        4.1
+       ]
+      ],
+      "start": 4,
+      "speed": 0.04
+     },
+     "facing": -81.9,
+     "at": [
+      4.75,
+      0.0,
+      4.05
+     ]
+    },
+    "kid-friend": {
+     "walk": {
+      "via": [
+       [
+        3.05,
+        0.0,
+        4.0
+       ],
+       [
+        3.55,
+        0.0,
+        4.05
+       ]
+      ],
+      "start": 6,
+      "speed": 0.04
+     },
+     "facing": -104.0,
+     "at": [
+      3.05,
+      0.0,
+      4.0
+     ]
+    },
+    "kid-bully": {
+     "walk": {
+      "via": [
+       [
+        5.5,
+        0.0,
+        4.65
+       ],
+       [
+        6.05,
+        0.0,
+        4.7
+       ]
+      ],
+      "start": 10,
+      "speed": 0.035
+     },
+     "facing": -85.2,
+     "at": [
+      5.5,
+      0.0,
+      4.65
+     ]
+    },
+    "mom": {
+     "walk": {
+      "via": [
+       [
+        6.25,
+        0.0,
+        4.35
+       ],
+       [
+        6.8,
+        0.0,
+        4.4
+       ]
+      ],
+      "start": 50,
+      "speed": 0.04
+     },
+     "facing": -72.6,
+     "at": [
+      6.25,
+      0.0,
+      4.35
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 6,
+      "len": 40
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 20
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "kid-bully": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "headDrop",
+      "f": 56,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.03
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45"
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-bully",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "kid-blue"
+     },
+     {
+      "id": "kid-friend"
+     },
+     {
+      "id": "kid-bully"
+     },
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend",
+    "kid-bully",
+    "mom"
+   ]
+  },
+  "16": {
+   "set": "square-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 14,
+    "azimuthTo": 4,
+    "elevation": 6,
+    "elevationTo": 4,
+    "fov": 42,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      6.4,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "lookHands",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "kind": "wriggle",
+      "f": 19,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 19,
+      "expr": "shock"
+     },
+     {
+      "kind": "headDrop",
+      "f": 66,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 68,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.3
+       ],
+       [
+        19,
+        0.3
+       ],
+       [
+        23,
+        0.78
+       ],
+       [
+        27,
+        0.12
+       ],
+       [
+        64,
+        0.04
+       ],
+       [
+        79,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.44
+       ],
+       [
+        19,
+        0.44
+       ],
+       [
+        23,
+        0.62
+       ],
+       [
+        27,
+        0.3
+       ],
+       [
+        64,
+        0.24
+       ],
+       [
+        79,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "light": true
+     }
+    ],
+    "bursts": [
+     {
+      "f": 23,
+      "at": [
+       6.4,
+       1.25,
+       5.05
+      ],
+      "colors": [
+       "#ffb347",
+       "#ffd98a",
+       "#ffffff"
+      ],
+      "n": 10,
+      "speed": 1.8
+     },
+     {
+      "f": 64,
+      "at": [
+       6.4,
+       1.25,
+       5.05
+      ],
+      "colors": [
+       "#6e7380",
+       "#4a4e58",
+       "#2c2e33"
+      ],
+      "n": 12,
+      "speed": 1.8
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "17": {
+   "set": "square-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "targets": [
+      "hero",
+      [
+       0.4,
+       0.9,
+       -1.0
+      ]
+     ],
+     "pad": 0.6
+    },
+    "headroom": 0.19,
+    "azimuth": 8,
+    "azimuthTo": 2,
+    "elevation": 22,
+    "elevationTo": 20,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      2.2
+     ],
+     "facing": 0,
+     "look": [
+      1.5,
+      0.6,
+      3.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 4,
+      "len": 40
+     },
+     {
+      "kind": "wriggle",
+      "f": 16,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "offset": [
+       0,
+       0.34,
+       0.3
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "at": [
+       0.4,
+       0.9,
+       -1.0
+      ],
+      "name": "target1"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ],
+   "fit": false
+  },
+  "18": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "azimuthTo": 12,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 44,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      2.2
+     ],
+     "facing": 0,
+     "look": [
+      1.5,
+      0.5,
+      3.1
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookHands",
+      "f": 4,
+      "len": 30
+     },
+     {
+      "kind": "wriggle",
+      "f": 16,
+      "len": 36
+     },
+     {
+      "kind": "headDrop",
+      "f": 34,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "offset": [
+       0,
+       0.34,
+       0.3
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "19": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -12,
+    "azimuthTo": -18,
+    "elevation": 6,
+    "elevationTo": 4,
+    "fov": 44,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      2.2
+     ],
+     "facing": 0,
+     "look": [
+      1.6,
+      0.95,
+      2.65
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookHands",
+      "f": 24,
+      "len": 30
+     },
+     {
+      "kind": "doubleTake",
+      "f": 32,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 36,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 52,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "glowstone_dust",
+      "from": [
+       2.6,
+       2.4,
+       3.2
+      ],
+      "land": [
+       1.55,
+       0.9,
+       2.45
+      ],
+      "f": 18,
+      "toss": 16
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 34,
+       "item": "glowstone_dust"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 34,
+      "at": [
+       1.55,
+       1.0,
+       2.45
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 16,
+      "speed": 1.8
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": 34,
+      "mode": "joy"
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "offset": [
+       0,
+       0.34,
+       0.3
+      ]
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "20": {
+   "set": "square-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,ana",
+    "headroom": 0.28,
+    "azimuth": -8,
+    "azimuthTo": 2,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      2.2
+     ],
+     "facing": -96.7,
+     "look": "ana"
+    },
+    "ana": {
+     "at": [
+      3.2,
+      0.0,
+      2.0
+     ],
+     "facing": 83.3,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "spark-ana",
+     "item": "glowstone_dust",
+     "heldBy": "ana"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 0,
+      "len": 28
+     },
+     {
+      "kind": "doubleTake",
+      "f": 4,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "happy_tears"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": 8,
+      "len": 28,
+      "target": [
+       2.45,
+       1.05,
+       2.85
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "glowstone_dust"
+      }
+     ]
+    },
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "offset": [
+       0,
+       0.34,
+       0.3
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.85
+       ],
+       [
+        69,
+        0.95
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.95
+       ],
+       [
+        69,
+        1.05
+       ]
+      ],
+      "light": true
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana"
+   ]
+  },
+  "21": {
+   "set": "square-night",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "ana",
+    "headroom": 0.19,
+    "azimuth": -20,
+    "azimuthTo": -12,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 42,
+    "fovTo": 38,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      2.2
+     ],
+     "facing": -96.7,
+     "look": "ana"
+    },
+    "ana": {
+     "at": [
+      3.2,
+      0.0,
+      2.0
+     ],
+     "facing": 83.3,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "jar-ana",
+     "item": "glass_bottle",
+     "heldBy": "ana"
+    }
+   ],
+   "acts": {
+    "ana": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "present",
+      "f": 5,
+      "len": 34,
+      "target": [
+       2.45,
+       1.15,
+       2.5
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy_tears"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "glowstone_dust"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 10,
+      "at": [
+       2.75,
+       1.15,
+       2.35
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.6
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "offset": [
+       0,
+       0.34,
+       0.3
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.9
+       ],
+       [
+        61,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.0
+       ],
+       [
+        61,
+        1.05
+       ]
+      ],
+      "light": true
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ana"
+     }
+    ]
+   },
+   "frame": [
+    "ana"
+   ]
+  },
+  "22": {
+   "set": "square-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:ana,hero",
+    "headroom": 0.28,
+    "azimuth": 4,
+    "azimuthTo": 10,
+    "elevation": 7,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "ana": {
+     "at": [
+      3.2,
+      0.0,
+      2.0
+     ],
+     "facing": 83.3,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      2.2
+     ],
+     "facing": -96.7,
+     "look": "ana"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "jar-ana",
+     "item": "glass_bottle",
+     "heldBy": "ana"
+    }
+   ],
+   "acts": {
+    "ana": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": 48,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "nod",
+      "f": 24,
+      "n": 2
+     }
+    ],
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookHands",
+      "f": 12,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "glowstone_dust"
+      }
+     ]
+    },
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "offset": [
+       0,
+       0.34,
+       0.3
+      ]
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.9
+       ],
+       [
+        76,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.0
+       ],
+       [
+        76,
+        1.05
+       ]
+      ],
+      "light": true
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ana"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "ana",
+    "hero"
+   ]
+  },
+  "23": {
+   "set": "square-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,bo",
+    "headroom": 0.28,
+    "azimuth": -10,
+    "azimuthTo": -2,
+    "elevation": 10,
+    "elevationTo": 8,
+    "fov": 52,
+    "fovTo": 50,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      5.3,
+      0.0,
+      2.2
+     ],
+     "facing": -45.0,
+     "look": "bo"
+    },
+    "bo": {
+     "walk": {
+      "via": [
+       [
+        8.0,
+        0.0,
+        4.4
+       ],
+       [
+        6.3,
+        0.0,
+        3.2
+       ]
+      ],
+      "speed": 0.035,
+      "start": 0
+     },
+     "facing": 129.2,
+     "look": "hero",
+     "at": [
+      8.0,
+      0.0,
+      4.4
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 26
+     },
+     {
+      "kind": "doubleTake",
+      "f": 22,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 48,
+      "expr": "happy_tears"
+     }
+    ],
+    "bo": [
+     {
+      "kind": "headDrop",
+      "f": 4,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "offset": [
+       0,
+       0.34,
+       0.3
+      ]
+     }
+    ],
+    "tags": [
+     "_scene"
+    ],
+    "held": {
+     "bo": [
+      {
+       "f": 0,
+       "item": "fx:lantern"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "bo"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "bo"
+   ]
+  },
+  "24": {
+   "set": "square-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,bo",
+    "headroom": 0.28,
+    "azimuth": 15,
+    "azimuthTo": 10,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 46,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      4.0
+     ],
+     "facing": -60,
+     "look": "bo"
+    },
+    "bo": {
+     "at": [
+      5.2,
+      0.0,
+      4.0
+     ],
+     "facing": 70,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "spark-bo",
+     "item": "glowstone_dust",
+     "heldBy": "bo"
+    }
+   ],
+   "acts": {
+    "bo": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "present",
+      "f": 57,
+      "len": 26,
+      "target": [
+       4.15,
+       1.15,
+       4.05
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "present",
+      "f": 63,
+      "len": 20,
+      "target": [
+       4.05,
+       1.05,
+       4.15
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "glowstone_dust"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 63,
+      "at": [
+       4.3,
+       1.15,
+       4.05
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 10,
+      "speed": 1.6
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ]
+      ],
+      "deadColor": "#3a3d45"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "bo"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "bo"
+   ]
+  },
+  "25": {
+   "set": "square-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:hero,ana,bo",
+    "headroom": 0.28,
+    "azimuth": 6,
+    "azimuthTo": 0,
+    "elevation": 6,
+    "elevationTo": 5,
+    "fov": 48,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": [
+      3.4,
+      1.2,
+      4.9
+     ]
+    },
+    "ana": {
+     "at": [
+      2.2,
+      0.0,
+      4.25
+     ],
+     "facing": -101.8,
+     "look": "hero"
+    },
+    "bo": {
+     "at": [
+      5.2,
+      0.0,
+      4.0
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      1.5,
+      0.0,
+      4.8
+     ],
+     "facing": -112.8,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      6.0,
+      0.0,
+      4.4
+     ],
+     "facing": 98.7,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "spark-ana",
+     "item": "glowstone_dust",
+     "heldBy": "ana"
+    },
+    {
+     "id": "spark-bo",
+     "item": "glowstone_dust",
+     "heldBy": "bo"
+    }
+   ],
+   "acts": {
+    "ana": [
+     {
+      "kind": "press",
+      "f": 7,
+      "len": 24,
+      "target": [
+       3.4,
+       1.15,
+       4.15
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy_tears"
+     }
+    ],
+    "bo": [
+     {
+      "kind": "press",
+      "f": 57,
+      "len": 24,
+      "target": [
+       3.6,
+       1.15,
+       4.1
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy_tears"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "lookUp",
+      "f": 12,
+      "len": 24
+     },
+     {
+      "kind": "wriggle",
+      "f": 8,
+      "len": 24
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "bounce",
+      "f": 12,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "bounce",
+      "f": 16,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "glowstone_dust"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 11,
+      "at": [
+       3.4,
+       1.15,
+       4.2
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.8
+     },
+     {
+      "f": 60,
+      "at": [
+       3.4,
+       1.15,
+       4.2
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 12,
+      "speed": 1.8
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        0.0
+       ],
+       [
+        8,
+        0.05
+       ],
+       [
+        40,
+        0.2
+       ],
+       [
+        81,
+        0.38
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.2
+       ],
+       [
+        8,
+        0.24
+       ],
+       [
+        40,
+        0.38
+       ],
+       [
+        81,
+        0.52
+       ]
+      ],
+      "deadColor": "#3a3d45",
+      "light": true
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "bo"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "bo"
+   ]
+  },
+  "26": {
+   "set": "square-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,ana,bo,kid-blue,kid-friend",
+    "headroom": 0.28,
+    "azimuth": 10,
+    "azimuthTo": 4,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 52,
+    "fovTo": 50,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      4.0
+     ],
+     "facing": 0,
+     "look": [
+      3.4,
+      1.4,
+      5.2
+     ]
+    },
+    "ana": {
+     "at": [
+      2.2,
+      0.0,
+      4.25
+     ],
+     "facing": -101.8,
+     "look": "hero"
+    },
+    "bo": {
+     "at": [
+      5.2,
+      0.0,
+      4.0
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      1.5,
+      0.0,
+      4.8
+     ],
+     "facing": -112.8,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      6.0,
+      0.0,
+      4.4
+     ],
+     "facing": 98.7,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 26,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "armsUp",
+      "f": 20,
+      "len": 44
+     },
+     {
+      "kind": "bounce",
+      "f": 34,
+      "len": 28
+     }
+    ],
+    "ana": [
+     {
+      "kind": "bounce",
+      "f": 14,
+      "len": 24
+     },
+     {
+      "kind": "wave",
+      "f": 24,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "armsUp",
+      "f": 56,
+      "len": 20
+     }
+    ],
+    "bo": [
+     {
+      "kind": "bounce",
+      "f": 18,
+      "len": 24
+     },
+     {
+      "kind": "wave",
+      "f": 28,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy_tears"
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "bounce",
+      "f": 12,
+      "len": 24
+     },
+     {
+      "kind": "wave",
+      "f": 30,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "bounce",
+      "f": 16,
+      "len": 24
+     },
+     {
+      "kind": "wave",
+      "f": 34,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd76a",
+      "glow": [
+       [
+        0,
+        0.4
+       ],
+       [
+        20,
+        0.4
+       ],
+       [
+        30,
+        1.0
+       ],
+       [
+        79,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        0.55
+       ],
+       [
+        20,
+        0.55
+       ],
+       [
+        30,
+        1.55
+       ],
+       [
+        79,
+        1.55
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": 24,
+      "at": [
+       3.4,
+       1.3,
+       4.25
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 20,
+      "speed": 2.4
+     },
+     {
+      "f": 40,
+      "at": [
+       3.4,
+       1.3,
+       4.25
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 16,
+      "speed": 2.2
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "bo"
+     },
+     {
+      "id": "kid-blue"
+     },
+     {
+      "id": "kid-friend"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "bo",
+    "kid-blue",
+    "kid-friend"
+   ]
+  },
+  "27": {
+   "set": "square-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,ana,kid-blue,kid-friend,kid-bully",
+    "headroom": 0.28,
+    "azimuth": -5,
+    "azimuthTo": 2,
+    "elevation": 8,
+    "elevationTo": 6,
+    "fov": 52,
+    "fovTo": 50,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.2,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      1.3,
+      5.8
+     ]
+    },
+    "ana": {
+     "at": [
+      2.8,
+      0.0,
+      4.5
+     ],
+     "facing": 79.4,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      -0.6,
+      0.0,
+      4.5
+     ],
+     "facing": -80.5,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      4.2,
+      0.0,
+      4.7
+     ],
+     "facing": 88.1,
+     "look": "hero"
+    },
+    "kid-bully": {
+     "at": [
+      0.4,
+      0.0,
+      4.0
+     ],
+     "facing": -45,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "jar-hero",
+     "item": "glass_bottle",
+     "heldBy": "hero"
+    },
+    {
+     "id": "jar-ana",
+     "item": "glass_bottle",
+     "heldBy": "ana"
+    },
+    {
+     "id": "jar-kid-blue",
+     "item": "glass_bottle",
+     "heldBy": "kid-blue"
+    },
+    {
+     "id": "jar-kid-friend",
+     "item": "glass_bottle",
+     "heldBy": "kid-friend"
+    },
+    {
+     "id": "jar-kid-bully",
+     "item": "glass_bottle",
+     "heldBy": "kid-bully"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "present",
+      "f": 28,
+      "len": 32,
+      "target": [
+       1.2,
+       1.15,
+       5.3
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": 66,
+      "n": 2
+     }
+    ],
+    "ana": [
+     {
+      "kind": "present",
+      "f": 28,
+      "len": 32,
+      "target": [
+       2.5,
+       1.15,
+       5.0
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 46,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "present",
+      "f": 28,
+      "len": 32,
+      "target": [
+       -0.3,
+       1.1,
+       4.9
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 36,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "excited"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "present",
+      "f": 28,
+      "len": 32,
+      "target": [
+       3.9,
+       1.1,
+       5.1
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 44,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "kid-bully": [
+     {
+      "kind": "present",
+      "f": 28,
+      "len": 32,
+      "target": [
+       0.7,
+       1.1,
+       4.4
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": 40,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 42,
+      "at": [
+       1.2,
+       1.3,
+       5.25
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 16,
+      "speed": 1.8
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ],
+       [
+        86,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.12
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-bully",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "kid-blue"
+     },
+     {
+      "id": "kid-friend"
+     },
+     {
+      "id": "kid-bully"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend",
+    "kid-bully"
+   ]
+  },
+  "28": {
+   "set": "square-day",
+   "cam": {
+    "shot": "establishing",
+    "subject": "group:hero,ana,kid-blue,kid-friend,kid-bully",
+    "headroom": 0.28,
+    "azimuth": 8,
+    "azimuthTo": -2,
+    "elevation": 9,
+    "elevationTo": 6,
+    "fov": 54,
+    "fovTo": 50,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.2,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": [
+      1.2,
+      1.3,
+      5.8
+     ]
+    },
+    "ana": {
+     "at": [
+      2.8,
+      0.0,
+      4.5
+     ],
+     "facing": 79.4,
+     "look": "hero"
+    },
+    "kid-blue": {
+     "at": [
+      -0.6,
+      0.0,
+      4.5
+     ],
+     "facing": -80.5,
+     "look": "hero"
+    },
+    "kid-friend": {
+     "at": [
+      4.2,
+      0.0,
+      4.7
+     ],
+     "facing": 88.1,
+     "look": "hero"
+    },
+    "kid-bully": {
+     "at": [
+      0.4,
+      0.0,
+      4.0
+     ],
+     "facing": -45,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "jar-hero",
+     "item": "glass_bottle",
+     "heldBy": "hero"
+    },
+    {
+     "id": "jar-ana",
+     "item": "glass_bottle",
+     "heldBy": "ana"
+    },
+    {
+     "id": "jar-kid-blue",
+     "item": "glass_bottle",
+     "heldBy": "kid-blue"
+    },
+    {
+     "id": "jar-kid-friend",
+     "item": "glass_bottle",
+     "heldBy": "kid-friend"
+    },
+    {
+     "id": "jar-kid-bully",
+     "item": "glass_bottle",
+     "heldBy": "kid-bully"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "len": 30
+     },
+     {
+      "kind": "armsUp",
+      "f": 24,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "happy_tears"
+     }
+    ],
+    "ana": [
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "nod",
+      "f": 40,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "kid-blue": [
+     {
+      "kind": "bounce",
+      "f": 6,
+      "len": 28
+     },
+     {
+      "kind": "wave",
+      "f": 20,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "excited"
+     }
+    ],
+    "kid-friend": [
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 26
+     },
+     {
+      "kind": "bounce",
+      "f": 30,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ],
+    "kid-bully": [
+     {
+      "kind": "nod",
+      "f": 18,
+      "n": 2
+     },
+     {
+      "kind": "wave",
+      "f": 34,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 40,
+      "at": [
+       1.2,
+       1.5,
+       5.5
+      ],
+      "colors": [
+       "#ffd36a",
+       "#ffb347",
+       "#fff5c2"
+      ],
+      "n": 16,
+      "speed": 1.6
+     }
+    ],
+    "soulFlames": [
+     {
+      "actor": "hero",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.12
+       ]
+      ],
+      "light": true
+     },
+     {
+      "actor": "ana",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-blue",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-friend",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     },
+     {
+      "actor": "kid-bully",
+      "color": "#ffd36a",
+      "glow": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "scale": [
+       [
+        0,
+        1.05
+       ]
+      ]
+     }
+    ],
+    "fadeBlack": [
+     [
+      0,
+      0.0
+     ],
+     [
+      68,
+      0.0
+     ],
+     [
+      83,
+      1.0
+     ]
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "ana"
+     },
+     {
+      "id": "kid-blue"
+     },
+     {
+      "id": "kid-friend"
+     },
+     {
+      "id": "kid-bully"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "ana",
+    "kid-blue",
+    "kid-friend",
+    "kid-bully"
+   ]
+  }
+ }
+}
