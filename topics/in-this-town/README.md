@@ -31,6 +31,8 @@ goes into a new one.
 
 ## What the Owner Wants / Doesn't Want / Loves (v10 — Emotional Fantasy Rule Standard)
 
+> **REFERENCE FLOOR (`2026-12-16`): Every story/idea must be EQUAL TO OR BETTER THAN the owner reference *In This Town, Everyone Gets a Flower Except Me* — never below it. Real "I finally belong" endings must be EARNED through an on-screen costly act, a witness, setup→payoff, and a shown cause for every return/change/gift. "We sorted it out YAY" happiness, unexplained returns (e.g., a character refusing then reappearing with no shown cause), random villager joy, and oversized cost-free rewards FAIL. Full standard + `My Heart Flame Goes Out` autopsy: [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md). Fill the Earned Ending Ledger in `review.md` BEFORE TTS.**
+>
 > **Critical Rework Audit (Show Don't Tell + Object/Place Focus + 100/100 Gate):**
 > 1. **Zero Plot Copying & Zero 30s Documentary Stalls:** Never clone beats from reference transcripts — hit the weird rule + personal stakes inside `0–8s`.
 > 2. **Show, Don't Just Narrate & 100/100 Match ([STORYTELLING-MAP.md](../../docs/retention/STORYTELLING-MAP.md)):** Pass the **Muted Video Test** and **100/100 Narration-to-Video Gate**. **Ban mismatches:** if every frame does not qualify **100/100** against `narration.md` (`preflight.py --strict`, `mcq.py gate`, frame inspection), **DO NOT render** — fix first! Never use `carry` without `baby` (it crosses empty arms inward — use `hold`).
@@ -48,7 +50,7 @@ goes into a new one.
 
 ## Reading path
 
-1. **After routing from [`AGENTS.md`](../../AGENTS.md), read [`MASTERPROMPT.md`](MASTERPROMPT.md) and this topic guide**, plus [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md), [`STORYTELLING-MAP.md`](../../docs/retention/STORYTELLING-MAP.md) & [`CAMERA-MAP.md`](../../docs/retention/CAMERA-MAP.md) (always build a touching, wholesome story with a good ending and natural dialogue — never spam `"nobody knows why"`).
+1. **After routing from [`AGENTS.md`](../../AGENTS.md), read [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md) FIRST (canonical story/idea standard + reference floor + Earned Ending Ledger), then [`MASTERPROMPT.md`](MASTERPROMPT.md) and this topic guide**, plus [`STORYTELLING-MAP.md`](../../docs/retention/STORYTELLING-MAP.md) & [`CAMERA-MAP.md`](../../docs/retention/CAMERA-MAP.md) (always build a touching, wholesome story with a genuinely earned ending — never spam `"nobody knows why"` and never force a happy ending).
 2. **Study [`reference/README.md`](reference/README.md)** (especially [`reference/nobody-can-touch-me/`](reference/nobody-can-touch-me/README.md) for current 11-zone `McShort` `sets/` + `anim/build_autokey.py` patterns).
 3. **For production stages**, use [`SCRIPT.md`](SCRIPT.md) for story writing, [`SHOTS.md`](SHOTS.md) for visual rhythm, and [`SOUND.md`](SOUND.md) for `assets/music/InThisTownMusic.aac` + `in_this_town_sad.m4a` audio mixing.
 

@@ -50,6 +50,6 @@ npm run new -- "Title" --topic explainer     # scaffold sets/build_sets.py & ani
 npm run tts -- <slug> && npm run narration -- build <slug> --require-alignment
 npm run sound -- build <slug>
 npm run stage -- <CompId>                    # rebuilds stale .py, runs preflight.py & gate.py
-npm run smoke -- <CompId>                    # renders 6-8 frame PNG sheet out/smoke/<slug>/sheet.png
+npm run smoke -- <CompId>                    # renders full-shot 2x2 PNG sheets (scale 0.5 + event anchors) out/smoke/<slug>/sheet*.png
 npm run ship -- <CompId>                     # full pre-render verification + thumbnail check
 ```

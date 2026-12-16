@@ -1,8 +1,10 @@
 # Writing an "In This Town" script
 
-> **First read [`OWNER.md`](OWNER.md) and [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md).** Hook inside `0–2s`, show clear visual contrast by `2–14s`, keep every story **touching, wholesome, with a genuinely good ending**, speak naturally (never repeat `"nobody knew / nobody knows why"` filler!), move across distinct town zones, and never stall `30s+` on documentary trivia.
+> **HARD GATE — read [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md) first. Every idea must be EQUAL OR BETTER than the owner reference *In This Town, Everyone Gets a Flower Except Me* (`reference/how-to-make-a-perfect-short-by-the-owner/`) — never below it. Fill the `Earned Ending Ledger` in `projects/<slug>/review.md` BEFORE TTS. No forced "we sorted it out YAY" endings, no unexplained returns, no community joy without witnessed proof.**
+>
+> First read [`OWNER.md`](OWNER.md) and [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md). Hook inside `0–2s`, show clear visual contrast by `2–14s`, keep every story **touching, wholesome, with a genuinely earned ending**, speak naturally (never repeat `"nobody knew / nobody knows why"` filler!), move across distinct town zones, and never stall `30s+` on documentary trivia.
 
-## 0. Primary Story Engine: Wholesome Empathy + Visual Contrast (`WHOLESOME-STORY-CRAFT.md`)
+## 0. Primary Story Engine: Wholesome Empathy + Visible Earned Payoff (`WHOLESOME-STORY-CRAFT.md`)
 
 Instead of cold mob trivia (`"Piglins hate non-gold"`) or grim horror twists, drive the plot with **human heart, active trying, selfless courage, and an earned good ending**:
 
@@ -11,11 +13,11 @@ Instead of cold mob trivia (`"Piglins hate non-gold"`) or grim horror twists, dr
 | `0:00–0:02` | **Curiosity Hook** | Open naturally with an intriguing personal truth (*"In this town, I was hated by others."*). **Never spam `"nobody knew why nobody..."`.** |
 | `0:02–0:14` | **Visual Contrast & Silent Rejection** | Immediately SHOW why others get love and the hero doesn't across movement down the street (e.g., Golem giving flowers -> stops & stares -> hero intimidated -> skips hero for another kid). |
 | `0:14–0:40` | **Active Trying & Relatable Struggle** | Let the hero try to fit in across distinct locations (courtyard, bakery, water well, farm), rooting any disguise/flaw cleanly in Minecraft mob lore (no offensive tropes). |
-| `0:40–1:15` | **Selfless Risk + `in_this_town_sad.m4a` (`loop: false`)** | Protagonist saves the protector cleanly -> cue **one non-looped play of `assets/music/in_this_town_sad.m4a` (`"loop": false`, `<= 39s`)** as the injured helper follows into danger to see the truth. |
-| `1:15–1:38` | **Rain/Mask-Off Reveal & Happy Tears** | Disguise washes away -> hero shuts eyes bracing for rejection -> quiet mercy + `happy_tears` smiling relief. |
-| `1:38–end` | **Golden Sunrise Community Warmth** | Cut from storm to warm sunrise: doors swing open, townspeople witness the hero accepted proudly (`"And I was hated no more"` -> story CTA). |
+| `0:40–1:05` | **Costly Act + Witness** | The hero makes a risky, visible choice that *causes* the resolution (e.g., uses his disguise to lure the swarm into the trap pit) and someone who matters **sees it happen**. Cue **one non-looped play of `assets/music/in_this_town_sad.m4a` (`"loop": false`, `<= 39s`)** on the deepening beat. |
+| `1:05–1:25` | **Mask-Off Reveal / Mercy / Return — WITH CAUSE** | Disguise washes away -> hero braces for rejection -> earned response. Every return, gift, or forgiveness must be **set up earlier and caused by something shown on screen** — never a character reappearing with a told excuse. |
+| `1:25–end` | **Public Payoff & Sunrise Warmth** | Cut from storm to warm sunrise: doors open, townspeople **witness the proof** and react (e.g., see the baby zombie on the golem's shoulder and understand/cheer). No unexplained town-wide happiness, no oversized cost-free reward. |
 
-**Key Writing Rules:** Keep plain Grade 3 conversational sentences (`<= 12 words`, ~220–260 WPM), match every spoken noun/action visually on screen (`Muted Video Test`), never camp `> 2–3` beats in one corner (**it depends on the scene**), and **never loop `in_this_town_sad.m4a`**.
+**Key Writing Rules:** Keep plain Grade 3 conversational sentences (`<= 12 words`, ~220–260 WPM), match every spoken noun/action visually on screen (`Muted Video Test`), never camp `> 2–3` beats in one corner (**it depends on the scene**), and **never loop `in_this_town_sad.m4a`**. Fill the `Earned Ending Ledger` in `review.md` before TTS; if the hero didn't *earn* the ending with an on-screen act, rewrite the story — do not animate it.
 
 ---
 
@@ -39,7 +41,7 @@ Instead of cold mob trivia (`"Piglins hate non-gold"`) or grim horror twists, dr
 2. **Visual Proof (`0:03–0:15`) — Show Contrast Immediately:** Prove the rule physically on screen (characters walking, handing over an item, doors opening, cracks forming — **never** stand still reciting lore).
 3. **Active Trying & Escalation (`0:15–0:45`) — Every Clause Has a Camera Subject (Place, Object, or Group):** Whenever the narrator mentions a place, object, or action (*"walked into the dark trees"*, *"emptied the chest"*, *"stole the glowing lantern"*, *"fish, coconut, house"*), the camera focuses on **that exact place/object** (or uses a readable **wide/group shot** when many objects are named together so the camera never jumps crazily), and that pickup/handoff/door/walk MUST visibly animate (`ShotBuilder` `actions=[...]` / `walk`). **Zero narration-to-video mismatches — never render until every frame qualifies 100/100.**
 4. **Emotional Turn + `in_this_town_sad.m4a` (`loop: false`):** Use `# clip <name> wait 1.2` before silent reactions or forgiveness moments (`happy_tears`), and switch `sound.json` to `in_this_town_sad.m4a` (`"loop": false`).
-5. **Earned Ending (`0:55–end`):** End on a physical transformation or homecoming payoff (sunrise walk, doors opening, healed town) — never chop off mid-emotion with `"like and subscribe"`.
+5. **Earned Ending (`0:55–end`):** End on a physical transformation or homecoming payoff (sunrise walk, doors opening, healed town) that the hero **earned** through an on-screen costly act with a witness/evidence, and where every return or community change has a shown cause. Never chop off mid-emotion with `"like and subscribe"` and never hand over "we sorted it out YAY" happiness.
 
 ---
 
@@ -103,6 +105,8 @@ Write to these budgets. The total should land between 640 and 770 words.
 
 ## 6. Before you record
 
+- [ ] `review.md` has a complete **Earned Ending Ledger** (`WHOLESOME-STORY-CRAFT.md`): specific premise, Causal Act, cost, witness, setup→payoff list, on-screen cause for every return/change/gift, proportional reward, and why this idea is equal-or-better than the reference.
+- [ ] **No forced ending:** no unexplained return, no sudden town-wide joy without witness/proof, no reward bigger than what the hero earned.
 - [ ] Sentence one starts "In this town," and is the title.
 - [ ] "Nobody knew" (or the same idea) twice before second 12.
 - [ ] The tour is only things a camera can see, and nothing has gone wrong yet.

@@ -68,7 +68,7 @@ function validateBlockProps(raw, bad, sid) {
   if (bp === undefined || bp === null) return;
   if (!Array.isArray(bp)) { bad.push([sid, "raw.blockProps must be a list"]); return; }
   const texKeys = loadFxTextureKeys();
-  const allowedTop = new Set(["path","boxes","f0","f1","shadow"]);
+  const allowedTop = new Set(["path","boxes","f0","f1","shadow","tags"]);
   const allowedPath = new Set(["f","at","ease","rot","facing","hidden"]);
   const allowedBox = new Set(["size","off","tex","faces","color","uv"]);
   bp.forEach((spec, idx) => {
@@ -113,6 +113,7 @@ function validateBlockProps(raw, bad, sid) {
     });
     for (const fk of ["f0","f1"]) if (fk in spec && !isFrame(spec[fk])) bad.push([sid, `${tag}.${fk} must be an integer frame`]);
     if ("shadow" in spec && typeof spec.shadow !== "boolean") bad.push([sid, `${tag}.shadow must be boolean`]);
+    if ("tags" in spec && (!Array.isArray(spec.tags) || spec.tags.some((t) => typeof t !== "string" || !t.trim()))) bad.push([sid, `${tag}.tags must be a list of non-empty strings`]);
   });
 }
 

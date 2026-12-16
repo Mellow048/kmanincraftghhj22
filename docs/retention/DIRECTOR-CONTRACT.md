@@ -75,12 +75,9 @@ first line of every review is the card. A card that says `subject="hero"` on a l
    names several small things at once).
 5. **Static gate.** `python3 scripts/preflight.py <slug>` → `0 FAIL`. Every WARN is either fixed or
    listed with a reason in the film's review.
-6. **Frames.** `npm run smoke -- <CompId>` → look at the contact sheet. Then, for every line, ask the
-   question the gate cannot ask: *is the named thing on screen and readable at phone size at its word?*
-   Fix, re-run, look again. Never report a link for a film you have not looked at.
-7. **Render on Actions only.** Full or patched ranges (`patch_glue.py`). Keep the owner's machine idle.
-8. **Review file.** Write `projects/<slug>/review.md` (mandatory for `frameworkVersion >= 3`; `ship_check.py` blocks shipping without it) with the card/premise, the gate output (`0 FAIL`), the frames/smoke sheets you actually inspected, the fixes you made, every WARN you kept and why, and answers to the four self-review questions. Required keywords per section: `card`/`premise`, `preflight`/`gate`, `frame`/`smoke`/`sheet`, `fix`/`rework`, `warn`, `mute`/`at its word`/`watched`. It also records the card, the gate output, the frames you
-   looked at, what you fixed, and every WARN you kept on purpose.
+6. **Frames.** `npm run smoke -- <CompId>` (default scale 0.5) renders every shot into **2x2** annotated contact sheets (`out/smoke/<slug>/sheet.png`, `sheet_2.png`...) with spoken `narration.md` text plus up to 3 weighted event/@word anchor frames per shot (cuts, waves, pickups, handoffs, drops, shatter, acts) clamped to plan shot bounds. Look at every fresh sheet/tile, then for every line ask the question the gate cannot ask: *is the named thing on screen and readable at phone size at its word?* Fix, re-run, look again. `audit_manifest.json` records `scale`, `tileWidth`/`tileHeight`, `cols`/`perSheet`, and per-frame `{shotId, frame, meta, file, anchor}`; ship/CI gates require scale >= 0.4, tile short side >= 400px, 2x2 sheets, fresh files vs `direction.json`, every shot covered, and full coverage (old 4x4/stale/partial manifests are rejected). Never report a link for a film you have not looked at.
+7. **Render on Actions only.** Full or patched ranges (`patch_glue.py`). Keep the owner's machine idle. Both `render.yml` and `render-chunked-tts.yml` re-run `test_direction.py`, preflight, typecheck/check, smoke at scale 0.5, and `scripts/ci_gate.py` (visual audit + per-shot review) on the runner before planning/rendering.
+8. **Review file.** Write `projects/<slug>/review.md` (mandatory for `frameworkVersion >= 3`; `ship_check.py` and CI `ci_gate.py` block shipping without it) with the card/premise, the gate output (`0 FAIL`), the frames/smoke sheets you actually inspected, the fixes you made, every WARN you kept and why, and answers to the four self-review questions. Required keywords per section: `card`/`premise`, `preflight`/`gate`, `frame`/`smoke`/`sheet`, `fix`/`rework`, `warn`, `mute`/`at its word`/`watched`. For fw3 also add one concrete evidence line per shot (`- [01] ...` or `01: ...`) with at least 5 substantive words describing what is visibly on screen at the cue; range-only rows/tables (`[01-05]`, `| 01–05 |`) do NOT satisfy the per-shot gate.
 
 ---
 
@@ -98,6 +95,15 @@ first line of every review is the card. A card that says `subject="hero"` on a l
 | `reads like a documentary` | Essay connectors in narration | Rewrite as a scene with a person in it |
 | `camped in one 10 m spot` | World reuse | Walk to a different zone; the world has 3–5 of them |
 | `@word not found` | A keyframe points at a word that is not in that cue | Fix the word or re-align `words.json` |
+| `PICKUP_UNANIMATED` / `PICKUP_TIMING` | Narration says picked/grabbed/took but nothing is picked up, or it is held from frame 0 / keyed far from the word | Add a real held gain (`f > 0`), raw item pickup/move, or moving blockProp keyed within -10..+36 frames of the cue word |
+| `HANDOFF_UNANIMATED` / `HANDOFF_TIMING` | Narration says gave/handed/passed but no giver→receiver transfer happens near the word | Key held loss on giver + held gain on receiver (or a blockProp path between visible actors) on the word; idiom "gave a small wave" is skipped |
+| `DROP_UNANIMATED` / `DROP_TIMING` | Narration says dropped/tossed/threw but no held loss or falling item/landing exists near the word | Key held loss or raw item with `from`/`land`/`f`/`toss` so the landing matches the cue word |
+| `PROMISE_UNANIMATED` / `PROMISE_TIMING` | Narration promises a theft/hiding/missing change with zero physical state changes near that word | Animate the exact hide/steal/vanish with held/item/prop/figure/wave changes timed to the word (no "believe me bro") |
+| `MONTAGE_SINGLE_BEAT` | "all day long" / "every day" plays over one unchanged camera setup | Add `sub_shots`/`cam.shots` with >=2 distinct setups, or tag `"montage"` with >=2 visual beats |
+| `WAVE_POP_OFFSCREEN` | Staged wave pops cells entirely outside the camera view (e.g. offscreen rose pop after a cut) | Move popped cells into frame or keep the camera framed on the pop |
+| `MISSING_NARRATED_PROP` (`paper_bird`/`rose`/etc.) | Named object is absent or a generic substitute (plain `paper` for paper bird, plain poppy for rose) | Use matching asset/group: `visible_paper_bird(...)`, `visible_rose_bush(...)`, real mob/prop/block; tags count, wrong-generic doesn't |
+| `VISUAL_AUDIT_*` / `STALE VISUAL AUDIT` / `INCOMPLETE VISUAL AUDIT` | Smoke sheets/manifest missing, stale vs direction, generated at legacy low scale/4x4, tiles missing, or shots not covered | Re-run `npm run smoke -- <CompId>` at default scale 0.5 (no `--quick`/`--shots`) and inspect every fresh sheet |
+| `REVIEW_MISSING_PER_SHOT_EVIDENCE` / `REVIEW_WEAK_PER_SHOT_EVIDENCE` | fw3 review.md lacks a concrete line per shot or line has <5 substantive words | Add `- [NN] <what is visibly on screen at the cue>` for every shot (range tables don't count) |
 
 ---
 
@@ -132,5 +138,5 @@ A green gate is necessary, not sufficient. Before you call a film done, answer, 
 - `blockProps` boxes need `tex`/`faces`/`color`, and all texture keys must exist in `scripts/mc_fx_textures.py::KEYS`. Unknown textures FAIL instead of silently flat-colouring.
 - `path[].f`, `f0`, `f1` resolve `@word`/`mid`/`end` expressions in `autokey.py`; malformed shapes FAIL in `preflight.py`, `check_props.mjs`, and `autokey.py`.
 - Use `templates/reusable/props.py` builders (`visible_bed`, `visible_chest`, `chest_carry_slide`, `visible_vase`, `visible_letter`, `visible_basket`, `visible_key`, `visible_ring`, `visible_rope`, `visible_ladder`, `visible_mirror`, `visible_clock`, `visible_map`).
-- Named things include `cat`, `kitten`, `vase`; visible beds require real wool/blockProp geometry (no carpet-only fake beds); `BARREL_FOR_CHEST` scans `props`, `items`, `fxProps`, `blockProps`, and `held`.
-- Report: `review.md` is required for fw3 and must contain card/premise, gate output, frames inspected, fixes, kept WARNs, and the 4 self-review answers.
+- Named things include `cat`, `kitten`, `vase`, `paper_bird`, `rose`; visible beds require real wool/blockProp geometry (no carpet-only fake beds); `BARREL_FOR_CHEST` scans `props`, `items`, `fxProps`, `blockProps`, and `held`.
+- Report: `review.md` is required for fw3 and must contain card/premise, gate output, frames inspected, fixes, kept WARNs, the 4 self-review answers, and one concrete `- [NN] ...` evidence line per shot (>=5 substantive words); range-only shot tables fail.

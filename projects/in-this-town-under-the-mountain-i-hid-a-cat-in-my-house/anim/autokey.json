@@ -927,7 +927,28 @@
          0.0,
          -2.5
         ],
-        "facing": 0.0
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@grabbed-4",
+        "at": [
+         -9.5,
+         0.0,
+         -2.5
+        ],
+        "facing": 0.0,
+        "hidden": false
+       },
+       {
+        "f": "@grabbed-4+16",
+        "at": [
+         -8.6,
+         0.92,
+         -2.5
+        ],
+        "facing": 0.0,
+        "ease": "inOut"
        }
       ],
       "boxes": [
@@ -958,7 +979,6 @@
         "tex": "entity/chest/normal"
        }
       ],
-      "f0": 0,
       "shadow": true
      },
      {

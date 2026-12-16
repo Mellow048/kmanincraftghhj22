@@ -117,6 +117,38 @@
     ]
    },
    "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -15.5,
+       2.2,
+       10.5
+      ],
+      "look": [
+       -19.5,
+       0.7,
+       3.4
+      ],
+      "fov": 52,
+      "ease": "inOut"
+     },
+     {
+      "f": 83,
+      "pos": [
+       -15.3,
+       2.15,
+       10.6
+      ],
+      "look": [
+       -19.4,
+       0.72,
+       3.35
+      ],
+      "fov": 50,
+      "ease": "inOut"
+     }
+    ],
     "waves": [
      {
       "cells": [
@@ -178,7 +210,31 @@
     "azimuth": -6,
     "elevation": 5,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:hero,baker",
+      "start": 0,
+      "end": 24,
+      "azimuth": -6,
+      "azimuthTo": 2,
+      "elevation": 5,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "two_shot",
+      "move": "cut",
+      "subject": "two:hero,elder",
+      "start": 24,
+      "end": "end",
+      "azimuth": 24,
+      "azimuthTo": 10,
+      "elevation": 10,
+      "fov": 50
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -277,15 +333,15 @@
      {
       "id": "hero",
       "f": [
-       8,
-       "end"
+       0,
+       24
       ]
      },
      {
       "id": "baker",
       "f": [
-       8,
-       "end"
+       0,
+       24
       ]
      }
     ],
@@ -294,7 +350,8 @@
    "frame": [
     "hero",
     "baker"
-   ]
+   ],
+   "fit": false
   },
   "03": {
    "set": "scene-day",
@@ -311,20 +368,36 @@
       "shot": "two_shot",
       "subject": "two:hero,baker",
       "start": 0,
-      "end": 35,
+      "end": 66,
       "azimuth": -10,
       "azimuthTo": -4,
       "elevation": 6
      },
      {
-      "shot": "face_closeup",
+      "shot": "wide",
       "move": "cut",
-      "subject": "hero",
-      "start": 35,
+      "subject": {
+       "targets": [
+        "hero",
+        "baker",
+        [
+         -8.5,
+         0.5,
+         2.5
+        ]
+       ],
+       "pad": 1.3,
+       "facing": 0
+      },
+      "start": 66,
       "end": "end",
       "azimuth": 8,
-      "elevation": 8,
-      "fov": 52
+      "azimuthTo": 2,
+      "elevation": 14,
+      "elevationTo": 12,
+      "fov": 56,
+      "fovTo": 52,
+      "headroom": 0.24
      }
     ]
    },
@@ -443,11 +516,163 @@
         -9,
         0,
         2,
-        64
+        66
        ]
       ],
       "from": "air",
       "to": "base"
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -8.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": 66,
+        "at": [
+         -8.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.16,
+         0.55,
+         0.16
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#2f6b24"
+       },
+       {
+        "size": [
+         0.52,
+         0.34,
+         0.44
+        ],
+        "off": [
+         -0.24,
+         0.32,
+         0.0
+        ],
+        "color": "#3a7d2c"
+       },
+       {
+        "size": [
+         0.52,
+         0.34,
+         0.44
+        ],
+        "off": [
+         0.24,
+         0.32,
+         0.0
+        ],
+        "color": "#3a7d2c"
+       },
+       {
+        "size": [
+         0.64,
+         0.3,
+         0.5
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "color": "#2f6b24"
+       },
+       {
+        "size": [
+         0.32,
+         0.28,
+         0.32
+        ],
+        "off": [
+         -0.28,
+         0.58,
+         0.12
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.32,
+         0.28,
+         0.32
+        ],
+        "off": [
+         0.28,
+         0.62,
+         0.08
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.36,
+         0.3,
+         0.36
+        ],
+        "off": [
+         0.0,
+         0.9,
+         0.0
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.28,
+         0.24,
+         0.28
+        ],
+        "off": [
+         -0.06,
+         0.7,
+         0.28
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.26,
+         0.22,
+         0.26
+        ],
+        "off": [
+         0.18,
+         0.48,
+         0.3
+        ],
+        "tex": "block/poppy"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "rose",
+       "roses",
+       "rose_bush"
+      ]
      }
     ],
     "bursts": [
@@ -468,8 +693,8 @@
      }
     ],
     "tags": [
-     "exit:baker@35-end",
      "exit:hero@0-18",
+     "exit:baker@0-18",
      "exit:elder@0-18"
     ]
    },
@@ -479,14 +704,14 @@
       "id": "hero",
       "f": [
        0,
-       35
+       66
       ]
      },
      {
       "id": "baker",
       "f": [
        0,
-       35
+       66
       ]
      }
     ],
@@ -512,7 +737,7 @@
       "shot": "two_shot",
       "subject": "two:hero,elder",
       "start": 0,
-      "end": 84,
+      "end": 76,
       "azimuth": -12,
       "azimuthTo": -2,
       "elevation": 7
@@ -523,14 +748,30 @@
       "subject": {
        "targets": [
         "hero",
-        "elder"
-       ]
+        "elder",
+        [
+         12.5,
+         0.5,
+         2.5
+        ],
+        [
+         14.5,
+         0.5,
+         2.5
+        ]
+       ],
+       "pad": 0.0,
+       "facing": 0
       },
-      "start": 84,
+      "start": 76,
       "end": "end",
-      "azimuth": 6,
-      "elevation": 24,
-      "fov": 50
+      "azimuth": 14,
+      "azimuthTo": 6,
+      "elevation": 10,
+      "elevationTo": 8,
+      "fov": 58,
+      "fovTo": 54,
+      "headroom": 0.24
      }
     ]
    },
@@ -642,6 +883,308 @@
       "to": "base"
      }
     ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         12.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": 76,
+        "at": [
+         12.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.16,
+         0.55,
+         0.16
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#2f6b24"
+       },
+       {
+        "size": [
+         0.52,
+         0.34,
+         0.44
+        ],
+        "off": [
+         -0.24,
+         0.32,
+         0.0
+        ],
+        "color": "#3a7d2c"
+       },
+       {
+        "size": [
+         0.52,
+         0.34,
+         0.44
+        ],
+        "off": [
+         0.24,
+         0.32,
+         0.0
+        ],
+        "color": "#3a7d2c"
+       },
+       {
+        "size": [
+         0.64,
+         0.3,
+         0.5
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "color": "#2f6b24"
+       },
+       {
+        "size": [
+         0.32,
+         0.28,
+         0.32
+        ],
+        "off": [
+         -0.28,
+         0.58,
+         0.12
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.32,
+         0.28,
+         0.32
+        ],
+        "off": [
+         0.28,
+         0.62,
+         0.08
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.36,
+         0.3,
+         0.36
+        ],
+        "off": [
+         0.0,
+         0.9,
+         0.0
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.28,
+         0.24,
+         0.28
+        ],
+        "off": [
+         -0.06,
+         0.7,
+         0.28
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.26,
+         0.22,
+         0.26
+        ],
+        "off": [
+         0.18,
+         0.48,
+         0.3
+        ],
+        "tex": "block/poppy"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "rose",
+       "roses",
+       "rose_bush"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         14.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": 84,
+        "at": [
+         14.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0,
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.16,
+         0.55,
+         0.16
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#2f6b24"
+       },
+       {
+        "size": [
+         0.52,
+         0.34,
+         0.44
+        ],
+        "off": [
+         -0.24,
+         0.32,
+         0.0
+        ],
+        "color": "#3a7d2c"
+       },
+       {
+        "size": [
+         0.52,
+         0.34,
+         0.44
+        ],
+        "off": [
+         0.24,
+         0.32,
+         0.0
+        ],
+        "color": "#3a7d2c"
+       },
+       {
+        "size": [
+         0.64,
+         0.3,
+         0.5
+        ],
+        "off": [
+         0.0,
+         0.64,
+         0.0
+        ],
+        "color": "#2f6b24"
+       },
+       {
+        "size": [
+         0.32,
+         0.28,
+         0.32
+        ],
+        "off": [
+         -0.28,
+         0.58,
+         0.12
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.32,
+         0.28,
+         0.32
+        ],
+        "off": [
+         0.28,
+         0.62,
+         0.08
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.36,
+         0.3,
+         0.36
+        ],
+        "off": [
+         0.0,
+         0.9,
+         0.0
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.28,
+         0.24,
+         0.28
+        ],
+        "off": [
+         -0.06,
+         0.7,
+         0.28
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.26,
+         0.22,
+         0.26
+        ],
+        "off": [
+         0.18,
+         0.48,
+         0.3
+        ],
+        "tex": "block/poppy"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "rose",
+       "roses",
+       "rose_bush"
+      ]
+     }
+    ],
     "bursts": [
      {
       "f": 84,
@@ -666,14 +1209,14 @@
       "id": "hero",
       "f": [
        0,
-       84
+       76
       ]
      },
      {
       "id": "elder",
       "f": [
        0,
-       84
+       76
       ]
      }
     ]
@@ -1016,37 +1559,91 @@
      {
       "f": 0,
       "pos": [
-       -25.0,
-       1.9,
-       0.6
+       -26.8,
+       2.1,
+       5.2
       ],
       "look": [
-       -21.5,
-       1.0,
-       4.0
+       -21.6,
+       0.85,
+       3.5
       ],
-      "fov": 44,
+      "fov": 48,
       "ease": "inOut"
      },
      {
       "f": 64,
       "pos": [
-       -24.7,
-       1.85,
-       0.9
+       -26.5,
+       2.05,
+       4.9
       ],
       "look": [
-       -21.5,
-       1.0,
-       4.0
+       -21.6,
+       0.83,
+       3.5
       ],
-      "fov": 42,
+      "fov": 46,
       "ease": "inOut"
+     }
+    ],
+    "waves": [
+     {
+      "cells": [
+       [
+        -21,
+        0,
+        1,
+        5
+       ],
+       [
+        -22,
+        0,
+        1,
+        7
+       ],
+       [
+        -20,
+        0,
+        2,
+        9
+       ],
+       [
+        -22,
+        1,
+        1,
+        11
+       ],
+       [
+        -21,
+        1,
+        1,
+        13
+       ]
+      ],
+      "from": "base",
+      "to": "air",
+      "motes": 8
      }
     ],
     "bursts": [
      {
-      "f": 12,
+      "f": 5,
+      "at": [
+       -21.0,
+       1.0,
+       1.6
+      ],
+      "colors": [
+       "#9a9a9a",
+       "#6b6b6b",
+       "#c4c4c4"
+      ],
+      "n": 8,
+      "speed": 1.4
+     },
+     {
+      "f": 17,
       "at": [
        -21.5,
        0.4,
@@ -1275,12 +1872,12 @@
      "id": "rose",
      "block": "poppy",
      "at": [
-      -22.2,
+      -19.9,
       0.0,
-      1.8
+      5.3
      ],
      "facing": 0,
-     "scale": 2.6
+     "scale": 2.8
     }
    ],
    "acts": {
@@ -1295,9 +1892,9 @@
       "f": 42,
       "len": 26,
       "target": [
-       -22.2,
+       -19.9,
        0.0,
-       1.8
+       5.3
       ]
      }
     ],
@@ -1347,18 +1944,18 @@
       {
        "f": 0,
        "at": [
-        -22.2,
+        -19.9,
         0.0,
-        1.8
+        5.3
        ],
        "hidden": true
       },
       {
        "f": 42,
        "at": [
-        -22.2,
+        -19.9,
         0.0,
-        1.8
+        5.3
        ],
        "hidden": false
       }
@@ -1368,9 +1965,9 @@
      {
       "f": 42,
       "at": [
-       -22.2,
+       -19.9,
        1.2,
-       1.8
+       5.3
       ],
       "colors": [
        "#ff3d3d",
@@ -1435,11 +2032,11 @@
       0.0,
       3.4
      ],
-     "facing": 113.4,
+     "facing": 36.4,
      "look": [
-      -22.2,
+      -19.9,
       0.0,
-      1.8
+      5.3
      ]
     }
    },
@@ -1467,31 +2064,31 @@
      {
       "f": 0,
       "pos": [
-       -20.9,
+       -19.77,
        1.52,
-       2.6
+       4.67
       ],
       "look": [
        -18.5,
        1.5,
        3.4
       ],
-      "fov": 40,
+      "fov": 48,
       "ease": "inOut"
      },
      {
       "f": 55,
       "pos": [
-       -20.7,
+       -19.7,
        1.5,
-       2.7
+       4.76
       ],
       "look": [
        -18.5,
        1.5,
        3.4
       ],
-      "fov": 36,
+      "fov": 45,
       "ease": "inOut"
      }
     ],
@@ -2031,11 +2628,10 @@
   "16": {
    "set": "scene-night",
    "cam": {
-    "shot": "over_shoulder",
-    "subject": "hero",
-    "headroom": 0.19,
-    "azimuth": -155,
-    "elevation": 9,
+    "shot": "two_shot",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "elevation": 6,
     "min_d": 3.2
    },
    "figs": {
@@ -2043,76 +2639,244 @@
      "at": [
       13.0,
       0.0,
-      2.3
+      2.7
      ],
-     "facing": 180,
-     "look": [
-      13.0,
-      0.6,
-      0.2
-     ]
+     "facing": -159.0,
+     "look": "friend"
+    },
+    "friend": {
+     "at": [
+      13.5,
+      0.0,
+      1.4
+     ],
+     "facing": 21.0,
+     "look": "hero"
     }
    },
    "cut": true,
-   "props": [
-    {
-     "id": "paper-hero",
-     "item": "paper",
-     "heldBy": "hero"
-    }
-   ],
    "acts": {
     "hero": [
      {
-      "kind": "kneel",
-      "f": 8,
-      "len": 26
-     },
-     {
       "kind": "reach",
-      "f": 36,
-      "len": 12,
+      "f": 14,
+      "len": 16,
       "target": [
-       13.0,
-       0.3,
-       1.3
+       13.25,
+       1.05,
+       2.3
       ]
      },
      {
       "kind": "headDrop",
-      "f": 50,
-      "len": 30
+      "f": 38,
+      "len": 28
+     }
+    ],
+    "friend": [
+     {
+      "kind": "reach",
+      "f": 20,
+      "len": 14,
+      "target": [
+       13.25,
+       1.05,
+       2.3
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 40,
+      "expr": "happy"
      }
     ]
    },
    "raw": {
-    "held": {
-     "hero": [
-      {
-       "f": 0,
-       "item": "paper-hero"
-      },
-      {
-       "f": 44,
-       "item": null
-      }
-     ]
-    },
-    "items": [
+    "cam": [
      {
-      "item": "paper",
-      "from": [
-       13.0,
+      "f": 0,
+      "pos": [
+       17.8,
+       1.85,
+       3.9
+      ],
+      "look": [
+       13.2,
+       1.02,
+       2.12
+      ],
+      "fov": 52,
+      "ease": "inOut"
+     },
+     {
+      "f": 76,
+      "pos": [
+       17.6,
+       1.83,
+       4.1
+      ],
+      "look": [
+       13.2,
        1.0,
-       2.3
+       2.12
       ],
-      "land": [
-       13.0,
-       0.2,
-       1.2
+      "fov": 49,
+      "ease": "inOut"
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         13.25,
+         1.05,
+         2.3
+        ],
+        "facing": 180.0
+       },
+       {
+        "f": 22,
+        "at": [
+         13.25,
+         1.05,
+         2.3
+        ],
+        "facing": 180.0
+       },
+       {
+        "f": 40,
+        "at": [
+         13.45,
+         1.05,
+         1.75
+        ],
+        "facing": 0.0,
+        "ease": "inOut"
+       },
+       {
+        "f": 76,
+        "at": [
+         13.45,
+         1.05,
+         1.75
+        ],
+        "facing": 0.0
+       }
       ],
-      "f": 44,
-      "toss": 3
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.12,
+         0.44
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.4,
+         0.05,
+         0.26
+        ],
+        "off": [
+         -0.27,
+         0.14,
+         0.0
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.4,
+         0.05,
+         0.26
+        ],
+        "off": [
+         0.27,
+         0.14,
+         0.0
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.16,
+         0.12,
+         0.16
+        ],
+        "off": [
+         0.0,
+         0.16,
+         0.22
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.07,
+         0.05,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.17,
+         0.34
+        ],
+        "color": "#d9a441"
+       },
+       {
+        "size": [
+         0.22,
+         0.05,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.09,
+         -0.27
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.06,
+         0.06,
+         0.06
+        ],
+        "off": [
+         -0.045,
+         0.21,
+         0.27
+        ],
+        "color": "#2b2b2b"
+       },
+       {
+        "size": [
+         0.06,
+         0.06,
+         0.06
+        ],
+        "off": [
+         0.045,
+         0.21,
+         0.27
+        ],
+        "color": "#2b2b2b"
+       }
+      ],
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "paper_bird",
+       "bird"
+      ]
      }
     ]
    },
@@ -2120,52 +2884,46 @@
     "see": [
      {
       "id": "hero"
+     },
+     {
+      "id": "friend"
      }
     ]
    },
    "frame": [
-    "hero"
+    "hero",
+    "friend"
    ]
   },
   "17": {
    "set": "scene-night",
    "cam": {
-    "shot": "three_quarter",
-    "subject": "hero",
-    "headroom": 0.19,
-    "azimuth": 20,
-    "elevation": 8,
+    "shot": "two_shot",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "azimuth": 6,
+    "elevation": 6,
     "min_d": 3.2,
     "blend": 0.22
    },
    "figs": {
     "hero": {
-     "walk": {
-      "via": [
-       [
-        13.0,
-        0.0,
-        2.3
-       ],
-       [
-        13.0,
-        0.0,
-        4.6
-       ]
-      ],
-      "speed": 0.04
-     },
-     "facing": 0,
-     "look": [
-      13.0,
-      0.8,
-      0.2
-     ],
      "at": [
       13.0,
       0.0,
-      2.3
-     ]
+      2.7
+     ],
+     "facing": -159.0,
+     "look": "friend"
+    },
+    "friend": {
+     "at": [
+      13.5,
+      0.0,
+      1.4
+     ],
+     "facing": 21.0,
+     "look": "hero"
     }
    },
    "acts": {
@@ -2180,29 +2938,147 @@
       "f": 28,
       "len": 24
      }
+    ],
+    "friend": [
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 26
+     }
     ]
    },
    "raw": {
     "no_auto_talk": true,
-    "items": [
+    "blockProps": [
      {
-      "item": "paper",
-      "from": [
-       13.0,
-       0.2,
-       1.2
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         13.45,
+         1.05,
+         1.75
+        ],
+        "facing": 0.0
+       }
       ],
-      "land": [
-       13.0,
-       0.2,
-       1.2
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.12,
+         0.44
+        ],
+        "off": [
+         0.0,
+         0.06,
+         0.0
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.4,
+         0.05,
+         0.26
+        ],
+        "off": [
+         -0.27,
+         0.14,
+         0.0
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.4,
+         0.05,
+         0.26
+        ],
+        "off": [
+         0.27,
+         0.14,
+         0.0
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.16,
+         0.12,
+         0.16
+        ],
+        "off": [
+         0.0,
+         0.16,
+         0.22
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.07,
+         0.05,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.17,
+         0.34
+        ],
+        "color": "#d9a441"
+       },
+       {
+        "size": [
+         0.22,
+         0.05,
+         0.2
+        ],
+        "off": [
+         0.0,
+         0.09,
+         -0.27
+        ],
+        "tex": "item/paper"
+       },
+       {
+        "size": [
+         0.06,
+         0.06,
+         0.06
+        ],
+        "off": [
+         -0.045,
+         0.21,
+         0.27
+        ],
+        "color": "#2b2b2b"
+       },
+       {
+        "size": [
+         0.06,
+         0.06,
+         0.06
+        ],
+        "off": [
+         0.045,
+         0.21,
+         0.27
+        ],
+        "color": "#2b2b2b"
+       }
       ],
-      "f": 0,
-      "toss": 1
+      "f0": 0,
+      "shadow": true,
+      "tags": [
+       "paper_bird",
+       "bird"
+      ]
      }
     ],
     "tags": [
-     "exit:hero@0-18"
+     "exit:hero@0-18",
+     "exit:friend@0-18"
     ]
    },
    "compose": {
@@ -2213,12 +3089,20 @@
        8,
        "end"
       ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
      }
     ],
     "open": false
    },
    "frame": [
-    "hero"
+    "hero",
+    "friend"
    ]
   },
   "18": {
@@ -2329,23 +3213,6 @@
       "n": 12,
       "speed": 1.6
      }
-    ],
-    "items": [
-     {
-      "item": "paper",
-      "from": [
-       13.0,
-       0.2,
-       1.2
-      ],
-      "land": [
-       13.0,
-       0.2,
-       1.2
-      ],
-      "f": 0,
-      "toss": 1
-     }
     ]
    },
    "compose": {
@@ -2384,14 +3251,14 @@
       0.0,
       3.2
      ],
-     "facing": 0,
-     "look": "cam"
+     "facing": 67.4,
+     "look": "hero"
     }
    },
    "cut": true,
    "props": [
     {
-     "id": "tulip",
+     "id": "tulip-friend",
      "item": "white_tulip",
      "heldBy": "friend"
     }
@@ -2413,22 +3280,32 @@
      {
       "kind": "kneel",
       "f": 0,
-      "len": 16
+      "len": 30
      },
      {
       "kind": "present",
-      "f": 22,
-      "len": 30,
+      "f": 32,
+      "len": 18,
       "target": [
        11.5,
-       1.2,
-       4.0
+       1.25,
+       4.1
       ]
      },
      {
       "kind": "expr",
-      "f": 4,
+      "f": 40,
       "expr": "happy"
+     },
+     {
+      "f": 20,
+      "kind": "reach",
+      "target": [
+       12.89,
+       0.05,
+       3.41
+      ],
+      "len": 10
      }
     ]
    },
@@ -2463,6 +3340,41 @@
       ],
       "fov": 47,
       "ease": "inOut"
+     }
+    ],
+    "held": {
+     "friend": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 28,
+       "item": "tulip-friend"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "white_tulip",
+      "from": [
+       12.89,
+       0.05,
+       3.41
+      ],
+      "land": [
+       12.89,
+       0.05,
+       3.41
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 24,
+       "by": "friend",
+       "len": 5,
+       "height": 0.95
+      }
      }
     ]
    },

@@ -1148,6 +1148,428 @@ def fixture_custom_prop_contract(tmp: Path) -> None:
     errs_ok = ship_check.review_errors("v3-review-gate", p_rev)
     _report("fw3_review_md_gate", bool(errs_missing) and not errs_ok, f"missing={errs_missing} ok={errs_ok}")
 
+def fixture_v3_narration_event_locks(tmp: Path) -> None:
+    """Regression fixtures for the apology failure modes: pickup/handoff/drop/promise/montage."""
+    from prefabs import visible_paper_bird, visible_rose_bush
+
+    # 1. Pickup on a prop already held from frame 0 is NOT a pickup.
+    p_pick0 = _project(
+        tmp, "v3-pickup-f0",
+        ["She picked up the poppy and smiled."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0, "item": "poppy"}]}})},
+        },
+        duration=2.0,
+    )
+    f_pick0, _ = check(p_pick0)
+    _report(
+        "fw3_pickup_frame0_fails",
+        any("PICKUP_UNANIMATED" in x for x in f_pick0) and not any("PICKUP_TIMING" in x for x in f_pick0),
+        "\n".join(f_pick0),
+    )
+
+    # 2. Handoff idiom "gave a small wave" must be skipped; real handoff with no transfer must fail.
+    p_wave = _project(
+        tmp, "v3-handoff-wave",
+        ["She gave a small wave and walked away."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot()},
+        },
+        duration=2.0,
+    )
+    f_wave, _ = check(p_wave)
+    _report("fw3_handoff_wave_idiom_skipped", not any("HANDOFF_" in x for x in f_wave), "\n".join(f_wave))
+
+    p_hand = _project(
+        tmp, "v3-handoff-missing",
+        ["She gave him the poppy."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0, "item": "poppy"}]}})},
+        },
+        duration=2.0,
+    )
+    f_hand, _ = check(p_hand)
+    _report("fw3_handoff_unanimated_fails", any("HANDOFF_UNANIMATED" in x for x in f_hand), "\n".join(f_hand))
+
+    # 3. "paper bird" rejects a generic paper sprite and accepts visible_paper_bird; rose likewise.
+    p_paper_bad = _project(
+        tmp, "v3-paper-bird-bad",
+        ["A paper bird sat on the doorstep."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0, "item": "paper"}]}})},
+        },
+        duration=2.0,
+    )
+    f_paper_bad, _ = check(p_paper_bad)
+    _report(
+        "fw3_paper_bird_rejects_generic_paper",
+        any("MISSING_NARRATED_PROP" in x and "paper_bird" in x for x in f_paper_bad),
+        "\n".join(f_paper_bad),
+    )
+
+    p_paper_ok = _project(
+        tmp, "v3-paper-bird-ok",
+        ["A paper bird sat on the doorstep."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"blockProps": [visible_paper_bird([1.0, 0.0, 1.0])]})},
+        },
+        duration=2.0,
+    )
+    f_paper_ok, _ = check(p_paper_ok)
+    _report(
+        "fw3_visible_paper_bird_passes",
+        not any("MISSING_NARRATED_PROP" in x and "paper_bird" in x for x in f_paper_ok),
+        "\n".join(f_paper_ok),
+    )
+
+    p_rose_bad = _project(
+        tmp, "v3-rose-bad",
+        ["A rose grew beside the path."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0, "item": "poppy"}]}})},
+        },
+        duration=2.0,
+    )
+    f_rose_bad, _ = check(p_rose_bad)
+    _report(
+        "fw3_rose_rejects_generic_poppy",
+        any("MISSING_NARRATED_PROP" in x and "rose" in x for x in f_rose_bad),
+        "\n".join(f_rose_bad),
+    )
+
+    p_rose_ok = _project(
+        tmp, "v3-rose-ok",
+        ["A rose grew beside the path."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"blockProps": [visible_rose_bush([1.0, 0.0, 1.0])]})},
+        },
+        duration=2.0,
+    )
+    f_rose_ok, _ = check(p_rose_ok)
+    _report(
+        "fw3_visible_rose_bush_passes",
+        not any("MISSING_NARRATED_PROP" in x and "rose" in x for x in f_rose_ok),
+        "\n".join(f_rose_ok),
+    )
+
+    # 4. Offscreen wave pops fail the staged helper; visible pops pass.
+    cam = [{"f": 0, "pos": [0.0, 2.0, 10.0], "look": [0.0, 1.0, 0.0], "fov": 50.0}]
+    off_errs = preflight._wave_pop_offscreen_errors(
+        "01", [{"cells": [[0, 0, -20, 10]], "from": "air", "to": "base"}], cam, 9 / 16
+    )
+    on_errs = preflight._wave_pop_offscreen_errors(
+        "01", [{"cells": [[0, 0, 0, 10]], "from": "air", "to": "base"}], cam, 9 / 16
+    )
+    _report(
+        "fw3_wave_pop_offscreen_helper",
+        bool(off_errs) and any("WAVE_POP_OFFSCREEN" in e for e in off_errs) and not on_errs,
+        f"off={off_errs} on={on_errs}",
+    )
+
+    # 5. Promise narration with no state change fails in fw3 but only warns in fw2.
+    promise_ak = {
+        "frameworkVersion": 3, "cast": BASE_CAST,
+        "shots": {"01": _shot()},
+    }
+    p_prom = _project(tmp, "v3-promise-ignored", ["She hid the poppy before he saw."], promise_ak, duration=2.0)
+    f_prom, _ = check(p_prom)
+    _report(
+        "fw3_promise_unanimated_fails",
+        any("PROMISE_UNANIMATED" in x for x in f_prom),
+        "\n".join(f_prom),
+    )
+
+    p_prom2 = _project(
+        tmp, "v3-promise-fw2",
+        ["She hid the poppy before he saw."],
+        {
+            "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0, "item": "poppy"}]}})},
+        },
+        duration=2.0,
+    )
+    f_prom2, w_prom2 = check(p_prom2)
+    _report(
+        "fw3_promise_fw2_compatible",
+        not any("PROMISE_" in x for x in f_prom2),
+        f"fails={f_prom2}\nwarns={w_prom2}",
+    )
+
+    # 6. Montage narration over one unchanged setup fails; tagged montage with >=2 beats passes.
+    p_mont = _project(
+        tmp, "v3-montage-single",
+        ["She said sorry all day long."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot()},
+        },
+        duration=2.0,
+    )
+    f_mont, _ = check(p_mont)
+    _report(
+        "fw3_montage_single_beat_fails",
+        any("MONTAGE_SINGLE_BEAT" in x for x in f_mont),
+        "\n".join(f_mont),
+    )
+
+    p_mont_ok = _project(
+        tmp, "v3-montage-ok",
+        ["She said sorry all day long."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"tags": ["montage"], "bursts": [{"f": 10}, {"f": 30}]})},
+        },
+        duration=2.0,
+    )
+    f_mont_ok, _ = check(p_mont_ok)
+    _report(
+        "fw3_montage_tagged_beats_pass",
+        not any("MONTAGE_SINGLE_BEAT" in x for x in f_mont_ok),
+        "\n".join(f_mont_ok),
+    )
+
+    # 7. Pickup / drop / promise timing against words.json + shots.json (30 fps, shot 01 = 0..59).
+    def with_timing(proj: Path) -> None:
+        (proj / "anim" / "shots.json").write_text(json.dumps({"fps": 30, "shots": [
+            {"id": "01", "a": 0, "b": 59, "trans": "cut", "cam": "medium", "cues": []},
+        ]}), encoding="utf-8")
+
+    p_pick_late = _project(
+        tmp, "v3-pickup-late",
+        ["She picked up the poppy and smiled."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0}, {"f": 50, "item": "poppy"}]}})},
+        },
+        duration=2.0,
+    )
+    with_timing(p_pick_late)
+    f_pl, _ = check(p_pick_late)
+    _report(
+        "fw3_pickup_timing_fails_when_late",
+        any("PICKUP_TIMING" in x for x in f_pl) and not any("PICKUP_UNANIMATED" in x for x in f_pl),
+        "\n".join(f_pl),
+    )
+
+    p_pick_ok = _project(
+        tmp, "v3-pickup-on-time",
+        ["She picked up the poppy and smiled."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0}, {"f": 15, "item": "poppy"}]}})},
+        },
+        duration=2.0,
+    )
+    with_timing(p_pick_ok)
+    f_pok, _ = check(p_pick_ok)
+    _report(
+        "fw3_pickup_timing_passes_on_time",
+        not any("PICKUP_TIMING" in x or "PICKUP_UNANIMATED" in x for x in f_pok),
+        "\n".join(f_pok),
+    )
+
+    p_drop_late = _project(
+        tmp, "v3-drop-late",
+        ["She dropped the torch."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"items": [{"item": "torch", "from": [0, 1, 0], "land": [0, 0, 0], "f": 60, "toss": 6}]})},
+        },
+        duration=2.0,
+    )
+    with_timing(p_drop_late)
+    f_dl, _ = check(p_drop_late)
+    _report(
+        "fw3_drop_timing_fails_when_late",
+        any("DROP_TIMING" in x for x in f_dl) and not any("DROP_UNANIMATED" in x for x in f_dl),
+        "\n".join(f_dl),
+    )
+
+    p_drop_ok = _project(
+        tmp, "v3-drop-on-time",
+        ["She dropped the torch."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"items": [{"item": "torch", "from": [0, 1, 0], "land": [0, 0, 0], "f": 10, "toss": 4}]})},
+        },
+        duration=2.0,
+    )
+    with_timing(p_drop_ok)
+    f_dok, _ = check(p_drop_ok)
+    _report(
+        "fw3_drop_timing_passes_on_time",
+        not any("DROP_TIMING" in x or "DROP_UNANIMATED" in x for x in f_dok),
+        "\n".join(f_dok),
+    )
+
+    p_prom_late = _project(
+        tmp, "v3-promise-late",
+        ["She hid the poppy before he saw."],
+        {
+            "frameworkVersion": 3, "cast": BASE_CAST,
+            "shots": {"01": _shot(raw={"held": {"hero": [{"f": 0, "item": "poppy"}, {"f": 50}]}})},
+        },
+        duration=2.0,
+    )
+    with_timing(p_prom_late)
+    f_prom_late, _ = check(p_prom_late)
+    _report(
+        "fw3_promise_timing_fails_when_late",
+        any("PROMISE_TIMING" in x for x in f_prom_late) and not any("PROMISE_UNANIMATED" in x for x in f_prom_late),
+        "\n".join(f_prom_late),
+    )
+
+
+def fixture_smoke_ship_gates(tmp: Path) -> None:
+    """Per-shot review evidence gate + visual audit manifest verifier."""
+    import os
+    import time
+    import ship_check
+
+    review_body = (
+        "card: kitten hook\npreflight: 0 fail\nframes inspected: sheet.png\n"
+        "fix: reworked\nkept WARN: none\nmute: follow it; at its word; watched\n"
+    )
+    p_rev = _project(
+        tmp, "v3-review-pershot",
+        ["A kitten meowed in the rain."],
+        {"frameworkVersion": 3, "cast": BASE_CAST, "shots": {"01": _shot()}},
+        duration=2.0,
+    )
+    (p_rev / "review.md").write_text(review_body + "- [01] cat meowed\n", encoding="utf-8")
+    weak = ship_check.review_errors("v3-review-pershot", p_rev, shot_ids=["01"])
+    _report(
+        "review_per_shot_rejects_thin_line",
+        any("REVIEW_WEAK_PER_SHOT_EVIDENCE" in x for x in weak),
+        "\n".join(weak),
+    )
+
+    (p_rev / "review.md").write_text(review_body + "| 01–05 | kitten meowed in the rain with no detail |\n", encoding="utf-8")
+    missing_line = ship_check.review_errors("v3-review-pershot", p_rev, shot_ids=["01"])
+    _report(
+        "review_per_shot_rejects_range_table_only",
+        any("REVIEW_MISSING_PER_SHOT_EVIDENCE" in x for x in missing_line),
+        "\n".join(missing_line),
+    )
+
+    (p_rev / "review.md").write_text(
+        review_body + "- [01] Hero turns toward camera while rain falls on kitten.\n",
+        encoding="utf-8",
+    )
+    good_rev = ship_check.review_errors("v3-review-pershot", p_rev, shot_ids=["01"])
+    legacy_rev = ship_check.review_errors("v3-review-pershot", p_rev)
+    _report(
+        "review_per_shot_accepts_concrete_line",
+        not good_rev and not legacy_rev,
+        f"good={good_rev} legacy={legacy_rev}",
+    )
+
+    # visual_audit_errors against a synthetic audit dir/manifest
+    proj = tmp / "projects" / "v3-audit"
+    staged = proj / "staged"
+    audit = proj / "audit"
+    (proj / "anim").mkdir(parents=True)
+    staged.mkdir(parents=True)
+    audit.mkdir(parents=True)
+    (staged / "plan.json").write_text(json.dumps({"shots": [
+        {"shotId": "01", "startFrame": 0, "endFrame": 59},
+        {"shotId": "02", "startFrame": 60, "endFrame": 119},
+    ]}), encoding="utf-8")
+    direction = staged / "direction.json"
+    direction.write_text("{}", encoding="utf-8")
+    tile = audit / "shot_01_f0.png"
+    tile.write_bytes(b"tile")
+    sheet = audit / "sheet.png"
+    sheet.write_bytes(b"sheet")
+    now = time.time()
+    os.utime(direction, (now - 20, now - 20))
+    os.utime(tile, (now, now))
+    os.utime(sheet, (now, now))
+    base_manifest = {
+        "slug": "v3-audit",
+        "scale": 0.5,
+        "tileWidth": 540,
+        "tileHeight": 960,
+        "cols": 2,
+        "perSheet": 4,
+        "fullCoverage": True,
+        "coveredShots": 2,
+        "totalShots": 2,
+        "missingShots": [],
+        "sheets": ["sheet.png"],
+        "frames": [
+            {"shotId": "01", "frame": 0, "meta": "hero", "file": "shot_01_f0.png", "anchor": False},
+            {"shotId": "02", "frame": 60, "meta": "hero", "file": "shot_01_f0.png", "anchor": False},
+        ],
+    }
+    ok_errs = ship_check.visual_audit_errors(
+        "v3-audit", proj, audit_dir=audit, staged_dir=staged, manifest=base_manifest
+    )
+    _report("visual_audit_accepts_fresh_complete_2x2", not ok_errs, "\n".join(ok_errs))
+
+    bad_small = dict(base_manifest, scale=0.25, tileWidth=300, tileHeight=500, cols=4)
+    small_errs = ship_check.visual_audit_errors(
+        "v3-audit", proj, audit_dir=audit, staged_dir=staged, manifest=bad_small
+    )
+    joined_small = "\n".join(small_errs)
+    _report(
+        "visual_audit_rejects_small_or_wrong_layout",
+        "VISUAL_AUDIT_TOO_SMALL" in joined_small
+        and "VISUAL_AUDIT_TILES_TOO_SMALL" in joined_small
+        and "VISUAL_AUDIT_LAYOUT" in joined_small,
+        joined_small,
+    )
+
+    missing_frames = dict(base_manifest, frames=[base_manifest["frames"][0]], fullCoverage=False, coveredShots=1, missingShots=["02"])
+    miss_errs = "\n".join(ship_check.visual_audit_errors(
+        "v3-audit", proj, audit_dir=audit, staged_dir=staged, manifest=missing_frames
+    ))
+    _report(
+        "visual_audit_rejects_missing_shot",
+        "VISUAL_AUDIT_MISSING_SHOTS" in miss_errs and "INCOMPLETE VISUAL AUDIT" in miss_errs,
+        miss_errs,
+    )
+
+    legacy_manifest = {k: v for k, v in base_manifest.items() if k not in ("frames", "scale", "tileWidth", "tileHeight", "cols", "perSheet")}
+    legacy_errs = "\n".join(ship_check.visual_audit_errors(
+        "v3-audit", proj, audit_dir=audit, staged_dir=staged, manifest=legacy_manifest
+    ))
+    _report(
+        "visual_audit_rejects_legacy_manifest",
+        "VISUAL_AUDIT_BAD_MANIFEST" in legacy_errs,
+        legacy_errs,
+    )
+
+    stale_manifest = dict(base_manifest)
+    stale_errs = "\n".join(ship_check.visual_audit_errors(
+        "v3-audit", proj, audit_dir=audit, staged_dir=staged, manifest=stale_manifest,
+        direction_mtime=now + 100,
+    ))
+    _report(
+        "visual_audit_rejects_stale_sheets_tiles",
+        "STALE VISUAL AUDIT" in stale_errs and "STALE VISUAL AUDIT TILES" in stale_errs,
+        stale_errs,
+    )
+
+    missing_tile = json.loads(json.dumps(base_manifest))
+    missing_tile["frames"][0]["file"] = "nope.png"
+    mt_errs = "\n".join(ship_check.visual_audit_errors(
+        "v3-audit", proj, audit_dir=audit, staged_dir=staged, manifest=missing_tile
+    ))
+    _report(
+        "visual_audit_rejects_missing_tile",
+        "VISUAL_AUDIT_MISSING_TILE_FILES" in mt_errs,
+        mt_errs,
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -1172,6 +1594,11 @@ def main() -> int:
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
         for fn in (fixture_prefabs_and_storytime_order, fixture_v3_logic_motion_retention, fixture_v3_lantern_locks, fixture_custom_prop_contract):
+            try:
+                fn(tmp)
+            except Exception:
+                _report(fn.__name__, False, traceback.format_exc())
+        for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates):
             try:
                 fn(tmp)
             except Exception:

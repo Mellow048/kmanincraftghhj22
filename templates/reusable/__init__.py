@@ -33,8 +33,10 @@ from .props import (
     visible_letter,
     visible_map,
     visible_mirror,
+    visible_paper_bird,
     visible_ring,
     visible_rope,
+    visible_rose_bush,
     visible_vase,
 )
 from .set_builders import (
@@ -86,8 +88,10 @@ __all__ = [
     "visible_key",
     "visible_ring",
     "visible_rope",
+    "visible_rose_bush",
     "visible_ladder",
     "visible_mirror",
     "visible_clock",
     "visible_map",
+    "visible_paper_bird",
 ]

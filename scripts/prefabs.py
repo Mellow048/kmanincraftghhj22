@@ -64,6 +64,8 @@ from reusable import (  # noqa: E402, F401
     visible_rope,
     visible_ladder,
     visible_mirror,
+    visible_paper_bird,
+    visible_rose_bush,
     visible_clock,
     visible_map,
 )

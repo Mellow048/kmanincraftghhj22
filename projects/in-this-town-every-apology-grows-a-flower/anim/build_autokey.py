@@ -17,7 +17,7 @@ ROOT = PROJ.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from safecraft import ShotBuilder  # noqa: E402
-from prefabs import build_cast, slide_item_across  # noqa: E402
+from prefabs import build_cast, visible_paper_bird, visible_rose_bush  # noqa: E402
 from mcshort import core  # noqa: E402
 
 SLUG = PROJ.name
@@ -40,7 +40,8 @@ def build_autokey(proj_dir: Path) -> None:
 
     GARDEN, STREET, DAISY = S["garden_cells"], S["street_cells"], S["daisy_cell"]
     HOME = S["hero_home"]
-    ROSE = [-22.2, 0.0, 1.8]
+    # Visible in front of the two-shot, not hidden behind the wall/ash-heap block
+    ROSE = [-19.9, 0.0, 5.3]
 
     def pop(cells, f0, f1=None):
         """a wave that pops set blocks IN from air over f0..f1 (one cell after another)"""
@@ -78,7 +79,9 @@ def build_autokey(proj_dir: Path) -> None:
                      {"kind": "present", "f": max(0, f_flw - 10), "len": 18, "target": [-18.0, 0.6, 2.0]}],
             "elder": [{"kind": "lookUp", "f": 20, "len": 20}, {"kind": "expr", "f": 10, "expr": "happy"}],
         },
-        raw={"waves": [pop([GARDEN[0], GARDEN[3]], max(0, f_flw - 8), f_flw)],
+        raw={"cam": cam2(83, [-15.5, 2.2, 10.5], [-19.5, 0.7, 3.4], 52,
+                         [-15.3, 2.15, 10.6], [-19.4, 0.72, 3.35], 50),
+             "waves": [pop([GARDEN[0], GARDEN[3]], max(0, f_flw - 8), f_flw)],
              "bursts": [dust(f_flw, [-20.5, 0.5, 2.0], ("#ff5a3a", "#ffd1c4", "#5a8f3a"), 12, 2.2)]},
     )
 
@@ -94,10 +97,19 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": [{"kind": "talk", "f": 0, "len": 9999}, {"kind": "wave", "f": 18, "len": 20}],
             "baker": [{"kind": "wave", "f": 6, "len": 24}, {"kind": "expr", "f": 4, "expr": "happy"}],
         },
+        sub_shots=[
+            {"shot": "two_shot", "subject": "two:hero,baker", "start": 0, "end": 24,
+             "azimuth": -6, "azimuthTo": 2, "elevation": 5, "fov": 50, "blend": 0},
+            {"shot": "two_shot", "move": "cut", "subject": "two:hero,elder", "start": 24, "end": "end",
+             "azimuth": 24, "azimuthTo": 10, "elevation": 10, "fov": 50},
+        ],
     )
 
     # ------------------------------------------------------------------ 03 bumped the baker
     f_bump3, f_sry3, f_pop3 = W("03", "baker"), W("03", "sorry"), W("03", "popped")
+    f_rose3 = W("03", "rose")
+    f_pop_vis3 = max(0, f_pop3 - 4)
+    rose3_at = [STREET[0][0] + 0.5, 0.0, STREET[0][2] + 0.5]
     sb.add_shot(
         "03", set_name="scene-day", subject="two:hero,baker", shot="two_shot", azimuth=-10, elevation=6,
         figs={
@@ -114,18 +126,28 @@ def build_autokey(proj_dir: Path) -> None:
                       {"kind": "nod", "f": f_pop3, "n": 2}],
             "elder": [{"kind": "lookUp", "f": f_bump3, "len": 20}, {"kind": "expr", "f": f_bump3, "expr": "shock"}],
         },
-        raw={"waves": [pop([STREET[0]], max(0, f_pop3 - 6), f_pop3)],
-             "bursts": [dust(f_pop3, [-8.6, 0.5, 2.0], ("#ff5a3a", "#ffd1c4", "#5a8f3a"), 14, 2.4)],
-             "tags": [f"exit:baker@{f_sry3}-end"]},
+        raw={"waves": [pop([STREET[0]], f_pop_vis3, f_pop3)],
+             "blockProps": [visible_rose_bush(rose3_at, facing=0, path=[
+                 {"f": 0, "at": rose3_at, "hidden": True},
+                 {"f": f_pop_vis3, "at": rose3_at, "hidden": False},
+             ])],
+             "bursts": [dust(f_pop3, [-8.6, 0.5, 2.0], ("#ff5a3a", "#ffd1c4", "#5a8f3a"), 14, 2.4)]},
         sub_shots=[
-            {"shot": "two_shot", "subject": "two:hero,baker", "start": 0, "end": f_sry3, "azimuth": -10, "azimuthTo": -4, "elevation": 6},
-            {"shot": "face_closeup", "move": "cut", "subject": "hero", "start": f_sry3, "end": "end", "azimuth": 8, "elevation": 8, "fov": 52},
+            {"shot": "two_shot", "subject": "two:hero,baker", "start": 0, "end": f_pop_vis3,
+             "azimuth": -10, "azimuthTo": -4, "elevation": 6},
+            {"shot": "wide", "move": "cut",
+             "subject": {"targets": ["hero", "baker", [STREET[0][0] + 0.5, 0.5, STREET[0][2] + 0.5]], "pad": 1.3, "facing": 0},
+             "start": f_pop_vis3, "end": "end", "azimuth": 8, "azimuthTo": 2,
+             "elevation": 14, "elevationTo": 12, "fov": 56, "fovTo": 52, "headroom": 0.24},
         ],
     )
 
     # ------------------------------------------------------------------ 04 the elder's window
     f_win, f_sry4, f_ros = W("04", "window"), W("04", "sorry"), W("04", "roses")
+    f_ros_cut4 = max(0, f_ros - 8)
     hero4 = [10.6, 0.0, 4.4]
+    rose4_pts = [[STREET[2][0] + 0.5, 0.0, STREET[2][2] + 0.5],
+                 [STREET[3][0] + 0.5, 0.0, STREET[3][2] + 0.5]]
     sb.add_shot(
         "04", set_name="scene-day", cut=True, subject="two:hero,elder", shot="two_shot", azimuth=-12, elevation=7,
         figs={
@@ -142,11 +164,27 @@ def build_autokey(proj_dir: Path) -> None:
                       {"kind": "expr", "f": f_ros, "expr": "happy"}],
         },
         raw={"shatter": [{"f": f_win, "at": [14, 1, 0], "origin": [11.5, 1.2, 4.0], "power": 6.5, "up": 2.5}],
-             "waves": [pop([STREET[2], STREET[3]], max(0, f_ros - 8), f_ros)],
+             "waves": [pop([STREET[2], STREET[3]], f_ros_cut4, f_ros)],
+             "blockProps": [
+                 visible_rose_bush(rose4_pts[0], facing=0, path=[
+                     {"f": 0, "at": rose4_pts[0], "hidden": True},
+                     {"f": f_ros_cut4, "at": rose4_pts[0], "hidden": False},
+                 ]),
+                 visible_rose_bush(rose4_pts[1], facing=0, path=[
+                     {"f": 0, "at": rose4_pts[1], "hidden": True},
+                     {"f": f_ros, "at": rose4_pts[1], "hidden": False},
+                 ]),
+             ],
              "bursts": [dust(f_ros, [13.0, 0.6, 2.0], ("#ff5a3a", "#ffd1c4", "#5a8f3a"), 16, 2.6)]},
         sub_shots=[
-            {"shot": "two_shot", "subject": "two:hero,elder", "start": 0, "end": f_ros, "azimuth": -12, "azimuthTo": -2, "elevation": 7},
-            {"shot": "high_angle", "move": "cut", "subject": {"targets": ["hero", "elder"]}, "start": f_ros, "end": "end", "azimuth": 6, "elevation": 24, "fov": 50},
+            {"shot": "two_shot", "subject": "two:hero,elder", "start": 0, "end": f_ros_cut4,
+             "azimuth": -12, "azimuthTo": -2, "elevation": 7},
+            {"shot": "high_angle", "move": "cut",
+             "subject": {"targets": ["hero", "elder",
+                                     [STREET[2][0] + 0.5, 0.5, STREET[2][2] + 0.5],
+                                     [STREET[3][0] + 0.5, 0.5, STREET[3][2] + 0.5]], "pad": 0.0, "facing": 0},
+             "start": f_ros_cut4, "end": "end", "azimuth": 14, "azimuthTo": 6,
+             "elevation": 10, "elevationTo": 8, "fov": 58, "fovTo": 54, "headroom": 0.24},
         ],
     )
 
@@ -182,6 +220,8 @@ def build_autokey(proj_dir: Path) -> None:
 
     # ------------------------------------------------------------------ 07 sweeping the ash, night
     H7 = [-21.5, 0.0, 4.0]
+    f_hid7 = W("07", "hid")
+    ASH7 = [[-21, 0, 1], [-22, 0, 1], [-20, 0, 2], [-22, 1, 1], [-21, 1, 1]]
     sb.add_shot(
         "07", set_name="scene-night", cut=True, subject="hero", shot="three_quarter", azimuth=AZ(135, 25), elevation=10,
         figs={"hero": {"at": H7, "facing": 135, "look": [-21.0, 0.4, 1.5]}},
@@ -189,8 +229,13 @@ def build_autokey(proj_dir: Path) -> None:
                        {"kind": "shuffle", "f": 6, "len": 50},
                        {"kind": "headDrop", "f": 20, "len": 40}]},
         props=[{"id": "broom", "item": "stick", "heldBy": "hero"}],
-        raw={"cam": cam2(64, [-25.0, 1.9, 0.6], [-21.5, 1.0, 4.0], 44, [-24.7, 1.85, 0.9], [-21.5, 1.0, 4.0], 42),
-             "bursts": [dust(12, [-21.5, 0.4, 1.4], n=6, speed=1.2), dust(30, [-21.2, 0.4, 1.6], n=6, speed=1.2), dust(48, [-21.8, 0.4, 1.2], n=6, speed=1.2)]},
+        raw={"cam": cam2(64, [-26.8, 2.1, 5.2], [-21.6, 0.85, 3.5], 48,
+                         [-26.5, 2.05, 4.9], [-21.6, 0.83, 3.5], 46),
+             "waves": [ash(ASH7, f_hid7, f_hid7 + 8)],
+             "bursts": [dust(f_hid7, [-21.0, 1.0, 1.6], n=8, speed=1.4),
+                        dust(f_hid7 + 12, [-21.5, 0.4, 1.4], n=6, speed=1.2),
+                        dust(30, [-21.2, 0.4, 1.6], n=6, speed=1.2),
+                        dust(48, [-21.8, 0.4, 1.2], n=6, speed=1.2)]},
     )
 
     # ------------------------------------------------------------------ 08 the friend finds it
@@ -221,7 +266,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": [{"kind": "talk", "f": 0, "len": 9999}, {"kind": "present", "f": f_rose, "len": 26, "target": ROSE}],
             "friend": [{"kind": "armsCrossed", "f": 6, "len": 9999}],
         },
-        props=[{"id": "rose", "block": "poppy", "at": ROSE, "facing": 0, "scale": 2.6}],
+        props=[{"id": "rose", "block": "poppy", "at": ROSE, "facing": 0, "scale": 2.8}],
         raw={"cam": cam2(73, [-18.4, 1.9, 11.5], [-20.0, 1.0, 3.7], 50, [-18.2, 1.8, 11.9], [-20.0, 1.0, 3.7], 46),
              "props": {"rose": [{"f": 0, "at": ROSE, "hidden": True}, {"f": f_rose, "at": ROSE, "hidden": False}]},
              "bursts": [dust(f_rose, [ROSE[0], 1.2, ROSE[2]], ("#ff3d3d", "#ffb0a0", "#3f7a2f"), 14, 2.0)]},
@@ -236,7 +281,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
         acts={"friend": [{"kind": "armsCrossed", "f": 0, "len": 9999}, {"kind": "headDrop", "f": 26, "len": 22},
                          {"kind": "expr", "f": 8, "expr": "sad"}]},
-        raw={"cam": cam2(55, [-20.9, 1.52, 2.6], [-18.5, 1.5, 3.4], 40, [-20.7, 1.5, 2.7], [-18.5, 1.5, 3.4], 36)},
+        raw={"cam": cam2(55, [-19.77, 1.52, 4.67], [-18.5, 1.5, 3.4], 48, [-19.70, 1.5, 4.76], [-18.5, 1.5, 3.4], 45)},
     )
 
     # ------------------------------------------------------------------ 11 the line
@@ -300,26 +345,44 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # ------------------------------------------------------------------ 16 the paper bird
-    f_bird = W("16", "bird")
+    f_gave16 = W("16", "gave")
+    hero16, friend16 = [13.0, 0.0, 2.7], [13.5, 0.0, 1.4]
+    giver_hand16, recv_hand16 = [13.25, 1.05, 2.3], [13.45, 1.05, 1.75]
+    f_bird_path_end16 = max(0, f_gave16 + 18)
     sb.add_shot(
-        "16", set_name="scene-night", cut=True, subject="hero", shot="over_shoulder", azimuth=AZ(180, 25), elevation=9,
-        figs={"hero": {"at": [13.0, 0.0, 2.3], "facing": 180, "look": [13.0, 0.6, 0.2]}},
-        acts={"hero": [{"kind": "kneel", "f": 8, "len": 26},
-                       {"kind": "reach", "f": max(0, f_bird - 8), "len": 12, "target": [13.0, 0.3, 1.3]},
-                       {"kind": "headDrop", "f": f_bird + 6, "len": 30}]},
-        props=[{"id": "paper-hero", "item": "paper", "heldBy": "hero"}],
-        raw={"held": {"hero": [{"f": 0, "item": "paper-hero"}, {"f": f_bird, "item": None}]},
-             "items": [slide_item_across("paper", [13.0, 1.0, 2.3], [13.0, 0.2, 1.2], f=f_bird, toss=3)]},
+        "16", set_name="scene-night", cut=True, subject="two:hero,friend", shot="two_shot", elevation=6,
+        figs={
+            "hero": {"at": hero16, "facing": F2(hero16, friend16), "look": "friend"},
+            "friend": {"at": friend16, "facing": F2(friend16, hero16), "look": "hero"},
+        },
+        acts={
+            "hero": [{"kind": "reach", "f": max(0, f_gave16 - 8), "len": 16, "target": giver_hand16},
+                     {"kind": "headDrop", "f": f_gave16 + 16, "len": 28}],
+            "friend": [{"kind": "reach", "f": max(0, f_gave16 - 2), "len": 14, "target": giver_hand16},
+                       {"kind": "expr", "f": f_bird_path_end16, "expr": "happy"}],
+        },
+        raw={"cam": cam2(76, [17.8, 1.85, 3.9], [13.2, 1.02, 2.12], 52,
+                         [17.6, 1.83, 4.1], [13.2, 1.0, 2.12], 49),
+             "blockProps": [visible_paper_bird(giver_hand16, facing=180, path=[
+                 {"f": 0, "at": giver_hand16, "facing": 180},
+                 {"f": f_gave16, "at": giver_hand16, "facing": 180},
+                 {"f": f_bird_path_end16, "at": recv_hand16, "facing": 0, "ease": "inOut"},
+                 {"f": 76, "at": recv_hand16, "facing": 0},
+             ])]},
     )
 
     # ------------------------------------------------------------------ 17 the silence
     sb.add_shot(
-        "17", set_name="scene-night", subject="hero", shot="three_quarter", azimuth=AZ(0, 20), elevation=8,
-        figs={"hero": {"walk": {"via": ["prev", [13.0, 0.0, 4.6]], "speed": 0.04}, "facing": 0, "look": [13.0, 0.8, 0.2]}},
+        "17", set_name="scene-night", subject="two:hero,friend", shot="two_shot", azimuth=6, elevation=6,
+        figs={
+            "hero": {"at": "prev", "facing": F2(hero16, friend16), "look": "friend"},
+            "friend": {"at": "prev", "facing": F2(friend16, hero16), "look": "hero"},
+        },
         acts={"hero": [{"kind": "headDrop", "f": 0, "len": 30},
-                       {"kind": "sigh", "f": 28, "len": 24}]},
+                       {"kind": "sigh", "f": 28, "len": 24}],
+              "friend": [{"kind": "headDrop", "f": 10, "len": 26}]},
         raw={"no_auto_talk": True,
-             "items": [{"item": "paper", "from": [13.0, 0.2, 1.2], "land": [13.0, 0.2, 1.2], "f": 0, "toss": 1}]},
+             "blockProps": [visible_paper_bird(recv_hand16, facing=0, scale=1.0)]},
     )
 
     # ------------------------------------------------------------------ 18 the tiny white flower
@@ -332,25 +395,27 @@ def build_autokey(proj_dir: Path) -> None:
                        {"kind": "expr", "f": f_grew + 14, "expr": "happy_tears"}]},
         raw={"cam": cam2(60, [4.6, 1.8, 2.6], [12.6, 1.0, 2.6], 46, [4.2, 1.75, 2.8], [12.6, 1.0, 2.6], 42),
              "waves": [pop([DAISY], max(0, f_grew - 6), f_grew)],
-             "bursts": [dust(f_grew, [DAISY[0] + 0.5, 0.5, DAISY[2] + 0.5], ("#ffffff", "#e8e8ff", "#c8c8d8"), 12, 1.6)],
-             "items": [{"item": "paper", "from": [13.0, 0.2, 1.2], "land": [13.0, 0.2, 1.2], "f": 0, "toss": 1}]},
+             "bursts": [dust(f_grew, [DAISY[0] + 0.5, 0.5, DAISY[2] + 0.5], ("#ffffff", "#e8e8ff", "#c8c8d8"), 12, 1.6)]},
     )
 
     # ------------------------------------------------------------------ 19 the morning
+    f_picked19, f_smiled19 = W("19", "picked"), W("19", "smiled")
     hero19, friend19 = [11.0, 0.0, 4.2], [13.4, 0.0, 3.2]
+    item19 = [12.89, 0.05, 3.41]
     sb.add_shot(
         "19", set_name="scene-day", cut=True, subject="two:hero,friend", shot="two_shot", elevation=5,
         figs={
             "hero": {"at": hero19, "facing": F2(hero19, friend19), "look": "friend"},
-            "friend": {"at": friend19, "facing": 0, "look": "cam"},
+            "friend": {"at": friend19, "facing": F2(friend19, hero19), "look": "hero"},
         },
         acts={
             "hero": [{"kind": "wave", "f": 6, "len": 24}, {"kind": "expr", "f": 0, "expr": "happy_tears"}],
-            "friend": [{"kind": "kneel", "f": 0, "len": 16},
-                       {"kind": "present", "f": 22, "len": 30, "target": [11.5, 1.2, 4.0]},
-                       {"kind": "expr", "f": 4, "expr": "happy"}],
+            "friend": [{"kind": "kneel", "f": 0, "len": 30},
+                       {"kind": "present", "f": max(0, f_picked19 + 8), "len": 18, "target": [11.5, 1.25, 4.1]},
+                       {"kind": "expr", "f": f_smiled19, "expr": "happy"}],
         },
-        props=[{"id": "tulip", "item": "white_tulip", "heldBy": "friend"}],
+        actions=[{"do": "pickup", "who": "friend", "item": "white_tulip",
+                  "from": item19, "f": f_picked19, "prop_id": "tulip"}],
         raw={"cam": cam2(64, [18.2, 1.9, 9.4], [12.2, 1.1, 3.7], 50, [18.4, 1.95, 9.7], [12.2, 1.05, 3.7], 47)},
     )
 

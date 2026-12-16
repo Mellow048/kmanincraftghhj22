@@ -27,6 +27,23 @@ def world_cells(set_id):
     return out
 
 
+def world_solid_cells(set_id):
+    """Solid-only {(x,y,z): block id} using the staged shape (matches mc-stage FLOATING_MOB/SOLID_SHAPES).
+
+    Non-solid blocks (cross flowers, fluid, etc.) are not floors and not obstacles for feet/body/camera.
+    """
+    w = json.loads((core.STAGE / set_id / "world.json").read_text(encoding="utf-8"))
+    out = {}
+    for b in w["blocks"]:
+        shape = b.get("shape")
+        if shape is not None and shape not in ("cube", "model", "multipart"):
+            continue
+        p = b["positions"]
+        for i in range(0, len(p), 3):
+            out[(p[i], p[i + 1], p[i + 2])] = b["id"]
+    return out
+
+
 def diff(a, b, pred=lambda c, ia, ib: True):
     A_, B_ = world_cells(a), world_cells(b)
     return [(c, A_.get(c, "air"), B_.get(c, "air")) for c in sorted(set(A_) | set(B_))

@@ -19,7 +19,7 @@ ROOT = PROJ.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from filmkit import Film  # noqa: E402
-from prefabs import chest_carry_slide, visible_bed, visible_chest  # noqa: E402
+from prefabs import chest_carry_slide, visible_bed  # noqa: E402
 
 CAST = {
     "kid": {"mob": "creeper", "baby": True, "h": 0.9},
@@ -147,7 +147,8 @@ def build(proj_dir: Path) -> None:
                       {"kind": "lift", "f": "@grabbed", "len": 26},
                       {"kind": "expr", "f": 0, "expr": "worried"}]},
         raw={"blockProps": [
-            visible_chest([-9.5, 0.0, -2.5], facing=0, scale=1.0),
+            chest_carry_slide("box-grab", [-9.5, 0.0, -2.5], [-8.6, 0.92, -2.5],
+                              f="@grabbed-4", len=16, facing=0, scale=1.0, pop=True),
             visible_bed([-11.0, 0.0, -4.6], facing=180),
         ]},
         cam=dict(fov=52, fov_to=46, min_d=4.0, elevation=14, elevation_to=10, azimuth=-22, azimuth_to=-6),

@@ -1,0 +1,67 @@
+# Project State
+Last updated: 2026-12-16 · Based on commit: 70945d0e (local main; origin/main ce14a38a) · By: agent
+
+## Immediate Next Action
+Rewrite `projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/anim/build_autokey.py` for creeper pass 5 (clean box-prop chest/bed helpers, tight portrait framing, full rework of all 36 shots), regenerate `anim/autokey.json`, pass local static gates, commit/push project files, and dispatch GitHub Actions `render-chunked-tts.yml`. Done when a new Actions run passes staging/render/publish and a new release MP4 exists.
+
+## Current Objective
+Rework the creeper film `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house` (pass 5) to fix the 0–30s viewer critique and likely ending issues, validate on GitHub Actions only, and publish a new render.
+
+## In Progress
+- Pass-5 rewrite of creeper `anim/build_autokey.py` NOT yet written; current file is pass-4 plus one local shot-06 diff.
+- Framework docs `MODEL_MEMORY_GUIDE.md` + `PROJECT_STATE.md` added for continuity.
+
+## Current Status
+- [verified 2026-12-16] Local `python3 scripts/preflight.py <creeper-slug> --strict --pre-stage` → 0 FAIL, 0 WARN (pass-4 tree); `node scripts/check_props.mjs <slug>` → 21 props, 0 invalid; `python3 scripts/test_direction.py` → 68 passed.
+- [verified 2026-12-16] Last published release is render-11 (`InThisTownUnderTheMountainIHidACatInMyHouse.mp4`); audit frames at `/tmp/opencode/creeper_render11.mp4`, `/tmp/opencode/p5ref/`, sheets `/tmp/opencode/p5sheet_*.png`.
+- [claimed] Local `main` 70945d0e is behind `origin/main` ce14a38a (Actions-generated audio/timing commit). Do NOT stage unrelated working-tree diffs or drop `stash@{0}`.
+
+## Blockers and Known Bugs
+- Render-11 audit: dark/far wides with tiny characters (01,05,08–13,20–24,30–36); scrambled BlockProp `entity/chest/normal` chests (06,08); tiny kid/stretched cat in 07; table dominates 16–18; giant player far in 30–31; empty ending 36.
+- Actions re-runs Edge TTS each time: word timings and shot lengths can shift; design with hard cuts and point subjects, not fragile blended sweeps.
+
+## Commands
+- regen autokey: `python3 projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/anim/build_autokey.py` (run from repo root)
+- static gate: `python3 scripts/preflight.py in-this-town-under-the-mountain-i-hid-a-cat-in-my-house --strict --pre-stage`
+- props: `node scripts/check_props.mjs in-this-town-under-the-mountain-i-hid-a-cat-in-my-house`; tests: `python3 scripts/test_direction.py`
+- dispatch: `gh workflow run render-chunked-tts.yml --ref main -f slug=in-this-town-under-the-mountain-i-hid-a-cat-in-my-house -f composition=InThisTownUnderTheMountainIHidACatInMyHouse -f voice=en-US-GuyNeural -f rate=+10% -f gap=0.10`
+- memory emulators: `/tmp/opencode/gate_check.py`, `/tmp/opencode/staged_check.py`, `/tmp/opencode/sim11.py` (read-only/local analysis only)
+
+## Environment
+- Repo: `/home/mellbot/Desktop/kmanincraftghhj22` (workdir `/home/mellbot`). Remote validation/render only; laptop reserved for TF2.
+- Local allowed: lightweight text edits, build_autokey regen, static preflight, read-only analysis/frame extraction, git. NO local render/TTS/mix/smoke/staging loops.
+
+## Important Files
+- `projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/anim/build_autokey.py` — 36-shot spec to rewrite pass 5
+- `.../anim/autokey.json` — generated spec; `.../review.md` — required keyword gates + fix log
+- `.../narration.md` — cues/word anchors; `.../sets/build_sets.py` — set geometry/spots
+- `scripts/mcshort/cam_director.py`, `scripts/mcshort/autokey.py`, `scripts/safecraft.py`, `scripts/preflight.py` — camera/gate contracts
+- `templates/reusable/props.py` — `_v3`/`_box`/`_static_boxprop` reference helpers (define local copies)
+
+## Technical Decisions
+- GitHub Actions is the only render/validation authority; push `main` + dispatch authorized. — owner rule — revisit: no
+- Use clean local box-prop chest (spruce body, oak lid, iron trim, flat gold latch) for moving/static chests instead of BlockProp `entity/chest/normal` atlas boxes; use `raw.chests`/`props chest:true` for hinged open/close. — fixes scrambled chest texture — revisit: no
+- Avoid BlockProp `tags` on committed specs (HEAD validator safety); numeric `f0=0` only, timing via path keys. — revision/staging safety — revisit: no
+- Portrait 9:16: tight point subjects `{at,h,min_d,facing}` with explicit `azimuth/azimuthTo/elevation/elevationTo/fov/fovTo/headroom/move`; hard `move:"cut"` between different subjects; avoid `targets` spans (span distance explodes). — fixes far/tiny shots — revisit: no
+- Do not stage/overwrite unrelated working-tree changes (workflows, scripts, apology film, docs) or drop stash. — owner/repo safety — revisit: no
+
+## Failed Approaches
+- Tried: pass-1..4 group-wide/subshot blends with `targets` spans + BlockProp chest atlas. Result: far/dark tiny figures, cropped heads, scrambled chests, viewer retention loss. Retry only if new evidence; pass-5 replaces with tight points/hard cuts/clean box chest.
+- Tried: local full render/TTS/mix/ci loops. Result: forbidden by owner ("laptop stays idle, for tf2 only"). Retry only if owner explicitly authorizes.
+
+## Verification
+- [2026-12-16 @70945d0e] static preflight/check_props/test_direction on pass-4 → PASS 0 FAIL/0 WARN, 21/0, 68/0. Limits: does not prove rendered video look; Actions authoritative.
+- [2026-12-16] fresh word timings + `Film.legal_spot` for planned pass-5 positions (cave/house-int/mouth/mouth-day/cave-flashback) → all planned spots legal (only airborne cat key non-standing). Limits: timings can shift after Actions TTS.
+
+## Completed
+- Passes 1–4 framework gates + story fixes committed/pushed to 70945d0e; Actions render-11 published 2026-12-16; full render-11 storyboard audit + pass-5 shot plan drafted; memory files added.
+
+## Remaining
+1. Write pass-5 `build_autokey.py` per plan and regenerate `autokey.json`.
+2. Run static gates + gate/staged emulators; iterate to 0 FAIL/0 WARN.
+3. Update `review.md` with pass-5 fix log (keep keyword groups; state final watch deferred to Actions).
+4. Stage only creeper project files; reconcile with `origin/main` (`ce14a38a`); commit/push; dispatch Actions; monitor through publish.
+5. Watch new Actions render and report outcome.
+
+## Open Questions for the Human
+- None blocking. Final human watch/listen on new release still recommended after Actions publishes.

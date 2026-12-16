@@ -14,13 +14,16 @@ def _v3(p) -> list[float]:
     return [round(float(p[0]), 3), round(float(p[1]), 3), round(float(p[2]), 3)]
 
 
-def _static_boxprop(at, boxes, *, f0=0, facing=0.0, shadow=True) -> dict:
-    return {
+def _static_boxprop(at, boxes, *, f0=0, facing=0.0, shadow=True, tags=None) -> dict:
+    spec = {
         "path": [{"f": int(f0), "at": _v3(at), "facing": float(facing)}],
         "boxes": boxes,
         "f0": int(f0),
         "shadow": bool(shadow),
     }
+    if tags:
+        spec["tags"] = [str(t) for t in tags]
+    return spec
 
 
 def _box(size, tex=None, *, off=(0, 0, 0), color=None, faces=None, uv=None) -> dict:
@@ -72,12 +75,29 @@ def visible_chest(
     return _static_boxprop(at, boxes, f0=f0, facing=facing)
 
 
+def _shift_frame(f, delta: int):
+    """Add `delta` frames to an int or an `@word[+#]/end[+#]/mid[+#]` frame expression."""
+    import re as _re
+    if isinstance(f, (int, float)) and not isinstance(f, bool):
+        return max(0, int(f) + int(delta))
+    s = str(f).strip()
+    m = _re.fullmatch(r"(end|mid|@[\w'.\-]+(?:#\d+)?)\s*([+-]\s*\d+)?", s)
+    if not m:
+        return s
+    base = m.group(1)
+    off = int(m.group(2).replace(" ", "")) if m.group(2) else 0
+    new_off = off + int(delta)
+    if new_off == 0:
+        return base
+    return f"{base}+{new_off}" if new_off > 0 else f"{base}{new_off}"
+
+
 def chest_carry_slide(
     prop_id: str,
     frm,
     to,
     *,
-    f: int = 6,
+    f=6,
     len: int = 18,
     facing: float = 0.0,
     scale: float = 1.0,
@@ -95,12 +115,12 @@ def chest_carry_slide(
         _box([0.92 * s, 0.20 * s, 0.92 * s], "entity/chest/normal", off=[0, 0.62 * s, 0.0]),
     ]
     a, b = _v3(frm), _v3(to)
-    f = int(f)
+    f0 = f if isinstance(f, str) else int(f)
     spec: dict = {
         "path": [
             {"f": 0, "at": a, "facing": float(facing)},
-            {"f": f, "at": a, "facing": float(facing)},
-            {"f": f + int(len), "at": b, "facing": float(facing), "ease": "inOut"},
+            {"f": f0, "at": a, "facing": float(facing)},
+            {"f": _shift_frame(f, int(len)), "at": b, "facing": float(facing), "ease": "inOut"},
         ],
         "boxes": boxes,
         "shadow": True,
@@ -208,3 +228,105 @@ def visible_map(at, *, facing: float = 0.0) -> dict:
         _box([0.20, 0.02, 0.20], color="#c0392b", off=[0.18, 0.07, 0.10]),
     ]
     return _static_boxprop(at, boxes, facing=facing)
+
+
+def visible_paper_bird(
+    at,
+    *,
+    facing: float = 0.0,
+    f0: int = 0,
+    scale: float = 1.0,
+    path=None,
+) -> dict:
+    """Readable 3D folded-paper bird (origami silhouette: body, folded wings, head, beak, tail).
+
+    Stage in `raw.blockProps` whenever narration names a paper bird. The returned spec is tagged
+    `tags: ["paper_bird", "bird"]` so preflight can verify the named object is really a bird
+    instead of accepting a generic blank `paper` sprite. Pass `path=[{f, at, facing?}, ...]`
+    to animate a handoff/toss; otherwise it rests at `at` from `f0`.
+    """
+    s = float(scale)
+    def _sz(w, h, d):
+        return [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    def _of(x, y, z):
+        return [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(_sz(0.30, 0.12, 0.44), "item/paper", off=_of(0, 0.06, 0)),
+        _box(_sz(0.40, 0.05, 0.26), "item/paper", off=_of(-0.27, 0.14, 0.0)),
+        _box(_sz(0.40, 0.05, 0.26), "item/paper", off=_of(0.27, 0.14, 0.0)),
+        _box(_sz(0.16, 0.12, 0.16), "item/paper", off=_of(0, 0.16, 0.22)),
+        _box(_sz(0.07, 0.05, 0.12), color="#d9a441", off=_of(0, 0.17, 0.34)),
+        _box(_sz(0.22, 0.05, 0.20), "item/paper", off=_of(0, 0.09, -0.27)),
+        _box(_sz(0.06, 0.06, 0.06), color="#2b2b2b", off=_of(-0.045, 0.21, 0.27)),
+        _box(_sz(0.06, 0.06, 0.06), color="#2b2b2b", off=_of(0.045, 0.21, 0.27)),
+    ]
+    if path:
+        spec = {
+            "path": [
+                {
+                    "f": k.get("f", 0),
+                    "at": _v3(k.get("at", at)),
+                    "facing": float(k.get("facing", facing)),
+                    **({"hidden": bool(k["hidden"])} if "hidden" in k else {}),
+                    **({"ease": k["ease"]} if k.get("ease") else {}),
+                }
+                for k in path
+            ],
+            "boxes": boxes,
+            "f0": int(f0),
+            "shadow": True,
+            "tags": ["paper_bird", "bird"],
+        }
+        return spec
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["paper_bird", "bird"])
+
+def visible_rose_bush(
+    at,
+    *,
+    facing: float = 0.0,
+    f0: int = 0,
+    scale: float = 1.0,
+    path=None,
+) -> dict:
+    """Readable 3D rose bush (green stems/leaves + several red poppy-textured blooms).
+
+    Tagged `tags: ["rose", "roses", "rose_bush"]` so narration naming a rose/bush cannot be
+    satisfied by a generic poppy/dandelion block. Pass `path=[{f, at, hidden?, ease?}, ...]`
+    for a hidden->visible pop or movement.
+    """
+    s = float(scale)
+    def _sz(w, h, d):
+        return [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    def _of(x, y, z):
+        return [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(_sz(0.16, 0.55, 0.16), color="#2f6b24", off=_of(0, 0.0, 0)),
+        _box(_sz(0.52, 0.34, 0.44), color="#3a7d2c", off=_of(-0.24, 0.32, 0)),
+        _box(_sz(0.52, 0.34, 0.44), color="#3a7d2c", off=_of(0.24, 0.32, 0)),
+        _box(_sz(0.64, 0.30, 0.50), color="#2f6b24", off=_of(0, 0.64, 0)),
+        _box(_sz(0.32, 0.28, 0.32), "block/poppy", off=_of(-0.28, 0.58, 0.12)),
+        _box(_sz(0.32, 0.28, 0.32), "block/poppy", off=_of(0.28, 0.62, 0.08)),
+        _box(_sz(0.36, 0.30, 0.36), "block/poppy", off=_of(0, 0.90, 0.0)),
+        _box(_sz(0.28, 0.24, 0.28), "block/poppy", off=_of(-0.06, 0.70, 0.28)),
+        _box(_sz(0.26, 0.22, 0.26), "block/poppy", off=_of(0.18, 0.48, 0.30)),
+    ]
+    if path:
+        spec = {
+            "path": [
+                {
+                    "f": k.get("f", 0),
+                    "at": _v3(k.get("at", at)),
+                    "facing": float(k.get("facing", facing)),
+                    **({"hidden": bool(k["hidden"])} if "hidden" in k else {}),
+                    **({"ease": k["ease"]} if k.get("ease") else {}),
+                }
+                for k in path
+            ],
+            "boxes": boxes,
+            "f0": int(f0),
+            "shadow": True,
+            "tags": ["rose", "roses", "rose_bush"],
+        }
+        return spec
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["rose", "roses", "rose_bush"])
+

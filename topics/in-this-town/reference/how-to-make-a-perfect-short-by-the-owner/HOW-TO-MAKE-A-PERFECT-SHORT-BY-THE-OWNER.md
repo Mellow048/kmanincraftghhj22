@@ -76,11 +76,36 @@ Five subtle bugs destroyed immersion until caught one by one:
 
 ---
 
+## Part 2.5: The Earned-Ending Standard (Minimum Baseline = This Film)
+
+The owner's verdict on this film is the floor for every future story, not just a style note. **Equal or better, never below.**
+
+Why this film's ending works:
+1. **Specific idea in one line:** a zombie baby villager among normal kids. His green skin is the visible obstacle.
+2. **He chooses to stay:** instead of leaving, he smears pig-farm mud on himself and walks back into town. The disguise proves he wants to belong.
+3. **False test-pass, not the reward:** the golem nods and gives him a poppy while disguised — acceptance of the mask, not yet of him.
+4. **Costly act that causes the resolution:** when the swarm swarms the golem and cracks him, the mud makes the hero look like a normal kid. He lures the zombies away, jumps his hidden pit, and shuts the trapdoors on them — risking himself for the town that rejected him.
+5. **A witness sees it:** the cracked golem follows his tracks and watches him trap the swarm.
+6. **Mask-off at maximum vulnerability:** rain washes the mud away; green skin exposed, he closes his eyes expecting to be smashed.
+7. **Mercy is now earned:** the golem offers the red flower to the *real* him — the flower planted at the start pays off.
+8. **Public payoff has a shown cause:** at sunrise, villagers open doors, see him proudly riding the golem's shoulder, understand, and cheer.
+9. **Planted setups pay off:** flower, mud, pit, trapdoors, cracked golem, sunrise.
+
+Why a forced ending fails (see `docs/retention/WHOLESOME-STORY-CRAFT.md` for the full `My Heart Flame Goes Out` autopsy):
+- If a character refuses then returns with only a told excuse, the turn happens off-screen — unearned.
+- If the town becomes happy overnight with no witness or proof, it reads as *"YAY we sorted it out"*.
+- If the hero only suffers/gives/waits instead of making a risky visible choice that causes the ending, the reward feels handed over, not earned.
+- If the reward is cost-free and bigger than the act, it breaks believability.
+
+**Before writing `narration.md`, fill the `Earned Ending Ledger` in `projects/<slug>/review.md`** (template in [`WHOLESOME-STORY-CRAFT.md`](../../../../docs/retention/WHOLESOME-STORY-CRAFT.md)). Any weak row = rewrite the idea before TTS, sets, or keys.
+
+---
+
 ## Part 3: Agent Checklist to Match This Standard Every Time
 
-1. **Write the human story first:** Read every line in `narration.md` out loud. Zero robotic metaphors, zero `"Wait."` shock openers, zero continuity contradictions (`helmet`, `skin`, props).
+1. **Write the human story first:** Read every line in `narration.md` out loud. Zero robotic metaphors, zero `"Wait."` shock openers, zero continuity contradictions (`helmet`, `skin`, props). Pass the Earned Ending Ledger: costly Causal Act, witness/evidence, setup→payoff, every return/change/gift caused on screen, reward proportionate.
 2. **Build real geography (`build_sets.py`):** Asymmetric multi-pocket village/forest zones with open sightlines and wide enough paths (`>= 2.6m` clear camera corridors).
 3. **Never check just 1 frame per shot:** Check **start, mid, and end frames** of camera moves so late-shot dollies never pass inside actors (`> 1.2m` clearance) or crop heads in 9:16 (`fov = 56..68` portrait headroom awareness).
 4. **Verify timed FX keys resolve to ints:** Ensure `@word` / `@word + N` keyframes in `mudTints`, `eyelids`, `fadeBlack` actually evaluate to integers in `direction.json`.
 5. **Match audio mood + RMS:** Check `volumedetect` / LUFS telemetry (`~-14.8 LUFS`, peak `<= -2.0 dB`, steady speech loudness across every clip), protect silence drops (`wait 2.0`), and end with earned emotion (`fadeBlack`), not forced CTA spam.
-6. **Zero `gate.py` FAILs + full contact-sheet inspection:** Only ship after `ship_check.py`, `typecheck`, `preflight.py`, and visual frame inspection all pass cleanly.
+6. **Zero `gate.py` FAILs + full contact-sheet inspection:** Only ship after `ship_check.py`, `typecheck`, `preflight.py`, visual frame inspection, and the Earned Ending Ledger all pass cleanly. Never render a forced happy ending — rewrite the story first.
