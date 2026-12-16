@@ -94,22 +94,6 @@
       "word": "pond"
     },
     {
-      "cue": "01",
-      "sfx": "sparkle",
-      "word": "reflects"
-    },
-    {
-      "cue": "02",
-      "sfx": "sparkle",
-      "word": "reflection",
-      "trim": 1
-    },
-    {
-      "cue": "02",
-      "sfx": "chime",
-      "word": "smiled"
-    },
-    {
       "cue": "03",
       "sfx": "swish",
       "word": "waved"
@@ -154,12 +138,6 @@
       "cue": "07",
       "sfx": "riser",
       "word": "tried"
-    },
-    {
-      "cue": "07",
-      "sfx": "sparkle",
-      "word": "festival",
-      "trim": 1
     },
     {
       "cue": "08",
@@ -207,12 +185,6 @@
     },
     {
       "cue": "12",
-      "sfx": "sparkle",
-      "word": "reflections",
-      "trim": 1
-    },
-    {
-      "cue": "12",
       "sfx": "slide_down",
       "word": "empty"
     },
@@ -220,11 +192,6 @@
       "cue": "13",
       "sfx": "step_grass",
       "word": "stopped"
-    },
-    {
-      "cue": "13",
-      "sfx": "chime",
-      "word": "scarf"
     },
     {
       "cue": "14",
@@ -278,33 +245,9 @@
       "trim": 1
     },
     {
-      "cue": "18",
-      "sfx": "chime",
-      "word": "waiting",
-      "trim": 1
-    },
-    {
-      "cue": "19",
-      "sfx": "sparkle",
-      "word": "lanterns",
-      "trim": 1
-    },
-    {
-      "cue": "19",
-      "sfx": "chime",
-      "word": "glowed",
-      "trim": 1
-    },
-    {
       "cue": "20",
       "sfx": "swish",
       "word": "float"
-    },
-    {
-      "cue": "20",
-      "sfx": "sparkle",
-      "word": "lanterns",
-      "trim": 1
     },
     {
       "cue": "21",
@@ -420,12 +363,6 @@
       "trim": 2
     },
     {
-      "cue": "27",
-      "sfx": "creak",
-      "word": "post",
-      "trim": 1
-    },
-    {
       "cue": "28",
       "sfx": "whoosh",
       "word": "threw",
@@ -510,20 +447,8 @@
     },
     {
       "cue": "33",
-      "sfx": "sparkle",
-      "word": "safe",
-      "trim": 2
-    },
-    {
-      "cue": "33",
       "sfx": "plink",
       "word": "pond",
-      "trim": 1
-    },
-    {
-      "cue": "33",
-      "sfx": "chime",
-      "word": "still",
       "trim": 1
     },
     {
@@ -550,33 +475,9 @@
       "trim": 2
     },
     {
-      "cue": "35",
-      "sfx": "sparkle",
-      "word": "glass",
-      "trim": 2
-    },
-    {
-      "cue": "35",
-      "sfx": "chime",
-      "word": "hers",
-      "trim": 2
-    },
-    {
       "cue": "36",
       "sfx": "tick",
       "word": "hung",
-      "trim": 1
-    },
-    {
-      "cue": "36",
-      "sfx": "sparkle",
-      "word": "lantern",
-      "trim": 2
-    },
-    {
-      "cue": "36",
-      "sfx": "chime",
-      "word": "post",
       "trim": 1
     },
     {
@@ -605,24 +506,6 @@
       "cue": "38",
       "sfx": "swish",
       "word": "scarf"
-    },
-    {
-      "cue": "38",
-      "sfx": "chime",
-      "word": "shoulders",
-      "trim": 1
-    },
-    {
-      "cue": "39",
-      "sfx": "sparkle",
-      "word": "invisible",
-      "trim": 1
-    },
-    {
-      "cue": "39",
-      "sfx": "chime",
-      "word": "town",
-      "trim": 1
     }
   ]
 }
