@@ -628,8 +628,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "items": [{"item": "glowstone_dust", "from": [2.6, 2.4, 3.2], "land": [1.2, 0.95, 2.45],
-                       "f": f_land - 16, "toss": 16}],
-            "held": {"hero": [{"f": 0, "item": None}, {"f": f_land, "item": "glowstone_dust"}]},
+                       "f": f_land - 19, "toss": 16, "until": f_land + 1}],
+            "held": {"hero": [{"f": 0, "item": None}, {"f": f_land - 4, "item": "glowstone_dust"}]},
             "bursts": [burst(f_land, [1.2, 1.0, 2.45], GOLD, 16, 1.8)],
             "glints": [{"actor": "hero", "f": f_land, "mode": "joy"}],
             "soulFlames": [flame("hero", [[0, 0.0]], [[0, 0.2]], color=WARM, dead=DEAD)],
