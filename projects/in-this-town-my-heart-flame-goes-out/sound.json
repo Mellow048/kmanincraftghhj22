@@ -1,0 +1,44 @@
+{
+  "film": "in-this-town-my-heart-flame-goes-out",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "03", "mood": "hope", "gain": 0},
+      {"from": "06", "mood": "curious", "gain": 0},
+      {"from": "10", "mood": "party", "gain": 0},
+      {"from": "13", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -2},
+      {"from": "16", "mood": "dark", "gain": -2},
+      {"from": "19", "mood": "hope", "gain": -1},
+      {"from": "23", "mood": "sad", "gain": -2},
+      {"from": "25", "mood": "hope", "track": "assets/music/InThisTownMusic.aac", "gain": -1},
+      {"from": "27", "mood": "town", "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "05", "bed": "village"},
+    {"from": "06", "to": "09", "bed": "wind"},
+    {"from": "10", "to": "18", "bed": "night"},
+    {"from": "19", "to": "26", "bed": "night"},
+    {"from": "27", "to": "28", "bed": "village"}
+  ],
+  "sfx": [
+    {"cue": "01", "sfx": "sparkle"},
+    {"cue": "03", "sfx": "gust"},
+    {"cue": "04", "sfx": "chime"},
+    {"cue": "06", "sfx": "tick"},
+    {"cue": "07", "sfx": "sparkle"},
+    {"cue": "10", "sfx": "bell"},
+    {"cue": "11", "sfx": "heartbeat"},
+    {"cue": "13", "sfx": "sting"},
+    {"cue": "15", "sfx": "whoosh_low"},
+    {"cue": "16", "sfx": "power_down"},
+    {"cue": "17", "sfx": "tick"},
+    {"cue": "19", "sfx": "plink"},
+    {"cue": "23", "sfx": "creak"},
+    {"cue": "25", "sfx": "fire_whoosh"},
+    {"cue": "26", "sfx": "boom"},
+    {"cue": "28", "sfx": "ding"}
+  ]
+}
