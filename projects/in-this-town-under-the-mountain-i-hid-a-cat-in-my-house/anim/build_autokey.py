@@ -238,6 +238,7 @@ def build(proj_dir: Path) -> None:
     # 11 Continuous dialogue (`two:kid,elder`, reverse angle keeps BOTH Elder, Kid & wobbling box in view!)
     f.shot("11", set_name=C, subject="two:kid,elder", shot="ots_right", fit=False, speak="kid",
         card="Reverse two-shot: Kid bluffs 'Just heavy gunpowder!' while box shakes w/ faint meow",
+        compose={"see": [{"id": "kid", "f": [0, "@soft"]}, {"id": "elder", "f": [0, "@soft-1"]}], "open": False},
         figs={
             "kid": {"at": "prev", "facing": -85, "look": "elder"},
             "elder": {"at": "prev", "facing": 85, "look": "kid"},
@@ -250,7 +251,7 @@ def build(proj_dir: Path) -> None:
         cam=dict(fov=50, fov_to=45, min_d=4.4, elevation=8, elevation_to=5, azimuth=16, azimuth_to=-4),
         sub_shots=[
             {"shot": "ots_right", "subject": "two:kid,elder", "start": 0, "end": "@soft", "azimuth": 16, "azimuthTo": 4, "elevation": 8, "fov": 50, "fovTo": 46},
-            {"shot": "three_quarter", "subject": "kid", "start": "@soft", "end": "end", "azimuth": -14, "azimuthTo": -2, "elevation": 7, "fov": 48, "fovTo": 44},
+            {"shot": "three_quarter", "move": "cut", "subject": "kid", "start": "@soft", "end": "end", "azimuth": -14, "azimuthTo": -2, "elevation": 7, "fov": 48, "fovTo": 44},
         ])
 
     # 12 Continuous (`cut=False`! Zero teleport): tight sub_shots switching Elder <-> Kid!

@@ -1723,6 +1723,7 @@
      },
      {
       "shot": "three_quarter",
+      "move": "cut",
       "subject": "kid",
       "start": "@soft",
       "end": "end",
@@ -1822,7 +1823,7 @@
       "id": "elder",
       "f": [
        0,
-       "@soft"
+       "@soft-1"
       ]
      }
     ],
