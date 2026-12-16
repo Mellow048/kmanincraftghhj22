@@ -1,0 +1,2627 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_red",
+   "h": 1.8
+  },
+  "friend": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "baker": {
+   "mob": "villager",
+   "overlays": [
+    "type/savanna",
+    "profession/butcher"
+   ],
+   "h": 1.95
+  },
+  "elder": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 14,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -19.0,
+      0.0,
+      4.5
+     ],
+     "facing": -70,
+     "look": "cam"
+    },
+    "elder": {
+     "at": [
+      -13.5,
+      0.0,
+      4.9
+     ],
+     "facing": -90,
+     "look": "hero",
+     "walk": {
+      "via": [
+       [
+        -13.5,
+        0.0,
+        4.9
+       ],
+       [
+        -8.5,
+        0.0,
+        5.8
+       ]
+      ],
+      "speed": 0.055
+     }
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "present",
+      "f": 35,
+      "len": 18,
+      "target": [
+       -18.0,
+       0.6,
+       2.0
+      ]
+     }
+    ],
+    "elder": [
+     {
+      "kind": "lookUp",
+      "f": 20,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "waves": [
+     {
+      "cells": [
+       [
+        -22,
+        0,
+        2,
+        37
+       ],
+       [
+        -19,
+        0,
+        2,
+        45
+       ]
+      ],
+      "from": "air",
+      "to": "base"
+     }
+    ],
+    "bursts": [
+     {
+      "f": 45,
+      "at": [
+       -20.5,
+       0.5,
+       2.0
+      ],
+      "colors": [
+       "#ff5a3a",
+       "#ffd1c4",
+       "#5a8f3a"
+      ],
+      "n": 12,
+      "speed": 2.2
+     }
+    ],
+    "tags": [
+     "exit:elder@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "02": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,baker",
+    "headroom": 0.28,
+    "azimuth": -6,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -19.0,
+        0.0,
+        4.5
+       ],
+       [
+        -13.0,
+        0.0,
+        4.6
+       ]
+      ],
+      "speed": 0.08
+     },
+     "facing": -90,
+     "look": "baker",
+     "at": [
+      -19.0,
+      0.0,
+      4.5
+     ]
+    },
+    "baker": {
+     "at": [
+      -8.5,
+      0.0,
+      4.2
+     ],
+     "facing": 90,
+     "look": "hero"
+    },
+    "elder": {
+     "walk": {
+      "via": [
+       [
+        -8.5,
+        0.0,
+        5.8
+       ],
+       [
+        -4.0,
+        0.0,
+        5.8
+       ]
+      ],
+      "speed": 0.05
+     },
+     "facing": -90,
+     "look": "hero",
+     "at": [
+      -8.5,
+      0.0,
+      5.8
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "wave",
+      "f": 18,
+      "len": 20
+     }
+    ],
+    "baker": [
+     {
+      "kind": "wave",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:baker@0-18",
+     "exit:elder@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "baker",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "baker"
+   ]
+  },
+  "03": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,baker",
+    "headroom": 0.28,
+    "azimuth": -10,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:hero,baker",
+      "start": 0,
+      "end": 35,
+      "azimuth": -10,
+      "azimuthTo": -4,
+      "elevation": 6
+     },
+     {
+      "shot": "face_closeup",
+      "move": "cut",
+      "subject": "hero",
+      "start": 35,
+      "end": "end",
+      "azimuth": 8,
+      "elevation": 8,
+      "fov": 52
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -13.0,
+        0.0,
+        4.6
+       ],
+       [
+        -11.6,
+        0.0,
+        4.5
+       ]
+      ],
+      "speed": 0.05
+     },
+     "facing": -90,
+     "look": "baker",
+     "at": [
+      -13.0,
+      0.0,
+      4.6
+     ]
+    },
+    "baker": {
+     "walk": {
+      "via": [
+       [
+        -8.5,
+        0.0,
+        4.2
+       ],
+       [
+        -10.2,
+        0.0,
+        4.7
+       ]
+      ],
+      "speed": 0.06
+     },
+     "facing": 90,
+     "look": "hero",
+     "at": [
+      -8.5,
+      0.0,
+      4.2
+     ]
+    },
+    "elder": {
+     "at": [
+      -4.0,
+      0.0,
+      5.8
+     ],
+     "facing": 90,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tumble",
+      "f": 16,
+      "len": 14
+     },
+     {
+      "kind": "talk",
+      "f": 35,
+      "len": 40
+     },
+     {
+      "kind": "headDrop",
+      "f": 74,
+      "len": 20
+     }
+    ],
+    "baker": [
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "shock"
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 20
+     },
+     {
+      "kind": "nod",
+      "f": 70,
+      "n": 2
+     }
+    ],
+    "elder": [
+     {
+      "kind": "lookUp",
+      "f": 16,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "waves": [
+     {
+      "cells": [
+       [
+        -9,
+        0,
+        2,
+        64
+       ]
+      ],
+      "from": "air",
+      "to": "base"
+     }
+    ],
+    "bursts": [
+     {
+      "f": 70,
+      "at": [
+       -8.6,
+       0.5,
+       2.0
+      ],
+      "colors": [
+       "#ff5a3a",
+       "#ffd1c4",
+       "#5a8f3a"
+      ],
+      "n": 14,
+      "speed": 2.4
+     }
+    ],
+    "tags": [
+     "exit:baker@35-end",
+     "exit:hero@0-18",
+     "exit:elder@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       35
+      ]
+     },
+     {
+      "id": "baker",
+      "f": [
+       0,
+       35
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "baker"
+   ],
+   "fit": false
+  },
+  "04": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,elder",
+    "headroom": 0.28,
+    "azimuth": -12,
+    "elevation": 7,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:hero,elder",
+      "start": 0,
+      "end": 84,
+      "azimuth": -12,
+      "azimuthTo": -2,
+      "elevation": 7
+     },
+     {
+      "shot": "high_angle",
+      "move": "cut",
+      "subject": {
+       "targets": [
+        "hero",
+        "elder"
+       ]
+      },
+      "start": 84,
+      "end": "end",
+      "azimuth": 6,
+      "elevation": 24,
+      "fov": 50
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      10.6,
+      0.0,
+      4.4
+     ],
+     "facing": -142.3,
+     "look": [
+      14.0,
+      1.0,
+      0.0
+     ]
+    },
+    "elder": {
+     "at": [
+      11.6,
+      0.0,
+      3.2
+     ],
+     "facing": 39.8,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "throw",
+      "f": 21,
+      "target": [
+       14.0,
+       1.0,
+       0.0
+      ]
+     },
+     {
+      "kind": "talk",
+      "f": 44,
+      "len": 60
+     },
+     {
+      "kind": "headDrop",
+      "f": 86,
+      "len": 24
+     }
+    ],
+    "elder": [
+     {
+      "kind": "armsUp",
+      "f": 27,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 27,
+      "expr": "shock"
+     },
+     {
+      "kind": "shrug",
+      "f": 44,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 84,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "shatter": [
+     {
+      "f": 27,
+      "at": [
+       14,
+       1,
+       0
+      ],
+      "origin": [
+       11.5,
+       1.2,
+       4.0
+      ],
+      "power": 6.5,
+      "up": 2.5
+     }
+    ],
+    "waves": [
+     {
+      "cells": [
+       [
+        12,
+        0,
+        2,
+        76
+       ],
+       [
+        14,
+        0,
+        2,
+        84
+       ]
+      ],
+      "from": "air",
+      "to": "base"
+     }
+    ],
+    "bursts": [
+     {
+      "f": 84,
+      "at": [
+       13.0,
+       0.6,
+       2.0
+      ],
+      "colors": [
+       "#ff5a3a",
+       "#ffd1c4",
+       "#5a8f3a"
+      ],
+      "n": 16,
+      "speed": 2.6
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       84
+      ]
+     },
+     {
+      "id": "elder",
+      "f": [
+       0,
+       84
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "elder"
+   ],
+   "fit": false
+  },
+  "05": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,baker,elder",
+    "headroom": 0.28,
+    "azimuth": 4,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -19.0,
+      0.0,
+      3.2
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "baker": {
+     "at": [
+      -22.0,
+      0.0,
+      3.9
+     ],
+     "facing": -103.1,
+     "look": "hero"
+    },
+    "elder": {
+     "at": [
+      -16.2,
+      0.0,
+      3.6
+     ],
+     "facing": 98.1,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "hipsHands",
+      "f": 0,
+      "len": 60
+     },
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "happy"
+     }
+    ],
+    "baker": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "elder": [
+     {
+      "kind": "wave",
+      "f": 4,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "baker"
+     },
+     {
+      "id": "elder"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "baker",
+    "elder"
+   ]
+  },
+  "06": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -70,
+    "elevation": 8,
+    "fov": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -15.0,
+      0.0,
+      3.0
+     ],
+     "facing": 90,
+     "look": [
+      -19.0,
+      0.4,
+      2.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 38,
+      "expr": "shock"
+     },
+     {
+      "kind": "headDrop",
+      "f": 62,
+      "len": 40
+     },
+     {
+      "kind": "kneel",
+      "f": 68,
+      "len": 50
+     }
+    ]
+   },
+   "raw": {
+    "cycle": [
+     [
+      0,
+      0.42
+     ],
+     [
+      64,
+      0.8
+     ]
+    ],
+    "waves": [
+     {
+      "cells": [
+       [
+        -22,
+        0,
+        2,
+        44
+       ],
+       [
+        -21,
+        0,
+        2,
+        47
+       ],
+       [
+        -20,
+        0,
+        2,
+        50
+       ],
+       [
+        -19,
+        0,
+        2,
+        53
+       ],
+       [
+        -18,
+        0,
+        2,
+        57
+       ],
+       [
+        -17,
+        0,
+        2,
+        60
+       ],
+       [
+        -21,
+        0,
+        1,
+        63
+       ],
+       [
+        -17,
+        0,
+        1,
+        66
+       ]
+      ],
+      "from": "base",
+      "to": "air",
+      "motes": 8
+     }
+    ],
+    "bursts": [
+     {
+      "f": 54,
+      "at": [
+       -20.0,
+       0.5,
+       2.0
+      ],
+      "colors": [
+       "#9a9a9a",
+       "#6b6b6b",
+       "#c4c4c4"
+      ],
+      "n": 10,
+      "speed": 1.8
+     },
+     {
+      "f": 60,
+      "at": [
+       -19.0,
+       0.5,
+       1.6
+      ],
+      "colors": [
+       "#9a9a9a",
+       "#6b6b6b",
+       "#c4c4c4"
+      ],
+      "n": 10,
+      "speed": 1.8
+     },
+     {
+      "f": 64,
+      "at": [
+       -18.0,
+       0.5,
+       2.0
+      ],
+      "colors": [
+       "#9a9a9a",
+       "#6b6b6b",
+       "#c4c4c4"
+      ],
+      "n": 10,
+      "speed": 1.8
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "07": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -110,
+    "elevation": 10,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -21.5,
+      0.0,
+      4.0
+     ],
+     "facing": 135,
+     "look": [
+      -21.0,
+      0.4,
+      1.5
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "broom",
+     "item": "stick",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "kneel",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "shuffle",
+      "f": 6,
+      "len": 50
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -25.0,
+       1.9,
+       0.6
+      ],
+      "look": [
+       -21.5,
+       1.0,
+       4.0
+      ],
+      "fov": 44,
+      "ease": "inOut"
+     },
+     {
+      "f": 64,
+      "pos": [
+       -24.7,
+       1.85,
+       0.9
+      ],
+      "look": [
+       -21.5,
+       1.0,
+       4.0
+      ],
+      "fov": 42,
+      "ease": "inOut"
+     }
+    ],
+    "bursts": [
+     {
+      "f": 12,
+      "at": [
+       -21.5,
+       0.4,
+       1.4
+      ],
+      "colors": [
+       "#9a9a9a",
+       "#6b6b6b",
+       "#c4c4c4"
+      ],
+      "n": 6,
+      "speed": 1.2
+     },
+     {
+      "f": 30,
+      "at": [
+       -21.2,
+       0.4,
+       1.6
+      ],
+      "colors": [
+       "#9a9a9a",
+       "#6b6b6b",
+       "#c4c4c4"
+      ],
+      "n": 6,
+      "speed": 1.2
+     },
+     {
+      "f": 48,
+      "at": [
+       -21.8,
+       0.4,
+       1.2
+      ],
+      "colors": [
+       "#9a9a9a",
+       "#6b6b6b",
+       "#c4c4c4"
+      ],
+      "n": 6,
+      "speed": 1.2
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "08": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -21.5,
+      0.0,
+      4.0
+     ],
+     "facing": -101.3,
+     "look": "friend"
+    },
+    "friend": {
+     "walk": {
+      "via": [
+       [
+        -17.2,
+        0.0,
+        3.8
+       ],
+       [
+        -18.5,
+        0.0,
+        3.4
+       ]
+      ],
+      "speed": 0.055
+     },
+     "facing": 115,
+     "look": [
+      -21.0,
+      0.5,
+      1.4
+     ],
+     "at": [
+      -17.2,
+      0.0,
+      3.8
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": 14,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "worried"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "shock"
+     },
+     {
+      "kind": "headGrab",
+      "f": 26,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -18.4,
+       1.9,
+       11.5
+      ],
+      "look": [
+       -20.0,
+       1.05,
+       3.7
+      ],
+      "fov": 50,
+      "ease": "inOut"
+     },
+     {
+      "f": 50,
+      "pos": [
+       -18.2,
+       1.95,
+       11.8
+      ],
+      "look": [
+       -20.0,
+       1.0,
+       3.7
+      ],
+      "fov": 48,
+      "ease": "inOut"
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "friend"
+   ]
+  },
+  "09": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -21.5,
+      0.0,
+      4.0
+     ],
+     "facing": -101.3,
+     "look": "friend"
+    },
+    "friend": {
+     "at": [
+      -18.5,
+      0.0,
+      3.4
+     ],
+     "facing": 78.7,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "rose",
+     "block": "poppy",
+     "at": [
+      -22.2,
+      0.0,
+      1.8
+     ],
+     "facing": 0,
+     "scale": 2.6
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "present",
+      "f": 42,
+      "len": 26,
+      "target": [
+       -22.2,
+       0.0,
+       1.8
+      ]
+     }
+    ],
+    "friend": [
+     {
+      "kind": "armsCrossed",
+      "f": 6,
+      "len": 9999
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -18.4,
+       1.9,
+       11.5
+      ],
+      "look": [
+       -20.0,
+       1.0,
+       3.7
+      ],
+      "fov": 50,
+      "ease": "inOut"
+     },
+     {
+      "f": 73,
+      "pos": [
+       -18.2,
+       1.8,
+       11.9
+      ],
+      "look": [
+       -20.0,
+       1.0,
+       3.7
+      ],
+      "fov": 46,
+      "ease": "inOut"
+     }
+    ],
+    "props": {
+     "rose": [
+      {
+       "f": 0,
+       "at": [
+        -22.2,
+        0.0,
+        1.8
+       ],
+       "hidden": true
+      },
+      {
+       "f": 42,
+       "at": [
+        -22.2,
+        0.0,
+        1.8
+       ],
+       "hidden": false
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": 42,
+      "at": [
+       -22.2,
+       1.2,
+       1.8
+      ],
+      "colors": [
+       "#ff3d3d",
+       "#ffb0a0",
+       "#3f7a2f"
+      ],
+      "n": 14,
+      "speed": 2.0
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "friend"
+   ]
+  },
+  "10": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "face_closeup",
+    "subject": "friend",
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -21.5,
+      0.0,
+      4.0
+     ],
+     "facing": -101.3
+    },
+    "friend": {
+     "at": [
+      -18.5,
+      0.0,
+      3.4
+     ],
+     "facing": 113.4,
+     "look": [
+      -22.2,
+      0.0,
+      1.8
+     ]
+    }
+   },
+   "acts": {
+    "friend": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 26,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -20.9,
+       1.52,
+       2.6
+      ],
+      "look": [
+       -18.5,
+       1.5,
+       3.4
+      ],
+      "fov": 40,
+      "ease": "inOut"
+     },
+     {
+      "f": 55,
+      "pos": [
+       -20.7,
+       1.5,
+       2.7
+      ],
+      "look": [
+       -18.5,
+       1.5,
+       3.4
+      ],
+      "fov": 36,
+      "ease": "inOut"
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "friend"
+   ]
+  },
+  "11": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -21.5,
+      0.0,
+      4.0
+     ],
+     "facing": -101.3,
+     "look": "friend"
+    },
+    "friend": {
+     "at": [
+      -18.5,
+      0.0,
+      3.4
+     ],
+     "facing": 78.7,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "friend": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 9999
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "shock"
+     },
+     {
+      "kind": "headDrop",
+      "f": 26,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -18.5,
+       1.9,
+       11.6
+      ],
+      "look": [
+       -20.0,
+       1.0,
+       3.7
+      ],
+      "fov": 50,
+      "ease": "inOut"
+     },
+     {
+      "f": 66,
+      "pos": [
+       -18.3,
+       1.85,
+       12.0
+      ],
+      "look": [
+       -20.0,
+       1.0,
+       3.7
+      ],
+      "fov": 47,
+      "ease": "inOut"
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "friend"
+   ]
+  },
+  "12": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -21.5,
+      0.0,
+      4.0
+     ],
+     "facing": -101.3,
+     "look": "friend"
+    },
+    "friend": {
+     "walk": {
+      "via": [
+       [
+        -18.5,
+        0.0,
+        3.4
+       ],
+       [
+        -15.6,
+        0.0,
+        4.2
+       ],
+       [
+        -14.8,
+        0.0,
+        4.8
+       ]
+      ],
+      "speed": 0.06
+     },
+     "facing": -40,
+     "at": [
+      -18.5,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 6,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -17.6,
+       2.5,
+       15.5
+      ],
+      "look": [
+       -20.0,
+       1.0,
+       3.7
+      ],
+      "fov": 55,
+      "ease": "inOut"
+     },
+     {
+      "f": 38,
+      "pos": [
+       -17.3,
+       2.55,
+       15.8
+      ],
+      "look": [
+       -20.0,
+       1.0,
+       3.7
+      ],
+      "fov": 52,
+      "ease": "inOut"
+     }
+    ],
+    "tags": [
+     "exit:friend@28-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "friend"
+   ]
+  },
+  "13": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 8,
+    "elevation": 26,
+    "fov": 48,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.5,
+      0.0,
+      3.5
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "poppy-hand",
+     "item": "poppy",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 9999
+     },
+     {
+      "kind": "headDrop",
+      "f": 4,
+      "len": 60
+     },
+     {
+      "kind": "wriggle",
+      "f": 16,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "_scene"
+    ],
+    "bursts": [
+     {
+      "f": 24,
+      "at": [
+       0.5,
+       0.6,
+       3.5
+      ],
+      "colors": [
+       "#ff5a3a",
+       "#b03a2e",
+       "#5a3a2e"
+      ],
+      "n": 6,
+      "speed": 1.4
+     },
+     {
+      "f": 44,
+      "at": [
+       0.5,
+       0.6,
+       3.5
+      ],
+      "colors": [
+       "#ff5a3a",
+       "#b03a2e",
+       "#5a3a2e"
+      ],
+      "n": 6,
+      "speed": 1.4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "14": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "elevation": 12,
+    "fov": 38,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.5,
+      0.0,
+      3.5
+     ],
+     "facing": 0
+    }
+   },
+   "props": [
+    {
+     "id": "poppy-hand",
+     "item": "poppy",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 22,
+      "eout": 12
+     },
+     {
+      "kind": "lookHands",
+      "f": 12,
+      "len": 40
+     },
+     {
+      "kind": "headDrop",
+      "f": 28,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": 20,
+      "at": [
+       0.5,
+       1.1,
+       3.5
+      ],
+      "colors": [
+       "#ff5a3a",
+       "#b03a2e",
+       "#5a3a2e"
+      ],
+      "n": 5,
+      "speed": 1.2
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "15": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 57,
+    "elevation": 7,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.5,
+        0.0,
+        3.5
+       ],
+       [
+        4.4,
+        0.0,
+        4.0
+       ]
+      ],
+      "speed": 0.055
+     },
+     "facing": -80,
+     "look": [
+      12.0,
+      1.0,
+      1.0
+     ],
+     "at": [
+      0.5,
+      0.0,
+      3.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "sigh",
+      "f": 10,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 26,
+      "expr": "neutral"
+     },
+     {
+      "kind": "nod",
+      "f": 34,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "16": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": -155,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      13.0,
+      0.0,
+      2.3
+     ],
+     "facing": 180,
+     "look": [
+      13.0,
+      0.6,
+      0.2
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "paper-hero",
+     "item": "paper",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "kneel",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "reach",
+      "f": 36,
+      "len": 12,
+      "target": [
+       13.0,
+       0.3,
+       1.3
+      ]
+     },
+     {
+      "kind": "headDrop",
+      "f": 50,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "paper-hero"
+      },
+      {
+       "f": 44,
+       "item": null
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "paper",
+      "from": [
+       13.0,
+       1.0,
+       2.3
+      ],
+      "land": [
+       13.0,
+       0.2,
+       1.2
+      ],
+      "f": 44,
+      "toss": 3
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "17": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "azimuth": 20,
+    "elevation": 8,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        13.0,
+        0.0,
+        2.3
+       ],
+       [
+        13.0,
+        0.0,
+        4.6
+       ]
+      ],
+      "speed": 0.04
+     },
+     "facing": 0,
+     "look": [
+      13.0,
+      0.8,
+      0.2
+     ],
+     "at": [
+      13.0,
+      0.0,
+      2.3
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 30
+     },
+     {
+      "kind": "sigh",
+      "f": 28,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "no_auto_talk": true,
+    "items": [
+     {
+      "item": "paper",
+      "from": [
+       13.0,
+       0.2,
+       1.2
+      ],
+      "land": [
+       13.0,
+       0.2,
+       1.2
+      ],
+      "f": 0,
+      "toss": 1
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "18": {
+   "set": "scene-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 4,
+    "fov": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      12.6,
+      0.0,
+      2.6
+     ],
+     "facing": 159.4,
+     "look": [
+      12,
+      0,
+      1
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 33,
+      "expr": "shock"
+     },
+     {
+      "kind": "kneel",
+      "f": 37,
+      "len": 9999
+     },
+     {
+      "kind": "expr",
+      "f": 47,
+      "expr": "happy_tears"
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       4.6,
+       1.8,
+       2.6
+      ],
+      "look": [
+       12.6,
+       1.0,
+       2.6
+      ],
+      "fov": 46,
+      "ease": "inOut"
+     },
+     {
+      "f": 60,
+      "pos": [
+       4.2,
+       1.75,
+       2.8
+      ],
+      "look": [
+       12.6,
+       1.0,
+       2.6
+      ],
+      "fov": 42,
+      "ease": "inOut"
+     }
+    ],
+    "waves": [
+     {
+      "cells": [
+       [
+        12,
+        0,
+        1,
+        27
+       ]
+      ],
+      "from": "air",
+      "to": "base"
+     }
+    ],
+    "bursts": [
+     {
+      "f": 33,
+      "at": [
+       12.5,
+       0.5,
+       1.5
+      ],
+      "colors": [
+       "#ffffff",
+       "#e8e8ff",
+       "#c8c8d8"
+      ],
+      "n": 12,
+      "speed": 1.6
+     }
+    ],
+    "items": [
+     {
+      "item": "paper",
+      "from": [
+       13.0,
+       0.2,
+       1.2
+      ],
+      "land": [
+       13.0,
+       0.2,
+       1.2
+      ],
+      "f": 0,
+      "toss": 1
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "19": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      11.0,
+      0.0,
+      4.2
+     ],
+     "facing": -112.6,
+     "look": "friend"
+    },
+    "friend": {
+     "at": [
+      13.4,
+      0.0,
+      3.2
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "tulip",
+     "item": "white_tulip",
+     "heldBy": "friend"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "wave",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy_tears"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "kneel",
+      "f": 0,
+      "len": 16
+     },
+     {
+      "kind": "present",
+      "f": 22,
+      "len": 30,
+      "target": [
+       11.5,
+       1.2,
+       4.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       18.2,
+       1.9,
+       9.4
+      ],
+      "look": [
+       12.2,
+       1.1,
+       3.7
+      ],
+      "fov": 50,
+      "ease": "inOut"
+     },
+     {
+      "f": 64,
+      "pos": [
+       18.4,
+       1.95,
+       9.7
+      ],
+      "look": [
+       12.2,
+       1.05,
+       3.7
+      ],
+      "fov": 47,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "friend"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "friend"
+   ]
+  },
+  "20": {
+   "set": "scene-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:hero,friend",
+    "headroom": 0.28,
+    "azimuth": 8,
+    "elevation": 10,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -19.4,
+      0.0,
+      3.4
+     ],
+     "facing": 0,
+     "look": "cam"
+    },
+    "friend": {
+     "at": [
+      -16.8,
+      0.0,
+      3.6
+     ],
+     "facing": 0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 9999
+     }
+    ],
+    "friend": [
+     {
+      "kind": "nod",
+      "f": 30,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "waves": [
+     {
+      "cells": [
+       [
+        -22,
+        0,
+        2,
+        4
+       ],
+       [
+        -21,
+        0,
+        2,
+        10
+       ],
+       [
+        -20,
+        0,
+        2,
+        15
+       ],
+       [
+        -19,
+        0,
+        2,
+        21
+       ],
+       [
+        -18,
+        0,
+        2,
+        27
+       ],
+       [
+        -17,
+        0,
+        2,
+        33
+       ],
+       [
+        -21,
+        0,
+        1,
+        38
+       ],
+       [
+        -17,
+        0,
+        1,
+        44
+       ]
+      ],
+      "from": "air",
+      "to": "base"
+     }
+    ],
+    "bursts": [
+     {
+      "f": 24,
+      "at": [
+       -19.0,
+       0.6,
+       2.0
+      ],
+      "colors": [
+       "#ff5a3a",
+       "#ffd1c4",
+       "#5a8f3a"
+      ],
+      "n": 14,
+      "speed": 2.2
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "friend"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "friend"
+   ]
+  }
+ }
+}

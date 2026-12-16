@@ -1,0 +1,53 @@
+{
+  "defaultSet": "scene-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "scene-day",
+    "02": "scene-day",
+    "03": "scene-day",
+    "04": "scene-day",
+    "05": "scene-day",
+    "06": "scene-night",
+    "07": "scene-night",
+    "08": "scene-night",
+    "09": "scene-night",
+    "10": "scene-night",
+    "11": "scene-night",
+    "12": "scene-night",
+    "13": "scene-night",
+    "14": "scene-night",
+    "15": "scene-night",
+    "16": "scene-night",
+    "17": "scene-night",
+    "18": "scene-night",
+    "19": "scene-day",
+    "20": "scene-day"
+  },
+  "spots": {
+    "hero": [
+      -19.0,
+      0.0,
+      4.5
+    ],
+    "friend": [
+      -15.6,
+      0.0,
+      4.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "film": "in-this-town-every-apology-grows-a-flower",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "06", "mood": "dark", "gain": 0},
+      {"from": "09", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -2},
+      {"from": "13", "mood": "drone", "gain": -3},
+      {"from": "16", "mood": "hope", "gain": -2},
+      {"from": "19", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "05", "bed": "village"},
+    {"from": "06", "to": "18", "bed": "night"},
+    {"from": "19", "to": "20", "bed": "village"}
+  ],
+  "sfx": [
+    {"cue": "03", "sfx": "pop"},
+    {"cue": "04", "sfx": "crack"},
+    {"cue": "06", "sfx": "sting"},
+    {"cue": "09", "sfx": "sparkle"},
+    {"cue": "12", "sfx": "swish"},
+    {"cue": "16", "sfx": "swish"},
+    {"cue": "18", "sfx": "chime"},
+    {"cue": "19", "sfx": "chime"},
+    {"cue": "20", "sfx": "ding"}
+  ]
+}

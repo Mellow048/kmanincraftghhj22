@@ -1059,7 +1059,7 @@ def auto(sid, prefix=None):
             for ak, av in raw_res["acts"].items():
                 merged_acts[ak] = merged_acts.get(ak, []) + list(av)
             raw_res["acts"] = merged_acts
-        from . import director_contract as _dc
+        import director_contract as _dc  # lives in scripts/, next to this package
         for _err in _dc.validate_fx_props(raw_res):
             raise ValueError(f"shot {sid}: {_err}")
         for _err in _dc.validate_block_props(raw_res):
