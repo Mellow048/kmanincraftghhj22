@@ -40,7 +40,7 @@
         "mood": "sad",
         "track": "assets/music/in_this_town_sad.m4a",
         "loop": false,
-        "gain": 1.2
+        "gain": -2.5
       }
     ]
   },
@@ -86,7 +86,8 @@
       "sfx": "step_stone",
       "word": "hauled",
       "repeat": 2,
-      "every": 0.3
+      "every": 0.3,
+      "trim": 2
     },
     {
       "cue": "03",
@@ -116,7 +117,8 @@
     {
       "cue": "08",
       "sfx": "thud",
-      "word": "shut"
+      "word": "shut",
+      "trim": 3
     },
     {
       "cue": "09",
@@ -170,7 +172,8 @@
     {
       "cue": "20",
       "sfx": "zip",
-      "word": "chased"
+      "word": "chased",
+      "trim": 3
     },
     {
       "cue": "21",
