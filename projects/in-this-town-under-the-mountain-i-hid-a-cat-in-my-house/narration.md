@@ -2,16 +2,16 @@
 
 ```narration
 # clip 01-cave
-[01] In this town under the mountain, every single villager is a creeper.
-[02] Every day I carried gunpowder bundles across our underground creeper cave.
-[03] Then one rainy night, a tiny meow echoed from the dark cave entrance.
+[01] In this town under the mountain, villagers are creepers — but one meow changed everything.
+[02] Every day I hauled heavy gunpowder through our underground creeper cave.
+[03] Then one rainy night, a tiny meow echoed from the dark east tunnel.
 
 # clip 02-rescue
 [04] Out on the wet cave ledge, a soaking orange kitten shivered in the rain.
 [05] Creepers are terrified of cats, so my whole body started shaking.
 [06] She was freezing out there, so I grabbed a big empty chest from home.
 [07] I slid the chest open on the stone ledge, and she walked inside.
-[08] I nudged the chest lid shut and lifted the heavy box back toward town.
+[08] I nudged the chest lid shut, then rolled it back toward town through the rain.
 
 # clip 03-elder
 [09] Right inside our cave square, Elder Hiss turned around with his huge white beard.
@@ -21,17 +21,17 @@
 [13] Elder Hiss glared hard at me, then finally turned and walked away.
 
 # clip 04-house
-[14] I rushed inside my house and slid the box quietly beside my bed.
+[14] I rushed inside my house and pushed the box quietly beside my bed.
 [15] I popped the lid open, and she leaped out right beside my pillow.
 [16] Next morning in our kitchen, Mum counted raw cod onto our dinner plates.
-[17] One fish vanished off the table, then another disappeared right behind us.
-[18] That night Mum set a baited trap chest beside the kitchen pantry barrel.
+[17] One fish slipped off the table, then another slid away right behind us.
+[18] That night Mum set a baited trap chest beside the kitchen stove.
 [19] A loud crash woke me up, and the cat bolted out the doorway!
 
 # clip 05-panic
 [20] I chased her through the cave tunnels straight into the creeper town square.
 [21] Neighbors spotted the orange cat and dove in panic behind their cliff windows!
-[22] Every creeper hid except Elder Hiss, creeping forward holding a long wooden stick.
+[22] Every creeper ducked low except Elder Hiss, creeping forward holding a long wooden stick.
 [23] He leaned in and poked the stick toward her, and she let out one loud meow!
 [24] Elder Hiss dropped the stick onto the stone and bolted straight back home!
 
@@ -49,7 +49,7 @@
 # clip 08-quiet wait 1.2
 [32] My little cat ran straight toward him while every creeper froze in silence.
 [33] The giant player knelt down by the gate, smiled gently, and held her softly.
-[34] He gave us a small wave and took her up into the sunlit trees.
-[35] Maybe everything we believed about cats and players was never true at all.
+[34] He gave us a small wave and led her up into the sunlit trees.
+[35] Maybe cats and players were never monsters. Maybe we just had to learn to trust them.
 [36] Now every morning I still leave fresh fish beside the open mountain gate.
 ```

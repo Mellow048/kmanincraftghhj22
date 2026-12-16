@@ -19,6 +19,7 @@ ROOT = PROJ.parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from filmkit import Film  # noqa: E402
+from prefabs import chest_carry_slide, visible_bed, visible_chest  # noqa: E402
 
 CAST = {
     "kid": {"mob": "creeper", "baby": True, "h": 0.9},
@@ -27,11 +28,11 @@ CAST = {
     "adult1": {"mob": "creeper", "h": 1.9},
     "adult2": {"mob": "creeper", "h": 1.9},
     "bigcrp": {"mob": "creeper", "h": 2.1, "scale": 1.12},
-    "brother": {"mob": "creeper", "h": 2.0},
+    "brother": {"mob": "creeper", "h": 2.0, "scale": 1.07},
     "playerkid": {"mob": "player", "skin": "wide/itt_red", "h": 2.3, "scale": 1.3},
     "pastplayer": {"mob": "player", "skin": "wide/itt_red", "h": 1.9},
     "cat": {"mob": "cat", "variant": "entity/cat/red", "h": 0.62},
-    "flashcat": {"mob": "cat", "variant": "entity/cat/red", "h": 0.62},
+    "flashcat": {"mob": "cat", "variant": "entity/cat/tabby", "h": 0.62},
 }
 
 C, H, M, F, MD = "cave", "house-int", "mouth", "cave-flashback", "mouth-day"
@@ -62,12 +63,15 @@ def build(proj_dir: Path) -> None:
               "elder": [{"kind": "nod", "f": 14, "len": 24}],
               "adult1": [{"kind": "nod", "f": 18, "len": 20}],
               "adult2": [{"kind": "bounce", "f": 22, "n": 1, "every": 1, "hop": 0.12}]},
-        props=[{"id": "powder", "item": "gunpowder", "heldBy": "kid"}],
-        cam=dict(fov=64, fov_to=58, elevation=11, elevation_to=8, azimuth=-14, azimuth_to=6))
+        cam=dict(fov=64, fov_to=58, elevation=11, elevation_to=8, azimuth=-14, azimuth_to=6),
+        sub_shots=[
+            {"shot": "wide", "subject": f.point([0.0, 1.4, 1.0], h=3.6), "start": 0, "end": "@meow", "azimuth": -14, "azimuthTo": -2, "elevation": 11, "fov": 64, "fovTo": 60},
+            {"shot": "wide", "subject": {"targets": ["kid", "mum", "elder", "adult1", "adult2"], "pad": 1.6}, "start": "@meow", "end": "end", "azimuth": 8, "azimuthTo": -4, "elevation": 9, "fov": 62, "fovTo": 56, "headroom": 0.28},
+        ])
 
     # 02 Carrying gunpowder across underground village past waterfall/homes
     f.shot("02", set_name=C, subject="kid", shot="three_quarter", fit=False,
-        card="Tracking kid carrying gunpowder across stone cavern square past neighbor creepers",
+        card="Tracking kid walking past heaped gunpowder across stone cavern square",
         figs={
             "kid": f.walk("kid", [5.2, 0.0, 2.2], frames=58, look="adult2"),
             "adult2": {"at": "prev", "facing": 35, "look": "kid"},
@@ -77,8 +81,16 @@ def build(proj_dir: Path) -> None:
               "elder": [{"kind": "nod", "f": 14, "len": 20}],
               "adult1": [{"kind": "nod", "f": 18, "len": 20}],
               "adult2": [{"kind": "nod", "f": 24, "len": 18}]},
-        props=[{"id": "powder", "item": "gunpowder", "heldBy": "kid"}],
-        cam=dict(fov=52, fov_to=47, elevation=10, elevation_to=6, azimuth=-26, azimuth_to=-6))
+        raw={"items": [
+            {"item": "gunpowder", "size": 1.4, "spin": 0, "f": 0, "from": [3.6, 0.02, 1.8], "land": [3.6, 0.02, 1.8]},
+            {"item": "gunpowder", "size": 1.2, "spin": 0, "f": 0, "from": [4.1, 0.02, 1.3], "land": [4.1, 0.02, 1.3]},
+            {"item": "gunpowder", "size": 1.1, "spin": 0, "f": 0, "from": [3.2, 0.02, 1.2], "land": [3.2, 0.02, 1.2]},
+        ]},
+        cam=dict(fov=52, fov_to=47, elevation=10, elevation_to=6, azimuth=-26, azimuth_to=-6),
+        sub_shots=[
+            {"shot": "three_quarter", "subject": "kid", "start": 0, "end": "@gunpowder", "azimuth": -26, "azimuthTo": -12, "fov": 52, "fovTo": 48},
+            {"shot": "wide", "subject": "kid", "start": "@gunpowder", "end": "end", "azimuth": 6, "azimuthTo": -4, "fov": 56, "fovTo": 52},
+        ])
 
     # 03 Faint meow echoes from east cave entrance arch
     f.shot("03", set_name=C, subject="kid", shot="medium", fit=False,
@@ -91,8 +103,11 @@ def build(proj_dir: Path) -> None:
               "elder": [{"kind": "nod", "f": 10, "len": 18}],
               "adult1": [{"kind": "nod", "f": 14, "len": 18}],
               "adult2": [{"kind": "nod", "f": 18, "len": 18}]},
-        props=[{"id": "powder", "item": "gunpowder", "heldBy": "kid"}],
-        cam=dict(fov=46, fov_to=41, elevation=8, elevation_to=5, azimuth=-34, azimuth_to=-18))
+        cam=dict(fov=46, fov_to=41, elevation=8, elevation_to=5, azimuth=-34, azimuth_to=-18),
+        sub_shots=[
+            {"shot": "closeup", "subject": "kid", "start": 0, "end": "@meow", "azimuth": -34, "azimuthTo": -18, "elevation": 8, "fov": 46, "fovTo": 42},
+            {"shot": "wide", "subject": {"targets": ["kid", "mum", "elder", "adult1", "adult2"], "pad": 1.6}, "start": "@meow", "end": "end", "azimuth": -6, "azimuthTo": 6, "elevation": 8, "fov": 62, "fovTo": 56, "headroom": 0.28},
+        ])
 
     # 04 Out on wet cave ledge, soaking orange kitten shivering in pouring rain
     f.place("cat", [-2.6, 0.0, 2.3], facing=-25, look="cam", set_name=M)
@@ -101,7 +116,11 @@ def build(proj_dir: Path) -> None:
         figs={"cat": {"at": [-2.6, 0.0, 2.3], "facing": -25, "look": "cam"}},
         acts={"cat": [{"kind": "sit", "f": 0}, {"kind": "twitch", "f": "@shivered", "len": 46}]},
         raw=dict(RAIN),
-        cam=dict(fov=42, fov_to=37, min_d=2.6, elevation=10, elevation_to=6, azimuth=-16, azimuth_to=4))
+        cam=dict(fov=42, fov_to=37, min_d=2.6, elevation=10, elevation_to=6, azimuth=-16, azimuth_to=4),
+        sub_shots=[
+            {"shot": "closeup", "subject": "cat", "start": 0, "end": "@shivered", "azimuth": -16, "azimuthTo": -2, "fov": 42, "fovTo": 38},
+            {"shot": "three_quarter", "subject": "cat", "start": "@shivered", "end": "end", "azimuth": 24, "azimuthTo": 10, "fov": 46, "fovTo": 42},
+        ])
 
     # 05 Creepers terrified of cats: kid's whole body shaking in fear
     f.place("kid", [1.0, 0.0, 2.3], facing=78, look="cat", set_name=M, cut=True)
@@ -117,21 +136,23 @@ def build(proj_dir: Path) -> None:
         raw=dict(RAIN),
         cam=dict(fov=48, fov_to=43, elevation=10, elevation_to=6, azimuth=20, azimuth_to=4))
 
-    # 06 Quick trip INDOORS (house-int bedroom West!) -> actually picks up empty chest into arms!
-    f.place("kid", [-7.2, 0.0, -2.5], facing=85, look=[-9.2, 0.5, -2.5], set_name=H)
+    # 06 Quick trip INDOORS (house-int bedroom West!) -> reaches for a real 3D chest beside the bed!
+    f.place("kid", [-7.2, 0.0, -2.5], facing=85, look=[-9.5, 0.5, -2.5], set_name=H)
     f.shot("06", set_name=H, scene=True, subject="kid", shot="medium", fit=False,
-        card="Inside cozy bedroom: kid reaches and hoists empty chest into arms beside bed",
-        figs={"kid": f.walk("kid", [-8.0, 0.0, -2.5], frames=24, look=[-9.2, 0.5, -2.5], set_name=H)},
-        acts={"kid": [{"kind": "reach", "f": 6, "target": [-9.2, 0.5, -2.5], "len": 14},
+        card="Inside cozy bedroom: kid reaches for a real visible chest beside the 3D bed",
+        figs={"kid": f.walk("kid", [-8.1, 0.0, -2.5], frames=24, look=[-9.5, 0.5, -2.5], set_name=H)},
+        acts={"kid": [{"kind": "reach", "f": 6, "target": [-9.5, 0.5, -2.5], "len": 14},
                       {"kind": "lift", "f": "@grabbed", "len": 26},
                       {"kind": "expr", "f": 0, "expr": "worried"}]},
-        props=[{"id": "box-hold", "item": "barrel", "heldBy": "kid", "scale": 1.3}],
-        raw={
-            "held": {"kid": [{"f": 0, "item": None}, {"f": "@grabbed", "item": "box-hold", "pop": True}]},
-            "items": [{"item": "barrel", "size": 1.65, "spin": 0, "f": 0, "from": [-9.2, 0.0, -2.5], "land": [-9.2, 0.0, -2.5],
-                       "pickup": {"by": "kid", "f": "@grabbed", "len": 6}}],
-        },
-        cam=dict(fov=52, fov_to=46, min_d=4.0, elevation=14, elevation_to=10, azimuth=-22, azimuth_to=-6))
+        raw={"blockProps": [
+            visible_chest([-9.5, 0.0, -2.5], facing=0, scale=1.0),
+            visible_bed([-11.0, 0.0, -4.6], facing=180),
+        ]},
+        cam=dict(fov=52, fov_to=46, min_d=4.0, elevation=14, elevation_to=10, azimuth=-22, azimuth_to=-6),
+        sub_shots=[
+            {"shot": "medium", "subject": "kid", "start": 0, "end": "@grabbed", "azimuth": -22, "azimuthTo": -8, "elevation": 14, "fov": 52, "fovTo": 47},
+            {"shot": "medium", "subject": {"targets": ["kid", {"at": [-9.5, 0.0, -2.5], "h": 1.2}], "pad": 1.2}, "start": "@grabbed", "end": "end", "azimuth": 8, "azimuthTo": -6, "elevation": 12, "fov": 50, "fovTo": 44, "headroom": 0.28},
+        ])
 
     # 07 Back at cave mouth: raw.chests `[-1, 0, 2]` (center `[-0.5, 0, 2.5]`) opens, cat JUMPS STRAIGHT UP BEFORE entering!
     f.place("cat", [-2.6, 0.0, 2.5], facing=-85, look=[-0.5, 0.6, 2.5], set_name=M, cut=True)
@@ -149,29 +170,33 @@ def build(proj_dir: Path) -> None:
         },
         acts={"cat": [{"kind": "bounce", "f": "@walked", "n": 1, "every": 1, "hop": 0.18},
                       {"kind": "sit", "f": "end-6"}],
-              "kid": [{"kind": "reach", "f": 0, "target": [-0.5, 0.5, 2.5], "len": 16}]},
+              "kid": [{"kind": "reach", "f": 0, "target": [-0.5, 0.5, 2.5], "len": 16},
+                      {"kind": "twitch", "f": 0, "len": 22},
+                      {"kind": "expr", "f": 0, "expr": "worried"}]},
         raw={**RAIN, "tags": ["airborne:cat@0-end"],
              "chests": [{"at": [-1, 0, 2], "facing": "west", "open": [[0, 0.0], ["@open", 0.9]]}]},
         cam=dict(fov=58, fov_to=52, min_d=5.2, elevation=20, elevation_to=16, azimuth=-14, azimuth_to=2))
 
-    # 08 Nudged chest lid shut (`0.9->0.0`), LIFTED heavy box into arms (`held` + `items`) & walks East toward town!
-    f.shot("08", set_name=M, subject="kid", shot="medium", fit=False,
-        card="Chest lid shuts over cat; kid lifts heavy box into arms & carries it East toward gate",
+    # 08 Chest lid shut; kid rolls the real 3D chest East toward town through the rain
+    f.place("kid", [-1.8, 0.0, 2.5], facing=-90, look=[0.2, 0.5, 2.5], set_name=M, cut=True)
+    f.shot("08", set_name=M, cut=True, subject="kid", shot="medium", fit=False,
+        card="Chest lid shut; kid rolls the visible chest East toward the cave gate",
         figs={
-            "kid": f.walk("kid", [0.4, 0.0, 2.5], frames=48, look=[-0.5, 0.8, 2.5]),
+            "kid": f.walk("kid", [2.0, 0.0, 2.5], frames=48, look=[3.0, 0.8, 2.5], set_name=M),
             "cat": {"at": [-0.5, 0.62, 2.5], "facing": -20, "hidden": True},
         },
-        acts={"kid": [{"kind": "tap", "f": "@shut", "target": [-0.5, 0.6, 2.5], "len": 14},
-                      {"kind": "lift", "f": "@lifted", "len": 28}]},
-        props=[{"id": "box-carry", "item": "barrel", "heldBy": "kid", "scale": 1.3}],
+        acts={"kid": [{"kind": "tap", "f": 0, "target": [-0.5, 0.6, 2.5], "len": 14},
+                      {"kind": "reach", "f": 6, "target": [0.6, 0.5, 2.5], "len": 24}]},
         raw={
             **RAIN,
             "tags": ["ignore:cat@0-end"],
-            "held": {"kid": [{"f": 0, "item": None}, {"f": "@lifted", "item": "box-carry", "pop": True}]},
-            "items": [{"item": "barrel", "size": 1.65, "spin": 0, "f": 0, "from": [-0.5, 0.0, 2.5], "land": [-0.5, 0.0, 2.5],
-                       "pickup": {"by": "kid", "f": "@lifted", "len": 6}}],
+            "blockProps": [chest_carry_slide("box-carry", [-0.5, 0.0, 2.5], [3.0, 0.0, 2.5], f=4, len=38, facing=0, scale=1.0)],
         },
-        cam=dict(fov=48, fov_to=43, elevation=14, elevation_to=9, azimuth=-18, azimuth_to=4))
+        cam=dict(fov=48, fov_to=43, elevation=14, elevation_to=9, azimuth=-18, azimuth_to=4),
+        sub_shots=[
+            {"shot": "medium", "subject": "kid", "start": 0, "end": "@shut", "azimuth": -18, "azimuthTo": -6, "elevation": 14, "fov": 48, "fovTo": 44},
+            {"shot": "wide", "subject": f.point([1.4, 0.8, 2.5], h=2.4, facing=0), "start": "@shut", "end": "end", "azimuth": 14, "azimuthTo": 2, "elevation": 10, "fov": 54, "fovTo": 48},
+        ])
 
     # ================= ACT II: ELDER HISS & WHITE BEARD DIALOGUE (ZERO TELEPORTS!) =================
     # 09 Right in cavern square: bearded Elder Hiss (`beard=True`) turns around facing Kid + box
@@ -184,11 +209,16 @@ def build(proj_dir: Path) -> None:
             "kid": {"at": [1.4, 0.0, 2.4], "facing": -85, "look": "elder"},
         },
         acts={"elder": [{"kind": "doubleTake", "f": "@turned", "len": 24},
+                        {"kind": "reach", "f": 8, "target": [1.4, 1.0, 2.4], "len": 26},
                         {"kind": "expr", "f": "@turned", "expr": "angry"}],
               "kid": [{"kind": "twitch", "f": 8, "len": 30},
                       {"kind": "expr", "f": 8, "expr": "worried"}]},
         props=[{"id": "bigbox", "chest": True, "at": [2.8, 0.0, 2.4], "facing": -20, "scale": 0.95, "open": 0.0}],
-        cam=dict(fov=48, fov_to=43, elevation=9, elevation_to=6, azimuth=-18, azimuth_to=-4))
+        cam=dict(fov=48, fov_to=43, elevation=9, elevation_to=6, azimuth=-18, azimuth_to=-4),
+        sub_shots=[
+            {"shot": "medium", "subject": "elder", "start": 0, "end": "@turned", "azimuth": -18, "azimuthTo": -4, "elevation": 9, "fov": 48, "fovTo": 44},
+            {"shot": "two_shot", "subject": {"targets": ["kid", "elder"], "pad": 1.3}, "start": "@turned", "end": "end", "azimuth": 12, "azimuthTo": -2, "elevation": 8, "fov": 56, "fovTo": 50, "headroom": 0.30},
+        ])
 
     # 10 Continuous dialogue (`cut=False`, zero teleport): Elder asks squinting down at box lid!
     f.shot("10", set_name=C, subject="two:elder,kid", shot="two_shot", fit=False, speak="elder",
@@ -215,7 +245,11 @@ def build(proj_dir: Path) -> None:
                       {"kind": "badge", "f": "@soft", "badge": "?", "len": 26}]},
         props=[{"id": "bigbox", "chest": True, "at": [2.8, 0.0, 2.4], "facing": -20, "scale": 0.95, "open": 0.0}],
         raw={"bursts": [{"f": "@soft", "at": [2.8, 0.95, 2.4], "colors": ["#ffd860", "#ffffff"], "n": 10}]},
-        cam=dict(fov=50, fov_to=45, min_d=4.4, elevation=8, elevation_to=5, azimuth=16, azimuth_to=-4))
+        cam=dict(fov=50, fov_to=45, min_d=4.4, elevation=8, elevation_to=5, azimuth=16, azimuth_to=-4),
+        sub_shots=[
+            {"shot": "ots_right", "subject": "two:kid,elder", "start": 0, "end": "@soft", "azimuth": 16, "azimuthTo": 4, "elevation": 8, "fov": 50, "fovTo": 46},
+            {"shot": "three_quarter", "subject": "kid", "start": "@soft", "end": "end", "azimuth": -14, "azimuthTo": -2, "elevation": 7, "fov": 48, "fovTo": 44},
+        ])
 
     # 12 Continuous (`cut=False`! Zero teleport): tight sub_shots switching Elder <-> Kid!
     f.shot("12", set_name=C, subject="two:elder,kid", shot="medium", fit=False, speak=["elder", "kid"],
@@ -228,8 +262,8 @@ def build(proj_dir: Path) -> None:
               "kid": [{"kind": "talk", "f": "@That", "len": "end"}, {"kind": "expr", "f": "@That", "expr": "worried"}]},
         props=[{"id": "bigbox", "chest": True, "at": [2.8, 0.0, 2.4], "facing": -20, "scale": 0.95, "open": 0.0}],
         sub_shots=[
-            {"shot": "three_quarter", "subject": "elder", "start": 0, "end": "@That", "azimuth": -36, "azimuthTo": -20, "fov": 50, "fovTo": 46, "elevation": 8},
-            {"shot": "two_shot", "move": "cut", "subject": "two:kid,elder", "start": "@That", "end": "end", "azimuth": 26, "azimuthTo": 10, "fov": 50, "fovTo": 46, "elevation": 8},
+            {"shot": "medium", "subject": {"targets": ["elder", "kid"], "pad": 1.2}, "start": 0, "end": "@That", "azimuth": -14, "azimuthTo": -4, "fov": 50, "fovTo": 46, "elevation": 8, "headroom": 0.28},
+            {"shot": "two_shot", "move": "cut", "subject": {"targets": ["kid", "elder"], "pad": 1.3}, "start": "@That", "end": "end", "azimuth": 16, "azimuthTo": 4, "fov": 52, "fovTo": 46, "elevation": 8, "headroom": 0.28},
         ])
 
     # 13 Elder glares & walks North-East along clear z=0.5 terrace (never touching chest at z=2.4!)
@@ -249,16 +283,17 @@ def build(proj_dir: Path) -> None:
         cam=dict(fov=54, fov_to=49, min_d=5.2, elevation=10, elevation_to=7, azimuth=-14, azimuth_to=4))
 
     # ================= ACT III: BEDROOM (West Wing x=-9) -> KITCHEN (East Wing x=+8) =================
-    # 14 Kid rushes into West Bedroom pushing/sliding box (`raw.items` slide) quietly right beside red bed (`x=-9.2`)!
-    f.place("kid", [-5.4, 0.0, -1.6], facing=105, look=[-9.2, 0.4, -2.5], set_name=H, cut=True)
+    # 14 Kid rushes into West Bedroom pushing a real visible chest quietly beside the 3D bed
+    f.place("kid", [-5.4, 0.0, -1.6], facing=105, look=[-9.5, 0.4, -2.5], set_name=H, cut=True)
     f.shot("14", set_name=H, scene=True, subject="kid", shot="wide", fit=False,
-        card="Inside house West bedroom: kid rushes up & slides closed box quietly beside red bed",
-        figs={"kid": f.walk("kid", [-7.8, 0.0, -2.3], frames=32, look=[-9.2, 0.4, -2.5], set_name=H)},
-        acts={"kid": [{"kind": "reach", "f": "@slid", "target": [-9.2, 0.4, -2.5], "len": 22},
+        card="Inside house West bedroom: kid pushes the visible chest quietly beside the 3D bed",
+        figs={"kid": f.walk("kid", [-7.8, 0.0, -2.3], frames=32, look=[-9.5, 0.4, -2.5], set_name=H)},
+        acts={"kid": [{"kind": "reach", "f": "@pushed", "target": [-9.5, 0.4, -2.5], "len": 22},
                       {"kind": "expr", "f": 0, "expr": "happy"}]},
-        props=[{"id": "box-rest", "chest": True, "at": [-9.2, 0.0, -2.5], "facing": 20, "scale": 1.0, "open": 0.0}],
-        raw={"items": [{"item": "barrel", "size": 1.65, "spin": 0, "f": 0, "from": [-7.4, 0.0, -2.0], "land": [-7.4, 0.0, -2.0],
-                        "moves": [{"f": 4, "to": [-9.2, 0.0, -2.5], "kind": "slide", "len": 22}], "until": "@slid"}]},
+        raw={"blockProps": [
+            chest_carry_slide("box-slide", [-7.4, 0.0, -2.0], [-9.5, 0.0, -2.5], f=4, len=22, facing=0, scale=1.0),
+            visible_bed([-11.0, 0.0, -4.6], facing=180),
+        ]},
         cam=dict(fov=58, fov_to=52, min_d=4.6, elevation=16, elevation_to=12, azimuth=22, azimuth_to=34))
 
     # 15 Popped lid open (`raw.chests` `[-10, 0, -3]` center `[-9.5, 0, -2.5]`), cat LEAPS HIGH OVER RIM (`[-8.6, 1.32, -2.0]`)!
@@ -275,8 +310,11 @@ def build(proj_dir: Path) -> None:
         },
         acts={"cat": [{"kind": "bounce", "f": "@leaped", "n": 1, "every": 1, "hop": 0.24},
                       {"kind": "sit", "f": "@beside"}],
-              "kid": [{"kind": "expr", "f": "@leaped", "expr": "happy_tears"}]},
-        raw={"tags": ["airborne:cat@0-end"], "chests": [{"at": [-10, 0, -3], "facing": "south", "open": [[0, 0.0], [10, 0.9]]}]},
+              "kid": [{"kind": "twitch", "f": 0, "len": 22},
+                      {"kind": "expr", "f": "@leaped", "expr": "happy_tears"}]},
+        raw={"tags": ["airborne:cat@0-end"],
+             "chests": [{"at": [-10, 0, -3], "facing": "south", "open": [[0, 0.0], [10, 0.9]]}],
+             "blockProps": [visible_bed([-11.0, 0.0, -4.6], facing=180)]},
         cam=dict(fov=52, fov_to=46, min_d=4.0, elevation=20, elevation_to=14, azimuth=-28, azimuth_to=-12))
 
     # 16 Next morning in EAST KITCHEN (`x=6..10`): Mum at `[9.1, 0, 0.3]` clear of chair counts cod onto plates!
@@ -298,36 +336,50 @@ def build(proj_dir: Path) -> None:
             {"id": "cod-r", "item": "cod", "at": [7.5, 1.08, -1.5], "facing": 20, "scale": 0.85},
         ],
         raw={"items": [{"item": "cod", "f": 4, "from": [8.6, 1.35, -0.2], "land": [7.5, 1.08, -1.5]}]},
-        cam=dict(fov=44, fov_to=38, min_d=3.6, elevation=24, elevation_to=19, azimuth=-24, azimuth_to=-6))
+        cam=dict(fov=44, fov_to=38, min_d=3.6, elevation=24, elevation_to=19, azimuth=-24, azimuth_to=-6),
+        sub_shots=[
+            {"shot": "medium", "subject": f.point([7.1, 1.0, -1.4], h=1.5, facing=0), "start": 0, "end": "@plates", "azimuth": -24, "azimuthTo": -12, "elevation": 24, "fov": 44, "fovTo": 40},
+            {"shot": "closeup", "subject": f.point([7.0, 1.05, -1.5], h=1.0, facing=0), "start": "@plates", "end": "end", "azimuth": 10, "azimuthTo": -6, "elevation": 18, "fov": 40, "fovTo": 36},
+        ])
 
-    # 17 Reverse South-East open kitchen angle (`azimuth=16..28`, NEW framing!): cat leaps ONTO oak slab table `[7.5, 1.0, -1.5]` snagging cod!
+    # 17 Cat leaps onto the table and two fish slip/slide off the plates behind the family
     f.place("cat", [9.2, 0.0, -1.6], facing=95, look=[7.5, 1.08, -1.5], set_name=H, cut=True)
     f.shot("17", set_name=H, cut=True, subject=f.point([7.5, 0.8, -0.7], h=2.0, facing=0), shot="wide", fit=False,
-        card="South-East angle across stove: sneaky cat hops onto oak table snatching raw cod off dinner plate!",
+        card="South-East angle: cat hops onto the table while two raw cod slip/slide off the plates",
         figs={
             "cat": {"at": [9.2, 0.0, -1.6], "facing": 95, "look": [7.5, 1.08, -1.5],
                     "keys": [{"f": 0, "at": [9.2, 0.0, -1.6], "facing": 95},
-                             {"f": "@vanished", "at": [7.5, 1.0, -1.5], "facing": 120},
+                             {"f": "@slipped", "at": [7.5, 1.0, -1.5], "facing": 120},
                              {"f": "end", "at": [9.0, 0.0, 0.4], "facing": -10}]},
             "mum": {"at": [5.4, 0.0, 0.9], "facing": -125, "look": "cat"},
             "kid": {"at": [4.5, 0.0, 0.1], "facing": -115, "look": "cat"},
         },
-        acts={"mum": [{"kind": "doubleTake", "f": "@vanished", "len": 20},
-                      {"kind": "badge", "f": "@vanished", "badge": "!", "len": 24}],
-              "kid": [{"kind": "expr", "f": "@vanished", "expr": "shock"}]},
+        acts={"mum": [{"kind": "doubleTake", "f": "@slipped", "len": 20},
+                      {"kind": "twitch", "f": 0, "len": 22},
+                      {"kind": "expr", "f": "@slipped", "expr": "worried"},
+                      {"kind": "badge", "f": "@slipped", "badge": "!", "len": 24}],
+              "kid": [{"kind": "expr", "f": "@slipped", "expr": "shock"}]},
         props=[
             {"id": "plate-l", "block": "heavy_weighted_pressure_plate[power=0]", "at": [6.5, 1.0, -1.5], "facing": 0, "scale": 0.72},
             {"id": "plate-r", "block": "heavy_weighted_pressure_plate[power=0]", "at": [7.5, 1.0, -1.5], "facing": 0, "scale": 0.72},
-            {"id": "cod-l", "item": "cod", "at": [6.5, 1.08, -1.5], "facing": 0, "scale": 0.85},
         ],
-        raw={"tags": ["airborne:cat@0-end"], "items": [{"item": "cod", "f": 4, "from": [7.5, 1.08, -1.5], "land": [7.5, 1.15, -1.5]}]},
-        cam=dict(fov=62, fov_to=56, min_d=5.2, elevation=18, elevation_to=14, azimuth=16, azimuth_to=28))
+        raw={"tags": ["airborne:cat@0-end"], "items": [
+            {"item": "cod", "size": 0.95, "spin": 0, "f": 4, "from": [6.5, 1.08, -1.5], "land": [6.5, 1.08, -1.5],
+             "moves": [{"f": "@slipped", "to": [6.8, 0.04, -0.2], "kind": "slide", "len": 12}]},
+            {"item": "cod", "size": 0.95, "spin": 0, "f": 4, "from": [7.5, 1.08, -1.5], "land": [7.5, 1.08, -1.5],
+             "moves": [{"f": "@slipped+8", "to": [8.2, 0.04, 0.1], "kind": "slide", "len": 12}]},
+        ]},
+        cam=dict(fov=62, fov_to=56, min_d=5.2, elevation=18, elevation_to=14, azimuth=16, azimuth_to=28),
+        sub_shots=[
+            {"shot": "wide", "subject": {"targets": ["cat", {"at": [7.5, 1.05, -1.5], "h": 0.9}, {"at": [6.8, 0.2, -0.2], "h": 0.5}], "pad": 1.5}, "start": 0, "end": "@slipped", "azimuth": 16, "azimuthTo": 22, "elevation": 18, "fov": 64, "fovTo": 60, "headroom": 0.28},
+            {"shot": "medium", "subject": {"targets": ["cat", {"at": [7.5, 0.3, -0.5], "h": 0.6}], "pad": 1.4}, "start": "@slipped", "end": "end", "azimuth": 24, "azimuthTo": 8, "elevation": 14, "fov": 56, "fovTo": 50, "headroom": 0.28},
+        ])
 
-    # 18 THAT NIGHT (`dark: 0.38` dimmed lantern night!): Mum baits wooden trap chest beside pantry barrel!
+    # 18 THAT NIGHT (`dark: 0.38` dimmed lantern night!): Mum baits a trap chest beside the stove
     f.place("mum", [8.0, 0.0, 1.4], facing=-90, look=[9.4, 0.4, 1.4], set_name=H, cut=True)
     f.place("kid", [5.2, 0.0, 1.0], facing=-75, look=[9.4, 0.4, 1.4], set_name=H, cut=True)
     f.shot("18", set_name=H, scene=True, subject=f.point([8.4, 0.6, 1.4], h=1.8, facing=0), shot="medium", fit=False,
-        card="Lantern-lit night: Mum sets open baited trap chest w/ raw cod beside pantry barrel",
+        card="Lantern-lit night: Mum sets an open baited trap chest w/ raw cod beside the stove",
         figs={
             "mum": {"at": [8.0, 0.0, 1.4], "facing": -90, "look": [9.4, 0.4, 1.4]},
             "kid": {"at": [5.2, 0.0, 1.0], "facing": -75, "look": [9.4, 0.4, 1.4]},
@@ -392,9 +444,14 @@ def build(proj_dir: Path) -> None:
             "bigcrp": f.walk("bigcrp", [10.8, 0.0, -0.5], frames=52, start=10, gait="run", set_name=C),
         },
         acts={"cat": [{"kind": "sit", "f": 4}],
+              "kid": [{"kind": "expr", "f": 0, "expr": "shock"}],
               "adult1": [{"kind": "panicJump", "f": 0, "len": 16}],
               "bigcrp": [{"kind": "badge", "f": 0, "badge": "!", "len": 24}]},
-        cam=dict(fov=62, fov_to=56, min_d=7.8, elevation=14, elevation_to=10, azimuth=10, azimuth_to=-4))
+        cam=dict(fov=62, fov_to=56, min_d=7.8, elevation=14, elevation_to=10, azimuth=10, azimuth_to=-4),
+        sub_shots=[
+            {"shot": "wide", "subject": f.point([0.2, 0.9, 1.0], h=3.2, facing=0), "start": 0, "end": "@panic", "azimuth": 10, "azimuthTo": 2, "elevation": 14, "fov": 62, "fovTo": 58},
+            {"shot": "low_angle", "subject": f.point([0.0, 1.4, -0.6], h=3.0, facing=0), "start": "@panic", "end": "end", "azimuth": -8, "azimuthTo": 6, "elevation": 8, "fov": 58, "fovTo": 52},
+        ])
 
     # 22 Elder Hiss (beard=True) steps forward visibly holding long wooden stick!
     f.place("elder", [5.2, 0.0, 2.5], facing=90, look="cat", set_name=C, cut=True)
@@ -413,7 +470,11 @@ def build(proj_dir: Path) -> None:
               "adult2": [{"kind": "nod", "f": 14, "len": 20}],
               "bigcrp": [{"kind": "twitch", "f": 10, "len": 20}]},
         props=[{"id": "pokestick", "item": "stick", "heldBy": "elder"}],
-        cam=dict(fov=46, fov_to=40, elevation=9, elevation_to=6, azimuth=-26, azimuth_to=-8))
+        cam=dict(fov=46, fov_to=40, elevation=9, elevation_to=6, azimuth=-26, azimuth_to=-8),
+        sub_shots=[
+            {"shot": "medium", "subject": "elder", "start": 0, "end": "@creeping", "azimuth": -26, "azimuthTo": -12, "fov": 46, "fovTo": 42},
+            {"shot": "wide", "subject": {"targets": ["elder", "cat", "kid", "adult1", "adult2", "bigcrp"], "pad": 1.6}, "start": "@creeping", "end": "end", "azimuth": 8, "azimuthTo": -6, "fov": 62, "fovTo": 56, "headroom": 0.30},
+        ])
 
     # 23 Elder leans forward & pokes stick directly toward cat (`peckLunge` + `reach`), cat lets out loud MEOW!
     f.shot("23", set_name=C, subject="two:cat,elder", shot="two_shot", fit=False,
@@ -465,6 +526,8 @@ def build(proj_dir: Path) -> None:
         acts={"kid": [{"kind": "twitch", "f": 0, "len": 28},
                       {"kind": "expr", "f": 0, "expr": "worried"},
                       {"kind": "reach", "f": "@slid", "target": [6.5, 0.1, 2.5], "len": 22}],
+              "elder": [{"kind": "twitch", "f": 0, "len": 20},
+                        {"kind": "expr", "f": 0, "expr": "worried"}],
               "cat": [{"kind": "sit", "f": 0}]},
         props=[{"id": "pokestick", "item": "stick", "at": [1.8, 0.06, 2.5], "facing": 35}],
         raw={"items": [{"item": "cod", "size": 1.2, "spin": 0, "f": 0, "from": [5.4, 0.08, 2.5], "land": [5.4, 0.08, 2.5],
@@ -495,9 +558,17 @@ def build(proj_dir: Path) -> None:
             "cat": {"at": "prev", "look": "elder"},
         },
         acts={"elder": [{"kind": "reach", "f": "@bell", "target": [0.5, 1.8, -3.5], "len": 24}],
+              "kid": [{"kind": "twitch", "f": 0, "len": 24},
+                      {"kind": "expr", "f": 0, "expr": "worried"}],
+              "adult2": [{"kind": "twitch", "f": 0, "len": 22},
+                         {"kind": "expr", "f": 0, "expr": "shock"}],
               "cat": [{"kind": "sit", "f": 0}]},
         raw={"bells": [{"at": [0, 9, -8], "rings": [10, 21, 32]}]},
-        cam=dict(fov=62, fov_to=56, min_d=6.2, elevation=6, elevation_to=4, azimuth=-18, azimuth_to=6))
+        cam=dict(fov=62, fov_to=56, min_d=6.2, elevation=6, elevation_to=4, azimuth=-18, azimuth_to=6),
+        sub_shots=[
+            {"shot": "low_angle", "subject": "elder", "start": 0, "end": "@bell", "azimuth": -18, "azimuthTo": -4, "fov": 62, "fovTo": 56},
+            {"shot": "wide", "subject": {"targets": ["elder", "adult1", "adult2", "kid", "cat"], "pad": 1.6}, "start": "@bell", "end": "end", "azimuth": 12, "azimuthTo": 2, "elevation": 7, "fov": 64, "fovTo": 58, "headroom": 0.30},
+        ])
 
     # 28 Flashback (`cave-flashback`): towering player w/ cat inside cave arch while young creepers tremble!
     f.place("pastplayer", [-0.8, 0.0, -0.4], facing=0, look="elder", set_name=F)
@@ -519,7 +590,7 @@ def build(proj_dir: Path) -> None:
         cam=dict(fov=54, fov_to=48, elevation=10, elevation_to=6, azimuth=-20, azimuth_to=4))
 
     # 29 Brother sprints straight into deep dark tunnel (`z=-6.5`) & vanishes (`poof`) as Elder reaches after him!
-    f.shot("29", set_name=F, cut=True, subject=f.point([0.6, 1.1, -1.2], h=3.0, facing=0), shot="three_quarter", fit=False,
+    f.shot("29", set_name=F, cut=True, subject={"targets": ["brother", "elder"], "pad": 1.4}, shot="three_quarter", fit=False,
         card="Courtyard angle along open tunnel: Elder Hiss reaches helplessly as big brother sprints into darkness & vanishes",
         figs={
             "brother": {"at": [2.2, 0.0, -0.2], "facing": 135, "look": [0.0, 1.0, -6.5],
@@ -532,9 +603,15 @@ def build(proj_dir: Path) -> None:
         },
         acts={"elder": [{"kind": "reach", "f": "@tunnel", "target": [0.0, 1.0, -6.5], "len": 30},
                         {"kind": "expr", "f": 6, "expr": "sad"}],
-              "brother": [{"kind": "poof", "f": "end-8"}],
+              "brother": [{"kind": "expr", "f": 0, "expr": "sad"},
+                          {"kind": "twitch", "f": 0, "len": 20},
+                          {"kind": "poof", "f": "end-8"}],
               "flashcat": [{"kind": "sit", "f": 0}]},
-        cam=dict(fov=54, fov_to=48, min_d=7.0, elevation=10, elevation_to=6, azimuth=-8, azimuth_to=6))
+        cam=dict(fov=54, fov_to=48, min_d=7.0, elevation=10, elevation_to=6, azimuth=-8, azimuth_to=6),
+        sub_shots=[
+            {"shot": "wide", "subject": {"targets": ["brother", "elder", "pastplayer", "flashcat"], "pad": 1.5}, "start": 0, "end": "@tunnel", "azimuth": -8, "azimuthTo": 2, "elevation": 10, "fov": 60, "fovTo": 54, "headroom": 0.28},
+            {"shot": "medium", "subject": {"targets": ["elder", "pastplayer", "flashcat"], "pad": 1.3}, "start": "@tunnel", "end": "end", "azimuth": 14, "azimuthTo": 4, "elevation": 8, "fov": 54, "fovTo": 48, "headroom": 0.30},
+        ])
 
     # ================= ACT VI: THE GIANT PLAYER AT THE GATE (`y=6.0` mossy arch ridge!) =================
     # 30 Dusk mountain gate: footsteps shake curved mossy arch ridge & waterfall cove
@@ -552,7 +629,11 @@ def build(proj_dir: Path) -> None:
                       {"kind": "expr", "f": "@footsteps", "expr": "worried"}],
               "cat": [{"kind": "sit", "f": 0}]},
         raw={"shake": [["@footsteps", 0.12, 22]]},
-        cam=dict(fov=64, fov_to=58, min_d=6.4, elevation=-6, elevation_to=-10, azimuth=10, azimuth_to=22))
+        cam=dict(fov=64, fov_to=58, min_d=6.4, elevation=-6, elevation_to=-10, azimuth=10, azimuth_to=22),
+        sub_shots=[
+            {"shot": "wide", "subject": {"targets": ["kid", "cat", "playerkid"], "pad": 1.6}, "start": 0, "end": "@footsteps", "azimuth": 10, "azimuthTo": 16, "elevation": 4, "fov": 64, "fovTo": 60, "headroom": 0.28},
+            {"shot": "wide", "subject": {"targets": ["kid", "cat", "playerkid"], "pad": 1.6}, "start": "@footsteps", "end": "end", "azimuth": 18, "azimuthTo": 4, "elevation": 6, "fov": 64, "fovTo": 58, "headroom": 0.28},
+        ])
 
     # 31 Towering full-body player standing cleanly on `[0, 6.0, -2.5]` mossy cave arch platform (`sub_shots`)!
     f.shot("31", set_name=M, subject="two:kid,playerkid", shot="low_angle", fit=False,
@@ -566,7 +647,7 @@ def build(proj_dir: Path) -> None:
               "kid": [{"kind": "expr", "f": 0, "expr": "shock"}],
               "cat": [{"kind": "sit", "f": 0}]},
         sub_shots=[
-            {"shot": "low_angle", "subject": {"at": [0.0, 7.6, -2.5], "facing": 0, "h": 4.2}, "start": 0, "end": "@staring", "azimuth": -18, "azimuthTo": 8, "elevation": -4, "fov": 56, "headroom": 0.28},
+            {"shot": "low_angle", "subject": {"targets": ["playerkid", "kid", "cat"], "pad": 1.5}, "start": 0, "end": "@staring", "azimuth": -14, "azimuthTo": 8, "elevation": -2, "fov": 60, "headroom": 0.30},
             {"shot": "wide", "subject": "two:kid,playerkid", "start": "@staring", "end": "end", "azimuth": 14, "azimuthTo": -4, "elevation": -8, "fov": 64, "headroom": 0.28},
         ])
 
@@ -580,7 +661,11 @@ def build(proj_dir: Path) -> None:
         },
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "worried"}],
               "cat": [{"kind": "bounce", "f": 6, "n": 2, "every": 14, "hop": 0.24}]},
-        cam=dict(fov=44, fov_to=39, elevation=10, elevation_to=6, azimuth=24, azimuth_to=6))
+        cam=dict(fov=44, fov_to=39, elevation=10, elevation_to=6, azimuth=24, azimuth_to=6),
+        sub_shots=[
+            {"shot": "three_quarter", "subject": "cat", "start": 0, "end": "@toward", "azimuth": 24, "azimuthTo": 10, "elevation": 10, "fov": 44, "fovTo": 40},
+            {"shot": "medium", "subject": {"targets": ["cat", {"at": [0.4, 1.0, -2.2], "h": 2.0}], "pad": 1.4}, "start": "@toward", "end": "end", "azimuth": -8, "azimuthTo": 4, "elevation": 6, "fov": 56, "fovTo": 50, "headroom": 0.28},
+        ])
 
     # 33 Player kneels down softly at cave step (`crouch` + `reach`), smiles & lifts orange cat (`sub_shots`)
     f.place("playerkid", [0.0, 0.0, 1.2], facing=0, look="cat", set_name=M, cut=True)
@@ -601,7 +686,7 @@ def build(proj_dir: Path) -> None:
               "cat": [{"kind": "sit", "f": 0}],
               "kid": [{"kind": "expr", "f": "@smiled", "expr": "happy_tears"}]},
         sub_shots=[
-            {"shot": "closeup", "subject": "playerkid", "start": 0, "end": "@smiled", "azimuth": -18, "azimuthTo": -4, "fov": 44},
+            {"shot": "two_shot", "subject": {"targets": ["playerkid", "kid", "cat"], "pad": 1.5}, "start": 0, "end": "@smiled", "azimuth": -14, "azimuthTo": -2, "fov": 56, "fovTo": 50, "headroom": 0.30},
             {"shot": "two_shot", "subject": "two:playerkid,kid", "start": "@smiled", "end": "end", "azimuth": 14, "azimuthTo": -2, "fov": 54},
         ])
 
@@ -620,25 +705,36 @@ def build(proj_dir: Path) -> None:
                             {"kind": "expr", "f": 0, "expr": "happy"}],
               "cat": [{"kind": "bounce", "f": "@wave", "n": 2, "every": 10, "hop": 0.25}],
               "kid": [{"kind": "wave", "f": "@wave", "side": "l", "len": 22},
+                      {"kind": "twitch", "f": 0, "len": 22},
                       {"kind": "expr", "f": "@wave", "expr": "happy"}]},
         props=[{"id": "carryflower", "item": "poppy", "heldBy": "kid"}],
         cam=dict(fov=56, fov_to=50, min_d=6.2, elevation=10, elevation_to=6, azimuth=-18, azimuth_to=4))
 
     # 35 Warm peace in cave square: bearded Elder Hiss, Mum & Kid smile & reconcile
     f.place("kid", [-1.4, 0.0, 2.4], facing=-75, look="elder", set_name=C, cut=True)
-    f.place("elder", [1.6, 0.0, 2.3], facing=75, look="kid", set_name=C, cut=True)
+    f.place("elder", [1.6, 0.0, 2.3], facing=-81, look="cat", set_name=C, cut=True)
     f.place("mum", [0.2, 0.0, 1.2], facing=-10, look="kid", set_name=C, cut=True)
+    f.place("cat", [3.4, 0.0, 2.6], facing=180, look="elder", set_name=C, cut=True)
     f.shot("35", set_name=C, scene=True, subject="two:kid,elder", shot="wide", fit=False,
-        card="Peace in underground town: Kid, bearded Elder Hiss & Mum smile warmly together",
+        card="Peace in underground town: Kid, bearded Elder Hiss, Mum & cat together at last",
         figs={
             "kid": {"at": [-1.4, 0.0, 2.4], "facing": -75, "look": "elder"},
-            "elder": {"at": [1.6, 0.0, 2.3], "facing": 75, "look": "kid"},
-            "mum": {"at": [0.2, 0.0, 1.2], "facing": -10, "look": "kid"},
+            "elder": {"at": [1.6, 0.0, 2.3], "facing": -81, "look": "cat"},
+            "mum": {"at": [0.2, 0.0, 1.2], "facing": -10, "look": "cat"},
+            "cat": {"at": [3.4, 0.0, 2.6], "facing": 180, "look": "elder"},
         },
         acts={"kid": [{"kind": "expr", "f": 0, "expr": "happy"}, {"kind": "nod", "f": 10, "len": 20}],
-              "elder": [{"kind": "nod", "f": "@cats", "len": 20}, {"kind": "expr", "f": "@cats", "expr": "happy"}],
-              "mum": [{"kind": "expr", "f": 0, "expr": "happy"}]},
-        cam=dict(fov=50, fov_to=44, elevation=10, elevation_to=6, azimuth=-18, azimuth_to=8))
+              "elder": [{"kind": "reach", "f": 8, "target": [3.4, 0.6, 2.6], "len": 26},
+                        {"kind": "nod", "f": "@cats", "len": 20},
+                        {"kind": "expr", "f": "@cats", "expr": "happy"}],
+              "mum": [{"kind": "expr", "f": 0, "expr": "happy"}],
+              "cat": [{"kind": "sit", "f": 0},
+                      {"kind": "bounce", "f": "@cats", "n": 2, "every": 8, "hop": 0.18}]},
+        cam=dict(fov=50, fov_to=44, elevation=10, elevation_to=6, azimuth=-18, azimuth_to=8),
+        sub_shots=[
+            {"shot": "wide", "subject": {"targets": ["kid", "elder", "mum", "cat"], "pad": 1.6}, "start": 0, "end": "@cats", "azimuth": -18, "azimuthTo": -6, "elevation": 10, "fov": 58, "fovTo": 52, "headroom": 0.30},
+            {"shot": "medium", "subject": {"targets": ["elder", "cat", "mum"], "pad": 1.4}, "start": "@cats", "end": "end", "azimuth": 18, "azimuthTo": 6, "elevation": 8, "fov": 54, "fovTo": 48, "headroom": 0.30},
+        ])
 
     # 36 Every morning: Kid sets fresh cod neatly beside open sunny mountain gate (`morningcod` clearly framed!) + soft fade
     f.place("kid", [-0.6, 0.0, 1.8], facing=-104, look=[0.4, 0.2, 1.5], set_name=MD, cut=True)
@@ -649,7 +745,11 @@ def build(proj_dir: Path) -> None:
                       {"kind": "expr", "f": 10, "expr": "happy_tears"}]},
         props=[{"id": "morningcod", "item": "cod", "at": [0.4, 0.08, 1.5], "facing": 25, "scale": 1.0}],
         raw={"fadeBlack": [[0, 0.0], ["end-22", 0.0], ["end", 1.0]]},
-        cam=dict(fov=52, fov_to=46, min_d=4.4, elevation=12, elevation_to=8, azimuth=-20, azimuth_to=-4))
+        cam=dict(fov=52, fov_to=46, min_d=4.4, elevation=12, elevation_to=8, azimuth=-20, azimuth_to=-4),
+        sub_shots=[
+            {"shot": "medium", "subject": f.point([0.0, 0.6, 1.6], h=1.8, facing=0), "start": 0, "end": "@leave", "azimuth": -20, "azimuthTo": -8, "elevation": 12, "fov": 52, "fovTo": 48},
+            {"shot": "medium", "subject": {"targets": ["kid", {"at": [0.4, 0.1, 1.5], "h": 0.7}], "pad": 1.2}, "start": "@leave", "end": "end", "azimuth": 8, "azimuthTo": -4, "elevation": 9, "fov": 48, "fovTo": 42, "headroom": 0.28},
+        ])
 
     f.write(proj_dir)
 

@@ -4,8 +4,8 @@
 Uses Stage.add_cavern + Stage.add_house_interior so:
   cave           - organic multi-tier underground creeper cavern (waterfall, lavafall, ores,
                    stalactites, cliff houses recessed into stone, bell tower, mossy square).
-  house-int      - unmistakable cozy house interior (left bedroom w/ bed & chest spot, right
-                   kitchen w/ lit furnace stove, barrel pantry, oak table, iron plates, chairs, window).
+  house-int      - unmistakable cozy house interior (left bedroom w/ visible bed & chest spot, right
+                   kitchen w/ lit furnace stove, oak table, iron plates, chairs, window).
   mouth          - rainy night mountain cave arch overlooking misty stone ledge & forest edge.
   cave-flashback - misty pale twilight flashback at the cave entrance (the First Fall memory).
   mouth-day      - bright sunny morning cave entrance overlooking sunlit pines & mossy threshold steps.
@@ -49,10 +49,6 @@ def _build_cave(sets_dir: Path) -> dict:
     # Warm town lamps along main plaza promenade (kept north z=-2 so camera lane z>=4 stays open)
     for lx in (-15, -9, -3, 3, 9):
         st.add_lamp(lx, -2, lit=True)
-
-    # Gunpowder crate props depot on left stone veranda (outside kid lane)
-    st.set(-14, 0, -1, "barrel")
-    st.set(-13, 0, -1, "barrel")
 
     spots.update({
         "deliver_start": [-12.5, 0.0, 2.2],
@@ -98,21 +94,17 @@ def _build_house_interior(sets_dir: Path) -> dict:
     st.set(2, 1, 6, "glass")
     st.set(-2, 2, 7, "lantern")
     st.set(2, 2, 7, "lantern")
-    # Bedroom West Wing (x = -12..-6): Bed (`-11..-10, -4`), Pillow, Lanterns & Shelf
-    st.set(-11, 0, -4, "white_wool")
-    st.set(-10, 0, -4, "red_wool")
+    # Bedroom West Wing (x = -12..-6): visible 3D bed via blockProps; shelf, lanterns, rug
     st.set(-12, 0, -4, "bookshelf")
     st.set(-12, 1, -4, "lantern")
     st.set(-7, 4, -3, "lantern")
-    # Kitchen East Wing (x = 5..12): Lit Stove (`furnace` at 11,-4), Pantry Barrels (`10..11, 2`), Oak Table (`6..8, -2`)
+    # Kitchen East Wing (x = 5..12): Lit Stove (`furnace` at 11,-4), Oak Table (`6..8, -2`)
     st.fill(6, 0, -2, 8, 0, -2, "oak_slab_top")
     st.set(6, 0, -1, "oak_stairs_n")
     st.set(8, 0, -1, "oak_stairs_n")
     st.set(11, 0, -4, "furnace")
     st.set(10, 0, -4, "crafting_table")
     st.set(11, 1, -4, "lantern")
-    st.set(11, 0, 2, "barrel")
-    st.set(11, 1, 2, "barrel")
     st.set(10, 2, 2, "lantern")
     st.set(0, 4, 0, "lantern")
     st.set(7, 4, 0, "lantern")

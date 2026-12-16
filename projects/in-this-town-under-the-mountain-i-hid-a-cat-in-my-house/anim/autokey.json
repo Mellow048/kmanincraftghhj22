@@ -1,4 +1,5 @@
 {
+ "frameworkVersion": 3,
  "continuous": true,
  "maxCuts": 3,
  "shader": "default",
@@ -42,7 +43,8 @@
   },
   "brother": {
    "mob": "creeper",
-   "h": 2.0
+   "h": 2.0,
+   "scale": 1.07
   },
   "playerkid": {
    "mob": "player",
@@ -62,7 +64,7 @@
   },
   "flashcat": {
    "mob": "cat",
-   "variant": "entity/cat/red",
+   "variant": "entity/cat/tabby",
    "h": 0.62
   }
  },
@@ -86,7 +88,48 @@
     "elevationTo": 8,
     "fov": 64,
     "fovTo": 58,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        0.0,
+        1.4,
+        1.0
+       ],
+       "h": 3.6
+      },
+      "start": 0,
+      "end": "@meow",
+      "azimuth": -14,
+      "azimuthTo": -2,
+      "elevation": 11,
+      "fov": 64,
+      "fovTo": 60
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "kid",
+        "mum",
+        "elder",
+        "adult1",
+        "adult2"
+       ],
+       "pad": 1.6
+      },
+      "start": "@meow",
+      "end": "end",
+      "azimuth": 8,
+      "azimuthTo": -4,
+      "elevation": 9,
+      "fov": 62,
+      "fovTo": 56,
+      "headroom": 0.28
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -152,13 +195,6 @@
     }
    },
    "cut": true,
-   "props": [
-    {
-     "id": "powder",
-     "item": "gunpowder",
-     "heldBy": "kid"
-    }
-   ],
    "acts": {
     "kid": [
      {
@@ -213,7 +249,11 @@
        1.4,
        1.0
       ],
-      "name": "target"
+      "name": "target",
+      "f": [
+       0,
+       "@meow"
+      ]
      }
     ]
    },
@@ -232,7 +272,29 @@
     "fov": 52,
     "fovTo": 47,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "kid",
+      "start": 0,
+      "end": "@gunpowder",
+      "azimuth": -26,
+      "azimuthTo": -12,
+      "fov": 52,
+      "fovTo": 48
+     },
+     {
+      "shot": "wide",
+      "subject": "kid",
+      "start": "@gunpowder",
+      "end": "end",
+      "azimuth": 6,
+      "azimuthTo": -4,
+      "fov": 56,
+      "fovTo": 52
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -294,13 +356,6 @@
      "facing": -20.0
     }
    },
-   "props": [
-    {
-     "id": "powder",
-     "item": "gunpowder",
-     "heldBy": "kid"
-    }
-   ],
    "acts": {
     "kid": [
      {
@@ -341,6 +396,56 @@
     ]
    },
    "raw": {
+    "items": [
+     {
+      "item": "gunpowder",
+      "size": 1.4,
+      "spin": 0,
+      "f": 0,
+      "from": [
+       3.6,
+       0.02,
+       1.8
+      ],
+      "land": [
+       3.6,
+       0.02,
+       1.8
+      ]
+     },
+     {
+      "item": "gunpowder",
+      "size": 1.2,
+      "spin": 0,
+      "f": 0,
+      "from": [
+       4.1,
+       0.02,
+       1.3
+      ],
+      "land": [
+       4.1,
+       0.02,
+       1.3
+      ]
+     },
+     {
+      "item": "gunpowder",
+      "size": 1.1,
+      "spin": 0,
+      "f": 0,
+      "from": [
+       3.2,
+       0.02,
+       1.2
+      ],
+      "land": [
+       3.2,
+       0.02,
+       1.2
+      ]
+     }
+    ],
     "tags": [
      "exit:adult2@0-end",
      "exit:mum@0-end",
@@ -354,8 +459,8 @@
      {
       "id": "kid",
       "f": [
-       8,
-       "end"
+       0,
+       "@gunpowder"
       ]
      }
     ],
@@ -376,7 +481,41 @@
     "fov": 46,
     "fovTo": 41,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "closeup",
+      "subject": "kid",
+      "start": 0,
+      "end": "@meow",
+      "azimuth": -34,
+      "azimuthTo": -18,
+      "elevation": 8,
+      "fov": 46,
+      "fovTo": 42
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "kid",
+        "mum",
+        "elder",
+        "adult1",
+        "adult2"
+       ],
+       "pad": 1.6
+      },
+      "start": "@meow",
+      "end": "end",
+      "azimuth": -6,
+      "azimuthTo": 6,
+      "elevation": 8,
+      "fov": 62,
+      "fovTo": 56,
+      "headroom": 0.28
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -441,13 +580,6 @@
      "facing": -20.0
     }
    },
-   "props": [
-    {
-     "id": "powder",
-     "item": "gunpowder",
-     "heldBy": "kid"
-    }
-   ],
    "acts": {
     "kid": [
      {
@@ -510,8 +642,8 @@
      {
       "id": "kid",
       "f": [
-       8,
-       "end"
+       0,
+       "@meow"
       ]
      }
     ],
@@ -531,7 +663,29 @@
     "elevationTo": 6,
     "fov": 42,
     "fovTo": 37,
-    "min_d": 2.6
+    "min_d": 2.6,
+    "shots": [
+     {
+      "shot": "closeup",
+      "subject": "cat",
+      "start": 0,
+      "end": "@shivered",
+      "azimuth": -16,
+      "azimuthTo": -2,
+      "fov": 42,
+      "fovTo": 38
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "cat",
+      "start": "@shivered",
+      "end": "end",
+      "azimuth": 24,
+      "azimuthTo": 10,
+      "fov": 46,
+      "fovTo": 42
+     }
+    ]
    },
    "figs": {
     "cat": {
@@ -578,7 +732,11 @@
    "compose": {
     "see": [
      {
-      "id": "cat"
+      "id": "cat",
+      "f": [
+       0,
+       "@shivered"
+      ]
      }
     ]
    },
@@ -678,7 +836,45 @@
     "elevationTo": 10,
     "fov": 52,
     "fovTo": 46,
-    "min_d": 4.0
+    "min_d": 4.0,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "kid",
+      "start": 0,
+      "end": "@grabbed",
+      "azimuth": -22,
+      "azimuthTo": -8,
+      "elevation": 14,
+      "fov": 52,
+      "fovTo": 47
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "kid",
+        {
+         "at": [
+          -9.5,
+          0.0,
+          -2.5
+         ],
+         "h": 1.2
+        }
+       ],
+       "pad": 1.2
+      },
+      "start": "@grabbed",
+      "end": "end",
+      "azimuth": 8,
+      "azimuthTo": -6,
+      "elevation": 12,
+      "fov": 50,
+      "fovTo": 44,
+      "headroom": 0.28
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -690,7 +886,7 @@
         -2.5
        ],
        [
-        -8.0,
+        -8.1,
         0.0,
         -2.5
        ]
@@ -700,7 +896,7 @@
      },
      "facing": 90.0,
      "look": [
-      -9.2,
+      -9.5,
       0.5,
       -2.5
      ],
@@ -712,21 +908,13 @@
     }
    },
    "cut": true,
-   "props": [
-    {
-     "id": "box-hold",
-     "item": "barrel",
-     "heldBy": "kid",
-     "scale": 1.3
-    }
-   ],
    "acts": {
     "kid": [
      {
       "kind": "reach",
       "f": 6,
       "target": [
-       -9.2,
+       -9.5,
        0.5,
        -2.5
       ],
@@ -745,40 +933,118 @@
     ]
    },
    "raw": {
-    "held": {
-     "kid": [
-      {
-       "f": 0,
-       "item": null
-      },
-      {
-       "f": "@grabbed",
-       "item": "box-hold",
-       "pop": true
-      }
-     ]
-    },
-    "items": [
+    "blockProps": [
      {
-      "item": "barrel",
-      "size": 1.65,
-      "spin": 0,
-      "f": 0,
-      "from": [
-       -9.2,
-       0.0,
-       -2.5
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -9.5,
+         0.0,
+         -2.5
+        ],
+        "facing": 0.0
+       }
       ],
-      "land": [
-       -9.2,
-       0.0,
-       -2.5
+      "boxes": [
+       {
+        "size": [
+         0.88,
+         0.62,
+         0.88
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       },
+       {
+        "size": [
+         0.92,
+         0.2,
+         0.92
+        ],
+        "off": [
+         0.0,
+         0.62,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       }
       ],
-      "pickup": {
-       "by": "kid",
-       "f": "@grabbed",
-       "len": 6
-      }
+      "f0": 0,
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -11.0,
+         0.0,
+         -4.6
+        ],
+        "facing": 180.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.95,
+         0.22,
+         1.9
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.82,
+         0.2,
+         0.48
+        ],
+        "off": [
+         0.0,
+         0.22,
+         0.66
+        ],
+        "tex": "block/white_wool"
+       },
+       {
+        "size": [
+         0.88,
+         0.2,
+         1.22
+        ],
+        "off": [
+         0.0,
+         0.22,
+         -0.28
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.95,
+         0.38,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.99
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
      }
     ],
     "tags": [
@@ -788,7 +1054,11 @@
    "compose": {
     "see": [
      {
-      "id": "kid"
+      "id": "kid",
+      "f": [
+       0,
+       "@grabbed"
+      ]
      }
     ]
    },
@@ -912,6 +1182,16 @@
        2.5
       ],
       "len": 16
+     },
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
      }
     ]
    },
@@ -980,34 +1260,65 @@
     "fov": 48,
     "fovTo": 43,
     "min_d": 3.2,
-    "blend": 0.22
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "kid",
+      "start": 0,
+      "end": "@shut",
+      "azimuth": -18,
+      "azimuthTo": -6,
+      "elevation": 14,
+      "fov": 48,
+      "fovTo": 44
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        1.4,
+        0.8,
+        2.5
+       ],
+       "h": 2.4,
+       "facing": 0
+      },
+      "start": "@shut",
+      "end": "end",
+      "azimuth": 14,
+      "azimuthTo": 2,
+      "elevation": 10,
+      "fov": 54,
+      "fovTo": 48
+     }
+    ]
    },
    "figs": {
     "kid": {
      "walk": {
       "via": [
        [
-        1.5,
+        -1.8,
         0.0,
         2.5
        ],
        [
-        0.4,
+        2.0,
         0.0,
         2.5
        ]
       ],
       "start": 0,
-      "speed": 0.04
+      "speed": 0.0792
      },
-     "facing": 90.0,
+     "facing": -90.0,
      "look": [
-      -0.5,
+      3.0,
       0.8,
       2.5
      ],
      "at": [
-      1.5,
+      -1.8,
       0.0,
       2.5
      ]
@@ -1022,19 +1333,12 @@
      "hidden": true
     }
    },
-   "props": [
-    {
-     "id": "box-carry",
-     "item": "barrel",
-     "heldBy": "kid",
-     "scale": 1.3
-    }
-   ],
+   "cut": true,
    "acts": {
     "kid": [
      {
       "kind": "tap",
-      "f": "@shut",
+      "f": 0,
       "target": [
        -0.5,
        0.6,
@@ -1043,9 +1347,14 @@
       "len": 14
      },
      {
-      "kind": "lift",
-      "f": "@lifted",
-      "len": 28
+      "kind": "reach",
+      "f": 6,
+      "target": [
+       0.6,
+       0.5,
+       2.5
+      ],
+      "len": 24
      }
     ]
    },
@@ -1063,44 +1372,69 @@
      ]
     },
     "tags": [
-     "ignore:cat@0-end",
-     "exit:kid@0-18",
-     "exit:cat@0-18"
+     "ignore:cat@0-end"
     ],
-    "held": {
-     "kid": [
-      {
-       "f": 0,
-       "item": null
-      },
-      {
-       "f": "@lifted",
-       "item": "box-carry",
-       "pop": true
-      }
-     ]
-    },
-    "items": [
+    "blockProps": [
      {
-      "item": "barrel",
-      "size": 1.65,
-      "spin": 0,
-      "f": 0,
-      "from": [
-       -0.5,
-       0.0,
-       2.5
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -0.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": 4,
+        "at": [
+         -0.5,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": 42,
+        "at": [
+         3.0,
+         0.0,
+         2.5
+        ],
+        "facing": 0.0,
+        "ease": "inOut"
+       }
       ],
-      "land": [
-       -0.5,
-       0.0,
-       2.5
+      "boxes": [
+       {
+        "size": [
+         0.88,
+         0.62,
+         0.88
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       },
+       {
+        "size": [
+         0.92,
+         0.2,
+         0.92
+        ],
+        "off": [
+         0.0,
+         0.62,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       }
       ],
-      "pickup": {
-       "by": "kid",
-       "f": "@lifted",
-       "len": 6
-      }
+      "shadow": true
      }
     ]
    },
@@ -1109,12 +1443,11 @@
      {
       "id": "kid",
       "f": [
-       8,
-       "end"
+       0,
+       "@shut"
       ]
      }
-    ],
-    "open": false
+    ]
    },
    "fit": false
   },
@@ -1130,7 +1463,38 @@
     "elevationTo": 6,
     "fov": 48,
     "fovTo": 43,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "elder",
+      "start": 0,
+      "end": "@turned",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "elevation": 9,
+      "fov": 48,
+      "fovTo": 44
+     },
+     {
+      "shot": "two_shot",
+      "subject": {
+       "targets": [
+        "kid",
+        "elder"
+       ],
+       "pad": 1.3
+      },
+      "start": "@turned",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": -2,
+      "elevation": 8,
+      "fov": 56,
+      "fovTo": 50,
+      "headroom": 0.3
+     }
+    ]
    },
    "figs": {
     "elder": {
@@ -1175,6 +1539,16 @@
       "len": 24
      },
      {
+      "kind": "reach",
+      "f": 8,
+      "target": [
+       1.4,
+       1.0,
+       2.4
+      ],
+      "len": 26
+     },
+     {
       "kind": "expr",
       "f": "@turned",
       "expr": "angry"
@@ -1201,10 +1575,11 @@
    "compose": {
     "see": [
      {
-      "id": "kid"
-     },
-     {
-      "id": "elder"
+      "id": "elder",
+      "f": [
+       0,
+       "@turned"
+      ]
      }
     ]
    },
@@ -1322,7 +1697,31 @@
     "fov": 50,
     "fovTo": 45,
     "min_d": 4.4,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "ots_right",
+      "subject": "two:kid,elder",
+      "start": 0,
+      "end": "@soft",
+      "azimuth": 16,
+      "azimuthTo": 4,
+      "elevation": 8,
+      "fov": 50,
+      "fovTo": 46
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "kid",
+      "start": "@soft",
+      "end": "end",
+      "azimuth": -14,
+      "azimuthTo": -2,
+      "elevation": 7,
+      "fov": 48,
+      "fovTo": 44
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -1404,15 +1803,15 @@
      {
       "id": "kid",
       "f": [
-       8,
-       "end"
+       0,
+       "@soft"
       ]
      },
      {
       "id": "elder",
       "f": [
-       8,
-       "end"
+       0,
+       "@soft"
       ]
      }
     ],
@@ -1430,27 +1829,41 @@
     "blend": 0.22,
     "shots": [
      {
-      "shot": "three_quarter",
-      "subject": "elder",
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "elder",
+        "kid"
+       ],
+       "pad": 1.2
+      },
       "start": 0,
       "end": "@That",
-      "azimuth": -36,
-      "azimuthTo": -20,
+      "azimuth": -14,
+      "azimuthTo": -4,
       "fov": 50,
       "fovTo": 46,
-      "elevation": 8
+      "elevation": 8,
+      "headroom": 0.28
      },
      {
       "shot": "two_shot",
       "move": "cut",
-      "subject": "two:kid,elder",
+      "subject": {
+       "targets": [
+        "kid",
+        "elder"
+       ],
+       "pad": 1.3
+      },
       "start": "@That",
       "end": "end",
-      "azimuth": 26,
-      "azimuthTo": 10,
-      "fov": 50,
+      "azimuth": 16,
+      "azimuthTo": 4,
+      "fov": 52,
       "fovTo": 46,
-      "elevation": 8
+      "elevation": 8,
+      "headroom": 0.28
      }
     ]
    },
@@ -1524,6 +1937,13 @@
     "see": [
      {
       "id": "elder",
+      "f": [
+       0,
+       "@That"
+      ]
+     },
+     {
+      "id": "kid",
       "f": [
        0,
        "@That"
@@ -1691,7 +2111,7 @@
      },
      "facing": 106.3,
      "look": [
-      -9.2,
+      -9.5,
       0.4,
       -2.5
      ],
@@ -1703,27 +2123,13 @@
     }
    },
    "cut": true,
-   "props": [
-    {
-     "id": "box-rest",
-     "chest": true,
-     "at": [
-      -9.2,
-      0.0,
-      -2.5
-     ],
-     "facing": 20,
-     "scale": 1.0,
-     "open": 0.0
-    }
-   ],
    "acts": {
     "kid": [
      {
       "kind": "reach",
-      "f": "@slid",
+      "f": "@pushed",
       "target": [
-       -9.2,
+       -9.5,
        0.4,
        -2.5
       ],
@@ -1737,35 +2143,136 @@
     ]
    },
    "raw": {
-    "items": [
+    "blockProps": [
      {
-      "item": "barrel",
-      "size": 1.65,
-      "spin": 0,
-      "f": 0,
-      "from": [
-       -7.4,
-       0.0,
-       -2.0
-      ],
-      "land": [
-       -7.4,
-       0.0,
-       -2.0
-      ],
-      "moves": [
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -7.4,
+         0.0,
+         -2.0
+        ],
+        "facing": 0.0
+       },
        {
         "f": 4,
-        "to": [
-         -9.2,
+        "at": [
+         -7.4,
+         0.0,
+         -2.0
+        ],
+        "facing": 0.0
+       },
+       {
+        "f": 26,
+        "at": [
+         -9.5,
          0.0,
          -2.5
         ],
-        "kind": "slide",
-        "len": 22
+        "facing": 0.0,
+        "ease": "inOut"
        }
       ],
-      "until": "@slid"
+      "boxes": [
+       {
+        "size": [
+         0.88,
+         0.62,
+         0.88
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       },
+       {
+        "size": [
+         0.92,
+         0.2,
+         0.92
+        ],
+        "off": [
+         0.0,
+         0.62,
+         0.0
+        ],
+        "tex": "entity/chest/normal"
+       }
+      ],
+      "shadow": true
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -11.0,
+         0.0,
+         -4.6
+        ],
+        "facing": 180.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.95,
+         0.22,
+         1.9
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.82,
+         0.2,
+         0.48
+        ],
+        "off": [
+         0.0,
+         0.22,
+         0.66
+        ],
+        "tex": "block/white_wool"
+       },
+       {
+        "size": [
+         0.88,
+         0.2,
+         1.22
+        ],
+        "off": [
+         0.0,
+         0.22,
+         -0.28
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.95,
+         0.38,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.99
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
      }
     ],
     "tags": [
@@ -1877,6 +2384,11 @@
     ],
     "kid": [
      {
+      "kind": "twitch",
+      "f": 0,
+      "len": 22
+     },
+     {
       "kind": "expr",
       "f": "@leaped",
       "expr": "happy_tears"
@@ -1907,6 +2419,77 @@
         0.9
        ]
       ]
+     }
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -11.0,
+         0.0,
+         -4.6
+        ],
+        "facing": 180.0
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.95,
+         0.22,
+         1.9
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/oak_planks"
+       },
+       {
+        "size": [
+         0.82,
+         0.2,
+         0.48
+        ],
+        "off": [
+         0.0,
+         0.22,
+         0.66
+        ],
+        "tex": "block/white_wool"
+       },
+       {
+        "size": [
+         0.88,
+         0.2,
+         1.22
+        ],
+        "off": [
+         0.0,
+         0.22,
+         -0.28
+        ],
+        "tex": "block/poppy"
+       },
+       {
+        "size": [
+         0.95,
+         0.38,
+         0.12
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.99
+        ],
+        "tex": "block/oak_planks"
+       }
+      ],
+      "f0": 0,
+      "shadow": true
      }
     ]
    },
@@ -1949,7 +2532,47 @@
     "elevationTo": 19,
     "fov": 44,
     "fovTo": 38,
-    "min_d": 3.6
+    "min_d": 3.6,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        7.1,
+        1.0,
+        -1.4
+       ],
+       "h": 1.5,
+       "facing": 0
+      },
+      "start": 0,
+      "end": "@plates",
+      "azimuth": -24,
+      "azimuthTo": -12,
+      "elevation": 24,
+      "fov": 44,
+      "fovTo": 40
+     },
+     {
+      "shot": "closeup",
+      "subject": {
+       "at": [
+        7.0,
+        1.05,
+        -1.5
+       ],
+       "h": 1.0,
+       "facing": 0
+      },
+      "start": "@plates",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": -6,
+      "elevation": 18,
+      "fov": 40,
+      "fovTo": 36
+     }
+    ]
    },
    "figs": {
     "mum": {
@@ -2081,7 +2704,11 @@
        1.0,
        -1.4
       ],
-      "name": "target"
+      "name": "target",
+      "f": [
+       0,
+       "@plates"
+      ]
      }
     ]
    },
@@ -2107,7 +2734,67 @@
     "elevationTo": 14,
     "fov": 62,
     "fovTo": 56,
-    "min_d": 5.2
+    "min_d": 5.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "cat",
+        {
+         "at": [
+          7.5,
+          1.05,
+          -1.5
+         ],
+         "h": 0.9
+        },
+        {
+         "at": [
+          6.8,
+          0.2,
+          -0.2
+         ],
+         "h": 0.5
+        }
+       ],
+       "pad": 1.5
+      },
+      "start": 0,
+      "end": "@slipped",
+      "azimuth": 16,
+      "azimuthTo": 22,
+      "elevation": 18,
+      "fov": 64,
+      "fovTo": 60,
+      "headroom": 0.28
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "cat",
+        {
+         "at": [
+          7.5,
+          0.3,
+          -0.5
+         ],
+         "h": 0.6
+        }
+       ],
+       "pad": 1.4
+      },
+      "start": "@slipped",
+      "end": "end",
+      "azimuth": 24,
+      "azimuthTo": 8,
+      "elevation": 14,
+      "fov": 56,
+      "fovTo": 50,
+      "headroom": 0.28
+     }
+    ]
    },
    "figs": {
     "cat": {
@@ -2133,7 +2820,7 @@
        "facing": 95
       },
       {
-       "f": "@vanished",
+       "f": "@slipped",
        "at": [
         7.5,
         1.0,
@@ -2194,29 +2881,28 @@
      ],
      "facing": 0,
      "scale": 0.72
-    },
-    {
-     "id": "cod-l",
-     "item": "cod",
-     "at": [
-      6.5,
-      1.08,
-      -1.5
-     ],
-     "facing": 0,
-     "scale": 0.85
     }
    ],
    "acts": {
     "mum": [
      {
       "kind": "doubleTake",
-      "f": "@vanished",
+      "f": "@slipped",
       "len": 20
      },
      {
+      "kind": "twitch",
+      "f": 0,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@slipped",
+      "expr": "worried"
+     },
+     {
       "kind": "badge",
-      "f": "@vanished",
+      "f": "@slipped",
       "badge": "!",
       "len": 24
      }
@@ -2224,7 +2910,7 @@
     "kid": [
      {
       "kind": "expr",
-      "f": "@vanished",
+      "f": "@slipped",
       "expr": "shock"
      }
     ]
@@ -2236,6 +2922,36 @@
     "items": [
      {
       "item": "cod",
+      "size": 0.95,
+      "spin": 0,
+      "f": 4,
+      "from": [
+       6.5,
+       1.08,
+       -1.5
+      ],
+      "land": [
+       6.5,
+       1.08,
+       -1.5
+      ],
+      "moves": [
+       {
+        "f": "@slipped",
+        "to": [
+         6.8,
+         0.04,
+         -0.2
+        ],
+        "kind": "slide",
+        "len": 12
+       }
+      ]
+     },
+     {
+      "item": "cod",
+      "size": 0.95,
+      "spin": 0,
       "f": 4,
       "from": [
        7.5,
@@ -2244,8 +2960,20 @@
       ],
       "land": [
        7.5,
-       1.15,
+       1.08,
        -1.5
+      ],
+      "moves": [
+       {
+        "f": "@slipped+8",
+        "to": [
+         8.2,
+         0.04,
+         0.1
+        ],
+        "kind": "slide",
+        "len": 12
+       }
       ]
      }
     ]
@@ -2253,12 +2981,11 @@
    "compose": {
     "see": [
      {
-      "at": [
-       7.5,
-       0.8,
-       -0.7
-      ],
-      "name": "target"
+      "id": "cat",
+      "f": [
+       0,
+       "@slipped"
+      ]
      }
     ]
    },
@@ -2714,7 +3441,47 @@
     "fov": 62,
     "fovTo": 56,
     "min_d": 7.8,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        0.2,
+        0.9,
+        1.0
+       ],
+       "h": 3.2,
+       "facing": 0
+      },
+      "start": 0,
+      "end": "@panic",
+      "azimuth": 10,
+      "azimuthTo": 2,
+      "elevation": 14,
+      "fov": 62,
+      "fovTo": 58
+     },
+     {
+      "shot": "low_angle",
+      "subject": {
+       "at": [
+        0.0,
+        1.4,
+        -0.6
+       ],
+       "h": 3.0,
+       "facing": 0
+      },
+      "start": "@panic",
+      "end": "end",
+      "azimuth": -8,
+      "azimuthTo": 6,
+      "elevation": 8,
+      "fov": 58,
+      "fovTo": 52
+     }
+    ]
    },
    "figs": {
     "cat": {
@@ -2817,6 +3584,13 @@
       "f": 4
      }
     ],
+    "kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     }
+    ],
     "adult1": [
      {
       "kind": "panicJump",
@@ -2852,8 +3626,8 @@
       ],
       "name": "target",
       "f": [
-       8,
-       "end"
+       0,
+       "@panic"
       ]
      }
     ],
@@ -2874,7 +3648,40 @@
     "fov": 46,
     "fovTo": 40,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "elder",
+      "start": 0,
+      "end": "@creeping",
+      "azimuth": -26,
+      "azimuthTo": -12,
+      "fov": 46,
+      "fovTo": 42
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "elder",
+        "cat",
+        "kid",
+        "adult1",
+        "adult2",
+        "bigcrp"
+       ],
+       "pad": 1.6
+      },
+      "start": "@creeping",
+      "end": "end",
+      "azimuth": 8,
+      "azimuthTo": -6,
+      "fov": 62,
+      "fovTo": 56,
+      "headroom": 0.3
+     }
+    ]
    },
    "figs": {
     "elder": {
@@ -3019,8 +3826,8 @@
      {
       "id": "elder",
       "f": [
-       8,
-       "end"
+       0,
+       "@creeping"
       ]
      }
     ],
@@ -3489,6 +4296,18 @@
       "len": 22
      }
     ],
+    "elder": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
     "cat": [
      {
       "kind": "sit",
@@ -3711,7 +4530,40 @@
     "elevationTo": 4,
     "fov": 62,
     "fovTo": 56,
-    "min_d": 6.2
+    "min_d": 6.2,
+    "shots": [
+     {
+      "shot": "low_angle",
+      "subject": "elder",
+      "start": 0,
+      "end": "@bell",
+      "azimuth": -18,
+      "azimuthTo": -4,
+      "fov": 62,
+      "fovTo": 56
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "elder",
+        "adult1",
+        "adult2",
+        "kid",
+        "cat"
+       ],
+       "pad": 1.6
+      },
+      "start": "@bell",
+      "end": "end",
+      "azimuth": 12,
+      "azimuthTo": 2,
+      "elevation": 7,
+      "fov": 64,
+      "fovTo": 58,
+      "headroom": 0.3
+     }
+    ]
    },
    "figs": {
     "elder": {
@@ -3824,6 +4676,30 @@
       "len": 24
      }
     ],
+    "kid": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "adult2": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     }
+    ],
     "cat": [
      {
       "kind": "sit",
@@ -3851,12 +4727,11 @@
    "compose": {
     "see": [
      {
-      "at": [
-       0.5,
-       2.2,
-       -3.0
-      ],
-      "name": "target"
+      "id": "elder",
+      "f": [
+       0,
+       "@bell"
+      ]
      }
     ]
    },
@@ -3971,13 +4846,11 @@
    "cam": {
     "shot": "three_quarter",
     "subject": {
-     "at": [
-      0.6,
-      1.1,
-      -1.2
+     "targets": [
+      "brother",
+      "elder"
      ],
-     "h": 3.0,
-     "facing": 0
+     "pad": 1.4
     },
     "headroom": 0.19,
     "azimuth": -8,
@@ -3986,7 +4859,48 @@
     "elevationTo": 6,
     "fov": 54,
     "fovTo": 48,
-    "min_d": 7.0
+    "min_d": 7.0,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "brother",
+        "elder",
+        "pastplayer",
+        "flashcat"
+       ],
+       "pad": 1.5
+      },
+      "start": 0,
+      "end": "@tunnel",
+      "azimuth": -8,
+      "azimuthTo": 2,
+      "elevation": 10,
+      "fov": 60,
+      "fovTo": 54,
+      "headroom": 0.28
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "elder",
+        "pastplayer",
+        "flashcat"
+       ],
+       "pad": 1.3
+      },
+      "start": "@tunnel",
+      "end": "end",
+      "azimuth": 14,
+      "azimuthTo": 4,
+      "elevation": 8,
+      "fov": 54,
+      "fovTo": 48,
+      "headroom": 0.3
+     }
+    ]
    },
    "figs": {
     "brother": {
@@ -4080,6 +4994,16 @@
     ],
     "brother": [
      {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 20
+     },
+     {
       "kind": "poof",
       "f": "end-8"
      }
@@ -4097,12 +5021,32 @@
    "compose": {
     "see": [
      {
-      "at": [
-       0.6,
-       1.1,
-       -1.2
-      ],
-      "name": "target"
+      "id": "brother",
+      "f": [
+       0,
+       "@tunnel"
+      ]
+     },
+     {
+      "id": "elder",
+      "f": [
+       0,
+       "@tunnel"
+      ]
+     },
+     {
+      "id": "pastplayer",
+      "f": [
+       0,
+       "@tunnel"
+      ]
+     },
+     {
+      "id": "flashcat",
+      "f": [
+       0,
+       "@tunnel"
+      ]
      }
     ]
    },
@@ -4120,7 +5064,47 @@
     "elevationTo": -10,
     "fov": 64,
     "fovTo": 58,
-    "min_d": 6.4
+    "min_d": 6.4,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "kid",
+        "cat",
+        "playerkid"
+       ],
+       "pad": 1.6
+      },
+      "start": 0,
+      "end": "@footsteps",
+      "azimuth": 10,
+      "azimuthTo": 16,
+      "elevation": 4,
+      "fov": 64,
+      "fovTo": 60,
+      "headroom": 0.28
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "kid",
+        "cat",
+        "playerkid"
+       ],
+       "pad": 1.6
+      },
+      "start": "@footsteps",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 4,
+      "elevation": 6,
+      "fov": 64,
+      "fovTo": 58,
+      "headroom": 0.28
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -4195,10 +5179,25 @@
    "compose": {
     "see": [
      {
-      "id": "kid"
+      "id": "kid",
+      "f": [
+       0,
+       "@footsteps"
+      ]
      },
      {
-      "id": "playerkid"
+      "id": "cat",
+      "f": [
+       0,
+       "@footsteps"
+      ]
+     },
+     {
+      "id": "playerkid",
+      "f": [
+       0,
+       "@footsteps"
+      ]
      }
     ]
    },
@@ -4216,21 +5215,20 @@
      {
       "shot": "low_angle",
       "subject": {
-       "at": [
-        0.0,
-        7.6,
-        -2.5
+       "targets": [
+        "playerkid",
+        "kid",
+        "cat"
        ],
-       "facing": 0,
-       "h": 4.2
+       "pad": 1.5
       },
       "start": 0,
       "end": "@staring",
-      "azimuth": -18,
+      "azimuth": -14,
       "azimuthTo": 8,
-      "elevation": -4,
-      "fov": 56,
-      "headroom": 0.28
+      "elevation": -2,
+      "fov": 60,
+      "headroom": 0.3
      },
      {
       "shot": "wide",
@@ -4304,12 +5302,21 @@
    "compose": {
     "see": [
      {
-      "at": [
-       0.0,
-       7.6,
-       -2.5
-      ],
-      "name": "target",
+      "id": "playerkid",
+      "f": [
+       0,
+       "@staring"
+      ]
+     },
+     {
+      "id": "kid",
+      "f": [
+       0,
+       "@staring"
+      ]
+     },
+     {
+      "id": "cat",
       "f": [
        0,
        "@staring"
@@ -4333,7 +5340,45 @@
     "fov": 44,
     "fovTo": 39,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "cat",
+      "start": 0,
+      "end": "@toward",
+      "azimuth": 24,
+      "azimuthTo": 10,
+      "elevation": 10,
+      "fov": 44,
+      "fovTo": 40
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "cat",
+        {
+         "at": [
+          0.4,
+          1.0,
+          -2.2
+         ],
+         "h": 2.0
+        }
+       ],
+       "pad": 1.4
+      },
+      "start": "@toward",
+      "end": "end",
+      "azimuth": -8,
+      "azimuthTo": 4,
+      "elevation": 6,
+      "fov": 56,
+      "fovTo": 50,
+      "headroom": 0.28
+     }
+    ]
    },
    "figs": {
     "cat": {
@@ -4413,8 +5458,8 @@
      {
       "id": "cat",
       "f": [
-       8,
-       "end"
+       0,
+       "@toward"
       ]
      }
     ],
@@ -4431,13 +5476,22 @@
     "min_d": 3.2,
     "shots": [
      {
-      "shot": "closeup",
-      "subject": "playerkid",
+      "shot": "two_shot",
+      "subject": {
+       "targets": [
+        "playerkid",
+        "kid",
+        "cat"
+       ],
+       "pad": 1.5
+      },
       "start": 0,
       "end": "@smiled",
-      "azimuth": -18,
-      "azimuthTo": -4,
-      "fov": 44
+      "azimuth": -14,
+      "azimuthTo": -2,
+      "fov": 56,
+      "fovTo": 50,
+      "headroom": 0.3
      },
      {
       "shot": "two_shot",
@@ -4544,6 +5598,20 @@
     "see": [
      {
       "id": "playerkid",
+      "f": [
+       0,
+       "@smiled"
+      ]
+     },
+     {
+      "id": "kid",
+      "f": [
+       0,
+       "@smiled"
+      ]
+     },
+     {
+      "id": "cat",
       "f": [
        0,
        "@smiled"
@@ -4667,6 +5735,11 @@
       "len": 22
      },
      {
+      "kind": "twitch",
+      "f": 0,
+      "len": 22
+     },
+     {
       "kind": "expr",
       "f": "@wave",
       "expr": "happy"
@@ -4699,7 +5772,48 @@
     "elevationTo": 6,
     "fov": 50,
     "fovTo": 44,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "targets": [
+        "kid",
+        "elder",
+        "mum",
+        "cat"
+       ],
+       "pad": 1.6
+      },
+      "start": 0,
+      "end": "@cats",
+      "azimuth": -18,
+      "azimuthTo": -6,
+      "elevation": 10,
+      "fov": 58,
+      "fovTo": 52,
+      "headroom": 0.3
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "elder",
+        "cat",
+        "mum"
+       ],
+       "pad": 1.4
+      },
+      "start": "@cats",
+      "end": "end",
+      "azimuth": 18,
+      "azimuthTo": 6,
+      "elevation": 8,
+      "fov": 54,
+      "fovTo": 48,
+      "headroom": 0.3
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -4717,8 +5831,8 @@
       0.0,
       2.3
      ],
-     "facing": 75,
-     "look": "kid"
+     "facing": -81,
+     "look": "cat"
     },
     "mum": {
      "at": [
@@ -4727,7 +5841,16 @@
       1.2
      ],
      "facing": -10,
-     "look": "kid"
+     "look": "cat"
+    },
+    "cat": {
+     "at": [
+      3.4,
+      0.0,
+      2.6
+     ],
+     "facing": 180,
+     "look": "elder"
     }
    },
    "cut": true,
@@ -4746,6 +5869,16 @@
     ],
     "elder": [
      {
+      "kind": "reach",
+      "f": 8,
+      "target": [
+       3.4,
+       0.6,
+       2.6
+      ],
+      "len": 26
+     },
+     {
       "kind": "nod",
       "f": "@cats",
       "len": 20
@@ -4762,6 +5895,19 @@
       "f": 0,
       "expr": "happy"
      }
+    ],
+    "cat": [
+     {
+      "kind": "sit",
+      "f": 0
+     },
+     {
+      "kind": "bounce",
+      "f": "@cats",
+      "n": 2,
+      "every": 8,
+      "hop": 0.18
+     }
     ]
    },
    "raw": {
@@ -4772,10 +5918,32 @@
    "compose": {
     "see": [
      {
-      "id": "kid"
+      "id": "kid",
+      "f": [
+       0,
+       "@cats"
+      ]
      },
      {
-      "id": "elder"
+      "id": "elder",
+      "f": [
+       0,
+       "@cats"
+      ]
+     },
+     {
+      "id": "mum",
+      "f": [
+       0,
+       "@cats"
+      ]
+     },
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "@cats"
+      ]
      }
     ]
    },
@@ -4801,7 +5969,53 @@
     "elevationTo": 8,
     "fov": 52,
     "fovTo": 46,
-    "min_d": 4.4
+    "min_d": 4.4,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        0.0,
+        0.6,
+        1.6
+       ],
+       "h": 1.8,
+       "facing": 0
+      },
+      "start": 0,
+      "end": "@leave",
+      "azimuth": -20,
+      "azimuthTo": -8,
+      "elevation": 12,
+      "fov": 52,
+      "fovTo": 48
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "targets": [
+        "kid",
+        {
+         "at": [
+          0.4,
+          0.1,
+          1.5
+         ],
+         "h": 0.7
+        }
+       ],
+       "pad": 1.2
+      },
+      "start": "@leave",
+      "end": "end",
+      "azimuth": 8,
+      "azimuthTo": -4,
+      "elevation": 9,
+      "fov": 48,
+      "fovTo": 42,
+      "headroom": 0.28
+     }
+    ]
    },
    "figs": {
     "kid": {
@@ -4894,7 +6108,11 @@
        0.6,
        1.6
       ],
-      "name": "target"
+      "name": "target",
+      "f": [
+       0,
+       "@leave"
+      ]
      }
     ]
    },

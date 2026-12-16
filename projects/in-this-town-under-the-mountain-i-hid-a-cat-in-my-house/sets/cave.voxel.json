@@ -6,7 +6,7 @@
   "mcVersion": "1.21.10",
   "palette": {
     "andesite": "andesite",
-    "barrel": "barrel[facing=up,open=false]",
+    "bookshelf": "bookshelf",
     "coal_ore": "coal_ore",
     "cobbled_deepslate": "cobbled_deepslate",
     "cobblestone": "cobblestone",
@@ -19304,15 +19304,6 @@
       "op": "block",
       "at": [
         -14,
-        0,
-        -1
-      ],
-      "block": "barrel"
-    },
-    {
-      "op": "block",
-      "at": [
-        -14,
         1,
         -14
       ],
@@ -20685,15 +20676,6 @@
         -2
       ],
       "block": "andesite"
-    },
-    {
-      "op": "block",
-      "at": [
-        -13,
-        0,
-        -1
-      ],
-      "block": "barrel"
     },
     {
       "op": "block",
@@ -24707,7 +24689,7 @@
         0,
         -4
       ],
-      "block": "barrel"
+      "block": "bookshelf"
     },
     {
       "op": "block",
@@ -55370,7 +55352,7 @@
         0,
         -4
       ],
-      "block": "barrel"
+      "block": "bookshelf"
     },
     {
       "op": "block",

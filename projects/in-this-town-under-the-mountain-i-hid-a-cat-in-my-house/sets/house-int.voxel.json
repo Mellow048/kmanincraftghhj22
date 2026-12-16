@@ -5,7 +5,6 @@
   "theme": "village",
   "mcVersion": "1.21.10",
   "palette": {
-    "barrel": "barrel[facing=up,open=false]",
     "bookshelf": "bookshelf",
     "cobblestone": "cobblestone",
     "crafting_table": "crafting_table",
@@ -3106,15 +3105,6 @@
       "at": [
         -11,
         0,
-        -4
-      ],
-      "block": "white_wool"
-    },
-    {
-      "op": "block",
-      "at": [
-        -11,
-        0,
         6
       ],
       "block": "spruce_planks"
@@ -3658,15 +3648,6 @@
         -6
       ],
       "block": "oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -10,
-        0,
-        -4
-      ],
-      "block": "red_wool"
     },
     {
       "op": "block",
@@ -15238,15 +15219,6 @@
       "at": [
         11,
         0,
-        2
-      ],
-      "block": "barrel"
-    },
-    {
-      "op": "block",
-      "at": [
-        11,
-        0,
         6
       ],
       "block": "spruce_planks"
@@ -15268,15 +15240,6 @@
         -4
       ],
       "block": "lantern"
-    },
-    {
-      "op": "block",
-      "at": [
-        11,
-        1,
-        2
-      ],
-      "block": "barrel"
     },
     {
       "op": "block",

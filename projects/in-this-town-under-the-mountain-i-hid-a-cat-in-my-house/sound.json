@@ -4,55 +4,263 @@
     "track": "assets/music/InThisTownMusic.aac",
     "gain": -13,
     "sections": [
-      { "from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0 },
-      { "from": "04", "mood": "curious", "gain": -1.0 },
-      { "from": "10", "mood": "tense", "gain": -0.5 },
-      { "from": "14", "mood": "playful", "gain": -0.5 },
-      { "from": "19", "mood": "tense", "gain": 0.5 },
-      { "from": "25", "mood": "hope", "gain": 0.0 },
-      { "from": "28", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 1.2 }
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "04",
+        "mood": "curious",
+        "gain": -1.0
+      },
+      {
+        "from": "10",
+        "mood": "tense",
+        "gain": -0.5
+      },
+      {
+        "from": "14",
+        "mood": "playful",
+        "gain": -0.5
+      },
+      {
+        "from": "19",
+        "mood": "tense",
+        "gain": 0.5
+      },
+      {
+        "from": "25",
+        "mood": "hope",
+        "gain": 0.0
+      },
+      {
+        "from": "28",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": 1.2
+      }
     ]
   },
   "beds": [
-    { "from": "01", "to": "03", "bed": "night", "gain": -25 },
-    { "from": "04", "to": "08", "bed": "wind", "gain": -22 },
-    { "from": "09", "to": "27", "bed": "night", "gain": -25 },
-    { "from": "28", "to": "33", "bed": "wind", "gain": -23 },
-    { "from": "34", "to": "36", "bed": "village", "gain": -25 }
+    {
+      "from": "01",
+      "to": "03",
+      "bed": "night",
+      "gain": -25
+    },
+    {
+      "from": "04",
+      "to": "08",
+      "bed": "wind",
+      "gain": -22
+    },
+    {
+      "from": "09",
+      "to": "27",
+      "bed": "night",
+      "gain": -25
+    },
+    {
+      "from": "28",
+      "to": "33",
+      "bed": "wind",
+      "gain": -23
+    },
+    {
+      "from": "34",
+      "to": "36",
+      "bed": "village",
+      "gain": -25
+    }
   ],
   "sfx": [
-    { "cue": "01", "sfx": "sting" },
-    { "cue": "02", "sfx": "step_stone", "word": "carried", "repeat": 2, "every": 0.30 },
-    { "cue": "03", "sfx": "plink", "word": "meow" },
-    { "cue": "04", "sfx": "splash", "word": "rain" },
-    { "cue": "05", "sfx": "heartbeat", "word": "shaking" },
-    { "cue": "06", "sfx": "creak", "word": "chest" },
-    { "cue": "07", "sfx": "pop", "word": "inside" },
-    { "cue": "08", "sfx": "thud", "word": "shut" },
-    { "cue": "09", "sfx": "sting", "word": "Elder" },
-    { "cue": "11", "sfx": "plink", "word": "meow" },
-    { "cue": "13", "sfx": "step_stone", "word": "walked", "repeat": 2, "every": 0.35 },
-    { "cue": "14", "sfx": "scrape", "word": "slid" },
-    { "cue": "15", "sfx": "pop", "word": "leaped" },
-    { "cue": "16", "sfx": "blip", "word": "plates", "repeat": 2, "every": 0.25 },
-    { "cue": "17", "sfx": "whoosh_low", "word": "vanished" },
-    { "cue": "18", "sfx": "creak", "word": "trap" },
-    { "cue": "19", "sfx": "boom", "word": "crash" },
-    { "cue": "20", "sfx": "zip", "word": "chased" },
-    { "cue": "21", "sfx": "hit", "word": "panic", "repeat": 2, "every": 0.25 },
-    { "cue": "22", "sfx": "step_stone", "word": "creeping", "repeat": 2, "every": 0.35 },
-    { "cue": "23", "sfx": "boing", "word": "meow", "trim": 3 },
-    { "cue": "24", "sfx": "drop", "word": "dropped", "trim": 3 },
-    { "cue": "25", "sfx": "scrape", "word": "slid" },
-    { "cue": "26", "sfx": "chime", "word": "curled" },
-    { "cue": "27", "sfx": "bell", "word": "bell", "repeat": 3, "every": 0.36, "trim": -2 },
-    { "cue": "29", "sfx": "heartbeat", "word": "lost" },
-    { "cue": "30", "sfx": "stomp", "word": "footsteps", "repeat": 2, "every": 0.42 },
-    { "cue": "31", "sfx": "sting", "word": "giant" },
-    { "cue": "32", "sfx": "step_stone", "word": "ran", "repeat": 2, "every": 0.24, "trim": 3 },
-    { "cue": "33", "sfx": "chime", "word": "softly", "trim": 3 },
-    { "cue": "34", "sfx": "sparkle", "word": "sunlit" },
-    { "cue": "35", "sfx": "sparkle", "word": "true" },
-    { "cue": "36", "sfx": "chime", "word": "morning" }
+    {
+      "cue": "01",
+      "sfx": "sting"
+    },
+    {
+      "cue": "02",
+      "sfx": "step_stone",
+      "word": "hauled",
+      "repeat": 2,
+      "every": 0.3
+    },
+    {
+      "cue": "03",
+      "sfx": "plink",
+      "word": "meow"
+    },
+    {
+      "cue": "04",
+      "sfx": "splash",
+      "word": "rain"
+    },
+    {
+      "cue": "05",
+      "sfx": "heartbeat",
+      "word": "shaking"
+    },
+    {
+      "cue": "06",
+      "sfx": "creak",
+      "word": "chest"
+    },
+    {
+      "cue": "07",
+      "sfx": "pop",
+      "word": "inside"
+    },
+    {
+      "cue": "08",
+      "sfx": "thud",
+      "word": "shut"
+    },
+    {
+      "cue": "09",
+      "sfx": "sting",
+      "word": "Elder"
+    },
+    {
+      "cue": "11",
+      "sfx": "plink",
+      "word": "meow"
+    },
+    {
+      "cue": "13",
+      "sfx": "step_stone",
+      "word": "walked",
+      "repeat": 2,
+      "every": 0.35
+    },
+    {
+      "cue": "14",
+      "sfx": "scrape",
+      "word": "pushed"
+    },
+    {
+      "cue": "15",
+      "sfx": "pop",
+      "word": "leaped"
+    },
+    {
+      "cue": "16",
+      "sfx": "blip",
+      "word": "plates",
+      "repeat": 2,
+      "every": 0.25
+    },
+    {
+      "cue": "17",
+      "sfx": "whoosh_low",
+      "word": "slipped"
+    },
+    {
+      "cue": "18",
+      "sfx": "creak",
+      "word": "trap"
+    },
+    {
+      "cue": "19",
+      "sfx": "boom",
+      "word": "crash"
+    },
+    {
+      "cue": "20",
+      "sfx": "zip",
+      "word": "chased"
+    },
+    {
+      "cue": "21",
+      "sfx": "hit",
+      "word": "panic",
+      "repeat": 2,
+      "every": 0.25
+    },
+    {
+      "cue": "22",
+      "sfx": "step_stone",
+      "word": "creeping",
+      "repeat": 2,
+      "every": 0.35
+    },
+    {
+      "cue": "23",
+      "sfx": "boing",
+      "word": "meow",
+      "trim": 3
+    },
+    {
+      "cue": "24",
+      "sfx": "drop",
+      "word": "dropped",
+      "trim": 3
+    },
+    {
+      "cue": "25",
+      "sfx": "scrape",
+      "word": "slid"
+    },
+    {
+      "cue": "26",
+      "sfx": "chime",
+      "word": "curled"
+    },
+    {
+      "cue": "27",
+      "sfx": "bell",
+      "word": "bell",
+      "repeat": 3,
+      "every": 0.36,
+      "trim": -2
+    },
+    {
+      "cue": "29",
+      "sfx": "heartbeat",
+      "word": "lost"
+    },
+    {
+      "cue": "30",
+      "sfx": "stomp",
+      "word": "footsteps",
+      "repeat": 2,
+      "every": 0.42
+    },
+    {
+      "cue": "31",
+      "sfx": "sting",
+      "word": "giant"
+    },
+    {
+      "cue": "32",
+      "sfx": "step_stone",
+      "word": "ran",
+      "repeat": 2,
+      "every": 0.24,
+      "trim": 3
+    },
+    {
+      "cue": "33",
+      "sfx": "chime",
+      "word": "softly",
+      "trim": 3
+    },
+    {
+      "cue": "34",
+      "sfx": "sparkle",
+      "word": "sunlit"
+    },
+    {
+      "cue": "35",
+      "sfx": "sparkle",
+      "word": "trust"
+    },
+    {
+      "cue": "36",
+      "sfx": "chime",
+      "word": "morning"
+    }
   ]
 }

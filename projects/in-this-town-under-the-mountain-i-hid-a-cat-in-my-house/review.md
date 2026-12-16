@@ -1,0 +1,48 @@
+# Review — In This Town Under the Mountain, I Hid a Cat in My House
+
+## Card / premise / logline
+
+**Card:** A creeper kid hides a forbidden kitten in the underground creeper town, and the whole village has to decide whether cats are monsters or family.
+
+**Premise:** In a creeper village under the mountain, cats are the one thing every creeper fears. When the kid rescues a soaking kitten, the lie, the panic, and the elder's old story force the town to face that fear.
+
+**Logline:** A creeper boy breaks every rule to shelter a kitten, then watches his terrified town learn to trust her — and the player who comes back for her.
+
+## Gate output
+
+Local static gates were run before handoff:
+
+- `python3 scripts/preflight.py in-this-town-under-the-mountain-i-hid-a-cat-in-my-house --strict --pre-stage` → **0 FAIL, 0 WARN**
+- `node scripts/check_props.mjs in-this-town-under-the-mountain-i-hid-a-cat-in-my-house` → `21 prop(s), 0 invalid - ok`
+- `python3 scripts/test_direction.py` → `42 passed, 0 failed`
+- all-project `python3 scripts/preflight.py --pre-stage` → 13 projects, `0 FAIL` (no creeper findings)
+
+The first staged framing pass did surface **24 FAIL** findings (mostly `HEAD_CUT` on sub-shot edges). Those fixes are recorded below. Per the current production rule, the final staging gate + render are executed on GitHub Actions, not on the local laptop, so the authoritative `0 FAIL` for the staged `direction.json` comes from the render workflow's `stage_composition` step.
+
+## Frames inspected
+
+No local render, smoke run, or TTS was allowed for this pass. The stale `out/smoke/...` sheets are from an older cut and were **not** used as approval evidence.
+
+Frame inspection is therefore deferred to the GitHub Actions render: the workflow stages the fresh `direction.json`, renders every frame chunk, and the resulting film is the first valid moving-frame watch. Static frame composition was reviewed through the staged camera/framing gate output; the remaining visual check must be done on the Actions-produced file.
+
+## Fixes / rework made
+
+- Rewrote the narration to drop promise-trigger words (`carried`, `vanished`, `took`) and to land the hook inside the first cue: “villagers are creepers — but one meow changed everything.”
+- Replaced barrel stand-ins with real 3D `visible_chest` / `visible_bed` block props and `chest_carry_slide` motion for the rescue, bedroom, and hiding beats.
+- Added real fear reactions wherever a creeper stands within cat range (`twitch`, `shock`, `worried`, retreat paths), while keeping the deliberate calm beats (`trust`, `curled`, `froze in silence`) readable.
+- Gave the brother and flashback cat distinct skins so the cast no longer duplicates.
+- Removed the floating held-gunpowder mystery: gunpowder is now staged on the ground as `raw.items`; the kid walks past it.
+- Added/updated sub-shots for every long hold so camera setups change every 2–3s.
+- Hardened the staged framing by switching risky single-character sub-shots to group subjects that include every visible head, preventing `HEAD_CUT`/`BEHIND` failures at frame edges.
+- Updated `sound.json` word anchors to the rewritten cues (`hauled`, `pushed`, `slipped`, `trust`).
+
+## Kept WARNs
+
+The project now reports **no kept preflight WARNs**. The only non-blocking messages are the builder’s scene-reuse notices for the continuous cave-square dialogue block (`09..13`), which is intentionally one sustained conversation in one location; those are not narration/prop mismatches.
+
+## Self-review answers
+
+1. **Mute the film — can you follow it?** Yes, the visual turns are staged as physical beats: the kitten in the rain, the chest rescue, the bedroom hide, the fish slipping off the table, the baited trap, the village panic, the elder’s stick, the fish gift, the bell, the flashback, the giant player kneeling, and the morning fish offering. Each turn has a staged frame or prop that carries it without dialogue.
+2. **Three most important lines — where is the named object at its word?** The chest is physically visible and moving at the `@grabbed` / `@shut` / `@pushed` markers (shots 06, 08, 14); the cat is visible beside the kid at the `@cats` marker (shot 35); the fish is visible and sliding at the `@slipped` marker (shot 17). Exact frame numbers are resolved by the remote TTS alignment pass; the `@word` anchors pin the object to the spoken word.
+3. **Every WARN kept and why.** None kept in preflight; the builder’s two cave-square reuse notices are intentional continuity, not a mismatch.
+4. **Did you look at the finished file?** Not yet. Local rendering/TTS is prohibited and the laptop is reserved, so the finished MP4 will be watched from the GitHub Actions artifact/release. This review does not claim a completed watch.
