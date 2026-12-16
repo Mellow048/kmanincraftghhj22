@@ -304,7 +304,7 @@ def _figs(sid, s, base=None):
                 k.append(pk)
             k.sort(key=lambda item: item["f"])
             if not k:
-                k = still(at, fc, n, look=look)
+                k = still(at, fc, n, look=look, hidden=bool(fs.get("hidden")))
             else:
                 if k[0]["f"] > 0:
                     head0 = {kk: vv for kk, vv in k[0].items() if kk != "arc"}
@@ -315,7 +315,7 @@ def _figs(sid, s, base=None):
                     tail["f"] = n + T
                     k.append(tail)
         else:
-            k = still(at, fc, n, look=look)
+            k = still(at, fc, n, look=look, hidden=bool(fs.get("hidden")))
             if fs.get("tilt"):
                 for x in k:
                     x["tilt"] = fs["tilt"]

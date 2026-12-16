@@ -344,15 +344,17 @@ def build(proj_dir: Path) -> None:
             {"shot": "closeup", "subject": f.point([7.0, 1.05, -1.5], h=1.0, facing=0), "start": "@plates", "end": "end", "azimuth": 10, "azimuthTo": -6, "elevation": 18, "fov": 40, "fovTo": 36},
         ])
 
-    # 17 Cat leaps onto the table and two fish slip/slide off the plates behind the family
-    f.place("cat", [9.2, 0.0, -1.6], facing=95, look=[7.5, 1.08, -1.5], set_name=H, cut=True)
-    f.shot("17", set_name=H, cut=True, subject={"targets": ["cat", {"at": [7.5, 1.05, -1.5], "h": 0.9}, {"at": [6.8, 0.2, -0.2], "h": 0.5}], "pad": 2.8, "facing": 0, "min_d": 6.0}, shot="wide", fit=False,
-        card="South-East angle: cat hops onto the table while two raw cod slip/slide off the plates",
+    # 17 Cat leaps onto the table and two fish slip/slide off the plates
+    f.place("cat", [9.55, 0.0, -1.35], facing=95, look=[7.5, 1.08, -1.5], set_name=H, cut=True)
+    sub17 = f.point([8.1, 0.8, -0.4], h=2.15, facing=0, min_d=5.0)
+    sub17b = f.point([8.2, 0.7, -0.1], h=2.0, facing=0, min_d=4.8)
+    f.shot("17", set_name=H, cut=True, subject=sub17, shot="wide", fit=False,
+        card="Kitchen table angle: cat hops onto the table while two raw cod slip/slide off the plates",
         figs={
-            "cat": {"at": [9.2, 0.0, -1.6], "facing": 95, "look": [7.5, 1.08, -1.5],
-                    "keys": [{"f": 0, "at": [9.2, 0.0, -1.6], "facing": 95},
-                             {"f": "@slipped", "at": [7.5, 1.0, -1.5], "facing": 120},
-                             {"f": "end", "at": [9.0, 0.0, 0.4], "facing": -10}]},
+            "cat": {"at": [9.55, 0.0, -1.35], "facing": 95, "look": [7.5, 1.08, -1.5],
+                    "keys": [{"f": 0, "at": [9.55, 0.0, -1.35], "facing": 95},
+                             {"f": "@slipped", "at": [7.5, 1.0, -1.5], "facing": 120, "arc": 1.0},
+                             {"f": "end", "at": [9.0, 0.0, 0.4], "facing": -10, "arc": 0.5}]},
             "mum": {"at": [5.4, 0.0, 0.9], "facing": -125, "look": "cat"},
             "kid": {"at": [4.5, 0.0, 0.1], "facing": -115, "look": "cat"},
         },
@@ -371,10 +373,10 @@ def build(proj_dir: Path) -> None:
             {"item": "cod", "size": 0.95, "spin": 0, "f": 4, "from": [7.5, 1.08, -1.5], "land": [7.5, 1.08, -1.5],
              "moves": [{"f": "@slipped+8", "to": [8.2, 0.04, 0.1], "kind": "slide", "len": 12}]},
         ]},
-        cam=dict(fov=64, fov_to=58, min_d=6.0, elevation=20, elevation_to=16, azimuth=8, azimuth_to=0),
+        cam=dict(fov=64, fov_to=58, min_d=5.0, elevation=15, elevation_to=11, azimuth=3, azimuth_to=3),
         sub_shots=[
-            {"shot": "wide", "subject": {"targets": ["cat", {"at": [7.5, 1.05, -1.5], "h": 0.9}, {"at": [6.8, 0.2, -0.2], "h": 0.5}], "pad": 2.8, "facing": 0, "min_d": 6.0}, "start": 0, "end": "@slipped", "azimuth": 8, "azimuthTo": 0, "elevation": 20, "fov": 66, "fovTo": 60, "headroom": 0.28},
-            {"shot": "medium", "move": "cut", "subject": {"targets": ["cat", {"at": [7.5, 0.3, -0.5], "h": 0.6}], "pad": 2.4, "facing": 0, "min_d": 5.0}, "start": "@slipped", "end": "end", "azimuth": 16, "azimuthTo": 4, "elevation": 14, "fov": 58, "fovTo": 52, "headroom": 0.28},
+            {"shot": "wide", "subject": sub17, "start": 0, "end": "@slipped", "azimuth": 3, "azimuthTo": 3, "elevation": 15, "fov": 64, "fovTo": 58, "headroom": 0.28},
+            {"shot": "medium", "move": "cut", "subject": sub17b, "start": "@slipped", "end": "end", "azimuth": 8, "azimuthTo": 3, "elevation": 13, "fov": 62, "fovTo": 56, "headroom": 0.28},
         ])
 
     # 18 THAT NIGHT (`dark: 0.38` dimmed lantern night!): Mum baits a trap chest beside the stove

@@ -2747,99 +2747,65 @@
    "cam": {
     "shot": "wide",
     "subject": {
-     "targets": [
-      "cat",
-      {
-       "at": [
-        7.5,
-        1.05,
-        -1.5
-       ],
-       "h": 0.9
-      },
-      {
-       "at": [
-        6.8,
-        0.2,
-        -0.2
-       ],
-       "h": 0.5
-      }
+     "at": [
+      8.1,
+      0.8,
+      -0.4
      ],
-     "pad": 2.8,
+     "h": 2.15,
      "facing": 0,
-     "min_d": 6.0
+     "min_d": 5.0
     },
     "headroom": 0.28,
-    "azimuth": 8,
-    "azimuthTo": 0,
-    "elevation": 20,
-    "elevationTo": 16,
+    "azimuth": 3,
+    "azimuthTo": 3,
+    "elevation": 15,
+    "elevationTo": 11,
     "fov": 64,
     "fovTo": 58,
-    "min_d": 6.0,
+    "min_d": 5.0,
     "shots": [
      {
       "shot": "wide",
       "subject": {
-       "targets": [
-        "cat",
-        {
-         "at": [
-          7.5,
-          1.05,
-          -1.5
-         ],
-         "h": 0.9
-        },
-        {
-         "at": [
-          6.8,
-          0.2,
-          -0.2
-         ],
-         "h": 0.5
-        }
+       "at": [
+        8.1,
+        0.8,
+        -0.4
        ],
-       "pad": 2.8,
+       "h": 2.15,
        "facing": 0,
-       "min_d": 6.0
+       "min_d": 5.0
       },
       "start": 0,
       "end": "@slipped",
-      "azimuth": 8,
-      "azimuthTo": 0,
-      "elevation": 20,
-      "fov": 66,
-      "fovTo": 60,
+      "azimuth": 3,
+      "azimuthTo": 3,
+      "elevation": 15,
+      "fov": 64,
+      "fovTo": 58,
       "headroom": 0.28
      },
      {
       "shot": "medium",
       "move": "cut",
       "subject": {
-       "targets": [
-        "cat",
-        {
-         "at": [
-          7.5,
-          0.3,
-          -0.5
-         ],
-         "h": 0.6
-        }
+       "at": [
+        8.2,
+        0.7,
+        -0.1
        ],
-       "pad": 2.4,
+       "h": 2.0,
        "facing": 0,
-       "min_d": 5.0
+       "min_d": 4.8
       },
       "start": "@slipped",
       "end": "end",
-      "azimuth": 16,
-      "azimuthTo": 4,
-      "elevation": 14,
-      "fov": 58,
-      "fovTo": 52,
+      "azimuth": 8,
+      "azimuthTo": 3,
+      "elevation": 13,
+      "fov": 62,
+      "fovTo": 56,
       "headroom": 0.28
      }
     ]
@@ -2847,9 +2813,9 @@
    "figs": {
     "cat": {
      "at": [
-      9.2,
+      9.55,
       0.0,
-      -1.6
+      -1.35
      ],
      "facing": 95,
      "look": [
@@ -2861,9 +2827,9 @@
       {
        "f": 0,
        "at": [
-        9.2,
+        9.55,
         0.0,
-        -1.6
+        -1.35
        ],
        "facing": 95
       },
@@ -2874,7 +2840,8 @@
         1.0,
         -1.5
        ],
-       "facing": 120
+       "facing": 120,
+       "arc": 1.0
       },
       {
        "f": "end",
@@ -2883,7 +2850,8 @@
         0.0,
         0.4
        ],
-       "facing": -10
+       "facing": -10,
+       "arc": 0.5
       }
      ]
     },
@@ -3029,7 +2997,12 @@
    "compose": {
     "see": [
      {
-      "id": "cat",
+      "at": [
+       8.1,
+       0.8,
+       -0.4
+      ],
+      "name": "target",
       "f": [
        0,
        "@slipped"
