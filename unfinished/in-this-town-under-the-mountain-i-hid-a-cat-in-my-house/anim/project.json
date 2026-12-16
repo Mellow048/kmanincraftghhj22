@@ -8,7 +8,7 @@
   "sections": {
     "1": [
       "01",
-      "98"
+      "36"
     ]
   },
   "skins": {
@@ -29,5 +29,6 @@
       "letterCase": "upper",
       "motion": "on-beat"
     }
-  }
+  },
+  "frameworkVersion": 2
 }
