@@ -33,7 +33,9 @@ had to come from me."* Hook lands on cue 01 (8 words, well + hero framed, sun da
   shots 10–16 no longer camp one 10 m zone for 7 shots (hero steps south to listen,
   shot 15–16); segment A restaged profile-style at the well (baker west facing east,
   hero east facing west) so no actor faces away from the south camera
-  (`BACK_TO_CAMERA`); the turn (30–33) relocated to the east street as a declared
+  (`BACK_TO_CAMERA`); shot 22's west walk rerouted via the street lane at z=4.6
+  (GH preflight caught the straight path clipping the campfire block at [-3,0,2]:
+  `INSIDE_BLOCK` — fixed and re-dispatched); the turn (30–33) relocated to the east street as a declared
   `_scene` cut, breaking the well-zone streak and putting the handoff/wrap in a
   clean two-shot; backward-arm present on the closing wide replaced with a wave.
 - `check_props` (zod schema) could not run in this checkout (no `node_modules`);
