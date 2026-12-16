@@ -1,0 +1,77 @@
+{
+  "defaultSet": "scene-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "scene-day",
+    "02": "scene-day",
+    "03": "scene-day",
+    "04": "scene-day",
+    "05": "scene-day",
+    "06": "scene-day",
+    "07": "scene-day",
+    "08": "scene-day",
+    "09": "scene-day",
+    "10": "scene-night",
+    "11": "scene-night",
+    "12": "scene-night",
+    "13": "scene-night",
+    "14": "scene-night",
+    "15": "scene-night",
+    "16": "scene-night",
+    "17": "scene-day",
+    "18": "scene-day",
+    "19": "scene-day",
+    "20": "scene-night",
+    "21": "scene-day",
+    "22": "scene-day",
+    "23": "scene-night",
+    "24": "scene-day",
+    "25": "scene-day",
+    "26": "scene-night",
+    "27": "scene-night",
+    "28": "scene-night",
+    "29": "scene-night",
+    "30": "scene-night",
+    "31": "scene-night",
+    "32": "scene-night",
+    "33": "scene-night",
+    "34": "scene-day",
+    "35": "scene-day",
+    "36": "scene-day",
+    "37": "scene-day",
+    "38": "scene-day",
+    "39": "scene-day"
+  },
+  "spots": {
+    "hero": [
+      3.4,
+      0.0,
+      0.9
+    ],
+    "friend": [
+      -1.6,
+      0.0,
+      2.2
+    ],
+    "baker": [
+      -8.5,
+      0.0,
+      4.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

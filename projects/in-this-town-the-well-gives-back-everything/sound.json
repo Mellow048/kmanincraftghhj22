@@ -1,0 +1,43 @@
+{
+  "film": "in-this-town-the-well-gives-back-everything",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "10", "mood": "dark", "gain": -1},
+      {"from": "14", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -2},
+      {"from": "24", "mood": "drone", "gain": -3},
+      {"from": "30", "mood": "hope", "gain": -2},
+      {"from": "34", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "09", "bed": "village"},
+    {"from": "10", "to": "16", "bed": "night"},
+    {"from": "17", "to": "19", "bed": "village"},
+    {"from": "20", "to": "20", "bed": "night"},
+    {"from": "21", "to": "22", "bed": "village"},
+    {"from": "23", "to": "23", "bed": "night"},
+    {"from": "24", "to": "25", "bed": "village"},
+    {"from": "26", "to": "33", "bed": "night"},
+    {"from": "34", "to": "39", "bed": "village"}
+  ],
+  "sfx": [
+    {"cue": "03", "sfx": "splash"},
+    {"cue": "04", "sfx": "chime"},
+    {"cue": "06", "sfx": "sparkle"},
+    {"cue": "11", "sfx": "sting"},
+    {"cue": "14", "sfx": "splash"},
+    {"cue": "17", "sfx": "sparkle"},
+    {"cue": "18", "sfx": "plink"},
+    {"cue": "20", "sfx": "splash"},
+    {"cue": "23", "sfx": "splash"},
+    {"cue": "24", "sfx": "sparkle"},
+    {"cue": "27", "sfx": "swish"},
+    {"cue": "30", "sfx": "sparkle"},
+    {"cue": "31", "sfx": "chime"},
+    {"cue": "36", "sfx": "pop"},
+    {"cue": "38", "sfx": "sparkle"}
+  ]
+}
