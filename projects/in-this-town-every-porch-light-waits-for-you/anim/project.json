@@ -1,0 +1,35 @@
+{
+  "slug": "in-this-town-every-porch-light-waits-for-you",
+  "topic": "in-this-town",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/in-this-town-every-porch-light-waits-for-you",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownEveryPorchLightWaitsForYou",
+  "comp60": "InThisTownEveryPorchLightWaitsForYou-60",
+  "sections": {
+    "1": [
+      "01",
+      "06"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl",
+    "mom": "wide/server_mom"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}

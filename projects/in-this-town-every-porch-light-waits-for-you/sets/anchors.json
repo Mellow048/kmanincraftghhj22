@@ -1,0 +1,62 @@
+{
+  "defaultSet": "lane-sunset",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "lane-sunset",
+    "02": "lane-sunset",
+    "03": "lane-sunset",
+    "04": "creek-sunset",
+    "05": "creek-sunset",
+    "06": "lane-lit",
+    "07": "lane-lit",
+    "08": "lane-lit",
+    "09": "lane-lit",
+    "10": "lane-dusk2",
+    "11": "lane-dusk2",
+    "12": "lane-dusk2",
+    "13": "lane-dusk2",
+    "14": "lane-dark",
+    "15": "lane-dark",
+    "16": "porch-night",
+    "17": "porch-night",
+    "18": "porch-night",
+    "19": "porch-night",
+    "20": "porch-night",
+    "21": "porch-night",
+    "22": "porch-hung",
+    "23": "porch-hung",
+    "24": "porch-hung",
+    "25": "lane-new",
+    "26": "lane-new",
+    "27": "lane-new",
+    "28": "lane-new",
+    "29": "lane-new"
+  },
+  "spots": {
+    "hero": [
+      0.5,
+      0.0,
+      2.2
+    ],
+    "mom": [
+      -8.0,
+      0.0,
+      6.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
