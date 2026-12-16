@@ -435,7 +435,7 @@ def build_autokey(proj_dir: Path) -> None:
         "22", set_name="scene-day", subject="hero", shot="medium",
         card="Hero walks west hugging the scarf to his chest on '@coat' | Size=medium street profile",
         figs={
-            "hero": {"walk": {"via": ["prev", [-3.5, 0.0, 4.6], [-7.0, 0.0, 4.5]], "speed": 0.08}},
+            "hero": {"walk": {"via": ["prev", [-1.6, 0.0, 4.8], [-7.0, 0.0, 4.5]], "speed": 0.08}},
         },
         acts={
             "hero": [{"kind": "talk", "f": 0, "len": 9999},
