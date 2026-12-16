@@ -15,6 +15,11 @@ on:
         description: "Still scale"
         required: false
         default: "0.5"
+      props:
+        description: "Optional Remotion input props JSON (e.g. {\"captions\": []} for a captionless raw thumbnail frame)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -55,14 +60,17 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
           FRAMES: ${{ inputs.frames }}
           SCALE: ${{ inputs.scale }}
+          PROPS: ${{ inputs.props }}
         run: |
           mkdir -p out/stills
+          EXTRA=()
+          if [ -n "$PROPS" ]; then EXTRA=(--props "$PROPS"); fi
           for f in ${FRAMES//,/ }; do
-            npx remotion still src/index.ts "$COMPOSITION" "out/stills/${COMPOSITION}_${f}.png" --frame="$f" --scale="$SCALE" --gl=swangle
+            npx remotion still src/index.ts "$COMPOSITION" "out/stills/${COMPOSITION}_${f}.png" --frame="$f" --scale="$SCALE" --gl=swangle "${EXTRA[@]}"
           done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: "stills-${{ inputs.composition }}"
+          name: "stills-${{ inputs.composition }}${{ inputs.props != '' && '-raw' || '' }}"
           path: out/stills
           retention-days: 30
