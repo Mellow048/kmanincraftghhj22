@@ -329,4 +329,3 @@ def visible_rose_bush(
         }
         return spec
     return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["rose", "roses", "rose_bush"])
-
