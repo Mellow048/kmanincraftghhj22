@@ -4,7 +4,7 @@
 # clip 01-hook wait 0.16
 [01] In this town, every porch lantern lights up at sunset for whoever isn't home yet.
 [02] Mine never lit once, because I always raced the sun home.
-[03] I was the fastest kid in town, and I didn't need a night-light.
+[03] I was the fastest kid in town, and I didn't need a night light.
 
 # clip 02-creek wait 0.20
 [04] Then one evening, I stopped by the creek to skip stones.
