@@ -627,10 +627,10 @@ def build_autokey(proj_dir: Path) -> None:
                      {"kind": "expr", "f": f_land + 18, "expr": "happy_tears"}],
         },
         raw={
-            "items": [{"item": "glowstone_dust", "from": [2.6, 2.4, 3.2], "land": [1.55, 0.9, 2.45],
+            "items": [{"item": "glowstone_dust", "from": [2.6, 2.4, 3.2], "land": [1.2, 0.95, 2.45],
                        "f": f_land - 16, "toss": 16}],
             "held": {"hero": [{"f": 0, "item": None}, {"f": f_land, "item": "glowstone_dust"}]},
-            "bursts": [burst(f_land, [1.55, 1.0, 2.45], GOLD, 16, 1.8)],
+            "bursts": [burst(f_land, [1.2, 1.0, 2.45], GOLD, 16, 1.8)],
             "glints": [{"actor": "hero", "f": f_land, "mode": "joy"}],
             "soulFlames": [flame("hero", [[0, 0.0]], [[0, 0.2]], color=WARM, dead=DEAD)],
             "tags": ["_scene"],
@@ -782,23 +782,24 @@ def build_autokey(proj_dir: Path) -> None:
 
     # ------------------------------------------------------------------ 25 they press their sparks to my chest
     f_pressed = W("25", "pressed")
-    p_ana25 = [2.2, 0.0, 4.25]
-    p_kb25 = [1.5, 0.0, 4.8]
-    p_kf25 = [6.0, 0.0, 4.4]
+    p_ana25 = [2.72, 0.0, 4.14]
+    p_bo25 = [4.06, 0.0, 4.08]
+    p_kb25 = [1.95, 0.0, 4.9]
+    p_kf25 = [4.95, 0.0, 4.62]
     sb.add_shot(
         "25", set_name="square-night", cut=True, subject="group:hero,ana,bo",
         shot="two_shot", azimuth=6, azimuth_to=0, elevation=6, elevation_to=5, fov=48, fov_to=46,
         figs={
             "hero": {"at": "prev", "facing": 0, "look": [3.4, 1.2, 4.9]},
             "ana": {"at": p_ana25, "facing": F2(p_ana25, p_hero24), "look": "hero"},
-            "bo": {"at": "prev", "facing": 90, "look": "hero"},
+            "bo": {"at": p_bo25, "facing": F2(p_bo25, p_hero24), "look": "hero"},
             "kid-blue": {"at": p_kb25, "facing": F2(p_kb25, p_hero24), "look": "hero"},
             "kid-friend": {"at": p_kf25, "facing": F2(p_kf25, p_hero24), "look": "hero"},
         },
         acts={
-            "ana": [{"kind": "press", "f": f_pressed, "len": 24, "target": [3.4, 1.15, 4.15]},
+            "ana": [{"kind": "press", "f": f_pressed, "len": 24, "target": [3.3, 1.12, 4.1]},
                     {"kind": "expr", "f": 6, "expr": "happy_tears"}],
-            "bo": [{"kind": "press", "f": 57, "len": 24, "target": [3.6, 1.15, 4.1]},
+            "bo": [{"kind": "press", "f": 57, "len": 24, "target": [3.44, 1.12, 4.06]},
                    {"kind": "expr", "f": 8, "expr": "happy_tears"}],
             "hero": [{"kind": "expr", "f": 0, "expr": "shock"},
                      {"kind": "expr", "f": 16, "expr": "happy_tears"},
@@ -834,7 +835,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "hero": {"at": "prev", "facing": 0, "look": [3.4, 1.4, 5.2]},
             "ana": {"at": "prev", "facing": F2(p_ana25, p_hero24), "look": "hero"},
-            "bo": {"at": "prev", "facing": 90, "look": "hero"},
+            "bo": {"at": "prev", "facing": F2(p_bo25, p_hero24), "look": "hero"},
             "kid-blue": {"at": "prev", "facing": F2(p_kb25, p_hero24), "look": "hero"},
             "kid-friend": {"at": "prev", "facing": F2(p_kf25, p_hero24), "look": "hero"},
         },
@@ -876,11 +877,11 @@ def build_autokey(proj_dir: Path) -> None:
 
     # ============================================================ square-day 27-28
     # ------------------------------------------------------------------ 27 every kid holds out a jar of sparks
-    p_hero27 = [1.2, 0.0, 4.8]
-    p_ana27 = [2.8, 0.0, 4.5]
-    p_kb27 = [-0.6, 0.0, 4.5]
-    p_kf27 = [4.2, 0.0, 4.7]
-    p_kbu27 = [0.4, 0.0, 4.0]
+    p_hero27 = [1.2, 0.0, 4.75]
+    p_ana27 = [1.9, 0.0, 4.45]
+    p_kb27 = [0.0, 0.0, 4.5]
+    p_kf27 = [2.55, 0.0, 4.55]
+    p_kbu27 = [0.6, 0.0, 4.15]
     jar_props = [
         {"id": "jar-hero", "item": "glass_bottle", "heldBy": "hero"},
         {"id": "jar-ana", "item": "glass_bottle", "heldBy": "ana"},
@@ -890,8 +891,8 @@ def build_autokey(proj_dir: Path) -> None:
     ]
     sb.add_shot(
         "27", set_name="square-day", cut=True,
-        subject="group:hero,ana,kid-blue,kid-friend,kid-bully",
-        shot="wide", azimuth=-5, azimuth_to=2, elevation=8, elevation_to=6, fov=52, fov_to=50,
+        subject={"targets": ["hero", "ana", "kid-blue", "kid-friend", "kid-bully"], "pad": 0.25},
+        shot="three_quarter", azimuth=-6, azimuth_to=4, elevation=7, elevation_to=5, fov=46, fov_to=42,
         figs={
             "hero": {"at": p_hero27, "facing": 0, "look": [1.2, 1.3, 5.8]},
             "ana": {"at": p_ana27, "facing": F2(p_ana27, p_hero27), "look": "hero"},
@@ -904,23 +905,23 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": [{"kind": "talk", "f": 0, "len": 9999},
                      {"kind": "expr", "f": 0, "expr": "happy"},
                      {"kind": "expr", "f": 6, "expr": "happy_tears"},
-                     {"kind": "present", "f": 28, "len": 32, "target": [1.2, 1.15, 5.3]},
+                     {"kind": "present", "f": 28, "len": 32, "target": [1.2, 1.15, 5.25]},
                      {"kind": "nod", "f": 66, "n": 2}],
-            "ana": [{"kind": "present", "f": 28, "len": 32, "target": [2.5, 1.15, 5.0]},
+            "ana": [{"kind": "present", "f": 28, "len": 32, "target": [1.8, 1.15, 4.95]},
                     {"kind": "bounce", "f": 46, "len": 24},
                     {"kind": "expr", "f": 4, "expr": "happy"}],
-            "kid-blue": [{"kind": "present", "f": 28, "len": 32, "target": [-0.3, 1.1, 4.9]},
+            "kid-blue": [{"kind": "present", "f": 28, "len": 32, "target": [0.15, 1.1, 5.0]},
                          {"kind": "bounce", "f": 36, "len": 24},
                          {"kind": "expr", "f": 8, "expr": "excited"}],
-            "kid-friend": [{"kind": "present", "f": 28, "len": 32, "target": [3.9, 1.1, 5.1]},
+            "kid-friend": [{"kind": "present", "f": 28, "len": 32, "target": [2.45, 1.1, 5.05]},
                            {"kind": "bounce", "f": 44, "len": 24},
                            {"kind": "expr", "f": 4, "expr": "happy"}],
-            "kid-bully": [{"kind": "present", "f": 28, "len": 32, "target": [0.7, 1.1, 4.4]},
+            "kid-bully": [{"kind": "present", "f": 28, "len": 32, "target": [0.75, 1.1, 4.65]},
                           {"kind": "bounce", "f": 40, "len": 24},
                           {"kind": "expr", "f": 10, "expr": "happy"}],
         },
         raw={
-            "bursts": [burst(42, [1.2, 1.3, 5.25], GOLD, 16, 1.8)],
+            "bursts": [burst(42, [1.2, 1.3, 5.2], GOLD, 16, 1.8)],
             "soulFlames": [
                 flame("hero", [[0, 1.0], [86, 1.0]], [[0, 1.12]], color=WARM, light=True),
                 flame("ana", [[0, 1.0]], [[0, 1.05]], color=WARM),
@@ -934,8 +935,8 @@ def build_autokey(proj_dir: Path) -> None:
     # ------------------------------------------------------------------ 28 nobody has to burn alone anymore
     sb.add_shot(
         "28", set_name="square-day", cut=True,
-        subject="group:hero,ana,kid-blue,kid-friend,kid-bully",
-        shot="establishing", azimuth=8, azimuth_to=-2, elevation=9, elevation_to=6, fov=54, fov_to=50,
+        subject={"targets": ["hero", "ana", "kid-blue", "kid-friend", "kid-bully"], "pad": 0.25},
+        shot="medium", azimuth=8, azimuth_to=-2, elevation=7, elevation_to=5, fov=46, fov_to=42,
         figs={
             "hero": {"at": "prev", "facing": 0, "look": [1.2, 1.3, 5.8]},
             "ana": {"at": "prev", "facing": F2(p_ana27, p_hero27), "look": "hero"},
