@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Copy-paste runnable template for a `server-lore` SMP story matching `ServerLoreReference.mp4`:
-  - Bright colorful SMP village spawn (`server-shaders`), player nametags (`tag`)
-  - Translucent `chatHud` join/banter/live-typing lines
-  - Circle of spawn Oak `signs` + clue sign (`Mi casa`) + floating `?` `worldMarks`
-  - Natural crouch greeting bobs + real `sad`/`happy_tears` expressions (closeup distance <= 2.2m!)
-  - Uses `prefabs` (`build_smp_spawn_plaza`, `walk_path`, `villagers_dance_joy`, `build_cast`)
-  - Rock-steady level camera (`roll=0`) + aerial sign reveal + ending `<Subscribed>` `endToast`
+Runnable starter for a `server-lore` SMP story. The beats below only demonstrate the engine APIs
+(plaza set, nametags, chatHud, signs, worldMarks, acts, endToast) and still use the old sign-circle
+sample — REPLACE the story with the current reference spine from topics/server-lore/SCRIPT.md:
+hook (forbidden action + emotional goal) -> goal/phone ritual -> rule + failure montage -> unbreakable
+dead end + quiet -> parent/other reversal -> warm payoff -> one story-locked CTA.
+Faces are vanilla skins: use expr acts only as gate labels; sell emotion with motion, props, light and camera.
 
 Usage:
   python3 templates/server_lore_template.py <slug>
