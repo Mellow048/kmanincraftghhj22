@@ -223,8 +223,8 @@ def build(proj_dir: Path) -> None:
         raw={**RAIN, "light": MOUTH_RAIN_L},
         cam=dict(fov=46, fov_to=42, elevation=9, elevation_to=6, azimuth=-14, azimuth_to=-2, min_d=2.7, headroom=0.30),
         sub_shots=[
-            SUB("closeup", "cat", 0, "@shivered", -14, -2, 9, 6, 46, 42, 2.7, 0.30),
-            SUB("three_quarter", "cat", "@shivered", "end", 22, 10, 8, 5, 48, 42, 2.6, 0.28, move="cut"),
+            SUB("closeup", "cat", 0, "@shivered", -14, -2, 9, 6, 56, 50, 3.5, 0.30),
+            SUB("three_quarter", "cat", "@shivered", "end", 22, 10, 8, 5, 58, 52, 3.5, 0.28, move="cut"),
         ])
 
     # 05 Creepers fear cats; kid's whole body shakes
@@ -566,7 +566,7 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 19 Crash wakes kid; cat bolts out the doorway
-    f.shot("19", set_name=H, scene=True, subject=P([7.8, 0, 1.4], 1.9, 0), shot="wide", fit=False,
+    f.shot("19", set_name=H, scene=True, subject="cat", shot="wide", fit=False,
         card="Night crash: kid and Mum jump as the cat bolts out through the doorway",
         figs={
             "cat": {"at": [9.5, 0.55, 1.5], "facing": 56,
@@ -581,7 +581,7 @@ def build(proj_dir: Path) -> None:
                              K("@doorway", [0.0, 0, 7.8], 16),
                              K("end", [-0.3, 0, 9.3], 11)]},
             "kid": {"at": [7.15, 0, 1.1], "facing": -80, "look": [9.5, 0.6, 1.5]},
-            "mum": {"at": [8.3, 0, 1.4], "facing": -90, "look": [9.5, 0.6, 1.5]},
+            "mum": {"at": [9.0, 0, 1.6], "facing": -90, "look": [9.5, 0.6, 1.5]},
         },
         acts={"cat": [{"kind": "bounce", "f": "@crash", "n": 1, "every": 1, "hop": 0.2}],
               "kid": [{"kind": "panicJump", "f": "@crash", "len": 18},
@@ -594,10 +594,11 @@ def build(proj_dir: Path) -> None:
              "dark": [{"min": [-13, -2, -6], "max": [13, 6, 6], "opacity": 0.34}],
              "shake": [{"f": "@crash", "amp": 0.16, "len": 20}],
              "blockProps": [*chest_toggle([9.5, 0, 1.5], 0, "@crash", True)]},
+        compose={"open": True, "see": []},
         cam=dict(fov=58, fov_to=54, elevation=12, elevation_to=9, azimuth=26, azimuth_to=18, min_d=4.6, headroom=0.26),
         sub_shots=[
-            SUB("wide", P([7.8, 0, 1.4], 1.9, 0), 0, "@woke", 26, 18, 12, 9, 58, 54, 4.6, 0.26),
-            SUB("low_angle", P([3.2, 0, 3.6], 2.4, 0), "@woke", "end", 168, 152, 14, 9, 66, 60, 7.0, 0.26, move="cut"),
+            SUB("wide", P([8.4, 0, 1.4], 1.9, 0), 0, "@woke", 26, 18, 12, 9, 68, 62, 5.2, 0.26),
+            SUB("wide", "cat", "@woke", "end", 26, 18, 12, 9, 66, 60, 3.6, 0.42, move="cut"),
         ])
 
     # ================= ACT IV: CHASE INTO TOWN, ELDER, MEMORY =================
@@ -673,15 +674,15 @@ def build(proj_dir: Path) -> None:
                          {"kind": "expr", "f": 0, "expr": "worried"},
                          {"kind": "twitch", "f": 0, "len": 40},
                          {"kind": "poof", "f": "end-8", "drop": None}]},
-        raw={"light": CAVE_L},
+        raw={"light": CAVE_L}, compose={"open": True, "see": []},
         cam=dict(fov=58, fov_to=54, elevation=12, elevation_to=9, azimuth=10, azimuth_to=-2, min_d=4.6, headroom=0.26),
         sub_shots=[
-            SUB("wide", P([1.0, 0, 1.5], 2.0, 0), 0, "@cat", 10, -2, 12, 9, 58, 54, 4.6, 0.26),
-            SUB("low_angle", P([0.0, 0, 0.8], 2.2, 0), "@cat", "end", -8, 6, 10, 7, 62, 56, 5.2, 0.28, move="cut"),
+            SUB("wide", P([0.0, 0, 1.8], 2.0, 0), 0, "@cat", 10, -2, 12, 9, 70, 64, 6.2, 0.26),
+            SUB("low_angle", P([-0.5, 0, 0.8], 2.2, 0), "@cat", "end", -8, 6, 10, 7, 68, 62, 5.8, 0.30, move="cut"),
         ])
 
     # 22 Every creeper ducks low except Elder Hiss creeping forward with a stick
-    f.shot("22", set_name=C, scene=True, subject=P([2.2, 0, 2.2], 2.0, 0), shot="wide", fit=False,
+    f.shot("22", set_name=C, scene=True, subject="elder", shot="wide", fit=False,
         card="Every creeper ducks low except Elder Hiss creeping forward holding a long stick",
         figs={
             "cat": {"at": [0.4, 0, 2.7], "facing": -92, "look": "elder"},
@@ -714,12 +715,12 @@ def build(proj_dir: Path) -> None:
         raw={"light": CAVE_L},
         cam=dict(fov=58, fov_to=54, elevation=11, elevation_to=9, azimuth=16, azimuth_to=6, min_d=5.0, headroom=0.28),
         sub_shots=[
-            SUB("wide", P([2.2, 0, 2.2], 2.0, 0), 0, "@except", 16, 6, 11, 9, 58, 54, 5.0, 0.28),
+            SUB("wide", P([2.4, 0, 2.4], 2.0, 0), 0, "@except", 16, 6, 11, 9, 78, 72, 9.4, 0.30),
             SUB("medium", "elder", "@except", "end", 96, 88, 10, 7, 48, 44, 3.2, 0.28, move="cut"),
         ])
 
     # 23 Elder pokes stick, cat lets out one loud meow
-    f.shot("23", set_name=C, scene=True, subject=P([1.8, 0, 2.6], 2.0, 0), shot="wide", fit=False,
+    f.shot("23", set_name=C, scene=True, subject="cat", shot="wide", fit=False,
         card="Elder leans in and pokes the stick; cat answers with one loud meow",
         figs={
             "cat": {"at": [0.4, 0, 2.7], "facing": -92, "look": "elder"},
@@ -750,16 +751,16 @@ def build(proj_dir: Path) -> None:
                          {"kind": "expr", "f": 0, "expr": "worried"},
                          {"kind": "doubleTake", "f": "@meow", "len": 16}]},
         props=[{"id": "pokestick", "item": "stick", "heldBy": "elder"}],
-        raw={"light": CAVE_L, "tags": ["lead:kid"]},
+        raw={"light": CAVE_L},
         cam=dict(fov=56, fov_to=52, elevation=11, elevation_to=9, azimuth=14, azimuth_to=4, min_d=4.4, headroom=0.28),
         sub_shots=[
-            SUB("medium", P([1.8, 0, 2.6], 2.0, 0), 0, "@poked", 14, 4, 11, 9, 56, 52, 4.4, 0.28),
-            SUB("three_quarter", P([1.1, 0, 2.6], 2.0, 0), "@poked", "@meow", -8, 6, 10, 8, 52, 48, 4.0, 0.26, move="cut"),
+            SUB("medium", P([1.2, 0, 2.6], 2.0, 0), 0, "@poked", 14, 4, 11, 9, 76, 70, 8.4, 0.30),
+            SUB("three_quarter", P([0.8, 0, 2.6], 2.0, 0), "@poked", "@meow", -8, 6, 10, 8, 64, 58, 6.8, 0.28, move="cut"),
             SUB("medium", "cat", "@meow", "end", -15, -5, 12, 8, 70, 64, 5.2, 0.46, move="cut"),
         ])
 
     # 24 Elder drops the stick and bolts home
-    f.shot("24", set_name=C, scene=True, subject=P([1.4, 0, 2.5], 2.0, 0), shot="medium", fit=False,
+    f.shot("24", set_name=C, scene=True, subject="elder", shot="medium", fit=False,
         card="Elder Hiss drops the stick on stone and bolts straight back home",
         figs={
             "cat": {"at": [0.4, 0, 2.7], "facing": -92, "look": "elder"},
@@ -775,14 +776,14 @@ def build(proj_dir: Path) -> None:
                       {"kind": "expr", "f": 0, "expr": "worried"}],
               "elder": [{"kind": "panicJump", "f": "@dropped", "len": 14},
                         {"kind": "expr", "f": 0, "expr": "shock"}]},
-        raw={"light": CAVE_L, "tags": ["lead:cat"], "items": [
+        raw={"light": CAVE_L, "items": [
             {"item": "stick", "f": "@dropped-2", "from": [2.2, 1.05, 2.5], "land": [1.8, 0.06, 2.5]},
         ]},
         cam=dict(fov=56, fov_to=52, elevation=10, elevation_to=8, azimuth=14, azimuth_to=4, min_d=4.4),
         sub_shots=[
-            SUB("medium", P([1.4, 0, 2.5], 2.0, 0), 0, "@dropped", 14, 4, 10, 8, 56, 52, 4.4),
-            SUB("wide", P([5.0, 0, 2.1], 2.0, 0), "@dropped", "@bolted", -6, 6, 12, 9, 58, 52, 5.4, move="cut"),
-            SUB("three_quarter", P([8.4, 0, 1.7], 2.0, 0), "@bolted", "end", 8, -4, 12, 9, 58, 52, 5.8, move="cut"),
+            SUB("medium", P([0.8, 0, 2.5], 2.0, 0), 0, "@dropped", 14, 4, 10, 8, 68, 62, 7.0),
+            SUB("wide", P([5.0, 0, 2.1], 2.0, 0), "@dropped", "@bolted", -6, 6, 12, 9, 78, 72, 8.8, move="cut"),
+            SUB("three_quarter", P([8.4, 0, 1.7], 2.0, 0), "@bolted", "end", 8, -4, 12, 9, 68, 62, 7.2, move="cut"),
         ])
 
     # 25 Kid trembles but steps closer and slides a fish forward
@@ -876,7 +877,7 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 28 Flashback: towering player once brought a cat down here
-    f.shot("28", set_name=F, scene=True, subject=P([0.3, 0, 4.8], 2.5, 0), shot="three_quarter", fit=False,
+    f.shot("28", set_name=F, scene=True, subject="two:pastplayer,flashcat", shot="three_quarter", fit=False,
         card="Flashback memory: a towering player once brought a cat down into the cave",
         figs={
             "pastplayer": {"at": [-1.0, 0, 5.1], "facing": -90, "look": [0.9, 1.0, 5.0]},
@@ -893,15 +894,15 @@ def build(proj_dir: Path) -> None:
               "youngbrother": [{"kind": "twitch", "f": 4, "len": 36},
                                {"kind": "expr", "f": 0, "expr": "shock"},
                                {"kind": "backWalk", "f": 10, "len": 24}]},
-        raw={"light": FLASH_L, "tags": ["lead:flashcat"]},
+        raw={"light": FLASH_L},
         cam=dict(fov=56, fov_to=52, elevation=2, elevation_to=-3, azimuth=-8, azimuth_to=2, min_d=5.2, headroom=0.26),
         sub_shots=[
-            SUB("three_quarter", P([0.3, 0, 4.8], 2.5, 0), 0, "@brought", -8, 2, 2, -3, 56, 52, 5.2, 0.26),
-            SUB("three_quarter", P([0.0, 0, 4.8], 2.2, 0), "@brought", "end", 6, -4, 4, 0, 50, 46, 4.6, 0.24, move="cut"),
+            SUB("three_quarter", P([-0.1, 0, 4.8], 2.5, 0), 0, "@brought", -8, 2, 2, -3, 64, 58, 6.4, 0.26),
+            SUB("three_quarter", P([-0.1, 0, 4.8], 2.2, 0), "@brought", "end", 6, -4, 4, 0, 60, 54, 5.8, 0.24, move="cut"),
         ])
 
     # 29 Elder lost his big brother inside the deep dark tunnel
-    f.shot("29", set_name=F, scene=True, subject=P([0.2, 0, 2.0], 2.0, 0), shot="wide", fit=False,
+    f.shot("29", set_name=F, scene=True, subject=P([0.2, 0, 2.0], 2.0, 0), shot="over_shoulder", fit=False,
         card="Memory: Elder Hiss lost his big brother inside the deep dark tunnel",
         figs={
             "elder": {"at": [-0.4, 0, 2.5], "facing": 180, "look": [0.2, 1.0, -5.0]},
