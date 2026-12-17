@@ -179,14 +179,44 @@ def hud_line(f, text, sender=None, sender_color=None, color=None, type_len=None)
     return d
 
 
+
+def with_holds(keys):
+    """Add a hold key one frame before each cut so the camera doesn't blend into the next setup."""
+    out = []
+    for k in keys:
+        if k.get("cut") and out:
+            prev = out[-1]
+            f = k["f"]
+            if isinstance(f, str):
+                import re
+                m = re.fullmatch(r"(end|mid|@[\w'\-.]+(?:#\d+)?)\s*([+-]\s*\d+)?", f.strip())
+                base = m.group(1)
+                off = int(m.group(2).replace(" ", "")) if m.group(2) else 0
+                fh = f"{base} {off - 1:+d}"
+            else:
+                fh = max(0, int(f) - 1)
+            h = {kk: vv for kk, vv in prev.items() if kk != "cut"}
+            h["f"] = fh
+            h["ease"] = prev.get("ease", "inOut")
+            out.append(h)
+        out.append(k)
+    return out
+
 def build_autokey(proj_dir: Path) -> None:
     sb = ShotBuilder("server-lore", cast=CAST, default_set="spawn", slug=proj_dir.name)
+    _orig_add_shot = sb.add_shot
+    def _add_shot(*args, **kwargs):
+        raw = kwargs.get("raw")
+        if isinstance(raw, dict) and isinstance(raw.get("cam"), list):
+            raw["cam"] = with_holds(raw["cam"])
+        return _orig_add_shot(*args, **kwargs)
+    sb.add_shot = _add_shot
 
     # ---------------------------------------------------------------- 01 HOOK: every day Milo digs a secret hole in spawn
     sb.add_shot(
         "01",
         set_name="spawn",
-        subject="two:milo,kai",
+        subject="milo",
         shot="wide",
         figs={
             "milo": actor([0.0, 0.0, 2.2], 0.0, tag="Milo", look=[0.0, 0.3, 4.0]),
@@ -285,7 +315,7 @@ def build_autokey(proj_dir: Path) -> None:
         "03",
         set_name="spawn",
         cut=True,
-        subject="two:milo,kai",
+        subject="milo",
         shot="two_shot",
         figs={
             "milo": actor([0.0, 0.0, 2.4], 0.0, tag="Milo", look=[0.0, 0.4, 4.0]),
@@ -333,7 +363,7 @@ def build_autokey(proj_dir: Path) -> None:
         "04",
         set_name="spawn",
         cut=True,
-        subject="kai",
+        subject="milo",
         shot="medium",
         figs={
             "kai": actor([1.85, 0.0, 5.6], -15.0, tag="Kai"),
@@ -357,10 +387,10 @@ def build_autokey(proj_dir: Path) -> None:
                 hud_line("@typed", "why do you keep digging like a mole?", sender="Kai", sender_color="#fca5a5", type_len=38),
             ]},
             "cam": [
-                cam_key(0, [0.95, 1.8, 10.4], [0.95, 1.1, 3.8], 52),
-                cam_key("@typed", [0.9, 1.75, 10.0], [0.92, 1.1, 3.7], 50),
-                cam_key("@digging", [0.35, 1.55, 5.6], [0.2, 1.25, 2.3], 42, cut=True),
-                cam_key("end", [0.3, 1.55, 5.4], [0.2, 1.25, 2.3], 42),
+                cam_key(0, [1.45, 1.8, 10.2], [1.4, 1.15, 3.8], 54),
+                cam_key("@typed", [1.38, 1.75, 9.8], [1.38, 1.15, 3.7], 52),
+                cam_key("@digging", [0.0, 1.55, 6.6], [0.2, 1.25, 2.3], 42, cut=True),
+                cam_key("end", [-0.02, 1.55, 6.4], [0.2, 1.25, 2.3], 42),
             ],
         },
         sub_shots=[
@@ -589,7 +619,7 @@ def build_autokey(proj_dir: Path) -> None:
         subject="owner",
         shot="establishing",
         figs={
-            "owner": actor([1.35, 0.0, 2.4], 6.0, tag="Owner"),
+            "owner": actor([1.0, 0.0, 1.5], 6.0, tag="Owner"),
         },
         acts={
             "owner": [
@@ -809,7 +839,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "storm": {"keys": [[0, 0.75], ["@hit", 0.85], ["end", 1.0]], "rain": 0.85},
-            "bolts": [{"f": "@hit", "to": [-0.5, 6.0, -5.5], "from": [-1.5, 30.0, -3.0], "seed": 3, "flash": 1.0, "glow": 9, "shake": False}],
+            "bolts": [{"f": "@hit", "to": [-0.5, 5.4, -3.5], "from": [-1.5, 30.0, -2.5], "seed": 3, "flash": 1.0, "glow": 9, "shake": False}],
             "fires": [roof_fire(True, "@hit")],
             "shake": [{"f": "@hit", "amp": 0.25, "len": 12}],
             "cam": [
@@ -826,7 +856,7 @@ def build_autokey(proj_dir: Path) -> None:
             see_fig("kai", 0, "end"),
             see_fig("friend1", 0, "end"),
             see_fig("friend2", 0, "end"),
-            see_point("roof", [-0.5, 6.15, -5.5], 0, "end"),
+            see_point("roof", [-0.5, 5.45, -3.55], 0, "end"),
         ]},
     )
 
@@ -906,10 +936,13 @@ def build_autokey(proj_dir: Path) -> None:
         "18",
         set_name="spawn-storm",
         cut=True,
-        subject="two:milo,kai",
+        subject="milo",
         shot="two_shot",
         figs={
-            "milo": actor([-0.6, 0.0, 6.6], FACE([-0.6, 0.0, 6.6], [0.8, 1.2, 6.5]), tag="Milo", look=[0.8, 1.2, 6.5]),
+            "milo": actor([-0.6, 0.0, 6.6], FACE([-0.6, 0.0, 6.6], [0.8, 1.2, 6.5]), tag="Milo", look=[0.8, 1.2, 6.5], keys=[
+                {"f": 0, "at": [-0.6, 0.0, 6.6]},
+                {"f": "@away", "at": [-0.2, 0.0, 6.6]},
+            ]),
             "kai": actor([0.8, 0.0, 6.5], 0.0, tag="Kai"),
         },
         acts={
@@ -1090,10 +1123,13 @@ def build_autokey(proj_dir: Path) -> None:
         "22",
         set_name="bunker",
         cut=True,
-        subject="two:kai,milo",
+        subject="kai",
         shot="two_shot",
         figs={
-            "kai": actor([-0.8, 0.0, 1.0], -90.0, tag="Kai", look=[0.9, 1.2, 1.0]),
+            "kai": actor([-0.8, 0.0, 1.0], -90.0, tag="Kai", look=[0.9, 1.2, 1.0], keys=[
+                {"f": 0, "at": [-0.8, 0.0, 1.0]},
+                {"f": "@sorry", "at": [-0.4, 0.0, 1.0]},
+            ]),
             "milo": actor([0.9, 0.0, 1.0], 90.0, tag="Milo", look=[-0.8, 1.2, 1.0]),
         },
         acts={

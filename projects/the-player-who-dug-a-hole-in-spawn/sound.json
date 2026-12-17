@@ -3,147 +3,649 @@
   "music": {
     "track": "assets/music/up_happy.m4a",
     "trackFrom": 2.5,
-    "gain": -14,
+    "gain": -15,
     "sections": [
-      {"from": "01", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0},
-      {"from": "05", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": 0.3},
-      {"from": "08", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0.45},
-      {"from": "15", "mood": "sad", "track": "assets/music/up_sad.m4a", "gain": 0.35},
-      {"from": "19", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0.85}
+      {
+        "from": "01",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
+      },
+      {
+        "from": "05",
+        "mood": "sad",
+        "track": "assets/music/up_sad.m4a",
+        "gain": -1
+      },
+      {
+        "from": "08",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": -1
+      },
+      {
+        "from": "15",
+        "mood": "sad",
+        "track": "assets/music/up_sad.m4a",
+        "gain": -1
+      },
+      {
+        "from": "19",
+        "mood": "hope",
+        "track": "assets/music/up_happy.m4a",
+        "gain": 0
+      }
     ]
   },
   "beds": [
-    {"from": "01", "to": "06", "bed": "village", "gain": -26},
-    {"from": "07", "to": "09", "bed": "night", "gain": -26},
-    {"from": "10", "to": "14", "bed": "room", "gain": -29},
-    {"from": "15", "to": "20", "bed": "fire", "gain": -23},
-    {"from": "21", "to": "26", "bed": "room", "gain": -29},
-    {"from": "27", "to": "27", "bed": "village", "gain": -26}
+    {
+      "from": "01",
+      "to": "06",
+      "bed": "village",
+      "gain": -26
+    },
+    {
+      "from": "07",
+      "to": "09",
+      "bed": "night",
+      "gain": -26
+    },
+    {
+      "from": "10",
+      "to": "14",
+      "bed": "room",
+      "gain": -29
+    },
+    {
+      "from": "15",
+      "to": "20",
+      "bed": "fire",
+      "gain": -23
+    },
+    {
+      "from": "21",
+      "to": "26",
+      "bed": "room",
+      "gain": -29
+    },
+    {
+      "from": "27",
+      "to": "27",
+      "bed": "village",
+      "gain": -26
+    }
   ],
   "sfx": [
-    {"cue": "01", "sfx": "whoosh", "trim": 2},
-    {"cue": "01", "word": "dug", "sfx": "dig", "trim": 3},
-    {"cue": "01", "word": "hole", "sfx": "pop", "trim": 2},
-
-    {"cue": "02", "word": "climbed", "sfx": "step_stone", "trim": 2},
-    {"cue": "02", "word": "lantern", "sfx": "plink", "trim": 2},
-    {"cue": "02", "word": "inside", "sfx": "thud", "trim": 2},
-
-    {"cue": "03", "word": "server", "sfx": "blip", "trim": 2},
-    {"cue": "03", "word": "calling", "sfx": "swish", "trim": 2},
-    {"cue": "03", "word": "Mole", "sfx": "pop", "trim": 2},
-
-    {"cue": "04", "word": "typed", "sfx": "tick", "trim": 2, "repeat": 2, "every": 0.09},
-    {"cue": "04", "word": "digging", "sfx": "dig", "trim": 2},
-    {"cue": "04", "word": "mole", "sfx": "blip", "trim": 2},
-
-    {"cue": "05", "sfx": "whoosh", "trim": 2},
-    {"cue": "05", "word": "filled", "sfx": "place", "trim": 2},
-    {"cue": "05", "word": "stone", "sfx": "thud", "trim": 2},
-    {"cue": "05", "word": "sign", "sfx": "pop", "trim": 2},
-
-    {"cue": "06", "word": "wooden", "sfx": "creak", "trim": 2},
-    {"cue": "06", "word": "Mole", "sfx": "thud", "trim": 2},
-    {"cue": "06", "word": "out", "sfx": "stamp", "trim": 2},
-
-    {"cue": "07", "word": "wiped", "sfx": "rustle", "trim": 2},
-    {"cue": "07", "word": "logged", "sfx": "power_down", "trim": 1},
-    {"cue": "07", "word": "off", "sfx": "swish", "trim": 2},
-
-    {"cue": "08", "sfx": "whoosh", "trim": 2},
-    {"cue": "08", "word": "lantern", "sfx": "chime", "trim": 2},
-    {"cue": "08", "word": "glowing", "sfx": "sparkle", "trim": 2},
-    {"cue": "08", "word": "hole", "sfx": "plink", "trim": 2},
-
-    {"cue": "09", "word": "moved", "sfx": "scrape", "trim": 2},
-    {"cue": "09", "word": "stone", "sfx": "debris", "trim": 2},
-    {"cue": "09", "word": "climbed", "sfx": "step_stone", "trim": 2},
-    {"cue": "09", "word": "alone", "sfx": "thud", "trim": 2},
-
-    {"cue": "10", "sfx": "whoosh", "trim": 2},
-    {"cue": "10", "word": "warm", "sfx": "chime", "trim": 2},
-    {"cue": "10", "word": "lanterns", "sfx": "sparkle", "trim": 2},
-
-    {"cue": "11", "word": "beds", "sfx": "step_wood", "trim": 2},
-    {"cue": "11", "word": "walls", "sfx": "tick", "trim": 1},
-    {"cue": "11", "word": "one", "sfx": "pop", "trim": 2},
-    {"cue": "11", "word": "friend", "sfx": "chime", "trim": 2},
-
-    {"cue": "12", "word": "chest", "sfx": "creak", "trim": 2},
-    {"cue": "12", "word": "bread", "sfx": "pop", "trim": 2},
-    {"cue": "12", "word": "sign", "sfx": "paper", "trim": 2},
-    {"cue": "12", "word": "everyone", "sfx": "chime", "trim": 2},
-
-    {"cue": "13", "sfx": "whoosh", "trim": 2},
-    {"cue": "13", "word": "digging", "sfx": "dig", "trim": 1},
-    {"cue": "13", "word": "building", "sfx": "chime", "trim": 2},
-    {"cue": "13", "word": "home", "sfx": "sparkle", "trim": 2},
-
-    {"cue": "14", "sfx": "swish", "trim": 2},
-    {"cue": "14", "word": "shy", "sfx": "tick", "trim": 1},
-    {"cue": "14", "word": "inside", "sfx": "plink", "trim": 2},
-
-    {"cue": "15", "sfx": "whoosh_low", "trim": 2},
-    {"cue": "15", "word": "lightning", "sfx": "hit", "trim": 3},
-    {"cue": "15", "word": "hit", "sfx": "crack", "trim": 2},
-    {"cue": "15", "word": "roof", "sfx": "fire_whoosh", "trim": 2},
-
-    {"cue": "16", "word": "Fire", "sfx": "fire_whoosh", "trim": 2},
-    {"cue": "16", "word": "spread", "sfx": "crackle", "trim": 1},
-    {"cue": "16", "word": "trapped", "sfx": "thud", "trim": 2},
-    {"cue": "16", "p": 0.58, "sfx": "crackle", "trim": 2},
-
-    {"cue": "17", "sfx": "whoosh", "trim": 2},
-    {"cue": "17", "word": "logged", "sfx": "power_up", "trim": 1},
-    {"cue": "17", "word": "lantern", "sfx": "chime", "trim": 2},
-    {"cue": "17", "word": "get", "sfx": "step_stone", "trim": 1},
-
-    {"cue": "18", "word": "saw", "sfx": "heartbeat", "trim": 2},
-    {"cue": "18", "word": "smoke", "sfx": "crackle", "trim": 1},
-    {"cue": "18", "word": "run", "sfx": "swish", "trim": 2},
-    {"cue": "18", "word": "away", "sfx": "riser", "trim": 1},
-
-    {"cue": "19", "word": "swung", "sfx": "whoosh", "trim": 2},
-    {"cue": "19", "word": "broke", "sfx": "hit", "trim": 3},
-    {"cue": "19", "word": "stone", "sfx": "break", "trim": 3},
-    {"cue": "19", "word": "open", "sfx": "debris", "trim": 2},
-
-    {"cue": "20", "word": "pulled", "sfx": "scrape", "trim": 2},
-    {"cue": "20", "word": "down", "sfx": "thud", "trim": 2},
-    {"cue": "20", "word": "into", "sfx": "step_wood", "trim": 1},
-    {"cue": "20", "word": "room", "sfx": "chime", "trim": 2},
-
-    {"cue": "21", "word": "lanterns", "sfx": "chime", "trim": 2},
-    {"cue": "21", "word": "beds", "sfx": "pop", "trim": 2},
-    {"cue": "21", "word": "bread", "sfx": "pop", "trim": 2},
-    {"cue": "21", "word": "sign", "sfx": "sparkle", "trim": 2},
-
-    {"cue": "22", "word": "typed", "sfx": "tick", "trim": 2, "repeat": 2, "every": 0.09},
-    {"cue": "22", "word": "sorry", "sfx": "blip", "trim": 2},
-    {"cue": "22", "word": "amazing", "sfx": "chime", "trim": 2},
-
-    {"cue": "23", "word": "messaged", "sfx": "tick", "trim": 2, "repeat": 3, "every": 0.09},
-    {"cue": "23", "word": "server", "sfx": "blip", "trim": 2},
-    {"cue": "23", "word": "now", "sfx": "ding", "trim": 2},
-
-    {"cue": "24", "word": "One", "sfx": "step_wood", "trim": 2, "repeat": 3, "every": 0.22},
-    {"cue": "24", "word": "player", "sfx": "chime", "trim": 1},
-    {"cue": "24", "word": "crouched", "sfx": "thud", "trim": 2},
-
-    {"cue": "25", "word": "smiled", "sfx": "sparkle", "trim": 2},
-    {"cue": "25", "word": "typed", "sfx": "tick", "trim": 2, "repeat": 2, "every": 0.1},
-    {"cue": "25", "word": "welcome", "sfx": "chime", "trim": 2},
-    {"cue": "25", "word": "home", "sfx": "ding", "trim": 2},
-
-    {"cue": "26", "word": "placed", "sfx": "place", "trim": 2},
-    {"cue": "26", "word": "new", "sfx": "pop", "trim": 2},
-    {"cue": "26", "word": "sign", "sfx": "stamp", "trim": 2},
-    {"cue": "26", "word": "welcome", "sfx": "chime", "trim": 2},
-    {"cue": "26", "word": "home", "sfx": "ding", "trim": 2},
-
-    {"cue": "27", "sfx": "whoosh", "trim": 2},
-    {"cue": "27", "word": "climb", "sfx": "cheer", "trim": 1},
-    {"cue": "27", "word": "friend", "sfx": "ding", "trim": 2},
-    {"cue": "27", "word": "too", "sfx": "ding", "trim": 1}
+    {
+      "cue": "01",
+      "sfx": "whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "01",
+      "word": "dug",
+      "sfx": "dig",
+      "trim": 3
+    },
+    {
+      "cue": "01",
+      "word": "hole",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "02",
+      "word": "climbed",
+      "sfx": "step_stone",
+      "trim": 2
+    },
+    {
+      "cue": "02",
+      "word": "lantern",
+      "sfx": "plink",
+      "trim": 2
+    },
+    {
+      "cue": "02",
+      "word": "inside",
+      "sfx": "thud",
+      "trim": 2
+    },
+    {
+      "cue": "03",
+      "word": "server",
+      "sfx": "blip",
+      "trim": 2
+    },
+    {
+      "cue": "03",
+      "word": "calling",
+      "sfx": "swish",
+      "trim": 2
+    },
+    {
+      "cue": "03",
+      "word": "Mole",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "04",
+      "word": "typed",
+      "sfx": "tick",
+      "trim": 2,
+      "repeat": 2,
+      "every": 0.09
+    },
+    {
+      "cue": "04",
+      "word": "digging",
+      "sfx": "dig",
+      "trim": 2
+    },
+    {
+      "cue": "04",
+      "word": "mole",
+      "sfx": "blip",
+      "trim": 2
+    },
+    {
+      "cue": "05",
+      "sfx": "whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "05",
+      "word": "filled",
+      "sfx": "place",
+      "trim": 2
+    },
+    {
+      "cue": "05",
+      "word": "stone",
+      "sfx": "thud",
+      "trim": 2
+    },
+    {
+      "cue": "05",
+      "word": "sign",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "06",
+      "word": "wooden",
+      "sfx": "creak",
+      "trim": 2
+    },
+    {
+      "cue": "06",
+      "word": "Mole",
+      "sfx": "thud",
+      "trim": 2
+    },
+    {
+      "cue": "06",
+      "word": "out",
+      "sfx": "stamp",
+      "trim": 2
+    },
+    {
+      "cue": "07",
+      "word": "wiped",
+      "sfx": "rustle",
+      "trim": 3
+    },
+    {
+      "cue": "07",
+      "word": "logged",
+      "sfx": "power_down",
+      "trim": 1
+    },
+    {
+      "cue": "07",
+      "word": "off",
+      "sfx": "swish",
+      "trim": 2
+    },
+    {
+      "cue": "08",
+      "sfx": "whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "08",
+      "word": "lantern",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "08",
+      "word": "glowing",
+      "sfx": "sparkle",
+      "trim": 2
+    },
+    {
+      "cue": "08",
+      "word": "hole",
+      "sfx": "plink",
+      "trim": 2
+    },
+    {
+      "cue": "09",
+      "word": "moved",
+      "sfx": "scrape",
+      "trim": 2
+    },
+    {
+      "cue": "09",
+      "word": "stone",
+      "sfx": "debris",
+      "trim": 3
+    },
+    {
+      "cue": "09",
+      "word": "climbed",
+      "sfx": "step_stone",
+      "trim": 2
+    },
+    {
+      "cue": "09",
+      "word": "alone",
+      "sfx": "thud",
+      "trim": 2
+    },
+    {
+      "cue": "10",
+      "sfx": "whoosh",
+      "trim": 0
+    },
+    {
+      "cue": "11",
+      "word": "beds",
+      "sfx": "step_wood",
+      "trim": 2
+    },
+    {
+      "cue": "11",
+      "word": "walls",
+      "sfx": "tick",
+      "trim": 3
+    },
+    {
+      "cue": "11",
+      "word": "one",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "11",
+      "word": "friend",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "12",
+      "word": "chest",
+      "sfx": "creak",
+      "trim": 2
+    },
+    {
+      "cue": "12",
+      "word": "bread",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "12",
+      "word": "sign",
+      "sfx": "paper",
+      "trim": 2
+    },
+    {
+      "cue": "12",
+      "word": "everyone",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "13",
+      "sfx": "whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "13",
+      "word": "digging",
+      "sfx": "dig",
+      "trim": 1
+    },
+    {
+      "cue": "13",
+      "word": "building",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "13",
+      "word": "home",
+      "sfx": "sparkle",
+      "trim": 2
+    },
+    {
+      "cue": "14",
+      "sfx": "swish",
+      "trim": 2
+    },
+    {
+      "cue": "14",
+      "word": "shy",
+      "sfx": "tick",
+      "trim": 1
+    },
+    {
+      "cue": "14",
+      "word": "inside",
+      "sfx": "plink",
+      "trim": 2
+    },
+    {
+      "cue": "15",
+      "sfx": "whoosh_low",
+      "trim": 2
+    },
+    {
+      "cue": "15",
+      "word": "lightning",
+      "sfx": "hit",
+      "trim": 3
+    },
+    {
+      "cue": "15",
+      "word": "hit",
+      "sfx": "crack",
+      "trim": 2
+    },
+    {
+      "cue": "15",
+      "word": "roof",
+      "sfx": "fire_whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "16",
+      "word": "Fire",
+      "sfx": "fire_whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "16",
+      "word": "spread",
+      "sfx": "crackle",
+      "trim": 1
+    },
+    {
+      "cue": "16",
+      "word": "trapped",
+      "sfx": "thud",
+      "trim": 2
+    },
+    {
+      "cue": "16",
+      "p": 0.58,
+      "sfx": "crackle",
+      "trim": 2
+    },
+    {
+      "cue": "17",
+      "sfx": "whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "17",
+      "word": "logged",
+      "sfx": "power_up",
+      "trim": 1
+    },
+    {
+      "cue": "17",
+      "word": "lantern",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "17",
+      "word": "get",
+      "sfx": "step_stone",
+      "trim": 3
+    },
+    {
+      "cue": "18",
+      "word": "saw",
+      "sfx": "heartbeat",
+      "trim": 3
+    },
+    {
+      "cue": "18",
+      "word": "smoke",
+      "sfx": "crackle",
+      "trim": 1
+    },
+    {
+      "cue": "18",
+      "word": "run",
+      "sfx": "swish",
+      "trim": 2
+    },
+    {
+      "cue": "18",
+      "word": "away",
+      "sfx": "riser",
+      "trim": 1
+    },
+    {
+      "cue": "19",
+      "word": "swung",
+      "sfx": "whoosh",
+      "trim": 2
+    },
+    {
+      "cue": "19",
+      "word": "broke",
+      "sfx": "hit",
+      "trim": 3
+    },
+    {
+      "cue": "19",
+      "word": "stone",
+      "sfx": "break",
+      "trim": 3
+    },
+    {
+      "cue": "19",
+      "word": "open",
+      "sfx": "debris",
+      "trim": 4
+    },
+    {
+      "cue": "20",
+      "word": "pulled",
+      "sfx": "scrape",
+      "trim": 2
+    },
+    {
+      "cue": "20",
+      "word": "down",
+      "sfx": "thud",
+      "trim": 4
+    },
+    {
+      "cue": "20",
+      "word": "into",
+      "sfx": "step_wood",
+      "trim": 4
+    },
+    {
+      "cue": "20",
+      "word": "room",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "21",
+      "word": "lanterns",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "21",
+      "word": "beds",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "21",
+      "word": "bread",
+      "sfx": "pop",
+      "trim": 2
+    },
+    {
+      "cue": "21",
+      "word": "sign",
+      "sfx": "sparkle",
+      "trim": 2
+    },
+    {
+      "cue": "22",
+      "word": "typed",
+      "sfx": "tick",
+      "trim": 2,
+      "repeat": 2,
+      "every": 0.09
+    },
+    {
+      "cue": "22",
+      "word": "sorry",
+      "sfx": "blip",
+      "trim": 2
+    },
+    {
+      "cue": "22",
+      "word": "amazing",
+      "sfx": "chime",
+      "trim": 2
+    },
+    {
+      "cue": "23",
+      "word": "messaged",
+      "sfx": "tick",
+      "trim": 2,
+      "repeat": 3,
+      "every": 0.09
+    },
+    {
+      "cue": "23",
+      "word": "server",
+      "sfx": "blip",
+      "trim": 2
+    },
+    {
+      "cue": "23",
+      "word": "now",
+      "sfx": "ding",
+      "trim": 2
+    },
+    {
+      "cue": "24",
+      "word": "One",
+      "sfx": "step_wood",
+      "trim": 0,
+      "repeat": 3,
+      "every": 0.22
+    },
+    {
+      "cue": "24",
+      "word": "player",
+      "sfx": "chime",
+      "trim": 0
+    },
+    {
+      "cue": "24",
+      "word": "crouched",
+      "sfx": "thud",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "word": "smiled",
+      "sfx": "sparkle",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "word": "typed",
+      "sfx": "tick",
+      "trim": 1,
+      "repeat": 2,
+      "every": 0.1
+    },
+    {
+      "cue": "25",
+      "word": "welcome",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "25",
+      "word": "home",
+      "sfx": "ding",
+      "trim": 1
+    },
+    {
+      "cue": "26",
+      "word": "placed",
+      "sfx": "place",
+      "trim": 1
+    },
+    {
+      "cue": "26",
+      "word": "new",
+      "sfx": "pop",
+      "trim": 1
+    },
+    {
+      "cue": "26",
+      "word": "sign",
+      "sfx": "stamp",
+      "trim": 1
+    },
+    {
+      "cue": "26",
+      "word": "welcome",
+      "sfx": "chime",
+      "trim": 1
+    },
+    {
+      "cue": "26",
+      "word": "home",
+      "sfx": "ding",
+      "trim": 1
+    },
+    {
+      "cue": "27",
+      "sfx": "whoosh",
+      "trim": 0
+    },
+    {
+      "cue": "27",
+      "word": "climb",
+      "sfx": "cheer",
+      "trim": 0
+    },
+    {
+      "cue": "27",
+      "word": "friend",
+      "sfx": "ding",
+      "trim": 0
+    }
   ]
 }

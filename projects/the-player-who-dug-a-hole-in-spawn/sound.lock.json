@@ -1,0 +1,132 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-dug-a-hole-in-spawn",
+  "mix": "projects/the-player-who-dug-a-hole-in-spawn/audio/mix.mp3",
+  "seconds": 62.1333,
+  "built_from": {
+    "timing.json": "1b6932226130b1f0066c0d42d8ed3be8f8a39779",
+    "sound.json": "eacfc2c5208b42d5cf346dd82e67d3ca8d30f6e0",
+    "narration.mp3": "d931c0415f28b7fa9b700787d6dcb752742b1102"
+  },
+  "mix_sha1": "347dbf462c4d2dbabd23c477c8dfb102574a8d76",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "05",
+      "mood": "sad",
+      "at": 8.6,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "08",
+      "mood": "hope",
+      "at": 15.43,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "15",
+      "mood": "sad",
+      "at": 31.73,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "19",
+      "mood": "hope",
+      "at": 40.37,
+      "track": "assets/music/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "assets/music/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 15.5,
+    "secondsWithoutMusic": 0.5,
+    "bedsUnderVoiceDb": 26.0,
+    "sfx": 102,
+    "sfxPerMinute": 98.5,
+    "sfxKinds": 31,
+    "longestGapSeconds": 2.5,
+    "longestGapAt": 20.0,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 11.7,
+    "voiceOverRestWorstDb": 3.0,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.0,
+        "t": 54.0,
+        "cue": "24",
+        "sounding": [
+          "chime",
+          "ding",
+          "thud"
+        ]
+      },
+      {
+        "db": 3.8,
+        "t": 59.5,
+        "cue": "26",
+        "sounding": [
+          "chime",
+          "ding",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 3.8,
+        "t": 37.9,
+        "cue": "17",
+        "sounding": [
+          "chime",
+          "power_up",
+          "riser"
+        ]
+      },
+      {
+        "db": 3.8,
+        "t": 56.4,
+        "cue": "25",
+        "sounding": [
+          "chime",
+          "ding"
+        ]
+      },
+      {
+        "db": 4.4,
+        "t": 26.6,
+        "cue": "12",
+        "sounding": [
+          "chime",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 4.6,
+        "t": 21.6,
+        "cue": "10",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.5
+  },
+  "failures": []
+}
