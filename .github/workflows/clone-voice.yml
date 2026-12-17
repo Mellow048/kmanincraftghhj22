@@ -1,0 +1,73 @@
+name: Clone voice sample (Chatterbox)
+
+# Zero-shot voice clone on a GitHub CPU runner (nothing heavy on the owner's laptop).
+# Uses assets/voice/clone-this-ref.mp3 as the reference voice and publishes the
+# generated MP3 as a workflow artifact + release asset.
+
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "Text for the cloned voice to say"
+        required: false
+        default: "In this town, nobody opens the red door after sunset. But every night, somebody knocks anyway."
+      exaggeration:
+        description: "Chatterbox emotion exaggeration (0.0-1.0)"
+        required: false
+        default: "0.35"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install Chatterbox TTS
+        run: pip install --no-cache-dir chatterbox-tts
+
+      - name: Generate cloned voice sample
+        env:
+          VOICE_TEXT: ${{ inputs.text }}
+          EXAG: ${{ inputs.exaggeration }}
+        run: |
+          python3 scripts/clone_voice_sample.py \
+            --ref assets/voice/clone-this-ref.mp3 \
+            --text "$VOICE_TEXT" \
+            --exaggeration "$EXAG" \
+            --out out/cloned_voice_sample.mp3
+          ls -la out/cloned_voice_sample.mp3
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloned-voice-sample
+          path: out/cloned_voice_sample.mp3
+          retention-days: 30
+          compression-level: 0
+
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "voice-clone-${{ github.run_number }}"
+          name: "Cloned voice sample — run ${{ github.run_number }}"
+          body: |
+            Zero-shot clone of `assets/voice/clone-this-ref.mp3` generated on GitHub Actions (Chatterbox, CPU).
+
+            - Text: `${{ inputs.text }}`
+            - Commit: `${{ github.sha }}`
+          files: "out/cloned_voice_sample.mp3"
+          token: ${{ secrets.GITHUB_TOKEN }}
