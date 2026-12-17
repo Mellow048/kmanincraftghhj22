@@ -17,6 +17,8 @@ hooks:
 `projects/<slug>/audio/SOUND_PLAN.md`, `audio/sfx_raw/**`, `audio/mc_sfx/**`, `audio/music/**`,
 `REQUESTS/sound-designer__<topik>.md`.
 
+- **Reference quality (2026-12-17):** Sound supports the new structure: a clear hook hit on Frame 0, rhythmic fail-montage escalation (repeatable SFX family, varied pitch), a held quiet/dead-end beat with a deliberate silent cue ("diam" / fade music), then a warm payoff swell + final CTA. Use Minecraft-native SFX for actions named in narration (dig, lava, pickaxe clank, phone/message ping, blocks landing). Let the silence before the turn breathe; never bury dialogue under constant loud FX.
+
 ## BACA SAJA
 `SCRIPT.md`, `STORYBOARD.md` (sekuens + baris `Suara` tiap kartu), `SHOTLIST.md`, `audio/words.json`,
 `audio/TIMING.md`, `SKILL/RULES.md` (HARD LIMITS 16), `docs/music-refs.md` di repo kalau ada.

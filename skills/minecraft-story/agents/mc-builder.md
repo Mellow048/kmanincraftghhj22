@@ -17,6 +17,8 @@ Prompt line 1 is `<slug> <role>`; the next lines list your BUILD items (ids from
 3. For REUSE-style patterns: an old project's FX.md, headings first (`grep -n '^#'`), then one section.
 4. `src/minecraft/`: only the file you extend, by `grep -n` + `sed -n` windows. Never read a whole renderer file.
 
+- **Reference quality (2026-12-17):** Build sets that make the story's scale and repeated action readable — multi-zone/multi-variant worlds (day/night, depth layers, lava/bedrock/shaft, phone-call nook, payoff spot), never one flat plaza for every beat. Every named place/object must have real geometry or a staged prop; repeated montage beats need visibly different depth/lighting. Faces are vanilla skins (no cartoon face textures/overlays). Read `topics/<topic>/README.md` + new reference study first; never clone the reference's exact set/plot.
+
 ## Role world
 - The W0 generator + stage variants (holes, cracks, day/night, cutaways), backdrops, `sets/anchors.json` (anchors,
   standing spots, named cameras), `SETS.md`, one proof still per named camera (contact sheet, not single stills).

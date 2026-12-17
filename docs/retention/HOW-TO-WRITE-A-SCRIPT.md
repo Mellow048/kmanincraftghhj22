@@ -4,6 +4,12 @@
 
 ---
 
+
+## 0. Current Reference Floor (2026-12-17 — study before writing)
+- **in-this-town:** `topics/in-this-town/WHY-IT-WORKED.md` (ladder-giant study): weird rule + personal stake in first 4s, physical scale, wound→mirror, ticking clock + silence, hero acts through space, re-framing discovery, hard choice/earned ending.
+- **server-lore:** `topics/server-lore/SCRIPT.md` + `REFERENCE-SCRIPTS.md`: third-person hook (forbidden action + emotional goal), one rule + failure montage, ritual calls/messages, unbreakable dead-end quiet, parent/other reversal, warm physical payoff, one story-locked CTA.
+- **Non-negotiable:** every clause names something on screen AT/BEFORE `@word`; no standing-still lore dumps; no copied premise/twist/names; plain Grade 3–5 voice; emotion is acted with bodies/camera/props/light because faces stay vanilla skins (no cartoon overlays).
+
 ## 1. Talk Like a Normal Kid/Friend — Zero "Wise Old Man" AI Slop
 
 Never sound like an essay, a documentary narrator, or a fantasy poet. If a 10-year-old telling the story to a friend wouldn't say those words out loud, **delete them**.

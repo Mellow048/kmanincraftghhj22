@@ -24,6 +24,8 @@
 
 ---
 
+7. **Reference Structure & Vanilla Faces (`2026-12-17`):** Match the current topic reference shape (see `topics/in-this-town/WHY-IT-WORKED.md`; `topics/server-lore/SCRIPT.md`): rule/goal on Frame 0, physical scale/action, repeated escalation with variation, quiet dead-end, earned reversal/payoff, one final CTA. Never paint cartoon expression overlays on Minecraft faces — act with body, camera, props, particles and light.
+
 ## 2. Beat & Failure Lookup Index ([STORYTELLING.md](STORYTELLING.md))
 
 | What you are scripting / fixing | Jump ONLY to these exact lines in [STORYTELLING.md](STORYTELLING.md) |

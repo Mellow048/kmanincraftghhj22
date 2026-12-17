@@ -9,12 +9,14 @@
 - **Never waste Shot `01` on boring setup (*"Every single villager in town is a creeper."*).** Establish **WHERE we are + WHAT we're doing + THE WEIRD TWIST** all inside the first **`3.0–3.5 seconds`**:
   - **GOOD:** *"In this town we creepers live in a cave and deliver gunpowder door-to-door — then one day I heard a meow!"* (`0–1.7s` active gunpowder delivery -> `1.7–3.4s` sudden stop & shock meow at cave entrance!)
   - **GOOD (`explainer`):** *"Why did one loaf of bread double to twenty emeralds overnight?"* (`BREAD 10 -> 20` sign + shocked shopkeeper!)
-  - **GOOD (`server-lore`):** *"Every day Mateo joined spawn silently and only crouched hello."* (`chatHud` + live crouch!)
+  - **GOOD (`server-lore`):** *"This Minecraft kid broke the number one rule and [forbidden action]. And he did it all just to [clear emotional goal]."* (action already on Frame 0, goal in the same breath!)
 - **Hook -> Hook -> Hook (NEVER Solve Early!):**
   - Do **NOT** solve the conflict in Shot 02–03 (`EARLY_SOLUTION` fails `preflight.py`!).
   - Chain open curiosity loops: **Weird Event -> Why Am I Even Doing This? -> Near-Discovery Lie -> Worse Trap / Crisis -> Emotional Climax -> Earned Payoff.**
 
 ---
+
+**Reference floor (`2026-12-17`):** In `0–4s` show the weird rule/forbidden action AND personal stake/goal on screen. Then escalate: establish → repeat with visual variation (montage/faster/deeper) → unbreakable dead-end with held silence/body acting → reversal/setup-payoff → warm final frame + one story-locked CTA. Faces are vanilla skins: never draw cartoon expression overlays; act emotion with body, camera, props, lighting and cuts.
 
 ## 2. Retention Timing & Motion Rules
 

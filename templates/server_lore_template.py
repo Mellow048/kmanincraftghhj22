@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Runnable starter for a `server-lore` SMP story. The beats below only demonstrate the engine APIs
-(plaza set, nametags, chatHud, signs, worldMarks, acts, endToast) and still use the old sign-circle
-sample — REPLACE the story with the current reference spine from topics/server-lore/SCRIPT.md:
-hook (forbidden action + emotional goal) -> goal/phone ritual -> rule + failure montage -> unbreakable
-dead end + quiet -> parent/other reversal -> warm payoff -> one story-locked CTA.
-Faces are vanilla skins: use expr acts only as gate labels; sell emotion with motion, props, light and camera.
+Runnable starter for a `server-lore` story in the current reference shape
+(see topics/server-lore/SCRIPT.md):
+  hook (forbidden action + emotional goal, Frame 0) -> rule + repeated failure montage ->
+  ritual calls/messages + dead-end quiet -> parent/person reversal -> warm payoff -> story-locked CTA.
+
+The sample below is ONE fresh example ("built straight up to reach Mom") that demonstrates the engine:
+bright SMP spawn, nametags, chatHud, a staged dirt tower, body acting, walk paths, endToast.
+Replace the story/sets for your own premise; never copy a reference plot.
+Faces are vanilla skins: `expr` acts stay for gates, but emotion must read from body acting, camera, props and light.
 
 Usage:
   python3 templates/server_lore_template.py <slug>
@@ -23,161 +26,189 @@ from safecraft import ShotBuilder, Stage
 from prefabs import build_cast, build_smp_spawn_plaza, walk_path
 
 
+
 def build_sets(proj_dir: Path) -> None:
+    TOWER = (3, 1)  # 1x1 dirt/plank tower in the plaza; actor spots stay clear of this column
     sets_dir = proj_dir / "sets"
-    st, spots = build_smp_spawn_plaza()
-    Stage.write_variant(sets_dir, "spawn", st.build_voxel("spawn"), backdrop_seed=77)
+    spots_map = {}
+    for set_id, sky, seed in (("spawn", "day", 77), ("spawn-night", "night", 78)):
+        st, spots = build_smp_spawn_plaza(sky=sky)
+        # visible block tower the hero keeps building (0..7 high) so "built straight up" is on screen
+        for y in range(0, 8):
+            st.set(TOWER[0], y, TOWER[1], "dirt" if y % 3 else "oak_planks")
+        Stage.write_variant(sets_dir, set_id, st.build_voxel(set_id), backdrop_seed=seed)
+        spots_map = spots
+    shot_sets = {"01": "spawn", "02": "spawn", "03": "spawn", "04": "spawn-night", "05": "spawn-night", "06": "spawn", "07": "spawn"}
     Stage.write_anchors(
         sets_dir,
         "spawn",
-        ["01", "02", "03", "04", "05", "06"],
-        {"hero": spots["spawn_center"], "owner": spots["cabin_front"]},
+        ["01", "02", "03", "04", "05", "06", "07"],
+        {
+            "hero": spots_map["spawn_center"],
+            "mom": [1.8, 0.0, 4.8],
+            "friend": [2.4, 0.0, 3.2],
+            "tower": [TOWER[0], 4.0, TOWER[1]],
+        },
+        shot_sets=shot_sets,
     )
     (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
 
 
 def build_autokey(proj_dir: Path) -> None:
+    TOWER = (3, 1)
     cast = build_cast({
         "hero": "server_hero",
-        "owner": "server_owner",
+        "mom": "server_friend_b",
         "friend": "server_friend_a",
-        "griefer": "server_griefer",
+        "villager": "server_griefer",
     })
     sb = ShotBuilder("server-lore", cast=cast, slug=proj_dir.name)
+    TOP = [TOWER[0], 6.0, TOWER[1]]
 
-    # 01 HOOK: Mateo joins spawn silently and crouches to greet everyone
+    # 01 HOOK: forbidden build + goal right on Frame 0 (tower behind, hero pointing up)
     sb.add_shot(
         "01",
         set_name="spawn",
-        subject="hero",
+        subject="two:hero,friend",
         shot="three_quarter",
         elevation=6,
         figs={
-            "hero": {"at": [-0.5, 0.0, 4.8], "facing": -20, "tag": "Mateo", "look": "friend"},
-            "friend": {"at": [1.5, 0.0, 4.8], "facing": 40, "tag": "Sunny", "look": "hero"},
-            "griefer": {"at": [3.0, 0.0, 5.2], "facing": 35, "tag": "Kai", "look": "hero"},
+            "hero": {"at": [-0.5, 0.0, 4.8], "facing": -137, "tag": "Leo", "look": TOP},
+            "friend": {"at": [1.5, 0.0, 5.0], "facing": 95, "tag": "Mia", "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "crouch", "f": 10, "len": 28, "n": 2}],
-            "friend": [{"kind": "wave", "f": 8, "len": 24}],
-            "griefer": [{"kind": "expr", "f": 14, "expr": "worried"}],
+            "hero": [{"kind": "point", "f": 8, "len": 28, "target": TOP}, {"kind": "expr", "f": 6, "expr": "excited"}],
+            "friend": [{"kind": "wave", "f": 12, "len": 22}, {"kind": "expr", "f": 10, "expr": "worried"}],
         },
-        raw={
-            "chatHud": {"lines": [
-                {"f": 4, "text": "Mateo joined the game"},
-                {"f": 18, "sender": "Sunny", "senderColor": "#fde047", "text": "hi!"},
-            ]},
-        },
+        actions=[{"do": "pickup", "who": "hero", "item": "dirt", "from": [0.6, 0.0, 4.4], "f": 8}],
+        raw={"chatHud": {"lines": [
+            {"f": 4, "text": "Leo joined the game"},
+            {"f": 20, "sender": "Mia", "senderColor": "#fde047", "text": "you built straight up again?!"},
+        ]}},
     )
 
-    # 02 MISUNDERSTANDING: Kai mocks him in chat ("so rude") while Mateo walks home hurt
+    # 02 RULE: friend points at the tower; hero looks up at the sky where Mom is
     sb.add_shot(
         "02",
         set_name="spawn",
-        subject="two:hero,griefer",
+        subject="friend",
         shot="two_shot",
         elevation=5,
         figs={
-            "hero": walk_path(["prev", [2.0, 0.0, 5.0]], speed=0.06, facing=-50, tag="Mateo", look="griefer"),
-            "griefer": {"at": "prev", "facing": 45, "tag": "Kai", "look": "hero"},
-            "friend": {"at": "prev", "facing": 25, "tag": "Sunny", "look": "hero"},
+            "hero": {"at": "prev", "facing": -137, "tag": "Leo", "look": TOP},
+            "friend": {"at": "prev", "facing": -159, "tag": "Mia", "look": "hero"},
         },
         acts={
-            "griefer": [{"kind": "point", "f": 14, "target": [2.0, 1.1, 5.0], "len": 26}, {"kind": "expr", "f": 10, "expr": "angry"}],
-            "hero": [{"kind": "expr", "f": 16, "expr": "sad"}],
+            "friend": [{"kind": "point", "f": 6, "len": 30, "target": TOP}, {"kind": "headShake", "f": 18, "len": 18}, {"kind": "expr", "f": 8, "expr": "worried"}],
+            "hero": [{"kind": "nod", "f": 16, "n": 2}, {"kind": "expr", "f": 20, "expr": "worried"}],
         },
-        raw={
-            "worldMarks": [{"at": [2.0, 2.5, 5.0], "text": "?", "color": "#ffffff", "scale": 1.2, "from": 8}],
-            "chatHud": {"lines": [
-                {"f": 6, "text": "Mateo crouched again..."},
-                {"f": 22, "sender": "Kai", "senderColor": "#fca5a5", "text": "so rude"},
-            ]},
-        },
+        raw={"worldMarks": [{"at": [TOWER[0], 7.4, TOWER[1]], "text": "!", "color": "#ffd84d", "scale": 1.1, "from": 8}]},
     )
 
-    # 03 OWNER DISCOVERS CLUE (cabin down the trail): "Mi casa" Oak sign unlocks the secret!
+    # 03 FAIL MONTAGE: quick repeat of climbing/falling attempts (same action, faster)
     sb.add_shot(
         "03",
         set_name="spawn",
-        cut=True,
-        subject="owner",
-        shot="over_shoulder",
-        elevation=6,
+        subject="hero",
+        shot="wide",
+        elevation=12,
         figs={
-            "owner": {"at": [11.2, 0.0, 4.6], "facing": -160.6, "tag": "Owner", "look": [12.4, 1.2, 1.2]},
-            "hero": {"at": [12.9, 0.0, 4.8], "facing": 45, "tag": "Mateo", "look": "owner"},
+            "hero": walk_path(["prev", [1.0, 0.0, 4.3]], speed=0.10, facing=-137, tag="Leo", look=TOP),
+            "friend": {"at": "prev", "facing": 95, "tag": "Mia", "look": "hero"},
         },
         acts={
-            "owner": [{"kind": "badge", "f": 14, "len": 36, "badge": "!"}, {"kind": "expr", "f": 18, "expr": "shock"}],
-            "hero": [{"kind": "expr", "f": 8, "expr": "sad"}],
+            "hero": [{"kind": "panicJump", "f": 10, "len": 20}, {"kind": "headDrop", "f": 26, "len": 24}, {"kind": "expr", "f": 12, "expr": "shock"}],
+            "friend": [{"kind": "headShake", "f": 12, "len": 20}],
         },
-        raw={
-            "signs": [{"at": [12.4, 0.0, 1.2], "facing": 0, "text": "Mi casa", "w": 1.9, "h": 0.9, "post": 1.4, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
-            "chatHud": {"lines": [{"f": 10, "sender": "Owner", "senderColor": "#ffd84d", "text": "he only speaks Spanish!"}]},
-        },
+        raw={"chatHud": {"lines": [
+            {"f": 8, "sender": "Mia", "senderColor": "#fde047", "text": "that's the third tower today"},
+        ]}},
     )
 
-    # 04 HEARTFELT CRYING REACTION: owner within 1.7m -> zero closeup side-look glitch!
+    # 04 RITUAL: every night he messages Mom how high he got (chatHud shows the call ritual)
     sb.add_shot(
         "04",
-        set_name="spawn",
+        set_name="spawn-night",
         subject="face:hero",
         shot="reaction_closeup",
+        cut=True,
         figs={
-            "hero": {"at": "prev", "facing": 15, "tag": "Mateo", "look": "owner"},
-            "owner": {"at": "prev", "facing": -35, "tag": "Owner", "look": "hero"},
+            "hero": {"at": [-0.5, 0.0, 4.8], "facing": -137, "tag": "Leo", "look": TOP},
+            "friend": {"at": [1.5, 0.0, 5.0], "facing": 95, "tag": "Mia", "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "expr", "f": 10, "expr": "happy_tears"}],
-            "owner": [{"kind": "nod", "f": 16, "n": 2}],
+            "hero": [{"kind": "headDrop", "f": 14, "len": 24}, {"kind": "expr", "f": 6, "expr": "sad"}],
+            "friend": [{"kind": "nod", "f": 20, "n": 2}],
         },
+        raw={"chatHud": {"lines": [
+            {"f": 4, "sender": "Leo", "senderColor": "#4ade80", "text": "hi mom, 6 blocks high today"},
+            {"f": 22, "text": "Leo ran out of blocks."},
+        ]}},
     )
 
-    # 05 WHOLE-SPAWN SIGN REVEAL: Clean high-angle shot showing the town circle + Hola Mateo signs!
+    # 05 DEAD END QUIET: no message tonight; Mom types that she is logging in
     sb.add_shot(
         "05",
-        set_name="spawn",
-        cut=True,
-        subject={"targets": ["hero", "owner", "friend"], "pad": 2.4},
-        shot="high_angle",
-        elevation=28,
+        set_name="spawn-night",
+        subject="hero",
+        shot="over_shoulder",
+        elevation=6,
+        sub_shots=[
+            {"shot": "over_shoulder", "subject": "hero", "start": 0},
+            {"shot": "three_quarter", "subject": {"at": TOP, "h": 7}, "start": "mid", "move": "cut"},
+        ],
         figs={
-            "hero": {"at": [-0.2, 0.0, 4.8], "facing": -10, "tag": "Mateo"},
-            "owner": {"at": [1.8, 0.0, 4.8], "facing": 25, "tag": "Owner", "look": "hero"},
-            "friend": {"at": [-2.2, 0.0, 4.8], "facing": -25, "tag": "Sunny", "look": "hero"},
+            "hero": {"at": "prev", "facing": -137, "tag": "Leo", "look": TOP},
+            "friend": {"at": "prev", "facing": 95, "tag": "Mia", "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "crouch", "f": 14, "len": 32, "n": 3}],
-            "owner": [{"kind": "crouch", "f": 14, "len": 32, "n": 3}],
-            "friend": [{"kind": "crouch", "f": 14, "len": 32, "n": 3}],
+            "hero": [{"kind": "headDrop", "f": 6, "len": 28}, {"kind": "expr", "f": 8, "expr": "sad"}],
+            "friend": [{"kind": "wave", "f": 24, "len": 20}],
         },
-        raw={
-            "signs": [
-                {"at": [0.0, 0.0, 1.8], "facing": 0, "text": "Hola Mateo!", "w": 2.1, "h": 0.9, "post": 1.6, "planks": "block/oak_planks", "lit": [[0, 0.95]]},
-                {"at": [2.6, 0.0, 1.8], "facing": 0, "text": "Amigos <3", "w": 1.9, "h": 0.9, "post": 1.6, "planks": "block/birch_planks", "lit": [[0, 0.95]]},
-            ],
-            "chatHud": {"lines": [{"f": 12, "sender": "Mateo", "senderColor": "#4ade80", "text": "Amigos_"}]},
-        },
+        raw={"chatHud": {"lines": [
+            {"f": 4, "text": "Mom joined the game"},
+            {"f": 18, "sender": "Mom", "senderColor": "#f472b6", "text": "I know the rule. Watch me."},
+        ]}},
     )
 
-    # 06 PAYOFF & SUBSCRIBED TOAST: Level celebratory farewell + Subscribed pill
+    # 06 PAYOFF: Mom lands right beside him (same forbidden tower behind them)
     sb.add_shot(
         "06",
         set_name="spawn",
-        subject="two:hero,owner",
+        cut=True,
+        subject="two:hero,mom",
         shot="three_quarter",
         elevation=5,
         figs={
-            "hero": {"at": "prev", "facing": 0, "tag": "Mateo"},
-            "owner": {"at": "prev", "facing": 15, "tag": "Owner", "look": "hero"},
-            "friend": {"at": "prev", "facing": -15, "tag": "Sunny", "look": "hero"},
+            "hero": {"at": [0.0, 0.0, 4.8], "facing": -10, "tag": "Leo", "look": "mom"},
+            "mom": {"at": [1.8, 0.0, 4.8], "facing": 20, "tag": "Mom", "look": "hero"},
+            "friend": {"at": [3.0, 0.0, 5.2], "facing": 30, "tag": "Mia", "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "wave", "f": 8, "len": 30}, {"kind": "expr", "f": 6, "expr": "happy"}],
-            "owner": [{"kind": "thumbsUp", "f": 12, "len": 32}],
-            "friend": [{"kind": "wave", "f": 10, "len": 30}],
+            "hero": [{"kind": "wave", "f": 8, "len": 28}, {"kind": "expr", "f": 6, "expr": "happy"}],
+            "mom": [{"kind": "reach", "f": 10, "len": 22, "target": [0.4, 1.1, 4.8]}, {"kind": "expr", "f": 8, "expr": "happy"}],
+            "friend": [{"kind": "thumbsUp", "f": 12, "len": 26}],
         },
-        raw={"endToast": {"f": 16, "text": "Subscribed"}},
+        raw={"worldMarks": [{"at": [TOWER[0], 7.4, TOWER[1]], "text": "!", "color": "#4ade80", "scale": 1.1, "from": 4}]},
+    )
+
+    # 07 STORY CTA: final warm two-shot + Subscribed toast (CTA only in final beat)
+    sb.add_shot(
+        "07",
+        set_name="spawn",
+        cut=True,
+        subject="two:hero,mom",
+        shot="reaction_closeup",
+        elevation=4,
+        figs={
+            "hero": {"at": [0.0, 0.0, 4.8], "facing": -5, "tag": "Leo", "look": "mom"},
+            "mom": {"at": [1.8, 0.0, 4.8], "facing": 15, "tag": "Mom", "look": "hero"},
+        },
+        acts={
+            "hero": [{"kind": "thumbsUp", "f": 8, "len": 24}, {"kind": "expr", "f": 6, "expr": "happy"}],
+            "mom": [{"kind": "wave", "f": 10, "len": 24}, {"kind": "expr", "f": 6, "expr": "happy"}],
+        },
+        raw={"endToast": {"f": 12, "text": "Subscribed"}},
     )
 
     sb.write(proj_dir)

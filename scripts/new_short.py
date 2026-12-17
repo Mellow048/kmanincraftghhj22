@@ -49,11 +49,12 @@ TEMPLATE_SCRIPTS = {
     ],
     "server-lore": [
         "[01] This Minecraft kid broke the only rule in the village and built straight up.",
-        "[02] He did it all just to reach his mom, who only called from a sky island.",
-        "[03] Every villager knows you never build straight up, because the fall takes everything.",
+        "[02] He did it all just to reach his mom, who only lived on a sky island.",
+        "[03] Every villager knows you never build straight up, because the fall breaks everything.",
         "[04] He fell with his dirt tower again, and again, and again.",
-        "[05] Every night he called his mom to tell her how high he was, until he ran out of blocks.",
-        "[06] So she logged in, broke the same rule, and landed right next to him. Subscribe if you love your mom.",
+        "[05] Every night he messaged Mom his height, until he had no blocks left.",
+        "[06] So she logged in, broke the same rule, and landed right next to him.",
+        "[07] Subscribe if you love your mom.",
     ],
     "story-time": [
         "[01] Long before the headlines, [SUBJECT] started out making rough videos from a cramped bedroom desk.",
