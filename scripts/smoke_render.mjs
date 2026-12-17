@@ -30,6 +30,14 @@ const shotsArg = args.find((a) => a.startsWith("--shots="));
 const concArg = args.find((a) => a.startsWith("--concurrency="));
 const QUICK = args.includes("--quick");
 const RESUME = args.includes("--resume");
+const NO_SHEETS = args.includes("--no-sheets");
+const SHEETS_ONLY = args.includes("--sheets-only");
+const shardArg = args.find((a) => a.startsWith("--shard="));
+const SHARD = shardArg ? (() => {
+  const [i, n] = shardArg.split("=")[1].split("/").map(Number);
+  if (!Number.isInteger(i) || !Number.isInteger(n) || n < 1 || i < 0 || i >= n) throw new Error(`bad --shard=${shardArg}`);
+  return { index: i, total: n };
+})() : null;
 const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) : 0.5;
 const DEFAULT_CONC = os.cpus().length <= 4 ? 1 : 2;
 const CONCURRENCY = Math.max(1, Math.min(3, concArg ? Number(concArg.split("=")[1]) || DEFAULT_CONC : DEFAULT_CONC));
@@ -220,14 +228,29 @@ for (let i = 0; i < plan.shots.length; i++) {
   }
 }
 
-let toRender = allFrames;
-if (QUICK) {
-  const maxQuick = allFrames.length > 50 ? 16 : 8;
-  const step = Math.max(1, Math.floor(allFrames.length / maxQuick));
+// Sharding renders contiguous blocks of shots across parallel CI processes. Each shard narrows the
+// composition to its own shots so McShort only loads that shard's staged worlds, and the final
+// --sheets-only merge still assembles the full coverage manifest from every fresh tile on disk.
+let shardShotIds = null;
+let preShardFrames = allFrames;
+if (SHARD && SHARD.total > 1) {
+  const totalShots = plan.shots.length;
+  const start = Math.floor((SHARD.index * totalShots) / SHARD.total);
+  const end = Math.floor(((SHARD.index + 1) * totalShots) / SHARD.total);
+  shardShotIds = plan.shots.slice(start, end).map((s) => s.shotId);
+  const allowed = new Set(shardShotIds);
+  preShardFrames = allFrames.filter((x) => allowed.has(x.shotId));
+}
+let toRender = preShardFrames;
+if (SHEETS_ONLY) {
+  toRender = [];
+} else if (QUICK) {
+  const maxQuick = preShardFrames.length > 50 ? 16 : 8;
+  const step = Math.max(1, Math.floor(preShardFrames.length / maxQuick));
   const picked = [];
-  for (let i = 0; i < allFrames.length && picked.length < maxQuick - 1; i += step) picked.push(allFrames[i]);
-  if (allFrames.length > 1 && !picked.includes(allFrames[allFrames.length - 1])) {
-    picked.push(allFrames[allFrames.length - 1]);
+  for (let i = 0; i < preShardFrames.length && picked.length < maxQuick - 1; i += step) picked.push(preShardFrames[i]);
+  if (preShardFrames.length > 1 && !picked.includes(preShardFrames[preShardFrames.length - 1])) {
+    picked.push(preShardFrames[preShardFrames.length - 1]);
   }
   toRender = picked;
 } else if (ONLY_SHOTS) {
@@ -267,11 +290,12 @@ if (toRender.length > 0) {
   const uniqueFrames = [...frameToItems.keys()].sort((a, b) => a - b);
   const orderOf = new Map(uniqueFrames.map((f, i) => [f, i]));
   let logged = 0;
-  const composition = await selectComposition({ serveUrl, id: compId, chromiumOptions, timeoutInMilliseconds: 240000 });
+  const inputProps = shardShotIds ? { only: shardShotIds } : {};
+  const composition = await selectComposition({ serveUrl, id: compId, inputProps, chromiumOptions, timeoutInMilliseconds: 240000 });
   await renderFrames({
     composition,
     serveUrl,
-    inputProps: {},
+    inputProps,
     frames: uniqueFrames,
     imageFormat: "png",
     scale: SCALE,
@@ -300,6 +324,11 @@ if (renderErrors.length) {
   console.error(`Browser errors detected during smoke render (${renderErrors.length}):`);
   for (const e of renderErrors.slice(0, 10)) console.error(`  - ${e}`);
   process.exit(1);
+}
+
+if (NO_SHEETS) {
+  console.log(`Shard ${SHARD ? `${SHARD.index + 1}/${SHARD.total}` : "?"}: rendered ${toRender.length} frame(s); sheets deferred to merge pass.`);
+  process.exit(0);
 }
 
 // Assemble contact sheets (4 tiles per 2x2 sheet) from fresh tiles on disk
