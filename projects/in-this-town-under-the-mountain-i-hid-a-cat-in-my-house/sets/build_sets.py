@@ -209,8 +209,8 @@ def build_all() -> None:
         "20": "cave", "21": "cave", "22": "cave", "23": "cave", "24": "cave",
         "25": "cave", "26": "cave", "27": "cave",
         "28": "cave-flashback", "29": "cave-flashback",
-        "30": "mouth", "31": "mouth", "32": "mouth", "33": "mouth", "34": "mouth-day",
-        "35": "cave", "36": "mouth-day",
+        "30": "mouth", "31": "mouth", "32": "mouth", "33": "mouth", "34": "mouth",
+        "35": "mouth-day", "36": "mouth-day",
     }
     Stage.write_anchors(sets_dir, "cave", [f"{i:02d}" for i in range(1, 37)], cave_spots, shot_sets)
 

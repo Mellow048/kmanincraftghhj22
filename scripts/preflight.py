@@ -838,22 +838,22 @@ def _actor_pos_visible(sspec: dict, actor: str, frame: float, staged: bool,
             cur = None
             for f, _, k in pkeys:
                 if f <= frame:
-                    cur = k
-                    prev = k
+                    cur = (f, k)
+                    prev = (f, k)
                 else:
-                    if prev is not None and _is_v3(prev.get("at")) and _is_v3(k.get("at")):
-                        pf = int(prev.get("f", 0))
+                    if prev is not None and _is_v3(prev[1].get("at")) and _is_v3(k.get("at")):
+                        pf = prev[0]
                         span = max(1, f - pf)
                         t = max(0.0, min(1.0, (frame - pf) / span))
-                        at = [float(prev["at"][j]) + (float(k["at"][j]) - float(prev["at"][j])) * t for j in range(3)]
-                        if bool(prev.get("hidden", False)):
+                        at = [float(prev[1]["at"][j]) + (float(k["at"][j]) - float(prev[1]["at"][j])) * t for j in range(3)]
+                        if bool(prev[1].get("hidden", False)):
                             return None
                         return at
                     break
             if cur is not None:
-                if bool(cur.get("hidden", False)):
+                if bool(cur[1].get("hidden", False)):
                     return None
-                at = cur.get("at")
+                at = cur[1].get("at")
                 if _is_v3(at):
                     return [float(at[0]), float(at[1]), float(at[2])]
         if static is not None:
@@ -882,18 +882,18 @@ def _actor_pos_visible(sspec: dict, actor: str, frame: float, staged: bool,
         nxt = None
         for f, _, k in pkeys:
             if f <= frame:
-                cur = k
+                cur = (f, k)
             elif nxt is None:
-                nxt = k
-        if cur is not None and bool(cur.get("hidden", False)):
+                nxt = (f, k)
+        if cur is not None and bool(cur[1].get("hidden", False)):
             return None
-        if cur is not None and nxt is not None and _is_v3(cur.get("at")) and _is_v3(nxt.get("at")):
-            cf = int(cur.get("f", 0))
-            span = max(1, int(nxt.get("f", 0)) - cf)
+        if cur is not None and nxt is not None and _is_v3(cur[1].get("at")) and _is_v3(nxt[1].get("at")):
+            cf = cur[0]
+            span = max(1, nxt[0] - cf)
             t = max(0.0, min(1.0, (frame - cf) / span))
-            return [float(cur["at"][j]) + (float(nxt["at"][j]) - float(cur["at"][j])) * t for j in range(3)]
-        if cur is not None and _is_v3(cur.get("at")):
-            at = cur["at"]
+            return [float(cur[1]["at"][j]) + (float(nxt[1]["at"][j]) - float(cur[1]["at"][j])) * t for j in range(3)]
+        if cur is not None and _is_v3(cur[1].get("at")):
+            at = cur[1]["at"]
             return [float(at[0]), float(at[1]), float(at[2])]
     walk = fv.get("walk") or {}
     via = walk.get("via") or []

@@ -65,12 +65,12 @@
     },
     {
       "from": "28",
-      "to": "33",
+      "to": "34",
       "bed": "wind",
       "gain": -23
     },
     {
-      "from": "34",
+      "from": "35",
       "to": "36",
       "bed": "village",
       "gain": -25
@@ -247,18 +247,18 @@
     {
       "cue": "33",
       "sfx": "chime",
-      "word": "softly",
+      "word": "go",
       "trim": 3
     },
     {
       "cue": "34",
       "sfx": "sparkle",
-      "word": "sunlit"
+      "word": "softly"
     },
     {
       "cue": "35",
       "sfx": "sparkle",
-      "word": "trust"
+      "word": "sunlit"
     },
     {
       "cue": "36",
