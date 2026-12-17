@@ -267,26 +267,72 @@ def build():
         if not names:
             names = list(figs.keys())
         pts = [_fig_pt(figs[x]) for x in names if x in figs] or [[0.0, 0.0, 4.5]]
-        cx = sum(p[0] for p in pts) / len(pts)
-        cz = sum(p[2] for p in pts) / len(pts)
-        look = [round(cx, 2), 1.25, round(cz, 2)]
         dx = [-1.1, 1.4, -0.6, 1.8, 0.4, -1.7, 0.9, 2.0][idx % 8]
-        cy = [2.25, 2.55, 2.4, 2.7, 2.15, 2.85, 2.35, 2.6][idx % 8]
-        dist = DISTS.get(st, 6.2)
-        dz = max(3.4, dist)
+        dz0 = max(3.4, DISTS.get(st, 6.2))
         fov = [50, 52, 48, 54, 46, 53, 51, 49][idx % 8]
+        hint_look = None
         if view:
-            look = list(view.get("look", look))
+            hint_look = list(view.get("look", [0, 0, 0]))
             dx = float(view.get("dx", dx))
-            cy = float(view.get("y", cy))
-            dz = float(view.get("dz", dz))
+            dz0 = float(view.get("dz", dz0))
             fov = float(view.get("fov", fov))
-        # keep camera in the clear open +Z lane
-        look[2] = float(look[2])
-        p0 = [round(look[0] + dx, 2), round(cy, 2), round(max(8.2, look[2] + dz), 2)]
+        # Portrait framing: fit ALL staged figures (plus any explicit prop hint point) inside
+        # the 9:16 frustum with margin, aiming from the open +Z lane. This keeps heads uncut
+        # and every actor on screen even when the cast spreads across the square.
+        targets = []
+        for _fid, _fv in figs.items():
+            _ps = []
+            if isinstance(_fv.get("at"), list):
+                _ps.append(_fv["at"])
+            if isinstance(_fv.get("walk"), dict):
+                _ps.extend([p for p in (_fv["walk"].get("via") or []) if isinstance(p, list)])
+            if isinstance(_fv.get("keys"), list):
+                _ps.extend([k["at"] for k in _fv["keys"] if isinstance(k, dict) and isinstance(k.get("at"), list)])
+            for _p in _ps:
+                for _ox in (-0.42, 0.42):
+                    targets.append([float(_p[0]) + _ox, float(_p[1]) + 0.05, float(_p[2])])
+                    targets.append([float(_p[0]) + _ox, float(_p[1]) + 1.78, float(_p[2])])
+        if hint_look is not None:
+            targets.append([float(hint_look[0]), float(hint_look[1]), float(hint_look[2])])
+        if not targets:
+            targets = [[0.0, 0.05, 4.5], [0.0, 1.78, 4.5]]
+        xs = [p[0] for p in targets]; ys = [p[1] for p in targets]; zs = [p[2] for p in targets]
+        look = [round((min(xs) + max(xs)) / 2, 2),
+                round((min(ys) + max(ys)) / 2, 2),
+                round((min(zs) + max(zs)) / 2, 2)]
+        dx = max(-1.4, min(1.4, dx))
+        ang = math.atan2(dx, max(3.5, dz0))
+        cy = max(1.75, min(3.35, look[1] + 1.0))
+        tan_v = math.tan(math.radians(fov) / 2.0)
+        aspect = 9.0 / 16.0
+        def _fits(cam_pos, look_pt):
+            fx = look_pt[0] - cam_pos[0]; fy = look_pt[1] - cam_pos[1]; fz = look_pt[2] - cam_pos[2]
+            fl = math.sqrt(fx * fx + fy * fy + fz * fz) or 1.0
+            fx, fy, fz = fx / fl, fy / fl, fz / fl
+            rx = fz; ry = 0.0; rz = -fx  # cross(fwd, up)
+            rl = math.sqrt(rx * rx + rz * rz) or 1.0
+            rx, rz = rx / rl, rz / rl
+            ux = ry * fz - rz * fy; uy = rz * fx - rx * fz; uz = rx * fy - ry * fx
+            for _p in targets:
+                vx, vy, vz = _p[0] - cam_pos[0], _p[1] - cam_pos[1], _p[2] - cam_pos[2]
+                zc = vx * fx + vy * fy + vz * fz
+                if zc <= 0.4:
+                    return False
+                nx = (vx * rx + vy * ry + vz * rz) / (zc * tan_v * aspect)
+                ny = (vx * ux + vy * uy + vz * uz) / (zc * tan_v)
+                if abs(nx) > 0.86 or abs(ny) > 0.86:
+                    return False
+            return True
+        dist = max(4.2, dz0)
+        while dist < 46.0:
+            cam_pos = [look[0] + math.sin(ang) * dist, cy, look[2] + math.cos(ang) * dist]
+            if cam_pos[2] >= 8.35 and _fits(cam_pos, look):
+                break
+            dist += 0.25
+        p0 = [round(look[0] + math.sin(ang) * dist, 2), round(cy, 2), round(max(8.35, look[2] + math.cos(ang) * dist), 2)]
         l0 = [round(look[0], 2), round(look[1], 2), round(look[2], 2)]
-        p1 = [round(p0[0] + 0.22, 2), round(max(1.8, p0[1] - 0.05), 2), round(p0[2] + 0.40, 2)]
-        l1 = [round(l0[0] + 0.04, 2), round(l0[1], 2), round(l0[2], 2)]
+        p1 = [round(p0[0] + 0.18, 2), round(max(1.75, p0[1] - 0.04), 2), round(p0[2] + 0.35, 2)]
+        l1 = [round(l0[0] + 0.03, 2), round(l0[1], 2), round(l0[2], 2)]
         rw = dict(raw or {})
         if "cam" not in rw:
             rw["cam"] = [
@@ -299,8 +345,8 @@ def build():
         rw["tags"] = tags
         kwargs = dict(
             set_name=set_name, cut=True, subject=subject, shot=st,
-            azimuth=round(math.degrees(math.atan2(dx, max(0.1, dz))), 1),
-            elevation=round(math.degrees(math.atan2(cy - 1.2, max(1.0, dz))), 1),
+            azimuth=round(math.degrees(ang), 1),
+            elevation=round(math.degrees(math.atan2(cy - look[1], max(1.0, dist))), 1),
             fov=fov, figs=figs, acts=acts, props=props or [], raw=rw,
         )
         if sub_shots:
@@ -396,8 +442,8 @@ def build():
     h7 = [-14.6, 0.0, 4.8]
     add("07", "village-day", "group:hero,kid1,kid2",
         {"hero": {"walk": {"via": [h7, [-12.5, 0.0, 5.0]], "speed": 0.055}, "facing": -20},
-         "kid1": {"walk": {"via": [[-17.2, 0.0, 4.3], [-18.6, 0.0, 2.5]], "speed": 0.075}, "facing": 0},
-         "kid2": {"walk": {"via": [[-20.4, 0.0, 4.2], [-20.6, 0.0, 2.4]], "speed": 0.075}, "facing": 0}},
+         "kid1": {"at": [-18.5, 0.0, 3.0], "facing": -8},
+         "kid2": {"at": [-20.4, 0.0, 2.9], "facing": 6}},
         {"hero": [{"kind": "talk", "f": 0, "len": 9999}, {"kind": "expr", "f": 10, "expr": "sad"}],
          "kid1": [{"kind": "backWalk", "f": 0, "len": 28}, {"kind": "expr", "f": 4, "expr": "worried"}],
          "kid2": [{"kind": "backWalk", "f": 2, "len": 26}, {"kind": "expr", "f": 6, "expr": "worried"}]},
@@ -582,15 +628,15 @@ def build():
         style="two_shot", view={"look": [13.3, 1.25, 3.9], "dx": -0.3, "y": 2.15, "dz": 5.4, "fov": 46})
 
     # 21 hugs tray close and goes inside
-    fr21 = [12.8, 0.0, 2.7]
+    fr21 = [13.0, 0.0, 2.75]
     add("21", "rain-day", "friend",
-        {"friend": {"walk": {"via": [[12.8, 0.0, 3.5], fr21], "speed": 0.07}, "facing": 0},
+        {"friend": {"walk": {"via": [[11.9, 0.0, 2.95], fr21], "speed": 0.07}, "facing": 0},
          "hero": {"at": [15.4, 0.0, 4.4], "facing": 6}},
-        {"friend": [{"kind": "hold", "f": 0, "len": 9999, "item": "bread"}, {"kind": "present", "f": 6, "len": 30, "target": [fr21[0], 1.24, fr21[2] + 0.1]}],
+        {"friend": [{"kind": "hold", "f": 0, "len": 9999, "item": "bread"}, {"kind": "present", "f": 6, "len": 30, "target": [fr21[0] + 0.35, 1.24, fr21[2] + 0.05]}],
          "hero": [{"kind": "headDrop", "f": 8, "len": 30}, {"kind": "expr", "f": 4, "expr": "sad"}]},
         raw={"storm": {"keys": [[0, 0.42]], "rain": 0.46},
              "blockProps": [cloud([15.4, 3.05, 4.4]), doorway_frame([13.0, 0.0, 0.9]),
-                            tray_tokens([{"f": 0, "at": [12.8, 1.22, 3.65]}, {"f": 26, "at": [12.8, 1.24, 2.72], "ease": "inOut"}])]},
+                            tray_tokens([{"f": 0, "at": [11.95, 1.22, 3.0]}, {"f": 26, "at": [13.0, 1.24, 2.8], "ease": "inOut"}])]},
         style="medium", view={"look": [13.6, 1.25, 3.1], "dx": 0.4, "y": 2.15, "dz": 5.8, "fov": 48})
 
     # 22 sat alone by the well while rain drummed on stones
@@ -803,14 +849,14 @@ def build():
 
     # 37 girl ran back for her tray
     add("37", "fire-dusk", "two:hero,friend",
-        {"friend": {"walk": {"via": [[10.4, 0.0, 4.5], [12.2, 0.0, 2.9]], "speed": 0.085}, "facing": -42},
+        {"friend": {"walk": {"via": [[10.4, 0.0, 4.0], [12.2, 0.0, 3.6]], "speed": 0.085}, "facing": -42},
          "hero": {"at": [8.8, 0.0, 4.8], "facing": 12}},
-        {"friend": [{"kind": "present", "f": 4, "len": 32, "target": [12.0, 1.25, 3.1]}, {"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "panicJump", "f": 10, "len": 14}],
+        {"friend": [{"kind": "present", "f": 4, "len": 32, "target": [12.62, 1.25, 3.52]}, {"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "panicJump", "f": 10, "len": 14}],
          "hero": [{"kind": "talk", "f": 0, "len": 9999}, {"kind": "armsUp", "f": 8, "len": 26}, {"kind": "expr", "f": 4, "expr": "shock"}]},
         raw={"fires": [{"cells": [[12, 0, 1], [13, 0, 1], [14, 0, 1], [13, 1, 1]], "f0": 0, "life": 90, "h": 1.0, "smoke": True, "light": 1.2}],
              "bursts": [{"f": 12, "at": [12.6, 1.2, 1.8], "colors": ["#ffb23c", "#ff6b1f"], "n": 10, "speed": 1.8}],
              "blockProps": [cloud([8.8, 3.0, 4.8]), doorway_frame([13.0, 0.0, 1.0]),
-                            tray_tokens([{"f": 0, "at": [10.4, 1.22, 4.35]}, {"f": 38, "at": [12.2, 1.23, 2.95], "ease": "inOut"}])]},
+                            tray_tokens([{"f": 0, "at": [10.5, 1.22, 4.0]}, {"f": 38, "at": [12.55, 1.23, 3.52], "ease": "inOut"}])]},
         style="two_shot", view={"look": [10.8, 1.3, 3.7], "dx": 0.6, "y": 2.45, "dz": 7.4, "fov": 52})
 
     # 38 flames blocked the door before she came out
@@ -860,14 +906,14 @@ def build():
 
     # 41 ran to the well and turned the handle
     add("41", "fire-dusk", "hero",
-        {"hero": {"walk": {"via": [[4.6, 0.0, 4.7], [3.4, 0.0, 3.5]], "speed": 0.105}, "facing": -52}},
-        {"hero": [{"kind": "talk", "f": 0, "len": 9999}, {"kind": "present", "f": 18, "len": 30, "target": [2.6, 1.3, 2.4]},
+        {"hero": {"walk": {"via": [[4.8, 0.0, 3.2], [3.4, 0.0, 3.0]], "speed": 0.105}, "facing": -52}},
+        {"hero": [{"kind": "talk", "f": 0, "len": 9999}, {"kind": "present", "f": 18, "len": 30, "target": [2.6, 1.3, 2.35]},
                   {"kind": "expr", "f": 4, "expr": "worried"}]},
         raw={"bursts": [{"f": 16, "at": [2.6, 1.1, 2.4], "colors": ["#8fd0ee", "#d9f1ff"], "n": 8, "speed": 1.2}],
-             "blockProps": [cloud([{"f": 0, "at": [4.6, 3.0, 4.7]}, {"f": 36, "at": [3.4, 2.9, 3.5], "ease": "inOut"}]),
+             "blockProps": [cloud([{"f": 0, "at": [4.8, 3.0, 3.2]}, {"f": 36, "at": [3.4, 2.9, 3.0], "ease": "inOut"}]),
                             bp_at([2.45, 1.05, 2.35], [_box([0.16, 0.16, 0.9], color="#77706a"), _box([0.16, 0.16, 0.9], color="#77706a", off=[0.5, 0, 0]),
                                                       _box([0.7, 0.14, 0.14], color="#5e5a57", off=[0.25, 0.34, 0.25])], tags=["handle", "well"]),
-                            bucket_prop([2.35, 0.86, 2.25], full=False), puddle_prop([3.2, 0.02, 3.3], w=1.6)]},
+                            bucket_prop([2.35, 0.86, 2.25], full=False), puddle_prop([3.1, 0.02, 3.1], w=1.5)]},
         style="medium", view={"look": [4.4, 1.35, 3.7], "dx": 0.7, "y": 2.35, "dz": 6.6, "fov": 50})
 
     # 42 cold water rushed into the empty bucket
@@ -1091,7 +1137,7 @@ def build():
         {"hero": {"walk": {"via": [[10.4, 0.0, 4.05], [9.1, 0.0, 4.5]], "speed": 0.065}, "facing": -20},
          "friend": {"walk": {"via": [[11.4, 0.0, 3.55], [10.0, 0.0, 4.22]], "speed": 0.065}, "facing": 54}},
         {"friend": [{"kind": "headGrab", "f": 0, "len": 26}, {"kind": "reach", "f": 8, "len": 34, "target": [10.0, 1.24, 4.26]}, {"kind": "expr", "f": 0, "expr": "worried"}],
-         "hero": [{"kind": "reach", "f": 12, "len": 36, "target": [10.2, 1.24, 4.2]}, {"kind": "talk", "f": 0, "len": 9999}, {"kind": "expr", "f": 4, "expr": "worried"}]},
+         "hero": [{"kind": "reach", "f": 12, "len": 36, "target": [9.2, 1.24, 4.48]}, {"kind": "talk", "f": 0, "len": 9999}, {"kind": "expr", "f": 4, "expr": "worried"}]},
         raw={"storm": {"keys": [[0, 0.9]], "rain": 0.92},
              "fires": [{"cells": [[13, 0, 1], [14, 0, 1]], "f0": 0, "life": 30, "h": 0.32, "smoke": True, "light": 0.6}],
              "bursts": [{"f": 10, "at": [10.3, 1.3, 4.1], "colors": ["#70b7e2", "#d4edfb"], "n": 12, "speed": 1.5}],
