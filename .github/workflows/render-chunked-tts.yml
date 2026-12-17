@@ -119,7 +119,27 @@ jobs:
           COMP: ${{ inputs.composition }}
           AUDIT_ONLY: ${{ inputs.audit_only }}
         run: |
-          node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=2
+          # Render the full audit in 4 parallel shards (contiguous shot blocks, each narrowed via
+          # --shard so McShort only loads its own staged worlds), then merge the exhaustive tiles
+          # into the full-coverage contact sheets + manifest. Same frames, same sheets, same gate.
+          mkdir -p out/smoke
+          SHARDS=4
+          pids=()
+          for i in $(seq 0 $((SHARDS - 1))); do
+            node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=1 --shard="$i/$SHARDS" --no-sheets > "out/smoke-shard-$i.log" 2>&1 &
+            pids+=("$!")
+          done
+          fail=0
+          for i in $(seq 0 $((SHARDS - 1))); do
+            if ! wait "${pids[$i]}"; then fail=1; fi
+            echo "--- smoke shard $((i + 1))/$SHARDS ---"
+            tail -n 12 "out/smoke-shard-$i.log" || true
+          done
+          if [ "$fail" != "0" ]; then
+            for i in $(seq 0 $((SHARDS - 1))); do echo "=== full shard $i log ==="; cat "out/smoke-shard-$i.log"; done
+            exit 1
+          fi
+          node scripts/smoke_render.mjs "$COMP" --scale=0.5 --sheets-only
           if [ "$AUDIT_ONLY" != "true" ]; then
             python3 scripts/ci_gate.py "$COMP"
           fi
