@@ -1,7 +1,7 @@
 {
  "frameworkVersion": 3,
  "continuous": true,
- "maxCuts": 3,
+ "maxCuts": 36,
  "shader": "default",
  "cameraStyle": "in-this-town",
  "captions": {
@@ -263,6 +263,7 @@
      "blockLight": 14
     },
     "tags": [
+     "lead:kid",
      "_scene"
     ]
    },
@@ -315,15 +316,15 @@
       "azimuthTo": -10,
       "elevation": 10,
       "elevationTo": 7,
-      "fov": 52,
-      "fovTo": 48,
-      "min_d": 3.6
+      "fov": 60,
+      "fovTo": 54,
+      "min_d": 4.8
      },
      {
       "shot": "wide",
       "subject": {
        "at": [
-        0.2,
+        0.0,
         0.0,
         2.2
        ],
@@ -336,9 +337,9 @@
       "azimuthTo": 4,
       "elevation": 12,
       "elevationTo": 8,
-      "fov": 58,
-      "fovTo": 52,
-      "min_d": 4.8,
+      "fov": 72,
+      "fovTo": 66,
+      "min_d": 6.4,
       "move": "cut"
      }
     ]
@@ -420,6 +421,10 @@
      "fogFar": 60,
      "blockLight": 14
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "items": [
      {
       "item": "gunpowder",
@@ -469,9 +474,6 @@
        1.5
       ]
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -765,9 +767,9 @@
       "azimuthTo": 4,
       "elevation": 10,
       "elevationTo": 7,
-      "fov": 50,
-      "fovTo": 46,
-      "min_d": 3.5,
+      "fov": 58,
+      "fovTo": 52,
+      "min_d": 4.4,
       "headroom": 0.26
      },
      {
@@ -787,9 +789,9 @@
       "azimuthTo": -4,
       "elevation": 8,
       "elevationTo": 5,
-      "fov": 50,
-      "fovTo": 44,
-      "min_d": 3.0,
+      "fov": 58,
+      "fovTo": 50,
+      "min_d": 3.8,
       "headroom": 0.26,
       "move": "cut"
      }
@@ -867,6 +869,7 @@
      "blockLight": 14
     },
     "tags": [
+     "lead:cat",
      "_scene"
     ]
    },
@@ -1255,18 +1258,10 @@
     ]
    },
    "compose": {
+    "open": true,
     "see": [
      {
-      "at": [
-       -8.5,
-       0.0,
-       -2.9
-      ],
-      "name": "target",
-      "f": [
-       0,
-       "@grabbed-6"
-      ]
+      "id": "kid"
      }
     ]
    },
@@ -1679,7 +1674,7 @@
       "shot": "wide",
       "subject": {
        "at": [
-        1.45,
+        1.1,
         0.0,
         2.65
        ],
@@ -1692,9 +1687,9 @@
       "azimuthTo": 4,
       "elevation": 12,
       "elevationTo": 8,
-      "fov": 60,
-      "fovTo": 52,
-      "min_d": 5.8,
+      "fov": 68,
+      "fovTo": 60,
+      "min_d": 6.8,
       "headroom": 0.24,
       "move": "cut"
      }
@@ -2214,6 +2209,10 @@
      "fogFar": 60,
      "blockLight": 14
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "blockProps": [
      {
       "path": [
@@ -2273,9 +2272,6 @@
        "chest"
       ]
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -2426,6 +2422,10 @@
      "fogFar": 60,
      "blockLight": 14
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "blockProps": [
      {
       "path": [
@@ -2485,9 +2485,6 @@
        "chest"
       ]
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -2645,6 +2642,10 @@
      "fogFar": 60,
      "blockLight": 14
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "bursts": [
      {
       "f": "@soft",
@@ -2719,9 +2720,6 @@
        "chest"
       ]
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -2863,6 +2861,10 @@
      "fogFar": 60,
      "blockLight": 14
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "blockProps": [
      {
       "path": [
@@ -2922,9 +2924,6 @@
        "chest"
       ]
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -3224,7 +3223,7 @@
       "shot": "medium",
       "subject": {
        "at": [
-        -7.8,
+        -7.2,
         0.0,
         -2.8
        ],
@@ -3237,9 +3236,9 @@
       "azimuthTo": -28,
       "elevation": 14,
       "elevationTo": 10,
-      "fov": 58,
-      "fovTo": 54,
-      "min_d": 5.6,
+      "fov": 66,
+      "fovTo": 60,
+      "min_d": 6.8,
       "headroom": 0.24
      },
      {
@@ -3544,7 +3543,7 @@
     "see": [
      {
       "at": [
-       -7.8,
+       -7.2,
        0.0,
        -2.8
       ],
@@ -4021,7 +4020,7 @@
       "shot": "closeup",
       "subject": {
        "at": [
-        7.0,
+        6.85,
         0.98,
         -1.35
        ],
@@ -4034,10 +4033,10 @@
       "azimuthTo": -2,
       "elevation": 24,
       "elevationTo": 18,
-      "fov": 52,
-      "fovTo": 46,
-      "min_d": 3.4,
-      "headroom": 0.22,
+      "fov": 72,
+      "fovTo": 66,
+      "min_d": 5.6,
+      "headroom": 0.32,
       "move": "cut"
      }
     ]
@@ -4144,6 +4143,10 @@
      "fogFar": 50,
      "blockLight": 15
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "items": [
      {
       "item": "cod",
@@ -4177,9 +4180,6 @@
       "size": 0.9,
       "spin": 0
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -4239,9 +4239,9 @@
       "azimuthTo": 2,
       "elevation": 18,
       "elevationTo": 14,
-      "fov": 58,
-      "fovTo": 52,
-      "min_d": 4.4,
+      "fov": 68,
+      "fovTo": 62,
+      "min_d": 5.6,
       "headroom": 0.26
      },
      {
@@ -4261,10 +4261,10 @@
       "azimuthTo": -2,
       "elevation": 16,
       "elevationTo": 12,
-      "fov": 54,
-      "fovTo": 48,
-      "min_d": 3.8,
-      "headroom": 0.24,
+      "fov": 66,
+      "fovTo": 60,
+      "min_d": 5.2,
+      "headroom": 0.28,
       "move": "cut"
      }
     ]
@@ -4461,18 +4461,13 @@
     ]
    },
    "compose": {
+    "open": true,
     "see": [
      {
-      "at": [
-       7.35,
-       0.0,
-       -0.1
-      ],
-      "name": "target",
-      "f": [
-       0,
-       "@another"
-      ]
+      "id": "cat"
+     },
+     {
+      "id": "mum"
      }
     ]
    },
@@ -4702,18 +4697,10 @@
     ]
    },
    "compose": {
+    "open": true,
     "see": [
      {
-      "at": [
-       8.35,
-       0.0,
-       0.9
-      ],
-      "name": "target",
-      "f": [
-       0,
-       "@chest"
-      ]
+      "id": "mum"
      }
     ]
    },
@@ -5186,21 +5173,13 @@
       "azimuthTo": -6,
       "elevation": 12,
       "elevationTo": 8,
-      "fov": 52,
-      "fovTo": 48,
-      "min_d": 3.6
+      "fov": 64,
+      "fovTo": 58,
+      "min_d": 4.8
      },
      {
       "shot": "wide",
-      "subject": {
-       "at": [
-        -5.6,
-        0.0,
-        2.1
-       ],
-       "h": 2.1,
-       "facing": 0.0
-      },
+      "subject": "two:kid,cat",
       "start": "@cave",
       "end": "end",
       "azimuth": -20,
@@ -5209,8 +5188,8 @@
       "elevationTo": 10,
       "fov": 64,
       "fovTo": 58,
-      "min_d": 6.2,
-      "headroom": 0.26,
+      "min_d": 5.4,
+      "headroom": 0.28,
       "move": "cut"
      }
     ]
@@ -5511,6 +5490,7 @@
      "blockLight": 14
     },
     "tags": [
+     "lead:kid",
      "_scene"
     ]
    },
@@ -6254,18 +6234,18 @@
       "move": "cut"
      },
      {
-      "shot": "closeup",
+      "shot": "medium",
       "subject": "cat",
       "start": "@meow",
       "end": "end",
-      "azimuth": -40,
-      "azimuthTo": -20,
-      "elevation": 10,
-      "elevationTo": 7,
-      "fov": 44,
-      "fovTo": 38,
-      "min_d": 2.4,
-      "headroom": 0.2,
+      "azimuth": -15,
+      "azimuthTo": -5,
+      "elevation": 12,
+      "elevationTo": 8,
+      "fov": 70,
+      "fovTo": 64,
+      "min_d": 5.2,
+      "headroom": 0.46,
       "move": "cut"
      }
     ]
@@ -6486,6 +6466,7 @@
      "blockLight": 14
     },
     "tags": [
+     "lead:kid",
      "_scene"
     ]
    },
@@ -6726,6 +6707,10 @@
      "fogFar": 60,
      "blockLight": 14
     },
+    "tags": [
+     "lead:cat",
+     "_scene"
+    ],
     "items": [
      {
       "item": "stick",
@@ -6741,9 +6726,6 @@
        2.5
       ]
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -7142,7 +7124,7 @@
         0.0,
         2.95
        ],
-       "facing": 139,
+       "facing": 55,
        "look": "kid"
       },
       {
@@ -7152,7 +7134,7 @@
         0.0,
         2.95
        ],
-       "facing": 139,
+       "facing": 55,
        "look": "kid"
       }
      ]
@@ -7627,6 +7609,10 @@
      "fogFar": 60,
      "blockLight": 14
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "bells": [
      {
       "at": [
@@ -7645,9 +7631,6 @@
        96
       ]
      }
-    ],
-    "tags": [
-     "_scene"
     ]
    },
    "compose": {
@@ -7855,6 +7838,7 @@
      "blockLight": 12
     },
     "tags": [
+     "lead:flashcat",
      "_scene"
     ]
    },
@@ -8224,17 +8208,25 @@
       "headroom": 0.26
      },
      {
-      "shot": "low_angle",
-      "subject": "playerkid",
+      "shot": "wide",
+      "subject": {
+       "at": [
+        0.0,
+        6.0,
+        -2.5
+       ],
+       "h": 2.3,
+       "facing": 0.0
+      },
       "start": "@entrance",
       "end": "end",
       "azimuth": -14,
       "azimuthTo": -2,
       "elevation": -4,
       "elevationTo": -8,
-      "fov": 56,
-      "fovTo": 50,
-      "min_d": 4.2,
+      "fov": 62,
+      "fovTo": 56,
+      "min_d": 7.2,
       "headroom": 0.26,
       "move": "cut"
      }
@@ -8355,6 +8347,7 @@
      "blockLight": 14
     },
     "tags": [
+     "lead:kid",
      "exit:kid@entrance-end",
      "_scene"
     ],
@@ -8399,17 +8392,25 @@
     "min_d": 4.6,
     "shots": [
      {
-      "shot": "low_angle",
-      "subject": "playerkid",
+      "shot": "wide",
+      "subject": {
+       "at": [
+        0.0,
+        6.0,
+        -2.5
+       ],
+       "h": 2.3,
+       "facing": 0.0
+      },
       "start": 0,
       "end": "@staring",
       "azimuth": -14,
       "azimuthTo": -4,
       "elevation": -8,
       "elevationTo": -12,
-      "fov": 52,
-      "fovTo": 46,
-      "min_d": 4.6,
+      "fov": 56,
+      "fovTo": 50,
+      "min_d": 7.0,
       "headroom": 0.26
      },
      {
@@ -8576,6 +8577,7 @@
      "blockLight": 14
     },
     "tags": [
+     "lead:kid",
      "exit:playerkid@staring-end",
      "_scene",
      "exit:kid@0-end",
@@ -8585,15 +8587,8 @@
     ]
    },
    "compose": {
-    "see": [
-     {
-      "id": "playerkid",
-      "f": [
-       0,
-       "@staring"
-      ]
-     }
-    ]
+    "open": true,
+    "see": []
    },
    "fit": false
   },
@@ -8640,12 +8635,12 @@
       "end": "end",
       "azimuth": -14,
       "azimuthTo": 4,
-      "elevation": 8,
-      "elevationTo": 4,
-      "fov": 46,
-      "fovTo": 40,
-      "min_d": 2.8,
-      "headroom": 0.22,
+      "elevation": 12,
+      "elevationTo": 8,
+      "fov": 60,
+      "fovTo": 54,
+      "min_d": 4.2,
+      "headroom": 0.32,
       "move": "cut"
      }
     ]
@@ -8898,18 +8893,10 @@
     ]
    },
    "compose": {
+    "open": true,
     "see": [
      {
-      "at": [
-       0.0,
-       0.0,
-       1.2
-      ],
-      "name": "target",
-      "f": [
-       0,
-       "@toward"
-      ]
+      "id": "cat"
      }
     ]
    },
@@ -8958,12 +8945,12 @@
       "end": "end",
       "azimuth": -12,
       "azimuthTo": 6,
-      "elevation": 8,
-      "elevationTo": 5,
-      "fov": 46,
-      "fovTo": 40,
-      "min_d": 4.2,
-      "headroom": 0.22,
+      "elevation": 10,
+      "elevationTo": 6,
+      "fov": 58,
+      "fovTo": 52,
+      "min_d": 5.6,
+      "headroom": 0.32,
       "move": "cut"
      }
     ]
@@ -9572,11 +9559,11 @@
       "shot": "medium",
       "subject": {
        "at": [
-        1.2,
+        -0.2,
         0.0,
-        2.5
+        2.6
        ],
-       "h": 1.7,
+       "h": 1.9,
        "facing": 0.0
       },
       "start": 0,
@@ -9585,9 +9572,9 @@
       "azimuthTo": 0,
       "elevation": 10,
       "elevationTo": 7,
-      "fov": 54,
-      "fovTo": 48,
-      "min_d": 4.8,
+      "fov": 76,
+      "fovTo": 70,
+      "min_d": 7.0,
       "headroom": 0.26
      },
      {
@@ -9747,9 +9734,9 @@
     },
     "kid": {
      "at": [
-      -2.6,
+      -1.3,
       0,
-      3.2
+      2.8
      ],
      "facing": -100.6,
      "look": "playerkid"
@@ -9816,28 +9803,17 @@
      "fogFar": 78,
      "blockLight": 15
     },
+    "tags": [
+     "lead:kid",
+     "_scene"
+    ],
     "sunDisc": {
      "size": 1
-    },
-    "tags": [
-     "_scene"
-    ]
+    }
    },
    "compose": {
-    "see": [
-     {
-      "at": [
-       1.2,
-       0.0,
-       2.5
-      ],
-      "name": "target",
-      "f": [
-       0,
-       "@wave"
-      ]
-     }
-    ]
+    "open": true,
+    "see": []
    },
    "fit": false
   },
@@ -9937,7 +9913,7 @@
         0.0,
         1.25
        ],
-       "facing": -35,
+       "facing": -99,
        "look": [
         0.35,
         0.2,
@@ -9951,7 +9927,7 @@
         0.0,
         1.25
        ],
-       "facing": -12,
+       "facing": -99,
        "look": [
         0.35,
         0.2,
@@ -9965,7 +9941,7 @@
         0.0,
         1.25
        ],
-       "facing": -12,
+       "facing": -99,
        "look": [
         0.35,
         0.2,

@@ -171,7 +171,7 @@ def build(proj_dir: Path) -> None:
             "adult1": [{"kind": "nod", "f": 22, "len": 20}],
             "adult2": [{"kind": "bounce", "f": 26, "n": 1, "every": 1, "hop": 0.12}],
         },
-        raw={"light": CAVE_L},
+        raw={"light": CAVE_L, "tags": ["lead:kid"]},
         cam=dict(fov=62, fov_to=58, elevation=10, elevation_to=7,
                  azimuth=-14, azimuth_to=-4, min_d=5.2, headroom=0.26),
         sub_shots=[
@@ -189,15 +189,15 @@ def build(proj_dir: Path) -> None:
             "adult2": {"at": [1.9, 0, 1.4], "facing": 76, "look": "kid"},
         },
         acts={"adult2": [{"kind": "nod", "f": 10, "len": 20}]},
-        raw={"light": CAVE_L, "items": [
+        raw={"light": CAVE_L, "tags": ["lead:kid"], "items": [
             {"item": "gunpowder", "size": 1.4, "spin": 0, "f": 0, "from": [-0.9, 0.03, 1.7], "land": [-0.9, 0.03, 1.7]},
             {"item": "gunpowder", "size": 1.2, "spin": 0, "f": 0, "from": [0.1, 0.03, 1.9], "land": [0.1, 0.03, 1.9]},
             {"item": "gunpowder", "size": 1.1, "spin": 0, "f": 0, "from": [0.8, 0.03, 1.5], "land": [0.8, 0.03, 1.5]},
         ]},
         cam=dict(fov=52, fov_to=48, elevation=10, elevation_to=7, azimuth=-24, azimuth_to=-10, min_d=3.6),
         sub_shots=[
-            SUB("three_quarter", "kid", 0, "@gunpowder", -24, -10, 10, 7, 52, 48, 3.6),
-            SUB("wide", P([0.2, 0, 2.2], 1.8, 0), "@gunpowder", "end", -10, 4, 12, 8, 58, 52, 4.8, move="cut"),
+            SUB("three_quarter", "kid", 0, "@gunpowder", -24, -10, 10, 7, 60, 54, 4.8),
+            SUB("wide", P([0.0, 0, 2.2], 1.8, 0), "@gunpowder", "end", -10, 4, 12, 8, 72, 66, 6.4, move="cut"),
         ])
 
     # 03 A tiny meow echoes from the dark east tunnel
@@ -239,11 +239,11 @@ def build(proj_dir: Path) -> None:
         acts={"kid": [{"kind": "twitch", "f": 0, "len": 56},
                       {"kind": "expr", "f": 0, "expr": "shock"}],
               "cat": [{"kind": "sit", "f": 0}, {"kind": "twitch", "f": "@shaking", "len": 30}]},
-        raw={**RAIN, "light": MOUTH_RAIN_L},
+        raw={**RAIN, "light": MOUTH_RAIN_L, "tags": ["lead:cat"]},
         cam=dict(fov=50, fov_to=46, elevation=10, elevation_to=7, azimuth=18, azimuth_to=4, min_d=3.5, headroom=0.26),
         sub_shots=[
-            SUB("two_shot", p05a, 0, "@shaking", 18, 4, 10, 7, 50, 46, 3.5, 0.26),
-            SUB("closeup", p05b, "@shaking", "end", -16, -4, 8, 5, 50, 44, 3.0, 0.26, move="cut"),
+            SUB("two_shot", p05a, 0, "@shaking", 18, 4, 10, 7, 58, 52, 4.4, 0.26),
+            SUB("closeup", p05b, "@shaking", "end", -16, -4, 8, 5, 58, 50, 3.8, 0.26, move="cut"),
         ])
 
     # 06 House bedroom: kid grabs big empty chest beside the bed
@@ -262,7 +262,7 @@ def build(proj_dir: Path) -> None:
                                K("end", [-8.4, 0, -2.5], 90, look=[-9.4, 0.5, -2.6])]}},
         acts={"kid": [{"kind": "reach", "f": "@grabbed-8", "target": [-9.3, 0.55, -2.6], "len": 18},
                       {"kind": "expr", "f": 0, "expr": "worried"}]},
-        raw={"light": HOUSE_L, "blockProps": [*chest06, bed_spec()]},
+        raw={"light": HOUSE_L, "blockProps": [*chest06, bed_spec()]}, compose={"open": True, "see": [{"id": "kid"}]},
         cam=dict(fov=62, fov_to=56, elevation=14, elevation_to=10, azimuth=-6, azimuth_to=2, min_d=5.2, headroom=0.24),
         sub_shots=[
             SUB("medium", P([-8.5, 0, -2.9], 1.8, 0), 0, "@grabbed-6", -6, 2, 14, 10, 62, 56, 5.2, 0.24),
@@ -312,7 +312,7 @@ def build(proj_dir: Path) -> None:
         {"f": "@shut", "at": a08, "facing": 0, "hidden": True},
         {"f": "end", "at": a08, "facing": 0, "hidden": True}], "boxes": [CH_LID_OPEN], "shadow": False, "tags": ["chest"]}
     p08a = P([-0.7, 0, 2.65], 1.6, 0)
-    p08b = P([1.45, 0, 2.65], 1.65, 0)
+    p08b = P([1.1, 0, 2.65], 1.65, 0)
     f.shot("08", set_name=M, scene=True, subject="kid", shot="medium", fit=False,
         card="Rainy ledge: kid nudges chest lid shut then rolls the chest back east toward town",
         figs={"kid": {"at": [-1.6, 0, 2.7], "facing": -94, "look": [-0.3, 0.6, 2.6],
@@ -327,7 +327,7 @@ def build(proj_dir: Path) -> None:
         cam=dict(fov=56, fov_to=50, elevation=13, elevation_to=9, azimuth=-12, azimuth_to=0, min_d=4.4, headroom=0.24),
         sub_shots=[
             SUB("medium", p08a, 0, "@shut", -12, 0, 13, 9, 56, 50, 4.4, 0.24),
-            SUB("wide", p08b, "@shut", "end", 12, 4, 12, 8, 60, 52, 5.8, 0.24, move="cut"),
+            SUB("wide", p08b, "@shut", "end", 12, 4, 12, 8, 68, 60, 6.8, 0.24, move="cut"),
         ])
 
     # ================= ACT II: ELDER HISS CONFRONTATION =================
@@ -346,7 +346,7 @@ def build(proj_dir: Path) -> None:
                         {"kind": "expr", "f": "@turned", "expr": "angry"}],
               "kid": [{"kind": "twitch", "f": 0, "len": 34},
                       {"kind": "expr", "f": 0, "expr": "worried"}]},
-        raw={"light": CAVE_L, "blockProps": [chest_closed_static([2.75, 0, 2.4])]},
+        raw={"light": CAVE_L, "tags": ["lead:kid"], "blockProps": [chest_closed_static([2.75, 0, 2.4])]},
         cam=dict(fov=58, fov_to=54, elevation=9, elevation_to=7, azimuth=-14, azimuth_to=-4, min_d=5.4, headroom=0.26),
         sub_shots=[
             SUB("medium", P([2.8, 0, 2.35], 2.05, 0), 0, "@turned", -14, -4, 9, 7, 58, 54, 5.4, 0.26),
@@ -365,7 +365,7 @@ def build(proj_dir: Path) -> None:
                         {"kind": "expr", "f": 0, "expr": "angry"}],
               "kid": [{"kind": "twitch", "f": 0, "len": 30},
                       {"kind": "expr", "f": 0, "expr": "worried"}]},
-        raw={"light": CAVE_L, "blockProps": [chest_closed_static([2.75, 0, 2.4])]},
+        raw={"light": CAVE_L, "tags": ["lead:kid"], "blockProps": [chest_closed_static([2.75, 0, 2.4])]},
         cam=dict(fov=56, fov_to=52, elevation=9, elevation_to=7, azimuth=12, azimuth_to=4, min_d=5.4, headroom=0.26),
         sub_shots=[
             SUB("medium", P([2.8, 0, 2.35], 1.95, 0), 0, "@squinting", 12, 4, 9, 7, 58, 54, 5.4, 0.26),
@@ -386,7 +386,7 @@ def build(proj_dir: Path) -> None:
               "elder": [{"kind": "doubleTake", "f": "@soft", "len": 16},
                         {"kind": "expr", "f": "@soft", "expr": "shock"},
                         {"kind": "twitch", "f": "@meow", "len": 16}]},
-        raw={"light": CAVE_L,
+        raw={"light": CAVE_L, "tags": ["lead:kid"],
              "bursts": [{"f": "@soft", "at": [2.75, 0.95, 2.4], "colors": ["#ffd860", "#ffffff"], "n": 10}],
              "blockProps": [chest_closed_static([2.75, 0, 2.4])]},
         cam=dict(fov=58, fov_to=54, elevation=10, elevation_to=7, azimuth=-10, azimuth_to=0, min_d=5.4, headroom=0.26),
@@ -406,7 +406,7 @@ def build(proj_dir: Path) -> None:
                         {"kind": "expr", "f": 0, "expr": "angry"}],
               "kid": [{"kind": "talk", "f": "@That", "len": "end"},
                       {"kind": "expr", "f": "@That", "expr": "worried"}]},
-        raw={"light": CAVE_L, "blockProps": [chest_closed_static([2.75, 0, 2.4])]},
+        raw={"light": CAVE_L, "tags": ["lead:kid"], "blockProps": [chest_closed_static([2.75, 0, 2.4])]},
         cam=dict(fov=52, fov_to=48, elevation=9, elevation_to=7, azimuth=12, azimuth_to=2, min_d=5.6, headroom=0.26),
         sub_shots=[
             SUB("three_quarter", P([2.8, 0, 2.35], 2.0, 0), 0, "@That", 12, 2, 9, 7, 52, 48, 5.6, 0.26),
@@ -453,7 +453,7 @@ def build(proj_dir: Path) -> None:
         raw={"light": HOUSE_L, "blockProps": [*chest14, bed_spec()]},
         cam=dict(fov=58, fov_to=54, elevation=14, elevation_to=10, azimuth=-38, azimuth_to=-28, min_d=5.6, headroom=0.24),
         sub_shots=[
-            SUB("medium", P([-7.8, 0, -2.8], 1.9, 0), 0, "@pushed-8", -38, -28, 14, 10, 58, 54, 5.6, 0.24),
+            SUB("medium", P([-7.2, 0, -2.8], 1.9, 0), 0, "@pushed-8", -38, -28, 14, 10, 66, 60, 6.8, 0.24),
             SUB("three_quarter", P([-8.3, 0, -3.15], 1.8, 0), "@pushed-8", "end", -22, -10, 12, 9, 52, 46, 4.6, 0.24, move="cut"),
         ])
 
@@ -501,14 +501,14 @@ def build(proj_dir: Path) -> None:
             {"id": "plate-l", "block": "heavy_weighted_pressure_plate[power=0]", "at": [6.5, 1.0, -1.5], "facing": 0, "scale": 0.72},
             {"id": "plate-r", "block": "heavy_weighted_pressure_plate[power=0]", "at": [7.5, 1.0, -1.5], "facing": 0, "scale": 0.72},
         ],
-        raw={"light": HOUSE_L, "items": [
+        raw={"light": HOUSE_L, "tags": ["lead:kid"], "items": [
             {"item": "cod", "f": 8, "from": [8.15, 1.35, 0.35], "land": [7.5, 1.08, -1.5], "toss": 14},
             {"item": "cod", "f": "@counted", "from": [7.6, 1.35, 0.3], "land": [6.5, 1.08, -1.5], "toss": 14, "size": 0.9, "spin": 0},
         ]},
         cam=dict(fov=58, fov_to=52, elevation=20, elevation_to=15, azimuth=-10, azimuth_to=4, min_d=3.8, headroom=0.26),
         sub_shots=[
             SUB("medium", P([7.05, 0.9, -1.15], 1.75, 180), 0, "@plates", -10, 4, 20, 15, 58, 52, 3.8, 0.26),
-            SUB("closeup", P([7.0, 0.98, -1.35], 1.05, 180), "@plates", "end", 6, -2, 24, 18, 52, 46, 3.4, 0.22, move="cut"),
+            SUB("closeup", P([6.85, 0.98, -1.35], 1.05, 180), "@plates", "end", 6, -2, 24, 18, 72, 66, 5.6, 0.32, move="cut"),
         ])
 
     # 17 Kitchen: one fish slips off table, another slides away behind them
@@ -538,11 +538,11 @@ def build(proj_dir: Path) -> None:
              "moves": [{"f": "@slipped", "to": [6.6, 0.04, -0.4], "kind": "slide", "len": 14}]},
             {"item": "cod", "f": 0, "from": [7.5, 1.08, -1.5], "land": [7.5, 1.08, -1.5], "size": 0.92, "spin": 0,
              "moves": [{"f": "@slid", "to": [8.4, 0.04, 0.7], "kind": "slide", "len": 14}]},
-        ]},
+        ]}, compose={"open": True, "see": [{"id": "cat"}, {"id": "mum"}]},
         cam=dict(fov=58, fov_to=52, elevation=18, elevation_to=14, azimuth=-8, azimuth_to=2, min_d=4.4, headroom=0.26),
         sub_shots=[
-            SUB("wide", p17a, 0, "@another", -8, 2, 18, 14, 58, 52, 4.4, 0.26),
-            SUB("medium", p17b, "@another", "end", 6, -2, 16, 12, 54, 48, 3.8, 0.24, move="cut"),
+            SUB("wide", p17a, 0, "@another", -8, 2, 18, 14, 68, 62, 5.6, 0.26),
+            SUB("medium", p17b, "@another", "end", 6, -2, 16, 12, 66, 60, 5.2, 0.28, move="cut"),
         ])
 
     # 18 Night kitchen: Mum sets baited trap chest beside stove
@@ -556,9 +556,9 @@ def build(proj_dir: Path) -> None:
               "kid": [{"kind": "expr", "f": 0, "expr": "worried"},
                       {"kind": "twitch", "f": 0, "len": 26}]},
         props=[{"id": "baitcod", "item": "cod", "at": [9.35, 0.66, 1.5], "facing": 0, "scale": 0.85}],
-        raw={"light": HOUSE_L, "tags": ["exit:kid@chest-end"],
-             "dark": [{"min": [-13, -2, -6], "max": [13, 6, 6], "opacity": 0.30}],
+        raw={"light": HOUSE_L, "tags": ["exit:kid@chest-end"], "dark": [{"min": [-13, -2, -6], "max": [13, 6, 6], "opacity": 0.30}],
              "blockProps": [chest_open_static([9.5, 0, 1.5], 0, tags=["chest", "trapchest"])]},
+        compose={"open": True, "see": [{"id": "mum"}]},
         cam=dict(fov=58, fov_to=52, elevation=14, elevation_to=10, azimuth=-12, azimuth_to=4, min_d=4.6, headroom=0.24),
         sub_shots=[
             SUB("medium", P([8.35, 0, 0.9], 1.65, 0), 0, "@chest", -12, 4, 14, 10, 58, 52, 4.6, 0.24),
@@ -631,11 +631,11 @@ def build(proj_dir: Path) -> None:
               "bigcrp": [{"kind": "panicJump", "f": "@square", "len": 14},
                          {"kind": "twitch", "f": 0, "len": 30},
                          {"kind": "expr", "f": 0, "expr": "worried"}]},
-        raw={"light": CAVE_L},
+        raw={"light": CAVE_L, "tags": ["lead:kid"]},
         cam=dict(fov=52, fov_to=48, elevation=12, elevation_to=8, azimuth=14, azimuth_to=-6, min_d=3.6),
         sub_shots=[
-            SUB("three_quarter", "cat", 0, "@cave", 14, -6, 12, 8, 52, 48, 3.6),
-            SUB("wide", P([-5.6, 0, 2.1], 2.1, 0), "@cave", "end", -20, 2, 14, 10, 64, 58, 6.2, 0.26, move="cut"),
+            SUB("three_quarter", "cat", 0, "@cave", 14, -6, 12, 8, 64, 58, 4.8),
+            SUB("wide", "two:kid,cat", "@cave", "end", -20, 2, 14, 10, 64, 58, 5.4, 0.28, move="cut"),
         ])
 
     # 21 Neighbors spot the cat and scatter in panic
@@ -750,12 +750,12 @@ def build(proj_dir: Path) -> None:
                          {"kind": "expr", "f": 0, "expr": "worried"},
                          {"kind": "doubleTake", "f": "@meow", "len": 16}]},
         props=[{"id": "pokestick", "item": "stick", "heldBy": "elder"}],
-        raw={"light": CAVE_L},
+        raw={"light": CAVE_L, "tags": ["lead:kid"]},
         cam=dict(fov=56, fov_to=52, elevation=11, elevation_to=9, azimuth=14, azimuth_to=4, min_d=4.4, headroom=0.28),
         sub_shots=[
             SUB("medium", P([1.8, 0, 2.6], 2.0, 0), 0, "@poked", 14, 4, 11, 9, 56, 52, 4.4, 0.28),
             SUB("three_quarter", P([1.1, 0, 2.6], 2.0, 0), "@poked", "@meow", -8, 6, 10, 8, 52, 48, 4.0, 0.26, move="cut"),
-            SUB("closeup", "cat", "@meow", "end", -40, -20, 10, 7, 44, 38, 2.4, 0.20, move="cut"),
+            SUB("medium", "cat", "@meow", "end", -15, -5, 12, 8, 70, 64, 5.2, 0.46, move="cut"),
         ])
 
     # 24 Elder drops the stick and bolts home
@@ -775,7 +775,7 @@ def build(proj_dir: Path) -> None:
                       {"kind": "expr", "f": 0, "expr": "worried"}],
               "elder": [{"kind": "panicJump", "f": "@dropped", "len": 14},
                         {"kind": "expr", "f": 0, "expr": "shock"}]},
-        raw={"light": CAVE_L, "items": [
+        raw={"light": CAVE_L, "tags": ["lead:cat"], "items": [
             {"item": "stick", "f": "@dropped-2", "from": [2.2, 1.05, 2.5], "land": [1.8, 0.06, 2.5]},
         ]},
         cam=dict(fov=56, fov_to=52, elevation=10, elevation_to=8, azimuth=14, azimuth_to=4, min_d=4.4),
@@ -818,8 +818,8 @@ def build(proj_dir: Path) -> None:
                     "keys": [K(0, [2.55, 0, 2.4], 90, look="kid"),
                              K("@sniffed", [2.25, 0, 2.4], 90, look="kid"),
                              K("@ate", [2.1, 0, 2.4], 90, look=[1.8, 0.5, 2.4]),
-                             K("@curled", [1.3, 0, 2.95], 139, look="kid"),
-                             K("end", [1.3, 0, 2.95], 139, look="kid")]},
+                             K("@curled", [1.3, 0, 2.95], 55, look="kid"),
+                             K("end", [1.3, 0, 2.95], 55, look="kid")]},
             "kid": {"at": [0.95, 0, 2.55], "facing": -93, "look": "cat"},
         },
         acts={"cat": [{"kind": "sniff", "f": "@sniffed", "target": [1.8, 0.5, 2.4], "len": 14},
@@ -868,7 +868,7 @@ def build(proj_dir: Path) -> None:
                          {"kind": "twitch", "f": "@peeked", "len": 24}],
               "bigcrp": [{"kind": "expr", "f": 0, "expr": "worried"},
                          {"kind": "twitch", "f": "@peeked", "len": 24}]},
-        raw={"light": CAVE_L, "bells": [{"at": [0, 9, -8], "rings": [12, 24, 36, 48, 60, 72, 84, 96]}]},
+        raw={"light": CAVE_L, "tags": ["lead:kid"], "bells": [{"at": [0, 9, -8], "rings": [12, 24, 36, 48, 60, 72, 84, 96]}]},
         cam=dict(fov=60, fov_to=54, elevation=12, elevation_to=9, azimuth=14, azimuth_to=4, min_d=6.2, headroom=0.26),
         sub_shots=[
             SUB("wide", P([3.0, 0, 0.8], 2.3, 0), 0, "@homes", 14, 4, 12, 9, 60, 54, 6.2, 0.26),
@@ -893,7 +893,7 @@ def build(proj_dir: Path) -> None:
               "youngbrother": [{"kind": "twitch", "f": 4, "len": 36},
                                {"kind": "expr", "f": 0, "expr": "shock"},
                                {"kind": "backWalk", "f": 10, "len": 24}]},
-        raw={"light": FLASH_L},
+        raw={"light": FLASH_L, "tags": ["lead:flashcat"]},
         cam=dict(fov=56, fov_to=52, elevation=2, elevation_to=-3, azimuth=-8, azimuth_to=2, min_d=5.2, headroom=0.26),
         sub_shots=[
             SUB("three_quarter", P([0.3, 0, 4.8], 2.5, 0), 0, "@brought", -8, 2, 2, -3, 56, 52, 5.2, 0.26),
@@ -949,12 +949,12 @@ def build(proj_dir: Path) -> None:
               "cat": [{"kind": "sit", "f": 0}, {"kind": "twitch", "f": "@footsteps", "len": 20}],
               "playerkid": [{"kind": "stomp", "f": "@entrance", "len": 18},
                             {"kind": "expr", "f": 0, "expr": "neutral"}]},
-        raw={**RAIN, "light": MOUTH_RAIN_L, "tags": ["exit:kid@entrance-end"],
+        raw={**RAIN, "light": MOUTH_RAIN_L, "tags": ["lead:kid", "exit:kid@entrance-end"],
              "shake": [{"f": "@footsteps", "amp": 0.10, "len": 22}]},
         cam=dict(fov=50, fov_to=46, elevation=8, elevation_to=5, azimuth=-10, azimuth_to=2, min_d=3.8, headroom=0.26),
         sub_shots=[
             SUB("wide", p30a, 0, "@entrance", -10, 2, 8, 5, 50, 46, 3.8, 0.26),
-            SUB("low_angle", "playerkid", "@entrance", "end", -14, -2, -4, -8, 56, 50, 4.2, 0.26, move="cut"),
+            SUB("wide", P([0, 6, -2.5], 2.3, 0), "@entrance", "end", -14, -2, -4, -8, 62, 56, 7.2, 0.26, move="cut"),
         ])
 
     # 31 Giant player stands above the arch staring down at town
@@ -977,10 +977,10 @@ def build(proj_dir: Path) -> None:
                       {"kind": "expr", "f": 0, "expr": "worried"}],
               "adult1": [{"kind": "twitch", "f": 0, "len": 24},
                          {"kind": "expr", "f": 0, "expr": "worried"}]},
-        raw={**RAIN, "light": MOUTH_RAIN_L, "tags": ["exit:playerkid@staring-end"]},
+        raw={**RAIN, "light": MOUTH_RAIN_L, "tags": ["lead:kid", "exit:playerkid@staring-end"]}, compose={"open": True, "see": []},
         cam=dict(fov=52, fov_to=46, elevation=-8, elevation_to=-12, azimuth=-14, azimuth_to=-4, min_d=4.6, headroom=0.26),
         sub_shots=[
-            SUB("low_angle", "playerkid", 0, "@staring", -14, -4, -8, -12, 52, 46, 4.6, 0.26),
+            SUB("wide", P([0, 6, -2.5], 2.3, 0), 0, "@staring", -14, -4, -8, -12, 56, 50, 7.0, 0.26),
             SUB("wide", P([0, 0, 4.2], 2.0, 180), "@staring", "end", 8, -4, 8, 5, 56, 50, 4.6, 0.26, move="cut"),
         ])
 
@@ -1009,11 +1009,11 @@ def build(proj_dir: Path) -> None:
                          {"kind": "expr", "f": 0, "expr": "worried"}],
               "bigcrp": [{"kind": "headDrop", "f": 0, "len": 22},
                          {"kind": "expr", "f": 0, "expr": "worried"}]},
-        raw={**RAIN, "light": MOUTH_RAIN_L},
+        raw={**RAIN, "light": MOUTH_RAIN_L}, compose={"open": True, "see": [{"id": "cat"}]},
         cam=dict(fov=54, fov_to=50, elevation=8, elevation_to=5, azimuth=-8, azimuth_to=2, min_d=4.6, headroom=0.26),
         sub_shots=[
             SUB("medium", P([0, 0, 1.2], 1.8, 180), 0, "@toward", -8, 2, 8, 5, 54, 50, 4.6, 0.26),
-            SUB("medium", "cat", "@toward", "end", -14, 4, 8, 4, 46, 40, 2.8, 0.22, move="cut"),
+            SUB("medium", "cat", "@toward", "end", -14, 4, 12, 8, 60, 54, 4.2, 0.32, move="cut"),
         ])
 
     # 33 Kid steps out from crowd and lets cat go
@@ -1054,7 +1054,7 @@ def build(proj_dir: Path) -> None:
         cam=dict(fov=54, fov_to=50, elevation=8, elevation_to=6, azimuth=-8, azimuth_to=2, min_d=5.0, headroom=0.26),
         sub_shots=[
             SUB("wide", P([0.1, 0, 3.4], 1.8, 180), 0, "@crowd", -8, 2, 8, 6, 54, 50, 5.0, 0.26),
-            SUB("medium", "kid", "@crowd", "end", -12, 6, 8, 5, 46, 40, 4.2, 0.22, move="cut"),
+            SUB("medium", "kid", "@crowd", "end", -12, 6, 10, 6, 58, 52, 5.6, 0.32, move="cut"),
         ])
 
     # 34 Giant player kneels and holds the cat softly
@@ -1100,7 +1100,7 @@ def build(proj_dir: Path) -> None:
                     "keys": [K(0, [0, 0, 2.4], -90, look=[0.6, 0.5, 2.6]),
                              K("@led", [0.8, 0, 2.35], -90),
                              K("end", [4.2, 0, 2.0], -90)]},
-            "kid": {"at": [-2.6, 0, 3.2], "facing": -100.6, "look": "playerkid"},
+            "kid": {"at": [-1.3, 0, 2.8], "facing": -100.6, "look": "playerkid"},
         },
         acts={"playerkid": [{"kind": "wave", "f": "@wave", "side": "l", "len": 22},
                             {"kind": "present", "f": "@wave", "len": 18},
@@ -1109,10 +1109,10 @@ def build(proj_dir: Path) -> None:
               "kid": [{"kind": "wave", "f": "@wave", "side": "l", "len": 22},
                       {"kind": "twitch", "f": 0, "len": 22},
                       {"kind": "expr", "f": "@wave", "expr": "happy"}]},
-        raw={"light": MOUTH_DAY_L, "sunDisc": {"size": 1}},
+        raw={"light": MOUTH_DAY_L, "tags": ["lead:kid"], "sunDisc": {"size": 1}}, compose={"open": True, "see": []},
         cam=dict(fov=54, fov_to=48, elevation=10, elevation_to=7, azimuth=-8, azimuth_to=0, min_d=4.8, headroom=0.26),
         sub_shots=[
-            SUB("medium", p35a, 0, "@wave", -8, 0, 10, 7, 54, 48, 4.8, 0.26),
+            SUB("medium", P([-0.2, 0, 2.6], 1.9, 0), 0, "@wave", -8, 0, 10, 7, 76, 70, 7.0, 0.26),
             SUB("wide", p35b, "@wave", "@led", -6, 0, 12, 10, 58, 54, 6.2, 0.28, move="cut"),
             SUB("three_quarter", p35c, "@led", "end", 8, -2, 10, 6, 62, 56, 6.8, 0.26, move="cut"),
         ])
@@ -1122,9 +1122,9 @@ def build(proj_dir: Path) -> None:
         card="Every morning kid leaves fresh fish beside the open sunlit mountain gate",
         figs={"kid": {"at": [-1.4, 0, 1.5], "facing": -85.1, "look": [0.35, 0.2, 1.6],
                       "keys": [K(0, [-1.4, 0, 1.5], -85.1, look=[0.35, 0.2, 1.6]),
-                               K("@leave-6", [0.15, 0, 1.25], -35, look=[0.35, 0.2, 1.65]),
-                               K("@fish", [0.05, 0, 1.25], -12, look=[0.35, 0.2, 1.65]),
-                               K("end", [0.05, 0, 1.25], -12, look=[0.35, 0.2, 1.65])]}},
+                               K("@leave-6", [0.15, 0, 1.25], -99, look=[0.35, 0.2, 1.65]),
+                               K("@fish", [0.05, 0, 1.25], -99, look=[0.35, 0.2, 1.65]),
+                               K("end", [0.05, 0, 1.25], -99, look=[0.35, 0.2, 1.65])]}},
         acts={"kid": [{"kind": "reach", "f": "@leave", "target": [0.35, 0.18, 1.62], "len": 18},
                       {"kind": "expr", "f": 10, "expr": "happy_tears"}]},
         props=[{"id": "morningcod", "item": "cod", "at": [0.35, 0.08, 1.65], "facing": 25, "scale": 0.95}],
@@ -1141,6 +1141,13 @@ def build(proj_dir: Path) -> None:
 
 def main() -> None:
     build(PROJ)
+    # 36 distinct scene hard cuts by design: the topic default maxCuts=3 is for continuous
+    # single-camera shorts, so raise the cut budget in the generated autokey spec.
+    import json
+    ap = PROJ / "anim" / "autokey.json"
+    spec = json.loads(ap.read_text(encoding="utf-8"))
+    spec["maxCuts"] = 36
+    ap.write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
