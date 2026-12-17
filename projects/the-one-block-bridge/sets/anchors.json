@@ -1,0 +1,48 @@
+{
+  "defaultSet": "cliff",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "cliff",
+    "02": "cliff",
+    "03": "cliff",
+    "04": "cliff-one",
+    "05": "cliff-sunset"
+  },
+  "spots": {
+    "hero": [
+      0.4,
+      0.0,
+      3.5
+    ],
+    "stub": [
+      3.5,
+      0.0,
+      3.5
+    ],
+    "brother": [
+      10.4,
+      0.0,
+      3.5
+    ],
+    "bridge_mid": [
+      6.0,
+      0.0,
+      3.5
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
