@@ -1,23 +1,20 @@
-# Writing a Server Lore Script (`ServerLoreReference.mp4` 1:1 Cadence)
+# Writing a Server Lore Script (`He Kept Digging STRAIGHT DOWN..` Cadence)
 
-Every line uses empathetic **plain Grade 3–4 English (`8–13` words/cue, `22–30` cues total, `~65–85s`)**, matching the exact emotional honesty and visual specificity of `ServerLoreReference.mp4`.
+Every line is plain Grade 3–4 English (`6–14` words/cue, `~20` cues, `55–95s`). Third person, one kid, one goal, one repeated action.
 
----
+## Seven-beat spine
+1. **Hook (0–5s):** `"This Minecraft kid broke the number one rule in the game and [did the weird action]. And he did it all just to [clear emotional goal]."` Show the action on Frame 0.
+2. **Goal (5–15s):** Why the goal matters in two concrete shots: parent is far away; kid only sees them on a phone screen; kid hears a simple in-game belief that sets up the plan.
+3. **Try + Rule (15–27s):** The rule in one sentence (`never do X because Y`), then the kid immediately fails the rule. Show the consequence physically (lava, fall, explosion, losing items).
+4. **Montage / Escalation (27–40s):** The kid tries again. Same action, same failure, faster and deeper. Add the routine anchor (every night he calls his dad to tell him how deep he is / how close he is). Each attempt visibly changes depth/scene.
+5. **Dead End (40–48s):** The action hits the one unbreakable block (bedrock, barrier, world border). Show the pickaxe bouncing/swinging and stopping. Quiet beat: no call that night, because he has nothing left to tell.
+6. **Reversal + Payoff (48–60s):** The parent joins the world for the first time, doesn't know the rule, does the exact same forbidden action — and lands right next to the kid. Reunion is physical and warm (blocks break, arrival, lantern/light, embrace or gift).
+7. **Story CTA (60–65s):** One line tied to the relationship: `"So subscribe if you love your dad."`
 
-## Invent a Fresh Concept First (Never Clone References!)
-
-Create a fresh, relatable **weird in-game habit** tied to a **heartbreaking human barrier** solved by a **clever Minecraft-native welcome**:
-1. **Weird Habit (0–8s):** What do they do silently at spawn? *(Only crouches / only mines at dawn / only builds with one block / drops bread and runs)* Show it immediately on Frame 0!
-2. **Server Misunderstanding (8–22s):** Show other players greeting them (`<Sunny> hi!`), getting silent `crouch` / `?` back, and bullies mocking (`<Kai> so rude` in `chatHud`).
-3. **Real Human Reason (22–38s):** Reveal the real limitation (language barrier, mute mic, colorblindness, 12-fps laptop, tiny sibling watching) in simple concrete pixels — ZERO melodrama.
-4. **Hurt / Leaving (38–48s):** Player gets mocked -> walks quietly back to their cabin (`Mi casa` / solo chest) crying (`sad` tears!) -> `[Player left the game]`.
-5. **Owner Investigates (48–56s):** `Owner` walks down the trail, spots the clue (`!`, `Mi casa` sign or secret chest), realizes the truth, and rallies the server!
-6. **Community Rally + Reunion (56–70s):** Whole spawn builds a circle of welcome signs (`Hola Mateo!`) -> Player logs back in -> reads signs with `happy_tears` -> everyone crouches together (`Amigos_` in `chatHud`) -> warm story-tied Subscribe close + `endToast`.
-
----
-
-## Non-Negotiable Script Rules
-
-- **No poetic narrator AI clichés:** Write like a friend retelling a cool SMP clip (*"Every day, Mateo joined the server and didn't say a word. All he did was crouch like this."*). Never say *"nobody knew why"* repeatedly or *"beneath the digital facade"*.
-- **Every chat message, sign, and reaction named in narration MUST appear on screen** in `chatHud`, `signs`, `worldMarks`, or `expr` (`sad`/`happy_tears`) — zero `"believe me bro"` claims!
-- **Last cue ends with a warm story-locked Subscribe CTA** pairing cleanly with `endToast` (`Subscribed`).
+## Non-negotiable script rules
+- **Show every noun.** Pickaxe, phone screen, lava, bedrock, dad's character, dig shaft — each must be visible at or before its word.
+- **No AI prose.** No "beneath the digital facade" / "testament to kindness". Write like a friend retelling a clip.
+- **No repeated synonym for the action.** Say "dig" and show digging; don't narrate "excavate downward" while the frame shows a phone call.
+- **One laugh/gasp rhythm.** Montage failures should be fast (1–2s per try) and visually distinct enough to read muted.
+- **End on the relationship, not lore.** The final frame is the two characters together; the CTA references the dad/relationship directly.
+- **No copied plot.** Do not reuse "dig straight down to find dad". Borrow the *shape*: forbidden simple action → repeated failure montage → unbreakable dead end → parent breaks the same rule for the kid → warm landing.

@@ -7,6 +7,16 @@ description: Build, visually self-audit, and ship vertical 9:16 Minecraft shorts
 
 Every decision obeys [`RULES.md`](RULES.md) first, then the active topic guide (`topics/<topic>/README.md`), [`CINEMATOGRAPHY.md`](CINEMATOGRAPHY.md), and [`ENGINE_API.md`](ENGINE_API.md).
 
+## Reference Quality Bar (2026-12-17 — read before any story/keying)
+
+Two new owner references set the floor: `topics/in-this-town/WHY-IT-WORKED.md` (rule + personal stake in first 4s, physical scale, wound→mirror, ticking-clock escalation, hard choice ending) and `topics/server-lore/` (`He Kept Digging STRAIGHT DOWN..`: third-person hook with goal, one repeated visual gag montage, ritual phone calls, unbreakable dead-end, parent reversal, warm payoff). Study the structure, never copy the plot.
+
+- **Hook in first 4s:** weird rule/forbidden action AND personal stakes/goal, shown on Frame 0. No logo/establishing pan/background lecture.
+- **Zero narration-video mismatch:** every noun/verb at `@word` is physically on screen AT or BEFORE it is spoken (object, place, body action, held prop, FX). If the frame does not show it, rewrite/restage — never render "believe me bro".
+- **No stiff scenes:** every beat has body acting (walk, run, climb, reach, pick up, open, hand off, throw, sit, look-at) and/or camera movement. No frozen mannequins, no standing in one plaza reciting lore. Repeated beats (server-lore montage) must vary depth/lighting/blocking each time.
+- **Show emotion vanilla-style:** faces are vanilla Minecraft skins — NEVER painted cartoon eye/mouth overlays. Act with head turns, posture, hands, props, particles, weather/lighting, camera distance, cuts and pauses. Keep `expr` acts for gates if needed, but the mute picture must read.
+- **Payoff = earned reversal/setup-payoff:** dead ends and rituals planted earlier must visibly pay off; end on the relationship/choice, then one story-locked CTA in the final beat only.
+
 ## Single-Pass Zero-Babysitting Pipeline
 
 1. **Read Topic Benchmark & Template First** (`in-this-town` / `explainer` / `server-lore`). Never improvise topic structure from memory.

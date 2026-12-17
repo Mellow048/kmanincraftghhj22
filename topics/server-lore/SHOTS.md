@@ -56,3 +56,14 @@ sb.add_shot(
 - Close warmly with group reunion (`villagers_dance_joy` or synced `crouch`/`wave`/`thumbsUp`) + `raw={"endToast": {"f": 16, "text": "Subscribed"}}` — never spam `Subscribed` early in the middle of conflict!
 - Starter template: [`templates/server_lore_template.py`](../../templates/server_lore_template.py) · Copy-paste presets: [`templates/RECIPES.md`](../../templates/RECIPES.md).
 - To fix specific timestamps after cloud render without re-rendering untouched footage, pass `frames` (`0-1694,2102-2317`) to `.github/workflows/render.yml` and splice via [`scripts/patch_glue.py`](../../scripts/patch_glue.py).
+
+## Reference Shot Grammar (`He Kept Digging STRAIGHT DOWN..`)
+
+- **Frame 0:** action already in progress (pickaxe hits grass/dirt, blocks break). No logo, no establishing pan.
+- **Scale contrast:** vertical shaft cross-sections / high angle looking down the dig, then close on pickaxe and face reaction. Show depth with layers of stone, deepslate, lava, bedrock.
+- **Repeated gag montage:** 3–4 quick beats, same framing family but different depth/lighting; each attempt ends in a clear failure (lava bright orange, item scatter/poof, respawn at surface).
+- **Night calls:** warm phone glow against dark room/sky; kid sitting on blocks, phone near ear; dad shown as a nametag/phone contact portrait or a distant player silhouette working. Keep the same staged spot as a ritual → later empty-handed version hits harder.
+- **Dead end quiet:** pickaxe hits bedrock with a dead clank; camera holds on the unbreakable block; kid lowers pickaxe, sits/looks down; no call. Let 1.5–2.5s of quiet body acting carry it.
+- **Reversal:** parent character joins (nametag appears, new skin), stands at the surface with no gear, breaks the same rule, shaft opens, falls/lands beside kid. Cut to kid looking up, then wide of both in the lit tunnel.
+- **Payoff:** warm light on both characters, small physical gesture (hand on shoulder / lantern placed / pickaxe lowered), final frame is clean for CTA/endToast.
+- **Faces:** vanilla skins. No painted cartoon overlays; sell emotion with camera distance, head tilts, held props, lighting, particles and pacing.

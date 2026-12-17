@@ -48,12 +48,12 @@ TEMPLATE_SCRIPTS = {
         "[06] When free cash prints, Paul still ends up charging twenty!",
     ],
     "server-lore": [
-        "[01] Every day Mateo joined spawn silently and only crouched hello.",
-        "[02] Other players walked past while Kai mocked so rude in chat.",
-        "[03] Down the trail, Owner spotted Mateo's Mi casa sign and gasped.",
-        "[04] Mateo smiled through happy tears once someone understood him.",
-        "[05] Then the spawn circle gathered by signs and crouched together.",
-        "[06] Nobody leaves him out now, so subscribe for more stories!",
+        "[01] This Minecraft kid broke the only rule in the village and built straight up.",
+        "[02] He did it all just to reach his mom, who only called from a sky island.",
+        "[03] Every villager knows you never build straight up, because the fall takes everything.",
+        "[04] He fell with his dirt tower again, and again, and again.",
+        "[05] Every night he called his mom to tell her how high he was, until he ran out of blocks.",
+        "[06] So she logged in, broke the same rule, and landed right next to him. Subscribe if you love your mom.",
     ],
     "story-time": [
         "[01] Long before the headlines, [SUBJECT] started out making rough videos from a cramped bedroom desk.",

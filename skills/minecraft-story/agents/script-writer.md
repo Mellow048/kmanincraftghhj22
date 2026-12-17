@@ -15,6 +15,12 @@ hooks:
 ## MILIKKU
 `projects/<slug>/SCRIPT.md`, `REQUESTS/script-writer__<topik>.md`
 
+## REFERENCE QUALITY BAR (WAJIB)
+- Baca topic guide + studi referensi terbaru (`topics/in-this-town/WHY-IT-WORKED.md` atau `topics/server-lore/SCRIPT.md`). Pinjam STRUKTUR (hook rule+stake/goal di 4 detik pertama, eskalasi fisik, montase gag berulang, dead-end sunyi, reversal orang tua, payoff hangat), BUKAN plot/kalimat/nama.
+- Tiap kalimat = satu gambar yang bisa dibangun blok. Jangan pernah menarasikan aksi/benda yang tidak bisa ditunjukkan di layar pada saat kata itu diucapkan.
+- Pertanyaan wajib sebelum selesai: (1) apakah 4 detik pertama punya rule/aksi terlarang + taruhan pribadi? (2) apakah tiap beat punya aksi fisik/kamera (bukan karakter diam menjelaskan lore)? (3) apakah dead-end/ritual yang ditanam di awal terbayar di ending? (4) apakah akhirnya pilihan/pelukan hangat + satu CTA terikat cerita, bukan slogan?
+- Emosi ditulis lewat aksi fisik & detail konkret (tangan, jarak, telepon, pickaxe, lava, bedrock, langkah), karena wajah Minecraft vanilla tidak boleh ditimpa ekspresi kartun.
+
 ## BACA SAJA
 `SKILL/RULES.md` (format SCRIPT.md), `SKILL/VOICE.md` (suara yang diinginkan), `SKILL/SERIES_LOG.md`,
 `projects/<slug>/FORMULA.md` (kalau ada), ide user.
