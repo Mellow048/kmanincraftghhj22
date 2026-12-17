@@ -65,3 +65,10 @@ Rework the creeper film `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house
 
 ## Open Questions for the Human
 - None blocking. Final human watch/listen on new release still recommended after Actions publishes.
+
+## Framework Update 2026-12-17 (faces + topics/agents)
+- Vanilla faces: `src/minecraft/mobs/expr.ts` no longer draws cartoon expression overlays (`buildExprPlane`/`getExprTexture` return null); elastic bounce toned to subtle; `expr` acts/aliases/preflight unchanged. Verified old renders showed painted sad/angry mouths/tears — now skins stay vanilla.
+- Topics reworked: `topics/server-lore/{README,SCRIPT,SHOTS,REFERENCE-SCRIPTS}.md` now follow *He Kept Digging STRAIGHT DOWN..* (hook rule+goal, repeated failure montage, ritual calls, bedrock dead end, parent reversal, warm payoff, story CTA). `topics/in-this-town/README.md` + `WHY-IT-WORKED.md` add compact *Pull The Ladder Up* study (rule+stake in 4s, physical scale, wound→mirror, ticking clock, active hero, dilemma ending).
+- Agents/skills: `skills/minecraft-story/SKILL.md` + `agents/{script-writer,formula-analyst,mc-keyer}.md` now enforce reference structure, narration=visual match, dynamic blocking, vanilla-face acting, no generic repeated plots.
+- Scaffold: `scripts/new_short.py` server-lore starter and `templates/server_lore_template.py` header updated to the new spine.
+- Checks: `tsc --noEmit` clean; `scripts/test_direction.py` 68 passed.
