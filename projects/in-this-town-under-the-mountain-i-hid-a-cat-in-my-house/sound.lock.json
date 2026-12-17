@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "in-this-town-under-the-mountain-i-hid-a-cat-in-my-house",
   "mix": "projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/audio/mix.mp3",
-  "seconds": 111.7667,
+  "seconds": 114.1,
   "built_from": {
-    "timing.json": "ba3b8c75661e0fbf240430c82bebdb8853bce70d",
-    "sound.json": "903e75d5083ee4ce09e9dc89b6922bbf6324c6d9",
-    "narration.mp3": "1b1d55b4ff9de43566c16b29a74c3d2d9d086ae0"
+    "timing.json": "f2db8f0229109fc39834dd13906e3ec762d8121b",
+    "sound.json": "1b8ee3154a81c1c2952cfa0e6dd8998c2738714c",
+    "narration.mp3": "2a4baa0fb003561874db3eb54fda2b1de5bed5b6"
   },
-  "mix_sha1": "058202f0f6336fb43457a2d1ed3696e810322d59",
+  "mix_sha1": "1893e5ba000a6974df2236d51a11b496822a163a",
   "music_sections": [
     {
       "from": "01",
@@ -19,32 +19,32 @@
     {
       "from": "04",
       "mood": "curious",
-      "at": 9.13
+      "at": 9.67
     },
     {
       "from": "10",
       "mood": "tense",
-      "at": 27.4
+      "at": 28.0
     },
     {
       "from": "14",
       "mood": "playful",
-      "at": 40.7
+      "at": 41.07
     },
     {
       "from": "19",
       "mood": "tense",
-      "at": 55.8
+      "at": 55.53
     },
     {
       "from": "25",
       "mood": "hope",
-      "at": 73.97
+      "at": 74.1
     },
     {
       "from": "28",
       "mood": "sad",
-      "at": 83.17,
+      "at": 83.23,
       "track": "assets/music/in_this_town_sad.m4a"
     }
   ],
@@ -64,29 +64,21 @@
   ],
   "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 13.9,
+    "musicUnderVoiceDb": 14.8,
     "secondsWithoutMusic": 0.4,
     "bedsUnderVoiceDb": 24.1,
     "sfx": 42,
-    "sfxPerMinute": 22.5,
+    "sfxPerMinute": 22.1,
     "sfxKinds": 20,
-    "longestGapSeconds": 7.7,
-    "longestGapAt": 25.4,
+    "longestGapSeconds": 7.5,
+    "longestGapAt": 26.0,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 13.2,
-    "voiceOverRestWorstDb": 4.8,
+    "voiceOverRestMedianDb": 13.5,
+    "voiceOverRestWorstDb": 5.5,
     "voiceOverRestWorst": [
       {
-        "db": 4.8,
-        "t": 104.9,
-        "cue": "34",
-        "sounding": [
-          "sparkle"
-        ]
-      },
-      {
-        "db": 5.3,
-        "t": 94.6,
+        "db": 5.5,
+        "t": 94.8,
         "cue": "31",
         "sounding": [
           "sting"
@@ -94,38 +86,48 @@
       },
       {
         "db": 5.6,
-        "t": 102.0,
-        "cue": "33",
+        "t": 49.4,
+        "cue": "16",
         "sounding": [
-          "chime"
+          "blip"
+        ]
+      },
+      {
+        "db": 6.4,
+        "t": 107.3,
+        "cue": "35",
+        "sounding": [
+          "sparkle"
         ]
       },
       {
         "db": 6.6,
-        "t": 25.4,
+        "t": 93.8,
+        "cue": "31",
+        "sounding": [
+          "sting"
+        ]
+      },
+      {
+        "db": 6.9,
+        "t": 26.4,
         "cue": "09",
         "sounding": [
           "sting"
         ]
       },
       {
-        "db": 6.7,
-        "t": 98.6,
-        "cue": "32",
-        "sounding": []
-      },
-      {
-        "db": 6.7,
-        "t": 65.8,
-        "cue": "22",
+        "db": 6.9,
+        "t": 0.2,
+        "cue": "01",
         "sounding": [
-          "step_stone"
+          "sting"
         ]
       }
     ],
     "lufs": -14.8,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.9
+    "limiterMaxDb": 1.0
   },
   "failures": []
 }
