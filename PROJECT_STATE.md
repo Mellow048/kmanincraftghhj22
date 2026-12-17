@@ -72,3 +72,4 @@ Rework the creeper film `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house
 - Agents/skills: `skills/minecraft-story/SKILL.md` + `agents/{script-writer,formula-analyst,mc-keyer}.md` now enforce reference structure, narration=visual match, dynamic blocking, vanilla-face acting, no generic repeated plots.
 - Scaffold: `scripts/new_short.py` server-lore starter and `templates/server_lore_template.py` header updated to the new spine.
 - Checks: `tsc --noEmit` clean; `scripts/test_direction.py` 68 passed.
+- Scaffold verified 2026-12-17: `npm run new -- "..." --topic server-lore` now builds the new "built straight up" reference-shape starter and passes `preflight.py` 0 FAIL / 0 WARN out of box; template story/acts rewritten, all agent docs aligned, skill tests 54/54 pass, test_direction 68/68 pass, tsc clean.
