@@ -204,10 +204,33 @@ def _figs(sid, s, base=None):
             pos0[fid] = list(prev_figs[fid][0])
         else:
             raise KeyError(f"{sid}: fig {fid!r} missing 'at' (and not in previous shot)")
+    # An `airborne:<id>` tag at frame 0 means the figure is intentionally off the ground
+    # (in water / mid-leap): do not ground-snap its start onto a neighbouring dock or bank.
+    raw_tags = [str(t) for t in ((s.get("raw") or {}).get("tags") or [])]
+
+    def _airborne_at_start(fid):
+        for t in raw_tags:
+            name, _, rest = t.partition(":")
+            if name != "airborne":
+                continue
+            who, _, rng = rest.partition("@")
+            if who not in (fid, "*"):
+                continue
+            if not rng:
+                return True
+            try:
+                if int(rng.split("-")[0]) <= 0:
+                    return True
+            except ValueError:
+                continue
+        return False
+
     # Snap every figure's start onto legal ground before any act/camera math reads it. `cells` is
     # the set's own solidity, so this is the same test mcq applies (CLIP / FLOAT).
     _cells_for_ground = _solid(base) if base else {}
     for _fid, _p0 in list(pos0.items()):
+        if _airborne_at_start(_fid):
+            continue
         _snap, _why = _legal_ground(_cells_for_ground, float(_p0[0]), float(_p0[2]), float(_p0[1]))
         if _snap is None:
             _NUDGE_LOG.append(f"shot {sid} {_fid}: {_why}")
