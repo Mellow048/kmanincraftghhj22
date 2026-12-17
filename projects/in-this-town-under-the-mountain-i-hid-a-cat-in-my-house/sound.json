@@ -97,7 +97,8 @@
     {
       "cue": "04",
       "sfx": "splash",
-      "word": "rain"
+      "word": "rain",
+      "trim": -4
     },
     {
       "cue": "05",
