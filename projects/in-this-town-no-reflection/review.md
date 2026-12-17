@@ -122,6 +122,10 @@ it reads as the pond recognizing the act the town saw, not a random pop.
 - Visual audit gate (`smoke_render.mjs --scale=0.5 --concurrency=2` + `python3 scripts/ci_gate.py InThisTownNoReflection`): PASS,
   manifest scale 0.5, tiles 540x960, 2x2 sheets, 35 sheets / 139 frames, fullCoverage true.
 - CI run: https://github.com/Mellow048/kmanincraftghhj22/actions/runs/49981208208
+- Release MP4: https://github.com/Mellow048/kmanincraftghhj22/releases/download/render-26/InThisTownNoReflection.mp4
+  (1080x1920, 30 fps, 93.34 s, H.264 + AAC stereo, 92.05 MB; verified with ffprobe and a
+  12-frame contact sheet inspected from the joined release file).
+- Thumbnail: `thumbnails/thumb_in_this_town_no_reflection.png` (1080x1920, from CI `out/thumb.png`).
 
 ## Fixes made (rework)
 
