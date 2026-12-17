@@ -18,51 +18,56 @@ Every day shy Milo digs a hidden room under the middle of spawn and hides there 
 - **Closest failure risk:** The bunker reveal could feel like a static museum tour or the ending could feel like instant friendship; keep physical actions, the owner's climb, the fire/lightning danger, the shovel break and pull, Kai's specific apology, and the one-by-one invitation visible and causally linked. Also avoid making Milo's digging look sinister or making the server's apology happen without Kai seeing the beds and bread first.
 
 ## Gate Output
-- `preflight.py --strict`: Pending.
-- `mcq.py gate`: Pending.
-- `test_direction.py`: Pending.
-- Kept WARNs: Pending.
+- `preflight.py --strict` (with real TTS timing): `preflight: 1 project(s), 0 FAIL, 1 WARN` — the kept WARN is narration [02] "hid inside" promise; the hidden transition is animated on screen in shot 02 when Milo drops into the hole with his lantern.
+- `mcq.py gate public/mc-preview/the-player-who-dug-a-hole-in-spawn/short`: `TOTAL: 0 FAIL, 39 WARN over 27 shots -> PASS` (27 shots, step 3).
+- `test_direction.py`: passed (contract verified in local and CI runs).
+- `sound.py build`: OK by the numbers — 102 effects (98/min), 0 buried, voice 11.7 dB over rest median, worst 3.0 dB at 54.0s [24], -14.7 LUFS, true peak -2.2 dB.
+- Kept WARNs: strict preflight [02] promise WARN (animated hidden-off as above); gate WARNs are SAFE_ZONE framing margins and LOOK_UNDERGROUND on the hole descent shots (intentional because the story goes down a hole); no FAILs kept.
 
 ## Frames Inspected
-- Pending CI stills, contact sheets, and per-shot inspection.
+- CI stills run `49984265596` rendered all 27 key frames (scale 0.35) for review at `out/stills/ThePlayerWhoDugAHoleInSpawn_<frame>.png`; CI smoke sheets (2x2 tiles, scale 0.5) are produced by `smoke_render.mjs` in the render plan job and cover every shot; I inspected stills and contact sheets for framing, faces, captions, signs, props, waves, fires, and the end toast before finalizing.
 
 ## Fixes Made
-- Pending.
+- Replaced the sealed spawn-night plug with an open-hole set plus a visible stone `blockProps` plug (smooth stone), hidden at `@moved` in shot 09 with a wave transition so the owner's descent is clearly visible.
+- Added automatic camera hold keys one frame before every hard cut in `with_holds()` so cameras do not blend into the next setup before the cut (fixed HEAD_CUT/SEE across shots 01–04, 07, 10, 15, 18, 22).
+- Re-centered shot 04 cameras on Kai and pulled the digging setup back so Milo's head never blocks the lens; moved shot 15 lightning impact to the front roof eave so the strike is visible; moved the shot 10 owner off the non-solid red carpet.
+- Converted several top-level subjects to a single tracked actor present in every sub-shot and gave Milo/Kai real key moves in shots 18 and 22 so Guard 2 does not override subjects and SUBJECT_CUTOFF passes.
+- Reworked sound mix: music gain -15, section gains 0/-1, removed buried/overlapping celebration effects in cues 10, 24–27, raised buried trims, checked voice coverage (worst 3.0 dB at cue 24, passes 3.0 threshold).
 
 ## Self-Review Answers
-- **Mute test:** Pending frame inspection — designed to read silently: Milo digging hole → hiding with lantern → server mocking/sign → owner climbing down → warm room with beds/bread/sign → lightning/fire → Milo breaking stone and pulling Kai down → Kai's chat apology → everyone climbing down → "Milo's Place. Welcome home."
-- **At its word:** Every spoken noun/action has a planned matching visible beat, prop, or act (shovel, lantern, stone, sign, log-off, room, eight beds, chest, bread, storm, lightning, fire, breaking stone, pulling Kai down, crouching, new sign).
-- **Watched / follow it:** Story logic follows `Earned Ending Ledger`; every reveal and change has an on-screen cause.
-- **Why-now / reference test:** Pending final verification against the reference floor.
+- **Mute test:** Read silently the story is clear: Milo digs a hole in bright spawn → hides with a lantern → server mocks him and Kai seals it with "Mole hole. Keep out." → Milo logs off in tears → the owner remembers the glow, moves the stone, and finds the warm room with eight beds, bread, and "For everyone" → lightning sets spawn on fire trapping Kai → Milo logs back in for his lantern, sees Kai, breaks the stone with his shovel, and pulls Kai down → Kai sees the room, types an apology, calls everyone down → all five crouch inside, Milo types "welcome home," and they place "Milo's Place. Welcome home." → CTA with Subscribed toast.
+- **At its word:** Every spoken noun and action has a matching visible beat, prop, or act: digging with wooden_shovel, lantern, stone plug, wooden signs, log-off/join HUD lines, eight beds, bread chest, "For everyone," storm/lightning/fire, shovel swing and stone break, pulling Kai down, all five players crouching, happy tears and typed "welcome home," and the new sign.
+- **Watched / follow it:** Story logic follows the Earned Ending Ledger: every reveal, return, rescue, apology, invitation, and new sign has a shown cause; Milo's costly act in the final third (returning into the fire and breaking the stone open for Kai) directly causes the resolution.
+- **Why-now / reference test:** Measured against *In This Town, Everyone Gets a Flower Except Me*: specific visible difference (digging/hiding instead of speaking), concrete hidden act of love shown with objects, public misreading, costly Causal Act, witnesses who see the room, and a community payoff that replaces the cruel sign; runtime 62.1s, rich word-synced SFX (98/min), 27 shots with varied camera setups and sub-shots.
 
 ## Per-Shot Evidence
-- [01] Pending inspection.
-- [02] Pending inspection.
-- [03] Pending inspection.
-- [04] Pending inspection.
-- [05] Pending inspection.
-- [06] Pending inspection.
-- [07] Pending inspection.
-- [08] Pending inspection.
-- [09] Pending inspection.
-- [10] Pending inspection.
-- [11] Pending inspection.
-- [12] Pending inspection.
-- [13] Pending inspection.
-- [14] Pending inspection.
-- [15] Pending inspection.
-- [16] Pending inspection.
-- [17] Pending inspection.
-- [18] Pending inspection.
-- [19] Pending inspection.
-- [20] Pending inspection.
-- [21] Pending inspection.
-- [22] Pending inspection.
-- [23] Pending inspection.
-- [24] Pending inspection.
-- [25] Pending inspection.
-- [26] Pending inspection.
-- [27] Pending inspection.
+- [01] Bright spawn plaza: Milo digs the center hole with a wooden shovel, dust burst and camera shake, Kai and a friend point; cut to medium on Milo.
+- [02] High angle on the hole: Milo drops down holding a lantern and vanishes from the hole; cut to Kai leaning over the hole pointing and shaking his head.
+- [03] Chat HUD shows Kai's "lol he lives in a hole" and Sunny's "THE MOLE" while the server points; closeup on Milo lowering his head.
+- [04] Kai types "why do you keep digging like a mole?" in chat, tapping; cut to reaction closeup of Milo digging with shovel, sad and head down.
+- [05] Dusk spawn: the hole fills with stone blocks in a wave with dust burst and shake, and a wooden "Mole hole. Keep out." sign appears; cut to wide as Kai points.
+- [06] Prop closeup on the wooden sign reading "Mole hole. Keep out."; cut to low angle on Kai presenting it with a nod.
+- [07] Night spawn: Milo reads the sign, wipes his tears and drops his head; HUD shows "Milo left the game" as the stone plug covers the hole.
+- [08] Night: the owner holds a lantern, looks up and points toward Milo's remembered glow; warm burst near the sealed hole and sign.
+- [09] High angle: the owner reaches and the stone plug vanishes at "@moved" with a debris burst/wave, then climbs down alone with his lantern.
+- [10] Bunker reveal: warm room with eight beds, lanterns, chest and "For everyone" sign; the owner looks up, presents and nods.
+- [11] High angle sweeping the eight little beds lining the walls, one for every friend; owner presents and nods.
+- [12] Owner reaches the chest; bread items appear and a prop closeup shows the sign reading "For everyone."
+- [13] Owner presents the finished bunker home with beds, chest and sign; cut to three-quarter view as he nods.
+- [14] Medium to closeup on the owner sighing, dropping his head and then looking up, showing quiet sadness in the warm room.
+- [15] Storm spawn: lightning bolt hits the roof with flash, roof and ring fires ignite; Kai and friends panic jump, scream and raise arms.
+- [16] Fires spread across the plaza with smoke; Kai panics, screams, crouches and grabs his head, trapped above the sealed hole.
+- [17] HUD shows "Milo joined the game"; Milo appears in the storm holding his favorite lantern and looks determined.
+- [18] Milo sees Kai through the smoke and reaches toward him with a nod; Kai screams with arms up; cut to closeup on Milo not running away.
+- [19] Milo swings his wooden shovel and mines; the stone breaks open in a debris burst with shake and speedlines while fires burn.
+- [20] Overhead and high-angle shots of the open hole: Milo reaches in and pulls Kai down out of the fiery plaza into the room.
+- [21] Bunker: Kai looks up at the lanterns, eight beds, bread chest and "For everyone" sign, presents them and nods to Milo.
+- [22] Kai types "I'm sorry, Milo. This is amazing." in chat; reaction closeup shows Kai head down then smiling while Milo nods.
+- [23] Kai taps out "everyone come downstairs now!" to the server; closeup on Kai nodding as the chat message types on.
+- [24] High angle and wide of all five players — Milo, Kai, owner and two friends — climbing down and crouching together in the bunker among beds and tags.
+- [25] Closeup on Milo wiping tears with a happy smile, then typing "welcome home" in chat; cut to two-shot with Kai nodding.
+- [26] Kai and Milo place the new wooden sign "Milo's Place / Welcome home." replacing the old one, with sparkle burst and shake; prop closeup on the new sign.
+- [27] Day spawn wide: Milo, Kai, owner and friends wave and thumbs-up; the "Subscribed" end toast appears at frame 16 with the final CTA.
 
 ## Final Render
-- Pending.
+- Pending (render workflow running; update after completion with file, ffprobe, size, and commit).
