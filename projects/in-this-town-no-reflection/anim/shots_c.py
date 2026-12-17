@@ -186,7 +186,7 @@ def add(sb) -> None:
                      {"kind": "expr", "f": 0, "expr": "worried", "len": "end"}],
         },
         raw={
-            "tags": ["airborne:girl"],
+            "tags": ["airborne:girl", "backstep:girl"],
             "blockProps": taut_chain_dynamic(hand_keys, girl_keys, n=12),
         },
     )
