@@ -20,7 +20,7 @@ import { execFileSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
-import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { renderFrames, selectComposition } from "@remotion/renderer";
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
@@ -253,59 +253,47 @@ const renderErrors = [];
 if (toRender.length > 0) {
   console.log(`Bundling for ${compId} (${toRender.length}/${allFrames.length} frames @ scale=${SCALE}, concurrency=${CONCURRENCY})...`);
   const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "index.ts"), publicDir: path.join(ROOT, "public") });
-
-  const BATCH_SIZE = 12;
-  for (let batchStart = 0; batchStart < toRender.length; batchStart += BATCH_SIZE) {
-    const batch = toRender.slice(batchStart, batchStart + BATCH_SIZE);
-    const browser = await openBrowser("chrome", { chromiumOptions });
-    try {
-      const composition = await selectComposition({ serveUrl, id: compId, puppeteerInstance: browser, chromiumOptions, timeoutInMilliseconds: 240000 });
-      let nextIdx = 0;
-      const worker = async () => {
-        while (true) {
-          const localIdx = nextIdx++;
-          if (localIdx >= batch.length) break;
-          const globalIdx = batchStart + localIdx;
-          const p = batch[localIdx];
-          const outPng = path.join(outDir, `shot_${p.shotId}_f${p.frame}.png`);
-          if ((globalIdx + 1) % 6 === 1 || globalIdx === toRender.length - 1) {
-            console.log(`  rendering [${globalIdx + 1}/${toRender.length}] shot ${p.shotId} f=${p.frame} (${p.meta})...`);
-          }
-          for (let attempt = 1; attempt <= 2; attempt++) {
-            const attemptErrors = [];
-            try {
-              await renderStill({
-                composition,
-                serveUrl,
-                output: outPng,
-                frame: p.frame,
-                scale: SCALE,
-                imageFormat: "png",
-                puppeteerInstance: browser,
-                chromiumOptions,
-                timeoutInMilliseconds: 240000,
-                onBrowserLog: (log) => {
-                  if (log.type === "error") attemptErrors.push(`shot ${p.shotId} f=${p.frame}: ${log.text}`);
-                },
-              });
-              renderErrors.push(...attemptErrors);
-              break;
-            } catch (err) {
-              if (attempt === 2) {
-                renderErrors.push(...attemptErrors);
-                throw err;
-              }
-              console.warn(`  retrying shot ${p.shotId} f=${p.frame} after transient error: ${String(err?.message || err).slice(0, 120)}`);
-            }
-          }
-          p.file = outPng;
-        }
-      };
-      await Promise.all(Array.from({ length: Math.min(CONCURRENCY, Math.max(1, batch.length)) }, () => worker()));
-    } finally {
-      await browser.close({ silent: true });
-    }
+  // One renderFrames pass: each browser page loads the world/compiles shaders ONCE, then seeks through
+  // its assigned frames. Calling renderStill per frame reloaded the page per still (~20s each on CI,
+  // pushing an 84-shot audit past the 90-minute job limit).
+  const frameToItems = new Map();
+  for (const p of toRender) {
+    const outPng = path.join(outDir, `shot_${p.shotId}_f${p.frame}.png`);
+    p.file = outPng;
+    const arr = frameToItems.get(p.frame) || [];
+    arr.push(p);
+    frameToItems.set(p.frame, arr);
   }
+  const uniqueFrames = [...frameToItems.keys()].sort((a, b) => a - b);
+  const orderOf = new Map(uniqueFrames.map((f, i) => [f, i]));
+  let logged = 0;
+  const composition = await selectComposition({ serveUrl, id: compId, chromiumOptions, timeoutInMilliseconds: 240000 });
+  await renderFrames({
+    composition,
+    serveUrl,
+    inputProps: {},
+    frames: uniqueFrames,
+    imageFormat: "png",
+    scale: SCALE,
+    chromiumOptions,
+    concurrency: CONCURRENCY,
+    timeoutInMilliseconds: 240000,
+    onStart: () => {},
+    onFrameUpdate: (rendered, frame) => {
+      const idx = orderOf.has(frame) ? orderOf.get(frame) : rendered - 1;
+      logged += 1;
+      if ((idx + 1) % 6 === 1 || idx === uniqueFrames.length - 1) {
+        const p = frameToItems.get(frame)?.[0];
+        if (p) console.log(`  rendering [${idx + 1}/${uniqueFrames.length}] shot ${p.shotId} f=${p.frame} (${p.meta})...`);
+      }
+    },
+    onBrowserLog: (log) => {
+      if (log.type === "error") renderErrors.push(`frame: ${log.text}`);
+    },
+    onFrameBuffer: (buffer, frame) => {
+      for (const p of frameToItems.get(frame) || []) writeFileSync(p.file, buffer);
+    },
+  });
 }
 
 if (renderErrors.length) {
