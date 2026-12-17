@@ -5,7 +5,21 @@ Default model: `qwen/qwen4-35b-a3b` (NVIDIA NIM). It receives the project narrat
 autokey/set builder code (+ compact camera specs) and the fresh 2x2 smoke sheets,
 then returns strict JSON:
 
-    {"verdict": "PASS"|"FAIL", "blocking_defects": [...], "notes": [...]}
+    {"verdict": "PASS"|"FAIL",
+     "reference_floor": {"studied_reference": true, "at_or_above_reference": true,
+                         "premise_specificity": "...", "causal_act": "...",
+                         "setup_payoff": "...", "earned_payoff": "...", "comparison": "..."},
+     "devils_advocate": "strongest honest case AGAINST passing this film",
+     "evidence": [{"shot": "01", "observation": "what is visibly on screen"}],
+     "blocking_defects": [...], "notes": [...]}
+
+The prompt embeds the canonical owner reference standard
+(`docs/retention/WHOLESOME-STORY-CRAFT.md`), the owner post-mortem and the reference
+narration. A PASS is rejected unless the critic studied that reference, judged the
+story premise, causal act and payoff equal to or better than it, wrote a substantive
+`devils_advocate` case against passing, and cited at least three concrete evidence
+entries from distinct shots. Generic or below-reference ideas are always a FAIL
+(blocking defect shot `STORY`).
 
 Why this exists: deterministic `preflight.py`/`gate.py` catch schema and contract
 violations, but they cannot see a stiff frame or an unreadable hook. Qwen is an
@@ -64,16 +78,41 @@ MAX_IMAGES = 6
 MAX_IMAGE_SIDE = 1100
 MAX_TOKENS = 8192
 
-SYSTEM_PROMPT = """You are a strict pre-render critic for vertical Minecraft Shorts.
+SYSTEM_PROMPT = """You are a strict, adversarial pre-render critic for vertical Minecraft Shorts.
 You must inspect BOTH the supplied 2x2 annotated smoke sheets (visual frames) AND the code/narration.
+You are ALSO the story-quality gate. A film may NEVER PASS if its story idea is generic, below average, or below the owner-approved reference.
+
+DO NOT BE A YESMAN:
+- Your default stance is skepticism. A wrong PASS wastes the owner's render budget and ships a weak film; a wrong FAIL only costs one revision.
+- Do not reward effort, good intentions, a clever premise in the narration, or "it mostly works". Judge ONLY what is actually visible in the attached sheets and what the code/narration actually executes.
+- Before deciding PASS, build the strongest honest case AGAINST passing this film, then try to refute each objection with concrete on-screen proof. If any objection survives, verdict MUST be FAIL.
+- Never invent praise or evidence you cannot point to in a specific shot tile. "Looks good", "fine", "none" are NOT valid answers.
+- A PASS without concrete shot-cited visual proof for the premise, the costly causal act, and the earned payoff is invalid.
+
+REFERENCE FLOOR (non-negotiable):
+The reference is "In This Town, Everyone Gets a Flower Except Me" — a specific baby zombie villager among normal kids who is rejected, chooses to stay by covering his green skin in pig-farm mud, risks himself to lure and trap a zombie swarm when the golem cracks, is witnessed by the golem, has his mud washed off at maximum vulnerability, receives the planted flower as earned mercy, and wins public acceptance the next morning because the town SEES him on the golem's shoulder.
+The user message includes the canonical story standard (WHOLESOME-STORY-CRAFT.md), the owner's post-mortem, and the reference narration. Study them before judging.
+A story is AT OR ABOVE the reference floor ONLY if ALL of these are true in the narration AND visible in the frames:
+1. SPECIFIC PREMISE: one concrete, visual, original idea in a single sentence (specific character + specific visible obstacle), not a generic "sad/kind kid learns a lesson", not a copy of the reference or an existing film's plot/prop/lines.
+2. ACTIVE TRYING AND COST: the hero visibly tries and makes a costly, risky CAUSAL ACT in the final third that directly causes the resolution. Suffering, being nice, giving, or waiting is NOT an act.
+3. SETUP -> PAYOFF: the key object/place/line/relationship is planted early and paid off in the finale; every return, change, gift, and community reaction has an on-screen cause and witness; no off-screen reversal, no told excuse, no random villager joy, no convenient lucky prop or rescue.
+4. EARNED PAYOFF: the ending is earned, not forced. No "YAY we sorted it out" happiness, no unprompted return/forgiveness, no reward bigger than the act. Mercy may be freely given, but it must be proportionate and caused by what the hero did.
+5. IDENTITY / VULNERABILITY CLIMAX: the hero's protection/secret/disguise/status is stripped or tested at maximum vulnerability before the earned response.
+Compare the submitted story to the reference honestly. If a viewer played it right next to the reference, would it feel equal or better? If the premise, causal act, or payoff is weaker, vague, cliché, unearned, or generic, verdict MUST be "FAIL".
+
+You must also inspect the visual frames for real blocking defects: narration/video mismatch (named object/person/action missing or unreadable at its word), empty/wrong/stale frames, characters missing/cut off, broken or backward framing, camera over-zoomed so tightly in the hook/first 3 seconds that the premise/hook is unreadable, unintentional stiff/frozen/statue acting, continuity/teleport/prop errors, unsafe or off-brand content, or code that clearly contradicts the visible frames.
+
 Return ONLY a JSON object, no markdown fences, matching exactly:
-{"verdict":"PASS"|"FAIL","blocking_defects":[{"shot":"01","issue":"...","fix":"..."}],"notes":["..."]}
+{"verdict":"PASS"|"FAIL","reference_floor":{"studied_reference":true|false,"at_or_above_reference":true|false,"premise_specificity":"...","causal_act":"...","setup_payoff":"...","earned_payoff":"...","comparison":"..."},"devils_advocate":"...","evidence":[{"shot":"01","observation":"..."}],"blocking_defects":[{"shot":"01","issue":"...","fix":"..."}],"notes":["..."]}
 Rules:
-- FAIL only for real blocking defects that would hurt the shipped short: narration/video mismatch (named object/person/action missing or unreadable at its word), empty/wrong/stale frames, characters missing/cut off, broken or backward framing, camera over-zoomed so tightly in the hook/first 3 seconds that the premise/hook is unreadable, unintentional stiff/frozen/statue acting, continuity/teleport/prop errors, unsafe or off-brand content, or code that clearly contradicts the visible frames.
-- Pay special attention to the first 3 seconds (hook clarity) and excessive zoom/cropping. A readable medium/two-shot hook is preferred over an extreme closeup unless clearly intentional and readable.
+- reference_floor is REQUIRED and must be honest. studied_reference must be true only after using the supplied reference documents/narration. at_or_above_reference must be false whenever any of the five floor criteria fails or the idea is generic/below the reference.
+- devils_advocate is REQUIRED for every verdict: write the strongest honest case AGAINST passing this film — 2-4 specific objections a harsh viewer would raise about story, hook, frames, continuity, pacing, or payoff. On PASS it must be a substantive argument (at least 12 words, never "none", "n/a", or "looks good") and the film must survive every objection with concrete evidence and zero blocking defects.
+- evidence is REQUIRED for every verdict and MUST be shot-cited: cite specific shot ids/frames you actually inspected and describe what is visibly on screen (characters, props, action, framing) rather than restating narration. A PASS requires at least 3 evidence entries from 3 DISTINCT shots covering the visible premise/setup, the costly causal act, and the earned payoff/proof. If you cannot cite 3 distinct shots of visible proof, verdict MUST be FAIL.
+- PASS is allowed ONLY when studied_reference is true AND at_or_above_reference is true AND the five floor fields are concrete and non-empty AND devils_advocate is substantive AND evidence has >=3 valid distinct-shot entries AND there are zero blocking defects.
+- If the story idea is below the reference, FAIL with a concrete blocking_defect (shot "STORY") naming the exact premise/act/payoff failure and the fix.
 - Do not fail on minor taste, stylistic nitpicks, or things you cannot verify from the frames/code.
 - Every blocking defect must name the shot when possible and give a concrete fix.
-- If there are no blocking defects, verdict MUST be "PASS" and blocking_defects MUST be [].
+- If there are no blocking defects (and the reference floor + evidence pass), verdict MUST be "PASS" and blocking_defects MUST be [].
 - If verdict is "FAIL", blocking_defects MUST contain at least one concrete defect.
 """
 
@@ -288,6 +327,32 @@ def _camera_summary(proj: Path) -> str:
         return ""
 
 
+REFERENCE_DOCS = [
+    ROOT / "docs" / "retention" / "WHOLESOME-STORY-CRAFT.md",
+    ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "HOW-TO-MAKE-A-PERFECT-SHORT-BY-THE-OWNER.md",
+    ROOT / "topics" / "in-this-town" / "reference" / "how-to-make-a-perfect-short-by-the-owner" / "source" / "narration.md",
+]
+
+
+def _reference_context(limit: int = 30000) -> tuple[str, list[str]]:
+    """Load the canonical owner reference standard + reference narration for the critic."""
+    sections = []
+    files = []
+    budget = limit
+    for p in REFERENCE_DOCS:
+        txt = _read_text(p, limit=min(budget, 14000))
+        if not txt:
+            continue
+        files.append(str(p.relative_to(ROOT)))
+        budget -= len(txt)
+        sections.append(f"----- {p.relative_to(ROOT)} -----\n{txt}")
+        if budget <= 0:
+            break
+    if not sections:
+        raise RuntimeError("owner reference docs are missing; cannot enforce reference floor")
+    return "\n\n".join(sections), files
+
+
 def build_payload(slug: str, proj: Path, model: str, audit_dir: Path | None = None,
                   max_images: int = MAX_IMAGES, max_tokens: int = MAX_TOKENS) -> tuple[dict, dict]:
     sheets = _sheet_files(slug, audit_dir)[:max_images]
@@ -310,7 +375,8 @@ def build_payload(slug: str, proj: Path, model: str, audit_dir: Path | None = No
         proj / "review.md",
     ]
     code_sections = []
-    budget = 70000
+    ref_text, ref_files = _reference_context()
+    budget = 60000
     for p in code_paths:
         txt = _read_text(p, limit=min(26000, budget))
         if not txt:
@@ -329,7 +395,11 @@ def build_payload(slug: str, proj: Path, model: str, audit_dir: Path | None = No
         f"Smoke sheets attached: {len(images)} JPEG(s), in order: "
         + ", ".join(i["file"] for i in image_info)
         + "\nEach sheet is an annotated 2x2 contact sheet with shot id, frame, spoken narration above tiles, and event anchors.\n"
-        "Critique BOTH the visual frames and the code/narration below. Remember: first 3 seconds = hook; reject unreadable over-zoom or stiff frames, but PASS if no blocking defects.\n\n"
+        "Study the OWNER REFERENCE FLOOR documents below first. Then judge the submitted story against the reference, and critique BOTH the visual frames and the code/narration. "
+        "First 3 seconds = hook; reject unreadable over-zoom or stiff frames. Reject ANY generic/below-reference idea with FAIL (shot STORY). PASS only if equal-or-better than the reference and no blocking defects.\n\n"
+        "===== OWNER REFERENCE FLOOR (required study) =====\n"
+        + ref_text
+        + "\n\n===== SUBMITTED PROJECT =====\n"
         + "\n\n".join(code_sections)
     )
     content = [{"type": "text", "text": user_text}, *images]
@@ -344,7 +414,13 @@ def build_payload(slug: str, proj: Path, model: str, audit_dir: Path | None = No
         "response_format": {"type": "json_object"},
         "stream": False,
     }
-    meta = {"images": image_info, "text_chars": len(user_text), "code_files": [str(p.relative_to(ROOT)) for p in code_paths if p.is_file()]}
+    meta = {
+        "images": image_info,
+        "text_chars": len(user_text),
+        "reference_chars": len(ref_text),
+        "reference_files": ref_files,
+        "code_files": [str(p.relative_to(ROOT)) for p in code_paths if p.is_file()],
+    }
     return payload, meta
 
 
@@ -431,7 +507,44 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
     raise CriticError(f"NIM API request failed after retries: {last_err}")
 
 
-def parse_critic_response(data: dict) -> dict:
+_DEVIL_PLACEHOLDERS = {
+    "none", "n/a", "na", "nothing", "no issues", "no issue", "no objections",
+    "no problems", "looks good", "all good", "fine", "good",
+}
+
+
+def _word_count(text: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9']+", text))
+
+
+def _norm_shot_id(val) -> str:
+    s = str(val or "").strip().strip("[]#")
+    s = re.sub(r"^(?:shot|frame|tile)[\s_-]*", "", s, flags=re.I).strip()
+    return s
+
+
+def _project_shot_ids(proj: Path) -> set[str]:
+    """Best-effort set of real shot ids for flagging PASS evidence that cites invented shots."""
+    ak = proj / "anim" / "autokey.json"
+    try:
+        data = json.loads(ak.read_text(encoding="utf-8"))
+        shots = data.get("shots") if isinstance(data, dict) else None
+        if isinstance(shots, dict) and shots:
+            return {str(k).strip() for k in shots}
+    except Exception:
+        pass
+    sj = proj / "anim" / "shots.json"
+    try:
+        data = json.loads(sj.read_text(encoding="utf-8"))
+        rows = data.get("shots") if isinstance(data, dict) else None
+        if isinstance(rows, list):
+            return {str(r.get("id")).strip() for r in rows if isinstance(r, dict) and r.get("id")}
+    except Exception:
+        pass
+    return set()
+
+
+def parse_critic_response(data: dict, valid_shots: set[str] | None = None) -> dict:
     choices = data.get("choices")
     if not isinstance(choices, list) or not choices:
         raise CriticError("NIM response has no choices")
@@ -463,6 +576,87 @@ def parse_critic_response(data: dict) -> dict:
     verdict = str(parsed.get("verdict") or "").upper()
     if verdict not in ("PASS", "FAIL"):
         raise CriticError(f"critic JSON verdict must be PASS or FAIL, got {parsed.get('verdict')!r}; failing closed")
+    # Reference-floor story gate: required for every verdict, fail closed if missing/malformed.
+    rf_raw = parsed.get("reference_floor")
+    if not isinstance(rf_raw, dict):
+        raise CriticError("critic JSON missing reference_floor object; failing closed")
+    floor_fields = ("premise_specificity", "causal_act", "setup_payoff", "earned_payoff", "comparison")
+    studied = rf_raw.get("studied_reference")
+    at_or_above = rf_raw.get("at_or_above_reference")
+    if not isinstance(studied, bool) or not isinstance(at_or_above, bool):
+        raise CriticError("critic JSON reference_floor.studied_reference and at_or_above_reference must be booleans; failing closed")
+    reference_floor = {
+        "studied_reference": studied,
+        "at_or_above_reference": at_or_above,
+        **{k: str(rf_raw.get(k) or "").strip() for k in floor_fields},
+    }
+    if verdict == "PASS":
+        if not studied:
+            raise CriticError("critic returned PASS without studying the owner reference; failing closed")
+        if not at_or_above:
+            raise CriticError("critic returned PASS for a story below the owner reference floor; failing closed")
+        missing = [k for k in floor_fields if not reference_floor[k]]
+        if missing:
+            raise CriticError(f"critic returned PASS with empty reference_floor field(s): {', '.join(missing)}; failing closed")
+
+    # Anti-yesman gate 1: every verdict must state the strongest honest case against passing.
+    devil_raw = parsed.get("devils_advocate")
+    if not isinstance(devil_raw, str) or not devil_raw.strip():
+        raise CriticError("critic JSON missing devils_advocate (strongest case against passing); failing closed")
+    devil = re.sub(r"\s+", " ", devil_raw).strip()
+    if devil.lower().strip(" .!?") in _DEVIL_PLACEHOLDERS:
+        raise CriticError("critic JSON devils_advocate is a placeholder, not a real adversarial case; failing closed")
+    min_devil_words = 12 if verdict == "PASS" else 5
+    if _word_count(devil) < min_devil_words:
+        raise CriticError(
+            f"critic JSON devils_advocate is too thin ({_word_count(devil)} word(s), need >={min_devil_words}); failing closed"
+        )
+
+    # Anti-yesman gate 2: PASS must be backed by shot-cited visual evidence from >=3 distinct shots.
+    ev_raw = parsed.get("evidence")
+    if verdict == "PASS" and ev_raw is None:
+        raise CriticError("critic returned PASS without shot-cited evidence list; failing closed")
+    if ev_raw is not None and not isinstance(ev_raw, list):
+        raise CriticError("critic JSON evidence must be a list; failing closed")
+    evidence = []
+    for e in ev_raw or []:
+        if isinstance(e, str) and e.strip():
+            evidence.append({"shot": "", "observation": re.sub(r"\s+", " ", e).strip()})
+        elif isinstance(e, dict):
+            shot = _norm_shot_id(e.get("shot") or e.get("shot_id") or e.get("tile"))
+            obs = e.get("observation") or e.get("evidence") or e.get("note") or e.get("detail") or e.get("what") or ""
+            obs = re.sub(r"\s+", " ", str(obs)).strip()
+            if shot or obs:
+                evidence.append({"shot": shot, "observation": obs})
+    if verdict == "PASS":
+        if len(evidence) < 3:
+            raise CriticError(
+                f"critic returned PASS with only {len(evidence)} shot-cited evidence entries (need >=3); failing closed"
+            )
+        for idx, e in enumerate(evidence, 1):
+            if not e["shot"]:
+                raise CriticError(f"critic PASS evidence[{idx}] is missing a shot id; failing closed")
+            if e["shot"].upper() in ("STORY", "N/A", "NA", "ALL"):
+                raise CriticError(f"critic PASS evidence[{idx}] must cite a concrete shot id, got {e['shot']!r}; failing closed")
+            if _word_count(e["observation"]) < 4:
+                raise CriticError(
+                    f"critic PASS evidence[{idx}] observation is too vague ({_word_count(e['observation'])} word(s), need >=4); failing closed"
+                )
+        distinct = {re.sub(r"[^0-9A-Za-z]+", "", e["shot"]).lower() for e in evidence}
+        distinct.discard("")
+        if len(distinct) < 3:
+            raise CriticError(
+                f"critic returned PASS but evidence cites only {len(distinct)} distinct shot(s) (need >=3); failing closed"
+            )
+        if valid_shots:
+            ok = set(valid_shots) | {s.lstrip("0") or "0" for s in valid_shots}
+            bad = [e["shot"] for e in evidence
+                   if e["shot"] not in ok and (e["shot"].lstrip("0") or "0") not in ok]
+            if bad:
+                raise CriticError(
+                    f"critic PASS evidence cites shot id(s) not in this project: {', '.join(bad)}; failing closed"
+                )
+
     defects = parsed.get("blocking_defects")
     if not isinstance(defects, list):
         raise CriticError("critic JSON blocking_defects must be a list; failing closed")
@@ -478,6 +672,14 @@ def parse_critic_response(data: dict) -> dict:
                     "issue": issue,
                     "fix": str(d.get("fix") or d.get("suggestion") or "").strip(),
                 })
+    # A below-reference idea must never slip through: synthesize a blocking story defect if needed.
+    if not at_or_above and verdict == "FAIL" and not norm_defects:
+        reason = reference_floor["comparison"] or "story idea is below the owner reference floor"
+        norm_defects.append({
+            "shot": "STORY",
+            "issue": f"Below reference floor: {reason}",
+            "fix": "Rewrite the premise / causal act / earned payoff to equal or beat the owner reference before rendering.",
+        })
     if verdict == "PASS" and norm_defects:
         raise CriticError("critic returned PASS with non-empty blocking_defects; failing closed")
     if verdict == "FAIL" and not norm_defects:
@@ -491,6 +693,9 @@ def parse_critic_response(data: dict) -> dict:
     usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
     return {
         "verdict": verdict,
+        "reference_floor": reference_floor,
+        "devils_advocate": devil,
+        "evidence": evidence,
         "blocking_defects": norm_defects,
         "notes": notes,
         "finish_reason": finish,
@@ -548,17 +753,20 @@ def main() -> int:
 
         if args.dry_run:
             print(
-                f"DRY_RUN: {slug}: {len(meta['images'])} image(s), {meta['text_chars']} text chars, "
-                f"{len(meta['code_files'])} code file(s), model={args.model}, keys_present={len(_api_keys())}"
+                f"DRY_RUN: {slug}: {len(meta['images'])} image(s), {meta['text_chars']} text chars "
+                f"({meta['reference_chars']} reference), {len(meta['code_files'])} code file(s), "
+                f"model={args.model}, keys_present={len(_api_keys())}"
             )
             for im in meta["images"]:
                 print(f"  image {im['file']} {im['width']}x{im['height']} {im['bytes']}B")
+            print(f"  reference docs: {', '.join(meta['reference_files'])}")
+            print("  anti-yesman: PASS needs studied reference_floor + substantive devils_advocate + >=3 distinct-shot evidence entries")
             return 0
 
         keys = _api_keys()
         try:
             data, key_idx = call_with_fallback(keys, payload, args.timeout)
-            result = parse_critic_response(data)
+            result = parse_critic_response(data, valid_shots=_project_shot_ids(proj))
         except CriticError as exc:
             print(f"CRITIC_ERROR: {slug}: {exc}", file=sys.stderr)
             return 1
@@ -580,12 +788,24 @@ def main() -> int:
             pass
 
         verdict = result["verdict"]
+        floor = result["reference_floor"]
+        floor_line = (
+            f"reference_floor: {'AT/ABOVE' if floor['at_or_above_reference'] else 'BELOW'} "
+            f"(studied={floor['studied_reference']}) — {floor['comparison'] or 'no comparison supplied'}"
+        )
         if verdict == "PASS":
             print(f"QWEN_CRITIC PASS: {slug} ({len(meta['images'])} sheet(s), {report['elapsed_s']}s)")
+            print(f"  {floor_line}")
+            print(f"  devil's advocate: {result['devils_advocate']}")
+            print(f"  evidence: {len(result['evidence'])} shot-cited entries")
+            for ev in result["evidence"][:6]:
+                print(f"    [{ev['shot']}] {ev['observation']}")
             for n in result["notes"][:5]:
                 print(f"  note: {n}")
             return 0
         print(f"QWEN_CRITIC FAIL: {slug} — {len(result['blocking_defects'])} blocking defect(s) ({report['elapsed_s']}s)")
+        print(f"  {floor_line}")
+        print(f"  devil's advocate: {result['devils_advocate']}")
         for d in result["blocking_defects"]:
             shot = f"[{d['shot']}] " if d["shot"] else ""
             fix = f" (fix: {d['fix']})" if d["fix"] else ""

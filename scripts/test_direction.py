@@ -25,6 +25,7 @@ import director_contract as dc  # noqa: E402
 from safecraft import ShotBuilder  # noqa: E402
 
 import preflight  # noqa: E402
+import nim_critic as nc  # noqa: E402
 
 PASS, FAIL = 0, 0
 GREEN, RED, DIM, END = "\033[32m", "\033[31m", "\033[2m", "\033[0m"
@@ -1605,6 +1606,133 @@ def fixture_smoke_ship_gates(tmp: Path) -> None:
     )
 
 
+def fixture_qwen_critic_no_yesman(tmp: Path) -> None:
+    """Qwen critic must be adversarial and fail closed, never a yesman."""
+    import copy
+
+    def env(obj: dict, finish: str = "stop") -> dict:
+        return {"choices": [{"finish_reason": finish, "message": {"content": json.dumps(obj)}}], "usage": {}}
+
+    good_floor = {
+        "studied_reference": True,
+        "at_or_above_reference": True,
+        "premise_specificity": "A gate opens only for expected people, stranding an orphan who holds it open for others.",
+        "causal_act": "He braces the jammed gate chain so the trapped cart passes and locks himself outside in the rain.",
+        "setup_payoff": "The chalk name board and bell planted early pay off when Old Bren writes his name at dawn.",
+        "earned_payoff": "Old Bren witnesses the rescue and writes Expected by me while the kids wait at the open gate.",
+        "comparison": "Equal to the flower reference: specific premise, costly causal act, witness, identity climax, earned recognition.",
+    }
+    good_devil = (
+        "A harsh viewer could say the gate rule spends too long listing rejections before the storm, "
+        "and Old Bren's dawn chalk line risks feeling sentimental unless his witness shot clearly shows him watching."
+    )
+    good_evidence = [
+        {"shot": "01", "observation": "Wide frame shows the orphan sitting outside the tall closed gate with a chalk name board beside him."},
+        {"shot": "24", "observation": "Hero braces both boots against the gate post as the jammed chain snaps and the cart rolls through in rain."},
+        {"shot": "38", "observation": "Dawn frame shows Old Bren writing the hero's name on the board while the cart kids wait inside the open gate."},
+    ]
+    good_pass = {
+        "verdict": "PASS",
+        "reference_floor": good_floor,
+        "devils_advocate": good_devil,
+        "evidence": good_evidence,
+        "blocking_defects": [],
+        "notes": [],
+    }
+    shots = {"01", "24", "38"}
+
+    r = nc.parse_critic_response(env(good_pass), valid_shots=shots)
+    _report(
+        "critic_accepts_valid_pass_with_reference_devil_evidence",
+        r["verdict"] == "PASS" and r["devils_advocate"] == good_devil and len(r["evidence"]) == 3,
+        str(r),
+    )
+
+    def must_reject(name: str, obj: dict, finish: str = "stop", valid_shots=None) -> None:
+        try:
+            nc.parse_critic_response(env(obj, finish), valid_shots=valid_shots)
+            _report(name, False, "accepted; must fail closed")
+        except nc.CriticError:
+            _report(name, True)
+
+    p = copy.deepcopy(good_pass); p.pop("reference_floor")
+    must_reject("critic_rejects_pass_missing_reference_floor", p)
+
+    p = copy.deepcopy(good_pass); p["reference_floor"]["at_or_above_reference"] = False
+    must_reject("critic_rejects_pass_below_reference_floor", p)
+
+    p = copy.deepcopy(good_pass); p["reference_floor"]["studied_reference"] = False
+    must_reject("critic_rejects_pass_without_studying_reference", p)
+
+    p = copy.deepcopy(good_pass); p.pop("devils_advocate")
+    must_reject("critic_rejects_pass_missing_devils_advocate", p)
+
+    p = copy.deepcopy(good_pass); p["devils_advocate"] = "none"
+    must_reject("critic_rejects_pass_placeholder_devils_advocate", p)
+
+    p = copy.deepcopy(good_pass); p["devils_advocate"] = "Looks fine to me."
+    must_reject("critic_rejects_pass_thin_devils_advocate", p)
+
+    p = copy.deepcopy(good_pass); p.pop("evidence")
+    must_reject("critic_rejects_pass_missing_evidence", p)
+
+    p = copy.deepcopy(good_pass); p["evidence"] = p["evidence"][:2]
+    must_reject("critic_rejects_pass_with_only_two_evidence", p, valid_shots=shots)
+
+    p = copy.deepcopy(good_pass)
+    for e in p["evidence"]:
+        e["shot"] = "01"
+    must_reject("critic_rejects_pass_reusing_same_shot_evidence", p, valid_shots=shots)
+
+    p = copy.deepcopy(good_pass); p["evidence"][1]["observation"] = "looks good"
+    must_reject("critic_rejects_pass_vague_evidence_observation", p, valid_shots=shots)
+
+    p = copy.deepcopy(good_pass); p["evidence"][1] = {"shot": "24", "observation": "Hero braces the gate as the cart passes through."}
+    must_reject("critic_rejects_pass_invented_shot_evidence", p, valid_shots={"01", "02", "03"})
+
+    p = copy.deepcopy(good_pass); p["blocking_defects"] = [{"shot": "12", "issue": "Muddy frame hides the gate.", "fix": "Widen camera."}]
+    must_reject("critic_rejects_pass_with_blocking_defect", p, valid_shots=shots)
+
+    must_reject("critic_rejects_truncated_response", good_pass, finish="length", valid_shots=shots)
+
+    fail_ok = {
+        "verdict": "FAIL",
+        "reference_floor": dict(good_floor, at_or_above_reference=False, comparison="Generic premise below the reference."),
+        "devils_advocate": "The premise is generic and the hero never makes a costly causal act.",
+        "evidence": [{"shot": "01", "observation": "Shot one shows a static kid beside a closed gate."}],
+        "blocking_defects": [{"shot": "STORY", "issue": "Generic premise.", "fix": "Rewrite the idea."}],
+        "notes": [],
+    }
+    rf = nc.parse_critic_response(env(fail_ok), valid_shots=shots)
+    _report("critic_accepts_valid_fail", rf["verdict"] == "FAIL" and rf["blocking_defects"][0]["shot"] == "STORY")
+
+    p = copy.deepcopy(fail_ok); p.pop("devils_advocate")
+    must_reject("critic_rejects_fail_missing_devils_advocate", p, valid_shots=shots)
+
+    p = copy.deepcopy(fail_ok); p["blocking_defects"] = []
+    rs = nc.parse_critic_response(env(p), valid_shots=shots)
+    _report(
+        "critic_synthesizes_story_defect_on_below_floor_fail",
+        any(d["shot"] == "STORY" for d in rs["blocking_defects"]),
+        str(rs["blocking_defects"]),
+    )
+
+    ref_text, ref_files = nc._reference_context()
+    _report(
+        "critic_loads_owner_reference_docs_every_run",
+        len(ref_files) >= 3
+        and any("WHOLESOME-STORY-CRAFT" in f for f in ref_files)
+        and "Everyone Gets a Flower Except Me" in ref_text,
+        f"files={ref_files} chars={len(ref_text)}",
+    )
+    _report(
+        "critic_prompt_is_explicitly_anti_yesman",
+        "yesman" in nc.SYSTEM_PROMPT.lower()
+        and "devils_advocate" in nc.SYSTEM_PROMPT
+        and "evidence" in nc.SYSTEM_PROMPT,
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -1633,7 +1761,7 @@ def main() -> int:
                 fn(tmp)
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
-        for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom):
+        for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom, fixture_qwen_critic_no_yesman):
             try:
                 fn(tmp)
             except Exception:
