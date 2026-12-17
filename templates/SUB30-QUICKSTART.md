@@ -1,6 +1,9 @@
 # Sub-30 AA & Small-Model Quickstart (`templates/SUB30-QUICKSTART.md`)
 
-> **You do NOT need to memorize 20 design docs.** Copy the prefabs below verbatim, run `npm run stage -- <CompId>`, and fix any reported line using the Fix-It table at the bottom. **NEVER run full Chromium renders locally** — dispatch renders to GitHub Actions after `npm run stage -- <CompId>` exits `0`.
+> **You do NOT need to memorize 20 design docs.** Copy the prefabs below verbatim, run `npm run stage -- <CompId>`, and fix any reported line using the Fix-It table at the bottom.
+>
+> ## 🛑 DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.
+> No local MP4/Chromium renders, local Chatterbox/TTS synthesis, local mixes, or local smoke loops. TTS default is **cloned Chatterbox** (`assets/voice/clone-this-ref.mp3`, 1.15x, 0.2s sentence pause, exag 0.35) — never Edge TTS for new films. CI runs smoke sheets + `ci_gate.py` + Qwen second critic (`scripts/nim_critic.py`) before render. Hooks are zoom-clamped (`HOOK_OVERZOOM`: `<=1.40x`, size `<=0.90`, fov `>=34°`).
 
 ---
 
@@ -11,11 +14,11 @@ npm run new -- "In This Town..." --topic in-this-town    # or explainer | server
 # 1. Edit projects/<slug>/narration.md  (<=16 words on [01], 2-3.5s beats, natural conversational speech)
 # 2. Edit projects/<slug>/sets/build_sets.py        (import build_town_porch_and_doors / build_organic_village / build_house_interior)
 # 3. Edit projects/<slug>/anim/build_autokey.py     (import front_dialogue_pair / door_kick_open / prop_on_table / flashback_distinct_kid)
-npm run tts -- <slug> && npm run narration -- build <slug> --require-alignment
-npm run sound -- build <slug>
+# TTS (cloned Chatterbox default), alignment & mix run on GitHub Actions (render-chunked-tts.yml); never on laptop:
+#   npm run tts -- <slug>  &&  npm run narration -- build <slug> --require-alignment  &&  npm run sound -- build <slug>
 npm run stage -- <CompId>   # Runs preflight + voxel staging + gate.py -> MUST exit 0 (0 FAIL)!
 npm run test:direction      # Contract fixtures must all pass
-npm run smoke -- <CompId>   # Full 2x2 audit sheets at scale 0.5 + event anchors -> inspect EVERY sheet
+# CI/render side: smoke sheets (scale 0.5) + ci_gate.py + Qwen second critic -> inspect EVERY sheet
 # Then write review.md with one concrete `- [NN] ...` line per shot (>=5 substantive words) and run:
 npm run ship -- <CompId>    # Blocks stale/low-res/partial smoke manifests, missing thumb, weak review
 ```
@@ -43,7 +46,7 @@ npm run ship -- <CompId>    # Blocks stale/low-res/partial smoke manifests, miss
    - Write `review.md` with card/premise, gate output, frames inspected, fixes, kept WARNs, 4 self-review answers, **and one `- [NN] ...` line per shot with >=5 substantive words** (range-only tables fail).
 5. **Never Trap Cameras in Brick Walls or Chop Characters on the Edge:**
    - Keep buildings at `z <= 3`, walk lane at `z = 4..7`, and cameras clear at `z >= 8` (already guaranteed by `build_town_porch_and_doors`, `build_organic_village`, `build_house_interior`, `build_storytime_bedroom`).
-   - Avoid tight `close` / `ecu` on two spaced actors (`use subject="two:a,b", shot="two_shot"` or `shot="three_quarter"`).
+   - Avoid tight `close` / `ecu` on two spaced actors (`use subject="two:a,b", shot="two_shot"` or `shot="three_quarter"`). The hook/first 3s is capped at size frac `0.90` / fov `>=34°` / `<=1.40x` zoom-in (`HOOK_OVERZOOM`), and normal shots are clamped to `<=1.45x`.
 
 ---
 
@@ -102,6 +105,8 @@ sb.add_shot("03", set_name="town", subject={"targets": ["hero", "stray-dog"], "p
 | `WALL` / `CAM_RAY_BLOCKED` | Move actors/props to `z = 1..6`, keep walls at `z <= 3`, or move to clear `build_town_porch_and_doors` spots. |
 | `EMPTY_FRAME` / `SUBJECT_CUTOFF` | Use `subject="two:a,b"` or `subject={"targets": [...], "pad": 1.6}` with `shot="wide"` or `shot="three_quarter"`. |
 | `HEAD_CUT` | Widen framing (`size="medium"` / `"three_quarter"`), check `face:` only for tight solo closeups, or tag `exit:<id>@f0-f1` if walking off. |
+| `HOOK_OVERZOOM` | Hook/first 3s is too tight (`size>0.90`, `fov<34°`, zoom-in `>1.40x`). Use `three_quarter`/`two_shot`/`full` framing and readable `fov`; only use `"allow_zoom": true` for a deliberate closeup. |
+| `QWEN_CRITIC FAIL` / `CRITIC_ERROR` | Fix the blocking defect in `out/qwen-critic/<slug>.json` (frame/code), or if fail-closed timeout/429/invalid JSON, re-run later; never bypass. `WAITLISTED` = another review owns the slot, do not call API. |
 | `PICKUP_UNANIMATED` / `PICKUP_TIMING` | Animate a real held gain/item pickup/moving blockProp at `f>0` within -10..+36 frames of the word; never hold the prop from frame 0. |
 | `HANDOFF_*` / `DROP_*` / `PROMISE_*` | Key the exact transfer / landing / hide-steal change on the cue word; add held loss+gain, item `from`/`land`/`f`/`toss`, prop/figure change. |
 | `MONTAGE_SINGLE_BEAT` | Split into >=2 distinct `sub_shots` or tag `"montage"` with >=2 visual beats. |

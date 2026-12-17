@@ -1174,7 +1174,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
         for hw in re.findall(r"\b[a-zA-Z]+-[a-zA-Z]+\b", txt):
             warn(f"narration [{cid}]: hyphenated '{hw}' may fail PocketSphinx --require-alignment (write as separate words)")
     if wait_opener_cues:
-        warn(f"narration {', '.join(wait_opener_cues)} starts with abrupt 'Wait.' — Edge-TTS spikes loudness & shifts tone; bridge sentences naturally instead")
+        warn(f"narration {', '.join(wait_opener_cues)} starts with abrupt 'Wait.' — TTS volume spikes & shifts timbre mid-video; bridge sentences naturally instead")
     slop_phrase_hits = [f"[{cid}] '{m_slop.group(0)}'" for cid, txt in cues.items() for m_slop in AI_SLOP_PHRASES_RE.finditer(txt.lower())]
     if slop_phrase_hits or len(ai_tell_hits) >= 2:
         enforce(f"narration.md has AI/'wise-old-man' cliché phrasing ({', '.join((slop_phrase_hits or ai_tell_hits)[:4])}) — rewrite naturally per human-writing / ai-tells.md")
@@ -1840,6 +1840,16 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 preset_start = sid
 
             cam_spec = sspec.get("cam") or {}
+            _is_hook_shot = sid == first_sid
+            if sid in shot_bounds:
+                _is_hook_shot = _is_hook_shot or (float(shot_bounds[sid][0]) / max(1.0, float(fps_val)) < 3.0)
+            if _is_hook_shot:
+                try:
+                    from mcshort import cam_director as _cam_director
+                    for _zi in _cam_director.zoom_audit(cam_spec, is_hook=True):
+                        enforce(f"autokey shot {sid}: HOOK_OVERZOOM — {_zi}")
+                except Exception:
+                    pass
             shot_preset = str(cam_spec.get("shot") or "")
             subj = cam_spec.get("subject")
             raw_tags = (sspec.get("raw") or {}).get("tags") or []

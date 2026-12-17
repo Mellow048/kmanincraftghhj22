@@ -1,8 +1,9 @@
-name: Render short with Edge TTS
+name: Render short with cloned TTS
 
-# Generates the voice, aligned timing and sound mix on GitHub, stages the
-# composition, then renders the full MP4 and publishes it as a release asset.
-# Never runs on the owner's laptop.
+# Generates the voice (owner-approved cloned Chatterbox TTS by default), aligned
+# timing and sound mix on GitHub, stages the composition, then renders the full MP4
+# and publishes it as a release asset.
+# DO NOT RENDER ON THE LAPTOP — even on arena.ai render in GitHub Actions.
 
 on:
   workflow_dispatch:
@@ -13,14 +14,18 @@ on:
       composition:
         description: "Remotion composition id"
         required: true
-      voice:
-        description: "Edge TTS voice"
+      speed:
+        description: "Pitch-preserving cloned TTS speaking speed"
         required: false
-        default: "en-US-GuyNeural"
-      rate:
-        description: "Edge TTS speaking rate"
+        default: "1.15"
+      sentence_pause:
+        description: "Pause after each sentence in seconds"
         required: false
-        default: "+10%"
+        default: "0.20"
+      exaggeration:
+        description: "Chatterbox emotion exaggeration (0.0-1.0)"
+        required: false
+        default: "0.35"
       gap:
         description: "Air gap between narration clips in seconds"
         required: false
@@ -39,15 +44,29 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
 
-      - name: Install audio tools
-        run: pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install audio tools + cloned TTS
+        run: pip install --no-cache-dir chatterbox-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+
+      - name: Cache Chatterbox model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-hf-${{ runner.os }}-v1
 
       - name: Install JS deps
         run: npm ci
@@ -63,12 +82,18 @@ jobs:
           SLUG: ${{ inputs.slug }}
         run: python3 scripts/preflight.py "$SLUG"
 
-      - name: Generate Edge TTS voice
+      - name: Generate cloned TTS voice
         env:
           SLUG: ${{ inputs.slug }}
-          VOICE: ${{ inputs.voice }}
-          RATE: ${{ inputs.rate }}
-        run: python3 scripts/tts.py "$SLUG" --voice "$VOICE" --rate="$RATE"
+          SPEED: ${{ inputs.speed }}
+          SENTENCE_PAUSE: ${{ inputs.sentence_pause }}
+          EXAG: ${{ inputs.exaggeration }}
+        run: |
+          python3 scripts/tts.py "$SLUG" --engine clone \
+            --ref assets/voice/clone-this-ref.mp3 \
+            --speed "$SPEED" \
+            --sentence-pause "$SENTENCE_PAUSE" \
+            --exaggeration "$EXAG"
 
       - name: Align narration and rebuild timing
         env:
@@ -115,11 +140,11 @@ jobs:
           tag_name: "render-${{ github.run_number }}"
           name: "${{ inputs.composition }} — render ${{ github.run_number }}"
           body: |
-            Full vertical MP4 rendered by GitHub Actions with Edge TTS.
+            Full vertical MP4 rendered by GitHub Actions with cloned Chatterbox TTS.
 
             - Composition: `${{ inputs.composition }}`
             - Project: `${{ inputs.slug }}`
-            - Voice: `${{ inputs.voice }}` (${{ inputs.rate }})
+            - Voice: `assets/voice/clone-this-ref.mp3` (${{ inputs.speed }}x, ${{ inputs.sentence_pause }}s sentence pause, exag ${{ inputs.exaggeration }})
             - Commit: `${{ github.sha }}`
           files: "out/${{ inputs.composition }}.mp4"
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -22,3 +22,8 @@ scripts/mcshort/usage_calib.json
 # Committing it made it rot: a tracked a01.voxel.json kept a mob position from before a wall fix and
 # mc-stage validated THAT copy instead of the film.
 projects/*/anim/cast/
+
+# local secrets — NEVER commit
+.env
+.env.*
+!.env.example

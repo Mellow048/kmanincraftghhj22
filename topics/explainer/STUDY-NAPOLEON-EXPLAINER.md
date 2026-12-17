@@ -74,4 +74,4 @@ Study the exact rhythm of `Napoleon explained using Minecraft` (`80.9s`, `44 cut
 4. **Dual-Color Captions (`y: 0.67`, `motion: "on-beat"`):**
    Highlight power/topic keywords in gold (`highlightWords`) and warnings/stakes in red (`dangerWords`: `["ALONE", "EMPTY", "WAR", "TRAP", "NEVER", "ZERO"]`).
 5. **Voice Standard ([`VOICE-AND-TTS.md`](../../docs/retention/VOICE-AND-TTS.md)):**
-   Must be **Male, Natural American / No Accent, Energetic, Young / Not Old, Not Too Serious** (`en-US-GuyNeural` via `scripts/tts.py`, `<= 0.43s` pauses).
+   Must be **Male, Natural American / No Accent, Energetic, Young / Not Old, Not Too Serious** — use the owner-approved **cloned Chatterbox voice** (`assets/voice/clone-this-ref.mp3` via default `scripts/tts.py --engine clone`, 1.15x, ~0.04s internal pauses, 0.2s sentence pause, `<= 0.43s` pauses). Edge TTS is legacy fallback only. Run TTS on GitHub Actions.

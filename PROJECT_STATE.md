@@ -18,13 +18,13 @@ Rework the creeper film `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house
 
 ## Blockers and Known Bugs
 - Render-11 audit: dark/far wides with tiny characters (01,05,08–13,20–24,30–36); scrambled BlockProp `entity/chest/normal` chests (06,08); tiny kid/stretched cat in 07; table dominates 16–18; giant player far in 30–31; empty ending 36.
-- Actions re-runs Edge TTS each time: word timings and shot lengths can shift; design with hard cuts and point subjects, not fragile blended sweeps.
+- GitHub Actions re-synthesizes narration with the default cloned Chatterbox TTS each run: word timings and shot lengths can shift; design with hard cuts and point subjects, not fragile blended sweeps.
 
 ## Commands
 - regen autokey: `python3 projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/anim/build_autokey.py` (run from repo root)
 - static gate: `python3 scripts/preflight.py in-this-town-under-the-mountain-i-hid-a-cat-in-my-house --strict --pre-stage`
 - props: `node scripts/check_props.mjs in-this-town-under-the-mountain-i-hid-a-cat-in-my-house`; tests: `python3 scripts/test_direction.py`
-- dispatch: `gh workflow run render-chunked-tts.yml --ref main -f slug=in-this-town-under-the-mountain-i-hid-a-cat-in-my-house -f composition=InThisTownUnderTheMountainIHidACatInMyHouse -f voice=en-US-GuyNeural -f rate=+10% -f gap=0.10`
+- dispatch: `gh workflow run render-chunked-tts.yml --ref main -f slug=in-this-town-under-the-mountain-i-hid-a-cat-in-my-house -f composition=InThisTownUnderTheMountainIHidACatInMyHouse -f speed=1.15 -f sentence_pause=0.20 -f exaggeration=0.35 -f gap=0.10`
 - memory emulators: `/tmp/opencode/gate_check.py`, `/tmp/opencode/staged_check.py`, `/tmp/opencode/sim11.py` (read-only/local analysis only)
 
 ## Environment
@@ -73,3 +73,9 @@ Rework the creeper film `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house
 - Scaffold: `scripts/new_short.py` server-lore starter and `templates/server_lore_template.py` header updated to the new spine.
 - Checks: `tsc --noEmit` clean; `scripts/test_direction.py` 68 passed.
 - Scaffold verified 2026-12-17: `npm run new -- "..." --topic server-lore` now builds the new "built straight up" reference-shape starter and passes `preflight.py` 0 FAIL / 0 WARN out of box; template story/acts rewritten, all agent docs aligned, skill tests 54/54 pass, test_direction 68/68 pass, tsc clean.
+
+## Framework Update 2026-12-17 (cloned TTS default + Qwen second critic + hook over-zoom guard)
+- **DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.** Local work is text/code edits, static preflight/test_direction, and git.
+- **Cloned Chatterbox TTS is the default** (`scripts/tts.py` engine `clone`; `assets/voice/clone-this-ref.mp3`; pitch-preserved 1.15x; internal pauses ~0.04s; 0.2s sentence pause incl. trailing; MP3 24k mono 160k; loudnorm `I=-15:TP=-1.5:LRA=9`; exaggeration 0.35). Edge/kokoro only explicit legacy `--engine` fallback. Workflows (`clone-voice.yml`, `render-chunked-tts.yml`, `render-with-tts.yml`, `tts.yml`) install CPU torch/torchaudio + chatterbox-tts on GitHub runners; inputs `speed`, `sentence_pause`, `exaggeration`.
+- **Qwen pre-render second critic:** `scripts/nim_critic.py <slug>` (model `qwen/qwen4-35b-a3b`) sends fresh smoke sheets + narration/builders/camera specs, requires strict PASS/FAIL JSON, fails closed on timeout/429/truncated/invalid, uses a non-blocking single-flight lock + GitHub older-run check (`WAITLISTED: qwen critic is busy reviewing <slug>`, exit 0 with `--allow-waitlist`), 25 RPM spacing/rolling cap, second key fallback only. Integrated into `render.yml`, `render-chunked-tts.yml`, and standalone `qwen-critic.yml`. Keys only in GitHub secrets `NVIDIA_API_KEY` / `NVIDIA_API_KEY_2` or gitignored `.env` (`.env.example` template); never print/commit.
+- **Camera over-zoom fix:** `cam_director.clamp_part_zoom()` caps zoom-in ratio at `1.45x` normal / `1.40x` hook + first-3s (size frac `<=0.90`, fov `>=34°`) unless explicit opt-out `"allow_zoom": true` (or `allowOverzoom` / `zoom_clamp:false`); fixed `_expand_spec` preset merge bug; `preflight.py` adds `HOOK_OVERZOOM` gate; `test_direction.py` fixture added. Verified `test_direction.py` 69 passed / 0 failed; `preflight.py TheOneBlockBridge` 0 FAIL / 0 WARN.

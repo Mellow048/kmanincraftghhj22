@@ -2,7 +2,7 @@
   "name": "kmanincraftghhj22",
   "version": "2.0.0",
   "private": true,
-  "description": "Minecraft-native vertical shorts framework powered by the claude-shorts-skills engine (real Java textures, N8AO + McPost, Gaussian/eased camera choreography), custom main-character skins, automated Edge-TTS/PocketSphinx/sound.py pipeline, pixel captions, and chunked GitHub Actions rendering.",
+  "description": "Minecraft-native vertical shorts framework powered by the claude-shorts-skills engine (real Java textures, N8AO + McPost, Gaussian/eased camera choreography), custom main-character skins, cloned Chatterbox TTS/PocketSphinx/sound.py pipeline, Qwen vision+code second critic, pixel captions, and chunked GitHub Actions rendering.",
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "studio": "remotion studio src/index.ts",

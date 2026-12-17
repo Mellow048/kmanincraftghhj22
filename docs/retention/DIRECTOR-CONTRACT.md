@@ -1,5 +1,12 @@
 # DIRECTOR-CONTRACT.md — The 12 Laws, the One-Pass Workflow, and the Machine-Checked Gates
 
+> ## 🛑 DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.
+> No local MP4/Chromium renders, local Chatterbox/TTS synthesis, local mixes, or local smoke/stage loops. Dispatch `render.yml`, `render-chunked-tts.yml`, `clone-voice.yml`, `tts.yml`, `qwen-critic.yml` on GitHub Actions. Local machines are for text/code edits, static `preflight.py`/`test_direction.py`, and git.
+
+> **Voice default:** Cloned Chatterbox TTS (`assets/voice/clone-this-ref.mp3`; 1.15x; ~0.04s internal pauses; 0.2s sentence pause; exag 0.35; loudnorm `I=-15:TP=-1.5:LRA=9`). Edge TTS is legacy explicit `--engine` fallback only — never use it for new films.
+> **Second critic:** CI runs `scripts/nim_critic.py <slug>` (Qwen `qwen/qwen4-35b-a3b`, smoke sheets + code, strict JSON, fail closed, waitlist at 25 RPM). Keys come from GitHub secrets `NVIDIA_API_KEY` / `NVIDIA_API_KEY_2` or gitignored `.env`; never commit/print them.
+> **Hook camera:** `cam_director.py` clamps zoom-in to `1.45x` normal / `1.40x` + `size<=0.90` + `fov>=34°` for hook/first-3s shots; opt out only with `"allow_zoom": true`. `preflight.py` reports `HOOK_OVERZOOM`.
+
 > **READ THIS FIRST — before `narration.md`, before `build_sets.py`, before `build_autokey.py`, before any render.**
 > This file exists because agents kept shipping films that *pass the checker* and still fail the owner:
 > props that never appear, characters that never move, mouths that never open, one camera bolted to one
@@ -76,7 +83,7 @@ first line of every review is the card. A card that says `subject="hero"` on a l
 5. **Static gate.** `python3 scripts/preflight.py <slug>` → `0 FAIL`. Every WARN is either fixed or
    listed with a reason in the film's review.
 6. **Frames.** `npm run smoke -- <CompId>` (default scale 0.5) renders every shot into **2x2** annotated contact sheets (`out/smoke/<slug>/sheet.png`, `sheet_2.png`...) with spoken `narration.md` text plus up to 3 weighted event/@word anchor frames per shot (cuts, waves, pickups, handoffs, drops, shatter, acts) clamped to plan shot bounds. Look at every fresh sheet/tile, then for every line ask the question the gate cannot ask: *is the named thing on screen and readable at phone size at its word?* Fix, re-run, look again. `audit_manifest.json` records `scale`, `tileWidth`/`tileHeight`, `cols`/`perSheet`, and per-frame `{shotId, frame, meta, file, anchor}`; ship/CI gates require scale >= 0.4, tile short side >= 400px, 2x2 sheets, fresh files vs `direction.json`, every shot covered, and full coverage (old 4x4/stale/partial manifests are rejected). Never report a link for a film you have not looked at.
-7. **Render on Actions only.** Full or patched ranges (`patch_glue.py`). Keep the owner's machine idle. Both `render.yml` and `render-chunked-tts.yml` re-run `test_direction.py`, preflight, typecheck/check, smoke at scale 0.5, and `scripts/ci_gate.py` (visual audit + per-shot review) on the runner before planning/rendering.
+7. **Render on Actions only.** Full or patched ranges (`patch_glue.py`). Keep the owner's machine idle. Both `render.yml` and `render-chunked-tts.yml` re-run `test_direction.py`, preflight, typecheck/check, smoke at scale 0.5, `scripts/ci_gate.py` (visual audit + per-shot review), and the **Qwen second critic** (`scripts/nim_critic.py`; fails closed on invalid/truncated/timeout/429, prints `WAITLISTED` without API calls when another review holds the slot) on the runner before planning/rendering. `render-chunked-tts.yml` also synthesizes narration with the default cloned Chatterbox TTS (`speed` 1.15, `sentence_pause` 0.20, `exaggeration` 0.35).
 8. **Review file.** Write `projects/<slug>/review.md` (mandatory for `frameworkVersion >= 3`; `ship_check.py` and CI `ci_gate.py` block shipping without it) with the card/premise, the gate output (`0 FAIL`), the frames/smoke sheets you actually inspected, the fixes you made, every WARN you kept and why, and answers to the four self-review questions. Required keywords per section: `card`/`premise`, `preflight`/`gate`, `frame`/`smoke`/`sheet`, `fix`/`rework`, `warn`, `mute`/`at its word`/`watched`. For fw3 also add one concrete evidence line per shot (`- [01] ...` or `01: ...`) with at least 5 substantive words describing what is visibly on screen at the cue; range-only rows/tables (`[01-05]`, `| 01–05 |`) do NOT satisfy the per-shot gate.
 
 ---
@@ -104,6 +111,9 @@ first line of every review is the card. A card that says `subject="hero"` on a l
 | `MISSING_NARRATED_PROP` (`paper_bird`/`rose`/etc.) | Named object is absent or a generic substitute (plain `paper` for paper bird, plain poppy for rose) | Use matching asset/group: `visible_paper_bird(...)`, `visible_rose_bush(...)`, real mob/prop/block; tags count, wrong-generic doesn't |
 | `VISUAL_AUDIT_*` / `STALE VISUAL AUDIT` / `INCOMPLETE VISUAL AUDIT` | Smoke sheets/manifest missing, stale vs direction, generated at legacy low scale/4x4, tiles missing, or shots not covered | Re-run `npm run smoke -- <CompId>` at default scale 0.5 (no `--quick`/`--shots`) and inspect every fresh sheet |
 | `REVIEW_MISSING_PER_SHOT_EVIDENCE` / `REVIEW_WEAK_PER_SHOT_EVIDENCE` | fw3 review.md lacks a concrete line per shot or line has <5 substantive words | Add `- [NN] <what is visibly on screen at the cue>` for every shot (range tables don't count) |
+| `HOOK_OVERZOOM` | Hook / first-3s camera opens/ends too tight (`size frac > 0.90`, `fov < 34°`, or zoom ratio `> 1.40x`) | Keep the hook readable with full/medium/two-shot framing; widen `fov` or reduce `sizeTo`/`size`. Only use `"allow_zoom": true` for an intentional closeup and say why in `review.md` |
+| `QWEN_CRITIC FAIL` / `CRITIC_ERROR` | Qwen saw a blocking visual/code defect, or the critic failed closed (timeout/429/truncated/invalid JSON) | Read `out/qwen-critic/<slug>.json` artifact, fix the listed shot/frame/code, re-run; never bypass a fail-closed error. `WAITLISTED` means another critic review is active — do not spend RPM |
+| Edge TTS selected | `tts.py` should default to cloned Chatterbox; legacy fallback requires explicit `--engine edge` | Remove `--engine edge` and let the runner synthesize with `--engine clone` (default) |
 
 ---
 

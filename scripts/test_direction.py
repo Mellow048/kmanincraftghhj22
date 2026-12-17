@@ -1148,6 +1148,41 @@ def fixture_custom_prop_contract(tmp: Path) -> None:
     errs_ok = ship_check.review_errors("v3-review-gate", p_rev)
     _report("fw3_review_md_gate", bool(errs_missing) and not errs_ok, f"missing={errs_missing} ok={errs_ok}")
 
+def fixture_hook_overzoom(tmp: Path) -> None:
+    """Hook/first-3s over-zoom: tight closeups fail HOOK_OVERZOOM unless explicitly opted in; runtime clamps."""
+    bad_autokey = {
+        "cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+        "shots": {"01": _shot(cam={"shot": "closeup", "subject": "hero"})},
+    }
+    proj = _project(tmp, "fixture-hook-overzoom", ["I found a secret door under my house."], bad_autokey)
+    fails, _ = check(proj)
+    hit = any("HOOK_OVERZOOM" in f for f in fails)
+
+    ok_autokey = {
+        "cast": BASE_CAST, "maxCuts": 3, "shader": "default", "cameraStyle": "in-this-town",
+        "shots": {"01": _shot(cam={"shot": "closeup", "subject": "hero", "allow_zoom": True})},
+    }
+    proj_ok = _project(tmp, "fixture-hook-overzoom-ok", ["I found a secret door under my house."], ok_autokey)
+    fails_ok, _ = check(proj_ok)
+    opt_out_ok = not any("HOOK_OVERZOOM" in f for f in fails_ok)
+
+    from mcshort import cam_director
+    hook_part = cam_director.clamp_part_zoom(cam_director._expand_spec({"shot": "closeup", "subject": "hero"}, "hero"), True)
+    hq0 = cam_director._zoom_q(hook_part["size0"], hook_part["fov0"])
+    hq1 = cam_director._zoom_q(hook_part["size1"], hook_part["fov1"])
+    hook_clamped = cam_director._size_frac(hook_part["size1"]) <= cam_director.HOOK_MAX_SIZE_FRAC + 1e-6 and hq1 / hq0 <= cam_director.HOOK_MAX_ZOOM_IN_RATIO + 1e-6
+    norm_part = cam_director.clamp_part_zoom(cam_director._expand_spec({"shot": "prop_closeup", "subject": "hero"}, "hero"), False)
+    nq0 = cam_director._zoom_q(norm_part["size0"], norm_part["fov0"])
+    nq1 = cam_director._zoom_q(norm_part["size1"], norm_part["fov1"])
+    normal_clamped = nq1 / nq0 <= cam_director.MAX_ZOOM_IN_RATIO + 1e-6
+
+    _report(
+        "hook over-zoom gate + runtime clamp",
+        hit and opt_out_ok and hook_clamped and normal_clamped,
+        f"gate={hit} opt_out={opt_out_ok} hook_clamp={hook_clamped} ({hq1/hq0:.2f}x) normal_clamp={normal_clamped} ({nq1/nq0:.2f}x)\n" + "\n".join(fails),
+    )
+
+
 def fixture_v3_narration_event_locks(tmp: Path) -> None:
     """Regression fixtures for the apology failure modes: pickup/handoff/drop/promise/montage."""
     from prefabs import visible_paper_bird, visible_rose_bush
@@ -1598,7 +1633,7 @@ def main() -> int:
                 fn(tmp)
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
-        for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates):
+        for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom):
             try:
                 fn(tmp)
             except Exception:

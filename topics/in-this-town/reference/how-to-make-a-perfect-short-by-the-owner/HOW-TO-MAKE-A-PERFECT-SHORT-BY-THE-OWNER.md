@@ -45,8 +45,8 @@ Every single complaint below came directly from watching early drafts fail on sc
 - **Owner's rule:** Match camera energy to actor energy. Keep foreground characters visible and kinetic (`bounce`, splash bursts, golem charge/hit/crack stages `low` -> `med` -> cracked).
 
 ### 5. Abrupt `"Wait."` Spikes & Inconsistent TTS Tone/Volume
-- **What failed:** Starting mid-story clips with `"Wait."` paired with loud punch SFX spikes (`-1.1 dB`), jarring viewers out of emotional flow, PLUS separate `edge-tts` clip generations shifting pitch/loudness (`"the iron golem charged"`, `"meanwhile i jumped across"`).
-- **Owner's rule:** Ban sudden `"Wait."` scream/blip openers. Normalize active-speech RMS across concatenated `edge-tts` clips (`scripts/narration.py`) so every beat sounds like one steady voice.
+- **What failed:** Starting mid-story clips with `"Wait."` paired with loud punch SFX spikes (`-1.1 dB`), jarring viewers out of emotional flow, PLUS separate TTS clip generations shifting pitch/loudness (`"the iron golem charged"`, `"meanwhile i jumped across"`).
+- **Owner's rule:** Ban sudden `"Wait."` scream/blip openers. Normalize active-speech RMS across concatenated TTS clips (`scripts/narration.py`) so every beat sounds like one steady voice. (Current default is the owner-approved cloned Chatterbox voice; Edge TTS is legacy fallback only.)
 
 ### 6. Continuity, Physics, Resolution & Camera-Clipping Bugs
 Five subtle bugs destroyed immersion until caught one by one:

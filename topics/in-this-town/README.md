@@ -116,7 +116,7 @@ The first film in this cut is `in-this-town-same-face`: 14 beats, 57 shots, 441 
 1. `npm run new -- "In This Town, …" --topic in-this-town`.
 2. Write the premise: **1 weird rule + ticking consequence + deep human arc (hurt, betrayal, sacrifice, healing)**. Avoid generic vanilla MC trivia (*"Piglins like gold"*).
 3. Write `projects/<slug>/narration.md` (1 line = 1 shot, past-tense 1st person, plain visual clauses, `60–176s` total, seamless `"And that's why"` / reveal ending).
-4. Run TTS + forced alignment (`npm run tts -- <slug>` -> `npm run narration -- build <slug> --require-alignment`), then build sets (`build_sets.py`), choreography (`build_autokey.py` w/ `"compose": {"see": [...]}`), sound (`npm run sound -- build <slug>`), stage + gate (`npm run stage -- <slug>`), verify (`npm run typecheck && npm run check`), render on GitHub Actions (`render.yml`), and deliver video + thumbnail (`scripts/thumbnail.py`).
+4. Build sets (`build_sets.py`), choreography (`build_autokey.py` w/ `"compose": {"see": [...]}`), then run **cloned Chatterbox TTS** (default `scripts/tts.py <slug>`, never Edge TTS) + forced alignment (`npm run narration -- build <slug> --require-alignment`) + sound (`npm run sound -- build <slug>`) **on GitHub Actions** (`render-chunked-tts.yml` / `tts.yml`; DO NOT render or synthesize on the laptop, even on arena.ai). Run local static stage + gate (`npm run stage -- <slug>`), verify (`npm run typecheck && npm run check`), dispatch final render on GitHub Actions (`render.yml`), and deliver video + thumbnail (`scripts/thumbnail.py`). CI runs smoke sheets, `ci_gate.py`, and the Qwen second critic (`scripts/nim_critic.py`) before render.
 
 ## Folder guide
 

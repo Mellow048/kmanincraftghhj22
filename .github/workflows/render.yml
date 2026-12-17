@@ -120,6 +120,14 @@ jobs:
           node scripts/smoke_render.mjs "$COMPOSITION" --scale=0.5 --concurrency=2
           python3 scripts/ci_gate.py "$COMPOSITION"
 
+      - name: Qwen pre-render second critic (vision + code)
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_API_KEY_2: ${{ secrets.NVIDIA_API_KEY_2 }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/nim_critic.py "$COMPOSITION" --allow-waitlist
+
       - name: Split into chunks
         id: plan
         env:

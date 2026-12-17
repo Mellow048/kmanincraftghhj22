@@ -528,7 +528,7 @@ def build(slug: str, wpm: float, tempo_arg: str, gap: float, estimate: bool, fps
         tempo = 1.0 if tempo_arg == "1" else (float(tempo_arg) if tempo_arg != "auto" else min(1.6, max(1.0, wpm / natural_wpm)))
         print(f"  voice as recorded: {natural_wpm:.0f} words/min over {natural:.1f}s  ->  tempo x{tempo:.3f}")
 
-        # Pass 2: cap internal dead pauses so Edge-TTS sentence breaks never stall 0.8s+, align on compacted audio,
+        # Pass 2: cap internal dead pauses so TTS sentence breaks never stall 0.8s+, align on compacted audio,
         # then apply pitch-preserving tempo change.
         track, t = [], 0.0
         total_trimmed = 0

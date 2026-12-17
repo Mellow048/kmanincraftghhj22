@@ -1,6 +1,9 @@
 # kmanincraftghhj22 — Universal Agent Map
 
-Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real Java-textured voxel sets, Remotion Three Fiber (`N8AO` + bloom + channel shaders), continuous `cam_director.py` camera choreography, Edge-TTS + PocketSphinx forced alignment, procedural `sound.py` mixes, crisp 2D pixel captions, and chunked GitHub Actions rendering.
+Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real Java-textured voxel sets, Remotion Three Fiber (`N8AO` + bloom + channel shaders), continuous `cam_director.py` camera choreography with hook over-zoom protection, cloned Chatterbox TTS (`assets/voice/clone-this-ref.mp3`) + PocketSphinx forced alignment, Qwen vision+code pre-render second critic (`qwen/qwen4-35b-a3b`), procedural `sound.py` mixes, crisp 2D pixel captions, and chunked GitHub Actions rendering.
+
+> ## 🛑 DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.
+> No local MP4/Chromium renders, no local TTS/mix/smoke loops. Dispatch `render.yml` / `render-chunked-tts.yml` (or `clone-voice.yml`, `tts.yml`, `qwen-critic.yml`) on GitHub Actions. Local work is text/code edits, static `preflight.py`/`test_direction.py`, and git only.
 
 > **DO NOT brute-force read all 50+ `.md` files or full 1,400–3,100-line manuals upfront.** Follow the **4-Step Reading Order** below, then open ONLY the exact row matching your task or symptom.
 
@@ -38,7 +41,10 @@ Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real 
 | **"Camera clips walls / LOOK_UNDERGROUND / SEE FAIL / BACKWARD_ARM"** | [docs/retention/CAMERA-CHOREOGRAPHY.md](docs/retention/CAMERA-CHOREOGRAPHY.md), [scripts/mccheck/check/README.md](scripts/mccheck/check/README.md) |
 | **Fast safe Python builders (`Stage`, `ShotBuilder`, `SAFE_BLOCKS`)** | [scripts/safecraft.py](scripts/safecraft.py) & `templates/` |
 | **Valid `direction.json` FX, Minecraft UI overlays & Skins** | [skills/minecraft-story/ENGINE_API.md](skills/minecraft-story/ENGINE_API.md), [topics/CHARACTERS.md](topics/CHARACTERS.md), [scripts/mcshort/GOTCHAS.md](scripts/mcshort/GOTCHAS.md) |
-| **TTS pacing / SFX sync / `sound.py` mixes** | [docs/retention/VOICE-AND-TTS.md](docs/retention/VOICE-AND-TTS.md) & `topics/<topic>/SOUND.md` |
+| **TTS pacing / cloned voice / SFX sync / `sound.py` mixes** | [docs/retention/VOICE-AND-TTS.md](docs/retention/VOICE-AND-TTS.md) & `topics/<topic>/SOUND.md` |
+| **Hook camera zooms too far / `HOOK_OVERZOOM` / zoom clamp** | [CAMERA-MAP.md §2](docs/retention/CAMERA-MAP.md), [DIRECTOR-CONTRACT.md §4](docs/retention/DIRECTOR-CONTRACT.md); opt out only with `"allow_zoom": true` |
+| **Qwen pre-render second critic / `WAITLISTED` / NVIDIA keys** | `scripts/nim_critic.py`, [VOICE-AND-TTS.md §5](docs/retention/VOICE-AND-TTS.md), `.github/workflows/qwen-critic.yml`, `.env.example` (never commit real keys) |
+| **“DO NOT RENDER ON THE LAPTOP” / GitHub Actions workflow** | [AGENTS.md](AGENTS.md), [DIRECTOR-CONTRACT.md §3](docs/retention/DIRECTOR-CONTRACT.md), `.github/workflows/{render,render-chunked-tts}.yml` |
 
 ---
 
@@ -47,9 +53,10 @@ Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real 
 ```bash
 npm ci && python3 scripts/setup_assets.py   # bootstrap Java textures once
 npm run new -- "Title" --topic explainer     # scaffold sets/build_sets.py & anim/build_autokey.py
-npm run tts -- <slug> && npm run narration -- build <slug> --require-alignment
-npm run sound -- build <slug>
-npm run stage -- <CompId>                    # rebuilds stale .py, runs preflight.py & gate.py
-npm run smoke -- <CompId>                    # renders full-shot 2x2 PNG sheets (scale 0.5 + event anchors) out/smoke/<slug>/sheet*.png
+# TTS is cloned Chatterbox (default) and runs on GitHub Actions; locally only static gates:
+# npm run sound -- build <slug>              # on GitHub Actions
+npm run stage -- <CompId>                    # rebuilds stale .py, runs preflight.py & gate.py (local static)
+# npm run smoke -- <CompId>                  # on GitHub Actions (or local lightweight audit only if owner permits)
+python3 scripts/nim_critic.py <slug> --dry-run  # validate Qwen critic payload locally (no API call)
 npm run ship -- <CompId>                     # full pre-render verification + thumbnail check
 ```

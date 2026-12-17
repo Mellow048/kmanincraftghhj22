@@ -28,6 +28,103 @@ SIZE_FRAC = {
     "ecu": 1.45,
 }
 
+# Camera over-zoom protection. `q = size_frac * 2 * tan(fov/2)` is proportional to
+# 1/distance (subject height cancels), so q1/q0 is the zoom-in ratio across one camera part.
+# Normal shots may not tighten more than 1.45x; the hook/first 3s is capped tighter (1.40x)
+# and may not open/end in close/ECU framing unless the spec explicitly opts out via
+# `"allow_zoom": true` (or `"allowOverzoom": true` / `"zoom_clamp": false`).
+MAX_ZOOM_IN_RATIO = 1.45
+HOOK_MAX_ZOOM_IN_RATIO = 1.40
+HOOK_MAX_SIZE_FRAC = 0.90
+HOOK_MIN_FOV = 34.0
+
+
+def _size_frac(v) -> float:
+    return SIZE_FRAC.get(v, 0.58) if isinstance(v, str) else float(v)
+
+
+def _zoom_q(size, fov) -> float:
+    return max(0.15, _size_frac(size)) * 2.0 * math.tan(max(10.0, float(fov)) * DEG * 0.5)
+
+
+def _allow_zoom(spec: dict) -> bool:
+    if not isinstance(spec, dict):
+        return False
+    return bool(
+        spec.get("allow_zoom")
+        or spec.get("allowOverzoom")
+        or spec.get("zoomClamp") is False
+        or spec.get("zoom_clamp") is False
+    )
+
+
+def clamp_part_zoom(part: dict, is_hook: bool = False) -> dict:
+    """Clamp one expanded camera part so it cannot rush into an unreadable over-zoom."""
+    if _allow_zoom(part):
+        return part
+    p = dict(part)
+    if is_hook:
+        f0 = _size_frac(p.get("size0", "full"))
+        f1 = _size_frac(p.get("size1", "full"))
+        if f0 > HOOK_MAX_SIZE_FRAC:
+            p["size0"] = HOOK_MAX_SIZE_FRAC
+        if f1 > HOOK_MAX_SIZE_FRAC:
+            p["size1"] = HOOK_MAX_SIZE_FRAC
+        if float(p.get("fov0", 44.0)) < HOOK_MIN_FOV:
+            p["fov0"] = HOOK_MIN_FOV
+        if float(p.get("fov1", p.get("fov0", 44.0))) < HOOK_MIN_FOV:
+            p["fov1"] = HOOK_MIN_FOV
+    q0 = _zoom_q(p.get("size0", "full"), p.get("fov0", 44.0))
+    q1 = _zoom_q(p.get("size1", "full"), p.get("fov1", 44.0))
+    cap = HOOK_MAX_ZOOM_IN_RATIO if is_hook else MAX_ZOOM_IN_RATIO
+    if q0 > 1e-9 and q1 / q0 > cap + 1e-6:
+        q1_max = q0 * cap
+        tan_h = math.tan(max(10.0, float(p.get("fov1", 44.0))) * DEG * 0.5)
+        frac_new = q1_max / max(1e-6, 2.0 * tan_h)
+        # floor (not round) so the emitted size1 never exceeds the cap after serialization
+        p["size1"] = max(0.20, math.floor(frac_new * 10000.0) / 10000.0)
+    return p
+
+
+def zoom_audit(raw_cam: dict, is_hook: bool = True) -> list[str]:
+    """Pure spec audit used by preflight's HOOK_OVERZOOM gate (no project state needed)."""
+    c = raw_cam if isinstance(raw_cam, dict) else {}
+    if _allow_zoom(c):
+        return []
+    raw_parts = [p for p in (c.get("shots") or []) if isinstance(p, dict)]
+    if not raw_parts:
+        raw_parts = [c]
+    out: list[str] = []
+    for i, rp in enumerate(raw_parts):
+        if _allow_zoom(rp):
+            continue
+        p = _expand_spec(rp, "hero", camera_style="in-this-town")
+        label = f"cam.shots[{i}]" if len(raw_parts) > 1 and "shots" in c else "cam"
+        f0 = _size_frac(p.get("size0", "full"))
+        f1 = _size_frac(p.get("size1", "full"))
+        fov0 = float(p.get("fov0", 44.0))
+        fov1 = float(p.get("fov1", fov0))
+        q0 = _zoom_q(p.get("size0", "full"), fov0)
+        q1 = _zoom_q(p.get("size1", "full"), fov1)
+        ratio = q1 / q0 if q0 > 1e-9 else 1.0
+        if is_hook and (f0 > HOOK_MAX_SIZE_FRAC + 1e-6 or f1 > HOOK_MAX_SIZE_FRAC + 1e-6):
+            out.append(
+                f"{label} frames hook at size frac {max(f0, f1):.2f} (>{HOOK_MAX_SIZE_FRAC:.2f} close/ECU cap) — "
+                "keep the first 3s readable with full/medium framing (or opt in with cam allow_zoom:true for an intentional closeup)"
+            )
+        if is_hook and min(fov0, fov1) < HOOK_MIN_FOV - 1e-6:
+            out.append(
+                f"{label} narrows hook lens to fov {min(fov0, fov1):.0f}° (<{HOOK_MIN_FOV:.0f}°) — "
+                "widen the hook lens (or set cam allow_zoom:true if intentionally tight)"
+            )
+        cap = HOOK_MAX_ZOOM_IN_RATIO if is_hook else MAX_ZOOM_IN_RATIO
+        if ratio > cap + 0.015:
+            out.append(
+                f"{label} zooms in {ratio:.2f}x (>{cap:.2f}x {'hook' if is_hook else ''} cap) — "
+                "reduce sizeTo or widen fovTo (or set cam allow_zoom:true for an intentional snap)"
+            )
+    return out
+
 MOVES = {
     "track":        {"size0": "full",   "size1": "full",   "az0": 6,   "az1": 18,  "el0": 5,  "el1": 5,  "fov0": 44, "fov1": 44, "blend": 0.42, "ease": "inOut",    "arc": 0.0},
     "orbit":        {"size0": "full",   "size1": "full",   "az0": -18, "az1": 18,  "el0": 6,  "el1": 8,  "fov0": 45, "fov1": 43, "blend": 0.45, "ease": "inOut",    "arc": 0.05},
@@ -372,6 +469,8 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
     ):
         if sk in spec and ck not in spec:
             spec[ck] = spec.pop(sk)
+    if spec.get("shot") and spec["shot"] in SHOT_PRESETS:
+        spec = {**SHOT_PRESETS[spec["shot"]], **spec}
     has_fov = "fov" in spec
     has_fov_to = "fovTo" in spec
     has_az = "azimuth" in spec
@@ -380,8 +479,6 @@ def _expand_spec(raw: dict, default_subj, camera_style: str = "in-this-town") ->
     has_el_to = "elevationTo" in spec
     has_size = "size" in spec
     has_size_to = "sizeTo" in spec
-    if spec.get("shot") and spec["shot"] in SHOT_PRESETS:
-        spec = {**SHOT_PRESETS[spec["shot"]], **spec}
     mv = spec.get("move") or ("orbit" if "shot" in spec else "push")
     base = MOVES.get(mv, MOVES["push"])
     s = {**base, **spec, "move": mv if mv in MOVES else "push"}
@@ -602,7 +699,7 @@ def is_director_cam(c: dict) -> bool:
     return bool(c.get("shot") or c.get("shots") or c.get("subject") or c.get("reveal"))
 
 
-def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool, camera_style: str = "in-this-town"):
+def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose, set_mobs: dict, cells: set, continuous: bool, camera_style: str = "in-this-town", is_hook: bool = False):
     """Build dense continuous CamKey list for one shot in Sketch_Engine style, returning (cam_keys, end_pose, whips)."""
     c = dict(s_spec.get("cam") or {})
     if s_spec.get("reveal") and "reveal" not in c:
@@ -616,8 +713,10 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
     raw_parts = list(c.get("shots") or [])
     if not raw_parts:
         raw_parts = [c]
+    if _allow_zoom(c):
+        raw_parts = [{**rp, "allow_zoom": True} for rp in raw_parts if isinstance(rp, dict)]
 
-    parts = [_expand_spec(p, def_subj, camera_style=camera_style) for p in raw_parts]
+    parts = [clamp_part_zoom(_expand_spec(p, def_subj, camera_style=camera_style), is_hook=is_hook) for p in raw_parts]
     # Assign f0, f1 across parts inside 0..n-1
     cur = 0
     for i, p in enumerate(parts):
@@ -665,17 +764,22 @@ def build_cam_keys(sid: str, s_spec: dict, keys: dict, heights: dict, prev_pose,
         for kf in ("size", "sizeTo", "fov", "fovTo", "azimuth", "azimuthTo", "elevation", "elevationTo", "headroom"):
             if kf in rev:
                 r_raw[kf] = rev[kf]
-        snap_p = _expand_spec(r_raw, rsubj)
+        if _allow_zoom(rev) or _allow_zoom(c):
+            r_raw["allow_zoom"] = True
+        snap_p = clamp_part_zoom(_expand_spec(r_raw, rsubj), is_hook=is_hook)
         snap_p["f0"], snap_p["f1"] = ts, int(te)
         parts.append(snap_p)
         if n - 1 - int(te) >= 6:
-            hold_p = _expand_spec({
+            hold_raw = {
                 "move": "push", "subject": rsubj, "size": snap_p["size1"], "sizeTo": snap_p["size1"],
                 "azimuth": snap_p["az1"], "azimuthTo": snap_p["az1"] + (4 if snap_p["az1"] >= snap_p["az0"] else -4),
                 "elevation": snap_p["el1"], "elevationTo": snap_p["el1"],
                 "fov": snap_p["fov1"], "fovTo": max(28.0, snap_p["fov1"] - 3.0),
                 "headroom": snap_p["headroom"], "blend": 0.25, "ease": "linear",
-            }, rsubj)
+            }
+            if _allow_zoom(snap_p):
+                hold_raw["allow_zoom"] = True
+            hold_p = clamp_part_zoom(_expand_spec(hold_raw, rsubj), is_hook=is_hook)
             hold_p["f0"], hold_p["f1"] = int(te), n - 1
             parts.append(hold_p)
 

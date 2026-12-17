@@ -1,0 +1,75 @@
+name: Qwen pre-render critic (vision + code)
+
+# Standalone optional second-critic run on GitHub Actions (DO NOT run heavy stuff on laptop).
+# Serialized via the `qwen-critic` concurrency group; nim_critic.py also does a non-blocking
+# local/GitHub in-progress check so a second caller prints WAITLISTED without spending NIM RPM.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Project slug under projects/<slug>"
+        required: true
+      composition:
+        description: "Remotion composition id"
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: qwen-critic
+  cancel-in-progress: false
+
+jobs:
+  critic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install render audit tools
+        run: |
+          npm ci
+          pip install --no-cache-dir pillow numpy scipy
+
+      - name: Bootstrap assets and stage composition
+        env:
+          COMP: ${{ inputs.composition }}
+        run: |
+          python3 scripts/setup_assets.py
+          python3 scripts/stage_composition.py "$COMP" --no-gate
+
+      - name: Render fresh 2x2 smoke sheets
+        env:
+          COMP: ${{ inputs.composition }}
+        run: node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3
+
+      - name: Run Qwen vision+code critic
+        env:
+          SLUG: ${{ inputs.slug }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_API_KEY_2: ${{ secrets.NVIDIA_API_KEY_2 }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/nim_critic.py "$SLUG" --allow-waitlist
+
+      - name: Upload critic report and smoke sheets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "qwen-critic-${{ inputs.slug }}"
+          path: |
+            out/qwen-critic/
+            out/smoke/${{ inputs.slug }}/
+          retention-days: 30
+          if-no-files-found: warn

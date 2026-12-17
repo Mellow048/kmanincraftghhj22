@@ -1,5 +1,8 @@
 # MANDATORY TTS & VOICE STANDARD (IGNORE ALL OLDER VOICE NOTES)
 
+> **DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.**
+> All narration TTS, alignment, mixing, smoke audits, and MP4 renders belong on GitHub Actions CPU runners. Local machines are for text/code edits, static preflight, and git only.
+
 > **CRITICAL OVERRIDE:** If any older file in this repo mentions `voice-00`, `voice-01`, `voice-08`, slow/heavy documentary voices, or conflicting TTS notes from earlier drafts, **IGNORE THEM.** This document is the single standing voice rule for **every Arena agent** and **every new Short**.
 
 ---
@@ -31,7 +34,7 @@ Every narration TTS you pick or audition **MUST match ALL FIVE traits**:
    **reject it immediately and pick a better candidate before generating the rest.**
 2. **Delivery speed & clarity:**
    - Natural spoken pace + tuned output via `scripts/narration.py build <film>` around **230–255 words per minute** (`tempo` roughly `1.30x–1.47x`, never muddy or slurred).
-   - **Ban 0.8s–1.0s Edge-TTS sentence delays:** Edge-TTS injects ~0.9s silence at every period. `narration.py build` enforces `--max-pause 0.43` (capping internal dead pauses to **~0.41–0.46s** between sentences) and `--gap 0.10` between clips. Never bypass `--max-pause` with `0`.
+   - **Ban 0.8s–1.0s sentence delays:** Raw TTS often injects long silence at every period. The approved cloned pipeline trims internal pauses to **~0.04s** and inserts a **0.2s** pause after each sentence (including the trailing sentence); `narration.py build` additionally enforces `--max-pause 0.43` (capping internal dead pauses to **~0.41–0.46s** between sentences) and `--gap 0.10` between clips. Never bypass `--max-pause` with `0`.
    - Use short intentional breath gaps (`# clip <name> wait 0.25` to `0.45`) ONLY right before punchlines or plot twists — never leave dead-air gaps at the start (`0.0s`) or `0.8s+` gaps between ordinary lines.
 3. **Never write "AI trailer" lines:** No TTS on earth can save *"Little did he know, a shadow awaited."* Keep every line conversational, as if spoken out loud to a 9-year-old friend (`docs/NARRATION-RULES.md`).
 
@@ -45,17 +48,25 @@ When running `python3 scripts/sound.py build <film>`:
 
 ---
 
-## 4. Generating & Aligning TTS on This Machine
+## 4. Generating & Aligning TTS (GitHub Actions Only — Cloned Chatterbox Default)
 
-1. **Primary TTS (`edge-tts`, 100% FREE, zero API keys — NEVER use paid ElevenLabs):**
-   - Use **`en-US-GuyNeural`** at **`--rate=+10%`** (same energetic young American male voice used in the remastered *Mountain* and *Fox* Shorts; keeps `narration.py` `atempo` cleanly inside `1.30x–1.45x`).
-   - Run the wrapper:
+> **Owner rule: agents must use the cloned TTS, NOT Edge TTS.** `edge`/`kokoro` remain legacy explicit `--engine` fallbacks only; never select them for a new film.
+
+1. **Primary TTS (`clone`, default — zero-shot Chatterbox voice clone, owner-approved):**
+   - Reference clip: **`assets/voice/clone-this-ref.mp3`**.
+   - Baked-in approved pacing: pitch-preserving **1.15x** speed (`atempo`), internal pauses capped at **~0.04s**, **0.2s** pause after every sentence (including the trailing sentence), final loudnorm **`I=-15:TP=-1.5:LRA=9`**, **24 kHz mono 160k MP3**, Chatterbox **`exaggeration=0.35`**, `temperature=0.8`.
+   - The wrapper is the default engine:
      ```bash
-     python3 scripts/tts.py <slug> --voice en-US-GuyNeural --rate=+10%
+     python3 scripts/tts.py <slug>
+     # or explicitly:
+     python3 scripts/tts.py <slug> --engine clone \
+       --ref assets/voice/clone-this-ref.mp3 --speed 1.15 --sentence-pause 0.20 --exaggeration 0.35
      ```
-     This reads `projects/<slug>/narration.md` via `narration.read_script(slug)` and writes `projects/<slug>/audio/raw/<clip>.mp3`.
-   - **Offline fallback (`kokoro-onnx`):** If outbound `speech.platform.bing.com` is unavailable, use the cached local Kokoro v1.0 model (`~/.cache/hyperframes/tts/models/kokoro-v1.0.onnx` + `voices-v1.0.bin`):
+     It reads `projects/<slug>/narration.md` via `narration.read_script(slug)` and writes `projects/<slug>/audio/raw/<clip>.mp3`. The Chatterbox model is loaded once per process; sentence splitting/pacing lives in `scripts/clone_voice_sample.py`.
+   - **Run it in GitHub Actions, not on the laptop:** use `.github/workflows/render-chunked-tts.yml` (or `render-with-tts.yml` / `tts.yml`), which installs CPU `torch==2.6.0`/`torchaudio==2.6.0`, `chatterbox-tts`, ffmpeg, and caches Hugging Face weights. Inputs: `speed` (default `1.15`), `sentence_pause` (default `0.20`), `exaggeration` (default `0.35`), `gap` (default `0.10`).
+   - **Legacy fallbacks (explicit `--engine` only, do NOT use for new films):**
      ```bash
+     python3 scripts/tts.py <slug> --engine edge --voice en-US-GuyNeural --rate=+10%
      python3 scripts/tts.py <slug> --engine kokoro --voice am_puck
      ```
 2. **Forced Alignment (`pocketsphinx` via cached `uv` environment):**
@@ -69,3 +80,9 @@ When running `python3 scripts/sound.py build <film>`:
    python3 scripts/sound.py build <slug>
    ```
    Writes `projects/<slug>/audio/mix.mp3` and `projects/<slug>/sound.lock.json`. Then run `python3 scripts/stage_composition.py <slug>` (`npm run stage -- <slug>`), which stages `mix.mp3` + `voice.wav` and runs `mcq.py gate` (`0 FAIL`).
+
+---
+
+## 5. Pre-Render Qwen Second Critic (Vision + Code)
+
+`scripts/nim_critic.py <slug>` sends the fresh 2x2 smoke sheets plus narration/builders/camera specs to `qwen/qwen4-35b-a3b` (NVIDIA NIM) and requires strict JSON (`PASS`/`FAIL` + concrete `blocking_defects`). It **fails closed** on timeout, 429 exhaustion, empty/truncated output, or invalid JSON. A non-blocking single-flight lock / GitHub in-progress check makes a second caller print `WAITLISTED: qwen critic is busy reviewing <slug>` and exit `0` with `--allow-waitlist` (exit `3` otherwise) without spending RPM; calls are spaced for **25 RPM**. Keys come from GitHub Actions secrets `NVIDIA_API_KEY` / `NVIDIA_API_KEY_2` or the gitignored repo-local `.env` (copy `.env.example`). Never commit or print key values. CI runs it after `smoke_render.mjs` + `ci_gate.py` in `render.yml` / `render-chunked-tts.yml`, and standalone via `.github/workflows/qwen-critic.yml`.

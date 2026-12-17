@@ -943,8 +943,12 @@ def auto(sid, prefix=None):
             prev_pose = dict(_PREV_POSE[ps]) if ps in _PREV_POSE else {"pos": list(p0), "look": list(l0), "fov": float(f0)}
             prev_pose.update({"pos": list(p0), "look": list(l0), "fov": float(f0)})
         cam_style = str(SPEC.get("cameraStyle") or defs.get("cameraStyle") or (core.CFG.get("direction") or {}).get("cameraStyle") or "in-this-town")
+        first_sid = core.ORDER[0] if core.ORDER else None
+        shot_start_f = core.SHOTS.get(sid, (999, 0))[0] if hasattr(core, "SHOTS") else 999
+        is_hook = (sid == first_sid) or (shot_start_f / max(1.0, float(getattr(core, "FPS", 30))) < 3.0)
         ck, end_pose, whips = cam_director.build_cam_keys(
-            sid, s, keys, heights, prev_pose, set_mobs, cells, continuous=bool(SPEC.get("continuous", True)), camera_style=cam_style
+            sid, s, keys, heights, prev_pose, set_mobs, cells, continuous=bool(SPEC.get("continuous", True)), camera_style=cam_style,
+            is_hook=is_hook,
         )
         _PREV_POSE[sid] = dict(end_pose)
         # Re-update any "cam" look targets using real interpolated camera position at each keyframe `f`
