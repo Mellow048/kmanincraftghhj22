@@ -1,0 +1,120 @@
+{
+  "defaultSet": "spawn",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "spawn",
+    "02": "spawn",
+    "03": "spawn",
+    "04": "spawn",
+    "05": "spawn-dusk",
+    "06": "spawn-dusk",
+    "07": "spawn-night",
+    "08": "spawn-night",
+    "09": "spawn-night",
+    "10": "bunker",
+    "11": "bunker",
+    "12": "bunker",
+    "13": "bunker",
+    "14": "bunker",
+    "15": "spawn-storm",
+    "16": "spawn-storm",
+    "17": "spawn-storm",
+    "18": "spawn-storm",
+    "19": "spawn-storm",
+    "20": "spawn-storm-open",
+    "21": "bunker",
+    "22": "bunker",
+    "23": "bunker",
+    "24": "bunker",
+    "25": "bunker",
+    "26": "bunker",
+    "27": "spawn"
+  },
+  "spots": {
+    "hole_center": [
+      0.0,
+      0.0,
+      4.0
+    ],
+    "hole_bottom": [
+      0.0,
+      -3.0,
+      4.0
+    ],
+    "north_rim": [
+      0.0,
+      0.0,
+      2.2
+    ],
+    "south_rim": [
+      0.0,
+      0.0,
+      5.8
+    ],
+    "east_rim": [
+      1.7,
+      0.0,
+      4.0
+    ],
+    "west_rim": [
+      -1.7,
+      0.0,
+      4.0
+    ],
+    "plaza_west": [
+      -3.5,
+      0.0,
+      6.5
+    ],
+    "plaza_east": [
+      3.5,
+      0.0,
+      6.5
+    ],
+    "sign_spot": [
+      2.2,
+      0.0,
+      5.4
+    ],
+    "bunker_center": [
+      0.0,
+      0.0,
+      3.0
+    ],
+    "bunker_back": [
+      0.5,
+      0.0,
+      -2.0
+    ],
+    "bunker_beds": [
+      0.0,
+      0.0,
+      -3.5
+    ],
+    "bunker_entry": [
+      0.0,
+      0.0,
+      7.0
+    ],
+    "owner_roof": [
+      0.0,
+      6.0,
+      -5.5
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
