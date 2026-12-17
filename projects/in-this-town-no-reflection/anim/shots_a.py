@@ -11,13 +11,14 @@ KID2_BANK = [-2.6, 0.0, -0.45]
 KID3_BANK = [-1.4, 0.0, -0.45]
 
 
-def _bank4_look_water():
-    return {
+def _bank4_look_water(*order):
+    base = {
         "hero": {"at": list(HERO_BANK), "facing": 0, "look": [0.7, -0.4, 1.2]},
         "kid1": {"at": list(KID1_BANK), "facing": 0, "look": [-3.8, -0.4, 1.2]},
         "kid2": {"at": list(KID2_BANK), "facing": 0, "look": [-2.6, -0.4, 1.2]},
         "kid3": {"at": list(KID3_BANK), "facing": 0, "look": [-1.4, -0.4, 1.2]},
     }
+    return {k: base[k] for k in order} if order else base
 
 
 def add(sb) -> None:
@@ -28,9 +29,11 @@ def add(sb) -> None:
         set_name="pond-day",
         shot="high_angle",
         subject={"at": [0.2, 0.8, 1.0], "facing": 0, "h": 1.8, "min_d": 4.8},
+        fov=60,
+        fov_to=56,
         cut=True,
         card="Hook: glass pond; three kids' reflections shine on the water beside the reflectionless hero",
-        figs=_bank4_look_water(),
+        figs=_bank4_look_water("hero", "kid3", "kid1", "kid2"),
         acts={
             "hero": [
                 {"kind": "expr", "f": 0, "expr": "sad", "len": "end"},
@@ -75,8 +78,16 @@ def add(sb) -> None:
     sb.add_shot(
         "03",
         set_name="pond-day",
-        shot="medium",
+        shot="three_quarter",
         subject="hero",
+        azimuth=-24,
+        azimuth_to=-8,
+        elevation=16,
+        elevation_to=11,
+        fov=42,
+        fov_to=38,
+        headroom=0.22,
+        min_d=3.4,
         figs=_bank4_look_water(),
         acts={
             "hero": [{"kind": "expr", "f": 0, "expr": "sad", "len": "end"},
@@ -112,7 +123,15 @@ def add(sb) -> None:
         "05",
         set_name="pond-day",
         shot="medium",
-        subject={"at": [2.9, 1.6, 2.4], "facing": 0, "h": 2.2, "min_d": 4.4},
+        subject="lamp",
+        azimuth=-118,
+        azimuth_to=-100,
+        elevation=10,
+        elevation_to=7,
+        fov=48,
+        fov_to=42,
+        min_d=3.8,
+        headroom=0.22,
         cut=True,
         card="Old lamplighter on the dock taps the post and shakes his head; hero and kid2 watch from the bank",
         figs={
@@ -136,6 +155,7 @@ def add(sb) -> None:
         set_name="pond-day",
         shot="wide",
         subject="two:lamp,hero",
+        cut=True,
         figs={
             "lamp": {"at": [2.5, 1.0, 2.35], "facing": 98, "look": [0.0, 0.1, 1.5]},
             "hero": {"at": list(HERO_BANK), "facing": 0, "look": "lamp"},
@@ -156,16 +176,23 @@ def add(sb) -> None:
     sb.add_shot(
         "07",
         set_name="square-dusk",
-        shot="medium",
-        subject="hero",
+        shot="wide",
+        subject={"at": [0.45, 0.15, 4.2], "facing": 0, "h": 1.9, "min_d": 9.4},
+        azimuth=-10,
+        azimuth_to=6,
+        elevation=10,
+        elevation_to=8,
+        fov=50,
+        fov_to=46,
+        headroom=0.26,
         cut=True,
         card="Square at dusk: hero walks toward three kids",
         figs={
-            "hero": {"walk": {"via": [[-5.5, 0.0, 5.2], [-1.5, 0.0, 5.2]], "frames": [0, 40]},
+            "hero": {"walk": {"via": [[-1.2, 0.0, 4.8], [-0.5, 0.0, 4.6]], "frames": [0, 40]},
                      "facing": -90, "look": "kid1"},
-            "kid1": {"at": [0.2, 0.0, 4.0], "facing": 90, "look": "hero"},
-            "kid2": {"at": [1.6, 0.0, 4.1], "facing": 90, "look": "hero"},
-            "kid3": {"at": [2.7, 0.0, 4.6], "facing": 90, "look": "hero"},
+            "kid1": {"at": [0.2, 0.0, 3.6], "facing": 90, "look": "hero"},
+            "kid2": {"at": [1.1, 0.0, 3.7], "facing": 90, "look": "hero"},
+            "kid3": {"at": [2.0, 0.0, 4.0], "facing": 90, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "expr", "f": 0, "expr": "worried", "len": "end"}],
@@ -180,13 +207,20 @@ def add(sb) -> None:
     sb.add_shot(
         "08",
         set_name="square-dusk",
-        shot="hero",
-        subject="hero",
+        shot="medium",
+        subject={"at": [0.75, 0.15, 4.2], "facing": 0, "h": 1.8, "min_d": 8.4},
+        azimuth=-8,
+        azimuth_to=8,
+        elevation=8,
+        elevation_to=6,
+        fov=44,
+        fov_to=40,
+        headroom=0.2,
         figs={
-            "hero": {"at": [-1.5, 0.0, 5.2], "facing": -90, "look": "kid2"},
-            "kid1": {"at": [0.2, 0.0, 4.0], "facing": 90, "look": "hero"},
-            "kid2": {"at": [1.6, 0.0, 4.1], "facing": 90, "look": "hero"},
-            "kid3": {"at": [2.7, 0.0, 4.6], "facing": 90, "look": "hero"},
+            "hero": {"at": [-0.5, 0.0, 4.6], "facing": -90, "look": "kid2"},
+            "kid1": {"at": [0.2, 0.0, 3.6], "facing": 90, "look": "hero"},
+            "kid2": {"at": [1.1, 0.0, 3.7], "facing": 90, "look": "hero"},
+            "kid3": {"at": [2.0, 0.0, 4.0], "facing": 90, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "wave", "f": "@waved", "side": "r", "len": 34},
@@ -204,18 +238,25 @@ def add(sb) -> None:
         "09",
         set_name="square-dusk",
         shot="wide",
-        subject={"at": [1.2, 0.9, 4.7], "facing": 0, "h": 1.8, "min_d": 5.2},
+        subject={"at": [0.9, 0.15, 4.3], "facing": 0, "h": 2.0, "min_d": 8.0},
+        azimuth=-8,
+        azimuth_to=8,
+        elevation=12,
+        elevation_to=8,
+        fov=52,
+        fov_to=46,
         cut=True,
         card="Kids walk away east across the square; hero left alone",
         figs={
-            "hero": {"at": [-1.5, 0.0, 5.2], "facing": -100, "look": [4.0, 1.2, 4.2]},
-            "kid1": {"walk": {"via": [[0.2, 0.0, 4.0], [4.2, 0.0, 3.2]], "frames": [0, 40]},
+            "hero": {"at": [-0.5, 0.0, 4.6], "facing": -100, "look": [4.0, 1.2, 4.2]},
+            "kid1": {"walk": {"via": [[0.2, 0.0, 3.6], [4.2, 0.0, 3.2]], "frames": [0, 40]},
                      "facing": -90},
-            "kid2": {"walk": {"via": [[1.6, 0.0, 4.1], [5.2, 0.0, 4.2]], "frames": [0, 40]},
+            "kid2": {"walk": {"via": [[1.1, 0.0, 3.7], [5.2, 0.0, 4.0]], "frames": [0, 40]},
                      "facing": -90},
-            "kid3": {"walk": {"via": [[2.7, 0.0, 4.6], [6.0, 0.0, 5.2]], "frames": [0, 40]},
+            "kid3": {"walk": {"via": [[2.0, 0.0, 4.0], [6.0, 0.0, 4.8]], "frames": [0, 40]},
                      "facing": -90},
         },
+        raw={"tags": ["exit:kid1", "exit:kid2", "exit:kid3"]},
         acts={
             "hero": [{"kind": "expr", "f": 0, "expr": "sad", "len": "end"},
                      {"kind": "sigh", "f": "@away", "len": 30},
@@ -249,8 +290,16 @@ def add(sb) -> None:
     sb.add_shot(
         "11",
         set_name="pond-dusk",
-        shot="hero",
+        shot="three_quarter",
         subject="hero",
+        azimuth=-20,
+        azimuth_to=-6,
+        elevation=14,
+        elevation_to=10,
+        fov=44,
+        fov_to=40,
+        headroom=0.22,
+        min_d=3.4,
         cut=True,
         card="Hero crouches at the bank holding the lantern low over the glass water",
         figs={
@@ -269,14 +318,18 @@ def add(sb) -> None:
         "12",
         set_name="pond-dusk",
         shot="wide",
-        subject={"at": [-1.2, 0.4, 0.9], "facing": 0, "h": 1.8, "min_d": 5.2},
+        subject={"at": [-0.8, 0.4, 0.9], "facing": 0, "h": 1.8, "min_d": 5.2},
+        azimuth=-8,
+        azimuth_to=8,
+        fov=72,
+        fov_to=68,
         cut=True,
         card="Kids' reflections dance on the dusk water beside crouching hero holding the lantern",
         figs={
+            "kid3": {"at": list(KID3_BANK), "facing": 0, "look": [-1.4, -0.2, 1.0]},
+            "kid2": {"at": list(KID2_BANK), "facing": 0, "look": [-2.6, -0.2, 1.0]},
             "hero": {"at": list(HERO_BANK), "facing": 0, "look": [0.7, -0.5, 1.0]},
             "kid1": {"at": list(KID1_BANK), "facing": 0, "look": [-3.8, -0.2, 1.0]},
-            "kid2": {"at": list(KID2_BANK), "facing": 0, "look": [-2.6, -0.2, 1.0]},
-            "kid3": {"at": list(KID3_BANK), "facing": 0, "look": [-1.4, -0.2, 1.0]},
         },
         acts={
             "hero": [{"kind": "crouch", "f": 0, "len": 999},
@@ -319,6 +372,7 @@ def add(sb) -> None:
         },
         props=[{"id": "hero-lantern", "item": "lantern", "heldBy": "hero"}],
         raw={
+            "tags": ["exit:kid1@0-end"],
             "waterReflections": refl("kid1", "kid2", "kid3", "girl"),
             "blockProps": [
                 worn_scarf(5.5, -0.45, 1.42, path=[
@@ -337,7 +391,7 @@ def add(sb) -> None:
         subject="two:hero,girl",
         azimuth=-14,
         azimuth_to=10,
-        elevation=6,
+        elevation=10,
         figs={
             "hero": {"at": list(HERO_BANK), "facing": 0, "look": "girl"},
             "girl": {"at": [1.6, 0.0, -0.45], "facing": 90, "look": "hero"},

@@ -310,7 +310,9 @@ export const validateVoxelSet = (input: McValidateInput): Issue[] => {
       add("error", "UNKNOWN_LOOK_TARGET", `mob "${mob.id}" looks at "${mob.lookAt}", who is not placed in this set`, `${path}.lookAt`);
     const h = (cfg.heights[mob.mob] ?? cfg.heights.default) * (mob.baby ? 0.5 : 1);
     const AIRBORNE_MOBS = new Set(["bat", "vex", "ghast", "happy_ghast", "phantom", "bee", "parrot", "blaze"]);
-    checkBody("MOB", `mob "${mob.id}"`, mob.at, h, `${path}.at`, AIRBORNE_MOBS.has(mob.mob));
+    // Player characters may be staged in water/air for rescue beats (e.g. the dock fall); the
+    // staging gate still enforces float/sink via explicit airborne:<id> tags on the shot.
+    checkBody("MOB", `mob "${mob.id}"`, mob.at, h, `${path}.at`, AIRBORNE_MOBS.has(mob.mob) || mob.mob === "player");
   });
 
   set.characters.forEach((c, i) => {

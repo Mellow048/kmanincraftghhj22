@@ -53,9 +53,9 @@ def add(sb) -> None:
         "30",
         set_name="dock-festival-b",
         shot="high_angle",
-        subject={"at": [2.2, 0.8, 1.6], "facing": 0, "h": 2.0, "min_d": 5.5},
-        azimuth=-18,
-        azimuth_to=6,
+        subject={"at": [2.0, 0.35, 4.4], "facing": 0, "h": 2.0, "min_d": 8.0},
+        azimuth=-12,
+        azimuth_to=8,
         elevation=22,
         elevation_to=16,
         fov=52,
@@ -63,9 +63,9 @@ def add(sb) -> None:
         cut=True,
         card="Night: hero braced on the post, girl in the water, planks cracking under him, town gasping",
         figs={
-            **{k: dict(v) for k, v in town30_figs.items()},
-            "hero": {"at": [2.9, 1.0, 2.5], "facing": 0, "look": "girl"},
+            "hero": {"at": [2.45, 1.0, 2.45], "facing": 20, "look": "girl"},
             "girl": {"at": [2.0, -0.9, 3.7], "facing": 180, "look": "hero"},
+            **{k: dict(v) for k, v in town30_figs.items()},
         },
         acts={
             **{k: [dict(a) for a in v] for k, v in town30_acts.items()},
@@ -76,31 +76,36 @@ def add(sb) -> None:
                      {"kind": "expr", "f": 0, "expr": "shock", "len": "end"}],
         },
         raw={
-            "blockProps": [taut_chain_static([2.9, 2.05, 2.55], [1.65, -0.1, 3.35])],
+            "tags": ["airborne:girl"],
+            "blockProps": [taut_chain_static([2.45, 2.05, 2.45], [1.7, -0.15, 3.3])],
             "blockfx": [{"from": [2, 0, 2], "to": [3, 0, 2], "glassy": 20, "stagger": 2}],
             "outlines": [{"from": [2, 0, 2], "to": [3, 0, 2], "color": "#ff5544", "f": "@cracked", "width": 0.05}],
-            "bursts": [{"f": "@cracked", "at": [2.9, 1.05, 2.6], "colors": WOOD_COLORS, "n": 18, "speed": 2.6, "size": 0.11}],
+            "bursts": [{"f": "@cracked", "at": [2.45, 1.05, 2.55], "colors": WOOD_COLORS, "n": 18, "speed": 2.6, "size": 0.11}],
         },
     )
 
     # 31 My boots slipped, but I held the post and dragged her onto the bank (cut)
     hand_keys = [
-        (0, [2.9, 2.05, 2.55]),
-        ("@slipped", [2.6, 1.75, 2.8]),
-        ("@held", [2.86, 2.02, 2.48]),
-        ("@dragged-20", [2.86, 2.02, 2.48]),
-        ("@dragged-10", [2.86, 2.02, 2.48]),
-        ("@dragged", [2.86, 2.02, 2.48]),
-        ("end", [2.86, 2.02, 2.48]),
+        (0, [2.45, 2.05, 2.45]),
+        ("@slipped", [2.43, 1.95, 2.48]),
+        ("@held", [2.45, 2.05, 2.45]),
+        ("@dragged-20", [2.45, 2.05, 2.45]),
+        ("@dragged-10", [2.45, 2.05, 2.45]),
+        ("@dragged-4", [2.45, 2.05, 2.45]),
+        ("@dragged", [2.45, 2.05, 2.45]),
+        ("@dragged+10", [2.45, 2.05, 2.45]),
+        ("end", [2.45, 2.05, 2.45]),
     ]
     girl_keys = [
-        (0, [2.0, -0.2, 3.5]),
-        ("@slipped", [2.0, -0.2, 3.5]),
-        ("@held", [2.0, -0.2, 3.5]),
-        ("@dragged-20", [1.7, 0.0, 3.5]),
-        ("@dragged-10", [0.6, 0.3, 3.0]),
-        ("@dragged", [0.8, 0.75, -0.45]),
-        ("end", [0.8, 0.75, -0.45]),
+        (0, [2.0, -0.45, 3.5]),
+        ("@slipped", [2.0, -0.45, 3.5]),
+        ("@held", [2.0, -0.45, 3.5]),
+        ("@dragged-20", [1.2, -0.3, 3.55]),
+        ("@dragged-10", [0.45, 0.0, 3.0]),
+        ("@dragged-4", [0.42, 0.35, 1.1]),
+        ("@dragged", [0.8, 0.45, -0.45]),
+        ("@dragged+10", [0.8, 0.45, -0.45]),
+        ("end", [0.8, 0.45, -0.45]),
     ]
     town31_acts = {
         "vil1": [{"kind": "expr", "f": 0, "expr": "shock", "len": "@held"},
@@ -124,31 +129,32 @@ def add(sb) -> None:
                  {"kind": "point", "f": "@dragged", "target": [0.8, 0.6, -0.45], "len": 26},
                  {"kind": "expr", "f": "@dragged", "expr": "happy", "len": "end"}],
     }
+    hole31 = {"at": [2.0, 0.35, 4.4], "facing": 0, "h": 2.4, "min_d": 8.0}
     sb.add_shot(
         "31",
         set_name="dock-festival-b",
         shot="wide",
-        subject={"at": [1.6, 0.8, 1.4], "facing": 0, "h": 2.0, "min_d": 6.0},
+        subject=hole31,
         cut=True,
         card="Two-part: hero slips then grips the post, hauling the girl out of the pond onto the bank",
         sub_shots=[
-            {"shot": "wide", "subject": {"at": [1.6, 0.8, 1.4], "facing": 0, "h": 2.0, "min_d": 6.0},
+            {"shot": "wide", "subject": hole31,
              "start": 0, "end": "@dragged", "azimuth": -16, "azimuthTo": 4,
-             "elevation": 14, "elevationTo": 10, "fov": 50, "fovTo": 46},
-            {"shot": "medium", "subject": "two:hero,girl", "start": "@dragged", "end": "end",
-             "azimuth": -12, "azimuthTo": 6, "elevation": 8, "elevationTo": 5, "fov": 44, "fovTo": 40},
+             "elevation": 14, "elevationTo": 10, "fov": 50, "fovTo": 46, "headroom": 0.14},
+            {"shot": "medium", "subject": {"at": [1.8, 1.3, 1.8], "facing": 0, "h": 1.6, "min_d": 6.5},
+             "start": "@dragged", "end": "end",
+             "azimuth": -6, "azimuthTo": 6, "elevation": 8, "elevationTo": 5, "fov": 44, "fovTo": 40},
         ],
         figs={
-            **{k: dict(v) for k, v in town30_figs.items()},
             "hero": {
-                "at": [2.9, 1.0, 2.5],
-                "facing": -85,
+                "at": [2.45, 1.0, 2.45],
+                "facing": 20,
                 "look": "girl",
                 "keys": [
-                    {"f": 0, "at": [2.9, 1.0, 2.5], "facing": -85},
-                    {"f": "@slipped", "at": [2.6, 0.7, 2.75], "facing": 40},
-                    {"f": "@held", "at": [2.86, 1.0, 2.48], "facing": -85},
-                    {"f": "end", "at": [2.86, 1.0, 2.48], "facing": -85},
+                    {"f": 0, "at": [2.45, 1.0, 2.45], "facing": 20},
+                    {"f": "@slipped", "at": [2.4, 1.0, 2.5], "facing": 40},
+                    {"f": "@held", "at": [2.45, 1.0, 2.45], "facing": 20},
+                    {"f": "end", "at": [2.45, 1.0, 2.45], "facing": 20},
                 ],
             },
             "girl": {
@@ -158,25 +164,29 @@ def add(sb) -> None:
                 "keys": [
                     {"f": 0, "at": [2.0, -0.9, 3.7], "facing": 180},
                     {"f": "@held", "at": [2.0, -0.9, 3.7], "facing": 180},
-                    {"f": "@dragged-20", "at": [1.7, -0.75, 3.5], "facing": 195},
-                    {"f": "@dragged-10", "at": [0.6, -0.45, 3.0], "facing": 168},
-                    {"f": "@dragged", "at": [0.8, 0.0, -0.45], "facing": -35},
+                    {"f": "@dragged-20", "at": [1.2, -0.75, 3.55], "facing": 170},
+                    {"f": "@dragged-10", "at": [0.45, -0.45, 3.0], "facing": 110},
+                    {"f": "@dragged-4", "at": [0.42, -0.1, 1.1], "facing": 180},
+                    {"f": "@dragged", "at": [0.8, 0.0, -0.45], "facing": 180},
+                    {"f": "@dragged+10", "at": [0.8, 0.0, -0.45], "facing": -35},
                     {"f": "end", "at": [0.8, 0.0, -0.45], "facing": -35},
                 ],
             },
+            **{k: dict(v) for k, v in town30_figs.items()},
         },
         acts={
             **{k: [dict(a) for a in v] for k, v in town31_acts.items()},
             "hero": [{"kind": "stomp", "f": 0, "len": 20},
                      {"kind": "lean", "f": "@slipped", "len": 16},
-                     {"kind": "reach", "f": "@held", "target": [3.5, 2.0, 2.5], "len": 30},
+                     {"kind": "reach", "f": "@held", "target": [2.0, 0.3, 3.4], "len": 30},
                      {"kind": "lean", "f": "@held", "len": 40},
                      {"kind": "expr", "f": 0, "expr": "worried", "len": "end"}],
             "girl": [{"kind": "armsUp", "f": 0, "len": 60},
-                     {"kind": "reach", "f": 0, "target": [2.86, 1.2, 2.48], "len": 60},
+                     {"kind": "reach", "f": 0, "target": [2.45, 0.4, 3.2], "len": 60},
                      {"kind": "expr", "f": 0, "expr": "worried", "len": "end"}],
         },
         raw={
+            "tags": ["airborne:girl"],
             "blockProps": taut_chain_dynamic(hand_keys, girl_keys, n=12),
         },
     )
@@ -198,8 +208,8 @@ def add(sb) -> None:
         subject="two:hero,girl",
         azimuth=-14,
         azimuth_to=10,
-        elevation=8,
-        elevation_to=6,
+        elevation=12,
+        elevation_to=10,
         cut=True,
         card="Hero and girl sit safe on the bank breathing hard while the town watches",
         figs={
@@ -245,7 +255,8 @@ def add(sb) -> None:
         "33",
         set_name="dock-festival-b",
         shot="high_angle",
-        subject={"at": [1.2, 0.4, 1.4], "facing": 0, "h": 1.8, "min_d": 5.2},
+        subject={"at": [2.0, 0.35, 4.4], "facing": 0, "h": 2.0, "min_d": 8.0},
+        cut=True,
         azimuth=-12,
         azimuth_to=8,
         elevation=22,
@@ -253,9 +264,9 @@ def add(sb) -> None:
         fov=50,
         fov_to=46,
         figs={
-            **{k: dict(v) for k, v in town32_figs.items()},
             "hero": {"at": [1.7, 0.0, -0.45], "facing": 0, "look": [1.7, -0.4, 1.0]},
             "girl": {"at": [0.8, 0.0, -0.45], "facing": 0, "look": [0.8, -0.4, 1.0]},
+            **{k: dict(v) for k, v in town32_figs.items()},
         },
         acts={
             "hero": [{"kind": "sit", "f": 0, "len": 999},
@@ -280,12 +291,14 @@ def add(sb) -> None:
             "kid1": [{"kind": "expr", "f": 0, "expr": "happy", "len": "end"},
                      {"kind": "nod", "f": 6, "len": 18}],
         },
-        raw={"blockProps": [worn_scarf(0.8, -0.45, 0.86)]},
+        raw={"blockProps": [worn_scarf(0.8, -0.45, 0.86)], "tags": ["exit:vil4"]},
     )
 
     # ================================================================ pond-dawn 34-39
     # 34 Then everyone pointed past us at the dark water (cut)
     town34_figs = {
+        "hero": {"at": [1.7, 0.0, -0.45], "facing": 0, "look": [1.2, -0.8, 1.3]},
+        "girl": {"at": [0.8, 0.0, -0.45], "facing": 0, "look": [0.8, -0.8, 1.3]},
         "vil1": {"at": [-3.6, 0.0, -0.95], "facing": 0, "look": [1.2, 0.0, 1.8]},
         "vil2": {"at": [-2.7, 0.0, -0.95], "facing": 0, "look": [1.2, 0.0, 1.8]},
         "vil3": {"at": [-1.8, 0.0, -0.95], "facing": 0, "look": [1.2, 0.0, 1.8]},
@@ -295,8 +308,6 @@ def add(sb) -> None:
         "kid1": {"at": [-4.4, 0.0, -0.95], "facing": 0, "look": [1.2, 0.0, 1.8]},
         "kid2": {"at": [5.3, 0.0, -0.95], "facing": 0, "look": [1.2, 0.0, 1.8]},
         "kid3": {"at": [-5.2, 0.0, -0.95], "facing": 0, "look": [1.2, 0.0, 1.8]},
-        "hero": {"at": [1.7, 0.0, -0.45], "facing": 0, "look": [1.2, -0.8, 1.3]},
-        "girl": {"at": [0.8, 0.0, -0.45], "facing": 0, "look": [0.8, -0.8, 1.3]},
     }
     town34_acts = {}
     for i, fid in enumerate(("vil1", "vil2", "vil3", "vil4", "vil5", "vil6", "kid1", "kid2", "kid3")):
@@ -334,17 +345,17 @@ def add(sb) -> None:
         "35",
         set_name="pond-dawn",
         shot="high_angle",
-        subject={"at": [1.25, 0.1, 0.9], "facing": 0, "h": 1.6, "min_d": 4.6},
+        subject={"targets": ["hero", "girl"], "facing": 0, "min_d": 4.6},
         azimuth=-10,
-        elevation=32,
+        elevation=26,
         cut=True,
         card="Two-part: dawn pond shows the hero's reflection beside the girl's; hero smiles through tears",
         sub_shots=[
-            {"shot": "high_angle", "subject": {"at": [1.25, 0.1, 0.9], "facing": 0, "h": 1.6, "min_d": 4.6},
+            {"shot": "high_angle", "subject": {"targets": ["hero", "girl"], "facing": 0, "min_d": 4.6},
              "start": 0, "end": "@reflection", "azimuth": -10, "azimuthTo": 4,
              "elevation": 32, "elevationTo": 26, "fov": 50, "fovTo": 46, "headroom": 0.24},
             {"shot": "medium", "subject": {"targets": ["hero", "girl"]}, "start": "@reflection", "end": "end",
-             "azimuth": -8, "azimuthTo": 6, "elevation": 20, "elevationTo": 14, "fov": 44, "fovTo": 38, "headroom": 0.2},
+             "azimuth": -8, "azimuthTo": 6, "elevation": 29, "elevationTo": 23, "fov": 44, "fovTo": 38, "headroom": 0.2},
         ],
         figs={
             "hero": {"at": [1.7, 0.0, -0.45], "facing": 0, "look": [1.7, -0.8, 1.0]},
@@ -411,11 +422,13 @@ def add(sb) -> None:
         "37",
         set_name="pond-dawn",
         shot="wide",
-        subject={"at": [1.2, 0.6, 1.0], "facing": 0, "h": 2.0, "min_d": 5.8},
+        subject={"at": [0.5, 0.8, 1.5], "facing": 0, "h": 2.0, "min_d": 5.8},
         azimuth=-14,
         azimuth_to=10,
         elevation=12,
         elevation_to=8,
+        fov=50,
+        fov_to=46,
         figs={
             "lamp": {"at": [2.5, 1.0, 2.35], "facing": -81.5, "look": [3.5, 2.5, 2.5]},
             "hero": {"at": [1.7, 0.0, -0.45], "facing": 0, "look": [1.7, -0.4, 1.0]},
@@ -448,6 +461,7 @@ def add(sb) -> None:
         raw={
             "blockProps": [worn_scarf(0.8, -0.45, 0.86)],
             "waterReflections": [dict(HERO_REF), dict(GIRL_REF)],
+            "tags": ["exit:lamp"],
         },
     )
 
@@ -459,8 +473,8 @@ def add(sb) -> None:
         subject="two:hero,girl",
         azimuth=-14,
         azimuth_to=8,
-        elevation=8,
-        elevation_to=6,
+        elevation=12,
+        elevation_to=10,
         figs={
             "lamp": {"at": [2.5, 1.0, 2.35], "facing": -81.5, "look": [3.5, 2.5, 2.5]},
             "hero": {"at": [1.7, 0.0, -0.45], "facing": 0, "look": [1.25, 0.9, -0.3]},
@@ -497,6 +511,7 @@ def add(sb) -> None:
                 shared_scarf(show_at="@wrapped"),
             ],
             "waterReflections": [dict(HERO_REF), dict(GIRL_REF)],
+            "tags": ["exit:lamp"],
         },
     )
 
@@ -541,6 +556,7 @@ def add(sb) -> None:
         raw={
             "blockProps": [shared_scarf()],
             "waterReflections": [dict(HERO_REF), dict(GIRL_REF)],
+            "tags": ["exit:lamp"],
         },
     )
 
@@ -550,7 +566,7 @@ def add(sb) -> None:
         "40",
         set_name="pond-dawn-end",
         shot="high_angle",
-        subject={"at": [1.2, 0.7, 0.9], "facing": 0, "h": 2.0, "min_d": 6.0},
+        subject={"at": [0.5, 0.8, 1.6], "facing": 0, "h": 2.0, "min_d": 6.0},
         azimuth=-12,
         azimuth_to=6,
         elevation=28,
@@ -602,5 +618,6 @@ def add(sb) -> None:
         raw={
             "blockProps": [shared_scarf()],
             "waterReflections": [dict(HERO_REF), dict(GIRL_REF)],
+            "tags": ["exit:lamp"],
         },
     )

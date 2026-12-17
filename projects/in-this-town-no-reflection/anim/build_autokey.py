@@ -22,6 +22,9 @@ def main() -> None:
         default_set="pond-day",
         slug="in-this-town-no-reflection",
     )
+    # 40-cue beat-cut short: each narration beat lands on its own setup; the continuous
+    # one-take cut budget is declared up front (same convention as the apology/heart films).
+    sb.cfg["maxCuts"] = 25
     shots_a.add(sb)
     shots_b.add(sb)
     shots_c.add(sb)
