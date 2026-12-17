@@ -30,14 +30,14 @@ export function exprBounceScale(ageSec: number): [number, number] {
   if (ageSec < 0 || ageSec >= EXPR_POP_SEC) return [1, 1];
   if (ageSec < 0.09) {
     const u = ageSec / 0.09;
-    return [lerp(1.0, 1.18, u), lerp(1.0, 0.80, u)];
+    return [lerp(1.0, 1.035, u), lerp(1.0, 0.965, u)];
   }
   if (ageSec < 0.19) {
     const u = (ageSec - 0.09) / 0.10;
-    return [lerp(1.18, 0.86, u), lerp(0.80, 1.22, u)];
+    return [lerp(1.035, 0.985, u), lerp(0.965, 1.02, u)];
   }
   const u = (ageSec - 0.19) / 0.11;
-  return [lerp(0.86, 1.0, u), lerp(1.22, 1.0, u)];
+  return [lerp(0.985, 1.0, u), lerp(1.02, 1.0, u)];
 }
 
 /** Deterministic active expression + last bounce trigger frame from `acts` sorted by `f`. */
@@ -88,135 +88,18 @@ export const sampleSkinHex = (tex?: THREE.Texture): string => {
 
 const texCache = new Map<string, THREE.CanvasTexture>();
 
-export function buildExprPlane(model: MobModel, baseTex?: THREE.Texture): { mesh: THREE.Mesh; isPiglin: boolean; skinHex: string } | null {
-  if (model.rig !== "humanoid" || model.defaultTexture === "entity/iron_golem/iron_golem") return null;
-  const isPiglin = model.idle === "piglin";
-  const w = isPiglin ? 10 : 8;
-  const h = isPiglin ? 4 : 8;
-  const yCenter = isPiglin ? -6 : -4;
-  const geo = new THREE.PlaneGeometry(w, h);
-  const mat = new THREE.MeshLambertMaterial({ transparent: true, alphaTest: 0.1, depthWrite: false, side: THREE.DoubleSide });
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.set(0, yCenter, -4.12);
-  // Flip X-unchanged, Y-inverted so canvas top aligns with -8 crown (which points UP in world space after root PI rot)
-  mesh.rotation.set(Math.PI, 0, 0);
-  mesh.renderOrder = 14;
-  mesh.visible = false;
-  return { mesh, isPiglin, skinHex: isPiglin ? "" : sampleSkinHex(baseTex) };
+/** Faces are the vanilla skin. Minecraft has no painted-on cartoon sclera / mouths / blush / tears: the skin
+ *  texture IS the face. Expression beats are therefore acted with the body (head turns, looks, hops, arms,
+ *  particles, camera) and the existing `expr` acts stay valid for preflight / gates, but we never paint a
+ *  second face over the skin. Kept as a function so Mob.tsx / callers stay API-compatible. */
+export function buildExprPlane(_model: MobModel, _baseTex?: THREE.Texture): { mesh: THREE.Mesh; isPiglin: boolean; skinHex: string } | null {
+  return null;
 }
 
-export function getExprTexture(expr: MobExpr | string, isPiglin: boolean, skinHex: string): THREE.CanvasTexture | null {
-  const norm = normalizeMobExpr(expr);
-  if (!norm || norm === "neutral") return null;
-  expr = norm;
-  const key = `${expr}|${isPiglin ? "pig" : skinHex}`;
-  const cached = texCache.get(key);
-  if (cached) return cached;
-
-  const cv = document.createElement("canvas");
-  cv.width = isPiglin ? 20 : 16;
-  cv.height = isPiglin ? 8 : 16;
-  const g = cv.getContext("2d")!;
-  g.clearRect(0, 0, cv.width, cv.height);
-
-  if (isPiglin) {
-    // 20x8 grid over Piglin brow/eye band (2x pixel resolution per head block pixel; eyes sit around x 2..5 and 14..17, y 4..7)
-    const dot = (x: number, y: number, w: number, h: number, col: string) => {
-      g.fillStyle = col;
-      g.fillRect(x, y, w, h);
-    };
-    if (expr === "angry") {
-      dot(1, 2, 4, 2, "#24110b"); dot(4, 3, 3, 2, "#24110b");
-      dot(15, 2, 4, 2, "#24110b"); dot(13, 3, 3, 2, "#24110b");
-      dot(2, 5, 3, 2, "#ffcf4a"); dot(15, 5, 3, 2, "#ffcf4a");
-    } else if (expr === "worried" || expr === "sad") {
-      dot(1, 3, 4, 2, "#3a1e14"); dot(5, 2, 2, 2, "#3a1e14");
-      dot(15, 3, 4, 2, "#3a1e14"); dot(13, 2, 2, 2, "#3a1e14");
-      dot(3, 5, 2, 2, "#ffffff"); dot(15, 5, 2, 2, "#ffffff");
-      if (expr === "sad") { dot(2, 6, 2, 2, "#6cd4ff"); dot(16, 6, 2, 2, "#6cd4ff"); }
-    } else if (expr === "shock") {
-      dot(2, 1, 5, 2, "#2e1610"); dot(13, 1, 5, 2, "#2e1610");
-      dot(2, 4, 4, 3, "#ffffff"); dot(3, 5, 2, 2, "#191516");
-      dot(14, 4, 4, 3, "#ffffff"); dot(15, 5, 2, 2, "#191516");
-    } else if (expr === "happy_tears") {
-      dot(2, 2, 4, 1, "#3a1e14"); dot(14, 2, 4, 1, "#3a1e14");
-      dot(3, 5, 2, 2, "#ffe59c"); dot(15, 5, 2, 2, "#ffe59c");
-      dot(2, 6, 2, 2, "#6cd4ff"); dot(16, 6, 2, 2, "#6cd4ff");
-    } else if (expr === "happy" || expr === "excited") {
-      dot(2, 2, 4, 1, "#3a1e14"); dot(14, 2, 4, 1, "#3a1e14");
-      dot(3, 5, 2, 2, "#ffe59c"); dot(15, 5, 2, 2, "#ffe59c");
-      dot(1, 6, 3, 2, "rgba(255, 118, 128, 0.55)");
-      dot(16, 6, 3, 2, "rgba(255, 118, 128, 0.55)");
-    }
-  } else {
-    // 16x16 grid over 8x8 humanoid face: rows 4..5 = forehead above eyes, rows 6..7 = eyes (px 2..5 & 10..13), rows 10..13 = mouth
-    const dot = (x: number, y: number, w: number, h: number, col: string) => {
-      g.fillStyle = col;
-      g.fillRect(x, y, w, h);
-    };
-    const dark = "#1d1614";
-    const brow = "#4d2810";
-    // Mask lower eye + mouth area cleanly with the skin tone when replacing expressions
-    dot(2, 6, 12, 8, skinHex);
-
-    if (expr === "shock") {
-      dot(2, 3, 4, 1, brow); dot(10, 3, 4, 1, brow);
-      dot(2, 5, 4, 3, "#ffffff"); dot(3, 6, 2, 2, dark);
-      dot(10, 5, 4, 3, "#ffffff"); dot(11, 6, 2, 2, dark);
-      dot(6, 10, 4, 4, "#3b1716"); dot(7, 11, 2, 2, "#732020");
-    } else if (expr === "worried" || expr === "sad") {
-      dot(2, 5, 3, 1, brow); dot(5, 4, 2, 1, brow);
-      dot(11, 5, 3, 1, brow); dot(9, 4, 2, 1, brow);
-      dot(2, 6, 4, 2, "#ffffff"); dot(4, 6, 2, 2, dark);
-      dot(10, 6, 4, 2, "#ffffff"); dot(10, 6, 2, 2, dark);
-      if (expr === "sad") {
-        dot(2, 8, 2, 3, "#6cd4ff");
-        dot(12, 8, 2, 3, "#6cd4ff");
-      }
-      dot(5, 12, 6, 1, dark);
-      dot(4, 13, 2, 1, dark);
-      dot(10, 13, 2, 1, dark);
-    } else if (expr === "angry") {
-      dot(2, 4, 3, 1, dark); dot(4, 5, 3, 1, dark);
-      dot(11, 4, 3, 1, dark); dot(9, 5, 3, 1, dark);
-      dot(2, 6, 4, 2, "#ffffff"); dot(4, 6, 2, 2, "#591313");
-      dot(10, 6, 4, 2, "#ffffff"); dot(10, 6, 2, 2, "#591313");
-      dot(5, 11, 6, 2, dark);
-    } else if (expr === "happy_tears") {
-      dot(2, 4, 4, 1, brow); dot(10, 4, 4, 1, brow);
-      dot(2, 6, 4, 2, "#ffffff"); dot(4, 6, 2, 2, dark); dot(2, 6, 1, 1, "#fff8cf");
-      dot(10, 6, 4, 2, "#ffffff"); dot(10, 6, 2, 2, dark); dot(12, 6, 1, 1, "#fff8cf");
-      // sparkling cyan tears streaming down both cheeks + rosy blush + warm smile
-      dot(2, 8, 2, 3, "#6cd4ff"); dot(2, 8, 1, 2, "#d8f6ff");
-      dot(12, 8, 2, 3, "#6cd4ff"); dot(13, 8, 1, 2, "#d8f6ff");
-      dot(1, 8, 2, 2, "rgba(255, 116, 124, 0.45)");
-      dot(13, 8, 2, 2, "rgba(255, 116, 124, 0.45)");
-      dot(4, 10, 8, 2, dark);
-      dot(6, 12, 4, 1, "#e86b72");
-    } else if (expr === "happy" || expr === "excited") {
-      dot(2, 4, 4, 1, brow); dot(10, 4, 4, 1, brow);
-      if (expr === "happy") {
-        // Cheerful happy ^ ^ eyes
-        dot(2, 7, 1, 1, dark); dot(3, 6, 2, 1, dark); dot(5, 7, 1, 1, dark);
-        dot(10, 7, 1, 1, dark); dot(11, 6, 2, 1, dark); dot(13, 7, 1, 1, dark);
-      } else {
-        dot(2, 6, 4, 2, "#ffffff"); dot(4, 6, 2, 2, dark); dot(2, 6, 1, 1, "#fff8cf");
-        dot(10, 6, 4, 2, "#ffffff"); dot(10, 6, 2, 2, dark); dot(12, 6, 1, 1, "#fff8cf");
-      }
-      dot(1, 8, 3, 2, "rgba(255, 116, 124, 0.45)");
-      dot(12, 8, 3, 2, "rgba(255, 116, 124, 0.45)");
-      dot(4, 10, 8, 2, dark);
-      dot(6, 12, 4, 1, "#e86b72");
-    }
-  }
-
-  const tex = new THREE.CanvasTexture(cv);
-  tex.magFilter = THREE.NearestFilter;
-  tex.minFilter = THREE.NearestFilter;
-  tex.generateMipmaps = false;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  texCache.set(key, tex);
-  return tex;
+/** No procedural face overlay: the vanilla skin face stays untouched. Returning null tells Mob.tsx to hide
+ *  the overlay mesh. Expression names are still normalised for validation / preflight compatibility. */
+export function getExprTexture(_expr: MobExpr | string, _isPiglin: boolean, _skinHex: string): THREE.CanvasTexture | null {
+  return null;
 }
 
 /** Small 3D half-rim spectacles for Explainer Felint / Maya (mounted at y = -4.65 over eyes, z = -4.55 outside hat layer). */

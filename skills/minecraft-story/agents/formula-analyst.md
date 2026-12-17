@@ -31,6 +31,13 @@ Tugas — tulis `projects/<slug>/FORMULA.md` berisi:
 6. **Ending**: cara loop ke hook.
 7. **JANGAN DITIRU** (wajib): premis/aturan dunia tiap referensi, twist spesifik, nama karakter, frasa khas ≥ 4 kata yang jadi ciri creator.
 8. **Resep transformative**: 5 aturan konkret untuk script-writer.
+9. **Audit narasi-vs-visual & dinamika (wajib)**: tandai di detik berapa tiap klausa menamai benda/aksi/place yang harus terlihat di frame, di mana beat statis berisiko, dan bagaimana referensi membuat tiap beat bergerak (aksi fisik, scale shot, montase, dead-end sunyi, reversal). Tambahkan checklist 6 poin:
+   - Hook rule/aksi + taruhan pribadi/tujuan di <=4 detik, terlihat di Frame 0.
+   - Tiap klausa punya subjek visual konkret (benda/tempat/aksi) yang tampil AT/BEFORE `@word`.
+   - Minimal 1 montase/eskalasi berulang dengan variasi visual (bukan pengulangan frame sama).
+   - Ada dead-end/ritual yang ditanam lalu dibayar di ending; ending = reversal/pilihan, bukan slogan.
+   - Tidak ada karakter diam menjelaskan lore >3.8s; aksi fisik/kamera di tiap beat.
+   - Emosi via vanilla face + blocking/prop/lighting, bukan overlay ekspresi kartun.
 
 Jangan menyalin paragraf referensi ke FORMULA.md; kutipan maks 1 frasa pendek per referensi hanya di bagian JANGAN DITIRU.
 Balas ke sutradara: ringkasan 5 poin + path file.

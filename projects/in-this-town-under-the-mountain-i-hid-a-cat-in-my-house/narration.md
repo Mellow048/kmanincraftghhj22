@@ -48,8 +48,8 @@
 
 # clip 08-quiet wait 1.2
 [32] My little cat ran straight toward him while every creeper froze in silence.
-[33] The giant player knelt down by the gate, smiled gently, and held her softly.
-[34] He gave us a small wave and led her up into the sunlit trees.
-[35] Maybe cats and players were never monsters. Maybe we just had to learn to trust them.
-[36] Now every morning I still leave fresh fish beside the open mountain gate.
+[33] My legs were shaking, but I stepped out from the crowd and let her go.
+[34] When he saw me shaking, the giant player knelt down and held her softly.
+[35] He gave a small wave and led her into the sunlit trees. Cats and players were never monsters.
+[36] Every morning I leave fresh fish beside the open mountain gate. Maybe we just had to trust them.
 ```

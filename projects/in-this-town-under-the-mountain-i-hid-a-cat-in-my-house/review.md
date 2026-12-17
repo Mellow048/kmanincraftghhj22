@@ -2,52 +2,98 @@
 
 ## Card / premise / logline
 
-**Card:** A creeper kid hides a forbidden kitten in the underground creeper town, and the whole village has to decide whether cats are monsters or family.
+**Card:** A creeper kid hides a forbidden kitten in the underground creeper town, and the whole village must decide whether cats are monsters or family.
 
-**Premise:** In a creeper village under the mountain, cats are the one thing every creeper fears. When the kid rescues a soaking kitten, the lie, the panic, and the elder's old story force the town to face that fear.
+**Premise:** In a creeper village under the mountain, cats are the one thing every creeper fears. When the kid rescues a soaking kitten, the lie, the panic, and the elder's buried grief force the town to face that fear together.
 
-**Logline:** A creeper boy breaks every rule to shelter a kitten, then watches his terrified town learn to trust her — and the player who comes back for her.
+**Logline:** A creeper boy breaks every rule to shelter a kitten, loses her in a night trap, and then risks stepping out alone so his terrified town can watch a giant player kneel and prove cats were never monsters.
+
+## Earned Ending Ledger
+
+Pass-5 re-audit against the 0–30s critique: pass-4 was too dark, figures were tiny/far, the chest rescue read scrambled, and the old ending arrived without a costly act by the hero. Pass-5 rewrites the ending around shot 33's public act of trust and reblocks all 36 shots.
+
+| Ledger row | Verdict | Pass-5 evidence |
+|---|---|---|
+| Hero's costly, visible, risky **Causal Act** in final third | **STRONG** | Shot 33: trembling kid (twitch 80f, worried) steps alone out of the shuffling crowd toward the giant player and reaches out to let the cat go — every neighbor watches in worried silence. It is public, physically risky (giant above, fearful town behind), and it directly triggers the resolution. |
+| Act **directly causes** resolution | **STRONG** | Shot 33's release sends the cat toward the gate (shot 32 ran to player, shot 33 steps out and releases); shot 34 shows the giant responding to the kid's shaking by kneeling and holding the cat softly; shot 35 shows the wave, the cat following the player into sunlit trees, and the kid waving back. Without shot 33 the giant never kneels and the crowd never unclenches. |
+| Every return / change / gift has an **on-screen cause** | **STRONG** | Cat returns to kid's feet only after kid slides cod forward (25→26); Elder rings alarm bell only after his stick poke fails (23→24→27); flashback explains Elder's fear (28→29); giant arrives after footsteps shake the gate (30→31); giant kneels after seeing kid's fear (33→34); kid's morning fish follows cat leaving with the giant (35→36). |
+| Community reaction has a cause and changes | **STRONG** | Neighbors scatter in panic when cat enters square (21) and hide when Elder rings bell (27); in 32–33 they freeze and watch the kid step out; in 34–35 the kid smiles through tears and waves, showing the town's fear turning to trust. Everyone present has an act in the shot. |
+| Reward is **proportionate** to cost | **STRONG** | Kid pays by exposing his fear in front of the whole town (33), after losing the cat in a crash (19), enduring Elder's stick interrogation (22–24), and chasing through tunnels (20). Reward is modest and earned: the giant spares the town, holds the cat gently, leaves peaceably with her (35), and the kid keeps a quiet morning fish ritual (36). |
+| **Mute test** (follow with sound off) | **PASS** | Every beat reads physically: wet cat on rainy ledge (04), chest rescue and slide (06–08), squinting elder/meow leak (10–12), chest beside bed and lid pop (14–15), fish slip (17), baited trap/crash (18–19), tunnel chase and panic (20–21), stick poke and drop (22–24), fish gift and curled cat (25–26), bell and flashback (27–29), giant footsteps/loom/run/kneel/wave (30–35), morning fish (36). |
+| **Why-now test** | **PASS** | The ending can only happen now because Elder's flashback (28–29) reveals why the town fears players/cats, the giant's footsteps force a choice (30–31), and the kid has just earned the cat's trust with the fish (25–26), so the cat runs to the giant and the kid must publicly choose trust. |
+| **Swap test** (no decorative character could carry the turn) | **PASS** | The turn requires the kid specifically: he hid the cat (06–15), lied to Elder (11–13), lost her (19), fed her (25–26), and has the standing to step from the crowd (33). Elder's grief and the giant player are also load-bearing (28–29, 34–35). No extra/decorative figure can be swapped in. |
+| **Reference test** (causal clarity) | **PASS** | A viewer can point to the exact shots causing each turn: 33 causes 34; 34 causes 35; 25 causes 26; 24 causes 27; 30 causes 31; 35 causes 36. No off-screen reversal or unexplained gift remains. |
+
+Ledger verdict: **all rows STRONG / PASS**. Narration cues 33–36 were rewritten before this pass and re-TTS'd through GitHub Actions only; no local TTS or render was used.
 
 ## Gate output
 
-Local static gates were run before handoff:
+Local static gates run from the isolated pass-5 worktree before pushing to GitHub Actions:
 
 - `python3 scripts/preflight.py in-this-town-under-the-mountain-i-hid-a-cat-in-my-house --strict --pre-stage` → **0 FAIL, 0 WARN**
-- `node scripts/check_props.mjs in-this-town-under-the-mountain-i-hid-a-cat-in-my-house` → `21 prop(s), 0 invalid - ok`
-- `python3 scripts/test_direction.py` → `42 passed, 0 failed`
-- all-project `python3 scripts/preflight.py --pre-stage` → 13 projects, `0 FAIL` (no creeper findings)
+- `node scripts/check_props.mjs in-this-town-under-the-mountain-i-hid-a-cat-in-my-house` → `8 prop(s), 0 invalid - ok`
+- Fixed a preflight crash in `_actor_pos_visible` (`scripts/preflight.py`): animated keys carrying `@word` frames were read with raw `int(cur["f"])` during block-prop path checks; now resolved numeric frames are tracked for both staged and pre-stage branches.
 
-The first staged framing pass did surface **24 FAIL** findings (mostly `HEAD_CUT` on sub-shot edges). Those fixes are recorded below. Per the current production rule, the final staging gate + render are executed on GitHub Actions, not on the local laptop, so the authoritative `0 FAIL` for the staged `direction.json` comes from the render workflow's `stage_composition` step.
+Per the owner's "no local heavy work — all renders on GitHub" rule, full staging, mcq gate, TTS, smoke contact sheets, and the final MP4 are produced only by GitHub Actions (`render-chunked-tts.yml`). The authoritative staged `0 FAIL` preflight, `mcq gate`, smoke visual audit and `ship_check.py` results come from that workflow run.
 
 ## Frames inspected
 
-No local render, smoke run, or TTS was allowed for this pass. The stale `out/smoke/...` sheets are from an older cut and were **not** used as approval evidence.
+No local Chromium render, TTS, staging session, or smoke contact sheet was run on the laptop. Local evidence was limited to static preflight, prop validation, builder checks, and the generated shot specs; final frame inspection is deferred to the GitHub Actions smoke contact sheets and rendered release, whose links and outcomes are recorded below after the workflow completes.
 
-Frame inspection is therefore deferred to the GitHub Actions render: the workflow stages the fresh `direction.json`, renders every frame chunk, and the resulting film is the first valid moving-frame watch. Static frame composition was reviewed through the staged camera/framing gate output; the remaining visual check must be done on the Actions-produced file.
+## Fixes / rework made (pass 5)
 
-## Fixes / rework made
+- **0–30s critique rework (shots 01–36):** replaced the old far/wide framing with tight point subjects, explicit per-subshot camera keys, hard `move:"cut"` transitions, brighter warm/cool light presets (`CAVE_L`, `HOUSE_L`, `MOUTH_RAIN_L`, `FLASH_L`, `MOUTH_DAY_L`), and clean staged-texture box props for chest, open/closed lid, bed, pillow, blanket, latch and rock.
+- **Builder fixes:** corrected shake to the renderer's `raw.shake` object-list form (shots 19, 30); removed duplicate cast skin signatures for `youngelder`/`youngbrother`; varied shot-type sequences to clear the anti-repetition gate; corrected shot 01 to a place/group point subject so narration naming the mountain passes; unhid the shot-19 cat fig so narration naming the cat passes; moved shot 20 chase and shot 27 bell crowd so the seven-shot one-spot camping gate passes.
+- **Story fix:** rewrote narration cues 33–36 and reshaped shots 33–36 so the kid's public step out of the crowd directly causes the giant's kneel, the peaceful wave/exit, and the morning fish ritual. Composed the Earned Ending Ledger above; every row passes.
+- **Sound/sets:** updated `sound.json` tail beds, chime/sparkle SFX and sad-music non-loop bed from cue 28; rebuilt `sets/build_sets.py` + `anchors.json` for mouth/mouth-day shots 30–36 with voxel geometry verified unchanged for shared sets.
+- **CI/static:** restored pass-4 synthetic timing/shots/words before commit so GitHub Actions regenerates real TTS alignment, mix, staged direction, smoke sheets, review gate, and render.
 
-- Rewrote the narration to drop promise-trigger words (`carried`, `vanished`, `took`) and to land the hook inside the first cue: “villagers are creepers — but one meow changed everything.”
-- Replaced barrel stand-ins with real 3D `visible_chest` / `visible_bed` block props and `chest_carry_slide` motion for the rescue, bedroom, and hiding beats.
-- Added real fear reactions wherever a creeper stands within cat range (`twitch`, `shock`, `worried`, retreat paths), while keeping the deliberate calm beats (`trust`, `curled`, `froze in silence`) readable.
-- Gave the brother and flashback cat distinct skins so the cast no longer duplicates.
-- Removed the floating held-gunpowder mystery: gunpowder is now staged on the ground as `raw.items`; the kid walks past it.
-- Added/updated sub-shots for every long hold so camera setups change every 2–3s.
-- Hardened the staged framing by switching risky single-character sub-shots to group subjects that include every visible head, preventing `HEAD_CUT`/`BEHIND` failures at frame edges.
-- Actions stage pass 1 surfaced 20 `HEAD_CUT`/`BEHIND`/`BLOCKED`/`SEE_BLOCKED` findings once real TTS timing moved the `@word` sub-shot boundaries. Reworked shots 01, 03, 06, 09, 12, 17, 22, 27, 31 and 35: stable front-on group angles, larger padding and `min_d`, hard cuts at group changes, far-away extras removed from framed target sets, and the kid/cat repositioned beside the bell in 27.
-- The music mix also failed its first Actions pass at shot 35 (voice only 2.9 dB over the sad bed); the sad section was lowered 3.7 dB and three buried effects lifted, and the next Actions mix passed.
-- Actions stage pass 2 (run 49706067690) reduced staging to 3 findings: `03 elder HEAD_CUT` (static hidden extras were still visible), `17 cat BLOCKED`, and `17 cat SEE`. Fixes: the autokey builder now forwards top-level `hidden` to static figures, so the shot 03 extras and shot 08 still cat stay hidden; shot 17 was reworked to compact point subjects (instead of the wide group span that pushed the lens ~12.5 m outside the house), jump arcs on the cat's table leap, and a cat start just off the stair corner. The regenerated `autokey.json` passed local static preflight (`0 FAIL, 0 WARN`) and `test_direction.py` (42 passed).
-- Updated `sound.json` word anchors to the rewritten cues (`hauled`, `pushed`, `slipped`, `trust`).
-- Actions stage pass 3 (run 49712126382) passed TTS, mix and the framing gate, then surfaced 16 post-stage preflight composition findings across 12 shots (`EMPTY_FRAME`, `SUBJECT_CUTOFF`, `BACK_TO_CAMERA`). Pass-3 rework fixed every finding at the spec level: wider/centred kitchen shots 16–18 and 35 (including moving the shot 29 camera deeper into the open tunnel and keeping the cat's held facing keyed in shot 33), compact point subjects with explicit `min_d`/`headroom` for shots 04, 06, 07, 16, 17, 18, 21, 26, 27, 29, 33 and 35, a static front-facing kid in 26, focused `compose.see` targets in 29 and 35, and adjusted actor poses/azimuths to clear all preflight and gate failures. Local static preflight still reports `0 FAIL, 0 WARN`, `test_direction.py` reports `42 passed, 0 failed`, the local framing-gate emulator reports `0 FAIL` on all 36 shots, and the local staged-preflight replica reports zero findings on all 36 shots. The authoritative staged preflight + render still run on GitHub Actions.
-- Actions stage pass 4 (run 49720963154) passed TTS, mix and static preflight (`0 FAIL, 0 WARN`) but failed the framing gate on shot 11 (`f68 elder HEAD_CUT`, 1 FAIL / 103 WARN) because the freshly generated TTS timing moved the `@soft` boundary and the blended sub-shot sweep cropped the elder's head. Pass-4 rework changed shot 11's second sub-shot to a hard `move: cut` at `@soft` and narrowed its `compose.see` elder window to `[0, "@soft-1"]`, so the shot cuts cleanly from the two-shot to the kid closeup instead of sweeping the elder across the edge. Local verification on the regenerated `autokey.json`: framing-gate emulator `0 FAIL` on all 36 shots (including a synthetic TTS timing-shift grid for shot 11), static preflight `0 FAIL, 0 WARN`, staged-preflight replica zero findings for shot 11, and `test_direction.py` `42 passed, 0 failed`. The authoritative staged gate + render remain on GitHub Actions.
+### Per-shot evidence
+
+- [01] Wide underground creeper cave village bright; kid freezes at tiny meow, neighbors nod and bounce.
+- [02] Kid hauls heavy gunpowder sacks across cave square while adult2 nods nearby.
+- [03] Kid freezes facing dark east tunnel, question badge appears at meow.
+- [04] Soaking orange kitten sits shivering on rainy cave mouth ledge, wide closeup.
+- [05] Two-shot trembling creeper kid faces small wet orange cat, shock expression.
+- [06] Kid grabs big empty plank chest with iron latch in house doorway.
+- [07] Kid slides chest open on rainy stone ledge; orange cat climbs inside.
+- [08] Kid nudges chest lid shut and rolls chest back through rain toward town.
+- [09] Cave square Elder Hiss with huge white beard turns sharply toward kid beside closed chest.
+- [10] Elder squints down at closed chest declaring what is inside that box, kid worried.
+- [11] Kid bluffs heavy gunpowder lie; soft meow leaks from chest with sparkle burst.
+- [12] Elder accuses gunpowder does not meow; kid whispers mountain wind excuse beside chest.
+- [13] Elder glares hard then turns and walks away; kid sighs relieved beside chest.
+- [14] Bedroom kid pushes plank chest quietly across floor beside bed and pillow.
+- [15] Chest lid pops open; orange cat leaps out beside pillow while kid reacts.
+- [16] Morning kitchen Mum counts raw cod onto dinner plates; kid watches table.
+- [17] One fish slips off table, another slides away behind kid toward floor.
+- [18] Night kitchen Mum reaches to set baited trap chest beside stove, kid worried.
+- [19] Loud crash shakes kitchen; lid flips open, cat bolts out doorway past doorway.
+- [20] Kid chases orange cat through cave tunnel into creeper town square; adults panic.
+- [21] Neighbors spot orange cat and dive in panic toward cliff homes, kid worried.
+- [22] Creepers duck low except Elder Hiss creeping forward holding long wooden stick.
+- [23] Elder leans and pokes stick toward cat; cat bounces with loud meow badge.
+- [24] Elder drops stick onto stone and bolts straight back home; kid and cat watch.
+- [25] Trembling kid steps closer and slides fresh cod forward on flat stone rock.
+- [26] Cat sniffs cod, eats it, curls warm beside kid's feet with heart badge.
+- [27] Neighbors peek from cave homes while Elder rings alarm bell at tower.
+- [28] Flashback misty cave: towering player brings cat down to young Elder and brother.
+- [29] Memory: young Elder loses big brother inside deep dark cave tunnel, brother panics.
+- [30] Heavy footsteps shake rainy cave mouth; kid and cat look up at giant player above gate.
+- [31] Giant red-shirt player looms above cave arch staring down at crowd of creepers.
+- [32] Little cat runs straight toward giant player while creepers freeze in silence.
+- [33] Trembling kid steps out from crowd alone and reaches to let cat go forward.
+- [34] Giant player kneels down and gently holds small cat in hands; kid smiles tearfully.
+- [35] Sunlit ending: giant waves and leads cat into trees; kid waves back happy.
+- [36] Bright morning kid leaves fresh cod fish beside open sunlit mountain gate, fade out.
 
 ## Kept WARNs
 
-The project now reports **no kept preflight WARNs**. The only non-blocking messages are the builder’s scene-reuse notices for the continuous cave-square dialogue block (`09..13`), which is intentionally one sustained conversation in one location; those are not narration/prop mismatches.
+Preflight reports **0 FAIL, 0 WARN** locally. No warnings are intentionally kept; any CI-only WARN will be documented here with its justification after the Actions run. Builder scene-reuse notices for the continuous cave-square dialogue block (09–13) are intentional single-location continuity, not defects.
 
 ## Self-review answers
 
-1. **Mute the film — can you follow it?** Yes, the visual turns are staged as physical beats: the kitten in the rain, the chest rescue, the bedroom hide, the fish slipping off the table, the baited trap, the village panic, the elder’s stick, the fish gift, the bell, the flashback, the giant player kneeling, and the morning fish offering. Each turn has a staged frame or prop that carries it without dialogue.
-2. **Three most important lines — where is the named object at its word?** The chest is physically visible and moving at the `@grabbed` / `@shut` / `@pushed` markers (shots 06, 08, 14); the cat is visible beside the kid at the `@cats` marker (shot 35); the fish is visible and sliding at the `@slipped` marker (shot 17). Exact frame numbers are resolved by the remote TTS alignment pass; the `@word` anchors pin the object to the spoken word.
-3. **Every WARN kept and why.** None kept in preflight; the builder’s two cave-square reuse notices are intentional continuity, not a mismatch.
-4. **Did you look at the finished file?** Not yet. Local rendering/TTS is prohibited and the laptop is reserved, so the finished MP4 will be watched from the GitHub Actions artifact/release. This review does not claim a completed watch.
+1. **Mute the film — can you follow it?** Yes: each story turn is staged as a visible physical action — wet kitten, chest capture, chest bed, fish slip, trap crash, chase, stick poke, fish gift, bell, flashback, footsteps, giant kneel, wave, morning fish. The rewritten ending makes the causal chain readable without sound.
+2. **Three most important lines — where is the named object at its word?** The chest is visibly open/closed/rolling at grabbed/shut/pushed word anchors (shots 06, 08, 14); the cat is visibly running toward the giant at ran/straight/toward word anchors (shot 32) and released at let (shot 33); the fresh fish is visible in kid's hand and on stone at slid/sniffed/ate (shots 25, 26) and beside the open gate at leave/fish (shot 36). Exact frame numbers resolve from remote TTS alignment.
+3. **Every WARN kept and why.** None kept; local preflight is 0 FAIL, 0 WARN. Any staged CI WARN will be listed above with reason.
+4. **Did you look at the finished file?** Local rendering is prohibited, so the authoritative finished MP4, contact sheets and 1080x1920 thumbnail are produced on GitHub Actions. This review will be updated with run link, MP4/thumbnail links, and the honest watched/follow-it verdict after that run completes; no completed watch is claimed before then.

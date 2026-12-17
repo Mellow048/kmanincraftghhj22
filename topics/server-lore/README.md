@@ -1,29 +1,36 @@
-# Server Lore — Wholesome SMP Story (`ServerLoreReference.mp4` 1:1 Standard)
+# Server Lore — Third-Person SMP Story (`He Kept Digging STRAIGHT DOWN..` Standard)
 
-Tell a heartwarming third-person story about a player's mysterious habit on a bright SMP server (`Mateo` style), the server's cruel misunderstanding, the sweet secret behind it, and the whole server rallying together in-game (**1:1 matching `ServerLoreReference.mp4`, `68.27s`, `server-shaders`**).
+Tell a short third-person story about a player with one clear emotional goal and one repeated in-game action on a bright SMP server. Reference: **`He Kept Digging STRAIGHT DOWN..` (64.9s, `server-shaders`)** — plain English, one rule, repeated visual gag, emotional phone calls, bedrock dead-end, parent reversal, clean warm payoff, story-locked subscribe CTA.
 
-**Length:** `60–110 s` (`65–85 s` sweet spot). **Template:** [`templates/server_lore_template.py`](../../templates/server_lore_template.py).
+**Length:** `55–95 s` (`60–80 s` sweet spot). **Template:** [`templates/server_lore_template.py`](../../templates/server_lore_template.py).
 
 ## Start here
 
 ```bash
-npm run new -- "Why This Player Only Crouched" --topic server-lore
+npm run new -- "He Kept Digging Straight Down" --topic server-lore
 ```
 
-## Exact 1:1 Reference Blueprint (`ServerLoreReference.mp4`)
+## Reference Blueprint (`He Kept Digging STRAIGHT DOWN..`)
 
 | Element | Reference Standard | Engine Tooling (`safecraft.py` / `autokey.py`) |
 |---|---|---|
-| **Vibrant SMP Spawn World** | Crisp bright daytime (`shader: "server-shaders"`), lively colorful spawn plaza with houses, trees, cobble trails, and personal cabins. | `Stage(sky="day")` + `ShotBuilder("server-lore")` |
-| **Floating Player Nametags** | Clean nametags (`Mateo`, `Owner`, `Sunny`, `Kai`) above heads so every character's role reads immediately. | `"hero": {"tag": "Mateo", ...}` in `figs` |
-| **In-Game `chatHud` Storytelling** | Translucent dark chat box bottom-left showing real SMP messages (`Mateo joined the game`, `<Kai> so rude`, `Mateo left the game`, live typing `Amigos_`). | `raw.chatHud = {"lines": [...]}` |
-| **Oak Signs + Floating `?` Clues** | Readable Oak signs at cabins (`Mi casa`) and rallying circles (`Hola Mateo!`, `Amigos <3`) plus floating `?` (`worldMarks`) when players stay confused. | `raw.signs` + `raw.worldMarks` |
-| **Natural Body Language & Tears** | Greeting `crouch` bobs (`n=2..3`), genuine head turns toward partners/signs (**ZERO `look: "cam"` spam!**), real crying `sad` -> `happy_tears` on face closeups (`ONLY` player mobs crouch). | `"acts": {"hero": [{"kind": "crouch"...}, {"kind": "expr", "expr": "happy_tears"}]}` |
-| **Rock-Steady Level Framing** | **`roll=0` enforced!** Clean medium `three_quarter`, `two_shot`, `over_shoulder` clue shots, `reaction_closeup` on tears, and `high_angle` reveal ONLY when revealing a whole plaza full of signs. | `ShotBuilder` + `cam_director.py` (`roll=0`) |
-| **Celebratory `<Subscribed>` Closer** | Warm reunion + shared group `crouch`/`wave` + `<Subscribed>` pill toast (`endToast`). | `raw.endToast = {"f": 16, "text": "Subscribed"}` |
+| **Hook (0–4.5s)** | Third-person rule break + emotional goal in one breath: *"This Minecraft kid broke the number one rule in the game and dug straight down. And he did it all just to find his dad."* Show the dig on Frame 0. | `Stage(sky="day")` + `ShotBuilder("server-lore")`, hero waking with pickaxe at the surface |
+| **One Clear Motivation** | Dad works far away; kid only sees him on a phone screen; kid hears digging straight down reaches the other side. Show phone calls at night as a repeated visual anchor. | `figs` with `tag`, `holds` pickaxe, `props` phone, night↔day lighting swaps |
+| **Repeated Visual Gag** | Dig straight down → fall in lava → lose everything → restart → lava again, again, again. Montage of 3–4 fast tries, same blocking rhythm, each deeper than the last. | Short `sub_shots`/cues; `lava` cells, respawn/poof, `expr` acts as gate labels only; real motion: jump, fall, swim in lava |
+| **Plain-English Rule** | A player explains the rule in one sentence (`you never dig straight down because you can't see what's under you`), then shows it happening. | Narrator line 2–3 cues max; visual consequence immediate |
+| **Escalation + Dead End** | Deeper and deeper → pickaxe hits **bedrock** (the one block nobody can break). Quiet beat: he doesn't call dad tonight because he has nothing left to tell him. | Deep cave set, bedrock floor, pickaxe swing, held pause, phone unheld/put down |
+| **Reversal + Payoff** | Dad joins the world for the first time (`has never played Minecraft`), doesn't know the rule, digs straight down too — lands right next to his son. Warm reunion shown physically (sand/stone breaks, drop in, landing, hug/lantern). | Second character skin, new dig shaft, falling blocks/particles, arrival beside hero, `fade` to warm light |
+| **Story-Locked CTA** | One line: *"So subscribe if you love your dad."* No mid-story CTA. | `raw.endToast`, final 1–2 cues only |
 
 ## Required Reading & Audit Flow
 
-1. [`SCRIPT.md`](SCRIPT.md) — 7-beat wholesome SMP spine matching [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md).
-2. [`templates/server_lore_template.py`](../../templates/server_lore_template.py) — runnable 1:1 starter with `tag`, `chatHud`, `signs`, `worldMarks`, and `endToast`.
-3. Run `nice -n 15 npm run stage -- <slug>` -> `nice -n 15 ionice -c3 npm run smoke -- <slug>` -> inspect **every** `out/smoke/<slug>/sheet*.png` via `read_file` against `narration.md` until **100/100**, then `python3 scripts/ship_check.py <slug>`.
+1. [`SCRIPT.md`](SCRIPT.md) — 7-beat third-person spine and plain-English voice rules.
+2. [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md) — reference transcript study + the older wholesome-SMP references as secondary.
+3. [`SHOTS.md`](SHOTS.md) — camera/blocking grammar (repeated dig montage, scale, night calls, bedrock quiet, reversal).
+4. Run `nice -n 15 npm run stage -- <slug>` -> `nice -n 15 ionice -c3 npm run smoke -- <slug>` -> inspect **every** `out/smoke/<slug>/sheet*.png` against `narration.md` until **100/100**, then `python3 scripts/ship_check.py <slug>`.
+
+## Hard Rules
+- **Vanilla faces only.** Never rely on painted expression overlays; act with head/body motion, pose, camera cuts, held props, lava/bedrock/particles and lighting. Keep `expr` acts if a gate requires them, but the picture must read without them.
+- **Narration = visual action.** Every named thing (pickaxe, lava, phone, bedrock, dad, shaft) is on screen at `@word`. No narration describing an unseen action.
+- **No stiff scenes.** Every beat has a physical action or camera move; montage repeats with variation; silent beats use a held shot with body acting (look up, drop pickaxe, sit) — never statues.
+- **One concept, three moves.** Establish, repeat (with escalation), reverse. Cut any line that does not advance the goal, the obstacle, or the relationship.

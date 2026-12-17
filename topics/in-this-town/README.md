@@ -48,6 +48,14 @@ goes into a new one.
 - **Classic Mode B (Secondary):** Vanilla MC twist shorts (Monster Village, Piglins, Endermen) remain documented in [`reference/`](reference/README.md) only when explicitly requested.
 - **Visual Craft & Hygiene:** Use [`TownRuleProps.tsx`](../../src/minecraft/TownRuleProps.tsx) (`soulFlames`, `tethers`, `wallClocks`) + `cracks` + `waves` + `bursts` + `BellSpec`. Zero `CAST_POP`, zero `SCENE_REUSE` (`2–3` uses max per spot depending on the scene), zero non-player `crouch` (only players crouch!), zero `BACKWARD_ARM`, continuous `cam_director.py` flight (`maxCuts: 3`), `<= 2:58` ceiling, `"compose": {"see": [...]}` (`0 FAIL` on `mcq.py gate`), and visual still check before cloud render.
 
+
+## Reference Standard (2026-12-17)
+
+Read the compact study in [`WHY-IT-WORKED.md`](WHY-IT-WORKED.md) (*They Pull The Ladder UP When The Giant Comes*, 149.5s):
+rule + personal stake in the first 4s, physical scale, wound→mirror, ticking clock + silence, hero moving through
+space, re-framing discovery, hard choice ending. Never copy the premise. Faces are vanilla skins only — act with
+body/camera/light/props, never painted expression overlays.
+
 ## Reading path
 
 1. **After routing from [`AGENTS.md`](../../AGENTS.md), read [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md) FIRST (canonical story/idea standard + reference floor + Earned Ending Ledger), then [`MASTERPROMPT.md`](MASTERPROMPT.md) and this topic guide**, plus [`STORYTELLING-MAP.md`](../../docs/retention/STORYTELLING-MAP.md) & [`CAMERA-MAP.md`](../../docs/retention/CAMERA-MAP.md) (always build a touching, wholesome story with a genuinely earned ending — never spam `"nobody knows why"` and never force a happy ending).

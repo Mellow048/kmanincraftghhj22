@@ -144,3 +144,15 @@ each ends on a loop line rather than a cliffhanger (the owner's one-shot rule), 
 
 Every one of these is written to the same skeleton: a rule the town obeys, a hero who is the exception, a custom he
 misreads, three to five concrete plants, a threat from outside, one brave act, a list, a re-read, a loop.
+
+## Reference Study — *They Pull The Ladder UP When The Giant Comes* (149.5s, 2026-12-17)
+
+Study structure only; never copy the ladder/giant premise, lines, or names.
+- **0–4.5s hook = weird town rule + personal stake now:** "they pull the ladder up when the giant comes... Last night, it was me and mom."
+- **Scale is physical:** rock "50 houses tall", giant head above clouds, foot as wide as the town, cloud layer, trees on shoulders. Build/show size; don't explain it.
+- **Wound → mirror:** father saves Mrs. Pell, is left below; 11 years later hero and mom save the baker's girl and are left below. 2–3 concrete details (300 people step back, five men hold mom's arms, only his hat left).
+- **Ticking clock + silence:** "giant had not taken one step yet" → ground jumps → long pause → another step. Let held shots breathe.
+- **Hero acts through space:** runs AT the giant, jumps on its foot, climbs its body with ropes/vines. No standing still reciting lore.
+- **Discovery re-frames everything:** giant is asleep, never knew the town was there; vines steer it. Earlier horror becomes solvable.
+- **End on a hard choice, not a slogan:** step over or step on them; "My arms are shaking and I have not decided yet." If using a wholesome ending, it is now the earned-earning ledger in WHOLESOME-STORY-CRAFT.md.
+- **Reject:** narration naming unseen things, static plaza lecturing, 3x rule restatement, cost-free happy ending, painted cartoon faces (vanilla skins only — act with body/camera/light/props).
