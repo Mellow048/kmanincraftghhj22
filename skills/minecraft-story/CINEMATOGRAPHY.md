@@ -56,12 +56,5 @@ Dibaca sutradara sebelum S3 dan S5. Batas yang tidak boleh dilanggar ada di `RUL
 | zoom / crash / punch | zoom = perhatian; crash = kejut; punch = beat, lelucon, pukulan (mulai di kata) |
 | dolly_zoom | ngeri, sadar tiba-tiba (sekali per video cukup) |
 | handheld | tegang, sudut pandang tokoh |
-
+- **Reference grammar (2026-12-17):** stage scale physically (tall/deep sets, tiny crowd), vary repeated montage beats (depth/light/angle), hold quiet beats (1.5–2.5s) on body acting, give discovery/reversal the strongest new angle; faces vanilla, emotion via distance/eyeline/prop/light.
 Prinsip mana pun boleh dilanggar kalau beat-nya menuntut.
-
-## Reference Visual Grammar (2026-12-17)
-- **Scale is staged, not narrated:** tall rock/tower, huge foot, deep shaft/cavern, tiny crowd at edge — use wide/low/high shots and established set geometry; show size before naming it.
-- **Repeated beats vary visually:** a montage (lava tries, failed climbs, calls at night) repeats the action with changed depth/lighting/angle/blocking; never reuse identical frames.
-- **Quiet beats hold with body acting:** pickaxe hitting bedrock, lowered tool, sitting/looking down, walking away — 1.5–2.5s held shot with a visible action beats a statue.
-- **Discovery/reversal gets the strongest new angle:** giant's sleeping face, parent landing beside kid, two-shot reveal — new angle + enough hold to read.
-- **Vanilla faces:** emotion comes from distance, eyelines, head turns, posture, hands, props, particles and light — not painted overlays.

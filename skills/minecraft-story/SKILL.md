@@ -17,6 +17,12 @@ Two new owner references set the floor: `topics/in-this-town/WHY-IT-WORKED.md` (
 - **Show emotion vanilla-style:** faces are vanilla Minecraft skins — NEVER painted cartoon eye/mouth overlays. Act with head turns, posture, hands, props, particles, weather/lighting, camera distance, cuts and pauses. Keep `expr` acts for gates if needed, but the mute picture must read.
 - **Payoff = earned reversal/setup-payoff:** dead ends and rituals planted earlier must visibly pay off; end on the relationship/choice, then one story-locked CTA in the final beat only.
 
+## Gates (storyboard pipeline) & Single-Pass Pipeline
+
+If the user runs the storyboard agents (`mc-builder`, `mc-keyer`, `sound-designer`), the two approval gates remain
+**GATE STORYBOARD** (blocking + cards approved before keying) and **GATE DRAFT** (keyed draft verified before final
+render). The single-pass pipeline below is the fast path; both obey the same Reference Quality Bar and RULES.md.
+
 ## Single-Pass Zero-Babysitting Pipeline
 
 1. **Read Topic Benchmark & Template First** (`in-this-town` / `explainer` / `server-lore`). Never improvise topic structure from memory.

@@ -1,6 +1,6 @@
 # RULES
 
-## Hard Engine & Story Limits (`safecraft.py`, `preflight.py`, `ship_check.py`)
+## HARD LIMITS — Engine & Story (`safecraft.py`, `preflight.py`, `ship_check.py`)
 
 1. **Ground & Collisions:** Feet sit solidly on terrain (`FLOAT` / `SUNK` / `CLIP` banned). Camera never enters solid voxels (`CAM_SOLID`) or live actor bodies.
 2. **Natural Eyelines (Ban Both `BACK_TO_CAMERA` and `look: "cam"` Spam):** Characters must face the camera half-plane on frontal shots (`BACK_TO_CAMERA` fails preflight) AND look naturally at their scene partner (`"look": "other"`), active prop/sign (`"look": [x,y,z]`), or walking path. **NEVER force `"look": "cam"` across non-closeup shots** (`>50%` fails `--strict` as `look='cam' stalker spam`); reserve `"look": "cam"` strictly for fourth-wall explainers or quiet emotional `face_closeup`/`reaction_closeup`.
