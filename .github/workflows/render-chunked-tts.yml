@@ -119,7 +119,7 @@ jobs:
           COMP: ${{ inputs.composition }}
           AUDIT_ONLY: ${{ inputs.audit_only }}
         run: |
-          node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=2
+          node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3
           if [ "$AUDIT_ONLY" != "true" ]; then
             python3 scripts/ci_gate.py "$COMP"
           fi
@@ -163,7 +163,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "projects/$SLUG/audio" "projects/$SLUG/anim/shots.json" "projects/$SLUG/anim/autokey.json" "projects/$SLUG/sets"
           git diff --cached --quiet || git commit -m "chore: generated audio and timing for $SLUG"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          # Another writer can land docs commits while the 20+ minute smoke audit runs.
+          # Rebase onto the current tip and retry the push so that race never discards the run.
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME" || { git rebase --abort || true; exit 1; }
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then pushed=1; break; fi
+            sleep $((attempt * 3))
+          done
+          [ "$pushed" = "1" ] || { echo "could not push generated files after retries" >&2; exit 1; }
           echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Split into chunks
@@ -171,7 +180,7 @@ jobs:
         id: plan
         env:
           COMP: ${{ inputs.composition }}
-        run: node scripts/render-plan.mjs "$COMP" --scale 1
+        run: node scripts/render-plan.mjs "$COMP" --scale 1 --chunk 180 --max 20
 
   render:
     name: Frames ${{ matrix.from }}-${{ matrix.to }}
