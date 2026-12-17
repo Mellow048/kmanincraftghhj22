@@ -70,4 +70,6 @@ Every day shy Milo digs a hidden room under the middle of spawn and hides there 
 - [27] Day spawn wide: Milo, Kai, owner and friends wave and thumbs-up; the "Subscribed" end toast appears at frame 16 with the final CTA.
 
 ## Final Render
-- Pending (render workflow running; update after completion with file, ffprobe, size, and commit).
+- Delivered: `renders/the-player-who-dug-a-hole-in-spawn.mp4` (1080x1920, 30fps, H.264 High + AAC 192k, 1864 frames, 62.13s, 73.96 MB) on branch `film/sl-mole-hole`, commit `c71a3409`.
+- Rendered as 20 parallel GitHub Actions 3D chunks via `render-preview.yml` (scale 0.75 = 810x1440, concurrency 4, runs `50005508892`–`50005528666`), assembled with `concat` filter, Lanczos-upscaled to 1080x1920, and muxed with the final `audio/mix.mp3`; frame counts verified per chunk (sum 1864) and sampled final frames inspected.
+- Thumbnail: `thumbnails/thumb_the_player_who_dug_a_hole_in_spawn.png` (1080x1920).
