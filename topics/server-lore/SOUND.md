@@ -7,6 +7,8 @@
 
 `scripts/sound.py` natively supports per-section `"track"` switching inside `music.sections` with automatic **0.5s smooth crossfades** and starts each new track cue freshly at its musical entrance!
 
+> **New reference sound shape (2026-12-17):** hook hit on Frame 0 → rhythmic fail-montage SFX (repeatable family, varied pitch) → ritual message/call pings → deliberate silence/minimal bed on the dead-end beat (lower tool clank, hold quiet) → warm swell on the parent/reversal payoff → final CTA. Use Minecraft-native SFX for every named action; don't bury dialogue.
+
 ---
 
 ## Example Multi-Track `sound.json`

@@ -34,7 +34,7 @@ Lanjut di tiap gate cukup: `lanjut` / `revisi: ...`.
 
 | File | Isi |
 |---|---|
-| `SKILL.md` | alur S0–S8, dua gate (STORYBOARD, DRAFT) |
+| `SKILL.md` | alur pipeline + standar kualitas referensi terbaru (2026-12-17) |
 | `RULES.md` | HARD LIMITS (satu-satunya daftar), format SCRIPT.md, originality sebagai info |
 | `CINEMATOGRAPHY.md` | prinsip kamera, ukuran shot, transisi, komposisi 9:16, kapan tiap gerak autokey |
 | `VOICE.md` | suara script yang diinginkan (hanya untuk script tulisan Claude) |

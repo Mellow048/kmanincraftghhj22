@@ -1,69 +1,20 @@
 # Server Lore Directing & Camera Playbook (`SHOTS.md`)
 
-> Built on `ShotBuilder("server-lore")` (`scripts/safecraft.py`) + `Stage` (`templates/reusable/`) + `cam_director.py` (`cameraStyle: "server-lore"`, `shader: "server-shaders"`). Matches [`ServerLoreReference.mp4`](REFERENCE-SCRIPTS.md) 1:1.
+> Built on `ShotBuilder("server-lore")` (`scripts/safecraft.py`) + `Stage` (`templates/reusable/`) + `cam_director.py` (`cameraStyle: "server-lore"`, `shader: "server-shaders"`). Primary reference: **`He Kept Digging STRAIGHT DOWN..`** (`REFERENCE-SCRIPTS.md`). Structure and craft only — never copy plot/lines/names.
 
----
+## Reference shot grammar
+1. **Frame 0 = forbidden action in progress.** Pickaxe hits dirt/blocks fly, tower rises, player already mid-habit. No logo, no establishing pan, no talking-head setup. Subjects large and readable (`three_quarter`/`medium`); nametags and `chatHud` give instant SMP context.
+2. **Scale & depth change:** vertical shaft/cavern/tower cross-sections, high angles looking down, close tool shots — show how deep/high/far the goal is with real set layers (surface → stone → deepslate → lava → bedrock). Match narration's named place/object on every cue (`subject` on the object/place, not locked on a face).
+3. **Repeated failure montage:** 3–4 quick beats with the same visual rhythm but different depth/light/angle (lava brighter/deeper, fall faster, blocks scatter). Each try has a clear physical consequence (fall, poof, respawn at surface); never reuse identical framing.
+4. **Ritual beat:** nighttime message/phone-call spot (warm glow, same staged place each time, e.g. sitting on a block with chatHud/phone). Earliest version shows hope (reporting progress); later empty-handed version lands harder. Keep camera/tag continuity so it reads as a routine.
+5. **Dead end + quiet:** tool hits the unbreakable block (bedrock/barrier) with a dead clank; hold 1.5–2.5s on body acting — lowering the tool, sitting, looking down, no message sent. No music/FX clutter; the silence is the beat.
+6. **Reversal:** the other character joins (new skin + nametag appears), does the exact same forbidden action, breaks through/lands right beside the hero. Cut: close on hero looking up → wide of both in the lit space → warm physical gesture (reach/hand on shoulder/held lantern).
+7. **Payoff + CTA:** final frame clean and warm, both characters together; one story-locked `endToast` CTA line only in the final 1–2 cues. No mid-story subscribe prompt.
 
-## 1. Visual Rules That Keep Viewers Locked
-
-1. **Frame-0 Habit Inside the Plaza (`<= 8m`):** Open `Shot 01` tightly (`three_quarter`) on the protagonist performing the strange habit right inside a dressed SMP spawn plaza (`build_smp_spawn_plaza(...)`) with 3D `tag` nametags and live `raw.chatHud`.
-2. **Real Physical Motion & Readable Clues:**
-   - Every walk inside a set uses `figs["hero"] = {"walk": {"via": ["prev", [x, y, z]], ...}}` or `walk_path(...)` (`>= 0.30m` displacement — never `cut`-less teleports `> 1.0m` or `0.05m` snaps).
-   - Never leave non-closeup shots with only `expr`/`badge`: pair emotions with physical acting (`crouch`, `wave`, `point`, `nod`, `headDrop`, `wipeBrow`, `thumbsUp`, `villagers_dance_joy`).
-   - *"Opened a chest"* MUST animate `raw["chests"]` (`chest_open_jump` or `open`); *"put a sign"* MUST place `raw["signs"]` cleanly visible in frame; *"crouch"* MUST animate `{"kind": "crouch", "f": ..., "len": ..., "n": 2}`.
-   - If the story has an IRL gamer desk moment, use `desk_computer_play(...)` (built-in 3D `DeskComputer` + configurable `chatUser`/`chatText` or neutral screen).
-3. **Face Reaction Closeups Safely (`dist <= 2.2m`):** On `shot="reaction_closeup"` (`subject="face:hero"`), if `hero` looks at another actor (`look="owner"`), keep `owner` within **`2.2m`** (or use `two_shot` / `over_shoulder`!) so preflight never flags far side-glancing.
-
----
-
-## 2. Exact `ShotBuilder("server-lore")` Beat Pattern
-
-```python
-from safecraft import ShotBuilder, Stage
-from reusable import build_smp_spawn_plaza, villagers_dance_joy
-
-# Staggered colorful SMP cottages + cobble plaza + trees:
-st, spots = build_smp_spawn_plaza()
-Stage.write_variant(sets_dir, "spawn", st.build_voxel("spawn"), backdrop_seed=77)
-
-# Spoken beat with chatHud, sign proof, and genuine emotions:
-sb.add_shot(
-    "03",
-    set_name="spawn",
-    cut=True,
-    subject="owner",
-    shot="over_shoulder",
-    elevation=6,
-    figs={
-        "owner": {"at": [11.2, 0.0, 4.6], "facing": 0, "tag": "Owner", "look": [12.4, 1.2, 1.2]},
-        "hero": {"at": [12.8, 0.0, 4.8], "facing": 40, "tag": "Mateo", "look": "owner"},
-    },
-    acts={
-        "owner": [{"kind": "badge", "f": 14, "len": 36, "badge": "!"}, {"kind": "expr", "f": 18, "expr": "shock"}],
-        "hero": [{"kind": "expr", "f": 8, "expr": "sad"}],
-    },
-    raw={
-        "signs": [{"at": [12.4, 0.0, 1.2], "facing": 0, "text": "Mi casa", "w": 1.9, "h": 0.9, "post": 1.4, "planks": "block/oak_planks", "lit": [[0, 0.95]]}],
-        "chatHud": {"lines": [{"f": 10, "sender": "Owner", "senderColor": "#ffd84d", "text": "he only speaks Spanish!"}]},
-    },
-)
-```
-
----
-
-## 3. Clean Ending & Incremental Patching
-
-- Close warmly with group reunion (`villagers_dance_joy` or synced `crouch`/`wave`/`thumbsUp`) + `raw={"endToast": {"f": 16, "text": "Subscribed"}}` — never spam `Subscribed` early in the middle of conflict!
-- Starter template: [`templates/server_lore_template.py`](../../templates/server_lore_template.py) · Copy-paste presets: [`templates/RECIPES.md`](../../templates/RECIPES.md).
-- To fix specific timestamps after cloud render without re-rendering untouched footage, pass `frames` (`0-1694,2102-2317`) to `.github/workflows/render.yml` and splice via [`scripts/patch_glue.py`](../../scripts/patch_glue.py).
-
-## Reference Shot Grammar (`He Kept Digging STRAIGHT DOWN..`)
-
-- **Frame 0:** action already in progress (pickaxe hits grass/dirt, blocks break). No logo, no establishing pan.
-- **Scale contrast:** vertical shaft cross-sections / high angle looking down the dig, then close on pickaxe and face reaction. Show depth with layers of stone, deepslate, lava, bedrock.
-- **Repeated gag montage:** 3–4 quick beats, same framing family but different depth/lighting; each attempt ends in a clear failure (lava bright orange, item scatter/poof, respawn at surface).
-- **Night calls:** warm phone glow against dark room/sky; kid sitting on blocks, phone near ear; dad shown as a nametag/phone contact portrait or a distant player silhouette working. Keep the same staged spot as a ritual → later empty-handed version hits harder.
-- **Dead end quiet:** pickaxe hits bedrock with a dead clank; camera holds on the unbreakable block; kid lowers pickaxe, sits/looks down; no call. Let 1.5–2.5s of quiet body acting carry it.
-- **Reversal:** parent character joins (nametag appears, new skin), stands at the surface with no gear, breaks the same rule, shaft opens, falls/lands beside kid. Cut to kid looking up, then wide of both in the lit tunnel.
-- **Payoff:** warm light on both characters, small physical gesture (hand on shoulder / lantern placed / pickaxe lowered), final frame is clean for CTA/endToast.
-- **Faces:** vanilla skins. No painted cartoon overlays; sell emotion with camera distance, head tilts, held props, lighting, particles and pacing.
+## Motion & camera rules
+- **No stiff shots:** every shot has deliberate body acting (walk, run, mine, place, jump, fall, point, present, sit, headDrop, reach, wave) and/or camera movement; use `walk_path`/`run_path` for travel, `sub_shots` to cut on `@word` when a cue has two beats. Never leave actors as statues.
+- **Every spoken noun/verb is on screen at or before `@word`:** pickaxe, lava, message/chat, bedrock, parent character, tower/shaft. Animate real state changes (props, held items, block breaks/particles, falls, doors/chests) rather than only `expr`/`badge`.
+- **Camera:** rock-steady level framing (`roll=0`); change framing every 2–3s; contrast scale (wide/high for depth, tight closeup for tool/face reaction); save the strongest new angle for the discovery/reversal.
+- **Faces stay vanilla:** no painted expression overlays. `expr` acts are gate labels only; emotion comes from body/head acting, distance, eyelines, held props, particles, lighting and cuts.
+- **Sets:** distinct variants for surface / deep layers / night ritual / payoff (never one flat plaza for all beats). Build real depth/height and keep actors on valid standing spots (`anchor`/`prev`), feet solid, no clipping.
+- **Zero narration-video mismatch:** inspect every smoke sheet against `narration.md` and fix before render. If a frame doesn't show the word, restage it.
