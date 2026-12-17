@@ -64,7 +64,7 @@ def add(sb) -> None:
         card="Night: hero braced on the post, girl in the water, planks cracking under him, town gasping",
         figs={
             "hero": {"at": [2.45, 1.0, 2.45], "facing": 20, "look": "girl"},
-            "girl": {"at": [2.0, -0.9, 3.7], "facing": 180, "look": "hero"},
+            "girl": {"at": [2.0, -0.9, 3.7], "facing": -75, "look": "hero"},
             **{k: dict(v) for k, v in town30_figs.items()},
         },
         acts={
@@ -159,15 +159,15 @@ def add(sb) -> None:
             },
             "girl": {
                 "at": [2.0, -0.9, 3.7],
-                "facing": 180,
+                "facing": -80,
                 "look": "hero",
                 "keys": [
-                    {"f": 0, "at": [2.0, -0.9, 3.7], "facing": 180},
-                    {"f": "@held", "at": [2.0, -0.9, 3.7], "facing": 180},
-                    {"f": "@dragged-20", "at": [1.2, -0.75, 3.55], "facing": 170},
-                    {"f": "@dragged-10", "at": [0.45, -0.45, 3.0], "facing": 110},
-                    {"f": "@dragged-4", "at": [0.42, -0.1, 1.1], "facing": 180},
-                    {"f": "@dragged", "at": [0.8, 0.0, -0.45], "facing": 180},
+                    {"f": 0, "at": [2.0, -0.9, 3.7], "facing": -80},
+                    {"f": "@held", "at": [2.0, -0.9, 3.7], "facing": -80},
+                    {"f": "@dragged-20", "at": [1.2, -0.75, 3.55], "facing": -75},
+                    {"f": "@dragged-10", "at": [0.45, -0.45, 3.0], "facing": -85},
+                    {"f": "@dragged-4", "at": [0.42, -0.1, 1.1], "facing": -30},
+                    {"f": "@dragged", "at": [0.8, 0.0, -0.45], "facing": -35},
                     {"f": "@dragged+10", "at": [0.8, 0.0, -0.45], "facing": -35},
                     {"f": "end", "at": [0.8, 0.0, -0.45], "facing": -35},
                 ],
