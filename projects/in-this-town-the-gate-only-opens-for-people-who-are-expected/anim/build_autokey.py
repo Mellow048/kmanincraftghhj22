@@ -307,7 +307,7 @@ def build_autokey(proj_dir: Path) -> None:
             {"kind": "expr", "f": 4, "expr": "happy"},
         ]},
         props=[{"item": "fx:chalk", "heldBy": "bren"}],
-        sub_shots=subs("three_quarter", "prop_closeup", "bren"),
+        sub_shots=subs("three_quarter", "medium", "bren"),
         raw={
             "cam": cam2([9.1, 1.88, 6.9], [10.95, 1.5, 0.35], 58,
                         [9.2, 1.88, 7.05], [10.95, 1.5, 0.35], 56),
@@ -560,8 +560,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("two_shot", "medium", "two:hero,bren"),
         raw={
-            "cam": cam2([10.8, 1.68, 5.4], [12.4, 1.25, 0.8], 52,
-                        [10.85, 1.68, 5.55], [12.4, 1.25, 0.78], 50),
+            "cam": cam2([10.8, 1.68, 5.4], [12.1, 1.25, 0.8], 58,
+                        [10.85, 1.68, 5.55], [12.1, 1.25, 0.78], 56),
             "tags": ["_scene"],
             "texts": tx(header=True, names=True, finn=True),
             "blockProps": board_props("raised") + [

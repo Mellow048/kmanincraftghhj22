@@ -497,7 +497,7 @@
       "elevationTo": 4
      },
      {
-      "shot": "prop_closeup",
+      "shot": "medium",
       "move": "cut",
       "subject": "bren",
       "start": "mid",
@@ -5503,11 +5503,11 @@
        5.4
       ],
       "look": [
-       12.4,
+       12.1,
        1.25,
        0.8
       ],
-      "fov": 52,
+      "fov": 58,
       "ease": "inOut"
      },
      {
@@ -5518,11 +5518,11 @@
        5.55
       ],
       "look": [
-       12.4,
+       12.1,
        1.25,
        0.78
       ],
-      "fov": 50,
+      "fov": 56,
       "ease": "inOut"
      }
     ],
