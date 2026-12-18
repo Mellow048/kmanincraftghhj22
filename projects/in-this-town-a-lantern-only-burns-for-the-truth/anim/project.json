@@ -1,0 +1,37 @@
+{
+  "slug": "in-this-town-a-lantern-only-burns-for-the-truth",
+  "topic": "in-this-town",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/in-this-town-a-lantern-only-burns-for-the-truth",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownALanternOnlyBurnsForTheTruth",
+  "comp60": "InThisTownALanternOnlyBurnsForTheTruth-60",
+  "sections": {
+    "1": [
+      "01",
+      "40"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "mira": "wide/itt_girl",
+    "dad": "wide/mv_hero",
+    "nbm": "wide/server_friend_a",
+    "nb3": "wide/server_friend_c"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}

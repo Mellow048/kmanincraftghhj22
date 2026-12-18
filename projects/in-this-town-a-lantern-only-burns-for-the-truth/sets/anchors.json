@@ -1,0 +1,138 @@
+{
+  "defaultSet": "home-dusk",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "home-dusk",
+    "02": "home-dusk",
+    "03": "home-dusk",
+    "04": "home-dusk",
+    "05": "home-dusk",
+    "06": "home-dusk",
+    "07": "home-dusk",
+    "08": "home-dusk",
+    "09": "home-dusk",
+    "10": "home-dusk",
+    "11": "home-dusk",
+    "12": "home-dusk",
+    "13": "home-dusk",
+    "14": "home-dusk",
+    "15": "home-dusk",
+    "16": "mine-road-night",
+    "17": "mine-road-night",
+    "18": "mine-road-night",
+    "19": "mine-road-night",
+    "20": "square-night",
+    "21": "square-night",
+    "22": "square-night",
+    "23": "square-night",
+    "24": "square-night",
+    "25": "square-night",
+    "26": "square-night",
+    "27": "square-night",
+    "28": "square-night",
+    "29": "square-night",
+    "30": "square-night",
+    "31": "square-night",
+    "32": "mine-tunnel",
+    "33": "mine-tunnel",
+    "34": "mine-tunnel",
+    "35": "mine-tunnel",
+    "36": "mine-tunnel",
+    "37": "mine-road-night",
+    "38": "mine-road-night",
+    "39": "mine-road-night",
+    "40": "mine-road-night"
+  },
+  "spots": {
+    "porch_hero": [
+      2.9,
+      0.0,
+      2.6
+    ],
+    "porch_mira": [
+      3.75,
+      0.0,
+      3.05
+    ],
+    "porch_lantern": [
+      4.5,
+      1.02,
+      3.2
+    ],
+    "porch_star": [
+      5.5,
+      1.5,
+      3.12
+    ],
+    "house_door": [
+      0.5,
+      0.0,
+      0.4
+    ],
+    "road_start": [
+      0.0,
+      0.0,
+      3.6
+    ],
+    "mine_mouth": [
+      0.0,
+      0.0,
+      0.2
+    ],
+    "mine_mira": [
+      0.0,
+      0.0,
+      -5.2
+    ],
+    "square_hero": [
+      1.2,
+      0.0,
+      4.2
+    ],
+    "square_elder": [
+      -1.5,
+      0.0,
+      4.6
+    ],
+    "square_crowd_l": [
+      -3.8,
+      0.0,
+      3.2
+    ],
+    "square_crowd_r": [
+      4.2,
+      0.0,
+      3.4
+    ],
+    "tunnel_mira": [
+      3.22,
+      0.0,
+      -3.4
+    ],
+    "tunnel_hero": [
+      2.0,
+      0.0,
+      -2.7
+    ],
+    "tunnel_entrance": [
+      0.0,
+      0.0,
+      3.4
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
