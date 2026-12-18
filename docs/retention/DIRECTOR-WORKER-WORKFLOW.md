@@ -53,14 +53,20 @@ python3 scripts/nim_worker.py --dry-run --task "..."
 
 ## Production loop
 1. **Director** writes the scoped task and attaches only the relevant files. Worker returns findings/patch suggestions.
-2. **Director** applies edits itself, then runs all allowed local static checks:
-   - `python3 scripts/preflight.py <slug> --strict`
-   - `python3 scripts/test_direction.py`
-   - `npm run typecheck` and `CHECK_SCOPE=<CompId> npm run check`
-   - project geometry/head-box checks as needed (no local render/TTS/mix/smoke/stage).
-3. If local gates are clean and the director is genuinely confident the story/frames are strong, **director pushes `main` and dispatches GitHub Actions**. Do not call Qwen early.
+2. **Director review gate before Qwen (mandatory):** the director — not the worker or Qwen — is accountable for everything handed to Qwen. Before pushing/dispatching CI, the director must personally:
+   - read **every worker response** and verify its claims against the actual files/diff; never paste worker output blindly or act on unverified guesses;
+   - inspect the final `git diff` and check that every prior Qwen defect (shot ids + fixes) is actually addressed, with no unrelated or unverified edits;
+   - inspect the latest available CI smoke sheets/artifact (or existing positive evidence) and never claim frames you have not seen; for a brand-new film, local static gates + CI smoke/`ci_gate.py` are the pre-Qwen check, and after any Qwen FAIL the director must read `out/qwen-critic/<slug>.json` + artifact sheets before re-dispatching;
+   - run all allowed local static checks and confirm the per-shot `review.md` evidence is truthful:
+
+     - `python3 scripts/preflight.py <slug> --strict`
+     - `python3 scripts/test_direction.py`
+     - `npm run typecheck` and `CHECK_SCOPE=<CompId> npm run check`
+     - project geometry/head-box checks as needed (no local render/TTS/mix/smoke/stage).
+
+3. **Director** applies all edits itself. If local gates are clean and the director has genuinely reviewed the work and is confident the story/frames are strong, **director pushes `main` and dispatches GitHub Actions**. Do not call Qwen early or delegate judgment to a worker.
 4. CI runs cloned TTS/alignment/mix (cached across retries by content hash), stage, verify contract, smoke audit + `ci_gate.py`, then **Qwen**. Only Qwen PASS proceeds to commit/chunk render/publish.
-5. If Qwen returns FAIL, feed its blocking defects back to the director + one worker, fix, re-run local gates, push, and dispatch again. Never bypass Qwen or render without PASS.
+5. If Qwen returns FAIL, feed its blocking defects back to the director + one worker, fix, re-run the director review gate + local gates, push, and dispatch again. Never bypass Qwen or render without PASS.
 
 ## Sending work to the Qwen critique model (all agents)
 Qwen (`qwen/qwen4-35b-a3b`) is the only pre-render critique model; mini-workers are scoped text/code helpers and do not see frames.
@@ -68,7 +74,7 @@ Qwen (`qwen/qwen4-35b-a3b`) is the only pre-render critique model; mini-workers 
 2. **Critique-only in CI:** `gh workflow run qwen-critic.yml --ref main -f slug=<slug> -f composition=<CompId>` renders fresh smoke sheets in Actions and uploads `out/qwen-critic/` + sheets as `qwen-critic-<slug>` artifacts.
 3. **What gets sent automatically:** narration, `anim/build_autokey.py`, `sets/build_sets.py`, `review.md`, compact `anim/autokey.json` camera specs, owner reference docs, and all smoke sheets in batches of ≤4 images/call (NIM rejects 5+ images with HTTP 422; 1600px JPEG sheets; brief low-effort thinking + live RPM-budget prompt, strict JSON). Batch max_tokens is 6144, final synthesis 8192.
 4. **Local checks:** `python3 scripts/nim_critic.py <slug> --dry-run` (no API call) validates batching. Live local diagnosis is allowed only against CI-produced sheets via `--audit-dir <extracted>/out/smoke/<slug>`; never run local smoke/stage/render/TTS. Never hand-call NIM or send >4 images to bypass the script.
-5. **After a verdict:** report lives at `out/qwen-critic/<slug>.json` (CI artifacts `audit-<CompId>` / `qwen-critic-<slug>`). Every batch visual defect blocks PASS; PASS evidence must cite shots observed in batch reports. `WAITLISTED` exits nonzero in render workflows without API spend — retry later. Fix all defects (including `[STORY]` below-reference failures), rerun local static gates, push, and dispatch again.
+5. **After a verdict:** report lives at `out/qwen-critic/<slug>.json` (CI artifacts `audit-<CompId>` / `qwen-critic-<slug>`). Every batch visual defect blocks PASS; PASS evidence must cite shots observed in batch reports. `WAITLISTED` exits nonzero in render workflows without API spend — retry later. Fix all defects (including `[STORY]` below-reference failures); the **director must personally review every worker suggestion, the final diff, and any available artifact sheets**, rerun the director review gate + local static gates, push, and dispatch again.
 
 ## CI retry reuse (GitHub Actions only)
 - **TTS raw clips**: cached by narration + TTS settings + ref/script hash; `tts.py --skip-existing` also checks `.tts-manifest.json` per-clip hashes, so only changed lines re-synthesize.
