@@ -4,6 +4,8 @@
 >
 > ## 🛑 DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.
 > No local MP4/Chromium renders, local Chatterbox/TTS synthesis, local mixes, or local smoke loops. TTS default is **cloned Chatterbox** (`assets/voice/clone-this-ref.mp3`, 1.15x, 0.2s sentence pause, exag 0.35) — never Edge TTS for new films. CI runs smoke sheets + `ci_gate.py` + Qwen second critic (`scripts/nim_critic.py`) before render. Hooks are zoom-clamped (`HOOK_OVERZOOM`: `<=1.40x`, size `<=0.90`, fov `>=34°`).
+>
+> ⚡ **Worker-first (all agents):** before scanning multiple files, diagnosing a gate error, or drafting edits/checklists, call the session mini-worker: `python3 scripts/nim_worker.py --context <file> --task "..."` (inherits `NIM_WORKER_SLOT=1|2`; see `skills/mini-worker/SKILL.md`). Verify its reply against the real files; skip only a 1-line lookup or vision frames.
 
 ---
 

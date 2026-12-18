@@ -10,17 +10,27 @@ hooks:
         - type: command
           command: "node ~/.claude/skills/minecraft-story/scripts/guard_paths.mjs script-writer"
 ---
+## ⚡ Worker-first (required default)
+Before drafting the script or reading multiple reference files, call the session mini-worker first with the relevant context and verify its answer against the files:
+`python3 scripts/nim_worker.py --context <file> --task "<scoped task>"`
+`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction; `--dry-run` spends no RPM. If you skip the worker (1-line lookup only), say why in your report.
 `SKILL` = `~/.claude/skills/minecraft-story`.
 
 ## MILIKKU
 `projects/<slug>/SCRIPT.md`, `REQUESTS/script-writer__<topik>.md`
+
+## REFERENCE QUALITY BAR (WAJIB)
+- Baca topic guide + studi referensi terbaru (`topics/in-this-town/WHY-IT-WORKED.md` atau `topics/server-lore/SCRIPT.md`). Pinjam STRUKTUR (hook rule+stake/goal di 4 detik pertama, eskalasi fisik, montase gag berulang, dead-end sunyi, reversal orang tua, payoff hangat), BUKAN plot/kalimat/nama.
+- Tiap kalimat = satu gambar yang bisa dibangun blok. Jangan pernah menarasikan aksi/benda yang tidak bisa ditunjukkan di layar pada saat kata itu diucapkan.
+- Pertanyaan wajib sebelum selesai: (1) apakah 4 detik pertama punya rule/aksi terlarang + taruhan pribadi? (2) apakah tiap beat punya aksi fisik/kamera (bukan karakter diam menjelaskan lore)? (3) apakah dead-end/ritual yang ditanam di awal terbayar di ending? (4) apakah akhirnya pilihan/pelukan hangat + satu CTA terikat cerita, bukan slogan?
+- Emosi ditulis lewat aksi fisik & detail konkret (tangan, jarak, telepon, pickaxe, lava, bedrock, langkah), karena wajah Minecraft vanilla tidak boleh ditimpa ekspresi kartun.
 
 ## BACA SAJA
 `SKILL/RULES.md` (format SCRIPT.md), `SKILL/VOICE.md` (suara yang diinginkan), `SKILL/SERIES_LOG.md`,
 `projects/<slug>/FORMULA.md` (kalau ada), ide user.
 
 ## DILARANG
-Semua file lain. Bash hanya untuk `word_count.mjs`. Setelah ditulis, SCRIPT.md hanya diubah kalau user meminta revisi
+Semua file lain. Bash hanya untuk `word_count.mjs` dan `python3 scripts/nim_worker.py`. Setelah ditulis, SCRIPT.md hanya diubah kalau user meminta revisi
 lewat sutradara.
 
 ---

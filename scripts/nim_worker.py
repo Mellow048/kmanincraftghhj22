@@ -14,9 +14,11 @@ injected with the live shared RPM budget from `nim_ratelimit.budget_line()` so t
 worker does not spit out guesses or waste scarce RPM.
 
 Safety / RPM policy:
-  * ONE worker per OpenCode session, MAX TWO sessions total.
+  * ONE worker stream per OpenCode session, MAX TWO sessions total.
   * Pin session 1 to `--slot 1` (NVIDIA_API_KEY) and session 2 to `--slot 2`
-    (NVIDIA_API_KEY_2); omit `--slot` only for one-off calls.
+    (NVIDIA_API_KEY_2). For multiple agents/subagents in one session, export
+    `NIM_WORKER_SLOT=1` or `2` once — `--slot` omitted now inherits it automatically,
+    so every subagent shares the session's pinned slot and limiter stream.
   * Shared limiter (`nim_ratelimit.py`) caps worker traffic at 8 RPM per key / 16 RPM
     total and shares a 28 RPM hard per-key window with Qwen (25 RPM role cap).
   * 429/WAITLISTED responses back off and record a shared cooldown, never tight-retry.
@@ -38,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -55,6 +58,7 @@ NIM_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 FAST_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
 DEEP_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
 DEFAULT_PROFILE = "think"
+SESSION_SLOT_ENV = "NIM_WORKER_SLOT"
 PROFILE_MODELS = {"think": DEEP_MODEL, "deep": DEEP_MODEL, "fast": FAST_MODEL}
 DEFAULT_MAX_TOKENS_THINKING = 4096
 DEFAULT_MAX_TOKENS_FAST = 1024
@@ -83,6 +87,21 @@ def model_for_profile(profile: str) -> str:
         raise WorkerError(f"unknown profile {profile!r}")
 
 
+def slot_from_env(env: dict[str, str] | None = None) -> int:
+    """Return the session-pinned key slot from NIM_WORKER_SLOT (0 = unset/auto)."""
+    source = os.environ if env is None else env
+    raw = str(source.get(SESSION_SLOT_ENV) or "").strip()
+    if not raw:
+        return 0
+    try:
+        value = int(raw)
+    except ValueError:
+        raise WorkerError(f"{SESSION_SLOT_ENV} must be 1 or 2 (got {raw!r})")
+    if value not in (1, 2):
+        raise WorkerError(f"{SESSION_SLOT_ENV} must be 1 or 2 (got {value})")
+    return value
+
+
 def thinking_enabled(model: str) -> bool:
     """Lightning is the thinking-first default; Bolt is the no-reasoning fast option."""
     return "lightning" in model.lower()
@@ -104,6 +123,23 @@ def build_request_payload(model: str, messages: list[dict], *, max_tokens: int |
         "max_tokens": resolved_max,
         "stream": False,
     }
+
+
+def thinking_disabled_retry_payload(payload: dict) -> dict:
+    """Same request with thinking disabled, for recovery after an empty/truncated reply.
+
+    The primary call keeps the think-first policy; if Lightning spends the whole completion
+    budget reasoning and returns no final content (or finish_reason=length), a single retry
+    with thinking disabled lets the worker still return an answer for that call.
+    """
+    retry = json.loads(json.dumps(payload))
+    retry["chat_template_kwargs"] = {"enable_thinking": False, "thinking": False}
+    return retry
+
+
+def _is_thinking_truncation_error(message: str) -> bool:
+    low = (message or "").lower()
+    return "truncated" in low or "empty final content" in low or "empty content" in low
 
 
 def with_budget_note(messages: list[dict], slot: int | None = None) -> list[dict]:
@@ -299,7 +335,7 @@ def main() -> int:
                     help="think/deep = thinking-enabled Lightning (default); fast = Bolt for trivial tasks only")
     ap.add_argument("--model", default="", help="Explicit NIM model id (overrides --profile)")
     ap.add_argument("--slot", type=int, default=0, choices=[0, 1, 2],
-                    help="Pin to NIM key slot 1 or 2 (0 = auto for one-off calls)")
+                    help="Pin to NIM key slot 1 or 2 (0 = inherit NIM_WORKER_SLOT env, else auto)")
     ap.add_argument("--max-tokens", type=int, default=0,
                     help="Completion token cap (0 = auto: 4096 thinking Lightning, 1024 fast Bolt)")
     ap.add_argument("--temperature", type=float, default=0.1)
@@ -322,6 +358,7 @@ def main() -> int:
     try:
         model = args.model.strip() or model_for_profile(args.profile)
         max_tokens = args.max_tokens if args.max_tokens > 0 else default_max_tokens(model)
+        requested_slot = args.slot or slot_from_env()
         messages = build_messages(task, system=args.system, context_files=args.context,
                                   max_context_chars=args.max_context_chars)
     except WorkerError as exc:
@@ -330,22 +367,32 @@ def main() -> int:
 
     keys = nrl.api_keys()
     if args.dry_run:
-        messages = with_budget_note(messages, args.slot or None)
+        messages = with_budget_note(messages, requested_slot or None)
         available = [i + 1 for i in range(len(keys))]
-        print(f"DRY_RUN: profile={args.profile} model={model} slot={args.slot or 'auto'} "
+        print(f"DRY_RUN: profile={args.profile} model={model} slot={requested_slot or 'auto'} "
               f"keys_available={available} prompt_chars={len(messages[-1]['content'])} "
               f"max_tokens={max_tokens} thinking_enabled={thinking_enabled(model)} "
-              f"budget_aware={args.slot or 'auto'}")
+              f"budget_aware={requested_slot or 'auto'}")
         return 0
 
     try:
-        slot, key = resolve_slot(keys, args.slot)
+        slot, key = resolve_slot(keys, requested_slot)
         messages = with_budget_note(messages, slot)
         payload = build_request_payload(model, messages, max_tokens=max_tokens,
                                         temperature=args.temperature)
         t0 = time.time()
         data = call_worker(key, slot, payload, timeout=args.timeout)
-        text, reasoning, usage = parse_worker_response(data, expect_json=args.expect_json)
+        retried_without_thinking = False
+        try:
+            text, reasoning, usage = parse_worker_response(data, expect_json=args.expect_json)
+        except WorkerError as exc:
+            if not _is_thinking_truncation_error(str(exc)):
+                raise
+            print(f"nim worker: {_safe_error(str(exc))}; retrying once with thinking disabled",
+                  file=sys.stderr, flush=True)
+            retried_without_thinking = True
+            data = call_worker(key, slot, thinking_disabled_retry_payload(payload), timeout=args.timeout)
+            text, reasoning, usage = parse_worker_response(data, expect_json=args.expect_json)
     except WorkerError as exc:
         print(f"NIM_WORKER_ERROR: {_safe_error(str(exc))}", file=sys.stderr)
         return 1
@@ -360,6 +407,7 @@ def main() -> int:
         "prompt_tokens": usage.get("prompt_tokens"),
         "completion_tokens": usage.get("completion_tokens"),
         "thinking_enabled": thinking_enabled(model),
+        "retried_without_thinking": retried_without_thinking,
         "reasoning_chars": len(reasoning),
         "reasoning_tokens": reasoning_tokens,
     }

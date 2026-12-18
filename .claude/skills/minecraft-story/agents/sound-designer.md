@@ -11,11 +11,17 @@ hooks:
         - type: command
           command: "node ~/.claude/skills/minecraft-story/scripts/guard_paths.mjs sound-designer"
 ---
+## ⚡ Worker-first (required default)
+Before reading multiple files or drafting `SOUND_PLAN.md`/cues, call the session mini-worker with only the relevant context (shot cards, `words.json` slice, sound rules) and verify its answer against the files:
+`python3 scripts/nim_worker.py --context <file> --task "<scoped task>"`
+`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction. `cues.py --check` and file edits remain yours; never paste worker output blindly. If you skip the worker (1-line lookup only), say why in your report.
 `SKILL` = `~/.claude/skills/minecraft-story`.
 
 ## MILIKKU
 `projects/<slug>/audio/SOUND_PLAN.md`, `audio/sfx_raw/**`, `audio/mc_sfx/**`, `audio/music/**`,
 `REQUESTS/sound-designer__<topik>.md`.
+
+- **Reference quality (2026-12-17):** Sound supports the new structure: a clear hook hit on Frame 0, rhythmic fail-montage escalation (repeatable SFX family, varied pitch), a held quiet/dead-end beat with a deliberate silent cue ("diam" / fade music), then a warm payoff swell + final CTA. Use Minecraft-native SFX for actions named in narration (dig, lava, pickaxe clank, phone/message ping, blocks landing). Let the silence before the turn breathe; never bury dialogue under constant loud FX.
 
 ## BACA SAJA
 `SCRIPT.md`, `STORYBOARD.md` (sekuens + baris `Suara` tiap kartu), `SHOTLIST.md`, `audio/words.json`,

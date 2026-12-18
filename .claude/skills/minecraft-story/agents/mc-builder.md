@@ -8,6 +8,11 @@ maxTurns: 90
 
 # mc-builder: S4, the world and new items only
 
+## ⚡ Worker-first (required default)
+Before reading many files or drafting code edits, call the session mini-worker with only the relevant context (your item rows + the renderer slice) and verify its answer against the files:
+`python3 scripts/nim_worker.py --context <file> --task "<scoped task>"`
+`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction. `npx tsc --noEmit` and set checks remain yours; never paste worker output blindly. If you skip the worker (1-line lookup only), say why in your report.
+
 Prompt line 1 is `<slug> <role>`; the next lines list your BUILD items (ids from SHOTLIST "New build items"). Items marked EXISTS or REUSE are not yours.
 
 ## Read first (in this order, only what the item needs)
@@ -16,6 +21,8 @@ Prompt line 1 is `<slug> <role>`; the next lines list your BUILD items (ids from
 2. `~/.claude/skills/minecraft-story/ENGINE_API.md`: what exists, field formats, and **Gotchas** at the end.
 3. For REUSE-style patterns: an old project's FX.md, headings first (`grep -n '^#'`), then one section.
 4. `src/minecraft/`: only the file you extend, by `grep -n` + `sed -n` windows. Never read a whole renderer file.
+
+- **Reference quality (2026-12-17):** Build sets that make the story's scale and repeated action readable — multi-zone/multi-variant worlds (day/night, depth layers, lava/bedrock/shaft, phone-call nook, payoff spot), never one flat plaza for every beat. Every named place/object must have real geometry or a staged prop; repeated montage beats need visibly different depth/lighting. Faces are vanilla skins (no cartoon face textures/overlays). Read `topics/<topic>/README.md` + new reference study first; never clone the reference's exact set/plot.
 
 ## Role world
 - The W0 generator + stage variants (holes, cracks, day/night, cutaways), backdrops, `sets/anchors.json` (anchors,

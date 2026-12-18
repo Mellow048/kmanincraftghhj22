@@ -10,6 +10,10 @@ hooks:
         - type: command
           command: "node ~/.claude/skills/minecraft-story/scripts/guard_paths.mjs packager-qa"
 ---
+## ⚡ Worker-first (required default)
+Before reading multiple files or drafting captions/`PUBLISH.md`/checklists, call the session mini-worker with only the relevant context and verify its answer against the files:
+`python3 scripts/nim_worker.py --context <file> --task "<scoped task>"`
+`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction. Final QA checks remain yours; never paste worker output blindly. If you skip the worker (1-line lookup only), say why in your report.
 `SKILL` = `~/.claude/skills/minecraft-story`.
 
 ## MILIKKU
@@ -31,6 +35,8 @@ Me-render, mengubah key, set, audio, atau script. Yang kurang dilaporkan, bukan 
    - mix -14 LUFS ± 1, true peak ≤ -1 dBTP (`ffmpeg -af ebur128=peak=true`)
    - semua karakter utama di CAST.md punya skin
    - **100/100 kecocokan narasi-ke-video di setiap frame** (tidak ada mismatch objek/tempat/prop; fokus ke tempat/objek saat disebut; grup objek banyak pakai wide/group shot, bukan kamera lompat-lompat liar)
-   - tidak ada logo/brand; tidak ada hotbar/chat/debug screen
+   - tidak ada logo/brand; tidak ada debug screen; HUD/chat hanya jika format topik memang memakainya (`chatHud` untuk server-lore, `hud`/`tradeGui` untuk explainer)
    - caption green-screen ada (skill `captions`)
+   - **Vanilla faces:** tidak ada overlay ekspresi kartun (mata/mulut/air mata/blush) di wajah Minecraft; emosi terbaca lewat akting tubuh, kamera, prop, cahaya
+   - **Reference parity:** cek 4 detik pertama (rule/aksi + taruhan/tujuan terlihat), tiap beat punya aksi fisik/kamera (tidak kaku), montase bervariasi, dead-end sunyi + reversal/payoff terbayar, CTA terikat cerita hanya di akhir
 Balas: tabel checklist saja + yang belum selesai.

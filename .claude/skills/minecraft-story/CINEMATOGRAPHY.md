@@ -56,5 +56,5 @@ Dibaca sutradara sebelum S3 dan S5. Batas yang tidak boleh dilanggar ada di `RUL
 | zoom / crash / punch | zoom = perhatian; crash = kejut; punch = beat, lelucon, pukulan (mulai di kata) |
 | dolly_zoom | ngeri, sadar tiba-tiba (sekali per video cukup) |
 | handheld | tegang, sudut pandang tokoh |
-
+- **Reference grammar (2026-12-17):** stage scale physically (tall/deep sets, tiny crowd), vary repeated montage beats (depth/light/angle), hold quiet beats (1.5–2.5s) on body acting, give discovery/reversal the strongest new angle; faces vanilla, emotion via distance/eyeline/prop/light.
 Prinsip mana pun boleh dilanggar kalau beat-nya menuntut.

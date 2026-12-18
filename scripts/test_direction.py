@@ -1810,6 +1810,90 @@ def fixture_fast_worker_and_limits(tmp: Path) -> None:
     _report("tts_skip_existing_digest_tracks_text_and_settings", len({d1, d2, d3}) == 3)
 
 
+def fixture_worker_first_framework(tmp: Path) -> None:
+    """Worker-first framework: every agent/subagent is told to use nim_worker, env slot pinning, synced skills."""
+    import nim_worker as nw
+
+    _report(
+        "worker_slot_env_pins_session_subagents",
+        nw.SESSION_SLOT_ENV == "NIM_WORKER_SLOT"
+        and nw.slot_from_env({}) == 0
+        and nw.slot_from_env({"NIM_WORKER_SLOT": "1"}) == 1
+        and nw.slot_from_env({"NIM_WORKER_SLOT": "2"}) == 2,
+    )
+    invalid_env_ok = False
+    try:
+        nw.slot_from_env({"NIM_WORKER_SLOT": "3"})
+    except nw.WorkerError:
+        invalid_env_ok = True
+    _report("worker_slot_env_rejects_invalid", invalid_env_ok)
+    retry_payload = nw.thinking_disabled_retry_payload(
+        nw.build_request_payload(nw.DEEP_MODEL, [{"role": "user", "content": "x"}])
+    )
+    _report(
+        "worker_retries_empty_reasoning_with_thinking_disabled",
+        retry_payload["chat_template_kwargs"] == {"enable_thinking": False, "thinking": False}
+        and retry_payload["model"] == nw.DEEP_MODEL
+        and nw._is_thinking_truncation_error("NIM returned reasoning_content but empty final content")
+        and nw._is_thinking_truncation_error("finish_reason=length truncated"),
+    )
+
+    agents_md = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    _report(
+        "agents_md_has_prominent_worker_first_rule",
+        "Worker-First Speed Rule" in agents_md
+        and "nim_worker.py" in agents_md
+        and "NIM_WORKER_SLOT" in agents_md
+        and "throughout the build loop" in agents_md
+        and "Run worker only before CI" not in agents_md,
+    )
+    wf = (ROOT / "docs/retention/DIRECTOR-WORKER-WORKFLOW.md").read_text(encoding="utf-8")
+    _report(
+        "workflow_doc_subagents_use_session_slot",
+        "Worker-first rule" in wf
+        and "NIM_WORKER_SLOT" in wf
+        and "Subagents inherit the session slot" in wf
+        and "Never start nested/sub-agents" not in wf,
+    )
+    skill_paths = [
+        ROOT / "skills/mini-worker/SKILL.md",
+        ROOT / ".claude/skills/mini-worker/SKILL.md",
+        ROOT / ".opencode/skills/mini-worker/SKILL.md",
+    ]
+    skill_texts = [p.read_text(encoding="utf-8") if p.is_file() else "" for p in skill_paths]
+    _report(
+        "mini_worker_skill_surfaced_for_all_agent_harnesses",
+        len(set(skill_texts)) == 1
+        and "name: mini-worker" in skill_texts[0]
+        and "nim_worker.py" in skill_texts[0]
+        and "NIM_WORKER_SLOT" in skill_texts[0]
+        and "When to call it" in skill_texts[0],
+    )
+    agent_dir = ROOT / "skills/minecraft-story/agents"
+    claude_dir = ROOT / ".claude/skills/minecraft-story/agents"
+    missing = []
+    for d in (agent_dir, claude_dir):
+        for p in sorted(d.glob("*.md")):
+            text = p.read_text(encoding="utf-8")
+            if "nim_worker.py" not in text or "NIM_WORKER_SLOT" not in text or "Worker-first" not in text:
+                missing.append(str(p.relative_to(ROOT)))
+    formula = (agent_dir / "formula-analyst.md").read_text(encoding="utf-8")
+    _report(
+        "all_minecraft_story_agents_have_worker_first_block",
+        not missing and "tools: Read, Write, Glob, Bash" in formula,
+        ", ".join(missing),
+    )
+    _report(
+        "claude_skill_mirror_synced_to_canonical_skills",
+        all(
+            (claude_dir / p.name).read_text(encoding="utf-8") == p.read_text(encoding="utf-8")
+            for p in agent_dir.glob("*.md")
+        )
+        and (ROOT / ".claude/skills/minecraft-story/SKILL.md").read_text(encoding="utf-8")
+            == (ROOT / "skills/minecraft-story/SKILL.md").read_text(encoding="utf-8"),
+    )
+
+
 def fixture_qwen_batched_all_sheets(tmp: Path) -> None:
     """Qwen audits ALL smoke sheets in <=4-image batches, thinks briefly with low effort + RPM budget, strict fail-closed batch JSON."""
     proj = tmp / "batchproj"
@@ -1956,7 +2040,8 @@ def main() -> int:
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
         for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom,
-                   fixture_qwen_critic_no_yesman, fixture_qwen_batched_all_sheets, fixture_fast_worker_and_limits):
+                   fixture_qwen_critic_no_yesman, fixture_qwen_batched_all_sheets, fixture_fast_worker_and_limits,
+                   fixture_worker_first_framework):
             try:
                 fn(tmp)
             except Exception:

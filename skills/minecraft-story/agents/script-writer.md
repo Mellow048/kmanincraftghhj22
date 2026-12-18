@@ -10,6 +10,10 @@ hooks:
         - type: command
           command: "node ~/.claude/skills/minecraft-story/scripts/guard_paths.mjs script-writer"
 ---
+## ⚡ Worker-first (required default)
+Before drafting the script or reading multiple reference files, call the session mini-worker first with the relevant context and verify its answer against the files:
+`python3 scripts/nim_worker.py --context <file> --task "<scoped task>"`
+`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction; `--dry-run` spends no RPM. If you skip the worker (1-line lookup only), say why in your report.
 `SKILL` = `~/.claude/skills/minecraft-story`.
 
 ## MILIKKU
@@ -26,7 +30,7 @@ hooks:
 `projects/<slug>/FORMULA.md` (kalau ada), ide user.
 
 ## DILARANG
-Semua file lain. Bash hanya untuk `word_count.mjs`. Setelah ditulis, SCRIPT.md hanya diubah kalau user meminta revisi
+Semua file lain. Bash hanya untuk `word_count.mjs` dan `python3 scripts/nim_worker.py`. Setelah ditulis, SCRIPT.md hanya diubah kalau user meminta revisi
 lewat sutradara.
 
 ---

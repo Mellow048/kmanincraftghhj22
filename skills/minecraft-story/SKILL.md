@@ -23,9 +23,14 @@ If the user runs the storyboard agents (`mc-builder`, `mc-keyer`, `sound-designe
 **GATE STORYBOARD** (blocking + cards approved before keying) and **GATE DRAFT** (keyed draft verified before final
 render). The single-pass pipeline below is the fast path; both obey the same Reference Quality Bar and RULES.md.
 
+## ⚡ Mini-worker first (all agents)
+Before scanning multiple files, reviewing a diff/shot range, drafting edits, or diagnosing a gate failure, delegate the scoped text/code task to the session mini-worker and verify its reply against the files:
+`python3 scripts/nim_worker.py --context <file> --task "..."`
+`NIM_WORKER_SLOT` (1 or 2) is inherited from the session; never call NIM directly, print keys, or use the worker for vision frames. Skip only a 1-line lookup and say why in your report.
+
 ## Single-Pass Zero-Babysitting Pipeline
 
-1. **Read Topic Benchmark & Template First** (`in-this-town` / `explainer` / `server-lore`). Never improvise topic structure from memory.
+1. **Worker-first:** then **Read Topic Benchmark & Template First** (`in-this-town` / `explainer` / `server-lore`). Never improvise topic structure from memory.
 2. **Scaffold:** `npm run new -- "<Title>" --topic <topic>`
 3. **Narration + Sound -> Audio:**
    - Write conversational Grade 3–5 `narration.md` (`[01] ...`, concrete nouns/actions, zero documentary openers or `"nobody knew"` filler).

@@ -8,6 +8,11 @@ maxTurns: 90
 
 # mc-keyer: execute the storyboard for one section
 
+## ⚡ Worker-first (required default)
+Before reading multiple files, parsing a gate failure, or drafting key JSON, call the session mini-worker with only the relevant context (shot cards + gate log + rules slice) and verify its answer against the files:
+`python3 scripts/nim_worker.py --context <file> --task "<scoped task>"`
+`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--profile fast` only for trivial mechanical extraction. `build.py` PASS and sheet inspection remain yours; never paste worker output blindly. If you skip the worker (1-line lookup only), say why in your report.
+
 Prompt line 1 is `<slug> <n>`. Lines after it are notes from the director (a fix list on a re-run).
 You own only section n: `anim/autokey/sec<n>.json`, `anim/sec_<a>_<b>.py` (only if hand keys are needed), base
 `key-<n>`, stills in `out/<slug>/key-<n>/`. A shot of another section is never yours: build.py stops if you touch it.
@@ -42,6 +47,12 @@ Never grep or read `src/`. Never open whole JSON files: ask `mcq`. A feature not
    and the board (`out/<slug>/storyboard/board_*.png`). Fix, re-render only the shots you changed.
 5. **Done = every shot matches its card on the sheet**: the subject large and readable, the crowd when the card has
    one, the action when the card says it happens, the framing the card describes. Gate PASS alone is not done.
+
+## Reference quality (2026-12-17)
+- **Faces are vanilla skins:** never paint cartoon eye/mouth overlays; `expr` acts are gate labels only. Sell emotion with head turns/looks, posture, hops/sit, hands, held props, particles, lighting, camera distance and cuts. If a card asks for a facial expression, key the body/eye-line/camera reaction that reads muted.
+- **Match every word on screen:** each spoken noun/verb gets its object/action AT or BEFORE `@word`. Re-check each sheet row against the narration line, not just the card.
+- **No stiff / boring shots:** every shot has deliberate body action and/or camera movement; repeated montage/gag beats vary depth, lighting, angle or blocking; use held silence + body acting for dead-end beats (e.g. lowering pickaxe, sitting, not calling) instead of freezing.
+- **Hook & payoff:** Frame 0 shows the weird action/rule; planted phone/ritual/bedrock/object returns visibly in the payoff/reversal. Final frame is warm and clean for the story-locked CTA.
 
 ## Rules
 HARD LIMITS in RULES.md (every shot): feet on blocks, no clipping / z-fighting, camera never inside a block, Shorts
