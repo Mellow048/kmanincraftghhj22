@@ -1025,6 +1025,20 @@ def _merge_defects(*groups: list[dict]) -> list[dict]:
     return merged
 
 
+def _thinking_disabled_retry_payload(payload: dict) -> dict:
+    """Same request with Qwen thinking disabled, for recovery after a truncated/empty response.
+
+    The primary request keeps the framework's low-effort think-first policy. Some rich smoke
+    batches still spend the whole completion budget on reasoning and finish with
+    finish_reason=length; that response is rejected fail-closed, and this retry disables
+    thinking explicitly so strict JSON still has to pass the exact same validators.
+    """
+    retry = json.loads(json.dumps(payload))
+    retry.pop("reasoning_effort", None)
+    retry["chat_template_kwargs"] = {"enable_thinking": False, "thinking": False}
+    return retry
+
+
 # --------------------------------------------------------------------------- main
 def main() -> int:
     ap = argparse.ArgumentParser(description="Qwen vision+code pre-render second critic with waitlist/RPM guard.")
@@ -1110,11 +1124,29 @@ def main() -> int:
                 bm = b["meta"]
                 bt0 = time.time()
                 data, bkey = call_with_fallback(keys, b["payload"], args.timeout)
-                parsed = parse_batch_response(
-                    data,
-                    expected_shots=b["expected_shots"] or None,
-                    sheet_shots=b["shot_map"],
-                )
+                try:
+                    parsed = parse_batch_response(
+                        data,
+                        expected_shots=b["expected_shots"] or None,
+                        sheet_shots=b["shot_map"],
+                    )
+                except CriticError as exc:
+                    msg = str(exc)
+                    if "truncated" not in msg and "empty/null" not in msg:
+                        raise
+                    print(
+                        f"nim critic: batch {bm['batch']}/{bm['batches']} rejected ({msg}); "
+                        "retrying once with thinking disabled",
+                        file=sys.stderr, flush=True,
+                    )
+                    data, bkey = call_with_fallback(
+                        keys, _thinking_disabled_retry_payload(b["payload"]), args.timeout
+                    )
+                    parsed = parse_batch_response(
+                        data,
+                        expected_shots=b["expected_shots"] or None,
+                        sheet_shots=b["shot_map"],
+                    )
                 elapsed = round(time.time() - bt0, 2)
                 report_row = {
                     "batch": bm["batch"],
@@ -1152,7 +1184,20 @@ def main() -> int:
                 max_tokens=args.max_tokens, audit_summary=summary,
             )
             data, key_idx = call_with_fallback(keys, final_payload, args.timeout)
-            result = parse_critic_response(data, valid_shots=valid_shots)
+            try:
+                result = parse_critic_response(data, valid_shots=valid_shots)
+            except CriticError as exc:
+                msg = str(exc)
+                if "truncated" not in msg and "empty/null" not in msg:
+                    raise
+                print(
+                    f"nim critic: final synthesis rejected ({msg}); retrying once with thinking disabled",
+                    file=sys.stderr, flush=True,
+                )
+                data, key_idx = call_with_fallback(
+                    keys, _thinking_disabled_retry_payload(final_payload), args.timeout
+                )
+                result = parse_critic_response(data, valid_shots=valid_shots)
         except CriticError as exc:
             print(f"CRITIC_ERROR: {slug}: {exc}", file=sys.stderr)
             return 1
