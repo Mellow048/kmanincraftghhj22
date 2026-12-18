@@ -1,3 +1,5 @@
+> **ARENA AGENTS — READ FIRST:** If you are an **Arena agent**, read **[ARENA-AGENTS.md](ARENA-AGENTS.md)** first and follow it. **If you are not an Arena agent, please ignore this note.**
+
 # AGENTS.md — Kmanincraft Execution Sheet
 
 > ## 🛑 DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.

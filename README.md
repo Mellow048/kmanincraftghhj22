@@ -1,3 +1,5 @@
+> **ARENA AGENTS — READ FIRST:** If you are an **Arena agent**, read **[ARENA-AGENTS.md](ARENA-AGENTS.md)** first and follow it. **If you are not an Arena agent, please ignore this note.**
+
 # kmanincraftghhj22 — Universal Agent Map
 
 Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real Java-textured voxel sets, Remotion Three Fiber (`N8AO` + bloom + channel shaders), continuous `cam_director.py` camera choreography with hook over-zoom protection, cloned Chatterbox TTS (`assets/voice/clone-this-ref.mp3`) + PocketSphinx forced alignment, Qwen vision+code pre-render second critic (`qwen/qwen4-35b-a3b`), procedural `sound.py` mixes, crisp 2D pixel captions, and chunked GitHub Actions rendering.
