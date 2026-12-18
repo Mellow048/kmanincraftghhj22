@@ -21,6 +21,12 @@ story premise, causal act and payoff equal to or better than it, wrote a substan
 entries from distinct shots. Generic or below-reference ideas are always a FAIL
 (blocking defect shot `STORY`).
 
+Thinking / RPM policy: Qwen thinks before answering but with deliberately low effort
+(`reasoning_effort="low"`) and a brief-reasoning prompt so it verifies the frames
+instead of rushing, without burning the full token budget. Every request is injected
+with the live secret-free shared RPM budget from `nim_ratelimit.budget_line("qwen")`.
+Batch output is still strict fail-closed JSON; truncated or empty content is rejected.
+
 Why this exists: deterministic `preflight.py`/`gate.py` catch schema and contract
 violations, but they cannot see a stiff frame or an unreadable hook. Qwen is an
 additional veto, never a replacement. It fails closed on missing keys, timeout,
@@ -85,6 +91,7 @@ MAX_IMAGES = 0                 # total sheet limit (0 = audit every sheet)
 MAX_IMAGES_PER_CALL = 4
 MAX_IMAGE_SIDE = 1600
 MAX_TOKENS = 8192
+BATCH_MAX_TOKENS = 6144        # cap per vision batch so low-effort thinking has room to finish JSON
 
 SYSTEM_PROMPT = """You are a strict, adversarial pre-render critic for vertical Minecraft Shorts.
 You must use BOTH the supplied visual audit of every 2x2 annotated smoke sheet (your vision batches) AND the code/narration.
@@ -97,6 +104,11 @@ DO NOT BE A YESMAN:
 - Before deciding PASS, build the strongest honest case AGAINST passing this film, then try to refute each objection with concrete on-screen proof. If any objection survives, verdict MUST be FAIL.
 - Never invent praise or evidence you cannot point to in a specific shot tile. "Looks good", "fine", "none" are NOT valid answers.
 - A PASS without concrete shot-cited visual proof for the premise, the costly causal act, and the earned payoff is invalid.
+
+THINK FIRST, BRIEFLY (RPM DISCIPLINE):
+- Silently identify the decisive story/visual checks and verify them against the batch record/code, then commit to the verdict and emit JSON.
+- Hard internal-reasoning limit: about 80-100 words total. Do NOT re-litigate, draft prose alternatives, or repeat evidence; once the verdict is clear, STOP thinking and output the strict JSON immediately.
+- Every call spends scarce shared NIM RPM (hard 28 RPM/key across roles, Qwen cap 25 RPM). Do not speculate or pad; never waste RPM on filler.
 
 REFERENCE FLOOR (non-negotiable):
 The reference is "In This Town, Everyone Gets a Flower Except Me" — a specific baby zombie villager among normal kids who is rejected, chooses to stay by covering his green skin in pig-farm mud, risks himself to lure and trap a zombie swarm when the golem cracks, is witnessed by the golem, has his mud washed off at maximum vulnerability, receives the planted flower as earned mercy, and wins public acceptance the next morning because the town SEES him on the golem's shoulder.
@@ -135,6 +147,10 @@ Look for real blocking visual defects: wrong/empty/stale frames, a named person/
 or unreadable at its word, characters or heads cut off/broken/backward framing, hook (first 3s)
 over-zoom making the premise unreadable, stiff/frozen/statue acting, teleport/continuity/prop errors,
 or unsafe/off-brand content. Do not invent praise or evidence you cannot see in a specific tile.
+THINK FIRST, BRIEFLY (RPM DISCIPLINE):
+- Silently do ONE quick scan: for each attached sheet, note one concrete visible fact per shot and only clear narration mismatches. Then emit the JSON.
+- Hard internal-reasoning limit: about 60 words total. Do NOT enumerate every tile in prose, re-check frames, debate style, or draft alternatives. Once you see the defects, STOP thinking and output the strict JSON immediately.
+- Every call spends scarce shared NIM RPM (hard 28 RPM/key across roles, Qwen cap 25 RPM). Do not speculate or pad; never waste RPM on filler.
 
 Return ONLY a JSON object, no markdown fences, matching exactly:
 {"observations":[{"shot":"01","observation":"what is visibly on screen in that shot"}],"defects":[{"shot":"01","issue":"concrete blocking visual defect","fix":"concrete fix"}],"notes":["..."]}
@@ -426,6 +442,7 @@ def build_batch_payloads(slug: str, proj: Path, model: str, audit_dir: Path | No
     chunks = [sheets[k:k + per_call] for k in range(0, len(sheets), per_call)]
     batches: list[dict] = []
     flat_images: list[dict] = []
+    budget_note = nrl.budget_line("qwen")
     for bi, chunk in enumerate(chunks, 1):
         images = []
         image_info = []
@@ -453,8 +470,11 @@ def build_batch_payloads(slug: str, proj: Path, model: str, audit_dir: Path | No
             + sheet_lines
             + "\n\n===== SPOKEN NARRATION (check on-screen match at each cue) =====\n"
             + narration
-            + "\n\nInspect EVERY tile on EVERY attached sheet. List concrete visible observations with shot ids "
-            "and report only real blocking visual defects. Return strict JSON only."
+            + "\n\n===== SHARED RPM / THINK-FIRST DISCIPLINE =====\n"
+            + budget_note
+            + "\n\nInspect EVERY tile on EVERY attached sheet in ONE pass. Think briefly (~60-80 words max), then "
+            "immediately output strict JSON with concrete visible observations (shot ids) and only real blocking "
+            "visual defects. Stop as soon as the JSON is complete."
         )
         payload = {
             "model": model,
@@ -463,9 +483,9 @@ def build_batch_payloads(slug: str, proj: Path, model: str, audit_dir: Path | No
                 {"role": "user", "content": [{"type": "text", "text": user_text}, *images]},
             ],
             "temperature": 0.1,
-            "max_tokens": int(min(int(max_tokens), 4096)),
+            "max_tokens": int(min(int(max_tokens), BATCH_MAX_TOKENS)),
             "response_format": {"type": "json_object"},
-            "chat_template_kwargs": {"enable_thinking": False, "thinking": False},
+            "reasoning_effort": "low",
             "stream": False,
         }
         batch_shots = sorted({sid for info in image_info for sid in info["shots"]})
@@ -551,8 +571,11 @@ def build_final_payload(slug: str, proj: Path, model: str, batch_reports: list[d
         "Study the OWNER REFERENCE FLOOR documents below first. Then judge the submitted story against the reference, "
         "and critique BOTH the visual batch record and the code/narration. First 3 seconds = hook; reject unreadable "
         "over-zoom or stiff frames. Reject ANY generic/below-reference idea with FAIL (shot STORY). Any batch visual "
-        "defect forces FAIL. PASS only if equal-or-better than the reference and zero blocking defects.\n\n"
-        "===== OWNER REFERENCE FLOOR (required study) =====\n"
+        "defect forces FAIL. PASS only if equal-or-better than the reference and zero blocking defects. "
+        "Think briefly (~80-100 words max) before answering, then emit the JSON; do not waste shared NIM RPM on filler.\n\n"
+        "===== SHARED RPM / THINK-FIRST DISCIPLINE =====\n"
+        + nrl.budget_line("qwen")
+        + "\n\n===== OWNER REFERENCE FLOOR (required study) =====\n"
         + ref_text
         + "\n\n===== SUBMITTED PROJECT =====\n"
         + "\n\n".join(code_sections)
@@ -568,7 +591,7 @@ def build_final_payload(slug: str, proj: Path, model: str, batch_reports: list[d
         "temperature": 0.1,
         "max_tokens": int(max_tokens),
         "response_format": {"type": "json_object"},
-        "chat_template_kwargs": {"enable_thinking": False, "thinking": False},
+        "reasoning_effort": "low",
         "stream": False,
     }
     meta = {
@@ -700,6 +723,14 @@ def _project_shot_ids(proj: Path) -> set[str]:
     except Exception:
         pass
     return set()
+
+
+def _usage_summary(usage: dict) -> dict:
+    out = {k: usage.get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens") if k in usage}
+    details = usage.get("completion_tokens_details")
+    if isinstance(details, dict) and isinstance(details.get("reasoning_tokens"), (int, float)):
+        out["reasoning_tokens"] = details["reasoning_tokens"]
+    return out
 
 
 def parse_critic_response(data: dict, valid_shots: set[str] | None = None) -> dict:
@@ -857,7 +888,7 @@ def parse_critic_response(data: dict, valid_shots: set[str] | None = None) -> di
         "blocking_defects": norm_defects,
         "notes": notes,
         "finish_reason": finish,
-        "usage": {k: usage.get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens") if k in usage},
+        "usage": _usage_summary(usage),
     }
 
 
@@ -959,7 +990,7 @@ def parse_batch_response(data: dict, *, expected_shots: set[str] | None = None,
         "defects": defects,
         "notes": notes,
         "finish_reason": finish,
-        "usage": {k: usage.get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens") if k in usage},
+        "usage": _usage_summary(usage),
     }
 
 

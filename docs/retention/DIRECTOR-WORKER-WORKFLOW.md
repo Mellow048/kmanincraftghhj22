@@ -3,7 +3,7 @@
 **Roles**
 - **Director** = the primary OpenCode session model (DeepSeek). Owns all final edits, judgment, local static gates, pushes, and CI dispatch.
 - **Mini-worker** = `scripts/nim_worker.py` on NVIDIA NIM. Scoped fast text/code helper only; returns findings, exact replacements, or diffs. It does not edit shared files directly and is **not** a vision reviewer — Qwen remains the final vision+code gate.
-- **Qwen critic** = `scripts/nim_critic.py` (`qwen/qwen4-35b-a3b`, thinking disabled for fast strict JSON). Audits **all** smoke sheets in vision batches of **at most 4 images per request** (NVIDIA NIM rejects 5+ images with HTTP 422), then runs a text-only synthesis against the owner reference floor. Runs only after the director is confident local gates/story are clean. Fail closed: any batch defect blocks PASS, PASS evidence must come from batch-observed shots, WAITLISTED exits nonzero in CI (no API call spent) and is retried later.
+- **Qwen critic** = `scripts/nim_critic.py` (`qwen/qwen4-35b-a3b`, thinks briefly with `reasoning_effort="low"` + ~60-word reasoning cap per visual batch / ~100-word final cap and live RPM-budget prompt). Audits **all** smoke sheets in vision batches of **at most 4 images per request** (NVIDIA NIM rejects 5+ images with HTTP 422), then runs a text-only synthesis against the owner reference floor. Runs only after the director is confident local gates/story are clean. Fail closed: any batch defect blocks PASS, PASS evidence must come from batch-observed shots, WAITLISTED exits nonzero in CI (no API call spent) and is retried later.
 
 ## Session + key policy (2 keys, 30 RPM each)
 - **Maximum 2 OpenCode sessions at once**, **1 mini-worker per session** (2 worker streams total).
@@ -16,21 +16,23 @@
 ## Worker models
 | Profile | Model | Use |
 |---|---|---|
-| `fast` (default) | `nvidia/nemotron-3.5-bolt-e4b` | Fastest (~0.7–1.2s small calls, no reasoning trace). Scoped edits, checklists, lint reading, shot/camera reviews. |
-| `deep` (escalation) | `nvidia/nemotron-3.5-lightning-30b-a3b` with thinking disabled (`chat_template_kwargs.enable_thinking=false`) | Harder reasoning/code review when fast worker is not enough (~1.5–2.2s). |
+| `think` (default) | `nvidia/nemotron-3.5-lightning-30b-a3b` with thinking **enabled** (default `max_tokens=4096`) | Thinks before answering; use for normal scoped edits, reviews, and reasoning. A small real task took ~5s with ~550 reasoning tokens quality-checking a narration/visual mismatch. |
+| `deep` (alias) | same thinking-enabled Lightning | Alias of `think` for explicit escalation. |
+| `fast` (trivial only) | `nvidia/nemotron-3.5-bolt-e4b`, no reasoning trace (default `max_tokens=1024`) | ~0.7s trivial mechanical checks/formatting only. A fast reply can be a guess; do not use it for judgment or analysis. |
 
-Workers are text/code workers. Do not assign frame inspection to them; Qwen sees the smoke sheets.
+Every worker prompt says **THINK FIRST** (inspect task + context, verify claims, then answer concisely) and is injected with the live shared RPM budget (`nim_ratelimit.budget_line("worker", slot)`): hard 28 RPM/key, Qwen 25 RPM, worker 8 RPM/key + 16 RPM total, recent 60s call counts, and an explicit "every call spends scarce RPM; never guess or waste it" warning. Workers are text/code workers. Do not assign frame inspection to them; Qwen sees the smoke sheets.
 
 ## Shared RPM budget (`scripts/nim_ratelimit.py`)
 - Hard per-key rolling window: **28 RPM** across Qwen + workers (2-call safety margin under NIM's ~30 RPM).
 - Qwen role cap: **25 RPM** (2.4s spacing).
-- Worker role cap: **8 RPM per key**, **16 RPM total**, 0.8s spacing.
+- Worker role cap: **8 RPM per key**, **16 RPM total**, 0.8s spacing, default thinking-enabled Lightning.
 - 429/WAITLISTED responses back off exponentially and write a shared per-key cooldown; never tight-retry.
+- Both worker and Qwen prompts include the live RPM budget line (recent 60s call counts + caps + "think first / every call is expensive") so they do not gamble on guesses and burn RPM.
 - Keys come from GitHub secrets or gitignored `.env`; key values are never printed, prompted, or written to limiter state.
 
 ## Commands
 ```bash
-# Fast worker, session 1 pinned to key slot 1
+# Default worker (thinking-enabled Lightning), session 1 pinned to key slot 1
 python3 scripts/nim_worker.py --slot 1 --task "Review shots 07-08 camera/blocking in the diff and return exact fixes."
 
 # Attach scoped files as context (repeat --context; output stays clean on stdout)
@@ -39,8 +41,11 @@ python3 scripts/nim_worker.py --slot 1 \
   --context projects/<slug>/narration.md \
   --task "Find narration<->visual mismatches in shots 10-20. Cite shot ids and exact replacements."
 
-# Escalate harder review to Lightning with thinking disabled; require JSON output
-python3 scripts/nim_worker.py --slot 2 --profile deep --json --task "Review this static-gate failure and propose minimal fixes."
+# Harder review with explicit think alias; require JSON output (default max_tokens 4096)
+python3 scripts/nim_worker.py --slot 2 --profile think --json --task "Review this static-gate failure and propose minimal fixes."
+
+# Only for tiny mechanical tasks: fast Bolt (~0.7s, no thinking)
+python3 scripts/nim_worker.py --slot 2 --profile fast --task "List the exact TODO lines in this context."
 
 # Validate without spending RPM
 python3 scripts/nim_worker.py --dry-run --task "..."
@@ -61,7 +66,7 @@ python3 scripts/nim_worker.py --dry-run --task "..."
 Qwen (`qwen/qwen4-35b-a3b`) is the only pre-render critique model; mini-workers are scoped text/code helpers and do not see frames.
 1. **Shipping path:** commit/push `main`, then dispatch `render-chunked-tts.yml` (`gh workflow run render-chunked-tts.yml --ref main -f slug=<slug> -f composition=<CompId>`). CI builds fresh 2x2 smoke sheets, runs `ci_gate.py`, then `scripts/nim_critic.py`; only a real Qwen PASS allows commit/render/publish.
 2. **Critique-only in CI:** `gh workflow run qwen-critic.yml --ref main -f slug=<slug> -f composition=<CompId>` renders fresh smoke sheets in Actions and uploads `out/qwen-critic/` + sheets as `qwen-critic-<slug>` artifacts.
-3. **What gets sent automatically:** narration, `anim/build_autokey.py`, `sets/build_sets.py`, `review.md`, compact `anim/autokey.json` camera specs, owner reference docs, and all smoke sheets in batches of ≤4 images/call (NIM rejects 5+ images with HTTP 422; 1600px JPEG sheets; thinking disabled for strict JSON).
+3. **What gets sent automatically:** narration, `anim/build_autokey.py`, `sets/build_sets.py`, `review.md`, compact `anim/autokey.json` camera specs, owner reference docs, and all smoke sheets in batches of ≤4 images/call (NIM rejects 5+ images with HTTP 422; 1600px JPEG sheets; brief low-effort thinking + live RPM-budget prompt, strict JSON). Batch max_tokens is 6144, final synthesis 8192.
 4. **Local checks:** `python3 scripts/nim_critic.py <slug> --dry-run` (no API call) validates batching. Live local diagnosis is allowed only against CI-produced sheets via `--audit-dir <extracted>/out/smoke/<slug>`; never run local smoke/stage/render/TTS. Never hand-call NIM or send >4 images to bypass the script.
 5. **After a verdict:** report lives at `out/qwen-critic/<slug>.json` (CI artifacts `audit-<CompId>` / `qwen-critic-<slug>`). Every batch visual defect blocks PASS; PASS evidence must cite shots observed in batch reports. `WAITLISTED` exits nonzero in render workflows without API spend — retry later. Fix all defects (including `[STORY]` below-reference failures), rerun local static gates, push, and dispatch again.
 

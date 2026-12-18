@@ -245,3 +245,78 @@ def recent_counts(*, state_dir: Path | None = None) -> dict[int, int]:
                     count += sum(1 for t in stamps if isinstance(t, (int, float)) and now - float(t) < WINDOW_S)
         out[slot] = count
     return out
+
+
+def _budget_snapshot(*, state_dir: Path | None = None) -> dict:
+    """Read recent per-slot / per-role call counts and remaining cooldowns (no key material)."""
+    dirp = _state_dir(state_dir)
+    state_path = dirp / "state.json"
+    if not state_path.is_file():
+        return {"slot_counts": {}, "role_counts": {}, "cooldowns": {}}
+    now = time.time()
+    try:
+        with open(dirp / "limits.lock", "a+") as lock_fd:
+            fcntl.flock(lock_fd.fileno(), fcntl.LOCK_SH)
+            try:
+                data = _read_state(state_path)
+            finally:
+                fcntl.flock(lock_fd.fileno(), fcntl.LOCK_UN)
+    except Exception:
+        return {"slot_counts": {}, "role_counts": {}, "cooldowns": {}}
+    slot_counts: dict[int, int] = {}
+    role_counts: dict[str, int] = {}
+    for slot_key, entries in data.get("keys", {}).items():
+        try:
+            slot = int(slot_key)
+        except Exception:
+            continue
+        total = 0
+        if isinstance(entries, dict):
+            for r, stamps in entries.items():
+                if not isinstance(stamps, list):
+                    continue
+                n = sum(1 for t in stamps if isinstance(t, (int, float)) and now - float(t) < WINDOW_S)
+                total += n
+                role_counts[str(r)] = role_counts.get(str(r), 0) + n
+        slot_counts[slot] = total
+    cooldowns: dict[int, float] = {}
+    for slot_key, until in (data.get("cooldowns") or {}).items():
+        try:
+            slot = int(slot_key)
+            remaining = float(until) - now
+        except Exception:
+            continue
+        if remaining > 0:
+            cooldowns[slot] = round(remaining, 1)
+    return {"slot_counts": slot_counts, "role_counts": role_counts, "cooldowns": cooldowns}
+
+
+def budget_line(role: str, slot: int | None = None, *, state_dir: Path | None = None) -> str:
+    """Compact, secret-free RPM budget + think-first reminder injected into NIM prompts."""
+    if role not in ROLE_LIMITS:
+        raise ValueError(f"unknown NIM role: {role}")
+    snap = _budget_snapshot(state_dir=state_dir)
+    slot_counts = snap["slot_counts"]
+    role_counts = snap["role_counts"]
+    cooldowns = snap["cooldowns"]
+    slots = sorted(set(slot_counts) | {1, 2})
+    counts_txt = ", ".join(f"slot {s}={slot_counts.get(s, 0)}" for s in slots)
+    worker_limits = ROLE_LIMITS["worker"]
+    limits_txt = (
+        f"SHARED NIM RPM BUDGET (secret-free): hard {KEY_RPM_HARD} RPM/key across Qwen + workers; "
+        f"Qwen cap {ROLE_LIMITS['qwen']['rpm']} RPM; worker cap {worker_limits['per_key_rpm']} RPM/key "
+        f"({worker_limits['rpm']} RPM total)."
+    )
+    recent_txt = (
+        f"Last 60s calls (all roles): {counts_txt}; {role} role count={role_counts.get(role, 0)}."
+    )
+    if slot:
+        recent_txt += f" This call uses key slot {int(slot)}."
+    if cooldowns:
+        cd_txt = ", ".join(f"slot {s} ~{secs}s" for s, secs in sorted(cooldowns.items()))
+        recent_txt += f" Active shared cooldown: {cd_txt}."
+    discipline_txt = (
+        "Every API call spends scarce shared RPM: THINK FIRST and verify the task/evidence before answering; "
+        "do not guess, speculate, or pad output. Make this call count and never waste RPM."
+    )
+    return f"{limits_txt} {recent_txt} {discipline_txt}"

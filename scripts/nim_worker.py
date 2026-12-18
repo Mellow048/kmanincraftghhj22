@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""nim_worker.py — fast mini-worker for the director + 2-session workflow (NVIDIA NIM).
+"""nim_worker.py — think-first, RPM-aware mini-worker for the director + 2-session workflow (NVIDIA NIM).
 
 Profiles:
-  fast (default)  nvidia/nemotron-3.5-bolt-e4b
-                  fastest response, no reasoning trace; good for scoped edits/reviews/checklists
-  deep            nvidia/nemotron-3.5-lightning-30b-a3b with thinking disabled
-                  escalation for harder reasoning/code review (still fast, richer output)
+  think (default) nvidia/nemotron-3.5-lightning-30b-a3b with thinking ENABLED
+                  reasons before answering; better quality on real tasks at the cost of a
+                  few seconds and reasoning tokens. Use this for all normal work.
+  deep            alias of `think` (same thinking-enabled Lightning model)
+  fast            nvidia/nemotron-3.5-bolt-e4b, no reasoning trace
+                  ~0.7s trivial calls; ONLY for tiny mechanical tasks where thinking adds no value
+
+Every prompt is told to THINK FIRST (inspect the task + context, plan, verify) and is
+injected with the live shared RPM budget from `nim_ratelimit.budget_line()` so the
+worker does not spit out guesses or waste scarce RPM.
 
 Safety / RPM policy:
   * ONE worker per OpenCode session, MAX TWO sessions total.
@@ -16,13 +22,16 @@ Safety / RPM policy:
   * 429/WAITLISTED responses back off and record a shared cooldown, never tight-retry.
   * Workers are text/code helpers, NOT vision reviewers. Qwen remains the final
     vision + code fail-closed gate before render.
+  * Default max_tokens is 4096 for thinking Lightning and 1024 for fast Bolt; override
+    with `--max-tokens` if a task needs more/less.
   * Keys come from environment or gitignored `.env`; key values are never printed or
     written to state/report files.
 
 Usage:
   python3 scripts/nim_worker.py --slot 1 --task "Review shots 07-08 framing..."
   python3 scripts/nim_worker.py --slot 1 --context projects/<slug>/anim/build_autokey.py --task "..."
-  python3 scripts/nim_worker.py --slot 2 --profile deep --json --task "..."
+  python3 scripts/nim_worker.py --slot 2 --profile think --json --task "..."
+  python3 scripts/nim_worker.py --slot 2 --profile fast --task "trivial checklist only"
   python3 scripts/nim_worker.py --dry-run --task "..."
 """
 from __future__ import annotations
@@ -45,10 +54,16 @@ import nim_ratelimit as nrl  # noqa: E402
 NIM_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 FAST_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
 DEEP_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
-PROFILE_MODELS = {"fast": FAST_MODEL, "deep": DEEP_MODEL}
+DEFAULT_PROFILE = "think"
+PROFILE_MODELS = {"think": DEEP_MODEL, "deep": DEEP_MODEL, "fast": FAST_MODEL}
+DEFAULT_MAX_TOKENS_THINKING = 4096
+DEFAULT_MAX_TOKENS_FAST = 1024
 DEFAULT_SYSTEM = (
-    "You are a fast, precise mini-worker supporting a film director. "
-    "Do exactly the scoped task you are given. Be concrete and concise. "
+    "You are a precise mini-worker supporting a film director. "
+    "THINK FIRST: identify the real question, inspect all supplied context, verify every claim against it, "
+    "and plan the minimal correct answer before you write anything. Never rush or guess — a careless reply "
+    "wastes the shared NIM RPM budget. "
+    "Do exactly the scoped task you are given. Be concrete and concise in the final answer (no filler). "
     "For code changes, return minimal exact replacements or a unified diff with file paths. "
     "Never invent project files, tool results, or visual frames you were not shown. "
     "If something is uncertain, say so explicitly and state what evidence is missing."
@@ -68,24 +83,37 @@ def model_for_profile(profile: str) -> str:
         raise WorkerError(f"unknown profile {profile!r}")
 
 
-def thinking_disabled(model: str) -> bool:
+def thinking_enabled(model: str) -> bool:
+    """Lightning is the thinking-first default; Bolt is the no-reasoning fast option."""
     return "lightning" in model.lower()
 
 
-def build_request_payload(model: str, messages: list[dict], *, max_tokens: int = 1024,
+def default_max_tokens(model: str) -> int:
+    return DEFAULT_MAX_TOKENS_THINKING if thinking_enabled(model) else DEFAULT_MAX_TOKENS_FAST
+
+
+def build_request_payload(model: str, messages: list[dict], *, max_tokens: int | None = None,
                           temperature: float = 0.1) -> dict:
-    payload = {
+    resolved_max = default_max_tokens(model) if max_tokens is None else int(max_tokens)
+    # Thinking is ENABLED by default for Lightning (no enable_thinking=false override):
+    # the worker must reason before answering instead of guessing and wasting RPM.
+    return {
         "model": model,
         "messages": messages,
         "temperature": float(temperature),
-        "max_tokens": int(max_tokens),
+        "max_tokens": resolved_max,
         "stream": False,
     }
-    if thinking_disabled(model):
-        # Lightning defaults to emitting reasoning_content and can burn the token budget
-        # before producing final content. Disable thinking for worker latency/reliability.
-        payload["chat_template_kwargs"] = {"enable_thinking": False, "thinking": False}
-    return payload
+
+
+def with_budget_note(messages: list[dict], slot: int | None = None) -> list[dict]:
+    """Append the live, secret-free shared RPM budget + think-first note to the system prompt."""
+    note = nrl.budget_line("worker", slot)
+    out = [dict(m) for m in messages]
+    if not out:
+        out = [{"role": "system", "content": DEFAULT_SYSTEM}]
+    out[0]["content"] = str(out[0].get("content") or "").rstrip() + "\n\n" + note
+    return out
 
 
 def _read_context(path: Path, remaining: int) -> tuple[str, int]:
@@ -222,7 +250,10 @@ def parse_worker_response(data: dict, *, expect_json: bool = False) -> tuple[str
     finish = str(ch.get("finish_reason") or "")
     if not isinstance(content, str) or not content.strip():
         if reasoning:
-            raise WorkerError("NIM returned reasoning_content but empty final content; use fast profile or verify thinking-disabled params")
+            raise WorkerError(
+                "NIM returned reasoning_content but empty final content; raise --max-tokens, "
+                "shorten the task, or use --profile fast for trivial mechanical tasks"
+            )
         raise WorkerError(f"NIM returned empty content (finish_reason={finish or 'unknown'})")
     text = content.strip()
     if finish == "length":
@@ -259,18 +290,20 @@ def resolve_slot(keys: list[str], requested: int) -> tuple[int, str]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Fast NVIDIA NIM mini-worker for the director + 2-session workflow.")
+    ap = argparse.ArgumentParser(description="Think-first, RPM-aware NVIDIA NIM mini-worker for the director + 2-session workflow.")
     ap.add_argument("--task", default="", help="Scoped task prompt; use '-' to read stdin")
     ap.add_argument("--task-file", default="", help="Read the scoped task prompt from a file")
     ap.add_argument("--context", action="append", default=[], metavar="PATH", help="Attach a text file as context (repeatable)")
     ap.add_argument("--system", default="", help="Optional system prompt override")
-    ap.add_argument("--profile", choices=["fast", "deep"], default="fast")
+    ap.add_argument("--profile", choices=["think", "deep", "fast"], default=DEFAULT_PROFILE,
+                    help="think/deep = thinking-enabled Lightning (default); fast = Bolt for trivial tasks only")
     ap.add_argument("--model", default="", help="Explicit NIM model id (overrides --profile)")
     ap.add_argument("--slot", type=int, default=0, choices=[0, 1, 2],
                     help="Pin to NIM key slot 1 or 2 (0 = auto for one-off calls)")
-    ap.add_argument("--max-tokens", type=int, default=1024)
+    ap.add_argument("--max-tokens", type=int, default=0,
+                    help="Completion token cap (0 = auto: 4096 thinking Lightning, 1024 fast Bolt)")
     ap.add_argument("--temperature", type=float, default=0.1)
-    ap.add_argument("--timeout", type=float, default=90.0)
+    ap.add_argument("--timeout", type=float, default=120.0)
     ap.add_argument("--max-context-chars", type=int, default=MAX_CONTEXT_CHARS)
     ap.add_argument("--json", action="store_true", dest="expect_json", help="Require the worker output to parse as JSON")
     ap.add_argument("--dry-run", action="store_true", help="Validate/build request locally without calling NIM")
@@ -288,36 +321,37 @@ def main() -> int:
         task = sys.stdin.read()
     try:
         model = args.model.strip() or model_for_profile(args.profile)
+        max_tokens = args.max_tokens if args.max_tokens > 0 else default_max_tokens(model)
         messages = build_messages(task, system=args.system, context_files=args.context,
                                   max_context_chars=args.max_context_chars)
-        payload = build_request_payload(model, messages, max_tokens=args.max_tokens,
-                                        temperature=args.temperature)
     except WorkerError as exc:
         print(f"NIM_WORKER_ERROR: {exc}", file=sys.stderr)
         return 1
 
     keys = nrl.api_keys()
     if args.dry_run:
+        messages = with_budget_note(messages, args.slot or None)
         available = [i + 1 for i in range(len(keys))]
         print(f"DRY_RUN: profile={args.profile} model={model} slot={args.slot or 'auto'} "
               f"keys_available={available} prompt_chars={len(messages[-1]['content'])} "
-              f"max_tokens={args.max_tokens} thinking_disabled={thinking_disabled(model)}")
+              f"max_tokens={max_tokens} thinking_enabled={thinking_enabled(model)} "
+              f"budget_aware={args.slot or 'auto'}")
         return 0
 
     try:
         slot, key = resolve_slot(keys, args.slot)
-    except WorkerError as exc:
-        print(f"NIM_WORKER_ERROR: {exc}", file=sys.stderr)
-        return 1
-
-    t0 = time.time()
-    try:
+        messages = with_budget_note(messages, slot)
+        payload = build_request_payload(model, messages, max_tokens=max_tokens,
+                                        temperature=args.temperature)
+        t0 = time.time()
         data = call_worker(key, slot, payload, timeout=args.timeout)
         text, reasoning, usage = parse_worker_response(data, expect_json=args.expect_json)
     except WorkerError as exc:
         print(f"NIM_WORKER_ERROR: {_safe_error(str(exc))}", file=sys.stderr)
         return 1
     elapsed = round(time.time() - t0, 2)
+    usage_details = usage.get("completion_tokens_details") if isinstance(usage, dict) else None
+    reasoning_tokens = usage_details.get("reasoning_tokens") if isinstance(usage_details, dict) else None
     meta = {
         "profile": args.profile,
         "model": model,
@@ -325,15 +359,16 @@ def main() -> int:
         "elapsed_s": elapsed,
         "prompt_tokens": usage.get("prompt_tokens"),
         "completion_tokens": usage.get("completion_tokens"),
-        "thinking_disabled": thinking_disabled(model),
+        "thinking_enabled": thinking_enabled(model),
         "reasoning_chars": len(reasoning),
+        "reasoning_tokens": reasoning_tokens,
     }
     if args.report:
         print(json.dumps(meta, sort_keys=True), file=sys.stderr)
     else:
         print(
             f"NIM_WORKER model={model} slot={slot} elapsed={elapsed:.2f}s "
-            f"tokens={usage.get('completion_tokens', '?')}",
+            f"tokens={usage.get('completion_tokens', '?')} reasoning_tokens={reasoning_tokens if reasoning_tokens is not None else 0}",
             file=sys.stderr,
         )
     print(text)

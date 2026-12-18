@@ -1734,24 +1734,31 @@ def fixture_qwen_critic_no_yesman(tmp: Path) -> None:
 
 
 def fixture_fast_worker_and_limits(tmp: Path) -> None:
-    """Director + mini-worker policy: fast defaults, thinking disabled, shared safe RPM budget, hash-guarded TTS."""
+    """Director + mini-worker policy: think-first Lightning default, Bolt only for trivial tasks, RPM-aware, shared budget."""
     import nim_ratelimit as nrl
     import nim_worker as nw
     import tts
 
     _report(
-        "worker_defaults_to_fast_bolt",
-        nw.FAST_MODEL == "nvidia/nemotron-3.5-bolt-e4b"
-        and nw.model_for_profile("fast") == nw.FAST_MODEL
-        and nw.model_for_profile("deep") == "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "worker_defaults_to_thinking_lightning",
+        nw.DEFAULT_PROFILE == "think"
+        and nw.model_for_profile("think") == nw.DEEP_MODEL == "nvidia/nemotron-3.5-lightning-30b-a3b"
+        and nw.model_for_profile("deep") == nw.DEEP_MODEL
+        and nw.model_for_profile("fast") == nw.FAST_MODEL == "nvidia/nemotron-3.5-bolt-e4b"
+        and nw.thinking_enabled(nw.DEEP_MODEL) is True
+        and nw.thinking_enabled(nw.FAST_MODEL) is False
+        and nw.DEFAULT_MAX_TOKENS_THINKING == 4096
+        and nw.DEFAULT_MAX_TOKENS_FAST == 1024,
     )
     fast_payload = nw.build_request_payload(nw.FAST_MODEL, [{"role": "user", "content": "x"}])
     deep_payload = nw.build_request_payload(nw.DEEP_MODEL, [{"role": "user", "content": "x"}])
     _report(
-        "worker_lightning_disables_thinking_fast_does_not",
+        "worker_payloads_keep_thinking_enabled",
         "chat_template_kwargs" not in fast_payload
-        and deep_payload.get("chat_template_kwargs", {}).get("enable_thinking") is False
-        and deep_payload.get("chat_template_kwargs", {}).get("thinking") is False,
+        and "chat_template_kwargs" not in deep_payload
+        and fast_payload.get("max_tokens") == 1024
+        and deep_payload.get("max_tokens") == 4096,
+        f"fast={fast_payload} deep={deep_payload}",
     )
     _report(
         "worker_shared_rpm_budget_is_safe",
@@ -1777,7 +1784,22 @@ def fixture_fast_worker_and_limits(tmp: Path) -> None:
     msgs = nw.build_messages("Do the task", context_files=[])
     _report(
         "worker_builds_scoped_messages",
-        len(msgs) == 2 and msgs[0]["role"] == "system" and msgs[1]["role"] == "user",
+        len(msgs) == 2 and msgs[0]["role"] == "system" and msgs[1]["role"] == "user"
+        and "THINK FIRST" in msgs[0]["content"],
+    )
+    budget = nrl.budget_line("worker", 1, state_dir=limit_dir)
+    noted = nw.with_budget_note(msgs, 1)
+    budget_system = noted[0]["content"]
+    _report(
+        "worker_prompt_is_think_first_and_rpm_budget_aware",
+        "THINK FIRST" in budget_system
+        and "SHARED NIM RPM BUDGET" in budget
+        and "slot 1=1" in budget
+        and "Last 60s calls" in budget
+        and "waste" in budget.lower()
+        and "worker" in budget.lower()
+        and "nvapi-" not in budget.lower(),
+        budget[:300],
     )
     d1 = tts.clip_digest("hello", engine="clone", speed=1.15, sentence_pause=0.2,
                          exaggeration=0.35, temperature=0.8, ref_sha256="r", code_sha256="c")
@@ -1789,7 +1811,7 @@ def fixture_fast_worker_and_limits(tmp: Path) -> None:
 
 
 def fixture_qwen_batched_all_sheets(tmp: Path) -> None:
-    """Qwen audits ALL smoke sheets in <=4-image batches, thinking disabled, strict fail-closed batch JSON."""
+    """Qwen audits ALL smoke sheets in <=4-image batches, thinks briefly with low effort + RPM budget, strict fail-closed batch JSON."""
     proj = tmp / "batchproj"
     (proj / "anim").mkdir(parents=True)
     (proj / "narration.md").write_text("# Batch Test\n\n```narration\n[01] One line.\n```\n", encoding="utf-8")
@@ -1826,13 +1848,26 @@ def fixture_qwen_batched_all_sheets(tmp: Path) -> None:
         and batches[1]["expected_shots"] == {"05"},
         f"summary={summary} counts={counts}",
     )
+    batch_user_texts = [b["payload"]["messages"][1]["content"][0]["text"] for b in batches]
+    final_system = final_payload["messages"][0]["content"]
+    final_user_text = final_payload["messages"][1]["content"][0]["text"]
     _report(
-        "critic_disables_thinking_for_batches_and_final",
-        all(b["payload"].get("chat_template_kwargs", {}).get("enable_thinking") is False for b in batches)
-        and final_payload.get("chat_template_kwargs", {}).get("enable_thinking") is False
+        "critic_thinks_briefly_low_effort_and_is_rpm_budget_aware",
+        all("chat_template_kwargs" not in b["payload"] for b in batches)
+        and "chat_template_kwargs" not in final_payload
+        and all(b["payload"].get("reasoning_effort") == "low" for b in batches)
+        and final_payload.get("reasoning_effort") == "low"
+        and all(b["payload"].get("max_tokens") == nc.BATCH_MAX_TOKENS == 6144 for b in batches)
+        and final_payload.get("max_tokens") == nc.MAX_TOKENS == 8192
+        and "THINK FIRST" in nc.BATCH_SYSTEM_PROMPT
+        and "THINK FIRST" in nc.SYSTEM_PROMPT
+        and "RPM" in nc.BATCH_SYSTEM_PROMPT
+        and "RPM" in nc.SYSTEM_PROMPT
+        and all("SHARED NIM RPM BUDGET" in t and "Last 60s calls" in t for t in batch_user_texts)
+        and "SHARED NIM RPM BUDGET" in final_user_text
         and final_payload["messages"][1]["content"][0]["type"] == "text"
         and len(final_payload["messages"][1]["content"]) == 1,
-        str(final_payload.get("chat_template_kwargs")),
+        f"batch_keys={sorted(batches[0]['payload'])} final_keys={sorted(final_payload)}",
     )
 
     def env(obj: dict, finish: str = "stop") -> dict:
