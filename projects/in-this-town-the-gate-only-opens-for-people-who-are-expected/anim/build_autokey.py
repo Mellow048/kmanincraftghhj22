@@ -321,10 +321,10 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "03", set_name="gate-day", cut=True, subject="two:kid-blue,kid-friend", shot="two_shot", fov=50,
         figs={
-            "kid-blue": {"at": [13.6, 0.0, 2.8], "look": "cam",
-                         "walk": {"via": [[13.6, 0.0, 2.8], [13.6, 0.0, 0.9], [13.6, 0.0, -0.9]], "speed": 0.05}},
-            "kid-friend": {"at": [15.2, 0.0, 2.8], "look": "cam",
-                           "walk": {"via": [[15.2, 0.0, 2.8], [15.2, 0.0, 0.9], [15.2, 0.0, -0.9]], "speed": 0.05}},
+            "kid-blue": {"at": [13.85, 0.0, 2.8], "look": "cam",
+                         "walk": {"via": [[13.85, 0.0, 2.8], [13.85, 0.0, 0.9], [13.85, 0.0, -0.9]], "speed": 0.05}},
+            "kid-friend": {"at": [14.95, 0.0, 2.8], "look": "cam",
+                           "walk": {"via": [[14.95, 0.0, 2.8], [14.95, 0.0, 0.9], [14.95, 0.0, -0.9]], "speed": 0.05}},
         },
         acts={
             "kid-blue": [
@@ -420,8 +420,8 @@ def build_autokey(proj_dir: Path) -> None:
         props=[{"item": "fx:chalk", "heldBy": "bren"}],
         sub_shots=subs("three_quarter", "reaction_closeup", "bren"),
         raw={
-            "cam": cam2([9.7, 1.8, 5.9], [10.85, 1.4, 0.45], 56,
-                        [9.8, 1.8, 6.05], [10.85, 1.4, 0.4], 54),
+            "cam": cam2([9.4, 1.8, 6.8], [11.1, 1.42, 0.4], 58,
+                        [9.5, 1.8, 6.95], [11.1, 1.42, 0.38], 56),
             "tags": ["_scene"],
             "texts": tx(header=True, names=True),
             "blockProps": board_props("raised"),
@@ -440,8 +440,8 @@ def build_autokey(proj_dir: Path) -> None:
         props=[{"item": "fx:chalk", "heldBy": "hero"}],
         sub_shots=subs("three_quarter", "prop_closeup", "hero"),
         raw={
-            "cam": cam2([9.5, 1.72, 4.8], [11.0, 1.45, 0.45], 54,
-                        [9.55, 1.72, 4.95], [11.0, 1.45, 0.42], 52),
+            "cam": cam2([9.4, 1.74, 5.6], [11.05, 1.45, 0.45], 56,
+                        [9.45, 1.74, 5.75], [11.05, 1.45, 0.42], 54),
             "tags": ["_scene"],
             "texts": tx(header=True, names=True, finn=True, finn_appear="@chalked"),
             "blockProps": board_props("raised"),
@@ -560,8 +560,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("two_shot", "medium", "two:hero,bren"),
         raw={
-            "cam": cam2([10.8, 1.68, 5.4], [12.1, 1.25, 0.8], 52,
-                        [10.85, 1.68, 5.55], [12.1, 1.25, 0.78], 50),
+            "cam": cam2([10.8, 1.68, 5.4], [12.4, 1.25, 0.8], 52,
+                        [10.85, 1.68, 5.55], [12.4, 1.25, 0.78], 50),
             "tags": ["_scene"],
             "texts": tx(header=True, names=True, finn=True),
             "blockProps": board_props("raised") + [
@@ -600,8 +600,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("two_shot", "medium", "two:bren,hero"),
         raw={
-            "cam": cam2([15.4, 1.8, 5.6], [14.65, 1.25, 1.85], 54,
-                        [15.3, 1.8, 5.75], [14.65, 1.25, 1.85], 52),
+            "cam": cam2([15.4, 1.8, 5.6], [14.66, 1.25, 1.85], 64,
+                        [15.3, 1.8, 5.75], [14.66, 1.25, 1.85], 62),
             "tags": ["_scene"],
             "texts": tx(header=True, names=True, finn=True),
             "blockProps": board_props("raised") + [
@@ -734,8 +734,8 @@ def build_autokey(proj_dir: Path) -> None:
         ]},
         sub_shots=subs("wide", "medium", "hero"),
         raw={
-            "cam": cam2([20.7, 1.9, 7.4], [13.4, 2.0, 2.2], 60,
-                        [20.6, 1.9, 7.55], [13.4, 2.0, 2.22], 58),
+            "cam": cam2([20.7, 1.9, 7.4], [13.4, 2.0, 2.2], 70,
+                        [20.6, 1.9, 7.55], [13.4, 2.0, 2.22], 68),
             "tags": ["_scene"],
             "texts": tx(header=True, names=True),
             "blockProps": [
@@ -755,8 +755,8 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "20", set_name="gate-night", cut=True, subject="two:kid-blue,kid-friend", shot="two_shot", fov=58,
         figs={
-            "kid-blue": {"at": [13.3, 0.0, 2.8], "facing": face([13.3, 0, 2.8], [14.5, 0, 7.3]), "look": "cam"},
-            "kid-friend": {"at": [15.7, 0.0, 2.8], "facing": face([15.7, 0, 2.8], [14.5, 0, 7.3]), "look": "cam"},
+            "kid-blue": {"at": [13.65, 0.0, 2.8], "facing": face([13.65, 0, 2.8], [14.5, 0, 7.3]), "look": "cam"},
+            "kid-friend": {"at": [15.35, 0.0, 2.8], "facing": face([15.35, 0, 2.8], [14.5, 0, 7.3]), "look": "cam"},
         },
         acts={
             "kid-blue": [
@@ -924,8 +924,8 @@ def build_autokey(proj_dir: Path) -> None:
         ]},
         sub_shots=subs("three_quarter", "reaction_closeup", "hero"),
         raw={
-            "cam": cam2([9.5, 1.7, 4.9], [10.9, 1.4, 0.5], 54,
-                        [9.55, 1.7, 5.05], [10.9, 1.4, 0.45], 52),
+            "cam": cam2([9.35, 1.72, 5.6], [11.05, 1.4, 0.5], 56,
+                        [9.4, 1.72, 5.75], [11.05, 1.4, 0.45], 54),
             "tags": ["_scene"],
             "texts": tx(header=True, names=True),
             "blockProps": board_props("closed", chain_ground=True) + [
@@ -1331,8 +1331,8 @@ def build_autokey(proj_dir: Path) -> None:
         ]},
         sub_shots=subs("three_quarter", "reaction_closeup", "hero"),
         raw={
-            "cam": cam2([11.6, 2.0, 10.4], [12.2, 1.5, 1.4], 50,
-                        [11.7, 2.0, 10.6], [12.2, 1.5, 1.45], 48),
+            "cam": cam2([11.6, 2.0, 10.4], [12.85, 1.5, 1.4], 50,
+                        [11.7, 2.0, 10.6], [12.85, 1.5, 1.45], 48),
             "tags": ["_scene"],
             "texts": tx(header=True, finn=True),
             "blockProps": board_props("raised", chain_ground=True, latch_open=True),
