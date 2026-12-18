@@ -11,7 +11,6 @@
     "dirt": "dirt",
     "glass": "glass",
     "grass_block": "grass_block",
-    "lantern": "lantern",
     "oak_leaves": "oak_leaves",
     "oak_log": "oak_log",
     "oak_planks": "oak_planks",
@@ -4082,24 +4081,6 @@
       "op": "block",
       "at": [
         -8,
-        0,
-        4
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -8,
-        1,
-        4
-      ],
-      "block": "lantern"
-    },
-    {
-      "op": "block",
-      "at": [
-        -8,
         6,
         -10
       ],
@@ -6884,7 +6865,7 @@
         2,
         0
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -11888,7 +11869,7 @@
         2,
         0
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -11932,6 +11913,15 @@
         4,
         3,
         0
+      ],
+      "block": "dark_oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        4,
+        3,
+        2
       ],
       "block": "dark_oak_log"
     },
@@ -12545,7 +12535,7 @@
         2,
         2
       ],
-      "block": "dark_oak_log"
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -15188,28 +15178,10 @@
       "op": "block",
       "at": [
         10,
-        0,
-        4
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        10,
         1,
         -8
       ],
       "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        10,
-        1,
-        4
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",

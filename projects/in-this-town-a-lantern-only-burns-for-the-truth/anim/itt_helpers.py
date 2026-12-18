@@ -1,0 +1,261 @@
+"""Shared geometry, props and FX helpers for the lantern film's choreography."""
+from __future__ import annotations
+
+import math
+
+# ---------------------------------------------------------------- geometry / prop builders
+STAR = [5.0, 2.30, 3.08]
+CELL = 0.085
+STAR_POINT_OFF = [0.0, -4 * CELL, 0.0]
+POINT_AT_STAR = [STAR[0], STAR[1] - 4 * CELL, STAR[2]]
+LANTERN_STAND = [4.5, 1.0, 2.5]
+SHUTTER_HINGE = [2.25, 1.05, 1.06]
+WARM = ("#ffd56b", "#ffb347", "#fff1b8")
+GRAY = ("#9a9a9a", "#6b6b6b", "#c4c4c4")
+
+
+def face(a, b):
+    return round(-math.degrees(math.atan2(b[0] - a[0], b[2] - a[2])), 1)
+
+
+def cam2(p0, l0, fov0, p1, l1, fov1):
+    return [
+        {"f": 0, "pos": list(p0), "look": list(l0), "fov": fov0, "ease": "inOut"},
+        {"f": "end", "pos": list(p1), "look": list(l1), "fov": fov1, "ease": "inOut"},
+    ]
+
+
+def dust(f, at, colors=WARM, n=12, speed=1.9):
+    return {"f": f, "at": list(at), "colors": list(colors), "n": n, "speed": speed}
+
+
+def subs(sa, sb, subj, az_a=-12, az_b=14, el_a=5, el_b=4, subj_b=None, **over):
+    a = {"shot": sa, "subject": subj, "start": 0, "end": "mid",
+         "azimuth": az_a, "azimuthTo": az_a + 6, "elevation": el_a, "elevationTo": max(1, el_a - 1)}
+    b = {"shot": sb, "move": "cut", "subject": subj_b or subj, "start": "mid", "end": "end",
+         "azimuth": az_b, "azimuthTo": az_b + 3, "elevation": el_b, "elevationTo": max(1, el_b - 1)}
+    a.update(over.pop("a", {}))
+    b.update(over.pop("b", {}))
+    a.update(over)
+    return [a, b]
+
+
+def bx(size, off, color=None, tex=None, uv=None, faces=None):
+    b = {"size": list(size), "off": list(off)}
+    if tex is not None:
+        b["tex"] = tex
+    elif faces is not None:
+        b["faces"] = faces
+    else:
+        b["color"] = color
+    if uv is not None:
+        b["uv"] = list(uv)
+    return b
+
+
+def bkey(f, at, ease=None, rot=None, facing=None, hidden=None):
+    k = {"f": f, "at": list(at)}
+    if ease is not None:
+        k["ease"] = ease
+    if rot is not None:
+        k["rot"] = list(rot)
+    if facing is not None:
+        k["facing"] = facing
+    if hidden is not None:
+        k["hidden"] = hidden
+    return k
+
+
+def bprop(boxes, path, tags=None, shadow=None):
+    d = {"boxes": boxes, "path": path}
+    if shadow is not None:
+        d["shadow"] = shadow
+    if tags:
+        d["tags"] = list(tags)
+    return d
+
+
+def hp(at, facing, y=0.58, fwd=0.28, right=0.32):
+    """Hand-height point beside a figure (actor right vector for yaw)."""
+    r = math.radians(facing)
+    fx, fz = -math.sin(r), math.cos(r)
+    rx, rz = -math.cos(r), -math.sin(r)
+    return [round(at[0] + fwd * fx + right * rx, 3), y, round(at[2] + fwd * fz + right * rz, 3)]
+
+
+def hull_boxes(boxes, center=None, size=1.0):
+    """Scale/offset a list of boxes around an optional local centre."""
+    out = []
+    for b in boxes:
+        nb = dict(b)
+        nb["size"] = [round(v * size, 4) for v in b["size"]]
+        nb["off"] = list(b.get("off", [0, 0, 0]))
+        out.append(nb)
+    return out
+
+
+# ---------------------------------------------------------------- lantern
+def lantern_boxes(lit=True):
+    steel, steel2, steel3 = "#2b2e35", "#3a3f48", "#555d6b"
+    out = [
+        bx([0.46, 0.06, 0.46], [0, 0, 0], color=steel),
+        bx([0.05, 0.56, 0.05], [-0.22, 0.06, -0.22], color=steel2),
+        bx([0.05, 0.56, 0.05], [0.22, 0.06, -0.22], color=steel2),
+        bx([0.05, 0.56, 0.05], [-0.22, 0.06, 0.22], color=steel2),
+        bx([0.05, 0.56, 0.05], [0.22, 0.06, 0.22], color=steel2),
+        bx([0.50, 0.07, 0.50], [0, 0.62, 0], color=steel),
+        bx([0.36, 0.07, 0.36], [0, 0.69, 0], color=steel3),
+        bx([0.06, 0.10, 0.06], [0, 0.76, 0], color=steel2),
+    ]
+    if lit:
+        out += [
+            bx([0.30, 0.42, 0.30], [0, 0.10, 0], color="#ffc447"),
+            bx([0.16, 0.28, 0.04], [0, 0.16, 0.17], color="#ff9728"),
+            bx([0.08, 0.17, 0.03], [0, 0.21, 0.195], color="#fff2a8"),
+        ]
+    else:
+        out += [
+            bx([0.30, 0.42, 0.30], [0, 0.10, 0], color="#141418"),
+            bx([0.035, 0.13, 0.03], [0, 0.52, 0.172], color="#777777"),
+        ]
+    return out
+
+
+LANTERN_LIT_BOXES = lantern_boxes(True)
+LANTERN_DEAD_BOXES = lantern_boxes(False)
+
+
+def lantern_static(at, lit=True):
+    tags = ["lantern", "lit-lantern"] if lit else ["lantern", "dead-lantern"]
+    return bprop(LANTERN_LIT_BOXES if lit else LANTERN_DEAD_BOXES, [bkey(0, at)], tags=tags)
+
+
+def lantern_path(path, lit=True):
+    tags = ["lantern", "lit-lantern"] if lit else ["lantern", "dead-lantern"]
+    return bprop(LANTERN_LIT_BOXES if lit else LANTERN_DEAD_BOXES, path, tags=tags)
+
+
+# ---------------------------------------------------------------- paper star
+STAR_WIDTHS = [1, 1, 3, 5, 11, 9, 7, 5, 3, 1, 1]
+STAR_PALETTE = ["#fff4d2", "#ffe3a0", "#f6cd78", "#e9b457"]
+
+
+def _star_boxes(rows, point_origin=False, backing=False):
+    out = []
+    sz = 0.102 if backing else 0.081
+    depth = 0.045 if backing else 0.05
+    zoff = -0.035 if backing else 0.0
+    for r in rows:
+        n = STAR_WIDTHS[r]
+        y_center = ((9 if point_origin else 5) - r) * CELL
+        for c in range(n):
+            x = (-(n - 1) / 2.0 + c) * CELL
+            if backing:
+                col = "#3b2818"
+            else:
+                col = STAR_PALETTE[(r + (1 if 4 <= r <= 6 else 0)) % len(STAR_PALETTE)]
+            out.append(bx([sz, sz, depth], [round(x, 4), round(y_center - sz / 2, 4), zoff], color=col))
+    return out
+
+
+STAR_FULL_BOXES = _star_boxes(range(11), backing=True) + _star_boxes(range(11), backing=False)
+STAR_TORN_BOXES = _star_boxes(range(8), backing=True) + _star_boxes(range(8), backing=False)
+STAR_POINT_BOXES = _star_boxes([8, 9, 10], point_origin=True, backing=True) + _star_boxes([8, 9, 10], point_origin=True, backing=False)
+
+
+def star_full(path=None, at=None):
+    return bprop(STAR_FULL_BOXES, path or [bkey(0, at or STAR)], tags=["star"], shadow=False)
+
+
+def star_torn(path=None, at=None):
+    return bprop(STAR_TORN_BOXES, path or [bkey(0, at or STAR)], tags=["torn-star", "star"], shadow=False)
+
+
+def star_point(path=None, at=None):
+    return bprop(STAR_POINT_BOXES, path or [bkey(0, at or POINT_AT_STAR)], tags=["star-point", "star"], shadow=False)
+
+
+# ---------------------------------------------------------------- shutter / matches / smoke
+SHUTTER_BOXES = [
+    bx([0.72, 0.95, 0.07], [0.36, 0.0, 0.0], tex="block/spruce_planks", uv=[2, 3]),
+    bx([0.62, 0.06, 0.035], [0.36, 0.17, 0.045], color="#3f2f22"),
+    bx([0.62, 0.06, 0.035], [0.36, 0.45, 0.045], color="#3f2f22"),
+    bx([0.62, 0.06, 0.035], [0.36, 0.73, 0.045], color="#3f2f22"),
+    bx([0.085, 0.085, 0.085], [0.03, 0.16, 0.0], color="#24262b"),
+    bx([0.085, 0.085, 0.085], [0.03, 0.78, 0.0], color="#24262b"),
+]
+
+
+def shutter_prop():
+    return bprop(SHUTTER_BOXES, [
+        bkey(0, SHUTTER_HINGE, facing=0),
+        bkey("@banged-2", SHUTTER_HINGE, facing=0),
+        bkey("@banged+5", SHUTTER_HINGE, facing=-58, ease="expoOut"),
+        bkey("end", SHUTTER_HINGE, facing=-20),
+    ], tags=["shutter"])
+
+
+MATCH_BOXES = [
+    bx([0.028, 0.22, 0.028], [0, 0, 0], color="#d9c08a"),
+    bx([0.055, 0.055, 0.055], [0, 0.20, 0], color="#7d2c20"),
+]
+FLAME_BOXES = [
+    bx([0.075, 0.12, 0.075], [0, 0, 0], color="#ff9a2e"),
+    bx([0.04, 0.07, 0.04], [0, 0.025, 0.015], color="#fff2a8"),
+]
+
+
+def match_prop(path):
+    return bprop(MATCH_BOXES, path, tags=["match"])
+
+
+def flame_prop(path):
+    return bprop(FLAME_BOXES, path, tags=["flame", "lantern-flame"], shadow=False)
+
+
+SMOKE_BOXES = [
+    bx([0.18, 0.16, 0.16], [-0.10, 0.0, 0], color="#8c8c8c"),
+    bx([0.24, 0.22, 0.20], [0.09, 0.10, -0.02], color="#a4a4a4"),
+    bx([0.16, 0.16, 0.15], [0.0, 0.28, 0.01], color="#767676"),
+    bx([0.13, 0.13, 0.12], [-0.08, 0.42, 0.02], color="#b0b0b0"),
+]
+
+
+def smoke_prop(path):
+    return bprop(SMOKE_BOXES, path, tags=["smoke"], shadow=False)
+
+
+# ---------------------------------------------------------------- rock fall
+ROCK_PALETTE = ["#5d5b58", "#75716a", "#484744", "#8a847b"]
+
+
+def boulder_boxes(variant=0):
+    sets = [
+        ([0.55, 0.42, 0.50], [0, 0, 0]), ([0.38, 0.30, 0.42], [0.22, 0.0, 0.10]),
+        ([0.32, 0.24, 0.30], [-0.18, 0.38, -0.04]),
+    ]
+    if variant % 3 == 1:
+        sets = [([0.46, 0.56, 0.44], [0, 0, 0]), ([0.32, 0.28, 0.34], [-0.24, 0.0, 0.06]),
+                ([0.28, 0.22, 0.26], [0.18, 0.52, 0.02])]
+    elif variant % 3 == 2:
+        sets = [([0.62, 0.34, 0.48], [0, 0, 0]), ([0.34, 0.30, 0.32], [0.26, 0.0, -0.08])]
+    return [bx(s, o, color=ROCK_PALETTE[(i + variant) % len(ROCK_PALETTE)]) for i, (s, o) in enumerate(sets)]
+
+
+def rock_prop(path, variant=0, tags=None):
+    return bprop(boulder_boxes(variant), path, tags=tags or ["rock", "rockfall"], shadow=True)
+
+
+# ---------------------------------------------------------------- rims
+def rim_actor(actor, color="#ffd9a0", i=1.5, back=1.2, up=1.75, reach=4.5, flicker=0.08, keys=None):
+    d = {"actor": actor, "color": color, "i": i, "back": back, "up": up, "reach": reach, "flicker": flicker}
+    if keys is not None:
+        d["keys"] = keys
+    return d
+
+
+def rim_fixed(actor, at, color="#ffcf8a", i=1.2, reach=4.2, flicker=0.09, keys=None):
+    d = {"actor": actor, "at": list(at), "color": color, "i": i, "reach": reach, "flicker": flicker}
+    if keys is not None:
+        d["keys"] = keys
+    return d

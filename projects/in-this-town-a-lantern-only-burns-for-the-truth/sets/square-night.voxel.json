@@ -13,7 +13,6 @@
     "gilded_blackstone": "gilded_blackstone",
     "glass": "glass",
     "grass_block": "grass_block",
-    "lantern": "lantern",
     "mossy_cobblestone": "mossy_cobblestone",
     "oak_door_lower": "oak_door[facing=north,half=lower,hinge=left,open=false]",
     "oak_door_upper": "oak_door[facing=north,half=upper,hinge=left,open=false]",
@@ -4164,7 +4163,7 @@
         2,
         0
       ],
-      "block": "lantern"
+      "block": "bricks"
     },
     {
       "op": "block",
@@ -4800,15 +4799,6 @@
       "op": "block",
       "at": [
         -10,
-        0,
-        1
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -10,
         1,
         -4
       ],
@@ -4822,15 +4812,6 @@
         0
       ],
       "block": "oak_door_upper"
-    },
-    {
-      "op": "block",
-      "at": [
-        -10,
-        1,
-        1
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",
@@ -8968,15 +8949,6 @@
       "at": [
         -4,
         0,
-        1
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -4,
-        0,
         2
       ],
       "block": "oak_slab_top"
@@ -9003,15 +8975,6 @@
       "op": "block",
       "at": [
         -4,
-        1,
-        1
-      ],
-      "block": "lantern"
-    },
-    {
-      "op": "block",
-      "at": [
-        -4,
         2,
         -4
       ],
@@ -9024,7 +8987,7 @@
         2,
         0
       ],
-      "block": "lantern"
+      "block": "oak_planks"
     },
     {
       "op": "block",
@@ -13674,15 +13637,6 @@
       "op": "block",
       "at": [
         3,
-        0,
-        1
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
         1,
         -4
       ],
@@ -13701,15 +13655,6 @@
       "op": "block",
       "at": [
         3,
-        1,
-        1
-      ],
-      "block": "lantern"
-    },
-    {
-      "op": "block",
-      "at": [
-        3,
         2,
         -4
       ],
@@ -13722,7 +13667,7 @@
         2,
         0
       ],
-      "block": "lantern"
+      "block": "bricks"
     },
     {
       "op": "block",
@@ -17877,15 +17822,6 @@
       "op": "block",
       "at": [
         9,
-        0,
-        1
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        9,
         1,
         -4
       ],
@@ -17917,15 +17853,6 @@
         -1
       ],
       "block": "deepslate_bricks"
-    },
-    {
-      "op": "block",
-      "at": [
-        9,
-        1,
-        1
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",

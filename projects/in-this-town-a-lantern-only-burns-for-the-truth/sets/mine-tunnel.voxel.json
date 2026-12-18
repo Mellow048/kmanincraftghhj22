@@ -15,7 +15,6 @@
     "emerald_ore": "emerald_ore",
     "iron_ore": "iron_ore",
     "lantern": "lantern",
-    "lantern_hang": "lantern[hanging=true]",
     "smooth_stone": "smooth_stone",
     "stone": "stone"
   },
@@ -2808,7 +2807,7 @@
         3,
         -2
       ],
-      "block": "stone"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -2835,7 +2834,7 @@
         3,
         1
       ],
-      "block": "stone"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -4923,7 +4922,7 @@
         3,
         -8
       ],
-      "block": "deepslate"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -4941,7 +4940,7 @@
         3,
         -5
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -4950,7 +4949,7 @@
         3,
         -1
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -7332,19 +7331,10 @@
       "op": "block",
       "at": [
         0,
-        3,
-        -5
-      ],
-      "block": "lantern_hang"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
         4,
         -8
       ],
-      "block": "deepslate"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -9756,7 +9746,7 @@
         3,
         -8
       ],
-      "block": "deepslate"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -9774,7 +9764,7 @@
         3,
         -5
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -9783,7 +9773,7 @@
         3,
         -1
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -12033,7 +12023,7 @@
         3,
         -3
       ],
-      "block": "stone"
+      "block": "lantern"
     },
     {
       "op": "block",
@@ -12069,7 +12059,7 @@
         3,
         1
       ],
-      "block": "stone"
+      "block": "lantern"
     },
     {
       "op": "block",

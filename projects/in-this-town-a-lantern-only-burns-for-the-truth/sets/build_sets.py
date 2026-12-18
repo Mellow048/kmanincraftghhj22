@@ -45,10 +45,6 @@ def build_home_dusk(sets_dir: Path) -> None:
     st.fill(2, 1, 0, 2, 2, 0, "glass")
     st.fill(2, 0, 0, 2, 0, 0, "dark_oak_log")
     st.fill(2, 3, 0, 2, 3, 0, "dark_oak_log")
-    # fixed wall lantern on the house (the animated porch lantern is a blockProp)
-    st.set(4, 2, 0, "lantern")
-    st.set(-3, 2, 0, "lantern")
-
     # ---- porch deck x=-4..5, z=1..3, posts + beam
     st.fill(-4, -1, 1, 5, -1, 3, "oak_planks")
     for px in (-4, 5):
@@ -59,12 +55,13 @@ def build_home_dusk(sets_dir: Path) -> None:
 
     # ---- lantern stand: single dark_oak_log block at x=4, z=2 (surface y=1.0)
     st.fill(4, 0, 2, 4, 0, 2, "dark_oak_log")
-    # a small hook post behind the star + extra star anchor post at x=5, z=2
-    st.fill(5, 0, 2, 5, 1, 2, "oak_log")
+    # taller hook post behind the star + arm framing above the porch
+    st.fill(5, 0, 2, 5, 3, 2, "oak_log")
+    st.fill(4, 3, 2, 5, 3, 2, "dark_oak_log")
 
-    # fixed town lamp and trees behind
-    st.add_lamp(10, 4, lit=True)
-    st.add_lamp(-8, 4, lit=True)
+    # a hook post behind the star + extra star anchor post at x=5, z=2
+
+    # ---- town lamp and trees behind
     st.add_trees([10, 14, -9, -12], z=-8, h=7)
 
     Stage.write_variant(sets_dir, "home-dusk", st.build_voxel("home-dusk"), backdrop_seed=23)
@@ -104,14 +101,9 @@ def build_mine_road_night(sets_dir: Path) -> None:
     for px in (-2, 2):
         st.fill(px, 0, -2, px, 3, -2, "dark_oak_log")
     st.fill(-2, 3, -2, 2, 3, -2, "dark_oak_log")
-    st.set(-2, 2, -2, "lantern")
-    st.set(2, 2, -2, "lantern")
-    # dark hanging lamp inside over Mira's corner (unlit-looking but readable)
-    st.set(0, 2, -5, "lantern_hang")
 
-    # road lamps
-    for lx, lz in ((-4, 2), (4, 2), (-5, 9), (5, 9)):
-        st.add_lamp(lx, lz, lit=True)
+    # road lamps (removed fixed lanterns and lamp loop)
+
     # waiting ledge stones near the mouth
     st.fill(-5, -1, 1, -4, -1, 4, "stone_bricks")
     st.fill(4, -1, 1, 5, -1, 4, "stone_bricks")
@@ -130,9 +122,9 @@ def build_square_night(sets_dir: Path) -> None:
     st.fill(0, -1, 3, 0, -1, 12, "cobblestone")
 
     # houses along the back z<=0
-    st.add_house(-13, z0=-4, w=6, d=5, wall="bricks", roof="spruce_planks", door=True, lanterns=True)
-    st.add_house(-6, z0=-4, w=6, d=5, wall="oak_planks", roof="dark_oak_planks", door=True, lanterns=True)
-    st.add_house(1, z0=-4, w=6, d=5, wall="bricks", roof="spruce_planks", door=True, lanterns=True)
+    st.add_house(-13, z0=-4, w=6, d=5, wall="bricks", roof="spruce_planks", door=True, lanterns=False)
+    st.add_house(-6, z0=-4, w=6, d=5, wall="oak_planks", roof="dark_oak_planks", door=True, lanterns=False)
+    st.add_house(1, z0=-4, w=6, d=5, wall="bricks", roof="spruce_planks", door=True, lanterns=False)
     # clock tower on the right back corner (above z=-1)
     tower = st.add_clock_tower(8, z0=-4, h=9)
 
@@ -143,9 +135,6 @@ def build_square_night(sets_dir: Path) -> None:
     st.fill(-8, 1, 3, -8, 1, 3, "oak_log")
     st.fill(-8, 2, 1, -8, 2, 3, "spruce_planks")
 
-    # lantern posts around the plaza (kept at z<=2 so camera lane is clear)
-    for lx in (-10, -4, 3, 9):
-        st.add_lamp(lx, 1, lit=True)
     # a few stone benches at the back for gathered neighbors
     st.fill(-5, 0, 2, -4, 0, 2, "oak_slab_top")
     st.fill(4, 0, 2, 5, 0, 2, "oak_slab_top")
@@ -183,12 +172,15 @@ def build_mine_tunnel(sets_dir: Path) -> None:
         st.fill(-3, 0, fz, -3, 4, fz, "dark_oak_log")
         st.fill(3, 0, fz, 3, 4, fz, "dark_oak_log")
         st.fill(-3, 4, fz, 3, 4, fz, "dark_oak_log")
-    # warm practicals on the frames/walls
-    st.set(-3, 3, -1, "lantern")
-    st.set(3, 3, -1, "lantern")
-    st.set(-3, 3, -5, "lantern")
-    st.set(3, 3, -5, "lantern")
-    st.set(0, 3, -5, "lantern_hang")
+    # off-camera practical lights (behind cameras for every tunnel shot)
+    st.set(-3, 3, -8, "lantern")
+    st.set(3, 3, -8, "lantern")
+    st.set(0, 4, -8, "lantern")
+    # additional cave practicals embedded inside the outer side-wall cells (never visible, still glow)
+    st.set(-5, 3, -2, "lantern")
+    st.set(-5, 3, 1, "lantern")
+    st.set(5, 3, -3, "lantern")
+    st.set(5, 3, 1, "lantern")
 
     Stage.write_variant(sets_dir, "mine-tunnel", st.build_voxel("mine-tunnel"), backdrop_seed=37)
 
@@ -206,8 +198,8 @@ def build_sets(proj_dir: Path) -> None:
     spots = {
         "porch_hero": [2.9, 0.0, 2.6],
         "porch_mira": [3.75, 0.0, 3.05],
-        "porch_lantern": [4.5, 1.02, 3.20],
-        "porch_star": [5.5, 1.50, 3.12],
+        "porch_lantern": [4.55, 1.02, 2.55],
+        "porch_star": [4.95, 1.95, 2.55],
         "house_door": [0.5, 0.0, 0.4],
         "road_start": [0.0, 0.0, 3.6],
         "mine_mouth": [0.0, 0.0, 0.2],
@@ -216,8 +208,8 @@ def build_sets(proj_dir: Path) -> None:
         "square_elder": [-1.5, 0.0, 4.6],
         "square_crowd_l": [-3.8, 0.0, 3.2],
         "square_crowd_r": [4.2, 0.0, 3.4],
-        "tunnel_mira": [3.22, 0.0, -3.4],
-        "tunnel_hero": [2.0, 0.0, -2.7],
+        "tunnel_mira": [3.05, 0.0, -3.5],
+        "tunnel_hero": [1.6, 0.0, -1.6],
         "tunnel_entrance": [0.0, 0.0, 3.4],
     }
     shot_sets = {

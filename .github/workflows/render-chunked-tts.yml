@@ -199,7 +199,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: out/smoke/${{ inputs.slug }}
-          key: smoke-${{ runner.os }}-${{ inputs.slug }}-${{ hashFiles(format('projects/{0}/narration.md', inputs.slug), format('projects/{0}/anim/*.json', inputs.slug), format('projects/{0}/anim/*.py', inputs.slug), format('projects/{0}/sets/**', inputs.slug), format('projects/{0}/sound.json', inputs.slug), format('projects/{0}/audio/timing.json', inputs.slug), format('projects/{0}/audio/words.json', inputs.slug), 'src/**', 'scripts/smoke_render.mjs', 'scripts/stage_composition.py', 'scripts/setup_assets.py', 'scripts/mcshort/**', 'scripts/mccheck/**', 'package-lock.json') }}
+          key: smoke-${{ runner.os }}-${{ inputs.slug }}-${{ hashFiles(format('projects/{0}/narration.md', inputs.slug), format('projects/{0}/anim/*.json', inputs.slug), format('projects/{0}/anim/*.py', inputs.slug), format('projects/{0}/sets/**', inputs.slug), format('projects/{0}/sound.json', inputs.slug), format('projects/{0}/audio/timing.json', inputs.slug), format('projects/{0}/audio/words.json', inputs.slug), 'src/**', 'scripts/smoke_render.mjs', 'scripts/stage_composition.py', 'scripts/setup_assets.py', 'scripts/mcshort/*.py', 'scripts/mcshort/*.mjs', 'scripts/mccheck/*.py', 'scripts/mccheck/check/*.py', 'package-lock.json') }}
 
       - name: Visual audit manifest + per-shot review gate
         env:

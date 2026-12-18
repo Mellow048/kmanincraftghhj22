@@ -41,14 +41,14 @@
 [31] The elder nodded toward the mine road. "Go."
 
 # clip 05-tunnel wait 0.22
-[32] I ran into the dark tunnel with my lantern burning bright.
-[33] I found Mira curled against the tunnel wall, holding her torn star.
+[32] The old mine started to collapse. I ran in with my lantern burning bright.
+[33] I found Mira trapped behind falling rock, holding her torn star.
 [34] I knelt beside her and tied the paper point back on.
 [35] "I'm sorry," I said. Mira smiled through tears and hugged me.
-[36] Mira stayed beside me, and we walked out toward the mine mouth.
+[36] I lifted the lantern high and carried Mira out through the falling rocks.
 
 # clip 06-mouth wait 0.22
-[37] Dad waited at the mine mouth with the neighbors.
+[37] Dad and the neighbors saw me carry Mira out of the collapsing mine.
 [38] The whole town raised their lanterns and lit the way home.
 [39] In this town, a lantern only burns for the truth.
 [40] My lantern stayed dark until I told the truth.

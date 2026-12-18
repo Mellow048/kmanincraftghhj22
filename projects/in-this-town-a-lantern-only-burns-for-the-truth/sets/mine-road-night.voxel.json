@@ -12,8 +12,6 @@
     "deepslate": "deepslate[axis=y]",
     "dirt": "dirt",
     "iron_ore": "iron_ore",
-    "lantern": "lantern",
-    "lantern_hang": "lantern[hanging=true]",
     "mossy_cobblestone": "mossy_cobblestone",
     "oak_leaves": "oak_leaves",
     "oak_log": "oak_log",
@@ -6614,15 +6612,6 @@
       "op": "block",
       "at": [
         -5,
-        0,
-        9
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        -5,
         1,
         -4
       ],
@@ -6636,15 +6625,6 @@
         -3
       ],
       "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -5,
-        1,
-        9
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",
@@ -7239,15 +7219,6 @@
         -3
       ],
       "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        -4,
-        0,
-        2
-      ],
-      "block": "oak_log"
     },
     {
       "op": "block",
@@ -7271,15 +7242,6 @@
       "op": "block",
       "at": [
         -4,
-        1,
-        2
-      ],
-      "block": "lantern"
-    },
-    {
-      "op": "block",
-      "at": [
-        -4,
         2,
         -4
       ],
@@ -8849,7 +8811,7 @@
         2,
         -2
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -10272,15 +10234,6 @@
         -7
       ],
       "block": "deepslate"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        2,
-        -5
-      ],
-      "block": "lantern_hang"
     },
     {
       "op": "block",
@@ -11837,7 +11790,7 @@
         2,
         -2
       ],
-      "block": "lantern"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -13328,15 +13281,6 @@
       "op": "block",
       "at": [
         4,
-        0,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
         1,
         -4
       ],
@@ -13350,15 +13294,6 @@
         -3
       ],
       "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        4,
-        1,
-        2
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",
@@ -13953,15 +13888,6 @@
         -3
       ],
       "block": "stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        5,
-        0,
-        9
-      ],
-      "block": "oak_log"
     },
     {
       "op": "block",
@@ -13980,15 +13906,6 @@
         -3
       ],
       "block": "cracked_stone"
-    },
-    {
-      "op": "block",
-      "at": [
-        5,
-        1,
-        9
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",
