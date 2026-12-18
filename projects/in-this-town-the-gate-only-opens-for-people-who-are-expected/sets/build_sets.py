@@ -81,7 +81,7 @@ def build_gate(st: Stage) -> None:
     # street lamps + trees behind the wall
     st.add_lamp(7, 7, lit=True)
     st.add_lamp(27, 7, lit=True)
-    st.add_lamp(14, -6, lit=True)
+    st.add_lamp(12, -6, lit=True)
     st.add_trees([2, 20, 30, 36], z=-11, h=9)
 
 
