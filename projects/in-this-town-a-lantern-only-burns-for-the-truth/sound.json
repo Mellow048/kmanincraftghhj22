@@ -49,7 +49,7 @@
     {"cue": "23", "sfx": "crackle"},
     {"cue": "24", "sfx": "bell"},
     {"cue": "25", "sfx": "rustle"},
-    {"cue": "26", "sfx": "sting"},
+    {"cue": "26", "sfx": "rustle"},
     {"cue": "27", "sfx": "whoosh_low"},
     {"cue": "28", "sfx": "paper"},
     {"cue": "29", "sfx": "chime"},
