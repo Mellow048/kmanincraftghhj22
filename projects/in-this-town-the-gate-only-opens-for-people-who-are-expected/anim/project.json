@@ -14,9 +14,7 @@
   },
   "skins": {
     "hero": "wide/itt_red",
-    "bren": "wide/itt_grey",
-    "baker": "wide/itt_apron",
-    "elder": "wide/itt_green",
+    "bren": "wide/felint",
     "kid-blue": "wide/server_friend_a",
     "kid-friend": "wide/server_friend_b"
   },

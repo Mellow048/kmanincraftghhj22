@@ -367,7 +367,8 @@ const HeldLights: React.FC<{ d: NonNullable<D>; frame: number; actorAt: (id: str
     if (!col || !a) continue;
     const fw = yawFwd(facingOf(mob, frame)), sc = d.sizes?.[mob] ?? 1;
     const flick = 0.85 + 0.1 * Math.sin(frame * 0.9 + mob.length) + 0.05 * Math.sin(frame * 2.3);
-    out.push(<pointLight key={mob} position={[a[0] + fw[0] * 0.5 * sc - fw[2] * 0.35 * sc, a[1] + 1.5 * sc, a[2] + fw[2] * 0.5 * sc + fw[0] * 0.35 * sc]} color={col} intensity={3.2 * flick * (h?.pop ?? 1)} distance={7} decay={1.5} />);
+    // keep the lantern light low/soft at the hand: a close bright point light blew out the hero's face at dawn
+    out.push(<pointLight key={mob} position={[a[0] + fw[0] * 0.38 * sc - fw[2] * 0.18 * sc, a[1] + 1.05 * sc, a[2] + fw[2] * 0.38 * sc + fw[0] * 0.18 * sc]} color={col} intensity={1.1 * flick * (h?.pop ?? 1)} distance={4.5} decay={2.0} />);
   }
   return <>{out}</>;
 };

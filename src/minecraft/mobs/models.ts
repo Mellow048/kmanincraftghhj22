@@ -26,7 +26,7 @@ export type MobModel = {
   scale?: number;
   /** an extra idle on top of the rig's (Mob.tsx poseMob): "witch" = nose wiggle, head bob, robe sway, hat drag;
    *  "chicken" = head bob + pecks, wing ruffles, flapping on a run */
-  idle?: "witch" | "chicken" | "piglin" | "cat" | "bat";
+  idle?: "witch" | "chicken" | "piglin" | "cat" | "bat" | "wolf";
   /** recolour the skin's red pixels to this colour (keeps their shading): red belongs to one character in a short */
   noRed?: string;
   /** the y of the feet in this model's own pixel space, when it is not the legacy 24 px foot line (the cat:
@@ -251,6 +251,32 @@ const CAT: MobModel = {
   ],
 };
 
+/** WolfModel (1.21, 64x32) — the vanilla wolf/dog rebuilt from its Java model so the film's stray dog is a real mob:
+ *    head   (0,0)   [-3,-3,-2] [6,6,4]   at (0, 13.5, -7) + snout (0,10) [-1.5,0,-5] [3,3,4]
+ *    ears   (16,14) [-3,-5,0] and [1,-5,0] [2,2,1]  (kids of the head)
+ *    body   (18,14) [-3,-6,-3] [6,9,6]  rot [PI/2,0,0] at (0, 14, 2)
+ *    tail   (9,18)  [-1,0,-1]  [2,8,2]  rot [2.3,0,0]  at (0,12,5)
+ *    legs   (0,18)  [-1,0,-1]  [2,8,2]  hind (1.5,16,4.5) front (1.5,16,-3)  (feet at 24 px)
+ *  Texture slots follow the wolf skins: `entity/wolf/wolf_tame` (default) plus the 1.21 variants. 0.85 blocks tall.
+ *  Rig "quadruped": the walk swings the four legs and idle "wolf" wags the tail and sways the head (rotation only). */
+const WOLF: MobModel = {
+  tex: [64, 32], rig: "quadruped", head: "head", defaultTexture: "entity/wolf/wolf_tame", feet: 24,
+  textures: (t) => t.startsWith("entity/wolf/"),
+  idle: "wolf",
+  parts: [
+    { name: "head", at: [0, 13.5, -7], cubes: [
+        c(0, 0, [-3, -3, -2], [6, 6, 4]),
+        c(0, 10, [-1.5, 0, -5], [3, 3, 4]),
+      ], kids: [
+        { name: "ear_r", at: [-2, -5, 0], cubes: [c(16, 14, [-3, -5, 0], [2, 2, 1])] },
+        { name: "ear_l", at: [2, -5, 0], cubes: [c(16, 14, [1, -5, 0], [2, 2, 1])] },
+      ] },
+    { name: "body", at: [0, 14, 2], rot: [PI / 2, 0, 0], cubes: [c(18, 14, [-3, -6, -3], [6, 9, 6])] },
+    { name: "tail", at: [0, 12, 5], rot: [2.3, 0, 0], cubes: [c(9, 18, [-1, 0, -1], [2, 8, 2])] },
+    ...legs4([0, 18], [2, 8, 2], [-1, 0, -1], 16, 1.5, 4.5, -3),
+  ],
+};
+
 const CHICKEN: MobModel = {
   tex: [64, 32], rig: "quadruped", head: "head", defaultTexture: "entity/chicken/chicken_temperate",
   textures: (t) => /^entity\/chicken\/chicken_(temperate|warm)$/.test(t), idle: "chicken", noRed: "#b98a3e",
@@ -453,7 +479,7 @@ export const MOB_MODELS: Record<string, MobModel> = {
   cow: COW, pig: PIG, sheep: SHEEP, horse: HORSE, creeper: CREEPER, zombie: ZOMBIE, skeleton: SKELETON, villager: VILLAGER, player: PLAYER_WIDE,
   witch: WITCH, chicken: CHICKEN, pillager: PILLAGER, vindicator: VINDICATOR, evoker: EVOKER, ravager: RAVAGER, vex: VEX,
   zombified_piglin: ZOMBIFIED_PIGLIN, piglin: PIGLIN, piglin_brute: PIGLIN_BRUTE, zombie_villager: ZOMBIE_VILLAGER, iron_golem: IRON_GOLEM,
-  cat: CAT, bat: BAT, wandering_trader: WANDERING_TRADER, trader_llama: TRADER_LLAMA,
+  cat: CAT, bat: BAT, wolf: WOLF, wandering_trader: WANDERING_TRADER, trader_llama: TRADER_LLAMA,
 };
 /** the texture of a model slot by its key (undefined when the set was staged without it) */
 export const slotIndex = (model: MobModel, key: string) => (model.slots ?? []).findIndex((s) => s.tex === key);

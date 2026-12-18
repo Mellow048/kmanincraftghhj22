@@ -470,6 +470,28 @@ export const poseMob = (model: MobModel, parts: Map<string, THREE.Group>, at: TH
   if (model.idle === "piglin") piglinIdle(parts, pose);
   if (model.idle === "cat") catIdle(parts, pose);
   if (model.idle === "bat") batIdle(parts, pose);
+  if (model.idle === "wolf") wolfIdle(parts, pose);
+};
+
+/** A wolf/dog's idle: a happy tail wag on the tail hinge, a slow head sway with an occasional ear twitch, and a
+ *  breathing bob. Rotation-only (poseMob resets rotations every frame, never positions). */
+const wolfIdle = (parts: Map<string, THREE.Group>, pose: MobPose) => {
+  const { age: a, seed: s } = pose, k = pose.idleK ?? 1, walk = pose.action !== "idle";
+  const tail = parts.get("tail"), head = parts.get("head");
+  const er = parts.get("ear_r"), el = parts.get("ear_l");
+  if (tail) {
+    // tail wags side to side (around y, the tail's own hinge) with a quicker happy beat when moving
+    const sp = walk ? 0.55 : 0.34, amp = walk ? 0.55 : 0.42;
+    tail.rotation.y += Math.sin(a * sp + s) * amp * k;
+  }
+  if (head) {
+    head.rotation.y += Math.sin(a * 0.045 + s * 1.3) * 0.12 * k;
+    head.rotation.x += Math.sin(a * 0.07 + s) * 0.045 * k;
+  }
+  // ear twitch every ~4 s, offset per dog
+  const u = (a + Math.abs(s) * 37) % 120, twitch = u < 7 ? Math.sin((u / 7) * Math.PI) * 0.28 * k : 0;
+  if (er) er.rotation.x += twitch;
+  if (el) el.rotation.x += twitch * 0.8;
 };
 
 /** 1.21 Bat flying idle: rapid dual-jointed wing flapping, forward air-tilt, and subtle altitude hover bob. */

@@ -341,6 +341,12 @@ def _figs(sid, s, base=None):
                 m["overlays"] = cf["overlays"]
         else:
             m = PLAYER(fid, cf.get("skin", fid), at, k[0]["facing"], baby=cf.get("baby", False))
+            if cf.get("beard"):
+                m["beard"] = True
+            if cf.get("vampire"):
+                m["vampire"] = True
+            if cf.get("sunHat"):
+                m["sunHat"] = True
         mobs.append(m)
     return keys, heights, mobs
 
@@ -655,7 +661,7 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
         for fid in who:
             for f in (0, n // 2, n - 1):
                 k = keys[fid]
-                pt = core.at_frame(k, min(f, len(k) - 1), "at") if isinstance(k, list) else k["at"]
+                pt = core.at_frame(k, f, "at") if isinstance(k, list) else k["at"]
                 _a[0] += pt[0]; _a[1] += pt[1] + heights[fid] * 0.55; _a[2] += pt[2]
                 _c += 1
         if _c:
@@ -724,7 +730,7 @@ def fit(sid, ck, keys, heights, who, cells, see_pts=()):
     # everyone is out of the top of frame (shot 54: -24.7 deg, both figures invisible 100% of the
     # shot). Clamp the aim back to a level-ish framing before the clearance pass.
     min_subj_y = min(
-        (core.at_frame(keys[fid], min(f, len(keys[fid]) - 1), "at")[1] if isinstance(keys[fid], list) else keys[fid]["at"][1])
+        (core.at_frame(keys[fid], f, "at")[1] if isinstance(keys[fid], list) else keys[fid]["at"][1])
         for fid in who for f in (0, n // 2, n - 1)
     ) if who else 0.0
     for k in ck:

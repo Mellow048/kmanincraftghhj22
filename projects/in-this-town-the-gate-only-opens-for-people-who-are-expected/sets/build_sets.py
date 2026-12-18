@@ -67,13 +67,13 @@ def build_gate(st: Stage) -> None:
     st.fill(18, 4, -3, 25, 4, 1, "spruce_planks")
     st.fill(19, 5, -2, 24, 5, 0, "spruce_planks")
     st.fill(20, 6, -2, 23, 6, 0, "dark_oak_planks")
-    # doorway (x=19, 2 high) and window (x=21..22, y=1..2) in the front wall z=1
+    # doorway (x=19, 2 high) and window (x=21..22, y=0..2) in the front wall z=1
     st.fill(19, 0, 1, 19, 1, 1, "air")
-    st.fill(21, 1, 1, 22, 2, 1, "air")
-    # window frame: sill, posts, lintel
-    st.fill(21, 0, 1, 22, 0, 1, "dark_oak_log")
-    st.fill(20, 1, 1, 20, 2, 1, "dark_oak_log")
-    st.fill(23, 1, 1, 23, 2, 1, "dark_oak_log")
+    # window opens to the floor so a standing watcher's whole torso reads through it (no sill)
+    st.fill(21, 0, 1, 22, 2, 1, "air")
+    # window frame: posts through y=0..2, lintel at y=3
+    st.fill(20, 0, 1, 20, 2, 1, "dark_oak_log")
+    st.fill(23, 0, 1, 23, 2, 1, "dark_oak_log")
     st.fill(21, 3, 1, 22, 3, 1, "dark_oak_log")
     # warm interior lantern
     st.set(23, 2, -1, "lantern_hang")
@@ -94,7 +94,8 @@ def build_sets(proj_dir: Path) -> None:
     build_gate(st_day)
     Stage.write_variant(sets_dir, "gate-day", st_day.build_voxel("gate-day"), backdrop_seed=17)
 
-    st_night = Stage(sky="night", fog_near=14, fog_far=56)
+    st_night = Stage(sky="night", fog_near=14, fog_far=56,
+                     sky_color="#0b1220", fog_color="#0d1522")
     build_gate(st_night)
     Stage.write_variant(sets_dir, "gate-night", st_night.build_voxel("gate-night"), backdrop_seed=17)
 

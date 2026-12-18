@@ -1,13 +1,19 @@
 # Project State
-Last updated: 2026-12-18 · Based on commit: fbceda29 · By: agent
+Last updated: 2026-12-19 · Based on commit: pending push on `main` · By: agent
 
 ## Immediate Next Action
-Framework fixes are committed/pushed on `main` and ready to test. Either fix the Qwen-reported film defects below or dispatch `.github/workflows/render-chunked-tts.yml` for `in-this-town-the-gate-only-opens-for-people-who-are-expected` (`InThisTownTheGateOnlyOpensForPeopleWhoAreExpected`). Done when a fresh Actions run passes batched Qwen and publishes the MP4 release.
+Push this commit on `main` (framework + film rework) and dispatch `.github/workflows/qwen-critic.yml` for `in-this-town-the-gate-only-opens-for-people-who-are-expected` (`InThisTownTheGateOnlyOpensForPeopleWhoAreExpected`) to generate fresh smoke sheets and a new fail-closed Qwen verdict. Fix any remaining reported defects, then dispatch gated `.github/workflows/render-chunked-tts.yml` only after a genuine Qwen PASS. Done when CI publishes the MP4 release.
 
 ## Current Objective
-Ship `in-this-town-the-gate-only-opens-for-people-who-are-expected` through GitHub Actions only with a real fail-closed Qwen PASS, and validate the DeepSeek director + fast NIM mini-worker workflow (max 2 sessions × 1 worker, 2 NIM keys) with CI content-hash reuse.
+Ship `in-this-town-the-gate-only-opens-for-people-who-are-expected` through GitHub Actions only with a real fail-closed Qwen PASS, then invent/build a new original video idea via CI only.
 
-## Current Status (2026-12-18)
+## Current Status (2026-12-19)
+- [local verified, CI pending] Film rework applied on top of the 2026-12-18 FAIL checklist: unified gate panel on `PANEL_BOXES` (`PANEL_HINGE=[13.04,0.95,0.22]`, `crooked_pose`, removed `CROOKED_BOXES`/origins); removed stray board texts on 13/14/18/19/32/33; board camera panned +0.25 x (`BOARD_CAM_POS=[10.8,1.9,8.8]`, `BOARD_CAM_LOOK=[10.7,1.15,0.4]`); camera retunes on 03/04/13/14/21/26/31/32/33/35/36; shot 35 held lanterns restored; framework fixes for autokey centroid sampling, beard/vampire/sunHat figs, wolf model/idle, multi-nod span, HeldLights glow reduction, night sky/fog, gatehouse window opened to floor; regenerated `gate-*.voxel.json`.
+- [local verified] `python3 scripts/test_direction.py` 104 passed, 0 failed; `preflight.py <slug> --strict` 0 FAIL / 0 WARN; `npm run typecheck` clean; `check_props.mjs` 0 invalid ok; `check-project.mjs` OK; local static in-memory framing/text audit: 0 unresolved `@` tokens, 0 text/figure CLIP/SLIVER/OFFSCREEN across 39 shots.
+- [updated] `projects/<slug>/review.md` rewritten truthfully with current gate output, static-audit methodology/limits, and updated per-shot evidence; fresh CI smoke sheets + Qwen verdict are pending for this rework.
+- [prior] Live Qwen run against run-3 artifact sheets returned genuine FAIL (26 defects + STORY below-floor) — used as the fix checklist; run 3 `50225550063` failed only at the old single-call Qwen (HTTP 422 on >4 images) after TTS/align/mix/stage/smoke/`ci_gate.py` passed. No MP4 yet.
+
+## Historical Status (2026-12-18)
 - [verified] Framework: `scripts/nim_critic.py` audits ALL smoke sheets in batches of <=4 images/request (NIM rejects 5+ images with HTTP 422), thinks briefly with `reasoning_effort="low"` + ~60-word batch / ~100-word final reasoning cap and live RPM-budget prompt (per batch max_tokens cap 6144, final 8192; truncated/empty fails closed), requires every batch valid + zero batch defects for PASS, and restricts PASS evidence to batch-observed shots. `scripts/nim_worker.py` + `scripts/nim_ratelimit.py` added (default `think` = thinking-enabled Lightning with think-first + live RPM budget prompt; `fast` Bolt only for trivial tasks; `budget_line()` injected into both worker and Qwen); TTS hash manifest, `sound.py build --reuse`, and CI caches (TTS clips, alignment/timing/mix/lock, smoke audit) updated.
 - [verified] Live think-first tests (2026-12-18): default worker `--profile think` on a real narration-analysis task took 25.89s, 3191 completion tokens (3073 reasoning tokens), returned concrete premise/act/payoff analysis; `--report` exposes reasoning_tokens. Tightened Qwen brief-reasoning prompt: full 43-sheet audit + final synthesis completed in 171.42s (11 batches; per-batch reasoning 312-2186 tokens, avg ~15.6s, final reasoning 68 tokens) and returned genuine FAIL with 26 deduped blocking defects (board crop, missing bread/dog/bell/chain, weak rescue/vulnerability climax, etc.). (An earlier loose ~100-word prompt truncated batch 4 at 6144; tightened 60-word one-pass prompt fixed it.)
 - [verified] Local static: `python3 scripts/test_direction.py` → 104 passed, 0 failed; `python3 scripts/preflight.py in-this-town-the-gate-only-opens-for-people-who-are-expected --strict` → 0 FAIL / 0 WARN; `npm run typecheck` clean; render/qwen workflow YAML parses.
@@ -15,8 +21,11 @@ Ship `in-this-town-the-gate-only-opens-for-people-who-are-expected` through GitH
 - Run 3 `50225550063` (commit 8d83564f) failed only at the old single-call Qwen (`HTTP 422 content safety screening` from sending >4 images) after TTS/align/mix/stage/smoke/`ci_gate.py` all passed; no MP4 yet.
 
 ## Blockers and Known Bugs
-- Film `in-this-town-the-gate-only-opens-for-people-who-are-expected` has not passed Qwen yet (defects above); never render without a real PASS.
-- First CI run after this framework commit will miss the new TTS cache (`scripts/tts.py` hash changed) and re-synthesize clips; subsequent retries reuse cached TTS/alignment/mix/smoke.
+- Fresh CI smoke sheets and Qwen verdict for the 2026-12-19 rework have not been produced yet; never render without a real PASS.
+- No local `audio/words.json`; local audit uses synthetic timings, and CI alignment timings may differ slightly.
+- Local `public/mc-preview/in-this-town-the-gate-only-opens-for-people-who-are-expected/` contains stale staged worlds; CI stages fresh.
+- Keep-outs never committed: `projects/<slug>/GOAL.txt`, `thumbnails/thumb_in_this_town_every_apology_grows_a_flower.png`.
+- First CI run after this commit will miss the new TTS cache if narration/settings hash changed; subsequent retries reuse cached TTS/alignment/mix/smoke.
 
 ## Framework Update 2026-12-17 (faces + topics/agents)
 - Vanilla faces: `src/minecraft/mobs/expr.ts` no longer draws cartoon expression overlays (`buildExprPlane`/`getExprTexture` return null); elastic bounce toned to subtle; `expr` acts/aliases/preflight unchanged. Verified old renders showed painted sad/angry mouths/tears — now skins stay vanilla.

@@ -24706,7 +24706,7 @@
         0,
         1
       ],
-      "block": "cobblestone"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",
@@ -25855,15 +25855,6 @@
       "op": "block",
       "at": [
         21,
-        0,
-        1
-      ],
-      "block": "dark_oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        21,
         1,
         -3
       ],
@@ -26908,15 +26899,6 @@
       "op": "block",
       "at": [
         22,
-        0,
-        1
-      ],
-      "block": "dark_oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        22,
         1,
         -3
       ],
@@ -27955,7 +27937,7 @@
         0,
         1
       ],
-      "block": "cobblestone"
+      "block": "dark_oak_log"
     },
     {
       "op": "block",

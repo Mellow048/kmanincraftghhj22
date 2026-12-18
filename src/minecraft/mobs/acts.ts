@@ -1245,7 +1245,9 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
   });
   for (const a of acts) {
     const t = frame - a.f, k = a.amt ?? 1, side = a.side ?? "r", len = a.len ?? 0;
-    if (zombie || a.kind === "pose" || a.kind === "expr" || a.kind === "badge" || t < -14 || t > len + 16) continue;
+    const actSpan = a.kind === "nod"
+      ? (Math.max(1, a.n ?? 1) - 1) * Math.max(4, a.every ?? 12) + Math.max(4, a.len || 10) : len;
+    if (zombie || a.kind === "pose" || a.kind === "expr" || a.kind === "badge" || t < -14 || t > actSpan + 16) continue;
     if (a.kind === "tap" || a.kind === "reach" || a.kind === "point") {
       const tgt = a.target ? new THREE.Vector3(...a.target) : shoulderW(side).add(new THREE.Vector3(0, 0, 1).applyAxisAngle(new THREE.Vector3(0, 1, 0), yawRad));
       const aim = aimReach(M, shoulderW(side), tgt, side);
@@ -1284,8 +1286,19 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
       const w = (t < 0 ? 0 : over(t / 8, 1.0)) * (1 - sm((t - Math.max(len, 12)) / 14));
       o.head[1] += 0.55 * w * k;
     } else if (a.kind === "nod") {
-      const w = t < 0 ? 0 : 1 - sm((t - 12) / 4);
-      o.head[1] += Math.max(0, Math.sin((t / 12) * Math.PI * 2)) * 0.35 * w * k;
+      // n nods spaced `every` frames (default 12), each a quick down-up over `len` frames (default 10);
+      // the whole gesture stays alive across its span instead of fading out after the first 12 frames
+      const n = Math.max(1, a.n ?? 1), P = Math.max(4, a.every ?? 12), dl = Math.max(4, len || 10);
+      const span = (n - 1) * P + dl;
+      if (t > span + 14) continue;
+      const w = t < 0 ? 0 : 1 - sm((t - span) / 12);
+      if (w <= 0) continue;
+      let dip = 0;
+      for (let i = 0; i < n; i++) {
+        const u = t - i * P;
+        if (u >= 0 && u <= dl) dip = Math.max(dip, Math.sin((u / dl) * Math.PI));
+      }
+      o.head[1] += dip * 0.42 * w * k;
     } else if (a.kind === "doubleTake") {
       // glance (0..5), back (5..10), snap hard + hold with overshoot (12..), ease back after len
       const g = sm(t / 5) * (1 - sm((t - 5) / 5)) * 0.45;
