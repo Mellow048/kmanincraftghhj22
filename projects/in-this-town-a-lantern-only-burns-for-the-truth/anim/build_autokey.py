@@ -414,8 +414,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("three_quarter", "reaction_closeup", "hero"),
         raw={
-            "cam": cam2([4.15, 1.58, 7.0], [4.28, 1.3, 2.7], 50,
-                        [4.12, 1.56, 6.85], [4.28, 1.3, 2.7], 48),
+            "cam": cam2([3.95, 1.6, 7.6], [4.02, 1.32, 2.8], 52,
+                        [3.93, 1.58, 7.45], [4.04, 1.32, 2.8], 50),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_path([
@@ -452,8 +452,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("three_quarter", "reaction_closeup", "mira"),
         raw={
-            "cam": cam2([5.0, 1.55, 6.2], [5.35, 1.15, 3.1], 48,
-                        [5.05, 1.5, 6.0], [5.35, 1.05, 3.12], 46),
+            "cam": cam2([4.85, 1.56, 6.9], [5.18, 1.12, 3.12], 50,
+                        [4.9, 1.52, 6.7], [5.18, 1.06, 3.12], 48),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
@@ -500,8 +500,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("two_shot", "medium", "two:hero,mira", az_a=-6, az_b=8, el_a=4, el_b=3),
         raw={
-            "cam": cam2([5.1, 1.42, 6.7], [5.15, 1.0, 3.25], 48,
-                        [5.12, 1.38, 6.55], [5.15, 1.0, 3.25], 46),
+            "cam": cam2([5.32, 1.46, 7.6], [5.35, 1.02, 3.25], 50,
+                        [5.34, 1.42, 7.4], [5.35, 1.02, 3.25], 48),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
@@ -524,8 +524,8 @@ def build_autokey(proj_dir: Path) -> None:
         "09", set_name="home-dusk", cut=True, subject="two:hero,mira", shot="two_shot", fov=54,
         figs={
             "mira": {
-                "at": [1.0, 0.0, 0.6], "facing": 20, "look": "hero",
-                "walk": {"via": [[1.0, 0.0, 0.6], [1.2, 0.0, 1.4], [2.9, 0.0, 2.6], [3.75, 0.0, 3.35]], "speed": 0.075},
+                "at": [1.35, 0.0, 1.0], "facing": 20, "look": "hero",
+                "walk": {"via": [[1.35, 0.0, 1.0], [2.3, 0.0, 2.1], [3.2, 0.0, 2.95], [3.75, 0.0, 3.35]], "speed": 0.075},
             },
             "hero": {"at": [4.65, 0.0, 3.4], "facing": 90, "look": "mira"},
         },
@@ -542,8 +542,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("wide", "two_shot", "two:hero,mira", az_a=-12, az_b=8, el_a=6, el_b=4),
         raw={
-            "cam": cam2([4.0, 1.72, 9.0], [3.95, 1.3, 2.9], 54,
-                        [4.0, 1.7, 8.8], [3.98, 1.32, 2.9], 52),
+            "cam": cam2([3.5, 1.75, 10.0], [3.55, 1.25, 2.9], 58,
+                        [3.5, 1.72, 9.8], [3.58, 1.27, 2.9], 56),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
@@ -721,8 +721,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("two_shot", "medium", "two:mira,hero", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([4.5, 1.42, 7.1], [4.55, 1.08, 3.2], 48,
-                        [4.48, 1.4, 6.95], [4.55, 1.08, 3.2], 46),
+            "cam": cam2([4.45, 1.5, 8.2], [4.5, 1.12, 3.25], 50,
+                        [4.43, 1.48, 8.0], [4.5, 1.12, 3.25], 48),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
@@ -739,16 +739,16 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {
                 "at": [4.7, 0.0, 3.15], "facing": -60, "look": "mira",
                 "keys": [
-                    {"f": 0, "at": [4.7, 0.0, 3.15], "facing": -60},
-                    {"f": "@chased-6", "at": [4.7, 0.0, 3.15], "facing": -60},
-                    {"f": "@chased", "at": [5.15, 0.0, 3.6], "facing": -60},
-                    {"f": "@lantern", "at": [6.4, 0.0, 3.9], "facing": -65},
-                    {"f": "end", "at": [8.3, 0.0, 4.15], "facing": -70},
+                    {"f": 0, "at": [4.75, 0.0, 3.52], "facing": -60},
+                    {"f": "@chased-6", "at": [4.75, 0.0, 3.52], "facing": -60},
+                    {"f": "@chased", "at": [5.25, 0.0, 3.7], "facing": -60},
+                    {"f": "@lantern", "at": [6.55, 0.0, 4.0], "facing": -65},
+                    {"f": "end", "at": [8.0, 0.0, 4.25], "facing": -70},
                 ],
             },
             "mira": {
-                "at": [5.6, 0.0, 3.55], "facing": -55, "look": [8.9, 1.2, 4.6],
-                "walk": {"via": [[5.6, 0.0, 3.55], [6.2, 0.0, 3.75], [7.0, 0.0, 4.0], [9.2, 0.0, 4.7]], "speed": 0.09},
+                "at": [5.75, 0.0, 3.65], "facing": -55, "look": [8.9, 1.2, 4.6],
+                "walk": {"via": [[5.75, 0.0, 3.65], [6.5, 0.0, 3.95], [7.6, 0.0, 4.25], [8.65, 0.0, 4.55]], "speed": 0.075},
             },
         },
         acts={
@@ -763,23 +763,23 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("wide", "two_shot", "two:hero,mira", az_a=-10, az_b=8, el_a=6, el_b=4),
         raw={
-            "cam": cam2([5.3, 2.0, 12.2], [5.0, 1.22, 3.35], 58,
-                        [7.1, 2.0, 12.0], [8.1, 1.22, 4.05], 58),
+            "cam": cam2([5.3, 2.0, 13.2], [5.15, 1.18, 3.55], 60,
+                        [8.0, 2.0, 13.0], [8.25, 1.18, 4.25], 60),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_path([
                     bkey(0, LANTERN_STAND),
                     bkey("@chased-10", LANTERN_STAND),
-                    bkey("@chased-4", [4.72, 1.15, 2.95], ease="cubicOut"),
-                    bkey("@chased", [4.95, 1.1, 3.42]),
-                    bkey("@lantern", [6.3, 1.06, 3.85]),
-                    bkey("end", [8.15, 1.08, 4.1]),
+                    bkey("@chased-4", [4.78, 1.15, 3.35], ease="cubicOut"),
+                    bkey("@chased", [5.05, 1.1, 3.65]),
+                    bkey("@lantern", [6.45, 1.06, 3.95]),
+                    bkey("end", [7.85, 1.08, 4.22]),
                 ], lit=False),
                 star_torn(path=[
                     bkey(0, [5.05, 1.02, 3.33]),
-                    bkey("@chased", [5.75, 1.04, 3.7], ease="inOut"),
-                    bkey("@lantern", [7.05, 1.02, 4.03], ease="inOut"),
-                    bkey("end", [9.1, 1.0, 4.6], ease="inOut"),
+                    bkey("@chased", [5.9, 1.04, 3.82], ease="inOut"),
+                    bkey("@lantern", [7.55, 1.02, 4.35], ease="inOut"),
+                    bkey("end", [8.55, 1.0, 4.6], ease="inOut"),
                 ]),
             ],
         },
@@ -844,8 +844,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("over_shoulder", "medium", "mira", az_a=-6, az_b=6, el_a=5, el_b=3, subj_b="mira"),
         raw={
-            "cam": cam2([1.45, 1.68, 2.7], [0.8, 1.05, -4.8], 56,
-                        [1.3, 1.6, 2.0], [0.85, 1.05, -4.8], 52),
+            "cam": cam2([0.15, 1.62, 2.4], [0.78, 1.05, -4.8], 56,
+                        [0.05, 1.56, 1.9], [0.82, 1.05, -4.8], 52),
             "tags": ["_scene"],
             "blockProps": [
                 star_torn(at=[0.82, 0.78, -4.45]),
@@ -924,7 +924,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "hero": {
                 "at": [2.6, 0.0, 5.9], "facing": 120, "look": "elder",
-                "walk": {"via": [[2.6, 0.0, 5.9], [1.9, 0.0, 5.5], [1.25, 0.0, 5.2]], "speed": 0.085},
+                "walk": {"via": [[1.55, 0.0, 6.2], [1.45, 0.0, 5.7], [1.25, 0.0, 5.15]], "speed": 0.085},
             },
             "elder": {"at": [-0.25, 0.0, 4.65], "facing": face([-0.25, 0, 4.65], [1.2, 0, 5.2]), "look": "hero"},
             "nb1": {"at": [-1.15, 0.0, 4.15], "facing": face([-1.15, 0, 4.15], [1.2, 0, 5.2]), "look": "hero"},
@@ -955,10 +955,10 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["_scene"],
             "blockProps": [
                 lantern_path([
-                    bkey(0, [2.95, 0.95, 6.02]),
-                    bkey("@ran", [2.43, 0.95, 5.57]),
-                    bkey("@gathered", [1.6, 0.95, 5.32]),
-                    bkey("end", [1.6, 0.95, 5.32]),
+                    bkey(0, [1.85, 0.95, 6.25]),
+                    bkey("@ran", [1.55, 0.95, 5.65]),
+                    bkey("@gathered", [1.25, 0.95, 5.25]),
+                    bkey("end", [1.25, 0.95, 5.25]),
                 ], lit=False),
             ],
         },
@@ -986,8 +986,8 @@ def build_autokey(proj_dir: Path) -> None:
         props=[{"item": "fx:lantern", "heldBy": "elder"}],
         sub_shots=subs("two_shot", "medium", "two:elder,hero", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([0.75, 1.74, 8.8], [0.48, 1.42, 4.1], 50,
-                        [0.75, 1.72, 8.6], [0.5, 1.45, 4.1], 48),
+            "cam": cam2([0.5, 1.74, 9.9], [0.45, 1.4, 4.1], 52,
+                        [0.5, 1.72, 9.7], [0.47, 1.43, 4.1], 50),
             "tags": ["_scene"],
             "blockProps": [lantern_static([1.72, 0.02, 5.05], lit=False)],
         },
@@ -1014,8 +1014,8 @@ def build_autokey(proj_dir: Path) -> None:
         props=[{"item": "fx:lantern", "heldBy": "elder"}],
         sub_shots=subs("two_shot", "medium", "two:hero,elder", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([0.9, 1.7, 8.6], [0.6, 1.35, 4.35], 50,
-                        [0.88, 1.68, 8.4], [0.6, 1.38, 4.35], 48),
+            "cam": cam2([0.62, 1.7, 9.5], [0.68, 1.35, 4.35], 52,
+                        [0.6, 1.68, 9.3], [0.68, 1.38, 4.35], 50),
             "tags": ["_scene"],
             "blockProps": [lantern_static([1.78, 0.02, 5.15], lit=False)],
         },
@@ -1264,8 +1264,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         sub_shots=subs("prop_closeup", "medium", "hero", az_a=-6, az_b=6, el_a=5, el_b=3),
         raw={
-            "cam": cam2([6.28, 1.28, 7.55], [6.28, 1.15, 4.98], 44,
-                        [6.27, 1.25, 7.38], [6.28, 1.17, 4.98], 42),
+            "cam": cam2([6.18, 1.32, 8.8], [6.16, 1.16, 4.98], 48,
+                        [6.17, 1.29, 8.6], [6.16, 1.18, 4.98], 46),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static([6.45, 0.02, 5.05], lit=True),

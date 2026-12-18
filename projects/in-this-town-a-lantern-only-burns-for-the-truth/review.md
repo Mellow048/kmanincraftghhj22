@@ -44,14 +44,21 @@ Closest failure risk (which forced-ending pattern could this fall into, and how 
 - `python3 scripts/test_direction.py`: **104 passed, 0 failed**.
 - `npm run typecheck`: **passed** (tsc root + director).
 - `CHECK_SCOPE=InThisTownALanternOnlyBurnsForTheTruth npm run check`: **check: OK**, preflight 0 FAIL 0 WARN.
-- `python3 scripts/nim_critic.py <slug> --dry-run`: local dry-run stops at missing local smoke sheets (expected — no local smoke/stage allowed); CI builds fresh sheets and runs the critic before render.
+- `python3 scripts/nim_critic.py <slug> --dry-run`: local dry-run stops at missing local smoke sheets (expected — no local smoke/render run); CI builds fresh sheets and runs the critic before render.
+- `mcq.py gate` static staging gate (run locally against a temp stage in `/tmp`, no render): **0 FAIL, 61 WARN** over 40 shots after fixes (previously 16 FAIL: HEAD_CUT/SEE/SEE_BLOCKED/CLIP). Sound mix CI retest: voice-over-rest worst 6.2 dB (threshold 3.0), mix passed.
 - Mini-worker (`scripts/nim_worker.py --slot 1 --profile think`, `nemotron-3.5-lightning-30b-a3b`): first call errored (no key), second returned one note on shot 14 ("Mira hugged the torn star" lacks a hug act and suggested a non-existent `hug` act). Director reviewed: `hug` is not a canonical act; shot 14 already stages Mira with `armsCrossed` folded around the torn star prop placed at her chest `[5.05,1.02,3.33]`, which visually reads as clutching/hugging the torn star; no unverified edit applied.
 - Local geometry sanity check (frustum, B2C, camera solid/ray, actor-in-solid, CAM_SOLID/CAM_RAY_BLOCKED/EMPTY_FRAME/SUBJECT_CUTOFF approximations over all 40 shots): **0 blocking problems** (one non-blocking note: shot 09 Mira outside safe margin at 1 of 2 keyframes).
 - CI staging/smoke/`ci_gate.py`/Qwen critic results are reported by the GitHub Actions run; `review.md` and smoke sheets are re-verified in CI before render.
 
 ## Fixes made (rework)
 
-- **Shot 07 actor-in-solid (`INSIDE_BLOCK`):** Mira at `[4.75, 0.0, 2.95]` stood inside the lantern-stand block cell `[4,0,2]`; moved her to `[4.95, 0.0, 3.35]` facing `-30` on open porch and kept her star reach valid.
+- **Sound cue 26 coverage:** CI mix failed because `sting` at cue 26 (56.2s) left the voice only 2.0 dB over the rest; replaced with `rustle` (hero wipes his face on "cracked") so the words stay clear; mix passed.
+- **Shot 07 actor-in-solid (`CLIP`):** Mira at `[4.75, 0.0, 2.95]` stood inside the lantern-stand block cell `[4,0,2]`; moved her to `[4.95, 0.0, 3.35]` facing `-30` on open porch and kept her star reach valid.
+- **Staging-gate head-cut fixes (06,07,08,09,14,21,22,30):** pulled/widened cameras and recentred looks so keyed heads stay inside the frame edges: 06 cam `[3.95,1.6,7.6]→[3.93,1.58,7.45]` fov 52/50 look `[4.02,1.32,2.8]`; 07 cam `[4.85,1.56,6.9]→[4.9,1.52,6.7]` fov 50/48 look `[5.18,1.12,3.12]`; 08 cam `[5.32,1.46,7.6]→[5.34,1.42,7.4]` fov 50/48; 09 cam `[3.5,1.75,10.0]` fov 58/56 look `[3.55,1.25,2.9]`; 14 cam `[4.45,1.5,8.2]` fov 50/48; 21 cam `[0.5,1.74,9.9]` fov 52/50 look x 0.45; 22 cam `[0.62,1.7,9.5]` fov 52/50 look `[0.68,1.35,4.35]`; 30 cam `[6.18,1.32,8.8]` fov 48/46 look x 6.16.
+- **Shot 09 SEE/head-cut:** Mira's walk now starts outside the doorway at `[1.35,0,1.0]` and runs via `[2.3,2.1]`, `[3.2,2.95]` to `[3.75,3.35]` so she is on-screen for the whole `see` window; camera widened.
+- **Shot 15 CLIP/SEE/head-cut:** moved hero start off the lantern-stand cell to `[4.75,0,3.52]` and retimed Mira's run to `[[5.75,3.65],[6.5,3.95],[7.6,4.25],[8.65,4.55]]` with hero chaining to `[8.0,4.25]`; widened camera (`z 13.2→13.0`, fov 60) and matched lantern/star prop paths so both siblings stay framed and the lantern never clips.
+- **Shot 17 SEE_BLOCKED:** shifted over-shoulder camera left to `[0.15,1.62,2.4]→[0.05,1.56,1.9]` looking at `[0.78,1.05,-4.8]` so hero no longer stands between lens and Mira.
+- **Shot 20 SEE_BLOCKED:** routed hero's entrance from `[1.55,0,6.2]` via `[1.45,0,5.7]` to `[1.25,0,5.15]` (lantern path matched) so he crosses clear of the camera-to-`nbm` sightline.
 - **Cinematography anti-repetition:** varied sub-shot pairs on shots 33 (`wide+medium`), 37 (`medium+two_shot`), fixing three-in-a-row `two_shot+medium` and `wide+two_shot` runs.
 - **Shot 36 framing:** adjusted end camera to `[0.5,1.78,4.5]` look `[1.05,1.0,-0.15]` fov 52 so both walking figures stay inside the 9:16 frustum.
 - **Shots 36, 39, 40 timing:** avoided positive offsets past final words (`@truth+`); used `@truth-*` / `@truth` and `@burns` offsets that exist before line end.
