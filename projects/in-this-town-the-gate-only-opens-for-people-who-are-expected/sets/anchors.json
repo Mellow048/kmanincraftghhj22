@@ -1,0 +1,92 @@
+{
+  "defaultSet": "gate-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "gate-day",
+    "02": "gate-day",
+    "03": "gate-day",
+    "04": "gate-day",
+    "05": "gate-day",
+    "06": "gate-day",
+    "07": "gate-day",
+    "08": "gate-day",
+    "09": "gate-day",
+    "10": "gate-day",
+    "11": "gate-day",
+    "12": "gate-day",
+    "13": "gate-day",
+    "14": "gate-day",
+    "15": "gate-day",
+    "16": "gate-night",
+    "17": "gate-night",
+    "18": "gate-night",
+    "19": "gate-night",
+    "20": "gate-night",
+    "21": "gate-night",
+    "22": "gate-night",
+    "23": "gate-night",
+    "24": "gate-night",
+    "25": "gate-night",
+    "26": "gate-night",
+    "27": "gate-night",
+    "28": "gate-sunrise",
+    "29": "gate-sunrise",
+    "30": "gate-sunrise",
+    "31": "gate-sunrise",
+    "32": "gate-sunrise",
+    "33": "gate-sunrise",
+    "34": "gate-sunrise",
+    "35": "gate-sunrise",
+    "36": "lane-day",
+    "37": "gate-sunrise",
+    "38": "gate-sunrise",
+    "39": "gate-sunrise"
+  },
+  "spots": {
+    "gate": [
+      14.5,
+      0.0,
+      0.55
+    ],
+    "board": [
+      10.0,
+      0.0,
+      0.6
+    ],
+    "gatehouse": [
+      19.5,
+      0.0,
+      2.4
+    ],
+    "window": [
+      21.6,
+      0.0,
+      0.3
+    ],
+    "bell": [
+      17.0,
+      0.0,
+      6.0
+    ],
+    "lane": [
+      7.0,
+      0.0,
+      5.7
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "film": "in-this-town-the-gate-only-opens-for-people-who-are-expected",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "06", "mood": "curious", "gain": 0},
+      {"from": "12", "mood": "playful", "gain": 0},
+      {"from": "16", "mood": "tense", "gain": 0},
+      {"from": "20", "mood": "dark", "gain": 0},
+      {"from": "24", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -2},
+      {"from": "28", "mood": "hope", "gain": -2},
+      {"from": "38", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "15", "bed": "village"},
+    {"from": "16", "to": "27", "bed": "wind"},
+    {"from": "28", "to": "30", "bed": "village"},
+    {"from": "31", "to": "39", "bed": "village"}
+  ],
+  "sfx": [
+    {"cue": "03", "sfx": "swish"},
+    {"cue": "06", "sfx": "paper"},
+    {"cue": "08", "sfx": "scrape"},
+    {"cue": "10", "sfx": "bell"},
+    {"cue": "13", "sfx": "swish"},
+    {"cue": "16", "sfx": "gust"},
+    {"cue": "18", "sfx": "crack"},
+    {"cue": "19", "sfx": "thud"},
+    {"cue": "22", "sfx": "whoosh_low"},
+    {"cue": "23", "sfx": "hit"},
+    {"cue": "25", "sfx": "rustle"},
+    {"cue": "28", "sfx": "scrape"},
+    {"cue": "29", "sfx": "chime"},
+    {"cue": "30", "sfx": "clank"},
+    {"cue": "32", "sfx": "chime"},
+    {"cue": "36", "sfx": "ding"},
+    {"cue": "39", "sfx": "sparkle"}
+  ]
+}

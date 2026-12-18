@@ -1,0 +1,38 @@
+{
+  "slug": "in-this-town-the-gate-only-opens-for-people-who-are-expected",
+  "topic": "in-this-town",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/in-this-town-the-gate-only-opens-for-people-who-are-expected",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownTheGateOnlyOpensForPeopleWhoAreExpected",
+  "comp60": "InThisTownTheGateOnlyOpensForPeopleWhoAreExpected-60",
+  "sections": {
+    "1": [
+      "01",
+      "39"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "bren": "wide/itt_grey",
+    "baker": "wide/itt_apron",
+    "elder": "wide/itt_green",
+    "kid-blue": "wide/server_friend_a",
+    "kid-friend": "wide/server_friend_b"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat"
+    }
+  }
+}
