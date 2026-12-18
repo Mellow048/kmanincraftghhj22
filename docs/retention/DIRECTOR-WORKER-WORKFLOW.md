@@ -57,6 +57,14 @@ python3 scripts/nim_worker.py --dry-run --task "..."
 4. CI runs cloned TTS/alignment/mix (cached across retries by content hash), stage, verify contract, smoke audit + `ci_gate.py`, then **Qwen**. Only Qwen PASS proceeds to commit/chunk render/publish.
 5. If Qwen returns FAIL, feed its blocking defects back to the director + one worker, fix, re-run local gates, push, and dispatch again. Never bypass Qwen or render without PASS.
 
+## Sending work to the Qwen critique model (all agents)
+Qwen (`qwen/qwen4-35b-a3b`) is the only pre-render critique model; mini-workers are scoped text/code helpers and do not see frames.
+1. **Shipping path:** commit/push `main`, then dispatch `render-chunked-tts.yml` (`gh workflow run render-chunked-tts.yml --ref main -f slug=<slug> -f composition=<CompId>`). CI builds fresh 2x2 smoke sheets, runs `ci_gate.py`, then `scripts/nim_critic.py`; only a real Qwen PASS allows commit/render/publish.
+2. **Critique-only in CI:** `gh workflow run qwen-critic.yml --ref main -f slug=<slug> -f composition=<CompId>` renders fresh smoke sheets in Actions and uploads `out/qwen-critic/` + sheets as `qwen-critic-<slug>` artifacts.
+3. **What gets sent automatically:** narration, `anim/build_autokey.py`, `sets/build_sets.py`, `review.md`, compact `anim/autokey.json` camera specs, owner reference docs, and all smoke sheets in batches of ≤4 images/call (NIM rejects 5+ images with HTTP 422; 1600px JPEG sheets; thinking disabled for strict JSON).
+4. **Local checks:** `python3 scripts/nim_critic.py <slug> --dry-run` (no API call) validates batching. Live local diagnosis is allowed only against CI-produced sheets via `--audit-dir <extracted>/out/smoke/<slug>`; never run local smoke/stage/render/TTS. Never hand-call NIM or send >4 images to bypass the script.
+5. **After a verdict:** report lives at `out/qwen-critic/<slug>.json` (CI artifacts `audit-<CompId>` / `qwen-critic-<slug>`). Every batch visual defect blocks PASS; PASS evidence must cite shots observed in batch reports. `WAITLISTED` exits nonzero in render workflows without API spend — retry later. Fix all defects (including `[STORY]` below-reference failures), rerun local static gates, push, and dispatch again.
+
 ## CI retry reuse (GitHub Actions only)
 - **TTS raw clips**: cached by narration + TTS settings + ref/script hash; `tts.py --skip-existing` also checks `.tts-manifest.json` per-clip hashes, so only changed lines re-synthesize.
 - **Alignment + timing**: cached by raw audio/narration/gap/script hash.
