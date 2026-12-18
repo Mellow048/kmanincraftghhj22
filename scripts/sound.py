@@ -2356,7 +2356,7 @@ def stale(p: dict) -> list[str]:
     return changed
 
 
-def build(film: str, stems: bool, check_only: bool = False) -> int:
+def build(film: str, stems: bool, check_only: bool = False, reuse: bool = False) -> int:
     p, timing = load(film)
     clock = Clock(timing)
     sheet = read_sheet(p, clock)
@@ -2365,6 +2365,18 @@ def build(film: str, stems: bool, check_only: bool = False) -> int:
     wrong_music = topic_music(p, film, clock, sheet)
     if wrong_music and not check_only:
         sys.exit(f"{rel(p['sheet'])}: " + " ".join(wrong_music))
+    if reuse and not check_only and not stems and not stale(p):
+        # Reuse an existing mix only when sound.lock.json matches the current timing,
+        # sound sheet, narration and music assets, and the recorded build had no failures.
+        try:
+            with open(p["lock"], encoding="utf8") as fh:
+                lock = json.load(fh)
+            lock_clean = not lock.get("failures")
+        except Exception:
+            lock_clean = False
+        if lock_clean:
+            print(f"REUSE {rel(p['mix'])}: inputs match sound.lock.json (no rebuild needed)")
+            return 0
     total = n_of(clock.duration)
     voice_mono = decode(p["voice"])
     voice_mono = np.concatenate([voice_mono, np.zeros(max(0, total - len(voice_mono)))])[:total]
@@ -2602,6 +2614,7 @@ def main() -> int:
     b = sub.add_parser("build")
     b.add_argument("film")
     b.add_argument("--stems", action="store_true", help="also write voice, music, beds and sfx as wav files in out/sound/<film>/")
+    b.add_argument("--reuse", action="store_true", help="reuse mix.mp3 if sound.lock.json is fresh and clean")
     c = sub.add_parser("check")
     c.add_argument("film")
     args = ap.parse_args()
@@ -2612,7 +2625,7 @@ def main() -> int:
     if args.cmd == "draft":
         return draft(args.film, args.force)
     if args.cmd == "build":
-        return build(args.film, args.stems)
+        return build(args.film, args.stems, reuse=args.reuse)
     return build(args.film, False, check_only=True)
 
 

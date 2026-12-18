@@ -1,0 +1,67 @@
+# Director + Fast Mini-Worker Workflow (2-session safe)
+
+**Roles**
+- **Director** = the primary OpenCode session model (DeepSeek). Owns all final edits, judgment, local static gates, pushes, and CI dispatch.
+- **Mini-worker** = `scripts/nim_worker.py` on NVIDIA NIM. Scoped fast text/code helper only; returns findings, exact replacements, or diffs. It does not edit shared files directly and is **not** a vision reviewer — Qwen remains the final vision+code gate.
+- **Qwen critic** = `scripts/nim_critic.py` (`qwen/qwen4-35b-a3b`, thinking disabled for fast strict JSON). Audits **all** smoke sheets in vision batches of **at most 4 images per request** (NVIDIA NIM rejects 5+ images with HTTP 422), then runs a text-only synthesis against the owner reference floor. Runs only after the director is confident local gates/story are clean. Fail closed: any batch defect blocks PASS, PASS evidence must come from batch-observed shots, WAITLISTED exits nonzero in CI (no API call spent) and is retried later.
+
+## Session + key policy (2 keys, 30 RPM each)
+- **Maximum 2 OpenCode sessions at once**, **1 mini-worker per session** (2 worker streams total).
+- Pin one key slot per session so sessions do not collide:
+  - Session 1: `--slot 1` (`NVIDIA_API_KEY`)
+  - Session 2: `--slot 2` (`NVIDIA_API_KEY_2`)
+- Use separate worktrees/branches or disjoint projects/shot ranges so edits do not overwrite each other.
+- Never start nested/sub-agents that also call NIM; one director session = one worker stream.
+
+## Worker models
+| Profile | Model | Use |
+|---|---|---|
+| `fast` (default) | `nvidia/nemotron-3.5-bolt-e4b` | Fastest (~0.7–1.2s small calls, no reasoning trace). Scoped edits, checklists, lint reading, shot/camera reviews. |
+| `deep` (escalation) | `nvidia/nemotron-3.5-lightning-30b-a3b` with thinking disabled (`chat_template_kwargs.enable_thinking=false`) | Harder reasoning/code review when fast worker is not enough (~1.5–2.2s). |
+
+Workers are text/code workers. Do not assign frame inspection to them; Qwen sees the smoke sheets.
+
+## Shared RPM budget (`scripts/nim_ratelimit.py`)
+- Hard per-key rolling window: **28 RPM** across Qwen + workers (2-call safety margin under NIM's ~30 RPM).
+- Qwen role cap: **25 RPM** (2.4s spacing).
+- Worker role cap: **8 RPM per key**, **16 RPM total**, 0.8s spacing.
+- 429/WAITLISTED responses back off exponentially and write a shared per-key cooldown; never tight-retry.
+- Keys come from GitHub secrets or gitignored `.env`; key values are never printed, prompted, or written to limiter state.
+
+## Commands
+```bash
+# Fast worker, session 1 pinned to key slot 1
+python3 scripts/nim_worker.py --slot 1 --task "Review shots 07-08 camera/blocking in the diff and return exact fixes."
+
+# Attach scoped files as context (repeat --context; output stays clean on stdout)
+python3 scripts/nim_worker.py --slot 1 \
+  --context projects/<slug>/anim/build_autokey.py \
+  --context projects/<slug>/narration.md \
+  --task "Find narration<->visual mismatches in shots 10-20. Cite shot ids and exact replacements."
+
+# Escalate harder review to Lightning with thinking disabled; require JSON output
+python3 scripts/nim_worker.py --slot 2 --profile deep --json --task "Review this static-gate failure and propose minimal fixes."
+
+# Validate without spending RPM
+python3 scripts/nim_worker.py --dry-run --task "..."
+```
+
+## Production loop
+1. **Director** writes the scoped task and attaches only the relevant files. Worker returns findings/patch suggestions.
+2. **Director** applies edits itself, then runs all allowed local static checks:
+   - `python3 scripts/preflight.py <slug> --strict`
+   - `python3 scripts/test_direction.py`
+   - `npm run typecheck` and `CHECK_SCOPE=<CompId> npm run check`
+   - project geometry/head-box checks as needed (no local render/TTS/mix/smoke/stage).
+3. If local gates are clean and the director is genuinely confident the story/frames are strong, **director pushes `main` and dispatches GitHub Actions**. Do not call Qwen early.
+4. CI runs cloned TTS/alignment/mix (cached across retries by content hash), stage, verify contract, smoke audit + `ci_gate.py`, then **Qwen**. Only Qwen PASS proceeds to commit/chunk render/publish.
+5. If Qwen returns FAIL, feed its blocking defects back to the director + one worker, fix, re-run local gates, push, and dispatch again. Never bypass Qwen or render without PASS.
+
+## CI retry reuse (GitHub Actions only)
+- **TTS raw clips**: cached by narration + TTS settings + ref/script hash; `tts.py --skip-existing` also checks `.tts-manifest.json` per-clip hashes, so only changed lines re-synthesize.
+- **Alignment + timing**: cached by raw audio/narration/gap/script hash.
+- **Sound mix**: `sound.py build --reuse` reuses `mix.mp3` only when `sound.lock.json` is fresh and clean.
+- **Smoke audit**: cached by visual/project/source hash; cache restore touches files so freshness gates stay valid. Any visual change invalidates the cache.
+- Failed Qwen/staging runs keep the caches, so the next dispatch skips repeated 20+ minute TTS/smoke work.
+
+**Never render, synthesize TTS, mix, or run smoke/stage loops on the laptop.** Local work = text/code edits, static checks, git. All heavy work is GitHub Actions only.

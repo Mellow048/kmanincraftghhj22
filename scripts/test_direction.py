@@ -1733,6 +1733,165 @@ def fixture_qwen_critic_no_yesman(tmp: Path) -> None:
     )
 
 
+def fixture_fast_worker_and_limits(tmp: Path) -> None:
+    """Director + mini-worker policy: fast defaults, thinking disabled, shared safe RPM budget, hash-guarded TTS."""
+    import nim_ratelimit as nrl
+    import nim_worker as nw
+    import tts
+
+    _report(
+        "worker_defaults_to_fast_bolt",
+        nw.FAST_MODEL == "nvidia/nemotron-3.5-bolt-e4b"
+        and nw.model_for_profile("fast") == nw.FAST_MODEL
+        and nw.model_for_profile("deep") == "nvidia/nemotron-3.5-lightning-30b-a3b",
+    )
+    fast_payload = nw.build_request_payload(nw.FAST_MODEL, [{"role": "user", "content": "x"}])
+    deep_payload = nw.build_request_payload(nw.DEEP_MODEL, [{"role": "user", "content": "x"}])
+    _report(
+        "worker_lightning_disables_thinking_fast_does_not",
+        "chat_template_kwargs" not in fast_payload
+        and deep_payload.get("chat_template_kwargs", {}).get("enable_thinking") is False
+        and deep_payload.get("chat_template_kwargs", {}).get("thinking") is False,
+    )
+    _report(
+        "worker_shared_rpm_budget_is_safe",
+        nrl.KEY_RPM_HARD == 28
+        and nrl.ROLE_LIMITS["qwen"]["rpm"] == 25
+        and nrl.ROLE_LIMITS["worker"]["rpm"] == 16
+        and nrl.ROLE_LIMITS["worker"]["per_key_rpm"] == 8
+        and nrl.KEY_RPM_HARD < 30
+        and nrl.ROLE_LIMITS["worker"]["per_key_rpm"] * 2 == nrl.ROLE_LIMITS["worker"]["rpm"],
+    )
+    limit_dir = tmp / "nim-limits"
+    nrl.acquire("worker", 1, state_dir=limit_dir)
+    nrl.penalize(2, 0.01, state_dir=limit_dir)
+    state_raw = (limit_dir / "state.json").read_text(encoding="utf-8")
+    state = json.loads(state_raw)
+    _report(
+        "worker_limiter_records_slot_without_key_material",
+        "1" in state.get("keys", {})
+        and isinstance(state["keys"]["1"].get("worker"), list)
+        and "nvapi-" not in state_raw.lower()
+        and "authorization" not in state_raw.lower(),
+    )
+    msgs = nw.build_messages("Do the task", context_files=[])
+    _report(
+        "worker_builds_scoped_messages",
+        len(msgs) == 2 and msgs[0]["role"] == "system" and msgs[1]["role"] == "user",
+    )
+    d1 = tts.clip_digest("hello", engine="clone", speed=1.15, sentence_pause=0.2,
+                         exaggeration=0.35, temperature=0.8, ref_sha256="r", code_sha256="c")
+    d2 = tts.clip_digest("hello", engine="clone", speed=1.2, sentence_pause=0.2,
+                         exaggeration=0.35, temperature=0.8, ref_sha256="r", code_sha256="c")
+    d3 = tts.clip_digest("hello there", engine="clone", speed=1.15, sentence_pause=0.2,
+                         exaggeration=0.35, temperature=0.8, ref_sha256="r", code_sha256="c")
+    _report("tts_skip_existing_digest_tracks_text_and_settings", len({d1, d2, d3}) == 3)
+
+
+def fixture_qwen_batched_all_sheets(tmp: Path) -> None:
+    """Qwen audits ALL smoke sheets in <=4-image batches, thinking disabled, strict fail-closed batch JSON."""
+    proj = tmp / "batchproj"
+    (proj / "anim").mkdir(parents=True)
+    (proj / "narration.md").write_text("# Batch Test\n\n```narration\n[01] One line.\n```\n", encoding="utf-8")
+    audit = tmp / "smoke-batch"
+    audit.mkdir(parents=True)
+    sheet_names = ["sheet.png", "sheet_2.png", "sheet_3.png", "sheet_4.png", "sheet_5.png"]
+    for name in sheet_names:
+        (audit / name).write_bytes(b"fake")
+    manifest = {
+        "perSheet": 1,
+        "sheets": sheet_names,
+        "frames": [{"shotId": f"{i:02d}", "frame": 0, "file": f"shot_{i:02d}_f0.png"} for i in range(1, 6)],
+    }
+    (audit / "audit_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    orig_encode = nc._encode_sheet
+    nc._encode_sheet = lambda p: ("ZmFrZQ==", 64, 64, 12)
+    try:
+        batches, summary = nc.build_batch_payloads("batchproj", proj, nc.DEFAULT_MODEL, audit_dir=audit, max_images=0)
+        final_payload, _final_meta = nc.build_final_payload(
+            "batchproj", proj, nc.DEFAULT_MODEL, [], audit_summary=summary
+        )
+    finally:
+        nc._encode_sheet = orig_encode
+
+    counts = [len(b["meta"]["images"]) for b in batches]
+    _report(
+        "critic_batches_all_sheets_at_max_four_images",
+        summary["total_images"] == 5
+        and summary["audited_all"] is True
+        and counts == [4, 1]
+        and all(c <= nc.MAX_IMAGES_PER_CALL <= 4 for c in counts)
+        and batches[0]["expected_shots"] == {"01", "02", "03", "04"}
+        and batches[1]["expected_shots"] == {"05"},
+        f"summary={summary} counts={counts}",
+    )
+    _report(
+        "critic_disables_thinking_for_batches_and_final",
+        all(b["payload"].get("chat_template_kwargs", {}).get("enable_thinking") is False for b in batches)
+        and final_payload.get("chat_template_kwargs", {}).get("enable_thinking") is False
+        and final_payload["messages"][1]["content"][0]["type"] == "text"
+        and len(final_payload["messages"][1]["content"]) == 1,
+        str(final_payload.get("chat_template_kwargs")),
+    )
+
+    def env(obj: dict, finish: str = "stop") -> dict:
+        return {"choices": [{"finish_reason": finish, "message": {"content": json.dumps(obj)}}], "usage": {}}
+
+    good_batch = {
+        "observations": [
+            {"shot": s, "observation": "Hero stands beside the tall wooden gate at dawn."}
+            for s in ("01", "02", "03", "04")
+        ],
+        "defects": [],
+        "notes": [],
+    }
+    sheet_shots = batches[0]["shot_map"]
+    parsed = nc.parse_batch_response(env(good_batch), expected_shots=set(batches[0]["expected_shots"]), sheet_shots=sheet_shots)
+    _report(
+        "critic_accepts_valid_batch_audit",
+        len(parsed["observations"]) == 4 and parsed["defects"] == [],
+        str(parsed)[:300],
+    )
+
+    def must_reject_batch(name: str, obj, finish: str = "stop", expected=None, sheet_map=None) -> None:
+        try:
+            nc.parse_batch_response(env(obj, finish), expected_shots=expected, sheet_shots=sheet_map)
+            _report(name, False, "accepted; must fail closed")
+        except nc.CriticError:
+            _report(name, True)
+
+    must_reject_batch("critic_batch_rejects_truncated", good_batch, finish="length",
+                      expected=set(batches[0]["expected_shots"]), sheet_map=sheet_shots)
+    missing_sheet = json.loads(json.dumps(good_batch))
+    missing_sheet["observations"] = missing_sheet["observations"][:1]
+    must_reject_batch("critic_batch_rejects_missing_sheet_coverage", missing_sheet,
+                      expected=set(batches[0]["expected_shots"]), sheet_map=sheet_shots)
+    invented = json.loads(json.dumps(good_batch))
+    invented["observations"][0]["shot"] = "99"
+    must_reject_batch("critic_batch_rejects_invented_shot", invented,
+                      expected=set(batches[0]["expected_shots"]), sheet_map=sheet_shots)
+    vague = json.loads(json.dumps(good_batch))
+    vague["observations"][0]["observation"] = "looks good"
+    must_reject_batch("critic_batch_rejects_vague_observation", vague,
+                      expected=set(batches[0]["expected_shots"]), sheet_map=sheet_shots)
+    no_defects_key = json.loads(json.dumps(good_batch))
+    no_defects_key.pop("defects")
+    must_reject_batch("critic_batch_requires_defects_list", no_defects_key,
+                      expected=set(batches[0]["expected_shots"]), sheet_map=sheet_shots)
+
+    merged = nc._merge_defects(
+        [{"shot": "06", "issue": "Narration says hero holds warm bread but a thin dark stick prop appears instead.", "fix": "Use a bread model."}],
+        [{"shot": "06", "issue": "Narration says hero holds warm bread but a thin dark stick prop appears instead of bread.", "fix": "Use a bread prop model and verify it renders."}],
+        [{"shot": "STORY", "issue": "Below reference floor: missing vulnerability climax.", "fix": "Add identity climax."}],
+    )
+    _report(
+        "critic_merges_near_duplicate_batch_and_final_defects",
+        len(merged) == 2 and len(merged[0]["fix"]) > len("Use a bread model."),
+        str(merged),
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -1761,7 +1920,8 @@ def main() -> int:
                 fn(tmp)
             except Exception:
                 _report(fn.__name__, False, traceback.format_exc())
-        for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom, fixture_qwen_critic_no_yesman):
+        for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom,
+                   fixture_qwen_critic_no_yesman, fixture_qwen_batched_all_sheets, fixture_fast_worker_and_limits):
             try:
                 fn(tmp)
             except Exception:

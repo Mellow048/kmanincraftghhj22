@@ -99,6 +99,13 @@ jobs:
       - name: Bootstrap assets
         run: python3 scripts/setup_assets.py
 
+      - name: Restore cloned TTS clip cache
+        id: tts_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: projects/${{ inputs.slug }}/audio/raw
+          key: tts-${{ runner.os }}-${{ inputs.slug }}-${{ inputs.speed }}-${{ inputs.sentence_pause }}-${{ inputs.exaggeration }}-${{ hashFiles(format('projects/{0}/narration.md', inputs.slug), 'scripts/tts.py', 'scripts/clone_voice_sample.py', 'assets/voice/clone-this-ref.mp3') }}
+
       - name: Generate cloned TTS voice
         env:
           SLUG: ${{ inputs.slug }}
@@ -110,9 +117,32 @@ jobs:
             --ref assets/voice/clone-this-ref.mp3 \
             --speed "$SPEED" \
             --sentence-pause "$SENTENCE_PAUSE" \
-            --exaggeration "$EXAG"
+            --exaggeration "$EXAG" \
+            --skip-existing
+
+      - name: Save cloned TTS clip cache
+        if: success() && steps.tts_cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: projects/${{ inputs.slug }}/audio/raw
+          key: ${{ steps.tts_cache.outputs.cache-primary-key }}
+
+      - name: Restore alignment and mix cache
+        id: align_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            projects/${{ inputs.slug }}/audio/narration.mp3
+            projects/${{ inputs.slug }}/audio/vo.wav
+            projects/${{ inputs.slug }}/audio/mix.mp3
+            projects/${{ inputs.slug }}/audio/timing.json
+            projects/${{ inputs.slug }}/audio/words.json
+            projects/${{ inputs.slug }}/anim/shots.json
+            projects/${{ inputs.slug }}/sound.lock.json
+          key: align-${{ runner.os }}-${{ inputs.slug }}-${{ inputs.gap }}-${{ hashFiles(format('projects/{0}/audio/raw/*', inputs.slug), format('projects/{0}/audio/raw/**', inputs.slug), format('projects/{0}/narration.md', inputs.slug), format('projects/{0}/sound.json', inputs.slug), 'scripts/narration.py', 'scripts/sound.py', 'scripts/clone_voice_sample.py', 'assets/music/**') }}
 
       - name: Align narration and rebuild timing
+        if: steps.align_cache.outputs.cache-hit != 'true'
         env:
           SLUG: ${{ inputs.slug }}
           GAP: ${{ inputs.gap }}
@@ -120,10 +150,35 @@ jobs:
           python3 scripts/narration.py build "$SLUG" --require-alignment --gap "$GAP" || \
           python3 scripts/narration.py build "$SLUG" --gap "$GAP"
 
+      - name: Touch restored alignment outputs
+        if: steps.align_cache.outputs.cache-hit == 'true'
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          touch "projects/$SLUG/audio/narration.mp3" "projects/$SLUG/audio/timing.json" \
+                "projects/$SLUG/audio/words.json" "projects/$SLUG/anim/shots.json"
+          for f in "projects/$SLUG/audio/vo.wav" "projects/$SLUG/audio/mix.mp3" "projects/$SLUG/sound.lock.json"; do
+            [ ! -f "$f" ] || touch "$f"
+          done
+
       - name: Build music and effects mix
         env:
           SLUG: ${{ inputs.slug }}
-        run: python3 scripts/sound.py build "$SLUG"
+        run: python3 scripts/sound.py build "$SLUG" --reuse
+
+      - name: Save alignment and mix cache
+        if: success() && steps.align_cache.outputs.cache-hit != 'true' && hashFiles(format('projects/{0}/audio/timing.json', inputs.slug)) != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            projects/${{ inputs.slug }}/audio/narration.mp3
+            projects/${{ inputs.slug }}/audio/vo.wav
+            projects/${{ inputs.slug }}/audio/mix.mp3
+            projects/${{ inputs.slug }}/audio/timing.json
+            projects/${{ inputs.slug }}/audio/words.json
+            projects/${{ inputs.slug }}/anim/shots.json
+            projects/${{ inputs.slug }}/sound.lock.json
+          key: ${{ steps.align_cache.outputs.cache-primary-key }}
 
       - name: Stage composition (gated)
         env:
@@ -139,15 +194,35 @@ jobs:
           python3 scripts/preflight.py "$SLUG"
           npm run typecheck && CHECK_SCOPE="$COMP" npm run check
 
+      - name: Restore visual audit cache
+        id: smoke_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: out/smoke/${{ inputs.slug }}
+          key: smoke-${{ runner.os }}-${{ inputs.slug }}-${{ hashFiles(format('projects/{0}/narration.md', inputs.slug), format('projects/{0}/anim/*.json', inputs.slug), format('projects/{0}/anim/*.py', inputs.slug), format('projects/{0}/sets/**', inputs.slug), format('projects/{0}/sound.json', inputs.slug), format('projects/{0}/audio/timing.json', inputs.slug), format('projects/{0}/audio/words.json', inputs.slug), 'src/**', 'scripts/smoke_render.mjs', 'scripts/stage_composition.py', 'scripts/setup_assets.py', 'scripts/mcshort/**', 'scripts/mccheck/**', 'package-lock.json') }}
+
       - name: Visual audit manifest + per-shot review gate
         env:
           COMP: ${{ inputs.composition }}
           AUDIT_ONLY: ${{ inputs.audit_only }}
+          SLUG: ${{ inputs.slug }}
         run: |
-          node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3
+          if [ "${{ steps.smoke_cache.outputs.cache-hit }}" = "true" ]; then
+            echo "Reusing cached smoke audit for identical visual inputs."
+            find "out/smoke/$SLUG" -type f -exec touch {} +
+          else
+            node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3
+          fi
           if [ "$AUDIT_ONLY" != "true" ]; then
             python3 scripts/ci_gate.py "$COMP"
           fi
+
+      - name: Save visual audit cache
+        if: always() && steps.smoke_cache.outputs.cache-hit != 'true' && hashFiles(format('out/smoke/{0}/audit_manifest.json', inputs.slug)) != ''
+        uses: actions/cache/save@v4
+        with:
+          path: out/smoke/${{ inputs.slug }}
+          key: ${{ steps.smoke_cache.outputs.cache-primary-key }}
 
       - name: Qwen pre-render second critic (vision + code)
         env:
@@ -155,7 +230,7 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_API_KEY_2: ${{ secrets.NVIDIA_API_KEY_2 }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/nim_critic.py "$SLUG" --allow-waitlist
+        run: python3 scripts/nim_critic.py "$SLUG"
 
       - name: Render 1080x1920 thumbnail still
         if: ${{ inputs.thumb_frame != '' }}

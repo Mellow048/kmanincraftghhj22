@@ -21,6 +21,8 @@ Follow with forced alignment & audio mix:
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -44,6 +46,72 @@ DEFAULT_EDGE_RATE = "+0%"
 DEFAULT_KOKORO_VOICE = "am_puck"
 DEFAULT_KOKORO_MODEL = os.path.expanduser("~/.cache/hyperframes/tts/models/kokoro-v1.0.onnx")
 DEFAULT_KOKORO_VOICES = os.path.expanduser("~/.cache/hyperframes/tts/voices/voices-v1.0.bin")
+
+
+def file_sha256(path: str) -> str:
+    """Content hash for cache/skip guards (never raises for missing paths)."""
+    try:
+        h = hashlib.sha256()
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    except OSError:
+        return ""
+
+
+def clip_digest(text: str, *, engine: str, speed=None, sentence_pause=None,
+                exaggeration=None, temperature=None, ref_sha256: str = "",
+                voice: str = "", rate: str = "", model: str = "",
+                voices: str = "", code_sha256: str = "") -> str:
+    """Deterministic hash of everything that changes a synthesized clip.
+
+    `--skip-existing` only skips when this digest matches the prior manifest entry, so
+    editing a narration line or a TTS setting re-synthesizes the affected clip instead
+    of silently reusing stale audio. No timestamps are included.
+    """
+    payload = {
+        "v": 1,
+        "engine": engine,
+        "text": text,
+        "speed": speed,
+        "sentence_pause": sentence_pause,
+        "exaggeration": exaggeration,
+        "temperature": temperature,
+        "ref_sha256": ref_sha256,
+        "voice": voice,
+        "rate": rate,
+        "model": model,
+        "voices": voices,
+        "code_sha256": code_sha256,
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _load_tts_manifest(raw_dir: str) -> dict:
+    path = os.path.join(raw_dir, ".tts-manifest.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        if isinstance(data, dict) and isinstance(data.get("clips"), dict):
+            return data
+    except Exception:
+        pass
+    return {"version": 1, "clips": {}}
+
+
+def _save_tts_manifest(raw_dir: str, manifest: dict) -> None:
+    path = os.path.join(raw_dir, ".tts-manifest.json")
+    tmp = path + f".{os.getpid()}.tmp"
+    cleaned = {
+        "version": 1,
+        "clips": {str(k): str(v) for k, v in sorted((manifest.get("clips") or {}).items())},
+    }
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(cleaned, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    os.replace(tmp, path)
 
 
 def resolve_edge_tts() -> list[str]:
@@ -150,10 +218,33 @@ def main() -> None:
     else:
         voice = args.voice or DEFAULT_KOKORO_VOICE
 
+    manifest = _load_tts_manifest(raw_dir)
+    code_sha256 = hashlib.sha256()
+    for code_name in ("tts.py", "clone_voice_sample.py"):
+        code_sha256.update((file_sha256(os.path.join(SCRIPT_DIR, code_name)) or "").encode("ascii"))
+    code_digest = code_sha256.hexdigest()
+    ref_sha = file_sha256(ref) if args.engine == "clone" else ""
+    manifest_changed = False
+    full_run = not only
+
     for clip in clips:
         text = " ".join(c["text"] for c in clip["cues"])
         out_path = os.path.join(raw_dir, clip["name"] + ext)
-        if args.skip_existing and os.path.exists(out_path):
+        digest = clip_digest(
+            text, engine=args.engine,
+            speed=args.speed if args.engine in ("clone", "kokoro") else None,
+            sentence_pause=args.sentence_pause if args.engine == "clone" else None,
+            exaggeration=args.exaggeration if args.engine == "clone" else None,
+            temperature=args.temperature if args.engine == "clone" else None,
+            ref_sha256=ref_sha,
+            voice=voice if args.engine in ("edge", "kokoro") else "",
+            rate=args.rate if args.engine == "edge" else "",
+            model=args.model if args.engine == "kokoro" else "",
+            voices=args.voices if args.engine == "kokoro" else "",
+            code_sha256=code_digest,
+        )
+        prev_digest = (manifest.get("clips") or {}).get(clip["name"])
+        if args.skip_existing and os.path.exists(out_path) and prev_digest == digest:
             print(f"SKIP {os.path.relpath(out_path, ROOT)}")
             continue
         if args.engine == "clone":
@@ -166,7 +257,20 @@ def main() -> None:
             synth_edge(text, out_path, voice=voice, rate=args.rate)
         else:
             synth_kokoro(text, out_path, voice=voice, speed=args.speed, model_path=args.model, voices_path=args.voices)
+        manifest.setdefault("clips", {})[clip["name"]] = digest
+        manifest_changed = True
         print(f"OK   {os.path.relpath(out_path, ROOT)} ({len(narration.spoken_words(text))} words)")
+
+    # Prune clips removed from the narration on a full run so the manifest stays deterministic.
+    if full_run:
+        keep = {c["name"] for c in clips}
+        clips_map = manifest.setdefault("clips", {})
+        stale = [name for name in clips_map if name not in keep]
+        for name in stale:
+            clips_map.pop(name, None)
+            manifest_changed = True
+    if manifest_changed or not os.path.exists(os.path.join(raw_dir, ".tts-manifest.json")):
+        _save_tts_manifest(raw_dir, manifest)
 
 
 if __name__ == "__main__":

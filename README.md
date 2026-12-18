@@ -44,6 +44,7 @@ Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real 
 | **TTS pacing / cloned voice / SFX sync / `sound.py` mixes** | [docs/retention/VOICE-AND-TTS.md](docs/retention/VOICE-AND-TTS.md) & `topics/<topic>/SOUND.md` |
 | **Hook camera zooms too far / `HOOK_OVERZOOM` / zoom clamp** | [CAMERA-MAP.md §2](docs/retention/CAMERA-MAP.md), [DIRECTOR-CONTRACT.md §4](docs/retention/DIRECTOR-CONTRACT.md); opt out only with `"allow_zoom": true` |
 | **Qwen pre-render second critic / `WAITLISTED` / NVIDIA keys** | `scripts/nim_critic.py`, [VOICE-AND-TTS.md §5](docs/retention/VOICE-AND-TTS.md), `.github/workflows/qwen-critic.yml`, `.env.example` (never commit real keys) |
+| **Fast director + mini-worker workflow (2 sessions / 2 NIM keys / RPM safety)** | [DIRECTOR-WORKER-WORKFLOW.md](docs/retention/DIRECTOR-WORKER-WORKFLOW.md), `scripts/nim_worker.py`, `scripts/nim_ratelimit.py` |
 | **“DO NOT RENDER ON THE LAPTOP” / GitHub Actions workflow** | [AGENTS.md](AGENTS.md), [DIRECTOR-CONTRACT.md §3](docs/retention/DIRECTOR-CONTRACT.md), `.github/workflows/{render,render-chunked-tts}.yml` |
 
 ---
@@ -57,6 +58,8 @@ npm run new -- "Title" --topic explainer     # scaffold sets/build_sets.py & ani
 # npm run sound -- build <slug>              # on GitHub Actions
 npm run stage -- <CompId>                    # rebuilds stale .py, runs preflight.py & gate.py (local static)
 # npm run smoke -- <CompId>                  # on GitHub Actions (or local lightweight audit only if owner permits)
+python3 scripts/nim_worker.py --dry-run --task "..."  # validate mini-worker request locally (no API call)
+python3 scripts/nim_worker.py --slot 1 --task "..."   # fast mini-worker (session 1 key; see DIRECTOR-WORKER-WORKFLOW.md)
 python3 scripts/nim_critic.py <slug> --dry-run  # validate Qwen critic payload locally (no API call)
 npm run ship -- <CompId>                     # full pre-render verification + thumbnail check
 ```

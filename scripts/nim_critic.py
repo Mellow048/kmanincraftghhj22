@@ -30,8 +30,11 @@ Rate-limit / waitlist coordination:
   * single-flight non-blocking `flock` lock — a second caller immediately prints
     `WAITLISTED: qwen critic is busy reviewing <slug>` and makes ZERO API calls
   * GitHub Actions in-progress-run check (older run wins; younger run waitlists)
-  * 25 RPM ceiling (2.4s minimum spacing + rolling 60s window cap)
-  * 429/5xx backoff; the second key is only a fallback when the first fails
+  * shared per-key rolling-window limiter (`nim_ratelimit.py`): Qwen gets 25 RPM
+    role cap (2.4s minimum spacing) inside a 28 RPM hard per-key ceiling shared
+    with mini workers (workers are capped at 8 RPM/key, 16 total)
+  * 429/5xx backoff records a shared per-key cooldown; second key is only a
+    fallback when the first fails
 
 Exit codes:
   0 PASS (or WAITLISTED with --allow-waitlist)
@@ -64,6 +67,7 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 import ship_check  # noqa: E402
+import nim_ratelimit as nrl  # noqa: E402
 
 NIM_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 DEFAULT_MODEL = "qwen/qwen4-35b-a3b"
@@ -74,12 +78,17 @@ LOCK_PATH = RATE_STATE_DIR / "critic.lock"
 BUSY_PATH = RATE_STATE_DIR / "busy.json"
 RATE_PATH = RATE_STATE_DIR / "rate.json"
 REPORT_DIR = ROOT / "out" / "qwen-critic"
-MAX_IMAGES = 6
-MAX_IMAGE_SIDE = 1100
+# NVIDIA NIM content safety rejects requests carrying 5+ images with HTTP 422
+# ("input rejected by content safety screening"). Keep every request at <=4 sheets
+# and audit all sheets in batches instead of truncating the film.
+MAX_IMAGES = 0                 # total sheet limit (0 = audit every sheet)
+MAX_IMAGES_PER_CALL = 4
+MAX_IMAGE_SIDE = 1600
 MAX_TOKENS = 8192
 
 SYSTEM_PROMPT = """You are a strict, adversarial pre-render critic for vertical Minecraft Shorts.
-You must inspect BOTH the supplied 2x2 annotated smoke sheets (visual frames) AND the code/narration.
+You must use BOTH the supplied visual audit of every 2x2 annotated smoke sheet (your vision batches) AND the code/narration.
+All smoke sheets are reviewed in visual batches of at most four sheets; the complete batch observations and defects are included in the user message as the binding visual record. Do not invent visual claims beyond those batch reports.
 You are ALSO the story-quality gate. A film may NEVER PASS if its story idea is generic, below average, or below the owner-approved reference.
 
 DO NOT BE A YESMAN:
@@ -110,10 +119,29 @@ Rules:
 - evidence is REQUIRED for every verdict and MUST be shot-cited: cite specific shot ids/frames you actually inspected and describe what is visibly on screen (characters, props, action, framing) rather than restating narration. A PASS requires at least 3 evidence entries from 3 DISTINCT shots covering the visible premise/setup, the costly causal act, and the earned payoff/proof. If you cannot cite 3 distinct shots of visible proof, verdict MUST be FAIL.
 - PASS is allowed ONLY when studied_reference is true AND at_or_above_reference is true AND the five floor fields are concrete and non-empty AND devils_advocate is substantive AND evidence has >=3 valid distinct-shot entries AND there are zero blocking defects.
 - If the story idea is below the reference, FAIL with a concrete blocking_defect (shot "STORY") naming the exact premise/act/payoff failure and the fix.
+- Every blocking visual defect reported in ANY visual audit batch is binding. If the batch reports contain any defect, verdict MUST be FAIL and blocking_defects MUST include that defect (with shot and fix).
+- Evidence may cite only shots that actually appear in the visual batch observations; cite the on-screen observation from the batch report rather than inventing new detail.
 - Do not fail on minor taste, stylistic nitpicks, or things you cannot verify from the frames/code.
 - Every blocking defect must name the shot when possible and give a concrete fix.
 - If there are no blocking defects (and the reference floor + evidence pass), verdict MUST be "PASS" and blocking_defects MUST be [].
 - If verdict is "FAIL", blocking_defects MUST contain at least one concrete defect.
+"""
+
+
+BATCH_SYSTEM_PROMPT = """You are a strict, adversarial visual auditor for vertical Minecraft Shorts.
+You will receive a batch of at most four annotated 2x2 smoke sheets plus the spoken narration.
+Inspect EVERY tile on every attached sheet. Compare what is visibly on screen to the narration.
+Look for real blocking visual defects: wrong/empty/stale frames, a named person/object/action missing
+or unreadable at its word, characters or heads cut off/broken/backward framing, hook (first 3s)
+over-zoom making the premise unreadable, stiff/frozen/statue acting, teleport/continuity/prop errors,
+or unsafe/off-brand content. Do not invent praise or evidence you cannot see in a specific tile.
+
+Return ONLY a JSON object, no markdown fences, matching exactly:
+{"observations":[{"shot":"01","observation":"what is visibly on screen in that shot"}],"defects":[{"shot":"01","issue":"concrete blocking visual defect","fix":"concrete fix"}],"notes":["..."]}
+Rules:
+- observations MUST include at least one concrete entry per attached sheet/group of tiles; cite actual shot ids shown on the tiles; each observation must be at least 4 words describing visible characters, props, action, framing.
+- defects lists ONLY blocking visual defects that require a fix before render. If there are none, defects MUST be [].
+- do not cite shots that are not in the attached sheets; do not restate narration as if it were visual evidence.
 """
 
 
@@ -226,34 +254,13 @@ def _github_older_critic_busy(slug: str, timeout: float = 10.0) -> str | None:
     return None
 
 
-def _wait_rate_slot() -> None:
-    """Block until a new NVIDIA API call fits the 25 RPM budget, then record it."""
-    RATE_STATE_DIR.mkdir(parents=True, exist_ok=True)
-    while True:
-        now = time.time()
-        stamps = []
-        try:
-            data = json.loads(RATE_PATH.read_text(encoding="utf-8"))
-            if isinstance(data, list):
-                stamps = [float(x) for x in data if isinstance(x, (int, float))]
-        except Exception:
-            stamps = []
-        stamps = [t for t in stamps if now - t < 60.0]
-        wait = 0.0
-        if stamps:
-            # 1) minimum spacing between calls
-            wait = max(wait, MIN_SPACING_S - (now - max(stamps)))
-            # 2) rolling 60s ceiling with 2-call safety margin
-            if len(stamps) >= MAX_RPM - 2:
-                wait = max(wait, 60.0 - (now - min(stamps)) + 0.15)
-        if wait <= 0.01:
-            stamps.append(now)
-            try:
-                RATE_PATH.write_text(json.dumps(stamps), encoding="utf-8")
-            except Exception:
-                pass
-            return
-        time.sleep(min(wait, 5.0))
+def _wait_rate_slot(key_index: int = 0) -> None:
+    """Block until a Qwen call fits the shared per-key budget, then record it.
+
+    Uses the same rolling-window ledger as `nim_worker.py` so workers and the Qwen
+    critic can never combine past the 30 RPM per-key NIM ceiling (28 RPM hard cap).
+    """
+    nrl.acquire("qwen", int(key_index) + 1)
 
 
 # --------------------------------------------------------------------------- inputs
@@ -353,21 +360,164 @@ def _reference_context(limit: int = 30000) -> tuple[str, list[str]]:
     return "\n\n".join(sections), files
 
 
+def _norm_shot_key(val) -> str:
+    s = _norm_shot_id(val)
+    s = re.sub(r"[^0-9A-Za-z]+", "", s).lower()
+    return s.lstrip("0") or ("0" if s == "0" else "")
+
+
+def _rel_path(p: Path) -> str:
+    try:
+        return str(p.relative_to(ROOT))
+    except Exception:
+        return str(p)
+
+
+def _sheet_shot_map(slug: str, audit_dir: Path | None, sheets: list[Path]) -> dict[str, list[str]]:
+    """Map each smoke sheet filename to the shot ids shown on its tiles (from audit_manifest.json)."""
+    d = audit_dir or (ROOT / "out" / "smoke" / slug)
+    out: dict[str, list[str]] = {}
+    try:
+        man = json.loads((d / "audit_manifest.json").read_text(encoding="utf-8"))
+        per = int(man.get("perSheet") or 4)
+        frames = man.get("frames") or []
+        names = man.get("sheets") or []
+        for i, name in enumerate(names):
+            chunk = frames[i * per:(i + 1) * per]
+            ids: list[str] = []
+            for fr in chunk:
+                if not isinstance(fr, dict):
+                    continue
+                sid = _norm_shot_id(fr.get("shotId"))
+                if sid and sid not in ids:
+                    ids.append(sid)
+            out[str(name)] = ids
+    except Exception:
+        pass
+    for pth in sheets:
+        out.setdefault(pth.name, [])
+    return out
+
+
+def build_batch_payloads(slug: str, proj: Path, model: str, audit_dir: Path | None = None,
+                         max_images: int = MAX_IMAGES, max_tokens: int = MAX_TOKENS) -> tuple[list[dict], dict]:
+    """Build vision-batch payloads of at most MAX_IMAGES_PER_CALL sheets each.
+
+    NVIDIA NIM rejects requests with 5+ images (HTTP 422 content safety screening), so the
+    critic never sends more than 4 sheets per call. All sheets are audited in batches; a
+    later text-only synthesis call judges the story and aggregates the visual record.
+    """
+    all_sheets = _sheet_files(slug, audit_dir)
+    if not all_sheets:
+        raise RuntimeError(
+            f"no smoke sheets found for '{slug}' under out/smoke/{slug}/ (run smoke_render.mjs first)"
+        )
+    sheets = all_sheets if (not max_images or int(max_images) <= 0) else all_sheets[:int(max_images)]
+    shot_map = _sheet_shot_map(slug, audit_dir, sheets)
+    narration = _read_text(proj / "narration.md", limit=16000)
+    encoded: dict[Path, tuple[str, int, int, int]] = {}
+    for pth in sheets:
+        enc = _encode_sheet(pth)
+        if enc is None:
+            raise RuntimeError(f"could not read/encode smoke sheet {pth} (Pillow missing or bad image)")
+        encoded[pth] = enc
+
+    per_call = max(1, min(int(MAX_IMAGES_PER_CALL), 4))
+    chunks = [sheets[k:k + per_call] for k in range(0, len(sheets), per_call)]
+    batches: list[dict] = []
+    flat_images: list[dict] = []
+    for bi, chunk in enumerate(chunks, 1):
+        images = []
+        image_info = []
+        for pth in chunk:
+            b64, w, h, nbytes = encoded[pth]
+            images.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
+            info = {
+                "file": _rel_path(pth),
+                "sheet": pth.name,
+                "width": w,
+                "height": h,
+                "bytes": nbytes,
+                "shots": shot_map.get(pth.name, []),
+            }
+            image_info.append(info)
+            flat_images.append({"file": info["file"], "width": w, "height": h, "bytes": nbytes})
+        sheet_lines = "\n".join(
+            f"- Attached image {idx}: {info['file']} — shot ids on this sheet: "
+            f"{', '.join(info['shots']) if info['shots'] else 'read each tile label'}"
+            for idx, info in enumerate(image_info, 1)
+        )
+        user_text = (
+            f"Project: {slug}\n"
+            f"Visual audit batch {bi} of {len(chunks)}. Attached 2x2 annotated smoke sheet(s): {len(images)}.\n"
+            + sheet_lines
+            + "\n\n===== SPOKEN NARRATION (check on-screen match at each cue) =====\n"
+            + narration
+            + "\n\nInspect EVERY tile on EVERY attached sheet. List concrete visible observations with shot ids "
+            "and report only real blocking visual defects. Return strict JSON only."
+        )
+        payload = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": BATCH_SYSTEM_PROMPT},
+                {"role": "user", "content": [{"type": "text", "text": user_text}, *images]},
+            ],
+            "temperature": 0.1,
+            "max_tokens": int(min(int(max_tokens), 4096)),
+            "response_format": {"type": "json_object"},
+            "chat_template_kwargs": {"enable_thinking": False, "thinking": False},
+            "stream": False,
+        }
+        batch_shots = sorted({sid for info in image_info for sid in info["shots"]})
+        meta = {
+            "batch": bi,
+            "batches": len(chunks),
+            "images": image_info,
+            "shots": batch_shots,
+            "text_chars": len(user_text),
+        }
+        batches.append({
+            "payload": payload,
+            "meta": meta,
+            "sheets": [pth.name for pth in chunk],
+            "shot_map": {pth.name: shot_map.get(pth.name, []) for pth in chunk},
+            "expected_shots": set(batch_shots),
+        })
+    summary = {
+        "total_images": len(sheets),
+        "total_available": len(all_sheets),
+        "audited_all": len(sheets) == len(all_sheets),
+        "batches": len(chunks),
+        "per_call_limit": per_call,
+        "images": flat_images,
+        "narration_chars": len(narration),
+    }
+    return batches, summary
+
+
 def build_payload(slug: str, proj: Path, model: str, audit_dir: Path | None = None,
                   max_images: int = MAX_IMAGES, max_tokens: int = MAX_TOKENS) -> tuple[dict, dict]:
-    sheets = _sheet_files(slug, audit_dir)[:max_images]
-    if not sheets:
-        raise RuntimeError(f"no smoke sheets found for '{slug}' under out/smoke/{slug}/ (run smoke_render.mjs first)")
-    images = []
-    image_info = []
-    for p in sheets:
-        enc = _encode_sheet(p)
-        if enc is None:
-            raise RuntimeError(f"could not read/encode smoke sheet {p} (Pillow missing or bad image)")
-        b64, w, h, nbytes = enc
-        images.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
-        image_info.append({"file": str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p), "width": w, "height": h, "bytes": nbytes})
+    """Compatibility wrapper for a single <=4-sheet request. Multi-sheet audits use build_batch_payloads."""
+    batches, summary = build_batch_payloads(
+        slug, proj, model, audit_dir=audit_dir, max_images=max_images, max_tokens=max_tokens
+    )
+    if len(batches) != 1:
+        raise RuntimeError(
+            f"{summary['total_images']} smoke sheets exceed the safe per-request limit of "
+            f"{MAX_IMAGES_PER_CALL} images; use build_batch_payloads()"
+        )
+    b = batches[0]
+    meta = {
+        **b["meta"],
+        "images": summary["images"],
+        "text_chars": b["meta"]["text_chars"],
+    }
+    return b["payload"], meta
 
+
+def build_final_payload(slug: str, proj: Path, model: str, batch_reports: list[dict], *,
+                        max_tokens: int = MAX_TOKENS, audit_summary: dict | None = None) -> tuple[dict, dict]:
+    """Text-only final synthesis call: reference floor + code/narration + all visual batch reports."""
     code_paths = [
         proj / "narration.md",
         proj / "anim" / "build_autokey.py",
@@ -377,49 +527,56 @@ def build_payload(slug: str, proj: Path, model: str, audit_dir: Path | None = No
     code_sections = []
     ref_text, ref_files = _reference_context()
     budget = 60000
-    for p in code_paths:
-        txt = _read_text(p, limit=min(26000, budget))
+    for pth in code_paths:
+        txt = _read_text(pth, limit=min(26000, budget))
         if not txt:
             continue
         budget -= len(txt)
-        rel = str(p.relative_to(ROOT))
-        code_sections.append(f"===== {rel} =====\n{txt}")
+        code_sections.append(f"===== {_rel_path(pth)} =====\n{txt}")
         if budget <= 0:
             break
     cam_json = _camera_summary(proj)
     if cam_json:
         code_sections.append("===== anim/autokey.json (camera specs per shot) =====\n" + cam_json)
 
+    batch_defect_count = sum(len(r.get("defects") or []) for r in batch_reports)
+    total_sheets = (audit_summary or {}).get("total_images") or len(batch_reports)
+    reports_json = json.dumps(batch_reports, ensure_ascii=False, separators=(",", ":"))
     user_text = (
         f"Project: {slug}\n"
-        f"Smoke sheets attached: {len(images)} JPEG(s), in order: "
-        + ", ".join(i["file"] for i in image_info)
-        + "\nEach sheet is an annotated 2x2 contact sheet with shot id, frame, spoken narration above tiles, and event anchors.\n"
-        "Study the OWNER REFERENCE FLOOR documents below first. Then judge the submitted story against the reference, and critique BOTH the visual frames and the code/narration. "
-        "First 3 seconds = hook; reject unreadable over-zoom or stiff frames. Reject ANY generic/below-reference idea with FAIL (shot STORY). PASS only if equal-or-better than the reference and no blocking defects.\n\n"
+        f"All {total_sheets} annotated 2x2 smoke sheets were reviewed in {len(batch_reports)} visual batch(es) "
+        f"(<= {MAX_IMAGES_PER_CALL} images per request). The batch observations/defects below are the COMPLETE, "
+        "binding visual record — treat them as what is visibly on screen. "
+        f"Batch-reported blocking visual defects: {batch_defect_count}.\n"
+        "Study the OWNER REFERENCE FLOOR documents below first. Then judge the submitted story against the reference, "
+        "and critique BOTH the visual batch record and the code/narration. First 3 seconds = hook; reject unreadable "
+        "over-zoom or stiff frames. Reject ANY generic/below-reference idea with FAIL (shot STORY). Any batch visual "
+        "defect forces FAIL. PASS only if equal-or-better than the reference and zero blocking defects.\n\n"
         "===== OWNER REFERENCE FLOOR (required study) =====\n"
         + ref_text
         + "\n\n===== SUBMITTED PROJECT =====\n"
         + "\n\n".join(code_sections)
+        + "\n\n===== VISUAL AUDIT BATCH REPORTS (all smoke sheets) =====\n"
+        + reports_json
     )
-    content = [{"type": "text", "text": user_text}, *images]
     payload = {
         "model": model,
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": content},
+            {"role": "user", "content": [{"type": "text", "text": user_text}]},
         ],
         "temperature": 0.1,
         "max_tokens": int(max_tokens),
         "response_format": {"type": "json_object"},
+        "chat_template_kwargs": {"enable_thinking": False, "thinking": False},
         "stream": False,
     }
     meta = {
-        "images": image_info,
         "text_chars": len(user_text),
         "reference_chars": len(ref_text),
         "reference_files": ref_files,
-        "code_files": [str(p.relative_to(ROOT)) for p in code_paths if p.is_file()],
+        "code_files": [_rel_path(pth) for pth in code_paths if pth.is_file()],
+        "batch_defect_count": batch_defect_count,
     }
     return payload, meta
 
@@ -465,7 +622,7 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
     for ki, key in enumerate(keys):
         max_attempts = 4 if ki == 0 else 3
         for attempt in range(max_attempts):
-            _wait_rate_slot()
+            _wait_rate_slot(ki)
             try:
                 return _request_once(key, payload, timeout), ki
             except urllib.error.HTTPError as exc:
@@ -480,6 +637,7 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
                         retry_after = 0.0
                     if attempt < max_attempts - 1:
                         delay = max(retry_after, min(45.0, 5.0 * (2 ** attempt)))
+                        nrl.penalize(ki + 1, delay)
                         print(f"nim critic: 429 rate-limited, backing off {delay:.1f}s (attempt {attempt + 1}/{max_attempts})", file=sys.stderr, flush=True)
                         time.sleep(delay)
                         continue
@@ -703,17 +861,151 @@ def parse_critic_response(data: dict, valid_shots: set[str] | None = None) -> di
     }
 
 
+def _parse_json_envelope(data: dict, label: str) -> tuple[dict, str, dict]:
+    choices = data.get("choices")
+    if not isinstance(choices, list) or not choices:
+        raise CriticError(f"{label}: NIM response has no choices")
+    ch = choices[0] or {}
+    finish = str(ch.get("finish_reason") or "")
+    if finish == "length":
+        raise CriticError(f"{label}: NIM response was truncated (finish_reason=length); failing closed")
+    msg = ch.get("message") or {}
+    content = msg.get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise CriticError(f"{label}: NIM response content is empty/null (reasoning-only or truncated); failing closed")
+    raw = content.strip()
+    if raw.startswith("```"):
+        raw = re.sub(r"^```(?:json)?\s*", "", raw)
+        raw = re.sub(r"\s*```$", "", raw)
+    try:
+        parsed = json.loads(raw)
+    except Exception:
+        m = re.search(r"\{.*\}", raw, re.S)
+        if not m:
+            raise CriticError(f"{label}: returned invalid JSON (no JSON object found); failing closed")
+        try:
+            parsed = json.loads(m.group(0))
+        except Exception as exc:
+            raise CriticError(f"{label}: returned invalid JSON ({exc}); failing closed")
+    if not isinstance(parsed, dict):
+        raise CriticError(f"{label}: JSON is not an object; failing closed")
+    usage = data.get("usage") if isinstance(data.get("usage"), dict) else {}
+    return parsed, finish, usage
+
+
+def parse_batch_response(data: dict, *, expected_shots: set[str] | None = None,
+                         sheet_shots: dict[str, list[str]] | None = None) -> dict:
+    """Strict parse of one visual-batch audit response; fail closed on anything malformed."""
+    parsed, finish, usage = _parse_json_envelope(data, "visual batch")
+    obs_raw = parsed.get("observations")
+    if not isinstance(obs_raw, list) or not obs_raw:
+        raise CriticError("visual batch JSON missing non-empty observations list; failing closed")
+    expected_keys = {_norm_shot_key(x) for x in (expected_shots or set()) if _norm_shot_key(x)}
+    observations = []
+    for idx, e in enumerate(obs_raw, 1):
+        if not isinstance(e, dict):
+            raise CriticError(f"visual batch observations[{idx}] must be an object; failing closed")
+        shot = _norm_shot_id(e.get("shot") or e.get("shot_id") or e.get("tile"))
+        obs = re.sub(r"\s+", " ", str(e.get("observation") or e.get("note") or "")).strip()
+        if not shot:
+            raise CriticError(f"visual batch observations[{idx}] missing shot id; failing closed")
+        if _word_count(obs) < 4:
+            raise CriticError(
+                f"visual batch observations[{idx}] is too vague ({_word_count(obs)} word(s), need >=4); failing closed"
+            )
+        key = _norm_shot_key(shot)
+        if expected_keys and key not in expected_keys:
+            raise CriticError(
+                f"visual batch observations[{idx}] cites shot {shot!r} that is not on its attached sheets; failing closed"
+            )
+        observations.append({"shot": shot, "observation": obs})
+
+    if sheet_shots:
+        for sheet_name, shots in sheet_shots.items():
+            if not shots:
+                continue
+            keys = {_norm_shot_key(x) for x in shots if _norm_shot_key(x)}
+            if keys and not any(_norm_shot_key(o["shot"]) in keys for o in observations):
+                raise CriticError(
+                    f"visual batch did not cite any observation from attached sheet {sheet_name} "
+                    f"(shots {', '.join(shots)}); failing closed"
+                )
+
+    defects_raw = parsed.get("defects")
+    if defects_raw is None:
+        defects_raw = parsed.get("blocking_defects")
+    if not isinstance(defects_raw, list):
+        raise CriticError("visual batch JSON defects must be a list; failing closed")
+    defects = []
+    for d in defects_raw:
+        if isinstance(d, str) and d.strip():
+            defects.append({"shot": "", "issue": re.sub(r"\s+", " ", d).strip(), "fix": ""})
+        elif isinstance(d, dict):
+            issue = re.sub(r"\s+", " ", str(d.get("issue") or d.get("defect") or d.get("problem") or "")).strip()
+            if issue:
+                defects.append({
+                    "shot": _norm_shot_id(d.get("shot") or d.get("shot_id") or ""),
+                    "issue": issue,
+                    "fix": re.sub(r"\s+", " ", str(d.get("fix") or d.get("suggestion") or "")).strip(),
+                })
+    notes_raw = parsed.get("notes")
+    if isinstance(notes_raw, str):
+        notes_raw = [notes_raw]
+    elif not isinstance(notes_raw, list):
+        notes_raw = []
+    notes = [re.sub(r"\s+", " ", str(n)).strip() for n in notes_raw if str(n).strip()]
+    return {
+        "observations": observations,
+        "defects": defects,
+        "notes": notes,
+        "finish_reason": finish,
+        "usage": {k: usage.get(k) for k in ("prompt_tokens", "completion_tokens", "total_tokens") if k in usage},
+    }
+
+
+def _merge_defects(*groups: list[dict]) -> list[dict]:
+    """Merge batch + final defects, folding near-duplicate issues for the same shot."""
+    merged: list[dict] = []
+    for group in groups:
+        for d in group or []:
+            shot = str(d.get("shot") or "").strip()
+            issue = str(d.get("issue") or "").strip()
+            fix = str(d.get("fix") or "").strip()
+            if not issue:
+                continue
+            shot_key = _norm_shot_key(shot)
+            words = set(re.findall(r"[a-z0-9]+", issue.lower()))
+            matched = None
+            for idx, existing in enumerate(merged):
+                if _norm_shot_key(existing["shot"]) != shot_key:
+                    continue
+                other = set(re.findall(r"[a-z0-9]+", existing["issue"].lower()))
+                if words and other and len(words & other) / len(words | other) >= 0.2:
+                    matched = idx
+                    break
+            if matched is None:
+                merged.append({"shot": shot, "issue": issue, "fix": fix})
+            else:
+                ex = merged[matched]
+                if len(issue) > len(ex["issue"]):
+                    ex["issue"] = issue
+                if len(fix) > len(ex["fix"]):
+                    ex["fix"] = fix
+    return merged
+
+
 # --------------------------------------------------------------------------- main
 def main() -> int:
     ap = argparse.ArgumentParser(description="Qwen vision+code pre-render second critic with waitlist/RPM guard.")
     ap.add_argument("project", help="Project slug or Remotion composition id")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--audit-dir", default="", help="Override smoke sheet directory (default: out/smoke/<slug>)")
-    ap.add_argument("--max-images", type=int, default=MAX_IMAGES)
+    ap.add_argument("--max-images", type=int, default=MAX_IMAGES,
+                    help="Limit total smoke sheets audited (0 = audit all sheets; requests still batch <=4 images)")
     ap.add_argument("--timeout", type=float, default=120.0, help="HTTP timeout seconds per request")
     ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS, help=f"Completion token budget (default: {MAX_TOKENS})")
     ap.add_argument("--allow-waitlist", action="store_true", help="Exit 0 after printing WAITLISTED (still skips API)")
-    ap.add_argument("--dry-run", action="store_true", help="Validate inputs/lock and build payload without calling NIM")
+    ap.add_argument("--dry-run", action="store_true", help="Validate inputs/lock and build payloads without calling NIM")
     args = ap.parse_args()
 
     slug, proj = _resolve_project(args.project)
@@ -746,30 +1038,116 @@ def main() -> int:
 
         t0 = time.time()
         try:
-            payload, meta = build_payload(slug, proj, args.model, audit_dir=audit_dir, max_images=args.max_images, max_tokens=args.max_tokens)
+            batches, summary = build_batch_payloads(
+                slug, proj, args.model, audit_dir=audit_dir,
+                max_images=args.max_images, max_tokens=args.max_tokens,
+            )
         except Exception as exc:
             print(f"CRITIC_ERROR: {slug}: {exc}", file=sys.stderr)
             return 1
 
         if args.dry_run:
+            total_chars = sum(b["meta"]["text_chars"] for b in batches)
             print(
-                f"DRY_RUN: {slug}: {len(meta['images'])} image(s), {meta['text_chars']} text chars "
-                f"({meta['reference_chars']} reference), {len(meta['code_files'])} code file(s), "
+                f"DRY_RUN: {slug}: {summary['total_images']} sheet(s) in {summary['batches']} batch(es) "
+                f"(max {summary['per_call_limit']} images/call), {total_chars} batch text chars, "
                 f"model={args.model}, keys_present={len(_api_keys())}"
             )
-            for im in meta["images"]:
-                print(f"  image {im['file']} {im['width']}x{im['height']} {im['bytes']}B")
-            print(f"  reference docs: {', '.join(meta['reference_files'])}")
+            for b in batches:
+                m = b["meta"]
+                shots = ",".join(m["shots"]) or "?"
+                print(
+                    f"  batch {m['batch']}/{m['batches']}: {len(m['images'])} sheet(s) "
+                    f"[{', '.join(b['sheets'])}] shots={shots} {m['text_chars']} chars"
+                )
+                for im in m["images"]:
+                    print(f"    image {im['file']} {im['width']}x{im['height']} {im['bytes']}B")
+            if not summary["audited_all"]:
+                print(f"  WARNING: auditing only {summary['total_images']}/{summary['total_available']} sheets (--max-images)")
+            print("  final synthesis: text-only reference-floor + story + batch-defect aggregation")
             print("  anti-yesman: PASS needs studied reference_floor + substantive devils_advocate + >=3 distinct-shot evidence entries")
             return 0
 
         keys = _api_keys()
+        valid_shots = _project_shot_ids(proj)
+        batch_reports = []
+        batch_defects: list[dict] = []
+        observed_shots: set[str] = set()
+        batch_meta = []
         try:
-            data, key_idx = call_with_fallback(keys, payload, args.timeout)
-            result = parse_critic_response(data, valid_shots=_project_shot_ids(proj))
+            for b in batches:
+                bm = b["meta"]
+                bt0 = time.time()
+                data, bkey = call_with_fallback(keys, b["payload"], args.timeout)
+                parsed = parse_batch_response(
+                    data,
+                    expected_shots=b["expected_shots"] or None,
+                    sheet_shots=b["shot_map"],
+                )
+                elapsed = round(time.time() - bt0, 2)
+                report_row = {
+                    "batch": bm["batch"],
+                    "sheets": bm["images"],
+                    "observations": parsed["observations"],
+                    "defects": parsed["defects"],
+                    "notes": parsed["notes"],
+                }
+                batch_reports.append(report_row)
+                batch_defects.extend(parsed["defects"])
+                for o in parsed["observations"]:
+                    k = _norm_shot_key(o["shot"])
+                    if k:
+                        observed_shots.add(k)
+                batch_meta.append({
+                    "batch": bm["batch"],
+                    "sheets": [im["file"] for im in bm["images"]],
+                    "shots": bm["shots"],
+                    "observations": len(parsed["observations"]),
+                    "defects": len(parsed["defects"]),
+                    "notes": parsed["notes"],
+                    "elapsed_s": elapsed,
+                    "key_index": bkey,
+                    "usage": parsed["usage"],
+                })
+                print(
+                    f"nim critic: batch {bm['batch']}/{bm['batches']} ok "
+                    f"({len(bm['images'])} sheets, {len(parsed['observations'])} obs, "
+                    f"{len(parsed['defects'])} defect(s), {elapsed}s)",
+                    file=sys.stderr, flush=True,
+                )
+
+            final_payload, final_meta = build_final_payload(
+                slug, proj, args.model, batch_reports,
+                max_tokens=args.max_tokens, audit_summary=summary,
+            )
+            data, key_idx = call_with_fallback(keys, final_payload, args.timeout)
+            result = parse_critic_response(data, valid_shots=valid_shots)
         except CriticError as exc:
             print(f"CRITIC_ERROR: {slug}: {exc}", file=sys.stderr)
             return 1
+
+        if result["verdict"] == "PASS":
+            if batch_defects:
+                print(
+                    f"CRITIC_ERROR: {slug}: critic returned PASS despite {len(batch_defects)} "
+                    "visual batch blocking defect(s); failing closed",
+                    file=sys.stderr,
+                )
+                return 1
+            if observed_shots:
+                bad = [
+                    e["shot"] for e in result["evidence"]
+                    if _norm_shot_key(e["shot"]) not in observed_shots
+                ]
+                if bad:
+                    print(
+                        f"CRITIC_ERROR: {slug}: PASS evidence cites shot(s) not observed by the "
+                        f"visual batch audit: {', '.join(bad)}; failing closed",
+                        file=sys.stderr,
+                    )
+                    return 1
+        else:
+            result["blocking_defects"] = _merge_defects(batch_defects, result["blocking_defects"])
 
         report = {
             "slug": slug,
@@ -777,13 +1155,21 @@ def main() -> int:
             "timestamp": _utc_now(),
             "elapsed_s": round(time.time() - t0, 2),
             "key_index": key_idx,
-            "images": meta["images"],
-            "code_files": meta["code_files"],
+            "images": summary["images"],
+            "total_sheets": summary["total_images"],
+            "audited_all_sheets": summary["audited_all"],
+            "batches": batch_meta,
+            "text_chars": final_meta["text_chars"],
+            "reference_chars": final_meta["reference_chars"],
+            "reference_files": final_meta["reference_files"],
+            "code_files": final_meta["code_files"],
             **result,
         }
         REPORT_DIR.mkdir(parents=True, exist_ok=True)
         try:
-            (REPORT_DIR / f"{slug}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            (REPORT_DIR / f"{slug}.json").write_text(
+                json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
         except Exception:
             pass
 
@@ -793,8 +1179,9 @@ def main() -> int:
             f"reference_floor: {'AT/ABOVE' if floor['at_or_above_reference'] else 'BELOW'} "
             f"(studied={floor['studied_reference']}) — {floor['comparison'] or 'no comparison supplied'}"
         )
+        batch_line = f"{summary['total_images']} sheet(s) in {summary['batches']} batch(es)"
         if verdict == "PASS":
-            print(f"QWEN_CRITIC PASS: {slug} ({len(meta['images'])} sheet(s), {report['elapsed_s']}s)")
+            print(f"QWEN_CRITIC PASS: {slug} ({batch_line}, {report['elapsed_s']}s)")
             print(f"  {floor_line}")
             print(f"  devil's advocate: {result['devils_advocate']}")
             print(f"  evidence: {len(result['evidence'])} shot-cited entries")
@@ -803,7 +1190,10 @@ def main() -> int:
             for n in result["notes"][:5]:
                 print(f"  note: {n}")
             return 0
-        print(f"QWEN_CRITIC FAIL: {slug} — {len(result['blocking_defects'])} blocking defect(s) ({report['elapsed_s']}s)")
+        print(
+            f"QWEN_CRITIC FAIL: {slug} — {len(result['blocking_defects'])} blocking defect(s) "
+            f"({batch_line}, {report['elapsed_s']}s)"
+        )
         print(f"  {floor_line}")
         print(f"  devil's advocate: {result['devils_advocate']}")
         for d in result["blocking_defects"]:

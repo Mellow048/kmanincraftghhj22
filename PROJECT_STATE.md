@@ -1,70 +1,21 @@
 # Project State
-Last updated: 2026-12-16 · Based on commit: 70945d0e (local main; origin/main ce14a38a) · By: agent
+Last updated: 2026-12-18 · Based on commit: 8d83564f · By: agent
 
 ## Immediate Next Action
-Rewrite `projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/anim/build_autokey.py` for creeper pass 5 (clean box-prop chest/bed helpers, tight portrait framing, full rework of all 36 shots), regenerate `anim/autokey.json`, pass local static gates, commit/push project files, and dispatch GitHub Actions `render-chunked-tts.yml`. Done when a new Actions run passes staging/render/publish and a new release MP4 exists.
+Framework fixes are committed/pushed on `main` and ready to test. Either fix the Qwen-reported film defects below or dispatch `.github/workflows/render-chunked-tts.yml` for `in-this-town-the-gate-only-opens-for-people-who-are-expected` (`InThisTownTheGateOnlyOpensForPeopleWhoAreExpected`). Done when a fresh Actions run passes batched Qwen and publishes the MP4 release.
 
 ## Current Objective
-Rework the creeper film `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house` (pass 5) to fix the 0–30s viewer critique and likely ending issues, validate on GitHub Actions only, and publish a new render.
+Ship `in-this-town-the-gate-only-opens-for-people-who-are-expected` through GitHub Actions only with a real fail-closed Qwen PASS, and validate the DeepSeek director + fast NIM mini-worker workflow (max 2 sessions × 1 worker, 2 NIM keys) with CI content-hash reuse.
 
-## In Progress
-- Pass-5 rewrite of creeper `anim/build_autokey.py` NOT yet written; current file is pass-4 plus one local shot-06 diff.
-- Framework docs `MODEL_MEMORY_GUIDE.md` + `PROJECT_STATE.md` added for continuity.
-
-## Current Status
-- [verified 2026-12-16] Local `python3 scripts/preflight.py <creeper-slug> --strict --pre-stage` → 0 FAIL, 0 WARN (pass-4 tree); `node scripts/check_props.mjs <slug>` → 21 props, 0 invalid; `python3 scripts/test_direction.py` → 68 passed.
-- [verified 2026-12-16] Last published release is render-11 (`InThisTownUnderTheMountainIHidACatInMyHouse.mp4`); audit frames at `/tmp/opencode/creeper_render11.mp4`, `/tmp/opencode/p5ref/`, sheets `/tmp/opencode/p5sheet_*.png`.
-- [claimed] Local `main` 70945d0e is behind `origin/main` ce14a38a (Actions-generated audio/timing commit). Do NOT stage unrelated working-tree diffs or drop `stash@{0}`.
+## Current Status (2026-12-18)
+- [verified] Framework: `scripts/nim_critic.py` audits ALL smoke sheets in batches of <=4 images/request (NIM rejects 5+ images with HTTP 422), disables Qwen thinking (`chat_template_kwargs.enable_thinking=false`) to prevent reasoning-token truncation, requires every batch valid + zero batch defects for PASS, and restricts PASS evidence to batch-observed shots. `scripts/nim_worker.py` + `scripts/nim_ratelimit.py` added; TTS hash manifest, `sound.py build --reuse`, and CI caches (TTS clips, alignment/timing/mix/lock, smoke audit) updated.
+- [verified] Local static: `python3 scripts/test_direction.py` → 103 passed, 0 failed; `python3 scripts/preflight.py in-this-town-the-gate-only-opens-for-people-who-are-expected --strict` → 0 FAIL / 0 WARN; `npm run typecheck` clean; render/qwen workflow YAML parses.
+- [verified] Live local Qwen run against run-3 artifact sheets (`--audit-dir /tmp/opencode/art50225550063/out/smoke/<slug>`): all 43 sheets audited in 11 batches; genuine verdict **FAIL** (two runs both FAIL). Blocking defects reported: board text cropped/missing E (`CTED`/`XPECTED`) in shots 01/02/28–30; shot 06 bread prop reads as a dark stick; shot 09 gate opens despite narration saying it did not; shot 19 gate panel intact rather than crooked on one hinge; shots 21–23 gate panel missing during brace/hold/slam so the costly causal act is invisible; shot 33 narrated dog missing; shot 34 Bren's chalk handoff not visible; reference floor BELOW (weak identity/vulnerability climax).
+- Run 3 `50225550063` (commit 8d83564f) failed only at the old single-call Qwen (`HTTP 422 content safety screening` from sending >4 images) after TTS/align/mix/stage/smoke/`ci_gate.py` all passed; no MP4 yet.
 
 ## Blockers and Known Bugs
-- Render-11 audit: dark/far wides with tiny characters (01,05,08–13,20–24,30–36); scrambled BlockProp `entity/chest/normal` chests (06,08); tiny kid/stretched cat in 07; table dominates 16–18; giant player far in 30–31; empty ending 36.
-- GitHub Actions re-synthesizes narration with the default cloned Chatterbox TTS each run: word timings and shot lengths can shift; design with hard cuts and point subjects, not fragile blended sweeps.
-
-## Commands
-- regen autokey: `python3 projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/anim/build_autokey.py` (run from repo root)
-- static gate: `python3 scripts/preflight.py in-this-town-under-the-mountain-i-hid-a-cat-in-my-house --strict --pre-stage`
-- props: `node scripts/check_props.mjs in-this-town-under-the-mountain-i-hid-a-cat-in-my-house`; tests: `python3 scripts/test_direction.py`
-- dispatch: `gh workflow run render-chunked-tts.yml --ref main -f slug=in-this-town-under-the-mountain-i-hid-a-cat-in-my-house -f composition=InThisTownUnderTheMountainIHidACatInMyHouse -f speed=1.15 -f sentence_pause=0.20 -f exaggeration=0.35 -f gap=0.10`
-- memory emulators: `/tmp/opencode/gate_check.py`, `/tmp/opencode/staged_check.py`, `/tmp/opencode/sim11.py` (read-only/local analysis only)
-
-## Environment
-- Repo: `/home/mellbot/Desktop/kmanincraftghhj22` (workdir `/home/mellbot`). Remote validation/render only; laptop reserved for TF2.
-- Local allowed: lightweight text edits, build_autokey regen, static preflight, read-only analysis/frame extraction, git. NO local render/TTS/mix/smoke/staging loops.
-
-## Important Files
-- `projects/in-this-town-under-the-mountain-i-hid-a-cat-in-my-house/anim/build_autokey.py` — 36-shot spec to rewrite pass 5
-- `.../anim/autokey.json` — generated spec; `.../review.md` — required keyword gates + fix log
-- `.../narration.md` — cues/word anchors; `.../sets/build_sets.py` — set geometry/spots
-- `scripts/mcshort/cam_director.py`, `scripts/mcshort/autokey.py`, `scripts/safecraft.py`, `scripts/preflight.py` — camera/gate contracts
-- `templates/reusable/props.py` — `_v3`/`_box`/`_static_boxprop` reference helpers (define local copies)
-
-## Technical Decisions
-- GitHub Actions is the only render/validation authority; push `main` + dispatch authorized. — owner rule — revisit: no
-- Use clean local box-prop chest (spruce body, oak lid, iron trim, flat gold latch) for moving/static chests instead of BlockProp `entity/chest/normal` atlas boxes; use `raw.chests`/`props chest:true` for hinged open/close. — fixes scrambled chest texture — revisit: no
-- Avoid BlockProp `tags` on committed specs (HEAD validator safety); numeric `f0=0` only, timing via path keys. — revision/staging safety — revisit: no
-- Portrait 9:16: tight point subjects `{at,h,min_d,facing}` with explicit `azimuth/azimuthTo/elevation/elevationTo/fov/fovTo/headroom/move`; hard `move:"cut"` between different subjects; avoid `targets` spans (span distance explodes). — fixes far/tiny shots — revisit: no
-- Do not stage/overwrite unrelated working-tree changes (workflows, scripts, apology film, docs) or drop stash. — owner/repo safety — revisit: no
-
-## Failed Approaches
-- Tried: pass-1..4 group-wide/subshot blends with `targets` spans + BlockProp chest atlas. Result: far/dark tiny figures, cropped heads, scrambled chests, viewer retention loss. Retry only if new evidence; pass-5 replaces with tight points/hard cuts/clean box chest.
-- Tried: local full render/TTS/mix/ci loops. Result: forbidden by owner ("laptop stays idle, for tf2 only"). Retry only if owner explicitly authorizes.
-
-## Verification
-- [2026-12-16 @70945d0e] static preflight/check_props/test_direction on pass-4 → PASS 0 FAIL/0 WARN, 21/0, 68/0. Limits: does not prove rendered video look; Actions authoritative.
-- [2026-12-16] fresh word timings + `Film.legal_spot` for planned pass-5 positions (cave/house-int/mouth/mouth-day/cave-flashback) → all planned spots legal (only airborne cat key non-standing). Limits: timings can shift after Actions TTS.
-
-## Completed
-- Passes 1–4 framework gates + story fixes committed/pushed to 70945d0e; Actions render-11 published 2026-12-16; full render-11 storyboard audit + pass-5 shot plan drafted; memory files added.
-
-## Remaining
-1. Write pass-5 `build_autokey.py` per plan and regenerate `autokey.json`.
-2. Run static gates + gate/staged emulators; iterate to 0 FAIL/0 WARN.
-3. Update `review.md` with pass-5 fix log (keep keyword groups; state final watch deferred to Actions).
-4. Stage only creeper project files; reconcile with `origin/main` (`ce14a38a`); commit/push; dispatch Actions; monitor through publish.
-5. Watch new Actions render and report outcome.
-
-## Open Questions for the Human
-- None blocking. Final human watch/listen on new release still recommended after Actions publishes.
+- Film `in-this-town-the-gate-only-opens-for-people-who-are-expected` has not passed Qwen yet (defects above); never render without a real PASS.
+- First CI run after this framework commit will miss the new TTS cache (`scripts/tts.py` hash changed) and re-synthesize clips; subsequent retries reuse cached TTS/alignment/mix/smoke.
 
 ## Framework Update 2026-12-17 (faces + topics/agents)
 - Vanilla faces: `src/minecraft/mobs/expr.ts` no longer draws cartoon expression overlays (`buildExprPlane`/`getExprTexture` return null); elastic bounce toned to subtle; `expr` acts/aliases/preflight unchanged. Verified old renders showed painted sad/angry mouths/tears — now skins stay vanilla.
@@ -84,3 +35,11 @@ Rework the creeper film `in-this-town-under-the-mountain-i-hid-a-cat-in-my-house
 - `scripts/nim_critic.py` is now an explicit adversarial non-yesman: prompt forbids rewarded intent/effort and requires a studied `reference_floor`, a substantive `devils_advocate` case against passing, and >=3 shot-cited `evidence` entries from distinct real project shots for any PASS.
 - Fail-closed validation rejects PASS with missing/below-reference floor, missing/placeholder/thin `devils_advocate`, missing/vague/fewer-than-3/non-distinct/invented-shot `evidence`, blocking defects, or truncated output. Below-floor FAIL with no defects synthesizes a `[STORY]` blocker.
 - `scripts/test_direction.py` adds 19 critic regression checks (88 passed / 0 failed total). Docs (`AGENTS.md`, `DIRECTOR-CONTRACT.md`, `VOICE-AND-TTS.md`) updated. Dry-run loads all 3 owner reference docs (26,588 reference chars).
+
+## Framework Update 2026-12-18 (director + fast NIM mini-worker workflow, batched Qwen, CI reuse)
+- Added `scripts/nim_worker.py`: fast default `nvidia/nemotron-3.5-bolt-e4b`; escalation `--profile deep` → `nvidia/nemotron-3.5-lightning-30b-a3b` with thinking disabled (`chat_template_kwargs.enable_thinking=false`); `--slot 1|2` key pinning; `--context`, `--json`, `--dry-run`; no key material printed/stored; text/code scoped tasks only (not vision).
+- Added `scripts/nim_ratelimit.py`: shared flock-protected rolling-window ledger per key slot. Hard 28 RPM/key (all roles), Qwen 25 RPM role cap, worker 8 RPM/key + 16 RPM total; 429/WAITLISTED backoff writes shared cooldown. Wired into both `nim_critic.py` and `nim_worker.py`.
+- Policy: max 2 OpenCode sessions, 1 worker per session, Session 1 `--slot 1` / Session 2 `--slot 2`; director owns final edits/static gates; Qwen only after local confidence and remains final fail-closed gate. Render workflows no longer pass `--allow-waitlist` (WAITLISTED exits nonzero without API spend; no render without PASS). Documented in `docs/retention/DIRECTOR-WORKER-WORKFLOW.md`, linked from `AGENTS.md`, `README.md`, `DIRECTOR-CONTRACT.md`.
+- Qwen critic fix: NIM rejects 5+ images per request with HTTP 422, so `nim_critic.py` audits ALL sheets in batches of ≤4 images (1600px JPEG sheets), parses each batch strictly/fail-closed (shot-cited observations, per-sheet coverage, defects list), then runs a text-only synthesis against the owner reference floor. Qwen thinking is disabled (`chat_template_kwargs.enable_thinking=false, thinking=false`) because reasoning consumed the full token budget and produced no content. PASS is rejected if any batch defect exists or PASS evidence cites unobserved shots; batch + final defects are merged/deduped.
+- CI reuse: `tts.py --skip-existing` validates per-clip content/settings hash via `audio/raw/.tts-manifest.json`; workflow caches TTS clips, alignment/timing + sound mix/lock, and smoke audits by content hashes; `sound.py build --reuse` reuses a fresh clean mix when `sound.lock.json` matches. Cache restores touch outputs so freshness gates stay valid; any visual/narration/settings change invalidates matching cache.
+- Tests: 103 passed, 0 failed in `scripts/test_direction.py` (worker defaults/limiter/TTS digest/Qwen batching + fail-closed batch parsing + defect merge). Live local Qwen audit of all 43 run-3 sheets: FAIL with genuine defects (see Current Status).
