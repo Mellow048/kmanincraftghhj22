@@ -643,7 +643,9 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
         raise CriticError("NVIDIA_API_KEY not configured (set GitHub secret or gitignored .env)")
     last_err = "unknown error"
     for ki, key in enumerate(keys):
-        max_attempts = 4 if ki == 0 else 3
+        # NIM sometimes returns HTTP 503 "content safety screening is temporarily unavailable"
+        # for a few minutes; keep backing off across both keys before failing closed.
+        max_attempts = 10 if ki == 0 else 7
         for attempt in range(max_attempts):
             _wait_rate_slot(ki)
             try:
@@ -669,8 +671,13 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
                     break  # auth failure on this key -> fallback key only
                 if 500 <= code < 600:
                     if attempt < max_attempts - 1:
-                        delay = min(30.0, 3.0 * (2 ** attempt))
-                        print(f"nim critic: HTTP {code}, retrying in {delay:.1f}s", file=sys.stderr, flush=True)
+                        retry_after = 0.0
+                        try:
+                            retry_after = float(exc.headers.get("Retry-After") or 0)
+                        except Exception:
+                            retry_after = 0.0
+                        delay = max(retry_after, min(45.0, 5.0 * (2 ** min(attempt, 4))))
+                        print(f"nim critic: HTTP {code}, retrying in {delay:.1f}s (attempt {attempt + 1}/{max_attempts})", file=sys.stderr, flush=True)
                         time.sleep(delay)
                         continue
                     break
