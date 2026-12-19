@@ -1,0 +1,11 @@
+{
+  "clips": {
+    "01-hook": "933581a8b3609b7fe398b2ced09901bd1fe40968f221033478d866cc02c61f0e",
+    "02-home": "b5d4bd44e6412ab4be4f3a8effd589ebe22469b0dc90d47dbc791c5904bdf2d1",
+    "03-road": "629b8985ff8ad4424ee1e8d9bb6af31a5fc3ed4b01869330c9d3eb8e234644ac",
+    "04-square": "e3652d1197d9f8ecab14ed0591642c845f9d3186adfd717179be29006e14e23f",
+    "05-tunnel": "8333624c7ed759103f9f8561f44ba0f604ebbc613e524aca936fce7c9e68db8b",
+    "06-mouth": "e36214fb9a20370ac42b7f0816fa37ede0ca13493ef25f6d56af7039631c57eb"
+  },
+  "version": 1
+}

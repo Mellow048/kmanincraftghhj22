@@ -1,0 +1,159 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-a-lantern-only-burns-for-the-truth",
+  "mix": "projects/in-this-town-a-lantern-only-burns-for-the-truth/audio/mix.mp3",
+  "seconds": 91.8667,
+  "built_from": {
+    "timing.json": "577012356fcabc944b3a77e67fd924b5ab92ef58",
+    "sound.json": "7b32bdf12dc805bc4b3ec44e13660d0139c4eedf",
+    "narration.mp3": "69463fbf7e2c2ba482ed6641e016b681e6e9cfec"
+  },
+  "mix_sha1": "241ea475ef4e9c757bf3d7e8f4b0417fe10f0ebb",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "05",
+      "mood": "playful",
+      "at": 8.63
+    },
+    {
+      "from": "08",
+      "mood": "tense",
+      "at": 14.3
+    },
+    {
+      "from": "12",
+      "mood": "sad",
+      "at": 22.23,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "16",
+      "mood": "tense",
+      "at": 31.6
+    },
+    {
+      "from": "19",
+      "mood": "dark",
+      "at": 38.37
+    },
+    {
+      "from": "20",
+      "mood": "tense",
+      "at": 40.2
+    },
+    {
+      "from": "25",
+      "mood": "sad",
+      "at": 51.97,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "29",
+      "mood": "hope",
+      "at": 60.47
+    },
+    {
+      "from": "32",
+      "mood": "tense",
+      "at": 66.47
+    },
+    {
+      "from": "35",
+      "mood": "hope",
+      "at": 75.17
+    },
+    {
+      "from": "37",
+      "mood": "town",
+      "at": 81.07,
+      "track": "assets/music/InThisTownMusic.aac"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 6,
+  "measured": {
+    "musicUnderVoiceDb": 18.7,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 25.2,
+    "sfx": 37,
+    "sfxPerMinute": 24.2,
+    "sfxKinds": 11,
+    "longestGapSeconds": 4.8,
+    "longestGapAt": 0.0,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 15.8,
+    "voiceOverRestWorstDb": 5.9,
+    "voiceOverRestWorst": [
+      {
+        "db": 5.9,
+        "t": 1.9,
+        "cue": "01",
+        "sounding": []
+      },
+      {
+        "db": 5.9,
+        "t": 42.0,
+        "cue": "20",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 7.4,
+        "t": 44.9,
+        "cue": "21",
+        "sounding": [
+          "bell",
+          "gust"
+        ]
+      },
+      {
+        "db": 7.5,
+        "t": 77.8,
+        "cue": "35",
+        "sounding": [
+          "ding"
+        ]
+      },
+      {
+        "db": 7.9,
+        "t": 75.6,
+        "cue": "35",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 8.5,
+        "t": 84.5,
+        "cue": "38",
+        "sounding": [
+          "sparkle"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.8
+  },
+  "failures": []
+}
