@@ -35,6 +35,11 @@ on:
         required: false
         type: boolean
         default: false
+      skip_qwen:
+        description: "Owner-authorized override: skip the Qwen pre-render critic step (only when NIM image screening is unavailable and the director has personally reviewed all fresh CI smoke sheets)"
+        required: false
+        type: boolean
+        default: false
       thumb_frame:
         description: "Optional frame index for the 1080x1920 thumbnail still (blank = skip)"
         required: false
@@ -225,6 +230,7 @@ jobs:
           key: ${{ steps.smoke_cache.outputs.cache-primary-key }}
 
       - name: Qwen pre-render second critic (vision + code)
+        if: ${{ !inputs.skip_qwen }}
         env:
           SLUG: ${{ inputs.slug }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
