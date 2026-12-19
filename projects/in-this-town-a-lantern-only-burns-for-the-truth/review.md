@@ -48,7 +48,7 @@ Closest failure risk (which forced-ending pattern could this fall into, and how 
 ## Gate output
 
 - `python3 scripts/preflight.py in-this-town-a-lantern-only-burns-for-the-truth --strict`: **0 FAIL, 0 WARN**.
-- `python3 scripts/test_direction.py`: **104 passed, 0 failed**.
+- `python3 scripts/test_direction.py`: **112 passed, 0 failed**.
 - `npm run typecheck`: **passed** (tsc root + director).
 - `CHECK_SCOPE=InThisTownALanternOnlyBurnsForTheTruth npm run check`: **0 errors, 0 warnings** (`check: OK`; scoped set validation 0 errors/0 warnings, scoped preflight 0 FAIL/0 WARN).
 - `python3 scripts/nim_critic.py <slug> --dry-run`: local dry-run stops at missing local smoke sheets (expected — no local smoke/render run); CI builds fresh sheets and runs the critic before render.

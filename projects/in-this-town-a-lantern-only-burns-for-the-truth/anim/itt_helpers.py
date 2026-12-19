@@ -5,9 +5,16 @@ import math
 
 # ---------------------------------------------------------------- geometry / prop builders
 STAR = [5.0, 2.30, 3.08]
-CELL = 0.085
+CELL = 0.072
 STAR_POINT_OFF = [0.0, -4 * CELL, 0.0]
 POINT_AT_STAR = [STAR[0], STAR[1] - 4 * CELL, STAR[2]]
+
+
+def loff(at, facing, lx, ly, lz):
+    """Actor-local (left=+X, up=+Y, forward=+Z) point in world space."""
+    r = math.radians(facing)
+    c, s = math.cos(r), math.sin(r)
+    return [round(at[0] + lx * c - lz * s, 3), round(at[1] + ly, 3), round(at[2] + lx * s + lz * c, 3)]
 LANTERN_STAND = [4.5, 1.0, 2.5]
 SHUTTER_HINGE = [2.25, 1.05, 1.06]
 WARM = ("#ffd56b", "#ffb347", "#fff1b8")
@@ -136,20 +143,31 @@ def lantern_path(path, lit=True):
 
 
 # ---------------------------------------------------------------- paper star
-STAR_WIDTHS = [1, 1, 3, 5, 11, 9, 7, 5, 3, 1, 1]
+STAR_MASK = [
+    [],
+    [2, 8],
+    [2, 3, 4, 6, 7, 8],
+    [3, 4, 5, 6, 7],
+    [3, 4, 5, 6, 7],
+    [2, 3, 4, 5, 6, 7, 8],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    [3, 4, 5, 6, 7],
+    [4, 5, 6],
+    [5],
+    [5],
+]
 STAR_PALETTE = ["#fff4d2", "#ffe3a0", "#f6cd78", "#e9b457"]
 
 
 def _star_boxes(rows, point_origin=False, backing=False):
     out = []
-    sz = 0.102 if backing else 0.081
+    sz = 0.086 if backing else 0.070
     depth = 0.045 if backing else 0.05
     zoff = -0.035 if backing else 0.0
     for r in rows:
-        n = STAR_WIDTHS[r]
         y_center = ((9 if point_origin else 5) - r) * CELL
-        for c in range(n):
-            x = (-(n - 1) / 2.0 + c) * CELL
+        for c in STAR_MASK[r]:
+            x = (c - 5) * CELL
             if backing:
                 col = "#3b2818"
             else:

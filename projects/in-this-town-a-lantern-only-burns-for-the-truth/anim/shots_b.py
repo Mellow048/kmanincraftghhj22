@@ -271,28 +271,25 @@ def add(sb):
     )
 
     # 28 — "I opened my fist, and the torn point lay on my palm."
-    point28 = [6.2, 1.18, 5.36]
+    point28 = loff([6.0, 0.0, 5.05], 0, 0.46, 1.36, 0.34)
     sb.add_shot(
-        "28", set_name="square-night", cut=True, subject="hero", shot="prop_closeup", fov=46,
+        "28", set_name="square-night", cut=True, subject="hero", shot="prop_closeup", fov=47,
         figs={"hero": {"at": [6.0, 0.0, 5.05], "facing": 0, "look": [6.18, 1.22, 5.45]}},
         acts={
             "hero": [
-                {"kind": "fists", "f": 0, "len": 9999},
-                {"kind": "palms", "f": "@opened-6", "len": 30},
-                {"kind": "reach", "f": "@opened", "len": 26, "target": [6.2, 1.18, 5.36]},
+                {"kind": "palms", "f": "@opened-6", "len": 9999},
                 {"kind": "expr", "f": "@torn", "expr": "sad"},
-                {"kind": "lookHands", "f": "@point", "len": 30},
             ],
         },
         sub_shots=subs("prop_closeup", "medium", "hero", az_a=-5, az_b=5, el_a=4, el_b=3),
         raw={
-            "cam": cam2([6.15, 1.42, 7.55], [6.15, 1.3, 5.05], 46,
-                        [6.15, 1.4, 7.35], [6.15, 1.3, 5.05], 45),
+            "cam": cam2([6.12, 1.42, 7.55], [6.12, 1.10, 5.05], 47,
+                        [6.12, 1.40, 7.35], [6.12, 1.12, 5.05], 46),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static([6.45, 0.02, 5.1], lit=False),
                 star_point(path=[
-                    bkey(0, point28, hidden=False),
+                    bkey(0, point28, hidden=True),
                     bkey("@opened", point28, ease="cubicOut", hidden=False),
                     bkey("end", point28, hidden=False),
                 ]),
@@ -305,16 +302,15 @@ def add(sb):
     )
 
     # 29 — "Warm flame caught in the lantern again."
-    point29 = [6.18, 1.12, 5.3]
+    point29 = loff([6.0, 0.0, 4.9], -10, 0.46, 1.36, 0.34)
     sb.add_shot(
         "29", set_name="square-night", cut=True, subject="hero", shot="three_quarter", fov=47,
         figs={"hero": {"at": [6.0, 0.0, 4.9], "facing": -10, "look": [6.35, 1.2, 5.5]}},
         acts={
             "hero": [
-                {"kind": "reach", "f": "@caught-8", "len": 22, "target": [6.45, 0.5, 5.1]},
+                {"kind": "palms", "f": 0, "len": 9999},
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "expr", "f": "@caught+4", "expr": "happy"},
-                {"kind": "lookHands", "f": "@caught+8", "len": 26},
             ],
         },
         sub_shots=subs("three_quarter", "medium", "hero", az_a=-7, az_b=7, el_a=5, el_b=3),
@@ -344,22 +340,21 @@ def add(sb):
     )
 
     # 30 — "Light spilled over the torn paper point."
-    point30 = [6.2, 1.18, 5.3]
+    point30 = loff([6.0, 0.0, 4.9], 0, 0.46, 1.36, 0.34)
     sb.add_shot(
         "30", set_name="square-night", cut=True, subject="hero", shot="prop_closeup", fov=48,
         figs={"hero": {"at": [6.0, 0.0, 4.9], "facing": 0, "look": [6.2, 1.25, 5.3]}},
         acts={
             "hero": [
-                {"kind": "present", "f": 0, "len": 9999, "target": [6.2, 1.24, 5.3]},
+                {"kind": "palms", "f": 0, "len": 9999},
                 {"kind": "nod", "f": "@spilled", "n": 2},
                 {"kind": "expr", "f": "@spilled", "expr": "happy"},
-                {"kind": "lookHands", "f": "@over", "len": 26},
             ],
         },
         sub_shots=subs("prop_closeup", "medium", "hero", az_a=-6, az_b=6, el_a=4, el_b=3),
         raw={
-            "cam": cam2([6.18, 1.45, 8.3], [6.15, 1.2, 4.98], 48,
-                        [6.18, 1.43, 8.1], [6.15, 1.22, 4.98], 47),
+            "cam": cam2([6.15, 1.45, 8.3], [6.15, 1.2, 4.98], 48,
+                        [6.15, 1.43, 8.1], [6.15, 1.22, 4.98], 47),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static([6.48, 0.02, 5.12], lit=True),
@@ -373,6 +368,7 @@ def add(sb):
     )
 
     # 31 — the elder nods toward the mine road: "Go."
+    point31 = loff([6.0, 0.0, 4.9], 10, 0.46, 1.36, 0.34)
     sb.add_shot(
         "31", set_name="square-night", cut=True, subject="two:elder,hero", shot="two_shot", fov=52,
         figs={
@@ -387,9 +383,9 @@ def add(sb):
                 {"kind": "expr", "f": "@nodded", "expr": "neutral"},
             ],
             "hero": [
+                {"kind": "palms", "f": 0, "len": 9999},
                 {"kind": "nod", "f": "@go", "n": 2},
                 {"kind": "expr", "f": "@go", "expr": "happy"},
-                {"kind": "present", "f": "@nodded", "len": 26, "target": [5.35, 1.15, 5.35]},
             ],
         },
         sub_shots=subs("two_shot", "medium", "two:elder,hero", az_a=-8, az_b=8, el_a=5, el_b=3),
@@ -399,9 +395,9 @@ def add(sb):
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(hp([5.15, 0.0, 4.7], -15, y=1.0, fwd=0.26, right=0.34), lit=True),
-                lantern_static(hp([6.0, 0.0, 4.9], 10, y=0.58, fwd=0.28, right=0.32), lit=True),
-                star_point(path=[bkey(0, [5.94, 1.12, 5.24], hidden=False),
-                                 bkey("end", [5.94, 1.12, 5.24], hidden=False)]),
+                lantern_static([6.5, 0.02, 5.12], lit=True),
+                star_point(path=[bkey(0, point31, hidden=False),
+                                 bkey("end", point31, hidden=False)]),
             ],
             "rims": [
                 rim_fixed("hero", [6.05, 1.7, 6.3], color="#ffcf9a", i=1.0, reach=4.8, flicker=0.06),
@@ -493,12 +489,12 @@ def add(sb):
         },
         sub_shots=subs("two_shot", "medium", "two:hero,mira", az_a=-8, az_b=8, el_a=6, el_b=4),
         raw={
-            "cam": cam2([1.32, 1.75, 2.0], [1.72, 1.05, -3.1], 60,
-                        [1.32, 1.72, 1.75], [1.72, 1.07, -3.1], 59),
+            "cam": cam2([1.32, 1.75, 2.0], [1.75, 1.05, -3.1], 60,
+                        [1.32, 1.72, 1.75], [1.75, 1.07, -3.1], 59),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(hp(hero33, -18, y=0.80, fwd=0.28, right=0.32), lit=True),
-                star_torn(at=[2.62, 1.02, -3.25]),
+                star_torn(at=[2.72, 0.64, -3.28]),
                 rock_prop([bkey(0, [3.55, 0.2, -4.25], hidden=False), bkey("end", [3.55, 0.2, -4.25], hidden=False)], variant=0),
                 rock_prop([bkey(0, [2.15, 0.1, -4.45], hidden=False), bkey("end", [2.15, 0.1, -4.45], hidden=False)], variant=1),
                 rock_prop([bkey(0, [3.5, 0.95, -4.6], hidden=False), bkey("end", [3.5, 0.95, -4.6], hidden=False)], variant=2),
@@ -528,7 +524,7 @@ def add(sb):
     sb.add_shot(
         "34", set_name="mine-tunnel", cut=True, subject="two:hero,mira", shot="two_shot", fov=48,
         figs={
-            "mira": {"at": mira34, "facing": 15, "look": [2.4, 1.15, -2.2]},
+            "mira": {"at": mira34, "facing": 15, "look": [2.6, 0.8, -3.15]},
             "hero": {"at": hero34, "facing": -30, "look": [2.85, 1.15, -2.8]},
         },
         acts={
@@ -541,7 +537,7 @@ def add(sb):
             ],
             "hero": [
                 {"kind": "kneel", "f": 0, "len": 9999},
-                {"kind": "reach", "f": "@tied-8", "len": 20, "target": [2.65, 0.95, -3.1]},
+                {"kind": "reach", "f": "@tied-8", "len": 20, "target": [2.70, 0.46, -3.06]},
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "headDrop", "f": "@paper", "len": 22},
                 {"kind": "expr", "f": "@tied+6", "expr": "sad"},
@@ -554,18 +550,18 @@ def add(sb):
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static([1.95, 0.02, -2.85], lit=True),
-                star_full(path=[bkey(0, [2.65, 1.22, -3.1], hidden=True),
-                                bkey("@tied", [2.65, 1.22, -3.1], hidden=False),
-                                bkey("end", [2.65, 1.22, -3.1], hidden=False)]),
-                star_torn(path=[bkey(0, [2.65, 1.22, -3.1], hidden=False),
-                                bkey("@tied", [2.65, 1.22, -3.1], hidden=True),
-                                bkey("end", [2.65, 1.22, -3.1], hidden=True)]),
+                star_full(path=[bkey(0, [2.72, 0.68, -3.12], hidden=True),
+                                bkey("@tied", [2.72, 0.68, -3.12], hidden=False),
+                                bkey("end", [2.72, 0.68, -3.12], hidden=False)]),
+                star_torn(path=[bkey(0, [2.72, 0.68, -3.12], hidden=False),
+                                bkey("@tied", [2.72, 0.68, -3.12], hidden=True),
+                                bkey("end", [2.72, 0.68, -3.12], hidden=True)]),
                 star_point(path=[
-                    bkey(0, [2.38, 1.1, -2.98], hidden=False),
-                    bkey("@tied-4", [2.58, 0.96, -3.07], ease="inOut", hidden=False),
-                    bkey("@tied", [2.65, 0.88, -3.1], ease="cubicOut", hidden=False),
-                    bkey("@tied+2", [2.65, 0.88, -3.1], hidden=True),
-                    bkey("end", [2.65, 0.88, -3.1], hidden=True),
+                    bkey(0, [2.42, 0.58, -2.99], hidden=False),
+                    bkey("@tied-4", [2.64, 0.47, -3.08], ease="inOut", hidden=False),
+                    bkey("@tied", [2.72, 0.392, -3.12], ease="cubicOut", hidden=False),
+                    bkey("@tied+2", [2.72, 0.392, -3.12], hidden=True),
+                    bkey("end", [2.72, 0.392, -3.12], hidden=True),
                 ]),
                 rock_prop([bkey(0, [3.9, 0.2, -4.3], hidden=False), bkey("end", [3.9, 0.2, -4.3], hidden=False)], variant=0),
                 rock_prop([bkey(0, [1.3, 0.1, -4.6], hidden=False), bkey("end", [1.3, 0.1, -4.6], hidden=False)], variant=1),
@@ -584,7 +580,7 @@ def add(sb):
     sb.add_shot(
         "35", set_name="mine-tunnel", cut=True, subject="two:hero,mira", shot="two_shot", fov=52,
         figs={
-            "mira": {"at": mira34, "facing": 15, "look": [2.45, 1.15, -2.2]},
+            "mira": {"at": mira34, "facing": 15, "look": [2.6, 0.8, -3.15]},
             "hero": {"at": hero34, "facing": -30, "look": [2.85, 1.15, -2.75]},
         },
         acts={
@@ -594,7 +590,7 @@ def add(sb):
                 {"kind": "expr", "f": 0, "expr": "sad"},
                 {"kind": "expr", "f": "@smiled", "expr": "happy"},
                 {"kind": "lean", "f": "@hugged", "len": 42},
-                {"kind": "reach", "f": "@hugged", "len": 42, "target": [2.9, 1.1, -3.2]},
+                {"kind": "reach", "f": "@hugged", "len": 42, "target": [2.85, 1.0, -3.35]},
             ],
             "mira": [
                 {"kind": "sit", "f": 0, "len": 9999},
@@ -602,17 +598,18 @@ def add(sb):
                 {"kind": "expr", "f": 0, "expr": "sad"},
                 {"kind": "expr", "f": "@smiled", "expr": "happy_tears"},
                 {"kind": "lean", "f": "@hugged", "len": 42},
+                {"kind": "lift", "f": "@hugged", "len": 42},
                 {"kind": "nod", "f": "@smiled", "n": 2},
             ],
         },
         sub_shots=subs("two_shot", "reaction_closeup", "two:hero,mira", az_a=-7, az_b=7, el_a=5, el_b=3),
         raw={
-            "cam": cam2([1.65, 1.42, -0.45], [2.7, 0.95, -3.4], 52,
-                        [1.65, 1.4, -0.65], [2.7, 0.97, -3.4], 51),
+            "cam": cam2([1.65, 1.42, -0.45], [2.64, 0.95, -3.4], 52,
+                        [1.65, 1.4, -0.65], [2.64, 0.97, -3.4], 51),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static([1.95, 0.02, -2.85], lit=True),
-                star_full(at=[3.05, 1.1, -3.22]),
+                star_full(at=[2.72, 0.68, -3.12]),
                 rock_prop([bkey(0, [3.9, 0.2, -4.3], hidden=False), bkey("end", [3.9, 0.2, -4.3], hidden=False)], variant=0),
                 rock_prop([bkey(0, [1.3, 0.1, -4.6], hidden=False), bkey("end", [1.3, 0.1, -4.6], hidden=False)], variant=1),
             ],
@@ -627,18 +624,20 @@ def add(sb):
 
     # 36 — hero lifts the lantern high and carries Mira out through falling rocks
     hero36 = [[1.2, 0.0, -2.8], [1.2, 0.0, -1.2], [1.2, 0.0, -0.2]]
-    mira36 = [[2.0, 0.0, -2.85], [1.98, 0.0, -1.25], [1.95, 0.0, -0.25]]
+    mira36 = [[1.62, 0.0, -2.68], [1.62, 0.58, -1.08], [1.62, 0.58, -0.08]]
+    carry_joints = {"r_arm": [-2.8133, 0.9491, 0], "r_elbow": 0,
+                    "l_arm": [0.6977, -0.7188, 0], "l_elbow": -1.5966}
     sb.add_shot(
-        "36", set_name="mine-tunnel", cut=True, subject="two:hero,mira", shot="two_shot", fov=60,
+        "36", set_name="mine-tunnel", cut=True, subject="two:hero,mira", shot="two_shot", fov=62,
         figs={
             "hero": {
-                "at": hero36[0], "facing": 0, "look": [1.58, 1.5, 2.45],
+                "at": hero36[0], "facing": 0, "look": [1.38, 1.5, 2.7],
                 "keys": [{"f": 0, "at": hero36[0], "facing": 0},
                          {"f": "@carried", "at": hero36[1], "facing": 0},
                          {"f": "end", "at": hero36[2], "facing": 0}],
             },
             "mira": {
-                "at": mira36[0], "facing": 0, "look": [1.58, 1.45, 2.45],
+                "at": mira36[0], "facing": 0, "look": [1.38, 1.45, 2.7],
                 "keys": [{"f": 0, "at": mira36[0], "facing": 0},
                          {"f": "@carried", "at": mira36[1], "facing": 0},
                          {"f": "end", "at": mira36[2], "facing": 0}],
@@ -646,32 +645,33 @@ def add(sb):
         },
         acts={
             "hero": [
-                {"kind": "present", "f": "@lifted-4", "len": 9999, "target": [0.96, 1.72, -2.5]},
+                {"kind": "pose", "f": 0, "len": 9999, "joints": carry_joints},
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "expr", "f": "@carried", "expr": "happy"},
             ],
             "mira": [
+                {"kind": "sit", "f": 0, "len": 9999},
+                {"kind": "lift", "f": "@carried-6", "len": 9999},
                 {"kind": "expr", "f": 0, "expr": "worried"},
-                {"kind": "expr", "f": "@carried", "expr": "sad"},
-                {"kind": "lean", "f": 0, "len": 9999},
+                {"kind": "expr", "f": "@carried", "expr": "happy"},
                 {"kind": "nod", "f": "@out", "n": 2},
             ],
         },
         sub_shots=subs("two_shot", "medium", "two:hero,mira", az_a=-7, az_b=7, el_a=5, el_b=3),
         raw={
-            "cam": cam2([1.58, 1.62, 2.45], [1.58, 1.18, -1.0], 62,
-                        [1.58, 1.6, 2.3], [1.58, 1.2, -1.0], 64),
-            "tags": ["_scene"],
+            "cam": cam2([1.40, 1.62, 2.85], [1.35, 1.20, -0.9], 62,
+                        [1.40, 1.60, 2.70], [1.35, 1.22, -0.9], 64),
+            "tags": ["_scene", "airborne:mira@0-end"],
             "blockProps": [
                 lantern_path([
-                    bkey(0, hp(hero36[0], 0, y=1.42, fwd=0.26, right=0.22), hidden=False),
-                    bkey("@carried", hp(hero36[1], 0, y=1.42, fwd=0.26, right=0.22), ease="inOut", hidden=False),
-                    bkey("end", hp(hero36[2], 0, y=1.42, fwd=0.26, right=0.22), hidden=False),
+                    bkey(0, [0.724, 1.156, -2.683], hidden=False),
+                    bkey("@carried", [0.724, 1.156, -1.083], ease="inOut", hidden=False),
+                    bkey("end", [0.724, 1.156, -0.083], hidden=False),
                 ], lit=True),
                 star_full(path=[
-                    bkey(0, [2.0, 1.08, -2.55], hidden=False),
-                    bkey("@carried", [1.98, 1.08, -0.95], ease="inOut", hidden=False),
-                    bkey("end", [1.95, 1.08, 0.05], hidden=False),
+                    bkey(0, [1.70, 0.28, -2.45], hidden=False),
+                    bkey("@carried", [1.70, 0.86, -0.85], ease="inOut", hidden=False),
+                    bkey("end", [1.70, 0.86, 0.15], hidden=False),
                 ]),
                 rock_prop([
                     bkey(0, [-1.6, 3.4, -1.6], hidden=False),
@@ -701,26 +701,31 @@ def add(sb):
     )
 
     # 37 — Dad and the neighbors see hero carry Mira out of the collapsing mine
+    hero37 = [0.45, 0.0, 0.65]
+    mira37 = loff(hero37, -8, 0.42, 0.58, 0.12)
+    star37 = loff(hero37, -8, 0.50, 0.86, 0.35)
+    lantern37 = loff(hero37, -8, -0.476, 1.156, 0.117)
     sb.add_shot(
-        "37", set_name="mine-road-night", cut=True, subject="group:hero,mira,dad", shot="wide", fov=60,
+        "37", set_name="mine-road-night", cut=True, subject="group:hero,mira,dad", shot="wide", fov=56,
         figs={
-            "hero": {"at": [0.35, 0.0, -0.65], "facing": -8, "look": [0.6, 1.5, 7.5]},
-            "mira": {"at": [1.1, 0.0, -0.72], "facing": 8, "look": [0.7, 1.5, 7.5]},
-            "dad": {"at": [-2.1, 0.0, 0.6], "facing": -35, "look": [0.5, 1.5, 1.5]},
-            "elder": {"at": [2.3, 0.0, 0.75], "facing": 15, "look": [0.5, 1.5, 1.6]},
-            "nb1": {"at": [-2.8, 0.0, 1.3], "facing": -24, "look": [0.5, 1.5, 2.4]},
-            "nb3": {"at": [-1.2, 0.0, 1.7], "facing": -8, "look": [0.5, 1.5, 3.2]},
-            "nb2": {"at": [2.75, 0.0, 1.4], "facing": 24, "look": [0.6, 1.5, 2.5]},
+            "hero": {"at": hero37, "facing": -8, "look": [0.45, 1.5, 8.3]},
+            "mira": {"at": mira37, "facing": -8, "look": [0.45, 1.45, 8.3]},
+            "dad": {"at": [-1.35, 0.0, 0.25], "facing": -20, "look": [0.45, 1.35, 0.65]},
+            "elder": {"at": [2.15, 0.0, 0.25], "facing": 18, "look": [0.45, 1.35, 0.65]},
+            "nb1": {"at": [-0.62, 0.0, 0.85], "facing": -14, "look": [0.45, 1.4, 0.8]},
+            "nb2": {"at": [1.65, 0.0, 0.55], "facing": 20, "look": [0.45, 1.4, 0.8]},
         },
         acts={
             "hero": [
-                {"kind": "present", "f": 0, "len": 9999, "target": [0.05, 1.72, -0.35]},
+                {"kind": "pose", "f": 0, "len": 9999, "joints": carry_joints},
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "expr", "f": "@saw", "expr": "happy"},
             ],
             "mira": [
-                {"kind": "lean", "f": 0, "len": 9999},
-                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "sit", "f": 0, "len": 9999},
+                {"kind": "lift", "f": 0, "len": 9999},
+                {"kind": "expr", "f": 0, "expr": "worried"},
+                {"kind": "expr", "f": "@out", "expr": "happy"},
                 {"kind": "nod", "f": "@out", "n": 2},
             ],
             "dad": [
@@ -735,19 +740,18 @@ def add(sb):
                 {"kind": "lift", "f": "@out", "len": 22},
             ],
             "nb1": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "lookUp", "f": "@saw+6", "len": 22}],
-            "nb3": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "armsCrossed", "f": "@saw", "len": 9999}],
             "nb2": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "wave", "f": "@out", "len": 20, "side": "r"}],
         },
         sub_shots=subs("wide", "two_shot", "group:hero,mira,dad", az_a=-10, az_b=8, el_a=7, el_b=4,
                        subj_b="two:hero,mira"),
         raw={
-            "cam": cam2([0.5, 2.05, 10.2], [0.5, 1.28, 0.2], 60,
-                        [0.52, 2.0, 9.9], [0.52, 1.3, 0.2], 59),
-            "tags": ["_scene"],
+            "cam": cam2([0.45, 1.95, 8.3], [0.42, 1.2, 0.58], 56,
+                        [0.46, 1.93, 8.1], [0.42, 1.2, 0.58], 55),
+            "tags": ["_scene", "airborne:mira@0-end"],
             "blockProps": [
-                lantern_static(hp([0.35, 0.0, -0.65], -8, y=1.28, fwd=0.26, right=0.38), lit=True),
-                lantern_static(hp([2.3, 0.0, 0.75], 15, y=0.95, fwd=0.26, right=0.34), lit=True),
-                star_full(at=[1.06, 1.05, -0.38]),
+                lantern_static(lantern37, lit=True),
+                lantern_static(hp([2.15, 0.0, 0.25], 18, y=0.95, fwd=0.26, right=0.34), lit=True),
+                star_full(at=star37),
                 rock_prop([bkey(0, [-1.75, 0.15, -1.5], hidden=False), bkey("end", [-1.75, 0.15, -1.5], hidden=False)], variant=0),
                 rock_prop([bkey(0, [2.75, 0.15, -1.35], hidden=False), bkey("end", [2.75, 0.15, -1.35], hidden=False)], variant=1),
                 rock_prop([bkey(0, [3.1, 0.7, -1.7], hidden=False), bkey("end", [3.1, 0.7, -1.7], hidden=False)], variant=2),
@@ -881,7 +885,7 @@ def add(sb):
                 lantern_static(hp([-1.15, 0.0, 1.85], -14, y=1.0, fwd=0.26, right=0.34), lit=True),
                 lantern_static(hp([-2.05, 0.0, 2.2], -20, y=1.0, fwd=0.26, right=0.34), lit=True),
                 lantern_static(hp([3.3, 0.0, 2.15], 20, y=1.0, fwd=0.26, right=0.34), lit=True),
-                star_full(at=[1.5, 1.08, 1.85]),
+                star_full(at=[1.52, 1.06, 1.82]),
             ],
             "rims": [
                 rim_fixed("hero", [0.7, 1.65, 2.9], color="#ffd9a0", i=1.1, reach=4.8, flicker=0.07),
@@ -934,7 +938,7 @@ def add(sb):
                 lantern_static(hp([-0.6, 0.0, 1.5], -12, y=1.0, fwd=0.26, right=0.34), lit=True),
                 lantern_static(hp([3.4, 0.0, 1.95], 20, y=1.0, fwd=0.26, right=0.34), lit=True),
                 lantern_static(hp([-1.8, 0.0, 1.95], -20, y=1.0, fwd=0.26, right=0.34), lit=True),
-                star_full(at=[1.6, 1.08, 1.6]),
+                star_full(at=[1.62, 1.06, 1.6]),
             ],
             "rims": [
                 rim_fixed("hero", [0.8, 1.65, 2.6], color="#ffd9a0", i=1.1, reach=4.8, flicker=0.07),

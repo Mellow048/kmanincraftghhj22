@@ -309,7 +309,7 @@ def add(sb):
 
     # 10 — hero looks at the dark lantern and lies
     sb.add_shot(
-        "10", set_name="home-dusk", cut=True, subject="hero", shot="three_quarter", fov=48,
+        "10", set_name="home-dusk", cut=True, subject="hero", shot="three_quarter", fov=52,
         figs={"hero": {"at": [3.65, 0.0, 3.45], "facing": -28, "look": [4.4, 1.45, 4.0]}},
         acts={
             "hero": [
@@ -321,8 +321,8 @@ def add(sb):
         },
         sub_shots=subs("three_quarter", "reaction_closeup", "hero", az_a=-8, az_b=8, el_a=5, el_b=3),
         raw={
-            "cam": cam2([4.2, 1.55, 7.4], [4.05, 1.35, 3.0], 48,
-                        [4.16, 1.53, 7.2], [4.1, 1.37, 3.0], 47),
+            "cam": cam2([4.42, 1.55, 7.8], [4.28, 1.42, 3.0], 52,
+                        [4.40, 1.53, 7.62], [4.29, 1.44, 3.0], 51),
             "tags": ["_scene"],
             "blockProps": [lantern_static(LANTERN_STAND, lit=False), star_torn()],
             "rims": [
@@ -399,7 +399,7 @@ def add(sb):
 
     # 13 — two matches, each spark dies
     sb.add_shot(
-        "13", set_name="home-dusk", cut=True, subject="hero", shot="prop_closeup", fov=48,
+        "13", set_name="home-dusk", cut=True, subject="hero", shot="prop_closeup", fov=53,
         figs={"hero": {"at": [3.95, 0.0, 3.45], "facing": 0, "look": [3.98, 1.25, 3.6]}},
         acts={
             "hero": [
@@ -409,14 +409,13 @@ def add(sb):
                 {"kind": "expr", "f": 4, "expr": "worried"},
                 {"kind": "headDrop", "f": "@died-4", "len": 24},
                 {"kind": "expr", "f": "@died", "expr": "sad"},
-                {"kind": "fists", "f": "@died+8", "len": 20},
                 {"kind": "sigh", "f": "@died+12", "len": 24},
             ],
         },
         sub_shots=subs("prop_closeup", "three_quarter", "hero", az_a=-6, az_b=6, el_a=5, el_b=3),
         raw={
-            "cam": cam2([4.05, 1.6, 7.2], [4.15, 1.25, 3.1], 48,
-                        [4.03, 1.57, 7.0], [4.15, 1.27, 3.1], 47),
+            "cam": cam2([4.10, 1.56, 7.45], [4.28, 1.34, 3.1], 53,
+                        [4.09, 1.54, 7.25], [4.28, 1.36, 3.1], 52),
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
@@ -472,7 +471,7 @@ def add(sb):
             "tags": ["_scene"],
             "blockProps": [
                 lantern_static(LANTERN_STAND, lit=False),
-                star_torn(at=[3.9, 1.45, 3.83]),
+                star_torn(at=[3.9, 1.02, 3.83]),
             ],
             "rims": [
                 rim_fixed("mira", [3.95, 1.6, 5.3], color="#ffe0b0", i=0.75, reach=5.0, flicker=0.04),
@@ -483,16 +482,16 @@ def add(sb):
 
     # 15 — Mira runs toward the old mine; hero chases with the dead lantern
     sb.add_shot(
-        "15", set_name="home-dusk", cut=True, subject="two:hero,mira", shot="wide", fov=58,
+        "15", set_name="home-dusk", cut=True, subject="two:hero,mira", shot="wide", fov=56,
         figs={
-            "mira": {"at": [5.7, 0.0, 3.75], "facing": -32.4, "look": [7.5, 1.4, 8.0],
-                     "keys": [{"f": 0, "at": [5.7, 0.0, 3.75], "facing": -32.4},
-                              {"f": 50, "at": [6.3, 0.0, 5.13], "facing": -32.4},
-                              {"f": "end", "at": [6.9, 0.0, 6.5], "facing": -32.4}]},
-            "hero": {"at": [5.0, 0.0, 3.7], "facing": -32.4, "look": [7.2, 1.4, 7.4],
-                     "keys": [{"f": 0, "at": [5.0, 0.0, 3.7], "facing": -32.4},
-                              {"f": 50, "at": [5.7, 0.0, 4.9], "facing": -32.4},
-                              {"f": "end", "at": [6.4, 0.0, 6.1], "facing": -32.4}]},
+            "mira": {"at": [7.0, 0.0, 7.2], "facing": 180, "look": [6.9, 1.35, 2.0],
+                     "keys": [{"f": 0, "at": [7.0, 0.0, 7.2], "facing": 180},
+                              {"f": 50, "at": [7.0, 0.0, 5.8], "facing": 180},
+                              {"f": "end", "at": [7.0, 0.0, 4.4], "facing": 180}]},
+            "hero": {"at": [6.2, 0.0, 7.5], "facing": 180, "look": [6.8, 1.4, 2.0],
+                     "keys": [{"f": 0, "at": [6.2, 0.0, 7.5], "facing": 180},
+                              {"f": 50, "at": [6.2, 0.0, 6.1], "facing": 180},
+                              {"f": "end", "at": [6.2, 0.0, 4.7], "facing": 180}]},
         },
         acts={
             "mira": [{"kind": "expr", "f": 4, "expr": "worried"}, {"kind": "armsCrossed", "f": 0, "len": 9999}],
@@ -501,19 +500,19 @@ def add(sb):
         },
         sub_shots=subs("wide", "two_shot", "two:hero,mira", az_a=-10, az_b=8, el_a=6, el_b=4),
         raw={
-            "cam": cam2([5.9, 2.05, 13.5], [5.9, 1.2, 4.6], 58,
-                        [6.0, 2.02, 13.3], [6.05, 1.22, 4.7], 57),
+            "cam": cam2([6.75, 1.94, 0.0], [6.8, 1.28, 5.2], 56,
+                        [6.75, 1.92, 0.15], [6.8, 1.30, 5.2], 56),
             "tags": ["_scene"],
             "blockProps": [
                 star_torn(path=[
-                    bkey(0, hp([5.7, 0.0, 3.75], -32.4, y=1.08, fwd=0.22, right=0.0)),
-                    bkey(50, hp([6.3, 0.0, 5.13], -32.4, y=1.08, fwd=0.22, right=0.0), ease="inOut"),
-                    bkey("end", hp([6.9, 0.0, 6.5], -32.4, y=1.08, fwd=0.22, right=0.0)),
+                    bkey(0, hp([7.0, 0.0, 7.2], 180, y=1.10, fwd=0.24, right=0.42)),
+                    bkey(50, hp([7.0, 0.0, 5.8], 180, y=1.10, fwd=0.24, right=0.42), ease="inOut"),
+                    bkey("end", hp([7.0, 0.0, 4.4], 180, y=1.10, fwd=0.24, right=0.42)),
                 ]),
                 lantern_path([
-                    bkey(0, hp([5.0, 0.0, 3.7], -32.4, y=0.68)),
-                    bkey(50, hp([5.7, 0.0, 4.9], -32.4, y=0.68), ease="inOut"),
-                    bkey("end", hp([6.4, 0.0, 6.1], -32.4, y=0.68)),
+                    bkey(0, hp([6.2, 0.0, 7.5], 180, y=0.70, fwd=0.18, right=0.32)),
+                    bkey(50, hp([6.2, 0.0, 6.1], 180, y=0.70, fwd=0.18, right=0.32), ease="inOut"),
+                    bkey("end", hp([6.2, 0.0, 4.7], 180, y=0.70, fwd=0.18, right=0.32)),
                 ], lit=False),
             ],
             "rims": [
@@ -561,10 +560,10 @@ def add(sb):
 
     # 17 — at the mine mouth: Mira sits inside crying, torn star at her chest
     sb.add_shot(
-        "17", set_name="mine-road-night", cut=True, subject="two:mira,hero", shot="over_shoulder", fov=60,
+        "17", set_name="mine-road-night", cut=True, subject="two:mira,hero", shot="two_shot", fov=63,
         figs={
-            "mira": {"at": [-0.5, 0.0, -2.75], "facing": 3, "look": [-0.1, 1.35, 1.5]},
-            "hero": {"at": [0.3, 0.0, 0.15], "facing": 179, "look": [-0.5, 1.1, -2.75]},
+            "mira": {"at": [-0.45, 0.0, -2.75], "facing": 8, "look": [1.0, 1.25, 0.6]},
+            "hero": {"at": [-1.35, 0.0, -0.75], "facing": -125, "look": [-0.45, 0.95, -2.75]},
         },
         acts={
             "mira": [
@@ -579,20 +578,21 @@ def add(sb):
                 {"kind": "expr", "f": 6, "expr": "worried"},
                 {"kind": "headDrop", "f": "@crying", "len": 30},
                 {"kind": "lean", "f": "@heard", "len": 24},
+                {"kind": "reach", "f": 0, "len": 9999, "target": [-1.0, 1.42, -0.60]},
             ],
         },
-        sub_shots=subs("over_shoulder", "medium", "two:mira,hero", az_a=-6, az_b=6, el_a=5, el_b=3),
+        sub_shots=subs("two_shot", "medium", "two:mira,hero", az_a=-6, az_b=6, el_a=5, el_b=3),
         raw={
-            "cam": cam2([0.0, 1.62, 2.7], [0.12, 1.1, -4.6], 62,
-                        [0.0, 1.6, 2.55], [0.12, 1.12, -4.6], 61),
+            "cam": cam2([3.35, 1.54, 1.9], [-1.1, 1.04, -2.2], 63,
+                        [3.35, 1.52, 1.75], [-1.1, 1.04, -2.2], 63),
             "tags": ["_scene"],
             "blockProps": [
-                star_torn(at=[-0.47, 1.0, -2.45]),
-                lantern_static([0.85, 0.02, -1.5], lit=False),
+                star_torn(at=[-0.45, 0.60, -2.45]),
+                lantern_static(hp([-1.35, 0.0, -0.75], -125, y=0.68, fwd=0.20, right=0.32), lit=False),
             ],
             "rims": [
                 rim_actor("mira", color="#ffcf9a", i=1.45, back=0.8, up=1.25, reach=4.5, flicker=0.04),
-                rim_fixed("hero", [0.2, 1.8, 3.4], color="#bcd4ff", i=1.15, reach=6.0, flicker=0.03),
+                rim_fixed("hero", [-0.9, 1.7, 1.6], color="#bcd4ff", i=1.15, reach=6.0, flicker=0.03),
             ],
         },
     )
