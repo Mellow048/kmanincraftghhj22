@@ -214,9 +214,13 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
 
-    # [09] "Wait. The dog was not biting. It was sniffing his arm."
+    # [09] "Then he froze. The dog was not biting. It was sniffing his arm."
     sb.add_shot(
         "09", set_name="village-tree-night", subject="two:hero,dog", shot="closeup",
+        sub_shots=[
+            {"shot": "two_shot", "subject": "two:hero,dog", "start": 0, "end": "@sniffing"},
+            {"shot": "closeup", "subject": "dog", "start": "@sniffing", "end": "end"},
+        ],
         card="turn: dog gently sniffs skeleton's outstretched arm",
         figs={
             "hero": {"at": VP["hero_pinned"], "facing": 35, "look": "dog"},
@@ -231,7 +235,11 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "tethers": leash(),
             "items": [{"item": "bow", "from": [-0.25, 0.15, 4.45], "land": [-0.25, 0.15, 4.45], "f": 0}],
-            "cam": cam2([0.6, 1.75, 8.2], [-1.1, 0.95, 3.5], 50, [0.2, 1.65, 7.6], [-1.1, 0.95, 3.5], 48),
+            "cam": [
+                {"f": 0, "pos": [0.8, 1.85, 8.6], "look": [-1.1, 0.95, 3.5], "fov": 52, "ease": "inOut"},
+                {"f": "@sniffing", "pos": [0.3, 1.72, 7.8], "look": [-1.15, 0.92, 3.45], "fov": 50, "ease": "inOut"},
+                {"f": "end", "pos": [0.05, 1.62, 7.2], "look": [-1.2, 0.92, 3.45], "fov": 49, "ease": "inOut"},
+            ],
         },
     )
 
@@ -564,6 +572,10 @@ def build_autokey(proj_dir: Path) -> None:
     # [25] "Heavy footsteps stopped. The golem peeked behind the tree."
     sb.add_shot(
         "25", set_name="village-tree-night", cut=True, subject="golem", shot="low_angle",
+        sub_shots=[
+            {"shot": "wide", "subject": "golem", "start": 0, "end": "@golem"},
+            {"shot": "low_angle", "subject": "golem", "start": "@golem", "end": "end"},
+        ],
         card="tension: golem leans right around the oak trunk peering behind it",
         figs={
             "hero": {"at": VP["tree_perch"], "facing": 0},  # climbed up out of sight!
@@ -579,7 +591,11 @@ def build_autokey(proj_dir: Path) -> None:
             "tethers": leash(),
             "tags": ["airborne:hero@0-999"],
             "chests": [{"at": [-1, 0, 4], "facing": "south", "open": [[0, 0.78]]}],
-            "cam": cam2([-7.2, 2.2, -3.4], [-2.8, 1.5, 1.2], 56, [-6.4, 2.0, -2.6], [-2.8, 1.45, 1.2], 54),
+            "cam": [
+                {"f": 0, "pos": [-7.2, 2.2, -3.4], "look": [-2.8, 1.5, 1.2], "fov": 56, "ease": "inOut"},
+                {"f": "@golem", "pos": [-6.6, 2.05, -2.7], "look": [-2.8, 1.48, 1.2], "fov": 53, "ease": "inOut"},
+                {"f": "end", "pos": [-6.0, 1.95, -2.1], "look": [-2.6, 1.45, 1.25], "fov": 50, "ease": "inOut"},
+            ],
         },
     )
 

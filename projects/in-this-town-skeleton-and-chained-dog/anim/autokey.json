@@ -1654,7 +1654,21 @@
     "subject": "two:hero,dog",
     "headroom": 0.19,
     "min_d": 3.2,
-    "blend": 0.22
+    "blend": 0.22,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:hero,dog",
+      "start": 0,
+      "end": "@sniffing"
+     },
+     {
+      "shot": "closeup",
+      "subject": "dog",
+      "start": "@sniffing",
+      "end": "end"
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -1856,14 +1870,29 @@
      {
       "f": 0,
       "pos": [
-       0.6,
-       1.75,
-       8.2
+       0.8,
+       1.85,
+       8.6
       ],
       "look": [
        -1.1,
        0.95,
        3.5
+      ],
+      "fov": 52,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sniffing",
+      "pos": [
+       0.3,
+       1.72,
+       7.8
+      ],
+      "look": [
+       -1.15,
+       0.92,
+       3.45
       ],
       "fov": 50,
       "ease": "inOut"
@@ -1871,16 +1900,16 @@
      {
       "f": "end",
       "pos": [
-       0.2,
-       1.65,
-       7.6
+       0.05,
+       1.62,
+       7.2
       ],
       "look": [
-       -1.1,
-       0.95,
-       3.5
+       -1.2,
+       0.92,
+       3.45
       ],
-      "fov": 48,
+      "fov": 49,
       "ease": "inOut"
      }
     ],
@@ -1899,15 +1928,15 @@
      {
       "id": "hero",
       "f": [
-       8,
-       "end"
+       0,
+       "@sniffing"
       ]
      },
      {
       "id": "dog",
       "f": [
-       8,
-       "end"
+       0,
+       "@sniffing"
       ]
      }
     ],
@@ -1916,7 +1945,8 @@
    "frame": [
     "hero",
     "dog"
-   ]
+   ],
+   "fit": false
   },
   "10": {
    "set": "village-party-night",
@@ -5389,7 +5419,21 @@
     "shot": "low_angle",
     "subject": "golem",
     "headroom": 0.19,
-    "min_d": 3.2
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "golem",
+      "start": 0,
+      "end": "@golem"
+     },
+     {
+      "shot": "low_angle",
+      "subject": "golem",
+      "start": "@golem",
+      "end": "end"
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -5539,18 +5583,33 @@
       "ease": "inOut"
      },
      {
-      "f": "end",
+      "f": "@golem",
       "pos": [
-       -6.4,
-       2.0,
-       -2.6
+       -6.6,
+       2.05,
+       -2.7
       ],
       "look": [
        -2.8,
-       1.45,
+       1.48,
        1.2
       ],
-      "fov": 54,
+      "fov": 53,
+      "ease": "inOut"
+     },
+     {
+      "f": "end",
+      "pos": [
+       -6.0,
+       1.95,
+       -2.1
+      ],
+      "look": [
+       -2.6,
+       1.45,
+       1.25
+      ],
+      "fov": 50,
       "ease": "inOut"
      }
     ]
@@ -5558,13 +5617,18 @@
    "compose": {
     "see": [
      {
-      "id": "golem"
+      "id": "golem",
+      "f": [
+       0,
+       "@golem"
+      ]
      }
     ]
    },
    "frame": [
     "golem"
-   ]
+   ],
+   "fit": false
   },
   "26": {
    "set": "village-tree-night",
