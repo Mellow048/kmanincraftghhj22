@@ -288,6 +288,38 @@
       "trans": "cut",
       "cam": "wide",
       "cues": []
+    },
+    {
+      "id": "37",
+      "a": 3240,
+      "b": 3329,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "38",
+      "a": 3330,
+      "b": 3419,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "39",
+      "a": 3420,
+      "b": 3509,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
+    },
+    {
+      "id": "40",
+      "a": 3510,
+      "b": 3599,
+      "trans": "cut",
+      "cam": "wide",
+      "cues": []
     }
   ]
 }

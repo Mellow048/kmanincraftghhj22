@@ -1,0 +1,12 @@
+# Story History (Anti-Recycling Log)
+
+Append every produced episode here so future agents never repeat plots or emotional architectures.
+
+| Episode / Slug | Category | Core Premise | Protagonist | Ending Type | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `monster-village-part-1` | InThisTown | Human kid surviving inside a monster village rule | Human kid | Escalation / cliffhanger | 20k–24k hit baseline |
+| `creeper-parents` | InThisTown | Creeper family instinct vs feared cat | Creeper kid | Earned acceptance via risk | 20k–24k hit baseline |
+| `enderman-parents` | InThisTown | Enderman eye-contact rule with child/parent | Enderman kid | Emotional eye-contact reveal | 20k–24k hit baseline |
+| `how-to-make-a-perfect-short-by-the-owner` (*Flower*) | InThisTown | Everyone gets a flower except protagonist | Villager / kid | Twist rule payoff | 71% stayed / 2.5k views |
+| `in-this-town-nobody-can-touch-me` | InThisTown | Nobody can touch the protagonist | Player / kid | Reference archive | `topics/in-this-town/reference/` |
+| `in-this-town-skeleton-and-chained-dog` | InThisTown | Outsider skeleton finds a hungry dog chained at a village party, trades arm bone + cave chest of bones, dodges patrolling golem, frees dog at dawn | Skeleton | Warm cave callback (dog eats from bowl, skeleton eats at table) | Owner-directed rework (2026-12-20) |

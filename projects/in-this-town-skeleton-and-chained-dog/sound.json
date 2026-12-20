@@ -14,8 +14,9 @@
   "beds": [
     {"from": "01", "to": "15", "bed": "night", "gain": -26},
     {"from": "16", "to": "18", "bed": "cave", "gain": -25},
-    {"from": "19", "to": "33", "bed": "night", "gain": -26},
-    {"from": "34", "to": "36", "bed": "village", "gain": -27}
+    {"from": "19", "to": "35", "bed": "night", "gain": -26},
+    {"from": "36", "to": "38", "bed": "village", "gain": -27},
+    {"from": "39", "to": "40", "bed": "cave", "gain": -26}
   ],
   "sfx": [
     {"cue": "01", "sfx": "gust"},
@@ -29,7 +30,10 @@
     {"cue": "23", "sfx": "stomp"},
     {"cue": "25", "sfx": "step_grass"},
     {"cue": "28", "sfx": "step_stone"},
-    {"cue": "31", "sfx": "pop", "repeat": 3, "every": 0.14},
-    {"cue": "36", "sfx": "chime"}
+    {"cue": "30", "sfx": "step_grass"},
+    {"cue": "31", "sfx": "pop", "repeat": 5, "every": 0.12},
+    {"cue": "38", "sfx": "chime"},
+    {"cue": "39", "sfx": "chime"},
+    {"cue": "40", "sfx": "sparkle"}
   ]
 }

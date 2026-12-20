@@ -60,6 +60,8 @@ export type ActKind = "tap" | "wave" | "talk" | "point" | "headDrop" | "nod" | "
   // rail, wobble, `n` hops every `every`, `hop` high), crouchRun (deep crouch scuttle, `crouch` 0..1), backWalk (walking
   // backward: looks over the `side` shoulder, arms out, feet planted first)
   | "climb" | "scramble" | "hang" | "balance" | "crouchRun" | "backWalk"
+  // real physical trip (stumble forward onto face) and deep stealth duck (crouch low behind cover, zero yellow glow)
+  | "trip" | "duck"
   // itw-03 finish: kneel = down on the left knee, right foot planted, a hand on the right knee, breathing (len = hold)
   | "kneel"
   // itw-04 Wave A R7 (projects/itw-04/FX.md "## R7 acts"): sniff (poke + tilt, three nose twitches with breath puffs,
@@ -671,6 +673,35 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
         if (c > 0) { const wc = env(t, 10, (n - 1) * P + len, 10); squat(1.05 * c * wc, wc); body(0, 0.28 * c * wc); }
         break;
       }
+      case "trip": {
+        // Real physical stumble -> lunges forward -> slams flat face-down onto the ground -> groans/bounces -> pushes back up!
+        const L = len || 34;
+        if (t < -2 || t > L + 18) break;
+        const drop = t < 8 ? sm(c01((t + 2) / 10)) : t < L - 6 ? 1 : 1 - sm(c01((t - (L - 6)) / 18));
+        const slam = t >= 6 && t < 16 ? Math.sin(((t - 6) / 10) * Math.PI) * 0.09 : 0;
+        // Hip drops onto dirt/grass, torso pitches forward FLAT face-down (+1.38 rad), legs kick back!
+        body(-0.56 * drop + slam, 1.38 * drop, 0, 0, 0.42 * drop);
+        set("r", [-1.65, 0.25, 0.35, -0.25], drop);
+        set("l", mir([-1.65, 0.25, 0.35, -0.25]), drop);
+        set("rl", [0.45 + 0.15 * slam, 0.12, 0.12, 0.55], drop);
+        set("ll", [0.35 - 0.12 * slam, -0.12, -0.12, 0.65], drop);
+        o.head[1] -= 0.45 * drop;
+        break;
+      }
+      case "duck": {
+        // Real deep stealth duck/squat: hips drop low (-0.54m), knees bent tight, head tucked down behind cover (NO yellow peek glow!)
+        const L = len || 40;
+        const w = env(t, 4, L, 6) * k;
+        if (w <= 0) break;
+        const br = 0.015 * Math.sin(t * 0.16);
+        body((-0.54 + br) * w, 0.42 * w);
+        set("rl", [-1.35, 0.18, 0.08, 1.48], w);
+        set("ll", [-1.35, -0.18, -0.08, 1.48], w);
+        set("r", [-0.65, 0.12, 0.25, -0.85], w);
+        set("l", mir([-0.65, 0.12, 0.25, -0.85]), w);
+        o.head[1] += 0.28 * w;
+        break;
+      }
       default: break;
     }
     void O;
@@ -1043,6 +1074,35 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
         o.head[0] += dir * 0.95 * w; body(0, -0.04 * w, 0, dir * 0.22 * w);
         set("r", [0.2 + 0.05 * Math.sin(t * 0.3), 0, 0.3, -0.35], w * 0.8); set("l", mir([0.2 + 0.05 * Math.sin(t * 0.3 + 2), 0, 0.3, -0.35]), w * 0.8);
         if (t >= -6 && t < 2) squat(0.3 * bump((t + 6) / 8), w * bump((t + 6) / 8));
+        break;
+      }
+      case "trip": {
+        // Real physical stumble -> lunges forward -> slams flat face-down onto the ground -> groans/bounces -> pushes back up!
+        const L = len || 34;
+        if (t < -2 || t > L + 18) break;
+        const drop = t < 8 ? sm(c01((t + 2) / 10)) : t < L - 6 ? 1 : 1 - sm(c01((t - (L - 6)) / 18));
+        const slam = t >= 6 && t < 16 ? Math.sin(((t - 6) / 10) * Math.PI) * 0.09 : 0;
+        // Hip drops onto dirt/grass, torso pitches forward FLAT face-down (+1.38 rad), legs kick back!
+        body(-0.56 * drop + slam, 1.38 * drop, 0, 0, 0.42 * drop);
+        set("r", [-1.65, 0.25, 0.35, -0.25], drop);
+        set("l", mir([-1.65, 0.25, 0.35, -0.25]), drop);
+        set("rl", [0.45 + 0.15 * slam, 0.12, 0.12, 0.55], drop);
+        set("ll", [0.35 - 0.12 * slam, -0.12, -0.12, 0.65], drop);
+        o.head[1] -= 0.45 * drop;
+        break;
+      }
+      case "duck": {
+        // Real deep stealth duck/squat: hips drop low (-0.54m), knees bent tight, head tucked down behind cover (NO yellow peek glow!)
+        const L = len || 40;
+        const w = env(t, 4, L, 6) * k;
+        if (w <= 0) break;
+        const br = 0.015 * Math.sin(t * 0.16);
+        body((-0.54 + br) * w, 0.42 * w);
+        set("rl", [-1.35, 0.18, 0.08, 1.48], w);
+        set("ll", [-1.35, -0.18, -0.08, 1.48], w);
+        set("r", [-0.65, 0.12, 0.25, -0.85], w);
+        set("l", mir([-0.65, 0.12, 0.25, -0.85]), w);
+        o.head[1] += 0.28 * w;
         break;
       }
       default: break;

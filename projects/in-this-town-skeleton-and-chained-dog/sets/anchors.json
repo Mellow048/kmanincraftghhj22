@@ -33,11 +33,15 @@
     "29": "village-tree-night",
     "30": "village-tree-night",
     "31": "village-tree-night",
-    "32": "village-party-night",
+    "32": "village-tree-night",
     "33": "village-tree-night",
-    "34": "village-dawn-sleep",
-    "35": "village-dawn-sleep",
-    "36": "village-dawn-sleep"
+    "34": "village-party-night",
+    "35": "village-tree-night",
+    "36": "village-dawn-sleep",
+    "37": "village-dawn-sleep",
+    "38": "village-dawn-sleep",
+    "39": "cave-room-home",
+    "40": "cave-room-home"
   },
   "spots": {
     "hero": [

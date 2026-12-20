@@ -1,0 +1,1 @@
+../../../topics/in-this-town/reference/monster-village-part-1/source/narration.md

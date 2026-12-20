@@ -1,0 +1,1 @@
+../../../topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/source/narration.md

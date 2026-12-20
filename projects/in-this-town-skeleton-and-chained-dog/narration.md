@@ -47,13 +47,19 @@
 [29] Above his head, the skeleton had climbed high into the tree.
 [30] He hopped back down and tossed the dog another bone.
 [31] The dog wanted more, so he poured out a whole pile.
-[32] Then he saw the chain, the hungry dog, and the crowd ignoring it.
-[33] He made a quiet decision.
+[32] Then he saw the chain,
+[33] the hungry dog,
+[34] and the crowd ignoring it.
+[35] He made a quiet decision.
 
 # clip 09-dawn wait 0.45
-[34] By sunrise, everyone crashed asleep — even the golem stuck in a tree.
-[35] On the bare trunk where the leash used to hang...
+[36] By sunrise, everyone crashed asleep after the party.
+[37] On the bare trunk where the leash used to hang...
 
 # clip 10-gone wait 0.65
-[36] It was gone.
+[38] It was gone.
+
+# clip 11-home wait 0.45
+[39] Back inside the cave, the dog finally ate from its own bowl.
+[40] And right beside it, the skeleton finally had someone to eat with.
 ```

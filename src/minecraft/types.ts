@@ -318,7 +318,13 @@ export type GhostPistonSpec = {
  *  pops in on `pop`) */
 export type ChestSpec = { at: [number, number, number]; facing?: "north" | "south" | "east" | "west"; pop?: number;
   /** lid opening 0..1 or [frame, openness 0..1] keys */
-  open?: number | [number, number][] };
+  open?: number | [number, number][];
+  /** animated world bottom-center [frame, [x, y, z]] keys (for carrying, dropping, spilling a REAL Minecraft chest) */
+  pos?: [number, [number, number, number]][];
+  /** animated Euler rotation degrees [frame, [rx, ry, rz]] keys (for tilting/pouring bones out of a REAL chest) */
+  rot?: [number, [number, number, number]][];
+  /** optional uniform scale (e.g. 0.85 when carried) */
+  scale?: number };
 
 /** a per-shot light override (a dark room): the set's sky preset with these values replacing its own. `keys`
  *  ([frame, k] pairs, eased) blend from the preset (0) to the override (1); without keys it is fully on */

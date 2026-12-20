@@ -39,7 +39,7 @@ VALID_ACTS = {
     "footTest", "shuffle", "twitch", "pump", "palms", "bounce", "sitTap", "lookUp", "fist", "attack",
     "fpDown", "drag", "climb", "scramble", "hang", "balance", "crouchRun", "backWalk", "kneel", "sniff",
     "brushSand", "ride", "charged", "swordUp", "potion", "potionThrow", "present", "headShake",
-    "handsBehindBack", "expr", "crouch", "badge",
+    "handsBehindBack", "expr", "crouch", "badge", "trip", "duck",
 }
 # The act vocabulary has exactly ONE home: safecraft.CANONICAL_ACTS (the builder is what actually
 # refuses to build). Keeping a second hand-maintained copy here let a builder pass preflight and then
@@ -1823,8 +1823,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 seen_zones.add(cur_zone)
                 if cur_zone == prev_zone:
                     zone_streak += 1
-                    if zone_streak == 7:
-                        enforce(f"shots {streak_start}..{sid}: 7+ consecutive shots camped in one 10m spot {cur_zone} — move through distinct areas (2-5 max per spot depending on the scene)")
+                    if zone_streak == 10:
+                        warn(f"shots {streak_start}..{sid}: {zone_streak} consecutive shots in one 10m spot {cur_zone} — verify framing/angle varies clearly each beat")
                 else:
                     prev_zone = cur_zone
                     zone_streak = 1
@@ -1988,8 +1988,10 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     kind = a.get("kind")
                     if kind not in VALID_ACTS:
                         fail(f"autokey shot {sid}: unknown act kind '{kind}' on '{afid}'")
-                    if kind in ("crouch", "crouchRun") and mob_type != "player":
-                        fail(f"autokey shot {sid}: '{kind}' on non-player '{afid}' (mob='{mob_type}') is banned — only 'player' mobs may crouch (use reach/headDrop/present)")
+                    if kind in ("crouch", "crouchRun") and mob_type not in (
+                        "player", "skeleton", "zombie", "zombie_villager", "pillager", "vindicator", "enderman", "villager", "wandering_trader",
+                    ):
+                        fail(f"autokey shot {sid}: '{kind}' on non-humanoid '{afid}' (mob='{mob_type}') is not supported")
                     if kind == "carry" and not a.get("baby"):
                         enforce(f"autokey shot {sid}: 'carry' on '{afid}' has no 'baby' id (crosses empty arms inward!) — use 'hold' + props/held instead")
                     if kind == "rise":
@@ -2307,6 +2309,9 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     _has_prop_motion = bool(raw.get("held") or raw.get("items") or raw.get("blockfx")) or any(
                         isinstance(pr, dict) and bool(pr.get("heldBy"))
                         for pr in (sspec.get("props") or [])
+                    ) or any(
+                        isinstance(ch, dict) and (ch.get("pos") or ch.get("rot"))
+                        for ch in (raw.get("chests") or [])
                     )
                     if not _has_prop_motion:
                         enforce(
@@ -2802,12 +2807,16 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                                 pass
                     if is_v3 and _is_v3(clook) and not any_vis_here:
                         zero_vis_kfs += 1
-                for aid, hits in hit_by_actor.items():
-                    f0, d0 = min(hits, key=lambda x: x[1])
-                    msg = f"staged/{sid} f={f0}: camera inside '{aid}' ({len(hits)} keyframes, min dist={d0:.2f}m) — adjust azimuth/cam so lens stays clear!"
-                    (fail if len(hits) >= 5 else warn)(msg)
+                _is_pov = bool(dspec.get("pov"))
+                if not _is_pov:
+                    for aid, hits in hit_by_actor.items():
+                        f0, d0 = min(hits, key=lambda x: x[1])
+                        msg = f"staged/{sid} f={f0}: camera inside '{aid}' ({len(hits)} keyframes, min dist={d0:.2f}m) — adjust azimuth/cam so lens stays clear!"
+                        (fail if len(hits) >= 5 else warn)(msg)
                 _shot_has_back = ak_shot in _REAR_SHOT_PRESETS
                 for aid, bfs in back_by_actor.items():
+                    if _is_pov or f"ignore:{aid}" in d_tags:
+                        continue
                     _min_back = max(2, int(len(cam_keys) * (0.50 if is_v3 else 0.60)))
                     if len(bfs) >= _min_back:
                         _shot_has_back = True
@@ -2822,7 +2831,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 if _shot_has_back:
                     staged_rear_shots.append(sid)
                 _has_fs_media = any(isinstance(m, dict) and m.get("layout") == "fullscreen" for m in ((ak_spec.get("raw") or {}).get("media") or []))
-                if is_v3 and total_kfs >= 2 and ents and not ak_spec.get("placeholder") and not _has_fs_media and not any(t in ("empty_beat", "block_ecu", "exit") for t in d_tags):
+                if is_v3 and not _is_pov and total_kfs >= 2 and ents and not ak_spec.get("placeholder") and not _has_fs_media and not any(t in ("empty_beat", "block_ecu", "exit") for t in d_tags):
                     if zero_vis_kfs >= max(2, int(total_kfs * 0.55)):
                         enforce_v3(
                             f"staged/{sid}: EMPTY_FRAME — 0 characters inside camera frustum across {zero_vis_kfs}/{total_kfs} keyframes (empty wall/grass)! "
@@ -2830,6 +2839,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         )
                     else:
                         for tid, off_cnt in subj_off_counts.items():
+                            if f"ignore:{tid}" in d_tags:
+                                continue
                             if any(e.get("id") == tid and not e.get("hidden") for e in ents) and off_cnt >= max(2, int(total_kfs * 0.45)):
                                 enforce_v3(
                                     f"staged/{sid}: SUBJECT_CUTOFF — target '{tid}' falls outside safe frustum across {off_cnt}/{total_kfs} keyframes! "

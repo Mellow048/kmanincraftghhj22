@@ -53,6 +53,20 @@ export const chestList = (lw: LoadedWorld, specs: ChestSpec[] | undefined): Ches
   return [...out.values()];
 };
 
+const evalVec3 = (keys: [number, [number, number, number]][] | undefined, frame: number, fallback: [number, number, number]): [number, number, number] => {
+  if (!keys?.length) return fallback;
+  if (frame <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [f0, v0] = keys[i - 1], [f1, v1] = keys[i];
+    if (frame <= f1) {
+      const t = Math.max(0, Math.min(1, (frame - f0) / Math.max(1, f1 - f0)));
+      const sm = t * t * (3 - 2 * t);
+      return [v0[0] + (v1[0] - v0[0]) * sm, v0[1] + (v1[1] - v0[1]) * sm, v0[2] + (v1[2] - v0[2]) * sm];
+    }
+  }
+  return keys[keys.length - 1][1];
+};
+
 export const Chests: React.FC<{ lw: LoadedWorld; specs?: ChestSpec[]; fx: FxTex }> = ({ lw, specs, fx }) => {
   const frame = useMcFrame();
   const list = useMemo(() => chestList(lw, specs), [lw, specs]);
@@ -61,13 +75,17 @@ export const Chests: React.FC<{ lw: LoadedWorld; specs?: ChestSpec[]; fx: FxTex 
   return (
     <>
       {list.map((c, i) => {
-        const sc = c.pop === undefined ? 1 : popScale(frame - c.pop);
+        const sc0 = c.pop === undefined ? 1 : popScale(frame - c.pop);
+        const sc = sc0 * (c.scale ?? 1);
         if (sc <= 0) return null;
         const openAmt = evalOpen(c.open, frame);
-        const yaw = -(CHEST_ROT[c.facing ?? "north"] * Math.PI) / 180;
+        const basePos: [number, number, number] = [c.at[0] + 0.5, c.at[1], c.at[2] + 0.5];
+        const pos = evalVec3(c.pos, frame, basePos);
+        const rDeg = evalVec3(c.rot, frame, [0, 0, 0]);
+        const yaw = -(CHEST_ROT[c.facing ?? "north"] * Math.PI) / 180 + (rDeg[1] * Math.PI) / 180;
         const p = parts[i];
         return (
-          <group key={i} position={[c.at[0] + 0.5, c.at[1], c.at[2] + 0.5]} rotation={[0, yaw, 0]} scale={sc}>
+          <group key={i} position={pos} rotation={[(rDeg[0] * Math.PI) / 180, yaw, (rDeg[2] * Math.PI) / 180]} scale={sc}>
             <primitive object={p.base} />
             <group position={[0, 9 / 16, -7 / 16]} rotation={[-openAmt * Math.PI * 0.44, 0, 0]}>
               <group position={[0, -9 / 16, 7 / 16]}>

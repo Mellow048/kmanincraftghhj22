@@ -158,7 +158,7 @@ CANONICAL_ACTS = {
     "footTest", "shuffle", "twitch", "pump", "palms", "bounce", "sitTap", "lookUp", "fist", "attack",
     "fpDown", "drag", "climb", "scramble", "hang", "balance", "crouchRun", "backWalk", "kneel", "sniff",
     "brushSand", "ride", "charged", "swordUp", "potion", "potionThrow", "present", "headShake",
-    "handsBehindBack", "expr", "crouch", "badge",
+    "handsBehindBack", "expr", "crouch", "badge", "trip", "duck",
 }
 
 CANONICAL_EXPRS = {"neutral", "shock", "happy", "happy_tears", "sad", "angry", "worried", "excited"}
@@ -1208,10 +1208,11 @@ class ShotBuilder:
                         f"Shot {sid}: unknown act kind '{k}' on '{afid}'. "
                         "Common acts: talk, wave, point, crouch, sit, reach, headDrop, headShake, doubleTake, shrug, nod, expr, badge."
                     )
-                if k in ("crouch", "crouchRun") and mob_type != "player":
+                if k in ("crouch", "crouchRun") and mob_type not in (
+                    "player", "skeleton", "zombie", "zombie_villager", "pillager", "vindicator", "enderman", "villager", "wandering_trader",
+                ):
                     raise ValueError(
-                        f"Shot {sid}: '{k}' is forbidden on non-player '{afid}' (mob='{mob_type}') — only 'player' mobs may crouch! "
-                        "Use 'reach', 'headDrop', 'nod', or 'present' instead."
+                        f"Shot {sid}: '{k}' is not supported on quadruped/special mob '{afid}' (mob='{mob_type}')."
                     )
                 if k == "carry" and not a.get("baby"):
                     raise ValueError(

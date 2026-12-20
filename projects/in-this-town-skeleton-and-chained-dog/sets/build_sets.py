@@ -168,6 +168,31 @@ def build_sets(proj_dir: Path) -> None:
     ds_spots = _build_village_base(st_ds, party=False)
     Stage.write_variant(sets_dir, "village-dawn-sleep", st_ds.build_voxel("village-dawn-sleep"), backdrop_seed=29)
 
+    # 5. Exact same stone-brick cave room at the end — now cozy warm with oak dining table + cake + dog bowl!
+    st_home = Stage(sky="cave", fog_near=14, fog_far=48)
+    st_home.add_interior_subfloor(-10, -8, 12, 12)
+    st_home.fill(-6, -1, -5, 6, -1, 7, "cobblestone")
+    st_home.fill(-6, 0, -5, 6, 4, -5, "stone_bricks")
+    st_home.fill(-6, 0, -5, -6, 4, 7, "stone_bricks")
+    st_home.fill(6, 0, -5, 6, 4, 7, "stone_bricks")
+    st_home.fill(-6, 5, -5, 6, 5, 7, "stone")
+    st_home.set(-3, 2, -4, "torch")
+    st_home.set(3, 2, -4, "torch")
+    st_home.set(0, 3, -2, "lantern_hang")
+    st_home.set(-4, 0, -3, "cobblestone")
+    st_home.set(-4, 1, -3, "lantern")
+    st_home.set(4, 0, -3, "mossy_cobblestone")
+    st_home.set(4, 1, -3, "lantern")
+    # Cozy wooden dining table on the LEFT (x=-3..-2, z=-1) with glowing lantern & cake/food!
+    st_home.set(-3, 0, -1, "oak_planks")
+    st_home.set(-2, 0, -1, "oak_planks")
+    st_home.set(-3, 1, -1, "lantern")
+    st_home.set(-2, 1, -1, "cake")
+    # Dog feeding mat inlaid in red wool on the RIGHT (x=2, z=0) — bowl rendered via solid BlockProp/items!
+    st_home.set(2, -1, 0, "red_wool")
+    st_home.set(2, -1, 1, "yellow_wool")
+    Stage.write_variant(sets_dir, "cave-room-home", st_home.build_voxel("cave-room-home"), backdrop_seed=53)
+
     all_spots = {
         "cave_mouth": {
             "hero_in": [0.0, 0.0, -0.8],
@@ -181,19 +206,26 @@ def build_sets(proj_dir: Path) -> None:
             "chest_front": [0.5, 0.0, 0.2],
             "carry_end": [2.2, 0.0, 2.2],
         },
+        "cave_home": {
+            "dog_eat": [2.5, 0.0, 0.8],
+            "bowl_at": [2.5, 0.0, 1.55],
+            "hero_table": [-2.0, 0.0, 0.45],
+        },
         "dawn": ds_spots,
     }
-    shot_ids = [f"{i:02d}" for i in range(1, 37)]
+    shot_ids = [f"{i:02d}" for i in range(1, 41)]
     shot_sets = {}
-    for i in range(1, 37):
+    for i in range(1, 41):
         sid = f"{i:02d}"
         if i <= 3:
             shot_sets[sid] = "cave-mouth-night"
         elif 16 <= i <= 18:
             shot_sets[sid] = "cave-room"
-        elif i >= 34:
+        elif i >= 39:
+            shot_sets[sid] = "cave-room-home"
+        elif 36 <= i <= 38:
             shot_sets[sid] = "village-dawn-sleep"
-        elif i in (5, 10, 19, 21, 23, 28, 32):
+        elif i in (5, 10, 19, 21, 23, 28, 34):
             shot_sets[sid] = "village-party-night"
         else:
             shot_sets[sid] = "village-tree-night"

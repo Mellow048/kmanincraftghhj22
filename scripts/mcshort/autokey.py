@@ -872,6 +872,19 @@ def _resolve_raw(sid, obj):
                     else:
                         fp_out[pid] = spec
                 out[k] = fp_out
+            elif k == "chests" and isinstance(v, list):
+                ch_out = []
+                for spec in v:
+                    if not isinstance(spec, dict):
+                        ch_out.append(spec); continue
+                    ns = dict(spec)
+                    for ck in ("open", "pos", "rot"):
+                        if isinstance(ns.get(ck), list):
+                            ns[ck] = [[_fval(sid, pair[0]), *pair[1:]] if isinstance(pair, list) and pair else pair for pair in ns[ck]]
+                    if "pop" in ns and isinstance(ns["pop"], str):
+                        ns["pop"] = _fval(sid, ns["pop"])
+                    ch_out.append(ns)
+                out[k] = ch_out
             elif k == "blockProps" and isinstance(v, list):
                 bp_out = []
                 for spec in v:

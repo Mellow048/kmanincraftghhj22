@@ -1,0 +1,7 @@
+# Used Premises (Check Before Writing!)
+
+Do **NOT** clone these emotional architectures with renamed characters:
+- *"Misunderstood player secretly helps / builds / protects / saves everyone"* (overused ServerLore cliché — ban repeating!).
+- *"Monster village / everyone runs away from creeper / never look at enderman parent"* (already hit — study their craft, write fresh hooks!).
+- *"Everyone gets X except me"* (already used in *Flower*).
+- *"Skeleton exits cave at night and rescues chained dog from village party"* (used in `in-this-town-skeleton-and-chained-dog`).
