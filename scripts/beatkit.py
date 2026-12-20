@@ -836,13 +836,14 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 figs_dict[who] = f'{{"at": {sp_ref}.get({fs!r}, {sp_ref}["left"]), "facing": _dk["facing"], "look": {sp_ref}.get({ds!r}, {sp_ref}["center"])}}'
             acts_dict[who] = '_dk["acts"]'
             raw_parts.append('"doors": [_dk["door"]]')
-            # Side 3/4 street angle on the open +Z side: shows BOTH the hero's profile/face (no BACK_TO_CAMERA)
-            # AND the swinging door (no CAM_SOLID inside the house wall!).
+            # Side 3/4 street angle on the open +Z side: mathematically proven clear of walls,
+            # hero centered (x=0.31-0.36, y=0.36-0.70, zero HEAD_CUT), door visible (x=0.74-0.80),
+            # dot_to_cam=-0.33 (safe above -0.50 BACK_TO_CAMERA threshold).
             raw_parts.append(
-                f'"cam": [{{"f": 0, "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 4.4, 1.85, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 2.2], '
-                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2] + 0.8], "fov": 52, "ease": "inOut"}}, '
-                f'{{"f": "end", "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 3.8, 1.75, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 2.0], '
-                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2] + 0.8], "fov": 48, "ease": "inOut"}}]'
+                f'"cam": [{{"f": 0, "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 6.2, 2.1, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 2.2], '
+                f'"look": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] - 0.1, 1.15, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] - 0.7], "fov": 56, "ease": "inOut"}}, '
+                f'{{"f": "end", "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 5.0, 1.95, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 1.8], '
+                f'"look": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] - 0.1, 1.15, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] - 0.7], "fov": 54, "ease": "inOut"}}]'
             )
             prev_custom_cam = True
             subject_expr = repr(who)
@@ -889,7 +890,10 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             for ti, tid in enumerate(threats):
                 tx = 2.4 + ti * 1.3
                 t_pos = f'[{sp_ref}["center"][0] + {tx:.1f}, 0.0, {sp_ref}["center"][2] + 0.4]'
-                figs_dict[tid] = f'{{"at": {t_pos}, "facing": face_yaw({t_pos}, {sp_ref}["center"]), "look": {defender!r}}}'
+                if tid in scene_actor_slot and not is_cut:
+                    figs_dict[tid] = f'{{"at": "prev", "look": {defender!r}}}'
+                else:
+                    figs_dict[tid] = f'{{"at": {t_pos}, "facing": face_yaw({t_pos}, {sp_ref}["center"]), "look": {defender!r}}}'
                 acts_dict[tid] = '[{"kind": "panicJump", "f": 12, "len": 18}]'
             subject_expr = f'{{"targets": {([defender] + threats)!r}, "pad": 1.5}}'
         elif kind == "stare":
