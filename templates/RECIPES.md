@@ -1,6 +1,6 @@
 # Reusable Templates & Prefabs Guide (`templates/RECIPES.md`)
 
-> **Stop hand-building skins, straight ruler towns, chest jumps, crowd dances, or `DeskComputer` math from scratch.** Read the 1-page [**Sub-30 Quickstart**](SUB30-QUICKSTART.md) first, then import battle-tested presets from [`prefabs.py`](../scripts/prefabs.py) (re-exporting [`templates/reusable/`](reusable/__init__.py))!
+> **Stop hand-building skins, straight ruler towns, chest jumps, crowd dances, or `DeskComputer` math from scratch.** Read [**AGENTS.md**](../AGENTS.md) first, then import battle-tested presets from [`prefabs.py`](../scripts/prefabs.py) (re-exporting [`templates/reusable/`](reusable/__init__.py))!
 
 ---
 

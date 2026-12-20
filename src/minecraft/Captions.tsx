@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { beatFrames, captionBeat, captionPixel, type CaptionSettings, type CaptionStyle, type CaptionWord } from "./caption-beat";
+import { autoKeywordColor, beatFrames, captionBeat, captionPixel, type CaptionSettings, type CaptionStyle, type CaptionWord } from "./caption-beat";
 import { GLYPH_ROWS, wordBitmap } from "./pixelfont";
 
 export type { CaptionSettings, CaptionStyle, CaptionWord };
@@ -99,6 +99,7 @@ export const Captions: React.FC<CaptionSettings> = ({
   dangerColor = "#ff4f42",
   dangerWords,
   wordColors,
+  autoColor,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -129,7 +130,12 @@ export const Captions: React.FC<CaptionSettings> = ({
 
   const pop = beat?.scale ?? 1 + 0.16 * Math.pow(1 - clamp01((t - word.s) / 0.1), 2);
   const topPct = (resolvedY - (beat?.lift ?? 0)) * 100;
-  const wordHex = colorLookup.get(text) ?? colorLookup.get(text.toUpperCase()) ?? "#ffffff";
+  const resolvedAutoColor = autoColor ?? style === "mc-pixel";
+  const wordHex =
+    colorLookup.get(text) ??
+    colorLookup.get(text.toUpperCase()) ??
+    (resolvedAutoColor ? autoKeywordColor(text) : null) ??
+    "#ffffff";
 
   if (style === "clean-sans") {
     const fontPx = Math.round((baseW / 12.2) * resolvedSize);

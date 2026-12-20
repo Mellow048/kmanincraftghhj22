@@ -33,12 +33,11 @@ This creates `projects/<slug>/` (including `media/`), sets **`1920x1080`** in `a
 3. **Build Distinct Sets & 3-Layer Shots (`SHOTS.md`):**
    - Stage **3–5 distinct locations** (`bedroom` with `DeskComputer`, `street`, `studio`/`arena`, `alley`/`void`).
    - Pass `media=[{"kind": "image"|"video", "src": "...", "layout": "card"|"fullscreen"|"split-right", ...}]` into `ShotBuilder.add_shot(...)`. Never lock onto a front-facing talking head!
-4. **TTS, Word Alignment & Multi-Chapter Mix (`SOUND.md`):**
-   - `npm run tts -- <slug> && npm run narration -- build <slug> --require-alignment`
-   - Mix `explainer_bgm_loop.wav` -> `up_sad.m4a` (struggle act) -> `up_happy.m4a` (breakout) (`npm run sound -- build <slug>`).
-5. **Stage, Preflight (Anti-Strike Gate) & Stratified Smoke Audit:**
-   - `nice -n 15 npm run stage -- <CompId>` (`preflight.py` checks fair-use `<= 7.5s` clip cap, muted audio, hybrid ratio, Law 1/2/12, zone variety!)
-   - `nice -n 15 ionice -c3 npm run smoke -- <CompId> --quick` (samples `16` keyframes across all chapters + media cutaways; or use `--shots=...` for key beats) and inspect every `out/smoke/<slug>/sheet*.png` with `read_file`.
-6. **16:9 Thumbnail (`1920x1080`) + `npm run ship` + GitHub Render:**
-   - Generate `thumbnails/thumb_<slug>.png` via `scripts/thumbnail.py` (`1920x1080`).
-   - Pass `npm run ship -- <CompId>`, push to `main`, and run `.github/workflows/render.yml`!
+4. **TTS, Word Alignment & Multi-Chapter Mix (`SOUND.md` — CI Only, Laptop Stays Idle):**
+   - Configure `sound.json` (`explainer_bgm_loop.wav` -> `up_sad.m4a` (struggle act) -> `up_happy.m4a` (breakout)).
+   - Do **NOT** synthesize TTS or build audio mixes on the laptop — GitHub Actions (`render-chunked-tts.yml`) runs `edge-tts`, alignment, and `sound.py build` automatically.
+5. **Local Static Checks & CI Smoke Audit:**
+   - Run locally: `python3 scripts/preflight.py <slug> --strict && python3 scripts/test_direction.py && npm run typecheck` (`preflight.py` checks fair-use `<= 7.5s` clip cap, muted audio, hybrid ratio, Law 1/2/12, zone variety!).
+   - Push to `main` and dispatch `.github/workflows/render-chunked-tts.yml` (`engine=edge`, `audit_only=true` — 0 NIM RPM), then inspect every downloaded `sheet*.png` with `read_file`.
+6. **16:9 Thumbnail (`1920x1080`) + Final Cloud Render:**
+   - Pass `thumb_frame` / `thumb_line1` / `thumb_line2` (or `thumbnails/thumb_<slug>.png`) via CI, fill `review.md`, and dispatch `render-chunked-tts.yml` (`audit_only=false`)!

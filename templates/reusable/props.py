@@ -55,7 +55,7 @@ def visible_bed(
         _box([0.88, 0.20, 1.22], blanket, off=[0, 0.22, -0.28]),
         _box([0.95, 0.38, 0.12], frame, off=[0, 0.0, 0.99]),
     ]
-    return _static_boxprop(at, boxes, f0=f0, facing=facing)
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["bed", "bedprop"])
 
 
 def visible_chest(
@@ -72,7 +72,7 @@ def visible_chest(
         _box([0.88 * s, 0.62 * s, 0.88 * s], "entity/chest/normal", off=[0, 0.0, 0]),
         _box([0.92 * s, 0.20 * s, 0.92 * s], "entity/chest/normal", off=[0, 0.62 * s, 0.08 * s if open_base else 0.0]),
     ]
-    return _static_boxprop(at, boxes, f0=f0, facing=facing)
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["chest"])
 
 
 def _shift_frame(f, delta: int):
@@ -140,7 +140,7 @@ def visible_vase(at, *, facing: float = 0.0, color: str = "#b06a4a", flower: boo
     if flower:
         boxes.append(_box([0.10, 0.34, 0.10], "block/poppy", off=[0, 0.60, 0]))
         boxes.append(_box([0.28, 0.18, 0.28], "block/poppy", off=[0, 0.94, 0]))
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["vase", "flower_pot"])
 
 
 def visible_letter(at, *, facing: float = 0.0) -> dict:
@@ -148,7 +148,7 @@ def visible_letter(at, *, facing: float = 0.0) -> dict:
         _box([0.52, 0.04, 0.36], "item/paper", off=[0, 0.0, 0]),
         _box([0.16, 0.03, 0.16], color="#c0392b", off=[0.06, 0.04, 0.10]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["letter", "note"])
 
 
 def visible_basket(at, *, facing: float = 0.0) -> dict:
@@ -159,7 +159,7 @@ def visible_basket(at, *, facing: float = 0.0) -> dict:
         _box([0.10, 0.14, 0.46], color="#7a5230", off=[0.26, 0.34, 0]),
         _box([0.48, 0.08, 0.10], color="#7a5230", off=[0, 0.44, 0]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["basket"])
 
 
 def visible_key(at, *, facing: float = 0.0) -> dict:
@@ -169,7 +169,7 @@ def visible_key(at, *, facing: float = 0.0) -> dict:
         _box([0.14, 0.05, 0.07], color="#e8c34a", off=[0.08, 0.0, -0.36]),
         _box([0.10, 0.05, 0.07], color="#e8c34a", off=[-0.06, 0.0, -0.24]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["key"])
 
 
 def visible_ring(at, *, facing: float = 0.0) -> dict:
@@ -180,7 +180,7 @@ def visible_ring(at, *, facing: float = 0.0) -> dict:
         _box([0.06, 0.06, 0.28], color="#e8c34a", off=[-0.11, 0.0, 0]),
         _box([0.10, 0.10, 0.10], color="#8fe3ff", off=[0, 0.06, 0.11]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["ring"])
 
 
 def visible_rope(at, *, facing: float = 0.0, length: float = 1.2) -> dict:
@@ -189,7 +189,7 @@ def visible_rope(at, *, facing: float = 0.0, length: float = 1.2) -> dict:
         _box([0.18, 0.18, 0.18], "item/lead", off=[0, 0.0, length / 2]),
         _box([0.18, 0.18, 0.18], "item/lead", off=[0, 0.0, -length / 2]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["rope"])
 
 
 def visible_ladder(at, *, facing: float = 0.0, height: float = 2.2) -> dict:
@@ -200,7 +200,7 @@ def visible_ladder(at, *, facing: float = 0.0, height: float = 2.2) -> dict:
     n = max(2, int(float(height) / 0.42))
     for i in range(n):
         boxes.append(_box([0.56, 0.08, 0.08], "block/oak_planks", off=[0, 0.22 + i * 0.42, 0]))
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["ladder"])
 
 
 def visible_mirror(at, *, facing: float = 0.0) -> dict:
@@ -208,7 +208,7 @@ def visible_mirror(at, *, facing: float = 0.0) -> dict:
         _box([0.86, 1.30, 0.10], "block/oak_planks", off=[0, 0.0, 0]),
         _box([0.66, 1.08, 0.04], "block/glass", off=[0, 0.11, 0.07]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["mirror"])
 
 
 def visible_clock(at, *, facing: float = 0.0) -> dict:
@@ -218,7 +218,7 @@ def visible_clock(at, *, facing: float = 0.0) -> dict:
         _box([0.06, 0.24, 0.03], color="#1b1612", off=[0, 0.34, 0.11]),
         _box([0.20, 0.06, 0.03], color="#1b1612", off=[0.09, 0.30, 0.11]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["clock"])
 
 
 def visible_map(at, *, facing: float = 0.0) -> dict:
@@ -227,7 +227,7 @@ def visible_map(at, *, facing: float = 0.0) -> dict:
         _box([0.74, 0.02, 0.54], "block/moss_block", off=[0, 0.05, 0]),
         _box([0.20, 0.02, 0.20], color="#c0392b", off=[0.18, 0.07, 0.10]),
     ]
-    return _static_boxprop(at, boxes, facing=facing)
+    return _static_boxprop(at, boxes, facing=facing, tags=["map"])
 
 
 def visible_paper_bird(
@@ -329,3 +329,137 @@ def visible_rose_bush(
         }
         return spec
     return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["rose", "roses", "rose_bush"])
+
+
+def visible_alarm_clock(at, *, facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Classic twin-bell red alarm clock (`BlockPropSpec`) with white dial, dark hands, and brass bells."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(sz(0.10, 0.12, 0.10), color="#3b332e", off=of(-0.18, 0.0, 0.0)),
+        _box(sz(0.10, 0.12, 0.10), color="#3b332e", off=of(0.18, 0.0, 0.0)),
+        _box(sz(0.56, 0.56, 0.24), "block/white_wool", color="#c62828", off=of(0.0, 0.10, 0.0)),
+        _box(sz(0.42, 0.42, 0.04), "block/white_wool", color="#f8f4ea", off=of(0.0, 0.17, 0.13)),
+        _box(sz(0.04, 0.18, 0.03), color="#1a1a1a", off=of(0.0, 0.36, 0.15)),
+        _box(sz(0.15, 0.04, 0.03), color="#1a1a1a", off=of(0.07, 0.36, 0.15)),
+        _box(sz(0.18, 0.12, 0.16), "block/iron_block", color="#e0a82e", off=of(-0.20, 0.64, 0.0)),
+        _box(sz(0.18, 0.12, 0.16), "block/iron_block", color="#e0a82e", off=of(0.20, 0.64, 0.0)),
+        _box(sz(0.06, 0.10, 0.06), color="#d09420", off=of(0.0, 0.66, 0.0)),
+    ]
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["alarm", "alarm_clock", "clock"])
+
+
+def visible_bucket(at, *, fill: str = "blue", facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Readable 3D bucket (hollow rim walls + optional paint/water fill + iron handle)."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    fill_colors = {"blue": "#4fa8ff", "water": "#3d8be0", "red": "#d84040", "green": "#4ec85c", "pink": "#ff8acb", "gold": "#ffd84d"}
+    boxes = [
+        _box(sz(0.62, 0.08, 0.62), "block/iron_block", color="#9fa6b0", off=of(0.0, 0.0, 0.0)),
+        _box(sz(0.62, 0.56, 0.08), "block/iron_block", color="#b4bcc6", off=of(0.0, 0.08, 0.27)),
+        _box(sz(0.62, 0.56, 0.08), "block/iron_block", color="#b4bcc6", off=of(0.0, 0.08, -0.27)),
+        _box(sz(0.08, 0.56, 0.46), "block/iron_block", color="#9fa6b0", off=of(-0.27, 0.08, 0.0)),
+        _box(sz(0.08, 0.56, 0.46), "block/iron_block", color="#9fa6b0", off=of(0.27, 0.08, 0.0)),
+        _box(sz(0.05, 0.34, 0.05), color="#5b626c", off=of(-0.32, 0.44, 0.0)),
+        _box(sz(0.05, 0.34, 0.05), color="#5b626c", off=of(0.32, 0.44, 0.0)),
+        _box(sz(0.68, 0.05, 0.05), color="#5b626c", off=of(0.0, 0.76, 0.0)),
+    ]
+    if fill != "empty":
+        tex = "block/water_still" if fill == "water" else "block/white_wool"
+        boxes.append(_box(sz(0.46, 0.14, 0.46), tex, color=fill_colors.get(fill, "#4fa8ff"), off=of(0.0, 0.44, 0.0)))
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["bucket", "paint_bucket", "paint"])
+
+
+def visible_paintbrush(at, *, paint_color: str = "#4fa8ff", facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Oversized wooden paintbrush with metal ferrule, tan bristles, and dipped paint tip."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(sz(0.14, 0.95, 0.10), "block/oak_planks", color="#b8844c", off=of(0.0, 0.0, 0.0)),
+        _box(sz(0.56, 0.14, 0.18), "block/iron_block", color="#b0b8c2", off=of(0.0, 0.95, 0.0)),
+        _box(sz(0.62, 0.22, 0.18), "block/white_wool", color="#e4c287", off=of(0.0, 1.09, 0.0)),
+        _box(sz(0.64, 0.18, 0.20), "block/white_wool", color=paint_color, off=of(0.0, 1.29, 0.0)),
+    ]
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["brush", "paintbrush", "paint"])
+
+
+def visible_frame(at, *, blank: bool = False, facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Wooden picture frame (solid sepia/grayscale picture or open hollow lamp frame when `blank=True`)."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(sz(1.40, 0.14, 0.16), "block/spruce_planks", off=of(0.0, 0.0, 0.0)),
+        _box(sz(1.40, 0.14, 0.16), "block/spruce_planks", off=of(0.0, 1.26, 0.0)),
+        _box(sz(0.14, 1.12, 0.16), "block/spruce_planks", off=of(-0.63, 0.14, 0.0)),
+        _box(sz(0.14, 1.12, 0.16), "block/spruce_planks", off=of(0.63, 0.14, 0.0)),
+    ]
+    if not blank:
+        boxes.append(_box(sz(1.12, 1.12, 0.06), "block/smooth_stone", color="#9ea2a8", off=of(0.0, 0.14, -0.02)))
+        boxes.append(_box(sz(0.58, 0.24, 0.04), "block/white_wool", color="#e6e6e6", off=of(-0.08, 0.72, 0.02)))
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["frame", "picture", "photo"])
+
+
+def visible_cake(at, *, candles: bool = True, facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Two-tier frosted birthday cake with red cherry studs and optional glowing candles."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(sz(0.96, 0.34, 0.96), "block/white_wool", color="#d8a268", off=of(0.0, 0.0, 0.0)),
+        _box(sz(0.98, 0.12, 0.98), "block/white_wool", color="#fff4f0", off=of(0.0, 0.34, 0.0)),
+        _box(sz(0.68, 0.24, 0.68), "block/white_wool", color="#fff4f0", off=of(0.0, 0.46, 0.0)),
+        _box(sz(0.14, 0.08, 0.14), "block/poppy", color="#e03030", off=of(-0.26, 0.46, 0.26)),
+        _box(sz(0.14, 0.08, 0.14), "block/poppy", color="#e03030", off=of(0.26, 0.46, -0.24)),
+    ]
+    if candles:
+        for cx, cz in ((-0.16, 0.10), (0.0, -0.10), (0.18, 0.06)):
+            boxes.append(_box(sz(0.06, 0.22, 0.06), color="#ff6fa8", off=of(cx, 0.70, cz)))
+            boxes.append(_box(sz(0.07, 0.09, 0.07), "block/jack_o_lantern", color="#ffe45c", off=of(cx, 0.92, cz)))
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["cake", "birthday_cake"])
+
+
+def visible_lamp(at, *, chain_h: float = 1.6, facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Hanging square warm sun/street lamp suspended on a dark chain cord."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(sz(0.68, 0.68, 0.68), "block/jack_o_lantern", color="#ffea85", off=of(0.0, 0.0, 0.0)),
+        _box(sz(0.76, 0.08, 0.76), color="#2d2b2a", off=of(0.0, 0.66, 0.0)),
+        _box(sz(0.76, 0.08, 0.76), color="#2d2b2a", off=of(0.0, -0.02, 0.0)),
+        _box(sz(0.08, max(0.4, chain_h), 0.08), color="#3a3d42", off=of(0.0, 0.74, 0.0)),
+    ]
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["lamp", "sun_lamp", "light"])
+
+
+def visible_plate(at, *, chipped: bool = False, facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Ceramic white dinner plate (optional chipped/crescent look with `chipped=True`)."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(sz(0.78, 0.06, 0.78), "block/white_wool", color="#f2efe4", off=of(0.0, 0.0, 0.0)),
+        _box(sz(0.56 if chipped else 0.90, 0.04, 0.10), "block/white_wool", color="#e6dfc9", off=of(-0.10 if chipped else 0.0, 0.06, 0.36)),
+        _box(sz(0.90, 0.04, 0.10), "block/white_wool", color="#e6dfc9", off=of(0.0, 0.06, -0.36)),
+        _box(sz(0.10, 0.04, 0.62), "block/white_wool", color="#e6dfc9", off=of(-0.40, 0.06, 0.0)),
+    ]
+    if not chipped:
+        boxes.append(_box(sz(0.10, 0.04, 0.62), "block/white_wool", color="#e6dfc9", off=of(0.40, 0.06, 0.0)))
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["plate", "dinner_plate", "dish"])
+
+
+def visible_swing(at, *, rope_h: float = 2.8, facing: float = 0.0, f0: int = 0, scale: float = 1.0) -> dict:
+    """Wooden plank swing seat hanging from two vertical ropes."""
+    s = float(scale)
+    sz = lambda w, h, d: [round(w * s, 3), round(h * s, 3), round(d * s, 3)]
+    of = lambda x, y, z: [round(x * s, 3), round(y * s, 3), round(z * s, 3)]
+    boxes = [
+        _box(sz(1.60, 0.12, 0.56), "block/oak_planks", off=of(0.0, 0.0, 0.0)),
+        _box(sz(0.07, rope_h, 0.07), color="#c8a870", off=of(-0.72, 0.12, 0.0)),
+        _box(sz(0.07, rope_h, 0.07), color="#c8a870", off=of(0.72, 0.12, 0.0)),
+    ]
+    return _static_boxprop(at, boxes, f0=f0, facing=facing, tags=["swing", "rope_swing"])

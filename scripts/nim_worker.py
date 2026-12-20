@@ -39,6 +39,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import os
 import re
@@ -73,10 +74,17 @@ DEFAULT_SYSTEM = (
     "If something is uncertain, say so explicitly and state what evidence is missing."
 )
 MAX_FILE_CHARS = 30000
+MAX_PLAN_CHARS = 8000
 MAX_CONTEXT_CHARS = 80000
+WORKER_MAX_WAIT_S = 15.0
 
 
 class WorkerError(RuntimeError):
+    pass
+
+
+class WorkerOfflineError(WorkerError):
+    """Worker unavailable (no key, slot unconfigured, 429 cooldown, 5xx/network outage) — exit 4 so agents proceed directly."""
     pass
 
 
@@ -164,12 +172,27 @@ def _read_context(path: Path, remaining: int) -> tuple[str, int]:
     return txt, len(txt)
 
 
-def build_messages(task: str, *, system: str = "", context_files: list[str] | None = None,
+def build_messages(task: str, *, system: str = "", plan_file: str | None = None,
+                   context_files: list[str] | None = None,
                    max_context_chars: int = MAX_CONTEXT_CHARS) -> list[dict]:
     if not task.strip():
         raise WorkerError("empty task; pass --task or --task-file")
     sections = []
     remaining = max(0, int(max_context_chars))
+    if plan_file:
+        pp = Path(plan_file)
+        if not pp.is_absolute():
+            pp = ROOT / pp
+        if not pp.is_file():
+            raise WorkerError(f"plan file not found: {pp}")
+        plan_cap = min(MAX_PLAN_CHARS, remaining)
+        ptxt, pused = _read_context(pp, plan_cap)
+        remaining = max(0, remaining - pused)
+        try:
+            plabel = str(pp.relative_to(ROOT))
+        except Exception:
+            plabel = str(pp)
+        sections.append(f"===== PROJECT PLAN: {plabel} =====\n{ptxt}")
     for raw_path in context_files or []:
         p = Path(raw_path)
         if not p.is_absolute():
@@ -224,11 +247,33 @@ def request_once(api_key: str, payload: dict, timeout: float) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def _acquire_worker_slot(slot: int, max_wait_s: float = WORKER_MAX_WAIT_S) -> float:
+    """Acquire a worker RPM slot with bounded wait (stays compatible with 2-arg mocks)."""
+    try:
+        params = inspect.signature(nrl.acquire).parameters
+        accepts_max_wait = "max_wait_s" in params or any(
+            p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()
+        )
+    except (TypeError, ValueError):
+        accepts_max_wait = False
+    if accepts_max_wait:
+        return nrl.acquire("worker", slot, max_wait_s=max_wait_s)
+    return nrl.acquire("worker", slot)
+
+
 def call_worker(api_key: str, slot: int, payload: dict, *, timeout: float = 90.0,
-                max_attempts: int = 4) -> dict:
+                max_attempts: int = 4, max_wait_s: float = WORKER_MAX_WAIT_S) -> dict:
     last_err = "unknown error"
+    saw_offline = False
+    consecutive_5xx = 0
+    consecutive_429 = 0
     for attempt in range(max_attempts):
-        nrl.acquire("worker", slot)
+        try:
+            _acquire_worker_slot(slot, max_wait_s)
+        except TimeoutError as exc:
+            raise WorkerOfflineError(
+                f"NIM worker rate-limit wait timed out on slot {slot}: {exc}"
+            ) from exc
         try:
             return request_once(api_key, payload, timeout)
         except urllib.error.HTTPError as exc:
@@ -236,13 +281,18 @@ def call_worker(api_key: str, slot: int, payload: dict, *, timeout: float = 90.0
             detail = _http_error_detail(exc)
             last_err = detail
             if code == 429 or "waitlist" in detail.lower():
+                saw_offline = True
+                consecutive_5xx = 0
+                consecutive_429 += 1
                 retry_after = 0.0
                 try:
                     retry_after = float(exc.headers.get("Retry-After") or 0)
                 except Exception:
                     retry_after = 0.0
-                delay = max(retry_after, min(45.0, 2.5 * (2 ** attempt)))
+                delay = min(60.0, max(retry_after, min(45.0, 2.5 * (2 ** attempt))))
                 nrl.penalize(slot, delay)
+                if retry_after > 15.0 or consecutive_429 >= 2:
+                    break
                 if attempt < max_attempts - 1:
                     print(f"nim worker: 429/WAITLISTED on slot {slot}, backing off {delay:.1f}s "
                           f"(attempt {attempt + 1}/{max_attempts})", file=sys.stderr, flush=True)
@@ -250,8 +300,16 @@ def call_worker(api_key: str, slot: int, payload: dict, *, timeout: float = 90.0
                     continue
                 break
             if code in (401, 403):
-                raise WorkerError(f"NIM auth failed on slot {slot}: {detail}")
+                raise WorkerError(
+                    f"NIM auth failed on slot {slot}: {detail} "
+                    f"(do this task yourself for now and tell the owner the key returned HTTP {code})"
+                )
             if 500 <= code < 600:
+                saw_offline = True
+                consecutive_429 = 0
+                consecutive_5xx += 1
+                if consecutive_5xx >= 2:
+                    break
                 delay = min(25.0, 2.5 * (2 ** attempt))
                 if attempt < max_attempts - 1:
                     print(f"nim worker: HTTP {code}, retrying in {delay:.1f}s", file=sys.stderr, flush=True)
@@ -260,7 +318,11 @@ def call_worker(api_key: str, slot: int, payload: dict, *, timeout: float = 90.0
                 break
             raise WorkerError(f"NIM API error: {detail}")
         except (TimeoutError, urllib.error.URLError, OSError) as exc:
+            saw_offline = True
+            consecutive_5xx += 1
             last_err = f"network/timeout: {type(exc).__name__}"
+            if consecutive_5xx >= 2:
+                break
             if attempt < max_attempts - 1:
                 delay = min(20.0, 2.0 * (2 ** attempt))
                 print(f"nim worker: {last_err}, retrying in {delay:.1f}s", file=sys.stderr, flush=True)
@@ -269,6 +331,8 @@ def call_worker(api_key: str, slot: int, payload: dict, *, timeout: float = 90.0
             break
         except json.JSONDecodeError as exc:
             raise WorkerError(f"invalid JSON from NIM API envelope: {exc}")
+    if saw_offline:
+        raise WorkerOfflineError(f"NIM worker unavailable after retries: {last_err}")
     raise WorkerError(f"NIM worker request failed after retries: {last_err}")
 
 
@@ -307,21 +371,50 @@ def parse_worker_response(data: dict, *, expect_json: bool = False) -> tuple[str
     return text, reasoning if isinstance(reasoning, str) else "", usage
 
 
-def resolve_slot(keys: list[str], requested: int) -> tuple[int, str]:
-    """Return (1-based slot, key) without ever logging key material."""
+def resolve_slot(keys: list[str], requested: int, *, max_wait_cooldown_s: float = 15.0) -> tuple[int, str]:
+    """Return (1-based slot, key) without ever logging key material.
+
+    Auto-selection skips cooling-down and RPM-capped slots so one rate-limited key
+    never blocks a healthy key. Fails fast with WorkerOfflineError if the pinned slot
+    (or every configured slot in auto mode) has an active cooldown > max_wait_cooldown_s.
+    """
     if not keys:
-        raise WorkerError("no NVIDIA key configured (set NVIDIA_API_KEY / NVIDIA_API_KEY_2 or gitignored .env)")
+        raise WorkerOfflineError("no NVIDIA key configured (set NVIDIA_API_KEY / NVIDIA_API_KEY_2 / NVIDIA_API_KEY_3 or gitignored .env)")
+    st = nrl.status(keys_configured=len(keys))
+    cooldowns = st["cooldowns"]
+    slot_w_rem = st["slot_worker_remaining"]
+    slot_counts = st["slot_counts"]
+    slot_roles = st["slot_role_counts"]
     if requested:
         if requested < 1 or requested > len(keys):
-            raise WorkerError(
+            raise WorkerOfflineError(
                 f"key slot {requested} is not configured; available slot(s): 1..{len(keys)} "
-                "(slot 1 = NVIDIA_API_KEY, slot 2 = NVIDIA_API_KEY_2)"
+                "(slot 1 = NVIDIA_API_KEY, slot 2 = NVIDIA_API_KEY_2, slot 3 = NVIDIA_API_KEY_3)"
             )
+        cd = float(cooldowns.get(requested) or 0.0)
+        if cd > max_wait_cooldown_s:
+            raise WorkerOfflineError(f"key slot {requested} is cooling down for ~{cd:.1f}s")
         return requested, keys[requested - 1]
     if len(keys) == 1:
+        cd = float(cooldowns.get(1) or 0.0)
+        if cd > max_wait_cooldown_s:
+            raise WorkerOfflineError(f"key slot 1 is cooling down for ~{cd:.1f}s")
         return 1, keys[0]
-    counts = nrl.recent_counts()
-    best = min(range(1, len(keys) + 1), key=lambda s: (counts.get(s, 0), s))
+    candidates = list(range(1, len(keys) + 1))
+    best = min(
+        candidates,
+        key=lambda s: (
+            1 if s in cooldowns else 0,
+            float(cooldowns.get(s) or 0.0),
+            0 if slot_w_rem.get(s, 1) > 0 else 1,
+            int(slot_roles.get(s, {}).get("worker", 0)),
+            int(slot_counts.get(s, 0)),
+            s,
+        ),
+    )
+    cd = float(cooldowns.get(best) or 0.0)
+    if cd > max_wait_cooldown_s:
+        raise WorkerOfflineError(f"all configured key slots are cooling down (soonest slot {best}: ~{cd:.1f}s)")
     return best, keys[best - 1]
 
 
@@ -350,22 +443,57 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Think-first, RPM-aware NVIDIA NIM mini-worker for the director + 2-session workflow.")
     ap.add_argument("--task", default="", help="Scoped task prompt; use '-' to read stdin")
     ap.add_argument("--task-file", default="", help="Read the scoped task prompt from a file")
+    ap.add_argument("--plan", default="", help="Attach a compact project PLAN.md before context files (keeps prompts lean & avoids re-explaining)")
     ap.add_argument("--context", action="append", default=[], metavar="PATH", help="Attach a text file as context (repeatable)")
     ap.add_argument("--system", default="", help="Optional system prompt override")
     ap.add_argument("--profile", choices=["think", "deep", "fast"], default=DEFAULT_PROFILE,
                     help="think/deep = thinking-enabled Lightning (default); fast = Bolt for trivial tasks only")
     ap.add_argument("--model", default="", help="Explicit NIM model id (overrides --profile)")
-    ap.add_argument("--slot", type=int, default=0, choices=[0, 1, 2],
-                    help="Pin to NIM key slot 1 or 2 (0 = inherit NIM_WORKER_SLOT env, else auto)")
+    ap.add_argument("--slot", type=int, default=0, choices=[0, 1, 2, 3],
+                    help="Pin to NIM key slot 1, 2, or 3 (0 = inherit NIM_WORKER_SLOT env, else auto)")
     ap.add_argument("--max-tokens", type=int, default=0,
                     help="Completion token cap (0 = auto: 4096 thinking Lightning, 1024 fast Bolt)")
     ap.add_argument("--temperature", type=float, default=0.1)
     ap.add_argument("--timeout", type=float, default=120.0)
     ap.add_argument("--max-context-chars", type=int, default=MAX_CONTEXT_CHARS)
     ap.add_argument("--json", action="store_true", dest="expect_json", help="Require the worker output to parse as JSON")
+    ap.add_argument("--status", action="store_true", help="Print secret-free worker availability + RPM budget (0 API calls) and exit 0 (ready) or 4 (offline/cooling)")
     ap.add_argument("--dry-run", action="store_true", help="Validate/build request locally without calling NIM")
     ap.add_argument("--report", action="store_true", help="Print a JSON metadata envelope to stderr")
     args = ap.parse_args()
+
+    keys = nrl.api_keys()
+    if args.status:
+        try:
+            requested_slot = args.slot or slot_from_env()
+        except WorkerError as exc:
+            print(f"NIM_WORKER_ERROR: {exc}", file=sys.stderr)
+            return 1
+        st = nrl.status(keys_configured=len(keys))
+        slot_ok = bool(keys) and (requested_slot == 0 or 1 <= requested_slot <= len(keys))
+        if not slot_ok:
+            state = "OFFLINE"
+            eff_worker_rem = 0
+        elif requested_slot:
+            cd_active = requested_slot in st["cooldowns"]
+            slot_rem = int(st["slot_worker_remaining"].get(requested_slot, 0))
+            eff_worker_rem = 0 if cd_active else min(int(st["worker_total_remaining"]), slot_rem)
+            state = "READY" if (not cd_active and eff_worker_rem > 0) else "COOLING_DOWN"
+        else:
+            usable_slots = [
+                s for s in range(1, len(keys) + 1)
+                if s not in st["cooldowns"] and int(st["slot_worker_remaining"].get(s, 0)) > 0
+            ]
+            eff_worker_rem = int(st["effective_worker_remaining"]) if usable_slots else 0
+            state = "READY" if (usable_slots and eff_worker_rem > 0) else "COOLING_DOWN"
+        slot_w_view = {s: int(st["slot_worker_remaining"].get(s, 0)) for s in range(1, len(keys) + 1)}
+        print(
+            f"WORKER_STATUS: {state} slot={requested_slot or 'auto'} keys_configured={len(keys)} "
+            f"worker_remaining={eff_worker_rem} slot_worker_remaining={slot_w_view} "
+            f"qwen_remaining={st['qwen_total_remaining']} "
+            f"slot_counts={st['slot_counts']} cooldowns={st['cooldowns']}"
+        )
+        return 0 if state == "READY" else 4
 
     task = args.task
     if args.task_file:
@@ -380,24 +508,26 @@ def main() -> int:
         model = args.model.strip() or model_for_profile(args.profile)
         max_tokens = args.max_tokens if args.max_tokens > 0 else default_max_tokens(model)
         requested_slot = args.slot or slot_from_env()
-        messages = build_messages(task, system=args.system, context_files=args.context,
+        messages = build_messages(task, system=args.system, plan_file=args.plan or None,
+                                  context_files=args.context,
                                   max_context_chars=args.max_context_chars)
     except WorkerError as exc:
         print(f"NIM_WORKER_ERROR: {exc}", file=sys.stderr)
         return 1
 
-    keys = nrl.api_keys()
     if args.dry_run:
         messages = with_budget_note(messages, requested_slot or None)
         available = [i + 1 for i in range(len(keys))]
         print(f"DRY_RUN: profile={args.profile} model={model} slot={requested_slot or 'auto'} "
               f"keys_available={available} prompt_chars={len(messages[-1]['content'])} "
               f"max_tokens={max_tokens} thinking_enabled={thinking_enabled(model)} "
-              f"budget_aware={requested_slot or 'auto'}")
+              f"budget_aware={requested_slot or 'auto'} plan={args.plan or 'none'}")
         return 0
 
+    resolved_slot = requested_slot
     try:
         slot, key = resolve_slot(keys, requested_slot)
+        resolved_slot = slot
         messages = with_budget_note(messages, slot)
         payload = build_request_payload(model, messages, max_tokens=max_tokens,
                                         temperature=args.temperature)
@@ -414,8 +544,12 @@ def main() -> int:
             retried_without_thinking = True
             data = call_worker(key, slot, thinking_disabled_retry_payload(payload), timeout=args.timeout)
             text, reasoning, usage = parse_worker_response(data, expect_json=args.expect_json)
+    except WorkerOfflineError as exc:
+        _log_worker_usage(slot=resolved_slot, profile=args.profile, model=model, ok=False, elapsed_s=0.0, reasoning_tokens=None)
+        print(f"NIM_WORKER_OFFLINE: {_safe_error(str(exc))} — skip the worker for now and do this task yourself.", file=sys.stderr)
+        return 4
     except WorkerError as exc:
-        _log_worker_usage(slot=requested_slot, profile=args.profile, model=model, ok=False, elapsed_s=0.0, reasoning_tokens=None)
+        _log_worker_usage(slot=resolved_slot, profile=args.profile, model=model, ok=False, elapsed_s=0.0, reasoning_tokens=None)
         print(f"NIM_WORKER_ERROR: {_safe_error(str(exc))}", file=sys.stderr)
         return 1
     elapsed = round(time.time() - t0, 2)

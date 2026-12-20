@@ -73,5 +73,5 @@ Study the exact rhythm of `Napoleon explained using Minecraft` (`80.9s`, `44 cut
    Even indoor throne halls and council rooms use warm sconces, `LightPool`, `GodRay`, and `overworld-day` / `overworld-golden` lighting so dark frames never exceed ~8%.
 4. **Dual-Color Captions (`y: 0.67`, `motion: "on-beat"`):**
    Highlight power/topic keywords in gold (`highlightWords`) and warnings/stakes in red (`dangerWords`: `["ALONE", "EMPTY", "WAR", "TRAP", "NEVER", "ZERO"]`).
-5. **Voice Standard ([`VOICE-AND-TTS.md`](../../docs/retention/VOICE-AND-TTS.md)):**
-   Must be **Male, Natural American / No Accent, Energetic, Young / Not Old, Not Too Serious** — use the owner-approved **cloned Chatterbox voice** (`assets/voice/clone-this-ref.mp3` via default `scripts/tts.py --engine clone`, 1.15x, ~0.04s internal pauses, 0.2s sentence pause, `<= 0.43s` pauses). Edge TTS is legacy fallback only. Run TTS on GitHub Actions.
+5. **Voice Standard ([`EDITING_AND_SOUND_DESIGN.md`](../../standards/EDITING_AND_SOUND_DESIGN.md)):**
+   Must be **Male, Natural American / No Accent, Energetic, Young / Not Old, Not Too Serious** — owner default (`2026-12-20`) is **`edge-tts`** (`en-US-GuyNeural`, `--rate=+10%`), with `--engine clone` (Chatterbox) or `--engine kokoro` as explicit opt-in fallbacks. Run TTS on GitHub Actions.

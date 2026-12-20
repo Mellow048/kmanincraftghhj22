@@ -26,8 +26,9 @@ picture does, so there is nothing to put it on before the picture is there.
 python3 scripts/sound.py list            # every mood, bed and effect, one line each
 python3 scripts/sound.py draft <film>    # a first sound.json: beds from the zones, a whoosh on each scene change
 #   …write the sheet (sections 2–5)…
-python3 scripts/sound.py build <film>    # sound.json + narration.mp3 → public/audio/<film>/mix.mp3, and a report
-python3 scripts/sound.py check <film>    # measure the mix again without rebuilding it
+# Laptop stays idle — GitHub Actions (render-chunked-tts.yml) runs:
+#   python3 scripts/sound.py build <film>  # sound.json + narration.mp3 → audio/mix.mp3, and a report
+#   python3 scripts/sound.py check <film>  # measure the mix again without rebuilding it
 ```
 
 Then point the film at the mix, in `film.tsx`:

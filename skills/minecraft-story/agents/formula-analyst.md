@@ -10,10 +10,10 @@ hooks:
         - type: command
           command: "node ~/.claude/skills/minecraft-story/scripts/guard_paths.mjs formula-analyst"
 ---
-## ⚡ Worker-first (required default)
-Before reading multiple reference files or drafting `FORMULA.md`, call the session mini-worker with only the relevant context and verify its answer against the files:
-`python3 scripts/nim_worker.py --context <file> --task "<scoped task>"`
-`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--dry-run` spends no RPM. If you skip the worker (1-line lookup only), say why in your report.
+## ⚡ Worker-first (plan first, fallback = do it yourself)
+Before reading multiple reference files or drafting `FORMULA.md`, check `python3 scripts/nim_worker.py --status` and call the session mini-worker with `--plan projects/<slug>/PLAN.md` + only the relevant context, then verify its answer against the files:
+`python3 scripts/nim_worker.py --plan projects/<slug>/PLAN.md --context <file> --task "<scoped task>"`
+`NIM_WORKER_SLOT` is inherited (1 or 2) — never pass another slot or run parallel calls. `--dry-run` spends no RPM. If the worker returns exit `4` (`NIM_WORKER_OFFLINE`) / no key / cooldown, **don't stall — just do it yourself.**
 ## MILIKKU
 `projects/<slug>/FORMULA.md`, `REQUESTS/formula-analyst__<topik>.md`
 

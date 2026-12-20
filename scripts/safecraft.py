@@ -178,7 +178,7 @@ TOPIC_CONFIGS: dict[str, dict] = {
     "in-this-town": {
         "shader": "default",
         "cameraStyle": "in-this-town",
-        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat"},
+        "captions": {"style": "mc-pixel", "y": 0.715, "size": 1.05, "letterCase": "upper", "motion": "on-beat", "autoColor": True},
         "maxCuts": 3,
         "cast": {
             "hero": {"mob": "player", "skin": "wide/itt_red", "h": 1.8},

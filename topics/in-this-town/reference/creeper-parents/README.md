@@ -19,4 +19,4 @@ A concise opening premise, familiar game behavior, physical comedy, and a visibl
 
 ## Structural warning
 
-The owner later noted that *Enderman Parents* felt too similar to this story. Do not reuse the odd child in a mob town → awkward parent rule → night player raid → child intervenes → parent sacrifice sequence. A new pitch should change the story engine, stakes, setting, and ending—not only the mob skin. See [`docs/retention/WHY-THE-3-HITS-BLEW-UP.md`](../../../../docs/retention/WHY-THE-3-HITS-BLEW-UP.md).
+The owner later noted that *Enderman Parents* felt too similar to this story. Do not reuse the odd child in a mob town → awkward parent rule → night player raid → child intervenes → parent sacrifice sequence. A new pitch should change the story engine, stakes, setting, and ending—not only the mob skin. See [`references/InThisTown/REFERENCE_ANALYSIS.md`](../../../../references/InThisTown/REFERENCE_ANALYSIS.md).

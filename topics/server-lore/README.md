@@ -7,7 +7,8 @@ Tell a short third-person story about a player with one clear emotional goal and
 ## Start here
 
 ```bash
-npm run new -- "He Kept Digging Straight Down" --topic server-lore
+npm run beat -- new "He Kept Digging Straight Down" --topic server-lore   # recommended (compact story.py + PLAN.md)
+# or raw builders: npm run new -- "He Kept Digging Straight Down" --topic server-lore
 ```
 
 ## Reference Blueprint (`He Kept Digging STRAIGHT DOWN..`)
@@ -27,7 +28,7 @@ npm run new -- "He Kept Digging Straight Down" --topic server-lore
 1. [`SCRIPT.md`](SCRIPT.md) — 7-beat third-person spine and plain-English voice rules.
 2. [`REFERENCE-SCRIPTS.md`](REFERENCE-SCRIPTS.md) — reference transcript study + the older wholesome-SMP references as secondary.
 3. [`SHOTS.md`](SHOTS.md) — camera/blocking grammar (repeated dig montage, scale, night calls, bedrock quiet, reversal).
-4. Run `nice -n 15 npm run stage -- <slug>` -> `nice -n 15 ionice -c3 npm run smoke -- <slug>` -> inspect **every** `out/smoke/<slug>/sheet*.png` against `narration.md` until **100/100**, then `python3 scripts/ship_check.py <slug>`.
+4. Run local static checks (`python3 scripts/preflight.py <slug> --strict && python3 scripts/test_direction.py && npm run typecheck`), push to `main`, dispatch `.github/workflows/render-chunked-tts.yml` (`engine=edge`, `audit_only=true` — **laptop stays idle**, no local TTS/mix/smoke/render!), then inspect **every** downloaded `sheet*.png` against `narration.md` until **100/100**, fill `review.md`, and run `audit_only=false`.
 
 ## Hard Rules
 - **Vanilla faces only.** Never rely on painted expression overlays; act with head/body motion, pose, camera cuts, held props, lava/bedrock/particles and lighting. Keep `expr` acts if a gate requires them, but the picture must read without them.

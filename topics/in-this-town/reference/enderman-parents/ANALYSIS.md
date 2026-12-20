@@ -4,7 +4,7 @@
 
 - **Length:** `105.6s` (1:45)
 - **Measured export properties (`scripts/film-metrics.py`):** `1080x1920`; 50 detected cuts (`0.47/s`); median shot **2.03s**; longest detected shot **4.5s**; longest sampled still **0.7s**; 0.0% flat frames; 2.4% dark frames; 99.9% caption coverage; start/mid/end luma **121.6 / 93.0 / 86.8**; opening detail **67.7**.
-- **Preserved files:** [`source/`](source/) (film, kit, world, scenes, narration, timing and sound sheets); [`contact-sheet-one-frame-per-shot.jpg`](contact-sheet-one-frame-per-shot.jpg); [`shot-log.md`](shot-log.md); [delivered MP4](../../Topics/InThisTown/reference/never-seen-my-mums-face/in-this-town-i-have-never-seen-my-mums-face.mp4).
+- **Preserved files:** [`source/`](source/) (film, kit, world, scenes, narration, timing and sound sheets); [`contact-sheet-one-frame-per-shot.jpg`](contact-sheet-one-frame-per-shot.jpg); [`shot-log.md`](shot-log.md); [delivered MP4](in-this-town-i-have-never-seen-my-mums-face.mp4).
 
 ## What is visible in the film and source
 
@@ -20,4 +20,4 @@ A single strong question, vertical scale, visual clues, and a reveal that can be
 
 ## Structural warning
 
-The owner specifically observed that this film's structure resembled *Creeper Parents*. Keep the distinction between transferable craft (visible plants, physical actions, a silent reveal) and reusable plot (a mob-family premise, the same rejection-to-love turn, the same raid and sacrifice). Repeating the latter with a different mob is not a fresh story. No evidence in this archive establishes a platform “reused content” penalty. See the cross-video caveats in [`docs/WHY-THE-3-HITS-BLEW-UP.md`](../../docs/WHY-THE-3-HITS-BLEW-UP.md).
+The owner specifically observed that this film's structure resembled *Creeper Parents*. Keep the distinction between transferable craft (visible plants, physical actions, a silent reveal) and reusable plot (a mob-family premise, the same rejection-to-love turn, the same raid and sacrifice). Repeating the latter with a different mob is not a fresh story. No evidence in this archive establishes a platform “reused content” penalty. See [`references/InThisTown/REFERENCE_ANALYSIS.md`](../../../../references/InThisTown/REFERENCE_ANALYSIS.md).

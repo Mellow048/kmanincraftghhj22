@@ -9,10 +9,11 @@ subjects, one word of caption at a time (`y: 0.715`), [`InThisTownMusic.aac`](..
 ## Start here
 
 ```bash
-npm run new -- "In This Town, Nobody Rang the Bell" --topic in-this-town
+npm run beat -- new "In This Town, Nobody Rang the Bell" --topic in-this-town   # recommended (compact story.py + PLAN.md)
+# or raw builders: npm run new -- "In This Town, Nobody Rang the Bell" --topic in-this-town
 ```
 
-That scaffolds `projects/<slug>/` with `wide/itt_red`, `InThisTownMusic.aac`, `cameraStyle: "in-this-town"`, and continuous `cam_director.py` framing. Follow [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md) and [`DIRECTING.md`](../../docs/retention/DIRECTING.md) from premise to still inspection.
+That scaffolds `projects/<slug>/` with `wide/itt_red`, `InThisTownMusic.aac`, `cameraStyle: "in-this-town"`, and continuous `cam_director.py` framing. Follow [`CAMERA-CHOREOGRAPHY.md`](../../docs/retention/CAMERA-CHOREOGRAPHY.md) and [`CAMERA_DIRECTION.md`](../../standards/CAMERA_DIRECTION.md) from premise to still inspection.
 
 ## Approved references
 
@@ -35,10 +36,10 @@ goes into a new one.
 >
 > **Critical Rework Audit (Show Don't Tell + Object/Place Focus + 100/100 Gate):**
 > 1. **Zero Plot Copying & Zero 30s Documentary Stalls:** Never clone beats from reference transcripts — hit the weird rule + personal stakes inside `0–8s`.
-> 2. **Show, Don't Just Narrate & 100/100 Match ([STORYTELLING-MAP.md](../../docs/retention/STORYTELLING-MAP.md)):** Pass the **Muted Video Test** and **100/100 Narration-to-Video Gate**. **Ban mismatches:** if every frame does not qualify **100/100** against `narration.md` (`preflight.py --strict`, `mcq.py gate`, frame inspection), **DO NOT render** — fix first! Never use `carry` without `baby` (it crosses empty arms inward — use `hold`).
-> 3. **Focus on Named Places/Objects & Natural Eyelines ([STORYTELLING-MAP.md](../../docs/retention/STORYTELLING-MAP.md)):** When narration names a place or object (*golem*, *trees/forest*, *cat*, *bucket*, *door*), point the camera directly at **that place or object** (`subject={"at": ...}` / `sub_shots` / `wide`), NOT locked on a speaker. Let characters look naturally at their partner (`"look": "girl"`), interactive object (`"look": [x,y,z]`), or walking path — NEVER spam `"look": "cam"` across non-closeup shots AND never let frontal characters face completely away (`BACK_TO_CAMERA`).
+> 2. **Show, Don't Just Narrate & 100/100 Match ([NARRATION_VISUAL_ALIGNMENT.md](../../standards/NARRATION_VISUAL_ALIGNMENT.md)):** Pass the **Muted Video Test** and **100/100 Narration-to-Video Gate**. **Ban mismatches:** if every frame does not qualify **100/100** against `narration.md` (`preflight.py --strict`, `mcq.py gate`, frame inspection), **DO NOT render** — fix first! Never use `carry` without `baby` (it crosses empty arms inward — use `hold`).
+> 3. **Focus on Named Places/Objects & Natural Eyelines ([NARRATION_VISUAL_ALIGNMENT.md](../../standards/NARRATION_VISUAL_ALIGNMENT.md)):** When narration names a place or object (*golem*, *trees/forest*, *cat*, *bucket*, *door*), point the camera directly at **that place or object** (`subject={"at": ...}` / `sub_shots` / `wide`), NOT locked on a speaker. Let characters look naturally at their partner (`"look": "girl"`), interactive object (`"look": [x,y,z]`), or walking path — NEVER spam `"look": "cam"` across non-closeup shots AND never let frontal characters face completely away (`BACK_TO_CAMERA`).
 > 4. **Ban Reusing One Plaza (`2–3 max`) & Ban Cast Popping (`CAST_POP`):** Villages are large! Stage distinct neighborhoods (`12–16m` apart) or isolated `.voxel.json` sets. Returning to a spot `2–3` times max depends on the scene — NEVER trap `35s+` in one plaza, NEVER teleport actors between non-cut shots, and NEVER enable/disable characters on camera!
-> 5. **Mandatory Full-Shot Self-Audit (`npm run smoke`), Only Players Crouch & Honest Sad Music:** Before `ship_check.py`, run `npm run smoke -- <slug>` and visually inspect **every generated `out/smoke/<slug>/sheet*.png`** against `narration.md` until **100/100** (fix missing props, awkward looks, tiny items, or wall clipping yourself — zero user babysitting). Never make non-player mobs `crouch` (only players crouch!), hide Piglin default swords with `"unarmed": True`, and **ALWAYS switch `sound.json` to `assets/music/in_this_town_sad.m4a` (`"loop": false`) whenever a sad, rejection, or tearful mercy turn happens!**
+> 5. **Mandatory Full-Shot Self-Audit (CI Only — Laptop Stays Idle!), Only Players Crouch & Honest Sad Music:** Before final render, run local static checks (`preflight.py --strict`, `test_direction.py`, `npm run typecheck`), dispatch `render-chunked-tts.yml` (`engine=edge`, `audit_only=true`), and visually inspect **every downloaded `sheet*.png`** against `narration.md` until **100/100** (fix missing props, awkward looks, tiny items, or wall clipping yourself — zero user babysitting). Never make non-player mobs `crouch` (only players crouch!), hide Piglin default swords with `"unarmed": True`, and **ALWAYS switch `sound.json` to `assets/music/in_this_town_sad.m4a` (`"loop": false`) whenever a sad, rejection, or tearful mercy turn happens!**
 
 - **Loves (Primary Story Engine):**
   1. **Immediate Weird Rule + Personal Stakes (`0–10s`):** Relatable social/life supernatural rule hitting the protagonists right away (never lecture background townspeople trivia for 30s).
@@ -58,7 +59,7 @@ body/camera/light/props, never painted expression overlays.
 
 ## Reading path
 
-1. **After routing from [`AGENTS.md`](../../AGENTS.md), read [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md) FIRST (canonical story/idea standard + reference floor + Earned Ending Ledger), then [`MASTERPROMPT.md`](MASTERPROMPT.md) and this topic guide**, plus [`STORYTELLING-MAP.md`](../../docs/retention/STORYTELLING-MAP.md) & [`CAMERA-MAP.md`](../../docs/retention/CAMERA-MAP.md) (always build a touching, wholesome story with a genuinely earned ending — never spam `"nobody knows why"` and never force a happy ending).
+1. **After routing from [`AGENTS.md`](../../AGENTS.md), read [`WHOLESOME-STORY-CRAFT.md`](../../docs/retention/WHOLESOME-STORY-CRAFT.md) FIRST (canonical story/idea standard + reference floor + Earned Ending Ledger), then [`MASTERPROMPT.md`](MASTERPROMPT.md) and this topic guide**, plus [`STORY_BEATS_AND_TWISTS.md`](../../references/InThisTown/STORY_BEATS_AND_TWISTS.md), [`NARRATION_VISUAL_ALIGNMENT.md`](../../standards/NARRATION_VISUAL_ALIGNMENT.md), & [`CAMERA_DIRECTION.md`](../../standards/CAMERA_DIRECTION.md) (always build a touching, wholesome story with a genuinely earned ending — never spam `"nobody knows why"` and never force a happy ending).
 2. **Study [`reference/README.md`](reference/README.md)** (especially [`reference/nobody-can-touch-me/`](reference/nobody-can-touch-me/README.md) for current 11-zone `McShort` `sets/` + `anim/build_autokey.py` patterns).
 3. **For production stages**, use [`SCRIPT.md`](SCRIPT.md) for story writing, [`SHOTS.md`](SHOTS.md) for visual rhythm, and [`SOUND.md`](SOUND.md) for `assets/music/InThisTownMusic.aac` + `in_this_town_sad.m4a` audio mixing.
 
@@ -69,7 +70,7 @@ These apply to a film that declares `topic: "in-this-town"`, and to nothing else
 | Requirement | In This Town Standard |
 |---|---|
 | Length | `60–176 s` (**never over `178 s`**, YouTube Shorts cap is `3:00`) |
-| Camera | Calm purposeful 3D choreography via `CAMERA-MAP.md` (no `BACK_TO_CAMERA`, no `look: "cam"` spam, no unmotivated `dutch` rolls or dizzy `66°` spins; `2.0–3.8s` beats) |
+| Camera | Calm purposeful 3D choreography via [`CAMERA_DIRECTION.md`](../../standards/CAMERA_DIRECTION.md) (no `BACK_TO_CAMERA`, no `look: "cam"` spam, no unmotivated `dutch` rolls or dizzy `66°` spins; `2.0–3.8s` beats) |
 | Narration | Past tense, first person, plain 9-year-old sentences (~220–265 WPM, pauses `<= 0.43 s`); visuals **literally show every noun/action on screen** |
 | Captions | `mc-pixel` bitmap (`y: 0.715`, uppercase) |
 | Opening & Ending | First three words `"In this town,"` over living world -> final line delivers the emotional payoff + peaceful `fadeBlack` (NEVER interrupt an emotional climax with `"Like and subscribe"` bell spam) |
@@ -115,8 +116,8 @@ The first film in this cut is `in-this-town-same-face`: 14 beats, 57 shots, 441 
 
 1. `npm run new -- "In This Town, …" --topic in-this-town`.
 2. Write the premise: **1 weird rule + ticking consequence + deep human arc (hurt, betrayal, sacrifice, healing)**. Avoid generic vanilla MC trivia (*"Piglins like gold"*).
-3. Write `projects/<slug>/narration.md` (1 line = 1 shot, past-tense 1st person, plain visual clauses, `60–176s` total, seamless `"And that's why"` / reveal ending).
-4. Build sets (`build_sets.py`), choreography (`build_autokey.py` w/ `"compose": {"see": [...]}`), then run **cloned Chatterbox TTS** (default `scripts/tts.py <slug>`, never Edge TTS) + forced alignment (`npm run narration -- build <slug> --require-alignment`) + sound (`npm run sound -- build <slug>`) **on GitHub Actions** (`render-chunked-tts.yml` / `tts.yml`; DO NOT render or synthesize on the laptop, even on arena.ai). Run local static stage + gate (`npm run stage -- <slug>`), verify (`npm run typecheck && npm run check`), dispatch final render on GitHub Actions (`render.yml`), and deliver video + thumbnail (`scripts/thumbnail.py`). CI runs smoke sheets, `ci_gate.py`, and the Qwen second critic (`scripts/nim_critic.py`) before render.
+3. Write `projects/<slug>/narration.md` (1 line = 1 shot, past-tense 1st person, plain visual clauses, `60–176s` total, seamless payoff ending). Check beat shape & pace with `npm run check:itt -- projects/<slug>/narration.md`.
+4. Build sets (`build_sets.py`), choreography (`build_autokey.py`), then run local static checks (`python3 scripts/preflight.py <slug> --strict && python3 scripts/test_direction.py && npm run typecheck`). Push to `main` and dispatch `.github/workflows/render-chunked-tts.yml` (`engine=edge`, `audit_only=true` — **laptop stays idle**, CI runs `edge-tts`, alignment, `sound.py build`, `stage_composition.py`, and `smoke_render.mjs` with `0` NIM RPM!). Inspect every downloaded `sheet*.png` tile, fill `review.md`, and dispatch the final render (`audit_only=false`).
 
 ## Folder guide
 

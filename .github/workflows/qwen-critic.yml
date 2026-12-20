@@ -48,7 +48,7 @@ jobs:
           SLUG: ${{ inputs.slug }}
         run: |
           if [ ! -f "projects/$SLUG/audio/words.json" ]; then
-            echo "::error::projects/$SLUG/audio/words.json is missing; this standalone workflow needs committed TTS/alignment. Use render-chunked-tts.yml with audit_only=true for fresh alignment + smoke + Qwen."
+            echo "::error::projects/$SLUG/audio/words.json is missing; this standalone workflow needs committed TTS/alignment. Use render-chunked-tts.yml with audit_only=true (add -f run_qwen=true if you want Qwen during the draft pass)."
             exit 1
           fi
 
@@ -69,6 +69,7 @@ jobs:
           SLUG: ${{ inputs.slug }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_API_KEY_2: ${{ secrets.NVIDIA_API_KEY_2 }}
+          NVIDIA_API_KEY_3: ${{ secrets.NVIDIA_API_KEY_3 }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/nim_critic.py "$SLUG"
 

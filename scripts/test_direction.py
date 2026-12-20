@@ -1764,10 +1764,10 @@ def fixture_fast_worker_and_limits(tmp: Path) -> None:
         "worker_shared_rpm_budget_is_safe",
         nrl.KEY_RPM_HARD == 28
         and nrl.ROLE_LIMITS["qwen"]["rpm"] == 25
-        and nrl.ROLE_LIMITS["worker"]["rpm"] == 16
+        and nrl.ROLE_LIMITS["worker"]["rpm"] == 24
         and nrl.ROLE_LIMITS["worker"]["per_key_rpm"] == 8
         and nrl.KEY_RPM_HARD < 30
-        and nrl.ROLE_LIMITS["worker"]["per_key_rpm"] * 2 == nrl.ROLE_LIMITS["worker"]["rpm"],
+        and nrl.ROLE_LIMITS["worker"]["per_key_rpm"] * len(nrl.KEY_ENV_NAMES) == nrl.ROLE_LIMITS["worker"]["rpm"],
     )
     limit_dir = tmp / "nim-limits"
     nrl.acquire("worker", 1, state_dir=limit_dir)
@@ -2171,6 +2171,967 @@ def fixture_beatkit_and_gate_text_clip(tmp: Path) -> None:
         nw.ROOT = orig_nw_root
 
 
+def fixture_gary_upgrades_and_anti_monotony(tmp: Path) -> None:
+    """Verify 8 new story props (valid fx textures), WORLD_MONOTONY, STATIC_MANNEQUIN_RUN, CALLBACK_MISSING, expanded noun/motion locks, autoColor captions, and compact Gary study."""
+    _ = tmp
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import beatkit
+    import mc_fx_textures
+    import prefabs
+
+    valid_fx = set(mc_fx_textures.KEYS)
+    prop_fns = [
+        prefabs.visible_alarm_clock,
+        prefabs.visible_bucket,
+        prefabs.visible_paintbrush,
+        prefabs.visible_frame,
+        prefabs.visible_cake,
+        prefabs.visible_lamp,
+        prefabs.visible_plate,
+        prefabs.visible_swing,
+    ]
+    bad_tex: list[str] = []
+    for fn in prop_fns:
+        spec = fn([1.0, 0.0, 2.0])
+        if not spec.get("boxes") or not spec.get("tags") or not spec.get("path"):
+            bad_tex.append(f"{fn.__name__}:missing_fields")
+        for bx in spec["boxes"]:
+            t = bx.get("tex")
+            if t and t not in valid_fx:
+                bad_tex.append(f"{fn.__name__}:{t}")
+    _report("gary_story_props_valid_and_staged_textures", not bad_tex, str(bad_tex))
+
+    slop_film = beatkit.BeatFilm(
+        title="Slop Test",
+        topic="in-this-town",
+        premise="x",
+        cost_act="y",
+        payoff="z",
+        cast={"hero": "itt_hero", "friend": "itt_girl"},
+        scenes={"only": beatkit.SceneSpec("organic_village")},
+        setup_payoff=[],
+        beats=[
+            beatkit.Beat("In this town, nobody owns a bucket.", "only", beatkit.talk("hero")),
+            beatkit.Beat("The alarm clock rang loudly.", "only", beatkit.talk("hero", to="friend")),
+            beatkit.Beat("I held the cake up high.", "only", beatkit.stare("hero", "friend")),
+            beatkit.Beat("I climbed the wall and threw a plate.", "only", beatkit.talk("hero")),
+            beatkit.Beat("I looked at the lamp on the swing.", "only", beatkit.react("hero", "wave")),
+            beatkit.Beat("I saw a photo in a frame with a paintbrush.", "only", beatkit.react("hero", "nod")),
+            beatkit.Beat("A skeleton walked right past us.", "only", beatkit.react("hero", "shrug")),
+            beatkit.Beat("We cheered all night.", "only", beatkit.cheer(["hero", "friend"])),
+        ],
+    )
+    errs, _warns = beatkit.validate_film(slop_film)
+    je = "\n".join(errs)
+    expected_codes = (
+        "WORLD_MONOTONY",
+        "STATIC_MANNEQUIN_RUN",
+        "CALLBACK_MISSING",
+        "MISSING_VISUAL_NOUN 'alarm_clock'",
+        "MISSING_VISUAL_NOUN 'cake'",
+        "MISSING_VISUAL_NOUN 'plate'",
+        "MISSING_VISUAL_NOUN 'lamp'",
+        "MISSING_VISUAL_NOUN 'swing'",
+        "MISSING_VISUAL_NOUN 'frame'",
+        "MISSING_VISUAL_NOUN 'paintbrush'",
+        "MISSING_VISUAL_MOB 'skeleton'",
+        "MOTION_MISMATCH",
+    )
+    missing_codes = [c for c in expected_codes if c not in je]
+    _report("beatkit_mechanical_gates_block_monotony_and_mismatch", not missing_codes, f"missing={missing_codes} errs={errs}")
+
+    # Negation check: beat 01 says "nobody owns a bucket" (no negation regex directly before bucket? verify no crash / check real negation)
+    neg_film = beatkit.BeatFilm(
+        title="Neg Test",
+        topic="in-this-town",
+        premise="x",
+        cost_act="y",
+        payoff="z",
+        cast={"hero": "itt_hero"},
+        scenes={"a": beatkit.SceneSpec("organic_village"), "b": beatkit.SceneSpec("town_porch")},
+        setup_payoff=[("lamp", "sun"), ("plate", "moon")],
+        beats=[
+            beatkit.Beat("In this town, there is no bucket anywhere.", "a", beatkit.react("hero", "wave")),
+            beatkit.Beat("I held a blue bucket.", "b", beatkit.react("hero", "present"), props=["bucket"]),
+            beatkit.Beat("I picked up a paintbrush.", "b", beatkit.pickup("hero", "paper"), props=["paintbrush"]),
+        ],
+    )
+    nerrs, _nwarns = beatkit.validate_film(neg_film)
+    _report("beatkit_negation_and_new_props_pass_cleanly", not nerrs, str(nerrs))
+
+    cap_beat_ts = (ROOT / "src/minecraft/caption-beat.ts").read_text(encoding="utf-8")
+    cap_tsx = (ROOT / "src/minecraft/Captions.tsx").read_text(encoding="utf-8")
+    ref_ok = (ROOT / "topics/in-this-town/reference/gary-overslept/ANALYSIS.md").is_file()
+    ref_readme = (ROOT / "topics/in-this-town/reference/README.md").read_text(encoding="utf-8")
+    _report(
+        "captions_autocolor_and_gary_reference_wired",
+        "autoKeywordColor" in cap_beat_ts
+        and "autoColor" in cap_tsx
+        and ref_ok
+        and "gary-overslept/ANALYSIS.md" in ref_readme,
+    )
+
+
+def fixture_amnesia_proof_worker_and_ratelimit(tmp: Path) -> None:
+    """Verify cross-role RPM starvation fix, worker --plan/--status/exit-4 offline fallback, beatkit newcomer & multi-prop fixes, PLAN.md scaffolding, and laptop-idle doc alignment."""
+    import io
+    import time as _time
+    import urllib.error
+    import beatkit
+    import new_short
+    import nim_ratelimit as nrl
+    import nim_worker as nw
+
+    # 1. Cross-role starvation fix: 20 Qwen calls on slot 1 must NOT starve worker on slot 2!
+    lim_dir = tmp / "nrl-cross-role"
+    lim_dir.mkdir(parents=True, exist_ok=True)
+    now = _time.time()
+    seeded_state = {
+        "version": 1,
+        "keys": {
+            "1": {"qwen": [now - 10.0 + i * 0.1 for i in range(20)]},
+            "2": {},
+        },
+        "cooldowns": {},
+    }
+    (lim_dir / "state.json").write_text(json.dumps(seeded_state), encoding="utf-8")
+    waited = nrl.acquire("worker", 2, state_dir=lim_dir)
+    st = nrl.status(state_dir=lim_dir)
+    _report(
+        "ratelimit_qwen_on_slot1_does_not_starve_worker_on_slot2",
+        waited < 0.5
+        and st["slot_counts"].get(1) == 20
+        and st["slot_counts"].get(2) == 1
+        and st["role_counts"].get("qwen") == 20
+        and st["role_counts"].get("worker") == 1
+        and st["worker_total_remaining"] == 23
+        and st["qwen_total_remaining"] == 5
+        and "nvapi-" not in json.dumps(st).lower(),
+        f"waited={waited} st={st}",
+    )
+
+    # Hard per-key ceiling still blocks combined roles on slot 1 once slot 1 reaches KEY_RPM_HARD=28.
+    orig_sleep = nrl.time.sleep
+    slept = {"n": 0}
+    try:
+        cap_dir = tmp / "nrl-hard-cap"
+        cap_dir.mkdir(parents=True, exist_ok=True)
+        now2 = _time.time()
+        cap_state = {
+            "version": 1,
+            "keys": {
+                "1": {
+                    "qwen": [now2 - 5.0 + i * 0.05 for i in range(21)],
+                    "worker": [now2 - 5.0 + i * 0.05 for i in range(7)],
+                }
+            },
+            "cooldowns": {},
+        }
+        (cap_dir / "state.json").write_text(json.dumps(cap_state), encoding="utf-8")
+
+        class _StopSleep(Exception):
+            pass
+
+        def fake_sleep(_secs: float) -> None:
+            slept["n"] += 1
+            raise _StopSleep()
+
+        nrl.time.sleep = fake_sleep
+        blocked = False
+        try:
+            nrl.acquire("worker", 1, state_dir=cap_dir)
+        except _StopSleep:
+            blocked = True
+        _report(
+            "ratelimit_hard_per_key_28_still_enforced_across_roles",
+            blocked and slept["n"] == 1,
+            f"blocked={blocked} slept={slept['n']}",
+        )
+    finally:
+        nrl.time.sleep = orig_sleep
+
+    # 2. nim_worker --plan injection + truncation cap + WorkerOfflineError classification
+    plan_p = tmp / "PLAN.md"
+    plan_p.write_text("# Test Plan\n" + ("goal " * 3000), encoding="utf-8")
+    ctx_p = tmp / "ctx.txt"
+    ctx_p.write_text("CTX_MARKER", encoding="utf-8")
+    msgs = nw.build_messages("Check story", plan_file=str(plan_p), context_files=[str(ctx_p)])
+    user_body = msgs[1]["content"]
+    _report(
+        "worker_plan_injected_before_context_and_capped",
+        "PROJECT PLAN:" in user_body
+        and "CONTEXT:" in user_body
+        and user_body.index("PROJECT PLAN:") < user_body.index("CONTEXT:")
+        and "truncated" in user_body
+        and len(user_body) < 12000,
+        f"len={len(user_body)}",
+    )
+
+    no_key_offline = False
+    try:
+        nw.resolve_slot([], 0)
+    except nw.WorkerOfflineError:
+        no_key_offline = True
+    slot_missing_offline = False
+    try:
+        nw.resolve_slot(["only-one"], 2)
+    except nw.WorkerOfflineError:
+        slot_missing_offline = True
+    _report(
+        "worker_missing_key_or_slot_raises_offline",
+        no_key_offline and slot_missing_offline,
+        f"no_key={no_key_offline} slot_missing={slot_missing_offline}",
+    )
+
+    orig_req, orig_acq, orig_pen, orig_wsleep = nw.request_once, nw.nrl.acquire, nw.nrl.penalize, nw.time.sleep
+    wcalls = {"n": 0}
+    try:
+        nw.nrl.acquire = lambda _r, _s: 0.0
+        nw.nrl.penalize = lambda _s, _d: None
+        nw.time.sleep = lambda _s: None
+
+        def fake_w503(_k, _p, _t):
+            wcalls["n"] += 1
+            raise urllib.error.HTTPError(nw.NIM_URL, 503, "Service Unavailable", {}, io.BytesIO(b"down"))
+
+        nw.request_once = fake_w503
+        got_503_offline = False
+        try:
+            nw.call_worker("dummy", 1, {"model": "x"}, max_attempts=4)
+        except nw.WorkerOfflineError:
+            got_503_offline = True
+        _report(
+            "worker_503_fast_fails_as_offline_in_two_calls",
+            got_503_offline and wcalls["n"] == 2,
+            f"offline={got_503_offline} calls={wcalls['n']}",
+        )
+
+        wcalls["n"] = 0
+        def fake_w429(_k, _p, _t):
+            wcalls["n"] += 1
+            raise urllib.error.HTTPError(nw.NIM_URL, 429, "Too Many Requests", {}, io.BytesIO(b"rate limited"))
+
+        nw.request_once = fake_w429
+        got_429_offline = False
+        try:
+            nw.call_worker("dummy", 1, {"model": "x"}, max_attempts=2)
+        except nw.WorkerOfflineError:
+            got_429_offline = True
+        _report("worker_429_exhaustion_raises_offline", got_429_offline and wcalls["n"] == 2)
+
+        wcalls["n"] = 0
+        def fake_w400(_k, _p, _t):
+            wcalls["n"] += 1
+            raise urllib.error.HTTPError(nw.NIM_URL, 400, "Bad Request", {}, io.BytesIO(b"bad"))
+
+        nw.request_once = fake_w400
+        got_400_plain = False
+        try:
+            nw.call_worker("dummy", 1, {"model": "x"}, max_attempts=2)
+        except nw.WorkerOfflineError:
+            got_400_plain = False
+        except nw.WorkerError:
+            got_400_plain = True
+        _report("worker_400_stays_hard_worker_error", got_400_plain and wcalls["n"] == 1)
+    finally:
+        nw.request_once, nw.nrl.acquire, nw.nrl.penalize, nw.time.sleep = orig_req, orig_acq, orig_pen, orig_wsleep
+
+    # 3. BeatKit newcomer mid-scene bug fix + multi-prop X offset fix
+    film_new = beatkit.BeatFilm(
+        title="Newcomer Props Test",
+        topic="in-this-town",
+        premise="x",
+        cost_act="y",
+        payoff="z",
+        cast={"hero": "itt_hero", "newcomer": "itt_girl"},
+        scenes={"a": beatkit.SceneSpec("organic_village"), "b": beatkit.SceneSpec("town_porch")},
+        setup_payoff=[("lamp", "dawn"), ("bucket", "well")],
+        beats=[
+            beatkit.Beat("In this town, I carry a lamp and a bucket.", "a", beatkit.walk("hero"), props=["lamp", "bucket"]),
+            beatkit.Beat("I talked to a friend in the lane.", "a", beatkit.talk("hero", to="newcomer")),
+            beatkit.Beat("I ran home.", "b", beatkit.run("hero")),
+        ],
+    )
+    ak_code = beatkit._generate_autokey_py("newcomer-props-test", film_new)
+    _report(
+        "beatkit_newcomer_not_assigned_prev_and_props_offset",
+        'if \'hero\' in _d["figs"]: _d["figs"][\'hero\']["at"] = "prev"' in ak_code
+        and 'if \'newcomer\' in _d["figs"]: _d["figs"][\'newcomer\']["at"] = "prev"' not in ak_code
+        and '- 0.41' in ak_code
+        and '+ 0.45' in ak_code,
+        ak_code[:1200],
+    )
+
+    # 4. PLAN_TEMPLATE scaffolding (never overwrites existing PLAN.md)
+    pdir = tmp / "plan-scaffold"
+    pdir.mkdir(parents=True, exist_ok=True)
+    beatkit._write_plan_template(pdir, "Sample Film", "in-this-town")
+    plan_txt = (pdir / "PLAN.md").read_text(encoding="utf-8")
+    (pdir / "PLAN.md").write_text("KEEP_ME", encoding="utf-8")
+    new_short.write_plan_template(pdir, "Overwrite Attempt", "in-this-town")
+    _report(
+        "plan_template_scaffolds_and_preserves_existing",
+        "Sample Film" in plan_txt
+        and "plan-scaffold" in plan_txt
+        and "NIM_WORKER_OFFLINE" in plan_txt
+        and "skip_qwen=true" in plan_txt
+        and (pdir / "PLAN.md").read_text(encoding="utf-8") == "KEEP_ME",
+    )
+
+    # 5. Doc alignment: no laptop-render contradictions in skill docs & new_short.py; exit-4 fallback present
+    skill_md = (ROOT / "skills/minecraft-story/SKILL.md").read_text(encoding="utf-8")
+    rules_md = (ROOT / "skills/minecraft-story/RULES.md").read_text(encoding="utf-8")
+    new_short_py = (ROOT / "scripts/new_short.py").read_text(encoding="utf-8")
+    agents_md = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    wf_md = (ROOT / "docs/retention/DIRECTOR-WORKER-WORKFLOW.md").read_text(encoding="utf-8")
+    mini_md = (ROOT / "skills/mini-worker/SKILL.md").read_text(encoding="utf-8")
+    _report(
+        "docs_laptop_idle_plan_first_and_self_critique_aligned",
+        "npm run tts" not in skill_md
+        and "npm run smoke -- <slug>" not in skill_md
+        and "npm run smoke -- <slug>" not in rules_md
+        and "npm run smoke -- {cid}" not in new_short_py
+        and "PLAN.md" in agents_md
+        and "NIM_WORKER_OFFLINE" in agents_md
+        and "skip_qwen=true" in agents_md
+        and "PLAN.md" in wf_md
+        and "skip_qwen=true" in wf_md
+        and "PLAN.md" in mini_md
+        and "NIM_WORKER_OFFLINE" in mini_md,
+    )
+
+
+def fixture_second_inspect_fixes(tmp: Path) -> None:
+    """Regression suite for round-2 inspect fixes: slot-aware status/cooldown routing, 429 fast-fail, BeatKit grounding/aliases/expr/prop spacing, CI Qwen default, and topic README alignment."""
+    import io
+    import os
+    import re
+    import subprocess
+    import time as _time
+    import urllib.error
+    import beatkit
+    import nim_critic as nc
+    import nim_ratelimit as nrl
+    import nim_worker as nw
+
+    now = _time.time()
+    # 1. --status reports COOLING_DOWN (exit 4) when pinned slot 1 hits worker cap (8/8) or both keys hit hard cap (28/28).
+    st_dir1 = tmp / "nrl-slot1-cap"
+    st_dir1.mkdir(parents=True, exist_ok=True)
+    (st_dir1 / "state.json").write_text(json.dumps({
+        "version": 1,
+        "keys": {"1": {"worker": [now - 5 + i * 0.1 for i in range(8)]}, "2": {}},
+        "cooldowns": {},
+    }), encoding="utf-8")
+    env1 = dict(os.environ, NIM_LIMIT_STATE_DIR=str(st_dir1), NIM_WORKER_SLOT="1", NVIDIA_API_KEY="k1", NVIDIA_API_KEY_2="k2")
+    r1 = subprocess.run([sys.executable, str(ROOT / "scripts/nim_worker.py"), "--status"], env=env1, capture_output=True, text=True)
+    _report(
+        "worker_status_slot1_capped_reports_cooling_down",
+        r1.returncode == 4 and "COOLING_DOWN" in r1.stdout and "worker_remaining=0" in r1.stdout,
+        f"rc={r1.returncode} out={r1.stdout.strip()}",
+    )
+
+    st_dir2 = tmp / "nrl-both-hard-cap"
+    st_dir2.mkdir(parents=True, exist_ok=True)
+    (st_dir2 / "state.json").write_text(json.dumps({
+        "version": 1,
+        "keys": {
+            "1": {"qwen": [now - 5 + i * 0.05 for i in range(28)]},
+            "2": {"qwen": [now - 5 + i * 0.05 for i in range(28)]},
+            "3": {"qwen": [now - 5 + i * 0.05 for i in range(28)]},
+        },
+        "cooldowns": {},
+    }), encoding="utf-8")
+    env2 = dict(os.environ, NIM_LIMIT_STATE_DIR=str(st_dir2), NVIDIA_API_KEY="k1", NVIDIA_API_KEY_2="k2", NVIDIA_API_KEY_3="k3")
+    env2.pop("NIM_WORKER_SLOT", None)
+    r2 = subprocess.run([sys.executable, str(ROOT / "scripts/nim_worker.py"), "--status"], env=env2, capture_output=True, text=True)
+    _report(
+        "worker_status_both_hard_capped_reports_cooling_down",
+        r2.returncode == 4 and "COOLING_DOWN" in r2.stdout and "worker_remaining=0" in r2.stdout,
+        f"rc={r2.returncode} out={r2.stdout.strip()}",
+    )
+
+    # 2. resolve_slot skips a cooling-down key and fast-fails pinned cooldown > 15s.
+    st_dir3 = tmp / "nrl-cd-route"
+    st_dir3.mkdir(parents=True, exist_ok=True)
+    (st_dir3 / "state.json").write_text(json.dumps({
+        "version": 1,
+        "keys": {"1": {"worker": [now - 5]}, "2": {"worker": [now - 5 + i * 0.1 for i in range(5)]}},
+        "cooldowns": {"1": now + 45.0},
+    }), encoding="utf-8")
+    orig_env_dir = os.environ.get("NIM_LIMIT_STATE_DIR")
+    os.environ["NIM_LIMIT_STATE_DIR"] = str(st_dir3)
+    try:
+        picked, _ = nw.resolve_slot(["k1", "k2"], 0)
+        pinned_offline = False
+        try:
+            nw.resolve_slot(["k1", "k2"], 1)
+        except nw.WorkerOfflineError:
+            pinned_offline = True
+        _report(
+            "worker_resolve_slot_skips_cooldown_and_fast_fails_pinned",
+            picked == 2 and pinned_offline,
+            f"picked={picked} pinned_offline={pinned_offline}",
+        )
+    finally:
+        if orig_env_dir is None:
+            os.environ.pop("NIM_LIMIT_STATE_DIR", None)
+        else:
+            os.environ["NIM_LIMIT_STATE_DIR"] = orig_env_dir
+
+    # 3. call_worker caps Retry-After penalty at 60s and fast-fails immediately without sleeping.
+    orig_req, orig_acq, orig_pen, orig_wsleep = nw.request_once, nw.nrl.acquire, nw.nrl.penalize, nw.time.sleep
+    recorded = {"calls": 0, "penalties": [], "sleeps": []}
+    try:
+        nw.nrl.acquire = lambda _r, _s: 0.0
+        nw.nrl.penalize = lambda s, d: recorded["penalties"].append((s, d))
+        nw.time.sleep = lambda s: recorded["sleeps"].append(s)
+
+        def fake_huge_ra(_k, _p, _t):
+            recorded["calls"] += 1
+            raise urllib.error.HTTPError(nw.NIM_URL, 429, "Too Many Requests", {"Retry-After": "120"}, io.BytesIO(b"limit"))
+
+        nw.request_once = fake_huge_ra
+        got_off = False
+        try:
+            nw.call_worker("dummy", 1, {"model": "x"}, max_attempts=4)
+        except nw.WorkerOfflineError:
+            got_off = True
+        _report(
+            "worker_huge_retry_after_fast_fails_and_caps_penalty",
+            got_off and recorded["calls"] == 1 and not recorded["sleeps"] and recorded["penalties"] == [(1, 60.0)],
+            str(recorded),
+        )
+    finally:
+        nw.request_once, nw.nrl.acquire, nw.nrl.penalize, nw.time.sleep = orig_req, orig_acq, orig_pen, orig_wsleep
+
+    # 4. nim_critic 429 retries are capped at 3 per key, penalize exhausted key 1, and fall through to key 2.
+    c_orig = (nc._request_once, nc._wait_rate_slot, nc.time.sleep, nc.nrl.penalize)
+    c_rec = {"keys": [], "pen": []}
+    try:
+        def fake_c429(key, _p, _t):
+            c_rec["keys"].append(key)
+            if key == "k1":
+                raise urllib.error.HTTPError(nc.NIM_URL, 429, "Too Many Requests", {}, io.BytesIO(b"busy"))
+            return {"choices": [{"finish_reason": "stop", "message": {"content": "{}"}}]}
+
+        nc._request_once = fake_c429
+        nc._wait_rate_slot = lambda _ki: None
+        nc.time.sleep = lambda _s: None
+        nc.nrl.penalize = lambda s, d: c_rec["pen"].append((s, d))
+        _resp, ki = nc.call_with_fallback(["k1", "k2"], {"model": "x"}, 5.0)
+        _report(
+            "critic_429_caps_retries_penalizes_and_falls_back_to_key2",
+            ki == 1 and c_rec["keys"] == ["k1", "k1", "k1", "k2"] and len(c_rec["pen"]) == 3 and c_rec["pen"][-1][0] == 1,
+            str(c_rec),
+        )
+    finally:
+        nc._request_once, nc._wait_rate_slot, nc.time.sleep, nc.nrl.penalize = c_orig
+
+    # 5. BeatKit fixes: aliases accepted, expr/target/to preserved, grounded table_top in all 6 scenes, non-overlapping props.
+    alias_film = beatkit.BeatFilm(
+        title="Alias And Expr",
+        topic="in-this-town",
+        premise="x",
+        cost_act="y",
+        payoff="z",
+        cast={"hero": "itt_hero", "friend": "itt_girl"},
+        scenes={"a": beatkit.SceneSpec("organic_village"), "b": beatkit.SceneSpec("town_porch")},
+        setup_payoff=[("loaf", "dawn"), ("plate", "cake")],
+        beats=[
+            beatkit.Beat("In this town, I carry a loaf of bread.", "a", beatkit.pickup("hero", "loaf")),
+            beatkit.Beat("I grabbed an iron sword and a fish.", "a", beatkit.pickup("hero", "iron_sword"), props=["cod"]),
+            beatkit.Beat("I held a warm lantern while sad.", "b", beatkit.talk("hero", expr="sad"), props=["soul_lantern"]),
+            beatkit.Beat("I walked toward my friend.", "b", beatkit.walk("hero", to="friend", expr="worried")),
+            beatkit.Beat("I ran past a plate and a cake.", "b", beatkit.run("hero", expr="scared"), props=["plate", "cake"]),
+            beatkit.Beat("I waved at my friend.", "b", beatkit.react("hero", "wave", target="friend")),
+        ],
+    )
+    aerrs, _ = beatkit.validate_film(alias_film)
+    ak = beatkit._generate_autokey_py("alias-and-expr", alias_film)
+    m_plate = re.search(r'visible_plate\(\[spots_all\["b"\]\.get\("table_top", .+?\[0\] ([+-]) ([\d.]+),', ak)
+    m_cake = re.search(r'visible_cake\(\[spots_all\["b"\]\.get\("table_top", .+?\[0\] ([+-]) ([\d.]+),', ak)
+    px = (float(m_plate.group(2)) * (-1 if m_plate.group(1) == "-" else 1)) if m_plate else None
+    cx = (float(m_cake.group(2)) * (-1 if m_cake.group(1) == "-" else 1)) if m_cake else None
+    min_sep = (beatkit.PROP_WIDTHS["plate"] + beatkit.PROP_WIDTHS["cake"]) / 2.0
+    _report(
+        "beatkit_aliases_expr_target_and_non_overlapping_props",
+        not aerrs
+        and '"expr": \'sad\'' in ak
+        and '"expr": \'worried\'' in ak
+        and '"expr": \'scared\'' in ak
+        and "look='friend'" in ak
+        and '"look": \'friend\'' in ak
+        and "prop-03-soul-lantern" in ak
+        and "prop-03-soul_lantern" not in ak
+        and px is not None
+        and cx is not None
+        and abs(cx - px) >= min_sep + 0.1,
+        f"errs={aerrs} px={px} cx={cx} min_sep={min_sep}",
+    )
+
+    grounded_ok = (
+        beatkit.DEFAULT_SPOTS["organic_village"]["table_top"][1] == 0.0
+        and beatkit.DEFAULT_SPOTS["cavern_village"]["table_top"][1] == 0.0
+        and beatkit.DEFAULT_SPOTS["smp_spawn"]["table_top"][1] == 0.0
+        and beatkit.DEFAULT_SPOTS["house_interior"]["table_top"] == [36.0, 1.0, -1.5]
+        and beatkit.DEFAULT_SPOTS["storytime_bedroom"]["table_top"] == [2.0, 1.0, -1.5]
+        and beatkit.DEFAULT_SPOTS["storytime_bedroom"]["desk_top"] == [-1.5, 1.0, 0.5]
+    )
+    _report("beatkit_default_table_top_grounded_in_all_scenes", grounded_ok, str({k: v["table_top"] for k, v in beatkit.DEFAULT_SPOTS.items()}))
+
+    # 6. CI workflow defaults draft passes to 0 NIM RPM & topic READMEs have no local laptop smoke/tts contradictions.
+    wf_yml = (ROOT / ".github/workflows/render-chunked-tts.yml").read_text(encoding="utf-8")
+    _report(
+        "ci_audit_only_skips_qwen_by_default",
+        "run_qwen:" in wf_yml and "if: ${{ !inputs.skip_qwen && (!inputs.audit_only || inputs.run_qwen) }}" in wf_yml,
+    )
+    bad_topic_docs = []
+    for rel in (
+        "topics/explainer/README.md",
+        "topics/server-lore/README.md",
+        "topics/in-this-town/README.md",
+        "topics/story-time/README.md",
+    ):
+        txt = (ROOT / rel).read_text(encoding="utf-8")
+        if "npm run smoke --" in txt or "npm run tts --" in txt or "npm run stage --" in txt:
+            bad_topic_docs.append(rel)
+    _report("topic_readmes_aligned_with_laptop_idle_rule", not bad_topic_docs, str(bad_topic_docs))
+
+
+def fixture_round3_fixes(tmp: Path) -> None:
+    """Regression suite for round-3 fixes: bounded acquire wait, worker/critic timeout handling, BeatKit prev refacing & table overflow spill, PLAN.md CLI scaffolding."""
+    import io
+    import os
+    import re
+    import subprocess
+    import time as _time
+    import urllib.error
+    import beatkit
+    import new_short
+    import nim_critic as nc
+    import nim_ratelimit as nrl
+    import nim_worker as nw
+    import preflight
+
+    # 1. nim_ratelimit.acquire bounded wait: free slot succeeds with max_wait_s=0; saturated slot fast-fails with 0 sleeps; negative rejected.
+    free_dir = tmp / "nrl-free"
+    free_dir.mkdir(parents=True, exist_ok=True)
+    w_free = nrl.acquire("worker", 1, state_dir=free_dir, max_wait_s=0.0)
+    _report("ratelimit_free_slot_succeeds_with_zero_max_wait", w_free == 0.0, f"waited={w_free}")
+
+    neg_err = False
+    try:
+        nrl.acquire("worker", 1, state_dir=free_dir, max_wait_s=-1.0)
+    except ValueError:
+        neg_err = True
+    _report("ratelimit_negative_max_wait_rejected", neg_err)
+
+    sat_dir = tmp / "nrl-sat"
+    sat_dir.mkdir(parents=True, exist_ok=True)
+    now = _time.time()
+    (sat_dir / "state.json").write_text(json.dumps({
+        "version": 1,
+        "keys": {"1": {"worker": [now - 2.0 + i * 0.05 for i in range(8)]}},
+        "cooldowns": {},
+    }), encoding="utf-8")
+    orig_sleep = nrl.time.sleep
+    sleep_calls = {"n": 0}
+    try:
+        nrl.time.sleep = lambda _s: sleep_calls.__setitem__("n", sleep_calls["n"] + 1)
+        timed_out = False
+        try:
+            nrl.acquire("worker", 1, state_dir=sat_dir, max_wait_s=15.0)
+        except nrl.RateLimitTimeoutError:
+            timed_out = True
+        _report(
+            "ratelimit_acquire_fast_fails_when_wait_exceeds_max_wait",
+            timed_out and sleep_calls["n"] == 0,
+            f"timed_out={timed_out} sleeps={sleep_calls['n']}",
+        )
+    finally:
+        nrl.time.sleep = orig_sleep
+
+    # Confirm state.json was NOT polluted with a 9th worker entry after timeout.
+    sat_st = nrl.status(state_dir=sat_dir)
+    _report("ratelimit_timeout_does_not_record_call", sat_st["slot_counts"].get(1) == 8, str(sat_st))
+
+    # 2. nim_worker.call_worker passes max_wait_s and turns RateLimitTimeoutError into WorkerOfflineError (exit 4).
+    orig_acq, orig_req = nw.nrl.acquire, nw.request_once
+    seen_kw = {}
+    try:
+        def fake_timeout_acq(_role, _slot, *, max_wait_s=None):
+            seen_kw["max_wait_s"] = max_wait_s
+            raise nrl.RateLimitTimeoutError("wait > 15s")
+
+        nw.nrl.acquire = fake_timeout_acq
+        nw.request_once = lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("should not call API"))
+        got_offline = False
+        try:
+            nw.call_worker("dummy", 1, {"model": "x"})
+        except nw.WorkerOfflineError:
+            got_offline = True
+        _report(
+            "worker_rate_limit_timeout_raises_offline_with_bound",
+            got_offline and seen_kw.get("max_wait_s") == nw.WORKER_MAX_WAIT_S,
+            f"offline={got_offline} seen={seen_kw}",
+        )
+    finally:
+        nw.nrl.acquire, nw.request_once = orig_acq, orig_req
+
+    # 3. nim_critic.call_with_fallback falls back on key 1 timeout and fails closed (CriticError, NOT CriticOfflineError) if all keys time out.
+    c_orig = (nc._request_once, nc._wait_rate_slot)
+    try:
+        def fake_wait_k1(ki):
+            if ki == 0:
+                raise nrl.RateLimitTimeoutError("key1 saturated")
+
+        nc._wait_rate_slot = fake_wait_k1
+        nc._request_once = lambda key, _p, _t: {"key": key}
+        resp, ki = nc.call_with_fallback(["k1", "k2"], {"model": "x"}, 5.0)
+        fallback_ok = (ki == 1 and resp["key"] == "k2")
+
+        nc._wait_rate_slot = lambda _ki: (_ for _ in ()).throw(nrl.RateLimitTimeoutError("all saturated"))
+        all_fail_closed = False
+        try:
+            nc.call_with_fallback(["k1", "k2"], {"model": "x"}, 5.0)
+        except nc.CriticOfflineError:
+            all_fail_closed = False
+        except nc.CriticError:
+            all_fail_closed = True
+        _report(
+            "critic_rate_limit_timeout_falls_back_then_fails_closed",
+            fallback_ok and all_fail_closed,
+            f"fallback_ok={fallback_ok} all_fail_closed={all_fail_closed}",
+        )
+    finally:
+        nc._request_once, nc._wait_rate_slot = c_orig
+
+    # 4. BeatKit prev-reused facing recomputation: talk/handoff/stare/reveal_up produce 0 HEAD_TWIST warnings and 0 backward-reach errors.
+    prev_film = beatkit.BeatFilm(
+        title="Prev Reface E2E",
+        topic="in-this-town",
+        premise="A kid guards one glowing lantern when a wolf crosses the lane.",
+        cost_act="She drops her lantern at the porch door to block the dark.",
+        payoff="Her friend brings warm bread beside the well at dawn.",
+        cast={"hero": "itt_hero", "friend": "itt_girl", "vill": "villager_farmer"},
+        scenes={"lane": beatkit.SceneSpec("organic_village"), "porch": beatkit.SceneSpec("town_porch")},
+        setup_payoff=[("lantern", "dawn"), ("bread", "feast")],
+        beats=[
+            beatkit.Beat("In this town, a lantern locks the night outside.", "lane", beatkit.talk("hero", to="friend"), props=["lantern"]),
+            beatkit.Beat("My friend walked past me.", "lane", beatkit.walk("friend", dst="center")),
+            beatkit.Beat("I held my bread and spoke.", "lane", beatkit.talk("hero", to="friend"), props=["bread"]),
+            beatkit.Beat("The baker stared straight at me.", "lane", beatkit.stare("vill", "hero")),
+            beatkit.Beat("I kicked the door open.", "porch", beatkit.open_door("hero", kick=True)),
+            beatkit.Beat("My friend asked what broke.", "porch", beatkit.talk("friend", to="hero")),
+            beatkit.Beat("I handed her the bread.", "porch", beatkit.handoff("hero", "friend", "bread")),
+            beatkit.Beat("We talked quietly side by side.", "porch", beatkit.talk("hero", to="friend")),
+            beatkit.Beat("I talked to the baker outside.", "lane", beatkit.talk("hero", to="vill")),
+            beatkit.Beat("Everyone cheered together.", "lane", beatkit.cheer(["hero", "friend", "vill"])),
+        ],
+    )
+    proj_r = tmp / "projects" / "prev-reface-e2e"
+    p_errs, p_warns = beatkit.compile_film(prev_film, proj_r, register=False, run_builders=True)
+    orig_root = preflight.ROOT
+    preflight.ROOT = tmp
+    try:
+        pf_fails, pf_warns = preflight.check_project(proj_r, strict_flag=True, pre_stage=True)
+    finally:
+        preflight.ROOT = orig_root
+    ht_warns = [w for w in pf_warns if "HEAD_TWIST" in w]
+    non_asset_fails = [f for f in pf_fails if "missing audio file" not in f and "HOOK_NO_TWIST" not in f]
+    _report(
+        "beatkit_prev_reface_zero_head_twist_and_handoff_clean",
+        not p_errs and not ht_warns and not non_asset_fails,
+        f"compile={p_errs} ht_warns={ht_warns} fails={non_asset_fails}",
+    )
+
+    # Direct Z-axis behind-actor case: front actor must turn to ~+-180° instead of twisting neck at 0°.
+    ak_prev = (proj_r / "anim" / "build_autokey.py").read_text(encoding="utf-8")
+    ns: dict = {"__file__": str(proj_r / "anim" / "build_autokey.py")}
+    exec(compile(ak_prev.split("def build_autokey")[0], "<reface>", "exec"), ns)
+    z_figs = {"front": {"at": "prev", "facing": 0.0, "look": "back"}, "back": {"at": "prev", "facing": 0.0, "look": "front"}}
+    ns["_reface_pair"](z_figs, "front", "back", {"front": [0.0, 0.0, 4.0], "back": [0.0, 0.0, 1.0]})
+    _report(
+        "beatkit_reface_pair_handles_z_axis_behind_actor",
+        abs(abs(z_figs["front"]["facing"]) - 180.0) < 1.0 and abs(z_figs["back"]["facing"]) < 1.0,
+        str(z_figs),
+    )
+
+    # 5. Wide multi-prop combos spill safely onto floor y=0.0 on narrow 2-block tables with TABLE_PROP_OVERFLOW warning.
+    wide_film = beatkit.BeatFilm(
+        title="Wide Props Test",
+        topic="in-this-town",
+        premise="A frame and swing guard the room.",
+        cost_act="She sets the swing beside the table.",
+        payoff="They hang the frame together.",
+        cast={"hero": "itt_hero"},
+        scenes={
+            "room": beatkit.SceneSpec("house_interior"),
+            "bed": beatkit.SceneSpec("storytime_bedroom"),
+            "porch": beatkit.SceneSpec("town_porch"),
+        },
+        setup_payoff=[("frame", "wall"), ("swing", "yard")],
+        beats=[
+            beatkit.Beat("In this town, every frame guards a swing.", "room", beatkit.react("hero", "wave"), props=["frame", "swing"]),
+            beatkit.Beat("A vase sat by the frame and swing.", "bed", beatkit.react("hero", "nod"), props=["frame", "swing", "vase"]),
+            beatkit.Beat("A plate sat beside a cake.", "porch", beatkit.react("hero", "present"), props=["plate", "cake"]),
+        ],
+    )
+    w_errs, w_warns = beatkit.validate_film(wide_film)
+    w_ak = beatkit._generate_autokey_py("wide-props-test", wide_film)
+    b01_line = next((ln for ln in w_ak.splitlines() if "sb.add_shot('01'" in ln), "")
+    b02_line = next((ln for ln in w_ak.splitlines() if "sb.add_shot('02'" in ln), "")
+    b03_line = next((ln for ln in w_ak.splitlines() if "sb.add_shot('03'" in ln), "")
+    _report(
+        "beatkit_wide_props_spill_to_floor_on_narrow_tables",
+        not w_errs
+        and any("[01] TABLE_PROP_OVERFLOW" in w for w in w_warns)
+        and any("[02] TABLE_PROP_OVERFLOW" in w for w in w_warns)
+        and not any("[03] TABLE_PROP_OVERFLOW" in w for w in w_warns)
+        and "visible_frame(spots_all[\"room\"].get(\"table_top\"" in b01_line
+        and "visible_swing([spots_all[\"room\"].get(\"table_top\"" in b01_line
+        and ", 0.0, spots_all[\"room\"].get(\"table_top\"" in b01_line
+        and "visible_swing([spots_all[\"bed\"].get(\"table_top\"" in b02_line
+        and ", 0.0, spots_all[\"bed\"].get(\"table_top\"" in b02_line
+        and "visible_vase([spots_all[\"bed\"].get(\"table_top\"" in b02_line
+        and ", 0.0, spots_all[\"porch\"]" not in b03_line,
+        f"errs={w_errs} warns={w_warns}\nb01={b01_line}\nb02={b02_line}\nb03={b03_line}",
+    )
+
+    # 6. CLI scaffolding check: both new_short.py and beatkit.py new create PLAN.md (isolated fake ROOT).
+    fake_root = tmp / "fake-repo"
+    (fake_root / "projects").mkdir(parents=True)
+    (fake_root / "src").mkdir(parents=True)
+    (fake_root / "templates").symlink_to(ROOT / "templates")
+    (fake_root / "scripts").symlink_to(ROOT / "scripts")
+    (fake_root / "src" / "Root.tsx").write_text("export const Root = () => (\n  <>\n  </>\n);\n", encoding="utf-8")
+    ns_orig_root, bk_orig_root, orig_argv = new_short.ROOT, beatkit.ROOT, sys.argv
+    try:
+        new_short.ROOT = fake_root
+        sys.argv = ["new_short.py", "Scaffold Alpha", "--topic", "in-this-town"]
+        new_short.main()
+        beatkit.ROOT = fake_root
+        sys.argv = ["beatkit.py", "new", "Scaffold Beta", "--topic", "in-this-town"]
+        beatkit.main()
+    finally:
+        new_short.ROOT, beatkit.ROOT, sys.argv = ns_orig_root, bk_orig_root, orig_argv
+    p_alpha = fake_root / "projects" / "scaffold-alpha" / "PLAN.md"
+    p_beta = fake_root / "projects" / "scaffold-beta" / "PLAN.md"
+    _report(
+        "cli_new_short_and_beatkit_new_scaffold_plan_md",
+        p_alpha.is_file()
+        and "Scaffold Alpha" in p_alpha.read_text(encoding="utf-8")
+        and p_beta.is_file()
+        and "Scaffold Beta" in p_beta.read_text(encoding="utf-8"),
+    )
+
+    # 7. AGENTS.md & new_short.py align with render-chunked-tts.yml (run_qwen default false on audit_only=true).
+    agents_txt = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    ns_txt = (ROOT / "scripts" / "new_short.py").read_text(encoding="utf-8")
+    _report(
+        "agents_and_new_short_aligned_with_run_qwen_default",
+        "skips Qwen automatically unless `run_qwen=true`" in agents_txt
+        and "audit_only=true, skip_qwen=true" not in agents_txt
+        and "-f audit_only=true -f skip_qwen=true" not in ns_txt,
+    )
+
+
+def fixture_round4_review_fixes(tmp: Path) -> None:
+    """Regression suite for adversarial review fixes: newcomer/prev collision separation, alias prop dedup,
+    widest-first table spill + clear floor dz, open_chest jump/chest_at, non-finite/bool max_wait_s,
+    concurrent flock contention, critic 503->timeout fail-closed, and missing autokey.json preflight safety."""
+    import math as _math
+    import subprocess
+    import time as _time
+    import urllib.error
+    import beatkit
+    import nim_critic as nc
+    import nim_ratelimit as nrl
+    import preflight
+
+    # 1. BeatKit newcomer/prev collision separation across talk/handoff/stare/reveal_up/defend.
+    coll_ok = True
+    coll_details = []
+    for label, cast, b1, b2 in [
+        ("talk_r", {"hero": "itt_hero", "friend": "itt_girl"}, beatkit.run("hero", dst="right"), beatkit.talk("hero", to="friend")),
+        ("talk_rev", {"hero": "itt_hero", "friend": "itt_girl"}, beatkit.run("friend", dst="left"), beatkit.talk("hero", to="friend")),
+        ("handoff", {"hero": "itt_hero", "friend": "itt_girl"}, beatkit.run("hero", dst="right"), beatkit.handoff("hero", "friend", "bread")),
+        ("stare", {"hero": "itt_hero", "friend": "itt_girl"}, beatkit.run("hero", dst="right"), beatkit.stare("hero", "friend")),
+        ("reveal_up", {"hero": "itt_hero", "friend": "itt_girl"}, beatkit.run("hero", dst="right"), beatkit.reveal_up("hero", "friend")),
+        ("defend", {"hero": "itt_hero", "enemy": "zombie"}, beatkit.talk("enemy"), beatkit.defend("hero", ["enemy"])),
+    ]:
+        props = ["bread"] if label == "handoff" else []
+        film = beatkit.BeatFilm(
+            title=f"Sep {label}", topic="in-this-town", premise="x", cost_act="y", payoff="z",
+            cast=cast,
+            scenes={"lane": beatkit.SceneSpec("organic_village")},
+            setup_payoff=[("bread", "a"), ("lantern", "b")],
+            beats=[
+                beatkit.Beat("First beat.", "lane", b1),
+                beatkit.Beat("Second beat with bread." if props else "Second beat.", "lane", b2, props=props),
+                beatkit.Beat("Third beat.", "lane", beatkit.react("hero", "wave")),
+            ],
+        )
+        proj = tmp / f"sep-{label}"
+        errs, _ = beatkit.compile_film(film, proj, register=False, run_builders=True)
+        ak = json.loads((proj / "anim" / "autokey.json").read_text(encoding="utf-8"))
+        figs = ak["shots"]["02"]["figs"]
+        ids = list(cast.keys())
+        pa, pb = figs[ids[0]]["at"], figs[ids[1]]["at"]
+        dist = _math.hypot(pa[0] - pb[0], pa[2] - pb[2])
+        has_facing = isinstance(figs[ids[0]].get("facing"), (int, float)) and isinstance(figs[ids[1]].get("facing"), (int, float))
+        if errs or dist < 1.2 or not has_facing:
+            coll_ok = False
+            coll_details.append(f"{label}: errs={errs} dist={dist:.2f} figs={figs}")
+    _report("beatkit_separates_newcomer_from_prev_actor_and_refaces", coll_ok, "; ".join(coll_details))
+
+    # 2. BeatKit alias deduplication for active props and pickup action items.
+    alias_dedup_film = beatkit.BeatFilm(
+        title="Alias Dedup", topic="in-this-town", premise="x", cost_act="y", payoff="z",
+        cast={"hero": "itt_hero", "friend": "itt_girl"},
+        scenes={"room": beatkit.SceneSpec("house_interior")},
+        setup_payoff=[("bread", "a"), ("frame", "b")],
+        beats=[
+            beatkit.Beat("I grabbed a loaf of bread by a frame and cake.", "room", beatkit.pickup("hero", "loaf"), props=["bread", "frame", "cake"]),
+            beatkit.Beat("I spoke about bread.", "room", beatkit.talk("hero", to="friend"), props=["bread", "loaf"]),
+            beatkit.Beat("I waved by a frame.", "room", beatkit.react("hero", "wave"), props=["frame", "picture"]),
+        ],
+    )
+    ap0 = beatkit._active_beat_props(alias_dedup_film.beats[0])
+    ap1 = beatkit._active_beat_props(alias_dedup_film.beats[1])
+    ap2 = beatkit._active_beat_props(alias_dedup_film.beats[2])
+    _report(
+        "beatkit_active_props_dedupes_aliases_and_action_item",
+        ap0 == ["frame", "cake"] and ap1 == ["bread"] and ap2 == ["frame"],
+        f"ap0={ap0} ap1={ap1} ap2={ap2}",
+    )
+
+    # 3. Widest-first spill keeps small vase on table and spills wide swing onto clear floor (z=1.1 in bedroom/interior).
+    sv_placements, sv_warn = beatkit._layout_beat_props(["swing", "vase"], "storytime_bedroom")
+    sv_map = {name: on_fl for name, _dx, on_fl in sv_placements}
+    _report(
+        "beatkit_spill_puts_widest_prop_on_clear_floor",
+        sv_warn is not None and sv_map == {"vase": False, "swing": True} and beatkit.FLOOR_SPILL_DZ >= 2.4,
+        f"map={sv_map} dz={beatkit.FLOOR_SPILL_DZ} warn={sv_warn}",
+    )
+
+    # 4. open_chest(jump=True) emits raw.chests (not props) at open-air chest_at and passes preflight --strict cleanly.
+    chest_film = beatkit.BeatFilm(
+        title="Chest Jump E2E", topic="in-this-town",
+        premise="A kid finds a glowing lantern inside a chest.",
+        cost_act="She leaps over the chest to hide the key.",
+        payoff="Her friend brings bread beside the well.",
+        cast={"hero": "itt_hero", "friend": "itt_girl"},
+        scenes={"lane": beatkit.SceneSpec("organic_village"), "room": beatkit.SceneSpec("house_interior")},
+        setup_payoff=[("key", "chest"), ("bread", "well")],
+        beats=[
+            beatkit.Beat("In this town, a lantern guards the lane.", "lane", beatkit.talk("hero", to="friend"), props=["lantern"]),
+            beatkit.Beat("I picked up a key.", "lane", beatkit.pickup("hero", "key"), props=["key"]),
+            beatkit.Beat("We entered the room.", "room", beatkit.talk("hero", to="friend")),
+            beatkit.Beat("I opened the chest.", "room", beatkit.open_chest("hero", jump=True)),
+        ],
+    )
+    proj_c = tmp / "projects" / "chest-jump-e2e"
+    ce, _ = beatkit.compile_film(chest_film, proj_c, register=False, run_builders=True)
+    orig_root = preflight.ROOT
+    preflight.ROOT = tmp
+    try:
+        cf, cw = preflight.check_project(proj_c, strict_flag=True, pre_stage=True)
+    finally:
+        preflight.ROOT = orig_root
+    non_audio_cf = [f for f in cf if "missing audio file" not in f and "HOOK_NO_TWIST" not in f]
+    _report(
+        "beatkit_open_chest_jump_uses_raw_chests_and_clears_nightstand",
+        not ce and not non_audio_cf and not [w for w in cw if "HEAD_TWIST" in w],
+        f"ce={ce} cf={non_audio_cf} cw={cw}",
+    )
+
+    # 5. nim_ratelimit.acquire rejects NaN, inf, bool max_wait_s and bool slot.
+    r4_dir = tmp / "nrl-invalid"
+    r4_dir.mkdir(parents=True, exist_ok=True)
+    rejected = 0
+    for bad_mw in (float("nan"), float("inf"), float("-inf"), True, False):
+        try:
+            nrl.acquire("worker", 1, state_dir=r4_dir, max_wait_s=bad_mw)
+        except ValueError:
+            rejected += 1
+    bool_slot_err = False
+    try:
+        nrl.acquire("worker", True, state_dir=r4_dir, max_wait_s=1.0)  # type: ignore[arg-type]
+    except ValueError:
+        bool_slot_err = True
+    _report("ratelimit_rejects_nonfinite_and_bool_bounds", rejected == 5 and bool_slot_err, f"rejected={rejected} bool_slot={bool_slot_err}")
+
+    # 6. Concurrent 2-process flock contention: exactly 1 acquires slot 8, the other times out cleanly with zero state corruption.
+    c_dir = tmp / "nrl-conc"
+    c_dir.mkdir(parents=True, exist_ok=True)
+    now = _time.time()
+    (c_dir / "state.json").write_text(json.dumps({
+        "version": 1, "keys": {"1": {"worker": [now - 2.0 + i * 0.05 for i in range(7)]}}, "cooldowns": {}
+    }), encoding="utf-8")
+    child = "\n".join([
+        "import sys",
+        f"sys.path.insert(0, {str(ROOT / 'scripts')!r})",
+        "from pathlib import Path",
+        "import nim_ratelimit as nrl",
+        "try:",
+        f"    nrl.acquire('worker', 1, state_dir=Path({str(c_dir)!r}), max_wait_s=1.0)",
+        "    print('OK')",
+        "except nrl.RateLimitTimeoutError:",
+        "    print('TIMEOUT')",
+    ])
+    p1 = subprocess.Popen([sys.executable, "-c", child], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    p2 = subprocess.Popen([sys.executable, "-c", child], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    o1, _ = p1.communicate(timeout=10)
+    o2, _ = p2.communicate(timeout=10)
+    outcomes = sorted([o1.strip(), o2.strip()])
+    _report(
+        "ratelimit_concurrent_flock_single_winner_clean_timeout",
+        p1.returncode == 0 and p2.returncode == 0 and outcomes == ["OK", "TIMEOUT"] and nrl.status(state_dir=c_dir)["slot_counts"].get(1) == 8,
+        f"outcomes={outcomes} counts={nrl.status(state_dir=c_dir)['slot_counts']}",
+    )
+
+    # 7. nim_critic fails closed (CriticError, NOT CriticOfflineError) if key 1 hit 503 and fallback key 2 timed out on rate limit.
+    c_orig = (nc._request_once, nc._wait_rate_slot, nc.time.sleep)
+    try:
+        nc.time.sleep = lambda _s: None
+        def fake_wait(ki):
+            if ki == 1:
+                raise nrl.RateLimitTimeoutError("key2 saturated")
+        nc._wait_rate_slot = fake_wait
+        def fake_503(_k, _p, _t):
+            raise urllib.error.HTTPError(nc.NIM_URL, 503, "Service Unavailable", hdrs=None, fp=None)  # type: ignore[arg-type]
+        nc._request_once = fake_503
+        got_fail_closed = False
+        try:
+            nc.call_with_fallback(["k1", "k2"], {"model": "x"}, 5.0)
+        except nc.CriticOfflineError:
+            got_fail_closed = False
+        except nc.CriticError:
+            got_fail_closed = True
+        _report("critic_503_then_fallback_rate_timeout_fails_closed", got_fail_closed)
+    finally:
+        nc._request_once, nc._wait_rate_slot, nc.time.sleep = c_orig
+
+    # 8. preflight.check_project does not crash with UnboundLocalError when anim/autokey.json is missing.
+    no_ak = tmp / "no-autokey"
+    (no_ak / "anim").mkdir(parents=True, exist_ok=True)
+    (no_ak / "narration.md").write_text("# Test\n\n```narration\n[01] Hello world.\n```\n", encoding="utf-8")
+    (no_ak / "sound.json").write_text(json.dumps({"film": "no-autokey", "music": {"track": "assets/music/InThisTownMusic.aac", "sections": []}, "beds": [], "sfx": []}), encoding="utf-8")
+    (no_ak / "anim" / "project.json").write_text(json.dumps({"slug": "no-autokey", "topic": "in-this-town"}), encoding="utf-8")
+    preflight.ROOT = tmp
+    try:
+        pf_ok = True
+        try:
+            preflight.check_project(no_ak, strict_flag=True, pre_stage=True)
+        except UnboundLocalError:
+            pf_ok = False
+    finally:
+        preflight.ROOT = orig_root
+    _report("preflight_missing_autokey_no_unbound_local_error", pf_ok)
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -2201,7 +3162,12 @@ def main() -> int:
                 _report(fn.__name__, False, traceback.format_exc())
         for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom,
                    fixture_qwen_critic_no_yesman, fixture_qwen_batched_all_sheets, fixture_fast_worker_and_limits,
-                   fixture_worker_first_framework, fixture_beatkit_and_gate_text_clip):
+                   fixture_worker_first_framework, fixture_beatkit_and_gate_text_clip,
+                   fixture_gary_upgrades_and_anti_monotony,
+                   fixture_amnesia_proof_worker_and_ratelimit,
+                   fixture_second_inspect_fixes,
+                   fixture_round3_fixes,
+                   fixture_round4_review_fixes):
             try:
                 fn(tmp)
             except Exception:

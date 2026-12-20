@@ -48,7 +48,12 @@ on:
         type: boolean
         default: false
       skip_qwen:
-        description: "Owner-authorized override: skip the Qwen pre-render critic step (only when NIM image screening is unavailable and the director has personally reviewed all fresh CI smoke sheets)"
+        description: "Skip the Qwen pre-render critic step on final render (owner-approved self-audit to preserve worker RPM, or confirmed NIM outage exit 4 after reviewing all fresh CI smoke sheets)"
+        required: false
+        type: boolean
+        default: false
+      run_qwen:
+        description: "Optional: run the Qwen critic even when audit_only=true (off by default so draft smoke passes spend 0 shared NIM RPM)"
         required: false
         type: boolean
         default: false
@@ -260,11 +265,12 @@ jobs:
           key: ${{ steps.smoke_cache.outputs.cache-primary-key }}
 
       - name: Qwen pre-render second critic (vision + code)
-        if: ${{ !inputs.skip_qwen }}
+        if: ${{ !inputs.skip_qwen && (!inputs.audit_only || inputs.run_qwen) }}
         env:
           SLUG: ${{ inputs.slug }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_API_KEY_2: ${{ secrets.NVIDIA_API_KEY_2 }}
+          NVIDIA_API_KEY_3: ${{ secrets.NVIDIA_API_KEY_3 }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/nim_critic.py "$SLUG"
 

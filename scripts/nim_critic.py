@@ -185,7 +185,7 @@ def _load_dotenv() -> None:
 def _api_keys() -> list[str]:
     _load_dotenv()
     keys = []
-    for name in ("NVIDIA_API_KEY", "NVIDIA_API_KEY_2"):
+    for name in ("NVIDIA_API_KEY", "NVIDIA_API_KEY_2", "NVIDIA_API_KEY_3"):
         val = (os.environ.get(name) or "").strip()
         if val and val not in keys:
             keys.append(val)
@@ -648,13 +648,27 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
         raise CriticError("NVIDIA_API_KEY not configured (set GitHub secret or gitignored .env)")
     last_err = "unknown error"
     saw_offline = False
+    last_was_rate_limit_timeout = False
     for ki, key in enumerate(keys):
         # Fast-fail repeated 502/503/504 outage responses (e.g. NIM image safety screen down)
         # so autonomous directors switch to self-audit in ~1 min instead of stalling 11+ min/batch.
         max_attempts = 10 if ki == 0 else 7
+        max_429_per_key = 3
         consecutive_5xx = 0
+        consecutive_429 = 0
         for attempt in range(max_attempts):
-            _wait_rate_slot(ki)
+            try:
+                _wait_rate_slot(ki)
+            except nrl.RateLimitTimeoutError as exc:
+                last_err = str(exc)
+                last_was_rate_limit_timeout = True
+                print(
+                    f"nim critic: rate-limit wait timed out on key {ki + 1} ({exc}); "
+                    "moving to fallback key / failing closed",
+                    file=sys.stderr, flush=True,
+                )
+                break
+            last_was_rate_limit_timeout = False
             try:
                 return _request_once(key, payload, timeout), ki
             except urllib.error.HTTPError as exc:
@@ -663,21 +677,32 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
                 last_err = detail
                 if code == 429:
                     consecutive_5xx = 0
+                    consecutive_429 += 1
                     retry_after = 0.0
                     try:
                         retry_after = float(exc.headers.get("Retry-After") or 0)
                     except Exception:
                         retry_after = 0.0
-                    if attempt < max_attempts - 1:
-                        delay = max(retry_after, min(45.0, 5.0 * (2 ** attempt)))
-                        nrl.penalize(ki + 1, delay)
-                        print(f"nim critic: 429 rate-limited, backing off {delay:.1f}s (attempt {attempt + 1}/{max_attempts})", file=sys.stderr, flush=True)
-                        time.sleep(delay)
-                        continue
-                    break  # fall through to second key if available
+                    delay = min(60.0, max(retry_after, min(45.0, 5.0 * (2 ** attempt))))
+                    nrl.penalize(ki + 1, delay)
+                    if retry_after > 20.0 or consecutive_429 >= max_429_per_key or attempt >= max_attempts - 1:
+                        print(
+                            f"nim critic: 429 on key {ki + 1} ({consecutive_429}x, cooldown {delay:.1f}s — shared with workers); "
+                            "moving to fallback key / stopping retries",
+                            file=sys.stderr, flush=True,
+                        )
+                        break  # fall through to second key if available
+                    print(
+                        f"nim critic: 429 rate-limited on key {ki + 1} (shared with workers), "
+                        f"backing off {delay:.1f}s (attempt {consecutive_429}/{max_429_per_key})",
+                        file=sys.stderr, flush=True,
+                    )
+                    time.sleep(delay)
+                    continue
                 if code in (401, 403):
                     break  # auth failure on this key -> fallback key only
                 if 500 <= code < 600:
+                    consecutive_429 = 0
                     if code in (502, 503, 504) or "temporarily unavailable" in detail.lower():
                         saw_offline = True
                         consecutive_5xx += 1
@@ -712,7 +737,7 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
                 break
             except json.JSONDecodeError as exc:
                 raise CriticError(f"invalid JSON from NIM API envelope: {exc}")
-    if saw_offline:
+    if saw_offline and not last_was_rate_limit_timeout:
         raise CriticOfflineError(f"NIM critic offline/unavailable after retries: {last_err}")
     raise CriticError(f"NIM API request failed after retries: {last_err}")
 

@@ -20,4 +20,4 @@ A visually unusual opening, recognizable Minecraft behavior, named details that 
 
 ## Transfer carefully
 
-Borrow the *job* a beat performs—make the premise legible, plant a clue, let a relationship change the meaning of an action—not the monster family, Mo, the siege, the basket, dialogue, or shot sequence. For a new story, choose a different narrator, setting, conflict, engine, and payoff. See [`docs/retention/WHY-THE-3-HITS-BLEW-UP.md`](../../../../docs/retention/WHY-THE-3-HITS-BLEW-UP.md).
+Borrow the *job* a beat performs—make the premise legible, plant a clue, let a relationship change the meaning of an action—not the monster family, Mo, the siege, the basket, dialogue, or shot sequence. For a new story, choose a different narrator, setting, conflict, engine, and payoff. See [`references/InThisTown/REFERENCE_ANALYSIS.md`](../../../../references/InThisTown/REFERENCE_ANALYSIS.md).

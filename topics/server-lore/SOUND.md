@@ -81,8 +81,7 @@
 
 - Why `-14` instead of `-16` or `-19`? Because the owner specifically asked for `~110%+` musical presence so the Up piano/strings carry real warmth and tears instead of vanishing behind the voice, while voice still stays `>= 3 dB` clear in every spoken half-second (`voiceOverRestMedianDb >= 9 dB`).
 - **Always drop a `1–2s` `"mood": "none"` pause** right before the Owner discovers the truth (`5.owner_clue`), then bring `up_happy.m4a` swelling straight back in! That silence contrast is what makes the happy transition hit emotionally.
-- Run:
+- Generate starter `sound.json` locally (`python3 scripts/sound.py draft <film>`); **GitHub Actions (`render-chunked-tts.yml`) runs `python3 scripts/sound.py build <film>`** (keep the laptop idle):
   ```bash
   python3 scripts/sound.py draft <film>
-  python3 scripts/sound.py build <film>
   ```

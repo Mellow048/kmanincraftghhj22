@@ -100,7 +100,8 @@ def build_house_interior(
     # Extra homey accents safely kept clear of walkable lanes & plates
     st.set(x0 + 1, 0, z0 + 3, "bookshelf")
     st.set(x0 + 1, 1, z0 + 3, "potted_poppy")
-    spots["chest_at"] = [float(x0 + 3), 0.0, float(z0 + 1)]
+    # Clear the nightstand (oak_planks + lantern at x0+3, z0+1) so interactive chests never fail INSIDE_BLOCK.
+    spots["chest_at"] = [float(x0 + 4), 0.0, float(z0 + 1)]
     return st, spots
 
 

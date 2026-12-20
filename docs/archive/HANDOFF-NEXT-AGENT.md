@@ -1,4 +1,4 @@
-> **DEPRECATED HISTORICAL NOTE (2026-11 archive):** Do NOT follow instructions in this file — read [AGENTS.md](AGENTS.md) and [docs/retention/DIRECTOR-CONTRACT.md](docs/retention/DIRECTOR-CONTRACT.md) instead.
+> **DEPRECATED HISTORICAL NOTE (2026-11 archive):** Do NOT follow instructions in this file — read [AGENTS.md](../../AGENTS.md) and [FINAL_QUALITY_ASSURANCE.md](../../standards/FINAL_QUALITY_ASSURANCE.md) instead.
 
 # HANDOFF — piglin film (`in-this-town-i-ran-from-the-sun`)
 

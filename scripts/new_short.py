@@ -267,6 +267,22 @@ if __name__ == "__main__":
     (proj / "anim" / "build_autokey.py").write_text(ak_code, encoding="utf-8")
 
 
+def write_plan_template(proj: Path, title: str, topic: str) -> None:
+    plan_path = proj / "PLAN.md"
+    if plan_path.exists():
+        return
+    tpl_path = ROOT / "templates" / "PLAN_TEMPLATE.md"
+    if not tpl_path.is_file():
+        return
+    txt = (
+        tpl_path.read_text(encoding="utf-8")
+        .replace("{{TITLE}}", title)
+        .replace("{{SLUG}}", proj.name)
+        .replace("{{TOPIC}}", topic)
+    )
+    plan_path.write_text(txt, encoding="utf-8")
+
+
 def register_in_root(cid: str, slug: str, width: int = 1080, height: int = 1920) -> None:
     root_tsx = ROOT / "src" / "Root.tsx"
     src = root_tsx.read_text(encoding="utf-8")
@@ -340,20 +356,23 @@ def main() -> int:
     (proj / "anim" / "project.json").write_text(json.dumps(proj_cfg, indent=2) + "\n", encoding="utf-8")
 
     write_builders_from_template(proj, args.topic)
+    write_plan_template(proj, args.title, args.topic)
     subprocess.run([sys.executable, str(proj / "sets" / "build_sets.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(proj / "anim" / "build_autokey.py")], cwd=ROOT, check=True)
     register_in_root(cid, slug, width=int(cfg.get("width", 1080)), height=int(cfg.get("height", 1920)))
 
     print(f"\nCreated projects/{slug}/ (topic={args.topic}, comp={cid})")
-    print("Next steps:")
+    print("Next steps (laptop stays idle — NO local TTS/mix/smoke/render!):")
     if args.topic == "story-time":
         print(f"  0. Fetch verified photos/<=7s fair-use clips & subject skin via scripts/fetch_media.py into projects/{slug}/media/ (read topics/story-time/RESEARCH-AND-MEDIA.md!)")
-    print(f"  1. Edit projects/{slug}/narration.md & projects/{slug}/sound.json")
-    print(f"  2. Edit projects/{slug}/sets/build_sets.py & projects/{slug}/anim/build_autokey.py")
-    print(f"  3. python3 scripts/tts.py {slug} && python3 scripts/narration.py build {slug} --require-alignment")
-    print(f"  4. python3 scripts/sound.py build {slug}")
-    print(f"  5. python3 scripts/stage_composition.py {cid}")
-    print(f"  6. npm run smoke -- {cid}   # inspect out/smoke/{slug}/sheet.png!")
+    print(f"  1. Fill projects/{slug}/PLAN.md FIRST (prevents 200k-context amnesia & keeps worker prompts tiny!)")
+    print(f"  2. Edit projects/{slug}/narration.md, sound.json, sets/build_sets.py & anim/build_autokey.py")
+    print(f"  3. Check workers (optional, 0 RPM): python3 scripts/nim_worker.py --status")
+    print(f"  4. Run static checks (re-run once after your final edit!):")
+    print(f"       python3 scripts/preflight.py {slug} --strict && python3 scripts/test_direction.py && npm run typecheck")
+    print(f"  5. Push to main & dispatch CI smoke audit (0 NIM RPM by default on audit_only=true):")
+    print(f"       gh workflow run render-chunked-tts.yml --ref main -f slug={slug} -f composition={cid} -f engine=edge -f audit_only=true")
+    print(f"  6. Visually inspect EVERY downloaded sheet*.png tile, fill review.md, then dispatch final render (audit_only=false).")
     return 0
 
 

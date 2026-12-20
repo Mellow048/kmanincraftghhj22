@@ -44,7 +44,7 @@ Full definitions, the same line at every level, and platform notes on profanity:
 
 ## The tells to kill
 
-The full catalog with replacements is in [references/ai-tells.md](references/ai-tells.md); the machine-readable list is [assets/kill-list.txt](assets/kill-list.txt). The ones that show up most:
+The full catalog with replacements is in [references/ai-tells.md](references/ai-tells.md). The ones that show up most:
 
 <!-- slop:off -->
 

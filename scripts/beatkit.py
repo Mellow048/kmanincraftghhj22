@@ -66,7 +66,7 @@ DEFAULT_SPOTS: dict[str, dict[str, list[float]]] = {
         "door_front": [-19.0, 0.0, 2.2],
         "east_door": [13.0, 0.0, 0.0],
         "east_front": [13.0, 0.0, 2.2],
-        "table_top": [1.5, 1.0, 2.6],
+        "table_top": [1.5, 0.0, 2.6],
         "mud_pool": [-14.0, 0.0, 1.5],
         "sign_at": [1.5, 2.35, 0.05],
     },
@@ -91,8 +91,8 @@ DEFAULT_SPOTS: dict[str, dict[str, list[float]]] = {
         "right": [35.8, 0.0, -0.5],
         "far_left": [30.8, 0.0, 0.8],
         "far_right": [37.0, 0.0, 0.8],
-        "table_top": [34.0, 1.0, -2.5],
-        "chest_at": [31.0, 0.0, -4.0],
+        "table_top": [36.0, 1.0, -1.5],
+        "chest_at": [32.0, 0.0, -4.0],
         "bed": [32.0, 0.0, -3.5],
         "sign_at": [34.0, 2.35, -3.9],
     },
@@ -102,7 +102,7 @@ DEFAULT_SPOTS: dict[str, dict[str, list[float]]] = {
         "right": [3.0, 0.0, 2.5],
         "far_left": [-9.0, 0.0, 2.2],
         "far_right": [9.0, 0.0, 2.2],
-        "table_top": [0.0, 1.0, 0.2],
+        "table_top": [0.0, 0.0, 0.2],
         "sign_at": [0.0, 2.5, -2.0],
     },
     "smp_spawn": {
@@ -113,7 +113,7 @@ DEFAULT_SPOTS: dict[str, dict[str, list[float]]] = {
         "far_right": [12.0, 0.0, 4.5],
         "door_at": [14.0, 0.0, 0.0],
         "door_front": [14.0, 0.0, 2.2],
-        "table_top": [0.5, 1.0, 2.4],
+        "table_top": [0.5, 0.0, 2.4],
         "sign_at": [0.5, 2.35, 0.05],
     },
     "storytime_bedroom": {
@@ -122,8 +122,8 @@ DEFAULT_SPOTS: dict[str, dict[str, list[float]]] = {
         "right": [3.2, 0.0, 0.6],
         "far_left": [-3.2, 0.0, 1.2],
         "far_right": [4.2, 0.0, 1.2],
-        "desk_top": [-1.5, 1.0, 0.0],
-        "table_top": [-1.5, 1.0, 0.0],
+        "desk_top": [-1.5, 1.0, 0.5],
+        "table_top": [2.0, 1.0, -1.5],
         "sign_at": [0.5, 2.35, -3.9],
     },
 }
@@ -166,11 +166,30 @@ NOUN_REQUIREMENTS: list[tuple[str, re.Pattern[str], str]] = [
     ("door", re.compile(r"\bdoors?\b", re.I), "door"),
     ("chest", re.compile(r"\bchests?\b", re.I), "chest"),
     ("bell", re.compile(r"\bbells?\b", re.I), "bell"),
+    ("alarm_clock", re.compile(r"\b(?:alarm\s+clocks?|alarms?|clocks?)\b", re.I), "prop_builder"),
+    ("bucket", re.compile(r"\bbuckets?\b", re.I), "prop_builder"),
+    ("paintbrush", re.compile(r"\b(?:paint\s*brush(?:es)?|brush(?:es)?)\b", re.I), "prop_builder"),
+    ("frame", re.compile(r"\b(?:picture\s+frames?|frames?|pictures?|photos?|photographs?)\b", re.I), "prop_builder"),
+    ("cake", re.compile(r"\bcakes?\b", re.I), "prop_builder"),
+    ("lamp", re.compile(r"\blamps?\b", re.I), "prop_builder"),
+    ("plate", re.compile(r"\bplates?\b", re.I), "prop_builder"),
+    ("swing", re.compile(r"\bswings?\b", re.I), "prop_builder"),
+    ("bed", re.compile(r"\bbeds?\b", re.I), "prop_builder"),
+    ("mirror", re.compile(r"\bmirrors?\b", re.I), "prop_builder"),
+    ("map", re.compile(r"\bmaps?\b", re.I), "prop_builder"),
+    ("ring", re.compile(r"\brings?\b", re.I), "prop_builder"),
+    ("rope", re.compile(r"\bropes?\b", re.I), "prop_builder"),
+    ("ladder", re.compile(r"\bladders?\b", re.I), "prop_builder"),
+    ("vase", re.compile(r"\bvases?\b", re.I), "prop_builder"),
+    ("letter", re.compile(r"\bletters?\b", re.I), "prop_builder"),
+    ("basket", re.compile(r"\bbaskets?\b", re.I), "prop_builder"),
     ("dog", re.compile(r"\b(?:stray\s+dogs?|dogs?|pupp(?:y|ies)|hounds?|wol(?:f|ves))\b", re.I), "mob:wolf"),
     ("cat", re.compile(r"\b(?:stray\s+cats?|cats?|kittens?)\b", re.I), "mob:cat"),
     ("creeper", re.compile(r"\bcreepers?\b", re.I), "mob:creeper"),
     ("enderman", re.compile(r"\benderm[ae]n\b", re.I), "mob:enderman"),
     ("zombie", re.compile(r"\bzombies?\b", re.I), "mob:zombie"),
+    ("skeleton", re.compile(r"\bskeletons?\b", re.I), "mob:skeleton"),
+    ("piglin", re.compile(r"\bpiglins?\b", re.I), "mob:piglin"),
     ("golem", re.compile(r"\bgolems?\b", re.I), "mob:iron_golem"),
 ]
 
@@ -216,10 +235,142 @@ PROP_BUILDER_MAP: dict[str, str] = {
     "ladder": "visible_ladder",
     "mirror": "visible_mirror",
     "clock": "visible_clock",
+    "alarm": "visible_alarm_clock",
+    "alarm_clock": "visible_alarm_clock",
+    "bucket": "visible_bucket",
+    "brush": "visible_paintbrush",
+    "paintbrush": "visible_paintbrush",
+    "frame": "visible_frame",
+    "picture": "visible_frame",
+    "photo": "visible_frame",
+    "cake": "visible_cake",
+    "lamp": "visible_lamp",
+    "plate": "visible_plate",
+    "swing": "visible_swing",
     "map": "visible_map",
     "paper_bird": "visible_paper_bird",
     "rose": "visible_rose_bush",
 }
+
+# Approximate X footprint widths (meters) matching templates/reusable/props.py so multi-prop beats never overlap.
+PROP_WIDTHS: dict[str, float] = {
+    "bed": 0.95,
+    "chest": 0.92,
+    "vase": 0.46,
+    "letter": 0.52,
+    "basket": 0.58,
+    "key": 0.28,
+    "ring": 0.28,
+    "rope": 0.18,
+    "ladder": 0.66,
+    "mirror": 0.86,
+    "clock": 0.70,
+    "alarm": 0.58,
+    "alarm_clock": 0.58,
+    "bucket": 0.68,
+    "brush": 0.64,
+    "paintbrush": 0.64,
+    "frame": 1.40,
+    "picture": 1.40,
+    "photo": 1.40,
+    "cake": 0.98,
+    "lamp": 0.76,
+    "plate": 0.90,
+    "swing": 1.60,
+    "map": 0.92,
+    "paper_bird": 0.94,
+    "rose": 1.00,
+}
+
+# Max symmetric X width (meters) safe on each raised-table scene (floor y=0.0 scenes have no limit).
+TABLE_MAX_WIDTHS: dict[str, float] = {
+    "town_porch": 3.0,        # x=14..17 counter centered around table_top.x=15.5 (left edge 14.0)
+    "house_interior": 2.0,    # 2-block oak_slab_top table (kx..kx+1)
+    "storytime_bedroom": 2.0, # 2-block oak_slab_top table (kx..kx+1)
+}
+PROP_GAP = 0.14
+FLOOR_SPILL_DZ = 2.6  # open +Z floor well clear of table, chairs, house_interior right/kitchen_front, and town_porch table_front
+
+
+def _canonical_prop_key(name: str) -> str:
+    pl = name.lower()
+    if pl in PROP_BUILDER_MAP:
+        return PROP_BUILDER_MAP[pl]
+    return VALID_ITEM_ALIASES.get(pl, pl)
+
+
+def _active_beat_props(beat: Beat) -> list[str]:
+    """Return deduplicated static/block props (skipping items/aliases animated by pickup/handoff/drop)."""
+    kind = (beat.action or {}).get("do")
+    action_item = str((beat.action or {}).get("item") or "").lower()
+    action_canon = VALID_ITEM_ALIASES.get(action_item, action_item) if action_item else ""
+    active: list[str] = []
+    seen_keys: set[str] = set()
+    for pname in beat.props:
+        pl = pname.lower()
+        if kind in ("pickup", "handoff", "drop") and (
+            pl == action_item or VALID_ITEM_ALIASES.get(pl, pl) == action_canon
+        ):
+            continue
+        if pl in PROP_BUILDER_MAP or pl in VALID_ITEM_ALIASES:
+            ck = _canonical_prop_key(pl)
+            if ck in seen_keys:
+                continue
+            seen_keys.add(ck)
+            active.append(pl)
+    return active
+
+
+def _layout_beat_props(active_props: list[str], scene_kind: str) -> tuple[list[tuple[str, float, bool]], str | None]:
+    """Pack beat props onto the table without overlap; spill widest overflow onto floor y=0.0 on narrow raised tables.
+
+    Returns (placements, warning_msg) where each placement is (prop_name, dx, on_floor_spill).
+    """
+    if not active_props:
+        return [], None
+    table_y = float(DEFAULT_SPOTS.get(scene_kind, {}).get("table_top", [0.0, 0.0, 0.0])[1])
+    max_w = TABLE_MAX_WIDTHS.get(scene_kind) if table_y > 0.0 else None
+
+    table_items: list[tuple[str, float]] = []
+    floor_items: list[tuple[str, float]] = []
+    if max_w is None:
+        table_items = [(pl, PROP_WIDTHS.get(pl, 0.42)) for pl in active_props]
+    else:
+        indexed = [(i, pl, PROP_WIDTHS.get(pl, 0.42)) for i, pl in enumerate(active_props)]
+        # Keep smaller tabletop props on the raised table and spill the widest prop(s) to floor y=0.0.
+        table_idxs: set[int] = set()
+        used_w = 0.0
+        for i, _pl, pw in sorted(indexed, key=lambda t: (t[2], t[0])):
+            added = pw if not table_idxs else (PROP_GAP + pw)
+            if used_w + added <= max_w + 1e-6:
+                table_idxs.add(i)
+                used_w += added
+        table_items = [(pl, pw) for i, pl, pw in indexed if i in table_idxs]
+        floor_items = [(pl, pw) for i, pl, pw in indexed if i not in table_idxs]
+
+    def _center(items: list[tuple[str, float]], on_floor: bool) -> list[tuple[str, float, bool]]:
+        if not items:
+            return []
+        total_w = sum(pw for _, pw in items) + PROP_GAP * max(0, len(items) - 1)
+        cursor_x = -total_w / 2.0
+        out: list[tuple[str, float, bool]] = []
+        for pl, pw in items:
+            dx = round(cursor_x + pw / 2.0, 2)
+            cursor_x += pw + PROP_GAP
+            out.append((pl, dx, on_floor))
+        return out
+
+    placements = _center(table_items, False) + _center(floor_items, True)
+    warn_msg = None
+    if floor_items and max_w is not None:
+        raw_total = sum(PROP_WIDTHS.get(pl, 0.42) for pl in active_props) + PROP_GAP * max(0, len(active_props) - 1)
+        spilled = [pl for pl, _ in floor_items]
+        warn_msg = (
+            f"TABLE_PROP_OVERFLOW: props {active_props} span {raw_total:.2f}m on '{scene_kind}' "
+            f"raised table (max {max_w:.1f}m); spilling {spilled} onto floor y=0.0 in front of table."
+        )
+    return placements, warn_msg
+
 
 REACT_TO_ACT: dict[str, tuple[str, str | None]] = {
     "wave": ("wave", "happy"),
@@ -531,9 +682,15 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
             if re.search(r"\b(?:no|not|never|without|zero)\s+(?:a\s+|an\s+|any\s+)?$", prefix):
                 continue
             if req == "item":
+                want_canonical = VALID_ITEM_ALIASES.get(noun, noun)
                 alias_hit = any(
-                    it == noun or (noun == "flower" and it in {"poppy", "dandelion", "rose"})
+                    it == noun
+                    or VALID_ITEM_ALIASES.get(it, it) == want_canonical
+                    or (noun == "flower" and it in {"poppy", "dandelion", "rose"})
                     or (noun == "pumpkin" and it in {"pumpkin", "carved_pumpkin"})
+                    or (noun == "sword" and it in {"sword", "iron_sword", "wooden_sword"})
+                    or (noun == "lantern" and it in {"lantern", "soul_lantern"})
+                    or (noun == "key" and it in {"key", "tripwire_hook"})
                     for it in items
                 )
                 if not alias_hit:
@@ -541,9 +698,16 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
                         f"[{bid}] MISSING_VISUAL_NOUN '{noun}': narration says \"{say}\" but beat has no prop/action item '{noun}'."
                     )
             elif req == "prop_builder":
-                if noun not in items:
+                alias_hit = noun in items or (
+                    noun == "alarm_clock" and ("clock" in items or "alarm" in items)
+                ) or (
+                    noun == "paintbrush" and "brush" in items
+                ) or (
+                    noun == "frame" and ("picture" in items or "photo" in items)
+                )
+                if not alias_hit:
                     errors.append(
-                        f"[{bid}] MISSING_VISUAL_NOUN '{noun}': add props=['{noun}'] so BeatKit places visible_{noun}()."
+                        f"[{bid}] MISSING_VISUAL_NOUN '{noun}': add props=['{noun}'] so BeatKit places {PROP_BUILDER_MAP.get(noun, f'visible_{noun}')}()."
                     )
             elif req == "door":
                 if kind != "open_door" and scene_kind not in {"town_porch", "organic_village", "smp_spawn"}:
@@ -564,13 +728,74 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
                     errors.append(
                         f"[{bid}] MISSING_VISUAL_MOB '{want}': narration says \"{say}\" but no '{want}' actor is in this beat's actors/action!"
                     )
-        # Check verb-action match (prevents "ran" while standing still!)
+        # Check verb-action match (prevents "ran"/"threw"/"handed"/"opened" while standing still!)
         if re.search(r"\b(?:ran|sprinted|rushed|dashed)\b", say, re.I) and kind not in ("run", "walk", "crowd_flee"):
             errors.append(f"[{bid}] MOTION_MISMATCH: narration says ran/sprinted/rushed — use run(...) or walk(...) or crowd_flee(...)!")
+        elif re.search(r"\b(?:threw|tossed|dropped)\b", say, re.I) and kind in ("talk", "stare", "cheer"):
+            errors.append(f"[{bid}] MOTION_MISMATCH: narration says threw/tossed/dropped — use drop(...) or handoff(...)!")
+        elif re.search(r"\b(?:picked\s+up|grabbed)\b", say, re.I) and kind in ("talk", "stare", "cheer"):
+            errors.append(f"[{bid}] MOTION_MISMATCH: narration says picked up/grabbed — use pickup(...)!")
+        elif re.search(r"\b(?:handed|gave)\b", say, re.I) and kind in ("talk", "stare", "cheer"):
+            errors.append(f"[{bid}] MOTION_MISMATCH: narration says handed/gave — use handoff(...)!")
+        elif re.search(r"\b(?:walked|stepped|hurried|crept|climbed|jumped|leaped)\b", say, re.I) and kind in ("talk", "stare"):
+            errors.append(f"[{bid}] MOTION_MISMATCH: narration describes movement — use walk(...)/run(...)/open_chest(..., jump=True) instead of passive {kind}(...).")
         # Validate item names
         for it in items:
             if it not in VALID_ITEM_ALIASES and it not in PROP_BUILDER_MAP:
                 errors.append(f"[{bid}] UNKNOWN_PROP '{it}': pick from {sorted(set(VALID_ITEM_ALIASES) | set(PROP_BUILDER_MAP))}.")
+        # Warn when wide multi-prop combos exceed a narrow raised table (BeatKit spills overflow to floor y=0.0).
+        if beat.scene in film.scenes:
+            _placements, _ov_warn = _layout_beat_props(_active_beat_props(beat), film.scenes[beat.scene].kind)
+            if _ov_warn:
+                warnings.append(f"[{bid}] {_ov_warn}")
+
+    # Film-level anti-monotony, anti-mannequin & callback checks (code, not just MD!)
+    if len(film.beats) >= 8:
+        used_scenes = [b.scene for b in film.beats if b.scene]
+        if len(set(used_scenes)) < 2:
+            errors.append(
+                f"WORLD_MONOTONY: {len(film.beats)}-beat film uses only 1 scene ({sorted(set(used_scenes))}). "
+                "Add >=2 distinct scenes/zones so the world feels alive."
+            )
+        run_scene = None
+        run_len = 0
+        for i, b in enumerate(film.beats, 1):
+            if b.scene == run_scene:
+                run_len += 1
+            else:
+                run_scene = b.scene
+                run_len = 1
+            if run_len >= 5:
+                errors.append(
+                    f"[{i:02d}] WORLD_MONOTONY: {run_len} consecutive beats stay on scene '{run_scene}'. "
+                    "Change scene/zone/sky every 2-4 beats."
+                )
+                break
+
+    passive_run = 0
+    for i, b in enumerate(film.beats, 1):
+        if b.action.get("do") in ("talk", "stare"):
+            passive_run += 1
+            if passive_run >= 4:
+                errors.append(
+                    f"[{i:02d}] STATIC_MANNEQUIN_RUN: {passive_run} consecutive passive talk/stare beats. "
+                    "Break them up with walk/run/pickup/handoff/open_door/react."
+                )
+                break
+        else:
+            passive_run = 0
+
+    if film.topic == "in-this-town" and len(film.beats) >= 6:
+        real_pairs = [
+            (str(p).strip(), str(q).strip())
+            for p, q in (film.setup_payoff or [])
+            if str(p).strip() and str(q).strip() and "todo" not in f"{p}{q}".lower()
+        ]
+        if len(real_pairs) < 2:
+            errors.append(
+                f"CALLBACK_MISSING: in-this-town film has {len(real_pairs)} setup_payoff entries (<2 required). "
+                "Plant at least 2 early props/rules and explicitly list where each pays off."
+            )
     return errors, warnings
 
 
@@ -685,6 +910,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         "from __future__ import annotations",
         "",
         "import json",
+        "import math",
         "import sys",
         "from pathlib import Path",
         "",
@@ -700,7 +926,71 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         "    visible_bed, visible_chest, visible_vase, visible_letter, visible_basket,",
         "    visible_key, visible_ring, visible_rope, visible_ladder, visible_mirror,",
         "    visible_clock, visible_map, visible_paper_bird, visible_rose_bush,",
+        "    visible_alarm_clock, visible_bucket, visible_paintbrush, visible_frame,",
+        "    visible_cake, visible_lamp, visible_plate, visible_swing,",
         ")",
+        "",
+        "",
+        "def _resolve_pos(figs: dict, ref, prev_pos: dict):",
+        "    if isinstance(ref, str):",
+        "        sp = figs.get(ref) or {}",
+        '        at = sp.get("at")',
+        '        return prev_pos.get(ref) if at == "prev" else at',
+        "    return ref",
+        "",
+        "",
+        "def _reface_pair(figs: dict, a: str, b: str, prev_pos: dict, bias_z: float = 1.8) -> None:",
+        "    pa, pb = _resolve_pos(figs, a, prev_pos), _resolve_pos(figs, b, prev_pos)",
+        "    if not (isinstance(pa, list) and len(pa) >= 3 and isinstance(pb, list) and len(pb) >= 3):",
+        "        return",
+        "    if math.hypot(float(pb[0]) - float(pa[0]), float(pb[2]) - float(pa[2])) < 0.1:",
+        "        return",
+        "    def _pick(p, other):",
+        "        direct = face_yaw(p, other)",
+        "        if bias_z <= 0.0:",
+        "            return direct",
+        "        biased = face_yaw(p, [other[0], p[1], max(float(p[2]), float(other[2])) + bias_z])",
+        "        return biased if abs(((biased - direct) + 180.0) % 360.0 - 180.0) <= 95.0 else direct",
+        '    if a in figs and not figs[a].get("walk") and not figs[a].get("keys"):',
+        '        figs[a]["facing"] = _pick(pa, pb)',
+        '    if b in figs and not figs[b].get("walk") and not figs[b].get("keys"):',
+        '        figs[b]["facing"] = _pick(pb, pa)',
+        "",
+        "",
+        "def _reface_look(figs: dict, aid: str, target, prev_pos: dict) -> None:",
+        "    sp = figs.get(aid) or {}",
+        '    if not sp or sp.get("walk") or sp.get("keys"):',
+        "        return",
+        "    pa, pt = _resolve_pos(figs, aid, prev_pos), _resolve_pos(figs, target, prev_pos)",
+        "    if isinstance(pa, list) and len(pa) >= 3 and isinstance(pt, list) and len(pt) >= 3:",
+        "        if math.hypot(float(pt[0]) - float(pa[0]), float(pt[2]) - float(pa[2])) >= 0.1:",
+        '            sp["facing"] = face_yaw(pa, pt)',
+        "",
+        "",
+        "def _separate_newcomer(figs: dict, prev_id: str, new_id: str, spots: dict, prev_pos: dict) -> None:",
+        "    if prev_id not in figs or new_id not in figs:",
+        "        return",
+        "    sp_prev, sp_new = figs[prev_id], figs[new_id]",
+        '    if sp_prev.get("at") != "prev" or sp_new.get("at") == "prev" or sp_new.get("walk") or sp_new.get("keys"):',
+        "        return",
+        "    pp, pn = prev_pos.get(prev_id), sp_new.get('at')",
+        "    if not (isinstance(pp, list) and len(pp) >= 3 and isinstance(pn, list) and len(pn) >= 3):",
+        "        return",
+        "    if math.hypot(float(pn[0]) - float(pp[0]), float(pn[2]) - float(pp[2])) >= 1.0:",
+        "        return",
+        "    other_pts = [_resolve_pos(figs, aid, prev_pos) for aid in figs if aid != new_id]",
+        '    for key in ("right", "left", "center", "far_right", "far_left"):',
+        "        cand = spots.get(key)",
+        "        if not (isinstance(cand, list) and len(cand) >= 3):",
+        "            continue",
+        "        if all(",
+        "            not (isinstance(op, list) and len(op) >= 3)",
+        "            or math.hypot(float(cand[0]) - float(op[0]), float(cand[2]) - float(op[2])) >= 1.2",
+        "            for op in other_pts",
+        "        ):",
+        '            sp_new["at"] = list(cand)',
+        "            return",
+        '    sp_new["at"] = [round(float(pp[0]) + 2.4, 3), float(pp[1]), float(pp[2])]',
         "",
         "",
         "def build_autokey(proj_dir: Path) -> None:",
@@ -751,13 +1041,18 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 lines.append(
                     f'    _d = front_dialogue_pair({who!r}, {p_a}, {to!r}, {p_b}, speaker={who!r})'
                 )
+                if act.get("expr"):
+                    acts_dict[who] = f'[{{"kind": "expr", "f": 2, "expr": {act["expr"]!r}}}]'
                 subject_expr = f'"two:{who},{to}"'
                 for extra_i, ex in enumerate(a for a in actors if a not in (who, to)):
                     pos_e = f'{sp_ref}["{slot_names[min(extra_i + 3, 4)]}"]'
                     figs_dict[ex] = f'{{"at": {pos_e}, "facing": 0, "look": {who!r}}}'
             else:
                 figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0}}'
-                acts_dict[who] = '[{"kind": "talk", "f": 0, "len": 48}]'
+                talk_acts = ['{"kind": "talk", "f": 0, "len": 48}']
+                if act.get("expr"):
+                    talk_acts.append(f'{{"kind": "expr", "f": 2, "expr": {act["expr"]!r}}}')
+                acts_dict[who] = "[" + ", ".join(talk_acts) + "]"
                 subject_expr = repr(who)
         elif kind in ("walk", "run"):
             who = act["who"]
@@ -772,8 +1067,12 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             spd = 0.14 if kind == "run" else 0.06
             if who in scene_actor_slot and not is_cut:
                 src_pt = '"prev"'
-            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}, facing=0)'
-            acts_dict[who] = '[{"kind": "bounce", "f": 2, "len": 28}]'
+            look_arg = f', look={act["to"]!r}' if act.get("to") else ""
+            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}, facing=0{look_arg})'
+            move_acts = ['{"kind": "bounce", "f": 2, "len": 28}']
+            if act.get("expr"):
+                move_acts.append(f'{{"kind": "expr", "f": 4, "expr": {act["expr"]!r}}}')
+            acts_dict[who] = "[" + ", ".join(move_acts) + "]"
             subject_expr = repr(who)
         elif kind == "crowd_flee":
             who_list = act["who_list"]
@@ -851,10 +1150,18 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             who = act["who"]
             cs = act.get("chest_spot", "chest_at")
             if act.get("jump"):
-                lines.append(f'    _ch = chest_open_jump({sp_ref}.get({cs!r}, {sp_ref}["center"]), {sp_ref}["left"], {sp_ref}["right"])')
+                start_pt = f'sb._prev_end_pos.get({who!r}, {sp_ref}["left"])' if (who in scene_actor_slot and not is_cut) else f'{sp_ref}["left"]'
+                chest_expr = f'{sp_ref}.get({cs!r}, {sp_ref}["center"])'
+                lines.append(f'    _ch = chest_open_jump({chest_expr}, {start_pt}, {sp_ref}["right"])')
+                lines.append(
+                    f'    _ck0, _ck1 = _ch["fig"]["keys"][0], _ch["fig"]["keys"][1]; '
+                    f'_cp = {chest_expr}; '
+                    f'(_ch["fig"]["keys"].insert(1, {{"f": max(1, _ck1["f"] // 2), "at": [round(float(_cp[0]) + 0.5, 3), _ck0["at"][1], _ck0["at"][2]], "facing": face_yaw(_ck0["at"], [float(_cp[0]) + 0.5, _ck0["at"][1], _ck0["at"][2]])}})) '
+                    f'if (abs(float(_ck0["at"][0]) - (float(_cp[0]) + 0.5)) > 1.5 and float(_ck0["at"][2]) > float(_cp[2]) + 2.0) else None'
+                )
                 figs_dict[who] = '_ch["fig"]'
                 acts_dict[who] = '_ch["acts"]'
-                props_parts.append('_ch["chest"]')
+                raw_parts.append('"chests": [_ch["chest"]]')
             else:
                 lines.append(f'    _ch = open_chest_prop("chest-{bid}", {sp_ref}.get({cs!r}, {sp_ref}["center"]))')
                 figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": {sp_ref}.get({cs!r}, {sp_ref}["center"])}}'
@@ -925,7 +1232,8 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             rk = act.get("kind", "wave")
             akind, default_expr = REACT_TO_ACT.get(rk, ("wave", "happy"))
             expr = act.get("expr") or default_expr
-            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0}}'
+            look_part = f', "look": {act["target"]!r}' if act.get("target") else ""
+            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0{look_part}}}'
             al = [f'{{"kind": {akind!r}, "f": 2, "len": 28}}']
             if expr:
                 al.append(f'{{"kind": "expr", "f": 4, "expr": {expr!r}}}')
@@ -953,7 +1261,8 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             elif lead_a not in acts_dict:
                 acts_dict[lead_a] = '[{"kind": "expr", "f": 4, "expr": "worried"}]'
 
-        # Validate action-verb alignment in BeatKit too (catches "ran" with no walk/run before staging!)
+        # Snapshot who was already placed BEFORE adding this beat's actors so newcomers never get "at": "prev".
+        prev_placed = set(scene_actor_slot)
         had_prev = bool(prev_actors)
         # Keep actors physically persistent inside the same scene (zero CAST_POP / zero teleport / continuous!)
         if not is_cut and prev_actors:
@@ -962,7 +1271,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 explicit_in_beat.update((act["who"], act["to"]))
             # For any actor ALREADY placed in this scene, reuse 'at': 'prev' instead of snapping to a different slot!
             for aid in list(figs_dict.keys()):
-                if aid in scene_actor_slot:
+                if aid in prev_placed:
                     val = figs_dict[aid]
                     if '"at":' in val and '"at": "prev"' not in val:
                         # Replace the full value expression of "at": ... respecting nested brackets.
@@ -999,20 +1308,37 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             scene_actor_slot.setdefault(fk, "placed")
         prev_actors = cur_visible
 
-        # Attach real visible props (NO fake tags=["bread"] loophole!)
+        # Attach real visible props (NO fake tags=["bread"] loophole!) with centered non-overlapping X spacing;
+        # wide combos on narrow raised tables spill overflow safely onto floor y=0.0 in front of the table.
         block_props_exprs: list[str] = []
-        action_item = str(act.get("item") or "").lower()
-        for pname in beat.props:
-            pl = pname.lower()
-            # Skip static duplicate when pickup/handoff/drop already animates this exact item
-            if kind in ("pickup", "handoff", "drop") and pl == action_item:
-                continue
+        active_props = _active_beat_props(beat)
+        scene_kind = film.scenes[beat.scene].kind
+        placements, _ov_warn = _layout_beat_props(active_props, scene_kind)
+        table_count = sum(1 for _, _, on_fl in placements if not on_fl)
+        floor_count = sum(1 for _, _, on_fl in placements if on_fl)
+        for pl, dx, on_floor in placements:
+            base_pt = f'{sp_ref}.get("table_top", {sp_ref}["center"])'
+            group_n = floor_count if on_floor else table_count
+            if on_floor:
+                if group_n == 1 or abs(dx) < 0.01:
+                    x_expr = f"{base_pt}[0]"
+                elif dx > 0:
+                    x_expr = f"{base_pt}[0] + {dx:.2f}"
+                else:
+                    x_expr = f"{base_pt}[0] - {abs(dx):.2f}"
+                pt_expr = f"[{x_expr}, 0.0, {base_pt}[2] + {FLOOR_SPILL_DZ:.1f}]"
+            elif group_n == 1 or abs(dx) < 0.01:
+                pt_expr = base_pt
+            elif dx > 0:
+                pt_expr = f'[{base_pt}[0] + {dx:.2f}, {base_pt}[1], {base_pt}[2]]'
+            else:
+                pt_expr = f'[{base_pt}[0] - {abs(dx):.2f}, {base_pt}[1], {base_pt}[2]]'
             if pl in PROP_BUILDER_MAP:
                 bfn = PROP_BUILDER_MAP[pl]
-                block_props_exprs.append(f'{bfn}({sp_ref}.get("table_top", {sp_ref}["center"]))')
+                block_props_exprs.append(f'{bfn}({pt_expr})')
             elif pl in VALID_ITEM_ALIASES:
                 ikey = _resolve_item_key(pl)
-                props_parts.append(f'{{"id": "prop-{bid}-{ikey}", "item": {ikey!r}, "at": {sp_ref}.get("table_top", {sp_ref}["center"])}}')
+                props_parts.append(f'{{"id": "prop-{bid}-{_kebab(ikey)}", "item": {ikey!r}, "at": {pt_expr}}}')
         if block_props_exprs:
             raw_parts.append('"blockProps": [' + ", ".join(block_props_exprs) + "]")
 
@@ -1054,8 +1380,16 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 lines.append("    _d[\"figs\"].update({" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "})")
             if not is_cut and had_prev:
                 for _tk in (act["who"], act.get("to")):
-                    if _tk and _tk in scene_actor_slot:
+                    if _tk and _tk in prev_placed:
                         lines.append(f'    if {_tk!r} in _d["figs"]: _d["figs"][{_tk!r}]["at"] = "prev"')
+                if any(_tk and _tk in prev_placed for _tk in (act["who"], act.get("to"))):
+                    if act["who"] in prev_placed and act["to"] not in prev_placed:
+                        lines.append(f'    _separate_newcomer(_d["figs"], {act["who"]!r}, {act["to"]!r}, {sp_ref}, sb._prev_end_pos)')
+                    elif act["to"] in prev_placed and act["who"] not in prev_placed:
+                        lines.append(f'    _separate_newcomer(_d["figs"], {act["to"]!r}, {act["who"]!r}, {sp_ref}, sb._prev_end_pos)')
+                    lines.append(f'    _reface_pair(_d["figs"], {act["who"]!r}, {act["to"]!r}, sb._prev_end_pos)')
+                for ex in (a for a in actors if a not in (act["who"], act.get("to"))):
+                    lines.append(f'    _reface_look(_d["figs"], {ex!r}, {act["who"]!r}, sb._prev_end_pos)')
             if acts_dict:
                 lines.append('    _d.setdefault("acts", {})')
                 for ak_k, ak_v in acts_dict.items():
@@ -1068,9 +1402,53 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 lines.append(f'    _d["sub_shots"] = {sub_expr}')
             lines.append(f"    sb.add_shot({bid!r}, set_name={sid!r}, card={card!r}{', cut=True' if is_cut else ''}, **_d)")
         else:
+            reface_lines: list[str] = []
+            if not is_cut and had_prev:
+                if kind == "handoff" and any(x in prev_placed for x in (act["giver"], act["receiver"])):
+                    g, r = act["giver"], act["receiver"]
+                    if g in prev_placed and r not in prev_placed:
+                        reface_lines.append(f'    _separate_newcomer(_figs, {g!r}, {r!r}, {sp_ref}, sb._prev_end_pos)')
+                    elif r in prev_placed and g not in prev_placed:
+                        reface_lines.append(f'    _separate_newcomer(_figs, {r!r}, {g!r}, {sp_ref}, sb._prev_end_pos)')
+                    reface_lines.append(f'    _reface_pair(_figs, {g!r}, {r!r}, sb._prev_end_pos, bias_z=0.0)')
+                elif kind in ("reveal_up", "stare") and any(x in prev_placed for x in (act["who"], act["target"])):
+                    w_id, t_id = act["who"], act["target"]
+                    if w_id in prev_placed and t_id not in prev_placed:
+                        reface_lines.append(f'    _separate_newcomer(_figs, {w_id!r}, {t_id!r}, {sp_ref}, sb._prev_end_pos)')
+                    elif t_id in prev_placed and w_id not in prev_placed:
+                        reface_lines.append(f'    _separate_newcomer(_figs, {t_id!r}, {w_id!r}, {sp_ref}, sb._prev_end_pos)')
+                    reface_lines.append(f'    _reface_pair(_figs, {w_id!r}, {t_id!r}, sb._prev_end_pos)')
+                elif kind == "pickup" and act["who"] in prev_placed:
+                    spot_name = act.get("spot", "table_top")
+                    reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, {sp_ref}.get({spot_name!r}, {sp_ref}["center"]), sb._prev_end_pos)')
+                elif kind == "bell" and act["who"] in prev_placed:
+                    bs = act.get("spot", "door_at")
+                    reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, {sp_ref}.get({bs!r}, {sp_ref}["center"]), sb._prev_end_pos)')
+                elif kind == "react" and act.get("target") and (act["who"] in prev_placed or act["target"] in prev_placed):
+                    reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, {act["target"]!r}, sb._prev_end_pos)')
+                elif kind == "defend" and act.get("threats"):
+                    defender = act["defender"]
+                    threats = act["threats"]
+                    if defender in prev_placed or any(t in prev_placed for t in threats):
+                        if defender not in prev_placed:
+                            for tid in threats:
+                                if tid in prev_placed:
+                                    reface_lines.append(f'    _separate_newcomer(_figs, {tid!r}, {defender!r}, {sp_ref}, sb._prev_end_pos)')
+                        else:
+                            for tid in threats:
+                                if tid not in prev_placed:
+                                    reface_lines.append(f'    _separate_newcomer(_figs, {defender!r}, {tid!r}, {sp_ref}, sb._prev_end_pos)')
+                        reface_lines.append(f'    _reface_look(_figs, {defender!r}, {threats[0]!r}, sb._prev_end_pos)')
+                        for tid in threats:
+                            reface_lines.append(f'    _reface_look(_figs, {tid!r}, {defender!r}, sb._prev_end_pos)')
             call_args.append(f"subject={subject_expr}")
             call_args.append(f"shot={preset!r}")
-            call_args.append("figs={" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "}")
+            if reface_lines:
+                lines.append("    _figs = {" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "}")
+                lines.extend(reface_lines)
+                call_args.append("figs=_figs")
+            else:
+                call_args.append("figs={" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "}")
             call_args.append("acts={" + ", ".join(f"{k!r}: {v}" for k, v in acts_dict.items()) + "}")
             if props_parts:
                 call_args.append("props=[" + ", ".join(props_parts) + "]")
@@ -1187,6 +1565,23 @@ def _generate_review_draft(film: BeatFilm) -> str:
 """
 
 
+def _write_plan_template(proj_dir: Path, title: str, topic: str) -> None:
+    """Scaffold a lean persistent PLAN.md so 200k-context/weak/fast models keep the plan & worker queue on disk."""
+    plan_path = proj_dir / "PLAN.md"
+    if plan_path.exists():
+        return
+    tpl_path = ROOT / "templates" / "PLAN_TEMPLATE.md"
+    if not tpl_path.is_file():
+        return
+    txt = (
+        tpl_path.read_text(encoding="utf-8")
+        .replace("{{TITLE}}", title)
+        .replace("{{SLUG}}", proj_dir.name)
+        .replace("{{TOPIC}}", topic)
+    )
+    plan_path.write_text(txt, encoding="utf-8")
+
+
 def register_in_root(cid: str, slug: str, width: int = 1080, height: int = 1920) -> None:
     root_tsx = ROOT / "src" / "Root.tsx"
     src = root_tsx.read_text(encoding="utf-8")
@@ -1248,6 +1643,7 @@ def compile_film(film: BeatFilm, proj_dir: Path, *, register: bool = False, run_
     review_path = proj_dir / "review.md"
     if not review_path.exists():
         review_path.write_text(_generate_review_draft(film), encoding="utf-8")
+    _write_plan_template(proj_dir, film.title, film.topic)
 
     if run_builders:
         subprocess.run([sys.executable, str(proj_dir / "sets" / "build_sets.py")], cwd=ROOT, check=True)
@@ -1299,10 +1695,17 @@ def main() -> int:
         tpl = tpl.replace("{{TITLE}}", args.title).replace("{{TOPIC}}", args.topic)
         story_path = proj / "story.py"
         story_path.write_text(tpl, encoding="utf-8")
-        print(f"Created {story_path}")
-        print(f"Edit {story_path}, then run:")
-        print(f"  python3 scripts/beatkit.py build projects/{slug}/story.py")
-        print(f"  python3 scripts/preflight.py {slug} --strict")
+        _write_plan_template(proj, args.title, args.topic)
+        print(f"Created {story_path} and {proj / 'PLAN.md'}")
+        print(f"1. Fill projects/{slug}/PLAN.md FIRST (keeps the plan on disk for workers & prevents 200k-context amnesia)")
+        print(f"2. Optional worker check (0 RPM status; exit 4 = do it yourself): python3 scripts/nim_worker.py --status")
+        print(f"3. Edit {story_path}, build & run checks (fast models: re-run once after your final edit!):")
+        print(f"     python3 scripts/beatkit.py build projects/{slug}/story.py")
+        if args.topic == "in-this-town":
+            print(f"     npm run check:itt -- projects/{slug}/narration.md")
+        print(f"     python3 scripts/preflight.py {slug} --strict && python3 scripts/test_direction.py && npm run typecheck")
+        print(f"4. Push to main & dispatch CI smoke audit (0 NIM RPM by default on audit_only=true):")
+        print(f"     gh workflow run render-chunked-tts.yml --ref main -f slug={slug} -f composition={comp_id(slug)} -f engine=edge -f audit_only=true")
         return 0
 
     film = load_story_py(args.story.resolve())

@@ -17,7 +17,28 @@ export type CaptionSettings = {
   dangerColor?: string;
   dangerWords?: string[];
   wordColors?: Record<string, string>;
+  /** Automatically color semantic keywords (water/sky blue, danger red, numbers/sun gold, grass green, love pink). Defaults true for mc-pixel. */
+  autoColor?: boolean;
 };
+
+const AUTO_COLOR_GROUPS: readonly (readonly [string, ReadonlySet<string>])[] = [
+  ["#ff574c", new Set(["NEVER", "NOT", "NO", "STOP", "DEAD", "DIE", "DIED", "GONE", "MISSING", "HOLE", "TRAP", "QUICK", "HURRY", "SORRY", "BLOOD", "BREAK", "BROKE", "BROKEN", "LOST", "DARK", "FEAR", "SCARED", "SCREAM", "WARN", "ALONE", "EMPTY", "ZERO", "DANGER", "CRASH", "FALL", "FELL", "BITE", "CHAIN", "LOCK", "LOCKED", "STEAL", "STOLE", "BAD"])],
+  ["#5cc8ff", new Set(["SKY", "BLUE", "WATER", "RAIN", "RAINED", "RAINING", "CLOUD", "CLOUDS", "STAR", "STARS", "MOON", "ICE", "SNOW", "COLD", "RIVER", "OCEAN", "PUDDLE", "PAINT", "PAINTED", "BUCKET", "TEAR", "TEARS", "FREEZE", "FROZE"])],
+  ["#ffd84d", new Set(["SUN", "SUNRISE", "SUNSET", "DAWN", "GOLD", "GOLDEN", "LAMP", "LANTERN", "LIGHT", "GLOW", "GLOWED", "GLOWING", "FIRE", "FLAME", "STARLIGHT", "FIRST", "LAST", "BEST", "KEY", "BELL", "CLOCK", "CROWN", "GIFT", "BONE", "BONES", "BREAD", "CAKE", "GARY"])],
+  ["#63e26f", new Set(["GREEN", "GRASS", "TREE", "TREES", "FOREST", "WOOD", "WOODS", "LEAF", "LEAVES", "EMERALD", "CREEPER", "CREEPERS", "ZOMBIE", "ZOMBIES", "ROOF", "ROOFS", "SPRING", "SEED", "YES"])],
+  ["#ff8acb", new Set(["PINK", "LOVE", "LOVED", "HEART", "MARRIED", "FLOWER", "FLOWERS", "POPPY", "ROSE", "ROSES", "DAD", "MOM", "MUM", "MOTHER", "FATHER", "SISTER", "BROTHER", "FRIEND", "HUG", "HOME", "HAPPY", "SMILE", "WARM"])],
+];
+
+/** Deterministic Cheapblox-style semantic highlight color for a single caption word (null = keep white). */
+export function autoKeywordColor(rawWord: string): string | null {
+  const key = rawWord.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  if (!key) return null;
+  if (/^\d+$/.test(key)) return "#ffd84d";
+  for (const [hex, words] of AUTO_COLOR_GROUPS) {
+    if (words.has(key)) return hex;
+  }
+  return null;
+}
 
 const POP = 0.22;
 

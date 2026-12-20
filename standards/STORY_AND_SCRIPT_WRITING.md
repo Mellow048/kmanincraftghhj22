@@ -5,7 +5,7 @@
 *Mandatory before writing, rewriting, or approving any narration. Also read the chosen category under `references/` and check `memory/USED_PREMISES.md` + `memory/USED_ENDINGS.md`.*
 
 ## 1. Choose One Category (Never Blend Accidentally)
-- **InThisTown:** An extraordinary world rule (or mob paradox) with personal consequences, escalation, discovery, and an earned ending.
+- **InThisTown:** An extraordinary world rule (or mob paradox) with personal consequences, escalation, discovery, and an earned ending. *(Use the 5-question rule test, 11 beats, 7 twist kinds, and pace checker in [STORY_BEATS_AND_TWISTS.md](../references/InThisTown/STORY_BEATS_AND_TWISTS.md) — `npm run check:itt -- projects/<slug>/narration.md`.)*
 - **ServerLore:** A human story expressed through Minecraft behavior, relationships, mechanics, and meaningful objects.
 - **Explainer:** A concrete Minecraft problem that makes viewers *want* to understand a real-world concept — demonstrate the mechanism before naming/defining it.
 

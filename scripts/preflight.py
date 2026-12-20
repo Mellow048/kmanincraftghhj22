@@ -1580,6 +1580,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     staged_dir_p = ROOT / "public" / "mc-preview" / slug / "short" / "direction.json"
 
     main_hero_id: str | None = None
+    ak: dict = {}
+    shots: dict = {}
     if autokey_p.is_file():
         ak = json.loads(autokey_p.read_text(encoding="utf-8"))
         cast_dict = ak.get("cast") or {}

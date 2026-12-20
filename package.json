@@ -27,6 +27,7 @@
     "audit": "node scripts/smoke_render.mjs",
     "ship": "python3 scripts/ship_check.py",
     "check": "node scripts/check-project.mjs",
+    "check:itt": "node scripts/check_itt_script.mjs",
     "thumb": "python3 scripts/thumbnail.py",
     "render": "remotion render src/index.ts",
     "still": "remotion still src/index.ts",

@@ -7,7 +7,8 @@ Explain a big economic, history, or science idea using an everyday Minecraft par
 ## Start here
 
 ```bash
-npm run new -- "Why <Topic> Happens, Explained in Minecraft" --topic explainer
+npm run beat -- new "Why <Topic> Happens, Explained in Minecraft" --topic explainer   # recommended (compact story.py + PLAN.md)
+# or raw builders: npm run new -- "Why <Topic> Happens, Explained in Minecraft" --topic explainer
 ```
 
 ## Exact 1:1 Reference Blueprint (`InflationReference.mp4`)
@@ -25,4 +26,4 @@ npm run new -- "Why <Topic> Happens, Explained in Minecraft" --topic explainer
 
 1. [`SCRIPT.md`](SCRIPT.md) — tight conversational parable structure (`InflationScript.txt` cadence).
 2. [`templates/explainer_template.py`](../../templates/explainer_template.py) — runnable 1:1 `worldMarks` / `tag` / `signs` / `texts` starter.
-3. Run `nice -n 15 npm run stage -- <slug>` -> `nice -n 15 ionice -c3 npm run smoke -- <slug>` -> inspect **every** `out/smoke/<slug>/sheet*.png` via `read_file` against `narration.md` until **100/100**, then `python3 scripts/ship_check.py <slug>`.
+3. Run local static checks (`python3 scripts/preflight.py <slug> --strict && python3 scripts/test_direction.py && npm run typecheck`), push to `main`, dispatch `.github/workflows/render-chunked-tts.yml` (`engine=edge`, `audit_only=true` — **laptop stays idle**, no local TTS/mix/smoke/render!), then inspect **every** downloaded `sheet*.png` via `read_file` against `narration.md` until **100/100**, fill `review.md`, and run `audit_only=false`.

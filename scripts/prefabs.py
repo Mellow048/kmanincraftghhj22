@@ -66,7 +66,15 @@ from reusable import (  # noqa: E402, F401
     visible_mirror,
     visible_paper_bird,
     visible_rose_bush,
+    visible_alarm_clock,
+    visible_bucket,
+    visible_cake,
     visible_clock,
+    visible_frame,
+    visible_lamp,
     visible_map,
+    visible_paintbrush,
+    visible_plate,
+    visible_swing,
 )
 from reusable import __all__  # noqa: E402, F401

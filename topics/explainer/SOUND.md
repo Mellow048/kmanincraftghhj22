@@ -8,12 +8,13 @@ An Explainer is never voice only. Under the clear narration sits `explainer_bgm_
 
 ---
 
-## Commands
+## Commands (Laptop Stays Idle — CI Runs `sound.py build`!)
 
 ```bash
-python3 scripts/sound.py draft <film>    # builds initial sound.json for your shots
-python3 scripts/sound.py build <film>    # builds projects/<slug>/audio/mix.mp3 + prints voice-vs-music balance report
-python3 scripts/sound.py check <film>    # checks levels without rebuilding
+python3 scripts/sound.py draft <film>    # optional: builds initial sound.json for your shots (no audio mix)
+# GitHub Actions (render-chunked-tts.yml) runs:
+#   python3 scripts/sound.py build <film>
+#   python3 scripts/sound.py check <film>
 ```
 
 ---
@@ -51,6 +52,6 @@ python3 scripts/sound.py check <film>    # checks levels without rebuilding
 
 ## Before Handover
 
-- `python3 scripts/sound.py build <film>` prints **OK by the numbers**.
+- In CI logs, `python3 scripts/sound.py build <film>` prints **OK by the numbers**.
 - Confirm `music` in the mix report reads **`~9–21 dB` under the voice** so `explainer_bgm_loop.wav` supports without ever drowning a syllable.
 - Remind the owner that sound was measured mathematically, not listened to.
