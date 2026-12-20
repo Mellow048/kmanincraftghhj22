@@ -557,7 +557,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": VP["tree_perch"], "facing": 0},  # climbed up out of sight!
             "dog": {"at": "prev", "facing": 30},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path(["prev", [0.4, 0.0, 3.6], [-1.3, 0.0, 1.5], [-2.1, 0.0, 0.75]], speed=0.11, facing=115, look=VP["tree_hide"]),
+            "golem": walk_path(["prev", [0.6, 0.0, 3.6], [-0.8, 0.0, 2.8], [-1.8, 0.0, 1.2], [-2.1, 0.0, 0.75]], speed=0.11, facing=115, look=VP["tree_hide"]),
         },
         acts={
             "golem": [{"kind": "doubleTake", "f": "@peeked", "len": 26}, {"kind": "headShake", "f": "@peeked+22", "len": 22}],
@@ -625,7 +625,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": VP["tree_perch"], "facing": 0},
             "dog": {"at": "prev", "facing": -35},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path(["prev", [-1.2, 0.0, 5.8], [1.0, 0.0, 5.8], [8.8, 0.0, 4.8], VP["party_golem"]], speed=0.14, facing=-90),
+            "golem": walk_path(["prev", [-2.2, 0.0, 5.8], [0.4, 0.0, 5.8], [5.2, 0.0, 5.4], [8.8, 0.0, 4.4], VP["party_golem"]], speed=0.16, facing=-90),
         },
         acts={
             "golem": [{"kind": "shrug", "f": 2, "len": 20}],
@@ -638,7 +638,7 @@ def build_autokey(proj_dir: Path) -> None:
             "worldMarks": party_notes(),
             "tags": ["airborne:hero@0-999"],
             "chests": [real_chest([-1, 0, 4], facing="south", open_k=0.92)],
-            "cam": cam2([-0.8, 3.0, 16.4], [-1.2, 1.5, 2.6], 62, [7.6, 2.9, 16.4], [8.4, 1.5, 3.6], 60),
+            "cam": cam2([-1.4, 3.2, 18.8], [0.2, 1.6, 3.2], 66, [6.2, 3.2, 18.8], [7.2, 1.6, 3.2], 66),
         },
     )
 

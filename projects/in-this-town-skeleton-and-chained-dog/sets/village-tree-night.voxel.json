@@ -17578,25 +17578,7 @@
       "at": [
         -5,
         0,
-        1
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        -5,
-        0,
         2
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        -5,
-        1,
-        1
       ],
       "block": "oak_leaves"
     },
@@ -21801,15 +21783,6 @@
         0,
         1
       ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        0,
-        2
-      ],
       "block": "oak_log"
     },
     {
@@ -21845,15 +21818,6 @@
         0,
         1,
         1
-      ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        1,
-        2
       ],
       "block": "oak_log"
     },
@@ -21891,15 +21855,6 @@
         2,
         1
       ],
-      "block": "oak_leaves"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        2,
-        2
-      ],
       "block": "oak_log"
     },
     {
@@ -21925,7 +21880,7 @@
       "at": [
         0,
         3,
-        2
+        1
       ],
       "block": "lantern"
     },
