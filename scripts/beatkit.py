@@ -814,12 +814,13 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             who = act["who"]
             item_key = _resolve_item_key(act["item"])
             at_tok = f'"@{act["at"]}"' if act.get("at") else 10
-            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0}}'
+            drop_spot = f'{sp_ref}["right"]' if (who in scene_actor_slot and not is_cut) else f'{sp_ref}["center"]'
+            figs_dict[who] = f'{{"at": {drop_spot}, "facing": 0}}'
             acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 16}}]'
             raw_parts.append(
-                f'"items": [{{"item": {item_key!r}, "from": [{sp_ref}["center"][0], 1.1, {sp_ref}["center"][2] + 0.3], "land": [{sp_ref}["center"][0] + 0.3, 0.05, {sp_ref}["center"][2] + 1.0], "f": {at_tok}, "toss": 1}}]'
+                f'"items": [{{"item": {item_key!r}, "from": [{drop_spot}[0], 1.1, {drop_spot}[2] + 0.3], "land": [{drop_spot}[0] + 0.2, 0.05, {drop_spot}[2] + 0.7], "f": {at_tok}, "toss": 1}}]'
             )
-            subject_expr = repr(who)
+            subject_expr = f'{{"targets": [{who!r}], "pad": 1.8}}'
         elif kind == "open_door":
             who = act["who"]
             ds = act.get("door_spot", "door_at")
@@ -835,12 +836,13 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 figs_dict[who] = f'{{"at": {sp_ref}.get({fs!r}, {sp_ref}["left"]), "facing": _dk["facing"], "look": {sp_ref}.get({ds!r}, {sp_ref}["center"])}}'
             acts_dict[who] = '_dk["acts"]'
             raw_parts.append('"doors": [_dk["door"]]')
-            # Keep camera on the open +Z street side looking at the doorway (never inside the house wall when actor faces -Z!)
+            # Side 3/4 street angle on the open +Z side: shows BOTH the hero's profile/face (no BACK_TO_CAMERA)
+            # AND the swinging door (no CAM_SOLID inside the house wall!).
             raw_parts.append(
-                f'"cam": [{{"f": 0, "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 2.4, 2.0, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 5.6], '
-                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2]], "fov": 50, "ease": "inOut"}}, '
-                f'{{"f": "end", "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 1.6, 1.85, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 4.4], '
-                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2]], "fov": 46, "ease": "inOut"}}]'
+                f'"cam": [{{"f": 0, "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 4.4, 1.85, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 2.2], '
+                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2] + 0.8], "fov": 52, "ease": "inOut"}}, '
+                f'{{"f": "end", "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 3.8, 1.75, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 2.0], '
+                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2] + 0.8], "fov": 48, "ease": "inOut"}}]'
             )
             prev_custom_cam = True
             subject_expr = repr(who)
