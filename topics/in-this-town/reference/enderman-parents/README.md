@@ -4,7 +4,7 @@
 
 - **Length:** `105.6s` (1:45)
 - **Measured export properties (`scripts/film-metrics.py`):** `1080x1920`; 50 detected cuts (`0.47/s`); median shot **2.03s**; longest detected shot **4.5s**; longest sampled still **0.7s**; 0.0% flat frames; 2.4% dark frames; 99.9% caption coverage; start/mid/end luma **121.6 / 93.0 / 86.8**; opening detail **67.7**.
-- **Preserved files:** [delivered MP4](in-this-town-i-have-never-seen-my-mums-face.mp4) (`source` snapshots of the legacy React version live on branch `legacy/main-pre-skill`; see [`../nobody-can-touch-me/`](../nobody-can-touch-me/README.md) for current `McShort` source code).
+- **Preserved files:** [delivered MP4](in-this-town-i-have-never-seen-my-mums-face.mp4), **[source snapshot](source/)** (`narration.md`, `scene1.tsx`–`scene6.tsx`, `kit.tsx`, `world.tsx`, `sound.json`, `timing.json`), [shot log](shot-log.md), [ANALYSIS.md](ANALYSIS.md), and [contact sheet](contact-sheet-one-frame-per-shot.jpg). (Legacy React source preserved for studying exact beat/camera/gag structure — build new films with `scripts/beatkit.py` / `McShort`.)
 
 ## What is visible in the film and source
 

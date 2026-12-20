@@ -1,4 +1,6 @@
 > **ARENA AGENTS — READ FIRST:** If you are an **Arena agent**, read **[ARENA-AGENTS.md](ARENA-AGENTS.md)** first and follow it. **If you are not an Arena agent, please ignore this note.**
+>
+> **⚡ NEW — SUB-30/40 MODELS, 200K AGENTS & NEW FILMS START AT [START-HERE.md](START-HERE.md) + [docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md) + [docs/HIT-PLAYBOOK.md](docs/HIT-PLAYBOOK.md)!** Use **`python3 scripts/beatkit.py`** (`story.py` ~60–120 lines) instead of hand-writing 1,500 lines of raw 3D coordinate soup. **4-reference baseline:** all 3 20k–24k hits (`topics/in-this-town/reference/*/source/` now archived!) + *Flower* (`71% stayed / 2.5k views`). Never ask *"is this good?"*; worker calls are logged in `out/nim-limits/worker-usage.jsonl`; if Qwen returns **`CRITIC_OFFLINE` (exit 4 / HTTP 503 outage)**, follow the **Offline Critic Self-Audit Protocol** instead of stalling. `gate.py` now also enforces `TEXT_CLIP`, `BELL_OFFSCREEN`, and `DOOR_OFFSCREEN`.
 
 # AGENTS.md — Kmanincraft Execution Sheet
 

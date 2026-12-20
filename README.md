@@ -1,17 +1,32 @@
 > **ARENA AGENTS — READ FIRST:** If you are an **Arena agent**, read **[ARENA-AGENTS.md](ARENA-AGENTS.md)** first and follow it. **If you are not an Arena agent, please ignore this note.**
 
-# kmanincraftghhj22 — Universal Agent Map
+# kmanincraftghhj22 — Beat-First Minecraft Shorts Framework (v4)
 
-Minecraft-native vertical Shorts (`1080x1920`, 30 fps) framework combining real Java-textured voxel sets, Remotion Three Fiber (`N8AO` + bloom + channel shaders), continuous `cam_director.py` camera choreography with hook over-zoom protection, cloned Chatterbox TTS (`assets/voice/clone-this-ref.mp3`) + PocketSphinx forced alignment, Qwen vision+code pre-render second critic (`qwen/qwen4-35b-a3b`), procedural `sound.py` mixes, crisp 2D pixel captions, and chunked GitHub Actions rendering.
-
+> ## ⚡ Start Here (Don't Read 21,000 Lines of Old Docs!)
+> 1. **[START-HERE.md](START-HERE.md)** — **1-page BeatKit v4 guide** (`story.py` ~60–120 lines → auto-compiles `narration.md`, `sound.json`, `build_sets.py`, `build_autokey.py`, `review.md` with strict narration↔visual noun locks!).
+> 2. **[docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md)** — **4-reference floor** (3 20k–24k hits with archived `source/` + *Flower* 71% stayed / 2.5k views), **6-point Go/No-Go scorecard**, **no-babysitting loop**, **worker telemetry**, and **`CRITIC_OFFLINE` (exit 4) self-audit fallback**.
+> 3. **[docs/HIT-PLAYBOOK.md](docs/HIT-PLAYBOOK.md)** — **Why the 3 20k+ videos worked** vs. why abstract-rule stories flop.
+> 4. **`python3 scripts/cleanup_repo.py`** — Dry-run repo clutter audit (`out/`, `unfinished/`, prunable worktrees, 52 pelican-SVG spam branches).
+>
 > ## 🛑 DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.
 > No local MP4/Chromium renders, no local TTS/mix/smoke loops. Dispatch `render.yml` / `render-chunked-tts.yml` (or `clone-voice.yml`, `tts.yml`, `qwen-critic.yml`) on GitHub Actions. Local work is text/code edits, static `preflight.py`/`test_direction.py`, and git only.
 
-> **DO NOT brute-force read all 50+ `.md` files or full 1,400–3,100-line manuals upfront.** Follow the **4-Step Reading Order** below, then open ONLY the exact row matching your task or symptom.
+---
+
+## Quick Daily Commands (BeatKit v4)
+
+```bash
+npm run beat -- new "In This Town, I Am The Only Snow Golem" --topic in-this-town
+# Edit projects/<slug>/story.py (ONE ~60-120 line file!), then:
+npm run beat -- build projects/<slug>/story.py
+python3 scripts/preflight.py <slug> --strict
+npm run test:direction
+npm run cleanup   # dry-run audit of disk/git clutter
+```
 
 ---
 
-## 1. Mandatory 4-Step Reading Order (Lean Context, Zero Missed Rules)
+## Full Reference Router (Open ONLY What You Need)
 
 0. **[docs/retention/DIRECTOR-CONTRACT.md](docs/retention/DIRECTOR-CONTRACT.md)** — **the 12 laws agents keep breaking, each one now machine-checked**, the one-pass workflow, and the gate message reference. Read this before anything else; `npm run test:direction` proves the laws are still enforced.
 1. **[AGENTS.md](AGENTS.md)** — Core pipeline + ALL non-negotiable engine, narration-sync, anti-scene-reuse, cast persistence, golem/mob crouch ban, and audio contracts.

@@ -1,7 +1,21 @@
 # Project State
-Last updated: 2026-12-19 · Based on commit: pending push on `main` · By: agent
+Last updated: 2026-12-20 · Based on commit: `dd80ac7f` + BeatKit v4 rework (uncommitted) · By: agent
 
 ## Immediate Next Action
+Review & commit the BeatKit v4 framework rework (`scripts/beatkit.py`, `templates/beat_film_template.py`, `scripts/mccheck/gate.py` `TEXT_CLIP`/`BELL_OFFSCREEN`/`DOOR_OFFSCREEN` checks, `docs/HIT-PLAYBOOK.md`, `START-HERE.md`, `scripts/cleanup_repo.py`). Optionally run `python3 scripts/cleanup_repo.py --apply --clean-out --prune-worktrees` (or `--delete-pelican --yes-remote` to clear the 52 pelican-SVG spam branches). Build the next original Minecraft-mechanic short via `npm run beat -- new "<Title>" --topic in-this-town`.
+
+## Framework Rework (2026-12-20 — BeatKit v4, Weak-Model-Proof + Hit Playbook + Gate Blind Spots)
+- [verified 2026-12-20] Root causes measured directly in repo: (1) 21,001 lines of `.md` outside `projects/` drowned sub-30/40 models; (2) recent `build_autokey.py` files reached 1,150–1,554 lines of raw 3D coordinates (vs declarative `scene1.tsx` in the 20k+ hit era); (3) recent hooks drifted into abstract unfilmable rules (`expected`, `truth`, `apology`, `promise`) instead of concrete vanilla Minecraft mob mechanics (`Monster Village P1`, `Creeper Parents`, `Enderman Parents`); (4) `gate.py` had zero projection checks for `raw.texts` crops (`EXPECTED` -> `CTED`/`XPECTED`/`TED` across 9 shots passed `preflight.py --strict` with 0 FAIL/0 WARN!) or offscreen active bells/doors; (5) 52 of 101 `origin/arena/*` branches are pelican-SVG benchmark spam.
+- Added `scripts/beatkit.py` + `templates/beat_film_template.py`: declarative 60–120 line `story.py` compiler with 16 verified action primitives, compile-time narration↔visual noun lock (zero fake `tags=` bypass), abstract-hook warning, unique cast skins, auto front-facing hook, auto preset rotation, auto `sub_shots` on >11-word/montage lines, auto `in_this_town_sad.m4a` switch, standalone emitted `build_sets.py` + `build_autokey.py` + truthful DRAFT `review.md`.
+- Added `TEXT_CLIP`, `BELL_OFFSCREEN`, `DOOR_OFFSCREEN` projection checks to `scripts/mccheck/gate.py` matching `src/minecraft/fxCommon.ts` `layoutText()`/`faceRot()`.
+- Added `docs/HIT-PLAYBOOK.md`, `docs/AUTONOMOUS-BASELINE-GUIDE.md`, `START-HERE.md`, `scripts/cleanup_repo.py` (dry-run default), `npm run beat`, `npm run cleanup`, and top pointers in `README.md`, `AGENTS.md`, `templates/SUB30-QUICKSTART.md`.
+- Extracted all 3 20k–24k hit source snapshots (`53` files, ~3.1 MB, zero duplicate MP4s) from `legacy/main-pre-skill:20k-hits/` into `topics/in-this-town/reference/{monster-village-part-1,creeper-parents,enderman-parents}/`.
+- Updated 4-reference baseline across `WHOLESOME-STORY-CRAFT.md`, `WHY-THE-3-HITS-BLEW-UP.md`, `HIT-PLAYBOOK.md`, and `AUTONOMOUS-BASELINE-GUIDE.md` (including owner-reported *Flower* `71% stayed to watch / 2.5k views`).
+- Archived deprecated `HANDOFF-NEXT-AGENT.md` -> `docs/archive/HANDOFF-NEXT-AGENT.md` and fixed `docs/retention/CAMERA-CHOREOGRAPHY.md` stale `maxCuts: 1` contradiction -> `maxCuts: 3`.
+- Updated `scripts/nim_critic.py` to fast-fail repeated HTTP `502/503/504` / `temporarily unavailable` outages as `CriticOfflineError` (`status: "OFFLINE"`, exit code `4`, ~3x attempts/key instead of 11+ min/batch) while keeping real `FAIL`/400/401/JSON errors fail-closed.
+- Updated `scripts/nim_worker.py` with secret-free JSONL telemetry (`out/nim-limits/worker-usage.jsonl`).
+
+## Prior Immediate Next Action (Gate Film)
 Push the owner-authorized `skip_qwen` workflow override + docs, then dispatch `.github/workflows/render-chunked-tts.yml` (`audit_only=false`, `skip_qwen=true`) for `in-this-town-the-gate-only-opens-for-people-who-are-expected` (`InThisTownTheGateOnlyOpensForPeopleWhoAreExpected`) on `main`. Monitor `prepare`, parallel `render` chunks and `deliver`; verify the published MP4 release asset and report the link.
 
 ## Current Objective

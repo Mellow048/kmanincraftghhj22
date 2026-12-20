@@ -522,16 +522,21 @@ def _extract_shot_events(sspec: dict, sid: str, shot_bounds: dict | None,
         if not isinstance(seq, list):
             continue
         entries = []
+        raw_sym_events = []
         for idx, e in enumerate(seq):
             if not isinstance(e, dict):
                 continue
-            f = rf(e.get("f", 0), 0)
-            f = 0 if f is None else int(f)
+            raw_f = e.get("f", 0)
+            f_res = rf(raw_f, 0)
             item = e.get("item")
             if item in ("", None):
                 item = None
             else:
                 item = str(item)
+            if f_res is None and isinstance(raw_f, str) and raw_f.strip().startswith("@"):
+                raw_sym_events.append((idx, raw_f.strip(), item))
+                continue
+            f = 0 if f_res is None else int(f_res)
             entries.append((f, idx, item))
         entries.sort(key=lambda x: (x[0], x[1]))
         held_seqs[str(actor)] = [(f, it) for f, _, it in entries]
@@ -545,6 +550,13 @@ def _extract_shot_events(sspec: dict, sid: str, shot_bounds: dict | None,
                     _add("held_loss", f, actor=str(actor), item=prev)
                 if item is not None:
                     _add("held_gain", f, actor=str(actor), item=item)
+                prev = item
+        for _, raw_f, item in raw_sym_events:
+            if item != prev:
+                if prev is not None:
+                    _add("held_loss", None, actor=str(actor), item=prev, raw_f=raw_f)
+                if item is not None:
+                    _add("held_gain", None, actor=str(actor), item=item, raw_f=raw_f)
                 prev = item
 
     for it in (fx.get("items") or []):
@@ -934,18 +946,23 @@ def _handoff_events(ev_bundle: dict, sspec: dict, staged: bool, sid: str,
     held_gains = [e for e in events if e["kind"] == "held_gain"]
     for loss in held_losses:
         lf = loss.get("frame")
-        if lf is None:
-            continue
+        lraw = str(loss.get("raw_f") or "")
         for gain in held_gains:
             if gain.get("actor") == loss.get("actor"):
                 continue
             gf = gain.get("frame")
-            if gf is None:
-                continue
-            if lf - 2 <= gf <= lf + 12:
+            graw = str(gain.get("raw_f") or "")
+            if lf is not None and gf is not None and lf - 2 <= gf <= lf + 12:
                 out.append({"frame": int(lf), "giver": loss.get("actor"), "receiver": gain.get("actor"),
                             "why": "held_loss_gain", "giver_item": loss.get("item"), "receiver_item": gain.get("item")})
                 break
+            if (lf is None or gf is None) and not word_frames and lraw.startswith("@") and graw.startswith("@"):
+                ls = re.split(r"[+-]", lraw[1:], 1)[0].strip().lower()
+                gs = re.split(r"[+-]", graw[1:], 1)[0].strip().lower()
+                if ls and ls == gs:
+                    out.append({"frame": None, "giver": loss.get("actor"), "receiver": gain.get("actor"),
+                                "why": "held_loss_gain_symbolic", "giver_item": loss.get("item"), "receiver_item": gain.get("item")})
+                    break
 
     for pk in [e for e in events if e["kind"] == "item_pickup"]:
         recv = pk.get("actor")

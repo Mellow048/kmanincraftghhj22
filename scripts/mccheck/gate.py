@@ -452,6 +452,123 @@ def bad_eases(d, path="", out=None):
     return out
 
 
+_TEXT_FACE_AXES = {
+    "+z": ((0.0, 0.0, 1.0), (1.0, 0.0, 0.0)),
+    "-z": ((0.0, 0.0, -1.0), (-1.0, 0.0, 0.0)),
+    "+x": ((1.0, 0.0, 0.0), (0.0, 0.0, -1.0)),
+    "-x": ((-1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
+}
+
+
+def text_quad_bounds(spec):
+    """World center, face normal, and 4 inner-letter corners matching fxCommon.ts layoutText()."""
+    if not isinstance(spec, dict) or not spec.get("text") or not isinstance(spec.get("at"), (list, tuple)):
+        return None
+    if len(spec["at"]) < 3 or spec.get("onSign") is not None:
+        return None
+    face = spec.get("face", "+z")
+    axes = _TEXT_FACE_AXES.get(face)
+    if axes is None:
+        return None
+    normal, right = axes
+    lines = [ln.strip().split() for ln in str(spec["text"]).upper().split("\n")]
+    line_w = [sum(len(w) * 6 - 1 for w in ws) + max(0, len(ws) - 1) * 3 for ws in lines]
+    w_px = max(1, *(line_w or [1]))
+    h_px = max(7, len(lines) * 7 + max(0, len(lines) - 1) * 3)
+    h_blocks = float(spec.get("height") or 0.3)
+    unit = h_blocks / 7.0
+    # Use glyph extent (without the extra +2 blank canvas margin) so only real letter clipping fires.
+    hw = (w_px * unit) * 0.5
+    hh = (h_px * unit) * 0.5
+    ax, ay, az = float(spec["at"][0]), float(spec["at"][1]), float(spec["at"][2])
+    corners = [
+        [ax + sx * hw * right[0], ay + sy * hh, az + sx * hw * right[2]]
+        for sx in (-1.0, 1.0)
+        for sy in (-1.0, 1.0)
+    ]
+    return [ax, ay, az], normal, corners
+
+
+def check_text_and_prop_framing(iss, d, views, tags):
+    """Catch cropped diegetic signs/boards (`TEXT_CLIP`) and offscreen active bells/doors."""
+    if not views or d.get("placeholder"):
+        return
+    texts = d.get("texts") or []
+    for ti, spec in enumerate(texts):
+        if tags.has("bg_text", str(ti)) or tags.has("ignore_text"):
+            continue
+        tb = text_quad_bounds(spec)
+        if not tb:
+            continue
+        center, normal, corners = tb
+        appear = float(spec.get("appear") or 0)
+        seen_frames = 0
+        clipped_frames = []
+        worst_over = 0.0
+        sample_edges = ""
+        for f, pos, V in views:
+            if f < appear:
+                continue
+            dot = (pos[0] - center[0]) * normal[0] + (pos[2] - center[2]) * normal[2]
+            if dot <= 0.15:
+                continue
+            pts = [V.project(c) for c in corners]
+            cp = V.project(center)
+            if not cp or any(p is None for p in pts):
+                if cp and 0.0 <= cp[0] <= 1.0 and 0.0 <= cp[1] <= 1.0:
+                    seen_frames += 1
+                    clipped_frames.append(f)
+                    worst_over = max(worst_over, 0.25)
+                    sample_edges = "behind/edge"
+                continue
+            xs = [p[0] for p in pts]
+            ys = [p[1] for p in pts]
+            x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+            # Only evaluate signs that are meaningfully on screen (skip distant/offscreen boards).
+            if x1 < 0.02 or x0 > 0.98 or y1 < 0.02 or y0 > 0.98:
+                continue
+            seen_frames += 1
+            over = max(0.0, -x0, x1 - 1.0, -y0, y1 - 1.0)
+            if over > 0.02:
+                clipped_frames.append(f)
+                if over > worst_over:
+                    worst_over = over
+                    sample_edges = f"x {x0:.2f}-{x1:.2f} y {y0:.2f}-{y1:.2f}"
+        if seen_frames >= 2 and clipped_frames:
+            ratio = len(clipped_frames) / seen_frames
+            label = str(spec.get("text", "")).replace("\n", " ")[:24]
+            sev = "FAIL" if (worst_over >= 0.04 and ratio >= 0.25) else "WARN"
+            iss.add(sev, "TEXT_CLIP", f"text:{label}", clipped_frames[0],
+                    f"diegetic text '{label}' clipped at frame edge ({sample_edges}; {len(clipped_frames)}/{seen_frames} visible frames)",
+                    worst_over)
+    # Active bells (non-empty `rings`) must be visible in at least one sampled frame.
+    for bi, bl in enumerate(d.get("bells") or []):
+        if not isinstance(bl, dict) or not (bl.get("rings") or []):
+            continue
+        at = bl.get("at")
+        if not isinstance(at, (list, tuple)) or len(at) < 3:
+            continue
+        pt = [float(at[0]) + 0.5, float(at[1]) + 1.0, float(at[2]) + 0.5]
+        if not any((q := V.project(pt)) and 0.0 <= q[0] <= 1.0 and 0.0 <= q[1] <= 1.0 for _, _, V in views):
+            iss.add("FAIL", "BELL_OFFSCREEN", f"bell:{bi}", views[0][0],
+                    f"ringing bell at {[round(v, 1) for v in pt]} is never inside the camera frame", 1.0)
+    # Animating doors (`open` changes value across >=2 keys) must be visible on screen.
+    for di, dr in enumerate(d.get("doors") or []):
+        if not isinstance(dr, dict):
+            continue
+        okeys = dr.get("open") or []
+        vals = {round(float(k[1]), 3) for k in okeys if isinstance(k, (list, tuple)) and len(k) >= 2 and isinstance(k[1], (int, float))}
+        if len(vals) < 2:
+            continue
+        at = dr.get("at")
+        if not isinstance(at, (list, tuple)) or len(at) < 3:
+            continue
+        pt = [float(at[0]) + 0.5, float(at[1]) + 1.0, float(at[2]) + 0.5]
+        if not any((q := V.project(pt)) and 0.0 <= q[0] <= 1.0 and 0.0 <= q[1] <= 1.0 for _, _, V in views):
+            iss.add("FAIL", "DOOR_OFFSCREEN", f"door:{di}", views[0][0],
+                    f"animating door at {[round(v, 1) for v in pt]} is never inside the camera frame", 1.0)
+
+
 def check_shot(sid, shot, d, nxt, root, step):
     env = shot["environmentId"]
     wp = root / env / "world.json"
@@ -528,6 +645,7 @@ def check_shot(sid, shot, d, nxt, root, step):
     framed_miss = defaultdict(int)
     framed_total = defaultdict(int)
     samples, open_shares = [], (0.0, 0.0)
+    views = []
     for f in frames:
         c = cam_at(d, f, seed) if d.get("cam") else (moving_cam(setcam, f, n, seed) if setcam else None)
         if not c:
@@ -535,6 +653,7 @@ def check_shot(sid, shot, d, nxt, root, step):
             break
         pos, look, fov = c
         V = View(pos, look, fov)
+        views.append((f, pos, V))
         sc = Scene(g, ch, f)
         P0 = np.array([pos])
         # ---- 1 camera in solid / too close to a face
@@ -761,6 +880,7 @@ def check_shot(sid, shot, d, nxt, root, step):
             if fid == lead and not tags.has("wide") and (y1 - y0) < 0.04:
                 iss.add("WARN", "SMALL", fid, f, f"lead figure {100 * (y1 - y0):.1f} % of the frame height (< 4 %)", 0.04 - (y1 - y0))
     if not d.get("placeholder"):
+        check_text_and_prop_framing(iss, d, views, tags)
         compose_eval(iss, comp, comp_see, samples, open_shares, has_keyed=has_keyed_figs, allow_empty=allow_empty_shot)
         if not allow_empty_shot:
             for fid, tot in framed_total.items():

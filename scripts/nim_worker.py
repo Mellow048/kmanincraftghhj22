@@ -325,6 +325,27 @@ def resolve_slot(keys: list[str], requested: int) -> tuple[int, str]:
     return best, keys[best - 1]
 
 
+def _log_worker_usage(*, slot: int, profile: str, model: str, ok: bool,
+                      elapsed_s: float, reasoning_tokens: int | None) -> None:
+    """Append secret-free worker telemetry so skipped worker usage is auditable."""
+    try:
+        log_path = ROOT / "out" / "nim-limits" / "worker-usage.jsonl"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        entry = {
+            "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "slot": slot,
+            "profile": profile,
+            "model": model,
+            "ok": ok,
+            "elapsed_s": elapsed_s,
+            "reasoning_tokens": reasoning_tokens,
+        }
+        with log_path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, sort_keys=True) + "\n")
+    except OSError:
+        pass
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Think-first, RPM-aware NVIDIA NIM mini-worker for the director + 2-session workflow.")
     ap.add_argument("--task", default="", help="Scoped task prompt; use '-' to read stdin")
@@ -394,11 +415,13 @@ def main() -> int:
             data = call_worker(key, slot, thinking_disabled_retry_payload(payload), timeout=args.timeout)
             text, reasoning, usage = parse_worker_response(data, expect_json=args.expect_json)
     except WorkerError as exc:
+        _log_worker_usage(slot=requested_slot, profile=args.profile, model=model, ok=False, elapsed_s=0.0, reasoning_tokens=None)
         print(f"NIM_WORKER_ERROR: {_safe_error(str(exc))}", file=sys.stderr)
         return 1
     elapsed = round(time.time() - t0, 2)
     usage_details = usage.get("completion_tokens_details") if isinstance(usage, dict) else None
     reasoning_tokens = usage_details.get("reasoning_tokens") if isinstance(usage_details, dict) else None
+    _log_worker_usage(slot=slot, profile=args.profile, model=model, ok=True, elapsed_s=elapsed, reasoning_tokens=reasoning_tokens)
     meta = {
         "profile": args.profile,
         "model": model,

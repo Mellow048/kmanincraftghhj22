@@ -2011,6 +2011,166 @@ def fixture_qwen_batched_all_sheets(tmp: Path) -> None:
     )
 
 
+def fixture_beatkit_and_gate_text_clip(tmp: Path) -> None:
+    """BeatKit v4 compiler (template -> 0 FAIL / 0 WARN, noun/skin/abstract locks) + gate TEXT_CLIP/BELL/DOOR checks."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    sys.path.insert(0, str(ROOT / "scripts" / "mccheck"))
+    import beatkit
+    import preflight as pf
+    import gate as mc_gate
+    View = mc_gate.View
+
+    # 1. Template compiles cleanly and passes preflight.check_project(strict_flag=True) with 0 FAIL / 0 WARN
+    proj = tmp / "in-this-town-iron-golem-house"
+    proj.mkdir(parents=True, exist_ok=True)
+    tpl = (ROOT / "templates" / "beat_film_template.py").read_text(encoding="utf-8")
+    tpl = tpl.replace("{{TITLE}}", "In This Town, Our Iron Golem Only Guards One House").replace("{{TOPIC}}", "in-this-town")
+    (proj / "story.py").write_text(tpl, encoding="utf-8")
+    film = beatkit.load_story_py(proj / "story.py")
+    errs, warns = beatkit.compile_film(film, proj, register=False, run_builders=True)
+    _report("beatkit_template_compiles_cleanly", not errs and not warns, f"errs={errs} warns={warns}")
+    fails, pwarns = pf.check_project(proj, strict_flag=True, pre_stage=True)
+    _report("beatkit_template_passes_preflight_strict", not fails and not pwarns, f"fails={fails} warns={pwarns}")
+
+    # 2. Rejects missing narrated prop, duplicate cast skin, non-player crouch, and ran-without-motion
+    bad_film = beatkit.BeatFilm(
+        title="Bad Test",
+        topic="in-this-town",
+        premise="x",
+        cost_act="y",
+        payoff="z",
+        cast={"hero": "itt_hero", "other": "itt_hero", "golem": "iron_golem"},
+        scenes={"t": beatkit.SceneSpec("organic_village")},
+        beats=[
+            beatkit.Beat("In this town, the gate only opens for expected names.", "t", beatkit.react("golem", "crouch_player")),
+            beatkit.Beat("I picked up warm bread and called my dog.", "t", beatkit.talk("hero")),
+            beatkit.Beat("I ran all the way back to the bell.", "t", beatkit.stare("hero", "golem")),
+        ],
+    )
+    berrs, bwarns = beatkit.validate_film(bad_film)
+    joined_e = "\n".join(berrs)
+    joined_w = "\n".join(bwarns)
+    _report(
+        "beatkit_blocks_skin_crouch_nouns_and_motion",
+        all(tok in joined_e for tok in ("DUPLICATE_CAST_SKIN", "CROUCH_BAN", "MISSING_VISUAL_NOUN 'bread'", "MISSING_VISUAL_MOB 'wolf'", "MOTION_MISMATCH", "MISSING_VISUAL_NOUN 'bell'"))
+        and "ABSTRACT_HOOK" in joined_w,
+        f"errs={berrs} warns={bwarns}",
+    )
+
+    # 3. gate.py TEXT_CLIP catches cropped EXPECTED board and allows fully framed board
+    board_spec = {"at": [10.0, 2.56, 0.05], "face": "+z", "text": "EXPECTED", "height": 0.42, "mode": "chalk"}
+    iss_bad = mc_gate.Issues()
+    # Shifted camera right so left side of EXPECTED clips off frame (reproduces CTED/XPECTED crop!)
+    v_crop = View([12.2, 1.9, 5.2], [11.9, 2.2, 0.05], 44)
+    mc_gate.check_text_and_prop_framing(iss_bad, {"texts": [board_spec]}, [(0, [12.2, 1.9, 5.2], v_crop), (10, [12.2, 1.9, 5.2], v_crop)], mc_gate.Tags([]))
+    _report(
+        "gate_catches_cropped_diegetic_text",
+        any(i[1] == "TEXT_CLIP" and i[0] == "FAIL" for i in iss_bad.rows),
+        str(iss_bad.rows),
+    )
+
+    iss_good = mc_gate.Issues()
+    v_ok = View([10.0, 2.4, 8.8], [10.0, 2.4, 0.05], 50)
+    mc_gate.check_text_and_prop_framing(iss_good, {"texts": [board_spec]}, [(0, [10.0, 2.4, 8.8], v_ok), (10, [10.0, 2.4, 8.8], v_ok)], mc_gate.Tags([]))
+    _report("gate_accepts_framed_diegetic_text", not iss_good.rows, str(iss_good.rows))
+
+    # 4. gate.py catches offscreen ringing bell and offscreen animating door
+    iss_props = mc_gate.Issues()
+    d_props = {
+        "bells": [{"at": [25, 0, -2], "rings": [10, 22]}],
+        "doors": [{"at": [-20, 0, -2], "hinge": "-x", "open": [[0, 0], [10, 1]]}],
+    }
+    mc_gate.check_text_and_prop_framing(iss_props, d_props, [(0, [0.0, 1.8, 8.0], View([0.0, 1.8, 8.0], [0.0, 1.2, 2.0], 48))], mc_gate.Tags([]))
+    rules = {i[1] for i in iss_props.rows if i[0] == "FAIL"}
+    _report("gate_catches_offscreen_bell_and_door", {"BELL_OFFSCREEN", "DOOR_OFFSCREEN"} <= rules, str(iss_props.rows))
+
+
+    # 5. All 3 20k-24k hit source snapshots + autonomous baseline guide + no deprecated root handoff / maxCuts contradiction
+    missing_refs = [
+        rel for rel in (
+            "topics/in-this-town/reference/monster-village-part-1/source/narration.md",
+            "topics/in-this-town/reference/monster-village-part-1/source/scene1.tsx",
+            "topics/in-this-town/reference/monster-village-part-1/ANALYSIS.md",
+            "topics/in-this-town/reference/creeper-parents/source/narration.md",
+            "topics/in-this-town/reference/creeper-parents/source/scene1.tsx",
+            "topics/in-this-town/reference/creeper-parents/ANALYSIS.md",
+            "topics/in-this-town/reference/enderman-parents/source/narration.md",
+            "topics/in-this-town/reference/enderman-parents/source/scene1.tsx",
+            "topics/in-this-town/reference/enderman-parents/ANALYSIS.md",
+            "docs/AUTONOMOUS-BASELINE-GUIDE.md",
+            "docs/archive/HANDOFF-NEXT-AGENT.md",
+        )
+        if not (ROOT / rel).is_file()
+    ]
+    _report(
+        "hit_sources_archived_and_handoff_cleaned",
+        not missing_refs and not (ROOT / "HANDOFF-NEXT-AGENT.md").exists(),
+        f"missing={missing_refs}",
+    )
+
+    cam_choreo = (ROOT / "docs/retention/CAMERA-CHOREOGRAPHY.md").read_text(encoding="utf-8")
+    _report(
+        "camera_choreography_maxcuts_consistent",
+        "maxCuts: 1" not in cam_choreo and "maxCuts: 3" in cam_choreo,
+        "expected maxCuts: 3 without stale maxCuts: 1",
+    )
+
+    # 6. nim_critic classifies repeated HTTP 503 as CriticOfflineError (fast-fail), NOT silent pass or auth error
+    import io
+    import urllib.error
+    import nim_critic as nc
+
+    orig_req, orig_wait, orig_sleep = nc._request_once, nc._wait_rate_slot, nc.time.sleep
+    calls = {"n": 0}
+    try:
+        def fake_503(_k, _p, _t):
+            calls["n"] += 1
+            raise urllib.error.HTTPError(nc.NIM_URL, 503, "Service Unavailable", {}, io.BytesIO(b"content safety screening is temporarily unavailable"))
+
+        nc._request_once = fake_503
+        nc._wait_rate_slot = lambda _ki: None
+        nc.time.sleep = lambda _s: None
+        got_offline = False
+        try:
+            nc.call_with_fallback(["dummy-key"], {"model": "x"}, 5.0)
+        except nc.CriticOfflineError:
+            got_offline = True
+        _report("critic_503_fast_fails_as_offline", got_offline and calls["n"] == 3, f"got_offline={got_offline} calls={calls['n']}")
+
+        calls["n"] = 0
+        def fake_400(_k, _p, _t):
+            calls["n"] += 1
+            raise urllib.error.HTTPError(nc.NIM_URL, 400, "Bad Request", {}, io.BytesIO(b"bad payload"))
+
+        nc._request_once = fake_400
+        got_plain_err = False
+        try:
+            nc.call_with_fallback(["dummy-key"], {"model": "x"}, 5.0)
+        except nc.CriticOfflineError:
+            got_plain_err = False
+        except nc.CriticError:
+            got_plain_err = True
+        _report("critic_400_remains_hard_critic_error", got_plain_err and calls["n"] == 1, f"got_plain_err={got_plain_err} calls={calls['n']}")
+    finally:
+        nc._request_once, nc._wait_rate_slot, nc.time.sleep = orig_req, orig_wait, orig_sleep
+
+    # 7. nim_worker._log_worker_usage writes secret-free JSONL entry
+    import nim_worker as nw
+    orig_nw_root = nw.ROOT
+    try:
+        nw.ROOT = tmp
+        nw._log_worker_usage(slot=1, profile="think", model="m", ok=True, elapsed_s=1.2, reasoning_tokens=50)
+        lp = tmp / "out" / "nim-limits" / "worker-usage.jsonl"
+        rec = json.loads(lp.read_text(encoding="utf-8").strip()) if lp.is_file() else {}
+        _report(
+            "worker_usage_log_is_secret_free",
+            rec.get("slot") == 1 and rec.get("ok") is True and "nvapi" not in str(rec) and "key" not in rec,
+            str(rec),
+        )
+    finally:
+        nw.ROOT = orig_nw_root
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -2041,7 +2201,7 @@ def main() -> int:
                 _report(fn.__name__, False, traceback.format_exc())
         for fn in (fixture_v3_narration_event_locks, fixture_smoke_ship_gates, fixture_hook_overzoom,
                    fixture_qwen_critic_no_yesman, fixture_qwen_batched_all_sheets, fixture_fast_worker_and_limits,
-                   fixture_worker_first_framework):
+                   fixture_worker_first_framework, fixture_beatkit_and_gate_text_clip):
             try:
                 fn(tmp)
             except Exception:

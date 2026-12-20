@@ -1,5 +1,7 @@
 # Sub-30 AA & Small-Model Quickstart (`templates/SUB30-QUICKSTART.md`)
 
+> **⭐ NEW RECOMMENDED PATH: Read [START-HERE.md](../START-HERE.md) + [docs/HIT-PLAYBOOK.md](../docs/HIT-PLAYBOOK.md) and write ONE `story.py` using `scripts/beatkit.py` instead of 1,000+ lines of raw coordinates!**
+>
 > **You do NOT need to memorize 20 design docs.** Copy the prefabs below verbatim, run `npm run stage -- <CompId>`, and fix any reported line using the Fix-It table at the bottom.
 >
 > ## 🛑 DO NOT RENDER ON THE LAPTOP — even on arena.ai, render in GitHub Actions.

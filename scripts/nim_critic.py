@@ -609,6 +609,11 @@ class CriticError(RuntimeError):
     pass
 
 
+class CriticOfflineError(CriticError):
+    """Provider/network outage (HTTP 502/503/504 or unreachable) — distinct from FAIL."""
+    pass
+
+
 def _request_once(api_key: str, payload: dict, timeout: float) -> dict:
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
@@ -642,10 +647,12 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
     if not keys:
         raise CriticError("NVIDIA_API_KEY not configured (set GitHub secret or gitignored .env)")
     last_err = "unknown error"
+    saw_offline = False
     for ki, key in enumerate(keys):
-        # NIM sometimes returns HTTP 503 "content safety screening is temporarily unavailable"
-        # for a few minutes; keep backing off across both keys before failing closed.
+        # Fast-fail repeated 502/503/504 outage responses (e.g. NIM image safety screen down)
+        # so autonomous directors switch to self-audit in ~1 min instead of stalling 11+ min/batch.
         max_attempts = 10 if ki == 0 else 7
+        consecutive_5xx = 0
         for attempt in range(max_attempts):
             _wait_rate_slot(ki)
             try:
@@ -655,6 +662,7 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
                 detail = _http_error_detail(exc)
                 last_err = detail
                 if code == 429:
+                    consecutive_5xx = 0
                     retry_after = 0.0
                     try:
                         retry_after = float(exc.headers.get("Retry-After") or 0)
@@ -670,28 +678,42 @@ def call_with_fallback(keys: list[str], payload: dict, timeout: float) -> tuple[
                 if code in (401, 403):
                     break  # auth failure on this key -> fallback key only
                 if 500 <= code < 600:
+                    if code in (502, 503, 504) or "temporarily unavailable" in detail.lower():
+                        saw_offline = True
+                        consecutive_5xx += 1
+                    else:
+                        consecutive_5xx = 0
+                    if consecutive_5xx >= 3:
+                        print(f"nim critic: HTTP {code} repeated {consecutive_5xx}x on key {ki + 1}; treating provider as offline/degraded", file=sys.stderr, flush=True)
+                        break
                     if attempt < max_attempts - 1:
                         retry_after = 0.0
                         try:
                             retry_after = float(exc.headers.get("Retry-After") or 0)
                         except Exception:
                             retry_after = 0.0
-                        delay = max(retry_after, min(45.0, 5.0 * (2 ** min(attempt, 4))))
+                        delay = max(retry_after, min(20.0, 5.0 * (2 ** min(attempt, 2))))
                         print(f"nim critic: HTTP {code}, retrying in {delay:.1f}s (attempt {attempt + 1}/{max_attempts})", file=sys.stderr, flush=True)
                         time.sleep(delay)
                         continue
                     break
                 raise CriticError(f"NIM API error: {detail}")
             except (TimeoutError, urllib.error.URLError, OSError) as exc:
+                saw_offline = True
+                consecutive_5xx += 1
                 last_err = f"network/timeout: {type(exc).__name__}"
+                if consecutive_5xx >= 3:
+                    break
                 if attempt < max_attempts - 1:
-                    delay = min(20.0, 2.5 * (2 ** attempt))
+                    delay = min(15.0, 2.5 * (2 ** attempt))
                     print(f"nim critic: {last_err}, retrying in {delay:.1f}s", file=sys.stderr, flush=True)
                     time.sleep(delay)
                     continue
                 break
             except json.JSONDecodeError as exc:
                 raise CriticError(f"invalid JSON from NIM API envelope: {exc}")
+    if saw_offline:
+        raise CriticOfflineError(f"NIM critic offline/unavailable after retries: {last_err}")
     raise CriticError(f"NIM API request failed after retries: {last_err}")
 
 
@@ -1205,6 +1227,28 @@ def main() -> int:
                     keys, _thinking_disabled_retry_payload(final_payload), args.timeout
                 )
                 result = parse_critic_response(data, valid_shots=valid_shots)
+        except CriticOfflineError as exc:
+            REPORT_DIR.mkdir(parents=True, exist_ok=True)
+            offline_report = {
+                "slug": slug,
+                "model": args.model,
+                "status": "OFFLINE",
+                "timestamp": _utc_now(),
+                "error": str(exc),
+                "action_required": (
+                    "Provider outage (NOT a verdict FAIL). Follow docs/AUTONOMOUS-BASELINE-GUIDE.md §3C: "
+                    "run full deterministic gates + inspect EVERY fresh smoke sheet tile + complete the "
+                    "6-point 4-reference scorecard under '## Offline Critic Self-Audit' in review.md."
+                ),
+            }
+            try:
+                (REPORT_DIR / f"{slug}.json").write_text(
+                    json.dumps(offline_report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+                )
+            except Exception:
+                pass
+            print(f"CRITIC_OFFLINE: {slug}: {exc}", file=sys.stderr)
+            return 4
         except CriticError as exc:
             print(f"CRITIC_ERROR: {slug}: {exc}", file=sys.stderr)
             return 1

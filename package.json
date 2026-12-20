@@ -13,6 +13,8 @@
     "skins": "python3 scripts/build_skins.py && node skills/minecraft-story/scripts/check_skin.mjs assets/skins/wide",
     "demo": "python3 demo/build_demo.py && python3 scripts/mc_fx_textures.py",
     "new": "python3 scripts/new_short.py",
+    "beat": "python3 scripts/beatkit.py",
+    "cleanup": "python3 scripts/cleanup_repo.py",
     "tts": "python3 scripts/tts.py",
     "narration": "python3 scripts/narration.py",
     "sound": "python3 scripts/sound.py",

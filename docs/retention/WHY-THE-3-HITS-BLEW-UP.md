@@ -6,9 +6,14 @@ This is a descriptive comparison of the three selected films archived in [`topic
 
 | Film | Outcome label | Runtime | Detected cuts / median shot / longest sampled still | Start / mid / end luma | Dark frames | Flat frames | Opening detail | Caption coverage |
 |---|---|---:|---|---|---:|---:|---:|---:|
-| **Monster Village Part 1** (`in-this-town-monster-village`) | Reported 20k+ | 175.0s | 67 (`0.38/s`) / **2.55s** / 0.5s | **101.0 / 68.7 / 72.7** | 0.2% | 0.0% | 66.5 | 100.0% |
-| **Creeper Parents** (`in-this-town-everyone-runs-away-from-me`) | Reported 20k+ | 100.4s | 48 (`0.48/s`) / **2.03s** / 0.3s | **152.5 / 102.0 / 118.9** | 0.0% | 0.0% | 44.4 | 100.0% |
-| **Enderman Parents** (`in-this-town-i-have-never-seen-my-mums-face`) | Reported 20k+ | 105.6s | 50 (`0.47/s`) / **2.03s** / 0.7s | **121.6 / 93.0 / 86.8** | 2.4% | 0.0% | 67.7 | 99.9% |
+| **Monster Village Part 1** (`in-this-town-monster-village`) | Owner-reported 20k–24k | 175.0s | 67 (`0.38/s`) / **2.55s** / 0.5s | **101.0 / 68.7 / 72.7** | 0.2% | 0.0% | 66.5 | 100.0% |
+| **Creeper Parents** (`in-this-town-everyone-runs-away-from-me`) | Owner-reported 20k–24k | 100.4s | 48 (`0.48/s`) / **2.03s** / 0.3s | **152.5 / 102.0 / 118.9** | 0.0% | 0.0% | 44.4 | 100.0% |
+| **Enderman Parents** (`in-this-town-i-have-never-seen-my-mums-face`) | Owner-reported 20k–24k | 105.6s | 50 (`0.47/s`) / **2.03s** / 0.7s | **121.6 / 93.0 / 86.8** | 2.4% | 0.0% | 67.7 | 99.9% |
+| **Everyone Gets a Flower Except Me** (`in-this-town-except-me`) | **Owner-reported 71% stayed to watch / 2.5k views** | 119.0s | `McShort` benchmark | Earned-arc reference | — | — | — | — |
+
+All three 20k–24k hit **source snapshots** (`narration.md`, `scene*.tsx`, `kit.tsx`, `world.tsx`, `sound.json`, `timing.json`, `ANALYSIS.md`, `shot-log.md`, contact sheets) are now archived directly in `topics/in-this-town/reference/{monster-village-part-1,creeper-parents,enderman-parents}/source/`.
+
+> **What the 71% / 2.5k Flower comparison teaches (hypothesis, not controlled proof):** *Flower* proved an earned emotional arc + tight visual-to-word match + clear outsider hook can **hold** viewers (`71% stayed to watch`). Yet the three 20k–24k hits got ~8–10× more views — likely because each opens on an **instantly iconic, funny vanilla Minecraft mob/body paradox** (cat vs creepers, eye contact vs enderman, human kid in monster village) that rewards shares/rewatches, not solely heavy outcast sadness. **Your minimum baseline = ALL 4 references together — match Flower's earned causal arc + word-level visual honesty AND match the 3 hits' iconic Minecraft-mechanic hook and physical gags.**
 
 These are measurements of video files, not viewer behavior. `Opening detail` is not the same as motion, clarity, swipe-through, or retention. The exact outcome and upload-age context are not a matched analytics experiment.
 

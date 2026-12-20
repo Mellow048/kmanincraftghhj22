@@ -5,11 +5,18 @@
 
 ---
 
-## 0. The Reference Floor (Non-Negotiable)
+## 0. The 4-Reference Baseline Floor (Non-Negotiable — Never Go Below!)
 
-**The baseline is the owner-approved reference *In This Town, Everyone Gets a Flower Except Me* (`topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/`).**
+**The minimum baseline is ALL FOUR owner-approved references together:**
+1. **`Monster Village Part 1`** — owner-reported **20k–24k views** (`topics/in-this-town/reference/monster-village-part-1/source/`)
+2. **`Creeper Parents`** — owner-reported **20k–24k views** (`topics/in-this-town/reference/creeper-parents/source/`)
+3. **`Enderman Parents`** — owner-reported **20k–24k views** (`topics/in-this-town/reference/enderman-parents/source/`)
+4. **`Everyone Gets a Flower Except Me`** — owner-reported **71% stayed to watch, 2.5k views** (`topics/in-this-town/reference/how-to-make-a-perfect-short-by-the-owner/source/`)
 
-**Every new story or idea must be EQUAL TO OR BETTER THAN the reference. Never below it.**
+**Every new story or idea must sit AT OR ABOVE all four — never below them:**
+- Match **Flower's** earned causal arc + word-level visual honesty (that drove **71% stayed to watch**).
+- Match the **3 hits'** iconic vanilla Minecraft mob/body paradox, physical gags, and bright legible Frame 0 (what separated **20k–24k views** from **2.5k** — never copy only *Flower*'s heavy outcast sadness without a fun, visual Minecraft mechanic!).
+- See **[docs/AUTONOMOUS-BASELINE-GUIDE.md](../AUTONOMOUS-BASELINE-GUIDE.md)** for the complete autonomous workflow, mini-worker rule, Qwen-offline self-audit fallback, and sub-30/40 + 200k-context failure checklist.
 
 Before writing `narration.md`, sets, or keys, answer honestly:
 

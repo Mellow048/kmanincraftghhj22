@@ -1,0 +1,1269 @@
+#!/usr/bin/env python3
+"""
+beatkit.py — Declarative Beat-First Minecraft Short Compiler (Kmanincraft v4).
+
+Why this exists:
+  Weak (sub-30/40 AA) models fail when forced to write 1,000+ lines of raw 3D coordinates,
+  manual cam2 math, bkey/bx dicts, and @word plumbing across 5 separate files.
+  With BeatKit, an author writes ONE compact `story.py` (~60-120 lines) pairing each spoken
+  line with its exact visible Minecraft action, prop, mob, sign, and mood.
+
+  `beatkit.py` validates narration<->visual sync BEFORE generating code, then emits clean,
+  standalone, human-readable:
+    - narration.md
+    - sound.json
+    - anim/project.json
+    - sets/build_sets.py   (built from verified `templates/reusable/set_builders.py`)
+    - anim/build_autokey.py (built from `safecraft.ShotBuilder` + `prefabs`)
+    - review.md skeleton   (truthful DRAFT — never claims PASS!)
+
+Usage:
+  python3 scripts/beatkit.py check projects/<slug>/story.py
+  python3 scripts/beatkit.py build projects/<slug>/story.py [--no-register] [--no-run]
+  python3 scripts/beatkit.py new "In This Town, I Am The Only Snow Golem" --topic in-this-town
+"""
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import re
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+from prefabs import CAST_PRESETS  # noqa: E402
+from safecraft import TOPIC_CONFIGS  # noqa: E402
+
+# ---------------------------------------------------------------------------
+# Valid vocabularies (grounded directly in templates/reusable/ & cam_director)
+# ---------------------------------------------------------------------------
+
+SCENE_BUILDERS: dict[str, str] = {
+    "organic_village": "build_organic_village",
+    "town_porch": "build_town_porch_and_doors",
+    "house_interior": "build_house_interior",
+    "cavern_village": "build_cavern_village",
+    "smp_spawn": "build_smp_spawn_plaza",
+    "storytime_bedroom": "build_storytime_bedroom",
+}
+
+DEFAULT_SPOTS: dict[str, dict[str, list[float]]] = {
+    "organic_village": {
+        "center": [1.0, 0.0, 4.8],
+        "left": [-1.8, 0.0, 4.8],
+        "right": [3.6, 0.0, 4.8],
+        "far_left": [-14.0, 0.0, 4.2],
+        "far_right": [12.5, 0.0, 4.6],
+        "well_front": [1.5, 0.0, 2.6],
+        "door_at": [-19.0, 0.0, 0.0],
+        "door_front": [-19.0, 0.0, 2.2],
+        "east_door": [13.0, 0.0, 0.0],
+        "east_front": [13.0, 0.0, 2.2],
+        "table_top": [1.5, 1.0, 2.6],
+        "mud_pool": [-14.0, 0.0, 1.5],
+        "sign_at": [1.5, 2.35, 0.05],
+    },
+    "town_porch": {
+        "center": [2.5, 0.0, 4.8],
+        "left": [-0.5, 0.0, 4.8],
+        "right": [5.5, 0.0, 4.8],
+        "far_left": [-11.5, 0.0, 4.8],
+        "far_right": [11.5, 0.0, 4.8],
+        "door_at": [-5.0, 0.0, -1.0],
+        "door_front": [-4.5, 0.0, 1.4],
+        "porch_rail": [-1.5, 1.02, 1.5],
+        "post_door": [8.0, 0.0, 0.0],
+        "post_front": [8.5, 0.0, 1.8],
+        "table_top": [15.5, 1.0, -0.5],
+        "table_front": [15.5, 0.0, 1.6],
+        "sign_at": [2.5, 2.35, 0.05],
+    },
+    "house_interior": {
+        "center": [34.0, 0.0, -0.5],
+        "left": [32.2, 0.0, -0.5],
+        "right": [35.8, 0.0, -0.5],
+        "far_left": [30.8, 0.0, 0.8],
+        "far_right": [37.0, 0.0, 0.8],
+        "table_top": [34.0, 1.0, -2.5],
+        "chest_at": [31.0, 0.0, -4.0],
+        "bed": [32.0, 0.0, -3.5],
+        "sign_at": [34.0, 2.35, -3.9],
+    },
+    "cavern_village": {
+        "center": [0.0, 0.0, 2.5],
+        "left": [-3.0, 0.0, 2.5],
+        "right": [3.0, 0.0, 2.5],
+        "far_left": [-9.0, 0.0, 2.2],
+        "far_right": [9.0, 0.0, 2.2],
+        "table_top": [0.0, 1.0, 0.2],
+        "sign_at": [0.0, 2.5, -2.0],
+    },
+    "smp_spawn": {
+        "center": [0.5, 0.0, 4.8],
+        "left": [-2.5, 0.0, 4.8],
+        "right": [3.5, 0.0, 4.8],
+        "far_left": [-10.0, 0.0, 4.5],
+        "far_right": [12.0, 0.0, 4.5],
+        "door_at": [14.0, 0.0, 0.0],
+        "door_front": [14.0, 0.0, 2.2],
+        "table_top": [0.5, 1.0, 2.4],
+        "sign_at": [0.5, 2.35, 0.05],
+    },
+    "storytime_bedroom": {
+        "center": [1.2, 0.0, 0.6],
+        "left": [-1.2, 0.0, 0.6],
+        "right": [3.2, 0.0, 0.6],
+        "far_left": [-3.2, 0.0, 1.2],
+        "far_right": [4.2, 0.0, 1.2],
+        "desk_top": [-1.5, 1.0, 0.0],
+        "table_top": [-1.5, 1.0, 0.0],
+        "sign_at": [0.5, 2.35, -3.9],
+    },
+}
+
+SAFE_FRONT_PRESETS = ["three_quarter", "two_shot", "wide", "medium", "low_angle", "high_angle"]
+HOOK_PRESETS = {"three_quarter", "two_shot", "wide", "establishing", "low_angle"}
+DOC_OPENERS_RE = re.compile(
+    r"^\s*(?:today\s+(?:we|i)|in\s+this\s+video|have\s+you\s+ever\s+wondered|did\s+you\s+know|welcome\s+back|let'?s\s+talk\s+about)\b",
+    re.I,
+)
+ABSTRACT_HOOK_RE = re.compile(
+    r"\b(?:expected|truth|apology|apologies|promise|promises|forgive|forgiveness|worth|destiny|honor|honour|secret\s+rule)\b",
+    re.I,
+)
+CONCRETE_MC_RE = re.compile(
+    r"\b(?:creeper|enderman|zombie|skeleton|slime|spider|golem|cat|kitten|dog|wolf|puppy|pig|cow|sheep|chicken|bat|villager|"
+    r"player|pumpkin|bread|loaf|lantern|torch|flower|poppy|rose|mud|sun|rain|water|lava|chest|door|bed|bridge|hole|tower|"
+    r"sword|emerald|diamond|gold|iron|apple|fish|book|key|bell|hat|scarf|basket|clock|mirror|glass|snow|desert|cave)\b",
+    re.I,
+)
+MONTAGE_RE = re.compile(r"\b(?:all\s+day|every\s+day|every\s+morning|every\s+night|week\s+after\s+week|for\s+days)\b", re.I)
+
+# Concrete narration nouns that MUST be visibly backed by a real item/mob/door/chest/set feature.
+# Note: fake tags=["bread"] are NEVER accepted here — only real props, cast mobs, doors, chests, or sets.
+NOUN_REQUIREMENTS: list[tuple[str, re.Pattern[str], str]] = [
+    ("bread", re.compile(r"\b(?:bread|loafs?|loaves)\b", re.I), "item"),
+    ("apple", re.compile(r"\bapples?\b", re.I), "item"),
+    ("emerald", re.compile(r"\bemeralds?\b", re.I), "item"),
+    ("diamond", re.compile(r"\bdiamonds?\b", re.I), "item"),
+    ("flower", re.compile(r"\b(?:flowers?|popp(?:y|ies)|dandelions?)\b", re.I), "item"),
+    ("rose", re.compile(r"\b(?:rose|roses)\b", re.I), "prop_builder"),
+    ("paper_bird", re.compile(r"\bpaper\s+birds?\b", re.I), "prop_builder"),
+    ("lantern", re.compile(r"\blanterns?\b", re.I), "item"),
+    ("torch", re.compile(r"\btorch(?:es)?\b", re.I), "item"),
+    ("sword", re.compile(r"\bswords?\b", re.I), "item"),
+    ("book", re.compile(r"\bbooks?\b", re.I), "item"),
+    ("pumpkin", re.compile(r"\bpumpkins?\b", re.I), "item"),
+    ("key", re.compile(r"\bkeys?\b", re.I), "item"),
+    ("fish", re.compile(r"\bfish\b", re.I), "item"),
+    ("door", re.compile(r"\bdoors?\b", re.I), "door"),
+    ("chest", re.compile(r"\bchests?\b", re.I), "chest"),
+    ("bell", re.compile(r"\bbells?\b", re.I), "bell"),
+    ("dog", re.compile(r"\b(?:stray\s+dogs?|dogs?|pupp(?:y|ies)|hounds?|wol(?:f|ves))\b", re.I), "mob:wolf"),
+    ("cat", re.compile(r"\b(?:stray\s+cats?|cats?|kittens?)\b", re.I), "mob:cat"),
+    ("creeper", re.compile(r"\bcreepers?\b", re.I), "mob:creeper"),
+    ("enderman", re.compile(r"\benderm[ae]n\b", re.I), "mob:enderman"),
+    ("zombie", re.compile(r"\bzombies?\b", re.I), "mob:zombie"),
+    ("golem", re.compile(r"\bgolems?\b", re.I), "mob:iron_golem"),
+]
+
+VALID_ITEM_ALIASES: dict[str, str] = {
+    "bread": "bread",
+    "loaf": "bread",
+    "apple": "apple",
+    "emerald": "emerald",
+    "diamond": "diamond",
+    "flower": "poppy",
+    "poppy": "poppy",
+    "dandelion": "dandelion",
+    "lantern": "lantern",
+    "soul_lantern": "soul_lantern",
+    "torch": "torch",
+    "sword": "iron_sword",
+    "iron_sword": "iron_sword",
+    "wooden_sword": "wooden_sword",
+    "book": "book",
+    "pumpkin": "carved_pumpkin",
+    "carved_pumpkin": "carved_pumpkin",
+    "key": "tripwire_hook",
+    "fish": "cod",
+    "cod": "cod",
+    "cookie": "cookie",
+    "wheat": "wheat",
+    "bone": "bone",
+    "paper": "paper",
+    "bundle": "bundle",
+    "compass": "compass",
+    "stick": "stick",
+}
+
+PROP_BUILDER_MAP: dict[str, str] = {
+    "bed": "visible_bed",
+    "chest": "visible_chest",
+    "vase": "visible_vase",
+    "letter": "visible_letter",
+    "basket": "visible_basket",
+    "key": "visible_key",
+    "ring": "visible_ring",
+    "rope": "visible_rope",
+    "ladder": "visible_ladder",
+    "mirror": "visible_mirror",
+    "clock": "visible_clock",
+    "map": "visible_map",
+    "paper_bird": "visible_paper_bird",
+    "rose": "visible_rose_bush",
+}
+
+REACT_TO_ACT: dict[str, tuple[str, str | None]] = {
+    "wave": ("wave", "happy"),
+    "nod": ("nod", "happy"),
+    "shake": ("headShake", "sad"),
+    "headShake": ("headShake", "sad"),
+    "point": ("point", None),
+    "shrug": ("shrug", "confused"),
+    "sit": ("sit", "sad"),
+    "kneel": ("kneel", "sad"),
+    "happy": ("bounce", "happy"),
+    "sad": ("headDrop", "sad"),
+    "worried": ("headShake", "worried"),
+    "scared": ("panicJump", "scared"),
+    "angry": ("point", "angry"),
+    "surprised": ("bounce", "surprised"),
+    "happy_tears": ("wipeBrow", "happy"),
+    "present": ("present", "happy"),
+    "reach": ("reach", None),
+    "lean_hug": ("lean", "happy"),
+    "crouch_player": ("crouch", None),
+    "stare": ("headDrop", "worried"),
+    "talk": ("talk", None),
+}
+
+ARMLESS_PRESETS = {"creeper", "creeper_kid", "cat_red", "cat_tabby", "cat_black", "cat_calico", "cat_siamese", "cat_white", "stray_cat", "wolf", "stray_dog", "pig", "bat"}
+NON_PLAYER_NO_CROUCH = {
+    "iron_golem", "golem_crack_low", "golem_crack_med", "golem_crack_high",
+    "villager_kid", "villager_farmer", "villager_librarian", "villager_cleric",
+    "villager_butcher", "villager_desert", "villager_taiga", "villager_savanna",
+    "villager_snow", "villager_swamp", "villager_nitwit", "villager_blacksmith",
+    "zombie_villager", "zombie_villager_kid", "pillager", "vindicator", "wandering_trader",
+    "creeper", "creeper_kid", "enderman", "skeleton", "zombie", "zombie_kid",
+} | ARMLESS_PRESETS
+
+VALID_SFX_DEFAULTS = {
+    "pickup": "pop",
+    "handoff": "pop",
+    "drop": "drop",
+    "open_door": "creak",
+    "open_chest": "place",
+    "crowd_flee": "whoosh",
+    "cheer": "cheer",
+    "defend": "hit",
+    "reveal_up": "sparkle",
+    "bell": "bell",
+}
+
+
+# ---------------------------------------------------------------------------
+# Public Declarative API (import these in projects/<slug>/story.py)
+# ---------------------------------------------------------------------------
+
+@dataclass
+class SceneSpec:
+    kind: str
+    sky: str = "day"
+    mud_pen: bool = False
+    fog_near: int = 24
+    fog_far: int = 96
+    backdrop_seed: int = 19
+
+
+@dataclass
+class Beat:
+    say: str
+    scene: str
+    action: dict[str, Any]
+    actors: list[str] | None = None
+    props: list[str] = field(default_factory=list)
+    bubble: str | None = None
+    sign: str | None = None
+    mood: str = "town"  # town | sad | mercy | reveal | tense | hope | explain
+    pause: float = 0.0
+    silence: bool = False  # explicit reveal silence (>0.43s allowed)
+    shot: str | None = None
+    clip: str | None = None
+    sfx: str | None = None
+    rain: bool = False
+    focus: str | None = None
+    montage_beats: list[dict[str, Any]] | None = None
+
+
+@dataclass
+class BeatFilm:
+    title: str
+    topic: str
+    premise: str
+    cost_act: str
+    payoff: str
+    cast: dict[str, str]
+    scenes: dict[str, SceneSpec]
+    beats: list[Beat]
+    hook_rule: str = ""
+    witness: str = ""
+    setup_payoff: list[tuple[str, str]] = field(default_factory=list)
+
+
+# --- 1-line action helpers ---
+def talk(who: str, to: str | None = None, *, expr: str | None = None) -> dict[str, Any]:
+    return {"do": "talk", "who": who, "to": to, "expr": expr}
+
+
+def walk(who: str, dst: str = "center", *, src: str = "prev", to: str | None = None, expr: str | None = None) -> dict[str, Any]:
+    return {"do": "walk", "who": who, "src": src, "dst": dst, "to": to, "expr": expr}
+
+
+def run(who: str, dst: str = "right", *, src: str = "prev", to: str | None = None, expr: str | None = None) -> dict[str, Any]:
+    return {"do": "run", "who": who, "src": src, "dst": dst, "to": to, "expr": expr}
+
+
+def react(who: str, kind: str = "wave", *, target: str | None = None, expr: str | None = None) -> dict[str, Any]:
+    return {"do": "react", "who": who, "kind": kind, "target": target, "expr": expr}
+
+
+def crowd_flee(who_list: list[str], from_who: str, *, at: str | None = None) -> dict[str, Any]:
+    return {"do": "crowd_flee", "who_list": list(who_list), "from_who": from_who, "at": at}
+
+
+def pickup(who: str, item: str, *, at: str | None = None, spot: str = "table_top") -> dict[str, Any]:
+    return {"do": "pickup", "who": who, "item": item, "at": at, "spot": spot}
+
+
+def handoff(giver: str, receiver: str, item: str, *, at: str | None = None) -> dict[str, Any]:
+    return {"do": "handoff", "giver": giver, "receiver": receiver, "item": item, "at": at}
+
+
+def drop(who: str, item: str, *, at: str | None = None) -> dict[str, Any]:
+    return {"do": "drop", "who": who, "item": item, "at": at}
+
+
+def open_door(who: str, *, kick: bool = False, door_spot: str = "door_at", front_spot: str = "door_front", at: str | None = None) -> dict[str, Any]:
+    return {"do": "open_door", "who": who, "kick": kick, "door_spot": door_spot, "front_spot": front_spot, "at": at}
+
+
+def open_chest(who: str, *, jump: bool = False, chest_spot: str = "chest_at", at: str | None = None) -> dict[str, Any]:
+    return {"do": "open_chest", "who": who, "jump": jump, "chest_spot": chest_spot, "at": at}
+
+
+def cheer(who_list: list[str]) -> dict[str, Any]:
+    return {"do": "cheer", "who_list": list(who_list)}
+
+
+def reveal_up(who: str, target: str, *, at: str | None = None) -> dict[str, Any]:
+    return {"do": "reveal_up", "who": who, "target": target, "at": at}
+
+
+def defend(defender: str, threats: list[str], *, at: str | None = None) -> dict[str, Any]:
+    return {"do": "defend", "defender": defender, "threats": list(threats), "at": at}
+
+
+def stare(who: str, target: str, *, expr: str = "worried") -> dict[str, Any]:
+    return {"do": "stare", "who": who, "target": target, "expr": expr}
+
+
+def flashback_kid(kid: str, *, act: str = "wave") -> dict[str, Any]:
+    return {"do": "flashback_kid", "kid": kid, "act": act}
+
+
+def ring_bell(who: str, *, spot: str = "door_at", at: str | None = None) -> dict[str, Any]:
+    return {"do": "bell", "who": who, "spot": spot, "at": at}
+
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def slugify(title: str) -> str:
+    s = re.sub(r"[^\w\s-]", "", title.lower()).strip()
+    return re.sub(r"[\s_]+", "-", s).strip("-")
+
+
+def comp_id(slug: str) -> str:
+    return "".join(p.capitalize() for p in re.split(r"[^a-zA-Z0-9]+", slug) if p)
+
+
+def _kebab(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "scene"
+
+
+def _mob_family(preset: str) -> str:
+    spec = CAST_PRESETS.get(preset, {})
+    return str(spec.get("mob") or "player")
+
+
+def _beat_actors(beat: Beat) -> list[str]:
+    out: list[str] = []
+    if beat.actors:
+        out.extend(beat.actors)
+    act = beat.action
+    for k in ("who", "to", "target", "giver", "receiver", "from_who", "defender", "kid"):
+        v = act.get(k)
+        if isinstance(v, str) and v and v not in out:
+            out.append(v)
+    for k in ("who_list", "threats"):
+        for v in act.get(k) or []:
+            if isinstance(v, str) and v and v not in out:
+                out.append(v)
+    if beat.focus and beat.focus not in out:
+        out.append(beat.focus)
+    return out
+
+
+def _beat_items(beat: Beat) -> set[str]:
+    items = set()
+    for p in beat.props:
+        items.add(str(p).lower())
+    it = beat.action.get("item")
+    if isinstance(it, str) and it:
+        items.add(it.lower())
+    return items
+
+
+# ---------------------------------------------------------------------------
+# Compile-time Validation (prevents weak-model mismatch BEFORE staging/CI!)
+# ---------------------------------------------------------------------------
+
+def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
+    """Return (errors, warnings). Errors block compilation."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    if film.topic not in TOPIC_CONFIGS:
+        errors.append(f"Unknown topic '{film.topic}' (valid: {sorted(TOPIC_CONFIGS)})")
+    for field_name in ("title", "premise", "cost_act", "payoff"):
+        if not str(getattr(film, field_name) or "").strip():
+            errors.append(f"BeatFilm.{field_name} is required (Earned Ending contract — write it before scenes).")
+    if not film.cast:
+        errors.append("BeatFilm.cast is empty.")
+    if not film.scenes:
+        errors.append("BeatFilm.scenes is empty.")
+    if len(film.beats) < 3:
+        errors.append("BeatFilm.beats needs at least 3 beats.")
+
+    # Unique cast skins & valid presets
+    seen_presets: dict[str, str] = {}
+    for cid, preset in film.cast.items():
+        if preset not in CAST_PRESETS:
+            errors.append(f"Cast '{cid}': unknown preset '{preset}'. Pick from prefabs.CAST_PRESETS.")
+        elif preset in seen_presets:
+            errors.append(f"DUPLICATE_CAST_SKIN: '{cid}' and '{seen_presets[preset]}' both use '{preset}'.")
+        else:
+            seen_presets[preset] = cid
+
+    for sname, spec in film.scenes.items():
+        if spec.kind not in SCENE_BUILDERS:
+            errors.append(f"Scene '{sname}': unknown kind '{spec.kind}' (valid: {sorted(SCENE_BUILDERS)})")
+        if spec.sky not in {"day", "sunset", "night", "nether", "cave", "end"}:
+            errors.append(f"Scene '{sname}': invalid sky '{spec.sky}'")
+
+    # Per-beat validation
+    valid_actions = {
+        "talk", "walk", "run", "react", "crowd_flee", "pickup", "handoff", "drop",
+        "open_door", "open_chest", "cheer", "reveal_up", "defend", "stare",
+        "flashback_kid", "bell",
+    }
+    for idx, beat in enumerate(film.beats, 1):
+        bid = f"{idx:02d}"
+        say = (beat.say or "").strip()
+        if not say:
+            errors.append(f"[{bid}] empty `say` text.")
+            continue
+        if beat.scene not in film.scenes:
+            errors.append(f"[{bid}] unknown scene '{beat.scene}'.")
+        act = beat.action or {}
+        kind = act.get("do")
+        if kind not in valid_actions:
+            errors.append(f"[{bid}] unknown action '{kind}' (valid: {sorted(valid_actions)})")
+            continue
+        actors = _beat_actors(beat)
+        for a in actors:
+            if a not in film.cast:
+                errors.append(f"[{bid}] actor '{a}' missing from BeatFilm.cast.")
+        if idx == 1:
+            wc = len(say.split())
+            if wc > 16:
+                errors.append(f"[01] hook has {wc} words (> 16 max). Cut to one punchy premise line.")
+            if DOC_OPENERS_RE.search(say):
+                errors.append(f"[01] HOOK_FILLER: '{say}' opens like a documentary greeting. Start on the rule/conflict!")
+            if ABSTRACT_HOOK_RE.search(say) and not CONCRETE_MC_RE.search(say):
+                warnings.append(
+                    f"[01] ABSTRACT_HOOK: '{say}' uses abstract rule words with no concrete Minecraft mob/object. "
+                    "Prefer a visible paradox (e.g. cat in creeper town, enderman mum, snow golem in desert)."
+                )
+            if beat.shot and beat.shot not in HOOK_PRESETS:
+                errors.append(f"[01] HOOK_PRESET: '{beat.shot}' is not front-facing hook-safe ({sorted(HOOK_PRESETS)}).")
+        if beat.pause > 0.43 and not beat.silence:
+            warnings.append(f"[{bid}] pause={beat.pause:.2f}s > 0.43s without silence=True.")
+        if kind == "react":
+            rk = act.get("kind", "wave")
+            if rk not in REACT_TO_ACT:
+                errors.append(f"[{bid}] unknown react kind '{rk}' (valid: {sorted(REACT_TO_ACT)})")
+            who = act.get("who", "")
+            preset = film.cast.get(who, "")
+            if rk == "crouch_player" and preset in NON_PLAYER_NO_CROUCH:
+                errors.append(f"[{bid}] CROUCH_BAN: non-player '{who}' ({preset}) cannot crouch.")
+        # Check narration<->visual noun lock (zero fake tags bypass!)
+        items = _beat_items(beat)
+        mobs_in_beat = {_mob_family(film.cast[a]) for a in actors if a in film.cast}
+        scene_kind = film.scenes[beat.scene].kind if beat.scene in film.scenes else ""
+        # Negation-aware skip: "no bread" / "without a dog" does not require showing it.
+        for noun, pat, req in NOUN_REQUIREMENTS:
+            m = pat.search(say)
+            if not m:
+                continue
+            prefix = say[max(0, m.start() - 24):m.start()].lower()
+            if re.search(r"\b(?:no|not|never|without|zero)\s+(?:a\s+|an\s+|any\s+)?$", prefix):
+                continue
+            if req == "item":
+                alias_hit = any(
+                    it == noun or (noun == "flower" and it in {"poppy", "dandelion", "rose"})
+                    or (noun == "pumpkin" and it in {"pumpkin", "carved_pumpkin"})
+                    for it in items
+                )
+                if not alias_hit:
+                    errors.append(
+                        f"[{bid}] MISSING_VISUAL_NOUN '{noun}': narration says \"{say}\" but beat has no prop/action item '{noun}'."
+                    )
+            elif req == "prop_builder":
+                if noun not in items:
+                    errors.append(
+                        f"[{bid}] MISSING_VISUAL_NOUN '{noun}': add props=['{noun}'] so BeatKit places visible_{noun}()."
+                    )
+            elif req == "door":
+                if kind != "open_door" and scene_kind not in {"town_porch", "organic_village", "smp_spawn"}:
+                    errors.append(f"[{bid}] DOOR_MISMATCH: narration mentions a door — use open_door(...) or a door scene.")
+            elif req == "chest":
+                if kind != "open_chest" and "chest" not in items:
+                    errors.append(f"[{bid}] MISSING_VISUAL_NOUN 'chest': use open_chest(...) or props=['chest'].")
+            elif req == "bell":
+                if kind != "bell":
+                    errors.append(f"[{bid}] MISSING_VISUAL_NOUN 'bell': use ring_bell(...) so a real bell is framed and rung.")
+            elif req.startswith("mob:"):
+                want = req.split(":", 1)[1]
+                if want == "cat" and any("cat" in m for m in mobs_in_beat):
+                    continue
+                if want == "zombie" and any("zombie" in m for m in mobs_in_beat):
+                    continue
+                if want not in mobs_in_beat:
+                    errors.append(
+                        f"[{bid}] MISSING_VISUAL_MOB '{want}': narration says \"{say}\" but no '{want}' actor is in this beat's actors/action!"
+                    )
+        # Check verb-action match (prevents "ran" while standing still!)
+        if re.search(r"\b(?:ran|sprinted|rushed|dashed)\b", say, re.I) and kind not in ("run", "walk", "crowd_flee"):
+            errors.append(f"[{bid}] MOTION_MISMATCH: narration says ran/sprinted/rushed — use run(...) or walk(...) or crowd_flee(...)!")
+        # Validate item names
+        for it in items:
+            if it not in VALID_ITEM_ALIASES and it not in PROP_BUILDER_MAP:
+                errors.append(f"[{bid}] UNKNOWN_PROP '{it}': pick from {sorted(set(VALID_ITEM_ALIASES) | set(PROP_BUILDER_MAP))}.")
+    return errors, warnings
+
+
+# ---------------------------------------------------------------------------
+# Code Generators (emit clean, standalone, readable project files)
+# ---------------------------------------------------------------------------
+
+def _pick_preset(idx: int, beat: Beat, prev_two: list[str]) -> str:
+    if beat.shot:
+        return beat.shot
+    kind = beat.action["do"]
+    if idx == 1:
+        return "three_quarter" if len(_beat_actors(beat)) <= 1 else "two_shot"
+    if beat.sign:
+        cand = "wide"
+    elif kind == "crowd_flee":
+        cand = "wide"
+    elif kind == "cheer":
+        cand = "high_angle"
+    elif kind == "reveal_up":
+        cand = "low_angle"
+    elif kind in ("talk", "handoff"):
+        cand = "two_shot"
+    elif kind in ("walk", "run", "open_door", "open_chest", "pickup", "drop", "bell"):
+        cand = "medium" if idx % 2 == 0 else "three_quarter"
+    elif kind == "defend":
+        cand = "low_angle"
+    else:
+        cand = SAFE_FRONT_PRESETS[idx % len(SAFE_FRONT_PRESETS)]
+    # Enforce anti-repetition: never 3 identical presets in a row
+    if len(prev_two) >= 2 and prev_two[-1] == prev_two[-2] == cand:
+        for alt in SAFE_FRONT_PRESETS:
+            if alt != cand:
+                cand = alt
+                break
+    return cand
+
+
+def _resolve_item_key(name: str) -> str:
+    return VALID_ITEM_ALIASES.get(name.lower(), name.lower())
+
+
+def _generate_sets_py(slug: str, film: BeatFilm) -> str:
+    lines = [
+        "#!/usr/bin/env python3",
+        f'"""Voxel sets builder for `{slug}` (generated by scripts/beatkit.py from story.py)."""',
+        "from __future__ import annotations",
+        "",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "",
+        "PROJ = Path(__file__).resolve().parents[1]",
+        'ROOT = PROJ.parents[1] if (PROJ.parents[1] / "scripts" / "safecraft.py").exists() else Path.cwd()',
+        'sys.path.insert(0, str(ROOT / "scripts"))',
+        "",
+        "from safecraft import Stage",
+        "from prefabs import " + ", ".join(sorted({SCENE_BUILDERS[s.kind] for s in film.scenes.values()})),
+        "",
+        "",
+        "def build_sets(proj_dir: Path) -> None:",
+        '    sets_dir = proj_dir / "sets"',
+        "    all_spots: dict[str, dict[str, list[float]]] = {}",
+    ]
+    default_set = _kebab(next(iter(film.scenes.keys())))
+    for sname, spec in film.scenes.items():
+        sid = _kebab(sname)
+        fn = SCENE_BUILDERS[spec.kind]
+        kwargs = [f'sky="{spec.sky}"', f"fog_near={spec.fog_near}", f"fog_far={spec.fog_far}"]
+        if spec.kind == "organic_village" and spec.mud_pen:
+            kwargs.append("mud_pen=True")
+        lines.append(f"    st_{sid.replace('-', '_')}, sp_{sid.replace('-', '_')} = {fn}({', '.join(kwargs)})")
+        lines.append(
+            f'    Stage.write_variant(sets_dir, "{sid}", st_{sid.replace("-", "_")}.build_voxel("{sid}"), backdrop_seed={spec.backdrop_seed})'
+        )
+        merged = json.dumps(DEFAULT_SPOTS[spec.kind])
+        lines.append(f"    base_{sid.replace('-', '_')} = {merged}")
+        lines.append(f"    base_{sid.replace('-', '_')}.update(sp_{sid.replace('-', '_')})")
+        lines.append(f'    all_spots["{sid}"] = base_{sid.replace("-", "_")}')
+
+    shot_ids = [f"{i:02d}" for i in range(1, len(film.beats) + 1)]
+    shot_sets = {f"{i:02d}": _kebab(b.scene) for i, b in enumerate(film.beats, 1)}
+    lines.append(f"    shot_ids = {shot_ids!r}")
+    lines.append(f"    shot_sets = {shot_sets!r}")
+    lead_id = next(iter(film.cast.keys()))
+    lines.append(
+        f'    Stage.write_anchors(sets_dir, "{default_set}", shot_ids, {{{lead_id!r}: all_spots["{default_set}"]["center"]}}, shot_sets=shot_sets)'
+    )
+    lines.append('    (sets_dir / "spots.json").write_text(json.dumps(all_spots, indent=2) + "\\n", encoding="utf-8")')
+    lines.append("")
+    lines.append("")
+    lines.append('if __name__ == "__main__":')
+    lines.append("    build_sets(PROJ)")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _first_anchor_word(say: str, explicit: str | None) -> str | None:
+    if explicit:
+        return explicit.lstrip("@")
+    return None
+
+
+def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
+    lines = [
+        "#!/usr/bin/env python3",
+        f'"""Shot choreography for `{slug}` (generated by scripts/beatkit.py from story.py)."""',
+        "from __future__ import annotations",
+        "",
+        "import json",
+        "import sys",
+        "from pathlib import Path",
+        "",
+        "PROJ = Path(__file__).resolve().parents[1]",
+        'ROOT = PROJ.parents[1] if (PROJ.parents[1] / "scripts" / "safecraft.py").exists() else Path.cwd()',
+        'sys.path.insert(0, str(ROOT / "scripts"))',
+        "",
+        "from safecraft import ShotBuilder",
+        "from prefabs import (",
+        "    build_cast, face_yaw, walk_path, run_path, front_dialogue_pair,",
+        "    door_kick_open, door_open_peek, chest_open_jump, open_chest_prop,",
+        "    villagers_dance_joy, creeper_flee_cat, flashback_distinct_kid,",
+        "    visible_bed, visible_chest, visible_vase, visible_letter, visible_basket,",
+        "    visible_key, visible_ring, visible_rope, visible_ladder, visible_mirror,",
+        "    visible_clock, visible_map, visible_paper_bird, visible_rose_bush,",
+        ")",
+        "",
+        "",
+        "def build_autokey(proj_dir: Path) -> None:",
+        '    spots_all = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))',
+        f"    cast = build_cast({json.dumps(film.cast, indent=8)})",
+        f'    sb = ShotBuilder("{film.topic}", cast=cast, slug=proj_dir.name)',
+        "",
+    ]
+
+    prev_two: list[str] = []
+    prev_scene: str | None = None
+    prev_actors: list[str] = []
+    for idx, beat in enumerate(film.beats, 1):
+        bid = f"{idx:02d}"
+        sid = _kebab(beat.scene)
+        is_cut = prev_scene is not None and sid != prev_scene
+        act = beat.action
+        kind = act["do"]
+        actors = _beat_actors(beat)
+        # Auto-mark cut when switching between distinct staging layouts (zero CAST_POP / teleport!)
+        if not is_cut and prev_scene is not None and kind not in ("walk", "run", "react"):
+            is_cut = True
+        if is_cut:
+            prev_actors = []
+        prev_scene = sid
+        preset = _pick_preset(idx, beat, prev_two)
+        prev_two.append(preset)
+        sp_ref = f'spots_all["{sid}"]'
+        slot_names = ["center", "left", "right", "far_left", "far_right"]
+        lines.append(f"    # [{bid}] {beat.say}")
+
+        figs_dict: dict[str, str] = {}
+        acts_dict: dict[str, str] = {}
+        raw_parts: list[str] = []
+        props_parts: list[str] = []
+        actions_parts: list[str] = []
+        subject_expr = f'{actors[0]!r}' if actors else '{"at": ' + sp_ref + '["center"]}'
+        card = f"{beat.mood}: {beat.say[:60]}"
+
+        # Default spacing across verified lane spots
+        if kind == "talk":
+            who = act["who"]
+            to = act.get("to")
+            if to:
+                p_a = f'{sp_ref}["left"]'
+                p_b = f'{sp_ref}["right"]'
+                lines.append(
+                    f'    _d = front_dialogue_pair({who!r}, {p_a}, {to!r}, {p_b}, speaker={who!r})'
+                )
+                subject_expr = f'"two:{who},{to}"'
+                for extra_i, ex in enumerate(a for a in actors if a not in (who, to)):
+                    pos_e = f'{sp_ref}["{slot_names[min(extra_i + 3, 4)]}"]'
+                    figs_dict[ex] = f'{{"at": {pos_e}, "facing": 0, "look": {who!r}}}'
+            else:
+                figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+                acts_dict[who] = '[{"kind": "talk", "f": 0, "len": 48}]'
+                subject_expr = repr(who)
+        elif kind in ("walk", "run"):
+            who = act["who"]
+            dst = act.get("dst", "center")
+            src = act.get("src", "left")
+            if src == "prev":
+                src_pt = f'{sp_ref}["left"]'
+            else:
+                src_pt = f'{sp_ref}.get({src!r}, {sp_ref}["left"])'
+            dst_pt = f'{sp_ref}.get({dst!r}, {sp_ref}["center"])'
+            fn = "run_path" if kind == "run" else "walk_path"
+            spd = 0.14 if kind == "run" else 0.06
+            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}, facing=0, look="cam")'
+            acts_dict[who] = '[{"kind": "bounce", "f": 2, "len": 28}]'
+            subject_expr = repr(who)
+        elif kind == "crowd_flee":
+            who_list = act["who_list"]
+            from_who = act["from_who"]
+            figs_dict[from_who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+            acts_dict[from_who] = '[{"kind": "wave", "f": 0, "len": 30}, {"kind": "talk", "f": 0, "len": 36}]'
+            at_f = 4
+            for ci, cid in enumerate(who_list):
+                sx = -2.2 - ci * 1.4 if ci % 2 == 0 else 2.2 + ci * 1.4
+                lines.append(
+                    f'    _cf_{ci}_f, _cf_{ci}_a = creeper_flee_cat([{sp_ref}["center"][0] + {sx:.1f}, 0.0, {sp_ref}["center"][2] - 0.6], {sp_ref}["center"], f_react={at_f})'
+                )
+                figs_dict[cid] = f"_cf_{ci}_f"
+                acts_dict[cid] = f"_cf_{ci}_a"
+            subject_expr = f'{{"targets": {([from_who] + who_list)!r}, "pad": 1.8}}'
+        elif kind == "pickup":
+            who = act["who"]
+            item_key = _resolve_item_key(act["item"])
+            spot_name = act.get("spot", "table_top")
+            at_tok = f'"@{act["at"]}"' if act.get("at") else 8
+            src_expr = f'{sp_ref}.get({spot_name!r}, {sp_ref}["center"])'
+            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": face_yaw({sp_ref}["center"], {src_expr}), "look": {src_expr}}}'
+            actions_parts.append(
+                f'{{"do": "pickup", "who": {who!r}, "item": {item_key!r}, "f": {at_tok}, "from": {src_expr}}}'
+            )
+            subject_expr = repr(who)
+        elif kind == "handoff":
+            giver, receiver = act["giver"], act["receiver"]
+            item_key = _resolve_item_key(act["item"])
+            at_tok = f'"@{act["at"]}"' if act.get("at") else 10
+            figs_dict[giver] = f'{{"at": {sp_ref}["left"], "facing": -75, "look": {receiver!r}}}'
+            figs_dict[receiver] = f'{{"at": {sp_ref}["right"], "facing": 75, "look": {giver!r}}}'
+            actions_parts.append(
+                f'{{"do": "handoff", "from": {giver!r}, "to": {receiver!r}, "item": {item_key!r}, "f": {at_tok}}}'
+            )
+            subject_expr = f'"two:{giver},{receiver}"'
+        elif kind == "drop":
+            who = act["who"]
+            item_key = _resolve_item_key(act["item"])
+            at_tok = f'"@{act["at"]}"' if act.get("at") else 10
+            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+            acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 16}}]'
+            raw_parts.append(
+                f'"items": [{{"item": {item_key!r}, "from": [{sp_ref}["center"][0], 1.1, {sp_ref}["center"][2] + 0.3], "land": [{sp_ref}["center"][0] + 0.3, 0.05, {sp_ref}["center"][2] + 1.0], "f": {at_tok}, "toss": 1}}]'
+            )
+            subject_expr = repr(who)
+        elif kind == "open_door":
+            who = act["who"]
+            ds = act.get("door_spot", "door_at")
+            fs = act.get("front_spot", "door_front")
+            helper = "door_kick_open" if act.get("kick") else "door_open_peek"
+            lines.append(
+                f'    _dk = {helper}({sp_ref}.get({ds!r}, {sp_ref}["center"]), {sp_ref}.get({fs!r}, {sp_ref}["left"]))'
+            )
+            lines.append('    _dk["door"].setdefault("hinge", "-x"); _dk["door"].setdefault("opens", "+z")')
+            figs_dict[who] = f'{{"at": {sp_ref}.get({fs!r}, {sp_ref}["left"]), "facing": _dk["facing"], "look": {sp_ref}.get({ds!r}, {sp_ref}["center"])}}'
+            acts_dict[who] = '_dk["acts"]'
+            raw_parts.append('"doors": [_dk["door"]]')
+            subject_expr = repr(who)
+        elif kind == "open_chest":
+            who = act["who"]
+            cs = act.get("chest_spot", "chest_at")
+            if act.get("jump"):
+                lines.append(f'    _ch = chest_open_jump({sp_ref}.get({cs!r}, {sp_ref}["center"]), {sp_ref}["left"], {sp_ref}["right"])')
+                figs_dict[who] = '_ch["fig"]'
+                acts_dict[who] = '_ch["acts"]'
+                props_parts.append('_ch["chest"]')
+            else:
+                lines.append(f'    _ch = open_chest_prop("chest-{bid}", {sp_ref}.get({cs!r}, {sp_ref}["center"]))')
+                figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": {sp_ref}.get({cs!r}, {sp_ref}["center"])}}'
+                acts_dict[who] = '[{"kind": "reach", "f": 6, "len": 20}]'
+                props_parts.append("_ch")
+            subject_expr = repr(who)
+        elif kind == "cheer":
+            who_list = act["who_list"]
+            actor_map = ", ".join(
+                f'{cid!r}: [{sp_ref}["center"][0] + {(ci - (len(who_list)-1)/2.0)*1.6:.2f}, 0.0, {sp_ref}["center"][2]]'
+                for ci, cid in enumerate(who_list)
+            )
+            lines.append(f'    _joy_f, _joy_a = villagers_dance_joy({{{actor_map}}})')
+            for cid in who_list:
+                figs_dict[cid] = f"_joy_f[{cid!r}]"
+                acts_dict[cid] = f"_joy_a[{cid!r}]"
+            subject_expr = f'{{"targets": {who_list!r}, "pad": 1.6}}'
+        elif kind == "reveal_up":
+            who, target = act["who"], act["target"]
+            figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": -35, "look": {target!r}}}'
+            figs_dict[target] = f'{{"at": {sp_ref}["right"], "facing": 45, "look": {who!r}}}'
+            acts_dict[who] = '[{"kind": "headDrop", "f": 0, "len": 16}, {"kind": "lookUp", "f": 18, "len": 20}]'
+            acts_dict[target] = '[{"kind": "lean", "f": 6, "len": 24}, {"kind": "nod", "f": 16, "n": 2}]'
+            subject_expr = f'"two:{who},{target}"'
+        elif kind == "defend":
+            defender = act["defender"]
+            threats = act["threats"]
+            figs_dict[defender] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": {threats[0]!r}}}' if threats else f'{{"at": {sp_ref}["center"], "facing": 0}}'
+            acts_dict[defender] = '[{"kind": "punch", "f": 6, "len": 18}, {"kind": "bounce", "f": 4, "len": 26}]'
+            for ti, tid in enumerate(threats):
+                tx = 2.4 + ti * 1.3
+                figs_dict[tid] = f'{{"at": [{sp_ref}["center"][0] + {tx:.1f}, 0.0, {sp_ref}["center"][2] + 0.4], "facing": 80, "look": {defender!r}}}'
+                acts_dict[tid] = '[{"kind": "panicJump", "f": 12, "len": 18}]'
+            subject_expr = f'{{"targets": {([defender] + threats)!r}, "pad": 1.5}}'
+        elif kind == "stare":
+            who, target = act["who"], act["target"]
+            ex = act.get("expr", "worried")
+            figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": -40, "look": {target!r}}}'
+            figs_dict[target] = f'{{"at": {sp_ref}["right"], "facing": 45, "look": {who!r}}}'
+            acts_dict[who] = f'[{{"kind": "headDrop", "f": 2, "len": 26}}, {{"kind": "expr", "f": 2, "expr": {ex!r}}}]'
+            acts_dict[target] = '[{"kind": "nod", "f": 8, "n": 1}]'
+            subject_expr = f'"two:{who},{target}"'
+        elif kind == "flashback_kid":
+            kid = act["kid"]
+            rk = act.get("act", "lookHands")
+            lines.append(f'    _fb = flashback_distinct_kid({kid!r}, [{sp_ref}["left"], {sp_ref}["center"]], act_kind={rk!r})')
+            figs_dict[kid] = f'_fb["figs"][{kid!r}]'
+            acts_dict[kid] = f'_fb["acts"][{kid!r}]'
+            subject_expr = repr(kid)
+        elif kind == "bell":
+            who = act["who"]
+            bs = act.get("spot", "door_at")
+            at_tok = f'"@{act["at"]}"' if act.get("at") else 8
+            b_expr = f'{sp_ref}.get({bs!r}, {sp_ref}["center"])'
+            figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": face_yaw({sp_ref}["left"], {b_expr}), "look": {b_expr}}}'
+            acts_dict[who] = f'[{{"kind": "point", "f": {at_tok}, "len": 20, "target": {b_expr}}}]'
+            raw_parts.append(f'"bells": [{{"at": [int(round({b_expr}[0])), 0, int(round({b_expr}[2]))], "rings": [10, 22, 34]}}]')
+            subject_expr = f'{{"targets": [{who!r}], "pad": 1.6}}'
+        else:  # react
+            who = act["who"]
+            rk = act.get("kind", "wave")
+            akind, default_expr = REACT_TO_ACT.get(rk, ("wave", "happy"))
+            expr = act.get("expr") or default_expr
+            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+            al = [f'{{"kind": {akind!r}, "f": 2, "len": 28}}']
+            if expr:
+                al.append(f'{{"kind": "expr", "f": 4, "expr": {expr!r}}}')
+            acts_dict[who] = "[" + ", ".join(al) + "]"
+            subject_expr = repr(who)
+
+        # Ensure any extra declared beat actors are visibly staged cleanly
+        extra_i = 0
+        for a in actors:
+            if a not in figs_dict and kind != "talk":
+                slot = slot_names[min(extra_i + 1, 4)]
+                figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0, "look": {actors[0]!r}}}'
+                acts_dict.setdefault(a, '[{"kind": "nod", "f": 6, "n": 1}]')
+                extra_i += 1
+
+        # Also attach a real expr act whenever narration names an emotion verb ("froze", "scared", "cried", ...)
+        if re.search(r"\b(?:froze|frozen|scared|terrified|afraid|worried|nervous)\b", beat.say, re.I) and actors:
+            lead_a = actors[0]
+            if lead_a in acts_dict and '"expr"' not in acts_dict[lead_a]:
+                expr_val = acts_dict[lead_a].strip()
+                if expr_val.startswith("[") and expr_val.endswith("]"):
+                    acts_dict[lead_a] = expr_val[:-1] + ', {"kind": "expr", "f": 4, "expr": "worried"}]'
+                else:
+                    acts_dict[lead_a] = f'list({expr_val}) + [{{"kind": "expr", "f": 4, "expr": "worried"}}]'
+            elif lead_a not in acts_dict:
+                acts_dict[lead_a] = '[{"kind": "expr", "f": 4, "expr": "worried"}]'
+
+        # Validate action-verb alignment in BeatKit too (catches "ran" with no walk/run before staging!)
+        # Auto-persist actors from previous shot in the same scene (zero CAST_POP!)
+        if not is_cut and prev_actors:
+            explicit_in_beat = set(actors) | set(figs_dict.keys())
+            if kind == "talk" and act.get("to"):
+                explicit_in_beat.update((act["who"], act["to"]))
+            for pa in prev_actors:
+                if pa not in explicit_in_beat:
+                    figs_dict[pa] = f'{{"at": "prev", "facing": 0, "look": {actors[0]!r}}}'
+                    acts_dict.setdefault(pa, '[{"kind": "nod", "f": 8, "n": 1}]')
+
+        # Track visible actors for next beat in same scene
+        cur_visible = list(actors)
+        for fk in figs_dict:
+            if fk not in cur_visible:
+                cur_visible.append(fk)
+        prev_actors = cur_visible
+
+        # Attach real visible props (NO fake tags=["bread"] loophole!)
+        block_props_exprs: list[str] = []
+        action_item = str(act.get("item") or "").lower()
+        for pname in beat.props:
+            pl = pname.lower()
+            # Skip static duplicate when pickup/handoff/drop already animates this exact item
+            if kind in ("pickup", "handoff", "drop") and pl == action_item:
+                continue
+            if pl in PROP_BUILDER_MAP:
+                bfn = PROP_BUILDER_MAP[pl]
+                block_props_exprs.append(f'{bfn}({sp_ref}.get("table_top", {sp_ref}["center"]))')
+            elif pl in VALID_ITEM_ALIASES:
+                ikey = _resolve_item_key(pl)
+                props_parts.append(f'{{"id": "prop-{bid}-{ikey}", "item": {ikey!r}, "at": {sp_ref}.get("table_top", {sp_ref}["center"])}}')
+        if block_props_exprs:
+            raw_parts.append('"blockProps": [' + ", ".join(block_props_exprs) + "]")
+
+        if beat.bubble:
+            raw_parts.append(
+                f'"worldMarks": [{{"at": [{sp_ref}["center"][0], 2.25, {sp_ref}["center"][2]], "text": {beat.bubble!r}, "color": "#ffd84d", "scale": 1.1, "from": 4}}]'
+            )
+        if beat.sign:
+            raw_parts.append(
+                f'"texts": [{{"at": {sp_ref}["sign_at"], "face": "+z", "text": {beat.sign!r}, "height": 0.32, "mode": "chalk", "color": "#f4efe0"}}]'
+            )
+        if beat.rain:
+            raw_parts.append('"storm": {"rain": 0.9, "wind": 0.3}')
+
+        # Auto sub_shots for long lines (>11 words) or montage phrasing so no static beat >3.8s
+        sub_expr = None
+        if beat.montage_beats and len(beat.montage_beats) >= 2:
+            sub_expr = repr(beat.montage_beats)
+        elif len(beat.say.split()) > 11 or MONTAGE_RE.search(beat.say):
+            alt_preset = "medium" if preset == "wide" else "wide"
+            sub_expr = repr([
+                {"shot": preset, "start": 0, "end": "mid", "azimuth": -12, "azimuthTo": -4},
+                {"shot": alt_preset, "move": "cut", "start": "mid", "end": "end", "azimuth": 14, "azimuthTo": 6},
+            ])
+
+        call_args = [
+            f"{bid!r}",
+            f'set_name="{sid}"',
+            f"card={card!r}",
+        ]
+        if is_cut:
+            call_args.append("cut=True")
+        if beat.sign:
+            call_args.append("fov=54")
+        if kind == "talk" and act.get("to"):
+            lines.append(f'    _d["subject"] = {subject_expr}')
+            lines.append(f'    _d["shot"] = {preset!r}')
+            if figs_dict:
+                lines.append("    _d[\"figs\"].update({" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "})")
+            if acts_dict:
+                lines.append('    _d.setdefault("acts", {})')
+                for ak_k, ak_v in acts_dict.items():
+                    lines.append(f'    _d["acts"].setdefault({ak_k!r}, []).extend({ak_v})')
+            if raw_parts:
+                lines.append("    _d.setdefault(\"raw\", {}).update({" + ", ".join(raw_parts) + "})")
+            if props_parts:
+                lines.append("    _d.setdefault(\"props\", []).extend([" + ", ".join(props_parts) + "])")
+            if sub_expr:
+                lines.append(f'    _d["sub_shots"] = {sub_expr}')
+            lines.append(f"    sb.add_shot({bid!r}, set_name={sid!r}, card={card!r}{', cut=True' if is_cut else ''}, **_d)")
+        else:
+            call_args.append(f"subject={subject_expr}")
+            call_args.append(f"shot={preset!r}")
+            call_args.append("figs={" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "}")
+            call_args.append("acts={" + ", ".join(f"{k!r}: {v}" for k, v in acts_dict.items()) + "}")
+            if props_parts:
+                call_args.append("props=[" + ", ".join(props_parts) + "]")
+            if actions_parts:
+                call_args.append("actions=[" + ", ".join(actions_parts) + "]")
+            if raw_parts:
+                call_args.append("raw={" + ", ".join(raw_parts) + "}")
+            if sub_expr:
+                call_args.append(f"sub_shots={sub_expr}")
+            lines.append("    sb.add_shot(" + ", ".join(call_args) + ")")
+        lines.append("")
+
+    lines.append("    sb.write(proj_dir)")
+    lines.append("")
+    lines.append("")
+    lines.append('if __name__ == "__main__":')
+    lines.append("    build_autokey(PROJ)")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def _generate_narration_md(film: BeatFilm) -> str:
+    out = [f"# {film.title}", "", "```narration"]
+    cur_clip = None
+    for idx, beat in enumerate(film.beats, 1):
+        bid = f"{idx:02d}"
+        clip = beat.clip or f"{idx:02d}-{beat.mood}"
+        if clip != cur_clip:
+            wait = f" wait {beat.pause:.2f}" if beat.pause > 0 else ""
+            out.append(f"# clip {clip}{wait}")
+            cur_clip = clip
+        out.append(f"[{bid}] {beat.say.strip()}")
+    out.append("```")
+    out.append("")
+    return "\n".join(out)
+
+
+def _generate_sound_json(slug: str, film: BeatFilm) -> dict[str, Any]:
+    sfx = []
+    for idx, beat in enumerate(film.beats, 1):
+        bid = f"{idx:02d}"
+        sname = beat.sfx or VALID_SFX_DEFAULTS.get(beat.action["do"])
+        if sname:
+            sfx.append({"cue": bid, "sfx": sname})
+
+    if film.topic == "in-this-town":
+        sections = [{"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0}]
+        sad_idx = next((i for i, b in enumerate(film.beats, 1) if b.mood in ("sad", "mercy", "reveal")), None)
+        if sad_idx:
+            sections.append({"from": f"{sad_idx:02d}", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": False, "gain": -2})
+        return {
+            "film": slug,
+            "music": {"track": "assets/music/InThisTownMusic.aac", "gain": -16, "sections": sections},
+            "beds": [{"from": "01", "to": f"{len(film.beats):02d}", "bed": "night"}],
+            "sfx": sfx,
+        }
+    if film.topic == "server-lore":
+        return {
+            "film": slug,
+            "music": {
+                "track": "assets/music/up_happy.m4a",
+                "trackFrom": 2.5,
+                "gain": -14,
+                "sections": [{"from": "01", "mood": "hope", "track": "assets/music/up_happy.m4a", "gain": 0}],
+            },
+            "beds": [{"from": "01", "to": f"{len(film.beats):02d}", "bed": "village", "gain": -26}],
+            "sfx": sfx,
+        }
+    return {
+        "film": slug,
+        "music": {
+            "track": "assets/music/explainer_bgm_loop.wav",
+            "gain": -12,
+            "sections": [{"from": "01", "mood": "explain", "gain": 0}],
+        },
+        "beds": [{"from": "01", "to": f"{len(film.beats):02d}", "bed": "room"}],
+        "sfx": sfx,
+    }
+
+
+def _generate_review_draft(film: BeatFilm) -> str:
+    sp_lines = "\n".join(f"- {a} -> {b}" for a, b in film.setup_payoff) or "- (list every planted prop/line -> payoff beat)"
+    beat_lines = "\n".join(
+        f"- [{i:02d}] DRAFT (inspect CI smoke sheet before shipping): {b.action['do']} — {b.say}"
+        for i, b in enumerate(film.beats, 1)
+    )
+    return f"""# Review — {film.title}
+
+> **STATUS: DRAFT (NOT INSPECTED, NOT PASSED).** Inspect every fresh CI smoke sheet before editing these lines and running Qwen/render.
+
+## Earned Ending Ledger
+- Premise (one specific sentence): {film.premise}
+- Hook rule (0-3s, readable on mute): {film.hook_rule or film.beats[0].say}
+- Costly Causal Act (visible on screen): {film.cost_act}
+- Witness / proof: {film.witness or "(fill in who sees the costly act)"}
+- Earned payoff: {film.payoff}
+- Setup -> Payoff:
+{sp_lines}
+
+## Gate / Preflight Output
+- Pending: run `python3 scripts/preflight.py <slug> --strict` and CI `render-chunked-tts.yml`.
+
+## Kept WARNs
+- None recorded yet.
+
+## Per-Shot Visual Evidence (replace DRAFT after inspecting CI smoke sheets)
+{beat_lines}
+
+## Self-Review
+1. Mute test: pending CI smoke sheet inspection.
+2. Key lines visible at word: pending CI alignment + smoke inspection.
+3. Kept WARNs: none yet.
+4. Watched final file: not yet rendered.
+"""
+
+
+def register_in_root(cid: str, slug: str, width: int = 1080, height: int = 1920) -> None:
+    root_tsx = ROOT / "src" / "Root.tsx"
+    src = root_tsx.read_text(encoding="utf-8")
+    if f'id="{cid}"' in src:
+        return
+    line = (
+        f'    <Composition id="{cid}" component={{McShort}} durationInFrames={{300}} fps={{30}} '
+        f'width={{{width}}} height={{{height}}} defaultProps={{{{ ...McShortDefaults, base: "mc-preview/{slug}/short", tail: 0 }}}} '
+        f'calculateMetadata={{mcShortMetadata}} />\n'
+    )
+    src = src.replace("  </>\n);", f"{line}  </>\n);")
+    root_tsx.write_text(src, encoding="utf-8")
+
+
+def compile_film(film: BeatFilm, proj_dir: Path, *, register: bool = False, run_builders: bool = True) -> tuple[list[str], list[str]]:
+    errors, warnings = validate_film(film)
+    if errors:
+        return errors, warnings
+
+    slug = proj_dir.name
+    cid = comp_id(slug)
+    cfg = TOPIC_CONFIGS[film.topic]
+    (proj_dir / "sets").mkdir(parents=True, exist_ok=True)
+    (proj_dir / "anim").mkdir(parents=True, exist_ok=True)
+    (proj_dir / "audio").mkdir(parents=True, exist_ok=True)
+
+    (proj_dir / "narration.md").write_text(_generate_narration_md(film), encoding="utf-8")
+    (proj_dir / "sound.json").write_text(json.dumps(_generate_sound_json(slug, film), indent=2) + "\n", encoding="utf-8")
+    (proj_dir / "sets" / "build_sets.py").write_text(_generate_sets_py(slug, film), encoding="utf-8")
+    (proj_dir / "anim" / "build_autokey.py").write_text(_generate_autokey_py(slug, film), encoding="utf-8")
+
+    cast_items = list(film.cast.values())
+    lead_skin = CAST_PRESETS[cast_items[0]].get("skin", "wide/itt_hero")
+    colead_skin = next((CAST_PRESETS[p]["skin"] for p in cast_items[1:] if "skin" in CAST_PRESETS[p]), lead_skin)
+    shot_end = f"{len(film.beats):02d}"
+    proj_cfg = {
+        "slug": slug,
+        "topic": film.topic,
+        "frameworkVersion": 3,
+        **({"width": int(cfg["width"]), "height": int(cfg["height"])} if "width" in cfg else {}),
+        "stage": f"public/mc-preview/{slug}",
+        "voice": "audio/vo.wav",
+        "comp": cid,
+        "comp60": f"{cid}-60",
+        "sections": {"1": ["01", shot_end]},
+        "skins": {"hero": lead_skin, "colead": colead_skin},
+        "motion": "vanilla",
+        "gaitSync": True,
+        "direction": {
+            "continuous": True,
+            "maxCuts": cfg["maxCuts"],
+            "shader": cfg["shader"],
+            "cameraStyle": cfg["cameraStyle"],
+            "captions": cfg["captions"],
+        },
+    }
+    (proj_dir / "anim" / "project.json").write_text(json.dumps(proj_cfg, indent=2) + "\n", encoding="utf-8")
+
+    review_path = proj_dir / "review.md"
+    if not review_path.exists():
+        review_path.write_text(_generate_review_draft(film), encoding="utf-8")
+
+    if run_builders:
+        subprocess.run([sys.executable, str(proj_dir / "sets" / "build_sets.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(proj_dir / "anim" / "build_autokey.py")], cwd=ROOT, check=True)
+    if register:
+        register_in_root(cid, slug, width=int(cfg.get("width", 1080)), height=int(cfg.get("height", 1920)))
+
+    return [], warnings
+
+
+def load_story_py(path: Path) -> BeatFilm:
+    spec = importlib.util.spec_from_file_location("beatkit_story_mod", str(path))
+    if not spec or not spec.loader:
+        raise RuntimeError(f"Could not import {path}")
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["beatkit_story_mod"] = mod
+    spec.loader.exec_module(mod)
+    film = getattr(mod, "FILM", None)
+    if not isinstance(film, BeatFilm):
+        raise ValueError(f"{path} must define `FILM = BeatFilm(...)`.")
+    return film
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Declarative Beat-First Minecraft Short compiler")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_check = sub.add_parser("check", help="Validate a story.py without writing files")
+    p_check.add_argument("story", type=Path)
+
+    p_build = sub.add_parser("build", help="Validate & compile story.py into project files")
+    p_build.add_argument("story", type=Path)
+    p_build.add_argument("--no-register", action="store_true")
+    p_build.add_argument("--no-run", action="store_true")
+
+    p_new = sub.add_parser("new", help="Create projects/<slug>/story.py from the BeatKit template")
+    p_new.add_argument("title")
+    p_new.add_argument("--topic", choices=sorted(TOPIC_CONFIGS), default="in-this-town")
+
+    args = ap.parse_args()
+
+    if args.cmd == "new":
+        slug = slugify(args.title)
+        proj = ROOT / "projects" / slug
+        if proj.exists():
+            raise SystemExit(f"projects/{slug} already exists")
+        proj.mkdir(parents=True)
+        tpl = (ROOT / "templates" / "beat_film_template.py").read_text(encoding="utf-8")
+        tpl = tpl.replace("{{TITLE}}", args.title).replace("{{TOPIC}}", args.topic)
+        story_path = proj / "story.py"
+        story_path.write_text(tpl, encoding="utf-8")
+        print(f"Created {story_path}")
+        print(f"Edit {story_path}, then run:")
+        print(f"  python3 scripts/beatkit.py build projects/{slug}/story.py")
+        print(f"  python3 scripts/preflight.py {slug} --strict")
+        return 0
+
+    film = load_story_py(args.story.resolve())
+    if args.cmd == "check":
+        errors, warnings = validate_film(film)
+        for w in warnings:
+            print(f"WARN: {w}")
+        for e in errors:
+            print(f"FAIL: {e}")
+        print(f"beatkit check: {len(errors)} FAIL, {len(warnings)} WARN ({len(film.beats)} beats)")
+        return 1 if errors else 0
+
+    proj_dir = args.story.resolve().parent
+    errors, warnings = compile_film(film, proj_dir, register=not args.no_register, run_builders=not args.no_run)
+    for w in warnings:
+        print(f"WARN: {w}")
+    for e in errors:
+        print(f"FAIL: {e}")
+    if errors:
+        return 1
+    print(f"beatkit build: OK ({len(film.beats)} beats, {len(warnings)} WARN) -> {proj_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
