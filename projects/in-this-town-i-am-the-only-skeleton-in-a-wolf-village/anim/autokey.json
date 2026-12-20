@@ -838,6 +838,38 @@
       "hinge": "-x",
       "opens": "+z"
      }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -2.1,
+       2.0,
+       7.0
+      ],
+      "look": [
+       -5,
+       1.15,
+       -1
+      ],
+      "fov": 50,
+      "ease": "inOut"
+     },
+     {
+      "f": "end",
+      "pos": [
+       -2.9,
+       1.85,
+       5.800000000000001
+      ],
+      "look": [
+       -5,
+       1.15,
+       -1
+      ],
+      "fov": 46,
+      "ease": "inOut"
+     }
     ]
    },
    "compose": {
@@ -865,7 +897,7 @@
      "walk": {
       "via": [
        [
-        11.5,
+        5.5,
         0.0,
         4.8
        ],
@@ -880,7 +912,7 @@
      },
      "facing": 0.0,
      "at": [
-      11.5,
+      5.5,
       0.0,
       4.8
      ]
@@ -951,7 +983,7 @@
    "set": "porch-night",
    "cam": {
     "shot": "high_angle",
-    "subject": "wolf-pup",
+    "subject": "two:wolf-pup,raider",
     "headroom": 0.19,
     "min_d": 3.2,
     "blend": 0.22
@@ -963,7 +995,8 @@
       0.0,
       4.8
      ],
-     "facing": 0
+     "facing": -40,
+     "look": "raider"
     },
     "raider": {
      "at": [
@@ -971,7 +1004,8 @@
       0.0,
       4.8
      ],
-     "facing": 0
+     "facing": 45,
+     "look": "wolf-pup"
     },
     "hero": {
      "at": [
@@ -984,20 +1018,20 @@
    "acts": {
     "wolf-pup": [
      {
-      "kind": "panicJump",
+      "kind": "headDrop",
       "f": 2,
-      "len": 28
+      "len": 26
      },
      {
       "kind": "expr",
-      "f": 4,
-      "expr": "shock"
+      "f": 2,
+      "expr": "worried"
      }
     ],
     "raider": [
      {
       "kind": "nod",
-      "f": 6,
+      "f": 8,
       "n": 1
      }
     ],
@@ -1011,9 +1045,9 @@
    },
    "raw": {
     "tags": [
-     "exit:raider@0-end",
-     "exit:hero@0-end",
-     "exit:wolf-pup@0-18"
+     "exit:wolf-pup@0-18",
+     "exit:raider@0-18",
+     "exit:hero@0-18"
     ]
    },
    "compose": {
@@ -1024,12 +1058,20 @@
        8,
        "end"
       ]
+     },
+     {
+      "id": "raider",
+      "f": [
+       8,
+       "end"
+      ]
      }
     ],
     "open": false
    },
    "frame": [
-    "wolf-pup"
+    "wolf-pup",
+    "raider"
    ]
   },
   "12": {

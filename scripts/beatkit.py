@@ -833,6 +833,13 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 figs_dict[who] = f'{{"at": {sp_ref}.get({fs!r}, {sp_ref}["left"]), "facing": _dk["facing"], "look": {sp_ref}.get({ds!r}, {sp_ref}["center"])}}'
             acts_dict[who] = '_dk["acts"]'
             raw_parts.append('"doors": [_dk["door"]]')
+            # Keep camera on the open +Z street side looking at the doorway (never inside the house wall when actor faces -Z!)
+            raw_parts.append(
+                f'"cam": [{{"f": 0, "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 2.4, 2.0, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 5.6], '
+                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2]], "fov": 50, "ease": "inOut"}}, '
+                f'{{"f": "end", "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 1.6, 1.85, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 4.4], '
+                f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2]], "fov": 46, "ease": "inOut"}}]'
+            )
             subject_expr = repr(who)
         elif kind == "open_chest":
             who = act["who"]

@@ -134,11 +134,11 @@ FILM = BeatFilm(
             mood="tense",
             pause=0.22,
         ),
-        # 10 — Threat arrives (pillager with sword!)
+        # 10 — Threat arrives (pillager!)
         Beat(
             say="A pillager walked into our dark lane.",
             scene="porch_night",
-            action=walk("raider", dst="center", src="far_right"),
+            action=walk("raider", dst="center", src="right"),
             actors=["raider", "wolf-pup"],
             mood="tense",
         ),
@@ -146,7 +146,7 @@ FILM = BeatFilm(
         Beat(
             say="The little wolf pup froze in pure fear.",
             scene="porch_night",
-            action=react("wolf-pup", "scared"),
+            action=stare("wolf-pup", "raider", expr="worried"),
             actors=["wolf-pup", "raider"],
             mood="tense",
         ),
