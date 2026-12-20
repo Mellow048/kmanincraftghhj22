@@ -1,0 +1,2050 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 3,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "skeleton",
+   "h": 1.95
+  },
+  "wolf-dad": {
+   "mob": "wolf",
+   "h": 0.85
+  },
+  "wolf-pup": {
+   "mob": "wolf",
+   "h": 0.85
+  },
+  "raider": {
+   "mob": "pillager",
+   "h": 1.95
+  },
+  "kid": {
+   "mob": "villager",
+   "baby": true,
+   "overlays": [
+    "type/plains"
+   ],
+   "h": 0.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "village-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,wolf-dad",
+    "headroom": 0.28,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": -71.6,
+     "look": "wolf-dad"
+    },
+    "wolf-dad": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 71.6,
+     "look": "hero"
+    },
+    "wolf-pup": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 2,
+      "len": 36
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 2,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       2.25,
+       4.8
+      ],
+      "text": "BONES!",
+      "color": "#ffd84d",
+      "scale": 1.1,
+      "from": 4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "wolf-dad"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "wolf-dad"
+   ]
+  },
+  "02": {
+   "set": "village-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:wolf-dad,hero",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "wolf-dad": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": -40,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 45,
+     "look": "wolf-dad"
+    },
+    "wolf-pup": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    }
+   },
+   "acts": {
+    "wolf-dad": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:wolf-dad@0-18",
+     "exit:hero@0-18",
+     "exit:wolf-pup@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "wolf-dad",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "wolf-dad",
+    "hero"
+   ]
+  },
+  "03": {
+   "set": "village-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        3.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 0.0,
+     "gait": "run",
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "wolf-dad": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    }
+   },
+   "props": [
+    {
+     "id": "prop-03-bone",
+     "item": "bone",
+     "at": [
+      1.5,
+      1.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:wolf-dad@0-end",
+     "exit:wolf-pup@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "04": {
+   "set": "village-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    },
+    "wolf-dad": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "throw",
+      "f": "@bone",
+      "len": 16
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "bone",
+      "from": [
+       1.0,
+       1.1,
+       5.1
+      ],
+      "land": [
+       1.3,
+       0.05,
+       5.8
+      ],
+      "f": "@bone",
+      "toss": 1
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf-pup@0-18",
+     "exit:wolf-dad@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "05": {
+   "set": "village-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "two:wolf-pup,hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "wolf-pup": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": -40,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 45,
+     "look": "wolf-pup"
+    },
+    "wolf-dad": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "acts": {
+    "wolf-pup": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:wolf-pup@0-18",
+     "exit:hero@0-18",
+     "exit:wolf-dad@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "wolf-pup",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "wolf-pup",
+    "hero"
+   ]
+  },
+  "06": {
+   "set": "village-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        3.6,
+        0.0,
+        4.8
+       ],
+       [
+        -14.0,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 0.0,
+     "gait": "run",
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ]
+    },
+    "wolf-pup": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    },
+    "wolf-dad": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf-pup@0-18",
+     "exit:wolf-dad@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "07": {
+   "set": "house-in",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "hero",
+    "headroom": 0.28,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 2,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "08": {
+   "set": "house-in",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      34.0,
+      0.0,
+      -0.5
+     ],
+     "facing": -180.0,
+     "look": [
+      34.0,
+      1.0,
+      -2.5
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "bread-hero",
+     "item": "bread",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "f": "@bread-4",
+      "kind": "reach",
+      "target": [
+       34.0,
+       1.0,
+       -2.5
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@bread+4",
+       "item": "bread-hero"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "bread",
+      "from": [
+       34.0,
+       1.0,
+       -2.5
+      ],
+      "land": [
+       34.0,
+       1.0,
+       -2.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": "@bread",
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "09": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.5,
+      0.0,
+      1.4
+     ],
+     "facing": -180.0,
+     "look": [
+      -5,
+      0,
+      -1
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "knock",
+      "f": 0,
+      "len": 8,
+      "target": [
+       -4.5,
+       1.0,
+       -0.5
+      ]
+     },
+     {
+      "kind": "reach",
+      "f": 3,
+      "len": 10,
+      "target": [
+       -4.5,
+       1.0,
+       -0.5
+      ]
+     },
+     {
+      "kind": "peek",
+      "f": 9,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "doors": [
+     {
+      "at": [
+       -5,
+       0,
+       -1
+      ],
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        1
+       ]
+      ],
+      "hinge": "-x",
+      "opens": "+z"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "10": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "raider",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "raider": {
+     "walk": {
+      "via": [
+       [
+        11.5,
+        0.0,
+        4.8
+       ],
+       [
+        2.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": 0.0,
+     "at": [
+      11.5,
+      0.0,
+      4.8
+     ]
+    },
+    "wolf-pup": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      -4.5,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "raider": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:raider@0-18",
+     "exit:wolf-pup@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "raider",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "raider"
+   ]
+  },
+  "11": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": "wolf-pup",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "wolf-pup": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "raider": {
+     "at": [
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      -4.5,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "wolf-pup": [
+     {
+      "kind": "panicJump",
+      "f": 2,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "raider": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:raider@0-end",
+     "exit:hero@0-end",
+     "exit:wolf-pup@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "wolf-pup",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "wolf-pup"
+   ]
+  },
+  "12": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:wolf-dad,raider",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "wolf-dad": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": -40,
+     "look": "raider"
+    },
+    "raider": {
+     "at": [
+      2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 45,
+     "look": "wolf-dad"
+    },
+    "wolf-pup": {
+     "at": [
+      -0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "hero": {
+     "at": [
+      -4.5,
+      0.0,
+      1.4
+     ]
+    }
+   },
+   "acts": {
+    "wolf-dad": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 2,
+      "expr": "worried"
+     }
+    ],
+    "raider": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:wolf-dad@0-18",
+     "exit:raider@0-18",
+     "exit:wolf-pup@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "wolf-dad",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "raider",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "wolf-dad",
+    "raider"
+   ]
+  },
+  "13": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -2.5,
+        0.0,
+        4.8
+       ],
+       [
+        0.5,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 0.0,
+     "gait": "run",
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ]
+    },
+    "raider": {
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      3.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     }
+    ],
+    "raider": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:raider@0-end",
+     "exit:wolf-pup@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "14": {
+   "set": "square-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "targets": [
+      "hero",
+      "raider"
+     ],
+     "pad": 1.5
+    },
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0,
+     "look": "raider"
+    },
+    "raider": {
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 99.5,
+     "look": "hero"
+    },
+    "wolf-pup": {
+     "at": [
+      3.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "punch",
+      "f": 6,
+      "len": 18
+     },
+     {
+      "kind": "bounce",
+      "f": 4,
+      "len": 26
+     }
+    ],
+    "raider": [
+     {
+      "kind": "panicJump",
+      "f": 12,
+      "len": 18
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:raider@0-18",
+     "exit:wolf-pup@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "raider",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "raider"
+   ],
+   "fit": false
+  },
+  "15": {
+   "set": "square-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "raider",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "raider": {
+     "walk": {
+      "via": [
+       [
+        -2.5,
+        0.0,
+        4.8
+       ],
+       [
+        12.0,
+        0.0,
+        4.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 0.0,
+     "gait": "run",
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ]
+    },
+    "hero": {
+     "at": [
+      0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      3.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    }
+   },
+   "acts": {
+    "raider": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-end",
+     "exit:wolf-pup@0-end",
+     "exit:raider@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "raider",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "raider"
+   ]
+  },
+  "16": {
+   "set": "square-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-dad": {
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      3.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "raider": {
+     "at": [
+      12.0,
+      0.0,
+      4.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 2,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "raider": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:wolf-dad@0-end",
+     "exit:wolf-pup@0-end",
+     "exit:raider@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "17": {
+   "set": "square-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": "two:wolf-dad,hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "wolf-dad": {
+     "at": [
+      -2.5,
+      0.0,
+      4.8
+     ],
+     "facing": -35,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      0.5,
+      0.0,
+      4.8
+     ],
+     "facing": 45,
+     "look": "wolf-dad"
+    },
+    "wolf-pup": {
+     "at": [
+      3.5,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "raider": {
+     "at": [
+      12.0,
+      0.0,
+      4.5
+     ]
+    }
+   },
+   "acts": {
+    "wolf-dad": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 16
+     },
+     {
+      "kind": "lookUp",
+      "f": 18,
+      "len": 20
+     }
+    ],
+    "hero": [
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": 16,
+      "n": 2
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "raider": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:wolf-dad@0-18",
+     "exit:hero@0-18",
+     "exit:wolf-pup@0-18",
+     "exit:raider@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "wolf-dad",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "wolf-dad",
+    "hero"
+   ]
+  },
+  "18": {
+   "set": "dawn-square",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        4.8
+       ],
+       [
+        1.0,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": 0.0,
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ]
+    },
+    "wolf-dad": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "kid": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "prop-18-bone",
+     "item": "bone",
+     "at": [
+      1.5,
+      1.0,
+      2.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "kid": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "19": {
+   "set": "dawn-square",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "targets": [
+      "hero",
+      "wolf-dad",
+      "wolf-pup",
+      "kid"
+     ],
+     "pad": 1.6
+    },
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-dad": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "kid": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ],
+     "facing": 0
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 56
+     },
+     {
+      "kind": "armsUp",
+      "f": 4,
+      "len": 50
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "bounce",
+      "f": 3,
+      "len": 53
+     },
+     {
+      "kind": "wave",
+      "f": 7,
+      "len": 47
+     },
+     {
+      "kind": "expr",
+      "f": 3,
+      "expr": "happy"
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "bounce",
+      "f": 6,
+      "len": 50
+     },
+     {
+      "kind": "armsUp",
+      "f": 10,
+      "len": 44
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ],
+    "kid": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "len": 56
+     },
+     {
+      "kind": "wave",
+      "f": 4,
+      "len": 50
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf-dad@0-18",
+     "exit:wolf-pup@0-18",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "wolf-dad",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "wolf-pup",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "kid",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "wolf-dad",
+    "wolf-pup",
+    "kid"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "dawn-square",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        1.0,
+        0.0,
+        4.8
+       ],
+       [
+        3.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.06
+     },
+     "facing": 0.0,
+     "at": [
+      1.0,
+      0.0,
+      4.8
+     ]
+    },
+    "wolf-dad": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "wolf-pup": {
+     "at": [
+      3.6,
+      0.0,
+      4.8
+     ],
+     "facing": 0
+    },
+    "kid": {
+     "at": [
+      -14.0,
+      0.0,
+      4.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "len": 28
+     }
+    ],
+    "wolf-dad": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "wolf-pup": [
+     {
+      "kind": "nod",
+      "f": 6,
+      "n": 1
+     }
+    ],
+    "kid": [
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf-dad@0-18",
+     "exit:wolf-pup@0-18",
+     "exit:kid@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  }
+ }
+}

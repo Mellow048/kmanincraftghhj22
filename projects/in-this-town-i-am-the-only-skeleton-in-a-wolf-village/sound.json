@@ -1,0 +1,55 @@
+{
+  "film": "in-this-town-i-am-the-only-skeleton-in-a-wolf-village",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "07",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "20",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "04",
+      "sfx": "drop"
+    },
+    {
+      "cue": "08",
+      "sfx": "pop"
+    },
+    {
+      "cue": "09",
+      "sfx": "creak"
+    },
+    {
+      "cue": "14",
+      "sfx": "hit"
+    },
+    {
+      "cue": "17",
+      "sfx": "sparkle"
+    },
+    {
+      "cue": "19",
+      "sfx": "cheer"
+    }
+  ]
+}

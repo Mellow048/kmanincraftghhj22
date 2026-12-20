@@ -1,0 +1,48 @@
+{
+  "defaultSet": "village-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "village-day",
+    "02": "village-day",
+    "03": "village-day",
+    "04": "village-day",
+    "05": "village-day",
+    "06": "village-day",
+    "07": "house-in",
+    "08": "house-in",
+    "09": "porch-night",
+    "10": "porch-night",
+    "11": "porch-night",
+    "12": "porch-night",
+    "13": "square-night",
+    "14": "square-night",
+    "15": "square-night",
+    "16": "square-night",
+    "17": "square-night",
+    "18": "dawn-square",
+    "19": "dawn-square",
+    "20": "dawn-square"
+  },
+  "spots": {
+    "hero": [
+      1.0,
+      0.0,
+      4.8
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

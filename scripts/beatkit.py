@@ -227,15 +227,15 @@ REACT_TO_ACT: dict[str, tuple[str, str | None]] = {
     "shake": ("headShake", "sad"),
     "headShake": ("headShake", "sad"),
     "point": ("point", None),
-    "shrug": ("shrug", "confused"),
+    "shrug": ("shrug", "worried"),
     "sit": ("sit", "sad"),
     "kneel": ("kneel", "sad"),
     "happy": ("bounce", "happy"),
     "sad": ("headDrop", "sad"),
     "worried": ("headShake", "worried"),
-    "scared": ("panicJump", "scared"),
+    "scared": ("panicJump", "shock"),
     "angry": ("point", "angry"),
-    "surprised": ("bounce", "surprised"),
+    "surprised": ("bounce", "shock"),
     "happy_tears": ("wipeBrow", "happy"),
     "present": ("present", "happy"),
     "reach": ("reach", None),
@@ -457,6 +457,8 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
     # Unique cast skins & valid presets
     seen_presets: dict[str, str] = {}
     for cid, preset in film.cast.items():
+        if not re.fullmatch(r"[a-z0-9-]+", cid):
+            errors.append(f"Cast '{cid}': must be kebab-case (lowercase letters, digits, hyphens — no underscores).")
         if preset not in CAST_PRESETS:
             errors.append(f"Cast '{cid}': unknown preset '{preset}'. Pick from prefabs.CAST_PRESETS.")
         elif preset in seen_presets:
@@ -637,7 +639,11 @@ def _generate_sets_py(slug: str, film: BeatFilm) -> str:
     for sname, spec in film.scenes.items():
         sid = _kebab(sname)
         fn = SCENE_BUILDERS[spec.kind]
-        kwargs = [f'sky="{spec.sky}"', f"fog_near={spec.fog_near}", f"fog_far={spec.fog_far}"]
+        kwargs = [f'sky="{spec.sky}"']
+        if spec.kind in ("organic_village", "town_porch", "smp_spawn"):
+            kwargs.extend([f"fog_near={spec.fog_near}", f"fog_far={spec.fog_far}"])
+        if spec.kind == "cavern_village":
+            kwargs = []
         if spec.kind == "organic_village" and spec.mud_pen:
             kwargs.append("mud_pen=True")
         lines.append(f"    st_{sid.replace('-', '_')}, sp_{sid.replace('-', '_')} = {fn}({', '.join(kwargs)})")
@@ -707,19 +713,18 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
     prev_two: list[str] = []
     prev_scene: str | None = None
     prev_actors: list[str] = []
+    scene_actor_slot: dict[str, str] = {}
     for idx, beat in enumerate(film.beats, 1):
         bid = f"{idx:02d}"
         sid = _kebab(beat.scene)
         is_cut = prev_scene is not None and sid != prev_scene
+        if is_cut:
+            prev_actors = []
+            scene_actor_slot = {}
+        prev_scene = sid
         act = beat.action
         kind = act["do"]
         actors = _beat_actors(beat)
-        # Auto-mark cut when switching between distinct staging layouts (zero CAST_POP / teleport!)
-        if not is_cut and prev_scene is not None and kind not in ("walk", "run", "react"):
-            is_cut = True
-        if is_cut:
-            prev_actors = []
-        prev_scene = sid
         preset = _pick_preset(idx, beat, prev_two)
         prev_two.append(preset)
         sp_ref = f'spots_all["{sid}"]'
@@ -749,7 +754,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                     pos_e = f'{sp_ref}["{slot_names[min(extra_i + 3, 4)]}"]'
                     figs_dict[ex] = f'{{"at": {pos_e}, "facing": 0, "look": {who!r}}}'
             else:
-                figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+                figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0}}'
                 acts_dict[who] = '[{"kind": "talk", "f": 0, "len": 48}]'
                 subject_expr = repr(who)
         elif kind in ("walk", "run"):
@@ -763,7 +768,9 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             dst_pt = f'{sp_ref}.get({dst!r}, {sp_ref}["center"])'
             fn = "run_path" if kind == "run" else "walk_path"
             spd = 0.14 if kind == "run" else 0.06
-            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}, facing=0, look="cam")'
+            if who in scene_actor_slot and not is_cut:
+                src_pt = '"prev"'
+            figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}, facing=0)'
             acts_dict[who] = '[{"kind": "bounce", "f": 2, "len": 28}]'
             subject_expr = repr(who)
         elif kind == "crowd_flee":
@@ -805,7 +812,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             who = act["who"]
             item_key = _resolve_item_key(act["item"])
             at_tok = f'"@{act["at"]}"' if act.get("at") else 10
-            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0}}'
             acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 16}}]'
             raw_parts.append(
                 f'"items": [{{"item": {item_key!r}, "from": [{sp_ref}["center"][0], 1.1, {sp_ref}["center"][2] + 0.3], "land": [{sp_ref}["center"][0] + 0.3, 0.05, {sp_ref}["center"][2] + 1.0], "f": {at_tok}, "toss": 1}}]'
@@ -820,7 +827,10 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 f'    _dk = {helper}({sp_ref}.get({ds!r}, {sp_ref}["center"]), {sp_ref}.get({fs!r}, {sp_ref}["left"]))'
             )
             lines.append('    _dk["door"].setdefault("hinge", "-x"); _dk["door"].setdefault("opens", "+z")')
-            figs_dict[who] = f'{{"at": {sp_ref}.get({fs!r}, {sp_ref}["left"]), "facing": _dk["facing"], "look": {sp_ref}.get({ds!r}, {sp_ref}["center"])}}'
+            if who in scene_actor_slot and not is_cut:
+                figs_dict[who] = f'walk_path(["prev", {sp_ref}.get({fs!r}, {sp_ref}["left"])], speed=0.14, facing=_dk["facing"], look={sp_ref}.get({ds!r}, {sp_ref}["center"]))'
+            else:
+                figs_dict[who] = f'{{"at": {sp_ref}.get({fs!r}, {sp_ref}["left"]), "facing": _dk["facing"], "look": {sp_ref}.get({ds!r}, {sp_ref}["center"])}}'
             acts_dict[who] = '_dk["acts"]'
             raw_parts.append('"doors": [_dk["door"]]')
             subject_expr = repr(who)
@@ -846,7 +856,10 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             )
             lines.append(f'    _joy_f, _joy_a = villagers_dance_joy({{{actor_map}}})')
             for cid in who_list:
-                figs_dict[cid] = f"_joy_f[{cid!r}]"
+                if cid in scene_actor_slot and not is_cut:
+                    figs_dict[cid] = '{"at": "prev", "facing": 0}'
+                else:
+                    figs_dict[cid] = f"_joy_f[{cid!r}]"
                 acts_dict[cid] = f"_joy_a[{cid!r}]"
             subject_expr = f'{{"targets": {who_list!r}, "pad": 1.6}}'
         elif kind == "reveal_up":
@@ -863,7 +876,8 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             acts_dict[defender] = '[{"kind": "punch", "f": 6, "len": 18}, {"kind": "bounce", "f": 4, "len": 26}]'
             for ti, tid in enumerate(threats):
                 tx = 2.4 + ti * 1.3
-                figs_dict[tid] = f'{{"at": [{sp_ref}["center"][0] + {tx:.1f}, 0.0, {sp_ref}["center"][2] + 0.4], "facing": 80, "look": {defender!r}}}'
+                t_pos = f'[{sp_ref}["center"][0] + {tx:.1f}, 0.0, {sp_ref}["center"][2] + 0.4]'
+                figs_dict[tid] = f'{{"at": {t_pos}, "facing": face_yaw({t_pos}, {sp_ref}["center"]), "look": {defender!r}}}'
                 acts_dict[tid] = '[{"kind": "panicJump", "f": 12, "len": 18}]'
             subject_expr = f'{{"targets": {([defender] + threats)!r}, "pad": 1.5}}'
         elif kind == "stare":
@@ -895,7 +909,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             rk = act.get("kind", "wave")
             akind, default_expr = REACT_TO_ACT.get(rk, ("wave", "happy"))
             expr = act.get("expr") or default_expr
-            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0, "look": "cam"}}'
+            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": 0}}'
             al = [f'{{"kind": {akind!r}, "f": 2, "len": 28}}']
             if expr:
                 al.append(f'{{"kind": "expr", "f": 4, "expr": {expr!r}}}')
@@ -907,7 +921,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         for a in actors:
             if a not in figs_dict and kind != "talk":
                 slot = slot_names[min(extra_i + 1, 4)]
-                figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0, "look": {actors[0]!r}}}'
+                figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0}}'
                 acts_dict.setdefault(a, '[{"kind": "nod", "f": 6, "n": 1}]')
                 extra_i += 1
 
@@ -924,21 +938,49 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 acts_dict[lead_a] = '[{"kind": "expr", "f": 4, "expr": "worried"}]'
 
         # Validate action-verb alignment in BeatKit too (catches "ran" with no walk/run before staging!)
-        # Auto-persist actors from previous shot in the same scene (zero CAST_POP!)
+        had_prev = bool(prev_actors)
+        # Keep actors physically persistent inside the same scene (zero CAST_POP / zero teleport / continuous!)
         if not is_cut and prev_actors:
             explicit_in_beat = set(actors) | set(figs_dict.keys())
             if kind == "talk" and act.get("to"):
                 explicit_in_beat.update((act["who"], act["to"]))
+            # For any actor ALREADY placed in this scene, reuse 'at': 'prev' instead of snapping to a different slot!
+            for aid in list(figs_dict.keys()):
+                if aid in scene_actor_slot:
+                    val = figs_dict[aid]
+                    if '"at":' in val and '"at": "prev"' not in val:
+                        # Replace the full value expression of "at": ... respecting nested brackets.
+                        m_at = re.search(r'"at":\s*', val)
+                        if m_at:
+                            i0 = m_at.end()
+                            depth = 0
+                            i = i0
+                            while i < len(val):
+                                ch = val[i]
+                                if ch in "([":
+                                    depth += 1
+                                elif ch in ")]":
+                                    depth -= 1
+                                elif ch in ",}" and depth == 0:
+                                    break
+                                i += 1
+                            figs_dict[aid] = val[:m_at.start()] + '"at": "prev"' + val[i:]
             for pa in prev_actors:
                 if pa not in explicit_in_beat:
-                    figs_dict[pa] = f'{{"at": "prev", "facing": 0, "look": {actors[0]!r}}}'
+                    figs_dict[pa] = '{"at": "prev"}'
                     acts_dict.setdefault(pa, '[{"kind": "nod", "f": 8, "n": 1}]')
 
-        # Track visible actors for next beat in same scene
+        # Track visible actors & persistent slots for next beat in same scene
         cur_visible = list(actors)
+        if kind == "talk" and act.get("to"):
+            for tid in (act["who"], act["to"]):
+                if tid not in cur_visible:
+                    cur_visible.append(tid)
+                scene_actor_slot.setdefault(tid, "placed")
         for fk in figs_dict:
             if fk not in cur_visible:
                 cur_visible.append(fk)
+            scene_actor_slot.setdefault(fk, "placed")
         prev_actors = cur_visible
 
         # Attach real visible props (NO fake tags=["bread"] loophole!)
@@ -994,6 +1036,10 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             lines.append(f'    _d["shot"] = {preset!r}')
             if figs_dict:
                 lines.append("    _d[\"figs\"].update({" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "})")
+            if not is_cut and had_prev:
+                for _tk in (act["who"], act.get("to")):
+                    if _tk and _tk in scene_actor_slot:
+                        lines.append(f'    if {_tk!r} in _d["figs"]: _d["figs"][{_tk!r}]["at"] = "prev"')
             if acts_dict:
                 lines.append('    _d.setdefault("acts", {})')
                 for ak_k, ak_v in acts_dict.items():
@@ -1204,7 +1250,7 @@ def load_story_py(path: Path) -> BeatFilm:
     sys.modules["beatkit_story_mod"] = mod
     spec.loader.exec_module(mod)
     film = getattr(mod, "FILM", None)
-    if not isinstance(film, BeatFilm):
+    if not isinstance(film, BeatFilm) and getattr(film, "__class__", None).__name__ != "BeatFilm":
         raise ValueError(f"{path} must define `FILM = BeatFilm(...)`.")
     return film
 
