@@ -1,0 +1,123 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-skeleton-and-chained-dog",
+  "mix": "projects/in-this-town-skeleton-and-chained-dog/audio/mix.mp3",
+  "seconds": 82.0,
+  "built_from": {
+    "timing.json": "1e506585f872a274369cced76998682352e43e2c",
+    "sound.json": "9b941ab8cac1e366343df4c6de842ea26d5e2462",
+    "narration.mp3": "73e4560b5c451ac4d02f3d5bdc1aeb896995a00b"
+  },
+  "mix_sha1": "f3d6ea90ffedd2bf075e293a5e6dee90a2fcafab",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "09",
+      "mood": "sad",
+      "at": 17.83,
+      "track": "assets/music/in_this_town_sad.m4a"
+    },
+    {
+      "from": "15",
+      "mood": "town",
+      "at": 32.03,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "23",
+      "mood": "tense",
+      "at": 50.33,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "32",
+      "mood": "sad",
+      "at": 71.17,
+      "track": "assets/music/in_this_town_sad.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 4,
+  "measured": {
+    "musicUnderVoiceDb": 18.8,
+    "secondsWithoutMusic": 0.4,
+    "bedsUnderVoiceDb": 26.0,
+    "sfx": 15,
+    "sfxPerMinute": 11.0,
+    "sfxKinds": 11,
+    "longestGapSeconds": 13.9,
+    "longestGapAt": 34.1,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 18.0,
+    "voiceOverRestWorstDb": 9.0,
+    "voiceOverRestWorst": [
+      {
+        "db": 9.0,
+        "t": 31.4,
+        "cue": "14",
+        "sounding": [
+          "sparkle"
+        ]
+      },
+      {
+        "db": 10.1,
+        "t": 80.6,
+        "cue": "35",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 10.9,
+        "t": 47.8,
+        "cue": "21",
+        "sounding": [
+          "drop"
+        ]
+      },
+      {
+        "db": 11.0,
+        "t": 4.1,
+        "cue": "02",
+        "sounding": []
+      },
+      {
+        "db": 11.0,
+        "t": 9.4,
+        "cue": "04",
+        "sounding": []
+      },
+      {
+        "db": 11.4,
+        "t": 13.2,
+        "cue": "06",
+        "sounding": [
+          "hit",
+          "thud"
+        ]
+      }
+    ],
+    "lufs": -14.7,
+    "truePeakDb": -2.4,
+    "limiterMaxDb": 0.0
+  },
+  "failures": []
+}
