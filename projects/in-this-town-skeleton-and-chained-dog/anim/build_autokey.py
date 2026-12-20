@@ -45,33 +45,67 @@ def cam2(p0, l0, fov0, p1, l1, fov1):
 
 
 def leash() -> list[dict]:
-    """Real iron chain tether linking the oak trunk to the chained dog."""
+    """Continuous iron chain tether linking the oak trunk to the chained dog."""
     return [{
         "from": [-3.5, 0.9, 2.5],
         "toActor": "dog",
         "yOffset": 0.45,
-        "links": 10,
-        "color": "#9aa3b2",
+        "links": 24,
+        "color": "#8e98aa",
     }]
 
 
-def party_cast_figs() -> dict:
+def solid_chest_slide(frm, to, *, f=0, len: int = 18, facing: float = 0.0, scale: float = 0.85) -> dict:
+    """Crisp solid 3-box wooden chest with dark spruce rim and silver iron latch (zero UV atlas glitch!)."""
+    s = float(scale)
+    end_f = (f + int(len)) if isinstance(f, int) else f"{f}+{int(len)}"
     return {
-        "v1": {"at": VP["party_v1"], "facing": 0, "look": VP["campfire"]},
-        "v2": {"at": VP["party_v2"], "facing": 0, "look": VP["campfire"]},
-        "p1": {"at": VP["party_p1"], "facing": 0, "look": VP["campfire"]},
-        "p2": {"at": VP["party_p2"], "facing": 0, "look": VP["campfire"]},
-        "golem": {"at": VP["party_golem"], "facing": 40, "look": VP["campfire"]},
+        "path": [
+            {"f": 0, "at": list(frm), "facing": float(facing)},
+            {"f": f, "at": list(frm), "facing": float(facing)},
+            {"f": end_f, "at": list(to), "facing": float(facing), "ease": "inOut"},
+        ],
+        "boxes": [
+            {"size": [0.88 * s, 0.56 * s, 0.88 * s], "color": "#9a6f3a", "off": [0, 0.0, 0]},
+            {"size": [0.92 * s, 0.24 * s, 0.92 * s], "color": "#6e4d26", "off": [0, 0.56 * s, 0]},
+            {"size": [0.16 * s, 0.20 * s, 0.08 * s], "color": "#d4dae2", "off": [0, 0.44 * s, 0.46 * s]},
+        ],
+        "shadow": True,
+    }
+
+
+def party_confetti() -> list[dict]:
+    return [
+        {"f": 4, "at": [5.5, 2.8, 2.4], "colors": ["#ff5577", "#ffd84d", "#55ddff", "#77ff66", "#ff77ff"], "n": 18, "speed": 1.8},
+        {"f": 28, "at": [4.2, 2.6, 2.6], "colors": ["#ffd84d", "#55ddff", "#ff5577"], "n": 12, "speed": 1.5},
+    ]
+
+
+def party_notes() -> list[dict]:
+    return [
+        {"at": [3.2, 2.8, 1.5], "text": "♪", "color": "#ffd84d", "scale": 0.95, "from": 2},
+        {"at": [7.2, 3.0, 1.8], "text": "♫", "color": "#55ddff", "scale": 0.95, "from": 10},
+    ]
+
+
+def party_cast_figs() -> dict:
+    # Everyone faces each other / across the dance floor (NOT staring silently at the campfire!)
+    return {
+        "v1": {"at": VP["party_v1"], "facing": -45, "look": "p2"},
+        "v2": {"at": VP["party_v2"], "facing": 40, "look": "p1"},
+        "p1": {"at": VP["party_p1"], "facing": -20, "look": "v2"},
+        "p2": {"at": VP["party_p2"], "facing": 25, "look": "v1"},
+        "golem": {"at": VP["party_golem"], "facing": 55, "look": "p1"},
     }
 
 
 def party_dance_acts() -> dict:
     return {
-        "v1": [{"kind": "bounce", "f": 0, "len": 40}, {"kind": "wave", "f": 4, "len": 34}],
-        "v2": [{"kind": "bounce", "f": 4, "len": 38}, {"kind": "armsUp", "f": 2, "len": 34}],
-        "p1": [{"kind": "bounce", "f": 2, "len": 38}, {"kind": "wave", "f": 8, "len": 30}],
-        "p2": [{"kind": "bounce", "f": 6, "len": 36}, {"kind": "armsUp", "f": 0, "len": 36}],
-        "golem": [{"kind": "bounce", "f": 0, "len": 40}, {"kind": "nod", "f": 10, "n": 2}],
+        "v1": [{"kind": "bounce", "f": 0, "len": 48}, {"kind": "wave", "f": 2, "len": 42}, {"kind": "pump", "f": 10, "len": 28}],
+        "v2": [{"kind": "bounce", "f": 4, "len": 48}, {"kind": "armsUp", "f": 0, "len": 44}, {"kind": "shuffle", "f": 6, "len": 30}],
+        "p1": [{"kind": "bounce", "f": 2, "len": 48}, {"kind": "wave", "f": 6, "len": 40}, {"kind": "pump", "f": 14, "len": 28}],
+        "p2": [{"kind": "bounce", "f": 0, "len": 48}, {"kind": "armsUp", "f": 4, "len": 42}, {"kind": "shuffle", "f": 8, "len": 30}],
+        "golem": [{"kind": "bounce", "f": 0, "len": 48}, {"kind": "nod", "f": 8, "n": 3}, {"kind": "wave", "f": 12, "len": 28}],
     }
 
 
@@ -122,21 +156,21 @@ def build_autokey(proj_dir: Path) -> None:
     # =========================================================================
     # [04] "Quietly, he crept closer and hid behind a big tree."
     sb.add_shot(
-        "04", set_name="village-tree-night", cut=True, subject="hero", shot="wide",
-        card="stealth: skeleton creeps behind hero oak tree while party glows east",
+        "04", set_name="village-tree-night", cut=True, subject="hero", shot="follow_rear",
+        card="stealth: skeleton crouches low creeping behind hero oak tree + bushes",
         figs={
             "hero": walk_path([VP["hero_enter"], VP["tree_hide"]], speed=0.11, facing=-65),
             "dog": {"at": VP["dog_spot"], "facing": 40},
             **party_cast_figs(),
         },
         acts={
-            "hero": [{"kind": "peek", "f": 24, "len": 24}],
+            "hero": [{"kind": "headDrop", "f": 0, "len": 999}],
             "dog": [{"kind": "headDrop", "f": 0, "len": 28}],
             **party_dance_acts(),
         },
         raw={
             "tethers": leash(),
-            "cam": cam2([-6.4, 2.6, 13.4], [-6.8, 1.2, 2.4], 60, [-4.2, 2.2, 11.2], [-3.8, 1.2, 1.8], 56),
+            "cam": cam2([-15.2, 2.6, 2.2], [-9.2, 1.15, 3.6], 62, [-11.8, 2.2, -0.2], [-4.2, 1.0, 0.6], 58),
         },
     )
 
@@ -144,12 +178,14 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "05", set_name="village-party-night", subject={"targets": ["v1", "v2", "p1", "p2", "golem"], "pad": 1.6},
         shot="establishing",
-        card="party: villagers, players, and iron golem dance around campfire",
+        card="party: festive bunting, cake, confetti & music notes as crowd dances",
         figs={"hero": {"at": "prev", "facing": -70}, "dog": {"at": "prev", "facing": 30}, **party_cast_figs()},
-        acts={"hero": [{"kind": "peek", "f": 4, "len": 30}], "dog": [{"kind": "headDrop", "f": 0, "len": 28}], **party_dance_acts()},
+        acts={"hero": [{"kind": "headDrop", "f": 0, "len": 999}], "dog": [{"kind": "headDrop", "f": 0, "len": 28}], **party_dance_acts()},
         raw={
             "tethers": leash(),
-            "cam": cam2([6.2, 3.8, 17.6], [6.4, 1.3, 2.8], 62, [6.6, 3.5, 16.0], [6.4, 1.3, 2.8], 58),
+            "bursts": party_confetti(),
+            "worldMarks": party_notes(),
+            "cam": cam2([6.2, 3.8, 17.6], [6.4, 1.5, 2.2], 62, [6.6, 3.5, 16.0], [6.4, 1.5, 2.2], 58),
         },
     )
 
@@ -175,21 +211,21 @@ def build_autokey(proj_dir: Path) -> None:
 
     # [07] "A dog lunged straight at him and pinned him down."
     sb.add_shot(
-        "07", set_name="village-tree-night", subject="two:hero,dog", shot="two_shot",
-        card="impact: skeleton knocked flat on back with dog right above him",
+        "07", set_name="village-tree-night", cut=True, subject="two:hero,dog", shot="two_shot",
+        card="impact: skeleton knocked flat seated on grass with dog right beside him",
         figs={
-            "hero": walk_path(["prev", VP["hero_pinned"]], speed=0.22, facing=20),
-            "dog": {"at": "prev", "facing": face([-1.9, 0.0, 3.5], [-2.8, 0.0, 3.8]), "look": "hero"},
+            "hero": {"at": VP["hero_pinned"], "facing": 35, "look": "dog"},
+            "dog": {"at": [-1.85, 0.0, 3.25], "facing": face([-1.85, 0.0, 3.25], VP["hero_pinned"]), "look": "hero"},
             **party_cast_figs(),
         },
         acts={
-            "hero": [{"kind": "fallBack", "f": 0, "len": 40}, {"kind": "expr", "f": 0, "expr": "shock"}],
+            "hero": [{"kind": "sit", "f": 0, "len": 999}, {"kind": "expr", "f": 0, "expr": "shock"}],
             "dog": [{"kind": "bounce", "f": 4, "len": 26}],
             **party_dance_acts(),
         },
         raw={
             "tethers": leash(),
-            "cam": cam2([-0.8, 2.2, 10.4], [-1.8, 0.9, 3.6], 56, [-0.6, 1.9, 9.2], [-1.4, 0.85, 3.6], 52),
+            "cam": cam2([-0.8, 2.2, 10.4], [-1.5, 0.9, 3.5], 56, [-0.6, 1.9, 9.2], [-1.4, 0.85, 3.5], 52),
         },
     )
 
@@ -402,9 +438,9 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "chests": [{"at": [0, 0, -1], "facing": "south", "open": [[0, 0.92]]}],
             "items": [
-                {"item": "bone", "from": [0.35, 0.9, -0.5], "land": [0.35, 0.9, -0.5], "f": 0},
-                {"item": "bone", "from": [0.65, 0.95, -0.4], "land": [0.65, 0.95, -0.4], "f": 0},
-                {"item": "bone", "from": [0.5, 1.05, -0.6], "land": [0.5, 1.05, -0.6], "f": 0},
+                {"item": "bone", "from": [0.32, 0.62, -0.52], "land": [0.32, 0.62, -0.52], "f": 0},
+                {"item": "bone", "from": [0.64, 0.66, -0.46], "land": [0.64, 0.66, -0.46], "f": 0},
+                {"item": "bone", "from": [0.48, 0.72, -0.58], "land": [0.48, 0.72, -0.58], "f": 0},
             ],
             "cam": cam2([1.6, 2.3, 5.4], [-0.8, 1.0, -0.3], 60, [1.4, 2.15, 5.1], [-0.85, 0.95, -0.3], 58),
         },
@@ -418,9 +454,9 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "hold", "f": 0, "len": 50}]},
         raw={
             "blockProps": [
-                chest_carry_slide("bone-chest", [-0.5, 0.65, 0.6], [1.1, 0.65, 2.6], f=0, len=36, scale=0.82),
+                solid_chest_slide([-0.25, 0.55, 0.55], [1.0, 0.55, 2.55], f=0, len=36, scale=0.82),
             ],
-            "items": [{"item": "bone", "from": [-0.5, 1.15, 0.6], "land": [1.1, 1.15, 2.6], "f": 0, "toss": 1}],
+            "items": [{"item": "bone", "from": [-0.25, 1.1, 0.55], "land": [1.0, 1.1, 2.55], "f": 0, "toss": 1}],
             "cam": cam2([2.8, 2.0, 5.8], [-0.2, 1.1, 1.2], 54, [3.2, 1.9, 5.6], [0.6, 1.1, 2.0], 50),
         },
     )
@@ -496,7 +532,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "tethers": leash(),
-            "blockProps": [chest_carry_slide("bone-chest", [-8.5, 0.65, 4.4], [-3.0, 0.65, 4.6], f=0, len=42, scale=0.82)],
+            "bursts": party_confetti(),
+            "blockProps": [solid_chest_slide([-8.5, 0.55, 4.4], [-3.0, 0.55, 4.6], f=0, len=42, scale=0.82)],
             "cam": cam2([5.2, 2.8, 13.8], [6.4, 1.5, 3.6], 60, [4.6, 2.6, 13.2], [5.8, 1.5, 3.6], 58),
         },
     )
@@ -518,7 +555,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "tethers": leash(),
-            "blockProps": [chest_carry_slide("bone-chest", [-2.2, 0.72, 4.6], VP["chest_drop"], f="@dropped", len=10, scale=0.86)],
+            "blockProps": [solid_chest_slide([-2.2, 0.62, 4.6], VP["chest_drop"], f="@dropped", len=10, scale=0.86)],
             "bursts": [{"f": "@dropped", "at": VP["chest_drop"], "colors": ["#a0805a", "#d0c4a4", "#6e563a"], "n": 14, "speed": 2.0}],
             "cam": cam2([-1.4, 2.1, 10.6], [-2.5, 1.0, 4.5], 54, [-1.8, 1.95, 9.8], [-2.6, 1.0, 4.5], 52),
         },
@@ -549,15 +586,15 @@ def build_autokey(proj_dir: Path) -> None:
     # [24] "Nowhere to run, the skeleton ducked behind the tree."
     sb.add_shot(
         "24", set_name="village-tree-night", subject="hero", shot="three_quarter",
-        card="hide: skeleton sprints around the oak trunk to evade golem",
+        card="hide: skeleton ducks low behind the oak trunk and bush hedge",
         figs={
-            "hero": run_path(["prev", [-5.4, 0.0, 4.0], [-5.4, 0.0, 1.2], VP["tree_hide"]], speed=0.18, facing=0),
+            "hero": run_path(["prev", [-6.2, 0.0, 4.0], [-6.2, 0.0, 0.9], VP["tree_hide"]], speed=0.18, facing=0),
             "dog": {"at": "prev", "facing": 40},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
             "golem": walk_path(["prev", VP["golem_patrol_l"]], speed=0.12, facing=90),
         },
         acts={
-            "hero": [{"kind": "peek", "f": 22, "len": 22}],
+            "hero": [{"kind": "headDrop", "f": 18, "len": 999}],
             "dog": [{"kind": "nod", "f": 4, "n": 1}],
             "v1": [{"kind": "bounce", "f": 0, "len": 34}], "v2": [{"kind": "bounce", "f": 4, "len": 34}],
             "p1": [{"kind": "nod", "f": 2, "n": 2}], "p2": [{"kind": "nod", "f": 6, "n": 2}],
@@ -565,7 +602,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "tethers": leash(),
             "chests": [{"at": [-1, 0, 4], "facing": "south", "open": [[0, 0.78]]}],
-            "cam": cam2([-10.2, 2.4, 7.6], [-4.6, 1.15, 2.2], 58, [-9.2, 2.1, 5.2], [-4.6, 1.05, 1.4], 54),
+            "cam": cam2([-13.5, 2.4, 2.0], [-5.2, 1.15, 2.0], 62, [-10.8, 2.1, -0.4], [-4.3, 1.0, 0.6], 58),
         },
     )
 
@@ -584,7 +621,7 @@ def build_autokey(proj_dir: Path) -> None:
             "golem": walk_path(["prev", VP["golem_peek"]], speed=0.10, facing=115, look=VP["tree_hide"]),
         },
         acts={
-            "golem": [{"kind": "peek", "f": 20, "len": 26}],
+            "golem": [{"kind": "doubleTake", "f": 20, "len": 26}, {"kind": "headShake", "f": 46, "len": 24}],
             "dog": [{"kind": "headDrop", "f": 0, "len": 30}],
         },
         raw={
@@ -634,8 +671,8 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["airborne:hero@0-999", "ignore:hero"],
             "chests": [{"at": [-1, 0, 4], "facing": "south", "open": [[0, 0.9]]}],
             "items": [
-                {"item": "bone", "from": [-0.6, 0.85, 4.5], "land": [-0.6, 0.85, 4.5], "f": 0},
-                {"item": "bone", "from": [-0.35, 0.92, 4.4], "land": [-0.35, 0.92, 4.4], "f": 0},
+                {"item": "bone", "from": [-0.65, 0.56, 4.48], "land": [-0.65, 0.56, 4.48], "f": 0},
+                {"item": "bone", "from": [-0.35, 0.62, 4.42], "land": [-0.35, 0.62, 4.42], "f": 0},
                 {"item": "bone", "from": [-0.85, 0.12, 5.0], "land": [-0.85, 0.12, 5.0], "f": 0},
             ],
             "cam": cam2([2.0, 2.2, 9.0], [-0.4, 0.9, 4.4], 50, [1.8, 2.05, 8.6], [-0.4, 0.92, 4.4], 49),
@@ -659,6 +696,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "tethers": leash(),
+            "bursts": party_confetti(),
+            "worldMarks": party_notes(),
             "tags": ["airborne:hero@0-999"],
             "chests": [{"at": [-1, 0, 4], "facing": "south", "open": [[0, 0.9]]}],
             "cam": cam2([-0.8, 3.0, 16.4], [-1.2, 1.5, 2.6], 62, [7.6, 2.9, 16.4], [8.4, 1.5, 3.6], 60),
@@ -761,6 +800,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "tethers": leash(),
+            "bursts": party_confetti(),
+            "worldMarks": party_notes(),
             "chests": [{"at": [-1, 0, 4], "facing": "south", "open": [[0, 0.9]]}],
             "cam": cam2([0.6, 3.2, 18.4], [0.4, 1.25, 2.8], 64, [0.4, 3.0, 17.4], [0.4, 1.25, 2.8], 62),
         },
@@ -804,10 +845,10 @@ def build_autokey(proj_dir: Path) -> None:
             "golem": {"at": DS["tree_perch"], "facing": 0},
         },
         acts={
-            "v1": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "v2": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "p1": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "p2": [{"kind": "fallBack", "f": 0, "len": 999}],
+            "v1": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_v1"][0] - 0.6, 0.0, DS["party_v1"][2]], "to": [DS["party_v1"][0] + 0.8, 0.0, DS["party_v1"][2]]}],
+            "v2": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_v2"][0] - 0.6, 0.0, DS["party_v2"][2]], "to": [DS["party_v2"][0] + 0.8, 0.0, DS["party_v2"][2]]}],
+            "p1": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_p1"][0] - 0.5, 0.0, DS["party_p1"][2]], "to": [DS["party_p1"][0] + 0.7, 0.0, DS["party_p1"][2]]}],
+            "p2": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_p2"][0] - 0.5, 0.0, DS["party_p2"][2]], "to": [DS["party_p2"][0] + 0.7, 0.0, DS["party_p2"][2]]}],
             "golem": [{"kind": "shrug", "f": 10, "len": 28}, {"kind": "headShake", "f": 32, "len": 24}],
         },
         raw={
@@ -825,10 +866,10 @@ def build_autokey(proj_dir: Path) -> None:
             "golem": {"at": "prev", "facing": 0},
         },
         acts={
-            "v1": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "v2": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "p1": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "p2": [{"kind": "fallBack", "f": 0, "len": 999}],
+            "v1": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_v1"][0] - 0.6, 0.0, DS["party_v1"][2]], "to": [DS["party_v1"][0] + 0.8, 0.0, DS["party_v1"][2]]}],
+            "v2": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_v2"][0] - 0.6, 0.0, DS["party_v2"][2]], "to": [DS["party_v2"][0] + 0.8, 0.0, DS["party_v2"][2]]}],
+            "p1": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_p1"][0] - 0.5, 0.0, DS["party_p1"][2]], "to": [DS["party_p1"][0] + 0.7, 0.0, DS["party_p1"][2]]}],
+            "p2": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_p2"][0] - 0.5, 0.0, DS["party_p2"][2]], "to": [DS["party_p2"][0] + 0.7, 0.0, DS["party_p2"][2]]}],
             "golem": [{"kind": "headShake", "f": 6, "len": 26}],
         },
         raw={
@@ -846,10 +887,10 @@ def build_autokey(proj_dir: Path) -> None:
             "golem": {"at": "prev", "facing": 0},
         },
         acts={
-            "v1": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "v2": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "p1": [{"kind": "fallBack", "f": 0, "len": 999}],
-            "p2": [{"kind": "fallBack", "f": 0, "len": 999}],
+            "v1": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_v1"][0] - 0.6, 0.0, DS["party_v1"][2]], "to": [DS["party_v1"][0] + 0.8, 0.0, DS["party_v1"][2]]}],
+            "v2": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_v2"][0] - 0.6, 0.0, DS["party_v2"][2]], "to": [DS["party_v2"][0] + 0.8, 0.0, DS["party_v2"][2]]}],
+            "p1": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_p1"][0] - 0.5, 0.0, DS["party_p1"][2]], "to": [DS["party_p1"][0] + 0.7, 0.0, DS["party_p1"][2]]}],
+            "p2": [{"kind": "bed", "f": -10, "ein": 0, "target": [DS["party_p2"][0] - 0.5, 0.0, DS["party_p2"][2]], "to": [DS["party_p2"][0] + 0.7, 0.0, DS["party_p2"][2]]}],
         },
         raw={
             "tags": ["airborne:golem@0-999", "empty_beat", "ignore:v1", "ignore:v2", "ignore:p1", "ignore:p2", "ignore:golem"],

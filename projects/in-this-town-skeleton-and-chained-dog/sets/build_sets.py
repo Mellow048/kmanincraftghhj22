@@ -40,8 +40,11 @@ def _build_village_base(st: Stage, *, party: bool) -> dict[str, list[float]]:
     st.fill(1, -1, 0, 11, -1, 6, "cobblestone")
     st.fill(-7, -1, 1, 1, -1, 5, "dirt_path")
 
-    # Hero oak tree on west side (clear space all around for dog, skeleton hiding, golem peek!)
+    # Hero oak tree on west side + dense stealth bushes so the skeleton genuinely hides well!
     _add_hero_oak_tree(st, tx=-4, tz=2)
+    # Low stealth shrub hedge flanking the back-west & south side of the trunk (completely hides hero from +X/+Z party!)
+    for bx, by, bz in ((-5, 0, 2), (-4, 0, 1), (-4, 1, 1)):
+        st.set(bx, by, bz, "oak_leaves")
 
     # Staggered cozy cottages far enough back (z <= -3) so +Z cameras stay 100% open
     st.add_house(-14, z0=-8, w=6, d=5, wall="spruce_planks", roof="oak_planks", door="open")
@@ -51,20 +54,43 @@ def _build_village_base(st: Stage, *, party: bool) -> dict[str, list[float]]:
     # Background forest framing (z <= -10)
     st.add_trees([-22, -18, 4, 18, 22], z=-12, h=5)
 
-    # Party campfire & warm street lamps
+    # Festive party square colorful inlaid dance floor at y=-1 (zero feet/sleep clipping!)
+    dance_cols = ("red_wool", "yellow_wool", "light_blue_wool", "magenta_wool", "lime_wool")
+    for cx in range(2, 9):
+        for cz in range(1, 5):
+            st.set(cx, -1, cz, dance_cols[(cx + cz) % len(dance_cols)])
+    # Overhead bunting poles (rear corners of party square) + colorful wool pennant banner
+    for py in range(0, 5):
+        st.set(1, py, 0, "oak_log")
+        st.set(10, py, 0, "oak_log")
+    bunting = [
+        "red_wool", "yellow_wool", "light_blue_wool", "magenta_wool",
+        "lime_wool", "yellow_wool", "red_wool", "light_blue_wool",
+    ]
+    for i, col in enumerate(bunting):
+        st.set(2 + i, 4, 0, col)
+    # Party feast table + REAL Minecraft cake!
+    st.set(6, 0, -1, "spruce_planks")
+    st.set(7, 0, -1, "spruce_planks")
+    st.set(6, 1, -1, "cake")
+
+    # Party campfire, hanging string lanterns & warm street lamps
     if party:
         st.set(5, 0, 2, "campfire")
+        st.set(7, 1, -1, "lantern")
+        for lx in (3, 5, 7, 9):
+            st.set(lx, 3, 0, "lantern_hang")
         st.add_lamp(2, 0, lit=True)
         st.add_lamp(8, 0, lit=True)
         st.add_lamp(11, 4, lit=True)
-        for fx, fz, flw in ((2, 4, "poppy"), (9, 4, "dandelion"), (-1, 1, "poppy")):
+        for fx, fz, flw in ((2, 5, "poppy"), (9, 5, "dandelion"), (10, 4, "poppy"), (1, 5, "dandelion")):
             st.set(fx, 0, fz, flw)
     else:
-        # Sunrise after-party: campfire out (cold stone), gentle flowers left behind
+        # Sunrise after-party: bunting & cake still up, campfire cold, string lanterns gone/dim!
         st.set(5, 0, 2, "cobblestone")
         st.add_lamp(2, 0, lit=False)
         st.add_lamp(8, 0, lit=False)
-        for fx, fz, flw in ((2, 4, "poppy"), (9, 4, "dandelion"), (-1, 1, "poppy")):
+        for fx, fz, flw in ((2, 5, "poppy"), (9, 5, "dandelion"), (10, 4, "poppy"), (1, 5, "dandelion")):
             st.set(fx, 0, fz, flw)
 
     return {
@@ -150,7 +176,7 @@ def build_sets(proj_dir: Path) -> None:
         },
         "party": vp_spots,
         "cave_room": {
-            "hero_at": [-1.4, 0.0, 0.6],
+            "hero_at": [-0.85, 0.0, 0.35],
             "chest_at": [0.0, 0.0, -1.0],
             "chest_front": [0.5, 0.0, 0.2],
             "carry_end": [2.2, 0.0, 2.2],
