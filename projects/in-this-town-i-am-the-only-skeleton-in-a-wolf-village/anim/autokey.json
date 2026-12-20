@@ -889,8 +889,7 @@
     "shot": "medium",
     "subject": "raider",
     "headroom": 0.19,
-    "min_d": 3.2,
-    "blend": 0.22
+    "min_d": 3.2
    },
    "figs": {
     "raider": {
@@ -924,15 +923,9 @@
       4.8
      ],
      "facing": 0
-    },
-    "hero": {
-     "at": [
-      -4.5,
-      0.0,
-      1.4
-     ]
     }
    },
+   "cut": true,
    "acts": {
     "raider": [
      {
@@ -947,33 +940,14 @@
       "f": 6,
       "n": 1
      }
-    ],
-    "hero": [
-     {
-      "kind": "nod",
-      "f": 8,
-      "n": 1
-     }
-    ]
-   },
-   "raw": {
-    "tags": [
-     "exit:raider@0-18",
-     "exit:wolf-pup@0-18",
-     "exit:hero@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "id": "raider",
-      "f": [
-       8,
-       "end"
-      ]
+      "id": "raider"
      }
-    ],
-    "open": false
+    ]
    },
    "frame": [
     "raider"
@@ -1006,13 +980,6 @@
      ],
      "facing": 45,
      "look": "wolf-pup"
-    },
-    "hero": {
-     "at": [
-      -4.5,
-      0.0,
-      1.4
-     ]
     }
    },
    "acts": {
@@ -1034,20 +1001,12 @@
       "f": 8,
       "n": 1
      }
-    ],
-    "hero": [
-     {
-      "kind": "nod",
-      "f": 8,
-      "n": 1
-     }
     ]
    },
    "raw": {
     "tags": [
      "exit:wolf-pup@0-18",
-     "exit:raider@0-18",
-     "exit:hero@0-18"
+     "exit:raider@0-18"
     ]
    },
    "compose": {
@@ -1109,13 +1068,6 @@
       4.8
      ],
      "facing": 0
-    },
-    "hero": {
-     "at": [
-      -4.5,
-      0.0,
-      1.4
-     ]
     }
    },
    "acts": {
@@ -1144,21 +1096,13 @@
       "f": 6,
       "n": 1
      }
-    ],
-    "hero": [
-     {
-      "kind": "nod",
-      "f": 8,
-      "n": 1
-     }
     ]
    },
    "raw": {
     "tags": [
      "exit:wolf-dad@0-18",
      "exit:raider@0-18",
-     "exit:wolf-pup@0-18",
-     "exit:hero@0-18"
+     "exit:wolf-pup@0-18"
     ]
    },
    "compose": {

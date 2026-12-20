@@ -714,10 +714,12 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
     prev_scene: str | None = None
     prev_actors: list[str] = []
     scene_actor_slot: dict[str, str] = {}
+    prev_custom_cam = False
     for idx, beat in enumerate(film.beats, 1):
         bid = f"{idx:02d}"
         sid = _kebab(beat.scene)
-        is_cut = prev_scene is not None and sid != prev_scene
+        is_cut = (prev_scene is not None and sid != prev_scene) or prev_custom_cam
+        prev_custom_cam = False
         if is_cut:
             prev_actors = []
             scene_actor_slot = {}
@@ -840,6 +842,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 f'{{"f": "end", "pos": [{sp_ref}.get({fs!r}, {sp_ref}["left"])[0] + 1.6, 1.85, {sp_ref}.get({fs!r}, {sp_ref}["left"])[2] + 4.4], '
                 f'"look": [{sp_ref}.get({ds!r}, {sp_ref}["center"])[0], 1.15, {sp_ref}.get({ds!r}, {sp_ref}["center"])[2]], "fov": 46, "ease": "inOut"}}]'
             )
+            prev_custom_cam = True
             subject_expr = repr(who)
         elif kind == "open_chest":
             who = act["who"]
