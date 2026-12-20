@@ -48,25 +48,24 @@ When running `python3 scripts/sound.py build <film>`:
 
 ---
 
-## 4. Generating & Aligning TTS (GitHub Actions Only — Cloned Chatterbox Default)
+## 4. Generating & Aligning TTS (GitHub Actions Only — Edge-TTS Default)
 
-> **Owner rule: agents must use the cloned TTS, NOT Edge TTS.** `edge`/`kokoro` remain legacy explicit `--engine` fallbacks only; never select them for a new film.
+> **Owner rule (2026-12-20): default TTS is `edge-tts` (`en-US-GuyNeural`, `--rate=+10%`).** `clone` (Chatterbox zero-shot voice clone) and `kokoro` remain optional explicit `--engine` backends only.
 
-1. **Primary TTS (`clone`, default — zero-shot Chatterbox voice clone, owner-approved):**
-   - Reference clip: **`assets/voice/clone-this-ref.mp3`**.
-   - Baked-in approved pacing: pitch-preserving **1.15x** speed (`atempo`), internal pauses capped at **~0.04s**, **0.2s** pause after every sentence (including the trailing sentence), final loudnorm **`I=-15:TP=-1.5:LRA=9`**, **24 kHz mono 160k MP3**, Chatterbox **`exaggeration=0.35`**, `temperature=0.8`.
-   - The wrapper is the default engine:
+1. **Primary TTS (`edge`, default — fast Edge-TTS, owner-preferred):**
+   - Voice: **`en-US-GuyNeural`**, rate: **`+10%`**.
+   - The wrapper uses `edge` by default:
      ```bash
      python3 scripts/tts.py <slug>
      # or explicitly:
+     python3 scripts/tts.py <slug> --engine edge --voice en-US-GuyNeural --rate=+10%
+     ```
+     It reads `projects/<slug>/narration.md` via `narration.read_script(slug)` and writes `projects/<slug>/audio/raw/<clip>.mp3`.
+   - **Run it in GitHub Actions, not on the laptop:** use `.github/workflows/render-chunked-tts.yml` (or `tts.yml`), which installs `edge-tts` and ffmpeg (skipping the heavy CPU PyTorch/Chatterbox install unless `engine=clone`). Inputs: `engine` (default `edge`), `voice` (default `en-US-GuyNeural`), `rate` (default `+10%`), `gap` (default `0.10`).
+   - **Optional fallback backends (explicit `--engine` only):**
+     ```bash
      python3 scripts/tts.py <slug> --engine clone \
        --ref assets/voice/clone-this-ref.mp3 --speed 1.15 --sentence-pause 0.20 --exaggeration 0.35
-     ```
-     It reads `projects/<slug>/narration.md` via `narration.read_script(slug)` and writes `projects/<slug>/audio/raw/<clip>.mp3`. The Chatterbox model is loaded once per process; sentence splitting/pacing lives in `scripts/clone_voice_sample.py`.
-   - **Run it in GitHub Actions, not on the laptop:** use `.github/workflows/render-chunked-tts.yml` (or `render-with-tts.yml` / `tts.yml`), which installs CPU `torch==2.6.0`/`torchaudio==2.6.0`, `chatterbox-tts`, ffmpeg, and caches Hugging Face weights. Inputs: `speed` (default `1.15`), `sentence_pause` (default `0.20`), `exaggeration` (default `0.35`), `gap` (default `0.10`).
-   - **Legacy fallbacks (explicit `--engine` only, do NOT use for new films):**
-     ```bash
-     python3 scripts/tts.py <slug> --engine edge --voice en-US-GuyNeural --rate=+10%
      python3 scripts/tts.py <slug> --engine kokoro --voice am_puck
      ```
 2. **Forced Alignment (`pocketsphinx` via cached `uv` environment):**

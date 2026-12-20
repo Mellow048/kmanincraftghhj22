@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""
+Voxel sets builder for `in-this-town-skeleton-and-chained-dog`.
+
+4 distinct, atmospheric sets with guaranteed open +Z camera lanes (z >= 6):
+  1. cave-mouth-night     (shots 01-03) arched cave mouth looking out to distant village glow
+  2. village-party-night  (shots 04-15, 19-33) hero oak tree (dog chained to trunk, solid perch y=5) + campfire party plaza
+  3. cave-room            (shots 16-18) enclosed skeleton stone room (subfloor protected!) + real wooden chest
+  4. village-dawn-sleep   (shots 34-36) exact same village at golden sunrise; empty tree trunk where leash was
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+PROJ = Path(__file__).resolve().parents[1]
+ROOT = PROJ.parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from safecraft import Stage  # noqa: E402
+
+
+def _add_hero_oak_tree(st: Stage, tx: int = -4, tz: int = 2) -> None:
+    """Build a solid, climbable oak tree with a wide flat perch at y=5.0 for skeleton/golem."""
+    for y in range(0, 5):
+        st.set(tx, y, tz, "oak_log")
+    # Solid 5x5 canopy deck at y=4 (top surface = y=5.0 — zero FLOAT!)
+    st.fill(tx - 2, 4, tz - 2, tx + 2, 4, tz + 2, "oak_leaves")
+    # Tapered crown cap off to the back (z=0 only) so giant golem on [-3.5, 5.0, 2.5] never clips a leaf!
+    st.fill(tx - 1, 5, tz - 2, tx + 1, 5, tz - 2, "oak_leaves")
+    st.set(tx, 6, tz - 2, "oak_leaves")
+    # Soft lantern hanging on east branch for moonlight readability
+    st.set(tx + 2, 3, tz, "lantern_hang")
+
+
+def _build_village_base(st: Stage, *, party: bool) -> dict[str, list[float]]:
+    st.set_ground(x0=-26, x1=28, z0=-16, z1=22, path_z=(3, 7), path_block="dirt_path")
+    # Winding cobble party square (x = 1..11, z = 0..6)
+    st.fill(1, -1, 0, 11, -1, 6, "cobblestone")
+    st.fill(-7, -1, 1, 1, -1, 5, "dirt_path")
+
+    # Hero oak tree on west side (clear space all around for dog, skeleton hiding, golem peek!)
+    _add_hero_oak_tree(st, tx=-4, tz=2)
+
+    # Staggered cozy cottages far enough back (z <= -3) so +Z cameras stay 100% open
+    st.add_house(-14, z0=-8, w=6, d=5, wall="spruce_planks", roof="oak_planks", door="open")
+    st.add_house(-2, z0=-9, w=7, d=5, wall="oak_planks", roof="spruce_planks", door=True)
+    st.add_house(9, z0=-8, w=7, d=5, wall="birch_planks", roof="bricks", door="open")
+
+    # Background forest framing (z <= -10)
+    st.add_trees([-22, -18, 4, 18, 22], z=-12, h=5)
+
+    # Party campfire & warm street lamps
+    if party:
+        st.set(5, 0, 2, "campfire")
+        st.add_lamp(2, 0, lit=True)
+        st.add_lamp(8, 0, lit=True)
+        st.add_lamp(11, 4, lit=True)
+        for fx, fz, flw in ((2, 4, "poppy"), (9, 4, "dandelion"), (-1, 1, "poppy")):
+            st.set(fx, 0, fz, flw)
+    else:
+        # Sunrise after-party: campfire out (cold stone), gentle flowers left behind
+        st.set(5, 0, 2, "cobblestone")
+        st.add_lamp(2, 0, lit=False)
+        st.add_lamp(8, 0, lit=False)
+        for fx, fz, flw in ((2, 4, "poppy"), (9, 4, "dandelion"), (-1, 1, "poppy")):
+            st.set(fx, 0, fz, flw)
+
+    return {
+        "tree_trunk": [-3.5, 0.0, 2.5],
+        "tree_hide": [-4.2, 0.0, 0.4],       # tucked directly behind trunk from party/east
+        "tree_perch": [-3.5, 5.0, 2.5],      # solid top of oak_leaves canopy (y=5.0!)
+        "tree_front": [-2.2, 0.0, 4.2],
+        "dog_spot": [-1.8, 0.0, 3.0],        # chained ~2m from tree trunk
+        "leash_anchor": [-3.5, 0.9, 2.5],
+        "chest_drop": [-1.1, 0.0, 4.6],
+        "golem_peek": [-2.3, 0.0, 1.3],
+        "campfire": [5.5, 0.0, 2.5],
+        "party_v1": [2.8, 0.0, 3.6],
+        "party_v2": [7.2, 0.0, 3.6],
+        "party_p1": [3.8, 0.0, 1.5],
+        "party_p2": [6.0, 0.0, 1.5],
+        "party_golem": [9.4, 0.0, 3.0],
+        "golem_patrol_l": [0.8, 0.0, 4.4],
+        "golem_patrol_r": [7.6, 0.0, 4.4],
+        "hero_enter": [-9.5, 0.0, 4.0],
+        "hero_pinned": [-0.8, 0.0, 3.6],
+        "hero_leave": [-12.0, 0.0, 4.0],
+    }
+
+
+def build_sets(proj_dir: Path) -> None:
+    sets_dir = proj_dir / "sets"
+
+    # 1. Cave mouth opening out onto moonlit valley with distant glowing village lights
+    st_cm = Stage(sky="night", fog_near=18, fog_far=72)
+    st_cm.set_ground(x0=-20, x1=22, z0=-20, z1=18, path_z=(2, 6), path_block="coarse_dirt")
+    # Arched stone/deepslate cave mouth behind hero (z = -6..-1)
+    st_cm.fill(-6, 0, -6, 6, 6, -1, "stone")
+    st_cm.fill(-3, 0, -6, 3, 4, -1, "air")
+    st_cm.fill(-2, 4, -6, 2, 4, -1, "air")
+    st_cm.set(-3, 1, -1, "mossy_cobblestone")
+    st_cm.set(3, 1, -1, "mossy_cobblestone")
+    st_cm.set(-2, 3, -1, "torch")
+    st_cm.set(2, 3, -1, "torch")
+    # Distant village glow silhouette far to the right (+X, -Z) so "from afar" reads literally!
+    st_cm.add_house(11, z0=-11, w=5, d=4, wall="oak_planks", roof="spruce_planks", door="open")
+    st_cm.set(10, 0, -5, "campfire")
+    st_cm.add_lamp(14, -5, lit=True)
+    st_cm.add_lamp(8, -6, lit=True)
+    st_cm.add_trees([-14, -10, 17], z=-9, h=5)
+    Stage.write_variant(sets_dir, "cave-mouth-night", st_cm.build_voxel("cave-mouth-night"), backdrop_seed=17)
+
+    # 2. Night party village with hero oak tree & campfire
+    st_vp = Stage(sky="night", fog_near=20, fog_far=86)
+    vp_spots = _build_village_base(st_vp, party=True)
+    Stage.write_variant(sets_dir, "village-party-night", st_vp.build_voxel("village-party-night"), backdrop_seed=29)
+    # Matching oak-tree-grove view of the exact same village (distinct zone key for tree/dog close beats)
+    Stage.write_variant(sets_dir, "village-tree-night", st_vp.build_voxel("village-tree-night"), backdrop_seed=29)
+
+    # 3. Enclosed skeleton cave room (subfloor prevents any grass hills inside!)
+    st_cr = Stage(sky="cave", fog_near=14, fog_far=48)
+    st_cr.add_interior_subfloor(-10, -8, 12, 12)
+    st_cr.fill(-6, -1, -5, 6, -1, 7, "cobblestone")
+    st_cr.fill(-6, 0, -5, 6, 4, -5, "stone_bricks")
+    st_cr.fill(-6, 0, -5, -6, 4, 7, "stone_bricks")
+    st_cr.fill(6, 0, -5, 6, 4, 7, "stone_bricks")
+    st_cr.fill(-6, 5, -5, 6, 5, 7, "stone")
+    # Warm cave torches/lanterns so skeleton & chest read brightly!
+    st_cr.set(-3, 2, -4, "torch")
+    st_cr.set(3, 2, -4, "torch")
+    st_cr.set(0, 3, -2, "lantern_hang")
+    st_cr.set(-4, 0, -3, "cobblestone")
+    st_cr.set(-4, 1, -3, "lantern")
+    st_cr.set(4, 0, -3, "mossy_cobblestone")
+    st_cr.set(4, 1, -3, "lantern")
+    Stage.write_variant(sets_dir, "cave-room", st_cr.build_voxel("cave-room"), backdrop_seed=53)
+
+    # 4. Warm golden sunrise sleepy village (exact same layout, campfire out, empty trunk!)
+    st_ds = Stage(sky="day", fog_near=28, fog_far=104, sky_color="#ffd6a0", fog_color="#f5c690")
+    ds_spots = _build_village_base(st_ds, party=False)
+    Stage.write_variant(sets_dir, "village-dawn-sleep", st_ds.build_voxel("village-dawn-sleep"), backdrop_seed=29)
+
+    all_spots = {
+        "cave_mouth": {
+            "hero_in": [0.0, 0.0, -0.8],
+            "hero_out": [0.0, 0.0, 3.2],
+            "distant_lights": [11.0, 1.2, -5.5],
+        },
+        "party": vp_spots,
+        "cave_room": {
+            "hero_at": [-1.4, 0.0, 0.6],
+            "chest_at": [0.0, 0.0, -1.0],
+            "chest_front": [0.5, 0.0, 0.2],
+            "carry_end": [2.2, 0.0, 2.2],
+        },
+        "dawn": ds_spots,
+    }
+    shot_ids = [f"{i:02d}" for i in range(1, 37)]
+    shot_sets = {}
+    for i in range(1, 37):
+        sid = f"{i:02d}"
+        if i <= 3:
+            shot_sets[sid] = "cave-mouth-night"
+        elif 16 <= i <= 18:
+            shot_sets[sid] = "cave-room"
+        elif i >= 34:
+            shot_sets[sid] = "village-dawn-sleep"
+        elif i in (5, 10, 19, 21, 23, 28, 32):
+            shot_sets[sid] = "village-party-night"
+        else:
+            shot_sets[sid] = "village-tree-night"
+
+    Stage.write_anchors(
+        sets_dir,
+        "cave-mouth-night",
+        shot_ids,
+        {"hero": [0.0, 0.0, 3.2]},
+        shot_sets=shot_sets,
+    )
+    (sets_dir / "spots.json").write_text(json.dumps(all_spots, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    build_sets(PROJ)

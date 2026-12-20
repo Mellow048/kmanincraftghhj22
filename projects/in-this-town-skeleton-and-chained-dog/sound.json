@@ -1,0 +1,35 @@
+{
+  "film": "in-this-town-skeleton-and-chained-dog",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "09", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -2},
+      {"from": "15", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": -1},
+      {"from": "23", "mood": "tense", "track": "assets/music/InThisTownMusic.aac", "gain": -3},
+      {"from": "32", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -1}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "15", "bed": "night", "gain": -26},
+    {"from": "16", "to": "18", "bed": "cave", "gain": -25},
+    {"from": "19", "to": "33", "bed": "night", "gain": -26},
+    {"from": "34", "to": "36", "bed": "village", "gain": -27}
+  ],
+  "sfx": [
+    {"cue": "01", "sfx": "gust"},
+    {"cue": "06", "sfx": "thud"},
+    {"cue": "07", "sfx": "hit"},
+    {"cue": "11", "sfx": "pop"},
+    {"cue": "12", "sfx": "chime"},
+    {"cue": "14", "sfx": "sparkle"},
+    {"cue": "16", "sfx": "creak"},
+    {"cue": "22", "sfx": "drop"},
+    {"cue": "23", "sfx": "stomp"},
+    {"cue": "25", "sfx": "step_grass"},
+    {"cue": "28", "sfx": "step_stone"},
+    {"cue": "31", "sfx": "pop", "repeat": 3, "every": 0.14},
+    {"cue": "36", "sfx": "chime"}
+  ]
+}

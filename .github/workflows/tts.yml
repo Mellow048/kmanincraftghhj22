@@ -1,4 +1,4 @@
-name: Generate cloned TTS narration and audio mix
+name: Generate TTS narration and audio mix (Edge-TTS default)
 
 # DO NOT RENDER ON THE LAPTOP — even on arena.ai run this in GitHub Actions.
 
@@ -8,16 +8,28 @@ on:
       composition:
         description: "Project slug under projects/<composition>"
         required: true
+      engine:
+        description: "TTS engine: edge (default, fast & crisp) or clone (Chatterbox)"
+        required: false
+        default: "edge"
+      voice:
+        description: "Edge-TTS voice name (used when engine=edge)"
+        required: false
+        default: "en-US-GuyNeural"
+      rate:
+        description: "Edge-TTS speaking rate (used when engine=edge)"
+        required: false
+        default: "+10%"
       speed:
-        description: "Pitch-preserving cloned TTS speaking speed"
+        description: "Pitch-preserving cloned TTS speaking speed (clone only)"
         required: false
         default: "1.15"
       sentence_pause:
-        description: "Pause after each sentence in seconds"
+        description: "Pause after each sentence in seconds (clone only)"
         required: false
         default: "0.20"
       exaggeration:
-        description: "Chatterbox emotion exaggeration (0.0-1.0)"
+        description: "Chatterbox emotion exaggeration 0.0-1.0 (clone only)"
         required: false
         default: "0.35"
       gap:
@@ -28,7 +40,7 @@ on:
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -39,32 +51,50 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
-      - name: Install CPU PyTorch
+      - name: Install CPU PyTorch (clone only)
+        if: ${{ inputs.engine == 'clone' }}
         run: |
           python -m pip install --upgrade pip
           pip install --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 
-      - name: Install Python audio tools + cloned TTS
-        run: pip install --no-cache-dir chatterbox-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+      - name: Install Python audio tools + TTS
+        env:
+          ENGINE: ${{ inputs.engine }}
+        run: |
+          if [ "$ENGINE" = "clone" ]; then
+            pip install --no-cache-dir chatterbox-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+          else
+            pip install --no-cache-dir edge-tts numpy pocketsphinx pillow imageio-ffmpeg scipy
+          fi
 
-      - name: Cache Chatterbox model weights
+      - name: Cache Chatterbox model weights (clone only)
+        if: ${{ inputs.engine == 'clone' }}
         uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: chatterbox-hf-${{ runner.os }}-v1
 
-      - name: Synthesize cloned TTS clips
+      - name: Synthesize TTS clips
         env:
           COMPOSITION: ${{ inputs.composition }}
+          ENGINE: ${{ inputs.engine }}
+          VOICE: ${{ inputs.voice }}
+          RATE: ${{ inputs.rate }}
           SPEED: ${{ inputs.speed }}
           SENTENCE_PAUSE: ${{ inputs.sentence_pause }}
           EXAG: ${{ inputs.exaggeration }}
         run: |
-          python3 scripts/tts.py "$COMPOSITION" --engine clone \
-            --ref assets/voice/clone-this-ref.mp3 \
-            --speed "$SPEED" \
-            --sentence-pause "$SENTENCE_PAUSE" \
-            --exaggeration "$EXAG"
+          if [ "$ENGINE" = "clone" ]; then
+            python3 scripts/tts.py "$COMPOSITION" --engine clone \
+              --ref assets/voice/clone-this-ref.mp3 \
+              --speed "$SPEED" \
+              --sentence-pause "$SENTENCE_PAUSE" \
+              --exaggeration "$EXAG"
+          else
+            python3 scripts/tts.py "$COMPOSITION" --engine edge \
+              --voice "$VOICE" \
+              --rate "$RATE"
+          fi
 
       - name: Align narration words and build timing
         env:

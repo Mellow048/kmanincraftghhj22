@@ -1,0 +1,64 @@
+{
+  "defaultSet": "cave-mouth-night",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "cave-mouth-night",
+    "02": "cave-mouth-night",
+    "03": "cave-mouth-night",
+    "04": "village-tree-night",
+    "05": "village-party-night",
+    "06": "village-tree-night",
+    "07": "village-tree-night",
+    "08": "village-tree-night",
+    "09": "village-tree-night",
+    "10": "village-party-night",
+    "11": "village-tree-night",
+    "12": "village-tree-night",
+    "13": "village-tree-night",
+    "14": "village-tree-night",
+    "15": "village-tree-night",
+    "16": "cave-room",
+    "17": "cave-room",
+    "18": "cave-room",
+    "19": "village-party-night",
+    "20": "village-tree-night",
+    "21": "village-party-night",
+    "22": "village-tree-night",
+    "23": "village-party-night",
+    "24": "village-tree-night",
+    "25": "village-tree-night",
+    "26": "village-tree-night",
+    "27": "village-tree-night",
+    "28": "village-party-night",
+    "29": "village-tree-night",
+    "30": "village-tree-night",
+    "31": "village-tree-night",
+    "32": "village-party-night",
+    "33": "village-tree-night",
+    "34": "village-dawn-sleep",
+    "35": "village-dawn-sleep",
+    "36": "village-dawn-sleep"
+  },
+  "spots": {
+    "hero": [
+      0.0,
+      0.0,
+      3.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

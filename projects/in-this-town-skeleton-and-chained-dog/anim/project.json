@@ -1,0 +1,31 @@
+{
+  "slug": "in-this-town-skeleton-and-chained-dog",
+  "topic": "in-this-town",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/in-this-town-skeleton-and-chained-dog",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownSkeletonAndChainedDog",
+  "comp60": "InThisTownSkeletonAndChainedDog-60",
+  "sections": {
+    "1": [
+      "01",
+      "36"
+    ]
+  },
+  "skins": {
+    "hero": "skeleton",
+    "colead": "iron_golem"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715
+    }
+  }
+}

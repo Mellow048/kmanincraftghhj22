@@ -42,7 +42,7 @@ DEFAULT_EXAGGERATION = 0.35
 DEFAULT_TEMPERATURE = 0.8
 
 DEFAULT_EDGE_VOICE = "en-US-GuyNeural"
-DEFAULT_EDGE_RATE = "+0%"
+DEFAULT_EDGE_RATE = "+10%"
 DEFAULT_KOKORO_VOICE = "am_puck"
 DEFAULT_KOKORO_MODEL = os.path.expanduser("~/.cache/hyperframes/tts/models/kokoro-v1.0.onnx")
 DEFAULT_KOKORO_VOICES = os.path.expanduser("~/.cache/hyperframes/tts/voices/voices-v1.0.bin")
@@ -174,8 +174,11 @@ def synth_clone(text: str, out_path: str, *, ref: str, speed: float, sentence_pa
 def main() -> None:
     ap = argparse.ArgumentParser(description="Synthesize raw narration clips from narration.md.")
     ap.add_argument("film", help="Film slug under projects/<slug>")
-    ap.add_argument("--engine", choices=["clone", "edge", "kokoro"], default="clone",
-                    help="TTS backend (default: clone = owner-approved cloned Chatterbox voice)")
+    ap.add_argument("--engine", choices=["edge", "clone", "kokoro"], default="edge",
+                    help="TTS backend (default: edge = crisp Microsoft Edge-TTS; clone/kokoro optional)")
+    ap.add_argument("--voice", default=None, help=f"Voice name for edge/kokoro (default edge: {DEFAULT_EDGE_VOICE})")
+    ap.add_argument("--rate", default=DEFAULT_EDGE_RATE, help=f"Edge-TTS rate adjustment (default: {DEFAULT_EDGE_RATE})")
+    # Optional alternative backends (--engine clone / kokoro)
     ap.add_argument("--ref", default=DEFAULT_CLONE_REF, help=f"Clone reference clip (default: {DEFAULT_CLONE_REF})")
     ap.add_argument("--speed", type=float, default=DEFAULT_CLONE_SPEED,
                     help=f"Pitch-preserving speaking speed for clone/kokoro (default: {DEFAULT_CLONE_SPEED})")
@@ -185,9 +188,6 @@ def main() -> None:
                     help=f"Chatterbox emotion exaggeration (default: {DEFAULT_EXAGGERATION})")
     ap.add_argument("--temperature", type=float, default=DEFAULT_TEMPERATURE,
                     help=f"Chatterbox sampling temperature (default: {DEFAULT_TEMPERATURE})")
-    # Legacy fallback flags (only used with --engine edge / kokoro)
-    ap.add_argument("--voice", default=None, help=f"Legacy voice name (edge/kokoro only)")
-    ap.add_argument("--rate", default=DEFAULT_EDGE_RATE, help=f"Legacy Edge-TTS rate adjustment (default: {DEFAULT_EDGE_RATE})")
     ap.add_argument("--model", default=DEFAULT_KOKORO_MODEL, help="Path to kokoro-v1.0.onnx")
     ap.add_argument("--voices", default=DEFAULT_KOKORO_VOICES, help="Path to voices-v1.0.bin")
     ap.add_argument("--only", default="", help="Comma-separated clip name filter (e.g. 01-hook,02-crisis)")
