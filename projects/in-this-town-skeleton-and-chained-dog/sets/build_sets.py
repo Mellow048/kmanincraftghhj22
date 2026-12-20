@@ -43,8 +43,18 @@ def _build_village_base(st: Stage, *, party: bool) -> dict[str, list[float]]:
     # Hero oak tree on west side + dense stealth bushes so the skeleton genuinely hides well!
     _add_hero_oak_tree(st, tx=-4, tz=2)
     # Low stealth shrub hedge flanking the back-west & south side of the trunk (completely hides hero from +X/+Z party!)
-    for bx, by, bz in ((-5, 0, 2), (-4, 0, 1), (-4, 1, 1)):
+    for bx, by, bz in ((-5, 0, 2), (-5, 1, 2), (-4, 0, 1), (-4, 1, 1), (-5, 0, 1), (-5, 1, 1)):
         st.set(bx, by, bz, "oak_leaves")
+    # Tall leafy privacy hedge screen separating the chained-dog oak corner from the bright party plaza!
+    # Blocks direct sightline from villagers/players/golem at x=2..9, while keeping z>=3.5 open for golem patrol.
+    for hz in (0, 1, 2):
+        st.set(0, 0, hz, "oak_leaves")
+        st.set(0, 1, hz, "oak_leaves")
+        st.set(0, 2, hz, "oak_leaves")
+    st.set(0, 0, 2, "oak_log")
+    st.set(0, 1, 2, "oak_log")
+    st.set(0, 2, 2, "oak_log")
+    st.set(0, 3, 2, "lantern")
 
     # Staggered cozy cottages far enough back (z <= -3) so +Z cameras stay 100% open
     st.add_house(-14, z0=-8, w=6, d=5, wall="spruce_planks", roof="oak_planks", door="open")
@@ -183,11 +193,13 @@ def build_sets(proj_dir: Path) -> None:
     st_home.set(-4, 1, -3, "lantern")
     st_home.set(4, 0, -3, "mossy_cobblestone")
     st_home.set(4, 1, -3, "lantern")
-    # Cozy wooden dining table on the LEFT (x=-3..-2, z=-1) with glowing lantern & cake/food!
-    st_home.set(-3, 0, -1, "oak_planks")
-    st_home.set(-2, 0, -1, "oak_planks")
-    st_home.set(-3, 1, -1, "lantern")
-    st_home.set(-2, 1, -1, "cake")
+    # Cozy wooden dining table on the LEFT (x=-3..-2, z=0) with glowing lantern & cake/food!
+    # Hero sits BETWEEN the back wall (z=-1.0) and table (z=0.0) facing +Z/+X warmly toward camera & dog!
+    st_home.set(-3, 0, 0, "oak_planks")
+    st_home.set(-2, 0, 0, "oak_planks")
+    st_home.set(-3, 1, 0, "lantern")
+    st_home.set(-2, 1, 0, "cake")
+    st_home.set(-2, 3, -1, "lantern_hang")
     # Dog feeding mat inlaid in red wool on the RIGHT (x=2, z=0) — bowl rendered via solid BlockProp/items!
     st_home.set(2, -1, 0, "red_wool")
     st_home.set(2, -1, 1, "yellow_wool")
@@ -209,7 +221,7 @@ def build_sets(proj_dir: Path) -> None:
         "cave_home": {
             "dog_eat": [2.5, 0.0, 0.8],
             "bowl_at": [2.5, 0.0, 1.55],
-            "hero_table": [-2.0, 0.0, 0.45],
+            "hero_table": [-2.0, 0.0, -0.85],
         },
         "dawn": ds_spots,
     }

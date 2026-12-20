@@ -17577,6 +17577,33 @@
       "at": [
         -5,
         0,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        0,
+        2
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        1,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -5,
+        1,
         2
       ],
       "block": "oak_leaves"
@@ -21761,6 +21788,33 @@
       "op": "block",
       "at": [
         0,
+        0,
+        0
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        0,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        0,
+        2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
         1,
         -9
       ],
@@ -21774,6 +21828,33 @@
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        1,
+        0
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        1,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        1,
+        2
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -21797,6 +21878,33 @@
       "op": "block",
       "at": [
         0,
+        2,
+        0
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        2,
+        1
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        2,
+        2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
         3,
         -9
       ],
@@ -21810,6 +21918,15 @@
         -5
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        0,
+        3,
+        2
+      ],
+      "block": "lantern"
     },
     {
       "op": "block",

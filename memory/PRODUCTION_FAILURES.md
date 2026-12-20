@@ -16,3 +16,4 @@ Real bugs and direction mistakes caught in rendered MP4s — read before animati
 8. **Humanoid `crouch` false ban (`safecraft.py` / `preflight.py`):** Previously forbade `crouch` on skeletons. **FIXED** — allowed on all humanoid rigs.
 9. **Rigid `fallBack` on villagers:** `fallBack` only lays down humanoids cleanly — use `bed` act (`f: -10, ein: 0`) for villagers lying flat asleep!
 10. **Token bloat from 60+ overlapping `.md` files:** Replaced competing `docs/` guides with `AGENTS.md` + 6 concise `standards/` files + `references/` + `memory/`.
+11. **Double-applied `duck`/`trip` in `src/minecraft/mobs/acts.ts`:** Defining `duck` and `trip` in both pass 1 and pass 2 doubled `body(-0.54)` / `body(-0.56)` to `-1.08m` / `-1.12m`, submerging the skeleton underground. **FIXED:** single-pass only in pass 2, using `squat(1.02 * w, w)` for `duck` so feet stay planted on `y=0`, and `body(-0.38 * drop + slam, 1.32 * drop, ...)` for `trip`.

@@ -500,7 +500,7 @@ def build_autokey(proj_dir: Path) -> None:
                 {"item": "bone", "from": [-0.6, 0.68, 4.5], "land": [-0.5, 0.56, 4.5], "f": "@dropped", "toss": 1},
             ],
             "bursts": [{"f": "@dropped", "at": [-0.8, 0.25, 4.6], "colors": ["#a0805a", "#d0c4a4", "#6e563a"], "n": 16, "speed": 2.2}],
-            "cam": cam2([-1.4, 2.0, 10.2], [-2.2, 0.85, 4.5], 54, [-1.6, 1.85, 9.4], [-2.0, 0.75, 4.5], 52),
+            "cam": cam2([-1.0, 2.2, 11.4], [-1.8, 0.75, 4.5], 56, [-1.2, 2.0, 10.6], [-1.8, 0.72, 4.5], 54),
         },
     )
     sb.add_shot(
@@ -557,7 +557,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": VP["tree_perch"], "facing": 0},  # climbed up out of sight!
             "dog": {"at": "prev", "facing": 30},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path(["prev", [-1.6, 0.0, 1.5], [-2.1, 0.0, 0.75]], speed=0.11, facing=115, look=VP["tree_hide"]),
+            "golem": walk_path(["prev", [0.4, 0.0, 3.6], [-1.3, 0.0, 1.5], [-2.1, 0.0, 0.75]], speed=0.11, facing=115, look=VP["tree_hide"]),
         },
         acts={
             "golem": [{"kind": "doubleTake", "f": "@peeked", "len": 26}, {"kind": "headShake", "f": "@peeked+22", "len": 22}],
@@ -625,7 +625,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": VP["tree_perch"], "facing": 0},
             "dog": {"at": "prev", "facing": -35},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path(["prev", [1.0, 0.0, 4.6], [8.8, 0.0, 4.6], VP["party_golem"]], speed=0.14, facing=-90),
+            "golem": walk_path(["prev", [-1.2, 0.0, 5.8], [1.0, 0.0, 5.8], [8.8, 0.0, 4.8], VP["party_golem"]], speed=0.14, facing=-90),
         },
         acts={
             "golem": [{"kind": "shrug", "f": 2, "len": 20}],
@@ -698,7 +698,7 @@ def build_autokey(proj_dir: Path) -> None:
             "chests": [real_chest([-1, 0, 4], facing="south", open_k=0.92)],
             "items": [{"item": "bone", "from": [-2.0, 1.0, 4.0], "land": [-1.8, 0.12, 3.1], "f": "@tossed", "toss": 1}],
             "bursts": [{"f": 24, "at": [-2.2, 0.15, 4.2], "colors": ["#a0805a", "#d0c4a4"], "n": 10, "speed": 1.6}],
-            "cam": cam2([-0.2, 3.0, 14.2], [-2.5, 2.7, 3.2], 60, [-0.2, 1.9, 9.6], [-2.0, 0.95, 3.6], 52),
+            "cam": cam2([-0.2, 3.3, 14.6], [-2.5, 2.9, 3.2], 62, [-0.2, 2.0, 10.0], [-2.0, 1.0, 3.6], 54),
         },
     )
     # [31] LIFTS & TILTS REAL MINECRAFT CHEST 82° — POURING 9 REAL BONES INTO A BIG PILE!
@@ -890,7 +890,7 @@ def build_autokey(proj_dir: Path) -> None:
         card="warm cave ending 1/2: inside the same stone-brick cave, dog eats happily from wooden bowl",
         figs={
             "dog": {"at": CH["dog_eat"], "facing": 0, "look": CH["bowl_at"]},
-            "hero": {"at": CH["hero_table"], "facing": -10, "look": [-2.0, 1.0, -0.5]},
+            "hero": {"at": CH["hero_table"], "facing": 25, "look": CH["dog_eat"]},
         },
         acts={
             "dog": [{"kind": "nod", "f": 4, "n": 4}, {"kind": "bounce", "f": 0, "len": 40}],
@@ -911,7 +911,7 @@ def build_autokey(proj_dir: Path) -> None:
         card="warm cave ending 2/2: smooth slow pan LEFT reveals skeleton sitting at oak table eating!",
         figs={
             "dog": {"at": "prev", "facing": 0, "look": CH["bowl_at"]},
-            "hero": {"at": "prev", "facing": -10, "look": [-2.0, 1.0, -0.5]},
+            "hero": {"at": "prev", "facing": 25, "look": CH["dog_eat"]},
         },
         acts={
             "dog": [{"kind": "nod", "f": 2, "n": 3}, {"kind": "bounce", "f": 0, "len": 40}],
@@ -924,11 +924,11 @@ def build_autokey(proj_dir: Path) -> None:
                 {"item": "bone", "from": [2.42, 0.25, 1.52], "land": [2.42, 0.25, 1.52], "f": 0},
                 {"item": "bone", "from": [2.58, 0.28, 1.58], "land": [2.58, 0.28, 1.58], "f": 0},
             ],
-            "fadeBlack": [[0, 0], ["end-24", 0], ["end", 1]],
+            "fadeBlack": [[0, 0], ["end-16", 0], ["end", 1]],
             "cam": [
                 {"f": 0, "pos": [2.1, 1.45, 5.4], "look": [2.1, 0.65, 1.0], "fov": 46, "ease": "inOut"},
-                {"f": 28, "pos": [-1.6, 1.65, 5.6], "look": [-2.0, 0.95, -0.1], "fov": 50, "ease": "inOut"},
-                {"f": "end", "pos": [-1.6, 1.55, 4.9], "look": [-2.0, 0.98, 0.0], "fov": 48, "ease": "inOut"},
+                {"f": 26, "pos": [-1.2, 1.65, 5.4], "look": [-2.0, 1.0, -0.3], "fov": 52, "ease": "inOut"},
+                {"f": "end", "pos": [-1.0, 1.58, 4.9], "look": [-1.8, 0.98, -0.2], "fov": 50, "ease": "inOut"},
             ],
         },
     )

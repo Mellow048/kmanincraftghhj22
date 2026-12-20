@@ -1,6 +1,6 @@
 # Review — `in-this-town-skeleton-and-chained-dog` (V2 40-Shot Rework)
 
-**Status:** `APPROVED` — verified across all 33 CI smoke sheets (`sheet.png`..`sheet_33.png`) from GitHub Actions audit run `50634312081` (`audit-InThisTownSkeletonAndChainedDog`, commit `b4347975`).
+**Status:** `DRAFT` — pending fresh GitHub Actions smoke audit after fixing: (1) double-applied `duck`/`trip` in `src/minecraft/mobs/acts.ts` (skeleton submerged underground in `[04]`/`[24]`, vanished in `[22]`), (2) corner privacy hedge screen blocking party/golem sightline from chained dog in `sets/build_sets.py`, (3) `[22]`/`[30]` camera framing + golem hedge/chest patrol routing, and (4) warm lit cave dining table (`hero_table` between back wall and table, hanging lantern, `facing: 25` toward camera/dog, `fadeBlack` moved to `end-16`).
 
 ## Earned Ending Ledger
 - **premise:** A lonely skeleton leaves his cave at night, spots a festive village party, and gets ambushed by a hungry dog chained to an oak tree.

@@ -4,7 +4,7 @@
 
 ## 1. Real Physical Acts Available (`src/minecraft/mobs/acts.ts`)
 - **Full-body movement & stealth:**
-  - `duck`: deep stealth squat (`-0.54m` hip drop, bent knees, tucked head, **no yellow glow**).
+  - `duck`: deep grounded stealth squat (`squat(1.02)` with feet planted on `y=0`, hunched torso, tucked head, **no yellow glow**).
   - `crouch` / `crouchRun`: allowed on **all humanoid rigs** (`player`, `skeleton`, `zombie`, `villager`, `pillager`, `vindicator`, `enderman`) — never banned on skeletons!
   - `trip`: forward stumble → **slams flat face-down** (`pitch: +1.38 rad`), arms flung forward releasing held object → groan/bounce → push back up!
   - `fallBack`: blast/knockback backward onto seat with overshoot & dazed wobble (humanoid).
