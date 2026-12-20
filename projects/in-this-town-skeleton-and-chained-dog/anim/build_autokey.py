@@ -358,9 +358,9 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {
                 "keys": [
                     {"f": 0, "at": VP["hero_pinned"], "facing": -33},
-                    {"f": 12, "at": VP["hero_pinned"], "facing": -33},
-                    {"f": 18, "at": [-1.8, 0.0, 3.7], "facing": 88, "gait": "run"},
-                    {"f": 85, "at": VP["hero_leave"], "facing": 90, "gait": "run"},
+                    {"f": 10, "at": VP["hero_pinned"], "facing": -33},
+                    {"f": 16, "at": [-1.8, 0.0, 3.7], "facing": 88, "gait": "run"},
+                    {"f": "end", "at": [-9.5, 0.0, 4.0], "facing": 90, "gait": "run"},
                 ]
             },
             "dog": {"at": "prev", "facing": 65},
@@ -374,7 +374,7 @@ def build_autokey(proj_dir: Path) -> None:
         actions=[{"do": "pickup", "who": "hero", "item": "bow", "f": 4, "from": [-0.25, 0.15, 4.45]}],
         raw={
             "tethers": leash(),
-            "cam": cam2([-0.6, 2.6, 14.2], [-2.2, 1.25, 3.8], 60, [-8.8, 2.5, 15.2], [-9.6, 1.25, 3.8], 60),
+            "cam": cam2([-5.0, 3.1, 20.6], [-5.0, 1.25, 3.9], 68, [-5.6, 2.9, 19.8], [-5.6, 1.25, 3.9], 66),
         },
     )
 
