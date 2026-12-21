@@ -5,10 +5,10 @@
   "seconds": 87.2333,
   "built_from": {
     "timing.json": "a04c0615a623c924d1c68b5083a1a0a49fbbe4cf",
-    "sound.json": "6f2bb546cebe77c8b9ed3db614475e5bba06842d",
+    "sound.json": "fa659c8dc85ff08672247cf2420850524b193033",
     "narration.mp3": "b2f6f7c1b58508ec5c270ecb38278d4b37836ab2"
   },
-  "mix_sha1": "010ea0ebcab1cee240bf2b7db5febb4187943c29",
+  "mix_sha1": "198978a576104414d8dff8916d4876ca4b3310e5",
   "music_sections": [
     {
       "from": "01",
@@ -57,20 +57,26 @@
   ],
   "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 18.8,
-    "secondsWithoutMusic": 0.4,
+    "musicUnderVoiceDb": 14.8,
+    "secondsWithoutMusic": 0.3,
     "bedsUnderVoiceDb": 26.0,
-    "sfx": 20,
-    "sfxPerMinute": 13.8,
+    "sfx": 24,
+    "sfxPerMinute": 16.5,
     "sfxKinds": 11,
-    "longestGapSeconds": 13.9,
-    "longestGapAt": 34.2,
+    "longestGapSeconds": 12.8,
+    "longestGapAt": 0.0,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 18.0,
-    "voiceOverRestWorstDb": 7.5,
+    "voiceOverRestMedianDb": 14.4,
+    "voiceOverRestWorstDb": 5.1,
     "voiceOverRestWorst": [
       {
-        "db": 7.5,
+        "db": 5.1,
+        "t": 7.0,
+        "cue": "03",
+        "sounding": []
+      },
+      {
+        "db": 5.2,
         "t": 31.7,
         "cue": "14",
         "sounding": [
@@ -78,45 +84,37 @@
         ]
       },
       {
-        "db": 8.1,
-        "t": 7.0,
-        "cue": "03",
-        "sounding": []
-      },
-      {
-        "db": 8.8,
-        "t": 68.6,
-        "cue": "30",
-        "sounding": [
-          "pop"
-        ]
-      },
-      {
-        "db": 10.0,
+        "db": 6.2,
         "t": 36.2,
         "cue": "16",
         "sounding": []
       },
       {
-        "db": 10.0,
-        "t": 80.2,
-        "cue": "37",
-        "sounding": [
-          "chime"
-        ]
-      },
-      {
-        "db": 10.6,
-        "t": 84.5,
+        "db": 7.4,
+        "t": 84.7,
         "cue": "40",
         "sounding": [
           "sparkle"
+        ]
+      },
+      {
+        "db": 7.9,
+        "t": 4.1,
+        "cue": "02",
+        "sounding": []
+      },
+      {
+        "db": 8.2,
+        "t": 68.6,
+        "cue": "30",
+        "sounding": [
+          "pop"
         ]
       }
     ],
     "lufs": -14.7,
     "truePeakDb": -2.2,
-    "limiterMaxDb": 0.6
+    "limiterMaxDb": 0.8
   },
   "failures": []
 }
