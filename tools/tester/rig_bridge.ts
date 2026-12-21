@@ -254,6 +254,10 @@ export interface TesterPoseInput {
   scale?: number;
   look?: [number, number, number] | null;
   action: "idle" | "walk" | "run";
+  /** Optional distance-driven walk cycle phase (radians) for zero-slip Digital Puppetry A->B walks. */
+  walkPhase?: number;
+  /** Optional continuous swing amplitude (0..VAN_RUN) proportional to travel speed. */
+  walkAmt?: number;
   aim?: number;
   acts?: Act[];
   frame: number;
@@ -298,25 +302,29 @@ export const poseMcMob = (model: MobModel, rigObj: BuiltMcMob, p: TesterPoseInpu
   if (model.rig !== "humanoid") body.dy = Math.max(-0.08, body.dy);
   body.yaw += ck.yaw;
   body.fwd += ck.fwd * scale;
-  if (p.action === "run" && model.rig === "humanoid") {
-    const ph = age * 0.85 * 0.6662;
-    body.pitch += 0.22;
-    body.dy += 0.05 * Math.abs(Math.sin(ph));
-    body.roll += 0.04 * Math.sin(ph);
-  } else if (p.action === "idle") {
-    body.roll += Math.sin(age * 0.055 + seed) * 0.02;
-    body.dy += Math.sin(age * 0.14 + seed) * 0.01;
-    body.pitch += Math.sin(age * 0.11 + seed + 1) * 0.012;
+  const hasWalkAmt = p.walkAmt !== undefined;
+  const walk = p.action === "walk" || p.action === "run" || (hasWalkAmt && p.walkAmt! > 0.01);
+  const run = p.action === "run";
+  const amt = hasWalkAmt ? p.walkAmt! : run ? VAN_RUN : walk ? VAN_WALK : 0;
+  const moveBlend = Math.min(1, amt / Math.max(0.01, VAN_WALK));
+  if (run && model.rig === "humanoid") {
+    const ph = p.walkPhase !== undefined ? p.walkPhase : age * 0.85 * 0.6662;
+    body.pitch += 0.22 * moveBlend;
+    body.dy += 0.05 * Math.abs(Math.sin(ph)) * moveBlend;
+    body.roll += 0.04 * Math.sin(ph) * moveBlend;
+  } else if (moveBlend < 0.99) {
+    const ib = 1 - moveBlend;
+    body.roll += Math.sin(age * 0.055 + seed) * 0.02 * ib;
+    body.dy += Math.sin(age * 0.14 + seed) * 0.01 * ib;
+    body.pitch += Math.sin(age * 0.11 + seed + 1) * 0.012 * ib;
   }
   body.dy += rs.body.dy; body.pitch += rs.body.pitch; body.roll += rs.body.roll; body.yaw += rs.body.yaw; body.fwd += rs.body.fwd;
 
   const own = rp?.own ? ownFrame(rp, scale, rp.yaw ?? yawRad + body.yaw, body.roll * 0.3) : null;
-  const walk = p.action === "walk" || p.action === "run";
-  const run = p.action === "run";
   const ls = run ? age * 0.85 : walk ? age * 0.55 : 0;
-  const amt = run ? VAN_RUN : walk ? VAN_WALK : 0;
-  const swing = Math.cos(ls * 0.6662), anti = Math.cos(ls * 0.6662 + Math.PI);
-  const sw = Math.sin(ls * 0.6662), walkK = amt / 0.42;
+  const phaseAng = p.walkPhase !== undefined ? p.walkPhase : ls * 0.6662;
+  const swing = Math.cos(phaseAng), anti = Math.cos(phaseAng + Math.PI);
+  const sw = Math.sin(phaseAng), walkK = amt / 0.42;
   const lean = rp ? -rp.legRel : body.pitch;
   const zombie = isZombie(model);
   const rx = (n: string, v: number) => { const g = parts.get(n); if (g) g.rotation.x += v; };
@@ -324,7 +332,7 @@ export const poseMcMob = (model: MobModel, rigObj: BuiltMcMob, p: TesterPoseInpu
   const rz = (n: string, v: number) => { const g = parts.get(n); if (g) g.rotation.z += v; };
   const bend = (n: string, v: number) => { const b = parts.get(n)?.userData.bend as Bend | undefined; if (b) { b.mid.rotation.x = v / 2; b.low.rotation.x = v; } };
 
-  if (model.rig === "quadruped" || model.rig === "cat" || model.rig === "creeper" || model.rig === "horse") {
+  if (model.rig === "quadruped" || model.rig === "cat" || model.rig === "creeper" || model.rig === "horse" || model.rig === "ravager") {
     rx("right_hind_leg", swing * 1.4 * amt); rx("left_hind_leg", anti * 1.4 * amt);
     rx("right_front_leg", anti * 1.4 * amt); rx("left_front_leg", swing * 1.4 * amt);
   }
