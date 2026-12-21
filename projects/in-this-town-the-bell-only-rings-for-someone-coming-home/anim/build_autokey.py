@@ -186,16 +186,17 @@ def build(proj_dir: Path) -> None:
     bell_pt = [-1.5, 6.55, -3.5]
     f.shot("01", set_name=D, scene=True,
         card="HOOK: sunlit town square; baker's kid tugs the belfry rope beneath the big silent bell",
-        subject=P([-1.55, 3.1, -3.2], 6.6, 0, w=5.0), shot="wide", fit=False,
+        subject=P([-1.55, 0.0, -3.25], 7.2, 0, w=4.8), shot="wide", fit=False,
         figs={"hero": {"at": hero_tug, "facing": face_to(hero_tug, rope_bottom), "look": rope_bottom}},
         acts={"hero": [{"kind": "reach", "f": "@bell", "target": rope_bottom, "len": 26},
                        {"kind": "lean", "f": "@bell", "len": 22},
                        {"kind": "expr", "f": 4, "expr": "neutral"}]},
         raw={"light": DAY_L, "bells": bells([]), "blockProps": [rope_bp()], "tags": ["ignore:hero"]},
-        cam=dict(fov=64, fov_to=60, elevation=5, elevation_to=3, azimuth=8, azimuth_to=-4,
-                 min_d=9.0, headroom=0.22),
+        cam=dict(fov=64, fov_to=60, elevation=5, elevation_to=3, azimuth=8, azimuth_to=-2,
+                 min_d=10.0, headroom=0.26),
+        compose={"see": [{"name": "kid", "at": [-2.2, 0.8, -2.5], "f": [0, "end"]}]},
         sub_shots=[
-            SUB("wide", P([-1.55, 3.1, -3.2], 6.6, 0, w=5.0), 0, "@bell", 8, -2, 5, 3, 64, 60, 9.0, 0.22),
+            SUB("wide", P([-1.55, 0.0, -3.25], 7.2, 0, w=4.8), 0, "@bell", 8, -2, 5, 3, 64, 60, 10.0, 0.26),
         ])
 
     # 02 — the bell hangs high over the whole square
@@ -206,7 +207,7 @@ def build(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "point", "f": "@hangs", "target": bell_pt, "len": 34},
                        {"kind": "lookUp", "f": 0, "len": 40},
                        {"kind": "expr", "f": "@hangs", "expr": "worried"}]},
-        raw={"light": DAY_L, "bells": bells([]), "blockProps": [rope_bp()], "tags": ["ignore:hero"]},
+        raw={"light": DAY_L, "bells": bells([]), "blockProps": [rope_bp()], "tags": ["ignore:hero", "block_ecu"]},
         cam=dict(fov=58, fov_to=54, elevation=-6, elevation_to=-4, azimuth=-10, azimuth_to=4,
                  min_d=8.4, headroom=0.22),
         sub_shots=[
@@ -281,9 +282,9 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 06 — nothing; the old bell just creaks and the rope goes slack
-    f.shot("06", set_name=D,
+    f.shot("06", set_name=D, cut=True,
         card="Silent bell: the old bell hangs motionless while the rope swings slack in the kid's hands",
-        subject=P([-1.65, 3.0, -3.15], 5.6, 0, w=3.8), shot="wide", fit=False,
+        subject=P([-1.65, 0.0, -3.2], 7.0, 0, w=4.2), shot="wide", fit=False,
         figs={"hero": {"at": [-2.2, 0.0, -2.5], "facing": face_to(hero_tug, rope_bottom), "look": bell_pt}},
         acts={"hero": [{"kind": "lookUp", "f": "@creaks", "len": 28},
                        {"kind": "reach", "f": 0, "target": rope_bottom, "len": 14},
@@ -291,9 +292,10 @@ def build(proj_dir: Path) -> None:
                        {"kind": "expr", "f": "@Nothing", "expr": "sad"}]},
         raw={"light": DAY_L, "bells": bells([]), "tags": ["ignore:hero"],
              "blockProps": [rope_bp([(0, [-5, 0, 0]), ("@creaks", [4, 0, 0]), ("@slack", [0, 0, 0]), ("end", [1, 0, 0])])]},
-        cam=dict(fov=60, fov_to=56, elevation=8, elevation_to=5, azimuth=-8, azimuth_to=4, min_d=8.2, headroom=0.22),
+        cam=dict(fov=60, fov_to=56, elevation=6, elevation_to=4, azimuth=-8, azimuth_to=2, min_d=9.5, headroom=0.22),
+        compose={"see": [{"name": "kid", "at": [-2.2, 0.8, -2.5], "f": [0, "end"]}]},
         sub_shots=[
-            SUB("wide", P([-1.65, 3.0, -3.15], 5.6, 0, w=3.8), 0, "@slack", -8, 2, 8, 5, 60, 56, 8.2, 0.22),
+            SUB("wide", P([-1.65, 0.0, -3.2], 7.0, 0, w=4.2), 0, "@slack", -8, 2, 6, 4, 60, 56, 9.5, 0.22),
         ])
 
     # 07 — Dad: "It only chimes when someone comes home."
@@ -386,6 +388,7 @@ def build(proj_dir: Path) -> None:
                        {"kind": "twitch", "f": "@swallow", "len": 24}]},
         raw={**RAIN, "light": STORM_L, "tags": ["ignore:hero"], "bells": bells([])},
         cam=dict(fov=64, fov_to=68, elevation=2, elevation_to=0, azimuth=152, azimuth_to=142, min_d=6.6, headroom=0.20),
+        compose={"see": [{"name": "kid", "at": [1.8, 0.9, 3.1], "f": [0, "end"]}]},
         sub_shots=[
             SUB("wide", "hero", 0, "@whole", 152, 142, 2, 0, 64, 68, 6.6, 0.20),
         ])
@@ -495,8 +498,9 @@ def build(proj_dir: Path) -> None:
                            {"kind": "expr", "f": "@her", "expr": "worried"},
                            {"kind": "headDrop", "f": "@her", "len": 18}]},
         props=gate_bread,
-        raw={**RAIN, "light": STORM_L, "tags": ["lead:hero"]},
+        raw={**RAIN, "light": STORM_L, "tags": ["lead:hero", "ignore:hero"]},
         cam=dict(fov=56, fov_to=52, elevation=6, elevation_to=4, azimuth=-146, azimuth_to=-136, min_d=4.8, headroom=0.20),
+        compose={"see": [{"name": "kid", "at": [8.1, 0.8, -3.55], "f": [0, "end"]}]},
         sub_shots=[
             SUB("three_quarter", "hero", 0, "@bread", -146, -136, 6, 4, 56, 52, 4.8, 0.20),
         ])
@@ -585,8 +589,9 @@ def build(proj_dir: Path) -> None:
                        {"kind": "expr", "f": "@said", "expr": "excited"}],
               "traveler": [{"kind": "twitch", "f": 0, "len": 40}, {"kind": "expr", "f": 0, "expr": "worried"}]},
         props=gate_bread,
-        raw={**RAIN, "light": STORM_L, "tags": ["lead:hero"]},
+        raw={**RAIN, "light": STORM_L, "tags": ["lead:hero", "ignore:hero"]},
         cam=dict(fov=58, fov_to=52, elevation=6, elevation_to=4, azimuth=-148, azimuth_to=-138, min_d=4.6, headroom=0.20),
+        compose={"see": [{"name": "kid", "at": [8.1, 0.8, -3.55], "f": [0, "end"]}]},
         sub_shots=[
             SUB("three_quarter", "hero", 0, "@realized", -148, -138, 6, 4, 58, 54, 4.6, 0.20),
         ])
@@ -639,7 +644,7 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 24 — "Come on. You're coming home with me."
-    f.shot("24", set_name=GS,
+    f.shot("24", set_name=GS, cut=True,
         card="Outside the gate in the rain: the kid reaches out and invites her home",
         subject="hero", shot="medium", fit=False,
         figs={
@@ -662,9 +667,9 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 25 — she hesitates, then holds on tight and follows
-    f.shot("25", set_name=GS,
+    f.shot("25", set_name=GS, cut=True,
         card="At the gate: the girl hesitates, then grips the kid's hand and steps toward home",
-        subject="traveler", shot="three_quarter", fit=False,
+        subject=P([8.85, 0.0, -5.8], 2.4, 0, w=2.8), shot="three_quarter", fit=False,
         figs={
             "hero": {"at": [8.1, 0.0, -5.95], "facing": face_to([8.1, 0.0, -5.95], GATE_TRAV), "look": "traveler",
                      "keys": [K(0, [8.1, 0.0, -5.95], face_to([8.1, 0.0, -5.95], GATE_TRAV), look="traveler"),
@@ -688,30 +693,35 @@ def build(proj_dir: Path) -> None:
                        {"kind": "expr", "f": "@holds", "expr": "happy"},
                        {"kind": "nod", "f": "@follows", "len": 16}]},
         raw={**RAIN, "light": STORM_L, "tags": ["ignore:hero"]},
-        cam=dict(fov=62, fov_to=58, elevation=5, elevation_to=3, azimuth=104, azimuth_to=96, min_d=5.8, headroom=0.20),
+        cam=dict(fov=62, fov_to=58, elevation=5, elevation_to=3, azimuth=0, azimuth_to=4, min_d=5.8, headroom=0.20),
+        compose={"see": [{"id": "traveler", "f": [0, "@follows"]}]},
         sub_shots=[
-            SUB("three_quarter", "traveler", 0, "@follows", 104, 96, 5, 3, 62, 58, 5.8, 0.20),
+            SUB("three_quarter", P([8.85, 0.0, -5.8], 2.4, 0, w=2.8), 0, "@follows", 0, 4, 5, 3, 62, 58, 5.8, 0.20),
         ])
 
     # 26 — together through the gate, stopping right under the bell
     f.shot("26", set_name=BS, scene=True,
         card="Together they walk back through the gate and cross the square to stop under the belfry",
-        subject=P([3.2, 2.6, -1.0], 4.6, 0, w=6.4), shot="wide", fit=False,
+        subject=P([7.6, 0.0, -0.5], 3.4, 0, w=5.6), shot="wide", fit=False,
         figs={
             "hero": {"at": [8.2, 0.0, -5.7], "facing": 0.0, "look": "traveler",
                      "keys": [K(0, [8.2, 0.0, -5.7], 0, look="traveler"),
                               K("@through", [8.36, 0.0, -4.2], 0),
-                              K("@gate", [8.4, 0.0, -2.9], 0),
+                              K("@gate", [8.42, 0.0, -2.8], 0),
                               K("@We#2", [8.4, 0.0, 1.9], 0),
-                              K("@right", [0.6, 0.0, 1.3], 86),
-                              K("end", [-2.0, 0.0, -2.55], 146, look=[-1.5, 6.3, -3.5])]},
+                              K("@stop", [6.4, 0.0, 1.72], 95),
+                              K("@right", [0.6, 0.0, 1.3], 94),
+                              K("@under", [-0.75, 0.0, 0.1], 132),
+                              K("end", [-2.0, 0.0, -2.55], 150, look=[-1.5, 6.3, -3.5])]},
             "traveler": {"at": [8.76, 0.0, -5.78], "facing": 0.0, "look": "hero",
                          "keys": [K(0, [8.76, 0.0, -5.78], 0, look="hero"),
                                   K("@through", [8.72, 0.0, -4.15], 0),
-                                  K("@gate", [8.76, 0.0, -2.9], 0),
+                                  K("@gate", [8.78, 0.0, -2.8], 0),
                                   K("@We#2", [8.9, 0.0, 2.45], 0),
-                                  K("@right", [1.05, 0.0, 1.45], 86),
-                                  K("end", [-1.55, 0.0, -2.78], 148, look=[-1.5, 6.3, -3.5])]},
+                                  K("@stop", [6.78, 0.0, 2.05], 95),
+                                  K("@right", [0.95, 0.0, 1.42], 94),
+                                  K("@under", [-0.35, 0.0, 0.35], 132),
+                                  K("end", [-1.55, 0.0, -2.78], 150, look=[-1.5, 6.3, -3.5])]},
         },
         acts={"hero": [{"kind": "nod", "f": 0, "len": 18},
                        {"kind": "lookUp", "f": "@stop", "len": 22},
@@ -720,11 +730,14 @@ def build(proj_dir: Path) -> None:
                            {"kind": "lookUp", "f": "@stop", "len": 22},
                            {"kind": "expr", "f": "@stop", "expr": "happy"},
                            {"kind": "twitch", "f": 0, "len": 34}]},
-        raw={"light": STORM_L, "bells": bells([]), "blockProps": [rope_bp()], "tags": ["ignore:hero", "ignore:traveler"]},
-        cam=dict(fov=78, fov_to=74, elevation=16, elevation_to=13, azimuth=0, azimuth_to=-4, min_d=11.0, headroom=0.18),
+        raw={"light": STORM_L, "bells": bells([]), "blockProps": [rope_bp()]},
+        cam=dict(fov=74, fov_to=70, elevation=6, elevation_to=4, azimuth=0, azimuth_to=-4, min_d=9.0, headroom=0.14),
+        compose={"see": [{"name": "gate", "at": [8.4, 1.2, -4.5], "f": [0, "@stop"]},
+                         {"id": "hero", "f": ["@stop", "end"]},
+                         {"id": "traveler", "f": ["@stop", "end"]}]},
         sub_shots=[
-            SUB("wide", P([3.2, 2.6, -1.0], 4.6, 0, w=6.4), 0, "@stop", 0, -4, 16, 13, 78, 74, 11.0, 0.18),
-            SUB("two_shot", "two:hero,traveler", "@stop", "end", 148, 140, 6, 4, 60, 56, 5.2, 0.20, move="cut"),
+            SUB("wide", P([7.6, 0.0, -0.5], 3.4, 0, w=5.6), 0, "@stop", 0, -4, 6, 4, 74, 70, 9.0, 0.14),
+            SUB("medium", "hero", "@stop", "end", 95, 150, 4, 3, 58, 54, 4.8, 0.22, move="cut"),
         ])
 
     # 27 — the rope pulls tight by itself; high above, the bell begins to sway
