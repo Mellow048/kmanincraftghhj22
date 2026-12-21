@@ -4806,6 +4806,21 @@
       "fovTo": 74,
       "min_d": 11.0,
       "headroom": 0.18
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:hero,traveler",
+      "start": "@stop",
+      "end": "end",
+      "azimuth": 148,
+      "azimuthTo": 140,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 60,
+      "fovTo": 56,
+      "min_d": 5.2,
+      "headroom": 0.2,
+      "move": "cut"
      }
     ]
    },
@@ -5099,6 +5114,8 @@
      }
     ],
     "tags": [
+     "ignore:hero",
+     "ignore:traveler",
      "_scene"
     ]
    },
@@ -5165,6 +5182,21 @@
       "fovTo": 56,
       "min_d": 9.0,
       "headroom": 0.22
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:hero,traveler",
+      "start": "@begins",
+      "end": "end",
+      "azimuth": 148,
+      "azimuthTo": 140,
+      "elevation": 5,
+      "elevationTo": 3,
+      "fov": 58,
+      "fovTo": 54,
+      "min_d": 4.8,
+      "headroom": 0.18,
+      "move": "cut"
      }
     ]
    },

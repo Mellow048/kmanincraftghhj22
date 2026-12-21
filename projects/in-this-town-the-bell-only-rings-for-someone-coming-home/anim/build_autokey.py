@@ -720,10 +720,11 @@ def build(proj_dir: Path) -> None:
                            {"kind": "lookUp", "f": "@stop", "len": 22},
                            {"kind": "expr", "f": "@stop", "expr": "happy"},
                            {"kind": "twitch", "f": 0, "len": 34}]},
-        raw={"light": STORM_L, "bells": bells([]), "blockProps": [rope_bp()]},
+        raw={"light": STORM_L, "bells": bells([]), "blockProps": [rope_bp()], "tags": ["ignore:hero", "ignore:traveler"]},
         cam=dict(fov=78, fov_to=74, elevation=16, elevation_to=13, azimuth=0, azimuth_to=-4, min_d=11.0, headroom=0.18),
         sub_shots=[
             SUB("wide", P([3.2, 2.6, -1.0], 4.6, 0, w=6.4), 0, "@stop", 0, -4, 16, 13, 78, 74, 11.0, 0.18),
+            SUB("two_shot", "two:hero,traveler", "@stop", "end", 148, 140, 6, 4, 60, 56, 5.2, 0.20, move="cut"),
         ])
 
     # 27 — the rope pulls tight by itself; high above, the bell begins to sway
@@ -747,6 +748,7 @@ def build(proj_dir: Path) -> None:
         cam=dict(fov=60, fov_to=56, elevation=6, elevation_to=4, azimuth=-10, azimuth_to=0, min_d=9.0, headroom=0.22),
         sub_shots=[
             SUB("three_quarter", P([-1.7, 3.0, -3.1], 5.4, 0, w=3.8), 0, "@begins", -10, 2, 6, 4, 60, 56, 9.0, 0.22),
+            SUB("two_shot", "two:hero,traveler", "@begins", "end", 148, 140, 5, 3, 58, 54, 4.8, 0.18, move="cut"),
         ])
 
     # 28 — BOOM! the bell chimes out over every rooftop
