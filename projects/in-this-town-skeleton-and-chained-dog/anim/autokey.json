@@ -57,7 +57,7 @@
   "01": {
    "set": "cave-mouth-night",
    "cam": {
-    "shot": "three_quarter",
+    "shot": "follow_rear",
     "subject": {
      "targets": [
       "hero"
@@ -115,6 +115,9 @@
      ],
      "stars": 420
     },
+    "tags": [
+     "allow_rear_hook"
+    ],
     "cam": [
      {
       "f": 0,
@@ -325,6 +328,10 @@
      ],
      "stars": 420
     },
+    "tags": [
+     "empty_beat",
+     "exit:hero@0-18"
+    ],
     "cam": [
      {
       "f": 0,
@@ -356,9 +363,6 @@
       "fov": 58,
       "ease": "inOut"
      }
-    ],
-    "tags": [
-     "exit:hero@0-18"
     ]
    },
    "compose": {
@@ -7388,7 +7392,7 @@
   "31": {
    "set": "village-tree-night",
    "cam": {
-    "shot": "medium",
+    "shot": "over_shoulder",
     "subject": "two:hero,dog",
     "headroom": 0.19,
     "min_d": 3.2

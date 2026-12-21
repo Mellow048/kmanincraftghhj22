@@ -143,12 +143,13 @@ def build_autokey(proj_dir: Path) -> None:
     # =========================================================================
     # [01] Frame 0 INSIDE dark cavern w/ waterfall looking NORTH straight out at the glowing village!
     sb.add_shot(
-        "01", set_name="cave-mouth-night", subject={"targets": ["hero"], "at": CM["distant_lights"]}, shot="three_quarter",
+        "01", set_name="cave-mouth-night", subject={"targets": ["hero"], "at": CM["distant_lights"]}, shot="follow_rear",
         card="hook: inside organic rocky cavern + waterfall, skeleton walks toward glowing village framed in mouth",
         figs={"hero": walk_path([CM["hero_deep"], CM["hero_lip"]], speed=0.085, facing=180)},
         acts={"hero": [{"kind": "nod", "f": 14, "n": 1}]},
         raw={
             "sky": NIGHT_SKY,
+            "tags": ["allow_rear_hook"],
             "cam": cam2([0.6, 2.2, 7.6], [0.0, 1.3, -12.0], 62, [0.5, 2.0, 5.4], [0.0, 1.35, -13.0], 58),
         },
     )
@@ -171,6 +172,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "point", "f": 8, "len": 26, "target": CM["distant_lights"]}]},
         raw={
             "sky": NIGHT_SKY,
+            "tags": ["empty_beat"],
             "cam": cam2([-2.2, 2.8, -1.5], [1.6, 1.2, -14.0], 62, [-1.9, 2.5, -2.2], [2.0, 1.2, -14.5], 58),
         },
     )
@@ -736,7 +738,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
     sb.add_shot(
-        "31", set_name="village-tree-night", cut=True, subject="two:hero,dog", shot="medium",
+        "31", set_name="village-tree-night", cut=True, subject="two:hero,dog", shot="over_shoulder",
         card="pour pile: skeleton lifts & tilts the REAL chest 82° pouring 9 bones onto the grass!",
         figs={
             "hero": {"at": [-2.1, 0.0, 4.3], "facing": face([-2.1, 0.0, 4.3], VP["dog_spot"]), "look": "dog"},
