@@ -143,7 +143,7 @@ def build_autokey(proj_dir: Path) -> None:
     # =========================================================================
     # [01] Front wide shot of dark cave mouth (ZERO houses!) -> cut at @until to inside-cave glowing village reveal!
     sb.add_shot(
-        "01", set_name="cave-mouth-night", subject={"targets": ["hero"], "at": CM["distant_lights"]}, shot="wide",
+        "01", set_name="cave-mouth-night", subject={"targets": ["hero"], "at": [0.0, 1.75, 0.4]}, shot="wide",
         card="hook: 00:00 front wide shot of dark cave mouth (no houses), cut at @until to inside-cave glowing village reveal",
         figs={"hero": walk_path([CM["hero_deep"], CM["hero_lip"]], speed=0.085, facing=180)},
         acts={"hero": [{"kind": "nod", "f": 14, "n": 1}]},
@@ -361,7 +361,7 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["airborne:dog@0-60"],
             "items": [{"item": "bone", "from": [_cx, 0.12, _cz], "land": [_cx, 0.12, _cz], "f": 0}],
             "bursts": [{"f": 6, "at": [-2.4, 0.95, 3.3], "colors": ["#ffd84d", "#ff8fa3", "#ffffff"], "n": 10, "speed": 1.6}],
-            "cam": cam2([-1.6, 2.35, 9.0], [-2.55, 0.65, 3.25], 54, [-2.1, 2.15, 8.2], [-2.55, 0.65, 3.25], 50),
+            "cam": cam2([-6.0, 2.7, 5.0], [-2.45, 0.65, 3.25], 54, [-5.2, 2.4, 4.6], [-2.45, 0.65, 3.25], 50),
         },
     )
     sb.add_shot(
@@ -577,7 +577,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
     # [22] Front non-POV establishing shot of skeleton running w/ chest -> hard cut to skeleton 1ST-PERSON POV trip!
     sb.add_shot(
-        "22", set_name="village-tree-night", cut=True, subject="hero", shot="closeup",
+        "22", set_name="village-tree-night", cut=True, subject={"at": [-1.5, 0.55, 4.7]}, shot="closeup",
         card="trip sequence: front 3/4 non-POV shows WHO runs w/ chest -> cut to skeleton POV tripping sharply & spilling bones!",
         figs={
             "hero": {
@@ -602,7 +602,6 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "pov": [{"actor": "hero", "f0": "@tripped", "f1": 999}],
             "tethers": leash(),
-            "tags": ["ignore:hero"],
             "shake": [{"f": "@tripped", "amp": 0.24, "len": 10}, {"f": "@dropped", "amp": 0.28, "len": 10}],
             "chests": [
                 real_chest(
@@ -630,9 +629,9 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "bursts": [{"f": "@dropped", "at": [-1.8, 0.25, 4.8], "colors": ["#a0805a", "#d0c4a4", "#6e563a"], "n": 16, "speed": 2.2}],
             "cam": [
-                # Non-POV front 3/4 establishing shot first so viewer clearly sees WHO tripped!
-                {"f": 0, "pos": [-2.2, 1.85, 8.1], "look": [-5.4, 1.15, 4.8], "fov": 56, "ease": "linear"},
-                {"f": "@tripped-1", "pos": [-1.6, 1.75, 7.6], "look": [-3.4, 1.15, 4.8], "fov": 52, "ease": "linear"},
+                # Non-POV front 3/4 establishing shot first so viewer clearly sees WHO tripped + chest!
+                {"f": 0, "pos": [-1.2, 2.05, 10.6], "look": [-3.0, 1.05, 4.8], "fov": 68, "ease": "linear"},
+                {"f": "@tripped-1", "pos": [-1.0, 1.9, 9.6], "look": [-2.4, 0.95, 4.8], "fov": 64, "ease": "linear"},
                 # Hard cut into skeleton 1st-person POV on trip!
                 {"f": "@tripped", "pos": [-3.35, 1.58, 4.8], "look": [-1.2, 0.85, 4.8], "fov": 66, "ease": "inOut", "cut": True},
                 {"f": "@tripped+7", "pos": [-3.05, 0.92, 4.78], "look": [-1.35, 0.15, 4.74], "fov": 68, "ease": "inOut"},
@@ -672,11 +671,11 @@ def build_autokey(proj_dir: Path) -> None:
                 {"item": "bone", "from": [-1.25, 0.10, 5.05], "land": [-1.25, 0.10, 5.05], "f": 0},
                 {"item": "bone", "from": [-1.5, 0.56, 4.7], "land": [-1.5, 0.56, 4.7], "f": 0},
             ],
-            "worldMarks": [{"at": [5.8, 3.1, 5.0], "text": "?", "color": "#ff6655", "scale": 1.35, "from": 20}],
+            "worldMarks": [{"at": [5.8, 3.1, 5.0], "text": "?", "color": "#ff6655", "scale": 1.35, "from": 16}],
             "cam": [
-                {"f": 0, "pos": [-2.55, 1.55, 8.9], "look": [-2.65, 0.52, 4.75], "fov": 54, "ease": "linear"},
-                {"f": 17, "pos": [-2.45, 1.45, 8.5], "look": [-2.65, 0.50, 4.75], "fov": 52, "ease": "linear"},
-                {"f": 18, "pos": [2.6, 1.55, 9.2], "look": [5.8, 1.85, 5.0], "fov": 56, "ease": "linear", "cut": True},
+                {"f": 0, "pos": [-2.6, 1.6, 9.2], "look": [-2.8, 0.52, 4.75], "fov": 56, "ease": "linear"},
+                {"f": 13, "pos": [-2.45, 1.48, 8.6], "look": [-2.7, 0.50, 4.75], "fov": 54, "ease": "linear"},
+                {"f": 14, "pos": [2.6, 1.55, 9.2], "look": [5.8, 1.85, 5.0], "fov": 56, "ease": "linear", "cut": True},
                 {"f": "end", "pos": [3.5, 1.45, 7.6], "look": [5.8, 1.85, 5.0], "fov": 44, "ease": "linear"},
             ],
         },
@@ -701,22 +700,22 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "tethers": leash(),
             "chests": [real_chest([-2, 0, 4], facing="south", open_k=0.85, pos=[[0, [-1.5, 0.0, 4.7]]])],
-            "cam": cam2([-14.5, 2.4, 2.0], [-6.2, 1.15, 2.0], 62, [-11.8, 2.1, -0.4], [-5.3, 1.0, 0.6], 58),
+            "cam": cam2([-15.8, 2.6, 3.6], [-5.4, 1.15, 3.8], 68, [-12.8, 2.2, 0.8], [-5.4, 1.05, 0.6], 60),
         },
     )
     # [25] 00:57 "Heavy footsteps stopped. The golem peeked behind the tree." -> TRUE GOLEM 1ST-PERSON POV!
     sb.add_shot(
-        "25", set_name="village-tree-night", cut=True, subject={"at": [-4.5, 1.2, 2.2]}, shot="medium",
+        "25", set_name="village-tree-night", cut=True, subject={"at": [-4.4, 1.1, 2.6]}, shot="medium",
         sub_shots=[
-            {"shot": "medium", "subject": {"at": [-4.5, 1.2, 2.2]}, "start": 0, "end": "@peeked"},
-            {"shot": "medium", "subject": {"at": [-5.4, 1.0, 0.25]}, "start": "@peeked", "end": "end"},
+            {"shot": "medium", "subject": {"at": [-4.4, 1.1, 2.6]}, "start": 0, "end": "@peeked"},
+            {"shot": "medium", "subject": {"at": [-5.8, 1.0, 0.8]}, "start": "@peeked", "end": "end"},
         ],
-        card="golem POV footsteps & peek: heavy stomping POV bob rounding wall corner -> abrupt stop -> slow menacing lean past oak trunk!",
+        card="golem POV footsteps & peek: heavy stomping POV bob in open lane -> abrupt stop -> slow menacing peek past oak trunk!",
         figs={
             "hero": {"at": VP["tree_perch"], "facing": 0},
             "dog": {"at": "prev", "facing": 30},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path([[-1.6, 0.0, 3.8], [-2.8, 0.0, 1.5], [-3.3, 0.0, 0.9]], speed=0.09, facing=115, look=VP["tree_hide"]),
+            "golem": walk_path([[-2.4, 0.0, 5.2], [-3.2, 0.0, 4.6], [-3.8, 0.0, 4.2]], speed=0.06, facing=135, look=VP["tree_hide"]),
         },
         acts={
             "golem": [{"kind": "headShake", "f": "@peeked+10", "len": 22}],
@@ -726,16 +725,16 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "pov": [{"actor": "golem", "f0": 0, "f1": 999}],
             "tethers": leash(),
-            "tags": ["airborne:hero@0-999", "ignore:golem", "ignore:hero"],
+            "tags": ["empty_beat", "airborne:hero@0-999", "ignore:golem", "ignore:hero"],
             "shake": [{"f": 10, "amp": 0.14, "len": 6}, {"f": 28, "amp": 0.14, "len": 6}, {"f": "@stopped", "amp": 0.18, "len": 5}],
             "chests": [real_chest([-2, 0, 4], facing="south", open_k=0.85, pos=[[0, [-1.5, 0.0, 4.7]]])],
             "cam": [
-                {"f": 0, "pos": [-1.8, 2.35, 3.6], "look": [-4.4, 1.35, 2.2], "fov": 62, "ease": "linear"},
-                {"f": 10, "pos": [-2.15, 2.18, 2.95], "look": [-4.5, 1.32, 2.0], "fov": 62, "ease": "linear"},
-                {"f": 20, "pos": [-2.55, 2.38, 2.25], "look": [-4.6, 1.28, 1.7], "fov": 60, "ease": "linear"},
-                {"f": "@stopped", "pos": [-2.95, 2.28, 1.55], "look": [-4.75, 1.18, 1.35], "fov": 58, "ease": "inOut"},
-                {"f": "@peeked", "pos": [-3.05, 2.28, 1.42], "look": [-4.95, 1.12, 1.0], "fov": 56, "ease": "inOut"},
-                {"f": "end", "pos": [-3.4, 2.3, 0.72], "look": [-5.4, 1.0, 0.25], "fov": 60, "ease": "inOut"},
+                {"f": 0, "pos": [-2.2, 2.15, 5.8], "look": [-4.4, 1.15, 2.6], "fov": 62, "ease": "linear"},
+                {"f": 14, "pos": [-2.55, 2.05, 5.3], "look": [-4.6, 1.12, 2.4], "fov": 62, "ease": "linear"},
+                {"f": 28, "pos": [-2.95, 2.22, 4.8], "look": [-4.8, 1.08, 2.2], "fov": 60, "ease": "linear"},
+                {"f": "@stopped", "pos": [-3.3, 2.12, 4.4], "look": [-5.1, 1.05, 1.8], "fov": 58, "ease": "linear"},
+                {"f": "@peeked", "pos": [-3.4, 2.12, 4.25], "look": [-5.5, 1.02, 1.3], "fov": 56, "ease": "linear"},
+                {"f": "end", "pos": [-3.75, 2.1, 3.65], "look": [-5.8, 1.0, 0.8], "fov": 60, "ease": "linear"},
             ],
         },
     )
