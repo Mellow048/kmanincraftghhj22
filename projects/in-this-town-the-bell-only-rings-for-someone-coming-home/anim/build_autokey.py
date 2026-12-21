@@ -200,18 +200,18 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 02 — the bell hangs high over the whole square
-    f.shot("02", set_name=D,
+    f.shot("02", set_name=D, cut=True,
         card="Big bronze bell hangs high in the open timber belfry above the square",
-        subject=P([-1.55, 4.4, -3.35], 5.2, 0, w=4.2), shot="low_angle", fit=False,
+        subject=P([-1.55, 3.9, -3.35], 3.0, 0, w=2.4), shot="low_angle", fit=False,
         figs={"hero": {"at": hero_tug, "facing": face_to(hero_tug, bell_pt), "look": bell_pt}},
         acts={"hero": [{"kind": "point", "f": "@hangs", "target": bell_pt, "len": 34},
                        {"kind": "lookUp", "f": 0, "len": 40},
                        {"kind": "expr", "f": "@hangs", "expr": "worried"}]},
         raw={"light": DAY_L, "bells": bells([]), "blockProps": [rope_bp()], "tags": ["ignore:hero", "block_ecu"]},
-        cam=dict(fov=58, fov_to=54, elevation=-6, elevation_to=-4, azimuth=-10, azimuth_to=4,
-                 min_d=8.4, headroom=0.22),
+        cam=dict(fov=58, fov_to=54, elevation=-5, elevation_to=-8, azimuth=-10, azimuth_to=4,
+                 min_d=7.6, headroom=0.20),
         sub_shots=[
-            SUB("low_angle", P([-1.55, 4.5, -3.35], 5.0, 0, w=4.0), 0, "@hangs", -10, 0, -6, -4, 58, 54, 8.4, 0.22),
+            SUB("low_angle", P([-1.55, 3.9, -3.35], 3.0, 0, w=2.4), 0, "@hangs", -10, 4, -5, -8, 58, 54, 7.6, 0.20),
         ])
 
     # 03 — Dad runs the bakery right below it; the kid is his only kid
@@ -342,9 +342,9 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 09 — every single night the bell stays silent
-    f.shot("09", set_name=BS, scene=True,
+    f.shot("09", set_name=BS, scene=True, cut=True,
         card="Night square: the dark belfry bell hangs silent under the night sky",
-        subject=P([-1.6, 3.0, -3.15], 5.8, 0, w=4.0), shot="high_angle", fit=False,
+        subject=P([-1.6, 0.0, -3.15], 7.3, 0, w=4.4), shot="wide", fit=False,
         figs={"hero": {"at": [-2.1, 0.0, -2.5], "facing": face_to(hero_tug, bell_pt), "look": bell_pt},
               "dad": {"at": [0.2, 0.0, 0.6], "facing": face_to([0.2, 0.0, 0.6], bell_pt), "look": bell_pt}},
         acts={"hero": [{"kind": "lookUp", "f": 0, "len": 44},
@@ -352,9 +352,10 @@ def build(proj_dir: Path) -> None:
                        {"kind": "expr", "f": "@night", "expr": "sad"}],
               "dad": [{"kind": "sigh", "f": "@silent", "len": 24}, {"kind": "expr", "f": 0, "expr": "sad"}]},
         raw={"light": NIGHT_L, "bells": bells([]), "tags": ["ignore:hero", "ignore:dad"], "blockProps": [rope_bp()]},
-        cam=dict(fov=60, fov_to=56, elevation=8, elevation_to=5, azimuth=-8, azimuth_to=4, min_d=8.4, headroom=0.22),
+        cam=dict(fov=62, fov_to=58, elevation=6, elevation_to=4, azimuth=-8, azimuth_to=4,
+                 min_d=10.5, headroom=0.24),
         sub_shots=[
-            SUB("high_angle", P([-1.6, 3.0, -3.15], 5.8, 0, w=4.0), 0, "@silent", -8, 0, 8, 5, 60, 56, 8.4, 0.22),
+            SUB("wide", P([-1.6, 0.0, -3.15], 7.3, 0, w=4.4), 0, "@silent", -8, 4, 6, 4, 62, 58, 10.5, 0.24),
         ])
 
     # 10 — warm loaf from the oven; a quiet wish
@@ -550,9 +551,9 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 20 — look up at the dark belfry, then back at her
-    f.shot("20", set_name=BS, scene=True,
+    f.shot("20", set_name=BS, scene=True, cut=True,
         card="At the storm-dark gate: the kid looks up toward the belfry, then back at the girl",
-        subject="hero", shot="medium", fit=False,
+        subject=P([8.1, 0.0, -3.55], 1.55, 0, w=1.4), shot="medium", fit=False,
         figs={
             "hero": {"at": GATE_HERO, "facing": 150.0, "look": [-1.5, 6.4, -3.5],
                      "keys": [K(0, GATE_HERO, 148, look=[-1.5, 6.4, -3.5]),
@@ -567,10 +568,11 @@ def build(proj_dir: Path) -> None:
               "traveler": [{"kind": "twitch", "f": 0, "len": 44},
                            {"kind": "expr", "f": 0, "expr": "sad"}]},
         props=gate_bread,
-        raw={**RAIN, "light": STORM_L, "tags": ["lead:hero", "ignore:traveler"]},
-        cam=dict(fov=62, fov_to=58, elevation=6, elevation_to=4, azimuth=0, azimuth_to=8, min_d=4.6, headroom=0.20),
+        raw={**RAIN, "light": STORM_L, "tags": ["lead:hero", "ignore:hero", "ignore:traveler"]},
+        compose={"see": [{"name": "kid", "at": [8.1, 0.8, -3.55], "f": [0, "end"]}]},
+        cam=dict(fov=62, fov_to=58, elevation=5, elevation_to=3, azimuth=6, azimuth_to=-6, min_d=3.8, headroom=0.20),
         sub_shots=[
-            SUB("medium", "hero", 0, "@back", 0, 8, 6, 4, 62, 58, 4.6, 0.20),
+            SUB("medium", P([8.1, 0.0, -3.55], 1.55, 0, w=1.4), 0, "@back", 6, -6, 5, 3, 62, 58, 3.8, 0.20),
         ])
 
     # 21 — the realization
@@ -913,9 +915,9 @@ def build(proj_dir: Path) -> None:
         ])
 
     # 33 — now the gate never leaves anyone out in the cold
-    f.shot("33", set_name=DA, scene=True,
+    f.shot("33", set_name=DA, scene=True, cut=True,
         card="Golden dawn at the town gate: the kid, the girl and Dad stand together in the open gateway",
-        subject=P([8.5, 1.45, -2.4], 2.7, 0, w=4.2), shot="wide", fit=False,
+        subject=P([8.5, 0.0, -3.3], 2.0, 0, w=2.8), shot="wide", fit=False,
         figs={
             "hero": {"at": [8.05, 0.0, -3.55], "facing": -6.0, "look": "cam",
                      "keys": [K(0, [8.05, 0.0, -3.55], -6, look="cam"),
@@ -936,15 +938,15 @@ def build(proj_dir: Path) -> None:
                              {"kind": "hold", "f": 0, "item": "bread", "len": 50}]},
         props=[held("bread", "neighbor-b")],
         raw={"light": DAWN_L, "bells": bells([])},
-        cam=dict(fov=60, fov_to=56, elevation=6, elevation_to=4, azimuth=-4, azimuth_to=4, min_d=7.4, headroom=0.22),
+        cam=dict(fov=58, fov_to=54, elevation=5, elevation_to=3, azimuth=-6, azimuth_to=4, min_d=6.2, headroom=0.22),
         sub_shots=[
-            SUB("wide", P([8.5, 1.45, -2.4], 2.7, 0, w=4.2), 0, "@anyone", -4, 4, 6, 4, 60, 56, 7.4, 0.22),
+            SUB("wide", P([8.5, 0.0, -3.3], 2.0, 0, w=2.8), 0, "@anyone", -6, 4, 5, 3, 58, 54, 6.2, 0.22),
         ])
 
     # 34 — and the bell chimes every time someone comes home
-    f.shot("34", set_name=DA, scene=True,
+    f.shot("34", set_name=DA, scene=True, cut=True,
         card="Golden dawn ending: the great bell swings and chimes over the kid and the girl under the belfry",
-        subject=P([-1.55, 3.25, -3.15], 5.6, 0, w=4.6), shot="wide", fit=False,
+        subject=P([-1.55, 0.0, -3.25], 7.2, 0, w=4.8), shot="wide", fit=False,
         figs={
             "hero": {"at": [-2.0, 0.0, -2.55], "facing": 8.0, "look": "cam"},
             "traveler": {"at": [-1.45, 0.0, -2.8], "facing": -10.0, "look": "cam"},
@@ -958,11 +960,14 @@ def build(proj_dir: Path) -> None:
                            {"kind": "expr", "f": "@home", "expr": "happy_tears"},
                            {"kind": "nod", "f": "@home", "len": 20}]},
         raw={"light": DAWN_L, "bells": bells([6, 14, 22, 30, 38, 46, 54, 62, 70, 78, 86]),
+             "tags": ["ignore:hero", "ignore:traveler"],
              "blockProps": [rope_bp([(0, [3, 0, 2]), ("@chimes", [-5, 0, -4]), ("@comes", [4, 0, 3]), ("end", [0, 0, 0])])],
-             "fadeBlack": [[0, 0.0], ["end-24", 0.0], ["end", 1.0]]},
-        cam=dict(fov=60, fov_to=56, elevation=5, elevation_to=3, azimuth=-8, azimuth_to=4, min_d=9.2, headroom=0.22),
+             "fadeBlack": [[0, 0.0], ["end-24", 0.0], ["end", 0.65]]},
+        compose={"see": [{"name": "kid", "at": [-2.0, 0.8, -2.55], "f": [0, "end"]},
+                         {"name": "girl", "at": [-1.45, 0.8, -2.8], "f": [0, "end"]}]},
+        cam=dict(fov=64, fov_to=60, elevation=5, elevation_to=3, azimuth=8, azimuth_to=-2, min_d=10.0, headroom=0.24),
         sub_shots=[
-            SUB("wide", P([-1.55, 3.25, -3.15], 5.6, 0, w=4.6), 0, "@home", -8, 2, 5, 3, 60, 56, 9.2, 0.22),
+            SUB("wide", P([-1.55, 0.0, -3.25], 7.2, 0, w=4.8), 0, "@home", 8, -2, 5, 3, 64, 60, 10.0, 0.24),
         ])
 
     f.write(proj_dir)
