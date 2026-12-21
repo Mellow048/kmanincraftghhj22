@@ -5,3 +5,4 @@ Do **NOT** clone these emotional architectures with renamed characters:
 - *"Monster village / everyone runs away from creeper / never look at enderman parent"* (already hit — study their craft, write fresh hooks!).
 - *"Everyone gets X except me"* (already used in *Flower*).
 - *"Skeleton exits cave at night and rescues chained dog from village party"* (used in `in-this-town-skeleton-and-chained-dog`).
+- *"Sell everything for a golden apple to cure a zombie librarian"* (used in `the-player-who-sold-everything-for-a-zombie`, Film #4 server-lore).

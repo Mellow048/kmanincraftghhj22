@@ -68,4 +68,7 @@ Sam, a generous player on a survival server, sells every diamond he owns — his
 - [26] Establishing goodbye: all four wave and thumbs-up in the sunlit plaza with gold confetti bursts and the "Subscribed" end toast at frame 14.
 
 ## Final Render
-- Pending final CI render.
+- CI run `50755173841` (workflow `render-chunked-tts.yml`, `audit_only=false`, `skip_qwen=true`, `engine=edge`) completed **success** on all jobs: prepare (TTS/mix/stage/gate/preflight/test_direction/typecheck/smoke/thumbnail) + 11 parallel frame chunks + join/publish.
+- MP4: `https://github.com/Mellow048/kmanincraftghhj22/releases/download/render-85/ThePlayerWhoSoldEverythingForAZombie.mp4` (1080x1920, 47.96 MB, 1977 frames, 65.9 s). Run: `https://github.com/Mellow048/kmanincraftghhj22/actions/runs/50755173841`.
+- Artifact `ThePlayerWhoSoldEverythingForAZombie-mp4` retained on the run; audit artifact `audit-ThePlayerWhoSoldEverythingForAZombie` includes all 31 smoke sheets (26/26 shots covered, 123 frames, 0 blank/solid tiles).
+- Thumbnail: `thumbnails/thumb_the_player_who_sold_everything_for_a_zombie.png` (1080x1920, frame 95, "SOLD EVERYTHING / FOR A ZOMBIE").
