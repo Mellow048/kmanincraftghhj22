@@ -1466,10 +1466,10 @@ def build_autokey(proj_dir: Path) -> None:
         subject="group:sam,kai,nora,librarian",
         shot="wide",
         figs={
-            "sam": actor([-8.55, 0.0, 2.5], 0.0, tag="Sam", keys=[
-                {"f": 0, "at": [-8.55, 0.0, 2.5], "facing": -22.0},
-                {"f": "@cheered", "at": [-8.5, 0.0, 2.42], "facing": 0.0},
-                {"f": "end", "at": [-8.5, 0.0, 2.42], "facing": 4.0},
+            "sam": actor([-7.95, 0.0, 2.65], 0.0, tag="Sam", keys=[
+                {"f": 0, "at": [-7.95, 0.0, 2.65], "facing": -22.0},
+                {"f": "@cheered", "at": [-7.92, 0.0, 2.58], "facing": 0.0},
+                {"f": "end", "at": [-7.92, 0.0, 2.58], "facing": 4.0},
             ]),
             "kai": actor([-7.3, 0.0, 3.0], -12.0, tag="Kai"),
             "nora": actor([-9.85, 0.0, 3.0], 12.0, tag="Nora"),
