@@ -211,7 +211,8 @@ def build(proj_dir: Path) -> None:
         cam=dict(fov=58, fov_to=54, elevation=-5, elevation_to=-8, azimuth=-10, azimuth_to=4,
                  min_d=7.6, headroom=0.20),
         sub_shots=[
-            SUB("low_angle", P([-1.55, 3.9, -3.35], 3.0, 0, w=2.4), 0, "@hangs", -10, 4, -5, -8, 58, 54, 7.6, 0.20),
+            SUB("hold", P([-1.55, 3.9, -3.35], 3.0, 0, w=2.4), 0, "@belfry", -10, -4, -5, -6, 58, 56, 7.6, 0.20),
+            SUB("hold", P([-1.55, 3.9, -3.35], 3.0, 0, w=2.4), "@belfry", "end", 6, 14, -7, -9, 58, 54, 7.6, 0.20),
         ])
 
     # 03 — Dad runs the bakery right below it; the kid is his only kid

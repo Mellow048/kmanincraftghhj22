@@ -301,7 +301,7 @@
     "min_d": 7.6,
     "shots": [
      {
-      "shot": "low_angle",
+      "shot": "hold",
       "subject": {
        "at": [
         -1.55,
@@ -313,11 +313,34 @@
        "w": 2.4
       },
       "start": 0,
-      "end": "@hangs",
+      "end": "@belfry",
       "azimuth": -10,
-      "azimuthTo": 4,
+      "azimuthTo": -4,
       "elevation": -5,
-      "elevationTo": -8,
+      "elevationTo": -6,
+      "fov": 58,
+      "fovTo": 56,
+      "min_d": 7.6,
+      "headroom": 0.2
+     },
+     {
+      "shot": "hold",
+      "subject": {
+       "at": [
+        -1.55,
+        3.9,
+        -3.35
+       ],
+       "h": 3.0,
+       "facing": 0.0,
+       "w": 2.4
+      },
+      "start": "@belfry",
+      "end": "end",
+      "azimuth": 6,
+      "azimuthTo": 14,
+      "elevation": -7,
+      "elevationTo": -9,
       "fov": 58,
       "fovTo": 54,
       "min_d": 7.6,
@@ -484,7 +507,7 @@
       "name": "target",
       "f": [
        0,
-       "@hangs"
+       "@belfry"
       ]
      }
     ]
