@@ -602,7 +602,7 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "pov": [{"actor": "hero", "f0": "@tripped", "f1": 999}],
             "tethers": leash(),
-            "tags": ["occluded:golem@34-68"],
+            "tags": ["ignore:golem@34-68"],
             "shake": [{"f": "@tripped", "amp": 0.24, "len": 10}, {"f": "@dropped", "amp": 0.28, "len": 10}],
             "chests": [
                 real_chest(
@@ -631,8 +631,8 @@ def build_autokey(proj_dir: Path) -> None:
             "bursts": [{"f": "@dropped", "at": [-1.8, 0.25, 4.8], "colors": ["#a0805a", "#d0c4a4", "#6e563a"], "n": 16, "speed": 2.2}],
             "cam": [
                 # Non-POV front 3/4 establishing shot first so viewer clearly sees WHO tripped + chest!
-                {"f": 0, "pos": [-1.2, 2.05, 10.6], "look": [-3.0, 1.05, 4.8], "fov": 68, "ease": "linear"},
-                {"f": "@tripped-1", "pos": [-1.0, 1.9, 9.6], "look": [-2.4, 0.95, 4.8], "fov": 64, "ease": "linear"},
+                {"f": 0, "pos": [-2.4, 2.05, 11.4], "look": [-3.8, 1.05, 4.8], "fov": 70, "ease": "linear"},
+                {"f": "@tripped-1", "pos": [-1.2, 1.9, 9.8], "look": [-2.4, 0.95, 4.8], "fov": 64, "ease": "linear"},
                 # Hard cut into skeleton 1st-person POV on trip!
                 {"f": "@tripped", "pos": [-3.35, 1.58, 4.8], "look": [-1.2, 0.85, 4.8], "fov": 66, "ease": "inOut", "cut": True},
                 {"f": "@tripped+7", "pos": [-3.05, 0.92, 4.78], "look": [-1.35, 0.15, 4.74], "fov": 68, "ease": "inOut"},
