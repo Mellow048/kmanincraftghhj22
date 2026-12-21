@@ -300,7 +300,7 @@ def build_autokey(proj_dir: Path) -> None:
         "11", set_name="village-tree-night", subject="two:hero,dog", shot="medium",
         card="gift: skeleton pulls a bone from his arm and tosses it to the chained dog",
         figs={"hero": {"at": VP["hero_pinned"], "facing": 60, "look": "dog"}, "dog": {"at": "prev", "facing": -65, "look": "hero"}, **party_cast_figs()},
-        acts={"hero": [{"kind": "present", "f": "@tossed", "len": 22, "target": [-2.4, 0.65, 3.3]}], "dog": [{"kind": "bounce", "f": "@tossed", "len": 20}], **party_dance_acts()},
+        acts={"hero": [{"kind": "duck", "f": 0, "len": 6}, {"kind": "present", "f": "@tossed", "len": 22, "target": [-2.4, 0.65, 3.3]}], "dog": [{"kind": "bounce", "f": "@tossed", "len": 20}], **party_dance_acts()},
         props=[{"id": "arm-bone", "item": "bone", "heldBy": "hero"}],
         raw={
             "sky": VILLAGE_SKY,
@@ -389,9 +389,14 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "chests": [real_chest([0, 0, -1], facing="south", open_k=[[0, 0.92]])],
             "items": [
-                {"item": "bone", "from": [0.32, 0.62, -0.52], "land": [0.32, 0.62, -0.52], "f": 0},
-                {"item": "bone", "from": [0.64, 0.66, -0.46], "land": [0.64, 0.66, -0.46], "f": 0},
-                {"item": "bone", "from": [0.48, 0.72, -0.58], "land": [0.48, 0.72, -0.58], "f": 0},
+                {"item": "bone", "from": [0.22, 0.58, -0.56], "land": [0.22, 0.58, -0.56], "f": 0},
+                {"item": "bone", "from": [0.42, 0.64, -0.48], "land": [0.42, 0.64, -0.48], "f": 0},
+                {"item": "bone", "from": [0.60, 0.60, -0.54], "land": [0.60, 0.60, -0.54], "f": 0},
+                {"item": "bone", "from": [0.76, 0.66, -0.44], "land": [0.76, 0.66, -0.44], "f": 0},
+                {"item": "bone", "from": [0.34, 0.72, -0.58], "land": [0.34, 0.72, -0.58], "f": 0},
+                {"item": "bone", "from": [0.54, 0.74, -0.52], "land": [0.54, 0.74, -0.52], "f": 0},
+                {"item": "bone", "from": [0.68, 0.76, -0.58], "land": [0.68, 0.76, -0.58], "f": 0},
+                {"item": "bone", "from": [0.46, 0.80, -0.46], "land": [0.46, 0.80, -0.46], "f": 0},
             ],
             "cam": cam2([1.6, 2.3, 5.4], [-0.8, 1.0, -0.3], 60, [1.4, 2.15, 5.1], [-0.85, 0.95, -0.3], 58),
         },
@@ -426,7 +431,7 @@ def build_autokey(proj_dir: Path) -> None:
             "v2": {"at": VP["party_v2"], "facing": 40},
             "p1": {"at": VP["party_p1"], "facing": -20},
             "p2": {"at": VP["party_p2"], "facing": 25},
-            "golem": {"at": VP["party_golem"], "facing": 85, "look": "dog"},
+            "golem": walk_path([VP["party_golem"], [10.4, 0.0, 4.9]], speed=0.075, facing=85, look="dog"),
         },
         acts={
             "golem": [{"kind": "headDrop", "f": 8, "len": 28}],
@@ -438,7 +443,7 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "tethers": leash(),
             "items": [{"item": "bone", "from": [-2.45, 0.12, 3.25], "land": [-2.45, 0.12, 3.25], "f": 0}],
-            "cam": cam2([8.8, 1.8, 8.8], [11.2, 1.8, 3.0], 50, [8.2, 1.75, 7.8], [11.0, 1.8, 3.0], 46),
+            "cam": cam2([8.8, 1.8, 9.6], [10.6, 1.8, 4.2], 50, [8.2, 1.75, 8.8], [10.4, 1.8, 4.6], 48),
         },
     )
     sb.add_shot(
@@ -633,10 +638,14 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["airborne:hero@0-999", "ignore:hero", "ignore:golem", "ignore:dog"],
             "chests": [real_chest([-2, 0, 4], facing="south", open_k=0.92, pos=[[0, [-1.5, 0.0, 4.7]]])],
             "items": [
-                {"item": "bone", "from": [-1.65, 0.56, 4.68], "land": [-1.65, 0.56, 4.68], "f": 0},
-                {"item": "bone", "from": [-1.35, 0.62, 4.62], "land": [-1.35, 0.62, 4.62], "f": 0},
-                {"item": "bone", "from": [-1.85, 0.12, 5.2], "land": [-1.85, 0.12, 5.2], "f": 0},
-                {"item": "bone", "from": [-1.25, 0.12, 5.1], "land": [-1.25, 0.12, 5.1], "f": 0},
+                {"item": "bone", "from": [-1.72, 0.56, 4.68], "land": [-1.72, 0.56, 4.68], "f": 0},
+                {"item": "bone", "from": [-1.52, 0.64, 4.62], "land": [-1.52, 0.64, 4.62], "f": 0},
+                {"item": "bone", "from": [-1.32, 0.60, 4.70], "land": [-1.32, 0.60, 4.70], "f": 0},
+                {"item": "bone", "from": [-1.62, 0.72, 4.58], "land": [-1.62, 0.72, 4.58], "f": 0},
+                {"item": "bone", "from": [-1.42, 0.74, 4.66], "land": [-1.42, 0.74, 4.66], "f": 0},
+                {"item": "bone", "from": [-1.92, 0.12, 5.2], "land": [-1.92, 0.12, 5.2], "f": 0},
+                {"item": "bone", "from": [-1.45, 0.12, 5.3], "land": [-1.45, 0.12, 5.3], "f": 0},
+                {"item": "bone", "from": [-1.18, 0.12, 5.0], "land": [-1.18, 0.12, 5.0], "f": 0},
             ],
             "cam": cam2([-3.1, 2.1, 1.8], [-1.4, 0.55, 4.7], 50, [-2.8, 1.95, 2.1], [-1.4, 0.48, 4.7], 48),
         },
@@ -824,7 +833,7 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["ignore:hero"],
             "bursts": party_confetti(),
             "worldMarks": party_notes(),
-            "cam": cam2([7.2, 2.7, 13.8], [7.4, 1.4, 2.4], 60, [7.4, 2.5, 13.2], [7.4, 1.4, 2.4], 58),
+            "cam": cam2([2.4, 1.55, 5.8], [7.4, 1.4, 2.4], 58, [2.8, 1.55, 5.6], [7.6, 1.4, 2.4], 54),
         },
     )
     sb.add_shot(
