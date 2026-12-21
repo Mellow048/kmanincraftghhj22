@@ -7960,10 +7960,11 @@
    },
    "raw": {
     "tags": [
-     "exit:sam@46-78",
-     "exit:kai@46-78",
-     "exit:nora@46-78",
-     "exit:librarian@46-78",
+     "exit:sam@36-80",
+     "exit:kai@36-80",
+     "exit:nora@36-80",
+     "exit:librarian@36-80",
+     "exit:group:sam,kai,nora,librarian@36-80",
      "empty_beat"
     ],
     "signs": [

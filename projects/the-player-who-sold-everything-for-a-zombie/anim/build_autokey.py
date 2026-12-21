@@ -1499,7 +1499,7 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
-            "tags": ["exit:sam@46-78", "exit:kai@46-78", "exit:nora@46-78", "exit:librarian@46-78", "empty_beat"],
+            "tags": ["exit:sam@36-80", "exit:kai@36-80", "exit:nora@36-80", "exit:librarian@36-80", "exit:group:sam,kai,nora,librarian@36-80", "empty_beat"],
             "signs": [sign(CLOSED_SIGN), sign(OPEN_SIGN)],
             "bursts": [
                 burst("@cheered", [-8.6, 1.6, 2.6], MULTI, n=18, speed=1.2),
