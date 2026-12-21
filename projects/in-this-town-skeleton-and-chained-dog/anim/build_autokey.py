@@ -160,7 +160,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "lookUp", "f": 10, "len": 32}, {"kind": "armsUp", "f": 14, "len": 22}]},
         raw={
             "sky": NIGHT_SKY,
-            "cam": cam2([-3.2, 1.1, 2.0], [-0.1, 1.4, -2.0], 64, [-3.4, 0.8, 0.2], [0.0, 4.2, -10.5], 68),
+            "cam": cam2([-1.6, 1.15, 2.6], [0.0, 1.3, -1.8], 66, [-1.8, 0.95, -1.2], [0.1, 3.8, -10.5], 70),
         },
     )
     # [03] Over-the-shoulder wide reveal looking straight down at the glowing multi-house village!
@@ -657,7 +657,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": VP["tree_perch"], "facing": 0},
             "dog": {"at": "prev", "facing": -35},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path(["prev", [-3.2, 0.0, 6.0], [1.4, 0.0, 6.0], [6.4, 0.0, 5.6], [10.4, 0.0, 4.4], VP["party_golem"]], speed=0.16, facing=-90),
+            "golem": walk_path(["prev", [-3.2, 0.0, 6.0], [1.4, 0.0, 6.0], [6.4, 0.0, 5.6], [10.4, 0.0, 4.4], VP["party_golem"]], speed=0.14, facing=-90),
         },
         acts={
             "golem": [{"kind": "shrug", "f": 2, "len": 20}],
@@ -671,7 +671,7 @@ def build_autokey(proj_dir: Path) -> None:
             "worldMarks": party_notes(),
             "tags": ["airborne:hero@0-999"],
             "chests": [real_chest([-2, 0, 4], facing="south", open_k=0.92, pos=[[0, [-1.5, 0.0, 4.7]]])],
-            "cam": cam2([-2.2, 3.3, 21.4], [-1.6, 1.6, 3.2], 70, [7.6, 3.3, 21.4], [8.8, 1.6, 3.2], 70),
+            "cam": cam2([-3.6, 3.3, 21.8], [-3.2, 1.6, 3.2], 72, [6.8, 3.3, 21.8], [6.8, 1.6, 3.2], 72),
         },
     )
 
@@ -709,8 +709,8 @@ def build_autokey(proj_dir: Path) -> None:
                     {"f": 6, "at": [-4.2, 5.55, 3.6], "facing": -30},
                     {"f": 12, "at": [-3.7, 5.1, 5.3], "facing": -32},
                     {"f": 18, "at": [-3.2, 2.6, 5.4], "facing": -35},
-                    {"f": 24, "at": VP["tree_front"], "facing": -35, "look": "dog"},
-                    {"f": "end", "at": VP["tree_front"], "facing": -35, "look": "dog"},
+                    {"f": 24, "at": VP["tree_front"], "facing": face(VP["tree_front"], VP["dog_spot"]), "look": "dog"},
+                    {"f": "end", "at": VP["tree_front"], "facing": face(VP["tree_front"], VP["dog_spot"]), "look": "dog"},
                 ]
             },
             "dog": {"at": "prev", "facing": 40, "look": "hero"},
@@ -736,10 +736,10 @@ def build_autokey(proj_dir: Path) -> None:
         },
     )
     sb.add_shot(
-        "31", set_name="village-tree-night", subject="two:hero,dog", shot="medium",
+        "31", set_name="village-tree-night", cut=True, subject="two:hero,dog", shot="medium",
         card="pour pile: skeleton lifts & tilts the REAL chest 82° pouring 9 bones onto the grass!",
         figs={
-            "hero": walk_path(["prev", [-2.1, 0.0, 4.3]], speed=0.18, facing=135, look="dog"),
+            "hero": {"at": [-2.1, 0.0, 4.3], "facing": face([-2.1, 0.0, 4.3], VP["dog_spot"]), "look": "dog"},
             "dog": {"at": "prev", "facing": -35, "look": "hero"},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
             "golem": {"at": "prev", "facing": 40},
@@ -833,7 +833,7 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["ignore:hero"],
             "bursts": party_confetti(),
             "worldMarks": party_notes(),
-            "cam": cam2([4.8, 2.2, 11.4], [7.2, 1.4, 2.4], 62, [5.2, 2.1, 10.6], [7.2, 1.4, 2.4], 60),
+            "cam": cam2([6.8, 2.4, 13.4], [6.8, 1.4, 2.4], 66, [6.8, 2.3, 12.6], [6.8, 1.4, 2.4], 64),
         },
     )
     sb.add_shot(
