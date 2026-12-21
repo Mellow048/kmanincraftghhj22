@@ -439,7 +439,7 @@ def build_autokey(proj_dir: Path) -> None:
                 {"item": "bone", "from": [0.68, 0.76, -0.58], "land": [0.68, 0.76, -0.58], "f": 0},
                 {"item": "bone", "from": [0.46, 0.80, -0.46], "land": [0.46, 0.80, -0.46], "f": 0},
             ],
-            "cam": cam2([0.6, 2.95, 2.65], [0.05, 0.72, -0.2], 58, [0.4, 2.75, 2.3], [0.05, 0.72, -0.2], 54),
+            "cam": cam2([0.45, 3.05, 3.4], [-0.3, 0.85, -0.1], 62, [0.35, 2.85, 3.0], [-0.3, 0.85, -0.1], 58),
         },
     )
     _h18_a, _h18_b = CR["hero_at"], [0.6, 0.0, 2.2]
@@ -644,7 +644,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
     # [23] Cut to skeleton LYING FLAT well clear of spilled chest -> snap crash-zoom onto golem reacting around hedge!
     sb.add_shot(
-        "23", set_name="village-party-night", cut=True, subject={"at": [1.5, 1.0, 4.8]}, shot="medium",
+        "23", set_name="village-party-night", cut=True, subject="golem", shot="medium",
         card="reaction: skeleton lying flat 1.8m clear of spilled chest -> crash-zoom whip onto golem hearing crash around wall",
         figs={
             "hero": {"at": [-3.65, 0.0, 4.8], "facing": -90},
@@ -675,8 +675,8 @@ def build_autokey(proj_dir: Path) -> None:
             "worldMarks": [{"at": [5.8, 3.1, 5.0], "text": "?", "color": "#ff6655", "scale": 1.35, "from": 16}],
             "cam": [
                 {"f": 0, "pos": [-2.6, 1.6, 9.2], "look": [-2.8, 0.52, 4.75], "fov": 56, "ease": "linear"},
-                {"f": 13, "pos": [-2.45, 1.48, 8.6], "look": [-2.7, 0.50, 4.75], "fov": 54, "ease": "linear"},
                 {"f": 14, "pos": [2.6, 1.55, 9.2], "look": [5.8, 1.85, 5.0], "fov": 56, "ease": "linear", "cut": True},
+                {"f": 38, "pos": [3.05, 1.50, 8.4], "look": [5.8, 1.85, 5.0], "fov": 50, "ease": "linear"},
                 {"f": "end", "pos": [3.5, 1.45, 7.6], "look": [5.8, 1.85, 5.0], "fov": 44, "ease": "linear"},
             ],
         },
