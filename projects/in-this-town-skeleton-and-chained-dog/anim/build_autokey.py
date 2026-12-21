@@ -927,8 +927,8 @@ def build_autokey(proj_dir: Path) -> None:
             "fadeBlack": [[0, 0], ["end-16", 0], ["end", 1]],
             "cam": [
                 {"f": 0, "pos": [2.1, 1.45, 5.4], "look": [2.1, 0.65, 1.0], "fov": 46, "ease": "inOut"},
-                {"f": 26, "pos": [-1.2, 1.65, 5.4], "look": [-2.0, 1.0, -0.3], "fov": 52, "ease": "inOut"},
-                {"f": "end", "pos": [-1.0, 1.58, 4.9], "look": [-1.8, 0.98, -0.2], "fov": 50, "ease": "inOut"},
+                {"f": 26, "pos": [-0.6, 1.65, 5.4], "look": [-1.1, 0.95, 0.15], "fov": 54, "ease": "inOut"},
+                {"f": "end", "pos": [-0.6, 1.58, 5.0], "look": [-1.1, 0.95, 0.15], "fov": 52, "ease": "inOut"},
             ],
         },
     )

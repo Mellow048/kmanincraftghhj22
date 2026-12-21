@@ -221,7 +221,7 @@ def build_sets(proj_dir: Path) -> None:
         "cave_home": {
             "dog_eat": [2.5, 0.0, 0.8],
             "bowl_at": [2.5, 0.0, 1.55],
-            "hero_table": [-2.0, 0.0, -0.85],
+            "hero_table": [-0.35, 0.0, 0.25],
         },
         "dawn": ds_spots,
     }
