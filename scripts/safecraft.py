@@ -809,7 +809,7 @@ class ShotBuilder:
                 rp = list(act.get("to_pt") or _actor_pos(receiver))
                 g_hand = [round(gp[0], 3), round(gp[1] + 1.05, 3), round(gp[2], 3)]
                 r_hand = [round(rp[0], 3), round(rp[1] + 1.05, 3), round(rp[2], 3)]
-                acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "present", "target": r_hand, "len": 12})
+                acts.setdefault(giver, []).append({"f": self._shift_f(f, -5), "kind": "reach", "target": r_hand, "len": 12})
                 acts.setdefault(receiver, []).append({"f": self._shift_f(f, -1), "kind": "reach", "target": g_hand, "len": 10})
                 if is_fx:
                     g_seq = held.setdefault(giver, [{"f": 0, "item": item}])

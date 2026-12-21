@@ -88,6 +88,20 @@ def review_errors(slug: str, proj: Path, shot_ids: list[str] | None = None) -> l
         "self-review answers": ("mute", "at its word", "watched", "follow it"),
     }
     errs: list[str] = []
+    # Check status headers/banners (not Fixes notes describing replaced draft placeholders).
+    draft_status_hit = any(
+        re.match(r"^[>\s#*-]*status\s*:\s*(?:draft|wip|tbd|pending)\b", ln, re.I)
+        or (
+            not re.match(r"^\s*[-*]?\s*(?:fix(?:es)?|changed|rework)\b", ln, re.I)
+            and re.search(r"not inspected,\s*not passed|pending ci smoke sheet inspection", ln, re.I)
+        )
+        for ln in review_raw.splitlines()
+    )
+    if draft_status_hit:
+        errs.append(
+            f"REVIEW_IS_DRAFT projects/{slug}/review.md: review is still marked DRAFT / uninspected! "
+            "Inspect every downloaded sheet*.png tile honestly, replace DRAFT lines with real visual observations, and update Status before shipping."
+        )
     missing = [label for label, keys in req_groups.items() if not any(k in review_txt for k in keys)]
     if missing:
         errs.append(f"INCOMPLETE REVIEW projects/{slug}/review.md: missing {missing}. Must document card/premise, gate output, frames inspected, fixes, kept WARNs, and the 4 self-review answers.")
@@ -95,18 +109,33 @@ def review_errors(slug: str, proj: Path, shot_ids: list[str] | None = None) -> l
         ev = _per_shot_review_lines(review_raw)
         missing_shots: list[str] = []
         weak_shots: list[str] = []
+        draft_shots: list[str] = []
         for sid in shot_ids:
             key = str(sid).lower()
             if key not in ev:
                 missing_shots.append(str(sid))
                 continue
-            best = max((len(_substantive_words(x)) for x in ev[key]), default=0)
+            lines_s = ev[key]
+            if all(
+                re.match(r"^(?:draft|tbd|wip|todo|pending)\b", x, re.I)
+                or "inspect ci smoke sheet before shipping" in x.lower()
+                or re.search(r"\bplaceholder\b", x, re.I)
+                for x in lines_s
+            ):
+                draft_shots.append(str(sid))
+                continue
+            best = max((len(_substantive_words(x)) for x in lines_s), default=0)
             if best < 5:
                 weak_shots.append(f"{sid}({best})")
         if missing_shots:
             errs.append(
                 f"REVIEW_MISSING_PER_SHOT_EVIDENCE projects/{slug}/review.md: no concrete line for shot(s) "
                 f"{missing_shots}. Add one `- [NN] ...` or `NN: ...` evidence line per shot (range-only tables do not count)."
+            )
+        if draft_shots:
+            errs.append(
+                f"REVIEW_DRAFT_PER_SHOT_EVIDENCE projects/{slug}/review.md: shot line(s) {draft_shots} are still uninspected DRAFT placeholders. "
+                "Inspect the smoke sheets and write real visual observations per shot."
             )
         if weak_shots:
             errs.append(

@@ -112,7 +112,7 @@ def build_autokey(proj_dir: Path) -> None:
             "eld1": {"at": "prev", "facing": 75, "look": "hero"},
         },
         acts={
-            "girl": [{"kind": "present", "f": 6, "len": 24, "target": [-17.4, 1.1, 4.5]}, {"kind": "expr", "f": 14, "expr": "happy"}],
+            "girl": [{"kind": "reach", "f": 6, "len": 24, "target": [-17.4, 1.1, 4.5]}, {"kind": "expr", "f": 14, "expr": "happy"}],
             "hero": [{"kind": "reach", "f": 12, "len": 22, "target": spots["a_girl"]}, {"kind": "nod", "f": 24, "n": 2}],
         },
         props=[{"id": "emerald-gem", "item": "emerald", "heldBy": "hero"}],
@@ -187,7 +187,7 @@ def build_autokey(proj_dir: Path) -> None:
             "girl": {"at": "prev", "facing": 85, "look": "hero"},
         },
         acts={
-            "hero": [{"kind": "kneel", "f": 4, "len": 20}, {"kind": "present", "f": 16, "len": 26, "target": spots["c_girl"]}],
+            "hero": [{"kind": "kneel", "f": 4, "len": 20}, {"kind": "reach", "f": 16, "len": 26, "target": spots["c_girl"]}],
             "girl": [{"kind": "expr", "f": 18, "expr": "happy_tears"}, {"kind": "nod", "f": 22, "n": 2}],
         },
         raw={"items": [slide_item_across("emerald", [91.2, 1.1, 4.5], [92.8, 1.1, 4.5], f=16, toss=6)]},

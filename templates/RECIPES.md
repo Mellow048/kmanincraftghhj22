@@ -56,8 +56,8 @@ Stage.write_variant(sets_dir, "town", st.build_voxel("town"), backdrop_seed=19)
 | Situation | 1-Liner Helper | Why It Passes Every Gate |
 |---|---|---|
 | **Interactive 3D Chest** | `open_chest_prop("box", [x, y, z], open_at=4)` | Schema-valid 3D chest prop (`chest=True`) — **NEVER swap a chest for `barrel`!** |
-| **Sliding / Carried 3D Chest** | `spec = chest_carry_slide("box", frm, to, f=6, len=18)` (`raw={"blockProps": [spec]}`) | Visible textured `BlockPropSpec` that moves with the carrier — passes `BARREL_FOR_CHEST` + `validate_block_props` |
-| **Visible Block Props** | `visible_bed`, `visible_vase`, `visible_letter`, `visible_basket`, `visible_key`, `visible_ring`, `visible_rope`, `visible_ladder`, `visible_mirror`, `visible_clock`, `visible_map`, `visible_chest` | Exact renderer-verified `BlockPropSpec` builders using staged `mc_fx_textures.KEYS`; fake carpet beds / invisible block entities are rejected |
+| **Carried / Dropped / Tilted 3D Chest** | `raw={"chests": [{"at": [x,y,z], "pos": [...], "rot": [...], "open": [[0,0],[8,1]]}]}` | Real animated Minecraft `Chest.tsx` model — **NEVER** use `chest_carry_slide` (exploded UV sheet!) and **NEVER** swap a chest for `barrel`! |
+| **Visible Block Props (22)** | `visible_bed`, `visible_chest`, `visible_vase`, `visible_letter`, `visible_basket`, `visible_key`, `visible_ring`, `visible_rope`, `visible_ladder`, `visible_mirror`, `visible_clock`, `visible_map`, `visible_paper_bird`, `visible_rose_bush`, `visible_alarm_clock`, `visible_bucket`, `visible_paintbrush`, `visible_frame`, `visible_cake`, `visible_lamp`, `visible_plate`, `visible_swing` | Exact renderer-verified `BlockPropSpec` builders using staged `mc_fx_textures.KEYS`; fake carpet beds / invisible block entities are rejected |
 | **Creeper Fleeing a Cat** | `fig, acts = creeper_flee_cat(cr_pos, cat_pos)` | Authentic vanilla `panicJump` + `shock` + sprint retreat away from unhidden cat! |
 | **Front Two-Shot Dialogue** | `d = front_dialogue_pair("hero", p1, "girl", p2)` | Guaranteed camera-friendly 3/4 dialogue (`two_shot`, **never back-of-head**!) |
 | **Kick Door Open (No Air)** | `d = door_kick_open(door_at, actor_pos)` | Pairs `raw["doors"]` swing with `kick` + `reach` acts (blocks `DOOR_MISMATCH`) |
@@ -67,7 +67,7 @@ Stage.write_variant(sets_dir, "town", st.build_voxel("town"), backdrop_seed=19)
 | **Walk / Run cleanly** | `walk_path([pos0, pos1], speed=0.075)` / `run_path(...)` | Auto-computes heading `facing` along path (never left at `0` sideways!) |
 | **Vault / Leap arc** | `jump_arc(frm, to, peak_h=1.25, f0=0, f1=22)` | Smooth 5-point parabolic `keys` with airborne lift |
 | **Jump into Open Chest** | `c = chest_open_jump(chest_at, start, land)` | Opens `raw["chests"]` lid AND climbs OUTSIDE `±0.55m` wood rim (**zero `CHEST_PHASE`!**) |
-| **Knock & Open Door** | `d = door_open_peek(door_at, actor_pos)` | Pairs `raw["doors"]` swing with `knock` + `reach` + `peek` acts |
+| **Knock & Open Door** | `d = door_open_peek(door_at, actor_pos)` | Pairs `raw["doors"]` swing with `knock` + `reach` + `doubleTake` acts (never neon-yellow `peek`!) |
 | **Joyful Villager Dance** | `figs, acts = villagers_dance_joy(actors)` | Staggered `bounce`, `armsUp`, `wave`, `expr="happy"` (**skips `crouch` on Golems**) |
 | **Crowd Gasp & Scatter** | `figs, acts = crowd_gasp_and_scatter(actors, threat)` | Faces threat, `panicJump` + `shock`, then sprints clear |
 | **Golem Fight & Bat Heal** | `g = golem_defend_and_heal(g_pos, e_pos, helper_id="bat", helper_from=...)` | Real `golemSmash` + `hurtFlash` + flying bat tossing `iron_ingot` + heal burst |

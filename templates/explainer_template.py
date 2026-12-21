@@ -80,7 +80,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
         acts={
             "hero": [{"kind": "talk", "f": 4, "len": 40}, {"kind": "expr", "f": 10, "expr": "shock"}],
-            "sam": [{"kind": "present", "f": 14, "target": [-0.8, 1.2, 4.5], "len": 28}],
+            "sam": [{"kind": "reach", "f": 14, "target": [-0.8, 1.2, 4.5], "len": 28}],
         },
         props=[{"id": "gem", "item": "emerald", "heldBy": "hero"}, {"id": "loaf", "item": "bread", "heldBy": "sam"}],
         raw={

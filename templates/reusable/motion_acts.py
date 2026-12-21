@@ -175,7 +175,10 @@ def door_open_peek(
     knock_at: int = 0,
     look_to: list[float] | None = None,
 ) -> dict:
-    """Synchronized doorway interaction: actor knocks/reaches + door swings open + actor peeks."""
+    """Synchronized doorway interaction: actor knocks/reaches + door swings open + actor double-takes.
+
+    Uses `doubleTake` instead of `peek` (which renders a neon-yellow `#ffd35a` glow proxy in `itw2.ts`).
+    """
     dx, dy, dz = int(math.floor(door_at[0])), int(math.floor(door_at[1])), int(math.floor(door_at[2]))
     target = [dx + 0.5, dy + 1.0, dz + 0.5]
     door_keys = [[0, 0], [max(1, int(open_at)), 1]]
@@ -184,7 +187,7 @@ def door_open_peek(
     acts = [
         {"kind": "knock", "f": int(knock_at), "len": 8, "target": target},
         {"kind": "reach", "f": max(0, int(open_at) - 2), "len": 10, "target": target},
-        {"kind": "peek", "f": int(open_at) + 4, "len": 20},
+        {"kind": "doubleTake", "f": int(open_at) + 4, "len": 16},
     ]
     return {
         "door": {"at": [dx, dy, dz], "open": door_keys},
@@ -618,14 +621,14 @@ def town_torch_rescue(
     target_pos: list[float] | None = None,
     f_reach: int = 10,
 ) -> dict:
-    """Stage a glowing torch/lantern handheld rescue beat (`heldBy` + `present` + visible prop)."""
+    """Stage a glowing torch/lantern handheld rescue beat (`heldBy` + `reach` + visible prop)."""
     pts = [_pt3(p) for p in savior_walk]
     tgt = _pt3(target_pos or pts[-1])
     prop_id = f"{item.replace('_', '-')}-{savior_id}"
     fig = run_path(pts, start=0, speed=0.115, look=tgt)
     acts = {
         str(savior_id): [
-            {"kind": "present", "f": int(f_reach), "len": 22, "target": tgt},
+            {"kind": "reach", "f": int(f_reach), "len": 22, "target": tgt},
             {"kind": "expr", "f": max(0, int(f_reach) - 2), "expr": "determined"},
         ]
     }
