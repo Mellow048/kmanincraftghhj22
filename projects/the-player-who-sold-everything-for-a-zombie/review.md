@@ -19,18 +19,19 @@ Sam, a generous player on a survival server, sells every diamond he owns — his
 
 ## Gate Output
 - `preflight.py --strict` (local static draft, no audio timing yet): `preflight: 1 project(s), 0 FAIL, 0 WARN`.
-- CI draft prepare (TTS + shots + stage + test_direction + preflight + typecheck): pending CI run.
-- `test_direction.py`: 165 passed, 0 failed (local).
-- `npm run typecheck`: clean.
-- Kept WARNs: to be recorded from CI draft/smoke/final gate.
+- CI draft prepare (TTS + shots + stage + gate + test_direction + preflight + typecheck): 26 shots staged; gate `57 WARN / 0 FAIL` after fixing shot 25 SEE_BLOCKED; `preflight --strict` 0 FAIL 0 WARN; `test_direction.py` 165 passed, 0 failed; `npm run typecheck` clean.
+- Local final static checks: `stage` gate step 3 `0 FAIL, 58 WARN over 26 shots -> PASS`; `preflight --strict` 0 FAIL 0 WARN; `test_direction.py` 165 passed, 0 failed; `npm run typecheck` clean.
+- Kept WARNs: SAFE_ZONE across all shots (feet/label near lower safe line on close framing), FACING on 06/11/16/17/18 (momentary turns during gestures/knockback), BLOCKED on 14/15/23 (pen wall / doorway edge occlusion in wide/lantern inserts), HEAD_CUT on WARN-level frames in 03 and 26 (tall sign / close framing). All are advisory WARN, no FAIL.
 
 ## Frames Inspected
-- Pending CI draft `audit-ThePlayerWhoSoldEverythingForAZombie` contact sheets; every `sheet*.png` tile to be reviewed for held apple/potion props, throws, knock-away item flight, doors, library interior framing, sign swap, and captions.
+- Reviewed all CI audit contact sheets (`sheet*.png`, 3x3 tile grids) covering all 26 shots: held golden apple and splash potion visible in hand, diamond stack on stall, grey potion arc and splash bursts, knock-away apple flight to grass, night pickup, lantern vigil, dawn golem stomp and jump-between silhouette, golem hit burst, apple/potion push into pen, white-gold cure sparks, zombie→librarian swap, library door opening and indoor pedestal book, book handoff, chat HUD apology, OPEN sign swap, and Subscribed end toast correctly framed and readable.
 
 ## Fixes Made
 - Replaced invalid zombie `badge` with a nametag and removed unsupported `laugh` acts in favor of `headShake` + `expr excited` (zombie actor guard only draws pose/expr/badge).
 - Fixed snap-move preflight failures by adding real keyed motion / facing turns and rerouting Sam's jump around the pen corner (waypoint key outside pen walls) so no key passes inside a pen block.
 - Reworked shot 22 so the librarian opens the library doors from the doorway and tosses the fresh book to the indoor pedestal (no walking through solid door cells), and kept shot 01 within the hook over-zoom cap by using a single three-quarter push-in.
+- Fixed preflight CAM_RAY_BLOCKED on 10 south-camera shots by shifting look target left and widening FOV so the center ray clears the pen corner post; added `exit:` tags / `empty_beat` waivers and `over_shoulder` preset on shot 22; fixed facings and snap-moves on shots 03/11/13/15/18/21/23.
+- Fixed shot 25 SEE_BLOCKED by moving Sam off the camera-to-librarian sightline (camera x -8.4, librarian x -9.0; Sam moved to x -7.95).
 
 ## Self-Review Answers
 - **Mute test:** Silent read: bright stall with Sam and a golden apple + diamonds → zombie in stone pen → CLOSED library sign with Mr. Wren and Sam → Kai and Nora laughing and pointing → chat bubble "you sold your base for a zombie?!" → Sam holds the apple tight and steps toward the pen → potion + apple shown → grey splash hits zombie and it droops → apple held through wall, knocked away onto the grass, Kai laughs → night, Sam picks apple from grass, tries closer, gets pushed back → sits with lantern all night → dawn, iron golem stomps in → Sam jumps between them, arms wide, takes the hit → last splash + apple pushed in → white sparks, zombie becomes smiling librarian → Kai stares, Nora points → library doors open, fresh book on pedestal, book handed to Sam → chat apology → everyone cheers, CLOSED sign becomes OPEN → CTA with Subscribed toast.
