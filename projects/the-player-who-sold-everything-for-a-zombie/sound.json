@@ -1,0 +1,785 @@
+{
+ "film": "the-player-who-sold-everything-for-a-zombie",
+ "music": {
+  "track": "assets/music/up_happy.m4a",
+  "trackFrom": 2.5,
+  "gain": -14,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "hope",
+    "track": "assets/music/up_happy.m4a",
+    "gain": 0
+   },
+   {
+    "from": "05",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "07",
+    "mood": "hope",
+    "track": "assets/music/up_happy.m4a",
+    "gain": -1
+   },
+   {
+    "from": "12",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "15",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "18",
+    "mood": "hope",
+    "track": "assets/music/up_happy.m4a",
+    "gain": 0
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "07",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "08",
+   "to": "11",
+   "bed": "village",
+   "gain": -27
+  },
+  {
+   "from": "12",
+   "to": "14",
+   "bed": "night",
+   "gain": -26
+  },
+  {
+   "from": "15",
+   "to": "20",
+   "bed": "village",
+   "gain": -27
+  },
+  {
+   "from": "21",
+   "to": "26",
+   "bed": "village",
+   "gain": -26
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "whoosh",
+   "trim": 2
+  },
+  {
+   "cue": "01",
+   "sfx": "coin",
+   "trim": 2,
+   "word": "sold"
+  },
+  {
+   "cue": "01",
+   "sfx": "sparkle",
+   "trim": 2,
+   "word": "diamond"
+  },
+  {
+   "cue": "01",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "golden"
+  },
+  {
+   "cue": "01",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "apple"
+  },
+  {
+   "cue": "02",
+   "sfx": "swish",
+   "trim": 2
+  },
+  {
+   "cue": "02",
+   "sfx": "whoosh_low",
+   "trim": 2,
+   "word": "zombie"
+  },
+  {
+   "cue": "02",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "did"
+  },
+  {
+   "cue": "03",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "zombie"
+  },
+  {
+   "cue": "03",
+   "sfx": "bell",
+   "trim": 2,
+   "word": "wren"
+  },
+  {
+   "cue": "03",
+   "sfx": "rustle",
+   "trim": 2,
+   "word": "librarian"
+  },
+  {
+   "cue": "04",
+   "sfx": "whoosh",
+   "trim": 2
+  },
+  {
+   "cue": "04",
+   "sfx": "swish",
+   "trim": 2,
+   "word": "laughed"
+  },
+  {
+   "cue": "04",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "base"
+  },
+  {
+   "cue": "05",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "typed",
+   "repeat": 2,
+   "every": 0.09
+  },
+  {
+   "cue": "05",
+   "sfx": "coin",
+   "trim": 2,
+   "word": "sold"
+  },
+  {
+   "cue": "05",
+   "sfx": "whoosh_low",
+   "trim": 2,
+   "word": "zombie"
+  },
+  {
+   "cue": "06",
+   "sfx": "swish",
+   "trim": 2
+  },
+  {
+   "cue": "06",
+   "sfx": "plink",
+   "trim": 2,
+   "word": "held"
+  },
+  {
+   "cue": "06",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "apple"
+  },
+  {
+   "cue": "06",
+   "sfx": "step_grass",
+   "trim": 2,
+   "word": "away"
+  },
+  {
+   "cue": "07",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "zombie"
+  },
+  {
+   "cue": "07",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "cured"
+  },
+  {
+   "cue": "07",
+   "sfx": "splash",
+   "trim": 2,
+   "word": "potion"
+  },
+  {
+   "cue": "07",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "apple"
+  },
+  {
+   "cue": "08",
+   "sfx": "whoosh",
+   "trim": 2
+  },
+  {
+   "cue": "08",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "first"
+  },
+  {
+   "cue": "08",
+   "sfx": "swish",
+   "trim": 3,
+   "word": "threw"
+  },
+  {
+   "cue": "08",
+   "sfx": "splash",
+   "trim": 3,
+   "word": "splash"
+  },
+  {
+   "cue": "08",
+   "sfx": "plink",
+   "trim": 2,
+   "word": "potion"
+  },
+  {
+   "cue": "09",
+   "sfx": "splash",
+   "trim": 2,
+   "word": "splash"
+  },
+  {
+   "cue": "09",
+   "sfx": "crackle",
+   "trim": 1,
+   "word": "soaked"
+  },
+  {
+   "cue": "09",
+   "sfx": "scrape",
+   "trim": 2,
+   "word": "stone"
+  },
+  {
+   "cue": "09",
+   "sfx": "slide_down",
+   "trim": 2,
+   "word": "slowed"
+  },
+  {
+   "cue": "10",
+   "sfx": "swish",
+   "trim": 2
+  },
+  {
+   "cue": "10",
+   "sfx": "plink",
+   "trim": 2,
+   "word": "held"
+  },
+  {
+   "cue": "10",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "apple"
+  },
+  {
+   "cue": "10",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "wall"
+  },
+  {
+   "cue": "11",
+   "sfx": "thud",
+   "trim": 3,
+   "word": "wren"
+  },
+  {
+   "cue": "11",
+   "sfx": "bonk",
+   "trim": 3,
+   "word": "knocked"
+  },
+  {
+   "cue": "11",
+   "sfx": "swish",
+   "trim": 2,
+   "word": "away"
+  },
+  {
+   "cue": "11",
+   "sfx": "swish",
+   "trim": 2,
+   "word": "laughed"
+  },
+  {
+   "cue": "12",
+   "sfx": "whoosh_low",
+   "trim": 2
+  },
+  {
+   "cue": "12",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "night"
+  },
+  {
+   "cue": "12",
+   "sfx": "plink",
+   "trim": 2,
+   "word": "picked"
+  },
+  {
+   "cue": "12",
+   "sfx": "sparkle",
+   "trim": 2,
+   "word": "golden"
+  },
+  {
+   "cue": "12",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "apple"
+  },
+  {
+   "cue": "12",
+   "sfx": "step_grass",
+   "trim": 2,
+   "word": "grass"
+  },
+  {
+   "cue": "12",
+   "sfx": "rustle",
+   "trim": 2,
+   "word": "grass"
+  },
+  {
+   "cue": "13",
+   "sfx": "swish",
+   "trim": 2
+  },
+  {
+   "cue": "13",
+   "sfx": "step_stone",
+   "trim": 2,
+   "word": "closer"
+  },
+  {
+   "cue": "13",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "wren"
+  },
+  {
+   "cue": "13",
+   "sfx": "bonk",
+   "trim": 3,
+   "word": "pushed"
+  },
+  {
+   "cue": "13",
+   "sfx": "thud",
+   "trim": 3,
+   "word": "back"
+  },
+  {
+   "cue": "13",
+   "sfx": "swish",
+   "trim": 2,
+   "word": "back"
+  },
+  {
+   "cue": "14",
+   "sfx": "whoosh",
+   "trim": 2
+  },
+  {
+   "cue": "14",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "sat"
+  },
+  {
+   "cue": "14",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "lantern"
+  },
+  {
+   "cue": "14",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "waited"
+  },
+  {
+   "cue": "14",
+   "sfx": "heartbeat",
+   "trim": 2,
+   "word": "waited"
+  },
+  {
+   "cue": "15",
+   "sfx": "whoosh_low",
+   "trim": 2
+  },
+  {
+   "cue": "15",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "sunrise"
+  },
+  {
+   "cue": "15",
+   "sfx": "clank",
+   "trim": 2,
+   "word": "iron"
+  },
+  {
+   "cue": "15",
+   "sfx": "stomp",
+   "trim": 3,
+   "word": "stomped",
+   "repeat": 2,
+   "every": 0.22
+  },
+  {
+   "cue": "15",
+   "sfx": "thud",
+   "trim": 3,
+   "word": "smash"
+  },
+  {
+   "cue": "15",
+   "sfx": "whoosh_low",
+   "trim": 2,
+   "word": "zombie"
+  },
+  {
+   "cue": "16",
+   "sfx": "swish",
+   "trim": 2
+  },
+  {
+   "cue": "16",
+   "sfx": "boing",
+   "trim": 2,
+   "word": "jumped"
+  },
+  {
+   "cue": "16",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "between"
+  },
+  {
+   "cue": "16",
+   "sfx": "whoosh",
+   "trim": 2,
+   "word": "spread"
+  },
+  {
+   "cue": "16",
+   "sfx": "riser",
+   "trim": 1,
+   "word": "wide"
+  },
+  {
+   "cue": "17",
+   "sfx": "clank",
+   "trim": 2,
+   "word": "golem's"
+  },
+  {
+   "cue": "17",
+   "sfx": "bonk",
+   "trim": 3,
+   "word": "hit"
+  },
+  {
+   "cue": "17",
+   "sfx": "hit",
+   "trim": 3,
+   "word": "hit"
+  },
+  {
+   "cue": "17",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "sam"
+  },
+  {
+   "cue": "17",
+   "sfx": "step_stone",
+   "trim": 2,
+   "word": "away"
+  },
+  {
+   "cue": "18",
+   "sfx": "whoosh",
+   "trim": 2
+  },
+  {
+   "cue": "18",
+   "sfx": "swish",
+   "trim": 3,
+   "word": "threw"
+  },
+  {
+   "cue": "18",
+   "sfx": "splash",
+   "trim": 3,
+   "word": "splash"
+  },
+  {
+   "cue": "18",
+   "sfx": "slide_down",
+   "trim": 2,
+   "word": "weakness"
+  },
+  {
+   "cue": "18",
+   "sfx": "whoosh",
+   "trim": 2,
+   "word": "pushed"
+  },
+  {
+   "cue": "18",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "apple"
+  },
+  {
+   "cue": "19",
+   "sfx": "rustle",
+   "trim": 2,
+   "word": "ate"
+  },
+  {
+   "cue": "19",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "golden"
+  },
+  {
+   "cue": "19",
+   "sfx": "sparkle",
+   "trim": 3,
+   "word": "white"
+  },
+  {
+   "cue": "19",
+   "sfx": "crackle",
+   "trim": 2,
+   "word": "sparks"
+  },
+  {
+   "cue": "19",
+   "sfx": "riser",
+   "trim": 2,
+   "word": "filled"
+  },
+  {
+   "cue": "20",
+   "sfx": "whoosh",
+   "trim": 2
+  },
+  {
+   "cue": "20",
+   "sfx": "glitch",
+   "trim": 2,
+   "word": "zombie"
+  },
+  {
+   "cue": "20",
+   "sfx": "power_up",
+   "trim": 2,
+   "word": "turned"
+  },
+  {
+   "cue": "20",
+   "sfx": "bell",
+   "trim": 2,
+   "word": "librarian"
+  },
+  {
+   "cue": "20",
+   "sfx": "sparkle",
+   "trim": 2,
+   "word": "librarian"
+  },
+  {
+   "cue": "21",
+   "sfx": "sting",
+   "trim": 2,
+   "word": "shock"
+  },
+  {
+   "cue": "21",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "nora"
+  },
+  {
+   "cue": "21",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "pointed"
+  },
+  {
+   "cue": "21",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "smiling"
+  },
+  {
+   "cue": "22",
+   "sfx": "creak",
+   "trim": 2,
+   "word": "opened"
+  },
+  {
+   "cue": "22",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "placed"
+  },
+  {
+   "cue": "22",
+   "sfx": "paper",
+   "trim": 2,
+   "word": "fresh"
+  },
+  {
+   "cue": "22",
+   "sfx": "step_wood",
+   "trim": 2,
+   "word": "inside"
+  },
+  {
+   "cue": "23",
+   "sfx": "swish",
+   "trim": 2
+  },
+  {
+   "cue": "23",
+   "sfx": "scrape",
+   "trim": 2,
+   "word": "slid"
+  },
+  {
+   "cue": "23",
+   "sfx": "sparkle",
+   "trim": 2,
+   "word": "new"
+  },
+  {
+   "cue": "23",
+   "sfx": "paper",
+   "trim": 2,
+   "word": "book"
+  },
+  {
+   "cue": "23",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "smiled"
+  },
+  {
+   "cue": "24",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "typed",
+   "repeat": 2,
+   "every": 0.09
+  },
+  {
+   "cue": "24",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "sorry"
+  },
+  {
+   "cue": "24",
+   "sfx": "ding",
+   "trim": 2,
+   "word": "right"
+  },
+  {
+   "cue": "25",
+   "sfx": "cheer",
+   "trim": 2,
+   "word": "cheered"
+  },
+  {
+   "cue": "25",
+   "sfx": "cheer",
+   "trim": 1,
+   "word": "player"
+  },
+  {
+   "cue": "25",
+   "sfx": "stamp",
+   "trim": 2,
+   "word": "sign"
+  },
+  {
+   "cue": "25",
+   "sfx": "power_up",
+   "trim": 2,
+   "word": "changed"
+  },
+  {
+   "cue": "25",
+   "sfx": "ding",
+   "trim": 2,
+   "word": "open"
+  },
+  {
+   "cue": "25",
+   "sfx": "bell",
+   "trim": 2,
+   "word": "open"
+  },
+  {
+   "cue": "26",
+   "sfx": "whoosh",
+   "trim": 0
+  },
+  {
+   "cue": "26",
+   "sfx": "ding",
+   "trim": 2,
+   "word": "subscribe"
+  },
+  {
+   "cue": "26",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "friend"
+  },
+  {
+   "cue": "26",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "too"
+  },
+  {
+   "cue": "26",
+   "sfx": "sparkle",
+   "trim": 2,
+   "word": "too"
+  }
+ ]
+}

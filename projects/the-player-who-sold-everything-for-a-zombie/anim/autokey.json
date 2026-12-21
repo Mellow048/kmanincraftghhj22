@@ -1,0 +1,8481 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "sam": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "kai": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  },
+  "nora": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  },
+  "zombie": {
+   "mob": "zombie_villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95
+  },
+  "librarian": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "market-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "sam",
+      "start": 0,
+      "end": "end",
+      "azimuth": -8,
+      "elevation": 8,
+      "fov": 46,
+      "blend": 0
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      7.7,
+      0.0,
+      -3.1
+     ],
+     "facing": 0.0
+    }
+   },
+   "props": [
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "present",
+      "f": "@golden",
+      "len": 22
+     },
+     {
+      "kind": "nod",
+      "f": "@apple",
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "golden-apple-sam"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "diamond",
+      "f": 0,
+      "from": [
+       6.7,
+       1.0,
+       -0.5
+      ],
+      "land": [
+       6.7,
+       1.0,
+       -0.5
+      ],
+      "toss": 1,
+      "spin": 0
+     },
+     {
+      "item": "diamond",
+      "f": 0,
+      "from": [
+       7.15,
+       1.0,
+       -0.5
+      ],
+      "land": [
+       7.15,
+       1.0,
+       -0.5
+      ],
+      "toss": 1,
+      "spin": 0
+     },
+     {
+      "item": "diamond",
+      "f": 0,
+      "from": [
+       7.6,
+       1.0,
+       -0.5
+      ],
+      "land": [
+       7.6,
+       1.0,
+       -0.5
+      ],
+      "toss": 1,
+      "spin": 0
+     },
+     {
+      "item": "diamond",
+      "f": 0,
+      "from": [
+       8.05,
+       1.0,
+       -0.5
+      ],
+      "land": [
+       8.05,
+       1.0,
+       -0.5
+      ],
+      "toss": 1,
+      "spin": 0
+     },
+     {
+      "item": "diamond",
+      "f": 0,
+      "from": [
+       8.5,
+       1.0,
+       -0.5
+      ],
+      "land": [
+       8.5,
+       1.0,
+       -0.5
+      ],
+      "toss": 1,
+      "spin": 0
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@golden",
+      "at": [
+       7.45,
+       1.25,
+       -1.3
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 14,
+      "speed": 0.8,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       7.78,
+       1.85,
+       3.1
+      ],
+      "look": [
+       7.62,
+       1.32,
+       -1.6
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@apple",
+      "pos": [
+       7.7,
+       1.74,
+       2.45
+      ],
+      "look": [
+       7.62,
+       1.32,
+       -1.6
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "end",
+      "pos": [
+       7.45,
+       1.69,
+       2.35
+      ],
+      "look": [
+       7.58,
+       1.3,
+       -1.6
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "name": "apple",
+      "at": [
+       7.5,
+       1.28,
+       -2.5
+      ],
+      "f": [
+       "@golden",
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam"
+   ],
+   "fit": false
+  },
+  "02": {
+   "set": "market-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:zombie,sam",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:zombie,sam",
+      "start": 0,
+      "end": "end",
+      "azimuth": 0,
+      "elevation": 8,
+      "fov": 50,
+      "blend": 0
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      1.5,
+      0.0,
+      1.65
+     ],
+     "facing": -70.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.5,
+        0.0,
+        1.65
+       ],
+       "facing": -70.0
+      },
+      {
+       "f": "@zombie",
+       "at": [
+        1.2,
+        0.0,
+        1.5
+       ],
+       "facing": -88.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      1.6
+     ],
+     "facing": 92.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Zombie",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@a",
+      "len": 18
+     },
+     {
+      "kind": "nod",
+      "f": "@zombie",
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "golden-apple-sam"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.38,
+       2.12,
+       9.2
+      ],
+      "look": [
+       2.35,
+       1.25,
+       1.6
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@zombie",
+      "pos": [
+       2.3,
+       1.98,
+       8.4
+      ],
+      "look": [
+       2.35,
+       1.25,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "end",
+      "pos": [
+       2.28,
+       1.96,
+       8.2
+      ],
+      "look": [
+       2.35,
+       1.25,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "zombie",
+    "sam"
+   ],
+   "fit": false
+  },
+  "03": {
+   "set": "market-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:zombie,sam",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:zombie,sam",
+      "start": 0,
+      "end": "@Wren",
+      "azimuth": -4,
+      "elevation": 8,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "zombie",
+      "start": "@Wren",
+      "end": "end",
+      "azimuth": 12,
+      "elevation": 4,
+      "fov": 44,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      -9.6,
+      0.0,
+      2.2
+     ],
+     "facing": 25.0
+    },
+    "sam": {
+     "at": [
+      -6.9,
+      0.0,
+      2.6
+     ],
+     "facing": -25.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@Wren",
+      "len": 22,
+      "target": [
+       -9.6,
+       1.3,
+       2.2
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@librarian",
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -8.5,
+       2.65,
+       1.05
+      ],
+      "facing": 0,
+      "text": "CLOSED",
+      "w": 3.0,
+      "h": 0.95,
+      "post": 0,
+      "planks": "block/oak_planks"
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -8.25,
+       2.02,
+       8.8
+      ],
+      "look": [
+       -8.5,
+       2.0,
+       1.0
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@librarian",
+      "pos": [
+       -8.3,
+       2.0,
+       8.55
+      ],
+      "look": [
+       -8.5,
+       2.0,
+       1.0
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Wren -1",
+      "pos": [
+       -8.3,
+       2.0,
+       8.55
+      ],
+      "look": [
+       -8.5,
+       2.0,
+       1.0
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Wren",
+      "pos": [
+       -8.75,
+       1.92,
+       6.4
+      ],
+      "look": [
+       -9.25,
+       1.45,
+       2.2
+      ],
+      "fov": 44.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       -8.72,
+       1.9,
+       6.25
+      ],
+      "look": [
+       -9.25,
+       1.45,
+       2.2
+      ],
+      "fov": 44.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "@Wren - 2"
+      ]
+     },
+     {
+      "name": "sign",
+      "at": [
+       -8.5,
+       3.1,
+       1.05
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "zombie",
+    "sam"
+   ],
+   "fit": false
+  },
+  "04": {
+   "set": "market-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "sam",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:sam,kai,nora",
+      "start": 0,
+      "end": "@wasting",
+      "azimuth": -6,
+      "elevation": 10,
+      "fov": 54,
+      "blend": 0
+     },
+     {
+      "shot": "reaction_closeup",
+      "subject": "sam",
+      "start": "@wasting",
+      "end": "end",
+      "azimuth": 10,
+      "elevation": 3,
+      "fov": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      2.0
+     ],
+     "facing": -28.0,
+     "look": [
+      4.6,
+      1.2,
+      4.2
+     ]
+    },
+    "kai": {
+     "at": [
+      4.6,
+      0.0,
+      4.2
+     ],
+     "facing": 150.0,
+     "look": [
+      3.45,
+      1.2,
+      2.0
+     ]
+    },
+    "nora": {
+     "at": [
+      5.8,
+      0.0,
+      3.8
+     ],
+     "facing": 128.0,
+     "look": [
+      3.45,
+      1.2,
+      2.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@Sam",
+      "len": 28
+     },
+     {
+      "kind": "headShake",
+      "f": "@base",
+      "len": 16,
+      "n": 2
+     }
+    ],
+    "kai": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kai",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "point",
+      "f": "@Sam",
+      "len": 26,
+      "target": [
+       3.45,
+       1.15,
+       2.0
+      ]
+     },
+     {
+      "kind": "headShake",
+      "f": "@laughed",
+      "len": 30,
+      "n": 2
+     }
+    ],
+    "nora": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nora",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "point",
+      "f": "@Sam",
+      "len": 22,
+      "target": [
+       3.45,
+       1.15,
+       2.0
+      ]
+     },
+     {
+      "kind": "headShake",
+      "f": "@laughed",
+      "len": 24,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       5.35,
+       2.05,
+       10.8
+      ],
+      "look": [
+       4.3,
+       1.3,
+       3.15
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Sam",
+      "pos": [
+       5.25,
+       2.0,
+       10.4
+      ],
+      "look": [
+       4.3,
+       1.3,
+       3.15
+      ],
+      "fov": 53.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@wasting -1",
+      "pos": [
+       5.25,
+       2.0,
+       10.4
+      ],
+      "look": [
+       4.3,
+       1.3,
+       3.15
+      ],
+      "fov": 53.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@wasting",
+      "pos": [
+       4.2,
+       1.62,
+       5.5
+      ],
+      "look": [
+       3.5,
+       1.34,
+       2.08
+      ],
+      "fov": 40.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       4.15,
+       1.6,
+       5.35
+      ],
+      "look": [
+       3.5,
+       1.34,
+       2.08
+      ],
+      "fov": 40.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "kai",
+      "f": [
+       0,
+       "@wasting - 2"
+      ]
+     },
+     {
+      "id": "nora",
+      "f": [
+       0,
+       "@wasting - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "kai",
+    "nora"
+   ],
+   "fit": false
+  },
+  "05": {
+   "set": "market-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:kai,sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "two:kai,sam",
+      "start": 0,
+      "end": "@sold",
+      "azimuth": -6,
+      "elevation": 6,
+      "fov": 46,
+      "blend": 0
+     },
+     {
+      "shot": "reaction_closeup",
+      "subject": "sam",
+      "start": "@sold",
+      "end": "end",
+      "azimuth": 8,
+      "elevation": 3,
+      "fov": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "kai": {
+     "at": [
+      4.65,
+      0.0,
+      4.05
+     ],
+     "facing": 100.0
+    },
+    "sam": {
+     "at": [
+      3.55,
+      0.0,
+      3.75
+     ],
+     "facing": -80.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "kai": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kai",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "tap",
+      "f": "@typed",
+      "len": 10
+     },
+     {
+      "kind": "talk",
+      "f": "@typed",
+      "len": 40
+     },
+     {
+      "kind": "headShake",
+      "f": "@zombie",
+      "len": 18,
+      "n": 2
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": "@base",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": "@zombie",
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": "@typed",
+       "text": "you sold your base for a zombie?!",
+       "sender": "Kai",
+       "senderColor": "#fca5a5",
+       "typeLen": 34
+      }
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       4.12,
+       1.88,
+       9.9
+      ],
+      "look": [
+       4.1,
+       1.3,
+       4.2
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@typed",
+      "pos": [
+       4.08,
+       1.86,
+       9.65
+      ],
+      "look": [
+       4.1,
+       1.3,
+       4.2
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sold -1",
+      "pos": [
+       4.08,
+       1.86,
+       9.65
+      ],
+      "look": [
+       4.1,
+       1.3,
+       4.2
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sold",
+      "pos": [
+       4.5,
+       1.62,
+       6.75
+      ],
+      "look": [
+       3.6,
+       1.34,
+       3.85
+      ],
+      "fov": 40.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       4.46,
+       1.6,
+       6.6
+      ],
+      "look": [
+       3.6,
+       1.34,
+       3.85
+      ],
+      "fov": 40.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "kai",
+      "f": [
+       0,
+       "@sold - 2"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "kai",
+    "sam"
+   ],
+   "fit": false
+  },
+  "06": {
+   "set": "market-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "closeup",
+      "subject": "sam",
+      "start": 0,
+      "end": "@did",
+      "azimuth": 8,
+      "elevation": 3,
+      "fov": 40,
+      "blend": 0
+     },
+     {
+      "shot": "low_angle",
+      "subject": "two:zombie,sam",
+      "start": "@did",
+      "end": "end",
+      "azimuth": -6,
+      "elevation": 4,
+      "fov": 50,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      3.5,
+      0.0,
+      2.25
+     ],
+     "facing": 0.0,
+     "look": [
+      1.45,
+      1.3,
+      1.62
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.5,
+        0.0,
+        2.25
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@did",
+       "at": [
+        3.5,
+        0.0,
+        2.2
+       ],
+       "facing": 70.0
+      },
+      {
+       "f": "@walk",
+       "at": [
+        3.6,
+        0.0,
+        1.58
+       ],
+       "facing": 90.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.6,
+        0.0,
+        1.58
+       ],
+       "facing": 90.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.45,
+      0.0,
+      1.62
+     ],
+     "facing": -80.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.45,
+        0.0,
+        1.62
+       ],
+       "facing": -56.0
+      },
+      {
+       "f": "@held",
+       "at": [
+        1.3,
+        0.0,
+        1.56
+       ],
+       "facing": -86.0
+      },
+      {
+       "f": "@apple",
+       "at": [
+        1.18,
+        0.0,
+        1.5
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.18,
+        0.0,
+        1.5
+       ],
+       "facing": -88.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@golden",
+      "len": 22,
+      "target": [
+       3.3,
+       1.35,
+       2.0
+      ]
+     },
+     {
+      "kind": "headShake",
+      "f": "@not",
+      "len": 14,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": "@walk",
+      "expr": "angry"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "golden-apple-sam"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       4.55,
+       1.64,
+       4.7
+      ],
+      "look": [
+       3.5,
+       1.34,
+       2.2
+      ],
+      "fov": 40.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@golden",
+      "pos": [
+       4.48,
+       1.62,
+       4.55
+      ],
+      "look": [
+       3.5,
+       1.34,
+       2.2
+      ],
+      "fov": 39.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@did -1",
+      "pos": [
+       4.48,
+       1.62,
+       4.55
+      ],
+      "look": [
+       3.5,
+       1.34,
+       2.2
+      ],
+      "fov": 39.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@did",
+      "pos": [
+       2.82,
+       1.6,
+       9.2
+      ],
+      "look": [
+       2.35,
+       1.28,
+       1.95
+      ],
+      "fov": 50.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       2.74,
+       1.58,
+       9.0
+      ],
+      "look": [
+       2.35,
+       1.28,
+       1.95
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       "@did",
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "07": {
+   "set": "market-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:zombie,sam",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:zombie,sam",
+      "start": 0,
+      "end": "@potion",
+      "azimuth": 0,
+      "elevation": 8,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "two:zombie,sam",
+      "start": "@potion",
+      "end": "end",
+      "azimuth": 4,
+      "elevation": 5,
+      "fov": 45,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      1.2,
+      0.0,
+      1.5
+     ],
+     "facing": -88.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.35,
+        0.0,
+        1.56
+       ],
+       "facing": -64.0
+      },
+      {
+       "f": "@potion",
+       "at": [
+        1.25,
+        0.0,
+        1.5
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.2,
+        0.0,
+        1.5
+       ],
+       "facing": -88.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      1.6
+     ],
+     "facing": 92.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "potion-display-sam",
+     "item": "splash_potion",
+     "heldBy": "sam"
+    },
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@cured",
+      "len": 22,
+      "target": [
+       2.8,
+       1.35,
+       1.55
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@apple",
+      "n": 2
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "potion-display-sam"
+      },
+      {
+       "f": "@potion",
+       "item": "golden-apple-sam"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.25,
+       2.05,
+       9.8
+      ],
+      "look": [
+       2.3,
+       1.38,
+       1.6
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@cured",
+      "pos": [
+       2.28,
+       2.0,
+       9.35
+      ],
+      "look": [
+       2.3,
+       1.38,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@potion -1",
+      "pos": [
+       2.28,
+       2.0,
+       9.35
+      ],
+      "look": [
+       2.3,
+       1.38,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@potion",
+      "pos": [
+       2.45,
+       1.76,
+       6.45
+      ],
+      "look": [
+       2.3,
+       1.38,
+       1.6
+      ],
+      "fov": 45.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       2.44,
+       1.74,
+       6.3
+      ],
+      "look": [
+       2.3,
+       1.38,
+       1.6
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "zombie",
+    "sam"
+   ],
+   "fit": false
+  },
+  "08": {
+   "set": "market-dusk",
+   "cam": {
+    "shot": "medium",
+    "subject": "sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "sam",
+      "start": 0,
+      "end": "@threw",
+      "azimuth": -6,
+      "elevation": 5,
+      "fov": 44,
+      "blend": 0
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:sam,zombie",
+      "start": "@threw",
+      "end": "end",
+      "azimuth": 2,
+      "elevation": 8,
+      "fov": 50,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      3.3,
+      0.0,
+      1.6
+     ],
+     "facing": 92.0
+    },
+    "zombie": {
+     "at": [
+      1.25,
+      0.0,
+      1.5
+     ],
+     "facing": -88.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "splash-potion-sam",
+     "item": "splash_potion",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry"
+     },
+     {
+      "kind": "present",
+      "f": "@First",
+      "len": 16,
+      "target": [
+       2.9,
+       1.4,
+       1.55
+      ]
+     },
+     {
+      "kind": "reach",
+      "f": "@threw",
+      "len": 16,
+      "target": [
+       1.6,
+       1.3,
+       1.5
+      ]
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "splash-potion-sam"
+      },
+      {
+       "f": "@threw",
+       "item": null
+      }
+     ]
+    },
+    "throws": [
+     {
+      "f": "@threw",
+      "from": [
+       3.1,
+       1.5,
+       1.6
+      ],
+      "to": [
+       1.35,
+       1.35,
+       1.5
+      ],
+      "len": 12,
+      "height": 0.8,
+      "color": "#5b6470",
+      "size": 0.45
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.05,
+       1.75,
+       6.7
+      ],
+      "look": [
+       3.2,
+       1.38,
+       1.7
+      ],
+      "fov": 44.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Sam",
+      "pos": [
+       3.02,
+       1.74,
+       6.55
+      ],
+      "look": [
+       3.2,
+       1.38,
+       1.7
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@threw -1",
+      "pos": [
+       3.02,
+       1.74,
+       6.55
+      ],
+      "look": [
+       3.2,
+       1.38,
+       1.7
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@threw",
+      "pos": [
+       2.32,
+       1.96,
+       9.7
+      ],
+      "look": [
+       2.15,
+       1.36,
+       1.65
+      ],
+      "fov": 50.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       2.3,
+       1.94,
+       9.5
+      ],
+      "look": [
+       2.15,
+       1.36,
+       1.65
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       "@threw",
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "09": {
+   "set": "market-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:sam,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:sam,zombie",
+      "start": 0,
+      "end": "@slowed",
+      "azimuth": 2,
+      "elevation": 8,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "zombie",
+      "start": "@slowed",
+      "end": "end",
+      "azimuth": -8,
+      "elevation": 4,
+      "fov": 43,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      1.42,
+      0.0,
+      1.65
+     ],
+     "facing": -84.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.42,
+        0.0,
+        1.65
+       ],
+       "facing": -84.0
+      },
+      {
+       "f": "@Grey",
+       "at": [
+        1.5,
+        0.0,
+        1.68
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "@slowed",
+       "at": [
+        1.12,
+        0.0,
+        1.46
+       ],
+       "facing": -95.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.02,
+        0.0,
+        1.42
+       ],
+       "facing": -98.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      1.6
+     ],
+     "facing": 92.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": "@slowed",
+      "expr": "sad"
+     },
+     {
+      "kind": "pose",
+      "f": "@slowed",
+      "len": 9999,
+      "ein": 10,
+      "joints": {
+       "head": [
+        0.0,
+        0.45
+       ],
+       "r_arm": [
+        -0.2,
+        0.0,
+        0.1
+       ],
+       "l_arm": [
+        -0.2,
+        0.0,
+        -0.1
+       ]
+      }
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@Grey",
+      "len": 16,
+      "target": [
+       2.8,
+       1.3,
+       1.55
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@soaked",
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": "@Grey",
+      "at": [
+       1.35,
+       1.25,
+       1.6
+      ],
+      "colors": [
+       "#94a3b8",
+       "#cbd5e1",
+       "#64748b",
+       "#5b6470"
+      ],
+      "n": 20,
+      "speed": 1.0,
+      "size": 0.12
+     },
+     {
+      "f": "@soaked",
+      "at": [
+       2.4,
+       1.02,
+       2.0
+      ],
+      "colors": [
+       "#94a3b8",
+       "#cbd5e1",
+       "#64748b",
+       "#5b6470"
+      ],
+      "n": 14,
+      "speed": 0.8,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.25,
+       2.0,
+       9.4
+      ],
+      "look": [
+       2.25,
+       1.34,
+       1.6
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Grey",
+      "pos": [
+       2.2,
+       1.96,
+       9.1
+      ],
+      "look": [
+       2.25,
+       1.34,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@slowed -1",
+      "pos": [
+       2.2,
+       1.96,
+       9.1
+      ],
+      "look": [
+       2.25,
+       1.34,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@slowed",
+      "pos": [
+       1.42,
+       1.7,
+       5.7
+      ],
+      "look": [
+       1.12,
+       1.32,
+       1.52
+      ],
+      "fov": 43.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       1.4,
+       1.68,
+       5.55
+      ],
+      "look": [
+       1.12,
+       1.32,
+       1.52
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "@slowed - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "zombie",
+    "sam"
+   ],
+   "fit": false
+  },
+  "10": {
+   "set": "market-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:sam,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:sam,zombie",
+      "start": 0,
+      "end": "@held",
+      "azimuth": 2,
+      "elevation": 8,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "two:sam,zombie",
+      "start": "@held",
+      "end": "end",
+      "azimuth": -4,
+      "elevation": 5,
+      "fov": 45,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      1.45,
+      0.0,
+      1.6
+     ],
+     "facing": -82.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.45,
+        0.0,
+        1.6
+       ],
+       "facing": -62.0
+      },
+      {
+       "f": "@wall",
+       "at": [
+        1.68,
+        0.0,
+        1.55
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.7,
+        0.0,
+        1.55
+       ],
+       "facing": -88.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      1.6
+     ],
+     "facing": 92.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@held",
+      "len": 28,
+      "target": [
+       2.55,
+       1.35,
+       1.55
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@apple",
+      "n": 2
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "pose",
+      "f": "@wall",
+      "len": 9999,
+      "ein": 10,
+      "joints": {
+       "r_arm": [
+        -1.45,
+        0.0,
+        0.2
+       ],
+       "r_elbow": -0.25,
+       "l_arm": [
+        -1.45,
+        0.0,
+        -0.2
+       ],
+       "l_elbow": -0.25
+      }
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "golden-apple-sam"
+      }
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.5,
+       2.05,
+       9.9
+      ],
+      "look": [
+       2.42,
+       1.34,
+       1.6
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@held",
+      "pos": [
+       2.44,
+       2.0,
+       9.5
+      ],
+      "look": [
+       2.42,
+       1.34,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@wall -1",
+      "pos": [
+       2.44,
+       2.0,
+       9.5
+      ],
+      "look": [
+       2.42,
+       1.34,
+       1.6
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@wall",
+      "pos": [
+       2.72,
+       1.76,
+       7.05
+      ],
+      "look": [
+       2.4,
+       1.32,
+       1.6
+      ],
+      "fov": 45.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       2.7,
+       1.74,
+       6.9
+      ],
+      "look": [
+       2.4,
+       1.32,
+       1.6
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "11": {
+   "set": "market-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:zombie,sam,kai,nora",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:zombie,sam,kai,nora",
+      "start": 0,
+      "end": "@away",
+      "azimuth": -4,
+      "elevation": 10,
+      "fov": 55,
+      "blend": 0
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "kai",
+      "start": "@away",
+      "end": "end",
+      "azimuth": 12,
+      "elevation": 5,
+      "fov": 44,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      1.62,
+      0.0,
+      1.56
+     ],
+     "facing": -88.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.62,
+        0.0,
+        1.56
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "@knocked",
+       "at": [
+        1.5,
+        0.0,
+        1.55
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "@away",
+       "at": [
+        1.95,
+        0.0,
+        1.62
+       ],
+       "facing": -78.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.95,
+        0.0,
+        1.62
+       ],
+       "facing": -78.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.5,
+      0.0,
+      1.62
+     ],
+     "facing": 92.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.5,
+        0.0,
+        1.62
+       ],
+       "facing": 92.0
+      },
+      {
+       "f": "@away",
+       "at": [
+        3.5,
+        0.0,
+        1.62
+       ],
+       "facing": 92.0
+      },
+      {
+       "f": "@louder",
+       "at": [
+        3.72,
+        0.0,
+        1.95
+       ],
+       "facing": 76.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.75,
+        0.0,
+        1.98
+       ],
+       "facing": 74.0
+      }
+     ]
+    },
+    "kai": {
+     "at": [
+      4.55,
+      0.0,
+      4.4
+     ],
+     "facing": 136.0
+    },
+    "nora": {
+     "at": [
+      5.25,
+      0.0,
+      4.9
+     ],
+     "facing": 150.0
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "pose",
+      "f": "@knocked",
+      "len": 14,
+      "ein": 5,
+      "eout": 10,
+      "joints": {
+       "r_arm": [
+        -1.9,
+        0.0,
+        0.6
+       ],
+       "r_elbow": -0.2,
+       "l_arm": [
+        -0.3,
+        0.0,
+        -0.2
+       ],
+       "l_elbow": -0.2
+      }
+     },
+     {
+      "kind": "expr",
+      "f": "@away",
+      "expr": "worried"
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@knocked",
+      "len": 20,
+      "target": [
+       2.6,
+       1.35,
+       1.55
+      ]
+     },
+     {
+      "kind": "headShake",
+      "f": "@away",
+      "len": 14,
+      "n": 2
+     },
+     {
+      "kind": "expr",
+      "f": "@away",
+      "expr": "shock"
+     }
+    ],
+    "kai": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kai",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "point",
+      "f": "@Wren",
+      "len": 22,
+      "target": [
+       1.8,
+       1.4,
+       1.6
+      ]
+     },
+     {
+      "kind": "headShake",
+      "f": "@laughed",
+      "len": 26,
+      "n": 2
+     }
+    ],
+    "nora": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nora",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "headShake",
+      "f": "@laughed",
+      "len": 22,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "golden-apple-sam"
+      },
+      {
+       "f": "@away",
+       "item": null
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "f": "@away",
+      "from": [
+       3.15,
+       1.36,
+       1.58
+      ],
+      "land": [
+       3.9,
+       0.0,
+       4.4
+      ],
+      "toss": 14,
+      "arc": 1.0,
+      "spin": 2
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@away",
+      "at": [
+       3.15,
+       1.36,
+       1.58
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 12,
+      "speed": 1.2,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.72,
+       2.15,
+       12.0
+      ],
+      "look": [
+       3.2,
+       1.28,
+       2.8
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@knocked",
+      "pos": [
+       3.68,
+       2.12,
+       11.8
+      ],
+      "look": [
+       3.2,
+       1.28,
+       2.8
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@away -1",
+      "pos": [
+       3.68,
+       2.12,
+       11.8
+      ],
+      "look": [
+       3.2,
+       1.28,
+       2.8
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@away",
+      "pos": [
+       5.14,
+       1.78,
+       7.65
+      ],
+      "look": [
+       4.72,
+       1.38,
+       4.35
+      ],
+      "fov": 44.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       5.1,
+       1.76,
+       7.5
+      ],
+      "look": [
+       4.72,
+       1.38,
+       4.35
+      ],
+      "fov": 44.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "@away - 2"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "@away - 2"
+      ]
+     },
+     {
+      "id": "kai",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "nora",
+      "f": [
+       0,
+       "@away - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie",
+    "kai",
+    "nora"
+   ],
+   "fit": false
+  },
+  "12": {
+   "set": "market-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:sam,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:sam,zombie",
+      "start": 0,
+      "end": "@picked",
+      "azimuth": -4,
+      "elevation": 10,
+      "fov": 55,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "sam",
+      "start": "@picked",
+      "end": "end",
+      "azimuth": 8,
+      "elevation": 6,
+      "fov": 46,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      4.35,
+      0.0,
+      5.1
+     ],
+     "facing": 120.0,
+     "look": [
+      3.9,
+      0.2,
+      4.6
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        4.35,
+        0.0,
+        5.1
+       ],
+       "facing": 120.0
+      },
+      {
+       "f": "@picked",
+       "at": [
+        4.18,
+        0.0,
+        4.8
+       ],
+       "facing": 108.0
+      },
+      {
+       "f": "@golden",
+       "at": [
+        4.12,
+        0.0,
+        4.76
+       ],
+       "facing": 100.0
+      },
+      {
+       "f": "end",
+       "at": [
+        4.12,
+        0.0,
+        4.76
+       ],
+       "facing": 100.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.42,
+      0.0,
+      1.6
+     ],
+     "facing": -82.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.42,
+        0.0,
+        1.6
+       ],
+       "facing": -58.0
+      },
+      {
+       "f": "@picked",
+       "at": [
+        1.22,
+        0.0,
+        1.5
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.18,
+        0.0,
+        1.5
+       ],
+       "facing": -90.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "expr",
+      "f": "@golden",
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@apple",
+      "n": 2
+     },
+     {
+      "f": "@picked-4",
+      "kind": "reach",
+      "target": [
+       3.82,
+       0.02,
+       4.65
+      ],
+      "len": 10
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "pose",
+      "f": "end",
+      "len": 9999,
+      "ein": 20,
+      "joints": {
+       "head": [
+        0.0,
+        0.45
+       ],
+       "r_arm": [
+        -0.2,
+        0.0,
+        0.1
+       ],
+       "l_arm": [
+        -0.2,
+        0.0,
+        -0.1
+       ]
+      }
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       2.95,
+       2.25,
+       11.8
+      ],
+      "look": [
+       2.62,
+       1.25,
+       3.6
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Night",
+      "pos": [
+       2.9,
+       2.2,
+       11.5
+      ],
+      "look": [
+       2.62,
+       1.25,
+       3.6
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@picked -1",
+      "pos": [
+       2.9,
+       2.2,
+       11.5
+      ],
+      "look": [
+       2.62,
+       1.25,
+       3.6
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@picked",
+      "pos": [
+       4.62,
+       1.84,
+       8.4
+      ],
+      "look": [
+       4.0,
+       1.04,
+       4.82
+      ],
+      "fov": 46.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       4.6,
+       1.82,
+       8.25
+      ],
+      "look": [
+       4.0,
+       1.04,
+       4.82
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     }
+    ],
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@picked+4",
+       "item": "golden-apple-sam"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       3.82,
+       0.02,
+       4.65
+      ],
+      "land": [
+       3.82,
+       0.02,
+       4.65
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": "@picked",
+       "by": "sam",
+       "len": 6,
+       "height": 0.9
+      }
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "@picked - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "13": {
+   "set": "market-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "sam",
+      "start": 0,
+      "end": "@pushed",
+      "azimuth": 8,
+      "elevation": 4,
+      "fov": 44,
+      "blend": 0
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:sam,zombie",
+      "start": "@pushed",
+      "end": "end",
+      "azimuth": 0,
+      "elevation": 8,
+      "fov": 50,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      3.62,
+      0.0,
+      1.6
+     ],
+     "facing": 90.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.62,
+        0.0,
+        1.6
+       ],
+       "facing": 90.0
+      },
+      {
+       "f": "@closer",
+       "at": [
+        3.26,
+        0.0,
+        1.55
+       ],
+       "facing": 90.0
+      },
+      {
+       "f": "@pushed",
+       "at": [
+        3.26,
+        0.0,
+        1.55
+       ],
+       "facing": 90.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.88,
+        0.0,
+        1.72
+       ],
+       "facing": 82.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.2,
+      0.0,
+      1.5
+     ],
+     "facing": -88.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.2,
+        0.0,
+        1.5
+       ],
+       "facing": -64.0
+      },
+      {
+       "f": "@closer",
+       "at": [
+        1.3,
+        0.0,
+        1.52
+       ],
+       "facing": -88.0
+      },
+      {
+       "f": "@pushed",
+       "at": [
+        1.42,
+        0.0,
+        1.56
+       ],
+       "facing": -84.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.42,
+        0.0,
+        1.56
+       ],
+       "facing": -84.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@again",
+      "len": 20,
+      "target": [
+       2.5,
+       1.35,
+       1.55
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@pushed",
+      "expr": "shock"
+     },
+     {
+      "kind": "hurt",
+      "f": "@pushed",
+      "len": 14
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "pose",
+      "f": "@closer",
+      "len": 14,
+      "ein": 6,
+      "eout": 8,
+      "joints": {
+       "r_arm": [
+        -1.4,
+        0.0,
+        0.2
+       ],
+       "r_elbow": -0.2,
+       "l_arm": [
+        -1.4,
+        0.0,
+        -0.2
+       ],
+       "l_elbow": -0.2
+      }
+     },
+     {
+      "kind": "pose",
+      "f": "@pushed",
+      "len": 16,
+      "ein": 4,
+      "eout": 12,
+      "joints": {
+       "r_arm": [
+        -2.0,
+        0.0,
+        0.5
+       ],
+       "r_elbow": -0.2,
+       "l_arm": [
+        -0.5,
+        0.0,
+        -0.2
+       ],
+       "l_elbow": -0.2
+      }
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "golden-apple-sam"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": "@pushed",
+      "at": [
+       2.95,
+       1.3,
+       1.58
+      ],
+      "colors": [
+       "#94a3b8",
+       "#cbd5e1",
+       "#64748b",
+       "#5b6470",
+       "#ffffff"
+      ],
+      "n": 10,
+      "speed": 1.0,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.72,
+       1.78,
+       6.8
+      ],
+      "look": [
+       3.46,
+       1.36,
+       1.62
+      ],
+      "fov": 44.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@closer",
+      "pos": [
+       3.66,
+       1.76,
+       6.6
+      ],
+      "look": [
+       3.46,
+       1.36,
+       1.62
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@pushed -1",
+      "pos": [
+       3.66,
+       1.76,
+       6.6
+      ],
+      "look": [
+       3.46,
+       1.36,
+       1.62
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@pushed",
+      "pos": [
+       2.32,
+       1.98,
+       9.6
+      ],
+      "look": [
+       2.2,
+       1.32,
+       1.65
+      ],
+      "fov": 50.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       2.3,
+       1.96,
+       9.4
+      ],
+      "look": [
+       2.2,
+       1.32,
+       1.65
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       "@pushed",
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "14": {
+   "set": "market-night",
+   "cam": {
+    "shot": "wide",
+    "subject": "two:sam,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "two:sam,zombie",
+      "start": 0,
+      "end": "@lantern",
+      "azimuth": -4,
+      "elevation": 10,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "sam",
+      "start": "@lantern",
+      "end": "end",
+      "azimuth": 8,
+      "elevation": 5,
+      "fov": 46,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      4.7,
+      0.0,
+      3.0
+     ],
+     "facing": 55.0,
+     "look": [
+      1.2,
+      1.3,
+      1.5
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        4.7,
+        0.0,
+        3.0
+       ],
+       "facing": 55.0
+      },
+      {
+       "f": "@sat",
+       "at": [
+        3.5,
+        0.0,
+        2.25
+       ],
+       "facing": 70.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.5,
+        0.0,
+        2.25
+       ],
+       "facing": 72.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.2,
+      0.0,
+      1.5
+     ],
+     "facing": -88.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.35,
+        0.0,
+        1.56
+       ],
+       "facing": -58.0
+      },
+      {
+       "f": "@night",
+       "at": [
+        1.22,
+        0.0,
+        1.5
+       ],
+       "facing": -90.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.22,
+        0.0,
+        1.5
+       ],
+       "facing": -90.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "lantern-sam",
+     "item": "lantern",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "sit",
+      "f": "@sat",
+      "len": 9999
+     },
+     {
+      "kind": "present",
+      "f": "@lantern",
+      "len": 26,
+      "target": [
+       3.1,
+       1.25,
+       2.1
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@waited",
+      "expr": "happy"
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "pose",
+      "f": "@sat",
+      "len": 9999,
+      "ein": 18,
+      "joints": {
+       "head": [
+        0.0,
+        0.45
+       ],
+       "r_arm": [
+        -0.2,
+        0.0,
+        0.1
+       ],
+       "l_arm": [
+        -0.2,
+        0.0,
+        -0.1
+       ]
+      }
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "lantern-sam"
+      }
+     ]
+    },
+    "bursts": [
+     {
+      "f": "@lantern",
+      "at": [
+       3.12,
+       0.82,
+       2.1
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 16,
+      "speed": 0.6,
+      "size": 0.12
+     },
+     {
+      "f": "@waited",
+      "at": [
+       3.15,
+       0.9,
+       2.15
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 10,
+      "speed": 0.5,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       5.3,
+       2.05,
+       9.9
+      ],
+      "look": [
+       3.05,
+       1.22,
+       2.1
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sat",
+      "pos": [
+       5.15,
+       1.98,
+       9.4
+      ],
+      "look": [
+       2.85,
+       1.18,
+       2.1
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@lantern -1",
+      "pos": [
+       5.15,
+       1.98,
+       9.4
+      ],
+      "look": [
+       2.85,
+       1.18,
+       2.1
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@lantern",
+      "pos": [
+       4.42,
+       1.7,
+       7.75
+      ],
+      "look": [
+       2.7,
+       1.08,
+       2.08
+      ],
+      "fov": 46.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       4.38,
+       1.68,
+       7.6
+      ],
+      "look": [
+       2.7,
+       1.08,
+       2.08
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "@lantern - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "15": {
+   "set": "market-dawn",
+   "cam": {
+    "shot": "establishing",
+    "subject": "group:golem,zombie,sam",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "establishing",
+      "subject": "group:golem,zombie,sam",
+      "start": 0,
+      "end": "@smash",
+      "azimuth": -6,
+      "elevation": 12,
+      "fov": 56,
+      "blend": 0
+     },
+     {
+      "shot": "wide",
+      "subject": "two:golem,zombie",
+      "start": "@smash",
+      "end": "end",
+      "azimuth": 14,
+      "elevation": 6,
+      "fov": 56,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      -2.85,
+      0.0,
+      5.3
+     ],
+     "facing": -131.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -2.85,
+        0.0,
+        5.3
+       ],
+       "facing": -131.0
+      },
+      {
+       "f": "@stomped",
+       "at": [
+        -2.45,
+        0.0,
+        5.2
+       ],
+       "facing": -134.0
+      },
+      {
+       "f": "@over",
+       "at": [
+        -2.0,
+        0.0,
+        5.11
+       ],
+       "facing": -138.0
+      },
+      {
+       "f": "@smash",
+       "at": [
+        -1.68,
+        0.0,
+        5.07
+       ],
+       "facing": -141.5
+      },
+      {
+       "f": "end",
+       "at": [
+        -1.62,
+        0.0,
+        5.06
+       ],
+       "facing": -142.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.2,
+      0.0,
+      1.5
+     ],
+     "facing": -88.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.3,
+        0.0,
+        1.56
+       ],
+       "facing": -52.0
+      },
+      {
+       "f": "@zombie",
+       "at": [
+        1.18,
+        0.0,
+        1.5
+       ],
+       "facing": -90.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.15,
+        0.0,
+        1.48
+       ],
+       "facing": -92.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.6,
+      0.0,
+      1.7
+     ],
+     "facing": 70.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.6,
+        0.0,
+        1.7
+       ],
+       "facing": 70.0
+      },
+      {
+       "f": "@stomped",
+       "at": [
+        3.5,
+        0.0,
+        1.85
+       ],
+       "facing": 40.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.5,
+        0.0,
+        1.85
+       ],
+       "facing": 30.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Iron Golem",
+      "len": 999
+     },
+     {
+      "kind": "stomp",
+      "f": "@stomped",
+      "len": 10,
+      "side": "r"
+     },
+     {
+      "kind": "golemSmash",
+      "f": "@smash",
+      "n": 1,
+      "every": 14
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "pose",
+      "f": "@zombie",
+      "len": 30,
+      "ein": 8,
+      "joints": {
+       "r_arm": [
+        -2.2,
+        0.0,
+        0.3
+       ],
+       "r_elbow": -0.2,
+       "l_arm": [
+        -2.2,
+        0.0,
+        -0.3
+       ],
+       "l_elbow": -0.2
+      }
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "doubleTake",
+      "f": "@golem",
+      "side": "r",
+      "len": 20
+     },
+     {
+      "kind": "point",
+      "f": "@golem",
+      "len": 22,
+      "target": [
+       -2.2,
+       1.6,
+       5.1
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": "@stomped",
+      "at": [
+       -2.45,
+       0.12,
+       5.2
+      ],
+      "colors": [
+       "#cbd5e1",
+       "#e2e8f0",
+       "#94a3b8"
+      ],
+      "n": 14,
+      "speed": 0.9,
+      "size": 0.12
+     },
+     {
+      "f": "@smash",
+      "at": [
+       -1.55,
+       1.5,
+       5.0
+      ],
+      "colors": [
+       "#cbd5e1",
+       "#e2e8f0",
+       "#94a3b8",
+       "#ffffff"
+      ],
+      "n": 16,
+      "speed": 1.2,
+      "size": 0.12
+     }
+    ],
+    "shake": [
+     {
+      "f": "@stomped",
+      "amp": 0.12,
+      "len": 8
+     },
+     {
+      "f": "@smash",
+      "amp": 0.2,
+      "len": 10
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.15,
+       2.9,
+       17.6
+      ],
+      "look": [
+       0.6,
+       1.5,
+       3.2
+      ],
+      "fov": 56.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sunrise",
+      "pos": [
+       1.1,
+       2.85,
+       17.2
+      ],
+      "look": [
+       0.6,
+       1.5,
+       3.2
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@smash -1",
+      "pos": [
+       1.1,
+       2.85,
+       17.2
+      ],
+      "look": [
+       0.6,
+       1.5,
+       3.2
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@smash",
+      "pos": [
+       0.25,
+       2.35,
+       12.6
+      ],
+      "look": [
+       -0.02,
+       1.55,
+       3.3
+      ],
+      "fov": 56.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       0.2,
+       2.3,
+       12.3
+      ],
+      "look": [
+       -0.02,
+       1.55,
+       3.3
+      ],
+      "fov": 56.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "golem",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "@smash - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "golem",
+    "zombie",
+    "sam"
+   ],
+   "fit": false
+  },
+  "16": {
+   "set": "market-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:sam,golem,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:sam,golem,zombie",
+      "start": 0,
+      "end": "@between",
+      "azimuth": -6,
+      "elevation": 10,
+      "fov": 55,
+      "blend": 0
+     },
+     {
+      "shot": "low_angle",
+      "subject": "sam",
+      "start": "@between",
+      "end": "end",
+      "azimuth": 10,
+      "elevation": 2,
+      "fov": 48,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      1.95
+     ],
+     "facing": 85.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.45,
+        0.0,
+        1.95
+       ],
+       "facing": 85.0
+      },
+      {
+       "f": "@jumped",
+       "at": [
+        3.78,
+        0.0,
+        4.35
+       ],
+       "facing": 96.0
+      },
+      {
+       "f": "@between",
+       "at": [
+        0.42,
+        0.0,
+        4.62
+       ],
+       "facing": 72.0,
+       "arc": 1.5
+      },
+      {
+       "f": "@spread",
+       "at": [
+        0.42,
+        0.0,
+        4.62
+       ],
+       "facing": 72.0
+      },
+      {
+       "f": "end",
+       "at": [
+        0.42,
+        0.0,
+        4.62
+       ],
+       "facing": 72.0
+      }
+     ]
+    },
+    "golem": {
+     "at": [
+      -1.62,
+      0.0,
+      5.06
+     ],
+     "facing": -142.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -1.62,
+        0.0,
+        5.06
+       ],
+       "facing": -142.0
+      },
+      {
+       "f": "@jumped",
+       "at": [
+        -1.55,
+        0.0,
+        5.04
+       ],
+       "facing": -130.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -1.55,
+        0.0,
+        5.04
+       ],
+       "facing": -120.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.2,
+      0.0,
+      1.5
+     ],
+     "facing": -88.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.25,
+        0.0,
+        1.52
+       ],
+       "facing": -56.0
+      },
+      {
+       "f": "@spread",
+       "at": [
+        1.05,
+        0.0,
+        1.42
+       ],
+       "facing": -92.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.0,
+        0.0,
+        1.4
+       ],
+       "facing": -92.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "pose",
+      "f": "@between",
+      "len": 9999,
+      "ein": 8,
+      "eout": 10,
+      "joints": {
+       "r_arm": [
+        -0.3,
+        0.0,
+        1.45
+       ],
+       "r_elbow": 0.0,
+       "l_arm": [
+        -0.3,
+        0.0,
+        -1.45
+       ],
+       "l_elbow": 0.0
+      }
+     },
+     {
+      "kind": "expr",
+      "f": "@spread",
+      "expr": "angry"
+     }
+    ],
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Iron Golem",
+      "len": 999
+     },
+     {
+      "kind": "golemSmash",
+      "f": "@jumped",
+      "n": 1,
+      "every": 14
+     },
+     {
+      "kind": "stomp",
+      "f": "@wide",
+      "len": 10
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "pose",
+      "f": "@jumped",
+      "len": 30,
+      "ein": 8,
+      "joints": {
+       "r_arm": [
+        -2.2,
+        0.0,
+        0.3
+       ],
+       "r_elbow": -0.2,
+       "l_arm": [
+        -2.2,
+        0.0,
+        -0.3
+       ],
+       "l_elbow": -0.2
+      }
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": "@jumped",
+      "at": [
+       2.0,
+       0.15,
+       4.05
+      ],
+      "colors": [
+       "#cbd5e1",
+       "#e2e8f0",
+       "#94a3b8"
+      ],
+      "n": 10,
+      "speed": 1.0,
+      "size": 0.12
+     },
+     {
+      "f": "@between",
+      "at": [
+       0.42,
+       0.1,
+       4.62
+      ],
+      "colors": [
+       "#cbd5e1",
+       "#e2e8f0",
+       "#94a3b8"
+      ],
+      "n": 12,
+      "speed": 1.0,
+      "size": 0.12
+     }
+    ],
+    "shake": [
+     {
+      "f": "@between",
+      "amp": 0.14,
+      "len": 8
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.8,
+       2.5,
+       14.0
+      ],
+      "look": [
+       0.1,
+       1.45,
+       4.3
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@jumped",
+      "pos": [
+       0.75,
+       2.45,
+       13.7
+      ],
+      "look": [
+       0.1,
+       1.45,
+       4.3
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@between -1",
+      "pos": [
+       0.75,
+       2.45,
+       13.7
+      ],
+      "look": [
+       0.1,
+       1.45,
+       4.3
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@between",
+      "pos": [
+       1.15,
+       1.38,
+       9.3
+      ],
+      "look": [
+       0.38,
+       1.42,
+       4.58
+      ],
+      "fov": 50.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "@spread",
+      "pos": [
+       1.08,
+       1.32,
+       8.95
+      ],
+      "look": [
+       0.38,
+       1.42,
+       4.58
+      ],
+      "fov": 48.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "end",
+      "pos": [
+       1.06,
+       1.3,
+       8.8
+      ],
+      "look": [
+       0.38,
+       1.42,
+       4.58
+      ],
+      "fov": 48.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       0,
+       "@between - 2"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "@between - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "golem",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "17": {
+   "set": "market-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:golem,sam,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:golem,sam,zombie",
+      "start": 0,
+      "end": "@hit",
+      "azimuth": -4,
+      "elevation": 8,
+      "fov": 54,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "sam",
+      "start": "@hit",
+      "end": "end",
+      "azimuth": 6,
+      "elevation": 4,
+      "fov": 46,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      -1.35,
+      0.0,
+      5.0
+     ],
+     "facing": -101.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -1.6,
+        0.0,
+        5.05
+       ],
+       "facing": -78.0
+      },
+      {
+       "f": "@hit",
+       "at": [
+        -1.15,
+        0.0,
+        4.92
+       ],
+       "facing": -95.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -1.12,
+        0.0,
+        4.92
+       ],
+       "facing": -95.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      0.5,
+      0.0,
+      4.62
+     ],
+     "facing": 0.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        0.5,
+        0.0,
+        4.62
+       ],
+       "facing": -18.0
+      },
+      {
+       "f": "@hit",
+       "at": [
+        0.5,
+        0.0,
+        4.62
+       ],
+       "facing": -18.0
+      },
+      {
+       "f": "@hit + 6",
+       "at": [
+        0.72,
+        0.0,
+        4.68
+       ],
+       "facing": 12.0
+      },
+      {
+       "f": "end",
+       "at": [
+        0.72,
+        0.0,
+        4.68
+       ],
+       "facing": 12.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.2,
+      0.0,
+      1.5
+     ],
+     "facing": -88.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.3,
+        0.0,
+        1.56
+       ],
+       "facing": -58.0
+      },
+      {
+       "f": "@arm",
+       "at": [
+        1.22,
+        0.0,
+        1.5
+       ],
+       "facing": -90.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.2,
+        0.0,
+        1.5
+       ],
+       "facing": -90.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "golem": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Iron Golem",
+      "len": 999
+     },
+     {
+      "kind": "golemSmash",
+      "f": "@hit",
+      "n": 1,
+      "every": 14
+     },
+     {
+      "kind": "stomp",
+      "f": "@arm",
+      "len": 10
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": "@but",
+      "expr": "angry"
+     },
+     {
+      "kind": "hurt",
+      "f": "@hit",
+      "len": 16
+     },
+     {
+      "kind": "nod",
+      "f": "@not",
+      "n": 2
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "pose",
+      "f": "@arm",
+      "len": 30,
+      "ein": 8,
+      "joints": {
+       "r_arm": [
+        -2.2,
+        0.0,
+        0.3
+       ],
+       "r_elbow": -0.2,
+       "l_arm": [
+        -2.2,
+        0.0,
+        -0.3
+       ],
+       "l_elbow": -0.2
+      }
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": "@hit",
+      "at": [
+       0.45,
+       1.2,
+       4.6
+      ],
+      "colors": [
+       "#ffffff",
+       "#fef3c7",
+       "#e0f2fe",
+       "#ffd84d"
+      ],
+      "n": 16,
+      "speed": 1.2,
+      "size": 0.12
+     }
+    ],
+    "shake": [
+     {
+      "f": "@hit",
+      "amp": 0.22,
+      "len": 10
+     }
+    ],
+    "speedlines": {
+     "dir": "radial",
+     "keys": [
+      [
+       0,
+       0.0
+      ],
+      [
+       "@hit",
+       0.5
+      ],
+      [
+       "@hit + 10",
+       0.0
+      ]
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       1.85,
+       2.0,
+       11.0
+      ],
+      "look": [
+       0.15,
+       1.38,
+       4.6
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@golem's",
+      "pos": [
+       1.8,
+       1.96,
+       10.7
+      ],
+      "look": [
+       0.15,
+       1.38,
+       4.6
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@hit -1",
+      "pos": [
+       1.8,
+       1.96,
+       10.7
+      ],
+      "look": [
+       0.15,
+       1.38,
+       4.6
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@hit",
+      "pos": [
+       1.55,
+       1.42,
+       8.2
+      ],
+      "look": [
+       0.3,
+       1.38,
+       4.68
+      ],
+      "fov": 46.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       1.5,
+       1.4,
+       8.0
+      ],
+      "look": [
+       0.3,
+       1.38,
+       4.68
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "golem",
+      "f": [
+       0,
+       "@hit - 2"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "@hit - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "golem",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "18": {
+   "set": "market-dawn",
+   "cam": {
+    "shot": "medium",
+    "subject": "sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "sam",
+      "start": 0,
+      "end": "@pushed",
+      "azimuth": -14,
+      "elevation": 5,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:sam,zombie",
+      "start": "@pushed",
+      "end": "end",
+      "azimuth": -10,
+      "elevation": 6,
+      "fov": 46,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      2.4
+     ],
+     "facing": 80.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.45,
+        0.0,
+        2.4
+       ],
+       "facing": 80.0
+      },
+      {
+       "f": "@threw",
+       "at": [
+        3.4,
+        0.0,
+        2.35
+       ],
+       "facing": 100.0
+      },
+      {
+       "f": "@pushed",
+       "at": [
+        3.25,
+        0.0,
+        2.2
+       ],
+       "facing": 112.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.2,
+        0.0,
+        2.16
+       ],
+       "facing": 112.0
+      }
+     ]
+    },
+    "zombie": {
+     "at": [
+      1.45,
+      0.0,
+      1.62
+     ],
+     "facing": -80.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.45,
+        0.0,
+        1.62
+       ],
+       "facing": -48.0
+      },
+      {
+       "f": "@threw",
+       "at": [
+        1.25,
+        0.0,
+        1.52
+       ],
+       "facing": -74.0
+      },
+      {
+       "f": "@pushed",
+       "at": [
+        1.3,
+        0.0,
+        1.56
+       ],
+       "facing": -70.0
+      },
+      {
+       "f": "end",
+       "at": [
+        1.32,
+        0.0,
+        1.58
+       ],
+       "facing": -68.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "splash-potion-sam",
+     "item": "splash_potion",
+     "heldBy": "sam"
+    },
+    {
+     "id": "golden-apple-sam",
+     "item": "golden_apple",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry"
+     },
+     {
+      "kind": "present",
+      "f": "@last",
+      "len": 18,
+      "target": [
+       2.9,
+       1.45,
+       2.3
+      ]
+     },
+     {
+      "kind": "reach",
+      "f": "@threw",
+      "len": 16,
+      "target": [
+       1.8,
+       1.3,
+       1.5
+      ]
+     },
+     {
+      "kind": "present",
+      "f": "@pushed",
+      "len": 18,
+      "target": [
+       2.4,
+       1.3,
+       1.8
+      ]
+     }
+    ],
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "pose",
+      "f": "@pushed",
+      "len": 9999,
+      "ein": 8,
+      "joints": {
+       "r_arm": [
+        -1.45,
+        0.0,
+        0.2
+       ],
+       "r_elbow": -0.25,
+       "l_arm": [
+        -1.45,
+        0.0,
+        -0.2
+       ],
+       "l_elbow": -0.25
+      }
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "sam": [
+      {
+       "f": 0,
+       "item": "splash-potion-sam"
+      },
+      {
+       "f": "@threw",
+       "item": null
+      },
+      {
+       "f": "@pushed",
+       "item": "golden-apple-sam"
+      },
+      {
+       "f": "@pushed + 6",
+       "item": null
+      }
+     ]
+    },
+    "throws": [
+     {
+      "f": "@threw",
+      "from": [
+       3.0,
+       1.5,
+       2.3
+      ],
+      "to": [
+       1.4,
+       1.3,
+       1.5
+      ],
+      "len": 12,
+      "height": 0.8,
+      "color": "#5b6470",
+      "size": 0.45
+     }
+    ],
+    "items": [
+     {
+      "item": "golden_apple",
+      "f": "@pushed",
+      "from": [
+       2.9,
+       1.35,
+       2.2
+      ],
+      "land": [
+       1.35,
+       0.0,
+       1.85
+      ],
+      "toss": 9,
+      "arc": 0.9,
+      "spin": 2
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@threw",
+      "at": [
+       3.0,
+       1.5,
+       2.25
+      ],
+      "colors": [
+       "#94a3b8",
+       "#cbd5e1",
+       "#64748b",
+       "#5b6470"
+      ],
+      "n": 8,
+      "speed": 1.0,
+      "size": 0.12
+     },
+     {
+      "f": "@pushed",
+      "at": [
+       1.0,
+       1.0,
+       1.5
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 14,
+      "speed": 1.0,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.8,
+       1.85,
+       8.1
+      ],
+      "look": [
+       2.25,
+       1.36,
+       2.2
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@threw",
+      "pos": [
+       0.78,
+       1.83,
+       7.9
+      ],
+      "look": [
+       2.25,
+       1.36,
+       2.2
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@pushed -1",
+      "pos": [
+       0.78,
+       1.83,
+       7.9
+      ],
+      "look": [
+       2.25,
+       1.36,
+       2.2
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@pushed",
+      "pos": [
+       1.2,
+       1.72,
+       6.9
+      ],
+      "look": [
+       2.35,
+       1.34,
+       2.0
+      ],
+      "fov": 46.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       1.18,
+       1.7,
+       6.75
+      ],
+      "look": [
+       2.35,
+       1.34,
+       2.0
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "19": {
+   "set": "market-dawn",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:sam,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:sam,zombie",
+      "start": 0,
+      "end": "@sparks",
+      "azimuth": -12,
+      "elevation": 6,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "zombie",
+      "start": "@sparks",
+      "end": "end",
+      "azimuth": -4,
+      "elevation": 5,
+      "fov": 44,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      1.5,
+      0.0,
+      1.45
+     ],
+     "facing": -64.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.5,
+        0.0,
+        1.45
+       ],
+       "facing": -40.0
+      },
+      {
+       "f": "@ate",
+       "at": [
+        1.4,
+        0.0,
+        1.42
+       ],
+       "facing": -60.0
+      },
+      {
+       "f": "@sparks",
+       "at": [
+        1.28,
+        0.0,
+        1.36
+       ],
+       "facing": -70.0,
+       "arc": 0.25
+      },
+      {
+       "f": "end",
+       "at": [
+        1.25,
+        0.0,
+        1.35
+       ],
+       "facing": -72.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      2.4
+     ],
+     "facing": 112.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.45,
+        0.0,
+        2.4
+       ],
+       "facing": 92.0
+      },
+      {
+       "f": "@ate",
+       "at": [
+        3.5,
+        0.0,
+        2.42
+       ],
+       "facing": 104.0
+      },
+      {
+       "f": "@filled",
+       "at": [
+        3.6,
+        0.0,
+        2.5
+       ],
+       "facing": 118.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "expr",
+      "f": "@ate",
+      "expr": "happy"
+     },
+     {
+      "kind": "pose",
+      "f": "@sparks",
+      "len": 9999,
+      "ein": 6,
+      "joints": {
+       "r_arm": [
+        -2.2,
+        0.0,
+        0.3
+       ],
+       "r_elbow": -0.2,
+       "l_arm": [
+        -2.2,
+        0.0,
+        -0.3
+       ],
+       "l_elbow": -0.2
+      }
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "present",
+      "f": "@ate",
+      "len": 18,
+      "target": [
+       2.4,
+       1.3,
+       1.6
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@sparks",
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@ate",
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "golden_apple",
+      "from": [
+       1.35,
+       0.05,
+       1.85
+      ],
+      "land": [
+       1.6,
+       1.2,
+       1.45
+      ],
+      "f": "@ate",
+      "toss": 8,
+      "arc": 0.6,
+      "until": "@sparks + 2"
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@sparks",
+      "at": [
+       1.3,
+       1.25,
+       1.4
+      ],
+      "colors": [
+       "#ffffff",
+       "#fef3c7",
+       "#e0f2fe",
+       "#ffd84d"
+      ],
+      "n": 26,
+      "speed": 1.4,
+      "size": 0.13
+     },
+     {
+      "f": "@filled",
+      "at": [
+       1.0,
+       1.35,
+       1.5
+      ],
+      "colors": [
+       "#ffffff",
+       "#fef3c7",
+       "#e0f2fe"
+      ],
+      "n": 26,
+      "speed": 1.1,
+      "size": 0.12
+     },
+     {
+      "f": "@filled + 6",
+      "at": [
+       1.5,
+       1.6,
+       1.45
+      ],
+      "colors": [
+       "#ffffff",
+       "#fef3c7",
+       "#e0f2fe"
+      ],
+      "n": 22,
+      "speed": 1.0,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.85,
+       1.85,
+       8.2
+      ],
+      "look": [
+       2.3,
+       1.34,
+       2.05
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@ate",
+      "pos": [
+       0.8,
+       1.82,
+       7.95
+      ],
+      "look": [
+       2.3,
+       1.34,
+       2.05
+      ],
+      "fov": 48.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sparks -1",
+      "pos": [
+       0.8,
+       1.82,
+       7.95
+      ],
+      "look": [
+       2.3,
+       1.34,
+       2.05
+      ],
+      "fov": 48.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sparks",
+      "pos": [
+       1.65,
+       1.73,
+       6.45
+      ],
+      "look": [
+       1.55,
+       1.38,
+       1.65
+      ],
+      "fov": 44.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       1.6,
+       1.7,
+       6.3
+      ],
+      "look": [
+       1.55,
+       1.38,
+       1.65
+      ],
+      "fov": 44.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "@sparks - 2"
+      ]
+     },
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "zombie"
+   ],
+   "fit": false
+  },
+  "20": {
+   "set": "market-dawn",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:sam,zombie",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "two:sam,zombie",
+      "start": 0,
+      "end": "@turned",
+      "azimuth": -12,
+      "elevation": 6,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "librarian",
+      "start": "@turned",
+      "end": "end",
+      "azimuth": -4,
+      "elevation": 5,
+      "fov": 44,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "zombie": {
+     "at": [
+      1.3,
+      0.0,
+      1.4
+     ],
+     "facing": -62.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.3,
+        0.0,
+        1.4
+       ],
+       "facing": -38.0
+      },
+      {
+       "f": "@turned - 2",
+       "at": [
+        1.3,
+        0.0,
+        1.4
+       ],
+       "facing": -62.0
+      },
+      {
+       "f": "@turned",
+       "at": [
+        1.3,
+        0.0,
+        1.4
+       ],
+       "facing": -62.0,
+       "hidden": true
+      }
+     ]
+    },
+    "librarian": {
+     "at": [
+      1.3,
+      0.0,
+      1.4
+     ],
+     "facing": -62.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        1.3,
+        0.0,
+        1.4
+       ],
+       "facing": -38.0,
+       "hidden": true
+      },
+      {
+       "f": "@turned",
+       "at": [
+        1.3,
+        0.0,
+        1.4
+       ],
+       "facing": -62.0,
+       "hidden": false
+      },
+      {
+       "f": "end",
+       "at": [
+        1.3,
+        0.0,
+        1.4
+       ],
+       "facing": -42.0,
+       "hidden": false
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      2.4
+     ],
+     "facing": 112.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.45,
+        0.0,
+        2.4
+       ],
+       "facing": 88.0
+      },
+      {
+       "f": "@turned",
+       "at": [
+        3.5,
+        0.0,
+        2.3
+       ],
+       "facing": 112.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.55,
+        0.0,
+        2.2
+       ],
+       "facing": 112.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "zombie": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "librarian": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": "@turned",
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@librarian",
+      "n": 2
+     },
+     {
+      "kind": "wave",
+      "f": "@librarian",
+      "len": 18
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": "@turned",
+      "expr": "happy"
+     },
+     {
+      "kind": "present",
+      "f": "@old",
+      "len": 22,
+      "target": [
+       2.4,
+       1.3,
+       1.6
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": "@turned",
+      "at": [
+       1.3,
+       1.2,
+       1.4
+      ],
+      "colors": [
+       "#7dd3fc",
+       "#a7f3d0",
+       "#ffffff",
+       "#ffd84d"
+      ],
+      "n": 30,
+      "speed": 1.5,
+      "size": 0.12
+     },
+     {
+      "f": "@turned + 5",
+      "at": [
+       1.3,
+       0.5,
+       1.4
+      ],
+      "colors": [
+       "#ffffff",
+       "#7dd3fc"
+      ],
+      "n": 20,
+      "speed": 1.0,
+      "size": 0.12
+     }
+    ],
+    "shake": [
+     {
+      "f": "@turned",
+      "amp": 0.14,
+      "len": 8
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       0.9,
+       1.85,
+       8.15
+      ],
+      "look": [
+       2.25,
+       1.34,
+       2.0
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@zombie",
+      "pos": [
+       0.86,
+       1.82,
+       7.85
+      ],
+      "look": [
+       2.25,
+       1.34,
+       2.0
+      ],
+      "fov": 48.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@turned -1",
+      "pos": [
+       0.86,
+       1.82,
+       7.85
+      ],
+      "look": [
+       2.25,
+       1.34,
+       2.0
+      ],
+      "fov": 48.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@turned",
+      "pos": [
+       1.55,
+       1.72,
+       6.35
+      ],
+      "look": [
+       1.45,
+       1.38,
+       1.6
+      ],
+      "fov": 44.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "@old",
+      "pos": [
+       1.5,
+       1.68,
+       6.0
+      ],
+      "look": [
+       1.45,
+       1.38,
+       1.6
+      ],
+      "fov": 42.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "end",
+      "pos": [
+       1.48,
+       1.66,
+       5.85
+      ],
+      "look": [
+       1.45,
+       1.38,
+       1.6
+      ],
+      "fov": 42.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "zombie",
+      "f": [
+       0,
+       "@turned - 1"
+      ]
+     },
+     {
+      "id": "librarian",
+      "f": [
+       "@turned",
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "@turned - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "zombie",
+    "librarian",
+    "sam"
+   ],
+   "fit": false
+  },
+  "21": {
+   "set": "market-cured",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:sam,kai,nora,librarian",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:sam,kai,nora,librarian",
+      "start": 0,
+      "end": "@Nora",
+      "azimuth": -4,
+      "elevation": 10,
+      "fov": 56,
+      "blend": 0
+     },
+     {
+      "shot": "three_quarter",
+      "subject": "group:sam,kai,nora,librarian",
+      "start": "@Nora",
+      "end": "end",
+      "azimuth": 12,
+      "elevation": 6,
+      "fov": 54,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "librarian": {
+     "at": [
+      1.25,
+      0.0,
+      1.5
+     ],
+     "facing": -60.0,
+     "look": [
+      4.4,
+      1.3,
+      4.0
+     ]
+    },
+    "sam": {
+     "at": [
+      3.45,
+      0.0,
+      1.75
+     ],
+     "facing": 110.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        3.45,
+        0.0,
+        1.75
+       ],
+       "facing": 84.0
+      },
+      {
+       "f": "@Nora",
+       "at": [
+        3.4,
+        0.0,
+        1.62
+       ],
+       "facing": 110.0
+      },
+      {
+       "f": "end",
+       "at": [
+        3.38,
+        0.0,
+        1.58
+       ],
+       "facing": 112.0
+      }
+     ]
+    },
+    "kai": {
+     "at": [
+      4.4,
+      0.0,
+      4.1
+     ],
+     "facing": 155.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        4.4,
+        0.0,
+        4.1
+       ],
+       "facing": 128.0
+      },
+      {
+       "f": "@Nora",
+       "at": [
+        4.45,
+        0.0,
+        4.2
+       ],
+       "facing": 150.0
+      },
+      {
+       "f": "end",
+       "at": [
+        4.45,
+        0.0,
+        4.2
+       ],
+       "facing": 152.0
+      }
+     ]
+    },
+    "nora": {
+     "at": [
+      4.75,
+      0.0,
+      3.6
+     ],
+     "facing": 135.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "kai": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kai",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "doubleTake",
+      "f": "@stared",
+      "side": "l",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": "@librarian",
+      "expr": "happy"
+     }
+    ],
+    "nora": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nora",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "point",
+      "f": "@Nora",
+      "len": 26,
+      "target": [
+       1.3,
+       1.35,
+       1.5
+      ]
+     }
+    ],
+    "librarian": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": "@smiling",
+      "len": 22
+     },
+     {
+      "kind": "nod",
+      "f": "@librarian",
+      "n": 2
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "present",
+      "f": "@librarian",
+      "len": 24,
+      "target": [
+       2.2,
+       1.3,
+       1.6
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@smiling",
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.1,
+       2.15,
+       12.6
+      ],
+      "look": [
+       2.9,
+       1.32,
+       2.9
+      ],
+      "fov": 56.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@stared",
+      "pos": [
+       3.05,
+       2.1,
+       12.2
+      ],
+      "look": [
+       2.9,
+       1.32,
+       2.9
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Nora -1",
+      "pos": [
+       3.05,
+       2.1,
+       12.2
+      ],
+      "look": [
+       2.9,
+       1.32,
+       2.9
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Nora",
+      "pos": [
+       4.35,
+       1.86,
+       9.9
+      ],
+      "look": [
+       3.15,
+       1.3,
+       2.7
+      ],
+      "fov": 54.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       4.3,
+       1.84,
+       9.65
+      ],
+      "look": [
+       3.15,
+       1.3,
+       2.7
+      ],
+      "fov": 53.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "kai",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "nora",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "librarian",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "kai",
+    "nora",
+    "librarian"
+   ],
+   "fit": false
+  },
+  "22": {
+   "set": "market-cured",
+   "cam": {
+    "shot": "wide",
+    "subject": "librarian",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "librarian",
+      "start": 0,
+      "end": "@placed",
+      "azimuth": -4,
+      "elevation": 8,
+      "fov": 50,
+      "blend": 0
+     },
+     {
+      "shot": "medium",
+      "subject": "librarian",
+      "start": "@placed",
+      "end": "end",
+      "azimuth": 10,
+      "elevation": 4,
+      "fov": 46,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "librarian": {
+     "at": [
+      -9.0,
+      0.0,
+      2.3
+     ],
+     "facing": 180.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -9.0,
+        0.0,
+        2.3
+       ],
+       "facing": 180.0
+      },
+      {
+       "f": "@opened",
+       "at": [
+        -9.0,
+        0.0,
+        1.7
+       ],
+       "facing": 180.0
+      },
+      {
+       "f": "@again",
+       "at": [
+        -9.0,
+        0.0,
+        1.16
+       ],
+       "facing": 180.0
+      },
+      {
+       "f": "@placed",
+       "at": [
+        -9.0,
+        0.0,
+        1.16
+       ],
+       "facing": 190.0
+      },
+      {
+       "f": "@fresh",
+       "at": [
+        -9.5,
+        0.0,
+        1.2
+       ],
+       "facing": -140.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -9.5,
+        0.0,
+        1.2
+       ],
+       "facing": -140.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "book-librarian",
+     "item": "book",
+     "heldBy": "librarian"
+    }
+   ],
+   "acts": {
+    "librarian": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "present",
+      "f": "@placed",
+      "len": 22,
+      "target": [
+       -8.0,
+       1.25,
+       -2.5
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@inside",
+      "n": 2
+     },
+     {
+      "f": "@opened-4",
+      "kind": "reach",
+      "target": [
+       -9.5,
+       1.0,
+       0.5
+      ],
+      "len": 10
+     },
+     {
+      "f": "@opened-4",
+      "kind": "reach",
+      "target": [
+       -8.5,
+       1.0,
+       0.5
+      ],
+      "len": 10
+     },
+     {
+      "f": "@opened-4",
+      "kind": "reach",
+      "target": [
+       -7.5,
+       1.0,
+       0.5
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -8.5,
+       2.65,
+       1.05
+      ],
+      "facing": 0,
+      "text": "CLOSED",
+      "w": 3.0,
+      "h": 0.95,
+      "post": 0,
+      "planks": "block/oak_planks"
+     }
+    ],
+    "held": {
+     "librarian": [
+      {
+       "f": 0,
+       "item": "book-librarian"
+      },
+      {
+       "f": "@placed",
+       "item": null
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "book",
+      "from": [
+       -9.2,
+       1.25,
+       0.95
+      ],
+      "land": [
+       -8.0,
+       1.0,
+       -2.5
+      ],
+      "f": "@placed",
+      "toss": 8,
+      "arc": 0.6,
+      "spin": 0
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@placed",
+      "at": [
+       -8.0,
+       1.15,
+       -2.5
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 16,
+      "speed": 0.8,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -8.45,
+       2.15,
+       9.0
+      ],
+      "look": [
+       -8.7,
+       1.95,
+       1.0
+      ],
+      "fov": 50.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@library",
+      "pos": [
+       -8.45,
+       2.12,
+       8.7
+      ],
+      "look": [
+       -8.7,
+       1.95,
+       1.0
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@placed -1",
+      "pos": [
+       -8.45,
+       2.12,
+       8.7
+      ],
+      "look": [
+       -8.7,
+       1.95,
+       1.0
+      ],
+      "fov": 49.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@placed",
+      "pos": [
+       -7.1,
+       1.88,
+       5.6
+      ],
+      "look": [
+       -8.3,
+       1.42,
+       -1.8
+      ],
+      "fov": 46.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       -7.05,
+       1.84,
+       5.3
+      ],
+      "look": [
+       -8.3,
+       1.42,
+       -1.8
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     }
+    ],
+    "doors": [
+     {
+      "at": [
+       -10,
+       0,
+       0
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        "@opened",
+        1.0
+       ]
+      ],
+      "swing": 90
+     },
+     {
+      "at": [
+       -9,
+       0,
+       0
+      ],
+      "hinge": "+x",
+      "opens": "+z",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        "@opened",
+        1.0
+       ]
+      ],
+      "swing": 90
+     },
+     {
+      "at": [
+       -8,
+       0,
+       0
+      ],
+      "hinge": "+x",
+      "opens": "+z",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        "@opened",
+        1.0
+       ]
+      ],
+      "swing": 90
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "librarian",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "librarian"
+   ],
+   "fit": false
+  },
+  "23": {
+   "set": "market-cured",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:librarian,sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "two:librarian,sam",
+      "start": 0,
+      "end": "@book",
+      "azimuth": -8,
+      "elevation": 6,
+      "fov": 44,
+      "blend": 0
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:librarian,sam",
+      "start": "@book",
+      "end": "end",
+      "azimuth": 6,
+      "elevation": 4,
+      "fov": 42,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "librarian": {
+     "at": [
+      -9.1,
+      0.0,
+      -0.3
+     ],
+     "facing": 0.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -9.1,
+        0.0,
+        -0.3
+       ],
+       "facing": -18.0
+      },
+      {
+       "f": "@slid",
+       "at": [
+        -9.0,
+        0.0,
+        -0.15
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@new",
+       "at": [
+        -8.95,
+        0.0,
+        -0.1
+       ],
+       "facing": 6.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -8.95,
+        0.0,
+        -0.1
+       ],
+       "facing": 6.0
+      }
+     ]
+    },
+    "sam": {
+     "at": [
+      -8.6,
+      0.0,
+      1.15
+     ],
+     "facing": 180.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -8.6,
+        0.0,
+        1.15
+       ],
+       "facing": 156.0
+      },
+      {
+       "f": "@slid",
+       "at": [
+        -8.6,
+        0.0,
+        1.0
+       ],
+       "facing": 180.0
+      },
+      {
+       "f": "@smiled",
+       "at": [
+        -8.62,
+        0.0,
+        1.05
+       ],
+       "facing": 180.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -8.62,
+        0.0,
+        1.05
+       ],
+       "facing": 180.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "book-librarian",
+     "item": "book",
+     "heldBy": "librarian"
+    },
+    {
+     "id": "book-sam",
+     "item": "book",
+     "heldBy": "sam"
+    }
+   ],
+   "acts": {
+    "librarian": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "present",
+      "f": "@slid",
+      "len": 20,
+      "target": [
+       -8.6,
+       1.25,
+       1.0
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@Sam",
+      "n": 2
+     },
+     {
+      "f": "@slid-5",
+      "kind": "present",
+      "target": [
+       -8.6,
+       1.05,
+       1.15
+      ],
+      "len": 12
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": "@smiled",
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@book",
+      "n": 2
+     },
+     {
+      "f": "@slid-1",
+      "kind": "reach",
+      "target": [
+       -9.1,
+       1.05,
+       -0.3
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "bursts": [
+     {
+      "f": "@slid",
+      "at": [
+       -8.8,
+       1.3,
+       0.4
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 14,
+      "speed": 0.8,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -14.8,
+       1.92,
+       4.3
+      ],
+      "look": [
+       -8.8,
+       1.36,
+       0.45
+      ],
+      "fov": 44.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@slid",
+      "pos": [
+       -14.6,
+       1.88,
+       4.1
+      ],
+      "look": [
+       -8.8,
+       1.36,
+       0.45
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@book -1",
+      "pos": [
+       -14.6,
+       1.88,
+       4.1
+      ],
+      "look": [
+       -8.8,
+       1.36,
+       0.45
+      ],
+      "fov": 43.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@book",
+      "pos": [
+       -12.4,
+       1.74,
+       2.8
+      ],
+      "look": [
+       -8.85,
+       1.3,
+       0.5
+      ],
+      "fov": 42.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       -12.25,
+       1.72,
+       2.65
+      ],
+      "look": [
+       -8.85,
+       1.3,
+       0.5
+      ],
+      "fov": 42.0,
+      "ease": "inOut"
+     }
+    ],
+    "held": {
+     "librarian": [
+      {
+       "f": 0,
+       "item": "book-librarian"
+      },
+      {
+       "f": "@slid",
+       "item": null
+      }
+     ],
+     "sam": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@slid+5",
+       "item": "book-sam"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "book",
+      "from": [
+       -9.1,
+       1.05,
+       -0.3
+      ],
+      "land": [
+       -9.1,
+       1.05,
+       -0.3
+      ],
+      "f": "@slid",
+      "toss": 1,
+      "pickup": {
+       "f": "@slid+1",
+       "by": "sam",
+       "len": 5,
+       "height": 1.0
+      }
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "librarian",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "librarian",
+    "sam"
+   ],
+   "fit": false
+  },
+  "24": {
+   "set": "market-cured",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:kai,sam",
+    "headroom": 0.19,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "two:kai,sam",
+      "start": 0,
+      "end": "@sorry",
+      "azimuth": -6,
+      "elevation": 6,
+      "fov": 46,
+      "blend": 0
+     },
+     {
+      "shot": "reaction_closeup",
+      "subject": "kai",
+      "start": "@sorry",
+      "end": "end",
+      "azimuth": 8,
+      "elevation": 3,
+      "fov": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "kai": {
+     "at": [
+      4.35,
+      0.0,
+      4.2
+     ],
+     "facing": 45.0
+    },
+    "sam": {
+     "at": [
+      3.25,
+      0.0,
+      4.0
+     ],
+     "facing": -45.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "kai": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kai",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "tap",
+      "f": "@typed",
+      "len": 10
+     },
+     {
+      "kind": "talk",
+      "f": "@typed",
+      "len": 40
+     },
+     {
+      "kind": "headDrop",
+      "f": "@sorry",
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": "@right",
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@Sam",
+      "n": 2
+     }
+    ],
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@sorry",
+      "n": 2
+     },
+     {
+      "kind": "present",
+      "f": "@Sam",
+      "len": 18,
+      "target": [
+       4.2,
+       1.3,
+       4.1
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": "@typed",
+       "text": "I'm sorry, Mr. Wren. You were right, Sam.",
+       "sender": "Kai",
+       "senderColor": "#fca5a5",
+       "typeLen": 40
+      }
+     ]
+    },
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.82,
+       1.84,
+       9.9
+      ],
+      "look": [
+       3.85,
+       1.32,
+       4.2
+      ],
+      "fov": 46.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@typed",
+      "pos": [
+       3.8,
+       1.82,
+       9.6
+      ],
+      "look": [
+       3.85,
+       1.32,
+       4.2
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sorry -1",
+      "pos": [
+       3.8,
+       1.82,
+       9.6
+      ],
+      "look": [
+       3.85,
+       1.32,
+       4.2
+      ],
+      "fov": 45.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sorry",
+      "pos": [
+       4.0,
+       1.64,
+       7.1
+      ],
+      "look": [
+       4.32,
+       1.34,
+       4.24
+      ],
+      "fov": 40.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       3.97,
+       1.62,
+       6.95
+      ],
+      "look": [
+       4.32,
+       1.34,
+       4.24
+      ],
+      "fov": 40.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "kai",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "@sorry - 2"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "kai",
+    "sam"
+   ],
+   "fit": false
+  },
+  "25": {
+   "set": "market-cured",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:sam,kai,nora,librarian",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:sam,kai,nora,librarian",
+      "start": 0,
+      "end": "@sign",
+      "azimuth": -4,
+      "elevation": 8,
+      "fov": 54,
+      "blend": 0
+     },
+     {
+      "shot": "prop_closeup",
+      "subject": "group:sam,kai,nora,librarian",
+      "start": "@sign",
+      "end": "end",
+      "azimuth": 2,
+      "elevation": 4,
+      "fov": 40,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "sam": {
+     "at": [
+      -8.55,
+      0.0,
+      2.5
+     ],
+     "facing": 0.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -8.55,
+        0.0,
+        2.5
+       ],
+       "facing": -22.0
+      },
+      {
+       "f": "@cheered",
+       "at": [
+        -8.5,
+        0.0,
+        2.42
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -8.5,
+        0.0,
+        2.42
+       ],
+       "facing": 4.0
+      }
+     ]
+    },
+    "kai": {
+     "at": [
+      -7.3,
+      0.0,
+      3.0
+     ],
+     "facing": -12.0
+    },
+    "nora": {
+     "at": [
+      -9.85,
+      0.0,
+      3.0
+     ],
+     "facing": 12.0
+    },
+    "librarian": {
+     "at": [
+      -9.0,
+      0.0,
+      1.25
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@cheered",
+      "len": 26
+     },
+     {
+      "kind": "wave",
+      "f": "@player",
+      "len": 20
+     }
+    ],
+    "kai": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kai",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@cheered",
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": "@sign",
+      "n": 2
+     }
+    ],
+    "nora": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nora",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": "@cheered",
+      "len": 24
+     },
+     {
+      "kind": "armsUp",
+      "f": "@player",
+      "len": 22
+     }
+    ],
+    "librarian": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": "@cheered",
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": "@sign",
+      "n": 2
+     },
+     {
+      "kind": "armsUp",
+      "f": "@open",
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -8.5,
+       2.65,
+       1.05
+      ],
+      "facing": 0,
+      "text": "CLOSED",
+      "w": 3.0,
+      "h": 0.95,
+      "post": 0,
+      "planks": "block/oak_planks"
+     },
+     {
+      "at": [
+       -8.5,
+       2.65,
+       1.12
+      ],
+      "facing": 0,
+      "text": "OPEN",
+      "w": 3.4,
+      "h": 1.12,
+      "post": 0,
+      "planks": "block/oak_planks",
+      "glow": "#ffd84d",
+      "lit": [
+       [
+        0,
+        1.0
+       ]
+      ],
+      "appear": "@changed"
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@cheered",
+      "at": [
+       -8.6,
+       1.6,
+       2.6
+      ],
+      "colors": [
+       "#ffd84d",
+       "#7dd3fc",
+       "#fca5a5",
+       "#a7f3d0",
+       "#ffffff"
+      ],
+      "n": 18,
+      "speed": 1.2,
+      "size": 0.12
+     },
+     {
+      "f": "@changed",
+      "at": [
+       -8.5,
+       3.1,
+       1.15
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7"
+      ],
+      "n": 24,
+      "speed": 1.0,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       -8.4,
+       2.1,
+       10.4
+      ],
+      "look": [
+       -8.55,
+       1.85,
+       1.4
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Every",
+      "pos": [
+       -8.42,
+       2.06,
+       10.0
+      ],
+      "look": [
+       -8.55,
+       1.85,
+       1.4
+      ],
+      "fov": 53.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sign -1",
+      "pos": [
+       -8.42,
+       2.06,
+       10.0
+      ],
+      "look": [
+       -8.55,
+       1.85,
+       1.4
+      ],
+      "fov": 53.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sign",
+      "pos": [
+       -8.5,
+       1.98,
+       9.7
+      ],
+      "look": [
+       -8.5,
+       2.72,
+       1.14
+      ],
+      "fov": 40.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "@changed",
+      "pos": [
+       -8.5,
+       1.98,
+       9.7
+      ],
+      "look": [
+       -8.5,
+       2.72,
+       1.14
+      ],
+      "fov": 40.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "end",
+      "pos": [
+       -8.5,
+       1.98,
+       9.5
+      ],
+      "look": [
+       -8.5,
+       2.72,
+       1.14
+      ],
+      "fov": 40.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "kai",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "nora",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "librarian",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "name": "sign",
+      "at": [
+       -8.5,
+       3.15,
+       1.05
+      ],
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "kai",
+    "nora",
+    "librarian"
+   ],
+   "fit": false
+  },
+  "26": {
+   "set": "market-cured",
+   "cam": {
+    "shot": "establishing",
+    "subject": "group:sam,kai,nora,librarian",
+    "headroom": 0.28,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "establishing",
+      "subject": "group:sam,kai,nora,librarian",
+      "start": 0,
+      "end": "@sell",
+      "azimuth": -4,
+      "elevation": 12,
+      "fov": 55,
+      "blend": 0
+     },
+     {
+      "shot": "wide",
+      "subject": "group:sam,kai,nora,librarian",
+      "start": "@sell",
+      "end": "end",
+      "azimuth": 4,
+      "elevation": 8,
+      "fov": 52,
+      "move": "cut"
+     }
+    ]
+   },
+   "figs": {
+    "librarian": {
+     "at": [
+      1.75,
+      0.0,
+      4.6
+     ],
+     "facing": 10.0
+    },
+    "nora": {
+     "at": [
+      2.7,
+      0.0,
+      4.95
+     ],
+     "facing": 4.0
+    },
+    "sam": {
+     "at": [
+      3.55,
+      0.0,
+      4.15
+     ],
+     "facing": 0.0
+    },
+    "kai": {
+     "at": [
+      4.45,
+      0.0,
+      4.95
+     ],
+     "facing": -6.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "sam": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sam",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": "@Subscribe",
+      "len": 24
+     },
+     {
+      "kind": "thumbsUp",
+      "f": "@friend",
+      "len": 20
+     }
+    ],
+    "kai": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kai",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": "@Subscribe",
+      "len": 22
+     },
+     {
+      "kind": "thumbsUp",
+      "f": "@sell",
+      "len": 20
+     }
+    ],
+    "nora": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Nora",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "wave",
+      "f": "@Subscribe",
+      "len": 24
+     },
+     {
+      "kind": "armsUp",
+      "f": "@friend",
+      "len": 20
+     }
+    ],
+    "librarian": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Mr. Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "wave",
+      "f": "@Subscribe",
+      "len": 22
+     },
+     {
+      "kind": "nod",
+      "f": "@friend",
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "endToast": {
+     "f": 14,
+     "text": "Subscribed"
+    },
+    "bursts": [
+     {
+      "f": "@Subscribe",
+      "at": [
+       3.4,
+       1.6,
+       4.9
+      ],
+      "colors": [
+       "#ffd84d",
+       "#ffffff",
+       "#fef3c7",
+       "#ffd84d",
+       "#7dd3fc",
+       "#fca5a5",
+       "#a7f3d0",
+       "#ffffff"
+      ],
+      "n": 20,
+      "speed": 1.1,
+      "size": 0.12
+     },
+     {
+      "f": "@friend",
+      "at": [
+       2.6,
+       1.7,
+       4.8
+      ],
+      "colors": [
+       "#ffd84d",
+       "#7dd3fc",
+       "#fca5a5",
+       "#a7f3d0",
+       "#ffffff"
+      ],
+      "n": 16,
+      "speed": 1.0,
+      "size": 0.12
+     }
+    ],
+    "cam": [
+     {
+      "f": 0,
+      "pos": [
+       3.12,
+       2.2,
+       11.3
+      ],
+      "look": [
+       3.1,
+       1.18,
+       4.8
+      ],
+      "fov": 55.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@Subscribe",
+      "pos": [
+       3.1,
+       2.15,
+       10.9
+      ],
+      "look": [
+       3.1,
+       1.18,
+       4.8
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sell -1",
+      "pos": [
+       3.1,
+       2.15,
+       10.9
+      ],
+      "look": [
+       3.1,
+       1.18,
+       4.8
+      ],
+      "fov": 54.0,
+      "ease": "inOut"
+     },
+     {
+      "f": "@sell",
+      "pos": [
+       3.1,
+       2.08,
+       10.35
+      ],
+      "look": [
+       3.1,
+       1.2,
+       4.8
+      ],
+      "fov": 52.0,
+      "ease": "inOut",
+      "cut": true
+     },
+     {
+      "f": "end",
+      "pos": [
+       3.1,
+       2.05,
+       10.2
+      ],
+      "look": [
+       3.1,
+       1.2,
+       4.8
+      ],
+      "fov": 52.0,
+      "ease": "inOut"
+     }
+    ]
+   },
+   "compose": {
+    "open": false,
+    "see": [
+     {
+      "id": "sam",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "kai",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "nora",
+      "f": [
+       0,
+       "end"
+      ]
+     },
+     {
+      "id": "librarian",
+      "f": [
+       0,
+       "end"
+      ]
+     }
+    ]
+   },
+   "frame": [
+    "sam",
+    "kai",
+    "nora",
+    "librarian"
+   ],
+   "fit": false
+  }
+ }
+}

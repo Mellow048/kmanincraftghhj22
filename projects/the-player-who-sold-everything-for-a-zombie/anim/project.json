@@ -1,0 +1,35 @@
+{
+  "slug": "the-player-who-sold-everything-for-a-zombie",
+  "topic": "server-lore",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/the-player-who-sold-everything-for-a-zombie",
+  "voice": "audio/vo.wav",
+  "comp": "ThePlayerWhoSoldEverythingForAZombie",
+  "comp60": "ThePlayerWhoSoldEverythingForAZombie-60",
+  "sections": {
+    "1": [
+      "01",
+      "26"
+    ]
+  },
+  "skins": {
+    "hero": "wide/server_hero",
+    "colead": "wide/server_friend_a"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 32,
+    "shader": "server-shaders",
+    "cameraStyle": "server-lore",
+    "captions": {
+      "style": "smp-pixel",
+      "y": 0.575,
+      "size": 0.88,
+      "letterCase": "upper",
+      "accentColor": "#ffd84d",
+      "motion": "on-beat"
+    }
+  }
+}
