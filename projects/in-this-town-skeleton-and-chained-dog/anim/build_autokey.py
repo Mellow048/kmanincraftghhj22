@@ -47,10 +47,10 @@ def face(a: list[float], b: list[float]) -> float:
     return round(-math.degrees(math.atan2(b[0] - a[0], b[2] - a[2])), 1)
 
 
-def cam2(p0, l0, fov0, p1, l1, fov1):
+def cam2(p0, l0, fov0, p1, l1, fov1, ease="linear"):
     return [
-        {"f": 0, "pos": list(p0), "look": list(l0), "fov": fov0, "ease": "inOut"},
-        {"f": "end", "pos": list(p1), "look": list(l1), "fov": fov1, "ease": "inOut"},
+        {"f": 0, "pos": list(p0), "look": list(l0), "fov": fov0, "ease": ease},
+        {"f": "end", "pos": list(p1), "look": list(l1), "fov": fov1, "ease": ease},
     ]
 
 
@@ -151,10 +151,10 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": NIGHT_SKY,
             "tags": ["allow_rear_hook"],
             "cam": [
-                {"f": 0, "pos": [0.0, 2.3, -9.4], "look": [0.0, 1.75, 0.8], "fov": 60, "ease": "inOut"},
-                {"f": "@until-1", "pos": [0.0, 2.1, -8.2], "look": [0.0, 1.75, 0.6], "fov": 56, "ease": "inOut"},
-                {"f": "@until", "pos": [0.6, 2.2, 7.6], "look": [0.0, 1.3, -12.0], "fov": 62, "ease": "inOut", "cut": True},
-                {"f": "end", "pos": [0.5, 2.0, 5.4], "look": [0.0, 1.35, -13.0], "fov": 58, "ease": "inOut"},
+                {"f": 0, "pos": [0.0, 2.3, -9.4], "look": [0.0, 1.75, 0.8], "fov": 60, "ease": "linear"},
+                {"f": "@until-1", "pos": [0.0, 2.1, -8.2], "look": [0.0, 1.75, 0.6], "fov": 56, "ease": "linear"},
+                {"f": "@until", "pos": [0.6, 2.2, 7.6], "look": [0.0, 1.3, -12.0], "fov": 62, "ease": "linear", "cut": True},
+                {"f": "end", "pos": [0.5, 2.0, 5.4], "look": [0.0, 1.35, -13.0], "fov": 58, "ease": "linear"},
             ],
         },
     )
@@ -194,7 +194,7 @@ def build_autokey(proj_dir: Path) -> None:
             **party_cast_figs(),
         },
         acts={
-            "hero": [{"kind": "crouchRun", "f": 0, "len": 46, "crouch": 0.9}, {"kind": "duck", "f": 46, "len": 999}],
+            "hero": [{"kind": "crouchRun", "f": 0, "len": 48, "crouch": 0.9}, {"kind": "duck", "f": 44, "len": 999}],
             "dog": [{"kind": "headDrop", "f": 0, "len": 28}],
             **party_dance_acts(),
         },
@@ -300,9 +300,9 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["ignore:hero"],
             "items": [{"item": "bow", "from": [-1.25, 0.15, 4.45], "land": [-1.25, 0.15, 4.45], "f": 0}],
             "cam": [
-                {"f": 0, "pos": [-1.65, 0.52, 3.72], "look": [-2.75, 0.78, 3.25], "fov": 60, "ease": "inOut"},
-                {"f": "@sniffing", "pos": [-1.72, 0.50, 3.68], "look": [-2.72, 0.74, 3.28], "fov": 54, "ease": "inOut"},
-                {"f": "end", "pos": [-1.75, 0.48, 3.65], "look": [-2.68, 0.72, 3.30], "fov": 50, "ease": "inOut"},
+                {"f": 0, "pos": [-1.65, 0.52, 3.72], "look": [-2.75, 0.78, 3.25], "fov": 60, "ease": "linear"},
+                {"f": "@sniffing", "pos": [-1.72, 0.50, 3.68], "look": [-2.72, 0.74, 3.28], "fov": 54, "ease": "linear"},
+                {"f": "end", "pos": [-1.75, 0.48, 3.65], "look": [-2.68, 0.72, 3.30], "fov": 50, "ease": "linear"},
             ],
         },
     )
@@ -366,10 +366,10 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "13", set_name="village-tree-night", subject="hero", shot="face_closeup",
-        card="warmth: skeleton nods softly watching the happy dog",
+        card="warmth: skeleton nods softly watching the happy dog (front 3/4 view of skeleton's face!)",
         figs={"hero": {"at": "prev", "facing": 35, "look": "dog"}, "dog": {"at": "prev", "facing": -40}, **party_cast_figs()},
         acts={"hero": [{"kind": "patChest", "f": 6, "len": 24}, {"kind": "expr", "f": 6, "expr": "happy"}], "dog": [{"kind": "bounce", "f": 4, "len": 26}], **party_dance_acts()},
-        raw={"sky": VILLAGE_SKY, "tethers": leash(), "cam": cam2([-0.4, 1.85, 7.0], [-1.8, 1.45, 3.6], 44, [-0.7, 1.75, 6.3], [-1.8, 1.45, 3.6], 40)},
+        raw={"sky": VILLAGE_SKY, "tethers": leash(), "cam": cam2([-4.2, 1.65, 5.2], [-1.8, 1.45, 3.6], 46, [-3.9, 1.58, 4.9], [-1.8, 1.45, 3.6], 42)},
     )
     sb.add_shot(
         "14", set_name="village-tree-night", subject="hero", shot="medium",
@@ -424,7 +424,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "17", set_name="cave-room", subject={"at": [0.5, 0.85, -0.5]}, shot="high_angle",
-        card="payoff plant: bones glint brightly inside the open real wooden chest",
+        card="payoff plant: bones glint brightly inside the open real wooden chest (front angle into open mouth!)",
         figs={"hero": {"at": "prev", "facing": -145, "look": CR["chest_at"]}},
         acts={"hero": [{"kind": "bounce", "f": 4, "len": 26}, {"kind": "expr", "f": 4, "expr": "excited"}]},
         raw={
@@ -439,24 +439,24 @@ def build_autokey(proj_dir: Path) -> None:
                 {"item": "bone", "from": [0.68, 0.76, -0.58], "land": [0.68, 0.76, -0.58], "f": 0},
                 {"item": "bone", "from": [0.46, 0.80, -0.46], "land": [0.46, 0.80, -0.46], "f": 0},
             ],
-            "cam": cam2([1.6, 2.3, 5.4], [-0.8, 1.0, -0.3], 60, [1.4, 2.15, 5.1], [-0.85, 0.95, -0.3], 58),
+            "cam": cam2([0.5, 2.75, 1.45], [0.5, 0.55, -0.5], 54, [0.5, 2.55, 1.25], [0.5, 0.55, -0.5], 50),
         },
     )
     _h18_a, _h18_b = CR["hero_at"], [0.6, 0.0, 2.2]
     _h18_yaw = face(_h18_a, _h18_b)
     _h18_len = math.hypot(_h18_b[0] - _h18_a[0], _h18_b[2] - _h18_a[2])
     _h18_ux, _h18_uz = (_h18_b[0] - _h18_a[0]) / _h18_len, (_h18_b[2] - _h18_a[2]) / _h18_len
-    _c18_off = 0.50
-    _c18_a = [round(_h18_a[0] + _c18_off * _h18_ux, 3), 0.72, round(_h18_a[2] + _c18_off * _h18_uz, 3)]
-    _c18_b = [round(_h18_b[0] + _c18_off * _h18_ux, 3), 0.72, round(_h18_b[2] + _c18_off * _h18_uz, 3)]
+    _c18_off = 0.78
+    _c18_a = [round(_h18_a[0] + _c18_off * _h18_ux, 3), 0.78, round(_h18_a[2] + _c18_off * _h18_uz, 3)]
+    _c18_b = [round(_h18_b[0] + _c18_off * _h18_ux, 3), 0.78, round(_h18_b[2] + _c18_off * _h18_uz, 3)]
     sb.add_shot(
         "18", set_name="cave-room", subject="hero", shot="medium",
-        card="carry: skeleton walks hugging the EXACT SAME real wooden chest snugly between both arms (pixel-locked)",
+        card="carry: skeleton walks holding real wooden chest cleanly in front of outstretched arms (zero rib clipping!)",
         figs={
             "hero": {
                 "keys": [
-                    {"f": 0, "at": _h18_a, "facing": _h18_yaw, "gait": "walk", "ease": "inOut"},
-                    {"f": "end", "at": _h18_b, "facing": _h18_yaw, "gait": "walk", "ease": "inOut"},
+                    {"f": 0, "at": _h18_a, "facing": _h18_yaw, "gait": "walk", "ease": "linear"},
+                    {"f": "end", "at": _h18_b, "facing": _h18_yaw, "gait": "idle", "ease": "linear"},
                 ]
             }
         },
@@ -464,7 +464,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "chests": [
                 real_chest(
-                    [0, 0, -1], facing="south", open_k=0.0, scale=0.68,
+                    [0, 0, -1], facing="south", open_k=0.0, scale=0.64,
                     pos=[[0, _c18_a], ["end", _c18_b]],
                     rot=[[0, [0, -_h18_yaw, 0]], ["end", [0, -_h18_yaw, 0]]],
                 ),
@@ -489,10 +489,10 @@ def build_autokey(proj_dir: Path) -> None:
             "p2": {"at": VP["party_p2"], "facing": 25},
             "golem": {
                 "keys": [
-                    {"f": 0, "at": VP["party_golem"], "facing": 55, "look": "p1"},
-                    {"f": 20, "at": VP["party_golem"], "facing": 55, "look": "p1"},
-                    {"f": 38, "at": [10.8, 0.0, 3.6], "facing": 100, "look": "dog", "gait": "walk", "ease": "inOut"},
-                    {"f": "end", "at": [10.8, 0.0, 3.6], "facing": 100, "look": "dog"},
+                    {"f": 0, "at": VP["party_golem"], "facing": 55, "look": "p1", "gait": "idle"},
+                    {"f": 20, "at": VP["party_golem"], "facing": 55, "look": "p1", "gait": "walk"},
+                    {"f": 38, "at": [10.8, 0.0, 3.6], "facing": 100, "look": "dog", "gait": "idle", "ease": "linear"},
+                    {"f": "end", "at": [10.8, 0.0, 3.6], "facing": 100, "look": "dog", "gait": "idle"},
                 ]
             },
         },
@@ -518,7 +518,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": "prev", "facing": -75},
             "dog": {"at": "prev", "facing": -35},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": {"at": [1.8, 0.0, 4.4], "facing": 122, "look": "dog"},
+            "golem": {"at": [2.6, 0.0, 6.2], "facing": 122, "look": "dog"},
         },
         acts={
             "dog": [{"kind": "nod", "f": 2, "n": 3}, {"kind": "bounce", "f": 0, "len": 30}],
@@ -530,7 +530,7 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "tethers": leash(),
             "items": [{"item": "bone", "from": [-2.45, 0.12, 3.25], "land": [-2.45, 0.12, 3.25], "f": 0}],
-            "cam": cam2([2.9, 2.35, 5.2], [-2.75, 0.72, 3.0], 50, [2.5, 2.25, 4.9], [-2.8, 0.72, 3.0], 46),
+            "cam": cam2([-0.8, 2.05, 7.6], [-2.75, 0.72, 3.1], 50, [-1.2, 1.9, 6.8], [-2.8, 0.72, 3.1], 46),
         },
     )
     # [21] Dynamic side-tracking truck with booming heavy golem strides + villagers parting + locked chest carry!
@@ -542,8 +542,8 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "hero": {
                 "keys": [
-                    {"f": 0, "at": _h21_a, "facing": _h21_yaw, "gait": "walk", "ease": "inOut"},
-                    {"f": "end", "at": _h21_b, "facing": _h21_yaw, "gait": "walk", "ease": "inOut"},
+                    {"f": 0, "at": _h21_a, "facing": _h21_yaw, "gait": "walk", "ease": "linear"},
+                    {"f": "end", "at": _h21_b, "facing": _h21_yaw, "gait": "idle", "ease": "linear"},
                 ]
             },
             "dog": {"at": "prev", "facing": -35},
@@ -551,13 +551,13 @@ def build_autokey(proj_dir: Path) -> None:
             "golem": {
                 "keys": [
                     {"f": 0, "at": [10.6, 0.0, 4.8], "facing": 90, "gait": "walk", "ease": "linear"},
-                    {"f": "end", "at": [5.8, 0.0, 5.0], "facing": 90, "gait": "walk", "ease": "linear"},
+                    {"f": "end", "at": [5.8, 0.0, 5.0], "facing": 90, "gait": "idle", "ease": "linear"},
                 ]
             },
         },
         acts={
             "hero": [{"kind": "lift", "f": 0, "len": 999}],
-            "golem": [{"kind": "stomp", "f": 6, "len": 16}, {"kind": "stomp", "f": 28, "len": 16}, {"kind": "stomp", "f": 50, "len": 16}],
+            "golem": [{"kind": "armsCrossed", "f": 0, "len": 16}],
             "v1": [{"kind": "bounce", "f": 0, "len": 40}], "v2": [{"kind": "wave", "f": 4, "len": 36}],
             "p1": [{"kind": "bounce", "f": 2, "len": 40}], "p2": [{"kind": "armsUp", "f": 0, "len": 36}],
         },
@@ -565,27 +565,27 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "tethers": leash(),
             "bursts": party_confetti(),
-            "shake": [{"f": 12, "amp": 0.12, "len": 5}, {"f": 34, "amp": 0.12, "len": 5}, {"f": 56, "amp": 0.12, "len": 5}],
+            "shake": [{"f": 12, "amp": 0.10, "len": 4}, {"f": 34, "amp": 0.10, "len": 4}, {"f": 56, "amp": 0.10, "len": 4}],
             "chests": [
                 real_chest(
-                    [-2, 0, 4], facing="east", open_k=0.0, scale=0.68,
-                    pos=[[0, [-10.0, 0.72, 4.62]], ["end", [-5.5, 0.72, 4.82]]],
+                    [-2, 0, 4], facing="east", open_k=0.0, scale=0.64,
+                    pos=[[0, [-9.72, 0.78, 4.63]], ["end", [-5.22, 0.78, 4.83]]],
                 ),
             ],
             "cam": cam2([10.4, 2.0, 11.4], [10.2, 1.45, 4.6], 58, [5.6, 1.9, 10.6], [5.8, 1.45, 4.8], 56),
         },
     )
-    # [22] FULL SKELETON 1ST-PERSON POV: running with chest -> TRIPPING -> plunging to grass -> STAYING IN POV!
+    # [22] Front non-POV establishing shot of skeleton running w/ chest -> hard cut to skeleton 1ST-PERSON POV trip!
     sb.add_shot(
         "22", set_name="village-tree-night", cut=True, subject="hero", shot="closeup",
-        card="trip POV: skeleton runs w/ chest bobbing ahead -> trips sharply to dirt -> chest flies open spilling bones (stays in POV!)",
+        card="trip sequence: front 3/4 non-POV shows WHO runs w/ chest -> cut to skeleton POV tripping sharply & spilling bones!",
         figs={
             "hero": {
                 "keys": [
                     {"f": 0, "at": [-6.0, 0.0, 4.8], "facing": -90, "gait": "run", "ease": "linear"},
                     {"f": "@tripped", "at": [-3.4, 0.0, 4.8], "facing": -90, "gait": "run", "ease": "linear"},
-                    {"f": "@dropped", "at": [-2.95, 0.0, 4.8], "facing": -90},
-                    {"f": "end", "at": [-2.95, 0.0, 4.8], "facing": -90},
+                    {"f": "@dropped", "at": [-3.35, 0.0, 4.8], "facing": -90},
+                    {"f": "end", "at": [-3.35, 0.0, 4.8], "facing": -90},
                 ]
             },
             "dog": {"at": "prev", "facing": -20},
@@ -593,23 +593,24 @@ def build_autokey(proj_dir: Path) -> None:
             "golem": {"at": [5.8, 0.0, 5.0], "facing": 90},
         },
         acts={
+            "hero": [{"kind": "lift", "f": 0, "len": 34}],
             "dog": [{"kind": "bounce", "f": "@dropped", "len": 20}],
             "v1": [{"kind": "bounce", "f": 0, "len": 38}], "v2": [{"kind": "bounce", "f": 4, "len": 38}],
             "p1": [{"kind": "bounce", "f": 2, "len": 38}], "p2": [{"kind": "bounce", "f": 6, "len": 38}],
         },
         raw={
             "sky": VILLAGE_SKY,
-            "pov": [{"actor": "hero", "f0": 0, "f1": 999}],
+            "pov": [{"actor": "hero", "f0": "@tripped", "f1": 999}],
             "tethers": leash(),
             "tags": ["ignore:hero"],
             "shake": [{"f": "@tripped", "amp": 0.24, "len": 10}, {"f": "@dropped", "amp": 0.28, "len": 10}],
             "chests": [
                 real_chest(
-                    [-2, 0, 4], facing="east", scale=0.72,
+                    [-2, 0, 4], facing="east", scale=0.68,
                     open_k=[[0, 0.0], ["@dropped", 0.15], ["@dropped+8", 0.85]],
                     pos=[
-                        [0, [-5.15, 0.72, 4.8]],
-                        ["@tripped", [-2.55, 0.76, 4.8]],
+                        [0, [-5.22, 0.78, 4.8]],
+                        ["@tripped", [-2.62, 0.78, 4.8]],
                         ["@dropped", [-1.75, 0.30, 4.72]],
                         ["@dropped+8", [-1.5, 0.0, 4.7]],
                     ],
@@ -629,10 +630,11 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "bursts": [{"f": "@dropped", "at": [-1.8, 0.25, 4.8], "colors": ["#a0805a", "#d0c4a4", "#6e563a"], "n": 16, "speed": 2.2}],
             "cam": [
-                {"f": 0, "pos": [-5.95, 1.56, 4.8], "look": [-3.0, 1.05, 4.8], "fov": 64, "ease": "linear"},
-                {"f": 10, "pos": [-5.0, 1.66, 4.8], "look": [-2.2, 1.08, 4.8], "fov": 64, "ease": "linear"},
-                {"f": 20, "pos": [-4.1, 1.50, 4.8], "look": [-1.6, 1.02, 4.8], "fov": 64, "ease": "linear"},
-                {"f": "@tripped", "pos": [-3.35, 1.58, 4.8], "look": [-1.2, 0.85, 4.8], "fov": 66, "ease": "inOut"},
+                # Non-POV front 3/4 establishing shot first so viewer clearly sees WHO tripped!
+                {"f": 0, "pos": [-2.2, 1.85, 8.1], "look": [-5.4, 1.15, 4.8], "fov": 56, "ease": "linear"},
+                {"f": "@tripped-1", "pos": [-1.6, 1.75, 7.6], "look": [-3.4, 1.15, 4.8], "fov": 52, "ease": "linear"},
+                # Hard cut into skeleton 1st-person POV on trip!
+                {"f": "@tripped", "pos": [-3.35, 1.58, 4.8], "look": [-1.2, 0.85, 4.8], "fov": 66, "ease": "inOut", "cut": True},
                 {"f": "@tripped+7", "pos": [-3.05, 0.92, 4.78], "look": [-1.35, 0.15, 4.74], "fov": 68, "ease": "inOut"},
                 {"f": "@dropped", "pos": [-2.9, 0.36, 4.76], "look": [-1.45, 0.35, 4.72], "fov": 66, "ease": "inOut"},
                 {"f": "@dropped+6", "pos": [-2.92, 0.44, 4.77], "look": [-1.45, 0.38, 4.72], "fov": 65, "ease": "inOut"},
@@ -640,20 +642,19 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
     )
-    # [23] Cut to skeleton LYING FLAT beside spilled chest -> snap crash-zoom onto golem slamming foot down in alarm!
+    # [23] Cut to skeleton LYING FLAT well clear of spilled chest -> snap crash-zoom onto golem reacting around hedge!
     sb.add_shot(
         "23", set_name="village-party-night", cut=True, subject="golem", shot="medium",
-        card="reaction: skeleton lying flat beside spilled chest -> crash-zoom whip onto golem stomping around toward sound",
+        card="reaction: skeleton lying flat 1.8m clear of spilled chest -> crash-zoom whip onto golem hearing crash around wall",
         figs={
-            "hero": {"at": [-2.95, 0.0, 4.8], "facing": -90},
+            "hero": {"at": [-3.65, 0.0, 4.8], "facing": -90},
             "dog": {"at": "prev", "facing": -20},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
             "golem": {"at": "prev", "facing": 92, "look": VP["chest_drop"]},
         },
         acts={
-            "hero": [{"kind": "throw", "f": -20, "len": 1, "height": 0.0, "from": [-3.1, 0.0, 4.8], "to": [-2.95, 0.0, 4.8]}],
+            "hero": [{"kind": "throw", "f": -20, "len": 1, "height": 0.0, "from": [-3.85, 0.0, 4.8], "to": [-3.65, 0.0, 4.8]}],
             "golem": [
-                {"kind": "stomp", "f": 20, "len": 14},
                 {"kind": "doubleTake", "f": 20, "len": 22},
                 {"kind": "golemSmash", "f": 26, "n": 1, "every": 14},
                 {"kind": "expr", "f": 18, "expr": "shock"},
@@ -673,25 +674,25 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "worldMarks": [{"at": [5.8, 3.1, 5.0], "text": "?", "color": "#ff6655", "scale": 1.35, "from": 20}],
             "cam": [
-                {"f": 0, "pos": [-2.1, 1.55, 8.6], "look": [-2.3, 0.55, 4.75], "fov": 52, "ease": "inOut"},
-                {"f": 17, "pos": [-2.0, 1.45, 8.2], "look": [-2.3, 0.52, 4.75], "fov": 50, "ease": "inOut"},
-                {"f": 18, "pos": [2.6, 1.55, 9.2], "look": [5.8, 1.85, 5.0], "fov": 56, "ease": "inOut", "cut": True},
-                {"f": "end", "pos": [3.5, 1.45, 7.6], "look": [5.8, 1.85, 5.0], "fov": 44, "ease": "inOut"},
+                {"f": 0, "pos": [-2.55, 1.55, 8.9], "look": [-2.65, 0.52, 4.75], "fov": 54, "ease": "linear"},
+                {"f": 17, "pos": [-2.45, 1.45, 8.5], "look": [-2.65, 0.50, 4.75], "fov": 52, "ease": "linear"},
+                {"f": 18, "pos": [2.6, 1.55, 9.2], "look": [5.8, 1.85, 5.0], "fov": 56, "ease": "linear", "cut": True},
+                {"f": "end", "pos": [3.5, 1.45, 7.6], "look": [5.8, 1.85, 5.0], "fov": 44, "ease": "linear"},
             ],
         },
     )
-    # [24] REAL crouchRun stealth-walk behind oak trunk (zero sliding!), then duck once stopped!
+    # [24] Slow natural crouchRun stealth-walk behind oak trunk (zero rushing, zero frozen pose!)
     sb.add_shot(
         "24", set_name="village-tree-night", subject="hero", shot="follow_rear",
-        card="hide: skeleton crouch-walks (real bent-knee crouchRun, zero sliding!) behind oak trunk then ducks low",
+        card="hide: skeleton crouch-walks smoothly (natural crouchRun pace, zero rushing!) behind oak trunk then checks cautiously",
         figs={
-            "hero": run_path(["prev", [-7.2, 0.0, 4.0], [-7.2, 0.0, 0.9], VP["tree_hide"]], speed=0.20, facing=0),
+            "hero": run_path(["prev", [-6.6, 0.0, 4.2], [-6.8, 0.0, 1.8], VP["tree_hide"]], speed=0.11, facing=0),
             "dog": {"at": "prev", "facing": 40},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path(["prev", VP["golem_patrol_l"]], speed=0.14, facing=90),
+            "golem": walk_path(["prev", [2.6, 0.0, 6.4]], speed=0.09, facing=90),
         },
         acts={
-            "hero": [{"kind": "crouchRun", "f": 0, "len": 42, "crouch": 0.95}, {"kind": "duck", "f": 42, "len": 999}],
+            "hero": [{"kind": "crouchRun", "f": 0, "len": 58, "crouch": 0.90}, {"kind": "duck", "f": 54, "len": 999}, {"kind": "doubleTake", "f": 58, "len": 20}],
             "dog": [{"kind": "nod", "f": 4, "n": 1}],
             "v1": [{"kind": "bounce", "f": 0, "len": 34}], "v2": [{"kind": "bounce", "f": 4, "len": 34}],
             "p1": [{"kind": "nod", "f": 2, "n": 2}], "p2": [{"kind": "nod", "f": 6, "n": 2}],
@@ -793,7 +794,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": VP["tree_perch"], "facing": 0},
             "dog": {"at": "prev", "facing": -35},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path(["prev", [-3.2, 0.0, 6.0], [1.4, 0.0, 6.0], [6.4, 0.0, 5.6], [10.4, 0.0, 4.4], VP["party_golem"]], speed=0.14, facing=-90),
+            "golem": walk_path(["prev", [-3.2, 0.0, 7.2], [1.4, 0.0, 7.2], [6.4, 0.0, 6.4], [10.4, 0.0, 4.6], VP["party_golem"]], speed=0.14, facing=-90),
         },
         acts={
             "golem": [{"kind": "shrug", "f": 2, "len": 20}, {"kind": "bounce", "f": 22, "len": 46}, {"kind": "wave", "f": 28, "len": 28}],
@@ -889,10 +890,10 @@ def build_autokey(proj_dir: Path) -> None:
             "tethers": leash(),
             "chests": [
                 real_chest(
-                    [-2, 0, 4], facing="west", scale=0.88,
+                    [-2, 0, 4], facing="west", scale=0.72,
                     open_k=[[0, 0.9], [6, 1.0], ["end", 0.95]],
-                    pos=[[0, [-1.5, 0.0, 4.7]], [8, [-1.7, 0.95, 3.9]], [30, [-1.7, 0.95, 3.9]], ["end", [-1.5, 0.0, 4.7]]],
-                    rot=[[0, [0, 0, 0]], [10, [82, 0, 0]], [28, [82, 0, 0]], ["end", [0, 0, 0]]],
+                    pos=[[0, [-1.5, 0.0, 4.7]], [8, [-2.42, 0.92, 3.68]], [30, [-2.42, 0.92, 3.68]], ["end", [-1.5, 0.0, 4.7]]],
+                    rot=[[0, [0, 0, 0]], [10, [-78, 0, 78]], [28, [-78, 0, 78]], ["end", [0, 0, 0]]],
                 ),
             ],
             "items": [
@@ -974,14 +975,21 @@ def build_autokey(proj_dir: Path) -> None:
     )
     sb.add_shot(
         "35", set_name="village-tree-night", cut=True, subject="hero", shot="face_closeup",
-        card="resolve: quiet contemplative close portrait as skeleton decides to free the dog",
+        card="resolve: skeleton looks straight at the camera, then turns slowly down to the chained dog & nods",
         figs={
-            "hero": {"at": [-2.1, 0.0, 4.3], "facing": 65, "look": [-4.5, 0.9, 2.5]},
-            "dog": {"at": "prev", "facing": 30},
+            "hero": {
+                "keys": [
+                    {"f": 0, "at": [-2.1, 0.0, 4.3], "facing": 35, "look": [-4.2, 1.65, 7.2]},
+                    {"f": 20, "at": [-2.1, 0.0, 4.3], "facing": 35, "look": [-4.2, 1.65, 7.2]},
+                    {"f": 32, "at": [-2.1, 0.0, 4.3], "facing": 135, "look": [-2.8, 0.72, 3.0], "ease": "linear"},
+                    {"f": "end", "at": [-2.1, 0.0, 4.3], "facing": 135, "look": [-2.8, 0.72, 3.0]},
+                ]
+            },
+            "dog": {"at": "prev", "facing": -30, "look": "hero"},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
             "golem": {"at": "prev", "facing": 40},
         },
-        acts={"hero": [{"kind": "nod", "f": 10, "n": 1}, {"kind": "expr", "f": 8, "expr": "neutral"}], "dog": [{"kind": "lookUp", "f": 6, "len": 22}]},
+        acts={"hero": [{"kind": "nod", "f": 34, "n": 1}, {"kind": "expr", "f": 8, "expr": "neutral"}], "dog": [{"kind": "lookUp", "f": 6, "len": 22}]},
         raw={
             "sky": VILLAGE_SKY,
             "tethers": leash(),
@@ -1094,35 +1102,11 @@ def build_autokey(proj_dir: Path) -> None:
                 {"item": "bone", "from": [2.42, 0.25, 1.52], "land": [2.42, 0.25, 1.52], "f": 0},
                 {"item": "bone", "from": [2.58, 0.28, 1.58], "land": [2.58, 0.28, 1.58], "f": 0},
             ],
-            "cam": [
-                {"f": 0, "pos": [2.1, 1.45, 5.4], "look": [2.1, 0.65, 1.0], "fov": 46, "ease": "inOut"},
-                {"f": 26, "pos": [-0.6, 1.65, 5.4], "look": [-1.1, 0.95, 0.15], "fov": 54, "ease": "inOut"},
-                {"f": "end", "pos": [-0.6, 1.58, 5.0], "look": [-1.1, 0.95, 0.15], "fov": 52, "ease": "inOut"},
-            ],
-        },
-    )
-    sb.add_shot(
-        "41", set_name="cave-room-home", subject="two:hero,dog", shot="wide",
-        card="warm closing line: 'Now he has someone again.' -> holds warm cave table & dog -> slow 2.2s fadeBlack!",
-        figs={
-            "dog": {"at": "prev", "facing": 0, "look": CH["bowl_at"]},
-            "hero": {"at": "prev", "facing": 25, "look": CH["dog_eat"]},
-        },
-        acts={
-            "dog": [{"kind": "nod", "f": 4, "n": 3}, {"kind": "bounce", "f": 0, "len": 50}],
-            "hero": [{"kind": "sit", "f": 0, "len": 999}, {"kind": "patChest", "f": 6, "len": 34}, {"kind": "expr", "f": 0, "expr": "happy"}],
-        },
-        raw={
-            "blockProps": [dog_bowl_prop(CH["bowl_at"])],
-            "held": {"hero": [{"f": 0, "item": "bone"}]},
-            "items": [
-                {"item": "bone", "from": [2.42, 0.25, 1.52], "land": [2.42, 0.25, 1.52], "f": 0},
-                {"item": "bone", "from": [2.58, 0.28, 1.58], "land": [2.58, 0.28, 1.58], "f": 0},
-            ],
             "fadeBlack": [[0, 0], ["end", 0.0], ["end+65", 1.0]],
             "cam": [
-                {"f": 0, "pos": [0.9, 1.85, 6.4], "look": [0.85, 0.85, 0.6], "fov": 58, "ease": "inOut"},
-                {"f": "end", "pos": [0.9, 1.92, 6.8], "look": [0.85, 0.88, 0.6], "fov": 60, "ease": "inOut"},
+                {"f": 0, "pos": [2.1, 1.45, 5.4], "look": [2.1, 0.65, 1.0], "fov": 46, "ease": "linear"},
+                {"f": 26, "pos": [-0.6, 1.65, 5.4], "look": [-1.1, 0.95, 0.15], "fov": 54, "ease": "linear"},
+                {"f": "end", "pos": [-0.6, 1.58, 5.0], "look": [-1.1, 0.95, 0.15], "fov": 52, "ease": "linear"},
             ],
         },
     )

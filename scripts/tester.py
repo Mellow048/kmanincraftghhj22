@@ -142,16 +142,43 @@ EXTRA_BLOCK_TEX: dict[str, tuple[str, ...]] = {
     "water": ("water_still",),
 }
 
+# Block PNGs used by the Mini Editor's Prop & Structure Templates (~17 KB total, embedded ONLY in gitignored --copy files)
+TEMPLATE_BLOCK_TEX: tuple[str, ...] = (
+    "crafting_table_top", "crafting_table_front", "crafting_table_side",
+    "furnace_top", "furnace_front", "furnace_side",
+    "smoker_top", "smoker_front", "smoker_side", "smoker_bottom",
+    "barrel_top", "barrel_side", "barrel_bottom",
+    "anvil", "anvil_top",
+    "enchanting_table_top", "enchanting_table_side", "enchanting_table_bottom",
+    "lectern_top", "lectern_front", "lectern_sides", "lectern_base",
+    "bookshelf", "jukebox_top", "jukebox_side",
+    "brewing_stand", "brewing_stand_base", "bell_side",
+    "hay_block_top", "hay_block_side",
+    "spruce_log", "spruce_log_top", "spruce_planks",
+    "birch_log", "birch_log_top", "birch_planks",
+    "dark_oak_log", "dark_oak_log_top", "dark_oak_planks",
+    "oak_log", "oak_log_top", "oak_planks", "oak_leaves",
+    "oak_door_top", "oak_door_bottom",
+    "cobblestone", "stone", "stone_bricks", "mossy_cobblestone",
+    "deepslate", "deepslate_top", "cobbled_deepslate", "bricks", "glass",
+    "dirt", "dirt_path_top", "dirt_path_side",
+    "red_wool", "yellow_wool", "light_blue_wool", "magenta_wool", "lime_wool",
+    "iron_bars", "torch", "lantern",
+    "campfire_log", "campfire_log_lit", "campfire_fire",
+    "cake_top", "cake_side", "cake_bottom", "water_still",
+)
+
 
 def collect_embed_textures(files: list[list[str]]) -> tuple[dict[str, str], dict[str, dict[str, int]]]:
     """Embed local mc-assets vanilla block PNGs into a GITIGNORED standalone tester copy only.
 
+    Includes both the short's palette blocks and the Mini Editor's prop/structure template blocks.
     Never called on the tracked master tools/tester/tester.html.
     """
     tex_dir = ROOT / "mc-assets" / "vanilla" / "1.21.10" / "textures" / "block"
     if not tex_dir.is_dir():
         return {}, {}
-    stems: set[str] = set()
+    stems: set[str] = set(TEMPLATE_BLOCK_TEX)
     for key, text in files:
         if not key.endswith(".voxel.json"):
             continue
@@ -182,6 +209,85 @@ def collect_embed_textures(files: list[list[str]]) -> tuple[dict[str, str], dict
     return textures, tex_meta
 
 
+def collect_embed_entity_textures(files: list[list[str]]) -> dict[str, str]:
+    """Embed ALL 34 catalog mob textures + custom skins + chest into a GITIGNORED standalone copy only.
+
+    Total size is only ~34 KB raw (~45 KB base64), so every mob added from the Templates tab
+    renders with its real crisp 1.21.10 Minecraft texture even offline on file://.
+    Never called on the tracked master tools/tester/tester.html.
+    """
+    ent_dir = ROOT / "mc-assets" / "vanilla" / "1.21.10" / "textures" / "entity"
+    skin_dir = ROOT / "mc-assets" / "custom" / "skins"
+    out: dict[str, str] = {}
+
+    def add_png(key: str, path: Path) -> None:
+        if key in out or not path.is_file():
+            return
+        out[key] = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+    # Verified Java 1.21.10 paths matching tools/tester/rig_bridge.ts MOB_TEX_MAP + MOB_CATALOG
+    catalog_ent_keys: tuple[str, ...] = (
+        "entity/skeleton/skeleton",
+        "entity/wolf/wolf_tame",
+        "entity/iron_golem/iron_golem",
+        "entity/villager/villager",
+        "entity/villager/type/plains",
+        "entity/villager/profession/farmer",
+        "entity/villager/profession/librarian",
+        "entity/player/wide/steve",
+        "entity/player/slim/alex",
+        "entity/cow/temperate_cow",
+        "entity/pig/temperate_pig",
+        "entity/sheep/sheep",
+        "entity/sheep/sheep_wool",
+        "entity/horse/horse_brown",
+        "entity/chicken/temperate_chicken",
+        "entity/cat/red",
+        "entity/bat",
+        "entity/creeper/creeper",
+        "entity/zombie/zombie",
+        "entity/zombie_villager/zombie_villager",
+        "entity/witch",
+        "entity/illager/pillager",
+        "entity/illager/vindicator",
+        "entity/illager/evoker",
+        "entity/illager/ravager",
+        "entity/illager/vex",
+        "entity/piglin/zombified_piglin",
+        "entity/piglin/piglin",
+        "entity/piglin/piglin_brute",
+        "entity/wandering_trader",
+        "entity/llama/creamy",
+        "entity/chest/normal",
+    )
+    for tk in catalog_ent_keys:
+        add_png(tk, ent_dir / (tk.removeprefix("entity/") + ".png"))
+
+    for sk in ("wide/server_hero", "wide/itt_girl", "wide/itt_kid", "wide/server_friend_a", "wide/server_bully"):
+        add_png(f"entity/player/{sk}", skin_dir / f"{sk}.png")
+
+    # Also pick up any extra villager overlays or custom skins referenced by this project's cast
+    for key, text in files:
+        if not key.endswith("autokey.json"):
+            continue
+        try:
+            ak = json.loads(text)
+        except Exception:
+            continue
+        for c in (ak.get("cast") or {}).values():
+            if not isinstance(c, dict):
+                continue
+            mob = str(c.get("mob") or "").lower()
+            if mob == "villager":
+                for ov in c.get("overlays") or []:
+                    ov_s = str(ov).removesuffix(".png")
+                    add_png(f"entity/villager/{ov_s}", ent_dir / "villager" / f"{ov_s}.png")
+            if mob == "player" and c.get("skin"):
+                sk = str(c["skin"]).removesuffix(".png")
+                add_png(f"entity/player/{sk}", skin_dir / f"{sk}.png")
+    return out
+
+
 def write_duplicated_copy(
     base_html: Path,
     out_html: Path,
@@ -189,6 +295,7 @@ def write_duplicated_copy(
     files: list[list[str]],
     textures: dict[str, str] | None = None,
     tex_meta: dict[str, dict[str, int]] | None = None,
+    entity_textures: dict[str, str] | None = None,
 ) -> int:
     html = base_html.read_text(encoding="utf-8")
     obj: dict[str, object] = {"slug": slug, "files": files}
@@ -196,6 +303,8 @@ def write_duplicated_copy(
         obj["textures"] = textures
     if tex_meta:
         obj["texMeta"] = tex_meta
+    if entity_textures:
+        obj["entityTextures"] = entity_textures
     payload = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
     # Prevent closing </script> tags inside embedded text from breaking HTML parsing
     payload = payload.replace("</script", "<\\/script").replace("</SCRIPT", "<\\/SCRIPT")
@@ -251,10 +360,11 @@ def main() -> int:
         served_html = ROOT / "tools" / "tester" / dup_name
         embed_files = collect_embed_files(slug_name, raw_rel, http_rel)
         embed_tex, embed_meta = collect_embed_textures(embed_files)
-        size_bytes = write_duplicated_copy(base_html, served_html, session, embed_files, embed_tex, embed_meta)
+        embed_ent = collect_embed_entity_textures(embed_files)
+        size_bytes = write_duplicated_copy(base_html, served_html, session, embed_files, embed_tex, embed_meta, embed_ent)
         print(
             f"Created standalone copy: tools/tester/{dup_name} "
-            f"({len(embed_files)} embedded files, {len(embed_tex)} block textures, {size_bytes/1024:.1f} KB)",
+            f"({len(embed_files)} embedded files, {len(embed_tex)} block tex, {len(embed_ent)} entity/skin tex, {size_bytes/1024:.1f} KB)",
             flush=True,
         )
         print(f"  Direct file URL: file://{served_html}", flush=True)

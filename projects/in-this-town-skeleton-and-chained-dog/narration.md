@@ -62,5 +62,4 @@
 # clip 11-home wait 0.45
 [39] Back inside the cave, the dog finally ate from its own bowl.
 [40] And right beside it, the skeleton finally had someone to eat with.
-[41] Now he has someone again.
 ```

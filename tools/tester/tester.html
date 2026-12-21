@@ -748,6 +748,115 @@
           overflow: auto;
         }
       }
+      #edBar {
+        position: absolute;
+        top: 52px;
+        left: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        align-items: center;
+        z-index: 12;
+        background: #141821dc;
+        border: 1px solid #2c3547;
+        border-radius: 8px;
+        padding: 3px 5px;
+        backdrop-filter: blur(8px);
+        max-width: calc(100% - 26px);
+      }
+      #edBar button {
+        height: 24px;
+        padding: 0 7px;
+        font-size: 11px;
+        border-radius: 5px;
+        background: #1e2431;
+        border: 1px solid #2c3547;
+        color: #c7d2e4;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #edBar button:hover { background: #293244; color: #fff; }
+      #edBar button.active { background: #2f6fde; border-color: #5b96ff; color: #fff; }
+      #edBar button.warn { background: #9b5a11; border-color: #ffad3b; color: #fff3db; font-weight: 600; }
+      #edBar .sep { width: 1px; height: 16px; background: #2e384b; margin: 0 2px; }
+      #edDraft {
+        position: absolute;
+        bottom: 48px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #5c3709e6;
+        border: 1px solid #ffad3b;
+        color: #ffe8bd;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        z-index: 14;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      #overlay2d {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 3;
+      }
+      .boneGrid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 6px 0;
+      }
+      .boneChip {
+        padding: 2px 7px;
+        font-size: 11px;
+        border-radius: 5px;
+        background: #1b2230;
+        border: 1px solid #303a4f;
+        color: #b7c4db;
+        cursor: pointer;
+      }
+      .boneChip.active {
+        background: #a45e0d;
+        border-color: #ffbe48;
+        color: #fff;
+        font-weight: 600;
+      }
+      .tplTabs {
+        display: flex;
+        gap: 4px;
+        margin: 6px 0;
+      }
+      .tplTabs button {
+        flex: 1;
+        padding: 5px 6px;
+        font-size: 11px;
+        border-radius: 6px;
+        background: #1b2230;
+        border: 1px solid #2e374b;
+        color: #b7c4db;
+        cursor: pointer;
+      }
+      .tplTabs button.active { background: #2f6fde; border-color: #5b96ff; color: #fff; font-weight: 600; }
+      .tplList { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+      .tplCard {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 8px;
+        background: #181d28;
+        border: 1px solid #2a3346;
+        border-radius: 6px;
+        text-align: left;
+        cursor: pointer;
+        color: #dce4f2;
+      }
+      .tplCard:hover { border-color: #5893f8; background: #202838; }
+      .tplCard small { display: block; color: #8c9bb3; font-size: 10px; }
+      .miniRow { display: flex; gap: 4px; align-items: center; margin: 3px 0; }
+      .miniRow input[type="range"] { flex: 1; }
       @media (max-width: 590px) {
         header strong,
         .tiny {
@@ -811,6 +920,7 @@
               transform: rotate(-24deg);
             "
           ></div>
+          <div id="overlay2d"></div>
           <div id="thirds"></div>
           <div id="safe"></div>
           <div id="caption"></div>
@@ -826,6 +936,22 @@
             ><button id="film" data-i="video" title="Film Camera (C)">Film</button>
           </div>
         </div>
+        <div id="edBar">
+          <button id="edSelect" class="active" title="Select (Q)">Sel</button>
+          <button id="edMove" title="Move gizmo (G)">Move</button>
+          <button id="edRotate" title="Rotate gizmo (R)">Rot</button>
+          <button id="edScale" title="Scale gizmo (S)">Scale</button>
+          <button id="edPose" title="Pose Bones (P)">Bones</button>
+          <div class="sep"></div>
+          <button id="edSpace" title="Toggle World/Local gizmo space">World</button>
+          <button id="edAutoKey" title="Auto-key changes on move (OFF = revert on scrub/play)">AutoKey</button>
+          <div class="sep"></div>
+          <button id="edKey" title="Insert Keyframe (K)">Key (K)</button>
+          <button id="edRevert" title="Revert unkeyed draft edits" hidden>Revert</button>
+          <button id="edAdd" title="Add Living, Props, Structures, 2D/3D Text (+)">+ Add</button>
+          <button id="edPatch" title="Export Patch for Agent (E)">Patch</button>
+        </div>
+        <div id="edDraft" hidden></div>
         <div class="hud" style="top: 13px; right: 13px">
           <button id="overlays" data-i="layers" title="Overlays and display"><span class="optional">Overlays</span>⌄</button
           ><button id="views" class="icon tiny" data-i="focus" title="Frame and orient view"></button
@@ -911,6 +1037,14 @@
         }
       }
     </script>
+    <!--MC_RIGS_BEGIN-->
+    <script type="module" id="mc-rigs">
+import*as G from"three";var x=(t,c,o,m,E={})=>({uv:[t,c],o,s:m,...E}),he=Math.PI,Le=(t,c,o,m,E,w,s,k=0,T=0,u=!0)=>[{name:"right_hind_leg",at:[-E,m,w],cubes:[x(t[0],t[1],o,c,{g:k,layer:T})]},{name:"left_hind_leg",at:[E,m,w],cubes:[x(t[0],t[1],o,c,{g:k,layer:T,mirror:u})]},{name:"right_front_leg",at:[-E,m,s],cubes:[x(t[0],t[1],o,c,{g:k,layer:T})]},{name:"left_front_leg",at:[E,m,s],cubes:[x(t[0],t[1],o,c,{g:k,layer:T,mirror:u})]}],Ft={tex:[64,64],rig:"quadruped",head:"head",defaultTexture:"entity/cow/cow_temperate",textures:t=>t==="entity/cow/cow_temperate",parts:[{name:"head",at:[0,4,-8],cubes:[x(0,0,[-4,-4,-6],[8,8,6]),x(1,33,[-3,1,-7],[6,3,1]),x(22,0,[-5,-5,-5],[1,3,1]),x(22,0,[4,-5,-5],[1,3,1])]},{name:"body",at:[0,5,2],rot:[he/2,0,0],cubes:[x(18,4,[-6,-10,-7],[12,18,10]),x(52,0,[-2,2,-8],[4,6,1])]},...Le([0,16],[4,12,4],[-2,0,-2],12,4,7,-5)]},Dt={tex:[64,64],rig:"quadruped",head:"head",defaultTexture:"entity/pig/temperate_pig",textures:t=>/^entity\/pig\/(temperate|cold|warm)_pig$/.test(t),parts:[{name:"head",at:[0,12,-6],cubes:[x(0,0,[-4,-4,-8],[8,8,8]),x(16,16,[-2,0,-9],[4,3,1])]},{name:"body",at:[0,11,2],rot:[he/2,0,0],cubes:[x(28,8,[-5,-10,-7],[10,16,8])]},...Le([0,16],[4,6,4],[-2,0,-2],18,3,7,-5)]},Bt={tex:[64,32],rig:"quadruped",head:"head",defaultTexture:"entity/sheep/sheep",textures:t=>t==="entity/sheep/sheep",slots:[{tex:"entity/sheep/sheep_wool",tint:"#ffffff"}],parts:[{name:"head",at:[0,6,-8],cubes:[x(0,0,[-3,-4,-6],[6,6,8]),x(0,0,[-3,-4,-4],[6,6,6],{g:.6,layer:1})]},{name:"body",at:[0,5,2],rot:[he/2,0,0],cubes:[x(28,8,[-4,-10,-7],[8,16,6]),x(28,8,[-4,-10,-7],[8,16,6],{g:1.75,layer:1})]},...Le([0,16],[4,12,4],[-2,0,-2],12,3,7,-5).map(t=>({...t,cubes:[...t.cubes,{...t.cubes[0],s:[4,6,4],g:.5,layer:1}]}))]},Ot={tex:[64,64],rig:"horse",head:"head_parts",defaultTexture:"entity/horse/horse_brown",textures:t=>/^entity\/horse\/horse_(white|creamy|chestnut|brown|black|gray|darkbrown)$/.test(t),parts:[{name:"body",at:[0,11,5],cubes:[x(0,32,[-5,-8,-17],[10,10,22],{g:.05})],kids:[{name:"tail",at:[0,-5,2],rot:[he/6,0,0],cubes:[x(42,36,[-1.5,0,0],[3,14,4])]}]},{name:"head_parts",at:[0,4,-12],rot:[he/6,0,0],cubes:[x(0,35,[-2.05,-6,-2],[4,12,7])],kids:[{name:"head",cubes:[x(0,13,[-3,-11,-2],[6,5,7])]},{name:"mane",cubes:[x(56,36,[-1,-11,5.01],[2,16,2])]},{name:"upper_mouth",cubes:[x(0,25,[-2,-11,-7],[4,5,5])]},{name:"left_ear",cubes:[x(19,16,[.55,-13,4],[2,3,1],{g:-.001})]},{name:"right_ear",cubes:[x(19,16,[-2.55,-13,4],[2,3,1],{g:-.001})]}]},{name:"left_hind_leg",at:[4,14,7],cubes:[x(48,21,[-3,-1.01,-1],[4,11,4],{mirror:!0})]},{name:"right_hind_leg",at:[-4,14,7],cubes:[x(48,21,[-1,-1.01,-1],[4,11,4])]},{name:"left_front_leg",at:[4,14,-12],cubes:[x(48,21,[-3,-1.01,-1.9],[4,11,4],{mirror:!0})]},{name:"right_front_leg",at:[-4,14,-12],cubes:[x(48,21,[-1,-1.01,-1.9],[4,11,4])]}]},Wt={tex:[64,32],rig:"creeper",head:"head",defaultTexture:"entity/creeper/creeper",textures:t=>t==="entity/creeper/creeper",slots:[{tex:"entity/creeper/creeper_armor"}],parts:[{name:"head",at:[0,6,0],cubes:[x(0,0,[-4,-8,-4],[8,8,8])]},{name:"body",at:[0,6,0],cubes:[x(16,16,[-4,0,-2],[8,12,4])]},...Le([0,16],[4,6,4],[-2,0,-2],18,2,4,-4,0,0,!1)]},Ye=t=>{let c=t==="slim"?3:4,o=t==="slim"?2.5:2,m=x(40,16,[-(c-1),-2,-2],[c,12,4]),E=t?x(32,48,[-1,-2,-2],[c,12,4]):x(40,16,[-1,-2,-2],[4,12,4],{mirror:!0}),w=x(0,16,[-2,0,-2],[4,12,4]),s=t?x(16,48,[-2,0,-2],[4,12,4]):x(0,16,[-2,0,-2],[4,12,4],{mirror:!0}),k=(T,u,a,y=.25)=>t?[T,{...T,uv:[u,a],g:y,mirror:!1}]:[T];return[{name:"head",cubes:[x(0,0,[-4,-8,-4],[8,8,8]),x(32,0,[-4,-8,-4],[8,8,8],{g:.5})]},{name:"body",cubes:k(x(16,16,[-4,0,-2],[8,12,4]),16,32)},{name:"right_arm",at:[-5,o,0],cubes:k(m,40,32),bend:4},{name:"left_arm",at:[5,o,0],cubes:k(E,48,48),bend:4},{name:"right_leg",at:[-1.9,12,0],cubes:k(w,0,32),bend:6},{name:"left_leg",at:[1.9,12,0],cubes:k(s,0,48),bend:6}]},Gt={tex:[64,64],rig:"humanoid",head:"head",defaultTexture:"entity/zombie/zombie",textures:t=>t==="entity/zombie/zombie",parts:Ye(!1)},Kt=["entity/shield/shield_base_nopattern","item/ominous_bottle","item/totem_of_undying","item/iron_sword","item/bell","item/stone_pickaxe","item/iron_pickaxe","item/golden_pickaxe","item/water_bucket","item/diamond_pickaxe","item/netherite_pickaxe","block/cobblestone","item/copper_ingot","block/lightning_rod","block/tinted_glass","item/lead","item/golden_apple","item/splash_potion","item/potion_overlay","item/stick","item/cod","item/cooked_cod"],st={tex:[64,64],rig:"humanoid",head:"head",defaultTexture:"entity/player/wide/steve",textures:t=>t.startsWith("entity/player/wide/"),parts:Ye("wide"),slots:Kt.map(t=>({tex:t}))},Nt={...st,defaultTexture:"entity/player/slim/alex",textures:t=>t.startsWith("entity/player/slim/"),parts:Ye("slim")},qt={tex:[64,32],rig:"humanoid",head:"head",defaultTexture:"entity/skeleton/skeleton",textures:t=>t==="entity/skeleton/skeleton",parts:[{name:"head",cubes:[x(0,0,[-4,-8,-4],[8,8,8]),x(32,0,[-4,-8,-4],[8,8,8],{g:.5})]},{name:"body",cubes:[x(16,16,[-4,0,-2],[8,12,4])]},{name:"right_arm",at:[-5,2,0],cubes:[x(40,16,[-1,-2,-1],[2,12,2])],bend:4},{name:"left_arm",at:[5,2,0],cubes:[x(40,16,[-1,-2,-1],[2,12,2],{mirror:!0})],bend:4},{name:"right_leg",at:[-2,12,0],cubes:[x(0,16,[-1,0,-1],[2,12,2])],bend:6},{name:"left_leg",at:[2,12,0],cubes:[x(0,16,[-1,0,-1],[2,12,2],{mirror:!0})],bend:6}]},it={tex:[64,64],rig:"villager",head:"head",defaultTexture:"entity/villager/villager",textures:t=>t==="entity/villager/villager"||/^entity\/villager\/(type|profession|profession_level)\//.test(t),parts:[{name:"head",cubes:[x(0,0,[-4,-10,-4],[8,10,8])],kids:[{name:"hat",cubes:[x(32,0,[-4,-10,-4],[8,10,8],{g:.51})],kids:[{name:"hat_rim",rot:[-he/2,0,0],cubes:[x(30,47,[-8,-8,-6],[16,16,1])]}]},{name:"nose",at:[0,-2,0],cubes:[x(24,0,[-1,-1,-6],[2,4,2])]}]},{name:"body",cubes:[x(16,20,[-4,0,-3],[8,12,6])],kids:[{name:"jacket",cubes:[x(0,38,[-4,0,-3],[8,20,6],{g:.5})],bend:12}]},{name:"arms",at:[0,3,-1],rot:[-.75,0,0],cubes:[x(44,22,[-8,-2,-2],[4,8,4]),x(44,22,[4,-2,-2],[4,8,4],{mirror:!0}),x(40,38,[-4,2,-2],[8,4,4])]},{name:"right_leg",at:[-2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4])]},{name:"left_leg",at:[2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4],{mirror:!0})]}]},jt={tex:[64,128],rig:"villager",head:"head",defaultTexture:"entity/witch/witch",textures:t=>t==="entity/witch/witch",scale:.9375,idle:"witch",legSwing:.28,slots:[{tex:"item/splash_potion"},{tex:"item/potion_overlay"}],parts:[{name:"head",cubes:[x(0,0,[-4,-10,-4],[8,10,8])],kids:[{name:"hat",at:[-5,-10.03125,-5],cubes:[x(0,64,[0,0,0],[10,2,10])],kids:[{name:"hat_sway",at:[5.25,0,5.5],cubes:[],kids:[{name:"hat2",at:[-3.5,-4,-3.5],rot:[-.05235988,0,.02617994],cubes:[x(0,76,[0,0,0],[7,4,7]),x(0,76,[.05,3.9,.05],[6.9,1,6.9])],kids:[{name:"hat3",at:[1.75,-4,2],rot:[-.10471976,0,.05235988],cubes:[x(0,87,[0,0,0],[4,4,4]),x(0,87,[.05,3.9,.05],[3.9,1,3.9])],kids:[{name:"hat4",at:[1.75,-2,2],rot:[-.20943952,0,.10471976],cubes:[x(0,95,[0,0,0],[1,2,1],{g:.25}),x(0,95,[.05,1.9,.05],[.9,.8,.9])]}]}]}]}]},{name:"nose",at:[0,-2,0],cubes:[x(24,0,[-1,-1,-6],[2,4,2]),x(24,0,[-.95,-.95,-4.6],[1.9,3.9,1.3])],kids:[{name:"mole",at:[0,-2,0],cubes:[x(0,0,[0,3,-6.75],[1,1,1],{g:-.25})]}]}]},{name:"body",cubes:[x(16,20,[-4,0,-3],[8,12,6])],kids:[{name:"jacket",cubes:[x(0,38,[-4,0,-3],[8,20,6],{g:.5})],bend:12}]},{name:"arms",at:[0,3,-1],rot:[-.75,0,0],cubes:[x(44,22,[-8,-2,-2],[4,8,4]),x(44,22,[4,-2,-2],[4,8,4],{mirror:!0}),x(40,38,[-4,2,-2],[8,4,4])]},{name:"right_leg",at:[-2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4])]},{name:"left_leg",at:[2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4],{mirror:!0})]}]},Yt={tex:[64,32],rig:"cat",head:"head",defaultTexture:"entity/cat/red",feet:32,textures:t=>/^entity\/cat\/(tabby|black|red|siamese|british_shorthair|calico|persian|ragdoll|white|jellie|all_black)$/.test(t)||t==="entity/cat/all_black",idle:"cat",parts:[{name:"head",at:[0,24,-8],cubes:[x(0,0,[-2.5,-2,-3],[5,4,5]),x(0,24,[-2,-3,-2],[1,2,1]),x(0,24,[1,-3,-2],[1,2,1]),x(0,10,[-2,-1,-4],[4,1,1])]},{name:"body",at:[0,24,2],rot:[he/2,0,0],cubes:[x(20,0,[-2,-8,-3],[4,16,6])]},{name:"tail1",at:[0,22,10],rot:[he/6,0,0],cubes:[x(0,15,[-.5,0,-1],[1,8,1])],kids:[{name:"tail2",at:[0,8,0],rot:[he/6,0,0],cubes:[x(4,15,[-.5,0,-1],[1,8,1])]}]},{name:"right_hind_leg",at:[-2,26,5],cubes:[x(8,13,[-1,0,-1],[2,6,2])]},{name:"left_hind_leg",at:[2,26,5],cubes:[x(8,13,[-1,0,-1],[2,6,2],{mirror:!0})]},{name:"right_front_leg",at:[-2,26,-6],cubes:[x(8,13,[-1,0,-1],[2,6,2])]},{name:"left_front_leg",at:[2,26,-6],cubes:[x(8,13,[-1,0,-1],[2,6,2],{mirror:!0})]}]},Ut={tex:[64,32],rig:"quadruped",head:"head",defaultTexture:"entity/wolf/wolf_tame",feet:24,textures:t=>t.startsWith("entity/wolf/"),idle:"wolf",parts:[{name:"head",at:[0,13.5,-7],cubes:[x(0,0,[-3,-3,-2],[6,6,4]),x(0,10,[-1.5,0,-5],[3,3,4])],kids:[{name:"ear_r",at:[0,0,0],cubes:[x(16,14,[-3,-5,0],[2,2,1])]},{name:"ear_l",at:[0,0,0],cubes:[x(16,14,[1,-5,0],[2,2,1])]}]},{name:"body",at:[0,14,2],rot:[he/2,0,0],cubes:[x(18,14,[-3,-6,-3],[6,9,6])]},{name:"tail",at:[0,12,5],rot:[2.3,0,0],cubes:[x(9,18,[-1,0,-1],[2,8,2])]},...Le([0,18],[2,8,2],[-1,0,-1],16,1.5,4.5,-3)]},Xt={tex:[64,32],rig:"quadruped",head:"head",defaultTexture:"entity/chicken/chicken_temperate",textures:t=>/^entity\/chicken\/chicken_(temperate|warm)$/.test(t),idle:"chicken",noRed:"#b98a3e",parts:[{name:"head",at:[0,15,-4],cubes:[x(0,0,[-2,-6,-2],[4,6,3])],kids:[{name:"beak",cubes:[x(14,0,[-2,-4,-4],[4,2,2])]}]},{name:"body",at:[0,16,0],rot:[he/2,0,0],cubes:[x(0,9,[-3,-4,-3],[6,8,6])]},{name:"right_hind_leg",at:[-2,19,1],cubes:[x(26,0,[-1,0,-3],[3,5,3])]},{name:"left_hind_leg",at:[1,19,1],cubes:[x(26,0,[-1,0,-3],[3,5,3])]},{name:"right_wing",at:[-4,13,0],cubes:[x(24,13,[0,0,-3],[1,4,6])]},{name:"left_wing",at:[4,13,0],cubes:[x(24,13,[-1,0,-3],[1,4,6])]}]},$e=()=>[{name:"head",cubes:[x(0,0,[-4,-10,-4],[8,10,8])],kids:[{name:"nose",at:[0,-2,0],cubes:[x(24,0,[-1,-1,-6],[2,4,2])]}]},{name:"body",cubes:[x(16,20,[-4,0,-3],[8,12,6])],kids:[{name:"jacket",cubes:[x(0,38,[-4,0,-3],[8,20,6],{g:.5})],bend:12}]},{name:"arms",at:[0,3,-1],rot:[-.75,0,0],cubes:[x(44,22,[-8,-2,-2],[4,8,4]),x(44,22,[4,-2,-2],[4,8,4],{mirror:!0}),x(40,38,[-4,2,-2],[8,4,4])]},{name:"right_leg",at:[-2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4])]},{name:"left_leg",at:[2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4],{mirror:!0})]},{name:"right_arm",at:[-5,2,0],cubes:[x(40,46,[-3,-2,-2],[4,12,4])]},{name:"left_arm",at:[5,2,0],cubes:[x(40,46,[-1,-2,-2],[4,12,4],{mirror:!0})]}],Zt=["item/crossbow_standby","item/crossbow_pulling_0","item/crossbow_pulling_1","item/crossbow_pulling_2","item/crossbow_arrow"],Qt=[["entity/banner/base","#f9fffe"],["entity/banner/rhombus","#169c9c"],["entity/banner/stripe_bottom","#9d9d97"],["entity/banner/stripe_center","#474f52"],["entity/banner/border","#9d9d97"],["entity/banner/stripe_middle","#1d1d21"],["entity/banner/half_horizontal","#9d9d97"],["entity/banner/circle","#9d9d97"],["entity/banner/border","#1d1d21"]],$t="entity/banner/banner_base",Jt=[$t,...new Set(Qt.map(([t])=>t))],en={tex:[64,64],rig:"illager",head:"head",defaultTexture:"entity/illager/pillager",textures:t=>t==="entity/illager/pillager",scale:.9375,legSwing:.28,arms:"crossbow",parts:$e(),slots:[...Zt,...Jt].map(t=>({tex:t}))},tn={tex:[64,64],rig:"illager",head:"head",defaultTexture:"entity/illager/vindicator",textures:t=>t==="entity/illager/vindicator",scale:.9375,legSwing:.28,arms:"axe",parts:$e(),slots:[{tex:"item/iron_axe"}]},nn={tex:[64,64],rig:"illager",head:"head",defaultTexture:"entity/illager/evoker",textures:t=>t==="entity/illager/evoker",scale:.9375,legSwing:.28,arms:"crossed",parts:$e()},rn={tex:[128,128],rig:"ravager",head:"head",defaultTexture:"entity/illager/ravager",textures:t=>t==="entity/illager/ravager",parts:[{name:"neck",at:[0,-7,5.5],cubes:[x(68,73,[-5,-1,-18],[10,10,18])],kids:[{name:"head",at:[0,16,-17],cubes:[x(0,0,[-8,-20,-14],[16,20,16]),x(0,0,[-2,-6,-18],[4,8,4])],kids:[{name:"right_horn",at:[-10,-14,-8],rot:[1.0995574,0,0],cubes:[x(74,55,[0,-14,-2],[2,14,4])]},{name:"left_horn",at:[8,-14,-8],rot:[1.0995574,0,0],cubes:[x(74,55,[0,-14,-2],[2,14,4],{mirror:!0})]},{name:"mouth",at:[0,-2,2],cubes:[x(0,36,[-8,0,-16],[16,3,16])]}]}]},{name:"body",at:[0,1,2],rot:[he/2,0,0],cubes:[x(0,55,[-7,-10,-7],[14,16,20]),x(0,91,[-6,6,-7],[12,13,18])]},{name:"right_hind_leg",at:[-8,-13,18],cubes:[x(96,0,[-4,0,-4],[8,37,8])]},{name:"left_hind_leg",at:[8,-13,18],cubes:[x(96,0,[-4,0,-4],[8,37,8],{mirror:!0})]},{name:"right_front_leg",at:[-8,-13,-5],cubes:[x(64,0,[-4,0,-4],[8,37,8])]},{name:"left_front_leg",at:[8,-13,-5],cubes:[x(64,0,[-4,0,-4],[8,37,8],{mirror:!0})]}]},on={tex:[32,32],rig:"vex",head:"head",defaultTexture:"entity/illager/vex",textures:t=>t==="entity/illager/vex"||t==="entity/illager/vex_charging",slots:[{tex:"item/iron_sword"},{tex:"entity/illager/vex_charging"}],parts:[{name:"vex_root",at:[0,-2.5,0],cubes:[],kids:[{name:"head",at:[0,20,0],cubes:[x(0,0,[-2.5,-5,-2.5],[5,5,5])]},{name:"body",at:[0,20,0],cubes:[x(0,10,[-1.5,0,-1],[3,4,2]),x(0,16,[-1.5,1,-1],[3,5,2],{g:-.2})],kids:[{name:"right_arm",at:[-1.75,.25,0],cubes:[x(23,0,[-1.25,-.5,-1],[2,4,2],{g:-.1})]},{name:"left_arm",at:[1.75,.25,0],cubes:[x(23,6,[-.75,-.5,-1],[2,4,2],{g:-.1})]},{name:"left_wing",at:[.5,1,1],cubes:[x(16,14,[0,0,0],[0,5,8],{mirror:!0})]},{name:"right_wing",at:[-.5,1,1],cubes:[x(16,14,[0,0,0],[0,5,8])]}]}]}]},Je={tex:[64,64],rig:"humanoid",head:"head",defaultTexture:"entity/piglin/zombified_piglin",textures:t=>t==="entity/piglin/zombified_piglin",idle:"piglin",slots:[{tex:"item/golden_sword"}],parts:Ye("wide").map(t=>t.name!=="head"?t:{name:"head",cubes:[x(0,0,[-5,-8,-4],[10,8,8]),x(31,1,[-2,-4,-5],[4,4,1]),x(2,4,[2,-2,-5],[1,2,1]),x(2,0,[-3,-2,-5],[1,2,1])],kids:[{name:"left_ear",at:[4.5,-6,0],rot:[0,0,-he/6],cubes:[x(51,6,[0,0,-2],[1,5,4])]},{name:"right_ear",at:[-4.5,-6,0],rot:[0,0,he/6],cubes:[x(39,6,[-1,0,-2],[1,5,4])]}]})},an={...Je,defaultTexture:"entity/piglin/piglin",textures:t=>t==="entity/piglin/piglin"},sn={...Je,defaultTexture:"entity/piglin/piglin_brute",textures:t=>t==="entity/piglin/piglin_brute"},ln={tex:[64,64],rig:"humanoid",head:"head",defaultTexture:"entity/zombie_villager/zombie_villager",textures:t=>t==="entity/zombie_villager/zombie_villager"||/^entity\/zombie_villager\/(type|profession|profession_level)\//.test(t),parts:[{name:"head",cubes:[x(0,0,[-4,-10,-4],[8,10,8])],kids:[{name:"hat",cubes:[x(32,0,[-4,-10,-4],[8,10,8],{g:.51})],kids:[{name:"hat_rim",rot:[-he/2,0,0],cubes:[x(30,47,[-8,-8,-6],[16,16,1])]}]},{name:"nose",at:[0,-2,0],cubes:[x(24,0,[-1,-1,-6],[2,4,2])]}]},{name:"body",cubes:[x(16,20,[-4,0,-3],[8,12,6])],kids:[{name:"jacket",cubes:[x(0,38,[-4,0,-3],[8,20,6],{g:.05})]}]},{name:"right_arm",at:[-5,2,0],cubes:[x(44,22,[-3,-2,-2],[4,12,4])],bend:4},{name:"left_arm",at:[5,2,0],cubes:[x(44,22,[-1,-2,-2],[4,12,4],{mirror:!0})],bend:4},{name:"right_leg",at:[-2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4])],bend:6},{name:"left_leg",at:[2,12,0],cubes:[x(0,22,[-2,0,-2],[4,12,4],{mirror:!0})],bend:6}]},cn={tex:[128,128],rig:"humanoid",head:"head",defaultTexture:"entity/iron_golem/iron_golem",textures:t=>t==="entity/iron_golem/iron_golem"||t.startsWith("entity/iron_golem/iron_golem_crackiness_"),parts:[{name:"head",at:[0,-7,-2],cubes:[x(0,0,[-4,-12,-5.5],[8,10,8]),x(24,0,[-1,-5,-7.5],[2,4,2])]},{name:"body",at:[0,-7,0],cubes:[x(0,40,[-9,-2,-6],[18,12,11]),x(0,70,[-4.5,10,-3],[9,5,6],{g:.5})]},{name:"right_arm",at:[-11,-7,0],cubes:[x(60,21,[-2,-2.5,-3],[4,30,6])]},{name:"left_arm",at:[11,-7,0],cubes:[x(60,58,[-2,-2.5,-3],[4,30,6])]},{name:"right_leg",at:[-4,11,0],cubes:[x(37,0,[-3.5,-3,-3],[6,16,5])]},{name:"left_leg",at:[5,11,0],cubes:[x(60,0,[-3.5,-3,-3],[6,16,5])]}]},un={...it,defaultTexture:"entity/wandering_trader",textures:t=>t==="entity/wandering_trader"},mn={tex:[128,64],rig:"quadruped",head:"head",defaultTexture:"entity/llama/creamy",textures:t=>/^entity\/llama\/(creamy|brown|gray|white)$/.test(t),slots:[{tex:"entity/equipment/llama_body/trader_llama"}],parts:[{name:"head",at:[0,7,-6],cubes:[x(0,0,[-2,-14,-10],[4,4,9]),x(0,14,[-4,-16,-6],[8,18,6]),x(0,14,[-4,-16,-6],[8,18,6],{g:.25,layer:1}),x(17,0,[-4,-19,-4],[3,3,2]),x(17,0,[1,-19,-4],[3,3,2])]},{name:"body",at:[0,5,2],rot:[he/2,0,0],cubes:[x(29,0,[-6,-10,-7],[12,18,10]),x(29,0,[-6,-10,-7],[12,18,10],{g:.25,layer:1}),x(45,28,[-8.5,-8,1],[3,8,8]),x(45,41,[5.5,-8,1],[3,8,8])]},...Le([29,29],[4,14,4],[-2,0,-2],10,3.5,6,-5)]},hn={tex:[32,32],rig:"bat",head:"head",defaultTexture:"entity/bat",idle:"bat",textures:t=>t==="entity/bat",parts:[{name:"head",at:[0,17,0],cubes:[x(0,7,[-2,-3,-1],[4,3,2])],kids:[{name:"right_ear",cubes:[x(1,15,[-3.5,-6.5,-.5],[2,4,1])]},{name:"left_ear",cubes:[x(8,15,[1.5,-6.5,-.5],[2,4,1])]}]},{name:"body",at:[0,17,0],cubes:[x(0,0,[-1.5,0,-1],[3,5,2])],kids:[{name:"feet",at:[0,5,0],cubes:[x(16,16,[-1.5,0,0],[3,2,0])]},{name:"right_wing",at:[-1.5,0,0],cubes:[x(12,0,[-2,-2,0],[2,7,0])],kids:[{name:"right_wing_tip",at:[-2,0,0],cubes:[x(16,0,[-6,-2,0],[6,8,0])]}]},{name:"left_wing",at:[1.5,0,0],cubes:[x(12,7,[0,-2,0],[2,7,0])],kids:[{name:"left_wing_tip",at:[2,0,0],cubes:[x(16,8,[0,-2,0],[6,8,0])]}]}]}]},Ue={cow:Ft,pig:Dt,sheep:Bt,horse:Ot,creeper:Wt,zombie:Gt,skeleton:qt,villager:it,player:st,witch:jt,chicken:Xt,pillager:en,vindicator:tn,evoker:nn,ravager:rn,vex:on,zombified_piglin:Je,piglin:an,piglin_brute:sn,zombie_villager:ln,iron_golem:cn,cat:Yt,bat:hn,wolf:Ut,wandering_trader:un,trader_llama:mn};var lt=(t,c)=>t==="player"&&c.startsWith("entity/player/slim/")?Nt:Ue[t]??null,Gn=Object.keys(Ue);import*as be from"three";import*as Fe from"three";var ct=(t,c,o)=>{let m=t.g??0,[E,w,s]=t.o,[k,T,u]=[t.o[0]+t.s[0],t.o[1]+t.s[1],t.o[2]+t.s[2]];E-=m,w-=m,s-=m,k+=m,T+=m,u+=m,t.mirror&&([E,k]=[k,E]);let a=[[E,w,s],[k,w,s],[k,T,s],[E,T,s],[E,w,u],[k,w,u],[k,T,u],[E,T,u]],[y,l]=t.uv,[r,b,d]=t.s,_=[[[5,1,2,6],y+d+r,l+d,y+d+r+d,l+d+b],[[0,4,7,3],y,l+d,y+d,l+d+b],[[5,4,0,1],y+d,l,y+d+r,l+d],[[2,3,7,6],y+d+r,l+d,y+d+r+r,l],[[1,0,3,2],y+d,l+d,y+d+r,l+d+b],[[4,5,6,7],y+d+r+d,l+d,y+d+r+d+r,l+d+b]],P=new Fe.Vector3((E+k)/2,(w+T)/2,(s+u)/2),S=[];for(let[I,B,D,L,K]of _){let X=I.map(g=>new Fe.Vector3(...a[g])),O=[[L,D],[B,D],[B,K],[L,K]].map(([g,v])=>[g/c,1-v/o]),n=X.reduce((g,v)=>g.add(v),new Fe.Vector3).multiplyScalar(.25),e=new Fe.Vector3().subVectors(X[1],X[0]).cross(new Fe.Vector3().subVectors(X[2],X[0])).normalize();e.dot(n.clone().sub(P))<0&&(X.reverse(),O.reverse(),e=e.negate()),S.push({p:X,uv:O,n:e})}return S},ut=(t,c)=>{let o=[];for(let E of t){let w=E.p.map(u=>u.y),s=Math.min(...w),k=Math.max(...w);if(!(s<c-1e-6&&k>c+1e-6)){o.push(E);continue}let T=u=>E.p.findIndex((a,y)=>y!==u&&Math.abs(a.x-E.p[u].x)<1e-6&&Math.abs(a.z-E.p[u].z)<1e-6);for(let u of[!0,!1]){let a=E.p.map(l=>l.clone()),y=E.uv.map(l=>[l[0],l[1]]);for(let l=0;l<4;l++){let r=E.p[l];if(u?r.y<=c:r.y>=c)continue;let b=T(l),d=E.p[b],_=(c-d.y)/(r.y-d.y);a[l].y=c,y[l]=[E.uv[b][0]+(E.uv[l][0]-E.uv[b][0])*_,E.uv[b][1]+(E.uv[l][1]-E.uv[b][1])*_]}o.push({p:a,uv:y,n:E.n.clone()})}}return o};var mt=(t,c,o,m)=>{let E=[],w=[],s=[],k=[],T=[];for(let a of t){let y=ct(a,c,o);m!==void 0&&(y=ut(y,m));for(let l of y)for(let r of[0,1,2,0,2,3])if(E.push(l.p[r].x,l.p[r].y,l.p[r].z),w.push(l.n.x,l.n.y,l.n.z),s.push(l.uv[r][0],l.uv[r][1]),m!==void 0){let b=l.p[r].y;k.push(Math.abs(b-m)<1e-4?1:b>m?2:0,0,0,0),T.push(1,0,0,0)}}let u=new be.BufferGeometry;return u.setAttribute("position",new be.Float32BufferAttribute(E,3)),u.setAttribute("normal",new be.Float32BufferAttribute(w,3)),u.setAttribute("uv",new be.Float32BufferAttribute(s,2)),m!==void 0&&(u.setAttribute("skinIndex",new be.Uint16BufferAttribute(k,4)),u.setAttribute("skinWeight",new be.Float32BufferAttribute(T,4))),u},ht=(t,c)=>new be.MeshLambertMaterial({map:t,alphaTest:.1,side:be.DoubleSide,color:c??"#ffffff"});import*as W from"three";import*as se from"three";import*as Ie from"three";var He=t=>{let c=Math.max(0,Math.min(1,t));return c*c*(3-2*c)},pt=(t,c=1.6)=>{let o=Math.max(0,Math.min(1,t))-1;return 1+o*o*((c+1)*o+c)},bn=t=>t<=0||t>=1?0:Math.sin(t*Math.PI),et=t=>Math.max(0,Math.min(1,t)),ke=(t,c,o,m,E=0)=>{if(t<0)return 0;let w=c>0?E?pt(t/c,E):He(t/c):1;return t<=o?w:m>0?w*(1-He((t-o)/m)):0},ft=t=>{let c=et(t);return c-c*c*c+c*c*c*c/2},ve=1e9,pn=new se.Vector3(0,1,0);var tt=(t,c)=>{let o={rise:0,wind:0,fall:0,tip:0,tuck:0,on:!1};for(let m of t??[]){let E=c-m.f;if(!(E<0)){if(m.kind==="rise")o.rise=Math.max(o.rise,ke(E,m.ein??0,m.len??ve,m.eout??8));else if(m.kind==="windmill")o.wind=Math.max(o.wind,ke(E,m.ein??6,m.len??30,m.eout??8));else if(m.kind==="tuck")o.tuck=Math.max(o.tuck,ke(E,m.ein??8,m.len??ve,m.eout??10));else if(m.kind==="fall"){let w=m.ein??14,s=m.len??ve,k=m.eout??10;o.fall=Math.max(o.fall,ke(E,w,s,k)),o.tip=Math.max(o.tip,ke(E,w,s,k,1.15))}}}return o.on=o.rise>0||o.wind>0||o.fall>0||o.tuck>0,o},fn=(t,c,o,m,E,w,s)=>{let k=new se.Vector3(o[0],o[1]+.75*E,o[2]),T=Math.PI/2*s.tip,u=0,a=m;for(let r of t){if(r.kind!=="rise"||!(r.spin??.5))continue;let b=c-r.f,d=r.len??ve,_=r.eout??8;if(b<0)continue;let P=Math.min(b,d)+(b>d?_*ft((b-d)/_):0);a+=(r.spin??.5)*2*Math.PI*P/30}let y=r=>r.clone().sub(k).applyAxisAngle(pn,-a);for(let r of t){if(r.kind!=="tuck")continue;let b=ke(c-r.f,r.ein??8,r.len??ve,r.eout??10)*(r.amt??1);if(!(b<=0)&&(T+=.55*b,r.target)){let d=y(new se.Vector3(...r.target)),_=Math.hypot(d.x,d.z);_>.5&&(a+=Math.atan2(d.x,d.z)*Math.min(1,b)*et(_/4))}}for(let r of t){if(r.kind!=="lean"||!r.target)continue;let b=ke(c-r.f,r.ein??8,r.len??ve,r.eout??10,1.3)*(r.amt??.4);if(b===0)continue;let d=y(new se.Vector3(...r.target)),_=Math.hypot(d.x,d.z)||1;u+=d.x/_*b,T+=d.z/_*.5*b,a+=d.x/_*.25*b}let l=c;return T+=(.035*Math.sin(l*.21+w)+.015*Math.sin(l*.53+w*2))*s.fall+.05*Math.sin(l*.17+w)*s.rise,u+=(.05*Math.sin(l*.17+w*2)+.02*Math.sin(l*.61+w))*s.fall+.06*Math.sin(l*.13+w*3)*s.rise,k.y+=.02*Math.sin(l*.29+w)*s.fall*E,{hip:k.toArray(),pitch:T,yaw:a,legRel:0,squash:0,floor:o[1],lie:0,own:!0,bank:u}},dn=(t,c,o,m)=>{let E=t.filter(_=>_.kind==="snap"&&_.target).sort((_,P)=>_.f-P.f),w=-1;for(let _=0;_<E.length;_++)E[_].f<=c&&(w=_);if(w<0)return null;let s=E[w],k=w>0?E[w-1]:null,T=c-s.f,u=_=>{let P=new se.Vector3(..._).sub(o);return[Math.atan2(P.x,P.z),Math.atan2(P.y,Math.hypot(P.x,P.z))]},a=pt(T/(s.ein??4),2),y=u(s.target),l=y[0],r=y[1],b=1;if(k){let _=u(k.target),P=Math.atan2(Math.sin(y[0]-_[0]),Math.cos(y[0]-_[0]));l=_[0]+P*a,r=_[1]+(y[1]-_[1])*a}else b=Math.min(1.15,a);if(s.len!==void 0&&T>s.len&&(b*=1-He((T-s.len)/(s.eout??8))),b<=0)return null;l+=.02*Math.sin(c*.13+m)*He(T/6),r+=.015*Math.sin(c*.17+m*2)*He(T/6);let d=new se.Vector3(Math.sin(l)*Math.cos(r),Math.sin(r),Math.cos(l)*Math.cos(r)).multiplyScalar(30);return{at:o.clone().add(d).toArray(),w:Math.min(1,b)}},bt={root:null,look:null,wing:0,headX:0,idleK:1,fwd:0,yaw:0,tilt:0,far:null,ghost:null},gn=new Set(["rise","windmill","fall","tuck","lean","snap","flap","wings","peck","peckLunge","far","ghost"]),dt=(t,c,o,m,E,w,s,k)=>{if(!t?.some(l=>gn.has(l.kind)))return bt;let T={...bt},u=tt(t,c);if(u.on&&s&&(T.root=fn(t,c,o,m,E,w,u)),u.rise>0&&!s)for(let l of t){if(l.kind!=="rise")continue;let r=c-l.f,b=l.len??ve,d=l.eout??8;r>=0&&(T.yaw+=(l.spin??.5)*2*Math.PI*(Math.min(r,b)+(r>b?d*ft((r-b)/d):0))/30)}let a=T.root?new se.Vector3(...T.root.hip).add(new se.Vector3(0,.9*E,0)):new se.Vector3(o[0],o[1]+k*E,o[2]);T.look=dn(t,c,a,w);let y=T.look?T.look.w:0;for(let l of t){let r=c-l.f,b=l.amt??1;switch(l.kind){case"flap":{let d=ke(r,l.ein??4,l.len??ve,l.eout??6)*b;d>0&&(T.wing=Math.max(T.wing,(Math.sin(r*1.8*(20/30)+w)+1)*d));break}case"wings":{let d=ke(r,l.ein??3,l.len??20,l.eout??8,1.6)*b;d>0&&(T.wing=Math.max(T.wing,d*(1.15+.08*Math.sin(c*2.1+w))),y=Math.max(y,Math.min(1,d)));break}case"peck":{let d=l.n??1,_=l.every??12;for(let P=0;P<d;P++){let S=r-P*_;if(S<-3||S>8)continue;let I=S<0?He((S+3)/3):1-He(S/8);T.headX+=1*I*b,T.tilt+=.12*I*b,y=Math.max(y,I)}break}case"peckLunge":{if(r<-8||r>14)break;let d=.3*b;if(l.target){let S=new se.Vector3(Math.sin(m),0,Math.cos(m));d=Math.max(.05,Math.min(.45,new se.Vector3(...l.target).sub(new se.Vector3(...o)).dot(S)-.35*E))}let _=r<-2?bn((r+8)/8):0,P=r<-2?0:r<=0?He((r+2)/2):1-He(r/12);T.fwd+=-.06*_*E+d*P,T.tilt+=-.12*_+.35*P,T.headX+=.9*P*(r<=3?1:1-He((r-3)/6))-.3*_,T.wing=Math.max(T.wing,.9*Math.max(_,P)),y=Math.max(y,Math.max(_,P));break}case"far":{let d=ke(r,l.ein??0,l.len??ve,l.eout??0);d>0&&(T.far={w:d,minPx:l.minPx??0,tagPx:l.tagPx??0,screen:l.screen??null,dist:l.dist??10});break}case"ghost":{let d=ke(r,l.ein??0,l.len??ve,l.eout??8);d>0&&(T.ghost={w:d,amt:l.amt??.55,sat:l.sat??.3});break}default:break}}return T.idleK=1-et(y),T};var C=t=>{let c=Math.max(0,Math.min(1,t));return c*c*(3-2*c)},Pe=(t,c=1.6)=>{let o=Math.max(0,Math.min(1,t))-1;return 1+o*o*((c+1)*o+c)},U=t=>t<=0||t>=1?0:Math.sin(t*Math.PI),fe=t=>Math.max(0,Math.min(1,t)),N=(t,c,o,m,E=0)=>t<-c?0:t<0?E?Pe((t+c)/c,E):C((t+c)/c):t<=o?1:1-C((t-o)/m),ze=.75,Xe=4,Ke=6,Mn=(t,c,o)=>{let m=c+o.yaw,E=new W.Vector3(Math.sin(c),0,Math.cos(c)).multiplyScalar(o.fwd).add(new W.Vector3(Math.cos(c),0,-Math.sin(c)).multiplyScalar(o.lat??0)),w=new W.Matrix4().compose(t.clone().add(E).add(new W.Vector3(0,o.dy,0)),new W.Quaternion().setFromEuler(new W.Euler(0,m,0)),new W.Vector3(1,1,1)),s=new W.Matrix4().makeTranslation(0,ze,0).multiply(new W.Matrix4().makeRotationFromEuler(new W.Euler(o.pitch,0,o.roll))).multiply(new W.Matrix4().makeTranslation(0,-ze,0));return w.multiply(s)},Te=(t,c,o,m)=>{let E=new W.Matrix4().extractRotation(t).invert(),w=o.clone().sub(c).applyMatrix4(E),s=Math.hypot(w.x,w.z),k=Math.max(.08,s*.18);w.z<k&&(w.z=k),m==="r"&&w.x>w.z*.75&&(w.x=w.z*.75),m==="l"&&w.x<-w.z*.75&&(w.x=-w.z*.75);let T=w.length()*16,u=Math.atan2(Math.hypot(w.x,w.z),-w.y),a=Math.atan2(-w.x,w.z),y=0,l=0,r=Xe+Ke;if(T<r-.05){let b=Math.max(-1,Math.min(1,(T*T-Xe*Xe-Ke*Ke)/(2*Xe*Ke))),d=Math.acos(b);y=-d,l=Math.asin(Math.min(1,Ke*Math.sin(d)/Math.max(T,.001)))}return[-(u-l),a,0,y]},j=t=>[t[0],-t[1],-t[2],t[3]],Re=(t,c,o)=>[t[0]+(c[0]-t[0])*o,t[1]+(c[1]-t[1])*o,t[2]+(c[2]-t[2])*o,t[3]+(c[3]-t[3])*o],Q={hips:[.2,-1.5708,1.05,-1.75],behindR:[.45,-2.6,.25,-1.5],crossR:[-1.38,-.68,1.6,-1.53],crossL:[-1.35,.56,-1.56,-1.55],grab:[-.24,1.34,1.6,-1.74],idea:[-2.91,.09,-.06,-.25],frame:[-2.09,-.35,-.46,-.16],thumb:[-.4,-.11,.11,-1.37],sit:[-.94,-.31,.41,0],wipeA:[-1.62,.69,1.16,-.6],wipeB:[-1.53,.28,1.19,-1.01],brush:[-1.45,-.08,1.65,-1.65]},wn={high:{r:[-.15,2.04,.06],l:[.15,2.04,.06]},arms:{r:[-.42,.92,.36],l:[-.08,.95,.4]},twins:{r:[-.4,.82,.34],l:[.4,.82,.34]}},nt=t=>{let c=t.path?.length??1,o=Array.from({length:c},(w,s)=>t.fs?.[s]??t.f+s*(t.every??7)),m=o[c-1]+(t.slam??0),E=t.to?Math.max(m,t.f2??m):m;return{fs:o,slamEnd:m,rollStart:E,rollEnd:t.to?E+(t.len??12):m}},En=t=>nt(t).rollEnd,rt=(t,c,o,m,E,w=!1)=>{if(!t?.length)return null;let s={r:[0,0,0],l:[0,0,0],head:[0,0],rW:0,lW:0,rE:0,lE:0,rLeg:[0,0,0],lLeg:[0,0,0],rKn:0,lKn:0,legW:0,body:{dy:0,pitch:0,roll:0,yaw:0,fwd:0,lat:0},look:null,digits:{rThumb:0,lThumb:0,rFinger:0,lFinger:0},sneak:0},k=(n,e,g,v=0)=>{let V=s[n];V[0]+=e[0]*g,V[1]+=e[1]*g,V[2]+=e[2]*g,n==="r"?(s.rW=Math.max(s.rW,g),s.rE+=v*g):(s.lW=Math.max(s.lW,g),s.lE+=v*g)},T={r:[0,0,0,0],l:[0,0,0,0],rl:[0,0,0,0],ll:[0,0,0,0]},u={r:0,l:0,rl:0,ll:0},a=(n,e,g)=>{if(g<=0)return;let v=Math.min(1,g);for(let V=0;V<4;V++)T[n][V]+=(e[V]-T[n][V])*v;u[n]=1-(1-u[n])*(1-v)},y=(n,e,g)=>{if(!(g<=0)){for(let v=0;v<4;v++)T[n][v]+=e[v]*g;u[n]=Math.max(u[n],Math.min(1,g))}},l=s.body,r=(n,e,g=0,v=0,V=0,h=0)=>{l.dy+=n,l.pitch+=e,l.roll+=g,l.yaw+=v,l.fwd+=V,l.lat=(l.lat??0)+h},b=0,d=n=>{n<b&&(l.dy+=n-b,b=n)},_=(n,e)=>{e<=0||(a("rl",[-n,.05,.04,2*n],Math.min(1,e*3)),a("ll",[-n,-.05,-.04,2*n],Math.min(1,e*3)),d(-ze*(1-Math.cos(n))*Math.min(1,e*3)))},P=-Math.PI/2,S=(n,e)=>{if(e<=0)return;let g=C(n/.55),v=C((n-.55)/.45),V=-1.05*g+(P+1.05)*v,h=2.1*g*(1-v),f=-ze*(1-Math.cos(1.05*g))*(1-v)+-.625*v;a("rl",[V,0,.03,h],e),a("ll",[V,0,-.03,h],e),y("rl",[0,.18*v,0,0],e),y("ll",[0,-.18*v,0,0],e),r(f*e,(.32*g*(1-v)+.06*v)*e),a("r",Re([0,0,0,0],Q.sit,v),e*(.4+.6*v)),a("l",j(Re([0,0,0,0],Q.sit,v)),e*(.4+.6*v))},I=[...t].sort((n,e)=>n.f-e.f),B={r:0,l:0};if(!w){let n=tt(t,c);if(n.on){let e=c,g=t.find(v=>v.kind==="fall")?.amt??1;if(n.rise>0){let v=V=>[-.25+.3*Math.sin(e*.45+V),.1*Math.sin(e*.31+V),.4+.18*Math.sin(e*.37+V),-.35-.2*Math.sin(e*.5+V)];a("r",v(0),n.rise),a("l",j(v(2.1)),n.rise),a("rl",[.06*Math.sin(e*.4),0,.04,.2+.12*Math.sin(e*.4)],n.rise),a("ll",[.06*Math.sin(e*.4+2),0,-.04,.2+.12*Math.sin(e*.4+2)],n.rise)}if(n.wind>0){let v=e*.45,V=e*.5;a("r",[-v%(2*Math.PI),0,.3,-.2],n.wind),a("l",j([-(v+Math.PI)%(2*Math.PI),0,.3,-.2]),n.wind),a("rl",[-.5-.45*Math.sin(V),0,.05,.9+.6*Math.cos(V)],n.wind),a("ll",[-.5-.45*Math.sin(V+Math.PI),0,-.05,.9+.6*Math.cos(V+Math.PI)],n.wind)}if(n.fall>0){let v=g,V=h=>[-.35+.08*v*Math.sin(e*1.1+h),1.85+.05*v*Math.sin(e*.8+h),1.35+.07*v*Math.sin(e*.9+h*1.7),-1.45+.1*v*Math.sin(e*1.3+h)];a("r",V(0),n.fall),a("l",j(V(1.9)),n.fall),a("rl",[.25+.07*v*Math.sin(e*.8),0,.3,1.2+.12*v*Math.sin(e*1.4)],n.fall),a("ll",[.25+.07*v*Math.sin(e*.8+2.3),0,-.3,1.2+.12*v*Math.sin(e*1.4+1.1)],n.fall),s.head[1]+=-.5*n.tip}if(n.tuck>0){let v=.05*Math.sin(e*1.2);a("r",[.35+v,0,.18,-.1],n.tuck),a("l",j([.35-v,0,.18,-.1]),n.tuck),a("rl",[.1+v,0,.03,.15],n.tuck),a("ll",[.1-v,0,-.03,.15],n.tuck),s.head[1]+=-.25*n.tuck}}}for(let n of I){let e=c-n.f,g=n.amt??1,v=n.side??"r",V=n.len??0,h=v,f=v==="r"?"l":"r",H=i=>v==="r"?i:j(i);if(w){if(n.kind==="hit"||n.kind==="bump"){if(e<-10||e>V+16)continue;let i=n.kind==="bump"?.55:1,R=(n.dist??.2)*g;if(n.target){let F=new W.Vector3(Math.sin(m),0,Math.cos(m));R=Math.max(0,Math.min(.7,new W.Vector3(...n.target).sub(o).dot(F)-(.62+.625*Math.sin(.16*i))))}let p=0,M=0,A=0,z=0;if(e<-3){let F=C((e+10)/7);p=.5*i*F,M=-.1*i*F,A=-.08*i*F}else if(e<0){let F=Math.pow((e+3)/3,2);p=.5*i*(1-F),M=-.1*i+.26*i*F,A=-.08*i+(R+.08*i)*F}else if(e<4){let F=U(e/4);M=.16*i-.04*F,A=R-.05*F,z=.14*i*F,p=-.06*F}else{let F=1-C((e-4-V)/10);M=.16*i*F,A=R*F}k("r",[-p,0,0],1),k("l",[-p,0,0],1),s.rW=s.lW=0,r(0,M,0,0,A),s.head[1]+=z}else if(n.kind==="giveUp"){let i=N(e,10,V,12);if(i<=0)continue;k("r",[1.15*i,0,-.1*i],1),k("l",[1.15*i,0,.1*i],1),s.rW=s.lW=0,s.head[1]+=.35*i,s.head[0]+=.1*Math.sin(e*.15)*i,r(-.01*i,.07*i)}continue}switch(n.kind){case"idea":{let i=N(e,6,V||18,10,1.6)*g,R=U((e+12)/7)*g;a(h,[.3,0,0,-.5],R),a(h,H([Q.idea[0]+.05*Math.sin(e*.5)*(e>0?1:0),Q.idea[1],Q.idea[2],Q.idea[3]]),i),s.head[1]+=-.3*i+.15*R,r(.012*i-.02*R,-.04*i+.05*R),s.digits[v==="r"?"rFinger":"lFinger"]=Math.max(s.digits.rFinger,fe(i));break}case"frame":{let i=N(e,7,V||20,10,1.3)*g,R=U((e+13)/6)*g;a("r",[.35,0,.1,-.3],R),a("l",[.35,0,-.1,-.3],R);let p=e>0?Math.sin(e*.16):0;a("r",[Q.frame[0]+.05*p,Q.frame[1],Q.frame[2],Q.frame[3]],i),a("l",j([Q.frame[0]-.05*p,Q.frame[1],Q.frame[2],Q.frame[3]]),i),r(-.025*R,.05*R-.03*i,.03*p*i,.06*p*i),s.head[1]+=-.12*i,s.head[0]+=.08*p*i;break}case"hipsHands":{let i=N(e,6,V||24,10,1.4)*g,R=U((e+11)/6)*g;a("r",Q.hips,i),a("l",j(Q.hips),i);let p=e>0?Math.sin(e*.22)*.006:0;r(-.025*R+(.012+p)*i,-.08*i),s.head[1]+=-.16*i+.08*R;break}case"armsCrossed":{let i=N(e,7,V||24,10,1.2)*g,R=U((e+12)/6)*g;a("r",[0,0,.35,-.3],R),a("l",[0,0,-.35,-.3],R),a("r",Q.crossR,i),a("l",Q.crossL,i);let p=e>0?Math.sin(e*.08):0;r(.006*i,-.03*i,.025*p*i),s.head[0]+=.06*p*i,s.head[1]+=-.05*i;break}case"handsBehindBack":{let i=n.ein??7,R=n.eout??10,p=N(e,i,V||24,R,1.3)*g,M=U((e+i+4)/6)*g;a("r",[.25,0,.2,-.2],M),a("l",j([.25,0,.2,-.2]),M),a("r",Q.behindR,p),a("l",j(Q.behindR),p);let A=e>0?Math.sin(e*.12):0;r(.008*p,-.05*p,.015*A*p),s.head[0]+=.12*A*p,s.head[1]+=-.04*p;break}case"headGrab":{let i=N(e,4,V||18,10,2)*g,R=U((e+7)/4)*g;a("r",Q.grab,i),a("l",j(Q.grab),i);let p=e>0?Math.sin(e*.75)*Math.exp(-e/22):0;s.head[0]+=.22*p*i,s.head[1]+=.1*R-.08*i,r(-.03*R+.01*i,.08*R-.05*i,.03*p*i);break}case"panicJump":{let i=n.every??11,R=n.hop??.38,p=N(e,5,V,8)*g;if(p<=0)break;let M=e>=0&&e<=V,A=M?e%i/i:0,z=0,F=0,q=0;if(M)if(A<.22){let le=U(A/.44);F=.75*le,q=-.38*le,z=-ze*(1-Math.cos(.38*le))}else if(A<.88){let le=(A-.22)/.66;z=R*Math.sin(le*Math.PI),F=.45*Math.sin(le*Math.PI),q=-.2*Math.sin(le*Math.PI)}else{let le=U((A-.88)/.24);F=.55*le,q=-.28*le,z=-ze*(1-Math.cos(.28*le))}a("rl",[q,.04,.05,F],p),a("ll",[q,-.04,-.05,F],p);let ne=Math.sin(e*.85);a("r",[-2.75+.35*ne,.05,.42+.28*ne,-.35],p),a("l",j([-2.75-.35*ne,.05,.42-.28*ne,-.35]),p),r(z*p,-.04*p,.04*Math.sin(e*.4)*p),s.head[1]+=-.18*p,s.head[0]+=.32*Math.sin(e*.33)*p;break}case"drag":{let i=N(e,n.ein??10,V||9999,n.eout??12)*g;if(i<=0)break;let R=Math.sin(e*.09),p=Math.sin(e*.09+1.9),M=(A,z)=>[-.35+.18*A,.08*z,.32+.14*z,-.3-.15*A];(!n.side||n.side==="r")&&a("r",M(R,p),i),(!n.side||n.side==="l")&&a("l",j(M(p,R)),i),r(0,.03*Math.sin(e*.06)*i,.025*Math.sin(e*.05)*i),s.head[1]+=.03*Math.sin(e*.07)*i;break}case"wipeBrow":{let i=V||7,R=N(e,7,i+5,9)*g;if(R<=0)break;let p=C(e/i),M=C((e-i)/5),A=Re(Re(Q.wipeA,Q.wipeB,p),[-.7,0,.6,-.15],M);a(h,H(A),R);let z=U((e-i)/14);s.head[1]+=.16*p*(1-M)*R+.1*z,s.head[0]+=(v==="r"?-1:1)*.18*(1-M)*R,r(.012*(1-p)*R-.025*z,.05*z,(v==="r"?-1:1)*.03*(1-M)*R);break}case"brushShoulder":{let i=n.n??2,R=n.every??6,p=(i-1)*R+4,M=N(e,6,Math.max(V,p),9,1.3)*g;if(M<=0)break;let A=0;for(let q=0;q<i;q++)A+=U((e-q*R+1)/4);let z=H(Q.brush);a(h,[z[0]-.18*A,z[1],z[2]+(v==="r"?1:-1)*.12*A,z[3]+.4*A],M);let F=C((e-p)/6);s.head[0]+=(v==="r"?1:-1)*.4*(1-F)*M,s.head[1]+=(.18*(1-F)-.16*F)*M,r(0,-.03*F*M,(v==="r"?1:-1)*.03*(1-F)*M);break}case"thumbsUp":{let i=N(e,5,V||20,9,2)*g,R=U((e+10)/6)*g;a(h,H([.2,0,.1,-2]),R);let p=e>0?.05*Math.sin(e*.45)*Math.exp(-e/25):0;a(h,H([Q.thumb[0]+p,Q.thumb[1],Q.thumb[2],Q.thumb[3]]),i),s.digits[v==="r"?"rThumb":"lThumb"]=Math.max(s.digits[v==="r"?"rThumb":"lThumb"],fe(i)),s.head[1]+=.1*U(e/8)*g-.05*i,r(0,.04*i);break}case"lookCam":{if(!n.target)break;let i=n.ein??14,R=N(e,i,V||30,n.eout??12,.7)*g;if(R<=0)break;let p=new W.Vector3(0,1.5,0).applyAxisAngle(new W.Vector3(0,1,0),m).add(o),M=new W.Vector3(...n.target).sub(p).applyAxisAngle(new W.Vector3(0,1,0),-m),A=Math.atan2(M.x,M.z),z=-Math.atan2(M.y,Math.hypot(M.x,M.z)),F=.25*A;r(0,0,0,F*R),s.look={yaw:A-F,pitch:z,w:Math.min(1,R)};break}case"sit":{let i=n.ein??14;if(e<-i)break;let R=n.eout!==void 0&&V?C((e-V)/n.eout):0,p=e<0?C((e+i)/i):1;p*=1-R;let M=e>=0&&e<6?.02*U(e/6):0;S(p,g),r(-M*g,.04*U(e/8)*g),e>0&&r(.004*Math.sin(e*.18)*p,.01*Math.sin(e*.18)*p);break}case"sigh":{let i=fe((e+10)/10),R=fe(e/9),p=n.eout!==void 0?C((e-V)/n.eout):0;if(e<-10)break;let M=C(i)*(1-C(R)),A=C(R)*(1-p);r((.022*M-.022*A)*g,(-.05*M+.11*A)*g),s.head[1]+=(-.14*M+.45*A)*g,y("r",[0,0,.08*M,0],g*(M+A)*.999),y("l",[0,0,-.08*M,0],g*(M+A)*.999);break}case"fallBack":{let R=n.dist??1.1;if(e<-2)break;if(e<0){let q=U((e+2)/3);s.head[1]+=.1*q,a("r",[-.3,0,-.2,-.6],q),a("l",[-.3,0,.2,-.6],q);break}if(e<9){let q=e/9,ne=1-Math.pow(1-q,2);r(.42*Math.sin(Math.PI*q)-.625*C(q),-.6*ne,0,0,-R*ne),a("rl",[-1.9*ne,.15*ne,0,.35*Math.sin(Math.PI*q)],1),a("ll",[-1.75*ne,-.15*ne,0,.5*Math.sin(Math.PI*q)],1),a("r",[-2.5,.1,.55,-.3],C(q*3)),a("l",j([-2.5,.1,.55,-.3]),C(q*3)),s.head[1]+=.35*U(q*1.2);break}let p=e-9,M=fe(p/7),A=p<7?-.6+.78*Pe(M,2.2):.06+.12*Math.exp(-(p-7)/5)*Math.cos((p-7)*.5);r(-.625+.03*U(p/5),A,0,0,-R);let z=-1.9+(P+1.9)*Pe(M,1.8);a("rl",[z,.18,0,0],1),a("ll",[z+.15*(1-M),-.18,0,0],1),a("r",Re([-2.5,.1,.55,-.3],Q.sit,C(M)),1),a("l",j(Re([-2.5,.1,.55,-.3],Q.sit,C(M))),1);let F=Math.exp(-p/40);s.head[0]+=.14*Math.sin(p*.2)*F,s.head[1]+=.08*Math.sin(p*.13)*F,p>10&&r(.004*Math.sin(p*.18),.01*Math.sin(p*.18));break}case"hold":{if(!n.item)break;let i=n.side??(n.item.includes("shield")?"l":"r"),R=N(e,n.ein??4,n.len??1e9,n.eout??4)*g;R>0&&(B[i]=Math.max(B[i],R));break}case"block":case"clank":{let i=n.side??"l",R=n.kind==="clank",p=N(e,n.ein??4,R?6:V||20,n.eout??8)*g;if(p<=0)break;let M=R&&e>=0?Math.exp(-e/3)*Math.min(1,e+.5):0,A=[-.9425+.35*M+.02*Math.sin(e*.3),-.5236,0,-.25-.2*M];a(i,i==="r"?A:j(A),p),R&&(r(0,-.06*M,0,0,-.05*M),s.head[1]+=-.06*M),r(-.02*p,.06*p);break}case"swing":{let i=n.n??1,R=n.every??12,p=N(e,6,(i-1)*R+6,8)*g;if(p<=0)break;let M=-1;for(let F=0;F<i;F++){let q=(e-F*R+4.5)/9;q>=0&&q<1&&(M=q)}let A=v==="r"?1:-1,z=[-.31,0,0,-.2];if(M>=0){let F=1-Math.pow(1-M,4),q=Math.sin(Math.sqrt(M)*Math.PI*2)*.2;z=[-.31-(Math.sin(F*Math.PI)*1.2+Math.sin(M*Math.PI)*.7*.75),q*2,-Math.sin(M*Math.PI)*.4,-.2-.3*Math.sin(M*Math.PI)],r(0,.05*Math.sin(M*Math.PI),0,-A*q)}a(h,H(z),p);break}case"totem":{let i=n.side??"l",R=N(e,8,V||30,8,1.8)*g;if(R<=0)break;let M=[-2.95+(e>0?.05*Math.sin(e*.9)*Math.exp(-e/20):0),.05,-.12,-.1];a(i,i==="r"?M:j(M),R),s.head[1]+=-.3*R,s.head[0]+=(i==="l"?-.15:.15)*R,r(.02*R,-.05*R,(i==="l"?-.03:.03)*R);break}case"throw":{if(!n.from||!n.to||e<0)break;let i=n.len??16,R=e-i,p=C(R/6),M=z=>[-2.5+.45*Math.sin(e*.9+z),0,.55+.3*Math.sin(e*.7+z),-.35];a("r",Re(M(0),[-.1,0,1.25,-.15],p),1),a("l",j(Re(M(1.7),[-.25,0,1,-.2],p)),1);let A=z=>[(-.55+.5*Math.sin(e*.8+z))*(1-p),(z?-.12:.12)*p,z?-.05:.05,(.5+.3*Math.sin(e*.8+z))*(1-p)+.05*p];if(a("rl",A(0),1),a("ll",A(2.2),1),R>0){let z=Math.exp(-R/45);s.head[0]+=.25*Math.sin(R*.18)*z,s.head[1]+=-.1*z}else s.head[1]+=-.25;break}case"punch":case"place":{let i=n.n??1,R=n.every??8,p=n.crouch??0;if(p>0){let M=N(e,10,(i-1)*R+V,10);_(1.05*p*M,M),r(0,.28*p*M)}break}default:break}}if(!w)for(let n of I){let e=c-n.f,g=n.amt??1,v=n.len??0,V=n.side??"r";switch(n.kind){case"curl":{let h=n.ein??0,f=n.eout??16,H=(h>0?N(e,h,v,f):e<=v?1:1-C((e-v)/f))*g,i=U(fe((e-v)/(f+12)))*g;if(H<=.001&&i<=.001)break;let R=Math.sin((c+3)*.21)*.03;a("rl",[-2.25-R,.12,.06,2.25+R],H),a("ll",[-2.25-R,-.12,-.06,2.25+R],H),a("r",[-.55,-.45,.1,-1.35],H),a("l",j([-.55,-.45,.1,-1.35]),H),r(.01*H,(.42+R)*H),s.head[1]+=.42*H,a("r",[-2.55,.1,.55,-.15],i),a("l",j([-2.55,.1,.55,-.15]),i),y("rl",[-.2*i,0,.1*i,0],i),y("ll",[-.2*i,0,-.1*i,0],i),r(.01*i,-.12*i),s.head[1]+=-.3*i;break}case"kick":{let h=n.every??8,f=N(e,4,v||24,6)*g;if(f<=0)break;let H=.5+.5*Math.sin(2*Math.PI*e/h),i=.5+.5*Math.sin(2*Math.PI*e/h+Math.PI);y("rl",[-.55*H,0,.04,.9*(1-H)],f),y("ll",[-.55*i,0,-.04,.9*(1-i)],f),y("r",[-.25*i,0,.12*i,-.3*i],f),y("l",[-.25*H,0,-.12*H,-.3*H],f),r(.006*Math.sin(4*Math.PI*e/h)*f,0);break}case"wriggle":{let h=N(e,5,v||24,8)*g;if(h<=0)break;let f=Math.sin(e*.62),H=Math.sin(e*.47+1.3);r(.008*Math.abs(H)*h,.04*H*h,.12*f*h,.1*H*h),s.head[0]+=.2*Math.sin(e*.55+.7)*h,s.head[1]+=-.08*h,y("r",[.3*f,0,.25+.2*H,-.3],h),y("l",[-.3*f,0,-.25-.2*H,-.3],h),y("rl",[-.3*Math.max(0,H),0,.05,.4*Math.max(0,-H)],h),y("ll",[-.3*Math.max(0,-H),0,-.05,.4*Math.max(0,H)],h);break}case"fists":{let h=n.every??10,f=N(e,6,v||24,8,1.6)*g,H=U((e+11)/6)*g;if(f<=0&&H<=0)break;a("r",[.25,0,.1,-.4],H),a("l",j([.25,0,.1,-.4]),H);let i=Math.sin(2*Math.PI*e/h),R=Math.sin(2*Math.PI*e/h+Math.PI);a("r",[-1.95-.4*i,-.3,.1,-1.15+.35*i],f),a("l",j([-1.95-.4*R,-.3,.1,-1.15+.35*R]),f),r(.006*Math.abs(i)*f-.01*H,.03*H-.03*f),s.head[1]+=-.12*f;break}case"scream":{let h=N(e,4,v||24,8,2)*g,f=fe((e+10)/8)*(1-C(e/3))*g;if(h<=0&&f<=0)break;a("r",[-.5,0,.25,-1.2],f),a("l",j([-.5,0,.25,-1.2]),f),r(.01*f,-.06*f),s.head[1]+=-.15*f;let H=Math.sin(e*2.1),i=Math.sin(e*1.7+1);a("r",[-2.8+.12*H,.1,.4+.1*i,-.65+.15*H],h),a("l",j([-2.8+.12*i,.1,.4+.1*H,-.65+.15*i]),h),r(.008*H*h,-.1*h,.025*i*h),s.head[1]+=-.4*h,s.head[0]+=.06*i*h;break}case"armsUp":{let h=N(e,6,v||24,8,1.8)*g;if(h<=0)break;let f=Math.sin(e*.5),H=Math.sin(e*.5+1.6);a("r",[-2.7+.12*f,.05,.2,-.2-.15*f],h),a("l",j([-2.7+.12*H,.05,.2,-.2-.15*H]),h),r(.008*Math.abs(f)*h,-.05*h),s.head[1]+=-.32*h;break}case"sneeze":{if(e<-14||e>22)break;let h=fe((e+14)/14)*(1-C(e/2)),f=.25*Math.sin((e+14)/14*Math.PI*3)*h,H=e<0?0:e<3?C(e/3):Math.exp(-(e-3)/5)*Math.cos((e-3)*.6),i=e>=0?1-C((e-10)/12):0;s.head[1]+=(-.38*h+f*.4+.55*H)*g,e>4&&(s.head[0]+=.12*Math.sin(e*.9)*Math.exp(-(e-4)/6)*g),r((.012*h-.012*H)*g,(-.1*h+.22*H)*g),a("r",[-.35,0,.3,-.9],(h+.6*Math.abs(H)*i)*g*.9),a("l",j([-.35,0,.3,-.9]),(h+.6*Math.abs(H)*i)*g*.9);break}case"stomp":{let h=n.side??"r",f=h==="r"?"rl":"ll",H=h==="r"?1:-1;if(e<-12||e>18)break;let i=e<0?C((e+12)/9)*(1-Math.pow(fe((e+3)/3),2)):0,R=e>=0?U(e/8):0,p=N(e,12,4,10)*g;a(f,[-1.5*i+.12*R,0,.05*H,1.7*i],p),a("r",[-.5*i,0,.7*i+.3*R,-.3],p),a("l",j([-.5*i,0,.7*i+.3*R,-.3]),p),r((.03*i-.06*R)*g,(-.08*i+.12*R)*g,.04*H*i*g),s.head[1]+=(.2*R-.1*i)*g;break}case"tumble":{if(e<-6)break;let h=En(n)-n.f,f=C((e-h)/6),H=p=>[-2.4+.6*Math.sin(e*.95+p),0,.6+.35*Math.sin(e*.73+p),-.4],i=e<0?C((e+6)/6):1;a("r",Re(H(0),[-.15,0,1.2,-.15],f),i*g),a("l",j(Re(H(1.9),[-.2,0,1,-.2],f)),i*g);let R=p=>[(-.6+.55*Math.sin(e*.85+p))*(1-f),(p?-.12:.12)*f,p?-.06:.06,(.6+.4*Math.sin(e*.85+p))*(1-f)+.05*f];if(e>=0&&(a("rl",R(0),g),a("ll",R(2.3),g)),e>h){let p=Math.exp(-(e-h)/45);s.head[0]+=.25*Math.sin((e-h)*.18)*p}else s.head[1]+=e<0?-.2*i:.25*Math.sin(e*.5);break}case"carry":{if(!n.target||e>2)break;let h=fe((o.y+.9-n.target[1])/.7),f=N(e,n.ein??10,0,8)*h*g;f>0&&(_(.95*f,f),r(0,.3*f));break}case"careTap":{let h=N(e,16,((n.n??1)-1)*(n.every??18)+v,14)*g;h>0&&r(-.01*h,.12*h,0,0,.03*h);break}case"windup":{let h=N(e,n.ein??8,v||1e9,n.eout??8,1.3)*g;if(h<=0)break;let f=n.side??"r";a(f,f==="r"?[-2.55,.25,.05,-1.1]:j([-2.55,.25,.05,-1.1]),h),r(0,-.06*h,0,(f==="r"?-.18:.18)*h);break}case"land":{let h=n.len??10,f=n.eout??14;if(e<-12||e>h+f+8)break;if(e<0){let A=C((e+12)/6)*g;a("r",[-2.6,0,.4,-.25],A),a("l",j([-2.6,0,.4,-.25]),A),a("rl",[-.3,.04,.05,.55],A),a("ll",[-.22,-.04,-.05,.45],A),s.head[1]+=.25*A;break}let H=Pe(fe(e/3),2.2),i=e>h?C((e-h)/f):0,R=1.25*H*(1-i)*g;_(R,1),r(.03*U((e-h-f*.6)/8)*g,.38*R);let p=Re([-2.6,0,.4,-.25],[-.55,0,.55,-.35],fe(e/4)),M=1-i;a("r",p,M*g),a("l",j(p),M*g),s.head[1]+=(.35*U(e/10)+.15*(1-i))*g;break}case"footTest":{let h=N(e,6,v||24,8)*g;if(h<=0)break;let f=V==="r"?"rl":"ll",H=V==="r"?1:-1,i=Math.max(0,Math.sin(Math.max(0,e)*2*Math.PI/8));a(f,[-.15-.3*i,0,.06*H,.1+.5*i],h),a("r",[-.15,0,.35+.05*Math.sin(e*.3),-.3],h*.9),a("l",j([-.15,0,.35+.05*Math.sin(e*.3+1),-.3]),h*.9),r(0,.08*h,-.05*H*h+.02*Math.sin(e*.25)*h),s.head[1]+=.45*h;break}case"shuffle":{let h=(n.dist??.5)*g;if(e<-6)break;let f=h*C((e+6)/12),H=h*C((e+6)/6),i=h*C(e/6),R=h>0?"ll":"rl",p=h>0?"rl":"ll",M=F=>-Math.atan2(F-f,.75),A=U((e+6)/6),z=U(e/6);if(e<14){let F=1-C((e-8)/6);a(R,[-.1*A,0,M(H),.55*A],F),a(p,[-.1*z,0,M(i),.55*z],F);let q=Math.max(Math.abs(M(H)),Math.abs(M(i)));r(-.75*(1-Math.cos(q))*F,0,-.05*Math.sign(h)*(A-z)),a("r",[0,0,.18+.1*z,-.2],.6*F),a("l",j([0,0,.18+.1*A,-.2]),.6*F)}r(0,0,0,0,0,f);break}case"twitch":{if(e<0||e>16)break;let h=(e<2?C(e/2):Math.exp(-(e-2)/4))*g,f=V==="r"?1:-1;a(V==="r"?"rl":"ll",[-.55,0,.05*f,1.1],h),a("r",[-.4,0,.45,-.7],h),a("l",j([-.4,0,.45,-.7]),h),s.head[1]+=.25*h,r(.03*h,.1*h,.06*f*h);break}case"pump":{let h=N(e,5,v||30,10,1.6)*g;if(h<=0)break;let f=n.every??10,H=n.n??Math.max(1,Math.round((v||30)/f)),i=e>0&&e<H*f?Math.abs(Math.sin(e*Math.PI/f)):0;a("r",[-2.85+.4*i,0,-.5+.1*i,-.15-.55*i],h),a("l",j([-2.85+.4*i,0,-.5+.1*i,-.15-.55*i]),h),_(.12+.18*i,h),s.head[1]+=-.25*h,r(.02*h*(1-i),-.05*h);break}case"bounce":{let h=N(e,4,v||30,8)*g;h>0&&_(.1+.12*Math.abs(Math.sin(e*.32)),h);break}case"sitTap":{let h=n.ein??14,f=n.eout;if(e<-h)break;let H=h>0&&e<0?C((e+h)/h):1;if(f!==void 0&&v&&(H*=f>0?1-C((e-v)/f):e>v?0:1),H<=0)break;S(H,g);let i=C((H-.6)/.4)*g,R=V==="r"?"rl":"ll",p=e>0?Math.max(0,Math.sin(e*2*Math.PI/7)):0;a(R,[-2.3-.12*p,0,.04*(V==="r"?1:-1),2.3+.12*p],i),e>0&&r(.004*Math.sin(e*.18)*H,.01*Math.sin(e*.18)*H);break}case"lookUp":{let h=N(e,n.ein??8,v||30,n.eout??10,1.2)*g;if(h<=0)break;if(n.target){let f=new W.Vector3(0,1.5,0).add(o),H=new W.Vector3(...n.target).sub(f).applyAxisAngle(new W.Vector3(0,1,0),-m);s.look={yaw:Math.atan2(H.x,H.z),pitch:Math.max(-.8,-Math.atan2(H.y,Math.hypot(H.x,H.z))),w:Math.min(1,h)}}else s.head[1]+=-.65*h;r(0,-.07*h);break}case"climb":case"scramble":{let h=N(e,4,v||24,6)*g;if(h<=0)break;let f=n.kind==="scramble",H=n.every??(f?3:4),i=1.4*H;for(let[R,p]of[["ll",0],["rl",H]]){let M=((e-p)%(2*H)+2*H)%(2*H),A=M<i?1-M/i:C((M-i)/(2*H-i));a(R,[f?-.5-.8*A:-.25-.75*A,0,R==="rl"?.05:-.05,f?.8+1.1*A:.4+1*A],h)}r(0,(f?.2:.08)*h),s.head[1]+=-.3*h;break}case"hang":{let h=N(e,4,v||20,4)*g;if(h<=0)break;let f=Math.sin(e*.25)*Math.exp(-Math.max(0,e)/30);a("rl",[.12*f,0,.04,.15+.05*Math.sin(e*.3)],h),a("ll",[.12*f-.05,0,-.04,.2+.05*Math.sin(e*.3+1)],h),r(0,.05*f*h),s.head[1]+=(e>(v||20)-8?.35*C((e-(v||20)+8)/5):-.15)*h;break}case"balance":{let h=N(e,6,v||30,8)*g;if(h<=0)break;let f=.06*Math.sin(e*.21)+.03*Math.sin(e*.53+1);a("r",[-.1,0,1.3-f*2,-.2-.1*Math.sin(e*.3)],h),a("l",j([-.1,0,1.3+f*2,-.2-.1*Math.sin(e*.3+1)]),h),r(0,0,f*h);let H=n.every??14,i=Math.min(H-4,8),R=n.hop??.3;for(let p=0;p<(n.n??0);p++){let M=e-p*H;if(M>=-3&&M<0)_(.35*C((M+3)/3),h*C((M+3)/2));else if(M>=0&&M<i){let A=M/i;r(R*4*A*(1-A)*h,0),a("rl",[-.3*U(A),0,.04,.7*U(A)],h),a("ll",[-.2*U(A),0,-.04,.6*U(A)],h)}else M>=i&&M<i+5&&_(.3*U((M-i)/5),h*U((M-i)/5))}s.head[1]+=.12*h;break}case"crouchRun":{let h=N(e,6,v||30,8)*g;if(h<=0)break;let f=n.crouch??1,H=1.05*f,i=e*.9;a("rl",[-H+.35*Math.sin(i),0,.05,2*H-.3+.35*Math.max(0,Math.cos(i))],h),a("ll",[-H+.35*Math.sin(i+Math.PI),0,-.05,2*H-.3+.35*Math.max(0,Math.cos(i+Math.PI))],h),d(-ze*(1-Math.cos(H))*h),r(.02*Math.abs(Math.sin(i))*h,.6*f*h),a("r",[-.9+.25*Math.sin(i+Math.PI),0,.15,-1.2],h),a("l",j([-.9+.25*Math.sin(i),0,.15,-1.2]),h),s.head[1]+=-.45*f*h;break}case"sniff":{if(!n.target)break;let h=n.len??14,f=n.eout??10;if(e<(n.quick?-4:-12)||e>h+f)break;let H=new W.Vector3(0,1.5,0).applyAxisAngle(new W.Vector3(0,1,0),m).add(o),i=new W.Vector3(...n.target).sub(H).applyAxisAngle(new W.Vector3(0,1,0),-m),R=Math.atan2(i.x,i.z),p=-Math.atan2(i.y,Math.hypot(i.x,i.z));if(!n.quick){let M=(e<0?C((e+12)/3):1-C(e/3))*g,A=0;for(let z of[-9,-6,-3])A+=U((e-z)/2);s.head[1]+=(.21*M+.5*A*M*.12)*(e<0?1:1-C(e/3)),s.headRoll=(s.headRoll??0)+.14*M,r(-.01*A*M,.06*M,0,0,.02*M)}if(e>=(n.quick?-4:0)){let M=n.quick?(e+4)/4:e/2,A=M<1?C(M):1+.16*Math.exp(-(M-1)*1.6)*Math.sin((M-1)*2.2+1.2)-.16*Math.exp(-(M-1)*1.6)*Math.sin(1.2)*0,z=M<1?.18*C(M)*M:.18*Math.exp(-(M-1)*1.4),F=(e>h?1-C((e-h)/f):1)*g;s.look={yaw:R*(Math.min(A,1)+z),pitch:p*(Math.min(A,1)+z*.5),w:Math.min(1,F*Math.min(1,M*1.5+.3))}}break}case"brushSand":{let h=N(e,8,v||40,8)*g;if(h<=0)break;let f=Math.sin(Math.max(0,e)*2*Math.PI/10),H=n.crouch??.5;_(.9*H*h,h),r(0,(.25+.2*H)*h,0,.04*f*h),a(V,V==="r"?[-1.05-.1*Math.abs(f),.38*f,.12,-.55]:j([-1.05-.1*Math.abs(f),.38*f,.12,-.55]),h);let i=V==="r"?"l":"r";a(i,i==="r"?[-.7,0,.2,-.8]:j([-.7,0,.2,-.8]),h*.8),s.head[1]+=.45*h,s.head[0]+=.08*f*h;break}case"ride":{let h=n.ein??6,f=N(e,h,v||1e9,n.eout??8)*g;if(f<=0)break;let H=.04*Math.sin(e*.21);a("rl",[-1.3,.62,.12,1.45+H],f),a("ll",[-1.3,-.62,-.12,1.45-H],f),a("r",[-1.15+H,.1,.42,-.45],f),a("l",j([-1.15-H,.1,.42,-.45]),f),r(0,-.28*f),s.head[1]+=.24*f;break}case"kneel":{let h=N(e,8,v||40,8)*g;if(h<=0)break;let f=.015*Math.sin(e*.18);a("rl",[-1.5,0,.06,1.5],h),a("ll",[.05,0,-.05,1.52],h),r((-(ze/2)*(1-Math.cos(1.5))+f)*h,.12*h),a("r",[-.75+.04*Math.sin(e*.2),0,.12,-.7],h),a("l",j([-.25+.05*Math.sin(e*.2+1),0,.12,-.5]),h),s.head[1]+=.18*h;break}case"backWalk":{let h=N(e,6,v||30,8)*g;if(h<=0)break;let f=V==="l"?1:-1;s.head[0]+=f*.95*h,r(0,-.04*h,0,f*.22*h),a("r",[.2+.05*Math.sin(e*.3),0,.3,-.35],h*.8),a("l",j([.2+.05*Math.sin(e*.3+2),0,.3,-.35]),h*.8),e>=-6&&e<2&&_(.3*U((e+6)/8),h*U((e+6)/8));break}case"trip":{let h=v||34;if(e<-2||e>h+18)break;let f=e<8?C(fe((e+2)/10)):e<h-6?1:1-C(fe((e-(h-6))/18)),H=e>=6&&e<16?Math.sin((e-6)/10*Math.PI)*.08:0;r(-.38*f+H,1.32*f,0,0,.35*f),a("r",[-1.65,.25,.35,-.25],f),a("l",j([-1.65,.25,.35,-.25]),f),a("rl",[.42+.15*H,.12,.12,.48],f),a("ll",[.32-.12*H,-.12,-.12,.56],f),s.head[1]-=.42*f;break}case"duck":{let f=N(e,4,v||40,6)*g;if(f<=0)break;let H=.015*Math.sin(e*.16);_(1.02*f,f),r(H*f,.48*f),a("r",[-.62,.12,.22,-.78],f),a("l",j([-.62,.12,.22,-.78]),f),s.head[1]+=.24*f;break}default:break}}let D=Mn(o,m,l),L=n=>new W.Vector3(n==="r"?-5/16:5/16,1.5-E/16,0).applyMatrix4(D);for(let n of I){if(w)break;if((n.kind==="climb"||n.kind==="scramble"||n.kind==="hang")&&n.target){let Z=c-n.f,$=n.len??(n.kind==="hang"?20:24),re=N(Z,4,$,n.kind==="hang"?4:6)*(n.amt??1);if(re<=0)continue;let J=new W.Vector3(Math.sin(m),0,Math.cos(m)),xe=new W.Vector3(Math.cos(m),0,-Math.sin(m)),pe=new W.Vector3(...n.target);for(let de of["r","l"]){let ee=de==="r"?-1:1,ae=L(de),Y;if(n.kind==="hang")Y=pe.clone().add(xe.clone().multiplyScalar(ee*.22+.015*Math.sin(Z*.2+(ee>0?1:0)))).add(J.clone().multiplyScalar(.06)),Y.y+=.02;else{let ce=n.kind==="scramble",me=n.every??(ce?3:4),Me=n.height!==void 0?n.height/Math.max(1,$):.12,Se=de==="r"?0:me,we=((Z-Se)%(2*me)+2*me)%(2*me),ie=1.4*me,Ge=.2+Me*ie*.5,Ce=Ge-Me*we,ot=0;if(we>=ie){let at=(we-ie)/(2*me-ie);Ce=Ge-Me*ie+Me*ie*C(at),ot=.12*U(at)}Y=o.clone().add(xe.clone().multiplyScalar(ee*(ce?.16:.36))),Y.y=ae.y+Ce,Y.add(J.clone().multiplyScalar(pe.clone().sub(Y).dot(J)-.01-ot))}let ge=Te(D,ae,Y);a(de,ge,re)}continue}if(n.kind==="drink"){let Z=n.len??24,$=c-n.f,re=N($,10,Z,10,1.2)*(n.amt??1);if(re<=0)continue;let J=n.side??"r",xe=J==="r"?1:-1,pe=$>0&&$<Z?Math.sin($*.35):0,de=new W.Vector3(xe*.02,1.36+.04*C($/6)+.01*pe,.5).applyMatrix4(D),ee=Te(D,L(J),de);a(J,[ee[0]-.05*pe,ee[1],ee[2],ee[3]],re),s.head[1]+=(-.38*C($/6)-.05*pe)*re,r(0,-.06*re);continue}if(n.kind==="carry"){let Z=c-n.f,$=n.amt??1,re=n.carry??"high",J=N(Z,n.ein??10,n.len??1e9,n.eout??10)*$;if(J<=0)continue;let xe=Pe(fe(Z/10),1.5),pe=Z>10?Math.sin(Z*.23):0,de=new W.Quaternion().setFromAxisAngle(new W.Vector3(0,1,0),m);for(let ae of["r","l"]){let Y=ae==="r"?-1:1,ge=wn[re],ce=ge[ae],me=new W.Vector3(ce[0],ce[1]+.012*pe,ce[2]).applyMatrix4(D),Me;n.target?Me=new W.Vector3(...n.target).add(new W.Vector3(Y*(re==="twins"?.3:.15),0,0).applyQuaternion(de)):Me=new W.Vector3(Y*.2,.75,.45).applyMatrix4(D);let Se=Z<0?Me:Me.clone().lerp(me,xe),we=Te(D,L(ae),Se);a(ae,[we[0],we[1],we[2],we[3]],J)}let ee=Z<0?0:C(Z/8)*J;re==="high"?(s.head[1]+=-.45*ee,r(0,-.05*ee)):re==="arms"?s.head[1]+=.28*ee:(s.head[1]+=.22*ee,s.head[0]+=.35*Math.sin(Math.max(0,Z-6)*.09)*ee);continue}if(n.kind==="careTap"&&n.target){let Z=c-n.f,$=n.amt??1,re=n.side??"r",J=n.len??0,xe=n.n??1,pe=n.every??18,de=N(Z,16,(xe-1)*pe+J,14);if(de<=0)continue;let ee=re==="r"?1:-1,ae=0,Y=0;for(let we=0;we<xe;we++){let ie=Z-we*pe,Ge=we===xe-1,Ce=0;ie>=-5&&ie<0?Ce=Math.pow((ie+5)/5,1.6):ie>=0&&(Ge||ie<3)?Ce=1:!Ge&&ie>=3&&ie<pe-5&&(Ce=1-C((ie-3)/Math.max(1,pe-9))),ae=Math.max(ae,Ce),n.skid&&ie>=0&&ie<14&&(Y=Math.max(Y,C(ie/3)*(1-C((ie-6)/8))))}let ge=new W.Vector3(...n.target);Y>0&&ge.add(new W.Vector3(-ee*.2*Y,.12*Y,-.12*Y).applyAxisAngle(new W.Vector3(0,1,0),m));let ce=Te(D,L(re),ge),me=[-.4*$,.1*ee*$,0,-.85*$];a(re,[ce[0]+me[0]*(1-ae)+.25*Y,ce[1]+me[1]*(1-ae),ce[2],ce[3]+me[3]*(1-ae)-.3*Y],de);let Me=new W.Vector3(0,1.5,0).applyMatrix4(D),Se=ge.clone().sub(Me).applyMatrix4(new W.Matrix4().extractRotation(D).invert());s.look={yaw:Math.atan2(Se.x,Se.z),pitch:-Math.atan2(Se.y,Math.hypot(Se.x,Se.z)),w:Math.min(1,de)*.95},s.head[1]+=-.12*Y,r(0,-.05*Y,0,0,-.03*Y);continue}if(n.kind==="patChest"||n.kind==="lookHands"||n.kind==="palms"){let Z=c-n.f,$=n.amt??1,re=n.len??(n.kind==="lookHands"?30:20),J=N(Z,n.ein??6,re,n.eout??8,n.kind==="palms"?1.4:0)*$;if(J<=0)continue;let xe=new W.Vector3(0,1.5,0).applyMatrix4(D),pe=new W.Matrix4().extractRotation(D).invert(),de=(ee,ae)=>{let Y=ee.clone().sub(xe).applyMatrix4(pe);s.look={yaw:Math.atan2(Y.x,Y.z),pitch:-Math.atan2(Y.y,Math.hypot(Y.x,Y.z)),w:Math.min(1,ae)}};if(n.kind==="patChest"){let ee=n.side??"r",ae=ee==="r"?-1:1,Y=n.n??3,ge=re/Y,ce=Z>0&&Z<re?Math.abs(Math.sin(Math.PI*Z/ge)):1,me=new W.Vector3(ae*.06,1.2+.02*ce,.16+.09*ce).applyMatrix4(D);a(ee,Te(D,L(ee),me),J),s.head[1]+=.35*J}else if(n.kind==="lookHands"){let ee=new W.Vector3(-.28,1.32+.03*Math.sin(Z*.2),.4).applyMatrix4(D),ae=new W.Vector3(.28,1.32+.03*Math.sin(Z*.2+2),.4).applyMatrix4(D),Y=Te(D,L("r"),ee),ge=Te(D,L("l"),ae);a("r",[Y[0],Y[1]+.15*Math.sin(Z*.17),Y[2],Y[3]],J),a("l",[ge[0],ge[1]-.15*Math.sin(Z*.17+1),ge[2],ge[3]],J);let ce=14,me=Math.max(0,Z)%(2*ce),Me=C((me-ce*.85)/3)*(1-C((me-2*ce*.92)/2));de(ee.clone().lerp(ae,Me),J*.95)}else{let ee=.02*Math.sin(Z*.5),ae=new W.Vector3(-.46+ee,1.36,.34).applyMatrix4(D),Y=new W.Vector3(.46-ee,1.36,.34).applyMatrix4(D);a("r",Te(D,L("r"),ae),J),a("l",Te(D,L("l"),Y),J),s.head[1]+=-.05*J,r(0,-.03*J)}continue}if(!["punch","place","knock","press","bell","mine"].includes(n.kind)||!n.target)continue;let e=c-n.f,g=n.amt??1,v=n.side??"r",V=n.len??0,h=n.kind==="knock"||n.kind==="press",f=n.n??(n.kind==="knock"?3:1),H=n.every??(h?5:8),i=h?4:n.kind==="place"?5:6,R=N(e,i+4,(f-1)*H+V,10);if(R<=0)continue;let p=new W.Vector3(...n.target),M=Te(D,L(v),p,v),A=v==="r"?1:-1,z=n.kind==="mine"?[-1.6*g,.25*A*g,0,-1.1*g]:n.kind==="punch"||n.kind==="bell"?[-.95*g,.22*A*g,0,-1*g]:n.kind==="place"?[-.8*g,.18*A*g,0,-.9*g]:n.kind==="knock"?[-.12,0,0,-.95]:[-.08,0,0,-.7],F=0,q=0;for(let Z=0;Z<f;Z++){let $=e-Z*H,re=Z===f-1,J=0;$>=-2.5&&$<0?J=Math.pow($/2.5+1,2):$>=0&&(re||$<1.5)?J=1:!re&&$>=1.5&&$<H-2.5&&(J=1-C(($-1.5)/Math.max(1,H-4))),F=Math.max(F,J),$>=0&&$<3&&(q=Math.max(q,U($/3)))}let ne=[M[0]+z[0]*(1-F)+.08*q,M[1]+z[1]*(1-F),M[2],M[3]+z[3]*(1-F)];a(v,ne,R);let le=h?0:U(Math.max(0,(e-(f-1)*H)%H/5));r(0,(h?.02:.06)*F*R,0,(-.2*A*(1-F)*(h?.2:1)+.07*A*le)*R);let Lt=new W.Vector3(0,1.5,0).applyMatrix4(D),We=p.clone().sub(Lt).applyMatrix4(new W.Matrix4().extractRotation(D).invert());s.look={yaw:Math.atan2(We.x,We.z),pitch:-Math.atan2(We.y,Math.hypot(We.x,We.z)),w:Math.min(1,R)*.85}}B.r>0&&(s.r[0]+=-.31*B.r,s.rE+=-.12*B.r),B.l>0&&(s.l[0]+=-.31*B.l,s.lE+=-.12*B.l),u.r>0&&(k("r",[T.r[0],T.r[1],T.r[2]],1,T.r[3]),s.rW=u.r),u.l>0&&(k("l",[T.l[0],T.l[1],T.l[2]],1,T.l[3]),s.lW=u.l),(u.rl>0||u.ll>0)&&(s.rLeg=[T.rl[0],T.rl[1],T.rl[2]],s.lLeg=[T.ll[0],T.ll[1],T.ll[2]],s.rKn=T.rl[3],s.lKn=T.ll[3],s.legW=Math.max(u.rl,u.ll));let K=t.map(n=>{if(n.kind!=="pose")return 0;let e=c-n.f,g=n.ein??6,v=n.eout??8,V=n.len??0;return(e<0?C((e+g)/g):1)*(e>V?1-C((e-V)/v):1)*(n.amt??1)}),X=K.reduce((n,e)=>n+e,0),O=X>1?1/X:1;t.forEach((n,e)=>{let g=K[e]*O,v=n.joints;if(!(g<=0||!v)){k("r",v.r_arm??[0,0,0],g,v.r_elbow??0),k("l",v.l_arm??[0,0,0],g,v.l_elbow??0);for(let V=0;V<3;V++)s.rLeg[V]+=(v.r_leg?.[V]??0)*g,s.lLeg[V]+=(v.l_leg?.[V]??0)*g;s.rKn+=(v.r_knee??0)*g,s.lKn+=(v.l_knee??0)*g,s.legW=Math.min(1,s.legW+g),v.head&&(s.head[0]+=v.head[0]*g,s.head[1]+=v.head[1]*g)}});for(let n of t){let e=c-n.f,g=n.amt??1,v=n.side??"r",V=n.len??0,h=n.kind==="nod"?(Math.max(1,n.n??1)-1)*Math.max(4,n.every??12)+Math.max(4,n.len||10):V;if(!(w||n.kind==="pose"||n.kind==="expr"||n.kind==="badge"||e<-14||e>h+16)){if(n.kind==="tap"||n.kind==="reach"||n.kind==="point"){let f=n.target?new W.Vector3(...n.target):L(v).add(new W.Vector3(0,0,1).applyAxisAngle(new W.Vector3(0,1,0),m)),H=Te(D,L(v),f,v),i=n.kind==="tap"?7:9,R=e<-i?C((e+i+5)/5)*(1-C((e+i)/3)):0,p=e<-i?0:e<0?Pe((e+i)/i,n.kind==="tap"?1.2:1.7):1;e>=V&&(p*=1-C((e-V)/(n.kind==="tap"?9:12)));let M=Math.max(p,R)*g;k(v,[H[0]*p*g+.35*R*g,H[1]*p*g,0],M,M>0?(-.75*R+Math.min(-.05,H[3])*p)*g/M:0),n.kind==="tap"&&e>=0&&e<5&&(s[v][0]+=Math.sin(e/5*Math.PI)*.12*g),n.kind==="point"&&(s.head[1]+=-.05*p*g)}else if(n.kind==="wave"){let f=C((e+6)/6)*(1-C((e-V)/8));k(v,[-2.4*f*g,0,(v==="r"?-1:1)*(.25+Math.sin(e*.55)*.2)*f*g],f*g,-.45-Math.sin(e*.55)*.3)}else if(n.kind==="talk"){let f=C((e+5)/5)*(1-C((e-V)/8));k("r",[(-.25-.12*Math.sin(e*.31))*f*g,-.2*f*g,.1*f*g],f*.8*g,-.85-.3*Math.sin(e*.31+.6)),k("l",[(-.18-.12*Math.sin(e*.27+1.7))*f*g,.2*f*g,-.1*f*g],f*.8*g,-.7-.3*Math.sin(e*.27+2.3)),s.head[1]+=Math.sin(e*.4)*.06*f*g}else if(n.kind==="lift"){let f=(e<0?Pe((e+8)/8,1.3):1)*(e<-8?0:1)*(1-C((e-V)/10));k("r",[-.75*f*g,-.35*f*g,0],f*g,-1.35),k("l",[-.75*f*g,.35*f*g,0],f*g,-1.35)}else if(n.kind==="shrug"){let f=C((e+5)/5)*(1-C((e-Math.max(V,10))/8));k("r",[-.15*f*g,-.5*f*g,.35*f*g],f*g,-1.3),k("l",[-.15*f*g,.5*f*g,-.35*f*g],f*g,-1.3),s.head[0]+=.12*f*g,s.head[1]+=-.05*f*g}else if(n.kind==="headDrop"){let f=(e<0?0:Pe(e/8,1))*(1-C((e-Math.max(V,12))/14));s.head[1]+=.55*f*g}else if(n.kind==="nod"){let f=Math.max(1,n.n??1),H=Math.max(4,n.every??12),i=Math.max(4,V||10),R=(f-1)*H+i;if(e>R+14)continue;let p=e<0?0:1-C((e-R)/12);if(p<=0)continue;let M=0;for(let A=0;A<f;A++){let z=e-A*H;z>=0&&z<=i&&(M=Math.max(M,Math.sin(z/i*Math.PI)))}s.head[1]+=M*.42*p*g}else if(n.kind==="doubleTake"){let f=C(e/5)*(1-C((e-5)/5))*.45,H=e<12?0:Pe((e-12)/5,2.2)*(1-C((e-12-Math.max(V,18))/10))*.75,i=v==="r"?-1:1;s.head[0]+=i*(f+H)*g,s.head[1]+=-.08*H*g}else if(n.kind==="golemSmash"){let f=n.n??2,H=n.every??18;for(let i=0;i<f;i++){let R=e-i*H;if(R<-5||R>13)continue;let p=R<0?C((R+5)/5)*.25:R<5?Pe(R/5,1.35):1-C((R-5)/8),M=Math.max(0,Math.min(1.2,p))*g;k("r",[-2.25*M,.12*M,-.08*M],Math.min(1,M),-.35*M),k("l",[-2.25*M,-.12*M,.08*M],Math.min(1,M),-.35*M),r(-.08*M,(R>=0&&R<6?-.16:.1)*M,0,(i%2===0?1:-1)*.14*M)}}else if(n.kind==="crouch"){let f=Math.max(V,12),H=C((e+4)/4)*(1-C((e-f)/6)),i=n.n&&n.n>1?Math.max(.08,.54+.46*Math.sin(e/f*Math.PI*n.n*2)):1,R=H*i*g;s.sneak=Math.max(s.sneak??0,R)}}}return s};var xn=t=>Math.max(0,Math.min(1,t)),gt=(t,c)=>{let o=0;for(let m of t??[]){if(m.kind!=="headShake")continue;let E=m.len??18,w=m.n??3,s=(m.amt??32)*Math.PI/180,k=(c-m.f)/E;if(k<0||k>1)continue;let T=xn(k*5)*(1-.45*k),u=k>.8?1-(k-.8)/.2:1;o+=Math.sin(k*w*Math.PI*2)*s*T*u}return o},Mt=(t,c)=>c?[.1*Math.sin(t*.33),.06+.04*Math.sin(t*.66)]:[.03*Math.sin(t*.05),0];import*as ye from"three";var ue=(t,c)=>{let o=Math.sin(t*127.1+c*311.7)*43758.5453;return o-Math.floor(o)};var Ae=t=>{let c=Math.max(0,Math.min(1,t));return c*c*(3-2*c)},De=(t,c=1.6)=>{let o=Math.max(0,Math.min(1,t))-1;return 1+o*o*((c+1)*o+c)},_e=t=>t<=0||t>=1?0:Math.sin(t*Math.PI),xt=t=>Math.max(0,Math.min(1,t)),oe=(t,c,o,m)=>t<-c?0:t<0?c>0?Ae((t+c)/c):1:t<=o?1:m>0?1-Ae((t-o)/m):0,Ve=1e9,wt=20/30,Ze=t=>{let c=new ye.Color(t);return[c.r,c.g,c.b]},te=(t,c)=>(t??[]).filter(o=>c.includes(o.kind)).sort((o,m)=>o.f-m.f),yt=(t,c,o,m,E,w,s,k,T={})=>{let u={glow:T.glowing??0,glowPx:4,tag:T.tag?{text:T.tag,size:T.tagSize??1,k:1}:null,captain:!!T.captain,wool:null,opacity:T.opacity??1,motes:[],faceLight:0,hands:{r:null,l:null},block:0,flash:0,totem:0,root:null,rear:null,body:{dy:0,pitch:0,roll:0,yaw:0,fwd:0},look:null,crossbow:-1,armed:t.arms!=="crossed",aim:0,charge:0,pull:0,recoil:0,attack:-1,cast:0,bite:-1,stun:0,stunTicks:0,roar:0,rush:0,vexCharge:0,wave:0,waveT:0},a=c??[],y=t.rig;for(let l of te(a,["glowing"])){let r=oe(o-l.f,l.ein??4,l.len??Ve,l.eout??6)*(l.amt??1);(r>0||o>=l.f)&&(u.glow=Math.max(o>=l.f+(l.len??Ve)?0:u.glow,r),l.px&&(u.glowPx=l.px))}for(let l of te(a,["tag"])){let r=o-l.f;if(r<0)continue;let b=l.len!==void 0?oe(r,0,l.len,4):1;u.tag=b>0?{text:l.text??T.tag??"Barry",size:l.size??T.tagSize??1,k:Math.min(De(r/5,2.2),1.08)*b}:null}for(let l of te(a,["captain"]))o>=l.f&&(u.captain=l.amt!==0);for(let l of te(a,["phase"]))u.opacity*=1-(l.amt??.65)*oe(o-l.f,l.ein??6,l.len??0,l.eout??6);if(t.slots?.some(l=>l.tex==="entity/sheep/sheep_wool")){let l=null;for(let r of te(a,["wool"])){let b=Ze(r.color??"#ffffff"),d=o-r.f,_=r.ein??0;if(d<0)break;let P=l??[1,1,1],S=_>0?Ae(d/_):1;l=[P[0]+(b[0]-P[0])*S,P[1]+(b[1]-P[1])*S,P[2]+(b[2]-P[2])*S],_>0&&Et(u.motes,o,r.f-4,_+14,Ze("#c08a3a"),E+r.f,.6,1.3,14)}u.wool=l}if(y==="illager"){let l=te(a,["swing"]),r=te(a,["cast"]);for(let b of te(a,["cross"]))oe(o-b.f,0,b.len??Ve,0)>0&&(u.armed=!1);if(t.arms==="crossbow"){let b=4;for(let d of te(a,["charge","fire"])){let _=o-d.f;if(_<0)break;if(d.kind==="fire")b=0;else{let P=d.len??37.5,S=_/P;b=S<.58?1:S<1?2:S<1.12?3:4}}u.crossbow=b;for(let d of te(a,["aim"]))if(u.aim=Math.max(u.aim,oe(o-d.f,d.ein??6,d.len??Ve,d.eout??8)*(d.amt??1)),d.target){let _=oe(o-d.f,d.ein??6,d.len??Ve,d.eout??8);_>0&&(u.look={at:d.target,w:_})}for(let d of te(a,["charge"])){let _=o-d.f,P=d.len??37.5,S=oe(_,4,P,6);S>u.charge&&(u.charge=S,u.pull=xt(_/P))}for(let d of te(a,["fire"])){let _=o-d.f;if(u.aim=Math.max(u.aim,oe(_,5,3,10)),u.recoil=Math.max(u.recoil,_>=0&&_<6?Math.exp(-_/2.2)*(_<1?_:1):0),d.target){let P=oe(_,5,3,10);P>(u.look?.w??0)&&(u.look={at:d.target,w:P})}}}for(let b of l){let d=b.n??1,_=b.every??12;for(let P=0;P<d;P++){let S=(o-(b.f+P*_-4.5))/9;S>=0&&S<1&&(u.attack=S)}if(b.target){let P=oe(o-b.f,6,(d-1)*_+4,8);P>0&&(u.look={at:b.target,w:P})}}for(let b of r){let d=o-b.f,_=b.len??30,P=oe(d,5,_,6);P>0&&(u.cast=Math.max(u.cast,P),u.armed=!0);let S=Ze(b.color??"#b3b3cc");if(d>-2&&d<_+16)for(let I of[1,-1])yn(u.motes,o,b.f,_,S,E+b.f+I*7,I,k);b.target&&P>0&&(u.look={at:b.target,w:P})}u.body.roll+=Math.sin(m*.045+E)*.018,u.body.dy+=Math.sin(m*.13+E)*.004*k,u.body.pitch+=Math.sin(m*.11+E+1)*.01}if(y==="ravager"){for(let l of te(a,["bite"])){let r=l.n??1,b=l.every??15;for(let d=0;d<r;d++){let _=10-(o-(l.f+d*b-7.5))*wt;_>0&&_<=10&&(u.bite=_)}if(l.target){let d=oe(o-l.f,8,(r-1)*b+4,8);d>0&&(u.look={at:l.target,w:d})}}for(let l of te(a,["stun"])){let r=o-l.f,b=l.len??60,d=oe(r,3,b,8);if(d>u.stun&&(u.stun=d,u.stunTicks=Math.max(0,(b-r)*wt)),r>=0&&r<b+4){let _=r<b?1:1-(r-b)/4;for(let P=0;P<4;P++){let S=r*.22+P/4*Math.PI*2;u.motes.push({p:[Math.cos(S)*.42+Math.sin(r*.37)*.04,2.55+.06*Math.sin(S*2),1.15+Math.sin(S)*.42],s:.11*_*(.85+.15*Math.sin(r*.9+P)),g:1,c:P%2?[.498,.514,.573]:[.6,.62,.68]})}}}for(let l of te(a,["roar"])){let r=o-l.f,b=l.len??30,d=oe(r,6,b,10);u.roar=Math.max(u.roar,d),d>0&&(u.rear={pitch:-.2*d*(r>=0?1+.08*Math.sin(r*.5):De((r+6)/6,1.8)),py:0,pz:-1.125})}for(let l of te(a,["charge"]))u.rush=Math.max(u.rush,oe(o-l.f,l.ein??6,l.len??Ve,l.eout??8))}if(y==="vex"){for(let l of te(a,["charge"]))u.vexCharge=Math.max(u.vexCharge,oe(o-l.f,l.ein??4,l.len??Ve,l.eout??6));u.body.dy+=(Math.sin(m*.15+E)*.06+Math.sin(m*.41+E*2)*.015)*k,u.body.roll+=Math.sin(m*.11+E)*.06,u.body.pitch+=Math.sin(m*.17+E)*.04}if(y==="villager"){for(let l of te(a,["wave"])){let r=o-l.f,b=oe(r,5,l.len??24,8);b>u.wave&&(u.wave=b,u.waveT=r)}if(u.wave>0){let l=Math.abs(Math.sin(u.waveT*.45));u.body.dy+=.05*l*u.wave*k,u.body.roll+=.06*Math.sin(u.waveT*.45)*u.wave}u.root=kn(a,o,w,s,k),u.root&&u.wave>0&&(u.root.hip[1]+=.03*Math.abs(Math.sin(u.waveT*.45))*u.wave*k)}if(y==="humanoid"){let l=(b,d)=>{let _=u.hands[b];(!_||d.k>=_.k)&&(u.hands[b]=d)},r=b=>b.includes("shield")?"shield":/(sword|_axe|pickaxe|shovel|_hoe)$/.test(b)?"handheld":"generated";for(let b of te(a,["hold"])){if(!b.item)continue;let d=o-b.f,_=oe(d,b.ein??4,b.len??Ve,b.eout??4);_>0&&l(b.side??(b.item.includes("shield")?"l":"r"),{key:b.item,kind:r(b.item),k:Math.min(1.06,d<0?De((d+(b.ein??4))/(b.ein??4),2):1)*(d>(b.len??Ve)?_:1)})}for(let b of te(a,["drink"])){let d=o-b.f,_=b.len??24,P=oe(d,10,_,3);P>0&&l(b.side??"r",{key:"item/ominous_bottle",kind:"generated",k:d<-6?De((d+10)/4,2):P}),u.faceLight=Math.max(u.faceLight,oe(d,4,_+6,18)*(.85+.15*Math.sin(d*.5))),d>-2&&d<_+40&&Et(u.motes,o,b.f,_+22,Ze("#8a3fd1"),E+b.f,.5,2,20,!0)}for(let b of te(a,["block","clank"])){let d=o-b.f,_=b.kind==="clank"?6:b.len??20,P=oe(d,b.ein??4,_,b.eout??8);if(P>0&&(u.block=Math.max(u.block,P),l(b.side??"l",{key:"entity/shield/shield_base_nopattern",kind:"shield",k:1})),b.kind==="clank"&&d>=0&&d<10){u.flash=Math.max(u.flash,Math.exp(-d/2.5));let S=(b.side??"l")==="l"?1:-1;for(let I=0;I<8;I++){let B=d/(6+ue(E+b.f,I)*4);if(B>=1)continue;let D=ue(E+b.f,I+20)*Math.PI*2,L=.3+.4*ue(E+b.f,I+40);u.motes.push({p:[S*.32+Math.cos(D)*L*B,1.2+Math.sin(D)*L*B*.8,.62+.25*B],s:.06*(1-B),g:1,c:I%3?[1,.93,.6]:[1,1,1]})}}}for(let b of te(a,["totem"])){let d=o-b.f,_=b.len??30;if(oe(d,8,_,8)>0&&l(b.side??"l",{key:"item/totem_of_undying",kind:"generated",k:d<-4?De((d+8)/4,2):1}),u.totem=Math.max(u.totem,oe(d,2,_,8)*(.9+.1*Math.sin(d*.6))),d>=0&&d<_+20){let S=(b.side??"l")==="l"?1:-1;for(let I=0;I<22;I++){let B=ue(E+b.f,I)*Math.min(_,24),D=12+ue(E+b.f,I+30)*10,L=(d-B)/D;if(L<0||L>1)continue;let K=ue(E+b.f,I+60)*Math.PI*2,X=.35+.5*ue(E+b.f,I+90);u.motes.push({p:[S*.38+Math.cos(K)*X*L,2.35+.7*L-.5*L*L,.25+Math.sin(K)*X*L],s:.07*(1-L*L),g:1,c:I%2?[.45,.95,.3]:[1,.92,.35]})}}}u.root=Tn(a,o,k)}return u},Et=(t,c,o,m,E,w,s,k,T,u=!1)=>{for(let a=0;a<T;a++){let y=o+ue(w,a)*Math.max(1,m-10),l=14+ue(w,a+50)*10,r=(c-y)/l;if(r<0||r>1)continue;let b=ue(w,a+100)*Math.PI*2+(u?r*3.2:r*.8),d=s*(.8+.4*ue(w,a+150))*(u?1-.3*r:1),_=.75+.25*ue(w,a+200);t.push({p:[Math.cos(b)*d,.2+(k-.2)*(.25*ue(w,a+250)+.75*r),Math.sin(b)*d],s:.085*(r<.2?r/.2:1-((r-.2)/.8)**2),g:1,c:[E[0]*_,E[1]*_,E[2]*_]})}},yn=(t,c,o,m,E,w,s,k)=>{for(let T=0;T<10;T++){let u=o-2+ue(w,T)*Math.max(1,m),a=10+ue(w,T+30)*8,y=(c-u)/a;if(y<0||y>1)continue;let l=(ue(w,T+60)-.5)*.25,r=(ue(w,T+90)-.5)*.25;t.push({p:[s*(.62+.15*y)+l,2+.55*y,.05+r],s:.075*(1-y*y),g:1,c:E})}},kn=(t,c,o,m,E)=>{let w=L=>Math.max(0,L.ein??8),s=te(t,["bed"]).filter(L=>L.target&&c>=L.f-w(L)/2).pop();if(!s||!s.target)return null;let k=new ye.Vector3(...s.target),u=(s.to?new ye.Vector3(...s.to):k.clone().add(new ye.Vector3(Math.sin(m),0,Math.cos(m)))).clone().sub(k).setY(0).normalize(),a=Math.atan2(u.x,u.z),y=m-a;y=Math.atan2(Math.sin(y),Math.cos(y));let l=3.6/16*E,b=k.clone().addScaledVector(u,.02).clone().addScaledVector(u,(10/16+.75)*E).setY(k.y+l),d=te(t,["sitUp"]).filter(L=>L.f>=s.f&&c>=L.f-(L.ein??10)).pop(),_=d?De((c-(d.f-(d.ein??10)))/(d.ein??10),1.3):0,P=b.clone().addScaledVector(u,.04*Math.min(1,_)),S={hip:P.toArray(),pitch:-Math.PI/2*(1-_),yaw:a,legRel:0,squash:0,floor:k.y,lie:1-Math.min(1,_),own:!0};S.legRel=-Math.PI/2-S.pitch,d||(S.pitch+=Math.sin(c*.09)*.012);let I=w(s),B=I>0?(c-(s.f-I/2))/I:1;if(!d&&B<1){let L=new ye.Vector3(o[0],o[1]+.75*E,o[2]),K=_e(B/.35),X=Ae((B-.15)/.85),O=L.clone().lerp(b,X);O.y-=.07*E*K,S={hip:O.toArray(),pitch:.2*K-Math.PI/2*X,yaw:a+y*(1-Ae(B*1.6)),legRel:-.6*_e(X),squash:0,floor:k.y,lie:X,own:!0}}else if(!d&&I>0){let L=(c-(s.f+I/2))/7;if(L>0&&L<1){let K=Math.sin(L*Math.PI)*(1-L);S.hip[1]+=.035*E*K,S.pitch+=.07*K}}let D=te(t,["jumpOut"]).filter(L=>L.f>=s.f).pop();if(D){let L=D.len??12,K=(c-(D.f-L))/L;if(K>=0){if(K>=1+8/L)return null;let X=Ae(Math.min(1,K)),O=new ye.Vector3(o[0],o[1]+.75*E,o[2]),n=P.clone().lerp(O,X);n.y+=.55*E*_e(Math.min(1,K))-(K>1?.06*E*_e((K-1)*L/8):0);let e=K>1?_e((K-1)*L/8):0;S={hip:n.toArray(),pitch:.12*_e(Math.min(1,K)),yaw:a+y*Ae(K*1.4),legRel:-Math.PI/2*(1-Ae(K*1.6))+.3*_e(K),squash:e,floor:o[1],lie:0,own:!0}}}return S},Tn=(t,c,o)=>{let m=te(t,["throw"]).filter(b=>b.from&&b.to&&c>=b.f).pop();if(!m||!m.from||!m.to)return null;let E=m.len??16,w=c-m.f,s=xt(w/E),k=m.height??1.5,T=(4/16+.01)*o,u=new ye.Vector3(m.from[0],m.from[1]+.75*o,m.from[2]),a=new ye.Vector3(m.to[0],m.to[1]+T,m.to[2]),y=u.clone().lerp(a,s);y.y+=k*4*s*(1-s);let l=w-E,r=w<=E?-(Math.PI/2)*Ae(s*1.15)-.25*_e(s):-Math.PI/2+.1*_e(l/6)*Math.exp(-l/10);return l>0&&(y.y+=.07*o*_e((l-1)/7)),{hip:y.toArray(),pitch:r,yaw:Math.atan2(u.x-a.x,u.z-a.z),legRel:0,squash:l>=0?_e(l/6):0,floor:m.to[1],lie:Ae(s)}},Rn=(t,c)=>Math.max(-c,Math.min(c,t)),kt=(t,c,o,m,E,w)=>{let s=k=>c.get(k);if(t.rig==="illager"){let k=s("arms"),T=s("right_arm"),u=s("left_arm"),a=s("head");k&&(k.visible=!o.armed,k.rotation.x+=Math.sin(m*.1+E)*.03),T&&(T.visible=o.armed),u&&(u.visible=o.armed);let y=a?.rotation.y??0,l=a?.rotation.x??0,r=Math.cos(m*.09)*.05+.05,b=Math.sin(m*.067)*.05;if(T&&u&&o.armed){let P,S;if(t.arms==="crossbow"){P=[-.95+b,-.35,.05],S=[-1.05-b,.6,-.05];let I=[[-Math.PI/2+l+.1,-.3+y,0],[-1.5+l,.6+y,0]],B=o.pull,D=[[-.97,-.8,0],[-.97+(-Math.PI/2+.97)*B,.4+.45*B,0]],L=(K,X,O)=>[K[0]+(X[0]-K[0])*O,K[1]+(X[1]-K[1])*O,K[2]+(X[2]-K[2])*O];P=L(L(P,I[0],o.aim),D[0],o.charge),S=L(L(S,I[1],o.aim),D[1],o.charge),P[0]-=.28*o.recoil,S[0]-=.24*o.recoil,P[0]+=Math.sin(m*.12+E)*.015,S[0]+=Math.sin(m*.12+E+.4)*.015}else if(t.arms==="axe"||o.cast<=0){let I=o.attack>=0?o.attack:0,B=Math.sin(I*Math.PI),D=Math.sin((1-(1-I)*(1-I))*Math.PI);P=[-1.8849558+Math.cos(m*.09)*.15+B*2.2-D*.4,Math.PI/20,0],S=[Math.cos(m*.19)*.5+B*1.2-D*.4,-Math.PI/20,0],P[2]+=r,S[2]-=r,P[0]+=b,S[0]-=b}else P=[0,0,0],S=[0,0,0];if(o.cast>0){let I=o.cast,B=[Math.cos(m*.6662)*.25,0,2.3561945],D=[Math.cos(m*.6662)*.25,0,-2.3561945];P=[P[0]+(B[0]-P[0])*I,P[1]*(1-I),P[2]+(B[2]-P[2])*I],S=[S[0]+(D[0]-S[0])*I,S[1]*(1-I),S[2]+(D[2]-S[2])*I]}T.rotation.x+=P[0],T.rotation.y+=P[1],T.rotation.z+=P[2],u.rotation.x+=S[0],u.rotation.y+=S[1],u.rotation.z+=S[2]}let d=s("jacket")?.userData.bend;if(d){let P=w==="idle"?1:.5,S=Math.sin(m*.09+E)*.04*P,I=Math.sin(m*.067+E*1.7)*.025;d.mid.rotation.x=S/2,d.mid.rotation.z=I/2,d.low.rotation.x=S,d.low.rotation.z=I}let _=s("nose");_&&(_.rotation.x+=Math.sin(m*.08+E)*.04),a&&(a.rotation.z+=Math.sin(m*.05+E*2)*.03,o.cast>0&&(a.rotation.x-=.25*o.cast))}if(t.rig==="ravager"){for(let B of c.values()){let D=B.userData.basePos;D?B.position.copy(D):B.userData.basePos=B.position.clone()}let k=s("neck"),T=s("mouth"),u=s("head"),a=s("body"),y=w==="run"||o.rush>.5,l=w!=="idle",r=y?m*.75:l?m*.55:0,b=y?.62:l?.38:0,d=Math.cos(r*.6662)*b,_=Math.cos(r*.6662+Math.PI)*b,P=(B,D)=>{let L=s(B);L&&(L.rotation.x+=D)};P("right_hind_leg",d),P("left_hind_leg",_),P("right_front_leg",_),P("left_front_leg",d);let S=Math.sin(m*.09+E);a&&(a.rotation.x+=S*.012),k&&(k.position.y+=S*.35+(l?Math.abs(Math.sin(r*.6662))*.6:0),k.rotation.x+=S*.02);let I=Math.PI*.01+(.5+.5*Math.sin(m*.07+E))*.04;if(k&&o.bite>=0){let B=o.bite,D=(Math.abs(B%10-5)-2.5)/2.5,L=(1+D)*.5,K=L*L*L*12;k.position.z=-6.5+K,I=B>5?Math.sin((-4+B)/4)*Math.PI*.4:.15707964*Math.sin(Math.PI*B/10)}if(k&&o.stun>0){let B=o.stunTicks/40;k.position.x+=Math.sin(B*10)*3*o.stun,k.rotation.x+=.21991149*o.stun,I+=(Math.PI*.05-I)*o.stun,u&&(u.rotation.z+=Math.sin(m*.3)*.08*o.stun)}o.roar>0&&(I+=(1.15-I)*o.roar,k&&(k.rotation.x-=.5*o.roar),u&&(u.rotation.x-=.15*o.roar,u.rotation.y+=Math.sin(m*1.9)*.06*o.roar),P("right_front_leg",-.35*o.roar),P("left_front_leg",-.25*o.roar),P("right_hind_leg",.18*o.roar),P("left_hind_leg",.18*o.roar)),o.rush>0&&k&&(k.rotation.x+=.32*o.rush,I+=.12*o.rush),T&&(T.rotation.x+=I)}if(t.rig==="vex"){let k=s("body"),T=s("right_arm"),u=s("left_arm"),a=s("right_wing"),y=s("left_wing"),l=s("head"),r=o.vexCharge;k&&(k.rotation.x+=.15707964*(1-r));let b=Math.cos(m*.0959931)*.1;T&&(T.rotation.z+=(Math.PI/5+b)*(1-r)+-.47123888*r,T.rotation.x+=3.6651914*r,T.rotation.y+=.2617994*r),u&&(u.rotation.z+=-(Math.PI/5+b));let d=1.0995574+Math.cos(m*(.8+.25*r))*.28274334;a&&a.rotation.set(.47123888,d,.47123888,"ZYX"),y&&y.rotation.set(.47123888,-d,-.47123888,"ZYX"),l&&r>0&&(l.rotation.x-=.1*r)}if(t.rig==="villager"&&o.wave>0){let k=s("arms"),T=s("head"),u=o.waveT,a=o.wave;k&&(k.rotation.x+=-.95*a+.15*Math.sin(u*.45)*a,k.rotation.z+=.18*Math.sin(u*.45)*a),T&&(T.rotation.z+=.12*Math.sin(u*.45+.6)*a,T.rotation.x-=.12*a)}},Tt=(t,c,o)=>{let m=new ye.Vector3(...o).sub(t).applyAxisAngle(new ye.Vector3(0,1,0),-c);return[Math.atan2(m.x,m.z),-Math.atan2(m.y,Math.hypot(m.x,m.z))]};import*as Ee from"three";var qe=t=>{let c=Math.max(0,Math.min(1,t));return c*c*(3-2*c)},Rt=t=>Math.max(0,Math.min(1,t)),_t=t=>t<=0||t>=1?0:Math.sin(t*Math.PI),Ne=(t,c)=>{let o=Math.sin(t*127.1+c*311.7)*43758.5453;return o-Math.floor(o)},_n=(t,c,o,m)=>t<-c?0:t<0?c>0?qe((t+c)/c):1:t<=o?1:m>0?1-qe((t-o)/m):0,Hn={root:null,motes:[],swing:0,peek:0,peekColor:"#ffd35a"},vn=[[-.75,.125],[-.75,-.125],[1.25,.25],[1.25,-.25],[.75,.25],[.75,-.25]],Be=t=>{let c=0;for(let[o,m]of vn)c=Math.max(c,-(o*Math.cos(t)-m*Math.sin(t)));return c},Ht=4/16+.01,Pn=(t,c,o)=>{let m=t.filter(O=>O.kind==="tumble"&&(O.path?.length??0)>=2&&c>=O.f).pop();if(!m||!m.path)return null;let E=m.path,w=E.length,{fs:s,slamEnd:k,rollStart:T,rollEnd:u}=nt(m),a=m.height??.5,y=.7*2*Math.PI,l=O=>{let n=E[Math.min(O,w-2)],e=E[Math.min(O,w-2)+1];return Math.atan2(e[0]-n[0],e[2]-n[2])},r=O=>O*y,b=(()=>{let O=r(w-1),n=Math.ceil((O-Math.PI/2)/(2*Math.PI));return Math.PI/2+n*2*Math.PI})(),d,_,P,S=0,I,B=0,D=s[w-1];if(c<D){let O=0;for(;O<w-2&&c>=s[O+1];)O++;let n=Rt((c-s[O])/Math.max(1,s[O+1]-s[O])),e=O===0?n*n:n;_=r(O)+(r(O+1)-r(O))*e;let g=new Ee.Vector3(...E[O]),v=new Ee.Vector3(...E[O+1]),V=g.y+(O===0?.75:Be(r(O)))*o,h=v.y+Be(r(O+1))*o;d=g.clone().lerp(v,n),d.y=V+(h-V)*n+a*o*4*n*(1-n)*(O===0?.6:1);let f=Math.max(g.y,v.y)-Math.abs(g.y-v.y)*n+Be(_)*o;d.y<f&&(d.y=f),P=l(O);let H=l(Math.max(0,O-1));O>0&&n<.3&&(P=H+Math.atan2(Math.sin(P-H),Math.cos(P-H))*qe(n/.3)),I=v.y;for(let i=1;i<w;i++)S=Math.max(S,_t((c-s[i]+1)/5))}else if(c<T||!m.to){let O=c-D,n=qe(O/6);_=r(w-1)+(b-r(w-1))*n+.08*Math.sin(O*1.3)*Math.exp(-O/5);let e=new Ee.Vector3(...E[w-1]);d=e.clone(),d.y=e.y+(Be(r(w-1))*(1-n)+Ht*n)*o,P=l(w-2),I=e.y,S=_t((O+1)/6),B=n}else{let O=Rt((c-T)/Math.max(1,u-T)),n=qe(O),e=new Ee.Vector3(...E[w-1]),g=new Ee.Vector3(...m.to);_=b+2*Math.PI*n,d=e.clone().lerp(g,n),d.y=e.y+(g.y-e.y)*n+(O<1?Be(_):Ht)*o,P=Math.atan2(g.x-e.x,g.z-e.z),I=d.y-Be(_)*o,B=O>=1?1:.5}let L=c-m.f,K=u-m.f,X=55*Math.sin(L*.55)*(L<K?1:Math.exp(-(L-K)/18));return{root:{hip:d.toArray(),pitch:_,yaw:P,legRel:0,squash:S,floor:I,lie:B},swing:X}},An=(t,c,o)=>{for(let m of t){if(m.kind!=="sneeze")continue;let E=c-m.f;if(E<0||E>20)continue;let w=m.color?new Ee.Color(m.color):null;for(let s=0;s<12;s++){let k=Ne(m.f,s)*3,T=(E-k)/(14+6*Ne(m.f,s+20));if(T<0||T>=1)continue;let u=Ne(m.f,s+40)*Math.PI*2,a=.25+.35*Ne(m.f,s+60),y=1-Math.pow(1-T,2),l=.78+.18*Ne(m.f,s+80);o.push({p:[Math.cos(u)*a*.6*y,1.6+Math.sin(u)*a*.4*y+.15*T,.36+.9*y],s:.1*(1-T)+.03,g:l,c:w?[w.r*l,w.g*l,w.b*l]:void 0})}}},Sn=(t,c,o)=>{for(let m of t)if(!(m.kind!=="sniff"||m.quick))for(let E=0;E<3;E++){let w=(c-m.f+9-3*E)/7;if(w<0||w>=1)continue;let s=.92,k=1-Math.pow(1-w,2);o.push({p:[.02*Math.sin(E*2.1),1.46+.05*k,.33+.16*k],s:.05*(1-w)+.02,g:s,c:[s,s,s*1.04]})}},vt=(t,c,o)=>{if(!t?.some(w=>w.kind==="tumble"||w.kind==="sneeze"||w.kind==="peek"||w.kind==="sniff"))return Hn;let m={root:null,motes:[],swing:0,peek:0,peekColor:"#ffd35a"},E=Pn(t,c,o);E&&(m.root=E.root,m.swing=E.swing),An(t,c,m.motes),Sn(t,c,m.motes);for(let w of t){if(w.kind!=="peek")continue;let s=c-w.f,k=_n(s,w.ein??8,w.len??1e9,w.eout??10)*(w.amt??1)*(.86+.14*Math.sin(s*.3));k>m.peek&&(m.peek=k,w.color&&(m.peekColor=w.color))}return m};var Pt=.62,At=.81;import*as Oe from"three";var je="entity/chest/normal",St={south:0,north:180,east:270,west:90},Vt=(t=je)=>{let c=(o,m,E,w)=>({tex:t,uv:[o/4,m/4,E/4,w/4]});return[{from:[1,0,1],to:[15,9,15],faces:{down:c(14,19,28,33),up:c(28,19,42,33),north:c(14,42,28,33),south:c(42,42,56,33),west:c(0,42,14,33),east:c(28,42,42,33)}}]},It=(t=je)=>{let c=(o,m,E,w)=>({tex:t,uv:[o/4,m/4,E/4,w/4]});return[{from:[1,9,1],to:[15,14,15],faces:{down:c(14,0,28,14),up:c(28,14,42,0),north:c(14,19,28,14),south:c(42,19,56,14),west:c(0,19,14,14),east:c(28,19,42,14)}},{from:[7,7,15],to:[9,11,16],faces:{up:c(3,1,5,0),down:c(1,0,3,1),south:c(4,5,6,1),west:c(0,5,1,1),east:c(3,5,4,1)}}]};var Vn={skeleton:"entity/skeleton/skeleton",wolf:"entity/wolf/wolf_tame",iron_golem:"entity/iron_golem/iron_golem",villager:"entity/villager/villager",player:"entity/player/wide/steve",player_slim:"entity/player/slim/alex",cow:"entity/cow/temperate_cow",pig:"entity/pig/temperate_pig",sheep:"entity/sheep/sheep",horse:"entity/horse/horse_brown",chicken:"entity/chicken/temperate_chicken",cat:"entity/cat/red",bat:"entity/bat",creeper:"entity/creeper/creeper",zombie:"entity/zombie/zombie",zombie_villager:"entity/zombie_villager/zombie_villager",witch:"entity/witch",pillager:"entity/illager/pillager",vindicator:"entity/illager/vindicator",evoker:"entity/illager/evoker",ravager:"entity/illager/ravager",vex:"entity/illager/vex",zombified_piglin:"entity/piglin/zombified_piglin",piglin:"entity/piglin/piglin",piglin_brute:"entity/piglin/piglin_brute",wandering_trader:"entity/wandering_trader",trader_llama:"entity/llama/creamy"},In=[{id:"player_hero",mob:"player",label:"Player (Hero)",group:"People",tex:"entity/player/wide/server_hero",skin:"wide/server_hero",h:1.8},{id:"player_girl",mob:"player",label:"Player (Girl)",group:"People",tex:"entity/player/wide/itt_girl",skin:"wide/itt_girl",h:1.8},{id:"player_kid",mob:"player",label:"Player (Kid)",group:"People",tex:"entity/player/wide/itt_kid",skin:"wide/itt_kid",h:1.45},{id:"player_friend",mob:"player",label:"Player (Friend A)",group:"People",tex:"entity/player/wide/server_friend_a",skin:"wide/server_friend_a",h:1.8},{id:"player_bully",mob:"player",label:"Player (Bully)",group:"People",tex:"entity/player/wide/server_bully",skin:"wide/server_bully",h:1.8},{id:"player_steve",mob:"player",label:"Player (Wide Default)",group:"People",tex:"entity/player/wide/steve",h:1.8},{id:"player_slim",mob:"player",label:"Player (Slim Default)",group:"People",tex:"entity/player/slim/alex",h:1.8},{id:"villager",mob:"villager",label:"Villager (Plain)",group:"People",tex:"entity/villager/villager",h:1.95},{id:"villager_farmer",mob:"villager",label:"Villager (Farmer)",group:"People",tex:"entity/villager/villager",overlays:["type/plains","profession/farmer"],h:1.95},{id:"villager_librarian",mob:"villager",label:"Villager (Librarian)",group:"People",tex:"entity/villager/villager",overlays:["type/plains","profession/librarian"],h:1.95},{id:"wandering_trader",mob:"wandering_trader",label:"Wandering Trader",group:"People",tex:"entity/wandering_trader",h:1.95},{id:"iron_golem",mob:"iron_golem",label:"Iron Golem",group:"People",tex:"entity/iron_golem/iron_golem",h:2.7},{id:"wolf",mob:"wolf",label:"Wolf / Dog",group:"Animals",tex:"entity/wolf/wolf_tame",h:.85},{id:"cat",mob:"cat",label:"Cat",group:"Animals",tex:"entity/cat/red",h:.7},{id:"cow",mob:"cow",label:"Cow",group:"Animals",tex:"entity/cow/temperate_cow",h:1.4},{id:"pig",mob:"pig",label:"Pig",group:"Animals",tex:"entity/pig/temperate_pig",h:.9},{id:"sheep",mob:"sheep",label:"Sheep",group:"Animals",tex:"entity/sheep/sheep",h:1.3},{id:"horse",mob:"horse",label:"Horse",group:"Animals",tex:"entity/horse/horse_brown",h:1.6},{id:"chicken",mob:"chicken",label:"Chicken",group:"Animals",tex:"entity/chicken/temperate_chicken",h:.7},{id:"trader_llama",mob:"trader_llama",label:"Trader Llama",group:"Animals",tex:"entity/llama/creamy",h:1.87},{id:"bat",mob:"bat",label:"Bat",group:"Animals",tex:"entity/bat",h:.9},{id:"skeleton",mob:"skeleton",label:"Skeleton",group:"Hostile",tex:"entity/skeleton/skeleton",h:1.95},{id:"zombie",mob:"zombie",label:"Zombie",group:"Hostile",tex:"entity/zombie/zombie",h:1.95},{id:"zombie_villager",mob:"zombie_villager",label:"Zombie Villager",group:"Hostile",tex:"entity/zombie_villager/zombie_villager",h:1.95},{id:"creeper",mob:"creeper",label:"Creeper",group:"Hostile",tex:"entity/creeper/creeper",h:1.7},{id:"witch",mob:"witch",label:"Witch",group:"Hostile",tex:"entity/witch",h:1.95},{id:"pillager",mob:"pillager",label:"Pillager",group:"Illagers & Raids",tex:"entity/illager/pillager",h:1.95},{id:"vindicator",mob:"vindicator",label:"Vindicator",group:"Illagers & Raids",tex:"entity/illager/vindicator",h:1.95},{id:"evoker",mob:"evoker",label:"Evoker",group:"Illagers & Raids",tex:"entity/illager/evoker",h:1.95},{id:"ravager",mob:"ravager",label:"Ravager",group:"Illagers & Raids",tex:"entity/illager/ravager",h:2.2},{id:"vex",mob:"vex",label:"Vex",group:"Illagers & Raids",tex:"entity/illager/vex",h:.8},{id:"piglin",mob:"piglin",label:"Piglin",group:"Nether",tex:"entity/piglin/piglin",h:1.95},{id:"piglin_brute",mob:"piglin_brute",label:"Piglin Brute",group:"Nether",tex:"entity/piglin/piglin_brute",h:1.95},{id:"zombified_piglin",mob:"zombified_piglin",label:"Zombified Piglin",group:"Nether",tex:"entity/piglin/zombified_piglin",h:1.95}],Qe=(t,c)=>Math.max(-c,Math.min(c,t)),Ct=t=>t.defaultTexture==="entity/zombie/zombie"||t.defaultTexture==="entity/zombie/zombified_piglin",zn=t=>{if(t.feet!==void 0)return t.feet;let c=0,o=(m,E,w)=>{let s=w+(m.at?.[1]??0);for(let k of m.cubes)c=Math.max(c,s+k.o[1]+k.s[1]);for(let k of m.kids??[])o(k,E+(m.at?.[0]??0),s)};for(let m of t.parts)o(m,0,0);return c||24},Cn=t=>{if(t.length===1)return t[0];let c=t.filter(s=>s?.image&&s.image.width>0);if(!c.length)return t[0];if(c.length===1)return c[0];let o=c.map(s=>s.image),m=document.createElement("canvas");m.width=o[0].width,m.height=o[0].height;let E=m.getContext("2d");E.imageSmoothingEnabled=!1;for(let s of o)E.drawImage(s,0,0,m.width,m.height);let w=new G.CanvasTexture(m);return w.magFilter=G.NearestFilter,w.minFilter=G.NearestFilter,w.generateMipmaps=!1,w.colorSpace=G.SRGBColorSpace,w},Ln=(t,c,o=[])=>{let m=new Map,E=[],w=(u,a)=>{let y=new G.Group;y.name=u.name,y.userData.boneName=u.name,u.at&&y.position.set(...u.at),y.rotation.set(u.rot?.[0]??0,u.rot?.[1]??0,u.rot?.[2]??0,"ZYX"),y.userData.base=y.rotation.clone(),y.userData.basePos=y.position.clone(),E.push({parent:a,child:u.name});let l=new Map;for(let b of u.cubes)l.set(b.layer??0,[...l.get(b.layer??0)??[],b]);let r=null;if(u.bend!==void 0){let b=new G.Bone,d=new G.Bone,_=new G.Bone;d.position.y=u.bend,_.position.y=u.bend,b.add(d),b.add(_),y.add(b);let P=new G.Matrix4().makeTranslation(0,-u.bend,0);r=new G.Skeleton([b,d,_],[new G.Matrix4,P,P.clone()]),y.userData.bend={mid:d,low:_,at:u.bend}}if(t.rig==="humanoid"&&u.name===t.head&&u.cubes.some(b=>b.g)&&u.cubes.some(b=>!b.g)){for(let[b,d]of l)l.set(b,d.filter(_=>!_.g));y.add(w({name:`${u.name}_hat`,cubes:u.cubes.filter(b=>b.g)},u.name))}for(let[b,d]of l){if(!d.length)continue;let _=c[b]??c[0];if(!_)continue;let P=mt(d,t.tex[0],t.tex[1],u.bend),S=ht(_,o[b]),I;if(r){let B=new G.SkinnedMesh(P,S);B.bind(r,new G.Matrix4),B.frustumCulled=!1,I=B}else I=new G.Mesh(P,S);I.castShadow=!0,I.receiveShadow=!0,I.userData.boneName=u.name,y.add(I)}for(let b of u.kids??[])y.add(w(b,u.name));return m.set(u.name,y),y},s=new G.Group,k=zn(t);s.position.y=k/16,s.rotation.x=Math.PI,s.scale.setScalar(1/16);for(let u of t.parts)s.add(w(u,null));let T=new G.Group;return T.add(s),{root:T,modelRoot:s,parts:m,boneLinks:E,feetPx:k}},Fn=["wave","point","reach","punch","place","knock","press","lift","present","carry","careTap","frame","hipsHands","armsCrossed","headGrab","throw","give","handoff","pocket","wipe","chalk","sit","sitTap","fallBack"],Dn=(t,c,o,m,E,w)=>{if(!E?.length)return null;if(t.rig==="humanoid")return rt(E,w,o,m,c.get("right_arm")?.position.y??2,Ct(t));if(t.rig==="quadruped"||t.rig==="cat"||t.rig==="horse"||t.rig==="creeper"){let s=E.filter(T=>!Fn.includes(T.kind));if(!s.length)return null;let k=rt(s,w,o,m,2,!1);return k?(k.r=[0,0,0],k.l=[0,0,0],k.rW=0,k.lW=0,k.rE=0,k.lE=0,k.rLeg=[0,0,0],k.lLeg=[0,0,0],k.rKn=0,k.lKn=0,k.legW=0,k.digits={rThumb:0,lThumb:0,rFinger:0,lFinger:0},k.sneak=0,k):null}return null},Bn=(t,c,o,m=0,E=0)=>{let w=new G.Quaternion().setFromEuler(new G.Euler(t.pitch,o,m+E,"YXZ")),s=w.clone().invert(),k=new G.Vector3(...t.hip),T=k.clone().add(new G.Vector3(0,-.75*c,0).applyQuaternion(w));return{q:w,feet:T,yaw:o,up:u=>u.clone().sub(k).applyQuaternion(s).add(new G.Vector3(0,.75*c,0)).applyAxisAngle(new G.Vector3(0,1,0),o).add(T)}},On=(t,c,o)=>{let{root:m,modelRoot:E,parts:w,feetPx:s}=c,k=new G.Vector3(...o.at),T=-o.facing*Math.PI/180,u=(t.scale??1)*(o.scale??1),a=o.frame,y=o.age,l=o.seed;for(let p of w.values()){p.rotation.copy(p.userData.base),p.userData.basePos&&p.position.copy(p.userData.basePos),p.scale.set(1,1,1);let M=p.userData.bend;M&&(M.mid.rotation.x=0,M.low.rotation.x=0,M.mid.rotation.z=0,M.low.rotation.z=0)}let r=Dn(t,w,k,T,o.acts,a),b=yt(t,o.acts,a,y,l,o.at,T,u,void 0),d=vt(o.acts,a,u),_=dt(o.acts,a,o.at,T,u,l,t.rig==="humanoid",t.rig==="humanoid"?1.62:s/16*.85),P=b.root??d.root??_.root,S={dy:0,pitch:0,roll:0,yaw:0,fwd:0,lat:0,...r?.body??{}};if(t.rig!=="humanoid"&&(S.dy=Math.max(-.08,S.dy)),S.yaw+=_.yaw,S.fwd+=_.fwd*u,o.action==="run"&&t.rig==="humanoid"){let p=y*.85*.6662;S.pitch+=.22,S.dy+=.05*Math.abs(Math.sin(p)),S.roll+=.04*Math.sin(p)}else o.action==="idle"&&(S.roll+=Math.sin(y*.055+l)*.02,S.dy+=Math.sin(y*.14+l)*.01,S.pitch+=Math.sin(y*.11+l+1)*.012);S.dy+=b.body.dy,S.pitch+=b.body.pitch,S.roll+=b.body.roll,S.yaw+=b.body.yaw,S.fwd+=b.body.fwd;let I=P?.own?Bn(P,u,P.yaw??T+S.yaw,S.roll*.3):null,B=o.action==="walk"||o.action==="run",D=o.action==="run",L=D?y*.85:B?y*.55:0,K=D?At:B?Pt:0,X=Math.cos(L*.6662),O=Math.cos(L*.6662+Math.PI),n=Math.sin(L*.6662),e=K/.42,g=P?-P.legRel:S.pitch,v=Ct(t),V=(p,M)=>{let A=w.get(p);A&&(A.rotation.x+=M)},h=(p,M)=>{let A=w.get(p);A&&(A.rotation.y+=M)},f=(p,M)=>{let A=w.get(p);A&&(A.rotation.z+=M)},H=(p,M)=>{let A=w.get(p)?.userData.bend;A&&(A.mid.rotation.x=M/2,A.low.rotation.x=M)};if((t.rig==="quadruped"||t.rig==="cat"||t.rig==="creeper"||t.rig==="horse")&&(V("right_hind_leg",X*1.4*K),V("left_hind_leg",O*1.4*K),V("right_front_leg",O*1.4*K),V("left_front_leg",X*1.4*K)),t.rig==="humanoid"||t.rig==="villager"||t.rig==="illager"){let p=1-(r?.legW??0),M=t.rig!=="humanoid"?t.legSwing??.5:1;V("right_leg",X*1.4*K*M*p-g),V("left_leg",O*1.4*K*M*p-g),r&&(V("right_leg",r.rLeg[0]),h("right_leg",r.rLeg[1]),f("right_leg",r.rLeg[2]),V("left_leg",r.lLeg[0]),h("left_leg",r.lLeg[1]),f("left_leg",r.lLeg[2])),H("right_leg",(.04+.8*e*Math.max(0,n))*p+(r?.rKn??0)),H("left_leg",(.04+.8*e*Math.max(0,-n))*p+(r?.lKn??0))}if(t.rig==="humanoid"){let p=Math.cos(y*.09)*.05+.05,M=Math.sin(y*.067)*.05;if(v)V("right_arm",-1.45+M+(r?.r[0]??0)),V("left_arm",-1.45-M+(r?.l[0]??0)),h("right_arm",r?.r[1]??0),h("left_arm",r?.l[1]??0),f("right_arm",p+(r?.r[2]??0)),f("left_arm",-p+(r?.l[2]??0)),H("right_arm",-.05),H("left_arm",-.05);else{let A=o.aim??0,z=1-Math.min(1,r?.rW??0),F=1-Math.min(1,r?.lW??0),q=D?1.25:1;V("right_arm",((O*K*q+M)*(1-A)-1.5*A)*z),V("left_arm",((X*K*q-M)*(1-A)-1.5*A)*F),h("right_arm",-.1*A*z),h("left_arm",.5*A*F),f("right_arm",p*(.4+.6*z)),f("left_arm",-p*(.4+.6*F));let ne=D?-.75:0,le=D?.25:.5;H("right_arm",(-.14+ne-.05*Math.sin(y*.067+l)-le*e*Math.max(0,-O))*(1-A)*z+(r?.rE??0)),H("left_arm",(-.14+ne-.05*Math.sin(y*.061+l*1.3)-le*e*Math.max(0,-X))*(1-A)*F+(r?.lE??0)),r&&(V("right_arm",r.r[0]),h("right_arm",r.r[1]),f("right_arm",r.r[2]),V("left_arm",r.l[0]),h("left_arm",r.l[1]),f("left_arm",r.l[2]))}}let i=w.get(t.head);if(i){i.rotation.order="YXZ";let p=Math.sin(y*.021+l)*.05,M=Math.sin(y*.033+l*2)*.04;if(o.look){let A=I?I.up(new G.Vector3(...o.look)):new G.Vector3(...o.look),z=t.parts.find(le=>le.name===t.head)?.at??[0,0,0],F=t.defaultTexture.startsWith("entity/iron_golem")?2.3:1.5,q=new G.Vector3(z[0]/16,F-z[1]/16,-z[2]/16).applyAxisAngle(new G.Vector3(0,1,0),I?.yaw??T).add(I?.feet??k),ne=A.sub(q).applyAxisAngle(new G.Vector3(0,1,0),-(I?.yaw??T));p=Math.atan2(ne.x,ne.z),M=-Math.atan2(ne.y,Math.hypot(ne.x,ne.z))}if(r?.look&&(p+=(r.look.yaw-p)*r.look.w,M+=(r.look.pitch-M)*r.look.w),p=Qe(p+(r?.head[0]??0),1.25),M=Qe(M+(r?.head[1]??0),.8),i.rotation.y+=-p,i.rotation.x+=M,r?.headRoll&&(i.rotation.z+=r.headRoll),i.rotation.y+=gt(o.acts,a),t.defaultTexture==="entity/zombie_villager/zombie_villager"){let[A,z]=Mt(y,o.action!=="idle");i.rotation.z+=A,i.rotation.x+=z}if(b.look&&b.look.w>0){let A=t.parts.find(ne=>ne.name===t.head)?.at??[0,0,0],z=new G.Vector3(A[0]/16,1.5-A[1]/16,-A[2]/16).applyAxisAngle(new G.Vector3(0,1,0),I?.yaw??T).add(I?.feet??k),[F,q]=Tt(z,I?.yaw??T+S.yaw,b.look.at);i.rotation.y+=-Qe(F,1.1)*b.look.w*.5,i.rotation.x+=Qe(q,.7)*b.look.w*.5}}let R=t.rig==="humanoid"?Math.min(1,Math.max(0,r?.sneak??0)):0;if(R>.001){let p=w.get("body"),M=w.get("right_leg"),A=w.get("left_leg"),z=w.get("right_arm"),F=w.get("left_arm");p&&(p.position.y+=2.8*R,p.position.z-=1*R,p.rotation.x+=.52*R),M&&(M.position.z+=4.2*R),A&&(A.position.z+=4.2*R),z&&(z.position.y+=2.8*R,z.position.z-=1*R,z.rotation.x-=.35*R),F&&(F.position.y+=2.8*R,F.position.z-=1*R,F.rotation.x-=.35*R),i&&(i.position.y+=3.2*R,i.position.z-=1.2*R)}if(t.idle==="wolf"){let p=w.get("tail"),M=w.get("head"),A=w.get("ear_r"),z=w.get("ear_l");p&&(p.rotation.y+=Math.sin(y*(B?.55:.34)+l)*(B?.55:.42)),M&&(M.rotation.y+=Math.sin(y*.045+l*1.3)*.12,M.rotation.x+=Math.sin(y*.07+l)*.045);let F=(y+Math.abs(l)*37)%120,q=F<7?Math.sin(F/7*Math.PI)*.28:0;A&&(A.rotation.x+=q),z&&(z.rotation.x+=q*.8)}if(t.idle==="cat"){let p=w.get("tail1"),M=w.get("tail2");p&&(p.rotation.x+=.42+.1*Math.sin(y*.06+l),p.rotation.y+=.3*Math.sin(y*.055+l*1.7)),M&&(M.rotation.x+=-.2+.16*Math.sin(y*.07+1.2+l))}if(t.idle==="bat"){let p=Math.cos(y*1+l),M=w.get("right_wing"),A=w.get("left_wing");M&&(M.rotation.y+=p*.85),A&&(A.rotation.y-=p*.85)}if(t.idle==="chicken"){let p=w.get("right_wing"),M=w.get("left_wing"),A=B?.25+.25*Math.sin(y*.9):.06*Math.sin(y*.2+l);p&&(p.rotation.z+=A),M&&(M.rotation.z-=A)}if(kt(t,w,b,y,l,o.action),o.boneOffsets){let p=Math.PI/180;for(let[M,A]of Object.entries(o.boneOffsets)){let z=w.get(M);z&&Array.isArray(A)&&A.length===3&&(z.rotation.x+=(A[0]||0)*p,z.rotation.y+=(A[1]||0)*p,z.rotation.z+=(A[2]||0)*p)}}if(P)m.position.set(P.hip[0],P.hip[1],P.hip[2]),m.rotation.order="YXZ",m.rotation.set(P.pitch,P.yaw??T+S.yaw,S.roll*.3),m.scale.setScalar(u),E.position.set(0,s/16-.75,0);else{let p=Math.sin(T)*S.fwd+Math.cos(T)*(S.lat??0),M=Math.cos(T)*S.fwd-Math.sin(T)*(S.lat??0);m.position.set(o.at[0]+p,o.at[1]+S.dy,o.at[2]+M),m.rotation.order="YXZ",m.rotation.set(S.pitch,T+S.yaw,S.roll),m.scale.setScalar(u),E.position.set(0,s/16,0)}if(P&&i&&P.lie>0){let p=i.userData.base;if(p){let M=1-.75*P.lie;i.rotation.y=p.y+(i.rotation.y-p.y)*M,i.rotation.x=p.x+(i.rotation.x-p.x)*M}}},zt=(t,c)=>{let o=new G.Group,m=[{side:"south",n:[0,0,1],corners:(u,a,y,l,r,b)=>[[u,r,b],[l,r,b],[l,a,b],[u,a,b]]},{side:"north",n:[0,0,-1],corners:(u,a,y,l,r)=>[[l,r,y],[u,r,y],[u,a,y],[l,a,y]]},{side:"east",n:[1,0,0],corners:(u,a,y,l,r,b)=>[[l,r,b],[l,r,y],[l,a,y],[l,a,b]]},{side:"west",n:[-1,0,0],corners:(u,a,y,l,r,b)=>[[u,r,y],[u,r,b],[u,a,b],[u,a,y]]},{side:"up",n:[0,1,0],corners:(u,a,y,l,r,b)=>[[u,r,y],[l,r,y],[l,r,b],[u,r,b]]},{side:"down",n:[0,-1,0],corners:(u,a,y,l,r,b)=>[[u,a,b],[l,a,b],[l,a,y],[u,a,y]]}],E=[],w=[],s=[];for(let u of t){let[a,y,l]=u.from.map(_=>_/16-.5),[r,b,d]=u.to.map(_=>_/16-.5);for(let _ of m){let P=u.faces[_.side];if(!P)continue;let S=_.corners(a,y+.5,l,r,b+.5,d),[I,B,D,L]=P.uv??[0,0,16,16],K=[[I/16,1-B/16],[D/16,1-B/16],[D/16,1-L/16],[I/16,1-L/16]];for(let X of[0,3,2,0,2,1])E.push(...S[X]),w.push(..._.n),s.push(K[X][0],K[X][1])}}let k=new G.BufferGeometry;k.setAttribute("position",new G.Float32BufferAttribute(E,3)),k.setAttribute("normal",new G.Float32BufferAttribute(w,3)),k.setAttribute("uv",new G.Float32BufferAttribute(s,2));let T=new G.Mesh(k,new G.MeshLambertMaterial({map:c,alphaTest:.1,side:G.DoubleSide}));return T.castShadow=!0,T.receiveShadow=!0,o.add(T),o},Wn=t=>{let c=new G.Group,o=zt(Vt(je),t),m=zt(It(je),t),E=new G.Group;return E.position.set(0,9/16,-7/16),m.position.set(0,-9/16,7/16),E.add(m),c.add(o,E),{root:c,lidPivot:E}};window.__MC_RIGS__={MOB_MODELS:Ue,MOB_TEX_MAP:Vn,MOB_CATALOG:In,modelFor:lt,buildMcMob:Ln,stackSkins:Cn,poseMcMob:On,buildMcChest:Wn,CHEST_ROT:St};export{In as MOB_CATALOG,Vn as MOB_TEX_MAP,Wn as buildMcChest,Ln as buildMcMob,On as poseMcMob,Cn as stackSkins};
+    </script>
+    <script type="module" id="mc-templates">
+var T=[{id:"chest",label:"Chest (Animated Lid)",kind:"chest",hint:"Real 64\xD764 Minecraft chest"},{id:"crafting_table",label:"Crafting Table",kind:"block",block:"crafting_table",hint:"1\xD71 oak crafting block"},{id:"furnace",label:"Furnace",kind:"block",block:"furnace",hint:"1\xD71 stone furnace"},{id:"smoker",label:"Smoker",kind:"block",block:"smoker",hint:"1\xD71 wood-fired smoker"},{id:"barrel",label:"Barrel",kind:"block",block:"barrel",hint:"1\xD71 spruce barrel"},{id:"anvil",label:"Anvil",kind:"block",block:"anvil",hint:"1\xD71 iron anvil"},{id:"enchanting_table",label:"Enchanting Table",kind:"block",block:"enchanting_table",hint:"1\xD71 obsidian table"},{id:"lectern",label:"Lectern",kind:"block",block:"lectern",hint:"1\xD71 wooden lectern"},{id:"bookshelf",label:"Bookshelf",kind:"block",block:"bookshelf",hint:"1\xD71 library shelf"},{id:"jukebox",label:"Jukebox",kind:"block",block:"jukebox",hint:"1\xD71 music box"},{id:"brewing_stand",label:"Brewing Stand",kind:"block",block:"brewing_stand",hint:"1\xD71 potion stand"},{id:"bell",label:"Village Bell",kind:"block",block:"bell",hint:"1\xD71 hanging brass bell"},{id:"cake",label:"Cake",kind:"block",block:"cake",hint:"Half-height frosted cake"},{id:"lantern",label:"Lantern (Glowing)",kind:"block",block:"lantern",hint:"Warm iron lantern"},{id:"campfire",label:"Campfire (Lit)",kind:"block",block:"campfire",hint:"Cozy glowing campfire"},{id:"torch",label:"Torch",kind:"block",block:"torch",hint:"Classic wooden torch"},{id:"hay_block",label:"Hay Bale",kind:"block",block:"hay_block",hint:"Farm hay block"},{id:"bone",label:"Bone",kind:"item",item:"bone",hint:"Dropped bone prop"},{id:"bow",label:"Bow",kind:"item",item:"bow",hint:"Wooden bow prop"},{id:"bowl",label:"Wooden Bowl",kind:"item",item:"bowl",hint:"Pet / soup bowl"},{id:"chain",label:"Chain / Lead",kind:"item",item:"chain",hint:"Vertical iron chain"},{id:"text2d",label:"2D Text Overlay",kind:"text2d",hint:"On-screen caption/callout"},{id:"image2d",label:"2D Picture Overlay",kind:"image2d",hint:"PNG/JPG overlay on 9:16"},{id:"text3d",label:"3D World Text",kind:"text3d",hint:"Movable floating 3D label"}],f=(e,l,o,a,r,i,s,g)=>{for(let d=l;d<=r;d++)for(let _=o;_<=i;_++)for(let n=a;n<=s;n++)e.push({x:d,y:_,z:n,block:g})},w=(e,l,o,a,r,i,s)=>{let g=new Set;for(let d=l;d<=r;d++)for(let _=o;_<=i;_++)for(let n=a;n<=s;n++)g.add(`${d},${_},${n}`);return e.filter(d=>!g.has(`${d.x},${d.y},${d.z}`))},t=(e,l,o,a,r)=>{let i=e.findIndex(s=>s.x===l&&s.y===o&&s.z===a);i>=0?e[i].block=r:e.push({x:l,y:o,z:a,block:r})};function x(e,l,o,a,r,i,s,g,d="cobblestone",_){let n=[],k=e-Math.floor(o/2),p=k+o-1,b=l-Math.floor(a/2),h=b+a-1;f(n,k,0,b,p,0,h,d),f(n,k,1,b,p,r,h,i),n=w(n,k+1,1,b+1,p-1,r,h-1);for(let c of[k,p])for(let y of[b,h])for(let u=1;u<=r;u++)t(n,c,u,y,s);for(let c=0;c<=Math.ceil(a/2);c++){let y=r+1+c;if(b+c>h-c)break;for(let u=k-1;u<=p+1;u++)t(n,u,y,b+c,g),t(n,u,y,h-c,g);if(c>0)for(let u=b+c;u<=h-c;u++)t(n,k,y,u,i),t(n,p,y,u,i)}let m=Math.floor((k+p)/2);if(n=w(n,m,1,h,m,2,h),t(n,m,1,h,"oak_door[half=lower,facing=north]"),t(n,m,2,h,"oak_door[half=upper,facing=north]"),o>=5&&(t(n,k+1,2,h,"glass"),t(n,p-1,2,h,"glass"),t(n,m,2,b,"glass")),t(n,m+1,2,h+1,"lantern"),_==="blacksmith"){t(n,k+1,1,b+1,"furnace"),t(n,k+2,1,b+1,"anvil");for(let c=1;c<=r+4;c++)t(n,k+1,c,b,"cobblestone")}else _==="bakery"?(t(n,p-1,1,b+1,"smoker"),t(n,p-2,1,b+1,"crafting_table"),t(n,k+1,1,b+1,"barrel")):(t(n,k+1,1,b+1,"crafting_table"),t(n,p-1,1,b+1,"bookshelf"));return n}function z(e,l,o=5){let a=[];for(let r=0;r<o;r++)a.push({x:e,y:r,z:l,block:"oak_log"});for(let r=e-2;r<=e+2;r++)for(let i=l-2;i<=l+2;i++)for(let s=o-2;s<=o;s++)Math.abs(r-e)===2&&Math.abs(i-l)===2&&s===o||r===e&&i===l&&s<o||a.push({x:r,y:s,z:i,block:"oak_leaves"});for(let r=e-1;r<=e+1;r++)for(let i=l-1;i<=l+1;i++)Math.abs(r-e)===1&&Math.abs(i-l)===1||a.push({x:r,y:o+1,z:i,block:"oak_leaves"});return a}function O(e,l){let o=[];f(o,e-1,0,l-1,e+1,0,l+1,"cobblestone"),t(o,e,0,l,"water");for(let[a,r]of[[e-1,l-1],[e+1,l-1],[e-1,l+1],[e+1,l+1]])for(let i=1;i<=3;i++)t(o,a,i,r,"oak_log");return f(o,e-1,4,l-1,e+1,4,l+1,"spruce_planks"),t(o,e,3,l,"lantern[hanging=true]"),o}function V(){let e=[];f(e,-3,0,-3,3,2,3,"cobblestone"),e=w(e,-2,1,-2,2,2,2),f(e,-2,3,-2,2,10,2,"birch_planks"),e=w(e,-1,3,-1,1,10,1);for(let l of[-2,2])for(let o of[-2,2])for(let a=0;a<=11;a++)t(e,l,a,o,"dark_oak_log");f(e,-4,11,-4,4,11,4,"dark_oak_planks");for(let l=-4;l<=4;l++)t(e,l,12,-4,"dark_oak_log"),t(e,l,12,4,"dark_oak_log");for(let l=-4;l<=4;l++)t(e,-4,12,l,"dark_oak_log"),t(e,4,12,l,"dark_oak_log");for(let l of[-3,3])for(let o of[-3,3])for(let a=12;a<=15;a++)t(e,l,a,o,"dark_oak_log");f(e,-4,16,-4,4,16,4,"cobblestone"),f(e,-3,17,-3,3,17,3,"dark_oak_planks"),f(e,-2,18,-2,2,18,2,"dark_oak_planks"),e=w(e,0,1,3,0,2,3),t(e,0,6,2,"iron_bars"),t(e,0,6,-2,"iron_bars"),t(e,2,6,0,"iron_bars"),t(e,-2,6,0,"iron_bars");for(let[l,o]of[[-4,-4],[4,-4],[-4,4],[4,4]])t(e,l,13,o,"torch");return e}var M=[{id:"house_oak",label:"Oak Village House",hint:"Cozy 7\xD76 cottage w/ door & table",build:()=>x(0,0,7,6,3,"oak_planks","oak_log","spruce_planks","cobblestone","cottage")},{id:"house_birch",label:"Birch Bakery House",hint:"Tall 6\xD76 bakery w/ smoker & barrel",build:()=>x(0,0,6,6,4,"birch_planks","birch_log","bricks","stone_bricks","bakery")},{id:"house_stone",label:"Stone Blacksmith",hint:"6\xD75 forge house w/ chimney & anvil",build:()=>x(0,0,6,5,3,"stone_bricks","deepslate","cobbled_deepslate","cobblestone","blacksmith")},{id:"pillager_tower",label:"Pillager Outpost Tower",hint:"Tall 9\xD79 watchtower w/ lookout deck",build:V},{id:"mini_village",label:"Whole Mini Village",hint:"3 houses + central well + dirt path + trees",build:()=>{let e=[];for(let l=-14;l<=14;l++)for(let o=-2;o<=2;o++)e.push({x:l,y:-1,z:o,block:"dirt_path"});for(let l=-10;l<=10;l++)for(let o=-2;o<=2;o++)e.push({x:o,y:-1,z:l,block:"dirt_path"});e.push(...O(0,0)),e.push(...x(-9,-7,7,6,3,"oak_planks","oak_log","spruce_planks","cobblestone","cottage")),e.push(...x(9,-7,6,6,4,"birch_planks","birch_log","bricks","stone_bricks","bakery")),e.push(...x(0,9,6,5,3,"stone_bricks","deepslate","cobbled_deepslate","cobblestone","blacksmith")),e.push(...z(-12,7,5)),e.push(...z(12,7,5));for(let l of[-5,5])e.push({x:l,y:0,z:3,block:"oak_log"}),e.push({x:l,y:1,z:3,block:"oak_log"}),e.push({x:l,y:2,z:3,block:"lantern"});return e}},{id:"cave_mouth",label:"Cave Mouth Arch",hint:"Rocky mossy arch entrance w/ torches",build:()=>{let e=[];return f(e,-4,0,-2,4,5,2,"stone"),e=w(e,-2,0,-2,2,3,2),t(e,-3,0,2,"mossy_cobblestone"),t(e,3,0,2,"mossy_cobblestone"),t(e,-2,2,2,"torch"),t(e,2,2,2,"torch"),t(e,0,4,1,"lantern[hanging=true]"),e}},{id:"oak_tree",label:"Oak Tree",hint:"Full Minecraft oak tree canopy",build:()=>z(0,0,5)},{id:"well",label:"Village Well",hint:"Cobble well w/ water & lantern",build:()=>O(0,0)},{id:"market_stall",label:"Market Stall",hint:"Striped awning booth w/ barrels & lantern",build:()=>{let e=[];for(let l of[-2,2])for(let o=0;o<=2;o++)e.push({x:l,y:o,z:0,block:"oak_log"});for(let l=-2;l<=2;l++)e.push({x:l,y:3,z:-1,block:l%2===0?"red_wool":"yellow_wool"}),e.push({x:l,y:3,z:0,block:l%2===0?"red_wool":"yellow_wool"}),e.push({x:l,y:3,z:1,block:l%2===0?"red_wool":"yellow_wool"});return e.push({x:-1,y:0,z:0,block:"barrel"}),e.push({x:0,y:0,z:0,block:"crafting_table"}),e.push({x:1,y:0,z:0,block:"hay_block"}),e.push({x:0,y:1,z:0,block:"cake"}),e.push({x:2,y:2,z:1,block:"lantern"}),e}},{id:"dance_plaza",label:"Rainbow Dance Plaza",hint:"Colorful wool floor + bunting + cake",build:()=>{let e=["red_wool","yellow_wool","light_blue_wool","magenta_wool","lime_wool"],l=[];for(let o=-3;o<=3;o++)for(let a=-2;a<=2;a++)l.push({x:o,y:0,z:a,block:e[Math.abs(o+a)%e.length]});for(let o=1;o<=4;o++)l.push({x:-3,y:o,z:-2,block:"oak_log"}),l.push({x:3,y:o,z:-2,block:"oak_log"});for(let o=-2;o<=2;o++)l.push({x:o,y:4,z:-2,block:e[Math.abs(o)%e.length]});return l.push({x:0,y:1,z:0,block:"campfire"}),l}},{id:"hedge_wall",label:"Privacy Hedge Wall",hint:"7-wide cobble + oak leaf wall w/ lantern",build:()=>{let e=[];for(let l=-3;l<=3;l++)e.push({x:l,y:0,z:0,block:"cobblestone"}),e.push({x:l,y:1,z:0,block:"oak_leaves"}),e.push({x:l,y:2,z:0,block:"oak_leaves"});for(let l=0;l<=2;l++)e.push({x:-3,y:l,z:0,block:"oak_log"}),e.push({x:3,y:l,z:0,block:"oak_log"});return e.push({x:-3,y:3,z:0,block:"lantern"}),e.push({x:3,y:3,z:0,block:"lantern"}),e}}];window.__MC_TEMPLATES__={PROP_TEMPLATES:T,STRUCTURE_TEMPLATES:M};export{T as PROP_TEMPLATES,M as STRUCTURE_TEMPLATES};
+    </script>
+    <!--MC_RIGS_END-->
     <script type="module">
       const $ = (id) => document.getElementById(id),
         esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';'),
@@ -941,10 +1075,11 @@
       }
       window.onerror = (m, u, l, c, e) => fail(e || m);
       window.onunhandledrejection = (e) => fail(e.reason);
-      let T, OrbitControls;
+      let T, OrbitControls, TransformControls;
       try {
         T = await import('three');
         ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+        ({ TransformControls } = await import('three/addons/controls/TransformControls.js'));
       } catch (e) {
         throw Error('Three.js could not load. Check access to cdn.jsdelivr.net, then reload. ' + e.message);
       }
@@ -1052,6 +1187,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         clapperboard:
           '<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />\n  <path d="m6.2 5.3 3.1 3.9" />\n  <path d="m12.4 3.4 3.1 4" />\n  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />',
         bone: '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z" />',
+        castle:
+          '<path d="M22 20v-9H2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2Z" />\n  <path d="M18 11V4H6v7" />\n  <path d="M15 22v-4a3 3 0 0 0-3-3 3 3 0 0 0-3 3v4" />\n  <path d="M22 11V9" />\n  <path d="M2 11V9" />\n  <path d="M6 4V2" />\n  <path d="M18 4V2" />\n  <path d="M10 4V2" />\n  <path d="M14 4V2" />',
+        type:
+          '<polyline points="4 7 4 4 20 4 20 7" />\n  <line x1="9" x2="15" y1="20" y2="20" />\n  <line x1="12" x2="12" y1="4" y2="20" />',
+        'layout-grid':
+          '<rect width="7" height="7" x="3" y="3" rx="1" />\n  <rect width="7" height="7" x="14" y="3" rx="1" />\n  <rect width="7" height="7" x="14" y="14" rx="1" />\n  <rect width="7" height="7" x="3" y="14" rx="1" />',
+        trash:
+          '<path d="M3 6h18" />\n  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />\n  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />',
         'link-2':
           '<path d="M9 17H7A5 5 0 0 1 7 7h2" />\n  <path d="M15 7h2a5 5 0 1 1 0 10h-2" />\n  <line x1="8" x2="16" y1="12" y2="12" />',
       };
@@ -1121,7 +1264,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           Fog: true,
           Helpers: true,
           Captions: true,
-          'POV arm': true,
+          'POV arm': false,
           Grid: true,
           Frustum: true,
           'Camera marker': true,
@@ -1168,7 +1311,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           b = keys[l],
           o = { ...a };
         if (!l || !b || b.cut) return o;
-        let t = (ease[b.ease ?? 'inOut'] || ease.inOut)((f - a.f) / (b.f - a.f));
+        let t = (ease[b.ease ?? 'linear'] || ease.linear)((f - a.f) / (b.f - a.f));
         for (let k of ['at', 'pos', 'look', 'up', 'rot', 'tilt', 'aim', 'scale', 'fov', 'squash', 'facing']) {
           let x = a[k],
             y = b[k];
@@ -1184,7 +1327,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             ' ',
           ),
         // Resolve autokey.json string frame expressions ("end", "end+65", "mid", "@word", "@word-1")
-        resolveExpr = (v, dur, narration = '', wordsList = null, shotId = '', fps = 30, shotStartSec = 0) => {
+        resolveExpr = (v, dur, narration = '', wordsList = null, shotId = '', fps = 30, shotStartSec = 0, shotEndSec = Infinity) => {
           if (typeof v === 'number' && Number.isFinite(v)) return v;
           if (typeof v !== 'string') return Number(v);
           const s = v.trim();
@@ -1197,11 +1340,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           if (baseTok === 'mid') return Math.round(dur * 0.5) + off;
           const targetWord = baseTok.slice(1).replace(/[^a-z0-9]/g, '');
           if (wordsList?.length && targetWord) {
-            const hit = wordsList.find(
-              (w) =>
-                (!w.beat || same(w.beat, shotId)) &&
-                String(w.w ?? w.word ?? w.text ?? '').toLowerCase().replace(/[^a-z0-9]/g, '') === targetWord,
-            );
+            const hit = wordsList.find((w) => {
+              const sec = Number(w.s ?? w.start ?? -1);
+              const inBeat = w.beat ? same(w.beat, shotId) : sec >= shotStartSec - 0.15 && sec <= shotEndSec + 0.15;
+              return inBeat && String(w.w ?? w.word ?? w.text ?? '').toLowerCase().replace(/[^a-z0-9]/g, '') === targetWord;
+            });
             if (hit) {
               const sec = Number(hit.s ?? hit.start ?? 0);
               return Math.max(0, Math.round((sec - shotStartSec) * fps)) + off;
@@ -1335,7 +1478,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           end = b;
           const rawWordList = vals(d.words?.words || d.words);
           const shotNarration = r.narrationText || r.narration || narrationMap[id] || narrationMap[String(id).padStart(2, '0')] || '';
-          const resolveK = (val) => resolveExpr(val, b - a, shotNarration, rawWordList, id, fps, a / fps);
+          const resolveK = (val) => resolveExpr(val, b - a, shotNarration, rawWordList, id, fps, a / fps, b / fps);
           const resolvePairs = (pairs) =>
             Array.isArray(pairs)
               ? pairs.map((x) => {
@@ -1368,7 +1511,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 const rawF = v.f ?? v.frame ?? 0;
                 const resolvedF = typeof rawF === 'string' ? resolveK(rawF) : Number(rawF);
                 let x = { ...v, f: resolvedF - (local ? 0 : off) };
-                if (x.len != null && !Number.isFinite(x.len)) throw Error(`${id}.${name}[${i}].len: expected finite length`);
+                if (x.len != null) {
+                  if (typeof x.len === 'string') {
+                    const rl = resolveK(x.len);
+                    x.len = Number.isFinite(rl) ? Math.max(1, rl) : 30;
+                  } else if (!Number.isFinite(x.len)) {
+                    throw Error(`${id}.${name}[${i}].len: expected finite length`);
+                  }
+                }
                 if (!Number.isFinite(x.f)) throw Error(`${id}.${name}[${i}].f: invalid frame (${rawF})`);
                 if (x.f < prev || (x.f === prev && !event)) note('Unsorted or duplicate keys', name, x.f);
                 if (x.f < 0 || x.f > b - a || x.f + (x.len || 0) > b - a) note('Key or action outside shot', name, x.f);
@@ -1420,7 +1570,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 if (i) t += speed > 0.75 ? (dist(at, via[i - 1]) * fps) / speed : dist(at, via[i - 1]) / Math.max(0.005, speed);
                 let n = via[i + 1],
                   facing = def.facing ?? (n ? -Math.atan2(n[0] - at[0], n[2] - at[2]) / rad : undefined);
-                return { f: t, at, gait: n ? 'walk' : 'idle', ...(facing == null ? {} : { facing }) };
+                return { f: t, at, ease: 'linear', gait: n ? 'walk' : 'idle', ...(facing == null ? {} : { facing }) };
               });
             }
             (prop ? props : actors)[who] = {
@@ -1532,6 +1682,18 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             fx: fxExtras,
             original: r,
           });
+        }
+        // Extend final shot duration if fadeBlack / eyelids keyframes run past `end` (Remotion `tail` hold!)
+        if (shots.length) {
+          const last = shots[shots.length - 1];
+          const maxTail = Math.max(
+            last.b - last.a,
+            ...last.fade.map((p) => p[0] + 1),
+            ...last.eyes.map((p) => p[0] + 1),
+          );
+          if (maxTail > last.b - last.a && maxTail - (last.b - last.a) <= 240) {
+            last.b = last.a + Math.ceil(maxTail);
+          }
         }
         for (let [id, w] of entries(d.worlds)) {
           let known = new Set(
@@ -2027,7 +2189,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           if (base === 'water') {
             return { tint: '#3f76e4', layer: 'translucent', tex: 'block/water_still', decor: true };
           }
-          return null;
+          return _rawBlockFaces(rawId);
         }
         for (let [name, ref] of entries(w.textures)) load(name, ref);
         function put(id, at, size = [1, 1, 1], data = {}, el) {
@@ -2191,6 +2353,40 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       function column(e, x, z) {
         return e.build.cells.get(Math.floor(x) + ',' + Math.floor(z)) || [];
       }
+      const _blockFaceSpecs = {
+        crafting_table: { top: 'block/crafting_table_top', down: 'block/oak_planks', north: 'block/crafting_table_front', south: 'block/crafting_table_front', east: 'block/crafting_table_side', west: 'block/crafting_table_side' },
+        furnace: { top: 'block/furnace_top', down: 'block/furnace_top', north: 'block/furnace_front', south: 'block/furnace_side', east: 'block/furnace_side', west: 'block/furnace_side' },
+        smoker: { top: 'block/smoker_top', down: 'block/smoker_bottom', north: 'block/smoker_front', south: 'block/smoker_side', east: 'block/smoker_side', west: 'block/smoker_side' },
+        barrel: { top: 'block/barrel_top', down: 'block/barrel_bottom', north: 'block/barrel_side', south: 'block/barrel_side', east: 'block/barrel_side', west: 'block/barrel_side' },
+        anvil: { top: 'block/anvil_top', down: 'block/anvil', north: 'block/anvil', south: 'block/anvil', east: 'block/anvil', west: 'block/anvil' },
+        enchanting_table: { top: 'block/enchanting_table_top', down: 'block/enchanting_table_bottom', north: 'block/enchanting_table_side', south: 'block/enchanting_table_side', east: 'block/enchanting_table_side', west: 'block/enchanting_table_side' },
+        lectern: { top: 'block/lectern_top', down: 'block/oak_planks', north: 'block/lectern_front', south: 'block/lectern_sides', east: 'block/lectern_sides', west: 'block/lectern_sides' },
+        bookshelf: { top: 'block/oak_planks', down: 'block/oak_planks', north: 'block/bookshelf', south: 'block/bookshelf', east: 'block/bookshelf', west: 'block/bookshelf' },
+        jukebox: { top: 'block/jukebox_top', down: 'block/jukebox_side', north: 'block/jukebox_side', south: 'block/jukebox_side', east: 'block/jukebox_side', west: 'block/jukebox_side' },
+        hay_block: { top: 'block/hay_block_top', down: 'block/hay_block_top', north: 'block/hay_block_side', south: 'block/hay_block_side', east: 'block/hay_block_side', west: 'block/hay_block_side' },
+        spruce_log: { top: 'block/spruce_log_top', down: 'block/spruce_log_top', north: 'block/spruce_log', south: 'block/spruce_log', east: 'block/spruce_log', west: 'block/spruce_log' },
+        birch_log: { top: 'block/birch_log_top', down: 'block/birch_log_top', north: 'block/birch_log', south: 'block/birch_log', east: 'block/birch_log', west: 'block/birch_log' },
+        dark_oak_log: { top: 'block/dark_oak_log_top', down: 'block/dark_oak_log_top', north: 'block/dark_oak_log', south: 'block/dark_oak_log', east: 'block/dark_oak_log', west: 'block/dark_oak_log' },
+      };
+      function _rawBlockFaces(rawId) {
+        const base = String(rawId || '').split(':').pop().split('[')[0];
+        if (base === 'brewing_stand') return { tex: 'block/brewing_stand', layer: 'cutout', decor: true, el: { from: [2, 0, 2], to: [14, 14, 14] } };
+        if (base === 'bell') return { tex: 'block/bell_side', el: { from: [4, 2, 4], to: [12, 14, 12] } };
+        if (base === 'iron_bars') return { tex: 'block/iron_bars', layer: 'cutout', decor: true, el: { from: [7, 0, 0], to: [9, 16, 16] } };
+        if (base === 'dark_oak_planks') return { tex: 'block/dark_oak_planks' };
+        const sp = _blockFaceSpecs[base];
+        if (!sp) return null;
+        return {
+          el: {
+            from: [0, 0, 0],
+            to: base === 'enchanting_table' ? [16, 12, 16] : [16, 16, 16],
+            faces: {
+              up: { tex: sp.top }, down: { tex: sp.down },
+              north: { tex: sp.north }, south: { tex: sp.south }, east: { tex: sp.east }, west: { tex: sp.west },
+            },
+          },
+        };
+      }
       function support(e, [x, y, z]) {
         if (!e.build.cells.size) return 0;
         let h = -Infinity;
@@ -2248,7 +2444,133 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (valid(d.size)) g.scale.fromArray(d.size);
         else if (Number.isFinite(d.size)) g.scale.setScalar(d.size);
       }
+      // Real Minecraft entity/skin texture loader (embedded data URI -> HTTP /mc-assets -> null fallback)
+      const _entTexCache = new Map();
+      const _entImgCache = new Map();
+      function _entityTexUrl(key) {
+        const pre = window.__PRELOADED_PROJECT__?.entityTextures || {};
+        if (pre[key]) return pre[key];
+        if (!/^https?:/.test(location.protocol)) return null;
+        if (key.startsWith('entity/player/wide/') || key.startsWith('entity/player/slim/')) {
+          const fname = key.split('/').pop();
+          if (fname === 'steve' || fname === 'alex') return '/mc-assets/vanilla/1.21.10/textures/' + key + '.png';
+          return '/mc-assets/custom/skins/' + key.slice('entity/player/'.length) + '.png';
+        }
+        return '/mc-assets/vanilla/1.21.10/textures/' + key + '.png';
+      }
+      function _loadEntityImage(key) {
+        if (_entImgCache.has(key)) return _entImgCache.get(key);
+        const url = _entityTexUrl(key);
+        if (!url) return Promise.resolve(null);
+        const p = new Promise((res) => {
+          const im = new Image();
+          im.crossOrigin = 'anonymous';
+          im.onload = () => res(im);
+          im.onerror = () => res(null);
+          im.src = url;
+        });
+        _entImgCache.set(key, p);
+        return p;
+      }
+      function loadEntityTex(key) {
+        if (_entTexCache.has(key)) return _entTexCache.get(key);
+        const url = _entityTexUrl(key);
+        if (!url) return null;
+        const t = crisp(
+          new T.TextureLoader().load(
+            url,
+            () => { cacheWorld = null; dirty = true; },
+            undefined,
+            () => {},
+          ),
+        );
+        _entTexCache.set(key, t);
+        return t;
+      }
+      function _loadStackedEntityTex(keys, tintCollar = null, texW = 64, texH = 64) {
+        const cacheKey = 'stack:' + keys.join('|') + (tintCollar || '') + ':' + texW + 'x' + texH;
+        if (_entTexCache.has(cacheKey)) return _entTexCache.get(cacheKey);
+        const first = loadEntityTex(keys[0]);
+        if (!first) return null;
+        if (keys.length === 1) return first;
+        const cv = document.createElement('canvas');
+        cv.width = texW; cv.height = texH;
+        const tex = new T.CanvasTexture(cv);
+        tex.magFilter = tex.minFilter = T.NearestFilter;
+        tex.generateMipmaps = false;
+        tex.colorSpace = T.SRGBColorSpace;
+        _entTexCache.set(cacheKey, tex);
+        Promise.all(keys.map(_loadEntityImage)).then((imgs) => {
+          const validImgs = imgs.filter(Boolean);
+          if (!validImgs.length) return;
+          const iw = validImgs[0].width || texW;
+          const ih = validImgs[0].height || texH;
+          if (cv.width !== iw || cv.height !== ih) { cv.width = iw; cv.height = ih; }
+          const g = cv.getContext('2d');
+          g.imageSmoothingEnabled = false;
+          g.clearRect(0, 0, iw, ih);
+          imgs.forEach((im) => {
+            if (im) g.drawImage(im, 0, 0, iw, ih);
+          });
+          tex.needsUpdate = true;
+          cacheWorld = null;
+          dirty = true;
+        });
+        return tex;
+      }
+      function _mobTexKeys(d, model) {
+        const mob = String(d.mob || '').toLowerCase();
+        if (mob === 'player' && d.skin) {
+          const sk = String(d.skin).replace(/\.png$/i, '');
+          return { keys: ['entity/player/' + sk], collar: null };
+        }
+        if (mob === 'villager') {
+          const ov = Array.isArray(d.overlays) ? d.overlays.map((o) => 'entity/villager/' + String(o).replace(/\.png$/i, '')) : [];
+          return { keys: ['entity/villager/villager', ...ov], collar: null };
+        }
+        if (mob === 'wolf' || mob === 'dog') {
+          // Use wolf_tame directly (WOLF model has no separate mane box for wolf_collar UV 21..50,0..7)
+          return { keys: ['entity/wolf/wolf_tame'], collar: null };
+        }
+        const mapped = window.__MC_RIGS__?.MOB_TEX_MAP?.[mob];
+        return { keys: [mapped || model.defaultTexture], collar: null };
+      }
       function rig(d) {
+        const MR = window.__MC_RIGS__;
+        if (!d.prop && MR) {
+          const mobName = String(d.mob || '').toLowerCase();
+          const texId = mobName === 'player' && d.skin ? 'entity/player/' + d.skin : '';
+          const model = MR.modelFor(mobName, texId);
+          if (model) {
+            const { keys, collar } = _mobTexKeys(d, model);
+            const hasRealTex = _entityTexUrl(keys[0]);
+            if (hasRealTex) {
+              const skinTex = _loadStackedEntityTex(keys, collar, model.tex[0], model.tex[1]);
+              if (skinTex) {
+                const mc = MR.buildMcMob(model, [skinTex], []);
+                const ra = mc.parts.get('right_arm');
+                const nodes = Object.fromEntries(mc.parts.entries());
+                if (ra && !nodes.itemAnchor) {
+                  const anc = group(ra, -1, 10, 0);
+                  anc.name = 'itemAnchor';
+                  anc.scale.setScalar(16);
+                  anc.rotation.x = Math.PI;
+                  nodes.itemAnchor = anc;
+                }
+                return {
+                  root: mc.root,
+                  mc,
+                  model,
+                  nodes,
+                  d,
+                  dog: model.rig === 'quadruped',
+                  unit: d.scale ?? model.scale ?? 1,
+                  seed: String(d.id || '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0) * 0.37,
+                };
+              }
+            }
+          }
+        }
         let root = new T.Group(),
           nodes = {},
           node = (name, g, x, y, z) => {
@@ -2377,6 +2699,48 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         return { root, nodes, d, dog, unit: d.h / (dog ? 0.905 : 1.96) };
       }
       function pose(r, o, s, f) {
+        if (r.mc && window.__MC_RIGS__) {
+          const { root, mc, model, d, nodes: j } = r;
+          const gait = o.gait || (o.moving ? 'walk' : 'idle');
+          const action = /run/i.test(gait) ? 'run' : /walk/i.test(gait) ? 'walk' : 'idle';
+          let lookVec = null;
+          if (o.look) {
+            if (Array.isArray(o.look) && o.look.length === 3 && o.look.every(Number.isFinite)) lookVec = o.look;
+            else if (typeof o.look === 'string') {
+              if (o.look === 'cam' && cameraNow?.pos) lookVec = cameraNow.pos;
+              else if (rigs[o.look]?.o?.at) {
+                const tr = rigs[o.look];
+                lookVec = [tr.o.at[0], tr.o.at[1] + (tr.dog ? 0.55 : 1.55) * (tr.o.scale || 1), tr.o.at[2]];
+              }
+            }
+          }
+          const acts = (s.acts[d.id] || []).map((a) => ({ ...a }));
+          window.__MC_RIGS__.poseMcMob(model, mc, {
+            at: o.at,
+            facing: o.facing ?? 0,
+            scale: o.scale ?? d.scale ?? 1,
+            look: lookVec,
+            action,
+            aim: typeof o.aim === 'number' ? o.aim : 0,
+            acts,
+            frame: f,
+            age: f * (20 / Math.max(1, P.fps)),
+            seed: r.seed || 0,
+            boneOffsets: _evalBoneTracks(s.id, d.id, f),
+          });
+          root.visible = !o.hidden && !hidden.has(d.id);
+          r.o = o;
+          const activeActs = acts.filter((a) => f >= a.f && (f < a.f + (a.len || 1) || (a.kind === 'throw' && a.from && a.to) || a.kind === 'bed'));
+          r.action = activeActs.map((a) => a.kind).join(', ') || 'Idle';
+          r.gait = gait;
+          const item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
+          if (j.itemAnchor && item !== r.item) {
+            j.itemAnchor.clear();
+            if (item) propModel(j.itemAnchor, { kind: item, size: 0.65 });
+            r.item = item;
+          }
+          return;
+        }
         let { root, nodes: j, d, dog, unit } = r,
           t = f / P.fps,
           squash = Math.max(0.05, o.squash || 1),
@@ -2588,7 +2952,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               break;
             }
             case 'stomp':
-              j.lLeg.rotation.x = -v * 1.32;
+              j.lLeg.rotation.x = -v * 0.55;
+              body.position.y = Math.max(0, Math.sin(p * Math.PI) * 0.08 - (p > 0.7 ? 0.05 : 0));
               break;
             case 'lean':
               body.rotation.x += 0.25 * hold;
@@ -3072,12 +3437,569 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
         }
       }
+      // =========================================================================
+      // MINI BLENDER EDITOR STATE: TransformControls, Bones, Templates, 2D/3D, Keyframe-Gated Revert
+      // =========================================================================
+      const _edInit = () => ({
+        boneKeyframes: {}, // { [shotId]: { [actorId]: { [boneName]: [{ f, rotDeg: [x,y,z] }] } } }
+        addedLiving: [],   // [{ id, label, mob, skin?, overlays?, h, at, facing, scale, startFrame, endFrame, keys: [{f,at,facing,scale}] }]
+        addedProps: [],    // [{ id, label, kind: 'chest'|'block'|'item', block?, item?, at, rotY, scale, open?, startFrame, endFrame, keys: [...] }]
+        addedStructures: [], // [{ id, templateId, label, ops, at, rotY, scale, startFrame, endFrame }]
+        overlays2D: [],    // [{ id, kind: 'text'|'image', name?, text?, dataUrl?, x, y, size, w, color, bg, opacity, rot, startFrame, endFrame }]
+        text3D: [],        // [{ id, text, color, bg, at, rot, scale, billboard, startFrame, endFrame }]
+      });
+      let edState = _edInit(),
+        edMode = 'select', // 'select' | 'move' | 'rotate' | 'scale' | 'pose'
+        edSpace = 'world',
+        edAutoKey = false,
+        edSelectedBone = null,
+        edDraftBones = {}, // { [actorId]: { [boneName]: [rx, ry, rz] } } — cleared on scrub/play unless keyed!
+        edDraftCam = null,
+        edDraftAdded = {}, // { [objId]: { at?, rotY?, scale?, rot? } }
+        edTplCat = 'Living',
+        edTplQuery = '',
+        edCounter = 1,
+        edUndo = [],
+        _edDragging = false;
+      const boneOverlayGroup = new T.Group(),
+        addedGroup = new T.Group(),
+        camGizmoProxy = new T.Object3D(),
+        lookGizmoProxy = new T.Object3D(),
+        lookGizmoHandle = new T.Mesh(new T.SphereGeometry(0.14, 12, 12), new T.MeshBasicMaterial({ color: 0xffb342, depthTest: false, transparent: true, opacity: 0.9 })),
+        edAddedObjs = new Map();
+      boneOverlayGroup.renderOrder = 30;
+      lookGizmoHandle.renderOrder = 28;
+      lookGizmoHandle.userData.isLookTarget = true;
+      scene.add(boneOverlayGroup, addedGroup, camGizmoProxy, lookGizmoProxy);
+      let edCamTargetMode = 'pos'; // 'pos' | 'look'
+      const tfCtrl = new TransformControls(orbit, R.domElement);
+      tfCtrl.setSize(0.8);
+      const tcHelper = tfCtrl.getHelper();
+      scene.add(tcHelper);
+      tfCtrl.addEventListener('dragging-changed', (ev) => {
+        _edDragging = ev.value;
+        controls.enabled = prefs.mode === 'orbit' && !ev.value;
+        if (!ev.value) _onGizmoDragEnd();
+      });
+      tfCtrl.addEventListener('objectChange', () => {
+        if (!_edDragging) return;
+        _onGizmoObjectChange();
+        dirty = true;
+      });
+      function _hasDrafts() {
+        return (
+          Object.keys(overrides).length > 0 ||
+          Boolean(camOverride) ||
+          Boolean(edDraftCam) ||
+          Object.keys(edDraftBones).length > 0 ||
+          Object.keys(edDraftAdded).length > 0
+        );
+      }
+      function _updateEdBar() {
+        const map = { edSelect: 'select', edMove: 'move', edRotate: 'rotate', edScale: 'scale', edPose: 'pose' };
+        for (const [bid, m] of entries(map)) if ($(bid)) $(bid).classList.toggle('active', edMode === m);
+        if ($('edSpace')) $('edSpace').textContent = edSpace === 'world' ? 'World' : 'Local';
+        if ($('edAutoKey')) $('edAutoKey').classList.toggle('active', edAutoKey);
+        const dirtyDraft = _hasDrafts();
+        if ($('edKey')) $('edKey').classList.toggle('warn', dirtyDraft);
+        if ($('edRevert')) show('edRevert', dirtyDraft);
+        if ($('edDraft')) {
+          show('edDraft', dirtyDraft && !edAutoKey);
+          $('edDraft').textContent = '● UNKEYED EDIT — Press K to Keyframe (scrub/play reverts)';
+        }
+      }
+      function _pushUndo() {
+        edUndo.push(clone({ edState, edDraftBones, edDraftAdded, overrides, camOverride, edDraftCam }));
+        if (edUndo.length > 30) edUndo.shift();
+      }
+      function _revertDrafts(silent = false) {
+        if (!_hasDrafts()) return;
+        overrides = obj();
+        camOverride = null;
+        edDraftCam = null;
+        edDraftBones = {};
+        edDraftAdded = {};
+        _updateEdBar();
+        if (!silent) toast('Reverted unkeyed edits');
+      }
+      function _setEdMode(m) {
+        edMode = m;
+        if (m === 'move') tfCtrl.setMode('translate');
+        else if (m === 'rotate' || m === 'pose') tfCtrl.setMode('rotate');
+        else if (m === 'scale') tfCtrl.setMode('scale');
+        tfCtrl.setSpace(m === 'pose' ? 'local' : edSpace);
+        _updateEdBar();
+        _syncGizmo();
+        dirty = true;
+      }
+      function _evalBoneTracks(shotId, actorId, localF) {
+        const perActor = edState.boneKeyframes[shotId]?.[actorId];
+        const out = {};
+        if (perActor) {
+          for (const [bName, list] of entries(perActor)) {
+            if (!Array.isArray(list) || !list.length) continue;
+            const s = [...list].sort((a, b) => a.f - b.f);
+            let deg;
+            if (localF <= s[0].f) deg = s[0].rotDeg;
+            else if (localF >= s[s.length - 1].f) deg = s[s.length - 1].rotDeg;
+            else {
+              deg = s[0].rotDeg;
+              for (let i = 1; i < s.length; i++) {
+                if (localF <= s[i].f) {
+                  const t = (localF - s[i - 1].f) / Math.max(0.0001, s[i].f - s[i - 1].f);
+                  deg = [0, 1, 2].map((k) => mix(s[i - 1].rotDeg[k] || 0, s[i].rotDeg[k] || 0, t));
+                  break;
+                }
+              }
+            }
+            out[bName] = deg;
+          }
+        }
+        const draft = edDraftBones[actorId];
+        if (draft) for (const [bName, deg] of entries(draft)) out[bName] = deg;
+        return Object.keys(out).length ? out : null;
+      }
+      function _buildBoneOverlay() {
+        boneOverlayGroup.clear();
+        const r = rigs[selected] || edAddedObjs.get(selected);
+        if (!r?.mc || !r.root?.visible || !(edMode === 'pose' || flags.Bones)) return;
+        const matLine = new T.LineBasicMaterial({ color: 0x3bd8ff, depthTest: false, transparent: true, opacity: 0.78 });
+        const jGeo = new T.OctahedronGeometry(0.065);
+        r.root.updateMatrixWorld(true);
+        const worldPos = new Map();
+        for (const [name, grp] of r.mc.parts.entries()) {
+          const wp = new T.Vector3();
+          grp.getWorldPosition(wp);
+          worldPos.set(name, wp);
+          const isSel = name === edSelectedBone;
+          const m = new T.Mesh(
+            jGeo,
+            new T.MeshBasicMaterial({ color: isSel ? 0xffc83b : 0x3bd8ff, depthTest: false, transparent: true, opacity: isSel ? 1 : 0.85 }),
+          );
+          m.position.copy(wp);
+          m.scale.setScalar(isSel ? 1.45 : 1.0);
+          m.userData.isBoneHandle = true;
+          m.userData.ownerActorId = selected;
+          m.userData.boneName = name;
+          m.renderOrder = 32;
+          boneOverlayGroup.add(m);
+        }
+        for (const ln of r.mc.boneLinks || []) {
+          if (!ln.parent) continue;
+          const a = worldPos.get(ln.parent),
+            b = worldPos.get(ln.child);
+          if (!a || !b) continue;
+          const g = new T.BufferGeometry().setFromPoints([a, b]);
+          const line = new T.Line(g, matLine);
+          line.renderOrder = 30;
+          boneOverlayGroup.add(line);
+        }
+      }
+      function _syncGizmo() {
+        tfCtrl.detach();
+        lookGizmoHandle.visible = false;
+        if (!controls.enabled || edMode === 'select') return;
+        if (selected === 'Film Camera' && (edMode === 'move' || edMode === 'rotate')) {
+          if (edCamTargetMode === 'look') {
+            lookGizmoProxy.position.fromArray(cameraNow.look);
+            lookGizmoHandle.visible = true;
+            lookGizmoHandle.position.copy(lookGizmoProxy.position);
+            scene.add(lookGizmoHandle);
+            tfCtrl.setMode('translate');
+            tfCtrl.attach(lookGizmoProxy);
+          } else {
+            camGizmoProxy.position.fromArray(cameraNow.pos);
+            camGizmoProxy.lookAt(...cameraNow.look);
+            tfCtrl.setMode('translate');
+            tfCtrl.attach(camGizmoProxy);
+          }
+          return;
+        }
+        const addedRec = edAddedObjs.get(selected);
+        if (edMode === 'pose') {
+          const r = rigs[selected] || addedRec;
+          if (r?.mc && edSelectedBone && r.mc.parts.has(edSelectedBone)) {
+            tfCtrl.setMode('rotate');
+            tfCtrl.setSpace('local');
+            tfCtrl.attach(r.mc.parts.get(edSelectedBone));
+          }
+          return;
+        }
+        if (addedRec?.root?.visible) {
+          tfCtrl.attach(addedRec.root);
+          return;
+        }
+        if (rigs[selected]?.root?.visible) {
+          tfCtrl.attach(rigs[selected].root);
+        }
+      }
+      function _onGizmoObjectChange() {
+        const objT = tfCtrl.object;
+        if (!objT) return;
+        if (objT === camGizmoProxy) {
+          camOverride = { ...(camOverride || cameraNow), shot: S.id, f: keyTime(), pos: arr(objT.position), look: [...cameraNow.look], fov: cameraNow.fov };
+          edDraftCam = camOverride;
+          setCamera(film, camOverride);
+          cameraNow = camOverride;
+        } else if (objT === lookGizmoProxy) {
+          camOverride = { ...(camOverride || cameraNow), shot: S.id, f: keyTime(), pos: [...cameraNow.pos], look: arr(objT.position), fov: cameraNow.fov };
+          edDraftCam = camOverride;
+          lookGizmoHandle.position.copy(objT.position);
+          setCamera(film, camOverride);
+          cameraNow = camOverride;
+        } else if (edMode === 'pose' && edSelectedBone) {
+          const r = rigs[selected] || edAddedObjs.get(selected);
+          const part = r?.mc?.parts.get(edSelectedBone);
+          if (part) {
+            // Measure delta relative to base procedural frame captured right before drag
+            const base = part.userData._dragStartRot;
+            const prevOff = part.userData._dragStartOff || [0, 0, 0];
+            if (base) {
+              const R2D = 180 / Math.PI;
+              const nextOff = [
+                round(prevOff[0] + (part.rotation.x - base.x) * R2D),
+                round(prevOff[1] + (part.rotation.y - base.y) * R2D),
+                round(prevOff[2] + (part.rotation.z - base.z) * R2D),
+              ];
+              (edDraftBones[selected] ??= {})[edSelectedBone] = nextOff;
+            }
+          }
+        } else if (edAddedObjs.has(selected)) {
+          const rec = edAddedObjs.get(selected);
+          const d = (edDraftAdded[selected] ??= {});
+          d.at = arr(rec.root.position);
+          d.rotY = round(-rec.root.rotation.y / rad);
+          d.scale = round(rec.root.scale.x);
+        } else if (rigs[selected]) {
+          const r = rigs[selected];
+          const o = (overrides[overrideKey()] ??= {});
+          if (edMode === 'move') o.at = arr(r.root.position);
+          if (edMode === 'rotate') o.facing = round(-r.root.rotation.y / rad);
+          if (edMode === 'scale') o.scale = round(Math.max(0.05, r.root.scale.x / (r.unit || 1)));
+        }
+        _buildBoneOverlay();
+        _updateEdBar();
+        if (tab === 0) inspectValues();
+      }
+      function _onGizmoDragEnd() {
+        const objT = tfCtrl.object;
+        if (edMode === 'pose' && edSelectedBone && objT?.userData) {
+          delete objT.userData._dragStartRot;
+          delete objT.userData._dragStartOff;
+        }
+        if (edAutoKey) _commitAllDraftKeys();
+        else _updateEdBar();
+      }
+      tfCtrl.addEventListener('mouseDown', () => {
+        _pushUndo();
+        if (edMode === 'pose' && edSelectedBone) {
+          const r = rigs[selected] || edAddedObjs.get(selected);
+          const part = r?.mc?.parts.get(edSelectedBone);
+          if (part) {
+            part.userData._dragStartRot = part.rotation.clone();
+            const cur = _evalBoneTracks(S.id, selected, L)?.[edSelectedBone] || [0, 0, 0];
+            part.userData._dragStartOff = [...cur];
+          }
+        }
+      });
+      function _commitAllDraftKeys() {
+        let count = 0;
+        // 1. Bone keyframes
+        for (const [aid, map] of entries(edDraftBones)) {
+          for (const [bName, deg] of entries(map)) {
+            const tr = (((edState.boneKeyframes[S.id] ??= {})[aid] ??= {})[bName] ??= []);
+            const hit = tr.find((k) => k.f === L);
+            if (hit) hit.rotDeg = [...deg];
+            else tr.push({ f: L, rotDeg: [...deg] });
+            tr.sort((a, b) => a.f - b.f);
+            count++;
+          }
+        }
+        edDraftBones = {};
+        // 2. Added object keyframes
+        for (const [oid, diff] of entries(edDraftAdded)) {
+          const mobRec = edState.addedLiving.find((x) => x.id === oid);
+          const propRec = edState.addedProps.find((x) => x.id === oid);
+          const structRec = edState.addedStructures.find((x) => x.id === oid);
+          const t3 = edState.text3D.find((x) => x.id === oid);
+          const target = mobRec || propRec || structRec || t3;
+          if (target) {
+            if (diff.at) target.at = [...diff.at];
+            if (diff.rotY != null) {
+              if (mobRec) mobRec.facing = diff.rotY;
+              else if (t3) t3.rot = [t3.rot?.[0] || 0, diff.rotY, t3.rot?.[2] || 0];
+              else target.rotY = diff.rotY;
+            }
+            if (diff.scale != null) target.scale = diff.scale;
+            if (mobRec || propRec) {
+              target.keys ??= [];
+              const kf = { f: F, at: [...target.at], ...(mobRec ? { facing: target.facing } : { rotY: target.rotY }), scale: target.scale };
+              const old = target.keys.find((k) => k.f === F);
+              if (old) Object.assign(old, kf);
+              else target.keys.push(kf);
+              target.keys.sort((a, b) => a.f - b.f);
+            }
+            count++;
+          }
+        }
+        edDraftAdded = {};
+        // 3. Camera draft -> real keyframe
+        if (camOverride?.shot === S.id) {
+          insert(true);
+          count++;
+        }
+        // 4. Actor / prop draft -> real keyframe
+        for (const ok of Object.keys(overrides)) {
+          const [sid0, aid0] = ok.split('/');
+          if (sid0 === S.id && rigs[aid0]) {
+            const prevSel = selected;
+            selected = aid0;
+            insert(false);
+            selected = prevSel;
+            count++;
+          }
+        }
+        _updateEdBar();
+        keymarks();
+        evaluate(F);
+        if (count) toast(`Keyframed ${count} edit(s) at f=${F} (shot ${S.id})`);
+        else toast('Nothing unkeyed to save — move an object/bone/camera first');
+      }
+      function _make3DTextObject(spec) {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 160;
+        const g = c.getContext('2d');
+        g.clearRect(0, 0, 512, 160);
+        if (spec.bg && spec.bg !== 'transparent') {
+          g.fillStyle = spec.bg;
+          g.fillRect(10, 22, 492, 116);
+        }
+        g.font = 'bold 64px system-ui,sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.lineWidth = 10; g.strokeStyle = '#0c0e14';
+        g.strokeText(String(spec.text || 'Text'), 256, 82, 470);
+        g.fillStyle = spec.color || '#ffffff';
+        g.fillText(String(spec.text || 'Text'), 256, 82, 470);
+        const tex = new T.CanvasTexture(c);
+        tex.colorSpace = T.SRGBColorSpace;
+        const grp = new T.Group();
+        if (spec.billboard) {
+          const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true }));
+          sp.scale.set(3.2, 1.0, 1);
+          sp.userData.id = spec.id;
+          grp.add(sp);
+        } else {
+          const mesh = new T.Mesh(new T.PlaneGeometry(3.2, 1.0), new T.MeshBasicMaterial({ map: tex, transparent: true, side: T.DoubleSide }));
+          mesh.userData.id = spec.id;
+          grp.add(mesh);
+        }
+        return grp;
+      }
+      function _buildStructureGroup(ops) {
+        const grp = new T.Group();
+        const geoCache = new Map();
+        const baseCube = new T.BoxGeometry(1, 1, 1);
+        const loadBlockTex = (texKey) => {
+          const pre = window.__PRELOADED_PROJECT__?.textures || {};
+          const stem = texKey.split('/').pop();
+          const url = pre[texKey] || pre['block/' + stem] || (/^https?:/.test(location.protocol) ? '/mc-assets/vanilla/1.21.10/textures/block/' + stem + '.png' : null);
+          if (!url) return null;
+          const k = 'tpltex:' + texKey;
+          if (_entTexCache.has(k)) return _entTexCache.get(k);
+          const t = crisp(new T.TextureLoader().load(url, () => { dirty = true; }));
+          _entTexCache.set(k, t);
+          return t;
+        };
+        const groups = new Map();
+        for (const op of ops) {
+          if (!groups.has(op.block)) groups.set(op.block, []);
+          groups.get(op.block).push(op);
+        }
+        const faces = ['east', 'west', 'up', 'down', 'south', 'north'];
+        for (const [blkId, list] of groups.entries()) {
+          const sp = _rawBlockFaces(blkId) || (blkId === 'oak_leaves' ? { tint: '#77AB2F', layer: 'cutout', tex: 'block/oak_leaves' } : blkId === 'water' ? { tint: '#3f76e4', layer: 'translucent', tex: 'block/water_still', decor: true } : null);
+          let mat;
+          let g = baseCube;
+          if (sp?.el?.faces) {
+            mat = faces.map((side) => {
+              const fn = sp.el.faces[side]?.tex || sp.tex || 'block/' + blkId.split('[')[0];
+              const tex = loadBlockTex(fn);
+              return new T.MeshLambertMaterial({ color: tex ? '#fff' : color(blkId), map: tex || null, alphaTest: sp.layer === 'cutout' ? 0.35 : 0 });
+            });
+          } else {
+            const stem = (sp?.tex || 'block/' + blkId.split('[')[0]);
+            const tex = loadBlockTex(stem);
+            mat = new T.MeshLambertMaterial({
+              color: sp?.tint ?? (tex ? '#fff' : color(blkId)),
+              map: tex || null,
+              transparent: sp?.layer === 'translucent',
+              opacity: sp?.layer === 'translucent' ? 0.65 : 1,
+              alphaTest: sp?.layer === 'cutout' ? 0.35 : 0,
+              emissive: /torch|lantern|campfire/.test(blkId) ? 0xffa838 : 0,
+              emissiveIntensity: /torch|lantern|campfire/.test(blkId) ? 0.85 : 0,
+            });
+          }
+          const im = new T.InstancedMesh(g, mat, list.length);
+          const mtx = new T.Matrix4(),
+            scl = new T.Vector3(1, 1, 1),
+            rot = new T.Quaternion();
+          if (sp?.el?.from && sp?.el?.to) {
+            scl.set((sp.el.to[0] - sp.el.from[0]) / 16, (sp.el.to[1] - sp.el.from[1]) / 16, (sp.el.to[2] - sp.el.from[2]) / 16);
+          }
+          list.forEach((op, idx) => {
+            mtx.compose(new T.Vector3(op.x + 0.5, op.y + scl.y * 0.5, op.z + 0.5), rot, scl);
+            im.setMatrixAt(idx, mtx);
+          });
+          im.castShadow = true; im.receiveShadow = true;
+          grp.add(im);
+        }
+        return grp;
+      }
+      function _rebuildAdded() {
+        addedGroup.clear();
+        edAddedObjs.clear();
+        const MR = window.__MC_RIGS__;
+        for (const rec of edState.addedLiving) {
+          const model = MR?.modelFor(rec.mob, rec.skin ? 'entity/player/' + rec.skin : '');
+          let root, mc = null;
+          if (model && MR) {
+            const keys = rec.mob === 'player' && rec.skin ? ['entity/player/' + rec.skin.replace(/\.png$/, '')] : rec.mob === 'villager' && rec.overlays?.length ? ['entity/villager/villager', ...rec.overlays.map((o) => 'entity/villager/' + o)] : [MR.MOB_TEX_MAP[rec.mob] || model.defaultTexture];
+            const tex = _loadStackedEntityTex(keys, null, model.tex[0], model.tex[1]);
+            mc = MR.buildMcMob(model, [tex || new T.Texture()], []);
+            root = mc.root;
+          } else {
+            root = rig({ id: rec.id, mob: rec.mob, h: rec.h || 1.8 }).root;
+          }
+          root.userData.id = rec.id;
+          root.traverse((o) => (o.userData.id = rec.id));
+          addedGroup.add(root);
+          edAddedObjs.set(rec.id, { kind: 'living', rec, root, mc, model });
+        }
+        for (const rec of edState.addedProps) {
+          let root, lidPivot = null;
+          if (rec.kind === 'chest') {
+            const ch = chestModel();
+            root = ch.root; lidPivot = ch.lidPivot;
+          } else if (rec.kind === 'block') {
+            root = _buildStructureGroup([{ x: 0, y: 0, z: 0, block: rec.block }]);
+            root.children.forEach((c) => { c.position.set(-0.5, 0, -0.5); });
+          } else {
+            root = new T.Group();
+            propModel(root, { kind: rec.item || 'box', size: 0.9 });
+          }
+          root.userData.id = rec.id;
+          root.traverse((o) => (o.userData.id = rec.id));
+          addedGroup.add(root);
+          edAddedObjs.set(rec.id, { kind: 'prop', rec, root, lidPivot });
+        }
+        for (const rec of edState.addedStructures) {
+          const root = _buildStructureGroup(rec.ops || []);
+          root.userData.id = rec.id;
+          root.traverse((o) => (o.userData.id = rec.id));
+          addedGroup.add(root);
+          edAddedObjs.set(rec.id, { kind: 'structure', rec, root });
+        }
+        for (const rec of edState.text3D) {
+          const root = _make3DTextObject(rec);
+          root.userData.id = rec.id;
+          root.traverse((o) => (o.userData.id = rec.id));
+          addedGroup.add(root);
+          edAddedObjs.set(rec.id, { kind: 'text3d', rec, root });
+        }
+        _syncGizmo();
+        dirty = true;
+      }
+      function _updateAdded(frame) {
+        for (const [id, entry] of edAddedObjs.entries()) {
+          const { rec, root, mc, model, lidPivot, kind } = entry;
+          const visible = !hidden.has(id) && frame >= (rec.startFrame ?? 0) && frame <= (rec.endFrame ?? 999999);
+          root.visible = visible;
+          if (!visible) continue;
+          const st = rec.keys?.length ? sample(rec.keys.map((k) => ({ ...k, f: k.f })), frame) : rec;
+          const draft = edDraftAdded[id] || {};
+          const at = draft.at || st.at || rec.at || [0, 0, 0];
+          const rotY = draft.rotY ?? st.facing ?? st.rotY ?? rec.facing ?? rec.rotY ?? 0;
+          const sc = draft.scale ?? st.scale ?? rec.scale ?? 1;
+          if (kind === 'living' && mc && model) {
+            window.__MC_RIGS__.poseMcMob(model, mc, {
+              at, facing: rotY, scale: sc, look: null, action: st.gait || 'idle', aim: 0, acts: [], frame: L, age: frame * (20 / Math.max(1, P.fps)), seed: id.length * 0.7,
+              boneOffsets: _evalBoneTracks(S.id, id, L),
+            });
+          } else if (kind === 'text3d') {
+            root.position.fromArray(at);
+            const rDeg = rec.rot || [0, 0, 0];
+            root.rotation.set(rDeg[0] * rad, -(rotY || rDeg[1]) * rad, rDeg[2] * rad);
+            root.scale.setScalar(sc);
+          } else {
+            root.position.fromArray(at);
+            root.rotation.set(0, -rotY * rad, 0);
+            root.scale.setScalar(sc);
+            if (lidPivot) lidPivot.rotation.x = -clamp(rec.open ?? 0, 0, 1) * Math.PI * 0.44;
+          }
+        }
+        // Update 2D overlays inside 9:16 Film frame
+        const ovBox = $('overlay2d');
+        if (ovBox) {
+          ovBox.innerHTML = edState.overlays2D
+            .filter((o) => !hidden.has(o.id) && frame >= (o.startFrame ?? 0) && frame <= (o.endFrame ?? 999999))
+            .map((o) => {
+              const sel = o.id === selected ? 'outline:2px solid #ffb342;' : '';
+              if (o.kind === 'image' && o.dataUrl) {
+                return `<img src="${o.dataUrl}" style="position:absolute;left:${o.x}%;top:${o.y}%;width:${o.w}%;opacity:${o.opacity ?? 1};transform:translate(-50%,-50%) rotate(${o.rot || 0}deg);${sel}pointer-events:none">`;
+              }
+              return `<div style="position:absolute;left:${o.x}%;top:${o.y}%;font-size:${(o.size || 22) * (filmRect.h / 640)}px;color:${esc(o.color || '#fff')};background:${esc(o.bg || 'transparent')};opacity:${o.opacity ?? 1};padding:2px 8px;border-radius:4px;font-weight:800;text-shadow:0 2px 4px #000;transform:translate(-50%,-50%) rotate(${o.rot || 0}deg);white-space:pre;${sel}">${esc(o.text || '')}</div>`;
+            })
+            .join('');
+        }
+      }
+      function _spawnPos() {
+        const p = controls.enabled ? arr(controls.target) : arr(vec(cameraNow.look || [0, 0, 0]));
+        return [round(p[0]), 0, round(p[2])];
+      }
+      function _exportPatchObject() {
+        const addedLivingClean = edState.addedLiving.map((x) => ({ ...x }));
+        const addedPropsClean = edState.addedProps.map((x) => ({ ...x }));
+        const addedStructClean = edState.addedStructures.map((x) => ({ id: x.id, templateId: x.templateId, label: x.label, at: x.at, rotY: x.rotY, scale: x.scale, startFrame: x.startFrame, endFrame: x.endFrame, opsCount: (x.ops || []).length, ops: x.ops }));
+        const ov2dClean = edState.overlays2D.map((o) => ({ ...o, dataUrl: o.dataUrl ? `[embedded ${o.name || o.id}, ${o.dataUrl.length} chars]` : undefined }));
+        return {
+          schema: 'kmanincraft-editor-patch/v1',
+          project: P.id,
+          exportedAt: new Date().toISOString(),
+          fps: P.fps,
+          editedActorsAndCams: [...edited],
+          boneKeyframes: edState.boneKeyframes,
+          addedLiving: addedLivingClean,
+          addedProps: addedPropsClean,
+          addedStructures: addedStructClean,
+          overlays2D: ov2dClean,
+          text3D: edState.text3D,
+          notes,
+          sourceOverridesSnapshot: {
+            raw: src.raw ? { shots: Object.fromEntries(entries(src.raw.shots).filter(([k]) => [...edited].some((e) => e.startsWith(k + '/')))) } : undefined,
+          },
+        };
+      }
+      function _agentPromptText() {
+        const pt = _exportPatchObject();
+        const boneCount = vals(pt.boneKeyframes).reduce((a, m) => a + vals(m).reduce((b, x) => b + Object.keys(x).length, 0), 0);
+        return `Apply my Voxel Studio Editor changes from editor_patch_${P.id}.json to projects/${P.id}/ (then rebuild sets/autokey, run preflight.py --strict, regenerate tester-${P.id}.html, and verify before rendering):
+- Edited actor/camera keyframes: ${pt.editedActorsAndCams.join(', ') || 'none'}
+- Bone pose keyframes: ${boneCount} bone track(s)
+- Added Living mobs: ${pt.addedLiving.length} (${pt.addedLiving.map((x) => x.mob).join(', ') || 'none'})
+- Added Props: ${pt.addedProps.length} (${pt.addedProps.map((x) => x.label).join(', ') || 'none'})
+- Added Structures: ${pt.addedStructures.length} (${pt.addedStructures.map((x) => x.label).join(', ') || 'none'})
+- 2D Overlays: ${pt.overlays2D.length} | 3D Text: ${pt.text3D.length}
+- Flagged Notes: ${pt.notes.length}`;
+      }
       let shadowMat = new T.MeshBasicMaterial({ color: 0x170f28, transparent: true, opacity: 0.36, depthWrite: false }),
         shadowGeo = new T.CircleGeometry(1, 12),
         fxGroup = new T.Group(),
         fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], bursts: [], glints: [] };
       sceneRoot.parent?.add?.(fxGroup);
       function chestModel() {
+        const MR = window.__MC_RIGS__;
+        const cTex = MR && _entityTexUrl('entity/chest/normal') ? loadEntityTex('entity/chest/normal') : null;
+        if (MR && cTex) return MR.buildMcChest(cTex);
         const root = new T.Group(),
           base = new T.Group(),
           lidPivot = new T.Group(),
@@ -3167,7 +4089,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         sceneRoot.add(fxGroup);
         fxState = { chests: [], blockProps: [], items: [], tethers: [], marks: [], bursts: [], glints: [] };
         const fx = s.fx || {};
-        const CHEST_ROT = { north: 0, east: 90, south: 180, west: 270 };
+        const CHEST_ROT = window.__MC_RIGS__?.CHEST_ROT || { south: 0, north: 180, east: 270, west: 90 };
         for (const c of fx.chests || []) {
           const m = chestModel();
           m.root.scale.setScalar(c.scale ?? 1);
@@ -3405,6 +4327,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
         }
         updateShotFX(s, L);
+        _updateAdded(F);
+        _buildBoneOverlay();
+        if (!_edDragging) _syncGizmo();
         for (let r of vals(rigs)) {
           if (r.links) {
             let a = rigs[r.d.from],
@@ -3644,16 +4569,26 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         }
       }
       function play(b) {
+        if (b && !edAutoKey && _hasDrafts()) {
+          _revertDrafts(true);
+          evaluate(F);
+        }
         playing = b;
         timeFrame = F;
         start = performance.now();
         $('play').innerHTML = icon(b ? 'pause' : 'play');
         txt('status', b ? 'Playing' : 'Paused');
         denied = false;
-        if (b) sync(true);
-        else audio.pause();
+        if (b) {
+          tfCtrl.detach();
+          sync(true);
+        } else {
+          audio.pause();
+          _syncGizmo();
+        }
       }
       function seek(f, resume = false) {
+        if (!edAutoKey && _hasDrafts() && Math.round(+f || 0) !== F) _revertDrafts(true);
         play(false);
         evaluate(f);
         sync(true);
@@ -3801,7 +4736,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         kv = (k, v) => `<div class="kv">${k}<b>${v}</b></div>`,
         div = (s, c = 'pad stack') => `<div class="${c}">${s}</div>`,
         panel = $('panel'),
-        tabs = ['Inspector', 'Scene / Voxel', 'Animation', 'JS Script', 'Issues', 'Notes'];
+        tabs = ['Inspector', 'Scene / Voxel', 'Animation', 'JS Script', 'Issues', 'Notes', 'Templates'];
       function fold(id, hide) {
         show(id, !hide);
         show(id === 'left' ? 'openLeft' : 'openRight', hide);
@@ -3825,24 +4760,50 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (!P) return;
         let buf = [];
         for (let s of P.shots) {
-          let list = (s.actors[selected] || s.props[selected])?.keys || s.cam;
-          for (let k of list) {
-            if (buf.length > 800) break;
-            let f = s.a + k.f;
+          // Purple: Camera keyframes
+          for (let k of s.cam || []) {
+            if (buf.length > 900) break;
+            let f = s.a + (k.f || 0);
             if (f >= 0 && f < P.n)
-              buf.push(
-                `<i style="position:absolute;top:73px;width:5px;height:5px;left:calc(${(100 * f) / P.n}% - 2px);background:#90a8cb;transform:rotate(45deg)"></i>`,
-              );
+              buf.push(`<i title="Cam f=${f}" onclick="window._jumpF(${f})" style="position:absolute;top:70px;width:6px;height:6px;left:calc(${(100 * f) / P.n}% - 3px);background:#b085ff;transform:rotate(45deg);cursor:pointer"></i>`);
+          }
+          // Blue: Selected Actor/Prop keyframes
+          let list = (s.actors[selected] || s.props[selected])?.keys || [];
+          for (let k of list) {
+            if (buf.length > 900) break;
+            let f = s.a + (k.f || 0);
+            if (f >= 0 && f < P.n)
+              buf.push(`<i title="${esc(selected)} f=${f}" onclick="window._jumpF(${f})" style="position:absolute;top:78px;width:6px;height:6px;left:calc(${(100 * f) / P.n}% - 3px);background:#5bb5ff;transform:rotate(45deg);cursor:pointer"></i>`);
+          }
+          // Amber: Bone pose keyframes on selected actor
+          const bMap = edState.boneKeyframes[s.id]?.[selected] || {};
+          for (const [bName, bList] of entries(bMap)) {
+            for (const k of bList || []) {
+              let f = s.a + (k.f || 0);
+              if (f >= 0 && f < P.n)
+                buf.push(`<i title="Bone ${esc(bName)} f=${f}" onclick="window._jumpF(${f})" style="position:absolute;top:62px;width:7px;height:7px;left:calc(${(100 * f) / P.n}% - 3.5px);background:#ffc43d;transform:rotate(45deg);cursor:pointer"></i>`);
+            }
+          }
+        }
+        // Added living / prop keyframes
+        for (const rec of [...edState.addedLiving, ...edState.addedProps]) {
+          if (rec.id !== selected) continue;
+          for (const k of rec.keys || []) {
+            buf.push(`<i title="${esc(rec.id)} f=${k.f}" onclick="window._jumpF(${k.f})" style="position:absolute;top:78px;width:7px;height:7px;left:calc(${(100 * k.f) / P.n}% - 3.5px);background:#5dffb0;transform:rotate(45deg);cursor:pointer"></i>`);
           }
         }
         $('keymarks').innerHTML = buf.join('');
       }
+      window._jumpF = (f) => seek(f);
       function select(id) {
+        if (selected !== id) edSelectedBone = null;
         selected = id;
         keymarks();
         tree();
         openTab(0);
         helpers();
+        _buildBoneOverlay();
+        _syncGizmo();
         dirty = true;
       }
       function tree() {
@@ -3854,6 +4815,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           ['Props', 'box', '#e9ae60', Object.keys(S.props)],
           ['Cameras', 'video', '#c098fc', ['Film Camera', 'Orbit Camera']],
           ['Lights', 'sun', '#f4d56f', ['Sun', 'Ambient']],
+          ['Added Living', 'users', '#5dffb0', edState.addedLiving.map((x) => x.id)],
+          ['Added Props', 'package', '#ffae5b', edState.addedProps.map((x) => x.id)],
+          ['Structures', 'castle', '#d69eff', edState.addedStructures.map((x) => x.id)],
+          ['2D & 3D Text', 'type', '#ff7fb6', [...edState.overlays2D.map((x) => x.id), ...edState.text3D.map((x) => x.id)]],
         ]) {
           let b = document.createElement('button');
           b.className = 'group';
@@ -3918,7 +4883,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       let down;
       R.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
       R.domElement.addEventListener('pointerup', (e) => {
-        if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+        if (_edDragging || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
         let { left, top } = view.getBoundingClientRect(),
           { x, y, w, h } = controls.enabled ? { x: 0, y: 0, w: W, h: H } : filmRect,
           ray = new T.Raycaster();
@@ -3926,15 +4891,48 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           { x: (2 * (e.clientX - left - x)) / w - 1, y: 1 - (2 * (e.clientY - top - y)) / h },
           controls.enabled ? orbit : film,
         );
-        let hit = ray.intersectObjects(
+        // 1. Bone joint diamond click -> immediately enter Pose mode on that bone!
+        if (controls.enabled && boneOverlayGroup.children.length) {
+          const bHit = ray.intersectObjects(boneOverlayGroup.children.filter((c) => c.userData.isBoneHandle), false)[0]?.object;
+          if (bHit) {
+            selected = bHit.userData.ownerActorId;
+            edSelectedBone = bHit.userData.boneName;
+            _setEdMode('pose');
+            openTab(0);
+            _buildBoneOverlay();
+            dirty = true;
+            return;
+          }
+        }
+        // 2. Draggable Look Target dot click when Film Camera is selected
+        if (controls.enabled && lookGizmoHandle.visible && ray.intersectObject(lookGizmoHandle, false).length) {
+          edCamTargetMode = 'look';
+          _syncGizmo();
+          return;
+        }
+        // 3. Added Living / Props / Structures / 3D Text
+        const addedHit = ray.intersectObjects(addedGroup.children.filter((c) => c.visible), true)[0]?.object;
+        if (addedHit) {
+          let p = addedHit;
+          while (p && !p.userData.id) p = p.parent;
+          if (p?.userData.id) {
+            flags.Selection = true;
+            select(p.userData.id);
+            return;
+          }
+        }
+        // 4. Original shot actors / props
+        const hitObj = ray.intersectObjects(
           vals(rigs)
             .filter((r) => r.root.visible)
             .map((r) => r.root),
           true,
         )[0]?.object;
+        let hit = hitObj;
         while (hit && !hit.userData.id) hit = hit.parent;
         if (hit) {
           flags.Selection = true;
+          if (edMode === 'pose' && hitObj?.userData?.boneName) edSelectedBone = hitObj.userData.boneName;
           select(hit.userData.id);
         }
       });
@@ -3946,9 +4944,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (!i) inspector();
         else if (i < 4) editor();
         else if (i === 4) issueList();
-        else noteList();
+        else if (i === 5) noteList();
+        else templatesPanel();
       }
-      $('tabs').innerHTML = ['sliders-horizontal', 'box', 'film', 'code-xml', 'triangle-alert', 'notebook-pen']
+      $('tabs').innerHTML = ['sliders-horizontal', 'box', 'film', 'code-xml', 'triangle-alert', 'notebook-pen', 'layout-grid']
         .map((k, i) => `<button class="icon ${i ? '' : 'active'}" title="${tabs[i]}" aria-label="${tabs[i]}">${icon(k)}</button>`)
         .join('');
       Array.from($('tabs').children).forEach((b, i) => (b.onclick = () => openTab(i)));
@@ -3970,7 +4969,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           pos: arr((free ? orbit : film).position),
           look: free ? arr(controls.target) : cameraNow.look.map(round),
           fov: round((free ? orbit : film).fov),
-          ease: 'inOut',
+          ease: 'linear',
         });
       function insert(camera = false) {
         play(false);
@@ -4008,13 +5007,273 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         tr.sort((a, b) => a.f - b.f);
         let k = overrideKey();
         commit(data, { keep: true });
-        if (camera) camOverride = null;
-        else delete overrides[k];
+        if (camera) {
+          camOverride = null;
+          edDraftCam = null;
+        } else delete overrides[k];
         edited.add(k);
+        _updateEdBar();
         evaluate(F);
         toast('Keyframe applied to edited data');
       }
+      function _templatesHTML() {
+        const MR = window.__MC_RIGS__,
+          MT = window.__MC_TEMPLATES__;
+        const q = edTplQuery.toLowerCase().trim();
+        const card = (id, label, sub, dataAttr) =>
+          `<button class="tplCard" ${dataAttr}><div><b>${esc(label)}</b><small>${esc(sub)}</small></div><span>＋</span></button>`;
+        let body = '';
+        if (edTplCat === 'Living') {
+          const list = (MR?.MOB_CATALOG || []).filter((m) => !q || (m.label + ' ' + m.group + ' ' + m.mob).toLowerCase().includes(q));
+          body = list.map((m) => card(m.id, m.label, `${m.group} · h=${m.h}m`, `data-living="${esc(m.id)}"`)).join('');
+        } else if (edTplCat === 'Props') {
+          const list = (MT?.PROP_TEMPLATES || []).filter((p) => !q || (p.label + ' ' + p.hint).toLowerCase().includes(q));
+          body = list.map((p) => card(p.id, p.label, p.hint, `data-prop="${esc(p.id)}"`)).join('');
+        } else {
+          const list = (MT?.STRUCTURE_TEMPLATES || []).filter((s) => !q || (s.label + ' ' + s.hint).toLowerCase().includes(q));
+          body = list.map((s) => card(s.id, s.label, s.hint, `data-struct="${esc(s.id)}"`)).join('');
+        }
+        return (
+          div(
+            `<input id="tplSearch" placeholder="Search mobs, props, houses, towers…" value="${esc(edTplQuery)}">` +
+              `<div class="tplTabs">${['Living', 'Props', 'Structures']
+                .map((c) => `<button data-cat="${c}" class="${edTplCat === c ? 'active' : ''}">${c}</button>`)
+                .join('')}</div>` +
+              `<div class="tplList">${body || '<small class="mut">No matching templates</small>'}</div>`,
+          ) + div(`<small class="mut">Spawns at current camera focus on Shot ${esc(S.id)}. Move/Rotate/Scale/Pose with gizmos, press K to keyframe, then click Patch to hand off exact edits to an agent!</small>`)
+        );
+      }
+      function templatesPanel() {
+        panelHTML(_templatesHTML());
+        $('tplSearch').oninput = (e) => {
+          edTplQuery = e.target.value;
+          templatesPanel();
+          const el = $('tplSearch');
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
+        };
+        panel.querySelectorAll('[data-cat]').forEach((b) => (b.onclick = () => { edTplCat = b.dataset.cat; templatesPanel(); }));
+        panel.querySelectorAll('[data-living]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              const m = (window.__MC_RIGS__?.MOB_CATALOG || []).find((x) => x.id === b.dataset.living);
+              if (!m) return;
+              _pushUndo();
+              const id = `${m.mob}_${edCounter++}`;
+              const at = _spawnPos();
+              edState.addedLiving.push({
+                id, label: m.label, mob: m.mob, skin: m.skin, overlays: m.overlays, h: m.h,
+                at, facing: 0, scale: 1, startFrame: S.a, endFrame: S.b - 1,
+                keys: [{ f: F, at: [...at], facing: 0, scale: 1 }],
+              });
+              _rebuildAdded();
+              evaluate(F);
+              select(id);
+              toast(`Added ${m.label} (${id})`);
+            }),
+        );
+        panel.querySelectorAll('[data-prop]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              const pt = (window.__MC_TEMPLATES__?.PROP_TEMPLATES || []).find((x) => x.id === b.dataset.prop);
+              if (!pt) return;
+              _pushUndo();
+              if (pt.kind === 'text2d') {
+                const id = `txt2d_${edCounter++}`;
+                edState.overlays2D.push({ id, kind: 'text', text: 'Your Text Here', x: 50, y: 22, size: 28, color: '#ffffff', bg: 'rgba(0,0,0,0.45)', opacity: 1, rot: 0, startFrame: S.a, endFrame: S.b - 1 });
+                evaluate(F);
+                select(id);
+                toast('Added 2D Text Overlay');
+              } else if (pt.kind === 'image2d') {
+                const inp = document.createElement('input');
+                inp.type = 'file';
+                inp.accept = 'image/png,image/jpeg,image/webp,image/gif';
+                inp.onchange = () => {
+                  const file = inp.files?.[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    const id = `img2d_${edCounter++}`;
+                    edState.overlays2D.push({ id, kind: 'image', name: file.name, dataUrl: reader.result, x: 50, y: 35, w: 38, opacity: 1, rot: 0, startFrame: S.a, endFrame: S.b - 1 });
+                    evaluate(F);
+                    select(id);
+                    toast(`Added 2D Picture: ${file.name}`);
+                  };
+                  reader.readAsDataURL(file);
+                };
+                inp.click();
+              } else if (pt.kind === 'text3d') {
+                const id = `txt3d_${edCounter++}`;
+                edState.text3D.push({ id, text: '3D LABEL', color: '#ffe04d', bg: 'rgba(15,18,28,0.65)', at: [_spawnPos()[0], 2.2, _spawnPos()[2]], rot: [0, 0, 0], scale: 1, billboard: true, startFrame: S.a, endFrame: S.b - 1 });
+                _rebuildAdded();
+                evaluate(F);
+                select(id);
+                toast('Added 3D World Text');
+              } else {
+                const id = `${pt.id}_${edCounter++}`;
+                const at = _spawnPos();
+                edState.addedProps.push({
+                  id, label: pt.label, kind: pt.kind, block: pt.block, item: pt.item,
+                  at, rotY: 0, scale: 1, open: 0, startFrame: S.a, endFrame: S.b - 1,
+                  keys: [{ f: F, at: [...at], rotY: 0, scale: 1 }],
+                });
+                _rebuildAdded();
+                evaluate(F);
+                select(id);
+                toast(`Added ${pt.label}`);
+              }
+            }),
+        );
+        panel.querySelectorAll('[data-struct]').forEach(
+          (b) =>
+            (b.onclick = () => {
+              const st = (window.__MC_TEMPLATES__?.STRUCTURE_TEMPLATES || []).find((x) => x.id === b.dataset.struct);
+              if (!st) return;
+              _pushUndo();
+              const id = `${st.id}_${edCounter++}`;
+              const ops = st.build();
+              const at = _spawnPos();
+              edState.addedStructures.push({ id, templateId: st.id, label: st.label, ops, at, rotY: 0, scale: 1, startFrame: 0, endFrame: P.n - 1 });
+              _rebuildAdded();
+              evaluate(F);
+              select(id);
+              toast(`Added ${st.label} (${ops.length} blocks)`);
+            }),
+        );
+      }
+      function _bonePanelHTML(r, actorId) {
+        if (!r?.mc) return '';
+        const names = [...r.mc.parts.keys()];
+        const curOff = _evalBoneTracks(S.id, actorId, L)?.[edSelectedBone] || [0, 0, 0];
+        const hasKeyHere = Boolean(edState.boneKeyframes[S.id]?.[actorId]?.[edSelectedBone]?.some((k) => k.f === L));
+        return div(
+          `<h4 class="flex">${icon('bone', '#ffc83b')} Bones / Pose Mode <button id="togglePose" class="end" style="font-size:10px;padding:2px 6px">${edMode === 'pose' ? 'Done' : 'Pose (P)'}</button></h4>` +
+            `<div class="boneGrid">${names.map((bn) => `<button class="boneChip ${bn === edSelectedBone ? 'active' : ''}" data-bone="${esc(bn)}">${esc(bn)}</button>`).join('')}</div>` +
+            (edSelectedBone
+              ? `<small>Selected bone: <b>${esc(edSelectedBone)}</b> ${hasKeyHere ? '<span style="color:#ffc83b">(Keyed)</span>' : ''}</small>` +
+                ['X', 'Y', 'Z']
+                  .map((ax, i) => `<div class="miniRow"><span style="width:14px;color:${['#ff8087', '#74dc9c', '#77b5ff'][i]}">${ax}</span><input type="range" id="br_${i}" min="-180" max="180" step="1" value="${Math.round(curOff[i])}"><span id="brv_${i}" style="width:36px;text-align:right;font-size:11px">${Math.round(curOff[i])}°</span></div>`)
+                  .join('') +
+                `<div class="wrap">${btn('keyBone', 'Key Bone (K)', 'diamond', 'blue')}${btn('resetBone', 'Zero Bone')}${hasKeyHere ? btn('delBoneKey', 'Del Key') : ''}</div>`
+              : `<small class="mut">Click any bone chip or 3D joint diamond to rotate like Blender.</small>`),
+        );
+      }
+      function _bindBonePanel(actorId) {
+        if ($('togglePose')) on('togglePose', () => { _setEdMode(edMode === 'pose' ? 'select' : 'pose'); _buildBoneOverlay(); inspector(); });
+        panel.querySelectorAll('[data-bone]').forEach((b) => (b.onclick = () => {
+          edSelectedBone = b.dataset.bone;
+          if (edMode !== 'pose') _setEdMode('pose');
+          _buildBoneOverlay();
+          _syncGizmo();
+          inspector();
+          dirty = true;
+        }));
+        if (edSelectedBone) {
+          [0, 1, 2].forEach((i) => {
+            const el = $('br_' + i);
+            if (!el) return;
+            el.oninput = () => {
+              const cur = [...(_evalBoneTracks(S.id, actorId, L)?.[edSelectedBone] || [0, 0, 0])];
+              cur[i] = +el.value;
+              (edDraftBones[actorId] ??= {})[edSelectedBone] = cur;
+              txt('brv_' + i, Math.round(cur[i]) + '°');
+              if (edAutoKey) _commitAllDraftKeys();
+              else { evaluate(F); _updateEdBar(); }
+            };
+          });
+          if ($('keyBone')) on('keyBone', _commitAllDraftKeys);
+          if ($('resetBone')) on('resetBone', () => {
+            (edDraftBones[actorId] ??= {})[edSelectedBone] = [0, 0, 0];
+            _commitAllDraftKeys();
+            inspector();
+          });
+          if ($('delBoneKey')) on('delBoneKey', () => {
+            const tr = edState.boneKeyframes[S.id]?.[actorId]?.[edSelectedBone];
+            if (tr) edState.boneKeyframes[S.id][actorId][edSelectedBone] = tr.filter((k) => k.f !== L);
+            keymarks();
+            evaluate(F);
+            inspector();
+            toast('Deleted bone keyframe');
+          });
+        }
+      }
+      function _customInspector() {
+        const ov2 = edState.overlays2D.find((x) => x.id === selected);
+        if (ov2) {
+          panelHTML(
+            div(`<h3>${esc(ov2.id)}</h3><small>${ov2.kind === 'image' ? '2D Picture Overlay' : '2D Text Overlay'}</small>`) +
+              div(
+                (ov2.kind === 'text' ? kv('Text', `<input id="ovText" value="${esc(ov2.text)}">`) + kv('Color', `<input id="ovCol" type="color" value="${ov2.color || '#ffffff'}">`) + kv('Bg', `<input id="ovBg" value="${esc(ov2.bg || 'transparent')}">`) + kv('Size', `<input id="ovSize" type="number" value="${ov2.size || 28}">`) : kv('Width %', `<input id="ovW" type="number" min="5" max="150" value="${ov2.w || 38}">`)) +
+                  kv('X %', `<input id="ovX" type="number" value="${ov2.x}">`) +
+                  kv('Y %', `<input id="ovY" type="number" value="${ov2.y}">`) +
+                  kv('Opacity', `<input id="ovOp" type="range" min="0" max="1" step="0.05" value="${ov2.opacity ?? 1}">`) +
+                  kv('Rotate °', `<input id="ovRot" type="number" value="${ov2.rot || 0}">`) +
+                  kv('Start f', `<input id="ovA" type="number" value="${ov2.startFrame}">`) +
+                  kv('End f', `<input id="ovB" type="number" value="${ov2.endFrame}">`) +
+                  btn('delCustom', 'Delete Overlay', 'trash'),
+              ),
+          );
+          const bind = (id, key, num = false) => { if ($(id)) $(id).oninput = (e) => { ov2[key] = num ? +e.target.value : e.target.value; evaluate(F); }; };
+          bind('ovText', 'text'); bind('ovCol', 'color'); bind('ovBg', 'bg'); bind('ovSize', 'size', true); bind('ovW', 'w', true);
+          bind('ovX', 'x', true); bind('ovY', 'y', true); bind('ovOp', 'opacity', true); bind('ovRot', 'rot', true); bind('ovA', 'startFrame', true); bind('ovB', 'endFrame', true);
+          on('delCustom', () => { edState.overlays2D = edState.overlays2D.filter((x) => x.id !== ov2.id); select('Film Camera'); evaluate(F); });
+          return true;
+        }
+        const ae = edAddedObjs.get(selected);
+        if (!ae) return false;
+        const { rec, kind } = ae;
+        const curAt = edDraftAdded[selected]?.at || rec.at || [0, 0, 0];
+        const curRot = edDraftAdded[selected]?.rotY ?? rec.facing ?? rec.rotY ?? 0;
+        const curS = edDraftAdded[selected]?.scale ?? rec.scale ?? 1;
+        panelHTML(
+          div(`<h3>${esc(rec.label || rec.text || rec.id)}</h3><small>${esc(kind.toUpperCase())} · Added via Templates</small>`) +
+            div(
+              `<div class="coords">${['X', 'Y', 'Z'].map((x, i) => `<label>${x}<input id="ad_${i}" type="number" step="0.1" value="${(+curAt[i]).toFixed(2)}"></label>`).join('')}</div>` +
+                kv('Rot Y (°)', `<input id="adRot" type="number" step="5" value="${Math.round(curRot)}">`) +
+                kv('Scale', `<input id="adSc" type="number" step="0.1" value="${(+curS).toFixed(2)}">`) +
+                (kind === 'prop' && rec.kind === 'chest' ? kv('Lid Open', `<input id="adOpen" type="range" min="0" max="1" step="0.05" value="${rec.open ?? 0}">`) : '') +
+                (kind === 'text3d' ? kv('Text', `<input id="adTxt" value="${esc(rec.text)}">`) + kv('Color', `<input id="adCol" type="color" value="${rec.color || '#ffe04d'}">`) + kv('Billboard', `<input id="adBill" type="checkbox" ${rec.billboard ? 'checked' : ''}>`) : '') +
+                kv('Start f', `<input id="adA" type="number" value="${rec.startFrame ?? 0}">`) +
+                kv('End f', `<input id="adB" type="number" value="${rec.endFrame ?? P.n - 1}">`) +
+                `<div class="wrap">${btn('keyAdded', 'Key (K)', 'diamond', 'blue')}${btn('delAdded', 'Delete', 'trash')}</div>`,
+            ) +
+            (ae.mc ? _bonePanelHTML(ae, selected) : ''),
+        );
+        [0, 1, 2].forEach((i) => {
+          $('ad_' + i).oninput = (e) => {
+            const d = (edDraftAdded[selected] ??= {});
+            d.at = [...(d.at || rec.at || [0, 0, 0])];
+            d.at[i] = +e.target.value;
+            if (edAutoKey) _commitAllDraftKeys(); else { evaluate(F); _updateEdBar(); }
+          };
+        });
+        $('adRot').oninput = (e) => { (edDraftAdded[selected] ??= {}).rotY = +e.target.value; if (edAutoKey) _commitAllDraftKeys(); else { evaluate(F); _updateEdBar(); } };
+        $('adSc').oninput = (e) => { (edDraftAdded[selected] ??= {}).scale = Math.max(0.05, +e.target.value); if (edAutoKey) _commitAllDraftKeys(); else { evaluate(F); _updateEdBar(); } };
+        if ($('adOpen')) $('adOpen').oninput = (e) => { rec.open = +e.target.value; evaluate(F); };
+        if ($('adTxt')) $('adTxt').oninput = (e) => { rec.text = e.target.value; _rebuildAdded(); evaluate(F); };
+        if ($('adCol')) $('adCol').oninput = (e) => { rec.color = e.target.value; _rebuildAdded(); evaluate(F); };
+        if ($('adBill')) $('adBill').onchange = (e) => { rec.billboard = e.target.checked; _rebuildAdded(); evaluate(F); };
+        $('adA').oninput = (e) => { rec.startFrame = +e.target.value; evaluate(F); };
+        $('adB').oninput = (e) => { rec.endFrame = +e.target.value; evaluate(F); };
+        on('keyAdded', _commitAllDraftKeys);
+        on('delAdded', () => {
+          delete edDraftAdded[selected];
+          delete edDraftBones[selected];
+          for (const sid of Object.keys(edState.boneKeyframes)) delete edState.boneKeyframes[sid][selected];
+          edState.addedLiving = edState.addedLiving.filter((x) => x.id !== selected);
+          edState.addedProps = edState.addedProps.filter((x) => x.id !== selected);
+          edState.addedStructures = edState.addedStructures.filter((x) => x.id !== selected);
+          edState.text3D = edState.text3D.filter((x) => x.id !== selected);
+          _rebuildAdded();
+          _updateEdBar();
+          select('Film Camera');
+          evaluate(F);
+        });
+        if (ae.mc) _bindBonePanel(selected);
+        return true;
+      }
       function inspector() {
+        if (_customInspector()) return;
         let r = rigs[selected],
           d = r?.d,
           camera = !d && selected.includes('Camera');
@@ -4045,7 +5304,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 div(btn('copyPos', 'Position', 'copy') + btn('copyKey', 'Keyframe', 'copy'), 'wrap') +
                 btn('track', 'Copy Corrected Track', 'copy') +
                 `<details><summary>Source & rotation</summary><pre id="details"></pre></details>`,
-            );
+            ) + _bonePanelHTML(r, selected);
         } else if (camera) {
           html += div(
             kv('Film position', '<span id="camPos"></span>') +
@@ -4053,6 +5312,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               kv('Vertical FOV', '<span id="camFov"></span>') +
               kv('Orbit FOV', '<input id="fov" type="number" min="5" max="150" value="' + orbit.fov + '">') +
               btn('useOrbit', 'Use Orbit View as Film Camera', 'video', 'blue') +
+              `<div class="wrap">${btn('gizmoCamPos', 'Move Pos')}${btn('gizmoCamLook', 'Move Target')}</div>` +
               btn('cap', 'Copy Orbit Camera JSON', 'copy') +
               btn('filmCopy', 'Copy Current Film Camera JSON', 'copy') +
               btn('insertCam', 'Insert Camera Keyframe', 'diamond') +
@@ -4099,7 +5359,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             }
             copy(t);
           });
+          _bindBonePanel(selected);
         } else if (camera) {
+          if ($('gizmoCamPos')) on('gizmoCamPos', () => { edCamTargetMode = 'pos'; mode('orbit'); _setEdMode('move'); });
+          if ($('gizmoCamLook')) on('gizmoCamLook', () => { edCamTargetMode = 'look'; mode('orbit'); _setEdMode('move'); });
           $('fov').onchange = (e) => {
             orbit.fov = clamp(+e.target.value, 5, 150);
             orbit.updateProjectionMatrix();
@@ -4107,6 +5370,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           };
           on('useOrbit', () => {
             camOverride = { ...capture(), shot: S.id };
+            edDraftCam = camOverride;
+            _updateEdBar();
             evaluate(F);
             mode('film');
           });
@@ -4115,6 +5380,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           on('insertCam', () => insert(true));
           on('camReset', () => {
             camOverride = null;
+            edDraftCam = null;
+            _updateEdBar();
             evaluate(F);
           });
         } else {
@@ -4363,6 +5630,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         if (!keep) {
           overrides = obj();
           camOverride = null;
+          edDraftCam = null;
           edited.clear();
         }
         if (reset) {
@@ -4521,7 +5789,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       on('help', () =>
         modal(
           'Keyboard shortcuts',
-          `<pre>Space          Play / pause\n← / →          Step one frame\nShift + ← / →  Step 10 frames\n[ / ]          Previous / next shot\nHome / End     First / last frame\nC or Tab       Film / Orbit\nF              Flag issue\nG / L / B      Grid / labels / boxes\nH              Helpers\nV              Validate shot\nM              Maximize viewport\nNumpad .       Focus selection\nCtrl + Enter   Apply editor\nCtrl + S       Save session\nEsc            Close popup / exit maximize\n\nOrbit: drag to rotate, right-drag to pan,\nscroll to zoom. Double-click a tree row to focus.</pre>`,
+          `<pre>Space          Play / pause\n← / →          Step one frame\nShift + ← / →  Step 10 frames\n[ / ]          Previous / next shot\nHome / End     First / last frame\nC or Tab       Film / Orbit\nQ              Select mode\nG / R / S      Move / Rotate / Scale gizmo\nP              Pose bone mode (click joint diamonds)\nK              Keyframe all unkeyed edits\nE              Export Patch for Agent\n+              Open Templates (+ Add)\nCtrl + Z       Undo last editor edit\nShift + G      Toggle ground grid\nL / B / H      Labels / boxes / helpers\nF              Flag issue\nV              Validate shot\nM              Maximize viewport\nNumpad .       Focus selection\nCtrl + Enter   Apply editor\nCtrl + S       Save session\nEsc            Revert draft / select / close popup\n\nAuto-Key defaults OFF: moving without K reverts on scrub/play.\nOrbit: drag to rotate, right-drag to pan, scroll to zoom.</pre>`,
         ),
       );
       on('png', () => {
@@ -4534,12 +5802,63 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         a.height = h * k;
         p.drawImage(R.domElement, x * k, y * k, w * k, h * k, 0, 0, a.width, a.height);
         if (!controls.enabled) {
-          p.fillStyle = 'white';
-          p.textAlign = 'center';
-          p.font = 'bold 16px system-ui';
-          p.fillText($('caption').textContent, a.width / 2, a.height * 0.82, a.width * 0.9);
-          p.fillStyle = 'rgba(0,0,0,' + $('fade').style.opacity + ')';
-          p.fillRect(0, 0, a.width, a.height);
+          const drawOverlays = () => {
+            p.fillStyle = 'white';
+            p.textAlign = 'center';
+            p.font = 'bold ' + Math.round(16 * k) + 'px system-ui';
+            p.fillText($('caption').textContent, a.width / 2, a.height * 0.82, a.width * 0.9);
+            p.fillStyle = 'rgba(0,0,0,' + ($('fade').style.opacity || 0) + ')';
+            p.fillRect(0, 0, a.width, a.height);
+            a.toBlob((b) => download(`${P.id}_shot${S.id}_frame${String(F).padStart(4, '0')}.png`, b));
+          };
+          const active2d = edState.overlays2D.filter(
+            (o) => !hidden.has(o.id) && F >= (o.startFrame ?? 0) && F <= (o.endFrame ?? 999999),
+          );
+          if (!active2d.length) return drawOverlays();
+          Promise.all(
+            active2d.map((o) =>
+              o.kind === 'image' && o.dataUrl
+                ? new Promise((res) => {
+                    const im = new Image();
+                    im.onload = () => res({ o, im });
+                    im.onerror = () => res(null);
+                    im.src = o.dataUrl;
+                  })
+                : Promise.resolve({ o, im: null }),
+            ),
+          ).then((items) => {
+            for (const it of items) {
+              if (!it) continue;
+              const { o, im } = it;
+              p.save();
+              p.globalAlpha = o.opacity ?? 1;
+              p.translate((o.x / 100) * a.width, (o.y / 100) * a.height);
+              p.rotate(((o.rot || 0) * Math.PI) / 180);
+              if (im) {
+                const dw = ((o.w || 38) / 100) * a.width;
+                const dh = dw * (im.naturalHeight / Math.max(1, im.naturalWidth));
+                p.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+              } else {
+                const fsz = (o.size || 22) * (a.height / 640);
+                p.font = `800 ${fsz}px system-ui,sans-serif`;
+                p.textAlign = 'center';
+                p.textBaseline = 'middle';
+                const label = String(o.text || '');
+                const tw = p.measureText(label).width;
+                if (o.bg && o.bg !== 'transparent') {
+                  p.fillStyle = o.bg;
+                  p.fillRect(-tw / 2 - 8 * k, -fsz * 0.72, tw + 16 * k, fsz * 1.44);
+                }
+                p.fillStyle = '#000';
+                p.fillText(label, 0, 2 * k);
+                p.fillStyle = o.color || '#fff';
+                p.fillText(label, 0, 0);
+              }
+              p.restore();
+            }
+            drawOverlays();
+          });
+          return;
         }
         a.toBlob((b) => download(`${P.id}_shot${S.id}_frame${String(F).padStart(4, '0')}.png`, b));
       });
@@ -4562,6 +5881,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         prefs,
         overrides,
         camOverride,
+        edState,
         orbit: capture(),
       });
       function save() {
@@ -4580,6 +5900,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         notes = o.notes || [];
         overrides = o.overrides || obj();
         camOverride = o.camOverride;
+        edState = { ..._edInit(), ...(o.edState || {}) };
+        _rebuildAdded();
         mode(prefs.mode);
         if (o.orbit) {
           orbit.position.fromArray(o.orbit.pos);
@@ -4593,10 +5915,22 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         playUI();
         toast('Session restored. Reselect audio and PNG files if needed.');
       }
+      function _openPatchModal() {
+        modal(
+          'Export Patch for Agent',
+          `<small>Hand this JSON + prompt to your coding agent so it applies your exact camera, bone, mob, prop, structure, and 2D/3D edits into the Remotion project cleanly.</small>` +
+            btn('dlPatch', 'Download editor_patch.json', 'download', 'blue') +
+            btn('cpPrompt', 'Copy Agent Prompt', 'copy') +
+            `<pre style="max-height:200px;overflow:auto;font-size:10px;background:#0e1118;padding:6px;border-radius:6px">${esc(_agentPromptText())}</pre>`,
+        );
+        on('dlPatch', () => download(`editor_patch_${P.id}.json`, _exportPatchObject()));
+        on('cpPrompt', () => copy(_agentPromptText()));
+      }
       on('saveBtn', () => {
         modal(
           'Save & export',
           btn('save', 'Save Session', 'save', 'blue') +
+            btn('openPatch', 'Export Patch for Agent (E)', 'download', 'blue') +
             div(
               btn('restore', 'Restore Session') +
                 btn('autoRestore', 'Recover Last Project') +
@@ -4609,11 +5943,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             btn('copyFilm', 'Copy Film Camera JSON') +
             btn('ai', 'Copy AI-ready Report', 'copy') +
             (location.protocol !== 'file:' ? btn('testerDownload', 'Download tester.html', 'download') : '') +
-            `<small>Edited JSON includes source sets and applied keys. Session JSON also includes temporary overrides, drafts and notes, not media files.</small>`,
+            `<small>Edited JSON includes source sets and applied keys. Session JSON includes added templates, bone keys, 2D/3D overlays, overrides & notes.</small>`,
         );
         for (let [k, f] of entries({
           ...(location.protocol !== 'file:' ? { testerDownload: saveTester } : {}),
           save,
+          openPatch: _openPatchModal,
           restore: () => restore(read('session')),
           autoRestore: () => restore(read('recovery')),
           remove: () => {
@@ -5296,6 +6631,33 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           );
         });
       }
+      on('edSelect', () => _setEdMode('select'));
+      on('edMove', () => { mode('orbit'); _setEdMode('move'); });
+      on('edRotate', () => { mode('orbit'); _setEdMode('rotate'); });
+      on('edScale', () => { mode('orbit'); _setEdMode('scale'); });
+      on('edPose', () => { mode('orbit'); _setEdMode('pose'); if (!edSelectedBone && (rigs[selected]?.mc || edAddedObjs.get(selected)?.mc)) { edSelectedBone = [...(rigs[selected]?.mc || edAddedObjs.get(selected)?.mc).parts.keys()][0]; } _buildBoneOverlay(); _syncGizmo(); if (tab === 0) inspector(); });
+      on('edSpace', () => { edSpace = edSpace === 'world' ? 'local' : 'world'; tfCtrl.setSpace(edSpace); _updateEdBar(); });
+      on('edAutoKey', () => { edAutoKey = !edAutoKey; _updateEdBar(); toast(edAutoKey ? 'Auto-Key ON (moves save directly)' : 'Auto-Key OFF (unkeyed edits revert on scrub/play)'); });
+      on('edKey', _commitAllDraftKeys);
+      on('edRevert', () => { _revertDrafts(); evaluate(F); });
+      on('edAdd', () => openTab(6));
+      on('edPatch', _openPatchModal);
+      function _undoEd() {
+        const snap = edUndo.pop();
+        if (!snap) return toast('Nothing to undo');
+        edState = snap.edState;
+        edDraftBones = snap.edDraftBones;
+        edDraftAdded = snap.edDraftAdded;
+        overrides = snap.overrides;
+        camOverride = snap.camOverride;
+        edDraftCam = snap.edDraftCam;
+        _rebuildAdded();
+        evaluate(F);
+        keymarks();
+        tree();
+        _updateEdBar();
+        toast('Undid last edit');
+      }
       window.addEventListener('keydown', (e) => {
         if ($('modal').open) return;
         let k = e.key.toLowerCase();
@@ -5303,6 +6665,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           if (k === 's') {
             e.preventDefault();
             save();
+          }
+          if (k === 'z') {
+            e.preventDefault();
+            _undoEd();
           }
           if (k === 'enter' && $('apply')) {
             e.preventDefault();
@@ -5320,19 +6686,27 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             ']': () => jump(1),
             c: () => mode(controls.enabled ? 'film' : 'orbit'),
             tab: () => mode(controls.enabled ? 'film' : 'orbit'),
+            q: () => _setEdMode('select'),
+            g: () => (e.shiftKey ? ((flags.Grid = !flags.Grid), helpers(), savePrefs(), (dirty = true)) : (mode('orbit'), _setEdMode('move'))),
+            r: () => { mode('orbit'); _setEdMode('rotate'); },
+            s: () => { mode('orbit'); _setEdMode('scale'); },
+            p: () => $('edPose').click(),
+            k: _commitAllDraftKeys,
+            e: _openPatchModal,
+            '+': () => openTab(6),
             f: () => flag(),
             v: () => validate('Shot'),
             home: () => seek(0),
             end: () => seek(P.n - 1),
             m: () => $('max').click(),
-            escape: () => document.body.classList.remove('max'),
+            escape: () => { document.body.classList.remove('max'); if (_hasDrafts()) _revertDrafts(); _setEdMode('select'); },
           }[k];
         if (e.code === 'NumpadDecimal')
           fn = () => {
             mode('orbit');
             orient('Focus');
           };
-        let opt = { g: 'Grid', l: 'Names', b: 'Boxes', h: 'Helpers' }[k];
+        let opt = { l: 'Names', b: 'Boxes', h: 'Helpers' }[k];
         if (opt)
           fn = () => {
             flags[opt] = !flags[opt];

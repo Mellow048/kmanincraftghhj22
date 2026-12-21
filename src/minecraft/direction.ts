@@ -213,7 +213,7 @@ export const seg = <K extends { f: number; ease?: EaseName }>(keys: K[], f: numb
   if (f <= keys[0].f) return [keys[0], keys[0], 1, 1];
   for (let i = 1; i < keys.length; i++) if (f < keys[i].f) {
     const raw = c01((f - keys[i - 1].f) / (keys[i].f - keys[i - 1].f));
-    return [keys[i - 1], keys[i], EASE[keys[i].ease ?? "inOut"](raw), raw];
+    return [keys[i - 1], keys[i], EASE[keys[i].ease ?? "linear"](raw), raw];
   }
   const last = keys[keys.length - 1];
   return [last, last, 1, 1];

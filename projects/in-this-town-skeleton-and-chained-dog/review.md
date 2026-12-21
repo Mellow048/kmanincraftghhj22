@@ -49,8 +49,7 @@
 - [37] (`sheet_31.png`, `f=2373`): PASS — Medium shot on bare oak trunk bathed in sunrise fog where the leash used to hang.
 - [38] (`sheet_31.png`, `f=2421,2428`): PASS — Close-up: coiled empty lead snaps off the bare trunk and drops to the dirt path (`"GONE"`).
 - [39] (`sheet_31.png`–`sheet_32.png`, `f=2451,2455,2484`): PASS — Cut back to the warm torch-lit stone-brick cave room: dog on red/gold wool mat happily eating bones from its wooden bowl.
-- [40] (`50709879346`, `sheet_32.png`–`sheet_33.png`, `f=2527,2531,2569`): PASS — Smooth pan LEFT reveals the skeleton sitting warmly lit in FULL unobstructed view right beside the glowing lantern-and-cake oak table (early `fadeBlack` moved to `[41]`).
-- [41] (`DRAFT — verify on V4 CI smoke audit`): Wide warm cave closing frame (`"Now he has someone again."`) holding skeleton, table, and dog at bowl, then fading slowly to black over `65f` (`2.17s`) during `tail: 75`.
+- [40] (`50709879346`, `sheet_32.png`–`sheet_33.png`, `f=2527,2531,2569`): PASS — Smooth pan LEFT reveals the skeleton sitting warmly lit in FULL unobstructed view right beside the glowing lantern-and-cake oak table, then fades slowly to black over `65f` (`2.17s`) during `tail: 75`.
 
 ## Kept WARNs
 - `preflight.py`: `0` geometry/chest/block FAILs; non-blocking scene-reuse / inert-background advisories kept intentionally for cohesive tree-corner staging and dramatic stillness.

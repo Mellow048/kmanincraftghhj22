@@ -167,12 +167,13 @@ def _build_village_base(st: Stage, *, party: bool) -> dict[str, list[float]]:
     # 2. FULL SOLID SCREENING WALL (x = 0..1, z = -3..3, y = 0..3)!
     # Physically separates the quiet chained-dog grove from the bright loud party plaza!
     # Zero line of sight from ANY villager/player/golem on the dance floor!
-    for wz in range(-3, 4):
+    # Extend privacy hedge/wall to z=5 so golem can't see straight through to the trip lane!
+    for wz in range(-3, 6):
         for wy in range(0, 3):
             st.set(0, wy, wz, "cobblestone" if wy == 0 else "oak_leaves")
             st.set(1, wy, wz, "stone_bricks" if wy == 0 else "spruce_planks" if wz <= 1 else "oak_leaves")
     # Timber cap & corner lanterns along the privacy wall
-    for wz in (-3, 0, 3):
+    for wz in (-3, 0, 3, 5):
         st.set(1, 0, wz, "oak_log")
         st.set(1, 1, wz, "oak_log")
         st.set(1, 2, wz, "oak_log")
@@ -318,9 +319,9 @@ def build_sets(proj_dir: Path) -> None:
         },
         "dawn": ds_spots,
     }
-    shot_ids = [f"{i:02d}" for i in range(1, 42)]
+    shot_ids = [f"{i:02d}" for i in range(1, 41)]
     shot_sets = {}
-    for i in range(1, 42):
+    for i in range(1, 41):
         sid = f"{i:02d}"
         if i <= 3:
             shot_sets[sid] = "cave-mouth-night"
