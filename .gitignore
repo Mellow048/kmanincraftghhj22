@@ -23,6 +23,9 @@ scripts/mcshort/usage_calib.json
 # mc-stage validated THAT copy instead of the film.
 projects/*/anim/cast/
 
+# local duplicated multi-session tester copies (keep canonical tools/tester/tester.html tracked)
+tools/tester/tester-*.html
+
 # local secrets — NEVER commit
 .env
 .env.*

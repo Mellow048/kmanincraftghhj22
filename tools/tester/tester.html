@@ -1099,16 +1099,18 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           return a;
         },
         obj = () => Object.create(null),
+        _params = new URLSearchParams(location.search),
+        storageKey = 'vs:' + (_params.get('session') || location.pathname + '|' + (_params.get('project') || '')) + ':',
         read = (k, d) => {
           try {
-            return JSON.parse(localStorage.getItem('vs:' + k)) ?? d;
+            return JSON.parse(localStorage.getItem(storageKey + k)) ?? d;
           } catch {
             return d;
           }
         },
         store = (k, v) => {
           try {
-            localStorage.setItem('vs:' + k, JSON.stringify(v));
+            localStorage.setItem(storageKey + k, JSON.stringify(v));
             return true;
           } catch {
             return false;
@@ -4753,12 +4755,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       new ResizeObserver(resize).observe(view);
       mode(prefs.mode);
       playUI();
-      const queryProject = new URLSearchParams(location.search).get('project');
-      if (queryProject) {
-        live = new URLSearchParams(location.search).get('watch') === '1';
-        requestProject(queryProject);
-      } else demo();
+      demo();
       render();
+      const queryProject = _params.get('project');
+      if (queryProject) {
+        live = _params.get('watch') === '1';
+        requestProject(queryProject);
+      }
       start = performance.now();
       show('boot', false);
       requestAnimationFrame(tick);
