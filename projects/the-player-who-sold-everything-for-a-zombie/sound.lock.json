@@ -1,0 +1,140 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "the-player-who-sold-everything-for-a-zombie",
+  "mix": "projects/the-player-who-sold-everything-for-a-zombie/audio/mix.mp3",
+  "seconds": 65.9333,
+  "built_from": {
+    "timing.json": "c21d1b388442f5c22bdb349f6314df28f763acdd",
+    "sound.json": "8a77bf788c6028a012ab70b09c539d532b7b223d",
+    "narration.mp3": "6ee9a5317fc30ff0bb525677d9513777d156fe4d"
+  },
+  "mix_sha1": "d3b3c0a568b717721c671f46f45c6e2de954b95a",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "hope",
+      "at": 0.0,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "05",
+      "mood": "sad",
+      "at": 8.77,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "07",
+      "mood": "hope",
+      "at": 13.3,
+      "track": "assets/music/up_happy.m4a"
+    },
+    {
+      "from": "12",
+      "mood": "sad",
+      "at": 26.33,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "15",
+      "mood": "tense",
+      "at": 34.5,
+      "track": "assets/music/up_sad.m4a"
+    },
+    {
+      "from": "18",
+      "mood": "hope",
+      "at": 42.1,
+      "track": "assets/music/up_happy.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/up_happy.m4a",
+    "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/up_happy.m4a",
+      "sha1": "28d561ce5e592a6d1e7e8c41f7b301d52bb88421"
+    },
+    {
+      "path": "assets/music/up_sad.m4a",
+      "sha1": "c580671a30b702c0676494f96fc28dbe5b32fca7"
+    }
+  ],
+  "beds": 5,
+  "measured": {
+    "musicUnderVoiceDb": 16.8,
+    "secondsWithoutMusic": 1.0,
+    "bedsUnderVoiceDb": 26.3,
+    "sfx": 121,
+    "sfxPerMinute": 110.1,
+    "sfxKinds": 35,
+    "longestGapSeconds": 1.6,
+    "longestGapAt": 51.4,
+    "sfxBuried": 1,
+    "voiceOverRestMedianDb": 11.0,
+    "voiceOverRestWorstDb": 3.4,
+    "voiceOverRestWorst": [
+      {
+        "db": 3.4,
+        "t": 63.1,
+        "cue": "25",
+        "sounding": [
+          "ding",
+          "power_up",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 3.9,
+        "t": 49.0,
+        "cue": "20",
+        "sounding": [
+          "bell",
+          "power_up",
+          "sparkle"
+        ]
+      },
+      {
+        "db": 4.3,
+        "t": 4.8,
+        "cue": "03",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 4.3,
+        "t": 57.4,
+        "cue": "23",
+        "sounding": [
+          "chime"
+        ]
+      },
+      {
+        "db": 4.8,
+        "t": 43.2,
+        "cue": "18",
+        "sounding": [
+          "slide_down",
+          "splash",
+          "whoosh"
+        ]
+      },
+      {
+        "db": 5.1,
+        "t": 50.2,
+        "cue": "21",
+        "sounding": [
+          "bell",
+          "sparkle",
+          "sting"
+        ]
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 1.1
+  },
+  "failures": []
+}
