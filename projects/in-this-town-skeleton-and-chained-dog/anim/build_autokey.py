@@ -160,7 +160,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"hero": [{"kind": "lookUp", "f": 10, "len": 32}, {"kind": "armsUp", "f": 14, "len": 22}]},
         raw={
             "sky": NIGHT_SKY,
-            "cam": cam2([-1.6, 1.15, 2.6], [0.0, 1.3, -1.8], 66, [-1.8, 0.95, -1.2], [0.1, 3.8, -10.5], 70),
+            "cam": cam2([-0.6, 1.15, 3.2], [-0.15, 1.35, -3.0], 68, [-0.6, 0.95, 0.2], [-0.15, 2.8, -10.5], 72),
         },
     )
     # [03] Over-the-shoulder wide reveal looking straight down at the glowing multi-house village!
