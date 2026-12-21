@@ -130,36 +130,47 @@ TEALS = ["#7dd3fc", "#a7f3d0", "#ffffff", "#ffd84d"]
 MULTI = ["#ffd84d", "#7dd3fc", "#fca5a5", "#a7f3d0", "#ffffff"]
 
 
-def with_holds(keys):
-    """Add a hold key one frame before each cut so the camera doesn't blend into the next setup."""
-    out = []
+def with_holds(sid, keys):
+    """Resolve every camera key to a numeric frame, sort, and add a hold key one frame before
+    each cut so the camera doesn't blend into the next setup."""
+    from mcshort import core
+    try:
+        cut = core.F(sid, "end") + 1
+    except Exception:
+        cut = 10 ** 6
+    resolved = []
     for k in keys:
+        kk = dict(k)
+        kk["f"] = int(core.F(sid, k.get("f", 0)))
+        if kk["f"] > cut:
+            kk["f"] = cut
+        resolved.append(kk)
+    resolved.sort(key=lambda k: k["f"])
+    out = []
+    for k in resolved:
         if k.get("cut") and out:
             prev = out[-1]
             f = k["f"]
-            if isinstance(f, str):
-                m = re.fullmatch(r"(end|mid|@[\w'\-.]+(?:#\d+)?)\s*([+-]\s*\d+)?", f.strip())
-                base = m.group(1)
-                off = int(m.group(2).replace(" ", "")) if m.group(2) else 0
-                fh = f"{base} {off - 1:+d}"
-            else:
-                fh = max(0, int(f) - 1)
-            h = {kk: vv for kk, vv in prev.items() if kk != "cut"}
-            h["f"] = fh
-            h["ease"] = prev.get("ease", "inOut")
-            out.append(h)
+            if prev["f"] < f - 1:
+                h = {kk: vv for kk, vv in prev.items() if kk != "cut"}
+                h["f"] = f - 1
+                h["ease"] = prev.get("ease", "inOut")
+                out.append(h)
         out.append(k)
     return out
 
 
 def build_autokey(proj_dir: Path) -> None:
+    from mcshort import core
+    core.init(proj_dir.name)
     sb = ShotBuilder("server-lore", cast=CAST, default_set="market-day", slug=proj_dir.name)
     _orig_add_shot = sb.add_shot
 
     def _add_shot(*args, **kwargs):
         raw = kwargs.get("raw")
         if isinstance(raw, dict) and isinstance(raw.get("cam"), list):
-            raw["cam"] = with_holds(raw["cam"])
+            sid = args[0] if args else kwargs.get("sid")
+            raw["cam"] = with_holds(sid, raw["cam"])
         return _orig_add_shot(*args, **kwargs)
 
     sb.add_shot = _add_shot
@@ -231,9 +242,9 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "held": {"sam": [{"f": 0, "item": "golden-apple-sam"}]},
             "cam": [
-                cam_key(0, [2.38, 2.12, 9.2], [2.35, 1.25, 1.6], 50),
-                cam_key("@zombie", [2.3, 1.98, 8.4], [2.35, 1.25, 1.6], 49),
-                cam_key("end", [2.28, 1.96, 8.2], [2.35, 1.25, 1.6], 49),
+                cam_key(0, [2.4, 2.12, 9.2], [1.8, 1.25, 1.6], 58),
+                cam_key("@zombie", [2.3, 1.98, 8.4], [1.8, 1.25, 1.6], 57),
+                cam_key("end", [2.28, 1.96, 8.2], [1.8, 1.25, 1.6], 57),
             ],
         },
         sub_shots=[
@@ -267,10 +278,11 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:sam@27-72"],
             "signs": [sign(CLOSED_SIGN)],
             "cam": [
-                cam_key(0, [-8.25, 2.02, 8.8], [-8.5, 2.0, 1.0], 50),
-                cam_key("@librarian", [-8.3, 2.0, 8.55], [-8.5, 2.0, 1.0], 49),
+                cam_key(0, [-8.25, 2.02, 8.8], [-8.3, 2.0, 1.0], 52),
+                cam_key("@Wren - 1", [-8.3, 2.0, 8.55], [-8.3, 2.0, 1.0], 51),
                 cam_key("@Wren", [-8.75, 1.92, 6.4], [-9.25, 1.45, 2.2], 44, cut=True),
                 cam_key("end", [-8.72, 1.9, 6.25], [-9.25, 1.45, 2.2], 44),
             ],
@@ -359,6 +371,7 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:kai@25-63"],
             "chatHud": {"lines": [hud_line("@typed", "you sold your base for a zombie?!", sender="Kai", sender_color="#fca5a5", type_len=34)]},
             "cam": [
                 cam_key(0, [4.12, 1.88, 9.9], [4.1, 1.3, 4.2], 46),
@@ -414,8 +427,8 @@ def build_autokey(proj_dir: Path) -> None:
             "cam": [
                 cam_key(0, [4.55, 1.64, 4.7], [3.5, 1.34, 2.2], 40),
                 cam_key("@golden", [4.48, 1.62, 4.55], [3.5, 1.34, 2.2], 39),
-                cam_key("@did", [2.82, 1.6, 9.2], [2.35, 1.28, 1.95], 50, cut=True),
-                cam_key("end", [2.74, 1.58, 9.0], [2.35, 1.28, 1.95], 50),
+                cam_key("@did", [2.86, 1.6, 10.5], [1.76, 1.28, 1.95], 60, cut=True),
+                cam_key("end", [2.82, 1.58, 10.25], [1.76, 1.28, 1.95], 60),
             ],
         },
         sub_shots=[
@@ -460,10 +473,10 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "held": {"sam": [{"f": 0, "item": "potion-display-sam"}, {"f": "@potion", "item": "golden-apple-sam"}]},
             "cam": [
-                cam_key(0, [2.25, 2.05, 9.8], [2.3, 1.38, 1.6], 50),
-                cam_key("@cured", [2.28, 2.0, 9.35], [2.3, 1.38, 1.6], 49),
-                cam_key("@potion", [2.45, 1.76, 6.45], [2.3, 1.38, 1.6], 45, cut=True),
-                cam_key("end", [2.44, 1.74, 6.3], [2.3, 1.38, 1.6], 45),
+                cam_key(0, [2.25, 2.05, 9.8], [1.82, 1.38, 1.6], 58),
+                cam_key("@cured", [2.28, 2.0, 9.35], [1.82, 1.38, 1.6], 58),
+                cam_key("@potion", [2.62, 1.9, 9.9], [1.76, 1.38, 1.6], 60, cut=True),
+                cam_key("end", [2.59, 1.88, 9.55], [1.76, 1.38, 1.6], 60),
             ],
         },
         sub_shots=[
@@ -504,8 +517,8 @@ def build_autokey(proj_dir: Path) -> None:
             "cam": [
                 cam_key(0, [3.05, 1.75, 6.7], [3.2, 1.38, 1.7], 44),
                 cam_key("@Sam", [3.02, 1.74, 6.55], [3.2, 1.38, 1.7], 43),
-                cam_key("@threw", [2.32, 1.96, 9.7], [2.15, 1.36, 1.65], 50, cut=True),
-                cam_key("end", [2.3, 1.94, 9.5], [2.15, 1.36, 1.65], 50),
+                cam_key("@threw", [2.45, 1.96, 10.2], [1.8, 1.36, 1.65], 56, cut=True),
+                cam_key("end", [2.43, 1.94, 10.0], [1.8, 1.36, 1.65], 56),
             ],
         },
         sub_shots=[
@@ -547,13 +560,14 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:sam@62-84"],
             "bursts": [
                 burst("@Grey", [1.35, 1.25, 1.6], GREYS, n=20, speed=1.0),
                 burst("@soaked", [2.4, 1.02, 2.0], GREYS, n=14, speed=0.8),
             ],
             "cam": [
-                cam_key(0, [2.25, 2.0, 9.4], [2.25, 1.34, 1.6], 50),
-                cam_key("@Grey", [2.2, 1.96, 9.1], [2.25, 1.34, 1.6], 49),
+                cam_key(0, [2.25, 2.0, 9.4], [1.84, 1.34, 1.6], 58),
+                cam_key("@Grey", [2.2, 1.96, 9.1], [1.84, 1.34, 1.6], 58),
                 cam_key("@slowed", [1.42, 1.7, 5.7], [1.12, 1.32, 1.52], 43, cut=True),
                 cam_key("end", [1.4, 1.68, 5.55], [1.12, 1.32, 1.52], 43),
             ],
@@ -598,10 +612,10 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "held": {"sam": [{"f": 0, "item": "golden-apple-sam"}]},
             "cam": [
-                cam_key(0, [2.5, 2.05, 9.9], [2.42, 1.34, 1.6], 50),
-                cam_key("@held", [2.44, 2.0, 9.5], [2.42, 1.34, 1.6], 49),
-                cam_key("@wall", [2.72, 1.76, 7.05], [2.4, 1.32, 1.6], 45, cut=True),
-                cam_key("end", [2.7, 1.74, 6.9], [2.4, 1.32, 1.6], 45),
+                cam_key(0, [2.5, 2.05, 9.9], [1.78, 1.34, 1.6], 60),
+                cam_key("@held", [2.44, 2.0, 9.5], [1.78, 1.34, 1.6], 59),
+                cam_key("@wall", [2.3, 1.86, 8.6], [1.78, 1.34, 1.6], 60, cut=True),
+                cam_key("end", [2.28, 1.84, 8.45], [1.78, 1.34, 1.6], 60),
             ],
         },
         sub_shots=[
@@ -624,9 +638,9 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "zombie": actor([1.62, 0.0, 1.56], -88.0, tag="Mr. Wren", keys=[
                 {"f": 0, "at": [1.62, 0.0, 1.56], "facing": -88.0},
-                {"f": "@knocked", "at": [1.5, 0.0, 1.55], "facing": -88.0},
-                {"f": "@away", "at": [1.95, 0.0, 1.62], "facing": -78.0},
-                {"f": "end", "at": [1.95, 0.0, 1.62], "facing": -78.0},
+                {"f": "@knocked", "at": [1.56, 0.0, 1.58], "facing": -82.0},
+                {"f": "@away", "at": [1.30, 0.0, 1.56], "facing": -72.0},
+                {"f": "end", "at": [1.30, 0.0, 1.56], "facing": -72.0},
             ]),
             "sam": actor([3.5, 0.0, 1.62], 92.0, tag="Sam", keys=[
                 {"f": 0, "at": [3.5, 0.0, 1.62], "facing": 92.0},
@@ -634,8 +648,8 @@ def build_autokey(proj_dir: Path) -> None:
                 {"f": "@louder", "at": [3.72, 0.0, 1.95], "facing": 76.0},
                 {"f": "end", "at": [3.75, 0.0, 1.98], "facing": 74.0},
             ]),
-            "kai": actor([4.55, 0.0, 4.4], 136.0, tag="Kai"),
-            "nora": actor([5.25, 0.0, 4.9], 150.0, tag="Nora"),
+            "kai": actor([3.75, 0.0, 4.75], 104.0, tag="Kai"),
+            "nora": actor([4.35, 0.0, 5.35], 114.0, tag="Nora"),
         },
         acts={
             "zombie": [
@@ -651,7 +665,7 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "kai": [
                 {"kind": "expr", "f": 0, "expr": "excited"},
-                {"kind": "point", "f": "@Wren", "len": 22, "target": [1.8, 1.4, 1.6]},
+                {"kind": "point", "f": "@Wren", "len": 22, "target": [1.45, 1.4, 1.56]},
                 {"kind": "headShake", "f": "@laughed", "len": 26, "n": 2},
             ],
             "nora": [
@@ -661,25 +675,26 @@ def build_autokey(proj_dir: Path) -> None:
         },
         props=[held_prop("golden-apple-sam", "golden_apple", "sam")],
         raw={
+            "tags": ["exit:zombie@23-78", "exit:sam@23-78"],
             "held": {"sam": [{"f": 0, "item": "golden-apple-sam"}, {"f": "@away", "item": None}]},
             "items": [{"item": "golden_apple", "f": "@away", "from": [3.15, 1.36, 1.58], "land": [3.9, 0.0, 4.4], "toss": 14, "arc": 1.0, "spin": 2}],
             "bursts": [burst("@away", [3.15, 1.36, 1.58], GOLDS, n=12, speed=1.2)],
             "cam": [
-                cam_key(0, [3.72, 2.15, 12.0], [3.2, 1.28, 2.8], 55),
-                cam_key("@knocked", [3.68, 2.12, 11.8], [3.2, 1.28, 2.8], 54),
-                cam_key("@away", [5.14, 1.78, 7.65], [4.72, 1.38, 4.35], 44, cut=True),
-                cam_key("end", [5.1, 1.76, 7.5], [4.72, 1.38, 4.35], 44),
+                cam_key(0, [2.55, 2.12, 11.8], [3.08, 1.28, 2.8], 57),
+                cam_key("@knocked", [2.545, 2.11, 11.68], [3.08, 1.28, 2.8], 56),
+                cam_key("@away", [0.62, 2.0, 4.6], [4.1, 1.38, 4.9], 48, cut=True),
+                cam_key("end", [0.6, 1.98, 4.45], [4.1, 1.38, 4.9], 48),
             ],
         },
         sub_shots=[
-            sub("wide", "group:zombie,sam,kai,nora", 0, "@away", -4, 10, 55),
-            sub("three_quarter", "kai", "@away", "end", 12, 5, 44, cut=True),
+            sub("wide", "group:zombie,sam,kai,nora", 0, "@away", -4, 10, 57),
+            sub("three_quarter", "two:kai,nora", "@away", "end", 12, 5, 48, cut=True),
         ],
         compose={"open": False, "see": [
             see_fig("sam", 0, "@away - 2"),
             see_fig("zombie", 0, "@away - 2"),
             see_fig("kai", 0, "end"),
-            see_fig("nora", 0, "@away - 2"),
+            see_fig("nora", 0, "end"),
         ]},
     )
 
@@ -716,9 +731,10 @@ def build_autokey(proj_dir: Path) -> None:
         },
         actions=[{"do": "pickup", "who": "sam", "item": "golden_apple", "from": [3.82, 0.02, 4.65], "f": "@picked", "len": 10, "fly_len": 6, "height": 0.9}],
         raw={
+            "tags": ["exit:zombie@31-80"],
             "cam": [
-                cam_key(0, [2.95, 2.25, 11.8], [2.62, 1.25, 3.6], 55),
-                cam_key("@Night", [2.9, 2.2, 11.5], [2.62, 1.25, 3.6], 54),
+                cam_key(0, [2.9, 2.2, 11.5], [3.0, 1.28, 3.6], 56),
+                cam_key("@Night", [2.88, 2.18, 11.2], [3.0, 1.28, 3.6], 55),
                 cam_key("@picked", [4.62, 1.84, 8.4], [4.0, 1.04, 4.82], 46, cut=True),
                 cam_key("end", [4.6, 1.82, 8.25], [4.0, 1.04, 4.82], 46),
             ],
@@ -745,7 +761,7 @@ def build_autokey(proj_dir: Path) -> None:
                 {"f": 0, "at": [3.62, 0.0, 1.6], "facing": 90.0},
                 {"f": "@closer", "at": [3.26, 0.0, 1.55], "facing": 90.0},
                 {"f": "@pushed", "at": [3.26, 0.0, 1.55], "facing": 90.0},
-                {"f": "end", "at": [3.88, 0.0, 1.72], "facing": 82.0},
+                {"f": "end", "at": [3.55, 0.0, 1.68], "facing": 82.0},
             ]),
             "zombie": actor([1.2, 0.0, 1.5], -88.0, tag="Mr. Wren", keys=[
                 {"f": 0, "at": [1.2, 0.0, 1.5], "facing": -64.0},
@@ -774,8 +790,8 @@ def build_autokey(proj_dir: Path) -> None:
             "cam": [
                 cam_key(0, [3.72, 1.78, 6.8], [3.46, 1.36, 1.62], 44),
                 cam_key("@closer", [3.66, 1.76, 6.6], [3.46, 1.36, 1.62], 43),
-                cam_key("@pushed", [2.32, 1.98, 9.6], [2.2, 1.32, 1.65], 50, cut=True),
-                cam_key("end", [2.3, 1.96, 9.4], [2.2, 1.32, 1.65], 50),
+                cam_key("@pushed", [2.45, 1.98, 9.8], [1.8, 1.32, 1.65], 60, cut=True),
+                cam_key("end", [2.43, 1.96, 9.6], [1.8, 1.32, 1.65], 60),
             ],
         },
         sub_shots=[
@@ -796,8 +812,8 @@ def build_autokey(proj_dir: Path) -> None:
         subject="two:sam,zombie",
         shot="wide",
         figs={
-            "sam": actor([4.7, 0.0, 3.0], 55.0, tag="Sam", look=[1.2, 1.3, 1.5], keys=[
-                {"f": 0, "at": [4.7, 0.0, 3.0], "facing": 55.0},
+            "sam": actor([3.65, 0.0, 2.4], 48.0, tag="Sam", look=[1.2, 1.3, 1.5], keys=[
+                {"f": 0, "at": [3.65, 0.0, 2.4], "facing": 48.0},
                 {"f": "@sat", "at": [3.5, 0.0, 2.25], "facing": 70.0},
                 {"f": "end", "at": [3.5, 0.0, 2.25], "facing": 72.0},
             ]),
@@ -827,8 +843,8 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@waited", [3.15, 0.9, 2.15], GOLDS, n=10, speed=0.5),
             ],
             "cam": [
-                cam_key(0, [5.3, 2.05, 9.9], [3.05, 1.22, 2.1], 50),
-                cam_key("@sat", [5.15, 1.98, 9.4], [2.85, 1.18, 2.1], 49),
+                cam_key(0, [2.5, 2.0, 10.2], [2.85, 1.22, 2.05], 54),
+                cam_key("@sat", [2.49, 1.99, 10.1], [2.85, 1.22, 2.05], 54),
                 cam_key("@lantern", [4.42, 1.7, 7.75], [2.7, 1.08, 2.08], 46, cut=True),
                 cam_key("end", [4.38, 1.68, 7.6], [2.7, 1.08, 2.08], 46),
             ],
@@ -852,11 +868,11 @@ def build_autokey(proj_dir: Path) -> None:
         shot="establishing",
         figs={
             "golem": actor([-2.85, 0.0, 5.3], -131.0, tag="Iron Golem", keys=[
-                {"f": 0, "at": [-2.85, 0.0, 5.3], "facing": -131.0},
-                {"f": "@stomped", "at": [-2.45, 0.0, 5.2], "facing": -134.0},
-                {"f": "@over", "at": [-2.0, 0.0, 5.11], "facing": -138.0},
-                {"f": "@smash", "at": [-1.68, 0.0, 5.07], "facing": -141.5},
-                {"f": "end", "at": [-1.62, 0.0, 5.06], "facing": -142.0},
+                {"f": 0, "at": [-2.85, 0.0, 5.3], "facing": -130.0},
+                {"f": "@stomped", "at": [-2.45, 0.0, 5.2], "facing": -129.0},
+                {"f": "@over", "at": [-2.0, 0.0, 5.11], "facing": -128.0},
+                {"f": "@smash", "at": [-1.68, 0.0, 5.07], "facing": -127.5},
+                {"f": "end", "at": [-1.62, 0.0, 5.06], "facing": -127.5},
             ]),
             "zombie": actor([1.2, 0.0, 1.5], -88.0, tag="Mr. Wren", keys=[
                 {"f": 0, "at": [1.3, 0.0, 1.56], "facing": -52.0},
@@ -885,14 +901,15 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:sam@58-98"],
             "bursts": [
                 burst("@stomped", [-2.45, 0.12, 5.2], DUST, n=14, speed=0.9),
                 burst("@smash", [-1.55, 1.5, 5.0], DUST + ["#ffffff"], n=16, speed=1.2),
             ],
             "shake": [{"f": "@stomped", "amp": 0.12, "len": 8}, {"f": "@smash", "amp": 0.2, "len": 10}],
             "cam": [
-                cam_key(0, [1.15, 2.9, 17.6], [0.6, 1.5, 3.2], 56),
-                cam_key("@sunrise", [1.1, 2.85, 17.2], [0.6, 1.5, 3.2], 55),
+                cam_key(0, [1.1, 2.85, 17.2], [0.15, 1.5, 3.2], 58),
+                cam_key("@sunrise", [1.09, 2.82, 17.0], [0.15, 1.5, 3.2], 58),
                 cam_key("@smash", [0.25, 2.35, 12.6], [-0.02, 1.55, 3.3], 56, cut=True),
                 cam_key("end", [0.2, 2.3, 12.3], [-0.02, 1.55, 3.3], 56),
             ],
@@ -916,8 +933,8 @@ def build_autokey(proj_dir: Path) -> None:
         subject="group:sam,golem,zombie",
         shot="wide",
         figs={
-            "sam": actor([3.45, 0.0, 1.95], 85.0, tag="Sam", keys=[
-                {"f": 0, "at": [3.45, 0.0, 1.95], "facing": 85.0},
+            "sam": actor([3.55, 0.0, 2.0], 85.0, tag="Sam", keys=[
+                {"f": 0, "at": [3.55, 0.0, 2.0], "facing": 85.0},
                 {"f": "@jumped", "at": [3.78, 0.0, 4.35], "facing": 96.0},
                 {"f": "@between", "at": [0.42, 0.0, 4.62], "facing": 72.0, "arc": 1.5},
                 {"f": "@spread", "at": [0.42, 0.0, 4.62], "facing": 72.0},
@@ -950,14 +967,15 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:golem@16-65"],
             "bursts": [
                 burst("@jumped", [2.0, 0.15, 4.05], DUST, n=10),
                 burst("@between", [0.42, 0.1, 4.62], DUST, n=12),
             ],
             "shake": [{"f": "@between", "amp": 0.14, "len": 8}],
             "cam": [
-                cam_key(0, [0.8, 2.5, 14.0], [0.1, 1.45, 4.3], 55),
-                cam_key("@jumped", [0.75, 2.45, 13.7], [0.1, 1.45, 4.3], 55),
+                cam_key(0, [0.84, 2.5, 14.4], [0.9, 1.45, 4.3], 60),
+                cam_key("@jumped", [0.8, 2.47, 14.15], [0.9, 1.45, 4.3], 59),
                 cam_key("@between", [1.15, 1.38, 9.3], [0.38, 1.42, 4.58], 50, cut=True),
                 cam_key("@spread", [1.08, 1.32, 8.95], [0.38, 1.42, 4.58], 48),
                 cam_key("end", [1.06, 1.3, 8.8], [0.38, 1.42, 4.58], 48),
@@ -1016,12 +1034,13 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:golem@19-75", "exit:zombie@19-75"],
             "bursts": [burst("@hit", [0.45, 1.2, 4.6], WHITES + ["#ffd84d"], n=16, speed=1.2)],
             "shake": [{"f": "@hit", "amp": 0.22, "len": 10}],
             "speedlines": {"dir": "radial", "keys": [[0, 0.0], ["@hit", 0.5], ["@hit + 10", 0.0]]},
             "cam": [
-                cam_key(0, [1.85, 2.0, 11.0], [0.15, 1.38, 4.6], 54),
-                cam_key("@golem's", [1.8, 1.96, 10.7], [0.15, 1.38, 4.6], 54),
+                cam_key(0, [1.85, 2.0, 11.0], [0.05, 1.38, 4.6], 58),
+                cam_key("@golem's", [1.8, 1.96, 10.7], [0.05, 1.38, 4.6], 58),
                 cam_key("@hit", [1.55, 1.42, 8.2], [0.3, 1.38, 4.68], 46, cut=True),
                 cam_key("end", [1.5, 1.4, 8.0], [0.3, 1.38, 4.68], 46),
             ],
@@ -1048,8 +1067,8 @@ def build_autokey(proj_dir: Path) -> None:
             "sam": actor([3.45, 0.0, 2.4], 80.0, tag="Sam", keys=[
                 {"f": 0, "at": [3.45, 0.0, 2.4], "facing": 80.0},
                 {"f": "@threw", "at": [3.4, 0.0, 2.35], "facing": 100.0},
-                {"f": "@pushed", "at": [3.25, 0.0, 2.2], "facing": 112.0},
-                {"f": "end", "at": [3.2, 0.0, 2.16], "facing": 112.0},
+                {"f": "@pushed", "at": [3.45, 0.0, 2.32], "facing": 112.0},
+                {"f": "end", "at": [3.4, 0.0, 2.26], "facing": 112.0},
             ]),
             "zombie": actor([1.45, 0.0, 1.62], -80.0, tag="Mr. Wren", keys=[
                 {"f": 0, "at": [1.45, 0.0, 1.62], "facing": -48.0},
@@ -1088,10 +1107,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@pushed", [1.0, 1.0, 1.5], GOLDS, n=14),
             ],
             "cam": [
-                cam_key(0, [0.8, 1.85, 8.1], [2.25, 1.36, 2.2], 50),
-                cam_key("@threw", [0.78, 1.83, 7.9], [2.25, 1.36, 2.2], 49),
-                cam_key("@pushed", [1.2, 1.72, 6.9], [2.35, 1.34, 2.0], 46, cut=True),
-                cam_key("end", [1.18, 1.7, 6.75], [2.35, 1.34, 2.0], 46),
+                cam_key(0, [2.9, 2.0, 10.0], [1.74, 1.34, 2.0], 62),
+                cam_key("@threw", [2.89, 1.99, 9.9], [1.74, 1.34, 2.0], 62),
+                cam_key("@pushed", [2.88, 1.9, 9.6], [1.74, 1.34, 2.0], 60, cut=True),
+                cam_key("end", [2.85, 1.88, 9.45], [1.74, 1.34, 2.0], 60),
             ],
         },
         sub_shots=[
@@ -1138,6 +1157,7 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:sam@50-80"],
             "items": [{"item": "golden_apple", "from": [1.35, 0.05, 1.85], "land": [1.6, 1.2, 1.45], "f": "@ate", "toss": 8, "arc": 0.6, "until": "@sparks + 2"}],
             "bursts": [
                 burst("@sparks", [1.3, 1.25, 1.4], WHITES + ["#ffd84d"], n=26, speed=1.4, size=0.13),
@@ -1145,8 +1165,8 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@filled + 6", [1.5, 1.6, 1.45], WHITES, n=22, speed=1.0),
             ],
             "cam": [
-                cam_key(0, [0.85, 1.85, 8.2], [2.3, 1.34, 2.05], 50),
-                cam_key("@ate", [0.8, 1.82, 7.95], [2.3, 1.34, 2.05], 48),
+                cam_key(0, [2.8, 1.95, 11.5], [1.81, 1.34, 2.05], 58),
+                cam_key("@ate", [2.79, 1.93, 11.3], [1.81, 1.34, 2.05], 57),
                 cam_key("@sparks", [1.65, 1.73, 6.45], [1.55, 1.38, 1.65], 44, cut=True),
                 cam_key("end", [1.6, 1.7, 6.3], [1.55, 1.38, 1.65], 44),
             ],
@@ -1201,14 +1221,15 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["empty_beat"],
             "bursts": [
                 burst("@turned", [1.3, 1.2, 1.4], TEALS, n=30, speed=1.5),
                 burst("@turned + 5", [1.3, 0.5, 1.4], ["#ffffff", "#7dd3fc"], n=20),
             ],
             "shake": [{"f": "@turned", "amp": 0.14, "len": 8}],
             "cam": [
-                cam_key(0, [0.9, 1.85, 8.15], [2.25, 1.34, 2.0], 50),
-                cam_key("@zombie", [0.86, 1.82, 7.85], [2.25, 1.34, 2.0], 48),
+                cam_key(0, [2.7, 1.95, 10.2], [1.8, 1.34, 2.0], 62),
+                cam_key("@turned - 1", [2.7, 1.93, 10.1], [1.8, 1.34, 2.0], 62),
                 cam_key("@turned", [1.55, 1.72, 6.35], [1.45, 1.38, 1.6], 44, cut=True),
                 cam_key("@old", [1.5, 1.68, 6.0], [1.45, 1.38, 1.6], 42),
                 cam_key("end", [1.48, 1.66, 5.85], [1.45, 1.38, 1.6], 42),
@@ -1239,12 +1260,8 @@ def build_autokey(proj_dir: Path) -> None:
                 {"f": "@Nora", "at": [3.4, 0.0, 1.62], "facing": 110.0},
                 {"f": "end", "at": [3.38, 0.0, 1.58], "facing": 112.0},
             ]),
-            "kai": actor([4.4, 0.0, 4.1], 155.0, tag="Kai", keys=[
-                {"f": 0, "at": [4.4, 0.0, 4.1], "facing": 128.0},
-                {"f": "@Nora", "at": [4.45, 0.0, 4.2], "facing": 150.0},
-                {"f": "end", "at": [4.45, 0.0, 4.2], "facing": 152.0},
-            ]),
-            "nora": actor([4.75, 0.0, 3.6], 135.0, tag="Nora"),
+            "kai": actor([4.45, 0.0, 4.5], 126.0, tag="Kai"),
+            "nora": actor([3.95, 0.0, 3.5], 124.0, tag="Nora"),
         },
         acts={
             "kai": [
@@ -1269,15 +1286,15 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "cam": [
-                cam_key(0, [3.1, 2.15, 12.6], [2.9, 1.32, 2.9], 56),
-                cam_key("@stared", [3.05, 2.1, 12.2], [2.9, 1.32, 2.9], 55),
-                cam_key("@Nora", [4.35, 1.86, 9.9], [3.15, 1.3, 2.7], 54, cut=True),
-                cam_key("end", [4.3, 1.84, 9.65], [3.15, 1.3, 2.7], 53),
+                cam_key(0, [2.68, 2.1, 12.2], [2.95, 1.32, 2.9], 60),
+                cam_key("@stared", [2.66, 2.08, 12.0], [2.95, 1.32, 2.9], 60),
+                cam_key("@Nora", [2.5, 1.95, 9.9], [3.05, 1.32, 2.7], 64, cut=True),
+                cam_key("end", [2.48, 1.93, 9.65], [3.05, 1.32, 2.7], 64),
             ],
         },
         sub_shots=[
-            sub("wide", "group:sam,kai,nora,librarian", 0, "@Nora", -4, 10, 56),
-            sub("three_quarter", "group:sam,kai,nora,librarian", "@Nora", "end", 12, 6, 54, cut=True),
+            sub("wide", "group:sam,kai,nora,librarian", 0, "@Nora", -4, 10, 60),
+            sub("three_quarter", "two:kai,nora", "@Nora", "end", 12, 6, 64, cut=True),
         ],
         compose={"open": False, "see": [
             see_fig("sam", 0, "end"),
@@ -1293,15 +1310,15 @@ def build_autokey(proj_dir: Path) -> None:
         set_name="market-cured",
         cut=True,
         subject="librarian",
-        shot="wide",
+        shot="over_shoulder",
         figs={
             "librarian": actor([-9.0, 0.0, 2.3], 180.0, tag="Mr. Wren", keys=[
                 {"f": 0, "at": [-9.0, 0.0, 2.3], "facing": 180.0},
                 {"f": "@opened", "at": [-9.0, 0.0, 1.7], "facing": 180.0},
                 {"f": "@again", "at": [-9.0, 0.0, 1.16], "facing": 180.0},
-                {"f": "@placed", "at": [-9.0, 0.0, 1.16], "facing": 190.0},
-                {"f": "@fresh", "at": [-9.5, 0.0, 1.2], "facing": -140.0},
-                {"f": "end", "at": [-9.5, 0.0, 1.2], "facing": -140.0},
+                {"f": "@placed", "at": [-9.0, 0.0, 1.16], "facing": 120.0},
+                {"f": "@fresh", "at": [-9.4, 0.0, 1.35], "facing": 20.0},
+                {"f": "end", "at": [-9.4, 0.0, 1.35], "facing": 20.0},
             ]),
         },
         acts={
@@ -1325,13 +1342,13 @@ def build_autokey(proj_dir: Path) -> None:
             "cam": [
                 cam_key(0, [-8.45, 2.15, 9.0], [-8.7, 1.95, 1.0], 50),
                 cam_key("@library", [-8.45, 2.12, 8.7], [-8.7, 1.95, 1.0], 49),
-                cam_key("@placed", [-7.1, 1.88, 5.6], [-8.3, 1.42, -1.8], 46, cut=True),
-                cam_key("end", [-7.05, 1.84, 5.3], [-8.3, 1.42, -1.8], 45),
+                cam_key("@placed", [-8.55, 1.72, 5.4], [-8.95, 1.38, 1.4], 44, cut=True),
+                cam_key("end", [-8.56, 1.69, 5.3], [-8.98, 1.38, 1.42], 43),
             ],
         },
         sub_shots=[
             sub("wide", "librarian", 0, "@placed", -4, 8, 50),
-            sub("medium", "librarian", "@placed", "end", 10, 4, 46, cut=True),
+            sub("medium", "librarian", "@placed", "end", 10, 4, 44, cut=True),
         ],
         compose={"open": False, "see": [
             see_fig("librarian", 0, "end"),
@@ -1352,11 +1369,11 @@ def build_autokey(proj_dir: Path) -> None:
                 {"f": "@new", "at": [-8.95, 0.0, -0.1], "facing": 6.0},
                 {"f": "end", "at": [-8.95, 0.0, -0.1], "facing": 6.0},
             ]),
-            "sam": actor([-8.6, 0.0, 1.15], 180.0, tag="Sam", keys=[
-                {"f": 0, "at": [-8.6, 0.0, 1.15], "facing": 156.0},
-                {"f": "@slid", "at": [-8.6, 0.0, 1.0], "facing": 180.0},
-                {"f": "@smiled", "at": [-8.62, 0.0, 1.05], "facing": 180.0},
-                {"f": "end", "at": [-8.62, 0.0, 1.05], "facing": 180.0},
+            "sam": actor([-8.6, 0.0, 1.5], 180.0, tag="Sam", keys=[
+                {"f": 0, "at": [-8.6, 0.0, 1.5], "facing": 156.0},
+                {"f": "@slid", "at": [-8.6, 0.0, 1.32], "facing": 180.0},
+                {"f": "@smiled", "at": [-8.62, 0.0, 1.38], "facing": 180.0},
+                {"f": "end", "at": [-8.62, 0.0, 1.38], "facing": 180.0},
             ]),
         },
         acts={
@@ -1372,17 +1389,22 @@ def build_autokey(proj_dir: Path) -> None:
         },
         actions=[{"do": "handoff", "from": "librarian", "to": "sam", "item": "book", "f": "@slid", "prop_id": "book"}],
         raw={
+            "doors": [
+                {"at": [-10, 0, 0], "hinge": "-x", "opens": "+z", "open": [[0, 1.0]], "swing": 90},
+                {"at": [-9, 0, 0], "hinge": "+x", "opens": "+z", "open": [[0, 1.0]], "swing": 90},
+                {"at": [-8, 0, 0], "hinge": "+x", "opens": "+z", "open": [[0, 1.0]], "swing": 90},
+            ],
             "bursts": [burst("@slid", [-8.8, 1.3, 0.4], GOLDS, n=14, speed=0.8)],
             "cam": [
                 cam_key(0, [-14.8, 1.92, 4.3], [-8.8, 1.36, 0.45], 44),
                 cam_key("@slid", [-14.6, 1.88, 4.1], [-8.8, 1.36, 0.45], 43),
-                cam_key("@book", [-12.4, 1.74, 2.8], [-8.85, 1.3, 0.5], 42, cut=True),
-                cam_key("end", [-12.25, 1.72, 2.65], [-8.85, 1.3, 0.5], 42),
+                cam_key("@book", [-13.0, 1.82, 3.3], [-8.82, 1.25, 0.6], 46, cut=True),
+                cam_key("end", [-12.85, 1.8, 3.15], [-8.82, 1.25, 0.6], 46),
             ],
         },
         sub_shots=[
             sub("three_quarter", "two:librarian,sam", 0, "@book", -8, 6, 44),
-            sub("two_shot", "two:librarian,sam", "@book", "end", 6, 4, 42, cut=True),
+            sub("two_shot", "two:librarian,sam", "@book", "end", 6, 4, 46, cut=True),
         ],
         compose={"open": False, "see": [
             see_fig("librarian", 0, "end"),
@@ -1417,12 +1439,13 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:sam@22-91"],
             "chatHud": {"lines": [hud_line("@typed", "I'm sorry, Mr. Wren. You were right, Sam.", sender="Kai", sender_color="#fca5a5", type_len=40)]},
             "cam": [
                 cam_key(0, [3.82, 1.84, 9.9], [3.85, 1.32, 4.2], 46),
                 cam_key("@typed", [3.8, 1.82, 9.6], [3.85, 1.32, 4.2], 45),
-                cam_key("@sorry", [4.0, 1.64, 7.1], [4.32, 1.34, 4.24], 40, cut=True),
-                cam_key("end", [3.97, 1.62, 6.95], [4.32, 1.34, 4.24], 40),
+                cam_key("@sorry", [4.05, 1.64, 7.0], [4.5, 1.34, 4.24], 40, cut=True),
+                cam_key("end", [4.02, 1.62, 6.85], [4.5, 1.34, 4.24], 40),
             ],
         },
         sub_shots=[
@@ -1476,6 +1499,7 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
         raw={
+            "tags": ["exit:sam@46-78", "exit:kai@46-78", "exit:nora@46-78", "exit:librarian@46-78", "empty_beat"],
             "signs": [sign(CLOSED_SIGN), sign(OPEN_SIGN)],
             "bursts": [
                 burst("@cheered", [-8.6, 1.6, 2.6], MULTI, n=18, speed=1.2),
@@ -1484,9 +1508,9 @@ def build_autokey(proj_dir: Path) -> None:
             "cam": [
                 cam_key(0, [-8.4, 2.1, 10.4], [-8.55, 1.85, 1.4], 54),
                 cam_key("@Every", [-8.42, 2.06, 10.0], [-8.55, 1.85, 1.4], 53),
-                cam_key("@sign", [-8.5, 1.98, 9.7], [-8.5, 2.72, 1.14], 40, cut=True),
-                cam_key("@changed", [-8.5, 1.98, 9.7], [-8.5, 2.72, 1.14], 40),
-                cam_key("end", [-8.5, 1.98, 9.5], [-8.5, 2.72, 1.14], 40),
+                cam_key("@sign", [-8.5, 1.98, 9.85], [-8.5, 4.85, 1.14], 40, cut=True),
+                cam_key("@changed", [-8.5, 1.98, 9.85], [-8.5, 4.85, 1.14], 40),
+                cam_key("end", [-8.5, 1.98, 9.7], [-8.5, 4.85, 1.14], 40),
             ],
         },
         sub_shots=[
@@ -1494,10 +1518,10 @@ def build_autokey(proj_dir: Path) -> None:
             sub("prop_closeup", "group:sam,kai,nora,librarian", "@sign", "end", 2, 4, 40, cut=True),
         ],
         compose={"open": False, "see": [
-            see_fig("sam", 0, "end"),
-            see_fig("kai", 0, "end"),
-            see_fig("nora", 0, "end"),
-            see_fig("librarian", 0, "end"),
+            see_fig("sam", 0, "@sign - 2"),
+            see_fig("kai", 0, "@sign - 2"),
+            see_fig("nora", 0, "@sign - 2"),
+            see_fig("librarian", 0, "@sign - 2"),
             see_point("sign", [-8.5, 3.15, 1.05], 0, "end"),
         ]},
     )
