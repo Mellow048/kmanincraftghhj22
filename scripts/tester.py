@@ -23,11 +23,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import base64
 import functools
 import http.server
 import json
 import re
 import socketserver
+import struct
 import sys
 import urllib.parse
 import webbrowser
@@ -129,9 +131,72 @@ def collect_embed_files(slug: str, raw_rel: str | None, http_rel: str | None) ->
     return files
 
 
-def write_duplicated_copy(base_html: Path, out_html: Path, slug: str, files: list[list[str]]) -> int:
+EXTRA_BLOCK_TEX: dict[str, tuple[str, ...]] = {
+    "grass_block": ("grass_block_top", "grass_block_side", "grass_block_side_overlay", "dirt"),
+    "dirt_path": ("dirt_path_top", "dirt_path_side", "dirt"),
+    "oak_log": ("oak_log", "oak_log_top"),
+    "deepslate": ("deepslate", "deepslate_top"),
+    "cake": ("cake_top", "cake_side", "cake_bottom"),
+    "oak_door": ("oak_door_top", "oak_door_bottom"),
+    "campfire": ("campfire_log", "campfire_log_lit", "campfire_fire"),
+    "water": ("water_still",),
+}
+
+
+def collect_embed_textures(files: list[list[str]]) -> tuple[dict[str, str], dict[str, dict[str, int]]]:
+    """Embed local mc-assets vanilla block PNGs into a GITIGNORED standalone tester copy only.
+
+    Never called on the tracked master tools/tester/tester.html.
+    """
+    tex_dir = ROOT / "mc-assets" / "vanilla" / "1.21.10" / "textures" / "block"
+    if not tex_dir.is_dir():
+        return {}, {}
+    stems: set[str] = set()
+    for key, text in files:
+        if not key.endswith(".voxel.json"):
+            continue
+        try:
+            vj = json.loads(text)
+        except Exception:
+            continue
+        for raw in (vj.get("palette") or {}).values():
+            base = str(raw).split(":", 1)[-1].split("[", 1)[0]
+            if base == "air":
+                continue
+            stems.add(base)
+            for extra in EXTRA_BLOCK_TEX.get(base, ()):
+                stems.add(extra)
+    textures: dict[str, str] = {}
+    tex_meta: dict[str, dict[str, int]] = {}
+    for stem in sorted(stems):
+        p = tex_dir / f"{stem}.png"
+        if not p.is_file():
+            continue
+        raw = p.read_bytes()
+        textures[f"block/{stem}"] = "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
+        # Read PNG IHDR width/height to detect animated vertical strips (e.g. water_still, campfire_fire)
+        if len(raw) >= 24 and raw[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = struct.unpack(">II", raw[16:24])
+            if w > 0 and h > w and h % w == 0:
+                tex_meta[f"block/{stem}"] = {"frames": h // w}
+    return textures, tex_meta
+
+
+def write_duplicated_copy(
+    base_html: Path,
+    out_html: Path,
+    slug: str,
+    files: list[list[str]],
+    textures: dict[str, str] | None = None,
+    tex_meta: dict[str, dict[str, int]] | None = None,
+) -> int:
     html = base_html.read_text(encoding="utf-8")
-    payload = json.dumps({"slug": slug, "files": files}, separators=(",", ":"), ensure_ascii=False)
+    obj: dict[str, object] = {"slug": slug, "files": files}
+    if textures:
+        obj["textures"] = textures
+    if tex_meta:
+        obj["texMeta"] = tex_meta
+    payload = json.dumps(obj, separators=(",", ":"), ensure_ascii=False)
     # Prevent closing </script> tags inside embedded text from breaking HTML parsing
     payload = payload.replace("</script", "<\\/script").replace("</SCRIPT", "<\\/SCRIPT")
     inject = f'    <script>window.__PRELOADED_PROJECT__={payload};</script>\n    <script type="module">'
@@ -185,8 +250,13 @@ def main() -> int:
             dup_name += ".html"
         served_html = ROOT / "tools" / "tester" / dup_name
         embed_files = collect_embed_files(slug_name, raw_rel, http_rel)
-        size_bytes = write_duplicated_copy(base_html, served_html, session, embed_files)
-        print(f"Created standalone copy: tools/tester/{dup_name} ({len(embed_files)} embedded files, {size_bytes/1024:.1f} KB)", flush=True)
+        embed_tex, embed_meta = collect_embed_textures(embed_files)
+        size_bytes = write_duplicated_copy(base_html, served_html, session, embed_files, embed_tex, embed_meta)
+        print(
+            f"Created standalone copy: tools/tester/{dup_name} "
+            f"({len(embed_files)} embedded files, {len(embed_tex)} block textures, {size_bytes/1024:.1f} KB)",
+            flush=True,
+        )
         print(f"  Direct file URL: file://{served_html}", flush=True)
         if args.build_only:
             return 0
