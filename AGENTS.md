@@ -38,7 +38,11 @@ See [productions/README.md](productions/README.md) for how episode workspace art
    python3 scripts/preflight.py <slug> --strict
    ```
    *(Run `python3 scripts/stage_composition.py <slug>` only when `mc-assets/` is already extracted and `words.json` exists — otherwise CI stages it.)*
-   - **Optional instant 3D pre-flight (`tools/tester/tester.html`):** Run `npm run tester -- <slug> --copy` (add `--raw` for `projects/<slug>/`) to inspect cameras, facing, grounding, POV, acts, textures, and audio in WebGL at 30–60 fps **before** waiting on GitHub Actions `smoke_render.mjs`. **Multi-session rule (2–4 parallel shorts):** ALWAYS duplicate the HTML via `--copy` (`tools/tester/tester-<slug>.html`, gitignored) or pass a unique `--session <slug>` — `tester.py` auto-picks a free port and isolates `localStorage` so sessions never overwrite each other. *(Does NOT replace final CI smoke audit or `review.md` evidence.)*
+   - **Reusable 3D Pre-Flight Tester (`tools/tester/tester.html`):** Keep `tools/tester/tester.html` **clean and untouched** as the reusable master template (NEVER bake a short into it). For **every** short you build or rework (especially with 2–4 parallel sessions), **duplicate it and embed your project inside the copy** so it's ready and waiting for the owner to open/double-click:
+     ```bash
+     npm run tester -- <slug> --copy --raw --build-only
+     ```
+     This writes a standalone, gitignored `tools/tester/tester-<slug>.html` (with isolated `localStorage`, auto-loaded voxel sets, `autokey.json`, `shots.json`, `narration.md`, and `words.json` — works even via `file://`). Drop `--build-only` (and `--raw` if staged) to also launch it over HTTP on an auto-picked free port with live PNG textures and `mix.mp3`. *(Does NOT replace final CI smoke audit or `review.md` evidence.)*
 4. Push to `main`, dispatch `.github/workflows/render-chunked-tts.yml` (`engine=edge`, `audit_only=true` — skips Qwen automatically unless `run_qwen=true`, so draft smoke passes spend `0` NIM RPM).
 5. Download `audit-<CompId>` and visually inspect **EVERY** `sheet*.png` tile honestly (**agent self-critique first**). Fix **every** visual mismatch before rendering (`audit_only=false`).
 6. Fill `review.md` with per-shot evidence from real smoke pixels + `4 self-review answers`, update `PLAN.md`, push, and dispatch final chunked render (`audit_only=false`; pass `skip_qwen=true` if preserving worker RPM for owner-approved self-audit or when NIM returns confirmed `CRITIC_OFFLINE` exit `4`).

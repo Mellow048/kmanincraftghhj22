@@ -1100,7 +1100,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         },
         obj = () => Object.create(null),
         _params = new URLSearchParams(location.search),
-        storageKey = 'vs:' + (_params.get('session') || location.pathname + '|' + (_params.get('project') || '')) + ':',
+        _preloadSlug = window.__PRELOADED_PROJECT__?.slug || '',
+        storageKey = 'vs:' + (_params.get('session') || _preloadSlug || location.pathname + '|' + (_params.get('project') || '')) + ':',
         read = (k, d) => {
           try {
             return JSON.parse(localStorage.getItem(storageKey + k)) ?? d;
@@ -1249,6 +1250,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           estimated = !plan.length,
           shots = [],
           end = 0;
+        const narrationMap = obj();
+        if (d.narration) {
+          for (const ln of String(d.narration).split(/\r?\n/)) {
+            const m = ln.match(/^\s*\[(\d+[a-z]?)\]\s+(.+?)\s*$/i);
+            if (m) narrationMap[String(m[1]).padStart(2, '0')] = narrationMap[m[1]] = m[2];
+          }
+        }
         if (estimated) {
           plan = directions.length ? directions : [['01', {}]];
           if (directions.length) warn('Shot durations estimated without plan.json');
@@ -1303,7 +1311,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           if (b > 1e8) throw Error('Timeline too large');
           end = b;
           const rawWordList = vals(d.words?.words || d.words);
-          const resolveK = (val) => resolveExpr(val, b - a, r.narrationText || r.narration || '', rawWordList, id, fps, a / fps);
+          const shotNarration = r.narrationText || r.narration || narrationMap[id] || narrationMap[String(id).padStart(2, '0')] || '';
+          const resolveK = (val) => resolveExpr(val, b - a, shotNarration, rawWordList, id, fps, a / fps);
           const resolvePairs = (pairs) =>
             Array.isArray(pairs)
               ? pairs.map((x) => {
@@ -1455,7 +1464,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             shake: track(r.shake || [], {}, 'Shake', true),
             fade: fadePairs,
             eyes: eyePairs,
-            caption: r.narrationText || r.narration || '',
+            caption: shotNarration,
             name: r.name || '',
             original: r,
           });
@@ -4758,9 +4767,16 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       demo();
       render();
       const queryProject = _params.get('project');
-      if (queryProject) {
+      const preloaded = window.__PRELOADED_PROJECT__;
+      if (queryProject && /^https?:/.test(location.protocol)) {
         live = _params.get('watch') === '1';
         requestProject(queryProject);
+      } else if (preloaded?.files?.length) {
+        const preFiles = preloaded.files.map(([p, text]) => [
+          p,
+          new File([text], p.split('/').pop(), { type: /\.json$/i.test(p) ? 'application/json' : 'text/plain' }),
+        ]);
+        importSet(preFiles, true).catch((e) => fail(e));
       }
       start = performance.now();
       show('boot', false);
