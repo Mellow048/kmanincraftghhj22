@@ -1,0 +1,4768 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Voxel Studio — Animation Preflight</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        scrollbar-width: thin;
+        scrollbar-color: #3b4350 transparent;
+      }
+      body {
+        margin: 0;
+        background: #111318;
+        color: #e6edf3;
+        font:
+          13px system-ui,
+          sans-serif;
+        --line: #313642;
+        --mut: #99a4b6;
+        --a: #65a7ff;
+        --l: 218px;
+        --r: 296px;
+        display: grid;
+        grid-template-rows: 54px minmax(0, 1fr) 158px 28px;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        color: inherit;
+        font: inherit;
+        background: #252b36;
+        border: 1px solid #373e4c;
+        border-radius: 5px;
+        padding: 6px 9px;
+        min-width: 0;
+        outline-color: var(--a);
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button,
+      .flex,
+      header,
+      footer,
+      .bar,
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      button {
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 500;
+        height: 31px;
+      }
+      button:hover,
+      select:hover {
+        background: #363f50;
+        color: white;
+      }
+      svg {
+        height: 16px;
+        width: 16px;
+        flex: none;
+        vertical-align: middle;
+      }
+      .flat,
+      .row,
+      .group,
+      .icon {
+        border-color: transparent;
+        background: none;
+      }
+      .icon {
+        width: 30px;
+        padding: 0;
+        color: #b8c3d2;
+        flex: none;
+      }
+      .active {
+        background: #293f60 !important;
+        color: #83baff !important;
+      }
+      .blue,
+      .hud .blue {
+        background: #367ff1;
+        color: white;
+        border-color: #5298ff;
+      }
+      .blue:hover {
+        filter: brightness(1.13);
+      }
+      .end {
+        margin-left: auto;
+      }
+      .sep {
+        height: 20px;
+        border-left: 1px solid #373d48;
+        margin: 0 5px;
+      }
+      header,
+      footer,
+      .bar,
+      aside,
+      #right {
+        background: #1b1f27;
+      }
+      header {
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+        gap: 6px;
+      }
+      header strong {
+        font-size: 15px;
+        letter-spacing: 1px;
+        margin-right: 10px;
+      }
+      header strong span {
+        color: #76afff;
+      }
+      header > svg {
+        width: 29px;
+        height: 32px;
+      }
+      main {
+        display: flex;
+        min-height: 0;
+      }
+      aside,
+      #right {
+        position: relative;
+        flex: none;
+        width: var(--l);
+        border-right: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+      }
+      #right {
+        width: var(--r);
+        border-left: 1px solid var(--line);
+        border-right: 0;
+      }
+      .drag {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        cursor: col-resize;
+        z-index: 4;
+      }
+      .drag:hover {
+        background: #5899ff77;
+      }
+      .title {
+        height: 43px;
+        flex: none;
+        border-bottom: 1px solid var(--line);
+        font-size: 11px;
+        letter-spacing: 1.2px;
+        font-weight: 650;
+        padding: 0 13px;
+        text-transform: uppercase;
+      }
+      .title button {
+        margin-right: -6px;
+      }
+      .scroll {
+        overflow: auto;
+        min-height: 0;
+        flex: 1;
+      }
+      #tree {
+        padding: 6px 0;
+      }
+      .group,
+      .row {
+        width: 100%;
+        justify-content: start;
+        border: 0;
+        height: 31px;
+        border-radius: 0;
+        padding: 0 12px;
+        color: #d0d7e4;
+      }
+      .group {
+        font-weight: 600;
+        color: #e0e6ef;
+        margin-top: 5px;
+      }
+      .group svg:first-child {
+        width: 13px;
+        color: var(--mut);
+      }
+      .row {
+        padding-left: 36px;
+        font-weight: 400;
+        gap: 9px;
+      }
+      .row span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .row.selected {
+        background: #253e60;
+        color: #91c1ff;
+        box-shadow: inset 3px 0 #5399ff;
+      }
+      .row i {
+        margin-left: auto;
+        color: #939eb0;
+      }
+      .row i:hover {
+        color: white;
+      }
+      .row i svg {
+        width: 15px;
+      }
+      .mut,
+      small {
+        color: var(--mut);
+      }
+      small {
+        font-size: 11px;
+      }
+      .count {
+        font: 11px monospace;
+        color: #98a6ba;
+        background: #2a303b;
+        border-radius: 4px;
+        padding: 2px 5px;
+        margin-left: auto;
+      }
+      #view {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        background: #101217;
+        min-width: 0;
+      }
+      canvas {
+        display: block;
+      }
+      #view > canvas:not(#axis) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hud {
+        position: absolute;
+        display: flex;
+        gap: 5px;
+        z-index: 2;
+      }
+      .glass,
+      .hud button {
+        background: #141923eb;
+        box-shadow: 0 2px 5px #0002;
+        border: 1px solid #ffffff25;
+        color: #e9eef8;
+      }
+      .hud button:hover {
+        background: #394457;
+      }
+      .pair {
+        display: flex;
+      }
+      .pair button {
+        border-radius: 0;
+      }
+      .pair button:first-child {
+        border-radius: 5px 0 0 5px;
+      }
+      .pair button:last-child {
+        border-radius: 0 5px 5px 0;
+      }
+      .glass {
+        border-radius: 5px;
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+      #filmFX,
+      #labels,
+      #axis {
+        position: absolute;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #labels {
+        inset: 0;
+      }
+      #labels b {
+        position: absolute;
+        transform: translate(-50%, -100%);
+        background: #111a;
+        border-radius: 3px;
+        padding: 2px 5px;
+        font-size: 11px;
+      }
+      #filmFX > div {
+        position: absolute;
+        inset: 0;
+      }
+      #thirds {
+        background:
+          linear-gradient(
+            90deg,
+            transparent 33%,
+            #fff5 33.2%,
+            transparent 33.5%,
+            transparent 66%,
+            #fff5 66.2%,
+            transparent 66.5%
+          ),
+          linear-gradient(transparent 33%, #fff5 33.2%, transparent 33.5%, transparent 66%, #fff5 66.2%, transparent 66.5%);
+      }
+      #safe {
+        border: 1px dashed orange;
+      }
+      #filmFX #caption {
+        top: auto;
+        bottom: 17%;
+        text-align: center;
+        text-shadow: 1px 2px 3px black;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 0 8%;
+      }
+      #axis {
+        right: 12px;
+        top: 59px;
+      }
+      #tabs {
+        display: flex;
+        height: 43px;
+        border-bottom: 1px solid var(--line);
+        flex: none;
+      }
+      #tabs button {
+        flex: 1;
+        border-radius: 0;
+        height: 100%;
+        border-bottom: 2px solid transparent;
+      }
+      #tabs button.active {
+        background: #222e41 !important;
+        border-color: transparent transparent #5b9eff;
+      }
+      #tabs svg {
+        width: 18px;
+        height: 18px;
+      }
+      #panel {
+        font-size: 12px;
+      }
+      h3,
+      h4 {
+        margin: 0;
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 14px;
+      }
+      h4 {
+        font-size: 12px;
+      }
+      .pad {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      .stack {
+        display: grid;
+        gap: 10px;
+      }
+      .pad h4 {
+        margin-bottom: 2px;
+      }
+      .face {
+        width: 38px;
+        height: 38px;
+        background: #313c50;
+        border: 1px solid #485571;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+      }
+      .face svg {
+        width: 23px;
+        height: 23px;
+      }
+      .kv {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        color: #aab5c5;
+      }
+      .kv b {
+        font-weight: 400;
+        color: #e1e8f1;
+        overflow-wrap: anywhere;
+      }
+      .mono,
+      input[type='number'],
+      textarea,
+      pre {
+        font:
+          12px ui-monospace,
+          Consolas,
+          monospace;
+      }
+      input[type='number'] {
+        appearance: textfield;
+        background: #12161d;
+        text-align: right;
+        width: 75px;
+      }
+      input::-webkit-inner-spin-button {
+        display: none;
+      }
+      input[type='checkbox'],
+      input[type='range'] {
+        accent-color: #468eff;
+      }
+      .coords {
+        display: flex;
+        gap: 5px;
+      }
+      .coords label {
+        display: flex;
+        align-items: center;
+        background: #12161d;
+        border: 1px solid #353c48;
+        border-radius: 4px;
+        padding-left: 7px;
+        min-width: 0;
+      }
+      .coords input {
+        width: 100%;
+        border: none;
+        padding: 7px 5px;
+      }
+      .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .wrap button {
+        flex: auto;
+      }
+      .editor {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: 12px;
+        height: 100%;
+      }
+      textarea {
+        resize: vertical;
+        background: #10141b;
+        line-height: 1.55;
+        width: 100%;
+        tab-size: 2;
+      }
+      .editor textarea {
+        flex: 1;
+        min-height: 160px;
+        resize: none;
+        white-space: pre;
+      }
+      .error {
+        color: #ff9292;
+        white-space: pre-wrap;
+        overflow: auto;
+        max-height: 110px;
+        overflow-wrap: anywhere;
+      }
+      #timeline {
+        background: #171b23;
+        border-top: 1px solid #373f4b;
+        overflow: hidden;
+      }
+      .bar {
+        height: 47px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 14px;
+        gap: 5px;
+        font-size: 12px;
+        overflow: auto;
+      }
+      .bar select {
+        height: 29px;
+        padding: 4px;
+        font-size: 12px;
+      }
+      .bar .icon {
+        width: 27px;
+      }
+      .bar input[type='range'] {
+        width: 64px;
+      }
+      .bar .mono {
+        color: #83b7ff;
+      }
+      .bar #frame {
+        width: 56px;
+        padding: 6px;
+        text-align: center;
+      }
+      #tracks {
+        position: relative;
+        height: 105px;
+        touch-action: none;
+        cursor: ew-resize;
+        margin: 0 23px;
+        user-select: none;
+      }
+      #ticks {
+        width: 100%;
+        height: 36px;
+      }
+      #shots {
+        position: relative;
+        height: 35px;
+      }
+      #shots div {
+        position: absolute;
+        line-height: 32px;
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 0 10px;
+        border: 1px solid;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      #shots .current {
+        box-shadow: inset 0 0 0 1px currentColor;
+        filter: brightness(1.3);
+      }
+      #rail {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 4px;
+        border-radius: 4px;
+        background: #373e4c;
+        top: 88px;
+      }
+      #fill {
+        height: 100%;
+        background: #508ff8;
+      }
+      #needle {
+        position: absolute;
+        top: 5px;
+        height: 94px;
+        width: 2px;
+        background: #579cff;
+        pointer-events: none;
+      }
+      #needle:before,
+      #needle:after {
+        content: '';
+        position: absolute;
+        left: -5px;
+        width: 12px;
+        height: 13px;
+        background: #579cff;
+        clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+      }
+      #needle:after {
+        border-radius: 50%;
+        clip-path: none;
+        bottom: 3px;
+        height: 12px;
+      }
+      .mark {
+        position: absolute;
+        top: 77px;
+        height: 10px;
+        width: 10px;
+        padding: 0;
+        border: none;
+        transform: rotate(45deg);
+        background: orange;
+        border-radius: 2px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 0 15px;
+        font-size: 11px;
+        color: #a4afc0;
+        gap: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      footer .sep {
+        height: 12px;
+      }
+      footer button {
+        font-size: 11px;
+        color: inherit;
+        padding: 0;
+      }
+      #toast,
+      #boot {
+        position: fixed;
+        bottom: 200px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 8;
+        max-width: 80vw;
+        background: #222c3b;
+        padding: 12px 16px;
+        border: 1px solid #526987;
+        border-radius: 6px;
+        white-space: pre-wrap;
+        box-shadow: 0 4px 20px #0005;
+      }
+      #boot {
+        top: 40%;
+        bottom: auto;
+      }
+      dialog {
+        background: #1c222d;
+        border: 1px solid #414b5b;
+        border-radius: 9px;
+        color: #e6edf3;
+        width: min(460px, 96vw);
+        padding: 18px;
+        box-shadow: 0 15px 70px #0009;
+        font-size: 13px;
+      }
+      dialog::backdrop {
+        background: #070b1166;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.65;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .grid label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+      }
+      #dialogContent {
+        margin-top: 14px;
+        display: grid;
+        gap: 11px;
+      }
+      body.max {
+        grid-template-rows: 0 minmax(0, 1fr) 158px 0;
+      }
+      .max header,
+      .max footer,
+      .max aside,
+      .max #right,
+      [hidden] {
+        display: none !important;
+      }
+      summary {
+        cursor: pointer;
+        color: #94bfff;
+      }
+      details {
+        overflow-wrap: anywhere;
+      }
+      .on {
+        color: #63d9a7;
+      }
+      .chip {
+        background: #243654;
+        color: #8cbcff;
+        padding: 3px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+      }
+      #panel button {
+        white-space: normal;
+        height: auto;
+        min-height: 29px;
+      }
+      #panel .icon {
+        min-height: 23px;
+        padding: 0;
+      }
+      .issue {
+        cursor: pointer;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+      .issue:hover {
+        background: #222d3c;
+      }
+      @media (max-width: 1120px) {
+        body {
+          --l: 188px;
+          --r: 265px;
+        }
+        .optional {
+          display: none;
+        }
+        .bar {
+          gap: 2px;
+        }
+        .hud button {
+          padding: 5px;
+        }
+        header {
+          padding: 0 7px;
+          gap: 4px;
+        }
+      }
+      @media (max-width: 880px) {
+        aside,
+        #right {
+          position: absolute;
+          z-index: 5;
+          top: 54px;
+          bottom: 186px;
+        }
+        #right {
+          right: 0;
+        }
+        .narrow,
+        header strong span {
+          display: none;
+        }
+        header {
+          overflow: auto;
+        }
+      }
+      @media (max-width: 590px) {
+        header strong,
+        .tiny {
+          display: none;
+        }
+        .hud {
+          gap: 1px;
+        }
+        #axis {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg viewBox="0 0 32 34">
+        <path fill="#83bfff" d="M16 1 31 9 16 17 1 9Z" />
+        <path fill="#438fff" d="M1 11 15 19V33L1 25Z" />
+        <path fill="#2365ce" d="M31 11 17 19V33L31 25Z" /></svg
+      ><strong>VOXEL <span>STUDIO</span></strong>
+      <div class="sep"></div>
+      <button id="folderBtn" data-i="folder-open">Open Folder</button><button id="filesBtn" data-i="file-plus">Files</button
+      ><button id="urlBtn" data-i="link">URL</button><button id="demoBtn" data-i="rotate-ccw" class="flat">Demo</button>
+      <div class="end"></div>
+      <button data-i="save" id="saveBtn">Save ⌄</button
+      ><button class="blue" data-i="shield-check" id="validate">Validate Project</button>
+      <div class="sep"></div>
+      <button class="icon" data-i="settings" id="settings" title="Project settings"></button
+      ><button class="icon" id="help" data-i="circle-help" title="Keyboard shortcuts"></button>
+    </header>
+    <main>
+      <aside id="left">
+        <div class="drag" style="right: -3px"></div>
+        <div class="title">
+          Outliner<button class="end icon" data-i="panel-left" id="closeLeft" title="Collapse outliner"></button>
+        </div>
+        <div id="tree" class="scroll"></div>
+        <button
+          id="report"
+          class="flat"
+          data-i="info"
+          style="border-top: 1px solid var(--line); height: 39px; color: #a6b4c9; justify-content: start; padding-left: 15px"
+        >
+          Project Info
+        </button>
+      </aside>
+      <section id="view">
+        <div id="filmFX" hidden>
+          <div
+            id="arm"
+            style="
+              inset: auto 14% -8% auto;
+              background: #ae795a;
+              width: 21%;
+              height: 27%;
+              border: 3px solid #61463b;
+              box-shadow:
+                inset -12px 0 #85573b,
+                inset 0 9px #eeb883;
+              transform: rotate(-24deg);
+            "
+          ></div>
+          <div id="thirds"></div>
+          <div id="safe"></div>
+          <div id="caption"></div>
+          <div id="lid"></div>
+          <div id="fade" style="background: black"></div>
+        </div>
+        <div id="labels"></div>
+        <canvas id="axis" width="78" height="78"></canvas>
+        <div class="hud" style="top: 13px; left: 13px">
+          <button class="icon" id="openLeft" data-i="panel-left" hidden title="Outliner"></button>
+          <div class="pair">
+            <button id="orbit" data-i="orbit" title="Free Orbit (C)">Orbit</button
+            ><button id="film" data-i="video" title="Film Camera (C)">Film</button>
+          </div>
+        </div>
+        <div class="hud" style="top: 13px; right: 13px">
+          <button id="overlays" data-i="layers" title="Overlays and display"><span class="optional">Overlays</span>⌄</button
+          ><button id="views" class="icon tiny" data-i="focus" title="Frame and orient view"></button
+          ><button id="max" class="icon" data-i="maximize" title="Maximize viewport (M)"></button
+          ><button class="icon" id="openRight" data-i="panel-right" hidden title="Open editor"></button>
+        </div>
+        <div class="hud" style="bottom: 13px; left: 13px"><div class="glass flex" id="shotHUD"></div></div>
+        <div class="hud" style="bottom: 13px; right: 13px">
+          <button id="png" class="icon" data-i="camera" title="Save frame PNG"></button
+          ><button id="flag" data-i="flag" title="Flag issue (F)">Flag Issue</button>
+        </div>
+      </section>
+      <section id="right">
+        <div class="drag" style="left: -3px"></div>
+        <div id="tabs"></div>
+        <div class="scroll" id="panel"></div>
+      </section>
+    </main>
+    <section id="timeline">
+      <div class="bar">
+        <button class="icon" id="home" data-i="skip-back" title="First frame"></button
+        ><button class="icon" id="prevShot" data-i="rewind" title="Previous shot ["></button
+        ><button class="icon" id="prevFrame" data-i="chevron-left" title="Previous frame"></button
+        ><button id="play" class="blue" title="Play / pause (Space)"></button
+        ><button class="icon" id="nextFrame" data-i="chevron-right" title="Next frame"></button
+        ><button class="icon" id="nextShot" data-i="fast-forward" title="Next shot ]"></button
+        ><button class="icon" id="last" data-i="skip-forward" title="Last frame"></button>
+        <div class="sep"></div>
+        <b id="tc" class="mono"></b>
+        <div class="sep"></div>
+        <span class="mut">Frame</span><input type="number" id="frame" /><span class="mut" id="total"></span>
+        <div class="sep narrow"></div>
+        <span class="narrow mut" id="local"></span>
+        <div class="end"></div>
+        <select id="speed" title="Playback speed">
+          <option>0.25x</option>
+          <option>0.5x</option>
+          <option selected>1x</option>
+          <option>1.5x</option>
+          <option>2x</option></select
+        ><button class="icon" id="loop" data-i="repeat"></button>
+        <div class="sep"></div>
+        <button class="icon" id="mute" title="Mute audio" data-i="volume-2"></button
+        ><input type="range" id="volume" min="0" max="1" step=".01" value=".8" title="Volume" /><button id="cc" title="Captions">
+          CC
+        </button>
+      </div>
+      <div id="tracks">
+        <canvas id="ticks"></canvas>
+        <div id="shots"></div>
+        <div id="rail"><div id="fill"></div></div>
+        <div style="pointer-events: none" id="keymarks"></div>
+        <div id="marks"></div>
+        <div id="needle"></div>
+      </div>
+    </section>
+    <footer>
+      <span class="on">●</span><span id="status">Ready</span>
+      <div class="sep"></div>
+      <span id="fps"></span>
+      <div class="sep"></div>
+      <span id="stats"></span><button class="flat end" id="warnings" data-i="triangle-alert"></button>
+      <div class="sep"></div>
+      <span id="set"></span>
+    </footer>
+    <dialog id="modal">
+      <div class="flex">
+        <h3 id="heading"></h3>
+        <button id="close" class="icon end" data-i="x"></button>
+      </div>
+      <div id="dialogContent"></div>
+    </dialog>
+    <div id="toast" hidden></div>
+    <div id="boot">Loading Three.js and the demo…</div>
+    <input hidden type="file" multiple id="files" /><input hidden type="file" multiple webkitdirectory id="folder" /><audio
+      id="sound"
+    ></audio>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module">
+      const $ = (id) => document.getElementById(id),
+        esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';'),
+        json = (v) => JSON.stringify(v, null, 2),
+        clone = structuredClone,
+        clamp = (x, a, b) => Math.max(a, Math.min(b, x)),
+        round = (x) => Math.round(x * 1000) / 1000,
+        pad = (n) => String(n).padStart(2, '0'),
+        entries = (o) => Object.entries(o || {}),
+        vals = (o) => Object.values(o || {}),
+        show = (id, b) => ($(id).hidden = !b),
+        txt = (id, s) => {
+          if ($(id) && $(id).textContent != s) $(id).textContent = s;
+        },
+        on = (id, f) => ($(id).onclick = f);
+      let timer;
+      function toast(s) {
+        txt('toast', s);
+        show('toast', true);
+        clearTimeout(timer);
+        timer = setTimeout(() => show('toast', false), 3800);
+      }
+      function fail(e) {
+        let s = e?.message || String(e);
+        if (!$('boot').hidden) txt('boot', s);
+        else toast(s);
+        txt('err', s);
+      }
+      window.onerror = (m, u, l, c, e) => fail(e || m);
+      window.onunhandledrejection = (e) => fail(e.reason);
+      let T, OrbitControls;
+      try {
+        T = await import('three');
+        ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+      } catch (e) {
+        throw Error('Three.js could not load. Check access to cdn.jsdelivr.net, then reload. ' + e.message);
+      }
+      /*ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+      const paths = {
+        'folder-open':
+          '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />',
+        'file-plus':
+          '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />\n  <path d="M14 2v4a2 2 0 0 0 2 2h4" />\n  <path d="M9 15h6" />\n  <path d="M12 18v-6" />',
+        link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />\n  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />',
+        'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />\n  <path d="M3 3v5h5" />',
+        save: '<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />\n  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />\n  <path d="M7 3v4a1 1 0 0 0 1 1h7" />',
+        'shield-check':
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />\n  <path d="m9 12 2 2 4-4" />',
+        settings:
+          '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />\n  <circle cx="12" cy="12" r="3" />',
+        'circle-help':
+          '<circle cx="12" cy="12" r="10" />\n  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />\n  <path d="M12 17h.01" />',
+        'panel-left': '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M9 3v18" />',
+        'panel-right': '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M15 3v18" />',
+        info: '<circle cx="12" cy="12" r="10" />\n  <path d="M12 16v-4" />\n  <path d="M12 8h.01" />',
+        orbit:
+          '<circle cx="12" cy="12" r="3" />\n  <circle cx="19" cy="5" r="2" />\n  <circle cx="5" cy="19" r="2" />\n  <path d="M10.4 21.9a10 10 0 0 0 9.941-15.416" />\n  <path d="M13.5 2.1a10 10 0 0 0-9.841 15.416" />',
+        video:
+          '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />\n  <rect x="2" y="6" width="14" height="12" rx="2" />',
+        layers:
+          '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />\n  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />\n  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />',
+        focus:
+          '<circle cx="12" cy="12" r="3" />\n  <path d="M3 7V5a2 2 0 0 1 2-2h2" />\n  <path d="M17 3h2a2 2 0 0 1 2 2v2" />\n  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />\n  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />',
+        maximize:
+          '<path d="M8 3H5a2 2 0 0 0-2 2v3" />\n  <path d="M21 8V5a2 2 0 0 0-2-2h-3" />\n  <path d="M3 16v3a2 2 0 0 0 2 2h3" />\n  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />',
+        camera:
+          '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />\n  <circle cx="12" cy="13" r="3" />',
+        flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />\n  <line x1="4" x2="4" y1="22" y2="15" />',
+        'skip-back': '<polygon points="19 20 9 12 19 4 19 20" />\n  <line x1="5" x2="5" y1="19" y2="5" />',
+        rewind: '<polygon points="11 19 2 12 11 5 11 19" />\n  <polygon points="22 19 13 12 22 5 22 19" />',
+        'chevron-left': '<path d="m15 18-6-6 6-6" />',
+        'chevron-right': '<path d="m9 18 6-6-6-6" />',
+        'fast-forward': '<polygon points="13 19 22 12 13 5 13 19" />\n  <polygon points="2 19 11 12 2 5 2 19" />',
+        'skip-forward': '<polygon points="5 4 15 12 5 20 5 4" />\n  <line x1="19" x2="19" y1="5" y2="19" />',
+        repeat:
+          '<path d="m17 2 4 4-4 4" />\n  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />\n  <path d="m7 22-4-4 4-4" />\n  <path d="M21 13v1a4 4 0 0 1-4 4H3" />',
+        'volume-2':
+          '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />\n  <path d="M16 9a5 5 0 0 1 0 6" />\n  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />',
+        'volume-x':
+          '<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />\n  <line x1="22" x2="16" y1="9" y2="15" />\n  <line x1="16" x2="22" y1="9" y2="15" />',
+        'triangle-alert':
+          '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />\n  <path d="M12 9v4" />\n  <path d="M12 17h.01" />',
+        x: '<path d="M18 6 6 18" />\n  <path d="m6 6 12 12" />',
+        'sliders-horizontal':
+          '<line x1="21" x2="14" y1="4" y2="4" />\n  <line x1="10" x2="3" y1="4" y2="4" />\n  <line x1="21" x2="12" y1="12" y2="12" />\n  <line x1="8" x2="3" y1="12" y2="12" />\n  <line x1="21" x2="16" y1="20" y2="20" />\n  <line x1="12" x2="3" y1="20" y2="20" />\n  <line x1="14" x2="14" y1="2" y2="6" />\n  <line x1="8" x2="8" y1="10" y2="14" />\n  <line x1="16" x2="16" y1="18" y2="22" />',
+        box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />\n  <path d="m3.3 7 8.7 5 8.7-5" />\n  <path d="M12 22V12" />',
+        film: '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M7 3v18" />\n  <path d="M3 7.5h4" />\n  <path d="M3 12h18" />\n  <path d="M3 16.5h4" />\n  <path d="M17 3v18" />\n  <path d="M17 7.5h4" />\n  <path d="M17 16.5h4" />',
+        'code-xml': '<path d="m18 16 4-4-4-4" />\n  <path d="m6 8-4 4 4 4" />\n  <path d="m14.5 4-5 16" />',
+        'notebook-pen':
+          '<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />\n  <path d="M2 6h4" />\n  <path d="M2 10h4" />\n  <path d="M2 14h4" />\n  <path d="M2 18h4" />\n  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />',
+        user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />\n  <circle cx="12" cy="7" r="4" />',
+        users:
+          '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />\n  <circle cx="9" cy="7" r="4" />\n  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />\n  <path d="M16 3.13a4 4 0 0 1 0 7.75" />',
+        mountain: '<path d="m8 3 4 8 5-5 5 15H2L8 3z" />',
+        trees:
+          '<path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" />\n  <path d="M7 16v6" />\n  <path d="M13 19v3" />\n  <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" />',
+        sun: '<circle cx="12" cy="12" r="4" />\n  <path d="M12 2v2" />\n  <path d="M12 20v2" />\n  <path d="m4.93 4.93 1.41 1.41" />\n  <path d="m17.66 17.66 1.41 1.41" />\n  <path d="M2 12h2" />\n  <path d="M20 12h2" />\n  <path d="m6.34 17.66-1.41 1.41" />\n  <path d="m19.07 4.93-1.41 1.41" />',
+        lightbulb:
+          '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />\n  <path d="M9 18h6" />\n  <path d="M10 22h4" />',
+        eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />\n  <circle cx="12" cy="12" r="3" />',
+        'eye-off':
+          '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />\n  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />\n  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />\n  <path d="m2 2 20 20" />',
+        'chevron-down': '<path d="m6 9 6 6 6-6" />',
+        move: '<path d="M12 2v20" />\n  <path d="m15 19-3 3-3-3" />\n  <path d="m19 9 3 3-3 3" />\n  <path d="M2 12h20" />\n  <path d="m5 9-3 3 3 3" />\n  <path d="m9 5 3-3 3 3" />',
+        copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />\n  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />',
+        diamond:
+          '<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0Z" />',
+        play: '<polygon points="6 3 20 12 6 21 6 3" />',
+        pause: '<rect x="14" y="4" width="4" height="16" rx="1" />\n  <rect x="6" y="4" width="4" height="16" rx="1" />',
+        clock: '<circle cx="12" cy="12" r="10" />\n  <polyline points="12 6 12 12 16 14" />',
+        'grid-3x3':
+          '<rect width="18" height="18" x="3" y="3" rx="2" />\n  <path d="M3 9h18" />\n  <path d="M3 15h18" />\n  <path d="M9 3v18" />\n  <path d="M15 3v18" />',
+        dog: '<path d="M11.25 16.25h1.5L12 17z" />\n  <path d="M16 14v.5" />\n  <path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309" />\n  <path d="M8 14v.5" />\n  <path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" />',
+        skull:
+          '<path d="m12.5 17-.5-1-.5 1h1z" />\n  <path d="M15 22a1 1 0 0 0 1-1v-1a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20v1a1 1 0 0 0 1 1z" />\n  <circle cx="15" cy="12" r="1" />\n  <circle cx="9" cy="12" r="1" />',
+        package:
+          '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />\n  <path d="M12 22V12" />\n  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />\n  <path d="m7.5 4.27 9 5.15" />',
+        frame:
+          '<line x1="22" x2="2" y1="6" y2="6" />\n  <line x1="22" x2="2" y1="18" y2="18" />\n  <line x1="6" x2="6" y1="2" y2="22" />\n  <line x1="18" x2="18" y1="2" y2="22" />',
+        download:
+          '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />\n  <polyline points="7 10 12 15 17 10" />\n  <line x1="12" x2="12" y1="15" y2="3" />',
+        crosshair:
+          '<circle cx="12" cy="12" r="10" />\n  <line x1="22" x2="18" y1="12" y2="12" />\n  <line x1="6" x2="2" y1="12" y2="12" />\n  <line x1="12" x2="12" y1="6" y2="2" />\n  <line x1="12" x2="12" y1="22" y2="18" />',
+        clapperboard:
+          '<path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" />\n  <path d="m6.2 5.3 3.1 3.9" />\n  <path d="m12.4 3.4 3.1 4" />\n  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />',
+        bone: '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z" />',
+        'link-2':
+          '<path d="M9 17H7A5 5 0 0 1 7 7h2" />\n  <path d="M15 7h2a5 5 0 1 1 0 10h-2" />\n  <line x1="8" x2="16" y1="12" y2="12" />',
+      };
+      const icon = (k, c = 'currentColor') =>
+        `<svg viewBox="0 0 24 24" stroke="${c}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="${['play', 'pause'].includes(k) ? c : 'none'}">${paths[k] || paths.box}</svg>`;
+      document.querySelectorAll('[data-i]').forEach((b) => b.insertAdjacentHTML('afterbegin', icon(b.dataset.i)));
+      function modal(title, html) {
+        txt('heading', title);
+        $('dialogContent').innerHTML = html;
+        $('modal').showModal();
+      }
+      const close = () => $('modal').close();
+      on('close', close);
+      $('modal').onclick = (e) => {
+        if (e.target === $('modal')) close();
+      };
+      async function copy(v) {
+        let s = typeof v === 'string' ? v : json(v);
+        try {
+          await navigator.clipboard.writeText(s);
+          toast('Copied to clipboard');
+        } catch {
+          modal('Copy text', '<textarea id="manual" rows="13"></textarea>');
+          $('manual').value = s;
+          $('manual').select();
+        }
+      }
+      function download(name, s) {
+        let a = document.createElement('a');
+        a.href = URL.createObjectURL(s instanceof Blob ? s : new Blob([typeof s === 'string' ? s : json(s)]));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+      const vec = (a) => new T.Vector3(...a),
+        arr = (p) => p.toArray().map(round),
+        zero = [0, 0, 0],
+        rad = Math.PI / 180,
+        dist = (a, b) => vec(a).distanceTo(vec(b)),
+        mix = (a, b, t) => a + (b - a) * t,
+        angle = (a, b) => ((((b - a) % 360) + 540) % 360) - 180,
+        valid = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite),
+        check = (a, p) => {
+          if (!valid(a)) throw Error(p + ': expected three finite numbers');
+          return a;
+        },
+        obj = () => Object.create(null),
+        read = (k, d) => {
+          try {
+            return JSON.parse(localStorage.getItem('vs:' + k)) ?? d;
+          } catch {
+            return d;
+          }
+        },
+        store = (k, v) => {
+          try {
+            localStorage.setItem('vs:' + k, JSON.stringify(v));
+            return true;
+          } catch {
+            return false;
+          }
+        };
+      const prefs = {
+          mode: 'orbit',
+          style: 'Textured',
+          sky: 'Auto',
+          brightness: 1,
+          loop: 1,
+          speed: '1x',
+          offset: 0,
+          volume: 0.8,
+          timing: 'Auto',
+          boundary: 'Auto',
+          source: 'Compiled',
+          interval: 5,
+          flags: { Fog: true, Helpers: true },
+          ...read('prefs', {}),
+        },
+        flags = prefs.flags,
+        savePrefs = () => store('prefs', prefs);
+      const ease = {
+        linear: (t) => t,
+        inOut: (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2),
+        cubicOut: (t) => 1 - (1 - t) ** 3,
+        expoOut: (t) => (t === 1 ? 1 : 1 - 2 ** (-10 * t)),
+        expoIn: (t) => (t === 0 ? 0 : 2 ** (10 * t - 10)),
+        backOut: (t) => { let s = 1.9, u = t - 1; return 1 + (s + 1) * u ** 3 + s * u ** 2; },
+      };
+      function sample(keys, f) {
+        if (!keys?.length) return {};
+        let l = 0,
+          h = keys.length;
+        while (l < h) {
+          let m = (l + h) >> 1;
+          if (keys[m].f <= f) l = m + 1;
+          else h = m;
+        }
+        let a = keys[Math.max(0, l - 1)],
+          b = keys[l],
+          o = { ...a };
+        if (!l || !b || b.cut) return o;
+        let t = (ease[b.ease ?? 'inOut'] || ease.inOut)((f - a.f) / (b.f - a.f));
+        for (let k of ['at', 'pos', 'look', 'up', 'rot', 'tilt', 'aim', 'scale', 'fov', 'squash', 'facing']) {
+          let x = a[k],
+            y = b[k];
+          if (Array.isArray(x) && Array.isArray(y)) o[k] = x.map((n, i) => mix(n, y[i], t));
+          else if (Number.isFinite(x) && Number.isFinite(y)) o[k] = k === 'facing' ? x + angle(x, y) * t : mix(x, y, t);
+        }
+        if (o.at && a.arc) o.at = [o.at[0], o.at[1] + 4 * t * (1 - t) * a.arc, o.at[2]];
+        if (a.at && b.at) o.moving = dist(a.at, b.at) > 0.001;
+        return o;
+      }
+      const supported =
+          'idle walk run duck crouch crouchRun throw fallBack sit lift carry stomp golemSmash armsCrossed armsUp bed bounce doubleTake expr headDrop headGrab headShake hold idea lean lookAround lookCam lookUp lying nod palms panicJump patChest point pose pump reach shrug shuffle sigh sniff talk trip tripped twitch wave wipeBrow jump'.split(
+            ' ',
+          ),
+        // Resolve autokey.json string frame expressions ("end", "end+65", "mid", "@word", "@word-1")
+        resolveExpr = (v, dur, narration = '', wordsList = null, shotId = '', fps = 30, shotStartSec = 0) => {
+          if (typeof v === 'number' && Number.isFinite(v)) return v;
+          if (typeof v !== 'string') return Number(v);
+          const s = v.trim();
+          if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
+          const m = s.match(/^(end|mid|@[\w'\-]+)([+-]\d+)?$/i);
+          if (!m) return NaN;
+          const baseTok = m[1].toLowerCase(),
+            off = m[2] ? Number(m[2]) : 0;
+          if (baseTok === 'end') return dur + off;
+          if (baseTok === 'mid') return Math.round(dur * 0.5) + off;
+          const targetWord = baseTok.slice(1).replace(/[^a-z0-9]/g, '');
+          if (wordsList?.length && targetWord) {
+            const hit = wordsList.find(
+              (w) =>
+                (!w.beat || same(w.beat, shotId)) &&
+                String(w.w ?? w.word ?? w.text ?? '').toLowerCase().replace(/[^a-z0-9]/g, '') === targetWord,
+            );
+            if (hit) {
+              const sec = Number(hit.s ?? hit.start ?? 0);
+              return Math.max(0, Math.round((sec - shotStartSec) * fps)) + off;
+            }
+          }
+          const tokens = String(narration || '')
+            .split(/\s+/)
+            .map((w) => w.toLowerCase().replace(/[^a-z0-9]/g, ''))
+            .filter(Boolean);
+          const idx = tokens.indexOf(targetWord);
+          if (idx >= 0 && tokens.length) return Math.round((idx / tokens.length) * dur) + off;
+          return Math.round(dur * 0.5) + off;
+        },
+        asMap = (o) => Object.fromEntries(entries(o).map(([k, v]) => [v.id ?? k, v])),
+        sid = (v, k) => String(v.shotId ?? v.id ?? k),
+        same = (a, b) => String(a) === String(b) || +a === +b,
+        empty = () => ({ worlds: {}, paths: {}, files: [], plan: null, direction: null, raw: null, words: [], narration: '' });
+      let src,
+        P,
+        E,
+        S,
+        F = 0,
+        L = 0,
+        selected = '',
+        tab = 0,
+        playing = false,
+        issues = [],
+        notes = read('notes', []),
+        overrides = obj(),
+        camOverride,
+        hidden = new Set(),
+        collapsed = new Set(),
+        registry = new Map(),
+        drafts = read('drafts', {}),
+        successful = {},
+        edited = new Set(),
+        scan = 0;
+      function normalize(d) {
+        let warnings = [],
+          warn = (msg, id = '', f = 0, who = '', severity = 'WARNING') =>
+            warnings.push({ msg, id, f, who, severity, cat: 'Data' }),
+          an = (prefs.source === 'Raw' ? d.raw : d.direction) || d.direction || d.raw || {},
+          fps = +(d.plan?.fps || an.fps || 30);
+        if (!(fps > 0 && fps <= 240)) throw Error('Expected fps between 0 and 240');
+        let worlds = obj();
+        for (let [id, w] of entries(d.worlds)) {
+          worlds[id] = { id, w, actors: asMap(w.actors || w.mobs), props: asMap(w.props), cameras: vals(w.cameras) };
+          if (!w.ops && !w.blocks) warn('Missing block geometry: ' + id);
+        }
+        let first = Object.keys(worlds)[0];
+        if (!first) {
+          first = 'Preview';
+          worlds[first] = { w: {}, actors: {}, props: {}, id: first, cameras: [] };
+          warn('No world loaded; using y=0 for support checks');
+        }
+        let directions = entries(an.shots),
+          plan = entries(d.plan?.shots),
+          estimated = !plan.length,
+          shots = [],
+          end = 0;
+        if (estimated) {
+          plan = directions.length ? directions : [['01', {}]];
+          if (directions.length) warn('Shot durations estimated without plan.json');
+        }
+        let inclusive =
+          prefs.boundary === 'Inclusive' ||
+          (prefs.boundary === 'Auto' &&
+            plan.some(([, p], i) => {
+              let n = plan[i + 1]?.[1];
+              return n && (p.endFrame ?? p.b) + 1 === (n.startFrame ?? n.a);
+            }));
+        for (let [k, p] of plan) {
+          let id = sid(p, k),
+            q = directions.find(([j, v]) => same(sid(v, j), id))?.[1] || {},
+            r = { ...p, ...q, ...q.raw },
+            a = +(p.startFrame ?? p.a ?? end),
+            b = +(p.endFrame ?? p.b ?? NaN) + (inclusive ? 1 : 0),
+            eid = r.environmentId ?? r.set ?? first,
+            env = worlds[eid] || worlds[first];
+          let note = (m, who = '', f = 0, sev) => warn(m, id, a + f, who, sev);
+          if (!worlds[eid]) note('Unknown set ' + eid + '; using ' + first);
+          if (shots.some((s) => same(s.id, id))) note('Duplicate shot ID');
+          if (!Number.isInteger(a) || a < 0) throw Error('Shot ' + id + ': invalid start frame');
+          if (a !== end) note(a < end ? 'Overlapping shots' : 'Timeline gap');
+          let actors = obj(),
+            props = obj(),
+            acts = obj(),
+            held = obj(),
+            cast = { ...d.raw?.cast, ...an.cast, ...env.actors },
+            rawCam = Array.isArray(r.cam) ? r.cam : r.cameraKeys || [],
+            times = [rawCam, ...vals(r.mobs), ...vals(r.props), ...vals(r.acts)]
+              .flat()
+              .map((t) => t?.f)
+              .filter(Number.isFinite);
+          if (!Number.isFinite(b)) {
+            if (!estimated) note('Missing end frame; estimated duration');
+            b =
+              a +
+              Math.max(
+                1,
+                ...times.map((t) => t + 1),
+                ...vals(r.acts)
+                  .flat()
+                  .map((t) => (t.f || 0) + (t.len || 1)),
+                an.durationFrames || fps * 3,
+              );
+          }
+          if (b <= a || !Number.isInteger(b)) {
+            note('Invalid shot duration; previewing one frame');
+            b = a + 1;
+          }
+          if (b > 1e8) throw Error('Timeline too large');
+          end = b;
+          const rawWordList = vals(d.words?.words || d.words);
+          const resolveK = (val) => resolveExpr(val, b - a, r.narrationText || r.narration || '', rawWordList, id, fps, a / fps);
+          const resolvePairs = (pairs) =>
+            Array.isArray(pairs)
+              ? pairs.map((x) => {
+                  if (!Array.isArray(x) || x.length !== 2) throw Error(`Shot ${id}: expected [frame, value] pairs for transitions`);
+                  const rf = resolveK(x[0]),
+                    rv = Number(x[1]);
+                  if (!Number.isFinite(rf) || !Number.isFinite(rv))
+                    throw Error(`Shot ${id}: expected [frame, value] pairs for transitions`);
+                  return [rf, rv];
+                })
+              : [];
+          const fadePairs = resolvePairs(r.fadeBlack || []),
+            eyePairs = resolvePairs(r.eyelids || []);
+          if (env.w.bounds) for (let k of ['min', 'max']) check(env.w.bounds[k], env.id + '.bounds.' + k);
+          let global =
+              prefs.timing === 'Global' ||
+              (prefs.timing === 'Auto' &&
+                a > 0 &&
+                times.length &&
+                times.every((t) => t >= a && t <= b) &&
+                times.some((t) => t > b - a)),
+            off = global ? a : 0;
+          function track(list, base, name, event = false, local = false) {
+            if (!Array.isArray(list)) throw Error(`Shot ${id} → ${name}: expected key array`);
+            let prev = -Infinity,
+              last = { ...base };
+            let ks = list
+              .map((v, i) => {
+                if (!v || typeof v !== 'object') throw Error(`${id}.${name}[${i}]: invalid key`);
+                const rawF = v.f ?? v.frame ?? 0;
+                const resolvedF = typeof rawF === 'string' ? resolveK(rawF) : Number(rawF);
+                let x = { ...v, f: resolvedF - (local ? 0 : off) };
+                if (x.len != null && !Number.isFinite(x.len)) throw Error(`${id}.${name}[${i}].len: expected finite length`);
+                if (!Number.isFinite(x.f)) throw Error(`${id}.${name}[${i}].f: invalid frame (${rawF})`);
+                if (x.f < prev || (x.f === prev && !event)) note('Unsorted or duplicate keys', name, x.f);
+                if (x.f < 0 || x.f > b - a || x.f + (x.len || 0) > b - a) note('Key or action outside shot', name, x.f);
+                prev = x.f;
+                return x;
+              })
+              .sort((a, b) => a.f - b.f);
+            if (!ks.length && !event) ks = [{ f: 0 }];
+            return ks.map((v, i) => {
+              let o = event ? v : { ...last, cut: false, arc: 0, ...v };
+              if (v.visible != null) o.hidden = !v.visible;
+              if (v.position && !v.pos && !v.at) o[name === 'Camera' ? 'pos' : 'at'] = v.position;
+              if (v.lookAt && !v.look) o.look = v.lookAt;
+              for (let key of ['at', 'rot', 'pos', 'look', 'aim', 'up'])
+                if (o[key] != null) check(o[key], `Shot ${id} → ${name}[${i}].${key}`);
+              if (o.tilt != null && (!Array.isArray(o.tilt) || o.tilt.length < 2 || !o.tilt.every(Number.isFinite)))
+                throw Error(`${name}.tilt: expected pitch and roll`);
+              for (let key of ['scale', 'facing', 'squash', 'fov'])
+                if (o[key] != null && !Number.isFinite(o[key])) throw Error(`${id}.${name}[${i}].${key}: expected number`);
+              last = o;
+              return o;
+            });
+          }
+          function add(who, def = {}, keys = [], prop = false) {
+            let mob = String(def.mob || def.type || who),
+              h = def.h ?? def.height ?? (/dog|wolf/i.test(mob) ? 0.85 : /golem/i.test(mob) ? 2.8 : 1.95),
+              base = {
+                at: def.at || def.position || zero,
+                rot: def.rot || def.rotation || zero,
+                facing: def.facing ?? 0,
+                scale: def.scale ?? 1,
+                hidden: def.hidden || def.visible === false,
+                look: def.look,
+                tilt: def.tilt,
+                gait: def.gait,
+              };
+            if (!(h > 0 && Number.isFinite(h))) throw Error(who + ': invalid height');
+            let via = def.walk?.via,
+              local = false;
+            if (via?.length && !keys.length) {
+              local = true;
+              let t = +(def.walk.start || 0),
+                speed = +def.walk.speed || 1;
+              if (speed <= 0) note('Invalid walk speed', who);
+              keys = via.map((at, i) => {
+                check(at, who + '.walk.via');
+                if (i) t += (dist(at, via[i - 1]) * fps) / Math.max(0.01, speed);
+                let n = via[i + 1],
+                  facing = def.facing ?? (n ? -Math.atan2(n[0] - at[0], n[2] - at[2]) / rad : undefined);
+                return { f: t, at, gait: n ? 'walk' : 'idle', ...(facing == null ? {} : { facing }) };
+              });
+            }
+            (prop ? props : actors)[who] = {
+              ...def,
+              id: who,
+              mob,
+              h,
+              prop,
+              kind: def.kind || def.type || who,
+              keys: track(keys, base, who, false, local),
+            };
+          }
+          for (let who of new Set([
+            ...Object.keys(env.actors),
+            ...Object.keys(r.mobs || {}),
+            ...Object.keys(r.figs || {}),
+            ...(!directions.length ? Object.keys(cast) : []),
+          ])) {
+            let fig = r.figs?.[who],
+              m = r.mobs?.[who];
+            if (!cast[who] && !fig) note('Missing actor definition; using proxy', who);
+            add(who, { ...cast[who], ...fig }, m ?? fig?.keys ?? cast[who]?.keys ?? []);
+          }
+          for (let who of new Set([...Object.keys(env.props), ...Object.keys(r.props || {})])) {
+            let tr = r.props?.[who];
+            if (!env.props[who] && Array.isArray(tr)) note('Missing prop definition', who);
+            add(who, { ...env.props[who], ...(Array.isArray(tr) ? {} : tr) }, Array.isArray(tr) ? tr : tr?.keys || [], true);
+          }
+          for (let [who, list] of entries(r.acts)) {
+            acts[who] = track(list, {}, who, true);
+            if (!actors[who]) note('Action on absent actor', who);
+            for (let x of acts[who]) {
+              if (!supported.includes(x.kind)) note('Unknown action: ' + x.kind, who, x.f);
+              if (x.target && !actors[x.target] && !props[x.target]) note('Missing action target ' + x.target, who, x.f);
+            }
+          }
+          for (let [who, list] of entries(r.held)) {
+            held[who] = track(list, {}, who, true);
+            if (!actors[who]) note('Held item on absent actor', who);
+          }
+          let c = env.cameras[0],
+            gen = !rawCam.length && (!c || q.cam?.subject),
+            cam = gen
+              ? []
+              : track(
+                  rawCam,
+                  { pos: c?.position || c?.pos || [4, 3, 7], look: c?.lookAt || c?.look || [0, 1, 0], fov: c?.fov || 45 },
+                  'Camera',
+                );
+          if (gen) note('No camera keys; approximate framing', 'Camera', 0, 'INFO');
+          let meta = q.cam?.subject ? q.cam : p.cameraDirectives || {};
+          shots.push({
+            a,
+            b,
+            id,
+            env,
+            actors,
+            props,
+            cam,
+            gen,
+            subject: meta.subject || r.subject,
+            type: meta.shot || 'medium',
+            acts,
+            held,
+            global: !!global,
+            shake: track(r.shake || [], {}, 'Shake', true),
+            fade: fadePairs,
+            eyes: eyePairs,
+            caption: r.narrationText || r.narration || '',
+            name: r.name || '',
+            original: r,
+          });
+        }
+        for (let [id, w] of entries(d.worlds)) {
+          let known = new Set(
+            'kind id theme schemaVersion sky bounds textures blocks palette ops mobs actors props cameras lights metadata pixel demo'.split(
+              ' ',
+            ),
+          );
+          for (let k of Object.keys(w)) if (!known.has(k)) warn('Unmapped world field: ' + id + '.' + k, '', 0, '', 'INFO');
+        }
+        for (let s of shots) {
+          let known = new Set(
+            'id shotId a b startFrame endFrame environmentId set narrationText narration cameraDirectives cam cameraKeys figs mobs props acts held shake fadeBlack eyelids pov tags raw subject name metadata blockProps bells items light storm cut dof motion gaitSync compose autokey'.split(
+              ' ',
+            ),
+          );
+          for (let k of Object.keys(s.original)) if (!known.has(k)) warn('Unmapped shot field: ' + k, s.id, s.a, '', 'INFO');
+        }
+        let words = vals(d.words?.words || d.words).map((w) => {
+          let t = (k, shortK) =>
+            w[k + 'Frame'] != null
+              ? w[k + 'Frame'] / fps
+              : w[k + 'Ms'] != null
+                ? w[k + 'Ms'] / 1000
+                : w[k + 'TimeMs'] != null
+                  ? w[k + 'TimeMs'] / 1000
+                  : +(w[k] ?? w[k + 'Time'] ?? w[shortK]);
+          return { a: t('start', 's'), b: t('end', 'e'), text: w.word || w.text || w.w || '', beat: w.beat };
+        }).filter((w) => w.text && Number.isFinite(w.a) && Number.isFinite(w.b));
+        if (words.length && ((d.words?.words || d.words)?.[0]?.start != null || (d.words?.words || d.words)?.[0]?.s != null))
+          warn('Caption start/end interpreted as seconds', '', '', '', 'INFO');
+        return { id: d.id || first, worlds, shots, fps, n: Math.max(...shots.map((s) => s.b)), warnings, words, inclusive, an };
+      }
+      // World builder and renderer
+      let R;
+      try {
+        R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      } catch {
+        throw Error('WebGL 2 unavailable. Enable browser hardware acceleration and reload.');
+      }
+      const view = $('view'),
+        scene = new T.Scene(),
+        orbit = new T.PerspectiveCamera(44, 1, 0.035, 1600),
+        film = new T.PerspectiveCamera(45, 9 / 16, 0.035, 400),
+        controls = new OrbitControls(orbit, R.domElement),
+        sun = new T.DirectionalLight(0xffdfbb, 2),
+        fill = new T.HemisphereLight(0xe1ecff, 0xb7a1c6, 1.9),
+        debug = new T.Group(),
+        cube = new T.BoxGeometry(),
+        mats = new Map();
+      sun.position.set(-6, 10, 5);
+      scene.add(fill, sun, debug);
+      view.prepend(R.domElement);
+      R.autoClear = false;
+      R.setClearColor(0x101217);
+      controls.maxDistance = 900;
+      const group = (parent, x = 0, y = 0, z = 0) => {
+        let g = new T.Group();
+        parent.add(g);
+        g.position.set(x, y, z);
+        return g;
+      };
+      function material(color, lit = false) {
+        let k = color + ':' + lit;
+        if (!mats.has(k)) mats.set(k, new (lit ? T.MeshBasicMaterial : T.MeshLambertMaterial)({ color }));
+        return mats.get(k);
+      }
+      function box(g, x, y, z, w, h, d, c, lit = false) {
+        let m = new T.Mesh(cube, material(c, lit));
+        m.position.set(x, y, z);
+        m.scale.set(w, h, d);
+        g.add(m);
+        return m;
+      }
+      function random(seed) {
+        return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+      }
+      const rnd = random(45);
+      const palette = {
+        grass_block: '#75ab43',
+        grass: '#78b348',
+        moss: '#518137',
+        leaves: '#31723e',
+        deepslate: '#414557',
+        cobblestone: '#777987',
+        stone_brick: '#9495a3',
+        sandstone: '#dabc83',
+        stone: '#8b8e9d',
+        gravel: '#99918e',
+        sand: '#ead598',
+        dirt: '#855838',
+        spruce_planks: '#795131',
+        planks: '#bf8647',
+        log: '#744329',
+        wood: '#946037',
+        flower: '#ff7961',
+        glass: '#a9e2f5',
+        water: '#308cda',
+        lava: '#ff6011',
+        obsidian: '#292039',
+        iron: '#cad0d5',
+        gold: '#ffcb38',
+        ore: '#768a98',
+        snow: '#effaff',
+        ice: '#8cd7ff',
+        chest: '#bb692a',
+        torch: '#ffd769',
+        lantern: '#ffad42',
+        glowstone: '#ffad25',
+        brick: '#ad5643',
+        red: '#cd303d',
+        blue: '#3d5cc6',
+        green: '#529147',
+        pink: '#ff95bd',
+        yellow: '#ffe036',
+        purple: '#783aa8',
+        white: '#eeeef3',
+        black: '#23232b',
+        orange: '#ff8412',
+        wool: '#dddde6',
+      };
+      function color(id) {
+        if (typeof id === 'number' || /^#([\da-f]{3}|[\da-f]{6})$/i.test(id) || T.Color.NAMES[id]) return id;
+        return entries(palette).find(([k]) => String(id).includes(k))?.[1] || '#8c8199';
+      }
+      function crisp(t) {
+        t.magFilter = t.minFilter = T.NearestFilter;
+        t.generateMipmaps = false;
+        t.colorSpace = T.SRGBColorSpace;
+        return t;
+      }
+      function pixel(name) {
+        let c = document.createElement('canvas'),
+          p = c.getContext('2d');
+        c.width = c.height = 16;
+        let r = random(23),
+          wood = /log|wood|plank/.test(name),
+          grass = /grass|leaf|leaves/.test(name);
+        for (let i = 0; i < 256; i++) {
+          let n = 235 - Math.floor(r() * (grass ? 68 : 40));
+          p.fillStyle = `rgb(${n},${n},${n})`;
+          p.fillRect(i % 16, i >> 4, 1, 1);
+        }
+        for (let i = 0; i < 40; i++) {
+          p.fillStyle = r() > 0.4 ? '#0002' : '#fff3';
+          p.fillRect(
+            (r() * 16) | 0,
+            (r() * 16) | 0,
+            wood ? 1 : 1 + ((r() * 3) | 0),
+            wood ? 2 + ((r() * 8) | 0) : 1 + ((r() * 2) | 0),
+          );
+        }
+        p.fillStyle = '#0002';
+        p.fillRect(0, 15, 16, 1);
+        if (wood) {
+          p.fillRect(0, 0, 1, 16);
+          p.fillRect(10, 0, 1, 16);
+        }
+        return crisp(new T.CanvasTexture(c));
+      }
+      let glowTexture;
+      function glow(g, pos, size = 2) {
+        if (!glowTexture) {
+          let c = document.createElement('canvas');
+          c.width = c.height = 64;
+          let p = c.getContext('2d'),
+            a = p.createRadialGradient(32, 32, 0, 32, 32, 32);
+          a.addColorStop(0, '#ffcb70ff');
+          a.addColorStop(0.23, '#ff892c99');
+          a.addColorStop(0.55, '#ff702033');
+          a.addColorStop(1, '#ff500000');
+          p.fillStyle = a;
+          p.fillRect(0, 0, 64, 64);
+          glowTexture = new T.SpriteMaterial({
+            map: new T.CanvasTexture(c),
+            color: 0xff8824,
+            opacity: 0.72,
+            transparent: true,
+            blending: T.AdditiveBlending,
+            depthWrite: false,
+          });
+        }
+        let s = new T.Sprite(glowTexture);
+        s.position.fromArray(pos);
+        s.scale.setScalar(size);
+        g.add(s);
+      }
+      const skies = {
+        Day: ['#529bea', '#d5f3ff', 1],
+        Dawn: ['#6479bc', '#ffbc9b', 0.86],
+        Sunset: ['#3b347d', '#ff9872', 0.92],
+        Night: ['#090f31', '#46558c', 0.5],
+        Cave: ['#131222', '#373544', 0.42],
+        Studio: ['#424754', '#808999', 1],
+      };
+      const sky = new T.Mesh(
+        new T.SphereGeometry(1, 32, 16),
+        new T.ShaderMaterial({
+          side: T.BackSide,
+          depthWrite: false,
+          uniforms: { hi: { value: new T.Color() }, lo: { value: new T.Color() } },
+          vertexShader:
+            'varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+          fragmentShader: `uniform vec3 hi,lo;varying vec3 dir;void main(){vec3 d=normalize(dir);float h=smoothstep(-.015,.23,d.y);vec3 c=mix(lo,hi,h);vec2 u=floor(d.xy*210.);if(fract(sin(dot(u,vec2(71.2,37.5)))*4554.)>.998)c+=vec3(h);gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`,
+        }),
+      );
+      sky.renderOrder = -100;
+      scene.add(sky);
+      function lighting() {
+        let o = E.w.sky || {},
+          s = prefs.sky === 'Auto' ? o.preset || o || 'Day' : prefs.sky,
+          [hi, lo, b] = skies[Object.keys(skies).find((k) => k.toLowerCase() === String(s).toLowerCase())] || skies.Day;
+        sky.material.uniforms.hi.value.set(hi);
+        sky.material.uniforms.lo.value.set(lo);
+        scene.fog = flags.Fog ? new T.Fog(o.fogColor || lo, o.fogNear ?? 14, o.fogFar ?? 80) : null;
+        fill.intensity = 1.95 * b * prefs.brightness;
+        sun.intensity = 1.85 * b * prefs.brightness;
+        for (let m of [...E.build.materials, ...mats.values()]) {
+          let map = prefs.style === 'Textured' ? m.userData.tex || null : null;
+          if (m.map !== map || m.wireframe !== (prefs.style === 'Wireframe')) {
+            m.map = map;
+            m.wireframe = prefs.style === 'Wireframe';
+            m.needsUpdate = true;
+          }
+        }
+      }
+      function dispose(b) {
+        b.root.removeFromParent();
+        for (let x of b.resources) x.dispose();
+        for (let u of b.urls) URL.revokeObjectURL(u);
+      }
+      function build(env, d, files) {
+        let w = env.w,
+          root = new T.Group(),
+          bins = new Map(),
+          cells = new Map(),
+          bounds = new T.Box3(),
+          resources = [],
+          materials = [],
+          urls = [],
+          textures = obj(),
+          strips = [],
+          messages = [],
+          count = 0,
+          n = 0,
+          hits = 0,
+          lights = 0,
+          seed = random(86),
+          cache = new Map(),
+          limit = 250000;
+        let dir = (d.paths[env.id] || '').split('/').slice(0, -1).join('/');
+        function resolve(name) {
+          if (!name) return;
+          let key = (dir ? dir + '/' : '') + name.replace(/^\.\//, '');
+          let exact = files.get(key);
+          if (exact) return exact;
+          let all = [...files].filter(([p]) => p.split('/').pop() === name.split('/').pop());
+          if (all.length === 1 && (!dir || !all[0][0].includes('/') || Object.keys(d.worlds).length === 1)) return all[0][1];
+        }
+        function load(name, ref) {
+          let f = resolve(ref.file || ref);
+          if (!f) {
+            messages.push('Missing texture: ' + name);
+            return;
+          }
+          hits++;
+          let u = URL.createObjectURL(f);
+          urls.push(u);
+          let t = crisp(
+            new T.TextureLoader().load(
+              u,
+              () => {
+                cacheWorld = null;
+                dirty = true;
+              },
+              undefined,
+              () => {
+                cacheWorld = null;
+                dirty = true;
+                toast('Unreadable PNG: ' + name);
+              },
+            ),
+          );
+          textures[name] = t;
+          resources.push(t);
+          if (ref.frames > 1) {
+            t.repeat.y = 1 / ref.frames;
+            strips.push([t, ref.frames, ref.frametime || 1]);
+          }
+        }
+        for (let [name, ref] of entries(w.textures)) load(name, ref);
+        function put(id, at, size = [1, 1, 1], data = {}, el) {
+          if (++n > limit) throw Error('Geometry limit exceeded (250,000 elements)');
+          check(at, 'block position');
+          check(size, 'size');
+          let key = String(id),
+            from = el?.from || zero,
+            to = el?.to || [16, 16, 16];
+          check(from, 'element.from');
+          check(to, 'element.to');
+          let center = vec(at).add(vec(size).multiplyScalar(0.5)),
+            scale = vec(size).multiply(
+              vec(to)
+                .sub(vec(from))
+                .multiplyScalar(1 / 16),
+            ),
+            rot = new T.Quaternion().setFromEuler(new T.Euler((data.rotX || 0) * rad, -(data.rotY || 0) * rad, 0)),
+            pos = vec(to)
+              .add(vec(from))
+              .multiplyScalar(1 / 32)
+              .subScalar(0.5)
+              .multiply(vec(size))
+              .applyQuaternion(rot)
+              .add(center),
+            matrix = new T.Matrix4().compose(pos, rot, scale),
+            bb = new T.Box3(new T.Vector3(-0.5, -0.5, -0.5), new T.Vector3(0.5, 0.5, 0.5)).applyMatrix4(matrix);
+          bounds.union(bb);
+          if (!data.decor && !/water|flower|torch|lantern|tall_grass/.test(key)) {
+            let { min, max } = bb;
+            if ((max.x - min.x + 1) * (max.z - min.z + 1) > limit) throw Error('Box footprint too large');
+            for (let x = Math.floor(min.x + 1e-6); x < max.x - 1e-6; x++)
+              for (let z = Math.floor(min.z + 1e-6); z < max.z - 1e-6; z++) {
+                let k = x + ',' + z;
+                if (!cells.has(k)) cells.set(k, []);
+                cells.get(k).push(bb);
+              }
+          }
+          let light = data.light || /glowstone|lantern|lava|torch/.test(key),
+            trans = /glass|water|ice/.test(key) || data.layer === 'translucent',
+            tex = data.tex || 'block/' + key.split(':').pop().split('[')[0],
+            hash = [key, tex, data.tint, light, trans, data.layer, JSON.stringify(el?.faces)].join('|');
+          if (!bins.has(hash)) bins.set(hash, { id, key, tex, data, el, light, trans, items: [] });
+          bins.get(hash).items.push(matrix);
+          if (light && !w.demo && lights++ < 4) {
+            let l = new T.PointLight(0xff982e, 3, 5);
+            l.position.copy(pos);
+            root.add(l);
+          }
+        }
+        let placements = new Map();
+        for (let op of w.ops || []) {
+          let a = op.at || op.from || op.min,
+            b = op.to || op.max || a,
+            id = w.palette?.[op.block] ?? op.block;
+          if (!['block', 'box', 'fill'].includes(op.op)) {
+            messages.push('Unknown operation ' + op.op);
+            continue;
+          }
+          check(a, 'ops.from');
+          check(b, 'ops.to');
+          if (id == null) throw Error('Missing op.block');
+          let lo = a.map((v, i) => Math.min(v, b[i])),
+            sizes = a.map((v, i) => Math.abs(v - b[i]) + 1);
+          if (sizes.reduce((s, x) => s * x, 1) > limit || !sizes.every(Number.isInteger) || a.some((v) => Math.abs(v) > 1e7))
+            throw Error('Invalid or oversized fill');
+          for (let i = 0; i < sizes[0]; i++)
+            for (let j = 0; j < sizes[1]; j++)
+              for (let k = 0; k < sizes[2]; k++) {
+                if (++n > limit) throw Error('Too many placements');
+                let at = [lo[0] + i, lo[1] + j, lo[2] + k];
+                if (/(^|:)air$/.test(id)) placements.delete(at.join());
+                else placements.set(at.join(), [id, at]);
+              }
+        }
+        n = 0;
+        for (let v of placements.values()) {
+          put(...v);
+          count++;
+        }
+        for (let b of w.blocks || []) {
+          let p = b.positions || b.at || [],
+            id = b.id ?? b.key ?? b.color ?? 'unknown';
+          if (Array.isArray(p[0])) p = p.flat();
+          if (p.length % 3) throw Error(id + '.positions: expected XYZ triplets');
+          for (let i = 0; i < p.length; i += 3) {
+            count++;
+            for (let el of b.elements?.length ? b.elements : [null]) put(id, p.slice(i, i + 3), b.size, b, el);
+          }
+        }
+        if (!count) messages.push('No block geometry in ' + env.id);
+        for (let { id, key, data, tex, el, items, light, trans } of bins.values()) {
+          let geom = cube,
+            faces = ['east', 'west', 'up', 'down', 'south', 'north'];
+          function mat(name, faceSide) {
+            if (!textures[name] && resolve(name + '.png')) load(name, name + '.png');
+            let t = textures[name],
+              isUntintedGrassSide = /grass_block/.test(key) && faceSide && faceSide !== 'up' && !/overlay/.test(name),
+              base = (isUntintedGrassSide ? null : data.tint) ?? data.color ?? (t ? '#ffffff' : color(id));
+            if (Array.isArray(base)) base = new T.Color(...base);
+            if (!t && w.pixel && !light) {
+              let type = /wood|log/.test(key) ? 'log' : /grass|leaves/.test(key) ? 'grass' : 'stone';
+              if (!cache.has(type)) {
+                let map = pixel(type);
+                resources.push(map);
+                cache.set(type, map);
+              }
+              t = cache.get(type);
+            }
+            let m = new T.MeshLambertMaterial({
+              color: base,
+              map: t || null,
+              emissive: light ? base : 0,
+              emissiveIntensity: 0.95,
+              transparent: trans,
+              opacity: trans ? 0.65 : 1,
+              alphaTest: data.layer === 'cutout' ? 0.4 : 0.01,
+            });
+            m.userData.tex = t;
+            materials.push(m);
+            resources.push(m);
+            return m;
+          }
+          let material;
+          if (el?.faces) {
+            geom = cube.clone();
+            resources.push(geom);
+            material = faces.map((side, i) => {
+              let face = el.faces[side],
+                uv = face?.uv;
+              if (uv?.length === 4)
+                for (let j = 0; j < 4; j++) geom.attributes.uv.setXY(4 * i + j, uv[(j % 2) * 2] / 16, 1 - uv[j < 2 ? 1 : 3] / 16);
+              return mat(face?.tex || tex, side);
+            });
+          } else material = mat(tex);
+          let mesh = new T.InstancedMesh(geom, material, items.length);
+          items.forEach((m, i) => {
+            mesh.setMatrixAt(i, m);
+            if (w.pixel) mesh.setColorAt(i, new T.Color().setScalar(0.76 + seed() * 0.39));
+          });
+          root.add(mesh);
+          resources.push(mesh);
+        }
+        for (let x of (w.lights || []).slice(0, 6)) {
+          let l = new T.PointLight(x.color || 0xffa040, x.intensity ?? 6, x.distance ?? 6);
+          l.position.fromArray(check(x.at, 'light.at'));
+          root.add(l);
+          if (x.glow) glow(root, x.at, x.glow);
+        }
+        let center = bounds.getCenter(new T.Vector3()),
+          radius = Math.max(4, bounds.getSize(new T.Vector3()).length() * 0.55);
+        return { root, cells, bounds, center, radius, count, materials, resources, urls, strips, messages, hits };
+      }
+      function column(e, x, z) {
+        return e.build.cells.get(Math.floor(x) + ',' + Math.floor(z)) || [];
+      }
+      function support(e, [x, y, z]) {
+        if (!e.build.cells.size) return 0;
+        let h = -Infinity;
+        for (let dx of [-0.12, 0.12])
+          for (let dz of [-0.12, 0.12])
+            for (let { min, max } of column(e, x + dx, z + dz))
+              if (x + dx >= min.x && x + dx <= max.x && z + dz >= min.z && z + dz <= max.z && max.y <= y + 0.45)
+                h = Math.max(h, max.y);
+        return h;
+      }
+      function inside(e, a) {
+        let p = vec(a);
+        return column(e, p.x, p.z).some((b) => b.containsPoint(p));
+      }
+      // Procedural rigs: local +Z is forward; pivot at feet
+      function propModel(g, d) {
+        let k = String(d.kind || 'box').toLowerCase(),
+          b = (...a) => box(g, ...a),
+          dark = '#392937',
+          gold = '#ffb732',
+          c = d.color;
+        if (k.includes('chest')) {
+          b(0, 0.39, 0, 1.12, 0.76, 0.82, c || '#b85d1d');
+          for (let y of [0.06, 0.51, 0.77]) b(0, y, 0, 1.17, 0.065, 0.87, dark);
+          for (let x of [-0.53, 0.53]) b(x, 0.4, 0, 0.09, 0.78, 0.88, dark);
+          for (let y of [0.18, 0.34, 0.64]) b(0, y, 0.417, 0.98, 0.1, 0.025, '#e28a28');
+          b(0, 0.48, 0.47, 0.16, 0.24, 0.09, '#efda95');
+          b(0, 0.49, 0.52, 0.06, 0.09, 0.02, dark);
+        } else if (k.includes('bone')) {
+          b(0, 0, 0, 0.48, 0.087, 0.09, '#fff8ce');
+          for (let x of [-0.24, 0.24]) for (let y of [-0.055, 0.055]) b(x, y, 0, 0.12, 0.11, 0.12, '#fffbe6');
+        } else if (/torch|lantern/.test(k)) {
+          b(0, 0.24, 0, 0.32, 0.4, 0.32, c || '#ffcd47', true);
+          b(0, 0.24, 0, 0.329, 0.23, 0.329, '#fffad4', true);
+          for (let x of [-0.16, 0.16]) for (let z of [-0.16, 0.16]) b(x, 0.24, z, 0.034, 0.43, 0.034, dark);
+          for (let y of [0.03, 0.46]) b(0, y, 0, 0.43, 0.08, 0.43, dark);
+          b(0, 0.54, 0, 0.21, 0.09, 0.21, dark);
+          b(0, 0.64, 0, 0.065, 0.16, 0.065, dark);
+          glow(g, [0, 0.24, 0.17], 1.8);
+        } else if (/chain|lead/.test(k)) {
+          for (let i = 0; i < 15; i++) {
+            let a = b(0, i * 0.095, 0, 0.105, 0.13, 0.041, c || '#77646a');
+            a.rotation.y = (i % 2) * 1.57;
+          }
+        } else if (k === 'bow') {
+          for (let i = -4; i <= 4; i++) b(0, i * 0.12, Math.abs(i) * 0.05, 0.08, 0.14, 0.09, '#965425');
+          b(0, 0, 0.22, 0.02, 1, 0.02, '#eee5cf');
+        } else if (k === 'bowl') {
+          for (let i = 0; i < 3; i++) b(0, 0.04 + 0.08 * i, 0, 0.3 + i * 0.12, 0.08, 0.3 + i * 0.12, c || '#92472b');
+        } else if (k === 'cake') {
+          b(0, 0.17, 0, 0.75, 0.34, 0.75, '#b46c41');
+          b(0, 0.39, 0, 0.77, 0.11, 0.77, '#fff6e0');
+          for (let x of [-0.22, 0, 0.22]) b(x, 0.47, 0, 0.09, 0.05, 0.1, '#d22b39');
+        } else b(0, 0.5, 0, 1, 1, 1, c || gold);
+        if (valid(d.size)) g.scale.fromArray(d.size);
+        else if (Number.isFinite(d.size)) g.scale.setScalar(d.size);
+      }
+      function rig(d) {
+        let root = new T.Group(),
+          nodes = {},
+          node = (name, g, x, y, z) => {
+            let a = group(g, x, y, z);
+            a.name = name;
+            return (nodes[name] = a);
+          },
+          body = node('body', root, 0, 0, 0),
+          b = (...a) => box(body, ...a),
+          dog = /wolf|dog|canine|cat|cow|pig|horse|quadruped/i.test(d.mob),
+          golem = /golem|guardian/i.test(d.mob),
+          sk = /skeleton|traveler/i.test(d.mob),
+          robe = /villager/i.test(d.mob),
+          ink = '#232131',
+          bone = '#fff2d9',
+          grey = '#bcb7af',
+          red = d.color || '#da3027',
+          c = d.color || '#397da1',
+          metal = '#84919f',
+          pale = '#c8cbd0',
+          dark = '#344152',
+          cyan = '#58fff1';
+        if (d.prop) {
+          propModel(body, d);
+          return { root, nodes, d };
+        }
+        let head = node('head', body, 0, dog ? 0.57 : 1.53, dog ? 0.39 : 0),
+          face = (...a) => box(head, ...a);
+        if (dog) {
+          let fur = d.color || '#b4aba2';
+          b(0, 0.39, 0, 0.41, 0.38, 0.84, fur);
+          b(0, 0.54, -0.05, 0.43, 0.14, 0.69, '#847f80');
+          b(0, 0.47, 0.29, 0.47, 0.36, 0.13, '#da3227');
+          b(0, 0.31, 0.37, 0.12, 0.12, 0.05, '#ffb532');
+          face(0, 0, 0, 0.48, 0.41, 0.43, fur);
+          face(0, -0.09, 0.25, 0.32, 0.19, 0.23, '#fff4dd');
+          face(0, -0.025, 0.35, 0.15, 0.09, 0.09, ink);
+          face(0, -0.18, 0.31, 0.1, 0.09, 0.04, '#e2676d');
+          for (let i of [-1, 1]) {
+            face(0.165 * i, 0.23, -0.07, 0.12, 0.21, 0.15, '#625e63');
+            face(0.165 * i, 0.22, 0.015, 0.065, 0.12, 0.021, '#e39c85');
+            face(0.147 * i, 0.034, 0.219, 0.084, 0.096, 0.026, ink);
+            face(0.15 * i, 0.052, 0.236, 0.03, 0.03, 0.012, 'white');
+            for (let j of [-1, 1]) {
+              let l = node((i === 1 ? 'l' : 'r') + (j === 1 ? 'Arm' : 'Leg'), body, 0.135 * i, 0.35, j * 0.28);
+              box(l, 0, -0.16, 0, 0.135, 0.33, 0.15, fur);
+              box(l, 0, -0.3, 0.02, 0.15, 0.1, 0.18, bone);
+            }
+          }
+          let tail = node('tail', body, 0, 0.47, -0.37);
+          box(tail, 0, 0.18, 0, 0.14, 0.41, 0.14, fur);
+          box(tail, 0, 0.43, 0, 0.15, 0.13, 0.15, bone);
+        } else {
+          if (sk) {
+            b(0, 1, 0, 0.14, 0.78, 0.15, grey);
+            b(0, 0.77, 0, 0.43, 0.17, 0.24, bone);
+            for (let y of [0.96, 1.11, 1.26]) b(0, y, 0, 0.49, 0.092, 0.26, bone);
+            b(0, 1.07, 0.14, 0.09, 0.36, 0.05, grey);
+            b(0, 1.35, 0, 0.6, 0.13, 0.38, red);
+            b(-0.18, 1.17, 0.18, 0.125, 0.38, 0.07, red);
+            b(-0.18, 1.03, 0.18, 0.13, 0.04, 0.074, '#ff9738');
+            b(0, 1.03, -0.23, 0.46, 0.52, 0.24, '#70422a');
+            head.position.y = 1.665;
+            face(0, 0.034, 0, 0.67, 0.525, 0.59, bone);
+            face(0, -0.224, 0, 0.5, 0.119, 0.51, grey);
+            face(0, -0.16, 0.299, 0.45, 0.075, 0.018, ink);
+            face(0, -0.079, 0.299, 0.084, 0.07, 0.016, '#453c40');
+            for (let i of [-1, 1]) {
+              face(i * 0.173, 0.045, 0.302, 0.165, 0.157, 0.022, ink);
+              face(i * 0.19, 0.066, 0.315, 0.044, 0.052, 0.01, '#ffb43b', true);
+              face(i * 0.228, 0.19, 0.301, 0.103, 0.052, 0.011, '#d2c9bb');
+            }
+            for (let i = -2; i <= 2; i++) face(0.095 * i, -0.188, 0.31, 0.065, 0.104, 0.023, bone);
+          } else if (golem) {
+            b(0, 1.03, 0, 0.69, 0.7, 0.46, dark);
+            b(0, 1.19, 0.04, 0.84, 0.5, 0.52, d.color || pale);
+            b(0, 1.3, 0.07, 0.89, 0.14, 0.53, metal);
+            b(0, 1.1, 0.319, 0.31, 0.31, 0.09, dark);
+            b(0, 1.1, 0.38, 0.16, 0.16, 0.05, cyan, true);
+            b(0, 0.75, 0, 0.71, 0.15, 0.48, '#695445');
+            head.position.set(0, 1.647, 0.085);
+            face(0, 0, 0, 0.58, 0.53, 0.52, pale);
+            face(0, 0.23, 0, 0.64, 0.12, 0.56, metal);
+            face(0, -0.01, 0.27, 0.59, 0.144, 0.045, dark);
+            face(0, -0.13, 0.3, 0.114, 0.27, 0.1, metal);
+            for (let i of [-1, 1]) face(0.167 * i, -0.012, 0.3, 0.133, 0.065, 0.03, cyan, true);
+            face(-0.2, 0.26, 0.05, 0.24, 0.08, 0.47, '#67853d');
+            for (let i = 0; i < 5; i++)
+              b(-0.32 + 0.09 * (i % 2), 1.34 - i * 0.105, 0.326, 0.135, 0.12, 0.05, i % 2 ? '#4a763d' : '#7fa044');
+          } else {
+            let skin = '#cc8659';
+            b(0, 1.05, 0, 0.56, 0.71, 0.34, robe ? '#8b5137' : c);
+            if (robe) b(0, 0.71, 0, 0.61, 0.45, 0.4, '#815034');
+            head.position.y = 1.69;
+            face(0, 0, 0, 0.57, 0.56, 0.54, skin);
+            face(0, 0.21, 0, 0.59, 0.16, 0.56, '#4c312a');
+            for (let i of [-1, 1]) face(0.138 * i, 0, 0.275, 0.074, 0.07, 0.02, ink);
+            if (robe) face(0, -0.1, 0.32, 0.115, 0.226, 0.13, skin);
+          }
+          for (let i of [-1, 1]) {
+            let side = i === 1 ? 'l' : 'r',
+              arm = node(side + 'Arm', body, (golem ? 0.594 : 0.359) * i, 1.28, 0),
+              el = node(side + 'Forearm', arm, 0, -0.36, 0),
+              leg = node(side + 'Leg', body, (golem ? 0.21 : 0.145) * i, 0.745, 0),
+              w = sk ? 0.112 : golem ? 0.329 : 0.237,
+              t = sk ? bone : golem ? pale : c;
+            box(arm, 0, -0.16, 0, w, 0.4, w, t);
+            box(el, 0, -0.165, 0, w, 0.36, w, sk ? bone : golem ? metal : '#d59b70');
+            box(leg, 0, -0.335, 0, w, 0.69, w, sk ? bone : golem ? metal : dark);
+            box(leg, 0, -0.68, 0.046, w + 0.052, 0.13, w + 0.11, sk ? '#593727' : dark);
+            if (sk) {
+              box(arm, 0, -0.02, 0, 0.17, 0.16, 0.19, bone);
+              box(el, 0, -0.292, 0, 0.14, 0.08, 0.147, '#643929');
+              box(leg, 0, -0.365, 0, 0.14, 0.12, 0.14, grey);
+            }
+            if (golem) {
+              box(arm, 0, 0, 0, 0.41, 0.3, 0.52, pale);
+              box(arm, 0, 0.124, 0, 0.43, 0.093, 0.54, metal);
+              box(el, 0, -0.23, 0, 0.37, 0.36, 0.43, pale);
+              box(el, 0, -0.161, 0, 0.38, 0.089, 0.45, dark);
+              box(leg, 0, -0.434, 0.04, 0.36, 0.24, 0.41, pale);
+            }
+            if (i < 0) node('itemAnchor', el, 0, -0.32, 0.078);
+          }
+        }
+        return { root, nodes, d, dog, unit: d.h / (dog ? 0.905 : 1.96) };
+      }
+      function pose(r, o, s, f) {
+        let { root, nodes: j, d, dog, unit } = r,
+          t = f / P.fps,
+          squash = Math.max(0.05, o.squash || 1),
+          scale = (unit || 1) * o.scale,
+          body = j.body;
+        root.position.fromArray(o.at);
+        root.rotation.set(o.rot[0] * rad, (o.rot[1] - o.facing) * rad, o.rot[2] * rad, 'YXZ');
+        root.scale.set(scale / Math.sqrt(squash), scale * squash, scale / Math.sqrt(squash));
+        root.visible = !o.hidden && !hidden.has(d.id);
+        r.o = o;
+        if (d.prop) return;
+        for (let a of vals(j)) a.rotation.set(0, 0, 0);
+        body.position.set(0, 0, 0);
+        let allActs = s.acts[d.id] || [],
+          list = allActs.filter((a) => f >= a.f && (f < a.f + (a.len || 1) || (a.kind === 'throw' && a.from && a.to) || a.kind === 'bed')),
+          gait = o.gait || (o.moving ? 'walk' : 'idle'),
+          run = /run/i.test(gait),
+          stride = Math.sin(t * (run ? 14 : 8)),
+          w = /walk|run/i.test(gait) ? stride * (run ? 0.81 : 0.52) : 0;
+        r.action = list.map((a) => a.kind).join(', ') || 'Idle';
+        r.gait = gait;
+        j.lArm.rotation.x = w;
+        j.rArm.rotation.x = -w;
+        j.lLeg.rotation.x = -w;
+        j.rLeg.rotation.x = w;
+        if (j.tail) {
+          j.tail.rotation.x = -0.95;
+          j.tail.rotation.z = Math.sin(t * 6) * 0.46;
+        }
+        if (run) body.rotation.x = 0.14;
+        j.head.rotation.x = 0.035 * Math.sin(t * 3);
+        if (o.look) {
+          let p = vec(o.look).sub(root.position);
+          p.y -= j.head.position.y * scale;
+          j.head.rotation.y = clamp(angle(-o.facing, Math.atan2(p.x, p.z) / rad) * rad, -1.15, 1.15);
+          j.head.rotation.x = -clamp(Math.atan2(p.y, Math.hypot(p.x, p.z)), -0.7, 0.7);
+        }
+        if (o.aim) {
+          let dir = vec(o.aim).sub(root.position).applyQuaternion(root.quaternion.clone().invert());
+          dir.y -= j.rArm.position.y * scale;
+          if (dir.lengthSq() > 0.0001) j.rArm.quaternion.setFromUnitVectors(new T.Vector3(0, -1, 0), dir.normalize());
+        }
+        if (o.tilt) {
+          body.rotation.x += (o.tilt[0] || 0) * rad;
+          body.rotation.z = (o.tilt[1] || 0) * rad;
+        }
+        const env = (lt, ein, len, eout) => {
+          const L = len || 30;
+          if (lt < 0 || lt > L) return 0;
+          const a = ein > 0 ? clamp(lt / ein, 0, 1) : 1;
+          const b = eout > 0 ? clamp((L - lt) / eout, 0, 1) : 1;
+          return Math.min(a, b);
+        };
+        for (let a of list) {
+          let lt = f - a.f,
+            len = a.len || 30,
+            p = clamp(lt / len, 0, 1),
+            v = Math.sin(p * Math.PI),
+            hold = env(lt, Math.min(5, len * 0.25), len, Math.min(5, len * 0.25)),
+            wave = Math.sin(p * 12.566 * (a.n || 1));
+          switch (a.kind) {
+            case 'run':
+            case 'walk':
+              j.lArm.rotation.x = j.rLeg.rotation.x = stride * 0.7;
+              j.rArm.rotation.x = j.lLeg.rotation.x = -stride * 0.7;
+              break;
+            case 'wave':
+              j.rArm.rotation.z = -hold * (2.51 + Math.sin(lt * 0.55) * 0.35);
+              break;
+            case 'armsUp':
+            case 'idea':
+              j.lArm.rotation.x = j.rArm.rotation.x = -2.6 * hold;
+              break;
+            case 'nod':
+              j.head.rotation.x += wave * 0.32;
+              break;
+            case 'headDrop':
+            case 'sigh':
+              j.head.rotation.x += 0.45 * hold;
+              break;
+            case 'lookUp':
+              j.head.rotation.x -= 0.48 * hold;
+              break;
+            case 'headShake':
+              j.head.rotation.y += Math.sin(lt * 0.85) * 0.55 * hold;
+              break;
+            case 'doubleTake':
+            case 'lookAround':
+              j.head.rotation.y += wave * 0.68;
+              break;
+            case 'headGrab':
+              j.lArm.rotation.x = j.rArm.rotation.x = -2.35 * hold;
+              j.lArm.rotation.z = -0.35 * hold;
+              j.rArm.rotation.z = 0.35 * hold;
+              break;
+            case 'point':
+            case 'reach':
+              j.rArm.rotation.x = -1.55 * hold;
+              break;
+            case 'patChest':
+              j.rArm.rotation.x = -1.1 * hold;
+              j.rArm.rotation.z = 0.55 * hold;
+              break;
+            case 'wipeBrow':
+              j.rArm.rotation.x = -2.1 * hold;
+              j.rArm.rotation.z = 0.25 * hold + Math.sin(lt * 0.4) * 0.2;
+              break;
+            case 'bounce':
+            case 'pump':
+            case 'panicJump':
+              body.position.y += Math.abs(Math.sin(lt * 0.45)) * (a.kind === 'panicJump' ? 0.5 : 0.2);
+              break;
+            case 'jump':
+              body.position.y = v * 0.8;
+              break;
+            case 'crouch':
+            case 'duck': {
+              const wHold = env(lt, 4, len, 4);
+              body.position.y = -wHold * 0.36;
+              body.rotation.x = 0.42 * wHold;
+              j.lLeg.rotation.x = -0.9 * wHold;
+              j.rLeg.rotation.x = 0.55 * wHold;
+              j.lArm.rotation.x = j.rArm.rotation.x = -0.5 * wHold;
+              break;
+            }
+            case 'crouchRun': {
+              const wHold = env(lt, 5, len, 5),
+                ph = lt * 0.65;
+              body.position.y = -wHold * (0.34 - 0.03 * Math.abs(Math.sin(ph)));
+              body.rotation.x = 0.52 * wHold;
+              j.lLeg.rotation.x = (-0.85 + 0.55 * Math.sin(ph + Math.PI)) * wHold;
+              j.rLeg.rotation.x = (-0.85 + 0.55 * Math.sin(ph)) * wHold;
+              j.lArm.rotation.x = (-0.8 + 0.35 * Math.sin(ph)) * wHold;
+              j.rArm.rotation.x = (-0.8 + 0.35 * Math.sin(ph + Math.PI)) * wHold;
+              break;
+            }
+            case 'sniff':
+              j.head.rotation.x += (0.35 + 0.14 * Math.sin(lt * 0.8)) * hold;
+              break;
+            case 'sit': {
+              const wSit = env(lt, 6, len, 6);
+              body.position.y = -0.52 * wSit;
+              j.lLeg.rotation.x = j.rLeg.rotation.x = -1.48 * wSit;
+              break;
+            }
+            case 'carry':
+            case 'lift':
+            case 'hold': {
+              const wLift = env(lt, 4, len, 4);
+              j.lArm.rotation.x = j.rArm.rotation.x = -1.48 * wLift;
+              break;
+            }
+            case 'golemSmash':
+              j.lArm.rotation.x = j.rArm.rotation.x = -v * 2.86;
+              break;
+            case 'shrug':
+              j.lArm.rotation.z = hold * 1.1;
+              j.rArm.rotation.z = -hold * 1.1;
+              break;
+            case 'armsCrossed':
+              j.lArm.rotation.x = j.rArm.rotation.x = -1.2 * hold;
+              j.lArm.rotation.z = -0.7 * hold;
+              j.rArm.rotation.z = 0.7 * hold;
+              break;
+            case 'throw':
+              // Match raid.ts throwRoot: humanoid with from/to tumbles onto back and stays flat
+              if (a.from && a.to) {
+                const u = clamp(lt / Math.max(1, a.len || 16), 0, 1);
+                body.rotation.x = -1.57 * (u < 1 ? u * u * (3 - 2 * u) : 1);
+                body.position.y = 0.25 * (u < 1 ? u : 1);
+              } else {
+                j.rArm.rotation.x = -3.5 * v + 1.18 * wave;
+              }
+              break;
+            case 'bed':
+              body.rotation.x = -1.57;
+              body.position.y = 0.26;
+              break;
+            case 'fallBack':
+            case 'lying':
+            case 'trip':
+            case 'tripped': {
+              const isFwd = a.kind === 'trip' || a.kind === 'tripped',
+                u = clamp(lt / Math.max(1, Math.min(len, 10)), 0, 1);
+              body.rotation.x = (isFwd ? 1 : -1) * 1.57 * (a.kind === 'lying' ? 1 : u);
+              body.position.y = 0.25 * (a.kind === 'lying' ? 1 : u);
+              break;
+            }
+            case 'stomp':
+              j.lLeg.rotation.x = -v * 1.32;
+              break;
+            case 'lean':
+              body.rotation.x += 0.25 * hold;
+              break;
+            case 'talk':
+              j.rArm.rotation.x = -0.45 * hold + Math.sin(lt * 0.5) * 0.18;
+              break;
+            case 'twitch':
+              j.head.rotation.z = Math.sin(lt * 1.8) * 0.16 * hold;
+              break;
+          }
+        }
+        let item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
+        if (j.itemAnchor && item !== r.item) {
+          j.itemAnchor.clear();
+          if (item) propModel(j.itemAnchor, { kind: item, size: 0.74 });
+          r.item = item;
+        }
+      }
+      function cameraState(s, f, states) {
+        let o = sample(s.cam, f),
+          a = states[s.subject] || vals(states)[0],
+          d = s.actors[s.subject] || vals(s.actors)[0];
+        if (s.gen && !a) {
+          let c = s.env.build.center;
+          return {
+            pos: arr(c.clone().addScaledVector(new T.Vector3(0.33, 0.54, 1), s.env.build.radius * 3.65)),
+            look: arr(c),
+            fov: 50,
+          };
+        }
+        if (s.gen) {
+          let p = a?.at || arr(s.env.build.center),
+            h = d?.h || s.env.build.radius,
+            off = {
+              wide: [1, 1, 3.3],
+              medium: [0.4, 0.8, 1.9],
+              closeup: [0.12, 0.87, 0.84],
+              three_quarter: [1.2, 0.9, 1.55],
+              over_shoulder: [0.32, 0.92, -0.52],
+              pov: [0, 0.85, 0.15],
+            }[s.type] || [0.4, 0.85, 2],
+            z = ['pov', 'over_shoulder'].includes(s.type) ? 2 : 0;
+          o = {
+            pos: p.map((v, i) => v + off[i] * h),
+            look: [p[0], p[1] + h * (s.type === 'wide' ? 0.5 : 0.78), p[2] + z],
+            fov: 50,
+          };
+        }
+        for (let x of s.shake)
+          if (f >= x.f && f < x.f + x.len) {
+            // Match direction.ts camRaw(): shake offsets look target with damped (1 - u/len)^2
+            const e = Math.pow(1 - (f - x.f) / x.len, 2) * x.amp;
+            o.look = [
+              o.look[0] + Math.sin(f * 1.3) * e,
+              o.look[1] + Math.cos(f * 1.7) * e,
+              o.look[2] + Math.sin(f * 1.1 + 1) * e * 0.6,
+            ];
+          }
+        return o;
+      }
+      function state(s, f) {
+        let data = obj();
+        for (let d of [...vals(s.actors), ...vals(s.props)])
+          data[d.id] = { ...sample(d.keys, f), ...overrides[s.id + '/' + d.id] };
+        return { data, cam: camOverride?.shot === s.id ? camOverride : cameraState(s, f, data) };
+      }
+      function setCamera(cam, o) {
+        cam.position.fromArray(o.pos);
+        cam.up.fromArray(o.up || [0, 1, 0]);
+        cam.lookAt(...o.look);
+        cam.fov = clamp(o.fov, 1, 175);
+        cam.updateProjectionMatrix();
+        cam.updateMatrixWorld();
+      }
+      // Trusted local scripts stage JSON before committing it.
+      function scriptData(code) {
+        let d,
+          w,
+          s,
+          an,
+          duration = 150,
+          run = false,
+          frame = 0,
+          logs = [],
+          explicit = false,
+          bins;
+        function shot(id, a, b, o = {}) {
+          s = an.shots[id] = { cam: [], mobs: {}, props: {}, acts: {}, held: {}, ...o };
+          if (a != null) {
+            explicit = true;
+            d.plan.shots.push({ shotId: id, startFrame: a, endFrame: b, ...o });
+          }
+        }
+        function put(at, size, id, decor = false) {
+          let key = [id, ...size, decor].join(':');
+          if (!bins.has(key)) {
+            let x = { id, size, positions: [], decor };
+            bins.set(key, x);
+            w.blocks.push(x);
+          }
+          bins.get(key).positions.push(...at);
+        }
+        const api = {
+          clear() {
+            d = empty();
+            w = {
+              kind: 'CompiledWorld',
+              id: 'Scene',
+              blocks: [],
+              ops: [],
+              actors: obj(),
+              props: obj(),
+              lights: [],
+              sky: { preset: 'day' },
+            };
+            an = d.direction = { shots: obj() };
+            d.plan = { fps: 30, shots: [] };
+            bins = new Map();
+            explicit = false;
+            shot('01');
+          },
+          box: (x, y, z, a, b, c, id, decor) => put([x, y, z], [a, b, c], id, decor),
+          block: (x, y, z, c) => put([x, y, z], [1, 1, 1], c),
+          fill: (from, to, block) => w.ops.push({ op: 'fill', from, to, block }),
+          actor: (id, a) => (w.actors[id] = a),
+          prop: (id, a) => (w.props[id] = a),
+          light: (o) => w.lights.push(o),
+          cam: (pos, look, fov = 45) => (s.cam = [{ f: 0, pos, look, fov }]),
+          keyframe: (id, f, v) => ((w.props[id] ? s.props : s.mobs)[id] ??= []).push({ f, ...v }),
+          cameraKey: (f, v) => s.cam.push({ f, ...v }),
+          act: (id, o) => (s.acts[id] ??= []).push(o),
+          shot,
+          sky: (preset) => (w.sky = typeof preset === 'string' ? { preset } : preset),
+          fps: (n) => (d.plan.fps = n),
+          duration: (n) => (duration = n),
+          play: () => (run = true),
+          pause: () => (run = false),
+          seek: (f) => (frame = f),
+          log: (...v) => logs.push(v.join(' ')),
+          get: (id) => (id === 'world' ? w : w.actors[id] || w.props[id]),
+        };
+        api.clear();
+        new Function('api', '"use strict";\n' + code)(api);
+        d.worlds[w.id] = w;
+        if (!explicit) d.plan.shots.push({ shotId: '01', startFrame: 0, endFrame: duration });
+        return { d, run, frame, logs };
+      }
+      function cinematic(api) {
+        api.clear();
+        api.fps(30);
+        let world = api.get('world');
+        world.id = 'Whispering Woods';
+        world.pixel = true;
+        world.demo = true;
+        api.sky({ preset: 'Sunset', fogNear: 9, fogFar: 33, fogColor: '#9684ba' });
+        let seed = 57,
+          r = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296,
+          pick = (a) => a[Math.floor(r() * a.length)],
+          B = api.box,
+          C = api.block;
+        const stones = ['#686981', '#585c73', '#777b8b', '#808192', '#51556a'],
+          grass = ['#77a846', '#699641', '#689e42', '#85ae45'],
+          path = ['#c69b65', '#be8a58', '#d3a979', '#98715a'],
+          leaf = ['#2c703f', '#408448', '#548d38', '#2d6442'],
+          wood = 'oak_log';
+        for (let x = -14; x < 14; x++)
+          for (let z = -14; z < 10; z++) {
+            let mound = Math.abs(x) > 5 || z < -7 ? Math.floor(r() * 2) : 0,
+              y = mound,
+              road = Math.abs(x + 0.5 + z * 0.36) < 1.5 + r() * 0.75 && z > -8;
+            C(x, y - 1, z, road ? pick(path) : pick(grass));
+            if (y) C(x, -1, z, 'dirt');
+            if (road) {
+              for (let k = 0; k < 4; k++)
+                B(x + r() * 0.77, y, z + r() * 0.8, 0.07 + r() * 0.22, 0.013, 0.06 + r() * 0.14, pick(path), true);
+              continue;
+            }
+            if (z < -4 || Math.abs(x) > 8) continue;
+            if (r() < 0.78) {
+              let px = x + 0.14 + r() * 0.7,
+                pz = z + r() * 0.8;
+              for (let i = 0; i < 6; i++)
+                B(
+                  px + r() * 0.28,
+                  y,
+                  pz + r() * 0.17,
+                  0.044,
+                  0.1 + r() * 0.26,
+                  0.055,
+                  pick(['#478037', '#90be3e', '#c1c94a']),
+                  true,
+                );
+              if (r() < 0.42) {
+                B(px, y, pz, 0.04, 0.35, 0.04, '#37722b', true);
+                B(px - 0.06, y + 0.29, pz - 0.06, 0.17, 0.14, 0.16, pick(['#ffcb36', '#ff5c26', '#fff6b1', '#ae83fb']), true);
+              }
+            }
+            if (r() < 0.2) B(x + 0.2, y, z + 0.1, 0.31, 0.22, 0.33, pick(stones), true);
+          }
+        // stepped rocky hillside, timbered entrance
+        for (let z = -10; z <= -4; z++)
+          for (let x = 0; x <= 10; x++) {
+            let top = Math.floor(5.2 + r() * 1.5 - Math.abs(x - 4) * 0.55 + (-4 - z) * 0.32);
+            if (z === -4 && x > 0 && x < 5) top = 4;
+            for (let y = 0; y <= top; y++) {
+              if (x >= 1 && x <= 4 && y < 4 && z > -10) continue;
+              C(x, y, z, y === top ? pick(grass) : z < -5 ? '#343248' : pick(stones));
+            }
+            if (r() > 0.45 && top >= 4) C(x, top + 1, z, pick(leaf));
+          }
+        for (let x of [1, 4.48]) {
+          B(x, 0, -3.28, 0.55, 4.12, 0.64, wood);
+          for (let y of [0.12, 3.33]) B(x - 0.03, y, -3.32, 0.62, 0.18, 0.72, '#493238');
+        }
+        B(0.63, 3.65, -3.28, 4.76, 0.55, 0.75, wood);
+        for (let x of [1.48, 3.92]) B(x, 3.27, -3.1, 0.58, 0.45, 0.47, 'spruce_planks');
+        for (let x of [0, 5, 6])
+          for (let i = 0; i < 4; i++) B(x + r() * 0.52, 0, -2.7 + r(), 0.4 + r() * 0.6, 0.4 + r() * 1.28, 0.68, pick(stones));
+        for (let [x, z, h] of [
+          [-4, -1, 5],
+          [-7, -6, 6],
+          [-9, 3, 5],
+          [7, 1, 6],
+          [8, -7, 7],
+          [-9, -10, 6],
+        ]) {
+          B(x, 0, z, 1, h, 1, wood);
+          B(x - 1, h - 2, z, 3, 1, 1, wood);
+          for (let i = -2; i <= 2; i++)
+            for (let j = -2; j <= 2; j++)
+              for (let k = 0; k < 3; k++) {
+                if (Math.abs(i) + Math.abs(j) + k > 4 + r() || (x === -4 && i > 1)) continue;
+                C(x + i, h - 1 + k, z + j, pick(leaf));
+              }
+          for (let i = 0; i < 8; i++) C(x + Math.floor(r() * 3) - 2, h - 2, z - 1 - Math.floor(r() * 2), pick(leaf));
+        }
+        for (let i = 0; i < 50; i++) {
+          let x = Math.floor(r() * 35 - 18),
+            z = -12 - Math.floor(r() * 12),
+            h = 3 + Math.floor(r() * 5);
+          if (x > -8 && x < 0) h *= 0.35;
+          B(x, 0, z, 0.6, h, 0.6, wood);
+          for (let k = 1; k <= 5; k++) B(x - k * 0.4, h - k, z - k * 0.4, k * 0.8, 1, k * 0.8, '#255453');
+        }
+        for (let x = -9; x < 0; x += 2) {
+          B(x, 0, -3, 0.29, 1.37, 0.29, wood);
+          if (x < -1) for (let y of [0.41, 0.97]) B(x, y, -2.96, 2, 0.17, 0.18, 'oak_planks');
+        }
+        for (let z = -2; z <= 6; z += 2) {
+          B(4.6, 0, z, 0.24, 1.2, 0.24, wood);
+          for (let y of [0.38, 0.85]) B(4.62, y, z, 0.18, 0.16, 2, 'oak_planks');
+        }
+        B(-3.6, 3.26, -0.61, 1.88, 0.24, 0.28, wood);
+        B(-1.99, 2.79, -0.54, 0.07, 0.52, 0.07, '#352a38');
+        for (let [x, y, z] of [
+          [-1.96, 2.11, -0.5],
+          [1.76, 2.62, -2.84],
+          [4.14, 2.62, -2.84],
+          [2.52, 1.7, -7],
+          [4.72, 1.22, 2],
+        ]) {
+          if (z === -2.84) B(x - 0.03, y + 0.68, z, 0.06, 0.41, 0.07, '#493444');
+          api.light({ at: [x, y + 0.2, z + 0.2], color: '#ff7611', intensity: z === -7 ? 24 : 6, distance: 5 });
+          for (let j of [0, 0.41]) B(x - 0.22, y + j, z - 0.22, 0.44, 0.09, 0.44, '#352935', true);
+          B(x - 0.16, y + 0.09, z - 0.16, 0.32, 0.32, 0.32, 'glowstone', true);
+          for (let i of [-0.17, 0.14])
+            for (let j of [-0.17, 0.14]) B(x + i, y + 0.09, z + j, 0.035, 0.32, 0.035, '#422732', true);
+          B(x - 0.1, y + 0.48, z - 0.1, 0.2, 0.19, 0.2, '#443538', true);
+          api.get('world').lights.at(-1).glow = 2.22;
+        }
+        api.actor('Traveler', { mob: 'skeleton', h: 1.98, at: [-0.95, 0, 0.35], facing: -22 });
+        api.actor('Scout', { mob: 'wolf', h: 1.02, at: [0.67, 0, 1.05], facing: 15 });
+        api.actor('Guardian', { mob: 'iron_golem', h: 3.05, at: [2.69, 0, -1.94], facing: 24 });
+        api.prop('Chest', { kind: 'chest', at: [-2.2, 0, 0.83], facing: -28 });
+        api.prop('Lantern', { kind: 'lantern', at: [-2.36, 0.82, 0.77] });
+        api.light({ at: [-2.32, 1.1, 1.06], color: '#ff982f', intensity: 3, distance: 3 });
+        api.prop('Tether', { kind: 'lead', from: 'Traveler', to: 'Scout', at: [0, 0, 0] });
+        api.shot('01', 0, 105, { name: 'Establishing', subject: 'Traveler' });
+        api.cam([3, 3.1, 11], [0.15, 1.45, -0.4], 53);
+        api.cameraKey(104, { pos: [1.4, 2.44, 8.8], look: [0, 1.36, 0.1], ease: 'inOut' });
+        api.keyframe('Traveler', 0, { at: [-0.84, 0, -1.2], facing: 18, gait: 'walk' });
+        api.keyframe('Traveler', 82, { at: [-0.95, 0, 0.35], facing: -22, gait: 'idle' });
+        api.act('Scout', { kind: 'lookAround', f: 2, len: 86 });
+        api.shot('02', 105, 195, { name: 'The Encounter', subject: 'Traveler', held: { Traveler: [{ f: 12, item: 'bone' }] } });
+        api.cam([0.12, 1.69, 5.75], [-0.19, 1, 0.7], 54);
+        api.cameraKey(89, { pos: [0.43, 1.43, 5.55], look: [-0.18, 0.94, 0.7] });
+        api.act('Traveler', { kind: 'crouch', f: 0, len: 89 });
+        api.act('Traveler', { kind: 'wave', f: 10, len: 69 });
+        api.act('Scout', { kind: 'nod', f: 25, len: 52 });
+        api.shot('03', 195, 300, { name: 'Guardian Reveal', subject: 'Guardian', shake: [{ f: 79, len: 14, amp: 0.055 }] });
+        api.cam([0.38, 1.2, 4.72], [2.65, 1.72, -2.4], 49);
+        api.cameraKey(104, { pos: [0.68, 1.6, 4.88], look: [2.23, 1.57, -0.82] });
+        api.keyframe('Guardian', 0, { at: [2.72, 0, -2.9], gait: 'walk' });
+        api.keyframe('Guardian', 70, { at: [2.22, 0, -0.92], gait: 'idle' });
+        api.act('Guardian', { kind: 'stomp', f: 57, len: 24 });
+        api.shot('04', 300, 390, {
+          name: 'Reaction',
+          subject: 'Traveler',
+          fadeBlack: [
+            [0, 0],
+            [78, 0],
+            [89, 1],
+          ],
+        });
+        api.cam([1.5, 2.63, 10.2], [0.46, 1.45, 0], 52);
+        api.cameraKey(89, { pos: [2.4, 2.48, 11.3], look: [0.6, 1.5, 0] });
+        api.keyframe('Guardian', 0, { at: [2.22, 0, -0.92] });
+        api.act('Guardian', { kind: 'wave', f: 3, len: 84 });
+        api.act('Traveler', { kind: 'doubleTake', f: 1, len: 38 });
+        api.act('Traveler', { kind: 'shrug', f: 15, len: 58 });
+        api.play();
+      }
+      const demoCode = '(' + cinematic.toString() + ')(api);',
+        basic = `api.clear();\napi.fill([-5,-1,-5],[5,-1,5],"grass_block");\napi.actor("hero",{mob:"skeleton",at:[0,0,0],h:1.95});\napi.cam([4,3,7],[0,1,0],45);\napi.duration(150);\napi.play();`,
+        examples = {
+          'Basic scene': basic,
+          'Actor walking':
+            basic + '\napi.keyframe("hero",0,{at:[-2,0,0],gait:"walk"});\napi.keyframe("hero",90,{at:[2,0,0],gait:"idle"});',
+          'Camera animation': basic + '\napi.cameraKey(140,{pos:[-2,2,4],look:[0,1,0],ease:"inOut"});',
+          'Action poses': basic + '\napi.act("hero",{kind:"wave",f:10,len:50});\napi.act("hero",{kind:"jump",f:70,len:42});',
+          'Full cinematic demo': demoCode,
+        };
+      // Scene lifetime, viewport and frame evaluation
+      let rigs = obj(),
+        cameraNow,
+        sceneRoot = new T.Group(),
+        filmRect = {},
+        start,
+        timeFrame,
+        dirty = true,
+        helperList = [],
+        helperResources = [],
+        audio = $('sound'),
+        audioURL,
+        denied = false;
+      scene.add(sceneRoot);
+      controls.addEventListener('change', () => (dirty = true));
+      let W = 1,
+        H = 1;
+      function resize() {
+        W = Math.max(1, view.clientWidth);
+        H = Math.max(1, view.clientHeight);
+        R.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+        R.setSize(W, H, false);
+        orbit.aspect = W / H;
+        orbit.updateProjectionMatrix();
+        let h = Math.min(H, (W * 16) / 9),
+          w = (h * 9) / 16,
+          x = (W - w) / 2,
+          y = (H - h) / 2;
+        filmRect = { x, y, w, h };
+        Object.assign($('filmFX').style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+        $('safe').style.inset = `${h * 0.1}px ${w * 0.19}px ${h * 0.23}px ${w * 0.045}px`;
+        dirty = true;
+        ticks();
+      }
+      function mode(m) {
+        prefs.mode = m;
+        controls.enabled = m === 'orbit';
+        for (let i of ['orbit', 'film']) $(i).classList.toggle('blue', m === i);
+        show('filmFX', !controls.enabled);
+        show('axis', controls.enabled);
+        show('labels', controls.enabled);
+        savePrefs();
+        dirty = true;
+      }
+      function orient(type = 'Reset') {
+        let b = E.build,
+          c = b.center.clone(),
+          r = (b.radius * 2.7) / Math.min(1, orbit.aspect),
+          p = new T.Vector3(0.55, 0.53, 1);
+        if (type === 'Reset' && E.w.demo) {
+          c.set(0.04, 1.63, -0.36);
+          p.set(1.4, 1.34, 8.4);
+          r = p.length();
+        } else if (type === 'Focus' && rigs[selected]) {
+          let q = rigs[selected];
+          c.copy(q.root.position);
+          c.y += q.d.prop ? 0.4 : q.d.h * 0.5;
+          p.copy(orbit.position).sub(controls.target);
+          r = Math.max(2, q.d.prop ? 2.6 : q.d.h * 1.95);
+        } else if (type === 'Top') p.set(0, 1, 0.00001);
+        else if (type === 'Front') p.set(0, 0, 1);
+        else if (type === 'Side') p.set(1, 0, 0);
+        else if (type === 'Reset' && !b.count) {
+          c.set(0, 1, 0);
+          r = 8;
+        }
+        orbit.position.copy(c).addScaledVector(p.normalize(), r);
+        controls.target.copy(c);
+        controls.update();
+        dirty = true;
+      }
+      function helpers() {
+        debug.clear();
+        helperResources.forEach((a) => a.dispose());
+        helperResources = [];
+        helperList = [];
+        if (!flags.Helpers) return;
+        function add(o, fn) {
+          debug.add(o);
+          if (fn) helperList.push(fn);
+          if (o.dispose) helperResources.push(o);
+          else {
+            o.geometry && helperResources.push(o.geometry);
+            o.material && helperResources.push(o.material);
+          }
+          return o;
+        }
+        function line(a, b, c) {
+          add(new T.Line(new T.BufferGeometry().setFromPoints([vec(a), vec(b)]), new T.LineBasicMaterial({ color: c })));
+        }
+        if (flags.Grid) add(new T.GridHelper(100, 100, 0x5093ee, 0x60728a)).position.y = 0.018;
+        if (flags.Axes) add(new T.AxesHelper(3));
+        if (flags.Frustum) {
+          let h = new T.CameraHelper(film);
+          add(h, () => h.update());
+        }
+        if (flags['Camera marker'] || flags.Target) {
+          let geo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]),
+            ray = add(new T.Line(geo, new T.LineDashedMaterial({ color: 0xffc366, dashSize: 0.13, gapSize: 0.08 })), () => {
+              let p = geo.attributes.position;
+              p.setXYZ(0, ...cameraNow.pos);
+              p.setXYZ(1, ...cameraNow.look);
+              p.needsUpdate = true;
+              ray.computeLineDistances();
+            });
+          ray.frustumCulled = false;
+        }
+        if (flags['Camera marker']) {
+          let m = add(new T.Mesh(new T.BoxGeometry(0.33, 0.23, 0.27), new T.MeshBasicMaterial({ color: 0x6eb8ff })), () => {
+            m.position.copy(film.position);
+            m.quaternion.copy(film.quaternion);
+          });
+        }
+        if (flags.Target) {
+          let m = add(new T.Mesh(new T.SphereGeometry(0.075), new T.MeshBasicMaterial({ color: 0xffc466 })), () =>
+            m.position.fromArray(cameraNow.look),
+          );
+        }
+        function path(keys, prop, c) {
+          keys.forEach((x, i) => {
+            let p = x[prop];
+            if (i && !x.cut) line(keys[i - 1][prop], p, c);
+            if (flags.Keys)
+              add(new T.Mesh(new T.OctahedronGeometry(0.105), new T.MeshBasicMaterial({ color: c }))).position.fromArray(p);
+          });
+        }
+        if (flags['Camera path']) path(S.cam, 'pos', 0xffb342);
+        for (let [id, r] of entries(rigs)) {
+          let c = id === selected ? 0xffbe48 : 0x64cdfe;
+          if (flags[r.d.prop ? 'Prop paths' : 'Actor paths']) path(r.d.keys, 'at', c);
+          if (flags.Boxes || (flags.Selection && id === selected)) {
+            let h = new T.BoxHelper(r.root, c);
+            add(h, () => {
+              h.update();
+              h.visible = r.root.visible;
+            });
+          }
+          if (r.d.prop) continue;
+          if (flags.Feet || flags.Contact) {
+            let h = add(new T.Mesh(new T.RingGeometry(0.22, 0.27, 24), new T.MeshBasicMaterial({ side: T.DoubleSide })), () => {
+              let a = r.o.at;
+              h.visible = r.root.visible;
+              h.position.fromArray(a);
+              h.position.y += 0.023;
+              let gap = Math.abs(a[1] - support(E, a));
+              h.material.color.set(
+                !flags.Contact ? c : gap < 0.08 ? 0x31ff8a : /jump|fall/i.test(r.action) ? 0xffb23a : 0xff394c,
+              );
+            });
+            h.rotation.x = -Math.PI / 2;
+          }
+          if (flags.Forward) {
+            let h = add(new T.ArrowHelper(new T.Vector3(0, 0, 1), r.root.position, 1.1, c), () => {
+              h.position.copy(r.root.position);
+              h.position.y += 0.09;
+              h.setDirection(new T.Vector3(0, 0, 1).applyQuaternion(r.root.quaternion));
+            });
+          }
+        }
+      }
+      let shadowMat = new T.MeshBasicMaterial({ color: 0x170f28, transparent: true, opacity: 0.36, depthWrite: false }),
+        shadowGeo = new T.CircleGeometry(1, 12);
+      function switchShot(s) {
+        let change = E !== s.env;
+        if (change) {
+          E?.build.root.removeFromParent();
+          E = s.env;
+          scene.add(E.build.root);
+        }
+        S = s;
+        sceneRoot.clear();
+        rigs = obj();
+        for (let d of [...vals(s.actors), ...vals(s.props)]) {
+          let r = (rigs[d.id] = rig(d));
+          sceneRoot.add(r.root);
+          r.root.userData.id = d.id;
+          if (!d.prop || /chest/i.test(d.kind)) {
+            let m = (r.shadow = new T.Mesh(shadowGeo, shadowMat));
+            sceneRoot.add(m);
+            m.rotation.x = -Math.PI / 2;
+            m.scale.set(d.prop ? 0.76 : d.h * 0.28, d.prop ? 0.48 : d.h * 0.19, 1);
+          }
+          if (d.from && d.to) {
+            r.nodes.body.clear();
+            r.links = Array.from({ length: 18 }, (_, i) =>
+              box(r.root, 0, 0, 0, 0.092, 0.055, 0.068, i % 2 ? '#504250' : '#c89a59'),
+            );
+          }
+        }
+        if (!rigs[selected] && !['Film Camera', 'Orbit Camera', 'Sun', 'Ambient', E.id].includes(selected))
+          selected = Object.keys(rigs)[0] || 'Film Camera';
+        lighting();
+        helpers();
+        tree();
+        keymarks();
+        if (tab === 0) inspector();
+        Array.from($('shots').children).forEach((el, i) => el.classList.toggle('current', s === P.shots[i]));
+        $('shotHUD').innerHTML =
+          icon('clapperboard', '#90bcff') + ' Shot ' + esc(s.id) + ' <span class="mut">' + esc(s.name) + '</span>';
+        txt('set', E.id);
+        txt(
+          'stats',
+          `${E.build.count.toLocaleString()} blocks　│　${vals(S.actors).length} actors　│　${vals(S.props).length} props`,
+        );
+        if (change && P.worlds[E.id] && P.shots[0] !== S) orient();
+      }
+      function fx(keys, f) {
+        if (!Array.isArray(keys) || !keys.length) return 0;
+        let k = keys.findIndex((x) => x[0] >= f);
+        if (k < 0) return keys.at(-1)[1];
+        if (!k) return keys[0][1];
+        return mix(keys[k - 1][1], keys[k][1], (f - keys[k - 1][0]) / (keys[k][0] - keys[k - 1][0]));
+      }
+      const rate = () => parseFloat(prefs.speed),
+        tc = (f) => pad(Math.floor(f / P.fps / 60)) + ':' + pad(Math.floor(f / P.fps) % 60) + '.' + pad(Math.floor(f % P.fps)),
+        shotAt = (f) => P.shots.find((s) => s.a <= f && s.b > f) || P.shots.filter((s) => s.a <= f).at(-1) || P.shots[0];
+      function evaluate(frame) {
+        F = clamp(Math.round(+frame || 0), 0, P.n - 1);
+        let s = shotAt(F);
+        if (s !== S) switchShot(s);
+        L = F - s.a;
+        let { data, cam } = state(s, L);
+        cameraNow = cam;
+        setCamera(film, cam);
+        for (let [id, r] of entries(rigs)) {
+          pose(r, data[id], s, L);
+          if (r.shadow) {
+            let [x, y, z] = r.o.at,
+              h = support(E, r.o.at);
+            r.shadow.visible = r.root.visible && isFinite(h) && y - h < 2;
+            r.shadow.position.set(x, h + 0.026, z);
+          }
+        }
+        for (let r of vals(rigs)) {
+          if (r.links) {
+            let a = rigs[r.d.from],
+              b = rigs[r.d.to];
+            if (!a || !b) {
+              r.root.visible = false;
+              continue;
+            }
+            let start = (a.nodes.itemAnchor || a.root).getWorldPosition(new T.Vector3()),
+              end = b.root.position.clone();
+            end.y += 0.49;
+            let len = start.distanceTo(end) / 18;
+            r.links.forEach((o, i) => {
+              let t = i / 17;
+              o.position.lerpVectors(start, end, t);
+              o.position.y -= 0.23 * Math.sin(t * Math.PI);
+              o.scale.x = Math.max(0.07, len);
+              o.lookAt(end);
+              o.rotateY(1.57);
+            });
+          }
+        }
+        for (let [t, n, v] of E.build.strips) t.offset.y = 1 - (1 + (Math.floor(F / v) % n)) / n;
+        E.build.root.visible = !hidden.has(E.id);
+        sun.visible = !hidden.has('Sun');
+        fill.visible = !hidden.has('Ambient');
+        let ft = s.global ? F : L;
+        $('fade').style.opacity = fx(s.fade, ft);
+        $('lid').style.borderBlock = `${Math.max(0, fx(s.eyes, ft)) * filmRect.h * 0.5}px solid black`;
+        const isPov =
+          Boolean(S.original.pov) ||
+          S.type === 'pov' ||
+          (Array.isArray(S.original.tags) && S.original.tags.some((tg) => /\bpov\b/i.test(String(tg))));
+        show('arm', isPov && flags['POV arm']);
+        show('safe', flags.Safe);
+        show('thirds', flags.Thirds);
+        let time = F / P.fps - prefs.offset / 1000,
+          idx = P.words.findIndex((w) => w.a <= time && w.b > time);
+        $('caption').innerHTML = !flags.Captions
+          ? ''
+          : idx < 0
+            ? esc(s.caption)
+            : P.words
+                .slice(Math.max(0, idx - 2), idx + 3)
+                .map((w) => (w === P.words[idx] ? `<mark>${esc(w.text)}</mark>` : esc(w.text)))
+                .join(' ');
+        txt('tc', tc(F));
+        txt('local', `Shot ${s.id}   ·   Local ${L}`);
+        if (document.activeElement !== $('frame')) $('frame').value = F;
+        let pct = (100 * F) / Math.max(1, P.n - 1) + '%';
+        $('needle').style.left = pct;
+        $('fill').style.width = pct;
+        if (tab === 0) inspectValues();
+        dirty = true;
+      }
+      // Reuse opaque scenery only while the orbit camera stays still.
+      // The depth copy keeps animated meshes behind walls and other occluders.
+      const cacheScene = new T.Scene(),
+        cacheCam = new T.Camera();
+      let cacheTarget, cacheKey, cacheWorld;
+      function cachedOrbit() {
+        const { width, height } = R.domElement;
+        if (!cacheTarget) {
+          cacheTarget = new T.WebGLRenderTarget(width, height, {
+            depthTexture: new T.DepthTexture(width, height),
+            minFilter: T.NearestFilter,
+            magFilter: T.NearestFilter,
+            colorSpace: T.SRGBColorSpace,
+          });
+          const mat = new T.ShaderMaterial({
+            uniforms: { image: { value: cacheTarget.texture }, depthMap: { value: cacheTarget.depthTexture } },
+            depthFunc: T.AlwaysDepth,
+            vertexShader: `varying vec2 coord; void main(){coord=uv; gl_Position=vec4(position.xy, 0., 1.);}`,
+            fragmentShader: `varying vec2 coord; uniform sampler2D image; uniform sampler2D depthMap;
+              void main(){gl_FragDepth=texture2D(depthMap,coord).x; gl_FragColor=texture2D(image,coord);
+              #include <colorspace_fragment>
+              }`,
+          });
+          const quad = new T.Mesh(new T.PlaneGeometry(2, 2), mat);
+          quad.frustumCulled = false;
+          cacheScene.add(quad);
+        }
+        const world = E.build.root;
+        const key = [
+          width,
+          height,
+          orbit.fov,
+          orbit.matrixWorld.elements,
+          prefs.style,
+          prefs.sky,
+          prefs.brightness,
+          flags.Fog,
+          sun.visible,
+          fill.visible,
+        ].join(':');
+        if (cacheWorld !== world || cacheKey !== key) {
+          cacheTarget.setSize(width, height);
+          const helpersOn = debug.visible;
+          sceneRoot.visible = debug.visible = false;
+          R.setRenderTarget(cacheTarget);
+          R.clear();
+          R.render(scene, orbit);
+          R.setRenderTarget(null);
+          sceneRoot.visible = true;
+          debug.visible = helpersOn;
+          cacheWorld = world;
+          cacheKey = key;
+        }
+        R.render(cacheScene, cacheCam);
+        sky.visible = false;
+        for (let m of world.children) if (!m.isLight) m.visible = false;
+        R.render(scene, orbit);
+        for (let m of world.children) if (!m.isLight) m.visible = true;
+        sky.visible = true;
+      }
+      function render() {
+        let free = controls.enabled,
+          c = free ? orbit : film;
+        c.updateMatrixWorld();
+        sky.position.copy(c.position);
+        sky.scale.setScalar(c.far * 0.75);
+        debug.visible = free && !!flags.Helpers;
+        if (debug.visible) helperList.forEach((f) => f());
+        R.setViewport(0, 0, W, H);
+        R.clear();
+        if (!free) {
+          let { x, y, w, h } = filmRect;
+          R.setViewport(x, y, w, h);
+        }
+        if (
+          free &&
+          !flags['Full redraw'] &&
+          E.build.root.visible &&
+          !E.build.strips.length &&
+          !E.build.materials.some((m) => m.transparent) &&
+          !flags.Stats &&
+          prefs.style !== 'Wireframe'
+        )
+          cachedOrbit();
+        else R.render(scene, c);
+        if (free && flags['Film inset'] && W > 310) {
+          let h = Math.min(H * 0.39, W * 0.44, 300),
+            w = (h * 9) / 16,
+            x = W - w - 14,
+            y = 60;
+          debug.visible = false;
+          sky.position.copy(film.position);
+          sky.scale.setScalar(film.far * 0.75);
+          R.setScissorTest(true);
+          R.setScissor(x - 2, y - 2, w + 4, h + 4);
+          R.clear();
+          R.setViewport(x, y, w, h);
+          R.setScissor(x, y, w, h);
+          R.render(scene, film);
+          R.setScissorTest(false);
+          R.setViewport(0, 0, W, H);
+        }
+        if (free) {
+          let ctx = $('axis').getContext('2d');
+          ctx.clearRect(0, 0, 78, 78);
+          ctx.font = 'bold 10px system-ui';
+          ctx.textAlign = 'center';
+          [
+            [1, 0, 0],
+            [0, 1, 0],
+            [0, 0, 1],
+          ]
+            .map((a, i) => ({ i, v: vec(a).applyQuaternion(c.quaternion.clone().invert()) }))
+            .sort((a, b) => a.v.z - b.v.z)
+            .forEach(({ i, v }) => {
+              let x = 39 + v.x * 27,
+                y = 39 - v.y * 27;
+              ctx.fillStyle = ctx.strokeStyle = ['#ff5969', '#67de8a', '#549dff'][i];
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(39, 39);
+              ctx.lineTo(x, y);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(x, y, 8, 0, 7);
+              ctx.fill();
+              ctx.fillStyle = '#121926';
+              ctx.fillText('XYZ'[i], x, y + 3.5);
+            });
+          $('labels').innerHTML =
+            flags.Helpers && flags.Names
+              ? entries(rigs)
+                  .map(([id, r]) => {
+                    let v = r.root.position.clone();
+                    v.y += r.d.prop ? 1 : r.d.h * r.o.scale + 0.22;
+                    v.project(c);
+                    return v.z < 1 && r.root.visible
+                      ? `<b style="left:${(v.x + 1) * 50}%;top:${(1 - v.y) * 50}%">${esc(id)}</b>`
+                      : '';
+                  })
+                  .join('')
+              : '';
+        }
+        dirty = false;
+      }
+      function sync(force) {
+        if (!audioURL) return;
+        let t = F / P.fps - prefs.offset / 1000;
+        audio.playbackRate = rate();
+        if (t < 0 || t >= audio.duration) {
+          audio.pause();
+          return;
+        }
+        if (force || Math.abs(t - audio.currentTime) > 0.19) audio.currentTime = t;
+        if (playing && audio.paused && !denied) {
+          denied = true;
+          audio
+            .play()
+            .then(() => (denied = false))
+            .catch(() => toast('Audio blocked or unavailable. Press Play to retry.'));
+        }
+      }
+      function play(b) {
+        playing = b;
+        timeFrame = F;
+        start = performance.now();
+        $('play').innerHTML = icon(b ? 'pause' : 'play');
+        txt('status', b ? 'Playing' : 'Paused');
+        denied = false;
+        if (b) sync(true);
+        else audio.pause();
+      }
+      function seek(f, resume = false) {
+        play(false);
+        evaluate(f);
+        sync(true);
+        if (resume) play(true);
+      }
+      function toggle() {
+        if (!playing && F === P.n - 1) evaluate(0);
+        play(!playing);
+      }
+      let stamp = 0,
+        frames = 0;
+      function tick(now) {
+        requestAnimationFrame(tick);
+        if (playing) {
+          let f = timeFrame + Math.floor(((now - start) * P.fps * rate()) / 1000),
+            a = prefs.loop === 2 ? S.a : 0,
+            b = prefs.loop === 2 ? S.b : P.n;
+          if (f >= b) {
+            if (!prefs.loop) {
+              play(false);
+              f = P.n - 1;
+            } else {
+              f = a + ((f - a) % (b - a));
+              timeFrame = f;
+              start = now;
+            }
+          }
+          if (f !== F) {
+            evaluate(f);
+            sync(false);
+          }
+        }
+        if (dirty) render();
+        frames++;
+        if (now - stamp > 800) {
+          txt(
+            'fps',
+            Math.round((frames * 1000) / (now - stamp)) +
+              ' FPS' +
+              (flags.Stats ? ` · ${R.info.render.calls} calls · ${R.info.render.triangles} tris` : ''),
+          );
+          frames = 0;
+          stamp = now;
+        }
+      }
+      function ticks() {
+        if (!P) return;
+        let canvas = $('ticks'),
+          p = canvas.getContext('2d'),
+          w = canvas.clientWidth;
+        canvas.width = w * 2;
+        canvas.height = 72;
+        p.scale(2, 2);
+        p.font = '10px monospace';
+        p.fillStyle = '#9ca8bd';
+        let step = Math.max(1, Math.ceil(P.n / (w / 66) / 5) * 5);
+        for (let i = 0; i < P.n; i += step) {
+          let x = (i / P.n) * w;
+          p.fillText(i, x, 16);
+          for (let j = 0; j < 5; j++) p.fillRect(x + (j * step * w) / P.n / 5, j ? 28 : 23, 1, j ? 5 : 10);
+        }
+      }
+      function timeline() {
+        txt('total', '/ ' + P.n);
+        $('shots').innerHTML = P.shots
+          .map((s, i) => {
+            let col = ['#508fff', '#a075ed', '#31c1b1', '#eca951'][i % 4];
+            return `<div data-shot="${i}" style="left:${(100 * s.a) / P.n}%;width:calc(${(100 * (s.b - s.a)) / P.n}% - 3px);background:${col}49;border-color:${col}9a;color:${col}"><b style="color:#eff6ff">${esc(s.id)}　${esc(s.name || s.env.id)}</b></div>`;
+          })
+          .join('');
+        ticks();
+        markers();
+      }
+      let dragStart;
+      const scrub = (e) => {
+        let b = $('tracks').getBoundingClientRect();
+        seek(((e.clientX - b.left) / b.width) * (P.n - 1));
+      };
+      $('tracks').onpointerdown = (e) => {
+        if (e.target.closest('button')) return;
+        let i = e.target.closest('[data-shot]')?.dataset.shot;
+        dragStart = e.clientX;
+        $('tracks').setPointerCapture(e.pointerId);
+        if (i != null) seek(P.shots[i].a);
+        else scrub(e);
+      };
+      $('tracks').onpointermove = (e) => {
+        if ($('tracks').hasPointerCapture(e.pointerId) && Math.abs(e.clientX - dragStart) > 1) scrub(e);
+      };
+      function jump(i) {
+        seek(P.shots[clamp(P.shots.indexOf(S) + i, 0, P.shots.length - 1)].a);
+      }
+      for (let [id, fn] of entries({
+        orbit: () => mode('orbit'),
+        film: () => mode('film'),
+        play: toggle,
+        home: () => seek(0),
+        last: () => seek(P.n - 1),
+        prevShot: () => jump(-1),
+        nextShot: () => jump(1),
+        prevFrame: () => seek(F - 1),
+        nextFrame: () => seek(F + 1),
+        max: () => document.body.classList.toggle('max'),
+        loop: () => {
+          prefs.loop = (prefs.loop + 1) % 3;
+          playUI();
+        },
+        mute: () => {
+          prefs.muted = !prefs.muted;
+          playUI();
+        },
+        cc: () => {
+          flags.Captions = !flags.Captions;
+          playUI();
+          evaluate(F);
+        },
+      }))
+        on(id, fn);
+      function playUI() {
+        $('loop').title = ['No loop', 'Loop project', 'Loop shot'][prefs.loop];
+        $('loop').classList.toggle('active', !!prefs.loop);
+        $('loop').innerHTML = prefs.loop === 2 ? '↻ 1' : icon('repeat');
+        $('cc').classList.toggle('active', !!flags.Captions);
+        audio.muted = !!prefs.muted;
+        $('mute').innerHTML = icon(audio.muted ? 'volume-x' : 'volume-2');
+        $('speed').value = prefs.speed;
+        $('volume').value = audio.volume = prefs.volume;
+        savePrefs();
+      }
+      $('frame').onchange = (e) => seek(+e.target.value);
+      $('speed').onchange = (e) => {
+        prefs.speed = e.target.value;
+        play(playing);
+        savePrefs();
+      };
+      $('volume').oninput = (e) => {
+        prefs.volume = +e.target.value;
+        prefs.muted = false;
+        playUI();
+      };
+      // Outliner and editing tools
+      const btn = (id, t, i = '', cls = '') => `<button id="${id}" class="${cls}">${i ? icon(i) : ''}${t}</button>`,
+        sel = (id, options, val) =>
+          `<select id="${id}">${options.map((x) => `<option ${x === val ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>`,
+        kv = (k, v) => `<div class="kv">${k}<b>${v}</b></div>`,
+        div = (s, c = 'pad stack') => `<div class="${c}">${s}</div>`,
+        panel = $('panel'),
+        tabs = ['Inspector', 'Scene / Voxel', 'Animation', 'JS Script', 'Issues', 'Notes'];
+      function fold(id, hide) {
+        show(id, !hide);
+        show(id === 'left' ? 'openLeft' : 'openRight', hide);
+      }
+      for (let name of ['Left', 'Right']) on('open' + name, () => fold(name.toLowerCase(), false));
+      on('closeLeft', () => fold('left', true));
+      document.querySelectorAll('.drag').forEach((el, i) => {
+        let key = i ? '--r' : '--l',
+          w = read(key, 0);
+        if (w && innerWidth > 900) document.body.style.setProperty(key, w + 'px');
+        el.onpointerdown = (e) => el.setPointerCapture(e.pointerId);
+        el.onpointermove = (e) => {
+          if (el.hasPointerCapture(e.pointerId)) {
+            let w = clamp(i ? innerWidth - e.clientX : e.clientX, i ? 246 : 168, innerWidth * 0.53);
+            document.body.style.setProperty(key, w + 'px');
+            store(key, w);
+          }
+        };
+      });
+      function keymarks() {
+        if (!P) return;
+        let buf = [];
+        for (let s of P.shots) {
+          let list = (s.actors[selected] || s.props[selected])?.keys || s.cam;
+          for (let k of list) {
+            if (buf.length > 800) break;
+            let f = s.a + k.f;
+            if (f >= 0 && f < P.n)
+              buf.push(
+                `<i style="position:absolute;top:73px;width:5px;height:5px;left:calc(${(100 * f) / P.n}% - 2px);background:#90a8cb;transform:rotate(45deg)"></i>`,
+              );
+          }
+        }
+        $('keymarks').innerHTML = buf.join('');
+      }
+      function select(id) {
+        selected = id;
+        keymarks();
+        tree();
+        openTab(0);
+        helpers();
+        dirty = true;
+      }
+      function tree() {
+        let root = $('tree');
+        root.replaceChildren();
+        for (let [title, i, c, items] of [
+          ['Environments', 'mountain', '#73c797', Object.keys(P.worlds)],
+          ['Actors', 'user', '#69adff', Object.keys(S.actors)],
+          ['Props', 'box', '#e9ae60', Object.keys(S.props)],
+          ['Cameras', 'video', '#c098fc', ['Film Camera', 'Orbit Camera']],
+          ['Lights', 'sun', '#f4d56f', ['Sun', 'Ambient']],
+        ]) {
+          let b = document.createElement('button');
+          b.className = 'group';
+          b.innerHTML =
+            icon(collapsed.has(title) ? 'chevron-right' : 'chevron-down') +
+            icon(i, c) +
+            title +
+            `<span class="count">${items.length}</span>`;
+          b.onclick = () => {
+            collapsed.has(title) ? collapsed.delete(title) : collapsed.add(title);
+            tree();
+          };
+          root.append(b);
+          if (collapsed.has(title)) continue;
+          for (let id of items) {
+            let row = document.createElement('button'),
+              item = rigs[id]?.d,
+              ic =
+                i === 'mountain'
+                  ? 'trees'
+                  : /wolf|dog/i.test(item?.mob)
+                    ? 'dog'
+                    : /skel/i.test(item?.mob)
+                      ? 'skull'
+                      : item?.from
+                        ? 'link-2'
+                        : i;
+            row.className = 'row' + (id === selected ? ' selected' : '');
+            row.innerHTML =
+              icon(ic, c) +
+              `<span>${esc(id)}</span>` +
+              (i === 'video' ? '' : `<i title="Toggle visibility">${icon(hidden.has(id) ? 'eye-off' : 'eye')}</i>`);
+            row.onclick = (e) => {
+              if (e.target.closest('i')) {
+                hidden.has(id) ? hidden.delete(id) : hidden.add(id);
+                tree();
+                evaluate(F);
+                return;
+              }
+              if (i === 'video') mode(id === 'Film Camera' ? 'film' : 'orbit');
+              if (i === 'mountain' && id !== E.id) {
+                let s = P.shots.find((s) => s.env.id === id);
+                if (s) seek(s.a);
+                else {
+                  play(false);
+                  let tmp = { ...S, env: P.worlds[id] };
+                  switchShot(tmp);
+                  orient();
+                  toast('Set is not referenced by a shot. Seek to return.');
+                }
+              }
+              select(id);
+            };
+            row.ondblclick = () => {
+              mode('orbit');
+              orient('Focus');
+            };
+            root.append(row);
+          }
+        }
+      }
+      let down;
+      R.domElement.addEventListener('pointerdown', (e) => (down = [e.clientX, e.clientY]));
+      R.domElement.addEventListener('pointerup', (e) => {
+        if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+        let { left, top } = view.getBoundingClientRect(),
+          { x, y, w, h } = controls.enabled ? { x: 0, y: 0, w: W, h: H } : filmRect,
+          ray = new T.Raycaster();
+        ray.setFromCamera(
+          { x: (2 * (e.clientX - left - x)) / w - 1, y: 1 - (2 * (e.clientY - top - y)) / h },
+          controls.enabled ? orbit : film,
+        );
+        let hit = ray.intersectObjects(
+          vals(rigs)
+            .filter((r) => r.root.visible)
+            .map((r) => r.root),
+          true,
+        )[0]?.object;
+        while (hit && !hit.userData.id) hit = hit.parent;
+        if (hit) {
+          flags.Selection = true;
+          select(hit.userData.id);
+        }
+      });
+      function openTab(i) {
+        tab = i;
+        fold('right', false);
+        panel.scrollTop = 0;
+        Array.from($('tabs').children).forEach((b, j) => b.classList.toggle('active', i === j));
+        if (!i) inspector();
+        else if (i < 4) editor();
+        else if (i === 4) issueList();
+        else noteList();
+      }
+      $('tabs').innerHTML = ['sliders-horizontal', 'box', 'film', 'code-xml', 'triangle-alert', 'notebook-pen']
+        .map((k, i) => `<button class="icon ${i ? '' : 'active'}" title="${tabs[i]}" aria-label="${tabs[i]}">${icon(k)}</button>`)
+        .join('');
+      Array.from($('tabs').children).forEach((b, i) => (b.onclick = () => openTab(i)));
+      function title() {
+        return `<div class="title">${tabs[tab]}${btn('closeRight', '', 'panel-right', 'icon end')}</div>`;
+      }
+      function panelHTML(s) {
+        panel.innerHTML = title() + s;
+        on('closeRight', () => fold('right', true));
+      }
+      const keyTime = () => (S.global ? F : L),
+        overrideKey = () => S.id + '/' + selected,
+        actorKey = () => {
+          let { at, facing, scale } = rigs[selected].o;
+          return { f: keyTime(), at: at.map(round), facing: round(facing), scale: round(scale), ease: 'linear' };
+        },
+        capture = (free = true) => ({
+          f: keyTime(),
+          pos: arr((free ? orbit : film).position),
+          look: free ? arr(controls.target) : cameraNow.look.map(round),
+          fov: round((free ? orbit : film).fov),
+          ease: 'inOut',
+        });
+      function insert(camera = false) {
+        play(false);
+        let key = camera ? (camOverride?.shot === S.id ? { ...capture(false) } : capture(controls.enabled)) : actorKey(),
+          d = rigs[selected]?.d,
+          data = clone(src),
+          an = P.an === src.raw ? data.raw : data.direction;
+        if (!an) an = data.direction = { shots: {} };
+        an.shots ??= {};
+        let shot = entries(an.shots).find(([j, v]) => same(sid(v, j), S.id))?.[1];
+        if (!shot) {
+          shot = { id: S.id };
+          if (Array.isArray(an.shots)) an.shots.push(shot);
+          else an.shots[S.id] = shot;
+        }
+        let tr;
+        if (camera) {
+          if (an === data.raw) {
+            let c = Array.isArray(shot.cam) ? shot.cam : [];
+            shot = shot.raw ??= {};
+            shot.cam ??= c;
+          }
+          if (!Array.isArray(shot.cam)) shot.cam = [];
+          tr = shot.cam;
+        } else {
+          let field = d.prop ? 'props' : 'mobs';
+          shot[field] ??= {};
+          if (!Array.isArray(shot[field][selected]))
+            shot[field][selected] = d.keys.map((v) => ({ ...v, f: v.f + (S.global ? S.a : 0) }));
+          tr = shot[field][selected];
+        }
+        let old = tr.find((o) => o.f === key.f);
+        if (old) Object.assign(old, key);
+        else tr.push(key);
+        tr.sort((a, b) => a.f - b.f);
+        let k = overrideKey();
+        commit(data, { keep: true });
+        if (camera) camOverride = null;
+        else delete overrides[k];
+        edited.add(k);
+        evaluate(F);
+        toast('Keyframe applied to edited data');
+      }
+      function inspector() {
+        let r = rigs[selected],
+          d = r?.d,
+          camera = !d && selected.includes('Camera');
+        let html = div(
+          `<div class="face">${icon(d ? (d.prop ? 'box' : /skeleton/.test(d.mob) ? 'skull' : 'user') : camera ? 'video' : 'layers', '#8abaff')}</div><div><h3>${esc(selected)}</h3><small>${esc(d ? (d.prop ? d.kind : d.mob) : camera ? 'Perspective' : 'Scene')}</small></div><span class="chip end">${d ? (d.prop ? 'Prop' : 'Actor') : camera ? 'Camera' : 'Set'}</span>`,
+          'pad flex',
+        );
+        if (r) {
+          html +=
+            div(
+              `<h4 class="flex">${icon('move', '#95a6c2')} Transform${btn('resetObj', '', 'rotate-ccw', 'end icon')}</h4><div class="mut">Position</div><div class="coords">${['X', 'Y', 'Z'].map((x, i) => `<label style="color:${['#ff8087', '#74dc9c', '#77b5ff'][i]}">${x}<input style="color:#e6edf3" type="number" step=".1" id="${x}" aria-label="${x}"></label>`).join('')}</div>` +
+                ['Facing (°)', 'Scale']
+                  .map((t, i) => kv(t, `<input type="number" id="num${i}" step="${i ? 0.1 : 5}">`))
+                  .join('') +
+                kv('Height', '<span id="height"></span>') +
+                kv('Visibility', '<span id="vis"></span>'),
+            ) +
+            div(
+              `<h4 class="flex">${icon('film', '#95a6c2')} Animation <span class="end" id="sourceState"></span></h4>` +
+                kv('Active shot', '<span id="activeShot"></span>') +
+                kv('Action', '<span id="action"></span>') +
+                kv('Gait', '<span id="gait"></span>') +
+                kv('Keyframes', `<span id="keys"></span>`) +
+                `<small>${esc(S.caption)}</small>`,
+            ) +
+            div(
+              btn('insert', 'Insert Keyframe', 'diamond', 'blue') +
+                div(btn('copyPos', 'Position', 'copy') + btn('copyKey', 'Keyframe', 'copy'), 'wrap') +
+                btn('track', 'Copy Corrected Track', 'copy') +
+                `<details><summary>Source & rotation</summary><pre id="details"></pre></details>`,
+            );
+        } else if (camera) {
+          html += div(
+            kv('Film position', '<span id="camPos"></span>') +
+              kv('Look at', '<span id="look"></span>') +
+              kv('Vertical FOV', '<span id="camFov"></span>') +
+              kv('Orbit FOV', '<input id="fov" type="number" min="5" max="150" value="' + orbit.fov + '">') +
+              btn('useOrbit', 'Use Orbit View as Film Camera', 'video', 'blue') +
+              btn('cap', 'Copy Orbit Camera JSON', 'copy') +
+              btn('filmCopy', 'Copy Current Film Camera JSON', 'copy') +
+              btn('insertCam', 'Insert Camera Keyframe', 'diamond') +
+              btn('camReset', 'Reset Camera Override', 'rotate-ccw') +
+              '<small id="camSrc"></small>',
+          );
+        } else
+          html += div(
+            kv('Active set', esc(E.id)) +
+              kv('Blocks', E.build.count) +
+              btn('display', 'Lighting & overlays') +
+              btn('frameAll', 'Frame Environment'),
+          );
+        panelHTML(html);
+        if (r) {
+          $('resetObj').title = 'Reset temporary override';
+          on('resetObj', () => {
+            delete overrides[overrideKey()];
+            evaluate(F);
+          });
+          ['X', 'Y', 'Z', 'num0', 'num1'].forEach((k, i) => {
+            let el = $(k);
+            el.onfocus = () => play(false);
+            el.oninput = () => {
+              if (!Number.isFinite(el.valueAsNumber)) return;
+              let o = (overrides[overrideKey()] ??= {});
+              if (i < 3) {
+                o.at = [...r.o.at];
+                o.at[i] = el.valueAsNumber;
+              } else o[i === 3 ? 'facing' : 'scale'] = el.valueAsNumber;
+              evaluate(F);
+            };
+          });
+          on('copyPos', () => copy(actorKey().at));
+          on('copyKey', () => copy(actorKey()));
+          on('insert', () => insert());
+          on('track', () => {
+            let t = d.keys.map((x) => ({ ...x, f: x.f + (S.global ? S.a : 0) }));
+            if (overrides[overrideKey()]) {
+              let k = actorKey();
+              t = t.filter((x) => x.f !== k.f);
+              t.push(k);
+              t.sort((a, b) => a.f - b.f);
+            }
+            copy(t);
+          });
+        } else if (camera) {
+          $('fov').onchange = (e) => {
+            orbit.fov = clamp(+e.target.value, 5, 150);
+            orbit.updateProjectionMatrix();
+            dirty = true;
+          };
+          on('useOrbit', () => {
+            camOverride = { ...capture(), shot: S.id };
+            evaluate(F);
+            mode('film');
+          });
+          on('cap', () => copy(capture()));
+          on('filmCopy', () => copy(capture(false)));
+          on('insertCam', () => insert(true));
+          on('camReset', () => {
+            camOverride = null;
+            evaluate(F);
+          });
+        } else {
+          on('display', display);
+          on('frameAll', () => {
+            mode('orbit');
+            orient('Whole');
+          });
+        }
+        inspectValues();
+      }
+      function inspectValues() {
+        let r = rigs[selected],
+          o = r?.o;
+        if (o && $('X')) {
+          [...o.at, o.facing, o.scale].forEach((v, i) => {
+            let el = $(['X', 'Y', 'Z', 'num0', 'num1'][i]);
+            if (el !== document.activeElement) el.value = v.toFixed(2);
+          });
+          txt('height', r.d.prop ? '—' : round(o.scale * r.d.h) + ' blocks');
+          $('vis').innerHTML = r.root.visible ? '<span class="on">●　Visible</span>' : 'Hidden';
+          txt('action', r.action || '—');
+          txt('gait', r.gait || '—');
+          txt('activeShot', S.id + ' · ' + S.name);
+          txt('keys', r.d.keys.length + '　·　f ' + round(o.f));
+          txt('sourceState', overrides[overrideKey()] ? 'Override' : edited.has(overrideKey()) ? 'Edited' : 'Source');
+          $('sourceState').className = 'chip end';
+          if ($('details').parentElement.open) txt('details', json(o));
+        } else if (cameraNow && $('camPos')) {
+          txt('camPos', cameraNow.pos.map(round).join(', '));
+          txt('look', cameraNow.look.map(round).join(', '));
+          txt('camFov', round(cameraNow.fov) + '°');
+          txt('camSrc', camOverride?.shot === S.id ? 'Preview override' : S.gen ? 'Approximate camera' : 'Source camera');
+        }
+      }
+      function loadShape(d, v, name = '') {
+        if (!v || typeof v !== 'object') throw Error('Expected a JSON object or array');
+        if ((v.kind === 'VoxelSet' && !Array.isArray(v.ops)) || (v.kind === 'CompiledWorld' && !Array.isArray(v.blocks)))
+          throw Error('Expected a blocks or ops array');
+        let lower = name.toLowerCase();
+        if (v.worlds) {
+          Object.assign(d, v);
+          return;
+        }
+        if (v.ops || v.blocks || v.kind === 'VoxelSet' || v.kind === 'CompiledWorld') {
+          let id = v.id || name.split('/').at(-2) || name.split('.')[0] || 'Scene';
+          d.worlds[id] = v;
+          d.paths[id] = name || d.paths[id] || '';
+          return;
+        }
+        if (v.words || lower.endsWith('words.json') || (Array.isArray(v) && (v[0]?.word || v[0]?.text || v[0]?.w))) {
+          d.words = v;
+          return;
+        }
+        if (Array.isArray(v)) v = { shots: v };
+        if (v.shots) {
+          if (!vals(v.shots).length) throw Error('shots: expected at least one shot');
+          let ss = vals(v.shots),
+            motion = ss.some((s) => s.cam || s.mobs || s.figs || s.acts || s.raw || s.props || s.cameraKeys),
+            timed = ss.some((s) => s.startFrame != null || s.a != null);
+          if (!motion || timed) {
+            if (!d.plan || !name.toLowerCase().endsWith('/shots.json') || !d.files?.some((p) => p.endsWith('plan.json')))
+              d.plan = v;
+          }
+          if (motion) {
+            if (lower.endsWith('autokey.json') || ss.some((s) => s.figs || s.raw)) d.raw = v;
+            else d.direction = v;
+          }
+          return;
+        }
+        throw Error('Unrecognized JSON. Expected blocks, ops, worlds, words or shots.');
+      }
+      function setDraft(i, v) {
+        drafts[i] = v;
+        store('drafts', drafts);
+      }
+      let draftTimer;
+      function editor() {
+        let js = tab === 3;
+        panelHTML(
+          `<div class="editor" style="height:calc(100% - 43px)">${!js ? sel('doc', tab === 1 ? Object.keys(P.worlds) : ['Active animation', ...(src.plan ? ['Plan / shots'] : []), ...(src.direction ? ['Compiled direction'] : []), ...(src.raw ? ['Raw autokey'] : []), ...(P.words.length ? ['Words'] : [])], tab === 1 ? E.id : 'Active animation') : ''}${js ? '<small>Trusted local JavaScript only. Runs with page access, not sandboxed.</small>' + sel('example', Object.keys(examples), 'Actor walking') + '<details><summary>Script API reference</summary><pre>api.clear()\nbox(x,y,z,w,h,d,color) — lower corner\nblock(x,y,z,color)\nfill(from,to,color) — inclusive\nactor(id,{mob,at,h,facing})\nprop(id,{kind,at,size})\nlight({at,color,intensity,distance})\ncam(pos,look,fov)\ncameraKey(f,{pos,look,fov})\nkeyframe(id,f,{at,facing})\nact(id,{f,len,kind})\nshot(id,start,end,options)\nsky(preset), fps(n), duration(frames)\nget(id), log(...), play(), pause(), seek(f)\nPrefix every method with api.</pre></details>' : ''}<textarea spellcheck="false" id="code"></textarea><div class="error" id="err"></div>${btn('apply', js ? 'Run Script' : 'Apply JSON', 'play', 'blue')}${div((js ? '' : btn('format', 'Format')) + btn('copyCode', 'Copy') + btn('clear', 'Clear') + btn('exampleBtn', 'Load Example') + btn('revert', 'Revert'), 'wrap')}</div>`,
+        );
+        let code = $('code'),
+          i = tab;
+        code.value = drafts[i] ?? successful[i] ?? '';
+        code.oninput = () => {
+          drafts[i] = code.value;
+          clearTimeout(draftTimer);
+          draftTimer = setTimeout(() => store('drafts', drafts), 350);
+        };
+        code.onkeydown = (e) => {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            code.setRangeText('  ', code.selectionStart, code.selectionEnd, 'end');
+            code.oninput();
+          }
+        };
+        function set(v) {
+          code.value = v;
+          code.oninput();
+          txt('err', '');
+        }
+        if (!js) {
+          $('doc').onchange = (e) => {
+            let k = e.target.value,
+              source =
+                tab === 1
+                  ? P.worlds[k]?.w
+                  : { 'Plan / shots': src.plan, 'Compiled direction': src.direction, 'Raw autokey': src.raw, Words: src.words }[
+                      k
+                    ];
+            set(json(source ?? JSON.parse(successful[i])));
+          };
+          if (drafts[i] && drafts[i] !== successful[i]) txt('err', 'Local draft — Revert loads the current project.');
+        }
+        on('clear', () => set(''));
+        on('revert', () => set(successful[i] || ''));
+        on('copyCode', () => copy(code.value));
+        on('exampleBtn', () =>
+          set(
+            js
+              ? examples[$('example').value]
+              : i === 1
+                ? json({
+                    kind: 'VoxelSet',
+                    id: 'test',
+                    ops: [{ op: 'fill', from: [-4, -1, -4], to: [4, -1, 4], block: 'grass_block' }],
+                  })
+                : json({
+                    shots: {
+                      '01': {
+                        cam: [{ f: 0, pos: [3, 3, 8], look: [0, 1, 0], fov: 48 }],
+                        mobs: {
+                          hero: [
+                            { f: 0, at: [0, 0, 0] },
+                            { f: 80, at: [2, 0, 0] },
+                          ],
+                        },
+                      },
+                    },
+                  }),
+          ),
+        );
+        if (!js) on('format', () => set(json(JSON.parse(code.value))));
+        on('apply', () => {
+          txt('err', '');
+          try {
+            if (js) {
+              let { d, run, frame, logs } = scriptData(code.value);
+              commit(d, { reset: true, frame, run });
+              txt('err', logs.join('\n'));
+            } else {
+              let v = JSON.parse(code.value),
+                d = clone(src),
+                world = v.blocks || v.ops;
+              if (d.demo && world && !vals(v.actors || v.mobs).length) d = empty();
+              if (d.demo && v.shots && vals(v.shots).some((x) => x.cam || x.mobs || x.figs)) {
+                d.plan = null;
+                d.direction = null;
+              }
+              if (world) {
+                if (d.demo || Object.keys(d.worlds).length < 2) {
+                  d.worlds = {};
+                  d.paths = {};
+                  delete d.id;
+                }
+                d.demo = false;
+              } else if (!v.words) d.demo = false;
+              let documentType = $('doc').value;
+              loadShape(d, v, documentType === 'Words' ? 'words.json' : documentType === 'Raw autokey' ? 'autokey.json' : '');
+              let was = prefs.source;
+              if (!world && v.shots) {
+                if (d.raw === v) prefs.source = 'Raw';
+                else if (d.direction === v) prefs.source = 'Compiled';
+              }
+              try {
+                commit(d, { reframe: world, frame: F });
+              } catch (e) {
+                prefs.source = was;
+                throw e;
+              }
+            }
+            successful[i] = code.value;
+            setDraft(i, code.value);
+            toast('Applied successfully');
+          } catch (e) {
+            fail(e);
+          }
+        });
+      }
+      // Project commits reuse unchanged sets; no script runs on session recovery.
+      function commit(
+        d,
+        {
+          reset = false,
+          frame = reset ? 0 : F,
+          run = reset ? false : playing,
+          files = reset ? new Map() : registry,
+          reframe = false,
+          keep = false,
+        } = {},
+      ) {
+        let p = normalize(d),
+          built = [],
+          pngChanged = [...files].some(([k, v]) => /png$/i.test(k) && registry.get(k) !== v);
+        try {
+          for (let e of vals(p.worlds)) {
+            let old = P?.worlds[e.id];
+            if (old && !reset && !pngChanged && JSON.stringify(old.w) === JSON.stringify(e.w)) e.build = old.build;
+            else {
+              e.build = build(e, d, files);
+              built.push(e.build);
+            }
+            for (let msg of e.build.messages)
+              p.warnings.push({ msg, cat: 'World', severity: 'WARNING', id: '', f: 0, who: e.id });
+          }
+          for (let s of p.shots)
+            for (let def of [...vals(s.actors), ...vals(s.props)]) {
+              if (def.size && Array.isArray(def.size)) check(def.size, def.id + '.size');
+              if (def.tilt && !Array.isArray(def.tilt)) throw Error('Invalid tilt: ' + def.id);
+            }
+        } catch (e) {
+          built.forEach(dispose);
+          throw e;
+        }
+        scan++;
+        validating = false;
+        progress = '';
+        play(false);
+        cacheWorld = null;
+        let old = E?.build;
+        if (P) for (let e of vals(P.worlds)) if (e.build !== p.worlds[e.id]?.build) dispose(e.build);
+        src = d;
+        P = p;
+        registry = files;
+        issues = [...P.warnings];
+        if (!keep) {
+          overrides = obj();
+          camOverride = null;
+          edited.clear();
+        }
+        if (reset) {
+          selected = '';
+          hidden.clear();
+          if (audioURL) URL.revokeObjectURL(audioURL);
+          audioURL = null;
+          audio.removeAttribute('src');
+          audio.load();
+          liveURL = '';
+        }
+        S = null;
+        E = null;
+        old?.root.removeFromParent();
+        timeline();
+        evaluate(frame);
+        if (reset || reframe || old !== E.build) orient();
+        play(run);
+        successful[1] = json(E.w);
+        successful[2] = json(P.an.shots ? P.an : d.plan || {});
+        if (keep && !d.demo) delete drafts[2];
+        successful[3] ??= examples['Actor walking'];
+        if (tab === 4) issueList();
+        else if (tab === 5) noteList();
+        dirty = true;
+        if (
+          !d.demo &&
+          store('recovery', { project: d, frame: F, selected, studio: 1, prefs, notes, drafts, overrides, camOverride })
+        )
+          store('recoveryTime', Date.now());
+      }
+      function demo() {
+        let { d } = scriptData(demoCode);
+        d.demo = true;
+        commit(d, { reset: true, run: true });
+      }
+      function display() {
+        let a = [
+          'Helpers',
+          'Grid',
+          'Axes',
+          'Names',
+          'Boxes',
+          'Selection',
+          'Feet',
+          'Forward',
+          'Contact',
+          'Actor paths',
+          'Prop paths',
+          'Camera path',
+          'Camera marker',
+          'Frustum',
+          'Target',
+          'Keys',
+          'Film inset',
+          'Full redraw',
+          'POV arm',
+          'Safe',
+          'Thirds',
+          'Captions',
+          'Fog',
+          'Stats',
+        ];
+        modal(
+          'Viewport overlays',
+          kv('Render mode', sel('style', ['Textured', 'Solid Colors', 'Wireframe'], prefs.style)) +
+            kv('Sky', sel('sky', ['Auto', ...Object.keys(skies)], prefs.sky)) +
+            kv('Brightness', `<input id="light" type="range" min=".1" max="3" step=".1" value="${prefs.brightness}">`) +
+            div(
+              a
+                .map(
+                  (k, i) =>
+                    `<label><input type="checkbox" id="opt${i}" ${flags[k] ? 'checked' : ''}>${{ Safe: 'Safe zones', Thirds: 'Rule of thirds', Keys: 'Path keys', Stats: 'Performance', Contact: 'Ground contact' }[k] || k}</label>`,
+                )
+                .join(''),
+              'grid',
+            ),
+        );
+        function update() {
+          lighting();
+          helpers();
+          evaluate(F);
+          playUI();
+        }
+        a.forEach(
+          (k, i) =>
+            ($('opt' + i).onchange = (e) => {
+              flags[k] = e.target.checked;
+              update();
+            }),
+        );
+        for (let k of ['style', 'sky', 'light'])
+          $(k).oninput = (e) => {
+            prefs[k === 'light' ? 'brightness' : k] = k === 'light' ? +e.target.value : e.target.value;
+            update();
+          };
+      }
+      on('overlays', display);
+      on('views', () => {
+        let a = ['Focus', 'Whole', 'Reset', 'Top', 'Front', 'Side'];
+        modal(
+          'Orbit view',
+          div(
+            a
+              .map((t, i) => btn('orient' + i, t === 'Focus' ? 'Focus selection' : t === 'Whole' ? 'Frame environment' : t))
+              .join(''),
+            'grid',
+          ),
+        );
+        a.forEach((t, i) =>
+          on('orient' + i, () => {
+            mode('orbit');
+            orient(t);
+            close();
+          }),
+        );
+      });
+      function info() {
+        modal(
+          'Project compatibility',
+          `<pre>${esc(P.id)}\n${vals(P.worlds).length} sets · ${P.shots.length} shots · ${tc(P.n)}\n${vals(S.actors).length} actors · ${vals(S.props).length} props · ${E.build.count} blocks\n${E.build.hits} textures loaded · ${P.fps} fps\n${P.inclusive ? 'Inclusive' : 'Exclusive'} source ends → [start, end)\n${S.global ? 'Global' : 'Shot-local'} keys · ${P.an === src.raw ? 'Raw' : 'Compiled'} source\n\n✓ Position, visibility, timing, camera keys\n~ Rigs, poses, lighting, generated cameras, materials and collision bounds are approximations. Raw fill and box include both endpoints. Walk speed uses blocks/sec. Unrecognized fields are kept in project JSON, not necessarily rendered.\n\n${esc(P.warnings.map((w) => w.msg).join('\n'))}\n${esc(src.files?.join('\n'))}</pre>`,
+        );
+      }
+      on('report', info);
+      on('demoBtn', () => {
+        demo();
+        openTab(0);
+        toast('Demo reloaded');
+      });
+      on('settings', () => {
+        modal(
+          'Project settings',
+          kv('Keyframe timing', sel('timing', ['Auto', 'Shot Local', 'Global'], prefs.timing)) +
+            kv('End frame', sel('boundary', ['Auto', 'Exclusive', 'Inclusive'], prefs.boundary)) +
+            kv('Preferred source', sel('source', ['Compiled', 'Raw'], prefs.source)) +
+            kv('Audio offset (ms)', `<input type="number" id="offset" value="${prefs.offset}">`) +
+            `<small>${S.global ? 'Global' : 'Shot-local'} keys · ${P.inclusive ? 'Inclusive' : 'Exclusive'} shot ends · ${P.fps} FPS</small>` +
+            btn('setPrefs', 'Apply Settings', '', 'blue') +
+            btn('compat', 'Compatibility Report'),
+        );
+        on('compat', info);
+        on('setPrefs', () => {
+          let before = { ...prefs };
+          for (let k of ['timing', 'boundary', 'source', 'offset']) prefs[k] = k === 'offset' ? +$('offset').value : $(k).value;
+          try {
+            commit(src, { keep: true });
+            savePrefs();
+            close();
+          } catch (e) {
+            Object.assign(prefs, before);
+            close();
+            fail(e);
+          }
+        });
+      });
+      on('help', () =>
+        modal(
+          'Keyboard shortcuts',
+          `<pre>Space          Play / pause\n← / →          Step one frame\nShift + ← / →  Step 10 frames\n[ / ]          Previous / next shot\nHome / End     First / last frame\nC or Tab       Film / Orbit\nF              Flag issue\nG / L / B      Grid / labels / boxes\nH              Helpers\nV              Validate shot\nM              Maximize viewport\nNumpad .       Focus selection\nCtrl + Enter   Apply editor\nCtrl + S       Save session\nEsc            Close popup / exit maximize\n\nOrbit: drag to rotate, right-drag to pan,\nscroll to zoom. Double-click a tree row to focus.</pre>`,
+        ),
+      );
+      on('png', () => {
+        render();
+        let a = document.createElement('canvas'),
+          p = a.getContext('2d'),
+          { x, y, w, h } = controls.enabled ? { x: 0, y: 0, w: W, h: H } : filmRect,
+          k = R.getPixelRatio();
+        a.width = w * k;
+        a.height = h * k;
+        p.drawImage(R.domElement, x * k, y * k, w * k, h * k, 0, 0, a.width, a.height);
+        if (!controls.enabled) {
+          p.fillStyle = 'white';
+          p.textAlign = 'center';
+          p.font = 'bold 16px system-ui';
+          p.fillText($('caption').textContent, a.width / 2, a.height * 0.82, a.width * 0.9);
+          p.fillStyle = 'rgba(0,0,0,' + $('fade').style.opacity + ')';
+          p.fillRect(0, 0, a.width, a.height);
+        }
+        a.toBlob((b) => download(`${P.id}_shot${S.id}_frame${String(F).padStart(4, '0')}.png`, b));
+      });
+      async function saveTester() {
+        try {
+          let res = await fetch(location.href);
+          if (!res.ok) throw Error();
+          download('tester.html', await res.blob());
+        } catch {
+          toast('Use the original tester.html file when opened via file://.');
+        }
+      }
+      const session = () => ({
+        studio: 1,
+        project: src,
+        frame: F,
+        selected,
+        notes,
+        drafts,
+        prefs,
+        overrides,
+        camOverride,
+        orbit: capture(),
+      });
+      function save() {
+        toast(
+          store('session', session())
+            ? 'Session saved locally'
+            : 'Local storage unavailable or full. Export Session JSON instead.',
+        );
+      }
+      function restore(o) {
+        if (!o?.studio) throw Error('No valid session found');
+        Object.assign(prefs, o.prefs, { flags });
+        Object.assign(flags, o.prefs.flags);
+        commit(o.project, { reset: true, frame: o.frame });
+        drafts = o.drafts || {};
+        notes = o.notes || [];
+        overrides = o.overrides || obj();
+        camOverride = o.camOverride;
+        mode(prefs.mode);
+        if (o.orbit) {
+          orbit.position.fromArray(o.orbit.pos);
+          orbit.fov = o.orbit.fov;
+          controls.target.fromArray(o.orbit.look);
+          orbit.updateProjectionMatrix();
+          controls.update();
+        }
+        select(o.selected);
+        evaluate(F);
+        playUI();
+        toast('Session restored. Reselect audio and PNG files if needed.');
+      }
+      on('saveBtn', () => {
+        modal(
+          'Save & export',
+          btn('save', 'Save Session', 'save', 'blue') +
+            div(
+              btn('restore', 'Restore Session') +
+                btn('autoRestore', 'Recover Last Project') +
+                btn('remove', 'Clear Saved Session') +
+                btn('out', 'Export Session JSON') +
+                btn('in', 'Import Session JSON'),
+              'grid',
+            ) +
+            btn('download', 'Download Edited JSON', 'download') +
+            btn('copyFilm', 'Copy Film Camera JSON') +
+            btn('ai', 'Copy AI-ready Report', 'copy') +
+            (location.protocol !== 'file:' ? btn('testerDownload', 'Download tester.html', 'download') : '') +
+            `<small>Edited JSON includes source sets and applied keys. Session JSON also includes temporary overrides, drafts and notes, not media files.</small>`,
+        );
+        for (let [k, f] of entries({
+          ...(location.protocol !== 'file:' ? { testerDownload: saveTester } : {}),
+          save,
+          restore: () => restore(read('session')),
+          autoRestore: () => restore(read('recovery')),
+          remove: () => {
+            store('session', null);
+            store('recovery', null);
+            store('recoveryTime', null);
+            toast('Saved session cleared');
+          },
+          out: () => download(P.id + '.session.json', session()),
+          in: () => $('files').click(),
+          download: () => download(P.id + '.edited.json', src),
+          copyFilm: () => copy(capture(false)),
+          ai: () => copy(reportText()),
+        }))
+          on(k, () => {
+            close();
+            f();
+          });
+      });
+      let liveURL = '';
+      // Local file registry and HTTP loader
+      let replaceNext = false,
+        loading = false,
+        live = false,
+        networkStamp = '',
+        reportLog = [];
+      const pathOf = (f) => (f.webkitRelativePath || f.name).replaceAll('\\', '/'),
+        known = (p) => /\.(json|md|png|mp3|wav)$/i.test(p),
+        isWorld = (p) => /(^|\/)world\.json$|\.voxel\.json$/i.test(p),
+        projectPath = (p) => p.match(/^(.*?)(?:short\/(?:direction|plan)|anim\/(?:autokey|shots))\.json$/i)?.[1];
+      async function importSet(list, replace = false, reload = false) {
+        let found = list.filter(([p]) => known(p));
+        if (!found.length) throw Error('No supported JSON, PNG, audio or narration files found');
+        let roots = [...new Set(found.map(([p]) => projectPath(p)).filter(Boolean))];
+        if (roots.length > 1) {
+          modal('Choose project', roots.map((r, i) => btn('root' + i, esc(r))).join(''));
+          roots.forEach((r, i) =>
+            on('root' + i, () => {
+              close();
+              importSet(
+                found.filter(([p]) => p.startsWith(r)),
+                replace,
+                reload,
+              );
+            }),
+          );
+          return;
+        }
+        let fresh = replace || (src.demo && !reload && found.some(([p]) => /json$/i.test(p) && !/words.json$/i.test(p))),
+          d = fresh ? empty() : { ...src, worlds: { ...src.worlds }, paths: { ...src.paths }, files: [...src.files] },
+          files = fresh ? new Map() : new Map(registry),
+          track,
+          skipped = [],
+          world = false;
+        for (let [p, f] of found) {
+          files.set(p, f);
+          if (!d.files.includes(p)) d.files.push(p);
+          if (/\.(mp3|wav)$/i.test(p)) {
+            if (!track || /mix\.mp3$/i.test(p)) track = f;
+            continue;
+          }
+          if (/narration.md$/i.test(p)) d.narration = await f.text();
+          if (!/json$/i.test(p)) continue;
+          try {
+            let v = JSON.parse(await f.text());
+            if (v.studio) {
+              restore(v);
+              return;
+            }
+            if (
+              !isWorld(p) &&
+              !/(direction|plan|autokey|shots|words|session|edited)\.json$/i.test(p) &&
+              !v?.worlds &&
+              !v?.shots &&
+              !v?.blocks &&
+              !v?.ops &&
+              !v?.words &&
+              !Array.isArray(v)
+            ) {
+              skipped.push(p);
+              continue;
+            }
+            if (v?.blocks || v?.ops) world = true;
+            loadShape(d, v, p);
+          } catch (e) {
+            throw Error(p + ' → ' + e.message);
+          }
+        }
+        if (!fresh && track === registry.get(found.find(([, v]) => v === track)?.[0])) track = null;
+        commit(d, {
+          reset: fresh,
+          files,
+          frame: reload ? F : fresh ? 0 : F,
+          run: reload ? playing : fresh ? false : playing,
+          reframe: world && !reload,
+          keep: reload,
+        });
+        if (track) {
+          if (audioURL) URL.revokeObjectURL(audioURL);
+          audioURL = URL.createObjectURL(track);
+          audio.src = audioURL;
+          audio.onloadedmetadata = () => sync(true);
+          audio.onerror = () => toast('Unable to decode audio');
+        }
+        if (!reload) {
+          liveURL = '';
+          live = false;
+          if (tab === 1 || tab === 2) editor();
+          info();
+          $('dialogContent').insertAdjacentHTML(
+            'beforeend',
+            `<small>${found.length} files discovered. ${skipped.length ? 'Skipped: ' + esc(skipped.join(', ')) : ''} ${esc(reportLog.join(' · '))}</small>`,
+          );
+          reportLog = [];
+        } else toast('Changes loaded · frame ' + F);
+      }
+      function pick(input, replace) {
+        replaceNext = replace;
+        $(input).value = '';
+        $(input).click();
+      }
+      for (let input of ['files', 'folder'])
+        $(input).onchange = (e) => {
+          let a = Array.from(e.target.files).map((f) => [pathOf(f), f]);
+          if (a.length) importSet(a, replaceNext);
+        };
+      on('folderBtn', () => pick('folder', false));
+      on('filesBtn', () => {
+        modal(
+          'Project files',
+          btn('addFiles', 'Add Files', 'file-plus', 'blue') +
+            btn('replace', 'Replace Project', 'folder-open') +
+            btn('clearProject', 'Clear Project') +
+            btn('reload', 'Reload Demo', 'rotate-ccw') +
+            '<small>Drop folders or files anywhere. Add Files preserves compatible sets and tracks. First project import replaces the demo.</small>',
+        );
+        for (let [k, f] of entries({
+          addFiles: () => pick('files', false),
+          replace: () => pick('files', true),
+          clearProject: () => commit(empty(), { reset: true }),
+          reload: demo,
+        }))
+          on(k, () => {
+            close();
+            f();
+          });
+      });
+      async function enumerate(e, arr) {
+        if (e.isFile) {
+          let file = await new Promise((ok, no) => e.file(ok, no));
+          arr.push([e.fullPath.slice(1), file]);
+          return;
+        }
+        let reader = e.createReader();
+        while (true) {
+          let items = await new Promise((ok, no) => reader.readEntries(ok, no));
+          if (!items.length) break;
+          for (let child of items) await enumerate(child, arr);
+        }
+      }
+      document.ondragover = (e) => e.preventDefault();
+      document.ondrop = async (e) => {
+        e.preventDefault();
+        let items = Array.from(e.dataTransfer.items)
+            .map((x) => x.webkitGetAsEntry?.())
+            .filter(Boolean),
+          arr = [];
+        if (items.length) for (let x of items) await enumerate(x, arr);
+        else for (let f of e.dataTransfer.files) arr.push([pathOf(f), f]);
+        await importSet(arr);
+      };
+      async function requestProject(input, reload = false) {
+        if (loading) return;
+        loading = true;
+        try {
+          let base = new URL(input, location.href);
+          if (!/^https?:/.test(base.protocol))
+            throw Error('Serve tester.html over HTTP for relative URLs, or choose files locally.');
+          let direct = /\.json$/i.test(base.pathname);
+          if (!direct && !base.pathname.endsWith('/')) base.pathname += '/';
+          let files = [],
+            missing = [],
+            seen = new Set(),
+            signature = [],
+            sets = new Set();
+          let prefix = direct ? new URL('.', base) : base;
+          async function get(p, depth = 0) {
+            let url = new URL(p, prefix);
+            if (
+              url.origin !== prefix.origin ||
+              !url.pathname.startsWith(prefix.pathname) ||
+              seen.has(url.href) ||
+              depth > 8 ||
+              seen.size > 5000
+            )
+              return;
+            seen.add(url.href);
+            let res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) {
+              missing.push(p + ' ' + res.status);
+              return;
+            }
+            if (url.pathname.endsWith('/')) {
+              let doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+              for (let a of doc.querySelectorAll('a[href]')) {
+                let sub = a.getAttribute('href');
+                if (!sub || sub.startsWith('.') || sub.startsWith('?') || sub.startsWith('/')) continue;
+                let rel = p + sub;
+                if (/\/$/.test(rel) || known(rel)) await get(rel, depth + 1);
+              }
+              return;
+            }
+            let data = await res.arrayBuffer(),
+              key = decodeURIComponent(p),
+              file = new File([data], key.split('/').pop(), { type: res.headers.get('content-type') || '' });
+            if (/json$/i.test(p)) {
+              let text = await file.text();
+              if (/^\s*</.test(text)) {
+                missing.push(p);
+                return;
+              }
+              let o;
+              try {
+                o = JSON.parse(text);
+              } catch (e) {
+                throw Error(p + ' → ' + e.message);
+              }
+              for (let s of vals(o.shots)) if (s.set || s.environmentId) sets.add(s.set || s.environmentId);
+              if (o.textures)
+                for (let ref of vals(o.textures)) {
+                  let filename = ref.file || ref;
+                  if (typeof filename === 'string') await get(p.slice(0, p.lastIndexOf('/') + 1) + filename, depth + 1);
+                }
+            }
+            let hash = 0;
+            for (let v of new Uint8Array(data)) hash = (Math.imul(hash, 31) + v) | 0;
+            signature.push(key + ':' + hash);
+            files.push([
+              key,
+              reload && registry.get(key) && networkStamp.split('|').includes(key + ':' + hash) ? registry.get(key) : file,
+            ]);
+          }
+          await get(direct ? base.pathname.split('/').pop() : '');
+          if (!direct && !files.some(([p]) => /json$/i.test(p))) {
+            for (let f of [
+              'short/plan.json',
+              'short/direction.json',
+              'short/words.json',
+              'anim/autokey.json',
+              'anim/shots.json',
+              'audio/words.json',
+              'world.json',
+              'audio/mix.mp3',
+              'narration.md',
+            ])
+              await get(f);
+            for (let id of sets) {
+              await get(id + '/world.json');
+              await get('sets/' + id + '.voxel.json');
+            }
+          }
+          let sig = signature.sort().join('|');
+          if (!files.length) throw Error('No files found. ' + missing.join(', '));
+          if (reload && sig === networkStamp) return;
+          if (reload && networkStamp.split('|').some((x) => !files.some(([k]) => x.startsWith(k + ':'))))
+            throw Error('A project resource disappeared; keeping previous scene');
+          reportLog = missing;
+          await importSet(files, false, reload);
+          networkStamp = sig;
+          liveURL = input;
+        } catch (e) {
+          if (reload) txt('status', 'Reload failed: ' + e.message.slice(0, 38));
+          else fail(e);
+        } finally {
+          loading = false;
+        }
+      }
+      on('urlBtn', () => {
+        modal(
+          'Load local HTTP project',
+          `<input id="url" placeholder="./public/mc-preview/example/" value="${esc(liveURL)}"><label><input type="checkbox" id="watch" ${live ? 'checked' : ''}> Live Reload · every 5 seconds</label><small>Use a trusted local HTTP address. Directory listing support varies. file:// may block fetch; local file pickers still work.</small>` +
+            btn('fetch', 'Load Project', 'link', 'blue'),
+        );
+        $('watch').onchange = (e) => (live = e.target.checked);
+        on('fetch', async () => {
+          let s = $('url').value.trim(),
+            l = $('watch').checked;
+          if (!s) return;
+          close();
+          toast('Discovering files…');
+          await requestProject(s);
+          live = l;
+        });
+      });
+      setInterval(() => {
+        if (liveURL && live && !loading && !document.hidden) requestProject(liveURL, true);
+      }, 5000);
+      // Preflight operates on sampled data, without disturbing visible objects.
+      let filter = 'All',
+        progress = '',
+        validating = false;
+      const probe = new T.PerspectiveCamera(45, 9 / 16, 0.035, 400);
+      function validate(scope) {
+        play(false);
+        let token = ++scan,
+          work = [],
+          result = [...P.warnings],
+          last = new Map(),
+          interval = Math.max(1, prefs.interval || 5),
+          target = scope === 'Project' ? P.shots : [S],
+          checked = 0,
+          total = 0;
+        validating = true;
+        progress = 'Preparing…';
+        filter = 'All';
+        openTab(4);
+        for (let s of target) {
+          let set = new Set([0, s.b - s.a - 1]);
+          for (let tracks of [
+            s.cam,
+            ...vals(s.actors).map((x) => x.keys),
+            ...vals(s.props).map((x) => x.keys),
+            ...vals(s.acts),
+            ...vals(s.held),
+            s.shake,
+          ])
+            for (let k of tracks) {
+              for (let v of [k.f - 1, k.f, k.f + (k.len || 1) - 1, k.f + (k.len || 1)])
+                if (v >= 0 && v < s.b - s.a) set.add(Math.floor(v));
+            }
+          let keys = [...set].sort((a, b) => a - b);
+          work.push({ s, keys, i: 0, next: 0 });
+          total += scope === 'Frame' ? 1 : Math.ceil((s.b - s.a) / interval);
+        }
+        function audioIssue(msg, f = 0) {
+          result.push({ cat: 'Audio', severity: 'WARNING', f, id: shotAt(f).id, msg });
+        }
+        if (isFinite(audio.duration) && Math.abs(audio.duration + prefs.offset / 1000 - P.n / P.fps) > 1)
+          audioIssue(`Audio ${round(audio.duration)}s vs timeline ${round(P.n / P.fps)}s`);
+        P.words.forEach((w, i) => {
+          if (!(w.a >= 0 && w.b > w.a) || w.b > P.n / P.fps || w.b > audio.duration || w.a < P.words[i - 1]?.b)
+            audioIssue('Overlapping, out-of-range or invalid caption: ' + w.text, Math.floor(w.a * P.fps) || 0);
+        });
+        function inspect(s, f) {
+          let e = s.env,
+            { data, cam } = state(s, f),
+            prev = f > 0 ? state(s, f - 1) : null,
+            g = s.a + f;
+          function add(cat, who, msg, detail = '', severity = 'WARNING') {
+            let k = [s.id, who, msg].join('|'),
+              old = last.get(k);
+            if (old && g - old.end <= interval) {
+              old.end = g;
+              return;
+            }
+            let o = { cat, who, msg, detail, severity, f: g, end: g, id: s.id, local: f };
+            last.set(k, o);
+            result.push(o);
+          }
+          let cameraDetail = 'Position ' + jsonInline(cam.pos) + ' → ' + jsonInline(cam.look);
+          if (inside(e, cam.pos)) add('Camera', 'Film Camera', 'Camera inside a solid block', cameraDetail, 'ERROR');
+          if (dist(cam.pos, cam.look) < 0.01)
+            add('Camera', 'Film Camera', 'Camera target equals position', cameraDetail, 'ERROR');
+          if (!(cam.fov > 1 && cam.fov < 175)) add('Camera', 'Film Camera', 'Invalid FOV: ' + cam.fov, '', 'ERROR');
+          if (prev && dist(prev.cam.pos, cam.pos) > 1 && !s.cam.some((k) => k.f === f && k.cut))
+            add('Animation', 'Film Camera', 'Abrupt camera movement', cameraDetail);
+          if (vec(cam.pos).distanceTo(e.build.center) > Math.max(50, e.build.radius * 4))
+            add('Camera', 'Film Camera', 'Camera unusually far from set', cameraDetail);
+          setCamera(probe, cam);
+          let important = new Set([s.subject]);
+          for (let [id, acts] of entries(s.acts))
+            for (let a of acts)
+              if (a.f <= f && a.f + (a.len || 1) > f) {
+                important.add(id);
+                if (a.target) important.add(a.target);
+              }
+          for (let [who, o] of entries(data)) {
+            let d = s.actors[who] || s.props[who],
+              a = o.at,
+              [x, y, z] = a,
+              h = d.prop ? (d.size?.[1] ?? 0.7) : d.h * o.scale,
+              detail = 'Position ' + jsonInline(a);
+            if (o.hidden || d.from) continue;
+            if (!(o.scale > 0 && o.scale < 100)) add('Spatial', who, 'Invalid or extreme scale: ' + o.scale, detail, 'ERROR');
+            if (prev) {
+              let before = prev.data[who],
+                v = dist(a, before.at);
+              if (v * P.fps > 12 && !before.hidden)
+                add(
+                  'Animation',
+                  who,
+                  v > 1 ? 'Potential teleport' : 'Excessive speed',
+                  detail + ' · ' + round(v * P.fps) + ' blocks/s',
+                );
+              if (Math.abs(angle(before.facing, o.facing)) > 90) add('Animation', who, 'Abrupt facing change', detail);
+            }
+            let air =
+              (s.acts[who] || []).some((k) => /jump|fall|throw|tripped/i.test(k.kind) && f >= k.f && f <= k.f + k.len) ||
+              o.arc ||
+              /jump|fall|fly/i.test(o.gait);
+            if (!d.prop) {
+              let ground = support(e, a),
+                gap = y - ground;
+              if (!air && Math.abs(gap) > 0.085)
+                add(
+                  'Ground',
+                  who,
+                  gap < 0 ? 'Feet sinking into terrain' : 'Actor appears unsupported',
+                  detail +
+                    ' · ' +
+                    (isFinite(ground) ? `support Y ${round(ground)}, gap ${round(gap)}` : 'no nearby ground') +
+                    '. Check Y or intended airtime.',
+                );
+              let bounds = e.w.bounds || e.build.bounds;
+              if (e.build.count) {
+                let min = Array.isArray(bounds.min) ? vec(bounds.min) : bounds.min,
+                  max = Array.isArray(bounds.max) ? vec(bounds.max) : bounds.max;
+                if (x < min.x || x > max.x || z < min.z || z > max.z) add('Spatial', who, 'Outside environment bounds', detail);
+              }
+            }
+            let w = d.prop ? 0.22 : Math.min(0.3, h * 0.11);
+            if (
+              [
+                [-w, -w],
+                [w, w],
+                [w, -w],
+                [-w, w],
+                [0, 0],
+              ].some(([dx, dz]) =>
+                column(e, x + dx, z + dz).some(
+                  ({ min, max }) =>
+                    x + dx >= min.x &&
+                    x + dx <= max.x &&
+                    z + dz >= min.z &&
+                    z + dz <= max.z &&
+                    y + 0.065 < max.y &&
+                    y + h - 0.04 > min.y,
+                ),
+              )
+            )
+              add('Spatial', who, 'Possible solid intersection', detail + ' · check proxy footprint');
+            if (!important.has(who) || s.original.pov) continue;
+            let point = vec(a);
+            point.y += 0.66 * h;
+            let head = vec(a);
+            head.y += h;
+            let foot = vec(a).project(probe),
+              top = head.project(probe),
+              mid = point.clone().project(probe),
+              camSpace = point.clone().applyMatrix4(probe.matrixWorldInverse);
+            if (camSpace.z >= 0) add('Framing', who, 'Subject behind camera', detail);
+            else if (Math.abs(mid.x) > 1 || Math.abs(mid.y) > 1)
+              add('Framing', who, 'Subject or action outside film frame', detail);
+            else {
+              if (top.y > 1.03) add('Framing', who, 'Possible head crop', detail, 'INFO');
+              if (s.type === 'wide' && foot.y < -1) add('Framing', who, 'Feet cropped in wide shot', detail, 'INFO');
+              if (Math.abs(top.y - foot.y) < 0.12) add('Framing', who, 'Subject appears very small', detail, 'INFO');
+              let len = point.distanceTo(probe.position),
+                steps = Math.min(140, Math.ceil(len * 4));
+              for (let j = 1; j < steps - 1; j++) {
+                let p = probe.position.clone().lerp(point, j / steps);
+                if (inside(e, p.toArray())) {
+                  add(
+                    'Framing',
+                    who,
+                    j === 1 ? 'Camera near geometry' : 'Potential obstruction',
+                    detail + ' · block near ' + jsonInline(p.toArray()),
+                  );
+                  break;
+                }
+              }
+            }
+          }
+        }
+        function batch() {
+          if (token !== scan) return;
+          let now = performance.now();
+          while (work.length && performance.now() - now < 12) {
+            let item = work[0],
+              { s, keys } = item;
+            if (scope === 'Frame') {
+              inspect(s, L);
+              work.shift();
+              continue;
+            }
+            let f = Math.min(item.next, keys[item.i] ?? Infinity);
+            if (f >= s.b - s.a) {
+              work.shift();
+              continue;
+            }
+            if (item.next === f) {
+              item.next += interval;
+              checked++;
+            }
+            if (f === keys[item.i]) item.i++;
+            inspect(s, f);
+          }
+          progress = `Validating ${Math.floor((100 * checked) / total)}%`;
+          txt('progress', progress);
+          if (work.length) setTimeout(batch, 0);
+          else {
+            validating = false;
+            progress = `${scope} checked · ${result.length} findings`;
+            issues = result.sort((a, b) => a.f - b.f);
+            markers();
+            if (tab === 4) issueList();
+            toast(progress);
+          }
+        }
+        batch();
+      }
+      const jsonInline = (a) => '[' + a.map(round).join(', ') + ']';
+      function markers() {
+        let all = [...issues, ...notes.filter((n) => !n.resolved && n.project === P.id)];
+        $('warnings').innerHTML =
+          icon('triangle-alert', '#efb75f') + issues.filter((i) => i.severity !== 'INFO').length + ' warnings / errors';
+        $('marks').replaceChildren();
+        for (let issue of all.slice(0, 500)) {
+          let m = document.createElement('button');
+          m.title = issue.msg;
+          m.className = 'mark';
+          m.style.left = `calc(${100 * clamp(issue.f / Math.max(P.n - 1, 1), 0, 1)}% - 5px)`;
+          m.style.background = issue.severity === 'ERROR' ? '#f35d60' : issue.severity === 'INFO' ? '#70bbff' : '#ffbf56';
+          m.onclick = () => visit(issue);
+          $('marks').append(m);
+        }
+      }
+      function visit(i) {
+        seek(i.f);
+        if (i.who && (rigs[i.who] || i.who === 'Film Camera')) {
+          selected = i.who;
+          tree();
+          if (tab === 0) inspector();
+          if (rigs[selected]) {
+            flags.Selection = true;
+            helpers();
+            dirty = true;
+          } else mode('film');
+        }
+        toast(describe(i));
+      }
+      function describe(i) {
+        let local = i.local ?? i.f - shotAt(i.f).a;
+        return `${i.severity || 'NOTE'} · ${i.cat || 'Manual'} · Shot ${i.id || '—'} · Global f=${i.f}${i.end > i.f ? '–' + i.end : ''} · Local f=${local}\n${i.who ? i.who + ': ' : ''}${i.msg}${i.detail ? '\n' + i.detail : ''}${i.resolved ? ' [Resolved]' : ''}`;
+      }
+      function reportText(include = true) {
+        return `PROJECT: ${P.id}\nFPS: ${P.fps} | Frames: ${P.n} | Shots: ${P.shots.length}\nSOURCE FILES: ${src.files.join(', ') || 'Generated or pasted JSON'}\nPREVIEW VALIDATION REPORT — heuristic checks only\n${progress}\n\n${issues.map((x, i) => i + 1 + '. ' + describe(x)).join('\n\n')}${
+          include
+            ? '\n\nMANUAL NOTES:\n' +
+              notes
+                .filter((n) => n.project === P.id)
+                .map(describe)
+                .join('\n')
+            : ''
+        }\n\nREQUEST: Correct affected scene or animation data while preserving unaffected shots, narration timing and project conventions. Verify approximate poses and framing in the final renderer.`;
+      }
+      function issueList() {
+        panelHTML(
+          div(
+            btn('full', 'Validate Entire Project', 'shield-check', 'blue') +
+              div(btn('one', 'Current Frame') + btn('shot', 'Current Shot'), 'wrap') +
+              kv('Sample every N frames', `<input id="interval" type="number" min="1" value="${prefs.interval}">`) +
+              `<small id="progress">${esc(progress || 'Heuristic preview only — not a render guarantee.')}</small>` +
+              (validating ? btn('cancel', 'Cancel validation') : '') +
+              sel('filter', ['All', 'Errors', 'Warnings', 'Current shot', 'Selected actor'], filter) +
+              btn('reportBtn', 'Copy Validation Report', 'copy') +
+              btn('combined', 'AI-ready Report', 'notebook-pen'),
+          ) + '<div id="list"></div>',
+        );
+        on('full', () => validate('Project'));
+        on('one', () => validate('Frame'));
+        on('shot', () => validate('Shot'));
+        if (validating)
+          on('cancel', () => {
+            scan++;
+            progress = 'Cancelled';
+            validating = false;
+            issueList();
+          });
+        on('combined', () => copy(reportText()));
+        on('reportBtn', () => copy(reportText(false)));
+        $('interval').onchange = (e) => {
+          prefs.interval = clamp(Math.round(+e.target.value), 1, 10000);
+          savePrefs();
+        };
+        $('filter').onchange = (e) => {
+          filter = e.target.value;
+          issueList();
+        };
+        let list = issues.filter(
+          (x) =>
+            filter === 'All' ||
+            (filter === 'Errors' && x.severity === 'ERROR') ||
+            (filter === 'Warnings' && x.severity === 'WARNING') ||
+            (filter === 'Current shot' && x.id === S.id) ||
+            (filter === 'Selected actor' && x.who === selected),
+        );
+        for (let x of list) {
+          let b = document.createElement('div');
+          b.className = 'issue pad';
+          b.innerHTML = `<small style="color:${x.severity === 'INFO' ? '#87baff' : x.severity === 'ERROR' ? '#ff777b' : '#f6bc58'}">${esc(describe(x).split('\n')[0])}</small><br>${esc(x.who)} ${esc(x.msg)}<br><small>${esc(x.detail)}</small>`;
+          b.onclick = () => visit(x);
+          $('list').append(b);
+        }
+        if (!list.length) $('list').innerHTML = div('No findings in this list.', 'pad mut');
+      }
+      on('warnings', () => openTab(4));
+      on('validate', () => validate('Project'));
+      function flag(old) {
+        play(false);
+        let note = old || {
+          id: S.id,
+          f: F,
+          local: L,
+          who: selected,
+          project: P.id,
+          detail: rigs[selected] ? JSON.stringify(actorKey()) : JSON.stringify(capture(false)),
+        };
+        modal(
+          'Flag issue · Shot ' + note.id + ' · Frame ' + note.f,
+          `<small>${esc(note.who)} · Local ${note.local}</small><textarea rows="5" id="comment" placeholder="Describe the problem…">${esc(note.msg)}</textarea>` +
+            btn('addNote', 'Save Note', 'flag', 'blue'),
+        );
+        $('comment').focus();
+        on('addNote', () => {
+          if (!$('comment').value.trim()) return;
+          note.msg = $('comment').value.trim();
+          if (!old) notes.push(note);
+          close();
+          store('notes', notes);
+          markers();
+          openTab(5);
+        });
+      }
+      on('flag', () => flag());
+      function noteList() {
+        let list = notes.filter((n) => n.project === P.id);
+        panelHTML(
+          div(
+            btn('new', 'Flag Issue', 'flag', 'blue') +
+              btn('allNotes', 'Copy All Notes', 'copy') +
+              btn('both', 'Copy AI-ready Report', 'copy') +
+              btn('export', 'Export Report', 'download') +
+              (src.narration ? `<details><summary>Narration</summary><pre>${esc(src.narration)}</pre></details>` : ''),
+          ) +
+            list
+              .map((n, i) =>
+                div(
+                  `<div id="note${i}" class="issue"><small>${n.resolved ? 'Resolved · ' : ''}Shot ${esc(n.id)} · f ${n.f} · ${esc(n.who)}</small><br>${esc(n.msg)}</div>` +
+                    div(
+                      ['Edit', 'Copy', n.resolved ? 'Reopen' : 'Resolve', 'Delete']
+                        .map((t, j) => btn('n' + i + '-' + j, t))
+                        .join(''),
+                      'wrap',
+                    ),
+                ),
+              )
+              .join(''),
+        );
+        on('new', () => flag());
+        on('allNotes', () => copy(list.map(describe).join('\n\n')));
+        on('both', () => copy(reportText()));
+        on('export', () => download(P.id + '-report.txt', reportText()));
+        list.forEach((n, i) => {
+          on('note' + i, () => visit(n));
+          [
+            () => flag(n),
+            () => copy(describe(n)),
+            () => (n.resolved = !n.resolved),
+            () => notes.splice(notes.indexOf(n), 1),
+          ].forEach((f, j) =>
+            on('n' + i + '-' + j, () => {
+              f();
+              if (j > 1) {
+                store('notes', notes);
+                noteList();
+                markers();
+              }
+            }),
+          );
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if ($('modal').open) return;
+        let k = e.key.toLowerCase();
+        if (e.ctrlKey || e.metaKey) {
+          if (k === 's') {
+            e.preventDefault();
+            save();
+          }
+          if (k === 'enter' && $('apply')) {
+            e.preventDefault();
+            $('apply').click();
+          }
+          return;
+        }
+        if (e.target.matches('textarea,input,select,[contenteditable]')) return;
+        let delta = e.shiftKey ? 10 : 1,
+          fn = {
+            ' ': toggle,
+            arrowleft: () => seek(F - delta),
+            arrowright: () => seek(F + delta),
+            '[': () => jump(-1),
+            ']': () => jump(1),
+            c: () => mode(controls.enabled ? 'film' : 'orbit'),
+            tab: () => mode(controls.enabled ? 'film' : 'orbit'),
+            f: () => flag(),
+            v: () => validate('Shot'),
+            home: () => seek(0),
+            end: () => seek(P.n - 1),
+            m: () => $('max').click(),
+            escape: () => document.body.classList.remove('max'),
+          }[k];
+        if (e.code === 'NumpadDecimal')
+          fn = () => {
+            mode('orbit');
+            orient('Focus');
+          };
+        let opt = { g: 'Grid', l: 'Names', b: 'Boxes', h: 'Helpers' }[k];
+        if (opt)
+          fn = () => {
+            flags[opt] = !flags[opt];
+            helpers();
+            savePrefs();
+            dirty = true;
+          };
+        if (fn) {
+          e.preventDefault();
+          fn();
+        }
+      });
+      if (innerWidth <= 880) {
+        fold('left', true);
+        fold('right', true);
+      }
+      resize();
+      new ResizeObserver(resize).observe(view);
+      mode(prefs.mode);
+      playUI();
+      const queryProject = new URLSearchParams(location.search).get('project');
+      if (queryProject) {
+        live = new URLSearchParams(location.search).get('watch') === '1';
+        requestProject(queryProject);
+      } else demo();
+      render();
+      start = performance.now();
+      show('boot', false);
+      requestAnimationFrame(tick);
+      if (read('recoveryTime', 0)) toast('Previous project available under Save → Recover Last Project');
+    </script>
+  </body>
+</html>

@@ -46,6 +46,7 @@ npm run check:itt -- projects/<slug>/narration.md
 python3 scripts/test_direction.py
 npm run typecheck
 python3 scripts/preflight.py <slug> --strict
+npm run tester -- <slug>   # instant WebGL 3D pre-flight (tools/tester/tester.html; add --raw / --watch)
 npm run ship -- <CompId>   # once staged + smoke audit + review.md exist
 
 # Plan-first mini-worker (0-RPM status check + fallback exit 4 = do it yourself)
@@ -75,3 +76,4 @@ For rendering, push to `main` and dispatch `.github/workflows/render-chunked-tts
 | Pre-render Qwen critic / `CRITIC_OFFLINE` outage fallback | [docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md), `scripts/nim_critic.py` |
 | Mini-worker usage & RPM limits | [skills/mini-worker/SKILL.md](skills/mini-worker/SKILL.md), [DIRECTOR-WORKER-WORKFLOW.md](docs/retention/DIRECTOR-WORKER-WORKFLOW.md) |
 | Final QA before shipping | [FINAL_QUALITY_ASSURANCE.md](standards/FINAL_QUALITY_ASSURANCE.md) |
+| Instant 3D pre-flight preview (no CI wait) | `npm run tester -- <slug>`, [tools/tester/tester.html](tools/tester/tester.html), [scripts/tester.py](scripts/tester.py) |
