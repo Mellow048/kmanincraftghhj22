@@ -681,18 +681,18 @@ def build_autokey(proj_dir: Path) -> None:
             ],
         },
     )
-    # [24] Slow natural crouchRun stealth-walk behind oak trunk (zero rushing, zero frozen pose!)
+    # [24] Upright sprint behind oak trunk (owner request: run cleanly instead of awkward duck/crouchRun!)
     sb.add_shot(
         "24", set_name="village-tree-night", subject="hero", shot="follow_rear",
-        card="hide: skeleton crouch-walks smoothly (natural crouchRun pace, zero rushing!) behind oak trunk then checks cautiously",
+        card="hide: skeleton sprints upright behind the oak trunk then does a quick cautious double-take",
         figs={
-            "hero": run_path(["prev", [-6.6, 0.0, 4.2], [-6.8, 0.0, 1.8], VP["tree_hide"]], speed=0.11, facing=0),
+            "hero": run_path(["prev", [-6.6, 0.0, 4.2], [-6.8, 0.0, 1.8], VP["tree_hide"]], speed=0.13, facing=0),
             "dog": {"at": "prev", "facing": 40},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
             "golem": walk_path(["prev", [2.6, 0.0, 6.4]], speed=0.09, facing=90),
         },
         acts={
-            "hero": [{"kind": "crouchRun", "f": 0, "len": 58, "crouch": 0.90}, {"kind": "duck", "f": 54, "len": 999}, {"kind": "doubleTake", "f": 58, "len": 20}],
+            "hero": [{"kind": "doubleTake", "f": 52, "len": 20}],
             "dog": [{"kind": "nod", "f": 4, "n": 1}],
             "v1": [{"kind": "bounce", "f": 0, "len": 34}], "v2": [{"kind": "bounce", "f": 4, "len": 34}],
             "p1": [{"kind": "nod", "f": 2, "n": 2}], "p2": [{"kind": "nod", "f": 6, "n": 2}],

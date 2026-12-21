@@ -33,7 +33,7 @@
 - [21] (`sheet_18.png`–`sheet_19.png`, `f=1372,1392`): PASS — Festive party dancing continues behind as golem begins patrolling west across plaza.
 - [22] (`sheet_19.png`–`sheet_20.png`, `f=1445,1476,1487,1495`): PASS — Skeleton physically face-plants forward on the dirt path (`"DROPPED"` / `"HIS"`) right in frame as the real Minecraft wooden chest pops wide open and spills bones.
 - [23] (`sheet_20.png`–`sheet_21.png`, `f=1514,1516,1518,1542`): PASS — Golem snaps around toward the sound with crisp red `?` alert overhead.
-- [24] (`sheet_21.png`–`sheet_22.png`, `f=1578,1580,1582,1610`): PASS — Grounded `duck` crouch with feet on grass behind oak trunk and bush hedge; zero sinking and zero yellow glow.
+- [24] (`sheet_21.png`–`sheet_22.png`, `f=1578,1580,1582,1610`): PASS — Upright sprint behind oak trunk (`run`, no awkward crouch/duck) followed by a quick `doubleTake`; feet grounded on grass behind trunk and hedge.
 - [25] (`sheet_22.png`–`sheet_23.png`, `f=1677,1740`): PASS — Menacing low angle: golem steps cleanly past lantern-lit hedge corner peeking around oak trunk.
 - [26] (`sheet_23.png`, `f=1771,1776`): PASS — True golem first-person POV with iron hand in bottom-right looking at empty grass on `"NOTHING"`.
 - [27] (`sheet_24.png`, `f=1796,1814`): PASS — True golem first-person POV with iron hand looking down at the real open wooden chest overflowing with bones.

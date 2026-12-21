@@ -6162,7 +6162,7 @@
        ]
       ],
       "start": 0,
-      "speed": 0.11
+      "speed": 0.13
      },
      "facing": 0.0,
      "gait": "run",
@@ -6236,19 +6236,8 @@
    "acts": {
     "hero": [
      {
-      "kind": "crouchRun",
-      "f": 0,
-      "len": 58,
-      "crouch": 0.9
-     },
-     {
-      "kind": "duck",
-      "f": 54,
-      "len": 999
-     },
-     {
       "kind": "doubleTake",
-      "f": 58,
+      "f": 52,
       "len": 20
      }
     ],
