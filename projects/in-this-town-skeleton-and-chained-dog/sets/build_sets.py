@@ -318,9 +318,9 @@ def build_sets(proj_dir: Path) -> None:
         },
         "dawn": ds_spots,
     }
-    shot_ids = [f"{i:02d}" for i in range(1, 41)]
+    shot_ids = [f"{i:02d}" for i in range(1, 42)]
     shot_sets = {}
-    for i in range(1, 41):
+    for i in range(1, 42):
         sid = f"{i:02d}"
         if i <= 3:
             shot_sets[sid] = "cave-mouth-night"

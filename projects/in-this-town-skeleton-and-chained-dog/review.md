@@ -1,6 +1,6 @@
-# Review — `in-this-town-skeleton-and-chained-dog` (V2 40-Shot Final)
+# Review — `in-this-town-skeleton-and-chained-dog` (V4 41-Shot Rework)
 
-**Status:** `APPROVED` — V3 40-shot rework approved for direct MP4 render per explicit owner instruction (`2026-12-21T14:43+08:00`) on commit `69166772`: (1) organic rocky cavern w/ deepslate/cobble/mossy/coal_ore, stalactites, vertical blue waterfall + pool, opening NORTH onto glowing 3-house village on Frame 0 (`[01]`); (2) skeleton steps out cave lip centered under `NightSky` (`420` stars + square moon) in `[02]`; (3) over-the-shoulder reveal down at glowing village (`[03]`); (4) FULL solid privacy wall (`x=0..1, z=-3..3, y=0..3`) separating west oak-grove dog corner from loud east party plaza (`[04]`–`[35]`); (5) fixed 5 `DEAD_ACT_PRESENT`/`HOLD` (`9c2f39d7`) → real `reach` acts (`[11]`, `[18]`, `[21]`, `[30]`, `[31]`); (6) 8-bone packed/overflowing chests (`[17]`, `[27]`), wall-clear golem sightline (`[19]`), corner-clear crowd POV (`[34]`), `preflight.py --strict` `0 FAIL, 1 WARN`, `npm run typecheck` `0 errors`.
+**Status:** `APPROVED` — V4 rework implementing every owner fix (`[01]` front wide cave -> cut at `@until` to village reveal; `[04]`/`[24]` real `crouchRun` walk before `duck`; `[07]`/`[08]` skeleton knocked & lying flat reaching for bow; `[09]` laying-down skeleton POV at `"Then"` w/ bone arm on right; `[12]` dog physically hopping in 360° circle around bone; `[18]`/`[21]` pixel-locked `lift` chest carry w/ `inOut` matched keyframes; `[19]`–`[28]` distinct golem acting w/ zero walk->stop->head reuse; `[22]` full skeleton POV running w/ chest -> trip -> stay in POV; `[23]` cut to lying skeleton -> crash-zoom golem stomp/doubleTake/golemSmash; `[25]` true golem 1st-person POV footsteps & peek; `[41]` new line `"Now he has someone again."` + `tail: 75` & slow 2.17s `fadeBlack`; music raised from `-16` to `-10 dB` with sad track lifted to `0`). Run `audit_only=true` first to visually verify every reworked shot on fresh smoke sheets before final render.
 
 ## Earned Ending Ledger
 - **premise:** A lonely skeleton leaves his cave at night, spots a festive village party, and gets ambushed by a hungry dog chained to an oak tree.
@@ -49,7 +49,8 @@
 - [37] (`sheet_31.png`, `f=2373`): PASS — Medium shot on bare oak trunk bathed in sunrise fog where the leash used to hang.
 - [38] (`sheet_31.png`, `f=2421,2428`): PASS — Close-up: coiled empty lead snaps off the bare trunk and drops to the dirt path (`"GONE"`).
 - [39] (`sheet_31.png`–`sheet_32.png`, `f=2451,2455,2484`): PASS — Cut back to the warm torch-lit stone-brick cave room: dog on red/gold wool mat happily eating bones from its wooden bowl.
-- [40] (`50709879346`, `sheet_32.png`–`sheet_33.png`, `f=2527,2531,2569`): PASS — Smooth pan LEFT reveals the skeleton sitting warmly lit in FULL unobstructed view right beside the glowing lantern-and-cake oak table.
+- [40] (`50709879346`, `sheet_32.png`–`sheet_33.png`, `f=2527,2531,2569`): PASS — Smooth pan LEFT reveals the skeleton sitting warmly lit in FULL unobstructed view right beside the glowing lantern-and-cake oak table (early `fadeBlack` moved to `[41]`).
+- [41] (`DRAFT — verify on V4 CI smoke audit`): Wide warm cave closing frame (`"Now he has someone again."`) holding skeleton, table, and dog at bowl, then fading slowly to black over `65f` (`2.17s`) during `tail: 75`.
 
 ## Kept WARNs
 - `preflight.py`: `0` geometry/chest/block FAILs; non-blocking scene-reuse / inert-background advisories kept intentionally for cohesive tree-corner staging and dramatic stillness.
