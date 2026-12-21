@@ -731,54 +731,48 @@
     {
       "cue": "25",
       "sfx": "stamp",
-      "trim": 2,
+      "trim": 0,
       "word": "sign"
     },
     {
       "cue": "25",
       "sfx": "power_up",
-      "trim": 0,
+      "trim": -4,
       "word": "changed"
     },
     {
       "cue": "25",
       "sfx": "ding",
-      "trim": 0,
-      "word": "open"
-    },
-    {
-      "cue": "25",
-      "sfx": "bell",
-      "trim": -2,
+      "trim": -3,
       "word": "open"
     },
     {
       "cue": "26",
       "sfx": "whoosh",
-      "trim": 0
+      "trim": 2
     },
     {
       "cue": "26",
       "sfx": "ding",
-      "trim": 2,
+      "trim": 1,
       "word": "subscribe"
     },
     {
       "cue": "26",
       "sfx": "chime",
-      "trim": 2,
+      "trim": 0,
       "word": "friend"
     },
     {
       "cue": "26",
       "sfx": "pop",
-      "trim": 2,
+      "trim": 1,
       "word": "too"
     },
     {
       "cue": "26",
       "sfx": "sparkle",
-      "trim": 2,
+      "trim": 0,
       "word": "too"
     }
   ]
