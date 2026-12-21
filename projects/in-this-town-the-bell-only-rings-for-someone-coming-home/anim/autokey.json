@@ -108,30 +108,6 @@
       "fovTo": 60,
       "min_d": 9.0,
       "headroom": 0.22
-     },
-     {
-      "shot": "three_quarter",
-      "subject": {
-       "at": [
-        -1.9,
-        2.0,
-        -2.9
-       ],
-       "h": 3.4,
-       "facing": 0.0,
-       "w": 2.4
-      },
-      "start": "@bell",
-      "end": "end",
-      "azimuth": -10,
-      "azimuthTo": -2,
-      "elevation": 7,
-      "elevationTo": 4,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 4.2,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -347,30 +323,6 @@
       "fovTo": 54,
       "min_d": 8.4,
       "headroom": 0.22
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        -1.8,
-        2.6,
-        -3.0
-       ],
-       "h": 5.8,
-       "facing": 0.0,
-       "w": 4.6
-      },
-      "start": "@hangs",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": 2,
-      "elevation": 2,
-      "elevationTo": 4,
-      "fov": 60,
-      "fovTo": 58,
-      "min_d": 8.8,
-      "headroom": 0.22,
-      "move": "cut"
      }
     ]
    },
@@ -567,21 +519,6 @@
       "fovTo": 60,
       "min_d": 4.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "medium",
-      "subject": "two:dad,hero",
-      "start": "@only",
-      "end": "end",
-      "azimuth": -8,
-      "azimuthTo": 4,
-      "elevation": 7,
-      "elevationTo": 4,
-      "fov": 60,
-      "fovTo": 56,
-      "min_d": 4.8,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -730,30 +667,6 @@
       "fovTo": 60,
       "min_d": 5.4,
       "headroom": 0.2
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        2.8,
-        1.15,
-        2.8
-       ],
-       "h": 2.4,
-       "facing": 0.0,
-       "w": 5.0
-      },
-      "start": "@Then",
-      "end": "end",
-      "azimuth": -8,
-      "azimuthTo": 2,
-      "elevation": 8,
-      "elevationTo": 5,
-      "fov": 62,
-      "fovTo": 58,
-      "min_d": 6.2,
-      "headroom": 0.22,
-      "move": "cut"
      }
     ]
    },
@@ -1071,30 +984,6 @@
       "fovTo": 54,
       "min_d": 4.2,
       "headroom": 0.2
-     },
-     {
-      "shot": "low_angle",
-      "subject": {
-       "at": [
-        -1.75,
-        1.15,
-        -2.8
-       ],
-       "h": 2.2,
-       "facing": 0.0,
-       "w": 1.8
-      },
-      "start": "@pull",
-      "end": "end",
-      "azimuth": -12,
-      "azimuthTo": -4,
-      "elevation": 4,
-      "elevationTo": 2,
-      "fov": 52,
-      "fovTo": 48,
-      "min_d": 3.6,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -1352,30 +1241,6 @@
       "fovTo": 56,
       "min_d": 8.2,
       "headroom": 0.22
-     },
-     {
-      "shot": "medium",
-      "subject": {
-       "at": [
-        -1.8,
-        1.8,
-        -2.9
-       ],
-       "h": 3.2,
-       "facing": 0.0,
-       "w": 2.4
-      },
-      "start": "@slack",
-      "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 0,
-      "elevation": 6,
-      "elevationTo": 4,
-      "fov": 54,
-      "fovTo": 50,
-      "min_d": 4.2,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -1619,21 +1484,6 @@
       "fovTo": 60,
       "min_d": 4.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "medium",
-      "subject": "two:dad,hero",
-      "start": "@comes",
-      "end": "end",
-      "azimuth": -4,
-      "azimuthTo": 6,
-      "elevation": 7,
-      "elevationTo": 4,
-      "fov": 60,
-      "fovTo": 56,
-      "min_d": 4.8,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -1776,21 +1626,6 @@
       "fovTo": 58,
       "min_d": 4.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "three_quarter",
-      "subject": "two:dad,hero",
-      "start": "@town",
-      "end": "end",
-      "azimuth": 6,
-      "azimuthTo": -2,
-      "elevation": 6,
-      "elevationTo": 4,
-      "fov": 58,
-      "fovTo": 54,
-      "min_d": 4.8,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -1957,30 +1792,6 @@
       "fovTo": 56,
       "min_d": 8.4,
       "headroom": 0.22
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        -1.8,
-        2.4,
-        -2.9
-       ],
-       "h": 5.2,
-       "facing": 0.0,
-       "w": 4.4
-      },
-      "start": "@silent",
-      "end": "end",
-      "azimuth": 6,
-      "azimuthTo": 2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 58,
-      "fovTo": 54,
-      "min_d": 8.4,
-      "headroom": 0.22,
-      "move": "cut"
      }
     ]
    },
@@ -2198,21 +2009,6 @@
       "fovTo": 54,
       "min_d": 3.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "closeup",
-      "subject": "hero",
-      "start": "@wish",
-      "end": "end",
-      "azimuth": 78,
-      "azimuthTo": 70,
-      "elevation": 7,
-      "elevationTo": 4,
-      "fov": 54,
-      "fovTo": 50,
-      "min_d": 3.4,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -2350,69 +2146,36 @@
     "shot": "wide",
     "subject": {
      "at": [
-      1.2,
-      3.2,
-      -1.6
+      1.8,
+      0.0,
+      3.1
      ],
-     "h": 5.6,
-     "facing": 0.0,
-     "w": 8.2
+     "facing": 0,
+     "h": 2.2,
+     "min_d": 6.6
     },
     "headroom": 0.2,
-    "azimuth": 4,
-    "azimuthTo": -6,
+    "azimuth": 152,
+    "azimuthTo": 142,
     "elevation": 2,
-    "elevationTo": -3,
+    "elevationTo": 0,
     "fov": 64,
     "fovTo": 68,
-    "min_d": 9.0,
+    "min_d": 6.6,
     "shots": [
      {
       "shot": "wide",
-      "subject": {
-       "at": [
-        1.2,
-        3.2,
-        -1.6
-       ],
-       "h": 5.6,
-       "facing": 0.0,
-       "w": 8.0
-      },
+      "subject": "hero",
       "start": 0,
       "end": "@whole",
-      "azimuth": 4,
-      "azimuthTo": -6,
+      "azimuth": 152,
+      "azimuthTo": 142,
       "elevation": 2,
-      "elevationTo": -3,
+      "elevationTo": 0,
       "fov": 64,
       "fovTo": 68,
-      "min_d": 9.0,
+      "min_d": 6.6,
       "headroom": 0.2
-     },
-     {
-      "shot": "high_angle",
-      "subject": {
-       "at": [
-        1.0,
-        2.8,
-        -1.2
-       ],
-       "h": 5.8,
-       "facing": 0.0,
-       "w": 8.6
-      },
-      "start": "@whole",
-      "end": "end",
-      "azimuth": -10,
-      "azimuthTo": 2,
-      "elevation": 6,
-      "elevationTo": 2,
-      "fov": 62,
-      "fovTo": 58,
-      "min_d": 9.5,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -2499,12 +2262,7 @@
    "compose": {
     "see": [
      {
-      "at": [
-       1.2,
-       3.2,
-       -1.6
-      ],
-      "name": "target",
+      "id": "hero",
       "f": [
        0,
        "@whole"
@@ -2518,16 +2276,7 @@
    "set": "square-storm",
    "cam": {
     "shot": "medium",
-    "subject": {
-     "at": [
-      3.8,
-      1.9,
-      -0.6
-     ],
-     "h": 3.1,
-     "facing": 0.0,
-     "w": 5.0
-    },
+    "subject": "hero",
     "headroom": 0.2,
     "azimuth": -10,
     "azimuthTo": 2,
@@ -2535,20 +2284,11 @@
     "elevationTo": 5,
     "fov": 62,
     "fovTo": 58,
-    "min_d": 6.0,
+    "min_d": 4.6,
     "shots": [
      {
       "shot": "medium",
-      "subject": {
-       "at": [
-        3.8,
-        1.9,
-        -0.6
-       ],
-       "h": 3.2,
-       "facing": 0.0,
-       "w": 5.0
-      },
+      "subject": "hero",
       "start": 0,
       "end": "@thunder",
       "azimuth": -10,
@@ -2557,32 +2297,8 @@
       "elevationTo": 5,
       "fov": 62,
       "fovTo": 58,
-      "min_d": 6.0,
+      "min_d": 4.6,
       "headroom": 0.2
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        2.8,
-        2.2,
-        -0.2
-       ],
-       "h": 3.8,
-       "facing": 0.0,
-       "w": 6.2
-      },
-      "start": "@thunder",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": -2,
-      "elevation": 8,
-      "elevationTo": 5,
-      "fov": 64,
-      "fovTo": 60,
-      "min_d": 7.0,
-      "headroom": 0.22,
-      "move": "cut"
      }
     ]
    },
@@ -2591,7 +2307,7 @@
      "at": [
       4.35,
       0.0,
-      1.75
+      2.1
      ],
      "facing": 12,
      "look": "cam"
@@ -2666,12 +2382,7 @@
    "compose": {
     "see": [
      {
-      "at": [
-       3.8,
-       1.9,
-       -0.6
-      ],
-      "name": "target",
+      "id": "hero",
       "f": [
        0,
        "@thunder"
@@ -2688,12 +2399,12 @@
     "subject": {
      "at": [
       4.9,
-      1.55,
-      0.5
+      1.75,
+      2.3
      ],
-     "h": 2.9,
+     "h": 3.1,
      "facing": 0.0,
-     "w": 4.2
+     "w": 4.4
     },
     "headroom": 0.2,
     "azimuth": -8,
@@ -2710,10 +2421,10 @@
       "subject": {
        "at": [
         4.9,
-        1.6,
-        0.7
+        1.75,
+        2.3
        ],
-       "h": 3.0,
+       "h": 3.1,
        "facing": 0.0,
        "w": 4.4
       },
@@ -2727,30 +2438,6 @@
       "fovTo": 56,
       "min_d": 6.0,
       "headroom": 0.2
-     },
-     {
-      "shot": "medium",
-      "subject": {
-       "at": [
-        5.0,
-        1.45,
-        1.0
-       ],
-       "h": 2.4,
-       "facing": 0.0,
-       "w": 2.8
-      },
-      "start": "@Shutters",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": -2,
-      "elevation": 6,
-      "elevationTo": 3,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 4.8,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -2969,8 +2656,8 @@
      {
       "at": [
        4.9,
-       1.6,
-       0.7
+       1.75,
+       2.3
       ],
       "name": "target",
       "f": [
@@ -2986,7 +2673,7 @@
   "14": {
    "set": "gate-storm",
    "cam": {
-    "shot": "medium",
+    "shot": "three_quarter",
     "subject": "traveler",
     "headroom": 0.2,
     "azimuth": 8,
@@ -2998,7 +2685,7 @@
     "min_d": 4.4,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "three_quarter",
       "subject": "traveler",
       "start": 0,
       "end": "@gate",
@@ -3010,21 +2697,6 @@
       "fovTo": 54,
       "min_d": 4.4,
       "headroom": 0.2
-     },
-     {
-      "shot": "three_quarter",
-      "subject": "traveler",
-      "start": "@gate",
-      "end": "end",
-      "azimuth": -10,
-      "azimuthTo": -2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 52,
-      "fovTo": 48,
-      "min_d": 4.0,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -3129,7 +2801,7 @@
   "15": {
    "set": "gate-storm",
    "cam": {
-    "shot": "medium",
+    "shot": "closeup",
     "subject": "traveler",
     "headroom": 0.2,
     "azimuth": -6,
@@ -3142,7 +2814,7 @@
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "closeup",
       "subject": "traveler",
       "start": 0,
       "end": "@coat",
@@ -3154,21 +2826,6 @@
       "fovTo": 52,
       "min_d": 4.2,
       "headroom": 0.2
-     },
-     {
-      "shot": "closeup",
-      "subject": "traveler",
-      "start": "@coat",
-      "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 52,
-      "fovTo": 48,
-      "min_d": 3.8,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -3304,30 +2961,6 @@
       "fovTo": 54,
       "min_d": 3.2,
       "headroom": 0.18
-     },
-     {
-      "shot": "three_quarter",
-      "subject": {
-       "at": [
-        4.25,
-        1.15,
-        -1.35
-       ],
-       "h": 2.0,
-       "facing": 0.0,
-       "w": 3.2
-      },
-      "start": "@Then",
-      "end": "end",
-      "azimuth": 4,
-      "azimuthTo": 0,
-      "elevation": 8,
-      "elevationTo": 5,
-      "fov": 62,
-      "fovTo": 58,
-      "min_d": 4.2,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -3534,45 +3167,30 @@
   "17": {
    "set": "gate-storm",
    "cam": {
-    "shot": "medium",
+    "shot": "three_quarter",
     "subject": "hero",
     "headroom": 0.2,
-    "azimuth": 0,
-    "azimuthTo": -6,
+    "azimuth": -146,
+    "azimuthTo": -136,
     "elevation": 6,
     "elevationTo": 4,
     "fov": 56,
     "fovTo": 52,
-    "min_d": 4.6,
+    "min_d": 4.8,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "three_quarter",
       "subject": "hero",
       "start": 0,
       "end": "@bread",
-      "azimuth": 0,
-      "azimuthTo": -6,
+      "azimuth": -146,
+      "azimuthTo": -136,
       "elevation": 6,
       "elevationTo": 4,
       "fov": 56,
       "fovTo": 52,
-      "min_d": 4.6,
+      "min_d": 4.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "three_quarter",
-      "subject": "traveler",
-      "start": "@bread",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": 2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 54,
-      "fovTo": 50,
-      "min_d": 4.4,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -3675,7 +3293,8 @@
     },
     "tags": [
      "lead:hero",
-     "_scene"
+     "_scene",
+     "exit:traveler@0-end"
     ]
    },
    "compose": {
@@ -3719,21 +3338,6 @@
       "fovTo": 58,
       "min_d": 4.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "closeup",
-      "subject": "traveler",
-      "start": "@shakes",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 6,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 4.2,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -3861,7 +3465,7 @@
   "19": {
    "set": "gate-storm",
    "cam": {
-    "shot": "medium",
+    "shot": "three_quarter",
     "subject": "traveler",
     "headroom": 0.2,
     "azimuth": 26,
@@ -3874,7 +3478,7 @@
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "three_quarter",
       "subject": "traveler",
       "start": 0,
       "end": "@home",
@@ -3886,21 +3490,6 @@
       "fovTo": 62,
       "min_d": 5.0,
       "headroom": 0.2
-     },
-     {
-      "shot": "three_quarter",
-      "subject": "traveler",
-      "start": "@home",
-      "end": "end",
-      "azimuth": 16,
-      "azimuthTo": 10,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 62,
-      "fovTo": 56,
-      "min_d": 5.0,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -4007,7 +3596,7 @@
     },
     "tags": [
      "lead:traveler",
-     "exit:hero@0-18",
+     "exit:hero@0-end",
      "exit:traveler@0-18"
     ]
    },
@@ -4052,21 +3641,6 @@
       "fovTo": 58,
       "min_d": 4.6,
       "headroom": 0.2
-     },
-     {
-      "shot": "closeup",
-      "subject": "hero",
-      "start": "@back",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 4,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 4.0,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -4233,45 +3807,30 @@
   "21": {
    "set": "gate-storm",
    "cam": {
-    "shot": "medium",
+    "shot": "three_quarter",
     "subject": "hero",
     "headroom": 0.2,
-    "azimuth": 2,
-    "azimuthTo": -6,
+    "azimuth": -148,
+    "azimuthTo": -138,
     "elevation": 6,
     "elevationTo": 4,
     "fov": 58,
     "fovTo": 52,
-    "min_d": 4.4,
+    "min_d": 4.6,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "three_quarter",
       "subject": "hero",
       "start": 0,
       "end": "@realized",
-      "azimuth": 2,
-      "azimuthTo": -4,
+      "azimuth": -148,
+      "azimuthTo": -138,
       "elevation": 6,
       "elevationTo": 4,
       "fov": 58,
       "fovTo": 54,
-      "min_d": 4.4,
+      "min_d": 4.6,
       "headroom": 0.2
-     },
-     {
-      "shot": "closeup",
-      "subject": "hero",
-      "start": "@realized",
-      "end": "end",
-      "azimuth": -8,
-      "azimuthTo": 4,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 52,
-      "fovTo": 48,
-      "min_d": 3.8,
-      "headroom": 0.18,
-      "move": "cut"
      }
     ]
    },
@@ -4379,7 +3938,8 @@
     },
     "tags": [
      "lead:hero",
-     "_scene"
+     "_scene",
+     "exit:traveler@0-end"
     ]
    },
    "compose": {
@@ -4441,30 +4001,6 @@
       "fovTo": 60,
       "min_d": 5.4,
       "headroom": 0.2
-     },
-     {
-      "shot": "medium",
-      "subject": {
-       "at": [
-        8.55,
-        1.2,
-        -4.2
-       ],
-       "h": 2.0,
-       "facing": 180.0,
-       "w": 2.2
-      },
-      "start": "@live",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": 0,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 60,
-      "fovTo": 56,
-      "min_d": 5.4,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -4592,7 +4128,7 @@
   "23": {
    "set": "gate-storm",
    "cam": {
-    "shot": "medium",
+    "shot": "three_quarter",
     "subject": "hero",
     "headroom": 0.2,
     "azimuth": -8,
@@ -4605,7 +4141,7 @@
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "three_quarter",
       "subject": "hero",
       "start": 0,
       "end": "@into",
@@ -4617,21 +4153,6 @@
       "fovTo": 56,
       "min_d": 4.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "three_quarter",
-      "subject": "hero",
-      "start": "@into",
-      "end": "end",
-      "azimuth": 10,
-      "azimuthTo": 2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 4.8,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -4804,8 +4325,8 @@
     },
     "tags": [
      "lead:hero",
-     "exit:hero@0-18",
-     "exit:traveler@0-18"
+     "exit:traveler@0-end",
+     "exit:hero@0-18"
     ]
    },
    "compose": {
@@ -4828,8 +4349,8 @@
     "shot": "medium",
     "subject": "hero",
     "headroom": 0.2,
-    "azimuth": 22,
-    "azimuthTo": 14,
+    "azimuth": -74,
+    "azimuthTo": -64,
     "elevation": 6,
     "elevationTo": 4,
     "fov": 64,
@@ -4842,29 +4363,14 @@
       "subject": "hero",
       "start": 0,
       "end": "@home",
-      "azimuth": 22,
-      "azimuthTo": 16,
+      "azimuth": -74,
+      "azimuthTo": -64,
       "elevation": 6,
       "elevationTo": 4,
       "fov": 64,
       "fovTo": 58,
       "min_d": 5.2,
       "headroom": 0.2
-     },
-     {
-      "shot": "three_quarter",
-      "subject": "hero",
-      "start": "@home",
-      "end": "end",
-      "azimuth": 12,
-      "azimuthTo": 6,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 58,
-      "fovTo": 54,
-      "min_d": 5.2,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -4997,20 +4503,11 @@
   "25": {
    "set": "gate-storm",
    "cam": {
-    "shot": "medium",
-    "subject": {
-     "at": [
-      8.55,
-      1.15,
-      -4.4
-     ],
-     "h": 2.3,
-     "facing": 0.0,
-     "w": 2.9
-    },
+    "shot": "three_quarter",
+    "subject": "traveler",
     "headroom": 0.2,
-    "azimuth": 0,
-    "azimuthTo": 4,
+    "azimuth": 104,
+    "azimuthTo": 96,
     "elevation": 5,
     "elevationTo": 3,
     "fov": 62,
@@ -5019,51 +4516,18 @@
     "blend": 0.22,
     "shots": [
      {
-      "shot": "medium",
-      "subject": {
-       "at": [
-        8.55,
-        1.15,
-        -4.5
-       ],
-       "h": 2.3,
-       "facing": 0.0,
-       "w": 2.8
-      },
+      "shot": "three_quarter",
+      "subject": "traveler",
       "start": 0,
       "end": "@follows",
-      "azimuth": 0,
-      "azimuthTo": 4,
+      "azimuth": 104,
+      "azimuthTo": 96,
       "elevation": 5,
       "elevationTo": 3,
       "fov": 62,
       "fovTo": 58,
       "min_d": 5.8,
       "headroom": 0.2
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        8.55,
-        1.15,
-        -4.45
-       ],
-       "h": 2.3,
-       "facing": 0.0,
-       "w": 3.0
-      },
-      "start": "@follows",
-      "end": "end",
-      "azimuth": -6,
-      "azimuthTo": -2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 60,
-      "fovTo": 56,
-      "min_d": 6.2,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -5280,19 +4744,13 @@
     },
     "tags": [
      "ignore:hero",
-     "exit:hero@0-18",
      "exit:traveler@0-18"
     ]
    },
    "compose": {
     "see": [
      {
-      "at": [
-       8.55,
-       1.15,
-       -4.5
-      ],
-      "name": "target",
+      "id": "traveler",
       "f": [
        0,
        "@follows"
@@ -5309,69 +4767,45 @@
     "shot": "wide",
     "subject": {
      "at": [
-      8.5,
-      1.25,
-      -4.25
+      3.2,
+      2.6,
+      -1.0
      ],
-     "h": 2.4,
+     "h": 4.6,
      "facing": 0.0,
-     "w": 2.8
+     "w": 6.4
     },
-    "headroom": 0.2,
+    "headroom": 0.18,
     "azimuth": 0,
-    "azimuthTo": -8,
-    "elevation": 5,
-    "elevationTo": 3,
-    "fov": 62,
-    "fovTo": 58,
-    "min_d": 5.6,
+    "azimuthTo": -4,
+    "elevation": 16,
+    "elevationTo": 13,
+    "fov": 78,
+    "fovTo": 74,
+    "min_d": 11.0,
     "shots": [
      {
       "shot": "wide",
       "subject": {
        "at": [
-        8.5,
-        1.25,
-        -4.25
+        3.2,
+        2.6,
+        -1.0
        ],
-       "h": 2.4,
+       "h": 4.6,
        "facing": 0.0,
-       "w": 2.8
+       "w": 6.4
       },
       "start": 0,
       "end": "@stop",
       "azimuth": 0,
-      "azimuthTo": 6,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 62,
-      "fovTo": 58,
-      "min_d": 5.6,
-      "headroom": 0.2
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        -1.7,
-        3.0,
-        -3.0
-       ],
-       "h": 5.4,
-       "facing": 0.0,
-       "w": 4.0
-      },
-      "start": "@stop",
-      "end": "end",
-      "azimuth": -8,
-      "azimuthTo": -2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 58,
-      "fovTo": 54,
-      "min_d": 8.2,
-      "headroom": 0.2,
-      "move": "cut"
+      "azimuthTo": -4,
+      "elevation": 16,
+      "elevationTo": 13,
+      "fov": 78,
+      "fovTo": 74,
+      "min_d": 11.0,
+      "headroom": 0.18
      }
     ]
    },
@@ -5411,7 +4845,7 @@
         0.0,
         -2.9
        ],
-       "facing": -20.0
+       "facing": 0.0
       },
       {
        "f": "@We#2",
@@ -5420,7 +4854,7 @@
         0.0,
         1.9
        ],
-       "facing": -40.0
+       "facing": 0.0
       },
       {
        "f": "@right",
@@ -5429,7 +4863,7 @@
         0.0,
         1.3
        ],
-       "facing": -86.0
+       "facing": 86.0
       },
       {
        "f": "end",
@@ -5438,7 +4872,7 @@
         0.0,
         -2.55
        ],
-       "facing": 20.0,
+       "facing": 146.0,
        "look": [
         -1.5,
         6.3,
@@ -5482,7 +4916,7 @@
         0.0,
         -2.9
        ],
-       "facing": -20.0
+       "facing": 0.0
       },
       {
        "f": "@We#2",
@@ -5491,7 +4925,7 @@
         0.0,
         2.45
        ],
-       "facing": -40.0
+       "facing": 0.0
       },
       {
        "f": "@right",
@@ -5500,7 +4934,7 @@
         0.0,
         1.45
        ],
-       "facing": -86.0
+       "facing": 86.0
       },
       {
        "f": "end",
@@ -5509,7 +4943,7 @@
         0.0,
         -2.78
        ],
-       "facing": 22.0,
+       "facing": 148.0,
        "look": [
         -1.5,
         6.3,
@@ -5672,9 +5106,9 @@
     "see": [
      {
       "at": [
-       8.5,
-       1.25,
-       -4.25
+       3.2,
+       2.6,
+       -1.0
       ],
       "name": "target",
       "f": [
@@ -5731,30 +5165,6 @@
       "fovTo": 56,
       "min_d": 9.0,
       "headroom": 0.22
-     },
-     {
-      "shot": "wide",
-      "subject": {
-       "at": [
-        -1.55,
-        3.5,
-        -3.2
-       ],
-       "h": 5.2,
-       "facing": 0.0,
-       "w": 3.6
-      },
-      "start": "@begins",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": -2,
-      "elevation": 4,
-      "elevationTo": 2,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 9.0,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -6074,30 +5484,6 @@
       "fovTo": 66,
       "min_d": 10.0,
       "headroom": 0.22
-     },
-     {
-      "shot": "high_angle",
-      "subject": {
-       "at": [
-        -1.1,
-        3.0,
-        -2.6
-       ],
-       "h": 5.6,
-       "facing": 0.0,
-       "w": 7.0
-      },
-      "start": "@rooftop",
-      "end": "end",
-      "azimuth": 8,
-      "azimuthTo": -2,
-      "elevation": 8,
-      "elevationTo": 5,
-      "fov": 64,
-      "fovTo": 60,
-      "min_d": 10.5,
-      "headroom": 0.22,
-      "move": "cut"
      }
     ]
    },
@@ -6431,30 +5817,6 @@
       "fovTo": 60,
       "min_d": 6.4,
       "headroom": 0.2
-     },
-     {
-      "shot": "two_shot",
-      "subject": {
-       "at": [
-        0.3,
-        1.25,
-        3.35
-       ],
-       "h": 2.2,
-       "facing": 0.0,
-       "w": 2.6
-      },
-      "start": "@basket",
-      "end": "end",
-      "azimuth": 4,
-      "azimuthTo": -2,
-      "elevation": 6,
-      "elevationTo": 4,
-      "fov": 60,
-      "fovTo": 56,
-      "min_d": 5.6,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -6475,7 +5837,7 @@
         0.0,
         2.0
        ],
-       "facing": -46.0,
+       "facing": 73.0,
        "look": [
         0.95,
         0.0,
@@ -6489,7 +5851,7 @@
         0.0,
         3.15
        ],
-       "facing": -79.5,
+       "facing": 73.0,
        "look": "traveler"
       },
       {
@@ -6887,30 +6249,6 @@
       "fovTo": 60,
       "min_d": 8.6,
       "headroom": 0.2
-     },
-     {
-      "shot": "high_angle",
-      "subject": {
-       "at": [
-        0.3,
-        1.45,
-        3.6
-       ],
-       "h": 2.3,
-       "facing": 0.0,
-       "w": 5.8
-      },
-      "start": "@bread",
-      "end": "end",
-      "azimuth": 6,
-      "azimuthTo": -2,
-      "elevation": 12,
-      "elevationTo": 8,
-      "fov": 62,
-      "fovTo": 58,
-      "min_d": 8.8,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -6958,7 +6296,7 @@
         0.0,
         4.0
        ],
-       "facing": -24.0,
+       "facing": -97.0,
        "look": "cam"
       },
       {
@@ -6968,7 +6306,7 @@
         0.0,
         3.85
        ],
-       "facing": -24.0,
+       "facing": -97.0,
        "look": "cam"
       },
       {
@@ -7253,21 +6591,6 @@
       "fovTo": 52,
       "min_d": 4.2,
       "headroom": 0.18
-     },
-     {
-      "shot": "closeup",
-      "subject": "traveler",
-      "start": "@laughs",
-      "end": "end",
-      "azimuth": 6,
-      "azimuthTo": -4,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 52,
-      "fovTo": 48,
-      "min_d": 3.6,
-      "headroom": 0.16,
-      "move": "cut"
      }
     ]
    },
@@ -7410,7 +6733,7 @@
   "32": {
    "set": "square-feast",
    "cam": {
-    "shot": "medium",
+    "shot": "closeup",
     "subject": "traveler",
     "headroom": 0.18,
     "azimuth": 10,
@@ -7422,7 +6745,7 @@
     "min_d": 4.0,
     "shots": [
      {
-      "shot": "medium",
+      "shot": "closeup",
       "subject": "traveler",
       "start": 0,
       "end": "@smiles",
@@ -7434,21 +6757,6 @@
       "fovTo": 52,
       "min_d": 4.0,
       "headroom": 0.18
-     },
-     {
-      "shot": "closeup",
-      "subject": "traveler",
-      "start": "@smiles",
-      "end": "end",
-      "azimuth": 2,
-      "azimuthTo": -4,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 50,
-      "fovTo": 46,
-      "min_d": 3.4,
-      "headroom": 0.16,
-      "move": "cut"
      }
     ]
    },
@@ -7572,11 +6880,11 @@
      "at": [
       8.5,
       1.45,
-      -4.0
+      -2.4
      ],
      "h": 2.7,
      "facing": 0.0,
-     "w": 3.4
+     "w": 4.2
     },
     "headroom": 0.22,
     "azimuth": -4,
@@ -7593,11 +6901,11 @@
        "at": [
         8.5,
         1.45,
-        -4.0
+        -2.4
        ],
        "h": 2.7,
        "facing": 0.0,
-       "w": 3.6
+       "w": 4.2
       },
       "start": 0,
       "end": "@anyone",
@@ -7609,30 +6917,6 @@
       "fovTo": 56,
       "min_d": 7.4,
       "headroom": 0.22
-     },
-     {
-      "shot": "medium",
-      "subject": {
-       "at": [
-        8.5,
-        1.3,
-        -3.7
-       ],
-       "h": 2.4,
-       "facing": 0.0,
-       "w": 3.0
-      },
-      "start": "@anyone",
-      "end": "end",
-      "azimuth": 6,
-      "azimuthTo": -2,
-      "elevation": 5,
-      "elevationTo": 3,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 6.4,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
@@ -7679,9 +6963,9 @@
       {
        "f": "end",
        "at": [
-        7.2,
+        7.78,
         0.0,
-        -2.9
+        -2.55
        ],
        "facing": -24.0,
        "look": "cam"
@@ -7822,7 +7106,7 @@
       "at": [
        8.5,
        1.45,
-       -4.0
+       -2.4
       ],
       "name": "target",
       "f": [
@@ -7879,30 +7163,6 @@
       "fovTo": 56,
       "min_d": 9.2,
       "headroom": 0.22
-     },
-     {
-      "shot": "three_quarter",
-      "subject": {
-       "at": [
-        -1.6,
-        2.95,
-        -3.1
-       ],
-       "h": 4.6,
-       "facing": 0.0,
-       "w": 3.6
-      },
-      "start": "@home",
-      "end": "end",
-      "azimuth": 6,
-      "azimuthTo": -2,
-      "elevation": 4,
-      "elevationTo": 2,
-      "fov": 56,
-      "fovTo": 52,
-      "min_d": 9.2,
-      "headroom": 0.2,
-      "move": "cut"
      }
     ]
    },
