@@ -2,7 +2,7 @@
   "film": "in-this-town-skeleton-and-chained-dog",
   "music": {
     "track": "assets/music/InThisTownMusic.aac",
-    "gain": -10,
+    "gain": -13,
     "sections": [
       {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
       {"from": "09", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 0},
@@ -19,8 +19,8 @@
     {"from": "39", "to": "40", "bed": "cave", "gain": -26}
   ],
   "sfx": [
-    {"cue": "01", "sfx": "gust"},
-    {"cue": "06", "sfx": "thud"},
+    {"cue": "01", "sfx": "gust", "trim": 3},
+    {"cue": "06", "sfx": "thud", "trim": 4},
     {"cue": "07", "sfx": "hit"},
     {"cue": "11", "sfx": "pop"},
     {"cue": "12", "sfx": "chime"},
