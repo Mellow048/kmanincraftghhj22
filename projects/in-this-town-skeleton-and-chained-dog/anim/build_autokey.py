@@ -143,7 +143,7 @@ def build_autokey(proj_dir: Path) -> None:
     # =========================================================================
     # [01] Front wide shot of dark cave mouth (ZERO houses!) -> cut at @until to inside-cave glowing village reveal!
     sb.add_shot(
-        "01", set_name="cave-mouth-night", subject={"targets": ["hero"], "at": [0.0, 1.75, 0.4]}, shot="wide",
+        "01", set_name="cave-mouth-night", subject={"targets": ["hero"], "at": [0.0, 1.75, 0.4]}, shot="follow_rear",
         card="hook: 00:00 front wide shot of dark cave mouth (no houses), cut at @until to inside-cave glowing village reveal",
         figs={"hero": walk_path([CM["hero_deep"], CM["hero_lip"]], speed=0.085, facing=180)},
         acts={"hero": [{"kind": "nod", "f": 14, "n": 1}]},
@@ -439,7 +439,7 @@ def build_autokey(proj_dir: Path) -> None:
                 {"item": "bone", "from": [0.68, 0.76, -0.58], "land": [0.68, 0.76, -0.58], "f": 0},
                 {"item": "bone", "from": [0.46, 0.80, -0.46], "land": [0.46, 0.80, -0.46], "f": 0},
             ],
-            "cam": cam2([0.5, 2.75, 1.45], [0.5, 0.55, -0.5], 54, [0.5, 2.55, 1.25], [0.5, 0.55, -0.5], 50),
+            "cam": cam2([0.6, 2.95, 2.65], [0.05, 0.72, -0.2], 58, [0.4, 2.75, 2.3], [0.05, 0.72, -0.2], 54),
         },
     )
     _h18_a, _h18_b = CR["hero_at"], [0.6, 0.0, 2.2]
@@ -644,7 +644,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
     # [23] Cut to skeleton LYING FLAT well clear of spilled chest -> snap crash-zoom onto golem reacting around hedge!
     sb.add_shot(
-        "23", set_name="village-party-night", cut=True, subject="golem", shot="medium",
+        "23", set_name="village-party-night", cut=True, subject={"at": [1.5, 1.0, 4.8]}, shot="medium",
         card="reaction: skeleton lying flat 1.8m clear of spilled chest -> crash-zoom whip onto golem hearing crash around wall",
         figs={
             "hero": {"at": [-3.65, 0.0, 4.8], "facing": -90},

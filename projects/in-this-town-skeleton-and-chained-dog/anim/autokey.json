@@ -57,7 +57,7 @@
   "01": {
    "set": "cave-mouth-night",
    "cam": {
-    "shot": "wide",
+    "shot": "follow_rear",
     "subject": {
      "targets": [
       "hero"
@@ -68,7 +68,7 @@
       0.4
      ]
     },
-    "headroom": 0.28,
+    "headroom": 0.19,
     "min_d": 3.2
    },
    "figs": {
@@ -4325,31 +4325,31 @@
      {
       "f": 0,
       "pos": [
-       0.5,
-       2.75,
-       1.45
+       0.6,
+       2.95,
+       2.65
       ],
       "look": [
-       0.5,
-       0.55,
-       -0.5
+       0.05,
+       0.72,
+       -0.2
       ],
-      "fov": 54,
+      "fov": 58,
       "ease": "linear"
      },
      {
       "f": "end",
       "pos": [
-       0.5,
-       2.55,
-       1.25
+       0.4,
+       2.75,
+       2.3
       ],
       "look": [
-       0.5,
-       0.55,
-       -0.5
+       0.05,
+       0.72,
+       -0.2
       ],
-      "fov": 50,
+      "fov": 54,
       "ease": "linear"
      }
     ],
@@ -5824,7 +5824,13 @@
    "set": "village-party-night",
    "cam": {
     "shot": "medium",
-    "subject": "golem",
+    "subject": {
+     "at": [
+      1.5,
+      1.0,
+      4.8
+     ]
+    },
     "headroom": 0.19,
     "min_d": 3.2
    },
@@ -6128,13 +6134,16 @@
    "compose": {
     "see": [
      {
-      "id": "golem"
+      "at": [
+       1.5,
+       1.0,
+       4.8
+      ],
+      "name": "target"
      }
     ]
    },
-   "frame": [
-    "golem"
-   ]
+   "fit": false
   },
   "24": {
    "set": "village-tree-night",
