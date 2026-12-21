@@ -602,6 +602,7 @@ def build_autokey(proj_dir: Path) -> None:
             "sky": VILLAGE_SKY,
             "pov": [{"actor": "hero", "f0": "@tripped", "f1": 999}],
             "tethers": leash(),
+            "tags": ["occluded:golem@34-68"],
             "shake": [{"f": "@tripped", "amp": 0.24, "len": 10}, {"f": "@dropped", "amp": 0.28, "len": 10}],
             "chests": [
                 real_chest(
@@ -705,17 +706,17 @@ def build_autokey(proj_dir: Path) -> None:
     )
     # [25] 00:57 "Heavy footsteps stopped. The golem peeked behind the tree." -> TRUE GOLEM 1ST-PERSON POV!
     sb.add_shot(
-        "25", set_name="village-tree-night", cut=True, subject={"at": [-4.4, 1.1, 2.6]}, shot="medium",
+        "25", set_name="village-tree-night", cut=True, subject={"at": [-5.0, 1.1, 3.4]}, shot="medium",
         sub_shots=[
-            {"shot": "medium", "subject": {"at": [-4.4, 1.1, 2.6]}, "start": 0, "end": "@peeked"},
-            {"shot": "medium", "subject": {"at": [-5.8, 1.0, 0.8]}, "start": "@peeked", "end": "end"},
+            {"shot": "medium", "subject": {"at": [-5.0, 1.1, 3.4]}, "start": 0, "end": "@peeked"},
+            {"shot": "medium", "subject": {"at": [-6.0, 1.0, 2.4]}, "start": "@peeked", "end": "end"},
         ],
-        card="golem POV footsteps & peek: heavy stomping POV bob in open lane -> abrupt stop -> slow menacing peek past oak trunk!",
+        card="golem POV footsteps & peek: heavy stomping POV bob in open clearing -> abrupt stop -> slow menacing peek past oak trunk!",
         figs={
             "hero": {"at": VP["tree_perch"], "facing": 0},
             "dog": {"at": "prev", "facing": 30},
             "v1": {"at": "prev"}, "v2": {"at": "prev"}, "p1": {"at": "prev"}, "p2": {"at": "prev"},
-            "golem": walk_path([[-2.4, 0.0, 5.2], [-3.2, 0.0, 4.6], [-3.8, 0.0, 4.2]], speed=0.06, facing=135, look=VP["tree_hide"]),
+            "golem": walk_path([[-3.2, 0.0, 7.6], [-3.6, 0.0, 6.8], [-3.9, 0.0, 6.2]], speed=0.06, facing=145, look=VP["tree_hide"]),
         },
         acts={
             "golem": [{"kind": "headShake", "f": "@peeked+10", "len": 22}],
@@ -729,12 +730,12 @@ def build_autokey(proj_dir: Path) -> None:
             "shake": [{"f": 10, "amp": 0.14, "len": 6}, {"f": 28, "amp": 0.14, "len": 6}, {"f": "@stopped", "amp": 0.18, "len": 5}],
             "chests": [real_chest([-2, 0, 4], facing="south", open_k=0.85, pos=[[0, [-1.5, 0.0, 4.7]]])],
             "cam": [
-                {"f": 0, "pos": [-2.2, 2.15, 5.8], "look": [-4.4, 1.15, 2.6], "fov": 62, "ease": "linear"},
-                {"f": 14, "pos": [-2.55, 2.05, 5.3], "look": [-4.6, 1.12, 2.4], "fov": 62, "ease": "linear"},
-                {"f": 28, "pos": [-2.95, 2.22, 4.8], "look": [-4.8, 1.08, 2.2], "fov": 60, "ease": "linear"},
-                {"f": "@stopped", "pos": [-3.3, 2.12, 4.4], "look": [-5.1, 1.05, 1.8], "fov": 58, "ease": "linear"},
-                {"f": "@peeked", "pos": [-3.4, 2.12, 4.25], "look": [-5.5, 1.02, 1.3], "fov": 56, "ease": "linear"},
-                {"f": "end", "pos": [-3.75, 2.1, 3.65], "look": [-5.8, 1.0, 0.8], "fov": 60, "ease": "linear"},
+                {"f": 0, "pos": [-3.3, 2.1, 7.6], "look": [-5.4, 1.1, 2.8], "fov": 60, "ease": "linear"},
+                {"f": 14, "pos": [-3.4, 2.02, 7.3], "look": [-5.5, 1.08, 2.6], "fov": 60, "ease": "linear"},
+                {"f": 28, "pos": [-3.5, 2.18, 7.0], "look": [-5.6, 1.06, 2.5], "fov": 58, "ease": "linear"},
+                {"f": "@stopped", "pos": [-3.6, 2.1, 6.8], "look": [-5.7, 1.05, 2.4], "fov": 58, "ease": "linear"},
+                {"f": "@peeked", "pos": [-3.75, 2.1, 6.5], "look": [-6.0, 1.02, 2.0], "fov": 58, "ease": "linear"},
+                {"f": "end", "pos": [-3.9, 2.1, 6.2], "look": [-6.4, 1.0, 1.6], "fov": 58, "ease": "linear"},
             ],
         },
     )
