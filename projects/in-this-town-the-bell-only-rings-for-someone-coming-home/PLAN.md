@@ -35,3 +35,9 @@
 - **Last completed:** 34-shot handcrafted `build_autokey.py` built clean; local preflight 0 FAIL/0 WARN; docs updated.
 - **Next exact command:** commit + push, dispatch draft CI smoke (`audit_only=true`), inspect sheets.
 - **Open fixes / blockers:** NIM outage possible; watch staged gate errors in CI logs (likely candidates: camera framing/occlusion in gate shots and bell framing 27/28/34).
+
+## Resume State (final dispatch)
+- Local gate PASS (0 FAIL/51 WARN), preflight strict 0 FAIL/0 WARN, test_direction 181 passed, typecheck clean.
+- Fresh CI key-frame audit run 50758990240 on 4094018d passed: 9 2x2 sheets, 34/34 shots covered, fullCoverage true; all sheets inspected.
+- Reworked blobs/roof-undersides fixed (02, 09, 20, 33, 34), fade 0.65 keeps final tile non-black. Known caveat: held bread prop on traveler not visible in shots 31/32 closeups.
+- Next: final render audit_only=false skip_qwen=true on main -> verify release MP4.
