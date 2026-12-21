@@ -1,6 +1,6 @@
 # Review — `in-this-town-skeleton-and-chained-dog` (V2 40-Shot Final)
 
-**Status:** `APPROVED` — verified across all 33 CI smoke sheets (`sheet.png`–`sheet_33.png`) from green GitHub Actions audit runs `50697065680` (commit `e532b45a`, shots `[01]`–`[39]`) and `50709879346` (commit `97728663`, shot `[40]` ending fix).
+**Status:** `DRAFT` — V3 full direction rework pending fresh CI smoke audit: (1) organic rocky cavern w/ deepslate/cobble/mossy/coal_ore, stalactites, vertical blue waterfall + pool, opening NORTH straight onto glowing multi-house village on Frame 0 (`[01]`); (2) skeleton literally steps out cave lip under `NightSky` (`420` stars + square moon) in `[02]`; (3) over-the-shoulder reveal down at glowing village (`[03]`); (4) FULL solid cottage/stone/wood/leaf privacy wall (`x=0..1, z=-3..3, y=0..3`) physically hiding the secluded west oak-grove dog corner from the loud east party plaza (`[04]`–`[35]`); (5) organic cave-room/cave-room-home interior matching the cave mouth (`[16]`–`[18]`, `[39]`–`[40]`).
 
 ## Earned Ending Ledger
 - **premise:** A lonely skeleton leaves his cave at night, spots a festive village party, and gets ambushed by a hungry dog chained to an oak tree.
