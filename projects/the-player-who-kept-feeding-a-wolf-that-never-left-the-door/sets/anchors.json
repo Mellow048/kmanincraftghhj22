@@ -1,0 +1,105 @@
+{
+  "defaultSet": "base-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "base-day",
+    "02": "base-day",
+    "03": "base-day",
+    "04": "base-day",
+    "05": "base-day",
+    "06": "base-day",
+    "07": "base-day",
+    "08": "base-day",
+    "09": "base-day",
+    "10": "base-night",
+    "11": "cabin-in",
+    "12": "base-night",
+    "13": "base-day",
+    "14": "base-day",
+    "15": "base-day",
+    "16": "base-night",
+    "17": "base-open",
+    "18": "cabin-in-empty",
+    "19": "base-day",
+    "20": "base-day",
+    "21": "road-spawn",
+    "22": "base-day"
+  },
+  "spots": {
+    "sol": [
+      2.6,
+      0.0,
+      4.8
+    ],
+    "sol_step": [
+      1.8,
+      0.0,
+      -1.0
+    ],
+    "step": [
+      0.0,
+      0.4,
+      -2.0
+    ],
+    "door": [
+      0.0,
+      1.2,
+      -3.0
+    ],
+    "wolf": [
+      -1.6,
+      0.0,
+      -1.0
+    ],
+    "beef": [
+      0.0,
+      0.6,
+      -1.8
+    ],
+    "bed": [
+      -5.0,
+      0.6,
+      -6.0
+    ],
+    "chest": [
+      5.0,
+      0.6,
+      -8.0
+    ],
+    "hill": [
+      -16.0,
+      3.0,
+      -18.0
+    ],
+    "lake": [
+      20.0,
+      0.0,
+      -8.0
+    ],
+    "road": [
+      0.0,
+      0.4,
+      12.0
+    ],
+    "spawn": [
+      0.0,
+      2.6,
+      28.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

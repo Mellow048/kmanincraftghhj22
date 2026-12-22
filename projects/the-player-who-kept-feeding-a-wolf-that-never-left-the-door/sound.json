@@ -1,0 +1,392 @@
+{
+ "film": "the-player-who-kept-feeding-a-wolf-that-never-left-the-door",
+ "music": {
+  "track": "assets/music/up_sad.m4a",
+  "trackFrom": 0,
+  "gain": -18,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "curious",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "04",
+    "mood": "explain",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "06",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "09",
+    "mood": "drone",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "11",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.4
+   },
+   {
+    "from": "13",
+    "mood": "hope",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "16",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.4
+   },
+   {
+    "from": "17",
+    "mood": "dark",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.8
+   },
+   {
+    "from": "20",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.4
+   },
+   {
+    "from": "22",
+    "mood": "hope",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "09",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "10",
+   "to": "10",
+   "bed": "night",
+   "gain": -28
+  },
+  {
+   "from": "11",
+   "to": "11",
+   "bed": "room",
+   "gain": -28
+  },
+  {
+   "from": "12",
+   "to": "12",
+   "bed": "night",
+   "gain": -28
+  },
+  {
+   "from": "13",
+   "to": "15",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "16",
+   "to": "16",
+   "bed": "night",
+   "gain": -28
+  },
+  {
+   "from": "17",
+   "to": "20",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "21",
+   "to": "21",
+   "bed": "wind",
+   "gain": -25
+  },
+  {
+   "from": "22",
+   "to": "22",
+   "bed": "village",
+   "gain": -26
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "walks"
+  },
+  {
+   "cue": "01",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "thousand"
+  },
+  {
+   "cue": "02",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "Nobody"
+  },
+  {
+   "cue": "02",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "years"
+  },
+  {
+   "cue": "03",
+   "sfx": "blip",
+   "trim": 3,
+   "word": "wolf"
+  },
+  {
+   "cue": "03",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "road"
+  },
+  {
+   "cue": "04",
+   "sfx": "place",
+   "trim": 3,
+   "word": "cabin"
+  },
+  {
+   "cue": "04",
+   "sfx": "plink",
+   "trim": 10,
+   "word": "ice"
+  },
+  {
+   "cue": "05",
+   "sfx": "crackle",
+   "trim": 3,
+   "word": "cooks"
+  },
+  {
+   "cue": "05",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "recipe"
+  },
+  {
+   "cue": "06",
+   "sfx": "place",
+   "trim": 3,
+   "word": "sets"
+  },
+  {
+   "cue": "06",
+   "sfx": "step_stone",
+   "trim": 10,
+   "word": "back"
+  },
+  {
+   "cue": "07",
+   "sfx": "rustle",
+   "trim": 3,
+   "word": "eats"
+  },
+  {
+   "cue": "07",
+   "sfx": "swish",
+   "trim": 10,
+   "word": "turns"
+  },
+  {
+   "cue": "08",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "never"
+  },
+  {
+   "cue": "08",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "home"
+  },
+  {
+   "cue": "09",
+   "sfx": "swish",
+   "trim": 3,
+   "word": "asked"
+  },
+  {
+   "cue": "09",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "once"
+  },
+  {
+   "cue": "10",
+   "sfx": "sting",
+   "trim": 3,
+   "word": "Wren"
+  },
+  {
+   "cue": "10",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "winters"
+  },
+  {
+   "cue": "11",
+   "sfx": "blip",
+   "trim": 3,
+   "word": "room"
+  },
+  {
+   "cue": "11",
+   "sfx": "thud",
+   "trim": 10,
+   "word": "chests"
+  },
+  {
+   "cue": "12",
+   "sfx": "heartbeat",
+   "trim": 3,
+   "word": "waiting"
+  },
+  {
+   "cue": "12",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "her"
+  },
+  {
+   "cue": "13",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "walking"
+  },
+  {
+   "cue": "13",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "beef"
+  },
+  {
+   "cue": "14",
+   "sfx": "place",
+   "trim": 3,
+   "word": "fed"
+  },
+  {
+   "cue": "14",
+   "sfx": "chime",
+   "trim": 10,
+   "word": "door"
+  },
+  {
+   "cue": "15",
+   "sfx": "blip",
+   "trim": 3,
+   "word": "sign"
+  },
+  {
+   "cue": "15",
+   "sfx": "chime",
+   "trim": 10,
+   "word": "home"
+  },
+  {
+   "cue": "16",
+   "sfx": "swish",
+   "trim": 3,
+   "word": "logged"
+  },
+  {
+   "cue": "16",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "way"
+  },
+  {
+   "cue": "17",
+   "sfx": "creak",
+   "trim": 3,
+   "word": "open"
+  },
+  {
+   "cue": "17",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "morning"
+  },
+  {
+   "cue": "18",
+   "sfx": "sting",
+   "trim": 3,
+   "word": "empty"
+  },
+  {
+   "cue": "18",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "emptied"
+  },
+  {
+   "cue": "19",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "empty"
+  },
+  {
+   "cue": "19",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "too"
+  },
+  {
+   "cue": "20",
+   "sfx": "place",
+   "trim": 3,
+   "word": "beef"
+  },
+  {
+   "cue": "20",
+   "sfx": "step_stone",
+   "trim": 10,
+   "word": "always"
+  },
+  {
+   "cue": "21",
+   "sfx": "rustle",
+   "trim": 3,
+   "word": "eaten"
+  },
+  {
+   "cue": "21",
+   "sfx": "step_grass",
+   "trim": 10,
+   "word": "paw"
+  },
+  {
+   "cue": "22",
+   "sfx": "chime",
+   "trim": 3,
+   "word": "back"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 10,
+   "word": "Subscribe"
+  }
+ ]
+}

@@ -1,0 +1,2291 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "wolf": {
+   "mob": "wolf",
+   "h": 0.85
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "base-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.6,
+      18.0
+     ],
+     "h": 4.8
+    },
+    "headroom": 0.28,
+    "elevation": 10,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        14.0
+       ],
+       [
+        2.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -180.0,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "at": [
+      2.6,
+      0.0,
+      14.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -7.0,
+     "look": [
+      0.0,
+      0.4,
+      12.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "sol-beef",
+     "item": "beef",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 40,
+      "expr": "neutral"
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.4,
+       8.0
+      ],
+      "text": "every morning",
+      "color": "#fbbf24",
+      "scale": 0.44,
+      "from": 8
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.6,
+       18.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "base-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "facing": 161.6,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -7.0,
+     "look": [
+      0.0,
+      0.4,
+      12.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 24
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.8,
+       -3.0
+      ],
+      "text": "3 years",
+      "color": "#94a3b8",
+      "scale": 0.42,
+      "from": 12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       -3.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "base-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "facing": 161.6,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -7.0,
+     "look": [
+      0.0,
+      0.4,
+      12.0
+     ]
+    }
+   },
+   "acts": {
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "neutral"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.6,
+       0.0,
+       -1.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "base-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      2.6,
+      16.0
+     ],
+     "h": 5.2
+    },
+    "headroom": 0.19,
+    "elevation": 16,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "facing": 161.6,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -7.0,
+     "look": [
+      0.0,
+      0.4,
+      12.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 24,
+      "target": [
+       -16.0,
+       3.0,
+       -18.0
+      ]
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -16.0,
+       3.0,
+       -18.0
+      ],
+      "text": "stone hill",
+      "color": "#94a3b8",
+      "scale": 0.42,
+      "from": 10
+     },
+     {
+      "at": [
+       20.0,
+       1.0,
+       -8.0
+      ],
+      "text": "ice lake",
+      "color": "#7dd3fc",
+      "scale": 0.42,
+      "from": 22
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.6,
+       16.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "base-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "facing": -104.0,
+     "look": [
+      4.2,
+      0.6,
+      4.4
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -7.0,
+     "look": [
+      0.0,
+      0.4,
+      12.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "sol-beef",
+     "item": "beef",
+     "heldBy": "hero"
+    },
+    {
+     "id": "cook-fire",
+     "item": "campfire",
+     "at": [
+      4.2,
+      0.0,
+      4.4
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": 36,
+      "len": 16
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.6,
+       0.0,
+       4.8
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "base-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      0.0,
+      0.4,
+      -2.0
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        4.8
+       ],
+       [
+        1.8,
+        0.0,
+        -1.0
+       ]
+      ]
+     },
+     "facing": 119.1,
+     "look": [
+      0.0,
+      0.4,
+      -2.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -122.0,
+     "look": [
+      0.0,
+      0.4,
+      -2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "sol-beef",
+     "item": "beef",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 26,
+      "len": 18,
+      "target": [
+       0.0,
+       0.4,
+       -2.0
+      ]
+     },
+     {
+      "kind": "backWalk",
+      "f": 46,
+      "len": 16
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.4,
+       -2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "base-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ],
+     "facing": 119.1,
+     "look": [
+      0.0,
+      0.4,
+      -2.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -122.0,
+     "look": [
+      0.0,
+      0.4,
+      -2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "wolf-beef",
+     "item": "beef",
+     "at": [
+      1.0,
+      0.0,
+      -2.0
+     ]
+    }
+   ],
+   "acts": {
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 32,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.6,
+       0.0,
+       -1.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "base-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      0.0,
+      1.8,
+      6.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        -1.0
+       ],
+       [
+        2.6,
+        0.0,
+        6.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -6.5,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -141.3,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    }
+   },
+   "acts": {
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 10,
+      "len": 20
+     },
+     {
+      "kind": "headDrop",
+      "f": 36,
+      "len": 18
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.8,
+       6.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "base-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      6.0
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -141.3,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "shrug",
+      "f": 36,
+      "len": 18
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.6,
+       0.0,
+       4.8
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "base-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.4,
+      8.0
+     ],
+     "h": 4.0
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ],
+     "facing": 138.0,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -141.3,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 26
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.6,
+       -3.0
+      ],
+      "text": "Wren",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.4,
+       8.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "11": {
+   "set": "cabin-in",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -5.0,
+      0.6,
+      -6.0
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "facing": 148.0,
+     "look": [
+      -5.0,
+      0.6,
+      -6.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "wren-chest-a",
+     "chest": true,
+     "at": [
+      2.0,
+      0.0,
+      -6.0
+     ]
+    },
+    {
+     "id": "wren-chest-b",
+     "chest": true,
+     "at": [
+      3.0,
+      0.0,
+      -6.0
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 22,
+      "target": [
+       -5.0,
+       0.6,
+       -6.0
+      ]
+     },
+     {
+      "kind": "point",
+      "f": 34,
+      "len": 20,
+      "target": [
+       5.0,
+       0.6,
+       -8.0
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -5.0,
+       0.6,
+       -6.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "base-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ],
+     "facing": 138.0,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -141.3,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 36,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.6,
+       0.0,
+       -1.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "base-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.4,
+      16.0
+     ],
+     "h": 4.2
+    },
+    "headroom": 0.28,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        14.0
+       ],
+       [
+        2.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -180.0,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "at": [
+      2.6,
+      0.0,
+      14.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -7.0,
+     "look": [
+      0.0,
+      0.4,
+      12.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "sol-beef",
+     "item": "beef",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 36,
+      "expr": "neutral"
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.3,
+       8.0
+      ],
+      "text": "same walk",
+      "color": "#fbbf24",
+      "scale": 0.42,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.4,
+       16.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "base-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "facing": 159.1,
+     "look": [
+      0.0,
+      0.4,
+      -2.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -122.0,
+     "look": [
+      0.0,
+      0.4,
+      -2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "sol-beef",
+     "item": "beef",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 8,
+      "len": 20,
+      "target": [
+       0.0,
+       0.4,
+       -2.0
+      ]
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 30,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 42,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.6,
+       0.0,
+       -1.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "base-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.8
+     ],
+     "facing": 161.6,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -141.3,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 22,
+      "target": [
+       0.0,
+       1.2,
+       -3.0
+      ]
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 30,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wolf@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       -3.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "base-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      2.0,
+      8.0
+     ],
+     "h": 3.6
+    },
+    "headroom": 0.19,
+    "elevation": 13,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ],
+     "facing": 185,
+     "look": "cam"
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -141.3,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 36,
+      "expr": "sad"
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.4,
+       0.0
+      ],
+      "text": "kept it lit",
+      "color": "#fbbf24",
+      "scale": 0.42,
+      "from": 12
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.0,
+       8.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "base-open",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.2,
+      -3.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ],
+     "facing": 138.0,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    },
+    "wolf": {
+     "at": [
+      -1.6,
+      0.0,
+      -1.0
+     ],
+     "facing": -141.3,
+     "look": [
+      0.0,
+      1.2,
+      -3.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 14,
+      "len": 22,
+      "target": [
+       0.0,
+       1.2,
+       -3.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 38,
+      "expr": "shock"
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "excited"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       -3.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "cabin-in-empty",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      -5.0,
+      0.6,
+      -6.0
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "facing": 148.0,
+     "look": [
+      -5.0,
+      0.6,
+      -6.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "wren-chest-a",
+     "chest": true,
+     "at": [
+      2.0,
+      0.0,
+      -6.0
+     ]
+    },
+    {
+     "id": "wren-chest-b",
+     "chest": true,
+     "at": [
+      3.0,
+      0.0,
+      -6.0
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 8,
+      "len": 22
+     },
+     {
+      "kind": "reach",
+      "f": 32,
+      "len": 20,
+      "target": [
+       5.0,
+       0.6,
+       -8.0
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -5.0,
+       0.6,
+       -6.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "base-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      2.0
+     ],
+     "h": 2.8
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ],
+     "facing": 90.0,
+     "look": [
+      -1.6,
+      0.0,
+      -1.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 10,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "sad"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "base-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      0.0,
+      0.4,
+      -2.0
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      -1.0
+     ],
+     "facing": 119.1,
+     "look": [
+      0.0,
+      0.4,
+      -2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "sol-beef",
+     "item": "beef",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 8,
+      "len": 20,
+      "target": [
+       0.0,
+       0.4,
+       -2.0
+      ]
+     },
+     {
+      "kind": "headDrop",
+      "f": 32,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.4,
+       -2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "road-spawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      14.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      2.6,
+      28.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 22
+     },
+     {
+      "kind": "point",
+      "f": 34,
+      "len": 22,
+      "target": [
+       0.0,
+       2.6,
+       28.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.4,
+       20.0
+      ],
+      "text": "heading for spawn",
+      "color": "#fbbf24",
+      "scale": 0.42,
+      "from": 16
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       14.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "base-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      1.6,
+      1.6,
+      8.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      6.0
+     ],
+     "facing": 180,
+     "look": "cam"
+    },
+    "wolf": {
+     "at": [
+      0.8,
+      0.0,
+      5.6
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Sol",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "wave",
+      "f": 26,
+      "len": 22
+     }
+    ],
+    "wolf": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "the wolf",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": 30,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.6,
+       4.0,
+       4.0
+      ],
+      "text": "somebody came back",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 6
+     },
+     {
+      "at": [
+       1.6,
+       5.4,
+       4.0
+      ],
+      "text": "Subscribe",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 22
+     }
+    ],
+    "endToast": {
+     "f": 30,
+     "text": "Subscribed"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.6,
+       1.6,
+       8.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  }
+ }
+}
