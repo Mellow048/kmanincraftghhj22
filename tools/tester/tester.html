@@ -1355,10 +1355,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           if (typeof v !== 'string') return Number(v);
           const s = v.trim();
           if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s);
-          const m = s.match(/^(end|mid|@[\w'\-]+)([+-]\d+)?$/i);
+          const om = s.match(/^(.*?)\s*([+-])\s*(\d+)$/),
+            baseRaw = (om ? om[1] : s).trim(),
+            m = baseRaw.match(/^(end|mid|@[\w'\-]+)$/i);
           if (!m) return NaN;
           const baseTok = m[1].toLowerCase(),
-            off = m[2] ? Number(m[2]) : 0;
+            off = om ? (om[2] === '-' ? -1 : 1) * Number(om[3]) : 0;
           if (baseTok === 'end') return dur + off;
           if (baseTok === 'mid') return Math.round(dur * 0.5) + off;
           const targetWord = baseTok.slice(1).replace(/[^a-z0-9]/g, '');
