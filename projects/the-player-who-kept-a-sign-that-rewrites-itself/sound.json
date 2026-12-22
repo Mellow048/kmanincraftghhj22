@@ -1,0 +1,284 @@
+{
+ "film": "the-player-who-kept-a-sign-that-rewrites-itself",
+ "music": {
+  "track": "assets/music/up_sad.m4a",
+  "trackFrom": 0,
+  "gain": -17,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "curious",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "04",
+    "mood": "sneak",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "06",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.5
+   },
+   {
+    "from": "10",
+    "mood": "explain",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "15",
+    "mood": "dark",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.5
+   },
+   {
+    "from": "20",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.6
+   },
+   {
+    "from": "22",
+    "mood": "none",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "03",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "04",
+   "to": "09",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "10",
+   "to": "14",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "15",
+   "to": "19",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "20",
+   "to": "20",
+   "bed": "night",
+   "gain": -28
+  },
+  {
+   "from": "21",
+   "to": "22",
+   "bed": "wind",
+   "gain": -25
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "sting",
+   "trim": 2,
+   "word": "rewrites"
+  },
+  {
+   "cue": "01",
+   "sfx": "tick",
+   "trim": 5,
+   "word": "knows"
+  },
+  {
+   "cue": "02",
+   "sfx": "pop",
+   "trim": 3,
+   "word": "standing"
+  },
+  {
+   "cue": "03",
+   "sfx": "swish",
+   "trim": 2,
+   "word": "words"
+  },
+  {
+   "cue": "04",
+   "sfx": "blip",
+   "trim": 3,
+   "word": "watch"
+  },
+  {
+   "cue": "05",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "lantern"
+  },
+  {
+   "cue": "05",
+   "sfx": "thud",
+   "trim": 5,
+   "word": "blocks"
+  },
+  {
+   "cue": "06",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "three"
+  },
+  {
+   "cue": "06",
+   "sfx": "creak",
+   "trim": 4,
+   "word": "letters"
+  },
+  {
+   "cue": "07",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "glitch"
+  },
+  {
+   "cue": "07",
+   "sfx": "chime",
+   "trim": 4,
+   "word": "writing"
+  },
+  {
+   "cue": "08",
+   "sfx": "ding",
+   "trim": 3,
+   "word": "four"
+  },
+  {
+   "cue": "09",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "whitelist"
+  },
+  {
+   "cue": "09",
+   "sfx": "sting",
+   "trim": 5,
+   "word": "dead"
+  },
+  {
+   "cue": "10",
+   "sfx": "bonk",
+   "trim": 3,
+   "word": "reading"
+  },
+  {
+   "cue": "11",
+   "sfx": "swish",
+   "trim": 3,
+   "word": "vanished"
+  },
+  {
+   "cue": "12",
+   "sfx": "blip",
+   "trim": 3,
+   "word": "logged"
+  },
+  {
+   "cue": "13",
+   "sfx": "step_grass",
+   "trim": 2,
+   "word": "sprinted"
+  },
+  {
+   "cue": "13",
+   "sfx": "whoosh",
+   "trim": 6,
+   "word": "gone"
+  },
+  {
+   "cue": "14",
+   "sfx": "swish",
+   "trim": 3,
+   "word": "disappeared"
+  },
+  {
+   "cue": "14",
+   "sfx": "blip",
+   "trim": 5,
+   "word": "login"
+  },
+  {
+   "cue": "15",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "waited"
+  },
+  {
+   "cue": "16",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "two"
+  },
+  {
+   "cue": "16",
+   "sfx": "tick",
+   "trim": 4,
+   "word": "one"
+  },
+  {
+   "cue": "17",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "checking"
+  },
+  {
+   "cue": "18",
+   "sfx": "heartbeat",
+   "trim": 2,
+   "word": "own"
+  },
+  {
+   "cue": "19",
+   "sfx": "whoosh",
+   "trim": 2,
+   "word": "stopped"
+  },
+  {
+   "cue": "20",
+   "sfx": "drop",
+   "trim": 3,
+   "word": "blank"
+  },
+  {
+   "cue": "21",
+   "sfx": "gust",
+   "trim": 2,
+   "word": "empty"
+  },
+  {
+   "cue": "21",
+   "sfx": "plink",
+   "trim": 5,
+   "word": "years"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 2,
+   "word": "expected"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 6,
+   "word": "Subscribe"
+  }
+ ]
+}

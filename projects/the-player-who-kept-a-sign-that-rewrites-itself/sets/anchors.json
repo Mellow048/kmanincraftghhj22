@@ -1,0 +1,70 @@
+{
+  "defaultSet": "sign-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "sign-day",
+    "02": "sign-day",
+    "03": "sign-day",
+    "04": "sign-night",
+    "05": "sign-night",
+    "06": "sign-night",
+    "07": "sign-night",
+    "08": "sign-night",
+    "09": "sign-night",
+    "10": "sign-day",
+    "11": "sign-day",
+    "12": "sign-day",
+    "13": "sign-day",
+    "14": "sign-day",
+    "15": "sign-night",
+    "16": "sign-night",
+    "17": "sign-night",
+    "18": "sign-night",
+    "19": "sign-night",
+    "20": "empty-night",
+    "21": "empty-day",
+    "22": "empty-day"
+  },
+  "spots": {
+    "hero": [
+      2.2,
+      0.0,
+      4.6
+    ],
+    "sign": [
+      1.0,
+      0.0,
+      2.0
+    ],
+    "board": [
+      -6.5,
+      0.0,
+      4.2
+    ],
+    "street": [
+      6.0,
+      0.0,
+      6.4
+    ],
+    "door": [
+      -5.0,
+      0.0,
+      1.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

@@ -1,0 +1,2351 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "witness": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  },
+  "skeptic": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  },
+  "ghost": {
+   "mob": "player",
+   "skin": "wide/server_friend_b",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.0,
+      0.9,
+      2.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.2,
+      0.0,
+      4.6
+     ],
+     "facing": -140,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 6,
+      "len": 22,
+      "target": [
+       1.0,
+       1.6,
+       2.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "6 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "SIX",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 10
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "EXPECTED",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 15
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       0.9,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.28,
+    "elevation": 9,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.2,
+      0.0,
+      4.6
+     ],
+     "facing": -140,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "6 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.0,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.2,
+      0.0,
+      4.6
+     ],
+     "facing": -140,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 8,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "5 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 4,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "FIVE",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 14
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ],
+     "facing": -160,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "pip-lantern",
+     "item": "lantern",
+     "at": [
+      3.8,
+      0.4,
+      3.0
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "sit",
+      "f": 2,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "5 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "05": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      2.6,
+      0.6,
+      3.4
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ],
+     "facing": -160,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "pip-lantern",
+     "item": "lantern",
+     "at": [
+      3.8,
+      0.4,
+      3.0
+     ]
+    },
+    {
+     "id": "pip-blocks",
+     "item": "cobblestone",
+     "at": [
+      2.6,
+      0.2,
+      3.8
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 44
+     },
+     {
+      "kind": "place",
+      "f": 14,
+      "len": 12
+     },
+     {
+      "kind": "place",
+      "f": 30,
+      "len": 12
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "5 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.6,
+       0.6,
+       3.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.3
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ],
+     "facing": -160,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "5 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "F",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 8
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "FO",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 12
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "FOU",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 16
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "FOUR",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 20
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "FOUR EXPECTED",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 24
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ],
+     "facing": -160,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 6,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "4 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "FOUR EXPECTED",
+      "color": "#fde047",
+      "scale": 0.64,
+      "from": 2
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.5
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ],
+     "facing": -160,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "4 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "FOUR",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 6
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "EXPECTED",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 11
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -6.6,
+      1.0,
+      3.5
+     ],
+     "h": 1.1
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -6.2,
+      0.0,
+      5.6
+     ],
+     "facing": 160,
+     "look": [
+      -6.6,
+      1.0,
+      3.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 6,
+      "len": 20,
+      "target": [
+       -6.6,
+       1.0,
+       3.5
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -6.6,
+       1.0,
+       3.5
+      ],
+      "text": "WHITELIST: 4",
+      "color": "#f87171",
+      "scale": 0.6,
+      "from": 4
+     },
+     {
+      "at": [
+       -6.6,
+       1.6,
+       3.5
+      ],
+      "text": "dead",
+      "color": "#7f1d1d",
+      "scale": 0.45,
+      "from": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.6,
+       1.0,
+       3.5
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,skeptic",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      5.6
+     ],
+     "facing": 168,
+     "look": "skeptic"
+    },
+    "skeptic": {
+     "at": [
+      0.0,
+      0.0,
+      4.9
+     ],
+     "facing": -12,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "skeptic": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 26,
+      "expr": "excited"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 14,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 6,
+       "sender": "Dara",
+       "senderColor": "#fde047",
+       "text": "youre reading a sign wrong"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "skeptic"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "skeptic"
+   ]
+  },
+  "11": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      5.6
+     ],
+     "facing": -168,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    },
+    "skeptic": {
+     "at": [
+      0.0,
+      0.0,
+      4.9
+     ],
+     "facing": -12,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 6,
+      "len": 20,
+      "target": [
+       1.0,
+       1.6,
+       2.0
+      ]
+     }
+    ],
+    "skeptic": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 16,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "4 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "until": 14
+     },
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "3 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 14
+     }
+    ],
+    "items": [
+     {
+      "item": "paper",
+      "from": [
+       1.0,
+       1.5,
+       2.0
+      ],
+      "land": [
+       1.0,
+       1.5,
+       2.0
+      ],
+      "f": 0,
+      "until": 14
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "THREE",
+      "color": "#fde047",
+      "scale": 0.64,
+      "from": 16
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:skeptic@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.0,
+      1.4,
+      2.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.28,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      5.8
+     ],
+     "facing": -150,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "3 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "chatHud": {
+     "lines": [
+      {
+       "f": 8,
+       "text": "Moth joined the game"
+      },
+      {
+       "f": 22,
+       "text": "Moth left the game"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.4,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      1.0,
+      1.2,
+      2.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        5.8
+       ],
+       [
+        2.6,
+        0.0,
+        4.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.11
+     },
+     "facing": -150.0,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "at": [
+      3.4,
+      0.0,
+      5.8
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 16,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "paper",
+      "from": [
+       1.0,
+       1.5,
+       2.0
+      ],
+      "land": [
+       1.0,
+       1.5,
+       2.0
+      ],
+      "f": 0,
+      "until": 56
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "2 EXPECTED",
+      "color": "#fde047",
+      "scale": 0.64,
+      "from": 10
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.2,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "sign-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.3
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      4.2
+     ],
+     "facing": -150,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 10,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "2 PLAYERS EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "until": 16
+     },
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "1 PLAYER EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 16
+     }
+    ],
+    "items": [
+     {
+      "item": "paper",
+      "from": [
+       1.0,
+       1.5,
+       2.0
+      ],
+      "land": [
+       1.0,
+       1.5,
+       2.0
+      ],
+      "f": 0,
+      "until": 28
+     }
+    ],
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "text": "Bram joined the game"
+      },
+      {
+       "f": 22,
+       "text": "Bram left the game"
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.6,
+      1.0,
+      2.6
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.28,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ],
+     "facing": -160,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "pip-lantern",
+     "item": "lantern",
+     "at": [
+      3.8,
+      0.4,
+      3.0
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 44
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "1 PLAYER EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.6,
+       1.0,
+       2.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ],
+     "facing": -160,
+     "look": [
+      1.0,
+      1.6,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 4,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "2 PLAYERS",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "TWO",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 8
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "ONE",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 18
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -6.6,
+      1.0,
+      3.5
+     ],
+     "h": 1.1
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -6.2,
+      0.0,
+      5.6
+     ],
+     "facing": 160,
+     "look": [
+      -6.6,
+      1.0,
+      3.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 18,
+      "target": [
+       -6.6,
+       1.0,
+       3.5
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -6.6,
+       1.0,
+       3.5
+      ],
+      "text": "WHITELIST: 1",
+      "color": "#f87171",
+      "scale": 0.6,
+      "from": 6
+     },
+     {
+      "at": [
+       -6.6,
+       1.6,
+       3.5
+      ],
+      "text": "Pip",
+      "color": "#fef3c7",
+      "scale": 0.5,
+      "from": 20
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.6,
+       1.0,
+       3.5
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      -6.6,
+      1.3,
+      3.5
+     ],
+     "h": 0.9
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -6.2,
+      0.0,
+      5.6
+     ],
+     "facing": 160,
+     "look": [
+      -6.6,
+      1.0,
+      3.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "backWalk",
+      "f": 10,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -6.6,
+       1.4,
+       3.5
+      ],
+      "text": "WHITELIST: PIP",
+      "color": "#fca5a5",
+      "scale": 0.55,
+      "from": 0
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.6,
+       1.3,
+       3.5
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "sign-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      4.4,
+      0.6,
+      4.6
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.28,
+    "elevation": 10,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        3.2
+       ],
+       [
+        8.0,
+        0.0,
+        7.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
+     "facing": 120.0,
+     "look": [
+      6.0,
+      0.0,
+      6.4
+     ],
+     "at": [
+      3.4,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Pip",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 12,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 6,
+       "text": "Pip left the game"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       4.4,
+       0.6,
+       4.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "empty-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.5
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "props": [
+    {
+     "id": "dropped-lantern",
+     "item": "lantern",
+     "at": [
+      3.8,
+      0.4,
+      3.0
+     ]
+    }
+   ],
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "1 PLAYER EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0,
+      "until": 42
+     }
+    ],
+    "items": [
+     {
+      "item": "lantern",
+      "from": [
+       3.8,
+       0.4,
+       3.0
+      ],
+      "land": [
+       3.8,
+       0.0,
+       3.0
+      ],
+      "f": 4,
+      "until": 42
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "empty-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.19,
+    "elevation": 14,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "props": [
+    {
+     "id": "dead-lantern",
+     "item": "lantern",
+     "at": [
+      3.8,
+      0.4,
+      3.0
+     ]
+    }
+   ],
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 0
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.0,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "empty-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      1.0,
+      1.6,
+      2.0
+     ],
+     "h": 1.3
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {},
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       1.0,
+       0.4,
+       2.0
+      ],
+      "facing": 0,
+      "text": "1 PLAYER EXPECTED",
+      "w": 1.7,
+      "h": 0.9,
+      "post": 1.3,
+      "appear": 8,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "ONE",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 14
+     },
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "text": "EXPECTED",
+      "color": "#fde047",
+      "scale": 0.62,
+      "from": 20
+     }
+    ],
+    "endToast": {
+     "f": 20,
+     "text": "Subscribed"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.6,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  }
+ }
+}
