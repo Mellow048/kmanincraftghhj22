@@ -187,13 +187,13 @@
    "cue": "10",
    "sfx": "plink",
    "trim": 2,
-   "word": "potions"
+   "word": "book"
   },
   {
    "cue": "10",
    "sfx": "sparkle",
    "trim": 2,
-   "word": "sparks"
+   "word": "cure"
   },
   {
    "cue": "11",

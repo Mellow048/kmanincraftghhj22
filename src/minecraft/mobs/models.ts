@@ -191,7 +191,7 @@ const VILLAGER: MobModel = {
  *  reaching into the part below) so a tilt, the nose wiggle or the hat drag never opens a gap; and the robe bends at
  *  the hips (bend 12) for the sway, its hem staying clear of the legs. */
 const WITCH: MobModel = {
-  tex: [64, 128], rig: "villager", head: "head", defaultTexture: "entity/witch/witch", textures: (t) => t === "entity/witch/witch",
+  tex: [64, 128], rig: "villager", head: "head", defaultTexture: "entity/witch", textures: (t) => t === "entity/witch",
   scale: 0.9375, idle: "witch", legSwing: 0.28,
   // mc-thunder F1: the splash potion's sprites (mobs/thunder.ts; shown only from a `potion` / `potionThrow` act)
   slots: [{ tex: "item/splash_potion" }, { tex: "item/potion_overlay" }],

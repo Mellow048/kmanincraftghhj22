@@ -15,7 +15,7 @@
 
 # clip 03-library wait 0.22
 [09] Sam ran to the library and opened every book.
-[10] He read about potions, apples, and golden sparks.
+[10] He read every book, but he found no cure.
 [11] But no page said how to cure a zombie.
 [12] Sam walked out with no answer.
 

@@ -83,7 +83,7 @@ man = {'kind': 'MinecraftManifest', 'mcVersion': '1.21.10',
                  (ITEMS + HELD)},
        'textures': {**{f'block/{b}': {'file': 'vanilla/block/stone.png', 'src': 'vanilla',
                                      'w': 16, 'h': 16, 'layer': 'opaque'} for b in sorted(ids)},
-                     **{f'entity/{m}/{m}': {'file': 'vanilla/block/stone.png', 'src': 'vanilla',
+                     **{(f'entity/{m}' if m == 'witch' else f'entity/{m}/{m}'): {'file': 'vanilla/block/stone.png', 'src': 'vanilla',
                                             'w': 64, 'h': 64, 'layer': 'cutout'} for m in
                         ('player cow pig sheep chicken creeper zombie skeleton villager cat piglin'
                          ' zombified_piglin horse witch vex pillager').split()},
@@ -94,7 +94,7 @@ man = {'kind': 'MinecraftManifest', 'mcVersion': '1.21.10',
                         ('entity/villager/type/plains', 'entity/villager/profession/farmer',
                          'entity/villager/profession/librarian', 'entity/villager/profession/none',
                          'entity/villager/type/desert', 'entity/villager/profession/armorer')}},
-       'mobs': {m: {'name': m, 'textures': [f'entity/{m}/{m}'] + (
+       'mobs': {m: {'name': m, 'textures': [(f'entity/{m}' if m == 'witch' else f'entity/{m}/{m}')] + (
                    ['entity/villager/type/plains', 'entity/villager/profession/farmer',
                     'entity/villager/profession/librarian', 'entity/villager/profession/none',
                     'entity/villager/type/desert', 'entity/villager/profession/armorer']
