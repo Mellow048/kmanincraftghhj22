@@ -1,0 +1,3356 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "rico": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  },
+  "ava": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  },
+  "theo": {
+   "mob": "player",
+   "skin": "wide/server_friend_b",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ],
+     "facing": -107,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 10,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 24,
+      "target": [
+       2.5,
+       1.7,
+       3.5
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       2.5,
+       2.3,
+       3.5
+      ],
+      "text": "LOCKED",
+      "color": "#f87171",
+      "scale": 1.0,
+      "from": 4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.7,
+       3.5
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      2.5,
+      1.2,
+      3.5
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ],
+     "facing": 60,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 8,
+      "len": 18
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 12,
+      "n": 2
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.2,
+       3.5
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:ava,rico",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ],
+     "facing": -110,
+     "look": "rico"
+    },
+    "rico": {
+     "walk": {
+      "via": [
+       [
+        -4.6,
+        0.0,
+        5.6
+       ],
+       [
+        -3.4,
+        0.0,
+        5.5
+       ]
+      ],
+      "start": 0,
+      "speed": 0.08
+     },
+     "facing": -90.0,
+     "look": "ava",
+     "at": [
+      -4.6,
+      0.0,
+      5.6
+     ]
+    }
+   },
+   "acts": {
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "excited"
+     }
+    ],
+    "rico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rico",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "excited"
+     },
+     {
+      "kind": "point",
+      "f": 16,
+      "len": 18,
+      "target": [
+       2.5,
+       1.7,
+       3.5
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Rico",
+       "senderColor": "#fde047",
+       "text": "bet it's one dirt block"
+      },
+      {
+       "f": 18,
+       "sender": "Ava",
+       "senderColor": "#4ade80",
+       "text": "ten emeralds it's empty"
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:rico@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ava",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "rico",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ava",
+    "rico"
+   ]
+  },
+  "04": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "rico",
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "rico": {
+     "walk": {
+      "via": [
+       [
+        -3.4,
+        0.0,
+        5.5
+       ],
+       [
+        -1.1,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -140.0,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "at": [
+      -3.4,
+      0.0,
+      5.5
+     ]
+    },
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ],
+     "facing": 60,
+     "look": "rico"
+    }
+   },
+   "props": [
+    {
+     "id": "rico-pickaxe",
+     "item": "iron_pickaxe",
+     "at": [
+      -1.3,
+      1.2,
+      4.9
+     ]
+    }
+   ],
+   "acts": {
+    "rico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rico",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 10,
+      "len": 12
+     },
+     {
+      "kind": "fallBack",
+      "f": 24,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "angry"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 26,
+      "len": 16
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "shake": [
+     {
+      "f": 10,
+      "amp": 0.05,
+      "len": 6
+     }
+    ],
+    "tags": [
+     "exit:hero@0-end",
+     "exit:ava@0-end",
+     "exit:rico@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "rico",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "rico"
+   ]
+  },
+  "05": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "face:ava",
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "ava": {
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ],
+     "facing": -100,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": "ava"
+    },
+    "rico": {
+     "at": [
+      -1.1,
+      0.0,
+      4.6
+     ],
+     "facing": -140,
+     "look": "ava"
+    }
+   },
+   "acts": {
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "shock"
+     },
+     {
+      "kind": "backWalk",
+      "f": 14,
+      "len": 16
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "sad"
+     }
+    ],
+    "rico": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Rico",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 8,
+       "sender": "Ava",
+       "senderColor": "#4ade80",
+       "text": "or something way worse"
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-end",
+     "exit:rico@0-end",
+     "exit:ava@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ava",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ava"
+   ]
+  },
+  "06": {
+   "set": "plaza-dusk",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:ava,theo",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ],
+     "facing": -107,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      4.0,
+      0.0,
+      5.2
+     ],
+     "facing": 60,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "ava-books",
+     "item": "bookshelf",
+     "at": [
+      -2.4,
+      0.0,
+      4.2
+     ]
+    },
+    {
+     "id": "theo-books",
+     "item": "book",
+     "at": [
+      4.0,
+      1.2,
+      4.6
+     ]
+    }
+   ],
+   "acts": {
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 16
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 20,
+      "len": 16
+     },
+     {
+      "kind": "nod",
+      "f": 30,
+      "n": 2
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Ava",
+       "senderColor": "#4ade80",
+       "text": "enchanted books. easy."
+      },
+      {
+       "f": 20,
+       "sender": "Theo",
+       "senderColor": "#60a5fa",
+       "text": "no, it's a pet. alive."
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ava"
+     },
+     {
+      "id": "theo"
+     }
+    ]
+   },
+   "frame": [
+    "ava",
+    "theo"
+   ]
+  },
+  "07": {
+   "set": "plaza-dusk",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ],
+     "facing": 60,
+     "look": "hero"
+    },
+    "theo": {
+     "at": [
+      4.0,
+      0.0,
+      5.2
+     ],
+     "facing": 87,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 16,
+      "len": 18,
+      "target": [
+       0.4,
+       1.5,
+       5.4
+      ]
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:ava@0-end",
+     "exit:theo@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "08": {
+   "set": "plaza-dusk",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      8.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.28,
+    "elevation": 12,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        5.0
+       ],
+       [
+        -3.0,
+        0.0,
+        7.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 30.0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ],
+     "at": [
+      -2.4,
+      0.0,
+      5.0
+     ]
+    },
+    "theo": {
+     "walk": {
+      "via": [
+       [
+        4.0,
+        0.0,
+        5.2
+       ],
+       [
+        3.4,
+        0.0,
+        7.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -30.0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ],
+     "at": [
+      4.0,
+      0.0,
+      5.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 12,
+      "len": 18
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "worried"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 12,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.8,
+       13.0
+      ],
+      "text": "gate",
+      "color": "#fbbf24",
+      "scale": 0.9,
+      "from": 10
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       8.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      10.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.28,
+    "elevation": 10,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ]
+    },
+    "ava": {
+     "at": [
+      -3.0,
+      0.0,
+      7.6
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ]
+    },
+    "theo": {
+     "at": [
+      3.4,
+      0.0,
+      7.8
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "shock"
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "panicJump",
+      "f": 10,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "shock"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "backWalk",
+      "f": 12,
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.6,
+       13.0
+      ],
+      "text": "!!",
+      "color": "#ef4444",
+      "scale": 1.2,
+      "from": 4
+     }
+    ],
+    "shake": [
+     {
+      "f": 6,
+      "amp": 0.06,
+      "len": 20
+     }
+    ],
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       10.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:ava,theo",
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "ava": {
+     "walk": {
+      "via": [
+       [
+        -3.0,
+        0.0,
+        7.6
+       ],
+       [
+        -6.2,
+        0.0,
+        6.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16
+     },
+     "facing": -90.0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ],
+     "at": [
+      -3.0,
+      0.0,
+      7.6
+     ]
+    },
+    "theo": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        7.8
+       ],
+       [
+        6.4,
+        0.0,
+        6.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16
+     },
+     "facing": 90.0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ],
+     "at": [
+      3.4,
+      0.0,
+      7.8
+     ]
+    },
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ],
+     "facing": -132,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "gate-torch",
+     "item": "torch",
+     "at": [
+      0.0,
+      2.0,
+      12.6
+     ]
+    }
+   ],
+   "acts": {
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "shock"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "angry"
+     },
+     {
+      "kind": "swordUp",
+      "f": 14,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:ava@0-18",
+     "exit:theo@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ava",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "theo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ava",
+    "theo"
+   ]
+  },
+  "11": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.4,
+        0.0,
+        5.4
+       ],
+       [
+        1.5,
+        0.0,
+        4.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -150.0,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "at": [
+      0.4,
+      0.0,
+      5.4
+     ]
+    },
+    "ava": {
+     "at": [
+      -6.2,
+      0.0,
+      6.4
+     ],
+     "facing": -60,
+     "look": "hero"
+    },
+    "theo": {
+     "at": [
+      6.4,
+      0.0,
+      6.6
+     ],
+     "facing": 60,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "angry"
+     },
+     {
+      "kind": "reach",
+      "f": 18,
+      "len": 14,
+      "target": [
+       2.5,
+       1.7,
+       3.5
+      ]
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "shock"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:ava@0-end",
+     "exit:theo@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "12": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -6.2,
+      0.0,
+      6.4
+     ],
+     "facing": -60,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      6.4,
+      0.0,
+      6.6
+     ],
+     "facing": 60,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 6,
+      "len": 14,
+      "target": [
+       2.5,
+       1.7,
+       3.5
+      ]
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 20,
+      "len": 18
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 22,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        14,
+        0.92
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.7,
+       3.5
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -6.2,
+      0.0,
+      6.4
+     ],
+     "facing": -60,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      6.4,
+      0.0,
+      6.6
+     ],
+     "facing": 60,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "loot-torch",
+     "item": "torch",
+     "at": [
+      1.6,
+      1.1,
+      4.2
+     ]
+    },
+    {
+     "id": "loot-apple",
+     "item": "golden_apple",
+     "at": [
+      2.4,
+      1.1,
+      4.4
+     ]
+    },
+    {
+     "id": "loot-iron",
+     "item": "iron_block",
+     "at": [
+      3.2,
+      1.1,
+      4.0
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 10,
+      "len": 10
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 20
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "shock"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.7,
+       3.5
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      9.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.28,
+    "elevation": 13,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ]
+    },
+    "ava": {
+     "walk": {
+      "via": [
+       [
+        -6.2,
+        0.0,
+        6.4
+       ],
+       [
+        -2.2,
+        0.0,
+        6.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ],
+     "at": [
+      -6.2,
+      0.0,
+      6.4
+     ]
+    },
+    "theo": {
+     "walk": {
+      "via": [
+       [
+        6.4,
+        0.0,
+        6.6
+       ],
+       [
+        2.4,
+        0.0,
+        6.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.14
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      1.6,
+      11.0
+     ],
+     "at": [
+      6.4,
+      0.0,
+      6.6
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 14,
+      "len": 12
+     },
+     {
+      "kind": "swing",
+      "f": 38,
+      "len": 12
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 18,
+      "len": 12
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "swing",
+      "f": 26,
+      "len": 12
+     }
+    ]
+   },
+   "raw": {
+    "shake": [
+     {
+      "f": 10,
+      "amp": 0.05,
+      "len": 26
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       9.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "plaza-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.5,
+      0.0,
+      5.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.28,
+    "elevation": 11,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": 20,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.2,
+      0.0,
+      6.2
+     ],
+     "facing": 30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      2.4,
+      0.0,
+      6.4
+     ],
+     "facing": -30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 20,
+      "n": 2
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": 12,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.5,
+       0.0,
+       5.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "plaza-dawn",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": -129,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.2,
+      0.0,
+      6.2
+     ],
+     "facing": 30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      2.4,
+      0.0,
+      6.4
+     ],
+     "facing": -30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "iron-block-hero",
+     "item": "iron_block",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 12,
+      "len": 18
+     },
+     {
+      "kind": "reach",
+      "f": 22,
+      "len": 14,
+      "target": [
+       2.5,
+       1.7,
+       3.5
+      ]
+     },
+     {
+      "f": 49,
+      "kind": "reach",
+      "target": [
+       2.5,
+       1.9,
+       3.5
+      ],
+      "len": 10
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "duck",
+      "f": 6,
+      "len": 14
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       2.5,
+       2.1,
+       3.5
+      ],
+      "text": "empty",
+      "color": "#94a3b8",
+      "scale": 0.9,
+      "from": 4
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 57,
+       "item": "iron-block-hero"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "iron_block",
+      "from": [
+       2.5,
+       1.9,
+       3.5
+      ],
+      "land": [
+       2.5,
+       1.9,
+       3.5
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 53,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.7,
+       3.5
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "plaza-dawn",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:ava,theo",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "ava": {
+     "at": [
+      -2.2,
+      0.0,
+      6.2
+     ],
+     "facing": -120,
+     "look": "hero"
+    },
+    "theo": {
+     "at": [
+      2.4,
+      0.0,
+      6.4
+     ],
+     "facing": 157,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": 20,
+     "look": "ava"
+    }
+   },
+   "acts": {
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 4,
+      "len": 24,
+      "target": [
+       2.5,
+       1.2,
+       3.5
+      ]
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 22,
+      "target": [
+       1.5,
+       1.5,
+       4.3
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:ava@0-18",
+     "exit:theo@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "ava",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "theo",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "ava",
+    "theo"
+   ]
+  },
+  "18": {
+   "set": "plaza-dawn",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "two:hero,ava",
+    "headroom": 0.28,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": 40,
+     "look": "ava"
+    },
+    "ava": {
+     "at": [
+      -2.2,
+      0.0,
+      6.2
+     ],
+     "facing": 40,
+     "look": "hero"
+    },
+    "theo": {
+     "at": [
+      2.4,
+      0.0,
+      6.4
+     ],
+     "facing": -40,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 20
+     },
+     {
+      "kind": "headShake",
+      "f": 26,
+      "len": 16
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "sad"
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "ava",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "ava"
+   ]
+  },
+  "19": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.4,
+      0.0,
+      4.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.0,
+      0.0,
+      6.2
+     ],
+     "facing": 30,
+     "look": "hero"
+    },
+    "theo": {
+     "at": [
+      2.6,
+      0.0,
+      6.4
+     ],
+     "facing": -30,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "place",
+      "f": 20,
+      "len": 12
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "sit",
+      "f": 10,
+      "len": 20
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "card": "meanwhile",
+    "worldMarks": [
+     {
+      "at": [
+       2.5,
+       2.3,
+       3.5
+      ],
+      "text": "4:00",
+      "color": "#93c5fd",
+      "scale": 0.9,
+      "from": 4
+     }
+    ],
+    "tags": [
+     "exit:ava@0-end",
+     "exit:theo@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "20": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.4,
+      0.0,
+      4.4
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.0,
+      0.0,
+      6.2
+     ],
+     "facing": 30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      2.6,
+      0.0,
+      6.4
+     ],
+     "facing": -30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "stock-apple",
+     "item": "golden_apple",
+     "at": [
+      2.4,
+      1.1,
+      4.3
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 6,
+      "len": 16,
+      "target": [
+       2.5,
+       1.7,
+       3.5
+      ]
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 18,
+      "len": 16
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        14,
+        0.92
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.7,
+       3.5
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      2.5,
+      1.7,
+      3.5
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.2,
+      0.0,
+      6.2
+     ],
+     "facing": 30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      2.4,
+      0.0,
+      6.4
+     ],
+     "facing": -30,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "patChest",
+      "f": 8,
+      "len": 16
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 16,
+      "n": 2
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.7,
+       3.5
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      2.0,
+      0.0,
+      4.6
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.5,
+      0.0,
+      4.3
+     ],
+     "facing": -150,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "ava": {
+     "at": [
+      -2.2,
+      0.0,
+      6.2
+     ],
+     "facing": 40,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    },
+    "theo": {
+     "at": [
+      2.4,
+      0.0,
+      6.4
+     ],
+     "facing": -40,
+     "look": [
+      2.5,
+      1.7,
+      3.5
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy"
+     }
+    ],
+    "ava": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ava",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 12,
+      "len": 24
+     }
+    ],
+    "theo": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Theo",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 14,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "plaza-chest",
+      "at": [
+       2,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     {
+      "id": "second-chest",
+      "at": [
+       0,
+       1,
+       3
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "endToast": {
+     "f": 16,
+     "text": "Subscribed"
+    },
+    "tags": [
+     "exit:hero@0-18",
+     "exit:ava@0-18",
+     "exit:theo@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.0,
+       0.0,
+       4.6
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  }
+ }
+}

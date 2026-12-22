@@ -1,0 +1,65 @@
+{
+  "defaultSet": "dead-night",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "dead-night",
+    "02": "dead-night",
+    "03": "dead-night",
+    "04": "dead-day",
+    "05": "dead-day",
+    "06": "dead-day",
+    "07": "dead-day",
+    "08": "dead-day",
+    "09": "storm-night",
+    "10": "storm-night",
+    "11": "storm-night",
+    "12": "storm-night",
+    "13": "rebuilt-dawn",
+    "14": "rebuilt-dawn",
+    "15": "rebuilt-dawn",
+    "16": "rebuilt-dawn",
+    "17": "rebuilt-dawn",
+    "18": "rebuilt-dawn",
+    "19": "rebuilt-dawn",
+    "20": "alive-day",
+    "21": "alive-day",
+    "22": "alive-day"
+  },
+  "spots": {
+    "hero": [
+      -1.0,
+      0.0,
+      4.6
+    ],
+    "door": [
+      -5.5,
+      0.0,
+      3.4
+    ],
+    "porch": [
+      -5.5,
+      0.0,
+      5.4
+    ],
+    "street": [
+      1.0,
+      0.0,
+      6.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

@@ -1,0 +1,2421 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "kane": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  },
+  "wren": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "dead-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -6.0,
+      1.0,
+      3.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.28,
+    "elevation": 11,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "hal-planks",
+     "item": "oak_planks",
+     "at": [
+      -2.4,
+      0.4,
+      4.4
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 10,
+      "len": 14
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -4.0,
+       2.6,
+       3.4
+      ],
+      "text": "online",
+      "color": "#4ade80",
+      "scale": 0.8,
+      "from": 6
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.0,
+       1.0,
+       3.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "dead-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": 112,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "oak-planks-hero",
+     "item": "oak_planks",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 18,
+      "target": [
+       -4.0,
+       1.6,
+       3.4
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "f": 4,
+      "kind": "reach",
+      "target": [
+       -2.4,
+       0.4,
+       4.4
+      ],
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": 12,
+       "item": "oak-planks-hero"
+      }
+     ]
+    },
+    "items": [
+     {
+      "item": "oak_planks",
+      "from": [
+       -2.4,
+       0.4,
+       4.4
+      ],
+      "land": [
+       -2.4,
+       0.4,
+       4.4
+      ],
+      "f": 0,
+      "toss": 1,
+      "pickup": {
+       "f": 8,
+       "by": "hero",
+       "len": 5,
+       "height": 0.95
+      }
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "03": {
+   "set": "dead-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -4.0,
+      1.6,
+      3.4
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": 112,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "patch-plank",
+     "item": "oak_planks",
+     "at": [
+      -4.0,
+      1.6,
+      3.6
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 6,
+      "len": 20,
+      "target": [
+       -4.0,
+       1.6,
+       3.4
+      ]
+     },
+     {
+      "kind": "headDrop",
+      "f": 22,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -4.0,
+       1.6,
+       3.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "dead-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:hero,kane",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    },
+    "kane": {
+     "at": [
+      2.6,
+      0.0,
+      5.4
+     ],
+     "facing": 100,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 18
+     },
+     {
+      "kind": "shrug",
+      "f": 22,
+      "len": 16
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 18,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Kane",
+       "senderColor": "#fde047",
+       "text": "nobody's coming back here, man"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "kane"
+     }
+    ]
+   },
+   "frame": [
+    "hero",
+    "kane"
+   ]
+  },
+  "05": {
+   "set": "dead-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -4.0,
+      1.6,
+      3.4
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    },
+    "kane": {
+     "at": [
+      2.6,
+      0.0,
+      5.4
+     ],
+     "facing": 100,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 6,
+      "len": 22,
+      "target": [
+       -4.0,
+       1.6,
+       3.4
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "shatter": [
+     {
+      "at": [
+       -4.0,
+       1.6,
+       3.4
+      ],
+      "f": 10,
+      "len": 14,
+      "kind": "glass"
+     }
+    ],
+    "shake": [
+     {
+      "f": 10,
+      "amp": 0.03,
+      "len": 12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:kane@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -4.0,
+       1.6,
+       3.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "dead-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": 112,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    },
+    "kane": {
+     "at": [
+      2.6,
+      0.0,
+      5.4
+     ],
+     "facing": 100,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "pane-a",
+     "item": "glass",
+     "at": [
+      -4.2,
+      1.6,
+      3.5
+     ]
+    },
+    {
+     "id": "pane-b",
+     "item": "glass",
+     "at": [
+      -3.6,
+      1.6,
+      3.5
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 6,
+      "len": 20,
+      "target": [
+       -4.0,
+       1.6,
+       3.4
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 18,
+      "len": 14
+     }
+    ],
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:kane@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "07": {
+   "set": "dead-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -5.5,
+      1.4,
+      0.0
+     ],
+     "h": 1.0
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.6,
+      0.0,
+      1.1
+     ],
+     "facing": -160,
+     "look": [
+      -5.5,
+      1.4,
+      0.0
+     ]
+    },
+    "kane": {
+     "walk": {
+      "via": [
+       [
+        2.6,
+        0.0,
+        5.4
+       ],
+       [
+        -2.0,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.16
+     },
+     "facing": 120.0,
+     "look": [
+      -5.5,
+      1.4,
+      0.0
+     ],
+     "at": [
+      2.6,
+      0.0,
+      5.4
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 6,
+      "len": 18,
+      "target": [
+       -5.5,
+       1.4,
+       0.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "sad"
+     }
+    ],
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 16,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "her-chest",
+      "at": [
+       -5.5,
+       1.0,
+       0.0
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -5.5,
+       2.0,
+       0.0
+      ],
+      "text": "WREN",
+      "color": "#f472b6",
+      "scale": 0.9,
+      "from": 8
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -5.5,
+       1.4,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "dead-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:hero,kane",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.6,
+      0.0,
+      1.1
+     ],
+     "facing": -68,
+     "look": "kane"
+    },
+    "kane": {
+     "at": [
+      -2.0,
+      0.0,
+      2.8
+     ],
+     "facing": 120,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     }
+    ],
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 12,
+       "sender": "Hal",
+       "senderColor": "#4ade80",
+       "text": "i broke it. three years ago."
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-18",
+     "exit:kane@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "kane",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "kane"
+   ]
+  },
+  "09": {
+   "set": "storm-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -6.0,
+      2.0,
+      2.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.28,
+    "elevation": 12,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    },
+    "kane": {
+     "at": [
+      2.6,
+      0.0,
+      5.4
+     ],
+     "facing": 100,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 20
+     }
+    ],
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "backWalk",
+      "f": 10,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.55
+      ],
+      [
+       30,
+       0.95
+      ]
+     ],
+     "rain": 0.82
+    },
+    "shatter": [
+     {
+      "at": [
+       -6.0,
+       4.4,
+       1.0
+      ],
+      "f": 6,
+      "len": 18,
+      "kind": "wood"
+     }
+    ],
+    "shake": [
+     {
+      "f": 6,
+      "amp": 0.05,
+      "len": 24
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.0,
+       2.0,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "storm-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": [
+      -4.0,
+      1.6,
+      3.4
+     ]
+    },
+    "kane": {
+     "at": [
+      2.6,
+      0.0,
+      5.4
+     ],
+     "facing": 100,
+     "look": "hero"
+    }
+   },
+   "props": [
+    {
+     "id": "beam-a",
+     "item": "oak_planks",
+     "at": [
+      -3.0,
+      0.4,
+      4.2
+     ]
+    },
+    {
+     "id": "beam-b",
+     "item": "oak_planks",
+     "at": [
+      -2.6,
+      0.4,
+      4.4
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 6,
+      "len": 14
+     },
+     {
+      "kind": "place",
+      "f": 20,
+      "len": 14
+     },
+     {
+      "kind": "place",
+      "f": 34,
+      "len": 14
+     }
+    ],
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.95
+      ],
+      [
+       "end",
+       0.6
+      ]
+     ],
+     "rain": 0.8
+    },
+    "tags": [
+     "exit:kane@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "11": {
+   "set": "storm-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -5.5,
+      1.4,
+      0.0
+     ],
+     "h": 1.0
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.4,
+      0.0,
+      1.6
+     ],
+     "facing": -160,
+     "look": [
+      -5.5,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 8,
+      "len": 16
+     },
+     {
+      "kind": "patChest",
+      "f": 26,
+      "len": 14
+     }
+    ]
+   },
+   "raw": {
+    "chests": [
+     {
+      "id": "her-chest",
+      "at": [
+       -5.5,
+       1.0,
+       0.0
+      ],
+      "facing": "east",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -5.5,
+       1.4,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "storm-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -4.0,
+      1.0,
+      4.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.28,
+    "elevation": 10,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -4.6,
+        0.0,
+        1.1
+       ],
+       [
+        -6.0,
+        0.0,
+        1.1
+       ],
+       [
+        -6.0,
+        0.0,
+        4.4
+       ],
+       [
+        -4.0,
+        0.0,
+        5.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": -150.0,
+     "look": [
+      -5.5,
+      0.0,
+      3.4
+     ],
+     "at": [
+      -4.6,
+      0.0,
+      1.1
+     ]
+    },
+    "kane": {
+     "at": [
+      2.6,
+      0.0,
+      5.4
+     ],
+     "facing": 100,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 10,
+      "len": 20
+     }
+    ],
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 14,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.6
+      ],
+      [
+       "end",
+       0.35
+      ]
+     ],
+     "rain": 0.5
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -4.0,
+       1.0,
+       4.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "rebuilt-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -5.5,
+      0.0,
+      3.4
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": [
+      -5.5,
+      0.0,
+      3.4
+     ]
+    },
+    "wren": {
+     "walk": {
+      "via": [
+       [
+        -6.6,
+        0.0,
+        6.2
+       ],
+       [
+        -6.6,
+        0.0,
+        4.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.07
+     },
+     "facing": -170.0,
+     "look": [
+      -5.5,
+      0.0,
+      3.4
+     ],
+     "at": [
+      -6.6,
+      0.0,
+      6.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "shock"
+     }
+    ],
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "text": "Wren joined the game"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -5.5,
+       0.0,
+       3.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "rebuilt-dawn",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      -5.5,
+      0.0,
+      3.4
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -179,
+     "look": [
+      -5.5,
+      0.0,
+      3.4
+     ]
+    },
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": "wren"
+    }
+   },
+   "acts": {
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 20
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:wren@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -5.5,
+       0.0,
+       3.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "rebuilt-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -6.0,
+      2.0,
+      3.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.28,
+    "elevation": 10,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": [
+      -5.5,
+      0.0,
+      3.4
+     ]
+    },
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -179,
+     "look": [
+      -5.5,
+      0.0,
+      3.4
+     ]
+    }
+   },
+   "acts": {
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 20,
+      "target": [
+       -5.5,
+       0.0,
+       3.4
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 18,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wren@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.0,
+       2.0,
+       3.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "rebuilt-dawn",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:wren,hero",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -179,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ],
+     "facing": -150,
+     "look": "wren"
+    }
+   },
+   "acts": {
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "duck",
+      "f": 14,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 6,
+       "sender": "Wren",
+       "senderColor": "#f472b6",
+       "text": "who fixed my house?"
+      }
+     ]
+    },
+    "tags": [
+     "exit:wren@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "wren",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "wren",
+    "hero"
+   ]
+  },
+  "17": {
+   "set": "rebuilt-dawn",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -3.0,
+      1.0,
+      4.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.28,
+    "elevation": 10,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.0,
+        0.0,
+        4.6
+       ],
+       [
+        3.0,
+        0.0,
+        6.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
+     "facing": 120.0,
+     "look": [
+      1.0,
+      0.0,
+      6.0
+     ],
+     "at": [
+      -1.0,
+      0.0,
+      4.6
+     ]
+    },
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -179,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 10,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wren@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -3.0,
+       1.0,
+       4.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "rebuilt-dawn",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -6.0,
+      1.0,
+      4.0
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -150,
+     "look": [
+      -5.2,
+      1.2,
+      4.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 8,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -5.2,
+       0.0,
+       4.4
+      ],
+      "facing": 0,
+      "text": "THANK YOU,\nWHOEVER YOU ARE",
+      "w": 1.6,
+      "h": 0.85,
+      "post": 1.2,
+      "appear": 10,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.0,
+       1.0,
+       4.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "rebuilt-dawn",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": "hero",
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.4,
+      0.0,
+      6.4
+     ],
+     "facing": 145,
+     "look": [
+      -5.2,
+      1.2,
+      4.4
+     ]
+    },
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -179,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 8,
+      "n": 1
+     },
+     {
+      "kind": "backWalk",
+      "f": 20,
+      "len": 18
+     }
+    ],
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "signs": [
+     {
+      "at": [
+       -5.2,
+       0.0,
+       4.4
+      ],
+      "facing": 0,
+      "text": "THANK YOU,\nWHOEVER YOU ARE",
+      "w": 1.6,
+      "h": 0.85,
+      "post": 1.2,
+      "appear": 0,
+      "lit": [
+       [
+        0,
+        0.95
+       ]
+      ]
+     }
+    ],
+    "tags": [
+     "exit:wren@0-end",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero"
+   ]
+  },
+  "20": {
+   "set": "alive-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -2.0,
+      1.0,
+      4.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.28,
+    "elevation": 12,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.0,
+      0.0,
+      6.4
+     ],
+     "facing": -150,
+     "look": [
+      -5.5,
+      0.0,
+      3.4
+     ]
+    },
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -179,
+     "look": "hero"
+    },
+    "kane": {
+     "at": [
+      3.0,
+      0.0,
+      5.6
+     ],
+     "facing": 100,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "fix-planks",
+     "item": "oak_planks",
+     "at": [
+      -3.4,
+      0.4,
+      6.0
+     ]
+    }
+   ],
+   "acts": {
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 6,
+      "len": 22
+     }
+    ],
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "happy"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 14,
+      "len": 16
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -2.0,
+       1.0,
+       4.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "alive-day",
+   "cam": {
+    "shot": "two_shot",
+    "subject": "group:hero,kane",
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.0,
+      0.0,
+      6.4
+     ],
+     "facing": -150,
+     "look": "kane"
+    },
+    "kane": {
+     "at": [
+      3.0,
+      0.0,
+      5.6
+     ],
+     "facing": 100,
+     "look": "hero"
+    },
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": -170,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "thumbsUp",
+      "f": 8,
+      "len": 22
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 16,
+      "len": 18
+     }
+    ],
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:kane@0-18",
+     "exit:wren@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       8,
+       "end"
+      ]
+     },
+     {
+      "id": "kane",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "frame": [
+    "hero",
+    "kane"
+   ]
+  },
+  "22": {
+   "set": "alive-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -14.0,
+      1.0,
+      3.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.28,
+    "elevation": 11,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -4.0,
+        0.0,
+        6.4
+       ],
+       [
+        -11.0,
+        0.0,
+        6.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.12
+     },
+     "facing": 170.0,
+     "look": [
+      -16.0,
+      1.2,
+      3.4
+     ],
+     "at": [
+      -4.0,
+      0.0,
+      6.4
+     ]
+    },
+    "wren": {
+     "at": [
+      -6.6,
+      0.0,
+      4.8
+     ],
+     "facing": 20,
+     "look": "hero"
+    },
+    "kane": {
+     "at": [
+      3.0,
+      0.0,
+      5.6
+     ],
+     "facing": 110,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "wren": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Wren",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 8,
+      "len": 22
+     }
+    ],
+    "kane": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Kane",
+      "len": 999
+     },
+     {
+      "kind": "nod",
+      "f": 12,
+      "n": 2
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Hal",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "endToast": {
+     "f": 18,
+     "text": "Subscribed"
+    },
+    "tags": [
+     "exit:hero@0-18",
+     "exit:wren@0-18",
+     "exit:kane@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -14.0,
+       1.0,
+       3.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  }
+ }
+}

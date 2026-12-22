@@ -1,0 +1,229 @@
+{
+ "film": "the-player-who-kept-one-chest-locked",
+ "music": {
+  "track": "assets/music/up_happy.m4a",
+  "trackFrom": 2.5,
+  "gain": -16,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "curious",
+    "track": "assets/music/up_happy.m4a",
+    "gain": 0
+   },
+   {
+    "from": "05",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -2
+   },
+   {
+    "from": "09",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "15",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.4
+   },
+   {
+    "from": "19",
+    "mood": "hope",
+    "track": "assets/music/up_happy.m4a",
+    "gain": 0.8
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "08",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "09",
+   "to": "14",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "15",
+   "to": "18",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "19",
+   "to": "22",
+   "bed": "village",
+   "gain": -25
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "whoosh",
+   "trim": 2
+  },
+  {
+   "cue": "01",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "locked"
+  },
+  {
+   "cue": "02",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "padlock"
+  },
+  {
+   "cue": "03",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "laughed"
+  },
+  {
+   "cue": "04",
+   "sfx": "clank",
+   "trim": 2,
+   "word": "bounced"
+  },
+  {
+   "cue": "05",
+   "sfx": "sting",
+   "trim": 2,
+   "word": "darker"
+  },
+  {
+   "cue": "06",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "books"
+  },
+  {
+   "cue": "06",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "pet"
+  },
+  {
+   "cue": "07",
+   "sfx": "rustle",
+   "trim": 2,
+   "word": "shook"
+  },
+  {
+   "cue": "08",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "lamps"
+  },
+  {
+   "cue": "09",
+   "sfx": "whoosh_low",
+   "trim": 2,
+   "word": "raiders"
+  },
+  {
+   "cue": "10",
+   "sfx": "sting",
+   "trim": 2,
+   "word": "poured"
+  },
+  {
+   "cue": "10",
+   "sfx": "whoosh",
+   "trim": 2,
+   "word": "ran"
+  },
+  {
+   "cue": "11",
+   "sfx": "step_stone",
+   "trim": 2,
+   "word": "walked"
+  },
+  {
+   "cue": "12",
+   "sfx": "creak",
+   "trim": 2,
+   "word": "opened"
+  },
+  {
+   "cue": "13",
+   "sfx": "sparkle",
+   "trim": 2,
+   "word": "armor"
+  },
+  {
+   "cue": "13",
+   "sfx": "coin",
+   "trim": 2,
+   "word": "apples"
+  },
+  {
+   "cue": "14",
+   "sfx": "clank",
+   "trim": 2,
+   "word": "fought"
+  },
+  {
+   "cue": "15",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "standing"
+  },
+  {
+   "cue": "16",
+   "sfx": "creak",
+   "trim": 2,
+   "word": "empty"
+  },
+  {
+   "cue": "17",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "asked"
+  },
+  {
+   "cue": "18",
+   "sfx": "rustle",
+   "trim": 2,
+   "word": "himself"
+  },
+  {
+   "cue": "19",
+   "sfx": "step_stone",
+   "trim": 2,
+   "word": "restocked"
+  },
+  {
+   "cue": "20",
+   "sfx": "paper",
+   "trim": 2,
+   "word": "logged"
+  },
+  {
+   "cue": "21",
+   "sfx": "chime",
+   "trim": 2,
+   "word": "thank"
+  },
+  {
+   "cue": "22",
+   "sfx": "sparkle",
+   "trim": 2,
+   "word": "locked"
+  },
+  {
+   "cue": "22",
+   "sfx": "bell",
+   "trim": 2,
+   "word": "Subscribe"
+  }
+ ]
+}

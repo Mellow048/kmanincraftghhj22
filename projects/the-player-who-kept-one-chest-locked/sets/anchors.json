@@ -1,0 +1,70 @@
+{
+  "defaultSet": "plaza-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "plaza-day",
+    "02": "plaza-day",
+    "03": "plaza-day",
+    "04": "plaza-day",
+    "05": "plaza-day",
+    "06": "plaza-dusk",
+    "07": "plaza-dusk",
+    "08": "plaza-dusk",
+    "09": "plaza-night",
+    "10": "plaza-night",
+    "11": "plaza-night",
+    "12": "plaza-night",
+    "13": "plaza-night",
+    "14": "plaza-dawn",
+    "15": "plaza-dawn",
+    "16": "plaza-dawn",
+    "17": "plaza-dawn",
+    "18": "plaza-dawn",
+    "19": "plaza-dawn",
+    "20": "plaza-dawn",
+    "21": "plaza-dawn",
+    "22": "plaza-dawn"
+  },
+  "spots": {
+    "hero": [
+      0.5,
+      0.0,
+      4.8
+    ],
+    "chest": [
+      2,
+      1.0,
+      3
+    ],
+    "gate": [
+      0.0,
+      0.0,
+      13.0
+    ],
+    "friend": [
+      3.4,
+      0.0,
+      4.2
+    ],
+    "crowd": [
+      -3.0,
+      0.0,
+      5.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

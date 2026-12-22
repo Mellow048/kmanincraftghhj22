@@ -1,0 +1,236 @@
+{
+ "film": "the-player-who-rebuilt-a-dead-servers-house",
+ "music": {
+  "track": "assets/music/up_sad.m4a",
+  "trackFrom": 0,
+  "gain": -17,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "drone",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -2
+   },
+   {
+    "from": "04",
+    "mood": "explain",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "08",
+    "mood": "dark",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "09",
+    "mood": "grind",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.5
+   },
+   {
+    "from": "13",
+    "mood": "hope",
+    "track": "assets/music/up_happy.m4a",
+    "gain": 0.2
+   },
+   {
+    "from": "17",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.6
+   },
+   {
+    "from": "20",
+    "mood": "town",
+    "track": "assets/music/up_happy.m4a",
+    "gain": 0.8
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "03",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "04",
+   "to": "08",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "09",
+   "to": "12",
+   "bed": "wind",
+   "gain": -25
+  },
+  {
+   "from": "13",
+   "to": "19",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "20",
+   "to": "22",
+   "bed": "village",
+   "gain": -25
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "sting",
+   "trim": 2,
+   "word": "died"
+  },
+  {
+   "cue": "02",
+   "sfx": "whoosh_low",
+   "trim": 2,
+   "word": "wrecked"
+  },
+  {
+   "cue": "03",
+   "sfx": "thud",
+   "trim": 3,
+   "word": "places"
+  },
+  {
+   "cue": "04",
+   "sfx": "bonk",
+   "trim": 2,
+   "word": "laughed"
+  },
+  {
+   "cue": "05",
+   "sfx": "hit",
+   "trim": 2,
+   "word": "smash"
+  },
+  {
+   "cue": "06",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "panes"
+  },
+  {
+   "cue": "07",
+   "sfx": "chime",
+   "trim": 4,
+   "word": "name"
+  },
+  {
+   "cue": "08",
+   "sfx": "boom",
+   "trim": 2,
+   "word": "broke"
+  },
+  {
+   "cue": "09",
+   "sfx": "gust",
+   "trim": 2,
+   "word": "storm"
+  },
+  {
+   "cue": "09",
+   "sfx": "creak",
+   "trim": 4,
+   "word": "roof"
+  },
+  {
+   "cue": "10",
+   "sfx": "step_wood",
+   "trim": 3,
+   "word": "board"
+  },
+  {
+   "cue": "11",
+   "sfx": "creak",
+   "trim": 3,
+   "word": "chest"
+  },
+  {
+   "cue": "12",
+   "sfx": "swish",
+   "trim": 2,
+   "word": "told"
+  },
+  {
+   "cue": "13",
+   "sfx": "blip",
+   "trim": 3,
+   "word": "logged"
+  },
+  {
+   "cue": "14",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "stopped"
+  },
+  {
+   "cue": "14",
+   "sfx": "creak",
+   "trim": 6,
+   "word": "house"
+  },
+  {
+   "cue": "15",
+   "sfx": "chime",
+   "trim": 4,
+   "word": "whole"
+  },
+  {
+   "cue": "16",
+   "sfx": "pop",
+   "trim": 3,
+   "word": "chat"
+  },
+  {
+   "cue": "17",
+   "sfx": "whoosh",
+   "trim": 2,
+   "word": "walking"
+  },
+  {
+   "cue": "18",
+   "sfx": "pop",
+   "trim": 2,
+   "word": "sign"
+  },
+  {
+   "cue": "19",
+   "sfx": "step_grass",
+   "trim": 2,
+   "word": "walking"
+  },
+  {
+   "cue": "20",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "players"
+  },
+  {
+   "cue": "20",
+   "sfx": "chime",
+   "trim": 4,
+   "word": "eleven"
+  },
+  {
+   "cue": "21",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "update"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 2,
+   "word": "Subscribe"
+  }
+ ]
+}
