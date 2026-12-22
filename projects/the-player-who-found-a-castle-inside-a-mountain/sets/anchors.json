@@ -1,0 +1,90 @@
+{
+  "defaultSet": "mine-tunnel",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "mine-tunnel",
+    "02": "mine-tunnel",
+    "03": "mine-tunnel",
+    "04": "mine-tunnel",
+    "05": "mine-tunnel",
+    "06": "mine-tunnel",
+    "07": "mine-tunnel",
+    "08": "castle-hall",
+    "09": "castle-hall",
+    "10": "castle-hall",
+    "11": "castle-hall",
+    "12": "castle-hall",
+    "13": "castle-hall",
+    "14": "castle-hall",
+    "15": "castle-hall",
+    "16": "castle-throne",
+    "17": "castle-throne",
+    "18": "castle-throne",
+    "19": "castle-hall",
+    "20": "castle-hall",
+    "21": "surface-night",
+    "22": "castle-throne"
+  },
+  "spots": {
+    "tunnel_hero": [
+      1.6,
+      0.0,
+      2.4
+    ],
+    "tunnel_wall": [
+      0.0,
+      1.6,
+      -7.4
+    ],
+    "hall_door": [
+      -6.4,
+      0.0,
+      3.4
+    ],
+    "hall_mid": [
+      0.0,
+      0.0,
+      6.0
+    ],
+    "hall_table": [
+      0.0,
+      0.0,
+      1.2
+    ],
+    "throne_front": [
+      0.0,
+      0.0,
+      -8.0
+    ],
+    "nameplate": [
+      0.0,
+      4.4,
+      -13.0
+    ],
+    "village_center": [
+      0.0,
+      0.0,
+      4.0
+    ],
+    "mountain_mouth": [
+      4.0,
+      1.0,
+      -15.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

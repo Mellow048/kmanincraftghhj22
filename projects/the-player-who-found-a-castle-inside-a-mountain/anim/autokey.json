@@ -1,0 +1,1823 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "owner": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "mine-tunnel",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      1.6,
+      1.2,
+      2.4
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.28,
+    "elevation": 7,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.6,
+      -7.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "cass-pick",
+     "item": "iron_pickaxe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "mine",
+      "f": 8,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 2,
+       "text": "Cass joined the game"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.6,
+       1.2,
+       2.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "mine-tunnel",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      -7.4
+     ],
+     "h": 1.7
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.6,
+      -7.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "cass-pick",
+     "item": "iron_pickaxe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "tap",
+      "f": 6,
+      "len": 10
+     },
+     {
+      "kind": "tap",
+      "f": 20,
+      "len": 10
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       -7.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "mine-tunnel",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "h": 3.2
+    },
+    "headroom": 0.19,
+    "elevation": 13,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.6,
+      -7.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "cass-pick",
+     "item": "iron_pickaxe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "wipeBrow",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "mine",
+      "f": 40,
+      "len": 30
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "mine-tunnel",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      1.6,
+      1.0,
+      2.4
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.6,
+      -7.4
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "cass-pick",
+     "item": "iron_pickaxe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "mine",
+      "f": 4,
+      "len": 16
+     },
+     {
+      "kind": "mine",
+      "f": 26,
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 46,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.6,
+       1.0,
+       2.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "mine-tunnel",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      0.0,
+      1.8,
+      -7.4
+     ],
+     "h": 1.1
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.6,
+      -7.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "tap",
+      "f": 8,
+      "len": 12
+     },
+     {
+      "kind": "expr",
+      "f": 24,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       1.9,
+       -7.2
+      ],
+      "text": "hollow",
+      "color": "#fbbf24",
+      "scale": 0.45,
+      "from": 22
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.8,
+       -7.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "mine-tunnel",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      0.0,
+      1.3,
+      2.0
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.4,
+      -7.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "punch",
+      "f": 10,
+      "len": 14
+     },
+     {
+      "kind": "lean",
+      "f": 30,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "cobblestone",
+      "from": [
+       0.0,
+       1.4,
+       -7.4
+      ],
+      "land": [
+       1.0,
+       0.0,
+       -2.0
+      ],
+      "f": 22,
+      "arc": 0.7
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       -7.2
+      ],
+      "text": "warm",
+      "color": "#fdba74",
+      "scale": 0.5,
+      "from": 34
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.3,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "mine-tunnel",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      -7.4
+     ],
+     "h": 1.5
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.6,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.4,
+      -7.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 10,
+      "len": 18,
+      "target": [
+       0.0,
+       1.4,
+       -7.4
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       1.5,
+       -6.9
+      ],
+      "text": "lantern light",
+      "color": "#fde68a",
+      "scale": 0.46,
+      "from": 16
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       -7.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.8,
+      2.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -6.4,
+      0.0,
+      3.4
+     ],
+     "facing": 140,
+     "look": [
+      0.0,
+      2.0,
+      -8.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 16,
+      "expr": "shock"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.8,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      0.0,
+      1.0,
+      1.4
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -6.4,
+      0.0,
+      3.4
+     ],
+     "facing": 140,
+     "look": [
+      0.0,
+      1.0,
+      -2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 20,
+      "target": [
+       0.0,
+       1.0,
+       -2.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.0,
+       1.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      1.0,
+      1.2,
+      -2.0
+     ],
+     "h": 0.9
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.2,
+      0.0,
+      1.2
+     ],
+     "facing": 200,
+     "look": [
+      1.0,
+      1.2,
+      -2.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 16,
+      "target": [
+       1.0,
+       1.2,
+       -2.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 26,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.0,
+       1.2,
+       -2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "11": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      1.6
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.2,
+      0.0,
+      1.2
+     ],
+     "facing": 185,
+     "look": [
+      0.0,
+      2.0,
+      -12.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "headShake",
+      "f": 36,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       1.6
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "dutch",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      -4.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 7,
+    "roll": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.2,
+      0.0,
+      1.2
+     ],
+     "facing": 175,
+     "look": [
+      0.0,
+      4.0,
+      -8.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 12,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       -4.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.5,
+      -6.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        4.4,
+        0.0,
+        1.2
+       ],
+       [
+        4.4,
+        0.0,
+        -4.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.13
+     },
+     "facing": 180.0,
+     "look": [
+      0.0,
+      1.6,
+      -12.0
+     ],
+     "at": [
+      4.4,
+      0.0,
+      1.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 10,
+      "len": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.5,
+       -6.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "castle-throne",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      0.0,
+      4.4,
+      -13.0
+     ],
+     "h": 1.0
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      -7.0
+     ],
+     "facing": 190,
+     "look": [
+      0.0,
+      4.4,
+      -13.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.4,
+       -13.0
+      ],
+      "text": "WARLOCK_07",
+      "color": "#fbbf24",
+      "scale": 0.5,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       4.4,
+       -13.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "castle-throne",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      -7.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      -7.0
+     ],
+     "facing": 190,
+     "look": [
+      0.0,
+      4.4,
+      -13.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "backWalk",
+      "f": 8,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       -7.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "castle-throne",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      3.4,
+      -13.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.19,
+    "elevation": 11,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      -7.0
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      4.4,
+      -13.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 14,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.0,
+       -13.0
+      ],
+      "text": "last seen: 11 years ago",
+      "color": "#f87171",
+      "scale": 0.42,
+      "from": 12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       3.4,
+       -13.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "surface-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      2.0,
+      1.2,
+      -10.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      4.0,
+      0.0,
+      -13.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 8,
+       "text": "Cass: there is a castle under the mountain"
+      },
+      {
+       "f": 24,
+       "sender": "Dara",
+       "senderColor": "#fde047",
+       "text": "the mountain is solid rock"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.0,
+       1.2,
+       -10.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "surface-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "h": 3.2
+    },
+    "headroom": 0.19,
+    "elevation": 14,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      4.0,
+      0.0,
+      -13.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.0,
+      2.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 10,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 6,
+       "sender": "Bram",
+       "senderColor": "#93c5fd",
+       "text": "next youll say it has a throne"
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.0,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "castle-throne",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.8,
+      -10.0
+     ],
+     "h": 2.1
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        3.4,
+        0.0,
+        -4.0
+       ],
+       [
+        3.4,
+        0.0,
+        -8.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": 190.0,
+     "look": [
+      0.0,
+      4.4,
+      -13.0
+     ],
+     "at": [
+      3.4,
+      0.0,
+      -4.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 6,
+      "len": 22
+     },
+     {
+      "kind": "point",
+      "f": 30,
+      "len": 16,
+      "target": [
+       0.0,
+       4.4,
+       -13.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.4,
+       -13.0
+      ],
+      "text": "WARLOCK_07",
+      "color": "#fbbf24",
+      "scale": 0.5,
+      "from": 4
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.8,
+       -10.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.4,
+      0.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.28,
+    "elevation": 7,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      -5.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      2.4,
+      4.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 10,
+      "len": 18
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "doors": [
+     {
+      "at": [
+       -9,
+       0,
+       3
+      ],
+      "hinge": "-x",
+      "opens": "+z",
+      "open": [
+       [
+        0,
+        0
+       ],
+       [
+        14,
+        1
+       ]
+      ]
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       -5.0,
+       2.4,
+       4.0
+      ],
+      "text": "above",
+      "color": "#e2e8f0",
+      "scale": 0.45,
+      "from": 30
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.4,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "castle-hall",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      -6.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      -5.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      2.2,
+      4.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Cass",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 10,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       -6.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "castle-throne",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      4.4,
+      -13.0
+     ],
+     "h": 1.1
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.4,
+       -13.0
+      ],
+      "text": "WARLOCK_07",
+      "color": "#fbbf24",
+      "scale": 0.54,
+      "from": 2
+     },
+     {
+      "at": [
+       0.0,
+       3.0,
+       -13.0
+      ],
+      "text": "still online",
+      "color": "#4ade80",
+      "scale": 0.42,
+      "from": 16
+     }
+    ],
+    "endToast": {
+     "f": 22,
+     "text": "Subscribed"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       4.4,
+       -13.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  }
+ }
+}
