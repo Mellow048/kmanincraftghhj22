@@ -923,7 +923,7 @@ def build(proj_dir: Path) -> None:
         subject=P([0.8, 0.9, 3.9], 1.8, 0, w=4.2), shot="dutch", fit=False, roll=-6, roll_to=-9,
         figs={
             "hiss": {"keys": [K(0, [-0.6, 0.0, 4.5], -120, gait="run"),
-                              K("@hissed", [1.0, 0.0, 4.1], -125, gait="run"),
+                              K("@hissing", [1.0, 0.0, 4.1], -125, gait="run"),
                               K("@loud", [1.7, 0.0, 4.0], -125)]},
             "ravager-b": {"at": [1.9, 0.0, 3.0], "facing": 11.0, "look": "hiss"},
             "hero": {"at": [-1.4, 0.0, 4.6], "facing": -68.0, "look": "hiss"},
