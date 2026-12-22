@@ -36,6 +36,7 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 - Replaced repeated side-wide cameras with reverse two-shots, high cranes, low hero angles, profile inserts, close-ups, and cut camera moves; cleared every CAM_SOLID, CAM_RAY_BLOCKED, SUBJECT_OFFSCREEN and fatal HEAD_CUT finding.
 - Added visible procedural prop models in the Tester for the golden apple, splash potion, lantern, book, and diamond, so held and flying items read as real objects instead of a generic gold cube.
 - Defaulted every actor key to `gait: idle` and kept `walk` only on real movement paths, so legs no longer pump while a character stands still.
+- Gave the King Villager a gold crown block prop and two iron golem bodyguards in the audience and dawn shots, expanded the ground and tree ring again, tightened fog so the horizon never cuts off, and enabled real shadows, ACES tone mapping and a stronger key/fill/rim in the standalone Tester lighting.
 
 ## Self-Review Answers
 - **Mute test:** Silent read: diamond stall with a golden apple → tall cage with a zombie → King Villager pointing → golem threat → Sam promising → library bookshelves and a book with no answer → witch with a grey potion → Sam holding the potion and looking at the cage → day one groan → day two lantern sit → day three King and golem → golem arm up → potion splash and apple push → shaking zombie → white sparks → librarian → CTA. The cause of each beat is visible.
@@ -48,7 +49,7 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 - [02] Cage two-shot: Sam reaches toward Mr. Wren with the golden apple behind the tall glass cage.
 - [03] Mr. Wren close-up: the zombie librarian's nametag and drooping pose fill the frame.
 - [04] Wide market: Sam and Mr. Wren together with the library sign, showing the whole cage setup.
-- [05] King Villager points at the cage while Sam and the zombie stand inside the wide market view.
+- [05] King Villager, wearing a gold crown and flanked by two iron golem bodyguards, points at the cage.
 - [06] King close-up: he warns there are three days, then nods at the deadline.
 - [07] Golem threat: the iron golem raises an arm beside the worried zombie in the cage.
 - [08] Sam close-up: he promises with a nod, then shakes his head because he does not know how.
@@ -62,7 +63,7 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 - [16] Sam close-up: he holds the potion tight, looks at the cage, and does not throw it.
 - [17] Day one: Mr. Wren groans in the cage, knocks the apple away, and Sam reaches after it.
 - [18] Day two: Sam sits by the cage with a lantern while the zombie droops in the dark.
-- [19] Day three: the King returns with the iron golem at the market, both facing the cage.
+- [19] Day three: the crowned King returns with two iron golems at the market, all facing the cage.
 - [20] King low angle: he says time is up and points at the zombie.
 - [21] Golem wide: the huge iron arm rises toward the cage while Mr. Wren crouches.
 - [22] Last resort: Sam throws the grey potion, then pushes the golden apple into the pen.

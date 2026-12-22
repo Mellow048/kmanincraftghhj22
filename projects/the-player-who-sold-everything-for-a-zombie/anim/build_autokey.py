@@ -23,6 +23,7 @@ CAST = {
     "zombie": {"mob": "zombie_villager", "overlays": ["type/plains", "profession/librarian"], "h": 1.95},
     "librarian": {"mob": "villager", "overlays": ["type/plains", "profession/librarian"], "h": 1.95},
     "golem": {"mob": "iron_golem", "h": 2.7},
+    "golem2": {"mob": "iron_golem", "h": 2.7},
     "king": {"mob": "villager", "overlays": ["type/plains", "profession/cartographer"], "h": 1.95},
     "witch": {"mob": "villager", "overlays": ["type/plains", "profession/cleric"], "h": 1.95},
 }
@@ -124,6 +125,28 @@ def held_prop(pid, item, who):
     return {"id": pid, "item": item, "heldBy": who}
 
 
+CROWN_BOXES = [
+    {"size": [0.54, 0.10, 0.54], "off": [0.0, 0.02, 0.0], "color": "#ffd84d"},
+    {"size": [0.10, 0.20, 0.10], "off": [-0.22, 0.12, -0.22], "color": "#ffcf3d"},
+    {"size": [0.10, 0.20, 0.10], "off": [0.22, 0.12, -0.22], "color": "#ffcf3d"},
+    {"size": [0.10, 0.20, 0.10], "off": [-0.22, 0.12, 0.22], "color": "#ffcf3d"},
+    {"size": [0.10, 0.20, 0.10], "off": [0.22, 0.12, 0.22], "color": "#ffcf3d"},
+    {"size": [0.09, 0.09, 0.05], "off": [0.0, 0.07, 0.29], "color": "#e84b4b"},
+]
+
+
+def crown_bp(head_at, keys=None):
+    """A little gold crown that follows a King Villager's head."""
+    path = []
+    for i, k in enumerate(keys or [(0, head_at)]):
+        f, at = k
+        d = {"f": f, "at": [float(at[0]), float(at[1]) + 2.02, float(at[2])], "facing": 0.0, "rot": [0, 0, 0]}
+        if i:
+            d["ease"] = "inOut"
+        path.append(d)
+    return {"path": path, "boxes": CROWN_BOXES, "shadow": False, "tags": ["crown"]}
+
+
 GOLDS = ["#ffd84d", "#ffffff", "#fef3c7"]
 WHITES = ["#ffffff", "#fef3c7", "#e0f2fe"]
 GREYS = ["#94a3b8", "#cbd5e1", "#64748b", "#5b6470"]
@@ -190,21 +213,35 @@ def build_autokey(proj_dir: Path) -> None:
         subject="sam",
         shot="three_quarter",
         figs={"sam": actor([7.7, 0.0, -3.1], 0.0, tag="Sam"), "zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren")},
-        acts={"sam": [
-            {"kind": "expr", "f": 0, "expr": "happy"},
-            {"kind": "talk", "f": 0, "len": 40},
-            {"kind": "reach", "f": "@sold", "len": 22, "target": [7.3, 1.15, -0.9]},
-            {"kind": "nod", "f": "@zombie", "n": 2},
-        ]},
+        acts={
+            "sam": [
+                {"kind": "expr", "f": 0, "expr": "happy"},
+                {"kind": "talk", "f": 0, "len": 40},
+                {"kind": "reach", "f": "@sold", "len": 22, "target": [7.3, 1.15, -0.9]},
+                {"kind": "nod", "f": "@zombie", "n": 2},
+            ],
+            "zombie": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "headShake", "f": "@zombie", "len": 12, "n": 2},
+                {"kind": "reach", "f": "@zombie", "len": 14, "target": [2.3, 1.2, 1.5]},
+                {"kind": "pose", "f": "@zombie", "len": 9999, "ein": 4, "joints": ARM_REACH_Z},
+            ],
+        },
         props=[held_prop("golden-apple", "golden_apple", "sam")],
         raw={
             "tags": ["exit:sam@66-87"],
             "held": {"sam": [{"f": 0, "item": "golden-apple"}]},
             "items": [
                 {"item": "diamond", "f": 0, "from": [x, 1.0, -0.5], "land": [x, 1.0, -0.5], "toss": 1, "spin": 0}
-                for x in (6.7, 7.15, 7.6, 8.05, 8.5)
+                for x in (6.4, 6.7, 7.0, 7.3, 7.6, 7.9, 8.2, 8.5, 8.8)
+            ] + [
+                {"item": "diamond_block", "f": 0, "from": [6.55, 1.0, 0.1], "land": [6.55, 1.0, 0.1], "toss": 1, "spin": 0},
+                {"item": "diamond_block", "f": 0, "from": [8.65, 1.0, 0.1], "land": [8.65, 1.0, 0.1], "toss": 1, "spin": 0},
             ],
-            "bursts": [burst("@zombie", [7.45, 1.25, -1.3], GOLDS, n=12, speed=0.8)],
+            "bursts": [
+                burst("@sold", [7.45, 1.25, -1.3], GOLDS, n=14, speed=0.8),
+                burst("@zombie", [1.8, 1.2, 1.5], GREYS, n=10, speed=0.7),
+            ],
             "cam": [
                 cam_key(0, [9.0, 1.9, 3.2], [7.55, 1.28, -1.3], 44),
                 cam_key("@sold", [8.7, 1.82, 2.8], [7.5, 1.3, -1.3], 43),
@@ -260,20 +297,38 @@ def build_autokey(proj_dir: Path) -> None:
         "03",
         set_name="market-day",
         cut=True,
-        subject="zombie",
-        shot="closeup",
-        figs={"zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren")},
-        acts={"zombie": [
-            {"kind": "expr", "f": 0, "expr": "sad"},
-            {"kind": "headDrop", "f": "@zombie", "len": 30},
-            {"kind": "pose", "f": 0, "len": 9999, "ein": 12, "joints": DROOP},
-        ]},
+        subject="two:zombie,librarian",
+        shot="two_shot",
+        figs={
+            "zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren"),
+            "librarian": actor([0.0, 0.0, 1.5], -90.0, tag="Mr. Wren", keys=[
+                {"f": 0, "at": [0.0, 0.0, 0.3], "facing": -90.0, "hidden": True, "gait": "idle"},
+                {"f": "@Wren", "at": [0.0, 0.0, 0.3], "facing": -90.0, "hidden": False, "gait": "idle"},
+                {"f": "@Wren + 14", "at": [-0.35, 0.0, 0.3], "facing": -90.0, "hidden": False, "gait": "idle"},
+                {"f": "@Wren + 22", "at": [-0.35, 0.0, 0.3], "facing": -90.0, "hidden": True, "gait": "idle"},
+            ]),
+        },
+        acts={
+            "zombie": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "headDrop", "f": "@zombie", "len": 30},
+                {"kind": "pose", "f": 0, "len": 9999, "ein": 12, "joints": DROOP},
+            ],
+            "librarian": [
+                {"kind": "expr", "f": "@Wren", "expr": "happy"},
+                {"kind": "glowing", "f": "@Wren", "len": 22},
+                {"kind": "nod", "f": "@Wren + 6", "n": 1},
+            ],
+        },
         raw={"cam": [
-            cam_key(0, [4.9, 1.75, 1.5], [1.2, 1.4, 1.5], 40),
-            cam_key("@zombie", [4.75, 1.68, 1.52], [1.2, 1.38, 1.5], 38),
-            cam_key("end", [4.55, 1.6, 1.55], [1.2, 1.35, 1.5], 37),
+            cam_key(0, [5.1, 1.75, 1.5], [1.0, 1.35, 1.5], 50),
+            cam_key("@zombie", [4.95, 1.68, 1.52], [1.0, 1.33, 1.5], 49),
+            cam_key("end", [4.75, 1.6, 1.55], [1.0, 1.3, 1.5], 48),
         ]},
-        compose={"open": False, "see": [see_fig("zombie", 0, "end")]},
+        compose={"open": False, "see": [
+            see_fig("zombie", 0, "end"),
+            see_fig("librarian", "@Wren", "@Wren + 20"),
+        ]},
     )
 
     # ================================================================ 04 Mr. Wren was the old librarian (cage + closed library)
@@ -314,6 +369,8 @@ def build_autokey(proj_dir: Path) -> None:
         shot="three_quarter",
         figs={
             "king": actor([4.7, 0.0, 5.4], 144.0, tag="King Villager"),
+            "golem": actor([3.9, 0.0, 7.0], 180.0, tag="Iron Golem"),
+            "golem2": actor([5.7, 0.0, 7.0], 180.0, tag="Iron Golem"),
         },
         acts={
             "king": [
@@ -321,13 +378,16 @@ def build_autokey(proj_dir: Path) -> None:
                 {"kind": "talk", "f": 0, "len": 26},
                 {"kind": "point", "f": "@pointed", "len": 24, "target": [2.0, 1.35, 1.8]},
             ],
+            "golem": [{"kind": "armsCrossed", "f": 0, "len": 9999}, {"kind": "expr", "f": 0, "expr": "angry"}],
+            "golem2": [{"kind": "armsCrossed", "f": 0, "len": 9999}, {"kind": "expr", "f": 0, "expr": "angry"}],
         },
         raw={
             "tags": ["_scene"],
+            "blockProps": [crown_bp([4.7, 0.0, 5.4])],
             "cam": [
-            cam_key(0, [0.2, 1.5, 4.8], [4.7, 1.35, 5.4], 50),
-            cam_key("@Villager", [0.25, 1.48, 4.7], [4.7, 1.34, 5.35], 49),
-            cam_key("end", [0.3, 1.46, 4.6], [4.7, 1.33, 5.3], 48),
+            cam_key(0, [0.2, 1.5, 4.8], [4.7, 1.35, 5.4], 78),
+            cam_key("@Villager", [0.25, 1.48, 4.7], [4.7, 1.34, 5.35], 77),
+            cam_key("end", [0.3, 1.46, 4.6], [4.7, 1.33, 5.3], 76),
         ]},
         compose={"open": False, "see": [see_fig("king", 0, "end")]},
     )
@@ -349,7 +409,9 @@ def build_autokey(proj_dir: Path) -> None:
                 {"kind": "nod", "f": "@days", "n": 2},
             ],
         },
-        raw={"cam": [
+        raw={
+            "blockProps": [crown_bp([4.7, 0.0, 5.4])],
+            "cam": [
             cam_key(0, [1.0, 1.6, 5.0], [4.5, 1.4, 5.3], 42),
             cam_key("@Cure", [0.95, 1.58, 4.9], [4.5, 1.4, 5.25], 41),
             cam_key("end", [0.9, 1.56, 4.8], [4.5, 1.38, 5.2], 40),
@@ -698,19 +760,24 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "king": actor([4.4, 0.0, 4.2], 136.0, tag="King Villager"),
             "golem": actor([4.2, 0.0, 6.0], 136.0, tag="Iron Golem"),
+            "golem2": actor([5.0, 0.0, 6.8], 136.0, tag="Iron Golem"),
         },
         acts={
             "king": [{"kind": "expr", "f": 0, "expr": "angry"}, {"kind": "point", "f": "@three", "len": 22, "target": [1.8, 1.4, 1.7]}],
             "golem": [{"kind": "stomp", "f": "@golem", "len": 20}, {"kind": "expr", "f": 0, "expr": "angry"}],
+            "golem2": [{"kind": "armsCrossed", "f": 0, "len": 9999}, {"kind": "expr", "f": 0, "expr": "angry"}],
         },
-        raw={"cam": [
-            cam_key(0, [0.0, 1.8, 10.0], [3.8, 1.3, 4.6], 70),
-            cam_key("@three", [0.05, 1.78, 9.9], [3.8, 1.29, 4.55], 69),
-            cam_key("end", [0.1, 1.76, 9.8], [3.8, 1.28, 4.5], 68),
+        raw={
+            "blockProps": [crown_bp([4.4, 0.0, 4.2])],
+            "cam": [
+            cam_key(0, [0.0, 1.8, 10.0], [4.2, 1.3, 4.6], 72),
+            cam_key("@three", [0.05, 1.78, 9.9], [4.2, 1.29, 4.55], 71),
+            cam_key("end", [0.1, 1.76, 9.8], [4.2, 1.28, 4.5], 70),
         ]},
         compose={"open": False, "see": [
             see_fig("king", 0, "end"),
             see_fig("golem", 0, "end"),
+            see_fig("golem2", 0, "end"),
         ]},
     )
 
@@ -727,7 +794,9 @@ def build_autokey(proj_dir: Path) -> None:
         acts={
             "king": [{"kind": "expr", "f": 0, "expr": "angry"}, {"kind": "talk", "f": 0, "len": 40}, {"kind": "point", "f": "@Smash", "len": 24, "target": [1.8, 1.4, 1.7]}],
         },
-        raw={"cam": [
+        raw={
+            "blockProps": [crown_bp([4.7, 0.0, 5.2])],
+            "cam": [
             cam_key(0, [0.6, 1.2, 4.8], [4.6, 1.5, 5.15], 44),
             cam_key("@Time", [0.65, 1.18, 4.65], [4.6, 1.49, 5.12], 43),
             cam_key("end", [0.7, 1.16, 4.5], [4.6, 1.48, 5.1], 42),
@@ -921,6 +990,7 @@ def build_autokey(proj_dir: Path) -> None:
             "king": [{"kind": "expr", "f": 0, "expr": "happy"}, {"kind": "wave", "f": "@Subscribe", "len": 22}],
         },
         raw={
+            "blockProps": [crown_bp([-6.6, 0.0, 3.0])],
             "signs": [sign(OPEN_SIGN, appear="@Subscribe")],
             "endToast": {"f": 14, "text": "Subscribed"},
             "bursts": [

@@ -1758,18 +1758,33 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       } catch {
         throw Error('WebGL 2 unavailable. Enable browser hardware acceleration and reload.');
       }
+      R.shadowMap.enabled = true;
+      R.shadowMap.type = T.PCFSoftShadowMap;
+      R.toneMapping = T.ACESFilmicToneMapping;
+      R.toneMappingExposure = 1.08;
       const view = $('view'),
         scene = new T.Scene(),
         orbit = new T.PerspectiveCamera(44, 1, 0.035, 1600),
         film = new T.PerspectiveCamera(45, 9 / 16, 0.035, 400),
         controls = new OrbitControls(orbit, R.domElement),
-        sun = new T.DirectionalLight(0xffdfbb, 2),
-        fill = new T.HemisphereLight(0xe1ecff, 0xb7a1c6, 1.9),
+        sun = new T.DirectionalLight(0xffdfbb, 2.4),
+        fill = new T.HemisphereLight(0xe1ecff, 0xb7a1c6, 1.35),
+        rim = new T.DirectionalLight(0x9ec8ff, 0.65),
         debug = new T.Group(),
         cube = new T.BoxGeometry(),
         mats = new Map();
-      sun.position.set(-6, 10, 5);
-      scene.add(fill, sun, debug);
+      sun.position.set(-6, 12, 6);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.near = 1;
+      sun.shadow.camera.far = 70;
+      sun.shadow.camera.left = -30;
+      sun.shadow.camera.right = 30;
+      sun.shadow.camera.top = 30;
+      sun.shadow.camera.bottom = -30;
+      sun.shadow.bias = -0.0006;
+      rim.position.set(9, 7, -7);
+      scene.add(fill, sun, rim, debug);
       view.prepend(R.domElement);
       R.autoClear = false;
       R.setClearColor(0x101217);
@@ -1941,8 +1956,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         sky.material.uniforms.hi.value.set(hi);
         sky.material.uniforms.lo.value.set(lo);
         scene.fog = flags.Fog ? new T.Fog(o.fogColor || lo, o.fogNear ?? 14, o.fogFar ?? 80) : null;
-        fill.intensity = 2.05 * b * prefs.brightness;
-        sun.intensity = 1.9 * b * prefs.brightness;
+        fill.intensity = 1.35 * b * prefs.brightness;
+        sun.intensity = 2.45 * b * prefs.brightness;
+        rim.intensity = 0.65 * b * prefs.brightness;
         for (let m of [...E.build.materials, ...mats.values()]) {
           let map = prefs.style === 'Textured' ? m.userData.tex || null : null;
           if (m.map !== map || m.wireframe !== (prefs.style === 'Wireframe')) {

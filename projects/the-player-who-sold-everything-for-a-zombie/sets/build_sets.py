@@ -23,14 +23,14 @@ from safecraft import Stage  # noqa: E402
 
 def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_color: str | None = None) -> Stage:
     if sky == "night":
-        st = Stage(sky=sky, fog_near=12, fog_far=42, sky_color=sky_color, fog_color=fog_color)
+        st = Stage(sky=sky, fog_near=10, fog_far=32, sky_color=sky_color, fog_color=fog_color)
     elif sky == "sunset":
-        st = Stage(sky=sky, fog_near=16, fog_far=54, sky_color=sky_color or "#f59e5b", fog_color=fog_color or "#f0a070")
+        st = Stage(sky=sky, fog_near=14, fog_far=40, sky_color=sky_color or "#f59e5b", fog_color=fog_color or "#f0a070")
     else:
-        st = Stage(sky=sky, fog_near=22, fog_far=64, sky_color=sky_color, fog_color=fog_color)
+        st = Stage(sky=sky, fog_near=18, fog_far=46, sky_color=sky_color, fog_color=fog_color)
 
     # Deep ground so the horizon never shows a cut edge, even from the high crane cameras.
-    st.set_ground(x0=-36, x1=40, z0=-28, z1=36, top="grass_block", path_z=None)
+    st.set_ground(x0=-48, x1=52, z0=-40, z1=44, top="grass_block", path_z=None)
     # stone-brick plaza in front of the pen and library path
     st.fill(-6, -1, 3, 11, -1, 12, "stone_bricks")
     st.fill(-10, -1, 1, -6, -1, 3, "stone_bricks")
@@ -118,9 +118,13 @@ def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_col
         st.fill(tx - 1, th + 1, tz - 1, tx + 1, th + 1, tz + 1, "oak_leaves")
 
     for tx, tz, th in [
-        *[(-22 + 4 * i, -13, 7) for i in range(12)],
-        *[(-22 + 4 * i, 21, 6) for i in range(13)],
+        *[(-24 + 4 * i, -13, 7) for i in range(13)],
+        *[(-24 + 4 * i, 21, 6) for i in range(13)],
+        *[(-24 + 4 * i, -21, 8) for i in range(13)],
+        *[(-24 + 4 * i, 29, 7) for i in range(13)],
         *[(-24 + 4 * i, 17, 5) for i in range(12)],
+        *[(-36, tz, 7) for tz in (-17, -9, -1, 7, 15, 23)],
+        *[(40, tz, 7) for tz in (-17, -9, -1, 7, 15, 23)],
         *[(-24, tz, 6) for tz in (-9, -5, 1, 5, 9, 13)],
         *[(30, tz, 6) for tz in (-9, -5, 1, 5, 9, 13)],
     ]:
