@@ -278,8 +278,8 @@ const WOLF: MobModel = {
 };
 
 const CHICKEN: MobModel = {
-  tex: [64, 32], rig: "quadruped", head: "head", defaultTexture: "entity/chicken/chicken_temperate",
-  textures: (t) => /^entity\/chicken\/chicken_(temperate|warm)$/.test(t), idle: "chicken", noRed: "#b98a3e",
+  tex: [64, 32], rig: "quadruped", head: "head", defaultTexture: "entity/chicken/temperate_chicken",
+  textures: (t) => /^entity\/chicken\/(?:chicken_(?:temperate|warm)|(?:temperate|warm|cold)_chicken)$/.test(t), idle: "chicken", noRed: "#b98a3e",
   parts: [
     { name: "head", at: [0, 15, -4], cubes: [c(0, 0, [-2, -6, -2], [4, 6, 3])], kids: [{ name: "beak", cubes: [c(14, 0, [-2, -4, -4], [4, 2, 2])] }] },
     { name: "body", at: [0, 16, 0], rot: [PI / 2, 0, 0], cubes: [c(0, 9, [-3, -4, -3], [6, 8, 6])] },
