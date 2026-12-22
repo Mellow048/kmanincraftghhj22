@@ -552,8 +552,8 @@ def build(proj_dir: Path) -> None:
         card="The creeper puffs up glowing green; the big kids bolt, then laugh from the fence",
         subject="group:hiss,hero,big-kid-a,big-kid-b", shot="wide", fit=False,
         figs={
-            "hiss": {"at": [-10.45, 0.0, 2.4], "facing": -40.0},
-            "hero": {"at": [-11.5, 0.0, 2.2], "facing": -20.0, "look": "hiss"},
+            "hiss": {"at": [-12.1, 0.0, 2.2], "facing": -40.0},
+            "hero": {"at": [-11.2, 0.0, 1.7], "facing": -20.0, "look": "hiss"},
             "big-kid-a": {"at": [-7.4, 0.0, 5.4], "facing": 60.0,
                           "keys": [K(0, [-7.4, 0.0, 5.4], 60), K("@ran", [-4.6, 0.0, 5.8], -82)]},
             "big-kid-b": {"at": [-6.6, 0.0, 5.0], "facing": 50.0,
