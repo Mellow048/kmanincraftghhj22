@@ -1,0 +1,356 @@
+{
+ "film": "the-player-who-kept-waiting-at-the-nether-portal",
+ "music": {
+  "track": "assets/music/up_sad.m4a",
+  "trackFrom": 0,
+  "gain": -18,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "sneak",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "04",
+    "mood": "drone",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "09",
+    "mood": "explain",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "13",
+    "mood": "dark",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.5
+   },
+   {
+    "from": "15",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.4
+   },
+   {
+    "from": "16",
+    "mood": "none",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -6
+   },
+   {
+    "from": "19",
+    "mood": "hope",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -2
+   },
+   {
+    "from": "21",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.6
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "03",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "04",
+   "to": "08",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "09",
+   "to": "12",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "13",
+   "to": "15",
+   "bed": "wind",
+   "gain": -24
+  },
+  {
+   "from": "16",
+   "to": "18",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "19",
+   "to": "22",
+   "bed": "night",
+   "gain": -28
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "Sunday"
+  },
+  {
+   "cue": "01",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "logs"
+  },
+  {
+   "cue": "02",
+   "sfx": "whoosh",
+   "trim": 2,
+   "word": "portal"
+  },
+  {
+   "cue": "02",
+   "sfx": "whoosh_low",
+   "trim": 10,
+   "word": "through"
+  },
+  {
+   "cue": "03",
+   "sfx": "tick",
+   "trim": 4,
+   "word": "watched"
+  },
+  {
+   "cue": "03",
+   "sfx": "thud",
+   "trim": 10,
+   "word": "years"
+  },
+  {
+   "cue": "04",
+   "sfx": "swish",
+   "trim": 2,
+   "word": "asked"
+  },
+  {
+   "cue": "04",
+   "sfx": "blip",
+   "trim": 9,
+   "word": "side"
+  },
+  {
+   "cue": "05",
+   "sfx": "zip",
+   "trim": 6,
+   "word": "fast"
+  },
+  {
+   "cue": "06",
+   "sfx": "step_grass",
+   "trim": 5,
+   "word": "stayed"
+  },
+  {
+   "cue": "06",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "watch"
+  },
+  {
+   "cue": "07",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "ninety"
+  },
+  {
+   "cue": "07",
+   "sfx": "whoosh",
+   "trim": 9,
+   "word": "again"
+  },
+  {
+   "cue": "08",
+   "sfx": "clank",
+   "trim": 3,
+   "word": "obsidian"
+  },
+  {
+   "cue": "08",
+   "sfx": "pop",
+   "trim": 9,
+   "word": "inventory"
+  },
+  {
+   "cue": "09",
+   "sfx": "thud",
+   "trim": 3,
+   "word": "second"
+  },
+  {
+   "cue": "09",
+   "sfx": "tick",
+   "trim": 9,
+   "word": "portal"
+  },
+  {
+   "cue": "10",
+   "sfx": "clank",
+   "trim": 3,
+   "word": "cold"
+  },
+  {
+   "cue": "10",
+   "sfx": "thud",
+   "trim": 9,
+   "word": "cold"
+  },
+  {
+   "cue": "11",
+   "sfx": "place",
+   "trim": 3,
+   "word": "places"
+  },
+  {
+   "cue": "11",
+   "sfx": "step_stone",
+   "trim": 9,
+   "word": "walks"
+  },
+  {
+   "cue": "12",
+   "sfx": "clank",
+   "trim": 2,
+   "word": "obsidian"
+  },
+  {
+   "cue": "12",
+   "sfx": "tick",
+   "trim": 9,
+   "word": "years"
+  },
+  {
+   "cue": "13",
+   "sfx": "boom",
+   "trim": 3,
+   "word": "built"
+  },
+  {
+   "cue": "13",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "rule"
+  },
+  {
+   "cue": "14",
+   "sfx": "gust",
+   "trim": 2,
+   "word": "Never"
+  },
+  {
+   "cue": "14",
+   "sfx": "boom",
+   "trim": 9,
+   "word": "through"
+  },
+  {
+   "cue": "15",
+   "sfx": "heartbeat",
+   "trim": 2,
+   "word": "died"
+  },
+  {
+   "cue": "15",
+   "sfx": "power_down",
+   "trim": 10,
+   "word": "finished"
+  },
+  {
+   "cue": "16",
+   "sfx": "paper",
+   "trim": 3,
+   "word": "worked"
+  },
+  {
+   "cue": "16",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "logs"
+  },
+  {
+   "cue": "17",
+   "sfx": "count",
+   "trim": 3,
+   "word": "hundred"
+  },
+  {
+   "cue": "17",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "blocks"
+  },
+  {
+   "cue": "18",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "short"
+  },
+  {
+   "cue": "18",
+   "sfx": "power_down",
+   "trim": 9,
+   "word": "knew"
+  },
+  {
+   "cue": "19",
+   "sfx": "place",
+   "trim": 3,
+   "word": "placed"
+  },
+  {
+   "cue": "19",
+   "sfx": "sparkle",
+   "trim": 10,
+   "word": "lit"
+  },
+  {
+   "cue": "20",
+   "sfx": "step_stone",
+   "trim": 3,
+   "word": "stood"
+  },
+  {
+   "cue": "20",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "log"
+  },
+  {
+   "cue": "21",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "open"
+  },
+  {
+   "cue": "21",
+   "sfx": "heartbeat",
+   "trim": 10,
+   "word": "weeks"
+  },
+  {
+   "cue": "22",
+   "sfx": "thud",
+   "trim": 2,
+   "word": "nobody"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 9,
+   "word": "Subscribe"
+  }
+ ]
+}

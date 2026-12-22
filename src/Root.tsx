@@ -35,5 +35,6 @@ export const Root: React.FC = () => (
     <Composition id="ThePlayerWhoRebuiltADeadServersHouse" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/the-player-who-rebuilt-a-dead-servers-house/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="ThePlayerWhoKeptASignThatRewritesItself" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/the-player-who-kept-a-sign-that-rewrites-itself/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="ThePlayerWhoFoundACastleInsideAMountain" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/the-player-who-found-a-castle-inside-a-mountain/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="ThePlayerWhoKeptWaitingAtTheNetherPortal" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/the-player-who-kept-waiting-at-the-nether-portal/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
   </>
 );

@@ -1,0 +1,80 @@
+{
+  "defaultSet": "plaza-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "plaza-day",
+    "02": "plaza-day",
+    "03": "plaza-day",
+    "04": "plaza-night",
+    "05": "plaza-night",
+    "06": "plaza-night",
+    "07": "plaza-night",
+    "08": "plaza-night",
+    "09": "plaza-day",
+    "10": "plaza-day",
+    "11": "plaza-day",
+    "12": "plaza-day",
+    "13": "plaza-rain",
+    "14": "plaza-rain",
+    "15": "plaza-rain",
+    "16": "plaza-night",
+    "17": "plaza-night",
+    "18": "plaza-night",
+    "19": "plaza-open",
+    "20": "plaza-open",
+    "21": "plaza-open",
+    "22": "plaza-open"
+  },
+  "spots": {
+    "frame_center": [
+      0.0,
+      1.2,
+      0.0
+    ],
+    "frame_low": [
+      0.0,
+      0.5,
+      0.0
+    ],
+    "frame_front": [
+      -3.6,
+      0.0,
+      4.0
+    ],
+    "dara_front": [
+      -3.0,
+      0.0,
+      4.6
+    ],
+    "tao_front": [
+      -1.6,
+      0.0,
+      4.6
+    ],
+    "sign_at": [
+      3.0,
+      2.0,
+      0.4
+    ],
+    "plaza_mid": [
+      0.0,
+      0.0,
+      6.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

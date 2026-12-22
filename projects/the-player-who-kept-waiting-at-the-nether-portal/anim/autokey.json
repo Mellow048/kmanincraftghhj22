@@ -1,0 +1,1879 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "friend": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      2.0
+     ],
+     "h": 3.4
+    },
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.8,
+        0.0,
+        7.6
+       ],
+       [
+        -1.6,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": 180.0,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "at": [
+      -1.8,
+      0.0,
+      7.6
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 20,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 2,
+       "sender": "Tao",
+       "senderColor": "#fbbf24",
+       "text": "brb"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        4.6
+       ],
+       [
+        1.8,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": 160.0,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 18,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -1.0,
+      1.0,
+      4.6
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ],
+     "facing": 178,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "sigh",
+      "f": 34,
+      "len": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.0,
+       1.0,
+       4.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      -2.4,
+      1.1,
+      4.4
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    },
+    "friend": {
+     "at": [
+      -3.0,
+      0.0,
+      4.6
+     ],
+     "facing": 172,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 10,
+      "len": 20
+     }
+    ],
+    "friend": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 4,
+      "len": 22
+     },
+     {
+      "kind": "lean",
+      "f": 28,
+      "len": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -2.4,
+       1.1,
+       4.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      1.6,
+      1.5,
+      4.6
+     ],
+     "h": 1.5
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    },
+    "friend": {
+     "at": [
+      -3.0,
+      0.0,
+      4.6
+     ],
+     "facing": 172,
+     "look": "hero"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "worried"
+     },
+     {
+      "kind": "headShake",
+      "f": 14,
+      "len": 20
+     }
+    ],
+    "friend": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "doubleTake",
+      "f": 26,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:friend@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.6,
+       1.5,
+       4.6
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      2.0
+     ],
+     "h": 3.4
+    },
+    "headroom": 0.19,
+    "elevation": 13,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    },
+    "friend": {
+     "at": [
+      -5.4,
+      0.0,
+      6.4
+     ],
+     "facing": 160,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 26
+     }
+    ],
+    "friend": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 8,
+      "len": 30
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "dutch",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "roll": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        4.6
+       ],
+       [
+        1.8,
+        0.0,
+        2.8
+       ]
+      ],
+      "start": 0,
+      "speed": 0.11
+     },
+     "facing": 160.0,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ]
+    },
+    "friend": {
+     "at": [
+      -5.4,
+      0.0,
+      6.4
+     ],
+     "facing": 160,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 20,
+      "expr": "sad"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "duck",
+      "f": 6,
+      "len": 24
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -1.2,
+      1.2,
+      3.4
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      2.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      0.6,
+      0.0
+     ]
+    },
+    "friend": {
+     "at": [
+      -3.0,
+      0.0,
+      4.6
+     ],
+     "facing": 150,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "tao-obsidian",
+     "item": "obsidian",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 8,
+      "len": 18,
+      "target": [
+       0.0,
+       0.6,
+       0.0
+      ]
+     }
+    ],
+    "friend": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 22,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "obsidian",
+      "from": [
+       -1.4,
+       1.2,
+       2.6
+      ],
+      "land": [
+       0.0,
+       0.9,
+       0.4
+      ],
+      "f": 12,
+      "arc": 0.6
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       0.5,
+       1.2,
+       0.6
+      ],
+      "text": "-1 obsidian",
+      "color": "#a78bfa",
+      "scale": 0.42,
+      "from": 20
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.2,
+       1.2,
+       3.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      3.0
+     ],
+     "h": 3.2
+    },
+    "headroom": 0.28,
+    "elevation": 7,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.4,
+      0.0,
+      5.0
+     ],
+     "facing": 195,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 24,
+      "target": [
+       0.0,
+       1.4,
+       0.0
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       3.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.19,
+    "elevation": 1,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.4,
+      0.0,
+      5.0
+     ],
+     "facing": 195,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 10,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.6,
+       0.0
+      ],
+      "text": "unfinished",
+      "color": "#94a3b8",
+      "scale": 0.44,
+      "from": 14
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "11": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      -1.4,
+      1.2,
+      2.6
+     ],
+     "h": 1.7
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      2.2
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      0.6,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "tao-obsidian",
+     "item": "obsidian",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 6,
+      "len": 20,
+      "target": [
+       0.0,
+       0.6,
+       0.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "obsidian",
+      "from": [
+       -1.4,
+       1.2,
+       2.2
+      ],
+      "land": [
+       0.0,
+       1.0,
+       0.4
+      ],
+      "f": 12,
+      "arc": 0.5
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.4,
+       1.2,
+       2.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "plaza-day",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      0.0,
+      0.7,
+      1.8
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      2.2
+     ],
+     "facing": 186,
+     "look": [
+      0.0,
+      0.6,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 20,
+      "target": [
+       0.0,
+       0.6,
+       0.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.4,
+       1.0,
+       0.6
+      ],
+      "text": "104 weeks",
+      "color": "#fbbf24",
+      "scale": 0.44,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.7,
+       1.8
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "plaza-rain",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      3.0,
+      2.0,
+      2.4
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      4.2
+     ],
+     "facing": 210,
+     "look": [
+      3.0,
+      2.0,
+      0.4
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "reach",
+      "f": 26,
+      "len": 16,
+      "target": [
+       3.0,
+       2.0,
+       0.4
+      ]
+     },
+     {
+      "kind": "talk",
+      "f": 46,
+      "len": 20
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       3.0,
+       2.0,
+       2.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "plaza-rain",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      3.0,
+      2.0,
+      0.4
+     ],
+     "h": 1.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      4.2
+     ],
+     "facing": 210,
+     "look": [
+      3.0,
+      2.0,
+      0.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "handsBehindBack",
+      "f": 6,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       3.0,
+       2.6,
+       0.5
+      ],
+      "text": "NEVER LEAVE IT UNFINISHED",
+      "color": "#f87171",
+      "scale": 0.36,
+      "from": 8
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       3.0,
+       2.0,
+       0.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "plaza-rain",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.5,
+      3.2
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 12,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      4.2
+     ],
+     "facing": 200,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "kneel",
+      "f": 10,
+      "len": 30
+     },
+     {
+      "kind": "headDrop",
+      "f": 44,
+      "len": 24
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.5,
+       3.2
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -3.0,
+      1.3,
+      5.2
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "friend": {
+     "at": [
+      -3.0,
+      0.0,
+      4.6
+     ],
+     "facing": 150,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -0.8,
+      0.0,
+      3.8
+     ],
+     "facing": 182,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "friend": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 6,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 32,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 6,
+       "sender": "Dara",
+       "senderColor": "#fde047",
+       "text": "/invsee Tao"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -3.0,
+       1.3,
+       5.2
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      0.0,
+      1.0,
+      4.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "friend": {
+     "at": [
+      -3.0,
+      0.0,
+      4.6
+     ],
+     "facing": 168,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    },
+    "hero": {
+     "at": [
+      -0.8,
+      0.0,
+      3.8
+     ],
+     "facing": 182,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "acts": {
+    "friend": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Dara",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 6,
+      "len": 30
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "lean",
+      "f": 10,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.6,
+       2.2,
+       0.6
+      ],
+      "text": "104",
+      "color": "#fbbf24",
+      "scale": 0.5,
+      "from": 12
+     }
+    ],
+    "tags": [
+     "exit:friend@0-18",
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.0,
+       4.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "plaza-night",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      0.0,
+      0.6,
+      0.0
+     ],
+     "h": 1.5
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       0.4
+      ],
+      "text": "1 short",
+      "color": "#f87171",
+      "scale": 0.46,
+      "from": 8
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.6,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "plaza-open",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      2.6
+     ],
+     "h": 3.2
+    },
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      2.4
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      0.6,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "tao-obsidian",
+     "item": "obsidian",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 6,
+      "len": 20,
+      "target": [
+       0.0,
+       0.6,
+       0.0
+      ]
+     },
+     {
+      "kind": "backWalk",
+      "f": 30,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.8,
+       0.0
+      ],
+      "text": "FINISHED",
+      "color": "#c084fc",
+      "scale": 0.48,
+      "from": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       2.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "plaza-open",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -1.6,
+      1.2,
+      4.6
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 40,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Tao",
+       "senderColor": "#fbbf24",
+       "text": "im here"
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.6,
+       1.2,
+       4.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "plaza-open",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "h": 2.8
+    },
+    "headroom": 0.19,
+    "elevation": 1,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      4.6
+     ],
+     "facing": 184,
+     "look": [
+      0.0,
+      1.4,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Tao",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.8,
+       2.0,
+       0.4
+      ],
+      "text": "3 weeks open",
+      "color": "#c084fc",
+      "scale": 0.42,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "plaza-open",
+   "cam": {
+    "shot": "dutch",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      0.0
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "roll": -4,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       1.5,
+       0.4
+      ],
+      "text": "still waiting",
+      "color": "#c084fc",
+      "scale": 0.5,
+      "from": 4
+     },
+     {
+      "at": [
+       0.0,
+       3.4,
+       0.4
+      ],
+      "text": "0 through",
+      "color": "#f87171",
+      "scale": 0.4,
+      "from": 18
+     }
+    ],
+    "endToast": {
+     "f": 24,
+     "text": "Subscribed"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  }
+ }
+}
