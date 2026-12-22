@@ -1,0 +1,1821 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "stranger": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.4,
+      12.0
+     ],
+     "h": 5.4
+    },
+    "headroom": 0.28,
+    "elevation": 11,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      2.0,
+      0.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 10,
+      "len": 24,
+      "target": [
+       0.0,
+       15.0,
+       0.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 40,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       17.4,
+       0.0
+      ],
+      "text": "every night",
+      "color": "#fbbf24",
+      "scale": 0.46,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.4,
+       12.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "hill-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "shrug",
+      "f": 34,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.4,
+       3.2
+      ],
+      "text": "nobody",
+      "color": "#94a3b8",
+      "scale": 0.4,
+      "from": 12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.8,
+       0.0,
+       5.2
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "hill-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      2.4,
+      1.6,
+      6.4
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "facing": 150,
+     "look": [
+      0.0,
+      15.0,
+      0.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "nod",
+      "f": 36,
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.0,
+       4.4
+      ],
+      "text": "406 nights",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 10
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.4,
+       1.6,
+       6.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "hill-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      3.0,
+      18.0
+     ],
+     "h": 6.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       19.0,
+       0.0
+      ],
+      "text": "highest point",
+      "color": "#fbbf24",
+      "scale": 0.46,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       3.0,
+       18.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      15.0,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 30
+     },
+     {
+      "kind": "climb",
+      "f": 34,
+      "len": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.8,
+       0.0,
+       5.2
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      2.6,
+      8.0
+     ],
+     "h": 5.0
+    },
+    "headroom": 0.19,
+    "elevation": 14,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "walk": {
+      "via": [
+       [
+        1.8,
+        0.0,
+        5.2
+       ],
+       [
+        3.4,
+        0.0,
+        3.6
+       ]
+      ]
+     },
+     "facing": 200,
+     "look": [
+      0.0,
+      15.0,
+      0.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 20,
+      "len": 24
+     },
+     {
+      "kind": "point",
+      "f": 46,
+      "len": 20,
+      "target": [
+       0.0,
+       15.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.6,
+       8.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      3.6,
+      1.4,
+      5.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      2.0,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 6,
+      "len": 22
+     },
+     {
+      "kind": "lift",
+      "f": 30,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.2,
+       3.6
+      ],
+      "text": "same stairs",
+      "color": "#94a3b8",
+      "scale": 0.4,
+      "from": 16
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       3.6,
+       1.4,
+       5.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.0,
+      12.0
+     ],
+     "h": 4.6
+    },
+    "headroom": 0.28,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      2.0,
+      0.0
+     ]
+    },
+    "stranger": {
+     "at": [
+      -2.2,
+      0.0,
+      6.0
+     ],
+     "facing": 160,
+     "look": [
+      0.0,
+      2.0,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "neutral"
+     }
+    ],
+    "stranger": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "traveller",
+      "len": 999
+     },
+     {
+      "kind": "wave",
+      "f": 10,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       6.4,
+       4.0
+      ],
+      "text": "last winter",
+      "color": "#7dd3fc",
+      "scale": 0.42,
+      "from": 8
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.0,
+       12.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "lamp-room",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      2.6,
+      0.0,
+      3.0
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.28,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      3.0
+     ],
+     "facing": 90,
+     "look": [
+      -3.0,
+      0.0,
+      3.0
+     ]
+    },
+    "stranger": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "facing": -90,
+     "look": [
+      2.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "stranger": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "traveller",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 24
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 34,
+      "len": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.6,
+       0.0,
+       3.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      15.0,
+      0.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      15.0,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "point",
+      "f": 38,
+      "len": 18,
+      "target": [
+       0.0,
+       15.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       15.0,
+       0.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "11": {
+   "set": "lamp-room",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "facing": 90,
+     "look": [
+      -3.0,
+      0.0,
+      3.0
+     ]
+    },
+    "stranger": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "facing": -90,
+     "look": [
+      2.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "stranger": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "traveller",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "worried"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -3.0,
+       0.0,
+       3.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      2.4,
+      9.0
+     ],
+     "h": 4.8
+    },
+    "headroom": 0.19,
+    "elevation": 15,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "facing": 10,
+     "look": [
+      0.0,
+      0.0,
+      20.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 28,
+      "target": [
+       0.0,
+       0.0,
+       22.0
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.4,
+       9.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "valley",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.2,
+      14.0
+     ],
+     "h": 4.0
+    },
+    "headroom": 0.28,
+    "elevation": 10,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       11.0,
+       5.2,
+       -6.0
+      ],
+      "text": "unfinished",
+      "color": "#94a3b8",
+      "scale": 0.42,
+      "from": 14
+     },
+     {
+      "at": [
+       -13.0,
+       2.6,
+       8.0
+      ],
+      "text": "no farmer",
+      "color": "#94a3b8",
+      "scale": 0.42,
+      "from": 30
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.2,
+       14.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "facing": 186,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "palms",
+      "f": 34,
+      "len": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       3.4,
+       0.0,
+       3.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "lamp-room",
+   "cam": {
+    "shot": "two_shot",
+    "subject": {
+     "at": [
+      0.0,
+      1.8,
+      7.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.28,
+    "elevation": 6,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      3.0
+     ],
+     "facing": 90,
+     "look": [
+      -3.0,
+      0.0,
+      3.0
+     ]
+    },
+    "stranger": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "facing": -90,
+     "look": [
+      2.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "stranger": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "traveller",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "nod",
+      "f": 34,
+      "len": 18
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.8,
+       7.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "lamp-room",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "h": 1.7
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      3.0
+     ],
+     "facing": 90,
+     "look": [
+      -3.0,
+      0.0,
+      3.0
+     ]
+    },
+    "stranger": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "facing": -90,
+     "look": [
+      2.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "acts": {
+    "stranger": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "traveller",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "reach",
+      "f": 36,
+      "len": 20,
+      "target": [
+       0.0,
+       2.2,
+       0.0
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:stranger@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -3.0,
+       0.0,
+       3.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "lamp-room",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      2.6,
+      0.0,
+      3.0
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      3.0
+     ],
+     "facing": 90,
+     "look": [
+      -3.0,
+      0.0,
+      3.0
+     ]
+    },
+    "stranger": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "facing": -90,
+     "look": [
+      2.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 8,
+      "len": 22
+     },
+     {
+      "kind": "talk",
+      "f": 34,
+      "len": 22
+     }
+    ],
+    "stranger": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "traveller",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:stranger@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.6,
+       0.0,
+       3.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "lamp-room",
+   "cam": {
+    "shot": "dutch",
+    "subject": {
+     "at": [
+      0.0,
+      2.0,
+      6.0
+     ],
+     "h": 3.2
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "roll": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      2.6,
+      0.0,
+      3.0
+     ],
+     "facing": 59,
+     "look": [
+      -8.0,
+      2.6,
+      9.4
+     ]
+    },
+    "stranger": {
+     "at": [
+      -3.0,
+      0.0,
+      3.0
+     ],
+     "facing": -90,
+     "look": [
+      2.6,
+      0.0,
+      3.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "headDrop",
+      "f": 36,
+      "len": 20
+     }
+    ],
+    "stranger": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "traveller",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.6,
+       2.4
+      ],
+      "text": "not one night",
+      "color": "#fb7185",
+      "scale": 0.42,
+      "from": 26
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:stranger@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.0,
+       6.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "hill-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      2.2,
+      10.0
+     ],
+     "h": 4.4
+    },
+    "headroom": 0.28,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      2.0,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 30,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       5.0,
+       5.0
+      ],
+      "text": "spring",
+      "color": "#94a3b8",
+      "scale": 0.42,
+      "from": 12
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.2,
+       10.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "hill-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      2.8,
+      11.0
+     ],
+     "h": 5.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.4,
+      0.0,
+      3.6
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      15.0,
+      0.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "climb",
+      "f": 10,
+      "len": 34
+     },
+     {
+      "kind": "lookUp",
+      "f": 48,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       7.0,
+       4.0
+      ],
+      "text": "900 nights",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.8,
+       11.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "valley-lit",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      5.0,
+      1.2,
+      2.0
+     ],
+     "h": 1.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       5.0,
+       3.4,
+       2.0
+      ],
+      "text": "still there",
+      "color": "#fbbf24",
+      "scale": 0.42,
+      "from": 18
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       5.0,
+       1.2,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "hill-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      2.0,
+      8.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.8,
+      0.0,
+      5.2
+     ],
+     "facing": 180,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Halen",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "happy_tears"
+     },
+     {
+      "kind": "wave",
+      "f": 26,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       4.6,
+       3.0
+      ],
+      "text": "somebody came back",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 6
+     },
+     {
+      "at": [
+       0.0,
+       6.0,
+       3.0
+      ],
+      "text": "Subscribe",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 22
+     }
+    ],
+    "endToast": {
+     "f": 30,
+     "text": "Subscribed"
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.0,
+       8.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  }
+ }
+}

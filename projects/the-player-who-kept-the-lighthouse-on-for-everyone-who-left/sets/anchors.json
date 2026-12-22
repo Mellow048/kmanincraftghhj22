@@ -1,0 +1,100 @@
+{
+  "defaultSet": "hill-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "hill-day",
+    "02": "hill-day",
+    "03": "hill-day",
+    "04": "hill-day",
+    "05": "hill-night",
+    "06": "hill-night",
+    "07": "hill-day",
+    "08": "hill-night",
+    "09": "lamp-room",
+    "10": "hill-night",
+    "11": "lamp-room",
+    "12": "hill-night",
+    "13": "valley",
+    "14": "hill-night",
+    "15": "lamp-room",
+    "16": "lamp-room",
+    "17": "lamp-room",
+    "18": "lamp-room",
+    "19": "hill-day",
+    "20": "hill-night",
+    "21": "valley-lit",
+    "22": "hill-day"
+  },
+  "spots": {
+    "halen": [
+      1.6,
+      0.0,
+      4.6
+    ],
+    "halen_stairs": [
+      3.4,
+      0.0,
+      2.6
+    ],
+    "tower_base": [
+      0.0,
+      2.0,
+      0.0
+    ],
+    "lamp": [
+      0.0,
+      2.0,
+      0.0
+    ],
+    "lamp_top": [
+      0.0,
+      15.0,
+      0.0
+    ],
+    "window": [
+      -8.0,
+      1.4,
+      10.0
+    ],
+    "valley_floor": [
+      0.0,
+      1.2,
+      6.0
+    ],
+    "stranger": [
+      -1.4,
+      0.0,
+      6.2
+    ],
+    "traveller": [
+      -2.0,
+      0.0,
+      5.0
+    ],
+    "house_window": [
+      5.0,
+      1.4,
+      2.0
+    ],
+    "half_tower": [
+      11.0,
+      2.0,
+      -6.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
