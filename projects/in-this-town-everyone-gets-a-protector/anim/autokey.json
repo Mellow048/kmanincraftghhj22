@@ -547,16 +547,16 @@
   "02": {
    "set": "square-day",
    "cam": {
-    "shot": "closeup",
+    "shot": "medium",
     "subject": "group:hero,hiss",
-    "headroom": 0.18,
+    "headroom": 0.2,
     "azimuth": -12,
     "azimuthTo": 4,
     "elevation": 4,
     "elevationTo": 2,
-    "fov": 52,
-    "fovTo": 46,
-    "min_d": 3.2
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 4.8
    },
    "figs": {
     "hero": {
@@ -5052,9 +5052,9 @@
    "figs": {
     "warden-girl": {
      "at": [
-      6.8,
+      6.2,
       0.0,
-      5.6
+      5.8
      ],
      "facing": 12.0,
      "look": "cam"

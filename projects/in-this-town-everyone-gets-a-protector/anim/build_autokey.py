@@ -214,7 +214,7 @@ def build(proj_dir: Path) -> None:
     # 02 - "But mine hissed."
     f.shot("02", set_name=D, scene=True,
         card="Close on the small creeper protector hissing at his own shadow while the hero winces",
-        subject="group:hero,hiss", shot="closeup", fit=False,
+        subject="group:hero,hiss", shot="medium", fit=False,
         figs={
             "hero": {"at": [-1.7, 0.0, 3.5], "facing": 0.0, "look": "hiss"},
             "hiss": {"at": [-0.9, 0.0, 3.3], "facing": 0.0, "look": "hero"},
@@ -228,7 +228,7 @@ def build(proj_dir: Path) -> None:
         },
         raw={"light": DAY_L,
         "bursts": [{"f": "@hissed", "at": [-0.9, 1.15, 3.45], "colors": ["#8cff5a", "#d9ffb0"], "n": 10, "speed": 1.4}]},
-        azimuth=-12, azimuth_to=4, elevation=4, elevation_to=2, fov=52, fov_to=46, min_d=3.2, headroom=0.18)
+        azimuth=-12, azimuth_to=4, elevation=4, elevation_to=2, fov=54, fov_to=48, min_d=4.8, headroom=0.20)
 
     # 03 - "Tomorrow I turn ten. I already picked his name."
     f.shot("03", set_name=D, scene=True,
@@ -795,7 +795,7 @@ def build(proj_dir: Path) -> None:
         card="The Warden's cyan sonic blast knocks a ravager over; the second ravager keeps coming",
         subject=P([7.0, 1.3, 3.4], 2.6, 0, w=5.0), shot="three_quarter", fit=False,
         figs={
-            "warden-girl": {"at": [6.8, 0.0, 5.6], "facing": 12.0, "look": "cam"},
+            "warden-girl": {"at": [6.2, 0.0, 5.8], "facing": 12.0, "look": "cam"},
             "ravager-a": {"keys": [K(0, [6.2, 0.0, 1.9], -25),
                                    K("@blast", [6.2, 0.0, 1.9], -25),
                                    K("@flipped+4", [5.4, 0.25, 2.4], -70, tilt=[-12, 100]),
