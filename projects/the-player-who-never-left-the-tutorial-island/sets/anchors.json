@@ -1,0 +1,100 @@
+{
+  "defaultSet": "island-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "island-day",
+    "02": "island-day",
+    "03": "island-day",
+    "04": "island-day",
+    "05": "island-day",
+    "06": "island-day",
+    "07": "island-day",
+    "08": "island-day",
+    "09": "island-day",
+    "10": "island-day",
+    "11": "island-day",
+    "12": "island-day",
+    "13": "island-dusk",
+    "14": "island-dusk",
+    "15": "island-dusk",
+    "16": "island-night",
+    "17": "island-night",
+    "18": "island-night",
+    "19": "sea-night",
+    "20": "sea-night",
+    "21": "sea-night",
+    "22": "sea-night"
+  },
+  "spots": {
+    "arlo": [
+      0.0,
+      0.0,
+      4.6
+    ],
+    "arlo_edge": [
+      0.0,
+      0.0,
+      9.8
+    ],
+    "tree": [
+      -6.0,
+      2.4,
+      -7.0
+    ],
+    "bench": [
+      -2.0,
+      1.0,
+      1.0
+    ],
+    "barrel": [
+      2.0,
+      1.0,
+      1.0
+    ],
+    "pile": [
+      6.0,
+      1.4,
+      1.0
+    ],
+    "sign_at": [
+      7.0,
+      2.2,
+      1.2
+    ],
+    "island_far": [
+      -1.0,
+      1.6,
+      -17.0
+    ],
+    "sea_swimmer": [
+      0.0,
+      0.0,
+      6.0
+    ],
+    "typist": [
+      -2.0,
+      0.0,
+      29.0
+    ],
+    "mainland_window": [
+      -2.0,
+      2.0,
+      27.0
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

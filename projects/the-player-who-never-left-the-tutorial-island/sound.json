@@ -1,0 +1,350 @@
+{
+ "film": "the-player-who-never-left-the-tutorial-island",
+ "music": {
+  "track": "assets/music/up_sad.m4a",
+  "trackFrom": 0,
+  "gain": -18,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "town",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "04",
+    "mood": "curious",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "07",
+    "mood": "grind",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "10",
+    "mood": "drone",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.5
+   },
+   {
+    "from": "13",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 1
+   },
+   {
+    "from": "16",
+    "mood": "dark",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 1.5
+   },
+   {
+    "from": "19",
+    "mood": "hope",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -2
+   },
+   {
+    "from": "21",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.6
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "12",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "13",
+   "to": "15",
+   "bed": "wind",
+   "gain": -25
+  },
+  {
+   "from": "16",
+   "to": "18",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "19",
+   "to": "22",
+   "bed": "sky",
+   "gain": -28
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "Four"
+  },
+  {
+   "cue": "01",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "Arlo"
+  },
+  {
+   "cue": "02",
+   "sfx": "plink",
+   "trim": 2,
+   "word": "voice"
+  },
+  {
+   "cue": "02",
+   "sfx": "tick",
+   "trim": 9,
+   "word": "tree"
+  },
+  {
+   "cue": "03",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "thousand"
+  },
+  {
+   "cue": "03",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "times"
+  },
+  {
+   "cue": "04",
+   "sfx": "whoosh",
+   "trim": 3,
+   "word": "sailed"
+  },
+  {
+   "cue": "04",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "away"
+  },
+  {
+   "cue": "05",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "stayed"
+  },
+  {
+   "cue": "05",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "first"
+  },
+  {
+   "cue": "06",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "kept"
+  },
+  {
+   "cue": "06",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "words"
+  },
+  {
+   "cue": "07",
+   "sfx": "dig",
+   "trim": 2,
+   "word": "Punch"
+  },
+  {
+   "cue": "07",
+   "sfx": "clank",
+   "trim": 9,
+   "word": "workbench"
+  },
+  {
+   "cue": "08",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "years"
+  },
+  {
+   "cue": "08",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "sentences"
+  },
+  {
+   "cue": "09",
+   "sfx": "blip",
+   "trim": 2,
+   "word": "small"
+  },
+  {
+   "cue": "09",
+   "sfx": "clank",
+   "trim": 9,
+   "word": "chest"
+  },
+  {
+   "cue": "10",
+   "sfx": "creak",
+   "trim": 3,
+   "word": "empty"
+  },
+  {
+   "cue": "10",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "never"
+  },
+  {
+   "cue": "11",
+   "sfx": "place",
+   "trim": 3,
+   "word": "log"
+  },
+  {
+   "cue": "11",
+   "sfx": "thud",
+   "trim": 10,
+   "word": "pile"
+  },
+  {
+   "cue": "12",
+   "sfx": "drop",
+   "trim": 3,
+   "word": "thousand"
+  },
+  {
+   "cue": "12",
+   "sfx": "power_down",
+   "trim": 10,
+   "word": "table"
+  },
+  {
+   "cue": "13",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "never"
+  },
+  {
+   "cue": "13",
+   "sfx": "buzz",
+   "trim": 10,
+   "word": "why"
+  },
+  {
+   "cue": "14",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "walked"
+  },
+  {
+   "cue": "14",
+   "sfx": "splash",
+   "trim": 10,
+   "word": "water"
+  },
+  {
+   "cue": "15",
+   "sfx": "sting",
+   "trim": 3,
+   "word": "no"
+  },
+  {
+   "cue": "15",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "boat"
+  },
+  {
+   "cue": "16",
+   "sfx": "glitch",
+   "trim": 3,
+   "word": "feature"
+  },
+  {
+   "cue": "16",
+   "sfx": "heartbeat",
+   "trim": 10,
+   "word": "person"
+  },
+  {
+   "cue": "17",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "retyping"
+  },
+  {
+   "cue": "17",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "desk"
+  },
+  {
+   "cue": "18",
+   "sfx": "power_down",
+   "trim": 3,
+   "word": "four"
+  },
+  {
+   "cue": "18",
+   "sfx": "boom",
+   "trim": 10,
+   "word": "there"
+  },
+  {
+   "cue": "19",
+   "sfx": "splash",
+   "trim": 3,
+   "word": "swam"
+  },
+  {
+   "cue": "19",
+   "sfx": "whoosh_low",
+   "trim": 10,
+   "word": "night"
+  },
+  {
+   "cue": "20",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "behind"
+  },
+  {
+   "cue": "20",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "stacked"
+  },
+  {
+   "cue": "21",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "typing"
+  },
+  {
+   "cue": "21",
+   "sfx": "sting",
+   "trim": 10,
+   "word": "nobody"
+  },
+  {
+   "cue": "22",
+   "sfx": "thud",
+   "trim": 3,
+   "word": "nothing"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 10,
+   "word": "Subscribe"
+  }
+ ]
+}

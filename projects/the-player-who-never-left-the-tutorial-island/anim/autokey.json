@@ -1,0 +1,2053 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "typist": {
+   "mob": "player",
+   "skin": "wide/server_owner",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "island-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      2.0
+     ],
+     "h": 3.6
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        9.4
+       ],
+       [
+        0.0,
+        0.0,
+        4.6
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 180.0,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      9.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 14,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 2,
+       "sender": "Tutorial",
+       "senderColor": "#7dd3fc",
+       "text": "Punch the tree to collect wood."
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       2.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "island-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -6.0,
+      0.8,
+      -7.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        4.6
+       ],
+       [
+        -0.6,
+        0.0,
+        0.4
+       ],
+       [
+        -3.6,
+        0.0,
+        -1.6
+       ],
+       [
+        -2.4,
+        0.0,
+        -3.2
+       ]
+      ],
+      "start": 0,
+      "speed": 0.11
+     },
+     "facing": 225.0,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      4.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "arlo-axe",
+     "item": "wooden_axe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "mine",
+      "f": 40,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.0,
+       0.8,
+       -7.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "island-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -6.0,
+      1.6,
+      -7.0
+     ],
+     "h": 1.1
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      -3.2
+     ],
+     "facing": 225,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "arlo-axe",
+     "item": "wooden_axe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "tap",
+      "f": 4,
+      "len": 10
+     },
+     {
+      "kind": "tap",
+      "f": 18,
+      "len": 10
+     },
+     {
+      "kind": "tap",
+      "f": 32,
+      "len": 10
+     },
+     {
+      "kind": "expr",
+      "f": 48,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -6.0,
+       3.0,
+       -7.0
+      ],
+      "text": "11,000x",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 16
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -6.0,
+       1.6,
+       -7.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "island-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      6.0
+     ],
+     "h": 3.2
+    },
+    "headroom": 0.19,
+    "elevation": 14,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      -3.2
+     ],
+     "facing": 180,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "shrug",
+      "f": 8,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.2,
+       10.4
+      ],
+      "text": "harbour: 0 boats",
+      "color": "#f87171",
+      "scale": 0.42,
+      "from": 12
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       6.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "island-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      -2.4,
+      1.3,
+      -1.4
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      -3.2
+     ],
+     "facing": 200,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 26
+     },
+     {
+      "kind": "nod",
+      "f": 38,
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -2.4,
+       1.3,
+       -1.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "island-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      -2.4,
+      2.4,
+      2.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      -3.2
+     ],
+     "facing": 190,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Tutorial",
+       "senderColor": "#7dd3fc",
+       "text": "Punch the tree to collect wood."
+      },
+      {
+       "f": 22,
+       "sender": "Tutorial",
+       "senderColor": "#7dd3fc",
+       "text": "Punch the tree to collect wood."
+      }
+     ]
+    },
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -2.4,
+       2.4,
+       2.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "island-day",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      -4.4,
+      1.3,
+      -4.4
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      -3.2
+     ],
+     "facing": 225,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "arlo-axe",
+     "item": "wooden_axe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "mine",
+      "f": 4,
+      "len": 26
+     },
+     {
+      "kind": "mine",
+      "f": 34,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "oak_log",
+      "from": [
+       -6.0,
+       1.6,
+       -7.0
+      ],
+      "land": [
+       -3.6,
+       0.0,
+       -2.6
+      ],
+      "f": 20,
+      "arc": 0.8
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -4.4,
+       1.3,
+       -4.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "island-day",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      -2.4,
+      1.0,
+      -2.6
+     ],
+     "h": 1.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      -3.2
+     ],
+     "facing": 225,
+     "look": [
+      -6.0,
+      1.6,
+      -7.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "arlo-axe",
+     "item": "wooden_axe",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "mine",
+      "f": 6,
+      "len": 22
+     },
+     {
+      "kind": "sigh",
+      "f": 32,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -2.4,
+       1.0,
+       -2.6
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "island-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      2.0,
+      1.6,
+      5.0
+     ],
+     "h": 3.4
+    },
+    "headroom": 0.28,
+    "elevation": 7,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -2.4,
+        0.0,
+        -3.2
+       ],
+       [
+        3.6,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": -46.0,
+     "look": [
+      2.0,
+      1.0,
+      1.0
+     ],
+     "at": [
+      -2.4,
+      0.0,
+      -3.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 26,
+      "len": 22,
+      "target": [
+       2.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.0,
+       1.6,
+       5.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "island-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      2.0,
+      1.0,
+      1.0
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      1.0,
+      0.0,
+      3.6
+     ],
+     "facing": 195,
+     "look": [
+      2.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 8,
+      "len": 20,
+      "target": [
+       2.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       2.0,
+       1.9,
+       1.0
+      ],
+      "text": "empty",
+      "color": "#94a3b8",
+      "scale": 0.4,
+      "from": 22
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.0,
+       1.0,
+       1.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "11": {
+   "set": "island-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      6.0,
+      1.2,
+      1.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        1.0,
+        0.0,
+        3.6
+       ],
+       [
+        3.6,
+        0.0,
+        4.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 180.0,
+     "look": [
+      6.0,
+      1.2,
+      1.0
+     ],
+     "at": [
+      1.0,
+      0.0,
+      3.6
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "arlo-log",
+     "item": "oak_log",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 24,
+      "len": 20,
+      "target": [
+       6.0,
+       1.2,
+       1.0
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 48,
+      "len": 18,
+      "target": [
+       6.0,
+       1.2,
+       1.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       6.0,
+       1.2,
+       1.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "island-day",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      6.0,
+      1.4,
+      4.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 13,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      3.6,
+      0.0,
+      4.0
+     ],
+     "facing": 185,
+     "look": [
+      6.0,
+      1.2,
+      1.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "headDrop",
+      "f": 10,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       6.0,
+       3.2,
+       1.0
+      ],
+      "text": "4,012 logs / 0 tables",
+      "color": "#fbbf24",
+      "scale": 0.4,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       6.0,
+       1.4,
+       4.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "island-dusk",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      7.0,
+      2.2,
+      1.2
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      5.6,
+      0.0,
+      3.2
+     ],
+     "facing": 195,
+     "look": [
+      7.0,
+      2.2,
+      1.2
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       7.0,
+       2.2,
+       1.2
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "island-dusk",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      0.8,
+      9.6
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 1,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        5.6,
+        0.0,
+        3.2
+       ],
+       [
+        0.0,
+        0.0,
+        9.4
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      0.4,
+      15.0
+     ],
+     "at": [
+      5.6,
+      0.0,
+      3.2
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "items": [
+     {
+      "item": "oak_boat",
+      "from": [
+       0.0,
+       0.0,
+       11.0
+      ],
+      "land": [
+       0.0,
+       0.0,
+       11.0
+      ],
+      "f": 0,
+      "until": 62
+     }
+    ],
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       11.4
+      ],
+      "text": "gone",
+      "color": "#fb7185",
+      "scale": 0.46,
+      "from": 62
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.8,
+       9.6
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "island-dusk",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      0.0,
+      0.5,
+      12.0
+     ],
+     "h": 1.1
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      9.4
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.4,
+      15.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       13.0
+      ],
+      "text": "no boat",
+      "color": "#fb7185",
+      "scale": 0.5,
+      "from": 6
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.5,
+       12.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "island-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      9.4
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      9.4
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      0.6,
+      15.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "worried"
+     },
+     {
+      "kind": "headShake",
+      "f": 18,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Tutorial",
+       "senderColor": "#7dd3fc",
+       "text": "Punch the tree to collect wood."
+      }
+     ]
+    }
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       9.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "island-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      0.0,
+      2.2,
+      5.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      9.4
+     ],
+     "facing": 0,
+     "look": [
+      -2.0,
+      0.0,
+      29.0
+     ]
+    },
+    "typist": {
+     "at": [
+      -2.0,
+      0.0,
+      29.0
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.0,
+      9.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "shock"
+     }
+    ],
+    "typist": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "mainland",
+      "len": 999
+     },
+     {
+      "kind": "tap",
+      "f": 8,
+      "len": 12
+     },
+     {
+      "kind": "tap",
+      "f": 26,
+      "len": 12
+     },
+     {
+      "kind": "tap",
+      "f": 44,
+      "len": 12
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Tutorial",
+       "senderColor": "#7dd3fc",
+       "text": "Punch the tree..."
+      },
+      {
+       "f": 18,
+       "sender": "Tutorial",
+       "senderColor": "#7dd3fc",
+       "text": "Punch the tree to collect wood."
+      }
+     ]
+    },
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.6,
+       8.0
+      ],
+      "text": "typing...",
+      "color": "#7dd3fc",
+      "scale": 0.4,
+      "from": 30
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:typist@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.2,
+       5.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "island-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      9.4
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      9.4
+     ],
+     "facing": 8,
+     "look": "cam"
+    },
+    "typist": {
+     "at": [
+      -2.0,
+      0.0,
+      29.0
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.0,
+      9.4
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "angry"
+     },
+     {
+      "kind": "headDrop",
+      "f": 14,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 44,
+      "expr": "sad"
+     }
+    ],
+    "typist": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "mainland",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:typist@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       9.4
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "sea-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.2,
+      4.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.28,
+    "elevation": 7,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -1.0,
+        0.0,
+        -12.0
+       ],
+       [
+        0.4,
+        0.0,
+        10.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      1.0,
+      24.0
+     ],
+     "at": [
+      -1.0,
+      0.0,
+      -12.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 30,
+      "expr": "sad"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       4.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "sea-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      -1.0,
+      1.4,
+      -14.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.19,
+    "elevation": 12,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      10.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.0,
+      24.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": 10,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.0,
+       2.6,
+       -17.0
+      ],
+      "text": "the logs are still stacked",
+      "color": "#fbbf24",
+      "scale": 0.4,
+      "from": 8
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.0,
+       1.4,
+       -14.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "sea-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      -1.0,
+      1.8,
+      -16.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      10.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.0,
+      24.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "chatHud": {
+     "lines": [
+      {
+       "f": 4,
+       "sender": "Tutorial",
+       "senderColor": "#7dd3fc",
+       "text": "Punch the tree to collect wood."
+      }
+     ]
+    },
+    "worldMarks": [
+     {
+      "at": [
+       -1.0,
+       3.4,
+       -18.0
+      ],
+      "text": "still typing",
+      "color": "#7dd3fc",
+      "scale": 0.42,
+      "from": 16
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.0,
+       1.8,
+       -16.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "sea-night",
+   "cam": {
+    "shot": "dutch",
+    "subject": {
+     "at": [
+      -1.0,
+      1.2,
+      -16.0
+     ],
+     "h": 1.2
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "roll": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      10.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.0,
+      24.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Arlo",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -1.0,
+       1.6,
+       -18.0
+      ],
+      "text": "4 years / 1 step",
+      "color": "#f87171",
+      "scale": 0.5,
+      "from": 4
+     },
+     {
+      "at": [
+       -1.0,
+       3.0,
+       -18.0
+      ],
+      "text": "Subscribe",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 18
+     }
+    ],
+    "endToast": {
+     "f": 26,
+     "text": "Subscribed"
+    },
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.0,
+       1.2,
+       -16.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  }
+ }
+}
