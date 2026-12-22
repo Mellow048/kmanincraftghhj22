@@ -113,7 +113,7 @@ def _add_town(st: Stage) -> dict[str, list[float]]:
     st.set(16, 0, 2, "potted_poppy")
 
     # Town lamps (kept clear of the gate corridor x=7..10, the rap/street z=4..7 and the crater).
-    st.add_lamp(0, 2, lit=True)
+    st.add_lamp(-8, 2, lit=True)
     st.add_lamp(14, 2, lit=True)
     st.add_lamp(12, -2, lit=True)
 

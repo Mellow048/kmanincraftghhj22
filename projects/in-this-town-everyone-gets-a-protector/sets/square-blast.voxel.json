@@ -10331,6 +10331,24 @@
       "op": "block",
       "at": [
         -8,
+        0,
+        2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
+        1,
+        2
+      ],
+      "block": "lantern"
+    },
+    {
+      "op": "block",
+      "at": [
+        -8,
         4,
         -12
       ],
@@ -15132,24 +15150,6 @@
         18
       ],
       "block": "grass_block"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        0,
-        2
-      ],
-      "block": "oak_log"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        1,
-        2
-      ],
-      "block": "lantern"
     },
     {
       "op": "block",

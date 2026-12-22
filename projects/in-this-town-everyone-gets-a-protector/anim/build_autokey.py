@@ -185,11 +185,11 @@ def build(proj_dir: Path) -> None:
         subject="group:hero,friend,warden-girl", shot="wide", fit=False,
         figs={
             "hero": {"at": [-1.6, 0.0, 3.6], "facing": 0.0, "look": "cam"},
-            "friend": {"at": [2.0, 0.0, 2.8], "facing": -10.0, "look": "cam"},
-            "golem": {"at": [3.2, 0.0, 1.8], "facing": 10.0},
-            "warden-girl": {"at": [-6.4, 0.0, 2.6], "facing": 12.0, "look": "cam"},
-            "town-kid": {"at": [0.6, 0.0, 4.6], "facing": -6.0, "look": "cam"},
-            "baker": {"at": [4.6, 0.0, 4.4], "facing": 0.0},
+            "friend": {"at": [1.6, 0.0, 3.4], "facing": -10.0, "look": "cam"},
+            "golem": {"at": [2.8, 0.0, 2.4], "facing": 10.0},
+            "warden-girl": {"at": [-5.0, 0.0, 3.4], "facing": 12.0, "look": "cam"},
+            "town-kid": {"at": [0.2, 0.0, 4.4], "facing": -6.0, "look": "cam"},
+            "baker": {"at": [4.0, 0.0, 4.6], "facing": 0.0},
         },
         acts={
             "hero": [{"kind": "armsUp", "f": "@protector", "len": 24},
@@ -205,10 +205,10 @@ def build(proj_dir: Path) -> None:
              "blockProps": [warden_bp([-7.6, 0.0, 0.9])],
              "rims": [{"actor": "warden-girl", "at": [-7.6, 2.9, 1.5], "color": "#5ffbff", "i": 2.0, "reach": 6.5}],
              "tags": ["lead:hero"]},
-        azimuth=-10, azimuth_to=6, elevation=6, elevation_to=4, fov=68, fov_to=64, min_d=9.2, headroom=0.22,
+        azimuth=-10, azimuth_to=6, elevation=6, elevation_to=4, fov=68, fov_to=64, min_d=10.4, headroom=0.22,
         sub_shots=[
-            SUB("wide", "group:hero,friend,warden-girl", 0, "@kid", -10, 6, 6, 4, 68, 64, 9.2, 0.22),
-            SUB("medium", "hero", "@kid", "end", -6, 4, 4, 2, 52, 46, 4.2, 0.18),
+            SUB("wide", "group:hero,friend,warden-girl", 0, "@kid", -10, 6, 6, 4, 68, 64, 10.4, 0.22),
+            SUB("medium", "group:hero,friend,warden-girl", "@kid", "end", -6, 2, 4, 2, 56, 50, 8.2, 0.20),
         ])
 
     # 02 - "But mine hissed."
@@ -292,12 +292,12 @@ def build(proj_dir: Path) -> None:
     # 06 - "A girl got a Warden. Nobody breathes near her."
     f.shot("06", set_name=D, scene=True,
         card="The Warden girl stands beside a towering Warden blockProp; villagers freeze and back off",
-        subject=P([-7.4, 1.9, 1.0], 2.6, 0, w=3.8), shot="medium", fit=False,
+        subject=P([-6.4, 1.8, 2.2], 2.8, 0, w=5.0), shot="medium", fit=False,
         figs={
-            "warden-girl": {"at": [-6.0, 0.0, 2.8], "facing": 0.0, "look": "cam"},
-            "baker": {"at": [-2.8, 0.0, 4.6], "facing": 0.0, "look": "warden-girl"},
-            "town-kid": {"at": [-2.0, 0.0, 5.0], "facing": 0.0, "look": "warden-girl"},
-            "hero": {"at": [-3.4, 0.0, 4.2], "facing": 0.0, "look": "warden-girl"},
+            "warden-girl": {"at": [-6.2, 0.0, 3.4], "facing": 0.0, "look": "cam"},
+            "baker": {"at": [-4.0, 0.0, 5.0], "facing": 126.0, "look": "warden-girl"},
+            "town-kid": {"at": [-3.3, 0.0, 5.4], "facing": 0.0, "look": "warden-girl"},
+            "hero": {"at": [-5.3, 0.0, 4.6], "facing": 143.1, "look": "warden-girl"},
         },
         acts={
             "warden-girl": [{"kind": "armsCrossed", "f": 0, "len": 999}, {"kind": "lookCam", "f": "@Nobody", "len": 20}],
@@ -309,7 +309,7 @@ def build(proj_dir: Path) -> None:
              "blockProps": [warden_bp([-7.6, 0.0, 0.9])],
              "rims": [{"actor": "warden-girl", "at": [-7.6, 2.9, 1.4], "color": "#5ffbff", "i": 2.4, "reach": 7.0}],
              "tags": ["ignore:baker", "ignore:town-kid"]},
-        azimuth=-16, azimuth_to=4, elevation=2, elevation_to=-4, fov=54, fov_to=50, min_d=6.0, headroom=0.20)
+        azimuth=-16, azimuth_to=4, elevation=2, elevation_to=-4, fov=58, fov_to=52, min_d=6.5, headroom=0.20)
 
     # 07 - birthday at the Protector Stone, the whole village watching
     f.shot("07", set_name=D, scene=True,
@@ -345,7 +345,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-12, azimuth_to=4, elevation=8, elevation_to=5, fov=66, fov_to=60, min_d=8.6, headroom=0.22,
         sub_shots=[
             SUB("wide", "group:hero,mom,dad", 0, "@watched", -12, 4, 8, 5, 66, 60, 8.6, 0.22),
-            SUB("medium", "hero", "@watched", "end", -6, 2, 4, 2, 50, 44, 4.0, 0.18),
+            SUB("medium", "group:hero,mom,dad", "@watched", "end", -4, 2, 4, 2, 52, 46, 7.4, 0.20),
         ])
 
     # 08 - the creeper steps out of the light
@@ -355,8 +355,8 @@ def build(proj_dir: Path) -> None:
         figs={
             "hero": {"at": [-3.2, 0.0, 4.0], "facing": 8.0, "look": "hiss"},
             "hiss": {"at": [-4.3, 0.0, 2.3], "facing": 4.0,
-                     "keys": [K(0, [-4.35, 0.0, 2.15], 4, look="hero"),
-                              K("@green", [-4.3, 0.0, 2.45], 4, look="hero"),
+                     "keys": [K(0, [-4.35, 0.0, 2.45], 4, look="hero"),
+                              K("@green", [-4.3, 0.0, 2.7], 4, look="hero"),
                               K("@Small", [-4.2, 0.0, 2.85], 2, look="hero"),
                               K("end", [-4.15, 0.0, 3.05], 0, look="hero")]},
         },
@@ -382,12 +382,12 @@ def build(proj_dir: Path) -> None:
         figs={
             "cat": {"at": [-1.6, 0.0, 2.6], "facing": -80.0,
                     "walk": {"via": [[-1.6, 0.0, 2.6], [-0.2, 0.0, 2.3]], "frames": [0, 54]}},
-            "hero": {"at": [-3.4, 0.0, 3.5], "facing": -60.0, "look": "cat"},
+            "hero": {"at": [-3.6, 0.0, 3.2], "facing": -60.0, "look": "cat"},
             "hiss": {"at": [-2.6, 0.0, 3.3], "facing": -70.0,
-                     "keys": [K(0, [-2.6, 0.0, 3.3], -70, look="cat"),
-                              K("@hissed", [-2.9, 0.0, 3.5], -70, look="cat"),
-                              K("@jumped", [-3.7, 0.0, 3.9], -80, look="cat"),
-                              K("@behind", [-4.0, 0.0, 4.15], -90, look="cat")]},
+                     "keys": [K(0, [-2.8, 0.0, 3.0], -70, look="cat"),
+                              K("@hissed", [-3.05, 0.0, 3.2], -70, look="cat"),
+                              K("@jumped", [-3.75, 0.0, 3.6], -80, look="cat"),
+                              K("@behind", [-3.95, 0.0, 3.75], -90, look="cat")]},
         },
         acts={
             "cat": [{"kind": "nod", "f": 0, "len": 40}],
@@ -396,11 +396,11 @@ def build(proj_dir: Path) -> None:
                      {"kind": "twitch", "f": 0, "len": 40}],
             "hero": [{"kind": "doubleTake", "f": "@jumped", "len": 12}],
         },
-        raw={"light": DAY_L, "tags": ["lead:hero"]},
+        raw={"light": DAY_L, "tags": ["lead:hero", "exit:cat@0-end"]},
         azimuth=-18, azimuth_to=6, elevation=5, elevation_to=3, fov=56, fov_to=50, min_d=4.8, headroom=0.20,
         sub_shots=[
             SUB("medium", "group:hero,hiss,cat", 0, "@jumped", -18, 6, 5, 3, 56, 50, 4.8, 0.20),
-            SUB("closeup", "hiss", "@jumped", "end", -8, 8, 3, 1, 46, 42, 3.0, 0.16),
+            SUB("medium", "two:hero,hiss", "@jumped", "end", -6, 4, 3, 1, 48, 42, 4.2, 0.18),
         ])
 
     # 10 - everyone laughs
@@ -437,7 +437,7 @@ def build(proj_dir: Path) -> None:
         card="The hero writes one word on the name tag; the floating HISS tag appears over the creeper",
         subject="two:hero,hiss", shot="closeup", fit=False,
         figs={
-            "hero": {"at": [-3.5, 0.0, 3.8], "facing": -83.0, "look": "hiss"},
+            "hero": {"at": [-4.1, 0.0, 4.2], "facing": -83.0, "look": "hiss"},
             "hiss": {"at": [-2.7, 0.0, 3.9], "facing": 100.0, "look": "hero"},
         },
         acts={
@@ -455,7 +455,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-10, azimuth_to=6, elevation=4, elevation_to=2, fov=52, fov_to=46, min_d=3.4, headroom=0.18,
         sub_shots=[
             SUB("three_quarter", "two:hero,hiss", 0, "@wrote", -10, 2, 4, 2, 52, 46, 3.6, 0.18),
-            SUB("face_closeup", "hiss", "@wrote", "end", 6, -8, 2, 0, 44, 38, 2.6, 0.15),
+            SUB("medium", "two:hero,hiss", "@wrote", "end", 6, -4, 3, 1, 48, 42, 4.4, 0.18),
         ])
 
     # ================================================================ 12-22 TRIES, STORM
@@ -544,7 +544,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-20, azimuth_to=8, elevation=6, elevation_to=4, fov=64, fov_to=58, min_d=7.2, headroom=0.22,
         sub_shots=[
             SUB("wide", P([-9.2, 1.2, 3.5], 2.2, 0, w=5.0), 0, "@stomped", -20, 8, 6, 4, 64, 58, 7.2, 0.22),
-            SUB("medium", "hiss", "@stomped", "end", -14, 6, 4, 2, 50, 44, 3.6, 0.18),
+            SUB("medium", P([-9.6, 1.0, 3.8], 1.8, 0, w=4.4), "@stomped", "end", -10, 6, 4, 2, 54, 48, 5.6, 0.20),
         ])
 
     # 16 - Hiss puffs and glows; the big kids run
@@ -555,10 +555,9 @@ def build(proj_dir: Path) -> None:
             "hiss": {"at": [-10.45, 0.0, 2.4], "facing": -40.0},
             "hero": {"at": [-11.5, 0.0, 2.2], "facing": -20.0, "look": "hiss"},
             "big-kid-a": {"at": [-7.4, 0.0, 5.4], "facing": 60.0,
-                          "keys": [K(0, [-7.4, 0.0, 5.4], 60), K("@ran", [-4.6, 0.0, 5.8], 60)]},
+                          "keys": [K(0, [-7.4, 0.0, 5.4], 60), K("@ran", [-4.6, 0.0, 5.8], -82)]},
             "big-kid-b": {"at": [-6.6, 0.0, 5.0], "facing": 50.0,
-                          "keys": [K(0, [-6.6, 0.0, 5.0], 50), K("@ran", [-3.9, 0.0, 5.4], 60)]},
-            "golem": {"at": [-7.9, 0.0, 4.8], "facing": 90.0},
+                          "keys": [K(0, [-6.6, 0.0, 5.0], 50), K("@ran", [-3.9, 0.0, 5.4], -82)]},
         },
         acts={
             "hiss": [{"kind": "bounce", "f": "@puffed", "n": 2, "every": 10, "hop": 0.14},
@@ -571,14 +570,14 @@ def build(proj_dir: Path) -> None:
                           {"kind": "expr", "f": "@laughed", "expr": "excited"},
                           {"kind": "bounce", "f": "@laughed", "n": 2, "every": 12, "hop": 0.08}],
             "hero": [{"kind": "armsUp", "f": "@glowed", "len": 16}, {"kind": "expr", "f": "@glowed", "expr": "excited"}],
-            "golem": [{"kind": "nod", "f": "@ran", "len": 18}],
         },
         raw={"light": DAY_L,
              "bursts": [{"f": "@glowed", "at": [-10.45, 1.05, 2.75], "colors": ["#8cff5a", "#d9ffb0", "#ffffff"], "n": 16, "speed": 1.7}],
-             "glints": [{"actor": "hiss", "f": "@glowed", "mode": "realise"}]},
+             "glints": [{"actor": "hiss", "f": "@glowed", "mode": "realise"}],
+             "tags": ["exit:big-kid-a@0-end", "exit:big-kid-b@0-end"]},
         azimuth=-16, azimuth_to=6, elevation=5, elevation_to=3, fov=64, fov_to=58, min_d=7.6, headroom=0.22,
         sub_shots=[
-            SUB("medium", "hiss", 0, "@ran", -16, 6, 4, 2, 50, 44, 3.4, 0.18),
+            SUB("medium", "hiss", 0, "@ran", 14, -2, 4, 2, 50, 44, 4.8, 0.18),
             SUB("wide", "group:big-kid-a,big-kid-b", "@ran", "end", 10, -6, 6, 4, 60, 54, 6.0, 0.22),
         ])
 
@@ -587,29 +586,25 @@ def build(proj_dir: Path) -> None:
         card="The big kids yell from the fence, pointing; the hero clenches his fists, the creeper hangs its head",
         subject="two:big-kid-a,big-kid-b", shot="medium", fit=False,
         figs={
-            "big-kid-a": {"at": [-6.2, 0.0, 5.6], "facing": 124.0, "look": "hero"},
-            "big-kid-b": {"at": [-5.2, 0.0, 6.0], "facing": 112.0, "look": "hero"},
-            "hero": {"at": [-11.2, 0.0, 2.2], "facing": 0.0, "look": "big-kid-a"},
-            "hiss": {"at": [-10.5, 0.0, 2.4], "facing": 0.0, "look": "big-kid-a"},
+            "big-kid-a": {"at": [-4.2, 0.0, 5.6], "facing": 90.0, "look": [-10.5, 0.6, 2.4]},
+            "big-kid-b": {"at": [-3.4, 0.0, 6.0], "facing": 84.0, "look": [-10.5, 0.6, 2.4]},
         },
         acts={
             "big-kid-a": [{"kind": "talk", "f": "@Nice", "len": 34},
                           {"kind": "point", "f": "@bomb", "len": 16, "target": [-10.5, 0.6, 2.4]},
                           {"kind": "bounce", "f": "@bomb", "n": 2, "every": 10, "hop": 0.08}],
             "big-kid-b": [{"kind": "talk", "f": "@bomb", "len": 20}, {"kind": "expr", "f": 0, "expr": "excited"}],
-            "hero": [{"kind": "fists", "f": "@Nice", "len": 20}, {"kind": "expr", "f": "@bomb", "expr": "angry"}],
-            "hiss": [{"kind": "headDrop", "f": 0, "len": 30}, {"kind": "expr", "f": 0, "expr": "sad"}],
         },
         raw={"light": DAY_L},
-        azimuth=-12, azimuth_to=4, elevation=5, elevation_to=3, fov=54, fov_to=48, min_d=4.4, headroom=0.20)
+        azimuth=-8, azimuth_to=4, elevation=6, elevation_to=3, fov=54, fov_to=48, min_d=4.8, headroom=0.20)
 
     # 18 - calm night on the porch
     f.shot("18", set_name=PN, scene=True,
         card="Night: the hero sits on the porch with the creeper leaning against his knee, lantern warm",
         subject="two:hero,hiss", shot="three_quarter", fit=False,
         figs={
-            "hero": {"at": [-11.6, 0.0, 1.9], "facing": 0.0, "look": "hiss"},
-            "hiss": {"at": [-11.5, 0.0, 2.5], "facing": -10.0, "look": "hero"},
+            "hero": {"at": [-11.9, 0.0, 1.9], "facing": 0.0, "look": "hiss"},
+            "hiss": {"at": [-10.9, 0.0, 2.0], "facing": 116.6, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "sit", "f": 0, "len": 999}, {"kind": "sigh", "f": "@night", "len": 20},
@@ -627,8 +622,8 @@ def build(proj_dir: Path) -> None:
         card="Thunder cracks; the roof rattles and both kid and creeper flinch hard",
         subject="two:hero,hiss", shot="reaction_closeup", fit=False,
         figs={
-            "hero": {"at": [-11.6, 0.0, 1.9], "facing": 0.0, "look": "cam"},
-            "hiss": {"at": [-11.3, 0.0, 2.55], "facing": 0.0, "look": "cam"},
+            "hero": {"at": [-11.9, 0.0, 2.0], "facing": 0.0, "look": "cam"},
+            "hiss": {"at": [-10.9, 0.0, 2.0], "facing": 0.0, "look": "cam"},
         },
         acts={
             "hero": [{"kind": "sit", "f": 0, "len": 999},
@@ -646,11 +641,11 @@ def build(proj_dir: Path) -> None:
         card="A roof tile crashes down the porch roof; the creeper leaps into the hero's arms",
         subject="two:hero,hiss", shot="medium", fit=False,
         figs={
-            "hero": {"at": [-11.6, 0.0, 1.9], "facing": 0.0, "look": "hiss"},
-            "hiss": {"at": [-10.9, 0.0, 2.75], "facing": 0.0, "look": "hero",
+            "hero": {"at": [-11.9, 0.0, 2.0], "facing": 0.0, "look": "hiss"},
+            "hiss": {"at": [-10.9, 0.0, 2.0], "facing": 0.0, "look": "hero",
                      "keys": [K(0, [-10.9, 0.0, 2.75], 0),
-                              K("@leaped", [-11.2, 0.45, 2.4], 0),
-                              K("end", [-11.0, 0.0, 2.6], 0)]},
+                              K("@leaped", [-11.0, 0.45, 2.0], 0),
+                              K("end", [-11.0, 0.0, 2.0], 0)]},
         },
         acts={
             "hero": [{"kind": "sit", "f": 0, "len": 999},
@@ -669,7 +664,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-14, azimuth_to=4, elevation=5, elevation_to=2, fov=52, fov_to=46, min_d=3.8, headroom=0.20,
         sub_shots=[
             SUB("medium", "two:hero,hiss", 0, "@leaped", -14, 4, 5, 2, 52, 46, 3.8, 0.20),
-            SUB("closeup", "hiss", "@leaped", "end", -6, 8, 3, 1, 46, 42, 2.8, 0.16),
+            SUB("medium", "two:hero,hiss", "@leaped", "end", -6, 8, 3, 1, 54, 48, 5.0, 0.18),
         ])
 
     # 21 - he shook at thunder, cats and falling leaves
@@ -677,10 +672,10 @@ def build(proj_dir: Path) -> None:
         card="The creeper trembles in the hero's lap at thunder, at the cat under the eave, at falling leaves",
         subject="two:hero,hiss", shot="medium", fit=False,
         figs={
-            "hero": {"at": [-11.5, 0.0, 1.95], "facing": 0.0, "look": "hiss"},
-            "hiss": {"at": [-11.0, 0.0, 2.3], "facing": -20.0, "look": "cat",
-                     "keys": [K(0, [-11.0, 0.0, 2.3], -20), K("@cats", [-11.05, 0.0, 2.32], -30),
-                              K("@falling", [-11.0, 0.0, 2.3], -10)]},
+            "hero": {"at": [-11.7, 0.0, 2.0], "facing": 0.0, "look": "hiss"},
+            "hiss": {"at": [-10.9, 0.0, 2.0], "facing": -20.0, "look": "cat",
+                     "keys": [K(0, [-10.9, 0.0, 2.0], -20), K("@cats", [-10.95, 0.0, 2.02], -30),
+                              K("@falling", [-10.9, 0.0, 2.0], -10)]},
             "cat": {"at": [-9.4, 0.0, 1.5], "facing": 90.0, "look": "hiss"},
         },
         acts={
@@ -700,7 +695,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-10, azimuth_to=4, elevation=4, elevation_to=1, fov=52, fov_to=46, min_d=3.6, headroom=0.18,
         sub_shots=[
             SUB("medium", "two:hero,hiss", 0, "@cats", -10, 4, 4, 1, 52, 46, 3.6, 0.18),
-            SUB("closeup", "hiss", "@cats", "end", -4, 8, 3, 0, 46, 42, 2.8, 0.16),
+            SUB("medium", "two:hero,hiss", "@cats", "end", -4, 8, 3, 0, 48, 42, 4.4, 0.18),
         ])
 
     # 22 - the whisper
@@ -708,8 +703,8 @@ def build(proj_dir: Path) -> None:
         card="He holds the creeper close and whispers; the creeper calms in his arms",
         subject="two:hero,hiss", shot="closeup", fit=False,
         figs={
-            "hero": {"at": [-11.6, 0.0, 1.9], "facing": 0.0, "look": "hiss"},
-            "hiss": {"at": [-11.35, 0.0, 2.45], "facing": -6.0, "look": "hero"},
+            "hero": {"at": [-11.9, 0.0, 2.0], "facing": 0.0, "look": "hiss"},
+            "hiss": {"at": [-10.95, 0.0, 2.0], "facing": -6.0, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "sit", "f": 0, "len": 999},
@@ -727,7 +722,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-8, azimuth_to=4, elevation=4, elevation_to=1, fov=48, fov_to=42, min_d=3.2, headroom=0.18,
         sub_shots=[
             SUB("closeup", "two:hero,hiss", 0, "@whispered", -8, 4, 4, 1, 48, 42, 3.2, 0.18),
-            SUB("reaction_closeup", "hiss", "@whispered", "end", 4, -6, 2, 0, 42, 38, 2.6, 0.15),
+            SUB("medium", "two:hero,hiss", "@whispered", "end", 4, -6, 2, 0, 46, 40, 4.2, 0.18),
         ])
 
     # ================================================================ 23-33 THE RAID
@@ -737,7 +732,7 @@ def build(proj_dir: Path) -> None:
         subject=P([8.5, 1.3, -3.6], 3.0, 0, w=5.0), shot="wide", fit=False,
         figs={
             "pillager-a": {"keys": [K(0, [8.5, 0.0, -6.8], 0), K("@marched", [8.5, 0.0, -2.8], 0)]},
-            "pillager-b": {"keys": [K(0, [7.3, 0.0, -6.4], 0), K("@marched", [7.1, 0.0, -2.6], 0)]},
+            "pillager-b": {"keys": [K(0, [7.9, 0.0, -6.4], 0), K("@marched", [7.8, 0.0, -2.6], 0)]},
             "pillager-c": {"keys": [K(0, [9.8, 0.0, -6.6], 0), K("@marched", [9.9, 0.0, -2.9], 0)]},
             "ravager-a": {"keys": [K(0, [8.4, 0.0, -8.6], 0), K("@two", [8.4, 0.0, -4.6], 0)]},
             "ravager-b": {"keys": [K(0, [8.6, 0.0, -10.0], 0), K("@ravagers", [8.6, 0.0, -5.8], 0)]},
@@ -767,7 +762,7 @@ def build(proj_dir: Path) -> None:
             "pillager-a": {"at": [9.2, 0.0, -1.0], "facing": 67.0, "look": [4.6, 1.1, 1.0]},
             "neighbor-a": {"keys": [K(0, [-0.6, 0.0, 4.4], 90), K("@inside", [4.2, 0.0, 1.8], -118, gait="run")]},
             "golem": {"keys": [K(0, [6.6, 0.0, 6.6], -150), K("@charged", [6.9, 0.0, 3.3], -149),
-                               K("@flat+8", [5.6, 0.0, 3.9], -120, tilt=[-72, 0])]},
+                               K("@flat+8", [5.6, 0.0, 3.9], 65, tilt=[-72, 0])]},
             "ravager-a": {"at": [8.2, 0.0, 2.2], "facing": 30.0, "look": "golem"},
             "friend": {"at": [5.4, 0.0, 6.9], "facing": -157.0, "look": "golem"},
         },
@@ -795,10 +790,10 @@ def build(proj_dir: Path) -> None:
         card="The Warden's cyan sonic blast knocks a ravager over; the second ravager keeps coming",
         subject=P([7.0, 1.3, 3.4], 2.6, 0, w=5.0), shot="three_quarter", fit=False,
         figs={
-            "warden-girl": {"at": [6.2, 0.0, 5.8], "facing": 12.0, "look": "cam"},
+            "warden-girl": {"at": [8.9, 0.0, 5.6], "facing": 12.0, "look": "cam"},
             "ravager-a": {"keys": [K(0, [6.2, 0.0, 1.9], -25),
                                    K("@blast", [6.2, 0.0, 1.9], -25),
-                                   K("@flipped+4", [5.4, 0.25, 2.4], -70, tilt=[-12, 100]),
+                                   K("@flipped+4", [5.4, 0.0, 2.4], -70, tilt=[-12, 100]),
                                    K("end", [5.2, 0.0, 2.6], -80, tilt=[-8, 96])]},
             "ravager-b": {"keys": [K(0, [8.8, 0.0, -1.6], 0), K("@kept", [7.8, 0.0, 2.4], 10)]},
         },
@@ -846,7 +841,6 @@ def build(proj_dir: Path) -> None:
         figs={
             "hero": {"at": [-0.9, 0.0, 4.3], "facing": 69.0, "look": "hiss"},
             "hiss": {"at": [-2.2, 0.0, 4.8], "facing": -69.0, "look": "hero"},
-            "ravager-b": {"at": [0.4, 0.0, 3.2], "facing": 60.0, "look": "hero"},
         },
         acts={
             "hero": [{"kind": "scream", "f": "@Hiss", "len": 12},
@@ -857,7 +851,7 @@ def build(proj_dir: Path) -> None:
                      {"kind": "headShake", "f": "@Run", "len": 14}],
         },
         raw={"light": RAID_L, "raidBar": {"label": "Raid"}, "raidSky": [[0, 0.85]], "tags": ["lead:hero"]},
-        azimuth=-16, azimuth_to=4, elevation=4, elevation_to=2, fov=46, fov_to=40, min_d=3.0, headroom=0.18)
+        azimuth=34, azimuth_to=20, elevation=4, elevation_to=2, fov=46, fov_to=40, min_d=3.0, headroom=0.18)
 
     # 28 - the realization
     f.shot("28", set_name=RD, scene=True,
@@ -875,7 +869,7 @@ def build(proj_dir: Path) -> None:
         },
         raw={"light": RAID_L, "glints": [{"actor": "hero", "f": "@realized", "mode": "realise"}],
              "raidSky": [[0, 0.85]]},
-        azimuth=-14, azimuth_to=4, elevation=4, elevation_to=1, fov=46, fov_to=40, min_d=2.8, headroom=0.16)
+        azimuth=62, azimuth_to=48, elevation=4, elevation_to=1, fov=46, fov_to=40, min_d=3.0, headroom=0.16)
 
     # 29 - every scare charged him; his fear was his fuse
     f.shot("29", set_name=RD, scene=True,
@@ -934,7 +928,7 @@ def build(proj_dir: Path) -> None:
         },
         raw={"light": RAID_L, "raidBar": {"label": "Raid"}, "raidSky": [[0, 0.85]]},
         shake=[{"f": "@swung", "amp": 0.2, "len": 10}],
-        azimuth=-24, azimuth_to=6, elevation=6, elevation_to=3, fov=54, fov_to=48, min_d=4.2, headroom=0.20)
+        azimuth=78, azimuth_to=60, elevation=6, elevation_to=3, fov=54, fov_to=48, min_d=4.2, headroom=0.20)
 
     # 32 - the explosion
     f.shot("32", set_name=RD, scene=True,
@@ -942,9 +936,9 @@ def build(proj_dir: Path) -> None:
         subject=P([2.2, 1.0, 4.6], 2.0, 0, w=5.2), shot="wide", fit=False,
         figs={
             "hiss": {"at": [2.0, 0.0, 4.3], "facing": -63.0, "look": "ravager-b"},
-            "ravager-a": {"at": [4.6, 0.0, 3.2], "facing": -60.0, "tilt": [0, 80]},
-            "ravager-b": {"at": [3.4, 0.0, 5.0], "facing": 63.0, "look": "hiss"},
-            "pillager-a": {"at": [4.8, 0.0, 6.2], "facing": 124.0, "look": "hiss"},
+            "ravager-a": {"at": [5.2, 0.0, 2.6], "facing": -60.0, "tilt": [0, 80]},
+            "ravager-b": {"at": [5.0, 0.0, 5.6], "facing": 63.0, "look": "hiss"},
+            "pillager-a": {"at": [5.4, 0.0, 7.2], "facing": 124.0, "look": "hiss"},
             "pillager-b": {"at": [1.0, 0.0, 6.4], "facing": -154.5, "look": "hiss"},
             "pillager-c": {"at": [5.6, 0.0, 4.6], "facing": 95.0, "look": "hiss"},
             "hero": {"at": [-1.6, 0.0, 4.8], "facing": -63.0, "look": "hiss"},
@@ -965,7 +959,9 @@ def build(proj_dir: Path) -> None:
              "booms": [{"f": "@exploded", "at": BOOM_AT, "mob": "hiss", "fuse": 55, "cells": CRATER,
                         "shake": [0.5, 14], "smoke": 34, "power": 8, "size": 1.15}],
              "bursts": [{"f": "@exploded", "at": BOOM_AT, "colors": ["#ffffff", "#8cff5a", "#ffd84d", "#c8c8c8"],
-                         "n": 24, "speed": 2.6}]},
+                         "n": 24, "speed": 2.6}],
+             "tags": ["exit:ravager-a@0-end", "exit:ravager-b@0-end", "exit:pillager-a@0-end",
+                      "exit:pillager-b@0-end", "exit:pillager-c@0-end"]},
         azimuth=-16, azimuth_to=10, elevation=8, elevation_to=4, fov=62, fov_to=56, min_d=6.4, headroom=0.22,
         sub_shots=[
             SUB("medium", "hiss", 0, "@exploded", -10, 4, 5, 3, 52, 46, 3.6, 0.18),
@@ -975,7 +971,7 @@ def build(proj_dir: Path) -> None:
     # 33 - the smoke clears; the raid is over
     f.shot("33", set_name=BL, scene=True,
         card="Smoke drifts off the fresh crater; the raid bar lifts away and the hero steps toward the rim",
-        subject=P([2.5, 0.6, 4.5], 1.2, 0, w=4.0), shot="wide", fit=False,
+        subject=P([1.2, 0.7, 5.0], 1.2, 0, w=5.0), shot="wide", fit=False,
         figs={
             "hero": {"keys": [K(0, [-1.6, 0.0, 4.8], -90), K("@over", [-0.6, 0.0, 5.6], -70)]},
         },
@@ -985,7 +981,7 @@ def build(proj_dir: Path) -> None:
         raw={"light": BLAST_L,
              "booms": [{"f": -14, "at": BOOM_AT, "smoke": 26, "size": 1.1, "shake": False}],
              "raidBar": {"out": "@over"}},
-        azimuth=-16, azimuth_to=4, elevation=8, elevation_to=4, fov=60, fov_to=54, min_d=5.4, headroom=0.22)
+        azimuth=-16, azimuth_to=4, elevation=8, elevation_to=4, fov=60, fov_to=54, min_d=6.6, headroom=0.22)
 
     # ================================================================ 34-42 AFTERMATH & ENDING
     # 34 - the village stares at the crater
@@ -993,8 +989,8 @@ def build(proj_dir: Path) -> None:
         card="Villagers gather around the crater and stare, faces lit by the smoking hole",
         subject=P([2.5, 1.1, 3.2], 2.4, 0, w=5.4), shot="wide", fit=False,
         figs={
-            "mom": {"at": [-1.8, 0.0, 1.9], "facing": 0.0, "look": [2.5, 0.0, 4.5]},
-            "dad": {"at": [-1.0, 0.0, 1.7], "facing": 0.0, "look": [2.5, 0.0, 4.5]},
+            "mom": {"at": [-0.4, 0.0, 2.6], "facing": 0.0, "look": [2.5, 0.0, 4.5]},
+            "dad": {"at": [0.3, 0.0, 2.2], "facing": 0.0, "look": [2.5, 0.0, 4.5]},
             "baker": {"at": [5.2, 0.0, 2.4], "facing": 0.0, "look": [2.5, 0.0, 4.5]},
             "friend": {"at": [6.2, 0.0, 3.6], "facing": 0.0, "look": [2.5, 0.0, 4.5]},
             "warden-girl": {"at": [7.2, 0.0, 5.0], "facing": 0.0, "look": [2.5, 0.0, 4.5]},
@@ -1032,7 +1028,7 @@ def build(proj_dir: Path) -> None:
             "hero": [{"kind": "armsUp", "f": "@over", "len": 16}, {"kind": "expr", "f": 0, "expr": "sad"}],
         },
         raw={"light": BLAST_L, "tags": ["ignore:hero", "ignore:golem"]},
-        azimuth=150, azimuth_to=160, elevation=6, elevation_to=4, fov=58, fov_to=52, min_d=5.6, headroom=0.20)
+        azimuth=130, azimuth_to=142, elevation=6, elevation_to=4, fov=58, fov_to=52, min_d=5.6, headroom=0.20)
 
     # 36 - the Warden girl beside us
     f.shot("36", set_name=BL, scene=True,
@@ -1062,13 +1058,13 @@ def build(proj_dir: Path) -> None:
         card="The hero walks to the crater's edge: something small lies in the ash - the creeper's name tag",
         subject=P([5.2, 0.6, 6.7], 1.4, 0, w=3.2), shot="medium", fit=False,
         figs={
-            "hero": {"keys": [K(0, [0.4, 0.0, 6.2], -45), K("@crater", [1.6, 0.0, 7.3], -60),
-                              K("@ash", [4.0, 0.0, 7.4], -80), K("@small", [5.2, 0.0, 6.9], -123, gait="walk"),
-                              K("end", [5.3, 0.0, 6.7], -123)]},
+            "hero": {"keys": [K(0, [0.4, 0.0, 6.2], -47, look=TAG_GROUND), K("@crater", [1.8, 0.0, 7.5], -86),
+                              K("@small", [4.7, 0.0, 6.9], -118, gait="walk", look=TAG_GROUND),
+                              K("@ash", [4.75, 0.0, 6.85], -117, look=TAG_GROUND)]},
         },
         acts={
-            "hero": [{"kind": "kneel", "f": "@ash", "len": 30},
-                     {"kind": "reach", "f": "@small", "len": 20, "target": [5.75, 0.1, 6.4]},
+            "hero": [{"kind": "kneel", "f": "@small", "len": 30},
+                     {"kind": "reach", "f": "@ash", "len": 20, "target": [5.75, 0.1, 6.4]},
                      {"kind": "expr", "f": "@ash", "expr": "sad"}],
         },
         raw={"light": BLAST_L,
@@ -1077,7 +1073,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-30, azimuth_to=8, elevation=10, elevation_to=4, fov=52, fov_to=46, min_d=3.4, headroom=0.18,
         sub_shots=[
             SUB("wide", P([2.6, 0.8, 6.9], 1.6, 0, w=4.6), 0, "@ash", -20, 4, 8, 5, 56, 50, 5.0, 0.20),
-            SUB("closeup", P([5.5, 0.4, 6.6], 1.0, 0, w=2.2), "@ash", "end", -6, 6, 12, 6, 46, 40, 2.8, 0.15),
+            SUB("medium", P([5.1, 0.55, 6.75], 1.1, 0, w=3.2), "@ash", "end", -6, 6, 12, 6, 50, 44, 4.2, 0.18),
         ])
 
     # 38 - he picks it up and closes his fist
@@ -1099,7 +1095,7 @@ def build(proj_dir: Path) -> None:
                         "pickup": {"f": "@picked", "by": "hero", "len": 6}}],
              "held": {"hero": [{"f": 0, "item": None}, {"f": "@picked+5", "item": "name-tag-hero"}]},
              "glints": [{"actor": "hero", "f": "@picked", "mode": "realise"}]},
-        azimuth=-24, azimuth_to=2, elevation=12, elevation_to=6, fov=46, fov_to=40, min_d=2.6, headroom=0.15)
+        azimuth=132, azimuth_to=146, elevation=12, elevation_to=6, fov=46, fov_to=40, min_d=2.6, headroom=0.15)
 
     # 39 - next morning: the tag goes on the Protector Stone
     f.shot("39", set_name=ME, scene=True,
@@ -1107,16 +1103,12 @@ def build(proj_dir: Path) -> None:
         subject="hero", shot="medium", fit=False,
         figs={
             "hero": {"at": [-4.3, 0.0, 3.3], "facing": 171.0, "look": STONE_TAG_ANCHOR},
-            "mom": {"at": [-6.5, 0.0, 4.2], "facing": 12.0, "look": "hero"},
-            "dad": {"at": [-6.1, 0.0, 4.9], "facing": face_to([-6.1, 0, 4.9], [-4.3, 0, 3.3]), "look": "hero"},
-            "town-kid": {"at": [-2.2, 0.0, 4.4], "facing": face_to([-2.2, 0, 4.4], STONE_TAG_ANCHOR), "look": STONE_TAG_ANCHOR},
+            "town-kid": {"at": [-2.0, 0.0, 5.6], "facing": face_to([-2.0, 0, 5.6], STONE_TAG_ANCHOR), "look": STONE_TAG_ANCHOR},
         },
         acts={
             "hero": [{"kind": "reach", "f": "@hung", "len": 20, "target": STONE_TAG_ANCHOR},
                      {"kind": "place", "f": "@hung", "len": 10},
                      {"kind": "expr", "f": "@Stone", "expr": "happy_tears"}],
-            "mom": [{"kind": "nod", "f": "@Stone", "len": 16}, {"kind": "expr", "f": 0, "expr": "happy"}],
-            "dad": [{"kind": "expr", "f": 0, "expr": "happy"}],
             "town-kid": [{"kind": "lookUp", "f": "@Stone", "len": 16}],
         },
         props=[held("name_tag", "hero", pid="name-tag-hero")],
@@ -1126,7 +1118,7 @@ def build(proj_dir: Path) -> None:
                                    NAME_TAG_BOXES, shadow=False, tags=["name-tag"])],
              "glints": [{"actor": "hero", "f": "@hung", "mode": "joy"}],
              "tags": ["lead:hero"]},
-        azimuth=-55, azimuth_to=-35, elevation=5, elevation_to=3, fov=50, fov_to=44, min_d=3.6, headroom=0.18)
+        azimuth=95, azimuth_to=80, elevation=5, elevation_to=3, fov=50, fov_to=44, min_d=4.0, headroom=0.18)
 
     # 40 - kids ask about the tag
     f.shot("40", set_name=ME, scene=True,
@@ -1134,8 +1126,8 @@ def build(proj_dir: Path) -> None:
         subject="group:hero,town-kid", shot="medium", fit=False,
         figs={
             "hero": {"at": [-4.3, 0.0, 3.4], "facing": 0.0, "look": "town-kid"},
-            "town-kid": {"at": [-3.0, 0.0, 4.3], "facing": face_to([-3.0, 0, 4.3], STONE_TAG_ANCHOR), "look": STONE_TAG_ANCHOR},
-            "warden-girl": {"at": [-2.0, 0.0, 4.8], "facing": 0.0, "look": "hero"},
+            "town-kid": {"at": [-3.0, 0.0, 4.3], "facing": 0.0},
+            "warden-girl": {"at": [-2.0, 0.0, 4.8], "facing": 0.0},
         },
         acts={
             "town-kid": [{"kind": "talk", "f": "@ask", "len": 20}, {"kind": "nod", "f": "@tell", "len": 16}],
@@ -1148,7 +1140,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-16, azimuth_to=4, elevation=5, elevation_to=3, fov=54, fov_to=48, min_d=4.2, headroom=0.20,
         sub_shots=[
             SUB("medium", "group:hero,town-kid", 0, "@tell", -16, 4, 5, 3, 54, 48, 4.2, 0.20),
-            SUB("reaction_closeup", "hero", "@tell", "end", -4, 8, 3, 0, 46, 40, 3.0, 0.16),
+            SUB("medium", "group:hero,town-kid", "@tell", "end", -4, 8, 3, 0, 50, 44, 4.6, 0.18),
         ])
 
     # 41 - how he ran toward the monster anyway
@@ -1158,7 +1150,7 @@ def build(proj_dir: Path) -> None:
         figs={
             "hero": {"keys": [K(0, [-4.3, 0.0, 3.4], 0, look="cam"), K("@ran", [-4.55, 0.0, 3.95], 0, look="cam"),
                               K("end", [-4.6, 0.0, 4.05], 0, look="cam")]},
-            "town-kid": {"at": [-3.0, 0.0, 4.3], "facing": 0.0, "look": "hero"},
+            "town-kid": {"at": [-3.0, 0.0, 4.3], "facing": 0.0},
             "warden-girl": {"at": [-2.0, 0.0, 4.8], "facing": 0.0, "look": "hero"},
         },
         acts={
@@ -1176,11 +1168,11 @@ def build(proj_dir: Path) -> None:
         subject="hero", shot="medium", fit=False,
         figs={
             "hero": {"at": [-4.3, 0.0, 3.4], "facing": 0.0, "look": "cam"},
-            "town-kid": {"at": [-3.0, 0.0, 4.3], "facing": 0.0, "look": "hero"},
-            "warden-girl": {"at": [-1.8, 0.0, 4.8], "facing": 0.0, "look": "hero"},
+            "town-kid": {"at": [-3.0, 0.0, 4.3], "facing": 0.0},
+            "warden-girl": {"at": [-1.8, 0.0, 4.8], "facing": 0.0},
             "mom": {"at": [-6.4, 0.0, 4.4], "facing": face_to([-6.4, 0, 4.4], [-4.3, 0, 3.4]), "look": "hero"},
             "dad": {"at": [-5.9, 0.0, 5.0], "facing": face_to([-5.9, 0, 5.0], [-4.3, 0, 3.4]), "look": "hero"},
-            "friend": {"at": [2.4, 0.0, 3.2], "facing": -10.0, "look": "hero"},
+            "friend": {"at": [2.4, 0.0, 3.2], "facing": -10.0},
             "golem": {"at": [3.4, 0.0, 2.6], "facing": 0.0},
         },
         acts={
