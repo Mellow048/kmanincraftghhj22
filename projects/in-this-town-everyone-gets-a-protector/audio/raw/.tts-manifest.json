@@ -1,0 +1,12 @@
+{
+  "clips": {
+    "01-hook": "fe981f029a1edd6e8dabe67f3c5b2b818dccc3996780b25a93994ce201ef8285",
+    "02-tries": "eb6bcfc85b713d03d0fe7bb9b86a59ce9a3b7bbb246909d88ec0e4f7d453e98f",
+    "03-storm": "4afd9eeebcad72f57f0eaacd389d1aa2f591e63b72fc9c979bc2638f9f15e6c9",
+    "04-raid": "c57e41d23be169b42007f05d185070be8444e6ffc7ae0b8adff1f9695db1408d",
+    "05-climax": "9048a3c2fc3fb6954c0477656678aa96797413ef29beeafbba4c028323e8793a",
+    "06-aftermath": "2d0a6282ebea7d5f6d79ae61dc7762a8555f66ddce0a292541fc6a6de61aa641",
+    "07-ending": "833d11784171f239d75f0503a089e3afc0f5776db0a6244b68978876089e2a91"
+  },
+  "version": 1
+}
