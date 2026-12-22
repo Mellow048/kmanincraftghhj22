@@ -1,0 +1,374 @@
+{
+ "film": "the-player-who-rebuilt-the-same-gate-every-morning",
+ "music": {
+  "track": "assets/music/up_sad.m4a",
+  "trackFrom": 0,
+  "gain": -18,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "curious",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "04",
+    "mood": "explain",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "06",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "08",
+    "mood": "drone",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "10",
+    "mood": "dark",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 1
+   },
+   {
+    "from": "12",
+    "mood": "sneak",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.8
+   },
+   {
+    "from": "15",
+    "mood": "curious",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "16",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.6
+   },
+   {
+    "from": "19",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.4
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "07",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "08",
+   "to": "11",
+   "bed": "night",
+   "gain": -28
+  },
+  {
+   "from": "12",
+   "to": "14",
+   "bed": "night",
+   "gain": -29
+  },
+  {
+   "from": "15",
+   "to": "18",
+   "bed": "night",
+   "gain": -28
+  },
+  {
+   "from": "19",
+   "to": "19",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "20",
+   "to": "20",
+   "bed": "wind",
+   "gain": -25
+  },
+  {
+   "from": "21",
+   "to": "22",
+   "bed": "village",
+   "gain": -26
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "place",
+   "trim": 3,
+   "word": "morning"
+  },
+  {
+   "cue": "01",
+   "sfx": "thud",
+   "trim": 10,
+   "word": "down"
+  },
+  {
+   "cue": "02",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "years"
+  },
+  {
+   "cue": "02",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "caught"
+  },
+  {
+   "cue": "03",
+   "sfx": "rustle",
+   "trim": 3,
+   "word": "waited"
+  },
+  {
+   "cue": "03",
+   "sfx": "swish",
+   "trim": 10,
+   "word": "behind"
+  },
+  {
+   "cue": "04",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "only"
+  },
+  {
+   "cue": "04",
+   "sfx": "bell",
+   "trim": 10,
+   "word": "village"
+  },
+  {
+   "cue": "05",
+   "sfx": "place",
+   "trim": 3,
+   "word": "plank"
+  },
+  {
+   "cue": "05",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "blind"
+  },
+  {
+   "cue": "06",
+   "sfx": "blip",
+   "trim": 3,
+   "word": "village"
+  },
+  {
+   "cue": "06",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "stop"
+  },
+  {
+   "cue": "07",
+   "sfx": "place",
+   "trim": 3,
+   "word": "gate"
+  },
+  {
+   "cue": "07",
+   "sfx": "chime",
+   "trim": 10,
+   "word": "still"
+  },
+  {
+   "cue": "08",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "two"
+  },
+  {
+   "cue": "08",
+   "sfx": "step_stone",
+   "trim": 10,
+   "word": "footsteps"
+  },
+  {
+   "cue": "09",
+   "sfx": "sting",
+   "trim": 3,
+   "word": "griefer"
+  },
+  {
+   "cue": "09",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "mob"
+  },
+  {
+   "cue": "10",
+   "sfx": "sting",
+   "trim": 3,
+   "word": "elder"
+  },
+  {
+   "cue": "10",
+   "sfx": "clank",
+   "trim": 10,
+   "word": "axe"
+  },
+  {
+   "cue": "11",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "move"
+  },
+  {
+   "cue": "11",
+   "sfx": "heartbeat",
+   "trim": 10,
+   "word": "breathe"
+  },
+  {
+   "cue": "12",
+   "sfx": "scrape",
+   "trim": 3,
+   "word": "plank"
+  },
+  {
+   "cue": "12",
+   "sfx": "place",
+   "trim": 10,
+   "word": "carefully"
+  },
+  {
+   "cue": "13",
+   "sfx": "place",
+   "trim": 3,
+   "word": "neat"
+  },
+  {
+   "cue": "13",
+   "sfx": "swish",
+   "trim": 10,
+   "word": "left"
+  },
+  {
+   "cue": "14",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "once"
+  },
+  {
+   "cue": "14",
+   "sfx": "riser",
+   "trim": 10,
+   "word": "thousand"
+  },
+  {
+   "cue": "15",
+   "sfx": "swish",
+   "trim": 3,
+   "word": "morning"
+  },
+  {
+   "cue": "15",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "why"
+  },
+  {
+   "cue": "16",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "road"
+  },
+  {
+   "cue": "16",
+   "sfx": "sting",
+   "trim": 10,
+   "word": "nowhere"
+  },
+  {
+   "cue": "17",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "travellers"
+  },
+  {
+   "cue": "17",
+   "sfx": "swish",
+   "trim": 10,
+   "word": "walking"
+  },
+  {
+   "cue": "18",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "night"
+  },
+  {
+   "cue": "18",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "back"
+  },
+  {
+   "cue": "19",
+   "sfx": "place",
+   "trim": 3,
+   "word": "rebuilt"
+  },
+  {
+   "cue": "19",
+   "sfx": "chime",
+   "trim": 10,
+   "word": "since"
+  },
+  {
+   "cue": "20",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "still"
+  },
+  {
+   "cue": "20",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "nobody"
+  },
+  {
+   "cue": "21",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "year"
+  },
+  {
+   "cue": "21",
+   "sfx": "place",
+   "trim": 10,
+   "word": "himself"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 3,
+   "word": "Subscribe"
+  },
+  {
+   "cue": "22",
+   "sfx": "sting",
+   "trim": 10,
+   "word": "closed"
+  }
+ ]
+}
