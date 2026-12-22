@@ -2511,6 +2511,33 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           b(0, 0.17, 0, 0.75, 0.34, 0.75, '#b46c41');
           b(0, 0.39, 0, 0.77, 0.11, 0.77, '#fff6e0');
           for (let x of [-0.22, 0, 0.22]) b(x, 0.47, 0, 0.09, 0.05, 0.1, '#d22b39');
+        } else if (/golden.?apple|(^|[-_])apple($|[-_])/.test(k)) {
+          // golden apple: round gold fruit, dark stem, green leaf
+          b(0, 0.26, 0, 0.42, 0.40, 0.42, '#ffcf3d');
+          b(0, 0.50, 0, 0.34, 0.12, 0.34, '#ffe680');
+          b(-0.08, 0.20, 0.12, 0.12, 0.12, 0.12, '#ffb300');
+          b(0.10, 0.20, -0.10, 0.10, 0.10, 0.10, '#ffb300');
+          b(0, 0.62, 0, 0.06, 0.16, 0.06, '#6b4326');
+          b(0.10, 0.68, 0, 0.18, 0.06, 0.10, '#4fa63b');
+        } else if (/potion|bottle/.test(k)) {
+          // splash potion: corked glass bottle with grey weakness liquid
+          b(0, 0.06, 0, 0.34, 0.34, 0.34, k.includes('splash') || k.includes('weak') ? '#9aa4b2' : '#b45cff');
+          b(0, 0.06, 0, 0.35, 0.16, 0.35, '#d7dee9');
+          b(0, 0.40, 0, 0.16, 0.18, 0.16, '#c9f2ff');
+          b(0, 0.56, 0, 0.10, 0.06, 0.10, '#8a6a45');
+          b(0, 0.62, 0, 0.12, 0.05, 0.12, '#e8e8e8');
+          b(-0.09, 0.16, 0.14, 0.06, 0.10, 0.04, '#ffffff');
+        } else if (/diamond/.test(k)) {
+          // diamond: cyan gem with bright facet
+          b(0, 0.18, 0, 0.34, 0.34, 0.34, '#4fe3e3');
+          b(0, 0.38, 0, 0.26, 0.14, 0.26, '#b8ffff');
+          b(-0.1, 0.12, 0.13, 0.08, 0.08, 0.05, '#e6ffff');
+        } else if (/book/.test(k)) {
+          // closed book: brown cover, pale page edge, gold clasp
+          b(0, 0.14, 0, 0.46, 0.30, 0.34, '#8b4a2b');
+          b(0.03, 0.14, 0.15, 0.44, 0.28, 0.06, '#f5ead0');
+          b(-0.19, 0.14, 0, 0.06, 0.30, 0.34, '#6b351f');
+          b(0.16, 0.26, 0.16, 0.10, 0.08, 0.05, '#ffd84d');
         } else b(0, 0.5, 0, 1, 1, 1, c || gold);
         if (valid(d.size)) g.scale.fromArray(d.size);
         else if (Number.isFinite(d.size)) g.scale.setScalar(d.size);

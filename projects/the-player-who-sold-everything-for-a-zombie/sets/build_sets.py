@@ -23,13 +23,14 @@ from safecraft import Stage  # noqa: E402
 
 def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_color: str | None = None) -> Stage:
     if sky == "night":
-        st = Stage(sky=sky, fog_near=20, fog_far=76, sky_color=sky_color, fog_color=fog_color)
+        st = Stage(sky=sky, fog_near=12, fog_far=42, sky_color=sky_color, fog_color=fog_color)
     elif sky == "sunset":
-        st = Stage(sky=sky, fog_near=22, fog_far=84, sky_color=sky_color or "#f59e5b", fog_color=fog_color or "#f0a070")
+        st = Stage(sky=sky, fog_near=16, fog_far=54, sky_color=sky_color or "#f59e5b", fog_color=fog_color or "#f0a070")
     else:
-        st = Stage(sky=sky, fog_near=28, fog_far=98, sky_color=sky_color, fog_color=fog_color)
+        st = Stage(sky=sky, fog_near=22, fog_far=64, sky_color=sky_color, fog_color=fog_color)
 
-    st.set_ground(x0=-24, x1=28, z0=-16, z1=24, top="grass_block", path_z=None)
+    # Deep ground so the horizon never shows a cut edge, even from the high crane cameras.
+    st.set_ground(x0=-36, x1=40, z0=-28, z1=36, top="grass_block", path_z=None)
     # stone-brick plaza in front of the pen and library path
     st.fill(-6, -1, 3, 11, -1, 12, "stone_bricks")
     st.fill(-10, -1, 1, -6, -1, 3, "stone_bricks")
@@ -44,9 +45,18 @@ def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_col
                 continue
             block = "mossy_cobblestone" if (x + z) % 3 == 0 else "stone_bricks"
             st.set(x, 0, z, block)
+            # Tall clear cage: glass panels three blocks above the pen wall (no opaque corner
+            # columns at eye level, so every camera angle can see through the cage).
+            st.fill(x, 1, z, x, 3, z, "glass")
             if corner:
-                st.set(x, 1, z, "stone_bricks")
-                st.set(x, 2, z, "lantern")
+                st.set(x, 4, z, "lantern")
+    # cage top frame (a square ring, open in the middle so overhead cameras can see in)
+    for x in range(-2, 3):
+        for z in (-1, 3):
+            st.set(x, 4, z, "smooth_stone")
+    for z in range(0, 3):
+        for x in (-2, 2):
+            st.set(x, 4, z, "smooth_stone")
     st.fill(-1, -1, 0, 1, -1, 2, "stone_bricks")
 
     # ---------------- Mr. Wren's library: x -12..-4, z -5..0, roof y=5, doorway x -10..-8
@@ -100,8 +110,21 @@ def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_col
     st.set(11, 0, -1, "diamond_block")
     st.set(11, 1, -1, "diamond_block")
 
-    # ---------------- backdrop trees and perimeter lamps
-    st.add_trees([-20, -17, 0, 3, 13, 17], z=-9, h=5)
+    # ---------------- backdrop tree ring: fills the horizon in every direction, well outside the play area
+    def tree(tx: int, tz: int, th: int) -> None:
+        for ty in range(0, th):
+            st.set(tx, ty, tz, "oak_log")
+        st.fill(tx - 2, th - 1, tz - 2, tx + 2, th, tz + 2, "oak_leaves")
+        st.fill(tx - 1, th + 1, tz - 1, tx + 1, th + 1, tz + 1, "oak_leaves")
+
+    for tx, tz, th in [
+        *[(-22 + 4 * i, -13, 7) for i in range(12)],
+        *[(-22 + 4 * i, 21, 6) for i in range(13)],
+        *[(-24 + 4 * i, 17, 5) for i in range(12)],
+        *[(-24, tz, 6) for tz in (-9, -5, 1, 5, 9, 13)],
+        *[(30, tz, 6) for tz in (-9, -5, 1, 5, 9, 13)],
+    ]:
+        tree(tx, tz, th)
     st.add_lamp(-14, 2, lit=sky != "day")
     st.add_lamp(12, 2, lit=sky != "day")
     st.add_lamp(-15, 7, lit=sky != "day")
