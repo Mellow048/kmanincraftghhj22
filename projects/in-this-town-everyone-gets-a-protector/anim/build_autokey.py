@@ -578,7 +578,7 @@ def build(proj_dir: Path) -> None:
         azimuth=-16, azimuth_to=6, elevation=5, elevation_to=3, fov=64, fov_to=58, min_d=7.6, headroom=0.22,
         sub_shots=[
             SUB("medium", "hiss", 0, "@ran", 14, -2, 4, 2, 50, 44, 4.8, 0.18),
-            SUB("wide", "group:big-kid-a,big-kid-b", "@ran", "end", 10, -6, 6, 4, 48, 44, 5.2, 0.20),
+            SUB("wide", "group:big-kid-a,big-kid-b", "@ran", "end", 10, -6, 6, 4, 40, 36, 5.2, 0.20),
         ])
 
     # 17 - "Nice protector... walking bomb!"
