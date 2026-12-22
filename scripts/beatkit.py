@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
+import director_contract as dc  # noqa: E402
 from prefabs import CAST_PRESETS  # noqa: E402
 from safecraft import TOPIC_CONFIGS  # noqa: E402
 
@@ -145,6 +146,108 @@ CONCRETE_MC_RE = re.compile(
     re.I,
 )
 MONTAGE_RE = re.compile(r"\b(?:all\s+day|every\s+day|every\s+morning|every\s+night|week\s+after\s+week|for\s+days)\b", re.I)
+BELL_SILENT_RE = re.compile(
+    r"\b(?:stays?\s+silent|stayed\s+silent|dead\s+still|goes?\s+slack|went\s+slack|"
+    r"never\s+(?:rings?|chimes?)|doesn'?t\s+(?:ring|chime)|didn'?t\s+(?:ring|chime)|"
+    r"nothing\s+happens|just\s+creaks?)\b|^\s*nothing\.",
+    re.I,
+)
+NIGHT_TEXT_RE = re.compile(r"\b(?:every\s+(?:single\s+)?night|midnight|dark\s+night|late\s+at\s+night|tonight|pitch\s+black)\b", re.I)
+DAY_CONTRAST_RE = re.compile(r"\b(?:day|daylight|morning|dawn|sunrise|noon|afternoon|yesterday|bright\s+sun)\b", re.I)
+BRIGHT_DAY_TEXT_RE = re.compile(r"\b(?:bright\s+sun(?:light)?|at\s+noon|midday|broad\s+daylight|every\s+morning)\b", re.I)
+NIGHT_CONTRAST_RE = re.compile(r"\b(?:night|dark|midnight|evening|storm)\b", re.I)
+OUTDOOR_RAIN_RE = re.compile(r"\b(?:rain\s+pours?|pouring\s+rain|in\s+the\s+rain|into\s+the\s+(?:rain|storm)|thunder\s+rattles?|soaked\s+and\s+shivering)\b", re.I)
+SOMBER_WALK_RE = re.compile(
+    r"\b(?:stumbles?|stumbled|limps?|limped|creeps?|crept|sneaks?|sneaked|trudges?|trudged|"
+    r"drags?|dragged|storm|rain|howls?|cold|shiver(?:s|ing)?|dark|step(?:s|ped)?\s+out|"
+    r"silently|quietly|sad|alone|hesitates?|slowly)\b",
+    re.I,
+)
+HOLD_ITEM_VERBS_RE = re.compile(r"\b(?:holds?|held|cradles?|cradled|carries|carried|bites?|bit|eats?|ate)\b", re.I)
+EAT_ITEM_VERBS_RE = re.compile(r"\b(?:bites?|bit|eats?|ate)\b", re.I)
+LOSS_VERBS_RE = re.compile(
+    r"\b(?:lost|dropped|removed|took(?:\s+off)?|takes?(?:\s+off)?|gave|stolen|stole|fell\s+off|"
+    r"ripped|burned|burnt|left|sold|traded|broke|broken|gone|melted|vanished|disappeared|"
+    r"grabbed|snatched|hid|handed|passed|borrowed|lent|tossed|swapped)\b",
+    re.I,
+)
+BELL_POSITIVE_RING_RE = re.compile(
+    r"\b(?:(?:finally|now|then|tonight|actually|suddenly)\s+(?:\w+\s+){0,2}(?:rings?|chimes?|tolls?)|"
+    r"(?:rings?|chimes?|tolls?)\s+(?:out|loudly|softly|again|for\s+(?:me|her|him|us|them|everyone|someone))|"
+    r"began\s+to\s+(?:ring|chime|sway)|begins\s+to\s+(?:ring|chime|sway))\b",
+    re.I,
+)
+
+
+def _is_bell_silent_text(say: str) -> bool:
+    """Return True when narration asserts the bell stays silent/still/slack without later ringing."""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", str(say or "").strip()) if p.strip()]
+    if not parts:
+        return False
+    last_silent = -1
+    last_positive = -1
+    for i, part in enumerate(parts):
+        if BELL_SILENT_RE.search(part):
+            last_silent = i
+        if BELL_POSITIVE_RING_RE.search(part):
+            last_positive = i
+    return last_silent >= 0 and last_silent >= last_positive
+CONTRADICTION_NOUNS = (
+    "coat", "hat", "scarf", "key", "lantern", "loaf", "bread", "lamp", "shoe", "shoes",
+    "boots", "cloak", "jacket", "mask", "umbrella", "map", "book", "bag", "ring", "flower",
+    "poppy", "sword",
+)
+OUTDOOR_SCENE_KINDS = {"organic_village", "town_porch", "smp_spawn"}
+
+
+def _is_homograph_verb(noun: str, say: str, m: re.Match[str]) -> bool:
+    """Return True when a noun regex hit is actually a verb/adjective (e.g. 'bell rings', 'sun rose', 'door swings')."""
+    before = say[max(0, m.start() - 32):m.start()].lower()
+    after = say[m.end():min(len(say), m.end() + 28)].lower()
+    if noun == "ring":
+        # Never hide an explicit jewel/object ring ("a gold ring beside the bell").
+        is_object_ring = bool(re.search(
+            r"\b(?:a|an|the|my|his|her|their|this|that|gold|golden|silver|wedding|diamond|iron|copper|brass|tiny|old|shiny)\s+$",
+            before,
+        )) and not re.search(r"^\s+(?:out|loudly|softly|again|once|twice|every|all|when|for|over|across|through)\b", after)
+        if is_object_ring and not re.search(r"\b(?:bell|bells|alarm|phone|chime|belfry|gong)s?\s+$", before):
+            return False
+        if re.search(r"\b(?:bell|bells|alarm|phone|chime|belfry|gong)s?\s+(?:only|never|always|barely|just|still|will|would|can|can't|couldn't|didn't|doesn't|finally|loudly|softly)?\s*$", before):
+            return True
+        if re.search(r"\b(?:only|never|always|barely|just|still|to|will|would|can|can't|couldn't|didn't|doesn't|it|loudly|finally|even|then|starts?\s+to|started\s+to|begins?\s+to|began\s+to)\s+$", before):
+            return True
+        if re.search(r"^\s+(?:out|loudly|softly|again|once|twice|every|all|when|for|over|across|through)\b", after):
+            return True
+    elif noun == "rose":
+        if re.search(r"\b(?:i|he|she|we|they|it|sun|moon|smoke|water|wind|crowd|tide|fog|dust|hero|boy|girl|dad|mom|golem|king|queen|villager)\s+$", before):
+            return True
+        if re.search(r"^\s+(?:up|from|to|into|above|over|slowly|quickly|early|high|again|out|back)\b", after):
+            return True
+    elif noun == "swing":
+        if re.search(r"\b(?:door|doors|gate|gates|bell|bells|sword|arm|arms|bat|axe|hammer|rope|to|will|would|can|let|begins?\s+to|began\s+to|starts?\s+to|started\s+to)\s+$", before):
+            return True
+        if re.search(r"^\s+(?:open|shut|wide|back|away|around|at|by|hard|slowly|high|in|out|down|up|my|his|her|their|its)\b", after):
+            return True
+    elif noun == "paintbrush":
+        if m.group(0).lower().startswith("brush"):
+            if re.search(r"\b(?:i|he|she|we|they|it|to|will|would)\s+$", before):
+                return True
+            if re.search(r"^\s+(?:past|off|away|against|aside|out|back)\b", after):
+                return True
+    elif noun == "key":
+        if re.search(r"^\s+(?:moment|clue|rule|reason|part|detail|word|line|question|thing|difference|piece|step)\b", after):
+            return True
+    return False
+
+
+def _short_card(mood: str, say: str, limit: int = 60) -> str:
+    txt = " ".join(str(say or "").split())
+    if len(txt) <= limit:
+        return f"{mood}: {txt}"
+    cut = txt[:limit].rsplit(" ", 1)[0].rstrip(",;:-")
+    if len(cut) < limit // 2:
+        cut = txt[:limit].rstrip()
+    return f"{mood}: {cut}..."
 
 # Concrete narration nouns that MUST be visibly backed by a real item/mob/door/chest/set feature.
 # Note: fake tags=["bread"] are NEVER accepted here — only real props, cast mobs, doors, chests, or sets.
@@ -299,6 +402,63 @@ def _canonical_prop_key(name: str) -> str:
     return VALID_ITEM_ALIASES.get(pl, pl)
 
 
+def _spoken_at_word_aliases(at_word: str, say: str) -> list[str]:
+    """Return spoken alias words matching an invalid `at=` anchor (reverse lookup on VALID_ITEM_ALIASES & PROP_BUILDER_MAP).
+
+    Also matches common irregular English plural/singular forms (`loaf` <-> `loaves`, `poppy` <-> `poppies`)
+    and returns the exact token present in `say` so copying the suggested `at="..."` passes on the first try.
+    """
+    raw_at = re.sub(r"[^a-z0-9_']+", "", at_word.strip().lstrip("@").split("-", 1)[0].split("+", 1)[0].lower())
+    bare_at = raw_at.replace("_", "")
+    if not raw_at and not bare_at:
+        return []
+    groups: list[set[str]] = [{raw_at}] if raw_at and "_" not in raw_at else []
+    item_buckets: dict[str, set[str]] = {}
+    for k, v in VALID_ITEM_ALIASES.items():
+        bucket = item_buckets.setdefault(v, {v})
+        bucket.add(k)
+    for canon, bucket in item_buckets.items():
+        if raw_at in bucket or bare_at in bucket or raw_at == canon or bare_at == canon:
+            groups.append(bucket)
+    prop_buckets: dict[str, set[str]] = {}
+    for k, fn in PROP_BUILDER_MAP.items():
+        prop_buckets.setdefault(fn, set()).add(k)
+    for bucket in prop_buckets.values():
+        if raw_at in bucket or bare_at in bucket:
+            groups.append(bucket)
+    say_tokens = [tok for tok in dc.cue_words(say) if tok]
+    say_token_set = set(say_tokens)
+
+    def _irreg_forms(word: str) -> list[str]:
+        forms: list[str] = []
+        if word.endswith("fe") and len(word) >= 3:
+            forms.append(word[:-2] + "ves")
+        elif word.endswith("f") and len(word) >= 3:
+            forms.append(word[:-1] + "ves")
+        if word.endswith("ves") and len(word) >= 4:
+            forms.extend([word[:-3] + "f", word[:-3] + "fe"])
+        if word.endswith("y") and len(word) >= 3 and word[-2] not in "aeiou":
+            forms.append(word[:-1] + "ies")
+        if word.endswith("ies") and len(word) >= 4:
+            forms.append(word[:-3] + "y")
+        return forms
+
+    candidates: list[str] = []
+    seen: set[str] = set()
+    for bucket in groups:
+        for cand in sorted(bucket):
+            if "_" in cand:
+                continue
+            if cand != raw_at and cand != bare_at and cand not in seen and dc.word_present(cand, say):
+                seen.add(cand)
+                candidates.append(cand)
+            for form in _irreg_forms(cand):
+                if form in say_token_set and form != raw_at and form != bare_at and form not in seen and dc.word_present(form, say):
+                    seen.add(form)
+                    candidates.append(form)
+    return candidates
+
+
 def _active_beat_props(beat: Beat) -> list[str]:
     """Return deduplicated static/block props (skipping items/aliases animated by pickup/handoff/drop)."""
     kind = (beat.action or {}).get("do")
@@ -386,9 +546,14 @@ REACT_TO_ACT: dict[str, tuple[str, str | None]] = {
     "worried": ("headShake", "worried"),
     "scared": ("panicJump", "shock"),
     "angry": ("point", "angry"),
-    "surprised": ("bounce", "shock"),
-    "happy_tears": ("wipeBrow", "happy"),
-    "present": ("present", "happy"),
+    "happy_tears": ("patChest", "happy_tears"),
+    "surprised": ("doubleTake", "shock"),
+    "look_up": ("lookUp", None),
+    "hold_close": ("lift", "happy"),
+    "cradle": ("lift", "happy"),
+    "eat": ("nod", "happy"),
+    "bite": ("nod", "happy"),
+    "present": ("palms", "happy"),
     "reach": ("reach", None),
     "lean_hug": ("lean", "happy"),
     "crouch_player": ("crouch", None),
@@ -530,8 +695,8 @@ def flashback_kid(kid: str, *, act: str = "wave") -> dict[str, Any]:
     return {"do": "flashback_kid", "kid": kid, "act": act}
 
 
-def ring_bell(who: str, *, spot: str = "door_at", at: str | None = None) -> dict[str, Any]:
-    return {"do": "bell", "who": who, "spot": spot, "at": at}
+def ring_bell(who: str, *, spot: str = "door_at", at: str | None = None, silent: bool = False) -> dict[str, Any]:
+    return {"do": "bell", "who": who, "spot": spot, "at": at, "silent": bool(silent)}
 
 
 # ---------------------------------------------------------------------------
@@ -587,6 +752,41 @@ def _beat_items(beat: Beat) -> set[str]:
 # ---------------------------------------------------------------------------
 # Compile-time Validation (prevents weak-model mismatch BEFORE staging/CI!)
 # ---------------------------------------------------------------------------
+
+def _parse_setup_payoff(raw: Any) -> tuple[list[tuple[str, str]], list[str]]:
+    """Parse film.setup_payoff without unpacking crashes on malformed model input."""
+    if raw is None:
+        return [], []
+    if not isinstance(raw, (list, tuple)):
+        return [], [
+            f"CALLBACK_FORMAT: setup_payoff must be a list of (setup, payoff) 2-tuples, got {type(raw).__name__}. "
+            "Example: setup_payoff=[('planted prop', 'payoff beat'), ('planted rule', 'payoff beat')]."
+        ]
+    real_pairs: list[tuple[str, str]] = []
+    errors: list[str] = []
+    for idx, entry in enumerate(raw):
+        preview = repr(entry)
+        if len(preview) > 80:
+            preview = preview[:77] + "..."
+        if not isinstance(entry, (list, tuple)) or len(entry) != 2:
+            got = f"{type(entry).__name__} of length {len(entry)}" if isinstance(entry, (list, tuple)) else type(entry).__name__
+            errors.append(
+                f"CALLBACK_FORMAT: setup_payoff[{idx}] must be a (setup, payoff) 2-tuple, got {got} ({preview}). "
+                "Use [('early setup', 'later payoff'), ...]."
+            )
+            continue
+        p_raw, q_raw = entry[0], entry[1]
+        if not isinstance(p_raw, str) or not isinstance(q_raw, str):
+            errors.append(
+                f"CALLBACK_FORMAT: setup_payoff[{idx}] elements must be strings, got ({type(p_raw).__name__}, {type(q_raw).__name__}) ({preview}). "
+                "Use [('early setup', 'later payoff'), ...]."
+            )
+            continue
+        p, q = p_raw.strip(), q_raw.strip()
+        if p and q and "todo" not in f"{p}{q}".lower():
+            real_pairs.append((p, q))
+    return real_pairs, errors
+
 
 def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
     """Return (errors, warnings). Errors block compilation."""
@@ -669,6 +869,47 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
             preset = film.cast.get(who, "")
             if rk == "crouch_player" and preset in NON_PLAYER_NO_CROUCH:
                 errors.append(f"[{bid}] CROUCH_BAN: non-player '{who}' ({preset}) cannot crouch.")
+        # Validate explicit `@word` anchor against spoken `beat.say` BEFORE compiling!
+        at_word = act.get("at")
+        if isinstance(at_word, str) and at_word.strip():
+            bare_at = re.sub(r"[^a-z0-9']+", "", at_word.strip().lstrip("@").split("-", 1)[0].split("+", 1)[0].lower())
+            if bare_at and not dc.word_present(bare_at, say):
+                sample_words = sorted({re.sub(r"[^a-z0-9']+", "", w.lower()) for w in say.split() if len(re.sub(r"[^a-z0-9']+", "", w)) >= 3})[:8]
+                alias_hits = _spoken_at_word_aliases(at_word, say)
+                if alias_hits:
+                    opts = " or ".join(f'at="{h}"' for h in alias_hits)
+                    errors.append(
+                        f"[{bid}] INVALID_AT_WORD '{at_word}': word not found in narration \"{say}\". "
+                        f"Did you mean {opts}? (Spoken alias for '{at_word}' in this beat.) "
+                        f"Other spoken words: {sample_words} (or omit at=)."
+                    )
+                else:
+                    errors.append(
+                        f"[{bid}] INVALID_AT_WORD '{at_word}': word not found in narration \"{say}\". "
+                        f"Use a word spoken in this beat (e.g. {sample_words}) or omit at=."
+                    )
+        # Validate bell silence vs ringing (sentence-aware so contrast lines don't false-FAIL)
+        if kind == "bell" and not act.get("silent") and _is_bell_silent_text(say):
+            errors.append(
+                f"[{bid}] BELL_SILENCE_MISMATCH: narration says the bell is silent/still/slack (\"{say}\"), "
+                "but ring_bell() is set to ring! Pass silent=True: ring_bell(..., silent=True)."
+            )
+        # Validate sky vs time-of-day wording
+        if beat.scene in film.scenes:
+            _sc_spec = film.scenes[beat.scene]
+            if _sc_spec.sky == "day" and NIGHT_TEXT_RE.search(say) and not DAY_CONTRAST_RE.search(say):
+                errors.append(
+                    f"[{bid}] SKY_TIME_MISMATCH: narration says night (\"{say}\") on day scene '{beat.scene}'. "
+                    "Use a SceneSpec(..., sky='night') scene for night beats."
+                )
+            elif _sc_spec.sky == "night" and BRIGHT_DAY_TEXT_RE.search(say) and not NIGHT_CONTRAST_RE.search(say):
+                warnings.append(
+                    f"[{bid}] SKY_TIME_MISMATCH: narration describes bright daylight (\"{say}\") on night scene '{beat.scene}'."
+                )
+            if _sc_spec.kind in OUTDOOR_SCENE_KINDS and OUTDOOR_RAIN_RE.search(say) and not beat.rain:
+                warnings.append(
+                    f"[{bid}] RAIN_MISSING: narration describes active outdoor storm/rain (\"{say}\") without rain=True."
+                )
         # Check narration<->visual noun lock (zero fake tags bypass!)
         items = _beat_items(beat)
         mobs_in_beat = {_mob_family(film.cast[a]) for a in actors if a in film.cast}
@@ -680,6 +921,8 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
                 continue
             prefix = say[max(0, m.start() - 24):m.start()].lower()
             if re.search(r"\b(?:no|not|never|without|zero)\s+(?:a\s+|an\s+|any\s+)?$", prefix):
+                continue
+            if _is_homograph_verb(noun, say, m):
                 continue
             if req == "item":
                 want_canonical = VALID_ITEM_ALIASES.get(noun, noun)
@@ -785,16 +1028,42 @@ def validate_film(film: BeatFilm) -> tuple[list[str], list[str]]:
         else:
             passive_run = 0
 
+    real_pairs, sp_errors = _parse_setup_payoff(film.setup_payoff)
+    errors.extend(sp_errors)
     if film.topic == "in-this-town" and len(film.beats) >= 6:
-        real_pairs = [
-            (str(p).strip(), str(q).strip())
-            for p, q in (film.setup_payoff or [])
-            if str(p).strip() and str(q).strip() and "todo" not in f"{p}{q}".lower()
-        ]
         if len(real_pairs) < 2:
             errors.append(
                 f"CALLBACK_MISSING: in-this-town film has {len(real_pairs)} setup_payoff entries (<2 required). "
                 "Plant at least 2 early props/rules and explicitly list where each pays off."
+            )
+
+    # Adjacent-beat noun contradiction check (e.g. "torn coat" -> "no coat" with no loss verb in between)
+    for i in range(len(film.beats) - 1):
+        s0 = (film.beats[i].say or "").lower()
+        s1 = (film.beats[i + 1].say or "").lower()
+        if LOSS_VERBS_RE.search(s0) or LOSS_VERBS_RE.search(s1):
+            continue
+        for noun in CONTRADICTION_NOUNS:
+            if (
+                re.search(rf"\b(?:a|an|her|his|my|the|torn|red|blue|old|warm)\s+(?:\w+\s+)?{noun}\b", s0)
+                and not re.search(rf"\b(?:no|without|never\s+had\s+a?)\s+(?:\w+\s+)?{noun}\b", s0)
+                and re.search(rf"\bno\s+{noun}\b", s1)
+            ):
+                warnings.append(
+                    f"[{i + 2:02d}] NARRATION_CONTRADICTION: beat [{i + 1:02d}] mentions '{noun}' "
+                    f"but beat [{i + 2:02d}] says 'no {noun}' without a loss/removal verb in between."
+                )
+
+    # Repeated mechanical action spam warning (e.g. calling ring_bell 8-9 times in one short)
+    act_counts: dict[str, int] = {}
+    for b in film.beats:
+        k = (b.action or {}).get("do")
+        if k in ("bell", "open_door", "open_chest"):
+            act_counts[k] = act_counts.get(k, 0) + 1
+    for k, cnt in sorted(act_counts.items()):
+        if cnt >= 5:
+            warnings.append(
+                f"REPEAT_ACTION_SPAM: action '{k}' repeats {cnt} times. Vary beats with talk/walk/react/pickup/handoff so visuals escalate instead of looping."
             )
     return errors, warnings
 
@@ -935,7 +1204,17 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         "    if isinstance(ref, str):",
         "        sp = figs.get(ref) or {}",
         '        at = sp.get("at")',
-        '        return prev_pos.get(ref) if at == "prev" else at',
+        '        if at == "prev":',
+        "            return prev_pos.get(ref)",
+        "        if isinstance(at, list) and len(at) >= 3:",
+        "            return at",
+        '        via = (sp.get("walk") or {}).get("via") or []',
+        "        if via and isinstance(via[0], list) and len(via[0]) >= 3:",
+        "            return via[0]",
+        '        keys = sp.get("keys") or []',
+        '        if keys and isinstance(keys[0], dict) and isinstance(keys[0].get("at"), list):',
+        '            return keys[0]["at"]',
+        "        return None",
         "    return ref",
         "",
         "",
@@ -967,34 +1246,402 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         '            sp["facing"] = face_yaw(pa, pt)',
         "",
         "",
-        "def _separate_newcomer(figs: dict, prev_id: str, new_id: str, spots: dict, prev_pos: dict) -> None:",
-        "    if prev_id not in figs or new_id not in figs:",
+        "_NON_SOLID_BLOCKS = {",
+        '    "air", "water", "lava", "short_grass", "grass", "fern", "dandelion", "poppy",',
+        '    "torch", "lantern", "lantern_hang", "soul_lantern", "campfire", "oak_sapling",',
+        '    "soil", "farmland", "brown_carpet", "red_carpet", "white_carpet", "wheat",',
+        '    "oak_door_lower", "oak_door_upper", "oak_trapdoor_open",',
+        "}",
+        "",
+        "",
+        "def _load_blocked_xz(proj_dir: Path, set_id: str) -> set[tuple[int, int]]:",
+        '    """Read solid (x, z) columns at y in (0, 1) from sets/<set_id>.voxel.json so actors/bells avoid walls & furniture."""',
+        '    vf = proj_dir / "sets" / f"{set_id}.voxel.json"',
+        "    if not vf.is_file():",
+        "        return set()",
+        "    try:",
+        '        vd = json.loads(vf.read_text(encoding="utf-8"))',
+        "    except Exception:",
+        "        return set()",
+        '    pal = vd.get("palette") or {}',
+        "    blocked: set[tuple[int, int]] = set()",
+        '    for op in vd.get("ops") or []:',
+        '        kind = op.get("op")',
+        '        if kind == "block":',
+        '            pts, blk = [op.get("at")], op.get("block")',
+        '        elif kind == "fill":',
+        '            a, b = op.get("from") or [], op.get("to") or []',
+        "            if len(a) < 3 or len(b) < 3:",
+        "                continue",
+        "            pts = [[x, y, z] for x in range(min(a[0], b[0]), max(a[0], b[0]) + 1)",
+        "                   for y in range(max(0, min(a[1], b[1])), min(1, max(a[1], b[1])) + 1)",
+        "                   for z in range(min(a[2], b[2]), max(a[2], b[2]) + 1)]",
+        '            blk = op.get("block")',
+        "        else:",
+        "            continue",
+        "        if blk is None:",
+        "            continue",
+        '        name = str(pal.get(blk, blk)).split("[")[0].replace("minecraft:", "")',
+        "        if name in _NON_SOLID_BLOCKS:",
+        "            continue",
+        "        for q in pts:",
+        "            if isinstance(q, list) and len(q) >= 3 and int(q[1]) in (0, 1):",
+        "                blocked.add((int(q[0]), int(q[2])))",
+        "    return blocked",
+        "",
+        "",
+        "def _ray_clear_xz(p0, p1, blocked_xz: set) -> bool:",
+        "    if not blocked_xz:",
+        "        return True",
+        "    x0, z0 = float(p0[0]), float(p0[2])",
+        "    x1, z1 = float(p1[0]), float(p1[2])",
+        "    steps = max(1, int(math.ceil(math.hypot(x1 - x0, z1 - z0) * 3.0)))",
+        "    for i in range(1, steps + 1):",
+        "        t = i / steps",
+        "        cx_i = int(math.floor(x0 + (x1 - x0) * t))",
+        "        cz_i = int(math.floor(z0 + (z1 - z0) * t))",
+        "        if (cx_i, cz_i) in blocked_xz:",
+        "            return False",
+        "    return True",
+        "",
+        "",
+        "def _cell_clear(pt, blocked_xz: set, anchor=None) -> bool:",
+        "    if not blocked_xz:",
+        "        return True",
+        "    cell = (int(math.floor(float(pt[0]))), int(math.floor(float(pt[2]))))",
+        "    if cell in blocked_xz:",
+        "        return False",
+        "    if anchor is not None and not _ray_clear_xz(anchor, pt, blocked_xz):",
+        "        return False",
+        "    return True",
+        "",
+        "",
+        "def _nearest_clear_bell(who_pt, preferred, blocked_xz: set, other_pts: list | None = None) -> list[float]:",
+        '    """Return an integer-snapped clear floor cell [x, 0.0, z] for a bell near who_pt, avoiding walls/tables/wells."""',
+        "    other_pts = other_pts or []",
+        "    wx, wz = float(who_pt[0]), float(who_pt[2])",
+        "    px, pz = int(round(float(preferred[0]))), int(round(float(preferred[2])))",
+        "    cands = [(px, pz)]",
+        "    for dx, dz in ((2, -1), (-2, -1), (2, 0), (-2, 0), (1, -2), (-1, -2), (1, 1), (-1, 1), (0, -2), (2, 1), (-2, 1), (0, 2), (3, -1), (-3, -1)):",
+        "        cands.append((int(round(wx)) + dx, int(round(wz)) + dz))",
+        "    for bx, bz in cands:",
+        "        pt = [float(bx), 0.0, float(bz)]",
+        "        if (bx, bz) in blocked_xz:",
+        "            continue",
+        "        if math.hypot(bx + 0.5 - wx, bz + 0.5 - wz) < 1.1:",
+        "            continue",
+        "        if any(math.hypot(bx + 0.5 - float(op[0]), bz + 0.5 - float(op[2])) < 0.9 for op in other_pts if isinstance(op, list) and len(op) >= 3):",
+        "            continue",
+        "        if blocked_xz and not _ray_clear_xz(who_pt, [bx + 0.5, 0.0, bz + 0.5], blocked_xz):",
+        "            continue",
+        "        return pt",
+        "    return [float(px), 0.0, float(pz)]",
+        "",
+        "",
+        "def _separate_newcomer(figs: dict, prev_id: str, new_id: str, spots: dict, prev_pos: dict, blocked_xz: set | None = None) -> None:",
+        "    blocked_xz = blocked_xz or set()",
+        "    if new_id not in figs:",
         "        return",
-        "    sp_prev, sp_new = figs[prev_id], figs[new_id]",
-        '    if sp_prev.get("at") != "prev" or sp_new.get("at") == "prev" or sp_new.get("walk") or sp_new.get("keys"):',
+        "    sp_new = figs[new_id]",
+        '    if sp_new.get("at") == "prev" or sp_new.get("walk") or sp_new.get("keys"):',
         "        return",
-        "    pp, pn = prev_pos.get(prev_id), sp_new.get('at')",
-        "    if not (isinstance(pp, list) and len(pp) >= 3 and isinstance(pn, list) and len(pn) >= 3):",
+        "    pn = sp_new.get('at')",
+        "    if not (isinstance(pn, list) and len(pn) >= 3):",
         "        return",
-        "    if math.hypot(float(pn[0]) - float(pp[0]), float(pn[2]) - float(pp[2])) >= 1.0:",
+        "    # Check collision against ALL other actors in the shot + solid walls/furniture.",
+        '    ctr = list(spots.get("center") or [0.0, 0.0, 0.0])',
+        "    other_pts = [p for p in (_resolve_pos(figs, aid, prev_pos) for aid in figs if aid != new_id) if isinstance(p, list) and len(p) >= 3]",
+        "    if _cell_clear(pn, blocked_xz, ctr) and all(math.hypot(float(pn[0]) - float(op[0]), float(pn[2]) - float(op[2])) >= 1.15 for op in other_pts):",
         "        return",
-        "    other_pts = [_resolve_pos(figs, aid, prev_pos) for aid in figs if aid != new_id]",
         '    for key in ("right", "left", "center", "far_right", "far_left"):',
         "        cand = spots.get(key)",
         "        if not (isinstance(cand, list) and len(cand) >= 3):",
         "            continue",
-        "        if all(",
-        "            not (isinstance(op, list) and len(op) >= 3)",
-        "            or math.hypot(float(cand[0]) - float(op[0]), float(cand[2]) - float(op[2])) >= 1.2",
-        "            for op in other_pts",
-        "        ):",
+        "        if _cell_clear(cand, blocked_xz, ctr) and all(math.hypot(float(cand[0]) - float(op[0]), float(cand[2]) - float(op[2])) >= 1.2 for op in other_pts):",
         '            sp_new["at"] = list(cand)',
         "            return",
-        '    sp_new["at"] = [round(float(pp[0]) + 2.4, 3), float(pp[1]), float(pp[2])]',
+        "    pp = prev_pos.get(prev_id) or pn",
+        "    for dx, dz in ((1.8, 0.0), (-1.8, 0.0), (0.0, 1.4), (1.8, 1.2), (-1.8, 1.2), (2.4, 0.0), (-2.4, 0.0)):",
+        "        cand = [round(float(pp[0]) + dx, 3), float(pp[1]), round(float(pp[2]) + dz, 3)]",
+        "        if _cell_clear(cand, blocked_xz, ctr) and all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.15 for op in other_pts):",
+        '            sp_new["at"] = cand',
+        "            return",
+        '    sp_new["at"] = [round(float(pp[0]) + 1.8, 3), float(pp[1]), float(pp[2])]',
+        "",
+        "",
+        "def _walk_to_handoff(figs: dict, giver: str, receiver: str, actions: list, prev_pos: dict, max_dist: float = 2.6, arm_reach: float = 1.7, blocked_xz: set | None = None) -> None:",
+        '    """When both handoff actors are already pinned far apart (>2.6m), walk giver up to arm-reach before handing off."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    pg = _resolve_pos(figs, giver, prev_pos)",
+        "    pr = _resolve_pos(figs, receiver, prev_pos)",
+        "    if not (isinstance(pg, list) and len(pg) >= 3 and isinstance(pr, list) and len(pr) >= 3):",
+        "        return",
+        "    dx, dz = float(pr[0]) - float(pg[0]), float(pr[2]) - float(pg[2])",
+        "    d = math.hypot(dx, dz)",
+        "    if d <= max_dist or d < 0.1:",
+        "        return",
+        "    base_ang = math.atan2(-dz, -dx)",
+        "    dst = [round(float(pr[0]) + math.cos(base_ang) * arm_reach, 3), float(pg[1]), round(float(pr[2]) + math.sin(base_ang) * arm_reach, 3)]",
+        "    other_pts = [p for p in (_resolve_pos(figs, aid, prev_pos) for aid in figs if aid not in (giver, receiver)) if isinstance(p, list) and len(p) >= 3]",
+        "    for off_deg in (0, 35, -35, 70, -70, 120, -120, 180):",
+        "        ang = base_ang + math.radians(off_deg)",
+        "        cand = [round(float(pr[0]) + math.cos(ang) * arm_reach, 3), float(pg[1]), round(float(pr[2]) + math.sin(ang) * arm_reach, 3)]",
+        "        if _cell_clear(cand, blocked_xz) and all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.1 for op in other_pts):",
+        "            dst = cand",
+        "            break",
+        '    figs[giver] = walk_path([list(pg), dst], speed=0.14, facing=face_yaw(dst, pr), look=receiver)',
+        "    walk_d = math.hypot(dst[0] - float(pg[0]), dst[2] - float(pg[2]))",
+        "    arr_f = max(4, min(40, int(round(walk_d / 0.14)) + 2))",
+        "    for a in actions:",
+        '        if isinstance(a, dict) and a.get("do") == "handoff" and a.get("from") == giver and a.get("to") == receiver:',
+        '            a["from_pt"] = [dst[0], dst[1], dst[2]]',
+        '            a["to_pt"] = [float(pr[0]), float(pr[1]), float(pr[2])]',
+        '            if isinstance(a.get("f"), int):',
+        '                a["f"] = max(int(a["f"]), arr_f)',
+        "            else:",
+        '                a["f"] = arr_f',
+        "",
+        "",
+        "def _pick_pickup_spot(p0: list, target_pt: list, other_pts: list, blocked_xz: set, arm_reach: float = 1.6) -> list[float]:",
+        "    dx, dz = float(target_pt[0]) - float(p0[0]), float(target_pt[2]) - float(p0[2])",
+        "    base_ang = math.atan2(-dz, -dx)",
+        "    dst = [round(float(target_pt[0]) + math.cos(base_ang) * arm_reach, 3), float(p0[1]), round(float(target_pt[2]) + math.sin(base_ang) * arm_reach, 3)]",
+        "    for require_ray in (True, False):",
+        "        for rad in (arm_reach, 2.0, 2.4):",
+        "            for off_deg in (0, 35, -35, 70, -70, 120, -120, 180):",
+        "                ang = base_ang + math.radians(off_deg)",
+        "                cand = [round(float(target_pt[0]) + math.cos(ang) * rad, 3), float(p0[1]), round(float(target_pt[2]) + math.sin(ang) * rad, 3)]",
+        "                if _cell_clear(cand, blocked_xz, p0 if require_ray else None) and all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.1 for op in other_pts):",
+        "                    return cand",
+        "    return dst",
+        "",
+        "",
+        "def _place_near_pickup(figs: dict, who: str, target_pt: list, prev_pos: dict, max_dist: float = 2.4, arm_reach: float = 1.6, blocked_xz: set | None = None) -> None:",
+        '    """On a fresh cut or newcomer pickup beat, place the actor within arm-reach if center is too far from spot."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    sp = figs.get(who) or {}",
+        '    if not sp or sp.get("at") == "prev" or sp.get("walk") or sp.get("keys"):',
+        "        return",
+        "    p0 = _resolve_pos(figs, who, prev_pos)",
+        "    if not (isinstance(p0, list) and len(p0) >= 3 and isinstance(target_pt, list) and len(target_pt) >= 3):",
+        "        return",
+        "    if math.hypot(float(target_pt[0]) - float(p0[0]), float(target_pt[2]) - float(p0[2])) <= max_dist:",
+        "        return",
+        "    other_pts = [p for p in (_resolve_pos(figs, aid, prev_pos) for aid in figs if aid != who) if isinstance(p, list) and len(p) >= 3]",
+        "    dst = _pick_pickup_spot(p0, target_pt, other_pts, blocked_xz, arm_reach=arm_reach)",
+        '    sp["at"] = dst',
+        '    sp["facing"] = face_yaw(dst, target_pt)',
+        '    sp["look"] = list(target_pt)',
+        "",
+        "",
+        "def _walk_to_pickup(figs: dict, who: str, target_pt: list, actions: list, prev_pos: dict, max_dist: float = 2.4, arm_reach: float = 1.6, blocked_xz: set | None = None) -> None:",
+        '    """When a pickup actor is already pinned far from the prop (>2.4m), walk them to arm-reach before picking up."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    p0 = _resolve_pos(figs, who, prev_pos)",
+        "    if not (isinstance(p0, list) and len(p0) >= 3 and isinstance(target_pt, list) and len(target_pt) >= 3):",
+        "        return",
+        "    dx, dz = float(target_pt[0]) - float(p0[0]), float(target_pt[2]) - float(p0[2])",
+        "    d = math.hypot(dx, dz)",
+        "    if d <= max_dist or d < 0.1:",
+        "        return",
+        "    other_pts = [p for p in (_resolve_pos(figs, aid, prev_pos) for aid in figs if aid != who) if isinstance(p, list) and len(p) >= 3]",
+        "    dst = _pick_pickup_spot(p0, target_pt, other_pts, blocked_xz, arm_reach=arm_reach)",
+        "    walk_d = math.hypot(dst[0] - float(p0[0]), dst[2] - float(p0[2]))",
+        "    speed = 0.14 if walk_d <= 5.0 else min(0.25, round(walk_d / 34.0, 3))",
+        '    figs[who] = walk_path([list(p0), dst], speed=speed, facing=face_yaw(dst, target_pt), look=list(target_pt))',
+        "    arr_f = max(4, min(40, int(round(walk_d / speed)) + 2))",
+        "    for a in actions:",
+        '        if isinstance(a, dict) and a.get("do") == "pickup" and a.get("who") == who and isinstance(a.get("f"), int) and not isinstance(a.get("f"), bool):',
+        '            a["f"] = max(int(a["f"]), arr_f)',
+        "",
+        "",
+        "def _place_near_pair(figs: dict, prev_id: str, new_id: str, spots: dict, prev_pos: dict, dist: float = 1.8, blocked_xz: set | None = None) -> None:",
+        '    """Place newcomer at arm-reach (~1.8m) beside a prev-pinned partner for believable handoffs."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    if prev_id not in figs or new_id not in figs:",
+        "        return",
+        "    sp_new = figs[new_id]",
+        '    if sp_new.get("at") == "prev" or sp_new.get("walk") or sp_new.get("keys"):',
+        "        return",
+        "    pp = prev_pos.get(prev_id)",
+        "    if not (isinstance(pp, list) and len(pp) >= 3):",
+        "        _separate_newcomer(figs, prev_id, new_id, spots, prev_pos, blocked_xz=blocked_xz)",
+        "        return",
+        '    ctr = list(spots.get("center") or [0.0, 0.0, 0.0])',
+        "    sign = -1.0 if float(pp[0]) > float(ctr[0]) else 1.0",
+        "    other_pts = [_resolve_pos(figs, aid, prev_pos) for aid in figs if aid not in (new_id, prev_id)]",
+        "    for sx, dz in ((sign, 0.0), (-sign, 0.0), (sign, 0.8), (-sign, 0.8), (0.0, dist), (sign, -0.8), (-sign, -0.8)):",
+        "        cand = [round(float(pp[0]) + sx * dist, 3), float(pp[1]), round(float(pp[2]) + dz, 3)]",
+        "        if _cell_clear(cand, blocked_xz, pp) and all(",
+        "            not (isinstance(op, list) and len(op) >= 3)",
+        "            or math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.15",
+        "            for op in other_pts",
+        "        ):",
+        '            sp_new["at"] = cand',
+        "            return",
+        '    sp_new["at"] = [round(float(pp[0]) + sign * dist, 3), float(pp[1]), float(pp[2])]',
+        "",
+        "",
+        "def _place_handoff_pair(figs: dict, giver: str, receiver: str, spots: dict, prev_pos: dict, blocked_xz: set | None = None, half: float = 0.9) -> None:",
+        '    """Keep a newcomer handoff pair ~1.8m apart while clearing any prev-pinned bystander or wall/table."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    if giver not in figs or receiver not in figs:",
+        "        return",
+        "    sg, sr = figs[giver], figs[receiver]",
+        '    if sg.get("at") == "prev" or sr.get("at") == "prev" or sg.get("walk") or sr.get("walk"):',
+        "        return",
+        '    ctr = list(spots.get("center") or [0.0, 0.0, 0.0])',
+        "    other_pts = [p for p in (_resolve_pos(figs, aid, prev_pos) for aid in figs if aid not in (giver, receiver)) if isinstance(p, list) and len(p) >= 3]",
+        "    for ox, oz in ((0.0, 0.0), (0.0, 1.4), (-2.2, 0.0), (2.2, 0.0), (-2.2, 1.4), (2.2, 1.4), (0.0, -1.2), (-3.5, 0.8), (3.5, 0.8)):",
+        "        pg = [round(float(ctr[0]) + ox - half, 3), float(ctr[1]), round(float(ctr[2]) + oz, 3)]",
+        "        pr = [round(float(ctr[0]) + ox + half, 3), float(ctr[1]), round(float(ctr[2]) + oz, 3)]",
+        "        if _cell_clear(pg, blocked_xz, ctr) and _cell_clear(pr, blocked_xz, ctr) and all(",
+        "            math.hypot(pg[0] - float(op[0]), pg[2] - float(op[2])) >= 1.15",
+        "            and math.hypot(pr[0] - float(op[0]), pr[2] - float(op[2])) >= 1.15",
+        "            for op in other_pts",
+        "        ):",
+        '            sg["at"], sr["at"] = pg, pr',
+        "            return",
+        "",
+        "",
+        "def _place_crowd_slot(figs: dict, aid: str, idx_hint: int, spots: dict, prev_pos: dict, blocked_xz: set | None = None) -> None:",
+        '    """Move an extra actor off any occupied/solid coordinate onto the nearest free in-room lane/crowd spot."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    sp = figs.get(aid) or {}",
+        '    if not sp or sp.get("at") == "prev" or sp.get("walk") or sp.get("keys"):',
+        "        return",
+        '    ctr = list(spots.get("center") or [0.0, 0.0, 0.0])',
+        "    other_pts = []",
+        "    for oid in figs:",
+        "        if oid == aid:",
+        "            continue",
+        "        op = _resolve_pos(figs, oid, prev_pos)",
+        "        if isinstance(op, list) and len(op) >= 3:",
+        "            other_pts.append(op)",
+        "    cur = sp.get('at')",
+        "    if isinstance(cur, list) and len(cur) >= 3 and _cell_clear(cur, blocked_xz, ctr) and all(",
+        "        math.hypot(float(cur[0]) - float(op[0]), float(cur[2]) - float(op[2])) >= 1.25 for op in other_pts",
+        "    ):",
+        "        return",
+        '    for key in ("right", "left", "center", "far_right", "far_left"):',
+        "        cand = spots.get(key)",
+        "        if isinstance(cand, list) and len(cand) >= 3 and _cell_clear(cand, blocked_xz, ctr) and all(",
+        "            math.hypot(float(cand[0]) - float(op[0]), float(cand[2]) - float(op[2])) >= 1.25 for op in other_pts",
+        "        ):",
+        '            sp["at"] = list(cand)',
+        "            return",
+        "    for dz in (0.0, 1.3, 2.5, -1.2, 3.6):",
+        "        for ring in range(1, 6):",
+        "            for side in ((-1.0, 1.0) if (ring + idx_hint) % 2 == 0 else (1.0, -1.0)):",
+        "                cand = [round(float(ctr[0]) + side * (1.4 * ring), 3), float(ctr[1]), round(float(ctr[2]) + dz, 3)]",
+        "                if _cell_clear(cand, blocked_xz, ctr) and all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.15 for op in other_pts):",
+        '                    sp["at"] = cand',
+        "                    return",
+        "    for k in range(1, 16):",
+        "        side = -1.0 if (k + idx_hint) % 2 == 0 else 1.0",
+        "        ring = (k + 1) // 2",
+        "        cand = [round(float(ctr[0]) + side * (1.5 * ring), 3), float(ctr[1]), round(float(ctr[2]) - 0.55 * (ring % 2), 3)]",
+        "        if all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.2 for op in other_pts):",
+        '            sp["at"] = cand',
+        "            return",
+        '    sp["at"] = [round(float(ctr[0]) + 1.5 * (idx_hint + 1), 3), float(ctr[1]), float(ctr[2])]',
+        "",
+        "",
+        "def _separate_walk_start(figs: dict, aid: str, spots: dict, prev_pos: dict, blocked_xz: set | None = None) -> None:",
+        '    """Shift a newcomer walk/run start off any occupied/solid coordinate so walkers never spawn inside actors or walls."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    sp = figs.get(aid) or {}",
+        "    via = (sp.get('walk') or {}).get('via') or []",
+        "    if not (via and isinstance(via[0], list) and len(via[0]) >= 3):",
+        "        return",
+        '    ctr = list(spots.get("center") or [0.0, 0.0, 0.0])',
+        "    other_pts = [p for p in (_resolve_pos(figs, oid, prev_pos) for oid in figs if oid != aid) if isinstance(p, list) and len(p) >= 3]",
+        "    p0 = via[0]",
+        "    if _cell_clear(p0, blocked_xz, ctr) and all(math.hypot(float(p0[0]) - float(op[0]), float(p0[2]) - float(op[2])) >= 1.15 for op in other_pts):",
+        "        return",
+        '    for key in ("far_left", "far_right", "left", "right", "center"):',
+        "        cand = spots.get(key)",
+        "        if isinstance(cand, list) and len(cand) >= 3 and _cell_clear(cand, blocked_xz, ctr) and all(",
+        "            math.hypot(float(cand[0]) - float(op[0]), float(cand[2]) - float(op[2])) >= 1.2 for op in other_pts",
+        "        ):",
+        "            via[0] = list(cand)",
+        '            if len(via) >= 2 and isinstance(via[1], list) and len(via[1]) >= 3:',
+        '                sp["facing"] = face_yaw(via[0], via[1])',
+        "            return",
+        '    via[0] = [round(float(p0[0]) - 2.0, 3), float(p0[1]), round(float(p0[2]) - 0.8, 3)]',
+        '    if len(via) >= 2 and isinstance(via[1], list) and len(via[1]) >= 3:',
+        '        sp["facing"] = face_yaw(via[0], via[1])',
+        "",
+        "",
+        "def _separate_walk_end(figs: dict, aid: str, spots: dict, prev_pos: dict, blocked_xz: set | None = None) -> None:",
+        '    """Stop a walk/run beside occupied/solid destination coordinates instead of clipping inside another actor."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    sp = figs.get(aid) or {}",
+        "    via = (sp.get('walk') or {}).get('via') or []",
+        "    if not (len(via) >= 2 and isinstance(via[-1], list) and len(via[-1]) >= 3):",
+        "        return",
+        "    p_end = via[-1]",
+        "    other_pts = [p for p in (_resolve_pos(figs, oid, prev_pos) for oid in figs if oid != aid) if isinstance(p, list) and len(p) >= 3]",
+        "    if _cell_clear(p_end, blocked_xz) and all(math.hypot(float(p_end[0]) - float(op[0]), float(p_end[2]) - float(op[2])) >= 1.15 for op in other_pts):",
+        "        return",
+        "    for dx, dz in ((-1.5, 0.0), (1.5, 0.0), (0.0, 1.3), (-1.4, 1.1), (1.4, 1.1), (0.0, -1.3), (-2.2, 0.0), (2.2, 0.0)):",
+        "        cand = [round(float(p_end[0]) + dx, 3), float(p_end[1]), round(float(p_end[2]) + dz, 3)]",
+        "        if _cell_clear(cand, blocked_xz, p_end) and all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.15 for op in other_pts):",
+        "            via[-1] = cand",
+        '            p_prev = prev_pos.get(aid) if via[-2] == "prev" else via[-2]',
+        "            if isinstance(p_prev, list) and len(p_prev) >= 3:",
+        '                sp["facing"] = face_yaw(p_prev, via[-1])',
+        "            return",
+        "",
+        "",
+        "def _separate_keys_end(figs: dict, aid: str, spots: dict, prev_pos: dict, blocked_xz: set | None = None) -> None:",
+        '    """Shift a keyframed jump/move landing off occupied or solid coordinates so actors never end overlapping."""',
+        "    blocked_xz = blocked_xz or set()",
+        "    sp = figs.get(aid) or {}",
+        '    keys = sp.get("keys") or []',
+        '    if len(keys) < 2 or not (isinstance(keys[-1], dict) and isinstance(keys[-1].get("at"), list) and len(keys[-1]["at"]) >= 3):',
+        "        return",
+        '    p_end = [float(keys[-1]["at"][0]), float(keys[-1]["at"][1]), float(keys[-1]["at"][2])]',
+        "    other_pts = [p for p in (_resolve_pos(figs, oid, prev_pos) for oid in figs if oid != aid) if isinstance(p, list) and len(p) >= 3]",
+        "    if _cell_clear(p_end, blocked_xz) and all(math.hypot(p_end[0] - float(op[0]), p_end[2] - float(op[2])) >= 1.15 for op in other_pts):",
+        "        return",
+        "    cands = []",
+        '    for key in ("center", "left", "right"):',
+        "        pt = spots.get(key)",
+        "        if isinstance(pt, list) and len(pt) >= 3:",
+        "            cands.append([round(float(pt[0]), 3), p_end[1], round(float(pt[2]), 3)])",
+        "    for dx, dz in ((-1.5, 0.0), (1.5, 0.0), (0.0, 1.3), (-1.4, 1.1), (1.4, 1.1), (0.0, -1.3), (-2.2, 0.0), (2.2, 0.0)):",
+        "        cands.append([round(p_end[0] + dx, 3), p_end[1], round(p_end[2] + dz, 3)])",
+        "    for cand in cands:",
+        "        if _cell_clear(cand, blocked_xz, p_end) and all(math.hypot(cand[0] - float(op[0]), cand[2] - float(op[2])) >= 1.15 for op in other_pts):",
+        "            first_land = len(keys) - 1",
+        "            while first_land > 0:",
+        '                ka = (keys[first_land - 1] or {}).get("at")',
+        "                if isinstance(ka, list) and len(ka) >= 3 and math.hypot(float(ka[0]) - p_end[0], float(ka[2]) - p_end[2]) < 1e-3 and abs(float(ka[1]) - p_end[1]) < 1e-3:",
+        "                    first_land -= 1",
+        "                else:",
+        "                    break",
+        "            for ki in range(first_land, len(keys)):",
+        '                keys[ki]["at"] = list(cand)',
+        "            if first_land >= 2:",
+        '                prev_k = (keys[first_land - 2] or {}).get("at")',
+        '                mid_k = (keys[first_land - 1] or {}).get("at")',
+        "                if isinstance(prev_k, list) and len(prev_k) >= 3 and isinstance(mid_k, list) and len(mid_k) >= 3 and float(mid_k[1]) > p_end[1] + 0.1:",
+        '                    keys[first_land - 1]["at"] = [',
+        "                        round((float(prev_k[0]) + cand[0]) * 0.5, 3),",
+        "                        float(mid_k[1]),",
+        "                        round((float(prev_k[2]) + cand[2]) * 0.5, 3),",
+        "                    ]",
+        "            return",
         "",
         "",
         "def build_autokey(proj_dir: Path) -> None:",
         '    spots_all = json.loads((proj_dir / "sets" / "spots.json").read_text(encoding="utf-8"))',
+        "    _blocked_cache: dict[str, set[tuple[int, int]]] = {}",
+        "    def _blk(sid: str) -> set[tuple[int, int]]:",
+        "        if sid not in _blocked_cache:",
+        "            _blocked_cache[sid] = _load_blocked_xz(proj_dir, sid)",
+        "        return _blocked_cache[sid]",
         f"    cast = build_cast({json.dumps(film.cast, indent=8)})",
         f'    sb = ShotBuilder("{film.topic}", cast=cast, slug=proj_dir.name)',
         "",
@@ -1005,23 +1652,109 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
     prev_actors: list[str] = []
     scene_actor_slot: dict[str, str] = {}
     prev_custom_cam = False
+    prev_zone_key = "default"
     for idx, beat in enumerate(film.beats, 1):
         bid = f"{idx:02d}"
         sid = _kebab(beat.scene)
-        is_cut = (prev_scene is not None and sid != prev_scene) or prev_custom_cam
+        act = beat.action
+        kind = act["do"]
+        actors = _beat_actors(beat)
+        scene_kind = film.scenes[beat.scene].kind
+        # Pre-compute held vs static props so `town_porch` beats using `table_top` ([15.5, 1.0, -0.5], ~14m from center)
+        # or `porch_rail` ([-1.5, 1.02, 1.5], ~5.2m from center) stage actors right beside the active prop with clean cuts.
+        active_props = _active_beat_props(beat)
+        should_hold_item = (
+            kind not in ("pickup", "handoff", "drop")
+            and bool(actors)
+            and bool(HOLD_ITEM_VERBS_RE.search(beat.say))
+        )
+        _hand_fams = {"player", "villager", "zombie", "skeleton"}
+        _act_who = str(act.get("who") or "")
+        if _act_who and _act_who in actors and _mob_family(film.cast.get(_act_who, "")) in _hand_fams:
+            lead_holder = _act_who
+        else:
+            lead_holder = next((a for a in actors if _mob_family(film.cast.get(a, "")) in _hand_fams), "")
+        held_prop: str | None = None
+        static_props: list[str] = []
+        if should_hold_item and lead_holder:
+            for pl in active_props:
+                if held_prop is None and pl in VALID_ITEM_ALIASES and pl not in PROP_BUILDER_MAP:
+                    held_prop = pl
+                else:
+                    static_props.append(pl)
+        else:
+            static_props = list(active_props)
+        placements, _ov_warn = _layout_beat_props(static_props, scene_kind)
+        table_count = sum(1 for _, _, on_fl in placements if not on_fl)
+        floor_count = sum(1 for _, _, on_fl in placements if on_fl)
+        has_table_static = any(not (kind == "bell" and pl == "rope") for pl, _, _ in placements)
+        is_porch_rail_pickup = (
+            scene_kind == "town_porch"
+            and kind == "pickup"
+            and act.get("spot", "table_top") == "porch_rail"
+        )
+        is_table_pickup = kind == "pickup" and act.get("spot", "table_top") == "table_top"
+        use_table_zone = (
+            scene_kind == "town_porch"
+            and kind not in ("open_door", "bell")
+            and not is_porch_rail_pickup
+            and (has_table_static or is_table_pickup)
+        )
+        if use_table_zone:
+            zone_key = "table_1" if floor_count > 0 else "table_0"
+        elif is_porch_rail_pickup:
+            zone_key = "porch_rail_1" if floor_count > 0 else "porch_rail_0"
+        elif scene_kind == "town_porch" and kind == "open_door":
+            zone_key = f'door:{act.get("front_spot", "door_front")}'
+        else:
+            zone_key = "default"
+        prev_zone_base = prev_zone_key.rsplit("_", 1)[0] if prev_zone_key.startswith(("table_", "porch_rail_")) else prev_zone_key
+        zone_base = zone_key.rsplit("_", 1)[0] if zone_key.startswith(("table_", "porch_rail_")) else zone_key
+        is_zone_boundary = prev_scene == sid and prev_zone_base != zone_base
+        is_cut = (
+            (prev_scene is not None and sid != prev_scene)
+            or prev_custom_cam
+            or (prev_scene == sid and prev_zone_key != zone_key)
+        )
         prev_custom_cam = False
         if is_cut:
             prev_actors = []
             scene_actor_slot = {}
         prev_scene = sid
-        act = beat.action
-        kind = act["do"]
-        actors = _beat_actors(beat)
+        prev_zone_key = zone_key
         preset = _pick_preset(idx, beat, prev_two)
         prev_two.append(preset)
-        sp_ref = f'spots_all["{sid}"]'
+        raw_sp_ref = f'spots_all["{sid}"]'
+        sp_ref = "_tp_sp" if (use_table_zone or is_porch_rail_pickup) else raw_sp_ref
         slot_names = ["center", "left", "right", "far_left", "far_right"]
         lines.append(f"    # [{bid}] {beat.say}")
+        if use_table_zone:
+            z_off = 1.4 if floor_count > 0 else 0.0
+            lines.append(f'    _tf = {raw_sp_ref}.get("table_front", {raw_sp_ref}["center"])')
+            lines.append(f'    _tz = round(float(_tf[2]) + {z_off:.1f}, 2)')
+            # Offset `center` slightly west of table_top.x=15.5 so a single centered prop stays visible beside hero.
+            lines.append(
+                f'    _tp_sp = {{**{raw_sp_ref}, '
+                '"center": [round(float(_tf[0]) - 1.1, 2), float(_tf[1]), _tz], '
+                '"left": [round(float(_tf[0]) - 2.6, 2), float(_tf[1]), _tz], '
+                '"right": [round(float(_tf[0]) + 2.6, 2), float(_tf[1]), _tz], '
+                '"far_left": [round(float(_tf[0]) - 5.2, 2), float(_tf[1]), _tz], '
+                '"far_right": [round(float(_tf[0]) + 5.2, 2), float(_tf[1]), _tz], '
+                '"sign_at": [round(float(_tf[0]), 2), 2.35, round(float(_tf[2]) - 2.0, 2)]}'
+            )
+        elif is_porch_rail_pickup:
+            z_off = 0.5 if floor_count > 0 else 0.0
+            lines.append(f'    _pr = {raw_sp_ref}.get("porch_rail", {raw_sp_ref}["center"])')
+            lines.append(f'    _pz = round(float(_pr[2]) + 1.4 + {z_off:.1f}, 2)')
+            lines.append(
+                f'    _tp_sp = {{**{raw_sp_ref}, '
+                '"center": [round(float(_pr[0]) + 0.3, 2), 0.0, _pz], '
+                '"left": [round(float(_pr[0]) - 2.3, 2), 0.0, _pz], '
+                '"right": [round(float(_pr[0]) + 2.9, 2), 0.0, _pz], '
+                '"far_left": [round(float(_pr[0]) - 4.9, 2), 0.0, _pz], '
+                '"far_right": [round(float(_pr[0]) + 5.5, 2), 0.0, _pz], '
+                '"sign_at": [round(float(_pr[0]), 2), 2.35, round(float(_pr[2]) - 1.2, 2)]}'
+            )
 
         figs_dict: dict[str, str] = {}
         acts_dict: dict[str, str] = {}
@@ -1029,7 +1762,7 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         props_parts: list[str] = []
         actions_parts: list[str] = []
         subject_expr = f'{actors[0]!r}' if actors else '{"at": ' + sp_ref + '["center"]}'
-        card = f"{beat.mood}: {beat.say[:60]}"
+        card = _short_card(beat.mood, beat.say)
 
         # Default spacing across verified lane spots
         if kind == "talk":
@@ -1069,7 +1802,9 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                 src_pt = '"prev"'
             look_arg = f', look={act["to"]!r}' if act.get("to") else ""
             figs_dict[who] = f'{fn}([{src_pt}, {dst_pt}], speed={spd}, facing=0{look_arg})'
-            move_acts = ['{"kind": "bounce", "f": 2, "len": 28}']
+            move_acts = []
+            if beat.mood in ("town", "hope") and not SOMBER_WALK_RE.search(beat.say):
+                move_acts.append('{"kind": "bounce", "f": 2, "len": 28}')
             if act.get("expr"):
                 move_acts.append(f'{{"kind": "expr", "f": 4, "expr": {act["expr"]!r}}}')
             acts_dict[who] = "[" + ", ".join(move_acts) + "]"
@@ -1103,8 +1838,10 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             giver, receiver = act["giver"], act["receiver"]
             item_key = _resolve_item_key(act["item"])
             at_tok = f'"@{act["at"]}"' if act.get("at") else 10
-            figs_dict[giver] = f'{{"at": {sp_ref}["left"], "facing": -75, "look": {receiver!r}}}'
-            figs_dict[receiver] = f'{{"at": {sp_ref}["right"], "facing": 75, "look": {giver!r}}}'
+            g_pt = f'[{sp_ref}["center"][0] - 0.9, {sp_ref}["center"][1], {sp_ref}["center"][2]]'
+            r_pt = f'[{sp_ref}["center"][0] + 0.9, {sp_ref}["center"][1], {sp_ref}["center"][2]]'
+            figs_dict[giver] = f'{{"at": {g_pt}, "facing": -75, "look": {receiver!r}}}'
+            figs_dict[receiver] = f'{{"at": {r_pt}, "facing": 75, "look": {giver!r}}}'
             actions_parts.append(
                 f'{{"do": "handoff", "from": {giver!r}, "to": {receiver!r}, "item": {item_key!r}, "f": {at_tok}}}'
             )
@@ -1113,7 +1850,11 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             who = act["who"]
             item_key = _resolve_item_key(act["item"])
             at_tok = f'"@{act["at"]}"' if act.get("at") else 10
-            drop_spot = f'{sp_ref}["right"]' if (who in scene_actor_slot and not is_cut) else f'{sp_ref}["center"]'
+            if who in scene_actor_slot and not is_cut:
+                lines.append(f'    _dp = sb._prev_end_pos.get({who!r}, {sp_ref}["center"])')
+                drop_spot = "_dp"
+            else:
+                drop_spot = f'{sp_ref}["center"]'
             figs_dict[who] = f'{{"at": {drop_spot}, "facing": 0}}'
             acts_dict[who] = f'[{{"kind": "throw", "f": {at_tok}, "len": 16}}]'
             raw_parts.append(
@@ -1222,11 +1963,27 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             who = act["who"]
             bs = act.get("spot", "door_at")
             at_tok = f'"@{act["at"]}"' if act.get("at") else 8
-            b_expr = f'{sp_ref}.get({bs!r}, {sp_ref}["center"])'
-            figs_dict[who] = f'{{"at": {sp_ref}["left"], "facing": face_yaw({sp_ref}["left"], {b_expr}), "look": {b_expr}}}'
-            acts_dict[who] = f'[{{"kind": "point", "f": {at_tok}, "len": 20, "target": {b_expr}}}]'
-            raw_parts.append(f'"bells": [{{"at": [int(round({b_expr}[0])), 0, int(round({b_expr}[2]))], "rings": [10, 22, 34]}}]')
-            subject_expr = f'{{"targets": [{who!r}], "pad": 1.6}}'
+            is_silent = bool(act.get("silent"))
+            who_in_prev = who in scene_actor_slot and not is_cut
+            if who_in_prev:
+                lines.append(f'    _bell_who = sb._prev_end_pos.get({who!r}, {sp_ref}["center"])')
+            else:
+                lines.append(f'    _bell_who = {sp_ref}["center"]')
+            # Default bell placement: clear grounded floor bell right beside the ringer (never inside walls/tables!).
+            if bs == "door_at":
+                lines.append('    _bell_pref = [round(float(_bell_who[0]) + 1.8, 2), 0.0, round(float(_bell_who[2]) - 1.4, 2)]')
+            else:
+                lines.append(f'    _bell_pref = {sp_ref}.get({bs!r}, {sp_ref}["center"])')
+            lines.append(f'    _bell_pt = _nearest_clear_bell(_bell_who, _bell_pref, _blk("{sid}"))')
+            b_expr = '[_bell_pt[0] + 0.5, 0.85, _bell_pt[2] + 0.5]'
+            figs_dict[who] = f'{{"at": {sp_ref}["center"], "facing": face_yaw({sp_ref}["center"], {b_expr}), "look": {b_expr}}}'
+            if is_silent:
+                acts_dict[who] = f'[{{"kind": "lookUp", "f": {at_tok}, "len": 22}}, {{"kind": "headShake", "f": 20, "len": 16}}]'
+                raw_parts.append('"bells": [{"at": [int(_bell_pt[0]), 0, int(_bell_pt[2])], "rings": []}]')
+            else:
+                acts_dict[who] = f'[{{"kind": "point", "f": {at_tok}, "len": 20, "target": {b_expr}}}]'
+                raw_parts.append('"bells": [{"at": [int(_bell_pt[0]), 0, int(_bell_pt[2])], "rings": [10, 22, 34]}]')
+            subject_expr = f'{{"targets": [{who!r}, [_bell_pt[0] + 0.5, 0.85, _bell_pt[2] + 0.5]], "pad": 1.6}}'
         else:  # react
             who = act["who"]
             rk = act.get("kind", "wave")
@@ -1240,13 +1997,15 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             acts_dict[who] = "[" + ", ".join(al) + "]"
             subject_expr = repr(who)
 
-        # Ensure any extra declared beat actors are visibly staged cleanly
+        # Ensure any extra declared beat actors are visibly staged cleanly (never stacking on occupied slots!)
+        extra_ids: list[str] = []
         extra_i = 0
         for a in actors:
             if a not in figs_dict and kind != "talk":
                 slot = slot_names[min(extra_i + 1, 4)]
                 figs_dict[a] = f'{{"at": {sp_ref}["{slot}"], "facing": 0}}'
                 acts_dict.setdefault(a, '[{"kind": "nod", "f": 6, "n": 1}]')
+                extra_ids.append(a)
                 extra_i += 1
 
         # Also attach a real expr act whenever narration names an emotion verb ("froze", "scared", "cried", ...)
@@ -1310,29 +2069,78 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
 
         # Attach real visible props (NO fake tags=["bread"] loophole!) with centered non-overlapping X spacing;
         # wide combos on narrow raised tables spill overflow safely onto floor y=0.0 in front of the table.
+        # Hold/carry/eat/bite beats put vanilla items IN the acting actor's hand (prefer act["who"] over actors[0])
+        # and pair with real 3rd-person acts (`lift` / `nod`), NEVER dead `hold`-without-item or ravager-only `bite`!
         block_props_exprs: list[str] = []
-        active_props = _active_beat_props(beat)
-        scene_kind = film.scenes[beat.scene].kind
-        placements, _ov_warn = _layout_beat_props(active_props, scene_kind)
-        table_count = sum(1 for _, _, on_fl in placements if not on_fl)
-        floor_count = sum(1 for _, _, on_fl in placements if on_fl)
-        for pl, dx, on_floor in placements:
-            base_pt = f'{sp_ref}.get("table_top", {sp_ref}["center"])'
-            group_n = floor_count if on_floor else table_count
-            if on_floor:
-                if group_n == 1 or abs(dx) < 0.01:
-                    x_expr = f"{base_pt}[0]"
-                elif dx > 0:
-                    x_expr = f"{base_pt}[0] + {dx:.2f}"
+        held_map: dict[str, str] = {}
+        if held_prop is not None and lead_holder:
+            ikey = _resolve_item_key(held_prop)
+            pid = f"prop-{bid}-{_kebab(ikey)}"
+            props_parts.append(f'{{"id": {pid!r}, "item": {ikey!r}, "heldBy": {lead_holder!r}}}')
+            held_map[lead_holder] = pid
+            acts_dict.setdefault(lead_holder, "[]")
+            ev_s = acts_dict[lead_holder].strip()
+            extra_h: list[str] = []
+            if not re.search(r"""['"](?:lift|reach|palms)['"]""", ev_s):
+                extra_h.append('{"kind": "lift", "f": 4, "len": 24}')
+            if EAT_ITEM_VERBS_RE.search(beat.say) and not re.search(r"""['"]nod['"]""", ev_s):
+                extra_h.append('{"kind": "nod", "f": 8, "n": 2, "len": 10}')
+            if extra_h:
+                add_s = ", ".join(extra_h)
+                if ev_s.startswith("[") and ev_s.endswith("]"):
+                    acts_dict[lead_holder] = ev_s[:-1] + ((", " + add_s) if len(ev_s) > 2 else add_s) + "]"
                 else:
-                    x_expr = f"{base_pt}[0] - {abs(dx):.2f}"
-                pt_expr = f"[{x_expr}, 0.0, {base_pt}[2] + {FLOOR_SPILL_DZ:.1f}]"
-            elif group_n == 1 or abs(dx) < 0.01:
-                pt_expr = base_pt
-            elif dx > 0:
-                pt_expr = f'[{base_pt}[0] + {dx:.2f}, {base_pt}[1], {base_pt}[2]]'
+                    acts_dict[lead_holder] = f"list({ev_s}) + [{add_s}]"
+        if held_map:
+            raw_parts.append(
+                '"held": {' + ", ".join(f'{h!r}: [{{"f": 0, "item": {pid!r}}}]' for h, pid in held_map.items()) + "}"
+            )
+        for pl, dx, on_floor in placements:
+            if kind == "bell" and pl == "rope":
+                pt_expr = '[round(_bell_pt[0] - 0.55, 2), 0.0, round(_bell_pt[2] + 0.65, 2)]'
+            elif is_porch_rail_pickup:
+                # Keep companion static props beside porch_rail instead of 17m east at table_top.
+                z_add = 1.4 if on_floor else 0.5
+                if abs(dx) < 0.01:
+                    pt_expr = f'[round(float(_pr[0]) - 1.5, 2), 0.0, round(float(_pr[2]) + {z_add:.1f}, 2)]'
+                else:
+                    sign_c = "+" if dx > 0 else "-"
+                    pt_expr = f'[round(float(_pr[0]) - 1.5 {sign_c} {abs(dx):.2f}, 2), 0.0, round(float(_pr[2]) + {z_add:.1f}, 2)]'
+            elif scene_kind == "town_porch" and kind == "open_door":
+                # Keep static props beside the targeted doorway (`front_spot`) instead of 15-20m away.
+                fs_name = act.get("front_spot", "door_front")
+                df_expr = f'{raw_sp_ref}.get({fs_name!r}, {raw_sp_ref}.get("door_front", {raw_sp_ref}["left"]))'
+                z_add = 1.4 if on_floor else 0.6
+                if abs(dx) < 0.01:
+                    pt_expr = f'[{df_expr}[0] - 1.6, 0.0, {df_expr}[2] + {z_add:.1f}]'
+                else:
+                    sign_c = "+" if dx > 0 else "-"
+                    pt_expr = f'[{df_expr}[0] - 1.6 {sign_c} {abs(dx):.2f}, 0.0, {df_expr}[2] + {z_add:.1f}]'
+            elif scene_kind == "town_porch" and kind == "bell":
+                # Keep static props grounded beside the bell instead of 14m east at table_top.
+                z_add = 2.0 if on_floor else 1.2
+                if abs(dx) < 0.01:
+                    pt_expr = f'[round(_bell_pt[0] + 1.2, 2), 0.0, round(_bell_pt[2] + {z_add:.1f}, 2)]'
+                else:
+                    sign_c = "+" if dx > 0 else "-"
+                    pt_expr = f'[round(_bell_pt[0] + 1.2 {sign_c} {abs(dx):.2f}, 2), 0.0, round(_bell_pt[2] + {z_add:.1f}, 2)]'
             else:
-                pt_expr = f'[{base_pt}[0] - {abs(dx):.2f}, {base_pt}[1], {base_pt}[2]]'
+                base_pt = f'{raw_sp_ref}.get("table_top", {raw_sp_ref}["center"])'
+                group_n = floor_count if on_floor else table_count
+                if on_floor:
+                    if group_n == 1 or abs(dx) < 0.01:
+                        x_expr = f"{base_pt}[0]"
+                    elif dx > 0:
+                        x_expr = f"{base_pt}[0] + {dx:.2f}"
+                    else:
+                        x_expr = f"{base_pt}[0] - {abs(dx):.2f}"
+                    pt_expr = f"[{x_expr}, 0.0, {base_pt}[2] + {FLOOR_SPILL_DZ:.1f}]"
+                elif group_n == 1 or abs(dx) < 0.01:
+                    pt_expr = base_pt
+                elif dx > 0:
+                    pt_expr = f'[{base_pt}[0] + {dx:.2f}, {base_pt}[1], {base_pt}[2]]'
+                else:
+                    pt_expr = f'[{base_pt}[0] - {abs(dx):.2f}, {base_pt}[1], {base_pt}[2]]'
             if pl in PROP_BUILDER_MAP:
                 bfn = PROP_BUILDER_MAP[pl]
                 block_props_exprs.append(f'{bfn}({pt_expr})')
@@ -1352,6 +2160,8 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
             )
         if beat.rain:
             raw_parts.append('"storm": {"rain": 0.9, "wind": 0.3}')
+        if is_zone_boundary:
+            raw_parts.append('"tags": ["_scene"]')
 
         # Auto sub_shots for long lines (>11 words) or montage phrasing so no static beat >3.8s
         sub_expr = None
@@ -1384,11 +2194,12 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                         lines.append(f'    if {_tk!r} in _d["figs"]: _d["figs"][{_tk!r}]["at"] = "prev"')
                 if any(_tk and _tk in prev_placed for _tk in (act["who"], act.get("to"))):
                     if act["who"] in prev_placed and act["to"] not in prev_placed:
-                        lines.append(f'    _separate_newcomer(_d["figs"], {act["who"]!r}, {act["to"]!r}, {sp_ref}, sb._prev_end_pos)')
+                        lines.append(f'    _separate_newcomer(_d["figs"], {act["who"]!r}, {act["to"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                     elif act["to"] in prev_placed and act["who"] not in prev_placed:
-                        lines.append(f'    _separate_newcomer(_d["figs"], {act["to"]!r}, {act["who"]!r}, {sp_ref}, sb._prev_end_pos)')
+                        lines.append(f'    _separate_newcomer(_d["figs"], {act["to"]!r}, {act["who"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                     lines.append(f'    _reface_pair(_d["figs"], {act["who"]!r}, {act["to"]!r}, sb._prev_end_pos)')
-                for ex in (a for a in actors if a not in (act["who"], act.get("to"))):
+                for ex_i, ex in enumerate(a for a in actors if a not in (act["who"], act.get("to"))):
+                    lines.append(f'    _place_crowd_slot(_d["figs"], {ex!r}, {ex_i}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                     lines.append(f'    _reface_look(_d["figs"], {ex!r}, {act["who"]!r}, sb._prev_end_pos)')
             if acts_dict:
                 lines.append('    _d.setdefault("acts", {})')
@@ -1404,26 +2215,31 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
         else:
             reface_lines: list[str] = []
             if not is_cut and had_prev:
-                if kind == "handoff" and any(x in prev_placed for x in (act["giver"], act["receiver"])):
+                if kind == "handoff":
                     g, r = act["giver"], act["receiver"]
                     if g in prev_placed and r not in prev_placed:
-                        reface_lines.append(f'    _separate_newcomer(_figs, {g!r}, {r!r}, {sp_ref}, sb._prev_end_pos)')
+                        reface_lines.append(f'    _place_near_pair(_figs, {g!r}, {r!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                     elif r in prev_placed and g not in prev_placed:
-                        reface_lines.append(f'    _separate_newcomer(_figs, {r!r}, {g!r}, {sp_ref}, sb._prev_end_pos)')
+                        reface_lines.append(f'    _place_near_pair(_figs, {r!r}, {g!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+                    elif g in prev_placed and r in prev_placed:
+                        reface_lines.append(f'    _walk_to_handoff(_figs, {g!r}, {r!r}, _actions, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+                    else:
+                        reface_lines.append(f'    _place_handoff_pair(_figs, {g!r}, {r!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                     reface_lines.append(f'    _reface_pair(_figs, {g!r}, {r!r}, sb._prev_end_pos, bias_z=0.0)')
                 elif kind in ("reveal_up", "stare") and any(x in prev_placed for x in (act["who"], act["target"])):
                     w_id, t_id = act["who"], act["target"]
                     if w_id in prev_placed and t_id not in prev_placed:
-                        reface_lines.append(f'    _separate_newcomer(_figs, {w_id!r}, {t_id!r}, {sp_ref}, sb._prev_end_pos)')
+                        reface_lines.append(f'    _separate_newcomer(_figs, {w_id!r}, {t_id!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                     elif t_id in prev_placed and w_id not in prev_placed:
-                        reface_lines.append(f'    _separate_newcomer(_figs, {t_id!r}, {w_id!r}, {sp_ref}, sb._prev_end_pos)')
+                        reface_lines.append(f'    _separate_newcomer(_figs, {t_id!r}, {w_id!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                     reface_lines.append(f'    _reface_pair(_figs, {w_id!r}, {t_id!r}, sb._prev_end_pos)')
                 elif kind == "pickup" and act["who"] in prev_placed:
                     spot_name = act.get("spot", "table_top")
-                    reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, {sp_ref}.get({spot_name!r}, {sp_ref}["center"]), sb._prev_end_pos)')
+                    _pk_expr = f'{sp_ref}.get({spot_name!r}, {sp_ref}["center"])'
+                    reface_lines.append(f'    _walk_to_pickup(_figs, {act["who"]!r}, {_pk_expr}, _actions, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+                    reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, {_pk_expr}, sb._prev_end_pos)')
                 elif kind == "bell" and act["who"] in prev_placed:
-                    bs = act.get("spot", "door_at")
-                    reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, {sp_ref}.get({bs!r}, {sp_ref}["center"]), sb._prev_end_pos)')
+                    reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, [_bell_pt[0] + 0.5, 0.85, _bell_pt[2] + 0.5], sb._prev_end_pos)')
                 elif kind == "react" and act.get("target") and (act["who"] in prev_placed or act["target"] in prev_placed):
                     reface_lines.append(f'    _reface_look(_figs, {act["who"]!r}, {act["target"]!r}, sb._prev_end_pos)')
                 elif kind == "defend" and act.get("threats"):
@@ -1433,20 +2249,46 @@ def _generate_autokey_py(slug: str, film: BeatFilm) -> str:
                         if defender not in prev_placed:
                             for tid in threats:
                                 if tid in prev_placed:
-                                    reface_lines.append(f'    _separate_newcomer(_figs, {tid!r}, {defender!r}, {sp_ref}, sb._prev_end_pos)')
+                                    reface_lines.append(f'    _separate_newcomer(_figs, {tid!r}, {defender!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                         else:
                             for tid in threats:
                                 if tid not in prev_placed:
-                                    reface_lines.append(f'    _separate_newcomer(_figs, {defender!r}, {tid!r}, {sp_ref}, sb._prev_end_pos)')
+                                    reface_lines.append(f'    _separate_newcomer(_figs, {defender!r}, {tid!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
                         reface_lines.append(f'    _reface_look(_figs, {defender!r}, {threats[0]!r}, sb._prev_end_pos)')
                         for tid in threats:
                             reface_lines.append(f'    _reface_look(_figs, {tid!r}, {defender!r}, sb._prev_end_pos)')
+            if not is_cut and had_prev:
+                for _ni, _na in enumerate(k for k in figs_dict if k not in prev_placed):
+                    if kind == "handoff" and _na in (act["giver"], act["receiver"]):
+                        continue
+                    if kind == "pickup" and _na == act["who"]:
+                        continue
+                    if kind in ("walk", "run") and _na == act["who"]:
+                        reface_lines.append(f'    _separate_walk_start(_figs, {_na!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+                    elif _na not in extra_ids:
+                        reface_lines.append(f'    _place_crowd_slot(_figs, {_na!r}, {_ni}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+            if kind == "pickup" and not (not is_cut and had_prev and act["who"] in prev_placed):
+                spot_name = act.get("spot", "table_top")
+                _pk_expr = f'{sp_ref}.get({spot_name!r}, {sp_ref}["center"])'
+                reface_lines.append(f'    _place_near_pickup(_figs, {act["who"]!r}, {_pk_expr}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+            for _ei, _ea in enumerate(extra_ids):
+                reface_lines.append(f'    _place_crowd_slot(_figs, {_ea!r}, {_ei}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+            if kind in ("walk", "run"):
+                reface_lines.append(f'    _separate_walk_end(_figs, {act["who"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
+            elif kind == "open_chest" and act.get("jump"):
+                reface_lines.append(f'    _separate_keys_end(_figs, {act["who"]!r}, {sp_ref}, sb._prev_end_pos, blocked_xz=_blk("{sid}"))')
             call_args.append(f"subject={subject_expr}")
             call_args.append(f"shot={preset!r}")
             if reface_lines:
                 lines.append("    _figs = {" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "}")
+                uses_actions_var = any("_actions" in ln for ln in reface_lines)
+                if uses_actions_var:
+                    lines.append("    _actions = [" + ", ".join(actions_parts) + "]")
                 lines.extend(reface_lines)
                 call_args.append("figs=_figs")
+                if uses_actions_var:
+                    actions_parts = []
+                    call_args.append("actions=_actions")
             else:
                 call_args.append("figs={" + ", ".join(f"{k!r}: {v}" for k, v in figs_dict.items()) + "}")
             call_args.append("acts={" + ", ".join(f"{k!r}: {v}" for k, v in acts_dict.items()) + "}")
@@ -1530,7 +2372,8 @@ def _generate_sound_json(slug: str, film: BeatFilm) -> dict[str, Any]:
 
 
 def _generate_review_draft(film: BeatFilm) -> str:
-    sp_lines = "\n".join(f"- {a} -> {b}" for a, b in film.setup_payoff) or "- (list every planted prop/line -> payoff beat)"
+    sp_pairs, _ = _parse_setup_payoff(film.setup_payoff)
+    sp_lines = "\n".join(f"- {a} -> {b}" for a, b in sp_pairs) or "- (list every planted prop/line -> payoff beat)"
     beat_lines = "\n".join(
         f"- [{i:02d}] DRAFT (inspect CI smoke sheet before shipping): {b.action['do']} — {b.say}"
         for i, b in enumerate(film.beats, 1)
@@ -1716,6 +2559,19 @@ def main() -> int:
         for e in errors:
             print(f"FAIL: {e}")
         print(f"beatkit check: {len(errors)} FAIL, {len(warnings)} WARN ({len(film.beats)} beats)")
+        if film.topic == "in-this-town":
+            itt_js = ROOT / "scripts" / "check_itt_script.mjs"
+            if itt_js.is_file():
+                spoken = _generate_narration_md(film)
+                res = subprocess.run(["node", str(itt_js)], input=spoken, capture_output=True, text=True)
+                if res.stdout.strip():
+                    print("\n--- check:itt (advisory story shape & pace) ---")
+                    print(res.stdout.strip())
+        if errors:
+            print("NEXT: Fix the FAIL lines above in story.py, then re-run `python3 scripts/beatkit.py check ...`.")
+        else:
+            proj_slug = args.story.resolve().parent.name
+            print(f"NEXT: python3 scripts/beatkit.py build {args.story} && python3 scripts/preflight.py {proj_slug} --strict")
         return 1 if errors else 0
 
     proj_dir = args.story.resolve().parent
@@ -1727,6 +2583,15 @@ def main() -> int:
     if errors:
         return 1
     print(f"beatkit build: OK ({len(film.beats)} beats, {len(warnings)} WARN) -> {proj_dir}")
+    if film.topic == "in-this-town":
+        itt_js = ROOT / "scripts" / "check_itt_script.mjs"
+        if itt_js.is_file():
+            spoken = _generate_narration_md(film)
+            res = subprocess.run(["node", str(itt_js)], input=spoken, capture_output=True, text=True)
+            if res.stdout.strip():
+                print("\n--- check:itt (advisory story shape & pace) ---")
+                print(res.stdout.strip())
+    print(f"NEXT: python3 scripts/preflight.py {proj_dir.name} --strict && python3 scripts/test_direction.py && npm run typecheck")
     return 0
 
 

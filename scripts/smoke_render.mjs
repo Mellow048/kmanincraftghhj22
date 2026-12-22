@@ -29,6 +29,7 @@ const scaleArg = args.find((a) => a.startsWith("--scale="));
 const shotsArg = args.find((a) => a.startsWith("--shots="));
 const concArg = args.find((a) => a.startsWith("--concurrency="));
 const QUICK = args.includes("--quick");
+const KEY_FRAMES = args.includes("--key-frames");
 const RESUME = args.includes("--resume");
 const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) : 0.5;
 const DEFAULT_CONC = os.cpus().length <= 4 ? 1 : 2;
@@ -230,6 +231,29 @@ if (QUICK) {
     picked.push(allFrames[allFrames.length - 1]);
   }
   toRender = picked;
+} else if (KEY_FRAMES) {
+  // Fast audit mode: one key frame per shot (prefer the last resolved anchor, else the last frame).
+  // The hook shot keeps f0 plus its anchor so the 0-3s hook is still visible on the sheet.
+  const byShot = new Map();
+  for (const f of allFrames) {
+    const arr = byShot.get(f.shotId) || [];
+    arr.push(f);
+    byShot.set(f.shotId, arr);
+  }
+  const picked = [];
+  for (let i = 0; i < plan.shots.length; i++) {
+    const fr = byShot.get(plan.shots[i].shotId) || [];
+    if (!fr.length) continue;
+    if (i === 0) {
+      picked.push(fr[0]);
+      const anch = fr.find((x) => x.anchor);
+      if (anch && anch.frame !== fr[0].frame) picked.push(anch);
+    } else {
+      const anch = [...fr].reverse().find((x) => x.anchor);
+      picked.push(anch || fr[fr.length - 1]);
+    }
+  }
+  toRender = picked;
 } else if (ONLY_SHOTS) {
   toRender = allFrames.filter((x) => ONLY_SHOTS.has(x.shotId));
 }
@@ -303,7 +327,7 @@ if (renderErrors.length) {
 }
 
 // Assemble contact sheets (4 tiles per 2x2 sheet) from fresh tiles on disk
-const sheetItems = (QUICK ? toRender : allFrames)
+const sheetItems = (QUICK || KEY_FRAMES ? toRender : allFrames)
   .map((item) => {
     const fpath = path.join(outDir, `shot_${item.shotId}_f${item.frame}.png`);
     const fresh = existsSync(fpath) && statSync(fpath).mtimeMs >= dirMtimeMs - 1000;

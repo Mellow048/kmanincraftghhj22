@@ -251,7 +251,7 @@ jobs:
             echo "Reusing cached smoke audit for identical visual inputs."
             find "out/smoke/$SLUG" -type f -exec touch {} +
           else
-            node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3
+            node scripts/smoke_render.mjs "$COMP" --scale=0.5 --concurrency=3 --key-frames
           fi
           if [ "$AUDIT_ONLY" != "true" ]; then
             python3 scripts/ci_gate.py "$COMP"

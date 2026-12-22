@@ -1,0 +1,55 @@
+{
+  "film": "in-this-town-the-bell-only-rings-for-someone-coming-home",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {
+        "from": "01",
+        "mood": "town",
+        "track": "assets/music/InThisTownMusic.aac",
+        "gain": 0
+      },
+      {
+        "from": "15",
+        "mood": "sad",
+        "track": "assets/music/in_this_town_sad.m4a",
+        "loop": false,
+        "gain": -2
+      }
+    ]
+  },
+  "beds": [
+    {
+      "from": "01",
+      "to": "34",
+      "bed": "night"
+    }
+  ],
+  "sfx": [
+    {
+      "cue": "10",
+      "sfx": "pop"
+    },
+    {
+      "cue": "16",
+      "sfx": "pop"
+    },
+    {
+      "cue": "27",
+      "sfx": "bell"
+    },
+    {
+      "cue": "28",
+      "sfx": "bell"
+    },
+    {
+      "cue": "29",
+      "sfx": "pop"
+    },
+    {
+      "cue": "34",
+      "sfx": "bell"
+    }
+  ]
+}

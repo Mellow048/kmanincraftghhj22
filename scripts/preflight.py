@@ -587,7 +587,7 @@ def _extract_shot_events(sspec: dict, sid: str, shot_bounds: dict | None,
             dxz = math.hypot(float(land_pt[0]) - float(from_pt[0]), float(land_pt[2]) - float(from_pt[2]))
             dy = abs(float(from_pt[1]) - float(land_pt[1]))
             toss = it.get("toss")
-            has_toss = isinstance(toss, (int, float)) and not isinstance(toss, bool)
+            has_toss = isinstance(toss, (int, float)) and not isinstance(toss, bool) and math.isfinite(float(toss))
             moving = dxz > 0.12 or dy > 0.12 or (has_toss and float(toss) > 1)
             if moving:
                 if has_toss and float(toss) > 0:
@@ -1154,6 +1154,96 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     cues = _parse_narration(nar_p)
     if not cues:
         fail("narration.md missing or contains no `[01] ...` cues")
+    # BeatKit source-of-truth drift check: catch edits made to narration.md without rebuilding story.py!
+    _story_p = proj / "story.py"
+    if _story_p.is_file() and cues:
+        try:
+            import ast as _ast
+            _tree = _ast.parse(_story_p.read_text(encoding="utf-8"))
+            _beat_calls: list[_ast.Call] = []
+            # Prefer FILM = BeatFilm(..., beats=[...]) in exact source order; fall back to source-order NodeVisitor (never BFS ast.walk!).
+            _found_film_beats = False
+            for _stmt in _tree.body:
+                _val = _stmt.value if isinstance(_stmt, _ast.Assign) else (_stmt.value if isinstance(_stmt, _ast.AnnAssign) else None)
+                if (
+                    isinstance(_val, _ast.Call)
+                    and isinstance(_val.func, _ast.Name)
+                    and _val.func.id == "BeatFilm"
+                ):
+                    for _kw in _val.keywords:
+                        if _kw.arg == "beats" and isinstance(_kw.value, (_ast.List, _ast.Tuple)):
+                            _found_film_beats = True
+                            for _elt in _kw.value.elts:
+                                if isinstance(_elt, _ast.Call) and isinstance(_elt.func, _ast.Name) and _elt.func.id == "Beat":
+                                    _beat_calls.append(_elt)
+            if not _found_film_beats:
+                class _BeatOrderVisitor(_ast.NodeVisitor):
+                    def visit_Call(self, node: _ast.Call) -> None:
+                        if isinstance(node.func, _ast.Name) and node.func.id == "Beat":
+                            _beat_calls.append(node)
+                        self.generic_visit(node)
+                _BeatOrderVisitor().visit(_tree)
+            _story_says: list[str] = []
+            _has_dynamic_say = False
+            for _node in _beat_calls:
+                _say_node = None
+                for _kw in _node.keywords:
+                    if _kw.arg == "say":
+                        _say_node = _kw.value
+                        break
+                if _say_node is None and _node.args:
+                    _say_node = _node.args[0]
+                if _say_node is None:
+                    _has_dynamic_say = True
+                    break
+                if isinstance(_say_node, _ast.Constant) and isinstance(_say_node.value, str):
+                    _story_says.append(_say_node.value.strip())
+                else:
+                    _has_dynamic_say = True
+                    break
+            if _has_dynamic_say:
+                warn(f"STORY_PY_DRIFT check skipped for projects/{slug}/story.py (contains dynamic non-literal Beat(say=...)).")
+            elif _story_says:
+                _nar_says = [v.strip() for v in cues.values()]
+                if len(_story_says) != len(_nar_says) or any(
+                    re.sub(r"\s+", " ", a) != re.sub(r"\s+", " ", b) for a, b in zip(_story_says, _nar_says)
+                ):
+                    enforce_v3(
+                        f"STORY_PY_DRIFT: projects/{slug}/narration.md does not match projects/{slug}/story.py "
+                        f"({len(_story_says)} story beats vs {len(_nar_says)} narration lines). "
+                        f"Edit story.py and re-run `python3 scripts/beatkit.py build projects/{slug}/story.py`!"
+                    )
+        except Exception as _se:
+            warn(f"could not parse story.py for drift check: {_se}")
+    # Adjacent-cue noun contradiction guard (e.g. "torn coat" -> "no coat" with no loss verb in between)
+    _CONTRA_LOSS_RE = re.compile(
+        r"\b(?:lost|dropped|removed|took(?:\s+off)?|takes?(?:\s+off)?|gave|stolen|stole|fell\s+off|"
+        r"ripped|burned|burnt|left|sold|traded|broke|broken|gone|melted|vanished|disappeared|"
+        r"grabbed|snatched|hid|handed|passed|borrowed|lent|tossed|swapped)\b",
+        re.I,
+    )
+    _CONTRA_NOUNS = (
+        "coat", "hat", "scarf", "key", "lantern", "loaf", "bread", "lamp", "shoe", "shoes",
+        "boots", "cloak", "jacket", "mask", "umbrella", "map", "book", "bag", "ring", "flower",
+        "poppy", "sword",
+    )
+    _cue_items = list(cues.items())
+    for _ci in range(len(_cue_items) - 1):
+        _id0, _t0 = _cue_items[_ci]
+        _id1, _t1 = _cue_items[_ci + 1]
+        if _CONTRA_LOSS_RE.search(_t0) or _CONTRA_LOSS_RE.search(_t1):
+            continue
+        _l0, _l1 = _t0.lower(), _t1.lower()
+        for _cn in _CONTRA_NOUNS:
+            if (
+                re.search(rf"\b(?:a|an|her|his|my|the|torn|red|blue|old|warm)\s+(?:\w+\s+)?{_cn}\b", _l0)
+                and not re.search(rf"\b(?:no|without|never\s+had\s+a?)\s+(?:\w+\s+)?{_cn}\b", _l0)
+                and re.search(rf"\bno\s+{_cn}\b", _l1)
+            ):
+                warn(
+                    f"NARRATION_CONTRADICTION [{_id0}]->[{_id1}]: [{_id0}] mentions '{_cn}' "
+                    f"but [{_id1}] says 'no {_cn}' without a loss/removal verb in between."
+                )
     hook_fillers = 0
     total_fillers = 0
     ai_tell_hits: list[str] = []
@@ -1449,6 +1539,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
     sets_dir = proj / "sets"
     set_ids = set()
     _set_blocks: dict[str, set[str]] = {}
+    _set_sky: dict[str, str] = {}
     _set_mob_ids: dict[str, set[str]] = {}
     _spot_keys: set[str] = set()
     if (sets_dir / "spots.json").is_file():
@@ -1467,6 +1558,8 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 vd = json.loads(vf.read_text(encoding="utf-8"))
                 _set_mob_ids[sid] = {str(m["id"]) for m in (vd.get("mobs") or []) if isinstance(m, dict) and m.get("id")}
                 sky_preset = str((vd.get("sky") or {}).get("preset") or "")
+                if sky_preset:
+                    _set_sky[sid] = sky_preset
                 if sky_preset and sky_preset not in {"day", "sunset", "night", "nether", "cave", "end"}:
                     fail(f"sets/{vf.name}: invalid sky.preset '{sky_preset}' (must be one of day/sunset/night/nether/cave/end)")
                 pal = vd.get("palette") or {}
@@ -1611,35 +1704,35 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         )
                 else:
                     _seen_cast_sigs[_csig] = str(_cid_s)
-    # 1c. PROPS: the voxel PropPlacement schema is a strictObject whose `at` and `heldBy` are REQUIRED
-    # (nullable, but they must be present). A prop written as {"id","item","at"} stages as
-    # "VOXEL_SCHEMA: expected string, received undefined" only after a full CI asset run.
-    for _sid, _ss in (shots or {}).items():
-        for _pi, _pp in enumerate(_ss.get("props") or []):
-            if not isinstance(_pp, dict):
-                continue
-            # mcshort/build.py normalises props as {"at": None, "facing": 0, **p} before staging, so a
-            # HELD prop may legitimately omit `at` and a RESTING prop may omit `heldBy`. What the strict
-            # PropPlacement schema actually needs is exactly one of them - the rest is filled in.
-            # Validate the prop the way mcshort/autokey.py:690 actually stages it:
-            #   props = [{"at": None, "heldBy": None, "facing": 0, **p} for p in props]
-            # so `at` / `heldBy` / `facing` may all be omitted in autokey.json and are filled in
-            # before cast_set(). Checking the RAW dict here would flag every such prop.
-            _n = {"at": None, "heldBy": None, "facing": 0, **_pp}
-            # the zod refine: exactly one of at / heldBy is null
-            if (_n.get("at") is None) == (_n.get("heldBy") is None):
-                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' must be exactly one of placed or held "
-                     f"(at={_n.get('at')!r}, heldBy={_n.get('heldBy')!r})")
-            if not any(k in _pp for k in ("item", "block", "chest")):
-                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has none of item/block/chest — nothing to draw")
-            # PropPlacement is a z.strictObject: an unknown key is a hard VOXEL_SCHEMA error
-            # ("Unrecognized key: keys"). A prop is a static placement — animate motion with raw.items,
-            # not by keying the prop.
-            _unknown = sorted(set(_pp) - {"id", "item", "block", "chest", "open", "at", "heldBy", "facing", "scale"})
-            if _unknown:
-                fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has unknown key(s) {_unknown} — PropPlacement "
-                     f"is strict (id/item/block/chest/open/at/heldBy/facing/scale). Animate a moving prop "
-                     f"with raw.items or raw.blockfx instead of keying it")
+        # 1c. PROPS: the voxel PropPlacement schema is a strictObject whose `at` and `heldBy` are REQUIRED
+        # (nullable, but they must be present). A prop written as {"id","item","at"} stages as
+        # "VOXEL_SCHEMA: expected string, received undefined" only after a full CI asset run.
+        for _sid, _ss in (shots or {}).items():
+            for _pi, _pp in enumerate(_ss.get("props") or []):
+                if not isinstance(_pp, dict):
+                    continue
+                # mcshort/build.py normalises props as {"at": None, "facing": 0, **p} before staging, so a
+                # HELD prop may legitimately omit `at` and a RESTING prop may omit `heldBy`. What the strict
+                # PropPlacement schema actually needs is exactly one of them - the rest is filled in.
+                # Validate the prop the way mcshort/autokey.py:690 actually stages it:
+                #   props = [{"at": None, "heldBy": None, "facing": 0, **p} for p in props]
+                # so `at` / `heldBy` / `facing` may all be omitted in autokey.json and are filled in
+                # before cast_set(). Checking the RAW dict here would flag every such prop.
+                _n = {"at": None, "heldBy": None, "facing": 0, **_pp}
+                # the zod refine: exactly one of at / heldBy is null
+                if (_n.get("at") is None) == (_n.get("heldBy") is None):
+                    fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' must be exactly one of placed or held "
+                         f"(at={_n.get('at')!r}, heldBy={_n.get('heldBy')!r})")
+                if not any(k in _pp for k in ("item", "block", "chest")):
+                    fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has none of item/block/chest — nothing to draw")
+                # PropPlacement is a z.strictObject: an unknown key is a hard VOXEL_SCHEMA error
+                # ("Unrecognized key: keys"). A prop is a static placement — animate motion with raw.items,
+                # not by keying the prop.
+                _unknown = sorted(set(_pp) - {"id", "item", "block", "chest", "open", "at", "heldBy", "facing", "scale"})
+                if _unknown:
+                    fail(f"autokey shot {_sid}: prop '{_pp.get('id')}' has unknown key(s) {_unknown} — PropPlacement "
+                         f"is strict (id/item/block/chest/open/at/heldBy/facing/scale). Animate a moving prop "
+                         f"with raw.items or raw.blockfx instead of keying it")
 
         if ak.get("shader") and ak["shader"] not in VALID_SHADERS:
             fail(f"autokey.json invalid shader '{ak['shader']}' (valid: {sorted(VALID_SHADERS)})")
@@ -1995,10 +2088,56 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                     ):
                         fail(f"autokey shot {sid}: '{kind}' on non-humanoid '{afid}' (mob='{mob_type}') is not supported")
                     if kind == "carry" and not a.get("baby"):
-                        enforce(f"autokey shot {sid}: 'carry' on '{afid}' has no 'baby' id (crosses empty arms inward!) — use 'hold' + props/held instead")
+                        enforce(f"autokey shot {sid}: 'carry' on '{afid}' has no 'baby' id (crosses empty arms inward!) — use 'lift' (or 'hold' with 'item') + props/held instead")
                     if kind == "rise":
                         if not any(isinstance(t, str) and t.startswith(f"airborne:{afid}") for t in raw_tags):
                             fail(f"autokey shot {sid}: 'rise' on '{afid}' is a skydiving spin act (0.5 turns/sec) — never use 'rise' to stand a mob up off the ground (use keyframed tilt transitions)")
+                    if kind == "peek":
+                        enforce_v3(
+                            f"autokey shot {sid}: PEEK_GLOW_BAN — 'peek' on '{afid}' renders a solid neon-yellow (#ffd35a) glow proxy in itw2.ts! "
+                            "Replace with 'duck', 'crouch', or 'doubleTake'."
+                        )
+                    if kind == "fallBack" and mob_type == "villager":
+                        warn(
+                            f"autokey shot {sid}: FALLBACK_VILLAGER — 'fallBack' on villager '{afid}' stays stiff/awkward; "
+                            "use 'bed' act (f=-10, ein=0) for villagers lying flat asleep."
+                        )
+                    if kind == "bite" and mob_type != "ravager":
+                        enforce_v3(
+                            f"autokey shot {sid}: DEAD_ACT_BITE — 'bite' on '{afid}' (mob='{mob_type}') is ravager-only "
+                            "(no-op on players/villagers in raid.ts)! Use 'lift' + 'nod' for eating beats."
+                        )
+                    if kind == "hold" and not a.get("item"):
+                        enforce_v3(
+                            f"autokey shot {sid}: DEAD_ACT_HOLD — 'hold' on '{afid}' has no 'item' field "
+                            "(breaks immediately in acts.ts:611)! Use 'lift' (with props/heldBy + raw.held) instead."
+                        )
+                    if kind == "present":
+                        _pov_specs = [
+                            p for p in ((sspec.get("raw") or {}).get("pov") or [])
+                            if isinstance(p, dict) and p.get("actor")
+                        ]
+                        _is_active_pov = False
+                        for _pv in _pov_specs:
+                            if str(_pv["actor"]) != afid:
+                                continue
+                            try:
+                                _a0 = float(a.get("f", 0) or 0)
+                                _a_len = a.get("len")
+                                _a1 = _a0 + float(_a_len) if _a_len is not None else float("inf")
+                                _p0 = float(_pv["f0"]) if _pv.get("f0") is not None else 0.0
+                                _p1 = float(_pv["f1"]) if _pv.get("f1") is not None else float("inf")
+                                if _a1 >= _p0 and _a0 < _p1:
+                                    _is_active_pov = True
+                                    break
+                            except (TypeError, ValueError):
+                                _is_active_pov = True
+                                break
+                        if not _is_active_pov:
+                            enforce_v3(
+                                f"autokey shot {sid}: DEAD_ACT_PRESENT — 'present' on '{afid}' is first-person (raw.pov) only "
+                                "(no-op in 3rd-person shots or for non-POV actors per FirstPerson.ts)! Use 'reach' (with target) or 'palms' instead."
+                            )
                     if kind in ("sit", "fallBack"):
                         sitting_actors.add(afid)
 
@@ -2266,6 +2405,7 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                 ep = via[-1] if via else (fkeys[-1].get("at") if fkeys else None) or (raw_at if _is_v3(raw_at) else prev_end_pos.get(fid))
                 if _is_v3(ep):
                     next_end[fid] = [float(ep[0]), float(ep[1]), float(ep[2])]
+            _shot_prev_end_pos = dict(prev_end_pos)
             prev_end_pos = next_end
             prev_acts = acts
             prev_set_name = str(s_set)
@@ -2609,6 +2749,256 @@ def check_project(proj: Path, strict_flag: bool = False, pre_stage: bool = False
                         if not has_motion:
                             enforce(f"autokey shot {sid}: narration says '{m_wk.group(0)}' while actors stand still — add 'walk' path or movement keys!")
                         break
+                # Sky vs time-of-day contradiction check (e.g. "every single night" on sky='day')
+                _shot_sky = _set_sky.get(str(s_set or ""), "")
+                if _shot_sky == "day" and re.search(
+                    r"\b(?:every\s+(?:single\s+)?night|midnight|dark\s+night|late\s+at\s+night|tonight|pitch\s+black)\b",
+                    clow,
+                ) and not re.search(r"\b(?:day|daylight|morning|dawn|sunrise|noon|afternoon|yesterday|bright\s+sun)\b", clow):
+                    enforce_v3(
+                        f"autokey shot {sid}: SKY_TIME_MISMATCH — narration describes night (\"{cues[sid]}\") on sky='day' set '{s_set}'. "
+                        "Use a sky='night' set variant for night beats!"
+                    )
+                elif _shot_sky == "night" and re.search(
+                    r"\b(?:bright\s+sun(?:light)?|at\s+noon|midday|broad\s+daylight|every\s+morning)\b",
+                    clow,
+                ) and not re.search(r"\b(?:night|dark|midnight|evening|storm)\b", clow):
+                    warn(
+                        f"autokey shot {sid}: SKY_TIME_MISMATCH — narration describes bright daylight (\"{cues[sid]}\") on sky='night' set '{s_set}'."
+                    )
+                # Bell ringing during silent/still/slack cue (sentence-aware so contrast lines don't false-FAIL)
+                if any(isinstance(b, dict) and b.get("rings") for b in (raw.get("bells") or [])):
+                    _bell_silent_re = re.compile(
+                        r"\b(?:stays?\s+silent|stayed\s+silent|dead\s+still|goes?\s+slack|went\s+slack|"
+                        r"never\s+(?:rings?|chimes?)|doesn'?t\s+(?:ring|chime)|didn'?t\s+(?:ring|chime)|"
+                        r"nothing\s+happens|just\s+creaks?)\b|^\s*nothing\.",
+                        re.I,
+                    )
+                    _bell_pos_re = re.compile(
+                        r"\b(?:(?:finally|now|then|tonight|actually|suddenly)\s+(?:\w+\s+){0,2}(?:rings?|chimes?|tolls?)|"
+                        r"(?:rings?|chimes?|tolls?)\s+(?:out|loudly|softly|again|for\s+(?:me|her|him|us|them|everyone|someone))|"
+                        r"began\s+to\s+(?:ring|chime|sway)|begins?\s+to\s+(?:ring|chime|sway))\b",
+                        re.I,
+                    )
+                    _b_parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", str(cues[sid]).strip()) if p.strip()]
+                    _last_sil = max((i for i, p in enumerate(_b_parts) if _bell_silent_re.search(p)), default=-1)
+                    _last_pos = max((i for i, p in enumerate(_b_parts) if _bell_pos_re.search(p)), default=-1)
+                    if _last_sil >= 0 and _last_sil >= _last_pos:
+                        enforce_v3(
+                            f"autokey shot {sid}: BELL_SILENCE_MISMATCH — narration says bell is silent/still/slack (\"{cues[sid]}\"), "
+                            "but raw.bells has non-empty rings! Set \"rings\": [] (or ring_bell(..., silent=True))."
+                        )
+            # Actor-on-actor overlap & telekinetic handoff/pickup distance checks (work for BeatKit AND handcrafted build_autokey.py)
+            def _safe_int_val(_v, _default: int) -> int:
+                if _v is None or isinstance(_v, bool):
+                    return _default
+                try:
+                    return int(_v)
+                except (TypeError, ValueError, OverflowError):
+                    return _default
+
+            def _resolve_ref_pt(_pt, _fid: str) -> list[float] | None:
+                if _pt == "prev":
+                    return list(_shot_prev_end_pos[_fid]) if _fid in _shot_prev_end_pos else None
+                if _is_v3(_pt) and all(not isinstance(v, bool) and math.isfinite(float(v)) for v in _pt):
+                    return [float(_pt[0]), float(_pt[1]), float(_pt[2])]
+                return None
+
+            # Match mcshort/autokey.py precedence strictly: walk.via > keys > at (never mix stale `at` onto walk/keys).
+            def _winning_path_pts(_fs: dict, _fid: str) -> list[list[float]]:
+                _via = (_fs.get("walk") or {}).get("via") or []
+                if _via:
+                    _pts: list[list[float]] = []
+                    for _vp in _via:
+                        _rp = _resolve_ref_pt(_vp, _fid)
+                        if _rp is None:
+                            return []
+                        _pts.append(_rp)
+                    return _pts
+                _keys = _fs.get("keys") or []
+                if _keys:
+                    _kpts: list[list[float]] = []
+                    for _kr in _keys:
+                        if isinstance(_kr, dict):
+                            _rp = _resolve_ref_pt(_kr.get("at"), _fid)
+                            if _rp is not None:
+                                _kpts.append(_rp)
+                    if _kpts:
+                        return _kpts
+                _at_rp = _resolve_ref_pt(_fs.get("at"), _fid)
+                return [_at_rp] if _at_rp is not None else []
+
+            def _pos_at_pickup_frame(_fs: dict, _fid: str, _f_tok) -> list[float] | None:
+                if not isinstance(_f_tok, int) or isinstance(_f_tok, bool):
+                    return None
+                _w = _fs.get("walk")
+                if isinstance(_w, dict) and (_w.get("via") or []):
+                    _wpts = _winning_path_pts(_fs, _fid)
+                    _st = _w.get("start", 0)
+                    _spd = _w.get("speed", 0.12)
+                    if (
+                        len(_wpts) >= 2
+                        and isinstance(_st, int) and not isinstance(_st, bool)
+                        and isinstance(_spd, (int, float)) and not isinstance(_spd, bool)
+                        and math.isfinite(float(_spd)) and float(_spd) > 0.0
+                    ):
+                        if _f_tok <= _st:
+                            return list(_wpts[0])
+                        _rem = float(_f_tok - _st) * float(_spd)
+                        for _pa, _pb in zip(_wpts, _wpts[1:]):
+                            _seg_len = math.hypot(_pb[0] - _pa[0], _pb[2] - _pa[2])
+                            if _seg_len <= 1e-9:
+                                continue
+                            if _rem <= _seg_len:
+                                _t = _rem / _seg_len
+                                return [_pa[0] + (_pb[0] - _pa[0]) * _t, _pa[1] + (_pb[1] - _pa[1]) * _t, _pa[2] + (_pb[2] - _pa[2]) * _t]
+                            _rem -= _seg_len
+                        return list(_wpts[-1])
+                    return None
+                _keys = _fs.get("keys") or []
+                if _keys:
+                    _num_k: list[tuple[int, list[float]]] = []
+                    _has_non_num = False
+                    for _kr in _keys:
+                        if not isinstance(_kr, dict):
+                            continue
+                        _kf = _kr.get("f")
+                        if isinstance(_kf, int) and not isinstance(_kf, bool):
+                            _rp = _resolve_ref_pt(_kr.get("at"), _fid)
+                            if _rp is not None:
+                                _num_k.append((_kf, _rp))
+                        else:
+                            _has_non_num = True
+                    if _num_k:
+                        _num_k.sort(key=lambda _x: _x[0])
+                        if _f_tok <= _num_k[0][0]:
+                            return list(_num_k[0][1])
+                        for (_fa, _pa), (_fb, _pb) in zip(_num_k, _num_k[1:]):
+                            if _f_tok <= _fb:
+                                if _fb == _fa:
+                                    return list(_pb)
+                                _t = (_f_tok - _fa) / float(_fb - _fa)
+                                return [_pa[0] + (_pb[0] - _pa[0]) * _t, _pa[1] + (_pb[1] - _pa[1]) * _t, _pa[2] + (_pb[2] - _pa[2]) * _t]
+                        if not _has_non_num:
+                            return list(_num_k[-1][1])
+                return None
+
+            _init_pos: dict[str, list[float]] = {}
+            _end_pos_ov: dict[str, list[float]] = {}
+            _actor_paths: dict[str, list[list[float]]] = {}
+            for _fid_o, _fs_o in figs.items():
+                if not isinstance(_fs_o, dict) or _fs_o.get("hidden") or _fs_o.get("ride"):
+                    continue
+                _pts_o = _winning_path_pts(_fs_o, _fid_o)
+                if _pts_o:
+                    _actor_paths[_fid_o] = _pts_o
+                    _init_pos[_fid_o] = list(_pts_o[0])
+                    _end_pos_ov[_fid_o] = list(_pts_o[-1])
+            if "allow_overlap" not in raw_tags:
+                _carried_ids = {
+                    str(a.get("baby"))
+                    for alist in acts.values()
+                    for a in (alist or [])
+                    if isinstance(a, dict) and a.get("kind") == "carry" and a.get("baby")
+                }
+                _pos_ids = sorted(k for k in _init_pos if k not in _carried_ids)
+                for _i1 in range(len(_pos_ids)):
+                    for _i2 in range(_i1 + 1, len(_pos_ids)):
+                        _a1, _a2 = _pos_ids[_i1], _pos_ids[_i2]
+                        _q1, _q2 = _init_pos[_a1], _init_pos[_a2]
+                        _dxz = ((_q1[0] - _q2[0]) ** 2 + (_q1[2] - _q2[2]) ** 2) ** 0.5
+                        if _dxz < 0.35 and abs(_q1[1] - _q2[1]) < 1.0:
+                            enforce_v3(
+                                f"autokey shot {sid}: ACTOR_OVERLAP — '{_a1}' at {[round(v, 2) for v in _q1]} "
+                                f"and '{_a2}' at {[round(v, 2) for v in _q2]} overlap ({_dxz:.2f}m apart)! "
+                                "Space actors >=1.2m apart (or tag 'allow_overlap' for an intentional hug)."
+                            )
+                        else:
+                            _e1, _e2 = _end_pos_ov[_a1], _end_pos_ov[_a2]
+                            _edxz = ((_e1[0] - _e2[0]) ** 2 + (_e1[2] - _e2[2]) ** 2) ** 0.5
+                            if _edxz < 0.35 and abs(_e1[1] - _e2[1]) < 1.0:
+                                enforce_v3(
+                                    f"autokey shot {sid}: ACTOR_OVERLAP_END — '{_a1}' and '{_a2}' end their move "
+                                    f"overlapping at {[round(v, 2) for v in _e1]} vs {[round(v, 2) for v in _e2]} ({_edxz:.2f}m apart)!"
+                                )
+            for _it_h in (raw.get("items") or []):
+                if not isinstance(_it_h, dict):
+                    continue
+                _pk_h = _it_h.get("pickup")
+                if not (isinstance(_pk_h, dict) and _pk_h.get("by")):
+                    continue
+                _toss_i = _safe_int_val(_it_h.get("toss"), 0)
+                _pk_len_i = _safe_int_val(_pk_h.get("len"), 99)
+                _is_handoff_shape = (
+                    _is_v3(_it_h.get("from"))
+                    and _it_h.get("from") == _it_h.get("land")
+                    and _toss_i == 1
+                    and 0 <= _pk_len_i <= 6
+                )
+                _recv = str(_pk_h["by"])
+                _handled_handoff = False
+                if _is_handoff_shape:
+                    _fp = _it_h["from"]
+                    # Only treat as a giver->receiver handoff when `from` actually sits near another active actor (at start OR end).
+                    _has_giver = any(
+                        _oid != _recv and min(
+                            ((_init_pos.get(_oid, _op)[0] - _fp[0]) ** 2 + (_init_pos.get(_oid, _op)[2] - _fp[2]) ** 2) ** 0.5,
+                            ((_op[0] - _fp[0]) ** 2 + (_op[2] - _fp[2]) ** 2) ** 0.5,
+                        ) <= 0.8
+                        for _oid, _op in _end_pos_ov.items()
+                    )
+                    if _has_giver:
+                        _handled_handoff = True
+                        _rp0 = _init_pos.get(_recv)
+                        _rp1 = _end_pos_ov.get(_recv)
+                        _dists = [
+                            ((_rp[0] - _fp[0]) ** 2 + (_rp[2] - _fp[2]) ** 2) ** 0.5
+                            for _rp in (_rp0, _rp1) if _rp is not None
+                        ]
+                        if _dists and min(_dists) > 3.2:
+                            _hd = min(_dists)
+                            enforce_v3(
+                                f"autokey shot {sid}: HANDOFF_TOO_FAR — '{_it_h.get('item')}' handoff to '{_recv}' spans {_hd:.1f}m (>3.2m arm reach)! "
+                                "Move giver and receiver ~1.6-2.0m apart before handing items."
+                            )
+                if not _handled_handoff:
+                    _pk_pt = _resolve_ref_pt(_it_h.get("land"), _recv) or _resolve_ref_pt(_it_h.get("from"), _recv)
+                    if _pk_pt is None and _is_v3(_it_h.get("cell")):
+                        _cp_r = _resolve_ref_pt(_it_h.get("cell"), _recv)
+                        if _cp_r is not None:
+                            _pk_pt = [_cp_r[0] + 0.5, _cp_r[1], _cp_r[2] + 0.5]
+                    if _pk_pt is None or _recv not in _actor_paths:
+                        continue
+                    _fs_recv = figs.get(_recv) if isinstance(figs.get(_recv), dict) else {}
+                    _at_pk = _pos_at_pickup_frame(_fs_recv, _recv, _pk_h.get("f"))
+                    _path_pts = [_at_pk] if _at_pk is not None else _actor_paths[_recv]
+                    _segs = [(_path_pts[0], _path_pts[0])] if len(_path_pts) == 1 else list(zip(_path_pts, _path_pts[1:]))
+                    _best_score = float("inf")
+                    _best_dxz = float("inf")
+                    _best_dy = float("inf")
+                    for _pa, _pb in _segs:
+                        _sdx, _sdy, _sdz = _pb[0] - _pa[0], _pb[1] - _pa[1], _pb[2] - _pa[2]
+                        _sden = _sdx * _sdx + _sdz * _sdz
+                        if _sden <= 1e-9:
+                            _st = max(0.0, min(1.0, (_pk_pt[1] - _pa[1]) / _sdy)) if abs(_sdy) > 1e-9 else 0.0
+                        else:
+                            _st = max(0.0, min(1.0, ((_pk_pt[0] - _pa[0]) * _sdx + (_pk_pt[2] - _pa[2]) * _sdz) / _sden))
+                        _qx, _qy, _qz = _pa[0] + _st * _sdx, _pa[1] + _st * _sdy, _pa[2] + _st * _sdz
+                        _dxz_p = math.hypot(_pk_pt[0] - _qx, _pk_pt[2] - _qz)
+                        _dy_p = abs(_pk_pt[1] - _qy)
+                        _score = max(_dxz_p / 3.2, _dy_p / 3.5)
+                        if _score < _best_score:
+                            _best_score, _best_dxz, _best_dy = _score, _dxz_p, _dy_p
+                    if _best_dxz > 3.2:
+                        enforce_v3(
+                            f"autokey shot {sid}: PICKUP_TOO_FAR — '{_it_h.get('item')}' pickup by '{_recv}' spans {_best_dxz:.1f}m (>3.2m arm reach)! "
+                            "Walk the actor within ~1.6-2.0m of the prop (or place the prop beside the actor) before picking it up."
+                        )
+                    elif _best_dy > 3.5:
+                        enforce_v3(
+                            f"autokey shot {sid}: PICKUP_TOO_FAR — '{_it_h.get('item')}' pickup by '{_recv}' spans {_best_dy:.1f}m vertically (>3.5m vertical reach)! "
+                            "Place the prop within arm height of the actor before picking it up."
+                        )
             established_leads |= {fid for fid, fv in figs.items() if not (fv or {}).get("hidden")}
 
         if len(shots) >= 12 and len(seen_zones) <= 2:
@@ -3180,6 +3570,20 @@ def main() -> int:
     for f in all_fails:
         print(f, file=sys.stderr)
     print(f"preflight: {len(targets)} project(s), {len(all_fails)} FAIL, {len(all_warns)} WARN")
+    if len(targets) == 1:
+        _t = targets[0]
+        if all_fails:
+            print(f"NEXT: Fix every FAIL above (edit story.py & rebuild if present), then RE-RUN `python3 scripts/preflight.py {_t.name} --strict`.")
+        else:
+            _comp = _t.name
+            _pj = _t / "anim" / "project.json"
+            if _pj.is_file():
+                try:
+                    _comp = json.loads(_pj.read_text(encoding="utf-8")).get("comp") or _comp
+                except Exception:
+                    pass
+            print(f"NEXT: Run `python3 scripts/test_direction.py && npm run typecheck`, then push to main and dispatch CI smoke audit (0 NIM RPM):")
+            print(f"  gh workflow run render-chunked-tts.yml --ref main -f slug={_t.name} -f composition={_comp} -f engine=edge -f audit_only=true")
     return 1 if all_fails else 0
 
 

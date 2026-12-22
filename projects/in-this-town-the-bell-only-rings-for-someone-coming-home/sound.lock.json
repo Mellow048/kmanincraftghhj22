@@ -1,0 +1,104 @@
+{
+  "tool": "scripts/sound.py v1",
+  "film": "in-this-town-the-bell-only-rings-for-someone-coming-home",
+  "mix": "projects/in-this-town-the-bell-only-rings-for-someone-coming-home/audio/mix.mp3",
+  "seconds": 87.1667,
+  "built_from": {
+    "timing.json": "3bf660a07a881ac0c18275f599231fc66612f7e2",
+    "sound.json": "60d9fe998bfeb9c34c2066b423bd9208bd3af971",
+    "narration.mp3": "ead3ba1f2152ea27366ff67239b654d0fb67d50c"
+  },
+  "mix_sha1": "47534ebb6380760f5db4fe760e07d9abbe890128",
+  "music_sections": [
+    {
+      "from": "01",
+      "mood": "town",
+      "at": 0.0,
+      "track": "assets/music/InThisTownMusic.aac"
+    },
+    {
+      "from": "15",
+      "mood": "sad",
+      "at": 35.67,
+      "track": "assets/music/in_this_town_sad.m4a"
+    }
+  ],
+  "music_file": {
+    "path": "assets/music/InThisTownMusic.aac",
+    "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+  },
+  "music_files": [
+    {
+      "path": "assets/music/InThisTownMusic.aac",
+      "sha1": "ac78c0596b68de45928fe2e3eb7d6179c70a8b8d"
+    },
+    {
+      "path": "assets/music/in_this_town_sad.m4a",
+      "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
+    }
+  ],
+  "beds": 1,
+  "measured": {
+    "musicUnderVoiceDb": 17.9,
+    "secondsWithoutMusic": 13.0,
+    "bedsUnderVoiceDb": 27.0,
+    "sfx": 6,
+    "sfxPerMinute": 4.1,
+    "sfxKinds": 2,
+    "longestGapSeconds": 27.3,
+    "longestGapAt": 38.4,
+    "sfxBuried": 0,
+    "voiceOverRestMedianDb": 17.6,
+    "voiceOverRestWorstDb": 7.4,
+    "voiceOverRestWorst": [
+      {
+        "db": 7.4,
+        "t": 69.4,
+        "cue": "28",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 7.8,
+        "t": 4.1,
+        "cue": "02",
+        "sounding": []
+      },
+      {
+        "db": 8.8,
+        "t": 66.0,
+        "cue": "27",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 9.0,
+        "t": 84.5,
+        "cue": "33",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 10.2,
+        "t": 85.2,
+        "cue": "34",
+        "sounding": [
+          "bell"
+        ]
+      },
+      {
+        "db": 10.6,
+        "t": 32.4,
+        "cue": "13",
+        "sounding": []
+      }
+    ],
+    "lufs": -14.8,
+    "truePeakDb": -2.3,
+    "limiterMaxDb": 0.2
+  },
+  "failures": []
+}

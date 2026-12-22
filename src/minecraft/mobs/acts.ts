@@ -325,11 +325,19 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
   const plus = (c: Ch, v: number[], w: number) => { if (w <= 0) return; for (let i = 0; i < 4; i++) ch[c][i] += v[i] * w; chW[c] = Math.max(chW[c], Math.min(1, w)); };
   const B = o.body;
   const body = (dy: number, pitch: number, roll = 0, yaw = 0, fwd = 0, lat = 0) => { B.dy += dy; B.pitch += pitch; B.roll += roll; B.yaw += yaw; B.fwd += fwd; B.lat = (B.lat ?? 0) + lat; };
+  // Never double-subtract hip drops when two squat/crouch/duck acts overlap (e.g. crouchRun -> duck handoff!)
+  let squatDy = 0;
+  const addSquatDy = (dy: number) => {
+    if (dy < squatDy) {
+      B.dy += dy - squatDy;
+      squatDy = dy;
+    }
+  };
   /** a squat with the feet planted: thighs forward by a, knees 2a, hips drop 0.75 (1 - cos a); weight k */
   const squat = (a: number, k: number) => {
     if (k <= 0) return;
     set("rl", [-a, 0.05, 0.04, 2 * a], Math.min(1, k * 3)); set("ll", [-a, -0.05, -0.04, 2 * a], Math.min(1, k * 3));
-    body(-HIP * (1 - Math.cos(a)) * Math.min(1, k * 3), 0);
+    addSquatDy(-HIP * (1 - Math.cos(a)) * Math.min(1, k * 3));
   };
   /** the seated pose (k = 0 standing .. 1 sitting) through a squat on the way down */
   const SIT_LEGS = -Math.PI / 2;
@@ -970,7 +978,8 @@ export const actOffsets = (acts: Act[] | undefined, frame: number, at: THREE.Vec
         const c = a.crouch ?? 1, A = 1.05 * c, ph = t * 0.9;
         set("rl", [-A + 0.35 * Math.sin(ph), 0, 0.05, 2 * A - 0.3 + 0.35 * Math.max(0, Math.cos(ph))], w);
         set("ll", [-A + 0.35 * Math.sin(ph + Math.PI), 0, -0.05, 2 * A - 0.3 + 0.35 * Math.max(0, Math.cos(ph + Math.PI))], w);
-        body((-HIP * (1 - Math.cos(A)) + 0.02 * Math.abs(Math.sin(ph))) * w, 0.6 * c * w);
+        addSquatDy(-HIP * (1 - Math.cos(A)) * w);
+        body(0.02 * Math.abs(Math.sin(ph)) * w, 0.6 * c * w);
         set("r", [-0.9 + 0.25 * Math.sin(ph + Math.PI), 0, 0.15, -1.2], w); set("l", mir([-0.9 + 0.25 * Math.sin(ph), 0, 0.15, -1.2]), w);
         o.head[1] += -0.45 * c * w;
         break;

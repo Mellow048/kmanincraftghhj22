@@ -21,6 +21,8 @@
     "build:short": "python3 scripts/mcshort/build.py",
     "stage": "python3 scripts/stage_composition.py",
     "preflight": "python3 scripts/preflight.py",
+    "tester": "python3 scripts/tester.py",
+    "tester:rigs": "node tools/tester/build_rigs.mjs",
     "worker": "python3 scripts/nim_worker.py",
     "test:direction": "python3 scripts/test_direction.py",
     "smoke": "node scripts/smoke_render.mjs",

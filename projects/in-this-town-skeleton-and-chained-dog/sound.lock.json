@@ -2,13 +2,13 @@
   "tool": "scripts/sound.py v1",
   "film": "in-this-town-skeleton-and-chained-dog",
   "mix": "projects/in-this-town-skeleton-and-chained-dog/audio/mix.mp3",
-  "seconds": 82.0,
+  "seconds": 87.2333,
   "built_from": {
-    "timing.json": "1e506585f872a274369cced76998682352e43e2c",
-    "sound.json": "9b941ab8cac1e366343df4c6de842ea26d5e2462",
-    "narration.mp3": "73e4560b5c451ac4d02f3d5bdc1aeb896995a00b"
+    "timing.json": "a04c0615a623c924d1c68b5083a1a0a49fbbe4cf",
+    "sound.json": "fa659c8dc85ff08672247cf2420850524b193033",
+    "narration.mp3": "b2f6f7c1b58508ec5c270ecb38278d4b37836ab2"
   },
-  "mix_sha1": "f3d6ea90ffedd2bf075e293a5e6dee90a2fcafab",
+  "mix_sha1": "198978a576104414d8dff8916d4876ca4b3310e5",
   "music_sections": [
     {
       "from": "01",
@@ -19,25 +19,25 @@
     {
       "from": "09",
       "mood": "sad",
-      "at": 17.83,
+      "at": 17.87,
       "track": "assets/music/in_this_town_sad.m4a"
     },
     {
       "from": "15",
       "mood": "town",
-      "at": 32.03,
+      "at": 32.1,
       "track": "assets/music/InThisTownMusic.aac"
     },
     {
       "from": "23",
       "mood": "tense",
-      "at": 50.33,
+      "at": 50.4,
       "track": "assets/music/InThisTownMusic.aac"
     },
     {
       "from": "32",
       "mood": "sad",
-      "at": 71.17,
+      "at": 71.27,
       "track": "assets/music/in_this_town_sad.m4a"
     }
   ],
@@ -55,69 +55,66 @@
       "sha1": "d42b4f65bcd6b5ce4a72f8229e28f531f6d767f4"
     }
   ],
-  "beds": 4,
+  "beds": 5,
   "measured": {
-    "musicUnderVoiceDb": 18.8,
-    "secondsWithoutMusic": 0.4,
+    "musicUnderVoiceDb": 14.8,
+    "secondsWithoutMusic": 0.3,
     "bedsUnderVoiceDb": 26.0,
-    "sfx": 15,
-    "sfxPerMinute": 11.0,
+    "sfx": 24,
+    "sfxPerMinute": 16.5,
     "sfxKinds": 11,
-    "longestGapSeconds": 13.9,
-    "longestGapAt": 34.1,
+    "longestGapSeconds": 12.8,
+    "longestGapAt": 0.0,
     "sfxBuried": 0,
-    "voiceOverRestMedianDb": 18.0,
-    "voiceOverRestWorstDb": 9.0,
+    "voiceOverRestMedianDb": 14.4,
+    "voiceOverRestWorstDb": 5.1,
     "voiceOverRestWorst": [
       {
-        "db": 9.0,
-        "t": 31.4,
+        "db": 5.1,
+        "t": 7.0,
+        "cue": "03",
+        "sounding": []
+      },
+      {
+        "db": 5.2,
+        "t": 31.7,
         "cue": "14",
         "sounding": [
           "sparkle"
         ]
       },
       {
-        "db": 10.1,
-        "t": 80.6,
-        "cue": "35",
+        "db": 6.2,
+        "t": 36.2,
+        "cue": "16",
+        "sounding": []
+      },
+      {
+        "db": 7.4,
+        "t": 84.7,
+        "cue": "40",
         "sounding": [
-          "chime"
+          "sparkle"
         ]
       },
       {
-        "db": 10.9,
-        "t": 47.8,
-        "cue": "21",
-        "sounding": [
-          "drop"
-        ]
-      },
-      {
-        "db": 11.0,
+        "db": 7.9,
         "t": 4.1,
         "cue": "02",
         "sounding": []
       },
       {
-        "db": 11.0,
-        "t": 9.4,
-        "cue": "04",
-        "sounding": []
-      },
-      {
-        "db": 11.4,
-        "t": 13.2,
-        "cue": "06",
+        "db": 8.2,
+        "t": 68.6,
+        "cue": "30",
         "sounding": [
-          "hit",
-          "thud"
+          "pop"
         ]
       }
     ],
     "lufs": -14.7,
-    "truePeakDb": -2.4,
-    "limiterMaxDb": 0.0
+    "truePeakDb": -2.2,
+    "limiterMaxDb": 0.8
   },
   "failures": []
 }

@@ -46,6 +46,8 @@ npm run check:itt -- projects/<slug>/narration.md
 python3 scripts/test_direction.py
 npm run typecheck
 python3 scripts/preflight.py <slug> --strict
+npm run tester -- <slug> --copy --raw --build-only   # duplicate clean master tester.html -> gitignored tester-<slug>.html with short embedded (works via file://)
+npm run tester -- <slug> --copy                      # same, plus launch local HTTP server (auto-port, isolated localStorage, textures + mix.mp3)
 npm run ship -- <CompId>   # once staged + smoke audit + review.md exist
 
 # Plan-first mini-worker (0-RPM status check + fallback exit 4 = do it yourself)
@@ -75,3 +77,4 @@ For rendering, push to `main` and dispatch `.github/workflows/render-chunked-tts
 | Pre-render Qwen critic / `CRITIC_OFFLINE` outage fallback | [docs/AUTONOMOUS-BASELINE-GUIDE.md](docs/AUTONOMOUS-BASELINE-GUIDE.md), `scripts/nim_critic.py` |
 | Mini-worker usage & RPM limits | [skills/mini-worker/SKILL.md](skills/mini-worker/SKILL.md), [DIRECTOR-WORKER-WORKFLOW.md](docs/retention/DIRECTOR-WORKER-WORKFLOW.md) |
 | Final QA before shipping | [FINAL_QUALITY_ASSURANCE.md](standards/FINAL_QUALITY_ASSURANCE.md) |
+| Instant 3D pre-flight tester & Mini Editor (2–4 parallel sessions) | Keep [tools/tester/tester.html](tools/tester/tester.html) clean; run `npm run tester -- <slug> --copy --raw --build-only` to generate standalone `tester-<slug>.html` with real rigs, bone posing (`P`), templates (`+`), revert-on-scrub keying (`K`), and `editor_patch.json` export (`E`) ([scripts/tester.py](scripts/tester.py); re-bundle rigs via `npm run tester:rigs`) |

@@ -3132,6 +3132,906 @@ def fixture_round4_review_fixes(tmp: Path) -> None:
     _report("preflight_missing_autokey_no_unbound_local_error", pf_ok)
 
 
+def fixture_framework_anti_mismatch_upgrades(tmp: Path) -> None:
+    """Verify homograph noun disambiguation, INVALID_AT_WORD, BELL_SILENCE_MISMATCH, SKY_TIME_MISMATCH,
+    NARRATION_CONTRADICTION, RAIN_MISSING, REPEAT_ACTION_SPAM, BeatKit crowd spacing/handoff reach/near bell/
+    in-hand held props/somber walk/word-boundary card, door_open_peek zero yellow peek, preflight O(N) &
+    ACTOR_OVERLAP/HANDOFF_TOO_FAR/STORY_PY_DRIFT/PEEK_GLOW_BAN, and ship_check DRAFT review blocking."""
+    import math as _math
+    import beatkit
+    import preflight
+    import ship_check
+    from prefabs import door_open_peek
+
+    # 1. Homograph verbs/adjectives do NOT falsely require visible_ring/visible_rose_bush/visible_swing/visible_paintbrush/visible_key
+    homo_film = beatkit.BeatFilm(
+        title="Homograph Check",
+        topic="in-this-town",
+        premise="A bell rings at dawn when the sun rose.",
+        cost_act="She pulled the bell rope outside.",
+        payoff="The bell rings out over the town.",
+        cast={"hero": "itt_hero"},
+        scenes={"sq": beatkit.SceneSpec("organic_village", sky="day"), "po": beatkit.SceneSpec("town_porch", sky="day")},
+        setup_payoff=[("bell", "dawn"), ("door", "home")],
+        beats=[
+            beatkit.Beat("In this town, the bell only rings for travelers.", "sq", beatkit.ring_bell("hero")),
+            beatkit.Beat("The sun rose slowly over the hill.", "sq", beatkit.react("hero", "look_up")),
+            beatkit.Beat("The door swings open wide in the breeze.", "po", beatkit.open_door("hero")),
+            beatkit.Beat("I brushed past the wall on a key moment.", "po", beatkit.walk("hero", dst="center")),
+            beatkit.Beat("I held a gold ring in my hand.", "po", beatkit.react("hero", "hold_close"), props=["ring"]),
+            beatkit.Beat("I saw a rose by the well.", "sq", beatkit.react("hero", "happy"), props=["rose"]),
+        ],
+    )
+    herrs, _ = beatkit.validate_film(homo_film)
+    _report("beatkit_homographs_no_false_positive_nouns", not herrs, f"errs={herrs}")
+
+    # Real noun 'ring' / 'rose' still required when NOT a verb!
+    req_film = beatkit.BeatFilm(
+        title="Real Noun Req",
+        topic="in-this-town",
+        premise="A ring and rose matter.",
+        cost_act="She hides the ring.",
+        payoff="She keeps the rose.",
+        cast={"hero": "itt_hero"},
+        scenes={"sq": beatkit.SceneSpec("organic_village", sky="day"), "po": beatkit.SceneSpec("town_porch", sky="day")},
+        setup_payoff=[("ring", "hand"), ("rose", "well")],
+        beats=[
+            beatkit.Beat("In this town, a gold ring never lies.", "sq", beatkit.react("hero", "wave")),
+            beatkit.Beat("She picked a red rose.", "po", beatkit.react("hero", "nod")),
+            beatkit.Beat("She saw the ring.", "sq", beatkit.react("hero", "sad")),
+        ],
+    )
+    rerrs, _ = beatkit.validate_film(req_film)
+    _report(
+        "beatkit_real_ring_and_rose_nouns_still_required",
+        any("MISSING_VISUAL_NOUN 'ring'" in e for e in rerrs) and any("MISSING_VISUAL_NOUN 'rose'" in e for e in rerrs),
+        f"errs={rerrs}",
+    )
+
+    # 2. INVALID_AT_WORD, BELL_SILENCE_MISMATCH, SKY_TIME_MISMATCH, NARRATION_CONTRADICTION, RAIN_MISSING, REPEAT_ACTION_SPAM
+    bad_meta = beatkit.BeatFilm(
+        title="Meta Bugs",
+        topic="in-this-town",
+        premise="A silent bell at night.",
+        cost_act="She grabs a loaf.",
+        payoff="It rings.",
+        cast={"hero": "itt_hero"},
+        scenes={"day_sq": beatkit.SceneSpec("organic_village", sky="day"), "po": beatkit.SceneSpec("town_porch", sky="night")},
+        setup_payoff=[("bell", "rings"), ("loaf", "shared")],
+        beats=[
+            beatkit.Beat("In this town, the bell stays silent.", "day_sq", beatkit.ring_bell("hero")),
+            beatkit.Beat("So every single night, the bell stays silent.", "day_sq", beatkit.ring_bell("hero")),
+            beatkit.Beat("I grabbed a warm loaf from the oven.", "day_sq", beatkit.pickup("hero", "loaf", at="bread"), props=["bread"]),
+            beatkit.Beat("A girl in a torn coat waited outside.", "po", beatkit.react("hero", "worried")),
+            beatkit.Beat("She had no coat in the pouring rain.", "po", beatkit.react("hero", "sad")),
+            beatkit.Beat("I rang the bell again.", "day_sq", beatkit.ring_bell("hero")),
+            beatkit.Beat("The bell swung again.", "day_sq", beatkit.ring_bell("hero")),
+            beatkit.Beat("The bell echoed again.", "day_sq", beatkit.ring_bell("hero")),
+        ],
+    )
+    merrs, mwarns = beatkit.validate_film(bad_meta)
+    me_j, mw_j = "\n".join(merrs), "\n".join(mwarns)
+    _report(
+        "beatkit_catches_at_word_silence_sky_contra_rain_spam",
+        all(k in me_j for k in ("BELL_SILENCE_MISMATCH", "SKY_TIME_MISMATCH", "INVALID_AT_WORD 'bread'"))
+        and 'Did you mean at="loaf"?' in me_j
+        and all(k in mw_j for k in ("NARRATION_CONTRADICTION", "RAIN_MISSING", "REPEAT_ACTION_SPAM")),
+        f"errs={merrs}\nwarns={mwarns}",
+    )
+
+    # Reverse alias suggestions for INVALID_AT_WORD (including underscore canonicals & PROP_BUILDER_MAP siblings)
+    at_alias_film = beatkit.BeatFilm(
+        title="At Alias Hints",
+        topic="in-this-town",
+        premise="Aliases guide weak models.",
+        cost_act="She drops the sword.",
+        payoff="She keeps the poppy.",
+        cast={"hero": "itt_hero"},
+        scenes={"a": beatkit.SceneSpec("organic_village", sky="day")},
+        setup_payoff=[("sword", "poppy"), ("frame", "soup")],
+        beats=[
+            beatkit.Beat("In this town, she drew a sword.", "a", beatkit.pickup("hero", "sword", at="@iron_sword")),
+            beatkit.Beat("I picked a bright poppy.", "a", beatkit.pickup("hero", "poppy", at="flower")),
+            beatkit.Beat("I hung a frame beside a photo.", "a", beatkit.pickup("hero", "letter", at="picture"), props=["frame"]),
+            beatkit.Beat("I ate hot soup alone.", "a", beatkit.pickup("hero", "bread", at="missing"), props=["bread"]),
+            beatkit.Beat("She lifted a loaf in silence.", "a", beatkit.pickup("hero", "loaf", at="bread+2")),
+            beatkit.Beat("Two warm loaves cooled nearby.", "a", beatkit.pickup("hero", "bread", at="bread")),
+            beatkit.Beat("Red poppies bloomed outside.", "a", beatkit.pickup("hero", "flower", at="flower")),
+            beatkit.Beat("More poppies lined the path.", "a", beatkit.pickup("hero", "poppy", at="poppy")),
+        ],
+    )
+    aa_errs, _ = beatkit.validate_film(at_alias_film)
+    aa_by_bid = {e[:4]: e for e in aa_errs if "INVALID_AT_WORD" in e}
+    _report(
+        "beatkit_invalid_at_word_suggests_spoken_aliases",
+        'Did you mean at="sword"?' in aa_by_bid.get("[01]", "")
+        and 'Did you mean at="poppy"?' in aa_by_bid.get("[02]", "")
+        and 'Did you mean at="frame" or at="photo"?' in aa_by_bid.get("[03]", "")
+        and "Did you mean" not in aa_by_bid.get("[04]", "")
+        and 'Did you mean at="loaf"?' in aa_by_bid.get("[05]", "")
+        and 'Did you mean at="loaves"?' in aa_by_bid.get("[06]", "")
+        and 'Did you mean at="poppies"?' in aa_by_bid.get("[07]", "")
+        and 'Did you mean at="poppies"?' in aa_by_bid.get("[08]", ""),
+        f"aa_errs={aa_errs}",
+    )
+
+    # Contradiction skipped when a loss verb ("lost") bridges the beats
+    loss_film = beatkit.BeatFilm(
+        title="Loss OK",
+        topic="in-this-town",
+        premise="A coat lost in storm.",
+        cost_act="She gave her coat.",
+        payoff="She gets a new one.",
+        cast={"hero": "itt_hero"},
+        scenes={"a": beatkit.SceneSpec("organic_village"), "b": beatkit.SceneSpec("town_porch", sky="night")},
+        setup_payoff=[("coat", "warm"), ("rain", "calm")],
+        beats=[
+            beatkit.Beat("In this town, she wore a torn coat.", "a", beatkit.react("hero", "wave")),
+            beatkit.Beat("She lost it, so now she has no coat.", "b", beatkit.react("hero", "sad")),
+            beatkit.Beat("We shared warmth indoors.", "a", beatkit.react("hero", "happy")),
+        ],
+    )
+    _le, lw = beatkit.validate_film(loss_film)
+    _report("beatkit_contradiction_allows_loss_verb", not any("NARRATION_CONTRADICTION" in w for w in lw), str(lw))
+
+    # 3. BeatKit compilation: 7-actor crowd zero overlap, bell near hero + silent rings=[], handoff <= 2.2m,
+    #    held item in hand (ZERO dead hold/bite/present!), somber walk has no bounce, word-boundary card truncation
+    crowd_film = beatkit.BeatFilm(
+        title="Crowd Bell Handoff",
+        topic="in-this-town",
+        premise="A bell stays silent until a traveler gets bread.",
+        cost_act="Hero walks out and hands her bread.",
+        payoff="The whole town welcomes her.",
+        cast={
+            "hero": "itt_hero", "dad": "itt_dad", "traveler": "itt_girl",
+            "n-a": "villager_farmer", "n-b": "villager_librarian", "n-c": "villager_butcher", "t-kid": "villager_kid",
+        },
+        scenes={"sq": beatkit.SceneSpec("organic_village", sky="day"), "nt": beatkit.SceneSpec("organic_village", sky="night")},
+        setup_payoff=[("bell", "rings"), ("bread", "shared")],
+        beats=[
+            beatkit.Beat("In this town, the bell stays silent all morning long.", "sq", beatkit.ring_bell("hero", silent=True), props=["rope"]),
+            beatkit.Beat("A girl in a torn coat stumbles through the pouring rain toward our bakery windows.", "nt", beatkit.walk("traveler", dst="center", src="left"), actors=["traveler"], mood="tense", rain=True),
+            beatkit.Beat("I hold warm bread out to her.", "nt", beatkit.react("hero", "present"), actors=["hero", "traveler"], props=["bread"], mood="tense", rain=True),
+            beatkit.Beat("Dad hands her a warm loaf of bread.", "sq", beatkit.handoff("dad", "traveler", "bread"), actors=["hero", "dad", "traveler"], props=["bread"]),
+            beatkit.Beat("The whole town comes out with warm lanterns to cheer beside us.", "sq", beatkit.walk("n-a", dst="right", src="left"), actors=["hero", "dad", "traveler", "n-a", "n-b", "n-c", "t-kid"], props=["lantern"], mood="hope"),
+        ],
+    )
+    proj_cb = tmp / "projects" / "crowd-bell-e2e"
+    ce, cw = beatkit.compile_film(crowd_film, proj_cb, register=False, run_builders=True)
+    ak_cb = json.loads((proj_cb / "anim" / "autokey.json").read_text(encoding="utf-8"))
+    s1 = ak_cb["shots"]["01"]
+    bell_at = s1["raw"]["bells"][0]["at"]
+    hero_at = s1["figs"]["hero"]["at"]
+    bell_dist = _math.hypot(bell_at[0] - hero_at[0], bell_at[2] - hero_at[2])
+    s1_subj_has_bell = any(isinstance(t, dict) and isinstance(t.get("at"), list) for t in ((s1.get("compose") or {}).get("see") or []))
+    s2 = ak_cb["shots"]["02"]
+    s2_has_bounce = any(a.get("kind") == "bounce" for a in (s2["acts"].get("traveler") or []))
+    s3 = ak_cb["shots"]["03"]
+    s3_held = bool(s3["raw"].get("held")) and any(p.get("heldBy") == "hero" for p in (s3.get("props") or []))
+    s3_hero_acts = {a.get("kind") for a in (s3["acts"].get("hero") or [])}
+    s3_real_act = ("palms" in s3_hero_acts) and ("lift" not in s3_hero_acts) and not (s3_hero_acts & {"hold", "bite", "present"})
+    s4 = ak_cb["shots"]["04"]
+    dp_g, dp_r = s4["figs"]["dad"]["at"], s4["figs"]["traveler"]["at"]
+    handoff_d = _math.hypot(dp_g[0] - dp_r[0], dp_g[2] - dp_r[2])
+    s4_giver_acts = {a.get("kind") for a in (s4["acts"].get("dad") or [])}
+    s4_real_handoff = "reach" in s4_giver_acts and "present" not in s4_giver_acts
+    orig_root = preflight.ROOT
+    preflight.ROOT = tmp
+    try:
+        cbf, _cbw = preflight.check_project(proj_cb, strict_flag=True, pre_stage=True)
+    finally:
+        preflight.ROOT = orig_root
+    overlap_fails = [f for f in cbf if "ACTOR_OVERLAP" in f or "HANDOFF_TOO_FAR" in f or "BELL_SILENCE_MISMATCH" in f]
+    s2_py = (proj_cb / "anim" / "build_autokey.py").read_text(encoding="utf-8")
+    s2_line = s2_py.split("# [02]")[1].split("sb.add_shot")[1].splitlines()[0]
+    card_ok = ("card='tense: " in s2_line) and ("...'" in s2_line) and ("...'" not in s2_line.replace("...'", "") or "our...'" not in s2_line) and ("towa'" not in s2_line)
+    _report(
+        "beatkit_crowd_bell_handoff_held_walk_card_clean",
+        not ce
+        and s1["raw"]["bells"][0]["rings"] == []
+        and bell_dist <= 3.0
+        and s1_subj_has_bell
+        and not s2_has_bounce
+        and card_ok
+        and s3_held
+        and s3_real_act
+        and handoff_d <= 2.2
+        and s4_real_handoff
+        and not overlap_fails,
+        f"ce={ce} bell_d={bell_dist:.2f} subj_bell={s1_subj_has_bell} bounce={s2_has_bounce} card_ok={card_ok} held={s3_held} s3_acts={s3_hero_acts} ho_d={handoff_d:.2f} s4_acts={s4_giver_acts} fails={overlap_fails}",
+    )
+
+    # 3b. Interior voxel awareness + act["who"] lead_holder + real eat/bite/cradle/happy_tears acts + "@word" handoff timing
+    int_film = beatkit.BeatFilm(
+        title="Interior Crowd And Holder",
+        topic="in-this-town",
+        premise="A traveler eats bread inside a tiny bakery while a bell hangs beside them.",
+        cost_act="Dad walks over and hands her bread.",
+        payoff="She eats and smiles indoors.",
+        cast={
+            "hero": "itt_hero", "dad": "itt_dad", "traveler": "itt_girl",
+            "n-a": "villager_farmer", "n-b": "villager_librarian", "n-c": "villager_butcher",
+        },
+        scenes={"bk": beatkit.SceneSpec("house_interior", sky="day"), "sq": beatkit.SceneSpec("organic_village", sky="day")},
+        setup_payoff=[("bell", "inside"), ("bread", "shared")],
+        beats=[
+            beatkit.Beat("In this town, the bell stays silent indoors.", "bk", beatkit.ring_bell("hero", silent=True), props=["rope"]),
+            beatkit.Beat("She bites into the warm loaf and smiles.", "bk", beatkit.react("traveler", "happy"), actors=["hero", "dad", "traveler"], props=["bread"]),
+            beatkit.Beat("She cradles the warm loaf in both arms.", "bk", beatkit.react("traveler", "happy_tears"), actors=["hero", "traveler"], props=["bread"]),
+            beatkit.Beat("Everyone gathers inside the tiny warm room.", "bk", beatkit.react("hero", "wave"), actors=["hero", "dad", "traveler", "n-a", "n-b", "n-c"]),
+            beatkit.Beat("Dad walks across and hands her warm bread.", "sq", beatkit.walk("dad", dst="far_left", src="left"), actors=["hero", "dad", "traveler"], props=["bread"]),
+            beatkit.Beat("He brings the warm bread straight to her.", "sq", beatkit.handoff("dad", "traveler", "bread", at="bread"), actors=["hero", "dad", "traveler"], props=["bread"]),
+            beatkit.Beat("Two newcomers hand bread beside the crowd.", "bk", beatkit.handoff("n-a", "n-b", "bread"), actors=["hero", "n-a", "n-b"], props=["bread"]),
+        ],
+    )
+    proj_in = tmp / "projects" / "interior-holder-e2e"
+    ie, _iw = beatkit.compile_film(int_film, proj_in, register=False, run_builders=True)
+    ak_in = json.loads((proj_in / "anim" / "autokey.json").read_text(encoding="utf-8"))
+    ibell = ak_in["shots"]["01"]["raw"]["bells"][0]["at"]
+    ibell_clear_of_table = not (ibell[0] in (35, 36) and ibell[2] == -2)
+    i2_held = ak_in["shots"]["02"]["raw"].get("held") or {}
+    i2_acts_t = {a.get("kind") for a in (ak_in["shots"]["02"]["acts"].get("traveler") or [])}
+    i3_acts_t = {a.get("kind") for a in (ak_in["shots"]["03"]["acts"].get("traveler") or [])}
+    i4_figs = ak_in["shots"]["04"]["figs"]
+    i4_in_room = all(
+        28.5 <= v["at"][0] <= 38.5 and -4.5 <= v["at"][2] <= 3.5
+        for v in i4_figs.values() if isinstance(v.get("at"), list)
+    )
+    i6_items = ak_in["shots"]["06"]["raw"].get("items") or []
+    i6_f_resolved = bool(i6_items) and isinstance(i6_items[0].get("pickup", {}).get("f"), int) and i6_items[0]["pickup"]["f"] >= 15
+    i7_figs = ak_in["shots"]["07"]["figs"]
+    i7_pts = [v["at"] for v in i7_figs.values() if isinstance(v.get("at"), list)]
+    i7_clear = len(i7_pts) >= 2 and all(
+        _math.hypot(i7_pts[a][0] - i7_pts[b][0], i7_pts[a][2] - i7_pts[b][2]) >= 0.8
+        for a in range(len(i7_pts)) for b in range(a + 1, len(i7_pts))
+    )
+    # Also verify ring-next-to-bell + contrast bell silence + 'took' loss verb
+    edge_film = beatkit.BeatFilm(
+        title="Edge Cases",
+        topic="in-this-town",
+        premise="A gold ring beside a bell.",
+        cost_act="He took her coat.",
+        payoff="Tonight it rings for me.",
+        cast={"hero": "itt_hero"},
+        scenes={"sq": beatkit.SceneSpec("organic_village", sky="day"), "nt": beatkit.SceneSpec("organic_village", sky="night")},
+        setup_payoff=[("ring", "kept"), ("bell", "rung")],
+        beats=[
+            beatkit.Beat("In this town, he dropped a gold ring beside the bell.", "sq", beatkit.ring_bell("hero")),
+            beatkit.Beat("It never rings for strangers. Tonight it rings for me.", "nt", beatkit.ring_bell("hero")),
+            beatkit.Beat("He took her warm coat in the hallway.", "sq", beatkit.react("hero", "wave")),
+            beatkit.Beat("She shivered with no coat outside.", "nt", beatkit.react("hero", "sad")),
+        ],
+    )
+    ee, ew = beatkit.validate_film(edge_film)
+    _report(
+        "beatkit_interior_walls_bell_holder_eat_handoff_edges",
+        not ie
+        and ibell_clear_of_table
+        and "traveler" in i2_held and "hero" not in i2_held
+        and {"lift", "nod"}.issubset(i2_acts_t) and "bite" not in i2_acts_t and "hold" not in i2_acts_t
+        and "patChest" in i3_acts_t and "hold" not in i3_acts_t
+        and i4_in_room
+        and i6_f_resolved
+        and i7_clear
+        and any("MISSING_VISUAL_NOUN 'ring'" in e for e in ee)
+        and not any("BELL_SILENCE_MISMATCH" in e for e in ee)
+        and not any("NARRATION_CONTRADICTION" in w for w in ew),
+        f"ie={ie} ibell={ibell} i2_held={i2_held} i2_acts={i2_acts_t} i3_acts={i3_acts_t} i4_in={i4_in_room} i6_items={i6_items} i7_pts={i7_pts} ee={ee} ew={ew}",
+    )
+
+    # 4. door_open_peek never emits neon-yellow 'peek'; town_torch_rescue emits 'reach' (never dead 1p 'present')
+    from prefabs import town_torch_rescue
+    dp = door_open_peek([1, 0, -3], [1.0, 0.0, -1.5])
+    ttr = town_torch_rescue("hero", [[0, 0, 4], [2, 0, 4]], target_pos=[3, 1, 4])
+    _report(
+        "door_open_peek_no_yellow_peek_act",
+        all(a.get("kind") != "peek" for a in dp["acts"])
+        and any(a.get("kind") == "reach" for a in ttr["acts"]["hero"])
+        and all(a.get("kind") != "present" for a in ttr["acts"]["hero"]),
+        f"dp={dp['acts']} ttr={ttr['acts']}",
+    )
+
+    # 5. preflight catches ACTOR_OVERLAP, PEEK_GLOW_BAN, STORY_PY_DRIFT, BELL_SILENCE_MISMATCH, SKY_TIME_MISMATCH, HANDOFF_TOO_FAR (and does NOT duplicate per shot!)
+    proj_pf = tmp / "projects" / "pf-anti-mismatch"
+    (proj_pf / "sets").mkdir(parents=True, exist_ok=True)
+    (proj_pf / "anim").mkdir(parents=True, exist_ok=True)
+    (proj_pf / "sets" / "dayset.voxel.json").write_text(json.dumps({"sky": {"preset": "day"}, "palette": {}, "ops": []}), encoding="utf-8")
+    (proj_pf / "narration.md").write_text(
+        "# Test\n\n```narration\n[01] In this town, every night the bell stays silent.\n[02] Edited line out of sync.\n```\n",
+        encoding="utf-8",
+    )
+    (proj_pf / "story.py").write_text(
+        "FILM = BeatFilm(beats=[\nBeat(say='In this town, every night the bell stays silent.'),\nBeat(say='Original story line.'),\n])\n",
+        encoding="utf-8",
+    )
+    (proj_pf / "anim" / "project.json").write_text(json.dumps({"slug": "pf-anti-mismatch", "topic": "in-this-town", "frameworkVersion": 3}), encoding="utf-8")
+    (proj_pf / "anim" / "autokey.json").write_text(json.dumps({
+        "frameworkVersion": 3,
+        "cast": {"hero": {"mob": "player", "skin": "wide/itt_red"}, "friend": {"mob": "player", "skin": "wide/itt_girl"}},
+        "shots": {
+            "01": {
+                "id": "01", "set": "dayset",
+                "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}, "friend": {"at": [0.0, 0.0, 4.0], "facing": 0}},
+                "acts": {"hero": [{"kind": "peek", "f": 2, "len": 10}, {"kind": "bite", "f": 4, "len": 10}, {"kind": "hold", "f": 6, "len": 10}]},
+                "raw": {"bells": [{"at": [1, 0, 3], "rings": [10]}]},
+            },
+            "02": {
+                "id": "02", "set": "dayset", "cut": True,
+                "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}, "friend": {"at": [5.5, 0.0, 4.0], "facing": 0}},
+                "acts": {"hero": [{"kind": "present", "f": 4, "len": 10}]},
+                "raw": {"items": [{"item": "bread", "from": [0.0, 1.05, 4.0], "land": [0.0, 1.05, 4.0], "f": 6, "toss": 1, "pickup": {"f": 7, "by": "friend", "len": 5}}]},
+            },
+            "03": {
+                "id": "03", "set": "dayset", "cut": True,
+                "figs": {
+                    "hero": {"walk": {"via": [[-2.0, 0.0, 4.0], [1.0, 0.0, 4.0]]}},
+                    "friend": {"walk": {"via": [[3.0, 0.0, 4.0], [1.0, 0.0, 4.0]]}},
+                },
+                "acts": {"hero": [{"kind": "present", "f": 2, "len": 10}, {"kind": "present", "f": 30, "len": 5}], "friend": [{"kind": "present", "f": 4, "len": 10}]},
+                "raw": {"pov": [{"actor": "hero", "f0": 0, "f1": 20}]},
+            },
+            "04": {
+                "id": "04", "set": "dayset", "cut": True,
+                "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}, "friend": {"at": [2.0, 0.0, 4.0], "facing": 0}},
+                "acts": {"hero": [{"kind": "nod", "f": 2, "n": 1}]},
+            },
+            "05": {
+                "id": "05", "set": "dayset",
+                "figs": {"hero": {"walk": {"via": ["prev", [2.0, 0.0, 4.0]]}}, "friend": {"at": "prev", "facing": 0}},
+                "acts": {"hero": [{"kind": "nod", "f": 2, "n": 1}]},
+            },
+        },
+    }), encoding="utf-8")
+    orig_root = preflight.ROOT
+    preflight.ROOT = tmp
+    try:
+        pff, pfw = preflight.check_project(proj_pf, strict_flag=True, pre_stage=True)
+    finally:
+        preflight.ROOT = orig_root
+    pfj = "\n".join(pff)
+    pfwj = "\n".join(pfw)
+    ho_count = sum(1 for x in pff if "HANDOFF_TOO_FAR" in x)
+    dead_present_fails = [x for x in pff if "DEAD_ACT_PRESENT" in x]
+    # Ensure historical non-v3 (frameworkVersion: 2) episodes keep dead acts & ACTOR_OVERLAP_END as WARNs (not false FAILs)
+    proj_v2 = tmp / "projects" / "pf-legacy-v2"
+    (proj_v2 / "sets").mkdir(parents=True, exist_ok=True)
+    (proj_v2 / "anim").mkdir(parents=True, exist_ok=True)
+    (proj_v2 / "sets" / "dayset.voxel.json").write_text(json.dumps({"sky": {"preset": "day"}, "palette": {}, "ops": []}), encoding="utf-8")
+    (proj_v2 / "narration.md").write_text("# T\n\n```narration\n[01] In this town, cats glow.\n[02] Dogs bark.\n```\n", encoding="utf-8")
+    (proj_v2 / "anim" / "project.json").write_text(json.dumps({"slug": "pf-legacy-v2", "topic": "in-this-town", "frameworkVersion": 2}), encoding="utf-8")
+    (proj_v2 / "anim" / "autokey.json").write_text(json.dumps({
+        "frameworkVersion": 2,
+        "cast": {"hero": {"mob": "player", "skin": "wide/itt_red"}, "friend": {"mob": "player", "skin": "wide/itt_girl"}},
+        "shots": {
+            "01": {
+                "id": "01", "set": "dayset",
+                "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}},
+                "acts": {"hero": [{"kind": "bite", "f": 2, "len": 8}, {"kind": "hold", "f": 4, "len": 8}, {"kind": "present", "f": 6, "len": 8}]},
+            },
+            "02": {
+                "id": "02", "set": "dayset", "cut": True,
+                "figs": {
+                    "hero": {"walk": {"via": [[-2.0, 0.0, 4.0], [1.0, 0.0, 4.0]]}},
+                    "friend": {"walk": {"via": [[3.0, 0.0, 4.0], [1.0, 0.0, 4.0]]}},
+                },
+                "acts": {"hero": [{"kind": "nod", "f": 2, "n": 1}]},
+            },
+        },
+    }), encoding="utf-8")
+    # Also ensure dynamic Beat(say=f"...") skips STORY_PY_DRIFT cleanly without false FAIL
+    proj_dyn = tmp / "projects" / "pf-dyn-story"
+    (proj_dyn / "sets").mkdir(parents=True, exist_ok=True)
+    (proj_dyn / "anim").mkdir(parents=True, exist_ok=True)
+    (proj_dyn / "narration.md").write_text("# T\n\n```narration\n[01] In this town, cats glow.\n```\n", encoding="utf-8")
+    (proj_dyn / "story.py").write_text("X='cats'\nFILM = BeatFilm(beats=[Beat(say=f'In this town, {X} glow.')])\n", encoding="utf-8")
+    (proj_dyn / "anim" / "project.json").write_text(json.dumps({"slug": "pf-dyn-story", "topic": "in-this-town", "frameworkVersion": 3}), encoding="utf-8")
+    orig_root = preflight.ROOT
+    preflight.ROOT = tmp
+    try:
+        v2f, v2w = preflight.check_project(proj_v2, strict_flag=False, pre_stage=True)
+        dynf, dynw = preflight.check_project(proj_dyn, strict_flag=True, pre_stage=True)
+    finally:
+        preflight.ROOT = orig_root
+    v2fj, v2wj = "\n".join(v2f), "\n".join(v2w)
+    _report(
+        "preflight_catches_overlap_peek_drift_bell_sky_handoff_once",
+        all(k in pfj for k in (
+            "STORY_PY_DRIFT", "SKY_TIME_MISMATCH", "BELL_SILENCE_MISMATCH", "PEEK_GLOW_BAN",
+            "ACTOR_OVERLAP", "HANDOFF_TOO_FAR", "DEAD_ACT_BITE", "DEAD_ACT_HOLD", "ACTOR_OVERLAP_END",
+        ))
+        and not any(k in pfwj for k in ("DEAD_ACT_BITE", "DEAD_ACT_HOLD", "DEAD_ACT_PRESENT", "ACTOR_OVERLAP_END"))
+        and len(dead_present_fails) == 3
+        and any("shot 02" in x and "'hero'" in x for x in dead_present_fails)
+        and any("shot 03" in x and "'friend'" in x for x in dead_present_fails)
+        and any("shot 03" in x and "'hero'" in x for x in dead_present_fails)
+        and any("shot 05" in x and "ACTOR_OVERLAP_END" in x for x in pff)
+        and not any(k in v2fj for k in ("DEAD_ACT_BITE", "DEAD_ACT_HOLD", "DEAD_ACT_PRESENT", "ACTOR_OVERLAP_END"))
+        and all(k in v2wj for k in ("DEAD_ACT_BITE", "DEAD_ACT_HOLD", "DEAD_ACT_PRESENT", "ACTOR_OVERLAP_END"))
+        and not any("STORY_PY_DRIFT" in x for x in dynf)
+        and ho_count == 1,
+        f"ho_count={ho_count} dp={dead_present_fails} fails={pff} warns={pfw} v2f={v2f} v2w={v2w} dynf={dynf}",
+    )
+
+    # 5b. town_porch static prop / pickup / open_door / bell proximity E2E (zero 13-20m stranded props)
+    tp_film = beatkit.BeatFilm(
+        title="Town Porch Props E2E",
+        topic="in-this-town",
+        premise="A bakery stall displays a plate and cake beside the street.",
+        cost_act="She leaves a letter at the door and rings the bell.",
+        payoff="Everyone shares the bread.",
+        cast={"hero": "itt_hero", "friend": "itt_girl"},
+        scenes={"porch": beatkit.SceneSpec("town_porch", sky="day")},
+        setup_payoff=[("plate", "cake"), ("letter", "bell")],
+        beats=[
+            beatkit.Beat("In this town, we greet neighbors outside.", "porch", beatkit.react("hero", "wave")),
+            beatkit.Beat("I grabbed the bread from the counter.", "porch", beatkit.pickup("hero", "bread", spot="table_top")),
+            beatkit.Beat("A plate sat beside a cake on the counter.", "porch", beatkit.run("hero", expr="happy"), props=["plate", "cake"]),
+            beatkit.Beat("I kicked the door open beside a letter.", "porch", beatkit.open_door("hero", kick=True), props=["letter"]),
+            beatkit.Beat("I rang the bell beside a lamp.", "porch", beatkit.ring_bell("hero"), props=["lamp"]),
+            beatkit.Beat("I waved at my friend outside.", "porch", beatkit.react("hero", "wave", target="friend")),
+        ],
+    )
+    proj_tp = tmp / "projects" / "town-porch-props-e2e"
+    tp_errs, _ = beatkit.compile_film(tp_film, proj_tp, register=False, run_builders=True)
+    tp_ak = json.loads((proj_tp / "anim" / "autokey.json").read_text(encoding="utf-8"))
+    tp_spots = json.loads((proj_tp / "sets" / "spots.json").read_text(encoding="utf-8"))["porch"]
+    tp_table = tp_spots["table_top"]
+    def _hero_end_xz(shot_obj: dict) -> list[float]:
+        fh = shot_obj["figs"]["hero"]
+        if fh.get("walk") and fh["walk"].get("via"):
+            return fh["walk"]["via"][-1]
+        if fh.get("keys"):
+            return fh["keys"][-1]["at"]
+        return fh["at"]
+    s2 = tp_ak["shots"]["02"]
+    s3 = tp_ak["shots"]["03"]
+    s4 = tp_ak["shots"]["04"]
+    s5 = tp_ak["shots"]["05"]
+    s6 = tp_ak["shots"]["06"]
+    d2_table = _math.hypot(_hero_end_xz(s2)[0] - tp_table[0], _hero_end_xz(s2)[2] - tp_table[2])
+    d3_table = _math.hypot(_hero_end_xz(s3)[0] - tp_table[0], _hero_end_xz(s3)[2] - tp_table[2])
+    s4_prop = s4["raw"]["blockProps"][0]["path"][0]["at"]
+    d4_door = _math.hypot(s4_prop[0] - tp_spots["door_front"][0], s4_prop[2] - tp_spots["door_front"][2])
+    s5_prop = s5["raw"]["blockProps"][0]["path"][0]["at"]
+    s5_bell = s5["raw"]["bells"][0]["at"]
+    d5_bell = _math.hypot(s5_prop[0] - s5_bell[0], s5_prop[2] - s5_bell[2])
+    orig_root = preflight.ROOT
+    preflight.ROOT = tmp
+    try:
+        tpf, _ = preflight.check_project(proj_tp, strict_flag=True, pre_stage=True)
+    finally:
+        preflight.ROOT = orig_root
+    tp_bad_fails = [f for f in tpf if "missing audio file" not in f and "HOOK_NO_TWIST" not in f and "MISSING_VISUAL_NOUN" not in f]
+    _report(
+        "beatkit_town_porch_static_props_and_table_zone_proximity",
+        not tp_errs
+        and bool(s2.get("cut"))
+        and not s3.get("cut")
+        and bool(s4.get("cut"))
+        and bool(s5.get("cut"))
+        and not s6.get("cut")
+        and d2_table <= 2.5
+        and d3_table <= 3.5
+        and d4_door <= 3.0
+        and d5_bell <= 3.0
+        and not tp_bad_fails,
+        f"errs={tp_errs} d2={d2_table:.2f} d3={d3_table:.2f} d4={d4_door:.2f} d5={d5_bell:.2f} cuts={(s2.get('cut'), s3.get('cut'), s4.get('cut'), s5.get('cut'), s6.get('cut'))} fails={tp_bad_fails}",
+    )
+
+    # 5c. Round-2 audit regressions: table floor-spill cut, porch_rail pickup proximity, open_door front_spot,
+    #     prev-pinned drop origin, and _separate_keys_end no in-place mid_k mutation / ground detour preservation.
+    tp2_film = beatkit.BeatFilm(
+        title="Town Porch Audit Regressions",
+        topic="in-this-town",
+        premise="Every prop and drop stays beside the acting character.",
+        cost_act="She moves from counter to porch rail and post door.",
+        payoff="She drops the letter at her own feet.",
+        cast={"hero": "itt_hero", "friend": "itt_girl"},
+        scenes={"porch": beatkit.SceneSpec("town_porch", sky="day")},
+        setup_payoff=[("plate", "cake"), ("letter", "bread")],
+        beats=[
+            beatkit.Beat("In this town, a plate sits on the counter.", "porch", beatkit.react("hero", "wave"), props=["plate"]),
+            beatkit.Beat("Then cake, vase, letter, and plate crowd the counter.", "porch", beatkit.react("hero", "shrug"), props=["plate", "cake", "vase", "letter"]),
+            beatkit.Beat("I grabbed the bread from the rail.", "porch", beatkit.pickup("hero", "bread", spot="porch_rail")),
+            beatkit.Beat("I grabbed the bread near a vase on the rail.", "porch", beatkit.pickup("hero", "bread", spot="porch_rail"), props=["vase"]),
+            beatkit.Beat("I kicked open the post door beside a letter.", "porch", beatkit.open_door("hero", door_spot="post_door", front_spot="post_front", kick=True), props=["letter"]),
+            beatkit.Beat("My friend and I talked outside.", "porch", beatkit.talk("hero", "friend")),
+            beatkit.Beat("I dropped the letter right where I stood.", "porch", beatkit.drop("hero", "letter")),
+        ],
+    )
+    proj_tp2 = tmp / "projects" / "town-porch-audit-e2e"
+    tp2_errs, _ = beatkit.compile_film(tp2_film, proj_tp2, register=False, run_builders=True)
+    tp2_ak = json.loads((proj_tp2 / "anim" / "autokey.json").read_text(encoding="utf-8"))
+    tp2_sp = json.loads((proj_tp2 / "sets" / "spots.json").read_text(encoding="utf-8"))["porch"]
+    t2_s1, t2_s2, t2_s3, t2_s4, t2_s5, t2_s6, t2_s7 = (tp2_ak["shots"][f"0{i}"] for i in range(1, 8))
+    spilled_cake = t2_s2["raw"]["blockProps"][-1]["path"][0]["at"]
+    d_t2_hero_cake = t2_s2["figs"]["hero"]["at"][2] - spilled_cake[2]
+    d_t2_pr3 = _math.hypot(t2_s3["figs"]["hero"]["at"][0] - tp2_sp["porch_rail"][0], t2_s3["figs"]["hero"]["at"][2] - tp2_sp["porch_rail"][2])
+    d_t2_pr4 = _math.hypot(t2_s4["figs"]["hero"]["at"][0] - tp2_sp["porch_rail"][0], t2_s4["figs"]["hero"]["at"][2] - tp2_sp["porch_rail"][2])
+    s5_letter = t2_s5["raw"]["blockProps"][0]["path"][0]["at"]
+    d_t2_post = _math.hypot(s5_letter[0] - tp2_sp["post_front"][0], s5_letter[2] - tp2_sp["post_front"][2])
+    hero_drop_x = t2_s6["figs"]["hero"]["at"][0]
+    drop_from_x = t2_s7["raw"]["items"][0]["from"][0]
+    # Direct check of _separate_keys_end immutability + ground detour preservation
+    _ns_sk: dict = {"__file__": str(proj_tp2 / "anim" / "build_autokey.py")}
+    _sk_src = (proj_tp2 / "anim" / "build_autokey.py").read_text(encoding="utf-8").split("\ndef build_autokey")[0]
+    exec(_sk_src, _ns_sk)
+    _shared_mid = [1.0, 1.3, 2.0]
+    _sk_spots = {"center": [0.0, 0.0, 0.0], "left": [-2.0, 0.0, 0.0], "right": [2.0, 0.0, 0.0]}
+    _sk_figs = {
+        "hero": {"keys": [{"f": 0, "at": [-2.0, 0.0, 0.0]}, {"f": 6, "at": _shared_mid}, {"f": 12, "at": [2.0, 0.0, 0.0]}]},
+        "friend": {"at": [2.0, 0.0, 0.0]},
+        "cat": {"at": [0.0, 0.0, 0.0]},
+    }
+    _ns_sk["_separate_keys_end"](_sk_figs, "hero", _sk_spots, {})
+    _detour_pt = [1.0, 0.0, 3.0]
+    _sk_figs2 = {
+        "hero": {"keys": [{"f": 0, "at": [-2.0, 0.0, 3.0]}, {"f": 6, "at": list(_detour_pt)}, {"f": 12, "at": [2.0, 0.0, 0.0]}]},
+        "friend": {"at": [2.0, 0.0, 0.0]},
+        "cat": {"at": [0.0, 0.0, 0.0]},
+    }
+    _ns_sk["_separate_keys_end"](_sk_figs2, "hero", _sk_spots, {})
+    _report(
+        "beatkit_round2_audit_regressions",
+        not tp2_errs
+        and abs(t2_s1["figs"]["hero"]["at"][0] - tp2_sp["table_top"][0]) >= 0.8
+        and bool(t2_s2.get("cut"))
+        and d_t2_hero_cake >= 0.7
+        and bool(t2_s3.get("cut")) and d_t2_pr3 <= 2.2
+        and d_t2_pr4 <= 2.2
+        and d_t2_post <= 2.5
+        and abs(drop_from_x - hero_drop_x) <= 0.25
+        and _shared_mid == [1.0, 1.3, 2.0]
+        and _sk_figs["hero"]["keys"][1]["at"] != _shared_mid
+        and _sk_figs2["hero"]["keys"][1]["at"] == _detour_pt,
+        f"errs={tp2_errs} s1x={t2_s1['figs']['hero']['at'][0]} s2cut={t2_s2.get('cut')} dz_cake={d_t2_hero_cake:.2f} "
+        f"pr3={d_t2_pr3:.2f} pr4={d_t2_pr4:.2f} post={d_t2_post:.2f} drop_dx={abs(drop_from_x - hero_drop_x):.2f} "
+        f"shared_mid={_shared_mid} detour={_sk_figs2['hero']['keys'][1]['at']}",
+    )
+
+    # 6. ship_check.review_errors rejects uninspected DRAFT/TBD/TODO review.md AND allows approved Fixes note referencing draft cleanup
+    proj_rv = tmp / "projects" / "draft-review-proj"
+    proj_rv.mkdir(parents=True, exist_ok=True)
+    (proj_rv / "review.md").write_text(
+        "# Review\n\n> **STATUS: DRAFT (NOT INSPECTED, NOT PASSED).**\n\n"
+        "- premise: concrete test\n- gate: preflight 0 fail\n- frames: sheet pending\n- fixes: none yet\n- kept warn: none\n"
+        "- [01] DRAFT (inspect CI smoke sheet before shipping): hero walks down the street\n"
+        "- [02] TODO: check lighting and framing after smoke sheet download\n"
+        "1. Mute test: pending CI smoke sheet inspection.\n2. At its word: pending.\n3. Watched: no.\n",
+        encoding="utf-8",
+    )
+    rv_errs = ship_check.review_errors("draft-review-proj", proj_rv, shot_ids=["01", "02"])
+    rvj = "\n".join(rv_errs)
+    (proj_rv / "review.md").write_text(
+        "# Review\n\n> **STATUS: APPROVED**\n\n"
+        "- premise: concrete test\n- gate: preflight 0 fail\n- frames: inspected sheet-01.png\n"
+        "- fixes: replaced pending CI smoke sheet inspection placeholders with real notes\n- kept warn: none\n"
+        "- [01] hero stands beside the lit cobblestone well in daylight\n"
+        "1. Mute test: clear.\n2. At its word: yes.\n3. Watched: yes.\n4. Follow it: yes.\n",
+        encoding="utf-8",
+    )
+    rv_ok = ship_check.review_errors("draft-review-proj", proj_rv, shot_ids=["01"])
+    _report(
+        "ship_check_rejects_draft_review",
+        "REVIEW_IS_DRAFT" in rvj and "REVIEW_DRAFT_PER_SHOT_EVIDENCE" in rvj and "'02'" in rvj and not rv_ok,
+        f"rv_errs={rv_errs} rv_ok={rv_ok}",
+    )
+
+
+def fixture_round3_setup_payoff_and_pickup(tmp: Path) -> None:
+    """Regressions for malformed BeatFilm.setup_payoff handling and preflight PICKUP_TOO_FAR (enforce_v3)."""
+    import beatkit
+    import preflight
+    def _mk_film(topic: str, n_beats: int, sp):
+        beats = [
+            beatkit.Beat("In this town, the bell sits still.", "sq", beatkit.react("hero", "wave"))
+            if i == 0
+            else beatkit.Beat("I waved at my friend outside.", "sq", beatkit.react("hero", "wave", target="friend"))
+            for i in range(n_beats)
+        ]
+        return beatkit.BeatFilm(
+            title="Setup Payoff Guard Test",
+            topic=topic,
+            premise="Test premise for callback guards.",
+            cost_act="Hero waves beside the square.",
+            payoff="Friend waves back.",
+            cast={"hero": "itt_hero", "friend": "itt_girl"},
+            scenes={"sq": beatkit.SceneSpec("organic_village", sky="day")},
+            setup_payoff=sp,
+            beats=beats,
+        )
+
+    malformed_cases = [
+        ("3tuple_and_valid", [("bell", "rings", "extra"), ("door", "opens")], "itt", 6, True, True),
+        ("1tuple_plus_2valid", [("only-one",), ("a", "b"), ("c", "d")], "itt", 6, True, False),
+        ("2char_strings", ["ab", "cd"], "itt", 6, True, True),
+        ("mixed_non_pairs", [None, {"a": "b"}, (123, "b"), ("a", None), ()], "itt", 6, True, True),
+        ("str_container", "bell -> rings", "itt", 6, True, True),
+        ("single_pair_tuple", ("bell", "rings"), "itt", 6, True, True),
+        ("dict_container", {"bell": "rings"}, "itt", 6, True, True),
+        ("falsy_zero", 0, "itt", 6, True, True),
+        ("falsy_empty_str", "", "itt", 6, True, True),
+        ("falsy_empty_dict", {}, "itt", 6, True, True),
+        ("explainer_3tuple", [("a", "b", "c")], "explainer", 3, True, False),
+    ]
+    bad_sp = []
+    for label, sp, tkey, n_beats, expect_fmt, expect_miss in malformed_cases:
+        topic = "in-this-town" if tkey == "itt" else tkey
+        film = _mk_film(topic, n_beats, sp)
+        errs, _ = beatkit.validate_film(film)
+        draft = beatkit._generate_review_draft(film)
+        has_fmt = any("CALLBACK_FORMAT" in e for e in errs)
+        has_miss = any("CALLBACK_MISSING" in e for e in errs)
+        if has_fmt != expect_fmt or has_miss != expect_miss or "## Earned Ending Ledger" not in draft:
+            bad_sp.append((label, has_fmt, has_miss, errs))
+    # Valid edge cases: None / [] (no format error; CALLBACK_MISSING only on in-this-town >= 6) and list of 2-lists
+    f_none = _mk_film("in-this-town", 6, None)
+    e_none, _ = beatkit.validate_film(f_none)
+    d_none = beatkit._generate_review_draft(f_none)
+    f_lists = _mk_film("in-this-town", 6, [["bell", "rings"], ["door", "opens"]])
+    e_lists, _ = beatkit.validate_film(f_lists)
+    d_lists = beatkit._generate_review_draft(f_lists)
+    f_expl_none = _mk_film("explainer", 3, None)
+    e_expl_none, _ = beatkit.validate_film(f_expl_none)
+    f_empty_pair = _mk_film("in-this-town", 6, [("bell", "rings"), ("door", "")])
+    e_empty_pair, _ = beatkit.validate_film(f_empty_pair)
+    _report(
+        "beatkit_setup_payoff_malformed_guards",
+        not bad_sp
+        and not any("CALLBACK_FORMAT" in e for e in e_none)
+        and any("CALLBACK_MISSING" in e for e in e_none)
+        and "list every planted prop/line" in d_none
+        and not any("CALLBACK_" in e for e in e_lists)
+        and "- bell -> rings" in d_lists and "- door -> opens" in d_lists
+        and not any("CALLBACK_" in e for e in e_expl_none)
+        and not any("CALLBACK_FORMAT" in e for e in e_empty_pair)
+        and any("CALLBACK_MISSING" in e for e in e_empty_pair),
+        f"bad_sp={bad_sp} e_none={e_none} e_lists={e_lists} e_expl_none={e_expl_none} e_empty_pair={e_empty_pair}",
+    )
+
+    # PICKUP_TOO_FAR under enforce_v3 (FAIL on v3, WARN on v2)
+    def _mk_pickup_proj(name: str, fw_ver: int, shots: dict) -> tuple[list[str], list[str]]:
+        pdir = tmp / "projects" / name
+        (pdir / "sets").mkdir(parents=True, exist_ok=True)
+        (pdir / "anim").mkdir(parents=True, exist_ok=True)
+        (pdir / "sets" / "dayset.voxel.json").write_text(json.dumps({"sky": {"preset": "day"}, "palette": {}, "ops": []}), encoding="utf-8")
+        nar_lines = "\n".join(f"[{sid}] In this town, a prop sits here." for sid in sorted(shots))
+        (pdir / "narration.md").write_text(f"# T\n\n```narration\n{nar_lines}\n```\n", encoding="utf-8")
+        (pdir / "anim" / "project.json").write_text(json.dumps({"slug": name, "topic": "in-this-town", "frameworkVersion": fw_ver}), encoding="utf-8")
+        (pdir / "anim" / "autokey.json").write_text(json.dumps({
+            "frameworkVersion": fw_ver,
+            "cast": {"hero": {"mob": "player", "skin": "wide/itt_red"}, "friend": {"mob": "player", "skin": "wide/itt_girl"}},
+            "shots": shots,
+        }), encoding="utf-8")
+        orig_root = preflight.ROOT
+        preflight.ROOT = tmp
+        try:
+            return preflight.check_project(pdir, strict_flag=(fw_ver >= 3), pre_stage=True)
+        finally:
+            preflight.ROOT = orig_root
+
+    pk_v3_shots = {
+        # 01: distant stationary pickup, no giver -> PICKUP_TOO_FAR
+        "01": {
+            "id": "01", "set": "dayset",
+            "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}},
+            "raw": {"items": [{"item": "bread", "from": [6.0, 0.2, 4.0], "land": [6.0, 0.2, 4.0], "f": 0, "toss": 1, "pickup": {"f": 10, "by": "hero", "len": 5}}]},
+        },
+        # 02: tossed/landed pickup far from actor (from != land) -> PICKUP_TOO_FAR
+        "02": {
+            "id": "02", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}},
+            "raw": {"items": [{"item": "key", "from": [0.0, 1.0, 4.0], "land": [7.0, 0.2, 4.0], "f": 2, "toss": 1, "pickup": {"f": 12, "by": "hero", "len": 5}}]},
+        },
+        # 03: slow/non-toss pickup (no toss, len=12) far from actor -> PICKUP_TOO_FAR
+        "03": {
+            "id": "03", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}},
+            "raw": {"items": [{"item": "poppy", "from": [6.0, 0.2, 4.0], "land": [6.0, 0.2, 4.0], "f": 0, "pickup": {"f": 10, "by": "hero", "len": 12}}]},
+        },
+        # 04: non-numeric toss/len -> must not crash, still emits PICKUP_TOO_FAR
+        "04": {
+            "id": "04", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}},
+            "raw": {"items": [{"item": "apple", "from": [6.0, 0.2, 4.0], "land": [6.0, 0.2, 4.0], "f": 0, "toss": "yes", "pickup": {"f": 10, "by": "hero", "len": "fast"}}]},
+        },
+        # 05: walk-by pickup via walk.via (default speed=0.12) arrives at [5.04,0,4] by f=42 -> OK
+        "05": {
+            "id": "05", "set": "dayset", "cut": True,
+            "figs": {"hero": {"walk": {"via": [[0.0, 0.0, 4.0], [10.0, 0.0, 4.0]]}}},
+            "raw": {"items": [{"item": "bread", "from": [5.0, 0.2, 4.0], "land": [5.0, 0.2, 4.0], "f": 0, "toss": 1, "pickup": {"f": 42, "by": "hero", "len": 5}}]},
+        },
+        # 06: walk-by pickup via keys passes directly over prop -> OK
+        "06": {
+            "id": "06", "set": "dayset", "cut": True,
+            "figs": {"hero": {"keys": [{"f": 0, "at": [0.0, 0.0, 4.0]}, {"f": 20, "at": [10.0, 0.0, 4.0]}]}},
+            "raw": {"items": [{"item": "bread", "from": [5.0, 0.2, 4.0], "land": [5.0, 0.2, 4.0], "f": 0, "toss": 1, "pickup": {"f": 10, "by": "hero", "len": 5}}]},
+        },
+        # 07: walk stops short (closest = 4.0m > 3.2m) -> PICKUP_TOO_FAR
+        "07": {
+            "id": "07", "set": "dayset", "cut": True,
+            "figs": {"hero": {"walk": {"via": [[0.0, 0.0, 4.0], [2.0, 0.0, 4.0]]}}},
+            "raw": {"items": [{"item": "bread", "from": [6.0, 0.2, 4.0], "land": [6.0, 0.2, 4.0], "f": 0, "toss": 1, "pickup": {"f": 10, "by": "hero", "len": 5}}]},
+        },
+        # 08: close pickup (2.0m <= 3.2m) -> OK
+        "08": {
+            "id": "08", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}},
+            "raw": {"items": [{"item": "bread", "from": [2.0, 0.2, 4.0], "land": [2.0, 0.2, 4.0], "f": 0, "toss": 1, "pickup": {"f": 10, "by": "hero", "len": 5}}]},
+        },
+        # 09: distant handoff with giver -> HANDOFF_TOO_FAR ONLY (no duplicate PICKUP_TOO_FAR)
+        "09": {
+            "id": "09", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}, "friend": {"at": [6.0, 0.0, 4.0], "facing": 0}},
+            "raw": {"items": [{"item": "bread", "from": [0.0, 1.05, 4.0], "land": [0.0, 1.05, 4.0], "f": 5, "toss": 1, "pickup": {"f": 6, "by": "friend", "len": 5}}]},
+        },
+        # 10: close handoff with giver -> OK (neither HANDOFF_TOO_FAR nor PICKUP_TOO_FAR)
+        "10": {
+            "id": "10", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 4.0], "facing": 0}, "friend": {"at": [1.8, 0.0, 4.0], "facing": 0}},
+            "raw": {"items": [{"item": "bread", "from": [0.0, 1.05, 4.0], "land": [0.0, 1.05, 4.0], "f": 5, "toss": 1, "pickup": {"f": 6, "by": "friend", "len": 5}}]},
+        },
+        # 11: hidden/riding/missing actors -> skipped cleanly
+        "11": {
+            "id": "11", "set": "dayset", "cut": True,
+            "figs": {"hero": {"hidden": True, "at": [0.0, 0.0, 4.0]}, "friend": {"ride": "horse", "at": [0.0, 0.0, 4.0]}},
+            "raw": {"items": [
+                {"item": "bread", "from": [8.0, 0.2, 4.0], "land": [8.0, 0.2, 4.0], "f": 0, "pickup": {"f": 10, "by": "hero", "len": 5}},
+                {"item": "key", "from": [8.0, 0.2, 4.0], "land": [8.0, 0.2, 4.0], "f": 0, "pickup": {"f": 10, "by": "friend", "len": 5}},
+                {"item": "poppy", "from": [8.0, 0.2, 4.0], "land": [8.0, 0.2, 4.0], "f": 0, "pickup": {"f": 10, "by": "ghost", "len": 5}},
+            ]},
+        },
+    }
+    p3f, p3w = _mk_pickup_proj("pf-pickup-v3", 3, pk_v3_shots)
+    pk_fail_shots = [next((s for s in ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11") if f"shot {s}:" in x), "?") for x in p3f if "PICKUP_TOO_FAR" in x]
+    ho_fail_shots = [next((s for s in ("01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11") if f"shot {s}:" in x), "?") for x in p3f if "HANDOFF_TOO_FAR" in x]
+    p2f, p2w = _mk_pickup_proj("pf-pickup-v2", 2, {"01": pk_v3_shots["01"]})
+    _report(
+        "preflight_pickup_too_far_enforce_v3",
+        sorted(pk_fail_shots) == ["01", "02", "03", "04", "07"]
+        and ho_fail_shots == ["09"]
+        and not any("PICKUP_TOO_FAR" in x for x in p3w)
+        and not any("PICKUP_TOO_FAR" in x for x in p2f)
+        and any("PICKUP_TOO_FAR" in x for x in p2w),
+        f"pk_fail_shots={pk_fail_shots} ho_fail_shots={ho_fail_shots} p3w={[x for x in p3w if 'PICKUP' in x]} p2f={[x for x in p2f if 'PICKUP' in x]} p2w={[x for x in p2w if 'PICKUP' in x]}",
+    )
+
+    # Extra PICKUP_TOO_FAR / HANDOFF_TOO_FAR adversarial checks (precedence, len=0, vertical, inf, timing, cell, named via)
+    adv_shots = {
+        # 01: disjoint at=[0,0,0] + walk.via=[[10,0,0],[12,0,0]] -> NO phantom segment, prop at 5m MUST FAIL
+        "01": {
+            "id": "01", "set": "dayset",
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0], "walk": {"via": [[10.0, 0.0, 0.0], [12.0, 0.0, 0.0]]}}},
+            "raw": {"items": [{"item": "bread", "from": [5.0, 0.2, 0.0], "land": [5.0, 0.2, 0.0], "f": 0, "pickup": {"f": 5, "by": "hero", "len": 5}}]},
+        },
+        # 02: disjoint at=[0,0,0] + keys=[10..12] -> NO phantom segment, prop at 5m MUST FAIL
+        "02": {
+            "id": "02", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0], "keys": [{"f": 0, "at": [10.0, 0.0, 0.0]}, {"f": 20, "at": [12.0, 0.0, 0.0]}]}},
+            "raw": {"items": [{"item": "bread", "from": [5.0, 0.2, 0.0], "land": [5.0, 0.2, 0.0], "f": 0, "pickup": {"f": 5, "by": "hero", "len": 5}}]},
+        },
+        # 03: vertical-only telekinetic pickup (dy=8.0m, dxz=0.0m) -> PICKUP_TOO_FAR vertically
+        "03": {
+            "id": "03", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0]}},
+            "raw": {"items": [{"item": "bread", "from": [0.0, 8.0, 0.0], "land": [0.0, 8.0, 0.0], "f": 0, "pickup": {"f": 5, "by": "hero", "len": 5}}]},
+        },
+        # 04: handoff with len=0 -> HANDOFF_TOO_FAR (NOT PICKUP_TOO_FAR)
+        "04": {
+            "id": "04", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0]}, "friend": {"at": [6.0, 0.0, 0.0]}},
+            "raw": {"items": [{"item": "bread", "from": [0.0, 1.05, 0.0], "land": [0.0, 1.05, 0.0], "f": 5, "toss": 1, "pickup": {"f": 6, "by": "friend", "len": 0}}]},
+        },
+        # 05: handoff with disjoint at=[0,0,0] + walk.via=[[10,0,0],[12,0,0]] -> HANDOFF_TOO_FAR (NOT ACTOR_OVERLAP)
+        "05": {
+            "id": "05", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0]}, "friend": {"at": [0.0, 0.0, 0.0], "walk": {"via": [[10.0, 0.0, 0.0], [12.0, 0.0, 0.0]]}}},
+            "raw": {"items": [{"item": "bread", "from": [0.0, 1.05, 0.0], "land": [0.0, 1.05, 0.0], "f": 5, "toss": 1, "pickup": {"f": 6, "by": "friend", "len": 5}}]},
+        },
+        # 06: keys-walk reaches [10,0,0] at f=30, pickup at f=0 -> PICKUP_TOO_FAR (10m away at pickup time!)
+        "06": {
+            "id": "06", "set": "dayset", "cut": True,
+            "figs": {"hero": {"keys": [{"f": 0, "at": [0.0, 0.0, 0.0]}, {"f": 30, "at": [10.0, 0.0, 0.0]}]}},
+            "raw": {"items": [{"item": "bread", "from": [10.0, 0.2, 0.0], "land": [10.0, 0.2, 0.0], "f": 0, "pickup": {"f": 0, "by": "hero", "len": 5}}]},
+        },
+        # 07: keys-walk reaches [10,0,0] at f=30, pickup at f=28 -> OK (0.67m away!)
+        "07": {
+            "id": "07", "set": "dayset", "cut": True,
+            "figs": {"hero": {"keys": [{"f": 0, "at": [0.0, 0.0, 0.0]}, {"f": 30, "at": [10.0, 0.0, 0.0]}]}},
+            "raw": {"items": [{"item": "bread", "from": [10.0, 0.2, 0.0], "land": [10.0, 0.2, 0.0], "f": 0, "pickup": {"f": 28, "by": "hero", "len": 5}}]},
+        },
+        # 08: walk.via (speed=0.25) reaches [10,0,0] at f=40, pickup at f=0 -> FAIL
+        "08": {
+            "id": "08", "set": "dayset", "cut": True,
+            "figs": {"hero": {"walk": {"via": [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]], "start": 0, "speed": 0.25}}},
+            "raw": {"items": [{"item": "bread", "from": [10.0, 0.2, 0.0], "land": [10.0, 0.2, 0.0], "f": 0, "pickup": {"f": 0, "by": "hero", "len": 5}}]},
+        },
+        # 09: walk.via (speed=0.25) reaches [10,0,0] at f=40, pickup at f=36 -> OK (1.0m away!)
+        "09": {
+            "id": "09", "set": "dayset", "cut": True,
+            "figs": {"hero": {"walk": {"via": [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0]], "start": 0, "speed": 0.25}}},
+            "raw": {"items": [{"item": "bread", "from": [10.0, 0.2, 0.0], "land": [10.0, 0.2, 0.0], "f": 0, "pickup": {"f": 36, "by": "hero", "len": 5}}]},
+        },
+        # 10: cell-only mined-block item 10.5m away -> PICKUP_TOO_FAR
+        "10": {
+            "id": "10", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0]}},
+            "raw": {"items": [{"item": "cobblestone", "cell": [10, 0, 0], "f": 0, "pickup": {"f": 5, "by": "hero", "len": 5}}]},
+        },
+        # 11: inf toss/len -> must not crash OverflowError, still PICKUP_TOO_FAR
+        "11": {
+            "id": "11", "set": "dayset", "cut": True,
+            "figs": {"hero": {"at": [0.0, 0.0, 0.0]}},
+            "raw": {"items": [{"item": "bread", "from": [6.0, 0.2, 0.0], "land": [6.0, 0.2, 0.0], "f": 0, "toss": float("inf"), "pickup": {"f": 5, "by": "hero", "len": float("inf")}}]},
+        },
+        # 12: unresolvable named spot in walk.via -> skip cleanly (no false FAIL)
+        "12": {
+            "id": "12", "set": "dayset", "cut": True,
+            "figs": {"hero": {"walk": {"via": [[0.0, 0.0, 0.0], "door_front"]}}},
+            "raw": {"items": [{"item": "bread", "from": [6.0, 0.2, 0.0], "land": [6.0, 0.2, 0.0], "f": 0, "pickup": {"f": 5, "by": "hero", "len": 5}}]},
+        },
+    }
+    af, _aw = _mk_pickup_proj("pf-pickup-adv-v3", 3, adv_shots)
+    _ids = tuple(f"{i:02d}" for i in range(1, 13))
+    adv_pk = sorted(next((s for s in _ids if f"shot {s}:" in x), "?") for x in af if "PICKUP_TOO_FAR" in x)
+    adv_ho = sorted(next((s for s in _ids if f"shot {s}:" in x), "?") for x in af if "HANDOFF_TOO_FAR" in x)
+    adv_ov = [x for x in af if "ACTOR_OVERLAP" in x]
+    adv_vert = any("shot 03:" in x and "vertically" in x for x in af)
+    _report(
+        "preflight_pickup_adversarial_precedence_timing_and_vertical",
+        adv_pk == ["01", "02", "03", "06", "08", "10", "11"]
+        and adv_ho == ["04", "05"]
+        and not adv_ov
+        and adv_vert,
+        f"adv_pk={adv_pk} adv_ho={adv_ho} adv_ov={adv_ov} adv_vert={adv_vert}",
+    )
+
+    # BeatKit fresh-cut, beat-1, newcomer, and prev-placed custom-spot pickup E2E + _walk_to_pickup wall/speed checks
+    bp_film = beatkit.BeatFilm(
+        title="Custom Spot Pickup E2E",
+        topic="in-this-town",
+        premise="A hero grabs a key by the chest and bread by the door.",
+        cost_act="She runs past the post to gather the letter.",
+        payoff="Her friend catches up on the porch.",
+        cast={"hero": "itt_hero", "friend": "itt_girl"},
+        scenes={"room": beatkit.SceneSpec("house_interior"), "porch": beatkit.SceneSpec("town_porch")},
+        setup_payoff=[("key", "chest"), ("bread", "door")],
+        beats=[
+            beatkit.Beat("I grabbed a key quietly.", "room", beatkit.pickup("hero", "key", spot="chest_at")),
+            beatkit.Beat("I grabbed bread by the steps.", "porch", beatkit.pickup("hero", "bread", spot="door_front")),
+            beatkit.Beat("I grabbed an apple near the post.", "porch", beatkit.pickup("hero", "apple", spot="post_front")),
+            beatkit.Beat("My friend grabbed a poppy by the steps.", "porch", beatkit.pickup("friend", "poppy", spot="door_front")),
+        ],
+    )
+    proj_bp = tmp / "projects" / "custom-spot-pickup-e2e"
+    bp_errs, _ = beatkit.compile_film(bp_film, proj_bp, register=False, run_builders=True)
+    orig_root = preflight.ROOT
+    preflight.ROOT = tmp
+    try:
+        bp_f, _ = preflight.check_project(proj_bp, strict_flag=True, pre_stage=True)
+    finally:
+        preflight.ROOT = orig_root
+    bp_pk_fails = [x for x in bp_f if "PICKUP_TOO_FAR" in x or "ACTOR_OVERLAP" in x]
+    # Direct _walk_to_pickup radius-fallback & long-walk arrival check
+    ak_bp = (proj_bp / "anim" / "build_autokey.py").read_text(encoding="utf-8")
+    ns_bp: dict = {"__file__": str(proj_bp / "anim" / "build_autokey.py")}
+    exec(compile(ak_bp.split("\ndef build_autokey")[0], "<pk_adv>", "exec"), ns_bp)
+    # Block inner radius 1.6m around [10,0,0] while leaving radius 2.4m clear
+    inner_blk = {(x, z) for x in range(8, 13) for z in range(-2, 3) if not (x == 7 or x == 12)}
+    figs_r, acts_r = {"hero": {"at": "prev", "facing": 0}}, [{"do": "pickup", "who": "hero", "item": "bread", "f": 8, "from": [10.0, 0.0, 0.0]}]
+    ns_bp["_walk_to_pickup"](figs_r, "hero", [10.0, 0.0, 0.0], acts_r, {"hero": [0.0, 0.0, 0.0]}, blocked_xz=inner_blk)
+    dst_r = figs_r["hero"]["walk"]["via"][-1]
+    spd_r = figs_r["hero"]["walk"]["speed"]
+    arr_r = acts_r[0]["f"]
+    dist_r = ((dst_r[0] - 0.0) ** 2 + (dst_r[2] - 0.0) ** 2) ** 0.5
+    inner_cell = (int(__import__("math").floor(dst_r[0])), int(__import__("math").floor(dst_r[2])))
+    _report(
+        "beatkit_pickup_custom_spot_fresh_cut_and_walk_arrival",
+        not bp_errs and not bp_pk_fails and inner_cell not in inner_blk and spd_r * arr_r >= dist_r - 0.2,
+        f"bp_errs={bp_errs} bp_pk_fails={bp_pk_fails} dst_r={dst_r} inner_cell={inner_cell} spd={spd_r} arr={arr_r} dist={dist_r:.2f}",
+    )
+
+
 def main() -> int:
     print("director contract regression suite\n")
     tmp = Path(tempfile.mkdtemp(prefix="direction-"))
@@ -3167,7 +4067,9 @@ def main() -> int:
                    fixture_amnesia_proof_worker_and_ratelimit,
                    fixture_second_inspect_fixes,
                    fixture_round3_fixes,
-                   fixture_round4_review_fixes):
+                   fixture_round4_review_fixes,
+                   fixture_framework_anti_mismatch_upgrades,
+                   fixture_round3_setup_payoff_and_pickup):
             try:
                 fn(tmp)
             except Exception:

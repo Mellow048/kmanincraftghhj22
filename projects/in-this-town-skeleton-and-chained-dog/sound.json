@@ -2,13 +2,13 @@
   "film": "in-this-town-skeleton-and-chained-dog",
   "music": {
     "track": "assets/music/InThisTownMusic.aac",
-    "gain": -16,
+    "gain": -13,
     "sections": [
       {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
-      {"from": "09", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -2},
-      {"from": "15", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": -1},
-      {"from": "23", "mood": "tense", "track": "assets/music/InThisTownMusic.aac", "gain": -3},
-      {"from": "32", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -1}
+      {"from": "09", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 0},
+      {"from": "15", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "23", "mood": "tense", "track": "assets/music/InThisTownMusic.aac", "gain": -1},
+      {"from": "32", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": 0}
     ]
   },
   "beds": [
@@ -19,16 +19,17 @@
     {"from": "39", "to": "40", "bed": "cave", "gain": -26}
   ],
   "sfx": [
-    {"cue": "01", "sfx": "gust"},
-    {"cue": "06", "sfx": "thud"},
+    {"cue": "01", "sfx": "gust", "trim": 3},
+    {"cue": "06", "sfx": "thud", "trim": 4},
     {"cue": "07", "sfx": "hit"},
     {"cue": "11", "sfx": "pop"},
     {"cue": "12", "sfx": "chime"},
     {"cue": "14", "sfx": "sparkle"},
     {"cue": "16", "sfx": "creak"},
+    {"cue": "21", "sfx": "stomp", "repeat": 3, "every": 0.45},
     {"cue": "22", "sfx": "drop"},
     {"cue": "23", "sfx": "stomp"},
-    {"cue": "25", "sfx": "step_grass"},
+    {"cue": "25", "sfx": "stomp", "repeat": 2, "every": 0.45},
     {"cue": "28", "sfx": "step_stone"},
     {"cue": "30", "sfx": "step_grass"},
     {"cue": "31", "sfx": "pop", "repeat": 5, "every": 0.12},
