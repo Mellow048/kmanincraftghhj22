@@ -1,0 +1,56 @@
+name: Skeleton Dog thumbnails
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: npm ci && pip install --no-cache-dir pillow
+
+      - uses: actions/cache@v4
+        with:
+          path: mc-assets
+          key: mc-assets-1.21.10-${{ hashFiles('tools/mc_extract.py', 'assets/skins/**') }}
+
+      - name: Stage composition assets
+        run: python3 scripts/setup_assets.py --stage InThisTownSkeletonAndChainedDog
+
+      - name: Render 3 thumbnails
+        run: |
+          mkdir -p out/thumbs
+          python3 scripts/thumbnail.py --comp InThisTownSkeletonAndChainedDog --frame 806 \
+            --line1 "NOBODY FED" --line2 "THE DOG" --line1-color white --line2-color gold \
+            --pos top --scale1 10 --scale2 13 \
+            --out out/thumbs/thumb_skeleton_dog_1_nobody_fed_the_dog.png
+          python3 scripts/thumbnail.py --comp InThisTownSkeletonAndChainedDog --frame 1100 \
+            --line1 "HIS CHEST WAS" --line2 "FULL OF BONES" --line1-color white --line2-color red \
+            --pos top --scale1 8 --scale2 10 \
+            --out out/thumbs/thumb_skeleton_dog_2_chest_full_of_bones.png
+          python3 scripts/thumbnail.py --comp InThisTownSkeletonAndChainedDog --frame 2083 \
+            --line1 "HE CAME BACK" --line2 "FOR THE DOG" --line1-color white --line2-color gold \
+            --pos top --scale1 9 --scale2 11 \
+            --out out/thumbs/thumb_skeleton_dog_3_came_back_for_the_dog.png
+          ls -l out/thumbs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skeleton-dog-thumbnails
+          path: out/thumbs/*.png
+          if-no-files-found: error
