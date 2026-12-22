@@ -351,14 +351,14 @@ def build(proj_dir: Path) -> None:
     # 08 - the creeper steps out of the light
     f.shot("08", set_name=D, scene=True,
         card="Something green steps out of the Protector Stone's light: a small, shaky creeper",
-        subject=P([-4.4, 1.4, 2.4], 2.0, 0, w=2.6), shot="medium", fit=False,
+        subject=P([-3.9, 1.2, 3.2], 2.0, 0, w=3.8), shot="medium", fit=False,
         figs={
-            "hero": {"at": [-3.2, 0.0, 4.0], "facing": 8.0, "look": "hiss"},
+            "hero": {"at": [-3.0, 0.0, 3.8], "facing": 8.0, "look": "hiss"},
             "hiss": {"at": [-4.3, 0.0, 2.3], "facing": 4.0,
                      "keys": [K(0, [-4.35, 0.0, 2.45], 4, look="hero"),
                               K("@green", [-4.3, 0.0, 2.7], 4, look="hero"),
                               K("@Small", [-4.2, 0.0, 2.85], 2, look="hero"),
-                              K("end", [-4.15, 0.0, 3.05], 0, look="hero")]},
+                              K("end", [-4.2, 0.0, 3.2], 0, look="hero")]},
         },
         acts={
             "hiss": [{"kind": "twitch", "f": 0, "len": 100},
@@ -369,10 +369,10 @@ def build(proj_dir: Path) -> None:
         },
         raw={"light": DAY_L,
              "bursts": [{"f": "@light", "at": [-4.5, 1.6, 1.9], "colors": ["#8cff5a", "#d9ffb0", "#ffffff"], "n": 14, "speed": 1.4}]},
-        azimuth=-10, azimuth_to=4, elevation=4, elevation_to=2, fov=54, fov_to=48, min_d=3.8, headroom=0.20,
+        azimuth=-10, azimuth_to=4, elevation=4, elevation_to=2, fov=56, fov_to=50, min_d=5.0, headroom=0.20,
         sub_shots=[
-            SUB("medium", P([-4.4, 1.4, 2.4], 2.0, 0, w=2.6), 0, "@creeper", -10, 4, 4, 2, 54, 48, 3.8, 0.20),
-            SUB("closeup", "hiss", "@creeper", "end", 0, -6, 2, 0, 46, 42, 3.0, 0.16),
+            SUB("medium", P([-4.3, 1.3, 2.8], 2.0, 0, w=2.8), 0, "@creeper", -10, 4, 4, 2, 54, 48, 4.2, 0.20),
+            SUB("medium", "two:hero,hiss", "@creeper", "end", 0, -6, 3, 1, 48, 42, 4.4, 0.18),
         ])
 
     # 09 - the baker's cat
@@ -527,7 +527,7 @@ def build(proj_dir: Path) -> None:
         figs={
             "golem": {"at": [-8.4, 0.0, 4.9], "facing": 90.0,
                       "keys": [K(0, [-8.4, 0.0, 4.9], 90), K("@stomped", [-7.7, 0.0, 4.7], 90)]},
-            "big-kid-a": {"at": [-7.0, 0.0, 5.4], "facing": 131.0, "look": "hero"},
+            "big-kid-a": {"at": [-7.0, 0.0, 5.4], "facing": 90.0, "look": "hero"},
             "big-kid-b": {"at": [-6.2, 0.0, 5.0], "facing": 40.0, "look": "hero"},
             "hero": {"at": [-11.3, 0.0, 2.1], "facing": -55.0, "look": "golem"},
             "hiss": {"at": [-10.5, 0.0, 2.4], "facing": -50.0, "look": "golem"},
@@ -577,7 +577,7 @@ def build(proj_dir: Path) -> None:
              "tags": ["exit:big-kid-a@0-end", "exit:big-kid-b@0-end"]},
         azimuth=-16, azimuth_to=6, elevation=5, elevation_to=3, fov=64, fov_to=58, min_d=7.6, headroom=0.22,
         sub_shots=[
-            SUB("medium", "hiss", 0, "@ran", 14, -2, 4, 2, 50, 44, 4.8, 0.18),
+            SUB("medium", "two:hiss,hero", 0, "@ran", 14, -2, 4, 2, 50, 44, 4.8, 0.18),
             SUB("wide", "group:big-kid-a,big-kid-b", "@ran", "end", 10, -6, 6, 4, 40, 36, 5.2, 0.20),
         ])
 
