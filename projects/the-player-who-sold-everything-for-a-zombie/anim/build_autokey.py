@@ -715,7 +715,7 @@ def build_autokey(proj_dir: Path) -> None:
         compose={"open": False, "see": [see_fig("sam", 0, "end")]},
     )
 
-    # ================================================================ 13 A witch steps out of the fog
+    # ================================================================ 13 He stops: someone is standing in the trees
     sb.add_shot(
         "13",
         set_name="market-dusk",
@@ -723,67 +723,154 @@ def build_autokey(proj_dir: Path) -> None:
         subject="two:sam,witch",
         shot="wide",
         figs={
-            "sam": actor([-16.4, 0.0, -4.8], 129.0, tag="Sam"),
-            "witch": actor([-17.6, 0.0, -5.4], -51.0, tag="Witch"),
+            "sam": actor([-9.4, 0.0, 3.0], 106.0, tag="Sam", keys=[
+                {"f": 0, "at": [-9.0, 0.0, 2.2], "facing": 14.0, "gait": "walk"},
+                {"f": "@stopped", "at": [-9.25, 0.0, 2.75], "facing": 40.0, "gait": "walk"},
+                {"f": "@Someone", "at": [-9.4, 0.0, 2.95], "facing": 88.0, "gait": "idle"},
+                {"f": "@standing", "at": [-9.4, 0.0, 3.0], "facing": 104.0, "gait": "idle"},
+                {"f": "end", "at": [-9.38, 0.0, 3.0], "facing": 108.0, "gait": "idle"},
+            ]),
+            "witch": actor([-15.2, 0.0, 4.4], 96.0, tag="Witch", keys=[
+                {"f": 0, "at": [-15.2, 0.0, 4.4], "facing": 96.0, "gait": "walk"},
+                {"f": "@Someone", "at": [-14.8, 0.0, 4.15], "facing": 98.0, "gait": "walk"},
+                {"f": "@standing", "at": [-14.45, 0.0, 3.95], "facing": 100.0, "gait": "idle"},
+                {"f": "end", "at": [-14.4, 0.0, 3.9], "facing": 102.0, "gait": "idle"},
+            ]),
         },
         acts={
-            "sam": [{"kind": "expr", "f": 0, "expr": "shock"}, {"kind": "headShake", "f": "@witch", "len": 14, "n": 1}],
-            "witch": [{"kind": "potion", "f": 0, "len": 9999, "color": "#9ca3af"}, {"kind": "headShake", "f": "@fog", "len": 24, "n": 2}],
+            "sam": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "headDrop", "f": 0, "len": 12},
+                {"kind": "expr", "f": "@Someone", "expr": "worried"},
+                {"kind": "headShake", "f": "@trees", "len": 16, "n": 1},
+            ],
+            "witch": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "headShake", "f": "@standing", "len": 30, "n": 1},
+            ],
         },
         raw={
-            "items": [{"item": "splash_potion", "f": 0, "from": [-17.6, 1.15, -5.8], "land": [-17.6, 1.15, -5.8], "toss": 1}],
+            "tags": ["empty_beat", "allow_overlap"],
+            "bursts": [burst("@standing", [-14.45, 1.2, 3.95], GREYS, n=8, speed=0.35)],
             "cam": [
-                cam_key(0, [-12.5, 1.4, -7.0], [-16.8, 1.2, -5.0], 52),
-                cam_key("@fog", [-12.3, 1.38, -6.8], [-16.8, 1.18, -4.95], 51),
-                cam_key("end", [-12.1, 1.36, -6.6], [-16.8, 1.16, -4.9], 50),
+                cam_key(0, [-5.9, 1.62, 6.9], [-12.4, 1.26, 3.6], 46),
+                cam_key("@stopped", [-6.0, 1.6, 6.85], [-12.9, 1.25, 3.7], 45),
+                cam_key("@trees", [-6.2, 1.58, 6.7], [-13.9, 1.22, 3.85], 43, cut=True),
+                cam_key("end", [-6.3, 1.57, 6.6], [-14.2, 1.2, 3.9], 42),
             ],
         },
         compose={"open": False, "see": [see_fig("sam", 0, "end"), see_fig("witch", 0, "end")]},
     )
 
-    # ================================================================ 14 The witch gives the weakness potion
+    # ================================================================ 14 The witch steps out of the fog
     sb.add_shot(
         "14",
         set_name="market-dusk",
         cut=True,
         subject="two:sam,witch",
-        shot="two_shot",
+        shot="medium",
         figs={
-            "sam": actor([-16.2, 0.0, -4.6], 124.0, tag="Sam"),
-            "witch": actor([-17.4, 0.0, -5.2], -56.0, tag="Witch"),
+            "sam": actor([-9.5, 0.0, 4.0], 122.0, tag="Sam", keys=[
+                {"f": 0, "at": [-9.4, 0.0, 3.2], "facing": 106.0, "gait": "idle"},
+                {"f": "@witch", "at": [-9.5, 0.0, 3.7], "facing": 118.0, "gait": "idle"},
+                {"f": "end", "at": [-9.5, 0.0, 3.95], "facing": 122.0, "gait": "idle"},
+            ]),
+            "witch": actor([-12.4, 0.0, 3.1], -58.0, tag="Witch", keys=[
+                {"f": 0, "at": [-15.2, 0.0, 4.4], "facing": 96.0, "gait": "walk"},
+                {"f": "@witch", "at": [-14.2, 0.0, 3.9], "facing": 62.0, "gait": "walk"},
+                {"f": "@stepped", "at": [-13.2, 0.0, 3.4], "facing": 20.0, "gait": "walk"},
+                {"f": "@fog", "at": [-12.55, 0.0, 3.15], "facing": -40.0, "gait": "walk"},
+                {"f": "end", "at": [-12.4, 0.0, 3.1], "facing": -58.0, "gait": "idle"},
+            ]),
         },
         acts={
-            "sam": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "reach", "f": "@gave", "len": 18, "target": [-17.2, 1.2, -5.0]}],
-            "witch": [{"kind": "talk", "f": 0, "len": 30}, {"kind": "headShake", "f": "@weakness", "len": 20, "n": 2}],
+            "sam": [
+                {"kind": "expr", "f": 0, "expr": "worried"},
+                {"kind": "headShake", "f": "@out", "len": 14, "n": 1},
+            ],
+            "witch": [
+                {"kind": "expr", "f": 0, "expr": "happy"},
+                {"kind": "talk", "f": "@stepped", "len": 24},
+            ],
         },
-        props=[held_prop("splash-potion", "splash_potion", "sam")],
         raw={
-            "held": {"sam": [{"f": "@gave + 6", "item": "splash-potion"}]},
-            "blockProps": [potion_bp([(0, [-17.2, 1.2, -5.0]), ("@gave", [-16.4, 1.2, -4.6]), ("end", [-16.4, 1.2, -4.6])])],
-            "bursts": [burst("@gave", [-17.2, 1.2, -5.0], GREYS, n=10, speed=0.7)],
+            "bursts": [burst("@fog", [-12.5, 0.1, 3.15], GREYS, n=10, speed=0.45)],
             "cam": [
-                cam_key(0, [-12.8, 1.6, -7.0], [-16.8, 1.2, -4.9], 50),
-                cam_key("@splash", [-12.6, 1.58, -6.8], [-16.8, 1.18, -4.88], 49),
-                cam_key("end", [-12.4, 1.56, -6.6], [-16.8, 1.16, -4.86], 48),
+                cam_key(0, [-8.1, 1.58, 5.5], [-14.2, 1.3, 3.9], 44),
+                cam_key("@stepped", [-7.9, 1.56, 5.35], [-13.2, 1.28, 3.4], 43),
+                cam_key("end", [-7.85, 1.55, 5.3], [-12.6, 1.27, 3.2], 42),
             ],
         },
         compose={"open": False, "see": [see_fig("sam", 0, "end"), see_fig("witch", 0, "end")]},
     )
 
-    # ================================================================ 15 She laughs and walks into the fog
+    # ================================================================ 15 She hands over the weakness potion (over the witch's shoulder)
     sb.add_shot(
         "15",
+        set_name="market-dusk",
+        cut=True,
+        subject="two:witch,sam",
+        shot="three_quarter",
+        figs={
+            "sam": actor([-9.5, 0.0, 4.6], 122.0, tag="Sam", keys=[
+                {"f": 0, "at": [-9.5, 0.0, 4.0], "facing": 122.0, "gait": "idle"},
+                {"f": "@gave", "at": [-9.6, 0.0, 4.4], "facing": 124.0, "gait": "idle"},
+                {"f": "end", "at": [-9.62, 0.0, 4.55], "facing": 125.0, "gait": "idle"},
+            ]),
+            "witch": actor([-11.85, 0.0, 3.55], -58.0, tag="Witch", keys=[
+                {"f": 0, "at": [-12.4, 0.0, 3.1], "facing": -70.0, "gait": "walk"},
+                {"f": "@She", "at": [-12.15, 0.0, 3.3], "facing": -64.0, "gait": "walk"},
+                {"f": "@gave", "at": [-11.95, 0.0, 3.45], "facing": -60.0, "gait": "walk"},
+                {"f": "@weakness", "at": [-11.85, 0.0, 3.55], "facing": -58.0, "gait": "idle"},
+                {"f": "end", "at": [-11.83, 0.0, 3.58], "facing": -58.0, "gait": "idle"},
+            ]),
+        },
+        acts={
+            "sam": [
+                {"kind": "expr", "f": 0, "expr": "worried"},
+                {"kind": "reach", "f": "@gave", "len": 18, "target": [-10.9, 1.16, 3.55]},
+                {"kind": "hold", "f": "@gave + 8", "side": "r", "item": "splash_potion", "len": 9999},
+                {"kind": "lookHands", "f": "@weakness", "len": 26},
+            ],
+            "witch": [
+                {"kind": "expr", "f": 0, "expr": "happy"},
+                {"kind": "talk", "f": 0, "len": 26},
+                {"kind": "hold", "f": 0, "side": "r", "item": "splash_potion", "len": "@gave"},
+                {"kind": "reach", "f": "@gave", "len": 16, "target": [-9.9, 1.18, 4.3]},
+                {"kind": "nod", "f": "@weakness", "n": 2},
+            ],
+        },
+        props=[held_prop("splash-potion", "splash_potion", "witch")],
+        raw={
+            "held": {
+                "witch": [{"f": 0, "item": "splash-potion"}, {"f": "@gave + 8", "item": None}],
+                "sam": [{"f": "@gave + 8", "item": "splash-potion"}],
+            },
+            "bursts": [burst("@gave + 6", [-10.6, 1.2, 3.7], GREYS, n=10, speed=0.5)],
+            "cam": [
+                cam_key(0, [-13.25, 1.54, 1.67], [-9.9, 1.3, 4.5], 38),
+                cam_key("@splash", [-13.2, 1.53, 1.72], [-9.9, 1.29, 4.5], 37),
+                cam_key("@weakness", [-13.15, 1.52, 1.8], [-9.9, 1.28, 4.5], 36),
+                cam_key("end", [-13.12, 1.51, 1.84], [-9.9, 1.27, 4.5], 35),
+            ],
+        },
+        compose={"open": False, "see": [see_fig("witch", 0, "end"), see_fig("sam", 0, "end")]},
+    )
+
+    # ================================================================ 16 She laughs and walks into the fog
+    sb.add_shot(
+        "16",
         set_name="market-dusk",
         cut=True,
         subject="sam",
         shot="medium",
         figs={
-            "sam": actor([-16.2, 0.0, -4.6], 124.0, tag="Sam"),
-            "witch": actor([-17.4, 0.0, -5.2], 124.0, tag="Witch", keys=[
-                {"f": 0, "at": [-17.4, 0.0, -5.2], "facing": 124.0, "gait": "walk"},
-                {"f": "@laughed", "at": [-18.9, 0.0, -6.4], "facing": 128.0, "gait": "walk"},
-                {"f": "@away", "at": [-21.6, 0.0, -8.6], "facing": 132.0, "gait": "walk"},
-                {"f": "end", "at": [-23.6, 0.0, -10.2], "facing": 134.0, "gait": "walk"},
+            "sam": actor([-9.6, 0.0, 4.6], 125.0, tag="Sam"),
+            "witch": actor([-11.9, 0.0, 3.1], 130.0, tag="Witch", keys=[
+                {"f": 0, "at": [-12.3, 0.0, 3.1], "facing": 150.0, "gait": "walk"},
+                {"f": "@laughed", "at": [-13.6, 0.0, 3.6], "facing": 158.0, "gait": "walk"},
+                {"f": "@away", "at": [-16.2, 0.0, 4.5], "facing": 164.0, "gait": "walk"},
+                {"f": "end", "at": [-18.6, 0.0, 5.3], "facing": 168.0, "gait": "walk"},
             ]),
         },
         acts={
@@ -800,23 +887,23 @@ def build_autokey(proj_dir: Path) -> None:
         props=[held_prop("splash-potion", "splash_potion", "sam")],
         raw={
             "held": {"sam": [{"f": 0, "item": "splash-potion"}]},
-            "bursts": [burst("@laughed", [-18.9, 0.12, -6.4], GREYS, n=10, speed=0.6)],
+            "bursts": [burst("@laughed", [-13.6, 0.12, 3.6], GREYS, n=10, speed=0.6)],
             "cam": [
-                cam_key(0, [-14.3, 1.5, -6.5], [-17.6, 1.14, -5.6], 46),
-                cam_key("@laughed", [-14.9, 1.48, -7.0], [-19.3, 1.1, -6.7], 44),
-                cam_key("@laughed + 1", [-13.6, 1.5, -6.4], [-16.1, 1.28, -4.6], 44, cut=True),
-                cam_key("end", [-13.7, 1.48, -6.3], [-16.1, 1.26, -4.6], 43),
+                cam_key(0, [-6.9, 1.52, 6.9], [-12.0, 1.2, 3.2], 46),
+                cam_key("@laughed", [-7.2, 1.5, 7.1], [-13.8, 1.16, 3.7], 44),
+                cam_key("@away", [-7.5, 1.48, 7.3], [-16.4, 1.12, 4.6], 43),
+                cam_key("end", [-7.55, 1.47, 7.35], [-16.8, 1.11, 4.8], 42),
             ],
         },
         compose={"open": False, "see": [
-            see_fig("witch", 0, "@laughed"),
-            see_fig("sam", "@laughed + 1", "end"),
+            see_fig("witch", 0, "@laughed + 2"),
+            see_fig("sam", "@laughed + 2", "end"),
         ]},
     )
 
-    # ================================================================ 16 Sam hesitates with the potion
+    # ================================================================ 17 Sam holds it tight: it might hurt Mr. Wren
     sb.add_shot(
-        "16",
+        "17",
         set_name="market-dusk",
         cut=True,
         subject="sam",
@@ -828,6 +915,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "worried"},
+                {"kind": "hold", "f": 0, "side": "r", "item": "splash_potion", "len": 9999},
                 {"kind": "lookHands", "f": "@tight", "len": 32},
                 {"kind": "sigh", "f": "@hurt", "len": 22},
                 {"kind": "headShake", "f": "@hurt", "len": 18, "n": 2},
@@ -838,17 +926,18 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "held": {"sam": [{"f": 0, "item": "splash-potion"}]},
             "cam": [
-                cam_key(0, [7.2, 2.0, 4.5], [2.8, 1.25, 1.7], 52),
-                cam_key("@held", [7.0, 1.98, 4.3], [2.8, 1.24, 1.7], 51),
-                cam_key("end", [6.8, 1.96, 4.1], [2.8, 1.23, 1.7], 50),
+                cam_key(0, [5.4, 1.55, 3.7], [3.5, 1.22, 1.95], 42),
+                cam_key("@held", [5.15, 1.5, 3.5], [3.45, 1.2, 1.95], 40, cut=True),
+                cam_key("@hurt", [4.9, 1.46, 3.3], [3.4, 1.18, 1.95], 38),
+                cam_key("end", [4.85, 1.45, 3.25], [3.4, 1.17, 1.95], 37),
             ],
         },
-        compose={"open": False, "see": [see_fig("sam", 0, "end"), see_fig("zombie", 0, "end")]},
+        compose={"open": False, "see": [see_fig("sam", 0, "end")]},
     )
 
-    # ================================================================ 17 Day one: Mr. Wren knocks the apple away
+    # ================================================================ 18 Day one: Mr. Wren knocks the apple away
     sb.add_shot(
-        "17",
+        "18",
         set_name="market-night",
         cut=True,
         subject="two:sam,zombie",
@@ -879,9 +968,9 @@ def build_autokey(proj_dir: Path) -> None:
         compose={"open": False, "see": [see_fig("sam", 0, "end"), see_fig("zombie", 0, "end")]},
     )
 
-    # ================================================================ 18 Day two: lantern vigil
+    # ================================================================ 19 Day two: lantern vigil
     sb.add_shot(
-        "18",
+        "19",
         set_name="market-night",
         cut=True,
         subject="two:sam,zombie",
@@ -906,9 +995,9 @@ def build_autokey(proj_dir: Path) -> None:
         compose={"open": False, "see": [see_fig("sam", 0, "end"), see_fig("zombie", 0, "end")]},
     )
 
-    # ================================================================ 19 Day three: the King returns with the golem
+    # ================================================================ 20 Day three: the King returns with the golems
     sb.add_shot(
-        "19",
+        "20",
         set_name="market-dawn",
         cut=True,
         subject="two:king,golem",
@@ -926,10 +1015,11 @@ def build_autokey(proj_dir: Path) -> None:
         raw={
             "blockProps": [crown_bp([4.4, 0.0, 4.2])],
             "cam": [
-            cam_key(0, [0.0, 1.8, 10.0], [4.2, 1.3, 4.6], 72),
-            cam_key("@three", [0.05, 1.78, 9.9], [4.2, 1.29, 4.55], 71),
-            cam_key("end", [0.1, 1.76, 9.8], [4.2, 1.28, 4.5], 70),
-        ]},
+                cam_key(0, [0.0, 1.8, 10.0], [4.2, 1.3, 4.6], 72),
+                cam_key("@three", [0.05, 1.78, 9.9], [4.2, 1.29, 4.55], 71),
+                cam_key("end", [0.1, 1.76, 9.8], [4.2, 1.28, 4.5], 70),
+            ],
+        },
         compose={"open": False, "see": [
             see_fig("king", 0, "end"),
             see_fig("golem", 0, "end"),
@@ -937,216 +1027,381 @@ def build_autokey(proj_dir: Path) -> None:
         ]},
     )
 
-    # ================================================================ 20 The King gives the order
+    # ================================================================ 21 The King gives the order
     sb.add_shot(
-        "20",
+        "21",
         set_name="market-dawn",
         cut=True,
         subject="king",
         shot="low_angle",
-        figs={
-            "king": actor([4.7, 0.0, 5.2], 155.0, tag="King Villager"),
-        },
+        figs={"king": actor([4.7, 0.0, 5.2], 155.0, tag="King Villager")},
         acts={
             "king": [{"kind": "expr", "f": 0, "expr": "angry"}, {"kind": "talk", "f": 0, "len": 40}, {"kind": "point", "f": "@Smash", "len": 24, "target": [1.8, 1.4, 1.7]}],
         },
         raw={
             "blockProps": [crown_bp([4.7, 0.0, 5.2])],
             "cam": [
-            cam_key(0, [0.6, 1.2, 4.8], [4.6, 1.5, 5.15], 44),
-            cam_key("@Time", [0.65, 1.18, 4.65], [4.6, 1.49, 5.12], 43),
-            cam_key("end", [0.7, 1.16, 4.5], [4.6, 1.48, 5.1], 42),
-        ]},
+                cam_key(0, [0.6, 1.2, 4.8], [4.6, 1.5, 5.15], 44),
+                cam_key("@Time", [0.65, 1.18, 4.65], [4.6, 1.49, 5.12], 43),
+                cam_key("end", [0.7, 1.16, 4.5], [4.6, 1.48, 5.1], 42),
+            ],
+        },
         compose={"open": False, "see": [see_fig("king", 0, "end")]},
     )
 
-    # ================================================================ 21 The golem raises its arm
+    # ================================================================ 22 The golem steps forward: its shadow falls on the cage
     sb.add_shot(
-        "21",
+        "22",
         set_name="market-dawn",
         cut=True,
         subject="two:golem,zombie",
-        shot="wide",
+        shot="low_angle",
         figs={
-            "golem": actor([3.9, 0.0, 2.2], 90.0, tag="Iron Golem"),
-            "zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren"),
+            "golem": actor([2.45, 0.0, 5.0], 180.0, tag="Iron Golem", keys=[
+                {"f": 0, "at": [2.6, 0.0, 8.4], "facing": 180.0, "gait": "walk"},
+                {"f": "@stepped", "at": [2.52, 0.0, 6.6], "facing": 180.0, "gait": "walk"},
+                {"f": "@shadow", "at": [2.46, 0.0, 5.4], "facing": 180.0, "gait": "walk"},
+                {"f": "@fell", "at": [2.44, 0.0, 5.0], "facing": 180.0, "gait": "idle"},
+                {"f": "end", "at": [2.44, 0.0, 4.95], "facing": 180.0, "gait": "idle"},
+            ]),
+            "zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren", keys=[
+                {"f": 0, "at": [1.2, 0.0, 1.5], "facing": -90.0, "gait": "idle"},
+                {"f": "@fell", "at": [1.05, 0.0, 1.9], "facing": -62.0, "gait": "idle"},
+                {"f": "end", "at": [1.02, 0.0, 1.95], "facing": -58.0, "gait": "idle"},
+            ]),
         },
         acts={
-            "golem": [{"kind": "golemSmash", "f": "@huge", "n": 1, "every": 26}, {"kind": "expr", "f": 0, "expr": "angry"}],
-            "zombie": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "crouch", "f": "@huge", "len": 22}],
+            "golem": [
+                {"kind": "expr", "f": 0, "expr": "angry"},
+                {"kind": "stomp", "f": "@stepped", "len": 22},
+                {"kind": "stomp", "f": "@cage", "len": 22},
+            ],
+            "zombie": [
+                {"kind": "expr", "f": 0, "expr": "worried"},
+                {"kind": "crouch", "f": "@fell - 4", "len": 26},
+                {"kind": "headDrop", "f": "@cage", "len": 22},
+            ],
         },
-        raw={"cam": [
-            cam_key(0, [3.0, 1.6, 8.4], [2.6, 1.25, 2.2], 58),
-            cam_key("@iron", [2.95, 1.58, 8.1], [2.6, 1.24, 2.2], 57),
-            cam_key("end", [2.9, 1.56, 7.8], [2.6, 1.23, 2.2], 56),
-        ]},
+        raw={
+            "bursts": [
+                burst("@stepped", [2.5, 0.1, 6.6], DUST, n=10, speed=0.7),
+                burst("@cage", [2.45, 0.1, 5.0], DUST, n=10, speed=0.7),
+            ],
+            "cam": [
+                cam_key(0, [8.5, 1.30, 8.6], [2.1, 1.35, 4.4], 52),
+                cam_key("@stepped", [8.35, 1.26, 8.1], [2.1, 1.35, 4.0], 51),
+                cam_key("@fell", [8.15, 1.22, 7.7], [2.1, 1.32, 3.7], 50, cut=True),
+                cam_key("end", [8.1, 1.21, 7.6], [2.1, 1.31, 3.65], 49),
+            ],
+        },
         compose={"open": False, "see": [
             see_fig("golem", 0, "end"),
             see_fig("zombie", 0, "end"),
         ]},
     )
 
-    # ================================================================ 22 Last resort: throw the potion, push the apple
+    # ================================================================ 23 Close-up: Sam closes his hand around the potion
     sb.add_shot(
-        "22",
+        "23",
         set_name="market-dawn",
         cut=True,
-        subject="two:sam,zombie",
-        shot="two_shot",
+        subject="sam",
+        shot="closeup",
+        figs={"sam": actor([5.6, 0.0, 2.4], 102.0, tag="Sam")},
+        acts={"sam": [
+            {"kind": "expr", "f": 0, "expr": "worried"},
+            {"kind": "hold", "f": 0, "side": "r", "item": "splash_potion", "len": 9999},
+            {"kind": "lookHands", "f": 0, "len": 22},
+            {"kind": "expr", "f": "@closed", "expr": "angry"},
+            {"kind": "nod", "f": "@fist", "n": 1},
+            {"kind": "lookUp", "f": "@weakness", "len": 18},
+        ]},
+        props=[held_prop("splash-potion", "splash_potion", "sam")],
+        raw={
+            "held": {"sam": [{"f": 0, "item": "splash-potion"}]},
+            "bursts": [burst("@fist", [5.35, 1.15, 2.6], GREYS, n=6, speed=0.35)],
+            "cam": [
+                cam_key(0, [6.9, 1.32, 3.7], [5.7, 1.14, 2.35], 36),
+                cam_key("@closed", [6.75, 1.3, 3.55], [5.65, 1.12, 2.35], 34),
+                cam_key("@potion", [6.6, 1.28, 3.4], [5.6, 1.1, 2.35], 33),
+                cam_key("end", [6.58, 1.27, 3.36], [5.6, 1.09, 2.35], 32),
+            ],
+        },
+        compose={"open": False, "see": [see_fig("sam", 0, "end")]},
+    )
+
+    # ================================================================ 24 He runs, trips, and everything flies out of his hands
+    sb.add_shot(
+        "24",
+        set_name="market-dawn",
+        cut=True,
+        subject="sam",
+        shot="follow_rear",
         figs={
-            "sam": actor([3.6, 0.0, 2.0], 90.0, tag="Sam"),
+            "sam": actor([3.1, 0.0, 2.6], 110.0, tag="Sam", keys=[
+                {"f": 0, "at": [6.6, 0.0, 5.2], "facing": 112.0, "gait": "run"},
+                {"f": "@ran", "at": [5.9, 0.0, 4.5], "facing": 112.0, "gait": "run"},
+                {"f": "@for", "at": [5.0, 0.0, 3.8], "facing": 112.0, "gait": "run"},
+                {"f": "@cage", "at": [3.9, 0.0, 3.1], "facing": 116.0, "gait": "run"},
+                {"f": "@tripped", "at": [3.3, 0.0, 2.75], "facing": 120.0, "gait": "run"},
+                {"f": "@and", "at": [3.05, 0.0, 2.62], "facing": 122.0, "gait": "idle"},
+                {"f": "end", "at": [3.0, 0.0, 2.6], "facing": 122.0, "gait": "idle"},
+            ]),
             "zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren"),
         },
         acts={
             "sam": [
                 {"kind": "expr", "f": 0, "expr": "angry"},
-                {"kind": "throw", "f": "@threw", "len": 18},
-                {"kind": "reach", "f": "@apple", "len": 20, "target": [2.2, 1.15, 1.55]},
+                {"kind": "trip", "f": "@tripped - 6", "len": 44},
+                {"kind": "headGrab", "f": "@grip", "len": 20},
+                {"kind": "expr", "f": "@grip", "expr": "sad"},
             ],
             "zombie": [
                 {"kind": "expr", "f": 0, "expr": "sad"},
-                {"kind": "reach", "f": "@potion", "len": 18, "target": [2.2, 1.2, 1.55]},
-                {"kind": "potion", "f": "@apple", "len": 24, "color": "#9ca3af"},
+                {"kind": "potion", "f": "@flew", "len": 22, "color": "#9ca3af"},
+                {"kind": "twitch", "f": "@flew", "len": 24},
             ],
         },
-        props=[held_prop("splash-potion", "splash_potion", "sam"), held_prop("golden-apple", "golden_apple", "sam")],
+        props=[
+            held_prop("splash-potion", "splash_potion", "sam"),
+            held_prop("golden-apple", "golden_apple", "sam"),
+        ],
         raw={
             "held": {"sam": [
                 {"f": 0, "item": "splash-potion"},
-                {"f": "@threw + 2", "item": None},
-                {"f": "@apple", "item": "golden-apple"},
-                {"f": "@apple + 10", "item": None},
+                {"f": "@everything", "item": None},
             ]},
             "items": [
-                {"item": "splash_potion", "f": "@threw", "from": [3.1, 1.4, 1.7], "land": [1.45, 1.3, 1.5], "toss": 10, "arc": 0.6},
-                {"item": "golden_apple", "f": "@apple", "from": [2.3, 1.2, 1.55], "land": [1.3, 1.12, 1.5], "toss": 8, "arc": 0.5},
+                {"item": "splash_potion", "f": "@everything", "from": [3.05, 1.1, 2.62], "land": [2.06, 1.28, 1.72], "toss": 14, "arc": 0.55, "spin": 3},
+                {"item": "golden_apple", "f": "@everything", "from": [2.98, 1.02, 2.55], "land": [2.35, 0.16, 2.15], "toss": 16, "arc": 0.85, "spin": 4},
             ],
             "bursts": [
-                burst("@threw + 7", [1.45, 1.25, 1.5], GREYS, n=14, speed=1.0),
-                burst("@apple + 8", [1.3, 1.15, 1.5], GOLDS, n=10, speed=0.8),
+                burst("@flew", [2.06, 1.26, 1.72], GREYS, n=16, speed=0.9),
+                burst("@out", [2.35, 0.2, 2.15], GOLDS, n=10, speed=0.6),
+                burst("@tripped", [3.3, 0.1, 2.9], DUST, n=12, speed=0.8),
             ],
             "cam": [
-                cam_key(0, [3.4, 2.0, 7.4], [2.5, 1.2, 1.6], 58),
-                cam_key("@potion", [3.35, 1.98, 7.1], [2.5, 1.2, 1.6], 57),
-                cam_key("end", [3.3, 1.96, 6.8], [2.5, 1.2, 1.6], 56),
+                cam_key(0, [7.8, 1.72, 8.2], [4.2, 1.25, 4.6], 52),
+                cam_key("@ran", [6.9, 1.62, 6.9], [3.7, 1.2, 3.6], 50),
+                cam_key("@for", [6.1, 1.5, 5.6], [3.3, 1.15, 3.0], 48),
+                cam_key("@tripped", [4.9, 0.78, 4.6], [3.0, 0.85, 2.6], 46, cut=True),
+                cam_key("@flew", [4.4, 0.9, 4.3], [2.2, 1.05, 2.0], 42),
+                cam_key("end", [4.35, 0.86, 4.15], [2.1, 1.0, 1.95], 41),
             ],
         },
         compose={"open": False, "see": [see_fig("sam", 0, "end"), see_fig("zombie", 0, "end")]},
     )
 
-    # ================================================================ 23 Nothing happens
+    # ================================================================ 25 He looks up: Mr. Wren shook, and nothing happened
     sb.add_shot(
-        "23",
+        "25",
         set_name="market-dawn",
         cut=True,
         subject="two:sam,zombie",
-        shot="medium",
+        shot="two_shot",
         figs={
-            "sam": actor([3.6, 0.0, 2.0], 90.0, tag="Sam"),
+            "sam": actor([3.7, 0.0, 3.5], 118.0, tag="Sam", keys=[
+                {"f": 0, "at": [3.0, 0.0, 2.9], "facing": 124.0, "gait": "walk"},
+                {"f": "@Wren", "at": [3.25, 0.0, 3.15], "facing": 120.0, "gait": "walk"},
+                {"f": "@shook", "at": [3.55, 0.0, 3.4], "facing": 116.0, "gait": "walk"},
+                {"f": "@nothing", "at": [3.7, 0.0, 3.5], "facing": 112.0, "gait": "idle"},
+                {"f": "end", "at": [3.72, 0.0, 3.52], "facing": 110.0, "gait": "idle"},
+            ]),
             "zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren"),
         },
         acts={
-            "sam": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "headDrop", "f": "@nothing", "len": 26}, {"kind": "panicJump", "f": "@happened", "len": 12}],
+            "sam": [
+                {"kind": "expr", "f": 0, "expr": "worried"},
+                {"kind": "lookUp", "f": "@Wren", "len": 18},
+                {"kind": "headShake", "f": "@nothing", "len": 18, "n": 2},
+                {"kind": "lookHands", "f": "@happened", "len": 30},
+            ],
             "zombie": [
                 {"kind": "expr", "f": 0, "expr": "sad"},
-                {"kind": "twitch", "f": "@shook", "len": 24},
-                {"kind": "headShake", "f": "@nothing", "len": 20, "n": 3},
+                {"kind": "twitch", "f": "@shook", "len": 26},
+                {"kind": "headShake", "f": "@nothing", "len": 22, "n": 3},
+                {"kind": "pose", "f": "@happened", "len": 9999, "ein": 8, "joints": DROOP},
             ],
         },
         raw={
-            "bursts": [burst("@shook", [1.2, 1.2, 1.5], GREYS, n=10, speed=0.6)],
+            "bursts": [burst("@shook", [1.2, 1.2, 1.5], GREYS, n=10, speed=0.5)],
             "cam": [
-                cam_key(0, [3.6, 1.5, -4.6], [2.2, 1.2, 1.8], 56),
-                cam_key("@shook", [3.55, 1.48, -4.4], [2.2, 1.2, 1.8], 55),
-                cam_key("end", [3.5, 1.46, -4.2], [2.2, 1.2, 1.8], 54),
+                cam_key(0, [4.9, 1.45, 5.0], [2.3, 1.15, 2.0], 50),
+                cam_key("@shook", [4.75, 1.42, 4.8], [2.25, 1.13, 2.0], 48),
+                cam_key("@happened", [4.55, 1.38, 4.55], [2.2, 1.1, 2.0], 46, cut=True),
+                cam_key("end", [4.52, 1.36, 4.5], [2.2, 1.09, 2.0], 45),
             ],
         },
         compose={"open": False, "see": [see_fig("sam", 0, "end"), see_fig("zombie", 0, "end")]},
     )
 
-    # ================================================================ 24 Sparks: the zombie becomes the librarian
-    sb.add_shot(
-        "24",
-        set_name="market-dawn",
-        cut=True,
-        subject="two:zombie,librarian",
-        shot="low_angle",
-        figs={
-            "zombie": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren", keys=[
-                {"f": 0, "at": [1.2, 0.0, 1.5], "facing": -90.0},
-                {"f": "@sparks - 3", "at": [1.6, 0.0, 1.5], "facing": -90.0},
-                {"f": "@sparks", "at": [1.6, 0.0, 1.5], "facing": -90.0, "hidden": True},
-            ]),
-            "librarian": actor([1.2, 0.0, 1.5], -90.0, tag="Mr. Wren", keys=[
-                {"f": 0, "at": [1.2, 0.0, 1.5], "facing": -90.0, "hidden": True},
-                {"f": "@sparks", "at": [1.2, 0.0, 1.5], "facing": -70.0, "hidden": False},
-                {"f": "end", "at": [1.2, 0.0, 1.5], "facing": -45.0, "hidden": False},
-            ]),
-        },
-        acts={
-            "zombie": [{"kind": "expr", "f": 0, "expr": "worried"}, {"kind": "twitch", "f": "@waited", "len": 20}],
-            "librarian": [{"kind": "expr", "f": "@sparks", "expr": "happy"}, {"kind": "wave", "f": "@sparks + 4", "len": 26}],
-        },
-        raw={
-            "tags": ["empty_beat", "allow_overlap"],
-            "held": {"librarian": [{"f": "@sparks", "item": "book"}]},
-            "items": [{"item": "book", "f": "@sparks", "from": [1.15, 1.0, 1.55], "land": [1.15, 1.0, 1.55], "toss": 1}],
-            "bursts": [
-                burst("@sparks", [1.2, 1.2, 1.5], WHITES + GOLDS, n=24, speed=1.4, size=0.12),
-                burst("@sparks", [1.2, 1.0, 1.5], TEALS, n=26, speed=1.2),
-            ],
-            "cam": [
-                cam_key(0, [4.6, 1.55, 3.8], [1.2, 1.25, 1.5], 46),
-                cam_key("@sparks", [4.2, 1.52, 3.4], [1.2, 1.25, 1.5], 44),
-                cam_key("end", [3.7, 1.48, 3.0], [1.2, 1.26, 1.5], 42),
-            ],
-        },
-        compose={"open": False, "see": [
-            see_fig("zombie", 0, "@sparks - 1"),
-            see_fig("librarian", "@sparks", "end"),
-        ]},
-    )
-
-    # ================================================================ 25 The King and everyone react
-    sb.add_shot(
-        "25",
-        set_name="market-cured",
-        cut=True,
-        subject="librarian",
-        shot="high_angle",
-        figs={
-            "librarian": actor([1.2, 0.0, 1.5], -40.0, tag="Mr. Wren"),
-        },
-        acts={
-            "librarian": [{"kind": "expr", "f": 0, "expr": "happy"}, {"kind": "wave", "f": "@librarian", "len": 28}],
-        },
-        raw={"cam": [
-            cam_key(0, [4.8, 1.3, 4.2], [1.2, 1.3, 1.5], 44),
-            cam_key("@turned", [4.65, 1.28, 4.0], [1.2, 1.3, 1.5], 43),
-            cam_key("end", [4.5, 1.26, 3.8], [1.2, 1.3, 1.5], 42),
-        ]},
-        compose={"open": False, "see": [see_fig("librarian", 0, "end")]},
-    )
-
-    # ================================================================ 26 CTA at the reopened library
+    # ================================================================ 26 A sound he knew: white sparks, and his friend is back
     sb.add_shot(
         "26",
         set_name="market-cured",
         cut=True,
-        subject="group:sam,librarian,king",
+        subject="two:sam,zombie",
+        shot="medium",
+        figs={
+            "sam": actor([4.0, 0.0, 3.72], 108.0, tag="Sam", keys=[
+                {"f": 0, "at": [3.72, 0.0, 3.52], "facing": 110.0, "gait": "idle"},
+                {"f": "@heard", "at": [3.8, 0.0, 3.6], "facing": 104.0, "gait": "walk"},
+                {"f": "@looked", "at": [3.95, 0.0, 3.7], "facing": 100.0, "gait": "walk"},
+                {"f": "@White", "at": [4.0, 0.0, 3.72], "facing": 96.0, "gait": "idle"},
+                {"f": "end", "at": [4.02, 0.0, 3.74], "facing": 94.0, "gait": "idle"},
+            ]),
+            "zombie": actor([0.55, 0.0, 1.62], -90.0, tag="Mr. Wren", keys=[
+                {"f": 0, "at": [1.2, 0.0, 1.5], "facing": -90.0, "gait": "walk"},
+                {"f": "@heard", "at": [1.05, 0.0, 1.55], "facing": -86.0, "gait": "walk"},
+                {"f": "@White - 2", "at": [0.72, 0.0, 1.6], "facing": -82.0, "gait": "walk"},
+                {"f": "@White", "at": [0.55, 0.0, 1.62], "facing": -80.0, "gait": "idle", "hidden": True},
+            ]),
+            "librarian": actor([1.85, 0.0, 1.42], -78.0, tag="Mr. Wren", keys=[
+                {"f": 0, "at": [1.85, 0.0, 1.42], "facing": -78.0, "gait": "idle", "hidden": True},
+                {"f": "@White", "at": [1.62, 0.0, 1.46], "facing": -74.0, "gait": "walk"},
+                {"f": "@sparks", "at": [1.35, 0.0, 1.5], "facing": -68.0, "gait": "walk"},
+                {"f": "end", "at": [1.25, 0.0, 1.52], "facing": -62.0, "gait": "idle"},
+            ]),
+        },
+        acts={
+            "sam": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "lookHands", "f": 0, "len": 14},
+                {"kind": "lookUp", "f": "@heard", "len": 20},
+                {"kind": "lookUp", "f": "@looked", "len": 20},
+                {"kind": "expr", "f": "@White", "expr": "shock"},
+                {"kind": "panicJump", "f": "@sparks", "len": 14},
+            ],
+            "zombie": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "twitch", "f": "@sound", "len": 20},
+            ],
+            "librarian": [
+                {"kind": "expr", "f": "@White", "expr": "happy"},
+                {"kind": "wave", "f": "@sparks", "len": 26},
+            ],
+        },
+        raw={
+            "tags": ["allow_overlap"],
+            "held": {"librarian": [{"f": "@White", "item": "book"}]},
+            "items": [{"item": "book", "f": "@White", "from": [1.15, 1.0, 1.55], "land": [1.15, 1.0, 1.55], "toss": 1}],
+            "bursts": [
+                burst("@White", [1.2, 1.2, 1.5], WHITES + GOLDS, n=26, speed=1.4, size=0.12),
+                burst("@White", [1.2, 1.0, 1.5], TEALS, n=24, speed=1.2),
+                burst("@sound", [1.2, 1.45, 1.5], GREYS, n=8, speed=0.35),
+            ],
+            "cam": [
+                cam_key(0, [4.6, 1.4, 4.7], [1.5, 1.15, 1.6], 44),
+                cam_key("@heard", [4.5, 1.38, 4.5], [1.4, 1.15, 1.6], 42),
+                cam_key("@White", [4.1, 1.35, 3.9], [1.3, 1.2, 1.55], 40, cut=True),
+                cam_key("end", [3.95, 1.34, 3.75], [1.3, 1.19, 1.55], 39),
+            ],
+        },
+        compose={"open": False, "see": [
+            see_fig("sam", 0, "end"),
+            see_fig("zombie", 0, "@White - 1"),
+            see_fig("librarian", "@White", "end"),
+        ]},
+    )
+
+    # ================================================================ 27 The King stared. The golem looked at its master.
+    sb.add_shot(
+        "27",
+        set_name="market-cured",
+        cut=True,
+        subject="two:king,golem",
+        shot="two_shot",
+        figs={
+            "king": actor([4.3, 0.0, 4.6], 150.0, tag="King Villager"),
+            "golem": actor([2.85, 0.0, 5.4], 175.0, tag="Iron Golem"),
+        },
+        acts={
+            "king": [
+                {"kind": "expr", "f": 0, "expr": "shock"},
+                {"kind": "headShake", "f": "@stared", "len": 26, "n": 1},
+                {"kind": "handsBehindBack", "f": "@The", "len": 9999},
+            ],
+            "golem": [
+                {"kind": "expr", "f": 0, "expr": "worried"},
+                {"kind": "pose", "f": "@looked", "len": 9999, "ein": 14, "joints": {"head": [1.05, 0.1]}},
+            ],
+        },
+        raw={
+            "blockProps": [crown_bp([4.3, 0.0, 4.6])],
+            "cam": [
+                cam_key(0, [-0.2, 1.7, 7.4], [3.6, 1.35, 5.0], 50),
+                cam_key("@stared", [-0.1, 1.68, 7.2], [3.6, 1.34, 5.0], 48),
+                cam_key("@looked", [0.9, 1.5, 5.6], [3.5, 1.5, 5.0], 42, cut=True),
+                cam_key("end", [0.95, 1.49, 5.55], [3.5, 1.49, 5.0], 41),
+            ],
+        },
+        compose={"open": False, "see": [see_fig("king", 0, "end"), see_fig("golem", 0, "end")]},
+    )
+
+    # ================================================================ 28 The King turned, and his golem followed him away
+    sb.add_shot(
+        "28",
+        set_name="market-cured",
+        cut=True,
+        subject="two:king,golem",
+        shot="wide",
+        figs={
+            "king": actor([5.4, 0.0, 6.4], 196.0, tag="King Villager", keys=[
+                {"f": 0, "at": [4.3, 0.0, 4.6], "facing": 150.0, "gait": "idle"},
+                {"f": "@turned", "at": [4.9, 0.0, 5.3], "facing": 196.0, "gait": "walk"},
+                {"f": "@away", "at": [6.6, 0.0, 7.9], "facing": 200.0, "gait": "walk"},
+                {"f": "end", "at": [8.4, 0.0, 9.8], "facing": 202.0, "gait": "walk"},
+            ]),
+            "golem": actor([3.4, 0.0, 6.2], 196.0, tag="Iron Golem", keys=[
+                {"f": 0, "at": [2.85, 0.0, 5.4], "facing": 175.0, "gait": "idle"},
+                {"f": "@turned", "at": [3.3, 0.0, 6.0], "facing": 196.0, "gait": "walk"},
+                {"f": "@away", "at": [5.2, 0.0, 8.2], "facing": 200.0, "gait": "walk"},
+                {"f": "end", "at": [7.1, 0.0, 10.3], "facing": 202.0, "gait": "walk"},
+            ]),
+        },
+        acts={
+            "king": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "headDrop", "f": "@turned", "len": 24},
+            ],
+            "golem": [
+                {"kind": "expr", "f": 0, "expr": "sad"},
+                {"kind": "headDrop", "f": "@followed", "len": 30},
+            ],
+        },
+        raw={
+            "blockProps": [crown_bp([5.4, 0.0, 6.4], keys=[
+                (0, [4.3, 0.0, 4.6]),
+                ("@turned", [4.9, 0.0, 5.3]),
+                ("@away", [6.6, 0.0, 7.9]),
+                ("end", [8.4, 0.0, 9.8]),
+            ])],
+            "cam": [
+                cam_key(0, [0.4, 1.5, 2.6], [4.9, 1.35, 6.2], 54),
+                cam_key("@turned", [0.5, 1.48, 2.7], [5.4, 1.33, 6.6], 52),
+                cam_key("@followed", [0.6, 1.46, 2.85], [6.4, 1.3, 7.9], 50),
+                cam_key("end", [0.62, 1.45, 2.9], [6.6, 1.29, 8.1], 49),
+            ],
+        },
+        compose={"open": False, "see": [see_fig("king", 0, "end"), see_fig("golem", 0, "end")]},
+    )
+
+    # ================================================================ 29 CTA at the reopened library
+    sb.add_shot(
+        "29",
+        set_name="market-cured",
+        cut=True,
+        subject="group:sam,librarian",
         shot="establishing",
         figs={
             "sam": actor([-7.3, 0.0, 3.0], 0.0, tag="Sam"),
             "librarian": actor([-8.0, 0.0, 2.2], 0.0, tag="Mr. Wren"),
-            "king": actor([-6.6, 0.0, 3.0], -10.0, tag="King Villager"),
         },
         acts={
             "sam": [{"kind": "expr", "f": 0, "expr": "happy"}, {"kind": "wave", "f": "@Subscribe", "len": 24}, {"kind": "thumbsUp", "f": "@friend", "len": 20}],
             "librarian": [{"kind": "expr", "f": 0, "expr": "happy"}, {"kind": "wave", "f": "@Subscribe", "len": 22}, {"kind": "nod", "f": "@friend", "n": 2}],
-            "king": [{"kind": "expr", "f": 0, "expr": "happy"}, {"kind": "wave", "f": "@Subscribe", "len": 22}],
         },
         raw={
-            "blockProps": [crown_bp([-6.6, 0.0, 3.0])],
             "signs": [sign(OPEN_SIGN, appear="@Subscribe")],
             "endToast": {"f": 14, "text": "Subscribed"},
             "bursts": [
@@ -1154,15 +1409,14 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@friend", [-8.2, 1.7, 2.8], MULTI, n=14),
             ],
             "cam": [
-                cam_key(0, [-7.5, 1.8, 8.0], [-7.3, 1.3, 2.6], 60),
-                cam_key("@Subscribe", [-7.45, 1.76, 7.6], [-7.3, 1.28, 2.6], 59),
-                cam_key("end", [-7.4, 1.72, 7.2], [-7.3, 1.26, 2.6], 58),
+                cam_key(0, [-7.5, 1.8, 8.0], [-7.5, 1.3, 2.6], 60),
+                cam_key("@Subscribe", [-7.45, 1.76, 7.6], [-7.5, 1.28, 2.6], 59),
+                cam_key("end", [-7.4, 1.72, 7.2], [-7.5, 1.26, 2.6], 58),
             ],
         },
         compose={"open": False, "see": [
             see_fig("sam", 0, "end"),
             see_fig("librarian", 0, "end"),
-            see_fig("king", 0, "end"),
         ]},
     )
 

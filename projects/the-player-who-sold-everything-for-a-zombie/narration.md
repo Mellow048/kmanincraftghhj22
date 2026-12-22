@@ -18,24 +18,27 @@
 [10] He read every book, but he found no cure.
 [11] But no page said how to cure a zombie.
 [12] Sam walked out with no answer.
+[13] Then he stopped. Someone was standing in the trees.
 
 # clip 04-witch wait 0.18
-[13] Then a witch stepped out of the fog.
-[14] She gave him a splash potion of weakness.
-[15] Then she laughed and walked away.
-[16] Sam held it tight. It might hurt Mr. Wren.
+[14] A witch stepped out of the fog.
+[15] She gave him a splash potion of weakness.
+[16] Then she laughed and walked away.
+[17] Sam held it tight. It might hurt Mr. Wren.
 
 # clip 05-days wait 0.22
-[17] Day one. Mr. Wren groaned in the cage.
-[18] Day two. Sam sat beside him with a lantern.
-[19] Day three. The King came back with the golem.
-[20] Time is up, said the King. Smash the zombie.
+[18] Day one. Mr. Wren groaned in the cage.
+[19] Day two. Sam sat beside him with a lantern.
+[20] Day three. The King came back with the golem.
+[21] Time is up, said the King. Smash the zombie.
 
 # clip 06-cure wait 0.18
-[21] The golem raised its huge iron arm.
-[22] Sam threw the potion and pushed in the apple.
-[23] Mr. Wren shook... and nothing happened.
-[24] Everyone waited... then white sparks filled the cage.
-[25] The zombie turned back into the librarian!
-[26] Subscribe if you'd share everything for a friend.
+[22] The golem stepped forward, and its shadow fell on the cage.
+[23] Sam closed his fist around the weakness potion.
+[24] He ran for the cage, tripped, and everything flew out of his grip.
+[25] Mr. Wren shook, and nothing happened.
+[26] Then he heard a sound he knew. He looked up. White sparks.
+[27] The King stared. The golem looked at its master.
+[28] Then the King turned, and his golem followed him away.
+[29] Subscribe if you'd share everything for a friend.
 ```

@@ -138,11 +138,11 @@ def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_col
 
 
 SHOT_SETS = {
-    **{f"{i:02d}": "market-day" for i in range(1, 8)},
-    **{f"{i:02d}": "market-dusk" for i in range(8, 12)},
-    **{f"{i:02d}": "market-night" for i in range(12, 15)},
-    **{f"{i:02d}": "market-dawn" for i in range(15, 21)},
-    **{f"{i:02d}": "market-cured" for i in range(21, 27)},
+    **{f"{i:02d}": "market-day" for i in range(1, 9)},
+    **{f"{i:02d}": "market-dusk" for i in range(9, 14)},
+    **{f"{i:02d}": "market-night" for i in range(14, 18)},
+    **{f"{i:02d}": "market-dawn" for i in range(18, 26)},
+    **{f"{i:02d}": "market-cured" for i in range(26, 30)},
 }
 
 SPOTS = {
@@ -178,7 +178,7 @@ def main() -> None:
     for set_id, st, seed in variants:
         Stage.write_variant(sets_dir, set_id, st.build_voxel(set_id), backdrop_seed=seed)
 
-    shot_ids = [f"{i:02d}" for i in range(1, 27)]
+    shot_ids = [f"{i:02d}" for i in range(1, 30)]
     Stage.write_anchors(sets_dir, "market-day", shot_ids, SPOTS, shot_sets=SHOT_SETS)
     (sets_dir / "spots.json").write_text(json.dumps(SPOTS, indent=2) + "\n", encoding="utf-8")
     print(f"wrote anchors.json ({len(shot_ids)} shots across 5 sets)")
