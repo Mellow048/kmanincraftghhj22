@@ -20,8 +20,8 @@ Sam, a generous player on a survival server, sells every diamond he owns — his
 ## Gate Output
 - `preflight.py --strict` (local static draft, no audio timing yet): `preflight: 1 project(s), 0 FAIL, 0 WARN`.
 - CI draft prepare (TTS + shots + stage + gate + test_direction + preflight + typecheck): 26 shots staged; gate `57 WARN / 0 FAIL` after fixing shot 25 SEE_BLOCKED; `preflight --strict` 0 FAIL 0 WARN; `test_direction.py` 165 passed, 0 failed; `npm run typecheck` clean.
-- Local final static checks: `stage` gate step 3 `0 FAIL, 58 WARN over 26 shots -> PASS`; `preflight --strict` 0 FAIL 0 WARN; `test_direction.py` 165 passed, 0 failed; `npm run typecheck` clean.
-- Kept WARNs: SAFE_ZONE across all shots (feet/label near lower safe line on close framing), FACING on 06/11/16/17/18 (momentary turns during gestures/knockback), BLOCKED on 14/15/23 (pen wall / doorway edge occlusion in wide/lantern inserts), HEAD_CUT on WARN-level frames in 03 and 26 (tall sign / close framing). All are advisory WARN, no FAIL.
+- Local static checks after the camera rework: `stage` gate step 3 `0 FAIL, 64 WARN over 26 shots -> PASS`; `preflight --strict` 0 FAIL 0 WARN; `test_direction.py` 181 passed, 0 failed; `npm run typecheck` clean.
+- Kept WARNs after the camera rework: SAFE_ZONE across all shots (feet/label near lower safe line on close framing), FACING on 06/11/16/17/18 (momentary turns during gestures/knockback), BLOCKED on 10/15/16/19/23 (pen wall / doorway edge occlusion in wide/lantern inserts), HEAD_CUT on WARN-level frames in 03/14/16/18/20/21 (tall sign / close framing). All are advisory WARN, no FAIL.
 
 ## Frames Inspected
 - Reviewed all CI audit contact sheets (`sheet*.png`, 3x3 tile grids) covering all 26 shots: held golden apple and splash potion visible in hand, diamond stack on stall, grey potion arc and splash bursts, knock-away apple flight to grass, night pickup, lantern vigil, dawn golem stomp and jump-between silhouette, golem hit burst, apple/potion push into pen, white-gold cure sparks, zombie→librarian swap, library door opening and indoor pedestal book, book handoff, chat HUD apology, OPEN sign swap, and Subscribed end toast correctly framed and readable.
@@ -32,6 +32,7 @@ Sam, a generous player on a survival server, sells every diamond he owns — his
 - Reworked shot 22 so the librarian opens the library doors from the doorway and tosses the fresh book to the indoor pedestal (no walking through solid door cells), and kept shot 01 within the hook over-zoom cap by using a single three-quarter push-in.
 - Fixed preflight CAM_RAY_BLOCKED on 10 south-camera shots by shifting look target left and widening FOV so the center ray clears the pen corner post; added `exit:` tags / `empty_beat` waivers and `over_shoulder` preset on shot 22; fixed facings and snap-moves on shots 03/11/13/15/18/21/23.
 - Fixed shot 25 SEE_BLOCKED by moving Sam off the camera-to-librarian sightline (camera x -8.4, librarian x -9.0; Sam moved to x -7.95).
+- Camera rework after the first render (source + standalone tester HTML): replaced repeated side-wide setups from shot 06 to the end with varied angles and sub-shot cuts — close three-quarter and far reverse two-shots (06–07, 10, 13), aerial/high cranes (09, 11, 14, 20, 21), low profile and close-up inserts (08, 14, 19, 20), golem wide/close contrast (15–17), south wide plus far northern reverse (18–19), and a fresh north-east crane plus sign close-up (25) — while clearing pen post sightlines, CAM_RAY_BLOCKED, BACK_TO_CAMERA and fatal gate errors.
 
 ## Self-Review Answers
 - **Mute test:** Silent read: bright stall with Sam and a golden apple + diamonds → zombie in stone pen → CLOSED library sign with Mr. Wren and Sam → Kai and Nora laughing and pointing → chat bubble "you sold your base for a zombie?!" → Sam holds the apple tight and steps toward the pen → potion + apple shown → grey splash hits zombie and it droops → apple held through wall, knocked away onto the grass, Kai laughs → night, Sam picks apple from grass, tries closer, gets pushed back → sits with lantern all night → dawn, iron golem stomps in → Sam jumps between them, arms wide, takes the hit → last splash + apple pushed in → white sparks, zombie becomes smiling librarian → Kai stares, Nora points → library doors open, fresh book on pedestal, book handed to Sam → chat apology → everyone cheers, CLOSED sign becomes OPEN → CTA with Subscribed toast.
@@ -45,26 +46,26 @@ Sam, a generous player on a survival server, sells every diamond he owns — his
 - [03] Wide of the oak library with a CLOSED sign, Mr. Wren outside, Sam gesturing toward him; cut to three-quarter on the sad zombie under the sign.
 - [04] Wide plaza: Kai and Nora point and laugh at Sam who drops his head and shakes it; cut to reaction closeup of sad Sam.
 - [05] Medium two-shot: Kai taps and talks as chat HUD types "you sold your base for a zombie?!"; cut to reaction closeup of Sam dropping his head then looking worried.
-- [06] Closeup on Sam holding the golden apple tight with a worried present; cut to low angle two-shot as he steps toward the pen and stands firm with an angry expression.
-- [07] Two-shot: Sam presents a splash potion then swaps to the golden apple with a nod; cut to medium where he shows the potion beside sad Mr. Wren.
-- [08] Dusk, medium on Sam presenting a splash potion; at "threw" he reaches forward and the grey potion arcs toward the pen, cut to two-shot of the throw.
-- [09] Two-shot: grey splash bursts over Mr. Wren and he dips, expression turning sad with a droop pose; cut to medium as grey bursts soak the pen floor.
-- [10] Wide two-shot: Sam holds the golden apple out toward the pen, Mr. Wren moves to the wall and reaches both arms through; cut to medium of them facing across the wall.
-- [11] Wide: Mr. Wren swings an arm and knocks the apple flying in a gold arc to the grass; Sam recoils shocked while Kai points and laughs; cut to three-quarter laughing Kai.
-- [12] Night: Sam walks to the plaza grass, bends and picks up the golden apple in a flight with a small burst, then smiles and nods; cut to medium of Sam holding it.
-- [13] Night medium: Sam steps closer with the apple, Mr. Wren's arm swings out, Sam is knocked back with a grey burst and hurt flinch; cut to two-shot of the push.
-- [14] Wide night: Sam lowers himself to sit by the pen with a lantern and its gold glow bursts; Mr. Wren droops in the pen; cut to medium on Sam smiling by the lantern.
-- [15] Dawn establishing shot: iron golem stomps toward the pen with dust and shake, Sam double-takes and points; cut to wide of golem looming and Mr. Wren raising both arms.
-- [16] Wide: Sam runs around the pen corner and leaps in an arc between golem and zombie, landing with dust and shake; cut to low angle on Sam spreading his arms wide, angry.
-- [17] Wide: the golem's arm swings and hits Sam with a white-gold burst, radial speedlines and heavy shake; Sam staggers but stays; cut to medium of Sam flinching then nodding firmly.
-- [18] Side-angle medium: Sam throws a grey splash projectile at Mr. Wren, then pushes the golden apple in an arc into the pen as the zombie reaches for it.
-- [19] Two-shot: the apple flies to Mr. Wren and disappears at "ate", then white-gold sparks burst over him as he raises both arms; cut to medium of the spark-filled pen.
-- [20] Two-shot: Mr. Wren glows, vanishes at "turned", and a librarian villager appears in teal-white bursts with shake; cut to medium of the smiling librarian waving as Sam presents.
-- [21] Wide of the plaza: librarian Mr. Wren waves, Nora points at him, Kai double-takes in shock then smiles, Sam nods; cut to three-quarter framing all four.
+- [06] Closeup on Sam holding the golden apple tight with a worried expression; cut to a far northern reverse two-shot as he steps toward the pen and stands firm, angry.
+- [07] Far southern two-shot: Sam presents a splash potion then swaps to the golden apple with a nod; cut to a far northern reverse medium showing the potion beside sad Mr. Wren.
+- [08] Dusk, medium on Sam presenting a splash potion; at "threw" he reaches forward and the grey potion arcs toward the pen, cut to a high northern reverse two-shot of the throw.
+- [09] High aerial crane two-shot: grey splash bursts over Mr. Wren and he dips, expression turning sad with a droop pose; cut to a low northern reverse close-up as grey bursts soak the pen floor.
+- [10] Wide two-shot: Sam holds the golden apple out toward the pen, Mr. Wren moves to the wall and reaches both arms through; cut to a northern reverse medium of them facing across the wall.
+- [11] High northern crane wide: Mr. Wren swings an arm and knocks the apple flying in a gold arc to the grass; Sam recoils shocked while Kai points and laughs; cut to a three-quarter two-shot of laughing Kai and Nora.
+- [12] Night wide: Sam walks to the plaza grass, bends and picks up the golden apple in a flight with a small burst, then smiles and nods; cut to a low south-east medium of Sam holding it.
+- [13] Night medium: Sam steps closer with the apple, Mr. Wren's arm swings out, Sam is knocked back with a grey burst and hurt flinch; cut to a northern reverse two-shot of the push.
+- [14] High south-east night wide: Sam lowers himself to sit by the pen with a lantern and its gold glow bursts; Mr. Wren droops in the pen; cut to a low east-side profile close-up on Sam smiling by the lantern.
+- [15] High south-east dawn establishing shot: iron golem stomps toward the pen with dust and shake, Sam double-takes and points; cut to a low southern view of the golem looming and Mr. Wren raising both arms.
+- [16] High south-east wide: Sam runs around the pen corner and leaps in an arc between golem and zombie, landing with dust and shake; cut to a low south-west angle on Sam spreading his arms wide, angry.
+- [17] High south-east wide: the golem's arm swings and hits Sam with a white-gold burst, radial speedlines and heavy shake; Sam staggers but stays; cut to a low southern medium of Sam flinching then nodding firmly.
+- [18] Southern wide two-shot: Sam throws a grey splash projectile at Mr. Wren, then cut to a far northern reverse two-shot as he pushes the golden apple in an arc into the pen and the zombie reaches for it.
+- [19] Southern wide two-shot: the apple flies to Mr. Wren and disappears at "ate", then white-gold sparks burst over him as he raises both arms; cut to a low northern reverse close-up of the spark-filled pen.
+- [20] High south-east two-shot: Mr. Wren glows, vanishes at "turned", and a librarian villager appears in teal-white bursts with shake; cut to a low east-side profile of the smiling librarian waving as Sam presents.
+- [21] High crane wide of the plaza: librarian Mr. Wren waves, Nora points at him, Kai double-takes in shock then smiles, Sam nods; cut to a low three-quarter framing all four.
 - [22] Wide of the library: Mr. Wren opens the three door panels with a reach, then tosses a book through the doorway to the pedestal where it lands with a gold burst; cut to medium peering inside.
 - [23] Side view outside the library: librarian Mr. Wren slides a book to Sam in a handoff with gold burst, Sam takes it and smiles at "smiled".
 - [24] Medium two-shot: Kai taps and talks as chat HUD types "I'm sorry, Mr. Wren. You were right, Sam.", dropping his head at "sorry"; cut to reaction closeup of Kai then smiling and nodding.
-- [25] Wide: Sam, Kai, Nora and Mr. Wren cheer with arms up and waves and confetti bursts; at "sign" cut to prop closeup of the sign swapping from CLOSED to a glowing OPEN with gold burst.
+- [25] North-east crane wide: Sam, Kai, Nora and Mr. Wren cheer with arms up and waves and confetti bursts; at "sign" cut to a low prop close-up of the sign swapping from CLOSED to a glowing OPEN with gold burst.
 - [26] Establishing goodbye: all four wave and thumbs-up in the sunlit plaza with gold confetti bursts and the "Subscribed" end toast at frame 14.
 
 ## Final Render
