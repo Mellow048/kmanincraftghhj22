@@ -1,0 +1,1993 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 6,
+ "shader": "server-shaders",
+ "cameraStyle": "server-lore",
+ "captions": {
+  "style": "smp-pixel",
+  "y": 0.575,
+  "size": 0.88,
+  "letterCase": "upper",
+  "accentColor": "#ffd84d",
+  "motion": "on-beat"
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/server_hero",
+   "h": 1.8
+  },
+  "other": {
+   "mob": "player",
+   "skin": "wide/server_griefer",
+   "h": 1.8
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "road-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      10.0
+     ],
+     "h": 3.4
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        6.0
+       ],
+       [
+        0.0,
+        0.0,
+        14.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      1.0,
+      26.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      6.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "ren-torch",
+     "item": "torch",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 16,
+      "len": 18,
+      "target": [
+       3.0,
+       1.0,
+       14.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.6,
+       22.0
+      ],
+      "text": "200 torches",
+      "color": "#fbbf24",
+      "scale": 0.42,
+      "from": 12
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       10.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "road-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      24.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.4,
+      24.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 6,
+      "len": 26
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       24.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "road-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      0.0,
+      1.2,
+      14.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "facing": 180,
+     "look": [
+      0.0,
+      1.0,
+      10.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 34,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       14.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "road-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -3.0,
+      1.0,
+      14.0
+     ],
+     "h": 1.6
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        14.0
+       ],
+       [
+        0.0,
+        0.0,
+        12.0
+       ],
+       [
+        -2.0,
+        0.0,
+        14.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.1
+     },
+     "facing": 90.0,
+     "look": [
+      -3.0,
+      1.0,
+      14.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "ren-torch",
+     "item": "torch",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 26,
+      "len": 20,
+      "target": [
+       -3.0,
+       1.0,
+       14.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -3.0,
+       2.0,
+       14.0
+      ],
+      "text": "for her",
+      "color": "#7dd3fc",
+      "scale": 0.4,
+      "from": 30
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -3.0,
+       1.0,
+       14.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "road-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      0.0,
+      2.4,
+      20.0
+     ],
+     "h": 3.2
+    },
+    "headroom": 0.19,
+    "elevation": 7,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.0,
+      0.0,
+      14.0
+     ],
+     "facing": 90,
+     "look": [
+      -3.0,
+      1.0,
+      16.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 24,
+      "target": [
+       -3.0,
+       1.0,
+       16.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.4,
+       20.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "road-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.3,
+      12.0
+     ],
+     "h": 2.6
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        -2.0,
+        0.0,
+        14.0
+       ],
+       [
+        0.0,
+        0.0,
+        14.0
+       ],
+       [
+        0.0,
+        0.0,
+        20.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      1.0,
+      24.0
+     ],
+     "at": [
+      -2.0,
+      0.0,
+      14.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "ren-torch",
+     "item": "torch",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 30,
+      "len": 18,
+      "target": [
+       3.0,
+       1.0,
+       22.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.3,
+       12.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "road-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      16.0
+     ],
+     "h": 2.8
+    },
+    "headroom": 0.19,
+    "elevation": 12,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        20.0
+       ],
+       [
+        0.0,
+        0.0,
+        14.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 180.0,
+     "look": [
+      0.0,
+      1.0,
+      4.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      20.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "lookHands",
+      "f": 20,
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.2,
+       12.0
+      ],
+      "text": "198... 199...",
+      "color": "#fbbf24",
+      "scale": 0.4,
+      "from": 24
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       16.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "gate-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 5,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.2,
+      26.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "lookUp",
+      "f": 8,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 36,
+      "expr": "worried"
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       18.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "village-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      28.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.28,
+    "elevation": 9,
+    "min_d": 3.2
+   },
+   "figs": {},
+   "cut": true,
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       3.0,
+       30.0
+      ],
+      "text": "no lights",
+      "color": "#94a3b8",
+      "scale": 0.44,
+      "from": 10
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       28.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "road-dark",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      12.0
+     ],
+     "h": 3.4
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        14.0
+       ],
+       [
+        0.0,
+        0.0,
+        6.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 180.0,
+     "look": [
+      0.0,
+      1.0,
+      2.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "dead-torch-l",
+     "item": "torch",
+     "at": [
+      -1.6,
+      0.0,
+      13.0
+     ]
+    },
+    {
+     "id": "dead-torch-r",
+     "item": "torch",
+     "at": [
+      1.6,
+      0.0,
+      15.0
+     ]
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 14,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -3.0,
+       1.6,
+       14.0
+      ],
+      "text": "every torch, out",
+      "color": "#fb7185",
+      "scale": 0.42,
+      "from": 16
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       12.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "11": {
+   "set": "road-dark",
+   "cam": {
+    "shot": "detail",
+    "subject": {
+     "at": [
+      -3.0,
+      1.2,
+      14.0
+     ],
+     "h": 1.4
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "facing": -60,
+     "look": [
+      -3.0,
+      1.0,
+      14.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": 8,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       -3.0,
+       2.0,
+       14.0
+      ],
+      "text": "wind?",
+      "color": "#94a3b8",
+      "scale": 0.38,
+      "from": 18
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -3.0,
+       1.2,
+       14.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "road-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.3,
+      12.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "facing": 90,
+     "look": [
+      -3.0,
+      1.0,
+      14.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "ren-torch",
+     "item": "torch",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 10,
+      "len": 20,
+      "target": [
+       -3.0,
+       1.0,
+       14.0
+      ]
+     },
+     {
+      "kind": "place",
+      "f": 34,
+      "len": 20,
+      "target": [
+       -3.0,
+       1.0,
+       20.0
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.3,
+       12.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "road-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      2.2,
+      18.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 13,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "facing": -20,
+     "look": [
+      3.0,
+      1.0,
+      14.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "armsCrossed",
+      "f": 8,
+      "len": 28
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.2,
+       18.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "gate-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "h": 1.8
+    },
+    "headroom": 0.19,
+    "elevation": 2,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.2,
+      26.0
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "crouch",
+      "f": 10,
+      "len": 30
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       0.0,
+       18.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "gate-night",
+   "cam": {
+    "shot": "over_shoulder",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      18.0
+     ],
+     "h": 2.2
+    },
+    "headroom": 0.19,
+    "elevation": 6,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "facing": -145,
+     "look": [
+      1.4,
+      0.0,
+      16.0
+     ]
+    },
+    "other": {
+     "walk": {
+      "via": [
+       [
+        3.0,
+        0.0,
+        22.0
+       ],
+       [
+        1.4,
+        0.0,
+        16.0
+       ],
+       [
+        2.0,
+        0.0,
+        10.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.11
+     },
+     "facing": 180.0,
+     "look": [
+      -3.0,
+      1.0,
+      14.0
+     ],
+     "at": [
+      3.0,
+      0.0,
+      22.0
+     ]
+    }
+   },
+   "acts": {
+    "other": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "??",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 22,
+      "len": 18,
+      "target": [
+       -3.0,
+       1.0,
+       14.0
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:other@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       18.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "gate-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      -2.4,
+      1.2,
+      14.0
+     ],
+     "h": 1.5
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "facing": -145,
+     "look": [
+      1.4,
+      0.0,
+      16.0
+     ]
+    },
+    "other": {
+     "at": [
+      2.0,
+      0.0,
+      10.0
+     ],
+     "facing": 180,
+     "look": [
+      -3.0,
+      1.0,
+      14.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "torch-bundle",
+     "item": "bundle",
+     "heldBy": "other"
+    }
+   ],
+   "acts": {
+    "other": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "??",
+      "len": 999
+     },
+     {
+      "kind": "lift",
+      "f": 10,
+      "len": 20
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:other@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -2.4,
+       1.2,
+       14.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "gate-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      15.0
+     ],
+     "h": 2.0
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "facing": -145,
+     "look": [
+      1.4,
+      0.0,
+      16.0
+     ]
+    },
+    "other": {
+     "at": [
+      2.0,
+      0.0,
+      10.0
+     ],
+     "facing": 14,
+     "look": [
+      0.0,
+      1.0,
+      18.0
+     ]
+    }
+   },
+   "props": [
+    {
+     "id": "torch-bundle",
+     "item": "bundle",
+     "heldBy": "other"
+    }
+   ],
+   "acts": {
+    "other": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "??",
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": 12,
+      "len": 22,
+      "target": [
+       0.0,
+       1.0,
+       18.0
+      ]
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       1.4,
+       2.4,
+       16.0
+      ],
+      "text": "200",
+      "color": "#fbbf24",
+      "scale": 0.46,
+      "from": 18
+     }
+    ],
+    "tags": [
+     "exit:hero@0-18",
+     "exit:other@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       15.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "gate-night",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      1.4,
+      1.6,
+      16.0
+     ],
+     "h": 1.9
+    },
+    "headroom": 0.19,
+    "elevation": 1,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      18.0
+     ],
+     "facing": -145,
+     "look": [
+      1.4,
+      0.0,
+      16.0
+     ]
+    },
+    "other": {
+     "at": [
+      2.0,
+      0.0,
+      10.0
+     ],
+     "facing": -14,
+     "look": "cam"
+    }
+   },
+   "acts": {
+    "other": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "??",
+      "len": 999
+     },
+     {
+      "kind": "backWalk",
+      "f": 14,
+      "len": 26
+     }
+    ],
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 8,
+      "expr": "angry"
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18",
+     "exit:other@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       1.4,
+       1.6,
+       16.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "road-night",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      0.0,
+      1.6,
+      10.0
+     ],
+     "h": 3.4
+    },
+    "headroom": 0.28,
+    "elevation": 8,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        6.0
+       ],
+       [
+        0.0,
+        0.0,
+        14.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      1.0,
+      26.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      6.0
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "ren-torch",
+     "item": "torch",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "place",
+      "f": 18,
+      "len": 18,
+      "target": [
+       3.0,
+       1.0,
+       14.0
+      ]
+     }
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.6,
+       10.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "road-night",
+   "cam": {
+    "shot": "high_angle",
+    "subject": {
+     "at": [
+      0.0,
+      2.4,
+      18.0
+     ],
+     "h": 3.0
+    },
+    "headroom": 0.19,
+    "elevation": 12,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.0,
+      26.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "point",
+      "f": 8,
+      "len": 24,
+      "target": [
+       0.0,
+       1.0,
+       26.0
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       2.4,
+       18.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "road-night",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      16.0
+     ],
+     "h": 2.4
+    },
+    "headroom": 0.19,
+    "elevation": 4,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "walk": {
+      "via": [
+       [
+        0.0,
+        0.0,
+        14.0
+       ],
+       [
+        0.0,
+        0.0,
+        22.0
+       ]
+      ],
+      "start": 0,
+      "speed": 0.09
+     },
+     "facing": 0.0,
+     "look": [
+      0.0,
+      1.0,
+      28.0
+     ],
+     "at": [
+      0.0,
+      0.0,
+      14.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 6,
+      "expr": "sad"
+     },
+     {
+      "kind": "headDrop",
+      "f": 20,
+      "len": 22
+     }
+    ]
+   },
+   "raw": {
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       16.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "road-night",
+   "cam": {
+    "shot": "dutch",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      14.0
+     ],
+     "h": 1.3
+    },
+    "headroom": 0.19,
+    "elevation": 3,
+    "roll": 5,
+    "min_d": 3.2,
+    "blend": 0.22
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.0,
+      0.0,
+      22.0
+     ],
+     "facing": 0,
+     "look": [
+      0.0,
+      1.0,
+      28.0
+     ]
+    }
+   },
+   "acts": {
+    "hero": [
+     {
+      "kind": "tag",
+      "f": 0,
+      "text": "Ren",
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 4,
+      "expr": "neutral"
+     }
+    ]
+   },
+   "raw": {
+    "worldMarks": [
+     {
+      "at": [
+       0.0,
+       2.0,
+       18.0
+      ],
+      "text": "still counting",
+      "color": "#fbbf24",
+      "scale": 0.46,
+      "from": 4
+     },
+     {
+      "at": [
+       0.0,
+       3.2,
+       18.0
+      ],
+      "text": "Subscribe",
+      "color": "#7dd3fc",
+      "scale": 0.44,
+      "from": 18
+     }
+    ],
+    "endToast": {
+     "f": 26,
+     "text": "Subscribed"
+    },
+    "tags": [
+     "exit:hero@0-18"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.4,
+       14.0
+      ],
+      "name": "target",
+      "f": [
+       8,
+       "end"
+      ]
+     }
+    ],
+    "open": false
+   },
+   "fit": false
+  }
+ }
+}

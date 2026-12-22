@@ -1,0 +1,35 @@
+{
+  "slug": "the-player-who-kept-lighting-a-road-to-a-dead-village",
+  "topic": "server-lore",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/the-player-who-kept-lighting-a-road-to-a-dead-village",
+  "voice": "audio/vo.wav",
+  "comp": "ThePlayerWhoKeptLightingARoadToADeadVillage",
+  "comp60": "ThePlayerWhoKeptLightingARoadToADeadVillage-60",
+  "sections": {
+    "1": [
+      "01",
+      "22"
+    ]
+  },
+  "skins": {
+    "hero": "wide/server_hero",
+    "colead": "wide/server_owner"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 6,
+    "shader": "server-shaders",
+    "cameraStyle": "server-lore",
+    "captions": {
+      "style": "smp-pixel",
+      "y": 0.575,
+      "size": 0.88,
+      "letterCase": "upper",
+      "accentColor": "#ffd84d",
+      "motion": "on-beat"
+    }
+  }
+}

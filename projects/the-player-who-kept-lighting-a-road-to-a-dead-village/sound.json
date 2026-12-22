@@ -1,0 +1,362 @@
+{
+ "film": "the-player-who-kept-lighting-a-road-to-a-dead-village",
+ "music": {
+  "track": "assets/music/up_sad.m4a",
+  "trackFrom": 0,
+  "gain": -18,
+  "sections": [
+   {
+    "from": "01",
+    "mood": "curious",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "04",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "06",
+    "mood": "grind",
+    "track": "assets/music/up_sad.m4a",
+    "gain": -1
+   },
+   {
+    "from": "08",
+    "mood": "drone",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0
+   },
+   {
+    "from": "10",
+    "mood": "tense",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.5
+   },
+   {
+    "from": "14",
+    "mood": "sneak",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.8
+   },
+   {
+    "from": "15",
+    "mood": "dark",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 1
+   },
+   {
+    "from": "19",
+    "mood": "sad",
+    "track": "assets/music/up_sad.m4a",
+    "gain": 0.4
+   }
+  ]
+ },
+ "beds": [
+  {
+   "from": "01",
+   "to": "07",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "08",
+   "to": "09",
+   "bed": "wind",
+   "gain": -25
+  },
+  {
+   "from": "10",
+   "to": "11",
+   "bed": "village",
+   "gain": -26
+  },
+  {
+   "from": "12",
+   "to": "13",
+   "bed": "night",
+   "gain": -27
+  },
+  {
+   "from": "14",
+   "to": "18",
+   "bed": "night",
+   "gain": -28
+  },
+  {
+   "from": "19",
+   "to": "22",
+   "bed": "night",
+   "gain": -27
+  }
+ ],
+ "sfx": [
+  {
+   "cue": "01",
+   "sfx": "tick",
+   "trim": 2,
+   "word": "night"
+  },
+  {
+   "cue": "01",
+   "sfx": "place",
+   "trim": 10,
+   "word": "torches"
+  },
+  {
+   "cue": "02",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "quiet"
+  },
+  {
+   "cue": "02",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "years"
+  },
+  {
+   "cue": "03",
+   "sfx": "scrape",
+   "trim": 3,
+   "word": "cart"
+  },
+  {
+   "cue": "03",
+   "sfx": "swish",
+   "trim": 10,
+   "word": "road"
+  },
+  {
+   "cue": "04",
+   "sfx": "sting",
+   "trim": 3,
+   "word": "never"
+  },
+  {
+   "cue": "04",
+   "sfx": "place",
+   "trim": 10,
+   "word": "road"
+  },
+  {
+   "cue": "05",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "hundred"
+  },
+  {
+   "cue": "05",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "three"
+  },
+  {
+   "cue": "06",
+   "sfx": "step_stone",
+   "trim": 3,
+   "word": "walks"
+  },
+  {
+   "cue": "06",
+   "sfx": "place",
+   "trim": 10,
+   "word": "lights"
+  },
+  {
+   "cue": "07",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "back"
+  },
+  {
+   "cue": "07",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "counts"
+  },
+  {
+   "cue": "08",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "gate"
+  },
+  {
+   "cue": "08",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "waits"
+  },
+  {
+   "cue": "09",
+   "sfx": "sting",
+   "trim": 3,
+   "word": "light"
+  },
+  {
+   "cue": "09",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "village"
+  },
+  {
+   "cue": "10",
+   "sfx": "drop",
+   "trim": 3,
+   "word": "dark"
+  },
+  {
+   "cue": "10",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "again"
+  },
+  {
+   "cue": "11",
+   "sfx": "gust",
+   "trim": 3,
+   "word": "wind"
+  },
+  {
+   "cue": "11",
+   "sfx": "plink",
+   "trim": 10,
+   "word": "rain"
+  },
+  {
+   "cue": "12",
+   "sfx": "place",
+   "trim": 3,
+   "word": "torches"
+  },
+  {
+   "cue": "12",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "again"
+  },
+  {
+   "cue": "13",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "night"
+  },
+  {
+   "cue": "13",
+   "sfx": "riser",
+   "trim": 10,
+   "word": "years"
+  },
+  {
+   "cue": "14",
+   "sfx": "heartbeat",
+   "trim": 3,
+   "word": "home"
+  },
+  {
+   "cue": "14",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "waited"
+  },
+  {
+   "cue": "15",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "midnight"
+  },
+  {
+   "cue": "15",
+   "sfx": "boom",
+   "trim": 10,
+   "word": "past"
+  },
+  {
+   "cue": "16",
+   "sfx": "rustle",
+   "trim": 3,
+   "word": "bundle"
+  },
+  {
+   "cue": "16",
+   "sfx": "blink",
+   "trim": 10,
+   "word": "see"
+  },
+  {
+   "cue": "17",
+   "sfx": "thud",
+   "trim": 3,
+   "word": "bundle"
+  },
+  {
+   "cue": "17",
+   "sfx": "tick",
+   "trim": 10,
+   "word": "hundred"
+  },
+  {
+   "cue": "18",
+   "sfx": "riser",
+   "trim": 3,
+   "word": "walking"
+  },
+  {
+   "cue": "18",
+   "sfx": "sting",
+   "trim": 10,
+   "word": "years"
+  },
+  {
+   "cue": "19",
+   "sfx": "place",
+   "trim": 3,
+   "word": "lit"
+  },
+  {
+   "cue": "19",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "again"
+  },
+  {
+   "cue": "20",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "hundred"
+  },
+  {
+   "cue": "20",
+   "sfx": "blip",
+   "trim": 10,
+   "word": "three"
+  },
+  {
+   "cue": "21",
+   "sfx": "step_grass",
+   "trim": 3,
+   "word": "walking"
+  },
+  {
+   "cue": "21",
+   "sfx": "gust",
+   "trim": 10,
+   "word": "anyone"
+  },
+  {
+   "cue": "22",
+   "sfx": "tick",
+   "trim": 3,
+   "word": "counting"
+  },
+  {
+   "cue": "22",
+   "sfx": "ding",
+   "trim": 10,
+   "word": "Subscribe"
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+  "defaultSet": "road-night",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "road-night",
+    "02": "road-night",
+    "03": "road-night",
+    "04": "road-night",
+    "05": "road-night",
+    "06": "road-night",
+    "07": "road-night",
+    "08": "gate-night",
+    "09": "village-night",
+    "10": "road-dark",
+    "11": "road-dark",
+    "12": "road-night",
+    "13": "road-night",
+    "14": "gate-night",
+    "15": "gate-night",
+    "16": "gate-night",
+    "17": "gate-night",
+    "18": "gate-night",
+    "19": "road-night",
+    "20": "road-night",
+    "21": "road-night",
+    "22": "road-night"
+  },
+  "spots": {
+    "ren": [
+      0.0,
+      0.0,
+      6.0
+    ],
+    "ren_mid": [
+      0.0,
+      0.0,
+      16.0
+    ],
+    "ren_far": [
+      0.0,
+      0.0,
+      20.0
+    ],
+    "gate": [
+      0.0,
+      0.0,
+      18.0
+    ],
+    "gate_out": [
+      0.0,
+      0.0,
+      22.0
+    ],
+    "village": [
+      0.0,
+      0.0,
+      26.0
+    ],
+    "torch_left": [
+      -3.0,
+      1.0,
+      12.0
+    ],
+    "torch_right": [
+      3.0,
+      1.0,
+      12.0
+    ],
+    "walker": [
+      1.4,
+      0.0,
+      14.0
+    ],
+    "bag": [
+      1.4,
+      0.8,
+      13.4
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
