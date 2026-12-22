@@ -1,0 +1,180 @@
+{
+  "defaultSet": "moon-dusk",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "moon-dusk",
+    "02": "moon-dusk",
+    "03": "moon-dusk",
+    "04": "moon-dusk",
+    "05": "moon-dusk",
+    "06": "moon-dusk",
+    "07": "moon-dusk",
+    "08": "moon-dusk",
+    "09": "moon-dusk",
+    "10": "moon-dusk",
+    "11": "moon-dusk",
+    "12": "moon-dusk",
+    "13": "moon-dusk",
+    "14": "moon-square-night",
+    "15": "moon-square-night",
+    "16": "moon-square-night",
+    "17": "moon-square-night",
+    "18": "moon-square-night",
+    "19": "moon-square-night",
+    "20": "moon-square-night",
+    "21": "moon-square-night",
+    "22": "moon-well",
+    "23": "moon-square-night",
+    "24": "moon-well",
+    "25": "moon-well",
+    "26": "moon-well",
+    "27": "moon-well",
+    "28": "moon-well",
+    "29": "moon-well",
+    "30": "moon-well",
+    "31": "moon-well",
+    "32": "moon-well",
+    "33": "moon-square-night",
+    "34": "moon-tower",
+    "35": "moon-tower",
+    "36": "moon-square-night",
+    "37": "moon-square-night",
+    "38": "moon-square-night",
+    "39": "moon-square-night",
+    "40": "moon-dusk-lit",
+    "41": "moon-dusk-lit",
+    "42": "moon-dusk-lit"
+  },
+  "spots": {
+    "well": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "well_water": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "well_front": [
+      0.6,
+      0.0,
+      5.8
+    ],
+    "well_east": [
+      3.6,
+      0.0,
+      2.4
+    ],
+    "well_west": [
+      -3.6,
+      0.0,
+      2.4
+    ],
+    "well_southeast": [
+      1.8,
+      0.0,
+      6.0
+    ],
+    "well_southwest": [
+      -1.8,
+      0.0,
+      6.0
+    ],
+    "plaza": [
+      4.2,
+      0.0,
+      6.4
+    ],
+    "plaza_left": [
+      -4.4,
+      0.0,
+      7.2
+    ],
+    "plaza_far": [
+      6.6,
+      0.0,
+      10.4
+    ],
+    "plaza_west": [
+      -7.2,
+      0.0,
+      8.6
+    ],
+    "plaza_east": [
+      9.4,
+      0.0,
+      6.8
+    ],
+    "plaza_north": [
+      3.8,
+      0.0,
+      -1.2
+    ],
+    "tower_front": [
+      -9.6,
+      0.0,
+      0.4
+    ],
+    "tower_lane": [
+      -10.4,
+      0.0,
+      3.2
+    ],
+    "mayor_at": [
+      5.6,
+      0.0,
+      9.0
+    ],
+    "mara_at": [
+      3.2,
+      0.0,
+      6.8
+    ],
+    "golem_at": [
+      7.4,
+      0.0,
+      4.6
+    ],
+    "bucket_spot": [
+      2.2,
+      0.0,
+      7.2
+    ],
+    "net_spot": [
+      4.2,
+      0.0,
+      3.4
+    ],
+    "ladder_spot": [
+      3.6,
+      0.0,
+      7.6
+    ],
+    "lane_west": [
+      -7.6,
+      0.0,
+      4.0
+    ],
+    "stall_corner": [
+      5.2,
+      0.0,
+      5.2
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}

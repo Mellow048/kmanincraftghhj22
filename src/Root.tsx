@@ -31,5 +31,6 @@ export const Root: React.FC = () => (
     <Composition id="InThisTownSkeletonAndChainedDog" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-skeleton-and-chained-dog/short", tail: 75 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownTheBellOnlyRingsForSomeoneComingHome" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-the-bell-only-rings-for-someone-coming-home/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
     <Composition id="InThisTownEveryoneGetsAProtector" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-everyone-gets-a-protector/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
+    <Composition id="InThisTownTheMoonFellInTheWell" component={McShort} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ ...McShortDefaults, base: "mc-preview/in-this-town-the-moon-fell-in-the-well/short", tail: 0 }} calculateMetadata={mcShortMetadata} />
   </>
 );
