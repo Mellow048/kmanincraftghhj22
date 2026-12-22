@@ -59,30 +59,31 @@ def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_col
             st.set(x, 4, z, "smooth_stone")
     st.fill(-1, -1, 0, 1, -1, 2, "stone_bricks")
 
-    # ---------------- Mr. Wren's library: x -12..-4, z -5..0, roof y=5, doorway x -10..-8
+    # ---------------- Mr. Wren's library: x -12..-4, z -5..0, tall roof, doorway x -10..-8
     st.fill(-12, -1, -5, -4, -1, 0, "stone_bricks")
     st.fill(-11, -1, -4, -5, -1, -1, "oak_planks")
     # back wall z=-5 and side walls x=-12 / x=-4
-    st.fill(-12, 0, -5, -4, 4, -5, "oak_planks")
-    st.fill(-12, 0, -5, -12, 4, 0, "oak_planks")
-    st.fill(-4, 0, -5, -4, 4, 0, "oak_planks")
+    st.fill(-12, 0, -5, -4, 5, -5, "oak_planks")
+    st.fill(-12, 0, -5, -12, 5, 0, "oak_planks")
+    st.fill(-4, 0, -5, -4, 5, 0, "oak_planks")
     for px in (-12, -4):
         for pz in (-5, 0):
-            st.fill(px, 0, pz, px, 4, pz, "oak_log")
-    st.fill(-12, 0, -2, -12, 2, -2, "oak_log")
-    st.fill(-4, 0, -2, -4, 2, -2, "oak_log")
+            st.fill(px, 0, pz, px, 5, pz, "oak_log")
+    st.fill(-12, 0, -2, -12, 3, -2, "oak_log")
+    st.fill(-4, 0, -2, -4, 3, -2, "oak_log")
     # front wall z=0: planks x -11..-5, doorway cells x=-10,-9,-8 y=0,1
-    st.fill(-11, 0, 0, -5, 4, 0, "oak_planks")
+    st.fill(-11, 0, 0, -5, 5, 0, "oak_planks")
     for dx in (-10, -9, -8):
         st.fill(dx, 0, 0, dx, 1, 0, "air")
-        st.set(dx, 0, 0, "oak_door_lower")
-        st.set(dx, 1, 0, "oak_door_upper")
-    # glass windows x=-11 and x=-7,-6,-5 at y=1..2
+    # A library, not a cottage: floor-to-eave bookshelves flank the door, windows above them.
     for wx in (-11, -7, -6, -5):
-        st.fill(wx, 1, 0, wx, 2, 0, "glass")
-    # gable trim + roof
-    st.fill(-12, 5, -5, -4, 5, 0, "oak_planks")
-    st.fill(-12, 6, -5, -4, 6, 0, "oak_slab_bot")
+        st.fill(wx, 1, 0, wx, 2, 0, "bookshelf")
+        st.fill(wx, 3, 0, wx, 4, 0, "glass")
+    st.set(-11, 3, 1, "lantern")
+    st.set(-5, 3, 1, "lantern")
+    # gable trim + tall roof
+    st.fill(-12, 6, -5, -4, 6, 0, "oak_planks")
+    st.fill(-12, 7, -5, -4, 7, 0, "oak_slab_bot")
     # bookshelves along the back interior wall z=-4
     st.fill(-11, 0, -4, -5, 2, -4, "bookshelf")
     # pedestal barrels at (-9,0,-3), (-8,0,-3) top y=1.0
