@@ -51,7 +51,15 @@ KEYS = ([f"block/destroy_stage_{i}" for i in range(10)] + ["block/water_still", 
            "item/potion_overlay", "item/potion", "item/brewing_stand", "item/wheat", "block/poppy", "item/iron_helmet",
            "item/golden_apple", "item/golden_chestplate", "item/golden_helmet", "item/golden_boots", "entity/villager/villager", "entity/villager/type/plains",
            "entity/villager/profession/librarian", "entity/zombie_villager/zombie_villager",
-           "entity/zombie_villager/type/plains", "entity/zombie_villager/profession/librarian"])
+           "entity/zombie_villager/type/plains", "entity/zombie_villager/profession/librarian"]
+        # itw protector short: name tag item + Warden blockProp textures (deepslate / sculk / cyan / soul lantern)
+        + ["item/name_tag", "block/sculk", "block/sculk_catalyst_side", "block/sculk_catalyst_top",
+           "block/sculk_catalyst_bottom", "block/sculk_vein", "block/sculk_sensor_top", "block/sculk_sensor_side",
+           "block/sculk_shrieker_top", "block/deepslate", "block/deepslate_top", "block/deepslate_tiles",
+           "block/deepslate_bricks", "block/polished_deepslate", "block/chiseled_deepslate",
+           "block/cyan_wool", "block/cyan_concrete", "block/cyan_stained_glass", "block/soul_lantern",
+           "block/lantern", "block/obsidian", "block/blackstone", "block/coal_block", "block/black_concrete",
+           "item/soul_lantern", "item/lantern", "item/echo_shard", "item/ominous_bottle"])
 
 # RaidFx.tsx RAID_TEX (arrows, bell, ominous banner layers)
 RAID_KEYS = ["entity/projectiles/arrow", "entity/bell/bell_body", "block/dark_oak_planks", "block/stone",

@@ -1,0 +1,8553 @@
+{
+ "frameworkVersion": 3,
+ "continuous": true,
+ "maxCuts": 40,
+ "shader": "default",
+ "cameraStyle": "in-this-town",
+ "captions": {
+  "style": "mc-pixel",
+  "y": 0.715,
+  "size": 1.05,
+  "letterCase": "upper",
+  "motion": "on-beat",
+  "autoColor": true
+ },
+ "cast": {
+  "hero": {
+   "mob": "player",
+   "skin": "wide/itt_kid",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "mom": {
+   "mob": "player",
+   "skin": "wide/server_mom",
+   "h": 1.8
+  },
+  "dad": {
+   "mob": "player",
+   "skin": "wide/mv_hero",
+   "h": 1.8
+  },
+  "hiss": {
+   "mob": "creeper",
+   "baby": true,
+   "h": 0.9
+  },
+  "friend": {
+   "mob": "player",
+   "skin": "wide/server_friend_a",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "warden-girl": {
+   "mob": "player",
+   "skin": "wide/itt_girl",
+   "h": 1.8
+  },
+  "big-kid-a": {
+   "mob": "player",
+   "skin": "wide/server_bully",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "big-kid-b": {
+   "mob": "player",
+   "skin": "wide/explainer_sam",
+   "h": 1.35,
+   "scale": 0.75
+  },
+  "baker": {
+   "mob": "villager",
+   "overlays": [
+    "type/savanna",
+    "profession/butcher"
+   ],
+   "h": 1.95
+  },
+  "neighbor-a": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/farmer"
+   ],
+   "h": 1.95
+  },
+  "neighbor-b": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/librarian"
+   ],
+   "h": 1.95
+  },
+  "neighbor-c": {
+   "mob": "villager",
+   "overlays": [
+    "type/plains",
+    "profession/cleric"
+   ],
+   "h": 1.95
+  },
+  "town-kid": {
+   "mob": "villager",
+   "baby": true,
+   "overlays": [
+    "type/plains"
+   ],
+   "h": 0.95
+  },
+  "golem": {
+   "mob": "iron_golem",
+   "h": 2.7
+  },
+  "cat": {
+   "mob": "cat",
+   "variant": "entity/cat/tabby",
+   "h": 0.62
+  },
+  "chicken": {
+   "mob": "chicken",
+   "h": 0.7
+  },
+  "ravager-a": {
+   "mob": "ravager",
+   "h": 2.6
+  },
+  "ravager-b": {
+   "mob": "ravager",
+   "h": 2.6
+  },
+  "pillager-a": {
+   "mob": "pillager",
+   "h": 1.95
+  },
+  "pillager-b": {
+   "mob": "pillager",
+   "h": 1.95
+  },
+  "pillager-c": {
+   "mob": "pillager",
+   "h": 1.95
+  }
+ },
+ "shots": {
+  "01": {
+   "set": "square-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,friend,warden-girl",
+    "headroom": 0.22,
+    "azimuth": -10,
+    "azimuthTo": 6,
+    "elevation": 6,
+    "elevationTo": 4,
+    "fov": 68,
+    "fovTo": 64,
+    "min_d": 9.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:hero,friend,warden-girl",
+      "start": 0,
+      "end": "@kid",
+      "azimuth": -10,
+      "azimuthTo": 6,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 68,
+      "fovTo": 64,
+      "min_d": 9.2,
+      "headroom": 0.22
+     },
+     {
+      "shot": "medium",
+      "subject": "hero",
+      "start": "@kid",
+      "end": "end",
+      "azimuth": -6,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "elevationTo": 2,
+      "fov": 52,
+      "fovTo": 46,
+      "min_d": 4.2,
+      "headroom": 0.18
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      3.6
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "friend": {
+     "at": [
+      2.0,
+      0.0,
+      2.8
+     ],
+     "facing": -10.0,
+     "look": "cam"
+    },
+    "golem": {
+     "at": [
+      3.2,
+      0.0,
+      1.8
+     ],
+     "facing": 10.0
+    },
+    "warden-girl": {
+     "at": [
+      -6.4,
+      0.0,
+      2.6
+     ],
+     "facing": 12.0,
+     "look": "cam"
+    },
+    "town-kid": {
+     "at": [
+      0.6,
+      0.0,
+      4.6
+     ],
+     "facing": -6.0,
+     "look": "cam"
+    },
+    "baker": {
+     "at": [
+      4.6,
+      0.0,
+      4.4
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "armsUp",
+      "f": "@protector",
+      "len": 24
+     },
+     {
+      "kind": "bounce",
+      "f": 0,
+      "n": 2,
+      "every": 16,
+      "hop": 0.12
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "nod",
+      "f": 0,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "warden-girl": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral"
+     }
+    ],
+    "golem": [
+     {
+      "kind": "nod",
+      "f": "@ten",
+      "len": 18
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "n": 2,
+      "every": 14,
+      "hop": 0.1
+     }
+    ],
+    "baker": [
+     {
+      "kind": "wave",
+      "f": 0,
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -7.6,
+         0.0,
+         0.9
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.36,
+         0.82,
+         0.46
+        ],
+        "off": [
+         0.24,
+         0.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.36,
+         0.82,
+         0.46
+        ],
+        "off": [
+         -0.24,
+         0.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         1.05,
+         0.85,
+         0.66
+        ],
+        "off": [
+         0.0,
+         0.78,
+         0.0
+        ],
+        "tex": "block/deepslate_tiles"
+       },
+       {
+        "size": [
+         0.92,
+         0.92,
+         0.64
+        ],
+        "off": [
+         0.0,
+         1.55,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.18,
+         1.12,
+         0.26
+        ],
+        "off": [
+         0.64,
+         1.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.18,
+         1.12,
+         0.26
+        ],
+        "off": [
+         -0.64,
+         1.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.74,
+         0.62,
+         0.68
+        ],
+        "off": [
+         0.0,
+         2.42,
+         0.0
+        ],
+        "tex": "block/deepslate_bricks"
+       },
+       {
+        "size": [
+         0.16,
+         0.1,
+         0.06
+        ],
+        "off": [
+         -0.18,
+         2.52,
+         0.35
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.16,
+         0.1,
+         0.06
+        ],
+        "off": [
+         0.18,
+         2.52,
+         0.35
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.44,
+         0.44,
+         0.1
+        ],
+        "off": [
+         0.0,
+         1.62,
+         0.33
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.1,
+         0.34,
+         0.1
+        ],
+        "off": [
+         0.2,
+         3.02,
+         -0.1
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.1,
+         0.34,
+         0.1
+        ],
+        "off": [
+         -0.2,
+         3.02,
+         -0.1
+        ],
+        "tex": "block/cyan_concrete"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "warden"
+      ]
+     }
+    ],
+    "rims": [
+     {
+      "actor": "warden-girl",
+      "at": [
+       -7.6,
+       2.9,
+       1.5
+      ],
+      "color": "#5ffbff",
+      "i": 2.0,
+      "reach": 6.5
+     }
+    ],
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@kid"
+      ]
+     },
+     {
+      "id": "friend",
+      "f": [
+       0,
+       "@kid"
+      ]
+     },
+     {
+      "id": "warden-girl",
+      "f": [
+       0,
+       "@kid"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "02": {
+   "set": "square-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "group:hero,hiss",
+    "headroom": 0.18,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.7,
+      0.0,
+      3.5
+     ],
+     "facing": 0.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -0.9,
+      0.0,
+      3.3
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hiss": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 28
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "fallBack",
+      "f": "@mine",
+      "len": 10,
+      "dist": 0.3
+     }
+    ],
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": "@mine",
+      "len": 12
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "bursts": [
+     {
+      "f": "@hissed",
+      "at": [
+       -0.9,
+       1.15,
+       3.45
+      ],
+      "colors": [
+       "#8cff5a",
+       "#d9ffb0"
+      ],
+      "n": 10,
+      "speed": 1.4
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "hiss"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "03": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.2,
+    "azimuth": -16,
+    "azimuthTo": 2,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.6
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      3.8
+     ],
+     "facing": -24.0,
+     "look": "cam"
+    },
+    "mom": {
+     "at": [
+      -3.6,
+      0.0,
+      3.2
+     ],
+     "facing": 20.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "name-tag-hero",
+     "item": "name_tag",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "lookUp",
+      "f": "@Tomorrow",
+      "len": 16
+     },
+     {
+      "kind": "nod",
+      "f": "@ten",
+      "len": 12
+     },
+     {
+      "kind": "lift",
+      "f": "@picked",
+      "len": 20
+     }
+    ],
+    "mom": [
+     {
+      "kind": "nod",
+      "f": "@name",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@picked",
+       "item": "name-tag-hero"
+      }
+     ]
+    },
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "04": {
+   "set": "square-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "hero",
+    "headroom": 0.18,
+    "azimuth": -10,
+    "azimuthTo": 4,
+    "elevation": 3,
+    "elevationTo": 1,
+    "fov": 50,
+    "fovTo": 44,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -2.4,
+      0.0,
+      3.8
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "friend": {
+     "at": [
+      1.4,
+      0.0,
+      3.0
+     ],
+     "facing": -14.0,
+     "look": "hero"
+    },
+    "town-kid": {
+     "at": [
+      -5.4,
+      0.0,
+      4.2
+     ],
+     "facing": 10.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "name-tag-hero",
+     "item": "name_tag",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "pose",
+      "f": "@Titan",
+      "len": 20
+     },
+     {
+      "kind": "armsUp",
+      "f": "@Big",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": "@Titan",
+      "expr": "excited"
+     },
+     {
+      "kind": "tag",
+      "f": "@Titan",
+      "text": "TITAN",
+      "len": 60,
+      "size": 1.15
+     }
+    ],
+    "friend": [
+     {
+      "kind": "doubleTake",
+      "f": "@terrifying",
+      "len": 14
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "expr",
+      "f": "@terrifying",
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "name-tag-hero"
+      }
+     ]
+    },
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "05": {
+   "set": "square-day",
+   "cam": {
+    "shot": "low_angle",
+    "subject": {
+     "at": [
+      3.0,
+      1.8,
+      2.4
+     ],
+     "h": 2.8,
+     "facing": 0.0,
+     "w": 3.8
+    },
+    "headroom": 0.2,
+    "azimuth": -6,
+    "azimuthTo": 8,
+    "elevation": -6,
+    "elevationTo": -9,
+    "fov": 56,
+    "fovTo": 60,
+    "min_d": 5.6
+   },
+   "figs": {
+    "friend": {
+     "at": [
+      2.2,
+      0.0,
+      3.0
+     ],
+     "facing": -124.0,
+     "look": "golem"
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.2
+     ],
+     "facing": 8.0
+    },
+    "hero": {
+     "at": [
+      0.2,
+      0.0,
+      4.2
+     ],
+     "facing": -8.0,
+     "look": "golem"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "friend": [
+     {
+      "kind": "point",
+      "f": "@golem",
+      "len": 26,
+      "target": [
+       3.4,
+       2.6,
+       2.2
+      ]
+     }
+    ],
+    "golem": [
+     {
+      "kind": "armsUp",
+      "f": "@big",
+      "len": 22
+     },
+     {
+      "kind": "nod",
+      "f": "@sun",
+      "len": 14
+     }
+    ],
+    "hero": [
+     {
+      "kind": "lookUp",
+      "f": "@block",
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": "@block",
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       3.0,
+       1.8,
+       2.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "06": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -7.4,
+      1.9,
+      1.0
+     ],
+     "h": 2.6,
+     "facing": 0.0,
+     "w": 3.8
+    },
+    "headroom": 0.2,
+    "azimuth": -16,
+    "azimuthTo": 4,
+    "elevation": 2,
+    "elevationTo": -4,
+    "fov": 54,
+    "fovTo": 50,
+    "min_d": 6.0
+   },
+   "figs": {
+    "warden-girl": {
+     "at": [
+      -6.0,
+      0.0,
+      2.8
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "baker": {
+     "at": [
+      -2.8,
+      0.0,
+      4.6
+     ],
+     "facing": 0.0,
+     "look": "warden-girl"
+    },
+    "town-kid": {
+     "at": [
+      -2.0,
+      0.0,
+      5.0
+     ],
+     "facing": 0.0,
+     "look": "warden-girl"
+    },
+    "hero": {
+     "at": [
+      -3.4,
+      0.0,
+      4.2
+     ],
+     "facing": 0.0,
+     "look": "warden-girl"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "warden-girl": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "lookCam",
+      "f": "@Nobody",
+      "len": 20
+     }
+    ],
+    "baker": [
+     {
+      "kind": "headGrab",
+      "f": "@Nobody",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "panicJump",
+      "f": "@breathes",
+      "len": 10,
+      "hop": 0.15
+     }
+    ],
+    "hero": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -7.6,
+         0.0,
+         0.9
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.36,
+         0.82,
+         0.46
+        ],
+        "off": [
+         0.24,
+         0.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.36,
+         0.82,
+         0.46
+        ],
+        "off": [
+         -0.24,
+         0.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         1.05,
+         0.85,
+         0.66
+        ],
+        "off": [
+         0.0,
+         0.78,
+         0.0
+        ],
+        "tex": "block/deepslate_tiles"
+       },
+       {
+        "size": [
+         0.92,
+         0.92,
+         0.64
+        ],
+        "off": [
+         0.0,
+         1.55,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.18,
+         1.12,
+         0.26
+        ],
+        "off": [
+         0.64,
+         1.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.18,
+         1.12,
+         0.26
+        ],
+        "off": [
+         -0.64,
+         1.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.74,
+         0.62,
+         0.68
+        ],
+        "off": [
+         0.0,
+         2.42,
+         0.0
+        ],
+        "tex": "block/deepslate_bricks"
+       },
+       {
+        "size": [
+         0.16,
+         0.1,
+         0.06
+        ],
+        "off": [
+         -0.18,
+         2.52,
+         0.35
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.16,
+         0.1,
+         0.06
+        ],
+        "off": [
+         0.18,
+         2.52,
+         0.35
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.44,
+         0.44,
+         0.1
+        ],
+        "off": [
+         0.0,
+         1.62,
+         0.33
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.1,
+         0.34,
+         0.1
+        ],
+        "off": [
+         0.2,
+         3.02,
+         -0.1
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.1,
+         0.34,
+         0.1
+        ],
+        "off": [
+         -0.2,
+         3.02,
+         -0.1
+        ],
+        "tex": "block/cyan_concrete"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "warden"
+      ]
+     }
+    ],
+    "rims": [
+     {
+      "actor": "warden-girl",
+      "at": [
+       -7.6,
+       2.9,
+       1.4
+      ],
+      "color": "#5ffbff",
+      "i": 2.4,
+      "reach": 7.0
+     }
+    ],
+    "tags": [
+     "ignore:baker",
+     "ignore:town-kid",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -7.4,
+       1.9,
+       1.0
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "07": {
+   "set": "square-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hero,mom,dad",
+    "headroom": 0.22,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "elevation": 8,
+    "elevationTo": 5,
+    "fov": 66,
+    "fovTo": 60,
+    "min_d": 8.6,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": "group:hero,mom,dad",
+      "start": 0,
+      "end": "@watched",
+      "azimuth": -12,
+      "azimuthTo": 4,
+      "elevation": 8,
+      "elevationTo": 5,
+      "fov": 66,
+      "fovTo": 60,
+      "min_d": 8.6,
+      "headroom": 0.22
+     },
+     {
+      "shot": "medium",
+      "subject": "hero",
+      "start": "@watched",
+      "end": "end",
+      "azimuth": -6,
+      "azimuthTo": 2,
+      "elevation": 4,
+      "elevationTo": 2,
+      "fov": 50,
+      "fovTo": 44,
+      "min_d": 4.0,
+      "headroom": 0.18
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.1,
+      0.0,
+      3.35
+     ],
+     "facing": 6.0,
+     "look": "cam"
+    },
+    "mom": {
+     "at": [
+      -6.2,
+      0.0,
+      4.3
+     ],
+     "facing": 14.0,
+     "look": "hero"
+    },
+    "dad": {
+     "at": [
+      -1.9,
+      0.0,
+      4.2
+     ],
+     "facing": -16.0,
+     "look": "hero"
+    },
+    "friend": {
+     "at": [
+      0.8,
+      0.0,
+      3.2
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    },
+    "warden-girl": {
+     "at": [
+      -7.9,
+      0.0,
+      4.9
+     ],
+     "facing": 8.0,
+     "look": "hero"
+    },
+    "baker": {
+     "at": [
+      2.4,
+      0.0,
+      4.9
+     ],
+     "facing": -8.0,
+     "look": "hero"
+    },
+    "neighbor-a": {
+     "at": [
+      3.8,
+      0.0,
+      3.9
+     ],
+     "facing": -16.0,
+     "look": "hero"
+    },
+    "neighbor-b": {
+     "at": [
+      -9.4,
+      0.0,
+      3.6
+     ],
+     "facing": 22.0,
+     "look": "hero"
+    },
+    "town-kid": {
+     "at": [
+      -8.4,
+      0.0,
+      5.2
+     ],
+     "facing": 18.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "bounce",
+      "f": "@birthday",
+      "n": 2,
+      "every": 14,
+      "hop": 0.12
+     },
+     {
+      "kind": "armsUp",
+      "f": "@watched",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "palms",
+      "f": "@watched",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "wave",
+      "f": "@Even",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "wave",
+      "f": 0,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "warden-girl": [
+     {
+      "kind": "nod",
+      "f": "@watched",
+      "len": 16
+     }
+    ],
+    "baker": [
+     {
+      "kind": "wave",
+      "f": 0,
+      "len": 30
+     }
+    ],
+    "neighbor-a": [
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 2,
+      "every": 12,
+      "hop": 0.08
+     }
+    ],
+    "neighbor-b": [
+     {
+      "kind": "nod",
+      "f": 0,
+      "len": 24
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "n": 2,
+      "every": 16,
+      "hop": 0.1
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "bursts": [
+     {
+      "f": "@Stone",
+      "at": [
+       -4.5,
+       2.4,
+       1.7
+      ],
+      "colors": [
+       "#7dfffb",
+       "#ffffff",
+       "#c8f76a"
+      ],
+      "n": 16,
+      "speed": 1.6
+     }
+    ],
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@watched"
+      ]
+     },
+     {
+      "id": "mom",
+      "f": [
+       0,
+       "@watched"
+      ]
+     },
+     {
+      "id": "dad",
+      "f": [
+       0,
+       "@watched"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "08": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      -4.4,
+      1.4,
+      2.4
+     ],
+     "h": 2.0,
+     "facing": 0.0,
+     "w": 2.6
+    },
+    "headroom": 0.2,
+    "azimuth": -10,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.8,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        -4.4,
+        1.4,
+        2.4
+       ],
+       "h": 2.0,
+       "facing": 0.0,
+       "w": 2.6
+      },
+      "start": 0,
+      "end": "@creeper",
+      "azimuth": -10,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "elevationTo": 2,
+      "fov": 54,
+      "fovTo": 48,
+      "min_d": 3.8,
+      "headroom": 0.2
+     },
+     {
+      "shot": "closeup",
+      "subject": "hiss",
+      "start": "@creeper",
+      "end": "end",
+      "azimuth": 0,
+      "azimuthTo": -6,
+      "elevation": 2,
+      "elevationTo": 0,
+      "fov": 46,
+      "fovTo": 42,
+      "min_d": 3.0,
+      "headroom": 0.16
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -3.2,
+      0.0,
+      4.0
+     ],
+     "facing": 8.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -4.3,
+      0.0,
+      2.3
+     ],
+     "facing": 4.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -4.35,
+        0.0,
+        2.15
+       ],
+       "facing": 4.0,
+       "look": "hero"
+      },
+      {
+       "f": "@green",
+       "at": [
+        -4.3,
+        0.0,
+        2.45
+       ],
+       "facing": 4.0,
+       "look": "hero"
+      },
+      {
+       "f": "@Small",
+       "at": [
+        -4.2,
+        0.0,
+        2.85
+       ],
+       "facing": 2.0,
+       "look": "hero"
+      },
+      {
+       "f": "end",
+       "at": [
+        -4.15,
+        0.0,
+        3.05
+       ],
+       "facing": 0.0,
+       "look": "hero"
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hiss": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 100
+     },
+     {
+      "kind": "expr",
+      "f": "@Small",
+      "expr": "worried"
+     },
+     {
+      "kind": "headShake",
+      "f": "@Shaky",
+      "len": 24
+     }
+    ],
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": "@creeper",
+      "len": 12
+     },
+     {
+      "kind": "expr",
+      "f": "@creeper",
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "bursts": [
+     {
+      "f": "@light",
+      "at": [
+       -4.5,
+       1.6,
+       1.9
+      ],
+      "colors": [
+       "#8cff5a",
+       "#d9ffb0",
+       "#ffffff"
+      ],
+      "n": 14,
+      "speed": 1.4
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -4.4,
+       1.4,
+       2.4
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@creeper"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "09": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "group:hero,hiss,cat",
+    "headroom": 0.2,
+    "azimuth": -18,
+    "azimuthTo": 6,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 56,
+    "fovTo": 50,
+    "min_d": 4.8,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "group:hero,hiss,cat",
+      "start": 0,
+      "end": "@jumped",
+      "azimuth": -18,
+      "azimuthTo": 6,
+      "elevation": 5,
+      "elevationTo": 3,
+      "fov": 56,
+      "fovTo": 50,
+      "min_d": 4.8,
+      "headroom": 0.2
+     },
+     {
+      "shot": "closeup",
+      "subject": "hiss",
+      "start": "@jumped",
+      "end": "end",
+      "azimuth": -8,
+      "azimuthTo": 8,
+      "elevation": 3,
+      "elevationTo": 1,
+      "fov": 46,
+      "fovTo": 42,
+      "min_d": 3.0,
+      "headroom": 0.16
+     }
+    ]
+   },
+   "figs": {
+    "cat": {
+     "at": [
+      -1.6,
+      0.0,
+      2.6
+     ],
+     "facing": -80.0,
+     "walk": {
+      "via": [
+       [
+        -1.6,
+        0.0,
+        2.6
+       ],
+       [
+        -0.2,
+        0.0,
+        2.3
+       ]
+      ],
+      "start": 0,
+      "speed": 0.04
+     }
+    },
+    "hero": {
+     "at": [
+      -3.4,
+      0.0,
+      3.5
+     ],
+     "facing": -60.0,
+     "look": "cat"
+    },
+    "hiss": {
+     "at": [
+      -2.6,
+      0.0,
+      3.3
+     ],
+     "facing": -70.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -2.6,
+        0.0,
+        3.3
+       ],
+       "facing": -70.0,
+       "look": "cat"
+      },
+      {
+       "f": "@hissed",
+       "at": [
+        -2.9,
+        0.0,
+        3.5
+       ],
+       "facing": -70.0,
+       "look": "cat"
+      },
+      {
+       "f": "@jumped",
+       "at": [
+        -3.7,
+        0.0,
+        3.9
+       ],
+       "facing": -80.0,
+       "look": "cat"
+      },
+      {
+       "f": "@behind",
+       "at": [
+        -4.0,
+        0.0,
+        4.15
+       ],
+       "facing": -90.0,
+       "look": "cat"
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "cat": [
+     {
+      "kind": "nod",
+      "f": 0,
+      "len": 40
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "panicJump",
+      "f": "@hissed",
+      "len": 16,
+      "hop": 0.3
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 40
+     }
+    ],
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": "@jumped",
+      "len": 12
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@jumped"
+      ]
+     },
+     {
+      "id": "hiss",
+      "f": [
+       0,
+       "@jumped"
+      ]
+     },
+     {
+      "id": "cat",
+      "f": [
+       0,
+       "@jumped"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "10": {
+   "set": "square-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.2,
+    "azimuth": -14,
+    "azimuthTo": 4,
+    "elevation": 5,
+    "elevationTo": 2,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.8,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "hero",
+      "start": 0,
+      "end": "@Titan",
+      "azimuth": -14,
+      "azimuthTo": 4,
+      "elevation": 5,
+      "elevationTo": 2,
+      "fov": 54,
+      "fovTo": 48,
+      "min_d": 3.8,
+      "headroom": 0.2
+     },
+     {
+      "shot": "reaction_closeup",
+      "subject": "hero",
+      "start": "@Titan",
+      "end": "end",
+      "azimuth": -4,
+      "azimuthTo": 8,
+      "elevation": 3,
+      "elevationTo": 0,
+      "fov": 46,
+      "fovTo": 42,
+      "min_d": 3.0,
+      "headroom": 0.16
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -3.4,
+      0.0,
+      3.9
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "hiss": {
+     "at": [
+      -2.6,
+      0.0,
+      4.2
+     ],
+     "facing": -20.0,
+     "look": "hero"
+    },
+    "baker": {
+     "at": [
+      -0.8,
+      0.0,
+      4.8
+     ],
+     "facing": -8.0,
+     "look": "hero"
+    },
+    "neighbor-a": {
+     "at": [
+      0.8,
+      0.0,
+      4.4
+     ],
+     "facing": -16.0,
+     "look": "hero"
+    },
+    "friend": {
+     "at": [
+      -5.8,
+      0.0,
+      4.6
+     ],
+     "facing": 22.0,
+     "look": "hero"
+    },
+    "town-kid": {
+     "at": [
+      -6.6,
+      0.0,
+      4.0
+     ],
+     "facing": 26.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": "@Everyone",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": "@Titan",
+      "expr": "sad"
+     },
+     {
+      "kind": "armsCrossed",
+      "f": "@weed",
+      "len": 20
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "curl",
+      "f": 0,
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "baker": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "n": 2,
+      "every": 14,
+      "hop": 0.08
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "neighbor-a": [
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 2,
+      "every": 14,
+      "hop": 0.08
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "bounce",
+      "f": 2,
+      "n": 2,
+      "every": 16,
+      "hop": 0.08
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "n": 2,
+      "every": 14,
+      "hop": 0.1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@Titan"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "11": {
+   "set": "square-day",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:hero,hiss",
+    "headroom": 0.18,
+    "azimuth": -10,
+    "azimuthTo": 6,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.4,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "two:hero,hiss",
+      "start": 0,
+      "end": "@wrote",
+      "azimuth": -10,
+      "azimuthTo": 2,
+      "elevation": 4,
+      "elevationTo": 2,
+      "fov": 52,
+      "fovTo": 46,
+      "min_d": 3.6,
+      "headroom": 0.18
+     },
+     {
+      "shot": "face_closeup",
+      "subject": "hiss",
+      "start": "@wrote",
+      "end": "end",
+      "azimuth": 6,
+      "azimuthTo": -8,
+      "elevation": 2,
+      "elevationTo": 0,
+      "fov": 44,
+      "fovTo": 38,
+      "min_d": 2.6,
+      "headroom": 0.15
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -3.5,
+      0.0,
+      3.8
+     ],
+     "facing": -83.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -2.7,
+      0.0,
+      3.9
+     ],
+     "facing": 100.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "name-tag-hero",
+     "item": "name_tag",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "reach",
+      "f": "@wrote",
+      "len": 18,
+      "target": [
+       -2.7,
+       0.9,
+       3.9
+      ]
+     },
+     {
+      "kind": "nod",
+      "f": "@Hiss",
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": "@Hiss",
+      "expr": "happy"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "expr",
+      "f": "@Hiss",
+      "expr": "happy"
+     },
+     {
+      "kind": "bounce",
+      "f": "@Hiss",
+      "n": 2,
+      "every": 10,
+      "hop": 0.1
+     },
+     {
+      "kind": "tag",
+      "f": "@Hiss",
+      "text": "HISS",
+      "len": 50,
+      "size": 1.1
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "name-tag-hero"
+      }
+     ]
+    },
+    "glints": [
+     {
+      "actor": "hiss",
+      "f": "@Hiss",
+      "mode": "joy"
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@wrote"
+      ]
+     },
+     {
+      "id": "hiss",
+      "f": [
+       0,
+       "@wrote"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "12": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.2,
+    "azimuth": -14,
+    "azimuthTo": 4,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.8
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -11.6,
+      0.0,
+      2.2
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "hiss": {
+     "at": [
+      -10.5,
+      0.0,
+      2.4
+     ],
+     "facing": 0.0
+    },
+    "mom": {
+     "at": [
+      -12.6,
+      0.0,
+      2.45
+     ],
+     "facing": 10.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "nod",
+      "f": "@guarded",
+      "len": 12
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "n": 2,
+      "every": 14,
+      "hop": 0.08
+     }
+    ],
+    "mom": [
+     {
+      "kind": "wave",
+      "f": "@morning",
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "13": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:hiss,hero",
+    "headroom": 0.2,
+    "azimuth": -12,
+    "azimuthTo": 6,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 3.6
+   },
+   "figs": {
+    "chicken": {
+     "at": [
+      -8.8,
+      0.0,
+      3.4
+     ],
+     "facing": 90.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -8.8,
+        0.0,
+        3.4
+       ],
+       "facing": 90.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -7.9,
+        0.0,
+        3.2
+       ],
+       "facing": 80.0
+      }
+     ]
+    },
+    "hiss": {
+     "at": [
+      -10.45,
+      0.0,
+      2.35
+     ],
+     "facing": -40.0,
+     "look": "chicken"
+    },
+    "hero": {
+     "at": [
+      -11.6,
+      0.0,
+      2.2
+     ],
+     "facing": -20.0,
+     "look": "hiss"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "chicken": [
+     {
+      "kind": "peck",
+      "f": 0,
+      "len": 20
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "panicJump",
+      "f": "@jumped",
+      "len": 14,
+      "hop": 0.35
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "headGrab",
+      "f": "@clucked",
+      "len": 12
+     }
+    ],
+    "hero": [
+     {
+      "kind": "headGrab",
+      "f": "@clucked",
+      "len": 12
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hiss"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "14": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "mom",
+    "headroom": 0.2,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 4.0
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      -12.5,
+      0.0,
+      2.45
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "neighbor-a": {
+     "at": [
+      -7.8,
+      0.0,
+      3.6
+     ],
+     "facing": 20.0,
+     "look": "mom"
+    },
+    "neighbor-b": {
+     "at": [
+      -6.6,
+      0.0,
+      3.9
+     ],
+     "facing": 10.0,
+     "look": "mom"
+    },
+    "hero": {
+     "at": [
+      -11.3,
+      0.0,
+      2.1
+     ],
+     "facing": 0.0,
+     "look": "mom"
+    },
+    "hiss": {
+     "at": [
+      -10.5,
+      0.0,
+      2.4
+     ],
+     "facing": 110.6,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "bounce",
+      "f": 0,
+      "n": 2,
+      "every": 12,
+      "hop": 0.1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     },
+     {
+      "kind": "talk",
+      "f": "@laughed",
+      "len": 20
+     }
+    ],
+    "neighbor-a": [
+     {
+      "kind": "bounce",
+      "f": 4,
+      "n": 2,
+      "every": 12,
+      "hop": 0.08
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "neighbor-b": [
+     {
+      "kind": "bounce",
+      "f": 8,
+      "n": 2,
+      "every": 12,
+      "hop": 0.08
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "curl",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "_scene",
+     "exit:neighbor-a@0-end",
+     "exit:neighbor-b@0-end",
+     "exit:hero@0-end",
+     "exit:hiss@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "mom"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "15": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      -9.2,
+      1.2,
+      3.5
+     ],
+     "h": 2.2,
+     "facing": 0.0,
+     "w": 5.0
+    },
+    "headroom": 0.22,
+    "azimuth": -20,
+    "azimuthTo": 8,
+    "elevation": 6,
+    "elevationTo": 4,
+    "fov": 64,
+    "fovTo": 58,
+    "min_d": 7.2,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        -9.2,
+        1.2,
+        3.5
+       ],
+       "h": 2.2,
+       "facing": 0.0,
+       "w": 5.0
+      },
+      "start": 0,
+      "end": "@stomped",
+      "azimuth": -20,
+      "azimuthTo": 8,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 64,
+      "fovTo": 58,
+      "min_d": 7.2,
+      "headroom": 0.22
+     },
+     {
+      "shot": "medium",
+      "subject": "hiss",
+      "start": "@stomped",
+      "end": "end",
+      "azimuth": -14,
+      "azimuthTo": 6,
+      "elevation": 4,
+      "elevationTo": 2,
+      "fov": 50,
+      "fovTo": 44,
+      "min_d": 3.6,
+      "headroom": 0.18
+     }
+    ]
+   },
+   "figs": {
+    "golem": {
+     "at": [
+      -8.4,
+      0.0,
+      4.9
+     ],
+     "facing": 90.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -8.4,
+        0.0,
+        4.9
+       ],
+       "facing": 90.0
+      },
+      {
+       "f": "@stomped",
+       "at": [
+        -7.7,
+        0.0,
+        4.7
+       ],
+       "facing": 90.0
+      }
+     ]
+    },
+    "big-kid-a": {
+     "at": [
+      -7.0,
+      0.0,
+      5.4
+     ],
+     "facing": 131.0,
+     "look": "hero"
+    },
+    "big-kid-b": {
+     "at": [
+      -6.2,
+      0.0,
+      5.0
+     ],
+     "facing": 40.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -11.3,
+      0.0,
+      2.1
+     ],
+     "facing": -55.0,
+     "look": "golem"
+    },
+    "hiss": {
+     "at": [
+      -10.5,
+      0.0,
+      2.4
+     ],
+     "facing": -50.0,
+     "look": "golem"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "golem": [
+     {
+      "kind": "stomp",
+      "f": "@stomped",
+      "len": 16
+     },
+     {
+      "kind": "nod",
+      "f": "@heavy",
+      "len": 10
+     }
+    ],
+    "big-kid-a": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "point",
+      "f": "@protector",
+      "len": 18,
+      "target": [
+       -10.45,
+       0.6,
+       2.4
+      ]
+     }
+    ],
+    "big-kid-b": [
+     {
+      "kind": "bounce",
+      "f": "@stomped",
+      "n": 1,
+      "every": 10,
+      "hop": 0.06
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "shuffle",
+      "f": 0,
+      "len": 20
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ]
+   },
+   "shake": [
+    {
+     "f": "@stomped",
+     "amp": 0.22,
+     "len": 10
+    }
+   ],
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -9.2,
+       1.2,
+       3.5
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@stomped"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "16": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "wide",
+    "subject": "group:hiss,hero,big-kid-a,big-kid-b",
+    "headroom": 0.22,
+    "azimuth": -16,
+    "azimuthTo": 6,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 64,
+    "fovTo": 58,
+    "min_d": 7.6,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "hiss",
+      "start": 0,
+      "end": "@ran",
+      "azimuth": -16,
+      "azimuthTo": 6,
+      "elevation": 4,
+      "elevationTo": 2,
+      "fov": 50,
+      "fovTo": 44,
+      "min_d": 3.4,
+      "headroom": 0.18
+     },
+     {
+      "shot": "wide",
+      "subject": "group:big-kid-a,big-kid-b",
+      "start": "@ran",
+      "end": "end",
+      "azimuth": 10,
+      "azimuthTo": -6,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 60,
+      "fovTo": 54,
+      "min_d": 6.0,
+      "headroom": 0.22
+     }
+    ]
+   },
+   "figs": {
+    "hiss": {
+     "at": [
+      -10.45,
+      0.0,
+      2.4
+     ],
+     "facing": -40.0
+    },
+    "hero": {
+     "at": [
+      -11.5,
+      0.0,
+      2.2
+     ],
+     "facing": -20.0,
+     "look": "hiss"
+    },
+    "big-kid-a": {
+     "at": [
+      -7.4,
+      0.0,
+      5.4
+     ],
+     "facing": 60.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -7.4,
+        0.0,
+        5.4
+       ],
+       "facing": 60.0
+      },
+      {
+       "f": "@ran",
+       "at": [
+        -4.6,
+        0.0,
+        5.8
+       ],
+       "facing": 60.0
+      }
+     ]
+    },
+    "big-kid-b": {
+     "at": [
+      -6.6,
+      0.0,
+      5.0
+     ],
+     "facing": 50.0,
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -6.6,
+        0.0,
+        5.0
+       ],
+       "facing": 50.0
+      },
+      {
+       "f": "@ran",
+       "at": [
+        -3.9,
+        0.0,
+        5.4
+       ],
+       "facing": 60.0
+      }
+     ]
+    },
+    "golem": {
+     "at": [
+      -7.9,
+      0.0,
+      4.8
+     ],
+     "facing": 90.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hiss": [
+     {
+      "kind": "bounce",
+      "f": "@puffed",
+      "n": 2,
+      "every": 10,
+      "hop": 0.14
+     },
+     {
+      "kind": "expr",
+      "f": "@glowed",
+      "expr": "angry"
+     },
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 30
+     }
+    ],
+    "big-kid-a": [
+     {
+      "kind": "expr",
+      "f": "@puffed",
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": "@laughed",
+      "expr": "excited"
+     },
+     {
+      "kind": "bounce",
+      "f": "@laughed",
+      "n": 2,
+      "every": 12,
+      "hop": 0.08
+     }
+    ],
+    "big-kid-b": [
+     {
+      "kind": "expr",
+      "f": "@puffed",
+      "expr": "shock"
+     },
+     {
+      "kind": "expr",
+      "f": "@laughed",
+      "expr": "excited"
+     },
+     {
+      "kind": "bounce",
+      "f": "@laughed",
+      "n": 2,
+      "every": 12,
+      "hop": 0.08
+     }
+    ],
+    "hero": [
+     {
+      "kind": "armsUp",
+      "f": "@glowed",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": "@glowed",
+      "expr": "excited"
+     }
+    ],
+    "golem": [
+     {
+      "kind": "nod",
+      "f": "@ran",
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "bursts": [
+     {
+      "f": "@glowed",
+      "at": [
+       -10.45,
+       1.05,
+       2.75
+      ],
+      "colors": [
+       "#8cff5a",
+       "#d9ffb0",
+       "#ffffff"
+      ],
+      "n": 16,
+      "speed": 1.7
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hiss",
+      "f": "@glowed",
+      "mode": "realise"
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hiss",
+      "f": [
+       0,
+       "@ran"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "17": {
+   "set": "porch-day",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:big-kid-a,big-kid-b",
+    "headroom": 0.2,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 4.4
+   },
+   "figs": {
+    "big-kid-a": {
+     "at": [
+      -6.2,
+      0.0,
+      5.6
+     ],
+     "facing": 124.0,
+     "look": "hero"
+    },
+    "big-kid-b": {
+     "at": [
+      -5.2,
+      0.0,
+      6.0
+     ],
+     "facing": 112.0,
+     "look": "hero"
+    },
+    "hero": {
+     "at": [
+      -11.2,
+      0.0,
+      2.2
+     ],
+     "facing": 0.0,
+     "look": "big-kid-a"
+    },
+    "hiss": {
+     "at": [
+      -10.5,
+      0.0,
+      2.4
+     ],
+     "facing": 0.0,
+     "look": "big-kid-a"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "big-kid-a": [
+     {
+      "kind": "talk",
+      "f": "@Nice",
+      "len": 34
+     },
+     {
+      "kind": "point",
+      "f": "@bomb",
+      "len": 16,
+      "target": [
+       -10.5,
+       0.6,
+       2.4
+      ]
+     },
+     {
+      "kind": "bounce",
+      "f": "@bomb",
+      "n": 2,
+      "every": 10,
+      "hop": 0.08
+     }
+    ],
+    "big-kid-b": [
+     {
+      "kind": "talk",
+      "f": "@bomb",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "excited"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "fists",
+      "f": "@Nice",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": "@bomb",
+      "expr": "angry"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 2.0,
+     "hemiSky": "#fff4d6",
+     "hemiGround": "#6b6a55",
+     "sunI": 2.0,
+     "sun": "#fff1d0",
+     "sky": "#63a8ff",
+     "fog": "#cfe6ff",
+     "fogNear": 26,
+     "fogFar": 96,
+     "blockLight": 15
+    },
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "big-kid-a"
+     },
+     {
+      "id": "big-kid-b"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "18": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": "two:hero,hiss",
+    "headroom": 0.2,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 4.0
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -11.6,
+      0.0,
+      1.9
+     ],
+     "facing": 0.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -11.5,
+      0.0,
+      2.5
+     ],
+     "facing": -10.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "sigh",
+      "f": "@night",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "curl",
+      "f": 0,
+      "len": 80
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "neutral"
+     },
+     {
+      "kind": "lookUp",
+      "f": "@sat",
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.15,
+     "hemiSky": "#9fb0e0",
+     "hemiGround": "#26304a",
+     "sunI": 0.35,
+     "sun": "#c8d4ff",
+     "sky": "#0e1526",
+     "fog": "#18203a",
+     "fogNear": 18,
+     "fogFar": 68,
+     "blockLight": 14
+    },
+    "rims": [
+     {
+      "actor": "hero",
+      "color": "#ffcf8a",
+      "i": 2.0,
+      "reach": 5.0
+     },
+     {
+      "actor": "hiss",
+      "color": "#ffcf8a",
+      "i": 1.8,
+      "reach": 5.0
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "hiss"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "19": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "reaction_closeup",
+    "subject": "two:hero,hiss",
+    "headroom": 0.2,
+    "azimuth": -10,
+    "azimuthTo": 6,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 4.0
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -11.6,
+      0.0,
+      1.9
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "hiss": {
+     "at": [
+      -11.3,
+      0.0,
+      2.55
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "headGrab",
+      "f": "@thunder",
+      "len": 22
+     },
+     {
+      "kind": "expr",
+      "f": "@thunder",
+      "expr": "shock"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "panicJump",
+      "f": "@thunder",
+      "len": 16,
+      "hop": 0.3
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     }
+    ]
+   },
+   "shake": [
+    {
+     "f": "@thunder",
+     "amp": 0.28,
+     "len": 14
+    }
+   ],
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.55
+      ],
+      [
+       "end",
+       0.9
+      ]
+     ],
+     "rain": 0.9,
+     "radius": 34,
+     "splash": true
+    },
+    "light": {
+     "hemi": 1.0,
+     "hemiSky": "#8a9ac8",
+     "hemiGround": "#1e2438",
+     "sunI": 0.22,
+     "sun": "#b8c8ff",
+     "sky": "#0a0e1a",
+     "fog": "#141a2c",
+     "fogNear": 15,
+     "fogFar": 58,
+     "blockLight": 14
+    },
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "hiss"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "20": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:hero,hiss",
+    "headroom": 0.2,
+    "azimuth": -14,
+    "azimuthTo": 4,
+    "elevation": 5,
+    "elevationTo": 2,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.8,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "two:hero,hiss",
+      "start": 0,
+      "end": "@leaped",
+      "azimuth": -14,
+      "azimuthTo": 4,
+      "elevation": 5,
+      "elevationTo": 2,
+      "fov": 52,
+      "fovTo": 46,
+      "min_d": 3.8,
+      "headroom": 0.2
+     },
+     {
+      "shot": "closeup",
+      "subject": "hiss",
+      "start": "@leaped",
+      "end": "end",
+      "azimuth": -6,
+      "azimuthTo": 8,
+      "elevation": 3,
+      "elevationTo": 1,
+      "fov": 46,
+      "fovTo": 42,
+      "min_d": 2.8,
+      "headroom": 0.16
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -11.6,
+      0.0,
+      1.9
+     ],
+     "facing": 0.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -10.9,
+      0.0,
+      2.75
+     ],
+     "facing": 0.0,
+     "look": "hero",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -10.9,
+        0.0,
+        2.75
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@leaped",
+       "at": [
+        -11.2,
+        0.45,
+        2.4
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -11.0,
+        0.0,
+        2.6
+       ],
+       "facing": 0.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "armsUp",
+      "f": "@arms",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": "@crashed",
+      "expr": "shock"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "panicJump",
+      "f": "@leaped",
+      "len": 16,
+      "hop": 0.5
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.55
+      ],
+      [
+       "end",
+       0.9
+      ]
+     ],
+     "rain": 0.9,
+     "radius": 34,
+     "splash": true
+    },
+    "light": {
+     "hemi": 1.0,
+     "hemiSky": "#8a9ac8",
+     "hemiGround": "#1e2438",
+     "sunI": 0.22,
+     "sun": "#b8c8ff",
+     "sky": "#0a0e1a",
+     "fog": "#141a2c",
+     "fogNear": 15,
+     "fogFar": 58,
+     "blockLight": 14
+    },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -12.4,
+         3.6,
+         2.9
+        ],
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "f": "@crashed",
+        "at": [
+         -12.4,
+         0.06,
+         3.05
+        ],
+        "rot": [
+         18,
+         0,
+         -24
+        ],
+        "ease": "expoIn"
+       },
+       {
+        "f": "end",
+        "at": [
+         -12.4,
+         0.06,
+         3.05
+        ],
+        "rot": [
+         18,
+         0,
+         -24
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.5,
+         0.14,
+         0.5
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "tex": "block/spruce_planks"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "tile"
+      ]
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@crashed",
+      "at": [
+       -12.4,
+       0.3,
+       3.0
+      ],
+      "colors": [
+       "#8a6a4a",
+       "#c9b090",
+       "#ffffff"
+      ],
+      "n": 12,
+      "speed": 1.5
+     }
+    ],
+    "tags": [
+     "_scene",
+     "airborne:hiss@0-end"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@leaped"
+      ]
+     },
+     {
+      "id": "hiss",
+      "f": [
+       0,
+       "@leaped"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "21": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:hero,hiss",
+    "headroom": 0.18,
+    "azimuth": -10,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 1,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.6,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "two:hero,hiss",
+      "start": 0,
+      "end": "@cats",
+      "azimuth": -10,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "elevationTo": 1,
+      "fov": 52,
+      "fovTo": 46,
+      "min_d": 3.6,
+      "headroom": 0.18
+     },
+     {
+      "shot": "closeup",
+      "subject": "hiss",
+      "start": "@cats",
+      "end": "end",
+      "azimuth": -4,
+      "azimuthTo": 8,
+      "elevation": 3,
+      "elevationTo": 0,
+      "fov": 46,
+      "fovTo": 42,
+      "min_d": 2.8,
+      "headroom": 0.16
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -11.5,
+      0.0,
+      1.95
+     ],
+     "facing": 0.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -11.0,
+      0.0,
+      2.3
+     ],
+     "facing": -20.0,
+     "look": "cat",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -11.0,
+        0.0,
+        2.3
+       ],
+       "facing": -20.0
+      },
+      {
+       "f": "@cats",
+       "at": [
+        -11.05,
+        0.0,
+        2.32
+       ],
+       "facing": -30.0
+      },
+      {
+       "f": "@falling",
+       "at": [
+        -11.0,
+        0.0,
+        2.3
+       ],
+       "facing": -10.0
+      }
+     ]
+    },
+    "cat": {
+     "at": [
+      -9.4,
+      0.0,
+      1.5
+     ],
+     "facing": 90.0,
+     "look": "hiss"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "headShake",
+      "f": "@supposed",
+      "len": 20
+     },
+     {
+      "kind": "patChest",
+      "f": "@shook",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 100
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "headGrab",
+      "f": "@thunder",
+      "len": 16
+     },
+     {
+      "kind": "fallBack",
+      "f": "@cats",
+      "len": 8,
+      "dist": 0.2
+     }
+    ],
+    "cat": [
+     {
+      "kind": "curl",
+      "f": 0,
+      "len": 999
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.42
+      ],
+      [
+       "end",
+       0.22
+      ]
+     ],
+     "rain": 0.5,
+     "radius": 30,
+     "splash": true
+    },
+    "light": {
+     "hemi": 1.15,
+     "hemiSky": "#9fb0e0",
+     "hemiGround": "#26304a",
+     "sunI": 0.35,
+     "sun": "#c8d4ff",
+     "sky": "#0e1526",
+     "fog": "#18203a",
+     "fogNear": 18,
+     "fogFar": 68,
+     "blockLight": 14
+    },
+    "items": [
+     {
+      "item": "oak_leaves",
+      "from": [
+       -12.6,
+       3.2,
+       3.4
+      ],
+      "land": [
+       -12.3,
+       0.06,
+       3.5
+      ],
+      "f": "@falling",
+      "toss": 8,
+      "arc": 0.2
+     },
+     {
+      "item": "oak_leaves",
+      "from": [
+       -11.2,
+       3.1,
+       3.6
+      ],
+      "land": [
+       -10.9,
+       0.06,
+       3.7
+      ],
+      "f": "@falling+8",
+      "toss": 8,
+      "arc": 0.2
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@cats"
+      ]
+     },
+     {
+      "id": "hiss",
+      "f": [
+       0,
+       "@cats"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "22": {
+   "set": "porch-night",
+   "cam": {
+    "shot": "closeup",
+    "subject": "two:hero,hiss",
+    "headroom": 0.18,
+    "azimuth": -8,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 1,
+    "fov": 48,
+    "fovTo": 42,
+    "min_d": 3.2,
+    "shots": [
+     {
+      "shot": "closeup",
+      "subject": "two:hero,hiss",
+      "start": 0,
+      "end": "@whispered",
+      "azimuth": -8,
+      "azimuthTo": 4,
+      "elevation": 4,
+      "elevationTo": 1,
+      "fov": 48,
+      "fovTo": 42,
+      "min_d": 3.2,
+      "headroom": 0.18
+     },
+     {
+      "shot": "reaction_closeup",
+      "subject": "hiss",
+      "start": "@whispered",
+      "end": "end",
+      "azimuth": 4,
+      "azimuthTo": -6,
+      "elevation": 2,
+      "elevationTo": 0,
+      "fov": 42,
+      "fovTo": 38,
+      "min_d": 2.6,
+      "headroom": 0.15
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -11.6,
+      0.0,
+      1.9
+     ],
+     "facing": 0.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -11.35,
+      0.0,
+      2.45
+     ],
+     "facing": -6.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "sit",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "talk",
+      "f": "@okay",
+      "len": 22
+     },
+     {
+      "kind": "nod",
+      "f": "@whispered",
+      "len": 16
+     },
+     {
+      "kind": "patChest",
+      "f": "@too",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": "@too",
+      "expr": "happy_tears"
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     },
+     {
+      "kind": "expr",
+      "f": "@okay",
+      "expr": "happy"
+     },
+     {
+      "kind": "curl",
+      "f": "@too",
+      "len": 40
+     }
+    ]
+   },
+   "raw": {
+    "storm": {
+     "keys": [
+      [
+       0,
+       0.42
+      ],
+      [
+       "end",
+       0.22
+      ]
+     ],
+     "rain": 0.5,
+     "radius": 30,
+     "splash": true
+    },
+    "light": {
+     "hemi": 1.15,
+     "hemiSky": "#9fb0e0",
+     "hemiGround": "#26304a",
+     "sunI": 0.35,
+     "sun": "#c8d4ff",
+     "sky": "#0e1526",
+     "fog": "#18203a",
+     "fogNear": 18,
+     "fogFar": 68,
+     "blockLight": 14
+    },
+    "rims": [
+     {
+      "actor": "hero",
+      "color": "#ffcf8a",
+      "i": 2.2,
+      "reach": 4.5
+     },
+     {
+      "actor": "hiss",
+      "color": "#ffcf8a",
+      "i": 2.0,
+      "reach": 4.5
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@whispered"
+      ]
+     },
+     {
+      "id": "hiss",
+      "f": [
+       0,
+       "@whispered"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "23": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      8.5,
+      1.3,
+      -3.6
+     ],
+     "h": 3.0,
+     "facing": 0.0,
+     "w": 5.0
+    },
+    "headroom": 0.22,
+    "azimuth": -6,
+    "azimuthTo": 8,
+    "elevation": 6,
+    "elevationTo": 4,
+    "fov": 64,
+    "fovTo": 58,
+    "min_d": 7.0,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        8.5,
+        1.3,
+        -3.6
+       ],
+       "h": 3.0,
+       "facing": 0.0,
+       "w": 5.0
+      },
+      "start": 0,
+      "end": "@Pillagers",
+      "azimuth": -6,
+      "azimuthTo": 8,
+      "elevation": 6,
+      "elevationTo": 4,
+      "fov": 64,
+      "fovTo": 58,
+      "min_d": 7.0,
+      "headroom": 0.22
+     },
+     {
+      "shot": "medium",
+      "subject": {
+       "at": [
+        8.5,
+        1.3,
+        -5.2
+       ],
+       "h": 2.6,
+       "facing": 0.0,
+       "w": 3.4
+      },
+      "start": "@Pillagers",
+      "end": "end",
+      "azimuth": 6,
+      "azimuthTo": -6,
+      "elevation": 4,
+      "elevationTo": 2,
+      "fov": 54,
+      "fovTo": 48,
+      "min_d": 4.6,
+      "headroom": 0.18
+     }
+    ]
+   },
+   "figs": {
+    "pillager-a": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        8.5,
+        0.0,
+        -6.8
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@marched",
+       "at": [
+        8.5,
+        0.0,
+        -2.8
+       ],
+       "facing": 0.0
+      }
+     ],
+     "at": [
+      8.5,
+      0.0,
+      -6.8
+     ],
+     "facing": 0.0
+    },
+    "pillager-b": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        7.3,
+        0.0,
+        -6.4
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@marched",
+       "at": [
+        7.1,
+        0.0,
+        -2.6
+       ],
+       "facing": 0.0
+      }
+     ],
+     "at": [
+      7.3,
+      0.0,
+      -6.4
+     ],
+     "facing": 0.0
+    },
+    "pillager-c": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        9.8,
+        0.0,
+        -6.6
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@marched",
+       "at": [
+        9.9,
+        0.0,
+        -2.9
+       ],
+       "facing": 0.0
+      }
+     ],
+     "at": [
+      9.8,
+      0.0,
+      -6.6
+     ],
+     "facing": 0.0
+    },
+    "ravager-a": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        8.4,
+        0.0,
+        -8.6
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@two",
+       "at": [
+        8.4,
+        0.0,
+        -4.6
+       ],
+       "facing": 0.0
+      }
+     ],
+     "at": [
+      8.4,
+      0.0,
+      -8.6
+     ],
+     "facing": 0.0
+    },
+    "ravager-b": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        8.6,
+        0.0,
+        -10.0
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@ravagers",
+       "at": [
+        8.6,
+        0.0,
+        -5.8
+       ],
+       "facing": 0.0
+      }
+     ],
+     "at": [
+      8.6,
+      0.0,
+      -10.0
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "pillager-a": [
+     {
+      "kind": "aim",
+      "f": 0,
+      "len": 40
+     }
+    ],
+    "pillager-b": [
+     {
+      "kind": "aim",
+      "f": 6,
+      "len": 36
+     }
+    ],
+    "pillager-c": [
+     {
+      "kind": "aim",
+      "f": 12,
+      "len": 30
+     }
+    ],
+    "ravager-a": [
+     {
+      "kind": "roar",
+      "f": "@two",
+      "len": 20
+     }
+    ],
+    "ravager-b": [
+     {
+      "kind": "roar",
+      "f": "@ravagers",
+      "len": 20
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidBar": {
+     "label": "Raid"
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "banners": [
+     {
+      "at": [
+       5,
+       0,
+       -5
+      ]
+     },
+     {
+      "at": [
+       12,
+       0,
+       -3
+      ]
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       8.5,
+       1.3,
+       -3.6
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@Pillagers"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "24": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      5.6,
+      1.0,
+      3.6
+     ],
+     "h": 2.2,
+     "facing": 0.0,
+     "w": 5.2
+    },
+    "headroom": 0.22,
+    "azimuth": -10,
+    "azimuthTo": 8,
+    "elevation": 7,
+    "elevationTo": 4,
+    "fov": 62,
+    "fovTo": 56,
+    "min_d": 6.0,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        5.6,
+        1.0,
+        3.6
+       ],
+       "h": 2.2,
+       "facing": 0.0,
+       "w": 5.2
+      },
+      "start": 0,
+      "end": "@charged",
+      "azimuth": -10,
+      "azimuthTo": 8,
+      "elevation": 7,
+      "elevationTo": 4,
+      "fov": 62,
+      "fovTo": 56,
+      "min_d": 6.0,
+      "headroom": 0.22
+     },
+     {
+      "shot": "two_shot",
+      "subject": "two:golem,ravager-a",
+      "start": "@charged",
+      "end": "end",
+      "azimuth": -24,
+      "azimuthTo": -6,
+      "elevation": 5,
+      "elevationTo": 2,
+      "fov": 50,
+      "fovTo": 44,
+      "min_d": 4.4,
+      "headroom": 0.18
+     }
+    ]
+   },
+   "figs": {
+    "pillager-a": {
+     "at": [
+      9.2,
+      0.0,
+      -1.0
+     ],
+     "facing": 67.0,
+     "look": [
+      4.6,
+      1.1,
+      1.0
+     ]
+    },
+    "neighbor-a": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -0.6,
+        0.0,
+        4.4
+       ],
+       "facing": 90.0
+      },
+      {
+       "f": "@inside",
+       "at": [
+        4.2,
+        0.0,
+        1.8
+       ],
+       "facing": -118.0,
+       "gait": "run"
+      }
+     ],
+     "at": [
+      -0.6,
+      0.0,
+      4.4
+     ],
+     "facing": 90.0
+    },
+    "golem": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        6.6,
+        0.0,
+        6.6
+       ],
+       "facing": -150.0
+      },
+      {
+       "f": "@charged",
+       "at": [
+        6.9,
+        0.0,
+        3.3
+       ],
+       "facing": -149.0
+      },
+      {
+       "f": "@flat+8",
+       "at": [
+        5.6,
+        0.0,
+        3.9
+       ],
+       "facing": -120.0,
+       "tilt": [
+        -72,
+        0
+       ]
+      }
+     ],
+     "at": [
+      6.6,
+      0.0,
+      6.6
+     ],
+     "facing": -150.0
+    },
+    "ravager-a": {
+     "at": [
+      8.2,
+      0.0,
+      2.2
+     ],
+     "facing": 30.0,
+     "look": "golem"
+    },
+    "friend": {
+     "at": [
+      5.4,
+      0.0,
+      6.9
+     ],
+     "facing": -157.0,
+     "look": "golem"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "pillager-a": [
+     {
+      "kind": "fire",
+      "f": "@arrows",
+      "len": 10
+     }
+    ],
+    "golem": [
+     {
+      "kind": "hurt",
+      "f": "@flat",
+      "len": 12
+     },
+     {
+      "kind": "fallBack",
+      "f": "@flat",
+      "len": 14,
+      "dist": 1.0
+     }
+    ],
+    "ravager-a": [
+     {
+      "kind": "bite",
+      "f": "@flat",
+      "len": 12
+     },
+     {
+      "kind": "roar",
+      "f": "@flat+6",
+      "len": 18
+     }
+    ],
+    "friend": [
+     {
+      "kind": "point",
+      "f": "@charged",
+      "len": 20,
+      "target": [
+       6.9,
+       1.0,
+       3.3
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@flat",
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidBar": {
+     "label": "Raid"
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "arrows": [
+     {
+      "f": "@arrows",
+      "from": [
+       9.2,
+       1.5,
+       -1.0
+      ],
+      "to": [
+       4.6,
+       1.1,
+       1.01
+      ],
+      "n": 7
+     },
+     {
+      "f": "@arrows+8",
+      "from": [
+       9.6,
+       1.4,
+       -1.2
+      ],
+      "to": [
+       5.2,
+       1.5,
+       1.01
+      ],
+      "n": 7
+     },
+     {
+      "f": "@arrows+16",
+      "from": [
+       8.9,
+       1.6,
+       -0.8
+      ],
+      "to": [
+       3.9,
+       0.9,
+       1.01
+      ],
+      "n": 7
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       5.6,
+       1.0,
+       3.6
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@charged"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "25": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      7.0,
+      1.3,
+      3.4
+     ],
+     "h": 2.6,
+     "facing": 0.0,
+     "w": 5.0
+    },
+    "headroom": 0.2,
+    "azimuth": -14,
+    "azimuthTo": 6,
+    "elevation": 6,
+    "elevationTo": 3,
+    "fov": 58,
+    "fovTo": 52,
+    "min_d": 5.6
+   },
+   "figs": {
+    "warden-girl": {
+     "at": [
+      6.8,
+      0.0,
+      5.6
+     ],
+     "facing": 12.0,
+     "look": "cam"
+    },
+    "ravager-a": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        6.2,
+        0.0,
+        1.9
+       ],
+       "facing": -25.0
+      },
+      {
+       "f": "@blast",
+       "at": [
+        6.2,
+        0.0,
+        1.9
+       ],
+       "facing": -25.0
+      },
+      {
+       "f": "@flipped+4",
+       "at": [
+        5.4,
+        0.25,
+        2.4
+       ],
+       "facing": -70.0,
+       "tilt": [
+        -12,
+        100
+       ]
+      },
+      {
+       "f": "end",
+       "at": [
+        5.2,
+        0.0,
+        2.6
+       ],
+       "facing": -80.0,
+       "tilt": [
+        -8,
+        96
+       ]
+      }
+     ],
+     "at": [
+      6.2,
+      0.0,
+      1.9
+     ],
+     "facing": -25.0
+    },
+    "ravager-b": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        8.8,
+        0.0,
+        -1.6
+       ],
+       "facing": 0.0
+      },
+      {
+       "f": "@kept",
+       "at": [
+        7.8,
+        0.0,
+        2.4
+       ],
+       "facing": 10.0
+      }
+     ],
+     "at": [
+      8.8,
+      0.0,
+      -1.6
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "warden-girl": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "lookCam",
+      "f": "@flipped",
+      "len": 20
+     }
+    ],
+    "ravager-a": [
+     {
+      "kind": "hurt",
+      "f": "@flipped",
+      "len": 12
+     },
+     {
+      "kind": "roar",
+      "f": "@blast",
+      "len": 18
+     }
+    ],
+    "ravager-b": [
+     {
+      "kind": "roar",
+      "f": "@kept",
+      "len": 18
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidBar": {
+     "label": "Raid"
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         7.6,
+         0.0,
+         4.9
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "f": "@blast",
+        "at": [
+         7.6,
+         0.0,
+         4.9
+        ],
+        "facing": 0.0,
+        "rot": [
+         0,
+         0,
+         -7
+        ],
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.36,
+         0.82,
+         0.46
+        ],
+        "off": [
+         0.24,
+         0.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.36,
+         0.82,
+         0.46
+        ],
+        "off": [
+         -0.24,
+         0.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         1.05,
+         0.85,
+         0.66
+        ],
+        "off": [
+         0.0,
+         0.78,
+         0.0
+        ],
+        "tex": "block/deepslate_tiles"
+       },
+       {
+        "size": [
+         0.92,
+         0.92,
+         0.64
+        ],
+        "off": [
+         0.0,
+         1.55,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.18,
+         1.12,
+         0.26
+        ],
+        "off": [
+         0.64,
+         1.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.18,
+         1.12,
+         0.26
+        ],
+        "off": [
+         -0.64,
+         1.0,
+         0.0
+        ],
+        "tex": "block/sculk"
+       },
+       {
+        "size": [
+         0.74,
+         0.62,
+         0.68
+        ],
+        "off": [
+         0.0,
+         2.42,
+         0.0
+        ],
+        "tex": "block/deepslate_bricks"
+       },
+       {
+        "size": [
+         0.16,
+         0.1,
+         0.06
+        ],
+        "off": [
+         -0.18,
+         2.52,
+         0.35
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.16,
+         0.1,
+         0.06
+        ],
+        "off": [
+         0.18,
+         2.52,
+         0.35
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.44,
+         0.44,
+         0.1
+        ],
+        "off": [
+         0.0,
+         1.62,
+         0.33
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.1,
+         0.34,
+         0.1
+        ],
+        "off": [
+         0.2,
+         3.02,
+         -0.1
+        ],
+        "tex": "block/cyan_concrete"
+       },
+       {
+        "size": [
+         0.1,
+         0.34,
+         0.1
+        ],
+        "off": [
+         -0.2,
+         3.02,
+         -0.1
+        ],
+        "tex": "block/cyan_concrete"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "warden"
+      ]
+     }
+    ],
+    "rims": [
+     {
+      "actor": "warden-girl",
+      "at": [
+       7.6,
+       2.9,
+       5.4
+      ],
+      "color": "#5ffbff",
+      "i": 2.2,
+      "reach": 7.0
+     }
+    ],
+    "shocks": [
+     {
+      "f": "@blast",
+      "at": [
+       7.2,
+       0.5,
+       4.2
+      ],
+      "radius": 5.5,
+      "speed": 0.75,
+      "rings": "both",
+      "color": "#6ffcff",
+      "shake": [
+       0.3,
+       10
+      ]
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       7.0,
+       1.3,
+       3.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "26": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.0,
+      1.4,
+      3.7
+     ],
+     "h": 2.4,
+     "facing": 0.0,
+     "w": 4.4
+    },
+    "headroom": 0.2,
+    "azimuth": 25,
+    "azimuthTo": 8,
+    "elevation": 7,
+    "elevationTo": 4,
+    "fov": 56,
+    "fovTo": 50,
+    "min_d": 4.8,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        0.0,
+        1.2,
+        3.8
+       ],
+       "h": 2.8,
+       "facing": 0.0,
+       "w": 6.0
+      },
+      "start": 0,
+      "end": "@opened",
+      "azimuth": 25,
+      "azimuthTo": 8,
+      "elevation": 7,
+      "elevationTo": 4,
+      "fov": 60,
+      "fovTo": 54,
+      "min_d": 5.2,
+      "headroom": 0.22
+     },
+     {
+      "shot": "closeup",
+      "subject": {
+       "at": [
+        0.2,
+        1.8,
+        3.4
+       ],
+       "h": 1.6,
+       "facing": 0.0,
+       "w": 2.4
+      },
+      "start": "@opened",
+      "end": "end",
+      "azimuth": 30,
+      "azimuthTo": 10,
+      "elevation": 8,
+      "elevationTo": 2,
+      "fov": 46,
+      "fovTo": 40,
+      "min_d": 3.2,
+      "headroom": 0.16
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.9,
+      0.0,
+      4.3
+     ],
+     "facing": -126.0,
+     "look": "ravager-b"
+    },
+    "ravager-b": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        0.9,
+        0.0,
+        3.0
+       ],
+       "facing": 54.0
+      },
+      {
+       "f": "@cornered",
+       "at": [
+        0.2,
+        0.0,
+        3.4
+       ],
+       "facing": 60.0
+      }
+     ],
+     "at": [
+      0.9,
+      0.0,
+      3.0
+     ],
+     "facing": 54.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 60
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "headShake",
+      "f": "@move",
+      "len": 18
+     }
+    ],
+    "ravager-b": [
+     {
+      "kind": "bite",
+      "f": "@opened",
+      "len": 12
+     },
+     {
+      "kind": "roar",
+      "f": "@opened+6",
+      "len": 22
+     },
+     {
+      "kind": "stomp",
+      "f": 0,
+      "len": 20
+     }
+    ]
+   },
+   "shake": [
+    {
+     "f": "@opened",
+     "amp": 0.25,
+     "len": 12
+    }
+   ],
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidBar": {
+     "label": "Raid"
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.0,
+       1.2,
+       3.8
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@opened"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "27": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "closeup",
+    "subject": "hero",
+    "headroom": 0.18,
+    "azimuth": -16,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 3.0
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -0.9,
+      0.0,
+      4.3
+     ],
+     "facing": 69.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -2.2,
+      0.0,
+      4.8
+     ],
+     "facing": -69.0,
+     "look": "hero"
+    },
+    "ravager-b": {
+     "at": [
+      0.4,
+      0.0,
+      3.2
+     ],
+     "facing": 60.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "scream",
+      "f": "@Hiss",
+      "len": 12
+     },
+     {
+      "kind": "talk",
+      "f": "@Hiss",
+      "len": 26
+     },
+     {
+      "kind": "point",
+      "f": "@Run",
+      "len": 14,
+      "target": [
+       -2.2,
+       0.9,
+       4.8
+      ]
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "headShake",
+      "f": "@Run",
+      "len": 14
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidBar": {
+     "label": "Raid"
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "28": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "closeup",
+    "subject": "hero",
+    "headroom": 0.16,
+    "azimuth": -14,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 1,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 2.8
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -1.2,
+      0.0,
+      4.4
+     ],
+     "facing": 66.0,
+     "look": "hiss"
+    },
+    "hiss": {
+     "at": [
+      -2.3,
+      0.0,
+      4.9
+     ],
+     "facing": -66.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "doubleTake",
+      "f": "@realized",
+      "len": 12
+     },
+     {
+      "kind": "expr",
+      "f": "@realized",
+      "expr": "shock"
+     },
+     {
+      "kind": "headGrab",
+      "f": "@was",
+      "len": 14
+     }
+    ],
+    "hiss": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 30
+     },
+     {
+      "kind": "bounce",
+      "f": "@was",
+      "n": 1,
+      "hop": 0.1
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "glints": [
+     {
+      "actor": "hero",
+      "f": "@realized",
+      "mode": "realise"
+     }
+    ],
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "29": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:hiss,hero",
+    "headroom": 0.18,
+    "azimuth": -8,
+    "azimuthTo": 6,
+    "elevation": 4,
+    "elevationTo": 1,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 3.0
+   },
+   "figs": {
+    "hiss": {
+     "at": [
+      -2.3,
+      0.0,
+      4.9
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      4.3
+     ],
+     "facing": 56.0,
+     "look": "hiss"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hiss": [
+     {
+      "kind": "bounce",
+      "f": "@charged",
+      "n": 2,
+      "hop": 0.1
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     },
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 40
+     }
+    ],
+    "hero": [
+     {
+      "kind": "nod",
+      "f": "@fuse",
+      "len": 16
+     },
+     {
+      "kind": "point",
+      "f": "@charged",
+      "len": 16,
+      "target": [
+       -2.3,
+       0.9,
+       4.9
+      ]
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "glints": [
+     {
+      "actor": "hiss",
+      "f": "@charged",
+      "mode": "tink"
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@charged",
+      "at": [
+       -2.3,
+       0.9,
+       5.0
+      ],
+      "colors": [
+       "#8cff5a",
+       "#ffffff"
+      ],
+      "n": 10,
+      "speed": 1.2
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hiss"
+     },
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "30": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "three_quarter",
+    "subject": {
+     "at": [
+      -1.4,
+      0.8,
+      4.7
+     ],
+     "h": 1.8,
+     "facing": 0.0,
+     "w": 3.6
+    },
+    "headroom": 0.18,
+    "azimuth": -30,
+    "azimuthTo": -12,
+    "elevation": 5,
+    "elevationTo": 2,
+    "fov": 50,
+    "fovTo": 44,
+    "min_d": 3.4
+   },
+   "figs": {
+    "hiss": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -2.3,
+        0.0,
+        4.9
+       ],
+       "facing": -90.0
+      },
+      {
+       "f": "@danger",
+       "at": [
+        -1.4,
+        0.0,
+        4.7
+       ],
+       "facing": -100.0,
+       "gait": "run"
+      },
+      {
+       "f": "@away",
+       "at": [
+        -1.2,
+        0.0,
+        4.65
+       ],
+       "facing": -100.0,
+       "gait": "run"
+      },
+      {
+       "f": "@Toward",
+       "at": [
+        -0.6,
+        0.0,
+        4.5
+       ],
+       "facing": -110.0,
+       "gait": "run"
+      }
+     ],
+     "at": [
+      -2.3,
+      0.0,
+      4.9
+     ],
+     "facing": -90.0
+    },
+    "hero": {
+     "at": [
+      -1.9,
+      0.0,
+      4.6
+     ],
+     "look": "hiss",
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -1.9,
+        0.0,
+        4.6
+       ],
+       "facing": 53.0
+      },
+      {
+       "f": "@danger",
+       "at": [
+        -1.9,
+        0.0,
+        4.6
+       ],
+       "facing": -60.0
+      },
+      {
+       "f": "end",
+       "at": [
+        -1.9,
+        0.0,
+        4.6
+       ],
+       "facing": -94.0
+      }
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hiss": [
+     {
+      "kind": "expr",
+      "f": "@danger",
+      "expr": "angry"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     },
+     {
+      "kind": "armsUp",
+      "f": "@danger",
+      "len": 14
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       -1.4,
+       0.8,
+       4.7
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "31": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "dutch",
+    "subject": {
+     "at": [
+      0.8,
+      0.9,
+      3.9
+     ],
+     "h": 1.8,
+     "facing": 0.0,
+     "w": 4.2
+    },
+    "headroom": 0.2,
+    "azimuth": -24,
+    "azimuthTo": 6,
+    "elevation": 6,
+    "elevationTo": 3,
+    "fov": 54,
+    "fovTo": 48,
+    "roll": -6,
+    "rollTo": -9,
+    "min_d": 4.2
+   },
+   "figs": {
+    "hiss": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -0.6,
+        0.0,
+        4.5
+       ],
+       "facing": -120.0,
+       "gait": "run"
+      },
+      {
+       "f": "@hissed",
+       "at": [
+        1.0,
+        0.0,
+        4.1
+       ],
+       "facing": -125.0,
+       "gait": "run"
+      },
+      {
+       "f": "@loud",
+       "at": [
+        1.7,
+        0.0,
+        4.0
+       ],
+       "facing": -125.0
+      }
+     ],
+     "at": [
+      -0.6,
+      0.0,
+      4.5
+     ],
+     "facing": -120.0
+    },
+    "ravager-b": {
+     "at": [
+      1.9,
+      0.0,
+      3.0
+     ],
+     "facing": 11.0,
+     "look": "hiss"
+    },
+    "hero": {
+     "at": [
+      -1.4,
+      0.0,
+      4.6
+     ],
+     "facing": -68.0,
+     "look": "hiss"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "ravager-b": [
+     {
+      "kind": "roar",
+      "f": "@swung",
+      "len": 20
+     },
+     {
+      "kind": "bite",
+      "f": "@swung",
+      "len": 12
+     }
+    ],
+    "hero": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     }
+    ]
+   },
+   "shake": [
+    {
+     "f": "@swung",
+     "amp": 0.2,
+     "len": 10
+    }
+   ],
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidBar": {
+     "label": "Raid"
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.8,
+       0.9,
+       3.9
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "32": {
+   "set": "square-raid",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      2.2,
+      1.0,
+      4.6
+     ],
+     "h": 2.0,
+     "facing": 0.0,
+     "w": 5.2
+    },
+    "headroom": 0.22,
+    "azimuth": -16,
+    "azimuthTo": 10,
+    "elevation": 8,
+    "elevationTo": 4,
+    "fov": 62,
+    "fovTo": 56,
+    "min_d": 6.4,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "hiss",
+      "start": 0,
+      "end": "@exploded",
+      "azimuth": -10,
+      "azimuthTo": 4,
+      "elevation": 5,
+      "elevationTo": 3,
+      "fov": 52,
+      "fovTo": 46,
+      "min_d": 3.6,
+      "headroom": 0.18
+     },
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        2.2,
+        1.0,
+        4.6
+       ],
+       "h": 2.0,
+       "facing": 0.0,
+       "w": 5.2
+      },
+      "start": "@exploded",
+      "end": "end",
+      "azimuth": 0,
+      "azimuthTo": 14,
+      "elevation": 8,
+      "elevationTo": 4,
+      "fov": 62,
+      "fovTo": 56,
+      "min_d": 6.4,
+      "headroom": 0.22
+     }
+    ]
+   },
+   "figs": {
+    "hiss": {
+     "at": [
+      2.0,
+      0.0,
+      4.3
+     ],
+     "facing": -63.0,
+     "look": "ravager-b"
+    },
+    "ravager-a": {
+     "at": [
+      4.6,
+      0.0,
+      3.2
+     ],
+     "facing": -60.0,
+     "tilt": [
+      0,
+      80
+     ]
+    },
+    "ravager-b": {
+     "at": [
+      3.4,
+      0.0,
+      5.0
+     ],
+     "facing": 63.0,
+     "look": "hiss"
+    },
+    "pillager-a": {
+     "at": [
+      4.8,
+      0.0,
+      6.2
+     ],
+     "facing": 124.0,
+     "look": "hiss"
+    },
+    "pillager-b": {
+     "at": [
+      1.0,
+      0.0,
+      6.4
+     ],
+     "facing": -154.5,
+     "look": "hiss"
+    },
+    "pillager-c": {
+     "at": [
+      5.6,
+      0.0,
+      4.6
+     ],
+     "facing": 95.0,
+     "look": "hiss"
+    },
+    "hero": {
+     "at": [
+      -1.6,
+      0.0,
+      4.8
+     ],
+     "facing": -63.0,
+     "look": "hiss"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hiss": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "angry"
+     },
+     {
+      "kind": "bounce",
+      "f": "@swelled",
+      "n": 1,
+      "hop": 0.1
+     }
+    ],
+    "ravager-a": [
+     {
+      "kind": "poof",
+      "f": "@swallowed",
+      "len": 6
+     }
+    ],
+    "ravager-b": [
+     {
+      "kind": "poof",
+      "f": "@swallowed",
+      "len": 6
+     }
+    ],
+    "pillager-a": [
+     {
+      "kind": "poof",
+      "f": "@swallowed+3",
+      "len": 6
+     }
+    ],
+    "pillager-b": [
+     {
+      "kind": "poof",
+      "f": "@swallowed+5",
+      "len": 6
+     }
+    ],
+    "pillager-c": [
+     {
+      "kind": "poof",
+      "f": "@swallowed+2",
+      "len": 6
+     }
+    ],
+    "hero": [
+     {
+      "kind": "fallBack",
+      "f": "@exploded",
+      "len": 20,
+      "dist": 0.8
+     },
+     {
+      "kind": "hurt",
+      "f": "@exploded"
+     },
+     {
+      "kind": "expr",
+      "f": "@exploded",
+      "expr": "shock"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.3,
+     "hemiSky": "#b8b0d8",
+     "hemiGround": "#2a2230",
+     "sunI": 0.45,
+     "sun": "#d8c8e8",
+     "sky": "#140b18",
+     "fog": "#241528",
+     "fogNear": 16,
+     "fogFar": 64,
+     "blockLight": 14
+    },
+    "raidBar": {
+     "label": "Raid"
+    },
+    "raidSky": [
+     [
+      0,
+      0.85
+     ]
+    ],
+    "booms": [
+     {
+      "f": "@exploded",
+      "at": [
+       2.5,
+       0.3,
+       4.5
+      ],
+      "mob": "hiss",
+      "fuse": 55,
+      "cells": [
+       [
+        2,
+        -1,
+        4
+       ],
+       [
+        1,
+        -1,
+        4
+       ],
+       [
+        3,
+        -1,
+        4
+       ],
+       [
+        2,
+        -1,
+        3
+       ],
+       [
+        2,
+        -1,
+        5
+       ],
+       [
+        1,
+        -1,
+        3
+       ],
+       [
+        3,
+        -1,
+        3
+       ],
+       [
+        1,
+        -1,
+        5
+       ],
+       [
+        3,
+        -1,
+        5
+       ],
+       [
+        0,
+        -1,
+        4
+       ],
+       [
+        4,
+        -1,
+        4
+       ],
+       [
+        2,
+        -1,
+        2
+       ],
+       [
+        2,
+        -1,
+        6
+       ]
+      ],
+      "shake": [
+       0.5,
+       14
+      ],
+      "smoke": 34,
+      "power": 8,
+      "size": 1.15
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@exploded",
+      "at": [
+       2.5,
+       0.3,
+       4.5
+      ],
+      "colors": [
+       "#ffffff",
+       "#8cff5a",
+       "#ffd84d",
+       "#c8c8c8"
+      ],
+      "n": 24,
+      "speed": 2.6
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hiss",
+      "f": [
+       0,
+       "@exploded"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "33": {
+   "set": "square-blast",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      2.5,
+      0.6,
+      4.5
+     ],
+     "h": 1.2,
+     "facing": 0.0,
+     "w": 4.0
+    },
+    "headroom": 0.22,
+    "azimuth": -16,
+    "azimuthTo": 4,
+    "elevation": 8,
+    "elevationTo": 4,
+    "fov": 60,
+    "fovTo": 54,
+    "min_d": 5.4
+   },
+   "figs": {
+    "hero": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -1.6,
+        0.0,
+        4.8
+       ],
+       "facing": -90.0
+      },
+      {
+       "f": "@over",
+       "at": [
+        -0.6,
+        0.0,
+        5.6
+       ],
+       "facing": -70.0
+      }
+     ],
+     "at": [
+      -1.6,
+      0.0,
+      4.8
+     ],
+     "facing": -90.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": "@cleared",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.1,
+     "hemiSky": "#a8b0c8",
+     "hemiGround": "#26222c",
+     "sunI": 0.3,
+     "sun": "#c8d0e8",
+     "sky": "#0e1119",
+     "fog": "#1c202b",
+     "fogNear": 16,
+     "fogFar": 62,
+     "blockLight": 13
+    },
+    "booms": [
+     {
+      "f": -14,
+      "at": [
+       2.5,
+       0.3,
+       4.5
+      ],
+      "smoke": 26,
+      "size": 1.1,
+      "shake": false
+     }
+    ],
+    "raidBar": {
+     "out": "@over"
+    },
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       0.6,
+       4.5
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "34": {
+   "set": "square-blast",
+   "cam": {
+    "shot": "wide",
+    "subject": {
+     "at": [
+      2.5,
+      1.1,
+      3.2
+     ],
+     "h": 2.4,
+     "facing": 0.0,
+     "w": 5.4
+    },
+    "headroom": 0.22,
+    "azimuth": 0,
+    "azimuthTo": -14,
+    "elevation": 10,
+    "elevationTo": 6,
+    "fov": 62,
+    "fovTo": 56,
+    "min_d": 6.4
+   },
+   "figs": {
+    "mom": {
+     "at": [
+      -1.8,
+      0.0,
+      1.9
+     ],
+     "facing": 0.0,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    },
+    "dad": {
+     "at": [
+      -1.0,
+      0.0,
+      1.7
+     ],
+     "facing": 0.0,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    },
+    "baker": {
+     "at": [
+      5.2,
+      0.0,
+      2.4
+     ],
+     "facing": 0.0,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    },
+    "friend": {
+     "at": [
+      6.2,
+      0.0,
+      3.6
+     ],
+     "facing": 0.0,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    },
+    "warden-girl": {
+     "at": [
+      7.2,
+      0.0,
+      5.0
+     ],
+     "facing": 0.0,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    },
+    "neighbor-a": {
+     "at": [
+      4.6,
+      0.0,
+      7.8
+     ],
+     "facing": 147.5,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    },
+    "town-kid": {
+     "at": [
+      -3.2,
+      0.0,
+      5.4
+     ],
+     "facing": 0.0,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    },
+    "hero": {
+     "at": [
+      0.6,
+      0.0,
+      7.4
+     ],
+     "facing": -146.8,
+     "look": [
+      2.5,
+      0.0,
+      4.5
+     ]
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "sigh",
+      "f": 0,
+      "len": 24
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "baker": [
+     {
+      "kind": "headGrab",
+      "f": 0,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "shock"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "warden-girl": [
+     {
+      "kind": "armsCrossed",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "neighbor-a": [
+     {
+      "kind": "twitch",
+      "f": 0,
+      "len": 30
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": "@staring",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.1,
+     "hemiSky": "#a8b0c8",
+     "hemiGround": "#26222c",
+     "sunI": 0.3,
+     "sun": "#c8d0e8",
+     "sky": "#0e1119",
+     "fog": "#1c202b",
+     "fogNear": 16,
+     "fogFar": 62,
+     "blockLight": 13
+    },
+    "tags": [
+     "ignore:hero",
+     "ignore:neighbor-a",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.5,
+       1.1,
+       3.2
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "35": {
+   "set": "square-blast",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      0.4,
+      1.2,
+      6.4
+     ],
+     "h": 2.0,
+     "facing": 0.0,
+     "w": 4.6
+    },
+    "headroom": 0.2,
+    "azimuth": 150,
+    "azimuthTo": 160,
+    "elevation": 6,
+    "elevationTo": 4,
+    "fov": 58,
+    "fovTo": 52,
+    "min_d": 5.6
+   },
+   "figs": {
+    "mom": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -2.0,
+        0.0,
+        7.6
+       ],
+       "facing": -126.0,
+       "gait": "run"
+      },
+      {
+       "f": "@over",
+       "at": [
+        -0.6,
+        0.0,
+        6.6
+       ],
+       "facing": -126.0
+      }
+     ],
+     "at": [
+      -2.0,
+      0.0,
+      7.6
+     ],
+     "facing": -126.0
+    },
+    "dad": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -3.0,
+        0.0,
+        7.9
+       ],
+       "facing": -120.0,
+       "gait": "run"
+      },
+      {
+       "f": "@over",
+       "at": [
+        -1.4,
+        0.0,
+        6.9
+       ],
+       "facing": -120.0
+      }
+     ],
+     "at": [
+      -3.0,
+      0.0,
+      7.9
+     ],
+     "facing": -120.0
+    },
+    "golem": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        4.8,
+        0.0,
+        6.6
+       ],
+       "facing": 60.0,
+       "tilt": [
+        -78,
+        0
+       ]
+      },
+      {
+       "f": "@up",
+       "at": [
+        4.5,
+        0.0,
+        6.25
+       ],
+       "facing": 60.0,
+       "tilt": [
+        0,
+        0
+       ]
+      }
+     ],
+     "at": [
+      4.8,
+      0.0,
+      6.6
+     ],
+     "facing": 60.0
+    },
+    "hero": {
+     "at": [
+      0.2,
+      0.0,
+      5.8
+     ],
+     "facing": 45.0,
+     "look": "mom"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "mom": [
+     {
+      "kind": "reach",
+      "f": "@over",
+      "len": 20,
+      "target": [
+       0.2,
+       1.0,
+       5.8
+      ]
+     }
+    ],
+    "dad": [
+     {
+      "kind": "nod",
+      "f": "@over",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "worried"
+     }
+    ],
+    "golem": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 20
+     },
+     {
+      "kind": "nod",
+      "f": "@up+10",
+      "len": 16
+     }
+    ],
+    "hero": [
+     {
+      "kind": "armsUp",
+      "f": "@over",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.1,
+     "hemiSky": "#a8b0c8",
+     "hemiGround": "#26222c",
+     "sunI": 0.3,
+     "sun": "#c8d0e8",
+     "sky": "#0e1119",
+     "fog": "#1c202b",
+     "fogNear": 16,
+     "fogFar": 62,
+     "blockLight": 13
+    },
+    "tags": [
+     "ignore:hero",
+     "ignore:golem",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       0.4,
+       1.2,
+       6.4
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "36": {
+   "set": "square-blast",
+   "cam": {
+    "shot": "medium",
+    "subject": "two:hero,warden-girl",
+    "headroom": 0.18,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 50,
+    "fovTo": 44,
+    "min_d": 3.8
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      0.4,
+      0.0,
+      6.2
+     ],
+     "facing": 0.0,
+     "look": "warden-girl"
+    },
+    "warden-girl": {
+     "at": [
+      -1.6,
+      0.0,
+      6.4
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    },
+    "mom": {
+     "at": [
+      1.1,
+      0.0,
+      6.9
+     ],
+     "facing": 135.0,
+     "look": "hero"
+    },
+    "dad": {
+     "at": [
+      1.8,
+      0.0,
+      7.3
+     ],
+     "facing": 128.2,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "warden-girl": [
+     {
+      "kind": "nod",
+      "f": "@Nobody",
+      "len": 18
+     },
+     {
+      "kind": "talk",
+      "f": "@laughed",
+      "len": 26
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "hero": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 20
+     },
+     {
+      "kind": "nod",
+      "f": "@Hiss",
+      "len": 14
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "nod",
+      "f": "@Nobody",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "headDrop",
+      "f": 0,
+      "len": 24
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.1,
+     "hemiSky": "#a8b0c8",
+     "hemiGround": "#26222c",
+     "sunI": 0.3,
+     "sun": "#c8d0e8",
+     "sky": "#0e1119",
+     "fog": "#1c202b",
+     "fogNear": 16,
+     "fogFar": 62,
+     "blockLight": 13
+    },
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     },
+     {
+      "id": "warden-girl"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "37": {
+   "set": "square-blast",
+   "cam": {
+    "shot": "medium",
+    "subject": {
+     "at": [
+      5.2,
+      0.6,
+      6.7
+     ],
+     "h": 1.4,
+     "facing": 0.0,
+     "w": 3.2
+    },
+    "headroom": 0.18,
+    "azimuth": -30,
+    "azimuthTo": 8,
+    "elevation": 10,
+    "elevationTo": 4,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 3.4,
+    "shots": [
+     {
+      "shot": "wide",
+      "subject": {
+       "at": [
+        2.6,
+        0.8,
+        6.9
+       ],
+       "h": 1.6,
+       "facing": 0.0,
+       "w": 4.6
+      },
+      "start": 0,
+      "end": "@ash",
+      "azimuth": -20,
+      "azimuthTo": 4,
+      "elevation": 8,
+      "elevationTo": 5,
+      "fov": 56,
+      "fovTo": 50,
+      "min_d": 5.0,
+      "headroom": 0.2
+     },
+     {
+      "shot": "closeup",
+      "subject": {
+       "at": [
+        5.5,
+        0.4,
+        6.6
+       ],
+       "h": 1.0,
+       "facing": 0.0,
+       "w": 2.2
+      },
+      "start": "@ash",
+      "end": "end",
+      "azimuth": -6,
+      "azimuthTo": 6,
+      "elevation": 12,
+      "elevationTo": 6,
+      "fov": 46,
+      "fovTo": 40,
+      "min_d": 2.8,
+      "headroom": 0.15
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        0.4,
+        0.0,
+        6.2
+       ],
+       "facing": -45.0
+      },
+      {
+       "f": "@crater",
+       "at": [
+        1.6,
+        0.0,
+        7.3
+       ],
+       "facing": -60.0
+      },
+      {
+       "f": "@ash",
+       "at": [
+        4.0,
+        0.0,
+        7.4
+       ],
+       "facing": -80.0
+      },
+      {
+       "f": "@small",
+       "at": [
+        5.2,
+        0.0,
+        6.9
+       ],
+       "facing": -123.0,
+       "gait": "walk"
+      },
+      {
+       "f": "end",
+       "at": [
+        5.3,
+        0.0,
+        6.7
+       ],
+       "facing": -123.0
+      }
+     ],
+     "at": [
+      0.4,
+      0.0,
+      6.2
+     ],
+     "facing": -45.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "kneel",
+      "f": "@ash",
+      "len": 30
+     },
+     {
+      "kind": "reach",
+      "f": "@small",
+      "len": 20,
+      "target": [
+       5.75,
+       0.1,
+       6.4
+      ]
+     },
+     {
+      "kind": "expr",
+      "f": "@ash",
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.1,
+     "hemiSky": "#a8b0c8",
+     "hemiGround": "#26222c",
+     "sunI": 0.3,
+     "sun": "#c8d0e8",
+     "sky": "#0e1119",
+     "fog": "#1c202b",
+     "fogNear": 16,
+     "fogFar": 62,
+     "blockLight": 13
+    },
+    "items": [
+     {
+      "item": "name_tag",
+      "from": [
+       5.75,
+       0.03,
+       6.4
+      ],
+      "land": [
+       5.75,
+       0.03,
+       6.4
+      ],
+      "f": 0,
+      "spin": 0.3
+     }
+    ],
+    "bursts": [
+     {
+      "f": "@ash",
+      "at": [
+       5.7,
+       0.2,
+       6.4
+      ],
+      "colors": [
+       "#8e8e8a",
+       "#c8c8c4",
+       "#6f6f6b"
+      ],
+      "n": 10,
+      "speed": 0.8
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       2.6,
+       0.8,
+       6.9
+      ],
+      "name": "target",
+      "f": [
+       0,
+       "@ash"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "38": {
+   "set": "square-blast",
+   "cam": {
+    "shot": "closeup",
+    "subject": {
+     "at": [
+      5.55,
+      0.5,
+      6.6
+     ],
+     "h": 1.2,
+     "facing": 0.0,
+     "w": 2.4
+    },
+    "headroom": 0.15,
+    "azimuth": -24,
+    "azimuthTo": 2,
+    "elevation": 12,
+    "elevationTo": 6,
+    "fov": 46,
+    "fovTo": 40,
+    "min_d": 2.6
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      5.3,
+      0.0,
+      6.8
+     ],
+     "facing": -123.0,
+     "look": [
+      5.75,
+      0.1,
+      6.4
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "name-tag-hero",
+     "item": "name_tag",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "kneel",
+      "f": 0,
+      "len": 999
+     },
+     {
+      "kind": "reach",
+      "f": "@picked",
+      "len": 14,
+      "target": [
+       5.75,
+       0.1,
+       6.4
+      ]
+     },
+     {
+      "kind": "fist",
+      "f": "@fist",
+      "len": 20
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.1,
+     "hemiSky": "#a8b0c8",
+     "hemiGround": "#26222c",
+     "sunI": 0.3,
+     "sun": "#c8d0e8",
+     "sky": "#0e1119",
+     "fog": "#1c202b",
+     "fogNear": 16,
+     "fogFar": 62,
+     "blockLight": 13
+    },
+    "items": [
+     {
+      "item": "name_tag",
+      "from": [
+       5.75,
+       0.03,
+       6.4
+      ],
+      "land": [
+       5.75,
+       0.03,
+       6.4
+      ],
+      "f": 0,
+      "pickup": {
+       "f": "@picked",
+       "by": "hero",
+       "len": 6
+      }
+     }
+    ],
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": null
+      },
+      {
+       "f": "@picked+5",
+       "item": "name-tag-hero"
+      }
+     ]
+    },
+    "glints": [
+     {
+      "actor": "hero",
+      "f": "@picked",
+      "mode": "realise"
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "at": [
+       5.55,
+       0.5,
+       6.6
+      ],
+      "name": "target"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "39": {
+   "set": "square-memorial",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.18,
+    "azimuth": -55,
+    "azimuthTo": -35,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 50,
+    "fovTo": 44,
+    "min_d": 3.6
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.3,
+      0.0,
+      3.3
+     ],
+     "facing": 171.0,
+     "look": [
+      -4.5,
+      1.55,
+      2.08
+     ]
+    },
+    "mom": {
+     "at": [
+      -6.5,
+      0.0,
+      4.2
+     ],
+     "facing": 12.0,
+     "look": "hero"
+    },
+    "dad": {
+     "at": [
+      -6.1,
+      0.0,
+      4.9
+     ],
+     "facing": -131.6,
+     "look": "hero"
+    },
+    "town-kid": {
+     "at": [
+      -2.2,
+      0.0,
+      4.4
+     ],
+     "facing": 135.2,
+     "look": [
+      -4.5,
+      1.55,
+      2.08
+     ]
+    }
+   },
+   "cut": true,
+   "props": [
+    {
+     "id": "name-tag-hero",
+     "item": "name_tag",
+     "heldBy": "hero"
+    }
+   ],
+   "acts": {
+    "hero": [
+     {
+      "kind": "reach",
+      "f": "@hung",
+      "len": 20,
+      "target": [
+       -4.5,
+       1.55,
+       2.08
+      ]
+     },
+     {
+      "kind": "place",
+      "f": "@hung",
+      "len": 10
+     },
+     {
+      "kind": "expr",
+      "f": "@Stone",
+      "expr": "happy_tears"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "nod",
+      "f": "@Stone",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "lookUp",
+      "f": "@Stone",
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.85,
+     "hemiSky": "#fff0cc",
+     "hemiGround": "#6b5a44",
+     "sunI": 1.6,
+     "sun": "#ffd08a",
+     "sky": "#ffbe7a",
+     "fog": "#f5d9bd",
+     "fogNear": 24,
+     "fogFar": 94,
+     "blockLight": 15
+    },
+    "held": {
+     "hero": [
+      {
+       "f": 0,
+       "item": "name-tag-hero"
+      },
+      {
+       "f": "@hung",
+       "item": null
+      }
+     ]
+    },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -4.5,
+         1.55,
+         2.08
+        ],
+        "hidden": true
+       },
+       {
+        "f": "@hung",
+        "at": [
+         -4.5,
+         1.55,
+         2.08
+        ],
+        "hidden": false
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.28,
+         0.16,
+         0.03
+        ],
+        "off": [
+         0,
+         0,
+         0
+        ],
+        "tex": "item/name_tag"
+       }
+      ],
+      "shadow": false,
+      "tags": [
+       "name-tag"
+      ]
+     }
+    ],
+    "glints": [
+     {
+      "actor": "hero",
+      "f": "@hung",
+      "mode": "joy"
+     }
+    ],
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "40": {
+   "set": "square-memorial",
+   "cam": {
+    "shot": "medium",
+    "subject": "group:hero,town-kid",
+    "headroom": 0.2,
+    "azimuth": -16,
+    "azimuthTo": 4,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 54,
+    "fovTo": 48,
+    "min_d": 4.2,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "group:hero,town-kid",
+      "start": 0,
+      "end": "@tell",
+      "azimuth": -16,
+      "azimuthTo": 4,
+      "elevation": 5,
+      "elevationTo": 3,
+      "fov": 54,
+      "fovTo": 48,
+      "min_d": 4.2,
+      "headroom": 0.2
+     },
+     {
+      "shot": "reaction_closeup",
+      "subject": "hero",
+      "start": "@tell",
+      "end": "end",
+      "azimuth": -4,
+      "azimuthTo": 8,
+      "elevation": 3,
+      "elevationTo": 0,
+      "fov": 46,
+      "fovTo": 40,
+      "min_d": 3.0,
+      "headroom": 0.16
+     }
+    ]
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.3,
+      0.0,
+      3.4
+     ],
+     "facing": 0.0,
+     "look": "town-kid"
+    },
+    "town-kid": {
+     "at": [
+      -3.0,
+      0.0,
+      4.3
+     ],
+     "facing": 146.0,
+     "look": [
+      -4.5,
+      1.55,
+      2.08
+     ]
+    },
+    "warden-girl": {
+     "at": [
+      -2.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "town-kid": [
+     {
+      "kind": "talk",
+      "f": "@ask",
+      "len": 20
+     },
+     {
+      "kind": "nod",
+      "f": "@tell",
+      "len": 16
+     }
+    ],
+    "hero": [
+     {
+      "kind": "talk",
+      "f": "@tell",
+      "len": 40
+     },
+     {
+      "kind": "nod",
+      "f": "@everything",
+      "len": 16
+     }
+    ],
+    "warden-girl": [
+     {
+      "kind": "nod",
+      "f": "@everything",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "sad"
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.85,
+     "hemiSky": "#fff0cc",
+     "hemiGround": "#6b5a44",
+     "sunI": 1.6,
+     "sun": "#ffd08a",
+     "sky": "#ffbe7a",
+     "fog": "#f5d9bd",
+     "fogNear": 24,
+     "fogFar": 94,
+     "blockLight": 15
+    },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -4.5,
+         1.55,
+         2.08
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.28,
+         0.16,
+         0.03
+        ],
+        "off": [
+         0,
+         0,
+         0
+        ],
+        "tex": "item/name_tag"
+       }
+      ],
+      "shadow": false,
+      "tags": [
+       "name-tag"
+      ]
+     }
+    ],
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero",
+      "f": [
+       0,
+       "@tell"
+      ]
+     },
+     {
+      "id": "town-kid",
+      "f": [
+       0,
+       "@tell"
+      ]
+     }
+    ]
+   },
+   "fit": false
+  },
+  "41": {
+   "set": "square-memorial",
+   "cam": {
+    "shot": "closeup",
+    "subject": "hero",
+    "headroom": 0.16,
+    "azimuth": -12,
+    "azimuthTo": 4,
+    "elevation": 4,
+    "elevationTo": 2,
+    "fov": 48,
+    "fovTo": 42,
+    "min_d": 3.2
+   },
+   "figs": {
+    "hero": {
+     "keys": [
+      {
+       "f": 0,
+       "at": [
+        -4.3,
+        0.0,
+        3.4
+       ],
+       "facing": 0.0,
+       "look": "cam"
+      },
+      {
+       "f": "@ran",
+       "at": [
+        -4.55,
+        0.0,
+        3.95
+       ],
+       "facing": 0.0,
+       "look": "cam"
+      },
+      {
+       "f": "end",
+       "at": [
+        -4.6,
+        0.0,
+        4.05
+       ],
+       "facing": 0.0,
+       "look": "cam"
+      }
+     ],
+     "at": [
+      -4.3,
+      0.0,
+      3.4
+     ],
+     "facing": 0.0
+    },
+    "town-kid": {
+     "at": [
+      -3.0,
+      0.0,
+      4.3
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    },
+    "warden-girl": {
+     "at": [
+      -2.0,
+      0.0,
+      4.8
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 34
+     },
+     {
+      "kind": "armsUp",
+      "f": "@toward",
+      "len": 20
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "nod",
+      "f": "@monster",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": "@monster",
+      "expr": "worried"
+     }
+    ],
+    "warden-girl": [
+     {
+      "kind": "nod",
+      "f": "@anyway",
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.85,
+     "hemiSky": "#fff0cc",
+     "hemiGround": "#6b5a44",
+     "sunI": 1.6,
+     "sun": "#ffd08a",
+     "sky": "#ffbe7a",
+     "fog": "#f5d9bd",
+     "fogNear": 24,
+     "fogFar": 94,
+     "blockLight": 15
+    },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -4.5,
+         1.55,
+         2.08
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.28,
+         0.16,
+         0.03
+        ],
+        "off": [
+         0,
+         0,
+         0
+        ],
+        "tex": "item/name_tag"
+       }
+      ],
+      "shadow": false,
+      "tags": [
+       "name-tag"
+      ]
+     }
+    ],
+    "tags": [
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  },
+  "42": {
+   "set": "square-memorial",
+   "cam": {
+    "shot": "medium",
+    "subject": "hero",
+    "headroom": 0.2,
+    "azimuth": -10,
+    "azimuthTo": 6,
+    "elevation": 5,
+    "elevationTo": 3,
+    "fov": 52,
+    "fovTo": 46,
+    "min_d": 4.0
+   },
+   "figs": {
+    "hero": {
+     "at": [
+      -4.3,
+      0.0,
+      3.4
+     ],
+     "facing": 0.0,
+     "look": "cam"
+    },
+    "town-kid": {
+     "at": [
+      -3.0,
+      0.0,
+      4.3
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    },
+    "warden-girl": {
+     "at": [
+      -1.8,
+      0.0,
+      4.8
+     ],
+     "facing": 0.0,
+     "look": "hero"
+    },
+    "mom": {
+     "at": [
+      -6.4,
+      0.0,
+      4.4
+     ],
+     "facing": -115.5,
+     "look": "hero"
+    },
+    "dad": {
+     "at": [
+      -5.9,
+      0.0,
+      5.0
+     ],
+     "facing": -135.0,
+     "look": "hero"
+    },
+    "friend": {
+     "at": [
+      2.4,
+      0.0,
+      3.2
+     ],
+     "facing": -10.0,
+     "look": "hero"
+    },
+    "golem": {
+     "at": [
+      3.4,
+      0.0,
+      2.6
+     ],
+     "facing": 0.0
+    }
+   },
+   "cut": true,
+   "acts": {
+    "hero": [
+     {
+      "kind": "talk",
+      "f": 0,
+      "len": 40
+     },
+     {
+      "kind": "nod",
+      "f": "@Hiss",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": "@Hiss",
+      "expr": "happy_tears"
+     }
+    ],
+    "town-kid": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "bounce",
+      "f": "@Hiss",
+      "n": 1,
+      "hop": 0.08
+     }
+    ],
+    "warden-girl": [
+     {
+      "kind": "nod",
+      "f": "@Hiss",
+      "len": 16
+     },
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "mom": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     },
+     {
+      "kind": "nod",
+      "f": "@protector",
+      "len": 16
+     }
+    ],
+    "dad": [
+     {
+      "kind": "expr",
+      "f": 0,
+      "expr": "happy"
+     }
+    ],
+    "friend": [
+     {
+      "kind": "wave",
+      "f": "@Hiss",
+      "len": 16
+     }
+    ],
+    "golem": [
+     {
+      "kind": "nod",
+      "f": "@Hiss",
+      "len": 16
+     }
+    ]
+   },
+   "raw": {
+    "light": {
+     "hemi": 1.85,
+     "hemiSky": "#fff0cc",
+     "hemiGround": "#6b5a44",
+     "sunI": 1.6,
+     "sun": "#ffd08a",
+     "sky": "#ffbe7a",
+     "fog": "#f5d9bd",
+     "fogNear": 24,
+     "fogFar": 94,
+     "blockLight": 15
+    },
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -4.5,
+         1.55,
+         2.08
+        ]
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.28,
+         0.16,
+         0.03
+        ],
+        "off": [
+         0,
+         0,
+         0
+        ],
+        "tex": "item/name_tag"
+       }
+      ],
+      "shadow": false,
+      "tags": [
+       "name-tag"
+      ]
+     }
+    ],
+    "fadeBlack": [
+     [
+      0,
+      0
+     ],
+     [
+      "end-18",
+      0
+     ],
+     [
+      "end",
+      0.75
+     ]
+    ],
+    "tags": [
+     "lead:hero",
+     "_scene"
+    ]
+   },
+   "compose": {
+    "see": [
+     {
+      "id": "hero"
+     }
+    ]
+   },
+   "fit": false
+  }
+ }
+}
