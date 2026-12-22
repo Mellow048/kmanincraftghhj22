@@ -3140,10 +3140,10 @@
       "azimuthTo": -6,
       "elevation": 6,
       "elevationTo": 4,
-      "fov": 60,
-      "fovTo": 54,
-      "min_d": 6.0,
-      "headroom": 0.22
+      "fov": 48,
+      "fovTo": 44,
+      "min_d": 5.2,
+      "headroom": 0.2
      }
     ]
    },
