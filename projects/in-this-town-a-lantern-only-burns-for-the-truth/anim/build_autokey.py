@@ -2,6 +2,7 @@
 """Shot choreography for `in-this-town-a-lantern-only-burns-for-the-truth`."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -37,7 +38,13 @@ def build_autokey(proj_dir: Path) -> None:
     sb = ShotBuilder("in-this-town", cast=cast, slug=SLUG)
     shots_a.add(sb)
     shots_b.add(sb)
-    sb.write(proj_dir)
+    out = sb.write(proj_dir)
+    # 40 distinct scene hard cuts by design: the topic default maxCuts=3 is for continuous one-take shorts.
+    ak_p = proj_dir / "anim" / "autokey.json"
+    data = json.loads(ak_p.read_text(encoding="utf-8"))
+    data["maxCuts"] = 40
+    ak_p.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    return out
 
 
 if __name__ == "__main__":

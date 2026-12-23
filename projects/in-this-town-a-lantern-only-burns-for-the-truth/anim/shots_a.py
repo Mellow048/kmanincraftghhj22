@@ -12,7 +12,7 @@ def add(sb):
         acts={
             "hero": [
                 {"kind": "talk", "f": 0, "len": 9999},
-                {"kind": "present", "f": "@lantern-4", "len": 24, "target": [4.6, 1.35, 3.9]},
+                {"kind": "reach", "f": "@lantern-4", "len": 24, "target": [4.6, 1.35, 3.9]},
                 {"kind": "expr", "f": 4, "expr": "happy"},
             ],
             "mira": [
@@ -82,7 +82,7 @@ def add(sb):
         acts={
             "mira": [
                 {"kind": "reach", "f": "@hung-8", "len": 16, "target": [4.95, 1.78, 3.85]},
-                {"kind": "present", "f": "@hung+4", "len": 20, "target": [4.95, 1.9, 3.7]},
+                {"kind": "reach", "f": "@hung+4", "len": 20, "target": [4.95, 1.9, 3.7]},
                 {"kind": "expr", "f": "@hung+6", "expr": "happy"},
                 {"kind": "nod", "f": "@hung+16", "n": 2},
             ],
@@ -118,7 +118,7 @@ def add(sb):
         acts={
             "hero": [
                 {"kind": "talk", "f": 0, "len": 9999},
-                {"kind": "present", "f": "@guard-6", "len": 20, "target": [4.25, 1.35, 4.0]},
+                {"kind": "reach", "f": "@guard-6", "len": 20, "target": [4.25, 1.35, 4.0]},
                 {"kind": "expr", "f": "@guard", "expr": "happy"},
             ],
             "mira": [{"kind": "nod", "f": "@guard+10", "n": 2}, {"kind": "expr", "f": 4, "expr": "happy"}],
@@ -563,7 +563,7 @@ def add(sb):
         "17", set_name="mine-road-night", cut=True, subject="two:mira,hero", shot="two_shot", fov=63,
         figs={
             "mira": {"at": [-0.45, 0.0, -2.75], "facing": 8, "look": [1.0, 1.25, 0.6]},
-            "hero": {"at": [-1.35, 0.0, -0.75], "facing": -125, "look": [-0.45, 0.95, -2.75]},
+            "hero": {"at": [-1.35, 0.0, -0.6], "facing": -125, "look": [-0.45, 0.95, -2.75]},
         },
         acts={
             "mira": [
@@ -588,7 +588,7 @@ def add(sb):
             "tags": ["_scene"],
             "blockProps": [
                 star_torn(at=[-0.45, 0.60, -2.45]),
-                lantern_static(hp([-1.35, 0.0, -0.75], -125, y=0.68, fwd=0.20, right=0.32), lit=False),
+                lantern_static(hp([-1.35, 0.0, -0.6], -125, y=0.68, fwd=0.20, right=0.32), lit=False),
             ],
             "rims": [
                 rim_actor("mira", color="#ffcf9a", i=1.45, back=0.8, up=1.25, reach=4.5, flicker=0.04),

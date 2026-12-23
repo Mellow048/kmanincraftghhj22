@@ -14,7 +14,7 @@ def add(sb):
             "elder": [
                 {"kind": "lift", "f": "@raised-6", "len": 22},
                 {"kind": "talk", "f": "@raised", "len": 9999},
-                {"kind": "present", "f": "@raised", "len": 30, "target": [-0.15, 1.85, 5.0]},
+                {"kind": "reach", "f": "@raised", "len": 30, "target": [-0.15, 1.85, 5.0]},
                 {"kind": "expr", "f": "@raised", "expr": "worried"},
             ],
             "hero": [
@@ -424,7 +424,7 @@ def add(sb):
                 {"kind": "expr", "f": 0, "expr": "worried"},
                 {"kind": "armsUp", "f": "@collapse", "len": 24},
                 {"kind": "expr", "f": "@collapse", "expr": "shock"},
-                {"kind": "present", "f": "@ran-6", "len": 9999, "target": [0.9, 1.75, -1.2]},
+                {"kind": "reach", "f": "@ran-6", "len": 9999, "target": [0.9, 1.75, -1.2]},
                 {"kind": "expr", "f": "@bright", "expr": "worried"},
             ],
         },
@@ -439,9 +439,9 @@ def add(sb):
                     bkey("@collapse", hp(hero32[1], 180, y=1.18, fwd=0.26, right=0.34), ease="linear", hidden=False),
                     bkey("end", hp(hero32[2], 180, y=1.18, fwd=0.26, right=0.34), hidden=False),
                 ], lit=True),
-                rock_prop([bkey(0, [-2.2, 3.4, -0.6], hidden=False),
-                           bkey("@collapse", [-2.2, 2.2, -0.6], ease="linear", hidden=False),
-                           bkey("end", [-2.2, 0.15, -0.6], ease="expoIn", hidden=False)], variant=0),
+                rock_prop([bkey(0, [-2.0, 3.4, -0.6], hidden=False),
+                           bkey("@collapse", [-2.0, 2.2, -0.6], ease="linear", hidden=False),
+                           bkey("end", [-2.0, 0.15, -0.6], ease="expoIn", hidden=False)], variant=0),
                 rock_prop([bkey(0, [2.4, 3.2, 0.7], hidden=False),
                            bkey("@collapse", [2.4, 2.0, 0.7], ease="linear", hidden=False),
                            bkey("end", [2.4, 0.15, 0.7], ease="expoIn", hidden=False)], variant=1),
@@ -495,9 +495,9 @@ def add(sb):
             "blockProps": [
                 lantern_static(hp(hero33, -18, y=0.80, fwd=0.28, right=0.32), lit=True),
                 star_torn(at=[2.72, 0.64, -3.28]),
-                rock_prop([bkey(0, [3.55, 0.2, -4.25], hidden=False), bkey("end", [3.55, 0.2, -4.25], hidden=False)], variant=0),
+                rock_prop([bkey(0, [3.55, 0.2, -3.95], hidden=False), bkey("end", [3.55, 0.2, -3.95], hidden=False)], variant=0),
                 rock_prop([bkey(0, [2.15, 0.1, -4.45], hidden=False), bkey("end", [2.15, 0.1, -4.45], hidden=False)], variant=1),
-                rock_prop([bkey(0, [3.5, 0.95, -4.6], hidden=False), bkey("end", [3.5, 0.95, -4.6], hidden=False)], variant=2),
+                rock_prop([bkey(0, [3.5, 0.95, -5.1], hidden=False), bkey("end", [3.5, 0.95, -5.1], hidden=False)], variant=2),
                 rock_prop([
                     bkey(0, [2.35, 3.0, -4.0], hidden=False),
                     bkey("@falling", [2.3, 1.9, -4.0], ease="linear", hidden=False),
@@ -563,7 +563,7 @@ def add(sb):
                     bkey("@tied+2", [2.72, 0.392, -3.12], hidden=True),
                     bkey("end", [2.72, 0.392, -3.12], hidden=True),
                 ]),
-                rock_prop([bkey(0, [3.9, 0.2, -4.3], hidden=False), bkey("end", [3.9, 0.2, -4.3], hidden=False)], variant=0),
+                rock_prop([bkey(0, [3.9, 0.2, -4.0], hidden=False), bkey("end", [3.9, 0.2, -4.0], hidden=False)], variant=0),
                 rock_prop([bkey(0, [1.3, 0.1, -4.6], hidden=False), bkey("end", [1.3, 0.1, -4.6], hidden=False)], variant=1),
             ],
             "rims": [
@@ -610,7 +610,7 @@ def add(sb):
             "blockProps": [
                 lantern_static([1.95, 0.02, -2.85], lit=True),
                 star_full(at=[2.72, 0.68, -3.12]),
-                rock_prop([bkey(0, [3.9, 0.2, -4.3], hidden=False), bkey("end", [3.9, 0.2, -4.3], hidden=False)], variant=0),
+                rock_prop([bkey(0, [3.9, 0.2, -4.0], hidden=False), bkey("end", [3.9, 0.2, -4.0], hidden=False)], variant=0),
                 rock_prop([bkey(0, [1.3, 0.1, -4.6], hidden=False), bkey("end", [1.3, 0.1, -4.6], hidden=False)], variant=1),
             ],
             "rims": [
@@ -752,13 +752,13 @@ def add(sb):
                 lantern_static(lantern37, lit=True),
                 lantern_static(hp([2.15, 0.0, 0.25], 18, y=0.95, fwd=0.26, right=0.34), lit=True),
                 star_full(at=star37),
-                rock_prop([bkey(0, [-1.75, 0.15, -1.5], hidden=False), bkey("end", [-1.75, 0.15, -1.5], hidden=False)], variant=0),
-                rock_prop([bkey(0, [2.75, 0.15, -1.35], hidden=False), bkey("end", [2.75, 0.15, -1.35], hidden=False)], variant=1),
+                rock_prop([bkey(0, [-2.05, 0.15, -1.5], hidden=False), bkey("end", [-2.05, 0.15, -1.5], hidden=False)], variant=0),
+                rock_prop([bkey(0, [3.05, 0.15, -1.35], hidden=False), bkey("end", [3.05, 0.15, -1.35], hidden=False)], variant=1),
                 rock_prop([bkey(0, [3.1, 0.7, -1.7], hidden=False), bkey("end", [3.1, 0.7, -1.7], hidden=False)], variant=2),
                 rock_prop([
-                    bkey(0, [2.5, 3.2, -1.2], hidden=False),
-                    bkey("@collapsing", [2.45, 2.0, -1.2], ease="linear", hidden=False),
-                    bkey("end", [2.4, 0.2, -1.2], ease="expoIn", hidden=False),
+                    bkey(0, [2.4, 3.2, -1.0], hidden=False),
+                    bkey("@collapsing", [2.4, 2.0, -1.0], ease="linear", hidden=False),
+                    bkey("end", [2.4, 0.2, -1.0], ease="expoIn", hidden=False),
                 ], variant=0),
             ],
             "rims": [
@@ -858,7 +858,7 @@ def add(sb):
         acts={
             "hero": [
                 {"kind": "talk", "f": 0, "len": 9999},
-                {"kind": "present", "f": "@lantern", "len": 30, "target": [0.3, 1.2, 1.9]},
+                {"kind": "reach", "f": "@lantern", "len": 30, "target": [0.3, 1.2, 1.9]},
                 {"kind": "expr", "f": 0, "expr": "happy"},
                 {"kind": "nod", "f": "@truth", "n": 3},
             ],
@@ -913,7 +913,7 @@ def add(sb):
                 {"kind": "talk", "f": "@told-4", "len": 9999},
                 {"kind": "expr", "f": 0, "expr": "happy"},
                 {"kind": "nod", "f": "@truth", "n": 2},
-                {"kind": "present", "f": "@truth", "len": 26, "target": [0.4, 1.15, 1.7]},
+                {"kind": "reach", "f": "@truth", "len": 26, "target": [0.4, 1.15, 1.7]},
             ],
             "mira": [
                 {"kind": "expr", "f": 0, "expr": "happy"},

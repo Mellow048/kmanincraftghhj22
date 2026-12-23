@@ -23,7 +23,7 @@
   "gaitSync": true,
   "direction": {
     "continuous": true,
-    "maxCuts": 3,
+    "maxCuts": 40,
     "shader": "default",
     "cameraStyle": "in-this-town",
     "captions": {
@@ -31,7 +31,8 @@
       "y": 0.715,
       "size": 1.05,
       "letterCase": "upper",
-      "motion": "on-beat"
+      "motion": "on-beat",
+      "autoColor": true
     }
   }
 }
