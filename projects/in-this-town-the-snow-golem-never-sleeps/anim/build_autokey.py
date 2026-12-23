@@ -1275,9 +1275,13 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 17: "I opened it. Two little coal eyes blinked." - lid comes up, small pumpkin with two coal eyes blinks.
+    # CI sheet (audit-itt3): lid now opens back cleanly but the pumpkin head still sat at y 0.55,
+    # buried in the freezer box (top rim y 0.78) so only its top 0.19 m poked out and the coal eyes
+    # hid behind the rim. Head raised to y 0.80 so the full frosted pumpkin + both coal eyes sit
+    # above the open freezer rim, in front of the raised lid.
     cam0 = [-7.90, 1.52, 9.82]
     kid17 = [-8.65, 0.0, 5.85]
-    l17 = [-10.0, 0.55, 4.78]
+    l17 = [-10.0, 0.80, 4.78]
     sb.add_shot(
         "17", set_name=DA, cut=True, subject="hero", shot="closeup", fit=False,
         card="the freezer lid swings open; inside sits a small frosted pumpkin head whose two coal eyes blink awake",
@@ -1318,8 +1322,8 @@ def build_autokey(proj_dir: Path) -> None:
                      [pk(0, l17, 14)], tags=["golem"]),
             ],
             "bursts": [
-                burst("@opened", [-9.95, 1.05, 4.9], ["#ffffff", "#bfe6ff", "#d8f2ff"], 14, 0.7, 0.06),
-                burst("@eyes", [-9.95, 0.95, 4.85], ["#ffd84d", "#ffe9b8", "#ffffff"], 12, 0.6, 0.05),
+                burst("@opened", [-9.95, 1.25, 4.9], ["#ffffff", "#bfe6ff", "#d8f2ff"], 14, 0.7, 0.06),
+                burst("@eyes", [-9.95, 1.15, 4.85], ["#ffd84d", "#ffe9b8", "#ffffff"], 12, 0.6, 0.05),
             ],
             "cam": [
                 # CI sheet: the freezer pumpkin sat at screen x 0.10 with the coal eyes clipped
@@ -1331,7 +1335,7 @@ def build_autokey(proj_dir: Path) -> None:
                 ck("end", [-7.72, 1.46, 9.46], [-9.00, 0.84, 5.85], 55),
             ],
         },
-        compose={"see": [see_id("hero"), see_pt([-9.96, 0.9, 4.84], "pumpkin")], "open": True},
+        compose={"see": [see_id("hero"), see_pt([-9.96, 1.15, 4.84], "pumpkin")], "open": True},
     )
 
     # 18: "He was back. Small, but back." - small full golem hops out beside the kid.
