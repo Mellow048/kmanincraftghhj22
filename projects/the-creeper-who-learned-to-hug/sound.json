@@ -1,0 +1,43 @@
+{
+  "film": "the-creeper-who-learned-to-hug",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "playful", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "05", "mood": "curious", "gain": -1},
+      {"from": "12", "mood": "tense", "gain": 0},
+      {"from": "16", "mood": "hope", "gain": -1},
+      {"from": "20", "mood": "wonder", "gain": 0},
+      {"from": "24", "mood": "hope", "gain": -1},
+      {"from": "26", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "11", "bed": "village"},
+    {"from": "12", "to": "23", "bed": "night"},
+    {"from": "24", "to": "26", "bed": "village"}
+  ],
+  "sfx": [
+    {"cue": "01", "sfx": "boom", "word": "hug"},
+    {"cue": "03", "sfx": "boom", "word": "boom"},
+    {"cue": "06", "sfx": "ding", "word": "fuse"},
+    {"cue": "07", "sfx": "swish", "word": "sewed"},
+    {"cue": "09", "sfx": "pop", "word": "Nothing"},
+    {"cue": "10", "sfx": "pop", "word": "Nothing"},
+    {"cue": "11", "sfx": "sparkle", "word": "smiled"},
+    {"cue": "12", "sfx": "thud", "word": "wolf"},
+    {"cue": "13", "sfx": "whoosh", "word": "ran"},
+    {"cue": "14", "sfx": "thud", "word": "growled"},
+    {"cue": "15", "sfx": "blip", "word": "hold"},
+    {"cue": "16", "sfx": "pop", "word": "hugged"},
+    {"cue": "17", "sfx": "swish", "word": "split"},
+    {"cue": "19", "sfx": "blip", "word": "glowing"},
+    {"cue": "20", "sfx": "chime", "word": "hugged"},
+    {"cue": "22", "sfx": "sparkle", "word": "held"},
+    {"cue": "23", "sfx": "cheer", "word": "creeper"},
+    {"cue": "24", "sfx": "ding", "word": "mannequin"},
+    {"cue": "25", "sfx": "chime", "word": "everyone"},
+    {"cue": "26", "sfx": "chime", "word": "town"}
+  ]
+}
