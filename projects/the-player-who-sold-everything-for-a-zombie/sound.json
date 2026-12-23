@@ -91,19 +91,22 @@
       "cue": "03",
       "sfx": "sting",
       "trim": 2,
-      "word": "zombie"
+      "word": "zombie",
+      "gain": -4
     },
     {
       "cue": "03",
       "sfx": "creak",
       "trim": 2,
-      "word": "librarian"
+      "word": "librarian",
+      "gain": -6
     },
     {
       "cue": "04",
       "sfx": "blip",
       "trim": 2,
-      "word": "Sam"
+      "word": "Sam",
+      "gain": -2
     },
     {
       "cue": "04",
