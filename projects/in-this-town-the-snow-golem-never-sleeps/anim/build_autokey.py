@@ -753,8 +753,8 @@ def build_autokey(proj_dir: Path) -> None:
     # oak posts (screen x 0.40 / 0.72), the stone pad (0.55), the spruce roof across the top and the
     # golem at the lip (0.52) are now all inside the portrait frame. The kid runs in from the left
     # (screen x 0.30 -> 0.34) to the rim, the two villagers flank the well at x 0.63 / 0.74, and the
-    # empty bucket lies in the clear foreground at (0.61, 0.69). Every figure stays on the legal
-    # ground cells and off the lens->golem ray; gate.check_shot = 0 FAIL, 0 WARN.
+    # empty bucket sits in the clear gap at (0.47, 0.65) beside the golem's feet. Every figure stays
+    # on the legal ground cells and off the lens->golem ray; gate.check_shot = 0 FAIL, 0 WARN.
     cam0 = [-4.80, 1.90, 8.80]
     kid8 = [-7.20, 0.0, 5.00]
     na8 = [-7.00, 0.0, 2.50]
@@ -806,12 +806,13 @@ def build_autokey(proj_dir: Path) -> None:
                                       ("end", gp(g8, yaw8, 0, 1.46, 0, s), None, [18, 0, 6])],
                            arm_r_rows=[(0, gp(g8, yaw8, 0.38, 1.24, 0, s), None, [0, 0, 10])],
                            arm_l_rows=[(0, gp(g8, yaw8, -0.38, 1.24, 0, s), None, [0, 0, -10])]),
-                # the well lid / rim bucket: empty dry bucket sitting on the stone lip
-                # foreground bucket: the old rim spot sat behind the golem from the new camera,
-                # so the empty bucket now lies in the clear foreground at screen (0.61, 0.69).
-                prop(bucket_boxes(water=False), [pk(0, [-6.30, 0.0, 4.55], 20),
-                                                 pk("@ran", [-6.30, 0.0, 4.55], 20),
-                                                 pk("@dry", [-6.30, 0.0, 4.55], 20)], tags=["bucket"]),
+                # the empty dry bucket: set down on the ground between the arriving kid and the
+                # golem's feet at screen (0.47, 0.65), clear of the caption band (y>=0.69). The
+                # earlier foreground spot (-6.3, 4.55) projected to (0.61, 0.69) right behind the
+                # THIRSTY caption, so the "empty bucket" read was lost.
+                prop(bucket_boxes(water=False), [pk(0, [-7.15, 0.0, 3.75], 20),
+                                                 pk("@ran", [-7.15, 0.0, 3.75], 20),
+                                                 pk("@dry", [-7.15, 0.0, 3.75], 20)], tags=["bucket"]),
                 prop(PUDDLE_WATER, [pk(0, [-8.4, 0.0, 3.3], 0, hidden=True),
                                     pk("@thirsty", [-8.4, 0.0, 3.3], 0, hidden=True)], tags=["puddle"]),
             ],
@@ -1294,10 +1295,16 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["lead:hero"],
             "blockProps": [
                 prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
+                # Lid opens BACKWARD off its rear hinge (z 4.36, y 0.80). The old keys rotated the
+                # panel up in front of the freezer ([-72..-82] at z 5.05-5.12) so it became a vertical
+                # wall hiding the pumpkin and its coal eyes at the @eyes beat. New keys swing the
+                # front edge up and back past vertical (-110 -> -118 deg) with the pivot solved so
+                # the rear edge stays fixed on the hinge: the open lid now leans behind the box and
+                # the whole frosted pumpkin + both eyes read unobstructed over the rim.
                 prop(freezer_lid(), [pk(0, [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0]),
                                      pk(8, [-10.0, 0.80, 4.75], 0, rot=[0, 0, 0]),
-                                     pk("@opened", [-10.0, 0.9, 5.05], 0, rot=[-72, 0, 0]),
-                                     pk("end", [-10.0, 0.94, 5.12], 0, rot=[-82, 0, 0])], tags=["freezer"]),
+                                     pk("@opened", [-10.0, 1.202, 4.267], 0, rot=[-110, 0, 0]),
+                                     pk("end", [-10.0, 1.186, 4.212], 0, rot=[-118, 0, 0])], tags=["freezer"]),
                 prop(head_boxes(0.72, eyes=False), [pk(0, l17, 14, rot=[-10, 0, 0]),
                                                      pk("@it", [l17[0], l17[1] + 0.03, l17[2]], 14, rot=[-4, 0, 0])],
                      tags=["golem", "snow"]),
@@ -1350,7 +1357,7 @@ def build_autokey(proj_dir: Path) -> None:
             "tags": ["lead:hero"],
             "blockProps": [
                 prop(freezer_boxes(), [pk(0, FREEZER, 0)], tags=["freezer"]),
-                prop(freezer_lid(), [pk(0, [-10.0, 0.94, 5.12], 0, rot=[-82, 0, 0])], tags=["freezer"]),
+                prop(freezer_lid(), [pk(0, [-10.0, 1.186, 4.212], 0, rot=[-118, 0, 0])], tags=["freezer"]),
                 *rig_parts(g18, yaw18, s18,
                            body_rows=[(0, g18, True), ("@was", [g18[0], 0.3, g18[2]], False),
                                       ("@back", [g18[0], 0.0, g18[2]]), ("@Small", [g18[0], 0.06, g18[2]]),
