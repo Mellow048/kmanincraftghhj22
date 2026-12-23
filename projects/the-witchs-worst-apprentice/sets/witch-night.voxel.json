@@ -8,7 +8,6 @@
     "anvil": "anvil[facing=south]",
     "barrel": "barrel[facing=up,open=false]",
     "bookshelf": "bookshelf",
-    "campfire": "campfire[facing=south,lit=true]",
     "cauldron": "water_cauldron[level=3]",
     "cobbled_deepslate": "cobbled_deepslate",
     "cobblestone": "cobblestone",
@@ -26,7 +25,6 @@
     "lantern": "lantern",
     "lantern_hang": "lantern[hanging=true]",
     "magenta_wool": "magenta_wool",
-    "magma_block": "magma_block",
     "mossy_cobblestone": "mossy_cobblestone",
     "oak_leaves": "oak_leaves",
     "oak_log": "oak_log",
@@ -22262,7 +22260,7 @@
         0,
         2
       ],
-      "block": "magma_block"
+      "block": "cobblestone"
     },
     {
       "op": "block",
@@ -23144,7 +23142,7 @@
         0,
         2
       ],
-      "block": "campfire"
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -24035,7 +24033,7 @@
         0,
         2
       ],
-      "block": "magma_block"
+      "block": "cobblestone"
     },
     {
       "op": "block",

@@ -75,12 +75,23 @@ def _cottage(st: Stage) -> None:
     st.fill(-11, 4, z0 + 1, -10, 4, z0 + 1, "magenta_wool")
 
 
-def _big_pot(st: Stage) -> None:
-    """The hero cauldron: a campfire under a water cauldron, just outside the cottage door."""
-    st.set(-10, 0, 2, "campfire")
-    st.set(-10, 1, 2, "cauldron")
-    st.set(-11, 0, 2, "magma_block")
-    st.set(-9, 0, 2, "magma_block")
+def _big_pot(st: Stage, *, lit: bool = True, cauldron: bool = True) -> None:
+    """The hero cauldron just outside the cottage door.
+
+    lit=True  the live campfire under the pot (shots 01-05)
+    lit=False the dead fire: a charred oak log and cold cobbles, no flame or glow (shots 06+)
+    cauldron=False the pot itself is gone (broken in shot 18; shots 18-23)
+    """
+    if lit:
+        st.set(-10, 0, 2, "campfire")
+        st.set(-11, 0, 2, "magma_block")
+        st.set(-9, 0, 2, "magma_block")
+    else:
+        st.set(-10, 0, 2, "oak_log")
+        st.set(-11, 0, 2, "cobblestone")
+        st.set(-9, 0, 2, "cobblestone")
+    if cauldron:
+        st.set(-10, 1, 2, "cauldron")
     # firewood stacked beside it, kept on the ground so the two-shot through the
     # cottage doorway (shot 01) is not shot through a floating log at chest height
     st.set(-12, 0, 3, "oak_log")
@@ -183,10 +194,10 @@ def _path(st: Stage) -> None:
         st.set(lx, 2, lz, "lantern")
 
 
-def _add_homestead(st: Stage) -> dict[str, list[float]]:
+def _add_homestead(st: Stage, *, lit_fire: bool = True, cauldron: bool = True) -> dict[str, list[float]]:
     st.set_ground(x0=-40, x1=40, z0=-12, z1=22, path_z=None)
     _cottage(st)
-    _big_pot(st)
+    _big_pot(st, lit=lit_fire, cauldron=cauldron)
     _herb_rows(st)
     _clearing(st)
     _shed(st)
@@ -237,9 +248,9 @@ def _add_homestead(st: Stage) -> dict[str, list[float]]:
 
 
 def _build(sets_dir: Path, set_id: str, *, sky: str, sky_color: str, fog_color: str,
-           fog_near: int, fog_far: int, seed: int) -> dict:
+           fog_near: int, fog_far: int, seed: int, lit_fire: bool = True, cauldron: bool = True) -> dict:
     st = Stage(sky=sky, sky_color=sky_color, fog_color=fog_color, fog_near=fog_near, fog_far=fog_far)
-    spots = _add_homestead(st)
+    spots = _add_homestead(st, lit_fire=lit_fire, cauldron=cauldron)
     Stage.write_variant(sets_dir, set_id, st.build_voxel(set_id), backdrop_seed=seed)
     return spots
 
@@ -251,16 +262,29 @@ def build_all() -> None:
             old.unlink()
     lab = _build(sets_dir, "witch-lab", sky="sunset", sky_color="#ffb98a", fog_color="#f0c8a0",
                  fog_near=26, fog_far=96, seed=71)
+    # 06-07: the fire is out, the pot still stands cold
+    lab_dead = _build(sets_dir, "witch-lab-dead", sky="sunset", sky_color="#ffb98a", fog_color="#f0c8a0",
+                      fog_near=26, fog_far=96, seed=71, lit_fire=False)
+    # 08-17: the night smoke, dead fire under an intact pot
     night = _build(sets_dir, "witch-night", sky="night", sky_color="#0b1224", fog_color="#15203a",
-                   fog_near=18, fog_far=68, seed=77)
+                   fog_near=18, fog_far=68, seed=77, lit_fire=False)
+    # 18-23: dawn, dead fire, and the pot has been broken away (no cauldron block left)
     dawn = _build(sets_dir, "witch-dawn", sky="sunset", sky_color="#ffd39c", fog_color="#f6ddc2",
-                  fog_near=24, fog_far=94, seed=71)
-    spots = {"witch-lab": lab, "witch-night": night, "witch-dawn": dawn}
+                  fog_near=24, fog_far=94, seed=71, lit_fire=False, cauldron=False)
+    spots = {"witch-lab": lab, "witch-lab-dead": lab_dead, "witch-night": night, "witch-dawn": dawn}
     (sets_dir / "spots.json").write_text(json.dumps(spots, indent=2) + "\n", encoding="utf-8")
     shot_sets = {}
     for i in range(1, 24):
         sid = f"{i:02d}"
-        shot_sets[sid] = "witch-lab" if i <= 7 else ("witch-night" if i <= 17 else "witch-dawn")
+        if i <= 5:
+            name = "witch-lab"
+        elif i <= 7:
+            name = "witch-lab-dead"
+        elif i <= 17:
+            name = "witch-night"
+        else:
+            name = "witch-dawn"
+        shot_sets[sid] = name
     Stage.write_anchors(sets_dir, "witch-lab", [f"{i:02d}" for i in range(1, 24)], lab, shot_sets)
 
 
