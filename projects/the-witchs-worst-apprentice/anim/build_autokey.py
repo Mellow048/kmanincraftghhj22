@@ -476,23 +476,31 @@ def build(proj_dir: Path) -> None:
          cam=cam, rcam=rcam)
 
     # 14 - it knocked the best chair over and went for the door.
-    h = [-9.6, 0.0, 1.2]
-    cams = [CK(0, [-6.4, 1.7, 5.6], [-10.4, 1.3, -0.2], 62),
-            CK("end", [-6.6, 1.6, 4.8], [-10.4, 1.3, -0.2], 58)]
-    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [-11.0, 1.2, -0.6]), min_d=4.6, hr=0.20)
+    # Restaged on the cottage's south apron so nothing sits between lens and hero:
+    # smoke bursts out of the cauldron (top right from the new lens), slams the
+    # chair on the left, then streaks past hero and through the cottage doorway
+    # into the dark interior while hero (right third, clear of blockings) reaches
+    # for the chair and drops into a crouch-run as it goes for the door.
+    h = [-9.2, 0.0, 4.6]
+    ch = [-10.95, 0.0, 4.35]
+    cams = [CK(0, [-9.35, 2.05, 9.9], [-10.0, 0.86, 1.0], 62),
+            CK("end", [-9.4, 2.0, 9.5], [-10.0, 0.86, 1.0], 58)]
+    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [ch[0], 0.8, ch[2]]), min_d=4.6, hr=0.20)
     shot("14", NI, card="It knocks the chair over and bolts for the door",
          subject="hero", shot="wide",
-         figs={"hero": F(h, VF(h, cams[0]["pos"], [-11.0, 1.2, -0.6]), look=[-11.0, 1.2, -0.6])},
-         acts={"hero": [A("reach", "@chair", len=20), A("crouchRun", "@door", len=22)]},
+         figs={"hero": F(h, VF(h, cams[0]["pos"], [ch[0], 0.8, ch[2]]), look=[ch[0], 0.8, ch[2]])},
+         acts={"hero": [A("reach", "@chair", target=[ch[0], 0.7, ch[2]], len=20),
+                        A("crouchRun", "@door", len=22)]},
          raw={"light": NIGHT_L, "tags": ["lead:hero"],
-              "blockProps": [prop(SMOKE_BOXES, [(0, [-10.4, 1.2, 1.0]),
-                                               ("@door", [-11.0, 1.15, -1.0]),
-                                               ("end", [-11.4, 1.1, -2.4])], ["smoke"]),
+              "blockProps": [prop(SMOKE_BOXES, [(0, [-10.25, 1.85, 2.2]),
+                                               ("@chair", [-10.78, 1.1, 4.2]),
+                                               ("@door", [-10.25, 1.25, 0.5]),
+                                               ("end", [-11.2, 1.1, -2.0])], ["smoke"]),
                              # the witch's best chair: stands until the smoke hits it,
                              # then lies flat on the floor through the rest of the shot
-                             prop(CHAIR_BOXES, [(0, [-11.2, 0.0, 2.1]),
-                                                ("@chair", [-11.2, 0.0, 2.1]),
-                                                ("end", [-11.3, 0.0, 2.0])], ["chair"],
+                             prop(CHAIR_BOXES, [(0, ch),
+                                                ("@chair", ch),
+                                                ("end", [ch[0] - 0.08, 0.0, ch[2] - 0.05])], ["chair"],
                                   rots={"@chair": [-88.0, 24.0, 0.0],
                                         "end": [-88.0, 24.0, 0.0]})]},
          shake=[{"f": "@chair", "amp": 0.12, "len": 10}],
@@ -500,52 +508,65 @@ def build(proj_dir: Path) -> None:
 
     # ============================================================ PART 3 - THE CHASE
     # 15 - I chased it into the garden. It was eating the moonflowers.
-    h = [1.4, 0.0, 12.4]
-    cams = [CK(0, [2.0, 2.5, 16.5], [1.8, 1.1, 11.0], 60),
-            CK("end", [1.6, 2.2, 15.9], [1.8, 1.1, 11.0], 56)]
-    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [3.2, 0.8, 11.6]), min_d=4.0, hr=0.20)
+    # Moonflowers and the smoke are on the bare landing pad (clear of the white_wool
+    # scatter): hero sprints away from lens into the garden, pulls up beside the
+    # patch and turns right to catch the smoke hunched over the blooms, tearing
+    # them off on the spoken "eating" / "moonflowers".
+    h = [1.4, 0.0, 13.9]
+    cams = [CK(0, [2.0, 2.45, 17.4], [2.0, 0.74, 12.9], 56),
+            CK("end", [1.95, 2.42, 17.0], [2.0, 0.74, 12.9], 54)]
+    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [2.4, 0.8, 13.5]), min_d=3.6, hr=0.20)
     shot("15", NI, card="Chasing it into the garden where it eats the moonflowers",
          subject="hero", shot="follow_rear",
-         figs={"hero": F(h, VF(h, cams[0]["pos"], [3.2, 0.8, 11.6]), look=[3.2, 0.8, 11.6],
-                 keys=[K(0, h), K("@chased", [1.6, 0.0, 10.8]), K("end", [1.5, 0.0, 10.4])])},
-         acts={"hero": [A("crouchRun", "@garden", len=26), A("point", "@moonflowers", target=[3.2, 0.8, 11.6], len=20)]},
+         figs={"hero": F(h, VF(h, cams[0]["pos"], [2.4, 0.8, 13.5]), look=[2.4, 0.8, 13.5],
+                 keys=[K(0, [1.4, 0.0, 13.9], -173.0),
+                       K("@chased", [1.47, 0.0, 13.15], -173.0),
+                       K("@garden", [1.55, 0.0, 12.5], -173.0),
+                       K("@eating", [1.55, 0.0, 12.5], -46.7),
+                       K("end", [1.55, 0.0, 12.5], -46.7)])},
+         acts={"hero": [A("crouchRun", 0, len=36),
+                        A("point", "@moonflowers", target=[2.45, 0.6, 13.5], len=20)]},
          raw={"light": NIGHT_L, "tags": ["lead:hero"],
-              "blockProps": [prop(SMOKE_BOXES, [(0, [3.0, 1.0, 11.6]),
-                                               ("end", [3.4, 0.95, 12.2])], ["smoke"]),
+              "blockProps": [prop(SMOKE_BOXES, [(0, [2.35, 1.0, 13.05]),
+                                               ("end", [2.42, 0.95, 13.4])], ["smoke"]),
                              # the patch it is eating: the blooms vanish on the spoken
                              # "eating" and "moonflowers", so the line and the bite match
                              prop([bx([0.20, 0.20, 0.20], [0, 0.30, 0], color="#f3f0e2"),
                                    bx([0.05, 0.30, 0.05], [0, 0, 0], color="#3f8f52")],
-                                  [(0, [3.05, 0.0, 11.55], True),
-                                   ("@garden", [3.05, 0.0, 11.55]),
-                                   ("@eating", [3.05, 0.0, 11.55], True)], ["moonflowers"]),
+                                  [(0, [2.30, 0.0, 13.45], True),
+                                   ("@garden", [2.30, 0.0, 13.45]),
+                                   ("@eating", [2.30, 0.0, 13.45], True)], ["moonflowers"]),
                              prop([bx([0.18, 0.18, 0.18], [0, 0.28, 0], color="#e8e4d4"),
                                    bx([0.05, 0.28, 0.05], [0, 0, 0], color="#2f7040")],
-                                  [(0, [3.45, 0.0, 11.85], True),
-                                   ("@eating", [3.45, 0.0, 11.85]),
-                                   ("@moonflowers", [3.45, 0.0, 11.85], True)], ["moonflowers"]),
+                                  [(0, [2.50, 0.0, 13.65], True),
+                                   ("@eating", [2.50, 0.0, 13.65]),
+                                   ("@moonflowers", [2.50, 0.0, 13.65], True)], ["moonflowers"]),
                              # the third bloom is eaten on "moonflowers" and stays eaten,
                              # so the patch never gains a flower while it is being eaten
                              prop([bx([0.16, 0.16, 0.16], [0, 0.26, 0], color="#f3f0e2"),
                                    bx([0.05, 0.26, 0.05], [0, 0, 0], color="#357a46")],
-                                  [(0, [3.25, 0.0, 12.15]),
-                                   ("@eating", [3.25, 0.0, 12.15]),
-                                   ("end", [3.25, 0.0, 12.15], True)], ["moonflowers"]),
-                             prop(MOONFLOWER_BOXES, [(0, [3.55, 0.0, 11.55]),
-                                                     ("end", [3.6, 0.0, 11.6])], ["moonflowers"])]},
+                                  [(0, [2.40, 0.0, 13.85]),
+                                   ("@eating", [2.40, 0.0, 13.85]),
+                                   ("end", [2.40, 0.0, 13.85], True)], ["moonflowers"]),
+                             prop(MOONFLOWER_BOXES, [(0, [2.55, 0.0, 13.35]),
+                                                     ("end", [2.58, 0.0, 13.38])], ["moonflowers"])]},
          cam=cam, rcam=rcam)
 
     # 16 - I got in front of it and put my hands out.
-    h = [0.4, 0.0, 13.4]
-    cams = [CK(0, [0.0, 1.6, 17.0], [0.8, 1.2, 12.6], 54),
-            CK("end", [-0.2, 1.5, 16.2], [0.8, 1.2, 12.6], 50)]
-    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [2.4, 1.2, 12.6]), min_d=3.6, hr=0.18)
+    # Hero plants himself left-of-centre in the lens, the smoke looming to his right;
+    # he back-steps into its path on "front" and throws both palms out on "ground".
+    # Camera sits outside the gate line so both fit a 56 deg lens without cropping.
+    h = [0.48, 0.0, 13.25]
+    cams = [CK(0, [0.9, 1.55, 17.5], [1.3, 0.93, 13.0], 58),
+            CK("end", [0.87, 1.5, 17.3], [1.3, 0.92, 13.0], 56)]
+    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [1.6, 1.05, 12.9]), min_d=3.6, hr=0.18)
     shot("16", NI, card="I stand in front of it with my hands out",
          subject="hero", shot="three_quarter",
-         figs={"hero": F(h, VF(h, cams[0]["pos"], [2.4, 1.2, 12.6]), look=[2.4, 1.2, 12.6])},
+         figs={"hero": F(h, VF(h, cams[0]["pos"], [1.6, 1.05, 12.9]), look=[1.6, 1.05, 12.9],
+                 keys=[K(0, [0.48, 0.0, 13.25]), K("@front", [0.72, 0.0, 13.52])])},
          acts={"hero": [A("backWalk", "@front", len=20), A("palms", "@ground", len=26)]},
          raw={"light": NIGHT_L, "tags": ["lead:hero"],
-              "blockProps": [prop(SMOKE_BOXES, [(0, [2.4, 1.2, 12.6]), ("end", [2.6, 1.25, 12.9])], ["smoke"])]},
+              "blockProps": [prop(SMOKE_BOXES, [(0, [1.6, 1.05, 12.9]), ("end", [1.72, 1.1, 13.05])], ["smoke"])]},
          cam=cam, rcam=rcam)
 
     # 17 - it stopped. It just stood there, holding a fistful of stems.
@@ -639,14 +660,17 @@ def build(proj_dir: Path) -> None:
          cam=cam, rcam=rcam)
 
     # 21 - she kept me. number eleven.
-    h = [-1.2, 0.0, 14.6]
-    cams = [CK(0, [-1.5, 1.4, 19.5], [-0.3, 1.3, 15.0], 64),
-            CK("end", [-1.3, 1.4, 19.0], [-0.3, 1.3, 15.0], 60)]
-    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [1.0, 1.5, 15.4]), min_d=3.6, hr=0.18)
+    # Compact two-shot: hero left, witch right, both fully inside the frame for
+    # the whole line (no head cut on the witch, no hero feet under the bottom edge).
+    h = [-0.72, 0.0, 14.8]
+    w = [0.5, 0.0, 15.3]
+    cams = [CK(0, [-1.2, 1.4, 19.8], [0.08, 1.0, 15.0], 58),
+            CK("end", [-1.05, 1.4, 19.4], [0.08, 1.0, 15.0], 56)]
+    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], w), min_d=3.6, hr=0.18)
     shot("21", DA, card="She keeps me. Number eleven.",
          subject="hero", shot="closeup",
-         figs={"hero": F(h, VF(h, cams[0]["pos"], [1.0, 1.5, 15.4]), look=[1.0, 1.5, 15.4]),
-               "witch": F([1.0, 0.0, 15.4], VF([1.0, 0.0, 15.4], cams[0]["pos"], h), look=h)},
+         figs={"hero": F(h, VF(h, cams[0]["pos"], w), look=w),
+               "witch": F(w, VF(w, cams[0]["pos"], h), look=h)},
          acts={"hero": [A("expr", "@kept", expr="happy_tears"), A("nod", "@kept", len=16)],
                "witch": [A("patChest", "@eleven", len=18)]},
          raw={"light": DAWN_L, "tags": ["lead:hero"], "worldMarks": [
