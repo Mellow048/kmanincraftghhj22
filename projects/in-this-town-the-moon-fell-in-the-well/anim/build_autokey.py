@@ -211,9 +211,11 @@ def build_autokey(proj_dir: Path) -> None:
     hk03 = [
         K(0, [0.7, 0.0, 5.95], -55.2, gait="run"),
         K("@ran", [2.5, 0.0, 7.2], -55.2, gait="run"),
-        K("@bucket", [2.5, 0.0, 7.2], 110.9, gait="idle"),
-        K("@I#2", [-0.9, 0.0, 5.9], 110.9, gait="run"),
-        K("end", [-0.9, 0.0, 5.9], 110.9, gait="idle"),
+        K("@bucket", [2.5, 0.0, 7.2], 78.0, gait="idle"),
+        K("@I#2", [-0.9, 0.0, 5.9], -78.0, gait="run"),
+        # he stops at the rope, turns back toward the well/camera, worried
+        K("@rope", [-0.9, 0.0, 5.9], -12.0, gait="idle"),
+        K("end", [-0.9, 0.0, 5.9], -12.0, gait="idle"),
     ]
     sb.add_shot(
         "03", set_name=DUSK, cut=True, fit=False, subject="hero", shot="wide",
@@ -239,21 +241,21 @@ def build_autokey(proj_dir: Path) -> None:
 
     sb.add_shot(
         "04", set_name=DUSK, cut=True, fit=False, subject={"at": [0.0, 1.12, 2.0]}, shot="medium",
-        card="over the rim: the bucket scoops for the moon, it slips away through the water",
+        card="my own POV over the rim: I lower the bucket, the moon slips through the water",
         figs={},
-        raw={"tags": ["_scene", "empty_beat"],
+        raw={"tags": ["_scene"],
+             "pov": [{"actor": "hero", "f0": 0, "f1": 9999}],
+             "held": {"hero": [{"f": 0, "item": "bucket"}, {"f": "@water", "item": None}]},
              "blockProps": [
-                 prop(BUCKET_BOXES, [(0, [0.0, 1.38, 2.0]), ("@scoop", [0.0, 0.94, 2.0]),
-                                     ("@water", [0.0, 1.5, 2.2]), ("end", [0.0, 1.92, 2.3])], ["bucket"]),
                  prop(MOON_BOXES, [(0, MOON_AT), ("@water", [0.55, 1.12, 2.05]), ("end", [0.95, 1.12, 2.2])], ["moon"]),
              ],
-             "cam": cam2([0.0, 3.7, 6.1], [0.0, 1.1, 2.2], 56, [0.0, 3.55, 5.85], [0.0, 1.1, 2.2], 50)},
+             "cam": cam2([0.0, 3.05, 5.45], [0.0, 0.95, 2.2], 58, [0.0, 2.98, 5.3], [0.05, 0.92, 2.2], 54)},
         compose={"see": [{"at": [0.2, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
     sb.add_shot(
         "05", set_name=DUSK, cut=True, fit=False, subject={"at": [0.0, 1.12, 2.0]}, shot="high_angle",
-        card="over the rim: a net tries to catch the moon, it slides right out",
+        card="over the rim, straight down: my net closes on the moon, it slides right out",
         figs={},
         raw={"tags": ["_scene", "empty_beat"],
              "blockProps": [
@@ -261,20 +263,22 @@ def build_autokey(proj_dir: Path) -> None:
                                   ("@slid", [0.55, 1.15, 2.05]), ("end", [0.9, 1.1, 2.1])], ["net"]),
                  prop(MOON_BOXES, [(0, MOON_AT), ("@slid", [0.75, 1.12, 2.05]), ("end", [1.1, 1.12, 2.15])], ["moon"]),
              ],
-             "cam": cam2([0.0, 3.7, 6.1], [0.0, 1.05, 2.2], 54, [0.0, 3.55, 5.85], [0.0, 1.05, 2.2], 48)},
+             "cam": cam2([0.0, 3.3, 7.2], [0.0, 1.02, 2.15], 50, [0.0, 3.24, 7.05], [0.0, 1.02, 2.15], 46)},
         compose={"see": [{"at": [0.3, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
     sb.add_shot(
         "06", set_name=DUSK, cut=True, fit=False, subject={"at": [0.0, 1.12, 2.0]}, shot="medium",
-        card="over the rim: a ladder goes into the well, the moon floats down below",
+        card="my own POV over the rim: I hold my ladder out over the water, the moon floats down below me",
         figs={},
-        raw={"tags": ["_scene", "empty_beat"],
+        raw={"tags": ["_scene"],
+             "pov": [{"actor": "hero", "f0": 0, "f1": 9999}],
              "blockProps": [
-                 prop(LADDER_BOXES, [(0, [0.0, 1.5, 2.8]), ("@floated", [0.0, 1.3, 2.5]), ("end", [0.0, 1.15, 2.45])], ["ladder"]),
+                 prop(LADDER_BOXES, [(0, [-0.05, 2.62, 4.35]), ("@floated", [-0.05, 1.72, 3.0]),
+                                     ("end", [-0.05, 1.12, 2.62])], ["ladder"]),
                  prop(MOON_BOXES, [(0, MOON_AT), ("@floated", [0.0, 0.92, 2.05]), ("end", [0.0, 0.78, 2.1])], ["moon"]),
              ],
-             "cam": cam2([0.0, 3.7, 6.1], [0.0, 1.0, 2.2], 54, [0.0, 3.55, 5.8], [0.0, 1.0, 2.2], 48)},
+             "cam": cam2([0.0, 3.12, 5.55], [0.0, 0.92, 2.2], 64, [0.0, 3.04, 5.38], [0.0, 0.9, 2.2], 60)},
         compose={"see": [{"at": [0.0, 1.05, 2.2], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -426,10 +430,10 @@ def build_autokey(proj_dir: Path) -> None:
 
     heroes15 = ["hero", "mara", "neighbor-a", "neighbor-b"]
     figs15 = {
-        "hero": {"at": [0.8, 0.0, 5.8], "facing": -40, "look": "cam"},
-        "mara": {"at": [3.2, 0.0, 6.8], "facing": -30, "look": "cam"},
-        "neighbor-a": {"at": [-0.8, 0.0, 5.8], "facing": -45, "look": "cam"},
-        "neighbor-b": {"at": [4.7, 0.0, 5.0], "facing": -25, "look": "cam"},
+        "hero": {"at": [0.8, 0.0, 5.8], "facing": 0, "look": "cam"},
+        "mara": {"at": [3.2, 0.0, 6.8], "facing": 0, "look": "cam"},
+        "neighbor-a": {"at": [-0.8, 0.0, 5.8], "facing": 0, "look": "cam"},
+        "neighbor-b": {"at": [4.7, 0.0, 5.0], "facing": 0, "look": "cam"},
         "mayor": {"keys": [
             K(0, [6.4, 0.0, 8.6], 127.9, gait="walk"),
             K("@The#2", [4.8, 0.0, 7.35], 127.9, gait="walk"),
@@ -441,7 +445,7 @@ def build_autokey(proj_dir: Path) -> None:
         subject="group:hero,mara,neighbor-a,neighbor-b", shot="wide",
         sub_shots=[
             {"shot": "wide", "subject": "group:hero,mara,neighbor-a,neighbor-b", "start": 0, "end": "@The#2",
-             "azimuth": -84, "azimuthTo": -80, "elevation": 12, "fov": 58, "fovTo": 56},
+             "azimuth": -84, "azimuthTo": -80, "elevation": 14, "fov": 64, "fovTo": 62},
             {"shot": "medium", "subject": "mayor", "start": "@The#2", "end": "end",
              "azimuth": -55, "azimuthTo": -50, "elevation": 5, "fov": 46, "fovTo": 44},
         ],
@@ -456,7 +460,9 @@ def build_autokey(proj_dir: Path) -> None:
         },
         props=[held("lantern", "hero"), held("lantern", "mara"), held("lantern", "neighbor-a"),
                held("lantern", "neighbor-b")],
-        raw={"sky": NIGHT_SKY, "tags": ["_scene", "exit:mayor@0-40", "ignore:mayor@0-48", "ignore:neighbor-a@49-97"],
+        raw={"sky": NIGHT_SKY, "tags": ["_scene", "exit:mayor@0-40", "ignore:mayor@0-48",
+                                       "exit:hero@52-end", "exit:mara@52-end",
+                                       "exit:neighbor-a@52-end", "exit:neighbor-b@52-end"],
              "armor": {"mayor": [{"f": 0, "tier": "leather", "pieces": ["chest"]}]},
              "wallClocks": [clock(TOWER_CLOCK, 8, 40)],
              "cam": [
@@ -771,14 +777,17 @@ def build_autokey(proj_dir: Path) -> None:
         K("end", [-2.8, 0.0, -1.8], 91.0, gait="walk"),
     ]
     sb.add_shot(
-        "33", set_name=NIGHT, cut=True, fit=False, subject={"at": [-4.0, 3.2, -2.4]}, shot="wide",
-        card="hero carries the old lantern across the square to the clock tower",
+        "33", set_name=NIGHT, cut=True, fit=False, subject="hero", shot="follow_rear",
+        card="chase behind the hero: he carries the old lantern across the square toward the clock tower, tower ahead",
         figs={"hero": {"keys": hk33}},
         acts={"hero": [A("lift", 0, len=999), A("expr", 0, expr="happy")]},
         props=[held("lantern", "hero")],
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 8, 40)],
-             "cam": cam2([6.4, 2.0, -0.6], [-4.0, 1.84, -2.4], 67, [6.3, 1.98, -0.65], [-4.0, 1.84, -2.4], 65)},
+             "cam": [
+                 C(0, [-4.0, 2.6, 1.5], [-2.0, 1.5, -1.7], 66),
+                 C("end", [-4.1, 2.55, 1.4], [-2.0, 1.5, -1.7], 64),
+             ]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
 
@@ -823,20 +832,20 @@ def build_autokey(proj_dir: Path) -> None:
 
     sb.add_shot(
         "36", set_name=NIGHT, cut=True, fit=False, subject={"at": [-9.4, 6.2, -4.6]}, shot="wide",
-        card="the lantern's light spills out over every roof in town",
+        card="the lantern's light spills out over every roof in town; hero and mayor look up at the glowing tower",
         figs={
-            "hero": {"at": [0.6, 0.0, 5.8], "facing": 137, "look": [-9.4, 5.8, -4.85]},
-            "mayor": {"at": [3.2, 0.0, 6.8], "facing": 133, "look": [-9.4, 5.8, -4.85]},
+            "hero": {"at": [0.6, 0.0, 5.8], "facing": 0, "look": "cam"},
+            "mayor": {"at": [3.2, 0.0, 6.8], "facing": 0, "look": "cam"},
         },
         acts={
-            "hero": [A("point", "@light", target=[-4.4, 3.2, 1.2], len=26), A("expr", 0, expr="happy")],
+            "hero": [A("lookUp", "@spilled", len=26), A("expr", 0, expr="happy")],
             "mayor": [A("lookUp", "@spilled", len=24), A("expr", 0, expr="happy")],
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 9, 15)],
              "blockProps": [prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
              "bursts": [{"f": "@spilled", "at": [-9.4, 6.1, -4.8], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 18, "speed": 1.6, "size": 0.12}],
-             "cam": cam2([6.8, 6.6, 15.5], [-3.35, 1.55, 1.5], 76, [6.35, 6.5, 15.0], [-3.35, 1.52, 1.5], 76)},
+             "cam": cam2([4.4, 4.6, 11.6], [-1.6, 2.6, 4.4], 82, [4.2, 4.5, 11.2], [-1.6, 2.6, 4.4], 80)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mayor", "f": [0, "end"]},
                          {"at": [-9.4, 6.2, -4.8], "name": "lantern", "f": [0, "end"]},
                          {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
