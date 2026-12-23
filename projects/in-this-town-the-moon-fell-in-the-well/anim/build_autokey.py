@@ -32,7 +32,7 @@ LIT = "moon-dusk-lit"
 NIGHT_SKY = {"stars": 420}
 MOON_AT = [0.0, 1.12, 2.0]
 LANTERN_REST = [0.5, 1.02, 2.5]
-TOWER_LANTERN = [-9.4, 5.8, -4.85]
+TOWER_LANTERN = [-9.4, 6.30, -4.82]
 TOWER_CLOCK = [-9.5, 8.4, -4.9]
 
 
@@ -790,8 +790,8 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 8, 40)],
              "cam": [
-                 C(0, [4.5, 1.8, -4.0], [-6.0, 3.0, -1.8], 84),
-                 C("end", [4.35, 1.85, -3.9], [-6.2, 3.0, -1.8], 82),
+                 C(0, [6.8, 1.7, -0.5], [-4.0, 3.6, -2.5], 64),
+                 C("end", [6.6, 1.72, -0.6], [-4.2, 3.7, -2.5], 62),
              ]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
@@ -849,29 +849,31 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 9, 15)],
              "blockProps": [prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
-             "bursts": [{"f": "@spilled", "at": [-9.4, 6.1, -4.8], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 18, "speed": 1.6, "size": 0.12}],
+             "bursts": [{"f": "@spilled", "at": [-9.4, 6.55, -4.75], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 28, "speed": 2.0, "size": 0.15}],
+             "light": {"hemi": 1.45, "hemiSky": "#ffd9a8", "hemiGround": "#3a3147", "sunI": 0.75, "sun": "#ffcf8a", "blockLight": 14},
              "cam": cam2([6.0, 7.0, 19.0], [-6.5, 5.2, -1.5], 84, [5.85, 6.95, 18.6], [-6.5, 5.2, -1.5], 83)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mayor", "f": [0, "end"]},
-                         {"at": [-9.4, 6.2, -4.8], "name": "lantern", "f": [0, "end"]},
+                         {"at": [-9.4, 6.6, -4.7], "name": "lantern", "f": [0, "end"]},
                          {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
 
     hk37 = [
         K(0, [-4.0, 0.0, 7.0], -106.7, gait="run"),
-        K("@ran", [-2.0, 0.0, 6.4], -106.7, gait="run"),
-        K("end", [0.6, 0.0, 5.8], -103.0, gait="idle"),
+        K("@ran", [-2.0, 0.0, 6.9], -97.0, gait="run"),
+        K("end-8", [0.0, 0.0, 6.8], -93.0, gait="idle"),
+        K("end", [0.0, 0.0, 6.8], 180.0, gait="idle"),
     ]
     sb.add_shot(
         "37", set_name=NIGHT, cut=True, fit=False, subject="hero", shot="wide",
         card="hero runs back across the square to the well",
         figs={"hero": {"keys": hk37}},
-        acts={"hero": [A("pump", 0, len=999), A("expr", "@ran", expr="worried")]},
+        acts={"hero": [A("pump", 0, len=30), A("expr", "@ran", expr="worried")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [prop(WATER_BOXES, [(0, [0.0, 1.02, 2.0]), ("end", [0.0, 1.02, 2.0])], ["water"])],
              "cam": [
                  C(0, [2.4, 1.9, 11.4], [-2.0, 1.1, 6.6], 58),
-                 C("@ran", [2.6, 1.95, 11.1], [-1.2, 1.1, 6.4], 56),
-                 C("end", [2.8, 2.0, 10.8], [0.2, 1.05, 5.9], 56),
+                 C("@ran", [2.6, 1.95, 11.1], [-1.4, 1.2, 6.2], 56),
+                 C("end", [2.8, 2.0, 10.8], [0.0, 1.25, 5.6], 58),
              ]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
@@ -886,7 +888,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT, True), ("@back", MOON_AT), ("end", MOON_AT)], ["moon"])],
              "bursts": [{"f": "@back", "at": [0.0, 1.25, 2.0], "colors": ["#fff6c8", "#ffffff", "#ffe68a"], "n": 12, "speed": 1.1, "size": 0.09}],
-             "cam": cam2([2.6, 3.6, 6.4], [0.2, 1.0, 2.2], 56, [2.35, 3.45, 6.1], [0.2, 1.0, 2.2], 50)},
+             "cam": cam2([-0.6, 3.9, 7.3], [0.0, 1.05, 2.05], 44, [-0.45, 3.5, 6.4], [0.0, 1.05, 2.05], 38)},
         compose={"see": [{"at": [0.0, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -898,7 +900,7 @@ def build_autokey(proj_dir: Path) -> None:
                        A("expr", "@ours", expr="happy")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
-             "cam": cam2([2.3, 0.8, 8.5], [0.1, 3.9, 3.8], 64, [2.1, 0.8, 8.3], [0.1, 3.9, 3.8], 60)},
+             "cam": cam2([2.6, 1.7, 10.6], [0.2, 2.2, 5.0], 64, [2.45, 1.68, 10.35], [0.2, 2.25, 5.0], 60)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
 
@@ -910,8 +912,8 @@ def build_autokey(proj_dir: Path) -> None:
              "wallClocks": [clock(TOWER_CLOCK, 9, 30)],
              "blockProps": [prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
              "bursts": [{"f": "@glows", "at": [-9.4, 6.1, -4.8], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 16, "speed": 1.4, "size": 0.12}],
-             "cam": cam2([4.5, 5.5, 14.0], [-6.0, 5.2, 0.0], 58, [5.0, 6.0, 14.5], [-6.0, 5.4, 0.0], 54)},
-        compose={"see": [{"at": [-9.4, 6.2, -4.8], "name": "lantern", "f": [0, "end"]},
+             "cam": cam2([-4.6, 2.4, 5.2], [-9.5, 7.2, -4.85], 46, [-4.4, 2.45, 5.35], [-9.5, 7.25, -4.85], 44)},
+        compose={"see": [{"at": [-9.4, 6.6, -4.7], "name": "lantern", "f": [0, "end"]},
                          {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
 
@@ -950,7 +952,7 @@ def build_autokey(proj_dir: Path) -> None:
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]},
                          {"id": "mayor", "f": [0, "end"]},
                          {"at": [0.0, 1.2, 2.05], "name": "moon", "f": [0, "end"]},
-                         {"at": [-9.4, 6.2, -4.8], "name": "lantern", "f": [0, "end"]}]},
+                         {"at": [-9.4, 6.6, -4.7], "name": "lantern", "f": [0, "end"]}]},
     )
 
     out = sb.write(proj_dir)
