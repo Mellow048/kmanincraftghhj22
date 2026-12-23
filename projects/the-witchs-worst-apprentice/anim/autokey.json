@@ -1131,7 +1131,7 @@
       "ease": "inOut"
      },
      {
-      "f": "broom",
+      "f": "@broom",
       "pos": [
        -5.0,
        3.2,

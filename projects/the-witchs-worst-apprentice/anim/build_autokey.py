@@ -284,7 +284,7 @@ def build(proj_dir: Path) -> None:
     h = [-4.6, 0.0, 7.4]
     w = [-1.0, 0.0, 6.0]
     cams = [CK(0, [-5.0, 3.2, 15.5], [-3.0, 1.02, 7.1], 64),
-            CK("broom", [-5.0, 3.2, 15.5], [-2.5, 3.82, 5.6], 64),
+            CK("@broom", [-5.0, 3.2, 15.5], [-2.5, 3.82, 5.6], 64),
             CK("end", [-5.0, 3.2, 15.5], [-2.5, 3.82, 5.6], 64)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], w), min_d=4.4, hr=0.20)
     shot("05", LAB, card="She takes the good broom and flies off over the roofs",
