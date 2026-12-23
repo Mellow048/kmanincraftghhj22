@@ -229,13 +229,14 @@ def build(proj_dir: Path) -> None:
 
     # 02 - my job was to stir the pot and not look away.
     h = [-8.9, 0.0, 3.5]
-    cams = [CK(0, [-6.2, 1.5, 6.4], [-9.6, 1.0, 2.2], 56),
-            CK("end", [-6.4, 1.4, 5.6], [-9.7, 1.0, 2.2], 52)]
+    w = [-10.55, 0.0, 3.6]
+    cams = [CK(0, [-9.5, 1.55, 8.8], [-9.5, 1.12, 2.8], 62),
+            CK("end", [-9.6, 1.5, 8.25], [-9.58, 1.12, 2.8], 60)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], POT), min_d=3.6, hr=0.18)
     shot("02", LAB, card="Stir the pot, and do not look away",
          subject="hero", shot="two_shot",
          figs={"hero": F(h, VF(h, cams[0]["pos"], POT), look=POT),
-               "witch": F([-12.4, 0.0, 5.4], VF([-12.4, 0.0, 5.4], cams[0]["pos"], POT), look=POT)},
+               "witch": F(w, VF(w, cams[0]["pos"], POT), look=POT)},
          acts={"hero": [A("potion", "@stir", target=POT, len=30), A("lift", "@stir", item="wheat", len=20)],
                "witch": [A("point", "@pot", target=POT, len=20)]},
          raw={"light": DUSK_L, "tags": ["lead:hero"],
@@ -423,13 +424,13 @@ def build(proj_dir: Path) -> None:
 
     # 11 - every jar on the wall popped at once.
     h = [-12.0, 0.0, -0.6]
-    cams = [CK(0, [-12.65, 1.7, 3.95], [-13.4, 1.8, -3.0], 60),
-            CK("end", [-12.05, 1.4, 3.15], [-13.4, 1.8, -3.0], 56)]
+    cams = [CK(0, [-12.4, 1.6, 4.4], [-11.6, 1.4, -3.0], 66),
+            CK("end", [-12.2, 1.55, 4.0], [-11.6, 1.45, -3.0], 62)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [-13.4, 2.0, -3.0]), min_d=3.6, hr=0.20)
     shot("11", NI, card="Every jar on the wall pops at once",
          subject="hero", shot="wide",
          figs={"hero": F(h, VF(h, cams[0]["pos"], [-13.4, 2.0, -3.0]), look=[-13.4, 2.0, -3.0]),
-               "cat": F([-10.8, 0.0, 1.2], VF([-10.8, 0.0, 1.2], cams[0]["pos"], [-13.4, 2.0, -3.0]),
+               "cat": F([-11.1, 0.0, -1.0], VF([-11.1, 0.0, -1.0], cams[0]["pos"], [-13.4, 2.0, -3.0]),
                         look=[-13.4, 2.0, -3.0])},
          acts={"hero": [A("headGrab", "@popped", len=24), A("crouch", "@popped", len=20)],
                "cat": [A("panicJump", "@popped", len=16)]},
@@ -692,18 +693,18 @@ def build(proj_dir: Path) -> None:
     # 23 - and the green smoke still lives in the shed.
     # he stands in the shed doorway so the smoke he feeds is actually in frame
     h = [9.5, 0.0, 15.2]
-    cams = [CK(0, [10.5, 1.6, 17.5], [9.0, 1.2, 13.2], 62),
-            CK("end", [10.2, 1.55, 16.9], [9.0, 1.2, 13.2], 58)]
+    cams = [CK(0, [9.4, 1.65, 19.3], [9.2, 1.05, 13.8], 68),
+            CK("end", [9.4, 1.62, 19.1], [9.2, 1.05, 13.8], 66)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [9.2, 1.2, 12.4]), min_d=2.5, hr=0.22)
     shot("23", DA, card="The green smoke still lives in the shed, fed on Sundays",
          subject="hero", shot="establishing",
          figs={"hero": F(h, VF(h, cams[0]["pos"], [9.2, 1.2, 12.4]), look=[9.2, 1.2, 12.4]),
-               "witch": F([7.6, 0.0, 15.4], VF([7.6, 0.0, 15.4], cams[0]["pos"], [9.2, 1.2, 12.4]),
+               "witch": F([8.6, 0.0, 15.8], VF([8.6, 0.0, 15.8], cams[0]["pos"], [9.2, 1.2, 12.4]),
                           look=[9.2, 1.2, 12.4])},
          acts={"hero": [A("wave", "@shed", side="r", len=20), A("expr", "@sundays", expr="happy")],
                "witch": [A("nod", "@sundays", len=14)]},
          raw={"light": DAWN_L, "tags": ["lead:hero"],
-              "blockProps": [prop(SMOKE_BOXES, [(0, [9.2, 1.0, 12.4]), ("end", [9.4, 1.15, 12.7])], ["smoke"])],
+              "blockProps": [prop(SMOKE_BOXES, [(0, [9.35, 1.0, 13.0]), ("end", [9.5, 1.15, 13.25])], ["smoke"])],
               "fadeBlack": [[0, 0.0], ["end-18", 0.0], ["end", 0.5]]},
                   sub_shots=[{"shot": "establishing", "subject": "hero", "start": 0, "end": "@sundays",
                    "azimuth": -6, "elevation": 6, "fov": 58},
