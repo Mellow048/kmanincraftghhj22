@@ -369,7 +369,30 @@ def build(proj_dir: Path) -> None:
          acts={"hero": [A("headGrab", "@screaming", len=22), A("fallBack", "@opinions", len=18)],
                "cat": [A("panicJump", "@opinions", len=14)]},
          raw={"light": NIGHT_L, "tags": ["lead:hero"],
-              "blockProps": [prop(SMOKE_BOXES, [(0, [-13.4, 1.4, -1.6]), ("end", [-13.6, 2.2, -3.6])], ["smoke"])]},
+              # the shelf does not just sit there: books stand on it until the word
+              # "screaming", then they are knocked clean off and land on the floor
+              # before "opinions", so the line has a subject you can watch break
+              "blockProps": [prop(SMOKE_BOXES, [(0, [-13.4, 1.4, -1.6]), ("end", [-13.6, 2.2, -3.6])], ["smoke"]),
+                             prop([bx([0.30, 0.42, 0.34], [0, 0, 0], color="#7a3b2e"),
+                                   bx([0.06, 0.34, 0.30], [0.16, 0.02, 0], color="#d9c6a4")],
+                                  [(0, [-14.4, 3.0, -3.9]),
+                                   ("@screaming", [-14.2, 2.5, -3.2]),
+                                   ("@opinions", [-14.0, 0.16, -2.2])], ["books"]),
+                             prop([bx([0.26, 0.38, 0.30], [0, 0, 0], color="#33566e"),
+                                   bx([0.06, 0.30, 0.26], [-0.14, 0.02, 0], color="#cbbd9a")],
+                                  [(0, [-13.2, 3.0, -3.9]),
+                                   ("@screaming", [-13.0, 2.6, -3.0]),
+                                   ("@opinions", [-12.6, 0.14, -1.9])], ["books"]),
+                             prop([bx([0.30, 0.44, 0.32], [0, 0, 0], color="#4a5c2e"),
+                                   bx([0.06, 0.36, 0.28], [0.16, 0.02, 0], color="#d9c6a4")],
+                                  [(0, [-12.0, 3.0, -3.9]),
+                                   ("@screaming", [-11.8, 2.45, -3.3]),
+                                   ("@opinions", [-11.4, 0.16, -2.4])], ["books"]),
+                             prop([bx([0.24, 0.36, 0.30], [0, 0, 0], color="#6b2f45"),
+                                   bx([0.06, 0.28, 0.26], [-0.13, 0.02, 0], color="#e0d3ae")],
+                                  [(0, [-10.8, 3.0, -3.9]),
+                                   ("@screaming", [-10.7, 2.55, -3.1]),
+                                   ("@opinions", [-10.3, 0.14, -2.1])], ["books"])]},
          cam=cam, rcam=rcam)
 
     # 10 - I tried to stir it calm. It stirred me back.
@@ -489,10 +512,13 @@ def build(proj_dir: Path) -> None:
                                   [(0, [3.45, 0.0, 11.85], True),
                                    ("@eating", [3.45, 0.0, 11.85]),
                                    ("@moonflowers", [3.45, 0.0, 11.85], True)], ["moonflowers"]),
+                             # the third bloom is eaten on "moonflowers" and stays eaten,
+                             # so the patch never gains a flower while it is being eaten
                              prop([bx([0.16, 0.16, 0.16], [0, 0.26, 0], color="#f3f0e2"),
                                    bx([0.05, 0.26, 0.05], [0, 0, 0], color="#357a46")],
-                                  [(0, [3.25, 0.0, 12.15], True),
-                                   ("@moonflowers", [3.25, 0.0, 12.15])], ["moonflowers"]),
+                                  [(0, [3.25, 0.0, 12.15]),
+                                   ("@eating", [3.25, 0.0, 12.15]),
+                                   ("end", [3.25, 0.0, 12.15], True)], ["moonflowers"]),
                              prop(MOONFLOWER_BOXES, [(0, [3.55, 0.0, 11.55]),
                                                      ("end", [3.6, 0.0, 11.6])], ["moonflowers"])]},
          cam=cam, rcam=rcam)
@@ -628,6 +654,23 @@ def build(proj_dir: Path) -> None:
          acts={"hero": [A("palms", "@garden", len=22), A("expr", "@fast", expr="happy")],
                "witch": [A("cast", "@twice", target=[9.4, 1.0, 1.0], len=24)]},
          raw={"light": DAWN_L, "tags": ["lead:hero"],
+              # the bed comes back in two waves: bare, then a thin spring, then full
+              # stalks that stand for the rest of the shot, so "grew back twice as
+              # fast" is something you watch happen instead of a puff over bare soil
+              "blockProps": [
+                  prop([bx([0.14, 0.30, 0.14], [0, 0.15, 0], color="#4f9a5e")],
+                       [(0, [7.2, 0.0, 3.0], True), ("@garden", [7.2, 0.0, 3.0])], ["bed-a"]),
+                  prop([bx([0.13, 0.28, 0.13], [0, 0.14, 0], color="#43895a")],
+                       [(0, [8.0, 0.0, 2.4], True), ("@garden", [8.0, 0.0, 2.4])], ["bed-b"]),
+                  prop([bx([0.16, 0.52, 0.16], [0, 0.26, 0], color="#5cb86c"),
+                        bx([0.14, 0.14, 0.14], [0, 0.58, 0], color="#f3f0e2")],
+                       [(0, [7.0, 0.0, 3.4], True), ("@fast", [7.0, 0.0, 3.4])], ["bed-c"]),
+                  prop([bx([0.15, 0.60, 0.15], [0, 0.30, 0], color="#4ade80"),
+                        bx([0.13, 0.13, 0.13], [0, 0.66, 0], color="#eee9d8")],
+                       [(0, [7.9, 0.0, 2.0], True), ("@twice", [7.9, 0.0, 2.0])], ["bed-d"]),
+                  prop([bx([0.15, 0.56, 0.15], [0, 0.28, 0], color="#86efac"),
+                        bx([0.13, 0.13, 0.13], [0, 0.62, 0], color="#f3f0e2")],
+                       [(0, [8.6, 0.0, 2.6], True), ("@twice", [8.6, 0.0, 2.6])], ["bed-e"])],
               "bursts": [bursts("@fast", [8.4, 1.2, 3.0], ["#86efac", "#4ade80", "#fde68a"], 20, 0.9, 0.12)]},
          cam=cam, rcam=rcam)
 

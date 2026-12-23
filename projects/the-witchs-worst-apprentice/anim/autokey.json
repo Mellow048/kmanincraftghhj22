@@ -2069,6 +2069,278 @@
       "tags": [
        "smoke"
       ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -14.4,
+         3.0,
+         -3.9
+        ],
+        "facing": 0.0,
+        "hidden": false
+       },
+       {
+        "f": "@screaming",
+        "at": [
+         -14.2,
+         2.5,
+         -3.2
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       },
+       {
+        "f": "@opinions",
+        "at": [
+         -14.0,
+         0.16,
+         -2.2
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.42,
+         0.34
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#7a3b2e"
+       },
+       {
+        "size": [
+         0.06,
+         0.34,
+         0.3
+        ],
+        "off": [
+         0.16,
+         0.02,
+         0.0
+        ],
+        "color": "#d9c6a4"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "books"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -13.2,
+         3.0,
+         -3.9
+        ],
+        "facing": 0.0,
+        "hidden": false
+       },
+       {
+        "f": "@screaming",
+        "at": [
+         -13.0,
+         2.6,
+         -3.0
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       },
+       {
+        "f": "@opinions",
+        "at": [
+         -12.6,
+         0.14,
+         -1.9
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.26,
+         0.38,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#33566e"
+       },
+       {
+        "size": [
+         0.06,
+         0.3,
+         0.26
+        ],
+        "off": [
+         -0.14,
+         0.02,
+         0.0
+        ],
+        "color": "#cbbd9a"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "books"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -12.0,
+         3.0,
+         -3.9
+        ],
+        "facing": 0.0,
+        "hidden": false
+       },
+       {
+        "f": "@screaming",
+        "at": [
+         -11.8,
+         2.45,
+         -3.3
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       },
+       {
+        "f": "@opinions",
+        "at": [
+         -11.4,
+         0.16,
+         -2.4
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.3,
+         0.44,
+         0.32
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#4a5c2e"
+       },
+       {
+        "size": [
+         0.06,
+         0.36,
+         0.28
+        ],
+        "off": [
+         0.16,
+         0.02,
+         0.0
+        ],
+        "color": "#d9c6a4"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "books"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         -10.8,
+         3.0,
+         -3.9
+        ],
+        "facing": 0.0,
+        "hidden": false
+       },
+       {
+        "f": "@screaming",
+        "at": [
+         -10.7,
+         2.55,
+         -3.1
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       },
+       {
+        "f": "@opinions",
+        "at": [
+         -10.3,
+         0.14,
+         -2.1
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.24,
+         0.36,
+         0.3
+        ],
+        "off": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "color": "#6b2f45"
+       },
+       {
+        "size": [
+         0.06,
+         0.28,
+         0.26
+        ],
+        "off": [
+         -0.13,
+         0.02,
+         0.0
+        ],
+        "color": "#e0d3ae"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "books"
+      ]
      }
     ],
     "cam": [
@@ -3711,10 +3983,10 @@
          12.15
         ],
         "facing": 0.0,
-        "hidden": true
+        "hidden": false
        },
        {
-        "f": "@moonflowers",
+        "f": "@eating",
         "at": [
          3.25,
          0.0,
@@ -3722,6 +3994,17 @@
         ],
         "facing": 0.0,
         "hidden": false,
+        "ease": "inOut"
+       },
+       {
+        "f": "end",
+        "at": [
+         3.25,
+         0.0,
+         12.15
+        ],
+        "facing": 0.0,
+        "hidden": true,
         "ease": "inOut"
        }
       ],
@@ -5082,7 +5365,7 @@
       "shot": "three_quarter",
       "subject": "two:hero,witch",
       "start": 0,
-      "end": "@laugh",
+      "end": "@laughed",
       "azimuth": -6,
       "elevation": 5,
       "fov": 56
@@ -5091,7 +5374,7 @@
       "shot": "medium",
       "subject": "two:hero,witch",
       "move": "cut",
-      "start": "@laugh",
+      "start": "@laughed",
       "end": "end",
       "azimuth": 16,
       "elevation": 6,
@@ -5135,7 +5418,7 @@
        ]
       },
       {
-       "f": "@land",
+       "f": "@landed",
        "at": [
         1.4,
         1.6,
@@ -5143,7 +5426,7 @@
        ]
       },
       {
-       "f": "@laugh",
+       "f": "@laughed",
        "at": [
         1.4,
         0.0,
@@ -5171,19 +5454,19 @@
      },
      {
       "kind": "expr",
-      "f": "@laugh",
+      "f": "@laughed",
       "expr": "worried"
      }
     ],
     "witch": [
      {
       "kind": "land",
-      "f": "@land",
+      "f": "@landed",
       "len": 16
      },
      {
       "kind": "pump",
-      "f": "@laugh",
+      "f": "@laughed",
       "len": 20
      }
     ]
@@ -5219,7 +5502,7 @@
         "hidden": false
        },
        {
-        "f": "@land",
+        "f": "@landed",
         "at": [
          1.1,
          1.4,
@@ -5327,14 +5610,14 @@
       "id": "hero",
       "f": [
        0,
-       "@laugh"
+       "@laughed"
       ]
      },
      {
       "id": "witch",
       "f": [
        0,
-       "@laugh"
+       "@laughed"
       ]
      }
     ]
@@ -5603,6 +5886,267 @@
     "tags": [
      "lead:hero",
      "_scene"
+    ],
+    "blockProps": [
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         7.2,
+         0.0,
+         3.0
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@garden",
+        "at": [
+         7.2,
+         0.0,
+         3.0
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.14,
+         0.3,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.15,
+         0.0
+        ],
+        "color": "#4f9a5e"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "bed-a"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         8.0,
+         0.0,
+         2.4
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@garden",
+        "at": [
+         8.0,
+         0.0,
+         2.4
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.13,
+         0.28,
+         0.13
+        ],
+        "off": [
+         0.0,
+         0.14,
+         0.0
+        ],
+        "color": "#43895a"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "bed-b"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         7.0,
+         0.0,
+         3.4
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@fast",
+        "at": [
+         7.0,
+         0.0,
+         3.4
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.16,
+         0.52,
+         0.16
+        ],
+        "off": [
+         0.0,
+         0.26,
+         0.0
+        ],
+        "color": "#5cb86c"
+       },
+       {
+        "size": [
+         0.14,
+         0.14,
+         0.14
+        ],
+        "off": [
+         0.0,
+         0.58,
+         0.0
+        ],
+        "color": "#f3f0e2"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "bed-c"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         7.9,
+         0.0,
+         2.0
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@twice",
+        "at": [
+         7.9,
+         0.0,
+         2.0
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.15,
+         0.6,
+         0.15
+        ],
+        "off": [
+         0.0,
+         0.3,
+         0.0
+        ],
+        "color": "#4ade80"
+       },
+       {
+        "size": [
+         0.13,
+         0.13,
+         0.13
+        ],
+        "off": [
+         0.0,
+         0.66,
+         0.0
+        ],
+        "color": "#eee9d8"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "bed-d"
+      ]
+     },
+     {
+      "path": [
+       {
+        "f": 0,
+        "at": [
+         8.6,
+         0.0,
+         2.6
+        ],
+        "facing": 0.0,
+        "hidden": true
+       },
+       {
+        "f": "@twice",
+        "at": [
+         8.6,
+         0.0,
+         2.6
+        ],
+        "facing": 0.0,
+        "hidden": false,
+        "ease": "inOut"
+       }
+      ],
+      "boxes": [
+       {
+        "size": [
+         0.15,
+         0.56,
+         0.15
+        ],
+        "off": [
+         0.0,
+         0.28,
+         0.0
+        ],
+        "color": "#86efac"
+       },
+       {
+        "size": [
+         0.13,
+         0.13,
+         0.13
+        ],
+        "off": [
+         0.0,
+         0.62,
+         0.0
+        ],
+        "color": "#f3f0e2"
+       }
+      ],
+      "shadow": true,
+      "tags": [
+       "bed-e"
+      ]
+     }
     ],
     "bursts": [
      {
