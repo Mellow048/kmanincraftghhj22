@@ -5557,7 +5557,7 @@
         "mara": [
           {
             "kind": "reach",
-            "f": "@grabbed#2",
+            "f": 41,
             "target": [
               0.62,
               1.15,
@@ -5617,7 +5617,7 @@
                 "ease": "inOut"
               },
               {
-                "f": "@grabbed#2",
+                "f": 41,
                 "at": [
                   -0.06,
                   1.05,
@@ -6330,7 +6330,7 @@
             "shot": "wide",
             "subject": "group:hero,mara,neighbor-a,neighbor-b",
             "start": 0,
-            "end": "@The#2",
+            "end": 52,
             "azimuth": -84,
             "azimuthTo": -80,
             "elevation": 14,
@@ -6340,7 +6340,7 @@
           {
             "shot": "medium",
             "subject": "mayor",
-            "start": "@The#2",
+            "start": 52,
             "end": "end",
             "azimuth": -55,
             "azimuthTo": -50,
@@ -6400,7 +6400,7 @@
               "gait": "walk"
             },
             {
-              "f": "@The#2",
+              "f": 52,
               "at": [
                 5.6,
                 0.0,
@@ -7630,7 +7630,7 @@
                 "hidden": false
               },
               {
-                "f": "@The#2",
+                "f": 52,
                 "at": [
                   5.22,
                   1.02,
@@ -7973,7 +7973,7 @@
             "ease": "linear"
           },
           {
-            "f": "@The#2-1",
+            "f": 51,
             "pos": [
               2.55,
               3.35,
@@ -7988,7 +7988,7 @@
             "ease": "linear"
           },
           {
-            "f": "@The#2",
+            "f": 52,
             "pos": [
               2.4,
               5.6,
@@ -8026,34 +8026,34 @@
             "id": "hero",
             "f": [
               0,
-              "@The#2"
+              52
             ]
           },
           {
             "id": "mara",
             "f": [
               0,
-              "@The#2"
+              52
             ]
           },
           {
             "id": "neighbor-a",
             "f": [
               0,
-              "@The#2"
+              52
             ]
           },
           {
             "id": "neighbor-b",
             "f": [
               0,
-              "@The#2"
+              52
             ]
           },
           {
             "id": "mayor",
             "f": [
-              "@The#2",
+              52,
               "end"
             ]
           }

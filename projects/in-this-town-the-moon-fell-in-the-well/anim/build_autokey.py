@@ -543,13 +543,13 @@ def build_autokey(proj_dir: Path) -> None:
         acts={
             "hero": [A("reach", "@grabbed", target=[-0.45, 0.35, 6.10], len=8),
                      A("lift", "@rope", len=999), A("expr", "@rope", expr="worried")],
-            "mara": [A("reach", "@grabbed#2", target=[0.62, 1.15, 6.02], len=16),
+            "mara": [A("reach", 41, target=[0.62, 1.15, 6.02], len=16),
                      A("lean", "@coat", len=22), A("expr", "@coat", expr="worried")],
         },
         raw={"tags": ["_scene"],
              "blockProps": [
                  prop(ROPE_BOXES, [PK(0, [-0.45, 0.0, 6.12]), PK("@grabbed", [-0.45, 0.0, 6.12]),
-                                   PK("@rope", [-0.06, 1.05, 6.07]), PK("@grabbed#2", [-0.06, 1.05, 6.07]),
+                                   PK("@rope", [-0.06, 1.05, 6.07]), PK(41, [-0.06, 1.05, 6.07]),
                                    PK("@coat", [0.22, 1.00, 6.16]), PK("end", [0.22, 1.00, 6.16])], ["rope"]),
              ],
              "cam": cam2([-2.9, 1.65, 9.8], [1.05, 0.93, 5.8], 46, [-2.85, 1.65, 9.7], [1.05, 0.93, 5.8], 45)},
@@ -590,7 +590,7 @@ def build_autokey(proj_dir: Path) -> None:
         "neighbor-b": {"at": [4.7, 0.0, 5.0], "facing": 0, "look": "cam"},
         "mayor": {"keys": [
             K(0, [7.2, 0.0, 9.4], 134.0, gait="walk"),
-            K("@The#2", [5.6, 0.0, 7.7], 134.0, gait="walk"),
+            K(52, [5.6, 0.0, 7.7], 134.0, gait="walk"),
             K("end", [5.05, 0.0, 7.3], 134.0, gait="idle"),
         ]},
     }
@@ -598,9 +598,9 @@ def build_autokey(proj_dir: Path) -> None:
         "15", set_name=NIGHT, cut=True, fit=False,
         subject="group:hero,mara,neighbor-a,neighbor-b", shot="wide",
         sub_shots=[
-            {"shot": "wide", "subject": "group:hero,mara,neighbor-a,neighbor-b", "start": 0, "end": "@The#2",
+            {"shot": "wide", "subject": "group:hero,mara,neighbor-a,neighbor-b", "start": 0, "end": 52,
              "azimuth": -84, "azimuthTo": -80, "elevation": 14, "fov": 64, "fovTo": 62},
-            {"shot": "medium", "subject": "mayor", "start": "@The#2", "end": "end",
+            {"shot": "medium", "subject": "mayor", "start": 52, "end": "end",
              "azimuth": -55, "azimuthTo": -50, "elevation": 5, "fov": 46, "fovTo": 44},
         ],
         card="the whole town comes out with glowing lanterns; cut to the mayor hurrying over in her coat, lantern in hand",
@@ -624,7 +624,7 @@ def build_autokey(proj_dir: Path) -> None:
                  prop(LANTERN_BOXES, [(0, [3.58, 1.0, 6.95]), ("end", [3.58, 1.0, 6.95])], ["lantern-mara"]),
                  prop(LANTERN_BOXES, [(0, [-0.42, 1.0, 5.95]), ("end", [-0.42, 1.0, 5.95])], ["lantern-na"]),
                  prop(LANTERN_BOXES, [(0, [5.08, 1.0, 5.15]), ("end", [5.08, 1.0, 5.15])], ["lantern-nb"]),
-                 prop(LANTERN_BOXES, [(0, [6.82, 1.0, 9.02]), ("@The#2", [5.22, 1.02, 7.33]),
+                 prop(LANTERN_BOXES, [(0, [6.82, 1.0, 9.02]), (52, [5.22, 1.02, 7.33]),
                                       ("end", [4.69, 1.04, 6.94])], ["lantern-mayor"]),
              ],
              "rims": [
@@ -636,13 +636,13 @@ def build_autokey(proj_dir: Path) -> None:
              ],
              "cam": [
                  C(0, [2.6, 3.4, 17.5], [2.3, 1.25, 5.9], 63),
-                 C("@The#2-1", [2.55, 3.35, 17.2], [2.3, 1.25, 5.9], 61),
-                 C("@The#2", [2.4, 5.6, 11.0], [5.3, 0.95, 7.45], 50, cut=True),
+                 C(51, [2.55, 3.35, 17.2], [2.3, 1.25, 5.9], 61),
+                 C(52, [2.4, 5.6, 11.0], [5.3, 0.95, 7.45], 50, cut=True),
                  C("end", [2.4, 5.57, 10.88], [5.05, 0.95, 7.35], 48),
              ]},
-        compose={"see": [{"id": "hero", "f": [0, "@The#2"]}, {"id": "mara", "f": [0, "@The#2"]},
-                         {"id": "neighbor-a", "f": [0, "@The#2"]}, {"id": "neighbor-b", "f": [0, "@The#2"]},
-                         {"id": "mayor", "f": ["@The#2", "end"]}]},
+        compose={"see": [{"id": "hero", "f": [0, 52]}, {"id": "mara", "f": [0, 52]},
+                         {"id": "neighbor-a", "f": [0, 52]}, {"id": "neighbor-b", "f": [0, 52]},
+                         {"id": "mayor", "f": [52, "end"]}]},
     )
 
     sb.add_shot(
