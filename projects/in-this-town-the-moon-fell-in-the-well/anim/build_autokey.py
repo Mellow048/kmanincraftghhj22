@@ -105,10 +105,29 @@ def clock(at, hour, minute, facing=0, size=2.6):
     return {"at": at3(at), "facing": facing, "size": size, "hour": hour, "minute": minute}
 
 
+# Round white glowing disc (the "moon"): an octagon built from a 3x3 union of overlapping
+# white boxes, with a smaller raised top layer so it reads as a thick round coin, not a
+# square pyramid. Textures: block/white_wool (base) + block/snow (bright top).
+_WHITE = "block/white_wool"
+_SNOW = "block/snow"
 MOON_BOXES = [
-    bx([0.78, 0.10, 0.78], [0, 0, 0], "block/white_wool", color="#eef2ff"),
-    bx([0.52, 0.10, 0.52], [0, 0.10, 0], "block/beacon", color="#ffffff"),
-    bx([0.26, 0.10, 0.26], [0, 0.20, 0], "block/beacon", color="#ffffff"),
+    # base layer: cross + diagonal corner fills -> rounded octagon silhouette ~0.96 across
+    bx([0.56, 0.12, 0.56], [0, 0, 0], _WHITE, color="#ffffff"),
+    bx([0.22, 0.12, 0.40], [0.37, 0, 0], _WHITE, color="#ffffff"),
+    bx([0.22, 0.12, 0.40], [-0.37, 0, 0], _WHITE, color="#ffffff"),
+    bx([0.40, 0.12, 0.22], [0, 0, 0.37], _WHITE, color="#ffffff"),
+    bx([0.40, 0.12, 0.22], [0, 0, -0.37], _WHITE, color="#ffffff"),
+    bx([0.26, 0.12, 0.26], [0.29, 0, 0.29], _WHITE, color="#ffffff"),
+    bx([0.26, 0.12, 0.26], [-0.29, 0, 0.29], _WHITE, color="#ffffff"),
+    bx([0.26, 0.12, 0.26], [0.29, 0, -0.29], _WHITE, color="#ffffff"),
+    bx([0.26, 0.12, 0.26], [-0.29, 0, -0.29], _WHITE, color="#ffffff"),
+    # raised top: smaller rounded cap, bright snow white, gives thickness + glow highlight
+    bx([0.46, 0.07, 0.46], [0, 0.12, 0], _SNOW, color="#ffffff"),
+    bx([0.18, 0.07, 0.34], [0.28, 0.12, 0], _SNOW, color="#ffffff"),
+    bx([0.18, 0.07, 0.34], [-0.28, 0.12, 0], _SNOW, color="#ffffff"),
+    bx([0.34, 0.07, 0.18], [0, 0.12, 0.28], _SNOW, color="#ffffff"),
+    bx([0.34, 0.07, 0.18], [0, 0.12, -0.28], _SNOW, color="#ffffff"),
+    bx([0.24, 0.06, 0.24], [0, 0.19, 0], _SNOW, color="#ffffff"),
 ]
 LANTERN_BOXES = [
     bx([0.34, 0.06, 0.34], [0, 0, 0], color="#2a2a2a"),
@@ -139,9 +158,10 @@ LADDER_BOXES = [
     bx([0.08, 2.0, 0.08], [0.22, 0, 0], color="#8a6a3a"),
 ] + [bx([0.44, 0.06, 0.06], [0, y, 0], color="#a07840") for y in (0.25, 0.65, 1.05, 1.45, 1.85)]
 SPOON_BOXES = [
-    bx([0.40, 0.18, 0.34], [0, 0, 0], color="#8f9aa8"),
-    bx([0.30, 0.08, 0.24], [0, 0.18, 0], color="#6f7a88"),
-    bx([0.07, 1.8, 0.07], [0, 0.22, 0], color="#6b4a2a"),
+    bx([0.62, 0.28, 0.50], [0, 0, 0], color="#c8d3df"),
+    bx([0.46, 0.10, 0.36], [0, 0.28, 0], color="#4e5a68"),
+    bx([0.10, 1.85, 0.10], [0, 0.30, 0], color="#8a5a2e"),
+    bx([0.16, 0.10, 0.16], [0, 2.15, 0], color="#a8743f"),
 ]
 WATER_BOXES = [
     bx([0.92, 0.08, 0.92], [0, 0, 0], color="#4f7fbf"),
@@ -376,7 +396,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"tags": ["_scene", "empty_beat"],
              "waterReflections": [{"actor": "hero", "waterY": -0.02, "alpha": 0.45, "tint": "#8ad4ff"}],
              "blockProps": [
-                 prop(CLOUD_BOXES, [(0, [-4.5, 8.0, 1.5]), ("@crossed", [-0.5, 8.0, 1.5]), ("end", [2.5, 8.0, 1.5])], ["cloud"]),
+                 prop(CLOUD_BOXES, [(0, [-4.0, 8.0, 1.5]), ("@crossed", [-0.7, 8.0, 1.5]), ("end", [0.25, 8.0, 1.5])], ["cloud"]),
                  prop(MOON_BOXES, [(0, MOON_AT), ("@went", MOON_AT, True), ("end", MOON_AT, True)], ["moon"]),
              ],
              "cam": cam2([0.2, 5.9, 8.2], [-0.9, 7.5, 1.55], 56, [0.1, 5.85, 8.0], [-0.9, 7.5, 1.55], 53)},
@@ -519,7 +539,7 @@ def build_autokey(proj_dir: Path) -> None:
         "18", set_name=NIGHT, cut=True, fit=False, subject="golem", shot="medium",
         card="the golem arrives carrying a very long spoon",
         figs={
-            "hero": {"at": [2.2, 0.0, 7.2], "facing": 55, "look": "golem"},
+            "hero": {"at": [2.0, 0.0, 6.9], "facing": 55, "look": "golem"},
             "golem": {"keys": gk18},
         },
         acts={
@@ -527,9 +547,9 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": [A("doubleTake", "@golem", len=16), A("expr", "@spoon", expr="shock")],
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(SPOON_BOXES, [(0, [6.4, 0.9, 4.85]), ("@arrived", [5.55, 0.95, 5.05]),
-                                               ("end", [4.95, 0.95, 5.15])], ["spoon"])],
-             "cam": cam2([-0.8, 1.85, 10.4], [4.0, 0.87, 5.7], 58, [-0.85, 1.84, 10.2], [3.95, 0.87, 5.7], 57)},
+             "blockProps": [prop(SPOON_BOXES, [(0, [7.9, 1.10, 4.95]), ("@arrived", [6.5, 1.12, 5.35]),
+                                               ("end", [5.7, 1.12, 5.55])], ["spoon"])],
+             "cam": cam2([-0.85, 1.84, 10.2], [4.2, 0.80, 5.7], 57, [-0.84, 1.83, 10.1], [4.16, 0.80, 5.7], 56)},
         compose={"see": [{"id": "golem", "f": [0, "end"]}, {"id": "hero", "f": [0, "end"]}]},
     )
 
@@ -570,14 +590,27 @@ def build_autokey(proj_dir: Path) -> None:
         card="the town drains the well with buckets",
         figs=figs20,
         acts={
-            "hero": [A("pump", 0, len=999), A("expr", 0, expr="angry")],
-            "mayor": [A("pump", 4, len=999), A("expr", 0, expr="worried")],
-            "mara": [A("pump", 8, len=999), A("expr", 0, expr="worried")],
-            "neighbor-b": [A("pump", 12, len=999), A("expr", 0, expr="worried")],
+            "hero": [A("fists", 0, len=999), A("expr", 0, expr="worried")],
+            "mayor": [A("fists", 3, len=999), A("expr", 0, expr="worried")],
+            "mara": [A("fists", 6, len=999), A("expr", 0, expr="worried")],
+            "neighbor-b": [A("fists", 9, len=999), A("expr", 0, expr="worried")],
         },
-        props=[held("bucket", "hero"), held("bucket", "mara"), held("bucket", "neighbor-b")],
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "armor": {"mayor": [{"f": 0, "tier": "leather", "pieces": ["chest"]}]},
+             "blockProps": [
+                 prop(BUCKET_BOXES, [(0, [0.87, 0.66, 6.15]), ("@drained", [0.87, 0.72, 6.15]),
+                                     ("@well", [0.87, 0.64, 6.15]), ("@buckets", [0.87, 0.72, 6.15]),
+                                     ("end", [0.87, 0.68, 6.15])], ["bucket"]),
+                 prop(BUCKET_BOXES, [(0, [-0.52, 1.02, 6.15]), ("@drained", [-0.52, 1.09, 6.15]),
+                                     ("@well", [-0.52, 1.00, 6.15]), ("@buckets", [-0.52, 1.08, 6.15]),
+                                     ("end", [-0.52, 1.04, 6.15])], ["bucket"]),
+                 prop(BUCKET_BOXES, [(0, [2.08, 0.98, 6.50]), ("@drained", [2.08, 1.04, 6.50]),
+                                     ("@well", [2.08, 0.95, 6.50]), ("@buckets", [2.08, 1.03, 6.50]),
+                                     ("end", [2.08, 0.99, 6.50])], ["bucket"]),
+                 prop(BUCKET_BOXES, [(0, [3.08, 1.04, 5.85]), ("@drained", [3.08, 1.10, 5.85]),
+                                     ("@well", [3.08, 1.01, 5.85]), ("@buckets", [3.08, 1.09, 5.85]),
+                                     ("end", [3.08, 1.05, 5.85])], ["bucket"]),
+             ],
              "cam": cam2([-2.2, 2.6, 12.2], [1.46, 1.1, 5.6], 61, [-2.15, 2.55, 12.0], [1.44, 1.1, 5.6], 60)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]}]},
     )
@@ -622,12 +655,12 @@ def build_autokey(proj_dir: Path) -> None:
         },
         acts={
             "hero": [A("fists", "@hands", len=26), A("expr", "@cold", expr="sad")],
-            "mara": [A("reach", "@held", target=[1.18, 1.35, 5.95], len=24),
+            "mara": [A("reach", "@held", target=[1.82, 1.3, 6.55], len=24),
                      A("lift", "@held", len=999), A("expr", "@lantern", expr="worried")],
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(LANTERN_BOXES, [(0, [1.72, 1.05, 6.08]), ("@hands", [1.72, 1.05, 6.08]),
-                                                 ("@held", [1.18, 1.15, 5.95]), ("end", [1.02, 1.18, 5.88])], ["lantern"])],
+             "blockProps": [prop(LANTERN_BOXES, [(0, [1.58, 1.00, 6.25]), ("@hands", [1.58, 1.00, 6.25]),
+                                                 ("@held", [1.82, 1.02, 6.55]), ("end", [1.78, 1.00, 6.50])], ["lantern"])],
              "cam": cam2([0.4, 1.7, 12.6], [1.35, 1.15, 5.95], 48, [0.35, 1.68, 12.5], [1.35, 1.15, 5.95], 47)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]}]},
     )
@@ -702,14 +735,14 @@ def build_autokey(proj_dir: Path) -> None:
         "29", set_name=WELL, cut=True, fit=False, subject="mayor", shot="three_quarter",
         card="the mayor climbs down the ladder and holds the old lantern up to the sky",
         figs={"mayor": {"keys": mk29}},
-        acts={"mayor": [A("climb", 0, len=18), A("lift", "@held", len=999),
+        acts={"mayor": [A("climb", 0, len=18), A("armsUp", "@held", len=999),
                         A("expr", "@held", expr="excited")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "airborne:mayor@0-18"],
              "blockProps": [prop(LADDER_BOXES, [(0, [-1.5, 0.0, 4.6]), ("end", [-1.5, 0.0, 4.6])], ["ladder"]),
                             prop(LADDER_BOXES, [(0, [-1.5, 2.0, 4.6]), ("end", [-1.5, 2.0, 4.6])], ["ladder"]),
                             prop(LANTERN_BOXES, [(0, LANTERN_REST), ("@held", LANTERN_REST),
-                                                 ("@it", [0.05, 1.5, 2.95]), ("@up", [-0.4, 2.35, 3.4]),
-                                                 ("end", [-0.4, 2.35, 3.4])], ["lantern"])],
+                                                 ("@it", [-0.25, 1.15, 3.25]), ("@up", [-1.0, 1.50, 3.3]),
+                                                 ("end", [-1.0, 1.50, 3.3])], ["lantern"])],
              "cam": [
                  C(0, [2.4, 2.0, -2.6], [-0.8, 2.4, 3.0], 60),
                  C("@climbed", [2.35, 1.96, -2.55], [-0.8, 2.1, 3.0], 56),
@@ -728,8 +761,8 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"mayor": [A("lift", "@glowed", len=999), A("nod", "@warm", n=2),
                         A("expr", "@glowed", expr="happy")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(LANTERN_BOXES, [(0, [-1.0, 1.9, 2.25]), ("@glowed", [-1.0, 2.0, 2.25]), ("end", [-1.0, 2.0, 2.25])], ["lantern"])],
-             "bursts": [{"f": "@glowed", "at": [-1.0, 2.25, 2.25], "colors": ["#ffd88a", "#fff2bc", "#ffb84d"], "n": 12, "speed": 1.1, "size": 0.09}],
+             "blockProps": [prop(LANTERN_BOXES, [(0, [-0.98, 0.92, 1.82]), ("@glowed", [-0.98, 1.02, 1.82]), ("end", [-0.98, 1.02, 1.82])], ["lantern"])],
+             "bursts": [{"f": "@glowed", "at": [-0.98, 1.28, 1.82], "colors": ["#ffd88a", "#fff2bc", "#ffb84d"], "n": 12, "speed": 1.1, "size": 0.09}],
              "cam": cam2([1.6, 1.6, -1.2], [-1.2, 0.92, 2.2], 48, [1.5, 1.58, -1.0], [-1.2, 0.92, 2.2], 47)},
         compose={"see": [{"id": "mayor", "f": [0, "end"]}]},
     )
@@ -749,7 +782,7 @@ def build_autokey(proj_dir: Path) -> None:
             "mayor": [A("lift", 0, len=999), A("expr", 0, expr="happy")],
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(LANTERN_BOXES, [(0, [0.0, 1.85, 1.35]), ("end", [0.0, 1.85, 1.35])], ["lantern"])],
+             "blockProps": [prop(LANTERN_BOXES, [(0, [0.12, 1.00, 0.78]), ("end", [0.12, 1.00, 0.78])], ["lantern"])],
              "cam": cam2([0.4, 2.45, -3.3], [0.0, 1.12, 1.9], 62, [0.35, 2.4, -3.05], [0.0, 1.12, 1.9], 64)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]},
                          {"id": "mayor", "f": [0, "end"]}]},
@@ -768,7 +801,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": [A("nod", "@see", n=2), A("expr", "@said", expr="happy")],
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(LANTERN_BOXES, [(0, [-1.15, 1.75, 1.6]), ("@shine", [-1.1, 1.92, 1.7]), ("end", [-1.1, 1.92, 1.7])], ["lantern"])],
+             "blockProps": [prop(LANTERN_BOXES, [(0, [-1.12, 0.90, 0.92]), ("@shine", [-1.08, 1.05, 0.90]), ("end", [-1.08, 1.05, 0.90])], ["lantern"])],
              "cam": cam2([1.98, 1.62, -1.68], [-1.4, 0.86, 1.35], 47, [1.88, 1.6, -1.52], [-1.4, 0.86, 1.35], 46)},
         compose={"see": [{"id": "mayor", "f": [0, "end"]}, {"id": "hero", "f": [0, "end"]}]},
     )
