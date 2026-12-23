@@ -1088,6 +1088,7 @@ class ShotBuilder:
                  media: list[dict] | None = None,
                  fit: bool | None = None,
                  frame: list[str] | None = None,
+                 speak: list[str] | None = None,
                  cam_overrides: dict | None = None) -> None:
         figs = {k: dict(v) for k, v in (figs or {}).items()}
         acts = {k: [dict(a) for a in v] for k, v in (acts or {}).items()}
@@ -1449,6 +1450,10 @@ class ShotBuilder:
             "cam": cam_obj,
             "figs": figs,
         }
+        if speak:
+            # Tracked-actor override for preflight's staged gates. Normally the tracked set is
+            # derived from `subject`; a solo action beat inside a wider scene needs it explicit.
+            entry["speak"] = [str(x) for x in speak if x]
         _ = card  # Shot Card metadata validated during planning; kept readable in build_autokey.py
         if cut:
             # A set change is already a hard cut in the renderer, so it does not spend the in-scene

@@ -1443,8 +1443,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           }
         }
         if (estimated) {
-          plan = directions.length ? directions : [['01', {}]];
-          if (directions.length) warn('Shot durations estimated without plan.json');
+          // `anim/shots.json` (a list of {id,a,b}) is promoted to `d.plan`; `plan` is its `shots` array.
+          if (Array.isArray(plan) && plan.length) {
+            plan = plan.map((p, i) => [sid(p, i), p]);
+          } else {
+            plan = directions.length ? directions : [['01', {}]];
+            if (directions.length) warn('Shot durations estimated without plan.json');
+          }
         }
         let inclusive =
           prefs.boundary === 'Inclusive' ||
@@ -1619,10 +1624,33 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             if (!cast[who] && !fig) note('Missing actor definition; using proxy', who);
             add(who, { ...cast[who], ...fig }, m ?? fig?.keys ?? cast[who]?.keys ?? []);
           }
-          for (let who of new Set([...Object.keys(env.props), ...Object.keys(r.props || {})])) {
-            let tr = r.props?.[who];
+          // Compiled autokey `props` is an ARRAY of declarations (e.g. [{id, item, heldBy, at, keys}]);
+          // normalize it into an id-keyed map so it never leaks an array index "0" as a fake prop.
+          let propMap = {};
+          if (Array.isArray(r.props)) {
+            for (let pd of r.props) {
+              if (!pd || typeof pd !== 'object') continue;
+              let pid = String(pd.id || pd.item || pd.kind || pd.itemId || '').trim();
+              if (!pid) continue;
+              // Held-only declarations (heldBy with no world position/keys) are rendered through
+              // `raw.held` item anchors, not as free-standing props at the world origin.
+              let hasWorldPos = Array.isArray(pd.at) && pd.at.length === 3;
+              let hasOwnKeys = Array.isArray(pd.keys) && pd.keys.length > 0;
+              if (pd.heldBy && !hasWorldPos && !hasOwnKeys && !pd.chest) continue;
+              let pdef = { ...pd, id: pid, kind: pd.kind || pd.item || pd.block || pid, prop: true, item: pd.item || (pd.heldBy ? pd.itemId || pid : undefined) };
+              let prior = propMap[pid];
+              if (prior) propMap[pid] = { ...prior, ...pdef, keys: [...(prior.keys || []), ...(pdef.keys || [])] };
+              else propMap[pid] = pdef;
+            }
+          } else if (r.props && typeof r.props === 'object') {
+            propMap = { ...r.props };
+          }
+          for (let who of new Set([...Object.keys(env.props), ...Object.keys(propMap)])) {
+            let tr = propMap[who];
             if (!env.props[who] && Array.isArray(tr)) note('Missing prop definition', who);
-            add(who, { ...env.props[who], ...(Array.isArray(tr) ? {} : tr) }, Array.isArray(tr) ? tr : tr?.keys || [], true);
+            let pdef = Array.isArray(tr) ? { ...propMap[who], id: who, kind: (tr[0] && (tr[0].kind || tr[0].item)) || who } : tr;
+            let pkeys = Array.isArray(tr) ? tr : tr?.keys || [];
+            add(who, { ...env.props[who], ...(pdef || {}) }, pkeys, true);
           }
           for (let [who, list] of entries(r.acts || {})) {
             acts[who] = track(list, {}, who, true);
