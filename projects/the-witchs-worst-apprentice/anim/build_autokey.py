@@ -219,6 +219,10 @@ def build(proj_dir: Path) -> None:
                "witch": [A("cast", "@year", target=h, len=24)]},
          raw={"light": DUSK_L, "tags": ["lead:hero"], "worldMarks": [
              {"at": [-10.2, 2.6, 1.4], "text": "XI", "color": "#c084fc", "scale": 1.2, "from": 4}]},
+                  sub_shots=[{"shot": "three_quarter", "subject": "two:hero,witch", "start": 0, "end": "@never",
+                   "azimuth": -6, "elevation": 4, "fov": 54},
+                  {"shot": "medium", "subject": "hero", "move": "cut", "start": "@never", "end": "end",
+                   "azimuth": 10, "elevation": 3, "fov": 52}],
          cam=cam, rcam=rcam)
 
     # 02 - my job was to stir the pot and not look away.
@@ -236,6 +240,10 @@ def build(proj_dir: Path) -> None:
               "blockProps": [prop(POT_BOXES, [(0, [POT[0], 1.0, POT[2]])], ["pot"]),
                              prop(SPOON_BOXES, [(0, [POT[0] + 0.32, 1.0, POT[2] - 0.1]),
                                                 ("end", [POT[0] + 0.30, 1.02, POT[2] + 0.06])], ["spoon"])]},
+                  sub_shots=[{"shot": "two_shot", "subject": "hero", "start": 0, "end": "@stir",
+                   "azimuth": -5, "elevation": 4, "fov": 52},
+                  {"shot": "closeup", "subject": "hero", "move": "cut", "start": "@stir", "end": "end",
+                   "azimuth": 12, "elevation": 2, "fov": 42}],
          cam=cam, rcam=rcam)
 
     # 03 - green smoke, boiling until moonrise.
@@ -250,6 +258,10 @@ def build(proj_dir: Path) -> None:
          raw={"light": DUSK_L, "tags": ["lead:hero"],
               "blockProps": [prop(POT_BOXES, [(0, [POT[0], 1.0, POT[2]])], ["pot"])],
               "bursts": [bursts("@smoke", [POT[0], 1.9, POT[2]], ["#4ea87a", "#7ad6a4", "#a7e8c0"], 18, 0.7, 0.13)]},
+                  sub_shots=[{"shot": "medium", "subject": "hero", "start": 0, "end": "@smoke",
+                   "azimuth": -6, "elevation": 5, "fov": 54},
+                  {"shot": "closeup", "subject": "hero", "move": "cut", "start": "@smoke", "end": "end",
+                   "azimuth": 14, "elevation": 3, "fov": 44}],
          cam=cam, rcam=rcam)
 
     # 04 - the one rule: never let the fire go out.
@@ -407,6 +419,10 @@ def build(proj_dir: Path) -> None:
                              prop(SMOKE_BOXES, [(0, [POT[0], 1.4, POT[2]], True),
                                                 ("@sat", [POT[0], 1.5, POT[2] + 0.6]),
                                                 ("end", [POT[0] + 0.2, 1.35, POT[2] + 1.2])], ["smoke"])]},
+                  sub_shots=[{"shot": "medium", "subject": "hero", "start": 0, "end": "@sat",
+                   "azimuth": -6, "elevation": 4, "fov": 54},
+                  {"shot": "closeup", "subject": "hero", "move": "cut", "start": "@sat", "end": "end",
+                   "azimuth": 12, "elevation": 2, "fov": 44}],
          cam=cam, rcam=rcam)
 
     # 13 - it was made of everything I got wrong.
@@ -535,6 +551,10 @@ def build(proj_dir: Path) -> None:
                                                 ("end", [POT[0], 1.5, POT[2] - 0.2], True)], ["smoke"])],
               "bursts": [bursts("@broke", [POT[0], 1.3, POT[2]], ["#4ea87a", "#7ad6a4", "#d9fbe6"], 30, 1.6, 0.16)]},
          shake=[{"f": "@broke", "amp": 0.22, "len": 12}],
+                  sub_shots=[{"shot": "medium", "subject": "hero", "start": 0, "end": "@broke",
+                   "azimuth": -6, "elevation": 4, "fov": 54},
+                  {"shot": "wide", "subject": "hero", "move": "cut", "start": "@broke", "end": "end",
+                   "azimuth": 18, "elevation": 8, "fov": 62}],
          cam=cam, rcam=rcam)
 
     # 19 - the smoke fell apart and the spell went out like a candle.
@@ -570,6 +590,10 @@ def build(proj_dir: Path) -> None:
               "blockProps": [prop(BROOM_BOXES, [(0, [w[0] - 0.2, 3.0, w[2] - 3.8]),
                                                ("@land", [w[0] - 0.3, 1.4, w[2] - 1.4]),
                                                ("end", [w[0] - 0.4, 0.9, w[2] - 0.6])], ["broom"])]},
+                  sub_shots=[{"shot": "three_quarter", "subject": "two:hero,witch", "start": 0, "end": "@laugh",
+                   "azimuth": -6, "elevation": 5, "fov": 56},
+                  {"shot": "medium", "subject": "two:hero,witch", "move": "cut", "start": "@laugh", "end": "end",
+                   "azimuth": 16, "elevation": 6, "fov": 48}],
          cam=cam, rcam=rcam)
 
     # 21 - she kept me. number eleven.
@@ -585,6 +609,10 @@ def build(proj_dir: Path) -> None:
                "witch": [A("patChest", "@eleven", len=18)]},
          raw={"light": DAWN_L, "tags": ["lead:hero"], "worldMarks": [
              {"at": [0.6, 2.5, 15.0], "text": "XI", "color": "#c084fc", "scale": 1.0, "from": 6}]},
+                  sub_shots=[{"shot": "closeup", "subject": "hero", "start": 0, "end": "@eleven",
+                   "azimuth": -5, "elevation": 3, "fov": 46},
+                  {"shot": "medium", "subject": "two:hero,witch", "move": "cut", "start": "@eleven", "end": "end",
+                   "azimuth": 14, "elevation": 5, "fov": 52}],
          cam=cam, rcam=rcam)
 
     # 22 - but the garden grew back twice as fast that year.
@@ -618,6 +646,10 @@ def build(proj_dir: Path) -> None:
          raw={"light": DAWN_L, "tags": ["lead:hero"],
               "blockProps": [prop(SMOKE_BOXES, [(0, [9.2, 1.0, 12.4]), ("end", [9.5, 1.05, 12.8])], ["smoke"])],
               "fadeBlack": [[0, 0.0], ["end-18", 0.0], ["end", 0.5]]},
+                  sub_shots=[{"shot": "establishing", "subject": "hero", "start": 0, "end": "@sundays",
+                   "azimuth": -6, "elevation": 6, "fov": 58},
+                  {"shot": "wide", "subject": "hero", "move": "cut", "start": "@sundays", "end": "end",
+                   "azimuth": 18, "elevation": 9, "fov": 64}],
          cam=cam, rcam=rcam)
 
     f.write(proj_dir)

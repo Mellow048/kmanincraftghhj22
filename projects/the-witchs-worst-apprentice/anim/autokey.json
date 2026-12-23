@@ -42,7 +42,28 @@
     "elevationTo": 9.4,
     "fov": 58.0,
     "fovTo": 54.0,
-    "min_d": 4.6
+    "min_d": 4.6,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "two:hero,witch",
+      "start": 0,
+      "end": "@never",
+      "azimuth": -6,
+      "elevation": 4,
+      "fov": 54
+     },
+     {
+      "shot": "medium",
+      "subject": "hero",
+      "move": "cut",
+      "start": "@never",
+      "end": "end",
+      "azimuth": 10,
+      "elevation": 3,
+      "fov": 52
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -183,17 +204,26 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "@never"
+      ]
      },
      {
-      "id": "witch"
+      "id": "witch",
+      "f": [
+       0,
+       "@never"
+      ]
      }
     ]
    },
    "frame": [
     "hero",
     "witch"
-   ]
+   ],
+   "fit": false
   },
   "02": {
    "set": "witch-lab",
@@ -216,7 +246,28 @@
     "elevationTo": 12.5,
     "fov": 56.0,
     "fovTo": 52.0,
-    "min_d": 3.6
+    "min_d": 3.6,
+    "shots": [
+     {
+      "shot": "two_shot",
+      "subject": "hero",
+      "start": 0,
+      "end": "@stir",
+      "azimuth": -5,
+      "elevation": 4,
+      "fov": 52
+     },
+     {
+      "shot": "closeup",
+      "subject": "hero",
+      "move": "cut",
+      "start": "@stir",
+      "end": "end",
+      "azimuth": 12,
+      "elevation": 2,
+      "fov": 42
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -450,13 +501,18 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "@stir"
+      ]
      }
     ]
    },
    "frame": [
     "hero"
-   ]
+   ],
+   "fit": false
   },
   "03": {
    "set": "witch-lab",
@@ -480,7 +536,28 @@
     "elevationTo": 19.2,
     "fov": 60.0,
     "fovTo": 56.0,
-    "min_d": 4.0
+    "min_d": 4.0,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "hero",
+      "start": 0,
+      "end": "@smoke",
+      "azimuth": -6,
+      "elevation": 5,
+      "fov": 54
+     },
+     {
+      "shot": "closeup",
+      "subject": "hero",
+      "move": "cut",
+      "start": "@smoke",
+      "end": "end",
+      "azimuth": 14,
+      "elevation": 3,
+      "fov": 44
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -644,15 +721,17 @@
    "compose": {
     "see": [
      {
-      "at": [
-       -10.0,
-       0.0,
-       2.0
-      ],
-      "name": "target"
+      "id": "hero",
+      "f": [
+       0,
+       "@smoke"
+      ]
      }
     ]
    },
+   "frame": [
+    "hero"
+   ],
    "fit": false
   },
   "04": {
@@ -2451,7 +2530,28 @@
     "elevationTo": 17.9,
     "fov": 58.0,
     "fovTo": 54.0,
-    "min_d": 3.6
+    "min_d": 3.6,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "hero",
+      "start": 0,
+      "end": "@sat",
+      "azimuth": -6,
+      "elevation": 4,
+      "fov": 54
+     },
+     {
+      "shot": "closeup",
+      "subject": "hero",
+      "move": "cut",
+      "start": "@sat",
+      "end": "end",
+      "azimuth": 12,
+      "elevation": 2,
+      "fov": 44
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -2704,13 +2804,18 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "@sat"
+      ]
      }
     ]
    },
    "frame": [
     "hero"
-   ]
+   ],
+   "fit": false
   },
   "13": {
    "set": "witch-night",
@@ -4381,7 +4486,28 @@
     "elevationTo": 15.4,
     "fov": 56.0,
     "fovTo": 58.0,
-    "min_d": 3.4
+    "min_d": 3.4,
+    "shots": [
+     {
+      "shot": "medium",
+      "subject": "hero",
+      "start": 0,
+      "end": "@broke",
+      "azimuth": -6,
+      "elevation": 4,
+      "fov": 54
+     },
+     {
+      "shot": "wide",
+      "subject": "hero",
+      "move": "cut",
+      "start": "@broke",
+      "end": "end",
+      "azimuth": 18,
+      "elevation": 8,
+      "fov": 62
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -4705,13 +4831,18 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "@broke"
+      ]
      }
     ]
    },
    "frame": [
     "hero"
-   ]
+   ],
+   "fit": false
   },
   "19": {
    "set": "witch-dawn",
@@ -4945,7 +5076,28 @@
     "elevationTo": 11.7,
     "fov": 68.0,
     "fovTo": 56.0,
-    "min_d": 4.2
+    "min_d": 4.2,
+    "shots": [
+     {
+      "shot": "three_quarter",
+      "subject": "two:hero,witch",
+      "start": 0,
+      "end": "@laugh",
+      "azimuth": -6,
+      "elevation": 5,
+      "fov": 56
+     },
+     {
+      "shot": "medium",
+      "subject": "two:hero,witch",
+      "move": "cut",
+      "start": "@laugh",
+      "end": "end",
+      "azimuth": 16,
+      "elevation": 6,
+      "fov": 48
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -5172,17 +5324,26 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "@laugh"
+      ]
      },
      {
-      "id": "witch"
+      "id": "witch",
+      "f": [
+       0,
+       "@laugh"
+      ]
      }
     ]
    },
    "frame": [
     "hero",
     "witch"
-   ]
+   ],
+   "fit": false
   },
   "21": {
    "set": "witch-dawn",
@@ -5196,7 +5357,28 @@
     "elevationTo": 11.9,
     "fov": 58.0,
     "fovTo": 58.0,
-    "min_d": 3.6
+    "min_d": 3.6,
+    "shots": [
+     {
+      "shot": "closeup",
+      "subject": "hero",
+      "start": 0,
+      "end": "@eleven",
+      "azimuth": -5,
+      "elevation": 3,
+      "fov": 46
+     },
+     {
+      "shot": "medium",
+      "subject": "two:hero,witch",
+      "move": "cut",
+      "start": "@eleven",
+      "end": "end",
+      "azimuth": 14,
+      "elevation": 5,
+      "fov": 52
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -5314,13 +5496,18 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "@eleven"
+      ]
      }
     ]
    },
    "frame": [
     "hero"
-   ]
+   ],
+   "fit": false
   },
   "22": {
    "set": "witch-dawn",
@@ -5500,7 +5687,28 @@
     "elevationTo": 13.7,
     "fov": 64.0,
     "fovTo": 60.0,
-    "min_d": 5.4
+    "min_d": 5.4,
+    "shots": [
+     {
+      "shot": "establishing",
+      "subject": "hero",
+      "start": 0,
+      "end": "@sundays",
+      "azimuth": -6,
+      "elevation": 6,
+      "fov": 58
+     },
+     {
+      "shot": "wide",
+      "subject": "hero",
+      "move": "cut",
+      "start": "@sundays",
+      "end": "end",
+      "azimuth": 18,
+      "elevation": 9,
+      "fov": 64
+     }
+    ]
    },
    "figs": {
     "hero": {
@@ -5718,13 +5926,18 @@
    "compose": {
     "see": [
      {
-      "id": "hero"
+      "id": "hero",
+      "f": [
+       0,
+       "@sundays"
+      ]
      }
     ]
    },
    "frame": [
     "hero"
-   ]
+   ],
+   "fit": false
   }
  }
 }
