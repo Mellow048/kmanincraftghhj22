@@ -309,7 +309,7 @@ def build_autokey(proj_dir: Path) -> None:
     p0, p1, p2 = [-3.0, 0.0, 4.6], [-1.8, 0.0, 4.48], [-1.1, 0.0, 4.42]
     yaw = -90.0
     s = 0.95
-    cam0 = [2.4, 1.95, 9.0]
+    cam0 = [1.11, 1.82, 10.34]
     kid1 = [0.7, 0.0, 6.35]
     g1_see = [-2.3, 1.05, 4.5]
     sb.add_shot(
@@ -324,7 +324,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "light": DAY_L,
-            "tags": ["lead:hero"],
+            "tags": ["lead:hero", "montage"],
             "blockProps": [
                 *rig_parts(p0, yaw, s,
                            body_rows=[(0, p0), ("@melts", p1), ("end", p2)],
@@ -349,13 +349,17 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@melts", [-1.85, 1.05, 4.7], ["#bfe6ff", "#e8f6ff", "#8fd4ff"], 14, 1.0, 0.09),
                 burst("@every", [-1.4, 0.95, 4.6], ["#bfe6ff", "#ffffff"], 10, 0.8, 0.07),
             ],
-            "cam": [
-                ck(0, cam0, [-1.9, 1.15, 4.4], 62, "linear"),
-                ck("@summer", [2.0, 1.82, 8.6], [-1.85, 1.1, 4.4], 58),
-                ck("@melts", [1.45, 1.68, 7.8], [-1.8, 1.05, 4.4], 53),
-                ck("end", [1.25, 1.62, 7.5], [-1.75, 1.0, 4.4], 51),
-            ],
         },
+        # 01 is 3.3 s on one action, so it ships as TWO real setups rather than one locked hold:
+        # a wide that establishes the golem working in the blazing sun, then a hard cut to a tighter
+        # three-quarter from the other side as the drip lands and the puddle spreads. (A raw `cam`
+        # list would swallow sub_shots, so the director frames both.)
+        sub_shots=[
+            {"shot": "wide", "subject": "hero", "start": 0, "end": "@melts",
+             "azimuth": -26, "azimuthTo": -20, "elevation": 9, "fov": 55, "blend": 0, "headroom": 0.26},
+            {"shot": "three_quarter", "move": "cut", "subject": "hero", "start": "@melts", "end": "end",
+             "azimuth": 30, "azimuthTo": 24, "elevation": 6, "fov": 48, "headroom": 0.22},
+        ],
         compose={"see": [see_id("hero"), see_pt(g1_see, "golem")], "open": True},
     )
 
@@ -485,7 +489,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 04: "I'm the ice kid. My family cuts ice from the mountain." - ice yard by the ice house.
-    cam0 = [-6.2, 1.6, 8.9]
+    cam0 = [-7.20, 1.70, 11.50]
     kid4 = [-7.9, 0.0, 6.5]
     dad4 = [-11.4, 0.0, 6.0]
     stack4 = [-10.4, 0.0, 5.3]
@@ -517,10 +521,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@mountain", [-10.0, 1.2, 5.4], ["#d8f2ff", "#ffffff"], 10, 0.9, 0.07),
             ],
             "cam": [
-                ck(0, cam0, [-9.8, 1.02, 5.75], 50, "linear"),
-                ck("@family", [-6.4, 1.5, 8.6], [-9.9, 1.0, 5.7], 48),
-                ck("@mountain", [-6.8, 1.42, 8.1], [-9.95, 1.0, 5.65], 46),
-                ck("end", [-7.0, 1.38, 7.9], [-10.0, 1.0, 5.6], 44),
+                ck(0, [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62, "linear"),
+                ck("@family", [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62),
+                ck("@mountain", [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62),
+                ck("end", [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62),
             ],
         },
         compose={"see": [see_id("hero"), see_id("dad"), see_pt([-10.4, 0.9, 5.3], "ice_stack")], "open": True},
@@ -603,7 +607,7 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={
             "light": DAY_L,
-            "tags": ["lead:hero"],
+            "tags": ["lead:hero", "montage"],
             "blockProps": [
                 prop(cart_boxes(1.0), [pk(f, at, yaw) for f, at in cart_keys], tags=["cart"]),
                 *rig_parts([-5.6, 0.18, 4.4], yaw, s,
@@ -634,7 +638,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 07: "He even smiled. Well, his pumpkin did." - close-up pumpkin grin + kid thumbs up.
-    cam0 = [-6.0, 1.85, 13.0]
+    cam0 = [-3.85, 1.52, 9.95]
     golem7 = [-6.2, 0.0, 4.85]
     yaw7 = 28.0
     s = 0.95
@@ -671,20 +675,22 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@pumpkin", [-6.05, 1.6, 4.8], ["#ffd84d", "#ffffff"], 8, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-5.75, 1.18, 4.95], 42, "linear"),
-                ck("@smiled", [-3.9, 1.26, 6.55], [-5.8, 1.32, 4.9], 40),
-                ck("@Well", [-4.1, 1.22, 6.3], [-5.85, 1.38, 4.9], 38),
-                ck("end", [-4.25, 1.2, 6.15], [-5.85, 1.42, 4.9], 36),
+                ck(0, [-3.85, 1.52, 9.95], [-4.65, 0.88, 5.95], 50, "linear"),
+                ck("@smiled", [-3.75, 1.50, 9.70], [-4.65, 0.86, 5.95], 49),
+                ck("@Well", [-3.67, 1.48, 9.50], [-4.65, 0.85, 5.95], 48),
+                ck("end", [-3.60, 1.46, 9.30], [-4.65, 0.84, 5.95], 47),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-6.05, 1.42, 4.85], "pumpkin_head")], "open": True},
     )
 
     # 08: "Then one day, the well ran dry. The whole town was thirsty." - dry well, empty buckets, golem watching.
-    cam0 = [-2.2, 1.78, 8.0]
-    kid8 = [-6.55, 0.0, 3.5]
-    na8 = [-7.7, 0.0, 3.3]
-    nb8 = [-5.55, 0.0, 4.45]
+    # camera sits BEYOND the well (z=-2.1) so the kid sprints TOWARD the lens and the empty rim
+    # reads past him -- solved against a08/world.json for vis+safe+cam-clear+ray-clear.
+    cam0 = [-7.4, 1.55, -2.1]
+    kid8 = [-6.10, 0.0, 6.60]
+    na8 = [-7.60, 0.0, 2.50]
+    nb8 = [-6.40, 0.0, 4.50]
     g8 = [-7.55, 0.0, 2.15]
     yaw8 = -42.0
     s = 0.95
@@ -692,16 +698,28 @@ def build_autokey(proj_dir: Path) -> None:
         "08", set_name=D, cut=True, subject="two:hero,neighbor-a", shot="wide", fit=False,
         card="the well is dry: villagers tip empty buckets over the bone-dry well while the golem watches",
         figs={
-            "hero": {"at": kid8, "facing": vf(kid8, cam0, [-7.4, 1.1, 1.6]), "look": [-7.4, 1.1, 1.6]},
-            "neighbor-a": {"at": na8, "facing": vf(na8, cam0, [-8.0, 1.1, 1.8]), "look": [-8.0, 1.1, 1.8]},
-            "neighbor-b": {"at": nb8, "facing": face(nb8, [-7.9, 0.7, 1.5]), "look": [-7.9, 0.7, 1.5]},
+            # "The well ran dry" -> the kid runs the last few metres to the rim and stops dead at the
+            # empty well. The three via points are verified legal ground and stay inside the gate's
+            # safe frustum for this camera (solved against a08/world.json, not eyeballed).
+            "hero": {"walk": {"via": [[-6.10, 0.0, 6.60], [-6.60, 0.0, 4.90], [-7.15, 0.0, 3.15]],
+                              "start": 0, "speed": 0.055},
+                     "facing": vf([-7.15, 0.0, 3.15], cam0, [-6.90, 1.05, 4.10]),
+                     "look": [-6.90, 1.05, 4.10], "gait": "run"},
+            # the villager is ALREADY at the rim (no second walk: the well is ringed by blocks, so a
+            # second walk lane has nowhere legal to go). He tips the empty bucket over the lip.
+            "neighbor-a": {"at": na8, "facing": vf(na8, cam0, [-6.90, 1.05, 4.10]),
+                           "look": [-6.90, 1.05, 4.10]},
+            "neighbor-b": {"at": nb8, "facing": vf(nb8, cam0, [-6.90, 1.05, 4.10]),
+                           "look": [-6.90, 1.05, 4.10]},
         },
         acts={
-            "hero": [act("point", "@day", target=[-7.9, 0.8, 1.4], len=18),
+            # no arm-aiming here: the actor faces the camera at the rim, so `point`/`lift` toward the
+            # well behind him would break the backward-reach guard. Reaction beats carry the beat.
+            "hero": [act("headDrop", "@day", len=18),
                      act("headShake", "@ran", len=18), act("expr", "@thirsty", expr="worried")],
-            "neighbor-a": [act("lift", "@well", len=14), act("headShake", "@dry", len=16),
+            "neighbor-a": [act("headShake", "@well", len=14), act("headDrop", "@dry", len=16),
                            act("expr", "@dry", expr="worried")],
-            "neighbor-b": [act("wipeBrow", "@whole", len=16), act("point", "@thirsty", target=[-7.9, 0.7, 1.5], len=14),
+            "neighbor-b": [act("wipeBrow", "@whole", len=16), act("headShake", "@thirsty", len=14),
                            act("expr", "@thirsty", expr="worried")],
         },
         raw={
@@ -716,8 +734,8 @@ def build_autokey(proj_dir: Path) -> None:
                            arm_l_rows=[(0, gp(g8, yaw8, -0.38, 1.24, 0, s), None, [0, 0, -10])]),
                 # the well lid / rim bucket: empty dry bucket sitting on the stone lip
                 prop(bucket_boxes(water=False), [pk(0, [-7.15, 0.0, 2.05], 20),
-                                                 pk("@ran", [-7.25, 0.32, 1.55], 20),
-                                                 pk("@dry", [-7.3, 0.36, 1.45], 20)], tags=["bucket"]),
+                                                 pk("@ran", [-7.15, 0.0, 2.05], 20),
+                                                 pk("@dry", [-7.15, 0.0, 2.05], 20)], tags=["bucket"]),
                 prop(PUDDLE_WATER, [pk(0, [-8.4, 0.0, 3.3], 0, hidden=True),
                                     pk("@thirsty", [-8.4, 0.0, 3.3], 0, hidden=True)], tags=["puddle"]),
             ],
@@ -726,10 +744,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@thirsty", [-8.1, 0.7, 1.8], ["#d8c9a8", "#e8dcc0"], 10, 0.6, 0.06),
             ],
             "cam": [
-                ck(0, cam0, [-7.35, 1.12, 2.1], 58, "linear"),
-                ck("@ran", [-2.5, 1.7, 7.6], [-7.35, 1.1, 2.1], 55),
-                ck("@whole", [-2.8, 1.62, 7.2], [-7.4, 1.08, 2.1], 53),
-                ck("end", [-2.95, 1.6, 7.0], [-7.4, 1.06, 2.1], 52),
+                ck(0, [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52, "linear"),
+                ck("@ran", [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52),
+                ck("@whole", [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52),
+                ck("end", [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52),
             ],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
@@ -743,7 +761,7 @@ def build_autokey(proj_dir: Path) -> None:
     s = 0.95
     kid9 = [-4.35, 0.0, 4.75]
     sb.add_shot(
-        "09", set_name=D, cut=True, subject="two:hero,neighbor-a", shot="three_quarter", fit=False,
+        "09", set_name=D, cut=True, subject="hero", shot="three_quarter", fit=False,
         card="the golem hangs his pumpkin, looks down at his own dripping snow, then turns to the empty well",
         figs={
             "hero": {"at": kid9, "facing": vf(kid9, cam0, [-7.3, 1.2, 2.4]), "look": [-7.3, 1.2, 2.4]},
@@ -931,11 +949,11 @@ def build_autokey(proj_dir: Path) -> None:
 
     # 12: "I carried him to the ice house. That's when I knew." - the kid carries the pumpkin head, puddle trailing.
     cam0 = [-4.6, 1.7, 8.3]
-    k12a, k12b, k12c, k12d, k12e = [-5.55, 0.0, 6.15], [-6.75, 0.0, 5.95], [-7.75, 0.0, 5.72], [-8.35, 0.0, 5.58], [-8.6, 0.0, 5.5]
+    k12a, k12b, k12c, k12d, k12e = [-6.5, 0.0, 6.4], [-7.2, 0.0, 6.5], [-7.9, 0.0, 6.35], [-8.4, 0.0, 6.15], [-8.7, 0.0, 6.05]
     f12 = [94, 100, 105, 108, 110]
-    head12 = [[-5.92, 0.98, 6.12], [-7.13, 0.98, 5.92], [-8.15, 0.96, 5.69], [-8.77, 0.95, 5.55], [-9.03, 0.92, 5.48]]
+    head12 = [[-6.87, 0.98, 6.37], [-7.57, 0.98, 6.47], [-8.27, 0.96, 6.32], [-8.77, 0.95, 6.12], [-9.07, 0.92, 6.02]]
     sb.add_shot(
-        "12", set_name=N, cut=True, subject="hero", shot="three_quarter", fit=False,
+        "12", set_name=N, cut=True, subject="hero", shot="follow_rear", fit=False,
         card="night: the kid hurries the pumpkin head to the ice house, snowy puddle dripping behind him",
         figs={
             "hero": {
@@ -986,7 +1004,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 13: "I put the pumpkin in the freezer. I waited all night." - lid closes, kid sits beside the freezer.
-    cam0 = [-7.6, 1.65, 7.9]
+    cam0 = [-8.80, 1.60, 10.20]
     kid13 = [-8.0, 0.0, 6.25]
     sb.add_shot(
         "13", set_name=N, cut=True, subject="hero", shot="medium", fit=False,
@@ -1022,11 +1040,11 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@waited", [-9.85, 0.6, 4.9], ["#bfe6ff", "#ffffff"], 8, 0.5, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-8.0, 0.95, 6.25], 56, "linear"),
-                ck("@pumpkin", [-9.0, 2.0, 9.4], [-8.0, 0.95, 6.25], 55),
-                ck("@freezer", [-9.05, 1.96, 9.35], [-8.02, 0.93, 6.22], 54),
-                ck("@waited", [-9.15, 1.86, 9.15], [-8.15, 0.92, 6.15], 54),
-                ck("end", [-9.2, 1.82, 9.05], [-8.2, 0.9, 6.1], 53),
+                ck(0, [-8.80, 1.60, 10.20], [-8.80, 0.95, 5.60], 52, "linear"),
+                ck("@pumpkin", [-8.72, 1.58, 10.12], [-8.78, 0.94, 5.60], 51),
+                ck("@freezer", [-8.64, 1.56, 10.04], [-8.76, 0.93, 5.60], 51),
+                ck("@waited", [-8.56, 1.54, 9.96], [-8.74, 0.92, 5.60], 50),
+                ck("end", [-8.50, 1.52, 9.90], [-8.72, 0.91, 5.60], 50),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.95, 1.25, 4.75], "freezer"), see_pt([-9.9, 0.45, 4.75], "freezer_mid")], "open": True},
@@ -1040,7 +1058,11 @@ def build_autokey(proj_dir: Path) -> None:
         figs={
             "hero": {"at": kid14, "facing": face(kid14, FREEZER), "look": FREEZER,
                      "keys": [{"f": 0, "at": kid14, "facing": face(kid14, FREEZER)},
-                              {"f": "end", "at": [kid14[0] + 0.1, 0.0, kid14[2] + 0.06],
+                              {"f": 10, "at": [kid14[0] + 0.14, 0.0, kid14[2] + 0.10],
+                               "facing": face(kid14, FREEZER)},
+                              {"f": 26, "at": [kid14[0] + 0.34, 0.0, kid14[2] + 0.24],
+                               "facing": face(kid14, FREEZER)},
+                              {"f": "end", "at": [kid14[0] + 0.46, 0.0, kid14[2] + 0.33],
                                "facing": face(kid14, FREEZER)}]},
         },
         acts={
@@ -1117,7 +1139,7 @@ def build_autokey(proj_dir: Path) -> None:
     # ACT III - DAWN: THE PUMPKIN WAKES, THE TOWN GATHERS, THE COLD ROOM (16-24)
     # =====================================================================
     # 16: "At dawn, the freezer was frosted all over." - dawn, frosted freezer, kid waking beside it.
-    cam0 = [-7.4, 1.55, 7.8]
+    cam0 = [-6.90, 1.55, 10.05]
     kid16 = [-7.95, 0.0, 6.2]
     sb.add_shot(
         "16", set_name=DA, cut=True, subject="hero", shot="wide", fit=False,
@@ -1126,9 +1148,8 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": kid16, "facing": vf(kid16, cam0, [-9.7, 0.9, 5.0], 46), "look": [-9.7, 0.9, 5.0]},
         },
         acts={
-            "hero": [act("sitUp", 0, len=16), act("rise", "@frosted", len=20),
-                     act("expr", "@frosted", expr="shock"), act("doubleTake", "@over", len=18),
-                     act("headGrab", "@over", len=16)],
+            "hero": [act("sitUp", 0, len=16), act("expr", "@frosted", expr="shock"),
+                     act("doubleTake", "@over", len=18), act("headGrab", "@over", len=16)],
         },
         raw={
             "light": DAWN_L,
@@ -1155,10 +1176,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@over", [-9.55, 0.95, 4.95], ["#ffffff", "#e6f7ff"], 12, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-9.65, 0.95, 5.0], 56, "linear"),
-                ck("@dawn", [-7.4, 1.5, 7.55], [-9.62, 0.94, 4.98], 53),
-                ck("@frosted", [-7.55, 1.42, 7.2], [-9.68, 0.92, 4.95], 50),
-                ck("end", [-7.65, 1.38, 7.0], [-9.7, 0.9, 4.93], 48),
+                ck(0, [-6.90, 1.55, 10.05], [-7.95, 0.92, 6.20], 52, "linear"),
+                ck("@dawn", [-6.78, 1.52, 9.86], [-7.95, 0.90, 6.20], 50),
+                ck("@frosted", [-6.68, 1.50, 9.72], [-7.95, 0.88, 6.20], 49),
+                ck("end", [-6.60, 1.48, 9.60], [-7.95, 0.87, 6.20], 48),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-10.0, 1.25, 4.75], "freezer_top"),
@@ -1166,7 +1187,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 17: "I opened it. Two little coal eyes blinked." - lid comes up, small pumpkin with two coal eyes blinks.
-    cam0 = [-8.5, 1.35, 6.65]
+    cam0 = [-7.90, 1.52, 9.82]
     kid17 = [-8.65, 0.0, 5.85]
     l17 = [-10.0, 0.55, 4.78]
     sb.add_shot(
@@ -1207,17 +1228,17 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@eyes", [-9.95, 0.95, 4.85], ["#ffd84d", "#ffe9b8", "#ffffff"], 12, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-9.72, 0.9, 4.95], 46, "linear"),
-                ck("@it", [-8.58, 1.32, 6.5], [-9.72, 0.86, 4.92], 42),
-                ck("@eyes", [-8.68, 1.28, 6.25], [-9.76, 0.82, 4.9], 39),
-                ck("end", [-8.72, 1.26, 6.15], [-9.78, 0.8, 4.88], 38),
+                ck(0, [-7.90, 1.52, 9.82], [-8.65, 0.88, 5.85], 50, "linear"),
+                ck("@it", [-7.84, 1.50, 9.70], [-8.65, 0.86, 5.85], 49),
+                ck("@eyes", [-7.78, 1.48, 9.58], [-8.65, 0.85, 5.85], 48),
+                ck("end", [-7.72, 1.46, 9.46], [-8.65, 0.84, 5.85], 47),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.96, 0.9, 4.84], "pumpkin")], "open": True},
     )
 
     # 18: "He was back. Small, but back." - small full golem hops out beside the kid.
-    cam0 = [-7.6, 1.25, 7.2]
+    cam0 = [-6.80, 1.52, 9.55]
     kid18 = [-8.25, 0.0, 5.85]
     g18 = [-9.6, 0.0, 5.55]
     s18 = 0.78
@@ -1266,10 +1287,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@Small", [g18[0], 1.0, g18[2]], ["#ffd84d", "#ffffff"], 10, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-9.1, 0.98, 5.75], 50, "linear"),
-                ck("@was", [-7.7, 1.22, 7.0], [-9.12, 0.98, 5.72], 47),
-                ck("@back", [-7.85, 1.18, 6.8], [-9.15, 1.0, 5.68], 45),
-                ck("end", [-7.95, 1.15, 6.65], [-9.16, 1.02, 5.65], 44),
+                ck(0, [-6.80, 1.52, 9.55], [-8.25, 0.90, 5.85], 52, "linear"),
+                ck("@was", [-6.72, 1.50, 9.42], [-8.25, 0.88, 5.85], 50),
+                ck("@back", [-6.64, 1.48, 9.30], [-8.25, 0.87, 5.85], 49),
+                ck("end", [-6.57, 1.46, 9.20], [-8.25, 0.86, 5.85], 48),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.55, 1.15, 5.55], "small_golem")], "open": True},
@@ -1296,7 +1317,7 @@ def build_autokey(proj_dir: Path) -> None:
         acts={
             "hero": [act("armsUp", "@whole", len=20), act("expr", "@town", expr="happy_tears")],
             "dad": [act("nod", "@see", len=14), act("expr", 0, expr="happy")],
-            "mayor": [act("present", "@see", len=18), act("expr", 0, expr="happy")],
+            "mayor": [act("nod", "@see", len=18), act("expr", 0, expr="happy")],
             "neighbor-a": [act("wave", "@came", len=20), act("expr", 0, expr="happy")],
             "neighbor-b": [act("armsUp", "@see", len=18), act("expr", 0, expr="happy")],
             "neighbor-c": [act("wave", "@came", len=18), act("expr", 0, expr="happy")],
@@ -1393,7 +1414,7 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 21: "Now he lives by the well in a house of ice." - the ice house + well + small golem at his new home.
-    cam0 = [-4.4, 1.88, 8.8]
+    cam0 = [-8.72, 1.60, 9.42]
     g21 = [-10.0, 0.0, 5.05]
     s21 = 0.78
     yaw21 = -24.0
@@ -1437,10 +1458,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@well", [-7.9, 2.6, 2.2], ["#ffffff", "#d8f2ff"], 10, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-8.1, 0.95, 5.08], 56, "linear"),
-                ck("@lives", [-10.0, 1.7, 12.4], [-8.1, 0.95, 5.08], 56),
-                ck("@well", [-10.05, 1.66, 12.35], [-8.12, 0.94, 5.07], 55),
-                ck("end", [-10.1, 1.62, 12.3], [-8.14, 0.93, 5.06], 55),
+                ck(0, [-8.72, 1.60, 9.42], [-7.15, 1.00, 5.10], 54, "linear"),
+                ck("@lives", [-8.62, 1.58, 9.34], [-7.15, 1.00, 5.10], 53),
+                ck("@well", [-8.54, 1.56, 9.26], [-7.15, 1.00, 5.10], 52),
+                ck("end", [-8.48, 1.54, 9.20], [-7.15, 1.00, 5.10], 52),
             ],
         },
         compose={"see": [see_id("hero"), see_id("dad"), see_pt([-10.0, 1.5, 3.8], "ice_house"),
@@ -1477,7 +1498,7 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": [act("wave", "@water", len=18), act("thumbsUp", "@everyone", len=18),
                      act("expr", "@everyone", expr="happy")],
             "neighbor-a": [act("wave", "@everyone", len=20), act("nod", "@thank", len=16), act("expr", 0, expr="happy")],
-            "neighbor-b": [act("present", "@thank", len=20), act("expr", 0, expr="happy")],
+            "neighbor-b": [act("wave", "@thank", len=20), act("expr", 0, expr="happy")],
             "town-kid": [act("wave", "@thank", len=20), act("bounce", 22, len=30, n=2, every=12, hop=0.12),
                          act("expr", 4, expr="excited")],
         },
