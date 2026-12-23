@@ -106,8 +106,9 @@ def clock(at, hour, minute, facing=0, size=2.6):
 
 
 MOON_BOXES = [
-    bx([0.60, 0.12, 0.60], [0, 0, 0], "block/white_wool", color="#fff6c8"),
-    bx([0.44, 0.12, 0.44], [0, 0.12, 0], "block/white_wool", color="#ffffff"),
+    bx([0.78, 0.10, 0.78], [0, 0, 0], "block/white_wool", color="#eef2ff"),
+    bx([0.52, 0.10, 0.52], [0, 0.10, 0], "block/beacon", color="#ffffff"),
+    bx([0.26, 0.10, 0.26], [0, 0.20, 0], "block/beacon", color="#ffffff"),
 ]
 LANTERN_BOXES = [
     bx([0.34, 0.06, 0.34], [0, 0, 0], color="#2a2a2a"),
@@ -204,7 +205,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"tags": ["_scene", "empty_beat"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
-             "cam": cam2([1.32, 3.2, 5.9], [0.0, 1.1, 2.3], 56, [1.22, 3.05, 5.6], [0.0, 1.1, 2.3], 48)},
+             "cam": cam2([0.0, 2.6, 3.8], [0.0, 1.15, 2.05], 52, [0.0, 2.58, 3.68], [0.0, 1.15, 2.05], 50)},
         compose={"see": [{"at": [0.0, 1.18, 2.05], "name": "moon", "f": [0, "end"]}]},
     )
 
@@ -253,7 +254,7 @@ def build_autokey(proj_dir: Path) -> None:
              "blockProps": [
                  prop(MOON_BOXES, [(0, MOON_AT), ("@water", [0.55, 1.12, 2.05]), ("end", [0.95, 1.12, 2.2])], ["moon"]),
              ],
-             "cam": cam2([0.0, 3.05, 5.45], [0.0, 0.95, 2.2], 58, [0.0, 2.98, 5.3], [0.05, 0.92, 2.2], 54)},
+             "cam": cam2([0.0, 2.72, 4.2], [0.0, 1.12, 2.05], 52, [0.0, 2.7, 4.0], [0.05, 1.1, 2.05], 50)},
         compose={"see": [{"at": [0.2, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -378,7 +379,7 @@ def build_autokey(proj_dir: Path) -> None:
                  prop(CLOUD_BOXES, [(0, [-4.5, 8.0, 1.5]), ("@crossed", [-0.5, 8.0, 1.5]), ("end", [2.5, 8.0, 1.5])], ["cloud"]),
                  prop(MOON_BOXES, [(0, MOON_AT), ("@went", MOON_AT, True), ("end", MOON_AT, True)], ["moon"]),
              ],
-             "cam": cam2([0.0, 5.2, 13.5], [-0.8, 7.2, 1.5], 68, [-0.2, 5.15, 13.2], [-0.8, 7.2, 1.5], 66)},
+             "cam": cam2([0.2, 5.9, 8.2], [-0.9, 7.5, 1.55], 56, [0.1, 5.85, 8.0], [-0.9, 7.5, 1.55], 53)},
         compose={"see": [{"at": [-1.2, 8.3, 1.6], "name": "cloud", "f": [0, "end"]}]},
     )
 
@@ -428,7 +429,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT), ("@gone", MOON_AT, True), ("end", MOON_AT, True)], ["moon"])],
-             "cam": cam2([1.32, 3.2, 5.9], [0.0, 1.1, 2.3], 56, [1.22, 3.05, 5.6], [0.0, 1.1, 2.3], 48)},
+             "cam": cam2([0.0, 2.6, 3.9], [0.0, 1.12, 2.05], 52, [0.0, 2.58, 3.78], [0.0, 1.12, 2.05], 50)},
         compose={"see": [{"at": [0.0, 1.12, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -608,7 +609,7 @@ def build_autokey(proj_dir: Path) -> None:
                  prop(SPOON_BOXES, [(0, [2.05, 0.95, 0.35]), ("@stirred", [1.5, 0.6, 0.85]), ("@mud", [1.1, 0.22, 1.1]),
                                     ("end", [1.35, 0.55, 1.0])], ["spoon"]),
              ],
-             "cam": cam2([-2.9, 2.3, -2.6], [1.2, 1.2, 0.6], 60, [-2.6, 2.25, -2.3], [1.15, 1.15, 0.55], 56)},
+             "cam": cam2([-3.6, 2.4, -2.0], [1.6, 1.0, 0.6], 58, [-3.55, 2.38, -1.9], [1.6, 1.0, 0.6], 56)},
         compose={"see": [{"id": "golem", "f": [0, "end"]}, {"at": [1.0, 0.25, 1.15], "name": "mud", "f": [0, "end"]}]},
     )
 
