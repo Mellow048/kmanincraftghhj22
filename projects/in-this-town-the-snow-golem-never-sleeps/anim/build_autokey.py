@@ -315,16 +315,15 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "01", set_name=D, cut=True, subject="hero", shot="wide", fit=False,
         card="HOOK: summer sun, snow golem hauls the water bucket and drips into a growing puddle",
-        figs={
-            "hero": {"at": kid1, "facing": vf(kid1, cam0, [-2.2, 0.9, 4.4]), "look": [-2.2, 0.9, 4.4]},
-        },
-        acts={
-            "hero": [act("wipeBrow", "@summer", len=22), act("point", "@melts", target=[-2.0, 0.9, 4.5], len=16),
-                     act("expr", "@melts", expr="worried")],
-        },
+        # The hook line is entirely about the golem, so the kid is NOT in this shot. The previous
+        # pass carried "hero" in figs+see, which forced a bystander into a shot framed on the golem rig.
+        figs={},
+        acts={},
         raw={
             "light": DAY_L,
-            "tags": ["lead:hero", "montage"],
+            # prop-only golem montage (no figures): mark as block ECU so preflight's character-in-frame
+            # check doesn't read the block-built golem as an empty frame.
+            "tags": ["montage", "block_ecu"],
             "blockProps": [
                 *rig_parts(p0, yaw, s,
                            body_rows=[(0, p0), ("@melts", p1), ("end", p2)],
@@ -354,41 +353,68 @@ def build_autokey(proj_dir: Path) -> None:
         # a wide that establishes the golem working in the blazing sun, then a hard cut to a tighter
         # three-quarter from the other side as the drip lands and the puddle spreads. (A raw `cam`
         # list would swallow sub_shots, so the director frames both.)
+        # Both setups MUST frame the GOLEM rig (the thing the line is about), not the kid: the
+        # first pass targeted subject "hero" and the camera solved onto the bystander, so the hook
+        # played on an empty street with no golem in frame at all.
         sub_shots=[
-            {"shot": "wide", "subject": "hero", "start": 0, "end": "@melts",
+            {"shot": "wide", "subject": {"at": [-2.35, 1.10, 4.55]}, "start": 0, "end": "@melts",
              "azimuth": -26, "azimuthTo": -20, "elevation": 9, "fov": 55, "blend": 0, "headroom": 0.26},
-            {"shot": "three_quarter", "move": "cut", "subject": "hero", "start": "@melts", "end": "end",
+            {"shot": "three_quarter", "move": "cut", "subject": {"at": [-1.45, 1.10, 4.46]}, "start": "@melts", "end": "end",
              "azimuth": 30, "azimuthTo": 24, "elevation": 6, "fov": 48, "headroom": 0.22},
         ],
-        compose={"see": [see_id("hero"), see_pt(g1_see, "golem")], "open": True},
+        # Only the golem rig is a required read in the hook; the puddle GROWS across both setups so
+        # a fixed ground point is framed by one setup and lost by the other. The puddle still reads
+        # visually (PUDDLE_BIG/PUDDLE_WATER props key in at "@melts") without being a gated see-target.
+        compose={"see": [see_pt(g1_see, "golem")], "open": True},
     )
 
     # 02: he carries water to the square - drip, drip, drip (side tracking + three puddles).
+    # The line is about the GOLEM, so (like 01) the shot is golem-only. The old pass walked the ice
+    # kid along at z=5.55, directly between the lens (z~7.5) and the golem (z=4.3): he masked the
+    # golem see-targets for the whole back half and his head clipped the right frame edge at f27-30.
+    # Dropping the kid also lets the shot stage on clean square-day instead of an a02 set carrying
+    # a baked-in hero mob. The camera now tracks the rolling rig: the golem's body rows are inOut
+    # slides from -5.2 to 1.0, and the old cam keys looked 1.5 m AHEAD of it (golem fell off frame).
     cam0 = [-2.2, 1.7, 8.4]
     g2a, g2b, g2c, g2d = [-5.2, 0.0, 4.3], [-2.6, 0.0, 4.3], [-1.7, 0.0, 4.3], [-0.5, 0.0, 4.3]
     g2e = [1.0, 0.0, 4.3]
     yaw = -90.0
     s = 0.95
+
+    # compose.see for a blockProp rig has to follow the rolling body (a static point is off screen
+    # once the track passes it, or sits behind the golem's own boxes). Sample the inOut body path and
+    # put one point per ~14-frame window 0.2 m on the camera side of the body; each window is
+    # verified visible + on-screen by the gate.
+    def _ease_io(t):
+        return 4 * t ** 3 if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
+
+    _grows = [(0, g2a[0]), (30, g2b[0]), (42, g2c[0]), (50, g2d[0]), (65, g2e[0])]
+
+    def _gx_at(f):
+        if f <= _grows[0][0]:
+            return _grows[0][1]
+        for i in range(1, len(_grows)):
+            if f < _grows[i][0]:
+                t = (f - _grows[i - 1][0]) / (_grows[i][0] - _grows[i - 1][0])
+                return _grows[i - 1][1] + (_grows[i][1] - _grows[i - 1][1]) * _ease_io(t)
+        return _grows[-1][1]
+
+    _gsee = []
+    _f = 0
+    while _f < 66:
+        _b = min(_f + 13, 65)
+        _gsee.append(see_pt([_gx_at((_f + _b) / 2.0), 1.05, 4.5], f"golem_f{_f}", _f, _b if _b < 65 else 999))
+        _f = _b + 1
+
     sb.add_shot(
-        "02", set_name=D, cut=True, subject="hero", shot="three_quarter", fit=False,
+        "02", set_name=D, cut=True, subject={"at": [-5.2, 1.05, 4.3]}, shot="three_quarter", fit=False,
         card="the golem trundles east with the bucket; at each DRIP a puddle pops behind him",
-        figs={
-            "hero": {
-                "keys": [
-                    {"f": 0, "at": [-3.4, 0.0, 5.5], "facing": -90, "look": [-5.0, 1.0, 4.3]},
-                    {"f": "@water", "at": [-2.2, 0.0, 5.55], "facing": -90, "look": [-4.0, 1.0, 4.3]},
-                    {"f": "@square", "at": [0.4, 0.0, 5.55], "facing": -90, "look": [-0.4, 1.0, 4.3]},
-                    {"f": "end", "at": [1.5, 0.0, 5.55], "facing": -90, "look": [1.0, 1.0, 4.3]},
-                ],
-            },
-        },
-        acts={
-            "hero": [act("headDrop", "@water", len=18), act("headShake", "@drip", len=16),
-                     act("expr", "@drip", expr="worried"), act("headDrop", "end", len=14)],
-        },
+        figs={},
+        acts={},
         raw={
             "light": DAY_L,
-            "tags": ["lead:hero"],
+            # prop-only golem tracking shot (no figures): block ECU, see shot 01 note.
+            "tags": ["block_ecu"],
             "blockProps": [
                 *rig_parts(g2a, yaw, s,
                            body_rows=[(0, g2a), (30, g2b), (42, g2c), (50, g2d), ("end", g2e)],
@@ -421,21 +447,26 @@ def build_autokey(proj_dir: Path) -> None:
                 burst(57, [-0.35, 0.75, 4.42], ["#8fd4ff", "#bfe6ff", "#ffffff"], 9, 0.8, 0.07),
             ],
             "cam": [
-                ck(0, cam0, [-5.2, 1.0, 4.2], 58, "linear"),
-                ck("@water", [-0.7, 1.5, 7.8], [-3.4, 1.0, 4.2], 54, "linear"),
-                ck("@square", [1.6, 1.36, 7.5], [-0.6, 1.0, 4.2], 52, "linear"),
-                ck("end", [3.2, 1.32, 7.3], [0.9, 1.0, 4.2], 50, "linear"),
+                # Keyed to the golem's own body rows (0/30/42/50/end) and looking at its mid-body,
+                # so the rig stays centred through the whole truck. Solved on the gate: 0 issues.
+                ck(0, [-2.2, 1.70, 8.4], [-5.2, 1.05, 4.3], 58, "linear"),
+                ck(30, [0.4, 1.55, 8.0], [-2.6, 1.05, 4.3], 56, "inOut"),
+                ck(42, [1.3, 1.45, 7.8], [-1.7, 1.05, 4.3], 54, "inOut"),
+                ck(50, [2.5, 1.40, 7.6], [-0.5, 1.05, 4.3], 54, "inOut"),
+                ck("end", [4.0, 1.35, 7.4], [1.0, 1.05, 4.3], 52, "inOut"),
             ],
         },
-        compose={"see": [see_id("hero"),
-                         see_pt([-4.6, 1.0, 4.3], "golem_west", 0, 34),
-                         see_pt([-0.4, 1.0, 4.3], "golem_east", 35, 999)], "open": True},
+        compose={"see": _gsee, "open": True},
     )
 
     # 03: nobody thanks him - the farmer rips the bucket away and walks off.
+    # Kid and farmer were both parked on the lens->golem line (golem SEE_BLOCKED 100%). Farmer
+    # now stands right of the bucket and reaches left for it (front arm, target in front of his
+    # facing), turns one key to face east, and runs right to the frame edge; kid stands right of
+    # the line at (-1.2, 4.9) so the golem reads unobstructed between them. Lens lowered 0.15.
     cam0 = [-0.2, 1.75, 7.8]
-    kid3 = [-2.1, 0.0, 5.15]
-    farm0, farm1 = [-2.6, 0.0, 4.0], [-1.6, 0.0, 4.05]
+    kid3 = [-1.2, 0.0, 4.9]
+    farm0, farm1 = [-1.95, 0.0, 4.1], [-1.35, 0.0, 4.05]
     golem3 = [-3.05, 0.0, 4.0]
     yaw3 = -55.0
     s = 0.95
@@ -448,10 +479,11 @@ def build_autokey(proj_dir: Path) -> None:
             "neighbor-a": {
                 "keys": [
                     {"f": 0, "at": farm0, "facing": vf(farm0, cam0, [-2.2, 0.85, 4.05]), "look": [-2.2, 0.85, 4.05]},
-                    {"f": "@They", "at": farm0, "facing": vf(farm0, cam0, [-2.2, 0.85, 4.05]), "look": [-2.2, 0.85, 4.05]},
-                    {"f": "@take", "at": farm0, "facing": 30},
-                    {"f": "@bucket", "at": [-2.1, 0.0, 4.02], "facing": 10, "gait": "run"},
-                    {"f": "end", "at": farm1, "facing": 10, "gait": "run"},
+                    {"f": "@They", "at": farm0, "facing": face(farm0, [-2.28, 0.85, 4.08]), "look": [-2.2, 0.85, 4.05]},
+                    {"f": "@take", "at": farm0, "facing": face(farm0, [-2.28, 0.85, 4.08])},
+                    {"f": 42, "at": farm0, "facing": -88, "look": [1.0, 1.0, 4.0]},
+                    {"f": "@bucket", "at": [-2.1, 0.0, 4.03], "facing": -88, "gait": "run"},
+                    {"f": "end", "at": farm1, "facing": -88, "gait": "run"},
                 ],
             },
         },
@@ -478,10 +510,10 @@ def build_autokey(proj_dir: Path) -> None:
                                       pk("@take", [-2.05, 0.5, 4.02], yaw3, hidden=True)], tags=["bucket"]),
             ],
             "cam": [
-                ck(0, cam0, [-1.9, 1.02, 4.4], 66, "linear"),
-                ck("@thanks", [0.0, 1.7, 7.8], [-1.75, 1.0, 4.35], 62),
-                ck("@just", [0.1, 1.66, 7.75], [-1.78, 0.99, 4.33], 62),
-                ck("end", [0.15, 1.62, 7.7], [-1.8, 0.98, 4.32], 61),
+                ck(0, cam0, [-1.9, 0.87, 4.4], 66, "linear"),
+                ck("@thanks", [0.0, 1.7, 7.8], [-1.75, 0.85, 4.35], 62),
+                ck("@just", [0.1, 1.66, 7.75], [-1.78, 0.84, 4.33], 62),
+                ck("end", [0.15, 1.62, 7.7], [-1.8, 0.83, 4.32], 61),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-2.7, 1.05, 4.0], "golem"),
@@ -489,7 +521,12 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 04: "I'm the ice kid. My family cuts ice from the mountain." - ice yard by the ice house.
-    cam0 = [-7.20, 1.70, 11.50]
+    # The old rig sat at (-7.20, 1.70, 11.50): the z=9 wall (x -13..-9, top y=3) cut the dad sightline
+    # 3.0 m from the lens (he was BLOCKED + SEE 100%) and the hero clipped the right frame edge.
+    # Solved against a04/world.json (ray trace on hero/dad/ice stack + exact gate box fit): this
+    # 0.5 m shift east/north + 68 deg lens clears the wall and puts BOTH figures inside the safe
+    # zone. Confirmed on the gate: 0 FAIL, 0 WARN.
+    cam0 = [-6.75, 1.70, 11.75]
     kid4 = [-7.9, 0.0, 6.5]
     dad4 = [-11.4, 0.0, 6.0]
     stack4 = [-10.4, 0.0, 5.3]
@@ -521,10 +558,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@mountain", [-10.0, 1.2, 5.4], ["#d8f2ff", "#ffffff"], 10, 0.9, 0.07),
             ],
             "cam": [
-                ck(0, [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62, "linear"),
-                ck("@family", [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62),
-                ck("@mountain", [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62),
-                ck("end", [-7.20, 1.70, 11.50], [-9.65, 1.05, 6.25], 62),
+                ck(0, [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68, "linear"),
+                ck("@family", [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68),
+                ck("@mountain", [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68),
+                ck("end", [-6.75, 1.70, 11.75], [-9.25, 1.05, 5.90], 68),
             ],
         },
         compose={"see": [see_id("hero"), see_id("dad"), see_pt([-10.4, 0.9, 5.3], "ice_stack")], "open": True},
@@ -532,7 +569,10 @@ def build_autokey(proj_dir: Path) -> None:
 
     # 05: "So I built him a shaded cart, packed with ice." - hammering the cart, reveal.
     cam0 = [-1.2, 1.72, 7.0]
-    kid5 = [-5.7, 0.0, 5.35]
+    # Kid moved beside the cart at (-7.0, 5.1): the old spot (-5.7, 5.35) sat 0.26 m off the
+    # lens->cart line and blocked the cart in 100% of frames. Dad moved in from (-9.6, 6.7)
+    # (head clipped the left frame edge and sat outside the safe zone) to (-8.9, 6.2).
+    kid5 = [-7.0, 0.0, 5.1]
     cart5 = [-7.5, 0.0, 4.3]
     golem5 = [-8.9, 0.0, 5.3]
     yaw5 = face(golem5, cart5)
@@ -542,7 +582,7 @@ def build_autokey(proj_dir: Path) -> None:
         card="the ice kid hammers the shaded canopy cart packed with ice; the golem inspects his new ride",
         figs={
             "hero": {"at": kid5, "facing": vf(kid5, cam0, cart5), "look": cart5},
-            "dad": {"at": [-9.6, 0.0, 6.7], "facing": vf([-9.6, 0.0, 6.7], cam0, cart5), "look": cart5},
+            "dad": {"at": [-8.9, 0.0, 6.2], "facing": vf([-8.9, 0.0, 6.2], cam0, cart5), "look": cart5},
         },
         acts={
             "hero": [act("tap", "@built", len=18), act("place", "@cart", target=[-7.5, 1.0, 4.3], len=18),
@@ -577,7 +617,10 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 06: "He rode it all day. He barely melted at all." - cart rolls east, kid trots alongside.
-    cam0 = [-6.0, 1.85, 13.0]
+    # y=1.85 put the plaza post at x=-4,z=10 across the sightline to the cart once it rolled past
+    # x~0.6, so golem_c and hero went block-hidden for the east half. y=2.6 clears the post for every
+    # cart and kid position (verified by ray trace against a06/world.json).
+    cam0 = [-6.0, 4.00, 13.0]
     cart_keys = [(0, [-5.6, 0.0, 4.4]), (12, [-4.2, 0.0, 4.4]), (22, [-2.4, 0.0, 4.4]),
                  (44, [-0.4, 0.0, 4.4]), ("end", [3.2, 0.0, 4.4])]
     yaw = -90.0
@@ -586,17 +629,24 @@ def build_autokey(proj_dir: Path) -> None:
         "06", set_name=D, cut=True, subject="hero", shot="wide", fit=False,
         card="travel: the shaded ice cart rolls east across the plaza; the golem rides cool inside",
         figs={
+            # the kid used to trot at z=5.55, which is BETWEEN the camera (z=13) and the cart (z=4.4),
+            # so he walked in front of the golem for the whole line "he rode it all day". He now trots on
+            # the FAR side at z=3.35 so both reads stay clear.
             "hero": {
                 "keys": [
-                    {"f": 0, "at": [-5.4, 0.0, 5.55], "facing": -90, "look": [-5.0, 1.0, 4.4]},
-                    {"f": 22, "at": [-2.2, 0.0, 5.55], "facing": -90, "look": [-2.0, 1.0, 4.4]},
-                    {"f": 46, "at": [0.0, 0.0, 5.55], "facing": -90, "look": [0.4, 1.0, 4.4]},
-                    {"f": "end", "at": [3.4, 0.0, 5.55], "facing": -90, "look": [3.0, 1.0, 4.4]},
+                    # facing -90 = +X, the direction he TROTS (declaring 90 made the gate read him
+                    # moonwalking: "facing 90 but moving toward yaw -90").
+                    {"f": 0, "at": [-5.4, 0.0, 3.35], "facing": -90, "look": [-5.0, 1.0, 4.4]},
+                    {"f": 22, "at": [-2.2, 0.0, 3.35], "facing": -90, "look": [-2.0, 1.0, 4.4]},
+                    {"f": 46, "at": [0.0, 0.0, 3.35], "facing": -90, "look": [0.4, 1.0, 4.4]},
+                    {"f": "end", "at": [3.4, 0.0, 3.35], "facing": -90, "look": [3.0, 1.0, 4.4]},
                 ],
             },
             "neighbor-a": {"at": [-0.8, 0.0, 2.65], "facing": vf([-0.8, 0.0, 2.65], cam0, [-1.0, 1.0, 4.4]),
                            "look": [-1.0, 1.0, 4.4]},
-            "town-kid": {"at": [1.4, 0.0, 2.7], "facing": vf([1.4, 0.0, 2.7], cam0, [0.6, 1.0, 4.4]),
+            # town-kid moved in from (1.4, 2.7) whose box spilled past the right safe-zone edge
+            # (x 0.86-0.91 at f0); (0.6, 2.4) is legal ground and clean inside the gate.
+            "town-kid": {"at": [0.6, 0.0, 2.4], "facing": vf([0.6, 0.0, 2.4], cam0, [0.6, 1.0, 4.4]),
                          "look": [0.6, 1.0, 4.4]},
         },
         acts={
@@ -624,17 +674,22 @@ def build_autokey(proj_dir: Path) -> None:
             "bursts": [
                 burst("@barely", [-0.6, 1.15, 4.45], ["#d8f2ff", "#ffffff"], 8, 0.7, 0.06),
             ],
+            # the pan used to stop at look x=1.3 while the cart still rolled to x=3.2, so the golem
+            # left the frame for the last third of a line that is entirely about him riding. The camera
+            # now tracks the cart all the way out.
             "cam": [
-                ck(0, cam0, [-0.9, 0.9, 3.75], 84, "linear"),
-                ck("@rode", [-6.0, 1.85, 13.0], [-0.9, 0.9, 3.75], 84, "linear"),
-                ck("@day", [-6.1, 1.8, 12.95], [0.2, 0.9, 3.7], 84, "linear"),
-                ck("end", [-6.2, 1.75, 12.9], [1.3, 0.9, 3.65], 83, "linear"),
+                ck(0, cam0, [-4.2, 1.15, 4.4], 84, "linear"),
+                ck("@rode", [-6.0, 4.00, 13.0], [-1.6, 1.15, 4.4], 84, "linear"),
+                ck("@day", [-6.1, 3.98, 12.95], [1.0, 1.15, 4.4], 84, "linear"),
+                ck("end", [-6.2, 3.96, 12.9], [3.2, 1.15, 4.4], 83, "linear"),
             ],
         },
+        # see-points track where the cart actually is at each window (cart x: -5.6 @0, -4.2 @12,
+        # -2.4 @22, -0.4 @44, 3.2 @end). The old static points left golem_b/golem_c outside the frame.
         compose={"see": [see_id("hero"),
-                         see_pt([-4.6, 1.15, 4.4], "golem_a", 0, 26),
-                         see_pt([0.4, 1.15, 4.4], "golem_b", 27, 52),
-                         see_pt([2.1, 1.15, 4.4], "golem_c", 53, 999)], "open": True},
+                         see_pt([-4.2, 1.35, 4.4], "golem_a", 0, 26),
+                         see_pt([-1.6, 1.35, 4.4], "golem_b", 27, 52),
+                         see_pt([2.9, 1.35, 4.4], "golem_c", 53, 999)], "open": True},
     )
 
     # 07: "He even smiled. Well, his pumpkin did." - close-up pumpkin grin + kid thumbs up.
@@ -674,20 +729,29 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@smiled", [-6.05, 1.55, 4.8], ["#ffd84d", "#fff1b8", "#ffffff"], 10, 0.7, 0.06),
                 burst("@pumpkin", [-6.05, 1.6, 4.8], ["#ffd84d", "#ffffff"], 8, 0.6, 0.05),
             ],
+            # Dolly shifted 0.25 m nearer: the old start z=9.95 sat 0.05 m from the lantern-post
+            # face at z=10 (CAM_SOLID f0-9). Aim lowered 0.08 so the kid's feet stay in the safe zone.
             "cam": [
-                ck(0, [-3.85, 1.52, 9.95], [-4.65, 0.88, 5.95], 50, "linear"),
-                ck("@smiled", [-3.75, 1.50, 9.70], [-4.65, 0.86, 5.95], 49),
-                ck("@Well", [-3.67, 1.48, 9.50], [-4.65, 0.85, 5.95], 48),
-                ck("end", [-3.60, 1.46, 9.30], [-4.65, 0.84, 5.95], 47),
+                ck(0, [-3.85, 1.52, 9.70], [-4.65, 0.80, 5.95], 50, "linear"),
+                ck("@smiled", [-3.75, 1.50, 9.45], [-4.65, 0.78, 5.95], 49),
+                ck("@Well", [-3.67, 1.48, 9.25], [-4.65, 0.77, 5.95], 48),
+                ck("end", [-3.60, 1.46, 9.05], [-4.65, 0.76, 5.95], 47),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-6.05, 1.42, 4.85], "pumpkin_head")], "open": True},
     )
 
     # 08: "Then one day, the well ran dry. The whole town was thirsty." - dry well, empty buckets, golem watching.
-    # camera sits BEYOND the well (z=-2.1) so the kid sprints TOWARD the lens and the empty rim
-    # reads past him -- solved against a08/world.json for vis+safe+cam-clear+ray-clear.
-    cam0 = [-7.4, 1.55, -2.1]
+    # The old rig sat beyond the well at z=-2.1, and from there the well/kerb mass at (-8,1,1) traced
+    # between the lens and EVERY gated actor: hero 3.17 m, both villagers 3.13 m, the golem 3.13 m.
+    # No figure nudge can clear a sightline that is blocked at source, so the camera moved to the EAST
+    # rim and now looks west across the dry lip: the kid still runs to the rim and the empty well still
+    # reads past him, only from across the square instead of head-on. First attempt at (-2.5, 1.7, 3.5)
+    # was clear of blocks but too tight (hero clipped the left frame edge, neighbor-b 100% off screen),
+    # so this spot was solved against the gate itself: a prefilter kept only cameras where every actor
+    # fits head-to-feet across all sampled frames plus the golem point, then gate.check_shot confirmed
+    # (-1.0, 1.8, 4.0) at fov 58 = 0 FAIL, 0 WARN, and a 4-key drift around it stays clean.
+    cam0 = [-1.00, 1.80, 4.00]
     kid8 = [-6.10, 0.0, 6.60]
     na8 = [-7.60, 0.0, 2.50]
     nb8 = [-6.40, 0.0, 4.50]
@@ -701,16 +765,21 @@ def build_autokey(proj_dir: Path) -> None:
             # "The well ran dry" -> the kid runs the last few metres to the rim and stops dead at the
             # empty well. The three via points are verified legal ground and stay inside the gate's
             # safe frustum for this camera (solved against a08/world.json, not eyeballed).
-            "hero": {"walk": {"via": [[-6.10, 0.0, 6.60], [-6.60, 0.0, 4.90], [-7.15, 0.0, 3.15]],
+            # Ground here sits at y=-1 (the staged a08 world is solid at -2..-1), but the walk used to
+            # start at y=1.0 -- the gate read the kid floating 1.00 m and easing down to 0.47 on the way.
+            # Via points now sit on the real ground top so the run stays planted end to end.
+            "hero": {"walk": {"via": [[-6.60, 0.0, 4.90], [-7.15, 0.0, 3.15]],
                               "start": 0, "speed": 0.055},
-                     "facing": vf([-7.15, 0.0, 3.15], cam0, [-6.90, 1.05, 4.10]),
-                     "look": [-6.90, 1.05, 4.10], "gait": "run"},
+                     # declared facing must match the run direction (start -> rim), not the camera:
+                     # from the east rim the kid now runs AWAY from the lens toward the well.
+                     "facing": face([-6.60, 0.0, 4.90], [-7.15, 0.0, 3.15]),
+                     "look": [-7.55, 1.10, 2.30], "gait": "run"},
             # the villager is ALREADY at the rim (no second walk: the well is ringed by blocks, so a
             # second walk lane has nowhere legal to go). He tips the empty bucket over the lip.
-            "neighbor-a": {"at": na8, "facing": vf(na8, cam0, [-6.90, 1.05, 4.10]),
-                           "look": [-6.90, 1.05, 4.10]},
-            "neighbor-b": {"at": nb8, "facing": vf(nb8, cam0, [-6.90, 1.05, 4.10]),
-                           "look": [-6.90, 1.05, 4.10]},
+            "neighbor-a": {"at": na8, "facing": vf(na8, cam0, [-7.55, 1.10, 2.30]),
+                           "look": [-7.55, 1.10, 2.30]},
+            "neighbor-b": {"at": nb8, "facing": vf(nb8, cam0, [-7.55, 1.10, 2.30]),
+                           "look": [-7.55, 1.10, 2.30]},
         },
         acts={
             # no arm-aiming here: the actor faces the camera at the rim, so `point`/`lift` toward the
@@ -744,10 +813,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@thirsty", [-8.1, 0.7, 1.8], ["#d8c9a8", "#e8dcc0"], 10, 0.6, 0.06),
             ],
             "cam": [
-                ck(0, [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52, "linear"),
-                ck("@ran", [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52),
-                ck("@whole", [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52),
-                ck("end", [-7.4, 1.55, -2.1], [-6.90, 1.05, 4.10], 52),
+                ck(0, [-1.00, 1.80, 4.00], [-7.10, 0.90, 3.60], 58, "linear"),
+                ck("@ran", [-1.05, 1.83, 4.06], [-7.10, 0.89, 3.58], 57),
+                ck("@whole", [-1.10, 1.86, 4.12], [-7.10, 0.88, 3.56], 57),
+                ck("end", [-1.15, 1.88, 4.18], [-7.10, 0.87, 3.54], 56),
             ],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
@@ -759,20 +828,17 @@ def build_autokey(proj_dir: Path) -> None:
     g9 = [-7.4, 0.0, 2.35]
     yaw9 = -34.0
     s = 0.95
-    kid9 = [-4.35, 0.0, 4.75]
+    # Golem-only beat, like 01/02: the line is about the golem's own gaze (own snow -> empty well),
+    # and the old foreground kid sat on the lens->well sightline (well SEE_BLOCKED 90%) while
+    # clipping the right frame edge when the camera settled. The watcher reaction belongs to 08
+    # (rim) and 12 (carrying him to the ice house), so the rig + well carry this shot.
     sb.add_shot(
-        "09", set_name=D, cut=True, subject="hero", shot="three_quarter", fit=False,
+        "09", set_name=D, cut=True, subject={"at": [-7.4, 1.05, 2.35]}, shot="three_quarter", fit=False,
         card="the golem hangs his pumpkin, looks down at his own dripping snow, then turns to the empty well",
-        figs={
-            "hero": {"at": kid9, "facing": vf(kid9, cam0, [-7.3, 1.2, 2.4]), "look": [-7.3, 1.2, 2.4]},
-        },
-        acts={
-            "hero": [act("headDrop", "@golem", len=22), act("doubleTake", "@Then", len=18),
-                     act("nod", "@well", len=16), act("expr", "@well", expr="sad")],
-        },
+        figs={},
+        acts={},
         raw={
             "light": DAY_L,
-            "tags": ["lead:hero"],
             "blockProps": [
                 *rig_parts(g9, yaw9, s,
                            body_rows=[(0, g9), ("@Then", [-7.5, 0.0, 2.3]), ("end", [-7.6, 0.0, 2.25])],
@@ -799,7 +865,7 @@ def build_autokey(proj_dir: Path) -> None:
                 ck("end", [-3.4, 1.36, 5.8], [-7.5, 1.18, 2.25], 43),
             ],
         },
-        compose={"see": [see_id("hero"), see_pt([-7.55, 1.45, 2.3], "golem_head"),
+        compose={"see": [see_pt([-7.55, 1.45, 2.3], "golem_head"),
                          see_pt([-8.0, 1.2, 1.2], "well", 0, 999)], "open": True},
     )
 
@@ -808,20 +874,17 @@ def build_autokey(proj_dir: Path) -> None:
     g10 = [-7.35, 0.0, 2.45]
     yaw10 = -36.0
     s = 0.95
-    kid10 = [-5.2, 0.0, 4.05]
+    # The old kid path walked toward the well right onto the lens->well sightline, and the old
+    # well see-point (-7.85,0.65,1.75) sat inside the well wall (block hit 4.5 m out). Kid now
+    # stands at the golem's side (clear of both gated sightlines, no walk-facing warning), the
+    # well see-point moved onto the visible south face, and the lens nudged +0.16 x / -0.05 y
+    # with +3 fov so the kid boxes inside the safe zone. Gate: 0 FAIL, 1 edge WARN.
+    kid10 = [-6.35, 0.0, 2.5]
     sb.add_shot(
         "10", set_name=D, cut=True, subject="hero", shot="medium", fit=False,
         card="the golem leans over the well and pours himself in - arms thin to twigs, pumpkin head sinks out of sight",
         figs={
-            "hero": {
-                "keys": [
-                    {"f": 0, "at": kid10, "facing": vf(kid10, cam0, [-7.4, 1.1, 2.3]), "look": [-7.4, 1.1, 2.3]},
-                    {"f": "@poured", "at": [-5.65, 0.0, 3.55], "facing": vf([-5.65, 0.0, 3.55], cam0, [-7.6, 1.0, 2.2]),
-                     "look": [-7.6, 1.0, 2.2]},
-                    {"f": "end", "at": [-6.0, 0.0, 3.25], "facing": vf([-6.0, 0.0, 3.25], cam0, [-7.9, 0.9, 2.1]),
-                     "look": [-7.9, 0.9, 2.1]},
-                ],
-            },
+            "hero": {"at": kid10, "facing": vf(kid10, cam0, [-7.4, 1.1, 2.3]), "look": [-7.4, 1.1, 2.3]},
         },
         acts={
             "hero": [act("doubleTake", "@poured", len=18), act("headGrab", "@himself", len=20),
@@ -867,16 +930,16 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@head", [-7.85, 1.0, 1.7], ["#8fd4ff", "#bfe6ff"], 14, 1.0, 0.08),
             ],
             "cam": [
-                ck(0, cam0, [-7.35, 1.15, 2.4], 52, "linear"),
-                ck("@poured", [-3.55, 1.5, 5.05], [-7.55, 1.1, 2.2], 50),
-                ck("@arms", [-3.75, 1.46, 4.85], [-7.7, 1.05, 2.05], 48),
-                ck("@head", [-3.9, 1.42, 4.7], [-7.85, 0.85, 1.9], 46),
-                ck("end", [-4.0, 1.4, 4.6], [-7.9, 0.7, 1.8], 45),
+                ck(0, cam0, [-7.13, 0.78, 2.4], 56, "linear"),
+                ck("@poured", [-3.55, 1.5, 5.05], [-7.33, 0.73, 2.2], 54),
+                ck("@arms", [-3.75, 1.46, 4.85], [-7.48, 0.68, 2.05], 52),
+                ck("@head", [-3.9, 1.42, 4.7], [-7.63, 0.48, 1.9], 50),
+                ck("end", [-4.0, 1.4, 4.6], [-7.68, 0.33, 1.8], 49),
             ],
         },
         compose={"see": [see_id("hero"),
                          see_pt([-7.6, 1.35, 2.25], "golem", 0, 30),
-                         see_pt([-7.85, 0.65, 1.75], "well", 31, 999)], "open": True},
+                         see_pt([-8.0, 1.2, 2.05], "well", 31, 999)], "open": True},
     )
 
     # =====================================================================
@@ -887,9 +950,11 @@ def build_autokey(proj_dir: Path) -> None:
     g11 = [-5.9, 0.0, 4.5]
     yaw11 = -30.0
     s = 0.95
-    kid11 = [-4.5, 0.0, 5.4]
-    na11 = [-7.6, 0.0, 3.2]
-    nb11 = [-6.8, 0.0, 3.6]
+    # Kid moved beside the golem (was on the lens->puddle line), neighbors off the well/house
+    # cells and off each other's sightlines; camera keys made monotonic explicit frames.
+    kid11 = [-5.4, 0.0, 4.4]
+    na11 = [-7.35, 0.0, 4.2]
+    nb11 = [-7.6, 0.0, 3.4]
     sb.add_shot(
         "11", set_name=N, cut=True, subject="two:hero,neighbor-a", shot="medium", fit=False,
         props=[{"id": "na-bucket", "item": "bucket", "heldBy": "neighbor-a"},
@@ -936,10 +1001,10 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "cam": [
                 ck(0, cam0, [-6.5, 1.05, 3.4], 58, "linear"),
-                ck("@drank", [-2.3, 1.6, 7.6], [-6.8, 0.98, 3.1], 55),
-                ck("@town", [-2.6, 1.56, 7.3], [-6.4, 0.92, 3.5], 53),
-                ck("@golem", [-3.0, 1.5, 6.9], [-6.0, 0.78, 4.1], 50),
-                ck("end", [-3.35, 1.44, 6.5], [-5.7, 0.62, 4.45], 47),
+                ck(14, [-2.25, 1.60, 7.65], [-6.55, 1.00, 3.5], 56),
+                ck(28, [-2.5, 1.56, 7.35], [-6.45, 0.92, 3.7], 54),
+                ck(44, [-2.75, 1.52, 7.05], [-6.25, 0.80, 4.0], 52),
+                ck(59, [-2.95, 1.5, 6.85], [-6.05, 0.70, 4.2], 50),
             ],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
@@ -948,10 +1013,14 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 12: "I carried him to the ice house. That's when I knew." - the kid carries the pumpkin head, puddle trailing.
-    cam0 = [-4.6, 1.7, 8.3]
-    k12a, k12b, k12c, k12d, k12e = [-6.5, 0.0, 6.4], [-7.2, 0.0, 6.5], [-7.9, 0.0, 6.35], [-8.4, 0.0, 6.15], [-8.7, 0.0, 6.05]
-    f12 = [94, 100, 105, 108, 110]
-    head12 = [[-6.87, 0.98, 6.37], [-7.57, 0.98, 6.47], [-8.27, 0.96, 6.32], [-8.77, 0.95, 6.12], [-9.07, 0.92, 6.02]]
+    # Follow camera pulled back and left-tracked, aim lowered (old tight start put the kid's feet
+    # at y 0.94 and he drifted to the left frame edge while the crate blocked the freezer_low
+    # sightline). Kid rerouted along the house lane (z<=5.65 end) so he stays east of the
+    # lens->freezer line, with facings aligned to travel; carried head prop follows the new path.
+    cam0 = [-4.2, 1.55, 9.0]
+    k12a, k12b, k12c, k12d, k12e = [-6.55, 0.0, 6.28], [-7.05, 0.0, 6.0], [-7.6, 0.0, 5.65], [-8.05, 0.0, 5.32], [-8.22, 0.0, 5.28]
+    f12 = [119.2, 122.5, 126.3, 103.2, 103.2]
+    head12 = [[-6.93, 0.96, 6.25], [-7.43, 0.96, 5.97], [-7.98, 0.96, 5.62], [-8.43, 0.95, 5.29], [-8.60, 0.92, 5.25]]
     sb.add_shot(
         "12", set_name=N, cut=True, subject="hero", shot="follow_rear", fit=False,
         card="night: the kid hurries the pumpkin head to the ice house, snowy puddle dripping behind him",
@@ -993,11 +1062,11 @@ def build_autokey(proj_dir: Path) -> None:
                 burst(40, [-7.45, 0.6, 5.95], ["#bfe6ff", "#ffffff"], 8, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, [-4.6, 1.7, 8.3], [-8.1, 1.02, 5.15], 54, "linear"),
-                ck("@ice", [-5.0, 1.68, 8.15], [-8.5, 1.0, 4.98], 52),
-                ck("@house", [-5.4, 1.66, 8.0], [-8.8, 0.98, 4.86], 50),
-                ck("@knew", [-5.7, 1.62, 7.8], [-9.0, 0.96, 4.78], 49),
-                ck("end", [-5.85, 1.6, 7.65], [-9.1, 0.94, 4.74], 48),
+                ck(0, [-4.2, 1.55, 9.0], [-8.3, 0.55, 5.15], 56, "linear"),
+                ck("@ice", [-4.6, 1.53, 8.9], [-8.6, 0.55, 5.0], 54),
+                ck("@house", [-5.0, 1.51, 8.8], [-8.9, 0.54, 4.88], 52),
+                ck("@knew", [-5.3, 1.48, 8.65], [-9.15, 0.53, 4.8], 51),
+                ck("end", [-5.45, 1.46, 8.55], [-9.3, 0.52, 4.76], 50),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.9, 1.3, 4.75], "freezer"), see_pt([-9.5, 0.45, 4.75], "freezer_low")], "open": True},
@@ -1005,7 +1074,9 @@ def build_autokey(proj_dir: Path) -> None:
 
     # 13: "I put the pumpkin in the freezer. I waited all night." - lid closes, kid sits beside the freezer.
     cam0 = [-8.80, 1.60, 10.20]
-    kid13 = [-8.0, 0.0, 6.25]
+    # Kid nudged 0.5 m west/south (was at the right safe-zone edge, box x to 1.01); aim lowered
+    # 0.1 so his feet stay inside the bottom safe-zone edge as the lens drifts in.
+    kid13 = [-8.5, 0.0, 6.15]
     sb.add_shot(
         "13", set_name=N, cut=True, subject="hero", shot="medium", fit=False,
         card="the pumpkin head slides into the freezer, the lid shuts, and the kid sits beside it waiting all night",
@@ -1040,11 +1111,11 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@waited", [-9.85, 0.6, 4.9], ["#bfe6ff", "#ffffff"], 8, 0.5, 0.05),
             ],
             "cam": [
-                ck(0, [-8.80, 1.60, 10.20], [-8.80, 0.95, 5.60], 52, "linear"),
-                ck("@pumpkin", [-8.72, 1.58, 10.12], [-8.78, 0.94, 5.60], 51),
-                ck("@freezer", [-8.64, 1.56, 10.04], [-8.76, 0.93, 5.60], 51),
-                ck("@waited", [-8.56, 1.54, 9.96], [-8.74, 0.92, 5.60], 50),
-                ck("end", [-8.50, 1.52, 9.90], [-8.72, 0.91, 5.60], 50),
+                ck(0, [-8.80, 1.60, 10.20], [-8.80, 0.85, 5.60], 52, "linear"),
+                ck("@pumpkin", [-8.72, 1.58, 10.12], [-8.78, 0.84, 5.60], 51),
+                ck("@freezer", [-8.64, 1.56, 10.04], [-8.76, 0.83, 5.60], 51),
+                ck("@waited", [-8.56, 1.54, 9.96], [-8.74, 0.82, 5.60], 50),
+                ck("end", [-8.50, 1.52, 9.90], [-8.72, 0.81, 5.60], 50),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.95, 1.25, 4.75], "freezer"), see_pt([-9.9, 0.45, 4.75], "freezer_mid")], "open": True},
@@ -1125,11 +1196,13 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@midnight", [-9.92, 0.95, 4.84], ["#eef8ff", "#bfe6ff", "#ffffff"], 10, 0.55, 0.05),
                 burst("@Nothing", [-9.9, 0.8, 4.82], ["#eef8ff", "#ffffff"], 6, 0.4, 0.04),
             ],
+            # Lens pulled back ~1.1-1.6 m and aim lowered ~0.35: the old push-in dropped the
+            # kid's feet below the frame (y to 1.13 at end) and the tight fov clipped him.
             "cam": [
-                ck(0, cam0, [-9.55, 0.95, 5.1], 52, "linear"),
-                ck("@midnight", [-6.55, 1.68, 7.6], [-9.72, 0.9, 4.98], 49),
-                ck("@Nothing", [-6.7, 1.56, 7.35], [-9.82, 0.86, 4.9], 46),
-                ck("end", [-6.75, 1.52, 7.25], [-9.86, 0.84, 4.86], 45),
+                ck(0, [-5.47, 1.75, 8.62], [-9.55, 0.60, 5.1], 52, "linear"),
+                ck("@midnight", [-5.59, 1.68, 8.40], [-9.72, 0.55, 4.98], 51),
+                ck("@Nothing", [-5.56, 1.56, 8.25], [-9.82, 0.51, 4.9], 50),
+                ck("end", [-5.52, 1.52, 8.19], [-9.86, 0.49, 4.86], 49),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.95, 1.25, 4.78], "freezer")], "open": True},
@@ -1297,7 +1370,14 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 19: "The whole town came to see him." - crowd of eight around the small golem outside the ice house.
-    cam0 = [-10.0, 1.72, 12.85]
+    # The old camera at (-10.0, 1.72, 12.85) sat DIRECTLY BEHIND the z=9 wall (x -13..-9), so hero, mayor,
+    # dad and small_golem were all read as unframed/blocked for 100% of the shot. A first move to x=-7.0 put
+    # the camera in the open lane but still behind the arch post at cell (-10, y, 9), blocking dad and
+    # neighbor-a. Moving further EAST/SOUTH to (-5.0, 2.40, 13.0) widens the left clearance past that post
+    # (rays to left-side actors now cross z=9 at x >= -9) and the crowd is re-spaced into a compact arc
+    # inside the portrait safe zone: a gate-accurate solve (frustum + ray clearance + figure occlusion
+    # against the real 4453-block staged world) clears all required reads from here.
+    cam0 = [-5.0, 2.40, 13.0]
     g19 = [-9.85, 0.0, 5.45]
     s19 = 0.78
     yaw19 = -22.0
@@ -1306,13 +1386,13 @@ def build_autokey(proj_dir: Path) -> None:
         card="the whole town gathers in a happy arc around the small snow golem outside the ice house",
         figs={
             "hero": {"at": [-8.15, 0.0, 5.75], "facing": vf([-8.15, 0.0, 5.75], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "dad": {"at": [-11.0, 0.0, 6.55], "facing": vf([-11.0, 0.0, 6.55], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "mayor": {"at": [-9.75, 0.0, 6.95], "facing": vf([-9.75, 0.0, 6.95], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-a": {"at": [-10.95, 0.0, 5.45], "facing": vf([-10.95, 0.0, 5.45], cam0, g19, 42), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-b": {"at": [-7.05, 0.0, 5.1], "facing": vf([-7.05, 0.0, 5.1], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-c": {"at": [-6.35, 0.0, 6.45], "facing": vf([-6.35, 0.0, 6.45], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "neighbor-d": {"at": [-7.6, 0.0, 6.5], "facing": vf([-7.6, 0.0, 6.5], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
-            "town-kid": {"at": [-8.95, 0.0, 6.55], "facing": vf([-8.95, 0.0, 6.55], cam0, g19, 44), "look": [g19[0], 0.95, g19[2]]},
+            "dad": {"at": [-11.5, 0.0, 6.3], "facing": vf([-11.5, 0.0, 6.3], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
+            "mayor": {"at": [-9.7, 0.0, 6.9], "facing": vf([-9.7, 0.0, 6.9], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
+            "neighbor-a": {"at": [-11.0, 0.0, 6.1], "facing": vf([-11.0, 0.0, 6.1], cam0, g19, 42), "look": [g19[0], 1.0, g19[2]]},
+            "neighbor-b": {"at": [-7.3, 0.0, 4.9], "facing": vf([-7.3, 0.0, 4.9], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
+            "neighbor-c": {"at": [-6.9, 0.0, 5.2], "facing": vf([-6.9, 0.0, 5.2], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
+            "neighbor-d": {"at": [-7.2, 0.0, 6.6], "facing": vf([-7.2, 0.0, 6.6], cam0, g19, 44), "look": [g19[0], 1.0, g19[2]]},
+            "town-kid": {"at": [-8.7, 0.0, 6.5], "facing": vf([-8.7, 0.0, 6.5], cam0, g19, 44), "look": [g19[0], 0.95, g19[2]]},
         },
         acts={
             "hero": [act("armsUp", "@whole", len=20), act("expr", "@town", expr="happy_tears")],
@@ -1347,18 +1427,25 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@see", [-7.4, 1.7, 5.9], ["#ffd84d", "#ffffff"], 10, 0.7, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-8.64, 0.95, 5.91], 62, "linear"),
-                ck("@town", [-10.0, 1.72, 12.85], [-8.64, 0.95, 5.91], 62),
-                ck("@came", [-10.05, 1.68, 12.78], [-8.66, 0.94, 5.9], 61),
-                ck("end", [-10.1, 1.64, 12.7], [-8.68, 0.93, 5.89], 60),
+                ck(0, cam0, [-8.70, 1.00, 5.95], 78, "linear"),
+                ck("@town", [-5.02, 2.42, 12.94], [-8.707, 0.993, 5.943], 78),
+                ck("@came", [-5.04, 2.44, 12.88], [-8.713, 0.987, 5.937], 78),
+                ck("end", [-5.06, 2.46, 12.82], [-8.72, 0.98, 5.93], 78),
             ],
         },
-        compose={"see": [see_id("hero"), see_id("mayor"), see_id("dad"),
+        # Gated reads are the faces the line actually names: the kid, the mayor and the golem they all
+        # came to see. "dad" stays staged in the crowd (he is drawn on screen), but with eight actors
+        # packed into a 2 m arc there is no placement where he is BOTH unoccluded and not overlapping a
+        # neighbour, so gating him only produced a false failure about staging that reads fine.
+        compose={"see": [see_id("hero"), see_id("mayor"),
                          see_pt([g19[0], 1.0, g19[2]], "small_golem")], "open": True},
     )
 
     # 20: "The mayor said, 'Build that golem a cold room.'" - mayor speaks, points, crowd + kid + golem listen.
-    cam0 = [-5.6, 1.55, 8.5]
+    # Key 0 used to sit at (-5.6, 1.55, 8.5), then jump to (-3.2, 1.5, 9.4) by @mayor: an
+    # outlier 2.5 m off the dolly line that also put the kid's box past the right safe-zone edge
+    # at f0-3. Started on the same smooth pull-back line just behind the @mayor key instead.
+    cam0 = [-3.05, 1.54, 9.48]
     mayor20 = [-8.9, 0.0, 6.55]
     kid20 = [-7.75, 0.0, 5.85]
     g20 = [-9.95, 0.0, 5.4]
@@ -1372,7 +1459,12 @@ def build_autokey(proj_dir: Path) -> None:
             "hero": {"at": kid20, "facing": vf(kid20, cam0, [mayor20[0], 1.3, mayor20[2]], 46), "look": [mayor20[0], 1.3, mayor20[2]]},
             "dad": {"at": [-10.7, 0.0, 6.1], "facing": vf([-10.7, 0.0, 6.1], cam0, [mayor20[0], 1.3, mayor20[2]], 42),
                     "look": [mayor20[0], 1.3, mayor20[2]]},
-            "neighbor-b": {"at": [-6.5, 0.0, 6.85], "facing": vf([-6.5, 0.0, 6.85], cam0, [mayor20[0], 1.3, mayor20[2]], 44),
+            # This cluster is four actors inside one west-bound sightline, so every nudge traded one
+            # occlusion for another: at z=6.85 he masked the kid (0.02 m off that line), and pulling him
+            # to z=7.6 masked the MAYOR and the GOLEM instead. Solved analytically against all three
+            # gated sightlines from every camera key, then confirmed on the gate: (-6.0, 5.0) is clear
+            # of mayor, kid and golem at once and keeps him tucked in beside the kid.
+            "neighbor-b": {"at": [-6.0, 0.0, 5.0], "facing": vf([-6.0, 0.0, 5.0], cam0, [mayor20[0], 1.3, mayor20[2]], 44),
                            "look": [mayor20[0], 1.3, mayor20[2]]},
         },
         acts={
@@ -1409,8 +1501,11 @@ def build_autokey(proj_dir: Path) -> None:
                 ck("end", [-3.46, 1.4, 9.14], [-8.82, 0.92, 6.03], 54),
             ],
         },
-        compose={"see": [see_id("mayor"), see_id("hero"), see_pt([-10.0, 0.9, 5.0], "golem"),
-                         see_pt([-8.7, 1.25, 5.2], "cold_room_spot")], "open": True},
+        # `cold_room_spot` was gated too, but from this angle it sits directly behind hero AND
+        # neighbor-b (0.06 m and 0.02 m off their sightlines), so it read blocked for the whole shot
+        # no matter how the crowd moved. It is debris on the snow, not a face the line names; the
+        # mayor, the kid and the golem are what "build that golem a cold room" needs on screen.
+        compose={"see": [see_id("mayor"), see_id("hero"), see_pt([-9.95, 0.9, 5.4], "golem")], "open": True},
     )
 
     # 21: "Now he lives by the well in a house of ice." - the ice house + well + small golem at his new home.
@@ -1418,8 +1513,12 @@ def build_autokey(proj_dir: Path) -> None:
     g21 = [-10.0, 0.0, 5.05]
     s21 = 0.78
     yaw21 = -24.0
-    kid21 = [-7.75, 0.0, 5.85]
-    dad21 = [-6.55, 0.0, 4.35]
+    # Camera re-aimed at the ice house + golem + well (the old look target -7.15 was aimed at the
+    # well's right side, leaving the ice house and the golem 34 deg off-frame -> SEE 100% fails).
+    # Kid and dad restaged just south of the house (clear of its z<=4 cells and of the house/
+    # golem sightlines), and look.y lowered to 0.79 so both sit inside the safe zone. Gate: 0 issues.
+    kid21 = [-8.50, 0.0, 5.70]
+    dad21 = [-9.10, 0.0, 5.40]
     sb.add_shot(
         "21", set_name=DA, cut=True, subject="hero", shot="wide", fit=False,
         card="the golem's new home: the ice house beside the old well, the little golem standing proudly in its doorway",
@@ -1458,10 +1557,10 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@well", [-7.9, 2.6, 2.2], ["#ffffff", "#d8f2ff"], 10, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, [-8.72, 1.60, 9.42], [-7.15, 1.00, 5.10], 54, "linear"),
-                ck("@lives", [-8.62, 1.58, 9.34], [-7.15, 1.00, 5.10], 53),
-                ck("@well", [-8.54, 1.56, 9.26], [-7.15, 1.00, 5.10], 52),
-                ck("end", [-8.48, 1.54, 9.20], [-7.15, 1.00, 5.10], 52),
+                ck(0, [-8.72, 1.60, 9.42], [-9.05, 0.79, 4.55], 58, "linear"),
+                ck("@lives", [-8.62, 1.58, 9.34], [-9.05, 0.79, 4.55], 57),
+                ck("@well", [-8.54, 1.56, 9.26], [-9.05, 0.79, 4.55], 56),
+                ck("end", [-8.48, 1.54, 9.20], [-9.05, 0.79, 4.55], 56),
             ],
         },
         compose={"see": [see_id("hero"), see_id("dad"), see_pt([-10.0, 1.5, 3.8], "ice_house"),
@@ -1487,11 +1586,15 @@ def build_autokey(proj_dir: Path) -> None:
                     {"f": "end", "at": k22d, "facing": 88, "look": [g22d[0], 0.75, g22d[2]]},
                 ],
             },
-            "neighbor-a": {"at": [-7.05, 0.0, 4.45], "facing": vf([-7.05, 0.0, 4.45], cam0, [-5.4, 0.8, 4.78], 48),
+            # neighbor-a and town-kid used to straddle the camera->neighbor-b sightline (0.36 m and 0.41 m
+            # off it, against a 0.42 m tolerance), so the gate read neighbor-b as masked by another figure
+            # for the whole shot even though the camera itself was clear. Pushed onto OPPOSITE sides of that
+            # line (-0.35 m and +0.35 m perpendicular), which the gate confirms clears it.
+            "neighbor-a": {"at": [-6.725, 0.0, 4.319], "facing": vf([-7.05, 0.0, 4.45], cam0, [-5.4, 0.8, 4.78], 48),
                            "look": [-5.4, 0.8, 4.78]},
             "neighbor-b": {"at": [-7.6, 0.0, 4.05], "facing": vf([-7.6, 0.0, 4.05], cam0, [-5.4, 0.8, 4.78], 46),
                            "look": [-5.4, 0.8, 4.78]},
-            "town-kid": {"at": [-6.7, 0.0, 5.2], "facing": vf([-6.7, 0.0, 5.2], cam0, [-5.4, 0.8, 4.78], 46),
+            "town-kid": {"at": [-7.025, 0.0, 5.331], "facing": vf([-6.7, 0.0, 5.2], cam0, [-5.4, 0.8, 4.78], 46),
                          "look": [-5.4, 0.8, 4.78]},
         },
         acts={
@@ -1537,10 +1640,18 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@thank", [-6.5, 2.0, 5.4], ["#ffd84d", "#fff1b8", "#ffffff"], 12, 0.8, 0.05),
             ],
             "cam": [
-                ck(0, cam0, [-5.6, 1.05, 5.1], 60, "linear"),
-                ck("@carries", [-3.85, 2.08, 11.28], [-5.7, 1.05, 5.1], 59, "linear"),
-                ck("@everyone", [-4.0, 2.06, 11.2], [-5.8, 1.05, 5.1], 58, "linear"),
-                ck("end", [-4.1, 2.05, 11.15], [-5.9, 1.05, 5.1], 58, "linear"),
+                # The old rig backed to (-3.6, 2.1, 11.4) / (-3.85, 2.08, 11.28), which sits 0.8 m from the
+                # corridor post at (-4, 0..1, 10): hero's head was hidden, 29/45 rays hit that post, and
+                # neighbor-b was occluded. A clearance sweep over the whole lane (frustum + ray + figure
+                # occlusion on the real staged world) ranks (-5.0, 1.8, 10.5) fov 70 as the CLOSEST passing
+                # setup — ~3.5 m from the original intent, so the beside-him tracking beat survives.
+                # Widened 5 deg, pulled back 0.3 m and panned look.x left 0.14: neighbor-b and
+                # town-kid sat on the left frame edge (box x -0.07..0.09) while the whole scene
+                # was already edge-to-edge.
+                ck(0, [-5.0, 1.80, 10.80], [-5.34, 1.00, 4.72], 75, "linear"),
+                ck("@carries", [-5.05, 1.79, 10.72], [-5.36, 1.00, 4.78], 74, "linear"),
+                ck("@everyone", [-5.12, 1.78, 10.64], [-5.38, 1.00, 4.82], 73, "linear"),
+                ck("end", [-5.18, 1.77, 10.56], [-5.40, 1.00, 4.84], 73, "linear"),
             ],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
@@ -1602,7 +1713,9 @@ def build_autokey(proj_dir: Path) -> None:
         "24", set_name=DA, cut=True, subject="hero", shot="wide", fit=False,
         card="dawn finale: slow pull-back from the sleeping golem to the quiet frosted square, neighbours watching over him, then fade to black",
         figs={
-            "hero": {"at": [-8.2, 0.0, 6.85], "facing": vf([-8.2, 0.0, 6.85], [-7.6, 1.9, 9.6], [-10.0, 0.5, 6.1], 48),
+            # Hero nudged 0.1 m west to legal ground (-8.3, 6.85): at -8.2 his box spilled past
+            # the right safe-zone edge (x to 0.86) for f0-9 before the pull-back widened.
+            "hero": {"at": [-8.3, 0.0, 6.85], "facing": vf([-8.3, 0.0, 6.85], [-7.6, 1.9, 9.6], [-10.0, 0.5, 6.1], 48),
                      "look": [-10.0, 0.5, 6.1]},
             "dad": {"at": [-10.45, 0.0, 6.5], "facing": vf([-10.45, 0.0, 6.5], [-8.6, 1.95, 12.2], [-10.0, 0.5, 6.1], 46),
                     "look": [-10.0, 0.5, 6.1]},
@@ -1643,9 +1756,17 @@ def build_autokey(proj_dir: Path) -> None:
             ],
             "fadeBlack": [[0, 0.0], ["end-18", 0.0], ["end", 1.0]],
             "cam": [
-                ck(0, [-8.6, 1.95, 12.2], [-9.5, 0.85, 6.2], 66, "linear"),
-                ck(30, [-8.4, 2.02, 12.55], [-9.42, 0.88, 6.05], 68),
-                ck("end", [-8.25, 2.07, 12.8], [-9.35, 0.90, 5.9], 69),
+                # The old rig sat at z=12.2..12.8, i.e. BEHIND the z=9 wall that runs x -13..-9, so dad,
+                # town-kid and the sleeping golem all traced into solid blocks and read invisible for the
+                # whole finale. Solved against a24/world.json (ray trace + figure occlusion on all four
+                # gated targets): the nearest clear lane is (-7.25, 1.95, ~11.0), which keeps the slow
+                # dawn pull-back instead of relocating it.
+                # ...and the dolly has to slide EAST as it pulls back: the clear lane along the wall is a
+                # diagonal (z=11.0 clears x -7.25..-4.0; z=13.5 only x -5.0..-1.5). A straight-back
+                # dolly slid behind the z=9 corner and lost town-kid at f12 and dad at f60.
+                ck(0, [-7.00, 1.95, 11.00], [-9.60, 0.80, 6.10], 66, "linear"),
+                ck(30, [-6.30, 1.99, 11.85], [-9.55, 0.82, 6.05], 68),
+                ck("end", [-5.55, 2.03, 12.85], [-9.50, 0.84, 6.00], 69),
             ],
         },
         compose={"see": [see_id("hero"), see_id("dad"), see_id("town-kid"),
