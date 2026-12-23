@@ -519,7 +519,7 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@smash", [3.25, 0.12, 5.6], DUST, n=14, speed=0.8),
                 burst("@smash + 22", [3.25, 0.12, 5.6], DUST, n=12, speed=0.7),
             ],
-            "shake": {"f": "@smash", "len": 10, "amp": 0.09},
+            "shake": [{"f": "@smash", "len": 10, "amp": 0.09}],
             "cam": [
                 cam_key(0, [4.95, 1.18, 7.7], [3.25, 1.78, 5.0], 54),
                 cam_key(20, [4.85, 1.16, 7.55], [3.25, 1.76, 5.0], 52),
@@ -1152,7 +1152,7 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@stepped", [2.65, 0.1, 7.8], DUST, n=10, speed=0.7),
                 burst("@cage", [2.5, 0.1, 6.2], DUST, n=12, speed=0.7),
             ],
-            "shake": {"f": "@stepped", "len": 8, "amp": 0.06},
+            "shake": [{"f": "@stepped", "len": 8, "amp": 0.06}],
             "cam": [
                 cam_key(0, [2.49, 1.25, -1.93], [1.98, 1.2, 5.45], 62),
                 cam_key(16, [2.87, 1.25, -2.15], [1.85, 1.2, 4.24], 62),
