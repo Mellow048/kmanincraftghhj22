@@ -166,7 +166,16 @@ export const compileSet = (setRaw: unknown, m: McManifest, cfg: McConfig = loadM
       const it = items[p.item];
       if (!it) throw new Error(`prop "${p.id}": unknown item ${p.item}`);
       if (it.blockModel) out.model = blockModel(p.item, it.blockModel, 0, 0, `prop "${p.id}"`);
-      else if (it.layers?.length) { out.sprite = it.layers[0]; texKeys.add(it.layers[0]); }
+      else if (it.layers?.length) {
+        // Potion items list the tinted potion_overlay first and the bottle/base sprite last; the
+        // overlay alone is a pale liquid mask, so prefer the first non-overlay layer (bottle/base).
+        // Keep the overlay as a second sprite layer so the liquid inside the bottle still draws
+        // (a weakness potion's grey contents, a healing potion's red, ...) instead of an empty glass.
+        const overlay = it.layers.find((l) => l.endsWith("potion_overlay"));
+        const spr = it.layers.find((l) => !l.endsWith("potion_overlay")) ?? it.layers[0];
+        out.sprite = spr; texKeys.add(spr);
+        if (overlay) { out.spriteOverlay = overlay; texKeys.add(overlay); }
+      }
       else throw new Error(`prop "${p.id}": item ${p.item} has no sprite or block model (special renderer: not drawable)`);
     }
     return out;

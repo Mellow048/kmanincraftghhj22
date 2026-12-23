@@ -2523,6 +2523,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           dark = '#392937',
           gold = '#ffb732',
           c = d.color;
+        if (addItemSprite(g, k)) {
+          if (valid(d.size)) g.scale.fromArray(d.size);
+          else if (Number.isFinite(d.size)) g.scale.setScalar(d.size);
+          return;
+        }
         if (k.includes('chest')) {
           b(0, 0.39, 0, 1.12, 0.76, 0.82, c || '#b85d1d');
           for (let y of [0.06, 0.51, 0.77]) b(0, y, 0, 1.17, 0.065, 0.87, dark);
@@ -2589,6 +2594,58 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       // Real Minecraft entity/skin texture loader (embedded data URI -> HTTP /mc-assets -> null fallback)
       const _entTexCache = new Map();
       const _entImgCache = new Map();
+      const _itemTexCache = new Map();
+      function itemSpriteUrl(kind) {
+        const base = String(kind || '').replace(/^item\//, '').replace(/-/g, '_').toLowerCase();
+        if (!/^[a-z0-9_]+$/.test(base)) return null;
+        const pre = window.__PRELOADED_PROJECT__?.textures || {};
+        if (pre['item/' + base]) return pre['item/' + base];
+        if (/^https?:/.test(location.protocol)) return '/mc-assets/vanilla/1.21.10/textures/item/' + base + '.png';
+        return null;
+      }
+      function addItemSprite(g, kind) {
+        const url = itemSpriteUrl(kind);
+        if (!url) return false;
+        const base = String(kind).replace(/^item\//, '').replace(/-/g, '_').toLowerCase();
+        // potion items: bottle base + grayscale liquid mask (`potion_overlay`) composited into one sprite so the
+        // potion's contents (e.g. grey weakness liquid) actually show inside the glass.
+        const ovUrl = /(^|_)potion$/.test(base) ? itemSpriteUrl('potion_overlay') : null;
+        const key = 'itemtex:' + base + (ovUrl ? '+ov' : '');
+        let tex = _itemTexCache.get(key);
+        if (!tex) {
+          if (ovUrl) {
+            const cv = document.createElement('canvas');
+            cv.width = 16; cv.height = 16;
+            tex = crisp(new T.CanvasTexture(cv));
+            _itemTexCache.set(key, tex);
+            Promise.all([url, ovUrl].map((u) => new Promise((res) => {
+              const im = new Image();
+              im.crossOrigin = 'anonymous';
+              im.onload = () => res(im);
+              im.onerror = () => res(null);
+              im.src = u;
+            }))).then(([bIm, oIm]) => {
+              if (!bIm && !oIm) return;
+              const iw = (bIm || oIm).naturalWidth || 16, ih = (bIm || oIm).naturalHeight || 16;
+              if (cv.width !== iw || cv.height !== ih) { cv.width = iw; cv.height = ih; }
+              const c = cv.getContext('2d');
+              c.imageSmoothingEnabled = false;
+              c.clearRect(0, 0, iw, ih);
+              if (bIm) c.drawImage(bIm, 0, 0, iw, ih);
+              if (oIm) c.drawImage(oIm, 0, 0, iw, ih);
+              tex.needsUpdate = true;
+              dirty = true;
+            });
+          } else {
+            tex = crisp(new T.TextureLoader().load(url, () => { dirty = true; }, undefined, () => {}));
+            _itemTexCache.set(key, tex);
+          }
+        }
+        const sp = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.35, toneMapped: false }));
+        sp.scale.set(1.0, 1.0, 1.0);
+        g.add(sp);
+        return true;
+      }
       function _entityTexUrl(key) {
         const pre = window.__PRELOADED_PROJECT__?.entityTextures || {};
         if (pre[key]) return pre[key];
@@ -2894,7 +2951,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           const item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
           if (j.itemAnchor && item !== r.item) {
             j.itemAnchor.clear();
-            if (item) propModel(j.itemAnchor, { kind: item, size: 0.65 });
+            if (item) {
+              const ig = new T.Group();
+              propModel(ig, { kind: item, size: 0.65 });
+              j.itemAnchor.add(ig);
+            }
             r.item = item;
           }
           return;
@@ -3127,7 +3188,11 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         let item = s.held[d.id]?.filter((a) => a.f <= f).at(-1)?.item;
         if (j.itemAnchor && item !== r.item) {
           j.itemAnchor.clear();
-          if (item) propModel(j.itemAnchor, { kind: item, size: 0.74 });
+          if (item) {
+            const ig = new T.Group();
+            propModel(ig, { kind: item, size: 0.74 });
+            j.itemAnchor.add(ig);
+          }
           r.item = item;
         }
       }
@@ -4454,19 +4519,23 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               mix(land[1], target.y + 1.0, u) + (pk.height || 0.7) * 4 * u * (1 - u),
               mix(land[2], target.z, u),
             );
-          } else if (sp.toss && f >= f0 && f < f0 + 12) {
-            const u = clamp((f - f0) / 12, 0, 1);
-            it.root.visible = true;
+          } else if (sp.toss && f >= f0 && f < f0 + (Number(sp.toss) > 0 ? Number(sp.toss) : 12)) {
+            const T = Number(sp.toss) > 0 ? Number(sp.toss) : 12;
+            const arc = Number.isFinite(Number(sp.arc)) ? Number(sp.arc) : 0.65;
+            const u = clamp((f - f0) / T, 0, 1);
+            it.root.visible = !(sp.until !== undefined && f >= sp.until);
             it.root.position.set(
               mix(from[0], land[0], u),
-              mix(from[1], land[1], u) + 0.65 * 4 * u * (1 - u),
+              mix(from[1], land[1], u) + arc * 4 * u * (1 - u),
               mix(from[2], land[2], u),
             );
+            it.root.rotation.y = (f - f0) * 0.25 * (Number(sp.spin) || 0);
           } else if (sp.toss && f < f0) {
             it.root.visible = false;
           } else {
-            it.root.visible = true;
+            it.root.visible = !(sp.until !== undefined && f >= sp.until);
             it.root.position.fromArray(land);
+            it.root.rotation.y = f * 0.06 * (Number(sp.spin) || 0);
           }
         }
         for (const te of fxState.tethers) {

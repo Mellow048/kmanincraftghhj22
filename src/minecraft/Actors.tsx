@@ -42,7 +42,8 @@ const NONE: Prop[] = [];
 /** a prop's object; items have their grip at the origin, blocks their bottom centre. unit = world units per block */
 const propObject = (p: Prop, lw: LoadedWorld, unit: number, held: boolean, hand = 0.85): THREE.Object3D | null => {
   const s = p.scale ?? 1;
-  if (p.sprite) return itemMesh(lw.textures[p.sprite], unit * s * (held ? hand : 0.5), held ? [-6, 2] : [0, 8]);
+  const ov = p.spriteOverlay ? lw.textures[p.spriteOverlay] : undefined;
+  if (p.sprite) return itemMesh(lw.textures[p.sprite], unit * s * (held ? hand : 0.5), held ? [-6, 2] : [0, 8], ov);
   if (p.model) { const g = blockObject(p.model, lw.textures); g.scale.setScalar(unit * s * (held ? 0.4 : 1)); return g; }
   return null;
 };
@@ -54,17 +55,18 @@ const TOOL = /(pickaxe|_axe|sword|shovel|_hoe|stick|rod|bow|trident|mace)$/;
  *  at eye level) */
 const heldObject = (p: Prop, lw: LoadedWorld): { obj: THREE.Object3D | null; grip: HeldGrip } => {
   const s = p.scale ?? 1, name = p.item ?? p.sprite ?? "";
+  const ov = p.spriteOverlay ? lw.textures[p.spriteOverlay] : undefined;
   if (p.sprite) {
-    if (/(bucket|lantern)$/.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.55, [0, 14]), grip: "hang" };
+    if (/(bucket|lantern)$/.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.55, [0, 14], ov), grip: "hang" };
     if (/torch$/.test(name)) {
       // a torch stands UP in the fist, flame on top, kept upright in the world (the "hang" grip), held by the lower
       // stick just in front of the forearm so it never cuts through the arm
-      const o = itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [0, 3]);
+      const o = itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [0, 3], ov);
       o.children[0].position.z = 3.2;
       return { obj: o, grip: "hang" };
     }
-    if (TOOL.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [-6, 2]), grip: "tool" };
-    return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.55, [-6, 2]), grip: "item" };
+    if (TOOL.test(name)) return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.85, [-6, 2], ov), grip: "tool" };
+    return { obj: itemMesh(lw.textures[p.sprite], 16 * s * 0.55, [-6, 2], ov), grip: "item" };
   }
   if (p.model) {
     // bottom centre at the origin -> centred on the grip point below the fist

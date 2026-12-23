@@ -187,8 +187,13 @@ export const itemObject = (id: string, lw: LoadedWorld, worlds: WorldMap, fx: Fx
   const key = `item/${id}`;
   const tex = fx.tex[key] ?? lw.textures[key] ?? Object.values(worlds).map((w) => w.textures[key]).find(Boolean);
   if (tex) {
-    let g = flatCache.get(`${tex.uuid}`);
-    if (!g) { g = itemMesh(tex, 0.5, [0, 8]); flatCache.set(`${tex.uuid}`, g); }
+    // potion overlays: the compiled prop carries the liquid layer key; draw the same grey/coloured contents
+    // in the bottle while it flies (Item.tsx composits it over the base sprite)
+    const ovKey = lw.world.props.find((p) => p.item === id && p.spriteOverlay)?.spriteOverlay;
+    const ovTex = ovKey ? (fx.tex[ovKey] ?? lw.textures[ovKey] ?? Object.values(worlds).map((w) => w.textures[ovKey]).find(Boolean)) : undefined;
+    const cacheKey = `${tex.uuid}:${ovTex?.uuid ?? ""}`;
+    let g = flatCache.get(cacheKey);
+    if (!g) { g = itemMesh(tex, 0.5, [0, 8], ovTex); flatCache.set(cacheKey, g); }
     return { obj: g.clone(), flat: true };
   }
   for (const w of [lw, ...Object.values(worlds)]) {

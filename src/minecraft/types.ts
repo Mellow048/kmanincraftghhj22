@@ -74,6 +74,8 @@ export type CompiledWorld = {
   props: {
     id: string; item?: string; block?: string; at: [number, number, number] | null; heldBy: string | null; facing: number; scale?: number;
     sprite?: string; model?: CBlock;
+    /** second item texture composited over `sprite` (potion liquid overlay: `item/potion_overlay`) */
+    spriteOverlay?: string;
     /** draw the real chest model with a working lid (block: "chest" has no geometry of its own) */
     chest?: boolean; open?: number | [number, number][];
   }[];

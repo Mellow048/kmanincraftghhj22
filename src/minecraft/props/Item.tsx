@@ -2,7 +2,7 @@
 // edges closed with a side quad in that pixel's colour. Size in pixel units (16 = one block); the grip is at y = 0.
 import * as THREE from "three";
 
-export const itemGeometry = (img: HTMLImageElement | ImageBitmap): THREE.BufferGeometry => {
+export const itemGeometry = (img: HTMLImageElement | ImageBitmap | HTMLCanvasElement): THREE.BufferGeometry => {
   const w = img.width, h = img.height;
   const cv = document.createElement("canvas");
   cv.width = w; cv.height = h;
@@ -39,13 +39,39 @@ export const itemGeometry = (img: HTMLImageElement | ImageBitmap): THREE.BufferG
   return geo;
 };
 
+// potion items are two textures: the glass bottle (`base`) and a grayscale liquid mask drawn over it (`overlay`).
+// composite them into one canvas texture (cached per pair) so the liquid shows inside the bottle.
+const compCache = new WeakMap<THREE.Texture, WeakMap<THREE.Texture, THREE.Texture>>();
+const compositeItemTexture = (base: THREE.Texture, overlay: THREE.Texture): THREE.Texture => {
+  let byOverlay = compCache.get(base);
+  if (!byOverlay) { byOverlay = new WeakMap(); compCache.set(base, byOverlay); }
+  const hit = byOverlay.get(overlay);
+  if (hit) return hit;
+  const bi = base.image as (HTMLImageElement | ImageBitmap | HTMLCanvasElement | undefined);
+  const oi = overlay.image as (HTMLImageElement | ImageBitmap | HTMLCanvasElement | undefined);
+  const w = bi?.width || oi?.width || 16, h = bi?.height || oi?.height || 16;
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const g = cv.getContext("2d")!;
+  g.imageSmoothingEnabled = false;
+  if (bi) g.drawImage(bi, 0, 0, w, h);
+  if (oi) g.drawImage(oi, 0, 0, w, h);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.magFilter = base.magFilter; tex.minFilter = base.minFilter; tex.generateMipmaps = base.generateMipmaps;
+  tex.colorSpace = base.colorSpace;
+  tex.needsUpdate = true;
+  byOverlay.set(overlay, tex);
+  return tex;
+};
+
 /** the item as a group whose origin is `grip` (item pixel units: x from the centre, y up from the bottom), size in
  *  the parent's units per 16 px (1 = one block in the world; 16 inside a mob part, which is in pixels) */
-export const itemMesh = (tex: THREE.Texture, sizeBlocks: number, grip: [number, number] = [0, 0]): THREE.Group => {
-  const geo = itemGeometry(tex.image as HTMLImageElement).translate(-grip[0], -grip[1], 0);
-  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide }));
+export const itemMesh = (tex: THREE.Texture, sizeBlocks: number, grip: [number, number] = [0, 0], overlay?: THREE.Texture): THREE.Group => {
+  const useTex = overlay ? compositeItemTexture(tex, overlay) : tex;
+  const geo = itemGeometry(useTex.image as HTMLImageElement).translate(-grip[0], -grip[1], 0);
+  const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ map: useTex, alphaTest: 0.5, side: THREE.DoubleSide }));
   mesh.castShadow = true; mesh.receiveShadow = true;
-  mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+  mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: useTex, alphaTest: 0.5 });
   mesh.scale.setScalar(sizeBlocks / 16);
   const g = new THREE.Group();
   g.add(mesh);

@@ -234,6 +234,55 @@ def collect_embed_textures(files: list[list[str]]) -> tuple[dict[str, str], dict
             w, h = struct.unpack(">II", raw[16:24])
             if w > 0 and h > w and h % w == 0:
                 tex_meta[f"block/{stem}"] = {"frames": h // w}
+
+    # Embed real 1.21.10 flat item sprites (splash_potion, golden_apple, book, lantern, diamond ...)
+    # so held/flying props in the standalone tester render as the real Minecraft item art.
+    item_dir = ROOT / "mc-assets" / "vanilla" / "1.21.10" / "textures" / "item"
+    item_stems: set[str] = {
+        "golden_apple", "splash_potion", "potion_overlay", "book", "lantern", "diamond",
+        "emerald", "apple", "bread", "paper", "iron_sword", "totem_of_undying", "ominous_bottle",
+        "bell", "water_bucket", "copper_ingot", "lead", "stick", "cod", "cooked_cod", "iron_ingot",
+        "redstone", "egg", "enchanted_book", "golden_carrot", "bowl", "wheat",
+    }
+
+    def add_item_stem(name: str) -> None:
+        base = str(name or "").strip().replace("fx:", "")
+        if base.startswith("item/"):
+            base = base.split("/", 1)[1]
+        base = base.replace("-", "_").lower()
+        if re.fullmatch(r"[a-z0-9_]+", base):
+            item_stems.add(base)
+
+    for key, text in files:
+        if not key.endswith("autokey.json"):
+            continue
+        try:
+            ak = json.loads(text)
+        except Exception:
+            continue
+        for shot in (ak.get("shots") or {}).values():
+            if not isinstance(shot, dict):
+                continue
+            for pr in shot.get("props") or []:
+                if isinstance(pr, dict) and pr.get("item"):
+                    add_item_stem(pr["item"])
+            raw = shot.get("raw") or {}
+            if isinstance(raw, dict):
+                for entries in (raw.get("held") or {}).values():
+                    for ent in entries or []:
+                        if isinstance(ent, dict) and ent.get("item"):
+                            add_item_stem(ent["item"])
+                for it in raw.get("items") or []:
+                    if isinstance(it, dict) and it.get("item"):
+                        add_item_stem(it["item"])
+                    if isinstance(it, dict) and it.get("drop"):
+                        add_item_stem(it["drop"])
+    if item_dir.is_dir():
+        for stem in sorted(item_stems):
+            p = item_dir / f"{stem}.png"
+            if not p.is_file():
+                continue
+            textures[f"item/{stem}"] = "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
     return textures, tex_meta
 
 

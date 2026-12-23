@@ -75,3 +75,18 @@ Sam, a generous player on a survival server, sells every diamond he owns to buy 
 ## Final Render
 - No final MP4 exists for this rework yet. The earlier release `render-85/ThePlayerWhoSoldEverythingForAZombie.mp4` was built from the old story and old cameras, so it does not represent this version.
 - The owner reviews this cut in the standalone Tester HTML at `tools/tester/tester-the-player-who-sold-everything-for-a-zombie.html`.
+
+## Round 3 — Owner Critique Fixes (29 shots, 61.5s)
+- **Shot 26 extended:** narration line 26 now reads "Then he heard a sound he knew. He looked up. White sparks! Mr. Wren was cured, and Sam jumped up cheering." (144 frames / 4.8s). Split into two visual setups via `sub_shots`: close two-shot of Sam sitting slumped then looking up, then a cut to a wide during the cure. Sam springs up, pumps both fists, and does two panic jumps; the librarian holds his book, nods, and waves twice. Verified in Tester frames 1495/1530/1552/1565/1582/1600/1630.
+- **Random particle bursts removed:** `_add_shot` in `build_autokey.py` filters `raw["bursts"]` to an explicit allowlist — only intentional gold/white/potion bursts remain (shots 01, 02, 03, 18, 24 f63/f65, 26 f65/f68/f88/f114, 29 f53). All grey/dust/teal/multi bursts were deleted.
+- **Shot 08 golden apple held:** Sam holds the golden apple in both hands at frame 0 with `lift` for the full shot; no talk/burst. Tester frames 400/430/460 show the apple between his hands.
+- **Shot 15 grey potion handoff:** New `spriteOverlay` support composites `item/potion_overlay` over the base splash-potion bottle in both the engine (`compile.ts`, `types.ts`, `Item.tsx`, `Actors.tsx`, `Items.tsx`) and the standalone Tester (`tester.html`), so the bottle always shows grey weakness liquid. The witch holds it at chest with `patChest` (f0-16), reaches (f16-34), and Sam takes it at f28, raises it, and looks at it. Camera widened to `[-7.7,1.5,10.8]` look `[-9.85,1.02,6.5]` fov 60 to clear the witch head-cut. Verified frames 805/815/830/852.
+- **Shot 23 reworked:** One locked camera (`[5.4,1.7,8.8]` look `[3.35,1.2,2.6]` fov 58), static staging: Mr. Wren caged left, golem right pointing at the cage, Sam walks in (155.2 yaw), turns to camera (-22), looks at the potion, turns determined, nods, then looks up at the golem. Zero blocked/head-cut findings.
+- **Golem stays in Shot 24:** Golem added at `[4.35,0,2.5]` facing the cage, pointing (f6-36) then reacting in shock at f63; potion splash (f63) and golden apple (f65) bursts kept, dust/grey bursts removed. Sam trips at the hatch and the potion lands on Mr. Wren (purple splash visible f1412). Golem is in frame from f0 to f89.
+- **Shot 29 bursts trimmed** to a single intentional gold burst at f53.
+
+### Round 3 Verification
+- `npm run typecheck` passed; `python3 scripts/test_direction.py` 181 passed / 0 failed.
+- `python3 scripts/preflight.py the-player-who-sold-everything-for-a-zombie --strict`: **0 FAIL, 1 WARN** (narration [26] 21 words — the extended line; intentional).
+- `python3 scripts/mccheck/gate.py --base public/mc-preview/the-player-who-sold-everything-for-a-zombie/short`: **0 FAIL, 44 WARN → PASS** over 29 shots (remaining WARNs are safe-zone edges / one facing warning).
+- Rebuilt standalone Tester (`npm run tester -- ... --copy --raw --build-only`) and visually checked rebuilt HTML frames 400/430/460/805/815/830/852/1290/1312/1320/1344/1350/1375/1395/1410/1412/1425/1495/1530/1552/1565/1582/1600/1630/1645/1685/1720/1750.

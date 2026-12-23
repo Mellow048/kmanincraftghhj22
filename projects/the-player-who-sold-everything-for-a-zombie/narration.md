@@ -37,7 +37,7 @@
 [23] Sam closed his fist around the weakness potion.
 [24] He ran for the cage, tripped, and everything flew out of his grip.
 [25] Mr. Wren shook, and nothing happened.
-[26] Then he heard a sound he knew. He looked up. White sparks.
+[26] Then he heard a sound he knew. He looked up. White sparks! Mr. Wren was cured, and Sam jumped up cheering.
 [27] The King stared. The golem looked at its master.
 [28] Then the King turned, and his golem followed him away.
 [29] Subscribe if you'd share everything for a friend.

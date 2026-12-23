@@ -48,6 +48,10 @@ def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_col
             # Tall clear cage: glass panels three blocks above the pen wall (no opaque corner
             # columns at eye level, so every camera angle can see through the cage).
             st.fill(x, 1, z, x, 3, z, "glass")
+            # One glass block removed from the front face (x=1, y=1, z=3) = a feeding hatch so Sam
+            # can actually pass the golden apple / splash potion in to Mr. Wren.
+            if x == 1 and z == 3:
+                st.set(x, 1, z, "air")
             if corner:
                 st.set(x, 4, z, "lantern")
     # cage top frame (a square ring, open in the middle so overhead cameras can see in)
