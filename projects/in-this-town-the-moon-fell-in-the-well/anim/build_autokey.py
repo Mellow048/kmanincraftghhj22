@@ -211,8 +211,12 @@ def build_autokey(proj_dir: Path) -> None:
     hk03 = [
         K(0, [0.7, 0.0, 5.95], -55.2, gait="run"),
         K("@ran", [2.5, 0.0, 7.2], -55.2, gait="run"),
-        K("@bucket", [2.5, 0.0, 7.2], 78.0, gait="idle"),
-        K("@I#2", [-0.9, 0.0, 5.9], -78.0, gait="run"),
+        # he arrives at the bucket still facing the way he ran (toward lens), so the grab
+        # reads on his face; then he turns on the spot and sprints back to the well. Only
+        # the one sprint-away keyframe has his back to us, instead of two.
+        K("@bucket", [2.5, 0.0, 7.2], -55.2, gait="idle"),
+        K("@ran#1", [2.5, 0.0, 7.2], 111.0, gait="idle"),
+        K("@I#2", [-0.9, 0.0, 5.9], 111.0, gait="run"),
         # he stops at the rope, turns back toward the well/camera, worried
         K("@rope", [-0.9, 0.0, 5.9], -12.0, gait="idle"),
         K("end", [-0.9, 0.0, 5.9], -12.0, gait="idle"),
@@ -221,12 +225,12 @@ def build_autokey(proj_dir: Path) -> None:
         "03", set_name=DUSK, cut=True, fit=False, subject="hero", shot="wide",
         card="hero runs for a bucket, then runs back for the rope by the well",
         figs={"hero": {"keys": hk03}},
-        acts={"hero": [A("reach", "@bucket", target=[2.5, 0.35, 7.0], len=14),
+        acts={"hero": [A("reach", "@bucket", target=[2.55, 0.35, 7.55], len=14),
                        A("fists", "@rope", len=20),
                        A("expr", "@rope", expr="worried")]},
         raw={"tags": ["_scene"],
              "blockProps": [
-                 prop(BUCKET_BOXES, [(0, [2.65, 0.0, 6.85])], ["bucket"]),
+                 prop(BUCKET_BOXES, [(0, [2.65, 0.0, 7.55])], ["bucket"]),
                  prop(ROPE_BOXES, [(0, [-1.15, 0.0, 5.7])], ["rope"]),
              ],
              "cam": [
@@ -263,7 +267,7 @@ def build_autokey(proj_dir: Path) -> None:
                                   ("@slid", [0.55, 1.15, 2.05]), ("end", [0.9, 1.1, 2.1])], ["net"]),
                  prop(MOON_BOXES, [(0, MOON_AT), ("@slid", [0.75, 1.12, 2.05]), ("end", [1.1, 1.12, 2.15])], ["moon"]),
              ],
-             "cam": cam2([0.0, 3.3, 7.2], [0.0, 1.02, 2.15], 50, [0.0, 3.24, 7.05], [0.0, 1.02, 2.15], 46)},
+             "cam": cam2([0.0, 5.6, 2.0], [0.0, 1.0, 2.05], 58, [0.15, 5.45, 2.05], [0.0, 1.02, 2.05], 53)},
         compose={"see": [{"at": [0.3, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -785,8 +789,8 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 8, 40)],
              "cam": [
-                 C(0, [-4.0, 2.6, 1.5], [-2.0, 1.5, -1.7], 66),
-                 C("end", [-4.1, 2.55, 1.4], [-2.0, 1.5, -1.7], 64),
+                 C(0, [4.5, 1.8, -4.0], [-6.0, 3.0, -1.8], 84),
+                 C("end", [4.35, 1.85, -3.9], [-6.2, 3.0, -1.8], 82),
              ]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
@@ -845,7 +849,7 @@ def build_autokey(proj_dir: Path) -> None:
              "wallClocks": [clock(TOWER_CLOCK, 9, 15)],
              "blockProps": [prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
              "bursts": [{"f": "@spilled", "at": [-9.4, 6.1, -4.8], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 18, "speed": 1.6, "size": 0.12}],
-             "cam": cam2([4.4, 4.6, 11.6], [-1.6, 2.6, 4.4], 82, [4.2, 4.5, 11.2], [-1.6, 2.6, 4.4], 80)},
+             "cam": cam2([6.0, 7.0, 19.0], [-6.5, 5.2, -1.5], 84, [5.85, 6.95, 18.6], [-6.5, 5.2, -1.5], 83)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mayor", "f": [0, "end"]},
                          {"at": [-9.4, 6.2, -4.8], "name": "lantern", "f": [0, "end"]},
                          {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},

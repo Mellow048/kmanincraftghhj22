@@ -37319,33 +37319,6 @@
       "at": [
         -1,
         4,
-        1
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        4,
-        2
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        4,
-        3
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        4,
         4
       ],
       "block": "spruce_planks"
@@ -37473,33 +37446,6 @@
         -1,
         5,
         0
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        5,
-        1
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        5,
-        2
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        -1,
-        5,
-        3
       ],
       "block": "dark_oak_planks"
     },
@@ -38813,33 +38759,6 @@
       "at": [
         0,
         4,
-        1
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        4,
-        2
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        4,
-        3
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        4,
         4
       ],
       "block": "spruce_planks"
@@ -38967,33 +38886,6 @@
         0,
         5,
         0
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        5,
-        1
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        5,
-        2
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        0,
-        5,
-        3
       ],
       "block": "dark_oak_planks"
     },
@@ -40073,33 +39965,6 @@
       "at": [
         1,
         4,
-        1
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        4,
-        2
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        4,
-        3
-      ],
-      "block": "spruce_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        4,
         4
       ],
       "block": "spruce_planks"
@@ -40227,33 +40092,6 @@
         1,
         5,
         0
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        1
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        2
-      ],
-      "block": "dark_oak_planks"
-    },
-    {
-      "op": "block",
-      "at": [
-        1,
-        5,
-        3
       ],
       "block": "dark_oak_planks"
     },

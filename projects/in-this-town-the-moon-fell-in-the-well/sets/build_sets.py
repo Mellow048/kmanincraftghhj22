@@ -133,8 +133,20 @@ def _great_well(st: Stage) -> None:
                 st.set(x, 0, z, "water")
     for px, pz in ((-2, 0), (2, 0), (-2, 4), (2, 4)):
         st.fill(px, 1, pz, px, 3, pz, "oak_log")
-    st.fill(-3, 4, -1, 3, 4, 5, "spruce_planks")
-    st.fill(-2, 5, 0, 2, 5, 4, "dark_oak_planks")
+    # Roof: the same two planked courses as before, but with a real open shaft in the middle
+    # (x -1..1, z 1..3) so a lens can look straight down and actually see the water and the
+    # moon. The lower course keeps its full footprint; the upper course is only a rim, so
+    # nothing sticks out over the square and cuts the clock tower's sightline.
+    for x in range(-3, 4):
+        for z in range(-1, 6):
+            if -1 <= x <= 1 and 1 <= z <= 3:
+                continue  # the shaft: nothing overhead above the water
+            st.set(x, 4, z, "spruce_planks")
+    for x in range(-2, 3):
+        for z in range(0, 5):
+            if -1 <= x <= 1 and 1 <= z <= 3:
+                continue  # keep the shaft open straight through the roof
+            st.set(x, 5, z, "dark_oak_planks")
     st.set(0, 3, 5, "lantern_hang")
     st.set(-2, 2, 2, "stone_slab_bot")
     st.set(2, 2, 2, "stone_slab_bot")
