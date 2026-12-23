@@ -25,6 +25,7 @@ projects/*/anim/cast/
 
 # local duplicated multi-session tester copies (keep canonical tools/tester/tester.html tracked)
 tools/tester/tester-*.html
+tools/tester/review/
 
 # local secrets — NEVER commit
 .env

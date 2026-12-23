@@ -1,0 +1,35 @@
+{
+  "slug": "in-this-town-the-snow-golem-never-sleeps",
+  "topic": "in-this-town",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/in-this-town-the-snow-golem-never-sleeps",
+  "voice": "audio/vo.wav",
+  "comp": "InThisTownTheSnowGolemNeverSleeps",
+  "comp60": "InThisTownTheSnowGolemNeverSleeps-60",
+  "sections": {
+    "1": [
+      "01",
+      "24"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 40,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}

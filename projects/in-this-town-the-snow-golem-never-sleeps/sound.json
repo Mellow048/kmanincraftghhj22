@@ -1,0 +1,44 @@
+{
+  "film": "in-this-town-the-snow-golem-never-sleeps",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "playful", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "08", "mood": "curious", "gain": -1},
+      {"from": "11", "mood": "sad", "track": "assets/music/in_this_town_sad.m4a", "loop": false, "gain": -2},
+      {"from": "16", "mood": "hope", "gain": -1},
+      {"from": "19", "mood": "wonder", "gain": 0},
+      {"from": "21", "mood": "hope", "gain": -1},
+      {"from": "24", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "10", "bed": "village"},
+    {"from": "11", "to": "15", "bed": "night"},
+    {"from": "16", "to": "24", "bed": "village"}
+  ],
+  "sfx": [
+    {"cue": "01", "sfx": "chime", "word": "town"},
+    {"cue": "02", "sfx": "blip", "word": "water"},
+    {"cue": "03", "sfx": "thud", "word": "bucket"},
+    {"cue": "05", "sfx": "pop", "word": "ice"},
+    {"cue": "06", "sfx": "step_stone", "word": "rode"},
+    {"cue": "07", "sfx": "ding", "word": "smiled"},
+    {"cue": "08", "sfx": "thud", "word": "thirsty"},
+    {"cue": "09", "sfx": "blip", "word": "empty"},
+    {"cue": "10", "sfx": "whoosh_low", "word": "poured"},
+    {"cue": "11", "sfx": "pop", "word": "drank"},
+    {"cue": "12", "sfx": "rustle", "word": "carried"},
+    {"cue": "13", "sfx": "ding", "word": "freezer"},
+    {"cue": "16", "sfx": "sparkle", "word": "frosted"},
+    {"cue": "17", "sfx": "creak", "word": "opened"},
+    {"cue": "18", "sfx": "chime", "word": "back"},
+    {"cue": "19", "sfx": "cheer", "word": "town"},
+    {"cue": "20", "sfx": "ding", "word": "room"},
+    {"cue": "21", "sfx": "chime", "word": "ice"},
+    {"cue": "22", "sfx": "chime", "word": "thank"},
+    {"cue": "23", "sfx": "sparkle", "word": "sleeps"},
+    {"cue": "24", "sfx": "chime", "word": "rest"}
+  ]
+}

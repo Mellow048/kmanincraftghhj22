@@ -1,0 +1,127 @@
+{
+  "defaultSet": "square-day",
+  "defaultCamera": "wide",
+  "shotSets": {
+    "01": "square-day",
+    "02": "square-day",
+    "03": "square-day",
+    "04": "square-day",
+    "05": "square-day",
+    "06": "square-day",
+    "07": "square-day",
+    "08": "square-day",
+    "09": "square-day",
+    "10": "square-day",
+    "11": "square-night",
+    "12": "square-night",
+    "13": "square-night",
+    "14": "square-night",
+    "15": "square-night",
+    "16": "square-dawn",
+    "17": "square-dawn",
+    "18": "square-dawn",
+    "19": "square-dawn",
+    "20": "square-dawn",
+    "21": "square-dawn",
+    "22": "square-dawn",
+    "23": "square-dawn",
+    "24": "square-dawn"
+  },
+  "spots": {
+    "center": [
+      0.0,
+      0.0,
+      5.0
+    ],
+    "left": [
+      -4.0,
+      0.0,
+      5.0
+    ],
+    "right": [
+      4.0,
+      0.0,
+      5.0
+    ],
+    "far_left": [
+      -12.0,
+      0.0,
+      5.0
+    ],
+    "far_right": [
+      12.0,
+      0.0,
+      5.0
+    ],
+    "plaza": [
+      0.0,
+      0.0,
+      5.0
+    ],
+    "well": [
+      -8.0,
+      0.0,
+      0.0
+    ],
+    "well_front": [
+      -8.0,
+      0.0,
+      2.6
+    ],
+    "well_east": [
+      -6.4,
+      0.0,
+      1.2
+    ],
+    "ice_house": [
+      -10.0,
+      0.0,
+      5.0
+    ],
+    "ice_front": [
+      -10.0,
+      0.0,
+      6.6
+    ],
+    "freezer": [
+      -10.0,
+      0.0,
+      4.4
+    ],
+    "lane_mid": [
+      0.0,
+      0.0,
+      4.4
+    ],
+    "cart_lane": [
+      -6.0,
+      0.0,
+      6.0
+    ],
+    "clock_front": [
+      -4.0,
+      0.0,
+      -1.5
+    ],
+    "terrace_edge": [
+      -4.0,
+      0.0,
+      -2.6
+    ]
+  },
+  "cameras": {
+    "wide": {
+      "pos": [
+        0.0,
+        2.0,
+        11.5
+      ],
+      "look": [
+        0.0,
+        1.0,
+        3.5
+      ],
+      "fov": 48
+    }
+  }
+}
