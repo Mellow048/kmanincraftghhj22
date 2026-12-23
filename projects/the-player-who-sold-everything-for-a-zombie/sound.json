@@ -90,14 +90,8 @@
     {
       "cue": "03",
       "sfx": "sting",
-      "trim": -2,
-      "word": "zombie"
-    },
-    {
-      "cue": "03",
-      "sfx": "creak",
       "trim": -6,
-      "word": "librarian"
+      "word": "zombie"
     },
     {
       "cue": "04",
