@@ -90,23 +90,20 @@
     {
       "cue": "03",
       "sfx": "sting",
-      "trim": 2,
-      "word": "zombie",
-      "gain": -4
+      "trim": -2,
+      "word": "zombie"
     },
     {
       "cue": "03",
       "sfx": "creak",
-      "trim": 2,
-      "word": "librarian",
-      "gain": -6
+      "trim": -6,
+      "word": "librarian"
     },
     {
       "cue": "04",
       "sfx": "blip",
-      "trim": 2,
-      "word": "Sam",
-      "gain": -2
+      "trim": -4,
+      "word": "Sam"
     },
     {
       "cue": "04",
@@ -207,7 +204,7 @@
     {
       "cue": "11",
       "sfx": "sting",
-      "trim": 2,
+      "trim": -2,
       "word": "zombie"
     },
     {
@@ -236,13 +233,13 @@
     {
       "cue": "13",
       "sfx": "sting",
-      "trim": 2,
+      "trim": -2,
       "word": "standing"
     },
     {
       "cue": "14",
       "sfx": "whoosh_low",
-      "trim": 2,
+      "trim": -2,
       "word": "witch"
     },
     {
@@ -284,7 +281,7 @@
     {
       "cue": "17",
       "sfx": "sting",
-      "trim": 2,
+      "trim": -2,
       "word": "hurt"
     },
     {
