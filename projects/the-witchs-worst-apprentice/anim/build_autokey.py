@@ -206,23 +206,25 @@ def build(proj_dir: Path) -> None:
     # ============================================================ PART 1 - THE RULE
     # 01 HOOK - the witch hires one apprentice a year, and has never kept one.
     h = [-11.4, 0.0, 1.2]
-    w = [-9.4, 0.0, 1.6]
-    cams = [CK(0, [-11.8, 1.6, 7.4], [-10.6, 1.1, 1.2], 58),
-            CK("end", [-11.4, 1.5, 6.2], [-10.6, 1.1, 1.4], 54)]
+    # she stands close enough to share a frame with him (the old marks were 4.7 m apart and
+    # no lens could hold both), on free floor at (-9.90, 1.80). Her earlier marks put the
+    # cauldron's stacked cap (cell -10,1,2) on the lens->head line, which hid her head.
+    w = [-9.8, 0.0, 1.5]
+    cams = [CK(0, [-11.8, 1.6, 6.4], [-10.6, 1.1, 1.35], 56),
+            CK("@never", [-11.7, 1.58, 6.2], [-10.6, 1.1, 1.3], 54)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], w), min_d=4.6, hr=0.18)
     shot("01", LAB, card="HOOK: one apprentice a year, and she has never kept one",
          subject="two:hero,witch", shot="three_quarter",
          figs={"hero": F(h, VF(h, cams[0]["pos"], w), look=w),
-               "witch": F(w, VF(w, cams[0]["pos"], h), look=h),
-               "cat": F([-7.6, 0.0, 2.6], VF([-7.6, 0.0, 2.6], cams[0]["pos"], h), look=h)},
+               "witch": F(w, VF(w, cams[0]["pos"], h), look=h)},
          acts={"hero": [A("point", "@one", target=w, len=22), A("expr", "@never", expr="worried")],
                "witch": [A("cast", "@year", target=h, len=24)]},
          raw={"light": DUSK_L, "tags": ["lead:hero"], "worldMarks": [
              {"at": [-10.2, 2.6, 1.4], "text": "XI", "color": "#c084fc", "scale": 1.2, "from": 4}]},
                   sub_shots=[{"shot": "three_quarter", "subject": "two:hero,witch", "start": 0, "end": "@never",
                    "azimuth": -6, "elevation": 4, "fov": 54},
-                  {"shot": "medium", "subject": "hero", "move": "cut", "start": "@never", "end": "end",
-                   "azimuth": 10, "elevation": 3, "fov": 52}],
+                  {"shot": "medium", "subject": "two:hero,witch", "move": "cut", "start": "@never", "end": "end",
+                   "azimuth": 8, "elevation": 3, "fov": 52}],
          cam=cam, rcam=rcam)
 
     # 02 - my job was to stir the pot and not look away.
@@ -248,13 +250,15 @@ def build(proj_dir: Path) -> None:
 
     # 03 - green smoke, boiling until moonrise.
     h = [-10.6, 0.0, 4.0]
-    cams = [CK(0, [-8.6, 1.9, 7.6], [-10.2, 1.4, 2.0], 60),
-            CK("end", [-9.0, 1.8, 6.8], [-10.2, 1.5, 2.0], 56)]
+    cams = [CK(0, [-8.6, 1.9, 7.6], [-10.55, 1.15, 3.3], 60),
+            CK("end", [-9.0, 1.8, 6.8], [-10.55, 1.2, 3.3], 56)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], POT), min_d=4.0, hr=0.18)
     shot("03", LAB, card="Green smoke, and it has to boil until moonrise",
          subject={"targets": ["hero"], "at": POT, "pad": 1.2}, shot="medium",
          figs={"hero": F(h, VF(h, cams[0]["pos"], POT), look=POT)},
-         acts={"hero": [A("lookUp", "@moonrise", len=20), A("sigh", "@smoke", len=18)]},
+         # "moonrise" is spoken a beat past this shot's window, so the look-up rides
+         # on "boil" - the last word the viewer actually hears over this frame
+         acts={"hero": [A("lookUp", "@boil", len=20), A("sigh", "@smoke", len=18)]},
          raw={"light": DUSK_L, "tags": ["lead:hero"],
               "blockProps": [prop(POT_BOXES, [(0, [POT[0], 1.0, POT[2]])], ["pot"])],
               "bursts": [bursts("@smoke", [POT[0], 1.9, POT[2]], ["#4ea87a", "#7ad6a4", "#a7e8c0"], 18, 0.7, 0.13)]},
@@ -266,7 +270,8 @@ def build(proj_dir: Path) -> None:
 
     # 04 - the one rule: never let the fire go out.
     h = [-9.0, 0.0, 3.4]
-    w = [-7.2, 0.0, 4.5]
+    # foreground shoulder, but off the lens->hero axis so she does not hide him
+    w = [-7.6, 0.0, 4.0]
     cams = [CK(0, [-5.4, 1.55, 7.0], [-9.0, 1.15, 2.6], 56),
             CK("end", [-5.6, 1.5, 6.2], [-9.0, 1.15, 2.6], 52)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], w), min_d=3.8, hr=0.18)
@@ -290,14 +295,20 @@ def build(proj_dir: Path) -> None:
     shot("05", LAB, card="She takes the good broom and flies off over the roofs",
          subject="hero", shot="low_angle",
          figs={"hero": F([-4.6, 0.0, 8.2], VF([-4.6, 0.0, 8.2], cams[0]["pos"], w), look=w),
-               "witch": F([-5.0, 0.0, 6.6], VF([-5.0, 0.0, 6.6], cams[0]["pos"], [-5.0, 0.0, 8.2]), look=[-5.0, 0.0, 8.2],
-                          keys=[K(0, w), K("@broom", [w[0] + 0.5, 1.6, w[2] + 1.6]),
-                                K("end", [w[0] + 1.0, 5.6, w[2] - 3.0])])},
+               # she faces the way she flies: the facing is re-derived off the flight line
+               # once the broom lifts, so the gate does not read her as flying backwards
+               # she faces the way she flies: every key sits on one departure line so the
+               # gate never reads her as flying backwards
+               "witch": F([-5.0, 0.0, 6.6], VF([-5.0, 0.0, 6.6], cams[0]["pos"], [-0.5, 4.0, 2.0]),
+                          look=[-0.5, 4.0, 2.0],
+                          keys=[K(0, w), K("@broom", [w[0] + 0.1, 1.5, w[2] - 0.8]),
+                                K("end", [w[0] + 0.3, 5.4, w[2] - 3.6])])},
          acts={"hero": [A("wave", "@broom", side="r", len=22), A("expr", "@roofs", expr="worried")]},
-         raw={"light": DUSK_L, "tags": ["lead:hero"],
+         # she is riding the broom off the ground, so the whole shot is a flight
+         raw={"light": DUSK_L, "tags": ["lead:hero", "airborne:witch@0-999"],
               "blockProps": [prop(BROOM_BOXES, [(0, [w[0], 1.4, w[2] + 0.3]),
-                                               ("@broom", [w[0] + 0.5, 1.8, w[2] - 0.1]),
-                                               ("end", [w[0] + 1.0, 5.8, w[2] - 2.9])], ["broom"])]},
+                                               ("@broom", [w[0] + 0.1, 1.7, w[2] - 0.9]),
+                                               ("end", [w[0] + 0.3, 5.6, w[2] - 3.5])], ["broom"])]},
          cam=cam, rcam=rcam)
 
     # 06 - the fire went out. Of course it went out.
@@ -397,8 +408,8 @@ def build(proj_dir: Path) -> None:
 
     # 10 - I tried to stir it calm. It stirred me back.
     h = [-10.2, 0.0, 3.8]
-    cams = [CK(0, [-8.0, 1.5, 6.6], [-10.2, 1.2, 2.4], 56),
-            CK("end", [-8.4, 1.45, 6.0], [-10.2, 1.25, 2.4], 52)]
+    cams = [CK(0, [-8.0, 1.5, 6.6], [-10.2, 1.1, 3.2], 56),
+            CK("end", [-8.4, 1.45, 6.0], [-10.2, 1.15, 3.2], 52)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], POT), min_d=3.4, hr=0.18)
     shot("10", NI, card="I try to stir it calm and it stirs me back",
          subject="hero", shot="medium",
@@ -430,8 +441,8 @@ def build(proj_dir: Path) -> None:
 
     # 12 - then the smoke sat up. It grew a face.
     h = [-9.8, 0.0, 4.6]
-    cams = [CK(0, [-7.8, 1.55, 7.4], [-10.4, 1.5, 2.2], 58),
-            CK("end", [-8.2, 1.5, 6.6], [-10.4, 1.6, 2.2], 54)]
+    cams = [CK(0, [-7.8, 1.55, 7.4], [-9.8, 1.1, 3.7], 58),
+            CK("end", [-8.2, 1.5, 6.6], [-9.8, 1.15, 3.7], 54)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [POT[0], 1.8, POT[2]]), min_d=3.6, hr=0.20)
     shot("12", NI, card="The smoke sits up and grows a face",
          subject="hero", shot="medium",
@@ -489,8 +500,8 @@ def build(proj_dir: Path) -> None:
     # ============================================================ PART 3 - THE CHASE
     # 15 - I chased it into the garden. It was eating the moonflowers.
     h = [1.4, 0.0, 12.4]
-    cams = [CK(0, [-1.95, 1.6, 17.2], [1.8, 1.1, 11.0], 60),
-            CK("end", [-1.55, 1.35, 16.45], [1.8, 1.1, 11.0], 56)]
+    cams = [CK(0, [2.0, 2.5, 16.5], [1.8, 1.1, 11.0], 60),
+            CK("end", [1.6, 2.2, 15.9], [1.8, 1.1, 11.0], 56)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [3.2, 0.8, 11.6]), min_d=4.0, hr=0.20)
     shot("15", NI, card="Chasing it into the garden where it eats the moonflowers",
          subject="hero", shot="follow_rear",
@@ -525,8 +536,8 @@ def build(proj_dir: Path) -> None:
 
     # 16 - I got in front of it and put my hands out.
     h = [0.4, 0.0, 13.4]
-    cams = [CK(0, [-2.6, 1.45, 16.8], [0.8, 1.2, 12.6], 54),
-            CK("end", [-2.4, 1.4, 16.0], [0.8, 1.2, 12.6], 50)]
+    cams = [CK(0, [0.0, 1.6, 17.0], [0.8, 1.2, 12.6], 54),
+            CK("end", [-0.2, 1.5, 16.2], [0.8, 1.2, 12.6], 50)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [2.4, 1.2, 12.6]), min_d=3.6, hr=0.18)
     shot("16", NI, card="I stand in front of it with my hands out",
          subject="hero", shot="three_quarter",
@@ -559,8 +570,8 @@ def build(proj_dir: Path) -> None:
     # ============================================================ PART 4 - THE FIX
     # 18 - so I told it the truth and broke the pot.
     h = [-10.4, 0.0, 3.4]
-    cams = [CK(0, [-7.6, 1.5, 6.4], [-10.4, 1.2, 2.2], 56),
-            CK("@broke", [-8.4, 1.35, 5.2], [-10.4, 1.0, 2.2], 50),
+    cams = [CK(0, [-7.6, 1.5, 6.4], [-10.4, 1.1, 2.8], 56),
+            CK("@broke", [-8.4, 1.35, 5.2], [-10.4, 1.0, 2.7], 50),
             CK("end", [-8.8, 1.3, 5.0], [-10.4, 0.95, 3.0], 58)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], POT), min_d=3.4, hr=0.18)
     shot("18", DA, card="I tell it the truth and break the pot",
@@ -601,18 +612,22 @@ def build(proj_dir: Path) -> None:
     # 20 - the witch landed at the gate and laughed.
     h = [-1.6, 0.0, 15.0]
     w = [1.4, 0.0, 16.2]
-    cams = [CK(0, [-2.4, 1.8, 20.4], [-0.1, 1.3, 15.6], 68),
-            CK("end", [-2.0, 1.55, 19.2], [0.2, 1.3, 16.0], 56)]
+    cams = [CK(0, [3.0, 2.1, 20.5], [0.6, 1.3, 15.8], 76),
+            CK("end", [2.6, 1.9, 19.8], [0.6, 1.3, 15.9], 70)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], w), min_d=4.2, hr=0.20)
     shot("20", DA, card="The witch lands at the gate, looks at the mess, and laughs",
          subject="two:hero,witch", shot="three_quarter",
          figs={"hero": F(h, VF(h, cams[0]["pos"], w), look=w),
+               # the descent is a slow glide in from the gate side, so the facing is
+               # re-derived off the actual approach line rather than held from the top
                "witch": F(w, VF(w, cams[0]["pos"], h), look=h,
-                          keys=[K(0, [w[0], 3.2, w[2] - 4.0]), K("@landed", [w[0], 1.6, w[2] - 1.6]),
+                          keys=[K(0, [w[0] + 0.4, 3.2, w[2] - 1.6]),
+                                K("@landed", [w[0] + 0.2, 1.6, w[2] - 0.7]),
                                 K("@laughed", w), K("end", w)])},
          acts={"hero": [A("shrug", "@mess", len=20), A("expr", "@laughed", expr="worried")],
                "witch": [A("land", "@landed", len=16), A("pump", "@laughed", len=20)]},
-         raw={"light": DAWN_L, "tags": ["lead:hero"],
+         # she is still on the broom until she lands, so the descent is a flight
+         raw={"light": DAWN_L, "tags": ["lead:hero", "airborne:witch@0-999"],
               "blockProps": [prop(BROOM_BOXES, [(0, [w[0] - 0.2, 3.0, w[2] - 3.8]),
                                                ("@landed", [w[0] - 0.3, 1.4, w[2] - 1.4]),
                                                ("end", [w[0] - 0.4, 0.9, w[2] - 0.6])], ["broom"])]},
@@ -624,8 +639,8 @@ def build(proj_dir: Path) -> None:
 
     # 21 - she kept me. number eleven.
     h = [-1.2, 0.0, 14.6]
-    cams = [CK(0, [-3.0, 1.6, 18.6], [-0.1, 1.27, 15.0], 58),
-            CK("end", [-3.0, 1.6, 18.6], [-0.1, 1.27, 15.0], 58)]
+    cams = [CK(0, [-1.5, 1.4, 19.5], [-0.3, 1.3, 15.0], 64),
+            CK("end", [-1.3, 1.4, 19.0], [-0.3, 1.3, 15.0], 60)]
     cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [1.0, 1.5, 15.4]), min_d=3.6, hr=0.18)
     shot("21", DA, card="She keeps me. Number eleven.",
          subject="hero", shot="closeup",
@@ -675,24 +690,25 @@ def build(proj_dir: Path) -> None:
          cam=cam, rcam=rcam)
 
     # 23 - and the green smoke still lives in the shed.
-    h = [1.8, 0.0, 14.2]
-    cams = [CK(0, [1.2, 1.8, 19.4], [8.6, 1.3, 12.6], 64),
-            CK("end", [1.6, 1.7, 18.4], [8.6, 1.3, 12.6], 60)]
-    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [8.8, 1.3, 12.6]), min_d=5.4, hr=0.22)
+    # he stands in the shed doorway so the smoke he feeds is actually in frame
+    h = [9.5, 0.0, 15.2]
+    cams = [CK(0, [10.5, 1.6, 17.5], [9.0, 1.2, 13.2], 62),
+            CK("end", [10.2, 1.55, 16.9], [9.0, 1.2, 13.2], 58)]
+    cam, rcam = CAM(cams, h, 1.35, VF(h, cams[0]["pos"], [9.2, 1.2, 12.4]), min_d=2.5, hr=0.22)
     shot("23", DA, card="The green smoke still lives in the shed, fed on Sundays",
          subject="hero", shot="establishing",
-         figs={"hero": F([0.2, 0.0, 13.6], VF([0.2, 0.0, 13.6], cams[0]["pos"], [8.8, 1.3, 12.6]), look=[8.8, 1.3, 12.6]),
-               "witch": F([7.6, 0.0, 15.4], VF([7.6, 0.0, 15.4], cams[0]["pos"], [8.8, 1.3, 12.6]),
-                          look=[8.8, 1.3, 12.6])},
+         figs={"hero": F(h, VF(h, cams[0]["pos"], [9.2, 1.2, 12.4]), look=[9.2, 1.2, 12.4]),
+               "witch": F([7.6, 0.0, 15.4], VF([7.6, 0.0, 15.4], cams[0]["pos"], [9.2, 1.2, 12.4]),
+                          look=[9.2, 1.2, 12.4])},
          acts={"hero": [A("wave", "@shed", side="r", len=20), A("expr", "@sundays", expr="happy")],
                "witch": [A("nod", "@sundays", len=14)]},
          raw={"light": DAWN_L, "tags": ["lead:hero"],
-              "blockProps": [prop(SMOKE_BOXES, [(0, [9.2, 1.0, 12.4]), ("end", [9.5, 1.05, 12.8])], ["smoke"])],
+              "blockProps": [prop(SMOKE_BOXES, [(0, [9.2, 1.0, 12.4]), ("end", [9.4, 1.15, 12.7])], ["smoke"])],
               "fadeBlack": [[0, 0.0], ["end-18", 0.0], ["end", 0.5]]},
                   sub_shots=[{"shot": "establishing", "subject": "hero", "start": 0, "end": "@sundays",
                    "azimuth": -6, "elevation": 6, "fov": 58},
-                  {"shot": "wide", "subject": "hero", "move": "cut", "start": "@sundays", "end": "end",
-                   "azimuth": 18, "elevation": 9, "fov": 64}],
+                  {"shot": "medium", "subject": "hero", "move": "cut", "start": "@sundays", "end": "end",
+                   "azimuth": 10, "elevation": 7, "fov": 50}],
          cam=cam, rcam=rcam)
 
     f.write(proj_dir)

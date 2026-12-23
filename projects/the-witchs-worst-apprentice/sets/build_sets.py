@@ -81,10 +81,11 @@ def _big_pot(st: Stage) -> None:
     st.set(-10, 1, 2, "cauldron")
     st.set(-11, 0, 2, "magma_block")
     st.set(-9, 0, 2, "magma_block")
-    # firewood stacked beside it
+    # firewood stacked beside it, kept on the ground so the two-shot through the
+    # cottage doorway (shot 01) is not shot through a floating log at chest height
     st.set(-12, 0, 3, "oak_log")
-    st.set(-12, 1, 3, "oak_log")
     st.set(-13, 0, 3, "oak_log")
+    st.set(-13, 0, 2, "oak_log")
 
 
 def _herb_rows(st: Stage) -> None:
