@@ -32,7 +32,7 @@ LIT = "moon-dusk-lit"
 NIGHT_SKY = {"stars": 420}
 MOON_AT = [0.0, 1.12, 2.0]
 LANTERN_REST = [0.5, 1.02, 2.5]
-TOWER_LANTERN = [-9.4, 6.30, -4.82]
+TOWER_LANTERN = [-9.4, 6.05, -4.82]
 TOWER_CLOCK = [-9.5, 8.4, -4.9]
 
 
@@ -85,9 +85,33 @@ def bx(size, off, tex=None, **kw):
     return d
 
 
+def PK(f, at, rot=None, facing=None, hidden=None, ease=None):
+    d = {"f": f, "at": at3(at)}
+    if rot is not None:
+        d["rot"] = at3(rot)
+    if facing is not None:
+        d["facing"] = float(facing)
+    if hidden is not None:
+        d["hidden"] = bool(hidden)
+    if ease is not None:
+        d["ease"] = ease
+    return d
+
+
 def prop(boxes, keys, tags=None, shadow=True):
     path = []
     for i, item in enumerate(keys):
+        if isinstance(item, dict):
+            d = {"f": item["f"], "at": at3(item["at"]), "facing": float(item.get("facing", 0.0)),
+                 "hidden": bool(item.get("hidden", False))}
+            if item.get("rot") is not None:
+                d["rot"] = at3(item["rot"])
+            if item.get("ease") is not None:
+                d["ease"] = item["ease"]
+            elif i:
+                d["ease"] = "inOut"
+            path.append(d)
+            continue
         fr, pt = item[0], item[1]
         hid = bool(item[2]) if len(item) > 2 else False
         d = {"f": fr, "at": at3(pt), "facing": 0.0, "hidden": hid}
@@ -95,6 +119,35 @@ def prop(boxes, keys, tags=None, shadow=True):
             d["ease"] = "inOut"
         path.append(d)
     return {"path": path, "boxes": boxes, "shadow": bool(shadow), "tags": list(tags or [])}
+
+
+def scaled_boxes(boxes, s):
+    out = []
+    for b in boxes:
+        d = dict(b)
+        d["size"] = at3([v * s for v in b["size"]])
+        d["off"] = at3([v * s for v in b["off"]])
+        out.append(d)
+    return out
+
+
+def rim_fixed(actor, at, color="#ffcf8a", i=1.2, reach=4.2, flicker=0.09, keys=None):
+    d = {"actor": actor, "at": at3(at), "color": color, "i": i, "reach": reach, "flicker": flicker}
+    if keys is not None:
+        d["keys"] = keys
+    return d
+
+
+def moon_rims(at, i=1.45, reach=3.6, keys=None):
+    return [rim_fixed("moon", at, color="#eaf4ff", i=i, reach=reach, flicker=0.04, keys=keys)]
+
+
+def lantern_rims(at, key="lantern", i=0.9, reach=3.6, flicker=0.12, keys=None, spill=None):
+    out = [rim_fixed(key, at, color="#ffc46a", i=i, reach=reach, flicker=flicker, keys=keys)]
+    if spill:
+        out.append(rim_fixed(f"{key}-spill", spill, color="#ffd89a", i=round(i * 0.5, 3),
+                             reach=round(reach * 0.9, 2), flicker=round(flicker * 0.6, 3), keys=keys))
+    return out
 
 
 def held(item, who, pid=None):
@@ -105,67 +158,89 @@ def clock(at, hour, minute, facing=0, size=2.6):
     return {"at": at3(at), "facing": facing, "size": size, "hour": hour, "minute": minute}
 
 
-# Round white glowing disc (the "moon"): an octagon built from a 3x3 union of overlapping
-# white boxes, with a smaller raised top layer so it reads as a thick round coin, not a
-# square pyramid. Textures: block/white_wool (base) + block/snow (bright top).
+# Round white glowing disc (the "moon"): a circle built from horizontal strips in three
+# rounded tiers (base, bright snow cap, crown). ~0.98 across, 0.25 tall.
 _WHITE = "block/white_wool"
 _SNOW = "block/snow"
-MOON_BOXES = [
-    # base layer: cross + diagonal corner fills -> rounded octagon silhouette ~0.96 across
-    bx([0.56, 0.12, 0.56], [0, 0, 0], _WHITE, color="#ffffff"),
-    bx([0.22, 0.12, 0.40], [0.37, 0, 0], _WHITE, color="#ffffff"),
-    bx([0.22, 0.12, 0.40], [-0.37, 0, 0], _WHITE, color="#ffffff"),
-    bx([0.40, 0.12, 0.22], [0, 0, 0.37], _WHITE, color="#ffffff"),
-    bx([0.40, 0.12, 0.22], [0, 0, -0.37], _WHITE, color="#ffffff"),
-    bx([0.26, 0.12, 0.26], [0.29, 0, 0.29], _WHITE, color="#ffffff"),
-    bx([0.26, 0.12, 0.26], [-0.29, 0, 0.29], _WHITE, color="#ffffff"),
-    bx([0.26, 0.12, 0.26], [0.29, 0, -0.29], _WHITE, color="#ffffff"),
-    bx([0.26, 0.12, 0.26], [-0.29, 0, -0.29], _WHITE, color="#ffffff"),
-    # raised top: smaller rounded cap, bright snow white, gives thickness + glow highlight
-    bx([0.46, 0.07, 0.46], [0, 0.12, 0], _SNOW, color="#ffffff"),
-    bx([0.18, 0.07, 0.34], [0.28, 0.12, 0], _SNOW, color="#ffffff"),
-    bx([0.18, 0.07, 0.34], [-0.28, 0.12, 0], _SNOW, color="#ffffff"),
-    bx([0.34, 0.07, 0.18], [0, 0.12, 0.28], _SNOW, color="#ffffff"),
-    bx([0.34, 0.07, 0.18], [0, 0.12, -0.28], _SNOW, color="#ffffff"),
-    bx([0.24, 0.06, 0.24], [0, 0.19, 0], _SNOW, color="#ffffff"),
-]
+MOON_BOXES = (
+    # base tier, y 0..0.11
+    [bx([0.94, 0.11, 0.20], [0, 0, 0], _WHITE, color="#f2f8ff")]
+    + [bx([0.84, 0.11, 0.14], [0, 0, s * 0.17], _WHITE, color="#f2f8ff") for s in (-1, 1)]
+    + [bx([0.70, 0.11, 0.12], [0, 0, s * 0.30], _WHITE, color="#f2f8ff") for s in (-1, 1)]
+    + [bx([0.40, 0.11, 0.08], [0, 0, s * 0.40], _WHITE, color="#f2f8ff") for s in (-1, 1)]
+    + [bx([0.16, 0.11, 0.05], [0, 0, s * 0.465], _WHITE, color="#f2f8ff") for s in (-1, 1)]
+    # snow cap tier, y 0.11..0.19
+    + [bx([0.72, 0.08, 0.20], [0, 0.11, 0], _SNOW, color="#ffffff")]
+    + [bx([0.58, 0.08, 0.14], [0, 0.11, s * 0.16], _SNOW, color="#ffffff") for s in (-1, 1)]
+    + [bx([0.34, 0.08, 0.10], [0, 0.11, s * 0.27], _SNOW, color="#ffffff") for s in (-1, 1)]
+    + [bx([0.14, 0.08, 0.05], [0, 0.11, s * 0.34], _SNOW, color="#ffffff") for s in (-1, 1)]
+    # crown tier, y 0.19..0.25
+    + [bx([0.40, 0.06, 0.16], [0, 0.19, 0], _SNOW, color="#ffffff")]
+    + [bx([0.30, 0.06, 0.10], [0, 0.19, s * 0.12], _SNOW, color="#ffffff") for s in (-1, 1)]
+    + [bx([0.12, 0.06, 0.05], [0, 0.19, s * 0.19], _SNOW, color="#ffffff") for s in (-1, 1)]
+)
 LANTERN_BOXES = [
-    bx([0.34, 0.06, 0.34], [0, 0, 0], color="#2a2a2a"),
-    bx([0.24, 0.32, 0.24], [0, 0.06, 0], color="#ffd88a"),
-    bx([0.38, 0.06, 0.38], [0, 0.38, 0], color="#2a2a2a"),
-    bx([0.05, 0.36, 0.05], [-0.155, 0.06, -0.155], color="#3a3a3a"),
-    bx([0.05, 0.36, 0.05], [0.155, 0.06, -0.155], color="#3a3a3a"),
-    bx([0.05, 0.36, 0.05], [-0.155, 0.06, 0.155], color="#3a3a3a"),
-    bx([0.05, 0.36, 0.05], [0.155, 0.06, 0.155], color="#3a3a3a"),
-    bx([0.05, 0.24, 0.05], [-0.17, 0.44, 0], color="#3a3a3a"),
-    bx([0.05, 0.24, 0.05], [0.17, 0.44, 0], color="#3a3a3a"),
-    bx([0.39, 0.05, 0.05], [0, 0.68, 0], color="#3a3a3a"),
+    bx([0.38, 0.06, 0.38], [0, 0, 0], color="#241f1a"),
+    bx([0.30, 0.04, 0.30], [0, 0.06, 0], color="#3a2f24"),
+    bx([0.05, 0.40, 0.05], [-0.16, 0.08, -0.16], color="#3a3028"),
+    bx([0.05, 0.40, 0.05], [0.16, 0.08, -0.16], color="#3a3028"),
+    bx([0.05, 0.40, 0.05], [-0.16, 0.08, 0.16], color="#3a3028"),
+    bx([0.05, 0.40, 0.05], [0.16, 0.08, 0.16], color="#3a3028"),
+    bx([0.30, 0.38, 0.30], [0, 0.09, 0], color="#ffb43a"),
+    bx([0.34, 0.035, 0.34], [0, 0.20, 0], color="#ffd76a"),
+    bx([0.34, 0.035, 0.34], [0, 0.33, 0], color="#ffe38a"),
+    bx([0.16, 0.28, 0.03], [0, 0.14, 0.155], color="#fff6cf"),
+    bx([0.16, 0.28, 0.03], [0, 0.14, -0.155], color="#fff6cf"),
+    bx([0.03, 0.28, 0.16], [0.155, 0.14, 0], color="#ffe9a8"),
+    bx([0.03, 0.28, 0.16], [-0.155, 0.14, 0], color="#ffe9a8"),
+    bx([0.42, 0.06, 0.42], [0, 0.46, 0], color="#241f1a"),
+    bx([0.32, 0.05, 0.32], [0, 0.52, 0], color="#3a2f24"),
+    bx([0.05, 0.16, 0.05], [-0.13, 0.57, 0], color="#3a3028"),
+    bx([0.05, 0.16, 0.05], [0.13, 0.57, 0], color="#3a3028"),
+    bx([0.31, 0.045, 0.045], [0, 0.73, 0], color="#3a3028"),
 ]
+TOWER_LANTERN_BOXES = scaled_boxes(LANTERN_BOXES, 1.25)
+TOWER_LANTERN_BOXES_BIG = scaled_boxes(LANTERN_BOXES, 1.8)
 BUCKET_BOXES = [
-    bx([0.30, 0.28, 0.30], [0, 0, 0], color="#8f9aa8"),
-    bx([0.34, 0.05, 0.34], [0, 0.28, 0], color="#6f7a88"),
-    bx([0.34, 0.04, 0.04], [0, 0.36, 0], color="#59626e"),
+    bx([0.36, 0.34, 0.36], [0, 0, 0], color="#a9bdcf"),
+    bx([0.40, 0.055, 0.40], [0, 0.30, 0], color="#eef4fb"),
+    bx([0.38, 0.045, 0.38], [0, 0, 0], color="#6f8599"),
+    bx([0.05, 0.30, 0.42], [-0.19, 0.02, 0], color="#8098ad"),
+    bx([0.05, 0.30, 0.42], [0.19, 0.02, 0], color="#8098ad"),
+    bx([0.42, 0.045, 0.045], [0, 0.40, 0.19], color="#8098ad"),
 ]
 NET_BOXES = [
-    bx([0.05, 1.15, 0.05], [0, 0, 0], color="#6b4a2a"),
-    bx([0.44, 0.05, 0.05], [0, 1.12, 0], color="#6b4a2a"),
-    bx([0.36, 0.30, 0.05], [0, 0.82, 0], color="#d9d9d9"),
-    bx([0.05, 0.30, 0.05], [-0.18, 0.82, 0], color="#a8a8a8"),
-    bx([0.05, 0.30, 0.05], [0.18, 0.82, 0], color="#a8a8a8"),
+    # hoop ring (0.92 across)
+    bx([0.92, 0.05, 0.07], [0, 0, 0.39], color="#8a6236"),
+    bx([0.92, 0.05, 0.07], [0, 0, -0.39], color="#8a6236"),
+    bx([0.07, 0.05, 0.92], [0.39, 0, 0], color="#8a6236"),
+    bx([0.07, 0.05, 0.92], [-0.39, 0, 0], color="#8a6236"),
+    # pale crisscross mesh straps, open in the centre so the moon shows through
+    bx([0.76, 0.03, 0.05], [0, 0.02, 0.20], color="#eef3f9"),
+    bx([0.76, 0.03, 0.05], [0, 0.02, -0.20], color="#eef3f9"),
+    bx([0.05, 0.03, 0.76], [0.20, 0.02, 0], color="#eef3f9"),
+    bx([0.05, 0.03, 0.76], [-0.20, 0.02, 0], color="#eef3f9"),
+    # long handle + knob at one corner
+    bx([0.07, 1.30, 0.07], [0.40, 0.03, 0.43], color="#7a5630"),
+    bx([0.11, 0.10, 0.11], [0.40, 1.33, 0.43], color="#a67a48"),
 ]
 LADDER_BOXES = [
     bx([0.08, 2.0, 0.08], [-0.22, 0, 0], color="#8a6a3a"),
     bx([0.08, 2.0, 0.08], [0.22, 0, 0], color="#8a6a3a"),
 ] + [bx([0.44, 0.06, 0.06], [0, y, 0], color="#a07840") for y in (0.25, 0.65, 1.05, 1.45, 1.85)]
 SPOON_BOXES = [
-    bx([0.62, 0.28, 0.50], [0, 0, 0], color="#c8d3df"),
-    bx([0.46, 0.10, 0.36], [0, 0.28, 0], color="#4e5a68"),
-    bx([0.10, 1.85, 0.10], [0, 0.30, 0], color="#8a5a2e"),
-    bx([0.16, 0.10, 0.16], [0, 2.15, 0], color="#a8743f"),
+    bx([0.88, 0.34, 0.70], [0, 0, 0], color="#b07a40"),
+    bx([0.94, 0.08, 0.76], [0, 0.28, 0], color="#d09a58"),
+    bx([0.68, 0.05, 0.50], [0, 0.34, 0], color="#6e4a24"),
+    bx([0.52, 0.04, 0.34], [0, 0.32, 0], color="#55381b"),
+    bx([0.22, 0.22, 0.20], [0, 0.30, -0.36], color="#9a6a36"),
+    bx([0.20, 1.72, 0.20], [0, 0.44, -0.40], color="#a9773f"),
+    bx([0.26, 0.16, 0.26], [0, 2.14, -0.40], color="#c08a4a"),
 ]
 WATER_BOXES = [
-    bx([0.92, 0.08, 0.92], [0, 0, 0], color="#4f7fbf"),
-    bx([0.76, 0.05, 0.40], [0.05, 0.08, 0.10], color="#7fb0e8"),
+    bx([1.04, 0.09, 1.04], [0, 0, 0], color="#3f86d8"),
+    bx([0.84, 0.05, 0.46], [0.06, 0.09, 0.12], color="#7fc4ff"),
+    bx([0.36, 0.05, 0.72], [-0.24, 0.09, -0.12], color="#5aa6ea"),
 ]
 CLOUD_BOXES = [
     bx([2.2, 0.55, 1.3], [0, 0, 0], color="#e8e8f0"),
@@ -173,8 +248,11 @@ CLOUD_BOXES = [
     bx([1.3, 0.40, 1.0], [0.8, 0.38, -0.1], color="#cfd0de"),
 ]
 MUD_BOXES = [
-    bx([0.85, 0.10, 0.85], [0, 0, 0], color="#5a4632"),
-    bx([0.55, 0.08, 0.50], [0.10, 0.10, 0.05], color="#6e563a"),
+    bx([1.15, 0.12, 1.15], [0, 0, 0], color="#5a4632"),
+    bx([0.72, 0.14, 0.62], [0.14, 0.12, 0.08], color="#6e563a"),
+    bx([0.50, 0.12, 0.44], [-0.30, 0.12, -0.22], color="#4a3826"),
+    bx([0.40, 0.10, 0.36], [0.36, 0.12, -0.26], color="#7d6442"),
+    bx([0.34, 0.09, 0.30], [-0.05, 0.22, -0.05], color="#6e563a"),
 ]
 HOOK_BOXES = [
     bx([0.16, 0.10, 0.16], [0, 0, 0], color="#3a3a3a"),
@@ -182,9 +260,11 @@ HOOK_BOXES = [
     bx([0.26, 0.06, 0.06], [0, 0.22, 0.10], color="#3a3a3a"),
 ]
 ROPE_BOXES = [
-    bx([0.34, 0.10, 0.34], [0, 0, 0], color="#b89a62"),
-    bx([0.26, 0.10, 0.26], [0, 0.10, 0], color="#a48650"),
-    bx([0.08, 0.42, 0.08], [0.40, 0.06, 0.10], color="#b89a62"),
+    bx([0.54, 0.10, 0.54], [0, 0, 0], color="#d8b26a"),
+    bx([0.44, 0.10, 0.44], [0, 0.10, 0], color="#c29a52"),
+    bx([0.32, 0.10, 0.32], [0, 0.20, 0], color="#ead08e"),
+    bx([0.12, 0.64, 0.12], [0.46, 0.04, 0.10], color="#c29a52"),
+    bx([0.34, 0.09, 0.11], [0.26, 0.09, 0.12], color="#d8b26a"),
 ]
 COAT_BOXES = [
     bx([0.36, 0.52, 0.22], [0, 0, 0], color="#3d5a8a"),
@@ -210,13 +290,27 @@ def build_autokey(proj_dir: Path) -> None:
     # =====================================================================
     sb.add_shot(
         "01", set_name=DUSK, cut=True, fit=False, subject="hero", shot="wide",
-        card="hook: dusk town square, hero beside the great well - the moon fell in our well, nobody believes me",
-        figs={"hero": {"at": [0.7, 0.0, 5.9], "facing": -20, "look": "cam"}},
+        card="hook: down through the well roof, a glowing moon sits at the bottom - cut to the hero: nobody believes me",
+        figs={"hero": {"keys": [
+            K(0, [0.7, 0.0, 5.9], -26.0, look="cam", hidden=True),
+            K("@Nobody-1", [0.7, 0.0, 5.9], -26.0, look="cam", hidden=True),
+            K("@Nobody", [0.7, 0.0, 5.9], -26.0, look="cam", hidden=False),
+            K("end", [0.7, 0.0, 5.9], -26.0, look="cam", hidden=False),
+        ]}},
         acts={"hero": [A("headShake", "@Nobody", len=18), A("shrug", "@believes", len=18),
                        A("expr", "@Nobody", expr="worried")]},
-        raw={"tags": ["_scene"], "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
-             "cam": cam2([4.2, 1.8, 10.2], [0.2, 0.98, 4.1], 50, [4.1, 1.78, 10.0], [0.2, 0.98, 4.1], 49)},
-        compose={"see": [{"id": "hero", "f": [0, "end"]}]},
+        raw={"tags": ["_scene", "empty_beat", "held_beat", "ignore:hero@0-56"],
+             "blockProps": [prop(MOON_BOXES, [PK(0, MOON_AT), PK("@Nobody", MOON_AT, hidden=True)], ["moon"])],
+             "rims": moon_rims([0.0, 1.62, 2.0], i=1.5, reach=3.6, keys=[[0, 1], ["@Nobody", 0]]),
+             "bursts": [{"f": 4, "at": [0.0, 1.42, 2.0], "colors": ["#ffffff", "#eaf4ff", "#cfe4ff"], "n": 8, "speed": 0.9, "size": 0.07}],
+             "cam": [
+                 C(0, [0.4, 7.6, 3.25], [0.0, 1.05, 2.4], 40),
+                 C("@Nobody-1", [0.38, 7.35, 3.2], [0.0, 1.04, 2.4], 37),
+                 C("@Nobody", [2.8, 1.8, 11.2], [0.62, 1.04, 5.9], 42, cut=True),
+                 C("end", [2.72, 1.79, 11.05], [0.62, 1.05, 5.9], 42),
+             ]},
+        compose={"see": [{"at": [0.0, 1.22, 2.0], "name": "moon", "f": [0, 56]},
+                         {"id": "hero", "f": [57, "end"]}]},
     )
 
     sb.add_shot(
@@ -225,56 +319,61 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"tags": ["_scene", "empty_beat"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
+             "rims": moon_rims([0.0, 1.55, 2.0], i=1.35, reach=3.4),
+             "bursts": [{"f": 6, "at": [0.0, 1.38, 2.0], "colors": ["#ffffff", "#eaf4ff", "#cfe4ff"], "n": 8, "speed": 0.8, "size": 0.06}],
              "cam": cam2([0.0, 2.6, 3.8], [0.0, 1.15, 2.05], 52, [0.0, 2.58, 3.68], [0.0, 1.15, 2.05], 50)},
         compose={"see": [{"at": [0.0, 1.18, 2.05], "name": "moon", "f": [0, "end"]}]},
     )
 
     hk03 = [
-        K(0, [0.7, 0.0, 5.95], -55.2, gait="run"),
-        K("@ran", [2.5, 0.0, 7.2], -55.2, gait="run"),
-        # he arrives at the bucket still facing the way he ran (toward lens), so the grab
-        # reads on his face; then he turns on the spot and sprints back to the well. Only
-        # the one sprint-away keyframe has his back to us, instead of two.
-        K("@bucket", [2.5, 0.0, 7.2], -55.2, gait="idle"),
-        K("@ran#1", [2.5, 0.0, 7.2], 111.0, gait="idle"),
-        K("@I#2", [-0.9, 0.0, 5.9], 111.0, gait="run"),
-        # he stops at the rope, turns back toward the well/camera, worried
-        K("@rope", [-0.9, 0.0, 5.9], -12.0, gait="idle"),
-        K("end", [-0.9, 0.0, 5.9], -12.0, gait="idle"),
+        K(0, [0.9, 0.0, 6.0], -55.0, gait="run"),
+        K("@ran", [2.45, 0.0, 7.05], -56.0, gait="run"),
+        K("@bucket", [2.45, 0.0, 7.05], -56.0, gait="idle"),
+        K(22, [2.45, 0.0, 7.05], -56.0, gait="idle"),
+        K(30, [2.45, 0.0, 7.05], 103.0, gait="run"),
+        K(50, [-0.75, 0.0, 6.30], 103.0, gait="run"),
+        K("@rope", [-0.75, 0.0, 6.30], -8.0, gait="idle"),
+        K("end", [-0.75, 0.0, 6.30], -8.0, gait="idle"),
     ]
     sb.add_shot(
         "03", set_name=DUSK, cut=True, fit=False, subject="hero", shot="wide",
-        card="hero runs for a bucket, then runs back for the rope by the well",
+        card="hero runs for a bucket, lifts it, then sprints back for the rope by the well",
         figs={"hero": {"keys": hk03}},
-        acts={"hero": [A("reach", "@bucket", target=[2.55, 0.35, 7.55], len=14),
-                       A("fists", "@rope", len=20),
+        acts={"hero": [A("reach", "@bucket", target=[2.78, 0.35, 7.45], len=12),
+                       A("lift", "@rope", len=999),
                        A("expr", "@rope", expr="worried")]},
         raw={"tags": ["_scene"],
              "blockProps": [
-                 prop(BUCKET_BOXES, [(0, [2.65, 0.0, 7.55])], ["bucket"]),
-                 prop(ROPE_BOXES, [(0, [-1.15, 0.0, 5.7])], ["rope"]),
+                 prop(BUCKET_BOXES, [(0, [2.78, 0.0, 7.46]), (14, [2.78, 0.0, 7.46]), ("@bucket", [2.78, 0.0, 7.46]),
+                                     (25, [2.86, 0.68, 7.26]), (30, [2.86, 0.68, 7.26]),
+                                     (50, [-1.05, 0.68, 6.18]), (52, [-0.58, 0.68, 6.62]), ("end", [-0.58, 0.68, 6.62])], ["bucket"]),
+                 prop(ROPE_BOXES, [(0, [-1.32, 0.0, 6.68]), ("@rope", [-1.32, 0.0, 6.68]),
+                                   ("end", [-1.05, 0.72, 6.50])], ["rope"]),
              ],
              "cam": [
-                 C(0, [0.9, 2.4, 13.8], [0.95, 0.95, 6.2], 62),
-                 C("@ran", [1.15, 2.38, 13.7], [1.45, 0.95, 6.4], 60),
-                 C("@bucket", [1.15, 2.36, 13.6], [1.55, 0.95, 6.4], 58),
-                 C("@I#2", [0.8, 2.35, 13.5], [0.65, 0.95, 6.2], 58),
-                 C("end", [0.7, 2.35, 13.4], [0.55, 0.95, 6.1], 58),
+                 C(0, [0.85, 2.35, 14.4], [0.95, 0.92, 6.3], 64),
+                 C("@ran", [0.9, 2.34, 14.2], [1.5, 0.92, 6.3], 62),
+                 C("@bucket", [0.92, 2.32, 14.0], [1.5, 0.92, 6.3], 61),
+                 C(30, [0.86, 2.31, 14.0], [1.4, 0.93, 6.3], 61),
+                 C("@rope", [0.78, 2.3, 13.8], [1.0, 0.96, 6.25], 60),
+                 C("end", [0.77, 2.29, 13.7], [0.95, 0.97, 6.2], 59),
              ]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
 
     sb.add_shot(
         "04", set_name=DUSK, cut=True, fit=False, subject={"at": [0.0, 1.12, 2.0]}, shot="medium",
-        card="my own POV over the rim: I lower the bucket, the moon slips through the water",
+        card="my own POV over the rim: I scoop with the bucket, the moon slips sideways through the water",
         figs={},
         raw={"tags": ["_scene"],
              "pov": [{"actor": "hero", "f0": 0, "f1": 9999}],
-             "held": {"hero": [{"f": 0, "item": "bucket"}, {"f": "@water", "item": None}]},
+             "held": {"hero": [{"f": 0, "item": "bucket"}]},
              "blockProps": [
-                 prop(MOON_BOXES, [(0, MOON_AT), ("@water", [0.55, 1.12, 2.05]), ("end", [0.95, 1.12, 2.2])], ["moon"]),
+                 prop(MOON_BOXES, [(0, MOON_AT), ("@water", [0.32, 1.0, 2.04]), ("end", [0.55, 0.94, 2.12])], ["moon"]),
              ],
-             "cam": cam2([0.0, 2.72, 4.2], [0.0, 1.12, 2.05], 52, [0.0, 2.7, 4.0], [0.05, 1.1, 2.05], 50)},
+             "rims": moon_rims([0.05, 1.5, 2.0], i=1.45, reach=3.4, keys=[[0, 1.0], ["@water", 0.9], ["end", 0.6]]),
+             "bursts": [{"f": "@water", "at": [0.6, 1.2, 2.05], "colors": ["#bfe4ff", "#ffffff", "#7fc4ff"], "n": 14, "speed": 1.4, "size": 0.08}],
+             "cam": cam2([0.1, 2.9, 4.5], [0.15, 1.0, 2.1], 54, [0.12, 2.86, 4.35], [0.2, 1.0, 2.1], 52)},
         compose={"see": [{"at": [0.2, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -284,11 +383,12 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"tags": ["_scene", "empty_beat"],
              "blockProps": [
-                 prop(NET_BOXES, [(0, [0.15, 1.55, 2.0]), ("@net", [0.15, 1.3, 2.0]),
-                                  ("@slid", [0.55, 1.15, 2.05]), ("end", [0.9, 1.1, 2.1])], ["net"]),
-                 prop(MOON_BOXES, [(0, MOON_AT), ("@slid", [0.75, 1.12, 2.05]), ("end", [1.1, 1.12, 2.15])], ["moon"]),
+                 prop(NET_BOXES, [(0, [0.0, 2.7, 2.0]), ("@net", [0.0, 1.42, 2.0]),
+                                  ("@slid", [0.0, 1.40, 2.0]), ("end", [0.03, 1.38, 2.0])], ["net"]),
+                 prop(MOON_BOXES, [(0, MOON_AT), ("@net", MOON_AT), ("@slid", [0.70, 1.12, 2.05]), ("end", [0.86, 1.12, 2.07])], ["moon"]),
              ],
-             "cam": cam2([0.0, 5.6, 2.0], [0.0, 1.0, 2.05], 58, [0.15, 5.45, 2.05], [0.0, 1.02, 2.05], 53)},
+             "rims": moon_rims([0.15, 1.5, 2.0], i=1.45, reach=3.4, keys=[[0, 1.0], ["@slid", 1.0], ["end", 0.9]]),
+             "cam": cam2([0.4, 5.7, 3.0], [0.3, 1.0, 2.0], 42, [0.42, 5.5, 2.95], [0.36, 1.0, 2.02], 40)},
         compose={"see": [{"at": [0.3, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -303,6 +403,8 @@ def build_autokey(proj_dir: Path) -> None:
                                      ("end", [-0.05, 1.12, 2.62])], ["ladder"]),
                  prop(MOON_BOXES, [(0, MOON_AT), ("@floated", [0.0, 0.92, 2.05]), ("end", [0.0, 0.78, 2.1])], ["moon"]),
              ],
+             "rims": moon_rims([0.0, 1.45, 2.05], i=1.35, reach=3.4, keys=[[0, 1.0], ["@floated", 0.85], ["end", 0.62]]),
+             "bursts": [{"f": "@floated", "at": [0.0, 0.98, 2.1], "colors": ["#bfe4ff", "#ffffff", "#7fc4ff"], "n": 10, "speed": 1.0, "size": 0.07}],
              "cam": cam2([0.0, 3.12, 5.55], [0.0, 0.92, 2.2], 64, [0.0, 3.04, 5.38], [0.0, 0.9, 2.2], 60)},
         compose={"see": [{"at": [0.0, 1.05, 2.2], "name": "well-water", "f": [0, "end"]}]},
     )
@@ -310,36 +412,51 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "07", set_name=DUSK, cut=True, fit=False, subject="mara", shot="two_shot",
         sub_shots=[
-            {"shot": "two_shot", "subject": "mara", "start": 0, "end": "@said",
-             "azimuth": -28, "azimuthTo": -24, "elevation": 6, "fov": 48, "fovTo": 45},
-            {"shot": "closeup", "subject": "mara", "start": "@said", "end": "end",
-             "azimuth": 18, "azimuthTo": 14, "elevation": 3, "fov": 46, "fovTo": 42},
+            {"shot": "two_shot", "subject": "two:hero,mara", "start": 0, "end": "@She",
+             "azimuth": -12, "azimuthTo": -8, "elevation": 12, "fov": 46, "fovTo": 45},
+            {"shot": "medium", "subject": "mara", "start": "@She", "end": "end",
+             "azimuth": 18, "azimuthTo": 14, "elevation": 28, "fov": 42, "fovTo": 40},
         ],
-        card="two-shot: hero calls Mara over, she looks in the well and says 'That's just a reflection' (cut to closeup)",
+        card="two-shot: hero calls Mara over; she leans in, looks down the well and says 'That's just a reflection' (cut to her looking into the well)",
         figs={
-            "hero": {"at": [0.35, 0.0, 6.0], "facing": -35, "look": "mara"},
-            "mara": {"at": [1.85, 0.0, 5.85], "facing": 55, "look": "hero"},
+            "hero": {"keys": [
+                K(0, [0.15, 0.0, 5.58], -8.0, look="mara"),
+                K("@She", [0.15, 0.0, 5.58], -8.0, hidden=True),
+                K("end", [0.15, 0.0, 5.58], -8.0, hidden=True),
+            ]},
+            "mara": {"keys": [
+                K(0, [1.6, 0.0, 5.42], 75.3, look="hero"),
+                K("@called", [1.6, 0.0, 5.42], 75.3, look="hero"),
+                K("@Mara", [1.0, 0.0, 5.38], 100.5, gait="walk"),
+                K("@She", [0.95, 0.0, 5.36], 161.0, look=[0.0, 1.0, 2.0], gait="idle"),
+                K(48, [0.95, 0.0, 5.36], 161.0),
+                K(74, [0.95, 0.0, 5.36], 161.0),
+                K(82, [0.95, 0.0, 5.36], 27.0, look="cam"),
+                K("end", [0.95, 0.0, 5.36], 27.0, look="cam"),
+            ]},
         },
         acts={
             "hero": [A("wave", "@I", len=20), A("expr", "@called", expr="worried"),
                      A("headShake", "@just", len=14)],
-            "mara": [A("lean", "@She", len=26), A("headDrop", "@looked", len=22),
-                     A("talk", "@said", len=34), A("shrug", "@just", len=20),
+            "mara": [A("lean", "@She", len=40), A("headDrop", "@looked", len=24),
+                     A("talk", "@said", len=38), A("shrug", "@just", len=20),
                      A("expr", "@reflection", expr="happy")],
         },
-        raw={"tags": ["_scene"],
+        raw={"tags": ["_scene", "held_beat", "ignore:hero@43-end"],
              "waterReflections": [
                  {"actor": "hero", "waterY": -0.02, "alpha": 0.5, "tint": "#8ad4ff"},
                  {"actor": "mara", "waterY": -0.02, "alpha": 0.5, "tint": "#8ad4ff"},
              ],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
+             "rims": moon_rims([0.0, 1.6, 2.0], i=1.45, reach=4.0),
              "cam": [
-                 C(0, [-2.8, 1.75, 9.3], [1.1, 0.88, 5.75], 48),
-                 C("@said-1", [-2.76, 1.72, 9.25], [1.1, 0.88, 5.75], 47),
-                 C("@said", [3.3, 1.6, 8.9], [1.85, 1.42, 5.85], 46, cut=True),
-                 C("end", [2.9, 1.55, 8.3], [1.85, 1.42, 5.85], 42),
+                 C(0, [1.0, 2.2, 12.0], [0.88, 1.15, 5.2], 46),
+                 C("@She-1", [0.98, 2.18, 11.8], [0.88, 1.15, 5.2], 45),
+                 C("@She", [-1.8, 5.2, 10.6], [1.45, 0.25, 3.2], 42, cut=True),
+                 C("end", [-1.78, 5.08, 10.45], [1.44, 0.25, 3.18], 40),
              ]},
-        compose={"see": [{"id": "hero", "f": [0, "@said"]}, {"id": "mara", "f": [0, "end"]}]},
+        compose={"see": [{"id": "hero", "f": [0, "@She"]}, {"id": "mara", "f": [0, "end"]},
+                         {"at": [0.0, 1.22, 2.0], "name": "moon", "f": ["@She", "end"]}]},
     )
 
     sb.add_shot(
@@ -373,60 +490,71 @@ def build_autokey(proj_dir: Path) -> None:
 
     sb.add_shot(
         "10", set_name=DUSK, cut=True, fit=False, subject="mara", shot="medium",
-        card="Mara leans over the rim of the well and squints down into the water",
+        card="high three-quarter: Mara leans right over the rim and squints down at the moon in the water, hero watching from the corner of the well",
         figs={
-            "hero": {"at": [0.6, 0.0, 5.8], "facing": -15, "look": "mara"},
-            "mara": {"at": [1.85, 0.0, 6.3], "facing": 85, "look": [1.35, 1.95, 4.35]},
+            "hero": {"at": [1.3, 0.0, 5.65], "facing": -14.2, "look": "mara"},
+            "mara": {"at": [3.35, 0.0, 4.3], "facing": 124.5, "look": [0.0, 1.25, 2.0]},
         },
         acts={
-            "mara": [A("lean", "@leaned", len=30), A("reach", "@leaned", target=[1.35, 1.95, 4.35], len=24),
+            "mara": [A("lean", "@leaned", len=30), A("reach", "@leaned", target=[2.25, 2.55, 3.85], len=24),
+                     A("headDrop", "@squinted", len=18),
                      A("expr", "@squinted", expr="worried")],
             "hero": [A("lookUp", "@rim", len=20), A("expr", 0, expr="worried")],
         },
         raw={"tags": ["_scene"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
-             "cam": cam2([3.9, 1.8, 10.8], [1.15, 1.0, 5.95], 50, [3.82, 1.78, 10.7], [1.15, 1.0, 5.95], 49)},
-        compose={"see": [{"id": "mara", "f": [0, "end"]}, {"id": "hero", "f": [0, "end"]}]},
+             "rims": moon_rims([0.0, 1.55, 2.0], i=1.35, reach=3.6),
+             "cam": cam2([2.4, 4.9, 10.0], [2.5, 0.3, 2.6], 66, [2.38, 4.78, 9.85], [2.48, 0.3, 2.6], 64)},
+        compose={"see": [{"id": "mara", "f": [0, "end"]}, {"id": "hero", "f": [0, "end"]},
+                         {"at": [0.0, 1.25, 2.0], "name": "moon", "f": [0, "end"]}]},
     )
 
     sb.add_shot(
-        "11", set_name=DUSK, cut=True, fit=False, subject={"at": [-1.2, 8.0, 1.6]}, shot="wide",
-        card="sky: a cloud crosses the sky and the moon's reflection goes out",
+        "11", set_name=DUSK, cut=True, fit=False, subject={"at": [0.0, 1.12, 2.0]}, shot="wide",
+        card="sky: a cloud swallows the moon's light - cut to the well: the reflection goes out",
         figs={},
         raw={"tags": ["_scene", "empty_beat"],
              "waterReflections": [{"actor": "hero", "waterY": -0.02, "alpha": 0.45, "tint": "#8ad4ff"}],
              "blockProps": [
-                 prop(CLOUD_BOXES, [(0, [-4.0, 8.0, 1.5]), ("@crossed", [-0.7, 8.0, 1.5]), ("end", [0.25, 8.0, 1.5])], ["cloud"]),
-                 prop(MOON_BOXES, [(0, MOON_AT), ("@went", MOON_AT, True), ("end", MOON_AT, True)], ["moon"]),
+                 prop(CLOUD_BOXES, [PK(0, [-4.0, 8.0, 1.5]), PK("@crossed", [-0.7, 8.0, 1.5]),
+                                    PK("@sky", [-0.15, 8.0, 1.5], hidden=True), PK("end", [-0.15, 8.0, 1.5], hidden=True)], ["cloud"]),
+                 prop(MOON_BOXES, [PK(0, MOON_AT), PK("@sky", MOON_AT), PK("@went", MOON_AT, hidden=True),
+                                   PK("end", MOON_AT, hidden=True)], ["moon"]),
              ],
-             "cam": cam2([0.2, 5.9, 8.2], [-0.9, 7.5, 1.55], 56, [0.1, 5.85, 8.0], [-0.9, 7.5, 1.55], 53)},
-        compose={"see": [{"at": [-1.2, 8.3, 1.6], "name": "cloud", "f": [0, "end"]}]},
+             "rims": moon_rims([0.0, 1.6, 2.0], i=1.45, reach=3.6,
+                               keys=[[0, 1.0], ["@sky", 1.0], ["@went", 0.0], ["end", 0.0]]),
+             "cam": [
+                 C(0, [0.2, 5.9, 8.2], [-0.9, 7.5, 1.55], 56),
+                 C("@sky-1", [0.1, 5.85, 8.0], [-0.9, 7.5, 1.55], 53),
+                 C("@sky", [1.7, 5.9, 3.6], [0.3, 1.0, 2.0], 42, cut=True),
+                 C("end", [1.7, 5.78, 3.58], [0.32, 1.0, 2.02], 40),
+             ]},
+        compose={"see": [{"at": [-1.0, 8.3, 1.6], "name": "cloud", "f": [0, "@sky"]},
+                         {"at": [0.0, 1.22, 2.0], "name": "moon", "f": ["@sky", "end"]}]},
     )
 
     sb.add_shot(
         "12", set_name=DUSK, cut=True, fit=False, subject="two:hero,mara", shot="two_shot",
-        card="hero grabs the rope, Mara grabs his coat",
+        card="hero grabs the rope and hauls it up to his chest; Mara lunges in and grabs the back of his coat",
         figs={
-            "hero": {"at": [0.35, 0.0, 6.0], "facing": 80, "look": [-0.35, 0.5, 5.35]},
-            "mara": {"at": [1.75, 0.0, 5.95], "facing": 85, "look": "hero"},
+            "hero": {"at": [0.35, 0.0, 6.0], "facing": 80.0, "look": [-0.45, 0.6, 6.12]},
+            "mara": {"at": [1.75, 0.0, 5.95], "facing": 92.0, "look": "hero"},
         },
         acts={
-            "hero": [A("reach", "@grabbed", target=[-0.35, 0.55, 5.35], len=18),
-                     A("fists", "@rope", len=20), A("expr", "@rope", expr="worried")],
-            "mara": [A("reach", "@grabbed#2", target=[0.55, 0.95, 6.0], len=16),
+            "hero": [A("reach", "@grabbed", target=[-0.45, 0.35, 6.10], len=8),
+                     A("lift", "@rope", len=999), A("expr", "@rope", expr="worried")],
+            "mara": [A("reach", "@grabbed#2", target=[0.62, 1.15, 6.02], len=16),
                      A("lean", "@coat", len=22), A("expr", "@coat", expr="worried")],
         },
         raw={"tags": ["_scene"],
              "blockProps": [
-                 prop(ROPE_BOXES, [(0, [-0.35, 0.25, 5.35]), ("@grabbed", [-0.35, 0.25, 5.35]),
-                                   ("@grabbed#2", [0.25, 0.78, 5.85]), ("@coat", [0.45, 0.92, 5.95]),
-                                   ("end", [0.45, 0.92, 5.95])], ["rope"]),
-                 prop(COAT_BOXES, [(0, [0.55, 0.55, 6.0]), ("@grabbed", [0.55, 0.55, 6.0]),
-                                   ("@grabbed#2", [0.55, 0.55, 6.0]), ("@coat", [0.42, 0.62, 5.9]),
-                                   ("end", [0.42, 0.62, 5.9])], ["coat"]),
+                 prop(ROPE_BOXES, [PK(0, [-0.45, 0.0, 6.12]), PK("@grabbed", [-0.45, 0.0, 6.12]),
+                                   PK("@rope", [-0.06, 1.05, 6.07]), PK("@grabbed#2", [-0.06, 1.05, 6.07]),
+                                   PK("@coat", [0.22, 1.00, 6.16]), PK("end", [0.22, 1.00, 6.16])], ["rope"]),
              ],
              "cam": cam2([-2.9, 1.65, 9.8], [1.05, 0.93, 5.8], 46, [-2.85, 1.65, 9.7], [1.05, 0.93, 5.8], 45)},
-        compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]}]},
+        compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]},
+                         {"at": [-0.05, 1.2, 6.08], "name": "rope", "f": ["@rope", "end"]}]},
     )
 
     sb.add_shot(
@@ -448,7 +576,8 @@ def build_autokey(proj_dir: Path) -> None:
         card="over the rim at night: the moon in the well is gone",
         figs={},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
-             "blockProps": [prop(MOON_BOXES, [(0, MOON_AT), ("@gone", MOON_AT, True), ("end", MOON_AT, True)], ["moon"])],
+             "blockProps": [prop(MOON_BOXES, [PK(0, MOON_AT), PK("@gone", MOON_AT, hidden=True), PK("end", MOON_AT, hidden=True)], ["moon"])],
+             "rims": moon_rims([0.0, 1.55, 2.0], i=1.35, reach=3.4, keys=[[0, 0.85], ["@gone", 0.0], ["end", 0.0]]),
              "cam": cam2([0.0, 2.6, 3.9], [0.0, 1.12, 2.05], 52, [0.0, 2.58, 3.78], [0.0, 1.12, 2.05], 50)},
         compose={"see": [{"at": [0.0, 1.12, 2.05], "name": "well-water", "f": [0, "end"]}]},
     )
@@ -460,9 +589,9 @@ def build_autokey(proj_dir: Path) -> None:
         "neighbor-a": {"at": [-0.8, 0.0, 5.8], "facing": 0, "look": "cam"},
         "neighbor-b": {"at": [4.7, 0.0, 5.0], "facing": 0, "look": "cam"},
         "mayor": {"keys": [
-            K(0, [6.4, 0.0, 8.6], 127.9, gait="walk"),
-            K("@The#2", [4.8, 0.0, 7.35], 127.9, gait="walk"),
-            K("end", [4.45, 0.0, 7.15], 127.9, gait="idle"),
+            K(0, [7.2, 0.0, 9.4], 134.0, gait="walk"),
+            K("@The#2", [5.6, 0.0, 7.7], 134.0, gait="walk"),
+            K("end", [5.05, 0.0, 7.3], 134.0, gait="idle"),
         ]},
     }
     sb.add_shot(
@@ -474,27 +603,42 @@ def build_autokey(proj_dir: Path) -> None:
             {"shot": "medium", "subject": "mayor", "start": "@The#2", "end": "end",
              "azimuth": -55, "azimuthTo": -50, "elevation": 5, "fov": 46, "fovTo": 44},
         ],
-        card="the whole town comes out with lanterns; cut to the mayor hurrying over in her coat",
+        card="the whole town comes out with glowing lanterns; cut to the mayor hurrying over in her coat, lantern in hand",
         figs=figs15,
         acts={
             "hero": [A("wave", 0, len=26), A("bounce", 8, len=24), A("expr", 0, expr="worried")],
-            "mara": [A("wave", 4, len=24), A("bounce", 10, len=22), A("expr", 0, expr="worried")],
-            "neighbor-a": [A("shrug", 6, len=24), A("expr", 0, expr="worried")],
-            "neighbor-b": [A("nod", 2, n=2), A("wave", 12, len=22), A("expr", 0, expr="worried")],
-            "mayor": [A("pump", 0, len=30), A("lean", "@hurried", len=22), A("expr", "@coat", expr="worried")],
+            "mara": [A("lift", 0, len=999), A("bounce", 10, len=22), A("expr", 0, expr="worried")],
+            "neighbor-a": [A("lift", 0, len=999), A("shrug", 6, len=24), A("expr", 0, expr="worried")],
+            "neighbor-b": [A("lift", 0, len=999), A("nod", 2, n=2), A("expr", 0, expr="worried")],
+            "mayor": [A("lift", 0, len=999), A("lean", "@hurried", len=22), A("expr", "@coat", expr="worried")],
         },
-        props=[held("lantern", "hero"), held("lantern", "mara"), held("lantern", "neighbor-a"),
-               held("lantern", "neighbor-b")],
-        raw={"sky": NIGHT_SKY, "tags": ["_scene", "exit:mayor@0-40", "ignore:mayor@0-48",
+        raw={"sky": NIGHT_SKY, "tags": ["_scene", "ignore:mayor@0-51",
                                        "exit:hero@52-end", "exit:mara@52-end",
-                                       "exit:neighbor-a@52-end", "exit:neighbor-b@52-end"],
+                                       "exit:neighbor-a@52-end", "exit:neighbor-b@52-end",
+                                       "ignore:hero@52-end", "ignore:mara@52-end",
+                                       "ignore:neighbor-a@52-end", "ignore:neighbor-b@52-end"],
              "armor": {"mayor": [{"f": 0, "tier": "leather", "pieces": ["chest"]}]},
              "wallClocks": [clock(TOWER_CLOCK, 8, 40)],
+             "blockProps": [
+                 prop(LANTERN_BOXES, [(0, [1.18, 1.0, 5.95]), ("end", [1.18, 1.0, 5.95])], ["lantern-hero"]),
+                 prop(LANTERN_BOXES, [(0, [3.58, 1.0, 6.95]), ("end", [3.58, 1.0, 6.95])], ["lantern-mara"]),
+                 prop(LANTERN_BOXES, [(0, [-0.42, 1.0, 5.95]), ("end", [-0.42, 1.0, 5.95])], ["lantern-na"]),
+                 prop(LANTERN_BOXES, [(0, [5.08, 1.0, 5.15]), ("end", [5.08, 1.0, 5.15])], ["lantern-nb"]),
+                 prop(LANTERN_BOXES, [(0, [6.82, 1.0, 9.02]), ("@The#2", [5.22, 1.02, 7.33]),
+                                      ("end", [4.69, 1.04, 6.94])], ["lantern-mayor"]),
+             ],
+             "rims": [
+                 rim_fixed("l-hero", [1.18, 1.5, 6.15], color="#ffc46a", i=0.9, reach=4.2, flicker=0.12),
+                 rim_fixed("l-mara", [3.58, 1.5, 7.15], color="#ffc46a", i=0.9, reach=4.2, flicker=0.12),
+                 rim_fixed("l-na", [-0.42, 1.5, 6.15], color="#ffc46a", i=0.9, reach=4.2, flicker=0.12),
+                 rim_fixed("l-nb", [5.08, 1.5, 5.35], color="#ffc46a", i=0.9, reach=4.2, flicker=0.12),
+                 rim_fixed("l-mayor", [4.95, 1.55, 7.05], color="#ffc46a", i=1.1, reach=4.6, flicker=0.12),
+             ],
              "cam": [
-                 C(0, [2.9, 2.85, 19.2], [2.24, 1.2, 5.8], 59),
-                 C("@The#2-1", [2.8, 2.8, 18.8], [2.24, 1.2, 5.8], 57),
-                 C("@The#2", [3.5, 1.45, 4.3], [4.55, 0.76, 7.15], 57, cut=True),
-                 C("end", [3.55, 1.44, 4.42], [4.45, 0.76, 7.15], 56),
+                 C(0, [2.6, 3.4, 17.5], [2.3, 1.25, 5.9], 63),
+                 C("@The#2-1", [2.55, 3.35, 17.2], [2.3, 1.25, 5.9], 61),
+                 C("@The#2", [2.4, 5.6, 11.0], [5.3, 0.95, 7.45], 50, cut=True),
+                 C("end", [2.4, 5.57, 10.88], [5.05, 0.95, 7.35], 48),
              ]},
         compose={"see": [{"id": "hero", "f": [0, "@The#2"]}, {"id": "mara", "f": [0, "@The#2"]},
                          {"id": "neighbor-a", "f": [0, "@The#2"]}, {"id": "neighbor-b", "f": [0, "@The#2"]},
@@ -543,12 +687,12 @@ def build_autokey(proj_dir: Path) -> None:
             "golem": {"keys": gk18},
         },
         acts={
-            "golem": [A("lift", 0, len=999), A("nod", "@spoon", n=2)],
+            "golem": [A("nod", "@spoon", n=2), A("reach", "@arrived", target=[4.65, 1.9, 5.65], len=26)],
             "hero": [A("doubleTake", "@golem", len=16), A("expr", "@spoon", expr="shock")],
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(SPOON_BOXES, [(0, [7.9, 1.10, 4.95]), ("@arrived", [6.5, 1.12, 5.35]),
-                                               ("end", [5.7, 1.12, 5.55])], ["spoon"])],
+             "blockProps": [prop(SPOON_BOXES, [(0, [7.6, 0.08, 5.6]), ("@arrived", [5.6, 0.08, 5.95]),
+                                               ("end", [4.65, 0.08, 6.05])], ["spoon"])],
              "cam": cam2([-0.85, 1.84, 10.2], [4.2, 0.80, 5.7], 57, [-0.84, 1.83, 10.1], [4.16, 0.80, 5.7], 56)},
         compose={"see": [{"id": "golem", "f": [0, "end"]}, {"id": "hero", "f": [0, "end"]}]},
     )
@@ -622,11 +766,18 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [
                  prop(WATER_BOXES, [(0, [0.0, 1.08, 2.0]), ("@water", [0.0, 1.08, 2.0]),
-                                    ("@dropped", [0.0, 0.58, 2.0]), ("end", [0.0, 0.36, 2.0])], ["water"]),
-                 prop(BUCKET_BOXES, [(0, [1.0, 1.35, 3.2]), ("@after", [1.05, 2.35, 4.15]), ("end", [0.95, 2.04, 4.2])], ["bucket"]),
-                 prop(BUCKET_BOXES, [(0, [0.25, 1.45, 3.0]), ("@bucket#2", [0.3, 2.45, 4.15]), ("end", [0.2, 2.06, 4.05])], ["bucket"]),
+                                    ("@dropped", [0.0, 0.72, 2.0]), (50, [0.0, 0.42, 2.0]),
+                                    ("end", [0.0, 0.30, 2.0])], ["water"]),
+                 prop(BUCKET_BOXES, [(0, [1.0, 1.10, 3.2]), (9, [1.05, 2.30, 4.05]),
+                                     (30, [0.95, 3.30, 4.25]), ("end", [0.92, 3.45, 4.30])], ["bucket"]),
+                 prop(BUCKET_BOXES, [(0, [0.25, 1.25, 3.0]), (16, [0.30, 2.30, 4.05]),
+                                     (34, [0.20, 3.00, 4.20]), ("end", [0.18, 3.15, 4.25])], ["bucket"]),
              ],
-             "cam": cam2([1.3, 3.55, 6.6], [0.0, 1.0, 2.2], 58, [1.1, 3.35, 6.25], [0.0, 1.0, 2.2], 52)},
+             "bursts": [
+                 {"f": 7, "at": [1.0, 1.15, 3.2], "colors": ["#bfe4ff", "#ffffff", "#7fc4ff"], "n": 12, "speed": 1.3, "size": 0.08},
+                 {"f": 14, "at": [0.3, 1.25, 3.0], "colors": ["#bfe4ff", "#ffffff", "#7fc4ff"], "n": 12, "speed": 1.3, "size": 0.08},
+             ],
+             "cam": cam2([1.8, 4.2, 7.0], [0.0, 0.9, 2.1], 54, [1.72, 4.05, 6.85], [0.0, 0.9, 2.1], 52)},
         compose={"see": [{"at": [0.0, 1.0, 2.1], "name": "well-water", "f": [0, "end"]}]},
     )
 
@@ -639,8 +790,13 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [
                  prop(MUD_BOXES, [(0, [1.0, 0.06, 1.15]), ("@stirred", [1.06, 0.08, 1.2]), ("end", [1.0, 0.06, 1.15])], ["mud"]),
-                 prop(SPOON_BOXES, [(0, [2.05, 0.95, 0.35]), ("@stirred", [1.5, 0.6, 0.85]), ("@mud", [1.1, 0.22, 1.1]),
-                                    ("end", [1.35, 0.55, 1.0])], ["spoon"]),
+                 prop(SPOON_BOXES, [
+                     PK(0, [1.05, 0.14, 1.28], rot=[-18, 0, -38]),
+                     PK("@stirred", [0.88, 0.10, 1.16], rot=[-12, 0, -34]),
+                     PK("@mud", [1.08, 0.14, 1.30], rot=[-20, 0, -42]),
+                     PK("@spoon", [0.92, 0.11, 1.18], rot=[-14, 0, -36]),
+                     PK("end", [0.98, 0.13, 1.24], rot=[-18, 0, -38]),
+                 ], ["spoon"]),
              ],
              "cam": cam2([-3.6, 2.4, -2.0], [1.6, 1.0, 0.6], 58, [-3.55, 2.38, -1.9], [1.6, 1.0, 0.6], 56)},
         compose={"see": [{"id": "golem", "f": [0, "end"]}, {"at": [1.0, 0.25, 1.15], "name": "mud", "f": [0, "end"]}]},
@@ -661,6 +817,7 @@ def build_autokey(proj_dir: Path) -> None:
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [prop(LANTERN_BOXES, [(0, [1.58, 1.00, 6.25]), ("@hands", [1.58, 1.00, 6.25]),
                                                  ("@held", [1.82, 1.02, 6.55]), ("end", [1.78, 1.00, 6.50])], ["lantern"])],
+             "rims": lantern_rims([1.8, 1.4, 6.5], i=0.9, reach=4.0, spill=[1.6, 1.5, 6.4]),
              "cam": cam2([0.4, 1.7, 12.6], [1.35, 1.15, 5.95], 48, [0.35, 1.68, 12.5], [1.35, 1.15, 5.95], 47)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]}]},
     )
@@ -674,6 +831,8 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [prop(LANTERN_BOXES, [(0, LANTERN_REST)], ["lantern"])],
+             "rims": lantern_rims([0.5, 1.45, 2.5], i=1.25, reach=3.8,
+                                  keys=[[0, 0.0], ["@glowed", 1.0], ["end", 1.0]], spill=[0.5, 1.35, 2.2]),
              "bursts": [{"f": "@glowed", "at": [0.5, 1.45, 2.5], "colors": ["#ffd88a", "#fff0b0", "#ffb84d"], "n": 10, "speed": 1.0, "size": 0.08}],
              "cam": cam2([-2.2, 2.1, -1.6], [0.4, 1.1, 2.4], 50, [-1.9, 2.0, -1.2], [0.4, 1.1, 2.4], 46)},
         compose={"see": [{"at": [0.5, 1.3, 2.5], "name": "lantern", "f": [0, "end"]}]},
@@ -685,6 +844,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [prop(LANTERN_BOXES, [(0, LANTERN_REST)], ["lantern"])],
+             "rims": lantern_rims([0.5, 1.4, 2.5], i=1.15, reach=3.4, spill=[0.5, 1.3, 2.2]),
              "cam": cam2([-0.9, 1.6, 0.2], [0.48, 1.25, 2.5], 40, [-0.8, 1.55, 0.45], [0.48, 1.25, 2.5], 36)},
         compose={"see": [{"at": [0.5, 1.35, 2.5], "name": "lantern", "f": [0, "end"]}]},
     )
@@ -697,6 +857,8 @@ def build_autokey(proj_dir: Path) -> None:
                        A("expr", "@realized", expr="shock")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [prop(LANTERN_BOXES, [(0, LANTERN_REST)], ["lantern"])],
+             "rims": [rim_fixed("hero-warm", [0.5, 2.1, 4.7], color="#ffc46a", i=1.2, reach=5.0, flicker=0.08)]
+                     + lantern_rims([0.5, 1.4, 2.5], i=0.9, reach=3.2),
              "cam": cam2([0.3, 1.0, -1.2], [0.5, 4.85, 5.3], 46, [0.35, 1.1, -0.8], [0.5, 4.85, 5.3], 42)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
@@ -707,6 +869,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [prop(LANTERN_BOXES, [(0, LANTERN_REST)], ["lantern"])],
+             "rims": lantern_rims([0.5, 1.4, 2.5], i=1.2, reach=3.8, spill=[0.6, 1.3, 2.2]),
              "cam": cam2([2.9, 1.7, -2.2], [0.2, 1.0, 2.35], 52, [2.6, 1.6, -1.9], [0.2, 1.0, 2.35], 48)},
         compose={"see": [{"at": [0.5, 1.3, 2.5], "name": "lantern", "f": [0, "end"]}]},
     )
@@ -714,12 +877,14 @@ def build_autokey(proj_dir: Path) -> None:
     sb.add_shot(
         "28", set_name=WELL, cut=True, fit=False, subject="mayor", shot="medium",
         card="the mayor lowers the ladder down into the empty well",
-        figs={"mayor": {"at": [-1.5, 4.0, 5.5], "facing": -165, "look": "cam"}},
-        acts={"mayor": [A("reach", "@lowered", target=[-0.9, 2.6, 4.7], len=26),
-                        A("lean", "@ladder", len=24), A("expr", "@lowered", expr="worried")]},
+        figs={"mayor": {"at": [-1.6, 4.0, 5.35], "facing": -160, "look": [0.4, 1.0, 3.0]}},
+        acts={"mayor": [A("lean", "@lowered", len=40),
+                        A("reach", "@lowered", target=[-1.2, 3.55, 4.75], len=46),
+                        A("expr", "@lowered", expr="worried")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(LADDER_BOXES, [(0, [-1.5, 2.5, 4.7]), ("@lowered", [-1.5, 0.1, 4.7]), ("end", [-1.5, 0.0, 4.6])], ["ladder"])],
-             "cam": cam2([1.3, 1.25, -0.8], [-1.0, 3.3, 5.2], 50, [1.5, 1.35, -0.4], [-1.0, 3.3, 5.2], 46)},
+             "blockProps": [prop(LADDER_BOXES, [(0, [-1.2, 2.0, 4.75]), ("@lowered", [-1.2, 1.0, 4.75]),
+                                                ("end", [-1.2, 0.15, 4.75])], ["ladder"])],
+             "cam": cam2([1.9, 1.4, -1.6], [-0.9, 2.7, 4.8], 52, [1.86, 1.39, -1.56], [-0.9, 2.69, 4.8], 51)},
         compose={"see": [{"id": "mayor", "f": [0, "end"]}]},
     )
 
@@ -738,37 +903,50 @@ def build_autokey(proj_dir: Path) -> None:
         acts={"mayor": [A("climb", 0, len=18), A("armsUp", "@held", len=999),
                         A("expr", "@held", expr="excited")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "airborne:mayor@0-18"],
-             "blockProps": [prop(LADDER_BOXES, [(0, [-1.5, 0.0, 4.6]), ("end", [-1.5, 0.0, 4.6])], ["ladder"]),
-                            prop(LADDER_BOXES, [(0, [-1.5, 2.0, 4.6]), ("end", [-1.5, 2.0, 4.6])], ["ladder"]),
-                            prop(LANTERN_BOXES, [(0, LANTERN_REST), ("@held", LANTERN_REST),
-                                                 ("@it", [-0.25, 1.15, 3.25]), ("@up", [-1.0, 1.50, 3.3]),
-                                                 ("end", [-1.0, 1.50, 3.3])], ["lantern"])],
+             "blockProps": [prop(LADDER_BOXES, [(0, [-1.4, 0.0, 4.62]), ("end", [-1.4, 0.0, 4.62])], ["ladder"]),
+                            prop(LADDER_BOXES, [(0, [-1.4, 2.0, 4.62]), ("end", [-1.4, 2.0, 4.62])], ["ladder"]),
+                            prop(LANTERN_BOXES, [(0, LANTERN_REST), (16, LANTERN_REST),
+                                                 (22, [-0.45, 1.70, 3.25]), (31, [-0.75, 2.25, 3.35]),
+                                                 ("end", [-0.75, 2.25, 3.35])], ["lantern"])],
+             "rims": [
+                 rim_fixed("lantern-rest", [0.5, 1.5, 2.5], color="#ffc46a", i=1.0, reach=4.0, flicker=0.12,
+                           keys=[[0, 0.8], ["@and", 0.8], ["@up", 0.0]]),
+                 rim_fixed("lantern-carry", [-0.45, 2.1, 3.25], color="#ffc46a", i=1.3, reach=4.5, flicker=0.12,
+                           keys=[[0, 0.0], ["@and", 0.0], ["@up", 1.0], ["end", 1.0]]),
+                 rim_fixed("lantern-high", [-0.75, 2.75, 3.35], color="#ffc46a", i=1.3, reach=4.8, flicker=0.12,
+                           keys=[[0, 0.0], ["@up", 0.0], ["@sky", 1.0], ["end", 1.0]]),
+             ],
              "cam": [
-                 C(0, [2.4, 2.0, -2.6], [-0.8, 2.4, 3.0], 60),
-                 C("@climbed", [2.35, 1.96, -2.55], [-0.8, 2.1, 3.0], 56),
-                 C("@down", [2.3, 1.92, -2.5], [-0.8, 1.6, 2.8], 52),
-                 C("@and", [2.24, 1.86, -2.44], [-0.7, 1.15, 2.9], 50),
-                 C("@held", [2.2, 1.82, -2.4], [-0.68, 1.1, 2.9], 50),
-                 C("end", [2.16, 1.8, -2.36], [-0.65, 1.12, 2.9], 50),
+                 C(0, [2.55, 0.98, -2.68], [-0.68, 1.47, 3.12], 52),
+                 C("@climbed", [2.52, 0.97, -2.64], [-0.66, 1.46, 3.11], 51),
+                 C("@down", [2.5, 0.96, -2.60], [-0.64, 1.45, 3.1], 50),
+                 C("@held", [2.47, 0.95, -2.57], [-0.63, 1.45, 3.1], 49),
+                 C("end", [2.45, 0.95, -2.55], [-0.63, 1.45, 3.1], 49),
              ]},
-        compose={"see": [{"id": "mayor", "f": [0, "end"]}, {"at": [0.5, 1.3, 2.5], "name": "lantern-rest", "f": [0, "@held"]}]},
+        compose={"see": [{"id": "mayor", "f": [0, "end"]},
+                         {"at": [0.5, 1.3, 2.5], "name": "lantern-rest", "f": [0, "@held"]},
+                         {"at": [-0.7, 2.1, 3.3], "name": "lantern-up", "f": ["@up", "end"]}]},
     )
 
     sb.add_shot(
         "30", set_name=WELL, cut=True, fit=False, subject="mayor", shot="medium",
         card="the old lantern glows warm and round in her hands like a little moon",
-        figs={"mayor": {"at": [-1.3, 0.0, 2.2], "facing": -140, "look": "cam"}},
+        figs={"mayor": {"at": [-1.8, 0.0, 2.5], "facing": -140, "look": "cam"}},
         acts={"mayor": [A("lift", "@glowed", len=999), A("nod", "@warm", n=2),
                         A("expr", "@glowed", expr="happy")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(LANTERN_BOXES, [(0, [-0.98, 0.92, 1.82]), ("@glowed", [-0.98, 1.02, 1.82]), ("end", [-0.98, 1.02, 1.82])], ["lantern"])],
-             "bursts": [{"f": "@glowed", "at": [-0.98, 1.28, 1.82], "colors": ["#ffd88a", "#fff2bc", "#ffb84d"], "n": 12, "speed": 1.1, "size": 0.09}],
-             "cam": cam2([1.6, 1.6, -1.2], [-1.2, 0.92, 2.2], 48, [1.5, 1.58, -1.0], [-1.2, 0.92, 2.2], 47)},
+             "blockProps": [prop(LANTERN_BOXES, [(0, [-1.52, 0.98, 2.15]), ("@glowed", [-1.52, 1.02, 2.15]),
+                                                 ("end", [-1.52, 1.02, 2.15])], ["lantern"])],
+             "rims": lantern_rims([-1.52, 1.4, 2.15], i=1.35, reach=4.2, keys=[[0, 0.85], ["@glowed", 1.0], ["end", 1.0]],
+                                  spill=[-1.6, 1.3, 2.3])
+                     + [rim_fixed("cool", [0.6, 1.5, 0.0], color="#8fb4ff", i=0.5, reach=5.0, flicker=0.0)],
+             "bursts": [{"f": "@glowed", "at": [-1.52, 1.30, 2.15], "colors": ["#ffd88a", "#fff2bc", "#ffb84d"], "n": 12, "speed": 1.1, "size": 0.09}],
+             "cam": cam2([1.3, 1.5, -0.8], [-1.25, 0.98, 2.25], 44, [1.25, 1.5, -0.7], [-1.25, 0.90, 2.25], 42)},
         compose={"see": [{"id": "mayor", "f": [0, "end"]}]},
     )
 
     figs31 = {
-        "hero": {"at": [-1.15, 0.0, 2.5], "facing": -165, "look": "cam"},
+        "hero": {"at": [-1.02, 0.0, 2.5], "facing": -165, "look": "cam"},
         "mara": {"at": [1.3, 0.0, 2.8], "facing": 175, "look": "cam"},
         "mayor": {"at": [0.1, 0.0, 1.2], "facing": -176, "look": "cam"},
     }
@@ -783,6 +961,8 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [prop(LANTERN_BOXES, [(0, [0.12, 1.00, 0.78]), ("end", [0.12, 1.00, 0.78])], ["lantern"])],
+             "rims": lantern_rims([0.12, 1.35, 0.92], i=1.35, reach=4.6, spill=[0.12, 1.2, 1.35])
+                     + [rim_fixed("cool-fill", [0.4, 2.0, -1.0], color="#8fb4ff", i=0.55, reach=8.0, flicker=0.0)],
              "cam": cam2([0.4, 2.45, -3.3], [0.0, 1.12, 1.9], 62, [0.35, 2.4, -3.05], [0.0, 1.12, 1.9], 64)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]},
                          {"id": "mayor", "f": [0, "end"]}]},
@@ -792,17 +972,20 @@ def build_autokey(proj_dir: Path) -> None:
         "32", set_name=WELL, cut=True, fit=False, subject="two:mayor,hero", shot="two_shot",
         card="two-shot: the mayor says the lantern should shine where everyone can see",
         figs={
-            "mayor": {"at": [-1.4, 0.0, 1.2], "facing": -135, "look": "cam"},
-            "hero": {"at": [-2.4, 0.0, 2.5], "facing": -150, "look": "mayor"},
+            "mayor": {"at": [0.15, 0.0, 0.4], "facing": -155, "look": "cam"},
+            "hero": {"at": [-0.65, 0.0, 1.0], "facing": -127, "look": "mayor"},
         },
         acts={
-            "mayor": [A("talk", 0, len=9999), A("lift", "@shine", len=30),
-                      A("point", "@everyone", target=[-0.55, 1.45, 0.75], len=18)],
+            "mayor": [A("talk", 0, len=9999), A("lift", "@shine", len=999),
+                      A("nod", "@everyone", n=2), A("expr", "@said", expr="happy")],
             "hero": [A("nod", "@see", n=2), A("expr", "@said", expr="happy")],
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "blockProps": [prop(LANTERN_BOXES, [(0, [-1.12, 0.90, 0.92]), ("@shine", [-1.08, 1.05, 0.90]), ("end", [-1.08, 1.05, 0.90])], ["lantern"])],
-             "cam": cam2([1.98, 1.62, -1.68], [-1.4, 0.86, 1.35], 47, [1.88, 1.6, -1.52], [-1.4, 0.86, 1.35], 46)},
+             "blockProps": [prop(LANTERN_BOXES, [(0, [0.34, 0.90, 0.05]), ("@shine", [0.34, 1.05, 0.05]),
+                                                 ("end", [0.34, 1.05, 0.05])], ["lantern"])],
+             "rims": lantern_rims([0.34, 1.4, 0.25], i=1.35, reach=4.6, spill=[0.2, 1.3, 0.5])
+                     + [rim_fixed("cool-fill", [0.4, 2.0, -1.0], color="#8fb4ff", i=0.55, reach=8.0, flicker=0.0)],
+             "cam": cam2([1.30, 1.70, -2.90], [-0.05, 0.76, 0.50], 47, [1.22, 1.68, -2.80], [-0.05, 0.76, 0.48], 46)},
         compose={"see": [{"id": "mayor", "f": [0, "end"]}, {"id": "hero", "f": [0, "end"]}]},
     )
 
@@ -819,12 +1002,17 @@ def build_autokey(proj_dir: Path) -> None:
         card="chase behind the hero: he carries the old lantern across the square toward the clock tower, tower ahead",
         figs={"hero": {"keys": hk33}},
         acts={"hero": [A("lift", 0, len=999), A("expr", 0, expr="happy")]},
-        props=[held("lantern", "hero")],
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 8, 40)],
+             "blockProps": [prop(LANTERN_BOXES, [(0, [0.95, 0.68, -1.69]), ("@carried", [-0.45, 0.68, -1.79]),
+                                                 ("end", [-2.45, 0.68, -1.89])], ["lantern"])],
+             "rims": [{"actor": "hero", "color": "#ffc46a", "i": 1.25, "back": 0.8, "up": 1.3,
+                       "reach": 4.8, "flicker": 0.1},
+                      rim_fixed("lantern-glow", [-1.0, 1.5, -1.6], color="#ffc46a", i=1.1, reach=6.0, flicker=0.15)],
              "cam": [
-                 C(0, [6.8, 1.7, -0.5], [-4.0, 3.6, -2.5], 64),
-                 C("end", [6.6, 1.72, -0.6], [-4.2, 3.7, -2.5], 62),
+                 C(0, [6.3, 2.0, -0.3], [-4.0, 1.45, -2.4], 61),
+                 C("@carried", [5.6, 2.0, -0.6], [-4.8, 1.5, -2.4], 59),
+                 C("end", [4.9, 2.0, -0.9], [-5.8, 1.6, -2.4], 57),
              ]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
@@ -840,31 +1028,41 @@ def build_autokey(proj_dir: Path) -> None:
         card="hero climbs the clock tower stairs step by step carrying the lantern",
         figs={"hero": {"keys": hk34}},
         acts={"hero": [A("climb", 0, len=999), A("lift", 0, len=999), A("expr", 0, expr="happy")]},
-        props=[held("lantern", "hero")],
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "airborne:hero@0-end"],
+             "blockProps": [prop(LANTERN_BOXES, [(0, [0.5, 0.72, 5.3]), ("@climbed", [0.5, 2.12, 3.8]),
+                                                 ("@step", [0.5, 3.52, 2.6]), ("end", [0.5, 4.72, 1.2])], ["lantern"])],
+             "rims": [{"actor": "hero", "color": "#ffc46a", "i": 1.1, "back": 0.7, "up": 1.0,
+                       "reach": 5.0, "flicker": 0.12},
+                      rim_fixed("stairs-warm", [0.5, 2.6, 3.6], color="#ffc46a", i=1.1, reach=6.5, flicker=0.12)],
              "cam": [
-                 C(0, [-3.8, 6.6, 0.2], [0.5, 1.6, 4.0], 54),
-                 C("@climbed", [-3.85, 6.55, 0.25], [0.5, 2.4, 3.4], 52),
-                 C("@step", [-3.9, 6.5, 0.3], [0.5, 3.4, 2.6], 50),
-                 C("end", [-3.95, 6.45, 0.35], [0.5, 4.2, 2.2], 48),
+                 C(0, [-4.8, 5.45, 5.0], [0.55, 1.12, 5.3], 48),
+                 C("@climbed", [-4.6, 5.6, 3.2], [0.5, 2.45, 4.0], 48),
+                 C("@step", [-4.6, 6.0, 1.8], [0.5, 3.75, 2.4], 48),
+                 C("end", [-4.6, 6.4, 1.0], [0.5, 4.85, 1.9], 48),
              ]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
 
     sb.add_shot(
-        "35", set_name=TOWER, cut=True, fit=False, subject="hero", shot="medium",
+        "35", set_name=TOWER, cut=True, fit=False, subject="hero", shot="over_shoulder",
         card="hero hangs the old lantern on the tower hook",
-        figs={"hero": {"at": [0.5, 5.0, -0.5], "facing": 180, "look": "cam"}},
+        figs={"hero": {"at": [0.5, 5.0, -0.5], "facing": 180, "look": [0.5, 6.55, -1.55]}},
         acts={"hero": [A("reach", "@hung", target=[0.5, 6.35, -1.55], len=26),
                        A("nod", "@hung", n=2), A("expr", "@hung", expr="happy")]},
-        props=[held("lantern", "hero")],
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
-             "held": {"hero": [{"f": 0, "item": "lantern-hero"}, {"f": "@hung", "item": None}]},
              "blockProps": [
                  prop(HOOK_BOXES, [(0, [0.5, 6.55, -1.55]), ("end", [0.5, 6.55, -1.55])], ["hook"]),
-                 prop(LANTERN_BOXES, [(0, [0.5, 5.55, -0.75]), ("@hung", [0.5, 6.05, -1.55]), ("end", [0.5, 6.05, -1.55])], ["lantern"]),
+                 prop(LANTERN_BOXES, [(0, [0.5, 5.6, -0.9]), ("@hung", [0.5, 6.05, -1.55]), ("end", [0.5, 6.05, -1.55])], ["lantern"]),
              ],
-             "cam": cam2([3.8, 6.4, -5.2], [0.5, 5.8, -1.2], 44, [3.5, 6.3, -4.9], [0.5, 5.8, -1.2], 40)},
+             "rims": [
+                 rim_fixed("lantern", [0.5, 6.5, -1.35], color="#ffc46a", i=1.6, reach=4.5, flicker=0.12,
+                           keys=[[0, 0.7], ["@hung", 1.0], ["end", 1.0]]),
+                 rim_fixed("carried", [0.5, 5.9, -1.0], color="#ffc46a", i=1.0, reach=3.5, flicker=0.12,
+                           keys=[[0, 1.0], ["@hung", 0.0], ["end", 0.0]]),
+             ],
+             "bursts": [{"f": "@hung", "at": [0.5, 6.55, -1.5], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 14, "speed": 1.1, "size": 0.08}],
+             "cam": [C(0, [1.8, 6.1, 4.2], [0.42, 6.0, -1.7], 48),
+                     C("end", [1.86, 6.06, 4.05], [0.43, 5.92, -1.7], 46)]},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
 
@@ -873,7 +1071,7 @@ def build_autokey(proj_dir: Path) -> None:
         card="the lantern's light spills out over every roof in town; hero and mayor look up at the glowing tower",
         figs={
             "hero": {"at": [0.6, 0.0, 5.8], "facing": 0, "look": "cam"},
-            "mayor": {"at": [3.2, 0.0, 6.8], "facing": 0, "look": "cam"},
+            "mayor": {"at": [3.0, 0.0, 6.6], "facing": 0, "look": "cam"},
         },
         acts={
             "hero": [A("lookUp", "@spilled", len=26), A("expr", 0, expr="happy")],
@@ -881,10 +1079,16 @@ def build_autokey(proj_dir: Path) -> None:
         },
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 9, 15)],
-             "blockProps": [prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
-             "bursts": [{"f": "@spilled", "at": [-9.4, 6.55, -4.75], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 28, "speed": 2.0, "size": 0.15}],
+             "blockProps": [prop(TOWER_LANTERN_BOXES_BIG, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
+             "rims": [
+                 rim_fixed("lantern", [-9.4, 6.55, -4.2], color="#ffc46a", i=4.5, reach=10.0, flicker=0.15),
+                 rim_fixed("spill-town", [0.0, 7.0, 4.0], color="#ffd89a", i=2.2, reach=14.0, flicker=0.09),
+                 rim_fixed("spill-square", [6.0, 6.0, 2.0], color="#ffd89a", i=1.8, reach=12.0, flicker=0.09),
+                 rim_fixed("spill-clock", [-4.0, 7.0, 2.0], color="#ffd89a", i=1.8, reach=12.0, flicker=0.09),
+             ],
+             "bursts": [{"f": "@spilled", "at": [-9.4, 6.5, -4.4], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a", "#ffb347"], "n": 40, "speed": 2.6, "size": 0.18}],
              "light": {"hemi": 1.45, "hemiSky": "#ffd9a8", "hemiGround": "#3a3147", "sunI": 0.75, "sun": "#ffcf8a", "blockLight": 14},
-             "cam": cam2([6.0, 7.0, 19.0], [-6.5, 5.2, -1.5], 84, [5.85, 6.95, 18.6], [-6.5, 5.2, -1.5], 83)},
+             "cam": cam2([6.0, 7.0, 19.0], [-6.5, 4.4, -1.5], 84, [5.95, 7.0, 19.1], [-6.4, 4.2, -1.5], 83)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mayor", "f": [0, "end"]},
                          {"at": [-9.4, 6.6, -4.7], "name": "lantern", "f": [0, "end"]},
                          {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
@@ -920,6 +1124,7 @@ def build_autokey(proj_dir: Path) -> None:
         figs={},
         raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT, True), ("@back", MOON_AT), ("end", MOON_AT)], ["moon"])],
+             "rims": moon_rims([0.0, 1.55, 2.0], i=1.35, reach=3.6, keys=[[0, 0.0], ["@back", 1.0], ["end", 1.0]]),
              "bursts": [{"f": "@back", "at": [0.0, 1.25, 2.0], "colors": ["#fff6c8", "#ffffff", "#ffe68a"], "n": 12, "speed": 1.1, "size": 0.09}],
              "cam": cam2([-0.6, 3.9, 7.3], [0.0, 1.05, 2.05], 44, [-0.45, 3.5, 6.4], [0.0, 1.05, 2.05], 38)},
         compose={"see": [{"at": [0.0, 1.15, 2.05], "name": "well-water", "f": [0, "end"]}]},
@@ -933,30 +1138,37 @@ def build_autokey(proj_dir: Path) -> None:
                        A("expr", "@ours", expr="happy")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
+             "rims": moon_rims([0.0, 1.6, 2.0], i=1.35, reach=3.8),
              "cam": cam2([2.6, 1.35, 10.7], [0.2, 1.5, 5.0], 64, [2.45, 1.3, 10.4], [0.2, 1.43, 5.0], 60)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
 
     sb.add_shot(
-        "40", set_name=LIT, cut=True, fit=False, subject={"at": [-9.4, 6.2, -4.8]}, shot="wide",
+        "40", set_name=NIGHT, cut=True, fit=False, subject={"at": [-9.4, 6.2, -4.8]}, shot="wide",
         card="establishing: our lantern glows on the clock tower every night",
         figs={},
-        raw={"tags": ["_scene", "empty_beat"],
+        raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "wallClocks": [clock(TOWER_CLOCK, 9, 30)],
-             "blockProps": [prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
-             "bursts": [{"f": "@glows", "at": [-9.4, 6.1, -4.8], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 16, "speed": 1.4, "size": 0.12}],
-             "cam": cam2([-6.35, 4.35, 1.5], [-9.5, 7.45, -4.85], 44, [-6.1, 4.4, 1.95], [-9.5, 7.45, -4.85], 43)},
+             "blockProps": [prop(TOWER_LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
+             "rims": [
+                 rim_fixed("lantern", [-9.4, 6.55, -4.3], color="#ffc46a", i=3.8, reach=9.0, flicker=0.15),
+                 rim_fixed("spill-street", [2.0, 6.0, 3.0], color="#ffd89a", i=1.5, reach=16.0, flicker=0.09),
+             ],
+             "bursts": [{"f": "@glows", "at": [-9.4, 6.2, -4.7], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 22, "speed": 1.4, "size": 0.12}],
+             "cam": [C(0, [-3.8, 3.6, 4.2], [-9.5, 7.2, -4.85], 46),
+                     C("end", [-4.05, 3.95, 4.0], [-9.5, 7.25, -4.85], 42)]},
         compose={"see": [{"at": [-9.4, 6.6, -4.7], "name": "lantern", "f": [0, "end"]},
                          {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
 
     sb.add_shot(
-        "41", set_name=LIT, cut=True, fit=False, subject={"at": [0.0, 1.12, 2.0]}, shot="medium",
+        "41", set_name=NIGHT, cut=True, fit=False, subject={"at": [0.0, 1.12, 2.0]}, shot="medium",
         card="over the rim: every night, the moon sits in our well",
         figs={},
-        raw={"tags": ["_scene", "empty_beat"],
+        raw={"sky": NIGHT_SKY, "tags": ["_scene", "empty_beat"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
-             "cam": cam2([1.32, 3.25, 5.95], [0.0, 1.05, 2.25], 56, [1.2, 3.08, 5.62], [0.0, 1.05, 2.25], 50)},
+             "rims": moon_rims([0.0, 1.55, 2.0], i=1.4, reach=3.8),
+             "cam": cam2([1.25, 3.2, 5.7], [0.0, 1.08, 2.1], 50, [1.1, 3.05, 5.45], [0.0, 1.06, 2.1], 46)},
         compose={"see": [{"at": [0.0, 1.16, 2.05], "name": "moon", "f": [0, "end"]}]},
     )
 
@@ -966,21 +1178,25 @@ def build_autokey(proj_dir: Path) -> None:
         "mayor": {"at": [-0.8, 0.0, 5.8], "facing": -25, "look": "cam"},
     }
     sb.add_shot(
-        "42", set_name=LIT, cut=True, fit=False, subject="group:hero,mara,mayor", shot="wide",
+        "42", set_name=NIGHT, cut=True, fit=False, subject="group:hero,mara,mayor", shot="wide",
         card="ending: in this town, we keep a moon in the well - friends and mayor smile by the well",
         figs=figs42,
         acts={
             "hero": [A("wave", 0, len=30), A("nod", 14, n=2), A("expr", 0, expr="happy")],
             "mara": [A("wave", 4, len=28), A("bounce", 16, len=24), A("expr", 0, expr="happy")],
-            "mayor": [A("lift", 0, len=30), A("nod", 20, n=2), A("expr", 0, expr="happy")],
+            "mayor": [A("wave", 8, len=28), A("nod", 22, n=2), A("expr", 0, expr="happy")],
         },
-        raw={"tags": ["_scene"],
+        raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "wallClocks": [clock(TOWER_CLOCK, 9, 45)],
              "blockProps": [
                  prop(MOON_BOXES, [(0, MOON_AT), ("end", MOON_AT)], ["moon"]),
-                 prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"]),
+                 prop(TOWER_LANTERN_BOXES_BIG, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"]),
              ],
-             "fadeBlack": [[0, 0], ["end-14", 0], ["end", 0.8]],
+             "rims": [
+                 rim_fixed("tower-glow", [-9.4, 6.55, -4.2], color="#ffc46a", i=3.2, reach=14.0, flicker=0.12),
+                 rim_fixed("spill-street", [0.0, 6.0, 3.0], color="#ffd89a", i=1.4, reach=18.0, flicker=0.09),
+             ] + moon_rims([0.0, 1.55, 2.0], i=1.4, reach=4.0),
+             "fadeBlack": [[0, 0], ["end-14", 0], ["end", 0.6]],
              "cam": cam2([5.2, 6.1, 12.5], [-2.4, 0.65, 2.3], 74, [5.1, 6.08, 12.4], [-2.4, 0.63, 2.3], 72)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}, {"id": "mara", "f": [0, "end"]},
                          {"id": "mayor", "f": [0, "end"]},
