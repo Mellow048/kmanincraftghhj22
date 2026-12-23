@@ -177,7 +177,11 @@ export const compileSet = (setRaw: unknown, m: McManifest, cfg: McConfig = loadM
   const textures: Record<string, CTexture> = {};
   const textureFiles: CompileResult["textureFiles"] = [];
   // textures that moved between game versions (key the engine uses -> older names), tried in order
-  const ALIASES: Record<string, string[]> = { "entity/shield/shield_base_nopattern": ["entity/shield_base_nopattern"] };
+  const ALIASES: Record<string, string[]> = {
+    "entity/shield/shield_base_nopattern": ["entity/shield_base_nopattern"],
+    // the witch rig names its skin entity/witch/witch, but the manifest ships it as entity/witch
+    "entity/witch/witch": ["entity/witch"],
+  };
   const slotFallback = [...slotKeys].map((k) => mtex[k]).find(Boolean);
   for (const t of [...texKeys].sort()) {
     let src = mtex[t] ?? (ALIASES[t] ?? []).map((a) => mtex[a]).find(Boolean);

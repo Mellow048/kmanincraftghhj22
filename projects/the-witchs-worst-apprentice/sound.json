@@ -1,0 +1,47 @@
+{
+  "film": "the-witchs-worst-apprentice",
+  "music": {
+    "track": "assets/music/InThisTownMusic.aac",
+    "gain": -16,
+    "sections": [
+      {"from": "01", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0},
+      {"from": "04", "mood": "curious", "gain": -1},
+      {"from": "08", "mood": "tense", "gain": 0},
+      {"from": "12", "mood": "tense", "gain": 1},
+      {"from": "15", "mood": "tense", "gain": 0},
+      {"from": "18", "mood": "hope", "gain": -1},
+      {"from": "21", "mood": "hope", "gain": 0},
+      {"from": "23", "mood": "town", "track": "assets/music/InThisTownMusic.aac", "gain": 0}
+    ]
+  },
+  "beds": [
+    {"from": "01", "to": "07", "bed": "village"},
+    {"from": "08", "to": "17", "bed": "night"},
+    {"from": "18", "to": "23", "bed": "village"}
+  ],
+  "sfx": [
+    {"cue": "01", "sfx": "blip", "word": "year"},
+    {"cue": "02", "sfx": "plink", "word": "stir"},
+    {"cue": "03", "sfx": "swish", "word": "moonrise"},
+    {"cue": "04", "sfx": "ding", "word": "fire"},
+    {"cue": "05", "sfx": "whoosh", "word": "broom"},
+    {"cue": "06", "sfx": "drop", "word": "out"},
+    {"cue": "07", "sfx": "swish", "word": "herbs"},
+    {"cue": "08", "sfx": "swish", "word": "spitting"},
+    {"cue": "09", "sfx": "boom", "word": "screaming"},
+    {"cue": "10", "sfx": "plink", "word": "back"},
+    {"cue": "11", "sfx": "pop", "word": "popped"},
+    {"cue": "12", "sfx": "whoosh", "word": "face"},
+    {"cue": "13", "sfx": "blip", "word": "wrong"},
+    {"cue": "14", "sfx": "thud", "word": "chair"},
+    {"cue": "15", "sfx": "swish", "word": "moonflowers"},
+    {"cue": "16", "sfx": "blip", "word": "ground"},
+    {"cue": "17", "sfx": "chime", "word": "stems"},
+    {"cue": "18", "sfx": "boom", "word": "pot"},
+    {"cue": "19", "sfx": "drop", "word": "candle"},
+    {"cue": "20", "sfx": "cheer", "word": "laughed"},
+    {"cue": "21", "sfx": "chime", "word": "eleven"},
+    {"cue": "22", "sfx": "sparkle", "word": "fast"},
+    {"cue": "23", "sfx": "chime", "word": "Sundays"}
+  ]
+}

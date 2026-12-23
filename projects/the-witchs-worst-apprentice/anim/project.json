@@ -1,0 +1,35 @@
+{
+  "slug": "the-witchs-worst-apprentice",
+  "topic": "in-this-town",
+  "frameworkVersion": 3,
+  "stage": "public/mc-preview/the-witchs-worst-apprentice",
+  "voice": "audio/vo.wav",
+  "comp": "TheWitchsWorstApprentice",
+  "comp60": "TheWitchsWorstApprentice-60",
+  "sections": {
+    "1": [
+      "01",
+      "23"
+    ]
+  },
+  "skins": {
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
+  },
+  "motion": "vanilla",
+  "gaitSync": true,
+  "direction": {
+    "continuous": true,
+    "maxCuts": 3,
+    "shader": "default",
+    "cameraStyle": "in-this-town",
+    "captions": {
+      "style": "mc-pixel",
+      "y": 0.715,
+      "size": 1.05,
+      "letterCase": "upper",
+      "motion": "on-beat",
+      "autoColor": true
+    }
+  }
+}
