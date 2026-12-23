@@ -732,10 +732,13 @@ def build_autokey(proj_dir: Path) -> None:
             # Dolly shifted 0.25 m nearer: the old start z=9.95 sat 0.05 m from the lantern-post
             # face at z=10 (CAM_SOLID f0-9). Aim lowered 0.08 so the kid's feet stay in the safe zone.
             "cam": [
-                ck(0, [-3.85, 1.52, 9.70], [-4.65, 0.80, 5.95], 50, "linear"),
-                ck("@smiled", [-3.75, 1.50, 9.45], [-4.65, 0.78, 5.95], 49),
-                ck("@Well", [-3.67, 1.48, 9.25], [-4.65, 0.77, 5.95], 48),
-                ck("end", [-3.60, 1.46, 9.05], [-4.65, 0.76, 5.95], 47),
+                # CI sheet: pumpkin head sat at screen x 0.02 (left-cropped), so "his pumpkin
+                # smiled" lost the grin. Aim shifted left 0.30 and fov widened 3 keeps the whole
+                # pumpkin in frame while the kid stays inside the safe zone.
+                ck(0, [-3.85, 1.52, 9.70], [-4.95, 0.80, 5.95], 53, "linear"),
+                ck("@smiled", [-3.75, 1.50, 9.45], [-4.95, 0.78, 5.95], 52),
+                ck("@Well", [-3.67, 1.48, 9.25], [-4.95, 0.77, 5.95], 51),
+                ck("end", [-3.60, 1.46, 9.05], [-4.95, 0.76, 5.95], 50),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-6.05, 1.42, 4.85], "pumpkin_head")], "open": True},
@@ -743,23 +746,24 @@ def build_autokey(proj_dir: Path) -> None:
 
     # 08: "Then one day, the well ran dry. The whole town was thirsty." - dry well, empty buckets, golem watching.
     # The old rig sat beyond the well at z=-2.1, and from there the well/kerb mass at (-8,1,1) traced
-    # between the lens and EVERY gated actor: hero 3.17 m, both villagers 3.13 m, the golem 3.13 m.
-    # No figure nudge can clear a sightline that is blocked at source, so the camera moved to the EAST
-    # rim and now looks west across the dry lip: the kid still runs to the rim and the empty well still
-    # reads past him, only from across the square instead of head-on. First attempt at (-2.5, 1.7, 3.5)
-    # was clear of blocks but too tight (hero clipped the left frame edge, neighbor-b 100% off screen),
-    # so this spot was solved against the gate itself: a prefilter kept only cameras where every actor
-    # fits head-to-feet across all sampled frames plus the golem point, then gate.check_shot confirmed
-    # (-1.0, 1.8, 4.0) at fov 58 = 0 FAIL, 0 WARN, and a 4-key drift around it stays clean.
-    cam0 = [-1.00, 1.80, 4.00]
-    kid8 = [-6.10, 0.0, 6.60]
-    na8 = [-7.60, 0.0, 2.50]
-    nb8 = [-6.40, 0.0, 4.50]
-    g8 = [-7.55, 0.0, 2.15]
-    yaw8 = -42.0
+    # between the lens and EVERY gated actor. A first east-rim move to (-1.0, 1.8, 4.0) cleared the
+    # gate but the CI sheet still cropped the well off the right edge (pad x ~1.05, post x ~1.18) and
+    # hid the bucket behind the golem, so the shot did not read as a well. New camera sits SOUTH-EAST
+    # of the well at (-4.8, 1.9, 8.8) aiming (-7.8, 0.95, 2.2) fov 62 with a gentle 4-key push: both
+    # oak posts (screen x 0.40 / 0.72), the stone pad (0.55), the spruce roof across the top and the
+    # golem at the lip (0.52) are now all inside the portrait frame. The kid runs in from the left
+    # (screen x 0.30 -> 0.34) to the rim, the two villagers flank the well at x 0.63 / 0.74, and the
+    # empty bucket lies in the clear foreground at (0.61, 0.69). Every figure stays on the legal
+    # ground cells and off the lens->golem ray; gate.check_shot = 0 FAIL, 0 WARN.
+    cam0 = [-4.80, 1.90, 8.80]
+    kid8 = [-7.20, 0.0, 5.00]
+    na8 = [-7.00, 0.0, 2.50]
+    nb8 = [-6.50, 0.0, 2.55]
+    g8 = [-7.65, 0.0, 2.25]
+    yaw8 = -16.0
     s = 0.95
     sb.add_shot(
-        "08", set_name=D, cut=True, subject="two:hero,neighbor-a", shot="wide", fit=False,
+        "08", set_name=D, cut=True, subject="two:hero,neighbor-a", shot="follow_rear", fit=False,
         card="the well is dry: villagers tip empty buckets over the bone-dry well while the golem watches",
         figs={
             # "The well ran dry" -> the kid runs the last few metres to the rim and stops dead at the
@@ -768,18 +772,19 @@ def build_autokey(proj_dir: Path) -> None:
             # Ground here sits at y=-1 (the staged a08 world is solid at -2..-1), but the walk used to
             # start at y=1.0 -- the gate read the kid floating 1.00 m and easing down to 0.47 on the way.
             # Via points now sit on the real ground top so the run stays planted end to end.
-            "hero": {"walk": {"via": [[-6.60, 0.0, 4.90], [-7.15, 0.0, 3.15]],
+            "hero": {"walk": {"via": [[-7.20, 0.0, 5.00], [-7.50, 0.0, 4.25]],
                               "start": 0, "speed": 0.055},
                      # declared facing must match the run direction (start -> rim), not the camera:
-                     # from the east rim the kid now runs AWAY from the lens toward the well.
-                     "facing": face([-6.60, 0.0, 4.90], [-7.15, 0.0, 3.15]),
-                     "look": [-7.55, 1.10, 2.30], "gait": "run"},
-            # the villager is ALREADY at the rim (no second walk: the well is ringed by blocks, so a
-            # second walk lane has nowhere legal to go). He tips the empty bucket over the lip.
-            "neighbor-a": {"at": na8, "facing": vf(na8, cam0, [-7.55, 1.10, 2.30]),
-                           "look": [-7.55, 1.10, 2.30]},
-            "neighbor-b": {"at": nb8, "facing": vf(nb8, cam0, [-7.55, 1.10, 2.30]),
-                           "look": [-7.55, 1.10, 2.30]},
+                     # the kid runs in from the left and stops at the well rim beside the golem.
+                     "facing": face([-7.20, 0.0, 5.00], [-7.50, 0.0, 4.25]),
+                     "look": [g8[0], 1.10, g8[2]], "gait": "run"},
+            # the villagers are ALREADY at the rim (no second walk: the well is ringed by blocks, so a
+            # second walk lane has nowhere legal to go). Both flank the well so neither blocks the
+            # other or the lens->golem ray from the new south-east camera.
+            "neighbor-a": {"at": na8, "facing": vf(na8, cam0, [g8[0], 1.10, g8[2]]),
+                           "look": [g8[0], 1.10, g8[2]]},
+            "neighbor-b": {"at": nb8, "facing": vf(nb8, cam0, [g8[0], 1.10, g8[2]]),
+                           "look": [g8[0], 1.10, g8[2]]},
         },
         acts={
             # no arm-aiming here: the actor faces the camera at the rim, so `point`/`lift` toward the
@@ -802,9 +807,11 @@ def build_autokey(proj_dir: Path) -> None:
                            arm_r_rows=[(0, gp(g8, yaw8, 0.38, 1.24, 0, s), None, [0, 0, 10])],
                            arm_l_rows=[(0, gp(g8, yaw8, -0.38, 1.24, 0, s), None, [0, 0, -10])]),
                 # the well lid / rim bucket: empty dry bucket sitting on the stone lip
-                prop(bucket_boxes(water=False), [pk(0, [-7.15, 0.0, 2.05], 20),
-                                                 pk("@ran", [-7.15, 0.0, 2.05], 20),
-                                                 pk("@dry", [-7.15, 0.0, 2.05], 20)], tags=["bucket"]),
+                # foreground bucket: the old rim spot sat behind the golem from the new camera,
+                # so the empty bucket now lies in the clear foreground at screen (0.61, 0.69).
+                prop(bucket_boxes(water=False), [pk(0, [-6.30, 0.0, 4.55], 20),
+                                                 pk("@ran", [-6.30, 0.0, 4.55], 20),
+                                                 pk("@dry", [-6.30, 0.0, 4.55], 20)], tags=["bucket"]),
                 prop(PUDDLE_WATER, [pk(0, [-8.4, 0.0, 3.3], 0, hidden=True),
                                     pk("@thirsty", [-8.4, 0.0, 3.3], 0, hidden=True)], tags=["puddle"]),
             ],
@@ -813,18 +820,18 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@thirsty", [-8.1, 0.7, 1.8], ["#d8c9a8", "#e8dcc0"], 10, 0.6, 0.06),
             ],
             "cam": [
-                ck(0, [-1.00, 1.80, 4.00], [-7.10, 0.90, 3.60], 58, "linear"),
-                ck("@ran", [-1.05, 1.83, 4.06], [-7.10, 0.89, 3.58], 57),
-                ck("@whole", [-1.10, 1.86, 4.12], [-7.10, 0.88, 3.56], 57),
-                ck("end", [-1.15, 1.88, 4.18], [-7.10, 0.87, 3.54], 56),
+                ck(0, [-4.80, 1.90, 8.80], [-7.80, 0.95, 2.20], 62, "linear"),
+                ck("@ran", [-4.783, 1.913, 8.827], [-7.793, 0.95, 2.207], 61.57),
+                ck("@whole", [-4.767, 1.927, 8.853], [-7.787, 0.95, 2.213], 61.13),
+                ck("end", [-4.75, 1.94, 8.88], [-7.78, 0.95, 2.22], 60.7),
             ],
         },
         compose={"see": [see_id("hero"), see_id("neighbor-a"), see_id("neighbor-b"),
-                         see_pt([-7.55, 1.35, 2.15], "golem")], "open": True},
+                         see_pt([g8[0], 1.35, g8[2]], "golem")], "open": True},
     )
 
-    # 09: "The golem looked at his own snow. Then at the empty well." - close on the golem, kid watching.
-    cam0 = [-2.9, 1.42, 6.35]
+    # 09: "The golem looked at his own snow. Then at the empty well." - golem at the well lip, well in frame.
+    cam0 = [-6.60, 1.60, 8.60]
     g9 = [-7.4, 0.0, 2.35]
     yaw9 = -34.0
     s = 0.95
@@ -839,6 +846,8 @@ def build_autokey(proj_dir: Path) -> None:
         acts={},
         raw={
             "light": DAY_L,
+            # prop-only golem beat (no figures): block ECU, see shots 01/02.
+            "tags": ["block_ecu"],
             "blockProps": [
                 *rig_parts(g9, yaw9, s,
                            body_rows=[(0, g9), ("@Then", [-7.5, 0.0, 2.3]), ("end", [-7.6, 0.0, 2.25])],
@@ -859,10 +868,15 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@snow", [-7.35, 0.9, 2.55], ["#bfe6ff", "#ffffff", "#8fd4ff"], 9, 0.7, 0.06),
             ],
             "cam": [
-                ck(0, cam0, [-7.3, 1.25, 2.55], 48, "linear"),
-                ck("@snow", [-3.05, 1.4, 6.15], [-7.35, 1.2, 2.5], 46),
-                ck("@Then", [-3.25, 1.38, 5.95], [-7.45, 1.2, 2.35], 44),
-                ck("end", [-3.4, 1.36, 5.8], [-7.5, 1.18, 2.25], 43),
+                # CI sheet: the old tight west-facing rig left the well as a sliver of post/roof at
+                # the right edge, so "Then at the empty well" had no well in frame. New SE rig sits
+                # at (-6.6, 1.6, 8.6) aiming (-8.05, 0.95, 2.0) fov 54 and lands the golem on the
+                # right (x 0.66) with the full oak-post roof, stone pad and well mouth to the left
+                # (posts x 0.34 / 0.79, pad 0.56, roof across the top). Gentle push-in; gate = clean.
+                ck(0, [-6.60, 1.60, 8.60], [-8.05, 0.95, 2.00], 54, "linear"),
+                ck("@snow", [-6.58, 1.61, 8.627], [-8.047, 0.95, 2.003], 53.5),
+                ck("@Then", [-6.56, 1.62, 8.653], [-8.043, 0.95, 2.007], 53),
+                ck("end", [-6.54, 1.63, 8.68], [-8.04, 0.95, 2.01], 52.5),
             ],
         },
         compose={"see": [see_pt([-7.55, 1.45, 2.3], "golem_head"),
@@ -1301,10 +1315,13 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@eyes", [-9.95, 0.95, 4.85], ["#ffd84d", "#ffe9b8", "#ffffff"], 12, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, [-7.90, 1.52, 9.82], [-8.65, 0.88, 5.85], 50, "linear"),
-                ck("@it", [-7.84, 1.50, 9.70], [-8.65, 0.86, 5.85], 49),
-                ck("@eyes", [-7.78, 1.48, 9.58], [-8.65, 0.85, 5.85], 48),
-                ck("end", [-7.72, 1.46, 9.46], [-8.65, 0.84, 5.85], 47),
+                # CI sheet: the freezer pumpkin sat at screen x 0.10 with the coal eyes clipped
+                # near the left edge (right eye x 0.01). Aim shifted left 0.35 and fov widened 8
+                # puts the head at x ~0.30 with both eyes readable and the kid still safe.
+                ck(0, [-7.90, 1.52, 9.82], [-9.00, 0.88, 5.85], 58, "linear"),
+                ck("@it", [-7.84, 1.50, 9.70], [-9.00, 0.86, 5.85], 57),
+                ck("@eyes", [-7.78, 1.48, 9.58], [-9.00, 0.85, 5.85], 56),
+                ck("end", [-7.72, 1.46, 9.46], [-9.00, 0.84, 5.85], 55),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.96, 0.9, 4.84], "pumpkin")], "open": True},
@@ -1360,10 +1377,13 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@Small", [g18[0], 1.0, g18[2]], ["#ffd84d", "#ffffff"], 10, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, [-6.80, 1.52, 9.55], [-8.25, 0.90, 5.85], 52, "linear"),
-                ck("@was", [-6.72, 1.50, 9.42], [-8.25, 0.88, 5.85], 50),
-                ck("@back", [-6.64, 1.48, 9.30], [-8.25, 0.87, 5.85], 49),
-                ck("end", [-6.57, 1.46, 9.20], [-8.25, 0.86, 5.85], 48),
+                # CI sheet: the small golem was clipped at the left edge (only a partial pumpkin
+                # and body read). Aim shifted left 0.30 and fov widened 4 brings the whole small
+                # golem inside the frame beside the kid.
+                ck(0, [-6.80, 1.52, 9.55], [-8.55, 0.90, 5.85], 56, "linear"),
+                ck("@was", [-6.72, 1.50, 9.42], [-8.55, 0.88, 5.85], 54),
+                ck("@back", [-6.64, 1.48, 9.30], [-8.55, 0.87, 5.85], 53),
+                ck("end", [-6.57, 1.46, 9.20], [-8.55, 0.86, 5.85], 52),
             ],
         },
         compose={"see": [see_id("hero"), see_pt([-9.55, 1.15, 5.55], "small_golem")], "open": True},
@@ -1509,14 +1529,17 @@ def build_autokey(proj_dir: Path) -> None:
     )
 
     # 21: "Now he lives by the well in a house of ice." - the ice house + well + small golem at his new home.
-    cam0 = [-8.72, 1.60, 9.42]
+    # CI sheet: the old south camera (-8.72, 1.60, 9.42) framed the ice house and family but the well
+    # was only a roof sliver at the top-left, so the line's "by the well" wasn't in the picture. New
+    # wide SE camera (-6.8, 2.0, 12.0) looking (-8.85, 1.2, 3.6) fov 62 places the ice house + door +
+    # golem + kid + dad on the left (screen x 0.04-0.61) and the well's posts, roof and stone pad on
+    # the right (posts x 0.59/0.83, pad 0.7, roof 0.67-0.99). A gated "well" see point on the roof
+    # edge (-7.4, 2.9, 2.0) locks the well into frame; ice_house see point moved to the visible south
+    # face corner (-9.0, 2.8, 5.0) so dad no longer crosses its sightline. Gate: clean.
+    cam0 = [-6.80, 2.00, 12.00]
     g21 = [-10.0, 0.0, 5.05]
     s21 = 0.78
     yaw21 = -24.0
-    # Camera re-aimed at the ice house + golem + well (the old look target -7.15 was aimed at the
-    # well's right side, leaving the ice house and the golem 34 deg off-frame -> SEE 100% fails).
-    # Kid and dad restaged just south of the house (clear of its z<=4 cells and of the house/
-    # golem sightlines), and look.y lowered to 0.79 so both sit inside the safe zone. Gate: 0 issues.
     kid21 = [-8.50, 0.0, 5.70]
     dad21 = [-9.10, 0.0, 5.40]
     sb.add_shot(
@@ -1557,14 +1580,15 @@ def build_autokey(proj_dir: Path) -> None:
                 burst("@well", [-7.9, 2.6, 2.2], ["#ffffff", "#d8f2ff"], 10, 0.6, 0.05),
             ],
             "cam": [
-                ck(0, [-8.72, 1.60, 9.42], [-9.05, 0.79, 4.55], 58, "linear"),
-                ck("@lives", [-8.62, 1.58, 9.34], [-9.05, 0.79, 4.55], 57),
-                ck("@well", [-8.54, 1.56, 9.26], [-9.05, 0.79, 4.55], 56),
-                ck("end", [-8.48, 1.54, 9.20], [-9.05, 0.79, 4.55], 56),
+                ck(0, [-6.80, 2.00, 12.00], [-8.85, 1.20, 3.60], 62, "linear"),
+                ck("@lives", [-6.787, 2.007, 12.027], [-8.847, 1.20, 3.603], 61.5),
+                ck("@well", [-6.773, 2.013, 12.053], [-8.843, 1.20, 3.607], 61),
+                ck("end", [-6.76, 2.02, 12.08], [-8.84, 1.20, 3.61], 60.5),
             ],
         },
-        compose={"see": [see_id("hero"), see_id("dad"), see_pt([-10.0, 1.5, 3.8], "ice_house"),
-                         see_pt([g21[0], 1.0, g21[2]], "golem")], "open": True},
+        compose={"see": [see_id("hero"), see_id("dad"), see_pt([-9.0, 2.8, 5.0], "ice_house"),
+                         see_pt([g21[0], 1.0, g21[2]], "golem"),
+                         see_pt([-7.4, 2.9, 2.0], "well")], "open": True},
     )
 
     # 22: "He still carries water. But now everyone says thank you." - golem carries the bucket, town waves thanks.
