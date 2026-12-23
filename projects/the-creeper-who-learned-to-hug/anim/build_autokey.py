@@ -865,47 +865,46 @@ def build_autokey(proj_dir=None):
     )
 
     # ======================================================================= 12 wolf alley
-    cam12 = [-15.4, 1.55, 3.9]
-    hero12x = -16.05
+    # dead-end SW corner looking NE: the wolf's face is on camera as it stalks the kid backward
+    # along the east house wall until the wall pins them
     add("12", N,
         "night alley: a grey wolf slips in and stalks forward; the kid backs away step by step until the wall pins them",
         "hero", "medium",
         figs={
             "hero": kfig([
-                K(0, [hero12x, 0.0, 0.0], 0.0),
-                K(30, [hero12x, 0.0, -1.7], 0.0),
-                K(35, [hero12x, 0.0, -2.45], 0.0),
-                K(49, [hero12x, 0.0, -2.75], 0.0),
-                K(69, [hero12x, 0.0, -3.4], 0.0),
-                K(94, [hero12x, 0.0, -4.03], 0.0),
-                K("end", [hero12x, 0.0, -4.06], 0.0),
-            ], look="wolf"),
+                K(0, [-15.0, 0.0, 0.15], 76.8, look=[-15.85, 1.0, 0.35]),
+                K(30, [-14.829, 0.0, -0.749], 71.0, look=[-15.637, 1.0, -0.47]),
+                K(63, [-14.643, 0.0, -1.735], 64.4, look=[-15.404, 1.0, -1.37]),
+                K(90, [-14.489, 0.0, -2.543], 59.0, look=[-15.213, 1.0, -2.108]),
+                K("end", [-14.45, 0.0, -2.75], 57.5, look=[-15.164, 1.0, -2.296]),
+            ]),
             "wolf": kfig([
-                K(0, [-15.55, 0.0, 0.0], 180.0, gait="walk"),
-                K(30, [-15.6, 0.0, -1.25], 180.0, gait="walk"),
-                K(49, [-15.55, 0.0, -2.0], 180.0, gait="walk"),
-                K(69, [-15.55, 0.0, -2.85], 180.0, gait="walk"),
-                K(94, [-15.55, 0.0, -3.0], 180.0, gait="walk"),
-            ], look="hero"),
+                K(0, [-15.85, 0.0, 0.35], -165.5, look=[-15.0, 1.0, 0.15], gait="walk"),
+                K(30, [-15.637, 0.0, -0.47], -165.5, look=[-14.829, 1.0, -0.749], gait="walk"),
+                K(63, [-15.404, 0.0, -1.37], -165.5, look=[-14.643, 1.0, -1.735], gait="walk"),
+                K(90, [-15.213, 0.0, -2.108], -165.5, look=[-14.489, 1.0, -2.543], gait="walk"),
+                K("end", [-15.164, 0.0, -2.296], -165.5, look=[-14.45, 1.0, -2.75], gait="walk"),
+            ]),
         },
         acts={
-            "hero": [act("backWalk", 0, len=90), act("expr", 25, expr="worried"),
-                     act("headGrab", 69, len=16), act("expr", 69, expr="shock")],
-            "wolf": [act("sniff", 94, target=[-16.05, 1.0, -4.06], len=14),
-                     act("headShake", 69, len=10)],
+            "hero": [act("expr", 22, expr="worried"), act("headGrab", 64, len=24),
+                     act("expr", 64, expr="shock")],
+            "wolf": [act("headShake", 58, len=12),
+                     act("sniff", 84, target=[-14.45, 1.0, -2.75], len=16)],
         },
         raw=raws(NIGHT_L, ["lead:hero", "backstep:hero"], [
-                ck(0, [-15.4, 1.55, 3.9], [-15.55, 0.82, -2.2], 56, "linear"),
-                ck(30, [-15.42, 1.57, 3.4], [-15.55, 0.80, -2.4], 54),
-                ck(69, [-15.35, 1.55, 1.4], [-15.6, 0.80, -3.4], 50),
-                ck("end", [-15.35, 1.55, 1.38], [-15.6, 0.80, -3.42], 50),
+                ck(0, [-16.35, 1.65, -3.7], [-15.789, 0.55, -0.753], 66, "linear"),
+                ck(30, [-16.35, 1.6, -4.0], [-15.531, 0.55, -1.114], 68, "linear"),
+                ck(63, [-16.35, 1.55, -4.3], [-15.16, 0.55, -1.546], 71, "linear"),
+                ck(94, [-16.35, 1.5, -4.47], [-14.657, 0.55, -1.994], 72, "linear"),
+                ck("end", [-16.35, 1.5, -4.5], [-14.611, 0.55, -2.055], 72, "linear"),
             ],
         ),
         sub_shots=[
             {"shot": "medium", "subject": "hero", "start": 0, "end": 49,
-             "azimuth": -8, "elevation": 6, "fov": 52},
+             "azimuth": -24, "elevation": 9, "fov": 66},
             {"shot": "three_quarter", "subject": "two:hero,wolf", "start": 49, "end": "end",
-             "azimuth": 22, "elevation": 5, "fov": 50},
+             "azimuth": -32, "elevation": 7, "fov": 71},
         ],
         compose={"see": [see_id("hero"), see_id("wolf")], "open": True},
     )
@@ -976,7 +975,21 @@ def build_autokey(proj_dir=None):
 
     # ======================================================================= 15 hold it in
     cam15 = [-15.45, 1.3, 0.9]
-    hero15, cr15 = [-15.9, 0.0, -4.4], [-14.95, 0.0, -4.15]
+    hero15, cr15 = [-15.46, 0.0, -4.34], [-14.98, 0.0, -4.15]
+    # both hands stay on the creeper's cheeks for the whole line: side-by-side at face height.
+    # The creeper face front centre sits 0.25 in from its head centre; cheeks are +-0.13 across it.
+    _u15 = [cr15[0] - hero15[0], cr15[2] - hero15[2]]
+    _l15 = math.hypot(*_u15)
+    _u15 = [_u15[0] / _l15, _u15[1] / _l15]
+    _perp15 = [_u15[1], -_u15[0]]
+    _F15 = [cr15[0] - _u15[0] * 0.25, 1.34, cr15[2] - _u15[1] * 0.25]
+    def _reach15(sign):
+        # hero is scaled 0.75 about its feet: target T lands the fingertip at at + 0.75*(T - at)
+        px, pz = _F15[0] + sign * _perp15[0] * 0.13, _F15[2] + sign * _perp15[1] * 0.13
+        return [round(hero15[0] + (px - hero15[0]) / 0.75, 3),
+                round(_F15[1] / 0.75, 3),
+                round(hero15[2] + (pz - hero15[2]) / 0.75, 3)]
+    T15_l, T15_r = _reach15(1), _reach15(-1)
     add("15", N,
         "the kid reaches up and cups the creeper's face in both hands, talking it down: hold it in, hold it in",
         "hero", "two_shot",
@@ -987,9 +1000,13 @@ def build_autokey(proj_dir=None):
                            facing=face(cr15, hero15)),
         },
         acts={
-            "hero": [act("reach", 7, target=[-15.0, 1.35, -4.1], len=18),
-                     act("talk", 41, len=34), act("nod", 51, len=10)],
-            "creeper": [act("lift", 51, len=20), act("twitch", 0, len=20)],
+            "hero": [act("reach", 10, side="l", target=T15_l, len=120),
+                     act("reach", 10, side="r", target=T15_r, len=120),
+                     act("talk", 8, len=66, amt=0.06),
+                     act("nod", 45, len=12, n=2, every=20),
+                     act("expr", 0, expr="worried")],
+            "creeper": [act("twitch", 0, len=20),
+                        act("nod", 48, len=10, n=2, every=16)],
         },
         raw=raws(NIGHT_L, ["lead:hero"], [
                 ck(0, [-15.45, 1.30, 0.9], [-15.45, 1.02, -3.9], 50, "linear"),
