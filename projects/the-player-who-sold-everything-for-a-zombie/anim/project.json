@@ -13,8 +13,8 @@
     ]
   },
   "skins": {
-    "hero": "wide/server_hero",
-    "colead": "wide/server_friend_a"
+    "hero": "wide/itt_red",
+    "colead": "wide/itt_girl"
   },
   "motion": "vanilla",
   "gaitSync": true,

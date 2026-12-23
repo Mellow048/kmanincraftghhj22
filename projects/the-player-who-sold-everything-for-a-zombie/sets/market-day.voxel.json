@@ -50448,6 +50448,24 @@
       "at": [
         -22,
         6,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        6,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        6,
         19
       ],
       "block": "oak_leaves"
@@ -50620,6 +50638,51 @@
         -22,
         7,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -22,
+        7,
+        17
       ],
       "block": "oak_leaves"
     },
@@ -52419,6 +52482,33 @@
       "at": [
         -21,
         6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        6,
         16
       ],
       "block": "oak_leaves"
@@ -52626,6 +52716,96 @@
       "at": [
         -21,
         7,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -52762,6 +52942,78 @@
         -21,
         8,
         -12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -21,
+        8,
+        16
       ],
       "block": "oak_leaves"
     },
@@ -54372,6 +54624,15 @@
       "at": [
         -20,
         0,
+        15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        0,
         17
       ],
       "block": "oak_log"
@@ -54417,6 +54678,15 @@
       "at": [
         -20,
         1,
+        15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        1,
         17
       ],
       "block": "oak_log"
@@ -54462,6 +54732,15 @@
       "at": [
         -20,
         2,
+        15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        2,
         17
       ],
       "block": "oak_log"
@@ -54507,6 +54786,15 @@
       "at": [
         -20,
         3,
+        15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        3,
         17
       ],
       "block": "oak_log"
@@ -54554,7 +54842,7 @@
         4,
         15
       ],
-      "block": "oak_leaves"
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -54635,7 +54923,7 @@
         5,
         15
       ],
-      "block": "oak_leaves"
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -54769,6 +55057,33 @@
         -20,
         6,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        6,
+        15
       ],
       "block": "oak_leaves"
     },
@@ -54984,6 +55299,96 @@
       "at": [
         -20,
         7,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -55128,6 +55533,78 @@
       "at": [
         -20,
         8,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        8,
         28
       ],
       "block": "oak_leaves"
@@ -55174,6 +55651,33 @@
         -20,
         9,
         -20
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        9,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        9,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -20,
+        9,
+        11
       ],
       "block": "oak_leaves"
     },
@@ -56711,6 +57215,51 @@
       "op": "block",
       "at": [
         -19,
+        0,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        1,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        2,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        3,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        4,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
         4,
         15
       ],
@@ -56751,6 +57300,15 @@
         19
       ],
       "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        5,
+        10
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -56875,6 +57433,42 @@
         -19,
         6,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        6,
+        10
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        6,
+        15
       ],
       "block": "oak_leaves"
     },
@@ -57090,6 +57684,96 @@
       "at": [
         -19,
         7,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -57226,6 +57910,78 @@
         -19,
         8,
         -12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        8,
+        16
       ],
       "block": "oak_leaves"
     },
@@ -57286,6 +58042,33 @@
     {
       "op": "block",
       "at": [
+        -19,
+        9,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        9,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -19,
+        9,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
         -18,
         -2,
         -40
@@ -58989,6 +59772,78 @@
       "at": [
         -18,
         6,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        6,
         19
       ],
       "block": "oak_leaves"
@@ -59169,6 +60024,96 @@
       "at": [
         -18,
         7,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        7,
         27
       ],
       "block": "oak_leaves"
@@ -59251,6 +60196,78 @@
         -18,
         8,
         -19
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        8,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        8,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        8,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        8,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        8,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        9,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        9,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -18,
+        9,
+        11
       ],
       "block": "oak_leaves"
     },
@@ -60960,6 +61977,51 @@
       "at": [
         -17,
         6,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        6,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        6,
         16
       ],
       "block": "oak_leaves"
@@ -61167,6 +62229,69 @@
       "at": [
         -17,
         7,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        7,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -61303,6 +62428,60 @@
         -17,
         8,
         -12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        8,
+        8
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        8,
+        9
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        8,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        8,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        8,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -17,
+        8,
+        13
       ],
       "block": "oak_leaves"
     },
@@ -62913,6 +64092,15 @@
       "at": [
         -16,
         0,
+        12
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        0,
         17
       ],
       "block": "oak_log"
@@ -62958,6 +64146,15 @@
       "at": [
         -16,
         1,
+        12
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        1,
         17
       ],
       "block": "oak_log"
@@ -63003,6 +64200,15 @@
       "at": [
         -16,
         2,
+        12
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        2,
         17
       ],
       "block": "oak_log"
@@ -63048,6 +64254,15 @@
       "at": [
         -16,
         3,
+        12
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        3,
         17
       ],
       "block": "oak_log"
@@ -63085,6 +64300,15 @@
         -16,
         4,
         -13
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        4,
+        12
       ],
       "block": "oak_log"
     },
@@ -63168,6 +64392,33 @@
         -13
       ],
       "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        5,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        5,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        5,
+        14
+      ],
+      "block": "oak_leaves"
     },
     {
       "op": "block",
@@ -63310,6 +64561,60 @@
         -16,
         6,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        6,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        6,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        6,
+        15
       ],
       "block": "oak_leaves"
     },
@@ -63525,6 +64830,51 @@
       "at": [
         -16,
         7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -63661,6 +65011,33 @@
         -16,
         8,
         -12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        8,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        8,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -16,
+        8,
+        13
       ],
       "block": "oak_leaves"
     },
@@ -65316,6 +66693,33 @@
       "at": [
         -15,
         5,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        5,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        5,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        5,
         15
       ],
       "block": "oak_leaves"
@@ -65442,6 +66846,60 @@
       "at": [
         -15,
         6,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        6,
         16
       ],
       "block": "oak_leaves"
@@ -65649,6 +67107,60 @@
       "at": [
         -15,
         7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -65785,6 +67297,33 @@
         -15,
         8,
         -12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        8,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        8,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -15,
+        8,
+        13
       ],
       "block": "oak_leaves"
     },
@@ -67378,6 +68917,15 @@
         -14,
         0,
         2
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        0,
+        14
       ],
       "block": "oak_log"
     },
@@ -67394,6 +68942,42 @@
       "op": "block",
       "at": [
         -14,
+        1,
+        14
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        2,
+        14
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        3,
+        14
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        4,
+        14
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
         4,
         15
       ],
@@ -67432,6 +69016,33 @@
         -14,
         4,
         19
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        5,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        5,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        5,
+        14
       ],
       "block": "oak_leaves"
     },
@@ -67558,6 +69169,69 @@
         -14,
         6,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        6,
+        16
       ],
       "block": "oak_leaves"
     },
@@ -67738,6 +69412,60 @@
         -14,
         7,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        10
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -14,
+        7,
+        15
       ],
       "block": "oak_leaves"
     },
@@ -69411,6 +71139,33 @@
       "at": [
         -13,
         5,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        5,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        5,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        5,
         15
       ],
       "block": "oak_leaves"
@@ -69529,6 +71284,42 @@
         -13,
         6,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        6,
+        15
       ],
       "block": "oak_leaves"
     },
@@ -69736,6 +71527,51 @@
         -13,
         7,
         -11
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -13,
+        7,
+        17
       ],
       "block": "oak_leaves"
     },
@@ -72093,6 +73929,33 @@
       "at": [
         -12,
         5,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        5,
         15
       ],
       "block": "oak_leaves"
@@ -72291,6 +74154,42 @@
       "at": [
         -12,
         6,
+        12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        6,
         16
       ],
       "block": "oak_leaves"
@@ -72552,6 +74451,51 @@
       "at": [
         -12,
         7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -72688,6 +74632,33 @@
         -12,
         8,
         -12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -12,
+        8,
+        16
       ],
       "block": "oak_leaves"
     },
@@ -74315,6 +76286,15 @@
       "op": "block",
       "at": [
         -11,
+        0,
+        15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
         1,
         -5
       ],
@@ -74342,6 +76322,15 @@
       "op": "block",
       "at": [
         -11,
+        1,
+        15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
         2,
         -5
       ],
@@ -74364,6 +76353,15 @@
         0
       ],
       "block": "bookshelf"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        2,
+        15
+      ],
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -74396,6 +76394,15 @@
       "op": "block",
       "at": [
         -11,
+        3,
+        15
+      ],
+      "block": "oak_log"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
         4,
         -5
       ],
@@ -74417,7 +76424,7 @@
         4,
         15
       ],
-      "block": "oak_leaves"
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -74480,7 +76487,7 @@
         5,
         15
       ],
-      "block": "oak_leaves"
+      "block": "oak_log"
     },
     {
       "op": "block",
@@ -74652,6 +76659,33 @@
         0
       ],
       "block": "oak_planks"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
     },
     {
       "op": "block",
@@ -74919,6 +76953,51 @@
       "at": [
         -11,
         7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        7,
         20
       ],
       "block": "oak_leaves"
@@ -75055,6 +77134,33 @@
         -11,
         8,
         -12
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        8,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        8,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -11,
+        8,
+        16
       ],
       "block": "oak_leaves"
     },
@@ -76989,6 +79095,51 @@
       "at": [
         -10,
         6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        6,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        6,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        6,
         19
       ],
       "block": "oak_leaves"
@@ -77223,6 +79374,51 @@
       "at": [
         -10,
         7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        7,
         27
       ],
       "block": "oak_leaves"
@@ -77305,6 +79501,33 @@
         -10,
         8,
         -19
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        8,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        8,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -10,
+        8,
+        16
       ],
       "block": "oak_leaves"
     },
@@ -79212,6 +81435,33 @@
       "at": [
         -9,
         6,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        6,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        6,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        6,
         16
       ],
       "block": "oak_leaves"
@@ -79467,6 +81717,51 @@
         0
       ],
       "block": "oak_slab_bot"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        7,
+        13
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        7,
+        14
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        7,
+        15
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        7,
+        16
+      ],
+      "block": "oak_leaves"
+    },
+    {
+      "op": "block",
+      "at": [
+        -9,
+        7,
+        17
+      ],
+      "block": "oak_leaves"
     },
     {
       "op": "block",

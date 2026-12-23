@@ -128,6 +128,8 @@ def build_market(set_id: str, sky: str, *, sky_color: str | None = None, fog_col
         *[(40, tz, 7) for tz in (-17, -9, -1, 7, 15, 23)],
         *[(-24, tz, 6) for tz in (-9, -5, 1, 5, 9, 13)],
         *[(30, tz, 6) for tz in (-9, -5, 1, 5, 9, 13)],
+        # near grove behind the witch's clearing (backdrop for shots 13-16)
+        (-16, 12, 7), (-19, 10, 8), (-14, 14, 6), (-20, 15, 7), (-11, 15, 7),
     ]:
         tree(tx, tz, th)
     st.add_lamp(-14, 2, lit=sky != "day")
