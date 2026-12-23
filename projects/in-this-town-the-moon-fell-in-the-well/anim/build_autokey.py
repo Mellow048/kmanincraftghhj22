@@ -900,7 +900,7 @@ def build_autokey(proj_dir: Path) -> None:
                        A("expr", "@ours", expr="happy")]},
         raw={"sky": NIGHT_SKY, "tags": ["_scene"],
              "blockProps": [prop(MOON_BOXES, [(0, MOON_AT)], ["moon"])],
-             "cam": cam2([2.6, 1.7, 10.6], [0.2, 2.2, 5.0], 64, [2.45, 1.68, 10.35], [0.2, 2.25, 5.0], 60)},
+             "cam": cam2([2.6, 1.35, 10.7], [0.2, 1.5, 5.0], 64, [2.45, 1.3, 10.4], [0.2, 1.43, 5.0], 60)},
         compose={"see": [{"id": "hero", "f": [0, "end"]}]},
     )
 
@@ -912,7 +912,7 @@ def build_autokey(proj_dir: Path) -> None:
              "wallClocks": [clock(TOWER_CLOCK, 9, 30)],
              "blockProps": [prop(LANTERN_BOXES, [(0, TOWER_LANTERN), ("end", TOWER_LANTERN)], ["lantern"])],
              "bursts": [{"f": "@glows", "at": [-9.4, 6.1, -4.8], "colors": ["#ffd88a", "#fff0b0", "#ffcf6a"], "n": 16, "speed": 1.4, "size": 0.12}],
-             "cam": cam2([-4.6, 2.4, 5.2], [-9.5, 7.2, -4.85], 46, [-4.4, 2.45, 5.35], [-9.5, 7.25, -4.85], 44)},
+             "cam": cam2([-6.35, 4.35, 1.5], [-9.5, 7.45, -4.85], 44, [-6.1, 4.4, 1.95], [-9.5, 7.45, -4.85], 43)},
         compose={"see": [{"at": [-9.4, 6.6, -4.7], "name": "lantern", "f": [0, "end"]},
                          {"at": [-9.5, 8.4, -4.9], "name": "clock", "f": [0, "end"]}]},
     )
