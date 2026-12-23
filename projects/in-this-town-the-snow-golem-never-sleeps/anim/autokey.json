@@ -7161,7 +7161,7 @@
    "set": "square-day",
    "cam": {
     "shot": "medium",
-    "subject": "two:hero,dad",
+    "subject": "hero",
     "headroom": 0.19,
     "min_d": 3.2
    },
@@ -9206,14 +9206,19 @@
       "expr": "worried"
      },
      {
-      "kind": "nod",
+      "kind": "doubleTake",
       "f": "@knew",
-      "len": 14
+      "len": 18
      },
      {
       "kind": "expr",
       "f": "@knew",
       "expr": "angry"
+     },
+     {
+      "kind": "nod",
+      "f": "end",
+      "len": 16
      }
     ]
    },

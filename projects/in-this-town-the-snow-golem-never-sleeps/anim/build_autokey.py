@@ -792,7 +792,7 @@ def build_autokey(proj_dir: Path) -> None:
     s = 0.95
     kid10 = [-5.2, 0.0, 4.05]
     sb.add_shot(
-        "10", set_name=D, cut=True, subject="two:hero,dad", shot="medium", fit=False,
+        "10", set_name=D, cut=True, subject="hero", shot="medium", fit=False,
         card="the golem leans over the well and pours himself in - arms thin to twigs, pumpkin head sinks out of sight",
         figs={
             "hero": {
@@ -949,8 +949,8 @@ def build_autokey(proj_dir: Path) -> None:
             },
         },
         acts={
-            "hero": [act("expr", "@house", expr="worried"), act("nod", "@knew", len=14),
-                     act("expr", "@knew", expr="angry")],
+            "hero": [act("expr", "@house", expr="worried"), act("doubleTake", "@knew", len=18),
+                     act("expr", "@knew", expr="determined"), act("nod", "end", len=16)],
         },
         raw={
             "light": NIGHT_L,
